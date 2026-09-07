@@ -5,7 +5,7 @@ import Footer from '~/components/Footer.vue'
 
 const route = useRoute()
 
-const overlayPages = ['/', '/perusahaan']
+const overlayPages = ['/', '/about', '/articles', '/perusahaan', '/proyek', '/proyek-kencana']
 const isOverlayPage = computed(() => overlayPages.includes(route.path))
 </script>
 

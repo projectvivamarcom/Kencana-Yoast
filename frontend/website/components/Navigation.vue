@@ -27,10 +27,10 @@ const toggleDropdown = (name: string) => {
 }
 
 const perusahaanItems = [
-  { name: 'Profil Perusahaan', href: '/about' },
-  { name: 'Sejarah Singkat', href: '/about#SejarahSingkat' },
-  { name: 'Visi & Misi', href: '/about#visi-misi' },
-  { name: 'Keunggulan Produk', href: '/about#keunggulan' },
+  { name: 'Profil Perusahaan', href: '/perusahaan' },
+  { name: 'Sejarah Singkat', href: '/perusahaan#sejarah' },
+  { name: 'Visi & Misi', href: '/perusahaan#visi-misi' },
+  { name: 'Keunggulan Produk', href: '/perusahaan#keunggulan' },
   { name: 'CABANG Kencana', href: '/branches' },
   { name: 'Karir', href: '/karir' },
   { name: 'KENCANA Store', href: 'https://kencanaindonesia.co.id/kencana-store', external: true }
@@ -76,12 +76,13 @@ const produkCategories = [
     ]
   }
 ]
-const overlayPaths = ['/', '/perusahaan']
+const overlayPaths = ['/', '/perusahaan', '/about', '/articles', '/proyek', '/proyek-kencana']
 const isOverlayHero = computed(() => overlayPaths.includes(route.path))
 const isTransparent = computed(() => isOverlayHero.value && !isScrolled.value && !isMobileMenuOpen.value)
 
 // Search Results Quick Data
 const searchableItems = [
+  { name: 'Portofolio Proyek Kencana Baja Ringan', type: 'Proyek', link: '/proyek' },
   { name: 'Atap Baja Ringan Spandek', type: 'Produk', link: '/products?cat=atap' },
   { name: 'Genteng Metal Pasir & Polos', type: 'Produk', link: '/products?cat=genteng' },
   { name: 'Truss & Reng Baja Ringan SNI', type: 'Produk', link: '/products?cat=rangka-baja-ringan' },
@@ -229,7 +230,7 @@ const searchResults = computed(() => {
 
           <!-- Proyek Link -->
           <NuxtLink 
-            to="/about#proyek" 
+            to="/proyek" 
             class="py-2 transition-colors"
             :class="isTransparent ? 'text-white hover:text-red-400' : 'text-slate-900 hover:text-kencana-red'"
             active-class="!text-kencana-red"
@@ -364,7 +365,7 @@ const searchResults = computed(() => {
       <NuxtLink to="/articles" @click="isMobileMenuOpen = false" class="block py-2.5 text-sm font-bold text-slate-900 border-b border-slate-50 min-h-[44px] flex items-center">
         Berita
       </NuxtLink>
-      <NuxtLink to="/about#proyek" @click="isMobileMenuOpen = false" class="block py-2.5 text-sm font-bold text-slate-900 border-b border-slate-50 min-h-[44px] flex items-center">
+      <NuxtLink to="/proyek" @click="isMobileMenuOpen = false" class="block py-2.5 text-sm font-bold text-slate-900 border-b border-slate-50 min-h-[44px] flex items-center">
         Proyek
       </NuxtLink>
       <NuxtLink to="/kalkulator-kencana" @click="isMobileMenuOpen = false" class="block py-2.5 text-sm font-bold text-slate-900 border-b border-slate-50 min-h-[44px] flex items-center">

@@ -155,41 +155,41 @@ const trophies: TrophyItem[] = [
       </div>
     </section>
 
-    <!-- 3. "Apa Kata #SobatKENCANA" (Exact Match to New Screenshot 1) -->
-    <section 
-      class="relative py-24 sm:py-32 lg:py-40 bg-white bg-no-repeat bg-center bg-cover flex items-center min-h-[500px] sm:min-h-[580px]"
-      style="background-image: url('/images/banners/apa-kata-landing-page.png');"
-    >
-      <div class="max-w-[1300px] w-full mx-auto px-6 sm:px-10 lg:px-16 flex justify-end">
-        <div class="w-full lg:w-7/12 flex flex-col items-center text-center space-y-3 lg:pr-12">
-          <!-- Gray Heading Above Quote -->
-          <h2 class="text-3xl sm:text-4xl lg:text-[46px] font-bold text-slate-400 tracking-tight leading-tight">
-            Apa Kata
-            <br />
-            <span class="font-extrabold text-slate-500">#SobatKENCANA</span>
-          </h2>
+   <!-- 3. "Apa Kata #SobatKENCANA" (Exact Match to New Screenshot 1) -->
+<section 
+  class="relative py-24 sm:py-32 lg:py-40 bg-white bg-no-repeat bg-top bg-cover flex items-center min-h-[500px] sm:min-h-[580px] lg:min-h-[640px] xl:min-h-[720px]"
+  style="background-image: url('/images/banners/apa-kata-landing-page.png');"
+>
+  <div class="max-w-[1300px] w-full mx-auto px-6 sm:px-10 lg:px-16 flex justify-end">
+    <div class="w-full lg:w-7/12 flex flex-col items-center text-center space-y-3 lg:pr-12">
+      <!-- Gray Heading Above Quote -->
+      <h2 class="text-3xl sm:text-4xl lg:text-[46px] font-bold text-slate-400 tracking-tight leading-tight">
+        Apa Kata
+        <br />
+        <span class="font-extrabold text-slate-500">#SobatKENCANA</span>
+      </h2>
 
-          <!-- Red Quote Spacer / Symbol (Baked into background image, with fallback on mobile) -->
-          <div class="h-16 sm:h-20 lg:h-24 w-full flex items-center justify-center">
-            <span class="lg:hidden text-red-600 font-serif text-6xl leading-none">“</span>
-          </div>
+      <!-- Red Quote Spacer / Symbol (Baked into background image, with fallback on mobile) -->
+      <div class="h-16 sm:h-20 lg:h-24 w-full flex items-center justify-center">
+        <span class="lg:hidden text-red-600 font-serif text-6xl leading-none">“</span>
+      </div>
 
-          <!-- Testimonial Quote Text -->
-          <p class="text-xs sm:text-[13px] text-slate-600 max-w-sm sm:max-w-md leading-relaxed font-normal">
-            Saya sangat puas dengan kualitas baja ringan Kencana. Bahannya kuat, presisi, dan tahan lama.
-          </p>
+      <!-- Testimonial Quote Text -->
+      <p class="text-xs sm:text-[13px] text-slate-600 max-w-sm sm:max-w-md leading-relaxed font-normal">
+        Saya sangat puas dengan kualitas baja ringan Kencana. Bahannya kuat, presisi, dan tahan lama.
+      </p>
 
-          <!-- Author Info -->
-          <div class="space-y-0.5 pt-1">
-            <div class="font-bold text-slate-800 text-xs sm:text-sm">
-              Arie Dwi Andhika
-            </div>
-            <div class="text-[11px] sm:text-xs text-slate-500 font-medium">
-              Artis Indonesia
-            </div>
-          </div>
+      <!-- Author Info -->
+      <div class="space-y-0.5 pt-1">
+        <div class="font-bold text-slate-800 text-xs sm:text-sm">
+          Arie Dwi Andhika
+        </div>
+        <div class="text-[11px] sm:text-xs text-slate-500 font-medium">
+          Artis Indonesia
         </div>
       </div>
-    </section>
+    </div>
+  </div>
+</section>
   </div>
 </template>

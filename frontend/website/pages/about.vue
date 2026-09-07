@@ -401,102 +401,102 @@ const keunggulanPillars = [
     </section>
 
 
-    <!-- ========== SERTIFIKAT (DEEP CRIMSON BACKGROUND: #C90000) ========== -->
+    <!-- ========== SERTIFIKAT ========== -->
+    <!-- FIX: bg dipasang langsung di section ini (bukan cuma di div pembungkus luar),
+         supaya sama persis polanya dengan section banner di halaman Berita yang sudah terbukti tidak ada gap -->
     <section id="sertifikat" class="bg-[#C90000] text-white py-12 sm:py-16 md:py-24">
       <div class="max-w-[1100px] mx-auto px-5 sm:px-8 md:px-10 lg:px-16">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-10 sm:gap-12 md:gap-16 items-start">
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-10 sm:gap-12 md:gap-16 items-start">
-
-          <!-- Certificate 1: SNI -->
-          <div class="flex flex-col items-center text-center space-y-4">
-            <div>
-              <h3 class="text-xl xs:text-2xl sm:text-3xl font-extrabold text-white tracking-widest uppercase">
-                SERTIFIKAT
-              </h3>
-              <p class="text-xs sm:text-sm font-semibold text-white/90 uppercase tracking-wider mt-1">
-                STANDAR NASIONAL INDONESIA
-              </p>
-            </div>
-
-            <!-- Framed Certificate Image -->
-            <div class="w-full max-w-[280px] sm:max-w-[340px] transition-transform duration-300 hover:scale-[1.02]">
-              <img
-                src="/assets/img/sertif1.webp"
-                alt="Sertifikat Standar Nasional Indonesia Kencana"
-                class="w-full h-auto object-contain mx-auto drop-shadow-2xl"
-                loading="lazy"
-              />
-            </div>
-
-            <!-- Download Button -->
-            <div class="pt-2 w-full flex justify-center">
-              <a
-                href="/docs/SERTIFIKAT-SNI-1.pdf"
-                download="Sertifikat-SNI-Kencana.pdf"
-                target="_blank"
-                class="inline-flex items-center justify-center gap-2 bg-[#E32828] hover:bg-white hover:text-[#E32828] text-white border-2 border-white font-extrabold text-xs sm:text-sm px-8 py-3 sm:py-2.5 min-h-[44px] rounded-full transition-all duration-200 shadow-lg active:scale-95 w-full xs:w-auto"
-              >
-                <Download class="w-4 h-4" />
-                <span>DOWNLOAD</span>
-              </a>
-            </div>
-
-            <p class="text-white/90 text-xs sm:text-[13px] max-w-xs leading-relaxed">
-              KENCANA telah memperoleh sertifikat SNI dari Badan Sertifikat SNI.
+        <!-- Certificate 1: SNI -->
+        <div class="flex flex-col items-center text-center space-y-4">
+          <div>
+            <h3 class="text-xl xs:text-2xl sm:text-3xl font-extrabold text-white tracking-widest uppercase">
+              SERTIFIKAT
+            </h3>
+            <p class="text-xs sm:text-sm font-semibold text-white/90 uppercase tracking-wider mt-1">
+              STANDAR NASIONAL INDONESIA
             </p>
           </div>
 
-          <!-- Certificate 2: ISO 9001:2015 -->
-          <div class="flex flex-col items-center text-center space-y-4">
-            <div>
-              <h3 class="text-xl xs:text-2xl sm:text-3xl font-extrabold text-white tracking-widest uppercase">
-                SERTIFIKAT
-              </h3>
-              <p class="text-xs sm:text-sm font-semibold text-white/90 uppercase tracking-wider mt-1">
-                STANDAR MUTU ISO
-              </p>
-            </div>
-
-            <!-- Framed Certificate Image -->
-            <div class="w-full max-w-[280px] sm:max-w-[340px] transition-transform duration-300 hover:scale-[1.02]">
-              <img
-                src="/assets/img/sertif2.webp"
-                alt="Sertifikat ISO 9001:2015 LRQA Kencana"
-                class="w-full h-auto object-contain mx-auto drop-shadow-2xl"
-                loading="lazy"
-              />
-            </div>
-
-            <!-- Download Button -->
-            <div class="pt-2 w-full flex justify-center">
-              <a
-                href="/docs/SERTIFIKAT-ISO.pdf"
-                download="Sertifikat-ISO-Kencana.pdf"
-                target="_blank"
-                class="inline-flex items-center justify-center gap-2 bg-[#E32828] hover:bg-white hover:text-[#E32828] text-white border-2 border-white font-extrabold text-xs sm:text-sm px-8 py-3 sm:py-2.5 min-h-[44px] rounded-full transition-all duration-200 shadow-lg active:scale-95 w-full xs:w-auto"
-              >
-                <Download class="w-4 h-4" />
-                <span>DOWNLOAD</span>
-              </a>
-            </div>
-
-            <p class="text-white/90 text-xs sm:text-[13px] max-w-xs leading-relaxed">
-              PT Kepuh Kencana Arum memberikan jaminan mutu produk melalui standar mutu internasional ISO.
-            </p>
+          <!-- Framed Certificate Image -->
+          <div class="w-full max-w-[280px] sm:max-w-[340px] transition-transform duration-300 hover:scale-[1.02]">
+            <img
+              src="/assets/img/sertif1.webp"
+              alt="Sertifikat Standar Nasional Indonesia Kencana"
+              class="w-full h-auto object-contain mx-auto drop-shadow-2xl"
+              loading="lazy"
+            />
           </div>
 
+          <!-- Download Button -->
+          <div class="pt-2 w-full flex justify-center">
+            <a
+              href="/docs/SERTIFIKAT-SNI-1.pdf"
+              download="Sertifikat-SNI-Kencana.pdf"
+              target="_blank"
+              class="inline-flex items-center justify-center gap-2 bg-[#E32828] hover:bg-white hover:text-[#E32828] text-white border-2 border-white font-extrabold text-xs sm:text-sm px-8 py-3 sm:py-2.5 min-h-[44px] rounded-full transition-all duration-200 shadow-lg active:scale-95 w-full xs:w-auto"
+            >
+              <Download class="w-4 h-4" />
+              <span>DOWNLOAD</span>
+            </a>
+          </div>
+
+          <p class="text-white/90 text-xs sm:text-[13px] max-w-xs leading-relaxed">
+            KENCANA telah memperoleh sertifikat SNI dari Badan Sertifikat SNI.
+          </p>
         </div>
 
+        <!-- Certificate 2: ISO 9001:2015 -->
+        <div class="flex flex-col items-center text-center space-y-4">
+          <div>
+            <h3 class="text-xl xs:text-2xl sm:text-3xl font-extrabold text-white tracking-widest uppercase">
+              SERTIFIKAT
+            </h3>
+            <p class="text-xs sm:text-sm font-semibold text-white/90 uppercase tracking-wider mt-1">
+              STANDAR MUTU ISO
+            </p>
+          </div>
+
+          <!-- Framed Certificate Image -->
+          <div class="w-full max-w-[280px] sm:max-w-[340px] transition-transform duration-300 hover:scale-[1.02]">
+            <img
+              src="/assets/img/sertif2.webp"
+              alt="Sertifikat ISO 9001:2015 LRQA Kencana"
+              class="w-full h-auto object-contain mx-auto drop-shadow-2xl"
+              loading="lazy"
+            />
+          </div>
+
+          <!-- Download Button -->
+          <div class="pt-2 w-full flex justify-center">
+            <a
+              href="/docs/SERTIFIKAT-ISO.pdf"
+              download="Sertifikat-ISO-Kencana.pdf"
+              target="_blank"
+              class="inline-flex items-center justify-center gap-2 bg-[#E32828] hover:bg-white hover:text-[#E32828] text-white border-2 border-white font-extrabold text-xs sm:text-sm px-8 py-3 sm:py-2.5 min-h-[44px] rounded-full transition-all duration-200 shadow-lg active:scale-95 w-full xs:w-auto"
+            >
+              <Download class="w-4 h-4" />
+              <span>DOWNLOAD</span>
+            </a>
+          </div>
+
+          <p class="text-white/90 text-xs sm:text-[13px] max-w-xs leading-relaxed">
+            PT Kepuh Kencana Arum memberikan jaminan mutu produk melalui standar mutu internasional ISO.
+          </p>
+        </div>
+
+      </div>
       </div>
     </section>
 
 
     <!-- ========== PRE-FOOTER BANNER: MEMBANGUN NEGERI BERSAMA KENCANA ========== -->
-    <section class="w-full bg-[#C90000] overflow-hidden leading-none">
+    <section class="w-full bg-[#C90000] overflow-hidden leading-none block m-0 p-0">
       <img
         src="/assets/img/prefoot.png"
         alt="Membangun Negeri Bersama KENCANA"
-        class="w-full h-auto object-cover block"
+        class="w-full h-auto object-cover block m-0 p-0"
         loading="lazy"
       />
     </section>
