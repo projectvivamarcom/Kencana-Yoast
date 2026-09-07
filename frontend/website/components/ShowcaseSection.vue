@@ -44,60 +44,61 @@ const trophies: TrophyItem[] = [
 </script>
 
 <template>
-  <div class="w-full space-y-0 overflow-hidden font-sans">
-    <!-- 1. "Proyek Roll On Site" Section with YouTube Background Video -->
+    <div class="w-full space-y-0 overflow-hidden font-sans">
+      <!-- 1. "Proyek Roll On Site" Section with YouTube Background Video -->
     <section 
-      id="roll-on-site"
-      class="relative py-16 sm:py-24 lg:py-28 bg-slate-950 text-white overflow-hidden min-h-[540px] sm:min-h-[620px] flex items-center select-none"
-    >
-      <!-- Background YouTube Video (Autoplay, Loop, Mute) -->
-      <div class="absolute inset-0 overflow-hidden pointer-events-none z-0">
-        <iframe
-          class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[180%] sm:w-[135%] h-[180%] sm:h-[135%] object-cover pointer-events-none opacity-85"
-          src="https://www.youtube-nocookie.com/embed/JKPQ9NDGy8Q?autoplay=1&mute=1&loop=1&playlist=JKPQ9NDGy8Q&controls=0&showinfo=0&rel=0&modestbranding=1&playsinline=1&enablejsapi=1&iv_load_policy=3&disablekb=1"
-          title="Proyek Roll On Site Video Kencana"
-          frameborder="0"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-          allowfullscreen
-        ></iframe>
-        <!-- Contrast Overlay -->
-        <div class="absolute inset-0 bg-black/25 sm:bg-black/20"></div>
-      </div>
+    id="roll-on-site"
+    class="relative py-10 sm:py-14 lg:py-16 bg-slate-950 text-white overflow-hidden min-h-[380px] sm:min-h-[420px] flex items-end select-none"
+  >
+  <!-- Background YouTube Video (Autoplay, Loop, Mute) -->
+  <div class="absolute inset-0 overflow-hidden pointer-events-none z-0">
+    <iframe
+      class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none opacity-85"
+      style="width: 100vw; height: 56.25vw; min-height: 100%; min-width: 177.78vh;"
+      src="https://www.youtube-nocookie.com/embed/JKPQ9NDGy8Q?autoplay=1&mute=1&loop=1&playlist=JKPQ9NDGy8Q&controls=0&showinfo=0&rel=0&modestbranding=1&playsinline=1&enablejsapi=1&iv_load_policy=3&disablekb=1"
+      title="Proyek Roll On Site Video Kencana"
+      frameborder="0"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+      allowfullscreen
+    ></iframe>
+    <!-- Contrast Overlay -->
+    <div class="absolute inset-0 bg-black/25 sm:bg-black/20"></div>
+  </div>
 
-      <!-- Overlaid Pill Box -->
-      <div class="relative z-10 max-w-[1100px] w-full mx-auto px-4 sm:px-6">
-        <div class="border-2 sm:border-[3px] border-white rounded-[32px] sm:rounded-[48px] p-6 sm:p-10 lg:p-12 bg-black/25 backdrop-blur-[2px] flex flex-col lg:flex-row items-center justify-between gap-8 lg:gap-10 shadow-2xl">
-          <!-- Text Left -->
-          <div class="space-y-4 max-w-lg text-left">
-            <h2 class="text-3xl sm:text-4xl lg:text-[42px] font-extrabold text-white tracking-tight leading-tight drop-shadow-md">
-              Proyek Roll On Site
-            </h2>
-            <p class="text-xs sm:text-[14px] text-white/95 leading-relaxed font-normal drop-shadow-sm">
-              Atap yang digunakan untuk Roll On Site diproduksi secara langsung di lokasi proyek, sehingga memberikan efisiensi bagi customer, baik dari segi biaya maupun waktu dalam pemasangan atap.
-            </p>
-            <div class="pt-2">
-              <a 
-                href="https://www.youtube.com/watch?v=JKPQ9NDGy8Q"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="inline-block px-7 py-2.5 rounded-full bg-white hover:bg-slate-100 text-slate-900 font-bold text-xs sm:text-sm shadow-lg transition-all transform hover:scale-105"
-              >
-                Selengkapnya
-              </a>
-            </div>
-          </div>
-
-          <!-- Machine & Crew Image Right -->
-          <div class="w-full lg:w-auto max-w-[400px] rounded-2xl overflow-hidden shadow-2xl shrink-0 border border-white/20">
-            <img 
-              src="/images/general/mask-roll-on-site.png" 
-              alt="Proyek Roll On Site Kencana" 
-              class="w-full h-auto object-cover rounded-2xl"
-            />
+    <!-- Overlaid Pill Box -->
+    <div class="relative z-10 max-w-[1000px] w-full mx-auto px-4 sm:px-6 pb-4 sm:pb-6">
+      <div class="border-2 border-white rounded-[20px] sm:rounded-[28px] p-5 sm:p-6 lg:p-7 bg-black/25 backdrop-blur-[2px] flex flex-col lg:flex-row items-center justify-between gap-5 lg:gap-8 shadow-2xl">
+        <!-- Text Left -->
+        <div class="space-y-2.5 max-w-lg text-left">
+          <h2 class="text-2xl sm:text-3xl lg:text-[32px] font-extrabold text-white tracking-tight leading-tight drop-shadow-md">
+            Proyek Roll On Site
+          </h2>
+          <p class="text-xs sm:text-[13px] text-white/95 leading-relaxed font-normal drop-shadow-sm">
+            Atap yang digunakan untuk Roll On Site diproduksi secara langsung di lokasi proyek, sehingga memberikan efisiensi bagi customer, baik dari segi biaya maupun waktu dalam pemasangan atap.
+          </p>
+          <div class="pt-1">
+            <a 
+              href="https://www.youtube.com/watch?v=JKPQ9NDGy8Q"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-block px-6 py-2 rounded-full bg-white hover:bg-slate-100 text-slate-900 font-bold text-xs shadow-lg transition-all transform hover:scale-105"
+            >
+              Selengkapnya
+            </a>
           </div>
         </div>
+
+        <!-- Machine & Crew Image Right -->
+        <div class="w-full lg:w-auto max-w-[300px] rounded-xl overflow-hidden shadow-2xl shrink-0 border border-white/20">
+          <img 
+            src="/images/general/mask-roll-on-site.png" 
+            alt="Proyek Roll On Site Kencana" 
+            class="w-full h-auto object-cover rounded-xl"
+          />
+        </div>
       </div>
-    </section>
+    </div>
+  </section>
 
     <!-- 2. "Penghargaan produk KENCANA®" (5 Trophies Grid Display) -->
     <section class="py-16 sm:py-24 bg-white border-b border-slate-100">
@@ -114,33 +115,43 @@ const trophies: TrophyItem[] = [
           />
         </div>
 
-        <!-- 5 Trophies Grid: individual PNG per piala + teks di bawahnya -->
-        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-6 sm:gap-8 items-start">
-          <div
-            v-for="trophy in trophies"
-            :key="trophy.id"
-            class="flex flex-col items-center text-center group"
-          >
-            <!-- Trophy Image -->
-            <div class="w-full h-52 sm:h-60 lg:h-72 flex items-center justify-center p-2 mb-4">
-              <img
-                :src="trophy.image"
-                :alt="trophy.title"
-                class="max-h-full max-w-full object-contain drop-shadow-sm transition-transform duration-300 group-hover:scale-105"
-                loading="lazy"
-              />
-            </div>
-            <!-- Text di bawah piala -->
-            <div class="w-full text-center space-y-1 px-2">
-              <h4 class="text-xs sm:text-sm font-bold text-slate-800 leading-snug">
-                {{ trophy.title }}
-              </h4>
-              <p v-if="trophy.subtitle" class="text-[11px] sm:text-xs text-slate-500 font-medium leading-snug">
-                {{ trophy.subtitle }}
-              </p>
-            </div>
-          </div>
-        </div>
+  <!-- 5 Trophies Grid -->
+<div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-6 sm:gap-8 items-start">
+  <div
+    v-for="trophy in trophies"
+    :key="trophy.id"
+    class="relative flex flex-col items-center text-center group"
+  >
+    <!-- Trophy Image -->
+    <div class="w-full h-48 sm:h-56 lg:h-64 flex items-center justify-center p-2 mb-3">
+      <img
+        :src="trophy.image"
+        :alt="trophy.title"
+        class="max-h-full max-w-full object-contain drop-shadow-md transition-transform duration-300 group-hover:scale-105"
+        loading="lazy"
+      />
+    </div>
+
+    <!-- Hover Tooltip Popup -->
+    <div class="pointer-events-none absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-52 opacity-0 scale-95 group-hover:opacity-100 group-hover:scale-100 transition-all duration-200 z-20">
+      <div class="bg-slate-900 text-white rounded-lg px-3.5 py-2.5 shadow-xl text-left">
+        <p class="text-[11px] font-bold leading-snug">{{ trophy.title }}</p>
+        <p v-if="trophy.subtitle" class="text-[10px] text-white/70 leading-snug mt-0.5">{{ trophy.subtitle }}</p>
+      </div>
+      <div class="absolute top-full left-1/2 -translate-x-1/2 -mt-1 w-2.5 h-2.5 bg-slate-900 rotate-45"></div>
+    </div>
+
+    <!-- Text di bawah piala (dikecilkan, jadi keterangan pendukung) -->
+    <div class="w-full text-center space-y-0.5 px-2">
+      <h4 class="text-[11px] sm:text-xs font-medium text-slate-500 leading-snug">
+        {{ trophy.title }}
+      </h4>
+      <p v-if="trophy.subtitle" class="text-[10px] sm:text-[11px] text-slate-400 font-normal leading-snug">
+        {{ trophy.subtitle }}
+      </p>
+    </div>
+  </div>
+</div>
       </div>
     </section>
 

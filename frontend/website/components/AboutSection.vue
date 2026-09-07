@@ -148,58 +148,47 @@ const pillars = [
             class="flex flex-col items-start text-left"
           >
 
-            <!-- ===================== -->
-            <!-- LARGE ICON -->
-            <!-- ===================== -->
-            <div
-              class="mb-4 flex
-                     h-[110px] w-[110px]
-                     items-center justify-start
-                     sm:h-[120px] sm:w-[120px]
-                     lg:h-[130px] lg:w-[130px]"
-            >
-              <img
-                :src="p.icon"
-                :alt="p.title"
-                class="block h-full w-full
-                       object-contain object-left"
-              />
-            </div>
-
-
-            <!-- ===================== -->
-            <!-- TITLE -->
-            <!-- ===================== -->
-            <h3
-              class="mb-2
-                     text-lg font-bold
-                     leading-tight
-                     tracking-wide
-                     text-slate-900
-                     sm:text-xl"
-            >
-              {{ p.title }}
-            </h3>
-
-
-            <!-- ===================== -->
-            <!-- DESCRIPTION -->
-            <!-- ===================== -->
-            <div
-              class="max-w-[275px]
-                     space-y-2
-                     text-[13px]
-                     leading-[1.6]
-                     text-slate-600
-                     sm:text-[14px]"
-            >
-              <p
-                v-for="(desc, dIdx) in p.descriptions"
-                :key="dIdx"
+           <!-- LARGE ICON -->
+              <div
+                class="mb-3 flex
+                      h-[72px] w-[72px]
+                      items-center justify-start
+                      sm:h-[82px] sm:w-[82px]
+                      lg:h-[92px] lg:w-[92px]"
               >
-                {{ desc }}
-              </p>
-            </div>
+                <img
+                  :src="p.icon"
+                  :alt="p.title"
+                  class="block h-full w-full
+                        object-contain object-left"
+                />
+              </div>
+
+              <!-- TITLE -->
+              <h3
+                class="mb-1.5
+                      text-base font-bold
+                      leading-tight
+                      tracking-wide
+                      text-slate-900
+                      sm:text-lg"
+              >
+                {{ p.title }}
+              </h3>
+
+              <!-- DESCRIPTION -->
+              <div
+                class="max-w-[260px]
+                      space-y-1.5
+                      text-xs
+                      leading-[1.55]
+                      text-slate-600
+                      sm:text-[13px]"
+              >
+                <p v-for="(desc, dIdx) in p.descriptions" :key="dIdx">
+                  {{ desc }}
+                </p>
+              </div>
 
           </div>
 
