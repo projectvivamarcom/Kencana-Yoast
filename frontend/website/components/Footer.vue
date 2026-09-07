@@ -73,8 +73,9 @@ const subscribe = () => {
               <p class="font-semibold text-white">PT Kencana Maju Bersama</p>
               <div class="flex items-start space-x-2 pt-0.5">
                 <MapPin class="w-3.5 h-3.5 mt-0.5 shrink-0" />
-                <span>JL. Bubutan 127-135 Surabaya</span>
-              </div>
+                <a href="https://www.google.com/maps/place/Gedung+KENCANA/@-7.2459844,112.7341673,17z/data=!4m15!1m8!3m7!1s0x2dd7f96f81e616a1:0x578107d6bd84db1!2sGedung+KENCANA!8m2!3d-7.2459844!4d112.7367422!10e1!16s%2Fg%2F11pb1rsskq!3m5!1s0x2dd7f96f81e616a1:0x578107d6bd84db1!8m2!3d-7.2459844!4d112.7367422!16s%2Fg%2F11pb1rsskq?entry=ttu&g_ep=EgoyMDI2MDkwMi4wIKXMDSoASAFQAw%3D%3D" target="_blank" class="hover:underline font-medium">
+                  Jl.Bubutan No.127-135 Surabaya
+                </a>              </div>
               <div class="flex items-center space-x-2">
                 <Phone class="w-3.5 h-3.5 shrink-0" />
                 <span>031-9921-0000</span>
@@ -84,6 +85,7 @@ const subscribe = () => {
                 <a href="https://wa.me/6281131158000" target="_blank" class="hover:underline font-medium">
                   0811-3115-8000
                 </a>
+                
               </div>
               <div class="flex items-center space-x-2">
                 <Mail class="w-3.5 h-3.5 shrink-0" />

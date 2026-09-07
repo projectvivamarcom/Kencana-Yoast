@@ -99,7 +99,7 @@ const toggleSortOrder = () => {
 
         <!-- Subjudul: statis & terpusat di HP kecil, absolute di sm ke atas -->
         <p class="relative z-10 mt-3 text-xs xs:text-sm text-white/90 leading-snug text-center
-                  sm:absolute sm:mt-0 sm:right-6 md:right-10 lg:right-16 sm:bottom-8 md:bottom-10 sm:text-sm md:text-base sm:text-right drop-shadow-sm">
+                  sm:absolute sm:mt-0 sm:right-6 md:right-10 lg:right-16 sm:bottom-16 md:bottom-20 lg:bottom-24 sm:text-sm md:text-base sm:text-right drop-shadow-sm">
           Temukan berita<br />terbaru dari kami
         </p>
 
