@@ -27,10 +27,10 @@ const toggleDropdown = (name: string) => {
 }
 
 const perusahaanItems = [
-  { name: 'Profil Perusahaan', href: '/perusahaan' },
-  { name: 'Sejarah Singkat', href: '/perusahaan#sejarah' },
-  { name: 'Visi & Misi', href: '/perusahaan#visi-misi' },
-  { name: 'Keunggulan Produk', href: '/perusahaan#keunggulan' },
+  { name: 'Profil Perusahaan', href: '/about' },
+  { name: 'Sejarah Singkat', href: '/about#SejarahSingkat' },
+  { name: 'Visi & Misi', href: '/about#visi-misi' },
+  { name: 'Keunggulan Produk', href: '/about#keunggulan' },
   { name: 'CABANG Kencana', href: '/branches' },
   { name: 'Karir', href: '/karir' },
   { name: 'KENCANA Store', href: 'https://kencanaindonesia.co.id/kencana-store', external: true }

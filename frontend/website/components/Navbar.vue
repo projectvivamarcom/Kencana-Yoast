@@ -6,7 +6,7 @@ const isMobileOpen = ref(false)
 
 const navLinks = [
   { name: 'Beranda', path: '/' },
-  { name: 'Tentang Kami', path: '/about' },
+  { name: 'Perusahaan', path: '/about' },
   { name: 'Produk SNI', path: '/products' },
   { name: 'Artikel & Edukasi', path: '/articles' },
   { name: 'Karir', path: '/careers' },
