@@ -253,7 +253,7 @@ const toggleSortOrder = () => {
   <!-- ========== PRE-FOOTER BANNER: MEMBANGUN NEGERI BERSAMA KENCANA ========== -->
     <section class="w-full bg-[#C90000] overflow-hidden leading-none block">
       <img
-        src="/images/general/banner-membangun-negeri.png"
+        src="/assets/img/prefoot.png"
         alt="Membangun Negeri Bersama KENCANA"
         class="w-full h-auto object-cover block"
         loading="lazy"
