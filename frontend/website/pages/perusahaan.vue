@@ -103,39 +103,52 @@ const keunggulanPillars = [
 <template>
   <div class="font-sans bg-white overflow-hidden">
 
-    <!-- ========== HERO SECTION ========== -->
-    <section class="relative bg-neutral-900 overflow-hidden">
-      <div class="relative w-full min-h-[540px] sm:min-h-[590px] lg:min-h-[580px] flex items-center">
-        <!-- Hero Background Image -->
-        <img
-          src="/assets/img/Group-48096996.png"
-          alt="Profil Perusahaan PT Kencana Maju Bersama"
-          class="absolute inset-0 w-full h-full object-cover object-[center_35%]"
-        />
-        <!-- Subtle gradient overlay on the left for contrast -->
-        <div class="absolute inset-0 bg-gradient-to-r from-black/80 via-black/40 to-transparent"></div>
+<!-- ========== HERO SECTION ========== -->
+<section class="relative bg-neutral-900 overflow-hidden group/hero">
+  <div class="relative w-full min-h-[520px] sm:min-h-[580px] lg:min-h-[640px] flex items-center">
+    <!-- Hero Background Image -->
+    <img
+      src="/assets/img/Group-48096996.png"
+      alt="Profil Perusahaan PT Kencana Maju Bersama"
+      class="absolute inset-0 w-full h-full object-cover object-center group-hover/hero:scale-105 transition-transform duration-700 ease-out"
+    />
+    <!-- Subtle gradient overlay on the left for contrast -->
+    <div class="absolute inset-0 bg-gradient-to-r from-black/60 via-black/20 to-transparent"></div>
 
-        <!-- Hero Content Overlay -->
-        <div class="relative z-10 w-full max-w-[1340px] mx-auto px-6 sm:px-10 lg:px-16 pt-12 pb-24">
-          <div class="max-w-xl text-white">
-            <h1 class="text-4xl sm:text-5xl lg:text-[54px] font-extrabold text-white leading-[1.08] tracking-tight mb-3 drop-shadow-md">
-              Profil<br />Perusahaan
-            </h1>
-            <p class="text-xs sm:text-sm lg:text-base font-bold text-white uppercase tracking-[0.2em] drop-shadow">
-              PT KENCANA MAJU BERSAMA
-            </p>
-          </div>
-        </div>
-
-        <!-- Layered Bottom Angled Chevron -->
-        <div class="absolute -bottom-1 left-0 right-0 w-full pointer-events-none z-20 overflow-hidden">
-          <svg viewBox="0 0 1440 80" fill="none" preserveAspectRatio="none" class="w-full h-10 sm:h-14 lg:h-16 block">
-            <path d="M0,80 L0,25 L720,65 L1440,25 L1440,80 Z" fill="rgba(255,255,255,0.45)" />
-            <path d="M0,80 L0,45 L720,80 L1440,45 L1440,80 Z" fill="#FFFFFF" />
-          </svg>
-        </div>
+    <!-- Hero Content Overlay -->
+    <div class="relative z-10 w-full max-w-[1340px] mx-auto px-6 sm:px-10 lg:px-16 pt-12 pb-24">
+      <div class="max-w-xl text-white">
+        <h1 class="hero-anim hero-anim-1 text-4xl sm:text-5xl lg:text-[54px] font-extrabold text-white leading-[1.08] tracking-tight mb-3 drop-shadow-md">
+          Profil<br />Perusahaan
+        </h1>
+        <p class="hero-anim hero-anim-2 text-xs sm:text-sm lg:text-base font-bold text-white uppercase tracking-[0.2em] drop-shadow">
+          PT KENCANA MAJU BERSAMA
+        </p>
       </div>
-    </section>
+    </div>
+
+    <!-- Straight Layered Diagonal V-Cut Divider (bottom of hero) -->
+    <div class="absolute -bottom-1 left-0 right-0 w-full pointer-events-none z-20 overflow-hidden h-14 sm:h-20 lg:h-28">
+      <svg
+        viewBox="0 0 1440 120"
+        fill="none"
+        preserveAspectRatio="none"
+        class="w-full h-full block"
+      >
+        <!-- Background subtle translucent layer -->
+        <path
+          d="M0,120 L0,20 L720,95 L1440,20 L1440,120 Z"
+          fill="rgba(255,255,255,0.45)"
+        />
+        <!-- Foreground solid white layer -->
+        <path
+          d="M0,120 L0,55 L720,120 L1440,55 L1440,120 Z"
+          fill="#FFFFFF"
+        />
+      </svg>
+    </div>
+  </div>
+</section>
 
 
     <!-- ========== BREADCRUMB ========== -->
@@ -219,71 +232,78 @@ const keunggulanPillars = [
     </section>
 
 
-    <!-- ========== VISI & MISI (TWO ROUNDED CARDS) ========== -->
-    <section id="visi-misi" class="pt-4 pb-10 sm:pb-16 bg-white">
-      <div class="max-w-[1340px] mx-auto px-6 sm:px-10 lg:px-16">
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+<!-- ========== VISI & MISI (COMPACT, DIVIDED-LIST STYLE) ========== -->
+<section id="visi-misi" class="pt-4 pb-10 sm:pb-16 bg-white">
+  <div class="max-w-[1340px] mx-auto px-6 sm:px-10 lg:px-16">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
 
-          <!-- Card 1: VISI -->
-          <div class="relative min-h-[360px] sm:min-h-[420px] lg:min-h-[460px] rounded-2xl sm:rounded-3xl overflow-hidden shadow-xl flex flex-col justify-between p-6 sm:p-8 lg:p-10 group">
-            <img
-              src="/assets/img/header-photo1-1.webp"
-              alt="Visi PT Kencana Maju Bersama"
-              class="absolute inset-0 w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700"
-            />
-            <!-- Dark gradient at top & bottom for text readability -->
-            <div class="absolute inset-0 bg-gradient-to-b from-black/60 via-transparent to-black/80"></div>
+      <!-- VISI: kartu foto, compact -->
+      <div class="lg:col-span-5 relative rounded-2xl overflow-hidden shadow-lg group min-h-[320px] sm:min-h-[360px]">
+        <img
+          src="/assets/img/visi.jpeg"
+          alt="Visi PT Kencana Maju Bersama"
+          class="absolute inset-0 w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700"
+        />
+        <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-black/35"></div>
 
-            <div class="relative z-10">
-              <h3 class="text-3xl sm:text-4xl lg:text-5xl font-medium text-white tracking-normal drop-shadow-sm">
-                Visi
-              </h3>
-            </div>
+        <div class="relative z-10 h-full flex flex-col justify-between p-6 sm:p-8 lg:p-10">
+          <span class="inline-flex items-center gap-2 text-white/75 text-[11px] sm:text-xs font-semibold uppercase tracking-[0.14em]">
+            <span class="w-5 h-[2px] bg-[#E4231C]"></span>
+            Visi Perusahaan
+          </span>
 
-            <div class="relative z-10">
-              <p class="text-white text-sm sm:text-base lg:text-[17px] font-normal leading-relaxed drop-shadow-md max-w-sm">
-                Menjadi perusahaan distribusi bahan bangunan terbesar di Indonesia
-              </p>
-            </div>
-          </div>
-
-          <!-- Card 2: MISI -->
-          <div class="relative min-h-[360px] sm:min-h-[420px] lg:min-h-[460px] rounded-2xl sm:rounded-3xl overflow-hidden shadow-xl flex flex-col justify-start p-6 sm:p-8 lg:p-10 group">
-            <img
-              src="/assets/img/misi.png"
-              alt="Misi PT Kencana Maju Bersama"
-              class="absolute inset-0 w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700"
-            />
-            <!-- Dark overlay for list contrast -->
-            <div class="absolute inset-0 bg-black/45"></div>
-
-            <div class="relative z-10">
-              <h3 class="text-3xl sm:text-4xl lg:text-5xl font-medium text-white tracking-normal drop-shadow-sm mb-6 sm:mb-8">
-                Misi
-              </h3>
-              <ol class="space-y-3 sm:space-y-3.5 text-white text-xs sm:text-sm lg:text-[15px] font-normal leading-relaxed drop-shadow-md max-w-md">
-                <li v-for="(misi, i) in misiList" :key="i">
-                  {{ i + 1 }}. {{ misi }}
-                </li>
-              </ol>
-            </div>
-          </div>
-
+         <h3 class="text-lg sm:text-xl lg:text-[22px] font-semibold text-white leading-[1.45] tracking-[-0.005em] max-w-[240px] drop-shadow-sm">
+          Menjadi perusahaan distribusi bahan bangunan terbesar di Indonesia
+        </h3>
         </div>
       </div>
-    </section>
 
+      <!-- MISI: panel terang, divided list -->
+      <div class="lg:col-span-7 rounded-2xl bg-[#F7F5F2] border border-black/5 p-6 sm:p-8 lg:p-10 flex flex-col justify-center">
+        <span class="inline-flex items-center gap-2 text-[#1A1A1A]/60 text-[11px] sm:text-xs font-semibold uppercase tracking-[0.14em] mb-6">
+          <span class="w-5 h-[2px] bg-[#E4231C]"></span>
+          Misi Perusahaan
+        </span>
 
-    <!-- ========== TRANSITION DIVIDER: WHITE TO RED (V-SHAPED WEDGE) ========== -->
-    <div class="w-full overflow-hidden leading-none -mb-1">
-      <svg viewBox="0 0 1440 70" fill="none" preserveAspectRatio="none" class="w-full h-10 sm:h-16 lg:h-20 block">
-        <path d="M0,0 L720,70 L1440,0 L1440,70 L0,70 Z" fill="#E3000F" />
+        <ol class="divide-y divide-black/10">
+          <li
+            v-for="(misi, i) in misiList"
+            :key="i"
+            class="flex items-start gap-4 py-4 first:pt-0 last:pb-0"
+          >
+            <span class="text-lg lg:text-xl font-bold text-[#E4231C] tabular-nums tracking-tight shrink-0 w-8">
+              {{ String(i + 1).padStart(2, '0') }}
+            </span>
+            <p class="text-[#1A1A1A] text-sm lg:text-[15px] font-medium leading-relaxed pt-0.5">
+              {{ misi }}
+            </p>
+          </li>
+        </ol>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+    <!-- ========== TRANSITION DIVIDER: WHITE TO RED (SHARP V-WEDGE) ========== -->
+    <div class="relative w-full overflow-hidden leading-none -mb-1">
+      <svg
+        viewBox="0 0 1440 120"
+        fill="none"
+        preserveAspectRatio="none"
+        class="w-full h-14 sm:h-20 lg:h-28 block"
+      >
+        <!-- Base Red Chevron Polygon -->
+        <path d="M0,0 L720,120 L1440,0 L1440,120 L0,120 Z" fill="#dc0404" />
+        <!-- Subtle Top Darker Red Wings for dimension -->
+        <path d="M0,0 L720,120 L0,25 Z" fill="rgba(0,0,0,0.12)" />
+        <path d="M1440,0 L720,120 L1440,25 Z" fill="rgba(0,0,0,0.12)" />
       </svg>
     </div>
 
 
-    <!-- ========== NILAI-NILAI PERUSAHAAN (RED BACKGROUND) ========== -->
-    <section id="nilai" class="bg-[#E3000F] text-white pt-4 pb-16 sm:pb-24">
+    <!-- ========== NILAI-NILAI PERUSAHAAN (RED BACKGROUND: #dc0404) ========== -->
+    <section id="nilai" class="bg-[#dc0404] text-white pt-4 pb-16 sm:pb-24">
       <div class="max-w-[1340px] mx-auto px-6 sm:px-10 lg:px-16">
 
         <!-- Heading -->
@@ -293,19 +313,19 @@ const keunggulanPillars = [
           </h2>
         </div>
 
-        <!-- 5 Value Cards with Outline Borders -->
+        <!-- 5 Value Cards with Outline Borders (transparent bg, white border on hover only) -->
         <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-5 sm:gap-6">
           <div
             v-for="nilai in nilaiPerusahaan"
             :key="nilai.judul"
-            class="border border-amber-400/80 hover:border-white rounded-xl p-4 sm:p-5 flex flex-col justify-between h-full bg-red-600/20 backdrop-blur-xs transition-colors duration-300 shadow-sm"
+            class="border border-transparent hover:border-white rounded-xl p-4 sm:p-5 flex flex-col justify-start h-full transition-all duration-300 ease-out"
           >
-            <!-- Trapezoid Header Badge Image -->
-            <div class="mb-5 flex justify-center">
+            <!-- Trapezoid Header Badge Image (fixed height wrapper for alignment) -->
+            <div class="mb-5 h-[110px] flex justify-center items-center">
               <img
                 :src="nilai.img"
                 :alt="nilai.judul"
-                class="w-full max-w-[210px] h-auto object-contain hover:scale-105 transition-transform duration-300"
+                class="max-w-[160px] max-h-full w-auto h-auto object-contain hover:scale-105 transition-transform duration-300"
               />
             </div>
 
@@ -326,8 +346,8 @@ const keunggulanPillars = [
     </section>
 
 
-    <!-- ========== KEUNGGULAN PRODUK (RED BACKGROUND) ========== -->
-    <section id="keunggulan" class="bg-[#E3000F] text-white pt-6 pb-16 sm:pb-24 border-t border-white/10">
+    <!-- ========== KEUNGGULAN PRODUK (RED BACKGROUND: #dc0404) ========== -->
+    <section id="keunggulan" class="bg-[#dc0404] text-white pt-6 pb-16 sm:pb-24">
       <div class="max-w-[1340px] mx-auto px-6 sm:px-10 lg:px-16">
 
         <!-- Left Subtitle -->
@@ -348,7 +368,7 @@ const keunggulanPillars = [
         <div class="flex justify-center items-center my-6 sm:my-10">
           <div class="relative max-w-[680px] w-full px-4">
             <img
-              src="/assets/img/ceiling.webp"
+              src="/images/general/keunggulan-produk-transparent.png"
               alt="Keunggulan Produk Atap Baja Ringan Kencana Bergaransi 20 Tahun"
               class="w-full h-auto object-contain mx-auto drop-shadow-[0_20px_35px_rgba(0,0,0,0.35)] hover:scale-105 transition-transform duration-500"
             />
@@ -375,8 +395,8 @@ const keunggulanPillars = [
     </section>
 
 
-    <!-- ========== SERTIFIKAT (RED BACKGROUND, TWO FRAMED CERTIFICATES) ========== -->
-    <section id="sertifikat" class="bg-[#E3000F] text-white py-16 sm:py-24 border-t border-white/10">
+    <!-- ========== SERTIFIKAT (DEEP CRIMSON BACKGROUND: #C90000) ========== -->
+    <section id="sertifikat" class="bg-[#C90000] text-white py-16 sm:py-24">
       <div class="max-w-[1100px] mx-auto px-6 sm:px-10 lg:px-16">
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-12 sm:gap-16 items-start">
@@ -384,11 +404,11 @@ const keunggulanPillars = [
           <!-- Certificate 1: SNI -->
           <div class="flex flex-col items-center text-center space-y-4">
             <div>
-              <h3 class="text-lg sm:text-xl font-extrabold text-white tracking-widest uppercase">
+              <h3 class="text-2xl sm:text-3xl font-extrabold text-white tracking-widest uppercase">
                 SERTIFIKAT
               </h3>
-              <p class="text-xs sm:text-sm font-semibold text-white/90 uppercase tracking-wide mt-0.5">
-                SNI (STANDAR NASIONAL INDONESIA)
+              <p class="text-xs sm:text-sm font-semibold text-white/90 uppercase tracking-wider mt-1">
+                STANDAR NASIONAL INDONESIA
               </p>
             </div>
 
@@ -407,26 +427,26 @@ const keunggulanPillars = [
                 href="/docs/SERTIFIKAT-SNI-1.pdf"
                 download="Sertifikat-SNI-Kencana.pdf"
                 target="_blank"
-                class="inline-flex items-center gap-2 bg-[#E3000F] hover:bg-white hover:text-[#E3000F] text-white border-2 border-white font-extrabold text-xs sm:text-sm px-8 py-2 rounded-full transition-all duration-200 shadow-lg active:scale-95"
+                class="inline-flex items-center gap-2 bg-[#E32828] hover:bg-white hover:text-[#E32828] text-white border-2 border-white font-extrabold text-xs sm:text-sm px-8 py-2.5 rounded-full transition-all duration-200 shadow-lg active:scale-95"
               >
                 <Download class="w-4 h-4" />
                 <span>DOWNLOAD</span>
               </a>
             </div>
 
-            <p class="text-white/85 text-xs max-w-xs leading-relaxed">
-              Sertifikat resmi Standar Nasional Indonesia menjamin ketahanan, presisi dimensi, dan kualitas baja ringan Kencana.
+            <p class="text-white/90 text-xs sm:text-[13px] max-w-xs leading-relaxed">
+              KENCANA telah memperoleh sertifikat SNI dari Badan Sertifikat SNI.
             </p>
           </div>
 
           <!-- Certificate 2: ISO 9001:2015 -->
           <div class="flex flex-col items-center text-center space-y-4">
             <div>
-              <h3 class="text-lg sm:text-xl font-extrabold text-white tracking-widest uppercase">
+              <h3 class="text-2xl sm:text-3xl font-extrabold text-white tracking-widest uppercase">
                 SERTIFIKAT
               </h3>
-              <p class="text-xs sm:text-sm font-semibold text-white/90 uppercase tracking-wide mt-0.5">
-                ISO 9001:2015
+              <p class="text-xs sm:text-sm font-semibold text-white/90 uppercase tracking-wider mt-1">
+                STANDAR MUTU ISO
               </p>
             </div>
 
@@ -445,15 +465,15 @@ const keunggulanPillars = [
                 href="/docs/SERTIFIKAT-ISO.pdf"
                 download="Sertifikat-ISO-Kencana.pdf"
                 target="_blank"
-                class="inline-flex items-center gap-2 bg-[#E3000F] hover:bg-white hover:text-[#E3000F] text-white border-2 border-white font-extrabold text-xs sm:text-sm px-8 py-2 rounded-full transition-all duration-200 shadow-lg active:scale-95"
+                class="inline-flex items-center gap-2 bg-[#E32828] hover:bg-white hover:text-[#E32828] text-white border-2 border-white font-extrabold text-xs sm:text-sm px-8 py-2.5 rounded-full transition-all duration-200 shadow-lg active:scale-95"
               >
                 <Download class="w-4 h-4" />
                 <span>DOWNLOAD</span>
               </a>
             </div>
 
-            <p class="text-white/85 text-xs max-w-xs leading-relaxed">
-              Sertifikasi sistem manajemen mutu internasional Lloyd's Register (LRQA) menjamin kepuasan dan konsistensi pasokan produk.
+            <p class="text-white/90 text-xs sm:text-[13px] max-w-xs leading-relaxed">
+              PT Kepuh Kencana Arum memberikan jaminan mutu produk melalui standar mutu internasional ISO.
             </p>
           </div>
 
@@ -464,15 +484,14 @@ const keunggulanPillars = [
 
 
     <!-- ========== PRE-FOOTER BANNER: MEMBANGUN NEGERI BERSAMA KENCANA ========== -->
-    <section class="relative w-full overflow-hidden bg-red-950">
-      <div class="relative w-full h-36 sm:h-48 lg:h-60 flex items-center justify-center">
-        <img
-          src="/assets/img/bangunkencana.png"
-          alt="Membangun Negeri Bersama KENCANA"
-          class="absolute inset-0 w-full h-full object-cover object-center"
-        />
-      </div>
+    <section class="w-full bg-[#C90000] overflow-hidden leading-none">
+      <img
+        src="/images/general/banner-membangun-negeri.png"
+        alt="Membangun Negeri Bersama KENCANA"
+        class="w-full h-auto object-cover block"
+      />
     </section>
 
   </div>
 </template>
+

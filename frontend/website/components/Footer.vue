@@ -19,8 +19,11 @@ const subscribe = () => {
 
 <template>
   <footer class="w-full font-sans">
-    <!-- 1. Red Main Footer Container (Exact Match to Screenshot 4) -->
-    <div class="bg-[#E31E24] text-white py-14 px-6 sm:px-10 lg:px-16">
+    <!-- 1. Red Main Footer Container with Official 188deg Gradient -->
+    <div 
+      class="text-white py-14 px-6 sm:px-10 lg:px-16"
+      style="background: linear-gradient(188deg, #FF0909 0%, #7C0000 100%);"
+    >
       <div class="max-w-[1300px] mx-auto space-y-12">
         <!-- Top Row: Logo Kencana + Mascot Left, Newsletter Subscribe Right -->
         <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8 pb-10 border-b border-white/20">
@@ -178,8 +181,8 @@ const subscribe = () => {
       </div>
     </div>
 
-    <!-- 2. Dark Bottom Copyright Bar (Exact Match to Screenshot 4) -->
-    <div class="bg-[#18181B] text-white/80 py-4 px-6 sm:px-10 lg:px-16 text-xs select-none">
+    <!-- 2. Solid Black Bottom Copyright Bar (Exact Match to Live Site) -->
+    <div class="bg-black text-white/90 py-4 px-6 sm:px-10 lg:px-16 text-xs select-none">
       <div class="max-w-[1300px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
         <div>
           Copyright © 2025 <strong class="text-white font-bold">KENCANA®</strong>, All rights reserved.
