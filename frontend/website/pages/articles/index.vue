@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref, computed } from 'vue'
-import { ChevronRight, Calendar, ArrowUpDown } from 'lucide-vue-next'
+import { ArrowRight, Calendar, ArrowUpDown } from 'lucide-vue-next'
 
 const { articles } = useArticles()
 
@@ -80,7 +80,7 @@ const toggleSortOrder = () => {
 </script>
 
 <template>
-  <div class="font-sans bg-white min-h-screen pb-16 sm:pb-24">
+  <div class="font-sans bg-white min-h-screen">
 
     <!-- ========== HERO SECTION ========== -->
     <section class="relative bg-neutral-900 overflow-hidden group/hero">
@@ -223,18 +223,18 @@ const toggleSortOrder = () => {
       </div>
     </section>
 
-    <!-- ========== PAGINATION (rata tengah, wrap kalau halaman banyak) ========== -->
-    <section v-if="totalPages > 1" class="max-w-[1300px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-16 pt-8 sm:pt-10 pb-4">
-      <div class="flex items-center justify-center flex-wrap gap-x-4 gap-y-2 sm:gap-x-5 md:gap-x-6">
+    <!-- ========== PAGINATION ========== -->
+    <section v-if="totalPages > 1" class="max-w-[1300px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-16 pt-8 sm:pt-10 pb-10 sm:pb-16">
+      <div class="flex items-center justify-center flex-wrap gap-x-5 sm:gap-x-6 md:gap-x-7 gap-y-2">
         <button
           v-for="page in totalPages"
           :key="page"
           type="button"
           @click="goToPage(page)"
-          class="text-sm sm:text-[15px] transition-colors p-1.5 -m-1.5"
+          class="text-sm sm:text-base leading-none transition-colors px-1 py-1"
           :class="currentPage === page
-            ? 'text-[#c17845] font-bold'
-            : 'text-[#c17845]/60 hover:text-[#c17845] font-medium'"
+            ? 'text-slate-900 font-bold'
+            : 'text-slate-400 hover:text-slate-600 font-medium'"
         >
           {{ page }}
         </button>
@@ -243,14 +243,22 @@ const toggleSortOrder = () => {
           v-if="currentPage < totalPages"
           type="button"
           @click="goToPage(currentPage + 1)"
-          class="text-[#c17845]/60 hover:text-[#c17845] transition-colors p-1.5 -m-1.5"
+          class="text-slate-400 hover:text-slate-600 transition-colors px-1 py-1 ml-1"
           aria-label="Halaman berikutnya"
         >
-          <ChevronRight class="w-4 h-4" />
+          <ArrowRight class="w-4 h-4 sm:w-5 sm:h-5" />
         </button>
       </div>
     </section>
-
+  <!-- ========== PRE-FOOTER BANNER: MEMBANGUN NEGERI BERSAMA KENCANA ========== -->
+    <section class="w-full bg-[#C90000] overflow-hidden leading-none block">
+      <img
+        src="/images/general/banner-membangun-negeri.png"
+        alt="Membangun Negeri Bersama KENCANA"
+        class="w-full h-auto object-cover block"
+        loading="lazy"
+      />
+    </section>
   </div>
 </template>
 
