@@ -1,5 +1,11 @@
 @echo off
 title Kencana Ecosystem Starter
+
+:: Refresh PATH from registry for current cmd instance
+for /f "tokens=2*" %%A in ('reg query "HKLM\System\CurrentControlSet\Control\Session Manager\Environment" /v Path 2^>nul') do set "SYS_PATH=%%B"
+for /f "tokens=2*" %%A in ('reg query "HKCU\Environment" /v Path 2^>nul') do set "USER_PATH=%%B"
+set "PATH=%SYS_PATH%;%USER_PATH%;%PATH%"
+
 echo ===================================================
 echo Menjalankan Seluruh Ekosistem Service Kencana...
 echo ===================================================
