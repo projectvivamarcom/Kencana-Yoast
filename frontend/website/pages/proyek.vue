@@ -288,7 +288,7 @@ onUnmounted(() => {
     <!-- ========== PRE-FOOTER BANNER: MEMBANGUN NEGERI BERSAMA KENCANA ========== -->
     <section class="w-full overflow-hidden leading-none block m-0 p-0">
       <img
-        src="/images/company/membangun-negeri-banner.png"
+        src="/assets/img/prefoot.png"
         alt="Membangun Negeri Bersama KENCANA"
         class="w-full h-auto object-cover block m-0 p-0"
         loading="lazy"
