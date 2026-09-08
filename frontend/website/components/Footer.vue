@@ -127,17 +127,6 @@ const subscribe = () => {
                 </a>
               </div>
             </div>
-
-            <!-- Certification Logos Strip (SNI, UKAS, KAN, MAXI CAD) -->
-            <div class="pt-4">
-              <div class="inline-block bg-white rounded-md p-2">
-                <img 
-                  src="/assets/img/Group-48096872.png" 
-                  alt="Sertifikasi SNI, UKAS, KAN, MAXI CAD" 
-                  class="h-8 sm:h-9 w-auto object-contain"
-                />
-              </div>
-            </div>
           </div>
 
           <!-- Col 2: Tentang Kami -->
@@ -151,6 +140,15 @@ const subscribe = () => {
               <li><NuxtLink to="/articles" class="hover:underline">Berita &amp; Acara</NuxtLink></li>
               <li><NuxtLink to="/branches" class="hover:underline">Cabang KENCANA</NuxtLink></li>
             </ul>
+
+            <!-- Certification Logos Strip (SNI, UKAS, KAN, MAXI CAD, GPA) - Transparent PNG -->
+            <div class="pt-4">
+              <img 
+                src="/assets/img/Group-48096872.png" 
+                alt="Sertifikasi SNI, UKAS, KAN, MAXI CAD" 
+                class="h-7 sm:h-8 md:h-9 w-auto object-contain transition-opacity hover:opacity-95"
+              />
+            </div>
           </div>
 
           <!-- Col 3: Produk -->

@@ -178,27 +178,32 @@ onUnmounted(() => {
 <template>
   <div class="font-sans bg-white min-h-screen text-slate-800 antialiased selection:bg-red-600 selection:text-white">
 
-    <!-- ========== HERO BANNER (MATCHES LIVE ELEMENTOR DESIGN) ========== -->
-    <section class="relative w-full bg-slate-900 overflow-hidden">
-      <!-- Background Image Container with Bottom Curve -->
-      <div class="relative w-full h-screen h-[100dvh] min-h-[600px] flex items-center justify-center">
+    <!-- ========== HERO SECTION ========== -->
+    <section class="relative bg-neutral-900 overflow-hidden group/hero">
+      <div class="relative w-full h-screen h-[100dvh] min-h-[600px] flex flex-col items-center justify-center px-4 pt-20 sm:pt-24">
         <img
-          src="/images/proyek/hero-proyek.png"
-          alt="Proyek Kencana"
-          class="absolute inset-0 w-full h-full object-cover object-center pointer-events-none"
+          src="/assets/img/berita.jpg"
+          alt="Berita PT Kencana Maju Bersama"
+          class="absolute inset-0 w-full h-full object-cover object-center group-hover/hero:scale-105 transition-transform duration-700 ease-out"
         />
+        <div class="absolute inset-0 bg-black/50"></div>
 
-        <!-- Dark Gradient Overlay for optimal contrast with navbar and text -->
-        <div class="absolute inset-0 bg-gradient-to-b from-black/65 via-black/25 to-black/50 pointer-events-none"></div>
+        <!-- Judul "Berita" — di tengah -->
+        <h1 class="relative z-10 text-4xl xs:text-5xl sm:text-6xl lg:text-7xl font-extrabold text-white tracking-tight drop-shadow-lg text-center">
+          Proyek KENCANA®
+        </h1>
 
-        <!-- Center Content -->
-        <div class="relative z-10 text-center px-4 pt-20 sm:pt-24">
-          <h1 class="text-5xl sm:text-6xl md:text-7xl font-extrabold text-white tracking-tight drop-shadow-lg">
-            Proyek
-          </h1>
-          <p class="text-sm sm:text-base md:text-lg text-white/90 font-light mt-3 tracking-wide drop-shadow">
-            Portofolio dan mahakarya konstruksi baja ringan KENCANA di seluruh Nusantara
-          </p>
+        <!-- Subjudul -->
+        <p class="relative z-10 mt-4 text-sm sm:text-base md:text-lg text-white/90 leading-relaxed text-center max-w-xl drop-shadow-md">
+          Portofolio dan mahakarya konstruksi baja ringan KENCANA di seluruh Nusantara
+        </p>
+
+        <!-- Wedge divider -->
+        <div class="absolute -bottom-1 left-0 right-0 w-full pointer-events-none z-20 overflow-hidden h-8 xs:h-10 sm:h-14 md:h-16 lg:h-20">
+          <svg viewBox="0 0 1440 120" fill="none" preserveAspectRatio="none" class="w-full h-full block">
+            <path d="M0,120 L0,20 L720,95 L1440,20 L1440,120 Z" fill="rgba(255,255,255,0.45)" />
+            <path d="M0,120 L0,55 L720,120 L1440,55 L1440,120 Z" fill="#FFFFFF" />
+          </svg>
         </div>
       </div>
     </section>

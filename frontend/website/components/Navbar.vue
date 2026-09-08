@@ -3,15 +3,25 @@ import { ref } from 'vue'
 import { Menu, X, ShieldCheck, PhoneCall, ExternalLink, ChevronDown } from 'lucide-vue-next'
 
 const isMobileOpen = ref(false)
+const isPerusahaanOpen = ref(false)
 
 const navLinks = [
   { name: 'Beranda', path: '/' },
-  { name: 'Perusahaan', path: '/about' },
   { name: 'Produk SNI', path: '/products' },
   { name: 'Artikel & Edukasi', path: '/articles' },
-  { name: 'Karir', path: '/careers' },
-  { name: 'Cabang & Depo', path: '/branches' },
   { name: 'Kontak', path: '/contact' },
+]
+
+// Dropdown "Perusahaan"
+const perusahaanLink = { name: 'Perusahaan', path: '/about' }
+const perusahaanSubmenu = [
+  { name: 'Profil Perusahaan', path: '/about' },
+  { name: 'Sejarah Singkat', path: '/about#sejarah' },
+  { name: 'Visi & Misi', path: '/about#visi-misi' },
+  { name: 'Keunggulan Produk', path: '/about#keunggulan' },
+  { name: 'CABANG Kencana', path: '/branches' },
+  { name: 'Karir', path: '/careers' },
+  { name: 'KENCANA Store', path: 'https://kencanaindonesia.co.id/kencana-store', external: true },
 ]
 </script>
 
@@ -30,11 +40,6 @@ const navLinks = [
           <a href="tel:0800100200" class="hover:text-white flex items-center space-x-1">
             <PhoneCall class="w-3 h-3 text-amber-400" />
             <span>Hotline Bebas Pulsa: 0800-100-200</span>
-          </a>
-          <span class="text-slate-600">|</span>
-          <a href="http://localhost:5173" target="_blank" class="hover:text-blue-300 flex items-center space-x-1 text-slate-300">
-            <span>Kencana Admin</span>
-            <ExternalLink class="w-2.5 h-2.5 opacity-60" />
           </a>
         </div>
       </div>
@@ -56,7 +61,49 @@ const navLinks = [
       <!-- Desktop Links -->
       <div class="hidden lg:flex items-center space-x-1 text-sm font-medium text-slate-700">
         <NuxtLink 
-          v-for="link in navLinks" 
+          to="/"
+          class="px-3 py-2 rounded-lg hover:text-blue-600 hover:bg-blue-50/50 transition-colors"
+          active-class="text-blue-700 font-semibold bg-blue-50/80"
+        >
+          Beranda
+        </NuxtLink>
+
+        <!-- "Perusahaan" Dropdown -->
+        <div 
+          class="relative"
+          @mouseenter="isPerusahaanOpen = true"
+          @mouseleave="isPerusahaanOpen = false"
+        >
+          <NuxtLink 
+            :to="perusahaanLink.path"
+            class="px-3 py-2 rounded-lg hover:text-blue-600 hover:bg-blue-50/50 transition-colors flex items-center gap-1"
+            active-class="text-blue-700 font-semibold bg-blue-50/80"
+          >
+            {{ perusahaanLink.name }}
+            <ChevronDown class="w-3.5 h-3.5" :class="{ 'rotate-180': isPerusahaanOpen }" />
+          </NuxtLink>
+
+          <!-- Dropdown Panel -->
+          <div 
+            v-show="isPerusahaanOpen"
+            class="absolute top-full left-0 mt-1 w-56 bg-white rounded-lg shadow-xl border border-slate-100 py-2 z-50"
+          >
+            <NuxtLink 
+              v-for="item in perusahaanSubmenu"
+              :key="item.path"
+              :to="item.external ? undefined : item.path"
+              :href="item.external ? item.path : undefined"
+              :target="item.external ? '_blank' : undefined"
+              :rel="item.external ? 'noopener noreferrer' : undefined"
+              class="block px-4 py-2 text-sm text-slate-700 hover:text-blue-600 hover:bg-blue-50/50 transition-colors"
+            >
+              {{ item.name }}
+            </NuxtLink>
+          </div>
+        </div>
+
+        <NuxtLink 
+          v-for="link in navLinks.filter(l => l.name !== 'Beranda')" 
           :key="link.path"
           :to="link.path"
           class="px-3 py-2 rounded-lg hover:text-blue-600 hover:bg-blue-50/50 transition-colors"
@@ -92,15 +139,46 @@ const navLinks = [
     <!-- Mobile Navigation Drawer -->
     <div 
       v-if="isMobileOpen"
-      class="lg:hidden border-t border-slate-200 bg-white px-4 pt-2 pb-6 space-y-2 shadow-lg"
+      class="lg:hidden border-t border-slate-200 bg-white px-4 pt-2 pb-6 space-y-2 shadow-lg max-h-[80vh] overflow-y-auto"
     >
       <NuxtLink 
-        v-for="link in navLinks" 
+        to="/"
+        @click="isMobileOpen = false"
+        class="block px-3 py-2 rounded-md text-sm font-medium text-slate-700 hover:text-blue-600 hover:bg-slate-50"
+      >
+        Beranda
+      </NuxtLink>
+
+      <!-- Perusahaan + submenu (mobile, always expanded) -->
+      <div class="border-t border-slate-100 pt-2">
+        <NuxtLink 
+          to="/about"
+          @click="isMobileOpen = false"
+          class="block px-3 py-2 rounded-md text-sm font-bold text-slate-900"
+        >
+          Perusahaan
+        </NuxtLink>
+        <div class="pl-4 space-y-1">
+          <NuxtLink 
+            v-for="item in perusahaanSubmenu"
+            :key="item.path"
+            :to="item.external ? undefined : item.path"
+            :href="item.external ? item.path : undefined"
+            :target="item.external ? '_blank' : undefined"
+            @click="isMobileOpen = false"
+            class="block px-3 py-1.5 rounded-md text-xs text-slate-600 hover:text-blue-600 hover:bg-slate-50"
+          >
+            {{ item.name }}
+          </NuxtLink>
+        </div>
+      </div>
+
+      <NuxtLink 
+        v-for="link in navLinks.filter(l => l.name !== 'Beranda')" 
         :key="link.path"
         :to="link.path"
         @click="isMobileOpen = false"
         class="block px-3 py-2 rounded-md text-sm font-medium text-slate-700 hover:text-blue-600 hover:bg-slate-50"
-        active-class="text-blue-700 font-semibold bg-blue-50"
       >
         {{ link.name }}
       </NuxtLink>

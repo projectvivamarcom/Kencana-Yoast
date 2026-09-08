@@ -27,10 +27,10 @@ const toggleDropdown = (name: string) => {
 }
 
 const perusahaanItems = [
-  { name: 'Profil Perusahaan', href: '/perusahaan' },
-  { name: 'Sejarah Singkat', href: '/perusahaan#sejarah' },
-  { name: 'Visi & Misi', href: '/perusahaan#visi-misi' },
-  { name: 'Keunggulan Produk', href: '/perusahaan#keunggulan' },
+  { name: 'Profil Perusahaan', href: '/about' },
+  { name: 'Sejarah Singkat', href: '/about#sejarah' },
+  { name: 'Visi & Misi', href: '/about#visi-misi' },
+  { name: 'Keunggulan Produk', href: '/about#keunggulan' },
   { name: 'CABANG Kencana', href: '/branches' },
   { name: 'Karir', href: '/karir' },
   { name: 'KENCANA Store', href: 'https://kencanaindonesia.co.id/kencana-store', external: true }
@@ -141,7 +141,7 @@ const searchResults = computed(() => {
           />
         </NuxtLink>
 
-        <!-- Desktop Menu Links (7 Menu Sesuai Situs Resmi: Produk, Perusahaan, Katalog, Berita, Proyek, Kalkulator, Karir) -->
+        <!-- Desktop Menu Links -->
         <nav class="hidden lg:flex items-center space-x-3.5 xl:space-x-5 2xl:space-x-6 text-[13px] xl:text-[14px] 2xl:text-[15px] font-medium tracking-normal">
           <!-- Produk Mega Menu -->
           <div class="relative group" @mouseenter="activeDropdown = 'produk'" @mouseleave="activeDropdown = null">
@@ -183,11 +183,11 @@ const searchResults = computed(() => {
 
           <!-- Perusahaan Dropdown -->
           <div class="relative group" @mouseenter="activeDropdown = 'perusahaan'" @mouseleave="activeDropdown = null">
-            <button 
-              type="button"
+            <NuxtLink 
+              to="/about"
               class="inline-flex items-center space-x-1 py-2 transition-colors font-medium"
               :class="[
-                route.path.startsWith('/perusahaan')
+                (route.path === '/about' || route.path.startsWith('/perusahaan'))
                   ? (isTransparent ? 'text-red-500 font-semibold' : 'text-kencana-red font-semibold')
                   : (isTransparent ? 'text-white hover:text-red-400' : 'text-slate-900 hover:text-kencana-red')
               ]"
@@ -195,9 +195,9 @@ const searchResults = computed(() => {
               <span>Perusahaan</span>
               <ChevronDown 
                 class="w-3.5 h-3.5 transition-transform group-hover:rotate-180" 
-                :class="route.path.startsWith('/perusahaan') ? (isTransparent ? 'text-red-500' : 'text-kencana-red') : (isTransparent ? 'text-white/80' : 'text-slate-400')"
+                :class="(route.path === '/about' || route.path.startsWith('/perusahaan')) ? (isTransparent ? 'text-red-500' : 'text-kencana-red') : (isTransparent ? 'text-white/80' : 'text-slate-400')"
               />
-            </button>
+            </NuxtLink>
 
             <div 
               v-show="activeDropdown === 'perusahaan'"
@@ -205,17 +205,26 @@ const searchResults = computed(() => {
             >
               <div class="bg-white rounded-xl shadow-xl border border-slate-100 py-2 divide-y divide-slate-50 text-slate-800">
                 <div class="py-1">
-                  <component
-                    :is="item.external ? 'a' : 'NuxtLink'"
-                    v-for="item in perusahaanItems"
-                    :key="item.name"
-                    :href="item.external ? item.href : undefined"
-                    :to="!item.external ? item.href : undefined"
-                    :target="item.external ? '_blank' : undefined"
-                    class="block px-4 py-2 text-xs font-semibold text-slate-700 hover:text-kencana-red hover:bg-slate-50 transition-colors"
-                  >
-                    {{ item.name }}
-                  </component>
+                  <template v-for="item in perusahaanItems" :key="item.name">
+                    <a
+                      v-if="item.external"
+                      :href="item.href"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      @click="activeDropdown = null"
+                      class="block px-4 py-2 text-xs font-semibold text-slate-700 hover:text-kencana-red hover:bg-slate-50 transition-colors"
+                    >
+                      {{ item.name }}
+                    </a>
+                    <NuxtLink
+                      v-else
+                      :to="item.href"
+                      @click="activeDropdown = null"
+                      class="block px-4 py-2 text-xs font-semibold text-slate-700 hover:text-kencana-red hover:bg-slate-50 transition-colors"
+                    >
+                      {{ item.name }}
+                    </NuxtLink>
+                  </template>
                 </div>
               </div>
             </div>
@@ -352,24 +361,44 @@ const searchResults = computed(() => {
 
       <!-- Mobile Perusahaan Accordion -->
       <div class="py-1 border-b border-slate-50">
-        <button 
-          type="button"
-          @click="toggleDropdown('mobile-perusahaan')"
-          class="flex items-center justify-between w-full py-2.5 text-sm font-bold text-slate-900 min-h-[44px]"
-        >
-          <span>Perusahaan</span>
-          <ChevronDown class="w-4 h-4 transition-transform" :class="activeDropdown === 'mobile-perusahaan' ? 'rotate-180' : ''" />
-        </button>
-        <div v-show="activeDropdown === 'mobile-perusahaan'" class="pl-4 py-1 space-y-1 text-xs">
+        <div class="flex items-center justify-between w-full min-h-[44px]">
           <NuxtLink 
-            v-for="item in perusahaanItems" 
-            :key="item.name" 
-            :to="item.href"
-            @click="isMobileMenuOpen = false"
-            class="block py-1.5 text-slate-600 hover:text-kencana-red min-h-[36px] flex items-center"
+            to="/about" 
+            @click="isMobileMenuOpen = false" 
+            class="flex-1 py-2.5 text-sm font-bold text-slate-900 hover:text-kencana-red"
           >
-            {{ item.name }}
+            Perusahaan
           </NuxtLink>
+          <button 
+            type="button"
+            @click="toggleDropdown('mobile-perusahaan')"
+            class="p-2.5 text-slate-500 hover:text-slate-900 focus:outline-none"
+            aria-label="Toggle submenu Perusahaan"
+          >
+            <ChevronDown class="w-4 h-4 transition-transform" :class="activeDropdown === 'mobile-perusahaan' ? 'rotate-180' : ''" />
+          </button>
+        </div>
+        <div v-show="activeDropdown === 'mobile-perusahaan'" class="pl-4 py-1 space-y-1 text-xs">
+          <template v-for="item in perusahaanItems" :key="item.name">
+            <a
+              v-if="item.external"
+              :href="item.href"
+              target="_blank"
+              rel="noopener noreferrer"
+              @click="isMobileMenuOpen = false"
+              class="block py-1.5 text-slate-600 hover:text-kencana-red min-h-[36px] flex items-center"
+            >
+              {{ item.name }}
+            </a>
+            <NuxtLink 
+              v-else
+              :to="item.href"
+              @click="isMobileMenuOpen = false"
+              class="block py-1.5 text-slate-600 hover:text-kencana-red min-h-[36px] flex items-center"
+            >
+              {{ item.name }}
+            </NuxtLink>
+          </template>
         </div>
       </div>
 
@@ -406,7 +435,7 @@ const searchResults = computed(() => {
       </div>
     </div>
 
-    <!-- Search Modal Popup (Matches WordPress #ekit_modal-popup) -->
+    <!-- Search Modal Popup -->
     <div 
       v-if="isSearchOpen"
       class="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-start justify-center pt-24 px-4 animate-fadeIn"
