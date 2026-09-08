@@ -181,7 +181,7 @@ onUnmounted(() => {
     <!-- ========== HERO BANNER (MATCHES LIVE ELEMENTOR DESIGN) ========== -->
     <section class="relative w-full bg-slate-900 overflow-hidden">
       <!-- Background Image Container with Bottom Curve -->
-      <div class="relative w-full min-h-[380px] sm:min-h-[480px] md:min-h-[560px] lg:min-h-[640px] flex items-center justify-center">
+      <div class="relative w-full h-screen h-[100dvh] min-h-[600px] flex items-center justify-center">
         <img
           src="/images/proyek/hero-proyek.png"
           alt="Proyek Kencana"
@@ -189,15 +189,15 @@ onUnmounted(() => {
         />
 
         <!-- Dark Gradient Overlay for optimal contrast with navbar and text -->
-        <div class="absolute inset-0 bg-gradient-to-b from-black/60 via-black/20 to-transparent pointer-events-none"></div>
+        <div class="absolute inset-0 bg-gradient-to-b from-black/65 via-black/25 to-black/50 pointer-events-none"></div>
 
         <!-- Center Content -->
-        <div class="relative z-10 text-center px-4 pt-16 sm:pt-20">
-          <h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold text-white tracking-tight drop-shadow-md">
+        <div class="relative z-10 text-center px-4 pt-20 sm:pt-24">
+          <h1 class="text-5xl sm:text-6xl md:text-7xl font-extrabold text-white tracking-tight drop-shadow-lg">
             Proyek
           </h1>
-          <p class="text-xs sm:text-sm md:text-base text-white/90 font-light mt-2 tracking-wide drop-shadow">
-            Temukan berita terbaru dari kami
+          <p class="text-sm sm:text-base md:text-lg text-white/90 font-light mt-3 tracking-wide drop-shadow">
+            Portofolio dan mahakarya konstruksi baja ringan KENCANA di seluruh Nusantara
           </p>
         </div>
       </div>

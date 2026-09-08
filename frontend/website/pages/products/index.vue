@@ -22,12 +22,23 @@ useHead({
 
 <template>
   <div class="space-y-12 pb-24 font-sans">
-    <!-- Header Banner with Fluid Typography -->
-    <section class="bg-gradient-to-r from-slate-950 via-slate-900 to-red-950 text-white py-14 sm:py-20">
-      <div class="max-w-[1300px] mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-3">
+    <!-- Header Banner with Full Screen Height -->
+    <section class="relative bg-slate-950 text-white h-screen h-[100dvh] min-h-[600px] flex items-center justify-center overflow-hidden">
+      <!-- Background Image -->
+      <img 
+        src="/assets/img/header-photo1-1.webp" 
+        alt="Katalog Produk Kencana" 
+        class="absolute inset-0 w-full h-full object-cover object-center pointer-events-none opacity-40"
+      />
+      <div class="absolute inset-0 bg-gradient-to-b from-black/70 via-black/35 to-slate-950"></div>
+
+      <!-- Content -->
+      <div class="relative z-10 max-w-[1300px] mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-4 pt-20 sm:pt-24">
         <span class="text-xs uppercase tracking-widest font-extrabold text-red-500">Solusi Konstruksi Baja Ringan</span>
-        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight">Katalog Produk <span class="text-red-500">KENCANA</span></h1>
-        <p class="text-xs sm:text-base text-slate-300 max-w-xl mx-auto leading-relaxed">
+        <h1 class="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight drop-shadow-lg">
+          Katalog Produk <span class="text-red-500">KENCANA</span>
+        </h1>
+        <p class="text-sm sm:text-base md:text-lg text-slate-200 max-w-2xl mx-auto leading-relaxed drop-shadow">
           Material konstruksi baja lapis seng-aluminium berstandar SNI dengan presisi milimeter dan jaminan kualitas tidak tipu-tipu.
         </p>
       </div>

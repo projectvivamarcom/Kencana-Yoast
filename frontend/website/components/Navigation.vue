@@ -76,7 +76,21 @@ const produkCategories = [
     ]
   }
 ]
-const overlayPaths = ['/', '/perusahaan', '/about', '/articles', '/proyek', '/proyek-kencana']
+const overlayPaths = [
+  '/', 
+  '/perusahaan', 
+  '/about', 
+  '/products', 
+  '/proyek', 
+  '/proyek-kencana', 
+  '/articles', 
+  '/branches', 
+  '/karir', 
+  '/careers', 
+  '/kalkulator', 
+  '/kalkulator-kencana', 
+  '/contact'
+]
 const isOverlayHero = computed(() => overlayPaths.includes(route.path))
 const isTransparent = computed(() => isOverlayHero.value && !isScrolled.value && !isMobileMenuOpen.value)
 
@@ -105,30 +119,30 @@ const searchResults = computed(() => {
     class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 font-sans"
     :class="[
       isTransparent 
-        ? 'bg-gradient-to-b from-black/70 via-black/30 to-transparent text-white' 
+        ? 'bg-gradient-to-b from-black/80 via-black/40 to-transparent text-white' 
         : 'bg-white/95 backdrop-blur-md shadow-md text-slate-900 border-b border-slate-100'
     ]"
   >
-    <div class="max-w-[1340px] mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex items-center justify-between h-20 sm:h-22">
+    <div class="w-full max-w-[1450px] 2xl:max-w-[1550px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10">
+      <div class="flex items-center justify-between h-16 sm:h-18 lg:h-20 transition-all duration-300">
         <!-- Brand Logo (White Logo when at top, Red Logo when scrolled) -->
-        <NuxtLink to="/" class="flex items-center transition-transform hover:opacity-95">
+        <NuxtLink to="/" class="flex items-center transition-transform hover:opacity-95 shrink-0">
           <img 
             v-if="isTransparent"
             src="/assets/img/Logo-Kencana-Ahlinya-Baja-Ringan-putih.webp" 
             alt="Kencana Ahlinya Baja Ringan" 
-            class="h-8 sm:h-10 lg:h-12 w-auto object-contain transition-all duration-300"
+            class="h-7 sm:h-8 lg:h-9 xl:h-10 w-auto max-w-[130px] sm:max-w-[150px] lg:max-w-[165px] object-contain transition-all duration-300"
           />
           <img 
             v-else
             src="/assets/img/Logo-Kencana-Ahlinya-Baja-Ringan.webp" 
             alt="Kencana Ahlinya Baja Ringan" 
-            class="h-8 sm:h-10 lg:h-12 w-auto object-contain transition-all duration-300"
+            class="h-7 sm:h-8 lg:h-9 xl:h-10 w-auto max-w-[130px] sm:max-w-[150px] lg:max-w-[165px] object-contain transition-all duration-300"
           />
         </NuxtLink>
 
         <!-- Desktop Menu Links (7 Menu Sesuai Situs Resmi: Produk, Perusahaan, Katalog, Berita, Proyek, Kalkulator, Karir) -->
-        <nav class="hidden lg:flex items-center space-x-6 xl:space-x-7 text-[15px] font-medium">
+        <nav class="hidden lg:flex items-center space-x-3.5 xl:space-x-5 2xl:space-x-6 text-[13px] xl:text-[14px] 2xl:text-[15px] font-medium tracking-normal">
           <!-- Produk Mega Menu -->
           <div class="relative group" @mouseenter="activeDropdown = 'produk'" @mouseleave="activeDropdown = null">
             <button 

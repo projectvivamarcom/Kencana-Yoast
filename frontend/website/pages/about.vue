@@ -1,6 +1,10 @@
 <script setup lang="ts">
 import { Download } from 'lucide-vue-next'
 
+definePageMeta({
+  alias: ['/perusahaan']
+})
+
 useHead({
   title: 'Profil Perusahaan | PT Kencana Maju Bersama - Ahlinya Baja Ringan',
   meta: [
@@ -105,7 +109,7 @@ const keunggulanPillars = [
 
 <!-- ========== HERO SECTION ========== -->
 <section class="relative bg-neutral-900 overflow-hidden group/hero">
-  <div class="relative w-full min-h-[380px] xs:min-h-[420px] sm:min-h-[520px] md:min-h-[580px] lg:min-h-[640px] flex items-center">
+  <div class="relative w-full h-screen h-[100dvh] min-h-[600px] flex items-center">
     <!-- Hero Background Image -->
     <img
       src="/assets/img/Group-48096996.png"
@@ -114,15 +118,15 @@ const keunggulanPillars = [
       loading="eager"
     />
     <!-- Subtle gradient overlay on the left for contrast -->
-    <div class="absolute inset-0 bg-gradient-to-r from-black/65 via-black/25 to-transparent"></div>
+    <div class="absolute inset-0 bg-gradient-to-r from-black/75 via-black/35 to-transparent"></div>
 
     <!-- Hero Content Overlay -->
-    <div class="relative z-10 w-full max-w-[1340px] mx-auto px-5 sm:px-8 md:px-10 lg:px-16 pt-10 sm:pt-12 pb-20 sm:pb-24">
+    <div class="relative z-10 w-full max-w-[1340px] mx-auto px-5 sm:px-8 md:px-10 lg:px-16 pt-20 sm:pt-24 pb-20 sm:pb-24">
       <div class="max-w-full sm:max-w-md md:max-w-xl text-white">
-        <h1 class="hero-anim hero-anim-1 text-3xl xs:text-4xl sm:text-5xl lg:text-[54px] font-extrabold text-white leading-[1.1] tracking-tight mb-3 drop-shadow-md">
+        <h1 class="hero-anim hero-anim-1 text-4xl xs:text-5xl sm:text-6xl lg:text-[64px] font-extrabold text-white leading-[1.1] tracking-tight mb-4 drop-shadow-lg">
           Profil<br />Perusahaan
         </h1>
-        <p class="hero-anim hero-anim-2 text-[11px] xs:text-xs sm:text-sm lg:text-base font-bold text-white uppercase tracking-[0.15em] sm:tracking-[0.2em] drop-shadow">
+        <p class="hero-anim hero-anim-2 text-xs xs:text-sm sm:text-base font-bold text-white uppercase tracking-[0.15em] sm:tracking-[0.2em] drop-shadow">
           PT KENCANA MAJU BERSAMA
         </p>
       </div>
@@ -204,16 +208,6 @@ const keunggulanPillars = [
                 <span>DOWNLOAD PDF</span>
               </a>
             </div>
-
-            <!-- Certification Badges (SNI, LRQA, KAN, TOP BRAND, etc.) -->
-            <div class="pt-3 sm:pt-4">
-              <img
-                src="/images/general/sni-dkk.png"
-                alt="Sertifikasi Mutu SNI, LRQA, KAN, TOP BRAND Kencana"
-                class="h-8 sm:h-9 md:h-11 w-auto max-w-full object-contain"
-                loading="lazy"
-              />
-            </div>
           </div>
 
           <!-- Video Player Embed -->
@@ -251,10 +245,10 @@ const keunggulanPillars = [
         <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-black/35"></div>
 
         <div class="relative z-10 h-full flex flex-col justify-between p-5 xs:p-6 sm:p-8 lg:p-10">
-          <span class="inline-flex items-center gap-2 text-white/75 text-[11px] sm:text-xs font-semibold uppercase tracking-[0.14em]">
-            <span class="w-5 h-[2px] bg-[#E4231C]"></span>
-            Visi Perusahaan
-          </span>
+        <span class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm border border-white/20 rounded-full px-3 py-1.5 text-white text-[11px] sm:text-xs font-bold uppercase tracking-[0.14em] w-fit">
+          <span class="w-4 h-[2px] bg-[#E4231C]"></span>
+          Visi Perusahaan
+        </span>
 
          <h3 class="text-base xs:text-lg sm:text-xl lg:text-[22px] font-semibold text-white leading-[1.45] tracking-[-0.005em] max-w-[260px] drop-shadow-sm">
           Menjadi perusahaan distribusi bahan bangunan terbesar di Indonesia
