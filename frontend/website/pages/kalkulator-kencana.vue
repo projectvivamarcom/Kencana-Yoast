@@ -1,15 +1,66 @@
 <script setup lang="ts">
-import { ref } from 'vue'
-import { Calculator, ShieldCheck, MessageCircle, Info } from 'lucide-vue-next'
+import { ref, computed, onMounted } from 'vue'
+import {
+  Building2,
+  Sparkles,
+  Calculator,
+  RotateCcw,
+  Check,
+  ChevronDown,
+  ChevronUp,
+  Hash,
+  Ruler,
+  Info,
+  Sliders,
+  Settings2,
+  Printer,
+  Compass,
+  MessageCircle,
+  AlertCircle,
+  CheckCircle2,
+  User,
+  MapPin,
+  FileText
+} from 'lucide-vue-next'
 
-const isLoaded = ref(false)
+import type {
+  RoofInputs,
+  MaterialCostConfig,
+  CalculationResults,
+  ParaParaInputs,
+  ParaParaResults,
+  FuringInputs,
+  FuringResults,
+  AtapInputs,
+  AtapResults
+} from '~/types/kalkulator'
+
+import {
+  DEFAULT_ROOF_INPUTS,
+  DEFAULT_ROOF_PRICES,
+  DEFAULT_PARAPARA_INPUTS,
+  DEFAULT_FURING_INPUTS,
+  DEFAULT_ATAP_INPUTS,
+  SLOPE_ANGLE_COS_MAP
+} from '~/types/kalkulator'
+
+import {
+  calculateRoofEstimates,
+  calculateParaParaEstimates,
+  calculateFuringEstimates,
+  calculateAtapEstimates,
+  formatRupiah,
+  formatNumber,
+  ATAP_PROFILES,
+  getAtapProfileLabel
+} from '~/utils/kalkulator'
 
 useHead({
   title: 'Kalkulator Baja Ringan KENCANA Membantu Menghemat Biaya',
   meta: [
     {
       name: 'description',
-      content: 'Hitung estimasi kebutuhan baja ringan dengan mudah menggunakan Kalkulator Baja Ringan KENCANA. Dengan estimasi jumlah material dan biaya.'
+      content: 'Hitung estimasi kebutuhan baja ringan, penutup atap, para-para, dan furing secara presisi, instan, dan hemat biaya dengan Kalkulator KENCANA.'
     }
   ],
   link: [
@@ -17,72 +68,1740 @@ useHead({
   ]
 })
 
-useSeoMeta({
-  title: 'Kalkulator Baja Ringan KENCANA Membantu Menghemat Biaya',
-  ogTitle: 'Kalkulator Baja Ringan KENCANA Membantu Menghemat Biaya',
-  ogDescription: 'Hitung estimasi kebutuhan baja ringan dengan mudah menggunakan Kalkulator Baja Ringan KENCANA. Dengan estimasi jumlah material dan biaya.',
-  ogUrl: 'https://kencanaindonesia.co.id/kalkulator-kencana',
-  ogImage: '/assets/img/Logo-Kencana-Ahlinya-Baja-Ringan.webp'
+// Tab Navigation
+type TabType = 'rangkaAtap' | 'kebutuhanAtap' | 'paraPara' | 'furing'
+const activeTab = ref<TabType>('rangkaAtap')
+
+const tabs = [
+  {
+    id: 'rangkaAtap' as TabType,
+    label: 'Rangka Atap',
+    description: 'Kanal C & Reng',
+    imageSrc: '/assets/img/rangka-atap.webp'
+  },
+  {
+    id: 'kebutuhanAtap' as TabType,
+    label: 'Penutup Atap',
+    description: 'Spandek & Trimdeck',
+    imageSrc: '/assets/img/penutup-atap.webp'
+  },
+  {
+    id: 'paraPara' as TabType,
+    label: 'Para - para',
+    description: 'Hollow Slats Trellis',
+    imageSrc: '/assets/img/para-para.webp'
+  },
+  {
+    id: 'furing' as TabType,
+    label: 'Furing',
+    description: 'Plafon & Wall Angle',
+    imageSrc: '/assets/img/furing.webp'
+  }
+]
+
+// 1. RANGKA ATAP STATE
+const roofInputs = ref<RoofInputs>({ ...DEFAULT_ROOF_INPUTS })
+const roofPrices = ref<MaterialCostConfig>({ ...DEFAULT_ROOF_PRICES })
+const roofResults = ref<CalculationResults | null>(null)
+const showAdvancedPrices = ref(false)
+
+// 2. ATAP STATE
+const atapInputs = ref<AtapInputs>({ ...DEFAULT_ATAP_INPUTS })
+const atapResults = ref<AtapResults | null>(null)
+
+// 3. PARA-PARA STATE
+const paraParaInputs = ref<ParaParaInputs>({ ...DEFAULT_PARAPARA_INPUTS })
+const paraParaResults = ref<ParaParaResults | null>(null)
+
+// 4. FURING STATE
+const furingInputs = ref<FuringInputs>({ ...DEFAULT_FURING_INPUTS })
+const furingResults = ref<FuringResults | null>(null)
+
+// Calculation loading animation
+const isCalculating = ref(false)
+const calcStepIndex = ref(0)
+
+const calculationSteps = computed(() => {
+  switch (activeTab.value) {
+    case 'rangkaAtap':
+      return [
+        'Menganalisis jenis konstruksi atap...',
+        'Mengevaluasi sudut kemiringan atap...',
+        'Menghitung volume luas permukaan (m²)...',
+        'Menghitung kebutuhan batang Kanal C KENCANA...',
+        'Mengevaluasi kebutuhan reng KENCANA...',
+        'Mengestimasi kebutuhan sekrup (screws)...',
+        'Menyelesaikan rincian kebutuhan material...'
+      ]
+    case 'kebutuhanAtap':
+      return [
+        'Menganalisis dimensi bentangan atap...',
+        'Membaca profil spesifikasi lebar efektif penutup atap KENCANA...',
+        'Menghitung kebutuhan lembar penutup atap per sisi...',
+        'Mengkalkulasi total meter lari (meter) kebutuhan...',
+        'Mengevaluasi kebutuhan aksesoris Fixing Strap KENCANA...',
+        'Mengestimasi jumlah kebutuhan sekrup khusus...',
+        'Menyusun rincian estimasi penutup atap...'
+      ]
+    case 'paraPara':
+      return [
+        'Menganalisis dimensi area para-para...',
+        'Mengevaluasi konfigurasi jarak spasi grid...',
+        'Menghitung total panjang kebutuhan linear...',
+        'Mengestimasi jumlah batang Hollow KENCANA...',
+        'Mengestimasi kebutuhan sekrup fiksasi silang...',
+        'Mengkalkulasi total kebutuhan material...'
+      ]
+    case 'furing':
+      return [
+        'Menganalisis dimensi luas plafon ruangan...',
+        'Mengevaluasi spasi furing utama & pembagi...',
+        'Mengkalkulasi total kebutuhan furing...',
+        'Menghitung kebutuhan siku Wall Angle L...',
+        'Mengevaluasi batas lendutan izin & keamanan...',
+        'Mengkalkulasi total kebutuhan material...'
+      ]
+  }
 })
+
+// Auto linkage for Furing
+const handleJarakFuringChange = (val: number) => {
+  furingInputs.value.jarakFuring = val
+  if (val === 600) furingInputs.value.jarakHanger = 1200
+  else if (val === 1200) furingInputs.value.jarakHanger = 600
+}
+
+const handleJarakHangerChange = (val: number) => {
+  furingInputs.value.jarakHanger = val
+  if (val === 1200) furingInputs.value.jarakFuring = 600
+  else if (val === 600) furingInputs.value.jarakFuring = 1200
+}
+
+// Tab Switching
+const setTab = (tab: TabType) => {
+  activeTab.value = tab
+  isCalculating.value = false
+  calcStepIndex.value = 0
+}
+
+// Perform calculation without registration requirement
+const runCalculation = () => {
+  isCalculating.value = true
+  calcStepIndex.value = 0
+
+  const steps = calculationSteps.value
+  let current = 0
+  const interval = setInterval(() => {
+    current++
+    calcStepIndex.value = current
+    if (current >= steps.length) {
+      clearInterval(interval)
+      isCalculating.value = false
+      if (activeTab.value === 'rangkaAtap') {
+        roofResults.value = calculateRoofEstimates(roofInputs.value, roofPrices.value)
+      } else if (activeTab.value === 'kebutuhanAtap') {
+        atapResults.value = calculateAtapEstimates(atapInputs.value)
+      } else if (activeTab.value === 'paraPara') {
+        paraParaResults.value = calculateParaParaEstimates(paraParaInputs.value)
+      } else if (activeTab.value === 'furing') {
+        furingResults.value = calculateFuringEstimates(furingInputs.value)
+      }
+    }
+  }, 250)
+}
+
+// Resets
+const resetRoof = () => {
+  roofInputs.value = { ...DEFAULT_ROOF_INPUTS }
+  roofPrices.value = { ...DEFAULT_ROOF_PRICES }
+  roofResults.value = null
+  isCalculating.value = false
+}
+
+const resetAtap = () => {
+  atapInputs.value = { ...DEFAULT_ATAP_INPUTS }
+  atapResults.value = null
+  isCalculating.value = false
+}
+
+const resetParaPara = () => {
+  paraParaInputs.value = { ...DEFAULT_PARAPARA_INPUTS }
+  paraParaResults.value = null
+  isCalculating.value = false
+}
+
+const resetFuring = () => {
+  furingInputs.value = { ...DEFAULT_FURING_INPUTS }
+  furingResults.value = null
+  isCalculating.value = false
+}
+
+// Initialize default calculation so user immediately sees real data and features
+onMounted(() => {
+  roofResults.value = calculateRoofEstimates(roofInputs.value, roofPrices.value)
+  atapResults.value = calculateAtapEstimates(atapInputs.value)
+  paraParaResults.value = calculateParaParaEstimates(paraParaInputs.value)
+  furingResults.value = calculateFuringEstimates(furingInputs.value)
+})
+
+// Visualizer Geometry
+const roofHeightPx = computed(() => {
+  const { lebarAtap, sudutKemiringan } = roofInputs.value
+  const maxDim = Math.max(lebarAtap, roofInputs.value.panjangAtap, 10)
+  const scale = 220 / maxDim
+  return Math.min(100, (lebarAtap / 2) * Math.tan((sudutKemiringan * Math.PI) / 180) * scale * 0.8)
+})
+
+const overstekPx = computed(() => {
+  const maxDim = Math.max(roofInputs.value.lebarAtap, roofInputs.value.panjangAtap, 10)
+  const scale = 220 / maxDim
+  return roofInputs.value.overstek * scale
+})
+
+// Para-para Geometry
+const paraParaGeometry = computed(() => {
+  const p = paraParaInputs.value
+  const maxDim = Math.max(p.panjangArea / 1000, p.lebarArea / 1000, 4)
+  const scale = 180 / maxDim
+  return {
+    w: (p.lebarArea / 1000) * scale,
+    l: (p.panjangArea / 1000) * scale,
+    wM: (p.lebarArea / 1000).toFixed(1),
+    lM: (p.panjangArea / 1000).toFixed(1)
+  }
+})
+
+// Furing Geometry
+const furingGeometry = computed(() => {
+  const f = furingInputs.value
+  const maxDim = Math.max(f.panjangArea / 1000, f.lebarArea / 1000, 4)
+  const scale = 180 / maxDim
+  return {
+    w: (f.lebarArea / 1000) * scale,
+    l: (f.panjangArea / 1000) * scale,
+    wM: (f.lebarArea / 1000).toFixed(1),
+    lM: (f.panjangArea / 1000).toFixed(1)
+  }
+})
+
+// Consultation form state
+const clientName = ref('')
+const clientSource = ref('Website')
+const billboardCity = ref('')
+const billboardOtherCity = ref('')
+const consultError = ref('')
+
+const referralSources = [
+  'Website',
+  'Billboard',
+  'Instagram',
+  'TikTok',
+  'Pameran Konstruksi',
+  'Rekomendasi Kontraktor / Tukang',
+  'Televisi / Radio'
+]
+
+const billboardCities = [
+  'SURABAYA',
+  'JAKARTA ARAH BANDARA',
+  'BANDUNG',
+  'BOGOR',
+  'CIREBON',
+  'SEMARANG',
+  'MAKASSAR',
+  'BANJARMASIN',
+  'SAMARINDA',
+  'KENDARI',
+  'PALU',
+  'MANADO',
+  'LAMPUNG',
+  'PALEMBANG',
+  'JAMBI',
+  'PEKANBARU',
+  'Lainnya'
+]
+
+const handleConsultationSubmit = () => {
+  if (!clientName.value.trim()) {
+    consultError.value = 'Silakan masukkan nama Anda terlebih dahulu.'
+    return
+  }
+
+  let finalSource = clientSource.value
+  if (clientSource.value === 'Billboard') {
+    if (!billboardCity.value) {
+      consultError.value = 'Silakan pilih lokasi Billboard yang Anda lihat.'
+      return
+    }
+    if (billboardCity.value === 'Lainnya') {
+      if (!billboardOtherCity.value.trim()) {
+        consultError.value = 'Silakan sebutkan kota lokasi Billboard.'
+        return
+      }
+      finalSource = `Billboard (${billboardOtherCity.value.trim()})`
+    } else {
+      finalSource = `Billboard (${billboardCity.value})`
+    }
+  }
+
+  consultError.value = ''
+
+  let categoryName = ''
+  let details = ''
+
+  if (activeTab.value === 'rangkaAtap' && roofResults.value) {
+    categoryName = `Rangka Atap Baja Ringan (${roofInputs.value.roofType})`
+    details = `
+- Model Atap: ${roofInputs.value.roofType}
+- Dimensi: ${roofInputs.value.lebarAtap}m x ${roofInputs.value.panjangAtap}m | Kemiringan: ${roofInputs.value.sudutKemiringan}° | Overstek: ${roofInputs.value.overstek}m
+- Luas Volume Atap: ${roofResults.value.volumeAtap} m²
+- Kebutuhan Kanal C KENCANA: ${roofResults.value.jumlahKanalCRounded} Batang
+- Kebutuhan Reng KENCANA: ${roofResults.value.jumlahRengRounded} Batang
+- Kebutuhan Sekrup SDS: ${formatNumber(roofResults.value.jumlahSekrup)} Pcs`.trim()
+  } else if (activeTab.value === 'kebutuhanAtap' && atapResults.value) {
+    categoryName = `Penutup Atap (${getAtapProfileLabel(atapInputs.value.jenisAtap)})`
+    details = `
+- Profil Atap: ${getAtapProfileLabel(atapInputs.value.jenisAtap)}
+- Model Atap: ${atapInputs.value.modelAtap}
+- Dimensi: Panjang Lereng ${atapInputs.value.panjangAtap}m x Lebar Bentang ${atapInputs.value.lebarAtap}m
+- Total Lembar Order: ${atapResults.value.totalLembarOrder} Lembar
+- Total Meter Order: ${atapResults.value.totalMeterOrder} m'
+- Fixing Strap: ${atapResults.value.fixingStrap} Pcs
+- Sekrup Pengikat: ${atapResults.value.jumlahSekrup} Pcs`.trim()
+  } else if (activeTab.value === 'paraPara' && paraParaResults.value) {
+    categoryName = `Para - para (${paraParaInputs.value.tipeParaPara})`
+    details = `
+- Tipe Para-Para: ${paraParaInputs.value.tipeParaPara}
+- Dimensi Area: ${paraParaInputs.value.panjangArea / 1000}m x ${paraParaInputs.value.lebarArea / 1000}m (${paraParaResults.value.area} m²)
+- Batang Hollow KENCANA: ${paraParaResults.value.jumlahParaPara} Batang
+- Total Panjang Hollow: ${paraParaResults.value.totalPanjangParaPara} m
+- Gantungan Hanger: ${paraParaResults.value.jumlahHanger} Batang
+- Braket L: ${paraParaResults.value.braketL} Pcs | Tie Rod: ${paraParaResults.value.tieRod} Pcs`.trim()
+  } else if (activeTab.value === 'furing' && furingResults.value) {
+    categoryName = `Furing Plafon (${furingInputs.value.tipeFuring})`
+    details = `
+- Tipe Furing: ${furingInputs.value.tipeFuring} (${furingInputs.value.tebalFuring} mm)
+- Dimensi Plafon: ${furingInputs.value.panjangArea / 1000}m x ${furingInputs.value.lebarArea / 1000}m
+- Status Keamanan: ${furingResults.value.statusIzin} (Lendutan ${furingResults.value.lendutanMaksimum} mm <= Izin ${furingResults.value.izin} mm)
+- Batang Furing: ${furingResults.value.jumlahBatangFuring} Batang (${furingResults.value.totalPanjangFuringM} m)
+- Batang Hanger: ${furingResults.value.jumlahBatangHanger} Batang
+- Bracket L: ${furingResults.value.jumlahBracketL} Pcs | Tie Rod: ${furingResults.value.jumlahTieRod} Pcs`.trim()
+  }
+
+  const message = `Halo Tim Halo KENCANA,
+
+Saya ingin konsultasi teknis dan penawaran material untuk hasil perhitungan kalkulator:
+------------------------------------------
+Kategori: ${categoryName}
+Nama: ${clientName.value.trim()}
+Sumber Info: ${finalSource}
+
+RINCIAN ESTIMASI KEBUTUHAN:
+${details}
+------------------------------------------
+Mohon informasi ketersediaan material terdekat, harga distributor, serta layanan MaxiCAD jika diperlukan. Terima kasih.`
+
+  const waUrl = `https://wa.me/6281131158000?text=${encodeURIComponent(message)}`
+  if (typeof window !== 'undefined') {
+    window.open(waUrl, '_blank')
+  }
+}
+
+// Print Handler
+const handlePrint = () => {
+  if (typeof window !== 'undefined') {
+    window.print()
+  }
+}
 </script>
 
 <template>
-  <div class="min-h-screen bg-slate-50 font-sans pb-20">
-    <!-- Top Header Banner -->
-    <section class="bg-gradient-to-r from-slate-900 via-slate-800 to-red-950 text-white py-12 sm:py-16">
+  <div class="min-h-screen bg-slate-50 text-slate-900 font-sans antialiased selection:bg-red-600 selection:text-white pb-20">
+
+    <!-- ========== TOP HEADER BANNER ========== -->
+    <section class="bg-gradient-to-r from-slate-950 via-slate-900 to-red-950 text-white py-12 sm:py-16">
       <div class="max-w-[1300px] mx-auto px-6 sm:px-10 lg:px-16 text-center space-y-4">
         <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-white/10 text-red-400 border border-white/10">
           <Calculator class="w-3.5 h-3.5" />
           <span>Alat Bantu Estimasi Konstruksi</span>
         </div>
 
-        <h1 class="text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight">
+        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight">
           Kalkulator Baja Ringan <span class="text-red-500">KENCANA</span>
         </h1>
 
         <p class="text-xs sm:text-base text-slate-300 max-w-2xl mx-auto leading-relaxed">
-          Hitung estimasi kebutuhan baja ringan, genteng metal, dan aksesoris atap secara instan, presisi, dan hemat biaya untuk bangunan Anda.
+          Hitung estimasi kebutuhan rangka atap, penutup atap spandek, rangka para-para, dan furing plafon secara instan, presisi, dan hemat biaya.
         </p>
+
+        <!-- Access Badge (No Registration Needed) -->
+        <div class="pt-2 flex items-center justify-center gap-2">
+          <span class="inline-flex items-center gap-1.5 bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-xs font-bold px-3 py-1 rounded-full shadow-sm">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            Akses Penuh Aktif — Siap Digunakan Tanpa Registrasi
+          </span>
+        </div>
       </div>
     </section>
 
-    <!-- Calculator Container -->
+    <!-- ========== MAIN CALCULATOR CONTAINER ========== -->
     <main class="max-w-[1300px] mx-auto px-4 sm:px-6 lg:px-8 -mt-6">
-      <div class="bg-white rounded-2xl sm:rounded-3xl shadow-xl border border-slate-200/80 overflow-hidden">
-        <!-- Info Banner -->
-        <div class="bg-red-50 border-b border-red-100 p-4 sm:px-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs sm:text-sm text-slate-700">
+      <div class="bg-white rounded-2xl sm:rounded-3xl shadow-xl border border-slate-200/80 p-5 sm:p-8 space-y-8">
+
+        <!-- Info & Disclaimer Bar -->
+        <div class="bg-red-50 border border-red-100 rounded-xl p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs sm:text-sm text-slate-700">
           <div class="flex items-center space-x-2.5">
             <Info class="w-4 h-4 text-kencana-red shrink-0" />
-            <span>Kalkulator ini memberikan estimasi jumlah kebutuhan material. Untuk analisis struktur kuda-kuda presisi, konsultasikan ke tim MaxiCAD Kencana.</span>
+            <span>Kalkulator ini memberikan estimasi jumlah kebutuhan material riil di lapangan. Untuk analisis struktur kuda-kuda bersertifikat, konsultasikan gratis ke tim MaxiCAD Kencana.</span>
           </div>
-          <a 
-            href="https://wa.me/6281131158000?text=Halo%20Kencana,%20saya%20ingin%20konsultasi%20perhitungan%20rangka%20atap%20MaxiCAD" 
+          <a
+            href="https://wa.me/6281131158000?text=Halo%20Kencana,%20saya%20ingin%20konsultasi%20perhitungan%20kalkulator%20baja%20ringan"
             target="_blank"
             class="font-bold text-kencana-red hover:underline shrink-0 flex items-center space-x-1"
           >
-            <MessageCircle class="w-3.5 h-3.5" />
-            <span>Bantuan Teknis Halo KENCANA</span>
+            <MessageCircle class="w-4 h-4" />
+            <span>Halo KENCANA: 0811-3115-8000</span>
           </a>
         </div>
 
-        <!-- Loading Skeleton -->
-        <div v-if="!isLoaded" class="py-24 text-center space-y-4">
-          <div class="w-10 h-10 border-4 border-red-600 border-t-transparent rounded-full animate-spin mx-auto"></div>
-          <p class="text-sm text-slate-500 font-medium">Memuat Kalkulator Baja Ringan Kencana...</p>
+        <!-- Category Navigation Cards (4 Categories with images) -->
+        <div>
+          <div class="flex items-center gap-2 mb-3">
+            <span class="flex items-center justify-center w-5 h-5 rounded-full bg-red-100 text-red-600 text-xs font-bold font-mono">1</span>
+            <h2 class="text-xs font-bold uppercase tracking-wider text-slate-700">
+              Pilih Kategori Produk KENCANA
+            </h2>
+          </div>
+
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
+            <button
+              v-for="tab in tabs"
+              :key="tab.id"
+              type="button"
+              @click="setTab(tab.id)"
+              class="flex flex-col group cursor-pointer focus:outline-none transition-all duration-200 text-left"
+              :aria-label="`Pilih kategori ${tab.label}`"
+            >
+              <!-- Thumbnail Card -->
+              <div
+                class="relative w-full aspect-[4/3] rounded-2xl overflow-hidden p-2 flex items-center justify-center transition-all duration-300 border bg-white"
+                :class="activeTab === tab.id
+                  ? 'border-2 border-red-600 shadow-md ring-2 ring-red-500/20 scale-[1.02]'
+                  : 'border-slate-200/90 hover:border-red-300 hover:shadow-sm group-hover:scale-[1.01]'"
+              >
+                <!-- Active Indicator Pulse -->
+                <div
+                  v-if="activeTab === tab.id"
+                  class="absolute top-2 right-2 z-20 w-2.5 h-2.5 rounded-full bg-red-600 ring-2 ring-white shadow-xs animate-pulse"
+                />
+
+                <!-- Real Product Image -->
+                <img
+                  :src="tab.imageSrc"
+                  :alt="tab.label"
+                  loading="lazy"
+                  class="w-full h-full object-contain p-1 group-hover:scale-105 transition-transform duration-300"
+                />
+              </div>
+
+              <!-- Bottom Label Pill -->
+              <div
+                class="mt-2 w-full py-2 px-3 rounded-xl text-center text-xs sm:text-sm font-extrabold transition-all duration-200 shadow-xs"
+                :class="activeTab === tab.id
+                  ? 'bg-red-600 text-white shadow-md shadow-red-600/25 ring-1 ring-red-600'
+                  : 'bg-red-600 text-white opacity-90 group-hover:opacity-100 group-hover:bg-red-700'"
+              >
+                {{ tab.label }}
+              </div>
+            </button>
+          </div>
         </div>
 
-        <!-- Embedded Vercel Web Application -->
-        <div class="w-full overflow-hidden min-h-[900px]">
-          <iframe 
-            src="https://kalkulator-baja-ringan-kencana-4iu2.vercel.app/?logged_in=false&parent_url=https%3A%2F%2Fkencanaindonesia.co.id%2Fkalkulator-baja-ringan-kencana%2F"
-            title="Kalkulator Baja Ringan Kencana"
-            allow="clipboard-write"
-            @load="isLoaded = true"
-            class="w-full min-h-[1400px] sm:min-h-[2200px] border-0"
-            style="width: 100%; border: none;"
-          ></iframe>
+        <!-- Contextual Description Banner -->
+        <div class="bg-red-50/70 border border-red-100 p-4 sm:p-5 rounded-xl flex items-start gap-3">
+          <div class="w-8 h-8 rounded-lg bg-red-100 flex items-center justify-center text-red-600 shrink-0 mt-0.5">
+            <Sparkles :size="16" />
+          </div>
+          <div>
+            <h3 class="text-xs font-bold uppercase tracking-widest text-red-800">
+              <span v-if="activeTab === 'rangkaAtap'">PERHITUNGAN RANGKA ATAP KENCANA</span>
+              <span v-else-if="activeTab === 'kebutuhanAtap'">PERHITUNGAN PENUTUP ATAP KENCANA</span>
+              <span v-else-if="activeTab === 'paraPara'">PERHITUNGAN GRID PARA-PARA KENCANA</span>
+              <span v-else-if="activeTab === 'furing'">PERHITUNGAN FURING SYSTEM KENCANA</span>
+            </h3>
+            <p class="text-xs text-red-700 mt-1 leading-relaxed">
+              <span v-if="activeTab === 'rangkaAtap'">Hitung kebutuhan profil Kanal C, Reng pengikat, serta sekrup pengunci KENCANA berstandar SNI sesuai model atap Anda.</span>
+              <span v-else-if="activeTab === 'kebutuhanAtap'">Hitung kebutuhan lembar penutup atap KENCANA (Spandek, Trimdeck, Gelombang) beserta Fixing Strap dan sekrup pengikat.</span>
+              <span v-else-if="activeTab === 'paraPara'">Hitung kebutuhan profil hollow kisi-kisi para-para gantung KENCANA berdasarkan jarak spasi grid dan penggantung hanger.</span>
+              <span v-else-if="activeTab === 'furing'">Hitung kebutuhan batang furing, siku Wall Angle, dan sekrup drywall untuk plafon ruangan, lengkap dengan evaluasi lendutan keselamatan.</span>
+            </p>
+          </div>
         </div>
+
+        <!-- Split Layout: Left = Form, Right = Visualizer Diagram -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+          <!-- ========== LEFT: INPUT FORM ========== -->
+          <div class="lg:col-span-7 space-y-6">
+
+            <!-- TAB 1 FORM: RANGKA ATAP -->
+            <form v-if="activeTab === 'rangkaAtap'" @submit.prevent="runCalculation" class="space-y-6">
+              <!-- Model Atap Selector -->
+              <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm space-y-4">
+                <label class="text-xs font-bold uppercase tracking-widest text-slate-500 flex items-center gap-2">
+                  <span class="flex items-center justify-center w-5 h-5 rounded-full bg-red-100 text-red-600 text-xs font-mono font-bold">2</span>
+                  Pilih Model Desain Atap
+                </label>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <!-- Pelana -->
+                  <button
+                    type="button"
+                    @click="roofInputs.roofType = 'Pelana'"
+                    class="group relative text-left rounded-xl overflow-hidden border-2 transition-all p-3 flex flex-col justify-between h-[180px] cursor-pointer"
+                    :class="roofInputs.roofType === 'Pelana'
+                      ? 'border-red-600 bg-red-50/20 ring-4 ring-red-500/5'
+                      : 'border-slate-200 hover:border-slate-300 bg-white'"
+                  >
+                    <div class="aspect-video w-full rounded-lg overflow-hidden bg-slate-50 flex items-center justify-center relative p-1">
+                      <svg viewBox="0 0 160 140" class="w-full h-full max-h-[105px] group-hover:scale-105 transition-transform duration-300" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <polygon points="20,100 75,123 75,73 20,53" fill="#ef4444" />
+                        <polygon points="75,123 135,99 135,49 105,24 75,73" fill="#b91c1c" />
+                        <polygon points="50,4 105,24 75,73 20,53" fill="#94a3b8" />
+                        <line x1="20" y1="53" x2="75" y2="73" stroke="#e2e8f0" stroke-width="1.5" stroke-linecap="round" />
+                        <line x1="75" y1="73" x2="105" y2="24" stroke="#e2e8f0" stroke-width="1.5" stroke-linecap="round" />
+                        <line x1="105" y1="24" x2="135" y2="49" stroke="#cbd5e1" stroke-width="1" stroke-linecap="round" />
+                        <line x1="20" y1="53" x2="50" y2="4" stroke="#cbd5e1" stroke-width="1" stroke-linecap="round" />
+                        <line x1="50" y1="4" x2="105" y2="24" stroke="#e2e8f0" stroke-width="1.5" stroke-linecap="round" />
+                      </svg>
+                    </div>
+                    <div class="flex items-center justify-between w-full mt-2">
+                      <h4 class="text-sm font-bold text-slate-800">Atap Pelana</h4>
+                      <div class="w-5 h-5 rounded-full flex items-center justify-center transition-all"
+                        :class="roofInputs.roofType === 'Pelana' ? 'bg-red-600 text-white' : 'border border-slate-300'">
+                        <Check v-if="roofInputs.roofType === 'Pelana'" :size="12" />
+                      </div>
+                    </div>
+                  </button>
+
+                  <!-- Limas -->
+                  <button
+                    type="button"
+                    @click="roofInputs.roofType = 'Limas'"
+                    class="group relative text-left rounded-xl overflow-hidden border-2 transition-all p-3 flex flex-col justify-between h-[180px] cursor-pointer"
+                    :class="roofInputs.roofType === 'Limas'
+                      ? 'border-red-600 bg-red-50/20 ring-4 ring-red-500/5'
+                      : 'border-slate-200 hover:border-slate-300 bg-white'"
+                  >
+                    <div class="aspect-video w-full rounded-lg overflow-hidden bg-slate-50 flex items-center justify-center relative p-1">
+                      <svg viewBox="0 0 160 140" class="w-full h-full max-h-[105px] group-hover:scale-105 transition-transform duration-300" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <polygon points="20,100 75,123 75,73 20,53" fill="#ef4444" />
+                        <polygon points="75,123 135,99 135,49 75,73" fill="#b91c1c" />
+                        <polygon points="20,53 75,73 62.5,22" fill="#94a3b8" />
+                        <polygon points="75,73 135,49 92.5,14 62.5,22" fill="#64748b" />
+                        <line x1="20" y1="53" x2="75" y2="73" stroke="#e2e8f0" stroke-width="1.5" stroke-linecap="round" />
+                        <line x1="75" y1="73" x2="135" y2="49" stroke="#e2e8f0" stroke-width="1.5" stroke-linecap="round" />
+                        <line x1="62.5" y1="22" x2="92.5" y2="14" stroke="#e2e8f0" stroke-width="1.5" stroke-linecap="round" />
+                      </svg>
+                    </div>
+                    <div class="flex items-center justify-between w-full mt-2">
+                      <h4 class="text-sm font-bold text-slate-800">Atap Limas / Perisai</h4>
+                      <div class="w-5 h-5 rounded-full flex items-center justify-center transition-all"
+                        :class="roofInputs.roofType === 'Limas' ? 'bg-red-600 text-white' : 'border border-slate-300'">
+                        <Check v-if="roofInputs.roofType === 'Limas'" :size="12" />
+                      </div>
+                    </div>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Dimensions Input Card -->
+              <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm space-y-4">
+                <label class="text-xs font-bold uppercase tracking-widest text-slate-500 flex items-center gap-2">
+                  <span class="flex items-center justify-center w-5 h-5 rounded-full bg-red-100 text-red-600 text-xs font-mono font-bold">3</span>
+                  Dimensi Luas Bangunan &amp; Sudut
+                </label>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <!-- Lebar -->
+                  <div class="space-y-1.5">
+                    <label class="text-xs font-bold text-slate-700">Lebar Atap (m)</label>
+                    <div class="relative flex items-center">
+                      <input
+                        v-model.number="roofInputs.lebarAtap"
+                        type="number"
+                        min="2"
+                        max="100"
+                        step="0.5"
+                        class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3.5 py-2.5 text-sm font-bold text-slate-800 focus:bg-white focus:ring-2 focus:ring-red-500 outline-none"
+                      />
+                      <span class="absolute right-3 text-xs text-slate-400 font-semibold">Meter</span>
+                    </div>
+                  </div>
+
+                  <!-- Panjang -->
+                  <div class="space-y-1.5">
+                    <label class="text-xs font-bold text-slate-700">Panjang Atap (m)</label>
+                    <div class="relative flex items-center">
+                      <input
+                        v-model.number="roofInputs.panjangAtap"
+                        type="number"
+                        min="2"
+                        max="100"
+                        step="0.5"
+                        class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3.5 py-2.5 text-sm font-bold text-slate-800 focus:bg-white focus:ring-2 focus:ring-red-500 outline-none"
+                      />
+                      <span class="absolute right-3 text-xs text-slate-400 font-semibold">Meter</span>
+                    </div>
+                  </div>
+
+                  <!-- Sudut Kemiringan -->
+                  <div class="space-y-1.5">
+                    <label class="text-xs font-bold text-slate-700">Sudut Kemiringan (Derajat)</label>
+                    <select
+                      v-model.number="roofInputs.sudutKemiringan"
+                      class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3.5 py-2.5 text-sm font-semibold text-slate-800 focus:bg-white focus:ring-2 focus:ring-red-500 outline-none cursor-pointer"
+                    >
+                      <option v-for="(cosVal, deg) in SLOPE_ANGLE_COS_MAP" :key="deg" :value="Number(deg)">
+                        {{ deg }}° (cos: {{ cosVal }}) {{ Number(deg) === 30 ? '— Standar Populer' : '' }}
+                      </option>
+                    </select>
+                  </div>
+
+                  <!-- Overstek -->
+                  <div class="space-y-1.5">
+                    <label class="text-xs font-bold text-slate-700">Overstek / Teritisan (m)</label>
+                    <div class="relative flex items-center">
+                      <input
+                        v-model.number="roofInputs.overstek"
+                        type="number"
+                        min="0"
+                        max="3"
+                        step="0.1"
+                        class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3.5 py-2.5 text-sm font-bold text-slate-800 focus:bg-white focus:ring-2 focus:ring-red-500 outline-none"
+                      />
+                      <span class="absolute right-3 text-xs text-slate-400 font-semibold">Meter</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Price Config Accordion -->
+                <div class="pt-2 border-t border-slate-100">
+                  <button
+                    type="button"
+                    @click="showAdvancedPrices = !showAdvancedPrices"
+                    class="flex items-center justify-between w-full text-xs font-bold text-slate-600 hover:text-red-600 transition-colors py-1"
+                  >
+                    <span class="flex items-center gap-1.5">
+                      <Sliders :size="14" />
+                      Pengaturan Harga Satuan Material (Opsional)
+                    </span>
+                    <component :is="showAdvancedPrices ? ChevronUp : ChevronDown" :size="16" />
+                  </button>
+
+                  <div v-show="showAdvancedPrices" class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-3">
+                    <div class="space-y-1">
+                      <label class="text-[11px] font-semibold text-slate-500">Harga Kanal C (/btg)</label>
+                      <input
+                        v-model.number="roofPrices.hargaKanalC"
+                        type="number"
+                        class="w-full bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs font-bold text-slate-800"
+                      />
+                    </div>
+                    <div class="space-y-1">
+                      <label class="text-[11px] font-semibold text-slate-500">Harga Reng (/btg)</label>
+                      <input
+                        v-model.number="roofPrices.hargaReng"
+                        type="number"
+                        class="w-full bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs font-bold text-slate-800"
+                      />
+                    </div>
+                    <div class="space-y-1">
+                      <label class="text-[11px] font-semibold text-slate-500">Harga Sekrup (/buah)</label>
+                      <input
+                        v-model.number="roofPrices.hargaSekrup"
+                        type="number"
+                        class="w-full bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs font-bold text-slate-800"
+                      />
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Action Buttons -->
+              <div class="flex items-center gap-3">
+                <button
+                  type="submit"
+                  :disabled="isCalculating"
+                  class="flex-1 bg-red-600 hover:bg-red-700 text-white font-extrabold text-sm py-3 px-6 rounded-xl transition-all duration-200 shadow-md hover:shadow-lg active:scale-98 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+                >
+                  <Calculator :size="18" />
+                  <span>{{ isCalculating ? 'Mengkalkulasi...' : 'Hitung Estimasi Kebutuhan' }}</span>
+                </button>
+                <button
+                  type="button"
+                  @click="resetRoof"
+                  class="px-4 py-3 bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold text-sm rounded-xl transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
+                  title="Reset nilai ke awal"
+                >
+                  <RotateCcw :size="16" />
+                  <span>Reset</span>
+                </button>
+              </div>
+            </form>
+
+            <!-- TAB 2 FORM: PENUTUP ATAP -->
+            <form v-else-if="activeTab === 'kebutuhanAtap'" @submit.prevent="runCalculation" class="space-y-6">
+              <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm space-y-5">
+                <label class="text-xs font-bold uppercase tracking-widest text-slate-500 flex items-center gap-2">
+                  <span class="flex items-center justify-center w-5 h-5 rounded-full bg-red-100 text-red-600 text-xs font-mono font-bold">2</span>
+                  Parameter Penutup Atap KENCANA
+                </label>
+
+                <!-- Jenis Profil Atap -->
+                <div class="space-y-1.5">
+                  <label class="text-xs font-bold text-slate-700 flex items-center gap-1.5">
+                    <Hash :size="14" class="text-slate-400" />
+                    Jenis / Profil Atap Logam
+                  </label>
+                  <select
+                    v-model="atapInputs.jenisAtap"
+                    class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3.5 py-2.5 text-sm font-semibold text-slate-800 focus:bg-white focus:ring-2 focus:ring-red-500 outline-none cursor-pointer"
+                  >
+                    <option v-for="prof in ATAP_PROFILES" :key="prof.value" :value="prof.value">
+                      {{ prof.label }}
+                    </option>
+                  </select>
+                </div>
+
+                <!-- Model Atap -->
+                <div class="space-y-2">
+                  <label class="text-xs font-bold text-slate-700 flex items-center gap-1.5">
+                    <Ruler :size="14" class="text-slate-400" />
+                    Model Konstruksi Atap
+                  </label>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <button
+                      type="button"
+                      @click="atapInputs.modelAtap = 'Pelana'"
+                      class="group text-left rounded-xl border-2 p-3 flex flex-col justify-between h-[110px] transition-all cursor-pointer"
+                      :class="atapInputs.modelAtap === 'Pelana'
+                        ? 'border-red-600 bg-red-50/20 ring-2 ring-red-500/10'
+                        : 'border-slate-200 hover:border-slate-300 bg-white'"
+                    >
+                      <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold text-slate-800">Atap Pelana (2 Sisi)</span>
+                        <div class="w-4 h-4 rounded-full flex items-center justify-center"
+                          :class="atapInputs.modelAtap === 'Pelana' ? 'bg-red-600 text-white' : 'border border-slate-300'">
+                          <Check v-if="atapInputs.modelAtap === 'Pelana'" :size="10" />
+                        </div>
+                      </div>
+                      <p class="text-[11px] text-slate-500 leading-snug">
+                        Terdiri dari 2 bidang miring kembar kiri dan kanan.
+                      </p>
+                    </button>
+
+                    <button
+                      type="button"
+                      @click="atapInputs.modelAtap = 'Skillion'"
+                      class="group text-left rounded-xl border-2 p-3 flex flex-col justify-between h-[110px] transition-all cursor-pointer"
+                      :class="atapInputs.modelAtap === 'Skillion'
+                        ? 'border-red-600 bg-red-50/20 ring-2 ring-red-500/10'
+                        : 'border-slate-200 hover:border-slate-300 bg-white'"
+                    >
+                      <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold text-slate-800">Atap Miring / Skillion (1 Sisi)</span>
+                        <div class="w-4 h-4 rounded-full flex items-center justify-center"
+                          :class="atapInputs.modelAtap === 'Skillion' ? 'bg-red-600 text-white' : 'border border-slate-300'">
+                          <Check v-if="atapInputs.modelAtap === 'Skillion'" :size="10" />
+                        </div>
+                      </div>
+                      <p class="text-[11px] text-slate-500 leading-snug">
+                        Atap satu bidang miring tunggal / kanopi teras.
+                      </p>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Dimensi -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div class="space-y-1.5">
+                    <label class="text-xs font-bold text-slate-700">Panjang Lereng Atap (m)</label>
+                    <div class="relative flex items-center">
+                      <input
+                        v-model.number="atapInputs.panjangAtap"
+                        type="number"
+                        min="1"
+                        max="100"
+                        step="0.1"
+                        class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3.5 py-2.5 text-sm font-bold text-slate-800 focus:bg-white focus:ring-2 focus:ring-red-500 outline-none"
+                      />
+                      <span class="absolute right-3 text-xs text-slate-400 font-semibold">Meter</span>
+                    </div>
+                  </div>
+
+                  <div class="space-y-1.5">
+                    <label class="text-xs font-bold text-slate-700">Lebar Bentangan Atap (m)</label>
+                    <div class="relative flex items-center">
+                      <input
+                        v-model.number="atapInputs.lebarAtap"
+                        type="number"
+                        min="1"
+                        max="100"
+                        step="0.1"
+                        class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3.5 py-2.5 text-sm font-bold text-slate-800 focus:bg-white focus:ring-2 focus:ring-red-500 outline-none"
+                      />
+                      <span class="absolute right-3 text-xs text-slate-400 font-semibold">Meter</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Buttons -->
+              <div class="flex items-center gap-3">
+                <button
+                  type="submit"
+                  :disabled="isCalculating"
+                  class="flex-1 bg-red-600 hover:bg-red-700 text-white font-extrabold text-sm py-3 px-6 rounded-xl transition-all duration-200 shadow-md hover:shadow-lg active:scale-98 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+                >
+                  <Calculator :size="18" />
+                  <span>{{ isCalculating ? 'Mengkalkulasi...' : 'Hitung Estimasi Kebutuhan' }}</span>
+                </button>
+                <button
+                  type="button"
+                  @click="resetAtap"
+                  class="px-4 py-3 bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold text-sm rounded-xl transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
+                >
+                  <RotateCcw :size="16" />
+                  <span>Reset</span>
+                </button>
+              </div>
+            </form>
+
+            <!-- TAB 3 FORM: PARA-PARA -->
+            <form v-else-if="activeTab === 'paraPara'" @submit.prevent="runCalculation" class="space-y-6">
+              <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm space-y-5">
+                <label class="text-xs font-bold uppercase tracking-widest text-slate-500 flex items-center gap-2">
+                  <span class="flex items-center justify-center w-5 h-5 rounded-full bg-red-100 text-red-600 text-xs font-mono font-bold">2</span>
+                  Parameter Desain Para-Para KENCANA
+                </label>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div class="space-y-1.5">
+                    <label class="text-xs font-bold text-slate-700 flex items-center gap-1.5">
+                      <Hash :size="14" class="text-slate-400" />
+                      Tipe Profil Para-Para
+                    </label>
+                    <select
+                      v-model="paraParaInputs.tipeParaPara"
+                      class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3.5 py-2.5 text-sm font-semibold text-slate-800 focus:bg-white focus:ring-2 focus:ring-red-500 outline-none cursor-pointer"
+                    >
+                      <option value="30x54">Para - Para 30x54 (Standar)</option>
+                      <option value="30x79">Para - Para 30x79 (Lebar)</option>
+                    </select>
+                  </div>
+
+                  <div class="space-y-1.5">
+                    <label class="text-xs font-bold text-slate-700 flex items-center gap-1.5">
+                      <Ruler :size="14" class="text-slate-400" />
+                      Jarak Gantungan Hanger
+                    </label>
+                    <select
+                      v-model.number="paraParaInputs.jarakHanger"
+                      class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3.5 py-2.5 text-sm font-semibold text-slate-800 focus:bg-white focus:ring-2 focus:ring-red-500 outline-none cursor-pointer"
+                    >
+                      <option :value="1200">1200 mm (Standar Umum)</option>
+                      <option :value="1500">1500 mm (Jarak Lebar)</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div class="space-y-1.5">
+                    <div class="flex justify-between items-center">
+                      <label class="text-xs font-bold text-slate-700">Panjang Area (mm)</label>
+                      <span class="text-[10px] text-slate-400 font-mono bg-slate-100 px-1.5 py-0.5 rounded font-semibold">
+                        {{ (paraParaInputs.panjangArea / 1000).toFixed(2) }} m
+                      </span>
+                    </div>
+                    <input
+                      v-model.number="paraParaInputs.panjangArea"
+                      type="number"
+                      min="500"
+                      step="100"
+                      class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3.5 py-2.5 text-sm font-bold text-slate-800 focus:bg-white focus:ring-2 focus:ring-red-500 outline-none"
+                    />
+                  </div>
+
+                  <div class="space-y-1.5">
+                    <div class="flex justify-between items-center">
+                      <label class="text-xs font-bold text-slate-700">Lebar Area (mm)</label>
+                      <span class="text-[10px] text-slate-400 font-mono bg-slate-100 px-1.5 py-0.5 rounded font-semibold">
+                        {{ (paraParaInputs.lebarArea / 1000).toFixed(2) }} m
+                      </span>
+                    </div>
+                    <input
+                      v-model.number="paraParaInputs.lebarArea"
+                      type="number"
+                      min="500"
+                      step="100"
+                      class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3.5 py-2.5 text-sm font-bold text-slate-800 focus:bg-white focus:ring-2 focus:ring-red-500 outline-none"
+                    />
+                  </div>
+                </div>
+
+                <!-- Jarak Spasi Antar Kisi -->
+                <div class="space-y-1.5">
+                  <label class="text-xs font-bold text-slate-700">Jarak Spasi Antar Kisi (Grid Gap)</label>
+                  <select
+                    v-model.number="paraParaInputs.jarakSpasi"
+                    class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3.5 py-2.5 text-sm font-semibold text-slate-800 focus:bg-white focus:ring-2 focus:ring-red-500 outline-none cursor-pointer"
+                  >
+                    <option :value="0">Spasi 0 (Kerapatan 42 mm)</option>
+                    <option :value="1">Spasi 1 (Kerapatan 54 mm)</option>
+                    <option :value="2">Spasi 2 (Kerapatan 60 mm)</option>
+                    <option :value="3">Spasi 3 (Kerapatan 75 mm)</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Buttons -->
+              <div class="flex items-center gap-3">
+                <button
+                  type="submit"
+                  :disabled="isCalculating"
+                  class="flex-1 bg-red-600 hover:bg-red-700 text-white font-extrabold text-sm py-3 px-6 rounded-xl transition-all duration-200 shadow-md hover:shadow-lg active:scale-98 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+                >
+                  <Calculator :size="18" />
+                  <span>{{ isCalculating ? 'Mengkalkulasi...' : 'Hitung Estimasi Kebutuhan' }}</span>
+                </button>
+                <button
+                  type="button"
+                  @click="resetParaPara"
+                  class="px-4 py-3 bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold text-sm rounded-xl transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
+                >
+                  <RotateCcw :size="16" />
+                  <span>Reset</span>
+                </button>
+              </div>
+            </form>
+
+            <!-- TAB 4 FORM: FURING -->
+            <form v-else-if="activeTab === 'furing'" @submit.prevent="runCalculation" class="space-y-6">
+              <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm space-y-5">
+                <label class="text-xs font-bold uppercase tracking-widest text-slate-500 flex items-center gap-2">
+                  <span class="flex items-center justify-center w-5 h-5 rounded-full bg-red-100 text-red-600 text-xs font-mono font-bold">2</span>
+                  Parameter Desain Plafon Furing KENCANA
+                </label>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div class="space-y-1.5">
+                    <label class="text-xs font-bold text-slate-700">Tipe Batang Furing</label>
+                    <select
+                      v-model="furingInputs.tipeFuring"
+                      class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3.5 py-2.5 text-sm font-semibold text-slate-800 focus:bg-white focus:ring-2 focus:ring-red-500 outline-none cursor-pointer"
+                    >
+                      <option value="33x15">Furing 33x15 (Standar)</option>
+                      <option value="35x15">Furing 35x15 (Ekstra Kokoh)</option>
+                    </select>
+                  </div>
+
+                  <div class="space-y-1.5">
+                    <label class="text-xs font-bold text-slate-700">Tebal Baja Furing (BMT)</label>
+                    <select
+                      v-model.number="furingInputs.tebalFuring"
+                      class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3.5 py-2.5 text-sm font-semibold text-slate-800 focus:bg-white focus:ring-2 focus:ring-red-500 outline-none cursor-pointer"
+                    >
+                      <option :value="0.35">0.35 mm (Standar Plafon Rumah)</option>
+                      <option :value="0.40">0.40 mm</option>
+                      <option :value="0.45">0.45 mm</option>
+                      <option :value="0.50">0.50 mm</option>
+                      <option :value="0.55">0.55 mm (Tebal Proyek Komersial)</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div class="space-y-1.5">
+                    <label class="text-xs font-bold text-slate-700">Jarak Rangka Furing</label>
+                    <select
+                      :value="furingInputs.jarakFuring"
+                      @change="handleJarakFuringChange(Number(($event.target as HTMLSelectElement).value))"
+                      class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3.5 py-2.5 text-sm font-semibold text-slate-800 focus:bg-white focus:ring-2 focus:ring-red-500 outline-none cursor-pointer"
+                    >
+                      <option :value="600">600 mm (Rekomendasi Standar)</option>
+                      <option :value="1200">1200 mm</option>
+                    </select>
+                  </div>
+
+                  <div class="space-y-1.5">
+                    <label class="text-xs font-bold text-slate-700">Jarak Hanger Penggantung</label>
+                    <select
+                      :value="furingInputs.jarakHanger"
+                      @change="handleJarakHangerChange(Number(($event.target as HTMLSelectElement).value))"
+                      class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3.5 py-2.5 text-sm font-semibold text-slate-800 focus:bg-white focus:ring-2 focus:ring-red-500 outline-none cursor-pointer"
+                    >
+                      <option :value="1200">1200 mm (Standar)</option>
+                      <option :value="600">600 mm (Ekstra Kerapatan)</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                  <div class="space-y-1.5">
+                    <div class="flex justify-between items-center">
+                      <label class="text-xs font-bold text-slate-700">Panjang Ruang (mm)</label>
+                    </div>
+                    <input
+                      v-model.number="furingInputs.panjangArea"
+                      type="number"
+                      min="500"
+                      step="100"
+                      class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3.5 py-2.5 text-sm font-bold text-slate-800 focus:bg-white focus:ring-2 focus:ring-red-500 outline-none"
+                    />
+                  </div>
+
+                  <div class="space-y-1.5">
+                    <div class="flex justify-between items-center">
+                      <label class="text-xs font-bold text-slate-700">Lebar Ruang (mm)</label>
+                    </div>
+                    <input
+                      v-model.number="furingInputs.lebarArea"
+                      type="number"
+                      min="500"
+                      step="100"
+                      class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3.5 py-2.5 text-sm font-bold text-slate-800 focus:bg-white focus:ring-2 focus:ring-red-500 outline-none"
+                    />
+                  </div>
+
+                  <div class="space-y-1.5">
+                    <label class="text-xs font-bold text-slate-700">Beban Plafon (kg/m²)</label>
+                    <input
+                      v-model.number="furingInputs.beratPlafon"
+                      type="number"
+                      min="1"
+                      max="50"
+                      class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3.5 py-2.5 text-sm font-bold text-slate-800 focus:bg-white focus:ring-2 focus:ring-red-500 outline-none"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <!-- Buttons -->
+              <div class="flex items-center gap-3">
+                <button
+                  type="submit"
+                  :disabled="isCalculating"
+                  class="flex-1 bg-red-600 hover:bg-red-700 text-white font-extrabold text-sm py-3 px-6 rounded-xl transition-all duration-200 shadow-md hover:shadow-lg active:scale-98 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+                >
+                  <Calculator :size="18" />
+                  <span>{{ isCalculating ? 'Mengkalkulasi...' : 'Hitung Estimasi Kebutuhan' }}</span>
+                </button>
+                <button
+                  type="button"
+                  @click="resetFuring"
+                  class="px-4 py-3 bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold text-sm rounded-xl transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
+                >
+                  <RotateCcw :size="16" />
+                  <span>Reset</span>
+                </button>
+              </div>
+            </form>
+
+            <!-- Loading Steps Animation Card -->
+            <div v-if="isCalculating" class="bg-red-50/70 border border-red-200 rounded-xl p-5 space-y-3 animate-fadeIn">
+              <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-red-700">
+                <div class="w-4 h-4 border-2 border-red-600 border-t-transparent rounded-full animate-spin"></div>
+                <span>Proses Perhitungan Struktur KENCANA Sedang Berjalan...</span>
+              </div>
+              <ul class="space-y-1.5 text-xs text-slate-600 pl-6">
+                <li
+                  v-for="(step, idx) in calculationSteps"
+                  :key="idx"
+                  class="flex items-center gap-2 transition-all duration-200"
+                  :class="idx <= calcStepIndex ? 'text-slate-900 font-bold' : 'text-slate-400 opacity-60'"
+                >
+                  <span
+                    class="w-1.5 h-1.5 rounded-full"
+                    :class="idx <= calcStepIndex ? 'bg-red-600' : 'bg-slate-300'"
+                  />
+                  <span>{{ step }}</span>
+                </li>
+              </ul>
+            </div>
+
+          </div>
+
+          <!-- ========== RIGHT: INTERACTIVE SVG VISUALIZER ========== -->
+          <div class="lg:col-span-5 lg:sticky lg:top-24 space-y-6">
+            <div class="bg-slate-50 rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm relative overflow-hidden min-h-[340px] flex flex-col justify-between">
+              <!-- Visualizer Header -->
+              <div class="flex items-center justify-between pb-3 border-b border-slate-200/80">
+                <div>
+                  <span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest block">Interactive Diagram</span>
+                  <h4 class="text-xs sm:text-sm font-bold text-slate-800">
+                    <span v-if="activeTab === 'rangkaAtap'">Visualisasi Struktur Atap</span>
+                    <span v-else-if="activeTab === 'kebutuhanAtap'">Pola Pasang Penutup Atap</span>
+                    <span v-else-if="activeTab === 'paraPara'">Rancangan Grid Para-Para</span>
+                    <span v-else-if="activeTab === 'furing'">Pola Rangka Plafon Furing</span>
+                  </h4>
+                </div>
+                <span class="inline-flex items-center gap-1.5 bg-white border border-slate-200 px-2.5 py-1 rounded-full text-[11px] font-semibold text-slate-600 shadow-xs">
+                  <span class="w-2 h-2 rounded-full bg-red-600 animate-pulse"></span>
+                  Live View
+                </span>
+              </div>
+
+              <!-- SVG Canvas -->
+              <div class="w-full h-[220px] flex items-center justify-center my-4 overflow-visible">
+                <svg viewBox="0 0 500 260" class="w-full h-full drop-shadow-sm overflow-visible">
+                  <defs>
+                    <marker id="arrow-red" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                      <path d="M 0 0 L 10 5 L 0 10 z" fill="#dc2626" />
+                    </marker>
+                    <marker id="arrow-slate" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                      <path d="M 0 0 L 10 5 L 0 10 z" fill="#1e293b" />
+                    </marker>
+                    <linearGradient id="roofGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stopColor="#991b1b" />
+                      <stop offset="100%" stopColor="#dc2626" />
+                    </linearGradient>
+                    <linearGradient id="roofGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stopColor="#fee2e2" />
+                      <stop offset="100%" stopColor="#fca5a5" />
+                    </linearGradient>
+                  </defs>
+
+                  <!-- 1. Rangka Atap: Pelana -->
+                  <g v-if="activeTab === 'rangkaAtap' && roofInputs.roofType === 'Pelana'">
+                    <g transform="translate(30, 20)">
+                      <rect x="50" y="140" width="120" height="60" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2" stroke-linejoin="round" />
+                      <rect x="70" y="155" width="22" height="30" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5" />
+                      <rect x="128" y="155" width="22" height="30" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5" />
+                      <polygon
+                        :points="`110,${140 - roofHeightPx} ${50 - overstekPx},140 ${170 + overstekPx},140`"
+                        fill="url(#roofGrad)"
+                        stroke="#7f1d1d"
+                        stroke-width="2.5"
+                        stroke-linejoin="round"
+                      />
+                      <line x1="110" y1="140" x2="110" y2="140 - roofHeightPx" stroke="#1e293b" stroke-width="1.5" stroke-dasharray="3 3" />
+                      <text x="110" y="215" fill="#1e293b" font-size="9" font-weight="bold" text-anchor="middle">TAMPAK DEPAN ({{ roofInputs.sudutKemiringan }}°)</text>
+                    </g>
+                    <g transform="translate(250, 20)">
+                      <rect x="20" y="50" width="160" height="110" fill="url(#roofGrad2)" stroke="#1e293b" stroke-width="2" stroke-linejoin="round" />
+                      <line x1="100" y1="50" x2="100" y2="160" stroke="#dc2626" stroke-width="2.5" />
+                      <line x1="20" y1="180" x2="180" y2="180" stroke="#1e293b" stroke-width="1" marker-end="url(#arrow-slate)" marker-start="url(#arrow-slate)" />
+                      <text x="100" y="195" fill="#1e293b" font-size="9" font-weight="bold" text-anchor="middle">Panjang: {{ roofInputs.panjangAtap }}m</text>
+                      <line x1="195" y1="50" x2="195" y2="160" stroke="#1e293b" stroke-width="1" marker-end="url(#arrow-slate)" marker-start="url(#arrow-slate)" />
+                      <text x="205" y="110" fill="#1e293b" font-size="9" font-weight="bold">Lebar: {{ roofInputs.lebarAtap }}m</text>
+                      <text x="100" y="40" fill="#64748b" font-size="9" font-weight="bold" text-anchor="middle">TAMPAK ATAS</text>
+                    </g>
+                  </g>
+
+                  <!-- 2. Rangka Atap: Limas -->
+                  <g v-else-if="activeTab === 'rangkaAtap' && roofInputs.roofType === 'Limas'">
+                    <g transform="translate(30, 20)">
+                      <rect x="50" y="140" width="120" height="60" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2" stroke-linejoin="round" />
+                      <polygon
+                        :points="`75,${140 - roofHeightPx} 145,${140 - roofHeightPx} ${170 + overstekPx},140 ${50 - overstekPx},140`"
+                        fill="url(#roofGrad)"
+                        stroke="#7f1d1d"
+                        stroke-width="2.5"
+                        stroke-linejoin="round"
+                      />
+                      <text x="110" y="215" fill="#1e293b" font-size="9" font-weight="bold" text-anchor="middle">TAMPAK DEPAN (LIMAS)</text>
+                    </g>
+                    <g transform="translate(250, 20)">
+                      <rect x="20" y="50" width="160" height="110" fill="url(#roofGrad2)" stroke="#1e293b" stroke-width="2" stroke-linejoin="round" />
+                      <polygon points="20,50 60,105 20,160" fill="#dc2626" fill-opacity="0.1" stroke="#dc2626" stroke-width="1.5" />
+                      <polygon points="180,50 140,105 180,160" fill="#dc2626" fill-opacity="0.1" stroke="#dc2626" stroke-width="1.5" />
+                      <line x1="60" y1="105" x2="140" y2="105" stroke="#dc2626" stroke-width="2.5" />
+                      <line x1="20" y1="50" x2="60" y2="105" stroke="#dc2626" stroke-width="2" />
+                      <line x1="20" y1="160" x2="60" y2="105" stroke="#dc2626" stroke-width="2" />
+                      <line x1="180" y1="50" x2="140" y2="105" stroke="#dc2626" stroke-width="2" />
+                      <line x1="180" y1="160" x2="140" y2="105" stroke="#dc2626" stroke-width="2" />
+                      <text x="100" y="40" fill="#64748b" font-size="9" font-weight="bold" text-anchor="middle">TAMPAK ATAS (JURAI)</text>
+                      <text x="100" y="125" fill="#dc2626" font-size="8" font-weight="bold" text-anchor="middle">Nok Tengah</text>
+                    </g>
+                  </g>
+
+                  <!-- 3. Penutup Atap -->
+                  <g v-else-if="activeTab === 'kebutuhanAtap'">
+                    <g transform="translate(80, 25)">
+                      <rect x="20" y="30" width="220" height="140" fill="#fef2f2" stroke="#dc2626" stroke-width="2" rx="4" />
+                      <!-- Corrugation lines -->
+                      <line v-for="n in 9" :key="n" :x1="20 + n * 22" y1="30" :x2="20 + n * 22" y2="170" stroke="#fca5a5" stroke-width="1.5" />
+                      <line x1="20" y1="190" x2="240" y2="190" stroke="#1e293b" stroke-width="1" marker-end="url(#arrow-slate)" marker-start="url(#arrow-slate)" />
+                      <text x="130" y="205" fill="#1e293b" font-size="10" font-weight="bold" text-anchor="middle">Lebar Bentangan: {{ atapInputs.lebarAtap }} m</text>
+                      <line x1="255" y1="30" x2="255" y2="170" stroke="#1e293b" stroke-width="1" marker-end="url(#arrow-slate)" marker-start="url(#arrow-slate)" />
+                      <text x="265" y="105" fill="#1e293b" font-size="10" font-weight="bold">Panjang Lereng: {{ atapInputs.panjangAtap }} m</text>
+                      <text x="130" y="20" fill="#7f1d1d" font-size="10" font-weight="bold" text-anchor="middle">Profil: {{ getAtapProfileLabel(atapInputs.jenisAtap) }}</text>
+                    </g>
+                  </g>
+
+                  <!-- 4. Para-para -->
+                  <g v-else-if="activeTab === 'paraPara'">
+                    <g transform="translate(130, 25)">
+                      <rect
+                        :x="(240 - paraParaGeometry.w) / 2"
+                        :y="(160 - paraParaGeometry.l) / 2"
+                        :width="paraParaGeometry.w"
+                        :height="paraParaGeometry.l"
+                        fill="#f8fafc"
+                        stroke="#334155"
+                        stroke-width="2.5"
+                      />
+                      <line
+                        v-for="i in 5"
+                        :key="`h-${i}`"
+                        :x1="(240 - paraParaGeometry.w) / 2"
+                        :y1="(160 - paraParaGeometry.l) / 2 + (paraParaGeometry.l * i) / 6"
+                        :x2="(240 - paraParaGeometry.w) / 2 + paraParaGeometry.w"
+                        :y2="(160 - paraParaGeometry.l) / 2 + (paraParaGeometry.l * i) / 6"
+                        stroke="#ef4444"
+                        stroke-width="1.5"
+                      />
+                      <line
+                        v-for="i in 5"
+                        :key="`v-${i}`"
+                        :x1="(240 - paraParaGeometry.w) / 2 + (paraParaGeometry.w * i) / 6"
+                        :y1="(160 - paraParaGeometry.l) / 2"
+                        :x2="(240 - paraParaGeometry.w) / 2 + (paraParaGeometry.w * i) / 6"
+                        :y2="(160 - paraParaGeometry.l) / 2 + paraParaGeometry.l"
+                        stroke="#dc2626"
+                        stroke-width="1"
+                      />
+                      <text x="120" y="200" fill="#1e293b" font-size="9" font-weight="bold" text-anchor="middle">
+                        Panjang: {{ paraParaGeometry.lM }}m × Lebar: {{ paraParaGeometry.wM }}m
+                      </text>
+                    </g>
+                  </g>
+
+                  <!-- 5. Furing -->
+                  <g v-else-if="activeTab === 'furing'">
+                    <g transform="translate(130, 25)">
+                      <rect
+                        :x="(240 - furingGeometry.w) / 2"
+                        :y="(160 - furingGeometry.l) / 2"
+                        :width="furingGeometry.w"
+                        :height="furingGeometry.l"
+                        fill="#f8fafc"
+                        stroke="#334155"
+                        stroke-width="2.5"
+                      />
+                      <line
+                        v-for="i in 4"
+                        :key="`fh-${i}`"
+                        :x1="(240 - furingGeometry.w) / 2"
+                        :y1="(160 - furingGeometry.l) / 2 + (furingGeometry.l * i) / 5"
+                        :x2="(240 - furingGeometry.w) / 2 + furingGeometry.w"
+                        :y2="(160 - furingGeometry.l) / 2 + (furingGeometry.l * i) / 5"
+                        stroke="#ef4444"
+                        stroke-width="1.5"
+                      />
+                      <line
+                        v-for="i in 4"
+                        :key="`fv-${i}`"
+                        :x1="(240 - furingGeometry.w) / 2 + (furingGeometry.w * i) / 5"
+                        :y1="(160 - furingGeometry.l) / 2"
+                        :x2="(240 - furingGeometry.w) / 2 + (furingGeometry.w * i) / 5"
+                        :y2="(160 - furingGeometry.l) / 2 + furingGeometry.l"
+                        stroke="#0284c7"
+                        stroke-width="1.5"
+                        stroke-dasharray="3 3"
+                      />
+                      <text x="120" y="200" fill="#1e293b" font-size="9" font-weight="bold" text-anchor="middle">
+                        Furing Plafon: {{ furingGeometry.lM }}m × {{ furingGeometry.wM }}m
+                      </text>
+                    </g>
+                  </g>
+                </svg>
+              </div>
+
+              <!-- Visualizer Footer Specs -->
+              <div class="pt-3 border-t border-slate-200/80 text-[11px] text-slate-500 flex items-center justify-between">
+                <span class="flex items-center gap-1 font-semibold text-slate-700">
+                  <Compass :size="13" class="text-red-600" />
+                  Presisi Geometris Kencana
+                </span>
+                <span class="text-slate-400">Dimensi diperbarui otomatis</span>
+              </div>
+            </div>
+
+            <!-- Helpful Tips Card -->
+            <div class="bg-white border border-slate-200 rounded-xl p-4 text-xs text-slate-600 space-y-2">
+              <div class="font-bold text-slate-800 flex items-center gap-1.5">
+                <Info :size="14" class="text-red-600" />
+                Tips Pemasangan SNI
+              </div>
+              <p class="text-[11px] leading-relaxed text-slate-500">
+                Gunakan sekrup original SDS KENCANA berlapis galvanis tahan karat agar struktur awet puluhan tahun dan tidak mudah longgar akibat getaran angin.
+              </p>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- ========== RESULTS DASHBOARD (ALWAYS DISPLAYED & FULL ACCESS) ========== -->
+        <div class="pt-6 border-t border-slate-200 space-y-6">
+
+          <!-- 1. RESULTS: RANGKA ATAP -->
+          <div v-if="activeTab === 'rangkaAtap' && roofResults" class="space-y-6">
+            <!-- Big Banner -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 border-l-4 border-l-red-600 p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6 relative overflow-hidden">
+              <div class="space-y-2 z-10">
+                <div class="flex items-center gap-2">
+                  <span class="bg-red-600 text-white font-mono text-[9px] font-bold tracking-widest uppercase px-2.5 py-0.5 rounded-full flex items-center gap-1 shadow-xs">
+                    <Sparkles :size="10" />
+                    ESTIMASI SELESAI
+                  </span>
+                  <span class="text-xs text-slate-500 font-medium">Berdasarkan Dimensi Atap {{ roofInputs.roofType }}</span>
+                </div>
+                <span class="text-xs font-bold text-red-500 uppercase tracking-wider block">Luas Volume Bidang Atap</span>
+                <h3 class="text-3xl sm:text-4xl font-mono font-bold text-red-600 tracking-tight">
+                  {{ formatNumber(roofResults.volumeAtap, 1) }} m²
+                </h3>
+                <p class="text-xs text-slate-500 max-w-md leading-relaxed">
+                  Estimasi kebutuhan profil Kanal C, Reng pengikat, dan sekrup SDS KENCANA tersertifikasi SNI.
+                </p>
+              </div>
+
+              <div class="bg-red-50 border border-red-200 rounded-xl p-4 text-right space-y-1 self-start md:self-auto">
+                <span class="text-[10px] uppercase font-bold text-red-700 tracking-wider block">Estimasi Nilai Belanja</span>
+                <div class="text-xl sm:text-2xl font-mono font-black text-red-700">
+                  {{ formatRupiah(roofResults.totalSemua) }}
+                </div>
+                <span class="text-[10px] text-slate-500 italic block">*Dihitung dari konfigurasi harga satuan</span>
+              </div>
+            </div>
+
+            <!-- Material Table Card -->
+            <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+              <div class="flex items-center justify-between mb-4">
+                <h4 class="text-sm font-bold text-slate-800 tracking-tight">
+                  Rincian Kebutuhan Material KENCANA
+                </h4>
+                <button
+                  type="button"
+                  @click="handlePrint"
+                  class="inline-flex items-center gap-1 text-xs text-slate-600 hover:text-red-600 font-bold cursor-pointer"
+                >
+                  <Printer :size="14" />
+                  <span>Cetak / Cetak PDF</span>
+                </button>
+              </div>
+
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                  <thead>
+                    <tr class="border-b border-slate-100 text-[10px] font-bold text-slate-400 uppercase tracking-wider">
+                      <th class="pb-3">Deskripsi Produk</th>
+                      <th class="pb-3">Peruntukan / Fungsi</th>
+                      <th class="pb-3 text-right">Volume Kebutuhan</th>
+                      <th class="pb-3 text-right">Estimasi Biaya</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-100 text-xs text-slate-700">
+                    <tr>
+                      <td class="py-3.5 pr-2">
+                        <div class="font-bold text-slate-800">KENCANA Kanal C</div>
+                        <div class="text-[10px] text-slate-400 mt-0.5">Profil Baja Ringan C75 / C80</div>
+                      </td>
+                      <td class="py-3.5 text-slate-500 italic text-[11px]">Rangka Atap Utama (Kuda-kuda &amp; Usuk)</td>
+                      <td class="py-3.5 text-right font-mono font-extrabold text-slate-900">{{ roofResults.jumlahKanalCRounded }} Batang</td>
+                      <td class="py-3.5 text-right font-mono text-slate-700">{{ formatRupiah(roofResults.biayaKanalC) }}</td>
+                    </tr>
+                    <tr>
+                      <td class="py-3.5 pr-2">
+                        <div class="font-bold text-slate-800">KENCANA Reng</div>
+                        <div class="text-[10px] text-slate-400 mt-0.5">Profil Reng Pengikat</div>
+                      </td>
+                      <td class="py-3.5 text-slate-500 italic text-[11px]">Reng Tumpuan Genteng / Atap KENCANA</td>
+                      <td class="py-3.5 text-right font-mono font-extrabold text-slate-900">{{ roofResults.jumlahRengRounded }} Batang</td>
+                      <td class="py-3.5 text-right font-mono text-slate-700">{{ formatRupiah(roofResults.biayaReng) }}</td>
+                    </tr>
+                    <tr>
+                      <td class="py-3.5 pr-2">
+                        <div class="font-bold text-slate-800">Sekrup KENCANA</div>
+                        <div class="text-[10px] text-slate-400 mt-0.5">Self-Drilling Screw (SDS) Baja Ringan</div>
+                      </td>
+                      <td class="py-3.5 text-slate-500 italic text-[11px]">Sekrup Pengikat Sambungan Profil &amp; Reng</td>
+                      <td class="py-3.5 text-right font-mono font-extrabold text-slate-900">{{ formatNumber(roofResults.jumlahSekrup) }} Pcs</td>
+                      <td class="py-3.5 text-right font-mono text-slate-700">{{ formatRupiah(roofResults.biayaSekrup) }}</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="bg-red-50/50 border border-red-100 rounded-xl p-3.5 flex gap-2.5 mt-5 text-[11px] text-red-800 leading-relaxed italic">
+                <Info :size="16" class="text-red-600 shrink-0 mt-0.5" />
+                <span>Batang profil SNI dan pengencang telah dibulatkan ke atas demi kepraktisan pembelian di toko &amp; distributor resmi KENCANA.</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. RESULTS: PENUTUP ATAP -->
+          <div v-else-if="activeTab === 'kebutuhanAtap' && atapResults" class="space-y-6">
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 border-l-4 border-l-red-600 p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6 relative overflow-hidden">
+              <div class="space-y-2 z-10">
+                <div class="flex items-center gap-2">
+                  <span class="bg-red-600 text-white font-mono text-[9px] font-bold tracking-widest uppercase px-2.5 py-0.5 rounded-full flex items-center gap-1 shadow-xs">
+                    <Sparkles :size="10" />
+                    ESTIMASI SELESAI
+                  </span>
+                  <span class="text-xs text-slate-500 font-medium">Model {{ atapResults.modelAtap }}</span>
+                </div>
+                <span class="text-xs font-bold text-red-500 uppercase tracking-wider block">Kebutuhan Utama Lembar Penutup</span>
+                <h3 class="text-3xl sm:text-4xl font-mono font-bold text-red-600 tracking-tight">
+                  {{ formatNumber(atapResults.totalMeterOrder, 1) }} m'
+                </h3>
+                <p class="text-xs text-slate-500 max-w-md leading-relaxed">
+                  Total panjang meter lari lembaran {{ getAtapProfileLabel(atapInputs.jenisAtap) }} yang perlu dipesan.
+                </p>
+              </div>
+
+              <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 text-right space-y-1 self-start md:self-auto">
+                <span class="text-[10px] uppercase font-bold text-slate-600 tracking-wider block">Total Lembaran Order</span>
+                <div class="text-xl sm:text-2xl font-mono font-black text-slate-900">
+                  {{ atapResults.totalLembarOrder }} Lembar
+                </div>
+                <span class="text-[10px] text-slate-500 italic block">{{ atapResults.jumlahLembarSatuSisi }} lembar per sisi</span>
+              </div>
+            </div>
+
+            <!-- Material Table Card -->
+            <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+              <h4 class="text-sm font-bold text-slate-800 tracking-tight mb-4">
+                Rincian Kebutuhan Penutup Atap &amp; Aksesoris
+              </h4>
+
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                  <thead>
+                    <tr class="border-b border-slate-100 text-[10px] font-bold text-slate-400 uppercase tracking-wider">
+                      <th class="pb-3">Deskripsi Material</th>
+                      <th class="pb-3">Spesifikasi Detail</th>
+                      <th class="pb-3 text-right">Jumlah / Volume</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-100 text-xs text-slate-700">
+                    <tr>
+                      <td class="py-3.5 pr-2">
+                        <div class="font-bold text-slate-800">Lembar Atap KENCANA</div>
+                        <div class="text-[10px] text-slate-400 mt-0.5">{{ getAtapProfileLabel(atapInputs.jenisAtap) }}</div>
+                      </td>
+                      <td class="py-3.5 text-slate-500 italic text-[11px]">Lebar Efektif {{ (atapResults.lebarEfektif * 1000).toFixed(0) }} mm</td>
+                      <td class="py-3.5 text-right font-mono font-extrabold text-slate-900">{{ atapResults.totalLembarOrder }} Lembar ({{ atapResults.totalMeterOrder }} m')</td>
+                    </tr>
+                    <tr v-if="atapResults.fixingStrap > 0">
+                      <td class="py-3.5 pr-2">
+                        <div class="font-bold text-slate-800">Fixing Strap KENCANA</div>
+                        <div class="text-[10px] text-slate-400 mt-0.5">Klip Pengikat Tersembunyi (Clip-lock)</div>
+                      </td>
+                      <td class="py-3.5 text-slate-500 italic text-[11px]">Klem Pengait Lembar Atap</td>
+                      <td class="py-3.5 text-right font-mono font-extrabold text-slate-900">{{ formatNumber(atapResults.fixingStrap) }} Pcs</td>
+                    </tr>
+                    <tr>
+                      <td class="py-3.5 pr-2">
+                        <div class="font-bold text-slate-800">Sekrup Pengikat Atap</div>
+                        <div class="text-[10px] text-slate-400 mt-0.5">Self-Drilling Screw dengan Karet EPDM Anti Bocor</div>
+                      </td>
+                      <td class="py-3.5 text-slate-500 italic text-[11px]">Pengencang ke Reng / Gording Baja Ringan</td>
+                      <td class="py-3.5 text-right font-mono font-extrabold text-slate-900">{{ formatNumber(atapResults.jumlahSekrup) }} Pcs</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. RESULTS: PARA-PARA -->
+          <div v-else-if="activeTab === 'paraPara' && paraParaResults" class="space-y-6">
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 border-l-4 border-l-red-600 p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6 relative overflow-hidden">
+              <div class="space-y-2 z-10">
+                <div class="flex items-center gap-2">
+                  <span class="bg-red-600 text-white font-mono text-[9px] font-bold tracking-widest uppercase px-2.5 py-0.5 rounded-full flex items-center gap-1 shadow-xs">
+                    <Sparkles :size="10" />
+                    ESTIMASI SELESAI
+                  </span>
+                  <span class="text-xs text-slate-500 font-medium">Tipe {{ paraParaInputs.tipeParaPara }}</span>
+                </div>
+                <span class="text-xs font-bold text-red-500 uppercase tracking-wider block">Luas Area Para-Para</span>
+                <h3 class="text-3xl sm:text-4xl font-mono font-bold text-red-600 tracking-tight">
+                  {{ formatNumber(paraParaResults.area, 1) }} m²
+                </h3>
+                <p class="text-xs text-slate-500 max-w-md leading-relaxed">
+                  Estimasi kebutuhan kisi-kisi hollow, gantungan hanger, dan bracket L pengikat.
+                </p>
+              </div>
+
+              <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 text-right space-y-1 self-start md:self-auto">
+                <span class="text-[10px] uppercase font-bold text-slate-600 tracking-wider block">Batang Hollow Utama</span>
+                <div class="text-xl sm:text-2xl font-mono font-black text-slate-900">
+                  {{ paraParaResults.jumlahParaPara }} Batang
+                </div>
+                <span class="text-[10px] text-slate-500 italic block">Total {{ paraParaResults.totalPanjangParaPara }} m linear</span>
+              </div>
+            </div>
+
+            <!-- Material Table Card -->
+            <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+              <h4 class="text-sm font-bold text-slate-800 tracking-tight mb-4">
+                Rincian Komponen Grid Para-Para KENCANA
+              </h4>
+
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                  <thead>
+                    <tr class="border-b border-slate-100 text-[10px] font-bold text-slate-400 uppercase tracking-wider">
+                      <th class="pb-3">Komponen Grid</th>
+                      <th class="pb-3">Keterangan Teknis</th>
+                      <th class="pb-3 text-right">Volume</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-100 text-xs text-slate-700">
+                    <tr>
+                      <td class="py-3.5 pr-2">
+                        <div class="font-bold text-slate-800">Profil Hollow KENCANA</div>
+                        <div class="text-[10px] text-slate-400 mt-0.5">Tipe {{ paraParaInputs.tipeParaPara }}</div>
+                      </td>
+                      <td class="py-3.5 text-slate-500 italic text-[11px]">Panjang potong @{{ paraParaResults.panjangParaPara }} m</td>
+                      <td class="py-3.5 text-right font-mono font-extrabold text-slate-900">{{ paraParaResults.jumlahParaPara }} Batang</td>
+                    </tr>
+                    <tr>
+                      <td class="py-3.5 pr-2">
+                        <div class="font-bold text-slate-800">Tutup Ujung Para-Para</div>
+                        <div class="text-[10px] text-slate-400 mt-0.5">End Cap Estetik</div>
+                      </td>
+                      <td class="py-3.5 text-slate-500 italic text-[11px]">Penutup kedua sisi batang hollow</td>
+                      <td class="py-3.5 text-right font-mono font-extrabold text-slate-900">{{ paraParaResults.jumlahTutupParaPara }} Pcs</td>
+                    </tr>
+                    <tr>
+                      <td class="py-3.5 pr-2">
+                        <div class="font-bold text-slate-800">Batang Gantungan Hanger</div>
+                        <div class="text-[10px] text-slate-400 mt-0.5">Spasi Gantungan {{ paraParaInputs.jarakHanger }} mm</div>
+                      </td>
+                      <td class="py-3.5 text-slate-500 italic text-[11px]">Total panjang {{ paraParaResults.totalPanjangHanger }} m</td>
+                      <td class="py-3.5 text-right font-mono font-extrabold text-slate-900">{{ paraParaResults.jumlahHanger }} Batang</td>
+                    </tr>
+                    <tr>
+                      <td class="py-3.5 pr-2">
+                        <div class="font-bold text-slate-800">Braket L &amp; Tie Rod</div>
+                        <div class="text-[10px] text-slate-400 mt-0.5">Pengait Struktur Utama</div>
+                      </td>
+                      <td class="py-3.5 text-slate-500 italic text-[11px]">Pengencang plafon ke dak beton / rangka atas</td>
+                      <td class="py-3.5 text-right font-mono font-extrabold text-slate-900">{{ paraParaResults.braketL }} Set</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4. RESULTS: FURING -->
+          <div v-else-if="activeTab === 'furing' && furingResults" class="space-y-6">
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 border-l-4 border-l-red-600 p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6 relative overflow-hidden">
+              <div class="space-y-2 z-10">
+                <div class="flex items-center gap-2">
+                  <span class="bg-red-600 text-white font-mono text-[9px] font-bold tracking-widest uppercase px-2.5 py-0.5 rounded-full flex items-center gap-1 shadow-xs">
+                    <Sparkles :size="10" />
+                    ESTIMASI SELESAI
+                  </span>
+                  <span class="text-xs text-slate-500 font-medium">Tipe {{ furingInputs.tipeFuring }} ({{ furingInputs.tebalFuring }} mm)</span>
+                </div>
+                <span class="text-xs font-bold text-red-500 uppercase tracking-wider block">Evaluasi Keamanan Lendutan Konstruksi</span>
+                <div class="flex items-center gap-3">
+                  <span
+                    class="text-xl sm:text-2xl font-black px-3.5 py-1.5 rounded-xl border font-mono"
+                    :class="furingResults.statusIzin.includes('AMAN')
+                      ? 'bg-emerald-50 text-emerald-700 border-emerald-300'
+                      : 'bg-red-50 text-red-700 border-red-300'"
+                  >
+                    {{ furingResults.statusIzin }}
+                  </span>
+                  <span class="text-xs text-slate-500">
+                    Lendutan: <b class="text-slate-800">{{ furingResults.lendutanMaksimum }} mm</b> (Batas Izin: {{ furingResults.izin }} mm)
+                  </span>
+                </div>
+              </div>
+
+              <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 text-right space-y-1 self-start md:self-auto">
+                <span class="text-[10px] uppercase font-bold text-slate-600 tracking-wider block">Batang Furing Utama</span>
+                <div class="text-xl sm:text-2xl font-mono font-black text-slate-900">
+                  {{ furingResults.jumlahBatangFuring }} Batang
+                </div>
+                <span class="text-[10px] text-slate-500 italic block">Total {{ furingResults.totalPanjangFuringM }} m linear</span>
+              </div>
+            </div>
+
+            <!-- Material Table Card -->
+            <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+              <h4 class="text-sm font-bold text-slate-800 tracking-tight mb-4">
+                Rincian Komponen Plafon Furing KENCANA
+              </h4>
+
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                  <thead>
+                    <tr class="border-b border-slate-100 text-[10px] font-bold text-slate-400 uppercase tracking-wider">
+                      <th class="pb-3">Komponen Furing</th>
+                      <th class="pb-3">Keterangan Teknis</th>
+                      <th class="pb-3 text-right">Volume</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-100 text-xs text-slate-700">
+                    <tr>
+                      <td class="py-3.5 pr-2">
+                        <div class="font-bold text-slate-800">Batang Furing KENCANA</div>
+                        <div class="text-[10px] text-slate-400 mt-0.5">Tipe {{ furingInputs.tipeFuring }} (BMT {{ furingInputs.tebalFuring }} mm)</div>
+                      </td>
+                      <td class="py-3.5 text-slate-500 italic text-[11px]">Rangka Tumpuan Papan Gypsum / GRC</td>
+                      <td class="py-3.5 text-right font-mono font-extrabold text-slate-900">{{ furingResults.jumlahBatangFuring }} Batang</td>
+                    </tr>
+                    <tr>
+                      <td class="py-3.5 pr-2">
+                        <div class="font-bold text-slate-800">Batang Hanger Penggantung</div>
+                        <div class="text-[10px] text-slate-400 mt-0.5">Gantungan Rangka Plafon</div>
+                      </td>
+                      <td class="py-3.5 text-slate-500 italic text-[11px]">Spasi Hanger {{ furingInputs.jarakHanger }} mm</td>
+                      <td class="py-3.5 text-right font-mono font-extrabold text-slate-900">{{ furingResults.jumlahBatangHanger }} Batang</td>
+                    </tr>
+                    <tr>
+                      <td class="py-3.5 pr-2">
+                        <div class="font-bold text-slate-800">Bracket L Pengunci</div>
+                        <div class="text-[10px] text-slate-400 mt-0.5">Penyambung Batang Silang</div>
+                      </td>
+                      <td class="py-3.5 text-slate-500 italic text-[11px]">Klip Sambungan Furing &amp; Hanger</td>
+                      <td class="py-3.5 text-right font-mono font-extrabold text-slate-900">{{ furingResults.jumlahBracketL }} Pcs</td>
+                    </tr>
+                    <tr>
+                      <td class="py-3.5 pr-2">
+                        <div class="font-bold text-slate-800">Aksesoris Tie Rod</div>
+                        <div class="text-[10px] text-slate-400 mt-0.5">Pengatur Level Kerataan Plafon</div>
+                      </td>
+                      <td class="py-3.5 text-slate-500 italic text-[11px]">Batang Kawat Ulir Penggantung</td>
+                      <td class="py-3.5 text-right font-mono font-extrabold text-slate-900">{{ furingResults.jumlahTieRod }} Pcs</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- ========== CONSULTATION VIA WHATSAPP (DIRECT TO HALO KENCANA) ========== -->
+          <div class="bg-gradient-to-br from-red-600 via-red-700 to-rose-900 text-white rounded-2xl p-6 sm:p-8 shadow-xl relative overflow-hidden space-y-6">
+            <div class="relative z-10 max-w-2xl space-y-2">
+              <div class="inline-flex items-center gap-2 bg-white/20 px-3 py-1 rounded-full text-xs font-bold tracking-wide">
+                <MessageCircle :size="14" />
+                <span>Konsultasi Teknis Tim MaxiCAD Kencana</span>
+              </div>
+              <h3 class="text-xl sm:text-2xl font-extrabold tracking-tight">
+                Dapatkan Penawaran Harga &amp; Analisis Struktur Resmi
+              </h3>
+              <p class="text-xs sm:text-sm text-white/90 leading-relaxed">
+                Ingin kepastian gambar kerja CAD, sertifikat uji kekuatan angin/gempa, atau harga distributor terdekat di kota Anda? Kirim hasil estimasi ini langsung ke WhatsApp resmi Halo KENCANA.
+              </p>
+            </div>
+
+            <form @submit.prevent="handleConsultationSubmit" class="relative z-10 bg-white/10 backdrop-blur-md rounded-xl p-4 sm:p-5 border border-white/20 space-y-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="space-y-1.5">
+                  <label class="text-xs font-bold text-white flex items-center gap-1.5">
+                    <User :size="14" />
+                    Nama Lengkap Anda
+                  </label>
+                  <input
+                    v-model="clientName"
+                    type="text"
+                    placeholder="Contoh: Bpk. Hendra Wijaya"
+                    class="w-full bg-white text-slate-900 rounded-lg px-3.5 py-2.5 text-sm font-semibold focus:ring-2 focus:ring-red-400 outline-none placeholder:text-slate-400"
+                  />
+                </div>
+
+                <div class="space-y-1.5">
+                  <label class="text-xs font-bold text-white flex items-center gap-1.5">
+                    <MapPin :size="14" />
+                    Dari mana Anda mengetahui KENCANA?
+                  </label>
+                  <select
+                    v-model="clientSource"
+                    class="w-full bg-white text-slate-900 rounded-lg px-3.5 py-2.5 text-sm font-semibold focus:ring-2 focus:ring-red-400 outline-none cursor-pointer"
+                  >
+                    <option v-for="src in referralSources" :key="src" :value="src">
+                      {{ src }}
+                    </option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Billboard City Selection if Billboard picked -->
+              <div v-if="clientSource === 'Billboard'" class="grid grid-cols-1 sm:grid-cols-2 gap-4 animate-fadeIn">
+                <div class="space-y-1.5">
+                  <label class="text-xs font-bold text-white">Lokasi Kota Billboard</label>
+                  <select
+                    v-model="billboardCity"
+                    class="w-full bg-white text-slate-900 rounded-lg px-3.5 py-2.5 text-sm font-semibold focus:ring-2 focus:ring-red-400 outline-none cursor-pointer"
+                  >
+                    <option value="" disabled>Pilih Kota Lokasi Billboard</option>
+                    <option v-for="city in billboardCities" :key="city" :value="city">
+                      {{ city }}
+                    </option>
+                  </select>
+                </div>
+
+                <div v-if="billboardCity === 'Lainnya'" class="space-y-1.5">
+                  <label class="text-xs font-bold text-white">Sebutkan Kota Lainnya</label>
+                  <input
+                    v-model="billboardOtherCity"
+                    type="text"
+                    placeholder="Nama kota..."
+                    class="w-full bg-white text-slate-900 rounded-lg px-3.5 py-2.5 text-sm font-semibold focus:ring-2 focus:ring-red-400 outline-none"
+                  />
+                </div>
+              </div>
+
+              <!-- Error Alert -->
+              <div v-if="consultError" class="bg-red-500/80 border border-white/30 text-white text-xs font-bold px-3 py-2 rounded-lg flex items-center gap-2">
+                <AlertCircle :size="14" />
+                <span>{{ consultError }}</span>
+              </div>
+
+              <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-1">
+                <p class="text-[11px] text-white/80 italic">
+                  *Pesan WhatsApp akan terisi otomatis dengan ringkasan kalkulasi di atas.
+                </p>
+
+                <button
+                  type="submit"
+                  class="w-full sm:w-auto bg-emerald-500 hover:bg-emerald-600 text-white font-extrabold text-sm py-3 px-7 rounded-xl transition-all duration-200 shadow-lg hover:shadow-xl flex items-center justify-center gap-2 cursor-pointer active:scale-98"
+                >
+                  <MessageCircle :size="18" />
+                  <span>Kirim ke WhatsApp Halo KENCANA</span>
+                </button>
+              </div>
+            </form>
+          </div>
+
+        </div>
+
       </div>
     </main>
   </div>
 </template>
+
+<style scoped>
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.animate-fadeIn {
+  animation: fadeIn 0.25s ease-out forwards;
+}
+</style>
