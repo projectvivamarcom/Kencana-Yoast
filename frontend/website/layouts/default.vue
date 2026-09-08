@@ -5,14 +5,28 @@ import Footer from '~/components/Footer.vue'
 
 const route = useRoute()
 
-const overlayPages = ['/', '/about', '/articles', '/perusahaan', '/proyek', '/proyek-kencana']
+const overlayPages = [
+  '/', 
+  '/about', 
+  '/perusahaan', 
+  '/products', 
+  '/proyek', 
+  '/proyek-kencana', 
+  '/articles', 
+  '/branches', 
+  '/karir', 
+  '/careers', 
+  '/kalkulator', 
+  '/kalkulator-kencana', 
+  '/contact'
+]
 const isOverlayPage = computed(() => overlayPages.includes(route.path))
 </script>
 
 <template>
-  <div class="min-h-screen flex flex-col bg-white text-slate-800 font-sans antialiased selection:bg-red-600 selection:text-white">
+  <div class="min-h-screen flex flex-col bg-white text-slate-800 font-sans antialiased selection:bg-red-600 selection:text-white overflow-x-hidden w-full max-w-full">
     <Navigation />
-    <main class="flex-grow" :class="{ 'pt-20 sm:pt-22': !isOverlayPage }">
+    <main class="flex-grow" :class="{ 'pt-16 sm:pt-18 lg:pt-20': !isOverlayPage }">
       <slot />
     </main>
     <Footer />

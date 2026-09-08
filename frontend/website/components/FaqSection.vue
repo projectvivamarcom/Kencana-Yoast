@@ -94,15 +94,6 @@ const faqs = [
           </div>
         </div>
       </div>
-
-      <!-- Partner / Certification Banner -->
-      <div class="pt-16 flex justify-center px-4">
-        <img 
-          src="/images/general/sni-dkk.png" 
-          alt="Sertifikasi SNI, KAN, MAXICAD Kencana" 
-          class="max-w-[280px] sm:max-w-sm lg:max-w-md w-full h-auto object-contain"
-        />
-      </div>
     </div>
   </section>
 </template>

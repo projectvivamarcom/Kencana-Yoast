@@ -79,11 +79,18 @@ useSeoMeta({
 
 <template>
   <div class="min-h-screen bg-slate-50 font-sans pb-24">
-    <!-- Breadcrumb & Header Banner -->
-    <section class="bg-gradient-to-r from-slate-900 via-slate-800 to-red-950 text-white py-14 sm:py-20">
-      <div class="max-w-[1300px] mx-auto px-6 sm:px-10 lg:px-16 text-center space-y-4">
+    <!-- Header Banner with Full Screen Height -->
+    <section class="relative bg-slate-950 text-white h-screen h-[100dvh] min-h-[600px] flex items-center justify-center overflow-hidden">
+      <img 
+        src="/assets/img/hero-section-1.webp" 
+        alt="Karir Insan Kencana" 
+        class="absolute inset-0 w-full h-full object-cover object-center pointer-events-none opacity-40"
+      />
+      <div class="absolute inset-0 bg-gradient-to-b from-black/75 via-black/40 to-slate-950"></div>
+
+      <div class="relative z-10 max-w-[1300px] mx-auto px-6 sm:px-10 lg:px-16 text-center space-y-4 pt-20 sm:pt-24">
         <!-- Breadcrumb -->
-        <div class="inline-flex items-center space-x-2 text-xs text-slate-400 font-medium">
+        <div class="inline-flex items-center space-x-2 text-xs text-slate-300 font-medium bg-black/30 px-3.5 py-1 rounded-full backdrop-blur-sm border border-white/10">
           <NuxtLink to="/" class="hover:text-white transition-colors">Home Page</NuxtLink>
           <span>/</span>
           <span class="text-red-400 font-bold">Karir</span>
@@ -93,18 +100,18 @@ useSeoMeta({
           <p class="text-xs sm:text-sm font-bold uppercase tracking-widest text-red-500">
             Selamat Datang Talenta
           </p>
-          <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white">
+          <h1 class="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-white drop-shadow-lg">
             Temukan peluang karirmu di <span class="text-red-500">KENCANA</span>
           </h1>
         </div>
 
-        <p class="text-xs sm:text-base text-slate-300 max-w-2xl mx-auto leading-relaxed">
+        <p class="text-sm sm:text-base md:text-lg text-slate-200 max-w-2xl mx-auto leading-relaxed drop-shadow">
           Tumbuh dan berkembang bersama pelopor industri baja ringan berstandar nasional di Indonesia. Mari wujudkan karya nyata bersama ribuan insan Kencana.
         </p>
       </div>
     </section>
 
-    <div class="max-w-[1300px] mx-auto px-6 sm:px-10 lg:px-16 space-y-20 -mt-8">
+    <div class="max-w-[1300px] mx-auto px-6 sm:px-10 lg:px-16 space-y-20 pt-16">
       <!-- Section: Recruitment Process (Bagaimana cara menjadi bagian dari kami) -->
       <section class="bg-white rounded-3xl p-8 sm:p-12 shadow-xl border border-slate-200/80 space-y-10">
         <div class="text-center max-w-3xl mx-auto space-y-3">

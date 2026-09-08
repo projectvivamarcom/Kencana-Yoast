@@ -30,13 +30,22 @@ useHead({
 
 <template>
   <div class="space-y-12 pb-20">
-    <!-- Header Banner -->
-    <section class="bg-slate-900 text-white py-12 sm:py-16">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-3">
-        <span class="text-xs uppercase tracking-wider font-bold text-red-400">Hubungi Kencana</span>
-        <h1 class="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight">Konsultasi &amp; Layanan Pelanggan</h1>
-        <p class="text-sm sm:text-base text-slate-300 max-w-xl mx-auto">
-          Tim spesialis kami siap membantu perencanaan struktur rangka atap dan penawaran material untuk proyek Anda.
+    <!-- Header Banner with Full Screen Height -->
+    <section class="relative bg-slate-950 text-white h-screen h-[100dvh] min-h-[600px] flex items-center justify-center overflow-hidden">
+      <img 
+        src="/assets/img/header-photo2.webp" 
+        alt="Hubungi Kencana" 
+        class="absolute inset-0 w-full h-full object-cover object-center pointer-events-none opacity-35"
+      />
+      <div class="absolute inset-0 bg-gradient-to-b from-black/75 via-black/40 to-slate-950"></div>
+
+      <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-4 pt-20 sm:pt-24">
+        <span class="text-xs uppercase tracking-widest font-extrabold text-red-500">Hubungi Kencana</span>
+        <h1 class="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-white drop-shadow-lg">
+          Konsultasi &amp; Layanan Pelanggan
+        </h1>
+        <p class="text-sm sm:text-base md:text-lg text-slate-200 max-w-2xl mx-auto leading-relaxed drop-shadow">
+          Tim spesialis kami siap membantu perencanaan struktur rangka atap dan penawaran material untuk proyek Anda di seluruh Indonesia.
         </p>
       </div>
     </section>
