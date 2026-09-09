@@ -8,3 +8,4 @@ export interface Article {
   status: 'Published' | 'Draft'
   date: string
 }
+

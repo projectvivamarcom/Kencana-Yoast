@@ -8,3 +8,4 @@ export interface JobOpening {
   status: 'Open' | 'Closed' | 'Draft'
   postedDate: string
 }
+
