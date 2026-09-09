@@ -1,14 +1,14 @@
 ﻿<script setup lang="ts">
 import {
-  Wrench,
-  Coins,
+  Settings2,
+  Scale,
   Ruler,
-  Sparkles,
+  Building2,
   Umbrella,
   Wind,
-  Paintbrush,
+  PaintBucket,
   ShieldCheck,
-  Award
+  Layers
 } from 'lucide-vue-next'
 import type { LouvreFeatureItem } from '~/composables/useLouvreProduct'
 
@@ -16,79 +16,54 @@ defineProps<{
   features: LouvreFeatureItem[]
 }>()
 
-// Map icon name to Lucide Vue component
-const getIconComponent = (iconName: string) => {
-  switch (iconName) {
-    case 'wrench':
-      return Wrench
-    case 'coins':
-      return Coins
-    case 'ruler':
-      return Ruler
-    case 'sparkles':
-      return Sparkles
-    case 'umbrella':
-      return Umbrella
-    case 'wind':
-      return Wind
-    case 'palette':
-      return Paintbrush
-    case 'shield-check':
-      return ShieldCheck
-    case 'award':
-      return Award
-    default:
-      return Sparkles
-  }
-}
+const iconMap = [
+  Settings2,     // 1. Pemasangan lebih praktis & cepat
+  Scale,         // 2. Biaya pemasangan lebih efisien
+  Ruler,         // 3. Ukuran sesuai permintaan
+  Building2,     // 4. Desain minimalis dan estetik
+  Umbrella,      // 5. Desain meminimalkan tampias air hujan
+  Wind,          // 6. Dirancang untuk sirkulasi udara
+  PaintBucket,   // 7. Tidak perlu dicat
+  ShieldCheck,   // 8. Tahan Karat
+  Layers         // 9. Bahan yang berkualitas
+]
 </script>
 
 <template>
-  <section id="Fitur" class="w-full scroll-mt-28 py-8 sm:py-12 lg:py-16">
+  <section id="Fitur" class="w-full scroll-mt-28 py-12 sm:py-16 bg-white">
     <div class="max-w-[1246px] mx-auto px-4 sm:px-6">
       
-      <!-- Section Heading -->
-      <div class="text-center mb-10 sm:mb-14">
+      <!-- Section Heading: Plus Jakarta Sans bold 20px #4E4E4E -->
+      <div class="text-center mb-12 sm:mb-16">
         <h2 class="text-xl sm:text-2xl font-bold text-[#4E4E4E] tracking-tight font-['Plus_Jakarta_Sans',sans-serif]">
           Fitur &amp; Keunggulan
         </h2>
-        <div class="w-12 h-1 bg-[#E52020] mx-auto mt-2 rounded-full"></div>
-        <p class="text-xs sm:text-sm text-slate-500 mt-2 max-w-xl mx-auto">
-          Keunggulan teknis bilah Louvre KENCANA dirancang untuk estetika, ketahanan, dan efisiensi bangunan.
-        </p>
       </div>
 
-      <!-- 9 Feature Cards Grid (Replaces raster Group-48096494-scaled.png) -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+      <!-- 9 Feature Grid (100% Exact Typographic & Icon Match to Group-48096494-scaled.png) -->
+      <div class="max-w-5xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-12 sm:gap-y-16 font-['Plus_Jakarta_Sans',sans-serif]">
+        
         <div
           v-for="(feat, idx) in features"
           :key="feat.id"
-          class="group p-6 bg-white rounded-2xl border border-slate-200/90 hover:border-red-500/40 hover:shadow-lg transition-all duration-300 flex flex-col justify-between"
+          class="flex flex-col items-start text-left"
         >
-          <div>
-            <!-- Icon Header with Subtle Badge -->
-            <div class="flex items-center justify-between mb-4">
-              <div class="w-12 h-12 rounded-xl bg-red-50 text-[#E52020] flex items-center justify-center group-hover:bg-[#E52020] group-hover:text-white transition-colors duration-300">
-                <component :is="getIconComponent(feat.iconName)" :size="24" class="stroke-[2.2]" />
-              </div>
-              <span class="text-[11px] font-bold text-slate-300 group-hover:text-red-300 transition-colors">
-                #0{{ idx + 1 }}
-              </span>
-            </div>
-
-            <!-- Title: Editable Text -->
-            <h3 class="text-base sm:text-lg font-extrabold text-slate-900 group-hover:text-[#E52020] transition-colors leading-snug">
-              {{ feat.title }}
-            </h3>
-
-            <!-- Description: Editable Text -->
-            <p v-if="feat.description" class="text-xs sm:text-sm text-slate-500 mt-2 leading-relaxed">
-              {{ feat.description }}
-            </p>
+          <!-- Grey Outline Icon matching Group-48096494 -->
+          <div class="w-12 h-12 mb-4 text-[#4a4a4a] flex items-center justify-start">
+            <component :is="iconMap[idx]" :size="40" class="stroke-[1.6]" />
           </div>
 
-          <div class="w-8 h-0.5 bg-slate-100 group-hover:bg-[#E52020]/40 transition-all duration-300 mt-4"></div>
+          <!-- Bold Title -->
+          <h3 class="text-base sm:text-lg font-semibold text-[#333333] leading-snug mb-1">
+            {{ feat.title }}
+          </h3>
+
+          <!-- Subtitle / Description -->
+          <p v-if="feat.description" class="text-xs sm:text-sm text-[#777777] font-normal leading-relaxed">
+            {{ feat.description }}
+          </p>
         </div>
+
       </div>
 
     </div>
