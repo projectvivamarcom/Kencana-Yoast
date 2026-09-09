@@ -51,7 +51,7 @@ const misiList = [
 const nilaiPerusahaan = [
   {
     judul: 'INTEGRITAS',
-    img: '/assets/img/integritas.webp',
+    img: '/assets/img/nilai1.png',
     deskripsi: [
       'Perusahaan harus mampu melahirkan dan mempertahankan produk sesuai regulasi dan membentuk sumber daya manusia (SDM) yang kredibel.',
       'Produk atau pelayanan harus diberikan bukan sekedar memenuhi yang dikampanyekan, tapi juga dilakukan dengan penuh suka cita, komitmen, dan konsisten.',
@@ -60,7 +60,7 @@ const nilaiPerusahaan = [
   },
   {
     judul: 'KUALITAS',
-    img: '/assets/img/kualitas.webp',
+    img: '/assets/img/nilai2.png',
     deskripsi: [
       'Perusahaan harus mampu melahirkan dan mempertahankan produk bernilai tinggi di sepanjang waktu yang dihasilkan oleh SDM bermutu.',
       'Memberikan produk dan layanan kepada pelanggan dalam rangka memenuhi atau melampaui harapan yang diinginkan.',
@@ -69,7 +69,7 @@ const nilaiPerusahaan = [
   },
   {
     judul: 'HARMONI',
-    img: '/assets/img/harmoni.webp',
+    img: '/assets/img/nilai3.png',
     deskripsi: [
       'Menjadikan keselarasan pola pikir dan tindakan sebagai peran penting bagi setiap anak usaha dan departemen dalam mencapai cita harapan perusahaan secara holistik.',
       'Membuka saluran komunikasi yang efektif dan terbuka antara manajemen dan karyawan dalam rangka menjaga kondusifitas dan mendukung peningkatan produktifitas.',
@@ -78,7 +78,7 @@ const nilaiPerusahaan = [
   },
   {
     judul: 'DINAMIS',
-    img: '/assets/img/dinamis.webp',
+    img: '/assets/img/nilai4.png',
     deskripsi: [
       'Perusahaan berkemampuan dengan cepat menghadapi segala perubahan terjadi, baik perubahan regulasi, perubahan lingkungan, serta perubahan pasar.',
       'Seluruh sumber daya yang ada harus bisa diintegrasikan untuk mencapai tujuan pengembangan produk maupun bisnis baru.',
@@ -87,7 +87,7 @@ const nilaiPerusahaan = [
   },
   {
     judul: 'INOVATIF',
-    img: '/assets/img/inovatif.webp',
+    img: '/assets/img/nilai5.png',
     deskripsi: [
       'Perusahaan berproses terus menerus untuk menghasilkan ide ide baru, baik untuk produk, layanan, maupun model bisnis yang membawa perubahan dalam operasional maupun industri secara keseluruhan.',
       'Seluruh elemen perusahaan berfokus pada penciptaan nilai tambah dan keunggulan kompetitif produk yang dihasilkan dengan cara cara baru yang efektif dan efisien.',
@@ -269,24 +269,22 @@ const keunggulanPillars = [
       </span>
 
       <ol class="divide-y divide-black/10">
-        <li
-          v-for="(misi, i) in misiList"
-          :key="i"
-          class="flex items-start gap-3 sm:gap-4 py-3.5 sm:py-4 first:pt-0 last:pb-0"
-        >
-          <span class="shrink-0 w-10 h-10 sm:w-11 sm:h-11 rounded-lg bg-[#E4231C]/10 flex items-center justify-center">
-            <img
-              :src="misi.icon"
-              :alt="`Ikon misi ${i + 1}`"
-              class="w-5 h-5 sm:w-6 sm:h-6 object-contain"
-              loading="lazy"
-            />
-          </span>
-          <p class="text-[#1A1A1A] text-sm lg:text-[15px] font-medium leading-relaxed pt-2">
-            {{ misi.text }}
-          </p>
-        </li>
-      </ol>
+      <li
+        v-for="(misi, i) in misiList"
+        :key="i"
+        class="flex items-start gap-3 sm:gap-4 py-3.5 sm:py-4 first:pt-0 last:pb-0"
+      >
+        <img
+          :src="misi.icon"
+          :alt="`Ikon misi ${i + 1}`"
+          class="shrink-0 w-7 h-7 sm:w-8 sm:h-8 object-contain"
+          loading="lazy"
+        />
+        <p class="text-[#1A1A1A] text-sm lg:text-[15px] font-medium leading-relaxed pt-1">
+          {{ misi.text }}
+        </p>
+      </li>
+    </ol>
     </div>
 
     </div>
