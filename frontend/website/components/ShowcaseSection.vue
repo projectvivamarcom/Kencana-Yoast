@@ -1,6 +1,17 @@
 <script setup lang="ts">
-import { ref, onMounted, onUnmounted } from 'vue'
-import { X, ChevronLeft, ChevronRight, Award, ZoomIn } from 'lucide-vue-next'
+import { ref, computed, onMounted, onUnmounted } from 'vue'
+import { 
+  X, 
+  ChevronLeft, 
+  ChevronRight, 
+  Award, 
+  ZoomIn,
+  Star,
+  Quote,
+  CheckCircle2,
+  ShieldCheck,
+  Sparkles
+} from 'lucide-vue-next'
 
 // ShowcaseSection: Proyek Roll On Site (Video YT), Penghargaan Produk (5 Piala), & Apa Kata #SobatKENCANA
 
@@ -102,6 +113,15 @@ onMounted(() => {
 onUnmounted(() => {
   window.removeEventListener('keydown', handleKeydown)
 })
+
+// Testimonial Data (#SobatKENCANA)
+const testimonial = {
+  quote: 'Saya sangat puas dengan kualitas baja ringan Kencana. Bahannya kuat, presisi, dan tahan lama.',
+  author: 'Arie Dwi Andhika',
+  role: 'Artis Indonesia',
+  image: '/images/general/arie-side.png',
+  quoteIcon: '/images/general/red-quote-transparent.png'
+}
 </script>
 
 <template>
@@ -176,86 +196,90 @@ onUnmounted(() => {
             class="h-10 sm:h-12 lg:h-14 w-auto object-contain"
           />
         </div>
-
-  <!-- 5 Trophies Grid (No static text, hover popover, and click to open high-clarity modal) -->
-  <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-6 sm:gap-8 items-center">
-    <div
-      v-for="trophy in trophies"
-      :key="trophy.id"
-      class="relative flex flex-col items-center text-center group cursor-pointer"
-      @click="openTrophyModal(trophy)"
-      :title="'Klik untuk melihat detail ' + trophy.title"
-    >
-      <!-- Trophy Image Container with Hover Float & Glow -->
-      <div class="relative w-full h-52 sm:h-60 lg:h-72 flex items-center justify-center p-3 rounded-2xl transition-all duration-300 group-hover:-translate-y-2 group-hover:bg-slate-50/80">
-        <img
-          :src="trophy.image"
-          :alt="trophy.title"
-          class="max-h-full max-w-full object-contain drop-shadow-md transition-all duration-300 group-hover:scale-110 group-hover:drop-shadow-2xl"
-          loading="lazy"
-        />
-
-        <!-- Subtle Zoom Lens Icon Badge on Hover -->
-        <div class="absolute bottom-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none">
-          <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-red-600 text-white shadow-lg">
-            <ZoomIn class="w-4 h-4" />
-          </span>
+    <!-- 5 Trophies Grid (Static caption text + hover animation on trophy, no modal) -->
+    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-6 sm:gap-8 items-start">
+      <div
+        v-for="trophy in trophies"
+        :key="trophy.id"
+        class="relative flex flex-col items-center text-center group"
+      >
+        <!-- Trophy Image Container with Hover Float (no background box) -->
+        <div class="relative w-full h-52 sm:h-60 lg:h-72 flex items-center justify-center p-3 transition-all duration-300 group-hover:-translate-y-2">
+          <img
+            :src="trophy.image"
+            :alt="trophy.title"
+            class="max-h-full max-w-full object-contain drop-shadow-md transition-all duration-300 group-hover:scale-110 group-hover:drop-shadow-2xl"
+            loading="lazy"
+          />
         </div>
-      </div>
 
-      <!-- Floating Tooltip / Popover Appearing on Hover -->
-      <div class="pointer-events-none absolute bottom-full left-1/2 -translate-x-1/2 mb-3 w-56 opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300 z-30 filter drop-shadow-xl">
-        <div class="bg-slate-900/95 backdrop-blur-sm text-white rounded-xl p-3 text-center border border-white/10 shadow-2xl">
-          <p class="text-xs font-bold leading-snug text-white">{{ trophy.title }}</p>
-          <p v-if="trophy.subtitle" class="text-[11px] text-red-400 font-medium leading-tight mt-1">{{ trophy.subtitle }}</p>
-          <div class="mt-2 pt-2 border-t border-white/10 flex items-center justify-center gap-1.5 text-[10px] text-slate-300">
-            <ZoomIn class="w-3 h-3 text-red-400" />
-            <span>Klik untuk detail lengkap</span>
-          </div>
+        <!-- Static Caption Text -->
+        <div class="mt-3 px-1">
+          <p class="text-sm font-semibold text-gray-500 leading-snug transition-colors duration-300 group-hover:text-red-600">
+            {{ trophy.title }}
+          </p>
+          <p v-if="trophy.subtitle" class="text-sm font-semibold text-gray-500 leading-snug transition-colors duration-300 group-hover:text-red-600">
+            {{ trophy.subtitle }}
+          </p>
         </div>
-        <div class="w-2.5 h-2.5 bg-slate-900/95 rotate-45 mx-auto -mt-1 border-r border-b border-white/10"></div>
       </div>
     </div>
-  </div>
       </div>
     </section>
 
-   <!-- 3. "Apa Kata #SobatKENCANA" (Exact Match to New Screenshot 1) -->
-<section 
-  class="relative py-24 sm:py-32 lg:py-40 bg-white bg-no-repeat bg-top bg-cover flex items-center min-h-[500px] sm:min-h-[580px] lg:min-h-[640px] xl:min-h-[720px]"
-  style="background-image: url('/images/banners/apa-kata-landing-page.png');"
->
-  <div class="max-w-[1300px] w-full mx-auto px-6 sm:px-10 lg:px-16 flex justify-end">
-    <div class="w-full lg:w-7/12 flex flex-col items-center text-center space-y-3 lg:pr-12">
-      <!-- Gray Heading Above Quote -->
-      <h2 class="text-3xl sm:text-4xl lg:text-[46px] font-bold text-slate-400 tracking-tight leading-tight">
-        Apa Kata
-        <br />
-        <span class="font-extrabold text-slate-500">#SobatKENCANA</span>
-      </h2>
-
-      <!-- Red Quote Spacer / Symbol (Baked into background image, with fallback on mobile) -->
-      <div class="h-16 sm:h-20 lg:h-24 w-full flex items-center justify-center">
-        <span class="lg:hidden text-red-600 font-serif text-6xl leading-none">“</span>
-      </div>
-
-      <!-- Testimonial Quote Text -->
-      <p class="text-xs sm:text-[13px] text-slate-600 max-w-sm sm:max-w-md leading-relaxed font-normal">
-        Saya sangat puas dengan kualitas baja ringan Kencana. Bahannya kuat, presisi, dan tahan lama.
-      </p>
-
-      <!-- Author Info -->
-      <div class="space-y-0.5 pt-1">
-        <div class="font-bold text-slate-800 text-xs sm:text-sm">
-          Arie Dwi Andhika
+  <!-- 3. "Apa Kata #SobatKENCANA" (Exact Match to Official Website) -->
+  <section class="relative pt-12 sm:pt-16 lg:pt-14 pb-12 sm:pb-16 lg:pb-0 bg-white border-t border-slate-100 overflow-hidden select-none">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-12">
+      <div class="grid grid-cols-1 lg:grid-cols-12 items-end gap-8 lg:gap-4 min-h-[480px] lg:min-h-[580px]">
+        
+        <!-- Left: Arie Dwi Andhika Image (Flush to Bottom) -->
+        <div class="lg:col-span-5 flex justify-center lg:justify-start items-end order-2 lg:order-1 self-end">
+          <img 
+            :src="testimonial.image" 
+            :alt="testimonial.author" 
+            class="max-h-[380px] sm:max-h-[460px] lg:max-h-[580px] xl:max-h-[640px] w-auto object-contain object-bottom select-none pointer-events-none"
+            loading="lazy"
+          />
         </div>
-        <div class="text-[11px] sm:text-xs text-slate-500 font-medium">
-          Artis Indonesia
+
+        <!-- Right: Testimonial Text Content (Clean & Exact Match) -->
+        <div class="lg:col-span-7 flex flex-col items-center justify-center text-center px-4 sm:px-8 lg:px-12 order-1 lg:order-2 py-4 lg:py-16 self-center">
+          <!-- Gray Heading Above Quote -->
+          <h2 class="text-3xl sm:text-4xl lg:text-[44px] font-bold text-slate-400 tracking-tight leading-tight">
+            Apa Kata
+            <br />
+            <span class="font-extrabold text-slate-500">#SobatKENCANA</span>
+          </h2>
+
+          <!-- Red Quote Mark Icon -->
+          <div class="my-6 sm:my-8 lg:my-9 flex justify-center">
+            <img 
+              :src="testimonial.quoteIcon" 
+              alt="Quote" 
+              class="w-16 sm:w-20 lg:w-[88px] h-auto object-contain select-none"
+              loading="lazy"
+            />
+          </div>
+
+          <!-- Testimonial Quote Text (Natural 2-line break on desktop) -->
+          <p class="text-sm sm:text-base lg:text-[15px] text-slate-600 font-normal leading-relaxed max-w-sm sm:max-w-md lg:max-w-[480px] mx-auto">
+            {{ testimonial.quote }}
+          </p>
+
+          <!-- Author Info -->
+          <div class="mt-6 sm:mt-8 space-y-0.5">
+            <h3 class="text-sm sm:text-base font-bold text-slate-800">
+              {{ testimonial.author }}
+            </h3>
+            <p class="text-xs sm:text-[13px] text-slate-500 font-normal">
+              {{ testimonial.role }}
+            </p>
+          </div>
         </div>
+
       </div>
     </div>
-  </div>
-</section>
+  </section>
     <!-- 4. Trophy Lightbox Modal (Full clarity popup like in Proyek) -->
     <Teleport to="body">
       <Transition
