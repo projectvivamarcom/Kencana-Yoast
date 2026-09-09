@@ -1,7 +1,5 @@
 import axios from 'axios'
 import type { AnalyzeRequest, AnalyzeResponse } from '../types/seo'
-import { seoClient } from './http/seoClient'
-import { seoService } from '../pages/SEO/services/seo.service'
 
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://127.0.0.1:8000'
 
@@ -37,5 +35,4 @@ export const seoService = {
   },
 }
 
-export { seoClient as seoApiClient, seoService }
 export default seoService
