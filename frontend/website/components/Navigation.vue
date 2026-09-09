@@ -40,7 +40,7 @@ const produkCategories = [
   {
     title: 'Dekoratif/Arsitektural',
     items: [
-      { name: 'Ceiling', href: '/products?cat=ceiling' },
+      { name: 'Ceiling', href: '/produk-sub-page-dekoratif-ceilling' },
       { name: 'Louvre', href: '/products?cat=louvre' },
       { name: 'Pintu', href: '/products?cat=pintu' },
       { name: 'Para - para', href: '/products?cat=para-para' }

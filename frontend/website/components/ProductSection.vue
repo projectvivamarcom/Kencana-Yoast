@@ -29,7 +29,7 @@ const products: FeaturedProduct[] = [
     title: 'Ceiling',
     subtitle: 'Dekoratif',
     image: '/assets/img/ceiling-transparent.png',
-    link: '/products?cat=ceiling'
+    link: '/produk-sub-page-dekoratif-ceilling'
   },
   {
     id: '4',
