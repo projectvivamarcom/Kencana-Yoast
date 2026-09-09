@@ -41,7 +41,7 @@ const produkCategories = [
     title: 'Dekoratif/Arsitektural',
     items: [
       { name: 'Ceiling', href: '/produk-sub-page-dekoratif-ceilling' },
-      { name: 'Louvre', href: '/products?cat=louvre' },
+      { name: 'Louvre', href: '/produk-sub-page-dekoratif-louvre' },
       { name: 'Pintu', href: '/products?cat=pintu' },
       { name: 'Para - para', href: '/products?cat=para-para' }
     ]
@@ -89,7 +89,13 @@ const overlayPaths = [
   '/careers', 
   '/kalkulator', 
   '/kalkulator-kencana', 
-  '/contact'
+  '/contact',
+  '/produk-sub-page-dekoratif-louvre',
+  '/products/dekoratif-louvre',
+  '/detail-produk-dekoratif-louvre',
+  '/produk-sub-page-dekoratif-ceilling',
+  '/products/dekoratif-ceiling',
+  '/detail-produk-dekoratif-ceilling'
 ]
 const isOverlayHero = computed(() => overlayPaths.includes(route.path))
 const isTransparent = computed(() => isOverlayHero.value && !isScrolled.value && !isMobileMenuOpen.value)

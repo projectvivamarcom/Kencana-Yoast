@@ -18,7 +18,13 @@ const overlayPages = [
   '/careers', 
   '/kalkulator', 
   '/kalkulator-kencana', 
-  '/contact'
+  '/contact',
+  '/produk-sub-page-dekoratif-louvre',
+  '/products/dekoratif-louvre',
+  '/detail-produk-dekoratif-louvre',
+  '/produk-sub-page-dekoratif-ceilling',
+  '/products/dekoratif-ceiling',
+  '/detail-produk-dekoratif-ceilling'
 ]
 const isOverlayPage = computed(() => overlayPages.includes(route.path))
 </script>
