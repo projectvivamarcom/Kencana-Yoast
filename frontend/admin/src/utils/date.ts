@@ -18,3 +18,4 @@ export function formatAdminDate(date: string | Date = new Date()): string {
 
   return `${y}/${m}/${d} at ${hours}:${minutes} ${ampm}`
 }
+

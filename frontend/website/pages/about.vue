@@ -194,16 +194,10 @@ const keunggulanPillars = [
           <div class="md:col-span-8 lg:col-span-5 space-y-4 text-sm sm:text-[15px] text-gray-700 leading-relaxed">
             <p class="text-justify">
               KENCANA tumbuh sebagai brand baja ringan yang menghadirkan solusi material konstruksi berkualitas untuk  berbagai kebutuhan pembangunan di indonesia.
+              Dengan produk berstandar SNI dan ber-TKDN, KENCANA terus menjaga kualitas melalui proses produksi, dukungan material, hingga jaringan distribusi yang terintegrasi.
             </p>
             <p class="text-justify">
-              Didirikan pada tahun <span class="text-kencana-red font-bold">1991</span>,
-              perusahaan ini memiliki komitmen untuk terus menyediakan produk berkualitas dengan merek
-              <strong class="text-gray-900 font-bold">KENCANA®</strong> yang diproduksi oleh PT Kepuh Kencana Arum,
-              produsen baja ringan terkemuka yang telah memiliki pengalaman dalam industri selama puluhan tahun.
-            </p>
-            <p class="text-justify">
-              PT Kencana Maju Bersama telah hadir di berbagai kota besar di Indonesia, untuk memberikan kemudahan
-              bagi masyarakat dalam mendapatkan produk-produk
+              Sunrise Steel turut menemani
               <strong class="text-gray-900 font-bold">KENCANA® Ahlinya Baja Ringan, TIDAK TIPU-TIPU</strong>.
             </p>
 
