@@ -95,7 +95,7 @@ const tabs = [
     id: 'furing' as TabType,
     label: 'Furing',
     description: 'Plafon & Wall Angle',
-    imageSrc: '/assets/img/kalkulator/furing.webp'
+    imageSrc: '/assets/img/kal'
   }
 ]
 
