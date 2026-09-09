@@ -7,6 +7,12 @@ export default defineNuxtConfig({
     '@nuxtjs/tailwindcss'
   ],
 
+  vue: {
+    compilerOptions: {
+      isCustomElement: (tag) => tag === 'model-viewer'
+    }
+  },
+
   app: {
     head: {
       title: 'Kencana Indonesia | Solusi Konstruksi Baja Ringan & Genteng Metal SNI',

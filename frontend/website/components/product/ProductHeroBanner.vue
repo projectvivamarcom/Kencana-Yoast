@@ -1,17 +1,23 @@
 <script setup lang="ts">
 import { ChevronRight } from 'lucide-vue-next'
 
-defineProps<{
-  title: string
-  category: string
-  parentCategory: string
-}>()
+const props = withDefaults(
+  defineProps<{
+    title: string
+    category: string
+    parentCategory: string
+    bgImage?: string
+  }>(),
+  {
+    bgImage: '/assets/img/Group-ceiling-1-scaled.png'
+  }
+)
 </script>
 
 <template>
   <header
     class="relative w-full min-h-[260px] sm:min-h-[320px] md:min-h-[380px] bg-cover bg-center flex items-center overflow-hidden"
-    style="background-image: url('/assets/img/Group-ceiling-1-scaled.png'); background-color: #9A9A9A;"
+    :style="{ backgroundImage: `url('${bgImage}')`, backgroundColor: '#9A9A9A' }"
   >
     <!-- Subtle gradient overlay for readability -->
     <div class="absolute inset-0 bg-black/40 backdrop-blur-[1px]"></div>
