@@ -17,6 +17,10 @@ definePageMeta({
 
 const {
   productData,
+  keyMetrics,
+  specDetails,
+  features,
+  accessories,
   isTechnicalDrawingOpen,
   activeNavSection,
   openTechnicalDrawing,
@@ -75,10 +79,10 @@ useHead({
 
     <!-- 5. Main Product Content Sections Container -->
     <main class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-12 py-6">
-      <!-- Spesifikasi & Diagram -->
+      <!-- Spesifikasi & Key Metrics (Real HTML Typography) -->
       <ProductSpecifications
-        :spec-diagram-image="productData.specDiagramImage"
-        :spec-table-image="productData.specTableImage"
+        :metrics="keyMetrics"
+        :spec-details="specDetails"
       />
 
       <!-- Color Swatches (Warna) -->
@@ -86,15 +90,14 @@ useHead({
         :swatches="productData.colorSwatches"
       />
 
-      <!-- Fitur & Keunggulan -->
+      <!-- Fitur & Keunggulan (Real HTML Typography & Authentic Icons) -->
       <ProductFeatures
-        :features-graphic-image="productData.featuresGraphicImage"
+        :features="features"
       />
 
-      <!-- Aksesoris & Penunjang -->
+      <!-- Aksesoris & Penunjang (Real HTML Typography & Clean Product Photos) -->
       <ProductAccessories
-        :accessories-ceiling-image="productData.accessoriesCeilingImage"
-        :accessories-penunjang-image="productData.accessoriesPenunjangImage"
+        :accessories="accessories"
       />
 
       <!-- Video Panduan Instalasi -->

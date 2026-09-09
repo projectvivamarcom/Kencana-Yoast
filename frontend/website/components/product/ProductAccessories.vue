@@ -1,67 +1,73 @@
 <script setup lang="ts">
+import type { AccessoryItem } from '~/composables/useCeilingProduct'
+import { Package } from 'lucide-vue-next'
+
 defineProps<{
-  accessoriesCeilingImage: string
-  accessoriesPenunjangImage: string
+  accessories: AccessoryItem[]
 }>()
 </script>
 
 <template>
   <div id="Tipe" class="scroll-mt-28"></div>
-  <section id="Aksesoris&Penunjang" class="w-full py-12 sm:py-16 scroll-mt-28 border-t border-slate-200/80">
-    <div class="space-y-6 sm:space-y-8">
-      <!-- Section Title -->
+  <section id="Aksesoris&Penunjang" class="w-full py-10 sm:py-16 scroll-mt-28 border-t border-slate-200/80">
+    <div class="space-y-8 sm:space-y-10">
+      <!-- Section Header -->
       <div class="border-b-2 border-red-600 pb-3 flex items-center justify-between">
         <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
           Aksesoris &amp; Penunjang
         </h2>
-        <span class="text-xs font-bold uppercase tracking-wider text-red-600 bg-red-50 px-3 py-1 rounded-full border border-red-100">
-          Kelengkapan Sistem
+        <span class="text-xs font-bold uppercase tracking-wider text-red-600 bg-red-50 px-3 py-1 rounded-full border border-red-100 flex items-center gap-1.5">
+          <Package :size="14" />
+          Komponen Kompatibel
         </span>
       </div>
 
-      <!-- Accessories Grid (2 Cards Side-by-Side) -->
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
-        <!-- Aksesoris Utama Ceiling -->
-        <div class="bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-6 border border-slate-200/90 shadow-xs hover:shadow-md transition-all duration-300 flex flex-col">
-          <div class="mb-4 pb-2 border-b border-slate-100 flex items-center justify-between">
-            <h3 class="text-base sm:text-lg font-extrabold text-slate-900">
-              Aksesoris Ceiling
-            </h3>
-            <span class="text-[11px] font-bold text-slate-500 bg-slate-100 px-2.5 py-0.5 rounded-full">
-              Profil Utama
-            </span>
-          </div>
-          <div class="w-full flex-1 flex items-center justify-center bg-slate-50/50 rounded-xl p-2 sm:p-4 overflow-hidden">
-            <img
-              :src="accessoriesCeilingImage"
-              alt="Aksesoris Ceiling KENCANA"
-              class="w-full max-w-md h-auto object-contain hover:scale-105 transition-transform duration-300"
-              loading="lazy"
-            />
-          </div>
-        </div>
+      <!-- 2 Cards Layout matching the original site's vertical cards -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10 max-w-5xl mx-auto">
+        <div
+          v-for="item in accessories"
+          :key="item.name"
+          class="bg-[#F8F9FA] rounded-3xl sm:rounded-[36px] p-6 sm:p-10 border border-slate-200/80 shadow-xs hover:shadow-md transition-all duration-300 flex flex-col justify-between"
+        >
+          <div>
+            <!-- Top Product Photo (Clean, without text) -->
+            <div class="w-full h-44 sm:h-52 flex items-center justify-center mb-6">
+              <img
+                :src="item.image"
+                :alt="item.name"
+                class="max-h-full max-w-full object-contain hover:scale-105 transition-transform duration-300"
+                loading="lazy"
+              />
+            </div>
 
-        <!-- Aksesoris Penunjang & Rangka -->
-        <div class="bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-6 border border-slate-200/90 shadow-xs hover:shadow-md transition-all duration-300 flex flex-col">
-          <div class="mb-4 pb-2 border-b border-slate-100 flex items-center justify-between">
-            <h3 class="text-base sm:text-lg font-extrabold text-slate-900">
-              Aksesoris Penunjang
+            <!-- Product Title (Red bold) -->
+            <h3 class="text-xl sm:text-2xl font-bold text-[#D0021B] tracking-tight mb-3">
+              {{ item.name }}
             </h3>
-            <span class="text-[11px] font-bold text-slate-500 bg-slate-100 px-2.5 py-0.5 rounded-full">
-              Fiksasi &amp; Sudut
-            </span>
+
+            <!-- Product Description Paragraph -->
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-6 font-normal">
+              {{ item.description }}
+            </p>
           </div>
-          <div class="w-full flex-1 flex items-center justify-center bg-slate-50/50 rounded-xl p-2 sm:p-4 overflow-hidden">
-            <img
-              :src="accessoriesPenunjangImage"
-              alt="Aksesoris Penunjang Ceiling KENCANA"
-              class="w-full max-w-md h-auto object-contain hover:scale-105 transition-transform duration-300"
-              loading="lazy"
-            />
+
+          <!-- Specifications Key-Value Table -->
+          <div class="border-t border-slate-200/90 pt-5 space-y-3 text-xs sm:text-sm">
+            <div
+              v-for="spec in item.specs"
+              :key="spec.label"
+              class="grid grid-cols-3 gap-2"
+            >
+              <span class="font-bold text-slate-700 col-span-1">
+                {{ spec.label }}
+              </span>
+              <span class="text-slate-800 col-span-2 font-medium">
+                {{ spec.value }}
+              </span>
+            </div>
           </div>
         </div>
       </div>
     </div>
   </section>
 </template>
-
