@@ -65,3 +65,4 @@ const badgeConfig = computed(() => {
     <span v-if="showLabel" class="font-medium" :class="{ 'ml-0.5 opacity-90': showNumber }">{{ showNumber ? `(${badgeConfig.text})` : badgeConfig.text }}</span>
   </div>
 </template>
+
