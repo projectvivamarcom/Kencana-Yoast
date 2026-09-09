@@ -30,10 +30,22 @@ useSeoMeta({
 })
 
 const misiList = [
-  'Mendistribusikan produk - produk bahan bangunan berkualitas',
-  'Mendistribusikan produk secara merata di seluruh wilayah Indonesia',
-  'Menjaga kontinuitas pasokan',
-  'Menjaga kepuasan pelanggan'
+  {
+    text: 'Mendistribusikan produk secara merata di seluruh wilayah Indonesia',
+    icon: '/assets/img/misi4.png'
+  },
+  {
+    text: 'Mendistribusikan produk bahan bangunan berkualitas',
+    icon: '/assets/img/misi2.png'
+  },
+  {
+    text: 'Menjaga kontinuitas pasokan',
+    icon: '/assets/img/misi3.png'
+  },
+  {
+    text: 'Menjaga kepuasan pelanggan',
+    icon: '/assets/img/misi1.png'
+  }
 ]
 
 const nilaiPerusahaan = [
@@ -181,8 +193,7 @@ const keunggulanPillars = [
           <!-- Description + Download PDF Button + Certification Badges -->
           <div class="md:col-span-8 lg:col-span-5 space-y-4 text-sm sm:text-[15px] text-gray-700 leading-relaxed">
             <p class="text-justify">
-              PT Kencana Maju Bersama merupakan perusahaan distributor produk-produk bahan bangunan,
-              terutama produk baja ringan dengan merek dagang KENCANA® yang diproduksi oleh PT Kepuh Kencana Arum.
+              KENCANA tumbuh sebagai brand baja ringan yang menghadirkan solusi material konstruksi berkualitas untuk  berbagai kebutuhan pembangunan di indonesia.
             </p>
             <p class="text-justify">
               Didirikan pada tahun <span class="text-kencana-red font-bold">1991</span>,
@@ -256,28 +267,33 @@ const keunggulanPillars = [
         </div>
       </div>
 
-      <!-- MISI: panel terang, divided list -->
-      <div class="md:col-span-7 rounded-2xl bg-[#F7F5F2] border border-black/5 p-5 xs:p-6 sm:p-8 lg:p-10 flex flex-col justify-center">
-        <span class="inline-flex items-center gap-2 text-[#1A1A1A]/60 text-[11px] sm:text-xs font-semibold uppercase tracking-[0.14em] mb-5 sm:mb-6">
-          <span class="w-5 h-[2px] bg-[#E4231C]"></span>
-          Misi Perusahaan
-        </span>
+        <!-- MISI: panel terang, divided list -->
+    <div class="md:col-span-7 rounded-2xl bg-[#F7F5F2] border border-black/5 p-5 xs:p-6 sm:p-8 lg:p-10 flex flex-col justify-center">
+      <span class="inline-flex items-center gap-2 text-[#1A1A1A]/60 text-[11px] sm:text-xs font-semibold uppercase tracking-[0.14em] mb-5 sm:mb-6">
+        <span class="w-5 h-[2px] bg-[#E4231C]"></span>
+        Misi Perusahaan
+      </span>
 
-        <ol class="divide-y divide-black/10">
-          <li
-            v-for="(misi, i) in misiList"
-            :key="i"
-            class="flex items-start gap-3 sm:gap-4 py-3.5 sm:py-4 first:pt-0 last:pb-0"
-          >
-            <span class="text-lg lg:text-xl font-bold text-[#E4231C] tabular-nums tracking-tight shrink-0 w-7 sm:w-8">
-              {{ String(i + 1).padStart(2, '0') }}
-            </span>
-            <p class="text-[#1A1A1A] text-sm lg:text-[15px] font-medium leading-relaxed pt-0.5">
-              {{ misi }}
-            </p>
-          </li>
-        </ol>
-      </div>
+      <ol class="divide-y divide-black/10">
+        <li
+          v-for="(misi, i) in misiList"
+          :key="i"
+          class="flex items-start gap-3 sm:gap-4 py-3.5 sm:py-4 first:pt-0 last:pb-0"
+        >
+          <span class="shrink-0 w-10 h-10 sm:w-11 sm:h-11 rounded-lg bg-[#E4231C]/10 flex items-center justify-center">
+            <img
+              :src="misi.icon"
+              :alt="`Ikon misi ${i + 1}`"
+              class="w-5 h-5 sm:w-6 sm:h-6 object-contain"
+              loading="lazy"
+            />
+          </span>
+          <p class="text-[#1A1A1A] text-sm lg:text-[15px] font-medium leading-relaxed pt-2">
+            {{ misi.text }}
+          </p>
+        </li>
+      </ol>
+    </div>
 
     </div>
   </div>
