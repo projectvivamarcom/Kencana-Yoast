@@ -193,12 +193,12 @@ const keunggulanPillars = [
           <!-- Description + Download PDF Button + Certification Badges -->
           <div class="md:col-span-8 lg:col-span-5 space-y-4 text-sm sm:text-[15px] text-gray-700 leading-relaxed">
             <p class="text-justify">
-              KENCANA tumbuh sebagai brand baja ringan yang menghadirkan solusi material konstruksi berkualitas untuk  berbagai kebutuhan pembangunan di indonesia.
-              Dengan produk berstandar SNI dan ber-TKDN, KENCANA terus menjaga kualitas melalui proses produksi, dukungan material, hingga jaringan distribusi yang terintegrasi.
+              <strong>KENCANA</strong> tumbuh sebagai brand baja ringan yang menghadirkan solusi material konstruksi berkualitas untuk  berbagai kebutuhan pembangunan di indonesia.
+              Dengan produk berstandar SNI dan ber-TKDN, <strong>KENCANA</strong> terus menjaga kualitas melalui proses produksi, dukungan material, hingga jaringan distribusi yang terintegrasi.
             </p>
             <p class="text-justify">
-              Sunrise Steel turut menemani
-              <strong class="text-gray-900 font-bold">KENCANA® Ahlinya Baja Ringan, TIDAK TIPU-TIPU</strong>.
+              Sunrise Steel turut menemani perjalanan <strong>KENCANA</strong> sebagai penyedia material baja yang menjadi bagian dari rantai pasok untuk mendukung konsistensi kualitas
+              produk. Dukungan ini memperkuat komitmen <strong>KENCANA</strong> dalam menghadirkan produk baja ringan yang berkualitas, mudah dijangkau, dan relevan bagi kebutuhan konstruksi masa kini.
             </p>
 
             <!-- Download Company Profile PDF Button -->
