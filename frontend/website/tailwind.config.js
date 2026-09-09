@@ -25,7 +25,11 @@ export default {
         }
       },
       fontFamily: {
-        sans: ['"Plus Jakarta Sans"', 'ui-sans-serif', 'system-ui', '-apple-system', 'sans-serif']
+        sans: ['GeistDigits', 'Raleway', 'ui-sans-serif', 'system-ui', '-apple-system', 'sans-serif'],
+        raleway: ['Raleway', 'sans-serif'],
+        geist: ['Geist', 'sans-serif'],
+        numbers: ['Geist', 'GeistDigits', 'sans-serif'],
+        mono: ['"Geist Mono"', 'GeistDigits', 'ui-monospace', 'monospace']
       }
     },
   },
