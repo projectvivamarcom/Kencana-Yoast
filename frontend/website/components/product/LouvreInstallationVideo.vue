@@ -12,7 +12,6 @@ defineProps<{
       
       <!-- Section Title -->
       <div class="text-center mb-8 sm:mb-12">
-        <h2 class="text-xl sm:text-2xl font-bold text-[#4E4E4E] tracking-tight font-['Plus_Jakarta_Sans',sans-serif]">
         <h2 class="text-xl sm:text-2xl font-bold text-[#4E4E4E] tracking-tight">
           Instalasi
         </h2>

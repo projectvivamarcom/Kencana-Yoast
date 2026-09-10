@@ -26,7 +26,6 @@ defineProps<{
 
       <!-- Centered Heading & Description -->
       <div class="max-w-2xl mx-auto space-y-3">
-        <h2 class="text-2xl sm:text-3xl font-extrabold text-[#1a2b49] tracking-tight font-['Plus_Jakarta_Sans',sans-serif]">
         <h2 class="text-2xl sm:text-3xl font-extrabold text-[#1a2b49] tracking-tight">
           {{ heading }}
         </h2>

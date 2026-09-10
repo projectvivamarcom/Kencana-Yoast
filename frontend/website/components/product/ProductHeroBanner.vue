@@ -42,7 +42,6 @@ const props = withDefaults(
 
       <!-- Main Product Title (Centered in the hero) -->
       <div class="my-auto py-14 sm:py-20 text-center">
-        <h1 class="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-normal text-white tracking-normal drop-shadow-md font-['Plus_Jakarta_Sans',sans-serif]">
         <h1 class="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-normal text-white tracking-normal drop-shadow-md">
           {{ title }}
         </h1>
