@@ -24,7 +24,8 @@ const overlayPages = [
   '/detail-produk-dekoratif-louvre',
   '/produk-sub-page-dekoratif-ceilling',
   '/products/dekoratif-ceiling',
-  '/detail-produk-dekoratif-ceilling'
+  '/detail-produk-dekoratif-ceilling',
+  '/produk-dekoratif'
 ]
 const isOverlayPage = computed(() => overlayPages.includes(route.path))
 </script>

@@ -25,7 +25,7 @@ export const useProductCatalog = () => {
       id: 'dekoratif',
       title: 'Dekoratif/Arsitektural',
       subTitle: 'Produk',
-      href: '/produk-sub-page-dekoratif-ceilling',
+      href: '/produk-dekoratif',
       image: '/assets/img/produk/cat-dekoratif.png',
       alt: 'Produk Dekoratif dan Arsitektural Kencana'
     },

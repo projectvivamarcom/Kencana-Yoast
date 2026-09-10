@@ -25,8 +25,11 @@ export default {
         }
       },
       fontFamily: {
-        sans: ['Raleway', 'ui-sans-serif', 'system-ui', '-apple-system', 'sans-serif'],
-        raleway: ['Raleway', 'sans-serif']
+        sans: ['GeistDigits', 'Raleway', 'ui-sans-serif', 'system-ui', '-apple-system', 'sans-serif'],
+        raleway: ['Raleway', 'sans-serif'],
+        geist: ['Geist', 'sans-serif'],
+        numbers: ['GeistDigits', 'Geist', 'sans-serif'],
+        mono: ['GeistDigits', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace']
       }
     },
   },

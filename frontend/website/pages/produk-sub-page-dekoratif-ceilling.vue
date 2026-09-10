@@ -106,16 +106,14 @@ useHead({
       />
     </main>
 
-    <!-- 6. Prefooter Banner: Membangun Negeri Bersama KENCANA -->
-    <section class="w-full bg-[#F4F4F4] overflow-hidden pt-8 pb-0">
-      <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-12 flex justify-center">
-        <img
-          src="/assets/img/Group-48096489-scaled.png"
-          alt="Membangun Negeri Bersama KENCANA"
-          class="w-full max-w-5xl h-auto object-contain"
-          loading="lazy"
-        />
-      </div>
+  <!-- ========== PRE-FOOTER BANNER: MEMBANGUN NEGERI BERSAMA KENCANA ========== -->
+    <section class="w-full bg-[#C90000] overflow-hidden leading-none block">
+      <img
+        src="/assets/img/prefoot.png"
+        alt="Membangun Negeri Bersama KENCANA"
+        class="w-full h-auto object-cover block"
+        loading="lazy"
+      />
     </section>
 
     <!-- 7. Lightbox Modal: Gambar Teknis Spek Ceiling 3D PU -->
