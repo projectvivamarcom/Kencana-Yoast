@@ -1,112 +1,162 @@
 <script setup lang="ts">
-import { ref, onMounted, nextTick } from 'vue'
+import { ref, computed, onMounted, nextTick } from 'vue'
 import type { CeilingMetric, CeilingSpecDetail } from '~/composables/useCeilingProduct'
+import type { ColorSwatchItem } from '~/types/product'
 import { Maximize2, RotateCcw } from 'lucide-vue-next'
 
-const props = defineProps<{
-  metrics: CeilingMetric[]
-  specDetails: CeilingSpecDetail[]
-}>()
+const props = withDefaults(
+  defineProps<{
+    metrics: CeilingMetric[]
+    specDetails: CeilingSpecDetail[]
+    swatches?: ColorSwatchItem[]
+  }>(),
+  {
+    swatches: () => []
+  }
+)
 
 // 3D Model Viewer Reference
 const modelViewerRef = ref<any>(null)
 const isModelLoaded = ref(false)
 const originalTexture = ref<any>(null)
 
-interface ColorVariant {
-  id: string
-  name: string
-  previewBg: string
-  borderClass?: string
+interface PbrConfig {
   factor: [number, number, number, number]
   useTexture: boolean
-  roughness?: number
-  metallic?: number
+  roughness: number
+  metallic: number
 }
 
-// 8 Color Variants matching live site and screenshot
-const colorSwatches: ColorVariant[] = [
-  {
-    id: 'kayu-coklat',
-    name: 'Kayu Coklat (Original Teak Wood)',
-    previewBg: 'radial-gradient(circle, #a06030 0%, #633516 100%)',
-    factor: [1.0, 1.0, 1.0, 1.0],
-    useTexture: true,
-    roughness: 0.5,
-    metallic: 0.1
-  },
-  {
-    id: 'hitam',
-    name: 'Hitam (Charcoal Black)',
-    previewBg: '#1f1f1f',
-    factor: [0.08, 0.08, 0.08, 1.0],
+// 8 Official Catalog Colors mapped to GLB PBR parameters
+const colorPbrMap: Record<string, PbrConfig> = {
+  'color-black': {
+    factor: [0.12, 0.12, 0.12, 1.0],
     useTexture: true,
     roughness: 0.6,
     metallic: 0.05
   },
-  {
-    id: 'kayu-abu',
-    name: 'Kayu Abu (Ash Wood)',
-    previewBg: '#877569',
-    factor: [0.65, 0.60, 0.55, 1.0],
+  'color-cherry-wood': {
+    factor: [1.0, 1.0, 1.0, 1.0],
+    useTexture: true,
+    roughness: 0.45,
+    metallic: 0.05
+  },
+  'color-acacia-wood-cherry': {
+    factor: [0.75, 0.50, 0.35, 1.0],
     useTexture: true,
     roughness: 0.5,
     metallic: 0.05
   },
-  {
-    id: 'abu-abu',
-    name: 'Abu-abu (Modern Gray)',
-    previewBg: '#9c9e9f',
-    factor: [0.45, 0.45, 0.45, 1.0],
-    useTexture: false,
-    roughness: 0.45,
-    metallic: 0.1
-  },
-  {
-    id: 'putih',
-    name: 'Putih (Pure White)',
-    previewBg: '#ffffff',
-    borderClass: 'border-slate-300',
-    factor: [0.98, 0.98, 0.98, 1.0],
+  'color-white': {
+    factor: [0.97, 0.97, 0.97, 1.0],
     useTexture: false,
     roughness: 0.35,
     metallic: 0.0
   },
-  {
-    id: 'silver',
-    name: 'Silver (Galvalum Metallic)',
-    previewBg: 'linear-gradient(135deg, #d8dbdd 0%, #a4a9ad 100%)',
-    factor: [0.82, 0.84, 0.86, 1.0],
+  'color-grey': {
+    factor: [0.48, 0.48, 0.50, 1.0],
     useTexture: false,
-    roughness: 0.25,
-    metallic: 0.8
-  },
-  {
-    id: 'oranye',
-    name: 'Oranye (Terracotta)',
-    previewBg: '#dc6525',
-    factor: [0.92, 0.42, 0.15, 1.0],
-    useTexture: true,
     roughness: 0.45,
     metallic: 0.1
   },
-  {
-    id: 'coklat-tua',
-    name: 'Coklat Tua (Espresso)',
-    previewBg: '#301f16',
-    factor: [0.25, 0.14, 0.08, 1.0],
+  'color-cherry-wood-bubble': {
+    factor: [0.55, 0.38, 0.28, 1.0],
     useTexture: true,
-    roughness: 0.55,
+    roughness: 0.5,
     metallic: 0.05
+  },
+  'color-hair-line-gold': {
+    factor: [0.85, 0.68, 0.35, 1.0],
+    useTexture: false,
+    roughness: 0.3,
+    metallic: 0.75
+  },
+  'color-zinc-metal-grey': {
+    factor: [0.78, 0.80, 0.82, 1.0],
+    useTexture: false,
+    roughness: 0.3,
+    metallic: 0.65
+  }
+}
+
+// Default swatches matching useCeilingProduct
+const defaultSwatches: ColorSwatchItem[] = [
+  {
+    id: 'color-black',
+    name: 'Black',
+    bgPattern: '/assets/img/color/Group-48096290-1.png',
+    maskImage: '/assets/img/color/hitam.png',
+    description: 'Finishing hitam arang berkelas & modern'
+  },
+  {
+    id: 'color-cherry-wood',
+    name: 'Cherry Wood',
+    bgPattern: '/assets/img/color/Group-48096295-1-1.png',
+    maskImage: '/assets/img/color/cherry.png',
+    description: 'Finishing serat kayu cherry bernuansa hangat alami'
+  },
+  {
+    id: 'color-acacia-wood-cherry',
+    name: 'Acacia Wood Cherry',
+    bgPattern: '/assets/img/color/Group-48096289-2.png',
+    maskImage: '/assets/img/color/acacia.png',
+    description: 'Finishing serat kayu akasia eksotis nan mewah'
+  },
+  {
+    id: 'color-white',
+    name: 'White',
+    bgPattern: '/assets/img/color/Group-48096293-7.png',
+    maskImage: '/assets/img/color/white.png',
+    description: 'Finishing putih bersih elegan & terang'
+  },
+  {
+    id: 'color-grey',
+    name: 'Grey',
+    bgPattern: '/assets/img/color/Group-48096292-1.png',
+    maskImage: '/assets/img/color/abuabu.png',
+    description: 'Finishing abu-abu netral minimalis kontemporer'
+  },
+  {
+    id: 'color-cherry-wood-bubble',
+    name: 'Cherry Wood Bubble',
+    bgPattern: '/assets/img/color/Group-48096296-1.png',
+    maskImage: '/assets/img/color/cherrywood.png',
+    description: 'Finishing serat kayu cherry bubble klasik bernuansa dalam'
+  },
+  {
+    id: 'color-hair-line-gold',
+    name: 'Hair Line Gold',
+    bgPattern: '/assets/img/color/Group-48096291-3.png',
+    maskImage: '/assets/img/color/hairline.png',
+    description: 'Finishing guratan halus gold berkarakter mewah'
+  },
+  {
+    id: 'color-zinc-metal-grey',
+    name: 'Zinc Metal Grey',
+    bgPattern: '/assets/img/color/Group-48096294-1-1.png',
+    maskImage: '/assets/img/color/zincmetal.png',
+    description: 'Finishing logam zinc abu-abu tangguh bernuansa industrial'
   }
 ]
 
-const activeColor = ref<ColorVariant>(colorSwatches[0])
+const displayedSwatches = computed(() => {
+  return props.swatches && props.swatches.length > 0 ? props.swatches : defaultSwatches
+})
 
-const applyColorToModel = (swatch: ColorVariant) => {
-  activeColor.value = swatch
+const activeSwatch = ref<ColorSwatchItem>(displayedSwatches.value[1] || displayedSwatches.value[0])
+const hoveredSwatch = ref<ColorSwatchItem | null>(null)
+
+const applyColorToModel = (swatch: ColorSwatchItem) => {
+  activeSwatch.value = swatch
   const mv = modelViewerRef.value
   if (!mv || !mv.model) return
+
+  const cfg = colorPbrMap[swatch.id] || {
+    factor: [1, 1, 1, 1],
+    useTexture: true,
+    roughness: 0.5,
+    metallic: 0.1
+  }
 
   try {
     const materials = mv.model.materials || []
@@ -126,13 +176,13 @@ const applyColorToModel = (swatch: ColorVariant) => {
       }
 
       // Handle texture swap
-      if (swatch.useTexture && originalTexture.value) {
+      if (cfg.useTexture && originalTexture.value) {
         try {
           pbr.baseColorTexture?.setTexture?.(originalTexture.value)
         } catch (err) {
           // fallback
         }
-      } else if (!swatch.useTexture) {
+      } else if (!cfg.useTexture) {
         try {
           pbr.baseColorTexture?.setTexture?.(null)
         } catch (err) {
@@ -142,20 +192,24 @@ const applyColorToModel = (swatch: ColorVariant) => {
 
       // Apply base color factor (linear RGBA normalized 0-1)
       if (typeof pbr.setBaseColorFactor === 'function') {
-        pbr.setBaseColorFactor(swatch.factor)
+        pbr.setBaseColorFactor(cfg.factor)
       }
 
       // Apply roughness & metallic
-      if (swatch.roughness !== undefined && typeof pbr.setRoughnessFactor === 'function') {
-        pbr.setRoughnessFactor(swatch.roughness)
+      if (typeof pbr.setRoughnessFactor === 'function') {
+        pbr.setRoughnessFactor(cfg.roughness)
       }
-      if (swatch.metallic !== undefined && typeof pbr.setMetallicFactor === 'function') {
-        pbr.setMetallicFactor(swatch.metallic)
+      if (typeof pbr.setMetallicFactor === 'function') {
+        pbr.setMetallicFactor(cfg.metallic)
       }
     }
   } catch (e) {
-    console.error('Error applying 3D model color:', e)
+    console.error('Error applying 3D model color to Ceiling:', e)
   }
+}
+
+const selectSwatch = (swatch: ColorSwatchItem) => {
+  applyColorToModel(swatch)
 }
 
 const toggleFullscreen = () => {
@@ -191,8 +245,8 @@ onMounted(() => {
         } catch (e) {}
 
         // Apply initial color swatch
-        if (activeColor.value) {
-          applyColorToModel(activeColor.value)
+        if (activeSwatch.value) {
+          applyColorToModel(activeSwatch.value)
         }
       })
     }
@@ -201,11 +255,11 @@ onMounted(() => {
 </script>
 
 <template>
-  <section id="Spesifikasi" class="w-full py-6 sm:py-10 scroll-mt-28">
+  <section id="Spesifikasi" class="w-full py-4 sm:py-8 scroll-mt-28">
     <!-- Main 2-Column Section: 3D Model Viewer (Left) + Specifications & Swatches (Right) -->
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-14 items-center">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-10 items-center">
       <!-- LEFT COLUMN: Interactive 3D Model Viewer -->
-      <div class="relative w-full aspect-square sm:aspect-[4/3] lg:aspect-auto lg:h-[430px] rounded-2xl bg-gradient-to-b from-slate-50/50 to-white flex items-center justify-center overflow-hidden border border-slate-100 shadow-xs">
+      <div class="relative w-full aspect-square sm:aspect-[4/3] lg:aspect-auto lg:h-[340px] rounded-2xl bg-gradient-to-b from-slate-50/50 to-white flex items-center justify-center overflow-hidden border border-slate-100 shadow-xs">
         <model-viewer
           ref="modelViewerRef"
           src="/models/Ceiling-3D-Embos.glb"
@@ -227,112 +281,140 @@ onMounted(() => {
           style="--poster-color: transparent;"
         >
           <!-- Bottom-Right Controls: Reset Camera & Fullscreen Button -->
-          <div class="absolute bottom-3 right-3 sm:bottom-4 sm:right-4 z-10 flex items-center gap-2">
+          <div class="absolute bottom-2.5 right-2.5 sm:bottom-3 sm:right-3 z-10 flex items-center gap-1.5">
             <button
               type="button"
               @click="resetCamera"
-              class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-white/95 hover:bg-white text-slate-700 hover:text-red-600 shadow-md hover:shadow-lg border border-slate-200/90 flex items-center justify-center transition-all cursor-pointer focus:outline-none"
+              class="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-white/95 hover:bg-white text-slate-700 hover:text-red-600 shadow-sm hover:shadow border border-slate-200/90 flex items-center justify-center transition-all cursor-pointer focus:outline-none"
               title="Reset Tampilan 3D"
               aria-label="Reset Camera Position"
             >
-              <RotateCcw :size="16" />
+              <RotateCcw :size="15" />
             </button>
             <button
               type="button"
               @click="toggleFullscreen"
-              class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-white/95 hover:bg-white text-slate-700 hover:text-red-600 shadow-md hover:shadow-lg border border-slate-200/90 flex items-center justify-center transition-all cursor-pointer focus:outline-none"
+              class="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-white/95 hover:bg-white text-slate-700 hover:text-red-600 shadow-sm hover:shadow border border-slate-200/90 flex items-center justify-center transition-all cursor-pointer focus:outline-none"
               title="Layar Penuh"
               aria-label="Toggle Fullscreen"
             >
-              <Maximize2 :size="18" />
+              <Maximize2 :size="16" />
             </button>
           </div>
         </model-viewer>
       </div>
 
       <!-- RIGHT COLUMN: Real Typography Specifications & Dynamic Color Selector -->
-      <div class="flex flex-col justify-center space-y-6 sm:space-y-7">
+      <div class="flex flex-col justify-center space-y-4 sm:space-y-5">
         <!-- 1. Bahan -->
         <div>
-          <span class="text-xs sm:text-sm font-semibold text-slate-500 uppercase tracking-wider block mb-1">
+          <span class="text-[11px] sm:text-xs font-semibold text-slate-500 uppercase tracking-wider block mb-0.5">
             Bahan
           </span>
-          <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight">
+          <h2 class="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
             Pre-Painted Galvalum
           </h2>
         </div>
 
         <!-- 2. SNI Bahan -->
         <div>
-          <span class="text-xs sm:text-sm font-semibold text-slate-500 uppercase tracking-wider block mb-1">
+          <span class="text-[11px] sm:text-xs font-semibold text-slate-500 uppercase tracking-wider block mb-0.5">
             SNI Bahan
           </span>
-          <div class="text-2xl sm:text-3xl lg:text-4xl font-extrabold font-geist text-slate-900 tracking-tight">
+          <div class="text-xl sm:text-2xl font-bold font-geist text-slate-900 tracking-tight">
             4096:2007
           </div>
         </div>
 
         <!-- 3. Karakteristik / Keunggulan 3D -->
         <div>
-          <p class="text-base sm:text-lg text-slate-700 font-medium leading-relaxed max-w-lg">
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed max-w-md">
             Memberikan tampilan 3D pada permukaan plafon
           </p>
         </div>
 
         <!-- 4. Interactive Color Swatches Row -->
-        <div class="pt-2">
-          <div class="flex items-center gap-3 sm:gap-4 flex-wrap">
-            <span class="text-xs sm:text-sm font-bold text-slate-700 shrink-0">
+        <div class="pt-1">
+          <div class="flex items-center gap-2.5 sm:gap-3 flex-wrap">
+            <span class="text-xs font-bold text-slate-700 shrink-0">
               Warna
             </span>
 
             <!-- Rounded Pill Capsule holding the 8 circular swatches -->
-            <div class="inline-flex items-center gap-2 sm:gap-2.5 bg-slate-100/90 border border-slate-200/80 rounded-full px-3.5 sm:px-4 py-2 shadow-inner">
-              <button
-                v-for="swatch in colorSwatches"
+            <div class="inline-flex items-center gap-2 bg-slate-100/90 border border-slate-200/80 rounded-full px-3 py-1.5 shadow-inner">
+              <div
+                v-for="swatch in displayedSwatches"
                 :key="swatch.id"
-                type="button"
-                @click="applyColorToModel(swatch)"
-                class="w-6 h-6 sm:w-7 sm:h-7 rounded-full transition-all duration-200 cursor-pointer relative shrink-0 focus:outline-none"
-                :class="[
-                  activeColor.id === swatch.id
-                    ? 'ring-2 ring-red-600 ring-offset-2 scale-110 shadow-sm border border-transparent'
-                    : 'hover:scale-110 hover:shadow-xs border',
-                  swatch.borderClass || 'border-black/10'
-                ]"
-                :style="{ background: swatch.previewBg }"
-                :title="swatch.name"
-                :aria-label="`Pilih warna ${swatch.name}`"
-              />
+                class="relative group"
+                @mouseenter="hoveredSwatch = swatch"
+                @mouseleave="hoveredSwatch = null"
+                @click="selectSwatch(swatch)"
+              >
+                <button
+                  type="button"
+                  class="w-5 h-5 sm:w-6 sm:h-6 rounded-full overflow-hidden transition-all duration-200 cursor-pointer relative shrink-0 focus:outline-none"
+                  :class="[
+                    activeSwatch?.id === swatch.id
+                      ? 'ring-2 ring-red-600 ring-offset-1 scale-110 shadow-sm border border-transparent'
+                      : 'hover:scale-110 hover:shadow-xs border border-black/10'
+                  ]"
+                  :aria-label="`Pilih warna ${swatch.name}`"
+                >
+                  <img
+                    :src="swatch.bgPattern"
+                    :alt="swatch.name"
+                    class="w-full h-full object-cover"
+                  />
+                </button>
+
+                <!-- Floating Hover / Active Preview Tooltip Popup -->
+                <div
+                  v-show="hoveredSwatch?.id === swatch.id"
+                  class="absolute bottom-full left-1/2 -translate-x-1/2 mb-2.5 w-32 p-1.5 bg-white rounded-xl shadow-xl border border-slate-200/90 z-30 transition-all duration-150 pointer-events-none"
+                >
+                  <div class="w-full rounded-lg overflow-hidden bg-slate-50/80 flex items-center justify-center p-0.5">
+                    <img
+                      :src="swatch.maskImage"
+                      :alt="swatch.name"
+                      class="w-full h-auto object-contain drop-shadow-2xs"
+                    />
+                  </div>
+                  <p class="text-[9.5px] text-slate-500 text-center font-medium leading-snug mt-1 px-0.5 line-clamp-2">
+                    {{ swatch.name }}
+                  </p>
+                  <!-- Tooltip Arrow -->
+                  <div class="absolute -bottom-1 left-1/2 -translate-x-1/2 w-2 h-2 bg-white rotate-45 border-b border-r border-slate-200"></div>
+                </div>
+              </div>
             </div>
           </div>
 
           <!-- Color Footnote -->
-          <div class="flex items-center justify-between mt-2.5 max-w-sm">
-            <span class="text-xs text-slate-400 italic font-medium">
+          <div class="flex items-center justify-between mt-2 max-w-sm">
+            <span class="text-[11px] text-slate-400 italic font-medium">
               *Warna sesuai pemesanan
             </span>
-            <span class="text-xs font-semibold text-slate-600 truncate max-w-[200px]">
-              {{ activeColor.name }}
+            <span class="text-[11px] font-semibold text-slate-600 truncate max-w-[180px]">
+              {{ activeSwatch?.name }}
             </span>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- Key Metrics 4-Column Bar (Clean HTML Typography & Geist numbers) -->
-    <div class="mt-12 sm:mt-16 bg-white rounded-2xl sm:rounded-3xl border border-slate-200/90 shadow-sm p-6 sm:p-8">
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-0 divide-y md:divide-y-0 md:divide-x divide-slate-200">
+    <!-- Key Metrics 4-Column Bar: Compact & Proportional -->
+    <div class="mt-6 sm:mt-8 bg-slate-50/70 rounded-xl border border-slate-200/80 p-3.5 sm:p-4">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-0 divide-y md:divide-y-0 md:divide-x divide-slate-200/80">
         <div
           v-for="(metric, idx) in metrics"
           :key="metric.label"
-          class="flex flex-col justify-center text-center px-4 sm:px-6"
-          :class="idx > 0 ? 'pt-4 md:pt-0' : ''"
+          class="flex flex-col justify-center text-center px-3"
+          :class="idx > 0 ? 'pt-2 md:pt-0' : ''"
         >
-          <span class="text-xs sm:text-sm font-medium text-slate-700 tracking-normal mb-1 sm:mb-2">
+          <span class="text-[11px] sm:text-xs font-medium text-slate-500 mb-0.5">
             {{ metric.label }}
           </span>
-          <span class="text-2xl sm:text-3xl lg:text-4xl font-black font-geist text-[#B3000B] tracking-tight">
+          <span class="text-sm sm:text-base lg:text-lg font-bold font-geist text-[#B3000B] tracking-tight">
             {{ metric.value }}
           </span>
         </div>

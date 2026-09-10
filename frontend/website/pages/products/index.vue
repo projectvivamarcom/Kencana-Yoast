@@ -104,7 +104,7 @@ useHead({
                 <span>Lihat Spesifikasi</span>
                 <ChevronRight class="w-3.5 h-3.5" />
               </NuxtLink>
-            </div>
+            </div>  
           </div>
         </div>
       </div>

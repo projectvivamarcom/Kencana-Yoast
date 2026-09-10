@@ -1,11 +1,10 @@
-﻿<script setup lang="ts">
+<script setup lang="ts">
 import { useLouvreProduct } from '~/composables/useLouvreProduct'
 import ProductHeroBanner from '~/components/product/ProductHeroBanner.vue'
 import LouvreIntroSection from '~/components/product/LouvreIntroSection.vue'
 import LouvreTechnicalBanner from '~/components/product/LouvreTechnicalBanner.vue'
 import LouvreStickyNav from '~/components/product/LouvreStickyNav.vue'
 import LouvreSpecifications from '~/components/product/LouvreSpecifications.vue'
-import LouvreColorPalette from '~/components/product/LouvreColorPalette.vue'
 import LouvreFeatures from '~/components/product/LouvreFeatures.vue'
 import LouvreInstallationVideo from '~/components/product/LouvreInstallationVideo.vue'
 import TechnicalDrawingModal from '~/components/product/TechnicalDrawingModal.vue'
@@ -21,6 +20,7 @@ const {
   materialSpecs,
   colorSwatches,
   features,
+  showcaseItems,
   isTechnicalDrawingOpen,
   activeNavSection,
   openTechnicalDrawing,
@@ -82,13 +82,13 @@ useHead({
       :bg-image="productData.heroBgImage"
     />
 
-    <!-- 2. Intro Section: Heading, Description, Standing Sample & Full-Width Showcase -->
+    <!-- 2. Intro Section: Heading, Description, Standing Sample & Clean HTML Feature Showcase -->
     <LouvreIntroSection
+      :badge="productData.introBadge"
       :heading="productData.introHeading"
       :description="productData.introDescription"
       :side-image="productData.sideImage"
-      :showcase-image-desktop="productData.showcaseImageDesktop"
-      :showcase-image-mobile="productData.showcaseImageMobile"
+      :showcase-items="showcaseItems"
     />
 
     <!-- 3. Technical Banner: Tagline & Gambar Teknis Modal Button -->
@@ -105,16 +105,12 @@ useHead({
     />
 
     <!-- 5. Main Product Content Sections Container -->
-    <main class="w-full">
-      <!-- Spesifikasi: 4-Column Metric Bar (HTML) + 3D Interactive Model + Zinium G550 Specs (HTML) -->
+    <main class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-12 py-6">
+      <!-- Spesifikasi: 4-Column Metric Bar (HTML) + 3D Interactive Model + Zinium G550 Specs (HTML) + Integrated Color Swatches -->
       <LouvreSpecifications
         :metrics="keyMetrics"
         :material-specs="materialSpecs"
         :model-3d-url="productData.model3dUrl"
-      />
-
-      <!-- Color Swatches: 5 Swatch Circles with Hover Previews -->
-      <LouvreColorPalette
         :swatches="colorSwatches"
       />
 
@@ -129,16 +125,14 @@ useHead({
       />
     </main>
 
-    <!-- 6. Prefooter Banner: Membangun Negeri Bersama KENCANA -->
-    <section class="w-full bg-[#F4F4F4] overflow-hidden pt-8 pb-0">
-      <div class="max-w-[1246px] mx-auto px-4 sm:px-6 flex justify-center">
-        <img
-          :src="productData.prefooterImage"
-          alt="Membangun Negeri Bersama KENCANA"
-          class="w-full max-w-5xl h-auto object-contain"
-          loading="lazy"
-        />
-      </div>
+    <!-- 6. Prefooter Banner: Membangun Negeri Bersama KENCANA (Full-Width Edge-to-Edge) -->
+    <section class="w-full bg-[#C90000] overflow-hidden leading-none block">
+      <img
+        src="/assets/img/prefoot.png"
+        alt="Membangun Negeri Bersama KENCANA"
+        class="w-full h-auto object-cover block"
+        loading="lazy"
+      />
     </section>
 
     <!-- 7. Lightbox Modal: Gambar Teknis Spek Louvre Blueprint -->

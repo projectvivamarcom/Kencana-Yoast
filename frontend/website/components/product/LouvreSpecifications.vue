@@ -1,143 +1,294 @@
 <script setup lang="ts">
-import { ref } from 'vue'
-import { Box } from 'lucide-vue-next'
-import type { LouvreMetric, LouvreMaterialSpec } from '~/composables/useLouvreProduct'
+import { ref, onMounted, nextTick } from 'vue'
+import { Maximize2, RotateCcw, Box } from 'lucide-vue-next'
+import type { LouvreMetric, LouvreMaterialSpec, LouvreColorSwatch } from '~/composables/useLouvreProduct'
 
-defineProps<{
+const props = defineProps<{
   metrics: LouvreMetric[]
   materialSpecs: LouvreMaterialSpec[]
   model3dUrl: string
+  swatches: LouvreColorSwatch[]
 }>()
 
+const modelViewerRef = ref<any>(null)
 const isModelLoaded = ref(false)
+const activeSwatch = ref<LouvreColorSwatch>(props.swatches[1] || props.swatches[0])
+const hoveredSwatch = ref<LouvreColorSwatch | null>(null)
+
+interface ColorVariantData {
+  factor: [number, number, number, number]
+  roughness: number
+  metallic: number
+}
+
+const colorConfig: Record<string, ColorVariantData> = {
+  'swatch-1': {
+    factor: [0.32, 0.32, 0.34, 1.0], // Titanium (Dark Brushed Steel)
+    roughness: 0.45,
+    metallic: 0.6
+  },
+  'swatch-2': {
+    factor: [0.82, 0.82, 0.84, 1.0], // Netral (Silver Zinium Galvalum)
+    roughness: 0.4,
+    metallic: 0.5
+  },
+  'swatch-3': {
+    factor: [1.0, 1.0, 1.0, 1.0], // White (Pure Architectural White)
+    roughness: 0.2,
+    metallic: 0.0
+  },
+  'swatch-4': {
+    factor: [0.10, 0.88, 0.52, 1.0], // Mintsea Green (Vibrant Mint/Emerald Green)
+    roughness: 0.35,
+    metallic: 0.05
+  },
+  'swatch-5': {
+    factor: [0.06, 0.50, 0.95, 1.0], // Coral Blue (Vibrant Oceanic Coral Blue)
+    roughness: 0.35,
+    metallic: 0.05
+  }
+}
+
+const applyColorToModel = (swatch: LouvreColorSwatch) => {
+  activeSwatch.value = swatch
+  const mv = modelViewerRef.value
+  if (!mv || !mv.model) return
+
+  const cfg = colorConfig[swatch.id] || { factor: [1, 1, 1, 1], roughness: 0.5, metallic: 0.5 }
+
+  try {
+    const materials = mv.model.materials || []
+    for (const m of materials) {
+      if (m.name === 'Steel_Blurry') continue // preserve screws/bolts
+      if (m.pbrMetallicRoughness) {
+        if (typeof m.pbrMetallicRoughness.setBaseColorFactor === 'function') {
+          m.pbrMetallicRoughness.setBaseColorFactor(cfg.factor)
+        }
+        if (typeof m.pbrMetallicRoughness.setRoughnessFactor === 'function') {
+          m.pbrMetallicRoughness.setRoughnessFactor(cfg.roughness)
+        }
+        if (typeof m.pbrMetallicRoughness.setMetallicFactor === 'function') {
+          m.pbrMetallicRoughness.setMetallicFactor(cfg.metallic)
+        }
+      }
+    }
+  } catch (e) {
+    console.error('Error applying 3D model color to Louvre:', e)
+  }
+}
+
+const selectSwatch = (swatch: LouvreColorSwatch) => {
+  applyColorToModel(swatch)
+}
+
+onMounted(() => {
+  nextTick(() => {
+    const mv = modelViewerRef.value
+    if (mv) {
+      mv.addEventListener('load', () => {
+        isModelLoaded.value = true
+        if (activeSwatch.value) {
+          applyColorToModel(activeSwatch.value)
+        }
+      })
+    }
+  })
+})
+
+const toggleFullscreen = () => {
+  const mv = modelViewerRef.value
+  if (!mv) return
+
+  if (document.fullscreenElement) {
+    document.exitFullscreen().catch(() => {})
+  } else if (mv.requestFullscreen) {
+    mv.requestFullscreen().catch(() => {})
+  }
+}
+
+const resetCamera = () => {
+  const mv = modelViewerRef.value
+  if (mv) {
+    mv.cameraOrbit = '40deg 60deg auto'
+    mv.jumpCameraToGoal?.()
+  }
+}
 </script>
 
 <template>
-  <section id="Spesifikasi" class="w-full scroll-mt-28 py-8 sm:py-12">
-    <div class="max-w-[1246px] mx-auto px-4 sm:px-6">
-      
-      <!-- Section Title -->
-      <div class="text-center mb-10 sm:mb-14">
-        <h2 class="text-xl sm:text-2xl font-bold text-[#4E4E4E] tracking-tight">
-          Spesifikasi
-        </h2>
-      </div>
-
-      <!-- 1. PURE EDITABLE METRIC BAR (100% Exact match to spek-louvre.png) -->
-      <div class="w-full max-w-5xl mx-auto py-4 px-2 sm:px-4 mb-14 sm:mb-20">
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-4 lg:gap-0 lg:divide-x divide-slate-400/60">
-          
-          <!-- Column 1: Lebar Max / Kolom -->
-          <div class="flex flex-col items-center justify-center text-center px-4 py-2">
-            <span class="text-sm sm:text-base font-normal text-slate-800 mb-2">
-              Lebar Max / Kolom
-            </span>
-            <div class="text-3xl sm:text-4xl font-bold text-[#b91c1c] tracking-tight">
-              1,5 M
-            </div>
-          </div>
-
-          <!-- Column 2: Tinggi Max / Kolom -->
-          <div class="flex flex-col items-center justify-center text-center px-4 py-2">
-            <span class="text-sm sm:text-base font-normal text-slate-800 mb-2">
-              Tinggi Max / Kolom
-            </span>
-            <div class="text-3xl sm:text-4xl font-bold text-[#b91c1c] tracking-tight">
-              2,5 M
-            </div>
-          </div>
-
-          <!-- Column 3: Panjang -->
-          <div class="flex flex-col items-center justify-center text-center px-4 py-2">
-            <span class="text-sm sm:text-base font-normal text-slate-800 mb-2">
-              Panjang
-            </span>
-            <div class="text-3xl sm:text-4xl font-bold text-[#b91c1c] tracking-tight">
-              Custom
-            </div>
-          </div>
-
-          <!-- Column 4: Ketebalan -->
-          <div class="flex flex-col items-center justify-center text-center px-4 py-2">
-            <span class="text-sm sm:text-base font-normal text-slate-800 mb-2">
-              Ketebalan
-            </span>
-            <div class="text-xl sm:text-2xl font-bold text-[#b91c1c] leading-snug tracking-tight">
-              0.35 | 0.40 | 0.45 |<br>
-              0.50 | 0.60 mm
-            </div>
-          </div>
-
-        </div>
-      </div>
-
-      <!-- 2. 3D INTERACTIVE VIEWER + EDITABLE MATERIAL SPECS (100% Exact match to Group-48096474.png) -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center max-w-5xl mx-auto py-6">
-        
-        <!-- Column Left: Interactive 3D Model Viewer -->
-        <div class="lg:col-span-6 flex justify-center items-center">
-          <div class="relative w-full aspect-square max-w-[420px] bg-slate-50/50 rounded-2xl border border-slate-200/80 overflow-hidden flex items-center justify-center group">
-            
-            <model-viewer
-              :src="model3dUrl"
-              alt="3D Model Louvre KENCANA"
-              auto-rotate
-              camera-controls
-              touch-action="pan-y"
-              shadow-intensity="1.2"
-              exposure="1"
-              environment-image="neutral"
-              interaction-prompt="auto"
-              class="w-full h-full cursor-grab active:cursor-grabbing"
-              @load="isModelLoaded = true"
+  <section id="Spesifikasi" class="w-full py-4 sm:py-8 scroll-mt-28">
+    <!-- Main 2-Column Section: 3D Model Viewer (Left) + Specifications & Swatches (Right) -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-10 items-center">
+      <!-- LEFT COLUMN: Interactive 3D Model Viewer -->
+      <div class="relative w-full aspect-square sm:aspect-[4/3] lg:aspect-auto lg:h-[340px] rounded-2xl bg-gradient-to-b from-slate-50/50 to-white flex items-center justify-center overflow-hidden border border-slate-100 shadow-xs">
+        <model-viewer
+          ref="modelViewerRef"
+          :src="model3dUrl"
+          loading="eager"
+          alt="3D Model Louvre KENCANA"
+          camera-controls
+          auto-rotate
+          auto-rotate-delay="1500"
+          rotation-per-second="18deg"
+          shadow-intensity="1"
+          shadow-softness="0.75"
+          exposure="1.08"
+          camera-orbit="40deg 60deg auto"
+          min-camera-orbit="auto auto auto"
+          max-camera-orbit="auto auto auto"
+          touch-action="pan-y"
+          ar
+          interaction-prompt="none"
+          class="w-full h-full bg-transparent focus:outline-none cursor-grab active:cursor-grabbing"
+          style="--poster-color: transparent;"
+          @load="isModelLoaded = true"
+        >
+          <!-- Bottom-Right Controls: Reset Camera & Fullscreen Button -->
+          <div class="absolute bottom-2.5 right-2.5 sm:bottom-3 sm:right-3 z-10 flex items-center gap-1.5">
+            <button
+              type="button"
+              @click="resetCamera"
+              class="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-white/95 hover:bg-white text-slate-700 hover:text-red-600 shadow-sm hover:shadow border border-slate-200/90 flex items-center justify-center transition-all cursor-pointer focus:outline-none"
+              title="Reset Tampilan 3D"
+              aria-label="Reset Camera Position"
             >
-              <div slot="poster" class="w-full h-full flex flex-col items-center justify-center bg-slate-50 p-6 text-center">
-                <Box :size="48" class="text-red-500 animate-pulse mb-3" />
-                <p class="text-sm font-bold text-slate-700">Memuat Model 3D Louvre...</p>
-                <p class="text-xs text-slate-400">Putar dan zoom 360° interaktif</p>
-              </div>
-            </model-viewer>
-
-            <div class="absolute bottom-3 left-3 bg-white/90 backdrop-blur-md px-3 py-1.5 rounded-full border border-slate-200 shadow-sm flex items-center gap-2 pointer-events-none">
-              <Box :size="14" class="text-red-600" />
-              <span class="text-[11px] font-bold text-slate-700">3D Interaktif • Geser untuk putar</span>
-            </div>
-
+              <RotateCcw :size="15" />
+            </button>
+            <button
+              type="button"
+              @click="toggleFullscreen"
+              class="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-white/95 hover:bg-white text-slate-700 hover:text-red-600 shadow-sm hover:shadow border border-slate-200/90 flex items-center justify-center transition-all cursor-pointer focus:outline-none"
+              title="Layar Penuh"
+              aria-label="Toggle Fullscreen"
+            >
+              <Maximize2 :size="16" />
+            </button>
           </div>
-        </div>
-
-        <!-- Column Right: Pure HTML Material Typography (Identical to Group-48096474.png) -->
-        <div class="lg:col-span-6 space-y-8 text-center lg:text-left pl-0 lg:pl-6">
-          <div>
-            <span class="text-lg sm:text-xl font-normal text-slate-800 block mb-1">
-              Material
-            </span>
-            <span class="text-3xl sm:text-4xl md:text-5xl font-extrabold text-black tracking-tight block">
-              Zinium® G550
-            </span>
-          </div>
-
-          <div>
-            <span class="text-lg sm:text-xl font-normal text-slate-800 block mb-1">
-              SNI Material
-            </span>
-            <span class="text-3xl sm:text-4xl md:text-5xl font-extrabold text-black tracking-tight block">
-              4096:2007
-            </span>
-          </div>
-
-          <div>
-            <span class="text-lg sm:text-xl font-normal text-slate-800 block mb-1">
-              Lapisan pelindung
-            </span>
-            <span class="text-3xl sm:text-4xl md:text-5xl font-extrabold text-black tracking-tight block">
-              Zinc – Aluminium
-            </span>
-          </div>
-        </div>
-
+        </model-viewer>
       </div>
 
+      <!-- RIGHT COLUMN: Real Typography Specifications & Color Selector -->
+      <div class="flex flex-col justify-center space-y-4 sm:space-y-5">
+        <!-- 1. Material -->
+        <div>
+          <span class="text-[11px] sm:text-xs font-semibold text-slate-500 uppercase tracking-wider block mb-0.5">
+            Material
+          </span>
+          <h2 class="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
+            Zinium® G550
+          </h2>
+        </div>
+
+        <!-- 2. SNI Bahan -->
+        <div>
+          <span class="text-[11px] sm:text-xs font-semibold text-slate-500 uppercase tracking-wider block mb-0.5">
+            SNI Material
+          </span>
+          <div class="text-xl sm:text-2xl font-bold font-geist text-slate-900 tracking-tight">
+            4096:2007
+          </div>
+        </div>
+
+        <!-- 3. Lapisan Pelindung & Karakteristik -->
+        <div>
+          <span class="text-[11px] sm:text-xs font-semibold text-slate-500 uppercase tracking-wider block mb-0.5">
+            Lapisan Pelindung
+          </span>
+          <p class="text-sm font-bold text-slate-800 tracking-tight mb-1">
+            Zinc – Aluminium
+          </p>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed max-w-md">
+            Digunakan untuk penyaringan sederhana pada bangunan serta menambah nilai estetika.
+          </p>
+        </div>
+
+        <!-- 4. Interactive Color Swatches Row -->
+        <div class="pt-1">
+          <div class="flex items-center gap-2.5 sm:gap-3 flex-wrap">
+            <span class="text-xs font-bold text-slate-700 shrink-0">
+              Warna
+            </span>
+
+            <!-- Rounded Pill Capsule holding the circular swatches -->
+            <div class="inline-flex items-center gap-2 bg-slate-100/90 border border-slate-200/80 rounded-full px-3 py-1.5 shadow-inner">
+              <div
+                v-for="swatch in swatches"
+                :key="swatch.id"
+                class="relative group"
+                @mouseenter="hoveredSwatch = swatch"
+                @mouseleave="hoveredSwatch = null"
+                @click="selectSwatch(swatch)"
+              >
+                <button
+                  type="button"
+                  class="w-5 h-5 sm:w-6 sm:h-6 rounded-full overflow-hidden transition-all duration-200 cursor-pointer relative shrink-0 focus:outline-none"
+                  :class="[
+                    activeSwatch.id === swatch.id
+                      ? 'ring-2 ring-red-600 ring-offset-1 scale-110 shadow-sm border border-transparent'
+                      : 'hover:scale-110 hover:shadow-xs border border-black/10'
+                  ]"
+                  :aria-label="`Pilih warna ${swatch.name}`"
+                >
+                  <img
+                    :src="swatch.bgPattern"
+                    :alt="swatch.name"
+                    class="w-full h-full object-cover"
+                  />
+                </button>
+
+                <!-- Floating Hover / Active Preview Tooltip Popup -->
+                <div
+                  v-show="hoveredSwatch?.id === swatch.id"
+                  class="absolute bottom-full left-1/2 -translate-x-1/2 mb-2.5 w-32 p-1.5 bg-white rounded-xl shadow-xl border border-slate-200/90 z-30 transition-all duration-150 pointer-events-none"
+                >
+                  <div class="w-full rounded-lg overflow-hidden bg-slate-50/80 flex items-center justify-center p-0.5">
+                    <img
+                      :src="swatch.maskImage"
+                      :alt="swatch.name"
+                      class="w-full h-auto object-contain drop-shadow-2xs"
+                    />
+                  </div>
+                  <p class="text-[9.5px] text-slate-500 text-center font-medium leading-snug mt-1 px-0.5 line-clamp-2">
+                    {{ swatch.description }}
+                  </p>
+                  <!-- Tooltip Arrow -->
+                  <div class="absolute -bottom-1 left-1/2 -translate-x-1/2 w-2 h-2 bg-white rotate-45 border-b border-r border-slate-200"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Color Footnote -->
+          <div class="flex items-center justify-between mt-2 max-w-sm">
+            <span class="text-[11px] text-slate-400 italic font-medium">
+              *Warna sesuai pemesanan
+            </span>
+            <span class="text-[11px] font-semibold text-slate-600 truncate max-w-[180px]">
+              {{ activeSwatch.name }}
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Key Metrics 4-Column Bar: Compact & Proportional -->
+    <div class="mt-6 sm:mt-8 bg-slate-50/70 rounded-xl border border-slate-200/80 p-3.5 sm:p-4">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-0 divide-y md:divide-y-0 md:divide-x divide-slate-200/80">
+        <div
+          v-for="(metric, idx) in metrics"
+          :key="metric.label"
+          class="flex flex-col justify-center text-center px-3"
+          :class="idx > 0 ? 'pt-2 md:pt-0' : ''"
+        >
+          <span class="text-[11px] sm:text-xs font-medium text-slate-500 mb-0.5">
+            {{ metric.label }}
+          </span>
+          <span class="text-sm sm:text-base lg:text-lg font-bold font-geist text-[#B3000B] tracking-tight">
+            {{ metric.value }}
+          </span>
+        </div>
+      </div>
     </div>
   </section>
 </template>
+
