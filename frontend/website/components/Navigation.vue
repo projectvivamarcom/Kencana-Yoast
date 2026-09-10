@@ -151,17 +151,17 @@ const searchResults = computed(() => {
         <nav class="hidden lg:flex items-center space-x-3.5 xl:space-x-5 2xl:space-x-6 text-[13px] xl:text-[14px] 2xl:text-[15px] font-medium tracking-normal">
           <!-- Produk Mega Menu -->
           <div class="relative group" @mouseenter="activeDropdown = 'produk'" @mouseleave="activeDropdown = null">
-            <button 
-              type="button"
-              class="inline-flex items-center space-x-1 py-2 transition-colors"
-              :class="isTransparent ? 'text-white hover:text-red-400' : 'text-slate-900 hover:text-kencana-red'"
+            <NuxtLink 
+              to="/produk"
+              class="inline-flex items-center space-x-1 py-2 transition-colors cursor-pointer"
+              :class="isTransparent ? 'text-white hover:text-red-400' : (route.path.startsWith('/produk') || route.path.startsWith('/products') ? 'text-kencana-red font-bold' : 'text-slate-900 hover:text-kencana-red')"
             >
               <span>Produk</span>
               <ChevronDown 
                 class="w-3.5 h-3.5 transition-transform group-hover:rotate-180" 
                 :class="isTransparent ? 'text-white/80' : 'text-slate-400'"
               />
-            </button>
+            </NuxtLink>
 
             <!-- Mega Menu Dropdown -->
             <div 
@@ -339,14 +339,23 @@ const searchResults = computed(() => {
 
       <!-- Mobile Produk Accordion -->
       <div class="py-1 border-b border-slate-50">
-        <button 
-          type="button"
-          @click="toggleDropdown('mobile-produk')"
-          class="flex items-center justify-between w-full py-2.5 text-sm font-bold text-slate-900 min-h-[44px]"
-        >
-          <span>Produk</span>
-          <ChevronDown class="w-4 h-4 transition-transform" :class="activeDropdown === 'mobile-produk' ? 'rotate-180' : ''" />
-        </button>
+        <div class="flex items-center justify-between w-full min-h-[44px]">
+          <NuxtLink 
+            to="/produk" 
+            @click="isMobileMenuOpen = false" 
+            class="flex-1 py-2.5 text-sm font-bold text-slate-900 hover:text-kencana-red"
+          >
+            Produk
+          </NuxtLink>
+          <button 
+            type="button" 
+            @click="toggleDropdown('mobile-produk')"
+            class="p-2.5 text-slate-500 hover:text-slate-900 focus:outline-none"
+            aria-label="Toggle Sub-menu Produk"
+          >
+            <ChevronDown class="w-4 h-4 transition-transform" :class="activeDropdown === 'mobile-produk' ? 'rotate-180' : ''" />
+          </button>
+        </div>
         <div v-show="activeDropdown === 'mobile-produk'" class="pl-4 py-2 space-y-3 text-xs">
           <div v-for="cat in produkCategories" :key="cat.title" class="space-y-1">
             <div class="font-bold text-kencana-red">{{ cat.title }}</div>
