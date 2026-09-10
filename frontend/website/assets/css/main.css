@@ -1,33 +1,37 @@
 /* ==========================================================================
    TYPOGRAPHY CONFIGURATION:
-   - Raleway: All text & letters
+   - Raleway: Body text & letters
+   - Geist: Numbers & digits
    ========================================================================== */
 
-/* 1. Raleway specifically for numbers & digits */
+/* Import via Google Fonts (letakkan di <head>, bukan di CSS, kalau pakai link tag):
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:ital,wght@0,100..900;1,100..900&family=Raleway:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+*/
+
+/* 1. Geist khusus untuk angka & digit */
 @font-face {
-  font-family: 'RalewayDigits';
+  font-family: 'GeistDigits';
   font-style: normal;
   font-weight: 100 900;
   font-display: swap;
-  src: local('raleway'),
-      url('/fonts/Raleway-Variable.woff2') format('woff2'),
-       url('https://fonts.gstatic.com/s/raleway/v37/1Ptug8zYS_SKggPNyC0ITw.woff2') format('woff2');
+  src: local('Geist'),
+       url('/fonts/Geist-Variable.woff2') format('woff2');
   unicode-range: U+0030-0039, U+00B2, U+00B3, U+00B9, U+00BC-00BE, U+0025, U+002B, U+002D, U+002F, U+00B0;
 }
 
 @font-face {
-  font-family: 'RalewayDigits';
+  font-family: 'GeistDigits';
   font-style: italic;
   font-weight: 100 900;
   font-display: swap;
-  src: local('raleway'),
-        url('/fonts/Raleway-Variable.woff2') format('woff2'),
-      url('/fonts/Raleway-Variable.woff2') format('woff2'),
-       url('https://fonts.gstatic.com/s/raleway/v37/1Ptug8zYS_SKggPNyC0ITw.woff2') format('woff2');
+  src: local('Geist'),
+       url('/fonts/Geist-Italic-Variable.woff2') format('woff2');
   unicode-range: U+0030-0039, U+00B2, U+00B3, U+00B9, U+00BC-00BE, U+0025, U+002B, U+002D, U+002F, U+00B0;
 }
 
-/* 2. Raleway for text & letters */
+/* 2. Raleway untuk teks & huruf */
 @font-face {
   font-family: 'Raleway';
   font-style: normal;
@@ -48,15 +52,14 @@
        url('https://fonts.gstatic.com/s/raleway/v37/1Ptsg8zYS_SKggPNyCg4TYFq.woff2') format('woff2');
 }
 
-/* 3. Full Raleway for standalone / explicit number styling */
+/* 3. Full Geist untuk styling angka standalone / eksplisit */
 @font-face {
-  font-family: 'RalewayDigits';
+  font-family: 'GeistDigits';
   font-style: normal;
   font-weight: 100 900;
   font-display: swap;
-  src: local('Raleway Digits'),
-         url('/fonts/Raleway-Variable.woff2') format('woff2'),
-       url('https://fonts.gstatic.com/s/raleway/v37/1Ptug8zYS_SKggPNyC0ITw.woff2') format('woff2');
+  src: local('Geist'),
+       url('/fonts/Geist-Variable.woff2') format('woff2');
 }
 
 @tailwind base;
@@ -90,9 +93,9 @@
     font-family: inherit;
   }
 
-  /* Ensure numbers have crisp tabular figures */
+  /* Ensure numbers use Geist with crisp tabular figures */
   .font-numbers, .tabular-nums {
-    font-family: 'Raleway', 'RalewayDigits', sans-serif;
+    font-family: 'GeistDigits', 'Geist', sans-serif;
     font-feature-settings: "tnum" 1;
   }
 }
