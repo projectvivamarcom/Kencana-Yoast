@@ -94,8 +94,7 @@ export const useCeilingProduct = () => {
     {
       id: 'f5',
       icon: '/assets/img/icons/icon_perawatan.png',
-      title: 'Bebas perawatan',
-      description: 'Tahan lama tanpa perlu perawatan khusus'
+      title: 'Bebas perawatan'
     },
     {
       id: 'f6',
@@ -118,8 +117,7 @@ export const useCeilingProduct = () => {
     {
       id: 'f9',
       icon: '/assets/img/icons/icon_sambungan.png',
-      title: 'Sambungan yang tertutup dan rapi',
-      description: 'Desain presisi untuk hasil akhir estetis'
+      title: 'Sambungan yang tertutup dan rapi'
     }
   ]
 

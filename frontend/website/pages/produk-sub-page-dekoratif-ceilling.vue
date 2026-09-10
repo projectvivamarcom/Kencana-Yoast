@@ -5,7 +5,6 @@ import ProductIntroSection from '~/components/product/ProductIntroSection.vue'
 import ProductTechnicalBanner from '~/components/product/ProductTechnicalBanner.vue'
 import ProductStickyNav from '~/components/product/ProductStickyNav.vue'
 import ProductSpecifications from '~/components/product/ProductSpecifications.vue'
-import ProductColorPalette from '~/components/product/ProductColorPalette.vue'
 import ProductFeatures from '~/components/product/ProductFeatures.vue'
 import ProductAccessories from '~/components/product/ProductAccessories.vue'
 import ProductInstallationVideo from '~/components/product/ProductInstallationVideo.vue'
@@ -46,6 +45,12 @@ useHead({
   ],
   link: [
     { rel: 'canonical', href: 'https://kencanaindonesia.co.id/produk-sub-page-dekoratif-ceilling/' }
+  ],
+  script: [
+    {
+      type: 'module',
+      src: 'https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js'
+    }
   ]
 })
 </script>
@@ -79,15 +84,10 @@ useHead({
 
     <!-- 5. Main Product Content Sections Container -->
     <main class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-12 py-6">
-      <!-- Spesifikasi & Key Metrics (Real HTML Typography) -->
+      <!-- Spesifikasi & 3D Model with Interactive Color Swatches -->
       <ProductSpecifications
         :metrics="keyMetrics"
         :spec-details="specDetails"
-      />
-
-      <!-- Color Swatches (Warna) -->
-      <ProductColorPalette
-        :swatches="productData.colorSwatches"
       />
 
       <!-- Fitur & Keunggulan (Real HTML Typography & Authentic Icons) -->

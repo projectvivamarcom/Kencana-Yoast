@@ -96,7 +96,7 @@ function closeModal() {
               PT Kencana Maju Bersama &mdash; Dokumen Teknis Resmi
             </span>
             <a
-              :href="technicalImage || '/assets/img/spesifikasi-ceiling-2.png'"
+              :href="technicalImage || '/assets/img/spekceiling.png'"
               download
               class="flex items-center gap-1.5 text-[10px] sm:text-xs font-semibold text-slate-500 hover:text-[#B3000B] transition-colors"
             >
