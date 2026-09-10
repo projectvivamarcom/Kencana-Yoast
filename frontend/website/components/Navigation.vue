@@ -39,6 +39,7 @@ const perusahaanItems = [
 const produkCategories = [
   {
     title: 'Dekoratif/Arsitektural',
+    href: '/produk-dekoratif',
     items: [
       { name: 'Ceiling', href: '/produk-sub-page-dekoratif-ceilling' },
       { name: 'Louvre', href: '/produk-sub-page-dekoratif-louvre' },
@@ -171,7 +172,14 @@ const searchResults = computed(() => {
               <div class="bg-white rounded-2xl shadow-2xl border border-slate-100 p-6 text-slate-800">
                 <div class="grid grid-cols-4 gap-6">
                   <div v-for="cat in produkCategories" :key="cat.title" class="space-y-3">
-                    <div class="text-xs font-extrabold uppercase tracking-wider text-slate-900 border-b border-red-500 pb-1.5 inline-block">
+                    <NuxtLink 
+                      v-if="cat.href" 
+                      :to="cat.href" 
+                      class="text-xs font-extrabold uppercase tracking-wider text-slate-900 hover:text-kencana-red border-b border-red-500 pb-1.5 inline-block transition-colors"
+                    >
+                      {{ cat.title }}
+                    </NuxtLink>
+                    <div v-else class="text-xs font-extrabold uppercase tracking-wider text-slate-900 border-b border-red-500 pb-1.5 inline-block">
                       {{ cat.title }}
                     </div>
                     <ul class="space-y-1.5 text-xs text-slate-600">
