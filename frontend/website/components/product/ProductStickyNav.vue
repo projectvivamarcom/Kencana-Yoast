@@ -45,21 +45,21 @@ onUnmounted(() => {
 
 <template>
   <nav
-    class="sticky top-[64px] sm:top-[72px] z-30 w-full bg-white/95 backdrop-blur-md border-b border-slate-200/90 shadow-xs transition-all duration-200"
+    class="sticky top-[64px] sm:top-[72px] z-30 w-full py-3 bg-white/95 backdrop-blur-md transition-all duration-200"
     aria-label="Navigasi Sub Produk"
   >
     <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-12">
-      <!-- Horizontal Scrollable Container for all screen sizes -->
-      <div class="flex items-center space-x-1 sm:space-x-3 overflow-x-auto py-2.5 scrollbar-none no-scrollbar">
+      <!-- Unified Red Navigation Capsule Bar matching live site -->
+      <div class="w-full bg-[#E31E24] text-white rounded-2xl shadow-sm px-2 sm:px-6 py-2 flex items-center justify-between overflow-x-auto no-scrollbar gap-1 sm:gap-2">
         <button
           v-for="sec in sections"
           :key="sec.id"
           type="button"
           @click="scrollToSection(sec.id)"
-          class="shrink-0 px-3.5 sm:px-5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all duration-200 cursor-pointer focus:outline-none"
+          class="shrink-0 px-3.5 sm:px-6 py-2 rounded-xl text-xs sm:text-sm font-bold tracking-tight transition-all duration-200 cursor-pointer focus:outline-none"
           :class="activeSection === sec.id
-            ? 'bg-red-600 text-white shadow-sm shadow-red-600/30'
-            : 'text-slate-600 hover:text-red-600 hover:bg-slate-100/80'"
+            ? 'bg-black/15 text-white font-extrabold shadow-inner scale-[1.02]'
+            : 'text-white/90 hover:text-white hover:bg-white/10'"
         >
           {{ sec.label }}
         </button>
