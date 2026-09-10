@@ -16,9 +16,8 @@ const isModelLoaded = ref(false)
   <section id="Spesifikasi" class="w-full scroll-mt-28 py-8 sm:py-12">
     <div class="max-w-[1246px] mx-auto px-4 sm:px-6">
       
-      <!-- Section Title: Plus Jakarta Sans bold 20px #4E4E4E -->
+      <!-- Section Title -->
       <div class="text-center mb-10 sm:mb-14">
-        <h2 class="text-xl sm:text-2xl font-bold text-[#4E4E4E] tracking-tight font-['Plus_Jakarta_Sans',sans-serif]">
         <h2 class="text-xl sm:text-2xl font-bold text-[#4E4E4E] tracking-tight">
           Spesifikasi
         </h2>
@@ -26,7 +25,6 @@ const isModelLoaded = ref(false)
 
       <!-- 1. PURE EDITABLE METRIC BAR (100% Exact match to spek-louvre.png) -->
       <div class="w-full max-w-5xl mx-auto py-4 px-2 sm:px-4 mb-14 sm:mb-20">
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-4 lg:gap-0 lg:divide-x divide-slate-400/60 font-['Plus_Jakarta_Sans',sans-serif]">
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-4 lg:gap-0 lg:divide-x divide-slate-400/60">
           
           <!-- Column 1: Lebar Max / Kolom -->
@@ -109,7 +107,6 @@ const isModelLoaded = ref(false)
         </div>
 
         <!-- Column Right: Pure HTML Material Typography (Identical to Group-48096474.png) -->
-        <div class="lg:col-span-6 space-y-8 font-['Plus_Jakarta_Sans',sans-serif] text-center lg:text-left pl-0 lg:pl-6">
         <div class="lg:col-span-6 space-y-8 text-center lg:text-left pl-0 lg:pl-6">
           <div>
             <span class="text-lg sm:text-xl font-normal text-slate-800 block mb-1">
