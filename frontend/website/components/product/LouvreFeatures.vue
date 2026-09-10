@@ -1,4 +1,4 @@
-﻿<script setup lang="ts">
+<script setup lang="ts">
 import {
   Settings2,
   Scale,
@@ -36,12 +36,14 @@ const iconMap = [
       <!-- Section Heading: Plus Jakarta Sans bold 20px #4E4E4E -->
       <div class="text-center mb-12 sm:mb-16">
         <h2 class="text-xl sm:text-2xl font-bold text-[#4E4E4E] tracking-tight font-['Plus_Jakarta_Sans',sans-serif]">
+        <h2 class="text-xl sm:text-2xl font-bold text-[#4E4E4E] tracking-tight">
           Fitur &amp; Keunggulan
         </h2>
       </div>
 
       <!-- 9 Feature Grid (100% Exact Typographic & Icon Match to Group-48096494-scaled.png) -->
       <div class="max-w-5xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-12 sm:gap-y-16 font-['Plus_Jakarta_Sans',sans-serif]">
+      <div class="max-w-5xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-12 sm:gap-y-16">
         
         <div
           v-for="(feat, idx) in features"
