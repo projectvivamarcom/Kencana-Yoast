@@ -1,4 +1,4 @@
-﻿import { ref } from 'vue'
+import { ref } from 'vue'
 
 export interface LouvreMetric {
   label: string
@@ -34,147 +34,18 @@ export interface LouvreNavSection {
   label: string
 }
 
-export const useLouvreProduct = () => {
-  const isTechnicalDrawingOpen = ref(false)
-  const activeNavSection = ref('Spesifikasi')
-  const hoveredColor = ref<LouvreColorSwatch | null>(null)
-  const activeColor = ref<LouvreColorSwatch | null>(null)
+export interface LouvreShowcaseItem {
+  id: string
+  badge: string
+  title: string
+  description: string
+  image: string
+  imageAlt: string
+}
 
-  const openTechnicalDrawing = () => {
-    isTechnicalDrawingOpen.value = true
-  }
-
-  const closeTechnicalDrawing = () => {
-    isTechnicalDrawingOpen.value = false
-  }
-
-  const setHoveredColor = (swatch: LouvreColorSwatch | null) => {
-    hoveredColor.value = swatch
-  }
-
-  const setActiveColor = (swatch: LouvreColorSwatch) => {
-    activeColor.value = swatch
-  }
-
-  const productData = {
-    title: 'Louvre',
-    category: 'Dekoratif',
-    parentCategory: 'Dekoratif',
-    heroBgImage: '/images/products/louvre/Group-48096522-2-1-scaled.png',
-    introHeading: 'Louvre',
-    introDescription:
-      'Louvre KENCANA hadir sebagai solusi jendela berbahan baja ringan yang dirancang untuk mengatur cahaya alami, suhu, dan sirkulasi udara.',
-    sideImage: '/images/products/louvre/Group-48096507.png',
-    showcaseImageDesktop: '/images/products/louvre/detil-produk-louvre-1.webp',
-    showcaseImageMobile: '/images/products/louvre/detil-produk-louvre.webp',
-    technicalBannerBg: '/images/products/louvre/Group-48096510-1-scaled.png',
-    technicalBannerText:
-      'Digunakan untuk penyaringan sederhana pada bangunan serta menambah nilai estetika.',
-    technicalDrawingImage: '/images/products/louvre/Group-48096536.png',
-    installationVideoUrl: 'https://www.youtube-nocookie.com/embed/FpJ1VMfHloM',
-    model3dUrl: '/images/products/louvre/Louvre.glb',
-    prefooterImage: '/images/products/louvre/Group-48096489.png'
-  }
-
-  const navSections: LouvreNavSection[] = [
-    { id: 'Spesifikasi', label: 'Spesifikasi' },
-    { id: 'Fitur', label: 'Fitur & Keunggulan' },
-    { id: 'Tipe', label: 'Tipe' },
-    { id: 'Aksesori', label: 'Aksesori & Penunjang' },
-    { id: 'Instalasi', label: 'Instalasi' }
-  ]
-
-  // Pure HTML/Vue data transformed from raster spek-louvre.png
-  const keyMetrics: LouvreMetric[] = [
-    {
-      label: 'Lebar Max / Kolom',
-      value: '1,5',
-      unit: 'M',
-      sublabel: 'Lebar maksimum per kolom'
-    },
-    {
-      label: 'Tinggi Max / Kolom',
-      value: '2,5',
-      unit: 'M',
-      sublabel: 'Tinggi maksimum per kolom'
-    },
-    {
-      label: 'Panjang',
-      value: 'Custom',
-      unit: '',
-      sublabel: 'Disesuaikan dengan pesanan'
-    },
-    {
-      label: 'Ketebalan',
-      value: '0.35 | 0.40 | 0.45 | 0.50 | 0.60',
-      unit: 'mm',
-      sublabel: 'Ketebalan profil baja ringan'
-    }
-  ]
-
-  // Pure HTML/Vue data transformed from raster Group-48096474.png
-  const materialSpecs: LouvreMaterialSpec[] = [
-    {
-      label: 'Material',
-      value: 'Zinium® G550',
-      description: 'Baja lapis paduan aluminium-seng mutu tinggi 550 MPa kokoh & presisi.',
-      tag: 'Baja Mutu Tinggi'
-    },
-    {
-      label: 'SNI Material',
-      value: '4096:2007',
-      description: 'Bersertifikat Standar Nasional Indonesia untuk lembaran baja lapis aluminium-seng.',
-      tag: 'SNI Resmi'
-    },
-    {
-      label: 'Lapisan Pelindung',
-      value: 'Zinc – Aluminium',
-      description: 'Perlindungan ganda ekstra terhadap oksidasi karat dan paparan cuaca tropis ekstrem.',
-      tag: 'Anti Karat'
-    }
-  ]
-
-  // 5 Color Swatches with hover preview popups
-  const colorSwatches: LouvreColorSwatch[] = [
-    {
-      id: 'swatch-1',
-      name: 'Walnut Wood',
-      bgPattern: '/images/products/louvre/Group-48096289-4.png',
-      maskImage: '/images/products/louvre/Mask-group-5-300x216.png',
-      description: 'Finishing motif serat kayu walnut gelap yang berkelas'
-    },
-    {
-      id: 'swatch-2',
-      name: 'Natural Teak',
-      bgPattern: '/images/products/louvre/Group-48096290-2.png',
-      maskImage: '/images/products/louvre/Mask-group-1-5-300x216.png',
-      description: 'Finishing serat kayu jati alami yang hangat dan estetis'
-    },
-    {
-      id: 'swatch-3',
-      name: 'Golden Pine',
-      bgPattern: '/images/products/louvre/Group-48096291-1.png',
-      maskImage: '/images/products/louvre/Mask-group-2-1-300x216.png',
-      description: 'Finishing kayu warna keemasan bernuansa modern minimalis'
-    },
-    {
-      id: 'swatch-4',
-      name: 'Anthracite Grey',
-      bgPattern: '/images/products/louvre/Group-48096292-2.png',
-      maskImage: '/images/products/louvre/Mask-group-2-3-300x216.png',
-      description: 'Finishing abu-abu arang modern untuk tampilan industrial kontemporer'
-    },
-    {
-      id: 'swatch-5',
-      name: 'Pure White',
-      bgPattern: '/images/products/louvre/Group-48096293-1.png',
-      maskImage: '/images/products/louvre/Mask-group-3-2-300x216.png',
-      description: 'Finishing putih bersih yang memberikan kesan luas dan higienis'
-    }
-  ]
-
-  // Pure HTML/Vue data transformed from raster Group-48096494-scaled.png (9 features)
-  const features: LouvreFeatureItem[] = [
+// Moved out to top-level: exports are not allowed inside another function's body
+export function useLouvreFeatures(): LouvreFeatureItem[] {
+  return [
     {
       id: 'feat-1',
       title: 'Pemasangan lebih praktis & cepat',
@@ -230,8 +101,180 @@ export const useLouvreProduct = () => {
       iconName: 'award'
     }
   ]
+}
 
-  activeColor.value = colorSwatches[0]
+export const useLouvreProduct = () => {
+  const isTechnicalDrawingOpen = ref(false)
+  const activeNavSection = ref('Spesifikasi')
+  const hoveredColor = ref<LouvreColorSwatch | null>(null)
+  const activeColor = ref<LouvreColorSwatch | null>(null)
+
+  const openTechnicalDrawing = () => {
+    isTechnicalDrawingOpen.value = true
+  }
+
+  const closeTechnicalDrawing = () => {
+    isTechnicalDrawingOpen.value = false
+  }
+
+  const setHoveredColor = (swatch: LouvreColorSwatch | null) => {
+    hoveredColor.value = swatch
+  }
+
+  const setActiveColor = (swatch: LouvreColorSwatch) => {
+    activeColor.value = swatch
+  }
+
+  const productData = {
+    title: 'Louvre',
+    category: 'Dekoratif',
+    parentCategory: 'Dekoratif',
+    heroBgImage: '/images/products/louvre/Group-48096522-2-1-scaled.png',
+    introBadge: 'KENCANA® Architectural Louvre Series',
+    introHeading: 'Sistem Kisi Jendela Baja Ringan Modern untuk Sirkulasi Udara & Cahaya Alami',
+    introDescription:
+      'Solusi kisi-kisi jendela inovatif berbahan baja lapis paduan aluminium-seng Zinium® G550 berstandar SNI. Dirancang secara presisi untuk mengoptimalkan ventilasi silang alami, mencegah tampias air hujan, dan menyempurnakan estetika fasad arsitektur kontemporer.',
+    sideImage: '/images/products/louvre/louvre-standing-clean.png',
+    technicalBannerBg: '/images/products/louvre/Group-48096510-1-scaled.png',
+    technicalBannerText:
+      'Digunakan untuk penyaringan sederhana pada bangunan serta menambah nilai estetika.',
+    technicalDrawingImage: '/images/products/louvre/Group-48096536.png',
+    installationVideoUrl: 'https://www.youtube-nocookie.com/embed/FpJ1VMfHloM',
+    model3dUrl: '/images/products/louvre/Louvre.glb',
+    prefooterImage: '/assets/img/prefoot.png'
+  }
+
+  const showcaseItems: LouvreShowcaseItem[] = [
+    {
+      id: 'air-circulation',
+      badge: 'Sirkulasi Alami Optimal',
+      title: 'Mendukung Sirkulasi Udara yang Baik',
+      description:
+        'Dirancang dengan kisi-kisi bersudut aerodinamis presisi yang memaksimalkan aliran udara silang secara konstan, menjaga ruangan tetap sejuk, segar, dan menekan konsumsi listrik pendingin udara.',
+      image: '/images/products/louvre/louvre-feature-panel.webp',
+      imageAlt: 'Sirkulasi Udara Optimal Louvre KENCANA'
+    },
+    {
+      id: 'rain-protection',
+      badge: 'Proteksi Cuaca Tropis',
+      title: 'Meminimalkan Tampias Air Hujan',
+      description:
+        'Geometri bilah kisi dirancang khusus untuk membelokkan dan menahan percikan air hujan agar tidak masuk ke interior ruangan sekalipun saat diterpa angin kencang.',
+      image: '/images/products/louvre/louvre-feature-multi.webp',
+      imageAlt: 'Meminimalkan Tampias Air Hujan Louvre KENCANA'
+    },
+    {
+      id: 'custom-dimension',
+      badge: 'Fleksibilitas Arsitektur',
+      title: 'Bisa Custom Sesuai Ukuran',
+      description:
+        'Sistem fabrikasi modular presisi memungkinkan penyesuaian dimensi lebar, tinggi, serta jumlah kolom sesuai kebutuhan bukaan arsitektural proyek bangunan Anda.',
+      image: '/images/products/louvre/louvre-feature-closeup.webp',
+      imageAlt: 'Custom Ukuran Louvre KENCANA'
+    }
+  ]
+
+  const navSections: LouvreNavSection[] = [
+    { id: 'Spesifikasi', label: 'Spesifikasi' },
+    { id: 'Fitur', label: 'Fitur & Keunggulan' },
+    { id: 'Tipe', label: 'Tipe' },
+    { id: 'Aksesori', label: 'Aksesori & Penunjang' },
+    { id: 'Instalasi', label: 'Instalasi' }
+  ]
+
+  // Pure HTML/Vue data transformed from raster spek-louvre.png
+  const keyMetrics: LouvreMetric[] = [
+    {
+      label: 'Lebar Max / Kolom',
+      value: '1,5 M',
+      unit: 'M',
+      sublabel: 'Lebar maksimum per kolom'
+    },
+    {
+      label: 'Tinggi Max / Kolom',
+      value: '2,5 M',
+      unit: 'M',
+      sublabel: 'Tinggi maksimum per kolom'
+    },
+    {
+      label: 'Panjang',
+      value: 'Custom',
+      unit: '',
+      sublabel: 'Disesuaikan dengan pesanan'
+    },
+    {
+      label: 'Ketebalan',
+      value: '0.35 – 0.60 mm',
+      unit: 'mm',
+      sublabel: 'Ketebalan profil baja ringan'
+    }
+  ]
+
+  // Pure HTML/Vue data transformed from raster Group-48096474.png
+  const materialSpecs: LouvreMaterialSpec[] = [
+    {
+      label: 'Material',
+      value: 'Zinium® G550',
+      description: 'Baja lapis paduan aluminium-seng mutu tinggi 550 MPa kokoh & presisi.',
+      tag: 'Baja Mutu Tinggi'
+    },
+    {
+      label: 'SNI Material',
+      value: '4096:2007',
+      description: 'Bersertifikat Standar Nasional Indonesia untuk lembaran baja lapis aluminium-seng.',
+      tag: 'SNI Resmi'
+    },
+    {
+      label: 'Lapisan Pelindung',
+      value: 'Zinc – Aluminium',
+      description: 'Perlindungan ganda ekstra terhadap oksidasi karat dan paparan cuaca tropis ekstrem.',
+      tag: 'Anti Karat'
+    }
+  ]
+
+  // 5 Authentic Louvre Color Swatches matching official site
+  const colorSwatches: LouvreColorSwatch[] = [
+    {
+      id: 'swatch-1',
+      name: 'Titanium',
+      bgPattern: '/images/products/louvre/Group-48096289-4.png',
+      maskImage: '/images/products/louvre/Mask-group-5-300x216.png',
+      description: 'Finishing abu-abu titanium gelap bertekstur brushed metal'
+    },
+    {
+      id: 'swatch-2',
+      name: 'Netral',
+      bgPattern: '/images/products/louvre/Group-48096290-2.png',
+      maskImage: '/images/products/louvre/Mask-group-1-5-300x216.png',
+      description: 'Finishing perak metalik alami Zinium® yang bersih & modern'
+    },
+    {
+      id: 'swatch-3',
+      name: 'White',
+      bgPattern: '/images/products/louvre/Group-48096291-1.png',
+      maskImage: '/images/products/louvre/Mask-group-2-1-300x216.png',
+      description: 'Finishing putih arsitektural yang elegan dan terang'
+    },
+    {
+      id: 'swatch-4',
+      name: 'Mintsea Green',
+      bgPattern: '/images/products/louvre/Group-48096292-2.png',
+      maskImage: '/images/products/louvre/Mask-group-2-3-300x216.png',
+      description: 'Finishing hijau mint segar bernuansa asri dan modern'
+    },
+    {
+      id: 'swatch-5',
+      name: 'Coral Blue',
+      bgPattern: '/images/products/louvre/Group-48096293-1.png',
+      maskImage: '/images/products/louvre/Mask-group-3-2-300x216.png',
+      description: 'Finishing biru coral bernuansa sejuk dan berkarakter'
+    }
+  ]
+
+  // Now correctly defined: calls the top-level function
+  const features: LouvreFeatureItem[] = useLouvreFeatures()
+
+  activeColor.value = colorSwatches[1]
 
   return {
     productData,
@@ -240,6 +283,7 @@ export const useLouvreProduct = () => {
     materialSpecs,
     colorSwatches,
     features,
+    showcaseItems,
     isTechnicalDrawingOpen,
     activeNavSection,
     hoveredColor,
@@ -250,4 +294,3 @@ export const useLouvreProduct = () => {
     setActiveColor
   }
 }
-

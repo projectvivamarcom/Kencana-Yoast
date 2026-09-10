@@ -69,54 +69,54 @@ export const useCeilingProduct = () => {
   const features: CeilingFeatureItem[] = [
     {
       id: 'f1',
-      icon: '/assets/img/icons/icon_praktis.png',
+      icon: '/assets/icons/1.png',
       title: 'Pemasangan lebih praktis & cepat',
       description: 'Berbentuk panel yang mudah untuk pemasangan'
     },
     {
       id: 'f2',
-      icon: '/assets/img/icons/icon_efisien.png',
+      icon: '/assets/icons/2.png',
       title: 'Biaya pemasangan lebih efisien',
       description: 'Pemasangan lebih cepat karena minim aksesoris'
     },
     {
       id: 'f3',
-      icon: '/assets/img/icons/icon_panjang.png',
+      icon: '/assets/icons/3.png',
       title: 'Panjang sesuai pesanan',
       description: 'Sesuai kebutuhan ruangan'
     },
     {
       id: 'f4',
-      icon: '/assets/img/icons/icon_umur.png',
+      icon: '/assets/icons/4.png',
       title: 'Umur pakai lebih lama',
       description: 'Karena dari bahan baja ringan'
     },
     {
       id: 'f5',
-      icon: '/assets/img/icons/icon_perawatan.png',
+      icon: '/assets/icons/5.png',
       title: 'Bebas perawatan'
     },
     {
       id: 'f6',
-      icon: '/assets/img/icons/icon_cat.png',
+      icon: '/assets/icons/6.png',
       title: 'Tidak perlu dicat',
       description: 'Memakai bahan warna'
     },
     {
       id: 'f7',
-      icon: '/assets/img/icons/icon_jamur.png',
+      icon: '/assets/icons/7.png',
       title: 'Anti jamur & rayap',
       description: 'Bahan yang dipakai anti jamur'
     },
     {
       id: 'f8',
-      icon: '/assets/img/icons/icon_karat.png',
+      icon: '/assets/icons/8.png',
       title: 'Tahan Karat',
       description: 'Memakai bahan yang berkualitas'
     },
     {
       id: 'f9',
-      icon: '/assets/img/icons/icon_sambungan.png',
+      icon: '/assets/icons/9.png',
       title: 'Sambungan yang tertutup dan rapi'
     }
   ]
@@ -150,60 +150,60 @@ export const useCeilingProduct = () => {
 
   const colorSwatches: ColorSwatchItem[] = [
     {
-      id: 'color-1',
-      name: 'Walnut Dark Brown',
-      bgPattern: '/assets/img/Group-48096289-2.png',
-      maskImage: '/assets/img/Mask-group.png',
-      description: 'Finishing serat kayu walnut klasik'
+      id: 'color-black',
+      name: 'Black',
+      bgPattern: '/assets/img/color/Group-48096290-1.png',
+      maskImage: '/assets/img/color/hitam.png',
+      description: 'Finishing hitam arang berkelas & modern'
     },
     {
-      id: 'color-2',
-      name: 'Natural Teak Wood',
-      bgPattern: '/assets/img/Group-48096290-1.png',
-      maskImage: '/assets/img/Mask-group-1-1-300x216.png',
-      description: 'Finishing serat jati alami natural'
+      id: 'color-cherry-wood',
+      name: 'Cherry Wood',
+      bgPattern: '/assets/img/color/Group-48096295-1-1.png',
+      maskImage: '/assets/img/color/cherry.png',
+      description: 'Finishing serat kayu cherry bernuansa hangat alami'
     },
     {
-      id: 'color-3',
-      name: 'Oak Light Wood',
-      bgPattern: '/assets/img/Group-48096291-3.png',
-      maskImage: '/assets/img/Mask-group-4.png',
-      description: 'Finishing serat kayu oak terang'
+      id: 'color-acacia-wood-cherry',
+      name: 'Acacia Wood Cherry',
+      bgPattern: '/assets/img/color/Group-48096289-2.png',
+      maskImage: '/assets/img/color/acacia.png',
+      description: 'Finishing serat kayu akasia eksotis nan mewah'
     },
     {
-      id: 'color-4',
-      name: 'Modern Ash Grey',
-      bgPattern: '/assets/img/Group-48096292-1.png',
-      maskImage: '/assets/img/Mask-group-2-4-300x216.png',
-      description: 'Finishing abu-abu modern netral'
+      id: 'color-white',
+      name: 'White',
+      bgPattern: '/assets/img/color/Group-48096293-7.png',
+      maskImage: '/assets/img/color/white.png',
+      description: 'Finishing putih bersih elegan & terang'
     },
     {
-      id: 'color-5',
-      name: 'Golden Pine Wood',
-      bgPattern: '/assets/img/Group-48096293-7.png',
-      maskImage: '/assets/img/Mask-group-4-2-300x216.png',
-      description: 'Finishing kayu pinus hangat'
+      id: 'color-grey',
+      name: 'Grey',
+      bgPattern: '/assets/img/color/Group-48096292-1.png',
+      maskImage: '/assets/img/color/abuabu.png',
+      description: 'Finishing abu-abu netral minimalis kontemporer'
     },
     {
-      id: 'color-6',
-      name: 'Nordic Maple Wood',
-      bgPattern: '/assets/img/Group-48096294-1-1.png',
-      maskImage: '/assets/img/Mask-group-3-1.png',
-      description: 'Finishing maple ala scandinavian'
+      id: 'color-cherry-wood-bubble',
+      name: 'Cherry Wood Bubble',
+      bgPattern: '/assets/img/color/Group-48096296-1.png',
+      maskImage: '/assets/img/color/cherrywood.png',
+      description: 'Finishing serat kayu cherry bubble klasik bernuansa dalam'
     },
     {
-      id: 'color-7',
-      name: 'Pure Arctic White',
-      bgPattern: '/assets/img/Group-48096295-1-1.png',
-      maskImage: '/assets/img/Mask-group-4-1.png',
-      description: 'Finishing putih bersih elegan'
+      id: 'color-hair-line-gold',
+      name: 'Hair Line Gold',
+      bgPattern: '/assets/img/color/Group-48096291-3.png',
+      maskImage: '/assets/img/color/hairline.png',
+      description: 'Finishing guratan halus gold berkarakter mewah'
     },
     {
-      id: 'color-8',
-      name: 'Deep Mahogany Red',
-      bgPattern: '/assets/img/Group-48096296-1.png',
-      maskImage: '/assets/img/Mask-group-2-2.png',
-      description: 'Finishing mahoni mewah berkarakter'
+      id: 'color-zinc-metal-grey',
+      name: 'Zinc Metal Grey',
+      bgPattern: '/assets/img/color/Group-48096294-1-1.png',
+      maskImage: '/assets/img/color/zincmetal.png',
+      description: 'Finishing logam zinc abu-abu tangguh bernuansa industrial'
     }
   ]
 
@@ -211,9 +211,9 @@ export const useCeilingProduct = () => {
     title: 'Ceiling 3D',
     category: 'Ceiling',
     parentCategory: 'Dekoratif',
-    tagline: 'Gunakan Produk Ceiling untuk Dekoratif Rumahmu',
+    tagline: 'Inovasi Plafon Baja Ringan Dekoratif untuk Estetika Arsitektur Modern',
     description:
-      'Solusi plafon inovatif dengan permukaan bergelombang yang menciptakan efek visual 3D yang modern dan elegan. Desain unik ini memanfaatkan permainan cahaya dan bayangan untuk menghasilkan tampilan yang dinamis dan menarik.',
+      'Solusi plafon inovatif berstandar SNI yang menggabungkan durabilitas baja lapis paduan aluminium-seng dengan keindahan visual kontur 3 dimensi. Dirancang dengan presisi interlocking tanpa celah, memberikan perlindungan termal optimal, efisiensi instalasi, dan kemewahan arsitektural untuk bangunan residensial maupun komersial.',
     technicalBannerText:
       'Dibuat dari material berkualitas tinggi dengan finishing premium, KENCANA Ceiling adalah pilihan ideal bagi Anda yang menginginkan plafon dengan kesan modern',
     technicalDrawingImage: '/assets/img/spek-ceiling-3D-PU.png',

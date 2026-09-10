@@ -29,43 +29,41 @@ const iconMap = [
 ]
 </script>
 
+
 <template>
-  <section id="Fitur" class="w-full scroll-mt-28 py-12 sm:py-16 bg-white">
-    <div class="max-w-[1246px] mx-auto px-4 sm:px-6">
-      
-      <!-- Section Heading -->
-      <div class="text-center mb-12 sm:mb-16">
-        <h2 class="text-xl sm:text-2xl font-bold text-[#4E4E4E] tracking-tight">
+  <section id="Fitur" class="w-full py-8 sm:py-12 scroll-mt-28">
+    <div class="space-y-8 sm:space-y-10">
+      <!-- Section Header: Warm bronze centered title matching Ceiling -->
+      <div class="text-center">
+        <h2 class="text-xl sm:text-2xl font-bold text-[#8A5B2D] tracking-tight">
           Fitur &amp; Keunggulan
         </h2>
       </div>
 
-      <!-- 9 Feature Grid (100% Exact Typographic & Icon Match to Group-48096494-scaled.png) -->
-      <div class="max-w-5xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-12 sm:gap-y-16">
-        
+      <!-- Features Grid: 4 Columns matching proportional layout -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-y-8 sm:gap-y-10 gap-x-6 lg:gap-x-10">
         <div
-          v-for="(feat, idx) in features"
-          :key="feat.id"
-          class="flex flex-col items-start text-left"
+          v-for="(item, idx) in features"
+          :key="item.id"
+          class="flex flex-col items-start space-y-2 group"
         >
-          <!-- Grey Outline Icon matching Group-48096494 -->
-          <div class="w-12 h-12 mb-4 text-[#4a4a4a] flex items-center justify-start">
-            <component :is="iconMap[idx]" :size="40" class="stroke-[1.6]" />
+          <!-- Feature Icon -->
+          <div class="w-12 h-12 flex items-center justify-start text-slate-700">
+            <component :is="iconMap[idx]" :size="36" class="stroke-[1.6] group-hover:scale-105 transition-transform duration-200" />
           </div>
 
-          <!-- Bold Title -->
-          <h3 class="text-base sm:text-lg font-semibold text-[#333333] leading-snug mb-1">
-            {{ feat.title }}
+          <!-- Feature Title -->
+          <h3 class="text-sm sm:text-base font-bold text-slate-900 leading-snug">
+            {{ item.title }}
           </h3>
 
-          <!-- Subtitle / Description -->
-          <p v-if="feat.description" class="text-xs sm:text-sm text-[#777777] font-normal leading-relaxed">
-            {{ feat.description }}
+          <!-- Feature Description / Subtitle -->
+          <p v-if="item.description" class="text-xs text-slate-500 leading-relaxed">
+            {{ item.description }}
           </p>
         </div>
-
       </div>
-
     </div>
   </section>
 </template>
+

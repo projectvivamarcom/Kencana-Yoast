@@ -88,6 +88,7 @@ useHead({
       <ProductSpecifications
         :metrics="keyMetrics"
         :spec-details="specDetails"
+        :swatches="productData.colorSwatches"
       />
 
       <!-- Fitur & Keunggulan (Real HTML Typography & Authentic Icons) -->
