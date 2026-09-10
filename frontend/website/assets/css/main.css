@@ -1,29 +1,29 @@
 /* ==========================================================================
    TYPOGRAPHY CONFIGURATION:
    - Raleway: All text & letters
-   - Geist: All numbers (0-9) & numeric symbols via unicode-range
    ========================================================================== */
 
-/* 1. Geist specifically for numbers & digits */
+/* 1. Raleway specifically for numbers & digits */
 @font-face {
-  font-family: 'GeistDigits';
+  font-family: 'RalewayDigits';
   font-style: normal;
   font-weight: 100 900;
   font-display: swap;
-  src: local('Geist'),
-       url('/fonts/Geist-Variable.woff2') format('woff2'),
-       url('https://fonts.gstatic.com/s/geist/v5/gyByhwUxId8gMEwcGFU.woff2') format('woff2');
+  src: local('raleway'),
+      url('/fonts/Raleway-Variable.woff2') format('woff2'),
+       url('https://fonts.gstatic.com/s/raleway/v37/1Ptug8zYS_SKggPNyC0ITw.woff2') format('woff2');
   unicode-range: U+0030-0039, U+00B2, U+00B3, U+00B9, U+00BC-00BE, U+0025, U+002B, U+002D, U+002F, U+00B0;
 }
 
 @font-face {
-  font-family: 'GeistDigits';
+  font-family: 'RalewayDigits';
   font-style: italic;
   font-weight: 100 900;
   font-display: swap;
-  src: local('Geist'),
-       url('/fonts/Geist-Variable.woff2') format('woff2'),
-       url('https://fonts.gstatic.com/s/geist/v5/gyByhwUxId8gMEwcGFU.woff2') format('woff2');
+  src: local('raleway'),
+        url('/fonts/Raleway-Variable.woff2') format('woff2'),
+      url('/fonts/Raleway-Variable.woff2') format('woff2'),
+       url('https://fonts.gstatic.com/s/raleway/v37/1Ptug8zYS_SKggPNyC0ITw.woff2') format('woff2');
   unicode-range: U+0030-0039, U+00B2, U+00B3, U+00B9, U+00BC-00BE, U+0025, U+002B, U+002D, U+002F, U+00B0;
 }
 
@@ -48,15 +48,15 @@
        url('https://fonts.gstatic.com/s/raleway/v37/1Ptsg8zYS_SKggPNyCg4TYFq.woff2') format('woff2');
 }
 
-/* 3. Full Geist for standalone / explicit number styling */
+/* 3. Full Raleway for standalone / explicit number styling */
 @font-face {
-  font-family: 'Geist';
+  font-family: 'RalewayDigits';
   font-style: normal;
   font-weight: 100 900;
   font-display: swap;
-  src: local('Geist'),
-       url('/fonts/Geist-Variable.woff2') format('woff2'),
-       url('https://fonts.gstatic.com/s/geist/v5/gyByhwUxId8gMEwcGFU.woff2') format('woff2');
+  src: local('Raleway Digits'),
+         url('/fonts/Raleway-Variable.woff2') format('woff2'),
+       url('https://fonts.gstatic.com/s/raleway/v37/1Ptug8zYS_SKggPNyC0ITw.woff2') format('woff2');
 }
 
 @tailwind base;
@@ -65,7 +65,7 @@
 
 @layer base {
   html, body {
-    font-family: 'GeistDigits', 'Raleway', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    font-family: 'Raleway', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
     @apply bg-white text-slate-800 antialiased;
     overflow-x: hidden;
     width: 100%;
@@ -92,7 +92,7 @@
 
   /* Ensure numbers have crisp tabular figures */
   .font-numbers, .tabular-nums {
-    font-family: 'Geist', 'GeistDigits', sans-serif;
+    font-family: 'Raleway', 'RalewayDigits', sans-serif;
     font-feature-settings: "tnum" 1;
   }
 }

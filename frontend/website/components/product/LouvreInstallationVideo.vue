@@ -1,4 +1,4 @@
-﻿<script setup lang="ts">
+<script setup lang="ts">
 import { PlayCircle } from 'lucide-vue-next'
 
 defineProps<{
@@ -13,6 +13,7 @@ defineProps<{
       <!-- Section Title -->
       <div class="text-center mb-8 sm:mb-12">
         <h2 class="text-xl sm:text-2xl font-bold text-[#4E4E4E] tracking-tight font-['Plus_Jakarta_Sans',sans-serif]">
+        <h2 class="text-xl sm:text-2xl font-bold text-[#4E4E4E] tracking-tight">
           Instalasi
         </h2>
         <div class="w-12 h-1 bg-[#E52020] mx-auto mt-2 rounded-full"></div>

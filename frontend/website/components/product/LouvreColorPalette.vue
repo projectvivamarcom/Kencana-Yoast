@@ -1,4 +1,4 @@
-﻿<script setup lang="ts">
+<script setup lang="ts">
 import { ref } from 'vue'
 import type { LouvreColorSwatch } from '~/composables/useLouvreProduct'
 
@@ -32,6 +32,7 @@ const selectSwatch = (swatch: LouvreColorSwatch) => {
         <div class="text-center md:text-left space-y-1">
           <div class="flex items-center justify-center md:justify-start gap-3">
             <h3 class="text-xl sm:text-2xl font-bold text-[#4E4E4E] font-['Plus_Jakarta_Sans',sans-serif]">
+            <h3 class="text-xl sm:text-2xl font-bold text-[#4E4E4E]">
               Warna
             </h3>
             <span class="text-xs sm:text-sm text-slate-500 font-normal italic">
