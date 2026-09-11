@@ -1,11 +1,7 @@
 <script setup lang="ts">
-import { ChevronRight } from 'lucide-vue-next'
-
 const props = withDefaults(
   defineProps<{
-    title: string
-    category: string
-    parentCategory: string
+    metrics: PintuMetric[]
     bgImage?: string
   }>(),
   {
@@ -16,35 +12,56 @@ const props = withDefaults(
 
 <template>
   <header
-    class="relative w-full min-h-[500px] sm:min-h-[640px] lg:min-h-[776px] bg-cover bg-center flex flex-col justify-between overflow-hidden pt-28 sm:pt-36 lg:pt-40 pb-16 sm:pb-24"
-    :style="{ backgroundImage: `url('${bgImage}')`, backgroundColor: '#9A9A9A' }"
+    class="relative w-full overflow-hidden flex flex-col justify-between
+           aspect-[4/5] sm:aspect-[16/11] md:aspect-[16/9] lg:aspect-[21/10]
+           min-h-[380px] sm:min-h-[460px] md:min-h-[560px] lg:min-h-[680px]
+           pt-24 sm:pt-32 lg:pt-40 pb-10 sm:pb-16 lg:pb-24"
+    style="background-color: #9A9A9A"
   >
+    <!-- Background image, full cover, ratio matches container so nothing is cropped/gapped -->
+    <img
+      :src="bgImage"
+      alt=""
+      class="absolute inset-0 w-full h-full object-cover object-center pointer-events-none select-none"
+    />
+
     <!-- Subtle gradient overlay for readability -->
     <div class="absolute inset-0 bg-black/25"></div>
 
-    <div class="relative z-10 w-full max-w-[1300px] mx-auto px-6 sm:px-12 flex flex-col h-full justify-between">
+    <div class="relative z-10 w-full max-w-[1300px] mx-auto px-4 sm:px-8 lg:px-12 flex flex-col h-full justify-between">
       <!-- Breadcrumb Pill Badge -->
       <div>
-        <nav aria-label="Breadcrumb" class="inline-flex items-center px-5 py-2 sm:px-6 sm:py-2.5 rounded-full border border-white/80 bg-white/20 backdrop-blur-md text-white text-xs sm:text-sm font-medium shadow-sm transition-all hover:bg-white/25">
+        <nav
+          aria-label="Breadcrumb"
+          class="inline-flex flex-wrap items-center px-4 py-2 sm:px-6 sm:py-2.5 rounded-full border border-white/80 bg-white/20 backdrop-blur-md text-white text-[11px] sm:text-sm font-medium shadow-sm transition-all hover:bg-white/25 max-w-full"
+        >
           <NuxtLink to="/products" class="hover:text-white/80 transition-colors">
             Produk
           </NuxtLink>
-          <span class="mx-2 text-white/60">/</span>
+          <span class="mx-1.5 sm:mx-2 text-white/60">/</span>
           <NuxtLink to="/products?cat=dekoratif" class="hover:text-white/80 transition-colors">
             {{ parentCategory }}
           </NuxtLink>
-          <span class="mx-2 text-white/60">/</span>
-          <span class="text-white font-bold" aria-current="page">
+          <span class="mx-1.5 sm:mx-2 text-white/60">/</span>
+          <span class="text-white font-bold truncate" aria-current="page">
             {{ title }}
           </span>
         </nav>
       </div>
 
       <!-- Main Product Title (Centered in the hero) -->
-      <div class="my-auto py-14 sm:py-20 text-center">
-        <h1 class="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-normal text-white tracking-normal drop-shadow-md">
+      <div class="my-auto py-8 sm:py-14 lg:py-20 text-center px-2">
+        <h1 class="text-3xl sm:text-4xl md:text-5xl lg:text-7xl font-normal text-white tracking-normal drop-shadow-md break-words">
           {{ title }}
         </h1>
+
+        <button
+          type="button"
+          class="px-6 py-3 rounded-full bg-[#D9B77A] text-[#1B1812] text-sm font-semibold hover:bg-[#E5C68F] transition-colors duration-300 inline-flex items-center gap-2"
+        >
+          <span>Lihat Varian</span>
+          <ArrowDown :size="14" />
+        </button>
       </div>
     </div>
   </header>
