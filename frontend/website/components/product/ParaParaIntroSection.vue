@@ -84,8 +84,8 @@ defineProps<{
         <!-- 2-Column Grid: Featured Large Card (Left: 7 cols) + 2 Stacked Cards (Right: 5 cols) -->
         <div v-if="showcaseItems && showcaseItems.length >= 3" class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
           <!-- Featured Card: Profil Bilah Kisi-Kisi (Left: 7 cols) -->
-          <div class="lg:col-span-7 bg-white rounded-2xl sm:rounded-3xl p-6 sm:p-8 border border-slate-200/90 shadow-xs hover:shadow-md transition-all flex flex-col justify-between group">
-            <div class="relative w-full aspect-[16/10] sm:aspect-[16/9] flex items-center justify-center overflow-hidden mb-6 bg-transparent rounded-xl p-2">
+          <div class="lg:col-span-7 bg-white rounded-2xl sm:rounded-3xl p-6 sm:p-8 border border-slate-200/90 shadow-xs hover:shadow-md transition-all flex flex-col group">
+            <div class="relative w-full flex-1 min-h-[260px] sm:min-h-[320px] flex items-center justify-center overflow-hidden mb-6 bg-transparent rounded-xl p-2">
               <img
                 :src="showcaseItems[0].image"
                 :alt="showcaseItems[0].imageAlt"
@@ -107,9 +107,9 @@ defineProps<{
           </div>
 
           <!-- Stacked Cards: Hanger Interlocking & Flashing T-ROD (Right: 5 cols) -->
-          <div class="lg:col-span-5 flex flex-col gap-6 lg:gap-8 justify-between">
+          <div class="lg:col-span-5 flex flex-col gap-6 lg:gap-8">
             <!-- Card 2: Hanger Interlocking -->
-            <div class="bg-white rounded-2xl sm:rounded-3xl p-5 sm:p-6 border border-slate-200/90 shadow-xs hover:shadow-md transition-all flex flex-col justify-between group flex-1">
+            <div class="bg-white rounded-2xl sm:rounded-3xl p-5 sm:p-6 border border-slate-200/90 shadow-xs hover:shadow-md transition-all flex flex-col group flex-1">
               <div class="relative w-full h-[140px] sm:h-[160px] flex items-center justify-center overflow-hidden mb-4 bg-transparent rounded-xl p-2">
                 <img
                   :src="showcaseItems[1].image"
@@ -132,7 +132,7 @@ defineProps<{
             </div>
 
             <!-- Card 3: Flashing List & T-ROD -->
-            <div class="bg-white rounded-2xl sm:rounded-3xl p-5 sm:p-6 border border-slate-200/90 shadow-xs hover:shadow-md transition-all flex flex-col justify-between group flex-1">
+            <div class="bg-white rounded-2xl sm:rounded-3xl p-5 sm:p-6 border border-slate-200/90 shadow-xs hover:shadow-md transition-all flex flex-col group flex-1">
               <div class="relative w-full h-[140px] sm:h-[160px] flex items-center justify-center overflow-hidden mb-4 bg-transparent rounded-xl p-2">
                 <img
                   :src="showcaseItems[2].image"
@@ -159,4 +159,3 @@ defineProps<{
     </div>
   </section>
 </template>
-

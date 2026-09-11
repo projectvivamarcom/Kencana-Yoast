@@ -1,13 +1,25 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { ref, computed } from 'vue'
 import { ChevronRight, X, Download } from 'lucide-vue-next'
 
-defineProps<{
+// Imported as modules so the bundler resolves and hashes them correctly.
+// Adjust these two paths to match wherever the files actually sit under assets/.
+import defaultBannerImage from '~/assets/img/Group-48096920-1.jpg'
+import defaultTechnicalImage from '~/assets/img/spekceiling.png'
+
+const props = defineProps<{
   bannerText?: string
   technicalImage?: string
 }>()
 
 const showTechnicalDrawing = ref(false)
+
+// Resolves to the prop if one was passed in, otherwise falls back to the imported default.
+const resolvedTechnicalImage = computed(() => props.technicalImage || defaultTechnicalImage)
+const bannerStyle = computed(() => ({
+  backgroundImage: `url('${defaultBannerImage}')`,
+  backgroundColor: '#1e293b'
+}))
 
 function openModal() {
   showTechnicalDrawing.value = true
@@ -21,7 +33,7 @@ function closeModal() {
 <template>
   <section
     class="relative w-full min-h-[440px] sm:min-h-[520px] lg:min-h-[620px] bg-cover bg-center flex items-center overflow-hidden"
-    style="background-image: url('/assets/img/Group-48096920-1.jpg'); background-color: #1e293b;"
+    :style="bannerStyle"
   >
     <!-- Directional gradient: strong left for text contrast, clear on the right to show the product -->
     <div class="absolute inset-0 bg-gradient-to-r from-black/70 via-black/35 to-transparent"></div>
@@ -38,8 +50,7 @@ function closeModal() {
 
         <!-- Tagline / Statement -->
         <h2 class="text-2xl sm:text-3xl lg:text-4xl font-bold text-white leading-[1.3] tracking-tight">
-          Dibuat dari material berkualitas tinggi dengan finishing premium,
-          <span class="text-white/80 font-medium">KENCANA Ceiling</span> adalah pilihan ideal bagi Anda yang menginginkan plafon dengan kesan modern.
+          {{ bannerText || 'Dibuat dari material berkualitas tinggi dengan finishing premium, KENCANA Ceiling adalah pilihan ideal bagi Anda yang menginginkan plafon dengan kesan modern.' }}
         </h2>
 
         <!-- Action Button -->
@@ -83,7 +94,7 @@ function closeModal() {
 
           <div class="bg-slate-50 flex items-center justify-center p-4 sm:p-6 max-h-[70vh] overflow-auto">
             <img
-              :src="technicalImage || '/assets/img/spesifikasi-ceiling-2.png'"
+              :src="resolvedTechnicalImage"
               alt="Spesifikasi Gambar Teknis Ceiling 3D KENCANA"
               class="max-w-full max-h-[60vh] object-contain"
             />
@@ -94,7 +105,7 @@ function closeModal() {
               PT Kencana Maju Bersama &mdash; Dokumen Teknis Resmi
             </span>
             <a
-              :href="technicalImage || '/assets/img/spesifikasi-ceiling-2.png'"
+              :href="resolvedTechnicalImage"
               download
               class="flex items-center gap-1.5 text-[10px] sm:text-xs font-semibold text-slate-500 hover:text-[#B3000B] transition-colors"
             >
