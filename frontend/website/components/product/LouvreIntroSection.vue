@@ -58,7 +58,7 @@ defineProps<{
         <div v-if="showcaseItems && showcaseItems.length >= 3" class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
           <!-- Featured Card: Sirkulasi Udara Optimal (Left: 7 cols) -->
           <div class="lg:col-span-7 bg-white rounded-2xl sm:rounded-3xl p-6 sm:p-8 border border-slate-200/90 shadow-xs hover:shadow-md transition-all flex flex-col justify-between group">
-            <div class="relative w-full aspect-[16/10] sm:aspect-[16/9] flex items-center justify-center overflow-hidden mb-6 bg-slate-50/50 rounded-xl p-4">
+            <div class="relative w-full aspect-[16/10] sm:aspect-[16/9] flex items-center justify-center overflow-hidden mb-6 bg-transparent rounded-xl p-2">
               <img
                 :src="showcaseItems[0].image"
                 :alt="showcaseItems[0].imageAlt"
@@ -83,7 +83,7 @@ defineProps<{
           <div class="lg:col-span-5 flex flex-col gap-6 lg:gap-8 justify-between">
             <!-- Card 2: Meminimalkan Tampias Air Hujan -->
             <div class="bg-white rounded-2xl sm:rounded-3xl p-5 sm:p-6 border border-slate-200/90 shadow-xs hover:shadow-md transition-all flex flex-col justify-between group flex-1">
-              <div class="relative w-full h-[140px] sm:h-[160px] flex items-center justify-center overflow-hidden mb-4 bg-slate-50/50 rounded-xl p-3">
+              <div class="relative w-full h-[140px] sm:h-[160px] flex items-center justify-center overflow-hidden mb-4 bg-transparent rounded-xl p-2">
                 <img
                   :src="showcaseItems[1].image"
                   :alt="showcaseItems[1].imageAlt"
@@ -106,7 +106,7 @@ defineProps<{
 
             <!-- Card 3: Custom Sesuai Ukuran -->
             <div class="bg-white rounded-2xl sm:rounded-3xl p-5 sm:p-6 border border-slate-200/90 shadow-xs hover:shadow-md transition-all flex flex-col justify-between group flex-1">
-              <div class="relative w-full h-[140px] sm:h-[160px] flex items-center justify-center overflow-hidden mb-4 bg-slate-50/50 rounded-xl p-3">
+              <div class="relative w-full h-[140px] sm:h-[160px] flex items-center justify-center overflow-hidden mb-4 bg-transparent rounded-xl p-2">
                 <img
                   :src="showcaseItems[2].image"
                   :alt="showcaseItems[2].imageAlt"

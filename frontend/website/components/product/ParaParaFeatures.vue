@@ -6,7 +6,8 @@ import {
   Zap,
   ShieldCheck,
   EyeOff,
-  Palette
+  Palette,
+  Wrench
 } from 'lucide-vue-next'
 import type { ParaParaFeatureItem } from '~/composables/useParaParaProduct'
 
@@ -21,7 +22,8 @@ const iconMap = [
   Zap,         // 4. Efisiensi Energi Bangunan
   ShieldCheck, // 5. Anti Rayap & Tahan Karat
   EyeOff,      // 6. Penghalang Visual Elegan
-  Palette      // 7. Varian Warna Eksklusif
+  Palette,     // 7. Varian Warna Eksklusif
+  Wrench       // 8. Bebas Perawatan & Tahan Lama
 ]
 </script>
 
