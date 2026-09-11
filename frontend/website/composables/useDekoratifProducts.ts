@@ -34,14 +34,14 @@ export const useDekoratifProducts = () => {
     {
       id: 'pintu',
       title: 'Pintu',
-      href: '/products?cat=pintu',
+      href: '/produk-sub-dekoratif-pintu',
       image: '/images/produk-dekoratif/pintu-card.png',
       alt: 'Produk Pintu Dekoratif Kencana'
     },
     {
       id: 'para-para',
       title: 'Para - para',
-      href: '/products?cat=para-para',
+      href: '/detail-produk-dekoratif-para-para',
       image: '/images/produk-dekoratif/produk-para-para.png',
       alt: 'Produk Para-Para Dekoratif Kencana'
     }

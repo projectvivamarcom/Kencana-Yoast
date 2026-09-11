@@ -73,7 +73,7 @@ onUnmounted(() => {
 
               <a
                 :href="imageUrl"
-                download="spek-ceiling-3d.png"
+                :download="imageUrl.split('/').pop() || 'spesifikasi-teknis.png'"
                 class="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white transition-colors cursor-pointer"
                 title="Download Gambar"
               >
