@@ -2,12 +2,13 @@
 import { useParaParaProduct } from '~/composables/useParaParaProduct'
 import ProductHeroBanner from '~/components/product/ProductHeroBanner.vue'
 import ParaParaIntroSection from '~/components/product/ParaParaIntroSection.vue'
-import ParaParaTechnicalBanner from '~/components/product/ParaParaTechnicalBanner.vue'
-import ParaParaStickyNav from '~/components/product/ParaParaStickyNav.vue'
+import LouvreTechnicalBanner from '~/components/product/LouvreTechnicalBanner.vue'
+import ProductStickyNav from '~/components/product/ProductStickyNav.vue'
 import ParaParaSpecifications from '~/components/product/ParaParaSpecifications.vue'
 import ParaParaFeatures from '~/components/product/ParaParaFeatures.vue'
-import ParaParaAccessories from '~/components/product/ParaParaAccessories.vue'
-import ParaParaInstallation from '~/components/product/ParaParaInstallation.vue'
+import ParaParaHangerSpecSection from '~/components/product/ParaParaHangerSpecSection.vue'
+import ParaParaAccessoriesSection from '~/components/product/ParaParaAccessoriesSection.vue'
+import ProductInstallationVideo from '~/components/product/ProductInstallationVideo.vue'
 import TechnicalDrawingModal from '~/components/product/TechnicalDrawingModal.vue'
 
 definePageMeta({
@@ -35,6 +36,13 @@ const {
   closeTechnicalDrawing
 } = useParaParaProduct()
 
+const paraParaSteps = [
+  'Ukur dan tentukan elevasi ketinggian rangka plafon kisi-kisi',
+  'Pasang batang penggantung T-ROD M4 dan kunci dengan Mur M4 presisi',
+  'Pasang rangka Hanger Plafon interlocking modular 0.75 mm',
+  'Kaitkan bilah kisi-kisi Para-Para hingga terkunci rapat tanpa baut'
+]
+
 useHead({
   title: 'Detail Produk Dekoratif / Para-Para - Kencana Ahlinya Baja Ringan',
   meta: [
@@ -54,7 +62,7 @@ useHead({
     },
     {
       property: 'og:image',
-      content: '/images/products/para-para/Group-48096597-2.png'
+      content: '/images/products/para-para/Group-48096894-2-Medium.png'
     },
     {
       property: 'og:url',
@@ -70,13 +78,19 @@ useHead({
       rel: 'canonical',
       href: 'https://kencanaindonesia.co.id/detail-produk-dekoratif-para-para/'
     }
+  ],
+  script: [
+    {
+      type: 'module',
+      src: 'https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js'
+    }
   ]
 })
 </script>
 
 <template>
   <div class="min-h-screen bg-white text-slate-800 font-sans antialiased selection:bg-red-600 selection:text-white">
-    <!-- 1. Hero Banner with Breadcrumbs & Title -->
+    <!-- 1. Hero Banner with Breadcrumbs & Title matching Ceiling & Louvre -->
     <ProductHeroBanner
       :title="productData.title"
       :category="productData.category"
@@ -84,58 +98,80 @@ useHead({
       :bg-image="productData.heroBgImage"
     />
 
-    <!-- 2. Intro Section: Centered Standing Visual, Company Profile Heading & Highlight Badges -->
+    <!-- 2. Intro Section: Heading, Description, Standing Sample & 2-Column Showcase -->
     <ParaParaIntroSection
-      :heading="productData.title"
+      :badge="productData.introBadge"
+      :heading="productData.tagline"
       :description="productData.description"
       :side-image="productData.sideImage"
-      :highlight-badges="highlightBadges"
+      :showcase-items="productData.showcaseItems"
     />
 
-    <!-- 3. Technical Banner: Tagline & Gambar Teknis Modal Trigger -->
-    <ParaParaTechnicalBanner
+    <!-- 3. Technical Banner: Tagline & Gambar Teknis Modal Button -->
+    <LouvreTechnicalBanner
       :banner-bg="productData.technicalBannerBg"
       :banner-text="productData.technicalBannerText"
       @open-technical-drawing="openTechnicalDrawing"
     />
 
-    <!-- 4. Sticky Section Navigation -->
-    <ParaParaStickyNav
+    <!-- 4. Sticky Red Navigation Pill Bar -->
+    <ProductStickyNav
       :sections="navSections"
       v-model:active-section="activeNavSection"
     />
 
     <!-- 5. Main Product Content Sections Container -->
     <main class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-12 py-6">
-      <!-- Spesifikasi: Interactive 5 Color Swatch Swapper & Technical Profile/Hanger Drawings -->
+      <!-- Section A: Spesifikasi Para-Para & 3D Interactive Model with PBR Colors -->
       <ParaParaSpecifications
         :metrics="keyMetrics"
         :material-specs="materialSpecs"
         :swatches="colorSwatches"
         :active-color="activeColor"
+        :model-url="productData.model3dUrl"
+        :hanger-model-url="productData.hangerModel3dUrl"
         :technical-profile-image="productData.technicalProfileImage"
         :technical-hanger-image="productData.technicalHangerImage"
         @select-color="selectColor"
         @open-technical-drawing="openTechnicalDrawing"
       />
 
-      <!-- Fitur & Keunggulan (Real HTML Typography & Authentic Icons) -->
+      <!-- Section B: Fitur & Keunggulan (8 Cards in Pure HTML with Modern Icons) -->
       <ParaParaFeatures
         :features="features"
       />
 
-      <!-- Aksesoris & Penunjang (Real HTML Typography & Clean Product Photos) -->
-      <ParaParaAccessories
+      <!-- Section C: Spesifikasi Hanger Plafon (3D Model #2 with Hanger-Plafon.glb) -->
+      <ParaParaHangerSpecSection
+        :swatches="colorSwatches"
+        :hanger-model-url="productData.hangerModel3dUrl"
+        :technical-hanger-image="productData.technicalHangerImage"
+        @open-technical-drawing="openTechnicalDrawing"
+      />
+
+      <!-- Section D: Aksesori & Penunjang (Real HTML Typography & Clean Product Photos) -->
+      <ParaParaAccessoriesSection
         :accessories="accessories"
       />
 
-      <!-- Video Panduan Instalasi -->
-      <ParaParaInstallation
+      <!-- Section E: Video Panduan Instalasi -->
+      <ProductInstallationVideo
         :video-url="productData.installationVideoUrl"
+        :steps="paraParaSteps"
       />
     </main>
 
-    <!-- 6. Technical Drawing Modal Lightbox -->
+    <!-- 6. Pre-Footer Banner: Membangun Negeri Bersama Kencana -->
+    <section class="w-full bg-[#C90000] overflow-hidden leading-none block">
+      <img
+        src="/assets/img/prefoot.png"
+        alt="Membangun Negeri Bersama KENCANA"
+        class="w-full h-auto object-cover block"
+        loading="lazy"
+      />
+    </section>
+
+    <!-- 7. Lightbox Modal: Gambar Teknis Spek Para-Para Plafon -->
     <TechnicalDrawingModal
       :is-open="isTechnicalDrawingOpen"
       :image-url="productData.technicalDrawingImage"

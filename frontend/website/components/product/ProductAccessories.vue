@@ -32,11 +32,11 @@ defineProps<{
           class="bg-white rounded-xl border border-slate-200 overflow-hidden transition-shadow duration-300 hover:shadow-md"
         >
           <!-- Product Photo -->
-          <div class="w-full h-32 sm:h-36 bg-[#F8F9FA] flex items-center justify-center border-b border-slate-200">
+          <div class="w-full h-32 sm:h-36 bg-white flex items-center justify-center border-b border-slate-100 p-2">
             <img
               :src="item.image"
               :alt="item.name"
-              class="max-h-[65%] max-w-[65%] object-contain"
+              class="max-h-[75%] max-w-[75%] object-contain hover:scale-105 transition-transform duration-300"
               loading="lazy"
             />
           </div>

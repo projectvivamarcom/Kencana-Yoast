@@ -21,10 +21,9 @@ defineEmits<{
 
     <div class="relative z-10 w-full max-w-[1246px] mx-auto px-4 sm:px-6 lg:px-12 py-12 flex flex-col items-start justify-center gap-6">
       <!-- Tagline / Banner Text -->
-      <div class="max-w-2xl text-left space-y-2">
-        <h2 class="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-normal text-white leading-relaxed tracking-tight drop-shadow-md">
-          Dibuat dari material berkualitas tinggi dengan finishing premium, <br class="hidden sm:inline" />
-          <b class="font-bold text-white">KENCANA® Para-Para</b> adalah pilihan ideal bagi Anda yang menginginkan plafon dengan kesan modern.
+      <div class="max-w-2xl text-left space-y-3">
+        <h2 class="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-medium text-white leading-snug tracking-tight drop-shadow-md">
+          {{ bannerText }}
         </h2>
       </div>
 

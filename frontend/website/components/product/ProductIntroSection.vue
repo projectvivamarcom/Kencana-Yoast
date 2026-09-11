@@ -23,7 +23,7 @@ const showcaseItems = ref<ShowcaseItem[]>([
     title: 'Menahan Panas dengan Lapisan Polyurethane (PU)',
     description:
       'Lapisan busa Polyurethane (PU) padat berdensitas tinggi untuk meredam suhu panas matahari dan kebisingan secara optimal, menjaga ruangan tetap sejuk dan hemat konsumsi listrik pendingin ruangan.',
-    image: '/assets/img/ceiling-feature-pu.webp',
+    image: '/assets/img/ceiling-feature-pu-clean.png',
     imageAlt: 'Menahan Panas dengan Lapisan Polyurethane (PU)'
   },
   {
@@ -32,7 +32,7 @@ const showcaseItems = ref<ShowcaseItem[]>([
     title: 'Menyimpan Udara',
     description:
       'Geometri gelombang kontur menciptakan bantalan rongga udara yang melancarkan ventilasi alami, mereduksi kelembapan, dan menstabilkan suhu ruangan.',
-    image: '/assets/img/ceiling-feature-air.webp',
+    image: '/assets/img/ceiling-feature-air-clean.png',
     imageAlt: 'Rongga Udara Ceiling 3D'
   },
   {
@@ -41,7 +41,7 @@ const showcaseItems = ref<ShowcaseItem[]>([
     title: 'Ceiling 3D',
     description:
       'Sistem profil kuncian presisi tanpa celah sambungan sekrup yang tampak, menghasilkan plafon rata, kokoh, dan berdimensi estetis modern.',
-    image: '/assets/img/ceiling-feature-profile.webp',
+    image: '/assets/img/ceiling-feature-profile-clean.png',
     imageAlt: 'Profil Interlocking Ceiling 3D KENCANA'
   }
 ])
@@ -95,7 +95,7 @@ const showcaseItems = ref<ShowcaseItem[]>([
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
           <!-- Featured Card: Lapisan Polyurethane (PU) (Left: 7 cols) -->
           <div class="lg:col-span-7 bg-white rounded-2xl sm:rounded-3xl p-6 sm:p-8 border border-slate-200/90 shadow-xs hover:shadow-md transition-all flex flex-col justify-between group">
-            <div class="relative w-full aspect-[16/10] sm:aspect-[16/9] flex items-center justify-center overflow-hidden mb-6 bg-slate-50/50 rounded-xl p-4">
+            <div class="relative w-full aspect-[16/10] sm:aspect-[16/9] flex items-center justify-center overflow-hidden mb-6 bg-transparent rounded-xl p-2">
               <img
                 :src="showcaseItems[0].image"
                 :alt="showcaseItems[0].imageAlt"
@@ -120,7 +120,7 @@ const showcaseItems = ref<ShowcaseItem[]>([
           <div class="lg:col-span-5 flex flex-col gap-6 lg:gap-8 justify-between">
             <!-- Card 2: Menyimpan Udara -->
             <div class="bg-white rounded-2xl sm:rounded-3xl p-5 sm:p-6 border border-slate-200/90 shadow-xs hover:shadow-md transition-all flex flex-col justify-between group flex-1">
-              <div class="relative w-full h-[140px] sm:h-[160px] flex items-center justify-center overflow-hidden mb-4 bg-slate-50/50 rounded-xl p-3">
+              <div class="relative w-full h-[140px] sm:h-[160px] flex items-center justify-center overflow-hidden mb-4 bg-transparent rounded-xl p-2">
                 <img
                   :src="showcaseItems[1].image"
                   :alt="showcaseItems[1].imageAlt"
@@ -143,7 +143,7 @@ const showcaseItems = ref<ShowcaseItem[]>([
 
             <!-- Card 3: Ceiling 3D Profile -->
             <div class="bg-white rounded-2xl sm:rounded-3xl p-5 sm:p-6 border border-slate-200/90 shadow-xs hover:shadow-md transition-all flex flex-col justify-between group flex-1">
-              <div class="relative w-full h-[140px] sm:h-[160px] flex items-center justify-center overflow-hidden mb-4 bg-slate-50/50 rounded-xl p-3">
+              <div class="relative w-full h-[140px] sm:h-[160px] flex items-center justify-center overflow-hidden mb-4 bg-transparent rounded-xl p-2">
                 <img
                   :src="showcaseItems[2].image"
                   :alt="showcaseItems[2].imageAlt"

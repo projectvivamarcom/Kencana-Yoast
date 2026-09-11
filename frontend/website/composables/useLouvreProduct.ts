@@ -151,7 +151,7 @@ export const useLouvreProduct = () => {
       title: 'Mendukung Sirkulasi Udara yang Baik',
       description:
         'Dirancang dengan kisi-kisi bersudut aerodinamis presisi yang memaksimalkan aliran udara silang secara konstan, menjaga ruangan tetap sejuk, segar, dan menekan konsumsi listrik pendingin udara.',
-      image: '/images/products/louvre/louvre-feature-panel.webp',
+      image: '/images/products/louvre/louvre-feature-panel-clean.png',
       imageAlt: 'Sirkulasi Udara Optimal Louvre KENCANA'
     },
     {
@@ -160,7 +160,7 @@ export const useLouvreProduct = () => {
       title: 'Meminimalkan Tampias Air Hujan',
       description:
         'Geometri bilah kisi dirancang khusus untuk membelokkan dan menahan percikan air hujan agar tidak masuk ke interior ruangan sekalipun saat diterpa angin kencang.',
-      image: '/images/products/louvre/louvre-feature-multi.webp',
+      image: '/images/products/louvre/louvre-feature-multi-clean.png',
       imageAlt: 'Meminimalkan Tampias Air Hujan Louvre KENCANA'
     },
     {
@@ -169,7 +169,7 @@ export const useLouvreProduct = () => {
       title: 'Bisa Custom Sesuai Ukuran',
       description:
         'Sistem fabrikasi modular presisi memungkinkan penyesuaian dimensi lebar, tinggi, serta jumlah kolom sesuai kebutuhan bukaan arsitektural proyek bangunan Anda.',
-      image: '/images/products/louvre/louvre-feature-closeup.webp',
+      image: '/images/products/louvre/louvre-feature-closeup-clean.png',
       imageAlt: 'Custom Ukuran Louvre KENCANA'
     }
   ]

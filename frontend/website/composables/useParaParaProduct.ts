@@ -57,6 +57,7 @@ export const useParaParaProduct = () => {
   const navSections: ParaParaNavSection[] = [
     { id: 'Spesifikasi', label: 'Spesifikasi' },
     { id: 'Fitur&Keunggulan', label: 'Fitur & Keunggulan' },
+    { id: 'Tipe', label: 'Tipe' },
     { id: 'Aksesoris&Penunjang', label: 'Aksesori & Penunjang' },
     { id: 'Instalasi', label: 'Instalasi' }
   ]
@@ -187,6 +188,12 @@ export const useParaParaProduct = () => {
       title: 'Varian Warna Eksklusif',
       description: 'Tersedia pilihan motif serat kayu alami hingga warna solid modern sesuai rancangan desain proyek.',
       iconName: 'Palette'
+    },
+    {
+      id: 'feat-8',
+      title: 'Bebas Perawatan & Tahan Lama',
+      description: 'Material baja ringan berstandar SNI tidak memerlukan pengecatan ulang berkala dan memiliki umur pakai yang panjang.',
+      iconName: 'Wrench'
     }
   ]
 
@@ -201,14 +208,25 @@ export const useParaParaProduct = () => {
   // 5 Authentic Accessories matching the official catalog
   const accessories: ParaParaAccessoryItem[] = [
     {
+      name: 'Drilling Screw',
+      subtitle: 'Sekrup Pengencang SDS TEK',
+      image: '/images/products/para-para/acc-screw-clean.png',
+      description: 'Self Drilling Screw (SDS) atau sekrup TEK dengan ujung mata bor khusus untuk penguncian profil yang cepat, kuat, dan presisi.',
+      specs: [
+        { label: 'Ukuran', value: '8×13 | 12×20 | 12×45 | 12×50' },
+        { label: 'Material', value: 'Baja Karbon Galvanis Anti Korosi' },
+        { label: 'Fitur', value: 'Mata Bor Self-Drilling Presisi' }
+      ]
+    },
+    {
       name: 'Mur M4',
       subtitle: 'Pengunci Rangka Hanger',
       image: '/images/products/para-para/acc-mur-clean.png',
-      description: 'Mur drat presisi untuk mengunci batang penggantung (T-ROD) pada struktur rangka penggantung plafon.',
+      description: 'Mur drat presisi ukuran ulir 4 mm untuk mengunci batang penggantung (T-ROD) pada struktur rangka penggantung plafon.',
       specs: [
-        { label: 'Ukuran', value: 'M4' },
-        { label: 'Material', value: 'Baja Galvanis Berkualitas' },
-        { label: 'Aplikasi', value: 'Penguncian Drat T-ROD' }
+        { label: 'Ukuran Ulir', value: 'M4 (4 mm)' },
+        { label: 'Lebar Sisi', value: '7 mm' },
+        { label: 'Tinggi Mur', value: '3.2 mm (Pitch 0.7 mm)' }
       ]
     },
     {
@@ -217,9 +235,9 @@ export const useParaParaProduct = () => {
       image: '/images/products/para-para/acc-trod-clean.png',
       description: 'Batang ulir drat baja yang digunakan untuk menggantung profil hanger pada dak atau rangka atap secara kokoh dan teratur.',
       specs: [
-        { label: 'Ukuran', value: 'M4' },
-        { label: 'Panjang', value: 'Standar / Custom Proyek' },
-        { label: 'Material', value: 'Baja Ulir Berpelindung Seng' }
+        { label: 'Diameter', value: 'M4 (4 mm)' },
+        { label: 'Panjang', value: 'Sesuai Kebutuhan (Custom)' },
+        { label: 'Material', value: 'Baja Ulir Lapis Galvanis' }
       ]
     },
     {
@@ -229,28 +247,50 @@ export const useParaParaProduct = () => {
       description: 'Paku berkekuatan tinggi khusus untuk penjangkaran sudut dan tepi rangka ke struktur dinding atau dak beton.',
       specs: [
         { label: 'Material', value: 'Baja Karbon Tinggi Teruji' },
-        { label: 'Daya Lekat', value: 'Optimal pada media beton' }
+        { label: 'Daya Rekat', value: 'Kuat pada Media Beton & Batu' },
+        { label: 'Aplikasi', value: 'Penjangkaran Sudut Rangka' }
       ]
     },
     {
       name: 'Flashing',
       subtitle: 'Profil Penutup & List Tepian',
       image: '/images/products/para-para/acc-flashing-clean.png',
-      description: 'Profil pelindung list tepi dinding untuk memberikan hasil akhir instalasi kisi-kisi yang rapi, rapat, dan elegan.',
+      description: 'Profil pelindung list tepi dinding untuk memberikan hasil akhir instalasi kisi-kisi yang rapi, rapat, dan terlindungi.',
       specs: [
+        { label: 'Ketebalan', value: '0.75 – 1.00 mm' },
         { label: 'Material', value: 'ZINIUM® G550' },
-        { label: 'Finishing', value: 'Matching Warna Profil Kisi' }
+        { label: 'Aplikasi', value: 'Gantungan T-ROD & List Tepi' }
       ]
+    }
+  ]
+
+  const showcaseItems = [
+    {
+      id: 'profil-bilah',
+      badge: 'Profil Bilah Presisi SNI',
+      title: 'Profil Bilah Kisi-Kisi Baja Ringan Para-Para',
+      description:
+        'Didesain secara presisi dengan varian dimensi 30×54 mm hingga 114×24 mm berbahan ZINIUM® G550 berstandar SNI 4096:2007. Memberikan tampilan tekstur serat kayu alami yang elegan, berbobot ringan, tahan cuaca tropis, serta tidak membebani konstruksi struktur bangunan.',
+      image: '/images/products/para-para/para-para-1-clean.png',
+      imageAlt: 'Profil Bilah Kisi-Kisi Para-Para KENCANA'
     },
     {
-      name: 'Drilling Screw',
-      subtitle: 'Sekrup Pengencang Presisi',
-      image: '/assets/img/produk-baut-waferhead.png',
-      description: 'Sekrup self-drilling dengan daya penetrasi cepat dan tajam untuk perakitan profil kisi-kisi ke hanger.',
-      specs: [
-        { label: 'Tipe Kepala', value: 'Wafer / Hex Head' },
-        { label: 'Material', value: 'Baja Karbon Galvanis Anti Korosi' }
-      ]
+      id: 'hanger-interlocking',
+      badge: 'Sistem Kuncian Presisi',
+      title: 'Hanger Plafon Interlocking',
+      description:
+        'Rangka penggantung presisi tebal 0.75 mm dengan sistem kuncian klip-lock modular tanpa bor baut atau sekrup tampak, menjamin pemasangan cepat, kokoh, dan presisi.',
+      image: '/images/products/para-para/para-para-3-clean.png',
+      imageAlt: 'Hanger Plafon Interlocking Para-Para KENCANA'
+    },
+    {
+      id: 'flashing-trod',
+      badge: 'Aksesoris Tepi & Penggantung',
+      title: 'Flashing List & Struktur Penggantung T-ROD',
+      description:
+        'Melindungi sambungan sudut dan tepi dinding agar hasil instalasi tampak rapi dan tertutup, diperkuat batang drat ulir presisi T-ROD M4 anti-getar untuk stabilitas elevasi plafon maksimal.',
+      image: '/images/products/para-para/para-para-2-clean.png',
+      imageAlt: 'Flashing dan Gantungan Para-Para KENCANA'
     }
   ]
 
@@ -258,20 +298,25 @@ export const useParaParaProduct = () => {
     title: 'Para-Para',
     category: 'Para-Para',
     parentCategory: 'Dekoratif',
-    tagline: 'Inovasi Kisi-Kisi Baja Ringan Dekoratif untuk Estetika, Ventilasi & Sirkulasi Cahaya Optimal',
+    introBadge: 'KENCANA® Architectural Decorative Series',
+    tagline: 'Inovasi Plafon Kisi-Kisi Baja Ringan untuk Estetika Arsitektur Modern',
     description:
-      'KENCANA® Para-Para hadir sebagai solusi kisi-kisi arsitektural berbahan baja lapis paduan aluminium-seng berstandar SNI. Dirancang khusus untuk memberikan perlindungan terhadap sinar matahari langsung (sun-shading), memperlancar sirkulasi udara alami, serta menambah aksen visual geometris modern pada langit-langit interior maupun fasad bangunan.',
-    heroBgImage: '/images/produk-dekoratif/proyek-para-para.webp',
-    sideImage: '/images/products/para-para/para-para-standing-clean.png',
-    technicalBannerBg: '/assets/img/Group-48096920-1.jpg',
+      'Para-Para KENCANA merupakan sistem plafon bilah logam kisi-kisi inovatif berstandar SNI yang dirancang sebagai elemen estetika arsitektur interior maupun eksterior bangunan modern. Menggunakan material baja lapis paduan aluminium-seng Zinium® G550 Pre-Painted berkualitas tinggi yang tahan api, anti rayap, tahan korosi cuaca tropis, serta bebas perawatan.',
+    heroBgImage: '/images/products/para-para/Group-48096894-2-Medium.png',
+    sideImage: '/images/products/para-para/Group-48096597-2.png',
+    technicalBannerBg: '/images/products/para-para/Group-48096602-1-scaled.jpg',
     technicalBannerText:
-      'Dibuat dari material baja ringan berkualitas tinggi dengan presisi pabrikasi modern, KENCANA® Para-Para menghadirkan solusi kisi-kisi dekoratif yang tahan cuaca, anti karat, dan bebas perawatan.',
-    technicalDrawingImage: '/images/products/para-para/spek-hanger-plafon-para-para.png',
+      'Lebih mudah dipasang dan lebih cepat dengan sistem klip-lock tanpa baut atau sekrup.',
+    technicalDrawingImage: '/images/products/para-para/teknis-para-para.png',
     technicalProfileImage: '/images/products/para-para/para-para-spek.png',
     technicalHangerImage: '/images/products/para-para/hanger-spek.png',
+    featuresGraphicImage: '/images/products/para-para/Group-48096547-scaled.png',
+    model3dUrl: '/models/Para-para-30x54-1.glb',
+    hangerModel3dUrl: '/models/Hanger-Plafon.glb',
     installationVideoUrl: 'https://www.youtube.com/embed/tYl9QA6iOfc?rel=0&autoplay=0',
     colorSwatches,
-    navSections
+    navSections,
+    showcaseItems
   }
 
   return {

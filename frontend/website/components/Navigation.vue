@@ -44,7 +44,7 @@ const produkCategories = [
       { name: 'Ceiling', href: '/produk-sub-page-dekoratif-ceilling' },
       { name: 'Louvre', href: '/produk-sub-page-dekoratif-louvre' },
       { name: 'Pintu', href: '/products?cat=pintu' },
-      { name: 'Para - para', href: '/products?cat=para-para' }
+      { name: 'Para - para', href: '/produk-sub-page-dekoratif-para-para' }
     ]
   },
   {
@@ -96,7 +96,12 @@ const overlayPaths = [
   '/detail-produk-dekoratif-louvre',
   '/produk-sub-page-dekoratif-ceilling',
   '/products/dekoratif-ceiling',
-  '/detail-produk-dekoratif-ceilling'
+  '/produk-sub-page-dekoratif-pintu',
+  '/products/dekoratif-pintu',
+  '/produk-sub-page-dekoratif-para-para',
+  '/products/dekoratif-para-para',
+  '/produk/dekoratif-para-para',
+  '/detail-produk-dekoratif-para-para'
 ]
 const isOverlayHero = computed(() => overlayPaths.includes(route.path))
 const isTransparent = computed(() => isOverlayHero.value && !isScrolled.value && !isMobileMenuOpen.value)
