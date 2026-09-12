@@ -1,9 +1,7 @@
 <script setup lang="ts">
 const props = withDefaults(
   defineProps<{
-    title: string
-    category: string
-    parentCategory: string
+    metrics: PintuMetric[]
     bgImage?: string
   }>(),
   {
@@ -56,6 +54,14 @@ const props = withDefaults(
         <h1 class="text-3xl sm:text-4xl md:text-5xl lg:text-7xl font-normal text-white tracking-normal drop-shadow-md break-words">
           {{ title }}
         </h1>
+
+        <button
+          type="button"
+          class="px-6 py-3 rounded-full bg-[#D9B77A] text-[#1B1812] text-sm font-semibold hover:bg-[#E5C68F] transition-colors duration-300 inline-flex items-center gap-2"
+        >
+          <span>Lihat Varian</span>
+          <ArrowDown :size="14" />
+        </button>
       </div>
     </div>
   </header>
