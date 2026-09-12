@@ -1,13 +1,21 @@
 <script setup lang="ts">
-const props = withDefaults(
-  defineProps<{
-    metrics: PintuMetric[]
-    bgImage?: string
-  }>(),
-  {
-    bgImage: '/assets/img/Group-ceiling-1-scaled.png'
-  }
-)
+import { ArrowDown } from 'lucide-vue-next'
+
+interface Props {
+  title?: string
+  category?: string
+  parentCategory?: string
+  bgImage?: string
+  showCta?: boolean
+}
+
+const props = withDefaults(defineProps<Props>(), {
+  title: 'Produk',
+  category: 'DEKORATIF',
+  parentCategory: 'Dekoratif',
+  bgImage: '/assets/img/Group-ceiling-1-scaled.png',
+  showCta: false
+})
 </script>
 
 <template>
@@ -39,7 +47,7 @@ const props = withDefaults(
             Produk
           </NuxtLink>
           <span class="mx-1.5 sm:mx-2 text-white/60">/</span>
-          <NuxtLink to="/products?cat=dekoratif" class="hover:text-white/80 transition-colors">
+          <NuxtLink to="/produk-dekoratif" class="hover:text-white/80 transition-colors">
             {{ parentCategory }}
           </NuxtLink>
           <span class="mx-1.5 sm:mx-2 text-white/60">/</span>
@@ -56,8 +64,9 @@ const props = withDefaults(
         </h1>
 
         <button
+          v-if="showCta"
           type="button"
-          class="px-6 py-3 rounded-full bg-[#D9B77A] text-[#1B1812] text-sm font-semibold hover:bg-[#E5C68F] transition-colors duration-300 inline-flex items-center gap-2"
+          class="mt-6 px-6 py-3 rounded-full bg-[#D9B77A] text-[#1B1812] text-sm font-semibold hover:bg-[#E5C68F] transition-colors duration-300 inline-flex items-center gap-2"
         >
           <span>Lihat Varian</span>
           <ArrowDown :size="14" />
