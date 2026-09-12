@@ -7,36 +7,41 @@ const { projectBanner, preFooterBanner } = useRoofingAtapProducts()
 
 <template>
   <div class="w-full">
-    <!-- Project Showcase Banner -->
-    <section class="w-full max-w-[1300px] mx-auto px-4 sm:px-6 lg:px-8 mb-16 sm:mb-20">
-      <div class="relative w-full rounded-[24px] overflow-hidden shadow-lg min-h-[360px] sm:min-h-[420px] flex items-center">
-        <!-- Background Image -->
-        <div
-          class="absolute inset-0 w-full h-full bg-cover bg-center transition-transform duration-700 hover:scale-105"
-          :style="{ backgroundImage: `url(${projectBanner.image})` }"
-        />
+    <!-- Project Showcase Banner (Centered, Compact & Spaced Downwards) -->
+    <section class="w-full max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 mt-12 sm:mt-16 lg:mt-20 mb-16 sm:mb-20">
+      <div class="relative rounded-2xl sm:rounded-3xl overflow-hidden bg-slate-900 shadow-xl border border-slate-800/80">
+        <!-- Background Image with Overlay -->
+        <div class="absolute inset-0 z-0">
+          <img
+            :src="projectBanner.image"
+            alt="Referensi Proyek Atap KENCANA"
+            class="w-full h-full object-cover object-center opacity-30 mix-blend-luminosity"
+            loading="lazy"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-900/85 to-slate-950/80" />
+        </div>
 
-        <!-- Dark Gradient Overlay for optimal readability -->
-        <div class="absolute inset-0 bg-gradient-to-r from-black/85 via-black/60 to-black/30" />
-
-        <!-- Content Overlay -->
-        <div class="relative z-10 max-w-2xl p-6 sm:p-10 lg:p-14 text-white">
-          <span class="inline-block text-[#E31E24] text-xs font-extrabold tracking-[0.2em] uppercase mb-2">
+        <!-- Content (Centered & Compact) -->
+        <div class="relative z-10 max-w-xl mx-auto py-8 sm:py-10 lg:py-12 px-6 sm:px-8 text-center flex flex-col items-center justify-center space-y-3 sm:space-y-4">
+          <span class="inline-block px-3 py-1 rounded-full bg-red-600/25 border border-red-500/30 text-red-400 text-[11px] font-bold tracking-wider uppercase">
             {{ projectBanner.tagline }}
           </span>
-          <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight mb-4 text-white">
+
+          <h2 class="text-xl sm:text-2xl lg:text-3xl font-extrabold tracking-tight text-white leading-snug">
             {{ projectBanner.title }}
           </h2>
-          <p class="text-sm sm:text-base text-white/80 leading-relaxed mb-6">
+
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed max-w-md">
             {{ projectBanner.description }}
           </p>
-          <div>
+
+          <div class="pt-1 sm:pt-2">
             <NuxtLink
               :to="projectBanner.href"
-              class="inline-flex items-center gap-2.5 bg-white text-slate-900 hover:bg-[#E31E24] hover:text-white font-bold text-xs sm:text-sm px-6 py-3.5 rounded-full transition-all duration-300 shadow-md group cursor-pointer"
+              class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#E31E24] hover:bg-red-700 text-white text-xs font-bold shadow-lg shadow-red-950/50 transition-all duration-300 hover:scale-105 group"
             >
               <span>Lihat Semua Proyek</span>
-              <ArrowRight class="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
+              <ArrowRight class="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
             </NuxtLink>
           </div>
         </div>
@@ -44,12 +49,12 @@ const { projectBanner, preFooterBanner } = useRoofingAtapProducts()
     </section>
 
     <!-- Official Red Pre-Footer Banner -->
-    <section class="w-full">
-      <div class="w-full h-28 sm:h-36 md:h-44 overflow-hidden relative">
+    <section class="w-full bg-[#E31E24] overflow-hidden">
+      <div class="w-full max-w-[1920px] mx-auto">
         <img
           :src="preFooterBanner.image"
           :alt="preFooterBanner.alt"
-          class="w-full h-full object-cover object-center"
+          class="w-full h-auto object-cover max-h-[320px] mx-auto select-none"
           loading="lazy"
         />
       </div>

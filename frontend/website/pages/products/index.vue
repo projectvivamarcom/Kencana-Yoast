@@ -1,6 +1,25 @@
 <script setup lang="ts">
 import { ref, computed } from 'vue'
 import { ChevronRight, ShieldCheck } from 'lucide-vue-next'
+import GentengHeroSection from '~/components/roofing-genteng/GentengHeroSection.vue'
+import GentengProductGrid from '~/components/roofing-genteng/GentengProductGrid.vue'
+import GentengExpandingCards from '~/components/roofing-genteng/GentengExpandingCards.vue'
+import GentengProjectBanner from '~/components/roofing-genteng/GentengProjectBanner.vue'
+
+import AksesorisHeroSection from '~/components/roofing-aksesoris/AksesorisHeroSection.vue'
+import AksesorisProductGrid from '~/components/roofing-aksesoris/AksesorisProductGrid.vue'
+import AksesorisExpandingCards from '~/components/roofing-aksesoris/AksesorisExpandingCards.vue'
+import AksesorisProjectBanner from '~/components/roofing-aksesoris/AksesorisProjectBanner.vue'
+
+const route = useRoute()
+const isGentengCat = computed(() => {
+  const cat = (route.query.cat as string || '').toLowerCase()
+  return cat === 'genteng' || cat === 'genteng-metal'
+})
+const isAksesorisCat = computed(() => {
+  const cat = (route.query.cat as string || '').toLowerCase()
+  return cat === 'aksesoris' || cat === 'accessories' || cat === 'nok'
+})
 
 const { products } = useProducts()
 
@@ -13,15 +32,43 @@ const filteredProducts = computed(() => {
 })
 
 useHead({
-  title: 'Katalog Produk Baja Ringan & Genteng Metal SNI | Kencana',
+  title: computed(() => {
+    if (isGentengCat.value) return 'Sub Produk Roofing & Walling / Genteng - Kencana Ahlinya Baja Ringan'
+    if (isAksesorisCat.value) return 'Sub Produk Roofing & Walling / Aksesoris - Kencana Ahlinya Baja Ringan'
+    return 'Katalog Produk Baja Ringan & Genteng Metal SNI | Kencana'
+  }),
   meta: [
-    { name: 'description', content: 'Katalog lengkap baja ringan Kencana Truss, genteng metal pasir, hollow gypsum, dan spandek berstandar SNI 8399:2017 & 4096:2007.' }
+    {
+      name: 'description',
+      content: computed(() => {
+        if (isGentengCat.value) return 'Koleksi genteng metal berstandar SNI (Zinium®) dari KENCANA®. Pilihan genteng metal berpasir alami peredam bising (Genteng Cakra, Genteng Rocky, Genteng Tora-Tora) dan genteng metal klasik (Genteng Klasik).'
+        if (isAksesorisCat.value) return 'Koleksi aksesoris atap dan dinding baja ringan KENCANA®. Ragam pilihan nok penutup bubungan (Nok Cropping, Nok Genteng, Nok Bulat, Nok Standar Segitiga, Nok Lengkung, Nok SPC) serta Turbin Ventilator ramah lingkungan.'
+        return 'Katalog lengkap baja ringan Kencana Truss, genteng metal pasir, hollow gypsum, dan spandek berstandar SNI 8399:2017 & 4096:2007.'
+      })
+    }
   ]
 })
 </script>
 
 <template>
-  <div class="space-y-12 pb-24 font-sans">
+  <!-- Render Genteng Subpage experience when query cat=genteng is visited -->
+  <div v-if="isGentengCat" class="min-h-screen bg-slate-50 font-sans">
+    <GentengHeroSection />
+    <GentengProductGrid />
+    <GentengExpandingCards />
+    <GentengProjectBanner />
+  </div>
+
+  <!-- Render Aksesoris Subpage experience when query cat=aksesoris is visited -->
+  <div v-else-if="isAksesorisCat" class="min-h-screen bg-slate-50 font-sans">
+    <AksesorisHeroSection />
+    <AksesorisProductGrid />
+    <AksesorisExpandingCards />
+    <AksesorisProjectBanner />
+  </div>
+
+  <!-- Standard Products Catalog -->
+  <div v-else class="space-y-12 pb-24 font-sans">
     <!-- Header Banner with Full Screen Height -->
     <section class="relative bg-slate-950 text-white h-screen h-[100dvh] min-h-[600px] flex items-center justify-center overflow-hidden">
       <!-- Background Image -->
