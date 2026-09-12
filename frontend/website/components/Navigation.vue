@@ -54,8 +54,13 @@ const produkCategories = [
       { name: 'Atap', href: '/produk-roofing-wailling-atap' },
       { name: 'Genteng', href: '/products?cat=genteng' },
       { name: 'Aksesoris', href: '/products?cat=aksesoris' },
-      { name: 'Kerangka Green House', href: '/products?cat=greenhouse' },
-      { name: 'Spring Clip', href: '/products?cat=springclip' }
+    ]
+  },
+    {
+    title: 'Kerangka Green House',
+    href: '/products?cat=greenhouse',
+    items: [
+      { name: 'Spring Clip', href: '/products?cat=springclip' },
     ]
   },
   {
