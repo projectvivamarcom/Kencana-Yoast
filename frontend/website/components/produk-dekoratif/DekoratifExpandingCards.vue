@@ -6,39 +6,83 @@ import { useDekoratifProducts } from '~/composables/useDekoratifProducts'
 const { projectItems } = useDekoratifProducts()
 const activeId = ref('ceiling')
 
+let hoverTimer: ReturnType<typeof setTimeout> | null = null
+
+const handleMouseEnter = (id: string) => {
+  if (hoverTimer) clearTimeout(hoverTimer)
+  hoverTimer = setTimeout(() => {
+    activeId.value = id
+  }, 100)
+}
+
+const handleMouseLeave = () => {
+  if (hoverTimer) clearTimeout(hoverTimer)
+}
+
 const selectCard = (id: string) => {
+  if (hoverTimer) clearTimeout(hoverTimer)
   activeId.value = id
+}
+
+const onKeydown = (e: KeyboardEvent, id: string) => {
+  if (e.key === 'Enter' || e.key === ' ') {
+    e.preventDefault()
+    selectCard(id)
+  }
 }
 </script>
 
 <template>
-  <section class="w-full bg-[#F9F9F9] py-8 sm:py-12 lg:py-16">
+  <section class="w-full bg-[#F9F9F9] py-12 sm:py-16 lg:py-20">
     <div class="w-full max-w-[1240px] mx-auto px-4 sm:px-6">
-      
+
+      <!-- Section Header -->
+      <div class="mb-8 sm:mb-10 max-w-2xl">
+        <span class="inline-block text-red-600 text-xs sm:text-sm font-semibold tracking-[0.15em] uppercase mb-2">
+          Area Aplikasi
+        </span>
+        <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight mb-3">
+          Solusi Sesuai Kebutuhan Proyek Anda
+        </h2>
+        <p class="text-sm sm:text-base text-slate-500 leading-relaxed">
+          Jelajahi penerapan produk kami di berbagai area — mulai dari plafon, dinding, hingga
+          partisi ruangan, disesuaikan dengan karakteristik dan fungsi masing-masing ruang.
+        </p>
+      </div>
+
       <!-- Desktop Expanding Cards Accordion (Visible on lg and above) -->
-      <div class="hidden lg:flex flex-row items-center justify-center gap-[19px] w-full min-h-[441px]">
+      <div
+        class="hidden lg:flex flex-row items-center justify-center gap-[19px] w-full min-h-[441px]"
+        role="tablist"
+        aria-label="Area aplikasi produk"
+      >
         <div
           v-for="item in projectItems"
           :key="item.id"
           :id="'card-' + item.id"
+          role="tab"
+          tabindex="0"
+          :aria-selected="activeId === item.id"
           @click="selectCard(item.id)"
-          @mouseenter="selectCard(item.id)"
-          class="relative h-[441px] rounded-[30px] overflow-hidden cursor-pointer bg-cover bg-center transition-all duration-700 ease-[cubic-bezier(0.05,0.61,0.41,0.95)]"
+          @mouseenter="handleMouseEnter(item.id)"
+          @mouseleave="handleMouseLeave"
+          @keydown="onKeydown($event, item.id)"
+          class="accordion-item relative h-[441px] rounded-[30px] overflow-hidden cursor-pointer bg-cover bg-center border border-transparent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500/40"
           :class="[
-            activeId === item.id 
-              ? 'flex-1 max-w-[560px] shadow-2xl ring-2 ring-red-500/20' 
-              : 'w-[107px] min-w-[107px] flex-none hover:opacity-95 shadow-md'
+            activeId === item.id
+              ? 'is-active flex-1 shadow-xl ring-2 ring-red-500/20'
+              : 'is-inactive w-[107px] min-w-[107px] flex-none shadow-sm opacity-95 hover:opacity-100'
           ]"
           :style="{ backgroundImage: `url(${item.image})` }"
         >
           <!-- Gradient Shadow Overlay -->
-          <div 
+          <div
             class="absolute inset-0 transition-opacity duration-700"
             :class="activeId === item.id ? 'bg-gradient-to-t from-black/90 via-black/45 to-black/10' : 'bg-gradient-to-t from-black/85 via-black/50 to-black/25'"
           />
 
           <!-- ACTIVE CARD CONTENT -->
-          <div 
+          <div
             v-if="activeId === item.id"
             class="relative z-10 w-full h-full p-6 flex flex-col justify-end items-center text-center animate-fadeIn"
           >
@@ -63,7 +107,7 @@ const selectCard = (id: string) => {
             <!-- Link Button -->
             <NuxtLink
               :to="item.href"
-              class="inline-flex items-center gap-1.5 px-5 py-2 rounded-full bg-[#BC0000] hover:bg-red-700 text-white text-xs font-semibold shadow-lg hover:shadow-red-600/30 transition-all duration-300 transform hover:scale-105"
+              class="inline-flex items-center gap-1.5 px-5 py-2 rounded-full bg-[#BC0000] hover:bg-red-700 text-white text-xs font-semibold shadow-lg hover:shadow-red-600/30 transition-all duration-300 transform hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60"
             >
               <span>Lihat Selengkapnya</span>
               <ArrowRight class="w-3.5 h-3.5" />
@@ -71,13 +115,13 @@ const selectCard = (id: string) => {
           </div>
 
           <!-- INACTIVE CARD RIBBON -->
-          <div 
+          <div
             v-else
             class="relative z-10 w-full h-full py-8 px-2 flex flex-col justify-between items-center select-none"
           >
             <!-- Vertical Text -->
             <div class="flex-1 flex items-center justify-center">
-              <span 
+              <span
                 class="text-white font-bold text-base tracking-wide whitespace-nowrap"
                 style="writing-mode: vertical-rl; transform: rotate(180deg);"
               >
@@ -101,13 +145,17 @@ const selectCard = (id: string) => {
         <div
           v-for="item in projectItems"
           :key="item.id"
+          role="button"
+          tabindex="0"
+          :aria-expanded="activeId === item.id"
           @click="selectCard(item.id)"
-          class="relative rounded-[24px] overflow-hidden bg-cover bg-center transition-all duration-500 shadow-md"
+          @keydown="onKeydown($event, item.id)"
+          class="relative rounded-[24px] overflow-hidden bg-cover bg-center transition-all duration-500 shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500/40"
           :class="activeId === item.id ? 'min-h-[280px] ring-2 ring-red-500' : 'min-h-[120px]'"
           :style="{ backgroundImage: `url(${item.image})` }"
         >
           <!-- Gradient Overlay -->
-          <div 
+          <div
             class="absolute inset-0 transition-opacity duration-300"
             :class="activeId === item.id ? 'bg-gradient-to-t from-black/95 via-black/60 to-black/30' : 'bg-gradient-to-r from-black/85 via-black/60 to-black/30'"
           />
@@ -126,7 +174,7 @@ const selectCard = (id: string) => {
                   {{ item.title }}
                 </h3>
               </div>
-              
+
               <span class="text-xs text-white/60 font-medium">
                 {{ activeId === item.id ? 'Buka' : 'Detail' }}
               </span>
@@ -139,7 +187,7 @@ const selectCard = (id: string) => {
               </p>
               <NuxtLink
                 :to="item.href"
-                class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#BC0000] text-white text-xs font-semibold shadow-md"
+                class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#BC0000] text-white text-xs font-semibold shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60"
               >
                 <span>Lihat Selengkapnya</span>
                 <ArrowRight class="w-3.5 h-3.5" />
@@ -154,6 +202,14 @@ const selectCard = (id: string) => {
 </template>
 
 <style scoped>
+.accordion-item {
+  transition: flex-grow 700ms cubic-bezier(0.05, 0.61, 0.41, 0.95),
+              width 700ms cubic-bezier(0.05, 0.61, 0.41, 0.95),
+              opacity 300ms ease,
+              box-shadow 300ms ease;
+  will-change: flex-grow, width;
+}
+
 @keyframes fadeIn {
   from {
     opacity: 0;

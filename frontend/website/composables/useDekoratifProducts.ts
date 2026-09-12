@@ -4,6 +4,16 @@ export interface DekoratifCategoryCard {
   href: string
   image: string
   alt: string
+  description?: string
+}
+
+export interface DekoratifProjectBanner {
+  title: string
+  tagline?: string
+  description?: string
+  href: string
+  image: string
+  alt: string
 }
 
 export interface DekoratifProjectItem {
@@ -22,33 +32,39 @@ export const useDekoratifProducts = () => {
       title: 'Ceiling',
       href: '/produk-sub-page-dekoratif-ceilling',
       image: '/images/produk-dekoratif/ceiling-3d.webp',
-      alt: 'Produk Ceiling Dekoratif Kencana'
+      alt: 'Produk Ceiling Dekoratif Kencana',
+      description: 'Inovasi plafon gelombang 3D modern dengan durabilitas tinggi dan instalasi presisi.'
     },
     {
       id: 'louvre',
       title: 'Louvre',
       href: '/produk-sub-page-dekoratif-louvre',
       image: '/images/produk-dekoratif/louvre-card.png',
-      alt: 'Produk Louvre Dekoratif Kencana'
+      alt: 'Produk Louvre Dekoratif Kencana',
+      description: 'Sistem kisi ventilasi & fasad elegan untuk sirkulasi udara dan estetika hunian.'
     },
     {
       id: 'pintu',
       title: 'Pintu',
       href: '/produk-sub-dekoratif-pintu',
       image: '/images/produk-dekoratif/pintu-card.png',
-      alt: 'Produk Pintu Dekoratif Kencana'
+      alt: 'Produk Pintu Dekoratif Kencana',
+      description: 'Pintu ruangan & kamar mandi baja ringan inovatif, anti rayap, dan tahan kelembapan.'
     },
     {
       id: 'para-para',
       title: 'Para - para',
       href: '/detail-produk-dekoratif-para-para',
       image: '/images/produk-dekoratif/produk-para-para.png',
-      alt: 'Produk Para-Para Dekoratif Kencana'
+      alt: 'Produk Para-Para Dekoratif Kencana',
+      description: 'Profil kisi arsitektural untuk menciptakan efek garis hidup pada plafon & interior.'
     }
   ]
 
-  const projectBanner = {
+  const projectBanner: DekoratifProjectBanner = {
     title: 'Referensi Proyek',
+    tagline: 'Portofolio & Inspirasi Arsitektur',
+    description: 'Lihat ragam aplikasi nyata produk dekoratif KENCANA® di berbagai proyek hunian, komersial, dan residensial di seluruh Indonesia.',
     href: '/proyek',
     image: '/images/produk-dekoratif/mask-group-referensi.png',
     alt: 'Referensi Proyek Kencana'

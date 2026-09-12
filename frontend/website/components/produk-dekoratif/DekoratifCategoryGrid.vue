@@ -1,21 +1,32 @@
 <script setup lang="ts">
-import { ExternalLink } from 'lucide-vue-next'
+import { ExternalLink, ArrowUpRight } from 'lucide-vue-next'
 import { useDekoratifProducts } from '~/composables/useDekoratifProducts'
 
 const { categoryCards } = useDekoratifProducts()
 </script>
 
 <template>
-  <section class="w-full max-w-[1300px] mx-auto px-4 sm:px-6 lg:px-8 pt-24 sm:pt-28 pb-10">
-    <!-- Breadcrumb Header -->
-    <div class="mb-6 sm:mb-8">
-      <h2 class="text-sm sm:text-base text-slate-500 font-normal tracking-wide">
+  <section class="w-full max-w-[1300px] mx-auto px-4 sm:px-6 lg:px-8 pt-24 sm:pt-28 pb-16">
+    <!-- Breadcrumb -->
+    <div class="mb-4">
+      <nav class="text-sm sm:text-base text-slate-500 font-normal tracking-wide" aria-label="Breadcrumb">
         <NuxtLink to="/produk" class="hover:text-red-600 transition-colors font-medium">
           Produk
         </NuxtLink>
         <span class="mx-2 text-slate-400">/</span>
         <strong class="text-slate-900 font-extrabold">Dekoratif</strong>
-      </h2>
+      </nav>
+    </div>
+
+    <!-- Section Header (Company Profile feel) -->
+    <div class="mb-10 sm:mb-12 max-w-2xl">
+      <h1 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight mb-3">
+        Koleksi Produk Dekoratif
+      </h1>
+      <p class="text-sm sm:text-base text-slate-500 leading-relaxed">
+        Solusi material dekoratif premium untuk kebutuhan proyek interior dan eksterior Anda —
+        dipilih dari standar kualitas terbaik untuk hasil akhir yang tahan lama dan estetik.
+      </p>
     </div>
 
     <!-- 4 Category Cards Grid -->
@@ -24,25 +35,43 @@ const { categoryCards } = useDekoratifProducts()
         v-for="card in categoryCards"
         :key="card.id"
         :to="card.href"
-        class="group relative block w-full h-[360px] sm:h-[380px] lg:h-[420px] rounded-[20px] overflow-hidden shadow-sm hover:shadow-xl transition-all duration-500 bg-white border border-slate-100 hover:-translate-y-1.5"
+        class="group relative block w-full h-[360px] sm:h-[380px] lg:h-[420px] rounded-[20px] overflow-hidden shadow-sm hover:shadow-2xl transition-all duration-500 bg-white border border-slate-100 hover:-translate-y-1.5"
       >
-        <!-- Background Graphic Image -->
-        <div 
+        <!-- Background Image -->
+        <div
           class="absolute inset-0 w-full h-full bg-no-repeat bg-cover bg-center transition-transform duration-700 ease-out group-hover:scale-105"
           :style="{ backgroundImage: `url(${card.image})` }"
         />
 
-        <!-- Top Right External Link Icon Button -->
+        <!-- Gradient overlay for text legibility -->
+        <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent" />
+
+        <!-- Top Right External Link Icon -->
         <div class="absolute top-4 right-4 z-10">
-          <div class="w-9 h-9 rounded-full bg-white/80 backdrop-blur-xs flex items-center justify-center text-slate-600 shadow-sm transition-all duration-300 group-hover:bg-red-600 group-hover:text-white group-hover:scale-110">
+          <div class="w-9 h-9 rounded-full bg-white/85 backdrop-blur-xs flex items-center justify-center text-slate-600 shadow-sm transition-all duration-300 group-hover:bg-red-600 group-hover:text-white group-hover:scale-110">
             <ExternalLink class="w-4 h-4" />
           </div>
         </div>
 
-        <!-- Accessible Hidden Title -->
-        <span class="sr-only">{{ card.title }}</span>
+        <!-- Content: Title + Description + CTA -->
+        <div class="absolute inset-x-0 bottom-0 p-5 sm:p-6 z-10">
+          <h3 class="text-white text-lg sm:text-xl font-bold tracking-tight mb-1.5 drop-shadow-sm">
+            {{ card.title }}
+          </h3>
+          <p
+            v-if="card.description"
+            class="text-white/80 text-sm leading-relaxed line-clamp-2 mb-3"
+          >
+            {{ card.description }}
+          </p>
+          <span
+            class="inline-flex items-center gap-1.5 text-sm font-semibold text-white/90 group-hover:text-white transition-colors"
+          >
+            Lihat Koleksi
+            <ArrowUpRight class="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+          </span>
+        </div>
       </NuxtLink>
     </div>
   </section>
 </template>
-
