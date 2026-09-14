@@ -46,7 +46,7 @@ export const useDekoratifProducts = () => {
     {
       id: 'pintu',
       title: 'Pintu',
-      href: '/produk-sub-dekoratif-pintu',
+      href: '/produk-sub-dekoratif-pintu-classic',
       image: '/images/produk-dekoratif/pintu-card.png',
       alt: 'Produk Pintu Dekoratif Kencana',
       description: 'Pintu ruangan & kamar mandi baja ringan inovatif, anti rayap, dan tahan kelembapan.'

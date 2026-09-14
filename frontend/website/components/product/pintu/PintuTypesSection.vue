@@ -1,0 +1,141 @@
+<script setup lang="ts">
+import { ref, computed } from 'vue'
+import { ArrowUpRight, CheckCircle2 } from 'lucide-vue-next'
+import type { DoorModel } from '~/types/pintu'
+
+const props = withDefaults(
+  defineProps<{
+    doorModels: DoorModel[]
+    categories?: { id: string; label: string }[]
+    title?: string
+    subtitle?: string
+  }>(),
+  {
+    title: 'Tipe & Model Pintu KENCANA®',
+    subtitle: 'Pilihan varian model lengkap berbahan baja ringan Zinium® G550 dengan presisi dan estetika tinggi.',
+    categories: () => [
+      { id: 'all', label: 'Semua Model' }
+    ]
+  }
+)
+
+const emit = defineEmits<{
+  (e: 'selectModel', modelId: string): void
+  (e: 'open-technical-drawing', modelId?: string): void
+  (e: 'openTechnicalDrawing', modelId?: string): void
+}>()
+
+const activeCategory = ref('all')
+
+const filteredModels = computed(() => {
+  if (activeCategory.value === 'all') return props.doorModels
+  return props.doorModels.filter((m) => m.category === activeCategory.value)
+})
+
+const handleSelect = (modelId: string) => {
+  emit('selectModel', modelId)
+  const el = document.getElementById('Spesifikasi')
+  if (el) {
+    el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  }
+}
+</script>
+
+<template>
+  <section id="Tipe" class="w-full py-12 sm:py-16 scroll-mt-28 border-t border-slate-200/80">
+    <div class="max-w-[1246px] mx-auto px-4 sm:px-6 lg:px-8 space-y-8 sm:space-y-10">
+      <!-- Section Header -->
+      <div class="text-center max-w-xl mx-auto space-y-2">
+        <span class="text-[10px] sm:text-xs font-bold uppercase tracking-[0.15em] text-[#B3000B]">
+          Koleksi Resmi KENCANA®
+        </span>
+        <h2 class="text-xl sm:text-2xl md:text-3xl font-bold text-slate-900 tracking-tight">
+          {{ title }}
+        </h2>
+        <p class="text-xs sm:text-sm text-slate-500 leading-relaxed">
+          {{ subtitle }}
+        </p>
+      </div>
+
+      <!-- Filter Tabs -->
+      <div v-if="categories && categories.length > 1" class="flex justify-center items-center gap-2 flex-wrap">
+        <button
+          v-for="cat in categories"
+          :key="cat.id"
+          type="button"
+          @click="activeCategory = cat.id"
+          class="px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all duration-200 cursor-pointer focus:outline-none"
+          :class="[
+            activeCategory === cat.id
+              ? 'bg-[#B3000B] text-white shadow-sm'
+              : 'bg-slate-100 text-slate-600 hover:bg-slate-200 hover:text-slate-900'
+          ]"
+        >
+          {{ cat.label }}
+        </button>
+      </div>
+
+      <!-- Models Grid: 3 columns desktop, 2 tablet, 1 mobile -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8 items-stretch">
+        <div
+          v-for="model in filteredModels"
+          :key="model.id"
+          class="bg-white rounded-2xl border border-slate-200/90 overflow-hidden shadow-xs hover:shadow-md transition-all duration-300 flex flex-col justify-between group hover:-translate-y-1"
+        >
+          <!-- Top: Image Display -->
+          <div class="relative w-full aspect-[3/4] max-h-[340px] bg-gradient-to-b from-slate-50 via-white to-slate-50/50 flex items-center justify-center p-6 border-b border-slate-100 overflow-hidden">
+            <!-- Door Image -->
+            <img
+              :src="model.image"
+              :alt="model.name"
+              class="h-full w-auto object-contain drop-shadow-md group-hover:scale-105 transition-transform duration-300"
+              loading="lazy"
+            />
+          </div>
+
+          <!-- Bottom: Model Info & Actions -->
+          <div class="p-5 sm:p-6 flex-1 flex flex-col justify-between space-y-4">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between">
+                <h3 class="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">
+                  Model {{ model.name }}
+                </h3>
+                <span v-if="model.categoryLabel" class="text-[11px] font-medium text-slate-400 bg-slate-50 px-2 py-0.5 rounded border border-slate-200/60">
+                  {{ model.categoryLabel }}
+                </span>
+              </div>
+
+              <p class="text-xs sm:text-sm text-slate-500 leading-relaxed font-normal">
+                {{ model.description }}
+              </p>
+
+              <!-- Specs list -->
+              <ul v-if="model.specs && model.specs.length" class="pt-2 space-y-1.5 border-t border-slate-100">
+                <li
+                  v-for="(spec, sIdx) in model.specs"
+                  :key="sIdx"
+                  class="text-[11px] sm:text-xs text-slate-600 flex items-center gap-1.5"
+                >
+                  <CheckCircle2 :size="13" class="text-red-600 shrink-0" />
+                  <span>{{ spec }}</span>
+                </li>
+              </ul>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="pt-3 border-t border-slate-100">
+              <button
+                type="button"
+                @click="handleSelect(model.id)"
+                class="w-full py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-[#B3000B] text-white text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors cursor-pointer shadow-xs"
+              >
+                <span>Lihat di Showcase</span>
+                <ArrowUpRight :size="14" />
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</template>
