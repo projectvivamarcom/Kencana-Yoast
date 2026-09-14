@@ -48,6 +48,16 @@ const { projectBanner, preFooterBanner } = useRoofingAksesorisProducts()
       </div>
     </section>
 
+    <!-- Official Red Pre-Footer Banner -->
+    <section class="w-full bg-kencana-red overflow-hidden">
+      <div class="w-full max-w-[1920px] mx-auto">
+        <img
+          :src="preFooterBanner.image"
+          :alt="preFooterBanner.alt"
+          class="w-full h-auto object-cover max-h-[320px] mx-auto select-none"
+          loading="lazy"
+        />
+      </div>
     <!-- Official Pre-Footer Banner (Full Bleed edge-to-edge, zero gaps) -->
     <section class="w-full overflow-hidden leading-none select-none">
       <img
