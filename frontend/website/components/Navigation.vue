@@ -205,7 +205,7 @@ const searchResults = computed(() => {
                 </div>
               </div>
             </div>
-          </div>
+          </div>   
 
           <!-- Perusahaan Dropdown -->
           <div class="relative group" @mouseenter="activeDropdown = 'perusahaan'" @mouseleave="activeDropdown = null">
