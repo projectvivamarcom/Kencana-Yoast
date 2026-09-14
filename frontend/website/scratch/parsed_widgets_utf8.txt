@@ -1,0 +1,452 @@
+﻿=== scratch/hub.html (59 widgets) ===
+Widget 0:
+  Images: ['data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABAAAAADiAQMAAADqECdaAAAABlBMVEUAAAD///+l2Z/dAAAAAXRSTlMAQObYZgAAAAlwSFlzAAAOxAAADsQBlSsOGwAAADJJREFUeNrtwQEBAAAAgiD/r25IQAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAC8G3HiAAFtZWlHAAAAAElFTkSuQmCC', 'https://kencanaindonesia.co.id/wp-content/uploads/2024/08/Logo-Kencana-Ahlinya-Baja-Ringan-1024x226.webp', 'https://kencanaindonesia.co.id/wp-content/uploads/2024/08/Logo-Kencana-Ahlinya-Baja-Ringan-1024x226.webp']
+Widget 1:
+  Images: ['data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABAAAAADiAQMAAADqECdaAAAABlBMVEUAAAD///+l2Z/dAAAAAXRSTlMAQObYZgAAAAlwSFlzAAAOxAAADsQBlSsOGwAAADJJREFUeNrtwQEBAAAAgiD/r25IQAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAC8G3HiAAFtZWlHAAAAAElFTkSuQmCC', 'https://kencanaindonesia.co.id/wp-content/uploads/2024/08/Logo-Kencana-Ahlinya-Baja-Ringan-1024x226.webp', 'https://kencanaindonesia.co.id/wp-content/uploads/2024/08/Logo-Kencana-Ahlinya-Baja-Ringan-1024x226.webp']
+Widget 2:
+  Text: Produk Dekoratif/Arsitektural
+Widget 4:
+  Text: Ceiling
+Widget 5:
+  Text: Roofing &amp; Walling
+Widget 7:
+  Text: Atap
+Widget 8:
+  Text: Kerangka Green House
+Widget 10:
+  Text: Spring Clip
+Widget 11:
+  Text: Struktural
+Widget 13:
+  Text: Rangka Baja Ringan
+Widget 14:
+  Text: Pendukung
+Widget 16:
+  Text: Talang
+Widget 17:
+  Text: Profil Perusahaan
+Widget 19:
+  Text: Sejarah Singkat
+Widget 20:
+  Text: CABANG Kencana
+Widget 25:
+  Text: Produk / Pendukung
+Widget 29:
+  Text: Refrensi Proyek
+Widget 30:
+  Text: /* widget: Expanding Content Cards */ @keyframes uc_expanding_content_cards_elementor_99632fa__item-animation { 0% { opacity: 0; } 100% { opacity: 1; } } #uc_expanding_content_cards_elementor_99632fa .ue_option{ opacity:0; } #uc_expanding_content_cards_elementor_99632fa .uc-entrance-animate { opacity:1; } #uc_expanding_content_cards_elementor_99632fa .uc-entrance-animate { animation: uc_expanding_content_cards_elementor_99632fa__item-animation 0.6s cubic-bezier(0.470, 0.000, 0.745, 0.715) both; } #uc_expanding_content_cards_elementor_99632fa.exp-wrapper { box-sizing: border-box; display: flex; flex-direction: row; justify-content: center; align-items: center; } #uc_expanding_content_cards_elementor_99632fa.exp-wrapper{ width:100%; } #uc_expanding_content_cards_elementor_99632fa.exp-wrapper .ue_options { display: flex; align-items: center; flex-direction: row; justify-content: center; min-width: 200px; width:100%; } #uc_expanding_content_cards_elementor_99632fa.exp-wrapper .ue_options .ue_option { box-sizing: border-box; display: flex; position: relative; overflow: hidden; cursor: pointer; justify-content: center; background-repeat: no-repeat; background-size: cover; } #uc_expanding_content_cards_elementor_99632fa.exp-wrapper .ue_options .ue_option::after{ content: ""; position: absolute; width: 100%; height: 100%; top: 0; left: 0; transition: all .3s; } #uc_expanding_content_cards_elementor_99632fa.exp-wrapper .ue_options .ue_option.active::after{ backdrop-filter: none; -webkit-backdrop-filter: none; } #uc_expanding_content_cards_elementor_99632fa.exp-wrapper .ue_options .ue_option.active { flex-grow: 10000; } #uc_expanding_content_cards_elementor_99632fa.exp-wrapper .ue_options .ue_option:not(.active) { justify-content: center; } #uc_expanding_content_cards_elementor_99632fa.exp-wrapper .ue_options .ue_option .ue_shadow { position: absolute; bottom: 0px; left: 0px; right: 0px; height: 100%; z-index:1; transition: 800ms; } #uc_expanding_content_cards_elementor_99632fa.exp-wrapper .ue_option:not(.active) .ue_label { align-items: center; } #uc_expanding_content_cards_elementor_99632fa.exp-wrapper .ue_options .ue_option .ue_label { display: flex; z-index:2; transition: 0.5s cubic-bezier(0.05, 0.61, 0.41, 0.95); } #uc_expanding_content_cards_elementor_99632fa.exp-wrapper .ue_options .ue_option.active .ue_label{ animation-name: sub-content-fade; } @keyframes sub-content-fade{ 0% {opacity:0;} 80% {opacity:0;} 100% {opacity:1;} } #uc_expanding_content_cards_elementor_99632fa.exp-wrapper .ue_content_link{ width:100% } #uc_expanding_content_cards_elementor_99632fa.exp-wrapper .ue_options .ue_option:not(.active) .ue_content_link{ pointer-events: none; } #uc_expanding_content_cards_elementor_99632fa.exp-wrapper .ue_content_link.ue_content_link--hover-mode{ position: absolute; width: 100%; height: 100%; } #uc_expanding_content_cards_elementor_99632fa.exp-wrapper .ue_option:not(.active) .ue_button { display:none; opacity: 0; text-align:center; } #uc_expanding_content_cards_elementor_99632fa.exp-wrapper .ue_options .ue_option.active .ue_button { opacity: 1; text-align:center; flex-shrink: 0; width: auto; transition:250ms; z-index:2; } #uc_expanding_content_cards_elementor_99632fa.exp-wrapper .ue_options .ue_option.active .ue_label .ue_info > div { left: 0px; width:100%; } #uc_expanding_content_cards_elementor_99632fa.exp-wrapper .ue_options .ue_option:not(.active) .ue_label .ue_info > div { left: 0px; opacity: 0; width: 0px; height: 0px; transition: width 0ms; } #uc_expanding_content_cards_elementor_99632fa.exp-wrapper .ue_options .ue_option .ue_label .ue_info > div { position: relative; transition: 0.5s cubic-bezier(0.05, 0.61, 0.41, 0.95), opacity 0.5s ease-out; } #uc_expanding_content_cards_elementor_99632fa.exp-wrapper .ue_options .ue_option .ue_label .ue_info { display: flex; align-items: center; justify-content: center; } #uc_expanding_content_cards_elementor_99632fa.exp-wrapper .ue_options .ue_option:not(.active) .ue_label .ue_info { margin-left: 0px!important; } #uc_expanding_content_cards_elementor_99632fa.exp-wrapper .ue_options .ue_option:not(.active) .ue_label .ue_info .ue_main { opacity: 1; width: auto; height: auto; writing-mode: vertical-rl; text-orientation: mixed; text-decoration: none; } #uc_expanding_content_cards_elementor_99632fa.exp-wrapper .ue_options .ue_option:not(.active) .ue_label .ue_sub { height:0; margin-top: 0px; } #uc_expanding_content_cards_elementor_99632fa.exp-wrapper .ue_options .ue_option .ue_label .ue_icon { display: flex; flex-shrink: 0; flex-direction: row; justify-content: center; align-items: center; overflow: hidden; transition: 0.5s; } @media screen and (max-width: 520px) { #uc_expanding_content_cards_elementor_99632fa.exp-wrapper .ue_options .ue_option::after{ backdrop-filter: none; -webkit-backdrop-filter: none; } #uc_expanding_content_cards_elementor_99632fa.exp-wrapper .ue_options .active.ue_option::after{ backdrop-filter: none; -webkit-backdrop-filter: none; } #uc_expanding_content_cards_elementor_99632fa.exp-wrapper .ue_options { display: grid; } #uc_expanding_content_cards_elementor_99632fa.exp-wrapper .ue_options .ue_option{ width: 100%; } #uc_expanding_content_cards_elementor_99632fa.exp-wrapper .ue_options .ue_option:not(.active) .ue_label .ue_info { margin-left: 0px!important; } #uc_expanding_content_cards_elementor_99632fa.exp-wrapper .ue_options .ue_option:not(.active) .ue_label .ue_info .ue_main { opacity: 1; width: auto; height: auto; writing-mode: horizontal-tb; text-orientation: mixed; text-decoration: none; transform: rotate(0deg); } #uc_expanding_content_cards_elementor_99632fa.exp-wrapper .ue_options .ue_option:not(.active) .ue_content_link{ pointer-events: auto; } #uc_expanding_content_cards_elementor_99632fa.exp-wrapper .ue_option:not(.active) .ue_button { text-align:center; display: inline-block; opacity: 1; } #uc_expanding_content_cards_elementor_99632fa.exp-wrapper .ue_options .ue_option:not(.active) .ue_label .ue_info > div { opacity:1; width:100%; height:auto; } #uc_expanding_content_cards_elementor_99632fa.exp-wrapper .ue_options .ue_option:not(.active) .ue_label .ue_sub { height:auto; } }
+Widget 31:
+  Images: ['data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAjQAAABTAQMAAACyKw+LAAAABlBMVEUAAAD///+l2Z/dAAAAAXRSTlMAQObYZgAAAAlwSFlzAAAOxAAADsQBlSsOGwAAAB1JREFUWMPtwYEAAAAAw6D5U1/hAFUBAAAAAACvARdYAAEIdGiVAAAAAElFTkSuQmCC', 'https://kencanaindonesia.co.id/wp-content/uploads/2017/04/logo-kencana.png', 'https://kencanaindonesia.co.id/wp-content/uploads/2017/04/logo-kencana.png']
+Widget 32:
+  Text: Dapatkan Update Penawaran Terbaik dengan Berlangganan dibawah ini!
+Widget 34:
+  Text: Dapatkan Update Penawaran Terbaik dengan Berlangganan dibawah ini!
+Widget 36:
+  Text: Kantor Pusat
+Widget 37:
+  Text: PT Kencana Maju Bersama
+Widget 38:
+  Text: JL. Bubutan 127-135 Surabaya 031-9921-0000 0811-3115-8000 [email&#160;protected]
+Widget 39:
+  Text: Temukan Kami di
+Widget 43:
+  Text: Tentang Kami
+Widget 44:
+  Text: Perusahaan Kami Hubungi Halo KENCANA Berita &amp; Acara Cabang KENCANA
+Widget 45:
+  Text: Produk
+Widget 46:
+  Text: Portofolio Proyek Estimasi Biaya
+Widget 47:
+  Text: Lainnya
+Widget 48:
+  Text: FAQs
+Widget 49:
+  Text: Belanja sekarang di
+Widget 50:
+  Images: ['data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAbAAAAFEAQMAAAB8g/lmAAAABlBMVEUAAAD///+l2Z/dAAAAAXRSTlMAQObYZgAAAAlwSFlzAAAOxAAADsQBlSsOGwAAAChJREFUeNrtwTEBAAAAwqD1T+1vBqAAAAAAAAAAAAAAAAAAAAAAAHgDRZwAAdYBw8QAAAAASUVORK5CYII=', 'https://kencanaindonesia.co.id/wp-content/uploads/2017/04/Kencana-Store-1-1.png', 'https://kencanaindonesia.co.id/wp-content/uploads/2017/04/Kencana-Store-1-1.png']
+Widget 51:
+  Text: Copyright ⌐ 2025 KENCANA« , All rights reserved.
+Widget 53:
+  Text: Customer Service
+Widget 55:
+  Text: Terms &amp; Conditions
+Widget 56:
+  Text: Privacy Policy
+Widget 57:
+  Text: Tanya MiCan! &times;
+  Images: ['data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABDgAAAQ4AQMAAADW3v7MAAAABlBMVEUAAAD///+l2Z/dAAAAAXRSTlMAQObYZgAAAAlwSFlzAAAOxAAADsQBlSsOGwAAAKVJREFUeNrtwTEBAAAAwqD1T20JT6AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAeBo93gABvA+tzQAAAABJRU5ErkJggg==', 'https://kencanaindonesia.co.id/wp-content/uploads/2026/06/mican_001.webp', 'https://kencanaindonesia.co.id/wp-content/uploads/2026/06/mican_001.webp']
+Widget 58:
+  Text: [wd_asp id=1]
+=== scratch/talang.html (93 widgets) ===
+Widget 0:
+  Images: ['data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABAAAAADiAQMAAADqECdaAAAABlBMVEUAAAD///+l2Z/dAAAAAXRSTlMAQObYZgAAAAlwSFlzAAAOxAAADsQBlSsOGwAAADJJREFUeNrtwQEBAAAAgiD/r25IQAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAC8G3HiAAFtZWlHAAAAAElFTkSuQmCC', 'https://kencanaindonesia.co.id/wp-content/uploads/2025/07/Logo-Kencana-Ahlinya-Baja-Ringan-putih-1024x226.webp', 'https://kencanaindonesia.co.id/wp-content/uploads/2025/07/Logo-Kencana-Ahlinya-Baja-Ringan-putih-1024x226.webp']
+Widget 1:
+  Images: ['data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABAAAAADiAQMAAADqECdaAAAABlBMVEUAAAD///+l2Z/dAAAAAXRSTlMAQObYZgAAAAlwSFlzAAAOxAAADsQBlSsOGwAAADJJREFUeNrtwQEBAAAAgiD/r25IQAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAC8G3HiAAFtZWlHAAAAAElFTkSuQmCC', 'https://kencanaindonesia.co.id/wp-content/uploads/2024/08/Logo-Kencana-Ahlinya-Baja-Ringan-1024x226.webp', 'https://kencanaindonesia.co.id/wp-content/uploads/2024/08/Logo-Kencana-Ahlinya-Baja-Ringan-1024x226.webp']
+Widget 2:
+  Text: Produk Dekoratif/Arsitektural
+Widget 4:
+  Text: Ceiling
+Widget 5:
+  Text: Roofing &amp; Walling
+Widget 7:
+  Text: Atap
+Widget 8:
+  Text: Kerangka Green House
+Widget 10:
+  Text: Spring Clip
+Widget 11:
+  Text: Struktural
+Widget 13:
+  Text: Rangka Baja Ringan
+Widget 14:
+  Text: Pendukung
+Widget 16:
+  Text: Talang
+Widget 17:
+  Text: Profil Perusahaan
+Widget 19:
+  Text: Sejarah Singkat
+Widget 20:
+  Text: CABANG Kencana
+Widget 25:
+  Text: Produk / Pendukung / Talang System
+Widget 26:
+  Text: Talang System
+Widget 27:
+  Text: Talang System
+Widget 28:
+  Text: Talang merupakan bagian dari sistem pembuangan air suatu bangunan. Produk ini berupa palung atau saluran yang membentang di sekeliling atap. Fungsinya mengumpulkan limpasan air hujan dari atap kemudian menyalurkannya ke pipa bawah air hujan yang dialirkan ke sistem drainase.
+Widget 29:
+  Text: Talang
+Widget 30:
+  Text: Palung atau saluran yang membentang di sekeliling atap, dan mengumpulkan limpasan air hujan dari atap
+Widget 31:
+  Text: Downpipe
+Widget 32:
+  Text: Menciptakan jalur bagi air untuk mengalir dari selokan ke tanah
+Widget 33:
+  Text: Support Downpipe
+Widget 34:
+  Text: Penghubung antara talang dan downpipe
+Widget 35:
+  Text: Elbow
+Widget 36:
+  Text: Menggunakan elbow berbentuk L akan membuat fluida mengalir dengan lancar dan sesuai keinginan.
+Widget 37:
+  Text: Hanger
+Widget 38:
+  Text: Komponen untuk memasang / mengunci talang pada purlin
+Widget 39:
+  Text: Endcap
+Widget 40:
+  Text: Penutup talang dibagian ujung kanan dan ujung kiri
+Widget 41:
+  Images: ['data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==', 'https://kencanaindonesia.co.id/wp-content/uploads/2026/05/Group-48097049.png']
+Widget 42:
+  Images: ['data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAloAAAHsAQMAAAAw7pFcAAAABlBMVEUAAAD///+l2Z/dAAAAAXRSTlMAQObYZgAAAAlwSFlzAAAOxAAADsQBlSsOGwAAADtJREFUeNrtwQENAAAAwqD3T20PBxQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB8GpP8AAFM/ZtvAAAAAElFTkSuQmCC', 'https://kencanaindonesia.co.id/wp-content/uploads/2026/05/Group-48097050.png', 'https://kencanaindonesia.co.id/wp-content/uploads/2026/05/Group-48097050.png']
+Widget 43:
+  Images: ['data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAboAAAHsAQMAAACe7vosAAAABlBMVEUAAAD///+l2Z/dAAAAAXRSTlMAQObYZgAAAAlwSFlzAAAOxAAADsQBlSsOGwAAADJJREFUeNrtwQENAAAAwqD3T20ON6AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD+DG2MAAGRNje6AAAAAElFTkSuQmCC', 'https://kencanaindonesia.co.id/wp-content/uploads/2026/05/Group-48097051.png', 'https://kencanaindonesia.co.id/wp-content/uploads/2026/05/Group-48097051.png']
+Widget 44:
+  Images: ['data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAloAAAHsAQMAAAAw7pFcAAAABlBMVEUAAAD///+l2Z/dAAAAAXRSTlMAQObYZgAAAAlwSFlzAAAOxAAADsQBlSsOGwAAADtJREFUeNrtwQENAAAAwqD3T20PBxQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB8GpP8AAFM/ZtvAAAAAElFTkSuQmCC', 'https://kencanaindonesia.co.id/wp-content/uploads/2026/05/Group-48097052.png', 'https://kencanaindonesia.co.id/wp-content/uploads/2026/05/Group-48097052.png']
+Widget 45:
+  Images: ['data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAa4AAAHsAQMAAACwq9u+AAAABlBMVEUAAAD///+l2Z/dAAAAAXRSTlMAQObYZgAAAAlwSFlzAAAOxAAADsQBlSsOGwAAADFJREFUeNrtwQENAAAAwqD3T20PBxQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwL8BabQAAW0KNDIAAAAASUVORK5CYII=', 'https://kencanaindonesia.co.id/wp-content/uploads/2026/05/Group-48097053.png', 'https://kencanaindonesia.co.id/wp-content/uploads/2026/05/Group-48097053.png']
+Widget 46:
+  Images: ['data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAUoAAAHsAQMAAACOona1AAAABlBMVEUAAAD///+l2Z/dAAAAAXRSTlMAQObYZgAAAAlwSFlzAAAOxAAADsQBlSsOGwAAACpJREFUeNrtwQEBAAAAgiD/r25IQAEAAAAAAAAAAAAAAAAAAAAAAAAA8G5SpAAB0d7BCgAAAABJRU5ErkJggg==', 'https://kencanaindonesia.co.id/wp-content/uploads/2026/05/Group-48097054.png', 'https://kencanaindonesia.co.id/wp-content/uploads/2026/05/Group-48097054.png']
+Widget 47:
+  Images: ['data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAB4AAAAVfAQMAAABhm2dWAAAABlBMVEUAAAD///+l2Z/dAAAAAXRSTlMAQObYZgAAAAlwSFlzAAAOxAAADsQBlSsOGwAAAVhJREFUeNrtwTEBAAAAwqD1T20LL6AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAuBg66AAGMmt1MAAAAAElFTkSuQmCC', 'https://kencanaindonesia.co.id/wp-content/uploads/2026/05/section-talang-scaled.png', 'https://kencanaindonesia.co.id/wp-content/uploads/2026/05/section-talang-scaled.png']
+Widget 48:
+  Text: Memiliki berat yang ringan, talang air bahan aluminium memudahkan pemasangan
+Widget 49:
+  Text: Gambar Teknis
+Widget 50:
+  Text: Spesifikasi
+Widget 51:
+  Text: Fitur &amp; Keunggulan
+Widget 52:
+  Text: Tipe
+Widget 53:
+  Text: Aksesori &amp; Penunjang
+Widget 54:
+  Text: Instalasi
+Widget 55:
+  Text: Spesifikasi
+Widget 56:
+  Images: ['data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAB4AAAADQAQMAAADcRe78AAAABlBMVEUAAAD///+l2Z/dAAAAAXRSTlMAQObYZgAAAAlwSFlzAAAOxAAADsQBlSsOGwAAAEdJREFUeNrtwTEBAAAAwqD1T20JT6AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADgZ8PQAAF/bmmQAAAAAElFTkSuQmCC', 'https://kencanaindonesia.co.id/wp-content/uploads/2025/03/Group-48096234-3.png', 'https://kencanaindonesia.co.id/wp-content/uploads/2025/03/Group-48096234-3.png']
+Widget 57:
+  Images: ['data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAzMAAAPcAQMAAABPd3eiAAAABlBMVEUAAAD///+l2Z/dAAAAAXRSTlMAQObYZgAAAAlwSFlzAAAOxAAADsQBlSsOGwAAAHpJREFUeNrtwTEBAAAAwqD1T20IX6AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADgN5FvAAEO7/JEAAAAAElFTkSuQmCC', 'https://kencanaindonesia.co.id/wp-content/uploads/2025/04/talang-3.png', 'https://kencanaindonesia.co.id/wp-content/uploads/2025/04/talang-3.png']
+Widget 58:
+  Images: ['data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAA9QAAASoAQMAAADPXRDzAAAABlBMVEUAAAD///+l2Z/dAAAAAXRSTlMAQObYZgAAAAlwSFlzAAAOxAAADsQBlSsOGwAAAKVJREFUeNrtwQEBAAAAgiD/r25IQAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAfBhBfgABhSUIIwAAAABJRU5ErkJggg==', 'https://kencanaindonesia.co.id/wp-content/uploads/2025/05/Group-48096485-3.png', 'https://kencanaindonesia.co.id/wp-content/uploads/2025/05/Group-48096485-3.png']
+Widget 59:
+  Text: Warna
+Widget 60:
+  Images: ['data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAASwAAADYAQMAAABrx0yNAAAABlBMVEUAAAD///+l2Z/dAAAAAXRSTlMAQObYZgAAAAlwSFlzAAAOxAAADsQBlSsOGwAAAB9JREFUaN7twQENAAAAwqD3T20ON6AAAAAAAAAAAD4MIOgAAUOER7IAAAAASUVORK5CYII=', 'https://kencanaindonesia.co.id/wp-content/uploads/2025/07/Mask-group-1-5-300x216.png', 'https://kencanaindonesia.co.id/wp-content/uploads/2025/07/Mask-group-1-5-300x216.png']
+Widget 61:
+  Text: Fitur &amp; Keunggulan
+Widget 62:
+  Images: ['data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAB4AAAANLAQMAAACaDBLhAAAABlBMVEUAAAD///+l2Z/dAAAAAXRSTlMAQObYZgAAAAlwSFlzAAAOxAAADsQBlSsOGwAAANxJREFUeNrtwTEBAAAAwqD1T20MH6AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgIMBGcgAAa8JvqoAAAAASUVORK5CYII=', 'https://kencanaindonesia.co.id/wp-content/uploads/2025/05/Group-48096616-scaled.png', 'https://kencanaindonesia.co.id/wp-content/uploads/2025/05/Group-48096616-scaled.png']
+Widget 63:
+  Text: Instalasi
+Widget 65:
+  Images: ['data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAjQAAABTAQMAAACyKw+LAAAABlBMVEUAAAD///+l2Z/dAAAAAXRSTlMAQObYZgAAAAlwSFlzAAAOxAAADsQBlSsOGwAAAB1JREFUWMPtwYEAAAAAw6D5U1/hAFUBAAAAAACvARdYAAEIdGiVAAAAAElFTkSuQmCC', 'https://kencanaindonesia.co.id/wp-content/uploads/2017/04/logo-kencana.png', 'https://kencanaindonesia.co.id/wp-content/uploads/2017/04/logo-kencana.png']
+Widget 66:
+  Text: Dapatkan Update Penawaran Terbaik dengan Berlangganan dibawah ini!
+Widget 68:
+  Text: Dapatkan Update Penawaran Terbaik dengan Berlangganan dibawah ini!
+Widget 70:
+  Text: Kantor Pusat
+Widget 71:
+  Text: PT Kencana Maju Bersama
+Widget 72:
+  Text: JL. Bubutan 127-135 Surabaya 031-9921-0000 0811-3115-8000 [email&#160;protected]
+Widget 73:
+  Text: Temukan Kami di
+Widget 77:
+  Text: Tentang Kami
+Widget 78:
+  Text: Perusahaan Kami Hubungi Halo KENCANA Berita &amp; Acara Cabang KENCANA
+Widget 79:
+  Text: Produk
+Widget 80:
+  Text: Portofolio Proyek Estimasi Biaya
+Widget 81:
+  Text: Lainnya
+Widget 82:
+  Text: FAQs
+Widget 83:
+  Text: Belanja sekarang di
+Widget 84:
+  Images: ['data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAbAAAAFEAQMAAAB8g/lmAAAABlBMVEUAAAD///+l2Z/dAAAAAXRSTlMAQObYZgAAAAlwSFlzAAAOxAAADsQBlSsOGwAAAChJREFUeNrtwTEBAAAAwqD1T+1vBqAAAAAAAAAAAAAAAAAAAAAAAHgDRZwAAdYBw8QAAAAASUVORK5CYII=', 'https://kencanaindonesia.co.id/wp-content/uploads/2017/04/Kencana-Store-1-1.png', 'https://kencanaindonesia.co.id/wp-content/uploads/2017/04/Kencana-Store-1-1.png']
+Widget 85:
+  Text: Copyright ⌐ 2025 KENCANA« , All rights reserved.
+Widget 87:
+  Text: Customer Service
+Widget 89:
+  Text: Terms &amp; Conditions
+Widget 90:
+  Text: Privacy Policy
+Widget 91:
+  Text: Tanya MiCan! &times;
+  Images: ['data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABDgAAAQ4AQMAAADW3v7MAAAABlBMVEUAAAD///+l2Z/dAAAAAXRSTlMAQObYZgAAAAlwSFlzAAAOxAAADsQBlSsOGwAAAKVJREFUeNrtwTEBAAAAwqD1T20JT6AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAeBo93gABvA+tzQAAAABJRU5ErkJggg==', 'https://kencanaindonesia.co.id/wp-content/uploads/2026/06/mican_001.webp', 'https://kencanaindonesia.co.id/wp-content/uploads/2026/06/mican_001.webp']
+Widget 92:
+  Text: [wd_asp id=1]
+=== scratch/baut.html (74 widgets) ===
+Widget 0:
+  Images: ['data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABAAAAADiAQMAAADqECdaAAAABlBMVEUAAAD///+l2Z/dAAAAAXRSTlMAQObYZgAAAAlwSFlzAAAOxAAADsQBlSsOGwAAADJJREFUeNrtwQEBAAAAgiD/r25IQAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAC8G3HiAAFtZWlHAAAAAElFTkSuQmCC', 'https://kencanaindonesia.co.id/wp-content/uploads/2025/07/Logo-Kencana-Ahlinya-Baja-Ringan-putih-1024x226.webp', 'https://kencanaindonesia.co.id/wp-content/uploads/2025/07/Logo-Kencana-Ahlinya-Baja-Ringan-putih-1024x226.webp']
+Widget 1:
+  Images: ['data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABAAAAADiAQMAAADqECdaAAAABlBMVEUAAAD///+l2Z/dAAAAAXRSTlMAQObYZgAAAAlwSFlzAAAOxAAADsQBlSsOGwAAADJJREFUeNrtwQEBAAAAgiD/r25IQAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAC8G3HiAAFtZWlHAAAAAElFTkSuQmCC', 'https://kencanaindonesia.co.id/wp-content/uploads/2024/08/Logo-Kencana-Ahlinya-Baja-Ringan-1024x226.webp', 'https://kencanaindonesia.co.id/wp-content/uploads/2024/08/Logo-Kencana-Ahlinya-Baja-Ringan-1024x226.webp']
+Widget 2:
+  Text: Produk Dekoratif/Arsitektural
+Widget 4:
+  Text: Ceiling
+Widget 5:
+  Text: Roofing &amp; Walling
+Widget 7:
+  Text: Atap
+Widget 8:
+  Text: Kerangka Green House
+Widget 10:
+  Text: Spring Clip
+Widget 11:
+  Text: Struktural
+Widget 13:
+  Text: Rangka Baja Ringan
+Widget 14:
+  Text: Pendukung
+Widget 16:
+  Text: Talang
+Widget 17:
+  Text: Profil Perusahaan
+Widget 19:
+  Text: Sejarah Singkat
+Widget 20:
+  Text: CABANG Kencana
+Widget 25:
+  Text: Produk / Pendukung / Baut
+Widget 26:
+  Text: Baut
+Widget 27:
+  Text: Baut
+Widget 28:
+  Text: KENCANA juga menyediakan baut SDS dan Waferhead dengan daya cengkeram kuat untuk mengikat material tipis tanpa merusak permukaan.
+Widget 29:
+  Text: Dirancang sedemikian rupa dengan lebar tidak sampai setengah meter, membuat atap ini mudah dipasang
+Widget 30:
+  Text: Gambar Teknis
+Widget 31:
+  Text: Spesifikasi
+Widget 32:
+  Text: Fitur &amp; Keunggulan
+Widget 33:
+  Text: Tipe
+Widget 34:
+  Text: Aksesori &amp; Penunjang
+Widget 35:
+  Text: Instalasi
+Widget 36:
+  Text: Spesifikasi
+Widget 37:
+  Images: ['data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==', 'https://kencanaindonesia.co.id/wp-content/uploads/2025/06/spesifikasi-2-scaled.png']
+Widget 38:
+  Images: ['https://kencanaindonesia.co.id/wp-content/uploads/2025/05/Spring-Clip.glb']
+Widget 39:
+  Images: ['data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABdwAAAIoAQMAAABJX7umAAAABlBMVEUAAAD///+l2Z/dAAAAAXRSTlMAQObYZgAAAAlwSFlzAAAOxAAADsQBlSsOGwAAAHxJREFUeNrtwTEBAAAAwqD1T20KP6AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAL4Gl5cAAThnmmYAAAAASUVORK5CYII=', 'https://kencanaindonesia.co.id/wp-content/uploads/2025/05/Group-48096299-1-2.png', 'https://kencanaindonesia.co.id/wp-content/uploads/2025/05/Group-48096299-1-2.png']
+Widget 40:
+  Text: Warna
+Widget 41:
+  Images: ['data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAASwAAADYAQMAAABrx0yNAAAABlBMVEUAAAD///+l2Z/dAAAAAXRSTlMAQObYZgAAAAlwSFlzAAAOxAAADsQBlSsOGwAAAB9JREFUaN7twQENAAAAwqD3T20ON6AAAAAAAAAAAD4MIOgAAUOER7IAAAAASUVORK5CYII=', 'https://kencanaindonesia.co.id/wp-content/uploads/2025/07/Mask-group-1-5-300x216.png', 'https://kencanaindonesia.co.id/wp-content/uploads/2025/07/Mask-group-1-5-300x216.png']
+Widget 42:
+  Text: Fitur &amp; Keunggulan
+Widget 43:
+  Images: ['data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAB4AAAANKAQMAAABRUMFEAAAABlBMVEUAAAD///+l2Z/dAAAAAXRSTlMAQObYZgAAAAlwSFlzAAAOxAAADsQBlSsOGwAAANxJREFUeNrtwTEBAAAAwqD1T20ND6AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA4MEAGNcAAVDn73kAAAAASUVORK5CYII=', 'https://kencanaindonesia.co.id/wp-content/uploads/2025/05/Group-48096521-scaled.png', 'https://kencanaindonesia.co.id/wp-content/uploads/2025/05/Group-48096521-scaled.png']
+Widget 44:
+  Text: Instalasi
+Widget 46:
+  Images: ['data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAjQAAABTAQMAAACyKw+LAAAABlBMVEUAAAD///+l2Z/dAAAAAXRSTlMAQObYZgAAAAlwSFlzAAAOxAAADsQBlSsOGwAAAB1JREFUWMPtwYEAAAAAw6D5U1/hAFUBAAAAAACvARdYAAEIdGiVAAAAAElFTkSuQmCC', 'https://kencanaindonesia.co.id/wp-content/uploads/2017/04/logo-kencana.png', 'https://kencanaindonesia.co.id/wp-content/uploads/2017/04/logo-kencana.png']
+Widget 47:
+  Text: Dapatkan Update Penawaran Terbaik dengan Berlangganan dibawah ini!
+Widget 49:
+  Text: Dapatkan Update Penawaran Terbaik dengan Berlangganan dibawah ini!
+Widget 51:
+  Text: Kantor Pusat
+Widget 52:
+  Text: PT Kencana Maju Bersama
+Widget 53:
+  Text: JL. Bubutan 127-135 Surabaya 031-9921-0000 0811-3115-8000 [email&#160;protected]
+Widget 54:
+  Text: Temukan Kami di
+Widget 58:
+  Text: Tentang Kami
+Widget 59:
+  Text: Perusahaan Kami Hubungi Halo KENCANA Berita &amp; Acara Cabang KENCANA
+Widget 60:
+  Text: Produk
+Widget 61:
+  Text: Portofolio Proyek Estimasi Biaya
+Widget 62:
+  Text: Lainnya
+Widget 63:
+  Text: FAQs
+Widget 64:
+  Text: Belanja sekarang di
+Widget 65:
+  Images: ['data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAbAAAAFEAQMAAAB8g/lmAAAABlBMVEUAAAD///+l2Z/dAAAAAXRSTlMAQObYZgAAAAlwSFlzAAAOxAAADsQBlSsOGwAAAChJREFUeNrtwTEBAAAAwqD1T+1vBqAAAAAAAAAAAAAAAAAAAAAAAHgDRZwAAdYBw8QAAAAASUVORK5CYII=', 'https://kencanaindonesia.co.id/wp-content/uploads/2017/04/Kencana-Store-1-1.png', 'https://kencanaindonesia.co.id/wp-content/uploads/2017/04/Kencana-Store-1-1.png']
+Widget 66:
+  Text: Copyright ⌐ 2025 KENCANA« , All rights reserved.
+Widget 68:
+  Text: Customer Service
+Widget 70:
+  Text: Terms &amp; Conditions
+Widget 71:
+  Text: Privacy Policy
+Widget 72:
+  Text: Tanya MiCan! &times;
+  Images: ['data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABDgAAAQ4AQMAAADW3v7MAAAABlBMVEUAAAD///+l2Z/dAAAAAXRSTlMAQObYZgAAAAlwSFlzAAAOxAAADsQBlSsOGwAAAKVJREFUeNrtwTEBAAAAwqD1T20JT6AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAeBo93gABvA+tzQAAAABJRU5ErkJggg==', 'https://kencanaindonesia.co.id/wp-content/uploads/2026/06/mican_001.webp', 'https://kencanaindonesia.co.id/wp-content/uploads/2026/06/mican_001.webp']
+Widget 73:
+  Text: [wd_asp id=1]
+=== scratch/insulasi.html (70 widgets) ===
+Widget 0:
+  Images: ['data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABAAAAADiAQMAAADqECdaAAAABlBMVEUAAAD///+l2Z/dAAAAAXRSTlMAQObYZgAAAAlwSFlzAAAOxAAADsQBlSsOGwAAADJJREFUeNrtwQEBAAAAgiD/r25IQAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAC8G3HiAAFtZWlHAAAAAElFTkSuQmCC', 'https://kencanaindonesia.co.id/wp-content/uploads/2025/07/Logo-Kencana-Ahlinya-Baja-Ringan-putih-1024x226.webp', 'https://kencanaindonesia.co.id/wp-content/uploads/2025/07/Logo-Kencana-Ahlinya-Baja-Ringan-putih-1024x226.webp']
+Widget 1:
+  Images: ['data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABAAAAADiAQMAAADqECdaAAAABlBMVEUAAAD///+l2Z/dAAAAAXRSTlMAQObYZgAAAAlwSFlzAAAOxAAADsQBlSsOGwAAADJJREFUeNrtwQEBAAAAgiD/r25IQAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAC8G3HiAAFtZWlHAAAAAElFTkSuQmCC', 'https://kencanaindonesia.co.id/wp-content/uploads/2024/08/Logo-Kencana-Ahlinya-Baja-Ringan-1024x226.webp', 'https://kencanaindonesia.co.id/wp-content/uploads/2024/08/Logo-Kencana-Ahlinya-Baja-Ringan-1024x226.webp']
+Widget 2:
+  Text: Produk Dekoratif/Arsitektural
+Widget 4:
+  Text: Ceiling
+Widget 5:
+  Text: Roofing &amp; Walling
+Widget 7:
+  Text: Atap
+Widget 8:
+  Text: Kerangka Green House
+Widget 10:
+  Text: Spring Clip
+Widget 11:
+  Text: Struktural
+Widget 13:
+  Text: Rangka Baja Ringan
+Widget 14:
+  Text: Pendukung
+Widget 16:
+  Text: Talang
+Widget 17:
+  Text: Profil Perusahaan
+Widget 19:
+  Text: Sejarah Singkat
+Widget 20:
+  Text: CABANG Kencana
+Widget 25:
+  Text: Produk / Pendukung / Bubble Insulation
+Widget 26:
+  Text: Bubble Insulation
+Widget 27:
+  Text: Bubble Insulation
+Widget 28:
+  Text: Bubble Insulation KENCANA dirancang dengan teknologi canggih, terdiri dari ribuan kantong udara yang terperangkap di antara dua lapisan reflective foil berkualitas tinggi, sehingga efektif menghalangi perpindahan panas.. Dengan R-Value hingga 15.4 dan kemampuan mengurangi suhu hingga 20░C-30░C, insulasi ini menjadi pilihan ideal untuk meningkatkan efisiensi pendinginan dan kenyamanan ruangan.
+Widget 29:
+  Text: Tingkatkan efisiensi termal bangunan Anda dengan Bubble Insulation KENCANA û Pilihan cerdas untuk kenyamanan maksimal!
+Widget 30:
+  Text: Gambar Teknis
+Widget 31:
+  Text: Spesifikasi
+Widget 32:
+  Text: Fitur &amp; Keunggulan
+Widget 33:
+  Text: Tipe
+Widget 34:
+  Text: Aksesori &amp; Penunjang
+Widget 35:
+  Text: Instalasi
+Widget 36:
+  Text: Spesifikasi
+Widget 37:
+  Images: ['data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==', 'https://kencanaindonesia.co.id/wp-content/uploads/2025/08/Group-48097000.png']
+Widget 38:
+  Text: Fitur &amp; Keunggulan
+Widget 39:
+  Images: ['data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABDgAAAJlAQMAAAAFHtDfAAAABlBMVEUAAAD///+l2Z/dAAAAAXRSTlMAQObYZgAAAAlwSFlzAAAOxAAADsQBlSsOGwAAAGhJREFUeNrtwYEAAAAAw6D5Ux/hAlUBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADPAEW3AAHEiDvUAAAAAElFTkSuQmCC', 'https://kencanaindonesia.co.id/wp-content/uploads/2025/05/Group-48096827-scaled.png', 'https://kencanaindonesia.co.id/wp-content/uploads/2025/05/Group-48096827-scaled.png']
+Widget 40:
+  Text: Instalasi
+Widget 42:
+  Images: ['data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAjQAAABTAQMAAACyKw+LAAAABlBMVEUAAAD///+l2Z/dAAAAAXRSTlMAQObYZgAAAAlwSFlzAAAOxAAADsQBlSsOGwAAAB1JREFUWMPtwYEAAAAAw6D5U1/hAFUBAAAAAACvARdYAAEIdGiVAAAAAElFTkSuQmCC', 'https://kencanaindonesia.co.id/wp-content/uploads/2017/04/logo-kencana.png', 'https://kencanaindonesia.co.id/wp-content/uploads/2017/04/logo-kencana.png']
+Widget 43:
+  Text: Dapatkan Update Penawaran Terbaik dengan Berlangganan dibawah ini!
+Widget 45:
+  Text: Dapatkan Update Penawaran Terbaik dengan Berlangganan dibawah ini!
+Widget 47:
+  Text: Kantor Pusat
+Widget 48:
+  Text: PT Kencana Maju Bersama
+Widget 49:
+  Text: JL. Bubutan 127-135 Surabaya 031-9921-0000 0811-3115-8000 [email&#160;protected]
+Widget 50:
+  Text: Temukan Kami di
+Widget 54:
+  Text: Tentang Kami
+Widget 55:
+  Text: Perusahaan Kami Hubungi Halo KENCANA Berita &amp; Acara Cabang KENCANA
+Widget 56:
+  Text: Produk
+Widget 57:
+  Text: Portofolio Proyek Estimasi Biaya
+Widget 58:
+  Text: Lainnya
+Widget 59:
+  Text: FAQs
+Widget 60:
+  Text: Belanja sekarang di
+Widget 61:
+  Images: ['data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAbAAAAFEAQMAAAB8g/lmAAAABlBMVEUAAAD///+l2Z/dAAAAAXRSTlMAQObYZgAAAAlwSFlzAAAOxAAADsQBlSsOGwAAAChJREFUeNrtwTEBAAAAwqD1T+1vBqAAAAAAAAAAAAAAAAAAAAAAAHgDRZwAAdYBw8QAAAAASUVORK5CYII=', 'https://kencanaindonesia.co.id/wp-content/uploads/2017/04/Kencana-Store-1-1.png', 'https://kencanaindonesia.co.id/wp-content/uploads/2017/04/Kencana-Store-1-1.png']
+Widget 62:
+  Text: Copyright ⌐ 2025 KENCANA« , All rights reserved.
+Widget 64:
+  Text: Customer Service
+Widget 66:
+  Text: Terms &amp; Conditions
+Widget 67:
+  Text: Privacy Policy
+Widget 68:
+  Text: Tanya MiCan! &times;
+  Images: ['data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABDgAAAQ4AQMAAADW3v7MAAAABlBMVEUAAAD///+l2Z/dAAAAAXRSTlMAQObYZgAAAAlwSFlzAAAOxAAADsQBlSsOGwAAAKVJREFUeNrtwTEBAAAAwqD1T20JT6AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAeBo93gABvA+tzQAAAABJRU5ErkJggg==', 'https://kencanaindonesia.co.id/wp-content/uploads/2026/06/mican_001.webp', 'https://kencanaindonesia.co.id/wp-content/uploads/2026/06/mican_001.webp']
+Widget 69:
+  Text: [wd_asp id=1]

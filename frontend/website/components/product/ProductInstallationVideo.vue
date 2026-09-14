@@ -11,7 +11,7 @@ const props = defineProps<{
 const isPlaying = ref(false)
 
 const videoId = computed(() => {
-  const match = props.videoUrl.match(/embed\/([a-zA-Z0-9_-]+)/)
+  const match = props.videoUrl.match(/(?:embed\/|v=|youtu\.be\/)([a-zA-Z0-9_-]+)/)
   return match ? match[1] : ''
 })
 
@@ -19,7 +19,7 @@ const thumbnailSrc = computed(
   () => props.thumbnail || `https://img.youtube.com/vi/${videoId.value}/maxresdefault.jpg`
 )
 
-const embedSrc = computed(() => `${props.videoUrl}?autoplay=1&rel=0&modestbranding=1`)
+const embedSrc = computed(() => `https://www.youtube.com/embed/${videoId.value}?autoplay=1&rel=0&modestbranding=1`)
 
 const defaultSteps = [
   'Ukur dan tandai area plafon sesuai rangka',

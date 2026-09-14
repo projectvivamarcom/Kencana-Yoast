@@ -13,7 +13,7 @@ const props = withDefaults(defineProps<Props>(), {
   title: 'Produk',
   category: 'DEKORATIF',
   parentCategory: 'Dekoratif',
-  bgImage: '/assets/img/Group-ceiling-1-scaled.png',
+  bgImage: '/assets/pintu/pintuhero.png',
   showCta: false
 })
 </script>

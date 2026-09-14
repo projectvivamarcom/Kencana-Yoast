@@ -27,12 +27,10 @@ const toggleDropdown = (name: string) => {
 }
 
 const perusahaanItems = [
-  { name: 'Profil Perusahaan', href: '/about' },
   { name: 'Sejarah Singkat', href: '/about#sejarah' },
   { name: 'Visi & Misi', href: '/about#visi-misi' },
   { name: 'Keunggulan Produk', href: '/about#keunggulan' },
   { name: 'CABANG Kencana', href: '/branches' },
-  { name: 'Karir', href: '/karir' },
   { name: 'KENCANA Store', href: 'https://kencanaindonesia.co.id/kencana-store', external: true }
 ]
 
@@ -43,7 +41,7 @@ const produkCategories = [
     items: [
       { name: 'Ceiling', href: '/produk-sub-page-dekoratif-ceilling' },
       { name: 'Louvre', href: '/produk-sub-page-dekoratif-louvre' },
-      { name: 'Pintu', href: '/produk-sub-dekoratif-pintu' },
+      { name: 'Pintu', href: '/produk-sub-dekoratif-pintu-classic' },
       { name: 'Para - para', href: '/produk-sub-page-dekoratif-para-para' }
     ]
   },
@@ -60,11 +58,12 @@ const produkCategories = [
     title: 'Kerangka Green House',
     href: '/products?cat=greenhouse',
     items: [
-      { name: 'Spring Clip', href: '/products?cat=springclip' },
+      { name: 'Spring Clip', href: '/products?cat=greenhouse' },
     ]
   },
   {
     title: 'Struktural',
+    href: '/produk-struktural-2',
     items: [
       { name: 'Rangka Baja Ringan', href: '/products?cat=rangka-baja-ringan' },
       { name: 'Rangka Baja Berat', href: '/products?cat=rangka-baja-berat' },
@@ -76,6 +75,7 @@ const produkCategories = [
   },
   {
     title: 'Pendukung',
+    href: '/produk-pendukung',
     items: [
       { name: 'Baut', href: '/products?cat=baut' },
       { name: 'Talang', href: '/products?cat=talang' },

@@ -10,8 +10,17 @@ import AksesorisHeroSection from '~/components/roofing-aksesoris/AksesorisHeroSe
 import AksesorisProductGrid from '~/components/roofing-aksesoris/AksesorisProductGrid.vue'
 import AksesorisExpandingCards from '~/components/roofing-aksesoris/AksesorisExpandingCards.vue'
 import AksesorisProjectBanner from '~/components/roofing-aksesoris/AksesorisProjectBanner.vue'
+import GreenhouseProductPage from '~/components/product/greenhouse/GreenhouseProductPage.vue'
+import SubStrukturalPage from '~/components/sub-struktural/SubStrukturalPage.vue'
+import PipaGalvanisPage from '~/components/product/pipa-galvanis/PipaGalvanisPage.vue'
+import TalangProductPage from '~/components/product/pendukung/TalangProductPage.vue'
+import BautProductPage from '~/components/product/pendukung/BautProductPage.vue'
+import InsulasiProductPage from '~/components/product/pendukung/InsulasiProductPage.vue'
+import { useSubStrukturalProducts } from '~/composables/useSubStrukturalProducts'
 
 const route = useRoute()
+const { getCategoryById } = useSubStrukturalProducts()
+
 const isGentengCat = computed(() => {
   const cat = (route.query.cat as string || '').toLowerCase()
   return cat === 'genteng' || cat === 'genteng-metal'
@@ -19,6 +28,55 @@ const isGentengCat = computed(() => {
 const isAksesorisCat = computed(() => {
   const cat = (route.query.cat as string || '').toLowerCase()
   return cat === 'aksesoris' || cat === 'accessories' || cat === 'nok'
+})
+const isGreenhouseCat = computed(() => {
+  const cat = (route.query.cat as string || '').toLowerCase()
+  return cat === 'greenhouse' || cat === 'spring-clip' || cat === 'kerangka-greenhouse'
+})
+
+const strukturalCatMap: Record<string, string> = {
+  'rangka-baja-ringan': 'rangka-baja-ringan',
+  'rangkaatap': 'rangka-baja-ringan',
+  'rangka-atap': 'rangka-baja-ringan',
+  'rangka-baja-berat': 'rangka-baja-berat',
+  'baja-berat': 'rangka-baja-berat',
+  'rangka-partisi': 'rangka-partisi',
+  'partisi': 'rangka-partisi',
+  'rangka-plafon': 'rangka-plafon',
+  'plafon': 'rangka-plafon',
+  'struktural-decking': 'struktural-decking',
+  'decking': 'struktural-decking',
+  'floordeck': 'struktural-decking'
+}
+
+const isPipaGalvanisCat = computed(() => {
+  const cat = (route.query.cat as string || '').toLowerCase()
+  return cat === 'pipa-galvanis' || cat === 'pipa' || cat === 'galvanis'
+})
+
+const isTalangCat = computed(() => {
+  const cat = (route.query.cat as string || '').toLowerCase()
+  return cat === 'talang' || cat === 'talang-system' || cat === 'talang-air'
+})
+
+const isBautCat = computed(() => {
+  const cat = (route.query.cat as string || '').toLowerCase()
+  return cat === 'baut' || cat === 'fastener' || cat === 'fasteners' || cat === 'sds'
+})
+
+const isInsulasiCat = computed(() => {
+  const cat = (route.query.cat as string || '').toLowerCase()
+  return cat === 'insulasi' || cat === 'bubble-insulation' || cat === 'bubble' || cat === 'insulation'
+})
+
+const currentStrukturalCatId = computed(() => {
+  const cat = (route.query.cat as string || '').toLowerCase()
+  return strukturalCatMap[cat] || null
+})
+
+const currentStrukturalCat = computed(() => {
+  if (!currentStrukturalCatId.value) return null
+  return getCategoryById(currentStrukturalCatId.value)
 })
 
 const { products } = useProducts()
@@ -33,6 +91,12 @@ const filteredProducts = computed(() => {
 
 useHead({
   title: computed(() => {
+    if (isTalangCat.value) return 'Detail Produk Pendukung / Talang - Kencana Ahlinya Baja Ringan'
+    if (isBautCat.value) return 'Detail Produk Pendukung / Baut - Kencana Ahlinya Baja Ringan'
+    if (isInsulasiCat.value) return 'Detail Produk Pendukung / Bubble Insulation - Kencana Ahlinya Baja Ringan'
+    if (isPipaGalvanisCat.value) return 'Detail Produk Struktural Pipa Galvanis - Kencana Ahlinya Baja Ringan'
+    if (currentStrukturalCat.value) return `${currentStrukturalCat.value.title} - Kencana Ahlinya Baja Ringan`
+    if (isGreenhouseCat.value) return 'Detail Produk Struktural Green House / Spring Clip - Kencana Ahlinya Baja Ringan'
     if (isGentengCat.value) return 'Sub Produk Roofing & Walling / Genteng - Kencana Ahlinya Baja Ringan'
     if (isAksesorisCat.value) return 'Sub Produk Roofing & Walling / Aksesoris - Kencana Ahlinya Baja Ringan'
     return 'Katalog Produk Baja Ringan & Genteng Metal SNI | Kencana'
@@ -41,6 +105,12 @@ useHead({
     {
       name: 'description',
       content: computed(() => {
+        if (isTalangCat.value) return 'Talang System KENCANA® berbahan Zinium® G300 anti karat: saluran pembuangan air hujan atap lengkap dengan pipa downpipe, elbow, support, dan hanger berstandar SNI.'
+        if (isBautCat.value) return 'Baut SDS (Self Drilling Screw) dan Waferhead KENCANA®: baut pengikat baja ringan, partisi, dan atap bermutu tinggi dengan lapisan anti karat Ruspert berstandar SNI.'
+        if (isInsulasiCat.value) return 'Bubble Insulation KENCANA®: peredam panas dan suara atap berefisiensi tinggi dengan daya pantul 97%, bebas serat kaca fiberglass, menurunkan suhu ruang 5-15°C.'
+        if (isPipaGalvanisCat.value) return 'Pipa Hollow Galvanis KENCANA®. Pipa baja kotak dan bulat berlapis zinc tahan karat untuk konstruksi kanopi, pagar minimalis, dan kerangka arsitektural.'
+        if (currentStrukturalCat.value) return currentStrukturalCat.value.description
+        if (isGreenhouseCat.value) return 'Produk / Struktural Green House / Spring Clip. Spring clip hadir sebagai alat bantu untuk memasang plastik UV atau paranet pada proses pembuatan greenhouse dengan rapi dan kuat dari KENCANA.'
         if (isGentengCat.value) return 'Koleksi genteng metal berstandar SNI (Zinium®) dari KENCANA®. Pilihan genteng metal berpasir alami peredam bising (Genteng Cakra, Genteng Rocky, Genteng Tora-Tora) dan genteng metal klasik (Genteng Klasik).'
         if (isAksesorisCat.value) return 'Koleksi aksesoris atap dan dinding baja ringan KENCANA®. Ragam pilihan nok penutup bubungan (Nok Cropping, Nok Genteng, Nok Bulat, Nok Standar Segitiga, Nok Lengkung, Nok SPC) serta Turbin Ventilator ramah lingkungan.'
         return 'Katalog lengkap baja ringan Kencana Truss, genteng metal pasir, hollow gypsum, dan spandek berstandar SNI 8399:2017 & 4096:2007.'
@@ -51,8 +121,26 @@ useHead({
 </script>
 
 <template>
+  <!-- Render Talang System when query cat=talang is visited -->
+  <TalangProductPage v-if="isTalangCat" />
+
+  <!-- Render Baut & Fasteners when query cat=baut is visited -->
+  <BautProductPage v-else-if="isBautCat" />
+
+  <!-- Render Bubble Insulation when query cat=insulasi is visited -->
+  <InsulasiProductPage v-else-if="isInsulasiCat" />
+
+  <!-- Render Pipa Galvanis Detail experience when query cat=pipa-galvanis is visited -->
+  <PipaGalvanisPage v-else-if="isPipaGalvanisCat" />
+
+  <!-- Render Sub-Struktural experience when query cat=rangka-... is visited -->
+  <SubStrukturalPage v-else-if="currentStrukturalCatId" :category-id="currentStrukturalCatId" />
+
+  <!-- Render Greenhouse Spring Clip experience when query cat=greenhouse is visited -->
+  <GreenhouseProductPage v-else-if="isGreenhouseCat" />
+
   <!-- Render Genteng Subpage experience when query cat=genteng is visited -->
-  <div v-if="isGentengCat" class="min-h-screen bg-slate-50 font-sans">
+  <div v-else-if="isGentengCat" class="min-h-screen bg-slate-50 font-sans">
     <GentengHeroSection />
     <GentengProductGrid />
     <GentengExpandingCards />
