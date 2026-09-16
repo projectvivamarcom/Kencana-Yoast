@@ -28,27 +28,24 @@ const iconMap = [
 </script>
 
 <template>
-  <section id="Fitur&Keunggulan" class="w-full py-8 sm:py-12 scroll-mt-28">
-    <div class="space-y-8 sm:space-y-10">
-      <!-- Section Header: Centered title matching Ceiling & Louvre -->
+  <section id="Fitur&Keunggulan" class="w-full pt-10 sm:pt-14 pb-4 sm:pb-6 scroll-mt-28">
+    <div class="space-y-8 sm:space-y-12">
+      <!-- Section Header: Centered Dark Bold Typography matching live site -->
       <div class="text-center">
-        <span class="text-xs font-bold uppercase tracking-wider text-red-600 mb-1 block">
-          Keunggulan Produk
-        </span>
-        <h2 class="text-xl sm:text-2xl font-bold text-[#8A5B2D] tracking-tight">
+        <h2 class="text-xl sm:text-2xl lg:text-[26px] font-bold text-slate-800 tracking-tight">
           Fitur &amp; Keunggulan
         </h2>
       </div>
 
       <!-- Features Grid: 4 Columns matching proportional clean layout -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-y-8 sm:gap-y-10 gap-x-6 lg:gap-x-10">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-y-8 sm:gap-y-12 gap-x-6 sm:gap-x-10 lg:gap-x-12">
         <div
           v-for="(item, idx) in features"
           :key="item.id"
-          class="flex flex-col items-start space-y-2 group"
+          class="flex flex-col items-start space-y-2 group transition-all duration-200"
         >
-          <!-- Feature Icon -->
-          <div class="w-12 h-12 flex items-center justify-start text-red-600">
+          <!-- Feature Icon: Clean charcoal line art -->
+          <div class="w-12 h-12 flex items-center justify-start text-slate-700">
             <component :is="iconMap[idx]" :size="36" class="stroke-[1.6] group-hover:scale-105 transition-transform duration-200" />
           </div>
 

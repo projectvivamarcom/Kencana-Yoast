@@ -528,7 +528,7 @@ const searchResults = computed(() => {
                 :to="tag === 'Karir' ? '/karir' : tag === 'Kalkulator Baja Ringan' ? '/kalkulator-kencana' : '/products'"
                 @click="isSearchOpen = false"
                 class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-red-50 hover:text-kencana-red text-xs font-semibold text-slate-700 transition-colors"
-              >
+              >  
                 {{ tag }}
               </NuxtLink>
             </div>
