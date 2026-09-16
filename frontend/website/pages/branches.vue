@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { ref, computed, watch, nextTick } from 'vue'
 import { 
   MapPin, 
   Phone, 
@@ -9,7 +9,10 @@ import {
   X, 
   Navigation,
   Globe2,
+  ChevronLeft,
   ChevronRight,
+  ChevronsLeft,
+  ChevronsRight,
   RotateCcw
 } from 'lucide-vue-next'
 import type { Branch } from '~/types'
@@ -30,6 +33,66 @@ definePageMeta({
 
 const branchMapRef = ref<any>(null)
 const mapSectionRef = ref<HTMLElement | null>(null)
+
+// ========== PAGINATION (MAX 5 ITEMS PER PAGE & MAX 5 PAGE BUTTONS) ==========
+const currentPage = ref(1)
+const perPage = ref(5)
+
+const totalPages = computed(() => {
+  return Math.max(1, Math.ceil(filteredBranches.value.length / perPage.value))
+})
+
+const paginatedBranches = computed(() => {
+  const start = (currentPage.value - 1) * perPage.value
+  return filteredBranches.value.slice(start, start + perPage.value)
+})
+
+const startItem = computed(() => {
+  if (filteredBranches.value.length === 0) return 0
+  return (currentPage.value - 1) * perPage.value + 1
+})
+
+const endItem = computed(() => {
+  return Math.min(currentPage.value * perPage.value, filteredBranches.value.length)
+})
+
+// Max 5 page numbers in pagination controls
+const visiblePages = computed(() => {
+  const total = totalPages.value
+  const current = currentPage.value
+  const maxButtons = 5
+
+  if (total <= maxButtons) {
+    return Array.from({ length: total }, (_, i) => i + 1)
+  }
+
+  let start = Math.max(1, current - 2)
+  let end = Math.min(total, start + maxButtons - 1)
+
+  if (end - start < maxButtons - 1) {
+    start = Math.max(1, end - maxButtons + 1)
+  }
+
+  const pages: number[] = []
+  for (let i = start; i <= end; i++) {
+    pages.push(i)
+  }
+  return pages
+})
+
+// Reset to page 1 on filter or search query change
+watch([selectedRegion, searchQuery], () => {
+  currentPage.value = 1
+})
+
+const goToPage = (page: number) => {
+  if (page < 1 || page > totalPages.value) return
+  currentPage.value = page
+  const listEl = document.getElementById('branch-cards-section')
+  if (listEl) {
+    listEl.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  }
+}
 
 useHead({
   title: 'Distributor & Cabang Kencana - Jaringan Distribusi Seluruh Indonesia',
@@ -53,17 +116,24 @@ const handleSelectBranchFromCard = (branch: Branch) => {
 
 const handleSelectBranchFromMap = (branch: Branch) => {
   selectedBranchId.value = branch.id
-  // Optionally scroll the card into view
-  const cardElement = document.getElementById(`branch-card-${branch.id}`)
-  if (cardElement) {
-    cardElement.scrollIntoView({ behavior: 'smooth', block: 'nearest' })
+  // Auto-switch to the page containing this branch if needed
+  const index = filteredBranches.value.findIndex(b => b.id === branch.id)
+  if (index !== -1) {
+    currentPage.value = Math.floor(index / perPage.value) + 1
   }
+  nextTick(() => {
+    const cardElement = document.getElementById(`branch-card-${branch.id}`)
+    if (cardElement) {
+      cardElement.scrollIntoView({ behavior: 'smooth', block: 'nearest' })
+    }
+  })
 }
 
 const resetAllFilters = () => {
   selectedRegion.value = 'Semua'
   searchQuery.value = ''
   selectedBranchId.value = null
+  currentPage.value = 1
   if (branchMapRef.value) {
     branchMapRef.value.resetView()
   }
@@ -208,16 +278,17 @@ const resetAllFilters = () => {
       </section>
 
       <!-- Branch Cards List Section -->
-      <section class="space-y-6 pt-4">
+      <section id="branch-cards-section" class="space-y-6 pt-4 scroll-mt-28">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200/80 pb-4">
           <div>
             <h3 class="text-lg sm:text-xl font-bold text-slate-900">
               Daftar Kantor Cabang &amp; Depo
             </h3>
             <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
-              Menampilkan <span class="font-bold text-kencana-red">{{ filteredBranches.length }}</span> cabang di wilayah 
+              Menampilkan <span class="font-bold text-kencana-red">{{ startItem }} - {{ endItem }}</span> dari <span class="font-bold text-slate-900">{{ filteredBranches.length }}</span> cabang di wilayah 
               <span class="font-bold text-slate-700">"{{ selectedRegion }}"</span>
               <span v-if="searchQuery"> dengan kata kunci "{{ searchQuery }}"</span>
+              <span v-if="totalPages > 1" class="text-slate-400"> (Halaman {{ currentPage }} dari {{ totalPages }})</span>
             </p>
           </div>
 
@@ -257,10 +328,10 @@ const resetAllFilters = () => {
           </button>
         </div>
 
-        <!-- Cards Grid -->
+        <!-- Cards Grid (Max 5 Cards per Page) -->
         <div v-else class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
           <div
-            v-for="branch in filteredBranches"
+            v-for="branch in paginatedBranches"
             :key="branch.id"
             :id="`branch-card-${branch.id}`"
             class="bg-white rounded-2xl sm:rounded-3xl border p-5 sm:p-6 shadow-xs hover:shadow-lg transition-all duration-200 flex flex-col justify-between space-y-4 group"
@@ -347,6 +418,80 @@ const resetAllFilters = () => {
                 <ExternalLink class="w-3 h-3" />
               </a>
             </div>
+          </div>
+        </div>
+
+        <!-- ========== PAGINATION CONTROLS (MAX 5 ITEMS PER PAGE & MAX 5 VISIBLE BUTTONS) ========== -->
+        <div 
+          v-if="totalPages > 1" 
+          class="pt-6 pb-2 border-t border-slate-200/80 flex flex-col sm:flex-row items-center justify-between gap-4"
+        >
+          <!-- Counter text -->
+          <p class="text-xs text-slate-500 font-medium order-2 sm:order-1">
+            Menampilkan <span class="font-bold text-slate-900">{{ startItem }} - {{ endItem }}</span> dari <span class="font-bold text-slate-900">{{ filteredBranches.length }}</span> cabang
+          </p>
+
+          <!-- Buttons Group -->
+          <div class="inline-flex items-center gap-1.5 order-1 sm:order-2">
+            <!-- First Page -->
+            <button
+              v-if="currentPage > 3 && totalPages > 5"
+              type="button"
+              @click="goToPage(1)"
+              class="w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center rounded-xl bg-white border border-slate-200 text-slate-600 hover:text-kencana-red hover:border-red-300 text-xs font-bold transition-all active:scale-95 shadow-2xs"
+              title="Halaman Pertama"
+            >
+              <ChevronsLeft class="w-4 h-4" />
+            </button>
+
+            <!-- Previous Page -->
+            <button
+              type="button"
+              @click="goToPage(currentPage - 1)"
+              :disabled="currentPage === 1"
+              class="w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center rounded-xl bg-white border border-slate-200 text-slate-600 hover:text-kencana-red hover:border-red-300 text-xs font-bold transition-all disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:text-slate-600 disabled:hover:border-slate-200 active:scale-95 shadow-2xs"
+              title="Halaman Sebelumnya"
+            >
+              <ChevronLeft class="w-4 h-4" />
+            </button>
+
+            <!-- Page Numbers (Sliding window of max 5 buttons) -->
+            <button
+              v-for="page in visiblePages"
+              :key="page"
+              type="button"
+              @click="goToPage(page)"
+              class="w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center rounded-xl text-xs font-bold transition-all active:scale-95"
+              :class="
+                currentPage === page
+                  ? 'bg-kencana-red text-white shadow-md shadow-red-500/25 ring-2 ring-red-400/30'
+                  : 'bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 hover:border-slate-300 shadow-2xs'
+              "
+            >
+              {{ page }}
+            </button>
+
+            <!-- Next Page -->
+            <button
+              type="button"
+              @click="goToPage(currentPage + 1)"
+              :disabled="currentPage === totalPages"
+              class="w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center rounded-xl bg-white border border-slate-200 text-slate-600 hover:text-kencana-red hover:border-red-300 text-xs font-bold transition-all disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:text-slate-600 disabled:hover:border-slate-200 active:scale-95 shadow-2xs"
+              title="Halaman Berikutnya"
+            >
+              <ChevronRight class="w-4 h-4" />
+            </button>
+
+            <!-- Last Page -->
+            <button
+              v-if="currentPage < totalPages - 2 && totalPages > 5"
+              type="button"
+              @click="goToPage(totalPages)"
+              class="w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center rounded-xl bg-white border border-slate-200 text-slate-600 hover:text-kencana-red hover:border-red-300 text-xs font-bold transition-all active:scale-95 shadow-2xs"
+              title="Halaman Terakhir"
+            >
+              <ChevronsRight class="w-4 h-4" />
+            </button>
           </div>
         </div>
       </section>
