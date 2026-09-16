@@ -1,53 +1,66 @@
+import { ref, computed } from 'vue'
+import { KENCANA_BRANCHES, type BranchLocation } from '~/data/branchesData'
 import type { Branch } from '~/types'
 
 export const useBranches = () => {
-  const branches: Branch[] = [
-    {
-      id: 1,
-      city: 'Surabaya (Head Office & Plant)',
-      name: 'Pabrik & Kantor Pusat Kencana Surabaya',
-      address: 'Kawasan Industri Rungkut (SIER), Jl. Rungkut Industri III No. 12, Surabaya, Jawa Timur 60293',
-      phone: '(031) 843-8888',
-      email: 'surabaya@kencana.id',
-      type: 'Pabrik & Kantor Pusat'
-    },
-    {
-      id: 2,
-      city: 'Jakarta & Jabodetabek',
-      name: 'Cabang Utama Jakarta',
-      address: 'Sentra Bisnis Daan Mogot KM 19, Blok C No. 5-7, Batuceper, Tangerang / Jakarta Barat',
-      phone: '(021) 543-9999',
-      email: 'jakarta@kencana.id',
-      type: 'Kantor Cabang'
-    },
-    {
-      id: 3,
-      city: 'Semarang (Jawa Tengah)',
-      name: 'Depo Distribusi Semarang',
-      address: 'Kawasan Industri Candi Blok XI No. 8, Ngaliyan, Semarang, Jawa Tengah',
-      phone: '(024) 762-5555',
-      email: 'semarang@kencana.id',
-      type: 'Depo Distribusi'
-    },
-    {
-      id: 4,
-      city: 'Medan (Sumatera)',
-      name: 'Depo Distribusi Regional Sumatera',
-      address: 'Jl. Letda Sujono No. 188, Medan Tembung, Kota Medan, Sumatera Utara',
-      phone: '(061) 738-2222',
-      email: 'medan@kencana.id',
-      type: 'Depo Distribusi'
-    },
-    {
-      id: 5,
-      city: 'Makassar (Sulawesi & Indonesia Timur)',
-      name: 'Depo Distribusi Makassar Kencana',
-      address: 'Kawasan Industri Makassar (KIMA) Kav. 14, Biringkanaya, Makassar, Sulawesi Selatan',
-      phone: '(0411) 510-777',
-      email: 'makassar@kencana.id',
-      type: 'Depo Distribusi'
-    }
+  const branches = ref<Branch[]>(
+    KENCANA_BRANCHES.map(b => ({
+      ...b,
+      phone: b.phone || '081-1311-5777', // Hotline WhatsApp Kencana Pusat
+      email: 'customercare@kencana.org'
+    }))
+  )
+
+  const regions = [
+    'Semua',
+    'Jawa',
+    'Sumatera',
+    'Kalimantan',
+    'Sulawesi',
+    'Bali',
+    'Nusa Tenggara Barat'
   ]
 
-  return { branches }
+  const selectedRegion = ref<string>('Semua')
+  const searchQuery = ref<string>('')
+  const selectedBranchId = ref<number | null>(null)
+
+  const filteredBranches = computed(() => {
+    return branches.value.filter(branch => {
+      // Region filter
+      const matchesRegion =
+        selectedRegion.value === 'Semua' || branch.region === selectedRegion.value
+
+      // Search query filter (matches name, city, state, address)
+      const q = searchQuery.value.trim().toLowerCase()
+      const matchesSearch =
+        !q ||
+        branch.name.toLowerCase().includes(q) ||
+        branch.city.toLowerCase().includes(q) ||
+        (branch.state && branch.state.toLowerCase().includes(q)) ||
+        branch.address.toLowerCase().includes(q)
+
+      return matchesRegion && matchesSearch
+    })
+  })
+
+  const regionCounts = computed(() => {
+    const counts: Record<string, number> = {
+      Semua: branches.value.length
+    }
+    regions.slice(1).forEach(reg => {
+      counts[reg] = branches.value.filter(b => b.region === reg).length
+    })
+    return counts
+  })
+
+  return {
+    branches,
+    regions,
+    selectedRegion,
+    searchQuery,
+    selectedBranchId,
+    filteredBranches,
+    regionCounts
+  }
 }

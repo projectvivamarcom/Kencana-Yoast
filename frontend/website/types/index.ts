@@ -28,9 +28,15 @@ export interface Branch {
   city: string
   name: string
   address: string
-  phone: string
-  email: string
-  type: 'Pabrik & Kantor Pusat' | 'Depo Distribusi' | 'Kantor Cabang'
+  phone?: string
+  email?: string
+  type: string
+  state?: string
+  region: string
+  lat: number
+  lng: number
+  postalCode?: string
+  googleMapsUrl: string
 }
 
 export interface JobOpening {

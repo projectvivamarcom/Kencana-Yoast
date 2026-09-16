@@ -7,6 +7,10 @@ export default defineNuxtConfig({
     '@nuxtjs/tailwindcss'
   ],
 
+  css: [
+    'leaflet/dist/leaflet.css'
+  ],
+
   vue: {
     compilerOptions: {
       isCustomElement: (tag) => tag === 'model-viewer'

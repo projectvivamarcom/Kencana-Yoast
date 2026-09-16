@@ -92,6 +92,8 @@ const overlayPaths = [
   '/proyek-kencana', 
   '/articles', 
   '/branches', 
+  '/distributor-kencana',
+  '/cabang',
   '/karir', 
   '/careers', 
   '/kalkulator', 
