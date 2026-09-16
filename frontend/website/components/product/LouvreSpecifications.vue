@@ -116,7 +116,26 @@ const resetCamera = () => {
 </script>
 
 <template>
-  <section id="Spesifikasi" class="w-full py-4 sm:py-8 scroll-mt-28">
+  <section id="Spesifikasi" class="w-full py-2 sm:py-4 scroll-mt-28">
+    <!-- Key Metrics 4-Column Bar: Moved to Top (Directly below Red Sticky Navbar) -->
+    <div class="mb-6 sm:mb-8 bg-white/90 rounded-xl border border-slate-200/80 p-3.5 sm:p-4 shadow-2xs">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-0 divide-y md:divide-y-0 md:divide-x divide-slate-200/80">
+        <div
+          v-for="(metric, idx) in metrics"
+          :key="metric.label"
+          class="flex flex-col justify-center text-center px-3"
+          :class="idx > 0 ? 'pt-2 md:pt-0' : ''"
+        >
+          <span class="text-[11px] sm:text-xs font-medium text-slate-500 mb-0.5">
+            {{ metric.label }}
+          </span>
+          <span class="text-sm sm:text-base lg:text-lg font-bold font-geist text-[#B3000B] tracking-tight">
+            {{ metric.value }}
+          </span>
+        </div>
+      </div>
+    </div>
+
     <!-- Main 2-Column Section: 3D Model Viewer (Left) + Specifications & Swatches (Right) -->
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-10 items-center">
       <!-- LEFT COLUMN: Interactive 3D Model Viewer -->
@@ -267,25 +286,6 @@ const resetCamera = () => {
               {{ activeSwatch.name }}
             </span>
           </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Key Metrics 4-Column Bar: Compact & Proportional -->
-    <div class="mt-6 sm:mt-8 bg-slate-50/70 rounded-xl border border-slate-200/80 p-3.5 sm:p-4">
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-0 divide-y md:divide-y-0 md:divide-x divide-slate-200/80">
-        <div
-          v-for="(metric, idx) in metrics"
-          :key="metric.label"
-          class="flex flex-col justify-center text-center px-3"
-          :class="idx > 0 ? 'pt-2 md:pt-0' : ''"
-        >
-          <span class="text-[11px] sm:text-xs font-medium text-slate-500 mb-0.5">
-            {{ metric.label }}
-          </span>
-          <span class="text-sm sm:text-base lg:text-lg font-bold font-geist text-[#B3000B] tracking-tight">
-            {{ metric.value }}
-          </span>
         </div>
       </div>
     </div>

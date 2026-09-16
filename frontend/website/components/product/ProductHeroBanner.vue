@@ -5,6 +5,9 @@ interface Props {
   title?: string
   category?: string
   parentCategory?: string
+  parentCategoryUrl?: string
+  subCategory?: string
+  subCategoryUrl?: string
   bgImage?: string
   showCta?: boolean
 }
@@ -13,6 +16,9 @@ const props = withDefaults(defineProps<Props>(), {
   title: 'Produk',
   category: 'DEKORATIF',
   parentCategory: 'Dekoratif',
+  parentCategoryUrl: '/produk-dekoratif',
+  subCategory: '',
+  subCategoryUrl: '',
   bgImage: '/assets/pintu/pintuhero.png',
   showCta: false
 })
@@ -47,9 +53,15 @@ const props = withDefaults(defineProps<Props>(), {
             Produk
           </NuxtLink>
           <span class="mx-1.5 sm:mx-2 text-white/60">/</span>
-          <NuxtLink to="/produk-dekoratif" class="hover:text-white/80 transition-colors">
+          <NuxtLink :to="parentCategoryUrl || '/produk-dekoratif'" class="hover:text-white/80 transition-colors">
             {{ parentCategory }}
           </NuxtLink>
+          <template v-if="subCategory">
+            <span class="mx-1.5 sm:mx-2 text-white/60">/</span>
+            <NuxtLink :to="subCategoryUrl || '#'" class="hover:text-white/80 transition-colors">
+              {{ subCategory }}
+            </NuxtLink>
+          </template>
           <span class="mx-1.5 sm:mx-2 text-white/60">/</span>
           <span class="text-white font-bold truncate" aria-current="page">
             {{ title }}

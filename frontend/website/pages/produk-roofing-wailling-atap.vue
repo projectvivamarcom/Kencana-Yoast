@@ -19,7 +19,7 @@ const pageDescription =
 useHead({
   title: pageTitle,
   link: [
-    { rel: 'canonical', href: 'https://kencanaindonesia.co.id/produk-roofing-wailling-atap/' }
+    { rel: 'canonical', href: 'http://localhost:3000/produk-roofing-wailling-atap' }
   ]
 })
 
@@ -28,7 +28,7 @@ useSeoMeta({
   description: pageDescription,
   ogTitle: pageTitle,
   ogDescription: pageDescription,
-  ogUrl: 'https://kencanaindonesia.co.id/produk-roofing-wailling-atap/',
+  ogUrl: 'http://localhost:3000/produk-roofing-wailling-atap',
   ogImage: '/assets/roofing-walling/atap/ecoclip.png',
   ogType: 'article',
   twitterCard: 'summary_large_image',

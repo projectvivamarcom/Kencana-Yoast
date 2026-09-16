@@ -94,7 +94,7 @@ useHead({
     if (isTalangCat.value) return 'Detail Produk Pendukung / Talang - Kencana Ahlinya Baja Ringan'
     if (isBautCat.value) return 'Detail Produk Pendukung / Baut - Kencana Ahlinya Baja Ringan'
     if (isInsulasiCat.value) return 'Detail Produk Pendukung / Bubble Insulation - Kencana Ahlinya Baja Ringan'
-    if (isPipaGalvanisCat.value) return 'Detail Produk Struktural Pipa Galvanis - Kencana Ahlinya Baja Ringan'
+    if (isPipaGalvanisCat.value) return 'Detail Produk Struktural / Pipa Galvanis - Kencana Ahlinya Baja Ringan'
     if (currentStrukturalCat.value) return `${currentStrukturalCat.value.title} - Kencana Ahlinya Baja Ringan`
     if (isGreenhouseCat.value) return 'Detail Produk Struktural Green House / Spring Clip - Kencana Ahlinya Baja Ringan'
     if (isGentengCat.value) return 'Sub Produk Roofing & Walling / Genteng - Kencana Ahlinya Baja Ringan'
@@ -108,7 +108,7 @@ useHead({
         if (isTalangCat.value) return 'Talang System KENCANA® berbahan Zinium® G300 anti karat: saluran pembuangan air hujan atap lengkap dengan pipa downpipe, elbow, support, dan hanger berstandar SNI.'
         if (isBautCat.value) return 'Baut SDS (Self Drilling Screw) dan Waferhead KENCANA®: baut pengikat baja ringan, partisi, dan atap bermutu tinggi dengan lapisan anti karat Ruspert berstandar SNI.'
         if (isInsulasiCat.value) return 'Bubble Insulation KENCANA®: peredam panas dan suara atap berefisiensi tinggi dengan daya pantul 97%, bebas serat kaca fiberglass, menurunkan suhu ruang 5-15°C.'
-        if (isPipaGalvanisCat.value) return 'Pipa Hollow Galvanis KENCANA®. Pipa baja kotak dan bulat berlapis zinc tahan karat untuk konstruksi kanopi, pagar minimalis, dan kerangka arsitektural.'
+        if (isPipaGalvanisCat.value) return 'Pipa Hollow Galvanis KENCANA®. Pipa baja kotak dan persegi panjang berstandar SNI 07-2053-2006 berlapis Zinc Z12 tahan korosi untuk konstruksi kanopi, pagar minimalis, dan dekoratif.'
         if (currentStrukturalCat.value) return currentStrukturalCat.value.description
         if (isGreenhouseCat.value) return 'Produk / Struktural Green House / Spring Clip. Spring clip hadir sebagai alat bantu untuk memasang plastik UV atau paranet pada proses pembuatan greenhouse dengan rapi dan kuat dari KENCANA.'
         if (isGentengCat.value) return 'Koleksi genteng metal berstandar SNI (Zinium®) dari KENCANA®. Pilihan genteng metal berpasir alami peredam bising (Genteng Cakra, Genteng Rocky, Genteng Tora-Tora) dan genteng metal klasik (Genteng Klasik).'

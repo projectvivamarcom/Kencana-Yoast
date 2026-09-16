@@ -1,0 +1,80 @@
+import { spawn } from 'child_process';
+import os from 'os';
+import path from 'path';
+import fs from 'fs';
+
+const chromePath = "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe";
+const artifactDir = "C:/Users/KENCANA/.gemini/antigravity/brain/c46dfd81-9194-4f61-ae8f-c2a88dc0c721";
+const port = 9998;
+const tmpDir = path.join(os.tmpdir(), `chrome-sticky-${Date.now()}`);
+
+async function run() {
+  const chrome = spawn(chromePath, [
+    '--headless=new',
+    `--remote-debugging-port=${port}`,
+    `--user-data-dir=${tmpDir}`,
+    '--window-size=1440,900',
+    'http://localhost:3000/detail-produk-roofing-wailing-atap-trimlock'
+  ]);
+
+  try {
+    let wsUrl = null;
+    for (let i = 0; i < 30; i++) {
+      await new Promise(r => setTimeout(r, 400));
+      try {
+        const res = await fetch(`http://127.0.0.1:${port}/json`);
+        const tabs = await res.json();
+        const tab = tabs.find(t => t.url && t.url.includes('detail-produk-roofing-wailing-atap-trimlock'));
+        if (tab) {
+          wsUrl = tab.webSocketDebuggerUrl;
+          break;
+        }
+      } catch (e) {}
+    }
+
+    const WebSocket = (await import('ws')).default;
+    const ws = new WebSocket(wsUrl);
+    await new Promise(resolve => ws.on('open', resolve));
+
+    let msgId = 1;
+    function send(method, params = {}) {
+      return new Promise((resolve, reject) => {
+        const id = msgId++;
+        const handler = (data) => {
+          const res = JSON.parse(data.toString());
+          if (res.id === id) {
+            ws.off('message', handler);
+            if (res.error) reject(res.error);
+            else resolve(res.result);
+          }
+        };
+        ws.on('message', handler);
+        ws.send(JSON.stringify({ id, method, params }));
+      });
+    }
+
+    await new Promise(r => setTimeout(r, 2500));
+
+    // Scroll to 3250px
+    await send('Runtime.evaluate', {
+      expression: `window.scrollTo({ top: 3250, behavior: 'instant' }); window.scrollY;`
+    });
+    await new Promise(r => setTimeout(r, 800));
+
+    // Capture screenshot
+    const screenshot = await send('Page.captureScreenshot', {
+      format: 'png'
+    });
+
+    const outPath = path.join(artifactDir, 'sticky_box_match_3250.png');
+    fs.writeFileSync(outPath, Buffer.from(screenshot.data, 'base64'));
+    console.log("Screenshot saved to", outPath);
+
+    ws.close();
+  } finally {
+    chrome.kill();
+  }
+}
+
+run().catch(console.error);
+
