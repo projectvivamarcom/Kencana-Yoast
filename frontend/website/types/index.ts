@@ -40,11 +40,12 @@ export interface Branch {
 }
 
 export interface JobOpening {
-  id: number
+  id: string | number
   title: string
   department: string
   location: string
   type: string
-  description: string
+  intro?: string
+  description?: string
   requirements: string[]
 }
