@@ -7,9 +7,9 @@ import {
   Maximize2,
   Minimize2,
   Send,
-  Paperclip,
   ShieldCheck,
   Package,
+  ShoppingBag,
   Calculator,
   FileText,
   Headphones,
@@ -22,7 +22,9 @@ import {
   Sparkles,
   ArrowLeft,
   RotateCcw,
-  Bot
+  Bot,
+  Download,
+  FileDown
 } from 'lucide-vue-next'
 
 interface ChatMessage {
@@ -30,6 +32,7 @@ interface ChatMessage {
   role: 'assistant' | 'user'
   content: string
   time: string
+  image?: string | null
   feedback?: 'like' | 'dislike' | null
   copied?: boolean
 }
@@ -43,8 +46,8 @@ const viewMode = ref<'welcome' | 'chat'>('welcome')
 const inputMessage = ref('')
 const isLoading = ref(false)
 const chatContainer = ref<HTMLElement | null>(null)
-const fileInput = ref<HTMLInputElement | null>(null)
-const attachedFileName = ref<string | null>(null)
+const isDownloadMenuOpen = ref(false)
+const showDownloadToast = ref(false)
 
 // AI Connection Status
 const aiStatus = ref<{
@@ -79,18 +82,19 @@ const popularQuestions = [
 // Quick Action Cards
 const quickActions = [
   {
-    title: 'Informasi Produk',
-    desc: 'Spesifikasi & keunggulan',
-    icon: Package,
-    action: () => sendQuickQuery('Bisa jelaskan informasi produk baja ringan KENCANA beserta spesifikasi dan keunggulannya?')
+    title: 'KENCANA Store',
+    desc: 'Belanja produk resmi online',
+    icon: ShoppingBag,
+    action: () => {
+      window.open('https://kencanastore.co.id/', '_blank')
+    }
   },
   {
     title: 'Kalkulator Baja Ringan',
     desc: 'Hitung kebutuhan material',
     icon: Calculator,
     action: () => {
-      // Buka percakapan atau navigasi
-      sendQuickQuery('Bagaimana cara menghitung kebutuhan baja ringan untuk atap bangunan?')
+      navigateTo('/kalkulator-kencana')
     }
   },
   {
@@ -166,6 +170,9 @@ const openChat = (mode: 'welcome' | 'chat' = 'welcome') => {
 // Toggle Minimized
 const toggleMinimize = () => {
   isMinimized.value = !isMinimized.value
+  if (isMinimized.value) {
+    isExpanded.value = false
+  }
 }
 
 // Toggle Expand/Maximize
@@ -181,27 +188,83 @@ const closeChat = () => {
   isMinimized.value = false
 }
 
-// Reset ke Welcome Screen
+// Reset ke Welcome Screen & Bersihkan riwayat percakapan lama
 const resetToWelcome = () => {
   viewMode.value = 'welcome'
+  isDownloadMenuOpen.value = false
+  messages.value = []
+  initInitialGreeting()
 }
 
-// Trigger File Upload Attachment
-const handleAttachmentClick = () => {
-  fileInput.value?.click()
-}
+// Download Riwayat Percakapan (.txt atau .md)
+const downloadConversation = (format: 'txt' | 'md' = 'txt') => {
+  isDownloadMenuOpen.value = false
+  if (messages.value.length === 0) return
 
-const handleFileChange = (e: Event) => {
-  const target = e.target as HTMLInputElement
-  if (target.files && target.files.length > 0) {
-    const file = target.files[0]
-    attachedFileName.value = file.name
+  const now = new Date()
+  const dateStr = now.toLocaleDateString('id-ID', {
+    day: '2-digit',
+    month: 'long',
+    year: 'numeric'
+  })
+  const timeStr = now.toLocaleTimeString('id-ID', {
+    hour: '2-digit',
+    minute: '2-digit'
+  })
+  const fileDate = now.toISOString().slice(0, 10)
+
+  let content = ''
+  let mimeType = 'text/plain;charset=utf-8'
+  let fileName = `Percakapan_MiCan_Kencana_${fileDate}`
+
+  if (format === 'txt') {
+    content += `====================================================\n`
+    content += `   RIWAYAT PERCAKAPAN CHATBOT MICAN - KENCANA\n`
+    content += `   Tanggal : ${dateStr} ${timeStr} WIB\n`
+    content += `   Website : https://kencanaindonesia.co.id\n`
+    content += `   WhatsApp: https://wa.me/6281131158000\n`
+    content += `====================================================\n\n`
+
+    messages.value.forEach((msg) => {
+      const sender = msg.role === 'assistant' ? 'MiCan (Kencana)' : 'Anda'
+      content += `[${msg.time}] ${sender}:\n${msg.content}\n\n`
+    })
+
+    content += `====================================================\n`
+    content += `Dihasilkan oleh Asisten Virtual MiCan - PT Kepuh Kencana Arum\n`
+    fileName += '.txt'
+    mimeType = 'text/plain;charset=utf-8'
+  } else {
+    content += `# Riwayat Percakapan Chatbot MiCan - KENCANA\n\n`
+    content += `- **Tanggal**: ${dateStr} ${timeStr} WIB\n`
+    content += `- **Website**: [kencanaindonesia.co.id](https://kencanaindonesia.co.id)\n`
+    content += `- **WhatsApp CS**: [+62 811-3115-8000](https://wa.me/6281131158000)\n\n`
+    content += `---\n\n`
+
+    messages.value.forEach((msg) => {
+      const sender = msg.role === 'assistant' ? '🤖 **MiCan (Kencana)**' : '👤 **Anda**'
+      content += `### ${sender} *(${msg.time})*\n\n${msg.content}\n\n`
+    })
+
+    content += `---\n\n*Dokumen ini diunduh dari Chatbot Resmi Kencana (PT Kepuh Kencana Arum).*`
+    fileName += '.md'
+    mimeType = 'text/markdown;charset=utf-8'
   }
-}
 
-const removeAttachment = () => {
-  attachedFileName.value = null
-  if (fileInput.value) fileInput.value.value = ''
+  const blob = new Blob([content], { type: mimeType })
+  const url = URL.createObjectURL(blob)
+  const a = document.createElement('a')
+  a.href = url
+  a.download = fileName
+  document.body.appendChild(a)
+  a.click()
+  document.body.removeChild(a)
+  URL.revokeObjectURL(url)
+
+  showDownloadToast.value = true
+  setTimeout(() => {
+    showDownloadToast.value = false
+  }, 2500)
 }
 
 // Kirim pesan cepat dari kartu atau pertanyaan populer
@@ -215,13 +278,7 @@ const sendQuickQuery = (text: string) => {
 // Kirim pesan user
 const sendMessage = async () => {
   const text = inputMessage.value.trim()
-  if (!text && !attachedFileName.value) return
-  if (isLoading.value) return
-
-  let fullText = text
-  if (attachedFileName.value) {
-    fullText += ` [Lampiran: ${attachedFileName.value}]`
-  }
+  if (!text || isLoading.value) return
 
   // Switch ke tampilan chat
   viewMode.value = 'chat'
@@ -231,12 +288,11 @@ const sendMessage = async () => {
   const userMsg: ChatMessage = {
     id: 'user-' + Date.now(),
     role: 'user',
-    content: fullText,
+    content: text,
     time: getCurrentTime()
   }
   messages.value.push(userMsg)
   inputMessage.value = ''
-  removeAttachment()
 
   scrollToBottom()
   isLoading.value = true
@@ -255,7 +311,7 @@ const sendMessage = async () => {
       },
       body: JSON.stringify({
         messages: payloadMessages,
-        message: text
+        message: userMsg.content
       })
     })
 
@@ -511,24 +567,43 @@ const copyToClipboard = async (msg: ChatMessage) => {
     </div>
 
     <!-- 2. Chatbot Window Wrapper -->
-    <div v-if="isOpen && !isMinimized">
-      <!-- Backdrop saat Expanded/Maximized -->
+    <Transition
+      enter-active-class="transition-all duration-300 cubic-bezier(0.16, 1, 0.3, 1) transform origin-bottom-right"
+      leave-active-class="transition-all duration-200 cubic-bezier(0.16, 1, 0.3, 1) transform origin-bottom-right"
+      enter-from-class="opacity-0 scale-90 translate-y-6 translate-x-4"
+      enter-to-class="opacity-100 scale-100 translate-y-0 translate-x-0"
+      leave-from-class="opacity-100 scale-100 translate-y-0 translate-x-0"
+      leave-to-class="opacity-0 scale-90 translate-y-6 translate-x-4"
+    >
       <div
-        v-if="isExpanded"
-        class="fixed inset-0 bg-slate-900/40 backdrop-blur-[2px] z-40 transition-opacity"
-        @click="toggleExpand"
-      ></div>
-
-      <!-- Window Positioning Container -->
-      <div
-        class="fixed z-50 transition-all duration-300 font-sans"
-        :class="isExpanded ? 'inset-0 sm:inset-4 flex items-center justify-center p-2 sm:p-4 pointer-events-none' : 'bottom-4 right-4 sm:bottom-6 sm:right-6 pointer-events-auto'"
+        v-if="isOpen && !isMinimized"
+        class="fixed z-50 font-sans pointer-events-auto"
+        :class="isExpanded
+          ? 'inset-0 flex items-center justify-center p-3 sm:p-6'
+          : 'bottom-4 right-4 sm:bottom-6 sm:right-6 origin-bottom-right'"
       >
+        <!-- Backdrop saat Expanded/Maximized (Muncul di Tengah) -->
+        <Transition
+          enter-active-class="transition-opacity duration-300 ease-out"
+          leave-active-class="transition-opacity duration-200 ease-in"
+          enter-from-class="opacity-0"
+          enter-to-class="opacity-100"
+          leave-from-class="opacity-100"
+          leave-to-class="opacity-0"
+        >
+          <div
+            v-if="isExpanded"
+            class="fixed inset-0 bg-slate-900/40 backdrop-blur-[2px] -z-10"
+            @click="toggleExpand"
+          ></div>
+        </Transition>
+
+        <!-- Window Container: Tengah saat Lebar/Expanded, Pojok Kanan Bawah saat Normal -->
         <div
-          class="bg-white rounded-3xl shadow-2xl border border-slate-200/90 flex flex-col overflow-hidden transition-all duration-300 pointer-events-auto"
+          class="bg-white rounded-3xl shadow-2xl border border-slate-200/90 flex flex-col overflow-hidden pointer-events-auto relative"
           :class="[
             isExpanded
-              ? 'w-full h-full max-w-4xl max-h-[90vh]'
+              ? 'w-full h-full max-w-4xl max-h-[90vh] animate-scale-up'
               : 'w-[92vw] sm:w-[410px] md:w-[430px] h-[640px] max-h-[85vh]'
           ]"
         >
@@ -561,6 +636,59 @@ const copyToClipboard = async (msg: ChatMessage) => {
 
         <!-- Window Control Buttons -->
         <div class="flex items-center gap-1 text-slate-400">
+          <!-- Download Conversation Menu -->
+          <div v-if="viewMode === 'chat' && messages.length > 0" class="relative">
+            <button
+              @click.stop="isDownloadMenuOpen = !isDownloadMenuOpen"
+              title="Download Percakapan"
+              class="p-1.5 hover:text-red-600 hover:bg-slate-100 rounded-lg transition relative"
+              :class="{ 'text-red-600 bg-red-50': isDownloadMenuOpen }"
+            >
+              <Download class="w-4 h-4" />
+            </button>
+
+            <!-- Backdrop to close on outside click -->
+            <div
+              v-if="isDownloadMenuOpen"
+              class="fixed inset-0 z-40"
+              @click="isDownloadMenuOpen = false"
+            ></div>
+
+            <!-- Dropdown Menu -->
+            <Transition
+              enter-active-class="transition duration-150 ease-out"
+              enter-from-class="opacity-0 scale-95 -translate-y-1"
+              enter-to-class="opacity-100 scale-100 translate-y-0"
+              leave-active-class="transition duration-100 ease-in"
+              leave-from-class="opacity-100 scale-100 translate-y-0"
+              leave-to-class="opacity-0 scale-95 -translate-y-1"
+            >
+              <div
+                v-if="isDownloadMenuOpen"
+                class="absolute right-0 top-full mt-1.5 w-48 bg-white rounded-xl shadow-xl border border-slate-100 py-1 z-50 text-xs font-medium text-slate-700 select-none"
+              >
+                <div class="px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-400 border-b border-slate-100 flex items-center justify-between">
+                  <span>Download Chat</span>
+                  <Download class="w-3 h-3 text-slate-400" />
+                </div>
+                <button
+                  @click="downloadConversation('txt')"
+                  class="w-full px-3 py-2 text-left hover:bg-red-50 hover:text-red-600 flex items-center gap-2 transition"
+                >
+                  <FileText class="w-3.5 h-3.5 text-slate-400" />
+                  <span>Format Teks (.txt)</span>
+                </button>
+                <button
+                  @click="downloadConversation('md')"
+                  class="w-full px-3 py-2 text-left hover:bg-red-50 hover:text-red-600 flex items-center gap-2 transition"
+                >
+                  <FileDown class="w-3.5 h-3.5 text-slate-400" />
+                  <span>Format Markdown (.md)</span>
+                </button>
+              </div>
+            </Transition>
+          </div>
+
           <!-- Reset to Welcome View button (if in conversation) -->
           <button
             v-if="viewMode === 'chat'"
@@ -600,6 +728,24 @@ const copyToClipboard = async (msg: ChatMessage) => {
           </button>
         </div>
       </div>
+
+      <!-- Download Toast Notification -->
+      <Transition
+        enter-active-class="transition duration-200 ease-out"
+        enter-from-class="opacity-0 -translate-y-2"
+        enter-to-class="opacity-100 translate-y-0"
+        leave-active-class="transition duration-150 ease-in"
+        leave-from-class="opacity-100 translate-y-0"
+        leave-to-class="opacity-0 -translate-y-2"
+      >
+        <div
+          v-if="showDownloadToast"
+          class="absolute top-16 left-1/2 -translate-x-1/2 z-50 bg-slate-900/90 backdrop-blur-sm text-white px-3.5 py-1.5 rounded-full text-xs shadow-lg flex items-center gap-2 pointer-events-none"
+        >
+          <Check class="w-3.5 h-3.5 text-emerald-400" />
+          <span>Percakapan berhasil diunduh</span>
+        </div>
+      </Transition>
 
       <!-- BODY CONTENT -->
       <div ref="chatContainer" class="flex-1 overflow-y-auto bg-slate-50/40 custom-scrollbar p-4 space-y-4">
@@ -783,7 +929,7 @@ const copyToClipboard = async (msg: ChatMessage) => {
 
             <!-- USER MESSAGE -->
             <div v-else class="flex flex-col items-end max-w-[85%]">
-              <div class="bg-red-600 text-white rounded-2xl rounded-tr-sm px-4 py-3 text-xs shadow-sm leading-relaxed">
+              <div v-if="msg.content" class="bg-red-600 text-white rounded-2xl rounded-tr-sm px-4 py-3 text-xs shadow-sm leading-relaxed">
                 {{ msg.content }}
               </div>
               <div class="flex items-center gap-1 text-[10px] text-slate-400 mt-1 px-1">
@@ -827,48 +973,21 @@ const copyToClipboard = async (msg: ChatMessage) => {
         </button>
       </div>
 
-      <!-- ATTACHMENT PREVIEW (Jika ada file terpilih) -->
-      <div v-if="attachedFileName" class="px-4 py-1.5 bg-red-50/60 border-t border-red-100 flex items-center justify-between text-xs text-red-700">
-        <span class="truncate max-w-[280px]">📎 {{ attachedFileName }}</span>
-        <button @click="removeAttachment" class="p-1 hover:text-red-900">
-          <X class="w-3.5 h-3.5" />
-        </button>
-      </div>
-
       <!-- BOTTOM INPUT BAR -->
       <div class="p-3 bg-white border-t border-slate-100 shrink-0">
         <form @submit.prevent="sendMessage" class="flex items-center gap-2 bg-slate-50 border border-slate-200 rounded-2xl p-1.5 focus-within:border-red-500 focus-within:ring-1 focus-within:ring-red-500 transition">
-          <!-- Hidden File Input -->
-          <input
-            ref="fileInput"
-            type="file"
-            class="hidden"
-            @change="handleFileChange"
-            accept=".pdf,.png,.jpg,.jpeg,.doc,.docx"
-          />
-
-          <!-- Paperclip Attachment Button -->
-          <button
-            type="button"
-            @click="handleAttachmentClick"
-            class="p-2 text-slate-400 hover:text-slate-600 rounded-xl transition"
-            title="Lampirkan dokumen atau gambar"
-          >
-            <Paperclip class="w-4 h-4" />
-          </button>
-
           <!-- Text Input -->
           <input
             v-model="inputMessage"
             type="text"
             placeholder="Tulis pertanyaan Anda..."
-            class="flex-1 bg-transparent text-xs sm:text-sm text-slate-800 placeholder-slate-400 outline-none px-1"
+            class="flex-1 bg-transparent text-xs sm:text-sm text-slate-800 placeholder-slate-400 outline-none px-3 py-1"
           />
 
           <!-- Send Button (Red Rounded Button with Paper Plane) -->
           <button
             type="submit"
-            :disabled="(!inputMessage.trim() && !attachedFileName) || isLoading"
+            :disabled="!inputMessage.trim() || isLoading"
             class="p-2.5 rounded-xl bg-red-600 hover:bg-red-700 disabled:opacity-40 disabled:hover:bg-red-600 text-white transition shadow-sm flex items-center justify-center shrink-0"
             aria-label="Kirim Pertanyaan"
           >
@@ -887,7 +1006,7 @@ const copyToClipboard = async (msg: ChatMessage) => {
       </div>
     </div>
   </div>
-</div>
+</Transition>
 </div>
 </template>
 
@@ -938,7 +1057,17 @@ const copyToClipboard = async (msg: ChatMessage) => {
     transform: translateY(0);
   }
 }
-.animate-fade-in {
-  animation: fadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+@keyframes scaleUp {
+  from {
+    opacity: 0.85;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+.animate-scale-up {
+  animation: scaleUp 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 </style>

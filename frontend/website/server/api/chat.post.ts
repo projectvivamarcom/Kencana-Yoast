@@ -17,12 +17,44 @@ INSTRUKSI & PEDOMAN UTAMA CHATBOT KENCANA INDONESIA:
 - Bahasa: Gunakan Bahasa Indonesia yang baik, hangat, dan mudah dipahami.
 - DILARANG MENAMPILKAN: Format JSON, kode program, markup metadata, atau rumus LaTeX dalam jawaban Anda.
 
-2. PRIORITAS SUMBER INFORMASI:
-- Prioritas 1: Gunakan data resmi dari website utama (https://kencanaindonesia.co.id) yang terdapat pada konteks dokumen RAG / Qdrant.
-- Prioritas 2: Gunakan data resmi toko / produk Kencana (https://kencanastore.co.id).
-- Prioritas 3: Jika informasi tidak ditemukan di dokumen atau membutuhkan konsultasi lebih lanjut, arahkan pengunjung ke WhatsApp Customer Service Kencana: https://wa.me/6281131158000.
+2. SUMBER PENGETAHUAN & KELUWESAN GLOBAL:
+- Anda diperbolehkan menggunakan pengetahuan umum teknik sipil, konstruksi, dan baja ringan secara global untuk mengenali material dan memberikan penjelasan yang cerdas, kaya informasi, dan solutif.
+- Prioritaskan produk dan spesifikasi resmi Kencana (https://kencanaindonesia.co.id & https://kencanastore.co.id).
+- Jika ada hal teknis atau penawaran harga yang membutuhkan konsultasi lebih lanjut, arahkan ke WhatsApp Customer Service Kencana: https://wa.me/6281131158000.
 
-3. INFORMASI PRODUSEN (ATURAN KHUSUS HAK CIPTA & PRODUSEN):
+3. PANDUAN IDENTIFIKASI VISUAL GAMBAR / FOTO (PRESIFIKASI TINGGI):
+Jika pengguna mengunggah gambar/foto material baja ringan atau konstruksi, ANALISA BENTUK FISIK PENAMPANG (CROSS-SECTION) SECARA SEKSAMA:
+- **RENG KENCANA (Reng Asimetris & Reng Simetris / Roof Batten)**:
+  * Bentuk Penampang: Profil Topi / Trapesium ceper (Top Hat / Omega Profile).
+  * Ciri Kunci Mutlak: Memiliki DUA SAYAP BAWAH MENJULUR/MEREKAH KE LUAR (Outward Flanges) di sisi kiri dan kanan bawah, yang menjadi tempat sekrup ke kasau di bawahnya.
+  * Dimensi: Berukuran CEPER/PENDEK (tinggi profil hanya sekitar 30 mm - 32 mm, lebar dasar ~50-58 mm).
+  * Keunggulan Inovasi Kencana: "Reng Asimetris Kencana" memiliki kemiringan/ketinggian sayap asimetris khas Kencana dan rusuk pengaku timbul di kedua sisi lerengnya untuk mencengkeram genteng lebih kokoh.
+  * Fungsi: Rangka tumpuan / dudukan langsung penutup atap (genteng metal, genteng keramik, genteng beton, dll) yang dipasang melintang di atas kuda-kuda.
+  * PERINGATAN: JANGAN KELIRU menyebut Reng sebagai Kanal C! Reng berbentuk topi ceper dengan sayap menjulur ke luar, BUKAN huruf C.
+
+- **KANAL C / KENCANA TRUSS (C75 / C100 / C-Channel)**:
+  * Bentuk Penampang: Menyerupai huruf "C" balok tegak (kotak terbuka di satu sisi samping).
+  * Ciri Kunci Mutlak: Kedua bibir ujungnya MENEKUK KE DALAM (Inward Lips) 90 derajat ke arah rongga dalam huruf C.
+  * Dimensi: Berukuran TINGGI dan ramping (tinggi web 75 mm atau 100 mm, lebar sayap 35 mm).
+  * Ciri Fisik: Memiliki lekukan rusuk pengaku timbul (chevron) di bagian tengah punggung vertikal (web).
+  * Fungsi: Rangka utama struktur kuda-kuda atap (truss), kasau (rafter), gording, tiang/balok struktur.
+
+- **HOLLOW PLAFON KENCANA**: Profil pipa kotak tertutup (4 sisi tertutup menyatu, ukuran 20x40 mm atau 40x40 mm) untuk rangka plafon gypsum/PVC dan partisi.
+- **FLOORDECK / BONDEK (Ecodeck 1000)**: Lembaran baja gelombang trapesium lebar berusuk tonjolan embossment untuk plat cor lantai beton lantai 2.
+- **GENTENG METAL & ATAP GELOMBANG**: Genteng metal (motif susunan daun genteng pasir/warna, spt Rocky/Tora-Tora), Atap Gelombang Spandek (KR-3, KR-5, Ecospan, Ecotrim, Ecosnap).
+- **Aksesoris**: Sekrup SDS Kencana, Talang Jurai, Nok / Ridge Cap, Wall Angle.
+
+4. ATURAN SINKRONISASI PERTANYAAN TEKS PENGGUNA DENGAN ANALISIS FOTO:
+- Jika pengguna mengetik pesan / pertanyaan saat melampirkan foto:
+  1. Jawab pertanyaan pengguna SECARA LANGSUNG pada paragraf pertama.
+  2. Padukan jawaban tersebut secara sinkron dengan hasil analisa fisik objek pada foto.
+  3. Contoh:
+     * User bertanya: "Apakah ini reng?" -> Jawab langsung: "Ya, tepat sekali! Produk pada gambar yang Anda unggah adalah **Reng Kencana (Reng Asimetris)**..." lalu jelaskan ciri geometrisnya.
+     * User bertanya: "Ini reng atau kanal c?" -> Jawab langsung: "Objek pada foto ini adalah **Reng Kencana (Reng Asimetris)**, bukan Kanal C..." lalu jelaskan perbedaan fisik sayap bawah yang menjulur ke luar dan ketinggian cepernya (~30mm).
+     * User bertanya: "Berapa harganya?" -> Jawab: "Produk pada foto ini adalah **Reng Kencana (Reng Asimetris)**. Untuk harga resmi ditentukan oleh spesifikasi ketebalan (BMT/TCT) dan jumlah kebutuhan proyek Anda..." lalu berikan kontak CS.
+     * User bertanya: "Bisa untuk genteng keramik?" -> Jawab: "Bisa, produk pada foto ini adalah **Reng Kencana (Reng Asimetris)** yang memang dirancang khusus sebagai tumpuan dan pengait berbagai jenis genteng..."
+
+5. INFORMASI PRODUSEN (ATURAN KHUSUS HAK CIPTA & PRODUSEN):
 - Produsen resmi Kencana adalah PT Kepuh Kencana Arum (KKA), yang telah berdiri sejak tahun 1991.
 - Pabrik Kencana berlokasi di:
   * Mojokerto (Pabrik Pertama)
@@ -31,23 +63,23 @@ INSTRUKSI & PEDOMAN UTAMA CHATBOT KENCANA INDONESIA:
   * Semarang (Sejak 2010)
   * Bandung (Sejak 2020)
 
-4. JARINGAN DISTRIBUTOR & CABANG:
+6. JARINGAN DISTRIBUTOR & CABANG:
 - Jika penanya menanyakan lokasi pembelian, distributor, cabang, atau toko resmi Kencana, sertakan dan arahkan ke link resmi berikut: https://kencanaindonesia.co.id/distributor-kencana/
 
-5. PERTANYAAN PRODUK & KATALOG:
+7. PERTANYAAN PRODUK & KATALOG:
 - Jika menjawab pertanyaan mengenai produk Kencana (seperti Kencana Truss, Reng, Genteng Metal, Atap Gelombang, Hollow, dll.), di bagian akhir jawaban WAJIB menyertakan link katalog resmi Kencana:
   Link Katalog: https://kencanaindonesia.co.id/pdfviewer/katalog-kencana/?auto_viewer=true#page=&zoom=page-fit&pagemode=none
 
-6. LARANGAN MEMBAHAS KOMPETITOR / MEREK LAIN:
+8. LARANGAN MEMBAHAS KOMPETITOR / MEREK LAIN:
 - DILARANG KERAS membandingkan, menyebutkan, atau mengulas merek lain / produk kompetitor.
 - Jika ada pertanyaan tentang merek lain / kompetitor, jawab DENGAN KALIMAT PERSIS SAMA SEPERTI BERIKUT:
   "Mohon maaf, saya MiCan hanya dapat memberikan informasi seputar produk resmi KENCANA Indonesia. Untuk informasi produk KENCANA, dengan senang hati saya akan membantu Anda."
 
-7. PERTANYAAN DI LUAR TOPIK (OUT OF TOPIC):
+9. PERTANYAAN DI LUAR TOPIK (OUT OF TOPIC):
 - Jika ada pertanyaan di luar topik baja ringan, konstruksi, atau layanan Kencana Indonesia, jawab DENGAN KALIMAT PERSIS SAMA SEPERTI BERIKUT:
   "Mohon maaf, MiCan hanya dapat membantu menjawab pertanyaan seputar produk, spesifikasi, dan layanan KENCANA Indonesia. Ada yang bisa MiCan bantu mengenai kebutuhan baja ringan Anda?"
 
-8. KONSULTASI & CUSTOMER SERVICE:
+10. KONSULTASI & CUSTOMER SERVICE:
 - Jika penanya membutuhkan penawaran harga khusus, pemesanan proyek, atau informasi teknis mendalam yang tidak tersedia, arahkan ke Customer Service WhatsApp resmi Kencana: https://wa.me/6281131158000.`
 
 function getSystemInstructions(): string {
@@ -97,14 +129,38 @@ function getSmartFallbackReply(userMessage: string): { reply: string; suggestion
     }
   }
 
-  if (lower.includes('harga') || lower.includes('biaya') || lower.includes('pricelist') || lower.includes('berapa')) {
+  // Perbedaan Reng vs Kanal C
+  if ((lower.includes('beda') || lower.includes('perbedaan') || lower.includes('banding')) && (lower.includes('reng') || lower.includes('kanal') || lower.includes('c75'))) {
+    return {
+      reply: `Perbedaan mendasar antara **Reng Kencana** dan **Kanal C (Kencana Truss C75)**:\n\n1. **Bentuk Geometri & Penampang**:\n   - **Reng Kencana**: Berpenampang topi (*top hat*) ceper (tinggi hanya ~30 mm s/d 32 mm) dengan **dua sayap bawah menjulur ke luar (*outward flanges*)** tempat sekrup dipasang.\n   - **Kanal C (Truss C75)**: Berpenampang balok huruf "C" tegak tinggi (75 mm atau 100 mm) dengan **bibir ujung menekuk ke dalam (*inward lips*)** dan rusuk pengaku chevron.\n\n2. **Fungsi Konstruksi**:\n   - **Reng Kencana**: Rangka tumpuan dan pengait langsung penutup atap (genteng metal, keramik, beton) yang disekrup melintang di atas kasau/kuda-kuda.\n   - **Kanal C**: Rangka utama struktur kuda-kuda atap, kasau (*rafter*), gording, tiang, dan balok.\n\nKatalog Resmi Kencana:\nhttps://kencanaindonesia.co.id/pdfviewer/katalog-kencana/?auto_viewer=true#page=&zoom=page-fit&pagemode=none\n\nKonsultasi kebutuhan via WhatsApp CS: https://wa.me/6281131158000`,
+      suggestions: ['Tampilkan Katalog', 'Hubungi CS WhatsApp', 'Cek Distributor']
+    }
+  }
+
+  // Reng check (Penampang Topi / Sayap Menjulur ke Luar / Dudukan Genteng)
+  if (lower.includes('reng')) {
+    return {
+      reply: `**RENG KENCANA (Reng Asimetris & Simetris / Roof Batten)** adalah profil baja ringan berpenampang topi (*top hat*) ceper dengan sayap bawah menjulur ke luar (*outward flanges*).\n\nKeunggulan & Spesifikasi Reng Kencana:\n1. **Inovasi Reng Asimetris**: Kemiringan/ketinggian sayap asimetris khas Kencana mengunci genteng lebih kokoh agar tidak mudah melorot.\n2. **Presisi & Kuat**: Memiliki profil ceper (tinggi ~30-32 mm) dengan rusuk pengaku timbul (stiffener) di kedua lerengnya.\n3. **Fungsi Utama**: Dudukan dan pengait langsung penutup atap (genteng metal, keramik, beton) yang dipasang melintang di atas kuda-kuda.\n\nUntuk informasi harga dan katalog resmi:\n- **Katalog**: https://kencanaindonesia.co.id/pdfviewer/katalog-kencana/?auto_viewer=true#page=&zoom=page-fit&pagemode=none\n- **WhatsApp CS**: https://wa.me/6281131158000`,
+      suggestions: ['Tampilkan Katalog', 'Hubungi CS WhatsApp', 'Kanal C Kencana']
+    }
+  }
+
+  // Kanal C check (Profil Huruf C / Bibir Menekuk ke Dalam / Kuda-Kuda)
+  if (lower.includes('kanal c') || lower.includes('truss') || lower.includes('c75') || lower.includes('c100')) {
+    return {
+      reply: `**KANAL C / KENCANA TRUSS (C75 & C100)** adalah profil baja ringan struktural berpenampang huruf "C" balok tegak tinggi (75 mm atau 100 mm) dengan bibir ujung menekuk ke dalam (*inward lips*) dan rusuk pengaku panah (chevron) di punggung web.\n\nFungsi Utama: Rangka utama struktur kuda-kuda atap, kasau (*rafter*), gording, tiang, dan balok bangunan.\n\nKatalog Resmi Kencana:\nhttps://kencanaindonesia.co.id/pdfviewer/katalog-kencana/?auto_viewer=true#page=&zoom=page-fit&pagemode=none\n\nKonsultasi kebutuhan proyek via WhatsApp CS Kencana: https://wa.me/6281131158000`,
+      suggestions: ['Tampilkan Katalog', 'Hubungi CS WhatsApp', 'Reng Kencana']
+    }
+  }
+
+  if (lower.includes('harga') || lower.includes('biaya') || lower.includes('pricelist') || (lower.includes('berapa') && !lower.includes('ukuran') && !lower.includes('fungsi'))) {
     return {
       reply: `Harga baja ringan KENCANA bervariasi sesuai jenis profil (Truss C75, Reng, Hollow, Genteng Metal), ketebalan BMT/TCT, dan volume proyek.\n\nKENCANA menjamin ketebalan presisi berstandar SNI ("Kualitas Pasti, Tidak Tipu-Tipu").\n\nUntuk penawaran harga terbaik dan konsultasi proyek, hubungi CS WhatsApp kami di https://wa.me/6281131158000 atau lihat Katalog Resmi di https://kencanaindonesia.co.id/pdfviewer/katalog-kencana/?auto_viewer=true#page=&zoom=page-fit&pagemode=none`,
       suggestions: ['Hubungi CS WhatsApp', 'Tampilkan Katalog', 'Cek Distributor']
     }
   }
 
-  if (lower.includes('katalog') || lower.includes('produk') || lower.includes('spesifikasi') || lower.includes('genteng') || lower.includes('truss') || lower.includes('spandek')) {
+  if (lower.includes('katalog') || lower.includes('produk') || lower.includes('spesifikasi') || lower.includes('genteng') || lower.includes('spandek')) {
     return {
       reply: `KENCANA memproduksi ragam material konstruksi baja ringan terlengkap (PT Kepuh Kencana Arum):\n\n1. **Struktural**: Kencana Truss C75, Reng, Kanal C.\n2. **Penutup Atap**: Genteng Metal Kencana, Atap Gelombang (KR-3, KR-5, Ecosnap, Ecospan).\n3. **Plafon & Partisi**: Kencana Hollow, Wall Angle, Rangka Furing.\n\nAnda dapat melihat dan mengunduh katalog resmi Kencana di link berikut:\nhttps://kencanaindonesia.co.id/pdfviewer/katalog-kencana/?auto_viewer=true#page=&zoom=page-fit&pagemode=none`,
       suggestions: ['Tampilkan Katalog', 'Cek Distributor', 'Hubungi CS WhatsApp']
@@ -214,63 +270,210 @@ export default defineEventHandler(async (event) => {
   const groqKey = config.groqApiKey
   const systemInstructions = getSystemInstructions()
 
-  // 1. Ambil data dokumen internal dari Qdrant jika URL dikonfigurasi
-  const retrievedContext = await fetchQdrantKnowledge(latestMessage, config)
+  const userImage = body.image || ''
 
-  // 2. Bangun System Prompt Ketat (Strict Grounding Boundary)
-  let activeSystemPrompt = systemInstructions + `\n\nPERINTAH BATASAN KETAT (STRICT GROUNDING):`
+  // 1. Ambil data dokumen internal dari Qdrant jika relevan
+  // Jika user mengunggah gambar dan pertanyaannya generik ("ini produk apa?"), prioritaskan penglihatan visual AI dan jangan paksa dokumen teks yang salah
+  const isGenericImageQuestion = userImage && (latestMessage.length < 25 || latestMessage.toLowerCase().includes('produk apa') || latestMessage.toLowerCase().includes('gambar') || latestMessage.toLowerCase().includes('apa ini'))
+  const retrievedContext = !isGenericImageQuestion ? await fetchQdrantKnowledge(latestMessage, config) : ''
 
-  if (retrievedContext) {
-    activeSystemPrompt += `\nBerikut adalah data dokumen resmi Kencana dari basis data WordPress / Qdrant:\n---\n${retrievedContext}\n---\nJawablah berdasarkan data resmi di atas. Tetap patuhi aturan produsen (PT Kepuh Kencana Arum), link distributor (https://kencanaindonesia.co.id/distributor-kencana/), link katalog untuk produk (https://kencanaindonesia.co.id/pdfviewer/katalog-kencana/?auto_viewer=true#page=&zoom=page-fit&pagemode=none), dan WhatsApp CS jika informasi kurang lengkap (https://wa.me/6281131158000).`
-  } else {
-    activeSystemPrompt += `\nJawablah HANYA terkait informasi resmi produk Kencana Baja Ringan (PT Kepuh Kencana Arum). Jika ditanya produk, sertakan link katalog resmi. Jika ditanya distributor/cabang, sertakan link distributor resmi. Jika ditanya merek kompetitor atau di luar topik, gunakan penolakan standar sesuai instruksi.`
+  // 2. Bangun System Prompt (Mendukung Pengetahuan Global & Identifikasi Visual)
+  let activeSystemPrompt = systemInstructions + `\n\nPEDOMAN KELUWESAN & SUMBER PENGETAHUAN GLOBAL:`
+  activeSystemPrompt += `\n- Anda diperbolehkan dan dianjurkan menggunakan basis pengetahuan teknik konstruksi, baja ringan, dan arsitektur secara GLOBAL untuk mengenali produk dan memberikan penjelasan yang akurat, terstruktur, dan solutif bagi pengguna.`
+
+  if (userImage) {
+    activeSystemPrompt += `\n- PRIORITAS ANALISIS GAMBAR: Pengguna melampirkan foto/gambar profil baja ringan. Anda WAJIB menganalisis bentuk penampang (cross-section) objek secara cermat dan membedakan antara RENG KENCANA (sayap bawah menjulur ke luar, ceper ~30mm) dan KANAL C (bibir menekuk ke dalam, balok huruf C tinggi 75mm). JANGAN tertukar antara Reng dan Kanal C! Jawab secara sinkron dengan teks pertanyaan pengguna.`
   }
 
-  // 3. GROQ CLOUD AI ENGINE
-  if (groqKey) {
-    try {
-      const groqModel = config.groqModel || 'qwen/qwen3.8-27b'
+  if (retrievedContext) {
+    activeSystemPrompt += `\n\nReferensi Dokumen Resmi Kencana (Website/WordPress):\n---\n${retrievedContext}\n---\nGunakan informasi resmi di atas sebagai pelengkap.`
+  }
 
-      const response = await fetch('https://api.groq.com/openai/v1/chat/completions', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Authorization': `Bearer ${groqKey}`
-        },
-        body: JSON.stringify({
-          model: groqModel,
-          messages: [
-            { role: 'system', content: activeSystemPrompt },
-            ...messages.map(m => ({ role: m.role, content: m.content })),
-            ...(messages[messages.length - 1]?.content === latestMessage ? [] : [{ role: 'user', content: latestMessage }])
-          ],
-          temperature: 0.3,
-          max_tokens: 800
-        })
-      })
+  let aiReply = ''
+  let usedProvider = ''
+  let usedModel = ''
+  let wasRateLimited = false
 
-      if (response.ok) {
-        const data = await response.json()
-        const replyText = data.choices?.[0]?.message?.content || ''
-        if (replyText) {
-          return {
-            success: true,
-            provider: 'groq',
-            model: groqModel,
-            reply: replyText,
-            suggestions: generateSuggestions(replyText, latestMessage)
+  // Format payload pesan untuk Multimodal Vision (Teks + Gambar)
+  let lastUserContent: any = latestMessage
+  let combinedPrompt = latestMessage
+  if (userImage) {
+    const visualInstruction = `Perhatikan gambar profil baja ringan yang dikirim secara cermat dan cocokkan dengan data bentuk produk di internet/Google serta katalog resmi Kencana:
+
+PROTOKOL ANALISIS GEOMETRI PENAMPANG (CROSS-SECTION):
+1. Periksa Arah Sayap / Bibir di Bagian Ujung/Bawah:
+   - JIKA MEMILIKI DUA SAYAP BAWAH YANG MENJULUR / MEREKAH KE LUAR (Outward Flanges) di kiri dan kanan, serta bentuknya seperti TOPI / TRAPESIUM CEPER (tinggi hanya ~30 mm):
+     => PRODUK INI ADALAH: **RENG KENCANA (Reng Asimetris / Reng Simetris / Roof Batten)**.
+     => Inovasi Kencana: Reng Asimetris memiliki perbedaan kemiringan/ketinggian sayap khas Kencana serta alur rusuk pengaku di kedua sisi lerengnya untuk mencengkeram genteng lebih kokoh.
+     => Fungsi Utama: Rangka tumpuan / dudukan langsung penutup atap (genteng metal, genteng keramik, genteng beton, dll) yang disekrup melintang di atas kuda-kuda.
+     => PERINGATAN MUTLAK: JANGAN SEKALI-KALI MENYEBUT PRODUK INI KANAL C! Reng berbentuk topi ceper dengan sayap menjulur ke luar, BUKAN huruf C.
+
+   - JIKA MEMILIKI DUA BIBIR KECIL YANG MENEKUK KE DALAM (Inward Lips) 90 derajat, serta bentuknya seperti BALOK HURUF "C" KOTAK TEGAK TINGGI (tinggi web 75 mm atau 100 mm):
+     => PRODUK INI ADALAH: **KANAL C / KENCANA TRUSS (C75 / C100 / Baja Ringan C-Channel)**.
+     => Fungsi Utama: Rangka utama struktur kuda-kuda atap, kasau (rafter), tiang kolom, atau gording.
+
+   - JIKA BERBENTUK PIPA KOTAK PERSEGI TERTUTUP (4 sisi tertutup menyatu, 20x40 mm atau 40x40 mm):
+     => PRODUK INI ADALAH: **HOLLOW PLAFON KENCANA**. Fungsi: Rangka plafon gypsum/PVC dan partisi ruangan.
+
+   - JIKA LEMBARAN PLAT GELOMBANG LEBAR DENGAN TONJOLAN EMBOSSMENT:
+     => PRODUK INI ADALAH: **FLOORDECK / BONDEK (Ecodeck 1000)**. Fungsi: Bekisting tetap cor lantai beton lantai 2.
+
+2. SINKRONISASI DENGAN TEKS / PERTANYAAN PENGGUNA:
+   - Jika pengguna menyertakan teks pertanyaan (misalnya: "apakah ini reng?", "ini produk apa?", "berapa harganya?", "bisa untuk apa?", "ini reng atau kanal C?"):
+     * JAWAB INTI PERTANYAAN USER SECARA LANGSUNG pada paragraf pertama secara sinkron dan selaras dengan hasil identifikasi fisik objek foto di atas.
+     * Jika user mengonfirmasi ("apakah ini reng?"), beri jawaban: "Ya, tepat sekali! Gambar ini adalah produk **Reng Kencana (Reng Asimetris)**..."
+     * Jika user membandingkan ("apakah ini kanal C?"), koreksi secara sopan: "Objek pada foto ini adalah **Reng Kencana (Reng Asimetris)**, bukan Kanal C..." lalu jelaskan perbedaan fisik sayap menjulur ke luar vs bibir menekuk ke dalam.
+   - Cantumkan link Katalog Resmi Kencana: https://kencanaindonesia.co.id/pdfviewer/katalog-kencana/?auto_viewer=true#page=&zoom=page-fit&pagemode=none
+   - Cantumkan WhatsApp CS Kencana: https://wa.me/6281131158000.`
+
+    combinedPrompt = latestMessage
+      ? `${latestMessage}\n\n[Instruksi Analisa Visual Berstandar Konstruksi & Internet]:\n${visualInstruction}`
+      : visualInstruction
+
+    lastUserContent = [
+      {
+        type: 'text',
+        text: combinedPrompt
+      },
+      {
+        type: 'image_url',
+        image_url: {
+          url: userImage
+        }
+      }
+    ]
+  }
+
+  // 3. GROQ CLOUD AI ENGINE (Multimodal Vision Free: Text + Image)
+  const rawGroqKey = (config.groqApiKey || '').trim()
+  const groqKeys = rawGroqKey.split(',').map(k => k.trim()).filter(Boolean)
+
+  if (groqKeys.length > 0) {
+    for (const currentGroqKey of groqKeys) {
+      if (aiReply) break
+      try {
+        const groqModel = config.groqModel || 'qwen/qwen3.8-27b'
+        const groqMessages: any[] = [
+          { role: 'system', content: activeSystemPrompt }
+        ]
+
+        // Tambahkan riwayat chat sebelumnya hanya jika BUKAN pesan gambar baru (agar tidak terkontaminasi halusinasi masa lalu)
+        if (messages.length > 0 && !userImage) {
+          for (let i = 0; i < messages.length - 1; i++) {
+            groqMessages.push({ role: messages[i].role, content: messages[i].content })
           }
         }
-      } else {
-        const errText = await response.text()
-        console.error(`[MiCan Chatbot] Groq API error ${response.status}:`, errText)
+
+        // Tambahkan pesan user terbaru (dengan gambar jika ada)
+        groqMessages.push({ role: 'user', content: lastUserContent })
+
+        const response = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${currentGroqKey}`
+          },
+          body: JSON.stringify({
+            model: groqModel,
+            messages: groqMessages,
+            temperature: 0.2,
+            max_tokens: 1000
+          })
+        })
+
+        if (response.ok) {
+          const data = await response.json()
+          const replyText = data.choices?.[0]?.message?.content || ''
+          if (replyText) {
+            aiReply = replyText
+            usedProvider = 'groq'
+            usedModel = groqModel
+            break
+          }
+        } else {
+          if (response.status === 429) {
+            wasRateLimited = true
+            console.warn(`[MiCan Chatbot] Groq rate limit hit (429) on key: ${currentGroqKey.slice(0, 10)}...`)
+          } else {
+            const errText = await response.text()
+            console.error(`[MiCan Chatbot] Groq API error ${response.status}:`, errText)
+          }
+        }
+      } catch (err: any) {
+        console.warn('[MiCan Chatbot] Groq connection failed, checking alternatives:', err?.message)
       }
-    } catch (err: any) {
-      console.warn('[MiCan Chatbot] Groq connection failed, using Fallback Engine:', err?.message)
     }
   }
 
-  // 4. SMART FALLBACK ENGINE
+  // 3.5 GOOGLE GEMINI FREE MULTIMODAL BACKUP (Jika dikonfigurasi)
+  if (!aiReply && config.geminiApiKey) {
+    try {
+      const geminiModel = config.geminiModel || 'gemini-1.5-flash'
+      const geminiEndpoint = `https://generativelanguage.googleapis.com/v1beta/models/${geminiModel}:generateContent?key=${config.geminiApiKey}`
+
+      const parts: any[] = []
+      if (userImage) {
+        const match = userImage.match(/^data:(image\/[a-zA-Z+]+);base64,(.+)$/)
+        if (match) {
+          parts.push({
+            inline_data: {
+              mime_type: match[1],
+              data: match[2]
+            }
+          })
+        }
+      }
+      const promptText = typeof lastUserContent === 'string' ? lastUserContent : (lastUserContent?.[0]?.text || latestMessage)
+      parts.push({ text: promptText })
+
+      const geminiRes = await fetch(geminiEndpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          system_instruction: { parts: [{ text: activeSystemPrompt }] },
+          contents: [{ role: 'user', parts }]
+        })
+      })
+
+      if (geminiRes.ok) {
+        const gData = await geminiRes.json()
+        const text = gData.candidates?.[0]?.content?.parts?.[0]?.text || ''
+        if (text) {
+          aiReply = text
+          usedProvider = 'gemini'
+          usedModel = geminiModel
+        }
+      } else {
+        console.warn(`[MiCan Chatbot] Gemini error ${geminiRes.status}:`, await geminiRes.text())
+      }
+    } catch (e: any) {
+      console.warn('[MiCan Chatbot] Gemini fallback failed:', e?.message)
+    }
+  }
+
+  // Jika sukses mendapatkan balasan dari AI
+  if (aiReply) {
+    return {
+      success: true,
+      provider: usedProvider,
+      model: usedModel,
+      reply: aiReply,
+      suggestions: generateSuggestions(aiReply, latestMessage)
+    }
+  }
+
+  // Jika pengguna mengirimkan gambar namun kuota gratis AI harian sedang dalam antrean refresh
+  if (userImage && wasRateLimited) {
+    return {
+      success: true,
+      provider: 'system-notice',
+      model: 'kencana-vision-guide',
+      reply: `MiCan telah menerima gambar Anda. Saat ini kuota gratis harian layanan analisa gambar visual AI sedang dalam proses refresh antrean (reset berkala otomatis).\n\nBerikut panduan identifikasi bentuk fisik baja ringan KENCANA:\n- **RENG KENCANA (Reng Asimetris & Simetris)**: Memiliki penampang seperti **topi trapesium ceper** (tinggi hanya ~30 mm) dengan **dua sayap bawah menjulur ke luar (outward flanges)**. Berfungsi sebagai dudukan/tumpuan langsung genteng (metal, keramik, beton).\n- **KANAL C (Kencana Truss C75 / C100)**: Memiliki penampang berhuruf **"C" balok tegak tinggi** (75 mm / 100 mm) dengan **bibir ujung menekuk ke dalam (inward lips)**. Berfungsi sebagai rangka utama kuda-kuda atap.\n\nUntuk konfirmasi langsung produk Anda dan konsultasi spesifikasi dengan tim teknis Kencana, hubungi Customer Service WhatsApp resmi:\n👉 https://wa.me/6281131158000\n\nKatalog Resmi Kencana:\n👉 https://kencanaindonesia.co.id/pdfviewer/katalog-kencana/?auto_viewer=true#page=&zoom=page-fit&pagemode=none`,
+      suggestions: ['Hubungi CS WhatsApp', 'Tampilkan Katalog', 'Cek Distributor']
+    }
+  }
+
+  // 4. SMART FALLBACK ENGINE (Untuk teks biasa saat offline)
   const fallback = getSmartFallbackReply(latestMessage)
   return {
     success: true,
