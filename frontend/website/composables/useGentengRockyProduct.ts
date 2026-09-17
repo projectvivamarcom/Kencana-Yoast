@@ -225,7 +225,6 @@ export const useGentengRockyProduct = () => {
     technicalBannerText:
       'Perpaduan genteng metal dan taburan pasir batu alam BjLAS berkualitas dengan alur kapiler overlapping menjadikan Genteng Rocky aman dari kebocoran.',
     technicalDrawingImage: '/assets/img/spesifikasi-genteng-rocky-2.png',
-    model3dUrl: '/assets/roofing-walling/genteng/genteng-rocky.png',
     model3dUrl: '/assets/roofing-walling/genteng/Genteng-Rocky.glb',
     installationVideoUrl: 'https://www.youtube-nocookie.com/embed/N5GcDnf1gok'
   }
