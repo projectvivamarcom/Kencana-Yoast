@@ -2,6 +2,7 @@
 import { computed } from 'vue'
 import Navigation from '~/components/Navigation.vue'
 import Footer from '~/components/Footer.vue'
+import ChatbotWidget from '~/components/ChatbotWidget.vue'
 
 const route = useRoute()
 
@@ -37,5 +38,7 @@ const isOverlayPage = computed(() => overlayPages.includes(route.path))
       <slot />
     </main>
     <Footer />
+    <!-- MiCan Virtual Assistant Floating Chatbot -->
+    <ChatbotWidget />
   </div>
 </template>
