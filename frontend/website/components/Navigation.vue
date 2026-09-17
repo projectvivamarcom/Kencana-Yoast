@@ -258,16 +258,15 @@ const searchResults = computed(() => {
             </div>
           </div>
 
-          <!-- Katalog Link (External shortlink from WP) -->
-          <a 
-            href="https://shorturl.at/TcW29" 
-            target="_blank"
-            rel="noopener noreferrer"
+          <!-- Katalog Link (Internal Interactive Flipbook Reader) -->
+          <NuxtLink 
+            to="/katalog" 
             class="py-2 transition-colors"
             :class="isTransparent ? 'text-white hover:text-red-400' : 'text-slate-900 hover:text-kencana-red'"
+            active-class="!text-kencana-red font-bold"
           >
             Katalog
-          </a>
+          </NuxtLink>
 
           <!-- Berita Link -->
           <NuxtLink 
@@ -439,9 +438,9 @@ const searchResults = computed(() => {
         </div>
       </div>
 
-      <a href="https://shorturl.at/TcW29" target="_blank" class="block py-2.5 text-sm font-bold text-slate-900 border-b border-slate-50 min-h-[44px] flex items-center">
+      <NuxtLink to="/katalog" @click="isMobileMenuOpen = false" class="block py-2.5 text-sm font-bold text-slate-900 border-b border-slate-50 min-h-[44px] flex items-center">
         Katalog
-      </a>
+      </NuxtLink>
       <NuxtLink to="/articles" @click="isMobileMenuOpen = false" class="block py-2.5 text-sm font-bold text-slate-900 border-b border-slate-50 min-h-[44px] flex items-center">
         Berita
       </NuxtLink>

@@ -3,139 +3,160 @@ import type { JobOpening } from '~/types'
 export const useCareers = () => {
   const jobs: JobOpening[] = [
     {
-      id: 1,
-      title: 'Branch Manager Area Ngawi',
-      department: 'Branch Operations & Sales',
-      location: 'Ngawi, Jawa Timur',
-      type: 'Full-Time',
-      description: 'Memimpin operasional cabang Kencana Ngawi, mengelola tim sales dan distribusi, serta mencapai target penjualan produk baja ringan di wilayah Ngawi dan sekitarnya.',
+      id: 'branch-manager-area-gorontalo',
+      title: 'BRANCH MANAGER AREA GORONTALO',
+      location: 'Gorontalo',
+      type: 'Full Time',
+      department: 'Branch Management & Sales',
+      intro: 'Kualifikasi tenaga kerja yang kami butuhkan:',
       requirements: [
-        'Pendidikan minimal S1 Semua Jurusan',
-        'Pengalaman minimal 3 tahun sebagai Branch Manager / Sales Supervisor di industri bahan bangunan',
-        'Memiliki jiwa kepemimpinan, integritas tinggi, dan orientasi pada target',
-        'Memahami pasar konstruksi dan jaringan toko bangunan area Jawa Timur bagian barat'
+        'Kepala Cabang penempatan Gorontalo',
+        'Kandidat harus memiliki setidaknya Gelar Sarjana di bidang apapun',
+        'Setidaknya memiliki 5 tahun pengalaman sebagai Sales Manager atau Branch Manager terutama di bidang Bahan Bangunan atau FMCG',
+        'Memiliki kinerja dan kepribadian yang baik dan berintegrasi',
+        'Bersedia untuk bekerja di bawah tekanan dan target',
+        'Memiliki kemampuan Analisa data, Komunikasi dan Leadership yang baik',
+        'Terbiasa mengelola data menggunakan Microsoft Excel',
+        'Memahami pola penjualan dan distribusi di area kerja',
+        'Bersedia untuk melakukan perjalanan dinas',
+        'Diutamakan domisili Gorontalo dan sekitarnya'
       ]
     },
     {
-      id: 2,
-      title: 'Branch Manager Area Gorontalo',
-      department: 'Branch Operations & Sales',
-      location: 'Gorontalo, Sulawesi',
-      type: 'Full-Time',
-      description: 'Bertanggung jawab atas manajemen operasional, pergudangan, dan ekspansi pasar baja ringan Kencana di wilayah Gorontalo dan sekitarnya.',
+      id: 'branch-manager-area-palangkaraya',
+      title: 'BRANCH MANAGER AREA PALANGKARAYA',
+      location: 'Palangkaraya',
+      type: 'Full Time',
+      department: 'Branch Management & Sales',
+      intro: 'Kualifikasi tenaga kerja yang kami butuhkan:',
       requirements: [
-        'Pendidikan minimal S1 Semua Jurusan',
-        'Pengalaman minimal 3 tahun memimpin cabang operasional distributor material bangunan',
-        'Kemampuan komunikasi, negosiasi, dan manajemen tim yang unggul',
-        'Bersedia ditempatkan di Gorontalo'
+        'Kepala Cabang penempatan Palangkaraya',
+        'Kandidat harus memiliki setidaknya Gelar Sarjana di bidang apapun',
+        'Setidaknya memiliki 5 tahun pengalaman sebagai Sales Manager atau Branch Manager terutama di bidang Bahan Bangunan atau FMCG',
+        'Memiliki kinerja dan kepribadian yang baik dan berintegrasi',
+        'Bersedia untuk bekerja di bawah tekanan dan target',
+        'Memiliki kemampuan Analisa data, Komunikasi dan Leadership yang baik',
+        'Terbiasa mengelola data menggunakan Microsoft Excel',
+        'Memahami pola penjualan dan distribusi di area kerja',
+        'Bersedia untuk melakukan perjalanan dinas',
+        'Diutamakan domisili Palangkaraya dan sekitarnya'
       ]
     },
     {
-      id: 3,
-      title: 'Branch Manager Area Palangkaraya',
-      department: 'Branch Operations & Sales',
-      location: 'Palangkaraya, Kalimantan Tengah',
-      type: 'Full-Time',
-      description: 'Mengelola operasional cabang, menjaga ketersediaan rantai pasok produk baja ringan, serta menjalin kemitraan erat dengan kontraktor dan toko rekanan.',
-      requirements: [
-        'Pendidikan minimal S1 Semua Jurusan',
-        'Pengalaman terbukti di bidang sales & operasional material bangunan/baja ringan di Kalimantan',
-        'Memiliki kemampuan analisa pasar dan strategi penjualan yang kuat',
-        'Bersedia ditempatkan di Palangkaraya'
-      ]
-    },
-    {
-      id: 4,
-      title: 'National Sales Project Manager',
+      id: 'national-sales-product-manager-surabaya',
+      title: 'NATIONAL SALES PROJECT MANAGER (SURABAYA)',
+      location: 'Surabaya',
+      type: 'Full Time',
       department: 'Sales & Marketing',
-      location: 'Surabaya Head Office',
-      type: 'Full-Time',
-      description: 'Mengembangkan dan memenangkan proyek-proyek strategis skala nasional (BUMN, pemerintah, swasta) untuk solusi rangka atap, genteng metal, dan baja ringan Kencana.',
+      intro: 'Kualifikasi tenaga kerja yang dibutuhkan :',
       requirements: [
-        'S1 Teknik Sipil / Arsitektur / Manajemen Bisnis',
-        'Pengalaman minimal 5 tahun di bidang project sales B2B konstruksi skala nasional',
-        'Memiliki jaringan luas dengan konsultan arsitek, perencana, dan kontraktor utama',
-        'Mobilitas tinggi dan siap melakukan perjalanan dinas ke seluruh cabang Kencana'
+        'Pendidikan minimal S1 (diutamakan Manajemen, Marketing, atau terkait)',
+        'Pengalaman minimal 5–8 tahun di bidang sales, khususnya retail / building material / FMCG',
+        'Memiliki pengalaman memimpin tim sales skala nasional',
+        'Memiliki kemampuan leadership, komunikasi, dan negosiasi yang kuat',
+        'Target-oriented dan terbiasa bekerja dengan KPI',
+        'Bersedia melakukan perjalanan dinas ke berbagai wilayah',
+        'Bersedia penempatan di Surabaya'
       ]
     },
     {
-      id: 5,
-      title: 'Branch Manager Area Sukabumi',
-      department: 'Branch Operations & Sales',
-      location: 'Sukabumi, Jawa Barat',
-      type: 'Full-Time',
-      description: 'Memimpin penetrasi pasar dan ekspansi jaringan distribusi baja ringan Kencana di wilayah Sukabumi, Cianjur, dan sekitarnya.',
+      id: 'branch-manager-area-sukabumi',
+      title: 'BRANCH MANAGER AREA SUKABUMI',
+      location: 'Sukabumi',
+      type: 'Full Time',
+      department: 'Branch Management & Sales',
+      intro: 'Kualifikasi tenaga kerja yang kami butuhkan:',
       requirements: [
-        'Pendidikan S1 Semua Jurusan',
-        'Pengalaman minimal 3 tahun di bidang distribusi bahan bangunan',
-        'Mampu menyusun rencana kerja strategis dan mengelola tim lapangan secara efektif'
+        'Kepala Cabang penempatan Sukabumi',
+        'Kandidat harus memiliki setidaknya Gelar Sarjana di bidang apapun',
+        'Setidaknya memiliki 5 tahun pengalaman sebagai Sales Manager atau Branch Manager terutama di bidang Bahan Bangunan atau FMCG',
+        'Memiliki kinerja dan kepribadian yang baik dan berintegrasi',
+        'Bersedia untuk bekerja di bawah tekanan dan target',
+        'Memiliki kemampuan Analisa data, Komunikasi dan Leadership yang baik',
+        'Terbiasa mengelola data menggunakan Microsoft Excel',
+        'Memahami pola penjualan dan distribusi di area kerja',
+        'Bersedia untuk melakukan perjalanan dinas',
+        'Diutamakan domisili Sukabumi dan sekitarnya'
       ]
     },
     {
-      id: 6,
-      title: 'Branch Manager Area Majalengka',
-      department: 'Branch Operations & Sales',
-      location: 'Majalengka, Jawa Barat',
-      type: 'Full-Time',
-      description: 'Mengoptimalkan performa penjualan dan operasional logistik cabang Kencana di area Majalengka dan kawasan Ciayumajakuning.',
+      id: 'branch-manager-area-majalengka',
+      title: 'BRANCH MANAGER AREA MAJALENGKA',
+      location: 'Majalengka',
+      type: 'Full Time',
+      department: 'Branch Management & Sales',
+      intro: 'Kualifikasi tenaga kerja yang kami butuhkan:',
       requirements: [
-        'Pendidikan S1 Semua Jurusan',
-        'Pengalaman memimpin unit bisnis atau cabang distributor',
-        'Memiliki relasi yang baik dengan pelaku industri konstruksi setempat'
+        'Kepala Cabang penempatan Majalengka',
+        'Kandidat harus memiliki setidaknya Gelar Sarjana di bidang apapun',
+        'Setidaknya memiliki 5 tahun pengalaman sebagai Sales Manager atau Branch Manager terutama di bidang Bahan Bangunan atau FMCG',
+        'Memiliki kinerja dan kepribadian yang baik dan berintegrasi',
+        'Bersedia untuk bekerja di bawah tekanan dan target',
+        'Memiliki kemampuan Analisa data, Komunikasi dan Leadership yang baik',
+        'Terbiasa mengelola data menggunakan Microsoft Excel',
+        'Memahami pola penjualan dan distribusi di area kerja',
+        'Bersedia untuk melakukan perjalanan dinas',
+        'Diutamakan domisili Majalengka dan sekitarnya'
       ]
     },
     {
-      id: 7,
-      title: 'Branch Manager Area Magelang',
-      department: 'Branch Operations & Sales',
-      location: 'Magelang, Jawa Tengah',
-      type: 'Full-Time',
-      description: 'Memimpin pertumbuhan pangsa pasar Kencana di wilayah Magelang, Kedu, dan sekitarnya melalui strategi pemasaran retail dan proyek.',
+      id: 'branch-manager-area-magelang',
+      title: 'BRANCH MANAGER AREA MAGELANG',
+      location: 'Magelang',
+      type: 'Full Time',
+      department: 'Branch Management & Sales',
+      intro: 'Kualifikasi tenaga kerja yang kami butuhkan:',
       requirements: [
-        'Pendidikan S1 Semua Jurusan',
-        'Pengalaman minimal 3 tahun di level manajerial industri bahan bangunan',
-        'Memiliki kemampuan kepemimpinan dan manajerial yang tangguh'
+        'Kepala Cabang penempatan Magelang',
+        'Kandidat harus memiliki setidaknya Gelar Sarjana di bidang apapun',
+        'Setidaknya memiliki 5 tahun pengalaman sebagai Sales Manager atau Branch Manager terutama di bidang Bahan Bangunan atau FMCG',
+        'Memiliki kinerja dan kepribadian yang baik dan berintegrasi',
+        'Bersedia untuk bekerja di bawah tekanan dan target',
+        'Memiliki kemampuan Analisa data, Komunikasi dan Leadership yang baik',
+        'Terbiasa mengelola data menggunakan Microsoft Excel',
+        'Memahami pola penjualan dan distribusi di area kerja',
+        'Bersedia untuk melakukan perjalanan dinas',
+        'Diutamakan domisili Magelang dan sekitarnya'
       ]
     },
     {
-      id: 8,
-      title: 'Branch Manager Area Kupang',
-      department: 'Branch Operations & Sales',
-      location: 'Kupang, Nusa Tenggara Timur',
-      type: 'Full-Time',
-      description: 'Mengelola operasional kantor cabang, pergudangan, dan distribusi produk baja ringan Kencana di seluruh kepulauan NTT.',
+      id: 'branch-manager-area-garut',
+      title: 'BRANCH MANAGER AREA GARUT',
+      location: 'Garut',
+      type: 'Full Time',
+      department: 'Branch Management & Sales',
+      intro: 'Kualifikasi tenaga kerja yang kami butuhkan:',
       requirements: [
-        'Pendidikan S1 Semua Jurusan',
-        'Pengalaman minimal 3 tahun mengelola cabang distribusi di wilayah Indonesia Timur',
-        'Mampu bekerja mandiri dengan integritas dan etos kerja tinggi'
+        'Kepala Cabang penempatan Garut',
+        'Kandidat harus memiliki setidaknya Gelar Sarjana di bidang apapun',
+        'Setidaknya memiliki 5 tahun pengalaman sebagai Sales Manager atau Branch Manager terutama di bidang Bahan Bangunan atau FMCG',
+        'Memiliki kinerja dan kepribadian yang baik dan berintegrasi',
+        'Bersedia untuk bekerja di bawah tekanan dan target',
+        'Memiliki kemampuan Analisa data, Komunikasi dan Leadership yang baik',
+        'Terbiasa mengelola data menggunakan Microsoft Excel',
+        'Memahami pola penjualan dan distribusi di area kerja',
+        'Bersedia untuk melakukan perjalanan dinas',
+        'Diutamakan domisili Garut dan sekitarnya'
       ]
     },
     {
-      id: 9,
-      title: 'Senior Civil Engineer (Structural Steel)',
-      department: 'Engineering & R&D',
-      location: 'Surabaya Head Office',
-      type: 'Full-Time',
-      description: 'Bertanggung jawab melakukan kalkulasi struktur rangka atap baja ringan (truss software MaxiCAD), perancangan detail sambungan, serta supervisi uji beban standar SNI.',
+      id: 'branch-manager-area-kupang',
+      title: 'BRANCH MANAGER AREA KUPANG',
+      location: 'Kupang',
+      type: 'Full Time',
+      department: 'Branch Management & Sales',
+      intro: 'Kualifikasi tenaga kerja yang kami butuhkan:',
       requirements: [
-        'S1 Teknik Sipil dari universitas terakreditasi',
-        'Pengalaman minimal 3 tahun di bidang perancangan struktur baja / cold-formed steel',
-        'Mahir software SAP2000, ETABS, AutoCAD, dan MaxiCAD Design Software',
-        'Memahami standarisasi SNI 8399 dan SNI 4096'
-      ]
-    },
-    {
-      id: 10,
-      title: 'Quality Assurance & ISO Supervisor',
-      department: 'Manufacturing Plant',
-      location: 'Pabrik Kencana Mojokerto',
-      type: 'Full-Time',
-      description: 'Memastikan seluruh rollforming produk baja ringan memenuhi toleransi ketebalan, lapisan coating seng-aluminium AZ100, dan kesesuaian sertifikasi ISO 9001:2015.',
-      requirements: [
-        'D3/S1 Teknik Mesin / Teknik Metalurgi / Teknik Industri',
-        'Pengalaman 2 tahun sebagai QA/QC di industri manufaktur baja lembaran / rollforming',
-        'Paham penggunaan alat ukur presisi (Micrometer, Coating Thickness Gauge, Tensile Test)',
-        'Teliti, disiplin, dan memahami sistem manajemen mutu ISO'
+        'Kepala Cabang penempatan Kupang',
+        'Kandidat harus memiliki setidaknya Gelar Sarjana di bidang apapun',
+        'Setidaknya memiliki 5 tahun pengalaman sebagai Sales Manager atau Branch Manager terutama di bidang Bahan Bangunan atau FMCG',
+        'Memiliki kinerja dan kepribadian yang baik dan berintegrasi',
+        'Bersedia untuk bekerja di bawah tekanan dan target',
+        'Memiliki kemampuan Analisa data, Komunikasi dan Leadership yang baik',
+        'Terbiasa mengelola data menggunakan Microsoft Excel',
+        'Memahami pola penjualan dan distribusi di area kerja',
+        'Bersedia untuk melakukan perjalanan dinas',
+        'Diutamakan domisili Kupang dan sekitarnya'
       ]
     }
   ]
