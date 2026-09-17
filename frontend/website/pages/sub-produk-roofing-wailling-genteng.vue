@@ -19,7 +19,7 @@ const pageDescription =
 useHead({
   title: pageTitle,
   link: [
-    { rel: 'canonical', href: 'https://kencanaindonesia.co.id/sub-produk-roofing-wailling-genteng/' }
+    { rel: 'canonical', href: '/sub-produk-roofing-wailling-genteng' }
   ]
 })
 
@@ -28,7 +28,7 @@ useSeoMeta({
   description: pageDescription,
   ogTitle: pageTitle,
   ogDescription: pageDescription,
-  ogUrl: 'https://kencanaindonesia.co.id/sub-produk-roofing-wailling-genteng/',
+  ogUrl: '/sub-produk-roofing-wailling-genteng',
   ogImage: '/assets/roofing-walling/genteng/genteng-cakra.png',
   ogType: 'article',
   twitterCard: 'summary_large_image',
