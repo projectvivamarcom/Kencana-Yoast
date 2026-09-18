@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, computed, nextTick, onMounted } from 'vue'
+import { ref, computed, nextTick, onMounted, watch } from 'vue'
 import {
   MessageCircle,
   X,
@@ -24,7 +24,8 @@ import {
   RotateCcw,
   Bot,
   Download,
-  FileDown
+  FileDown,
+  Paperclip
 } from 'lucide-vue-next'
 
 interface ChatMessage {
@@ -48,6 +49,10 @@ const isLoading = ref(false)
 const chatContainer = ref<HTMLElement | null>(null)
 const isDownloadMenuOpen = ref(false)
 const showDownloadToast = ref(false)
+const fileInput = ref<HTMLInputElement | null>(null)
+const selectedImage = ref<string | null>(null)
+const showImageUpload = ref(false)
+const showResetConfirm = ref(false)
 
 // AI Connection Status
 const aiStatus = ref<{
@@ -85,17 +90,13 @@ const quickActions = [
     title: 'KENCANA Store',
     desc: 'Belanja produk resmi online',
     icon: ShoppingBag,
-    action: () => {
-      window.open('https://kencanastore.co.id/', '_blank')
-    }
+    action: () => sendQuickQuery('Bagaimana cara belanja di KENCANA Store?')
   },
   {
     title: 'Kalkulator Baja Ringan',
     desc: 'Hitung kebutuhan material',
     icon: Calculator,
-    action: () => {
-      navigateTo('/kalkulator-kencana')
-    }
+    action: () => sendQuickQuery('Bagaimana cara menghitung kebutuhan material dengan Kalkulator Baja Ringan Kencana?')
   },
   {
     title: 'Katalog Produk',
@@ -119,7 +120,99 @@ const getCurrentTime = () => {
   return `${hours}:${minutes}`
 }
 
-// Inisialisasi Pesan Awal
+// Storage Key untuk persistensi riwayat chat di browser
+const CHAT_STORAGE_KEY = 'mican_chat_history_v1'
+const CHAT_VIEW_KEY = 'mican_chat_view_mode_v1'
+const CHAT_OPEN_KEY = 'mican_chat_open_state_v1'
+const CHAT_TIME_KEY = 'mican_chat_last_active_v1'
+
+// Durasi kedaluwarsa otomatis: 24 Jam (86.400.000 ms)
+const ONE_DAY_MS = 24 * 60 * 60 * 1000
+
+// Bersihkan data chat di localStorage
+const clearChatStorage = () => {
+  if (typeof window === 'undefined') return
+  try {
+    localStorage.removeItem(CHAT_STORAGE_KEY)
+    localStorage.removeItem(CHAT_VIEW_KEY)
+    localStorage.removeItem(CHAT_TIME_KEY)
+    localStorage.removeItem(CHAT_OPEN_KEY)
+  } catch (err) {
+    console.warn('Gagal membersihkan storage chat:', err)
+  }
+}
+
+// Simpan riwayat chat ke localStorage (Maks. 50 pesan terakhir + update timestamp aktif)
+const saveChatState = () => {
+  if (typeof window === 'undefined') return
+  try {
+    // Batasi maksimal 50 pesan terakhir agar performa rendering antarmuka selalu mulus & ringan
+    if (messages.value.length > 50) {
+      messages.value = [messages.value[0], ...messages.value.slice(-49)]
+    }
+
+    localStorage.setItem(CHAT_STORAGE_KEY, JSON.stringify(messages.value))
+    localStorage.setItem(CHAT_VIEW_KEY, viewMode.value)
+    localStorage.setItem(CHAT_TIME_KEY, Date.now().toString())
+    localStorage.setItem(CHAT_OPEN_KEY, JSON.stringify({
+      isOpen: isOpen.value,
+      isExpanded: isExpanded.value,
+      isMinimized: isMinimized.value
+    }))
+  } catch (err) {
+    // QuotaExceededError handling
+    console.warn('Gagal menyimpan chat ke localStorage:', err)
+  }
+}
+
+// Muat riwayat chat dari localStorage saat komponen dipasang
+const loadChatState = () => {
+  if (typeof window === 'undefined') return
+  try {
+    // 1. Cek apakah riwayat sudah lebih dari 24 jam tidak aktif
+    const lastActive = localStorage.getItem(CHAT_TIME_KEY)
+    if (lastActive) {
+      const elapsed = Date.now() - parseInt(lastActive, 10)
+      if (elapsed > ONE_DAY_MS) {
+        // Otomatis kedaluwarsa setelah 24 jam tidak aktif
+        clearChatStorage()
+        initInitialGreeting()
+        return
+      }
+    }
+
+    // 2. Muat riwayat percakapan tersimpan
+    const saved = localStorage.getItem(CHAT_STORAGE_KEY)
+    if (saved) {
+      const parsed = JSON.parse(saved)
+      if (Array.isArray(parsed) && parsed.length > 0) {
+        messages.value = parsed
+        const savedView = localStorage.getItem(CHAT_VIEW_KEY)
+        if (savedView === 'chat' || savedView === 'welcome') {
+          viewMode.value = savedView as 'welcome' | 'chat'
+        } else if (parsed.length > 1) {
+          viewMode.value = 'chat'
+        }
+      }
+    }
+
+    const savedOpen = localStorage.getItem(CHAT_OPEN_KEY)
+    if (savedOpen) {
+      const parsedOpen = JSON.parse(savedOpen)
+      if (parsedOpen.isOpen !== undefined) isOpen.value = parsedOpen.isOpen
+      if (parsedOpen.isExpanded !== undefined) isExpanded.value = parsedOpen.isExpanded
+      if (parsedOpen.isMinimized !== undefined) isMinimized.value = parsedOpen.isMinimized
+    }
+  } catch (err) {
+    console.warn('Gagal memuat chat dari localStorage:', err)
+  }
+
+  if (messages.value.length === 0) {
+    initInitialGreeting()
+  }
+}
+
+// Inisialisasi Pesan Awal jika riwayat kosong
 const initInitialGreeting = () => {
   if (messages.value.length === 0) {
     messages.value.push({
@@ -128,11 +221,27 @@ const initInitialGreeting = () => {
       content: 'Halo! Saya MiCan 👋\nAda yang bisa saya bantu hari ini?',
       time: getCurrentTime()
     })
+    saveChatState()
   }
 }
 
-// Periksa status server AI saat mounted
+// Watch perubahan messages, viewMode, dan open state untuk disimpan secara real-time
+watch(
+  messages,
+  () => {
+    saveChatState()
+  },
+  { deep: true }
+)
+
+watch([viewMode, isOpen, isExpanded, isMinimized], () => {
+  saveChatState()
+})
+
+// Periksa status server AI saat mounted & muat chat tersimpan
 onMounted(async () => {
+  loadChatState()
+
   try {
     const res = await fetch('/api/ai-status')
     if (res.ok) {
@@ -152,20 +261,38 @@ const scrollToBottom = async () => {
   }
 }
 
-// Buka Chatbot
+// Auto-scroll ke atas (Top) agar tampilan awal / hero card MiCan langsung terlihat jelas
+const scrollToTop = async () => {
+  await nextTick()
+  if (chatContainer.value) {
+    chatContainer.value.scrollTop = 0
+  }
+}
+
+// Buka Chatbot (Default ke welcome screen dan scroll ke posisi top)
 const openChat = (mode: 'welcome' | 'chat' = 'welcome') => {
   isOpen.value = true
   isMinimized.value = false
-  if (messages.value.length > 1) {
-    viewMode.value = 'chat'
-  } else {
-    viewMode.value = mode
-  }
+  viewMode.value = mode
   if (messages.value.length === 0) {
     initInitialGreeting()
   }
-  scrollToBottom()
+  saveChatState()
+  if (mode === 'welcome') {
+    scrollToTop()
+  } else {
+    scrollToBottom()
+  }
 }
+
+// Watch perubahan viewMode agar posisi scroll selalu pas
+watch(viewMode, (newVal) => {
+  if (newVal === 'welcome') {
+    scrollToTop()
+  } else {
+    scrollToBottom()
+  }
+})
 
 // Toggle Minimized
 const toggleMinimize = () => {
@@ -173,12 +300,18 @@ const toggleMinimize = () => {
   if (isMinimized.value) {
     isExpanded.value = false
   }
+  saveChatState()
 }
 
 // Toggle Expand/Maximize
 const toggleExpand = () => {
   isExpanded.value = !isExpanded.value
-  scrollToBottom()
+  saveChatState()
+  if (viewMode.value === 'welcome') {
+    scrollToTop()
+  } else {
+    scrollToBottom()
+  }
 }
 
 // Tutup Chatbot
@@ -186,14 +319,88 @@ const closeChat = () => {
   isOpen.value = false
   isExpanded.value = false
   isMinimized.value = false
+  saveChatState()
 }
 
-// Reset ke Welcome Screen & Bersihkan riwayat percakapan lama
+// Kembali ke Welcome Screen di posisi atas tanpa menghapus riwayat percakapan pengguna
 const resetToWelcome = () => {
   viewMode.value = 'welcome'
   isDownloadMenuOpen.value = false
+  scrollToTop()
+  saveChatState()
+}
+
+// Konfirmasi Mulai Obrolan Baru (Reset & Bersihkan Riwayat Chat)
+const confirmResetChat = () => {
+  showResetConfirm.value = false
+  clearChatStorage()
   messages.value = []
   initInitialGreeting()
+  viewMode.value = 'welcome'
+  scrollToTop()
+}
+
+// Buka dialog pemilihan file gambar
+const triggerFileInput = () => {
+  if (fileInput.value) {
+    fileInput.value.value = ''
+    fileInput.value.click()
+  }
+}
+
+// Hapus gambar yang dipilih
+const removeSelectedImage = () => {
+  selectedImage.value = null
+  if (fileInput.value) {
+    fileInput.value.value = ''
+  }
+}
+
+// Kompres dan ubah gambar ke base64 (Max 800px untuk menghemat kuota token & mempercepat respon AI)
+const handleImageUpload = (event: Event) => {
+  const target = event.target as HTMLInputElement
+  const file = target.files?.[0]
+  if (!file) return
+
+  if (!file.type.startsWith('image/')) {
+    alert('Silakan pilih file gambar (JPG, PNG, WEBP).')
+    return
+  }
+
+  const reader = new FileReader()
+  reader.onload = (e) => {
+    const img = new Image()
+    img.onload = () => {
+      const canvas = document.createElement('canvas')
+      let width = img.width
+      let height = img.height
+      const MAX_SIZE = 800
+
+      if (width > height) {
+        if (width > MAX_SIZE) {
+          height = Math.round((height * MAX_SIZE) / width)
+          width = MAX_SIZE
+        }
+      } else {
+        if (height > MAX_SIZE) {
+          width = Math.round((width * MAX_SIZE) / height)
+          height = MAX_SIZE
+        }
+      }
+
+      canvas.width = width
+      canvas.height = height
+      const ctx = canvas.getContext('2d')
+      if (ctx) {
+        ctx.drawImage(img, 0, 0, width, height)
+        selectedImage.value = canvas.toDataURL('image/jpeg', 0.82)
+      } else {
+        selectedImage.value = e.target?.result as string
+      }
+    }
+    img.src = e.target?.result as string
+  }
+  reader.readAsDataURL(file)
 }
 
 // Download Riwayat Percakapan (.txt atau .md)
@@ -275,24 +482,32 @@ const sendQuickQuery = (text: string) => {
   sendMessage()
 }
 
-// Kirim pesan user
+// Kirim pesan user (Mendukung Teks dan/atau Gambar)
 const sendMessage = async () => {
   const text = inputMessage.value.trim()
-  if (!text || isLoading.value) return
+  const image = selectedImage.value
+  if ((!text && !image) || isLoading.value) return
 
   // Switch ke tampilan chat
   viewMode.value = 'chat'
   initInitialGreeting()
 
-  // Tambahkan pesan user
+  const userText = text || 'Mohon analisa produk Kencana pada foto yang saya unggah ini.'
+
+  // Tambahkan pesan user dengan lampiran gambar jika ada
   const userMsg: ChatMessage = {
     id: 'user-' + Date.now(),
     role: 'user',
-    content: text,
+    content: userText,
+    image: image,
     time: getCurrentTime()
   }
   messages.value.push(userMsg)
+
+  // Bersihkan input teks & lampiran gambar
   inputMessage.value = ''
+  selectedImage.value = null
+  if (fileInput.value) fileInput.value.value = ''
 
   scrollToBottom()
   isLoading.value = true
@@ -311,7 +526,8 @@ const sendMessage = async () => {
       },
       body: JSON.stringify({
         messages: payloadMessages,
-        message: userMsg.content
+        message: userMsg.content,
+        image: image || undefined
       })
     })
 
@@ -337,7 +553,7 @@ const sendMessage = async () => {
     messages.value.push({
       id: 'bot-err-' + Date.now(),
       role: 'assistant',
-      content: 'Koneksi ke asisten AI sedang terhambat. Silakan hubungi langsung Customer Service KENCANA via WhatsApp di 0811-3115-8888.',
+      content: 'Koneksi ke asisten AI sedang terhambat. Silakan hubungi langsung Customer Service KENCANA via WhatsApp di [Hubungi CS via WhatsApp](https://wa.me/6281131158000).',
       time: getCurrentTime()
     })
   } finally {
@@ -346,7 +562,7 @@ const sendMessage = async () => {
   }
 }
 
-// Helper untuk membuat HTML button action link (Direct ke link, target="_blank", rel="noopener noreferrer")
+// Helper untuk membuat HTML button action link (Direct ke link, target="_blank" untuk eksternal atau buka halaman)
 const createActionButtonHtml = (url: string, customLabel?: string): string => {
   const cleanUrl = url.replace(/[\.,;\)]+$/, '').trim()
   let label = customLabel || 'Buka Link'
@@ -357,15 +573,34 @@ const createActionButtonHtml = (url: string, customLabel?: string): string => {
     if (!customLabel) label = 'Hubungi CS via WhatsApp'
     bgClass = 'bg-emerald-600 hover:bg-emerald-700 text-white'
     iconSvg = `<svg class="w-3.5 h-3.5 inline-block shrink-0 fill-current" viewBox="0 0 24 24"><path d="M12.031 2c-5.514 0-9.999 4.486-9.999 10 0 1.763.459 3.481 1.332 4.996l-1.364 4.986 5.105-1.338c1.458.796 3.102 1.215 4.767 1.215 5.515 0 10-4.486 10-10s-4.485-10-9.999-10zm5.828 14.218c-.244.688-1.428 1.314-1.975 1.371-.502.052-1.156.082-3.351-.828-2.802-1.162-4.593-4.01-4.735-4.198-.139-.188-1.137-1.514-1.137-2.888 0-1.374.72-2.05.975-2.332.254-.282.553-.353.738-.353.184 0 .367.002.528.01.171.008.401-.065.627.478.236.567.804 1.961.875 2.104.07.142.117.309.023.497-.094.187-.141.304-.283.472-.141.169-.297.377-.424.506-.142.143-.29.298-.125.58.165.283.735 1.214 1.577 1.965 1.084.966 1.998 1.266 2.28 1.408.283.141.448.118.614-.071.165-.188.707-.824.895-1.106.188-.283.376-.235.635-.141.259.094 1.646.776 1.928.918.283.141.471.212.542.33.07.118.07.683-.174 1.371z"/></svg>`
-  } else if (cleanUrl.includes('distributor-kencana')) {
-    if (!customLabel) label = 'Cek Lokasi Distributor Resmi'
+  } else if (cleanUrl.includes('kencanastore.co.id')) {
+    if (!customLabel) label = 'Kunjungi KENCANA Store'
     bgClass = 'bg-red-600 hover:bg-red-700 text-white'
-  } else if (cleanUrl.includes('katalog-kencana')) {
-    if (!customLabel) label = 'Buka Katalog Resmi (PDF)'
+  } else if (cleanUrl.includes('kalkulator-kencana') || cleanUrl.includes('kalkulator')) {
+    if (!customLabel) label = 'Buka Kalkulator Baja Ringan'
+    bgClass = 'bg-amber-600 hover:bg-amber-700 text-white'
+  } else if (cleanUrl.includes('distributor-kencana') || cleanUrl === '/branches' || cleanUrl.includes('/branches') || cleanUrl === '/cabang') {
+    if (!customLabel) label = 'Cek Lokasi Cabang & Distributor'
+    bgClass = 'bg-red-600 hover:bg-red-700 text-white'
+  } else if (cleanUrl.includes('katalog-kencana') || cleanUrl === '/katalog' || cleanUrl.includes('/katalog')) {
+    if (!customLabel) label = 'Lihat Katalog Produk'
     bgClass = 'bg-slate-800 hover:bg-slate-900 text-white'
   }
+  // Aturan tab baru (target="_blank"):
+  // HANYA untuk:
+  // 1. Hubungi CS via WhatsApp (wa.me / whatsapp)
+  // 2. KENCANA Store (kencanastore.co.id)
+  // 3. Katalog Produk (katalog / /katalog)
+  // Link lainnya (seperti Kalkulator Baja Ringan, Cabang Kencana, dll.) dibuka di halaman/tab yang sama (riwayat chat tetap tersimpan aman).
+  const isNewTab =
+    cleanUrl.includes('wa.me') ||
+    cleanUrl.includes('whatsapp') ||
+    cleanUrl.includes('kencanastore.co.id') ||
+    cleanUrl.includes('katalog')
 
-  return `<a href="${cleanUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 my-1.5 rounded-xl font-bold text-xs shadow-sm transition-all no-underline cursor-pointer ${bgClass} hover:shadow-md hover:scale-[1.02] active:scale-[0.98]">${label} ${iconSvg}</a>`
+  const targetAttr = isNewTab ? 'target="_blank" rel="noopener noreferrer"' : ''
+
+  return `<a href="${cleanUrl}" ${targetAttr} class="inline-flex items-center gap-1.5 px-3.5 py-2 my-1.5 rounded-xl font-bold text-xs shadow-sm transition-all no-underline cursor-pointer ${bgClass} hover:shadow-md hover:scale-[1.02] active:scale-[0.98]">${label} ${iconSvg}</a>`
 }
 
 // Parsing Pesan Berformat Khusus (List Bernomor dengan Badge Bulat Merah)
@@ -440,14 +675,20 @@ const formatMarkdown = (text: string) => {
   // Clean stray quote bugs like ''** or ''
   let result = text.replace(/''\*\*/g, '**').replace(/\*\*''/g, '**')
 
-  // Convert markdown links [Text](URL) into Action Buttons
-  result = result.replace(/\[([^\]]+)\]\((https?:\/\/[^\s\)]+)\)/g, (_match, title, url) => {
+  // Convert markdown links [Text](URL) into Action Buttons (supports https://, http://, or relative paths like /katalog)
+  result = result.replace(/\[([^\]]+)\]\(((?:https?:\/\/|\/)[^\s\)]+)\)/g, (_match, title, url) => {
     return createActionButtonHtml(url, title)
   })
 
   // Convert raw URLs (https://...) into Action Buttons
   const rawUrlRegex = /(?<!href="|href='|>)(https?:\/\/[^\s<"'\)]+)/g
   result = result.replace(rawUrlRegex, (url) => {
+    return createActionButtonHtml(url)
+  })
+
+  // Convert standalone relative route paths (/katalog, /branches, /kalkulator-kencana) preceded by whitespace/newline/bullet
+  const standaloneRouteRegex = /(?<=^|[\s\n>•\-\:])(\/(?:katalog|branches|cabang|kalkulator-kencana|distributor-kencana)[^\s<"'\)]*)/gm
+  result = result.replace(standaloneRouteRegex, (url) => {
     return createActionButtonHtml(url)
   })
 
@@ -610,7 +851,7 @@ const copyToClipboard = async (msg: ChatMessage) => {
       <!-- HEADER -->
       <div class="px-4 py-3.5 bg-white border-b border-slate-100 flex items-center justify-between shrink-0 select-none">
         <div class="flex items-center gap-3">
-          <!-- MiCan Circular Avatar with Green Ring -->
+          <!-- MiCan Circular Avatar (Clean, tanpa dot hijau) -->
           <div class="relative w-10 h-10 rounded-full overflow-hidden ring-2 ring-red-100 bg-red-50 shrink-0">
             <img
               src="/images/general/mican.webp"
@@ -618,7 +859,6 @@ const copyToClipboard = async (msg: ChatMessage) => {
               class="w-full h-full object-cover object-top"
               onerror="this.src='/images/logo/logo-kencana-icon.png'"
             />
-            <span class="absolute bottom-0.5 right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-500 ring-2 ring-white"></span>
           </div>
 
           <!-- Name and Online Status -->
@@ -689,12 +929,12 @@ const copyToClipboard = async (msg: ChatMessage) => {
             </Transition>
           </div>
 
-          <!-- Reset to Welcome View button (if in conversation) -->
+          <!-- Reset / Mulai Obrolan Baru button (if in conversation) -->
           <button
             v-if="viewMode === 'chat'"
-            @click="resetToWelcome"
-            title="Kembali ke Menu Awal"
-            class="p-1.5 hover:text-red-600 hover:bg-slate-100 rounded-lg transition"
+            @click="showResetConfirm = true"
+            title="Mulai Obrolan Baru"
+            class="p-1.5 hover:text-red-600 hover:bg-slate-100 rounded-lg transition cursor-pointer"
           >
             <RotateCcw class="w-4 h-4" />
           </button>
@@ -744,6 +984,48 @@ const copyToClipboard = async (msg: ChatMessage) => {
         >
           <Check class="w-3.5 h-3.5 text-emerald-400" />
           <span>Percakapan berhasil diunduh</span>
+        </div>
+      </Transition>
+
+      <!-- Confirm Reset / Mulai Obrolan Baru Dialog Overlay -->
+      <Transition
+        enter-active-class="transition duration-150 ease-out"
+        enter-from-class="opacity-0 scale-95"
+        enter-to-class="opacity-100 scale-100"
+        leave-active-class="transition duration-100 ease-in"
+        leave-from-class="opacity-100 scale-100"
+        leave-to-class="opacity-0 scale-95"
+      >
+        <div
+          v-if="showResetConfirm"
+          class="absolute inset-0 z-50 bg-slate-900/40 backdrop-blur-[2px] flex items-center justify-center p-4"
+          @click.self="showResetConfirm = false"
+        >
+          <div class="bg-white rounded-2xl p-5 max-w-[280px] w-full shadow-2xl border border-slate-100 text-center animate-scale-up">
+            <div class="w-10 h-10 rounded-full bg-red-50 text-red-600 flex items-center justify-center mx-auto mb-3">
+              <RotateCcw class="w-5 h-5" />
+            </div>
+            <h4 class="font-bold text-slate-800 text-sm mb-1">Mulai Obrolan Baru?</h4>
+            <p class="text-xs text-slate-500 mb-4 leading-relaxed">
+              Riwayat percakapan saat ini akan dibersihkan dan Anda akan kembali ke menu awal.
+            </p>
+            <div class="flex items-center gap-2">
+              <button
+                type="button"
+                @click="showResetConfirm = false"
+                class="flex-1 py-2 px-3 text-xs font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-xl transition cursor-pointer"
+              >
+                Batal
+              </button>
+              <button
+                type="button"
+                @click="confirmResetChat"
+                class="flex-1 py-2 px-3 text-xs font-semibold text-white bg-red-600 hover:bg-red-700 rounded-xl transition cursor-pointer shadow-sm"
+              >
+                Mulai Baru
+              </button>
+            </div>
+          </div>
         </div>
       </Transition>
 
@@ -929,6 +1211,17 @@ const copyToClipboard = async (msg: ChatMessage) => {
 
             <!-- USER MESSAGE -->
             <div v-else class="flex flex-col items-end max-w-[85%]">
+              <!-- Uploaded Image Thumbnail Preview -->
+              <div
+                v-if="msg.image"
+                class="mb-1.5 overflow-hidden rounded-2xl border border-red-200/80 shadow-sm bg-white p-1"
+              >
+                <img
+                  :src="msg.image"
+                  alt="Lampiran Foto Pengguna"
+                  class="max-w-[200px] max-h-[160px] w-auto h-auto object-cover rounded-xl"
+                />
+              </div>
               <div v-if="msg.content" class="bg-red-600 text-white rounded-2xl rounded-tr-sm px-4 py-3 text-xs shadow-sm leading-relaxed">
                 {{ msg.content }}
               </div>
@@ -954,7 +1247,7 @@ const copyToClipboard = async (msg: ChatMessage) => {
                 <span class="w-1.5 h-1.5 rounded-full bg-red-600 animate-bounce" style="animation-delay: 150ms;"></span>
                 <span class="w-1.5 h-1.5 rounded-full bg-red-600 animate-bounce" style="animation-delay: 300ms;"></span>
               </div>
-              <span class="text-[11px] text-slate-400">MiCan sedang mengetik...</span>
+              <span class="text-[11px] text-slate-400">MiCan sedang menganalisa...</span>
             </div>
           </div>
         </div>
@@ -973,22 +1266,67 @@ const copyToClipboard = async (msg: ChatMessage) => {
         </button>
       </div>
 
+      <!-- SELECTED IMAGE PREVIEW BAR (Sebelum Dikirim - Hidden jika showImageUpload false) -->
+      <div v-if="showImageUpload && selectedImage" class="px-4 py-2.5 bg-rose-50/70 border-t border-rose-100 flex items-center gap-3 shrink-0">
+        <div class="relative inline-block">
+          <img
+            :src="selectedImage"
+            alt="Preview"
+            class="w-14 h-14 object-cover rounded-xl border border-red-200 shadow-sm bg-white"
+          />
+          <button
+            type="button"
+            @click="removeSelectedImage"
+            class="absolute -top-1.5 -right-1.5 bg-red-600 hover:bg-red-700 text-white rounded-full p-0.5 shadow transition"
+            title="Hapus foto"
+          >
+            <X class="w-3 h-3" />
+          </button>
+        </div>
+        <div class="text-xs text-slate-600">
+          <span class="font-bold text-slate-800 block text-xs">Foto siap dianalisa AI</span>
+          <span class="text-[11px] text-slate-500">Tekan tombol kirim atau tulis pertanyaan tambahan</span>
+        </div>
+      </div>
+
       <!-- BOTTOM INPUT BAR -->
       <div class="p-3 bg-white border-t border-slate-100 shrink-0">
+        <!-- Hidden Image File Input -->
+        <input
+          v-if="showImageUpload"
+          ref="fileInput"
+          type="file"
+          accept="image/*"
+          class="hidden"
+          @change="handleImageUpload"
+        />
+
         <form @submit.prevent="sendMessage" class="flex items-center gap-2 bg-slate-50 border border-slate-200 rounded-2xl p-1.5 focus-within:border-red-500 focus-within:ring-1 focus-within:ring-red-500 transition">
+          <!-- Upload Image Button (Hidden) -->
+          <button
+            v-if="showImageUpload"
+            type="button"
+            @click="triggerFileInput"
+            title="Unggah foto profil baja ringan"
+            class="p-2 text-slate-400 hover:text-red-600 hover:bg-red-50 rounded-xl transition shrink-0 flex items-center justify-center cursor-pointer"
+            :class="{ 'text-red-600 bg-red-50 ring-1 ring-red-200': selectedImage }"
+          >
+            <Paperclip class="w-4 h-4" />
+          </button>
+
           <!-- Text Input -->
           <input
             v-model="inputMessage"
             type="text"
-            placeholder="Tulis pertanyaan Anda..."
-            class="flex-1 bg-transparent text-xs sm:text-sm text-slate-800 placeholder-slate-400 outline-none px-3 py-1"
+            :placeholder="showImageUpload ? 'Tulis pertanyaan atau unggah foto...' : 'Tulis pertanyaan Anda...'"
+            class="flex-1 bg-transparent text-xs sm:text-sm text-slate-800 placeholder-slate-400 outline-none px-3 py-1 min-w-0"
           />
 
           <!-- Send Button (Red Rounded Button with Paper Plane) -->
           <button
             type="submit"
-            :disabled="!inputMessage.trim() || isLoading"
-            class="p-2.5 rounded-xl bg-red-600 hover:bg-red-700 disabled:opacity-40 disabled:hover:bg-red-600 text-white transition shadow-sm flex items-center justify-center shrink-0"
+            :disabled="(!inputMessage.trim() && (!showImageUpload || !selectedImage)) || isLoading"
+            class="p-2.5 rounded-xl bg-red-600 hover:bg-red-700 disabled:opacity-40 disabled:hover:bg-red-600 text-white transition shadow-sm flex items-center justify-center shrink-0 cursor-pointer"
             aria-label="Kirim Pertanyaan"
           >
             <Send class="w-4 h-4 fill-white" />

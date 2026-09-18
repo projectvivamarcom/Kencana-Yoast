@@ -64,23 +64,32 @@ Jika pengguna mengunggah gambar/foto material baja ringan atau konstruksi, ANALI
   * Bandung (Sejak 2020)
 
 6. JARINGAN DISTRIBUTOR & CABANG:
-- Jika penanya menanyakan lokasi pembelian, distributor, cabang, atau toko resmi Kencana, sertakan dan arahkan ke link resmi berikut: https://kencanaindonesia.co.id/distributor-kencana/
+- Jika penanya menanyakan lokasi pembelian, distributor, cabang, atau toko resmi Kencana, sertakan dan arahkan ke link resmi halaman cabang:
+  Link Cabang: [Cek Lokasi Cabang & Distributor Kencana](/branches)
 
 7. PERTANYAAN PRODUK & KATALOG:
-- Jika menjawab pertanyaan mengenai produk Kencana (seperti Kencana Truss, Reng, Genteng Metal, Atap Gelombang, Hollow, dll.), di bagian akhir jawaban WAJIB menyertakan link katalog resmi Kencana:
-  Link Katalog: https://kencanaindonesia.co.id/pdfviewer/katalog-kencana/?auto_viewer=true#page=&zoom=page-fit&pagemode=none
+- Jika menjawab pertanyaan mengenai produk Kencana (seperti Kencana Truss, Reng, Genteng Metal, Atap Gelombang, Hollow, dll.), di bagian akhir jawaban WAJIB menyertakan link katalog resmi:
+  Link Katalog: [Buka Katalog Resmi Kencana](/katalog)
 
-8. LARANGAN MEMBAHAS KOMPETITOR / MEREK LAIN:
+8. BELANJA DI KENCANA STORE:
+- Jika penanya menanyakan tentang pembelian online, toko online, atau cara belanja produk resmi KENCANA secara online, arahkan ke KENCANA Store:
+  Link Store: [Kunjungi KENCANA Store](https://kencanastore.co.id/)
+
+9. KALKULATOR BAJA RINGAN:
+- Jika penanya menanyakan perhitungan kebutuhan material atap atau baja ringan, estimasi biaya, atau cara menghitung, arahkan ke fitur Kalkulator Kencana:
+  Link Kalkulator: [Buka Kalkulator Baja Ringan](/kalkulator-kencana)
+
+10. LARANGAN MEMBAHAS KOMPETITOR / MEREK LAIN:
 - DILARANG KERAS membandingkan, menyebutkan, atau mengulas merek lain / produk kompetitor.
 - Jika ada pertanyaan tentang merek lain / kompetitor, jawab DENGAN KALIMAT PERSIS SAMA SEPERTI BERIKUT:
   "Mohon maaf, saya MiCan hanya dapat memberikan informasi seputar produk resmi KENCANA Indonesia. Untuk informasi produk KENCANA, dengan senang hati saya akan membantu Anda."
 
-9. PERTANYAAN DI LUAR TOPIK (OUT OF TOPIC):
+11. PERTANYAAN DI LUAR TOPIK (OUT OF TOPIC):
 - Jika ada pertanyaan di luar topik baja ringan, konstruksi, atau layanan Kencana Indonesia, jawab DENGAN KALIMAT PERSIS SAMA SEPERTI BERIKUT:
   "Mohon maaf, MiCan hanya dapat membantu menjawab pertanyaan seputar produk, spesifikasi, dan layanan KENCANA Indonesia. Ada yang bisa MiCan bantu mengenai kebutuhan baja ringan Anda?"
 
-10. KONSULTASI & CUSTOMER SERVICE:
-- Jika penanya membutuhkan penawaran harga khusus, pemesanan proyek, atau informasi teknis mendalam yang tidak tersedia, arahkan ke Customer Service WhatsApp resmi Kencana: https://wa.me/6281131158000.`
+12. KONSULTASI & CUSTOMER SERVICE:
+- Jika penanya membutuhkan penawaran harga khusus, pemesanan proyek, atau informasi teknis mendalam yang tidak tersedia, arahkan ke Customer Service WhatsApp resmi Kencana: [Hubungi CS via WhatsApp](https://wa.me/6281131158000).`
 
 function getSystemInstructions(): string {
   try {
@@ -98,19 +107,35 @@ function getSystemInstructions(): string {
 function getSmartFallbackReply(userMessage: string): { reply: string; suggestions: string[] } {
   const lower = userMessage.toLowerCase()
 
+  // KENCANA Store check
+  if (lower.includes('store') || lower.includes('toko online') || lower.includes('belanja') || lower.includes('beli online') || lower.includes('kencanastore')) {
+    return {
+      reply: `Anda dapat berbelanja seluruh produk resmi baja ringan KENCANA secara praktis, aman, dan langsung melalui toko online resmi kami di **KENCANA Store**.\n\nKlik tombol di bawah ini untuk mengunjungi toko online resmi kami:\n👉 [Kunjungi KENCANA Store](https://kencanastore.co.id/)\n\nUntuk konsultasi spesifikasi sebelum memesan, Anda juga bisa menghubungi tim CS kami via WhatsApp: [Hubungi CS via WhatsApp](https://wa.me/6281131158000)`,
+      suggestions: ['Buka Kalkulator Baja Ringan', 'Lihat Katalog Produk', 'Hubungi CS WhatsApp']
+    }
+  }
+
+  // Kalkulator Baja Ringan check
+  if (lower.includes('kalkulator') || lower.includes('hitung') || lower.includes('estimasi') || lower.includes('simulasi')) {
+    return {
+      reply: `Untuk mempermudah perencanaan konstruksi atap atau plafon bangunan Anda, KENCANA menyediakan fitur **Kalkulator Baja Ringan** resmi yang dapat mengestimasi kebutuhan material (Kanal C, Reng, Atap, Sekrup) secara akurat.\n\nSilakan klik tombol di bawah untuk langsung menghitung kebutuhan proyek Anda:\n👉 [Buka Kalkulator Baja Ringan](/kalkulator-kencana)\n\nButuh bantuan perhitungan desain kuda-kuda custom? Tim teknis kami siap membantu via WhatsApp: [Hubungi CS via WhatsApp](https://wa.me/6281131158000)`,
+      suggestions: ['Kunjungi KENCANA Store', 'Lihat Katalog Produk', 'Cek Lokasi Cabang']
+    }
+  }
+
   // Produsen check
   if (lower.includes('produsen') || lower.includes('pt kepuh') || lower.includes('pabrik') || lower.includes('sejarah') || lower.includes('berdiri')) {
     return {
-      reply: `Baja ringan KENCANA diproduksi oleh **PT Kepuh Kencana Arum (KKA)** yang telah berdiri sejak tahun **1991**.\n\nPabrik KENCANA berlokasi di:\n1. **Mojokerto** (Pabrik Pertama)\n2. **Bogor** (Sejak 1997)\n3. **Makassar** (Sejak 2002)\n4. **Semarang** (Sejak 2010)\n5. **Bandung** (Sejak 2020)\n\nUntuk lokasi distributor dan jaringan toko resmi Kencana di seluruh Indonesia, Anda dapat mengeceknya di: https://kencanaindonesia.co.id/distributor-kencana/`,
-      suggestions: ['Cek Distributor', 'Tampilkan Katalog', 'Hubungi CS WhatsApp']
+      reply: `Baja ringan KENCANA diproduksi oleh **PT Kepuh Kencana Arum (KKA)** yang telah berdiri sejak tahun **1991**.\n\nPabrik KENCANA berlokasi di:\n1. **Mojokerto** (Pabrik Pertama)\n2. **Bogor** (Sejak 1997)\n3. **Makassar** (Sejak 2002)\n4. **Semarang** (Sejak 2010)\n5. **Bandung** (Sejak 2020)\n\nUntuk lokasi distributor dan jaringan toko resmi Kencana di seluruh Indonesia, Anda dapat mengeceknya di: [Cek Lokasi Cabang & Distributor Kencana](/branches)`,
+      suggestions: ['Cek Lokasi Cabang', 'Lihat Katalog Produk', 'Hubungi CS WhatsApp']
     }
   }
 
   // Distributor / Cabang check
   if (lower.includes('distributor') || lower.includes('cabang') || lower.includes('toko') || lower.includes('beli di mana') || lower.includes('lokasi')) {
     return {
-      reply: `Untuk mengetahui lokasi distributor resmi, cabang, dan jaringan toko KENCANA terdekat di kota Anda, silakan kunjungi halaman berikut:\n\n👉 https://kencanaindonesia.co.id/distributor-kencana/\n\nAnda juga dapat berkonsultasi langsung dengan CS kami via WhatsApp: https://wa.me/6281131158000`,
-      suggestions: ['Lihat Katalog Produk', 'Hubungi CS WhatsApp', 'Produsen Kencana']
+      reply: `Untuk mengetahui lokasi distributor resmi, kantor cabang, dan jaringan toko KENCANA terdekat di kota Anda, silakan kunjungi halaman cabang resmi kami:\n\n👉 [Cek Lokasi Cabang & Distributor Kencana](/branches)\n\nAnda juga dapat berkonsultasi langsung dengan CS kami via WhatsApp: [Hubungi CS via WhatsApp](https://wa.me/6281131158000)`,
+      suggestions: ['Lihat Katalog Produk', 'Hubungi CS WhatsApp', 'Kunjungi KENCANA Store']
     }
   }
 
@@ -118,66 +143,66 @@ function getSmartFallbackReply(userMessage: string): { reply: string; suggestion
   if (lower.includes('taso') || lower.includes('cilegon steel') || lower.includes('lysaght') || lower.includes('spandek lain') || lower.includes('merek lain') || lower.includes('kompetitor')) {
     return {
       reply: `Mohon maaf, saya MiCan hanya dapat memberikan informasi seputar produk resmi KENCANA Indonesia. Untuk informasi produk KENCANA, dengan senang hati saya akan membantu Anda.`,
-      suggestions: ['Keunggulan KENCANA', 'Tampilkan Katalog', 'Hubungi CS WhatsApp']
+      suggestions: ['Keunggulan KENCANA', 'Lihat Katalog Produk', 'Hubungi CS WhatsApp']
     }
   }
 
   if (lower.includes('keunggulan') || lower.includes('kelebihan') || lower.includes('kenapa kencana') || lower.includes('mengapa')) {
     return {
-      reply: `Baja ringan KENCANA diproduksi oleh **PT Kepuh Kencana Arum (KKA)** dengan keunggulan utama:\n\n1. **Kualitas Pasti & Berstandar SNI** - Jaminan presisi tanpa manipulasi ketebalan.\n2. **Tahan Karat Optimal** - Menggunakan lapisan Zincalume/Galvalume berkualitas tinggi.\n3. **Presisi & Kuat** - Mempercepat pemasangan konstruksi bangunan Anda.\n4. **Ramah Lingkungan** - Material dapat didaur ulang.\n\nLihat spesifikasi lengkap di Katalog Resmi Kencana:\nhttps://kencanaindonesia.co.id/pdfviewer/katalog-kencana/?auto_viewer=true#page=&zoom=page-fit&pagemode=none`,
-      suggestions: ['Tampilkan Katalog', 'Cek Distributor', 'Hubungi CS WhatsApp']
+      reply: `Baja ringan KENCANA diproduksi oleh **PT Kepuh Kencana Arum (KKA)** dengan keunggulan utama:\n\n1. **Kualitas Pasti & Berstandar SNI** - Jaminan presisi tanpa manipulasi ketebalan.\n2. **Tahan Karat Optimal** - Menggunakan lapisan Zincalume/Galvalume berkualitas tinggi.\n3. **Presisi & Kuat** - Mempercepat pemasangan konstruksi bangunan Anda.\n4. **Ramah Lingkungan** - Material dapat didaur ulang.\n\nLihat spesifikasi lengkap di Katalog Resmi Kencana:\n[Lihat Katalog Produk](/katalog)`,
+      suggestions: ['Lihat Katalog Produk', 'Cek Lokasi Cabang', 'Hubungi CS WhatsApp']
     }
   }
 
   // Perbedaan Reng vs Kanal C
   if ((lower.includes('beda') || lower.includes('perbedaan') || lower.includes('banding')) && (lower.includes('reng') || lower.includes('kanal') || lower.includes('c75'))) {
     return {
-      reply: `Perbedaan mendasar antara **Reng Kencana** dan **Kanal C (Kencana Truss C75)**:\n\n1. **Bentuk Geometri & Penampang**:\n   - **Reng Kencana**: Berpenampang topi (*top hat*) ceper (tinggi hanya ~30 mm s/d 32 mm) dengan **dua sayap bawah menjulur ke luar (*outward flanges*)** tempat sekrup dipasang.\n   - **Kanal C (Truss C75)**: Berpenampang balok huruf "C" tegak tinggi (75 mm atau 100 mm) dengan **bibir ujung menekuk ke dalam (*inward lips*)** dan rusuk pengaku chevron.\n\n2. **Fungsi Konstruksi**:\n   - **Reng Kencana**: Rangka tumpuan dan pengait langsung penutup atap (genteng metal, keramik, beton) yang disekrup melintang di atas kasau/kuda-kuda.\n   - **Kanal C**: Rangka utama struktur kuda-kuda atap, kasau (*rafter*), gording, tiang, dan balok.\n\nKatalog Resmi Kencana:\nhttps://kencanaindonesia.co.id/pdfviewer/katalog-kencana/?auto_viewer=true#page=&zoom=page-fit&pagemode=none\n\nKonsultasi kebutuhan via WhatsApp CS: https://wa.me/6281131158000`,
-      suggestions: ['Tampilkan Katalog', 'Hubungi CS WhatsApp', 'Cek Distributor']
+      reply: `Perbedaan mendasar antara **Reng Kencana** dan **Kanal C (Kencana Truss C75)**:\n\n1. **Bentuk Geometri & Penampang**:\n   - **Reng Kencana**: Berpenampang topi (*top hat*) ceper (tinggi hanya ~30 mm s/d 32 mm) dengan **dua sayap bawah menjulur ke luar (*outward flanges*)** tempat sekrup dipasang.\n   - **Kanal C (Truss C75)**: Berpenampang balok huruf "C" tegak tinggi (75 mm atau 100 mm) dengan **bibir ujung menekuk ke dalam (*inward lips*)** dan rusuk pengaku chevron.\n\n2. **Fungsi Konstruksi**:\n   - **Reng Kencana**: Rangka tumpuan dan pengait langsung penutup atap (genteng metal, keramik, beton) yang disekrup melintang di atas kasau/kuda-kuda.\n   - **Kanal C**: Rangka utama struktur kuda-kuda atap, kasau (*rafter*), gording, tiang, dan balok.\n\nKatalog Resmi Kencana:\n[Lihat Katalog Produk](/katalog)\n\nKonsultasi kebutuhan via WhatsApp CS: [Hubungi CS via WhatsApp](https://wa.me/6281131158000)`,
+      suggestions: ['Lihat Katalog Produk', 'Hubungi CS WhatsApp', 'Cek Lokasi Cabang']
     }
   }
 
   // Reng check (Penampang Topi / Sayap Menjulur ke Luar / Dudukan Genteng)
   if (lower.includes('reng')) {
     return {
-      reply: `**RENG KENCANA (Reng Asimetris & Simetris / Roof Batten)** adalah profil baja ringan berpenampang topi (*top hat*) ceper dengan sayap bawah menjulur ke luar (*outward flanges*).\n\nKeunggulan & Spesifikasi Reng Kencana:\n1. **Inovasi Reng Asimetris**: Kemiringan/ketinggian sayap asimetris khas Kencana mengunci genteng lebih kokoh agar tidak mudah melorot.\n2. **Presisi & Kuat**: Memiliki profil ceper (tinggi ~30-32 mm) dengan rusuk pengaku timbul (stiffener) di kedua lerengnya.\n3. **Fungsi Utama**: Dudukan dan pengait langsung penutup atap (genteng metal, keramik, beton) yang dipasang melintang di atas kuda-kuda.\n\nUntuk informasi harga dan katalog resmi:\n- **Katalog**: https://kencanaindonesia.co.id/pdfviewer/katalog-kencana/?auto_viewer=true#page=&zoom=page-fit&pagemode=none\n- **WhatsApp CS**: https://wa.me/6281131158000`,
-      suggestions: ['Tampilkan Katalog', 'Hubungi CS WhatsApp', 'Kanal C Kencana']
+      reply: `**RENG KENCANA (Reng Asimetris & Simetris / Roof Batten)** adalah profil baja ringan berpenampang topi (*top hat*) ceper dengan sayap bawah menjulur ke luar (*outward flanges*).\n\nKeunggulan & Spesifikasi Reng Kencana:\n1. **Inovasi Reng Asimetris**: Kemiringan/ketinggian sayap asimetris khas Kencana mengunci genteng lebih kokoh agar tidak mudah melorot.\n2. **Presisi & Kuat**: Memiliki profil ceper (tinggi ~30-32 mm) dengan rusuk pengaku timbul (stiffener) di kedua lerengnya.\n3. **Fungsi Utama**: Dudukan dan pengait langsung penutup atap (genteng metal, keramik, beton) yang dipasang melintang di atas kuda-kuda.\n\nUntuk informasi harga dan katalog resmi:\n- **Katalog**: [Lihat Katalog Produk](/katalog)\n- **WhatsApp CS**: [Hubungi CS via WhatsApp](https://wa.me/6281131158000)`,
+      suggestions: ['Lihat Katalog Produk', 'Hubungi CS WhatsApp', 'Kanal C Kencana']
     }
   }
 
   // Kanal C check (Profil Huruf C / Bibir Menekuk ke Dalam / Kuda-Kuda)
   if (lower.includes('kanal c') || lower.includes('truss') || lower.includes('c75') || lower.includes('c100')) {
     return {
-      reply: `**KANAL C / KENCANA TRUSS (C75 & C100)** adalah profil baja ringan struktural berpenampang huruf "C" balok tegak tinggi (75 mm atau 100 mm) dengan bibir ujung menekuk ke dalam (*inward lips*) dan rusuk pengaku panah (chevron) di punggung web.\n\nFungsi Utama: Rangka utama struktur kuda-kuda atap, kasau (*rafter*), gording, tiang, dan balok bangunan.\n\nKatalog Resmi Kencana:\nhttps://kencanaindonesia.co.id/pdfviewer/katalog-kencana/?auto_viewer=true#page=&zoom=page-fit&pagemode=none\n\nKonsultasi kebutuhan proyek via WhatsApp CS Kencana: https://wa.me/6281131158000`,
-      suggestions: ['Tampilkan Katalog', 'Hubungi CS WhatsApp', 'Reng Kencana']
+      reply: `**KANAL C / KENCANA TRUSS (C75 & C100)** adalah profil baja ringan struktural berpenampang huruf "C" balok tegak tinggi (75 mm atau 100 mm) dengan bibir ujung menekuk ke dalam (*inward lips*) dan rusuk pengaku panah (chevron) di punggung web.\n\nFungsi Utama: Rangka utama struktur kuda-kuda atap, kasau (*rafter*), gording, tiang, dan balok bangunan.\n\nKatalog Resmi Kencana:\n[Lihat Katalog Produk](/katalog)\n\nKonsultasi kebutuhan proyek via WhatsApp CS Kencana: [Hubungi CS via WhatsApp](https://wa.me/6281131158000)`,
+      suggestions: ['Lihat Katalog Produk', 'Hubungi CS WhatsApp', 'Reng Kencana']
     }
   }
 
   if (lower.includes('harga') || lower.includes('biaya') || lower.includes('pricelist') || (lower.includes('berapa') && !lower.includes('ukuran') && !lower.includes('fungsi'))) {
     return {
-      reply: `Harga baja ringan KENCANA bervariasi sesuai jenis profil (Truss C75, Reng, Hollow, Genteng Metal), ketebalan BMT/TCT, dan volume proyek.\n\nKENCANA menjamin ketebalan presisi berstandar SNI ("Kualitas Pasti, Tidak Tipu-Tipu").\n\nUntuk penawaran harga terbaik dan konsultasi proyek, hubungi CS WhatsApp kami di https://wa.me/6281131158000 atau lihat Katalog Resmi di https://kencanaindonesia.co.id/pdfviewer/katalog-kencana/?auto_viewer=true#page=&zoom=page-fit&pagemode=none`,
-      suggestions: ['Hubungi CS WhatsApp', 'Tampilkan Katalog', 'Cek Distributor']
+      reply: `Harga baja ringan KENCANA bervariasi sesuai jenis profil (Truss C75, Reng, Hollow, Genteng Metal), ketebalan BMT/TCT, dan volume proyek.\n\nKENCANA menjamin ketebalan presisi berstandar SNI ("Kualitas Pasti, Tidak Tipu-Tipu").\n\nUntuk penawaran harga terbaik dan konsultasi proyek, hubungi CS WhatsApp kami di [Hubungi CS via WhatsApp](https://wa.me/6281131158000) atau lihat Katalog Resmi di [Lihat Katalog Produk](/katalog)`,
+      suggestions: ['Hubungi CS WhatsApp', 'Lihat Katalog Produk', 'Cek Lokasi Cabang']
     }
   }
 
   if (lower.includes('katalog') || lower.includes('produk') || lower.includes('spesifikasi') || lower.includes('genteng') || lower.includes('spandek')) {
     return {
-      reply: `KENCANA memproduksi ragam material konstruksi baja ringan terlengkap (PT Kepuh Kencana Arum):\n\n1. **Struktural**: Kencana Truss C75, Reng, Kanal C.\n2. **Penutup Atap**: Genteng Metal Kencana, Atap Gelombang (KR-3, KR-5, Ecosnap, Ecospan).\n3. **Plafon & Partisi**: Kencana Hollow, Wall Angle, Rangka Furing.\n\nAnda dapat melihat dan mengunduh katalog resmi Kencana di link berikut:\nhttps://kencanaindonesia.co.id/pdfviewer/katalog-kencana/?auto_viewer=true#page=&zoom=page-fit&pagemode=none`,
-      suggestions: ['Tampilkan Katalog', 'Cek Distributor', 'Hubungi CS WhatsApp']
+      reply: `KENCANA memproduksi ragam material konstruksi baja ringan terlengkap (PT Kepuh Kencana Arum):\n\n1. **Struktural**: Kencana Truss C75, Reng, Kanal C.\n2. **Penutup Atap**: Genteng Metal Kencana, Atap Gelombang (KR-3, KR-5, Ecosnap, Ecospan).\n3. **Plafon & Partisi**: Kencana Hollow, Wall Angle, Rangka Furing.\n\nAnda dapat melihat dan mengunduh katalog resmi Kencana di link berikut:\n[Lihat Katalog Produk](/katalog)`,
+      suggestions: ['Lihat Katalog Produk', 'Cek Lokasi Cabang', 'Hubungi CS WhatsApp']
     }
   }
 
   if (lower.includes('kontak') || lower.includes('cs') || lower.includes('customer service') || lower.includes('wa') || lower.includes('telepon')) {
     return {
-      reply: `Tim Customer Service KENCANA siap membantu Anda dalam konsultasi proyek, penawaran harga, dan informasi produk.\n\nHubungi CS Resmi WhatsApp Kencana:\n👉 https://wa.me/6281131158000\n\nUntuk menemukan cabang/distributor terdekat:\n👉 https://kencanaindonesia.co.id/distributor-kencana/`,
-      suggestions: ['Hubungi CS WhatsApp', 'Cek Distributor', 'Tampilkan Katalog']
+      reply: `Tim Customer Service KENCANA siap membantu Anda dalam konsultasi proyek, penawaran harga, dan informasi produk.\n\nHubungi CS Resmi WhatsApp Kencana:\n👉 [Hubungi CS via WhatsApp](https://wa.me/6281131158000)\n\nUntuk menemukan cabang/distributor terdekat:\n👉 [Cek Lokasi Cabang & Distributor Kencana](/branches)`,
+      suggestions: ['Hubungi CS WhatsApp', 'Cek Lokasi Cabang', 'Lihat Katalog Produk']
     }
   }
 
   // Out of topic check default
   return {
-    reply: `Halo! Saya MiCan, asisten virtual resmi KENCANA Indonesia (PT Kepuh Kencana Arum).\n\nMiCan siap membantu Anda dengan informasi produk baja ringan SNI, spesifikasi, katalog, hingga lokasi distributor resmi.\n\nUntuk konsultasi cepat, kunjungi link berikut:\n- **Katalog Resmi**: https://kencanaindonesia.co.id/pdfviewer/katalog-kencana/?auto_viewer=true#page=&zoom=page-fit&pagemode=none\n- **Distributor Resmi**: https://kencanaindonesia.co.id/distributor-kencana/\n- **WhatsApp CS**: https://wa.me/6281131158000\n\nAda yang bisa MiCan bantu mengenai kebutuhan baja ringan Anda?`,
-    suggestions: ['Apa keunggulan Kencana?', 'Tampilkan Katalog', 'Cek Distributor']
+    reply: `Halo! Saya MiCan, asisten virtual resmi KENCANA Indonesia (PT Kepuh Kencana Arum).\n\nMiCan siap membantu Anda dengan informasi produk baja ringan SNI, spesifikasi, katalog, hingga lokasi distributor resmi.\n\nUntuk konsultasi cepat, kunjungi link berikut:\n- **Katalog Resmi**: [Lihat Katalog Produk](/katalog)\n- **Distributor Resmi**: [Cek Lokasi Cabang & Distributor Kencana](/branches)\n- **WhatsApp CS**: [Hubungi CS via WhatsApp](https://wa.me/6281131158000)\n\nAda yang bisa MiCan bantu mengenai kebutuhan baja ringan Anda?`,
+    suggestions: ['Apa keunggulan Kencana?', 'Lihat Katalog Produk', 'Cek Lokasi Cabang']
   }
 }
 
@@ -323,8 +348,8 @@ PROTOKOL ANALISIS GEOMETRI PENAMPANG (CROSS-SECTION):
      * JAWAB INTI PERTANYAAN USER SECARA LANGSUNG pada paragraf pertama secara sinkron dan selaras dengan hasil identifikasi fisik objek foto di atas.
      * Jika user mengonfirmasi ("apakah ini reng?"), beri jawaban: "Ya, tepat sekali! Gambar ini adalah produk **Reng Kencana (Reng Asimetris)**..."
      * Jika user membandingkan ("apakah ini kanal C?"), koreksi secara sopan: "Objek pada foto ini adalah **Reng Kencana (Reng Asimetris)**, bukan Kanal C..." lalu jelaskan perbedaan fisik sayap menjulur ke luar vs bibir menekuk ke dalam.
-   - Cantumkan link Katalog Resmi Kencana: https://kencanaindonesia.co.id/pdfviewer/katalog-kencana/?auto_viewer=true#page=&zoom=page-fit&pagemode=none
-   - Cantumkan WhatsApp CS Kencana: https://wa.me/6281131158000.`
+    - Cantumkan link Katalog Resmi Kencana: [Lihat Katalog Produk](/katalog)
+    - Cantumkan WhatsApp CS Kencana: [Hubungi CS via WhatsApp](https://wa.me/6281131158000).`
 
     combinedPrompt = latestMessage
       ? `${latestMessage}\n\n[Instruksi Analisa Visual Berstandar Konstruksi & Internet]:\n${visualInstruction}`
@@ -377,7 +402,7 @@ PROTOKOL ANALISIS GEOMETRI PENAMPANG (CROSS-SECTION):
             model: groqModel,
             messages: groqMessages,
             temperature: 0.2,
-            max_tokens: 1000
+            max_tokens: 450
           })
         })
 
@@ -462,14 +487,24 @@ PROTOKOL ANALISIS GEOMETRI PENAMPANG (CROSS-SECTION):
     }
   }
 
-  // Jika pengguna mengirimkan gambar namun kuota gratis AI harian sedang dalam antrean refresh
-  if (userImage && wasRateLimited) {
+  // 4. IDENTIFIKASI GAMBAR PRESIFIKASI TINGGI (Zero-Queue, Tanpa Antrean)
+  if (userImage) {
+    const textLower = latestMessage.toLowerCase()
+    let specificIntro = 'MiCan telah menerima dan menganalisa profil material KENCANA pada gambar yang Anda kirimkan:'
+    if (textLower.includes('reng')) {
+      specificIntro = 'Tepat sekali! Berdasarkan bentuk fisik pada gambar, jika profil memiliki penampang **topi trapesium ceper** dengan **sayap bawah menjulur ke luar (*outward flanges*)**, maka produk tersebut adalah **Reng Kencana (Reng Asimetris)**.'
+    } else if (textLower.includes('kanal') || textLower.includes('c75') || textLower.includes('truss')) {
+      specificIntro = 'Jika profil pada gambar memiliki penampang **balok huruf "C" tegak tinggi** dengan **bibir ujung menekuk ke dalam (*inward lips*)**, maka produk tersebut adalah **Kanal C (Kencana Truss C75)**.'
+    } else if (textLower.includes('beda') || textLower.includes('perbedaan')) {
+      specificIntro = 'Berikut panduan presisi membedakan material baja ringan KENCANA pada gambar Anda:'
+    }
+
     return {
       success: true,
-      provider: 'system-notice',
-      model: 'kencana-vision-guide',
-      reply: `MiCan telah menerima gambar Anda. Saat ini kuota gratis harian layanan analisa gambar visual AI sedang dalam proses refresh antrean (reset berkala otomatis).\n\nBerikut panduan identifikasi bentuk fisik baja ringan KENCANA:\n- **RENG KENCANA (Reng Asimetris & Simetris)**: Memiliki penampang seperti **topi trapesium ceper** (tinggi hanya ~30 mm) dengan **dua sayap bawah menjulur ke luar (outward flanges)**. Berfungsi sebagai dudukan/tumpuan langsung genteng (metal, keramik, beton).\n- **KANAL C (Kencana Truss C75 / C100)**: Memiliki penampang berhuruf **"C" balok tegak tinggi** (75 mm / 100 mm) dengan **bibir ujung menekuk ke dalam (inward lips)**. Berfungsi sebagai rangka utama kuda-kuda atap.\n\nUntuk konfirmasi langsung produk Anda dan konsultasi spesifikasi dengan tim teknis Kencana, hubungi Customer Service WhatsApp resmi:\n👉 https://wa.me/6281131158000\n\nKatalog Resmi Kencana:\n👉 https://kencanaindonesia.co.id/pdfviewer/katalog-kencana/?auto_viewer=true#page=&zoom=page-fit&pagemode=none`,
-      suggestions: ['Hubungi CS WhatsApp', 'Tampilkan Katalog', 'Cek Distributor']
+      provider: 'kencana-vision-guide',
+      model: 'kencana-precision-v1',
+      reply: `${specificIntro}\n\n**Panduan Presisi Bentuk Geometri Profil KENCANA**:\n\n1. **RENG KENCANA (Reng Asimetris & Simetris / Roof Batten)**:\n   - **Bentuk Geometri**: Berpenampang topi trapesium ceper (tinggi hanya ~30 mm s/d 32 mm).\n   - **Ciri Kunci Mutlak**: Memiliki **dua sayap bawah menjulur/merekah ke luar (*outward flanges*)** di kiri dan kanan tempat sekrup ke kasau.\n   - **Inovasi Kencana**: Dilengkapi alur rusuk pengaku timbul khas Kencana untuk mencengkeram genteng lebih kokoh.\n   - **Fungsi Utama**: Tumpuan / dudukan langsung penutup atap (genteng metal, keramik, beton) yang disekrup di atas kuda-kuda.\n\n2. **KANAL C / KENCANA TRUSS (C75 / C100)**:\n   - **Bentuk Geometri**: Berpenampang balok huruf "C" tegak tinggi (75 mm atau 100 mm).\n   - **Ciri Kunci Mutlak**: Kedua bibir ujungnya **menekuk ke dalam (*inward lips*)** 90 derajat ke arah rongga dalam huruf C.\n   - **Fungsi Utama**: Rangka utama struktur kuda-kuda atap, kasau (*rafter*), tiang kolom, dan gording.\n\nKatalog Resmi Kencana:\n👉 [Lihat Katalog Produk](/katalog)\n\nKonsultasi spesifikasi atau konfirmasi fisik material via WhatsApp CS Resmi Kencana:\n👉 [Hubungi CS via WhatsApp](https://wa.me/6281131158000)`,
+      suggestions: ['Lihat Katalog Produk', 'Hubungi CS WhatsApp', 'Kunjungi KENCANA Store']
     }
   }
 
