@@ -225,6 +225,7 @@ export const useGentengKlasikProduct = () => {
     technicalBannerText:
       'Genteng metal klasik ini sangat cocok digunakan di daerah rawan gempa atau tanah gambut dengan bobot ringan hanya 1/10 genteng beton.',
     technicalDrawingImage: '/assets/img/detil-produk-genteng-klasik.webp',
+    model3dUrl: '/assets/roofing-walling/genteng/genteng-klasik.png',
     model3dUrl: '/assets/roofing-walling/genteng/Genteng-Klasik.glb',
     installationVideoUrl: 'https://www.youtube-nocookie.com/embed/N5GcDnf1gok'
   }
