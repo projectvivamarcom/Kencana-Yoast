@@ -103,167 +103,18 @@ function getSystemInstructions(): string {
   return DEFAULT_SYSTEM_PROMPT
 }
 
-// Smart Fallback jika Cloud AI sedang offline atau proses cold-start
-function getSmartFallbackReply(userMessage: string): { reply: string; suggestions: string[] } {
-  const lower = userMessage.toLowerCase()
-
-  // KENCANA Store check
-  if (lower.includes('store') || lower.includes('toko online') || lower.includes('belanja') || lower.includes('beli online') || lower.includes('kencanastore')) {
-    return {
-      reply: `Anda dapat berbelanja seluruh produk resmi baja ringan KENCANA secara praktis, aman, dan langsung melalui toko online resmi kami di **KENCANA Store**.\n\nKlik tombol di bawah ini untuk mengunjungi toko online resmi kami:\n👉 [Kunjungi KENCANA Store](https://kencanastore.co.id/)\n\nUntuk konsultasi spesifikasi sebelum memesan, Anda juga bisa menghubungi tim CS kami via WhatsApp: [Hubungi CS via WhatsApp](https://wa.me/6281131158000)`,
-      suggestions: ['Buka Kalkulator Baja Ringan', 'Lihat Katalog Produk', 'Hubungi CS WhatsApp']
-    }
-  }
-
-  // Kalkulator Baja Ringan check
-  if (lower.includes('kalkulator') || lower.includes('hitung') || lower.includes('estimasi') || lower.includes('simulasi')) {
-    return {
-      reply: `Untuk mempermudah perencanaan konstruksi atap atau plafon bangunan Anda, KENCANA menyediakan fitur **Kalkulator Baja Ringan** resmi yang dapat mengestimasi kebutuhan material (Kanal C, Reng, Atap, Sekrup) secara akurat.\n\nSilakan klik tombol di bawah untuk langsung menghitung kebutuhan proyek Anda:\n👉 [Buka Kalkulator Baja Ringan](/kalkulator-kencana)\n\nButuh bantuan perhitungan desain kuda-kuda custom? Tim teknis kami siap membantu via WhatsApp: [Hubungi CS via WhatsApp](https://wa.me/6281131158000)`,
-      suggestions: ['Kunjungi KENCANA Store', 'Lihat Katalog Produk', 'Cek Lokasi Cabang']
-    }
-  }
-
-  // Produsen check
-  if (lower.includes('produsen') || lower.includes('pt kencana') || lower.includes('pabrik') || lower.includes('sejarah') || lower.includes('berdiri')) {
-    return {
-      reply: `Baja ringan KENCANA diproduksi oleh **PT Kencana Maju Bersama (KMB)** yang telah berdiri sejak tahun **1991**.\n\nPabrik KENCANA berlokasi di:\n1. **Mojokerto** (Pabrik Pertama)\n2. **Bogor** (Sejak 1997)\n3. **Makassar** (Sejak 2002)\n4. **Semarang** (Sejak 2010)\n5. **Bandung** (Sejak 2020)\n\nUntuk lokasi distributor dan jaringan toko resmi Kencana di seluruh Indonesia, Anda dapat mengeceknya di: [Cek Lokasi Cabang & Distributor Kencana](/branches)`,
-      suggestions: ['Cek Lokasi Cabang', 'Lihat Katalog Produk', 'Hubungi CS WhatsApp']
-    }
-  }
-
-  // Distributor / Cabang check
-  if (lower.includes('distributor') || lower.includes('cabang') || lower.includes('toko') || lower.includes('beli di mana') || lower.includes('lokasi')) {
-    return {
-      reply: `Untuk mengetahui lokasi distributor resmi, kantor cabang, dan jaringan toko KENCANA terdekat di kota Anda, silakan kunjungi halaman cabang resmi kami:\n\n👉 [Cek Lokasi Cabang & Distributor Kencana](/branches)\n\nAnda juga dapat berkonsultasi langsung dengan CS kami via WhatsApp: [Hubungi CS via WhatsApp](https://wa.me/6281131158000)`,
-      suggestions: ['Lihat Katalog Produk', 'Hubungi CS WhatsApp', 'Kunjungi KENCANA Store']
-    }
-  }
-
-  // Kompetitor check
-  if (lower.includes('taso') || lower.includes('cilegon steel') || lower.includes('lysaght') || lower.includes('spandek lain') || lower.includes('merek lain') || lower.includes('kompetitor')) {
-    return {
-      reply: `Mohon maaf, saya MiCan hanya dapat memberikan informasi seputar produk resmi KENCANA Indonesia. Untuk informasi produk KENCANA, dengan senang hati saya akan membantu Anda.`,
-      suggestions: ['Keunggulan KENCANA', 'Lihat Katalog Produk', 'Hubungi CS WhatsApp']
-    }
-  }
-
-  if (lower.includes('keunggulan') || lower.includes('kelebihan') || lower.includes('kenapa kencana') || lower.includes('mengapa')) {
-    return {
-      reply: `Baja ringan KENCANA diproduksi oleh **PT Kencana Maju Bersama (KMB)** dengan keunggulan utama:\n\n1. **Kualitas Pasti & Berstandar SNI** - Jaminan presisi tanpa manipulasi ketebalan (*#TidakTipuTipu*).\n2. **Tahan Karat Optimal** - Menggunakan lapisan Zincalume/Galvalume berkualitas tinggi.\n3. **Presisi & Kuat** - Mempercepat pemasangan konstruksi bangunan Anda.\n4. **Ramah Lingkungan** - Material dapat didaur ulang.\n\nLihat spesifikasi lengkap di Katalog Resmi Kencana:\n[Lihat Katalog Produk](/katalog)`,
-      suggestions: ['Lihat Katalog Produk', 'Cek Lokasi Cabang', 'Hubungi CS WhatsApp']
-    }
-  }
-
-  // Perbedaan Reng vs Kanal C
-  if ((lower.includes('beda') || lower.includes('perbedaan') || lower.includes('banding')) && (lower.includes('reng') || lower.includes('kanal') || lower.includes('c75'))) {
-    return {
-      reply: `Perbedaan mendasar antara **Reng Kencana** dan **Kanal C (Kencana Truss C75)**:\n\n1. **Bentuk Geometri & Penampang**:\n   - **Reng Kencana**: Berpenampang topi (*top hat*) ceper (tinggi hanya ~30 mm s/d 32 mm) dengan **dua sayap bawah menjulur ke luar (*outward flanges*)** tempat sekrup dipasang.\n   - **Kanal C (Truss C75)**: Berpenampang balok huruf "C" tegak tinggi (75 mm atau 100 mm) dengan **bibir ujung menekuk ke dalam (*inward lips*)** dan rusuk pengaku chevron.\n\n2. **Fungsi Konstruksi**:\n   - **Reng Kencana**: Rangka tumpuan dan pengait langsung penutup atap (genteng metal, keramik, beton) yang disekrup melintang di atas kasau/kuda-kuda.\n   - **Kanal C**: Rangka utama struktur kuda-kuda atap, kasau (*rafter*), gording, tiang, dan balok.\n\nKatalog Resmi Kencana:\n[Lihat Katalog Produk](/katalog)\n\nKonsultasi kebutuhan via WhatsApp CS: [Hubungi CS via WhatsApp](https://wa.me/6281131158000)`,
-      suggestions: ['Lihat Katalog Produk', 'Hubungi CS WhatsApp', 'Cek Lokasi Cabang']
-    }
-  }
-
-  // Reng check (Penampang Topi / Sayap Menjulur ke Luar / Dudukan Genteng)
-  if (lower.includes('reng')) {
-    return {
-      reply: `**RENG KENCANA (Reng Asimetris & Simetris / Roof Batten)** adalah profil baja ringan berpenampang topi (*top hat*) ceper dengan sayap bawah menjulur ke luar (*outward flanges*).\n\nKeunggulan & Spesifikasi Reng Kencana:\n1. **Inovasi Reng Asimetris**: Kemiringan/ketinggian sayap asimetris khas Kencana mengunci genteng lebih kokoh agar tidak mudah melorot.\n2. **Presisi & Kuat**: Memiliki profil ceper (tinggi ~30-32 mm, tebal 0.40 - 0.45 mm) dengan rusuk pengaku timbul (stiffener) di kedua lerengnya.\n3. **Fungsi Utama**: Dudukan dan pengait langsung penutup atap (genteng metal, keramik, beton) yang dipasang melintang di atas kuda-kuda.\n\nUntuk informasi harga dan katalog resmi:\n- **Katalog**: [Lihat Katalog Produk](/katalog)\n- **WhatsApp CS**: [Hubungi CS via WhatsApp](https://wa.me/6281131158000)`,
-      suggestions: ['Lihat Katalog Produk', 'Hubungi CS WhatsApp', 'Kanal C Kencana']
-    }
-  }
-
-  // Kanal C check (Profil Huruf C / Bibir Menekuk ke Dalam / Kuda-Kuda)
-  if (lower.includes('kanal c') || lower.includes('truss') || lower.includes('c75') || lower.includes('c100')) {
-    return {
-      reply: `**KANAL C / KENCANA TRUSS (C75 & C100)** adalah profil baja ringan struktural berpenampang huruf "C" balok tegak tinggi (75 mm atau 100 mm) dengan bibir ujung menekuk ke dalam (*inward lips*) dan rusuk pengaku panah (chevron) di punggung web.\n\nPilihan Ketebalan: 0.60 mm, 0.65 mm, 0.70 mm, 0.75 mm, 0.80 mm, dan 1.00 mm (TCT).\nFungsi Utama: Rangka utama struktur kuda-kuda atap, kasau (*rafter*), gording, tiang, dan balok bangunan.\n\nKatalog Resmi Kencana:\n[Lihat Katalog Produk](/katalog)\n\nKonsultasi kebutuhan proyek via WhatsApp CS Kencana: [Hubungi CS via WhatsApp](https://wa.me/6281131158000)`,
-      suggestions: ['Lihat Katalog Produk', 'Hubungi CS WhatsApp', 'Reng Kencana']
-    }
-  }
-
-  // Spandek & Atap Gelombang / Tebal Atap
-  if (lower.includes('atap') || lower.includes('spandek') || lower.includes('kr-3') || lower.includes('kr3') || lower.includes('kr-5') || lower.includes('kr5') || lower.includes('ecospan') || lower.includes('ecotrim') || lower.includes('ecosnap') || lower.includes('atap gelombang')) {
-    let specificHeader = '**Ketebalan Atap Baja Ringan KENCANA** berkisar antara **0.25 mm s/d 0.50 mm (TCT)** sesuai tipe profil dan kebutuhan bangunan Anda:'
-    if (!lower.includes('tebal')) {
-      specificHeader = '**PRODUK PENUTUP ATAP GELOMBANG & SPANDEK KENCANA (SNI 8399:2017)**:'
-    }
-
-    return {
-      reply: `${specificHeader}\n\n1. **Atap KR-3**: 3 gelombang trapesium, tebal **0.25 mm – 0.50 mm**, lebar efektif **765 mm**, tinggi gelombang 25 mm.\n2. **Atap KR-5**: 5 gelombang presisi (anti-kapiler), tebal **0.25 mm – 0.50 mm**, lebar efektif **760 mm**, tinggi gelombang 30 mm.\n3. **Atap KR-9**: Tebal **0.20 mm – 0.45 mm**, lebar efektif **800 mm** (cladding & partisi).\n4. **Atap KR-10 / Kencana 680**: Tebal **0.20 mm – 0.45 mm**, lebar efektif **680 mm**.\n5. **Atap KR-12**: Lebar efektif **930 mm** (hemat sambungan atap luas).\n6. **Ecospan**: Lebar efektif **1000 mm (1.0 meter)**, tebal **0.25 – 0.50 mm**.\n7. **Ecotrim**: Lebar efektif **1060 mm**.\n8. **Ecoclip / Ecosnap**: Sistem jepit tersembunyi (*concealed clip*) **TANPA sekrup tembus** (100% bebas bocor).\n\n**Pilihan Warna**: Natural Silver Zincalume, Merah Carita, Biru Bromo, Hijau Borneo, Coklat Toraja, Hitam Arjuno.\n\nLihat lembar spesifikasi lengkap di Buku Katalog PDF Kencana:\n👉 [Buka Katalog Resmi Kencana](/katalog)\n\nKonsultasi kebutuhan atap via WhatsApp: [Hubungi CS via WhatsApp](https://wa.me/6281131158000)`,
-      suggestions: ['Buka Katalog Resmi', 'Hubungi CS WhatsApp', 'Kunjungi KENCANA Store']
-    }
-  }
-
-  // Genteng Metal (Pasir, Color, Warna, Ukuran)
-  if (lower.includes('genteng') || lower.includes('metal tile') || lower.includes('pasir') || lower.includes('klasik') || lower.includes('cakra')) {
-    return {
-      reply: `**GENTENG METAL KENCANA (Klasik & Cakra / Tora-Tora / Rocky)**:\n\n1. **Varian Jenis**:\n   - **Genteng Metal Pasir (Stone Coated)**: Dilapisi batuan vulkanik alami + acrylic resin peredam panas dan suara hujan.\n   - **Genteng Metal Color (Polos)**: Permukaan licin mengkilap, air mengalir cepat.\n\n2. **Spesifikasi Teknis & Dimensi**:\n   - **Pola Daun**: Susunan 2x4 (8 daun per lembar).\n   - **Ukuran Efektif**: ~770 mm x 800 mm.\n   - **Bobot**: Sangat ringan (~1/6 dari genteng beton/keramik), menghemat struktur kuda-kuda.\n   - **Pilihan Warna**: Merah Merapi, Hitam Karang, Cokelat Toraja, Hijau Lumut, Biru Pasifik.\n\nBuka spesifikasi lengkap di Buku Katalog PDF:\n👉 [Buka Katalog Resmi Kencana](/katalog)\n\nKonsultasi & Pemesanan: [Hubungi CS via WhatsApp](https://wa.me/6281131158000)`,
-      suggestions: ['Buka Katalog Resmi', 'Kanal C Kencana', 'Hubungi CS WhatsApp']
-    }
-  }
-
-  // Floordeck / Bondek (Ecodeck 1000 & KF-620)
-  if (lower.includes('bondek') || lower.includes('floordeck') || lower.includes('ecodeck') || lower.includes('cor lantai') || lower.includes('plat cor') || lower.includes('kf-620')) {
-    return {
-      reply: `**FLOORDECK / BONDEK KENCANA (Ecodeck 1000 & KF-620)**:\n\n1. **Fungsi**: Plat baja pengganti bekisting kayu dan tulangan bawah pada pengecoran pelat lantai dak beton komposit (lantai 2/bertingkat).\n\n2. **Spesifikasi Teknis**:\n   - **Material**: Baja Galvanis High Tensile Structural Steel Z220 / Z275 SNI 07-2053-2006.\n   - **Lebar Efektif**: **1000 mm (1.0 meter)** untuk Ecodeck 1000, dan **620 mm** untuk KF-620.\n   - **Tinggi Gelombang**: 50 mm dengan tonjolan embossment cakar pengikat beton.\n   - **Pilihan Ketebalan**: **0.65 mm, 0.70 mm, 0.75 mm, dan 1.00 mm (TCT)**.\n   - **Panjang**: Custom sesuai bentang balok proyek.\n\n3. **Keunggulan**: Menghemat adukan beton cor hingga 15% dan mempercepat waktu pengerjaan hingga 50%.\n\nBuka data teknis di Katalog PDF:\n👉 [Buka Katalog Resmi Kencana](/katalog)`,
-      suggestions: ['Buka Katalog Resmi', 'Hubungi CS WhatsApp', 'Kalkulator Baja Ringan']
-    }
-  }
-
-  // Hollow Plafon & Partisi (20x40, 40x40)
-  if (lower.includes('hollow') || lower.includes('plafon') || lower.includes('furing') || lower.includes('gypsum') || lower.includes('wall angle')) {
-    return {
-      reply: `**HOLLOW KENCANA (Plafon & Partisi Gypsum / PVC)**:\n\n1. **Spesifikasi & Ukuran**:\n   - **Dimensi**: 20x40 mm dan 40x40 mm.\n   - **Panjang Standar**: **4.00 meter** per batang.\n   - **Pilihan Tebal**: 0.30 mm, 0.35 mm, dan 0.40 mm.\n   - **Ciri Otentik**: Full Emboss timbul logo Kencana Original di sepanjang batang profil.\n\n2. **Keunggulan**: Lurus presisi tanpa lendutan, anti rayap, tahan api (*non-combustible*), dan drat sekrup mengunci kuat tanpa selip.\n\n3. **Komponen Pendukung Plafon**: Metal Furing, Main Runner, dan Wall Angle (siku dinding 20x20 mm).\n\nKatalog Resmi Kencana:\n👉 [Buka Katalog Resmi Kencana](/katalog)`,
-      suggestions: ['Buka Katalog Resmi', 'Hubungi CS WhatsApp', 'Kunjungi KENCANA Store']
-    }
-  }
-
-  // Pintu Ruangan & Pintu Kamar Mandi
-  if (lower.includes('pintu') || lower.includes('kusen') || lower.includes('door')) {
-    return {
-      reply: `**PINTU & KUSEN KENCANA**:\n\n1. **Pintu Ruangan Baja Ringan Kencana**:\n   - **Material**: Baja lapis Zincalume dengan finishing powder coating premium.\n   - **Ukuran Standar**: 80 x 200 cm & 90 x 210 cm (sudah termasuk kusen presisi).\n   - **Keunggulan**: Anti rayap seumur hidup, kedap suara, tidak menyusut/memuai oleh cuaca, dilengkapi handle stainless steel dan karet peredam.\n\n2. **Pintu Kamar Mandi Kencana**:\n   - Material Aluminium / UPVC / WPC premium, 100% tahan air dan anti lapuk.\n\nLihat model lengkap di Katalog PDF:\n👉 [Buka Katalog Resmi Kencana](/katalog)`,
-      suggestions: ['Buka Katalog Resmi', 'Hubungi CS WhatsApp', 'Kunjungi KENCANA Store']
-    }
-  }
-
-  // Pilihan Warna Produk Kencana
-  if (lower.includes('warna') || lower.includes('pilihan warna') || lower.includes('color') || lower.includes('cat')) {
-    return {
-      reply: `**PILIHAN WARNA PRODUK KENCANA (Genteng Metal & Atap Spandek)**:\n\n1. **Genteng Metal Pasir (Stone Coated)**:\n   - Merah Merapi\n   - Hitam Karang\n   - Cokelat Toraja\n   - Hijau Lumut\n   - Biru Pasifik\n\n2. **Atap Spandek & Gelombang Colorbond**:\n   - Merah Carita\n   - Biru Bromo\n   - Hijau Borneo\n   - Coklat Toraja\n   - Hitam Arjuno\n   - Kuning Kanari\n   - Putih Mutiara\n   - Natural Silver Zincalume / Galvalume (Mengkilap peredam panas)\n\nLihat sampel warna di Buku Katalog PDF:\n👉 [Buka Katalog Resmi Kencana](/katalog)`,
-      suggestions: ['Buka Katalog Resmi', 'Hubungi CS WhatsApp', 'Kunjungi KENCANA Store']
-    }
-  }
-
-  // Baut SDS / Sekrup Kencana
-  if (lower.includes('baut') || lower.includes('sekrup') || lower.includes('sds') || lower.includes('screw')) {
-    return {
-      reply: `**BAUT SDS (SELF DRILLING SCREW) RESMI KENCANA**:\n\n1. **Spesifikasi & Lapisan**:\n   - **Lapisan Pelindung**: Ruspert Coating tahan karat bersertifikasi uji 1000 Jam Salt Spray Test (SST).\n   - **Washer**: Cincin karet EPDM fleksibel kedap air (anti getas dari sinar matahari).\n\n2. **Pilihan Ukuran Standar**:\n   - 10 x 19 mm (Pemasangan Reng / Rangka Plafon)\n   - 12 x 25 mm (Pemasangan Atap Spandek & Genteng Metal)\n   - 12 x 50 mm & 12 x 65 mm (Pemasangan Atap Gelombang dengan Insulasi)\n   - Wafer Head 10 x 16 mm (Sambungan Rangka Truss / Kanal C)\n\nKatalog Resmi Kencana:\n👉 [Buka Katalog Resmi Kencana](/katalog)`,
-      suggestions: ['Buka Katalog Resmi', 'Hubungi CS WhatsApp', 'Kunjungi KENCANA Store']
-    }
-  }
-
-  if (lower.includes('harga') || lower.includes('biaya') || lower.includes('pricelist') || (lower.includes('berapa') && !lower.includes('ukuran') && !lower.includes('fungsi') && !lower.includes('tebal'))) {
-    return {
-      reply: `Harga baja ringan KENCANA ditentukan oleh jenis profil (Truss C75, Reng, Hollow, Genteng Metal, Bondek), ketebalan (BMT/TCT), dan volume kebutuhan proyek Anda.\n\nKENCANA menjamin ketebalan presisi berstandar SNI (*#KualitasPasti #TidakTipuTipu*).\n\nUntuk penawaran harga terbaik dan konsultasi proyek, hubungi Customer Service WhatsApp resmi kami:\n👉 [Hubungi CS via WhatsApp](https://wa.me/6281131158000)\n\nAtau lihat spesifikasi lengkap di Katalog Resmi:\n👉 [Buka Katalog Resmi Kencana](/katalog)`,
-      suggestions: ['Hubungi CS WhatsApp', 'Lihat Katalog Produk', 'Cek Lokasi Cabang']
-    }
-  }
-
-  if (lower.includes('katalog') || lower.includes('produk') || lower.includes('spesifikasi') || lower.includes('ukuran') || lower.includes('tebal') || lower.includes('dimensi')) {
-    return {
-      reply: `KENCANA memproduksi ragam material konstruksi baja ringan terlengkap berstandar SNI (PT Kencana Maju Bersama Sejak 1991):\n\n1. **Rangka Struktural**: Kanal C (C75, C100) & Reng Asimetris (U30, U32).\n2. **Penutup Atap**: Genteng Metal Pasir/Color, Atap Spandek Gelombang (KR-3, KR-5, KR-9, KR-10, Ecospan, Ecotrim, Ecoclip tanpa baut).\n3. **Plat Cor Lantai**: Floordeck / Bondek Ecodeck 1000 & KF-620.\n4. **Plafon & Partisi**: Hollow Maxi (20x40, 40x40), Metal Furing, Wall Angle.\n5. **Pintu & Aksesoris**: Pintu Ruangan Baja Ringan, Baut SDS Ruspert, Talang Air Jurai.\n\nAnda dapat membaca dan mengunduh buku katalog interaktif 62 halaman resmi Kencana di sini:\n👉 [Buka Katalog Resmi Kencana](/katalog)`,
-      suggestions: ['Lihat Katalog Produk', 'Cek Lokasi Cabang', 'Hubungi CS WhatsApp']
-    }
-  }
-
-  if (lower.includes('kontak') || lower.includes('cs') || lower.includes('customer service') || lower.includes('wa') || lower.includes('telepon')) {
-    return {
-      reply: `Tim Customer Service KENCANA siap membantu Anda dalam konsultasi proyek, penawaran harga resmi, dan informasi spesifikasi produk.\n\nHubungi CS Resmi WhatsApp Kencana:\n👉 [Hubungi CS via WhatsApp](https://wa.me/6281131158000)\n\nUntuk menemukan cabang/distributor terdekat:\n👉 [Cek Lokasi Cabang & Distributor Kencana](/branches)`,
-      suggestions: ['Hubungi CS WhatsApp', 'Cek Lokasi Cabang', 'Lihat Katalog Produk']
-    }
-  }
-
-  // Out of topic check default
+// Pesan Transparan saat koneksi AI mengalami kendala atau rate-limit
+function getFriendlyErrorReply(): { reply: string; suggestions: string[] } {
   return {
-    reply: `Halo! Saya MiCan, asisten virtual resmi KENCANA Indonesia (PT Kencana Maju Bersama).\n\nMiCan siap membantu Anda dengan informasi spesifikasi teknis produk baja ringan SNI, ukuran tebal/dimensi, pilihan warna, buku katalog resmi, hingga lokasi distributor.\n\nUntuk informasi cepat, silakan klik link berikut:\n- **Buku Katalog Resmi**: [Buka Katalog Resmi Kencana](/katalog)\n- **Distributor Resmi**: [Cek Lokasi Cabang & Distributor Kencana](/branches)\n- **WhatsApp CS**: [Hubungi CS via WhatsApp](https://wa.me/6281131158000)\n\nAda spesifikasi produk Kencana yang ingin Anda tanyakan?`,
-    suggestions: ['Apa keunggulan Kencana?', 'Lihat Katalog Produk', 'Cek Lokasi Cabang']
+    reply: `Mohon maaf, saat ini sistem AI MiCan sedang mengalami lonjakan antrean atau kendala koneksi server.
+
+Agar kebutuhan proyek atau pertanyaan Anda dapat segera ditangani tanpa menunggu, Anda dapat langsung:
+- 💬 **Konsultasi Langsung dengan Tim Ahli**: [Hubungi CS via WhatsApp](https://wa.me/6281131158000)
+- 📖 **Lihat Spesifikasi & Ukuran Produk**: [Buka Buku Katalog Resmi Kencana](/katalog)
+- 📍 **Temukan Toko & Distributor Terdekat**: [Cek Lokasi Cabang Kencana](/branches)
+
+*Silakan coba kirimkan kembali pertanyaan Anda beberapa saat lagi.*`,
+    suggestions: ['Hubungi CS WhatsApp', 'Buka Katalog Resmi', 'Cek Lokasi Cabang']
   }
 }
 
@@ -316,11 +167,14 @@ async function fetchQdrantKnowledge(query: string, config: any): Promise<string>
 
       // Sort by score descending
       scored.sort((a: { p: any; score: number }, b: { p: any; score: number }) => b.score - a.score)
-      const topPoints = scored.filter((s: { p: any; score: number }) => s.score > 0).slice(0, 4).map((s: { p: any; score: number }) => s.p)
+      const topPoints = scored.filter((s: { p: any; score: number }) => s.score > 0).slice(0, 2).map((s: { p: any; score: number }) => s.p)
 
       const contextTexts = topPoints.map((p: any, idx: number) => {
         const payload = p.payload || {}
-        const text = payload.original_content || payload.content || payload.text || payload.post_content || payload.title || JSON.stringify(payload)
+        let text = payload.original_content || payload.content || payload.text || payload.post_content || payload.title || ''
+        if (typeof text === 'string' && text.length > 500) {
+          text = text.slice(0, 500) + '...'
+        }
         const sourceUrl = payload.url ? ` (Sumber: ${payload.url})` : ''
         return `[Dokumen ${idx + 1} - ${payload.title || 'WordPress Kencana'}${sourceUrl}]:\n${text}`
       })
@@ -430,18 +284,72 @@ PROTOKOL ANALISIS GEOMETRI PENAMPANG (CROSS-SECTION):
     ]
   }
 
-  // 3. GROQ CLOUD AI ENGINE (Multimodal Vision Free: Text + Image)
+  // 3. GOOGLE GEMINI ENGINE (Prioritas Utama: Kuota Longgar 1 Juta Token per Menit)
+  if (!aiReply && config.geminiApiKey) {
+    const geminiCandidates = [
+      config.geminiModel || 'gemini-3.5-flash-lite',
+      'gemini-3.6-flash'
+    ]
+
+    for (const geminiModel of geminiCandidates) {
+      if (aiReply) break
+      try {
+        const geminiEndpoint = `https://generativelanguage.googleapis.com/v1beta/models/${geminiModel}:generateContent?key=${config.geminiApiKey}`
+
+        const parts: any[] = []
+        if (userImage) {
+          const match = userImage.match(/^data:(image\/[a-zA-Z+]+);base64,(.+)$/)
+          if (match) {
+            parts.push({
+              inline_data: {
+                mime_type: match[1],
+                data: match[2]
+              }
+            })
+          }
+        }
+        const promptText = typeof lastUserContent === 'string' ? lastUserContent : (lastUserContent?.[0]?.text || latestMessage)
+        parts.push({ text: promptText })
+
+        const geminiRes = await fetch(geminiEndpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            system_instruction: { parts: [{ text: activeSystemPrompt }] },
+            contents: [{ role: 'user', parts }]
+          })
+        })
+
+        if (geminiRes.ok) {
+          const gData = await geminiRes.json()
+          const text = gData.candidates?.[0]?.content?.parts?.[0]?.text || ''
+          if (text) {
+            aiReply = text
+            usedProvider = 'gemini'
+            usedModel = geminiModel
+            break
+          }
+        } else {
+          const errText = await geminiRes.text()
+          console.warn(`[MiCan Chatbot] Gemini (${geminiModel}) error ${geminiRes.status}:`, errText)
+        }
+      } catch (e: any) {
+        console.warn(`[MiCan Chatbot] Gemini (${geminiModel}) failed:`, e?.message)
+      }
+    }
+  }
+
+  // 3.5 GROQ CLOUD AI ENGINE (Cadangan / Fallback Cepat)
   const rawGroqKey = (config.groqApiKey || '').trim()
   const groqKeys = rawGroqKey.split(',').map(k => k.trim()).filter(Boolean)
 
-  if (groqKeys.length > 0) {
-    // Model candidates: prioritize high-capacity text models for text, vision models only when user uploaded image
+  if (!aiReply && groqKeys.length > 0) {
+    // Model candidates resmi yang tersedia di akun Groq Anda
     const candidateModels = userImage
       ? [config.groqVisionModel || 'qwen/qwen3.8-27b']
       : [
-          config.groqModel || 'openai/gpt-oss-120b',
+          'openai/gpt-oss-120b',
           'openai/gpt-oss-20b',
-          'meta-llama/llama-3.3-70b-versatile',
           'groq/compound'
         ]
 
@@ -507,52 +415,6 @@ PROTOKOL ANALISIS GEOMETRI PENAMPANG (CROSS-SECTION):
     }
   }
 
-  // 3.5 GOOGLE GEMINI FREE MULTIMODAL BACKUP (Jika dikonfigurasi)
-  if (!aiReply && config.geminiApiKey) {
-    try {
-      const geminiModel = config.geminiModel || 'gemini-1.5-flash'
-      const geminiEndpoint = `https://generativelanguage.googleapis.com/v1beta/models/${geminiModel}:generateContent?key=${config.geminiApiKey}`
-
-      const parts: any[] = []
-      if (userImage) {
-        const match = userImage.match(/^data:(image\/[a-zA-Z+]+);base64,(.+)$/)
-        if (match) {
-          parts.push({
-            inline_data: {
-              mime_type: match[1],
-              data: match[2]
-            }
-          })
-        }
-      }
-      const promptText = typeof lastUserContent === 'string' ? lastUserContent : (lastUserContent?.[0]?.text || latestMessage)
-      parts.push({ text: promptText })
-
-      const geminiRes = await fetch(geminiEndpoint, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          system_instruction: { parts: [{ text: activeSystemPrompt }] },
-          contents: [{ role: 'user', parts }]
-        })
-      })
-
-      if (geminiRes.ok) {
-        const gData = await geminiRes.json()
-        const text = gData.candidates?.[0]?.content?.parts?.[0]?.text || ''
-        if (text) {
-          aiReply = text
-          usedProvider = 'gemini'
-          usedModel = geminiModel
-        }
-      } else {
-        console.warn(`[MiCan Chatbot] Gemini error ${geminiRes.status}:`, await geminiRes.text())
-      }
-    } catch (e: any) {
-      console.warn('[MiCan Chatbot] Gemini fallback failed:', e?.message)
-    }
-  }
-
   // Jika sukses mendapatkan balasan dari AI
   if (aiReply) {
     return {
@@ -585,15 +447,15 @@ PROTOKOL ANALISIS GEOMETRI PENAMPANG (CROSS-SECTION):
     }
   }
 
-  // 4. SMART FALLBACK ENGINE (Untuk teks biasa saat offline)
-  const fallback = getSmartFallbackReply(latestMessage)
+  // 4. PESAN TRANSPARAN JIKA SEMUA AI OFFLINE / RATE-LIMITED
+  const fallback = getFriendlyErrorReply()
   return {
     success: true,
-    provider: 'fallback',
-    model: 'kencana-smart-assistant',
+    provider: 'system-notice',
+    model: 'kencana-notice',
     reply: fallback.reply,
     suggestions: fallback.suggestions,
-    note: 'Jawaban disajikan via Smart Knowledge Engine Kencana.'
+    note: 'Layanan AI sedang sibuk.'
   }
 })
 
