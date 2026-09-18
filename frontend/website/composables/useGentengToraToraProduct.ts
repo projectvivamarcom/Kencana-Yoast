@@ -225,7 +225,6 @@ export const useGentengToraToraProduct = () => {
     technicalBannerText:
       'Memiliki profil dengan cekungan lebih besar membuatnya mampu menampung lebih banyak air dengan alur kapiler overlapping yang aman dari kebocoran.',
     technicalDrawingImage: '/assets/img/detil-produk-genteng-tora-tora.webp',
-    model3dUrl: '/assets/roofing-walling/genteng/genteng-toratora.png',
     model3dUrl: '/assets/roofing-walling/genteng/Genteng-Tora.glb',
     installationVideoUrl: 'https://www.youtube-nocookie.com/embed/N5GcDnf1gok'
   }

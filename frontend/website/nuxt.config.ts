@@ -1,4 +1,5 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
+// Nuxt 3 config with MiCan Chatbot and Cloud AI Gateway (Groq Free Tier)
 export default defineNuxtConfig({
   compatibilityDate: '2025-01-01',
   devtools: { enabled: false },
@@ -6,6 +7,24 @@ export default defineNuxtConfig({
   modules: [
     '@nuxtjs/tailwindcss'
   ],
+
+  runtimeConfig: {
+    aiProvider: process.env.AI_PROVIDER || 'groq', // 'groq' | 'gemini' | 'ollama'
+    groqApiKey: process.env.GROQ_API_KEY || '',
+    groqModel: process.env.GROQ_MODEL || 'qwen/qwen3.8-27b',
+    geminiApiKey: process.env.GEMINI_API_KEY || '',
+    geminiModel: process.env.GEMINI_MODEL || 'gemini-1.5-flash',
+    ollamaBaseUrl: process.env.OLLAMA_BASE_URL || 'http://127.0.0.1:11434',
+    ollamaModel: process.env.OLLAMA_MODEL || 'llama3.2',
+    ollamaApiKey: process.env.OLLAMA_API_KEY || '',
+    qdrantUrl: process.env.QDRANT_URL || '',
+    qdrantApiKey: process.env.QDRANT_API_KEY || '',
+    qdrantCollection: process.env.QDRANT_COLLECTION || 'Chatbot-Mican-Kencana',
+    public: {
+      chatbotName: 'MiCan',
+      chatbotStatus: 'Online · Siap membantu Anda'
+    }
+  },
 
   css: [
     'leaflet/dist/leaflet.css'
