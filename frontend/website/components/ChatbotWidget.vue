@@ -218,7 +218,7 @@ const initInitialGreeting = () => {
     messages.value.push({
       id: 'msg-welcome-1',
       role: 'assistant',
-      content: 'Halo! Saya MiCan 👋\nAda yang bisa saya bantu hari ini?',
+      content: 'Halo! Saya MiCan, asisten virtual resmi KENCANA Indonesia (PT Kencana Maju Bersama) 👋\n\nAda spesifikasi produk, kebutuhan proyek, atau informasi yang bisa saya bantu hari ini?',
       time: getCurrentTime()
     })
     saveChatState()
@@ -438,7 +438,7 @@ const downloadConversation = (format: 'txt' | 'md' = 'txt') => {
     })
 
     content += `====================================================\n`
-    content += `Dihasilkan oleh Asisten Virtual MiCan - PT Kepuh Kencana Arum\n`
+    content += `Dihasilkan oleh Asisten Virtual MiCan - PT Kencana Maju Bersama\n`
     fileName += '.txt'
     mimeType = 'text/plain;charset=utf-8'
   } else {
@@ -453,7 +453,7 @@ const downloadConversation = (format: 'txt' | 'md' = 'txt') => {
       content += `### ${sender} *(${msg.time})*\n\n${msg.content}\n\n`
     })
 
-    content += `---\n\n*Dokumen ini diunduh dari Chatbot Resmi Kencana (PT Kepuh Kencana Arum).*`
+    content += `---\n\n*Dokumen ini diunduh dari Chatbot Resmi Kencana (PT Kencana Maju Bersama).*`
     fileName += '.md'
     mimeType = 'text/markdown;charset=utf-8'
   }
@@ -1047,7 +1047,7 @@ const copyToClipboard = async (msg: ChatMessage) => {
                   Saya <span class="text-red-600 font-black tracking-tight">MiCan</span>
                 </div>
                 <p class="text-xs text-slate-600 mt-2.5 leading-relaxed">
-                  Asisten virtual KENCANA untuk membantu kebutuhan informasi seputar baja ringan, produk, proyek, dan lainnya.
+                  Asisten virtual resmi KENCANA Indonesia (PT Kencana Maju Bersama) untuk membantu kebutuhan spesifikasi produk, katalog, proyek, dan baja ringan SNI.
                 </p>
               </div>
 

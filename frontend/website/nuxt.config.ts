@@ -11,7 +11,8 @@ export default defineNuxtConfig({
   runtimeConfig: {
     aiProvider: process.env.AI_PROVIDER || 'groq', // 'groq' | 'gemini' | 'ollama'
     groqApiKey: process.env.GROQ_API_KEY || '',
-    groqModel: process.env.GROQ_MODEL || 'qwen/qwen3.8-27b',
+    groqModel: process.env.GROQ_MODEL || 'openai/gpt-oss-120b',
+    groqVisionModel: process.env.GROQ_VISION_MODEL || 'qwen/qwen3.8-27b',
     geminiApiKey: process.env.GEMINI_API_KEY || '',
     geminiModel: process.env.GEMINI_MODEL || 'gemini-1.5-flash',
     ollamaBaseUrl: process.env.OLLAMA_BASE_URL || 'http://127.0.0.1:11434',
