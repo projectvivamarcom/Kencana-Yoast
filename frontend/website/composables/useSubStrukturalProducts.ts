@@ -255,7 +255,7 @@ export const subStrukturalCategories: Record<string, SubStrukturalCategoryData> 
           'Ketahanan: Anti Rayap & Tahan Api',
           'Akurasi: Siku 90° Tegak Lurus'
         ],
-        href: '/contact'
+        href: '/detail-produk-struktural-rangka-partisi-metal-stud'
       },
       {
         id: 'u-runner',
@@ -273,7 +273,7 @@ export const subStrukturalCategories: Record<string, SubStrukturalCategoryData> 
           'Pasangan: Kompatibel Metal Stud Kencana',
           'Bahan: Baja Lapis Seng-Aluminium Anti Karat'
         ],
-        href: '/contact'
+        href: '/detail-produk-struktural-rangka-partisi-urunner'
       }
     ],
     projectBanner: {
@@ -335,7 +335,7 @@ export const subStrukturalCategories: Record<string, SubStrukturalCategoryData> 
           'Ketahanan: Anti Rayap & Korosi Tropis',
           'Kelebihan: Bobot Ringan Berdaya Dukung Kuat'
         ],
-        href: '/contact'
+        href: '/detail-produk-struktural-rangka-plafon-hollow'
       },
       {
         id: 'wall-angle',
@@ -353,7 +353,7 @@ export const subStrukturalCategories: Record<string, SubStrukturalCategoryData> 
           'Fungsi: Dudukan Tepi Keliling Dinding',
           'Finishing: Rapi Tanpa Celah'
         ],
-        href: '/contact'
+        href: '/detail-produk-struktural-rangka-plafon-wall-angle'
       },
       {
         id: 'shadow-line',
@@ -371,7 +371,7 @@ export const subStrukturalCategories: Record<string, SubStrukturalCategoryData> 
           'Aplikasi: Interior Mewah & Minimalis',
           'Instalasi: Cepat & Simetris'
         ],
-        href: '/contact'
+        href: '/detail-produk-struktural-rangka-atap-shadow-line'
       },
       {
         id: 'furing-system',
@@ -389,7 +389,7 @@ export const subStrukturalCategories: Record<string, SubStrukturalCategoryData> 
           'Leveling: Presisi Bidang Datar Sempurna',
           'Beban: Distribusi Beban Merata'
         ],
-        href: '/contact'
+        href: '/detail-produk-struktural-rangka-plafon-furing'
       }
     ],
     projectBanner: {
@@ -505,7 +505,7 @@ export const subStrukturalCategories: Record<string, SubStrukturalCategoryData> 
           'Aplikasi: High Rise Building & Pabrik',
           'Standar: Lulus Pengujian Beban Struktur'
         ],
-        href: '/contact'
+        href: '/detail-produk-struktural-struktural-decking-kf-620'
       },
       {
         id: 'end-stop',
@@ -523,7 +523,7 @@ export const subStrukturalCategories: Record<string, SubStrukturalCategoryData> 
           'Instalasi: Cepat Terpasang di Ujung Gelombang',
           'Kebersihan: Hasil Tepi Cor Rapi'
         ],
-        href: '/contact'
+        href: '/detail-produk-struktural-struktural-decking-endstop'
       },
       {
         id: 'wire-mesh',
@@ -541,7 +541,7 @@ export const subStrukturalCategories: Record<string, SubStrukturalCategoryData> 
           'Kekuatan: Homogen & Spasi Akurat',
           'Standar: Standar Nasional Indonesia'
         ],
-        href: '/contact'
+        href: '/detail-produk-struktural-struktural-decking-wiremesh'
       }
     ],
     projectBanner: {
