@@ -78,6 +78,96 @@ const allRelatedProducts: RelatedProduct[] = [
     slug: 'detail-produk-struktural-struktural-decking-ecodeck-nt',
     image: '/assets/struktural/card-terkait-ecodeck-nt.png',
     badge: 'RIGID SYSTEM'
+  },
+  {
+    id: 'metal-stud',
+    title: 'Metal Stud',
+    subtitle: 'Rangka Tiang Vertikal Dinding Partisi dengan Jalur Kabel',
+    category: 'Rangka Partisi',
+    slug: 'detail-produk-struktural-rangka-partisi-metal-stud',
+    image: '/assets/struktural/prod-sub-metal-stud.webp',
+    badge: 'ZINIUM® SNI'
+  },
+  {
+    id: 'u-runner',
+    title: 'U Runner',
+    subtitle: 'Rangka Bantalan Horizontal Dinding Partisi Lantai & Plafon',
+    category: 'Rangka Partisi',
+    slug: 'detail-produk-struktural-rangka-partisi-urunner',
+    image: '/assets/struktural/prod-sub-u-runner.webp',
+    badge: 'PRESISI TINGGI'
+  },
+  {
+    id: 'wide-flange',
+    title: 'Besi Wide Flange (WF)',
+    subtitle: 'Profil Baja Struktural H-Beam & I-Beam Standar Konstruksi Berat',
+    category: 'Rangka Baja Berat',
+    slug: 'detail-produk-struktural-baja-berat-wide-flange',
+    image: '/assets/struktural/prod-sub-wide-flange.webp',
+    badge: 'SNI BJ 37 / SS400'
+  },
+  {
+    id: 'hollow-plafon',
+    title: 'Hollow Plafon',
+    subtitle: 'Rangka Batang Utama Penggantung Plafon Bebas Lendut',
+    category: 'Rangka Plafon',
+    slug: 'detail-produk-struktural-rangka-plafon-hollow',
+    image: '/assets/struktural/prod-sub-plafon-hollow.webp',
+    badge: 'ZINIUM® G550'
+  },
+  {
+    id: 'wall-angle',
+    title: 'Wall Angle',
+    subtitle: 'Siku Penumpu Tepi Dinding Plafon Presisi 20x20 mm',
+    category: 'Rangka Plafon',
+    slug: 'detail-produk-struktural-rangka-plafon-wall-angle',
+    image: '/assets/struktural/prod-sub-plafon-wall-angle.webp',
+    badge: 'SIKU 90°'
+  },
+  {
+    id: 'shadow-line',
+    title: 'Shadow Line',
+    subtitle: 'Profil Z Celah Tali Air Perimeter Plafon Anti Retak',
+    category: 'Rangka Plafon',
+    slug: 'detail-produk-struktural-rangka-atap-shadow-line',
+    image: '/assets/struktural/prod-sub-plafon-shadow-line.webp',
+    badge: 'TALI AIR 10x10'
+  },
+  {
+    id: 'furing-system',
+    title: 'Furing System',
+    subtitle: 'Sistem Rangka Plafon Modular Suspensi Klip Cepat Pasang',
+    category: 'Rangka Plafon',
+    slug: 'detail-produk-struktural-rangka-plafon-furing',
+    image: '/assets/struktural/prod-sub-plafon-furing.webp',
+    badge: 'MODULAR KLIP'
+  },
+  {
+    id: 'kf-620',
+    title: 'KF 620',
+    subtitle: 'Floordeck Bentang Lebar Beban Berat Hemat Cor Beton',
+    category: 'Struktural Decking',
+    slug: 'detail-produk-struktural-struktural-decking-kf-620',
+    image: '/assets/struktural/prod-sub-decking-kf620.webp',
+    badge: 'HEMAT BETON 18%'
+  },
+  {
+    id: 'endstop',
+    title: 'End Stop',
+    subtitle: 'Pelat Penutup Ujung Cor Floordeck Presisi Mencegah Luberan',
+    category: 'Struktural Decking',
+    slug: 'detail-produk-struktural-struktural-decking-endstop',
+    image: '/assets/struktural/prod-sub-decking-endstop.webp',
+    badge: 'ANTI LUBERAN'
+  },
+  {
+    id: 'wiremesh',
+    title: 'Wire Mesh',
+    subtitle: 'Jaring Kawat Baja Las Tulangan Pelat Beton SNI Mutu U-50',
+    category: 'Struktural Decking',
+    slug: 'detail-produk-struktural-struktural-decking-wiremesh',
+    image: '/assets/struktural/prod-sub-decking-wiremesh.webp',
+    badge: 'SNI 07-0663'
   }
 ]
 
