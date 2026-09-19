@@ -9,10 +9,16 @@ export interface RoofingTypeItem {
   aplikasi: string
 }
 
-defineProps<{
-  productTitle: string
-  types: RoofingTypeItem[]
-}>()
+withDefaults(
+  defineProps<{
+    productTitle: string
+    types: RoofingTypeItem[]
+    heightLabel?: string
+  }>(),
+  {
+    heightLabel: 'Tinggi Gelombang'
+  }
+)
 </script>
 
 <template>
@@ -33,8 +39,8 @@ defineProps<{
 
       <!-- Types Cards Grid (Pure HTML Code) -->
       <div
-        class="grid gap-6 lg:gap-8 max-w-4xl mx-auto items-stretch"
-        :class="types.length > 1 ? 'grid-cols-1 md:grid-cols-2' : 'grid-cols-1 max-w-2xl'"
+        class="grid gap-6 lg:gap-8 mx-auto items-stretch"
+        :class="types.length === 3 ? 'grid-cols-1 md:grid-cols-3 max-w-6xl' : types.length > 1 ? 'grid-cols-1 md:grid-cols-2 max-w-4xl' : 'grid-cols-1 max-w-2xl'"
       >
         <div
           v-for="item in types"
@@ -67,7 +73,7 @@ defineProps<{
               <div class="flex items-center justify-between text-xs sm:text-sm pt-2 border-t border-slate-200/60">
                 <span class="text-slate-500 flex items-center gap-1.5 font-medium">
                   <Layers class="w-4 h-4 text-slate-400" />
-                  <span>Tinggi Gelombang:</span>
+                  <span>{{ heightLabel }}:</span>
                 </span>
                 <span class="font-extrabold text-slate-900">{{ item.tinggiGelombang }}</span>
               </div>

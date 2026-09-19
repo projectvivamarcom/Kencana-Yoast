@@ -49,7 +49,7 @@ const props = withDefaults(defineProps<Props>(), {
           aria-label="Breadcrumb"
           class="inline-flex flex-wrap items-center px-4 py-2 sm:px-6 sm:py-2.5 rounded-full border border-white/80 bg-white/20 backdrop-blur-md text-white text-[11px] sm:text-sm font-medium shadow-sm transition-all hover:bg-white/25 max-w-full"
         >
-          <NuxtLink to="/products" class="hover:text-white/80 transition-colors">
+          <NuxtLink to="/produk" class="hover:text-white/80 transition-colors">
             Produk
           </NuxtLink>
           <span class="mx-1.5 sm:mx-2 text-white/60">/</span>

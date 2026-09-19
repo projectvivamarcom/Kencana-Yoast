@@ -214,7 +214,7 @@ export const useKr3Product = () => {
     title: 'KR-3 (760)',
     category: 'Roofing & Walling',
     parentCategory: 'Produk',
-    parentCategoryUrl: '/products',
+    parentCategoryUrl: '/produk',
     subCategory: 'Atap',
     subCategoryUrl: '/produk-roofing-wailling-atap',
     heroBgImage: '/assets/img/produk/hero-banner.webp',

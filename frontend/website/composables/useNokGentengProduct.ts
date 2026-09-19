@@ -198,8 +198,8 @@ export const useNokGentengProduct = () => {
   const productData = {
     title: 'Nok Genteng',
     category: 'Roofing & Walling',
-    parentCategory: 'Produk',
-    parentCategoryUrl: '/products',
+    parentCategory: 'Struktural',
+    parentCategoryUrl: '/produk-struktural-2',
     subCategory: 'Aksesoris',
     subCategoryUrl: '/sub-produk-roofing-wailling-aksesoris',
     heroBgImage: '/assets/img/produk/hero-banner.webp',

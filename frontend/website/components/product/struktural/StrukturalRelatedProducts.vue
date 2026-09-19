@@ -1,0 +1,162 @@
+<script setup lang="ts">
+import { ArrowRight, Layers } from 'lucide-vue-next'
+
+const props = defineProps<{
+  currentProductId: string
+}>()
+
+interface RelatedProduct {
+  id: string
+  title: string
+  subtitle: string
+  category: string
+  slug: string
+  image: string
+  badge: string
+}
+
+const allRelatedProducts: RelatedProduct[] = [
+  {
+    id: 'kanal-c',
+    title: 'Kanal C (Truss)',
+    subtitle: 'Profil Utama Kuda-Kuda Baja Ringan Rekomendasi HAKI',
+    category: 'Rangka Baja Ringan',
+    slug: 'detail-produk-struktural-rangka-atap-kanal-c',
+    image: '/assets/struktural/card-terkait-kanal-c.png',
+    badge: 'SNI 8399:2017'
+  },
+  {
+    id: 'reng-asimetris',
+    title: 'Reng Asimetris',
+    subtitle: 'Profil Reng Sudut Kunci Presisi Dudukan Genteng',
+    category: 'Rangka Baja Ringan',
+    slug: 'detail-produk-struktural-rangka-atap-reng',
+    image: '/assets/struktural/card-terkait-reng.png',
+    badge: 'SNI 8399:2017'
+  },
+  {
+    id: 'kanalum',
+    title: 'Kanalum (Kanal C Berat)',
+    subtitle: 'Profil Baja Ringan Tebal Berlapis AZ 100 Siap Pasang Tanpa Cat',
+    category: 'Rangka Baja Berat',
+    slug: 'detail-produk-struktural-baja-berat-kanalum',
+    image: '/assets/struktural/card-terkait-kanalum.png',
+    badge: 'ZINIUM® AZ 100'
+  },
+  {
+    id: 'cnp-baja-hitam',
+    title: 'CNP Baja Hitam',
+    subtitle: 'Profil Kanal C Konstruksi Industri dengan Lubang Trekstang',
+    category: 'Rangka Baja Berat',
+    slug: 'detail-produk-struktural-baja-berat-cnp-baja-hitam',
+    image: '/assets/struktural/card-terkait-cnp.png',
+    badge: 'SNI INDUSTRI'
+  },
+  {
+    id: 'pipa-galvanis',
+    title: 'Pipa Hollow Galvanis',
+    subtitle: 'Pipa Kotak Tahan Karat untuk Struktur Kanopi & Pagar',
+    category: 'Pipa Galvanis',
+    slug: 'detail-produk-struktural-pipa-galvanis',
+    image: '/assets/struktural/card-terkait-pipa.png',
+    badge: 'ZINC COATING'
+  },
+  {
+    id: 'ecodeck',
+    title: 'Ecodeck 1000',
+    subtitle: 'Floordeck Plat Bondek Cor Komposit Motif Sirip Pengaku',
+    category: 'Struktural Decking',
+    slug: 'detail-produk-struktural-struktural-decking-ecodeck',
+    image: '/assets/struktural/card-terkait-ecodeck.png',
+    badge: 'HEMAT BETON'
+  },
+  {
+    id: 'ecodeck-nt',
+    title: 'Ecodeck NT',
+    subtitle: 'Sistem Floordeck Rigid Non-Tensile untuk Hunian & Ruko',
+    category: 'Struktural Decking',
+    slug: 'detail-produk-struktural-struktural-decking-ecodeck-nt',
+    image: '/assets/struktural/card-terkait-ecodeck-nt.png',
+    badge: 'RIGID SYSTEM'
+  }
+]
+
+const otherProducts = computed(() => {
+  return allRelatedProducts.filter(p => p.id !== props.currentProductId)
+})
+</script>
+
+<template>
+  <section id="ProdukTerkait" class="py-12 sm:py-16 bg-white border-t border-slate-200 scroll-mt-28">
+    <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Section Header -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 sm:mb-10 gap-4">
+        <div>
+          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-50 border border-red-200 text-[#E31E24] text-xs font-bold uppercase tracking-wider mb-2.5">
+            <Layers class="w-3.5 h-3.5" />
+            <span>PRODUK TERKAIT STRUKTURAL KENCANA®</span>
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+            Produk Terkait &amp; Solusi Rangka Lainnya
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1 max-w-2xl">
+            Lengkapi kebutuhan konstruksi struktural bangunan Anda dengan sistem rangka baja ringan, baja berat, dan floor deck berstandar SNI resmi.
+          </p>
+        </div>
+
+        <NuxtLink
+          to="/products?cat=rangka-baja-ringan"
+          class="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-[#E31E24] hover:text-red-700 transition-colors shrink-0"
+        >
+          <span>Lihat Semua Produk Rangka</span>
+          <ArrowRight class="w-4 h-4" />
+        </NuxtLink>
+      </div>
+
+      <!-- Related Products Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+        <NuxtLink
+          v-for="item in otherProducts"
+          :key="item.id"
+          :to="`/${item.slug}`"
+          class="group bg-white rounded-2xl border border-slate-200/90 hover:border-red-300 hover:shadow-xl hover:shadow-red-500/5 transition-all duration-300 flex flex-col overflow-hidden"
+        >
+          <!-- Thumbnail Image Box -->
+          <div class="relative w-full aspect-16/10 bg-slate-50 overflow-hidden flex items-center justify-center p-3 border-b border-slate-100">
+            <img
+              :src="item.image"
+              :alt="item.title"
+              class="w-full h-full object-contain transition-transform duration-500 group-hover:scale-105"
+              loading="lazy"
+            />
+            <span class="absolute top-3 right-3 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-white/90 backdrop-blur-xs text-slate-700 border border-slate-200/80 shadow-xs">
+              {{ item.badge }}
+            </span>
+          </div>
+
+          <!-- Card Content -->
+          <div class="p-5 flex-1 flex flex-col justify-between">
+            <div>
+              <span class="text-[11px] font-bold text-red-600 uppercase tracking-wider block mb-1">
+                {{ item.category }}
+              </span>
+              <h3 class="text-base font-bold text-slate-900 group-hover:text-[#E31E24] transition-colors leading-snug mb-1.5">
+                {{ item.title }}
+              </h3>
+              <p class="text-xs text-slate-500 line-clamp-2 leading-relaxed">
+                {{ item.subtitle }}
+              </p>
+            </div>
+
+            <!-- Card Action Footer -->
+            <div class="mt-4 pt-3.5 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-[#E31E24]">
+              <span>Lihat Detail Spesifikasi</span>
+              <ArrowRight class="w-4 h-4 transition-transform group-hover:translate-x-1" />
+            </div>
+          </div>
+        </NuxtLink>
+      </div>
+    </div>
+  </section>
+</template>
+

@@ -68,7 +68,7 @@ export const subStrukturalCategories: Record<string, SubStrukturalCategoryData> 
           'Lapisan: AZ 100 / AZ 150 Zinc-Aluminium',
           'Tipe Profil: C75 & C80 Presisi'
         ],
-        href: '/contact'
+        href: '/detail-produk-struktural-rangka-atap-kanal-c'
       },
       {
         id: 'reng-asimetris',
@@ -86,7 +86,7 @@ export const subStrukturalCategories: Record<string, SubStrukturalCategoryData> 
           'Anti Karat: Bebas Korosi Tropis',
           'Fitur: Sudut Asimetris Kunci Presisi'
         ],
-        href: '/contact'
+        href: '/detail-produk-struktural-rangka-atap-reng'
       }
     ],
     projectBanner: {
@@ -166,7 +166,7 @@ export const subStrukturalCategories: Record<string, SubStrukturalCategoryData> 
           'Aplikasi: Rangka Gudang & Kanopi',
           'Efisiensi: Hemat Biaya & Waktu Pengerjaan'
         ],
-        href: '/contact'
+        href: '/detail-produk-struktural-baja-berat-kanalum'
       },
       {
         id: 'cnp-baja',
@@ -184,7 +184,7 @@ export const subStrukturalCategories: Record<string, SubStrukturalCategoryData> 
           'Varian: Beragam Dimensi Standar',
           'Karakteristik: Kuat Menerima Beban Berat'
         ],
-        href: '/contact'
+        href: '/detail-produk-struktural-baja-berat-cnp-baja-hitam'
       },
       {
         id: 'wide-flange',
@@ -202,7 +202,7 @@ export const subStrukturalCategories: Record<string, SubStrukturalCategoryData> 
           'Aplikasi: Kolom & Balok Utama Gedung',
           'Kualitas: Sertifikasi Pabrik Tepercaya'
         ],
-        href: '/contact'
+        href: '/detail-produk-struktural-baja-berat-wide-flange'
       }
     ],
     projectBanner: {
@@ -469,7 +469,7 @@ export const subStrukturalCategories: Record<string, SubStrukturalCategoryData> 
           'Efisiensi: Mengurangi Volume Cor Beton',
           'Keamanan: Tahan Getaran & Kuat Beban'
         ],
-        href: '/contact'
+        href: '/detail-produk-struktural-struktural-decking-ecodeck'
       },
       {
         id: 'ecodeck-nt',
@@ -487,7 +487,7 @@ export const subStrukturalCategories: Record<string, SubStrukturalCategoryData> 
           'Bahan: Baja Lapis Seng Tahan Karat',
           'Kekuatan: Daya Lekat Optimal'
         ],
-        href: '/contact'
+        href: '/detail-produk-struktural-struktural-decking-ecodeck-nt'
       },
       {
         id: 'kf-620',
