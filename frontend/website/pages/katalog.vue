@@ -347,7 +347,8 @@
 
         <!-- 1. MODE: 3D FLIPBOOK (Realistic Page Turn Effect like WordPress PDF Viewer) -->
         <div 
-          v-show="viewMode === 'spread'" 
+          v-if="viewMode === 'spread'"
+          :key="flipbookKey"
           class="my-auto flex flex-col items-center justify-center max-w-full max-h-full transition-transform duration-300"
           :style="{ transform: `scale(${zoomScale}) rotate(${rotation}deg)`, transformOrigin: 'center center' }"
         >
@@ -364,11 +365,11 @@
               class="book-page bg-white overflow-hidden shadow-inner"
               :data-density="p === 1 || p === totalPages ? 'hard' : 'soft'"
             >
-              <div class="page-content w-full h-full bg-white relative flex items-center justify-center overflow-hidden">
+              <div class="page-content w-full h-full bg-white relative overflow-hidden">
                 <img 
                   v-if="pageImages[p]" 
                   :src="pageImages[p]" 
-                  class="w-full h-full object-contain select-none pointer-events-none block" 
+                  class="w-full h-full object-fill select-none pointer-events-none block" 
                   :alt="`Katalog Halaman ${p}`"
                 />
                 <div v-else class="w-full h-full flex flex-col items-center justify-center bg-slate-100 text-slate-400 p-4">
@@ -403,7 +404,7 @@
             <img 
               v-if="pageImages[currentPage]" 
               :src="pageImages[currentPage]" 
-              class="w-full h-full object-contain select-none block max-h-[82vh]" 
+              class="w-full h-full object-fill select-none block max-h-[82vh]" 
               :alt="`Halaman ${currentPage}`"
             />
             <div v-else class="w-full h-full flex items-center justify-center p-8 text-slate-400">
@@ -592,6 +593,9 @@ const copiedLink = ref(false)
 // Page Images Store (Record<pageNum, dataUrl>)
 const pageImages = ref<Record<number, string>>({})
 
+// Key to force re-mount the flipbook DOM when switching back to spread mode
+const flipbookKey = ref(0)
+
 // Refs
 const viewerContainerRef = ref<HTMLElement | null>(null)
 const canvasViewportRef = ref<HTMLElement | null>(null)
@@ -709,10 +713,15 @@ const ensurePagesRendered = async (pagesToRender: number[]) => {
 
 // INITIALIZE STPAGEFLIP (3D Realistic Book Flip Engine)
 const initPageFlip = async () => {
-  if (!process.client || !bookContainerRef.value) return
+  console.log('[PageFlip] initPageFlip called, bookContainerRef:', bookContainerRef.value)
+  if (!process.client || !bookContainerRef.value) {
+    console.warn('[PageFlip] Early exit - client:', process.client, 'ref:', bookContainerRef.value)
+    return
+  }
   try {
     const pageFlipModule = await import('page-flip')
     const PageFlipConstructor = (pageFlipModule as any).default?.PageFlip || (pageFlipModule as any).PageFlip
+    console.log('[PageFlip] Constructor found:', !!PageFlipConstructor)
 
     // Calculate dimensions matching viewport height and width for 2-page spread
     const availableHeight = window.innerHeight - 150
@@ -726,6 +735,8 @@ const initPageFlip = async () => {
       pageHeight = Math.round(pageWidth / 0.707)
     }
 
+    console.log('[PageFlip] Dimensions:', pageWidth, 'x', pageHeight)
+
     if (bookContainerRef.value) {
       bookContainerRef.value.style.width = `${pageWidth * 2}px`
       bookContainerRef.value.style.height = `${pageHeight}px`
@@ -733,6 +744,17 @@ const initPageFlip = async () => {
 
     if (pageFlipInstance) {
       try { pageFlipInstance.destroy() } catch {}
+      pageFlipInstance = null
+      // Wait for PageFlip to fully release the DOM before re-initializing
+      await nextTick()
+    }
+
+    // Re-query page elements after DOM has settled
+    const pageElements = bookContainerRef.value?.querySelectorAll('.book-page')
+    console.log('[PageFlip] Found .book-page elements:', pageElements?.length)
+    if (!pageElements || pageElements.length === 0) {
+      console.error('[PageFlip] No .book-page elements found! Cannot init.')
+      return
     }
 
     pageFlipInstance = new PageFlipConstructor(bookContainerRef.value, {
@@ -755,8 +777,8 @@ const initPageFlip = async () => {
       disableFlipByClick: false
     })
 
-    const pageElements = bookContainerRef.value.querySelectorAll('.book-page')
     pageFlipInstance.loadFromHTML(pageElements)
+    console.log('[PageFlip] Initialized successfully!')
     if (typeof window !== 'undefined') {
       (window as any).__pageFlipInstance = pageFlipInstance
     }
@@ -777,7 +799,7 @@ const initPageFlip = async () => {
     })
 
   } catch (err) {
-    console.error('Failed to initialize PageFlip:', err)
+    console.error('[PageFlip] Failed to initialize PageFlip:', err)
   }
 }
 
@@ -834,14 +856,34 @@ const jumpToPage = () => {
   goToPage(Number(pageInput.value))
 }
 
-const setViewMode = (mode: 'spread' | 'single') => {
-  viewMode.value = mode
-  if (mode === 'spread') {
-    nextTick(() => {
-      initPageFlip()
-    })
+const setViewMode = async (mode: 'spread' | 'single') => {
+  if (mode === viewMode.value) return
+  
+  if (mode === 'single') {
+    // Destroy PageFlip instance before leaving spread mode
+    if (pageFlipInstance) {
+      try { pageFlipInstance.destroy() } catch {}
+      pageFlipInstance = null
+    }
+    viewMode.value = mode
+  } else {
+    // Switch to spread: increment key to force full DOM remount of .book-page elements
+    // (PageFlip mutates the DOM, so we need fresh elements on every re-init)
+    viewMode.value = mode
+    flipbookKey.value++
+    // Wait for Vue to fully mount the new DOM tree (v-if + :key triggers full remount)
+    await nextTick()
+    // Extra frame for browser paint, so PageFlip can read correct element dimensions
+    await new Promise(r => setTimeout(r, 80))
+    await initPageFlip()
+    // Sync to current page position
+    await nextTick()
+    if (pageFlipInstance) {
+      try { pageFlipInstance.turnToPage(currentPage.value - 1) } catch {}
+    }
   }
 }
+
 
 // ZOOM CONTROLS
 const zoomIn = () => {
@@ -929,7 +971,7 @@ const initPdf = async () => {
 
   try {
     pdfjsLib = await import('pdfjs-dist')
-    pdfjsLib.GlobalWorkerOptions.workerSrc = '/js/pdf.worker.min.js'
+    pdfjsLib.GlobalWorkerOptions.workerSrc = '/js/pdf.worker.min.mjs'
 
     progressText.value = 'Mengunduh data katalog...'
     const res = await fetch(pdfUrl)

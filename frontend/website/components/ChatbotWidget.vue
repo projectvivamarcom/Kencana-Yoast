@@ -53,6 +53,7 @@ const fileInput = ref<HTMLInputElement | null>(null)
 const selectedImage = ref<string | null>(null)
 const showImageUpload = ref(false)
 const showResetConfirm = ref(false)
+const showQuestionsModal = ref(false)
 
 // AI Connection Status
 const aiStatus = ref<{
@@ -77,11 +78,43 @@ const suggestionChips = ref<string[]>([
   'Cara pemasangan'
 ])
 
-// Popular Questions
+// Popular Questions (Tampilan ringkas di Welcome Screen)
 const popularQuestions = [
   'Apa keunggulan baja ringan KENCANA?',
   'Berapa harga baja ringan?',
   'Bagaimana cara menghitung kebutuhan baja ringan?'
+]
+
+// Kategori & Daftar Pertanyaan Lengkap untuk Pop-up "Lihat Semua"
+const allPopularCategories = [
+  {
+    category: 'Produk & Spesifikasi',
+    questions: [
+      'Apa keunggulan baja ringan KENCANA?',
+      'Berapa tebal atap spandek Kencana?',
+      'Apa perbedaan Reng Kencana dengan Kanal C?',
+      'Apa bedanya Reng dengan Hollow plafon?',
+      'Apa saja varian atap gelombang Kencana (KR-3, KR-5)?',
+      'Berapa ukuran dan ketebalan Floordeck Bondek Kencana?'
+    ]
+  },
+  {
+    category: 'Harga & Perhitungan',
+    questions: [
+      'Berapa perkiraan harga baja ringan Kencana?',
+      'Bagaimana cara menghitung kebutuhan baja ringan dengan kalkulator?',
+      'Bagaimana cara belanja di KENCANA Store secara online?',
+      'Berapa harga genteng metal pasir Kencana?'
+    ]
+  },
+  {
+    category: 'Distributor & Proyek',
+    questions: [
+      'Bagaimana cara mencari lokasi distributor/cabang resmi terdekat?',
+      'Apa itu aplikator baja ringan dan bagaimana cara kerjanya?',
+      'Bagaimana cara menghubungi tim Customer Service resmi Kencana?'
+    ]
+  }
 ]
 
 // Quick Action Cards
@@ -1029,6 +1062,80 @@ const copyToClipboard = async (msg: ChatMessage) => {
         </div>
       </Transition>
 
+      <!-- Pop-up Modal: Daftar Semua Pertanyaan Populer & Relevan -->
+      <Transition
+        enter-active-class="transition duration-200 ease-out"
+        enter-from-class="opacity-0 scale-95"
+        enter-to-class="opacity-100 scale-100"
+        leave-active-class="transition duration-150 ease-in"
+        leave-from-class="opacity-100 scale-100"
+        leave-to-class="opacity-0 scale-95"
+      >
+        <div
+          v-if="showQuestionsModal"
+          class="absolute inset-0 z-50 bg-slate-900/40 backdrop-blur-[2px] flex items-center justify-center p-3 sm:p-4"
+          @click.self="showQuestionsModal = false"
+        >
+          <div class="bg-white rounded-2xl max-w-[340px] w-full max-h-[85%] flex flex-col shadow-2xl border border-slate-100 overflow-hidden animate-scale-up">
+            <!-- Modal Header -->
+            <div class="px-4 py-3.5 border-b border-slate-100 flex items-center justify-between bg-slate-50/50">
+              <div class="flex items-center gap-2">
+                <div class="w-7 h-7 rounded-lg bg-red-50 text-red-600 flex items-center justify-center">
+                  <Sparkles class="w-4 h-4" />
+                </div>
+                <div>
+                  <h4 class="font-bold text-slate-800 text-xs tracking-tight">Daftar Pertanyaan Populer</h4>
+                  <p class="text-[10px] text-slate-500">Pilih topik pertanyaan di bawah ini</p>
+                </div>
+              </div>
+              <button
+                type="button"
+                @click="showQuestionsModal = false"
+                class="p-1 text-slate-400 hover:text-slate-600 hover:bg-slate-100 rounded-lg transition"
+                title="Tutup"
+              >
+                <X class="w-4 h-4" />
+              </button>
+            </div>
+
+            <!-- Modal Content (Scrollable Categories) -->
+            <div class="flex-1 overflow-y-auto p-4 space-y-4 custom-scrollbar">
+              <div
+                v-for="(cat, cIdx) in allPopularCategories"
+                :key="cIdx"
+                class="space-y-1.5"
+              >
+                <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 px-1">
+                  {{ cat.category }}
+                </span>
+                <div class="space-y-1.5">
+                  <button
+                    v-for="(q, qIdx) in cat.questions"
+                    :key="qIdx"
+                    @click="showQuestionsModal = false; sendQuickQuery(q)"
+                    class="w-full text-left p-2.5 rounded-xl bg-slate-50/70 hover:bg-red-50/40 border border-slate-100 hover:border-red-200 text-slate-800 hover:text-red-700 text-xs font-medium transition flex items-center justify-between group cursor-pointer"
+                  >
+                    <span class="pr-2 leading-relaxed">{{ q }}</span>
+                    <ChevronRight class="w-3.5 h-3.5 text-slate-400 group-hover:text-red-600 group-hover:translate-x-0.5 transition shrink-0" />
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Modal Footer -->
+            <div class="p-3 border-t border-slate-100 bg-slate-50/50 flex items-center justify-end">
+              <button
+                type="button"
+                @click="showQuestionsModal = false"
+                class="px-3.5 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs rounded-xl transition cursor-pointer"
+              >
+                Tutup
+              </button>
+            </div>
+          </div>
+        </div>
+      </Transition>
+
       <!-- BODY CONTENT -->
       <div ref="chatContainer" class="flex-1 overflow-y-auto bg-slate-50/40 custom-scrollbar p-4 space-y-4">
         <!-- ============================================ -->
@@ -1096,10 +1203,12 @@ const copyToClipboard = async (msg: ChatMessage) => {
             <div class="flex items-center justify-between px-1">
               <span class="text-xs font-bold text-slate-800 tracking-tight">Pertanyaan populer</span>
               <button
-                @click="openChat('chat')"
-                class="text-xs text-red-600 hover:text-red-700 font-semibold transition hover:underline"
+                type="button"
+                @click="showQuestionsModal = true"
+                class="text-xs text-red-600 hover:text-red-700 font-semibold transition hover:underline cursor-pointer flex items-center gap-1"
               >
-                Lihat semua
+                <span>Lihat semua</span>
+                <ChevronRight class="w-3.5 h-3.5 inline" />
               </button>
             </div>
 
