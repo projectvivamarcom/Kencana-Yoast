@@ -187,8 +187,8 @@ export const useTurbinVentilatorProduct = () => {
   const productData = {
     title: 'Turbin Ventilator',
     category: 'Struktural Atap',
-    parentCategory: 'Produk',
-    parentCategoryUrl: '/products',
+    parentCategory: 'Struktural',
+    parentCategoryUrl: '/produk-struktural-2',
     subCategory: 'Aksesoris',
     subCategoryUrl: '/sub-produk-roofing-wailling-aksesoris',
     heroBgImage: '/assets/img/produk/hero-banner.webp',

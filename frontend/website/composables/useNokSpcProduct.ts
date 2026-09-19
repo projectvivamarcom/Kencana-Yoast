@@ -186,10 +186,10 @@ export const useNokSpcProduct = () => {
   const productData = {
     title: 'Nok SPC',
     category: 'Struktural Atap',
-    parentCategory: 'Produk',
-    parentCategoryUrl: '/products',
+    parentCategory: 'Struktural',
+    parentCategoryUrl: '/produk-struktural-2',
     subCategory: 'Aksesoris',
-    subCategoryUrl: '/sub-produk-roofing-wailling-aksesoris',
+    subCategoryUrl: '/produk-struktural-atap',
     heroBgImage: '/assets/img/produk/hero-banner.webp',
     introBadge: 'KENCANA® Roof Accessory System',
     introHeading: 'Nok SPC (Special Profile Cap) Penutup Puncak Atap Tegas & Ekstra Kuat',

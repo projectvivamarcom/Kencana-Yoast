@@ -16,13 +16,11 @@ import {
   Coins, 
   Handshake, 
   ArrowRight, 
-  ArrowDown, 
   X, 
   UploadCloud, 
   Check, 
   Building2, 
   Award, 
-  TrendingUp, 
   ShieldCheck, 
   Sparkles, 
   HeartHandshake, 
@@ -193,100 +191,6 @@ onMounted(() => {
     }
   }
 })
-
-// 9-Step Recruitment Process matching authentic Kencana career timeline with comprehensive detail
-const recruitmentSteps = [
-  {
-    step: 1,
-    phaseNum: '01',
-    phaseName: 'Pendaftaran & Berkas',
-    title: 'Temukan peran yang cocok untuk Anda',
-    desc: 'Jelajahi lowongan resmi di seluruh kantor cabang Kencana di Indonesia. Pilih peran yang paling selaras dengan aspirasi, keahlian teknis, dan target karir jangka panjang Anda.',
-    duration: 'Mandiri (10 - 15 Menit)',
-    tip: 'Sesuaikan kualifikasi pendidikan, pengalaman kerja, serta kesiapan lokasi cabang penempatan dengan profil Anda.',
-    icon: Search
-  },
-  {
-    step: 2,
-    phaseNum: '01',
-    phaseName: 'Pendaftaran & Berkas',
-    title: 'Kirim lamaran Anda secara online',
-    desc: 'Lengkapi formulir aplikasi digital resmi kami dan unggah berkas Curriculum Vitae (CV) serta portofolio kerja terbaik langsung melalui portal karir Kencana.',
-    duration: '1 - 2 Hari Verifikasi',
-    tip: 'Pastikan nomor WhatsApp dan alamat email yang Anda cantumkan aktif dan dapat dihubungi kapan saja.',
-    icon: FileText
-  },
-  {
-    step: 3,
-    phaseNum: '01',
-    phaseName: 'Pendaftaran & Berkas',
-    title: 'Terima undangan wawancara resmi',
-    desc: 'Tim Talent Acquisition kami meninjau setiap berkas secara objektif dan mendalam. Kandidat yang memenuhi kriteria administratif akan menerima surat undangan wawancara resmi.',
-    duration: 'Maks. 3 Hari Kerja',
-    tip: 'Cek folder Inbox maupun Spam email Anda secara berkala untuk menerima jadwal dan instruksi wawancara.',
-    icon: Mail
-  },
-  {
-    step: 4,
-    phaseNum: '02',
-    phaseName: 'Evaluasi & Wawancara',
-    title: 'Pilih & konfirmasi jadwal wawancara',
-    desc: 'Kandidat dapat memilih atau mengonfirmasi jadwal sesi wawancara yang paling sesuai, baik tatap muka langsung di kantor cabang terkait maupun via video conference.',
-    duration: 'Fleksibel (1 Hari Konfirmasi)',
-    tip: 'Segera konfirmasi ketersediaan Anda maksimal 1x24 jam setelah menerima notifikasi jadwal.',
-    icon: CalendarCheck
-  },
-  {
-    step: 5,
-    phaseNum: '02',
-    phaseName: 'Evaluasi & Wawancara',
-    title: 'Wawancara dengan Tim HRD',
-    desc: 'Sesi perkenalan mendalam mengenai kepribadian, nilai integritas kerja, rekam jejak pengalaman, serta kesesuaian budaya dengan 5 Nilai Utama Insan Kencana.',
-    duration: '45 - 60 Menit',
-    tip: 'Ceritakan pencapaian nyata dan bagaimana cara Anda menyelesaikan kendala dalam dinamika kerja terdahulu.',
-    icon: Users
-  },
-  {
-    step: 6,
-    phaseNum: '02',
-    phaseName: 'Evaluasi & Wawancara',
-    title: 'Psikotes & uji kompetensi teknis',
-    desc: 'Uji psikologi dan tes potensi kerja terstandar untuk mengukur aspek daya analisis, stabilitas kerja, gaya kepemimpinan, dan kompetensi operasional spesifik posisi.',
-    duration: '60 - 90 Menit',
-    tip: 'Istirahat yang cukup sebelum tes, dan pastikan koneksi internet stabil jika tes dilaksanakan secara daring.',
-    icon: BookOpen
-  },
-  {
-    step: 7,
-    phaseNum: '02',
-    phaseName: 'Evaluasi & Wawancara',
-    title: 'Wawancara dengan User & Manajemen',
-    desc: 'Diskusi strategis bersama calon atasan langsung / General Manager untuk menguji pemahaman operasional industri baja ringan, bedah kasus nyata, dan rencana kontribusi Anda.',
-    duration: '60 Menit',
-    tip: 'Pelajari keunggulan produk SNI Kencana dan bawakan gagasan konkret untuk kemajuan cabang.',
-    icon: UserCheck
-  },
-  {
-    step: 8,
-    phaseNum: '03',
-    phaseName: 'Penawaran & Bergabung',
-    title: 'Negosiasi kompensasi & Offering Letter',
-    desc: 'Penyampaian surat penawaran resmi (Offering Letter) yang mencakup struktur gaji pokok, skema insentif performa KPI, tunjangan BPJS, serta kesepakatan tanggal mulai bergabung.',
-    duration: '2 - 3 Hari Kerja',
-    tip: 'Tinjau setiap butir penawaran dengan cermat dan komunikasikan secara terbuka bila ada hal yang perlu didiskusikan.',
-    icon: Coins
-  },
-  {
-    step: 9,
-    phaseNum: '03',
-    phaseName: 'Penawaran & Bergabung',
-    title: 'Sambut hari pertama & onboarding Kencana',
-    desc: 'Selamat bergabung sebagai keluarga besar Insan Kencana! Ikuti sesi orientasi budaya perusahaan, perkenalan tim cabang, dan kurikulum Kencana Academy untuk melesatkan karir Anda.',
-    duration: 'Hari Pertama Kerja',
-    tip: 'Bawa dokumen administrasi asli yang disyaratkan untuk keperluan verifikasi berkas akhir oleh tim HRD.',
-    icon: Handshake
-  }
-]
 
 // Alternating Central Timeline Data (Faithful to Kencana career pipeline with professional enhancements)
 const recruitmentTimeline = [
@@ -618,10 +522,10 @@ useSeoMeta({
             </a>
 
             <a 
-              href="#budaya-kerja"
+              href="#alur-rekrutmen"
               class="inline-flex items-center space-x-2 px-6 py-3.5 rounded-xl font-semibold text-sm text-white/90 bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/20 transition-all duration-300 hover:text-white"
             >
-              <span>Nilai & Budaya Insan Kencana</span>
+              <span>Lihat Alur Rekrutmen</span>
             </a>
           </div>
         </div>
@@ -669,112 +573,8 @@ useSeoMeta({
       </div>
     </section>
 
-    <!-- MAIN BODY CONTAINER -->
-    <div class="max-w-[1246px] mx-auto px-5 sm:px-8 lg:px-10 py-16 sm:py-24 space-y-24 sm:space-y-32">
-      
-      <!-- BREADCRUMB -->
-      <nav aria-label="Breadcrumb" class="text-xs sm:text-sm text-slate-500 flex items-center space-x-2 -mt-4">
-        <NuxtLink to="/" class="hover:text-red-600 transition-colors font-medium">Beranda</NuxtLink>
-        <span class="text-slate-300">/</span>
-        <NuxtLink to="/about" class="hover:text-red-600 transition-colors font-medium">Perusahaan</NuxtLink>
-        <span class="text-slate-300">/</span>
-        <span class="text-red-600 font-bold">Karir</span>
-      </nav>
-
-      <!-- 3. SECTION: COMPANY PROFILE & BUDAYA KERJA (#budaya-kerja) -->
-      <section id="budaya-kerja" class="space-y-12 scroll-mt-24">
-        <div class="text-center max-w-3xl mx-auto space-y-3">
-          <div class="inline-flex items-center space-x-1.5 text-xs font-bold uppercase tracking-widest text-red-600 bg-red-50 px-3 py-1 rounded-full border border-red-100">
-            <Sparkles class="w-3.5 h-3.5 text-red-600" />
-            <span>Budaya Insan Kencana</span>
-          </div>
-          <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
-            Nilai-Nilai Utama Perusahaan
-          </h2>
-          <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
-            Fondasi keberhasilan PT Kencana Maju Bersama terletak pada karakter dan nilai luhur yang kami pegang teguh dalam berkarya dan melayani negeri.
-          </p>
-        </div>
-
-        <!-- Core Values Grid -->
-        <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-6">
-          <div 
-            v-for="val in coreValues" 
-            :key="val.title"
-            class="bg-white rounded-2xl p-6 border border-slate-200/90 shadow-sm hover:shadow-xl hover:border-red-300 transition-all duration-300 flex flex-col justify-between group"
-          >
-            <div class="space-y-4">
-              <div class="w-12 h-12 rounded-xl bg-gradient-to-br text-white flex items-center justify-center shadow-md group-hover:scale-110 transition-transform duration-300" :class="val.color">
-                <component :is="val.icon" class="w-6 h-6" />
-              </div>
-              <div class="space-y-1.5">
-                <h3 class="text-lg font-bold text-slate-900 group-hover:text-red-600 transition-colors">
-                  {{ val.title }}
-                </h3>
-                <p class="text-xs text-slate-500 leading-relaxed">
-                  {{ val.desc }}
-                </p>
-              </div>
-            </div>
-            <div class="pt-4 border-t border-slate-100 mt-4 flex items-center justify-between text-[11px] font-semibold text-slate-400 uppercase">
-              <span>Nilai Inti</span>
-              <span class="w-6 h-6 rounded-full bg-slate-100 flex items-center justify-center text-slate-700 font-bold">
-                {{ val.code }}
-              </span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- 4. SECTION: BENEFIT & EMPLOYEE WELLBEING -->
-      <section class="bg-gradient-to-br from-slate-900 via-slate-950 to-neutral-900 rounded-3xl p-8 sm:p-12 lg:p-16 text-white shadow-2xl relative overflow-hidden">
-        <!-- Ambient Glow Backdrops -->
-        <div class="absolute -right-20 -bottom-20 w-80 h-80 bg-red-600/20 rounded-full blur-3xl pointer-events-none"></div>
-        <div class="absolute -left-20 -top-20 w-80 h-80 bg-rose-600/10 rounded-full blur-3xl pointer-events-none"></div>
-
-        <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-          <!-- Left Col: Copy & Pitch -->
-          <div class="lg:col-span-5 space-y-5">
-            <span class="text-xs font-bold uppercase tracking-widest text-red-400 bg-red-950/80 px-3 py-1 rounded-full border border-red-800/50">
-              Kesejahteraan & Pertumbuhan
-            </span>
-            <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">
-              Mengapa Mengembangkan Karir Bersama Kami?
-            </h2>
-            <p class="text-sm text-slate-300 leading-relaxed">
-              Kami percaya bahwa karyawan yang bahagia dan kompeten adalah kunci kepuasan pelanggan dan pertumbuhan perusahaan yang berkelanjutan.
-            </p>
-            <div class="pt-2">
-              <a 
-                href="#posisi-terbuka"
-                class="inline-flex items-center space-x-2 text-xs font-bold text-red-400 hover:text-red-300 transition-colors"
-              >
-                <span>Temukan posisi yang cocok untuk Anda</span>
-                <ArrowRight class="w-4 h-4" />
-              </a>
-            </div>
-          </div>
-
-          <!-- Right Col: Benefit Cards 2x2 -->
-          <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5">
-            <div 
-              v-for="ben in corporateBenefits" 
-              :key="ben.title"
-              class="bg-white/5 backdrop-blur-md border border-white/10 rounded-2xl p-6 hover:bg-white/10 transition-colors space-y-3"
-            >
-              <div class="w-10 h-10 rounded-xl bg-red-600 text-white flex items-center justify-center shadow-lg">
-                <component :is="ben.icon" class="w-5 h-5" />
-              </div>
-              <h3 class="text-base font-bold text-white tracking-tight">
-                {{ ben.title }}
-              </h3>
-              <p class="text-xs text-slate-300 leading-relaxed">
-                {{ ben.desc }}
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
+    <!-- MAIN CONTENT WRAPPER (consistent max-width + spacing for sections 5-7) -->
+    <div class="max-w-[1280px] mx-auto px-6 sm:px-10 lg:px-16 py-16 sm:py-24 space-y-20 sm:space-y-28">
 
       <!-- 5. SECTION: ALUR REKRUTMEN (Alternating Central Timeline matching user reference) -->
       <section id="alur-rekrutmen" class="space-y-12 scroll-mt-24">

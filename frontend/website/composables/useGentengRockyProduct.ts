@@ -212,7 +212,7 @@ export const useGentengRockyProduct = () => {
     title: 'Genteng Rocky',
     category: 'Roofing & Walling',
     parentCategory: 'Produk',
-    parentCategoryUrl: '/products',
+    parentCategoryUrl: '/produk',
     subCategory: 'Genteng',
     subCategoryUrl: '/sub-produk-roofing-wailling-genteng',
     heroBgImage: '/assets/img/produk/hero-banner.webp',

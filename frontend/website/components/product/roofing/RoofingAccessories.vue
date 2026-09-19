@@ -38,7 +38,10 @@ withDefaults(
       </div>
 
       <!-- Cards Grid: Pure HTML Code with Clean Cropped Product Photos -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8 max-w-6xl mx-auto items-stretch">
+      <div
+        class="grid gap-6 lg:gap-8 mx-auto items-stretch"
+        :class="accessories.length === 4 ? 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 max-w-7xl' : 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 max-w-6xl'"
+      >
         <div
           v-for="item in accessories"
           :key="item.name"

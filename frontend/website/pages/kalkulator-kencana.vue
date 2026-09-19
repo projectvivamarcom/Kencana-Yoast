@@ -11,7 +11,6 @@ import {
   Hash,
   Ruler,
   Info,
-  Sliders,
   Settings2,
   Printer,
   Compass,
@@ -49,7 +48,6 @@ import {
   calculateParaParaEstimates,
   calculateFuringEstimates,
   calculateAtapEstimates,
-  formatRupiah,
   formatNumber,
   ATAP_PROFILES,
   getAtapProfileLabel
@@ -103,7 +101,6 @@ const tabs = [
 const roofInputs = ref<RoofInputs>({ ...DEFAULT_ROOF_INPUTS })
 const roofPrices = ref<MaterialCostConfig>({ ...DEFAULT_ROOF_PRICES })
 const roofResults = ref<CalculationResults | null>(null)
-const showAdvancedPrices = ref(false)
 
 // 2. ATAP STATE
 const atapInputs = ref<AtapInputs>({ ...DEFAULT_ATAP_INPUTS })
@@ -683,48 +680,6 @@ const handlePrint = () => {
                         class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3.5 py-2.5 text-sm font-bold text-slate-800 focus:bg-white focus:ring-2 focus:ring-red-500 outline-none"
                       />
                       <span class="absolute right-3 text-xs text-slate-400 font-semibold">Meter</span>
-                    </div>
-                  </div>
-                </div>
-
-                <!-- Price Config Accordion -->
-                <div class="pt-2 border-t border-slate-100">
-                  <button
-                    type="button"
-                    @click="showAdvancedPrices = !showAdvancedPrices"
-                    class="flex items-center justify-between w-full text-xs font-bold text-slate-600 hover:text-red-600 transition-colors py-1"
-                  >
-                    <span class="flex items-center gap-1.5">
-                      <Sliders :size="14" />
-                      Pengaturan Harga Satuan Material (Opsional)
-                    </span>
-                    <component :is="showAdvancedPrices ? ChevronUp : ChevronDown" :size="16" />
-                  </button>
-
-                  <div v-show="showAdvancedPrices" class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-3">
-                    <div class="space-y-1">
-                      <label class="text-[11px] font-semibold text-slate-500">Harga Kanal C (/btg)</label>
-                      <input
-                        v-model.number="roofPrices.hargaKanalC"
-                        type="number"
-                        class="w-full bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs font-bold text-slate-800"
-                      />
-                    </div>
-                    <div class="space-y-1">
-                      <label class="text-[11px] font-semibold text-slate-500">Harga Reng (/btg)</label>
-                      <input
-                        v-model.number="roofPrices.hargaReng"
-                        type="number"
-                        class="w-full bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs font-bold text-slate-800"
-                      />
-                    </div>
-                    <div class="space-y-1">
-                      <label class="text-[11px] font-semibold text-slate-500">Harga Sekrup (/buah)</label>
-                      <input
-                        v-model.number="roofPrices.hargaSekrup"
-                        type="number"
-                        class="w-full bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs font-bold text-slate-800"
-                      />
                     </div>
                   </div>
                 </div>
@@ -1369,12 +1324,12 @@ const handlePrint = () => {
                 </p>
               </div>
 
-              <div class="bg-red-50 border border-red-200 rounded-xl p-4 text-right space-y-1 self-start md:self-auto">
-                <span class="text-[10px] uppercase font-bold text-red-700 tracking-wider block">Estimasi Nilai Belanja</span>
-                <div class="text-xl sm:text-2xl font-mono font-black text-red-700">
-                  {{ formatRupiah(roofResults.totalSemua) }}
+              <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 text-right space-y-1 self-start md:self-auto">
+                <span class="text-[10px] uppercase font-bold text-slate-500 tracking-wider block">Total Material Utama</span>
+                <div class="text-lg sm:text-xl font-mono font-black text-slate-900">
+                  {{ roofResults.jumlahKanalCRounded + roofResults.jumlahRengRounded }} Batang
                 </div>
-                <span class="text-[10px] text-slate-500 italic block">*Dihitung dari konfigurasi harga satuan</span>
+                <span class="text-[10px] text-slate-500 italic block">{{ roofResults.jumlahKanalCRounded }} C75/C80 + {{ roofResults.jumlahRengRounded }} Reng</span>
               </div>
             </div>
 
@@ -1401,7 +1356,6 @@ const handlePrint = () => {
                       <th class="pb-3">Deskripsi Produk</th>
                       <th class="pb-3">Peruntukan / Fungsi</th>
                       <th class="pb-3 text-right">Volume Kebutuhan</th>
-                      <th class="pb-3 text-right">Estimasi Biaya</th>
                     </tr>
                   </thead>
                   <tbody class="divide-y divide-slate-100 text-xs text-slate-700">
@@ -1412,7 +1366,6 @@ const handlePrint = () => {
                       </td>
                       <td class="py-3.5 text-slate-500 italic text-[11px]">Rangka Atap Utama (Kuda-kuda &amp; Usuk)</td>
                       <td class="py-3.5 text-right font-mono font-extrabold text-slate-900">{{ roofResults.jumlahKanalCRounded }} Batang</td>
-                      <td class="py-3.5 text-right font-mono text-slate-700">{{ formatRupiah(roofResults.biayaKanalC) }}</td>
                     </tr>
                     <tr>
                       <td class="py-3.5 pr-2">
@@ -1421,7 +1374,6 @@ const handlePrint = () => {
                       </td>
                       <td class="py-3.5 text-slate-500 italic text-[11px]">Reng Tumpuan Genteng / Atap KENCANA</td>
                       <td class="py-3.5 text-right font-mono font-extrabold text-slate-900">{{ roofResults.jumlahRengRounded }} Batang</td>
-                      <td class="py-3.5 text-right font-mono text-slate-700">{{ formatRupiah(roofResults.biayaReng) }}</td>
                     </tr>
                     <tr>
                       <td class="py-3.5 pr-2">
@@ -1430,7 +1382,6 @@ const handlePrint = () => {
                       </td>
                       <td class="py-3.5 text-slate-500 italic text-[11px]">Sekrup Pengikat Sambungan Profil &amp; Reng</td>
                       <td class="py-3.5 text-right font-mono font-extrabold text-slate-900">{{ formatNumber(roofResults.jumlahSekrup) }} Pcs</td>
-                      <td class="py-3.5 text-right font-mono text-slate-700">{{ formatRupiah(roofResults.biayaSekrup) }}</td>
                     </tr>
                   </tbody>
                 </table>

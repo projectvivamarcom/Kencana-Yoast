@@ -222,7 +222,7 @@ export const useAtapLengkungProduct = () => {
     title: 'Atap Lengkung',
     category: 'Roofing & Walling',
     parentCategory: 'Produk',
-    parentCategoryUrl: '/products',
+    parentCategoryUrl: '/produk-roofing-wailling-2',
     subCategory: 'Atap',
     subCategoryUrl: '/produk-roofing-wailling-atap',
     heroBgImage: '/assets/img/produk/hero-banner.webp',

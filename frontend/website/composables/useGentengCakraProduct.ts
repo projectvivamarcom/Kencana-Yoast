@@ -212,7 +212,7 @@ export const useGentengCakraProduct = () => {
     title: 'Genteng Cakra',
     category: 'Roofing & Walling',
     parentCategory: 'Produk',
-    parentCategoryUrl: '/products',
+    parentCategoryUrl: '/produk',
     subCategory: 'Genteng',
     subCategoryUrl: '/sub-produk-roofing-wailling-genteng',
     heroBgImage: '/assets/img/produk/hero-banner.webp',
@@ -225,7 +225,6 @@ export const useGentengCakraProduct = () => {
     technicalBannerText:
       'Memiliki banyak gelombang simetris, membuat Genteng Cakra KENCANA® kokoh menampung debit air hujan deras dan aman dari kebocoran.',
     technicalDrawingImage: '/assets/img/detil-produk-genteng-cakra.webp',
-    model3dUrl: '/assets/roofing-walling/genteng/genteng-cakra.png',
     model3dUrl: '/assets/roofing-walling/genteng/Genteng-Cakra.glb',
     installationVideoUrl: 'https://www.youtube-nocookie.com/embed/N5GcDnf1gok'
   }

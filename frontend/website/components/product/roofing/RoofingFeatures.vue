@@ -19,7 +19,10 @@ import {
   Sparkles,
   Award,
   ShieldAlert,
-  HelpCircle
+  HelpCircle,
+  Monitor,
+  FlaskConical,
+  FileCheck
 } from 'lucide-vue-next'
 
 export interface RoofingFeatureItem {
@@ -60,7 +63,10 @@ const iconMap: Record<string, any> = {
   CheckCircle2,
   Sparkles,
   Award,
-  ShieldAlert
+  ShieldAlert,
+  Monitor,
+  FlaskConical,
+  FileCheck
 }
 
 const resolveIcon = (name?: string, fallbackIdx = 0) => {
