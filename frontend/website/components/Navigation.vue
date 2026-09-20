@@ -112,7 +112,7 @@ const overlayPaths = [
   '/detail-produk-dekoratif-para-para',
   '/produk-sub-page-dekoratif-pintu'
 ]
-const isOverlayHero = computed(() => overlayPaths.includes(route.path))
+const isOverlayHero = computed(() => overlayPaths.includes(route.path) || route.path.startsWith('/articles/'))
 const isTransparent = computed(() => isOverlayHero.value && !isScrolled.value && !isMobileMenuOpen.value)
 
 // Search Results Quick Data

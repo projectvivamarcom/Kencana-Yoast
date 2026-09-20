@@ -28,7 +28,7 @@ const overlayPages = [
   '/detail-produk-dekoratif-ceilling',
   '/produk-dekoratif'
 ]
-const isOverlayPage = computed(() => overlayPages.includes(route.path))
+const isOverlayPage = computed(() => overlayPages.includes(route.path) || route.path.startsWith('/articles/'))
 </script>
 
 <template>
