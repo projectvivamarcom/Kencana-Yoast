@@ -155,11 +155,11 @@ export function aiExtractFocusKeyphrase(title: string, content: string): string 
 /**
  * Generate high-CTR SEO Title strictly in the Green zone (40 - 65 characters)
  * guaranteed to include keyphrase and start with keyphrase whenever possible.
+ * Does not append '| Kencana' suffix so the title is clean and focused.
  */
 export function aiGenerateSeoTitle(title: string, keyphrase: string): string {
-  const brand = ' | Kencana'
-  const targetMaxLen = 65 - brand.length // 55 characters max for the main title part
-  const targetMinLen = 40 - brand.length // 30 characters min for the main title part
+  const targetMaxLen = 65
+  const targetMinLen = 40
 
   const kw = (keyphrase || '').trim()
   const cleanTitle = cleanText(title)
@@ -168,96 +168,127 @@ export function aiGenerateSeoTitle(title: string, keyphrase: string): string {
     .replace(/[:\-]\s*$/, '')
     .trim()
 
-  // Clean trailing prepositions & conjunctions
+  // Clean trailing prepositions, conjunctions, and punctuations
   const stripTrailing = (text: string) =>
     text
-      .replace(/[,;:\-\s]+$/, '')
-      .replace(/\b(dengan|pada|dan|atau|untuk|yang|kenali|serta|ke|di|bisa|hadir|tersebut|adalah)$/i, '')
-      .replace(/[,;:\-\s]+$/, '')
+      .replace(/[,;:\-\s|]+$/, '')
+      .replace(/\b(dengan|pada|dan|atau|untuk|yang|kenali|serta|ke|di|bisa|hadir|tersebut|adalah|paling|dalam)$/i, '')
+      .replace(/[,;:\-\s|]+$/, '')
       .trim()
 
   if (!cleanTitle) {
-    return `${kw || 'Baja Ringan Berkualitas'}${brand}`
+    const fallback = `${kw || 'Baja Ringan Berkualitas'}: Informasi & Panduan Lengkap`
+    return stripTrailing(fallback.slice(0, targetMaxLen))
   }
 
   // Kasus 1: Judul asli sudah memuat kata kunci
   if (kw && cleanTitle.toLowerCase().includes(kw.toLowerCase())) {
     const kwPos = cleanTitle.toLowerCase().indexOf(kw.toLowerCase())
-    // Jika kata kunci berada di belakang (> 15 karakter), posisikan di depan agar CTR Google optimal
     let workingTitle = cleanTitle
-    if (kwPos > 15) {
+
+    // Jika kata kunci berada terlalu di belakang (> 18 karakter), posisikan di depan agar CTR Google optimal
+    if (kwPos > 18) {
       const rest = cleanTitle
         .replace(new RegExp(kw.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i'), '')
         .replace(/[:\-\s]+$/, '')
         .replace(/^[:\-\s]+/, '')
         .trim()
       const reordered = `${kw}: ${rest}`
-      if (reordered.length <= targetMaxLen + 10) {
+      if (reordered.length <= targetMaxLen) {
         workingTitle = reordered
       }
     }
 
-    // Jika panjang sudah pas di rentang 30..55 karakter
+    // Jika panjang sudah pas di rentang 40..65 karakter
     if (workingTitle.length <= targetMaxLen && workingTitle.length >= targetMinLen) {
-      return `${stripTrailing(workingTitle)}${brand}`
+      return stripTrailing(workingTitle)
     }
 
-    // Jika lebih panjang dari targetMaxLen, potong cerdas dengan mempertahankan klausa kata kunci
+    // Jika lebih panjang dari targetMaxLen (65 karakter), potong cerdas dengan mempertahankan klausa kata kunci
     if (workingTitle.length > targetMaxLen) {
       const parts = workingTitle.split(/[:\—\-]/).map((p) => p.trim()).filter(Boolean)
       for (const p of parts) {
         if (p.toLowerCase().includes(kw.toLowerCase()) && p.length <= targetMaxLen && p.length >= targetMinLen) {
-          return `${stripTrailing(p)}${brand}`
+          return stripTrailing(p)
         }
       }
 
       // Potong di batas kata
       let cut = workingTitle.slice(0, targetMaxLen)
       const lastSp = cut.lastIndexOf(' ')
-      if (lastSp > 20) cut = cut.slice(0, lastSp)
+      if (lastSp > 35) cut = cut.slice(0, lastSp)
       cut = stripTrailing(cut)
-      return `${cut}${brand}`
+      if (cut.length >= targetMinLen) {
+        return cut
+      }
     }
 
-    // Jika kurang dari targetMinLen, tambahkan keterangan berkualitas
-    return `${stripTrailing(workingTitle)} Berkualitas${brand}`
-  }
+    // Jika kurang dari targetMinLen (< 40), tambahkan keterangan alami agar masuk zona hijau (40-65)
+    const paddings = [
+      ': Panduan & Ulasan Lengkap',
+      ' Terbaik & Berkualitas',
+      ' - Ulasan Lengkap & Tips',
+      ': Solusi Konstruksi Modern',
+      ' Terlengkap'
+    ]
+    for (const pad of paddings) {
+      const candidate = `${stripTrailing(workingTitle)}${pad}`
+      if (candidate.length <= targetMaxLen && candidate.length >= targetMinLen) {
+        return stripTrailing(candidate)
+      }
+    }
 
+    const simplePadded = `${stripTrailing(workingTitle)} - Informasi Lengkap`
+    return stripTrailing(simplePadded.slice(0, targetMaxLen))
+  }
 
   // Kasus 2: Judul asli belum memuat kata kunci -> gabungkan kata kunci di awal
   if (kw) {
     const combined = `${kw}: ${cleanTitle}`
     if (combined.length <= targetMaxLen && combined.length >= targetMinLen) {
-      return `${stripTrailing(combined)}${brand}`
+      return stripTrailing(combined)
     }
 
     if (combined.length > targetMaxLen) {
       const allowedTitleLen = targetMaxLen - kw.length - 2 // 2 untuk ": "
-      if (allowedTitleLen >= 12) {
+      if (allowedTitleLen >= 15) {
         let shortTitle = cleanTitle.slice(0, allowedTitleLen)
         const lastSp = shortTitle.lastIndexOf(' ')
-        if (lastSp > 8) shortTitle = shortTitle.slice(0, lastSp)
+        if (lastSp > 10) shortTitle = shortTitle.slice(0, lastSp)
         shortTitle = stripTrailing(shortTitle)
-        return `${kw}: ${shortTitle}${brand}`
+        const res = `${kw}: ${shortTitle}`
+        if (res.length >= targetMinLen && res.length <= targetMaxLen) {
+          return stripTrailing(res)
+        }
       }
+      // Alternatif klausa padat
+      const alt = `${kw} - ${cleanTitle.slice(0, targetMaxLen - kw.length - 3)}`
+      return stripTrailing(alt)
     }
 
-    const simple = `${kw} Modern & Berkualitas`
-    if (simple.length <= targetMaxLen) {
-      return `${simple}${brand}`
+    if (combined.length < targetMinLen) {
+      const candidate = `${combined} Terlengkap & Terpercaya`
+      if (candidate.length <= targetMaxLen && candidate.length >= targetMinLen) {
+        return stripTrailing(candidate)
+      }
+      return stripTrailing(`${combined} - Ulasan Lengkap`.slice(0, targetMaxLen))
     }
   }
 
   // Fallback jika tidak ada kata kunci
   if (cleanTitle.length <= targetMaxLen && cleanTitle.length >= targetMinLen) {
-    return `${stripTrailing(cleanTitle)}${brand}`
+    return stripTrailing(cleanTitle)
   }
 
-  let finalCut = cleanTitle.slice(0, targetMaxLen)
-  const lastSp = finalCut.lastIndexOf(' ')
-  if (lastSp > 25) finalCut = finalCut.slice(0, lastSp)
-  finalCut = stripTrailing(finalCut)
-  return `${finalCut}${brand}`
+  if (cleanTitle.length > targetMaxLen) {
+    let finalCut = cleanTitle.slice(0, targetMaxLen)
+    const lastSp = finalCut.lastIndexOf(' ')
+    if (lastSp > 35) finalCut = finalCut.slice(0, lastSp)
+    return stripTrailing(finalCut)
+  }
+
+  const padded = `${cleanTitle} - Ulasan & Panduan Lengkap`
+  return stripTrailing(padded.slice(0, targetMaxLen))
 }
 
 /**
@@ -265,29 +296,39 @@ export function aiGenerateSeoTitle(title: string, keyphrase: string): string {
  */
 export function trimSeoTitleToGreen(text: string): string {
   let clean = cleanText(text).replace(/\|.*$/, '').trim()
-  const brand = ' | Kencana'
 
-  if (clean.length > 54) {
-    let truncated = clean.slice(0, 54)
+  const stripTrailing = (t: string) =>
+    t
+      .replace(/[,;:\-\s|]+$/, '')
+      .replace(/\b(dengan|pada|dan|atau|untuk|yang|kenali|serta|ke|di|bisa|hadir|tersebut|adalah)$/i, '')
+      .replace(/[,;:\-\s|]+$/, '')
+      .trim()
+
+  if (clean.length > 65) {
+    let truncated = clean.slice(0, 65)
     const lastSpace = truncated.lastIndexOf(' ')
-    if (lastSpace > 28) {
+    if (lastSpace > 35) {
       truncated = truncated.slice(0, lastSpace)
     }
-    clean = truncated
-      .replace(/[,;:\-\s]+$/, '')
-      .replace(/\b(dengan|pada|dan|atau|untuk|yang|kenali|serta|ke|di|bisa|hadir)$/i, '')
-      .replace(/[,;:\-\s]+$/, '')
-      .trim()
+    clean = stripTrailing(truncated)
   }
 
-  let result = `${clean}${brand}`
-  if (result.length < 40) {
-    result = `${clean} - Ulasan Lengkap${brand}`
-    if (result.length > 65) {
-      result = `${clean}${brand}`
+  if (clean.length < 40) {
+    const paddings = [
+      ' - Ulasan & Panduan Lengkap',
+      ': Informasi Lengkap & Tips',
+      ' Berkualitas & Terpercaya'
+    ]
+    for (const pad of paddings) {
+      const cand = `${clean}${pad}`
+      if (cand.length <= 65 && cand.length >= 40) {
+        return stripTrailing(cand)
+      }
     }
+    clean = `${clean} - Panduan Lengkap`
   }
-  return result
+
+  return stripTrailing(clean.slice(0, 65))
 }
 
 /**
