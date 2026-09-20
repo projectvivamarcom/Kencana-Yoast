@@ -182,14 +182,33 @@ export function aiGenerateSeoTitle(title: string, keyphrase: string): string {
 
   // Kasus 1: Judul asli sudah memuat kata kunci
   if (kw && cleanTitle.toLowerCase().includes(kw.toLowerCase())) {
+    const kwPos = cleanTitle.toLowerCase().indexOf(kw.toLowerCase())
+    // Jika kata kunci berada di belakang (> 15 karakter), posisikan di depan agar CTR Google optimal
+    let workingTitle = cleanTitle
+    if (kwPos > 15) {
+      const rest = cleanTitle
+        .replace(new RegExp(kw.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i'), '')
+        .replace(/[:\-\s]+$/, '')
+        .replace(/^[:\-\s]+/, '')
+        .trim()
+      const reordered = `${kw}: ${rest}`
+      if (reordered.length <= targetMaxLen + 10) {
+        workingTitle = reordered
+      }
+    }
+
     // Jika panjang sudah pas di rentang 30..55 karakter
     if (cleanTitle.length <= targetMaxLen && cleanTitle.length >= targetMinLen) {
       return `${stripTrailing(cleanTitle)}${brand}`
+    if (workingTitle.length <= targetMaxLen && workingTitle.length >= targetMinLen) {
+      return `${stripTrailing(workingTitle)}${brand}`
     }
 
     // Jika lebih panjang dari targetMaxLen, potong cerdas dengan mempertahankan klausa kata kunci
     if (cleanTitle.length > targetMaxLen) {
       const parts = cleanTitle.split(/[:\—\-]/).map((p) => p.trim()).filter(Boolean)
+    if (workingTitle.length > targetMaxLen) {
+      const parts = workingTitle.split(/[:\—\-]/).map((p) => p.trim()).filter(Boolean)
       for (const p of parts) {
         if (p.toLowerCase().includes(kw.toLowerCase()) && p.length <= targetMaxLen && p.length >= targetMinLen) {
           return `${stripTrailing(p)}${brand}`
@@ -198,15 +217,19 @@ export function aiGenerateSeoTitle(title: string, keyphrase: string): string {
 
       // Potong di batas kata
       let cut = cleanTitle.slice(0, targetMaxLen)
+      let cut = workingTitle.slice(0, targetMaxLen)
       const lastSp = cut.lastIndexOf(' ')
       if (lastSp > 25) cut = cut.slice(0, lastSp)
+      if (lastSp > 20) cut = cut.slice(0, lastSp)
       cut = stripTrailing(cut)
       return `${cut}${brand}`
     }
 
     // Jika kurang dari targetMinLen, tambahkan keterangan berkualitas
     return `${stripTrailing(cleanTitle)} Berkualitas${brand}`
+    return `${stripTrailing(workingTitle)} Berkualitas${brand}`
   }
+
 
   // Kasus 2: Judul asli belum memuat kata kunci -> gabungkan kata kunci di awal
   if (kw) {
