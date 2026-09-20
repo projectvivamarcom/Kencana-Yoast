@@ -1,9 +1,9 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, onMounted, watch, nextTick, unref } from 'vue'
 import { useRoute } from 'vue-router'
 
 const route = useRoute()
-const { getArticleBySlug, articles } = useArticles()
+const { getArticleBySlug, articles } = await useArticles()
 
 // Default fallback data jika artikel tertentu tidak ditemukan di data statis
 const defaultArchifest = {
@@ -32,14 +32,14 @@ const currentArticle = computed(() => {
 
 // Artikel terkait (mengambil 6 artikel dari composable atau data mockup)
 const relatedArticles = computed(() => {
-  const list = articles.filter(a => a.slug !== route.params.slug)
+  const list = (unref(articles) || []).filter(a => a.slug !== route.params.slug)
   if (list.length >= 6) return list.slice(0, 6)
   return list
 })
 
 // Artikel terbaru untuk sidebar
 const recentArticles = computed(() => {
-  return articles.slice(0, 7)
+  return (unref(articles) || []).slice(0, 7)
 })
 
 // Kategori populer
@@ -57,10 +57,155 @@ const bestSellers = [
   { code: 'ED', name: 'Ecodeck Decking', desc: 'Bondek Pengganti Bekisting Cor', isRed: false, link: '/products' }
 ]
 
+// Mengubah konten artikel agar tag HTML dari WordPress dirender sempurna
+const formattedContent = computed(() => {
+  let raw = currentArticle.value?.content || ''
+  if (!raw) return ''
+
+  // Bersihkan tag script inline bawaan WordPress yang tidak dieksekusi agar tidak menyisakan ruang kosong
+  raw = raw.replace(/<p>\s*<script[^>]*instagram\.com\/embed\.js[^>]*><\/script>\s*<\/p>/gi, '')
+  raw = raw.replace(/<script[^>]*instagram\.com\/embed\.js[^>]*><\/script>/gi, '')
+
+  // Jika sudah berformat HTML dari WordPress (mengandung <p>, <div>, <h2>, dll)
+  if (/<[a-z][\s\S]*>/i.test(raw)) {
+    return raw
+  }
+  // Jika teks polos biasa dengan newline ganda, bungkus menjadi <p>
+  return raw
+    .split(/\n\n+/)
+    .map(p => `<p>${p.replace(/\n/g, '<br>')}</p>`)
+    .join('')
+})
+
+// Inisialisasi dan render otomatis untuk Instagram Reel / Embed
+const processInstagramEmbeds = () => {
+  if (typeof window === 'undefined') return
+
+  const run = () => {
+    if ((window as any).instgrm?.Embeds?.process) {
+      (window as any).instgrm.Embeds.process()
+    }
+  }
+
+  // Jika script Instagram sudah aktif di window
+  if ((window as any).instgrm?.Embeds) {
+    run()
+    setTimeout(run, 300)
+    setTimeout(run, 1000)
+    return
+  }
+
+  // Jika script belum ada di DOM, tambahkan secara dinamis
+  let script = document.getElementById('instagram-embed-script') as HTMLScriptElement | null
+  if (!script) {
+    script = document.createElement('script')
+    script.id = 'instagram-embed-script'
+    script.src = 'https://www.instagram.com/embed.js'
+    script.async = true
+    script.onload = () => {
+      run()
+      setTimeout(run, 300)
+      setTimeout(run, 1000)
+    }
+    document.body.appendChild(script)
+  } else {
+    // Polling jika script sedang dalam proses unduh
+    let count = 0
+    const interval = setInterval(() => {
+      count++
+      if ((window as any).instgrm?.Embeds?.process) {
+        clearInterval(interval)
+        run()
+        setTimeout(run, 300)
+      } else if (count > 25) {
+        clearInterval(interval)
+      }
+    }, 150)
+  }
+}
+
+onMounted(() => {
+  nextTick(() => {
+    processInstagramEmbeds()
+  })
+})
+
+watch(() => route.params.slug, () => {
+  nextTick(() => {
+    processInstagramEmbeds()
+  })
+})
+
 useHead({
-  title: computed(() => `${currentArticle.value.title} | KENCANA® Indonesia`),
+  title: computed(() => (currentArticle.value as any)?.seo?.title || `${currentArticle.value.title} | KENCANA® Indonesia`),
   meta: [
-    { name: 'description', content: computed(() => currentArticle.value.excerpt) }
+    { name: 'description', content: computed(() => (currentArticle.value as any)?.seo?.description || currentArticle.value.excerpt) },
+    { property: 'og:title', content: computed(() => (currentArticle.value as any)?.seo?.og_title || currentArticle.value.title) },
+    { property: 'og:description', content: computed(() => (currentArticle.value as any)?.seo?.og_description || currentArticle.value.excerpt) },
+    { property: 'og:image', content: computed(() => (currentArticle.value as any)?.seo?.og_image || currentArticle.value.image) },
+    { property: 'og:type', content: 'article' },
+    { name: 'twitter:card', content: 'summary_large_image' },
+    { name: 'twitter:title', content: computed(() => (currentArticle.value as any)?.seo?.twitter_title || (currentArticle.value as any)?.seo?.title || currentArticle.value.title) },
+    { name: 'twitter:description', content: computed(() => (currentArticle.value as any)?.seo?.twitter_description || (currentArticle.value as any)?.seo?.description || currentArticle.value.excerpt) },
+    { name: 'twitter:image', content: computed(() => (currentArticle.value as any)?.seo?.twitter_image || (currentArticle.value as any)?.seo?.og_image || currentArticle.value.image) },
+    {
+      name: 'robots',
+      content: computed(() => {
+        const art = currentArticle.value as any
+        const status = (art?.status || '').toLowerCase()
+        const isDraftOrArchived = status === 'draft' || status === 'archived'
+        const isNoindex = art?.seo?.robots_index === 'noindex' || art?.robotsIndex === 'noindex'
+        if (isDraftOrArchived || isNoindex) {
+          return 'noindex, nofollow'
+        }
+        // max-image-preview:large mewajibkan Google menampilkan thumbnail gambar resolusi tinggi di SERP
+        return 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'
+      })
+    }
+  ],
+  link: computed(() => {
+    const canonical = (currentArticle.value as any)?.seo?.canonical || (currentArticle.value as any)?.canonicalUrl
+    return canonical ? [{ rel: 'canonical', href: canonical }] : []
+  }),
+  script: [
+    {
+      type: 'application/ld+json',
+      innerHTML: computed(() => {
+        const art = currentArticle.value as any
+        const schemaType = art?.seo?.schema_article_type || 'Article'
+        const canonicalUrl = art?.seo?.canonical || art?.canonicalUrl || `https://kencanaindonesia.co.id/${art?.slug || route.params.slug}/`
+        const imageUrl = art?.seo?.og_image || art?.image || ''
+
+        const schema = {
+          '@context': 'https://schema.org',
+          '@type': schemaType,
+          'mainEntityOfPage': {
+            '@type': 'WebPage',
+            '@id': canonicalUrl
+          },
+          'headline': art?.seo?.title || art?.title,
+          'description': art?.seo?.description || art?.excerpt,
+          'image': imageUrl ? [imageUrl] : [],
+          'datePublished': art?.published_at || art?.date || '2026-08-18',
+          'dateModified': art?.updated_at || art?.published_at || art?.date || '2026-08-18',
+          'author': {
+            '@type': 'Organization',
+            'name': art?.author || 'Redaksi Kencana',
+            'url': 'https://kencanaindonesia.co.id'
+          },
+          'publisher': {
+            '@type': 'Organization',
+            'name': 'PT Kencana Maju Bersama',
+            'url': 'https://kencanaindonesia.co.id',
+            'logo': {
+              '@type': 'ImageObject',
+              'url': 'https://kencanaindonesia.co.id/wp-content/uploads/2022/07/logo-kencana.png'
+            }
+          }
+        }
+        return JSON.stringify(schema)
+      })
+    }
   ]
 })
 </script>
@@ -71,11 +216,13 @@ useHead({
     <section class="relative bg-neutral-900 overflow-hidden group/hero">
       <div class="relative w-full h-screen h-[100dvh] min-h-[600px] flex flex-col items-center justify-center px-4 pt-20 sm:pt-24">
         <img 
+          v-if="currentArticle.image"
           :src="currentArticle.image" 
           :alt="currentArticle.title" 
           class="absolute inset-0 w-full h-full object-cover object-center group-hover/hero:scale-105 transition-transform duration-700 ease-out"
         >
-        <div class="absolute inset-0 bg-black/55 backdrop-blur-[1px]"></div>
+        <div v-if="currentArticle.image" class="absolute inset-0 bg-black/55 backdrop-blur-[1px]"></div>
+        <div v-else class="absolute inset-0 bg-gradient-to-b from-neutral-950 via-neutral-900 to-neutral-950"></div>
 
         <!-- Badge Kategori Rapi -->
         <div class="relative z-10 mb-4 inline-flex items-center gap-2 px-4 py-1 rounded-full bg-[#E3000F] text-white text-xs font-bold tracking-wider uppercase shadow-md">
@@ -139,33 +286,15 @@ useHead({
           </div>
 
           <!-- Article Headline (H2) -->
-          <h2 class="text-2xl sm:text-3xl lg:text-4xl font-bold text-gray-900 leading-tight mb-6">
+          <h2 class="text-2xl sm:text-3xl lg:text-4xl font-bold text-gray-900 leading-tight mb-8">
             {{ currentArticle.title }}
           </h2>
 
-          <!-- Lead Excerpt (Ringkasan Pembuka Artikel) -->
-          <div v-if="currentArticle.excerpt" class="mb-8 p-5 sm:p-6 bg-red-50/70 border-l-4 border-[#E3000F] rounded-r-2xl text-base sm:text-lg font-medium text-gray-800 leading-relaxed italic">
-            {{ currentArticle.excerpt }}
-          </div>
-
-          <!-- Article Body Paragraphs -->
-          <div class="space-y-6 text-base sm:text-lg text-gray-700 leading-relaxed font-normal text-justify">
-            <p>
-              {{ currentArticle.content.split('\n\n')[0] }}
-            </p>
-
-            <template v-for="(paragraph, idx) in currentArticle.content.split('\n\n').slice(1)" :key="idx">
-              <!-- Quote Highlight setelah paragraf ke-1 jika tersedia -->
-              <blockquote v-if="idx === 1" class="my-8 pl-6 border-l-4 border-[#E3000F] py-3 bg-red-50/60 rounded-r-xl pr-6">
-                <p class="text-lg font-semibold text-gray-900 italic mb-2">
-                  "Kekuatan sebuah karya arsitektur berakar pada kepastian mutu material. Melalui inovasi berkelanjutan, KENCANA® membuktikan bahwa baja ringan bersertifikasi SNI dan TKDN adalah kanvas inovasi tanpa batas bagi arsitek Indonesia."
-                </p>
-                <cite class="text-xs font-bold text-[#E3000F] uppercase tracking-wider block">— {{ currentArticle.author || 'Tim Rekayasa Desain PT Kencana Maju Bersama' }}</cite>
-              </blockquote>
-
-              <p>{{ paragraph }}</p>
-            </template>
-          </div>
+          <!-- Article Body Content (WordPress Rich HTML) -->
+          <div 
+            class="article-content text-base sm:text-lg text-gray-700 leading-relaxed font-normal" 
+            v-html="formattedContent"
+          />
 
           <!-- DIVIDER -->
           <hr class="my-10 border-gray-200">
@@ -286,12 +415,19 @@ useHead({
             :to="`/articles/${rel.slug}`" 
             class="bg-white rounded-xl overflow-hidden shadow-sm border border-gray-200/90 flex flex-col group hover:shadow-lg transition"
           >
-            <div class="relative h-48 bg-slate-100 overflow-hidden">
+            <div class="relative h-48 bg-slate-100 overflow-hidden flex items-center justify-center">
               <img 
+                v-if="rel.image"
                 :src="rel.image" 
                 :alt="rel.title" 
                 class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
               >
+              <div v-else class="w-full h-full flex flex-col items-center justify-center p-4 bg-slate-50 text-slate-300 select-none">
+                <svg class="w-8 h-8 stroke-[1.2] text-slate-300 mb-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="m2.25 15.75 5.159-5.159a2.25 2.25 0 0 1 3.182 0l5.159 5.159m-1.5-1.5 1.409-1.409a2.25 2.25 0 0 1 3.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 0 0 1.5-1.5V6a1.5 1.5 0 0 0-1.5-1.5H3.75A1.5 1.5 0 0 0 2.25 6v12a1.5 1.5 0 0 0 1.5 1.5Zm10.5-11.25h.008v.008h-.008V8.25Zm.375 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Z" />
+                </svg>
+                <span class="text-[10px] tracking-wider uppercase font-medium text-slate-400">Tidak ada gambar</span>
+              </div>
               <span class="absolute top-3 left-3 bg-[#494949] text-white text-xs font-semibold px-3 py-1 rounded">
                 {{ rel.category }}
               </span>
@@ -322,5 +458,167 @@ useHead({
 }
 .footer-gradient {
   background: linear-gradient(180deg, #E3000F 0%, #7C0000 100%);
+}
+
+/* Styling Khusus Konten Artikel WordPress (v-html) */
+.article-content :deep(p) {
+  margin-bottom: 1.5rem;
+  line-height: 1.85;
+  color: #374151;
+}
+
+.article-content :deep(h2) {
+  font-size: 1.65rem;
+  line-height: 1.35;
+  font-weight: 700;
+  color: #111827;
+  margin-top: 2.25rem;
+  margin-bottom: 1rem;
+}
+
+.article-content :deep(h3) {
+  font-size: 1.35rem;
+  line-height: 1.4;
+  font-weight: 700;
+  color: #1f2937;
+  margin-top: 1.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.article-content :deep(h4) {
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: #1f2937;
+  margin-top: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.article-content :deep(a) {
+  color: #E3000F;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-weight: 600;
+  transition: color 0.15s ease-in-out;
+}
+
+.article-content :deep(a:hover) {
+  color: #a5000a;
+}
+
+.article-content :deep(ul) {
+  list-style-type: disc;
+  padding-left: 1.75rem;
+  margin-top: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.article-content :deep(ol) {
+  list-style-type: decimal;
+  padding-left: 1.75rem;
+  margin-top: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.article-content :deep(li) {
+  margin-bottom: 0.625rem;
+  line-height: 1.75;
+  color: #374151;
+}
+
+.article-content :deep(strong),
+.article-content :deep(b) {
+  color: #111827;
+  font-weight: 700;
+}
+
+.article-content :deep(img) {
+  max-width: 100% !important;
+  height: auto !important;
+  border-radius: 0.75rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+  margin: 1.75rem auto;
+  display: block;
+}
+
+.article-content :deep(.wp-caption) {
+  max-width: 100% !important;
+  width: auto !important;
+  margin: 2rem auto !important;
+  text-align: center;
+}
+
+.article-content :deep(.wp-caption-text) {
+  font-size: 0.875rem;
+  color: #6b7280;
+  margin-top: 0.625rem;
+  font-style: italic;
+  text-align: center;
+}
+
+.article-content :deep(blockquote:not(.instagram-media)) {
+  border-left: 4px solid #E3000F;
+  background-color: #FEF2F2;
+  padding: 1.25rem 1.5rem;
+  border-radius: 0 0.75rem 0.75rem 0;
+  margin: 2rem 0;
+  font-style: italic;
+  color: #1f2937;
+}
+
+/* Instagram Reel & Post Embed (Presisi di Tengah, Rapi & Elegan) */
+.article-content :deep(blockquote.instagram-media) {
+  margin: 2.25rem auto !important;
+  display: block !important;
+  max-width: 540px !important;
+  min-width: 280px !important;
+  width: 100% !important;
+  border-radius: 16px !important;
+  border: 1px solid #e5e7eb !important;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.07), 0 8px 10px -6px rgba(0, 0, 0, 0.03) !important;
+  background: #ffffff !important;
+}
+
+.article-content :deep(iframe.instagram-media),
+.article-content :deep(.instagram-media-rendered) {
+  margin-left: auto !important;
+  margin-right: auto !important;
+  margin-top: 2.25rem !important;
+  margin-bottom: 2.25rem !important;
+  display: block !important;
+  border-radius: 16px !important;
+  border: 1px solid #e5e7eb !important;
+  box-shadow: 0 12px 28px -5px rgba(0, 0, 0, 0.09), 0 8px 10px -6px rgba(0, 0, 0, 0.04) !important;
+  max-width: 540px !important;
+}
+
+.article-content :deep(figure) {
+  max-width: 100% !important;
+  margin: 2rem 0;
+}
+
+.article-content :deep(figcaption) {
+  font-size: 0.875rem;
+  color: #6b7280;
+  margin-top: 0.5rem;
+  text-align: center;
+  font-style: italic;
+}
+
+.article-content :deep(table) {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.75rem 0;
+}
+
+.article-content :deep(th),
+.article-content :deep(td) {
+  border: 1px solid #e5e7eb;
+  padding: 0.75rem 1rem;
+  text-align: left;
+}
+
+.article-content :deep(th) {
+  background-color: #f9fafb;
+  font-weight: 600;
 }
 </style>

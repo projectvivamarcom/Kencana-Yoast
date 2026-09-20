@@ -47,10 +47,11 @@ export function useDashboard() {
   // SEO Statistics Breakdown
   const seoStats = computed(() => {
     const posts = postStore.posts
-    const good = posts.filter((p) => p.seoScore >= 80).length
-    const improvement = posts.filter((p) => p.seoScore >= 50 && p.seoScore < 80).length
-    const poor = posts.filter((p) => p.seoScore < 50).length
+    const good = posts.filter((p) => (p.seoScore ?? 0) >= 76).length
+    const improvement = posts.filter((p) => (p.seoScore ?? 0) >= 50 && (p.seoScore ?? 0) < 76).length
+    const poor = posts.filter((p) => (p.seoScore ?? 0) < 50).length
     const total = posts.length || 1
+    const scoredPosts = posts.filter((p) => p.seoScore !== null && p.seoScore !== undefined)
 
     return {
       good,
@@ -59,7 +60,9 @@ export function useDashboard() {
       goodPercent: Math.round((good / total) * 100),
       improvementPercent: Math.round((improvement / total) * 100),
       poorPercent: Math.round((poor / total) * 100),
-      averageScore: Math.round(posts.reduce((acc, p) => acc + p.seoScore, 0) / total)
+      averageScore: scoredPosts.length > 0 
+        ? Math.round(scoredPosts.reduce((acc, p) => acc + (p.seoScore || 0), 0) / scoredPosts.length)
+        : 0
     }
   })
 

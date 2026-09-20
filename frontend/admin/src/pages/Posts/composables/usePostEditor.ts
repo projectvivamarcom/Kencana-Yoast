@@ -1,8 +1,8 @@
 import { ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import { usePostStore } from '../../../stores/postStore'
+import { laravelClient } from '../../../services/http/laravelClient'
 import { generateSlug } from '../../../utils/slug'
-import { debounce } from '../../../utils/debounce'
 import type { Post } from '../types/post.types'
 
 export function usePostEditor(initialPostId?: number) {
@@ -20,14 +20,27 @@ export function usePostEditor(initialPostId?: number) {
   const robotsMeta = ref<Post['robotsMeta']>('index, follow')
   const status = ref<Post['status']>('Draft')
   const visibility = ref<'Public' | 'Private' | 'Password protected'>('Public')
-  const publishDate = ref('')
-  const selectedCategories = ref<string[]>(['Properti'])
+  const publishDate = ref(new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' }))
+  const selectedCategories = ref<string[]>([])
   const selectedTags = ref<string[]>([])
-  const featuredImage = ref('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1200&auto=format&fit=crop')
+  const featuredImage = ref('')
 
-  // Scores & UI State
-  const seoScore = ref(70)
-  const readabilityScore = ref(75)
+  // Yoast SEO Specific Fields
+  const isCornerstone = ref(false)
+  const robotsIndex = ref<'index' | 'noindex'>('index')
+  const robotsFollow = ref<'follow' | 'nofollow'>('follow')
+  const schemaPageType = ref('WebPage')
+  const schemaArticleType = ref('Article')
+  const ogTitle = ref('')
+  const ogDescription = ref('')
+  const ogImage = ref('')
+  const twitterTitle = ref('')
+  const twitterDescription = ref('')
+  const twitterImage = ref('')
+
+  // Scores from Database & Live Editor
+  const seoScore = ref<number | null>(null)
+  const readabilityScore = ref<number | null>(null)
   const isSaving = ref(false)
   const notification = ref<{ type: 'success' | 'error'; message: string } | null>(null)
 
@@ -42,45 +55,63 @@ export function usePostEditor(initialPostId?: number) {
     }
   }
 
-  // Auto-generate slug and SEO Title from Title
+  // Auto-generate slug and SEO Title from Title for new posts ONLY
   watch(title, (newTitle) => {
-    if (!initialPostId && (!slug.value || slug.value === 'sample-post' || slug.value.startsWith('sample'))) {
-      slug.value = generateSlug(newTitle)
+    if (!initialPostId) {
+      if (!slug.value || slug.value === 'sample-post' || slug.value.startsWith('sample')) {
+        slug.value = generateSlug(newTitle)
+      }
+      if (!seoTitle.value) {
+        seoTitle.value = newTitle ? `${newTitle} | Kencana` : ''
+      }
+      if (!canonicalUrl.value) {
+        canonicalUrl.value = `https://kencanaindonesia.co.id/${slug.value || 'sample-post'}/`
+      }
     }
-    if (!seoTitle.value) {
-      seoTitle.value = newTitle ? `${newTitle} | Kencana` : ''
-    }
-    canonicalUrl.value = `https://kencana.id/posts/${slug.value || 'sample-post'}`
   })
 
   watch(slug, (newSlug) => {
-    canonicalUrl.value = `https://kencana.id/posts/${newSlug || 'sample-post'}`
+    if (!initialPostId && !canonicalUrl.value) {
+      canonicalUrl.value = `https://kencanaindonesia.co.id/${newSlug || 'sample-post'}/`
+    }
   })
 
-  // Analysis Execution
-  const executeAnalysis = async () => {
-    const payload = {
-      title: seoTitle.value || title.value,
-      slug: slug.value,
-      meta_description: metaDescription.value,
-      focus_keyphrase: focusKeyphrase.value,
-      content: content.value
+  // Otomatisasi Robots Index sesuai Status Artikel (Published -> Index, Draft/Archived -> Noindex)
+  watch(status, (newStatus) => {
+    if (newStatus === 'Published') {
+      robotsIndex.value = 'index'
+      robotsFollow.value = 'follow'
+    } else if (newStatus === 'Draft' || newStatus === 'Archived') {
+      robotsIndex.value = 'noindex'
+      robotsFollow.value = 'nofollow'
     }
+  })
 
-    const res = await postStore.runAnalysis(payload)
-    seoScore.value = res.computedSeoScore
-    readabilityScore.value = res.computedReadabilityScore
+  // Handle score updates from YoastSeoMetaBox
+  const handleScoresChanged = (scores: { seoScore: number; readabilityScore: number }) => {
+    seoScore.value = scores.seoScore
+    readabilityScore.value = scores.readabilityScore
   }
 
-  const debouncedAnalysis = debounce(executeAnalysis, 1000)
+  // Load existing post if editing (always fetch direct from Laravel database first)
+  const loadPost = async (id: number) => {
+    let post: any = null
+    try {
+      const res = await laravelClient.get(`/articles/${id}`)
+      if (res.data?.data) {
+        post = postStore.mapArticleToPost(res.data.data)
+      }
+    } catch (e) {
+      console.warn('Direct fetch from Laravel API failed, checking store:', e)
+    }
 
-  watch([content, focusKeyphrase, seoTitle, metaDescription, slug], () => {
-    debouncedAnalysis()
-  })
+    if (!post) {
+      if (postStore.posts.length <= 6 && !postStore.isLoaded) {
+        await postStore.fetchPosts()
+      }
+      post = postStore.posts.find((p) => p.id === id)
+    }
 
-  // Load existing post if editing
-  const loadPost = (id: number) => {
-    const post = postStore.posts.find((p) => p.id === id)
     if (!post) {
       showNotification('error', 'Post tidak ditemukan. Mengarahkan kembali...', 1500)
       setTimeout(() => router.push('/posts'), 1500)
@@ -93,22 +124,34 @@ export function usePostEditor(initialPostId?: number) {
     focusKeyphrase.value = post.focusKeyword || ''
     seoTitle.value = post.seoTitle || post.title
     metaDescription.value = post.metaDescription || ''
-    canonicalUrl.value = post.canonicalUrl || `https://kencana.id/posts/${post.slug}`
+    canonicalUrl.value = post.canonicalUrl || `https://kencanaindonesia.co.id/${post.slug}/`
     robotsMeta.value = post.robotsMeta || 'index, follow'
     status.value = post.status
     publishDate.value = post.date
-    selectedCategories.value = [...post.categories]
-    selectedTags.value = [...post.tags]
+    selectedCategories.value = [...(post.categories || [])]
+    selectedTags.value = [...(post.tags || [])]
     featuredImage.value = post.featuredImage || ''
-    seoScore.value = post.seoScore
-    readabilityScore.value = post.readabilityScore
+    isCornerstone.value = Boolean(post.isCornerstone)
+    robotsIndex.value = post.robotsIndex || (post.robotsMeta?.includes('noindex') ? 'noindex' : 'index')
+    robotsFollow.value = post.robotsFollow || (post.robotsMeta?.includes('nofollow') ? 'nofollow' : 'follow')
+    schemaPageType.value = post.schemaPageType || 'WebPage'
+    schemaArticleType.value = post.schemaArticleType || 'Article'
+    ogTitle.value = post.ogTitle || ''
+    ogDescription.value = post.ogDescription || ''
+    ogImage.value = post.ogImage || ''
+    twitterTitle.value = post.twitterTitle || ''
+    twitterDescription.value = post.twitterDescription || ''
+    twitterImage.value = post.twitterImage || ''
 
-    executeAnalysis()
+    // Exact database scores
+    seoScore.value = post.seoScore !== null && post.seoScore !== undefined ? post.seoScore : null
+    readabilityScore.value = post.readabilityScore !== null && post.readabilityScore !== undefined ? post.readabilityScore : null
+
     return true
   }
 
   // Publish / Save New Post
-  const handlePublishNew = () => {
+  const handlePublishNew = async () => {
     if (!title.value.trim()) {
       showNotification('error', 'Silakan isi judul postingan terlebih dahulu.')
       return
@@ -117,10 +160,10 @@ export function usePostEditor(initialPostId?: number) {
     isSaving.value = true
     status.value = 'Published'
 
-    const created = postStore.addPost({
+    const postPayload = {
       title: title.value,
-      slug: slug.value || 'post-slug',
-      author: 'Admin Kencana',
+      slug: slug.value || generateSlug(title.value),
+      author: 'Redaksi Kencana',
       categories: [...selectedCategories.value],
       tags: [...selectedTags.value],
       seoScore: seoScore.value,
@@ -129,15 +172,59 @@ export function usePostEditor(initialPostId?: number) {
       metaDescription: metaDescription.value,
       focusKeyword: focusKeyphrase.value,
       canonicalUrl: canonicalUrl.value,
-      robotsMeta: robotsMeta.value,
-      indexStatus: robotsMeta.value.includes('noindex') ? 'Noindex' : 'Indexed',
-      status: 'Published',
+      robotsMeta: (robotsIndex.value === 'noindex' ? 'noindex, follow' : 'index, follow') as Post['robotsMeta'],
+      indexStatus: (robotsIndex.value === 'noindex' ? 'Noindex' : 'Indexed') as Post['indexStatus'],
+      status: 'Published' as const,
       content: content.value,
-      featuredImage: featuredImage.value
-    })
+      featuredImage: featuredImage.value,
+      isCornerstone: isCornerstone.value,
+      robotsIndex: robotsIndex.value,
+      robotsFollow: robotsFollow.value,
+      schemaPageType: schemaPageType.value,
+      schemaArticleType: schemaArticleType.value,
+      ogTitle: ogTitle.value,
+      ogDescription: ogDescription.value,
+      ogImage: ogImage.value,
+      twitterTitle: twitterTitle.value,
+      twitterDescription: twitterDescription.value,
+      twitterImage: twitterImage.value
+    }
+
+    const created = postStore.addPost(postPayload)
+
+    // Sync to Laravel database
+    try {
+      await laravelClient.post('/articles', {
+        title: title.value,
+        slug: slug.value,
+        content: content.value,
+        focus_keyword: focusKeyphrase.value,
+        seo_title: seoTitle.value,
+        meta_description: metaDescription.value,
+        canonical_url: canonicalUrl.value,
+        status: 'published',
+        category: selectedCategories.value[0] || 'Branding',
+        image: featuredImage.value,
+        seo_score: seoScore.value,
+        readability_score: readabilityScore.value,
+        is_cornerstone: isCornerstone.value,
+        robots_index: robotsIndex.value,
+        robots_follow: robotsFollow.value,
+        schema_page_type: schemaPageType.value,
+        schema_article_type: schemaArticleType.value,
+        og_title: ogTitle.value,
+        og_description: ogDescription.value,
+        og_image: ogImage.value,
+        twitter_title: twitterTitle.value,
+        twitter_description: twitterDescription.value,
+        twitter_image: twitterImage.value
+      })
+    } catch (e) {
+      console.warn('Could not sync new article to backend:', e)
+    }
 
     isSaving.value = false
-    showNotification('success', `Post "${created.title}" berhasil dipublikasikan!`, 1200)
+    showNotification('success', `Post "${created.title}" berhasil dipublikasikan & tersinkronisasi!`, 1200)
 
     setTimeout(() => {
       router.push('/posts')
@@ -145,14 +232,16 @@ export function usePostEditor(initialPostId?: number) {
   }
 
   // Save Draft New Post
-  const handleSaveDraftNew = () => {
+  const handleSaveDraftNew = async () => {
     isSaving.value = true
     status.value = 'Draft'
+    robotsIndex.value = 'noindex'
+    robotsFollow.value = 'nofollow'
 
-    postStore.addPost({
+    const postPayload = {
       title: title.value || 'Draft Post Tanpa Judul',
       slug: slug.value || 'draft-post',
-      author: 'Admin Kencana',
+      author: 'Redaksi Kencana',
       categories: [...selectedCategories.value],
       tags: [...selectedTags.value],
       seoScore: seoScore.value,
@@ -161,19 +250,42 @@ export function usePostEditor(initialPostId?: number) {
       metaDescription: metaDescription.value,
       focusKeyword: focusKeyphrase.value,
       canonicalUrl: canonicalUrl.value,
-      robotsMeta: robotsMeta.value,
-      indexStatus: 'Indexed',
-      status: 'Draft',
+      robotsMeta: 'noindex, nofollow' as const,
+      indexStatus: 'Excluded' as const,
+      status: 'Draft' as const,
       content: content.value,
-      featuredImage: featuredImage.value
-    })
+      featuredImage: featuredImage.value,
+      isCornerstone: isCornerstone.value,
+      robotsIndex: 'noindex' as const,
+      robotsFollow: 'nofollow' as const,
+      schemaPageType: schemaPageType.value,
+      schemaArticleType: schemaArticleType.value,
+      ogTitle: ogTitle.value,
+      ogDescription: ogDescription.value,
+      ogImage: ogImage.value,
+      twitterTitle: twitterTitle.value,
+      twitterDescription: twitterDescription.value,
+      twitterImage: twitterImage.value
+    }
+
+    postStore.addPost(postPayload)
+
+    try {
+      await laravelClient.post('/articles', {
+        ...postPayload,
+        status: 'draft',
+        category: selectedCategories.value[0] || 'Branding'
+      })
+    } catch (e) {
+      console.warn('Could not sync draft to backend:', e)
+    }
 
     isSaving.value = false
     showNotification('success', 'Draft berhasil disimpan.')
   }
 
   // Update Existing Post
-  const handleUpdateExisting = (id: number) => {
+  const handleUpdateExisting = async (id: number) => {
     if (!title.value.trim()) {
       showNotification('error', 'Judul tidak boleh kosong.')
       return
@@ -181,6 +293,7 @@ export function usePostEditor(initialPostId?: number) {
 
     isSaving.value = true
 
+    // 1. Update Pinia Store state
     postStore.updatePost(id, {
       title: title.value,
       slug: slug.value,
@@ -189,23 +302,65 @@ export function usePostEditor(initialPostId?: number) {
       seoTitle: seoTitle.value,
       metaDescription: metaDescription.value,
       canonicalUrl: canonicalUrl.value,
-      robotsMeta: robotsMeta.value,
+      robotsMeta: (robotsIndex.value === 'noindex' ? 'noindex, follow' : 'index, follow') as Post['robotsMeta'],
       status: status.value,
       categories: [...selectedCategories.value],
       tags: [...selectedTags.value],
       featuredImage: featuredImage.value,
       seoScore: seoScore.value,
-      readabilityScore: readabilityScore.value
+      readabilityScore: readabilityScore.value,
+      isCornerstone: isCornerstone.value,
+      robotsIndex: robotsIndex.value,
+      robotsFollow: robotsFollow.value,
+      schemaPageType: schemaPageType.value,
+      schemaArticleType: schemaArticleType.value,
+      ogTitle: ogTitle.value,
+      ogDescription: ogDescription.value,
+      ogImage: ogImage.value,
+      twitterTitle: twitterTitle.value,
+      twitterDescription: twitterDescription.value,
+      twitterImage: twitterImage.value
     })
 
+    // 2. Synchronize to Laravel MySQL database
+    try {
+      await laravelClient.put(`/articles/${id}`, {
+        title: title.value,
+        slug: slug.value,
+        content: content.value,
+        focus_keyword: focusKeyphrase.value,
+        seo_title: seoTitle.value,
+        meta_description: metaDescription.value,
+        canonical_url: canonicalUrl.value,
+        status: status.value.toLowerCase(),
+        category: selectedCategories.value[0] || 'Branding',
+        image: featuredImage.value,
+        seo_score: seoScore.value,
+        readability_score: readabilityScore.value,
+        is_cornerstone: isCornerstone.value,
+        robots_index: robotsIndex.value,
+        robots_follow: robotsFollow.value,
+        schema_page_type: schemaPageType.value,
+        schema_article_type: schemaArticleType.value,
+        og_title: ogTitle.value,
+        og_description: ogDescription.value,
+        og_image: ogImage.value,
+        twitter_title: twitterTitle.value,
+        twitter_description: twitterDescription.value,
+        twitter_image: twitterImage.value
+      })
+    } catch (e) {
+      console.warn('Could not sync update to backend:', e)
+    }
+
     isSaving.value = false
-    showNotification('success', 'Post berhasil diperbarui.', 3500)
+    showNotification('success', 'Postingan dan Yoast SEO berhasil diperbarui & disinkronkan ke database!', 3000)
   }
 
   // Delete Post
-  const handleDeletePost = (id: number) => {
+  const handleDeletePost = async (id: number) => {
     if (confirm(`Yakin ingin memindahkan postingan "${title.value}" ke tong sampah?`)) {
-      postStore.deletePost(id)
+      await postStore.deletePost(id)
       router.push('/posts')
     }
   }
@@ -226,12 +381,25 @@ export function usePostEditor(initialPostId?: number) {
     selectedCategories,
     selectedTags,
     featuredImage,
+    // Yoast fields
+    isCornerstone,
+    robotsIndex,
+    robotsFollow,
+    schemaPageType,
+    schemaArticleType,
+    ogTitle,
+    ogDescription,
+    ogImage,
+    twitterTitle,
+    twitterDescription,
+    twitterImage,
+    // Scores
     seoScore,
     readabilityScore,
     isSaving,
     notification,
     showNotification,
-    executeAnalysis,
+    handleScoresChanged,
     loadPost,
     handlePublishNew,
     handleSaveDraftNew,

@@ -1,20 +1,21 @@
 <script setup lang="ts">
-import { onMounted } from 'vue'
+import { ref } from 'vue'
 import { useRouter } from 'vue-router'
 import ContentEditor from './components/ContentEditor.vue'
 import PublishBox from './components/PublishBox.vue'
 import CategoryBox from './components/CategoryBox.vue'
 import TagBox from './components/TagBox.vue'
 import FeaturedImageBox from './components/FeaturedImageBox.vue'
-import SeoAnalyzerPanel from '../SEO/components/SeoAnalyzerPanel.vue'
+import PreviewModal from './components/PreviewModal.vue'
+import KencanaModernSeoPanel from '../SEO/components/KencanaModernSeoPanel.vue'
 import AdminNotice from '../../components/common/AdminNotice.vue'
 import PageHeader from '../../components/common/PageHeader.vue'
 import { usePostEditor } from './composables/usePostEditor'
 
 const router = useRouter()
+const showPreviewModal = ref(false)
 
 const {
-  postStore,
   title,
   slug,
   content,
@@ -22,34 +23,33 @@ const {
   seoTitle,
   metaDescription,
   canonicalUrl,
-  robotsMeta,
   status,
   visibility,
   publishDate,
   selectedCategories,
   selectedTags,
   featuredImage,
+  // Yoast fields
+  isCornerstone,
+  robotsIndex,
+  robotsFollow,
+  schemaPageType,
+  schemaArticleType,
+  ogTitle,
+  ogDescription,
+  ogImage,
+  twitterTitle,
+  twitterDescription,
+  twitterImage,
+  // Scores
   seoScore,
   readabilityScore,
   isSaving,
   notification,
-  executeAnalysis,
+  handleScoresChanged,
   handlePublishNew,
   handleSaveDraftNew
 } = usePostEditor()
-
-onMounted(() => {
-  title.value = 'Keunggulan Rangka Baja Ringan Kencana untuk Hunian Modern'
-  slug.value = 'keunggulan-rangka-baja-ringan-kencana-hunian-modern'
-  focusKeyphrase.value = 'baja ringan kencana'
-  seoTitle.value = 'Keunggulan Rangka Baja Ringan Kencana untuk Hunian Modern | Kencana'
-  metaDescription.value = 'Temukan keunggulan baja ringan Kencana berstandar SNI. Tahan karat, anti rayap, dan presisi tinggi untuk konstruksi atap rumah yang kuat dan kokoh.'
-  content.value = `Penggunaan baja ringan Kencana kini menjadi standar utama dalam pembangunan hunian modern di Indonesia. Material ini memberikan proteksi maksimal terhadap rayap, korosi, dan gempa.\n\nKelebihan Menggunakan Baja Ringan Kencana\nKencana menggunakan baja lapis seng dan aluminium berkualitas tinggi yang dirancang dengan ketebalan presisi. Hal ini memudahkan proses instalasi sekaligus menghemat biaya konstruksi hingga 30% dibanding kayu tradisional.\n\nTips Pemasangan yang Tepat\nPastikan rangka dipasang oleh tenaga aplikator tersertifikasi agar distribusi beban atap genteng merata dan aman.`
-  selectedCategories.value = ['Konstruksi', 'Material']
-  selectedTags.value = ['Baja Ringan', 'Kencana Truss']
-
-  executeAnalysis()
-})
 </script>
 
 <template>
@@ -74,7 +74,7 @@ onMounted(() => {
 
     <!-- Main 2-Column WordPress Layout -->
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-      <!-- Left Column: Title, Editor, Kencana SEO Analysis -->
+      <!-- Left Column: Title, Editor, Yoast SEO Meta Box -->
       <div class="lg:col-span-8 space-y-4">
         <!-- Content Editor -->
         <ContentEditor 
@@ -83,24 +83,48 @@ onMounted(() => {
           v-model:content="content"
         />
 
-        <!-- Kencana SEO Analysis Panel directly under editor -->
-        <SeoAnalyzerPanel 
-          :title="seoTitle || title"
+        <!-- Modern Kencana SEO Panel with Accurate Scores & AI Assistant -->
+        <KencanaModernSeoPanel
+          :title="title"
           :slug="slug"
-          :meta-description="metaDescription"
-          :focus-keyphrase="focusKeyphrase"
           :content="content"
+          :focus-keyphrase="focusKeyphrase"
+          :seo-title="seoTitle"
+          :meta-description="metaDescription"
           :canonical-url="canonicalUrl"
-          :robots-meta="robotsMeta"
+          :is-cornerstone="isCornerstone"
+          :robots-index="robotsIndex"
+          :robots-follow="robotsFollow"
+          :schema-page-type="schemaPageType"
+          :schema-article-type="schemaArticleType"
+          :og-title="ogTitle"
+          :og-description="ogDescription"
+          :og-image="ogImage"
+          :twitter-title="twitterTitle"
+          :twitter-description="twitterDescription"
+          :twitter-image="twitterImage"
           :featured-image="featuredImage"
-          :seo-score="seoScore"
-          :readability-score="readabilityScore"
-          :analysis-response="postStore.lastAnalysisResponse"
-          :is-analyzing="postStore.isAnalyzing"
+          :saved-seo-score="seoScore"
+          :saved-readability-score="readabilityScore"
+          :is-saving="isSaving"
           @update:focus-keyphrase="focusKeyphrase = $event"
           @update:seo-title="seoTitle = $event"
+          @update:slug="slug = $event"
           @update:meta-description="metaDescription = $event"
-          @run-analysis="executeAnalysis"
+          @update:canonical-url="canonicalUrl = $event"
+          @update:content="content = $event"
+          @update:is-cornerstone="isCornerstone = $event"
+          @update:robots-index="robotsIndex = $event"
+          @update:robots-follow="robotsFollow = $event"
+          @update:schema-page-type="schemaPageType = $event"
+          @update:schema-article-type="schemaArticleType = $event"
+          @update:og-title="ogTitle = $event"
+          @update:og-description="ogDescription = $event"
+          @update:og-image="ogImage = $event"
+          @update:twitter-title="twitterTitle = $event"
+          @update:twitter-description="twitterDescription = $event"
+          @update:twitter-image="twitterImage = $event"
+          @scores-changed="handleScoresChanged"
         />
       </div>
 
@@ -110,11 +134,12 @@ onMounted(() => {
         <PublishBox 
           v-model:status="status"
           v-model:visibility="visibility"
-          :publish-date="publishDate"
+          v-model:publish-date="publishDate"
+          :is-edit-mode="false"
           :is-saving="isSaving"
           @save-draft="handleSaveDraftNew"
           @publish="handlePublishNew"
-          @preview="executeAnalysis"
+          @preview="showPreviewModal = true"
           @delete="router.push('/posts')"
         />
 
@@ -134,5 +159,17 @@ onMounted(() => {
         />
       </div>
     </div>
+
+    <!-- Post Preview Modal -->
+    <PreviewModal
+      :show="showPreviewModal"
+      :title="title"
+      :content="content"
+      :categories="selectedCategories"
+      :tags="selectedTags"
+      :featured-image="featuredImage"
+      :publish-date="publishDate"
+      @close="showPreviewModal = false"
+    />
   </div>
 </template>

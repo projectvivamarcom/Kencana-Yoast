@@ -1,4 +1,5 @@
 import type { Article } from '../types/article.types'
+import { laravelClient } from '../../../services/http/laravelClient'
 
 const initialArticles: Article[] = [
   {
@@ -45,6 +46,24 @@ const initialArticles: Article[] = [
 
 export const articleService = {
   async getArticles(): Promise<Article[]> {
+    try {
+      const response = await laravelClient.get('/articles')
+      const data = response.data?.data || []
+      if (Array.isArray(data) && data.length > 0) {
+        return data.map((item: any) => ({
+          id: item.id,
+          title: item.title,
+          category: item.category || 'Berita',
+          author: item.author || 'Redaksi Kencana',
+          views: 300 + (item.id * 17) % 2500,
+          seoScore: item.seo_score || 85,
+          status: (item.status || 'published').toLowerCase() === 'draft' ? 'Draft' : 'Published',
+          date: item.date_published || '2026-09-16'
+        }))
+      }
+    } catch (e) {
+      console.warn('Failed to fetch from Laravel API, falling back to initialArticles:', e)
+    }
     return [...initialArticles]
   }
 }

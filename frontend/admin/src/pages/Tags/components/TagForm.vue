@@ -2,46 +2,72 @@
 defineProps<{
   name: string
   slug: string
+  description: string
 }>()
 
 const emit = defineEmits<{
   (e: 'update:name', val: string): void
   (e: 'update:slug', val: string): void
+  (e: 'update:description', val: string): void
   (e: 'submit'): void
 }>()
 </script>
 
 <template>
-  <div class="space-y-3 bg-white p-4 border border-wp-border rounded shadow-xs text-xs">
-    <h2 class="text-sm font-semibold text-gray-800 pb-2 border-b border-gray-100">Add New Tag</h2>
-    <div class="space-y-1">
-      <label class="font-semibold text-gray-700">Name</label>
-      <input 
-        type="text" 
+  <form @submit.prevent="emit('submit')" class="space-y-4">
+    <h2 class="text-[14px] font-semibold text-[#1d2327]">Add Tag</h2>
+
+    <!-- Name -->
+    <div>
+      <label for="tag-name" class="block text-[13px] font-medium text-[#1d2327] mb-1">Name</label>
+      <input
+        id="tag-name"
+        type="text"
         :value="name"
         @input="emit('update:name', ($event.target as HTMLInputElement).value)"
-        placeholder="e.g. Rumah Minimalis" 
-        class="wp-input text-xs" 
+        class="w-full border border-[#8c8f94] rounded-[4px] px-2.5 py-1 text-[13px] bg-white text-[#2c3338] focus:border-[#2271b1] focus:ring-1 focus:ring-[#2271b1] outline-none"
       />
+      <p class="text-[12px] text-[#646970] mt-1">The name is how it appears on your site.</p>
     </div>
 
-    <div class="space-y-1">
-      <label class="font-semibold text-gray-700">Slug</label>
-      <input 
-        type="text" 
+    <!-- Slug -->
+    <div>
+      <label for="tag-slug" class="block text-[13px] font-medium text-[#1d2327] mb-1">Slug</label>
+      <input
+        id="tag-slug"
+        type="text"
         :value="slug"
         @input="emit('update:slug', ($event.target as HTMLInputElement).value)"
-        placeholder="rumah-minimalis" 
-        class="wp-input text-xs font-mono" 
+        class="w-full border border-[#8c8f94] rounded-[4px] px-2.5 py-1 text-[13px] bg-white text-[#2c3338] focus:border-[#2271b1] focus:ring-1 focus:ring-[#2271b1] outline-none"
       />
+      <p class="text-[12px] text-[#646970] mt-1 leading-relaxed">
+        The “slug” is the URL-friendly version of the name. It is usually all lowercase and contains only letters, numbers, and hyphens.
+      </p>
     </div>
 
-    <button 
-      type="button" 
-      @click="emit('submit')" 
-      class="wp-btn-primary py-1.5 px-4 text-xs font-semibold cursor-pointer"
-    >
-      Add New Tag
-    </button>
-  </div>
+    <!-- Description -->
+    <div>
+      <label for="tag-desc" class="block text-[13px] font-medium text-[#1d2327] mb-1">Description</label>
+      <textarea
+        id="tag-desc"
+        :value="description"
+        @input="emit('update:description', ($event.target as HTMLTextAreaElement).value)"
+        rows="5"
+        class="w-full border border-[#8c8f94] rounded-[4px] px-2.5 py-1.5 text-[13px] bg-white text-[#2c3338] focus:border-[#2271b1] focus:ring-1 focus:ring-[#2271b1] outline-none"
+      ></textarea>
+      <p class="text-[12px] text-[#646970] mt-1 leading-relaxed">
+        The description is not prominent by default; however, some themes may show it.
+      </p>
+    </div>
+
+    <!-- Submit Button -->
+    <div class="pt-1">
+      <button
+        type="submit"
+        class="bg-[#2271b1] hover:bg-[#135e96] text-white text-[13px] font-medium px-3.5 py-1.5 rounded-[3px] border border-[#2271b1] shadow-xs cursor-pointer"
+      >
+        Add Tag
+      </button>
+    </div>
+  </form>
 </template>

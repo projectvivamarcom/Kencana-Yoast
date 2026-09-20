@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import { ref, computed } from 'vue'
-import { ArrowRight, Calendar, ArrowUpDown } from 'lucide-vue-next'
+import { ref, computed, unref } from 'vue'
+import { ArrowLeft, ArrowRight, Calendar, ArrowUpDown } from 'lucide-vue-next'
 
-const { articles } = useArticles()
+const { articles } = await useArticles()
 
 useHead({
   title: 'Berita - Kencana Ahlinya Baja Ringan',
@@ -15,7 +15,8 @@ useHead({
 })
 
 const categories = computed(() => {
-  const cats = new Set(articles.map((a: any) => a.category))
+  const list = unref(articles) || []
+  const cats = new Set(list.map((a: any) => a.category))
   return ['View all', ...Array.from(cats).sort()]
 })
 
@@ -23,10 +24,10 @@ const activeCategory = ref('View all')
 const sortField = ref<'date' | 'name'>('date')
 const sortOrder = ref<'desc' | 'asc'>('desc')
 const currentPage = ref(1)
-const perPage = 8
+const perPage = 12 // 3 baris x 4 kolom = 12 artikel per halaman
 
 const filteredArticles = computed(() => {
-  let list = [...articles] as any[]
+  let list = [...(unref(articles) || [])] as any[]
 
   if (activeCategory.value !== 'View all') {
     list = list.filter((a: any) => a.category === activeCategory.value)
@@ -37,7 +38,9 @@ const filteredArticles = computed(() => {
       const diff = a.title.localeCompare(b.title, 'id')
       return sortOrder.value === 'asc' ? diff : -diff
     } else {
-      const diff = new Date(a.date).getTime() - new Date(b.date).getTime()
+      const timeA = new Date(a.rawDate || a.date).getTime() || 0
+      const timeB = new Date(b.rawDate || b.date).getTime() || 0
+      const diff = timeA - timeB
       return sortOrder.value === 'desc' ? -diff : diff
     }
   })
@@ -46,6 +49,27 @@ const filteredArticles = computed(() => {
 })
 
 const totalPages = computed(() => Math.max(1, Math.ceil(filteredArticles.value.length / perPage)))
+
+// Format pagination ringkas standar (misal: 1 2 3 4 5 ... 24)
+type PageItem = number | string
+const visiblePages = computed<PageItem[]>(() => {
+  const total = totalPages.value
+  const current = currentPage.value
+
+  if (total <= 7) {
+    return Array.from({ length: total }, (_, i) => i + 1)
+  }
+
+  if (current <= 4) {
+    return [1, 2, 3, 4, 5, '...', total]
+  }
+
+  if (current >= total - 3) {
+    return [1, '...', total - 4, total - 3, total - 2, total - 1, total]
+  }
+
+  return [1, '...', current - 1, current, current + 1, '...', total]
+})
 
 const paginatedArticles = computed(() => {
   const start = (currentPage.value - 1) * perPage
@@ -189,14 +213,21 @@ const toggleSortOrder = () => {
           :key="article.id"
           class="bg-white rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-shadow duration-300 flex flex-col group"
         >
-          <!-- Thumbnail (opsional, tampil kalau ada image) -->
-          <div v-if="article.image" class="aspect-[4/3] overflow-hidden bg-slate-100">
+          <!-- Thumbnail (tampil gambar jika ada, atau placeholder default jika kosong) -->
+          <div class="aspect-[4/3] overflow-hidden bg-slate-100 flex items-center justify-center">
             <img
+              v-if="article.image"
               :src="article.image"
               :alt="article.title"
               loading="lazy"
               class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
             />
+            <div v-else class="w-full h-full flex flex-col items-center justify-center p-4 bg-slate-50 text-slate-300 select-none">
+              <svg class="w-10 h-10 stroke-[1.2] text-slate-300 mb-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="m2.25 15.75 5.159-5.159a2.25 2.25 0 0 1 3.182 0l5.159 5.159m-1.5-1.5 1.409-1.409a2.25 2.25 0 0 1 3.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 0 0 1.5-1.5V6a1.5 1.5 0 0 0-1.5-1.5H3.75A1.5 1.5 0 0 0 2.25 6v12a1.5 1.5 0 0 0 1.5 1.5Zm10.5-11.25h.008v.008h-.008V8.25Zm.375 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Z" />
+              </svg>
+              <span class="text-[10px] tracking-wider uppercase font-medium text-slate-400">Tidak ada gambar</span>
+            </div>
           </div>
 
           <!-- Content -->
@@ -224,26 +255,48 @@ const toggleSortOrder = () => {
 
     <!-- ========== PAGINATION ========== -->
     <section v-if="totalPages > 1" class="max-w-[1300px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-16 pt-8 sm:pt-10 pb-10 sm:pb-16">
-      <div class="flex items-center justify-center flex-wrap gap-x-5 sm:gap-x-6 md:gap-x-7 gap-y-2">
+      <div class="flex items-center justify-center gap-x-3 sm:gap-x-4">
+        <!-- Tombol Halaman Sebelumnya -->
         <button
-          v-for="page in totalPages"
-          :key="page"
+          v-if="currentPage > 1"
           type="button"
-          @click="goToPage(page)"
-          class="text-sm sm:text-base leading-none transition-colors px-1 py-1"
-          :class="currentPage === page
-            ? 'text-slate-900 font-bold'
-            : 'text-slate-400 hover:text-slate-600 font-medium'"
+          @click="goToPage(currentPage - 1)"
+          class="text-slate-400 hover:text-slate-700 transition-colors p-1.5 -m-1"
+          aria-label="Halaman sebelumnya"
+          title="Halaman sebelumnya"
         >
-          {{ page }}
+          <ArrowLeft class="w-4 h-4 sm:w-5 sm:h-5" />
         </button>
 
+        <!-- Angka Halaman Ringkas & Titik-titik (...) -->
+        <template v-for="(item, idx) in visiblePages" :key="idx">
+          <span
+            v-if="item === '...'"
+            class="text-slate-400 select-none text-xs sm:text-sm px-1 font-medium"
+          >
+            ...
+          </span>
+          <button
+            v-else
+            type="button"
+            @click="goToPage(Number(item))"
+            class="text-sm sm:text-base leading-none transition-colors px-1.5 py-1"
+            :class="currentPage === item
+              ? 'text-slate-900 font-bold border-b-2 border-slate-900'
+              : 'text-slate-400 hover:text-slate-600 font-medium'"
+          >
+            {{ item }}
+          </button>
+        </template>
+
+        <!-- Tombol Halaman Berikutnya -->
         <button
           v-if="currentPage < totalPages"
           type="button"
           @click="goToPage(currentPage + 1)"
-          class="text-slate-400 hover:text-slate-600 transition-colors px-1 py-1 ml-1"
+          class="text-slate-400 hover:text-slate-700 transition-colors p-1.5 -m-1 ml-1"
           aria-label="Halaman berikutnya"
+          title="Halaman berikutnya"
         >
           <ArrowRight class="w-4 h-4 sm:w-5 sm:h-5" />
         </button>

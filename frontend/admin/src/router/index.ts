@@ -77,12 +77,14 @@ const routes = [
   },
   {
     path: '/categories',
+    alias: '/posts/categories',
     name: 'Categories',
     component: Categories,
     meta: { requiresAuth: true, permission: 'articles.view', title: 'Kategori ‹ Kencana Admin' }
   },
   {
     path: '/tags',
+    alias: '/posts/tags',
     name: 'Tags',
     component: Tags,
     meta: { requiresAuth: true, permission: 'articles.view', title: 'Tags ‹ Kencana Admin' }

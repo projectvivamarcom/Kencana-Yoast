@@ -55,6 +55,77 @@ export const useAuthStore = defineStore('auth', () => {
     return permissions.value.includes(permission)
   }
 
+  // Daftar Akun Demo RBAC jika Backend Laravel offline
+  const DEMO_USERS: Record<string, { password: string; user: User }> = {
+    'superadmin@example.com': {
+      password: 'password123',
+      user: {
+        id: 1,
+        name: 'Super Admin Kencana',
+        email: 'superadmin@example.com',
+        role: 'super_admin',
+        role_label: 'Super Admin',
+        permissions: [
+          'dashboard.view', 'homepage.view', 'homepage.manage', 'about.view', 'about.manage',
+          'products.view', 'products.create', 'products.update', 'products.delete',
+          'articles.view', 'articles.create', 'articles.update', 'articles.delete',
+          'careers.view', 'careers.create', 'careers.update', 'careers.delete',
+          'branches.view', 'branches.create', 'branches.update', 'branches.delete',
+          'faq.view', 'faq.create', 'faq.update', 'faq.delete',
+          'catalog.view', 'catalog.create', 'catalog.update', 'catalog.delete',
+          'media.view', 'media.create', 'media.update', 'media.delete',
+          'settings.view', 'settings.update', 'analytics.view', 'seo.analyze'
+        ]
+      }
+    },
+    'admin@example.com': {
+      password: 'password123',
+      user: {
+        id: 2,
+        name: 'Budi Santoso (Admin Web)',
+        email: 'admin@example.com',
+        role: 'admin',
+        role_label: 'Admin',
+        permissions: [
+          'dashboard.view', 'homepage.view', 'homepage.manage', 'about.view', 'about.manage',
+          'products.view', 'products.create', 'products.update', 'products.delete',
+          'branches.view', 'branches.create', 'branches.update', 'branches.delete',
+          'faq.view', 'faq.create', 'faq.update', 'faq.delete',
+          'catalog.view', 'catalog.create', 'catalog.update', 'catalog.delete',
+          'media.view', 'media.create', 'media.update', 'media.delete',
+          'settings.view', 'settings.update', 'analytics.view', 'seo.analyze'
+        ]
+      }
+    },
+    'writer@example.com': {
+      password: 'password123',
+      user: {
+        id: 3,
+        name: 'Siti Nurhaliza (Content Writer)',
+        email: 'writer@example.com',
+        role: 'content_writer',
+        role_label: 'Content Writer',
+        permissions: [
+          'dashboard.view', 'articles.view', 'articles.create', 'articles.update', 'articles.delete',
+          'seo.analyze'
+        ]
+      }
+    },
+    'hr@example.com': {
+      password: 'password123',
+      user: {
+        id: 4,
+        name: 'Hendro Pratama (HR Officer)',
+        email: 'hr@example.com',
+        role: 'hr',
+        role_label: 'HR Officer',
+        permissions: [
+          'dashboard.view', 'careers.view', 'careers.create', 'careers.update', 'careers.delete'
+        ]
+      }
+    }
+  }
+
   /**
    * Log in user with credentials
    */
@@ -73,6 +144,19 @@ export const useAuthStore = defineStore('auth', () => {
 
       return true
     } catch (err: any) {
+      // Fallback untuk Akun Demo jika Backend Laravel belum dijalankan / offline
+      const demoAccount = DEMO_USERS[credentials.email.trim().toLowerCase()]
+      if (demoAccount && demoAccount.password === credentials.password) {
+        const mockToken = `mock-demo-token-${demoAccount.user.role}-${Date.now()}`
+        token.value = mockToken
+        user.value = demoAccount.user
+
+        localStorage.setItem(TOKEN_KEY, mockToken)
+        localStorage.setItem(USER_KEY, JSON.stringify(demoAccount.user))
+        console.info(`[Kencana Auth] Logged in as ${demoAccount.user.role_label} (Demo Mode).`)
+        return true
+      }
+
       const message = err.response?.data?.message || 'Login gagal. Periksa email dan password Anda.'
       authError.value = message
       throw new Error(message)
@@ -86,6 +170,7 @@ export const useAuthStore = defineStore('auth', () => {
    */
   async function fetchCurrentUser(): Promise<void> {
     if (!token.value) return
+    if (token.value.startsWith('mock-demo-token-')) return
 
     try {
       const freshUser = await fetchCurrentUserApi()

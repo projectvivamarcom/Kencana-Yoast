@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, computed } from 'vue'
+import { ref, computed, watch, onMounted, onUnmounted, nextTick } from 'vue'
 import {
   Bold,
   Italic,
@@ -13,9 +13,32 @@ import {
   Code,
   BookOpen,
   FilePlus2,
-  Paperclip
+  Paperclip,
+  Sparkles,
+  AlignLeft,
+  AlignCenter,
+  AlignRight,
+  Trash2,
+  X,
+  CornerDownLeft,
+  Settings,
+  Pencil,
+  Link2Off,
+  Search,
+  ExternalLink,
+  Minus,
+  Eraser,
+  Outdent,
+  Indent,
+  Undo2,
+  Redo2,
+  HelpCircle,
+  ClipboardPaste
 } from 'lucide-vue-next'
 import { generateSlug } from '../../../utils/slug'
+import { usePostStore } from '../../../stores/postStore'
+import MediaModal from './MediaModal.vue'
+import type { MediaItem } from '../../Media/types/media.types'
 
 interface Props {
   title: string
@@ -32,8 +55,40 @@ interface Emits {
 const props = defineProps<Props>()
 const emit = defineEmits<Emits>()
 
+const postStore = usePostStore()
+
 // Visual vs Code mode
 const mode = ref<'visual' | 'code'>('visual')
+
+// Kitchen Sink (Row 2) Toggle
+const showKitchenSink = ref(true)
+
+// Current block format in dropdown
+const currentBlockFormat = ref('p')
+
+// Paste as plain text toggle
+const pasteAsPlainText = ref(false)
+
+// Text color state
+const showColorPicker = ref(false)
+const selectedColor = ref('#000000')
+const standardColors = [
+  '#000000', '#333333', '#555555', '#777777', '#999999', '#cccccc',
+  '#e11d48', '#ea580c', '#d97706', '#16a34a', '#059669', '#0284c7',
+  '#2563eb', '#4f46e5', '#7c3aed', '#c026d3', '#db2777', '#475569'
+]
+
+// Special characters modal state
+const showSpecialChars = ref(false)
+const specialCharacters = [
+  '©', '®', '™', '°', '±', '×', '÷', '≠', '≤', '≥',
+  '€', '£', '¥', '¢', '₹', '$', '§', '¶', '•', '…',
+  '—', '–', '←', '→', '↑', '↓', '✓', '★', '‰', 'µ',
+  '½', '¼', '¾', 'α', 'β', 'π', 'Ω', '∞', '∑', '√'
+]
+
+// Keyboard Shortcuts / Help modal state
+const showHelpModal = ref(false)
 
 // Slug editing state
 const isEditingSlug = ref(false)
@@ -56,13 +111,13 @@ const cancelEditSlug = () => {
 
 // Word & Character count computation
 const wordCount = computed(() => {
-  const text = props.content.replace(/<[^>]*>/g, ' ').trim()
+  const text = (props.content || '').replace(/<[^>]*>/g, ' ').trim()
   if (!text) return 0
   return text.split(/\s+/).filter(Boolean).length
 })
 
 const charCount = computed(() => {
-  return props.content.length
+  return (props.content || '').length
 })
 
 const readingTime = computed(() => {
@@ -70,16 +125,866 @@ const readingTime = computed(() => {
   return `${minutes} min read`
 })
 
-// Quick Formatting Injection Helpers for Visual/Code editor
+// Refs for editors & container
+const editorContainerRef = ref<HTMLDivElement | null>(null)
+const visualEditorRef = ref<HTMLDivElement | null>(null)
 const textareaRef = ref<HTMLTextAreaElement | null>(null)
+const isVisualFocused = ref(false)
 
-const insertText = (before: string, after: string = '', defaultText: string = 'text') => {
+// ==========================================
+// IMAGE SELECTION & RESIZING STATE
+// ==========================================
+const selectedImage = ref<HTMLImageElement | null>(null)
+const overlayBox = ref<{ top: number; left: number; width: number; height: number } | null>(null)
+const currentWidthPct = ref<number | null>(null)
+const customWidthPx = ref<number>(400)
+
+const updateOverlayPosition = () => {
+  if (!selectedImage.value || !editorContainerRef.value || mode.value !== 'visual') {
+    overlayBox.value = null
+    return
+  }
+
+  const containerRect = editorContainerRef.value.getBoundingClientRect()
+  const imgRect = selectedImage.value.getBoundingClientRect()
+
+  const top = imgRect.top - containerRect.top + editorContainerRef.value.scrollTop
+  const left = imgRect.left - containerRect.left + editorContainerRef.value.scrollLeft
+
+  overlayBox.value = {
+    top,
+    left,
+    width: imgRect.width,
+    height: imgRect.height
+  }
+
+  customWidthPx.value = Math.round(imgRect.width)
+}
+
+const selectImage = (img: HTMLImageElement) => {
+  if (selectedImage.value && selectedImage.value !== img) {
+    selectedImage.value.classList.remove('is-selected')
+  }
+  selectedImage.value = img
+  selectedImage.value.classList.add('is-selected')
+
+  const styleWidth = img.style.width || ''
+  if (styleWidth.endsWith('%')) {
+    currentWidthPct.value = parseInt(styleWidth)
+  } else {
+    currentWidthPct.value = null
+  }
+
+  updateOverlayPosition()
+}
+
+const deselectImage = () => {
+  if (selectedImage.value) {
+    selectedImage.value.classList.remove('is-selected')
+    selectedImage.value = null
+  }
+  overlayBox.value = null
+}
+
+// Preset Size Application
+const applyImageWidthPreset = (percent: number) => {
+  if (!selectedImage.value) return
+  currentWidthPct.value = percent
+  selectedImage.value.style.width = `${percent}%`
+  selectedImage.value.style.height = 'auto'
+  selectedImage.value.removeAttribute('width')
+  selectedImage.value.removeAttribute('height')
+
+  nextTick(() => {
+    updateOverlayPosition()
+    if (visualEditorRef.value) {
+      emit('update:content', visualEditorRef.value.innerHTML)
+    }
+  })
+}
+
+// Custom Pixel Width Application
+const applyImageWidthPx = (px: number) => {
+  if (!selectedImage.value) return
+  currentWidthPct.value = null
+  customWidthPx.value = px
+  selectedImage.value.style.width = `${px}px`
+  selectedImage.value.style.height = 'auto'
+  selectedImage.value.removeAttribute('width')
+  selectedImage.value.removeAttribute('height')
+
+  nextTick(() => {
+    updateOverlayPosition()
+    if (visualEditorRef.value) {
+      emit('update:content', visualEditorRef.value.innerHTML)
+    }
+  })
+}
+
+// Alignment Application
+const applyImageAlign = (align: 'left' | 'center' | 'right') => {
+  if (!selectedImage.value) return
+  if (align === 'center') {
+    selectedImage.value.style.display = 'block'
+    selectedImage.value.style.marginLeft = 'auto'
+    selectedImage.value.style.marginRight = 'auto'
+    selectedImage.value.style.float = 'none'
+  } else if (align === 'left') {
+    selectedImage.value.style.display = 'block'
+    selectedImage.value.style.float = 'left'
+    selectedImage.value.style.margin = '0.5rem 1.5rem 0.5rem 0'
+  } else if (align === 'right') {
+    selectedImage.value.style.display = 'block'
+    selectedImage.value.style.float = 'right'
+    selectedImage.value.style.margin = '0.5rem 0 0.5rem 1.5rem'
+  }
+
+  nextTick(() => {
+    updateOverlayPosition()
+    if (visualEditorRef.value) {
+      emit('update:content', visualEditorRef.value.innerHTML)
+    }
+  })
+}
+
+// Delete Selected Image
+const deleteSelectedImage = () => {
+  if (!selectedImage.value) return
+  selectedImage.value.remove()
+  deselectImage()
+  if (visualEditorRef.value) {
+    emit('update:content', visualEditorRef.value.innerHTML)
+  }
+}
+
+// Interactive Corner Drag-to-Resize Logic
+let isResizing = false
+let startX = 0
+let startWidth = 0
+let activeHandle: string | null = null
+
+const startResize = (e: MouseEvent, handle: string) => {
+  e.preventDefault()
+  e.stopPropagation()
+  if (!selectedImage.value) return
+
+  isResizing = true
+  activeHandle = handle
+  startX = e.clientX
+  startWidth = selectedImage.value.getBoundingClientRect().width
+
+  const onMouseMove = (moveEvent: MouseEvent) => {
+    if (!isResizing || !selectedImage.value) return
+    const deltaX = moveEvent.clientX - startX
+    let newWidth = startWidth
+    if (activeHandle === 'se' || activeHandle === 'ne') {
+      newWidth = startWidth + deltaX
+    } else {
+      newWidth = startWidth - deltaX
+    }
+
+    const maxWidth = editorContainerRef.value ? editorContainerRef.value.clientWidth - 40 : 1200
+    const clampedWidth = Math.max(60, Math.min(maxWidth, newWidth))
+
+    selectedImage.value.style.width = `${Math.round(clampedWidth)}px`
+    selectedImage.value.style.height = 'auto'
+    selectedImage.value.removeAttribute('width')
+    selectedImage.value.removeAttribute('height')
+    customWidthPx.value = Math.round(clampedWidth)
+    currentWidthPct.value = null
+
+    updateOverlayPosition()
+  }
+
+  const onMouseUp = () => {
+    if (isResizing) {
+      isResizing = false
+      activeHandle = null
+      window.removeEventListener('mousemove', onMouseMove)
+      window.removeEventListener('mouseup', onMouseUp)
+      if (visualEditorRef.value) {
+        emit('update:content', visualEditorRef.value.innerHTML)
+      }
+    }
+  }
+
+  window.addEventListener('mousemove', onMouseMove)
+  window.addEventListener('mouseup', onMouseUp)
+}
+
+// ==========================================
+// WORDPRESS LINK MANAGEMENT (INLINE + MODAL)
+// ==========================================
+const inlineLinkMode = ref<'input' | 'preview' | null>(null)
+const inlineLinkPos = ref<{ top: number; left: number } | null>(null)
+const inlineLinkArrowPos = ref<number>(24)
+const inlineLinkUrl = ref('')
+const inlineInputRef = ref<HTMLInputElement | null>(null)
+const activeLinkElement = ref<HTMLAnchorElement | null>(null)
+const savedSelectionRange = ref<Range | null>(null)
+const selectedText = ref('')
+
+// Full "Insert/edit link" Modal State
+const showLinkModal = ref(false)
+const linkModalData = ref({
+  url: '',
+  text: '',
+  openInNewTab: false
+})
+const linkSearchQuery = ref('')
+
+const filteredExistingPosts = computed(() => {
+  const posts = postStore.posts || []
+  if (!linkSearchQuery.value.trim()) {
+    return posts.slice(0, 15)
+  }
+  const q = linkSearchQuery.value.toLowerCase()
+  return posts.filter(p => p.title.toLowerCase().includes(q) || p.slug.toLowerCase().includes(q)).slice(0, 25)
+})
+
+const selectExistingPost = (post: any) => {
+  linkModalData.value.url = `https://kencanaindonesia.co.id/${post.slug}/`
+  if (!linkModalData.value.text.trim()) {
+    linkModalData.value.text = post.title
+  }
+}
+
+const tempHighlightEl = ref<HTMLElement | null>(null)
+
+const removeTempHighlight = () => {
+  if (tempHighlightEl.value && tempHighlightEl.value.parentNode) {
+    const parent = tempHighlightEl.value.parentNode
+    while (tempHighlightEl.value.firstChild) {
+      parent.insertBefore(tempHighlightEl.value.firstChild, tempHighlightEl.value)
+    }
+    tempHighlightEl.value.remove()
+    tempHighlightEl.value = null
+  }
+}
+
+const closeInlineLink = () => {
+  if (activeLinkElement.value) {
+    activeLinkElement.value.classList.remove('wp-active-link-editing')
+    activeLinkElement.value = null
+  }
+  removeTempHighlight()
+  inlineLinkMode.value = null
+  inlineLinkPos.value = null
+}
+
+const selectLinkElement = (linkEl: HTMLAnchorElement) => {
+  removeTempHighlight()
+  if (activeLinkElement.value && activeLinkElement.value !== linkEl) {
+    activeLinkElement.value.classList.remove('wp-active-link-editing')
+  }
+  activeLinkElement.value = linkEl
+  linkEl.classList.add('wp-active-link-editing')
+  inlineLinkUrl.value = linkEl.getAttribute('href') || ''
+  selectedText.value = linkEl.textContent || ''
+  inlineLinkMode.value = 'preview'
+
+  const linkRect = linkEl.getBoundingClientRect()
+  const containerRect = editorContainerRef.value?.getBoundingClientRect()
+  if (containerRect) {
+    const top = linkRect.bottom - containerRect.top + 8
+    const linkCenterX = (linkRect.left + linkRect.right) / 2 - containerRect.left
+
+    const popupWidth = 320
+    let left = linkRect.left - containerRect.left
+    const maxLeft = Math.max(10, containerRect.width - popupWidth - 16)
+    left = Math.max(10, Math.min(maxLeft, left))
+
+    inlineLinkPos.value = { top, left }
+
+    let arrowLeft = linkCenterX - left
+    arrowLeft = Math.max(14, Math.min(popupWidth - 24, arrowLeft))
+    inlineLinkArrowPos.value = arrowLeft
+  }
+}
+
+// Store the last known range inside the editor for when clicks blur focus
+const lastEditorSelectionRange = ref<Range | null>(null)
+
+const saveCurrentEditorSelection = () => {
+  const sel = window.getSelection()
+  if (sel && sel.rangeCount > 0) {
+    const r = sel.getRangeAt(0)
+    if (visualEditorRef.value?.contains(r.commonAncestorContainer)) {
+      lastEditorSelectionRange.value = r.cloneRange()
+    }
+  }
+}
+
+// Extract word or number range under cursor (bounded by spaces and punctuation)
+const getWordRangeAtCursor = (): Range | null => {
+  const sel = window.getSelection()
+  let range: Range | null = null
+
+  if (sel && sel.rangeCount > 0) {
+    const r = sel.getRangeAt(0)
+    if (visualEditorRef.value?.contains(r.commonAncestorContainer)) {
+      range = r
+    }
+  }
+
+  if (!range && lastEditorSelectionRange.value) {
+    range = lastEditorSelectionRange.value
+  }
+
+  if (!range) return null
+
+  let node: Node | null = range.startContainer
+  let offset = range.startOffset
+
+  // Make sure node is inside editor
+  if (!visualEditorRef.value?.contains(node)) {
+    return null
+  }
+
+  // If node is an element node (e.g. contenteditable container or paragraph)
+  if (node.nodeType !== Node.TEXT_NODE) {
+    if (node.childNodes && node.childNodes.length > 0) {
+      const child = node.childNodes[Math.min(offset, node.childNodes.length - 1)]
+      if (child.nodeType === Node.TEXT_NODE) {
+        node = child
+        offset = 0
+      } else {
+        const walker = document.createTreeWalker(child, NodeFilter.SHOW_TEXT)
+        const textChild = walker.nextNode()
+        if (textChild) {
+          node = textChild
+          offset = 0
+        } else {
+          return null
+        }
+      }
+    } else {
+      return null
+    }
+  }
+
+  if (!node || node.nodeType !== Node.TEXT_NODE || !node.textContent) {
+    return null
+  }
+
+  const text = node.textContent
+  const len = text.length
+  if (len === 0) return null
+
+  // Word delimiter test: whitespace or punctuation
+  const isWordChar = (char: string | undefined) => {
+    return !!char && !/[\s\u00A0,.;:!?()[\]{}'"`<>\/\\+=*&^%$#@~|]/.test(char)
+  }
+
+  let start = Math.min(offset, len)
+  let end = start
+
+  // If cursor is right after a word (e.g. "Rangka| ")
+  if ((start === len || !isWordChar(text[start])) && start > 0 && isWordChar(text[start - 1])) {
+    start--
+    end = start
+  } else if (!isWordChar(text[start]) && start < len - 1 && isWordChar(text[start + 1])) {
+    start++
+    end = start
+  }
+
+  // If not on a valid word character, cannot auto-select
+  if (!isWordChar(text[start])) {
+    return null
+  }
+
+  // Expand backward to the start of the word
+  while (start > 0 && isWordChar(text[start - 1])) {
+    start--
+  }
+
+  // Expand forward to the end of the word
+  while (end < len && isWordChar(text[end])) {
+    end++
+  }
+
+  if (end > start) {
+    const wordRange = document.createRange()
+    wordRange.setStart(node, start)
+    wordRange.setEnd(node, end)
+    return wordRange
+  }
+
+  return null
+}
+
+// Open Inline Link Input Bar or Link Modal
+const handleLinkClickFromToolbar = (e?: MouseEvent) => {
+  if (e) {
+    e.preventDefault()
+    e.stopPropagation()
+  }
+  deselectImage()
+
+  if (mode.value === 'code') {
+    const textarea = textareaRef.value
+    if (textarea) {
+      const selStart = textarea.selectionStart
+      const selEnd = textarea.selectionEnd
+      const text = (props.content || '').substring(selStart, selEnd)
+      linkModalData.value = {
+        url: '',
+        text: text || '',
+        openInNewTab: false
+      }
+      showLinkModal.value = true
+    }
+    return
+  }
+
+  // If already open, check if user has a new selection; if so, re-open for it, otherwise toggle close
+  if (inlineLinkMode.value !== null) {
+    const sel = window.getSelection()
+    const hasNewSelection = sel && sel.rangeCount > 0 && !sel.isCollapsed && sel.toString().trim() !== ''
+    if (hasNewSelection) {
+      openInlineLink()
+      return
+    }
+    closeInlineLink()
+    return
+  }
+
+  openInlineLink()
+}
+
+const openInlineLink = () => {
+  if (mode.value !== 'visual') return
+
+  const sel = window.getSelection()
+
+  // 1. Check if an <a> element is already selected or under cursor
+  if (activeLinkElement.value) {
+    selectLinkElement(activeLinkElement.value)
+    return
+  }
+
+  if (sel && sel.rangeCount > 0) {
+    const anchorEl = (sel.anchorNode?.parentElement?.closest('a') || sel.focusNode?.parentElement?.closest('a')) as HTMLAnchorElement | null
+    if (anchorEl && visualEditorRef.value?.contains(anchorEl)) {
+      selectLinkElement(anchorEl)
+      return
+    }
+  }
+
+  let range: Range | null = null
+
+  // 2. Check if user already manually highlighted text
+  if (sel && sel.rangeCount > 0 && !sel.isCollapsed) {
+    const curRange = sel.getRangeAt(0)
+    if (visualEditorRef.value?.contains(curRange.commonAncestorContainer)) {
+      range = curRange.cloneRange()
+    }
+  } else if (lastEditorSelectionRange.value && !lastEditorSelectionRange.value.collapsed) {
+    range = lastEditorSelectionRange.value.cloneRange()
+  }
+
+  // 3. If no manual selection, auto-select the word or number under cursor!
+  if (!range) {
+    const autoRange = getWordRangeAtCursor()
+    if (autoRange) {
+      if (sel) {
+        sel.removeAllRanges()
+        sel.addRange(autoRange)
+      }
+      range = autoRange
+    }
+  }
+
+  if (range) {
+    removeTempHighlight()
+
+    // Wrap the selected range in a temporary highlight element so it visibly stays selected
+    const highlightSpan = document.createElement('span')
+    highlightSpan.className = 'wp-link-temp-highlight'
+    try {
+      highlightSpan.appendChild(range.extractContents())
+      range.insertNode(highlightSpan)
+    } catch {
+      highlightSpan.textContent = range.toString()
+      range.deleteContents()
+      range.insertNode(highlightSpan)
+    }
+
+    tempHighlightEl.value = highlightSpan
+    savedSelectionRange.value = null
+    selectedText.value = highlightSpan.textContent || ''
+
+    const rangeRect = highlightSpan.getBoundingClientRect()
+    const containerRect = editorContainerRef.value?.getBoundingClientRect()
+    if (containerRect) {
+      const top = rangeRect.bottom - containerRect.top + 8
+      const wordCenterX = (rangeRect.left + rangeRect.right) / 2 - containerRect.left
+
+      const popupWidth = 320
+      let left = rangeRect.left - containerRect.left
+      const maxLeft = Math.max(10, containerRect.width - popupWidth - 16)
+      left = Math.max(10, Math.min(maxLeft, left))
+
+      let arrowLeft = wordCenterX - left
+      arrowLeft = Math.max(14, Math.min(popupWidth - 24, arrowLeft))
+
+      inlineLinkPos.value = { top, left }
+      inlineLinkArrowPos.value = arrowLeft
+    }
+
+    inlineLinkUrl.value = ''
+    inlineLinkMode.value = 'input'
+    activeLinkElement.value = null
+
+    nextTick(() => {
+      inlineInputRef.value?.focus()
+    })
+    return
+  }
+
+  // 4. Fallback if cursor is on blank line or empty space:
+  linkModalData.value = {
+    url: '',
+    text: '',
+    openInNewTab: false
+  }
+  showLinkModal.value = true
+}
+
+// Switch inline pill from preview to input
+const startEditingInlineLink = () => {
+  inlineLinkMode.value = 'input'
+  nextTick(() => {
+    inlineInputRef.value?.focus()
+    inlineInputRef.value?.select()
+  })
+}
+
+// Clean HTML helper before emitting
+const emitCleanContent = () => {
+  if (!visualEditorRef.value) return
+  let html = visualEditorRef.value.innerHTML
+  if (tempHighlightEl.value) {
+    html = html.replace(/<span class="wp-link-temp-highlight">([\s\S]*?)<\/span>/gi, '$1')
+  }
+  html = html.replace(/\s*wp-active-link-editing\s*/gi, '')
+  emit('update:content', html)
+}
+
+// Apply Link from inline input bar
+const applyInlineLink = () => {
+  let url = inlineLinkUrl.value.trim()
+  if (!url) {
+    removeActiveLink()
+    return
+  }
+  if (!url.startsWith('http://') && !url.startsWith('https://') && !url.startsWith('/') && !url.startsWith('#') && !url.startsWith('mailto:') && !url.startsWith('tel:')) {
+    url = 'https://' + url
+  }
+
+  if (activeLinkElement.value) {
+    activeLinkElement.value.setAttribute('href', url)
+    activeLinkElement.value.classList.remove('wp-active-link-editing')
+    activeLinkElement.value = null
+  } else if (tempHighlightEl.value) {
+    const a = document.createElement('a')
+    a.href = url
+    while (tempHighlightEl.value.firstChild) {
+      a.appendChild(tempHighlightEl.value.firstChild)
+    }
+    tempHighlightEl.value.replaceWith(a)
+    tempHighlightEl.value = null
+
+    const sel = window.getSelection()
+    if (sel) {
+      const newRange = document.createRange()
+      newRange.setStartAfter(a)
+      newRange.collapse(true)
+      sel.removeAllRanges()
+      sel.addRange(newRange)
+    }
+  } else if (savedSelectionRange.value) {
+    const sel = window.getSelection()
+    if (sel) {
+      sel.removeAllRanges()
+      sel.addRange(savedSelectionRange.value)
+    }
+
+    const linkText = selectedText.value.trim() || savedSelectionRange.value.toString() || url
+
+    const a = document.createElement('a')
+    a.href = url
+    a.textContent = linkText
+
+    savedSelectionRange.value.deleteContents()
+    savedSelectionRange.value.insertNode(a)
+
+    const newRange = document.createRange()
+    newRange.setStartAfter(a)
+    newRange.collapse(true)
+    if (sel) {
+      sel.removeAllRanges()
+      sel.addRange(newRange)
+    }
+  }
+
+  closeInlineLink()
+  emitCleanContent()
+}
+
+// Remove link / Unlink
+const removeActiveLink = () => {
+  if (activeLinkElement.value) {
+    const parent = activeLinkElement.value.parentNode
+    if (parent) {
+      while (activeLinkElement.value.firstChild) {
+        parent.insertBefore(activeLinkElement.value.firstChild, activeLinkElement.value)
+      }
+      activeLinkElement.value.remove()
+    }
+    activeLinkElement.value = null
+  }
+  removeTempHighlight()
+  closeInlineLink()
+  emitCleanContent()
+}
+
+// Open Full Link Modal from Inline Gear
+const openLinkModalFromInline = () => {
+  linkModalData.value = {
+    url: inlineLinkUrl.value || '',
+    text: activeLinkElement.value ? (activeLinkElement.value.textContent || '') : (tempHighlightEl.value ? (tempHighlightEl.value.textContent || '') : (selectedText.value || '')),
+    openInNewTab: activeLinkElement.value ? (activeLinkElement.value.target === '_blank') : false
+  }
+  inlineLinkMode.value = null
+  inlineLinkPos.value = null
+  showLinkModal.value = true
+}
+
+// Apply Link from Full Modal
+const applyModalLink = () => {
+  let url = linkModalData.value.url.trim()
+  if (!url) {
+    showLinkModal.value = false
+    return
+  }
+  if (!url.startsWith('http://') && !url.startsWith('https://') && !url.startsWith('/') && !url.startsWith('#')) {
+    url = 'https://' + url
+  }
+
+  const text = linkModalData.value.text.trim() || url
+  const openInNewTab = linkModalData.value.openInNewTab
+
+  if (mode.value === 'code') {
+    const targetAttr = openInNewTab ? ' target="_blank" rel="noopener noreferrer"' : ''
+    insertTextInCode(`<a href="${url}"${targetAttr}>`, '</a>', text)
+    showLinkModal.value = false
+    return
+  }
+
+  if (activeLinkElement.value) {
+    activeLinkElement.value.setAttribute('href', url)
+    activeLinkElement.value.textContent = text
+    if (openInNewTab) {
+      activeLinkElement.value.target = '_blank'
+      activeLinkElement.value.rel = 'noopener noreferrer'
+    } else {
+      activeLinkElement.value.removeAttribute('target')
+      activeLinkElement.value.removeAttribute('rel')
+    }
+    activeLinkElement.value.classList.remove('wp-active-link-editing')
+    activeLinkElement.value = null
+  } else if (tempHighlightEl.value) {
+    const a = document.createElement('a')
+    a.href = url
+    a.textContent = text
+    if (openInNewTab) {
+      a.target = '_blank'
+      a.rel = 'noopener noreferrer'
+    }
+    tempHighlightEl.value.replaceWith(a)
+    tempHighlightEl.value = null
+  } else if (savedSelectionRange.value) {
+    const sel = window.getSelection()
+    if (sel) {
+      sel.removeAllRanges()
+      sel.addRange(savedSelectionRange.value)
+    }
+
+    const a = document.createElement('a')
+    a.href = url
+    a.textContent = text
+    if (openInNewTab) {
+      a.target = '_blank'
+      a.rel = 'noopener noreferrer'
+    }
+    savedSelectionRange.value.deleteContents()
+    savedSelectionRange.value.insertNode(a)
+  } else if (visualEditorRef.value) {
+    const a = document.createElement('a')
+    a.href = url
+    a.textContent = text
+    if (openInNewTab) {
+      a.target = '_blank'
+      a.rel = 'noopener noreferrer'
+    }
+    visualEditorRef.value.appendChild(a)
+  }
+
+  showLinkModal.value = false
+  closeInlineLink()
+  emitCleanContent()
+}
+
+// ==========================================
+// GENERAL CLICK & SYNC LISTENERS
+// ==========================================
+const onVisualClick = (e: MouseEvent) => {
+  const target = e.target as HTMLElement
+  if (target && target.tagName === 'IMG') {
+    e.stopPropagation()
+    closeInlineLink()
+    selectImage(target as HTMLImageElement)
+  } else if (target && (target.tagName === 'A' || target.closest('a'))) {
+    e.stopPropagation()
+    deselectImage()
+    const linkEl = (target.tagName === 'A' ? target : target.closest('a')) as HTMLAnchorElement
+    selectLinkElement(linkEl)
+  } else {
+    deselectImage()
+    closeInlineLink()
+  }
+}
+
+const handleGlobalClick = (e: MouseEvent) => {
+  const target = e.target as HTMLElement
+  if (!target) return
+  if (
+    target.closest('.wp-editor-toolbar') ||
+    target.closest('.wp-inline-link-popup') ||
+    target.closest('.image-overlay-toolbar') ||
+    target.closest('.color-picker-dropdown') ||
+    target.closest('.link-modal-dialog')
+  ) {
+    return
+  }
+  if (target.tagName === 'IMG' && visualEditorRef.value?.contains(target)) return
+  if (target.tagName === 'A' && visualEditorRef.value?.contains(target)) return
+  if (target.closest('.image-overlay-toolbar') || target.closest('.wp-inline-link-popup') || target.closest('.color-picker-dropdown')) return
+  deselectImage()
+  closeInlineLink()
+  showColorPicker.value = false
+}
+
+// Synchronize props.content to visualEditorRef
+const syncVisualEditorFromProps = () => {
+  if (visualEditorRef.value && !isVisualFocused.value) {
+    if (visualEditorRef.value.innerHTML !== (props.content || '')) {
+      visualEditorRef.value.innerHTML = props.content || ''
+    }
+  }
+}
+
+watch(
+  () => props.content,
+  (newContent) => {
+    if (!isVisualFocused.value && visualEditorRef.value) {
+      if (visualEditorRef.value.innerHTML !== (newContent || '')) {
+        visualEditorRef.value.innerHTML = newContent || ''
+      }
+    }
+    nextTick(() => updateOverlayPosition())
+  }
+)
+
+watch(showLinkModal, (isOpen) => {
+  if (!isOpen) {
+    removeTempHighlight()
+    if (activeLinkElement.value) {
+      activeLinkElement.value.classList.remove('wp-active-link-editing')
+      activeLinkElement.value = null
+    }
+  }
+})
+
+onMounted(() => {
+  syncVisualEditorFromProps()
+  window.addEventListener('resize', updateOverlayPosition)
+  document.addEventListener('click', handleGlobalClick)
+})
+
+onUnmounted(() => {
+  window.removeEventListener('resize', updateOverlayPosition)
+  document.removeEventListener('click', handleGlobalClick)
+})
+
+const onVisualInput = (e: Event) => {
+  emitCleanContent()
+}
+
+const onVisualFocus = () => {
+  isVisualFocused.value = true
+}
+
+const onVisualBlur = () => {
+  isVisualFocused.value = false
+  emitCleanContent()
+}
+
+// Paste handling: support "Paste as Text"
+const onVisualPaste = (e: ClipboardEvent) => {
+  if (pasteAsPlainText.value) {
+    e.preventDefault()
+    const text = e.clipboardData?.getData('text/plain') || ''
+    document.execCommand('insertText', false, text)
+    emitCleanContent()
+  }
+}
+
+// Handle Ctrl+K keyboard shortcut for link
+const onVisualKeydown = (e: KeyboardEvent) => {
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+    e.preventDefault()
+    handleLinkClickFromToolbar()
+  }
+}
+
+const onCodeInput = (e: Event) => {
+  const target = e.target as HTMLTextAreaElement
+  emit('update:content', target.value)
+}
+
+const setMode = (newMode: 'visual' | 'code') => {
+  if (newMode === mode.value) return
+  deselectImage()
+  closeInlineLink()
+  mode.value = newMode
+  if (newMode === 'visual') {
+    nextTick(() => {
+      if (visualEditorRef.value) {
+        visualEditorRef.value.innerHTML = props.content || ''
+      }
+    })
+  }
+}
+
+// Visual formatting execution
+const formatVisual = (command: string, value: string | undefined = undefined) => {
+  if (visualEditorRef.value) {
+    visualEditorRef.value.focus()
+    document.execCommand(command, false, value)
+    emit('update:content', visualEditorRef.value.innerHTML)
+  }
+}
+
+// Code mode text insertion helper
+const insertTextInCode = (before: string, after: string = '', defaultText: string = 'text') => {
   const textarea = textareaRef.value
   if (!textarea) return
 
   const start = textarea.selectionStart
   const end = textarea.selectionEnd
-  const currentVal = props.content
+  const currentVal = props.content || ''
   const selected = currentVal.substring(start, end) || defaultText
 
   const newContent =
@@ -91,7 +996,6 @@ const insertText = (before: string, after: string = '', defaultText: string = 't
 
   emit('update:content', newContent)
 
-  // Restore cursor
   setTimeout(() => {
     textarea.focus()
     textarea.setSelectionRange(
@@ -101,17 +1005,277 @@ const insertText = (before: string, after: string = '', defaultText: string = 't
   }, 10)
 }
 
+// ==========================================
+// TOOLBAR ACTIONS (ROW 1 & ROW 2)
+// ==========================================
+
+// Format Block (Paragraph, H1-H6, Pre)
+const handleFormatBlock = (tag: string) => {
+  currentBlockFormat.value = tag
+  if (mode.value === 'visual') {
+    formatVisual('formatBlock', `<${tag}>`)
+  } else {
+    insertTextInCode(`\n<${tag}>`, `</${tag}>\n`, 'Text')
+  }
+}
+
+const handleBold = () => {
+  if (mode.value === 'visual') {
+    formatVisual('bold')
+  } else {
+    insertTextInCode('<strong>', '</strong>', 'Bold Text')
+  }
+}
+
+const handleItalic = () => {
+  if (mode.value === 'visual') {
+    formatVisual('italic')
+  } else {
+    insertTextInCode('<em>', '</em>', 'Italic Text')
+  }
+}
+
+const handleUnorderedList = () => {
+  if (mode.value === 'visual') {
+    formatVisual('insertUnorderedList')
+  } else {
+    insertTextInCode('\n<ul>\n  <li>', '</li>\n</ul>\n', 'Bullet Item')
+  }
+}
+
+const handleOrderedList = () => {
+  if (mode.value === 'visual') {
+    formatVisual('insertOrderedList')
+  } else {
+    insertTextInCode('\n<ol>\n  <li>', '</li>\n</ol>\n', 'Numbered Item')
+  }
+}
+
+const handleBlockquote = () => {
+  if (mode.value === 'visual') {
+    formatVisual('formatBlock', '<blockquote>')
+  } else {
+    insertTextInCode('\n<blockquote>', '</blockquote>\n', 'Quote text here')
+  }
+}
+
+const handleAlign = (align: 'left' | 'center' | 'right') => {
+  if (mode.value === 'visual') {
+    if (align === 'left') formatVisual('justifyLeft')
+    else if (align === 'center') formatVisual('justifyCenter')
+    else if (align === 'right') formatVisual('justifyRight')
+  } else {
+    insertTextInCode(`\n<p style="text-align: ${align};">`, '</p>\n', 'Aligned text')
+  }
+}
+
+// Read More Tag (<!--more-->)
+const handleInsertMore = () => {
+  if (mode.value === 'visual') {
+    formatVisual('insertHTML', '<hr class="wp-more-tag" style="border:none; border-top: 2px dashed #94a3b8; margin: 1.5rem 0;" title="Read More Tag" />')
+  } else {
+    insertTextInCode('\n<!--more-->\n', '', '')
+  }
+}
+
+// Row 2: Strikethrough
+const handleStrikethrough = () => {
+  if (mode.value === 'visual') {
+    formatVisual('strikeThrough')
+  } else {
+    insertTextInCode('<del>', '</del>', 'Strikethrough text')
+  }
+}
+
+// Row 2: Horizontal Rule (<hr>)
+const handleHorizontalRule = () => {
+  if (mode.value === 'visual') {
+    formatVisual('insertHorizontalRule')
+  } else {
+    insertTextInCode('\n<hr />\n', '', '')
+  }
+}
+
+// Row 2: Text Color
+const applyTextColor = (color: string) => {
+  selectedColor.value = color
+  showColorPicker.value = false
+  if (mode.value === 'visual') {
+    formatVisual('foreColor', color)
+  } else {
+    insertTextInCode(`<span style="color: ${color};">`, '</span>', 'colored text')
+  }
+}
+
+// Row 2: Clear Formatting
+const handleClearFormatting = () => {
+  if (mode.value === 'visual') {
+    formatVisual('removeFormat')
+  } else {
+    cleanHtmlFormatting()
+  }
+}
+
+// Row 2: Special Characters
+const insertSpecialChar = (char: string) => {
+  if (mode.value === 'visual') {
+    formatVisual('insertText', char)
+  } else {
+    insertTextInCode(char, '', '')
+  }
+  showSpecialChars.value = false
+}
+
+// Row 2: Indent & Outdent
+const handleIndent = () => {
+  if (mode.value === 'visual') {
+    formatVisual('indent')
+  } else {
+    insertTextInCode('<blockquote style="margin-left: 24px;">', '</blockquote>', 'Indented')
+  }
+}
+
+const handleOutdent = () => {
+  if (mode.value === 'visual') {
+    formatVisual('outdent')
+  }
+}
+
+// Row 2: Undo & Redo
+const handleUndo = () => {
+  if (mode.value === 'visual') {
+    formatVisual('undo')
+  }
+}
+
+const handleRedo = () => {
+  if (mode.value === 'visual') {
+    formatVisual('redo')
+  }
+}
+
 // Special Add Buttons
+const showMediaModal = ref(false)
+
 const addMediaModal = () => {
-  insertText('<img src="https://images.unsplash.com/photo-1541888946425-d0fbb186f5f7?w=1000" alt="Material Kencana" class="w-full rounded shadow-sm my-4" />\n')
+  saveCurrentEditorSelection()
+  showMediaModal.value = true
+}
+
+const handleInsertMedia = (data: {
+  item: MediaItem
+  align: 'center' | 'left' | 'right' | 'none'
+  linkTo: 'none' | 'media' | 'custom'
+  customUrl?: string
+  size: 'full' | 'large' | 'medium' | 'thumbnail'
+  alt: string
+  title: string
+  caption: string
+  description: string
+}) => {
+  const { item, align, alt, title, caption } = data
+
+  let widthAttr = ''
+  let maxWidthStyle = ''
+  if (data.size === 'medium') {
+    widthAttr = 'width="300"'
+    maxWidthStyle = 'max-width: 300px;'
+  } else if (data.size === 'large') {
+    widthAttr = 'width="600"'
+    maxWidthStyle = 'max-width: 600px;'
+  } else if (data.size === 'thumbnail') {
+    widthAttr = 'width="150"'
+    maxWidthStyle = 'max-width: 150px;'
+  }
+
+  let containerAlignClass = 'text-center'
+  let imgAlignClass = 'aligncenter'
+  if (align === 'left') {
+    containerAlignClass = 'text-left'
+    imgAlignClass = 'alignleft'
+  } else if (align === 'right') {
+    containerAlignClass = 'text-right'
+    imgAlignClass = 'alignright'
+  } else if (align === 'none') {
+    containerAlignClass = ''
+    imgAlignClass = 'alignnone'
+  }
+
+  let imgTag = `<img src="${item.url}" alt="${alt || item.title}" title="${title || item.title}" class="${imgAlignClass}" ${widthAttr} style="${maxWidthStyle}" />`
+
+  if (data.linkTo === 'media') {
+    imgTag = `<a href="${item.url}" target="_blank" rel="noopener noreferrer">${imgTag}</a>`
+  } else if (data.linkTo === 'custom' && data.customUrl) {
+    imgTag = `<a href="${data.customUrl}" target="_blank" rel="noopener noreferrer">${imgTag}</a>`
+  }
+
+  // Format with Caption matching WordPress Classic Editor (see user's screenshot media_1789903246804.png)
+  let htmlToInsert = ''
+  if (caption && caption.trim()) {
+    const formattedCaption = caption.replace(/\n/g, '<br/>')
+    htmlToInsert = `<div class="wp-caption ${imgAlignClass} my-4 ${containerAlignClass}">
+  ${imgTag}
+  <p class="wp-caption-text">${formattedCaption}</p>
+</div>\n<p></p>`
+  } else {
+    htmlToInsert = `<p class="my-4 ${containerAlignClass}">${imgTag}</p>\n<p></p>`
+  }
+
+  if (mode.value === 'visual') {
+    if (visualEditorRef.value) {
+      visualEditorRef.value.focus()
+      const sel = window.getSelection()
+      if (lastEditorSelectionRange.value && sel) {
+        sel.removeAllRanges()
+        sel.addRange(lastEditorSelectionRange.value)
+      }
+      document.execCommand('insertHTML', false, htmlToInsert)
+      emitCleanContent()
+    }
+  } else {
+    insertTextInCode(htmlToInsert, '', '')
+  }
+
+  showMediaModal.value = false
 }
 
 const addFlipbookModal = () => {
-  insertText('[kencana_flipbook id="katalog-baja-ringan-2026"]\n', '', '')
+  const fbText = '[kencana_flipbook id="katalog-baja-ringan-2026"]\n'
+  if (mode.value === 'visual') {
+    if (visualEditorRef.value) {
+      visualEditorRef.value.focus()
+      document.execCommand('insertText', false, fbText)
+      emit('update:content', visualEditorRef.value.innerHTML)
+    }
+  } else {
+    insertTextInCode(fbText, '', '')
+  }
 }
 
 const addFormModal = () => {
-  insertText('[contact-form-7 id="konsultasi-properti" title="Konsultasi Properti Kencana"]\n', '', '')
+  const formText = '[contact-form-7 id="konsultasi-properti" title="Konsultasi Properti Kencana"]\n'
+  if (mode.value === 'visual') {
+    if (visualEditorRef.value) {
+      visualEditorRef.value.focus()
+      document.execCommand('insertText', false, formText)
+      emit('update:content', visualEditorRef.value.innerHTML)
+    }
+  } else {
+    insertTextInCode(formText, '', '')
+  }
+}
+
+// Clean HTML Formatting
+const cleanHtmlFormatting = () => {
+  let cleaned = props.content || ''
+  cleaned = cleaned.replace(/<span[^>]*style=["'][^"']*font-weight:\s*400;?[^"']*["'][^>]*>(.*?)<\/span>/gis, '$1')
+  cleaned = cleaned.replace(/<span\s*>\s*<\/span>/gi, '')
+  cleaned = cleaned.replace(/<p>\s*(&nbsp;)?\s*<\/p>/gi, '')
+
+  emit('update:content', cleaned)
+  if (visualEditorRef.value) {
+    visualEditorRef.value.innerHTML = cleaned
+  }
 }
 </script>
 
@@ -131,7 +1295,7 @@ const addFormModal = () => {
     <!-- Permalink (Slug) row -->
     <div class="flex items-center flex-wrap gap-1 text-xs text-wp-textMuted bg-gray-50/80 px-3 py-1.5 rounded border border-gray-200">
       <span class="font-semibold text-gray-700">Permalink:</span>
-      <span class="text-gray-500">https://kencana.id/posts/</span>
+      <span class="text-gray-500">https://kencanaindonesia.co.id/</span>
 
       <!-- Display or Edit mode for slug -->
       <template v-if="!isEditingSlug">
@@ -164,7 +1328,7 @@ const addFormModal = () => {
       </template>
     </div>
 
-    <!-- WordPress Action Toolbar: Add Media, Flipbook, Form -->
+    <!-- WordPress Action Toolbar: Add Media -->
     <div class="flex items-center flex-wrap gap-2 pt-1">
       <button
         @click="addMediaModal"
@@ -174,154 +1338,632 @@ const addFormModal = () => {
         <Paperclip class="w-3.5 h-3.5 text-wp-blue" />
         <span>Add Media</span>
       </button>
-
-      <button
-        @click="addFlipbookModal"
-        type="button"
-        class="wp-btn flex items-center space-x-1 text-xs py-1 px-2.5 font-medium"
-      >
-        <BookOpen class="w-3.5 h-3.5 text-purple-600" />
-        <span>Add Flipbook</span>
-      </button>
-
-      <button
-        @click="addFormModal"
-        type="button"
-        class="wp-btn flex items-center space-x-1 text-xs py-1 px-2.5 font-medium"
-      >
-        <FilePlus2 class="w-3.5 h-3.5 text-emerald-600" />
-        <span>Add Form</span>
-      </button>
     </div>
 
     <!-- Content Editor Container -->
     <div class="bg-white border border-wp-border rounded shadow-xs overflow-hidden">
-      <!-- Editor Mode Tabs & Toolbar -->
-      <div class="bg-gray-50 border-b border-wp-border px-3 py-1.5 flex items-center justify-between flex-wrap gap-2">
-        <!-- Formatting Toolbar -->
-        <div class="flex items-center flex-wrap gap-1">
-          <button
-            type="button"
-            @click="insertText('<strong>', '</strong>', 'Bold Text')"
-            title="Bold"
-            class="p-1 rounded text-gray-700 hover:bg-gray-200"
-          >
-            <Bold class="w-4 h-4" />
-          </button>
-          <button
-            type="button"
-            @click="insertText('<em>', '</em>', 'Italic Text')"
-            title="Italic"
-            class="p-1 rounded text-gray-700 hover:bg-gray-200"
-          >
-            <Italic class="w-4 h-4" />
-          </button>
+      
+      <!-- ==================================================== -->
+      <!-- WORDPRESS CLASSIC EDITOR 2-ROW TOOLBAR (User Image)  -->
+      <!-- ==================================================== -->
+      <div class="wp-editor-toolbar bg-gray-50 border-b border-wp-border divide-y divide-gray-200 select-none">
+        
+        <!-- ROW 1: Standard Formatting Toolbar -->
+        <div class="px-3 py-1.5 flex items-center justify-between flex-wrap gap-1.5">
+          <div class="flex items-center flex-wrap gap-1 text-gray-700">
+            
+            <!-- 1. Paragraph / Heading Dropdown -->
+            <div class="relative mr-1">
+              <select
+                v-model="currentBlockFormat"
+                @change="handleFormatBlock(currentBlockFormat)"
+                class="bg-white border border-gray-300 rounded px-2 py-0.5 text-xs text-gray-700 font-medium hover:border-gray-400 focus:outline-none focus:border-wp-blue shadow-2xs h-7 cursor-pointer"
+              >
+                <option value="p">Paragraph</option>
+                <option value="h1">Heading 1</option>
+                <option value="h2">Heading 2</option>
+                <option value="h3">Heading 3</option>
+                <option value="h4">Heading 4</option>
+                <option value="h5">Heading 5</option>
+                <option value="h6">Heading 6</option>
+                <option value="pre">Preformatted</option>
+              </select>
+            </div>
 
-          <span class="w-[1px] h-4 bg-gray-300 mx-1"></span>
+            <!-- 2. Bold (B) -->
+            <button
+              type="button"
+              @mousedown.prevent
+              @click="handleBold"
+              title="Bold (Ctrl+B)"
+              class="w-7 h-7 flex items-center justify-center rounded hover:bg-gray-200 transition-colors"
+            >
+              <Bold class="w-4 h-4 text-gray-800 font-bold" />
+            </button>
 
-          <button
-            type="button"
-            @click="insertText('\n<h2>', '</h2>\n', 'Subheading Title')"
-            title="Heading 2"
-            class="p-1 rounded text-gray-700 hover:bg-gray-200"
-          >
-            <Heading2 class="w-4 h-4" />
-          </button>
-          <button
-            type="button"
-            @click="insertText('\n<h3>', '</h3>\n', 'Section Title')"
-            title="Heading 3"
-            class="p-1 rounded text-gray-700 hover:bg-gray-200"
-          >
-            <Heading3 class="w-4 h-4" />
-          </button>
+            <!-- 3. Italic (I) -->
+            <button
+              type="button"
+              @mousedown.prevent
+              @click="handleItalic"
+              title="Italic (Ctrl+I)"
+              class="w-7 h-7 flex items-center justify-center rounded hover:bg-gray-200 transition-colors"
+            >
+              <Italic class="w-4 h-4 text-gray-800" />
+            </button>
 
-          <span class="w-[1px] h-4 bg-gray-300 mx-1"></span>
+            <!-- 4. Bullet List -->
+            <button
+              type="button"
+              @mousedown.prevent
+              @click="handleUnorderedList"
+              title="Bulleted list (Shift+Alt+U)"
+              class="w-7 h-7 flex items-center justify-center rounded hover:bg-gray-200 transition-colors"
+            >
+              <List class="w-4 h-4" />
+            </button>
 
-          <button
-            type="button"
-            @click="insertText('<a href=&quot;https://kencana.id&quot;>', '</a>', 'Link Text')"
-            title="Insert Link"
-            class="p-1 rounded text-gray-700 hover:bg-gray-200"
-          >
-            <LinkIcon class="w-4 h-4" />
-          </button>
-          <button
-            type="button"
-            @click="insertText('<img src=&quot;https://images.unsplash.com/photo-1600585154340-be6161a56a0c&quot; alt=&quot;', '&quot; />', 'Kencana Hills Properti')"
-            title="Insert Image"
-            class="p-1 rounded text-gray-700 hover:bg-gray-200"
-          >
-            <ImageIcon class="w-4 h-4" />
-          </button>
+            <!-- 5. Numbered List -->
+            <button
+              type="button"
+              @mousedown.prevent
+              @click="handleOrderedList"
+              title="Numbered list (Shift+Alt+O)"
+              class="w-7 h-7 flex items-center justify-center rounded hover:bg-gray-200 transition-colors"
+            >
+              <ListOrdered class="w-4 h-4" />
+            </button>
 
-          <span class="w-[1px] h-4 bg-gray-300 mx-1"></span>
+            <!-- 6. Blockquote -->
+            <button
+              type="button"
+              @mousedown.prevent
+              @click="handleBlockquote"
+              title="Blockquote (Shift+Alt+Q)"
+              class="w-7 h-7 flex items-center justify-center rounded hover:bg-gray-200 transition-colors"
+            >
+              <Quote class="w-4 h-4" />
+            </button>
 
-          <button
-            type="button"
-            @click="insertText('\n<ul>\n  <li>', '</li>\n</ul>\n', 'Bullet Item')"
-            title="Unordered List"
-            class="p-1 rounded text-gray-700 hover:bg-gray-200"
-          >
-            <List class="w-4 h-4" />
-          </button>
-          <button
-            type="button"
-            @click="insertText('\n<ol>\n  <li>', '</li>\n</ol>\n', 'Numbered Item')"
-            title="Ordered List"
-            class="p-1 rounded text-gray-700 hover:bg-gray-200"
-          >
-            <ListOrdered class="w-4 h-4" />
-          </button>
-          <button
-            type="button"
-            @click="insertText('\n<blockquote>', '</blockquote>\n', 'Quote text here')"
-            title="Blockquote"
-            class="p-1 rounded text-gray-700 hover:bg-gray-200"
-          >
-            <Quote class="w-4 h-4" />
-          </button>
-          <button
-            type="button"
-            @click="insertText('<code>', '</code>', 'snippet')"
-            title="Code"
-            class="p-1 rounded text-gray-700 hover:bg-gray-200"
-          >
-            <Code class="w-4 h-4" />
-          </button>
+            <!-- 7. Align Left -->
+            <button
+              type="button"
+              @mousedown.prevent
+              @click="handleAlign('left')"
+              title="Align left (Shift+Alt+L)"
+              class="w-7 h-7 flex items-center justify-center rounded hover:bg-gray-200 transition-colors"
+            >
+              <AlignLeft class="w-4 h-4" />
+            </button>
+
+            <!-- 8. Align Center -->
+            <button
+              type="button"
+              @mousedown.prevent
+              @click="handleAlign('center')"
+              title="Align center (Shift+Alt+C)"
+              class="w-7 h-7 flex items-center justify-center rounded hover:bg-gray-200 transition-colors"
+            >
+              <AlignCenter class="w-4 h-4" />
+            </button>
+
+            <!-- 9. Align Right -->
+            <button
+              type="button"
+              @mousedown.prevent
+              @click="handleAlign('right')"
+              title="Align right (Shift+Alt+R)"
+              class="w-7 h-7 flex items-center justify-center rounded hover:bg-gray-200 transition-colors"
+            >
+              <AlignRight class="w-4 h-4" />
+            </button>
+
+            <!-- 10. Insert/edit link -->
+            <button
+              type="button"
+              @mousedown.prevent
+              @click.stop="handleLinkClickFromToolbar"
+              title="Insert/edit link (Ctrl+K)"
+              class="w-7 h-7 flex items-center justify-center rounded hover:bg-gray-200 transition-colors"
+              :class="{ 'bg-blue-100 text-blue-700': inlineLinkMode !== null }"
+            >
+              <LinkIcon class="w-4 h-4" />
+            </button>
+
+            <!-- 11. Insert Read More Tag (<!--more-->) -->
+            <button
+              type="button"
+              @mousedown.prevent
+              @click="handleInsertMore"
+              title="Insert Read More tag (Shift+Alt+T)"
+              class="w-7 h-7 flex items-center justify-center rounded hover:bg-gray-200 transition-colors"
+            >
+              <svg class="w-4 h-4 text-gray-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M3 5h18" stroke-width="2.5" />
+                <path d="M3 12h3m3 0h3m3 0h3m3 0h3" stroke-dasharray="2 2" />
+                <path d="M3 19h18" stroke-width="2.5" />
+              </svg>
+            </button>
+
+            <!-- 12. Toolbar Toggle (The Classic Kitchen Sink) -->
+            <button
+              type="button"
+              @mousedown.prevent
+              @click="showKitchenSink = !showKitchenSink"
+              title="Toolbar Toggle (Shift+Alt+Z)"
+              class="w-7 h-7 flex items-center justify-center rounded border transition-colors"
+              :class="showKitchenSink ? 'bg-gray-200 border-gray-400 text-gray-900 shadow-2xs' : 'border-gray-300 hover:bg-gray-200 text-gray-700'"
+            >
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="3" width="18" height="7" rx="1" />
+                <rect x="3" y="14" width="18" height="7" rx="1" />
+              </svg>
+            </button>
+          </div>
+
+          <!-- Mode Toggle: Visual vs Code (HTML) -->
+          <div class="flex items-center space-x-1 border border-gray-300 rounded bg-white p-0.5 text-xs">
+            <button
+              type="button"
+              @click="setMode('visual')"
+              class="px-2.5 py-1 rounded transition-colors"
+              :class="mode === 'visual' ? 'bg-wp-blue text-white font-medium shadow-xs' : 'text-gray-600 hover:text-gray-900'"
+            >
+              Visual
+            </button>
+            <button
+              type="button"
+              @click="setMode('code')"
+              class="px-2.5 py-1 rounded transition-colors"
+              :class="mode === 'code' ? 'bg-wp-blue text-white font-medium shadow-xs' : 'text-gray-600 hover:text-gray-900'"
+            >
+              Code (HTML)
+            </button>
+          </div>
         </div>
 
-        <!-- Mode Toggle: Visual vs Code -->
-        <div class="flex items-center space-x-1 border border-gray-300 rounded bg-white p-0.5 text-xs">
+        <!-- ROW 2: Advanced Formatting (The Kitchen Sink) -->
+        <div v-show="showKitchenSink" class="px-3 py-1 flex items-center flex-wrap gap-1 text-gray-700 bg-gray-50/70">
+          
+          <!-- 1. Strikethrough (ABC) -->
           <button
             type="button"
-            @click="mode = 'visual'"
-            class="px-2.5 py-1 rounded transition-colors"
-            :class="mode === 'visual' ? 'bg-wp-blue text-white font-medium' : 'text-gray-600 hover:text-gray-900'"
+            @mousedown.prevent
+            @click="handleStrikethrough"
+            title="Strikethrough (Shift+Alt+D)"
+            class="w-7 h-7 flex items-center justify-center rounded hover:bg-gray-200 transition-colors"
           >
-            Visual
+            <span class="font-bold text-[11px] tracking-tighter line-through font-sans">ABC</span>
           </button>
+
+          <!-- 2. Horizontal Line (—) -->
           <button
             type="button"
-            @click="mode = 'code'"
-            class="px-2.5 py-1 rounded transition-colors"
-            :class="mode === 'code' ? 'bg-wp-blue text-white font-medium' : 'text-gray-600 hover:text-gray-900'"
+            @mousedown.prevent
+            @click="handleHorizontalRule"
+            title="Horizontal line"
+            class="w-7 h-7 flex items-center justify-center rounded hover:bg-gray-200 transition-colors"
           >
-            Code (HTML)
+            <Minus class="w-4 h-4 stroke-[3]" />
+          </button>
+
+          <!-- 3. Text Color (A with Color Bar & Palette) -->
+          <div class="relative color-picker-dropdown">
+            <button
+              type="button"
+              @mousedown.prevent
+              @click="showColorPicker = !showColorPicker"
+              title="Text color"
+              class="h-7 px-1.5 flex items-center space-x-0.5 rounded hover:bg-gray-200 transition-colors"
+            >
+              <div class="flex flex-col items-center">
+                <span class="font-bold text-xs leading-none">A</span>
+                <span class="w-3.5 h-1 rounded-xs mt-0.5" :style="{ backgroundColor: selectedColor }"></span>
+              </div>
+              <span class="text-[8px] text-gray-500">▼</span>
+            </button>
+
+            <!-- Color Palette Dropdown -->
+            <div 
+              v-if="showColorPicker" 
+              class="absolute top-8 left-0 z-40 bg-white border border-gray-300 rounded shadow-xl p-2 w-44 grid grid-cols-6 gap-1.5"
+              @click.stop
+            >
+              <button
+                v-for="c in standardColors"
+                :key="c"
+                type="button"
+                @click="applyTextColor(c)"
+                class="w-5 h-5 rounded-xs border border-gray-200 hover:scale-110 transition-transform shadow-2xs"
+                :style="{ backgroundColor: c }"
+                :title="c"
+              ></button>
+            </div>
+          </div>
+
+          <!-- 4. Paste as Text (Clipboard T) -->
+          <button
+            type="button"
+            @mousedown.prevent
+            @click="pasteAsPlainText = !pasteAsPlainText"
+            title="Paste as text (Ctrl+Shift+V)"
+            class="h-7 px-1.5 flex items-center justify-center rounded border transition-colors relative"
+            :class="pasteAsPlainText ? 'bg-blue-100 border-blue-400 text-blue-800' : 'border-transparent hover:bg-gray-200'"
+          >
+            <ClipboardPaste class="w-4 h-4" />
+            <span class="absolute text-[7px] font-black top-2 left-3 bg-white px-0.5 rounded text-gray-900 leading-none">T</span>
+          </button>
+
+          <!-- 5. Clear Formatting (Eraser) -->
+          <button
+            type="button"
+            @mousedown.prevent
+            @click="handleClearFormatting"
+            title="Clear formatting"
+            class="w-7 h-7 flex items-center justify-center rounded hover:bg-gray-200 transition-colors"
+          >
+            <Eraser class="w-4 h-4 text-gray-700" />
+          </button>
+
+          <!-- 6. Special Character (Ω) -->
+          <div class="relative">
+            <button
+              type="button"
+              @click="showSpecialChars = !showSpecialChars"
+              title="Special character"
+              class="w-7 h-7 flex items-center justify-center rounded hover:bg-gray-200 transition-colors"
+            >
+              <span class="font-serif font-bold text-sm leading-none">Ω</span>
+            </button>
+
+            <!-- Special Characters Popover -->
+            <div
+              v-if="showSpecialChars"
+              class="absolute top-8 left-0 z-40 bg-white border border-gray-300 rounded shadow-xl p-2 w-56 grid grid-cols-8 gap-1 text-center select-none"
+              @click.stop
+            >
+              <button
+                v-for="char in specialCharacters"
+                :key="char"
+                type="button"
+                @click="insertSpecialChar(char)"
+                class="w-6 h-6 flex items-center justify-center text-xs rounded hover:bg-blue-100 hover:text-blue-900 transition-colors font-medium"
+              >
+                {{ char }}
+              </button>
+            </div>
+          </div>
+
+          <!-- 7. Decrease Indent (Outdent) -->
+          <button
+            type="button"
+            @mousedown.prevent
+            @click="handleOutdent"
+            title="Decrease indent"
+            class="w-7 h-7 flex items-center justify-center rounded hover:bg-gray-200 transition-colors"
+          >
+            <Outdent class="w-4 h-4" />
+          </button>
+
+          <!-- 8. Increase Indent (Indent) -->
+          <button
+            type="button"
+            @mousedown.prevent
+            @click="handleIndent"
+            title="Increase indent"
+            class="w-7 h-7 flex items-center justify-center rounded hover:bg-gray-200 transition-colors"
+          >
+            <Indent class="w-4 h-4" />
+          </button>
+
+          <!-- 9. Undo -->
+          <button
+            type="button"
+            @mousedown.prevent
+            @click="handleUndo"
+            title="Undo (Ctrl+Z)"
+            class="w-7 h-7 flex items-center justify-center rounded hover:bg-gray-200 transition-colors"
+          >
+            <Undo2 class="w-4 h-4" />
+          </button>
+
+          <!-- 10. Redo -->
+          <button
+            type="button"
+            @mousedown.prevent
+            @click="handleRedo"
+            title="Redo (Ctrl+Y)"
+            class="w-7 h-7 flex items-center justify-center rounded hover:bg-gray-200 transition-colors"
+          >
+            <Redo2 class="w-4 h-4" />
+          </button>
+
+          <!-- 11. Keyboard Shortcuts / Help (?) -->
+          <button
+            type="button"
+            @click="showHelpModal = true"
+            title="Keyboard Shortcuts (Shift+Alt+H)"
+            class="w-7 h-7 flex items-center justify-center rounded hover:bg-gray-200 transition-colors text-gray-500 hover:text-gray-900"
+          >
+            <HelpCircle class="w-4 h-4" />
+          </button>
+
+          <span class="w-[1px] h-4 bg-gray-300 mx-1"></span>
+
+          <!-- Clean Messy Tags Button -->
+          <button
+            type="button"
+            @click="cleanHtmlFormatting"
+            title="Rapikan HTML (Hapus tag span sampah bawaan Elementor/WP)"
+            class="p-1 rounded text-amber-600 hover:bg-amber-100 flex items-center space-x-1 text-xs px-1.5 ml-auto"
+          >
+            <Sparkles class="w-3.5 h-3.5" />
+            <span class="text-[11px] font-medium hidden sm:inline">Rapikan HTML</span>
           </button>
         </div>
       </div>
 
-      <!-- Textarea Editor -->
-      <div class="relative">
+      <!-- Editor Content Area -->
+      <div ref="editorContainerRef" class="relative min-h-[380px]">
+        <!-- VISUAL MODE: Rich WYSIWYG ContentEditable -->
+        <div
+          v-show="mode === 'visual'"
+          ref="visualEditorRef"
+          contenteditable="true"
+          @input="onVisualInput"
+          @focus="onVisualFocus"
+          @blur="onVisualBlur"
+          @paste="onVisualPaste"
+          @click="onVisualClick"
+          @keydown="onVisualKeydown"
+          @mouseup="saveCurrentEditorSelection"
+          @keyup="saveCurrentEditorSelection"
+          @scroll="updateOverlayPosition"
+          data-placeholder="Mulai tulis artikel atau konten seputar properti dan baja ringan Kencana di sini..."
+          class="wp-visual-editor w-full p-4 min-h-[380px] max-h-[650px] overflow-y-auto focus:outline-none text-gray-800 text-sm leading-relaxed"
+        ></div>
+
+        <!-- ==================================================== -->
+        <!-- 1. WORDPRESS INLINE LINK INPUT POPUP (User Screenshot) -->
+        <!-- ==================================================== -->
+        <div
+          v-if="inlineLinkMode === 'input' && inlineLinkPos && mode === 'visual'"
+          class="wp-inline-link-popup absolute z-30 bg-white border border-[#ccd0d4] rounded shadow-md p-2.5 flex flex-col gap-1.5 animate-in fade-in zoom-in-95 duration-100"
+          :style="{
+            top: inlineLinkPos.top + 'px',
+            left: inlineLinkPos.left + 'px',
+            width: '320px'
+          }"
+          @click.stop
+        >
+          <!-- Upward pointing beak / arrow pointing to the highlighted word -->
+          <div
+            class="wplink-arrow absolute -top-[6px] w-2.5 h-2.5 bg-white border-t border-l border-[#ccd0d4] transform rotate-45 pointer-events-none"
+            :style="{ left: (inlineLinkArrowPos || 24) + 'px' }"
+          ></div>
+
+          <!-- Label text from WordPress Classic Editor -->
+          <div class="text-[13px] text-[#3c434a] font-normal leading-tight select-none">
+            Paste URL or type to search
+          </div>
+
+          <!-- Input + Submit (↵) + Options (⚙) -->
+          <div class="flex items-center gap-1.5">
+            <input
+              ref="inlineInputRef"
+              v-model="inlineLinkUrl"
+              @keydown.enter.prevent="applyInlineLink"
+              @keydown.esc="closeInlineLink"
+              type="text"
+              class="flex-1 text-[13px] px-2.5 py-1 bg-white border border-[#2271b1] ring-1 ring-[#2271b1] rounded text-[#2c3338] focus:outline-none h-7"
+            />
+
+            <button
+              type="button"
+              @mousedown.prevent
+              @click.stop="applyInlineLink"
+              title="Apply"
+              class="w-7 h-7 flex items-center justify-center bg-[#2271b1] hover:bg-[#135e96] text-white rounded transition-colors shrink-0 cursor-pointer"
+            >
+              <CornerDownLeft class="w-3.5 h-3.5 stroke-[2.5]" />
+            </button>
+
+            <button
+              type="button"
+              @mousedown.prevent
+              @click.stop="openLinkModalFromInline"
+              title="Link options"
+              class="w-7 h-7 flex items-center justify-center text-[#50575e] hover:text-[#135e96] hover:bg-gray-100 rounded transition-colors shrink-0 cursor-pointer"
+            >
+              <Settings class="w-4 h-4" />
+            </button>
+          </div>
+        </div>
+
+        <!-- ==================================================== -->
+        <!-- 2. WORDPRESS INLINE LINK PILL PREVIEW (User Image 3) -->
+        <!-- ==================================================== -->
+        <div
+          v-if="inlineLinkMode === 'preview' && inlineLinkPos && mode === 'visual'"
+          class="wp-inline-link-popup absolute z-30 bg-white border border-[#ccd0d4] rounded shadow-md px-3 py-1.5 flex items-center space-x-2 text-xs select-none animate-in fade-in zoom-in-95 duration-100"
+          :style="{
+            top: inlineLinkPos.top + 'px',
+            left: inlineLinkPos.left + 'px'
+          }"
+          @click.stop
+        >
+          <!-- Upward pointing beak / arrow pointing to the active link -->
+          <div
+            class="wplink-arrow absolute -top-[6px] w-2.5 h-2.5 bg-white border-t border-l border-[#ccd0d4] transform rotate-45 pointer-events-none"
+            :style="{ left: (inlineLinkArrowPos || 24) + 'px' }"
+          ></div>
+
+          <a
+            :href="inlineLinkUrl"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-[#2271b1] hover:underline max-w-[210px] truncate flex items-center space-x-1 font-medium"
+            :title="inlineLinkUrl"
+          >
+            <span>{{ inlineLinkUrl }}</span>
+            <ExternalLink class="w-3 h-3 inline-block shrink-0 opacity-70" />
+          </a>
+
+          <div class="h-3.5 w-[1px] bg-gray-200 mx-0.5"></div>
+
+          <button
+            type="button"
+            @click="startEditingInlineLink"
+            title="Edit link"
+            class="text-[#50575e] hover:text-[#135e96] p-1 rounded hover:bg-gray-100 transition-colors"
+          >
+            <Pencil class="w-3.5 h-3.5" />
+          </button>
+
+          <button
+            type="button"
+            @click="removeActiveLink"
+            title="Remove link (Shift+Alt+S)"
+            class="text-[#50575e] hover:text-red-600 p-1 rounded hover:bg-gray-100 transition-colors"
+          >
+            <Link2Off class="w-3.5 h-3.5" />
+          </button>
+        </div>
+
+        <!-- ==================================================== -->
+        <!-- 3. INTERACTIVE IMAGE RESIZER & TOOLBAR OVERLAY      -->
+        <!-- ==================================================== -->
+        <div
+          v-if="overlayBox && mode === 'visual'"
+          class="absolute pointer-events-none z-20"
+          :style="{
+            top: overlayBox.top + 'px',
+            left: overlayBox.left + 'px',
+            width: overlayBox.width + 'px',
+            height: overlayBox.height + 'px'
+          }"
+        >
+          <div class="absolute inset-0 border-2 border-[#2271b1] pointer-events-none shadow-xs"></div>
+
+          <div 
+            class="image-overlay-toolbar absolute pointer-events-auto bg-slate-900 text-white shadow-2xl rounded-lg px-2.5 py-1.5 flex items-center flex-wrap gap-2 z-30 text-xs select-none border border-slate-700 animate-in fade-in zoom-in-95 duration-100"
+            :style="{
+              bottom: overlayBox.top > 60 ? 'auto' : '-45px',
+              top: overlayBox.top > 60 ? '-45px' : 'auto',
+              left: '50%',
+              transform: 'translateX(-50%)',
+              whiteSpace: 'nowrap'
+            }"
+            @click.stop
+          >
+            <div class="flex items-center space-x-1 border-r border-slate-700 pr-2">
+              <span class="text-[10px] text-slate-400 font-semibold uppercase mr-0.5">Ukuran:</span>
+              <button
+                v-for="p in [25, 50, 75, 100]"
+                :key="p"
+                type="button"
+                @click="applyImageWidthPreset(p)"
+                class="px-2 py-0.5 rounded text-[11px] font-bold transition-all"
+                :class="currentWidthPct === p ? 'bg-blue-600 text-white shadow-xs' : 'bg-slate-800 hover:bg-slate-700 text-slate-200'"
+              >
+                {{ p }}%
+              </button>
+            </div>
+
+            <div class="flex items-center space-x-1 border-r border-slate-700 pr-2">
+              <input
+                type="number"
+                :value="customWidthPx"
+                @change="applyImageWidthPx(Number(($event.target as HTMLInputElement).value))"
+                class="w-14 px-1 py-0.5 text-[11px] bg-slate-800 border border-slate-700 rounded text-center text-white focus:outline-none focus:border-blue-500 font-mono font-medium"
+                min="50"
+                max="1600"
+                step="10"
+              />
+              <span class="text-[10px] text-slate-400">px</span>
+            </div>
+
+            <div class="flex items-center space-x-0.5 border-r border-slate-700 pr-2">
+              <button
+                type="button"
+                @click="applyImageAlign('left')"
+                title="Rata Kiri"
+                class="p-1 rounded hover:bg-slate-800 text-slate-300 hover:text-white transition-colors"
+              >
+                <AlignLeft class="w-3.5 h-3.5" />
+              </button>
+              <button
+                type="button"
+                @click="applyImageAlign('center')"
+                title="Rata Tengah"
+                class="p-1 rounded hover:bg-slate-800 text-slate-300 hover:text-white transition-colors"
+              >
+                <AlignCenter class="w-3.5 h-3.5" />
+              </button>
+              <button
+                type="button"
+                @click="applyImageAlign('right')"
+                title="Rata Kanan"
+                class="p-1 rounded hover:bg-slate-800 text-slate-300 hover:text-white transition-colors"
+              >
+                <AlignRight class="w-3.5 h-3.5" />
+              </button>
+            </div>
+
+            <button
+              type="button"
+              @click="deleteSelectedImage"
+              title="Hapus Gambar"
+              class="p-1 rounded hover:bg-rose-600/80 text-rose-400 hover:text-white transition-colors"
+            >
+              <Trash2 class="w-3.5 h-3.5" />
+            </button>
+
+            <button
+              type="button"
+              @click="deselectImage"
+              title="Tutup / Selesai"
+              class="p-1 rounded hover:bg-slate-800 text-slate-400 hover:text-white transition-colors"
+            >
+              <X class="w-3.5 h-3.5" />
+            </button>
+          </div>
+
+          <!-- 4 Corner Interactive Drag Handles -->
+          <div 
+            @mousedown="startResize($event, 'nw')"
+            title="Tarik untuk mengubah ukuran"
+            class="absolute -top-2 -left-2 w-4 h-4 bg-white border-2 border-[#2271b1] rounded-xs pointer-events-auto cursor-nwse-resize shadow-md hover:scale-125 transition-transform"
+          ></div>
+
+          <div 
+            @mousedown="startResize($event, 'ne')"
+            title="Tarik untuk mengubah ukuran"
+            class="absolute -top-2 -right-2 w-4 h-4 bg-white border-2 border-[#2271b1] rounded-xs pointer-events-auto cursor-nesw-resize shadow-md hover:scale-125 transition-transform"
+          ></div>
+
+          <div 
+            @mousedown="startResize($event, 'sw')"
+            title="Tarik untuk mengubah ukuran"
+            class="absolute -bottom-2 -left-2 w-4 h-4 bg-white border-2 border-[#2271b1] rounded-xs pointer-events-auto cursor-nesw-resize shadow-md hover:scale-125 transition-transform"
+          ></div>
+
+          <div 
+            @mousedown="startResize($event, 'se')"
+            title="Tarik untuk mengubah ukuran"
+            class="absolute -bottom-2 -right-2 w-4 h-4 bg-white border-2 border-[#2271b1] rounded-xs pointer-events-auto cursor-nwse-resize shadow-md hover:scale-125 transition-transform ring-2 ring-blue-400/50"
+          ></div>
+        </div>
+
+        <!-- CODE (HTML) MODE: Monospace Raw Code Textarea -->
         <textarea
+          v-show="mode === 'code'"
           ref="textareaRef"
           :value="content"
-          @input="emit('update:content', ($event.target as HTMLTextAreaElement).value)"
+          @input="onCodeInput"
           rows="16"
-          placeholder="Mulai tulis artikel atau konten seputar properti dan baja ringan Kencana di sini..."
-          class="w-full p-4 text-sm font-sans focus:outline-none resize-y min-h-[320px] leading-relaxed text-gray-800"
-          :class="{ 'font-mono text-xs bg-slate-900 text-slate-100 selection:bg-blue-600': mode === 'code' }"
+          placeholder="Tulis kode HTML artikel di sini..."
+          class="w-full p-4 font-mono text-xs bg-slate-900 text-slate-100 selection:bg-blue-600 focus:outline-none resize-y min-h-[380px] leading-relaxed block"
         ></textarea>
       </div>
 
@@ -336,5 +1978,434 @@ const addFormModal = () => {
         </div>
       </div>
     </div>
+
+    <!-- ==================================================== -->
+    <!-- 4. FULL INSERT/EDIT LINK MODAL (User Image 2)        -->
+    <!-- ==================================================== -->
+    <div 
+      v-if="showLinkModal" 
+      class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs select-none"
+      @click.self="showLinkModal = false"
+    >
+      <div class="bg-white rounded-md shadow-2xl max-w-lg w-full overflow-hidden border border-gray-300 animate-in fade-in zoom-in-95 duration-150">
+        <div class="bg-gray-100/80 px-4 py-2.5 border-b border-gray-200 flex items-center justify-between">
+          <h3 class="font-bold text-gray-800 text-sm">Insert/edit link</h3>
+          <button 
+            type="button"
+            @click="showLinkModal = false" 
+            class="text-gray-400 hover:text-gray-700 p-1 rounded transition-colors"
+          >
+            <X class="w-4 h-4" />
+          </button>
+        </div>
+
+        <div class="p-5 space-y-4 text-xs">
+          <div class="text-gray-600 font-medium">Enter the destination URL</div>
+
+          <div class="grid grid-cols-4 items-center gap-3">
+            <label class="col-span-1 text-right font-medium text-gray-600">URL</label>
+            <div class="col-span-3">
+              <input
+                v-model="linkModalData.url"
+                type="text"
+                placeholder="https://"
+                class="w-full text-xs px-2.5 py-1.5 bg-white border border-gray-300 rounded focus:outline-none focus:border-wp-blue"
+              />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-4 items-center gap-3">
+            <label class="col-span-1 text-right font-medium text-gray-600">Link Text</label>
+            <div class="col-span-3">
+              <input
+                v-model="linkModalData.text"
+                type="text"
+                placeholder="material rangka atap"
+                class="w-full text-xs px-2.5 py-1.5 bg-white border border-gray-300 rounded focus:outline-none focus:border-wp-blue"
+              />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-4 items-center gap-3">
+            <div class="col-span-1"></div>
+            <div class="col-span-3">
+              <label class="inline-flex items-center space-x-2 text-gray-700 cursor-pointer">
+                <input
+                  v-model="linkModalData.openInNewTab"
+                  type="checkbox"
+                  class="rounded border-gray-300 text-wp-blue focus:ring-wp-blue w-3.5 h-3.5"
+                />
+                <span class="text-xs">Open link in a new tab</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="pt-3 border-t border-gray-200">
+            <div class="font-medium text-gray-700 mb-2">Or link to existing content</div>
+
+            <div class="grid grid-cols-4 items-center gap-3 mb-2.5">
+              <label class="col-span-1 text-right font-medium text-gray-600">Search</label>
+              <div class="col-span-3 relative">
+                <input
+                  v-model="linkSearchQuery"
+                  type="text"
+                  placeholder="Search articles..."
+                  class="w-full text-xs px-2.5 py-1.5 pr-8 bg-white border border-gray-300 rounded focus:outline-none focus:border-wp-blue"
+                />
+                <Search class="w-3.5 h-3.5 text-gray-400 absolute right-2.5 top-2.5 pointer-events-none" />
+              </div>
+            </div>
+
+            <div class="border border-gray-300 rounded max-h-48 overflow-y-auto divide-y divide-gray-100 bg-white shadow-inner">
+              <div
+                v-for="p in filteredExistingPosts"
+                :key="p.id"
+                @click="selectExistingPost(p)"
+                class="p-2 text-xs hover:bg-blue-50 cursor-pointer flex items-center justify-between transition-colors"
+                :class="{ 'bg-blue-100/70 font-semibold text-blue-950': linkModalData.url.includes(p.slug) }"
+              >
+                <span class="truncate pr-2 text-gray-800">{{ p.title }}</span>
+                <span class="text-[10px] text-gray-400 shrink-0 font-mono">{{ (p.date || '').split(' at')[0] }}</span>
+              </div>
+              <div v-if="filteredExistingPosts.length === 0" class="p-3 text-center text-gray-400 text-xs italic">
+                No matching posts found.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-gray-50 px-4 py-2.5 border-t border-gray-200 flex items-center justify-between">
+          <button
+            type="button"
+            @click="showLinkModal = false"
+            class="wp-btn py-1 px-3 text-xs"
+          >
+            Cancel
+          </button>
+          <button
+            type="button"
+            @click="applyModalLink"
+            class="wp-btn-primary py-1 px-4 text-xs font-semibold"
+          >
+            {{ activeLinkElement ? 'Update' : 'Add Link' }}
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================================================== -->
+    <!-- 5. KEYBOARD SHORTCUTS / HELP MODAL (?)               -->
+    <!-- ==================================================== -->
+    <div
+      v-if="showHelpModal"
+      class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs select-none"
+      @click.self="showHelpModal = false"
+    >
+      <div class="bg-white rounded-md shadow-2xl max-w-md w-full overflow-hidden border border-gray-300 animate-in fade-in zoom-in-95 duration-150">
+        <div class="bg-gray-100/80 px-4 py-2.5 border-b border-gray-200 flex items-center justify-between">
+          <h3 class="font-bold text-gray-800 text-sm flex items-center space-x-1.5">
+            <HelpCircle class="w-4 h-4 text-wp-blue" />
+            <span>Keyboard Shortcuts</span>
+          </h3>
+          <button 
+            type="button"
+            @click="showHelpModal = false" 
+            class="text-gray-400 hover:text-gray-700 p-1 rounded transition-colors"
+          >
+            <X class="w-4 h-4" />
+          </button>
+        </div>
+
+        <div class="p-4 text-xs max-h-[70vh] overflow-y-auto space-y-3">
+          <div>
+            <h4 class="font-semibold text-gray-700 mb-1.5 text-[11px] uppercase tracking-wider">Default Shortcuts</h4>
+            <div class="space-y-1">
+              <div class="flex justify-between py-1 border-b border-gray-100">
+                <span class="text-gray-600">Bold</span>
+                <kbd class="px-1.5 py-0.5 bg-gray-100 border border-gray-300 rounded text-[11px] font-mono">Ctrl + B</kbd>
+              </div>
+              <div class="flex justify-between py-1 border-b border-gray-100">
+                <span class="text-gray-600">Italic</span>
+                <kbd class="px-1.5 py-0.5 bg-gray-100 border border-gray-300 rounded text-[11px] font-mono">Ctrl + I</kbd>
+              </div>
+              <div class="flex justify-between py-1 border-b border-gray-100">
+                <span class="text-gray-600">Insert/edit link</span>
+                <kbd class="px-1.5 py-0.5 bg-gray-100 border border-gray-300 rounded text-[11px] font-mono">Ctrl + K</kbd>
+              </div>
+              <div class="flex justify-between py-1 border-b border-gray-100">
+                <span class="text-gray-600">Undo</span>
+                <kbd class="px-1.5 py-0.5 bg-gray-100 border border-gray-300 rounded text-[11px] font-mono">Ctrl + Z</kbd>
+              </div>
+              <div class="flex justify-between py-1 border-b border-gray-100">
+                <span class="text-gray-600">Redo</span>
+                <kbd class="px-1.5 py-0.5 bg-gray-100 border border-gray-300 rounded text-[11px] font-mono">Ctrl + Y</kbd>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <h4 class="font-semibold text-gray-700 mb-1.5 text-[11px] uppercase tracking-wider">Headings & Formatting</h4>
+            <div class="space-y-1">
+              <div class="flex justify-between py-1 border-b border-gray-100">
+                <span class="text-gray-600">Heading 1 to 6</span>
+                <kbd class="px-1.5 py-0.5 bg-gray-100 border border-gray-300 rounded text-[11px] font-mono">Shift + Alt + 1-6</kbd>
+              </div>
+              <div class="flex justify-between py-1 border-b border-gray-100">
+                <span class="text-gray-600">Paragraph</span>
+                <kbd class="px-1.5 py-0.5 bg-gray-100 border border-gray-300 rounded text-[11px] font-mono">Shift + Alt + 7</kbd>
+              </div>
+              <div class="flex justify-between py-1 border-b border-gray-100">
+                <span class="text-gray-600">Align Left / Center / Right</span>
+                <kbd class="px-1.5 py-0.5 bg-gray-100 border border-gray-300 rounded text-[11px] font-mono">Shift + Alt + L/C/R</kbd>
+              </div>
+              <div class="flex justify-between py-1 border-b border-gray-100">
+                <span class="text-gray-600">Toolbar Toggle</span>
+                <kbd class="px-1.5 py-0.5 bg-gray-100 border border-gray-300 rounded text-[11px] font-mono">Shift + Alt + Z</kbd>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-gray-50 px-4 py-2.5 border-t border-gray-200 text-right">
+          <button
+            type="button"
+            @click="showHelpModal = false"
+            class="wp-btn py-1 px-4 text-xs font-semibold"
+          >
+            Close
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. WORDPRESS ADD MEDIA MODAL -->
+    <MediaModal
+      :show="showMediaModal"
+      @close="showMediaModal = false"
+      @insert="handleInsertMedia"
+    />
   </div>
 </template>
+
+<style scoped>
+/* Rich WYSIWYG Visual Editor Styling */
+.wp-visual-editor {
+  word-break: break-word;
+}
+
+.wp-visual-editor:empty:before {
+  content: attr(data-placeholder);
+  color: #9ca3af;
+  pointer-events: none;
+}
+
+.wp-visual-editor :deep(p) {
+  margin-bottom: 1rem;
+  line-height: 1.75;
+  color: #374151;
+}
+
+.wp-visual-editor :deep(h1) {
+  font-size: 1.75rem;
+  font-weight: 700;
+  margin-top: 1.5rem;
+  margin-bottom: 0.75rem;
+  color: #111827;
+}
+
+.wp-visual-editor :deep(h2) {
+  font-size: 1.35rem;
+  font-weight: 700;
+  margin-top: 1.5rem;
+  margin-bottom: 0.75rem;
+  color: #111827;
+  border-bottom: 1px solid #e5e7eb;
+  padding-bottom: 0.35rem;
+}
+
+.wp-visual-editor :deep(h3) {
+  font-size: 1.15rem;
+  font-weight: 600;
+  margin-top: 1.25rem;
+  margin-bottom: 0.5rem;
+  color: #1f2937;
+}
+
+.wp-visual-editor :deep(h4) {
+  font-size: 1.05rem;
+  font-weight: 600;
+  margin-top: 1rem;
+  margin-bottom: 0.4rem;
+  color: #1f2937;
+}
+
+.wp-visual-editor :deep(h5),
+.wp-visual-editor :deep(h6) {
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin-top: 0.75rem;
+  margin-bottom: 0.3rem;
+  color: #374151;
+}
+
+.wp-visual-editor :deep(pre) {
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 4px;
+  padding: 0.75rem 1rem;
+  font-family: monospace;
+  font-size: 0.85em;
+  color: #334155;
+  margin: 1rem 0;
+  overflow-x: auto;
+}
+
+.wp-visual-editor :deep(ul) {
+  list-style-type: disc;
+  margin-left: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.wp-visual-editor :deep(ol) {
+  list-style-type: decimal;
+  margin-left: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.wp-visual-editor :deep(li) {
+  margin-bottom: 0.35rem;
+  line-height: 1.6;
+}
+
+.wp-visual-editor :deep(blockquote) {
+  border-left: 4px solid #2271b1;
+  padding-left: 1rem;
+  margin: 1rem 0;
+  font-style: italic;
+  color: #4b5563;
+  background-color: #f8fafc;
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+  border-radius: 0 4px 4px 0;
+}
+
+.wp-visual-editor :deep(a) {
+  color: #2271b1;
+  text-decoration: underline;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.wp-visual-editor :deep(a:hover) {
+  color: #135e96;
+}
+
+/* Active / Temporary Link Selection (WordPress Classic Editor style) */
+.wp-visual-editor :deep(.wp-link-temp-highlight),
+.wp-visual-editor :deep(.wp-active-link-editing) {
+  background-color: #cce5ff !important;
+  color: #0073aa !important;
+  text-decoration: underline !important;
+  border-radius: 2px !important;
+  padding: 0 2px !important;
+  box-shadow: 0 0 0 1px rgba(0, 115, 170, 0.3) !important;
+  display: inline !important;
+}
+
+.wp-visual-editor :deep(hr) {
+  border: none;
+  border-top: 1px solid #e5e7eb;
+  margin: 1.5rem 0;
+}
+
+.wp-visual-editor :deep(del) {
+  text-decoration: line-through;
+  color: #6b7280;
+}
+
+/* Image Interactions */
+.wp-visual-editor :deep(img) {
+  max-width: 100%;
+  height: auto;
+  border-radius: 6px;
+  margin: 1rem 0;
+  display: block;
+  cursor: pointer;
+  transition: outline 0.15s ease, box-shadow 0.15s ease;
+  user-select: none;
+}
+
+.wp-visual-editor :deep(img:hover) {
+  outline: 2px dashed #3b82f6;
+  outline-offset: 2px;
+}
+
+.wp-visual-editor :deep(img.is-selected) {
+  outline: 2px solid #2271b1 !important;
+  outline-offset: 2px;
+}
+
+.wp-visual-editor :deep(code) {
+  background-color: #f1f5f9;
+  color: #db2777;
+  padding: 0.15rem 0.35rem;
+  border-radius: 4px;
+  font-family: monospace;
+  font-size: 0.875em;
+}
+
+.wp-visual-editor :deep(strong),
+.wp-visual-editor :deep(b) {
+  font-weight: 700;
+  color: #111827;
+}
+
+.wp-visual-editor :deep(em),
+.wp-visual-editor :deep(i) {
+  font-style: italic;
+}
+
+/* WordPress Classic Image Alignments & Captions (Matches Screenshot) */
+.wp-visual-editor :deep(.aligncenter) {
+  display: block !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  text-align: center !important;
+}
+
+.wp-visual-editor :deep(.alignleft) {
+  float: left !important;
+  margin-right: 1.5rem !important;
+  margin-bottom: 0.75rem !important;
+}
+
+.wp-visual-editor :deep(.alignright) {
+  float: right !important;
+  margin-left: 1.5rem !important;
+  margin-bottom: 0.75rem !important;
+}
+
+.wp-visual-editor :deep(.alignnone) {
+  margin: 1rem 0 !important;
+}
+
+.wp-visual-editor :deep(.wp-caption) {
+  max-width: 100%;
+  margin: 1.5rem auto;
+  clear: both;
+}
+
+.wp-visual-editor :deep(.wp-caption img) {
+  margin: 0 auto;
+}
+
+.wp-visual-editor :deep(.wp-caption-text) {
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  color: #64748b;
+  text-align: center;
+  margin-top: 0.5rem;
+  margin-bottom: 0.5rem;
+  font-style: italic;
+}
+</style>

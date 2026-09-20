@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { ref } from 'vue'
-import { ChevronDown, ChevronUp, Plus } from 'lucide-vue-next'
+import { ref, computed } from 'vue'
+import { ChevronDown, ChevronUp } from 'lucide-vue-next'
 import { usePostStore } from '../../../stores/postStore'
 
 const props = defineProps<{
@@ -18,6 +18,20 @@ const activeTab = ref<'all' | 'most_used'>('all')
 // Add new category inline form
 const showAddCategory = ref(false)
 const newCategoryName = ref('')
+const newCategoryParent = ref<number | null>(null)
+
+// Sorted categories for display
+const allCategoriesSorted = computed(() => {
+  return [...postStore.categories].sort((a, b) => a.name.localeCompare(b.name))
+})
+
+const mostUsedCategories = computed(() => {
+  return [...postStore.categories].sort((a, b) => (b.count || 0) - (a.count || 0)).slice(0, 10)
+})
+
+const displayedCategories = computed(() => {
+  return activeTab.value === 'all' ? allCategoriesSorted.value : mostUsedCategories.value
+})
 
 const toggleCategory = (catName: string) => {
   const current = [...props.selectedCategories]
@@ -33,14 +47,18 @@ const toggleCategory = (catName: string) => {
 const addNewCategory = () => {
   if (!newCategoryName.value.trim()) return
   const name = newCategoryName.value.trim()
-  const slug = name.toLowerCase().replace(/\s+/g, '-')
+  const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '')
 
   if (!postStore.categories.some(c => c.name.toLowerCase() === name.toLowerCase())) {
     postStore.categories.push({
       id: Date.now(),
       name,
       slug,
-      count: 1
+      parent: newCategoryParent.value,
+      count: 1,
+      seoScore: 'poor',
+      readabilityScore: 'na',
+      cornerstone: false
     })
   }
 
@@ -49,87 +67,106 @@ const addNewCategory = () => {
   }
 
   newCategoryName.value = ''
+  newCategoryParent.value = null
   showAddCategory.value = false
 }
 </script>
 
 <template>
-  <div class="wp-postbox bg-white border border-wp-border rounded shadow-xs mb-4">
-    <div 
+  <div class="bg-white border border-[#c3c4c7] rounded-[3px] shadow-xs mb-4">
+    <!-- Header -->
+    <div
       @click="isOpen = !isOpen"
-      class="wp-postbox-header flex items-center justify-between px-3.5 py-2.5 bg-gray-50 border-b border-wp-border cursor-pointer select-none"
+      class="flex items-center justify-between px-3.5 py-2.5 bg-white border-b border-[#c3c4c7] cursor-pointer select-none"
     >
-      <span class="font-semibold text-xs text-gray-800">Categories</span>
+      <span class="font-semibold text-[13px] text-[#1d2327]">Categories</span>
       <button type="button" class="text-gray-500 hover:text-gray-800">
-        <ChevronUp v-if="isOpen" class="w-3.5 h-3.5" />
-        <ChevronDown v-else class="w-3.5 h-3.5" />
+        <ChevronUp v-if="isOpen" class="w-4 h-4 text-[#50575e]" />
+        <ChevronDown v-else class="w-4 h-4 text-[#50575e]" />
       </button>
     </div>
 
-    <div v-show="isOpen" class="p-3 text-xs space-y-3">
+    <!-- Body -->
+    <div v-show="isOpen" class="p-3.5 text-[13px] space-y-3">
       <!-- Tabs: All Categories vs Most Used -->
-      <div class="flex border-b border-gray-200 text-xs">
-        <button 
-          type="button" 
+      <div class="flex border-b border-[#dcdcde] text-[13px] -mb-1">
+        <button
+          type="button"
           @click="activeTab = 'all'"
-          class="px-2 py-1 border-b-2 font-medium transition-colors cursor-pointer"
-          :class="activeTab === 'all' ? 'border-wp-blue text-wp-blue' : 'border-transparent text-gray-500 hover:text-gray-700'"
+          class="px-2.5 py-1.5 border-b-2 font-normal transition-colors cursor-pointer"
+          :class="activeTab === 'all' ? 'border-[#2271b1] text-[#2271b1] font-semibold' : 'border-transparent text-[#50575e] hover:text-[#1d2327]'"
         >
           All Categories
         </button>
-        <button 
-          type="button" 
+        <button
+          type="button"
           @click="activeTab = 'most_used'"
-          class="px-2 py-1 border-b-2 font-medium transition-colors cursor-pointer"
-          :class="activeTab === 'most_used' ? 'border-wp-blue text-wp-blue' : 'border-transparent text-gray-500 hover:text-gray-700'"
+          class="px-2.5 py-1.5 border-b-2 font-normal transition-colors cursor-pointer"
+          :class="activeTab === 'most_used' ? 'border-[#2271b1] text-[#2271b1] font-semibold' : 'border-transparent text-[#50575e] hover:text-[#1d2327]'"
         >
           Most Used
         </button>
       </div>
 
-      <!-- Categories Checkbox List -->
-      <div class="max-h-36 overflow-y-auto space-y-1.5 pr-1 border border-gray-100 p-2 rounded bg-gray-50/50">
-        <div 
-          v-for="cat in postStore.categories" 
-          :key="cat.id" 
-          class="flex items-center space-x-2 text-gray-700 hover:text-gray-900"
+      <!-- Categories Checkbox List Container -->
+      <div class="border border-[#dcdcde] rounded-[3px] bg-[#fdfdfd] p-3 max-h-[175px] overflow-y-auto space-y-2">
+        <div
+          v-for="cat in displayedCategories"
+          :key="cat.id"
+          class="flex items-center gap-2 text-[#2c3338] hover:text-[#1d2327]"
         >
-          <input 
-            type="checkbox" 
+          <input
+            type="checkbox"
             :id="`cat-${cat.id}`"
             :checked="selectedCategories.includes(cat.name)"
             @change="toggleCategory(cat.name)"
-            class="rounded border-gray-300 text-wp-blue focus:ring-wp-blue cursor-pointer"
+            class="rounded-xs border-[#8c8f94] text-[#2271b1] focus:ring-0 w-4 h-4 cursor-pointer"
           />
-          <label :for="`cat-${cat.id}`" class="cursor-pointer select-none text-[12px] flex-1">
+          <label :for="`cat-${cat.id}`" class="cursor-pointer select-none text-[13px] flex-1 leading-snug">
             {{ cat.name }}
           </label>
         </div>
       </div>
 
-      <!-- Inline Add Category -->
+      <!-- + Add New Category Link & Form -->
       <div>
-        <button 
-          type="button" 
+        <button
+          type="button"
           @click="showAddCategory = !showAddCategory"
-          class="text-[#2271b1] hover:underline flex items-center space-x-1 text-xs cursor-pointer"
+          class="text-[#2271b1] hover:underline flex items-center gap-1 text-[13px] cursor-pointer"
         >
-          <Plus class="w-3 h-3" />
-          <span>+ Add New Category</span>
+          <span>+ + Add New Category</span>
         </button>
 
-        <div v-if="showAddCategory" class="mt-2 space-y-2 p-2 bg-gray-50 border border-gray-200 rounded">
-          <input 
-            type="text" 
-            v-model="newCategoryName" 
-            placeholder="New Category Name"
-            class="wp-input text-xs py-1"
-            @keyup.enter="addNewCategory"
-          />
-          <button 
-            type="button" 
+        <div v-if="showAddCategory" class="mt-2.5 space-y-2.5 p-3 bg-[#f6f7f7] border border-[#dcdcde] rounded-[3px]">
+          <div>
+            <label class="block text-xs font-medium text-[#1d2327] mb-1">New Category Name</label>
+            <input
+              type="text"
+              v-model="newCategoryName"
+              placeholder="e.g. Inovasi Material"
+              class="w-full border border-[#8c8f94] rounded-[3px] px-2 py-1 text-xs bg-white text-[#2c3338] outline-none focus:border-[#2271b1]"
+              @keyup.enter="addNewCategory"
+            />
+          </div>
+
+          <div>
+            <label class="block text-xs font-medium text-[#1d2327] mb-1">Parent Category</label>
+            <select
+              v-model="newCategoryParent"
+              class="w-full border border-[#8c8f94] rounded-[3px] px-2 py-1 text-xs bg-white text-[#2c3338] outline-none focus:border-[#2271b1]"
+            >
+              <option :value="null">— Parent Category —</option>
+              <option v-for="c in postStore.categories" :key="c.id" :value="c.id">
+                {{ c.name }}
+              </option>
+            </select>
+          </div>
+
+          <button
+            type="button"
             @click="addNewCategory"
-            class="wp-btn text-xs py-1 cursor-pointer"
+            class="bg-[#f6f7f7] hover:bg-[#f0f0f1] text-[#2271b1] border border-[#2271b1] text-xs px-3 py-1 rounded-[3px] cursor-pointer"
           >
             Add New Category
           </button>

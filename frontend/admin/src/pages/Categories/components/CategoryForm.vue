@@ -1,61 +1,159 @@
 <script setup lang="ts">
+import { ref } from 'vue'
+import type { Category } from '../types/category.types'
+
 defineProps<{
   name: string
   slug: string
+  parent: number | null
   description: string
+  colorBg: string
+  colorText: string
+  categories: Category[]
 }>()
 
 const emit = defineEmits<{
   (e: 'update:name', val: string): void
   (e: 'update:slug', val: string): void
+  (e: 'update:parent', val: number | null): void
   (e: 'update:description', val: string): void
+  (e: 'update:colorBg', val: string): void
+  (e: 'update:colorText', val: string): void
   (e: 'submit'): void
 }>()
+
+const colorBgInput = ref<HTMLInputElement | null>(null)
+const colorTextInput = ref<HTMLInputElement | null>(null)
 </script>
 
 <template>
-  <div class="space-y-3 bg-white p-4 border border-wp-border rounded shadow-xs text-xs">
-    <h2 class="text-sm font-semibold text-gray-800 pb-2 border-b border-gray-100">Add New Category</h2>
-    <div class="space-y-1">
-      <label class="font-semibold text-gray-700">Name</label>
-      <input 
-        type="text" 
+  <form @submit.prevent="emit('submit')" class="space-y-4">
+    <h2 class="text-[14px] font-semibold text-[#1d2327]">Add Category</h2>
+
+    <!-- Name -->
+    <div>
+      <label for="cat-name" class="block text-[13px] font-medium text-[#1d2327] mb-1">Name</label>
+      <input
+        id="cat-name"
+        type="text"
         :value="name"
         @input="emit('update:name', ($event.target as HTMLInputElement).value)"
-        placeholder="e.g. Perumahan Mewah" 
-        class="wp-input text-xs" 
+        class="w-full border border-[#8c8f94] rounded-[4px] px-2.5 py-1 text-[13px] bg-white text-[#2c3338] focus:border-[#2271b1] focus:ring-1 focus:ring-[#2271b1] outline-none"
       />
-      <p class="text-[11px] text-gray-400">The name is how it appears on your site.</p>
+      <p class="text-[12px] text-[#646970] mt-1">The name is how it appears on your site.</p>
     </div>
 
-    <div class="space-y-1">
-      <label class="font-semibold text-gray-700">Slug</label>
-      <input 
-        type="text" 
+    <!-- Slug -->
+    <div>
+      <label for="cat-slug" class="block text-[13px] font-medium text-[#1d2327] mb-1">Slug</label>
+      <input
+        id="cat-slug"
+        type="text"
         :value="slug"
         @input="emit('update:slug', ($event.target as HTMLInputElement).value)"
-        placeholder="perumahan-mewah" 
-        class="wp-input text-xs font-mono" 
+        class="w-full border border-[#8c8f94] rounded-[4px] px-2.5 py-1 text-[13px] bg-white text-[#2c3338] focus:border-[#2271b1] focus:ring-1 focus:ring-[#2271b1] outline-none"
       />
-      <p class="text-[11px] text-gray-400">The "slug" is the URL-friendly version of the name.</p>
+      <p class="text-[12px] text-[#646970] mt-1 leading-relaxed">
+        The “slug” is the URL-friendly version of the name. It is usually all lowercase and contains only letters, numbers, and hyphens.
+      </p>
     </div>
 
-    <div class="space-y-1">
-      <label class="font-semibold text-gray-700">Description</label>
-      <textarea 
+    <!-- Parent Category -->
+    <div>
+      <label for="cat-parent" class="block text-[13px] font-medium text-[#1d2327] mb-1">Parent Category</label>
+      <select
+        id="cat-parent"
+        :value="parent === null ? '' : parent"
+        @change="emit('update:parent', ($event.target as HTMLSelectElement).value ? Number(($event.target as HTMLSelectElement).value) : null)"
+        class="w-full border border-[#8c8f94] rounded-[4px] px-2.5 py-1.5 text-[13px] bg-white text-[#2c3338] focus:border-[#2271b1] focus:ring-1 focus:ring-[#2271b1] outline-none"
+      >
+        <option value="">None</option>
+        <option v-for="cat in categories" :key="cat.id" :value="cat.id">
+          {{ cat.name }}
+        </option>
+      </select>
+      <p class="text-[12px] text-[#646970] mt-1 leading-relaxed">
+        Categories, unlike tags, can have a hierarchy. You might have a Jazz category, and under that have children categories for Bebop and Big Band. Totally optional.
+      </p>
+    </div>
+
+    <!-- Description -->
+    <div>
+      <label for="cat-desc" class="block text-[13px] font-medium text-[#1d2327] mb-1">Description</label>
+      <textarea
+        id="cat-desc"
         :value="description"
         @input="emit('update:description', ($event.target as HTMLTextAreaElement).value)"
-        rows="3" 
-        class="wp-input text-xs"
+        rows="5"
+        class="w-full border border-[#8c8f94] rounded-[4px] px-2.5 py-1.5 text-[13px] bg-white text-[#2c3338] focus:border-[#2271b1] focus:ring-1 focus:ring-[#2271b1] outline-none"
       ></textarea>
+      <p class="text-[12px] text-[#646970] mt-1 leading-relaxed">
+        The description is not prominent by default; however, some themes may show it.
+      </p>
     </div>
 
-    <button 
-      type="button" 
-      @click="emit('submit')" 
-      class="wp-btn-primary py-1.5 px-4 text-xs font-semibold cursor-pointer"
-    >
-      Add New Category
-    </button>
-  </div>
+    <!-- Fancy category background -->
+    <div>
+      <label class="block text-[13px] font-medium text-[#1d2327] mb-1">Fancy category background</label>
+      <div class="flex items-center gap-2">
+        <button
+          type="button"
+          @click="colorBgInput?.click()"
+          class="w-6 h-6 border border-[#8c8f94] rounded-xs shadow-xs"
+          :style="{ backgroundColor: colorBg }"
+        ></button>
+        <button
+          type="button"
+          @click="colorBgInput?.click()"
+          class="bg-[#f6f7f7] hover:bg-[#f0f0f1] text-[#2271b1] border border-[#2271b1] text-xs px-2.5 py-1 rounded-[3px] font-normal cursor-pointer"
+        >
+          Select Color
+        </button>
+        <input
+          ref="colorBgInput"
+          type="color"
+          :value="colorBg"
+          @input="emit('update:colorBg', ($event.target as HTMLInputElement).value)"
+          class="hidden"
+        />
+      </div>
+    </div>
+
+    <!-- Fancy category text color -->
+    <div>
+      <label class="block text-[13px] font-medium text-[#1d2327] mb-1">Fancy category text color</label>
+      <div class="flex items-center gap-2">
+        <button
+          type="button"
+          @click="colorTextInput?.click()"
+          class="w-6 h-6 border border-[#8c8f94] rounded-xs shadow-xs"
+          :style="{ backgroundColor: colorText }"
+        ></button>
+        <button
+          type="button"
+          @click="colorTextInput?.click()"
+          class="bg-[#f6f7f7] hover:bg-[#f0f0f1] text-[#2271b1] border border-[#2271b1] text-xs px-2.5 py-1 rounded-[3px] font-normal cursor-pointer"
+        >
+          Select Color
+        </button>
+        <input
+          ref="colorTextInput"
+          type="color"
+          :value="colorText"
+          @input="emit('update:colorText', ($event.target as HTMLInputElement).value)"
+          class="hidden"
+        />
+      </div>
+    </div>
+
+    <!-- Submit Button -->
+    <div class="pt-1">
+      <button
+        type="submit"
+        class="bg-[#2271b1] hover:bg-[#135e96] text-white text-[13px] font-medium px-3.5 py-1.5 rounded-[3px] border border-[#2271b1] shadow-xs cursor-pointer"
+      >
+        Add Category
+      </button>
+    </div>
+  </form>
 </template>

@@ -34,25 +34,78 @@ class VerificationController extends Controller
 
     public function getArticles(Request $request): JsonResponse
     {
+        $articles = \App\Models\Article::latest('published_at')->get();
         return response()->json([
             'status' => 'success',
             'message' => 'Akses diizinkan: daftar artikel edukasi Kencana berhasil diambil.',
             'user' => $request->user()->name,
             'role' => $request->user()->getRoleName(),
-            'data' => [
-                ['id' => 1, 'title' => 'Cara Memilih Baja Ringan SNI Berkualitas', 'status' => 'published'],
-                ['id' => 2, 'title' => 'Keunggulan Rangka Atap Kencana Truss', 'status' => 'draft'],
-            ]
+            'total' => $articles->count(),
+            'data' => $articles
         ]);
     }
 
     public function createArticle(Request $request): JsonResponse
     {
+        $data = $request->all();
+
+        if (empty($data['title'])) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Judul artikel wajib diisi.'
+            ], 422);
+        }
+
+        if (empty($data['slug'])) {
+            $data['slug'] = \Illuminate\Support\Str::slug($data['title']);
+        }
+
+        // Ensure unique slug
+        $baseSlug = $data['slug'];
+        $count = 1;
+        while (\App\Models\Article::where('slug', $data['slug'])->exists()) {
+            $data['slug'] = "{$baseSlug}-{$count}";
+            $count++;
+        }
+
+        $status = strtolower($data['status'] ?? 'published');
+        $data['status'] = $status;
+
+        if (empty($data['published_at']) && $status === 'published') {
+            $data['published_at'] = now();
+        }
+        if (empty($data['date_published']) && !empty($data['published_at'])) {
+            $data['date_published'] = now()->translatedFormat('d F Y');
+        }
+        if (empty($data['author'])) {
+            $data['author'] = $request->user()?->name ?? 'Redaksi Kencana';
+        }
+        if (empty($data['read_time']) && !empty($data['content'])) {
+            $wordCount = str_word_count(strip_tags($data['content']));
+            $minutes = max(1, (int) ceil($wordCount / 200));
+            $data['read_time'] = "{$minutes} menit";
+        }
+
+        if (empty($data['excerpt']) && !empty($data['content'])) {
+            $clean = trim(preg_replace('/\s+/', ' ', strip_tags($data['content'])));
+            $data['excerpt'] = \Illuminate\Support\Str::limit($clean, 160);
+        }
+
+        if (empty($data['image']) && !empty($data['og_image'])) {
+            $data['image'] = $data['og_image'];
+        }
+        if (empty($data['og_image']) && !empty($data['image'])) {
+            $data['og_image'] = $data['image'];
+        }
+
+        $article = \App\Models\Article::create($data);
+
         return response()->json([
             'status' => 'success',
-            'message' => 'Akses diizinkan: artikel baru berhasil dibuat.',
-            'user' => $request->user()->name,
-            'role' => $request->user()->getRoleName(),
+            'message' => 'Akses diizinkan: artikel baru berhasil dibuat dan disimpan ke database.',
+            'user' => $request->user()?->name ?? 'Admin',
+            'role' => method_exists($request->user(), 'getRoleName') ? $request->user()->getRoleName() : 'admin',
+            'data' => $article
         ], 201);
     }
 

@@ -7,10 +7,12 @@ const props = withDefaults(
     seoTitle: string
     metaDescription: string
     slug: string
+    featuredImage?: string
     domain?: string
   }>(),
   {
-    domain: 'https://kencana.id'
+    featuredImage: '',
+    domain: 'https://kencanaindonesia.co.id'
   }
 )
 
@@ -38,7 +40,7 @@ const metaStatus = computed(() => {
 
 const breadcrumb = computed(() => {
   const cleanSlug = props.slug.trim().toLowerCase().replace(/\s+/g, '-') || 'sample-post'
-  return `kencana.id › posts › ${cleanSlug}`
+  return `kencanaindonesia.co.id › ${cleanSlug}`
 })
 </script>
 
@@ -93,10 +95,19 @@ const breadcrumb = computed(() => {
         {{ seoTitle || 'Judul Halaman Web Kencana - Solusi Properti & Baja Ringan' }}
       </h3>
 
-      <!-- Google SERP Meta Description -->
-      <p class="text-xs sm:text-sm text-[#4d5156] leading-relaxed font-sans line-clamp-2">
-        {{ metaDescription || 'Tambahkan meta deskripsi untuk halaman ini agar calon pengunjung memahami isi konten sebelum membuka tautan dari hasil pencarian Google.' }}
-      </p>
+      <!-- Snippet Row: Google SERP Meta Description + Thumbnail Image -->
+      <div class="flex items-start justify-between gap-3 mt-1">
+        <p class="text-xs sm:text-sm text-[#4d5156] leading-relaxed font-sans line-clamp-3 flex-1">
+          {{ metaDescription || 'Tambahkan meta deskripsi untuk halaman ini agar calon pengunjung memahami isi konten sebelum membuka tautan dari hasil pencarian Google.' }}
+        </p>
+        <div v-if="featuredImage" class="shrink-0">
+          <img 
+            :src="featuredImage" 
+            alt="Preview" 
+            class="w-18 h-18 sm:w-22 sm:h-22 object-cover rounded-lg border border-[#dadce0] shadow-2xs"
+          />
+        </div>
+      </div>
     </div>
 
     <!-- Real-time Length Progress Indicators -->

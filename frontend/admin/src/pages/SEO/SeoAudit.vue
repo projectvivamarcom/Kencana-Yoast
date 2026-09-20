@@ -1,113 +1,274 @@
 <script setup lang="ts">
-import { BarChart2, RotateCw, ExternalLink } from 'lucide-vue-next'
+import { ref, onMounted } from 'vue'
+import {
+  BarChart2, LayoutDashboard, List, FlaskConical,
+  Settings2, ExternalLink, RotateCw
+} from 'lucide-vue-next'
 import { useSeoAudit } from './composables/useSeoAudit'
 import SeoAnalyzerPanel from './components/SeoAnalyzerPanel.vue'
+import SeoOverviewCards from './components/SeoOverviewCards.vue'
+import SeoArticleTable from './components/SeoArticleTable.vue'
+import SeoQuickEditModal from './components/SeoQuickEditModal.vue'
+import SeoGlobalSettings from './components/SeoGlobalSettings.vue'
+
+const activeTab = ref<'overview' | 'articles' | 'tester' | 'settings'>('overview')
 
 const {
   postStore,
-  testTitle,
-  testSlug,
-  testFocusKeyphrase,
-  testSeoTitle,
-  testMetaDescription,
-  testContent,
-  testCanonicalUrl,
-  testRobotsMeta,
-  featuredImage,
-  seoScore,
-  readabilityScore,
-  runAudit
+  // Tester
+  testTitle, testSlug, testFocusKeyphrase, testSeoTitle,
+  testMetaDescription, testContent, testCanonicalUrl, testRobotsMeta,
+  featuredImage, seoScore, readabilityScore, runAudit,
+  // Articles
+  articles, isLoadingArticles, fetchArticles,
+  filteredArticles, pagedArticles, totalPages,
+  currentPage,
+  // Filters
+  searchQuery, filterStatus, filterScore,
+  filterNoKeyword, filterNoImage, filterNoindex,
+  sortBy, sortDir, setSort, resetFilters,
+  // Stats
+  seoStats, isLoadingStats, fetchStats,
+  // Quick Edit
+  quickEditOpen, quickEditArticle, isSavingQuickEdit,
+  openQuickEdit, closeQuickEdit, saveQuickEdit,
+  // Settings
+  settingsByGroup, isLoadingSettings, isSavingSettings, settingsDirty,
+  fetchSeoSettings, updateSettingValue, saveSeoSettings,
 } = useSeoAudit()
+
+const tabs = [
+  { key: 'overview',  label: 'Overview',    icon: LayoutDashboard },
+  { key: 'articles',  label: 'Artikel SEO', icon: List },
+  { key: 'tester',    label: 'SEO Tester',  icon: FlaskConical },
+  { key: 'settings',  label: 'Pengaturan',  icon: Settings2 },
+]
+
+// Load data based on active tab
+async function switchTab(tab: typeof activeTab.value) {
+  activeTab.value = tab
+  if (tab === 'overview' && !seoStats.value) {
+    await fetchStats()
+  }
+  if (tab === 'articles' && articles.value.length === 0) {
+    await fetchArticles()
+  }
+  if (tab === 'settings' && Object.keys(settingsByGroup.value).length === 0) {
+    await fetchSeoSettings()
+  }
+}
+
+function handleFilterStatus(v: string) {
+  filterStatus.value = v as any
+}
+
+function handleFilterScore(v: string) {
+  filterScore.value = v as any
+}
+
+function handleSort(field: string) {
+  setSort(field as any)
+}
+
+onMounted(async () => {
+  // Load Overview data on mount
+  await fetchStats()
+})
 </script>
 
 <template>
-  <div class="space-y-4">
-    <div class="flex items-center justify-between pb-1 border-b border-gray-200">
-      <div class="flex items-center space-x-2.5">
-        <BarChart2 class="w-6 h-6 text-[#2271b1]" />
-        <h1 class="text-2xl font-normal text-wp-text">Kencana SEO</h1>
+  <div class="space-y-0">
+    <!-- Page Header -->
+    <div class="flex items-center justify-between pb-4 border-b border-gray-200 mb-5">
+      <div class="flex items-center gap-3">
+        <div class="p-2 bg-[#2271b1]/10 rounded-lg">
+          <BarChart2 class="w-5 h-5 text-[#2271b1]" />
+        </div>
+        <div>
+          <h1 class="text-xl font-bold text-[#0f172a]">Kencana SEO</h1>
+          <p class="text-[11px] text-[#64748b] mt-0.5">Dashboard SEO terpadu — analisis, optimasi & pengaturan semua artikel</p>
+        </div>
       </div>
-      <div class="flex items-center space-x-2">
-        <a 
-          href="http://127.0.0.1:8000/docs" 
-          target="_blank" 
-          class="wp-btn text-xs py-1 flex items-center space-x-1"
+      <div class="flex items-center gap-2">
+        <span class="text-[11px] px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 font-semibold flex items-center gap-1.5">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 inline-block animate-pulse"></span>
+          Kencana SEO Engine Active
+        </span>
+        <a
+          href="http://127.0.0.1:8000/docs"
+          target="_blank"
+          class="text-xs px-3 py-1.5 rounded-lg border border-gray-200 bg-white text-gray-600 hover:bg-gray-50 flex items-center gap-1.5 cursor-pointer"
         >
           <ExternalLink class="w-3.5 h-3.5" />
-          <span>FastAPI Docs</span>
+          FastAPI Docs
         </a>
       </div>
     </div>
 
-    <!-- Live Interactive SEO Tester -->
-    <div class="bg-white border border-wp-border rounded shadow-xs p-5 space-y-4">
-      <h2 class="text-sm font-semibold text-gray-800">Kencana SEO Interactive Tester</h2>
-      <p class="text-xs text-gray-500">
-        Uji coba analisis SEO dan Readability secara langsung menggunakan endpoint <code>POST /analyze</code>.
-      </p>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-        <div class="space-y-1">
-          <label class="font-semibold text-gray-700">Page Title</label>
-          <input type="text" v-model="testTitle" class="wp-input text-xs" />
-        </div>
-
-        <div class="space-y-1">
-          <label class="font-semibold text-gray-700">Focus Keyphrase</label>
-          <input type="text" v-model="testFocusKeyphrase" class="wp-input text-xs" />
-        </div>
-
-        <div class="space-y-1">
-          <label class="font-semibold text-gray-700">SEO Title</label>
-          <input type="text" v-model="testSeoTitle" class="wp-input text-xs" />
-        </div>
-
-        <div class="space-y-1">
-          <label class="font-semibold text-gray-700">URL Slug</label>
-          <input type="text" v-model="testSlug" class="wp-input text-xs font-mono" />
-        </div>
-
-        <div class="md:col-span-2 space-y-1">
-          <label class="font-semibold text-gray-700">Meta Description</label>
-          <textarea v-model="testMetaDescription" rows="2" class="wp-input text-xs"></textarea>
-        </div>
-
-        <div class="md:col-span-2 space-y-1">
-          <label class="font-semibold text-gray-700">Article Content</label>
-          <textarea v-model="testContent" rows="5" class="wp-input text-xs"></textarea>
-        </div>
-      </div>
-
-      <div class="flex justify-end">
-        <button 
-          @click="runAudit"
-          :disabled="postStore.isAnalyzing"
-          class="wp-btn-primary py-1.5 px-5 text-xs font-semibold flex items-center space-x-1.5 cursor-pointer"
-        >
-          <RotateCw class="w-3.5 h-3.5" :class="{ 'animate-spin': postStore.isAnalyzing }" />
-          <span>{{ postStore.isAnalyzing ? 'Running SEO Analysis...' : 'Run Analysis Now' }}</span>
-        </button>
-      </div>
+    <!-- Tab Navigation -->
+    <div class="flex items-center border-b border-[#e2e8f0] mb-5 text-sm gap-1">
+      <button
+        v-for="tab in tabs"
+        :key="tab.key"
+        type="button"
+        @click="switchTab(tab.key as any)"
+        class="flex items-center gap-2 px-4 py-3 border-b-2 font-semibold transition-all cursor-pointer whitespace-nowrap"
+        :class="activeTab === tab.key
+          ? 'border-[#2271b1] text-[#2271b1]'
+          : 'border-transparent text-[#64748b] hover:text-[#1e293b] hover:border-gray-300'"
+      >
+        <component :is="tab.icon" class="w-4 h-4" />
+        {{ tab.label }}
+        <!-- Badge for article count -->
+        <span
+          v-if="tab.key === 'articles' && articles.length > 0"
+          class="text-[10px] px-1.5 py-0.5 rounded-full bg-[#2271b1]/10 text-[#2271b1] font-bold"
+        >{{ articles.length }}</span>
+      </button>
     </div>
 
-    <!-- Kencana SEO Analysis Panel Component -->
-    <SeoAnalyzerPanel 
-      :title="testSeoTitle || testTitle"
-      :slug="testSlug"
-      :meta-description="testMetaDescription"
-      :focus-keyphrase="testFocusKeyphrase"
-      :content="testContent"
-      :canonical-url="testCanonicalUrl"
-      :robots-meta="testRobotsMeta"
-      :featured-image="featuredImage"
-      :seo-score="seoScore"
-      :readability-score="readabilityScore"
-      :analysis-response="postStore.lastAnalysisResponse"
-      :is-analyzing="postStore.isAnalyzing"
-      @update:focus-keyphrase="testFocusKeyphrase = $event"
-      @update:seo-title="testSeoTitle = $event"
-      @update:meta-description="testMetaDescription = $event"
-      @run-analysis="runAudit"
+    <!-- ==================== TAB 1: OVERVIEW ==================== -->
+    <div v-show="activeTab === 'overview'">
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="text-sm font-bold text-[#1e293b]">Ringkasan Performa SEO Website</h2>
+        <button
+          type="button"
+          @click="fetchStats"
+          :disabled="isLoadingStats"
+          class="text-xs px-3 py-1.5 rounded-lg border border-gray-200 bg-white text-gray-600 hover:bg-gray-50 flex items-center gap-1.5 cursor-pointer"
+        >
+          <RotateCw class="w-3.5 h-3.5" :class="{ 'animate-spin': isLoadingStats }" />
+          Refresh
+        </button>
+      </div>
+      <SeoOverviewCards :stats="seoStats" :is-loading="isLoadingStats" />
+    </div>
+
+    <!-- ==================== TAB 2: ARTICLE MANAGER ==================== -->
+    <div v-show="activeTab === 'articles'">
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="text-sm font-bold text-[#1e293b]">Manajemen SEO Artikel</h2>
+        <span class="text-[11px] text-[#64748b]">Klik "Edit SEO" untuk mengubah pengaturan SEO per artikel</span>
+      </div>
+
+      <SeoArticleTable
+        :articles="filteredArticles"
+        :paged-articles="pagedArticles"
+        :total-pages="totalPages"
+        :current-page="currentPage"
+        :is-loading="isLoadingArticles"
+        :search-query="searchQuery"
+        :filter-status="filterStatus"
+        :filter-score="filterScore"
+        :filter-no-keyword="filterNoKeyword"
+        :filter-no-image="filterNoImage"
+        :filter-noindex="filterNoindex"
+        :sort-by="sortBy"
+        :sort-dir="sortDir"
+        @update:searchQuery="searchQuery = $event"
+        @update:filterStatus="handleFilterStatus"
+        @update:filterScore="handleFilterScore"
+        @update:filterNoKeyword="filterNoKeyword = $event"
+        @update:filterNoImage="filterNoImage = $event"
+        @update:filterNoindex="filterNoindex = $event"
+        @update:currentPage="currentPage = $event"
+        @setSort="handleSort"
+        @resetFilters="resetFilters"
+        @openQuickEdit="openQuickEdit($event)"
+        @refresh="fetchArticles"
+      />
+    </div>
+
+    <!-- ==================== TAB 3: SEO TESTER ==================== -->
+    <div v-show="activeTab === 'tester'">
+      <div class="bg-white border border-wp-border rounded-xl shadow-xs p-5 space-y-4 mb-5">
+        <div>
+          <h2 class="text-sm font-semibold text-gray-800">Kencana SEO Interactive Tester</h2>
+          <p class="text-xs text-gray-500 mt-0.5">
+            Uji coba analisis SEO dan Readability secara langsung menggunakan endpoint <code class="bg-gray-100 px-1 rounded">POST /analyze</code>.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+          <div class="space-y-1">
+            <label class="font-semibold text-gray-700">Page Title</label>
+            <input type="text" v-model="testTitle" class="wp-input text-xs" />
+          </div>
+          <div class="space-y-1">
+            <label class="font-semibold text-gray-700">Focus Keyphrase</label>
+            <input type="text" v-model="testFocusKeyphrase" class="wp-input text-xs" />
+          </div>
+          <div class="space-y-1">
+            <label class="font-semibold text-gray-700">SEO Title</label>
+            <input type="text" v-model="testSeoTitle" class="wp-input text-xs" />
+          </div>
+          <div class="space-y-1">
+            <label class="font-semibold text-gray-700">URL Slug</label>
+            <input type="text" v-model="testSlug" class="wp-input text-xs font-mono" />
+          </div>
+          <div class="md:col-span-2 space-y-1">
+            <label class="font-semibold text-gray-700">Meta Description</label>
+            <textarea v-model="testMetaDescription" rows="2" class="wp-input text-xs" />
+          </div>
+          <div class="md:col-span-2 space-y-1">
+            <label class="font-semibold text-gray-700">Article Content</label>
+            <textarea v-model="testContent" rows="5" class="wp-input text-xs" />
+          </div>
+        </div>
+
+        <div class="flex justify-end">
+          <button
+            @click="runAudit"
+            :disabled="postStore.isAnalyzing"
+            class="wp-btn-primary py-1.5 px-5 text-xs font-semibold flex items-center space-x-1.5 cursor-pointer"
+          >
+            <RotateCw class="w-3.5 h-3.5" :class="{ 'animate-spin': postStore.isAnalyzing }" />
+            <span>{{ postStore.isAnalyzing ? 'Running SEO Analysis...' : 'Run Analysis Now' }}</span>
+          </button>
+        </div>
+      </div>
+
+      <SeoAnalyzerPanel
+        :title="testSeoTitle || testTitle"
+        :slug="testSlug"
+        :meta-description="testMetaDescription"
+        :focus-keyphrase="testFocusKeyphrase"
+        :content="testContent"
+        :canonical-url="testCanonicalUrl"
+        :robots-meta="testRobotsMeta"
+        :featured-image="featuredImage"
+        :seo-score="seoScore"
+        :readability-score="readabilityScore"
+        :analysis-response="postStore.lastAnalysisResponse"
+        :is-analyzing="postStore.isAnalyzing"
+        @update:focus-keyphrase="testFocusKeyphrase = $event"
+        @update:seo-title="testSeoTitle = $event"
+        @update:meta-description="testMetaDescription = $event"
+        @run-analysis="runAudit"
+      />
+    </div>
+
+    <!-- ==================== TAB 4: SETTINGS ==================== -->
+    <div v-show="activeTab === 'settings'">
+      <SeoGlobalSettings
+        :settings-by-group="settingsByGroup"
+        :is-loading="isLoadingSettings"
+        :is-saving="isSavingSettings"
+        :is-dirty="settingsDirty"
+        @update="updateSettingValue"
+        @save="saveSeoSettings"
+        @refresh="fetchSeoSettings"
+      />
+    </div>
+
+    <!-- Quick Edit Modal (slide-over) -->
+    <SeoQuickEditModal
+      :open="quickEditOpen"
+      :article="quickEditArticle"
+      :is-saving="isSavingQuickEdit"
+      @close="closeQuickEdit"
+      @save="saveQuickEdit"
+      @update:article="quickEditArticle = $event"
     />
   </div>
 </template>

@@ -12,7 +12,7 @@ const props = withDefaults(
   }>(),
   {
     ogImage: '',
-    domain: 'kencana.id',
+    domain: 'kencanaindonesia.co.id',
     platform: 'facebook'
   }
 )

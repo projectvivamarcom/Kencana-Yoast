@@ -139,7 +139,7 @@ const handleSave = () => {
                 type="text" 
                 v-model="form.canonicalUrl" 
                 class="wp-input text-xs font-mono" 
-                placeholder="https://kencana.id/posts/..."
+                placeholder="https://kencanaindonesia.co.id/..."
               />
             </div>
 
