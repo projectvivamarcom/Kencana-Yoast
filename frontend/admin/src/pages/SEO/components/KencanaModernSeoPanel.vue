@@ -256,8 +256,10 @@ const contentSeoChecks = computed<CheckItem[]>(() => {
   const metaLengthValid = metaLength.value >= 110 && metaLength.value <= 160
   const kwInIntro = keyphraseInFirstParagraph.value
   const densityValid = keyphraseDensityPercentage.value >= 0.8 && keyphraseDensityPercentage.value <= 2.8 && keyphraseOccurrences.value > 0
+  const densityValid = keyphraseDensityPercentage.value >= 0.7 && keyphraseDensityPercentage.value <= 3.2 && keyphraseOccurrences.value > 0
   const kwInH2 = Boolean(kw && contentSubheadings.value.some((h) => h.includes(kw) || kw.split(/\s+/).filter((w) => w.length >= 4).some((w) => h.includes(w))))
   const textLengthValid = wordCount.value >= 300
+  const textLengthValid = wordCount.value >= 280
   const internalLinkValid = hasInternalLink.value
   const hasImages = contentRaw.includes('<img') || Boolean(props.featuredImage)
   const imageAltValid = Boolean((contentRaw.includes('<img') && contentRaw.includes('alt=')) || props.featuredImage)
@@ -383,11 +385,14 @@ const contentSeoChecks = computed<CheckItem[]>(() => {
               ? `Kerapatan kata kunci ideal yaitu ${keyphraseDensityPercentage.value}% (${keyphraseOccurrences.value} kali muncul). Sangat proporsional.`
               : (keyphraseDensityPercentage.value < 0.8
                 ? `Kerapatan kata kunci adalah ${keyphraseDensityPercentage.value}% (${keyphraseOccurrences.value} kali muncul). Terlalu rendah, disarankan 0.8% - 2.5%.`
+              : (keyphraseDensityPercentage.value < 0.7
+                ? `Kerapatan kata kunci adalah ${keyphraseDensityPercentage.value}% (${keyphraseOccurrences.value} kali muncul). Terlalu rendah, disarankan 0.8% - 3.0%.`
                 : `Kerapatan kata kunci adalah ${keyphraseDensityPercentage.value}% (${keyphraseOccurrences.value} kali muncul). Terlalu tinggi, kurangi pengulangan kata kunci.`)))),
       details: {
         'Kemunculan': `${keyphraseOccurrences.value} kali`,
         'Kerapatan Teks': `${keyphraseDensityPercentage.value}%`,
         'Standar Ideal': '0.8% - 2.5%'
+        'Standar Ideal': '0.8% - 3.0%'
       }
     },
     {
@@ -412,12 +417,16 @@ const contentSeoChecks = computed<CheckItem[]>(() => {
       status: wordCount.value === 0 ? 'problem' : (wordCount.value < 150 ? 'problem' : (textLengthValid ? 'good' : 'improvement')),
       message: wordCount.value === 0
         ? 'Artikel masih kosong (0 kata). Tulis konten artikel minimal 300 kata.'
+        ? 'Artikel masih kosong (0 kata). Tulis konten artikel minimal 280 kata.'
         : (textLengthValid
           ? `Total panjang artikel adalah ${wordCount.value} kata. Memenuhi batas kelayakan minimal konten Google (>= 300 kata).`
           : `Artikel baru berisi ${wordCount.value} kata. Tambahkan teks agar mencapai minimal 300 kata agar dianggap informatif oleh Google.`),
+          ? `Total panjang artikel adalah ${wordCount.value} kata. Memenuhi batas kelayakan minimal konten Google (>= 280-300 kata).`
+          : `Artikel baru berisi ${wordCount.value} kata. Tambahkan teks agar mencapai minimal 280-300 kata agar dianggap informatif oleh Google.`),
       details: {
         'Jumlah Kata': `${wordCount.value} kata`,
         'Minimal Standar': '300 kata',
+        'Minimal Standar': '280-300 kata',
         'Target Pilar': '600+ kata'
       }
     },
@@ -428,6 +437,7 @@ const contentSeoChecks = computed<CheckItem[]>(() => {
       message: wordCount.value === 0
         ? 'Konten masih kosong.'
         : (internalLinkValid
+
           ? 'Artikel memiliki tautan internal ke halaman atau distributor resmi Kencana.'
           : 'Belum ditemukan tautan internal (internal link) ke produk atau artikel Kencana lainnya. Tautkan secara manual di editor bila relevan.'),
       details: {
