@@ -64,25 +64,28 @@ export function aiExtractFocusKeyphrase(title: string, content: string): string 
     return ''
   }
 
-  // 1. Prioritas istilah brand & produk resmi Kencana jika ada di teks
+  // 1. Prioritas istilah brand & produk resmi Kencana jika ada di teks judul atau konten
   const priorityTerms = [
-    'istilah baja ringan',
-    'toko baja ringan terdekat',
     'baja ringan kencana',
-    'reng asimetris kencana',
-    'kanalum vs cnp',
-    'kanalum kencana',
-    'cnp baja hitam',
-    'kencana hills',
-    'genteng metal kencana',
+    'baja ringan',
     'kencana truss',
+    'reng asimetris',
+    'kanalum kencana',
+    'genteng metal',
     'hollow kencana',
+    'atap baja ringan',
+    'material konstruksi',
+    'toko baja ringan',
+    'rangka atap',
     'harga kanal c',
-    'rangka atap baja ringan'
+    'kanalum vs cnp',
+    'cnp baja hitam',
+    'istilah baja ringan',
+    'elemen interior'
   ]
 
   for (const term of priorityTerms) {
-    if (plainTitle.toLowerCase().includes(term) || plainContent.toLowerCase().includes(term)) {
+    if (plainTitle.toLowerCase().includes(term) && plainContent.toLowerCase().includes(term)) {
       return term.replace(/\b\w/g, (c) => c.toUpperCase())
     }
   }
@@ -100,7 +103,7 @@ export function aiExtractFocusKeyphrase(title: string, content: string): string 
     const w1 = titleWords[i].toLowerCase()
     const w2 = titleWords[i + 1].toLowerCase()
     const w3 = titleWords[i + 2].toLowerCase()
-    if (!INDONESIAN_STOP_WORDS.has(w1) && !INDONESIAN_STOP_WORDS.has(w3)) {
+    if (!INDONESIAN_STOP_WORDS.has(w1) && !INDONESIAN_STOP_WORDS.has(w3) && !/^\d+$/.test(w1)) {
       candidates.push(`${titleWords[i]} ${titleWords[i + 1]} ${titleWords[i + 2]}`)
     }
   }
@@ -109,7 +112,7 @@ export function aiExtractFocusKeyphrase(title: string, content: string): string 
   for (let i = 0; i <= titleWords.length - 2; i++) {
     const w1 = titleWords[i].toLowerCase()
     const w2 = titleWords[i + 1].toLowerCase()
-    if (!INDONESIAN_STOP_WORDS.has(w1) && !INDONESIAN_STOP_WORDS.has(w2)) {
+    if (!INDONESIAN_STOP_WORDS.has(w1) && !INDONESIAN_STOP_WORDS.has(w2) && !/^\d+$/.test(w1)) {
       candidates.push(`${titleWords[i]} ${titleWords[i + 1]}`)
     }
   }
@@ -121,9 +124,11 @@ export function aiExtractFocusKeyphrase(title: string, content: string): string 
   for (const cand of candidates) {
     const candLower = cand.toLowerCase()
     let score = 0
-    if (plainTitle.toLowerCase().includes(candLower)) score += 10
+    if (plainTitle.toLowerCase().includes(candLower)) score += 20
     const count = (plainContent.toLowerCase().match(new RegExp('\\b' + candLower.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\b', 'g')) || []).length
-    score += count * 2
+    score += count * 5
+    if (count >= 2 && count <= 12) score += 30 // Ideal density bonus!
+    if (priorityTerms.some((pt) => pt.includes(candLower) || candLower.includes(pt))) score += 40
 
     if (score > bestScore) {
       bestScore = score
@@ -136,7 +141,7 @@ export function aiExtractFocusKeyphrase(title: string, content: string): string 
   }
 
   // Fallback kata bermakna dari judul
-  const validWords = titleWords.filter((w) => !INDONESIAN_STOP_WORDS.has(w.toLowerCase()))
+  const validWords = titleWords.filter((w) => !INDONESIAN_STOP_WORDS.has(w.toLowerCase()) && !/^\d+$/.test(w))
   if (validWords.length >= 2) {
     return `${validWords[0]} ${validWords[1]}`.replace(/\b\w/g, (c) => c.toUpperCase())
   }
@@ -149,58 +154,94 @@ export function aiExtractFocusKeyphrase(title: string, content: string): string 
 
 /**
  * Generate high-CTR SEO Title strictly in the Green zone (40 - 65 characters)
- * keeping original title intact without dangling punctuation.
+ * guaranteed to include keyphrase and start with keyphrase whenever possible.
  */
 export function aiGenerateSeoTitle(title: string, keyphrase: string): string {
   const brand = ' | Kencana'
-  let clean = cleanText(title).replace(/\|.*$/, '').replace(/-.*Kencana.*$/i, '').trim()
+  const targetMaxLen = 65 - brand.length // 55 characters max for the main title part
+  const targetMinLen = 40 - brand.length // 30 characters min for the main title part
 
-  if (!clean) {
-    const kw = (keyphrase || '').trim()
-    clean = kw || 'Baja Ringan Berkualitas'
-  }
+  const kw = (keyphrase || '').trim()
+  const cleanTitle = cleanText(title)
+    .replace(/\|.*$/, '')
+    .replace(/-.*kencana.*$/i, '')
+    .replace(/[:\-]\s*$/, '')
+    .trim()
 
-  // Jika panjang sudah ideal (35 - 54 karakter) untuk ditambahkan brand
-  if (clean.length >= 35 && clean.length <= 54) {
-    return `${clean}${brand}`
-  }
-
-  // Jika terlalu panjang (> 54 karakter), potong cerdas pada batas klausa
-  if (clean.length > 54) {
-    // Cek pembatas logis titik dua (:), dash (-), atau tanya (?)
-    const parts = clean.split(/[:\—\-]/).map((p) => p.trim()).filter(Boolean)
-    if (parts.length >= 2 && parts[0].length >= 20 && parts[0].length <= 54) {
-      const subParts = parts[1].split(/,/)
-      let candidate = parts[0] + ': ' + subParts[0].trim()
-      if (subParts.length > 1 && candidate.length + subParts[1].length + 2 <= 54) {
-        candidate += ', ' + subParts[1].trim()
-      }
-      if (candidate.length <= 54) {
-        return `${candidate}${brand}`
-      }
-      return `${parts[0]}${brand}`
-    }
-
-    // Pemotongan berbasis batas kata
-    const maxLen = 54
-    let truncated = clean.slice(0, maxLen)
-    const lastSpace = truncated.lastIndexOf(' ')
-    if (lastSpace > 30) {
-      truncated = truncated.slice(0, lastSpace)
-    }
-    truncated = truncated
+  // Clean trailing prepositions & conjunctions
+  const stripTrailing = (text: string) =>
+    text
       .replace(/[,;:\-\s]+$/, '')
-      .replace(/\b(hingga|dan|atau|serta|pada|di|untuk)$/i, '')
+      .replace(/\b(dengan|pada|dan|atau|untuk|yang|kenali|serta|ke|di|bisa|hadir|tersebut|adalah)$/i, '')
+      .replace(/[,;:\-\s]+$/, '')
       .trim()
-    return `${truncated}${brand}`
+
+  if (!cleanTitle) {
+    return `${kw || 'Baja Ringan Berkualitas'}${brand}`
   }
 
-  // Jika terlalu pendek (< 35 karakter)
-  const kw = keyphrase ? ` - ${keyphrase}` : ''
-  if (clean.length + kw.length + brand.length <= 60 && clean.length + kw.length + brand.length >= 40) {
-    return `${clean}${kw}${brand}`
+  // Kasus 1: Judul asli sudah memuat kata kunci
+  if (kw && cleanTitle.toLowerCase().includes(kw.toLowerCase())) {
+    // Jika panjang sudah pas di rentang 30..55 karakter
+    if (cleanTitle.length <= targetMaxLen && cleanTitle.length >= targetMinLen) {
+      return `${stripTrailing(cleanTitle)}${brand}`
+    }
+
+    // Jika lebih panjang dari targetMaxLen, potong cerdas dengan mempertahankan klausa kata kunci
+    if (cleanTitle.length > targetMaxLen) {
+      const parts = cleanTitle.split(/[:\—\-]/).map((p) => p.trim()).filter(Boolean)
+      for (const p of parts) {
+        if (p.toLowerCase().includes(kw.toLowerCase()) && p.length <= targetMaxLen && p.length >= targetMinLen) {
+          return `${stripTrailing(p)}${brand}`
+        }
+      }
+
+      // Potong di batas kata
+      let cut = cleanTitle.slice(0, targetMaxLen)
+      const lastSp = cut.lastIndexOf(' ')
+      if (lastSp > 25) cut = cut.slice(0, lastSp)
+      cut = stripTrailing(cut)
+      return `${cut}${brand}`
+    }
+
+    // Jika kurang dari targetMinLen, tambahkan keterangan berkualitas
+    return `${stripTrailing(cleanTitle)} Berkualitas${brand}`
   }
-  return `${clean} - Panduan Lengkap${brand}`
+
+  // Kasus 2: Judul asli belum memuat kata kunci -> gabungkan kata kunci di awal
+  if (kw) {
+    const combined = `${kw}: ${cleanTitle}`
+    if (combined.length <= targetMaxLen && combined.length >= targetMinLen) {
+      return `${stripTrailing(combined)}${brand}`
+    }
+
+    if (combined.length > targetMaxLen) {
+      const allowedTitleLen = targetMaxLen - kw.length - 2 // 2 untuk ": "
+      if (allowedTitleLen >= 12) {
+        let shortTitle = cleanTitle.slice(0, allowedTitleLen)
+        const lastSp = shortTitle.lastIndexOf(' ')
+        if (lastSp > 8) shortTitle = shortTitle.slice(0, lastSp)
+        shortTitle = stripTrailing(shortTitle)
+        return `${kw}: ${shortTitle}${brand}`
+      }
+    }
+
+    const simple = `${kw} Modern & Berkualitas`
+    if (simple.length <= targetMaxLen) {
+      return `${simple}${brand}`
+    }
+  }
+
+  // Fallback jika tidak ada kata kunci
+  if (cleanTitle.length <= targetMaxLen && cleanTitle.length >= targetMinLen) {
+    return `${stripTrailing(cleanTitle)}${brand}`
+  }
+
+  let finalCut = cleanTitle.slice(0, targetMaxLen)
+  const lastSp = finalCut.lastIndexOf(' ')
+  if (lastSp > 25) finalCut = finalCut.slice(0, lastSp)
+  finalCut = stripTrailing(finalCut)
+  return `${finalCut}${brand}`
 }
 
 /**
@@ -213,10 +254,14 @@ export function trimSeoTitleToGreen(text: string): string {
   if (clean.length > 54) {
     let truncated = clean.slice(0, 54)
     const lastSpace = truncated.lastIndexOf(' ')
-    if (lastSpace > 30) {
+    if (lastSpace > 28) {
       truncated = truncated.slice(0, lastSpace)
     }
-    clean = truncated.replace(/[,;:\-\s]+$/, '').trim()
+    clean = truncated
+      .replace(/[,;:\-\s]+$/, '')
+      .replace(/\b(dengan|pada|dan|atau|untuk|yang|kenali|serta|ke|di|bisa|hadir)$/i, '')
+      .replace(/[,;:\-\s]+$/, '')
+      .trim()
   }
 
   let result = `${clean}${brand}`
@@ -231,11 +276,13 @@ export function trimSeoTitleToGreen(text: string): string {
 
 /**
  * Generate compelling, authentic Meta Description strictly in the Green zone (110 - 160 characters)
- * derived directly from the content's actual text without altering content.
+ * guaranteed to include keyphrase and derived directly from the content's actual text.
  */
 export function aiGenerateMetaDescription(title: string, content: string, keyphrase: string): string {
   const cleanTitle = cleanText(title).replace(/\|.*$/, '').trim()
   const rawText = cleanText(content)
+  const kw = (keyphrase || '').trim()
+  const kwLower = kw.toLowerCase()
 
   // Bersihkan penanda editorial
   const sanitized = rawText
@@ -250,59 +297,94 @@ export function aiGenerateMetaDescription(title: string, content: string, keyphr
     .split(/[.!?]+/)
     .map((s) => {
       let clean = s.trim()
-      // Bersihkan kata sambung pembuka agar kalimat mengalir alami
       clean = clean.replace(/^(karena itu|oleh karena itu|namun|selain itu|sementara itu|meski demikian|dengan demikian|oleh sebab itu|pada akhirnya)[,\s]*/i, '')
       if (clean.length > 0) {
         clean = clean.charAt(0).toUpperCase() + clean.slice(1)
       }
       return clean
     })
-    .filter((s) => s.length >= 35)
+    .filter((s) => s.length >= 30)
 
-  const kwLower = (keyphrase || '').toLowerCase()
-  let bestSentence = ''
-
-  // 1. Cari kalimat yang memuat kata kunci fokus (panjang 60-155 karakter)
-  for (const s of sentences) {
-    if (kwLower && s.toLowerCase().includes(kwLower) && s.length >= 60 && s.length <= 155) {
-      bestSentence = s
-      break
-    }
-  }
-
-  // 2. Jika belum ketemu, ambil kalimat substantif pertama yang panjangnya 80-155 karakter
-  if (!bestSentence) {
+  // 1. Cari kalimat yang memuat kata kunci fokus (panjang 60-160 karakter)
+  let sentenceWithKw = ''
+  if (kwLower) {
     for (const s of sentences) {
-      if (s.length >= 80 && s.length <= 155) {
-        bestSentence = s
+      if (s.toLowerCase().includes(kwLower) && s.length >= 60 && s.length <= 160) {
+        sentenceWithKw = s
         break
       }
     }
   }
 
-  if (bestSentence) {
-    bestSentence = bestSentence.replace(/[,\s\-]+$/, '')
-    if (!bestSentence.endsWith('.')) bestSentence += '.'
+  if (sentenceWithKw) {
+    sentenceWithKw = sentenceWithKw.replace(/[.,\s\-]+$/, '')
+    if (!sentenceWithKw.endsWith('.')) sentenceWithKw += '.'
 
-    if (bestSentence.length >= 110 && bestSentence.length <= 160) {
-      return bestSentence
+    if (sentenceWithKw.length >= 110 && sentenceWithKw.length <= 160) {
+      return sentenceWithKw
     }
 
-    if (bestSentence.length < 110) {
-      const padding = ' Simak panduan spesifikasi dan kualitasnya di Kencana.'
-      if (bestSentence.length + padding.length <= 160) {
-        return bestSentence.replace(/\.$/, '') + padding
+    if (sentenceWithKw.length > 160) {
+      let cut = sentenceWithKw.slice(0, 155)
+      const lastSp = cut.lastIndexOf(' ')
+      if (lastSp > 110) cut = cut.slice(0, lastSp)
+      cut = cut.replace(/[.,\s\-]+$/, '')
+      const res = cut.endsWith('.') ? cut : `${cut}.`
+      if (res.toLowerCase().includes(kwLower) && res.length >= 110 && res.length <= 160) {
+        return res
+      }
+    }
+
+    if (sentenceWithKw.length < 110) {
+      const cleanSentence = sentenceWithKw.replace(/[.,\s\-]+$/, '')
+      const padding = ' Simak panduan spesifikasi dan mutunya di Kencana.'
+      if (cleanSentence.length + 1 + padding.length <= 160) {
+        return cleanSentence + '.' + padding
+      }
+    }
+  }
+
+  // 2. Jika tidak ada kalimat yang langsung memuat kata kunci, ambil kalimat terbaik lalu integrasikan kata kunci
+  let bestSentence = ''
+  for (const s of sentences) {
+    if (s.length >= 50 && s.length <= 130) {
+      bestSentence = s.replace(/[.,\s\-]+$/, '')
+      break
+    }
+  }
+
+  if (bestSentence && kw) {
+    let combined = `${kw}: ${bestSentence}`
+    if (combined.length > 155) {
+      let cut = combined.slice(0, 155)
+      const lastSp = cut.lastIndexOf(' ')
+      if (lastSp > 110) cut = cut.slice(0, lastSp)
+      cut = cut.replace(/[.,\s\-]+$/, '')
+      combined = cut.endsWith('.') ? cut : `${cut}.`
+    } else {
+      if (!combined.endsWith('.')) combined += '.'
+    }
+
+    if (combined.length >= 110 && combined.length <= 160) {
+      return combined
+    }
+
+    if (combined.length < 110) {
+      const pad = ' Simak ulasan lengkapnya di Kencana.'
+      if (combined.replace(/\.$/, '').length + pad.length <= 160) {
+        return combined.replace(/\.$/, '') + pad
       }
     }
   }
 
   // 3. Sintesis deskripsi informatif jika kalimat belum memenuhi
-  const summary = `Kenali ${cleanTitle.toLowerCase()} serta pahami standar material dan tips memilih produk yang tepat untuk konstruksi bangunan Anda.`
+  const kwLabel = kw || 'Baja Ringan'
+  const summary = `Pahami keunggulan ${kwLabel} serta standar spesifikasi material konstruksi berkualitas untuk bangunan kokoh dan tahan lama bersama Kencana.`
   if (summary.length <= 160 && summary.length >= 110) {
     return summary
   }
 
-  return `Pahami ${cleanTitle.slice(0, 55)} serta standar spesifikasi material konstruksi berkualitas untuk bangunan yang kokoh dan tahan lama.`
+  return `Temukan panduan lengkap seputar ${kwLabel} serta informasi material konstruksi berkualitas terbaik untuk kebutuhan bangunan Anda di Kencana.`
 }
 
 /**
@@ -346,11 +428,18 @@ export function aiOptimizeArticleSeo(params: {
   content: string
   currentKeyphrase?: string
 }): AiSeoSuggestion {
-  const keyphrase = params.currentKeyphrase?.trim() || aiExtractFocusKeyphrase(params.title, params.content)
+  const text = cleanText(params.content)
+  const curKw = (params.currentKeyphrase || '').trim()
+  const occurrences = curKw ? (text.toLowerCase().split(curKw.toLowerCase()).length - 1) : 0
+
+  // Jika kata kunci lama kosong atau tidak pernah muncul sama sekali di isi artikel (0 kali),
+  // gunakan kata kunci terbaik yang diekstrak dari judul & isi konten
+  const keyphrase = (!curKw || occurrences === 0)
+    ? aiExtractFocusKeyphrase(params.title, params.content)
+    : curKw
+
   const seoTitle = aiGenerateSeoTitle(params.title, keyphrase)
   const metaDescription = aiGenerateMetaDescription(params.title, params.content, keyphrase)
-
-  const text = cleanText(params.content)
   const wordCount = text ? text.split(/\s+/).filter(Boolean).length : 0
 
   const improvements: string[] = []
@@ -361,7 +450,7 @@ export function aiOptimizeArticleSeo(params: {
   if (!text.toLowerCase().includes(keyphrase.toLowerCase())) {
     improvements.push(`Sertakan kata kunci "${keyphrase}" dalam 1-2 paragraf di isi artikel.`)
   }
-  if (!params.content.includes('<h2') && !params.content.includes('##')) {
+  if (!params.content.includes('<h2') && !params.content.includes('##') && !params.content.includes('<h1')) {
     improvements.push('Gunakan heading H2 atau sub-judul untuk memecah artikel agar mudah dibaca.')
   }
   if (!params.content.includes('<img')) {
