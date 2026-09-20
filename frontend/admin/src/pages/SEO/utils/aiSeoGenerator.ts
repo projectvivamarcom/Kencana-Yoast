@@ -198,15 +198,11 @@ export function aiGenerateSeoTitle(title: string, keyphrase: string): string {
     }
 
     // Jika panjang sudah pas di rentang 30..55 karakter
-    if (cleanTitle.length <= targetMaxLen && cleanTitle.length >= targetMinLen) {
-      return `${stripTrailing(cleanTitle)}${brand}`
     if (workingTitle.length <= targetMaxLen && workingTitle.length >= targetMinLen) {
       return `${stripTrailing(workingTitle)}${brand}`
     }
 
     // Jika lebih panjang dari targetMaxLen, potong cerdas dengan mempertahankan klausa kata kunci
-    if (cleanTitle.length > targetMaxLen) {
-      const parts = cleanTitle.split(/[:\—\-]/).map((p) => p.trim()).filter(Boolean)
     if (workingTitle.length > targetMaxLen) {
       const parts = workingTitle.split(/[:\—\-]/).map((p) => p.trim()).filter(Boolean)
       for (const p of parts) {
@@ -216,17 +212,14 @@ export function aiGenerateSeoTitle(title: string, keyphrase: string): string {
       }
 
       // Potong di batas kata
-      let cut = cleanTitle.slice(0, targetMaxLen)
       let cut = workingTitle.slice(0, targetMaxLen)
       const lastSp = cut.lastIndexOf(' ')
-      if (lastSp > 25) cut = cut.slice(0, lastSp)
       if (lastSp > 20) cut = cut.slice(0, lastSp)
       cut = stripTrailing(cut)
       return `${cut}${brand}`
     }
 
     // Jika kurang dari targetMinLen, tambahkan keterangan berkualitas
-    return `${stripTrailing(cleanTitle)} Berkualitas${brand}`
     return `${stripTrailing(workingTitle)} Berkualitas${brand}`
   }
 
