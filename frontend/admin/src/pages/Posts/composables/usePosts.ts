@@ -1,10 +1,14 @@
-import { ref } from 'vue'
+import { ref, onMounted } from 'vue'
 import { usePostStore } from '../../../stores/postStore'
 import type { QuickEditData } from '../types/post.types'
 
 export function usePosts() {
   const postStore = usePostStore()
   const noticeMessage = ref<string | null>(null)
+
+  onMounted(() => {
+    postStore.fetchPosts()
+  })
 
   const handleSaveQuickEdit = (updated: QuickEditData) => {
     postStore.saveQuickEdit(updated)

@@ -1,39 +1,204 @@
 <script setup lang="ts">
 import { useTags } from './composables/useTags'
-import PageHeader from '../../components/common/PageHeader.vue'
 import TagForm from './components/TagForm.vue'
 import TagTable from './components/TagTable.vue'
 
 const {
-  tags,
+  paginatedTags,
+  totalItems,
+  totalPages,
+  currentPage,
+  perPage,
+  searchQuery,
+  screenOptionsOpen,
+  columns,
+  selectedIds,
+  bulkAction,
+  isAllSelected,
+  // Add form
   newName,
   newSlug,
+  newDescription,
+  // Quick edit
+  editingId,
+  editName,
+  editSlug,
+  // Methods
   handleAdd,
-  deleteTag
+  deleteTag,
+  applyBulkAction,
+  startQuickEdit,
+  cancelQuickEdit,
+  saveQuickEdit,
+  toggleSelectAll,
+  toggleSelectOne,
+  goToPage
 } = useTags()
 </script>
 
 <template>
-  <div class="space-y-4">
-    <PageHeader title="Tags" />
+  <div class="space-y-4 pb-12">
+    <!-- Top Screen Options Drawer -->
+    <div class="relative -mx-6 -mt-6">
+      <!-- Collapsible Options Panel -->
+      <div
+        v-if="screenOptionsOpen"
+        class="bg-white border-b border-[#c3c4c7] px-6 py-4 shadow-inner-xs transition-all"
+      >
+        <div class="space-y-3">
+          <div>
+            <h5 class="text-[13px] font-semibold text-[#1d2327] mb-2">Columns</h5>
+            <div class="flex flex-wrap items-center gap-x-6 gap-y-2 text-[13px] text-[#2c3338]">
+              <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                <input
+                  type="checkbox"
+                  v-model="columns.description"
+                  class="rounded-xs border-[#8c8f94] text-[#2271b1] focus:ring-0 w-4 h-4 cursor-pointer"
+                />
+                Description
+              </label>
+              <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                <input
+                  type="checkbox"
+                  v-model="columns.seoScore"
+                  class="rounded-xs border-[#8c8f94] text-[#2271b1] focus:ring-0 w-4 h-4 cursor-pointer"
+                />
+                SEO score
+              </label>
+              <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                <input
+                  type="checkbox"
+                  v-model="columns.readabilityScore"
+                  class="rounded-xs border-[#8c8f94] text-[#2271b1] focus:ring-0 w-4 h-4 cursor-pointer"
+                />
+                Readability score
+              </label>
+              <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                <input
+                  type="checkbox"
+                  v-model="columns.slug"
+                  class="rounded-xs border-[#8c8f94] text-[#2271b1] focus:ring-0 w-4 h-4 cursor-pointer"
+                />
+                Slug
+              </label>
+              <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                <input
+                  type="checkbox"
+                  v-model="columns.count"
+                  class="rounded-xs border-[#8c8f94] text-[#2271b1] focus:ring-0 w-4 h-4 cursor-pointer"
+                />
+                Count
+              </label>
+              <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                <input
+                  type="checkbox"
+                  v-model="columns.cornerstone"
+                  class="rounded-xs border-[#8c8f94] text-[#2271b1] focus:ring-0 w-4 h-4 cursor-pointer"
+                />
+                Cornerstone content
+              </label>
+            </div>
+          </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
-      <!-- Add Tag Form -->
-      <div class="md:col-span-5">
+          <div>
+            <h5 class="text-[13px] font-semibold text-[#1d2327] mb-2">Pagination</h5>
+            <div class="flex items-center gap-2 text-[13px] text-[#2c3338]">
+              <span>Number of items per page:</span>
+              <input
+                type="number"
+                v-model.number="perPage"
+                min="1"
+                max="999"
+                class="w-16 border border-[#8c8f94] rounded-[3px] px-2 py-1 text-[13px] text-center bg-white outline-none focus:border-[#2271b1]"
+              />
+            </div>
+          </div>
+
+          <div class="pt-2">
+            <button
+              type="button"
+              @click="screenOptionsOpen = false"
+              class="bg-[#2271b1] hover:bg-[#135e96] text-white text-[13px] font-medium px-3.5 py-1 rounded-[3px] shadow-xs cursor-pointer"
+            >
+              Apply
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab Button -->
+      <div class="flex justify-end px-6">
+        <button
+          type="button"
+          @click="screenOptionsOpen = !screenOptionsOpen"
+          class="bg-white hover:bg-gray-50 border border-t-0 border-[#c3c4c7] px-3 py-1 text-[13px] text-[#50575e] shadow-xs flex items-center gap-1 cursor-pointer rounded-b-[3px]"
+        >
+          Screen Options
+          <span class="text-[9px]">{{ screenOptionsOpen ? '▲' : '▼' }}</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Title & Search Bar -->
+    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pt-1">
+      <h1 class="text-[23px] font-normal text-[#1d2327]">Tags</h1>
+
+      <!-- Search Tags -->
+      <div class="flex items-center gap-1.5 self-end sm:self-auto">
+        <input
+          type="text"
+          v-model="searchQuery"
+          class="border border-[#8c8f94] rounded-[3px] px-2 py-1 text-[13px] bg-white text-[#2c3338] h-[30px] w-48 sm:w-56 outline-none focus:border-[#2271b1]"
+        />
+        <button
+          type="button"
+          class="bg-[#f6f7f7] hover:bg-[#f0f0f1] text-[#2271b1] border border-[#2271b1] px-3 py-1 text-[13px] rounded-[3px] h-[30px] font-normal cursor-pointer whitespace-nowrap"
+        >
+          Search Tags
+        </button>
+      </div>
+    </div>
+
+    <!-- Main Content: Left Form & Right Table -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start pt-1">
+      <!-- Add New Tag Form (Left) -->
+      <div class="lg:col-span-4 xl:col-span-4 bg-transparent">
         <TagForm
           :name="newName"
           :slug="newSlug"
+          :description="newDescription"
           @update:name="newName = $event"
           @update:slug="newSlug = $event"
+          @update:description="newDescription = $event"
           @submit="handleAdd"
         />
       </div>
 
-      <!-- Tags Table -->
-      <div class="md:col-span-7">
+      <!-- Tags Table (Right) -->
+      <div class="lg:col-span-8 xl:col-span-8">
         <TagTable
-          :tags="tags"
+          :tags="paginatedTags"
+          :columns="columns"
+          :total-items="totalItems"
+          :total-pages="totalPages"
+          :current-page="currentPage"
+          :selected-ids="selectedIds"
+          :is-all-selected="isAllSelected"
+          :bulk-action="bulkAction"
+          :editing-id="editingId"
+          :edit-name="editName"
+          :edit-slug="editSlug"
+          @update:bulk-action="bulkAction = $event"
+          @update:edit-name="editName = $event"
+          @update:edit-slug="editSlug = $event"
+          @toggle-select-all="toggleSelectAll"
+          @toggle-select-one="toggleSelectOne"
+          @apply-bulk="applyBulkAction"
           @delete="deleteTag"
+          @start-quick-edit="startQuickEdit"
+          @cancel-quick-edit="cancelQuickEdit"
+          @save-quick-edit="saveQuickEdit"
+          @page="goToPage"
         />
       </div>
     </div>

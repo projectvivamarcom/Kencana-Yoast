@@ -38,7 +38,7 @@ const authStore = useAuthStore()
 const postsSubmenuOpen = ref(true)
 
 const isPostsActive = computed(() => {
-  return route.path.startsWith('/posts')
+  return route.path.startsWith('/posts') || route.path === '/categories' || route.path === '/tags'
 })
 
 const roleBadgeColor = computed(() => {
@@ -122,6 +122,26 @@ const roleBadgeColor = computed(() => {
                 Add New Post
               </router-link>
             </li>
+            <li v-if="authStore.hasPermission('articles.view')">
+              <router-link
+                to="/categories"
+                @click="emit('close')"
+                class="block px-3 py-1.5 text-gray-300 hover:text-[#72aee6] transition-colors"
+                :class="{ 'text-white font-semibold bg-[#2271b1]/40 rounded-sm': route.path === '/categories' || route.path === '/posts/categories' }"
+              >
+                Categories
+              </router-link>
+            </li>
+            <li v-if="authStore.hasPermission('articles.view')">
+              <router-link
+                to="/tags"
+                @click="emit('close')"
+                class="block px-3 py-1.5 text-gray-300 hover:text-[#72aee6] transition-colors"
+                :class="{ 'text-white font-semibold bg-[#2271b1]/40 rounded-sm': route.path === '/tags' || route.path === '/posts/tags' }"
+              >
+                Tags
+              </router-link>
+            </li>
           </ul>
         </li>
 
@@ -201,43 +221,6 @@ const roleBadgeColor = computed(() => {
           </router-link>
         </li>
 
-        <!-- 7. Categories (Content Writer, Super Admin) -->
-        <li v-if="authStore.hasPermission('articles.view')">
-          <router-link
-            to="/categories"
-            @click="emit('close')"
-            class="flex items-center justify-between px-3 py-2 text-gray-300 hover:bg-wp-sidebarHover hover:text-[#72aee6] transition-colors relative"
-            :class="{ 'bg-wp-blue text-white font-medium': route.path === '/categories' }"
-          >
-            <div class="flex items-center space-x-2.5">
-              <FolderTree class="w-4 h-4 opacity-90" />
-              <span>Categories</span>
-            </div>
-            <span
-              v-if="route.path === '/categories'"
-              class="absolute right-0 top-0 bottom-0 w-1 bg-white"
-            ></span>
-          </router-link>
-        </li>
-
-        <!-- 8. Tags (Content Writer, Super Admin) -->
-        <li v-if="authStore.hasPermission('articles.view')">
-          <router-link
-            to="/tags"
-            @click="emit('close')"
-            class="flex items-center justify-between px-3 py-2 text-gray-300 hover:bg-wp-sidebarHover hover:text-[#72aee6] transition-colors relative"
-            :class="{ 'bg-wp-blue text-white font-medium': route.path === '/tags' }"
-          >
-            <div class="flex items-center space-x-2.5">
-              <TagIcon class="w-4 h-4 opacity-90" />
-              <span>Tags</span>
-            </div>
-            <span
-              v-if="route.path === '/tags'"
-              class="absolute right-0 top-0 bottom-0 w-1 bg-white"
-            ></span>
-          </router-link>
-        </li>
 
         <!-- Divider -->
         <li v-if="authStore.hasPermission('seo.analyze') || authStore.hasPermission('settings.view')" class="h-[1px] bg-[#2c3338] my-1.5 mx-2"></li>

@@ -3,13 +3,15 @@ import { computed } from 'vue'
 
 const props = withDefaults(
   defineProps<{
-    score: number
+    score: number | null | undefined
+    type?: 'seo' | 'readability' | 'auto'
     label?: string
     size?: 'sm' | 'md' | 'lg'
     showLabel?: boolean
     showNumber?: boolean
   }>(),
   {
+    type: 'auto',
     label: '',
     size: 'sm',
     showLabel: false,
@@ -18,7 +20,21 @@ const props = withDefaults(
 )
 
 const category = computed(() => {
-  if (props.score >= 80) return 'good'
+  // If null or undefined
+  if (props.score === null || props.score === undefined) {
+    if (props.type === 'readability') return 'na'
+    // For SEO: in Yoast WordPress wp-admin, no focus keyword is marked with a RED dot
+    return 'poor'
+  }
+
+  // If score is 0
+  if (props.score === 0) {
+    if (props.type === 'readability') return 'na'
+    return 'poor'
+  }
+
+  // Yoast score ranges: 76-100 Good, 50-75 Needs Improvement / OK, <50 Poor
+  if (props.score >= 76) return 'good'
   if (props.score >= 50) return 'improvement'
   return 'poor'
 })
@@ -39,15 +55,32 @@ const badgeConfig = computed(() => {
         text: 'Needs Improvement',
         ring: 'ring-amber-500/20'
       }
+    case 'na':
+      return {
+        bg: 'bg-gray-50 text-gray-500 border-gray-200',
+        dot: 'bg-gray-400',
+        text: 'Not Available',
+        ring: 'ring-gray-400/20'
+      }
     case 'poor':
     default:
       return {
         bg: 'bg-rose-50 text-rose-700 border-rose-300',
         dot: 'bg-rose-500',
-        text: 'Poor',
+        text: 'Needs Improvement',
         ring: 'ring-rose-500/20'
       }
   }
+})
+
+const displayValue = computed(() => {
+  if (props.score === null || props.score === undefined) {
+    return '—'
+  }
+  if (props.score === 0 && props.type === 'readability') {
+    return '—'
+  }
+  return props.score
 })
 </script>
 
@@ -58,10 +91,10 @@ const badgeConfig = computed(() => {
       badgeConfig.bg,
       size === 'sm' ? 'px-2 py-0.5 text-[11px]' : size === 'md' ? 'px-2.5 py-1 text-xs' : 'px-3.5 py-1.5 text-sm'
     ]"
-    :title="`${label ? label + ': ' : ''}${score}/100 (${badgeConfig.text})`"
+    :title="`${label ? label + ': ' : ''}${props.score !== null && props.score !== undefined && !(props.score === 0 && props.type === 'readability') ? props.score + '/100 ' : ''}(${badgeConfig.text})`"
   >
     <span class="w-2 h-2 rounded-full shrink-0 shadow-sm" :class="badgeConfig.dot"></span>
-    <span v-if="showNumber" class="font-semibold tabular-nums">{{ score }}</span>
+    <span v-if="showNumber" class="font-semibold tabular-nums">{{ displayValue }}</span>
     <span v-if="showLabel" class="font-medium" :class="{ 'ml-0.5 opacity-90': showNumber }">{{ showNumber ? `(${badgeConfig.text})` : badgeConfig.text }}</span>
   </div>
 </template>

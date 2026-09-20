@@ -23,8 +23,8 @@ const props = defineProps<{
   canonicalUrl: string
   robotsMeta: string
   featuredImage?: string
-  seoScore: number
-  readabilityScore: number
+  seoScore: number | null
+  readabilityScore: number | null
   analysisResponse: AnalyzeResponse | null
   isAnalyzing: boolean
 }>()
@@ -168,10 +168,10 @@ const technicalItems = computed(() => {
           <div class="space-y-0.5">
             <div class="text-[11px] uppercase tracking-wider text-gray-500 font-semibold">Kencana SEO Score</div>
             <div class="text-base font-bold text-gray-800 tabular-nums">
-              {{ seoScore }} / 100
+              {{ seoScore !== null ? seoScore : '—' }} / 100
             </div>
             <div class="pt-0.5">
-              <ScoreBadge :score="seoScore" size="sm" :show-label="true" :show-number="false" />
+              <ScoreBadge :score="seoScore" type="seo" size="sm" :show-label="true" :show-number="false" />
             </div>
           </div>
         </div>
@@ -184,10 +184,10 @@ const technicalItems = computed(() => {
           <div class="space-y-0.5">
             <div class="text-[11px] uppercase tracking-wider text-gray-500 font-semibold">Readability Score</div>
             <div class="text-base font-bold text-gray-800 tabular-nums">
-              {{ readabilityScore }} / 100
+              {{ readabilityScore !== null ? readabilityScore : '—' }} / 100
             </div>
             <div class="pt-0.5">
-              <ScoreBadge :score="readabilityScore" size="sm" :show-label="true" :show-number="false" />
+              <ScoreBadge :score="readabilityScore" type="readability" size="sm" :show-label="true" :show-number="false" />
             </div>
           </div>
         </div>

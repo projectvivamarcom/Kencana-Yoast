@@ -5,8 +5,8 @@ export interface Post {
   author: string
   categories: string[]
   tags: string[]
-  seoScore: number
-  readabilityScore: number
+  seoScore: number | null
+  readabilityScore: number | null
   seoTitle: string
   metaDescription: string
   focusKeyword: string
@@ -14,12 +14,20 @@ export interface Post {
   robotsMeta: 'index, follow' | 'noindex, follow' | 'noindex, nofollow' | 'index, nofollow'
   indexStatus: 'Indexed' | 'Noindex' | 'Excluded'
   date: string
-  status: 'Published' | 'Draft' | 'Pending Review'
+  status: 'Published' | 'Draft' | 'Pending Review' | 'Archived'
   content: string
   featuredImage?: string
+  isCornerstone?: boolean
+  robotsIndex?: 'index' | 'noindex'
+  robotsFollow?: 'follow' | 'nofollow'
+  schemaPageType?: string
+  schemaArticleType?: string
   ogTitle?: string
   ogDescription?: string
   ogImage?: string
+  twitterTitle?: string
+  twitterDescription?: string
+  twitterImage?: string
 }
 
 export interface QuickEditData {
@@ -39,7 +47,7 @@ export interface QuickEditData {
 export interface PostFilterState {
   search: string
   category: string
-  statusFilter: 'all' | 'Published' | 'Draft' | 'Pending Review'
+  statusFilter: 'all' | 'Published' | 'Draft' | 'Pending Review' | 'Archived'
   seoScoreFilter: 'all' | 'good' | 'improvement' | 'poor'
   readabilityFilter: 'all' | 'good' | 'improvement' | 'poor'
   indexStatusFilter: 'all' | 'Indexed' | 'Noindex'

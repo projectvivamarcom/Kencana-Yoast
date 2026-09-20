@@ -1,9 +1,14 @@
 import { defineStore } from 'pinia'
 import type { Post, QuickEditData, Category, Tag, AnalyzeResponse } from '../types/seo'
 import { seoService } from '../services/seoService'
+import { laravelClient } from '../services/http/laravelClient'
+import { INITIAL_CATEGORIES } from '../pages/Categories/composables/categoryData'
+import { INITIAL_TAGS } from '../pages/Tags/composables/tagData'
 
 export const usePostStore = defineStore('posts', {
   state: () => ({
+    isLoading: false,
+    isLoaded: false,
     posts: [
       {
         id: 1,
@@ -17,7 +22,7 @@ export const usePostStore = defineStore('posts', {
         seoTitle: 'Review Rumah Mewah Kencana Hills Surabaya Barat | Kencana Properti',
         metaDescription: 'Temukan ulasan lengkap Kencana Hills Surabaya Barat. Fasilitas bintang lima, lokasi strategis, dan potensi capital gain tinggi untuk investasi keluarga.',
         focusKeyword: 'kencana hills',
-        canonicalUrl: 'https://kencana.id/posts/review-rumah-mewah-kencana-hills-surabaya-barat',
+        canonicalUrl: 'https://kencanaindonesia.co.id/review-rumah-mewah-kencana-hills-surabaya-barat/',
         robotsMeta: 'index, follow',
         indexStatus: 'Indexed',
         date: '2026/02/28 at 10:15 am',
@@ -37,7 +42,7 @@ export const usePostStore = defineStore('posts', {
         seoTitle: 'Panduan Lengkap Memilih Baja Ringan Kencana Truss | Kencana',
         metaDescription: 'Kenali keunggulan baja ringan Kencana Truss berstandar SNI. Kuat, tahan karat, presisi tinggi, dan hemat biaya untuk atap rumah impian Anda.',
         focusKeyword: 'kencana truss',
-        canonicalUrl: 'https://kencana.id/posts/panduan-memilih-baja-ringan-kencana-truss',
+        canonicalUrl: 'https://kencanaindonesia.co.id/panduan-memilih-baja-ringan-kencana-truss/',
         robotsMeta: 'index, follow',
         indexStatus: 'Indexed',
         date: '2026/02/25 at 02:40 pm',
@@ -57,7 +62,7 @@ export const usePostStore = defineStore('posts', {
         seoTitle: 'Tren Desain Interior Minimalis Modern 2026',
         metaDescription: 'Inspirasi desain interior minimalis modern 2026 untuk rumah compact agar terlihat luas dan estetis.',
         focusKeyword: 'desain interior',
-        canonicalUrl: 'https://kencana.id/posts/tren-desain-interior-minimalis-modern-2026',
+        canonicalUrl: 'https://kencanaindonesia.co.id/tren-desain-interior-minimalis-modern-2026/',
         robotsMeta: 'index, follow',
         indexStatus: 'Indexed',
         date: '2026/02/20 at 09:30 am',
@@ -77,7 +82,7 @@ export const usePostStore = defineStore('posts', {
         seoTitle: 'Tips Merawat Genteng Metal',
         metaDescription: 'Cara merawat genteng metal agar awet.',
         focusKeyword: 'genteng metal',
-        canonicalUrl: 'https://kencana.id/posts/tips-merawat-genteng-metal-kencana',
+        canonicalUrl: 'https://kencanaindonesia.co.id/tips-merawat-genteng-metal-kencana/',
         robotsMeta: 'noindex, follow',
         indexStatus: 'Noindex',
         date: '2026/02/15 at 11:20 am',
@@ -97,7 +102,7 @@ export const usePostStore = defineStore('posts', {
         seoTitle: 'Perbedaan Hollow Kencana dan Pipa Baja Biasa untuk Plafon Kuat',
         metaDescription: 'Pelajari perbedaan spesifikasi dan keunggulan hollow Kencana dibandingkan pipa biasa untuk rangka plafon rumah yang tahan lama dan presisi.',
         focusKeyword: 'hollow kencana',
-        canonicalUrl: 'https://kencana.id/posts/perbedaan-hollow-kencana-dan-pipa-baja',
+        canonicalUrl: 'https://kencanaindonesia.co.id/perbedaan-hollow-kencana-dan-pipa-baja/',
         robotsMeta: 'index, follow',
         indexStatus: 'Indexed',
         date: '2026/02/10 at 04:00 pm',
@@ -117,7 +122,7 @@ export const usePostStore = defineStore('posts', {
         seoTitle: 'Update Proyek Kencana',
         metaDescription: 'Pembangunan cluster baru di Kencana Signature.',
         focusKeyword: 'cluster amethyst',
-        canonicalUrl: 'https://kencana.id/posts/update-proyek-kencana-signature-cluster-amethyst',
+        canonicalUrl: 'https://kencanaindonesia.co.id/update-proyek-kencana-signature-cluster-amethyst/',
         robotsMeta: 'index, follow',
         indexStatus: 'Indexed',
         date: '2026/02/05 at 01:10 pm',
@@ -127,26 +132,8 @@ export const usePostStore = defineStore('posts', {
       }
     ] as Post[],
 
-    categories: [
-      { id: 1, name: 'Properti', slug: 'properti', count: 2 },
-      { id: 2, name: 'Investasi', slug: 'investasi', count: 1 },
-      { id: 3, name: 'Konstruksi', slug: 'konstruksi', count: 2 },
-      { id: 4, name: 'Material', slug: 'material', count: 2 },
-      { id: 5, name: 'Arsitektur', slug: 'arsitektur', count: 1 },
-      { id: 6, name: 'Tips & Trik', slug: 'tips-trik', count: 1 },
-      { id: 7, name: 'Berita', slug: 'berita', count: 1 }
-    ] as Category[],
-
-    tags: [
-      { id: 1, name: 'Rumah Mewah', slug: 'rumah-mewah', count: 1 },
-      { id: 2, name: 'Surabaya Barat', slug: 'surabaya-barat', count: 1 },
-      { id: 3, name: 'Kencana Hills', slug: 'kencana-hills', count: 1 },
-      { id: 4, name: 'Baja Ringan', slug: 'baja-ringan', count: 2 },
-      { id: 5, name: 'Kencana Truss', slug: 'kencana-truss', count: 1 },
-      { id: 6, name: 'Interior', slug: 'interior', count: 1 },
-      { id: 7, name: 'Genteng Metal', slug: 'genteng-metal', count: 1 },
-      { id: 8, name: 'Hollow Kencana', slug: 'hollow-kencana', count: 1 }
-    ] as Tag[],
+    categories: [...INITIAL_CATEGORIES] as Category[],
+    tags: [...INITIAL_TAGS] as Tag[],
 
     // Filters for All Posts page
     filters: {
@@ -192,16 +179,19 @@ export const usePostStore = defineStore('posts', {
 
         // SEO Score filter
         if (state.filters.seoScoreFilter !== 'all') {
-          if (state.filters.seoScoreFilter === 'good' && post.seoScore < 80) return false
-          if (state.filters.seoScoreFilter === 'improvement' && (post.seoScore < 50 || post.seoScore >= 80)) return false
-          if (state.filters.seoScoreFilter === 'poor' && post.seoScore >= 50) return false
+          const s = post.seoScore !== null && post.seoScore !== undefined ? post.seoScore : 0
+          if (state.filters.seoScoreFilter === 'good' && s < 76) return false
+          if (state.filters.seoScoreFilter === 'improvement' && (s < 50 || s >= 76)) return false
+          if (state.filters.seoScoreFilter === 'poor' && s >= 50) return false
         }
 
         // Readability filter
         if (state.filters.readabilityFilter !== 'all') {
-          if (state.filters.readabilityFilter === 'good' && post.readabilityScore < 80) return false
-          if (state.filters.readabilityFilter === 'improvement' && (post.readabilityScore < 50 || post.readabilityScore >= 80)) return false
-          if (state.filters.readabilityFilter === 'poor' && post.readabilityScore >= 50) return false
+          const r = post.readabilityScore !== null && post.readabilityScore !== undefined ? post.readabilityScore : 0
+          if (state.filters.readabilityFilter === 'good' && r < 76) return false
+          if (state.filters.readabilityFilter === 'improvement' && (r < 50 || r >= 76)) return false
+          if (state.filters.readabilityFilter === 'poor' && (r === 0 || r >= 50)) return false
+          if (state.filters.readabilityFilter === 'na' && r !== 0) return false
         }
 
         // Index Status filter
@@ -239,6 +229,133 @@ export const usePostStore = defineStore('posts', {
   },
 
   actions: {
+    // Fetch articles from Laravel API (with fallback)
+    async fetchPosts(force = false) {
+      if (this.isLoaded && !force) return
+      this.isLoading = true
+      try {
+        const response = await laravelClient.get('/articles')
+        const data = response.data?.data || []
+
+        if (Array.isArray(data) && data.length > 0) {
+          this.posts = data.map((item: any) => this.mapArticleToPost(item))
+          this.updateDynamicCategoriesAndTags()
+          this.backendStatus = 'online'
+          this.isLoaded = true
+          return
+        }
+      } catch (err) {
+        console.warn('Failed to fetch from Laravel API, keeping fallback posts:', err)
+        this.backendStatus = 'offline'
+      } finally {
+        this.isLoading = false
+      }
+    },
+
+    mapArticleToPost(item: any): Post {
+      const rawStatus = (item.status || 'published').toLowerCase()
+      const statusCapitalized: Post['status'] = rawStatus === 'draft' 
+        ? 'Draft' 
+        : rawStatus === 'pending review' 
+          ? 'Pending Review' 
+          : 'Published'
+
+      const catName = item.category || 'Berita'
+
+      // Formatted date
+      let formattedDate = item.date_published || ''
+      if (!formattedDate && item.published_at) {
+        try {
+          const d = new Date(item.published_at)
+          formattedDate = `${d.getFullYear()}/${String(d.getMonth() + 1).padStart(2, '0')}/${String(d.getDate()).padStart(2, '0')}`
+        } catch {
+          formattedDate = '2026/09/16'
+        }
+      }
+
+      return {
+        id: item.id,
+        title: item.title || '',
+        slug: item.slug || '',
+        author: item.author || 'Redaksi Kencana',
+        categories: [catName],
+        tags: [catName, 'Baja Ringan', 'Kencana'],
+        seoScore: item.seo_score !== null && item.seo_score !== undefined ? Number(item.seo_score) : null,
+        readabilityScore: item.readability_score !== null && item.readability_score !== undefined ? Number(item.readability_score) : null,
+        seoTitle: item.seo_title || item.title || '',
+        metaDescription: item.meta_description || item.excerpt || '',
+        focusKeyword: item.focus_keyword || '',
+        canonicalUrl: item.canonical_url || `https://kencanaindonesia.co.id/${item.slug}/`,
+        robotsMeta: 'index, follow',
+        indexStatus: 'Indexed',
+        date: formattedDate || '2026/09/16 at 10:00 am',
+        status: statusCapitalized,
+        content: item.content || '',
+        featuredImage: item.image || item.featured_image || '',
+        isCornerstone: Boolean(item.is_cornerstone),
+        robotsIndex: (item.robots_index || 'index') as 'index' | 'noindex',
+        robotsFollow: (item.robots_follow || 'follow') as 'follow' | 'nofollow',
+        schemaPageType: item.schema_page_type || 'WebPage',
+        schemaArticleType: item.schema_article_type || 'Article',
+        ogTitle: item.og_title || '',
+        ogDescription: item.og_description || '',
+        ogImage: item.og_image || '',
+        twitterTitle: item.twitter_title || '',
+        twitterDescription: item.twitter_description || '',
+        twitterImage: item.twitter_image || ''
+      }
+    },
+
+    updateDynamicCategoriesAndTags() {
+      const catCounts: Record<string, number> = {}
+      const tagCounts: Record<string, number> = {}
+
+      this.posts.forEach((p) => {
+        p.categories?.forEach((c) => {
+          if (c) catCounts[c] = (catCounts[c] || 0) + 1
+        })
+        p.tags?.forEach((t) => {
+          if (t) tagCounts[t] = (tagCounts[t] || 0) + 1
+        })
+      })
+
+      // Update counts or add new categories
+      Object.keys(catCounts).forEach((name) => {
+        const found = this.categories.find((c) => c.name.toLowerCase() === name.toLowerCase())
+        if (found) {
+          found.count = Math.max(found.count || 0, catCounts[name])
+        } else {
+          this.categories.push({
+            id: Date.now() + Math.floor(Math.random() * 1000),
+            name,
+            slug: name.toLowerCase().replace(/\s+/g, '-'),
+            count: catCounts[name],
+            seoScore: 'poor',
+            readabilityScore: 'na',
+            cornerstone: false
+          })
+        }
+      })
+
+      // Update counts or add new tags
+      Object.keys(tagCounts).forEach((name) => {
+        const found = this.tags.find((t) => t.name.toLowerCase() === name.toLowerCase())
+        if (found) {
+          found.count = Math.max(found.count || 0, tagCounts[name])
+        } else {
+          this.tags.push({
+            id: Date.now() + Math.floor(Math.random() * 1000),
+            name,
+            slug: name.toLowerCase().replace(/\s+/g, '-'),
+            count: tagCounts[name],
+            seoScore: 'poor',
+            readabilityScore: 'na',
+            cornerstone: false
+          })
+        }
+      })
+    },
+
     // Quick Edit
     openQuickEdit(post: Post) {
       this.quickEditPost = {
@@ -248,7 +365,7 @@ export const usePostStore = defineStore('posts', {
         seoTitle: post.seoTitle || post.title,
         metaDescription: post.metaDescription || '',
         focusKeyword: post.focusKeyword || '',
-        canonicalUrl: post.canonicalUrl || `https://kencana.id/posts/${post.slug}`,
+        canonicalUrl: post.canonicalUrl || `https://kencanaindonesia.co.id/${post.slug}/`,
         robotsMeta: post.robotsMeta || 'index, follow',
         status: post.status,
         categories: [...post.categories],
@@ -260,7 +377,7 @@ export const usePostStore = defineStore('posts', {
       this.quickEditPost = null
     },
 
-    saveQuickEdit(updated: QuickEditData) {
+    async saveQuickEdit(updated: QuickEditData) {
       const idx = this.posts.findIndex((p) => p.id === updated.id)
       if (idx !== -1) {
         this.posts[idx] = {
@@ -277,12 +394,32 @@ export const usePostStore = defineStore('posts', {
         }
       }
       this.closeQuickEdit()
+
+      // Sinkronisasi pembaruan ke backend jika server aktif
+      try {
+        await laravelClient.put(`/articles/${updated.id}`, {
+          title: updated.title,
+          slug: updated.slug,
+          seo_title: updated.seoTitle,
+          meta_description: updated.metaDescription,
+          focus_keyword: updated.focusKeyword,
+          canonical_url: updated.canonicalUrl,
+          status: updated.status.toLowerCase()
+        })
+      } catch (e) {
+        console.warn('Could not sync update to backend:', e)
+      }
     },
 
     // Delete post
-    deletePost(id: number) {
+    async deletePost(id: number) {
       this.posts = this.posts.filter((p) => p.id !== id)
       this.selectedPostIds = this.selectedPostIds.filter((selId) => selId !== id)
+      try {
+        await laravelClient.delete(`/articles/${id}`)
+      } catch (e) {
+        console.warn('Could not sync delete to backend:', e)
+      }
     },
 
     // Bulk actions

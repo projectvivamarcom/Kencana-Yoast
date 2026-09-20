@@ -1,9 +1,9 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { ref, watch } from 'vue'
 import { Calendar, Eye, FileText, ChevronDown, ChevronUp } from 'lucide-vue-next'
 
 const props = defineProps<{
-  status: 'Published' | 'Draft' | 'Pending Review'
+  status: 'Published' | 'Draft' | 'Pending Review' | 'Archived'
   visibility?: 'Public' | 'Private' | 'Password protected'
   publishDate: string
   isEditMode?: boolean
@@ -11,8 +11,9 @@ const props = defineProps<{
 }>()
 
 const emit = defineEmits<{
-  (e: 'update:status', val: 'Published' | 'Draft' | 'Pending Review'): void
+  (e: 'update:status', val: 'Published' | 'Draft' | 'Pending Review' | 'Archived'): void
   (e: 'update:visibility', val: 'Public' | 'Private' | 'Password protected'): void
+  (e: 'update:publishDate', val: string): void
   (e: 'saveDraft'): void
   (e: 'publish'): void
   (e: 'preview'): void
@@ -20,133 +21,257 @@ const emit = defineEmits<{
 }>()
 
 const isOpen = ref(true)
+
+// Editing states
 const isEditingStatus = ref(false)
+const tempStatus = ref(props.status)
+
 const isEditingVisibility = ref(false)
-const selectedVisibility = ref(props.visibility || 'Public')
+const tempVisibility = ref(props.visibility || 'Public')
+const passwordValue = ref('')
+
+const isEditingDate = ref(false)
+const tempDate = ref(props.publishDate || '16 September 2026')
+
+watch(() => props.status, (val) => { tempStatus.value = val })
+watch(() => props.visibility, (val) => { tempVisibility.value = val || 'Public' })
+watch(() => props.publishDate, (val) => { tempDate.value = val })
+
+// Status actions
+const handleSaveStatus = () => {
+  emit('update:status', tempStatus.value)
+  isEditingStatus.value = false
+}
+const handleCancelStatus = () => {
+  tempStatus.value = props.status
+  isEditingStatus.value = false
+}
+
+// Visibility actions
+const handleSaveVisibility = () => {
+  emit('update:visibility', tempVisibility.value)
+  isEditingVisibility.value = false
+}
+const handleCancelVisibility = () => {
+  tempVisibility.value = props.visibility || 'Public'
+  isEditingVisibility.value = false
+}
+
+// Date actions
+const handleSaveDate = () => {
+  emit('update:publishDate', tempDate.value)
+  isEditingDate.value = false
+}
+const handleCancelDate = () => {
+  tempDate.value = props.publishDate
+  isEditingDate.value = false
+}
 </script>
 
 <template>
-  <div class="wp-postbox bg-white border border-wp-border rounded shadow-xs mb-4">
-    <!-- Postbox Header -->
-    <div 
+  <div class="bg-white border border-[#c3c4c7] rounded-[3px] shadow-xs mb-4">
+    <!-- Header -->
+    <div
       @click="isOpen = !isOpen"
-      class="wp-postbox-header flex items-center justify-between px-3.5 py-2.5 bg-gray-50 border-b border-wp-border cursor-pointer select-none"
+      class="flex items-center justify-between px-3.5 py-2.5 bg-white border-b border-[#c3c4c7] cursor-pointer select-none"
     >
-      <span class="font-semibold text-xs text-gray-800">Publish</span>
+      <span class="font-semibold text-[13px] text-[#1d2327]">Publish</span>
       <button type="button" class="text-gray-500 hover:text-gray-800">
-        <ChevronUp v-if="isOpen" class="w-3.5 h-3.5" />
-        <ChevronDown v-else class="w-3.5 h-3.5" />
+        <ChevronUp v-if="isOpen" class="w-4 h-4 text-[#50575e]" />
+        <ChevronDown v-else class="w-4 h-4 text-[#50575e]" />
       </button>
     </div>
 
-    <!-- Postbox Body -->
-    <div v-show="isOpen" class="p-3 text-xs text-wp-text space-y-3">
-      <!-- Top Action: Save Draft & Preview -->
-      <div class="flex items-center justify-between pb-2 border-b border-gray-200">
-        <button 
-          type="button" 
+    <!-- Body -->
+    <div v-show="isOpen" class="p-3.5 text-[13px] text-[#2c3338] space-y-3.5">
+      <!-- Top Actions: Save Draft & Preview -->
+      <div class="flex items-center justify-between pb-3 border-b border-[#f0f0f1]">
+        <button
+          type="button"
           @click="emit('saveDraft')"
           :disabled="isSaving"
-          class="wp-btn text-xs py-1 cursor-pointer"
+          class="border border-[#8c8f94] bg-[#f6f7f7] hover:bg-[#f0f0f1] text-[#2c3338] px-3 py-1 text-[13px] rounded-[3px] font-normal cursor-pointer transition-colors shadow-2xs"
         >
           Save Draft
         </button>
-        <button 
-          type="button" 
+        <button
+          type="button"
           @click="emit('preview')"
-          class="wp-btn text-xs py-1 flex items-center space-x-1 cursor-pointer"
+          class="border border-[#8c8f94] bg-[#f6f7f7] hover:bg-[#f0f0f1] text-[#2c3338] px-3 py-1 text-[13px] rounded-[3px] font-normal flex items-center gap-1.5 cursor-pointer transition-colors shadow-2xs"
         >
-          <Eye class="w-3.5 h-3.5 text-gray-500" />
+          <Eye class="w-4 h-4 text-[#50575e]" />
           <span>Preview</span>
         </button>
       </div>
 
       <!-- Publishing Details -->
-      <div class="space-y-2.5 text-gray-600">
-        <!-- Status -->
-        <div class="flex items-start justify-between">
-          <div class="flex items-center space-x-1.5">
-            <FileText class="w-3.5 h-3.5 text-gray-400 shrink-0" />
-            <span>Status:</span>
-            <strong class="text-gray-800 font-semibold">{{ status }}</strong>
+      <div class="space-y-3 text-[#50575e]">
+        <!-- 1. Status -->
+        <div>
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <FileText class="w-4 h-4 text-[#8c8f94] shrink-0" />
+              <span>Status:</span>
+              <strong class="text-[#1d2327] font-semibold">{{ status }}</strong>
+            </div>
+            <button
+              type="button"
+              @click="isEditingStatus = !isEditingStatus"
+              class="text-[#2271b1] hover:underline cursor-pointer text-[13px]"
+            >
+              {{ isEditingStatus ? 'Cancel' : 'Edit' }}
+            </button>
           </div>
-          <button 
-            type="button" 
-            @click="isEditingStatus = !isEditingStatus"
-            class="text-[#2271b1] hover:underline cursor-pointer"
-          >
-            {{ isEditingStatus ? 'Cancel' : 'Edit' }}
-          </button>
-        </div>
 
-        <!-- Status selector dropdown when editing -->
-        <div v-if="isEditingStatus" class="p-2 bg-gray-50 border border-gray-200 rounded space-y-2">
-          <select 
-            :value="status"
-            @change="emit('update:status', ($event.target as HTMLSelectElement).value as any); isEditingStatus = false"
-            class="wp-select w-full"
-          >
-            <option value="Published">Published</option>
-            <option value="Pending Review">Pending Review</option>
-            <option value="Draft">Draft</option>
-          </select>
-        </div>
-
-        <!-- Visibility -->
-        <div class="flex items-start justify-between">
-          <div class="flex items-center space-x-1.5">
-            <Eye class="w-3.5 h-3.5 text-gray-400 shrink-0" />
-            <span>Visibility:</span>
-            <strong class="text-gray-800 font-semibold">{{ selectedVisibility }}</strong>
+          <!-- Status Editor Drawer -->
+          <div v-if="isEditingStatus" class="mt-2 p-2.5 bg-[#f6f7f7] border border-[#dcdcde] rounded-[3px] space-y-2">
+            <select
+              v-model="tempStatus"
+              class="w-full border border-[#8c8f94] rounded-[3px] px-2 py-1 text-[13px] bg-white text-[#2c3338] outline-none focus:border-[#2271b1]"
+            >
+              <option value="Published">Published</option>
+              <option value="Pending Review">Pending Review</option>
+              <option value="Draft">Draft</option>
+              <option value="Archived">Archived</option>
+            </select>
+            <div class="flex items-center gap-2 pt-1">
+              <button
+                type="button"
+                @click="handleSaveStatus"
+                class="bg-[#f6f7f7] hover:bg-[#f0f0f1] text-[#2271b1] border border-[#2271b1] px-2.5 py-0.5 text-xs rounded-[3px] cursor-pointer"
+              >
+                OK
+              </button>
+              <button
+                type="button"
+                @click="handleCancelStatus"
+                class="text-[#2271b1] hover:underline text-xs cursor-pointer"
+              >
+                Cancel
+              </button>
+            </div>
           </div>
-          <button 
-            type="button" 
-            @click="isEditingVisibility = !isEditingVisibility"
-            class="text-[#2271b1] hover:underline cursor-pointer"
-          >
-            {{ isEditingVisibility ? 'Cancel' : 'Edit' }}
-          </button>
         </div>
 
-        <!-- Visibility options -->
-        <div v-if="isEditingVisibility" class="p-2 bg-gray-50 border border-gray-200 rounded space-y-1">
-          <label class="flex items-center space-x-2 text-[11px] cursor-pointer">
-            <input type="radio" v-model="selectedVisibility" value="Public" @change="emit('update:visibility', 'Public')" />
-            <span>Public</span>
-          </label>
-          <label class="flex items-center space-x-2 text-[11px] cursor-pointer">
-            <input type="radio" v-model="selectedVisibility" value="Private" @change="emit('update:visibility', 'Private')" />
-            <span>Private</span>
-          </label>
-          <label class="flex items-center space-x-2 text-[11px] cursor-pointer">
-            <input type="radio" v-model="selectedVisibility" value="Password protected" @change="emit('update:visibility', 'Password protected')" />
-            <span>Password protected</span>
-          </label>
+        <!-- 2. Visibility -->
+        <div>
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <Eye class="w-4 h-4 text-[#8c8f94] shrink-0" />
+              <span>Visibility:</span>
+              <strong class="text-[#1d2327] font-semibold">{{ visibility || 'Public' }}</strong>
+            </div>
+            <button
+              type="button"
+              @click="isEditingVisibility = !isEditingVisibility"
+              class="text-[#2271b1] hover:underline cursor-pointer text-[13px]"
+            >
+              {{ isEditingVisibility ? 'Cancel' : 'Edit' }}
+            </button>
+          </div>
+
+          <!-- Visibility Editor Drawer -->
+          <div v-if="isEditingVisibility" class="mt-2 p-2.5 bg-[#f6f7f7] border border-[#dcdcde] rounded-[3px] space-y-2 text-xs">
+            <label class="flex items-center gap-2 cursor-pointer text-[#2c3338]">
+              <input type="radio" v-model="tempVisibility" value="Public" class="text-[#2271b1]" />
+              <span>Public</span>
+            </label>
+            <label class="flex items-center gap-2 cursor-pointer text-[#2c3338]">
+              <input type="radio" v-model="tempVisibility" value="Password protected" class="text-[#2271b1]" />
+              <span>Password protected</span>
+            </label>
+            <div v-if="tempVisibility === 'Password protected'" class="pl-5 pt-1">
+              <input
+                type="text"
+                v-model="passwordValue"
+                placeholder="Password"
+                class="border border-[#8c8f94] rounded-[3px] px-2 py-0.5 text-xs w-full bg-white"
+              />
+            </div>
+            <label class="flex items-center gap-2 cursor-pointer text-[#2c3338]">
+              <input type="radio" v-model="tempVisibility" value="Private" class="text-[#2271b1]" />
+              <span>Private</span>
+            </label>
+
+            <div class="flex items-center gap-2 pt-1">
+              <button
+                type="button"
+                @click="handleSaveVisibility"
+                class="bg-[#f6f7f7] hover:bg-[#f0f0f1] text-[#2271b1] border border-[#2271b1] px-2.5 py-0.5 text-xs rounded-[3px] cursor-pointer"
+              >
+                OK
+              </button>
+              <button
+                type="button"
+                @click="handleCancelVisibility"
+                class="text-[#2271b1] hover:underline text-xs cursor-pointer"
+              >
+                Cancel
+              </button>
+            </div>
+          </div>
         </div>
 
-        <!-- Publish Date -->
-        <div class="flex items-center space-x-1.5">
-          <Calendar class="w-3.5 h-3.5 text-gray-400 shrink-0" />
-          <span>Publish:</span>
-          <strong class="text-gray-800 font-semibold">{{ publishDate || 'immediately' }}</strong>
+        <!-- 3. Publish Date -->
+        <div>
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <Calendar class="w-4 h-4 text-[#8c8f94] shrink-0" />
+              <span>Publish:</span>
+              <strong class="text-[#1d2327] font-semibold">{{ publishDate || '16 September 2026' }}</strong>
+            </div>
+            <button
+              type="button"
+              @click="isEditingDate = !isEditingDate"
+              class="text-[#2271b1] hover:underline cursor-pointer text-[13px]"
+            >
+              {{ isEditingDate ? 'Cancel' : 'Edit' }}
+            </button>
+          </div>
+
+          <!-- Date Editor Drawer -->
+          <div v-if="isEditingDate" class="mt-2 p-2.5 bg-[#f6f7f7] border border-[#dcdcde] rounded-[3px] space-y-2 text-xs">
+            <input
+              type="text"
+              v-model="tempDate"
+              placeholder="e.g. 16 September 2026"
+              class="w-full border border-[#8c8f94] rounded-[3px] px-2 py-1 text-xs bg-white text-[#2c3338]"
+            />
+            <div class="flex items-center gap-2 pt-1">
+              <button
+                type="button"
+                @click="handleSaveDate"
+                class="bg-[#f6f7f7] hover:bg-[#f0f0f1] text-[#2271b1] border border-[#2271b1] px-2.5 py-0.5 text-xs rounded-[3px] cursor-pointer"
+              >
+                OK
+              </button>
+              <button
+                type="button"
+                @click="handleCancelDate"
+                class="text-[#2271b1] hover:underline text-xs cursor-pointer"
+              >
+                Cancel
+              </button>
+            </div>
+          </div>
         </div>
       </div>
 
-      <!-- Bottom Actions: Move to Trash & Publish button -->
-      <div class="pt-3 border-t border-gray-200 flex items-center justify-between">
-        <button 
-          type="button" 
+      <!-- Bottom Actions: Move to Trash & Update / Publish Button -->
+      <div class="pt-3.5 border-t border-[#f0f0f1] flex items-center justify-between">
+        <button
+          type="button"
           @click="emit('delete')"
-          class="text-rose-600 hover:text-rose-800 hover:underline text-xs cursor-pointer"
+          class="text-[#b32d2e] hover:underline cursor-pointer text-[13px]"
         >
           Move to trash
         </button>
 
-        <button 
-          type="button" 
+        <button
+          type="button"
           @click="emit('publish')"
           :disabled="isSaving"
-          class="wp-btn-primary px-4 py-1.5 text-xs shadow-xs cursor-pointer"
+          class="bg-[#2271b1] hover:bg-[#135e96] text-white text-[13px] font-medium px-4 py-1.5 rounded-[3px] border border-[#2271b1] shadow-2xs cursor-pointer disabled:opacity-50 transition-colors"
         >
           {{ isSaving ? 'Saving...' : (isEditMode ? 'Update' : 'Publish') }}
         </button>

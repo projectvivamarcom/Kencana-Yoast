@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { ref } from 'vue'
-import { ChevronDown, ChevronUp, X } from 'lucide-vue-next'
+import { ref, computed } from 'vue'
+import { ChevronDown, ChevronUp } from 'lucide-vue-next'
 import { usePostStore } from '../../../stores/postStore'
 
 const props = defineProps<{
@@ -15,26 +15,41 @@ const postStore = usePostStore()
 const isOpen = ref(true)
 const inputTag = ref('')
 
+// Suggested / Most used tags from screenshot
+const popularTags = computed(() => {
+  const preferred = ['Architecture', 'Baja Ringan', 'Branding', 'Company', 'Events']
+  // Ensure these tags exist in the returned list
+  return preferred
+})
+
 const addTag = (tagName?: string) => {
-  const name = (tagName || inputTag.value).trim()
-  if (!name) return
+  const raw = (tagName || inputTag.value).trim()
+  if (!raw) return
 
+  // Support comma-separated tags: "Branding, Baja Ringan, Kencana"
+  const tagList = raw.split(',').map(t => t.trim()).filter(Boolean)
   const current = [...props.selectedTags]
-  if (!current.includes(name)) {
-    current.push(name)
-    emit('update:selectedTags', current)
-  }
 
-  // Register in store if not present
-  if (!postStore.tags.some(t => t.name.toLowerCase() === name.toLowerCase())) {
-    postStore.tags.push({
-      id: Date.now(),
-      name,
-      slug: name.toLowerCase().replace(/\s+/g, '-'),
-      count: 1
-    })
-  }
+  tagList.forEach((tag) => {
+    if (!current.some(t => t.toLowerCase() === tag.toLowerCase())) {
+      current.push(tag)
+    }
 
+    // Register into store if not already exists
+    if (!postStore.tags.some(t => t.name.toLowerCase() === tag.toLowerCase())) {
+      postStore.tags.push({
+        id: Date.now() + Math.floor(Math.random() * 1000),
+        name: tag,
+        slug: tag.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, ''),
+        count: 1,
+        seoScore: 'poor',
+        readabilityScore: 'na',
+        cornerstone: false
+      })
+    }
+  })
+
+  emit('update:selectedTags', current)
   inputTag.value = ''
 }
 
@@ -44,69 +59,73 @@ const removeTag = (name: string) => {
 </script>
 
 <template>
-  <div class="wp-postbox bg-white border border-wp-border rounded shadow-xs mb-4">
-    <div 
+  <div class="bg-white border border-[#c3c4c7] rounded-[3px] shadow-xs mb-4">
+    <!-- Header -->
+    <div
       @click="isOpen = !isOpen"
-      class="wp-postbox-header flex items-center justify-between px-3.5 py-2.5 bg-gray-50 border-b border-wp-border cursor-pointer select-none"
+      class="flex items-center justify-between px-3.5 py-2.5 bg-white border-b border-[#c3c4c7] cursor-pointer select-none"
     >
-      <span class="font-semibold text-xs text-gray-800">Tags</span>
+      <span class="font-semibold text-[13px] text-[#1d2327]">Tags</span>
       <button type="button" class="text-gray-500 hover:text-gray-800">
-        <ChevronUp v-if="isOpen" class="w-3.5 h-3.5" />
-        <ChevronDown v-else class="w-3.5 h-3.5" />
+        <ChevronUp v-if="isOpen" class="w-4 h-4 text-[#50575e]" />
+        <ChevronDown v-else class="w-4 h-4 text-[#50575e]" />
       </button>
     </div>
 
-    <div v-show="isOpen" class="p-3 text-xs space-y-3">
+    <!-- Body -->
+    <div v-show="isOpen" class="p-3.5 text-[13px] space-y-3">
       <!-- Tag Input & Add Button -->
-      <div class="flex items-center space-x-1.5">
-        <input 
-          type="text" 
-          v-model="inputTag" 
+      <div class="flex items-center gap-1.5">
+        <input
+          type="text"
+          v-model="inputTag"
           @keyup.enter="addTag()"
           placeholder="Add new tag"
-          class="wp-input text-xs py-1"
+          class="flex-1 border border-[#8c8f94] rounded-[3px] px-2.5 py-1 text-[13px] bg-white text-[#2c3338] outline-none focus:border-[#2271b1]"
         />
-        <button 
-          type="button" 
+        <button
+          type="button"
           @click="addTag()"
-          class="wp-btn text-xs py-1 px-3 cursor-pointer"
+          class="border border-[#8c8f94] bg-[#f6f7f7] hover:bg-[#f0f0f1] text-[#2c3338] px-3.5 py-1 text-[13px] rounded-[3px] font-normal cursor-pointer transition-colors shadow-2xs"
         >
           Add
         </button>
       </div>
-      <p class="text-[11px] text-gray-400 italic">Separate tags with commas</p>
 
-      <!-- Selected Tags Chips -->
-      <div v-if="selectedTags.length > 0" class="flex flex-wrap gap-1.5 pt-1">
-        <span 
-          v-for="tag in selectedTags" 
+      <!-- Hint -->
+      <p class="text-[12px] text-[#646970] italic">Separate tags with commas</p>
+
+      <!-- Selected Tags Chips (matching screenshot exactly) -->
+      <div v-if="selectedTags.length > 0" class="flex flex-wrap gap-2 pt-1 pb-1">
+        <span
+          v-for="tag in selectedTags"
           :key="tag"
-          class="inline-flex items-center space-x-1 bg-gray-100 hover:bg-gray-200 text-gray-700 px-2 py-0.5 rounded text-[11px] border border-gray-200 transition-colors"
+          class="bg-[#f0f0f1] border border-[#dcdcde] text-[#2c3338] text-[12px] px-2.5 py-1 rounded-[3px] inline-flex items-center gap-1.5 font-normal select-none"
         >
           <span>{{ tag }}</span>
-          <button 
-            type="button" 
+          <button
+            type="button"
             @click="removeTag(tag)"
-            class="text-gray-400 hover:text-rose-600 ml-0.5 cursor-pointer"
+            class="text-[#8c8f94] hover:text-[#b32d2e] cursor-pointer font-bold leading-none ml-0.5"
             title="Remove tag"
           >
-            <X class="w-3 h-3" />
+            ✕
           </button>
         </span>
       </div>
 
       <!-- Most Used Tags Suggestion -->
-      <div class="pt-2 border-t border-gray-100">
-        <span class="text-[11px] text-gray-500 block mb-1">Most used tags:</span>
-        <div class="flex flex-wrap gap-1">
+      <div class="pt-2 border-t border-[#f0f0f1]">
+        <span class="text-[12px] text-[#646970] block mb-1.5">Most used tags:</span>
+        <div class="flex flex-wrap gap-x-2 gap-y-1">
           <button
-            v-for="t in postStore.tags.slice(0, 5)"
-            :key="t.id"
+            v-for="t in popularTags"
+            :key="t"
             type="button"
-            @click="addTag(t.name)"
-            class="text-[11px] text-[#2271b1] hover:underline cursor-pointer"
+            @click="addTag(t)"
+            class="text-[12px] text-[#2271b1] hover:underline cursor-pointer"
           >
-            {{ t.name }}
+            {{ t }}
           </button>
         </div>
       </div>

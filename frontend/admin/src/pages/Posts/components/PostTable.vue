@@ -143,7 +143,7 @@ const handleDelete = (post: Post) => {
                   </button>
                   <span>|</span>
                   <a 
-                    :href="post.canonicalUrl || `https://kencana.id/posts/${post.slug}`" 
+                    :href="post.canonicalUrl || `https://kencanaindonesia.co.id/${post.slug}/`" 
                     target="_blank" 
                     rel="noopener"
                     class="text-gray-500 hover:text-gray-800 hover:underline"
@@ -177,12 +177,12 @@ const handleDelete = (post: Post) => {
 
             <!-- SEO Score (Green, Yellow, Red) -->
             <td class="px-3 py-3 align-top text-center">
-              <ScoreBadge :score="post.seoScore" size="sm" />
+              <ScoreBadge :score="post.seoScore" type="seo" size="sm" />
             </td>
 
             <!-- Readability Score -->
             <td class="px-3 py-3 align-top text-center">
-              <ScoreBadge :score="post.readabilityScore" size="sm" />
+              <ScoreBadge :score="post.readabilityScore" type="readability" size="sm" />
             </td>
 
             <!-- SEO Title -->

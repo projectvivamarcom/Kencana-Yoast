@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import { ChevronDown, ChevronUp, Image as ImageIcon, Trash2 } from 'lucide-vue-next'
+import MediaModal from './MediaModal.vue'
+import type { MediaItem } from '../../Media/types/media.types'
 
 const props = defineProps<{
   imageUrl?: string
@@ -11,36 +13,25 @@ const emit = defineEmits<{
 }>()
 
 const isOpen = ref(true)
-const showInputUrl = ref(false)
-const manualUrl = ref(props.imageUrl || '')
+const showMediaModal = ref(false)
 
-const presetImages = [
-  { label: 'Kencana Hills Luxury', url: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1200&auto=format&fit=crop' },
-  { label: 'Baja Ringan Truss', url: 'https://images.unsplash.com/photo-1541888946425-d0fbb186f5f7?q=80&w=1200&auto=format&fit=crop' },
-  { label: 'Interior Minimalis', url: 'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?q=80&w=1200&auto=format&fit=crop' },
-  { label: 'Genteng Metal', url: 'https://images.unsplash.com/photo-1513694203232-719a280e022f?q=80&w=1200&auto=format&fit=crop' }
-]
-
-const selectPreset = (url: string) => {
-  emit('update:imageUrl', url)
-  showInputUrl.value = false
+const openMediaModal = () => {
+  showMediaModal.value = true
 }
 
-const applyManualUrl = () => {
-  if (manualUrl.value.trim()) {
-    emit('update:imageUrl', manualUrl.value.trim())
-    showInputUrl.value = false
-  }
+const handleSelectFeaturedImage = (data: { item: MediaItem }) => {
+  emit('update:imageUrl', data.item.url)
+  showMediaModal.value = false
 }
 
 const removeImage = () => {
   emit('update:imageUrl', '')
-  manualUrl.value = ''
 }
 </script>
 
 <template>
   <div class="wp-postbox bg-white border border-wp-border rounded shadow-xs mb-4">
+    <!-- Header -->
     <div 
       @click="isOpen = !isOpen"
       class="wp-postbox-header flex items-center justify-between px-3.5 py-2.5 bg-gray-50 border-b border-wp-border cursor-pointer select-none"
@@ -52,29 +43,41 @@ const removeImage = () => {
       </button>
     </div>
 
+    <!-- Content -->
     <div v-show="isOpen" class="p-3 text-xs space-y-3">
       <!-- Thumbnail Preview if image is set -->
       <div v-if="imageUrl" class="space-y-2">
-        <div class="relative aspect-video rounded border border-gray-200 overflow-hidden bg-gray-100 group">
+        <!-- Clickable Image Preview -->
+        <div 
+          @click="openMediaModal"
+          class="relative aspect-video rounded border border-gray-200 overflow-hidden bg-gray-100 group cursor-pointer hover:border-[#2271b1] transition-all shadow-2xs"
+          title="Click the image to edit or update"
+        >
           <img 
             :src="imageUrl" 
             alt="Featured Image Preview" 
-            class="w-full h-full object-cover"
+            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
           />
+          <!-- Hover Overlay Hint -->
+          <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center text-white text-xs font-medium">
+            <ImageIcon class="w-6 h-6 mb-1" />
+            <span>Click to change image</span>
+          </div>
         </div>
 
+        <!-- Action Links Below Image -->
         <div class="flex items-center justify-between pt-1">
           <button 
             type="button" 
-            @click="showInputUrl = !showInputUrl"
-            class="text-[#2271b1] hover:underline text-xs cursor-pointer"
+            @click="openMediaModal"
+            class="text-[#2271b1] hover:underline text-xs cursor-pointer text-left"
           >
             Click the image to edit or update
           </button>
           <button 
             type="button" 
             @click="removeImage"
-            class="text-rose-600 hover:text-rose-800 hover:underline flex items-center space-x-1 cursor-pointer"
+            class="text-rose-600 hover:text-rose-800 hover:underline flex items-center space-x-1 cursor-pointer shrink-0 ml-2"
           >
             <Trash2 class="w-3 h-3" />
             <span>Remove featured image</span>
@@ -83,54 +86,33 @@ const removeImage = () => {
       </div>
 
       <!-- If no image set -->
-      <div v-else class="space-y-2.5 text-center py-4 border-2 border-dashed border-gray-200 rounded-md">
-        <ImageIcon class="w-8 h-8 text-gray-300 mx-auto" />
+      <div 
+        v-else 
+        @click="openMediaModal"
+        class="space-y-2.5 text-center py-6 border-2 border-dashed border-gray-200 hover:border-[#2271b1] hover:bg-blue-50/20 transition-all rounded-md cursor-pointer group"
+      >
+        <ImageIcon class="w-9 h-9 text-gray-300 group-hover:text-[#2271b1] mx-auto transition-colors" />
         <div>
           <button 
             type="button" 
-            @click="showInputUrl = true"
+            @click.stop="openMediaModal"
             class="text-[#2271b1] font-medium hover:underline text-xs cursor-pointer"
           >
             Set featured image
           </button>
-          <p class="text-[11px] text-gray-400 mt-0.5">Choose from presets or provide an image link</p>
-        </div>
-      </div>
-
-      <!-- Modal / Popover to Choose Image or Enter URL -->
-      <div v-if="showInputUrl" class="p-2.5 bg-gray-50 border border-gray-200 rounded space-y-2 text-xs">
-        <span class="font-semibold text-gray-700 block">Select Sample Image:</span>
-        <div class="grid grid-cols-2 gap-1.5">
-          <button
-            v-for="(item, idx) in presetImages"
-            :key="idx"
-            type="button"
-            @click="selectPreset(item.url)"
-            class="p-1 border border-gray-200 bg-white rounded text-left hover:border-wp-blue truncate text-[11px] cursor-pointer"
-          >
-            {{ item.label }}
-          </button>
-        </div>
-
-        <div class="pt-1">
-          <span class="text-[11px] text-gray-500 block mb-1">Or paste image URL:</span>
-          <div class="flex space-x-1">
-            <input 
-              type="text" 
-              v-model="manualUrl" 
-              placeholder="https://images.unsplash.com/..."
-              class="wp-input text-xs py-1"
-            />
-            <button 
-              type="button" 
-              @click="applyManualUrl"
-              class="wp-btn-primary text-xs py-1 px-2.5 shrink-0 cursor-pointer"
-            >
-              Set
-            </button>
-          </div>
+          <p class="text-[11px] text-gray-400 mt-0.5">Choose from Media Library or upload new file</p>
         </div>
       </div>
     </div>
+
+    <!-- WordPress Add Media Modal for Featured Image -->
+    <MediaModal
+      :show="showMediaModal"
+      title="Featured Image"
+      button-text="Set featured image"
+      initial-action="featured"
+      @close="showMediaModal = false"
+      @insert="handleSelectFeaturedImage"
+    />
   </div>
 </template>

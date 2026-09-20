@@ -4,12 +4,12 @@
  */
 
 export const getApiBaseUrl = () => {
-  return process.env.NUXT_PUBLIC_API_BASE || 'http://127.0.0.1:8000'
+  return process.env.NUXT_PUBLIC_API_BASE || 'http://127.0.0.1:8080'
 }
 
 export const websiteApi = {
   async getArticles() {
-    return useArticles().articles
+    return unref(useArticles().articles)
   },
   async getProducts() {
     return useProducts().products

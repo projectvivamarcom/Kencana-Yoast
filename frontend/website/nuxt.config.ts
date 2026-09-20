@@ -4,6 +4,10 @@ export default defineNuxtConfig({
   compatibilityDate: '2025-01-01',
   devtools: { enabled: false },
 
+  experimental: {
+    appManifest: false
+  },
+
   modules: [
     '@nuxtjs/tailwindcss'
   ],
@@ -22,6 +26,7 @@ export default defineNuxtConfig({
     qdrantApiKey: process.env.QDRANT_API_KEY || '',
     qdrantCollection: process.env.QDRANT_COLLECTION || 'Chatbot-Mican-Kencana',
     public: {
+      apiBase: process.env.NUXT_PUBLIC_API_BASE || 'http://127.0.0.1:8080',
       chatbotName: 'MiCan',
       chatbotStatus: 'Online · Siap membantu Anda'
     }
