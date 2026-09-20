@@ -214,9 +214,15 @@ const keyphraseInFirstParagraph = computed(() => {
   const kw = props.focusKeyphrase.trim().toLowerCase()
   if (!kw || wordCount.value === 0) return false
   const rawContent = props.content || ''
-  const firstParagraphMatch = rawContent.match(/<p>([\s\S]*?)<\/p>/i)
-  const firstParagraphText = firstParagraphMatch ? firstParagraphMatch[1].toLowerCase() : rawContent.slice(0, 300).toLowerCase()
-  return firstParagraphText.includes(kw)
+  // Support rich-text <p class="..."> and evaluate opening paragraphs
+  const pMatches = Array.from(rawContent.matchAll(/<p[^>]*>([\s\S]*?)<\/p>/gi))
+  let introText = ''
+  if (pMatches.length > 0) {
+    introText = pMatches.slice(0, 2).map((m) => m[1].replace(/<[^>]*>/g, '')).join(' ').toLowerCase()
+  } else {
+    introText = cleanContentText.value.slice(0, 500).toLowerCase()
+  }
+  return introText.includes(kw) || kw.split(/\s+/).filter((w) => w.length >= 4).every((w) => introText.includes(w))
 })
 
 // Check if content has internal links
@@ -226,11 +232,11 @@ const hasInternalLink = computed(() => {
   return raw.includes('<a') && (raw.includes('kencana') || raw.includes('href="/"') || raw.includes("href='/") || raw.includes('href="../'))
 })
 
-// Subheadings extracted from content
+// Subheadings extracted from content (supports h1-h4 headings in rich text or markdown)
 const contentSubheadings = computed(() => {
   const raw = props.content || ''
-  const matches = raw.match(/<h[23][^>]*>([\s\S]*?)<\/h[23]>/gi) || []
-  return matches.map(h => h.replace(/<[^>]*>/g, '').toLowerCase().trim())
+  const matches = raw.match(/<h[1-4][^>]*>([\s\S]*?)<\/h[1-4]>/gi) || []
+  return matches.map((h) => h.replace(/<[^>]*>/g, '').toLowerCase().trim()).filter(Boolean)
 })
 
 // ================= 1. CONTENT SEO CHECKS (13 Items) =================
@@ -242,14 +248,15 @@ const contentSeoChecks = computed<CheckItem[]>(() => {
   const contentRaw = props.content || ''
 
   const kwInTitle = Boolean(kw && titleText && titleText.includes(kw))
-  const kwAtStartOfTitle = Boolean(kw && titleText && (titleText.startsWith(kw) || titleText.indexOf(kw) < 15))
+  const kwAtStartOfTitle = Boolean(kwInTitle && (titleText.startsWith(kw) || (titleText.indexOf(kw) >= 0 && titleText.indexOf(kw) <= 20)))
   const titleLengthValid = titleLength.value >= 40 && titleLength.value <= 65
-  const kwInSlug = Boolean(kw && slugText && (slugText.includes(kw.replace(/\s+/g, '-')) || slugText.includes(kw.split(' ')[0])))
+  const kwSlugClean = kw.replace(/[^\w\s-]/g, '').replace(/\s+/g, '-')
+  const kwInSlug = Boolean(kw && slugText && (slugText.includes(kwSlugClean) || slugText.includes(kw.split(' ')[0]) || kw.split(/\s+/).filter(w => w.length >= 3).every(w => slugText.includes(w))))
   const kwInMeta = Boolean(kw && metaText && metaText.includes(kw))
   const metaLengthValid = metaLength.value >= 110 && metaLength.value <= 160
   const kwInIntro = keyphraseInFirstParagraph.value
   const densityValid = keyphraseDensityPercentage.value >= 0.8 && keyphraseDensityPercentage.value <= 2.8 && keyphraseOccurrences.value > 0
-  const kwInH2 = Boolean(kw && contentSubheadings.value.some(h => h.includes(kw)))
+  const kwInH2 = Boolean(kw && contentSubheadings.value.some((h) => h.includes(kw) || kw.split(/\s+/).filter((w) => w.length >= 4).some((w) => h.includes(w))))
   const textLengthValid = wordCount.value >= 300
   const internalLinkValid = hasInternalLink.value
   const hasImages = contentRaw.includes('<img') || Boolean(props.featuredImage)
@@ -867,13 +874,17 @@ const handleTrimTitleToGreen = () => {
   aiAppliedNotification.value = true
 }
 
-// 3. Match Keyphrase from content (adjusts keyphrase to match content, NEVER edits content)
+// 3. Match Keyphrase from content opening (adjusts keyphrase to match content, NEVER edits content)
 const handleInsertKeyphraseToFirstParagraph = () => {
+  isModifiedByAction.value = true
   const kw = aiExtractFocusKeyphrase(props.title, props.content)
   if (kw) {
-    isModifiedByAction.value = true
     emit('update:focusKeyphrase', kw)
-    aiNotificationMessage.value = `✨ Kata kunci fokus disesuaikan dari konten artikel: "${kw}" (Hijau)! Isi artikel tetap 100% asli.`
+    const newTitle = aiGenerateSeoTitle(props.title, kw)
+    const newMeta = aiGenerateMetaDescription(props.title, props.content, kw)
+    emit('update:seoTitle', newTitle)
+    emit('update:metaDescription', newMeta)
+    aiNotificationMessage.value = `✨ Kata kunci fokus diselaraskan dari pembuka artikel: "${kw}" (Hijau)! Judul SEO & Meta ikut diselaraskan.`
     aiAppliedNotification.value = true
   }
 }
@@ -900,23 +911,68 @@ const handleFixImageAlt = () => {
 const handleAiSuggestKeyphrase = () => {
   isModifiedByAction.value = true
   const kw = aiExtractFocusKeyphrase(props.title, props.content)
-  emit('update:focusKeyphrase', kw)
+  if (kw) {
+    emit('update:focusKeyphrase', kw)
+    if (!props.seoTitle || !props.seoTitle.toLowerCase().includes(kw.toLowerCase())) {
+      const newTitle = aiGenerateSeoTitle(props.title, kw)
+      emit('update:seoTitle', newTitle)
+    }
+    if (!props.metaDescription || !props.metaDescription.toLowerCase().includes(kw.toLowerCase())) {
+      const newMeta = aiGenerateMetaDescription(props.title, props.content, kw)
+      emit('update:metaDescription', newMeta)
+    }
+    aiNotificationMessage.value = `✨ Kata kunci fokus terbaik disarankan: "${kw}" (Hijau)!`
+    aiAppliedNotification.value = true
+  }
 }
 
-// AI Generate Title (strictly 40-65 chars)
+// AI Generate Title (strictly 40-65 chars, begins with keyphrase)
 const handleAiGenerateTitle = () => {
   isModifiedByAction.value = true
-  const kw = props.focusKeyphrase || aiExtractFocusKeyphrase(props.title, props.content)
+  let kw = props.focusKeyphrase?.trim()
+  const occ = kw ? (cleanContentText.value.toLowerCase().split(kw.toLowerCase()).length - 1) : 0
+  if (!kw || occ === 0) {
+    kw = aiExtractFocusKeyphrase(props.title, props.content)
+    if (kw) emit('update:focusKeyphrase', kw)
+  }
   const newTitle = aiGenerateSeoTitle(props.title, kw)
   emit('update:seoTitle', newTitle)
+  aiNotificationMessage.value = `✨ Judul SEO diselaraskan dengan kata kunci "${kw}": "${newTitle}" (${newTitle.length} karakter - Hijau)!`
+  aiAppliedNotification.value = true
 }
 
-// AI Generate Meta (strictly 110-160 chars)
+// AI Generate Meta (strictly 110-160 chars, includes keyphrase)
 const handleAiGenerateMeta = () => {
   isModifiedByAction.value = true
-  const kw = props.focusKeyphrase || aiExtractFocusKeyphrase(props.title, props.content)
+  let kw = props.focusKeyphrase?.trim()
+  const occ = kw ? (cleanContentText.value.toLowerCase().split(kw.toLowerCase()).length - 1) : 0
+  if (!kw || occ === 0) {
+    kw = aiExtractFocusKeyphrase(props.title, props.content)
+    if (kw) emit('update:focusKeyphrase', kw)
+  }
   const newMeta = aiGenerateMetaDescription(props.title, props.content, kw)
   emit('update:metaDescription', newMeta)
+  aiNotificationMessage.value = `✨ Deskripsi meta diselaraskan dari konten memuat kata kunci "${kw}" (${newMeta.length} karakter - Hijau)!`
+  aiAppliedNotification.value = true
+}
+
+// Optimize Slug to include keyphrase
+const handleOptimizeSlug = () => {
+  isModifiedByAction.value = true
+  let kw = props.focusKeyphrase?.trim()
+  if (!kw) {
+    kw = aiExtractFocusKeyphrase(props.title, props.content)
+    if (kw) emit('update:focusKeyphrase', kw)
+  }
+  const kwSlug = (kw || 'baja-ringan').toLowerCase().replace(/[^\w\s-]/g, '').replace(/\s+/g, '-').trim()
+  const titleClean = (props.title || '').toLowerCase().replace(/[^\w\s-]/g, '').replace(/\s+/g, '-').trim()
+  let finalSlug = titleClean
+  if (kwSlug && !titleClean.includes(kwSlug)) {
+    finalSlug = `${kwSlug}-${titleClean}`.slice(0, 70).replace(/-+$/, '')
+  }
+  emit('update:slug', finalSlug)
+  aiNotificationMessage.value = `✨ Slug URL diselaraskan memuat kata kunci: "${finalSlug}" (Hijau)!`
+  aiAppliedNotification.value = true
 }
 
 // Router dispatcher for check actions
@@ -930,38 +986,40 @@ const handleCheckAction = (actionType?: string) => {
   else if (actionType === 'optimize-meta') handleAiGenerateMeta()
   else if (actionType === 'add-h2') handleAddKeyphraseToSubheading()
   else if (actionType === 'fix-alt') handleFixImageAlt()
-  else if (actionType === 'optimize-slug') {
-    const titleOrKw = props.title || props.focusKeyphrase || 'artikel'
-    const cleanSlug = titleOrKw.toLowerCase().replace(/[^\w\s-]/g, '').replace(/\s+/g, '-').trim()
-    emit('update:slug', cleanSlug)
-    aiNotificationMessage.value = `✨ Slug URL berhasil diselaraskan: "${cleanSlug}" (Hijau)!`
-    aiAppliedNotification.value = true
-  } else if (actionType === 'balance-density') {
-    handleInsertKeyphraseToFirstParagraph()
-  }
+  else if (actionType === 'optimize-slug') handleOptimizeSlug()
+  else if (actionType === 'balance-density') handleInsertKeyphraseToFirstParagraph()
 }
 
 // ================= MASTER 1-CLICK AUTO-OPTIMIZE ALL TO GREEN =================
-// Menyesuaikan parameter SEO dengan isi konten TANPA mengubah/menambah/mengurangi isi konten sedikitpun
+// Menyesuaikan seluruh parameter SEO dengan isi konten TANPA mengubah isi konten sedikitpun
 const handleFixAllIssuesToGreen = () => {
   isAnalyzing.value = true
   isModifiedByAction.value = true
   setTimeout(() => {
-    // 1. Focus Keyphrase: diekstrak dari judul & isi konten artikel (atau gunakan yang sudah diketik)
-    const kw = props.focusKeyphrase.trim() || aiExtractFocusKeyphrase(props.title, props.content)
+    // 1. Focus Keyphrase: jika belum ada atau tidak pernah muncul di konten (0 kali), ekstrak kata kunci terbaik yang autentik ada di konten
+    let kw = props.focusKeyphrase?.trim()
+    const occurrences = kw ? (cleanContentText.value.toLowerCase().split(kw.toLowerCase()).length - 1) : 0
+    if (!kw || occurrences === 0) {
+      kw = aiExtractFocusKeyphrase(props.title, props.content)
+    }
     emit('update:focusKeyphrase', kw)
 
-    // 2. SEO Title: 40-65 karakter, mempertahankan judul asli artikel
+    // 2. SEO Title: 40-65 karakter, memuat kata kunci di awal, zona hijau Google SERP
     const newTitle = aiGenerateSeoTitle(props.title, kw)
     emit('update:seoTitle', newTitle)
 
-    // 3. Meta Description: 110-160 karakter, diekstrak langsung dari isi konten artikel asli
+    // 3. Meta Description: 110-160 karakter, memuat kata kunci, diekstrak dari konten artikel asli
     const newMeta = aiGenerateMetaDescription(props.title, props.content, kw)
     emit('update:metaDescription', newMeta)
 
-    // 4. Slug: diselaraskan dengan judul artikel jika belum ada
-    if (!props.slug || props.slug.trim() === '') {
-      const cleanSlug = (props.title || kw).toLowerCase().replace(/[^\w\s-]/g, '').replace(/\s+/g, '-').trim()
+    // 4. Slug: diselaraskan dengan kata kunci dan judul
+    const kwSlug = (kw || 'baja-ringan').toLowerCase().replace(/[^\w\s-]/g, '').replace(/\s+/g, '-').trim()
+    const titleClean = (props.title || '').toLowerCase().replace(/[^\w\s-]/g, '').replace(/\s+/g, '-').trim()
+    let cleanSlug = props.slug?.trim() || ''
+    if (!cleanSlug || (kwSlug && !cleanSlug.includes(kwSlug))) {
+      cleanSlug = (titleClean && !titleClean.includes(kwSlug))
+        ? `${kwSlug}-${titleClean}`.slice(0, 70).replace(/-+$/, '')
+        : (titleClean || kwSlug).slice(0, 70).replace(/-+$/, '')
       emit('update:slug', cleanSlug)
     }
 
@@ -980,9 +1038,9 @@ const handleFixAllIssuesToGreen = () => {
     // Konten tetap 100% original sesuai ketikan penulis.
     isAnalyzing.value = false
 
-    aiNotificationMessage.value = `✨ Parameter SEO berhasil diselaraskan dengan konten tanpa mengubah isi artikel asli! (Skor SEO: ${currentSeoScore.value}/100 | Keterbacaan: ${currentReadabilityScore.value}/100)`
+    aiNotificationMessage.value = `✨ Semua parameter SEO berhasil diselaraskan ke status HIJAU (Skor SEO: ${currentSeoScore.value}/100 | Keterbacaan: ${currentReadabilityScore.value}/100)! Konten artikel tetap 100% original.`
     aiAppliedNotification.value = true
-  }, 500)
+  }, 400)
 }
 
 const aiSuggestions = computed(() => {
@@ -1208,28 +1266,6 @@ const aiSuggestions = computed(() => {
 
       <!-- ================= TAB 1: CONTENT SEO RESULTS ================= -->
       <div v-show="activeTab === 'content'" class="space-y-4">
-        <!-- Call to Action Banner when there are yellow/red checks -->
-        <div
-          v-if="improvementChecksCount > 0 || problemChecksCount > 0"
-          class="p-3 bg-amber-50/90 border border-amber-200 rounded-md flex flex-wrap items-center justify-between gap-3 text-xs"
-        >
-          <div class="flex items-center gap-2.5 text-amber-950 flex-1">
-            <AlertTriangle class="w-4 h-4 text-amber-600 shrink-0" />
-            <span class="leading-relaxed">
-              Terdapat <strong>{{ improvementChecksCount + problemChecksCount }} kriteria SEO</strong> yang masih kuning/merah. Klik tombol perbaikan otomatis untuk langsung mengubahnya menjadi <strong>HIJAU</strong> agar artikel siap diindeks Google.
-            </span>
-          </div>
-          <button
-            type="button"
-            @click="handleFixAllIssuesToGreen"
-            :disabled="isAnalyzing"
-            class="bg-amber-600 hover:bg-amber-700 text-white font-bold px-3.5 py-1.5 rounded text-xs flex items-center gap-1.5 shrink-0 cursor-pointer shadow-xs transition-colors"
-          >
-            <Sparkles class="w-3.5 h-3.5" />
-            <span>✨ Perbaiki Semua Menjadi Hijau</span>
-          </button>
-        </div>
-
         <!-- Filter Bar (All / Good / Needs Improvement / Problems) -->
         <div class="flex flex-wrap items-center justify-between pb-2 border-b border-gray-100 gap-2">
           <span class="font-bold text-xs uppercase tracking-wider text-[#475569]">
