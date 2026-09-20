@@ -36,11 +36,11 @@ const subscribe = () => {
           </div>
 
           <!-- Newsletter Form Right -->
-          <div class="w-full lg:w-auto space-y-2 text-left lg:text-right">
+          <div class="w-full lg:w-auto space-y-2 text-left">
             <p class="text-xs sm:text-sm font-semibold text-white">
               Dapatkan Update Penawaran Terbaik dengan Berlangganan dibawah ini!
             </p>
-            <form @submit.prevent="subscribe" class="flex items-center gap-2 max-w-md ml-auto">
+            <form @submit.prevent="subscribe" class="flex items-center gap-2 max-w-md">
               <input 
                 v-model="email"
                 type="email" 
