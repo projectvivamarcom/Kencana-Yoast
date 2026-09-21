@@ -44,7 +44,7 @@ export const useWallAngleProduct = () => {
     subCategory: 'Rangka Plafon',
     subCategoryUrl: '/produk-sub-struktural-rangka-plafon',
     heroBgImage: '/assets/struktural/proyek-hollow-plafon.jpg',
-    horizontalProductImage: '/assets/struktural/prod-sub-plafon-wall-angle.webp',
+    horizontalProductImage: '/assets/struktural/card-clean-wall-angle.png',
     model3dUrl: '/assets/struktural/Wall-Angle-Lipat-Dengan-Embos.glb',
     introHeading: 'Wall Angle KENCANA® Siku Penumpu Tepi Dinding Plafon Presisi',
     introDescription:
@@ -63,7 +63,7 @@ export const useWallAngleProduct = () => {
       title: 'Siku L Presisi 90°',
       description:
         'Ditekuk dengan mesin roll-forming modern menghasilkan sudut siku 90° konsisten yang menopang rangka keliling plafon secara rata tanpa gelombang.',
-      image: '/assets/struktural/prod-sub-plafon-wall-angle.webp',
+      image: '/assets/struktural/card-clean-wall-angle.png',
       imageAlt: 'Wall Angle Siku L Presisi'
     },
     {
@@ -210,7 +210,7 @@ export const useWallAngleProduct = () => {
     {
       name: 'Hollow Plafon KENCANA® 20×40',
       subtitle: 'Rangka Batang Utama & Pembagi Plafon',
-      image: '/assets/struktural/prod-sub-plafon-hollow.webp',
+      image: '/assets/struktural/card-clean-hollow.png',
       badge: 'Pasangan Resmi',
       description:
         'Hollow baja ringan tahan karat dengan rusuk emboss gelombang paten untuk bidang plafon yang rata dan bebas lendut.',
@@ -223,7 +223,7 @@ export const useWallAngleProduct = () => {
     {
       name: 'Shadow Line KENCANA® 10×10',
       subtitle: 'Profil Tali Air Plafon Minimalis Modern',
-      image: '/assets/struktural/prod-sub-plafon-shadow-line.webp',
+      image: '/assets/struktural/card-clean-shadow-line.png',
       badge: 'Arsitektural',
       description:
         'Profil Z khusus untuk menciptakan efek tali air (shadow gap) elegan pada batas pertemuan plafon dengan dinding.',
@@ -249,7 +249,7 @@ export const useWallAngleProduct = () => {
     {
       name: 'Paku Beton & Fischer',
       subtitle: 'Pengencang Siku ke Dinding Bata / Plesteran',
-      image: '/assets/struktural/card-terkait-kanalum.png',
+      image: '/assets/roofing-walling/atap/ecoclip-baut-waferhead-clean.png',
       badge: 'Wall Fastener',
       description:
         'Paku baja berkekuatan tinggi untuk mengunci posisi sayap tegak Wall Angle pada dinding bata plesteran secara permanen.',

@@ -77,7 +77,7 @@ export const useCnpBajaHitamProduct = () => {
       title: 'Daya Dukung Beban Berat Konstruksi Pergudangan',
       description:
         'Kekakuan penampang dan ketebalan baja mild steel hingga 3.20 mm memastikan keamanan gording atap dalam menahan beban atap industri, angin badai, serta beban instalasi mekanikal.',
-      image: '/assets/struktural/prod-sub-cnp-baja.webp',
+      image: '/assets/struktural/card-clean-cnp-baja.png',
       imageAlt: 'CNP Baja Hitam Kencana'
     }
   ]
@@ -191,7 +191,7 @@ export const useCnpBajaHitamProduct = () => {
     {
       name: 'Cat Primer Meni Anti Karat',
       subtitle: 'Pelindung Oksidasi Mild Steel Hitam',
-      image: '/assets/struktural/card-terkait-kanalum.png',
+      image: '/assets/greenhouse/acc-kawat-las.webp',
       badge: 'Anti-Rust',
       description: 'Lapisan pelindung dasar untuk mencegah oksidasi pada permukaan mild steel hitam.',
       specs: [

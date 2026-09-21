@@ -37,18 +37,20 @@ export const useKf620Product = () => {
   const colorSwatches: ColorSwatchItem[] = getZiniumColorSwatches()
 
   const productData = {
-    title: 'KF 620',
-    category: 'KF 620',
+    title: 'KF-620',
+    category: 'KF-620',
     parentCategory: 'Produk',
     parentCategoryUrl: '/products',
     subCategory: 'Struktural Decking',
     subCategoryUrl: '/produk-sub-struktural-struktural-decking',
     heroBgImage: '/assets/struktural/exp-decking-floordeck-kekuatan.jpg',
     horizontalProductImage: '/assets/struktural/prod-sub-decking-kf620.webp',
-    model3dUrl: '/assets/struktural/Floordeck.glb',
-    introHeading: 'KF 620 KENCANA® Floordeck Bentang Lebar Beban Berat',
+    model3dUrl: '/assets/struktural/Ecodeck-Reborn.glb',
+    has3dModel: true,
+    productImage: '/assets/struktural/prod-sub-decking-kf620.webp',
+    introHeading: 'KF-620 KENCANA® Floordeck Bentang Lebar Beban Berat',
     introDescription:
-      'Dek Lantai Kencana KF-620 memiliki motif sirip pengaku sebagai connector yang dapat memberikan pegangan (gigitan) pada beton jauh lebih kuat dibandingkan produk lainnya apabila sudah dicor. Mampu mencegah getaran atau pergeseran beton pada bentang balok yang lebih lebar pada proyek gedung bertingkat tinggi dan fasilitas industri.',
+      'Dek Lantai Kencana memiliki motif sirip pengaku sebagai connnector yang dapat memberikan pegangan (gigitan) pada beton jauh lebih kuat dibandingkan produk lainnya apabila sudah dicor. Dapat mencegah adanya getaran atau pergeseran beton. Dirancang sedemikian rupa dengan lebar tidak sampai setengah meter, membuat atap ini mudah dipasang.',
     technicalDrawingImage: '/assets/struktural/spek-kf-620.png',
     technicalBannerBg: '/assets/struktural/exp-decking-floordeck-kekuatan.jpg',
     technicalBannerText:
@@ -86,12 +88,12 @@ export const useKf620Product = () => {
     }
   ]
 
-  // Bottom 4-Column Key Metrics Bar matching Image 2
+  // Bottom 4-Column Key Metrics Bar matching Image 2 & WordPress spesifikasi-18
   const keyMetrics: RoofingMetric[] = [
     { label: 'Lebar Efektif', value: '620 mm' },
     { label: 'Tinggi Gelombang', value: '54 mm' },
-    { label: 'Panjang Standar', value: 'Custom (s/d 12 m)' },
-    { label: 'Pilihan Tebal', value: '0.60 – 1.00 mm' }
+    { label: 'Panjang Standar', value: 'Custom' },
+    { label: 'Pilihan Tebal', value: '0.60 | 0.65 | 0.70 | 0.75 | 1.00 mm' }
   ]
 
   // Compact 4-Row Specifications matching Image 2 Parameter box
@@ -213,7 +215,7 @@ export const useKf620Product = () => {
     {
       name: 'End Stop KENCANA® 54',
       subtitle: 'Pelat Penutup Ujung Gelombang Floordeck',
-      image: '/assets/struktural/prod-sub-decking-endstop.webp',
+      image: '/assets/struktural/card-clean-endstop.png',
       badge: 'Penutup Tepi',
       description:
         'Pelat penutup ujung gelombang KF 620 untuk mencegah tumpahnya adukan semen cor pada batas balok tepi.',
@@ -226,7 +228,7 @@ export const useKf620Product = () => {
     {
       name: 'Wire Mesh Tulangan Pelat M6 – M10',
       subtitle: 'Jaring Kawat Baja Las Tulangan Susut',
-      image: '/assets/struktural/prod-sub-decking-wiremesh.webp',
+      image: '/assets/struktural/card-clean-wiremesh.png',
       badge: 'Tulangan Atas',
       description:
         'Jaring kawat baja mutu tinggi U-50 sebagai tulangan atas penahan susut dan retak pada pelat beton komposit.',
@@ -252,7 +254,7 @@ export const useKf620Product = () => {
     {
       name: 'Shear Connector / Stud Bolt',
       subtitle: 'Baut Angkur Geser Balok Komposit',
-      image: '/assets/struktural/card-terkait-kanalum.png',
+      image: '/assets/roofing-walling/atap/ecoclip-baut-waferhead-clean.png',
       badge: 'Angkur Komposit',
       description:
         'Baut stud baja yang dilas tembus melintasi floordeck ke sayap balok untuk menyatukan kerja struktur balok-pelat beton.',

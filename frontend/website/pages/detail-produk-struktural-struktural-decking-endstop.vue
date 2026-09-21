@@ -53,7 +53,7 @@ useHead({
       content:
         'End Stop KENCANA® pelat penutup ujung gelombang floordeck presisi, mencegah tumpahnya semen cor, berbahan Zinium® G550 anti karat.'
     },
-    { property: 'og:image', content: '/assets/struktural/prod-sub-decking-endstop.webp' },
+    { property: 'og:image', content: '/assets/struktural/card-clean-endstop.png' },
     { property: 'og:type', content: 'product' },
     { property: 'og:site_name', content: 'Kencana Ahlinya Baja Ringan' }
   ],
@@ -230,6 +230,8 @@ useHead({
           :metrics="keyMetrics"
           :core-specs="compactSpecs"
           :model3d-url="productData.model3dUrl"
+          :has-3d-model="productData.has3dModel"
+          :product-image="productData.productImage"
           :swatches="colorSwatches"
           material-name="Zinium® G550"
           material-sub="Tegangan leleh minimum 5500 kg/cm² (Baja Mutu Tinggi)"

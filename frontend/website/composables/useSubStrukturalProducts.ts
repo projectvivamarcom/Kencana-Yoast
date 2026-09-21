@@ -175,7 +175,7 @@ export const subStrukturalCategories: Record<string, SubStrukturalCategoryData> 
         subtitle: 'Profil C Kanal Konstruksi Industri',
         description:
           'Profil baja kanal C hitam struktural berstandar SNI untuk gording atap, tiang rangka, dan balok sekunder konstruksi pergudangan bentang lebar.',
-        image: '/assets/struktural/prod-sub-cnp-baja.webp',
+        image: '/assets/struktural/card-clean-cnp-baja.png',
         alt: 'CNP Baja Hitam Kencana',
         badge: 'SNI INDUSTRI',
         specs: [
@@ -326,7 +326,7 @@ export const subStrukturalCategories: Record<string, SubStrukturalCategoryData> 
         subtitle: 'Rangka Batang Utama Penggantung Plafon',
         description:
           'Hollow baja ringan tahan karat dengan motif emboss pengaku gelombang KENCANA® untuk bidang plafon yang rata dan bebas gelombang melendut.',
-        image: '/assets/struktural/prod-sub-plafon-hollow.webp',
+        image: '/assets/struktural/card-clean-hollow.png',
         alt: 'Hollow Plafon Kencana',
         badge: 'ZINIUM® SNI',
         specs: [
@@ -344,7 +344,7 @@ export const subStrukturalCategories: Record<string, SubStrukturalCategoryData> 
         subtitle: 'Siku Penumpu Tepi Dinding Plafon',
         description:
           'Profil siku L berdimensi presisi sebagai penumpu keliling hollow plafon pada tepi dinding bata/gypsum untuk kerapian sambungan perimeter.',
-        image: '/assets/struktural/prod-sub-plafon-wall-angle.webp',
+        image: '/assets/struktural/card-clean-wall-angle.png',
         alt: 'Wall Angle Kencana',
         badge: 'PERIMETER SIKU',
         specs: [
@@ -362,7 +362,7 @@ export const subStrukturalCategories: Record<string, SubStrukturalCategoryData> 
         subtitle: 'Profil Tali Air Plafon Minimalis Modern',
         description:
           'Profil Z khusus untuk menciptakan efek tali air (shadow gap) elegan dan modern pada batas pertemuan plafon dengan dinding tanpa retak rambut.',
-        image: '/assets/struktural/prod-sub-plafon-shadow-line.webp',
+        image: '/assets/struktural/card-clean-shadow-line.png',
         alt: 'Shadow Line Kencana',
         badge: 'ARSITEKTURAL',
         specs: [
@@ -380,7 +380,7 @@ export const subStrukturalCategories: Record<string, SubStrukturalCategoryData> 
         subtitle: 'Sistem Rangka Plafon Modular Cepat Pasang',
         description:
           'Sistem rangka gantung plafon modular menggunakan klip suspensi interlock untuk efisiensi kecepatan pasang maksimal pada proyek gedung bertingkat.',
-        image: '/assets/struktural/prod-sub-plafon-furing.webp',
+        image: '/assets/struktural/card-clean-furing.png',
         alt: 'Furing System Kencana',
         badge: 'MODULAR SYSTEM',
         specs: [
@@ -514,7 +514,7 @@ export const subStrukturalCategories: Record<string, SubStrukturalCategoryData> 
         subtitle: 'Pelat Penutup Ujung Cor Floordeck',
         description:
           'Pelat penutup tepi floordeck untuk menahan cairan semen beton agar tidak tumpah ke celah balok saat proses pengecoran lantai.',
-        image: '/assets/struktural/prod-sub-decking-endstop.webp',
+        image: '/assets/struktural/card-clean-endstop.png',
         alt: 'End Stop Floordeck Kencana',
         badge: 'AKSESORIS COR',
         specs: [
@@ -532,7 +532,7 @@ export const subStrukturalCategories: Record<string, SubStrukturalCategoryData> 
         subtitle: 'Jaring Baja Las Tulangan Pelat Beton',
         description:
           'Jaring kawat baja ulir bermutu tinggi yang dilas secara elektrik untuk tulangan atas susut pelat lantai beton cor.',
-        image: '/assets/struktural/prod-sub-decking-wiremesh.webp',
+        image: '/assets/struktural/card-clean-wiremesh.png',
         alt: 'Wire Mesh Kencana',
         badge: 'SNI 07-0663',
         specs: [

@@ -9,7 +9,8 @@ export const getApiBaseUrl = () => {
 
 export const websiteApi = {
   async getArticles() {
-    return unref(useArticles().articles)
+    const { articles } = await useArticles()
+    return unref(articles)
   },
   async getProducts() {
     return useProducts().products

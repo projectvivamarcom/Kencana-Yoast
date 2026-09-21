@@ -154,7 +154,7 @@ useHead({
             <div class="bg-white rounded-2xl sm:rounded-3xl p-5 sm:p-6 border border-slate-200/90 shadow-xs hover:shadow-md transition-all flex flex-col sm:flex-row items-center justify-between gap-4 group flex-1">
               <div class="w-full sm:w-1/2 flex items-center justify-center p-2 h-[130px] sm:h-[150px]">
                 <img
-                  src="/assets/struktural/prod-sub-cnp-baja.webp"
+                  src="/assets/struktural/card-clean-cnp-baja.png"
                   alt="CNP Baja Tahan Karat"
                   class="max-h-[120px] w-auto object-contain group-hover:scale-105 transition-transform duration-300"
                   loading="lazy"
@@ -177,7 +177,7 @@ useHead({
             <div class="bg-white rounded-2xl sm:rounded-3xl p-5 sm:p-6 border border-slate-200/90 shadow-xs hover:shadow-md transition-all flex flex-col items-center justify-between group flex-1">
               <div class="w-full flex items-center justify-center p-2 h-[120px] sm:h-[140px]">
                 <img
-                  src="/assets/struktural/card-terkait-cnp.png"
+                  src="/assets/struktural/card-clean-cnp-baja.png"
                   alt="CNP Baja Terdapat Lubang Support"
                   class="max-h-[110px] w-auto object-contain group-hover:scale-105 transition-transform duration-300"
                   loading="lazy"

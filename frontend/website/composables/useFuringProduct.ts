@@ -44,7 +44,7 @@ export const useFuringProduct = () => {
     subCategory: 'Rangka Plafon',
     subCategoryUrl: '/produk-sub-struktural-rangka-plafon',
     heroBgImage: '/assets/struktural/proyek-furing-system.jpg',
-    horizontalProductImage: '/assets/struktural/prod-sub-plafon-furing.webp',
+    horizontalProductImage: '/assets/struktural/card-clean-furing.png',
     model3dUrl: '/assets/struktural/Furing-35x15-1.glb',
     introHeading: 'Furing System KENCANA® Rangka Plafon Modular Suspensi Presisi',
     introDescription:
@@ -63,7 +63,7 @@ export const useFuringProduct = () => {
       title: 'Suspensi Klip Cepat & Presisi',
       description:
         'Sistem furing dikunci dengan hanger plafon dan batang T-Rod berulir, mempermudah leveling kerataan bidang plafon gantung secara akurat.',
-      image: '/assets/struktural/prod-sub-plafon-furing.webp',
+      image: '/assets/struktural/card-clean-furing.png',
       imageAlt: 'Furing System Kencana Modular Klip'
     },
     {
@@ -213,7 +213,7 @@ export const useFuringProduct = () => {
     {
       name: 'Hanger Plafon KENCANA® 31×35',
       subtitle: 'Klip Suspensi Modular Snap-On Presisi',
-      image: '/assets/struktural/prod-sub-plafon-furing.webp',
+      image: '/assets/struktural/card-clean-furing.png',
       badge: 'Klip Suspensi',
       description:
         'Klip penjepit baja berpresisi tinggi untuk mengaitkan batang furing ke batang drat T-Rod penggantung dak beton.',
@@ -239,7 +239,7 @@ export const useFuringProduct = () => {
     {
       name: 'Mur M4 & Ring Pengunci Level',
       subtitle: 'Pengatur Ketinggian & Pengunci Suspensi',
-      image: '/assets/struktural/card-terkait-kanalum.png',
+      image: '/assets/roofing-walling/atap/ecoclip-baut-waferhead-clean.png',
       badge: 'Fastener Mur',
       description:
         'Mur heksagonal dan washer penahan untuk menyetel ketinggian dan mengunci level kerataan rangka plafon gantung.',
@@ -252,7 +252,7 @@ export const useFuringProduct = () => {
     {
       name: 'Wall Angle / Flashing 20×20',
       subtitle: 'Siku Penumpu Perimeter Dinding',
-      image: '/assets/struktural/prod-sub-plafon-wall-angle.webp',
+      image: '/assets/struktural/card-clean-wall-angle.png',
       badge: 'Perimeter Siku',
       description:
         'Profil siku L untuk dudukan tepi keliling rangka furing pada pertemuan batas dinding ruangan.',

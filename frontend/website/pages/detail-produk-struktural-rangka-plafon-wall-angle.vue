@@ -51,7 +51,7 @@ useHead({
       content:
         'Wall Angle KENCANA® profil siku penumpu tepi dinding keliling berdimensi presisi 20x20 mm, tahan karat Zinium® G550, dan rapi sempurna.'
     },
-    { property: 'og:image', content: '/assets/struktural/prod-sub-plafon-wall-angle.webp' },
+    { property: 'og:image', content: '/assets/struktural/card-clean-wall-angle.png' },
     { property: 'og:type', content: 'product' },
     { property: 'og:site_name', content: 'Kencana Ahlinya Baja Ringan' }
   ],
