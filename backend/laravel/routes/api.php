@@ -189,8 +189,8 @@ Route::prefix('v1')->group(function () {
             $withScore  = $articles->whereNotNull('seo_score');
             $avgScore   = $withScore->count() > 0 ? round($withScore->avg('seo_score')) : 0;
 
-            $scoreGood  = $articles->where('seo_score', '>=', 70)->count();
-            $scoreWarn  = $articles->where('seo_score', '<', 70)->whereNotNull('seo_score')->count();
+            $scoreGood  = $articles->where('seo_score', '>=', 76)->count();
+            $scoreWarn  = $articles->where('seo_score', '<', 76)->whereNotNull('seo_score')->count();
             $scoreNone  = $articles->whereNull('seo_score')->count();
 
             $noKeyword  = $articles->filter(fn($a) => empty($a->focus_keyword))->count();

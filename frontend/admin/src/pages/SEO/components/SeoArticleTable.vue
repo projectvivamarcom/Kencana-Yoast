@@ -5,6 +5,7 @@ import {
   ExternalLink, Pencil, X, RotateCw, ChevronsUpDown
 } from 'lucide-vue-next'
 import type { SeoArticleRow } from '../composables/useSeoAudit'
+import ScoreBadge from '../../../components/common/ScoreBadge.vue'
 
 const props = defineProps<{
   articles: SeoArticleRow[]
@@ -108,8 +109,9 @@ const activeFiltersCount = computed(() => {
             class="px-3 py-2 border border-[#e2e8f0] rounded-lg text-xs bg-white outline-none focus:border-[#2271b1] cursor-pointer"
           >
             <option value="all">Semua Skor</option>
-            <option value="good">SEO Good (≥70)</option>
-            <option value="warn">Perlu Perbaikan (&lt;70)</option>
+            <option value="good">SEO Good (≥76)</option>
+            <option value="warn">Perlu Perbaikan (50-75)</option>
+            <option value="poor">Buruk (&lt;50)</option>
             <option value="none">Belum Di-set</option>
           </select>
 
@@ -238,22 +240,12 @@ const activeFiltersCount = computed(() => {
 
                 <!-- SEO Score -->
                 <td class="px-3 py-3 text-center">
-                  <span
-                    class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-bold"
-                    :class="scoreBadge(article.seo_score)"
-                  >
-                    {{ article.seo_score ?? '—' }}
-                  </span>
+                  <ScoreBadge :score="article.seo_score" type="seo" size="sm" />
                 </td>
 
                 <!-- Readability -->
                 <td class="px-3 py-3 text-center hidden sm:table-cell">
-                  <span
-                    class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-bold"
-                    :class="scoreBadge(article.readability_score)"
-                  >
-                    {{ article.readability_score ?? '—' }}
-                  </span>
+                  <ScoreBadge :score="article.readability_score" type="readability" size="sm" />
                 </td>
 
                 <!-- Robots -->

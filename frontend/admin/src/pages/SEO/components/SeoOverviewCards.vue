@@ -22,7 +22,7 @@ const scorePercent = computed(() => {
 
 const scoreColor = computed(() => {
   const s = props.stats?.avg_score ?? 0
-  if (s >= 70) return 'text-emerald-600'
+  if (s >= 76) return 'text-emerald-600'
   if (s >= 50) return 'text-amber-600'
   return 'text-rose-600'
 })
@@ -240,7 +240,7 @@ const distBars = computed(() => {
             <div class="shrink-0">
               <span
                 class="inline-flex items-center px-2.5 py-1 rounded-lg text-[11px] font-bold"
-                :class="item.seo_score !== null && item.seo_score >= 70
+                :class="item.seo_score !== null && item.seo_score >= 76
                   ? 'bg-emerald-100 text-emerald-800'
                   : item.seo_score !== null && item.seo_score >= 50
                   ? 'bg-amber-100 text-amber-800'

@@ -2,6 +2,7 @@
 import { computed } from 'vue'
 import { X, Save, ExternalLink, AlertTriangle, CheckCircle2 } from 'lucide-vue-next'
 import type { SeoArticleRow } from '../composables/useSeoAudit'
+import ScoreBadge from '../../../components/common/ScoreBadge.vue'
 
 const props = defineProps<{
   open: boolean
@@ -74,15 +75,11 @@ function scoreBadge(score: number | null) {
       <div class="flex items-center gap-3 px-5 py-3 border-b border-gray-100 bg-white">
         <div class="flex items-center gap-2 text-xs">
           <span class="text-[#64748b]">SEO Score:</span>
-          <span class="px-2 py-0.5 rounded font-bold text-[11px]" :class="scoreBadge(article.seo_score).bg">
-            {{ scoreBadge(article.seo_score).label }}
-          </span>
+          <ScoreBadge :score="article.seo_score" type="seo" size="sm" />
         </div>
         <div class="flex items-center gap-2 text-xs">
           <span class="text-[#64748b]">Readability:</span>
-          <span class="px-2 py-0.5 rounded font-bold text-[11px]" :class="scoreBadge(article.readability_score).bg">
-            {{ scoreBadge(article.readability_score).label }}
-          </span>
+          <ScoreBadge :score="article.readability_score" type="readability" size="sm" />
         </div>
         <div class="ml-auto">
           <router-link
