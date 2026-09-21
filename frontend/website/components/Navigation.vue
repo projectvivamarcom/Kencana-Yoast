@@ -181,10 +181,10 @@ const searchResults = computed(() => {
             <!-- Mega Menu Dropdown -->
             <div 
               v-show="activeDropdown === 'produk'"
-              class="absolute -left-32 top-full pt-2 w-[840px] animate-fadeIn"
+              class="absolute -left-48 lg:-left-60 xl:-left-64 top-full pt-2 w-[1040px] max-w-[95vw] animate-fadeIn"
             >
               <div class="bg-white rounded-2xl shadow-2xl border border-slate-100 p-6 text-slate-800">
-                <div class="grid grid-cols-4 gap-6">
+                <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 xl:gap-6">
                   <div v-for="cat in produkCategories" :key="cat.title" class="space-y-3">
                     <NuxtLink 
                       v-if="cat.href" 

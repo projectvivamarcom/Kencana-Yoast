@@ -15,19 +15,64 @@ export interface BautFeature {
   icon: string
 }
 
+export interface KeyMetric {
+  label: string
+  value: string
+}
+
+export interface SpecItem {
+  label: string
+  value: string
+  highlight?: boolean
+}
+
 export const useBautProduct = () => {
   const productInfo = {
-    title: 'Baut & Fasteners',
+    title: 'Baut',
+    category: 'PENDUKUNG',
+    parentCategory: 'Pendukung',
+    parentCategoryUrl: '/produk-pendukung',
+    subCategory: 'Baut',
+    subCategoryUrl: '/products?cat=baut',
     tagline: 'Self Drilling Screw & Waferhead Berdaya Cengkeram Tinggi',
-    category: 'Produk Pendukung',
-    categoryHref: '/produk-pendukung',
     description:
-      'KENCANA® menyediakan rangkaian baut pengikat struktural tipe Self Drilling Screw (SDS) dan Waferhead dengan material baja berkekuatan tarik tinggi (High Tensile G550). Dirancang dengan ujung bor presisi tajam untuk menembus dan mengikat material profil baja ringan, reng, partisi drywall, serta atap metal secara kokoh dan rapat tanpa merusak permukaan material.',
-    heroImage: '/assets/pendukung/baut_hub_card.webp',
-    showcaseImage: '/assets/pendukung/Group-48096834.jpg',
-    quoteHighlight:
-      'Dirancang khusus dengan daya cengkeram maksimal dan lapisan anti korosi, baut pengikat KENCANA® menjamin kestabilan dan keamanan integritas struktural sambungan konstruksi Anda.'
+      'KENCANA juga menyediakan baut SDS dan Waferhead dengan daya cengkeram kuat untuk mengikat material tipis tanpa merusak permukaan.',
+    heroBgImage: '/assets/pendukung/Group-48096616-scaled.png',
+    horizontalProductImage: '/assets/pendukung/Group-48096521-scaled.png',
+    productImage: '/assets/pendukung/baut_hub_card_hd.png',
+    diagramImage: '/assets/pendukung/spesifikasi-2-scaled.png',
+    technicalBannerBg: '/assets/pendukung/Group-48096616-scaled.png',
+    technicalBannerText:
+      'Dirancang sedemikian rupa dengan lebar tidak sampai setengah meter, membuat atap ini mudah dipasang',
+    model3dUrl: '/assets/pendukung/baut.glb',
+    materialName: 'Baja High Tensile Zinium® G550',
+    materialSub: 'Baja Mutu Tinggi Tahan Geser & Tarik Ekstrem',
+    sni: 'SNI 4096:2007 / AS 3566',
+    panjangMax: '13 – 75 mm',
+    lapisanPelindung: 'Ruspert Coating / Class 3 Zinc Electroplate'
   }
+
+  const keyMetrics: KeyMetric[] = [
+    { label: 'Diameter Baut', value: '#8 | #10 | #12' },
+    { label: 'Panjang', value: '13 – 50 mm' },
+    { label: 'Bahan Baku', value: 'High Tensile G550' },
+    { label: 'Lapisan Pelindung', value: 'Ruspert / Zinc' }
+  ]
+
+  const coreSpecs: SpecItem[] = [
+    { label: 'Material', value: 'Baja High Tensile Zinium® G550', highlight: true },
+    { label: 'Standar Mutu SNI', value: 'SNI 4096:2007 / AS 3566', highlight: true },
+    { label: 'Uji Korosi', value: '> 1.000 Jam Salt Spray Test', highlight: true },
+    { label: 'Tingkat Kekerasan', value: 'Case Hardened (HRC 55+)' },
+    { label: 'Tipe Ulir', value: 'Full Thread Presisi Berdaya Cengkeram Tinggi' },
+    { label: 'Drive Type', value: 'Hex Socket 8mm / Philips #2' },
+    { label: 'Kemasan Standar', value: 'Box isi 500 pcs / 1.000 pcs' }
+  ]
+
+  const colorSwatches = [
+    { id: 'zinc-plated', name: 'Zinc Silver Plated', color: '#CBD5E1' },
+    { id: 'ruspert-grey', name: 'Ruspert Coating (Grey)', color: '#475569' }
+  ]
 
   const variants: BautVariant[] = [
     {
@@ -37,7 +82,7 @@ export const useBautProduct = () => {
       application: 'Kuda-kuda baja ringan (Truss), web, dan ikatan bracing struktural.',
       headType: 'Hexagon Flange 8mm',
       sizes: ['#10 x 16 mm', '#10 x 19 mm', '#12 x 20 mm'],
-      image: '/assets/pendukung/baut_hub_card.webp',
+      image: '/assets/pendukung/baut_hub_card_hd.png',
       description:
         'Baut berkepala heksagonal dengan flens terintegrasi untuk memberikan torsi pengencangan maksimal menggunakan mesin bor dan magnetic socket adapter.'
     },
@@ -48,7 +93,7 @@ export const useBautProduct = () => {
       application: 'Rangka partisi gypsum, kalsiboard, plafon hollow, dan lembaran tipis.',
       headType: 'Wafer / Truss Flat Head (Philips PH2)',
       sizes: ['#8 x 13 mm', '#8 x 16 mm', '#8 x 19 mm'],
-      image: '/assets/pendukung/baut_hub_card.webp',
+      image: '/assets/pendukung/baut_hub_card_hd.png',
       description:
         'Memiliki kepala bulat ceper (low-profile) yang rata dengan permukaan bidang partisi gypsum atau kalsiboard sehingga memudahkan proses plamir dan finishing cat.'
     },
@@ -70,21 +115,10 @@ export const useBautProduct = () => {
       application: 'Penjangkaran dudukan bracket tiang baja ringan ke balok beton atau ring balk pondasi.',
       headType: 'Hex Nut with Expansion Sleeve',
       sizes: ['M8 x 65 mm', 'M10 x 75 mm', 'M12 x 100 mm'],
-      image: '/assets/pendukung/baut_hub_card.webp',
+      image: '/assets/pendukung/baut_hub_card_hd.png',
       description:
         'Baut jangkar ekspansi beton berkekuatan geser dan tarik ekstrem untuk mengunci kolom struktur dan base plate baja ringan ke fondasi beton bangunan.'
     }
-  ]
-
-  const specifications = [
-    { label: 'Bahan Baku (Material)', value: 'Baja High Tensile Zinium® G550', highlight: true },
-    { label: 'Standar Mutu SNI', value: 'SNI 4096:2007 / AS 3566', highlight: true },
-    { label: 'Lapisan Pelindung (Coating)', value: 'Ruspert Coating / Class 3 Zinc Electroplate', highlight: true },
-    { label: 'Uji Ketahanan Korosi', value: '> 1.000 Jam Salt Spray Test (ASTM B117)', highlight: true },
-    { label: 'Tingkat Kekerasan (Hardness)', value: 'Case Hardened Core & Drill Point (HRC 55+)' },
-    { label: 'Tipe Ulir (Thread)', value: 'Full Thread Presisi Berdaya Cengkeram Tinggi' },
-    { label: 'Drive Type', value: 'Hex Socket 8mm / Philips #2' },
-    { label: 'Kemasan Standar', value: 'Box isi 500 pcs / 1.000 pcs' }
   ]
 
   const features: BautFeature[] = [
@@ -120,20 +154,75 @@ export const useBautProduct = () => {
     }
   ]
 
+  const accessories = [
+    {
+      name: 'Hex Magnetic Nut Setter 8mm',
+      subtitle: 'Mata Sok Bor',
+      desc: 'Mata sok magnetik presisi tinggi untuk mesin bor cordless, mencegah baut oleng atau terlepas saat pemasangan di ketinggian.',
+      image: '/assets/pendukung/baut_hub_card_hd.png'
+    },
+    {
+      name: 'Mata Obeng Philips PH2 High Torque',
+      subtitle: 'Mata Obeng Plus',
+      desc: 'Mata obeng plus berstandar industri dengan pengerasan ekstra untuk pemasangan baut waferhead pada rangka partisi.',
+      image: '/assets/pendukung/baut_hub_card_hd.png'
+    },
+    {
+      name: 'Ring Karet EPDM Weather Seal (Spare)',
+      subtitle: 'Seal Karet Weatherproof',
+      desc: 'Cincin karet sintetis tahan panas dan ozon untuk penggantian seal pada sekrup atap spandek agar kedap air 100%.',
+      image: '/assets/pendukung/Group-48096834.jpg'
+    }
+  ]
+
+  const installationTips = [
+    {
+      step: '01',
+      title: 'Pemilihan Tipe Baut yang Sesuai',
+      description: 'Gunakan baut SDS Hex untuk rangka utama truss, Waferhead untuk partisi/plafon, dan Baut Roofing EPDM untuk penutup atap seng/spandek.'
+    },
+    {
+      step: '02',
+      title: 'Pengaturan Torsi & Kecepatan Mesin Bor',
+      description: 'Gunakan bor obeng (cordless drill) dengan setelan torsi terkalibrasi. Hindari kecepatan putar berlebihan agar mata bor tidak terbakar sebelum melubangi pelat.'
+    },
+    {
+      step: '03',
+      title: 'Sudut Pemasangan Tegak Lurus (90°)',
+      description: 'Posisikan mata bor tegak lurus 90 derajat terhadap bidang material untuk mencegah ujung sekrup meleset dan merusak permukaan lapisan pelindung baja.'
+    },
+    {
+      step: '04',
+      title: 'Pengecekan Kerapatan Ring EPDM',
+      description: 'Pada pemasangan atap, pastikan ring karet EPDM tertekan pas dan sedikit melebar rata tanpa pecah untuk menyegel celah air secara optimal.'
+    }
+  ]
+
+  const navSections = [
+    { id: 'Spesifikasi', label: 'Spesifikasi' },
+    { id: 'Fitur&Keunggulan', label: 'Fitur & Keunggulan' },
+    { id: 'Tipe', label: 'Tipe' },
+    { id: 'Aksesori&Penunjang', label: 'Aksesori & Penunjang' },
+    { id: 'Instalasi', label: 'Instalasi' }
+  ]
+
   const seoData = {
     title: 'Detail Produk Pendukung / Baut - Kencana Ahlinya Baja Ringan',
     description:
       'Baut SDS (Self Drilling Screw) dan Waferhead KENCANA®: baut pengikat baja ringan, partisi, dan atap bermutu tinggi dengan lapisan anti karat Ruspert berstandar SNI.',
-    canonical: 'http://localhost:3000/detail-produk-pendukung-baut',
-    ogImage: '/assets/pendukung/baut_hub_card.webp'
+    ogImage: '/assets/pendukung/baut_hub_card_hd.png'
   }
 
   return {
     productInfo,
+    keyMetrics,
     variants,
-    specifications,
+    coreSpecs,
+    colorSwatches,
     features,
+    accessories,
+    installationTips,
+    navSections,
     seoData
   }
 }
-

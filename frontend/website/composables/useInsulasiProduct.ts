@@ -17,42 +17,88 @@ export interface InsulasiFeature {
   icon: string
 }
 
+export interface KeyMetric {
+  label: string
+  value: string
+}
+
+export interface SpecItem {
+  label: string
+  value: string
+  highlight?: boolean
+}
+
 export const useInsulasiProduct = () => {
   const productInfo = {
     title: 'Bubble Insulation',
+    category: 'PENDUKUNG',
+    parentCategory: 'Pendukung',
+    parentCategoryUrl: '/produk-pendukung',
+    subCategory: 'Bubble Insulation',
+    subCategoryUrl: '/products?cat=insulasi',
     tagline: 'Insulasi Termal & Akustik Berefisiensi Tinggi',
-    category: 'Produk Pendukung',
-    categoryHref: '/produk-pendukung',
     description:
-      'Bubble Insulation KENCANA® dirancang dengan teknologi canggih, terdiri dari ribuan kantong udara (air bubble) yang terperangkap secara rapat di antara dua lapisan reflective foil berkualitas tinggi, sehingga sangat efektif menghalangi radiasi gelombang panas sinar matahari. Mampu memantulkan hingga 97% panas dan mereduksi suhu ruangan hingga 5°C-15°C, insulasi ini menjadi pilihan ideal untuk meningkatkan efisiensi pendinginan dan kenyamanan ruangan rumah, gedung, maupun pabrik.',
-    heroImage: '/assets/pendukung/insulasi_hub_card.webp',
+      'Bubble Insulation KENCANA dirancang dengan teknologi canggih, terdiri dari ribuan kantong udara yang terperangkap di antara dua lapisan reflective foil berkualitas tinggi, sehingga efektif menghalangi perpindahan panas.. Dengan R-Value hingga 15.4 dan kemampuan mengurangi suhu hingga 20°C-30°C, insulasi ini menjadi pilihan ideal untuk meningkatkan efisiensi pendinginan dan kenyamanan ruangan.',
+    heroBgImage: '/assets/pendukung/Group-48096616-scaled.png',
+    horizontalProductImage: '/assets/pendukung/Group-48096827-scaled.png',
+    productImage: '/assets/pendukung/insulasi_hub_card_hd.png',
     projectImage: '/assets/pendukung/Group-48096834-1.png',
-    quoteHighlight:
-      'Tingkatkan efisiensi termal bangunan Anda dengan Bubble Insulation KENCANA® – Pilihan cerdas dan ramah lingkungan untuk kenyamanan suhu maksimal sepanjang tahun!'
+    diagramImage: '/assets/pendukung/Group-48097000.png',
+    technicalBannerBg: '/assets/pendukung/Group-48096616-scaled.png',
+    technicalBannerText:
+      'Tingkatkan efisiensi termal bangunan Anda dengan Bubble Insulation KENCANA – Pilihan cerdas untuk kenyamanan maksimal!',
+    model3dUrl: '/assets/pendukung/bubble-insulation.glb',
+    materialName: 'Reflective Foil + Air Bubble Core',
+    materialSub: 'Laminasi Aluminium Foil Kemurnian Tinggi Bebas Serat Kaca',
+    sni: 'Standar Mutu Uji Termal & Akustik',
+    panjangMax: 'Roll 25 M / 30 M',
+    lapisanPelindung: 'Double Sided Reflective Aluminium Foil'
   }
+
+  const keyMetrics: KeyMetric[] = [
+    { label: 'Daya Pantul Panas', value: '97%' },
+    { label: 'Reduksi Suhu Ruang', value: '5°C – 15°C' },
+    { label: 'Lebar Roll', value: '1.20 Meter' },
+    { label: 'Panjang Roll', value: '25 M | 30 M' }
+  ]
+
+  const coreSpecs: SpecItem[] = [
+    { label: 'Daya Pantul Panas', value: '97% Radiant Heat Reflected', highlight: true },
+    { label: 'Emisivitas Permukaan', value: '0.03 – 0.05 (Hampir Nol Emisi Panas)', highlight: true },
+    { label: 'Kandungan Serat Kaca', value: '0% (Fiberglass-Free, Aman & Tidak Gatal)', highlight: true },
+    { label: 'Komposisi Struktur', value: 'Reflective Foil + Polyethylene Air Bubble Core' },
+    { label: 'Reduksi Tingkat Suara', value: 'Meredam kebisingan rintik & hujan deras 6–10 dB' },
+    { label: 'Ketahanan Api', value: 'Tersedia Opsi FR (Fire Retardant Class 1)' },
+    { label: 'Ketahanan Lembap', value: 'Tahan Air, Anti Jamur & Anti Bakteri (Non-Toxic)' }
+  ]
+
+  const colorSwatches = [
+    { id: 'silver-reflective', name: 'Aluminium Foil Pure Reflective', color: '#E2E8F0' },
+    { id: 'metalizing-glossy', name: 'MPET Metalizing Glossy', color: '#94A3B8' }
+  ]
 
   const variants: InsulasiVariant[] = [
     {
       id: 'efisiensi-termal-maksimal',
       name: 'Efisiensi Termal Maksimal',
-      subType: 'Foil Laminated Air Bubble (FLAB) Metalizing Double Side',
+      subType: 'Foil Laminated Air Bubble (FLAB) Bubble Metalizing Double Side',
       spec: 'MPET + Air Bubble + MPET',
-      size: '1.20 m x 25.00 m',
-      area: '± 30 m² / roll',
-      diameter: '± 34 cm',
-      thicknessWeight: '4 mm | ± 5 kg per roll',
+      size: '+/- (25 m x 1,2 m)',
+      area: '+/- 30 m² / roll',
+      diameter: '+/- 34 cm',
+      thicknessWeight: '4 mm | +/- 5 kg (per roll)',
       application: 'Sangat cocok untuk rumah tinggal, kanopi teras, ruko, dan bangunan bertingkat.',
       badge: 'BEST SELLER'
     },
     {
       id: 'ki-01-bac',
       name: 'KI-01 BAC (Glossy / Doff)',
-      subType: 'Foil Laminated Air Bubble Heavy Duty Double Side',
+      subType: 'Foil Laminated Air Bubble (FLAB) Heavy Duty Double Side',
       spec: 'Alu Co. + Air Bubble + Alu Co.',
-      size: '1.20 m x 25.00 m',
-      area: '± 30 m² / roll',
-      diameter: '± 34 cm',
-      thicknessWeight: '4 mm | ± 9 kg per roll',
+      size: '+/- (25 m x 1,2 m)',
+      area: '+/- 30 m² / roll',
+      diameter: '+/- 34 cm',
+      thicknessWeight: '4 mm | +/- 9 kg (per roll)',
       application: 'Ideal untuk gedung olahraga, aula serbaguna, restoran, dan workshop komersial.',
       badge: 'HEAVY DUTY'
     },
@@ -61,24 +107,13 @@ export const useInsulasiProduct = () => {
       name: 'KIA-1000 (Lite FR)',
       subType: 'Bubble Aluminium Insulation FR (Fire Retardant)',
       spec: 'Pure AL Foil (7 mic) + Thick Bubble + Pure AL Foil (7 mic)',
-      size: '1.20 m x 30.00 m',
-      area: '± 36 m² / roll',
-      diameter: '± 35 cm',
-      thicknessWeight: '10 mm | ± 350 gsm',
+      size: '+/- (30 m x 1,2 m)',
+      area: '+/- 36 m² / roll',
+      diameter: '+/- 35 cm',
+      thicknessWeight: '10 mm | +/- 350 gsm',
       application: 'Direkomendasikan untuk kawasan industri, pergudangan bentang lebar, dan manufaktur berskala besar.',
       badge: 'FIRE RETARDANT'
     }
-  ]
-
-  const specifications = [
-    { label: 'Daya Pantul Panas (Reflectivity)', value: '97% Radiant Heat Reflected', highlight: true },
-    { label: 'Emisivitas Permukaan', value: '0.03 – 0.05 (Hampir Nol Emisi Panas)', highlight: true },
-    { label: 'Reduksi Suhu Ruang', value: 'Turun 5°C – 15°C di bawah atap', highlight: true },
-    { label: 'Reduksi Tingkat Suara', value: 'Meredam kebisingan rintik & hujan deras hingga 6–10 dB', highlight: true },
-    { label: 'Komposisi Struktur', value: 'Reflective Foil + Polyethylene Air Bubble Core + Reflective Foil' },
-    { label: 'Kandungan Serat Kaca', value: '0% (Fiberglass-Free, 100% Aman & Tidak Gatal)' },
-    { label: 'Ketahanan Api (Fire Rating)', value: 'Tersedia Opsi FR (Fire Retardant Class 1)' },
-    { label: 'Ketahanan Lembap & Jamur', value: 'Tahan Air, Anti Jamur & Anti Bakteri (Non-Toxic)' }
   ]
 
   const features: InsulasiFeature[] = [
@@ -114,11 +149,32 @@ export const useInsulasiProduct = () => {
     }
   ]
 
+  const accessories = [
+    {
+      name: 'Aluminium Foil Tape KENCANA®',
+      subtitle: 'Lakban Perekat Sambungan',
+      desc: 'Pita perekat aluminium murni dengan daya rekat tinggi untuk menyambung celah sambungan (overlapping) lembaran insulasi agar kedap udara.',
+      image: '/assets/pendukung/insulasi_hub_card_hd.png'
+    },
+    {
+      name: 'Kawat Loket / Wiremesh Galvanis',
+      subtitle: 'Jaring Penopang Bentangan',
+      desc: 'Jaring kawat galvanis penopang bentangan lembaran insulasi di bawah gording agar tidak kendur dan melendut saat terpasang.',
+      image: '/assets/pendukung/Group-48096834-1.png'
+    },
+    {
+      name: 'Baut Roofing + Ring EPDM KENCANA®',
+      subtitle: 'Sekrup Pengencang Kedap Air',
+      desc: 'Sekrup pengunci reng dan insulasi ke gording dengan seal karet kedap air anti bocor.',
+      image: '/assets/pendukung/Group-48096834.jpg'
+    }
+  ]
+
   const installationTips = [
     {
       step: '01',
       title: 'Pemasangan Kawat Penopang (Mesh)',
-      description: 'Pada konstruksi gudang atau industri, bentangkan kawat loket / wire mesh galvanis di atas gording sebagai penopang dasar insulasi agar tidak melendut.'
+      description: 'Pada konstruksi gudang atau industri bentang lebar, bentangkan kawat loket / wire mesh galvanis di atas gording sebagai penopang dasar insulasi.'
     },
     {
       step: '02',
@@ -137,21 +193,31 @@ export const useInsulasiProduct = () => {
     }
   ]
 
+  const navSections = [
+    { id: 'Spesifikasi', label: 'Spesifikasi' },
+    { id: 'Fitur&Keunggulan', label: 'Fitur & Keunggulan' },
+    { id: 'Tipe', label: 'Tipe' },
+    { id: 'Aksesori&Penunjang', label: 'Aksesori & Penunjang' },
+    { id: 'Instalasi', label: 'Instalasi' }
+  ]
+
   const seoData = {
     title: 'Detail Produk Pendukung / Bubble Insulation - Kencana Ahlinya Baja Ringan',
     description:
       'Bubble Insulation KENCANA®: peredam panas dan suara atap berefisiensi tinggi dengan daya pantul 97%, bebas serat kaca fiberglass, menurunkan suhu ruang 5-15°C.',
-    canonical: 'http://localhost:3000/detail-produk-pendukung-insulasi',
-    ogImage: '/assets/pendukung/insulasi_hub_card.webp'
+    ogImage: '/assets/pendukung/insulasi_hub_card_hd.png'
   }
 
   return {
     productInfo,
+    keyMetrics,
     variants,
-    specifications,
+    coreSpecs,
+    colorSwatches,
     features,
+    accessories,
     installationTips,
+    navSections,
     seoData
   }
 }
-

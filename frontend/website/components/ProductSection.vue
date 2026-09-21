@@ -15,14 +15,14 @@ const products: FeaturedProduct[] = [
     title: 'Pintu',
     subtitle: 'Ruangan',
     image: '/assets/img/pintu-ruangan-hd.png',
-    link: '/products?cat=pintu'
+    link: '/detail-produk-dekoratif-pintu-ruangan/'
   },
   {
     id: '2',
     title: 'Pintu',
     subtitle: 'Kamar Mandi',
     image: '/assets/img/pintu-kamar-mandi-hd.png',
-    link: '/products?cat=pintu'
+    link: '/produk-sub-page-dekoratif-pintu-km/'
   },
   {
     id: '3',
@@ -36,14 +36,14 @@ const products: FeaturedProduct[] = [
     title: 'Atap',
     subtitle: 'uPVC',
     image: '/assets/img/atap-upvc-transparent.png',
-    link: '/products?cat=atap'
+    link: '/detail-produk-roofingwailing-atap-upvc'
   },
   {
     id: '5',
     title: 'Atap',
     subtitle: 'Baja Ringan',
     image: '/assets/img/atap-transparent.png',
-    link: '/products?cat=atap'
+    link: '/produk-roofing-wailling-atap'
   },
   {
     id: '6',
@@ -57,7 +57,7 @@ const products: FeaturedProduct[] = [
     title: 'Rangka Atap',
     subtitle: 'Baja Ringan',
     image: '/assets/img/rangka-atap-transparent.png',
-    link: '/products?cat=rangka-baja-ringan'
+    link: '/produk-struktural-2'
   },
   {
     id: '8',
@@ -78,14 +78,14 @@ const products: FeaturedProduct[] = [
     title: 'Rangka',
     subtitle: 'Baja Berat Kanalum',
     image: '/assets/img/Kanalum-baru-1.png',
-    link: '/products?cat=rangka-baja-berat'
+    link: '/detail-produk-struktural-baja-berat-kanalum'
   },
   {
     id: '11',
     title: 'Produk',
     subtitle: 'Pendukung & Insulasi',
     image: '/assets/img/produk-pendukung-transparent.png',
-    link: '/products?cat=pendukung'
+    link: '/products?cat=insulasi'
   }
 ]
 </script>
