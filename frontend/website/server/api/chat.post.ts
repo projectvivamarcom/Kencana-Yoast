@@ -191,13 +191,14 @@ export default defineEventHandler(async (event) => {
   if (!aiReply && config.geminiApiKey) {
     const geminiCandidates = [
       config.geminiModel || 'gemini-3.5-flash-lite',
+      'gemini-3.5-flash',
       'gemini-3.6-flash'
     ]
 
     for (const geminiModel of geminiCandidates) {
       if (aiReply) break
       try {
-        const geminiEndpoint = `https://generativelanguage.googleapis.com/v1/models/${geminiModel}:generateContent?key=${config.geminiApiKey}`
+        const geminiEndpoint = `https://generativelanguage.googleapis.com/v1beta/models/${geminiModel}:generateContent?key=${config.geminiApiKey}`
 
         // Bangun multi-turn contents dari history (max 4 pesan terakhir, skip gambar lama)
         const geminiContents: any[] = []
@@ -264,11 +265,12 @@ export default defineEventHandler(async (event) => {
   }
 
   // ─────────────────────────────────────────────
-  // PROVIDER 2: GROQ (Fallback)
-  // Limit output: 350 token, history max 2 pesan
+  // PROVIDER 2: GROQ (Dinonaktifkan — Sistem Murni Gemini)
   // ─────────────────────────────────────────────
   const rawGroqKey = (config.groqApiKey || '').trim()
-  const groqKeys = rawGroqKey.split(',').map((k: string) => k.trim()).filter(Boolean)
+  const groqKeys = (config.aiProvider === 'groq')
+    ? rawGroqKey.split(',').map((k: string) => k.trim()).filter(Boolean)
+    : []
 
   if (!aiReply && groqKeys.length > 0) {
     const candidateModels = userImage

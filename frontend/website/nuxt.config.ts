@@ -13,7 +13,7 @@ export default defineNuxtConfig({
   ],
 
   runtimeConfig: {
-    aiProvider: process.env.AI_PROVIDER || 'groq', // 'groq' | 'gemini' | 'ollama'
+    aiProvider: process.env.AI_PROVIDER || 'gemini', // 'groq' | 'gemini' | 'ollama'
     groqApiKey: process.env.GROQ_API_KEY || '',
     groqModel: process.env.GROQ_MODEL || 'openai/gpt-oss-120b',
     groqVisionModel: process.env.GROQ_VISION_MODEL || 'qwen/qwen3.8-27b',
