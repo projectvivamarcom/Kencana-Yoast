@@ -43,9 +43,6 @@ useHead({
     { property: 'og:image', content: '/assets/img/detil-produk-ceiling-3d.webp' },
     { property: 'og:type', content: 'product' }
   ],
-  link: [
-    { rel: 'canonical', href: 'https://kencanaindonesia.co.id/produk-sub-page-dekoratif-ceilling/' }
-  ],
   script: [
     {
       type: 'module',

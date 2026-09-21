@@ -58,12 +58,6 @@ useHead({
     { property: 'og:type', content: 'product' },
     { property: 'og:site_name', content: 'Kencana Ahlinya Baja Ringan' }
   ],
-  link: [
-    {
-      rel: 'canonical',
-      href: 'http://localhost:3000/detail-produk-roofing-wailing-atap-kr9-680-kr10-760-kr12-930'
-    }
-  ],
   script: [
     {
       type: 'module',

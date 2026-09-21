@@ -16,16 +16,12 @@ useHead({
     { property: 'og:description', content: 'Distributor bahan bangunan baja ringan terpercaya di Indonesia dengan jaringan cabang luas.' },
     { property: 'og:image', content: '/assets/img/Group-48096996.png' }
   ],
-  link: [
-    { rel: 'canonical', href: 'https://kencanaindonesia.co.id/perusahaan/' }
-  ]
 })
 
 useSeoMeta({
   title: 'Profil Perusahaan | PT Kencana Maju Bersama - Ahlinya Baja Ringan',
   ogTitle: 'PT Kencana Maju Bersama | Profil Perusahaan',
   ogDescription: 'Perusahaan distributor bahan bangunan baja ringan terpercaya dengan merek KENCANA® Ahlinya Baja Ringan, TIDAK TIPU-TIPU.',
-  ogUrl: 'https://kencanaindonesia.co.id/perusahaan/',
   ogImage: '/assets/img/Group-48096996.png'
 })
 

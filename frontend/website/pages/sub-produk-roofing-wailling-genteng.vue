@@ -18,9 +18,6 @@ const pageDescription =
 
 useHead({
   title: pageTitle,
-  link: [
-    { rel: 'canonical', href: '/sub-produk-roofing-wailling-genteng' }
-  ]
 })
 
 useSeoMeta({

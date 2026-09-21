@@ -145,7 +145,6 @@ export const usePendukungProducts = () => {
     title: 'Produk Pendukung - Kencana Ahlinya Baja Ringan',
     description:
       'Solusi produk pendukung konstruksi berstandar mutu tinggi KENCANA®: Talang System Zinium anti karat, Baut SDS & Fasteners berkekuatan tarik tinggi, serta Bubble Insulation peredam panas dan suara atap.',
-    canonical: 'http://localhost:3000/produk-pendukung',
     ogImage: '/assets/pendukung/talang_hub_card.webp'
   }
 

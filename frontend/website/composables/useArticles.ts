@@ -40,7 +40,6 @@ export const useArticles = async () => {
     seo: a.seo || {
       title: a.seo_title || a.title,
       description: a.meta_description || a.excerpt,
-      canonical: a.canonical_url,
       focus_keyword: a.focus_keyword,
       robots_index: a.robots_index || 'index',
       robots_follow: a.robots_follow || 'follow',

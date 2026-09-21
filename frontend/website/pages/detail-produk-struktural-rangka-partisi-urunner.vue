@@ -56,12 +56,6 @@ useHead({
     { property: 'og:type', content: 'product' },
     { property: 'og:site_name', content: 'Kencana Ahlinya Baja Ringan' }
   ],
-  link: [
-    {
-      rel: 'canonical',
-      href: '/detail-produk-struktural-rangka-partisi-urunner'
-    }
-  ],
   script: [
     {
       type: 'module',

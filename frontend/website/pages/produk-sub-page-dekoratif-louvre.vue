@@ -49,18 +49,8 @@ useHead({
       content: '/images/products/louvre/detil-produk-louvre-1.webp'
     },
     {
-      property: 'og:url',
-      content: 'https://kencanaindonesia.co.id/produk-sub-page-dekoratif-louvre/'
-    },
-    {
       property: 'og:type',
       content: 'product'
-    }
-  ],
-  link: [
-    {
-      rel: 'canonical',
-      href: 'https://kencanaindonesia.co.id/produk-sub-page-dekoratif-louvre/'
     }
   ],
   script: [

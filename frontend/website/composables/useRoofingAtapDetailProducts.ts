@@ -35,7 +35,7 @@ export interface RoofingAtapAccessoryItem {
 export interface RoofingAtapDetail {
   id: string
   slug: string
-  canonicalUrl: string
+  canonicalUrl?: string
   title: string
   codeName: string
   categoryBadge: string
@@ -112,7 +112,6 @@ export const useRoofingAtapDetailProducts = () => {
     ecoclip: {
       id: 'ecoclip',
       slug: 'detail-produk-roofingwailing-atap-ecolip',
-      canonicalUrl: 'http://localhost:3000/detail-produk-roofingwailing-atap-ecolip',
       title: 'Ecoclip (690 & 1000)',
       codeName: 'ECOCLIP-690 / 1000',
       categoryBadge: 'BOLTLESS SYSTEM / CONCEALED FIXING',
@@ -217,7 +216,6 @@ export const useRoofingAtapDetailProducts = () => {
     ecosnap: {
       id: 'ecosnap',
       slug: 'detail-produk-roofing-wailing-atap-ecosnap',
-      canonicalUrl: 'http://localhost:3000/detail-produk-roofing-wailing-atap-ecosnap',
       title: 'Ecosnap-445',
       codeName: 'ECOSNAP-445 (FIXINGSNAP)',
       categoryBadge: 'SNAP-LOCK INTERLOCKING ROOF',
@@ -314,7 +312,6 @@ export const useRoofingAtapDetailProducts = () => {
     ecospan: {
       id: 'ecospan',
       slug: 'detail-produk-roofingwailing-atap-ecospan-7501000',
-      canonicalUrl: 'http://localhost:3000/detail-produk-roofingwailing-atap-ecospan-7501000',
       title: 'Ecospan (750 & 1000)',
       codeName: 'ECOSPAN-750 / 1000',
       categoryBadge: 'WIDE SPAN RIB / MULTI-PURPOSE',
@@ -418,7 +415,6 @@ export const useRoofingAtapDetailProducts = () => {
     ecotrim: {
       id: 'ecotrim',
       slug: 'detail-produk-roofingwailing-atap-ecotrim-1060',
-      canonicalUrl: 'http://localhost:3000/detail-produk-roofingwailing-atap-ecotrim-1060',
       title: 'Ecotrim-1060',
       codeName: 'ECOTRIM-1060',
       categoryBadge: '5-RIBS INDUSTRIAL / WALL CLADDING',
@@ -515,7 +511,6 @@ export const useRoofingAtapDetailProducts = () => {
     econine: {
       id: 'econine',
       slug: 'detail-produk-roofingwailing-atap-econine',
-      canonicalUrl: 'http://localhost:3000/detail-produk-roofingwailing-atap-econine',
       title: 'Econine',
       codeName: 'ECONINE (9-RIBS)',
       categoryBadge: '9-RIBS RESIDENTIAL & COMMERCIAL',
@@ -611,7 +606,6 @@ export const useRoofingAtapDetailProducts = () => {
     'gelombang-bulat': {
       id: 'gelombang-bulat',
       slug: 'detail-produk-roofingwailing-atap-gelombang-bulat',
-      canonicalUrl: 'http://localhost:3000/detail-produk-roofingwailing-atap-gelombang-bulat',
       title: 'Gelombang Bulat',
       codeName: 'GELOMBANG BULAT (SINUSOIDAL)',
       categoryBadge: 'SINUSOIDAL CLASSIC / SMOOTH CURVE',
@@ -707,7 +701,6 @@ export const useRoofingAtapDetailProducts = () => {
     kr3: {
       id: 'kr3',
       slug: 'detail-produk-roofingwailing-atap-kr3-760',
-      canonicalUrl: 'http://localhost:3000/detail-produk-roofingwailing-atap-kr3-760',
       title: 'KR-3 (760)',
       codeName: 'KR-3 (760)',
       categoryBadge: '3 HEAVY RIBS / DEEP TROUGH',
@@ -804,7 +797,6 @@ export const useRoofingAtapDetailProducts = () => {
     kr5: {
       id: 'kr5',
       slug: 'detail-produk-roofingwailing-atap-kr5-750',
-      canonicalUrl: 'http://localhost:3000/detail-produk-roofingwailing-atap-kr5-750',
       title: 'KR-5 (750)',
       codeName: 'KR-5 (750)',
       categoryBadge: '5 RIBS FLAGSHIP / PROYEK FAVORIT',

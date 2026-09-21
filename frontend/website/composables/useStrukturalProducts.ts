@@ -131,7 +131,6 @@ export const useStrukturalProducts = () => {
     title: 'Produk Struktural - Kencana Ahlinya Baja Ringan',
     description:
       'Koleksi produk baja struktural berstandar SNI dari KENCANA®. Rangka atap baja ringan truss, rangka baja berat, rangka partisi metal stud, rangka hollow plafon, struktural floor decking, dan pipa galvanis.',
-    canonical: 'https://kencanaindonesia.co.id/produk-struktural-2/',
     ogImage: '/assets/struktural/prod-rangka-atap.webp'
   }
 

@@ -141,7 +141,7 @@ export const useInsulasiProduct = () => {
     title: 'Detail Produk Pendukung / Bubble Insulation - Kencana Ahlinya Baja Ringan',
     description:
       'Bubble Insulation KENCANA®: peredam panas dan suara atap berefisiensi tinggi dengan daya pantul 97%, bebas serat kaca fiberglass, menurunkan suhu ruang 5-15°C.',
-    canonical: 'http://localhost:3000/detail-produk-pendukung-bubble-insulation',
+    canonical: 'http://localhost:3000/detail-produk-pendukung-insulasi',
     ogImage: '/assets/pendukung/insulasi_hub_card.webp'
   }
 
