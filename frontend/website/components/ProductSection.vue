@@ -14,14 +14,14 @@ const products: FeaturedProduct[] = [
     id: '1',
     title: 'Pintu',
     subtitle: 'Ruangan',
-    image: '/assets/img/pintu-ruangan-transparent.png',
+    image: '/assets/img/pintu-ruangan-hd.png',
     link: '/products?cat=pintu'
   },
   {
     id: '2',
     title: 'Pintu',
     subtitle: 'Kamar Mandi',
-    image: '/assets/img/pintu-kamar-mandi-transparent.png',
+    image: '/assets/img/pintu-kamar-mandi-hd.png',
     link: '/products?cat=pintu'
   },
   {

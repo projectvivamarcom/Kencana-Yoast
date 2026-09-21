@@ -53,15 +53,9 @@ useHead({
       content:
         'Wire Mesh KENCANA® jaring kawat baja las mutu tinggi U-50 berstandar SNI 07-0663-1995, hemat waktu perakitan hingga 50%, kuat dan anti retak susut.'
     },
-    { property: 'og:image', content: '/assets/struktural/prod-sub-decking-wiremesh.webp' },
+    { property: 'og:image', content: '/assets/struktural/card-clean-wiremesh.png' },
     { property: 'og:type', content: 'product' },
     { property: 'og:site_name', content: 'Kencana Ahlinya Baja Ringan' }
-  ],
-  link: [
-    {
-      rel: 'canonical',
-      href: '/detail-produk-struktural-struktural-decking-wiremesh'
-    }
   ],
   script: [
     {
@@ -102,16 +96,22 @@ useHead({
         <div class="max-w-3xl mx-auto space-y-3 px-2">
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider text-red-600 bg-red-50 border border-red-100">
             <span class="w-1.5 h-1.5 rounded-full bg-red-600"></span>
-            KENCANA® WELDED WIRE REINFORCEMENT MESH
+            KENCANA® STRUKTURAL DECKING
           </div>
 
           <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
-            {{ productData.introHeading }}
+            {{ productData.title }}
           </h2>
 
           <p class="text-sm sm:text-base text-slate-600 leading-relaxed font-normal max-w-2xl mx-auto">
             {{ productData.introDescription }}
           </p>
+
+          <div class="pt-1">
+            <p class="text-xs sm:text-sm font-semibold text-red-700 bg-red-50/70 border border-red-200/60 rounded-xl px-4 py-2 inline-block shadow-2xs">
+              "Sebagai tulangan untuk Beton atau yang sering dikenal dengan istilah &ldquo;Cor&rdquo; (Concrete)"
+            </p>
+          </div>
         </div>
       </div>
     </section>
@@ -230,10 +230,13 @@ useHead({
           :metrics="keyMetrics"
           :core-specs="compactSpecs"
           :model3d-url="productData.model3dUrl"
+          :has-3d-model="productData.has3dModel"
+          :product-image="productData.productImage"
+          visual-badge-text="Model 3D Wire Mesh"
           :swatches="colorSwatches"
-          material-name="Baja U-50 SNI"
-          material-sub="Tegangan leleh minimum 5000 kg/cm² (Baja Mutu Tinggi)"
-          sni="SNI 07-0663-1995"
+          material-name="Zinium® G550"
+          material-sub="Tegangan leleh minimum 5500 kg/cm² (Baja Mutu Tinggi)"
+          sni="4096:2007"
         />
 
         <!-- Fitur & Keunggulan: 8 feature cards with modern Lucide icons -->

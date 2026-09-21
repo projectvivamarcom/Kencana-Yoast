@@ -18,9 +18,6 @@ const pageDescription =
 
 useHead({
   title: pageTitle,
-  link: [
-    { rel: 'canonical', href: 'https://kencanaindonesia.co.id/sub-produk-roofing-wailling-aksesoris/' }
-  ]
 })
 
 useSeoMeta({
@@ -28,7 +25,6 @@ useSeoMeta({
   description: pageDescription,
   ogTitle: pageTitle,
   ogDescription: pageDescription,
-  ogUrl: 'https://kencanaindonesia.co.id/sub-produk-roofing-wailling-aksesoris/',
   ogImage: '/assets/roofing-walling/aksesoris/nok-cropping.png',
   ogType: 'article',
   twitterCard: 'summary_large_image',

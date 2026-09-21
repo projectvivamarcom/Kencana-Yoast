@@ -124,7 +124,6 @@ export const useRoofingWallingProducts = () => {
     title: 'Produk Roofing & Walling - Kencana Ahlinya Baja Ringan',
     description:
       'Solusi penutup atap, genteng metal, dan aksesoris dinding berkualitas tinggi dari KENCANA®. Kuat, tahan karat, anti bocor, dan dirancang untuk iklim tropis Indonesia.',
-    canonical: 'https://kencanaindonesia.co.id/produk-roofing-wailling-2/',
     ogImage: '/assets/roofing-walling/Group-48096732.png'
   }
 

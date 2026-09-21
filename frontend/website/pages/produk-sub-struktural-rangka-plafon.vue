@@ -13,7 +13,6 @@ const cat = getCategoryById('rangka-plafon')!
 
 useHead({
   title: `${cat.title} - Kencana Ahlinya Baja Ringan`,
-  link: [{ rel: 'canonical', href: cat.canonicalUrl }]
 })
 
 useSeoMeta({
@@ -21,8 +20,7 @@ useSeoMeta({
   description: cat.description,
   ogTitle: `${cat.title} - Kencana Ahlinya Baja Ringan`,
   ogDescription: cat.description,
-  ogUrl: cat.canonicalUrl,
-  ogImage: '/assets/struktural/prod-sub-plafon-hollow.webp',
+  ogImage: '/assets/struktural/card-clean-hollow.png',
   ogType: 'article',
   ogSiteName: 'Kencana Ahlinya Baja Ringan',
   ogLocale: 'id_ID',

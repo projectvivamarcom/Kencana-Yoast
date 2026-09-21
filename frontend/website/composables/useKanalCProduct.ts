@@ -234,7 +234,7 @@ export const useKanalCProduct = () => {
     {
       name: 'Bracket L & Dynabolt Kencana',
       subtitle: 'Plat Siku Pengikat Kaki Kuda-kuda ke Ring Balk',
-      image: '/assets/struktural/card-terkait-kanalum.png',
+      image: '/assets/roofing-walling/atap/ecoclip-baut-waferhead-clean.png',
       badge: 'Anchor Base',
       description:
         'Plat siku pengikat sambungan kaki kuda-kuda Kanal C ke balok cincin beton (ring balk) dengan dynabolt kuat angkur anti geser.',

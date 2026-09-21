@@ -53,15 +53,9 @@ useHead({
       content:
         'Shadow Line KENCANA® profil celah bayangan arsitektural 10x10 mm, baja Zinium® G550 anti karat, kokoh, dan rapi presisi.'
     },
-    { property: 'og:image', content: '/assets/struktural/prod-sub-plafon-shadow-line.webp' },
+    { property: 'og:image', content: '/assets/struktural/card-clean-shadow-line.png' },
     { property: 'og:type', content: 'product' },
     { property: 'og:site_name', content: 'Kencana Ahlinya Baja Ringan' }
-  ],
-  link: [
-    {
-      rel: 'canonical',
-      href: '/detail-produk-struktural-rangka-atap-shadow-line'
-    }
   ],
   script: [
     {

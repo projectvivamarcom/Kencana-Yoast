@@ -36,9 +36,6 @@ const iconMap: Record<string, any> = {
 
 useHead({
   title: seoData.title,
-  link: [
-    { rel: 'canonical', href: seoData.canonical }
-  ]
 })
 
 useSeoMeta({

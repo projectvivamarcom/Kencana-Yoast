@@ -163,10 +163,7 @@ useHead({
       })
     }
   ],
-  link: computed(() => {
-    const canonical = (currentArticle.value as any)?.seo?.canonical || (currentArticle.value as any)?.canonicalUrl
-    return canonical ? [{ rel: 'canonical', href: canonical }] : []
-  }),
+  link: computed(() => []),
   script: [
     {
       type: 'application/ld+json',

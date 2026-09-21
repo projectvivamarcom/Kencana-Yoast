@@ -14,9 +14,6 @@ const { seoData } = usePendukungProducts()
 
 useHead({
   title: seoData.title,
-  link: [
-    { rel: 'canonical', href: seoData.canonical }
-  ]
 })
 
 useSeoMeta({
@@ -24,7 +21,6 @@ useSeoMeta({
   description: seoData.description,
   ogTitle: seoData.title,
   ogDescription: seoData.description,
-  ogUrl: seoData.canonical,
   ogImage: seoData.ogImage,
   ogType: 'article',
   ogSiteName: 'Kencana Ahlinya Baja Ringan',

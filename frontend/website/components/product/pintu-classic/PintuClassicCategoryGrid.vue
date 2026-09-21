@@ -7,14 +7,14 @@ const categories = [
     id: 'ruangan',
     title: 'Pintu Ruangan',
     description: 'Estetika dan durabilitas untuk setiap ruang di hunian Anda.',
-    bgImage: '/assets/pintu/classic/card-pintu-ruangan.png',
+    bgImage: '/assets/pintu/classic/card-pintu-ruangan-clean.png',
     link: '/detail-produk-dekoratif-pintu-ruangan/'
   },
   {
     id: 'kamar-mandi',
     title: 'Pintu Kamar Mandi',
     description: 'Tahan lembap, kokoh, dan tampil elegan lebih lama.',
-    bgImage: '/assets/pintu/classic/card-pintu-kamar-mandi.png',
+    bgImage: '/assets/pintu/classic/card-pintu-kamar-mandi-clean.png',
     link: '/produk-sub-page-dekoratif-pintu-km/'
   }
 ]

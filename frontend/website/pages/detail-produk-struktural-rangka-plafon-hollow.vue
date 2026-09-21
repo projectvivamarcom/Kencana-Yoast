@@ -51,15 +51,9 @@ useHead({
       content:
         'Hollow Plafon KENCANA® berprofil kaku dengan rusuk gelombang paten, tahan karat Zinium® G550, dan bebas lendut.'
     },
-    { property: 'og:image', content: '/assets/struktural/prod-sub-plafon-hollow.webp' },
+    { property: 'og:image', content: '/assets/struktural/card-clean-hollow.png' },
     { property: 'og:type', content: 'product' },
     { property: 'og:site_name', content: 'Kencana Ahlinya Baja Ringan' }
-  ],
-  link: [
-    {
-      rel: 'canonical',
-      href: '/detail-produk-struktural-rangka-plafon-hollow'
-    }
   ],
   script: [
     {

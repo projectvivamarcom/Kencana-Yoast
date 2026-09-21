@@ -51,15 +51,9 @@ useHead({
       content:
         'Furing System KENCANA® sistem rangka gantung modular bersuspensi klip presisi, Zinium® G550 anti lendut dan tahan karat seumur bangunan.'
     },
-    { property: 'og:image', content: '/assets/struktural/prod-sub-plafon-furing.webp' },
+    { property: 'og:image', content: '/assets/struktural/card-clean-furing.png' },
     { property: 'og:type', content: 'product' },
     { property: 'og:site_name', content: 'Kencana Ahlinya Baja Ringan' }
-  ],
-  link: [
-    {
-      rel: 'canonical',
-      href: '/detail-produk-struktural-rangka-plafon-furing'
-    }
   ],
   script: [
     {

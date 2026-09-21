@@ -181,7 +181,7 @@ export const useKanalumProduct = () => {
     {
       name: 'Gording Cleat (Plat Siku Dudukan)',
       subtitle: 'Plat Kupingan Baut Sambungan Balok',
-      image: '/assets/struktural/card-terkait-cnp.png',
+      image: '/assets/roofing-walling/atap/ecoclip-baut-waferhead-clean.png',
       badge: 'Cleat Connector',
       description: 'Plat dudukan sambungan baut antara balok WF portal dan profil kanalum.',
       specs: [

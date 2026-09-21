@@ -10,9 +10,6 @@ useHead({
       content: 'Portofolio proyek nasional yang mempercayakan baja ringan KENCANA untuk struktur atap dan konstruksi bangunan di seluruh Indonesia.'
     }
   ],
-  link: [
-    { rel: 'canonical', href: 'https://kencanaindonesia.co.id/proyek-kencana/' }
-  ]
 })
 
 interface Project {

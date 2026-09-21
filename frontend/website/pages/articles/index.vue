@@ -9,9 +9,6 @@ useHead({
   meta: [
     { name: 'description', content: 'Temukan berita terbaru dari kami. Artikel edukatif, tips konstruksi, dan kabar terkini dari PT Kencana Maju Bersama.' }
   ],
-  link: [
-    { rel: 'canonical', href: 'https://kencanaindonesia.co.id/berita/' }
-  ]
 })
 
 const categories = computed(() => {

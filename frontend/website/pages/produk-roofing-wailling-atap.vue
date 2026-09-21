@@ -18,9 +18,6 @@ const pageDescription =
 
 useHead({
   title: pageTitle,
-  link: [
-    { rel: 'canonical', href: 'http://localhost:3000/produk-roofing-wailling-atap' }
-  ]
 })
 
 useSeoMeta({
