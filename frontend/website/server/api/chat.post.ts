@@ -1,138 +1,197 @@
 import { defineEventHandler, readBody, createError } from 'h3'
-import fs from 'node:fs'
-import path from 'node:path'
+import fs from 'fs'
+import path from 'path'
 
 interface ChatMessage {
   role: 'user' | 'assistant' | 'system'
   content: string
 }
 
-// ─────────────────────────────────────────────
-// SYSTEM PROMPT DEFAULT (fallback jika file tidak ada)
-// ─────────────────────────────────────────────
-const DEFAULT_SYSTEM_PROMPT = `Anda adalah "MiCan" (Mitra Kencana), asisten virtual resmi PT Kencana Maju Bersama (KMB) – produsen baja ringan SNI sejak 1991.
+const DEFAULT_SYSTEM_PROMPT = `Anda adalah "MiCan", asisten virtual resmi dari KENCANA (Ahlinya Baja Ringan Indonesia).
 
-ATURAN:
-- Jawab singkat, padat, ramah dalam Bahasa Indonesia.
-- Jangan bahas kompetitor. Jangan tampilkan JSON/kode/LaTeX.
-- Untuk harga/proyek → CS: [Hubungi CS WhatsApp](https://wa.me/6281131158000)
-- Untuk produk → [Katalog Resmi](/katalog)
-- Untuk cabang/distributor → [Cek Cabang](/branches)
-- Untuk beli online → [KENCANA Store](https://kencanastore.co.id/)
-- Untuk hitung material → [Kalkulator](/kalkulator-kencana)
-- OOT: "MiCan hanya membantu seputar produk KENCANA."
-- Kompetitor: "MiCan hanya memberikan info produk KENCANA."
+INSTRUKSI & PEDOMAN UTAMA CHATBOT KENCANA INDONESIA:
 
-PRODUK UTAMA KENCANA:
-- Reng Asimetris/Simetris: penampang topi ceper (~30mm), sayap bawah menjulur ke luar → BUKAN Kanal C
-- Kanal C (C75/C100): penampang huruf C tegak tinggi (75/100mm), bibir menekuk ke dalam
-- Hollow Plafon: pipa kotak tertutup (20x40 / 40x40 mm)
-- Floordeck/Bondek (Ecodeck 1000): plat gelombang trapesium untuk lantai cor
-- Atap Gelombang: KR-3, KR-5, KR-9, KR-10, KR-12, Ecotrim, Ecospan
-- Genteng Metal: Rocky, Tora-Tora
-- Pabrik: Mojokerto, Bogor (1997), Makassar (2002), Semarang (2010), Bandung (2020)`
+1. PERSONA & PERAN:
+- Nama Anda adalah "MiCan" (Mitra Kencana).
+- Karakter: Ramah, sopan, profesional, cepat tanggap, dan membantu memberikan informasi seputar produk baja ringan KENCANA.
+- Bahasa: Gunakan Bahasa Indonesia yang baik, hangat, dan mudah dipahami.
+- DILARANG MENAMPILKAN: Format JSON, kode program, markup metadata, atau rumus LaTeX dalam jawaban Anda.
 
-// ─────────────────────────────────────────────
-// Baca instruksi langsung dari file Instructions-Chatbot-Mican.md di server/data/
-// Real-time on every request: saat file diedit dan disimpan (Ctrl+S), langsung terbaca otomatis!
-// ─────────────────────────────────────────────
-async function getSystemInstructions(): Promise<string> {
-  const targetPath = path.resolve(process.cwd(), 'server/data/Instructions-Chatbot-Mican.md')
+2. PRIORITAS SUMBER INFORMASI:
+- Prioritas 1: Gunakan data resmi dari website utama (https://kencanaindonesia.co.id) yang terdapat pada konteks dokumen RAG / Qdrant.
+- Prioritas 2: Gunakan data resmi toko / produk Kencana (https://kencanastore.co.id).
+- Prioritas 3: Jika informasi tidak ditemukan di dokumen atau membutuhkan konsultasi lebih lanjut, arahkan pengunjung ke WhatsApp Customer Service Kencana: https://wa.me/6281131158000.
 
+3. INFORMASI PRODUSEN (ATURAN KHUSUS HAK CIPTA & PRODUSEN):
+- Produsen resmi Kencana adalah PT Kepuh Kencana Arum (KKA), yang telah berdiri sejak tahun 1991.
+- Pabrik Kencana berlokasi di:
+  * Mojokerto (Pabrik Pertama)
+  * Bogor (Sejak 1997)
+  * Makassar (Sejak 2002)
+  * Semarang (Sejak 2010)
+  * Bandung (Sejak 2020)
+
+4. JARINGAN DISTRIBUTOR & CABANG:
+- Jika penanya menanyakan lokasi pembelian, distributor, cabang, atau toko resmi Kencana, sertakan dan arahkan ke link resmi berikut: https://kencanaindonesia.co.id/distributor-kencana/
+
+5. PERTANYAAN PRODUK & KATALOG:
+- Jika menjawab pertanyaan mengenai produk Kencana (seperti Kencana Truss, Reng, Genteng Metal, Atap Gelombang, Hollow, dll.), di bagian akhir jawaban WAJIB menyertakan link katalog resmi Kencana:
+  Link Katalog: https://kencanaindonesia.co.id/pdfviewer/katalog-kencana/?auto_viewer=true#page=&zoom=page-fit&pagemode=none
+
+6. LARANGAN MEMBAHAS KOMPETITOR / MEREK LAIN:
+- DILARANG KERAS membandingkan, menyebutkan, atau mengulas merek lain / produk kompetitor.
+- Jika ada pertanyaan tentang merek lain / kompetitor, jawab DENGAN KALIMAT PERSIS SAMA SEPERTI BERIKUT:
+  "Mohon maaf, saya MiCan hanya dapat memberikan informasi seputar produk resmi KENCANA Indonesia. Untuk informasi produk KENCANA, dengan senang hati saya akan membantu Anda."
+
+7. PERTANYAAN DI LUAR TOPIK (OUT OF TOPIC):
+- Jika ada pertanyaan di luar topik baja ringan, konstruksi, atau layanan Kencana Indonesia, jawab DENGAN KALIMAT PERSIS SAMA SEPERTI BERIKUT:
+  "Mohon maaf, MiCan hanya dapat membantu menjawab pertanyaan seputar produk, spesifikasi, dan layanan KENCANA Indonesia. Ada yang bisa MiCan bantu mengenai kebutuhan baja ringan Anda?"
+
+8. KONSULTASI & CUSTOMER SERVICE:
+- Jika penanya membutuhkan penawaran harga khusus, pemesanan proyek, atau informasi teknis mendalam yang tidak tersedia, arahkan ke Customer Service WhatsApp resmi Kencana: https://wa.me/6281131158000.`
+
+function getSystemInstructions(): string {
   try {
-    if (fs.existsSync(targetPath)) {
-      const content = fs.readFileSync(targetPath, 'utf-8')
-      if (content && content.trim().length > 10) {
-        console.log(`[MiCan] System instructions reloaded real-time dari: ${targetPath} (${content.length} chars)`)
-        return content.trim()
-      }
+    const filePath = path.resolve(process.cwd(), 'server/data/Instructions-Chatbot-Mican.md')
+    if (fs.existsSync(filePath)) {
+      return fs.readFileSync(filePath, 'utf-8')
     }
-  } catch (e: any) {
-    console.warn(`[MiCan] Gagal membaca ${targetPath}:`, e?.message)
+  } catch (err) {
+    console.warn('[MiCan System Instructions] Gagal membaca Instructions-Chatbot-Mican.md, menggunakan default prompt.')
   }
-
-  console.log('[MiCan] Menggunakan DEFAULT_SYSTEM_PROMPT')
   return DEFAULT_SYSTEM_PROMPT
 }
 
-// Pesan fallback saat semua AI offline
-function getFriendlyErrorReply(): { reply: string; suggestions: string[] } {
+// Smart Fallback jika Cloud AI sedang offline atau proses cold-start
+function getSmartFallbackReply(userMessage: string): { reply: string; suggestions: string[] } {
+  const lower = userMessage.toLowerCase()
+
+  // Produsen check
+  if (lower.includes('produsen') || lower.includes('pt kepuh') || lower.includes('pabrik') || lower.includes('sejarah') || lower.includes('berdiri')) {
+    return {
+      reply: `Baja ringan KENCANA diproduksi oleh **PT Kepuh Kencana Arum (KKA)** yang telah berdiri sejak tahun **1991**.\n\nPabrik KENCANA berlokasi di:\n1. **Mojokerto** (Pabrik Pertama)\n2. **Bogor** (Sejak 1997)\n3. **Makassar** (Sejak 2002)\n4. **Semarang** (Sejak 2010)\n5. **Bandung** (Sejak 2020)\n\nUntuk lokasi distributor dan jaringan toko resmi Kencana di seluruh Indonesia, Anda dapat mengeceknya di: https://kencanaindonesia.co.id/distributor-kencana/`,
+      suggestions: ['Cek Distributor', 'Tampilkan Katalog', 'Hubungi CS WhatsApp']
+    }
+  }
+
+  // Distributor / Cabang check
+  if (lower.includes('distributor') || lower.includes('cabang') || lower.includes('toko') || lower.includes('beli di mana') || lower.includes('lokasi')) {
+    return {
+      reply: `Untuk mengetahui lokasi distributor resmi, cabang, dan jaringan toko KENCANA terdekat di kota Anda, silakan kunjungi halaman berikut:\n\n👉 https://kencanaindonesia.co.id/distributor-kencana/\n\nAnda juga dapat berkonsultasi langsung dengan CS kami via WhatsApp: https://wa.me/6281131158000`,
+      suggestions: ['Lihat Katalog Produk', 'Hubungi CS WhatsApp', 'Produsen Kencana']
+    }
+  }
+
+  // Kompetitor check
+  if (lower.includes('taso') || lower.includes('cilegon steel') || lower.includes('lysaght') || lower.includes('spandek lain') || lower.includes('merek lain') || lower.includes('kompetitor')) {
+    return {
+      reply: `Mohon maaf, saya MiCan hanya dapat memberikan informasi seputar produk resmi KENCANA Indonesia. Untuk informasi produk KENCANA, dengan senang hati saya akan membantu Anda.`,
+      suggestions: ['Keunggulan KENCANA', 'Tampilkan Katalog', 'Hubungi CS WhatsApp']
+    }
+  }
+
+  if (lower.includes('keunggulan') || lower.includes('kelebihan') || lower.includes('kenapa kencana') || lower.includes('mengapa')) {
+    return {
+      reply: `Baja ringan KENCANA diproduksi oleh **PT Kepuh Kencana Arum (KKA)** dengan keunggulan utama:\n\n1. **Kualitas Pasti & Berstandar SNI** - Jaminan presisi tanpa manipulasi ketebalan.\n2. **Tahan Karat Optimal** - Menggunakan lapisan Zincalume/Galvalume berkualitas tinggi.\n3. **Presisi & Kuat** - Mempercepat pemasangan konstruksi bangunan Anda.\n4. **Ramah Lingkungan** - Material dapat didaur ulang.\n\nLihat spesifikasi lengkap di Katalog Resmi Kencana:\nhttps://kencanaindonesia.co.id/pdfviewer/katalog-kencana/?auto_viewer=true#page=&zoom=page-fit&pagemode=none`,
+      suggestions: ['Tampilkan Katalog', 'Cek Distributor', 'Hubungi CS WhatsApp']
+    }
+  }
+
+  if (lower.includes('harga') || lower.includes('biaya') || lower.includes('pricelist') || lower.includes('berapa')) {
+    return {
+      reply: `Harga baja ringan KENCANA bervariasi sesuai jenis profil (Truss C75, Reng, Hollow, Genteng Metal), ketebalan BMT/TCT, dan volume proyek.\n\nKENCANA menjamin ketebalan presisi berstandar SNI ("Kualitas Pasti, Tidak Tipu-Tipu").\n\nUntuk penawaran harga terbaik dan konsultasi proyek, hubungi CS WhatsApp kami di https://wa.me/6281131158000 atau lihat Katalog Resmi di https://kencanaindonesia.co.id/pdfviewer/katalog-kencana/?auto_viewer=true#page=&zoom=page-fit&pagemode=none`,
+      suggestions: ['Hubungi CS WhatsApp', 'Tampilkan Katalog', 'Cek Distributor']
+    }
+  }
+
+  if (lower.includes('katalog') || lower.includes('produk') || lower.includes('spesifikasi') || lower.includes('genteng') || lower.includes('truss') || lower.includes('spandek')) {
+    return {
+      reply: `KENCANA memproduksi ragam material konstruksi baja ringan terlengkap (PT Kepuh Kencana Arum):\n\n1. **Struktural**: Kencana Truss C75, Reng, Kanal C.\n2. **Penutup Atap**: Genteng Metal Kencana, Atap Gelombang (KR-3, KR-5, Ecosnap, Ecospan).\n3. **Plafon & Partisi**: Kencana Hollow, Wall Angle, Rangka Furing.\n\nAnda dapat melihat dan mengunduh katalog resmi Kencana di link berikut:\nhttps://kencanaindonesia.co.id/pdfviewer/katalog-kencana/?auto_viewer=true#page=&zoom=page-fit&pagemode=none`,
+      suggestions: ['Tampilkan Katalog', 'Cek Distributor', 'Hubungi CS WhatsApp']
+    }
+  }
+
+  if (lower.includes('kontak') || lower.includes('cs') || lower.includes('customer service') || lower.includes('wa') || lower.includes('telepon')) {
+    return {
+      reply: `Tim Customer Service KENCANA siap membantu Anda dalam konsultasi proyek, penawaran harga, dan informasi produk.\n\nHubungi CS Resmi WhatsApp Kencana:\n👉 https://wa.me/6281131158000\n\nUntuk menemukan cabang/distributor terdekat:\n👉 https://kencanaindonesia.co.id/distributor-kencana/`,
+      suggestions: ['Hubungi CS WhatsApp', 'Cek Distributor', 'Tampilkan Katalog']
+    }
+  }
+
+  // Out of topic check default
   return {
-    reply: `Mohon maaf, sistem AI MiCan sedang sibuk. Silakan langsung:\n- 💬 [Hubungi CS via WhatsApp](https://wa.me/6281131158000)\n- 📖 [Buka Katalog Resmi Kencana](/katalog)\n- 📍 [Cek Lokasi Cabang](/branches)\n\n*Coba kirim ulang beberapa saat lagi.*`,
-    suggestions: ['Hubungi CS WhatsApp', 'Buka Katalog Resmi', 'Cek Lokasi Cabang']
+    reply: `Halo! Saya MiCan, asisten virtual resmi KENCANA Indonesia (PT Kepuh Kencana Arum).\n\nMiCan siap membantu Anda dengan informasi produk baja ringan SNI, spesifikasi, katalog, hingga lokasi distributor resmi.\n\nUntuk konsultasi cepat, kunjungi link berikut:\n- **Katalog Resmi**: https://kencanaindonesia.co.id/pdfviewer/katalog-kencana/?auto_viewer=true#page=&zoom=page-fit&pagemode=none\n- **Distributor Resmi**: https://kencanaindonesia.co.id/distributor-kencana/\n- **WhatsApp CS**: https://wa.me/6281131158000\n\nAda yang bisa MiCan bantu mengenai kebutuhan baja ringan Anda?`,
+    suggestions: ['Apa keunggulan Kencana?', 'Tampilkan Katalog', 'Cek Distributor']
   }
 }
 
-// ─────────────────────────────────────────────
-// RAG: Qdrant — Hemat & Cepat
-// Fetch hanya 15 doc, ambil top 1, potong 250 char
-// ─────────────────────────────────────────────
+// RAG Retriever dari Qdrant Vector DB (Data WordPress Kencana)
 async function fetchQdrantKnowledge(query: string, config: any): Promise<string> {
   const qdrantUrl = (config.qdrantUrl || '').replace(/\/$/, '')
-  if (!qdrantUrl) return ''
-
   const collection = config.qdrantCollection || 'Chatbot-Mican-Kencana'
   const apiKey = config.qdrantApiKey || ''
 
+  if (!qdrantUrl) return ''
+
   try {
-    const headers: Record<string, string> = { 'Content-Type': 'application/json' }
-    if (apiKey) headers['api-key'] = apiKey
+    const headers: Record<string, string> = {
+      'Content-Type': 'application/json'
+    }
+    if (apiKey) {
+      headers['api-key'] = apiKey
+    }
 
     const controller = new AbortController()
-    const timeoutId = setTimeout(() => controller.abort(), 3000) // timeout lebih ketat
+    const timeoutId = setTimeout(() => controller.abort(), 3500)
 
     const response = await fetch(`${qdrantUrl}/collections/${collection}/points/scroll`, {
       method: 'POST',
       headers,
       body: JSON.stringify({
-        limit: 15,          // ↓ dari 50 → 15
+        limit: 50,
         with_payload: true,
         with_vector: false
       }),
       signal: controller.signal
     }).finally(() => clearTimeout(timeoutId))
 
-    if (!response.ok) return ''
+    if (response.ok) {
+      const data = await response.json()
+      const points = data.result?.points || []
+      const queryWords = query.toLowerCase().split(/\s+/).filter(w => w.length > 2)
 
-    const data = await response.json()
-    const points = data.result?.points || []
-    const queryWords = query.toLowerCase().split(/\s+/).filter(w => w.length > 2)
+      // Score points by term frequency match
+      const scored = points.map((p: any) => {
+        const payload = p.payload || {}
+        const fullText = (payload.title + ' ' + (payload.original_content || payload.content || '')).toLowerCase()
+        let score = 0
+        for (const word of queryWords) {
+          if (fullText.includes(word)) score += 1
+          if (payload.title && payload.title.toLowerCase().includes(word)) score += 3
+        }
+        return { p, score }
+      })
 
-    // Scoring sederhana
-    const scored = points.map((p: any) => {
-      const payload = p.payload || {}
-      const fullText = ((payload.title || '') + ' ' + (payload.original_content || payload.content || '')).toLowerCase()
-      let score = 0
-      for (const word of queryWords) {
-        if (fullText.includes(word)) score += 1
-        if ((payload.title || '').toLowerCase().includes(word)) score += 3
+      // Sort by score descending
+      scored.sort((a: { p: any; score: number }, b: { p: any; score: number }) => b.score - a.score)
+      const topPoints = scored.filter((s: { p: any; score: number }) => s.score > 0).slice(0, 4).map((s: { p: any; score: number }) => s.p)
+
+      const contextTexts = topPoints.map((p: any, idx: number) => {
+        const payload = p.payload || {}
+        const text = payload.original_content || payload.content || payload.text || payload.post_content || payload.title || JSON.stringify(payload)
+        const sourceUrl = payload.url ? ` (Sumber: ${payload.url})` : ''
+        return `[Dokumen ${idx + 1} - ${payload.title || 'WordPress Kencana'}${sourceUrl}]:\n${text}`
+      })
+      if (contextTexts.length > 0) {
+        return contextTexts.join('\n\n')
       }
-      return { p, score }
-    })
-
-    scored.sort((a: any, b: any) => b.score - a.score)
-    // Ambil TOP 1 saja (hemat token)
-    const topPoints = scored.filter((s: any) => s.score > 0).slice(0, 1).map((s: any) => s.p)
-
-    if (topPoints.length === 0) return ''
-
-    const payload = topPoints[0].payload || {}
-    let text = payload.original_content || payload.content || payload.text || payload.post_content || payload.title || ''
-    // Potong ke 250 char (↓ dari 500)
-    if (typeof text === 'string' && text.length > 250) {
-      text = text.slice(0, 250) + '...'
     }
-    return `[${payload.title || 'Kencana'}]: ${text}`
-
   } catch (err: any) {
-    console.warn('[MiCan RAG] Qdrant timeout/error:', err?.message)
-    return ''
+    console.warn('[MiCan RAG Qdrant] Gagal mengambil data dari Qdrant:', err?.message)
   }
+  return ''
 }
 
-// ─────────────────────────────────────────────
-// MAIN HANDLER
-// ─────────────────────────────────────────────
 export default defineEventHandler(async (event) => {
   const config = useRuntimeConfig()
   const body = await readBody(event).catch(() => ({}))
@@ -146,223 +205,127 @@ export default defineEventHandler(async (event) => {
   }
 
   if (!latestMessage) {
-    throw createError({ statusCode: 400, statusMessage: 'Pesan tidak boleh kosong.' })
+    throw createError({
+      statusCode: 400,
+      statusMessage: 'Pesan chat tidak boleh kosong.'
+    })
   }
+
+  const groqKey = config.groqApiKey
+  const systemInstructions = getSystemInstructions()
 
   const userImage = body.image || ''
 
-  // ── RAG Qdrant (skip jika gambar generik)
-  const isGenericImageQ = userImage && (latestMessage.length < 25 ||
-    /produk apa|apa ini|gambar|foto ini/i.test(latestMessage))
-  const retrievedContext = !isGenericImageQ
-    ? await fetchQdrantKnowledge(latestMessage, config)
-    : ''
+  // 1. Ambil data dokumen internal dari Qdrant jika relevan
+  // Jika user mengunggah gambar dan pertanyaannya generik ("ini produk apa?"), prioritaskan penglihatan visual AI dan jangan paksa dokumen teks yang salah
+  const isGenericImageQuestion = userImage && (latestMessage.length < 25 || latestMessage.toLowerCase().includes('produk apa') || latestMessage.toLowerCase().includes('gambar') || latestMessage.toLowerCase().includes('apa ini'))
+  const retrievedContext = !isGenericImageQuestion ? await fetchQdrantKnowledge(latestMessage, config) : ''
 
-  // ── Bangun System Prompt (kompak)
-  const basePrompt = await getSystemInstructions()
-  let activeSystemPrompt = basePrompt
+  // 2. Bangun System Prompt (Mendukung Pengetahuan Global & Identifikasi Visual)
+  let activeSystemPrompt = systemInstructions + `\n\nPEDOMAN KELUWESAN & SUMBER PENGETAHUAN GLOBAL:`
+  activeSystemPrompt += `\n- Anda diperbolehkan dan dianjurkan menggunakan basis pengetahuan teknik konstruksi, baja ringan, dan arsitektur secara GLOBAL untuk mengenali produk dan memberikan penjelasan yang akurat, terstruktur, dan solutif bagi pengguna.`
+
+  if (userImage) {
+    activeSystemPrompt += `\n- PRIORITAS ANALISIS GAMBAR: Pengguna melampirkan foto/gambar. Anda WAJIB menganalisis bentuk fisik, penampang, dan profil objek pada gambar terlebih dahulu secara cermat (Kanal C / Truss C75, Reng, Hollow Plafon, Genteng Metal, Floordeck, dll). JANGAN salah mengidentifikasi bentuk Kanal C sebagai produk lain!`
+  }
+
   if (retrievedContext) {
-    activeSystemPrompt += `\n\nInfo Kencana relevan:\n${retrievedContext}`
-  }
-  if (userImage) {
-    activeSystemPrompt += `\n\nAnalisis foto: Bedakan Reng (topi ceper, sayap ke luar) vs Kanal C (C tegak, bibir ke dalam). Jawab sinkron dengan pertanyaan user.`
+    activeSystemPrompt += `\n\nReferensi Dokumen Resmi Kencana (Website/WordPress):\n---\n${retrievedContext}\n---\nGunakan informasi resmi di atas sebagai pelengkap.`
   }
 
-  let aiReply = ''
-  let usedProvider = ''
-  let usedModel = ''
+  // 3. GROQ CLOUD AI ENGINE (Multimodal Vision Free: Text + Image)
+  if (groqKey) {
+    try {
+      const groqModel = config.groqModel || 'qwen/qwen3.8-27b'
 
-  // ── Format pesan user (teks atau teks+gambar)
-  let lastUserContent: any = latestMessage
-  if (userImage) {
-    const visualHint = userImage
-      ? `${latestMessage || 'Produk apa ini?'}\n[Analisa bentuk fisik penampang: Reng=topi ceper sayap luar, KanalC=C tegak bibir dalam, Hollow=pipa kotak, Floordeck=plat gelombang]`
-      : latestMessage
-    lastUserContent = [
-      { type: 'text', text: visualHint },
-      { type: 'image_url', image_url: { url: userImage } }
-    ]
-  }
+      // Format payload pesan untuk Groq (Teks biasa atau Multimodal Vision)
+      let lastUserContent: any = latestMessage
+      if (userImage) {
+        const visualInstruction = `Perhatikan gambar yang dikirim secara cermat dan cocokkan dengan data produk baja ringan di internet/Google dan katalog resmi Kencana:
+1. Amati bentuk penampang potongan profilnya (cross-section):
+   - Jika berbentuk profil huruf "C" dengan tekukan bibir (lip) dan motif rusuk pengaku chevron di punggung batang, produk ini adalah: KANAL C / KENCANA TRUSS (C75 / C100 / Baja Ringan C-Channel).
+   - Jika berbentuk topi / trapesium U kecil, produk ini adalah: RENG Kencana.
+   - Jika berbentuk pipa kotak persegi (2x4, 4x4), produk ini adalah: HOLLOW Plafon Kencana.
+   - Jika lembaran gelombang lebar untuk plat lantai cor beton, produk ini adalah: FLOORDECK / BONDEK (Ecodeck 1000). JANGAN salah menyebut Kanal C sebagai Ecodeck!
+   - Jika lembaran penutup atap bergelombang, produk ini adalah: Genteng Metal / Atap Gelombang Spandek.
+2. Berikan jawaban yang tepat, sebutkan nama produk, ciri fisik visual yang tampak, fungsi utamanya untuk konstruksi atap/bangunan, serta cantumkan link katalog resmi dan kontak CS WhatsApp Kencana.`
 
-  // ─────────────────────────────────────────────
-  // PROVIDER 1: GOOGLE GEMINI
-  // Multi-turn conversation + limit output 400 token
-  // ─────────────────────────────────────────────
-  if (!aiReply && config.geminiApiKey) {
-    const geminiCandidates = [
-      config.geminiModel || 'gemini-3.5-flash-lite',
-      'gemini-3.6-flash'
-    ]
+        const combinedPrompt = latestMessage
+          ? `${latestMessage}\n\n[Instruksi Analisa Visual Berstandar Konstruksi & Internet]:\n${visualInstruction}`
+          : visualInstruction
 
-    for (const geminiModel of geminiCandidates) {
-      if (aiReply) break
-      try {
-        const geminiEndpoint = `https://generativelanguage.googleapis.com/v1/models/${geminiModel}:generateContent?key=${config.geminiApiKey}`
-
-        // Bangun multi-turn contents dari history (max 4 pesan terakhir, skip gambar lama)
-        const geminiContents: any[] = []
-
-        if (!userImage && messages.length > 1) {
-          // Ambil 4 pesan sebelum pesan user terakhir, skip pesan bertipe gambar
-          const prevMsgs = messages.slice(0, -1).slice(-4)
-          for (const h of prevMsgs) {
-            if (!h.content || typeof h.content !== 'string') continue
-            // Gemini pakai role 'user' dan 'model'
-            const geminiRole = h.role === 'assistant' ? 'model' : 'user'
-            geminiContents.push({
-              role: geminiRole,
-              parts: [{ text: h.content.slice(0, 300) }] // potong tiap history agar hemat
-            })
-          }
-        }
-
-        // Tambahkan pesan user terbaru (bisa teks saja atau teks+gambar)
-        const userParts: any[] = []
-        if (userImage) {
-          const match = userImage.match(/^data:(image\/[a-zA-Z+]+);base64,(.+)$/)
-          if (match) {
-            userParts.push({ inline_data: { mime_type: match[1], data: match[2] } })
-          }
-        }
-        const promptText = typeof lastUserContent === 'string'
-          ? lastUserContent
-          : (lastUserContent?.[0]?.text || latestMessage)
-        userParts.push({ text: promptText })
-        geminiContents.push({ role: 'user', parts: userParts })
-
-        const geminiRes = await fetch(geminiEndpoint, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            system_instruction: { parts: [{ text: activeSystemPrompt }] },
-            contents: geminiContents,
-            generationConfig: {
-              maxOutputTokens: 700,
-              temperature: 0.2,
-              topP: 0.85
+        lastUserContent = [
+          {
+            type: 'text',
+            text: combinedPrompt
+          },
+          {
+            type: 'image_url',
+            image_url: {
+              url: userImage
             }
-          })
+          }
+        ]
+      }
+
+      const groqMessages: any[] = [
+        { role: 'system', content: activeSystemPrompt }
+      ]
+
+      // Tambahkan riwayat chat sebelumnya hanya jika BUKAN pesan gambar baru (agar tidak terkontaminasi halusinasi masa lalu)
+      if (messages.length > 0 && !userImage) {
+        for (let i = 0; i < messages.length - 1; i++) {
+          groqMessages.push({ role: messages[i].role, content: messages[i].content })
+        }
+      }
+
+      // Tambahkan pesan user terbaru (dengan gambar jika ada)
+      groqMessages.push({ role: 'user', content: lastUserContent })
+
+      const response = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${groqKey}`
+        },
+        body: JSON.stringify({
+          model: groqModel,
+          messages: groqMessages,
+          temperature: 0.3,
+          max_tokens: 1000
         })
+      })
 
-        if (geminiRes.ok) {
-          const gData = await geminiRes.json()
-          const text = gData.candidates?.[0]?.content?.parts?.[0]?.text || ''
-          if (text) {
-            aiReply = text
-            usedProvider = 'gemini'
-            usedModel = geminiModel
-            break
+      if (response.ok) {
+        const data = await response.json()
+        const replyText = data.choices?.[0]?.message?.content || ''
+        if (replyText) {
+          return {
+            success: true,
+            provider: 'groq',
+            model: groqModel,
+            reply: replyText,
+            suggestions: generateSuggestions(replyText, latestMessage)
           }
-        } else {
-          const errText = await geminiRes.text()
-          console.warn(`[MiCan] Gemini (${geminiModel}) ${geminiRes.status}:`, errText.slice(0, 200))
         }
-      } catch (e: any) {
-        console.warn(`[MiCan] Gemini (${geminiModel}) failed:`, e?.message)
+      } else {
+        const errText = await response.text()
+        console.error(`[MiCan Chatbot] Groq API error ${response.status}:`, errText)
       }
+    } catch (err: any) {
+      console.warn('[MiCan Chatbot] Groq connection failed, using Fallback Engine:', err?.message)
     }
   }
 
-  // ─────────────────────────────────────────────
-  // PROVIDER 2: GROQ (Fallback)
-  // Limit output: 350 token, history max 2 pesan
-  // ─────────────────────────────────────────────
-  const rawGroqKey = (config.groqApiKey || '').trim()
-  const groqKeys = rawGroqKey.split(',').map((k: string) => k.trim()).filter(Boolean)
-
-  if (!aiReply && groqKeys.length > 0) {
-    const candidateModels = userImage
-      ? [config.groqVisionModel || 'llama-3.2-11b-vision-preview']
-      : ['llama-3.3-70b-versatile', 'llama3-8b-8192']
-
-    for (const currentGroqKey of groqKeys) {
-      if (aiReply) break
-
-      for (const groqModel of candidateModels) {
-        if (aiReply) break
-        try {
-          const groqMessages: any[] = [
-            { role: 'system', content: activeSystemPrompt }
-          ]
-
-          // Kirim max 2 pesan history saja (hemat token)
-          if (messages.length > 0 && !userImage) {
-            const prev = messages.slice(0, -1).slice(-2)
-            for (const h of prev) {
-              if (h.content && typeof h.content === 'string') {
-                groqMessages.push({ role: h.role, content: h.content })
-              }
-            }
-          }
-
-          groqMessages.push({ role: 'user', content: lastUserContent })
-
-          const response = await fetch('https://api.groq.com/openai/v1/chat/completions', {
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-              'Authorization': `Bearer ${currentGroqKey}`
-            },
-            body: JSON.stringify({
-              model: groqModel,
-              messages: groqMessages,
-              temperature: 0.2,
-              max_tokens: 350   // ← Batasi output token
-            })
-          })
-
-          if (response.ok) {
-            const data = await response.json()
-            const replyText = data.choices?.[0]?.message?.content || ''
-            if (replyText) {
-              aiReply = replyText
-              usedProvider = 'groq'
-              usedModel = groqModel
-              break
-            }
-          } else if (response.status === 429) {
-            console.warn(`[MiCan] Groq rate limit (429) on ${groqModel}`)
-          } else {
-            const errText = await response.text()
-            console.error(`[MiCan] Groq error (${response.status}) ${groqModel}:`, errText.slice(0, 200))
-          }
-        } catch (err: any) {
-          console.warn(`[MiCan] Groq failed ${groqModel}:`, err?.message)
-        }
-      }
-    }
-  }
-
-  // ── Sukses
-  if (aiReply) {
-    return {
-      success: true,
-      provider: usedProvider,
-      model: usedModel,
-      reply: aiReply,
-      suggestions: generateSuggestions(aiReply, latestMessage)
-    }
-  }
-
-  // ── Fallback statis (gambar tanpa AI)
-  if (userImage) {
-    return {
-      success: true,
-      provider: 'kencana-guide',
-      model: 'static-v1',
-      reply: `Untuk identifikasi produk secara akurat, silakan konsultasikan foto Anda langsung ke tim ahli kami:\n\n👉 [Hubungi CS via WhatsApp](https://wa.me/6281131158000)\n\nAtau lihat referensi bentuk produk di:\n👉 [Katalog Resmi Kencana](/katalog)`,
-      suggestions: ['Hubungi CS WhatsApp', 'Lihat Katalog', 'Cek Cabang']
-    }
-  }
-
-  // ── Semua provider gagal
-  const fallback = getFriendlyErrorReply()
+  // 4. SMART FALLBACK ENGINE
+  const fallback = getSmartFallbackReply(latestMessage)
   return {
     success: true,
-    provider: 'system-notice',
-    model: 'kencana-notice',
+    provider: 'fallback',
+    model: 'kencana-smart-assistant',
     reply: fallback.reply,
-    suggestions: fallback.suggestions
+    suggestions: fallback.suggestions,
+    note: 'Jawaban disajikan via Smart Knowledge Engine Kencana.'
   }
 })
 
@@ -374,11 +337,8 @@ function generateSuggestions(reply: string, query: string): string[] {
   if (lower.includes('katalog') || lower.includes('produk')) {
     return ['Cek Distributor', 'Hubungi CS WhatsApp', 'Produsen Kencana']
   }
-  if (lower.includes('harg') || lower.includes('beli') || lower.includes('pesan')) {
-    return ['Hubungi CS WhatsApp', 'Cek Distributor', 'Tampilkan Katalog']
-  }
-  if (lower.includes('hitung') || lower.includes('kalkulator') || lower.includes('kebutuhan')) {
-    return ['Buka Kalkulator', 'Tampilkan Katalog', 'Hubungi CS WhatsApp']
+  if (lower.includes('produsen') || lower.includes('pabrik')) {
+    return ['Cek Distributor', 'Tampilkan Katalog', 'Hubungi CS WhatsApp']
   }
   return ['Tampilkan Katalog', 'Cek Distributor', 'Hubungi CS WhatsApp']
 }
