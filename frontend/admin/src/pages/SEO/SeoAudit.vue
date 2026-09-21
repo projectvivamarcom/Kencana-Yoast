@@ -71,8 +71,11 @@ function handleSort(field: string) {
 }
 
 onMounted(async () => {
-  // Load Overview data on mount
-  await fetchStats()
+  // Load Overview data and Articles data on mount
+  await Promise.all([
+    fetchStats(),
+    fetchArticles()
+  ])
 })
 </script>
 
@@ -175,7 +178,7 @@ onMounted(async () => {
         @setSort="handleSort"
         @resetFilters="resetFilters"
         @openQuickEdit="openQuickEdit($event)"
-        @refresh="fetchArticles"
+        @refresh="() => fetchArticles(true)"
       />
     </div>
 

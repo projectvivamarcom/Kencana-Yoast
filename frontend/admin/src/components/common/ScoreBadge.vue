@@ -22,9 +22,7 @@ const props = withDefaults(
 const category = computed(() => {
   // If null or undefined
   if (props.score === null || props.score === undefined) {
-    if (props.type === 'readability') return 'na'
-    // For SEO: in Yoast WordPress wp-admin, no focus keyword is marked with a RED dot
-    return 'poor'
+    return 'na'
   }
 
   // If score is 0

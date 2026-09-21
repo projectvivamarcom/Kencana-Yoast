@@ -118,8 +118,9 @@ export function useSeoAudit() {
       list = list.filter(a => a.status === filterStatus.value)
     }
 
-    if (filterScore.value === 'good') list = list.filter(a => a.seo_score !== null && a.seo_score >= 70)
-    if (filterScore.value === 'warn') list = list.filter(a => a.seo_score !== null && a.seo_score < 70)
+    if (filterScore.value === 'good') list = list.filter(a => a.seo_score !== null && a.seo_score >= 76)
+    if (filterScore.value === 'warn') list = list.filter(a => a.seo_score !== null && a.seo_score >= 50 && a.seo_score < 76)
+    if (filterScore.value === 'poor') list = list.filter(a => a.seo_score !== null && a.seo_score < 50)
     if (filterScore.value === 'none') list = list.filter(a => a.seo_score === null)
 
     if (filterNoKeyword.value) list = list.filter(a => !a.focus_keyword)
@@ -173,9 +174,12 @@ export function useSeoAudit() {
     readabilityScore.value = res.computedReadabilityScore
   }
 
-  const fetchArticles = async () => {
+  const fetchArticles = async (force = false) => {
     isLoadingArticles.value = true
     try {
+      // Sinkronkan juga postStore agar data di menu Posts & SEO selalu sama persis
+      await postStore.fetchPosts(force)
+
       const res = await laravelClient.get('/articles', {
         params: { per_page: 999 }
       })
@@ -185,8 +189,8 @@ export function useSeoAudit() {
         title:             a.title || '',
         slug:              a.slug || '',
         status:            a.status || 'draft',
-        seo_score:         a.seo_score ?? null,
-        readability_score: a.readability_score ?? null,
+        seo_score:         a.seo_score !== null && a.seo_score !== undefined ? Number(a.seo_score) : null,
+        readability_score: a.readability_score !== null && a.readability_score !== undefined ? Number(a.readability_score) : null,
         focus_keyword:     a.focus_keyword || null,
         og_image:          a.og_image || null,
         canonical_url:     a.canonical_url || null,
@@ -281,6 +285,22 @@ export function useSeoAudit() {
       // Update local article list
       const idx = articles.value.findIndex(x => x.id === a.id)
       if (idx !== -1) articles.value[idx] = { ...a }
+
+      // Sinkronkan ke postStore agar menu Posts juga langsung ter-update
+      const pIdx = postStore.posts.findIndex(p => p.id === a.id)
+      if (pIdx !== -1) {
+        postStore.posts[pIdx].seoTitle = a.seo_title || ''
+        postStore.posts[pIdx].metaDescription = a.meta_description || ''
+        postStore.posts[pIdx].focusKeyword = a.focus_keyword || ''
+        postStore.posts[pIdx].canonicalUrl = a.canonical_url || ''
+        postStore.posts[pIdx].ogImage = a.og_image || ''
+        postStore.posts[pIdx].ogTitle = a.og_title || ''
+        postStore.posts[pIdx].ogDescription = a.og_description || ''
+        postStore.posts[pIdx].robotsIndex = a.robots_index
+        postStore.posts[pIdx].robotsFollow = a.robots_follow
+        postStore.posts[pIdx].indexStatus = a.robots_index === 'noindex' ? 'Noindex' : 'Indexed'
+      }
+
       closeQuickEdit()
     } catch (e) {
       console.error('[useSeoAudit] saveQuickEdit error:', e)
