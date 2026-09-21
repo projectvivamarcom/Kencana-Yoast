@@ -971,7 +971,7 @@ const initPdf = async () => {
 
   try {
     pdfjsLib = await import('pdfjs-dist')
-    pdfjsLib.GlobalWorkerOptions.workerSrc = '/js/pdf.worker.min.mjs'
+    pdfjsLib.GlobalWorkerOptions.workerSrc = '/js/pdf.worker.min.js'
 
     progressText.value = 'Mengunduh data katalog...'
     const res = await fetch(pdfUrl)
