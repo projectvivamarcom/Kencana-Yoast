@@ -52,47 +52,22 @@ const nilaiPerusahaan = [
   {
     judul: 'INTEGRITAS',
     img: '/assets/img/nilai1.png',
-    deskripsi: [
-      'Perusahaan harus mampu melahirkan dan mempertahankan produk sesuai regulasi dan membentuk sumber daya manusia (SDM) yang kredibel.',
-      'Produk atau pelayanan harus diberikan bukan sekedar memenuhi yang dikampanyekan, tapi juga dilakukan dengan penuh suka cita, komitmen, dan konsisten.',
-      'Menjunjung tinggi kepercayaan pelanggan yang sudah diberikan dengan melalui pelayanan yang bertanggung jawab dan berkesinambungan.'
-    ]
   },
   {
     judul: 'KUALITAS',
     img: '/assets/img/nilai2.png',
-    deskripsi: [
-      'Perusahaan harus mampu melahirkan dan mempertahankan produk bernilai tinggi di sepanjang waktu yang dihasilkan oleh SDM bermutu.',
-      'Memberikan produk dan layanan kepada pelanggan dalam rangka memenuhi atau melampaui harapan yang diinginkan.',
-      'Senantiasa memberikan pelatihan pelatihan bagi pengembangan Sumber Daya Manusia di semua posisi untuk hasil kerja terbaik.'
-    ]
   },
   {
     judul: 'HARMONI',
     img: '/assets/img/nilai3.png',
-    deskripsi: [
-      'Menjadikan keselarasan pola pikir dan tindakan sebagai peran penting bagi setiap anak usaha dan departemen dalam mencapai cita harapan perusahaan secara holistik.',
-      'Membuka saluran komunikasi yang efektif dan terbuka antara manajemen dan karyawan dalam rangka menjaga kondusifitas dan mendukung peningkatan produktifitas.',
-      'Kepercayaan dibangun dengan rasa memiliki yang tinggi dengan tetap menjaga profesionalitas dalam setiap penyelesaian persoalan.'
-    ]
   },
   {
     judul: 'DINAMIS',
     img: '/assets/img/nilai4.png',
-    deskripsi: [
-      'Perusahaan berkemampuan dengan cepat menghadapi segala perubahan terjadi, baik perubahan regulasi, perubahan lingkungan, serta perubahan pasar.',
-      'Seluruh sumber daya yang ada harus bisa diintegrasikan untuk mencapai tujuan pengembangan produk maupun bisnis baru.',
-      'Setiap kompetensi individu bersiap sedia untuk dikonfigurasi ulang sesuai kebutuhan dalam organisasi.'
-    ]
   },
   {
     judul: 'INOVATIF',
     img: '/assets/img/nilai5.png',
-    deskripsi: [
-      'Perusahaan berproses terus menerus untuk menghasilkan ide ide baru, baik untuk produk, layanan, maupun model bisnis yang membawa perubahan dalam operasional maupun industri secara keseluruhan.',
-      'Seluruh elemen perusahaan berfokus pada penciptaan nilai tambah dan keunggulan kompetitif produk yang dihasilkan dengan cara cara baru yang efektif dan efisien.',
-      'Menyadari sepenuhnya bahwa untuk mencapai kesuksesan jangka Panjang, menjadi kreatif adalah salah satu kunci keberhasilan.'
-    ]
   }
 ]
 
@@ -308,49 +283,50 @@ const keunggulanPillars = [
     </div>
 
 
-    <!-- ========== NILAI-NILAI PERUSAHAAN (RED BACKGROUND: #dc0404) ========== -->
-    <section id="nilai" class="bg-[#dc0404] text-white pt-2 sm:pt-4 pb-12 sm:pb-20 md:pb-24">
-      <div class="max-w-[1340px] mx-auto px-5 sm:px-8 md:px-10 lg:px-16">
+ <!-- ========== NILAI-NILAI PERUSAHAAN ========== -->
+<section id="nilai" class="bg-[#dc0404] text-white pt-2 sm:pt-4 pb-12 sm:pb-16 md:pb-20">
+  <div class="max-w-[1340px] mx-auto px-5 sm:px-8 md:px-10 lg:px-16">
 
-        <!-- Heading -->
-        <div class="mb-8 sm:mb-10 md:mb-14">
-          <h2 class="text-2xl xs:text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white leading-tight tracking-tight">
-            Nilai - nilai<br />Perusahaan
-          </h2>
-        </div>
+    <!-- Heading -->
+    <div class="mb-8 sm:mb-10 md:mb-12">
+      <span class="block w-10 h-[3px] bg-white mb-5"></span>
+      <h2 class="text-2xl xs:text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white leading-tight tracking-tight">
+        Nilai - nilai<br />Perusahaan
+      </h2>
+    </div>
 
-        <!-- Value Cards -->
-        <div class="grid grid-cols-1 xs:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 sm:gap-5 lg:gap-6">
-          <div
-            v-for="nilai in nilaiPerusahaan"
-            :key="nilai.judul"
-            class="border border-white/15 sm:border-transparent hover:border-white rounded-xl p-4 sm:p-5 flex flex-col justify-start h-full transition-all duration-300 ease-out"
-          >
-            <!-- Trapezoid Header Badge Image (fixed height wrapper for alignment) -->
-            <div class="mb-4 sm:mb-5 h-[90px] sm:h-[110px] flex justify-center items-center">
-              <img
-                :src="nilai.img"
-                :alt="nilai.judul"
-                class="max-w-[140px] sm:max-w-[160px] max-h-full w-auto h-auto object-contain hover:scale-105 transition-transform duration-300"
-                loading="lazy"
-              />
-            </div>
+    <!-- Daftar nilai: list di mobile, 5 kolom bergaris di desktop -->
+    <ul class="grid grid-cols-1 lg:grid-cols-5 border-y border-white/25 divide-y divide-white/25 lg:divide-y-0 lg:divide-x">
+      <li
+        v-for="(nilai, i) in nilaiPerusahaan"
+        :key="nilai.judul"
+        class="group relative flex items-center lg:flex-col lg:justify-center gap-4 lg:gap-6 px-2 lg:px-6 py-5 lg:py-14 transition-colors duration-300 hover:bg-white/[0.06]"
+      >
+        <!-- Nomor -->
+        <span class="w-7 lg:w-auto text-xs font-bold tracking-[0.2em] text-white/50 lg:absolute lg:top-5 lg:left-6">
+          {{ String(i + 1).padStart(2, '0') }}
+        </span>
 
-            <!-- Bullet Descriptions -->
-            <div class="space-y-3 text-left w-full">
-              <p
-                v-for="(desc, di) in nilai.deskripsi"
-                :key="di"
-                class="text-white/95 text-xs leading-relaxed font-normal"
-              >
-                {{ desc }}
-              </p>
-            </div>
-          </div>
-        </div>
+        <!-- Ikon -->
+        <img
+          :src="nilai.img"
+          :alt="nilai.judul"
+          class="w-14 h-14 lg:w-24 lg:h-24 object-contain shrink-0 transition-transform duration-300 group-hover:scale-105"
+          loading="lazy"
+        />
 
-      </div>
-    </section>
+        <!-- Judul -->
+        <h3 class="text-sm lg:text-[15px] font-bold text-white uppercase tracking-[0.18em] lg:text-center">
+          {{ nilai.judul }}
+        </h3>
+
+        <!-- Garis aksen bawah (desktop) -->
+        <span class="hidden lg:block absolute bottom-0 left-0 h-[3px] w-0 bg-white transition-all duration-500 group-hover:w-full"></span>
+      </li>
+    </ul>
+
+  </div>
+</section>
 
 
     <!-- ========== KEUNGGULAN PRODUK (RED BACKGROUND: #dc0404) ========== -->

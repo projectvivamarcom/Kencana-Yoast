@@ -22,7 +22,7 @@ const allRelatedProducts: RelatedProduct[] = [
     subtitle: 'Profil Utama Kuda-Kuda Baja Ringan Rekomendasi HAKI',
     category: 'Rangka Baja Ringan',
     slug: 'detail-produk-struktural-rangka-atap-kanal-c',
-    image: '/assets/struktural/card-terkait-kanal-c.png',
+    image: '/assets/struktural/prod-sub-kanal-c.webp',
     badge: 'SNI 8399:2017'
   },
   {
@@ -31,7 +31,7 @@ const allRelatedProducts: RelatedProduct[] = [
     subtitle: 'Profil Reng Sudut Kunci Presisi Dudukan Genteng',
     category: 'Rangka Baja Ringan',
     slug: 'detail-produk-struktural-rangka-atap-reng',
-    image: '/assets/struktural/card-terkait-reng.png',
+    image: '/assets/struktural/prod-sub-reng-asimetris.webp',
     badge: 'SNI 8399:2017'
   },
   {
@@ -40,7 +40,7 @@ const allRelatedProducts: RelatedProduct[] = [
     subtitle: 'Profil Baja Ringan Tebal Berlapis AZ 100 Siap Pasang Tanpa Cat',
     category: 'Rangka Baja Berat',
     slug: 'detail-produk-struktural-baja-berat-kanalum',
-    image: '/assets/struktural/card-terkait-kanalum.png',
+    image: '/assets/struktural/prod-sub-kanalum.webp',
     badge: 'ZINIUM® AZ 100'
   },
   {
@@ -49,7 +49,7 @@ const allRelatedProducts: RelatedProduct[] = [
     subtitle: 'Profil Kanal C Konstruksi Industri dengan Lubang Trekstang',
     category: 'Rangka Baja Berat',
     slug: 'detail-produk-struktural-baja-berat-cnp-baja-hitam',
-    image: '/assets/struktural/card-terkait-cnp.png',
+    image: '/assets/struktural/card-clean-cnp-baja.png',
     badge: 'SNI INDUSTRI'
   },
   {
@@ -58,7 +58,7 @@ const allRelatedProducts: RelatedProduct[] = [
     subtitle: 'Pipa Kotak Tahan Karat untuk Struktur Kanopi & Pagar',
     category: 'Pipa Galvanis',
     slug: 'detail-produk-struktural-pipa-galvanis',
-    image: '/assets/struktural/card-terkait-pipa.png',
+    image: '/assets/struktural/pipa-clean-40x60.png',
     badge: 'ZINC COATING'
   },
   {
@@ -67,7 +67,7 @@ const allRelatedProducts: RelatedProduct[] = [
     subtitle: 'Floordeck Plat Bondek Cor Komposit Motif Sirip Pengaku',
     category: 'Struktural Decking',
     slug: 'detail-produk-struktural-struktural-decking-ecodeck',
-    image: '/assets/struktural/card-terkait-ecodeck.png',
+    image: '/assets/struktural/prod-sub-decking-ecodeck.webp',
     badge: 'HEMAT BETON'
   },
   {
@@ -76,7 +76,7 @@ const allRelatedProducts: RelatedProduct[] = [
     subtitle: 'Sistem Floordeck Rigid Non-Tensile untuk Hunian & Ruko',
     category: 'Struktural Decking',
     slug: 'detail-produk-struktural-struktural-decking-ecodeck-nt',
-    image: '/assets/struktural/card-terkait-ecodeck-nt.png',
+    image: '/assets/struktural/prod-sub-decking-ecodeck-nt.webp',
     badge: 'RIGID SYSTEM'
   },
   {
@@ -112,7 +112,7 @@ const allRelatedProducts: RelatedProduct[] = [
     subtitle: 'Rangka Batang Utama Penggantung Plafon Bebas Lendut',
     category: 'Rangka Plafon',
     slug: 'detail-produk-struktural-rangka-plafon-hollow',
-    image: '/assets/struktural/prod-sub-plafon-hollow.webp',
+    image: '/assets/struktural/card-clean-hollow.png',
     badge: 'ZINIUM® G550'
   },
   {
@@ -121,7 +121,7 @@ const allRelatedProducts: RelatedProduct[] = [
     subtitle: 'Siku Penumpu Tepi Dinding Plafon Presisi 20x20 mm',
     category: 'Rangka Plafon',
     slug: 'detail-produk-struktural-rangka-plafon-wall-angle',
-    image: '/assets/struktural/prod-sub-plafon-wall-angle.webp',
+    image: '/assets/struktural/card-clean-wall-angle.png',
     badge: 'SIKU 90°'
   },
   {
@@ -130,7 +130,7 @@ const allRelatedProducts: RelatedProduct[] = [
     subtitle: 'Profil Z Celah Tali Air Perimeter Plafon Anti Retak',
     category: 'Rangka Plafon',
     slug: 'detail-produk-struktural-rangka-atap-shadow-line',
-    image: '/assets/struktural/prod-sub-plafon-shadow-line.webp',
+    image: '/assets/struktural/card-clean-shadow-line.png',
     badge: 'TALI AIR 10x10'
   },
   {
@@ -139,7 +139,7 @@ const allRelatedProducts: RelatedProduct[] = [
     subtitle: 'Sistem Rangka Plafon Modular Suspensi Klip Cepat Pasang',
     category: 'Rangka Plafon',
     slug: 'detail-produk-struktural-rangka-plafon-furing',
-    image: '/assets/struktural/prod-sub-plafon-furing.webp',
+    image: '/assets/struktural/card-clean-furing.png',
     badge: 'MODULAR KLIP'
   },
   {
@@ -157,7 +157,7 @@ const allRelatedProducts: RelatedProduct[] = [
     subtitle: 'Pelat Penutup Ujung Cor Floordeck Presisi Mencegah Luberan',
     category: 'Struktural Decking',
     slug: 'detail-produk-struktural-struktural-decking-endstop',
-    image: '/assets/struktural/prod-sub-decking-endstop.webp',
+    image: '/assets/struktural/card-clean-endstop.png',
     badge: 'ANTI LUBERAN'
   },
   {
@@ -166,7 +166,7 @@ const allRelatedProducts: RelatedProduct[] = [
     subtitle: 'Jaring Kawat Baja Las Tulangan Pelat Beton SNI Mutu U-50',
     category: 'Struktural Decking',
     slug: 'detail-produk-struktural-struktural-decking-wiremesh',
-    image: '/assets/struktural/prod-sub-decking-wiremesh.webp',
+    image: '/assets/struktural/card-clean-wiremesh.png',
     badge: 'SNI 07-0663'
   }
 ]

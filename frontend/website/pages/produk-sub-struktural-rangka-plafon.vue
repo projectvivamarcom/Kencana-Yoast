@@ -22,7 +22,7 @@ useSeoMeta({
   ogTitle: `${cat.title} - Kencana Ahlinya Baja Ringan`,
   ogDescription: cat.description,
   ogUrl: cat.canonicalUrl,
-  ogImage: '/assets/struktural/prod-sub-plafon-hollow.webp',
+  ogImage: '/assets/struktural/card-clean-hollow.png',
   ogType: 'article',
   ogSiteName: 'Kencana Ahlinya Baja Ringan',
   ogLocale: 'id_ID',

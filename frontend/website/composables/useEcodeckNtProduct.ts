@@ -152,7 +152,7 @@ export const useEcodeckNtProduct = () => {
     {
       name: 'End Stop Ecodeck NT',
       subtitle: 'Pelat Penutup Ujung Lembaran Cor',
-      image: '/assets/struktural/prod-sub-decking-endstop.webp',
+      image: '/assets/struktural/card-clean-endstop.png',
       badge: 'Stop Edge',
       description: 'Pelat penutup tepi floordeck untuk menahan cairan semen beton basah saat proses pengecoran lantai.',
       specs: [
@@ -163,7 +163,7 @@ export const useEcodeckNtProduct = () => {
     {
       name: 'Wire Mesh KENCANA® U-50',
       subtitle: 'Tulangan Pelat Lantai Las Listrik SNI',
-      image: '/assets/struktural/prod-sub-decking-wiremesh.webp',
+      image: '/assets/struktural/card-clean-wiremesh.png',
       badge: 'Reinforcement',
       description: 'Jaring kawat baja las mutu tinggi U-50 untuk tulangan susut dan penyebar beban retak pada lantai cor.',
       specs: [

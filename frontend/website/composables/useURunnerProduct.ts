@@ -233,7 +233,7 @@ export const useURunnerProduct = () => {
     {
       name: 'Dynabolt & Ramset Anchor',
       subtitle: 'Angkur Pengikat Track U Runner ke Lantai & Balok Beton',
-      image: '/assets/struktural/card-terkait-kanalum.png',
+      image: '/assets/roofing-walling/atap/ecoclip-baut-waferhead-clean.png',
       badge: 'Base Anchor',
       description:
         'Baut angkur ekspansi baja berkekuatan tinggi untuk mengunci posisi track U-Runner ke lantai screed semen atau dak beton secara permanen.',

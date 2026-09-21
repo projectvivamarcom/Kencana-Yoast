@@ -26,7 +26,7 @@ useHead({
       content:
         'Pintu Ruangan dan Pintu Kamar Mandi KENCANA® karya anak bangsa dengan estetika dan durabilitas tinggi.'
     },
-    { property: 'og:image', content: '/assets/pintu/classic/card-pintu-ruangan.png' },
+    { property: 'og:image', content: '/assets/pintu/classic/card-pintu-ruangan-clean.png' },
     { property: 'og:type', content: 'product' }
   ],
   link: [

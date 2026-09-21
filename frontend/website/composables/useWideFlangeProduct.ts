@@ -173,7 +173,7 @@ export const useWideFlangeProduct = () => {
     {
       name: 'CNP Baja Hitam KENCANA®',
       subtitle: 'Profil Gording Rangka Dinding Industri',
-      image: '/assets/struktural/prod-sub-cnp-baja.webp',
+      image: '/assets/struktural/card-clean-cnp-baja.png',
       badge: 'Purlin Match',
       description: 'Kanal C struktural untuk dudukan atap dan dinding cladding pada struktur rangka WF.',
       specs: [
