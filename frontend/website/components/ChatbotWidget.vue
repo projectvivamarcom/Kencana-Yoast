@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, computed, nextTick, onMounted } from 'vue'
+import { ref, computed, nextTick, onMounted, watch } from 'vue'
 import {
   MessageCircle,
   X,
@@ -7,9 +7,9 @@ import {
   Maximize2,
   Minimize2,
   Send,
-  Paperclip,
   ShieldCheck,
   Package,
+  ShoppingBag,
   Calculator,
   FileText,
   Headphones,
@@ -22,7 +22,10 @@ import {
   Sparkles,
   ArrowLeft,
   RotateCcw,
-  Bot
+  Bot,
+  Download,
+  FileDown,
+  Paperclip
 } from 'lucide-vue-next'
 
 interface ChatMessage {
@@ -30,6 +33,7 @@ interface ChatMessage {
   role: 'assistant' | 'user'
   content: string
   time: string
+  image?: string | null
   feedback?: 'like' | 'dislike' | null
   copied?: boolean
 }
@@ -43,8 +47,13 @@ const viewMode = ref<'welcome' | 'chat'>('welcome')
 const inputMessage = ref('')
 const isLoading = ref(false)
 const chatContainer = ref<HTMLElement | null>(null)
+const isDownloadMenuOpen = ref(false)
+const showDownloadToast = ref(false)
 const fileInput = ref<HTMLInputElement | null>(null)
-const attachedFileName = ref<string | null>(null)
+const selectedImage = ref<string | null>(null)
+const showImageUpload = ref(false)
+const showResetConfirm = ref(false)
+const showQuestionsModal = ref(false)
 
 // AI Connection Status
 const aiStatus = ref<{
@@ -69,29 +78,58 @@ const suggestionChips = ref<string[]>([
   'Cara pemasangan'
 ])
 
-// Popular Questions
+// Popular Questions (Tampilan ringkas di Welcome Screen)
 const popularQuestions = [
   'Apa keunggulan baja ringan KENCANA?',
   'Berapa harga baja ringan?',
   'Bagaimana cara menghitung kebutuhan baja ringan?'
 ]
 
+// Kategori & Daftar Pertanyaan Lengkap untuk Pop-up "Lihat Semua"
+const allPopularCategories = [
+  {
+    category: 'Produk & Spesifikasi',
+    questions: [
+      'Apa keunggulan baja ringan KENCANA?',
+      'Berapa tebal atap spandek Kencana?',
+      'Apa perbedaan Reng Kencana dengan Kanal C?',
+      'Apa bedanya Reng dengan Hollow plafon?',
+      'Apa saja varian atap gelombang Kencana (KR-3, KR-5)?',
+      'Berapa ukuran dan ketebalan Floordeck Bondek Kencana?'
+    ]
+  },
+  {
+    category: 'Harga & Perhitungan',
+    questions: [
+      'Berapa perkiraan harga baja ringan Kencana?',
+      'Bagaimana cara menghitung kebutuhan baja ringan dengan kalkulator?',
+      'Bagaimana cara belanja di KENCANA Store secara online?',
+      'Berapa harga genteng metal pasir Kencana?'
+    ]
+  },
+  {
+    category: 'Distributor & Proyek',
+    questions: [
+      'Bagaimana cara mencari lokasi distributor/cabang resmi terdekat?',
+      'Apa itu aplikator baja ringan dan bagaimana cara kerjanya?',
+      'Bagaimana cara menghubungi tim Customer Service resmi Kencana?'
+    ]
+  }
+]
+
 // Quick Action Cards
 const quickActions = [
   {
-    title: 'Informasi Produk',
-    desc: 'Spesifikasi & keunggulan',
-    icon: Package,
-    action: () => sendQuickQuery('Bisa jelaskan informasi produk baja ringan KENCANA beserta spesifikasi dan keunggulannya?')
+    title: 'KENCANA Store',
+    desc: 'Belanja produk resmi online',
+    icon: ShoppingBag,
+    action: () => sendQuickQuery('Bagaimana cara belanja di KENCANA Store?')
   },
   {
     title: 'Kalkulator Baja Ringan',
     desc: 'Hitung kebutuhan material',
     icon: Calculator,
-    action: () => {
-      // Buka percakapan atau navigasi
-      sendQuickQuery('Bagaimana cara menghitung kebutuhan baja ringan untuk atap bangunan?')
-    }
+    action: () => sendQuickQuery('Bagaimana cara menghitung kebutuhan material dengan Kalkulator Baja Ringan Kencana?')
   },
   {
     title: 'Katalog Produk',
@@ -115,20 +153,128 @@ const getCurrentTime = () => {
   return `${hours}:${minutes}`
 }
 
-// Inisialisasi Pesan Awal
+// Storage Key untuk persistensi riwayat chat di browser
+const CHAT_STORAGE_KEY = 'mican_chat_history_v1'
+const CHAT_VIEW_KEY = 'mican_chat_view_mode_v1'
+const CHAT_OPEN_KEY = 'mican_chat_open_state_v1'
+const CHAT_TIME_KEY = 'mican_chat_last_active_v1'
+
+// Durasi kedaluwarsa otomatis: 24 Jam (86.400.000 ms)
+const ONE_DAY_MS = 24 * 60 * 60 * 1000
+
+// Bersihkan data chat di localStorage
+const clearChatStorage = () => {
+  if (typeof window === 'undefined') return
+  try {
+    localStorage.removeItem(CHAT_STORAGE_KEY)
+    localStorage.removeItem(CHAT_VIEW_KEY)
+    localStorage.removeItem(CHAT_TIME_KEY)
+    localStorage.removeItem(CHAT_OPEN_KEY)
+  } catch (err) {
+    console.warn('Gagal membersihkan storage chat:', err)
+  }
+}
+
+// Simpan riwayat chat ke localStorage (Maks. 50 pesan terakhir + update timestamp aktif)
+const saveChatState = () => {
+  if (typeof window === 'undefined') return
+  try {
+    // Batasi maksimal 50 pesan terakhir agar performa rendering antarmuka selalu mulus & ringan
+    if (messages.value.length > 50) {
+      messages.value = [messages.value[0], ...messages.value.slice(-49)]
+    }
+
+    localStorage.setItem(CHAT_STORAGE_KEY, JSON.stringify(messages.value))
+    localStorage.setItem(CHAT_VIEW_KEY, viewMode.value)
+    localStorage.setItem(CHAT_TIME_KEY, Date.now().toString())
+    localStorage.setItem(CHAT_OPEN_KEY, JSON.stringify({
+      isOpen: isOpen.value,
+      isExpanded: isExpanded.value,
+      isMinimized: isMinimized.value
+    }))
+  } catch (err) {
+    // QuotaExceededError handling
+    console.warn('Gagal menyimpan chat ke localStorage:', err)
+  }
+}
+
+// Muat riwayat chat dari localStorage saat komponen dipasang
+const loadChatState = () => {
+  if (typeof window === 'undefined') return
+  try {
+    // 1. Cek apakah riwayat sudah lebih dari 24 jam tidak aktif
+    const lastActive = localStorage.getItem(CHAT_TIME_KEY)
+    if (lastActive) {
+      const elapsed = Date.now() - parseInt(lastActive, 10)
+      if (elapsed > ONE_DAY_MS) {
+        // Otomatis kedaluwarsa setelah 24 jam tidak aktif
+        clearChatStorage()
+        initInitialGreeting()
+        return
+      }
+    }
+
+    // 2. Muat riwayat percakapan tersimpan
+    const saved = localStorage.getItem(CHAT_STORAGE_KEY)
+    if (saved) {
+      const parsed = JSON.parse(saved)
+      if (Array.isArray(parsed) && parsed.length > 0) {
+        messages.value = parsed
+        const savedView = localStorage.getItem(CHAT_VIEW_KEY)
+        if (savedView === 'chat' || savedView === 'welcome') {
+          viewMode.value = savedView as 'welcome' | 'chat'
+        } else if (parsed.length > 1) {
+          viewMode.value = 'chat'
+        }
+      }
+    }
+
+    const savedOpen = localStorage.getItem(CHAT_OPEN_KEY)
+    if (savedOpen) {
+      const parsedOpen = JSON.parse(savedOpen)
+      if (parsedOpen.isOpen !== undefined) isOpen.value = parsedOpen.isOpen
+      if (parsedOpen.isExpanded !== undefined) isExpanded.value = parsedOpen.isExpanded
+      if (parsedOpen.isMinimized !== undefined) isMinimized.value = parsedOpen.isMinimized
+    }
+  } catch (err) {
+    console.warn('Gagal memuat chat dari localStorage:', err)
+  }
+
+  if (messages.value.length === 0) {
+    initInitialGreeting()
+  }
+}
+
+// Inisialisasi Pesan Awal jika riwayat kosong
 const initInitialGreeting = () => {
   if (messages.value.length === 0) {
     messages.value.push({
       id: 'msg-welcome-1',
       role: 'assistant',
-      content: 'Halo! Saya MiCan 👋\nAda yang bisa saya bantu hari ini?',
+      content: 'Halo! Saya MiCan, asisten virtual resmi KENCANA Indonesia (PT Kencana Maju Bersama) 👋\n\nAda spesifikasi produk, kebutuhan proyek, atau informasi yang bisa saya bantu hari ini?',
       time: getCurrentTime()
     })
+    saveChatState()
   }
 }
 
-// Periksa status server AI saat mounted
+// Watch perubahan messages, viewMode, dan open state untuk disimpan secara real-time
+watch(
+  messages,
+  () => {
+    saveChatState()
+  },
+  { deep: true }
+)
+
+watch([viewMode, isOpen, isExpanded, isMinimized], () => {
+  saveChatState()
+})
+
+// Periksa status server AI saat mounted & muat chat tersimpan
 onMounted(async () => {
+  loadChatState()
+
   try {
     const res = await fetch('/api/ai-status')
     if (res.ok) {
@@ -148,30 +294,57 @@ const scrollToBottom = async () => {
   }
 }
 
-// Buka Chatbot
+// Auto-scroll ke atas (Top) agar tampilan awal / hero card MiCan langsung terlihat jelas
+const scrollToTop = async () => {
+  await nextTick()
+  if (chatContainer.value) {
+    chatContainer.value.scrollTop = 0
+  }
+}
+
+// Buka Chatbot (Default ke welcome screen dan scroll ke posisi top)
 const openChat = (mode: 'welcome' | 'chat' = 'welcome') => {
   isOpen.value = true
   isMinimized.value = false
-  if (messages.value.length > 1) {
-    viewMode.value = 'chat'
-  } else {
-    viewMode.value = mode
-  }
+  viewMode.value = mode
   if (messages.value.length === 0) {
     initInitialGreeting()
   }
-  scrollToBottom()
+  saveChatState()
+  if (mode === 'welcome') {
+    scrollToTop()
+  } else {
+    scrollToBottom()
+  }
 }
+
+// Watch perubahan viewMode agar posisi scroll selalu pas
+watch(viewMode, (newVal) => {
+  if (newVal === 'welcome') {
+    scrollToTop()
+  } else {
+    scrollToBottom()
+  }
+})
 
 // Toggle Minimized
 const toggleMinimize = () => {
   isMinimized.value = !isMinimized.value
+  if (isMinimized.value) {
+    isExpanded.value = false
+  }
+  saveChatState()
 }
 
 // Toggle Expand/Maximize
 const toggleExpand = () => {
   isExpanded.value = !isExpanded.value
-  scrollToBottom()
+  saveChatState()
+  if (viewMode.value === 'welcome') {
+    scrollToTop()
+  } else {
+    scrollToBottom()
+  }
 }
 
 // Tutup Chatbot
@@ -179,29 +352,159 @@ const closeChat = () => {
   isOpen.value = false
   isExpanded.value = false
   isMinimized.value = false
+  saveChatState()
 }
 
-// Reset ke Welcome Screen
+// Kembali ke Welcome Screen di posisi atas tanpa menghapus riwayat percakapan pengguna
 const resetToWelcome = () => {
   viewMode.value = 'welcome'
+  isDownloadMenuOpen.value = false
+  scrollToTop()
+  saveChatState()
 }
 
-// Trigger File Upload Attachment
-const handleAttachmentClick = () => {
-  fileInput.value?.click()
+// Konfirmasi Mulai Obrolan Baru (Reset & Bersihkan Riwayat Chat)
+const confirmResetChat = () => {
+  showResetConfirm.value = false
+  clearChatStorage()
+  messages.value = []
+  initInitialGreeting()
+  viewMode.value = 'welcome'
+  scrollToTop()
 }
 
-const handleFileChange = (e: Event) => {
-  const target = e.target as HTMLInputElement
-  if (target.files && target.files.length > 0) {
-    const file = target.files[0]
-    attachedFileName.value = file.name
+// Buka dialog pemilihan file gambar
+const triggerFileInput = () => {
+  if (fileInput.value) {
+    fileInput.value.value = ''
+    fileInput.value.click()
   }
 }
 
-const removeAttachment = () => {
-  attachedFileName.value = null
-  if (fileInput.value) fileInput.value.value = ''
+// Hapus gambar yang dipilih
+const removeSelectedImage = () => {
+  selectedImage.value = null
+  if (fileInput.value) {
+    fileInput.value.value = ''
+  }
+}
+
+// Kompres dan ubah gambar ke base64 (Max 800px untuk menghemat kuota token & mempercepat respon AI)
+const handleImageUpload = (event: Event) => {
+  const target = event.target as HTMLInputElement
+  const file = target.files?.[0]
+  if (!file) return
+
+  if (!file.type.startsWith('image/')) {
+    alert('Silakan pilih file gambar (JPG, PNG, WEBP).')
+    return
+  }
+
+  const reader = new FileReader()
+  reader.onload = (e) => {
+    const img = new Image()
+    img.onload = () => {
+      const canvas = document.createElement('canvas')
+      let width = img.width
+      let height = img.height
+      const MAX_SIZE = 800
+
+      if (width > height) {
+        if (width > MAX_SIZE) {
+          height = Math.round((height * MAX_SIZE) / width)
+          width = MAX_SIZE
+        }
+      } else {
+        if (height > MAX_SIZE) {
+          width = Math.round((width * MAX_SIZE) / height)
+          height = MAX_SIZE
+        }
+      }
+
+      canvas.width = width
+      canvas.height = height
+      const ctx = canvas.getContext('2d')
+      if (ctx) {
+        ctx.drawImage(img, 0, 0, width, height)
+        selectedImage.value = canvas.toDataURL('image/jpeg', 0.82)
+      } else {
+        selectedImage.value = e.target?.result as string
+      }
+    }
+    img.src = e.target?.result as string
+  }
+  reader.readAsDataURL(file)
+}
+
+// Download Riwayat Percakapan (.txt atau .md)
+const downloadConversation = (format: 'txt' | 'md' = 'txt') => {
+  isDownloadMenuOpen.value = false
+  if (messages.value.length === 0) return
+
+  const now = new Date()
+  const dateStr = now.toLocaleDateString('id-ID', {
+    day: '2-digit',
+    month: 'long',
+    year: 'numeric'
+  })
+  const timeStr = now.toLocaleTimeString('id-ID', {
+    hour: '2-digit',
+    minute: '2-digit'
+  })
+  const fileDate = now.toISOString().slice(0, 10)
+
+  let content = ''
+  let mimeType = 'text/plain;charset=utf-8'
+  let fileName = `Percakapan_MiCan_Kencana_${fileDate}`
+
+  if (format === 'txt') {
+    content += `====================================================\n`
+    content += `   RIWAYAT PERCAKAPAN CHATBOT MICAN - KENCANA\n`
+    content += `   Tanggal : ${dateStr} ${timeStr} WIB\n`
+    content += `   Website : https://kencanaindonesia.co.id\n`
+    content += `   WhatsApp: https://wa.me/6281131158000\n`
+    content += `====================================================\n\n`
+
+    messages.value.forEach((msg) => {
+      const sender = msg.role === 'assistant' ? 'MiCan (Kencana)' : 'Anda'
+      content += `[${msg.time}] ${sender}:\n${msg.content}\n\n`
+    })
+
+    content += `====================================================\n`
+    content += `Dihasilkan oleh Asisten Virtual MiCan - PT Kencana Maju Bersama\n`
+    fileName += '.txt'
+    mimeType = 'text/plain;charset=utf-8'
+  } else {
+    content += `# Riwayat Percakapan Chatbot MiCan - KENCANA\n\n`
+    content += `- **Tanggal**: ${dateStr} ${timeStr} WIB\n`
+    content += `- **Website**: [kencanaindonesia.co.id](https://kencanaindonesia.co.id)\n`
+    content += `- **WhatsApp CS**: [+62 811-3115-8000](https://wa.me/6281131158000)\n\n`
+    content += `---\n\n`
+
+    messages.value.forEach((msg) => {
+      const sender = msg.role === 'assistant' ? '🤖 **MiCan (Kencana)**' : '👤 **Anda**'
+      content += `### ${sender} *(${msg.time})*\n\n${msg.content}\n\n`
+    })
+
+    content += `---\n\n*Dokumen ini diunduh dari Chatbot Resmi Kencana (PT Kencana Maju Bersama).*`
+    fileName += '.md'
+    mimeType = 'text/markdown;charset=utf-8'
+  }
+
+  const blob = new Blob([content], { type: mimeType })
+  const url = URL.createObjectURL(blob)
+  const a = document.createElement('a')
+  a.href = url
+  a.download = fileName
+  document.body.appendChild(a)
+  a.click()
+  document.body.removeChild(a)
+  URL.revokeObjectURL(url)
+
+  showDownloadToast.value = true
+  setTimeout(() => {
+    showDownloadToast.value = false
+  }, 2500)
 }
 
 // Kirim pesan cepat dari kartu atau pertanyaan populer
@@ -212,31 +515,32 @@ const sendQuickQuery = (text: string) => {
   sendMessage()
 }
 
-// Kirim pesan user
+// Kirim pesan user (Mendukung Teks dan/atau Gambar)
 const sendMessage = async () => {
   const text = inputMessage.value.trim()
-  if (!text && !attachedFileName.value) return
-  if (isLoading.value) return
-
-  let fullText = text
-  if (attachedFileName.value) {
-    fullText += ` [Lampiran: ${attachedFileName.value}]`
-  }
+  const image = selectedImage.value
+  if ((!text && !image) || isLoading.value) return
 
   // Switch ke tampilan chat
   viewMode.value = 'chat'
   initInitialGreeting()
 
-  // Tambahkan pesan user
+  const userText = text || 'Mohon analisa produk Kencana pada foto yang saya unggah ini.'
+
+  // Tambahkan pesan user dengan lampiran gambar jika ada
   const userMsg: ChatMessage = {
     id: 'user-' + Date.now(),
     role: 'user',
-    content: fullText,
+    content: userText,
+    image: image,
     time: getCurrentTime()
   }
   messages.value.push(userMsg)
+
+  // Bersihkan input teks & lampiran gambar
   inputMessage.value = ''
-  removeAttachment()
+  selectedImage.value = null
+  if (fileInput.value) fileInput.value.value = ''
 
   scrollToBottom()
   isLoading.value = true
@@ -255,7 +559,8 @@ const sendMessage = async () => {
       },
       body: JSON.stringify({
         messages: payloadMessages,
-        message: text
+        message: userMsg.content,
+        image: image || undefined
       })
     })
 
@@ -281,7 +586,7 @@ const sendMessage = async () => {
     messages.value.push({
       id: 'bot-err-' + Date.now(),
       role: 'assistant',
-      content: 'Koneksi ke asisten AI sedang terhambat. Silakan hubungi langsung Customer Service KENCANA via WhatsApp di 0811-3115-8888.',
+      content: 'Koneksi ke asisten AI sedang terhambat. Silakan hubungi langsung Customer Service KENCANA via WhatsApp di [Hubungi CS via WhatsApp](https://wa.me/6281131158000).',
       time: getCurrentTime()
     })
   } finally {
@@ -290,7 +595,7 @@ const sendMessage = async () => {
   }
 }
 
-// Helper untuk membuat HTML button action link (Direct ke link, target="_blank", rel="noopener noreferrer")
+// Helper untuk membuat HTML button action link (Direct ke link, target="_blank" untuk eksternal atau buka halaman)
 const createActionButtonHtml = (url: string, customLabel?: string): string => {
   const cleanUrl = url.replace(/[\.,;\)]+$/, '').trim()
   let label = customLabel || 'Buka Link'
@@ -301,15 +606,34 @@ const createActionButtonHtml = (url: string, customLabel?: string): string => {
     if (!customLabel) label = 'Hubungi CS via WhatsApp'
     bgClass = 'bg-emerald-600 hover:bg-emerald-700 text-white'
     iconSvg = `<svg class="w-3.5 h-3.5 inline-block shrink-0 fill-current" viewBox="0 0 24 24"><path d="M12.031 2c-5.514 0-9.999 4.486-9.999 10 0 1.763.459 3.481 1.332 4.996l-1.364 4.986 5.105-1.338c1.458.796 3.102 1.215 4.767 1.215 5.515 0 10-4.486 10-10s-4.485-10-9.999-10zm5.828 14.218c-.244.688-1.428 1.314-1.975 1.371-.502.052-1.156.082-3.351-.828-2.802-1.162-4.593-4.01-4.735-4.198-.139-.188-1.137-1.514-1.137-2.888 0-1.374.72-2.05.975-2.332.254-.282.553-.353.738-.353.184 0 .367.002.528.01.171.008.401-.065.627.478.236.567.804 1.961.875 2.104.07.142.117.309.023.497-.094.187-.141.304-.283.472-.141.169-.297.377-.424.506-.142.143-.29.298-.125.58.165.283.735 1.214 1.577 1.965 1.084.966 1.998 1.266 2.28 1.408.283.141.448.118.614-.071.165-.188.707-.824.895-1.106.188-.283.376-.235.635-.141.259.094 1.646.776 1.928.918.283.141.471.212.542.33.07.118.07.683-.174 1.371z"/></svg>`
-  } else if (cleanUrl.includes('distributor-kencana')) {
-    if (!customLabel) label = 'Cek Lokasi Distributor Resmi'
+  } else if (cleanUrl.includes('kencanastore.co.id')) {
+    if (!customLabel) label = 'Kunjungi KENCANA Store'
     bgClass = 'bg-red-600 hover:bg-red-700 text-white'
-  } else if (cleanUrl.includes('katalog-kencana')) {
-    if (!customLabel) label = 'Buka Katalog Resmi (PDF)'
+  } else if (cleanUrl.includes('kalkulator-kencana') || cleanUrl.includes('kalkulator')) {
+    if (!customLabel) label = 'Buka Kalkulator Baja Ringan'
+    bgClass = 'bg-amber-600 hover:bg-amber-700 text-white'
+  } else if (cleanUrl.includes('distributor-kencana') || cleanUrl === '/branches' || cleanUrl.includes('/branches') || cleanUrl === '/cabang') {
+    if (!customLabel) label = 'Cek Lokasi Cabang & Distributor'
+    bgClass = 'bg-red-600 hover:bg-red-700 text-white'
+  } else if (cleanUrl.includes('katalog-kencana') || cleanUrl === '/katalog' || cleanUrl.includes('/katalog')) {
+    if (!customLabel) label = 'Lihat Katalog Produk'
     bgClass = 'bg-slate-800 hover:bg-slate-900 text-white'
   }
+  // Aturan tab baru (target="_blank"):
+  // HANYA untuk:
+  // 1. Hubungi CS via WhatsApp (wa.me / whatsapp)
+  // 2. KENCANA Store (kencanastore.co.id)
+  // 3. Katalog Produk (katalog / /katalog)
+  // Link lainnya (seperti Kalkulator Baja Ringan, Cabang Kencana, dll.) dibuka di halaman/tab yang sama (riwayat chat tetap tersimpan aman).
+  const isNewTab =
+    cleanUrl.includes('wa.me') ||
+    cleanUrl.includes('whatsapp') ||
+    cleanUrl.includes('kencanastore.co.id') ||
+    cleanUrl.includes('katalog')
 
-  return `<a href="${cleanUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 my-1.5 rounded-xl font-bold text-xs shadow-sm transition-all no-underline cursor-pointer ${bgClass} hover:shadow-md hover:scale-[1.02] active:scale-[0.98]">${label} ${iconSvg}</a>`
+  const targetAttr = isNewTab ? 'target="_blank" rel="noopener noreferrer"' : ''
+
+  return `<a href="${cleanUrl}" ${targetAttr} class="inline-flex items-center gap-1.5 px-3.5 py-2 my-1.5 rounded-xl font-bold text-xs shadow-sm transition-all no-underline cursor-pointer ${bgClass} hover:shadow-md hover:scale-[1.02] active:scale-[0.98]">${label} ${iconSvg}</a>`
 }
 
 // Parsing Pesan Berformat Khusus (List Bernomor dengan Badge Bulat Merah)
@@ -384,14 +708,20 @@ const formatMarkdown = (text: string) => {
   // Clean stray quote bugs like ''** or ''
   let result = text.replace(/''\*\*/g, '**').replace(/\*\*''/g, '**')
 
-  // Convert markdown links [Text](URL) into Action Buttons
-  result = result.replace(/\[([^\]]+)\]\((https?:\/\/[^\s\)]+)\)/g, (_match, title, url) => {
+  // Convert markdown links [Text](URL) into Action Buttons (supports https://, http://, or relative paths like /katalog)
+  result = result.replace(/\[([^\]]+)\]\(((?:https?:\/\/|\/)[^\s\)]+)\)/g, (_match, title, url) => {
     return createActionButtonHtml(url, title)
   })
 
   // Convert raw URLs (https://...) into Action Buttons
   const rawUrlRegex = /(?<!href="|href='|>)(https?:\/\/[^\s<"'\)]+)/g
   result = result.replace(rawUrlRegex, (url) => {
+    return createActionButtonHtml(url)
+  })
+
+  // Convert standalone relative route paths (/katalog, /branches, /kalkulator-kencana) preceded by whitespace/newline/bullet
+  const standaloneRouteRegex = /(?<=^|[\s\n>•\-\:])(\/(?:katalog|branches|cabang|kalkulator-kencana|distributor-kencana)[^\s<"'\)]*)/gm
+  result = result.replace(standaloneRouteRegex, (url) => {
     return createActionButtonHtml(url)
   })
 
@@ -510,10 +840,10 @@ const copyToClipboard = async (msg: ChatMessage) => {
       </button>
     </div>
 
-    <!-- 2. Chatbot Window Wrapper dengan Transition Smooth Bottom-Right -->
+    <!-- 2. Chatbot Window Wrapper -->
     <Transition
       enter-active-class="transition-all duration-300 cubic-bezier(0.16, 1, 0.3, 1) transform origin-bottom-right"
-      leave-active-class="transition-all duration-250 cubic-bezier(0.16, 1, 0.3, 1) transform origin-bottom-right"
+      leave-active-class="transition-all duration-200 cubic-bezier(0.16, 1, 0.3, 1) transform origin-bottom-right"
       enter-from-class="opacity-0 scale-90 translate-y-6 translate-x-4"
       enter-to-class="opacity-100 scale-100 translate-y-0 translate-x-0"
       leave-from-class="opacity-100 scale-100 translate-y-0 translate-x-0"
@@ -521,28 +851,40 @@ const copyToClipboard = async (msg: ChatMessage) => {
     >
       <div
         v-if="isOpen && !isMinimized"
-        class="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 font-sans pointer-events-auto origin-bottom-right"
+        class="fixed z-50 font-sans pointer-events-auto"
+        :class="isExpanded
+          ? 'inset-0 flex items-center justify-center p-3 sm:p-6'
+          : 'bottom-4 right-4 sm:bottom-6 sm:right-6 origin-bottom-right'"
       >
-        <!-- Backdrop saat Expanded/Maximized -->
-        <div
-          v-if="isExpanded"
-          class="fixed inset-0 bg-slate-900/40 backdrop-blur-[2px] -z-10 transition-opacity"
-          @click="toggleExpand"
-        ></div>
+        <!-- Backdrop saat Expanded/Maximized (Muncul di Tengah) -->
+        <Transition
+          enter-active-class="transition-opacity duration-300 ease-out"
+          leave-active-class="transition-opacity duration-200 ease-in"
+          enter-from-class="opacity-0"
+          enter-to-class="opacity-100"
+          leave-from-class="opacity-100"
+          leave-to-class="opacity-0"
+        >
+          <div
+            v-if="isExpanded"
+            class="fixed inset-0 bg-slate-900/40 backdrop-blur-[2px] -z-10"
+            @click="toggleExpand"
+          ></div>
+        </Transition>
 
-        <!-- Window Container (Selalu Anchored di Bottom-Right) -->
+        <!-- Window Container: Tengah saat Lebar/Expanded, Pojok Kanan Bawah saat Normal -->
         <div
-          class="bg-white rounded-3xl shadow-2xl border border-slate-200/90 flex flex-col overflow-hidden transition-all duration-300 cubic-bezier(0.16, 1, 0.3, 1) origin-bottom-right pointer-events-auto"
+          class="bg-white rounded-3xl shadow-2xl border border-slate-200/90 flex flex-col overflow-hidden pointer-events-auto relative"
           :class="[
             isExpanded
-              ? 'w-[94vw] sm:w-[calc(100vw-3rem)] h-[90vh] sm:h-[calc(100vh-3rem)] max-w-5xl'
+              ? 'w-full h-full max-w-4xl max-h-[90vh] animate-scale-up'
               : 'w-[92vw] sm:w-[410px] md:w-[430px] h-[640px] max-h-[85vh]'
           ]"
         >
       <!-- HEADER -->
       <div class="px-4 py-3.5 bg-white border-b border-slate-100 flex items-center justify-between shrink-0 select-none">
         <div class="flex items-center gap-3">
-          <!-- MiCan Circular Avatar with Green Ring -->
+          <!-- MiCan Circular Avatar (Clean, tanpa dot hijau) -->
           <div class="relative w-10 h-10 rounded-full overflow-hidden ring-2 ring-red-100 bg-red-50 shrink-0">
             <img
               src="/images/general/mican.webp"
@@ -550,7 +892,6 @@ const copyToClipboard = async (msg: ChatMessage) => {
               class="w-full h-full object-cover object-top"
               onerror="this.src='/images/logo/logo-kencana-icon.png'"
             />
-            <span class="absolute bottom-0.5 right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-500 ring-2 ring-white"></span>
           </div>
 
           <!-- Name and Online Status -->
@@ -568,12 +909,65 @@ const copyToClipboard = async (msg: ChatMessage) => {
 
         <!-- Window Control Buttons -->
         <div class="flex items-center gap-1 text-slate-400">
-          <!-- Reset to Welcome View button (if in conversation) -->
+          <!-- Download Conversation Menu -->
+          <div v-if="viewMode === 'chat' && messages.length > 0" class="relative">
+            <button
+              @click.stop="isDownloadMenuOpen = !isDownloadMenuOpen"
+              title="Download Percakapan"
+              class="p-1.5 hover:text-red-600 hover:bg-slate-100 rounded-lg transition relative"
+              :class="{ 'text-red-600 bg-red-50': isDownloadMenuOpen }"
+            >
+              <Download class="w-4 h-4" />
+            </button>
+
+            <!-- Backdrop to close on outside click -->
+            <div
+              v-if="isDownloadMenuOpen"
+              class="fixed inset-0 z-40"
+              @click="isDownloadMenuOpen = false"
+            ></div>
+
+            <!-- Dropdown Menu -->
+            <Transition
+              enter-active-class="transition duration-150 ease-out"
+              enter-from-class="opacity-0 scale-95 -translate-y-1"
+              enter-to-class="opacity-100 scale-100 translate-y-0"
+              leave-active-class="transition duration-100 ease-in"
+              leave-from-class="opacity-100 scale-100 translate-y-0"
+              leave-to-class="opacity-0 scale-95 -translate-y-1"
+            >
+              <div
+                v-if="isDownloadMenuOpen"
+                class="absolute right-0 top-full mt-1.5 w-48 bg-white rounded-xl shadow-xl border border-slate-100 py-1 z-50 text-xs font-medium text-slate-700 select-none"
+              >
+                <div class="px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-400 border-b border-slate-100 flex items-center justify-between">
+                  <span>Download Chat</span>
+                  <Download class="w-3 h-3 text-slate-400" />
+                </div>
+                <button
+                  @click="downloadConversation('txt')"
+                  class="w-full px-3 py-2 text-left hover:bg-red-50 hover:text-red-600 flex items-center gap-2 transition"
+                >
+                  <FileText class="w-3.5 h-3.5 text-slate-400" />
+                  <span>Format Teks (.txt)</span>
+                </button>
+                <button
+                  @click="downloadConversation('md')"
+                  class="w-full px-3 py-2 text-left hover:bg-red-50 hover:text-red-600 flex items-center gap-2 transition"
+                >
+                  <FileDown class="w-3.5 h-3.5 text-slate-400" />
+                  <span>Format Markdown (.md)</span>
+                </button>
+              </div>
+            </Transition>
+          </div>
+
+          <!-- Reset / Mulai Obrolan Baru button (if in conversation) -->
           <button
             v-if="viewMode === 'chat'"
-            @click="resetToWelcome"
-            title="Kembali ke Menu Awal"
-            class="p-1.5 hover:text-red-600 hover:bg-slate-100 rounded-lg transition"
+            @click="showResetConfirm = true"
+            title="Mulai Obrolan Baru"
+            class="p-1.5 hover:text-red-600 hover:bg-slate-100 rounded-lg transition cursor-pointer"
           >
             <RotateCcw class="w-4 h-4" />
           </button>
@@ -608,6 +1002,140 @@ const copyToClipboard = async (msg: ChatMessage) => {
         </div>
       </div>
 
+      <!-- Download Toast Notification -->
+      <Transition
+        enter-active-class="transition duration-200 ease-out"
+        enter-from-class="opacity-0 -translate-y-2"
+        enter-to-class="opacity-100 translate-y-0"
+        leave-active-class="transition duration-150 ease-in"
+        leave-from-class="opacity-100 translate-y-0"
+        leave-to-class="opacity-0 -translate-y-2"
+      >
+        <div
+          v-if="showDownloadToast"
+          class="absolute top-16 left-1/2 -translate-x-1/2 z-50 bg-slate-900/90 backdrop-blur-sm text-white px-3.5 py-1.5 rounded-full text-xs shadow-lg flex items-center gap-2 pointer-events-none"
+        >
+          <Check class="w-3.5 h-3.5 text-emerald-400" />
+          <span>Percakapan berhasil diunduh</span>
+        </div>
+      </Transition>
+
+      <!-- Confirm Reset / Mulai Obrolan Baru Dialog Overlay -->
+      <Transition
+        enter-active-class="transition duration-150 ease-out"
+        enter-from-class="opacity-0 scale-95"
+        enter-to-class="opacity-100 scale-100"
+        leave-active-class="transition duration-100 ease-in"
+        leave-from-class="opacity-100 scale-100"
+        leave-to-class="opacity-0 scale-95"
+      >
+        <div
+          v-if="showResetConfirm"
+          class="absolute inset-0 z-50 bg-slate-900/40 backdrop-blur-[2px] flex items-center justify-center p-4"
+          @click.self="showResetConfirm = false"
+        >
+          <div class="bg-white rounded-2xl p-5 max-w-[280px] w-full shadow-2xl border border-slate-100 text-center animate-scale-up">
+            <div class="w-10 h-10 rounded-full bg-red-50 text-red-600 flex items-center justify-center mx-auto mb-3">
+              <RotateCcw class="w-5 h-5" />
+            </div>
+            <h4 class="font-bold text-slate-800 text-sm mb-1">Mulai Obrolan Baru?</h4>
+            <p class="text-xs text-slate-500 mb-4 leading-relaxed">
+              Riwayat percakapan saat ini akan dibersihkan dan Anda akan kembali ke menu awal.
+            </p>
+            <div class="flex items-center gap-2">
+              <button
+                type="button"
+                @click="showResetConfirm = false"
+                class="flex-1 py-2 px-3 text-xs font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-xl transition cursor-pointer"
+              >
+                Batal
+              </button>
+              <button
+                type="button"
+                @click="confirmResetChat"
+                class="flex-1 py-2 px-3 text-xs font-semibold text-white bg-red-600 hover:bg-red-700 rounded-xl transition cursor-pointer shadow-sm"
+              >
+                Mulai Baru
+              </button>
+            </div>
+          </div>
+        </div>
+      </Transition>
+
+      <!-- Pop-up Modal: Daftar Semua Pertanyaan Populer & Relevan -->
+      <Transition
+        enter-active-class="transition duration-200 ease-out"
+        enter-from-class="opacity-0 scale-95"
+        enter-to-class="opacity-100 scale-100"
+        leave-active-class="transition duration-150 ease-in"
+        leave-from-class="opacity-100 scale-100"
+        leave-to-class="opacity-0 scale-95"
+      >
+        <div
+          v-if="showQuestionsModal"
+          class="absolute inset-0 z-50 bg-slate-900/40 backdrop-blur-[2px] flex items-center justify-center p-3 sm:p-4"
+          @click.self="showQuestionsModal = false"
+        >
+          <div class="bg-white rounded-2xl max-w-[340px] w-full max-h-[85%] flex flex-col shadow-2xl border border-slate-100 overflow-hidden animate-scale-up">
+            <!-- Modal Header -->
+            <div class="px-4 py-3.5 border-b border-slate-100 flex items-center justify-between bg-slate-50/50">
+              <div class="flex items-center gap-2">
+                <div class="w-7 h-7 rounded-lg bg-red-50 text-red-600 flex items-center justify-center">
+                  <Sparkles class="w-4 h-4" />
+                </div>
+                <div>
+                  <h4 class="font-bold text-slate-800 text-xs tracking-tight">Daftar Pertanyaan Populer</h4>
+                  <p class="text-[10px] text-slate-500">Pilih topik pertanyaan di bawah ini</p>
+                </div>
+              </div>
+              <button
+                type="button"
+                @click="showQuestionsModal = false"
+                class="p-1 text-slate-400 hover:text-slate-600 hover:bg-slate-100 rounded-lg transition"
+                title="Tutup"
+              >
+                <X class="w-4 h-4" />
+              </button>
+            </div>
+
+            <!-- Modal Content (Scrollable Categories) -->
+            <div class="flex-1 overflow-y-auto p-4 space-y-4 custom-scrollbar">
+              <div
+                v-for="(cat, cIdx) in allPopularCategories"
+                :key="cIdx"
+                class="space-y-1.5"
+              >
+                <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 px-1">
+                  {{ cat.category }}
+                </span>
+                <div class="space-y-1.5">
+                  <button
+                    v-for="(q, qIdx) in cat.questions"
+                    :key="qIdx"
+                    @click="showQuestionsModal = false; sendQuickQuery(q)"
+                    class="w-full text-left p-2.5 rounded-xl bg-slate-50/70 hover:bg-red-50/40 border border-slate-100 hover:border-red-200 text-slate-800 hover:text-red-700 text-xs font-medium transition flex items-center justify-between group cursor-pointer"
+                  >
+                    <span class="pr-2 leading-relaxed">{{ q }}</span>
+                    <ChevronRight class="w-3.5 h-3.5 text-slate-400 group-hover:text-red-600 group-hover:translate-x-0.5 transition shrink-0" />
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Modal Footer -->
+            <div class="p-3 border-t border-slate-100 bg-slate-50/50 flex items-center justify-end">
+              <button
+                type="button"
+                @click="showQuestionsModal = false"
+                class="px-3.5 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs rounded-xl transition cursor-pointer"
+              >
+                Tutup
+              </button>
+            </div>
+          </div>
+        </div>
+      </Transition>
+
       <!-- BODY CONTENT -->
       <div ref="chatContainer" class="flex-1 overflow-y-auto bg-slate-50/40 custom-scrollbar p-4 space-y-4">
         <!-- ============================================ -->
@@ -626,7 +1154,7 @@ const copyToClipboard = async (msg: ChatMessage) => {
                   Saya <span class="text-red-600 font-black tracking-tight">MiCan</span>
                 </div>
                 <p class="text-xs text-slate-600 mt-2.5 leading-relaxed">
-                  Asisten virtual KENCANA untuk membantu kebutuhan informasi seputar baja ringan, produk, proyek, dan lainnya.
+                  Asisten virtual resmi KENCANA Indonesia (PT Kencana Maju Bersama) untuk membantu kebutuhan spesifikasi produk, katalog, proyek, dan baja ringan SNI.
                 </p>
               </div>
 
@@ -675,10 +1203,12 @@ const copyToClipboard = async (msg: ChatMessage) => {
             <div class="flex items-center justify-between px-1">
               <span class="text-xs font-bold text-slate-800 tracking-tight">Pertanyaan populer</span>
               <button
-                @click="openChat('chat')"
-                class="text-xs text-red-600 hover:text-red-700 font-semibold transition hover:underline"
+                type="button"
+                @click="showQuestionsModal = true"
+                class="text-xs text-red-600 hover:text-red-700 font-semibold transition hover:underline cursor-pointer flex items-center gap-1"
               >
-                Lihat semua
+                <span>Lihat semua</span>
+                <ChevronRight class="w-3.5 h-3.5 inline" />
               </button>
             </div>
 
@@ -790,7 +1320,18 @@ const copyToClipboard = async (msg: ChatMessage) => {
 
             <!-- USER MESSAGE -->
             <div v-else class="flex flex-col items-end max-w-[85%]">
-              <div class="bg-red-600 text-white rounded-2xl rounded-tr-sm px-4 py-3 text-xs shadow-sm leading-relaxed">
+              <!-- Uploaded Image Thumbnail Preview -->
+              <div
+                v-if="msg.image"
+                class="mb-1.5 overflow-hidden rounded-2xl border border-red-200/80 shadow-sm bg-white p-1"
+              >
+                <img
+                  :src="msg.image"
+                  alt="Lampiran Foto Pengguna"
+                  class="max-w-[200px] max-h-[160px] w-auto h-auto object-cover rounded-xl"
+                />
+              </div>
+              <div v-if="msg.content" class="bg-red-600 text-white rounded-2xl rounded-tr-sm px-4 py-3 text-xs shadow-sm leading-relaxed">
                 {{ msg.content }}
               </div>
               <div class="flex items-center gap-1 text-[10px] text-slate-400 mt-1 px-1">
@@ -815,7 +1356,7 @@ const copyToClipboard = async (msg: ChatMessage) => {
                 <span class="w-1.5 h-1.5 rounded-full bg-red-600 animate-bounce" style="animation-delay: 150ms;"></span>
                 <span class="w-1.5 h-1.5 rounded-full bg-red-600 animate-bounce" style="animation-delay: 300ms;"></span>
               </div>
-              <span class="text-[11px] text-slate-400">MiCan sedang mengetik...</span>
+              <span class="text-[11px] text-slate-400">MiCan sedang menganalisa...</span>
             </div>
           </div>
         </div>
@@ -834,32 +1375,50 @@ const copyToClipboard = async (msg: ChatMessage) => {
         </button>
       </div>
 
-      <!-- ATTACHMENT PREVIEW (Jika ada file terpilih) -->
-      <div v-if="attachedFileName" class="px-4 py-1.5 bg-red-50/60 border-t border-red-100 flex items-center justify-between text-xs text-red-700">
-        <span class="truncate max-w-[280px]">📎 {{ attachedFileName }}</span>
-        <button @click="removeAttachment" class="p-1 hover:text-red-900">
-          <X class="w-3.5 h-3.5" />
-        </button>
+      <!-- SELECTED IMAGE PREVIEW BAR (Sebelum Dikirim - Hidden jika showImageUpload false) -->
+      <div v-if="showImageUpload && selectedImage" class="px-4 py-2.5 bg-rose-50/70 border-t border-rose-100 flex items-center gap-3 shrink-0">
+        <div class="relative inline-block">
+          <img
+            :src="selectedImage"
+            alt="Preview"
+            class="w-14 h-14 object-cover rounded-xl border border-red-200 shadow-sm bg-white"
+          />
+          <button
+            type="button"
+            @click="removeSelectedImage"
+            class="absolute -top-1.5 -right-1.5 bg-red-600 hover:bg-red-700 text-white rounded-full p-0.5 shadow transition"
+            title="Hapus foto"
+          >
+            <X class="w-3 h-3" />
+          </button>
+        </div>
+        <div class="text-xs text-slate-600">
+          <span class="font-bold text-slate-800 block text-xs">Foto siap dianalisa AI</span>
+          <span class="text-[11px] text-slate-500">Tekan tombol kirim atau tulis pertanyaan tambahan</span>
+        </div>
       </div>
 
       <!-- BOTTOM INPUT BAR -->
       <div class="p-3 bg-white border-t border-slate-100 shrink-0">
-        <form @submit.prevent="sendMessage" class="flex items-center gap-2 bg-slate-50 border border-slate-200 rounded-2xl p-1.5 focus-within:border-red-500 focus-within:ring-1 focus-within:ring-red-500 transition">
-          <!-- Hidden File Input -->
-          <input
-            ref="fileInput"
-            type="file"
-            class="hidden"
-            @change="handleFileChange"
-            accept=".pdf,.png,.jpg,.jpeg,.doc,.docx"
-          />
+        <!-- Hidden Image File Input -->
+        <input
+          v-if="showImageUpload"
+          ref="fileInput"
+          type="file"
+          accept="image/*"
+          class="hidden"
+          @change="handleImageUpload"
+        />
 
-          <!-- Paperclip Attachment Button -->
+        <form @submit.prevent="sendMessage" class="flex items-center gap-2 bg-slate-50 border border-slate-200 rounded-2xl p-1.5 focus-within:border-red-500 focus-within:ring-1 focus-within:ring-red-500 transition">
+          <!-- Upload Image Button (Hidden) -->
           <button
+            v-if="showImageUpload"
             type="button"
-            @click="handleAttachmentClick"
-            class="p-2 text-slate-400 hover:text-slate-600 rounded-xl transition"
-            title="Lampirkan dokumen atau gambar"
+            @click="triggerFileInput"
+            title="Unggah foto profil baja ringan"
+            class="p-2 text-slate-400 hover:text-red-600 hover:bg-red-50 rounded-xl transition shrink-0 flex items-center justify-center cursor-pointer"
+            :class="{ 'text-red-600 bg-red-50 ring-1 ring-red-200': selectedImage }"
           >
             <Paperclip class="w-4 h-4" />
           </button>
@@ -868,15 +1427,15 @@ const copyToClipboard = async (msg: ChatMessage) => {
           <input
             v-model="inputMessage"
             type="text"
-            placeholder="Tulis pertanyaan Anda..."
-            class="flex-1 bg-transparent text-xs sm:text-sm text-slate-800 placeholder-slate-400 outline-none px-1"
+            :placeholder="showImageUpload ? 'Tulis pertanyaan atau unggah foto...' : 'Tulis pertanyaan Anda...'"
+            class="flex-1 bg-transparent text-xs sm:text-sm text-slate-800 placeholder-slate-400 outline-none px-3 py-1 min-w-0"
           />
 
           <!-- Send Button (Red Rounded Button with Paper Plane) -->
           <button
             type="submit"
-            :disabled="(!inputMessage.trim() && !attachedFileName) || isLoading"
-            class="p-2.5 rounded-xl bg-red-600 hover:bg-red-700 disabled:opacity-40 disabled:hover:bg-red-600 text-white transition shadow-sm flex items-center justify-center shrink-0"
+            :disabled="(!inputMessage.trim() && (!showImageUpload || !selectedImage)) || isLoading"
+            class="p-2.5 rounded-xl bg-red-600 hover:bg-red-700 disabled:opacity-40 disabled:hover:bg-red-600 text-white transition shadow-sm flex items-center justify-center shrink-0 cursor-pointer"
             aria-label="Kirim Pertanyaan"
           >
             <Send class="w-4 h-4 fill-white" />
@@ -945,7 +1504,17 @@ const copyToClipboard = async (msg: ChatMessage) => {
     transform: translateY(0);
   }
 }
-.animate-fade-in {
-  animation: fadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+@keyframes scaleUp {
+  from {
+    opacity: 0.85;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+.animate-scale-up {
+  animation: scaleUp 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 </style>
