@@ -117,7 +117,6 @@ export const useDekoratifProducts = () => {
     title: 'Produk Dekoratif - Kencana Ahlinya Baja Ringan',
     description: 'Produk / Dekoratif Referensi Proyek Ceiling Ciptakan Interior Rumah Minimalis dengan KENCANA Ceiling. Louvre, Pintu Kamar Mandi, Pintu Ruangan, dan Para-Para Kencana.',
     ogImage: '/images/produk-dekoratif/mask-group-referensi.png',
-    canonical: 'https://kencanaindonesia.co.id/produk-dekoratif/'
   }
 
   return {

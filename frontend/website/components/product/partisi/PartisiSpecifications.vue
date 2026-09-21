@@ -18,13 +18,18 @@ const props = withDefaults(
   defineProps<{
     metrics: PartisiMetric[]
     coreSpecs: PartisiCoreSpec[]
-    model3dUrl: string
+    model3dUrl?: string
+    has3dModel?: boolean
+    productImage?: string
+    visualBadgeText?: string
     swatches: ColorSwatchItem[]
     materialName?: string
     materialSub?: string
     sni?: string
   }>(),
   {
+    has3dModel: true,
+    visualBadgeText: 'Visual Produk Resmi',
     materialName: 'Zinium® G550',
     materialSub: 'Tegangan leleh minimum 5500 kg/cm² (Baja Mutu Tinggi)',
     sni: '4096:2007 & SNI 8399:2017'
@@ -163,9 +168,10 @@ const resetCamera = () => {
   <section id="Spesifikasi" class="w-full py-4 sm:py-6 scroll-mt-28">
     <!-- Main 2-Column Section: 3D Model Viewer (Left) + Specifications & Swatches (Right) -->
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-10 items-center">
-      <!-- LEFT COLUMN: Interactive 3D Model Viewer -->
+      <!-- LEFT COLUMN: Interactive 3D Model Viewer OR Product Visual Showcase -->
       <div class="relative w-full aspect-square sm:aspect-[4/3] lg:aspect-auto lg:h-[380px] rounded-2xl bg-gradient-to-b from-slate-50/50 to-white flex items-center justify-center overflow-hidden border border-slate-100 shadow-xs">
         <model-viewer
+          v-if="has3dModel && model3dUrl"
           ref="modelViewerRef"
           :src="model3dUrl"
           loading="eager"
@@ -209,6 +215,22 @@ const resetCamera = () => {
             </button>
           </div>
         </model-viewer>
+
+        <!-- Product Image Showcase when 3D model is not available -->
+        <div
+          v-else
+          class="w-full h-full flex flex-col items-center justify-center p-6 sm:p-8 group relative"
+        >
+          <img
+            :src="productImage || '/assets/img/8-KF-620.webp'"
+            :alt="`Visual ${materialName} KENCANA`"
+            class="max-h-[300px] w-auto object-contain transition-transform duration-500 group-hover:scale-105"
+            loading="eager"
+          />
+          <div class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-white/90 backdrop-blur-xs border border-slate-200/80 shadow-xs text-[10px] font-bold text-slate-600 uppercase tracking-wider">
+            {{ visualBadgeText || 'Visual Produk Resmi' }}
+          </div>
+        </div>
       </div>
 
       <!-- RIGHT COLUMN: Real Typography Specifications & Color Selector -->

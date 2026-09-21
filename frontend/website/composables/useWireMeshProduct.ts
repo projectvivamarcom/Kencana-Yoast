@@ -34,7 +34,15 @@ export const useWireMeshProduct = () => {
     { id: 'Instalasi', label: 'Instalasi' }
   ]
 
-  const colorSwatches: ColorSwatchItem[] = getZiniumColorSwatches()
+  const colorSwatches: ColorSwatchItem[] = [
+    {
+      id: 'netral-zinium',
+      name: 'Netral',
+      description: 'Warna Netral Alami Zinium® KENCANA®',
+      bgPattern: '/assets/struktural/swatch-netral.png',
+      maskImage: '/assets/struktural/swatch-netral.png'
+    }
+  ]
 
   const productData = {
     title: 'Wire Mesh',
@@ -44,15 +52,17 @@ export const useWireMeshProduct = () => {
     subCategory: 'Struktural Decking',
     subCategoryUrl: '/produk-sub-struktural-struktural-decking',
     heroBgImage: '/assets/struktural/exp-decking-floordeck-kekuatan.jpg',
-    horizontalProductImage: '/assets/struktural/prod-sub-decking-wiremesh.webp',
-    model3dUrl: '/assets/struktural/Floordeck.glb',
-    introHeading: 'Wire Mesh KENCANA® Jaring Baja Las Tulangan Pelat Beton SNI',
+    horizontalProductImage: '/assets/struktural/card-clean-wiremesh.png',
+    model3dUrl: '/assets/struktural/wiremesh.glb',
+    has3dModel: true,
+    productImage: '/assets/struktural/wiremesh-3d.png',
+    introHeading: 'Wire Mesh',
     introDescription:
-      'Kawat baja yang dilas listrik membentuk jaring (Wire Mesh) berfungsi sebagai tulangan untuk Beton atau yang sering dikenal dengan istilah Cor (Concrete). Menghadirkan kekuatan tarik tinggi, kerapian spasi jaring presisi, serta memangkas waktu pengerjaan pembesian tulangan pelat lantai hingga 50% dibanding anyaman manual.',
+      'Kawat baja yang dilas listrik membentuk jaring (Wire Mesh) Wiremesh berfungsi sebagai tulangan untuk Beton atau yang sering dikenal dengan istilah "Cor" (Concrete). Sebagai tulangan untuk Beton atau yang sering dikenal dengan istilah "Cor" (Concrete).',
     technicalDrawingImage: '/assets/struktural/spek-wiremesh.png',
     technicalBannerBg: '/assets/struktural/exp-decking-floordeck-kekuatan.jpg',
     technicalBannerText:
-      'Wire Mesh KENCANA® bersertifikasi SNI 07-0663-1995 berbahan baja mutu tinggi U-50, memberikan kekuatan tulangan tarik dan anti retak susut pelat lantai beton optimal.'
+      'Sebagai tulangan untuk Beton atau yang sering dikenal dengan istilah "Cor" (Concrete)'
   }
 
   // 3 HTML Anatomy cards
@@ -63,7 +73,7 @@ export const useWireMeshProduct = () => {
       title: 'Tegangan Leleh Karakteristik Tinggi',
       description:
         'Dibuat dari kawat baja berkekuatan tarik tinggi mutu U-50 (tegangan leleh minimum 5000 kg/cm²), menjamin ketahanan lentur dan kapasitas beban pelat lantai beton.',
-      image: '/assets/struktural/prod-sub-decking-wiremesh.webp',
+      image: '/assets/struktural/wiremesh-3d.png',
       imageAlt: 'Wire Mesh Kencana Mutu U-50'
     },
     {
@@ -86,99 +96,99 @@ export const useWireMeshProduct = () => {
     }
   ]
 
-  // Bottom 4-Column Key Metrics Bar matching Image 2
+  // Bottom 4-Column Key Metrics Bar matching Image 2 & WordPress spesifikasi
   const keyMetrics: RoofingMetric[] = [
-    { label: 'Diameter Kawat', value: 'M4 – M12 (4–12 mm)' },
-    { label: 'Ukuran Lembar', value: '2.10 × 5.40 Meter' },
-    { label: 'Spasi Anyaman', value: '150 × 150 mm' },
-    { label: 'Mutu Baja', value: 'Baja U-50 SNI' }
+    { label: 'Lebar Efektif', value: '-' },
+    { label: 'Tinggi', value: '-' },
+    { label: 'Panjang', value: '-' },
+    { label: 'Diameter', value: '4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12' }
   ]
 
-  // Compact 4-Row Specifications matching Image 2 Parameter box
+  // Compact 4-Row Specifications matching Image 2 Parameter box & WordPress
   const compactSpecs = [
-    { label: 'Standar Mutu', value: 'SNI 07-0663-1995 (Jaring Kawat Baja Las)' },
-    { label: 'Tegangan Leleh', value: 'Minimum 5000 kg/cm² (Baja Mutu Tinggi U-50)' },
-    { label: 'Format Pasokan', value: 'Lembaran (Sheet 2.1×5.4 m) & Gulungan (Roll)' },
-    { label: 'Fungsi Struktural', value: 'Tulangan Negatif & Anti Retak Susut Pelat Cor', isHighlight: true }
+    { label: 'Material', value: 'Zinium® G550' },
+    { label: 'SNI Material', value: '4096:2007' },
+    { label: 'Fungsi Utama', value: 'Tulangan Beton / Cor (Concrete)', isHighlight: true },
+    { label: 'Pilihan Diameter', value: '4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12' }
   ]
 
   const coreSpecs = [
-    { label: 'Material', value: 'Baja U-50', sub: 'Tegangan leleh minimum 5000 kg/cm²' },
-    { label: 'SNI Material', value: 'SNI 07-0663-1995' },
-    { label: 'Ukuran Lembar', value: '2.10 × 5.40 Meter' },
-    { label: 'Spasi Anyaman', value: '150 × 150 mm' }
+    { label: 'Material', value: 'Zinium® G550', sub: 'Baja Mutu Tinggi KENCANA®' },
+    { label: 'SNI Material', value: '4096:2007' },
+    { label: 'Fungsi', value: 'Tulangan untuk Beton / Cor (Concrete)' },
+    { label: 'Diameter', value: '4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12' }
   ]
 
   const specDetails: RoofingSpecDetail[] = [
     { label: 'Nama Produk', value: 'Wire Mesh KENCANA®' },
-    { label: 'Kategori Produk', value: 'Struktural / Struktural Decking / Welded Wire Mesh' },
-    { label: 'Bahan Baku', value: 'Kawat Baja Ulir / Polos Mutu Tinggi U-50' },
-    { label: 'SNI Material', value: 'SNI 07-0663-1995 / SNI 03-0720-1989' },
-    { label: 'Tegangan Leleh (fy)', value: 'Minimum 5000 kg/cm² (500 MPa)' },
-    { label: 'Pilihan Diameter (d)', value: 'M4 | M5 | M6 | M7 | M8 | M9 | M10 | M11 | M12' },
+    { label: 'Kategori Produk', value: 'Struktural / Struktural Decking / Wire Mesh' },
+    { label: 'Material', value: 'Zinium® G550' },
+    { label: 'SNI Material', value: '4096:2007' },
+    { label: 'Standar Fabrikasi', value: 'SNI 07-0663-1995 (Jaring Kawat Baja Las)' },
+    { label: 'Pilihan Diameter', value: '4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12' },
     { label: 'Ukuran Lembaran', value: '2.10 Meter × 5.40 Meter' },
-    { label: 'Ukuran Gulungan (Roll)', value: '2.10 Meter × 54.00 Meter (Khusus M4 – M6)' },
-    { label: 'Jarak Spasi Jaring', value: '150 mm × 150 mm (Presisi Pengelasan Elektrik)' },
-    { label: 'Aplikasi Proyek', value: 'Tulangan pelat lantai cor floordeck, jalan beton, saluran air & dinding penahan' }
+    { label: 'Ukuran Gulungan (Roll)', value: '2.10 Meter × 54.00 Meter' },
+    { label: 'Jarak Spasi Jaring', value: '150 mm × 150 mm (Las Elektrik Otomatis)' },
+    { label: 'Aplikasi Proyek', value: 'Tulangan untuk Beton / Cor (Concrete), pelat lantai floordeck, jalan, saluran air' }
   ]
 
-  // 8 pure-code Features matching Gambar 2
+  // 8 pure-code Features matching WordPress live content & Gambar 2
   const features: RoofingFeatureItem[] = [
     {
       id: 'feat-1',
-      title: 'Kawat Baja Mutu Tinggi U-50',
+      title: 'Penyambungan',
       description:
-        'Tegangan leleh karakteristik 5000 kg/cm² memberikan kapasitas lentur dan daya tarik tinggi pada struktur pelat beton.',
-      iconName: 'Maximize2'
+        'Memudahkan dalam proses penyambungan dan penataan tulangan antar lembaran pada pelat lantai beton.',
+      iconName: 'Link2'
     },
     {
       id: 'feat-2',
-      title: 'Pengelasan Elektrik Presisi SNI',
+      title: 'Mudah Dipasang',
       description:
-        'Setiap titik persilangan kawat dilas listrik otomatis berdaya tinggi yang tahan terhadap gaya geser puntir beton.',
-      iconName: 'ShieldCheck'
-    },
-    {
-      id: 'feat-3',
-      title: 'Hemat Waktu Kerja hingga 50%',
-      description:
-        'Tinggal digelar langsung di atas floordeck tanpa perlu proses potong dan anyam kawat manual yang lambat.',
-      iconName: 'Coins'
-    },
-    {
-      id: 'feat-4',
-      title: 'Mencegah Retak Rambut Pelat',
-      description:
-        'Menyerap tegangan susut termal beton basah saat proses pengerasan sehingga pelat lantai bebas dari retak susut.',
-      iconName: 'Layers'
-    },
-    {
-      id: 'feat-5',
-      title: 'Akurasi Spasi 150×150 mm',
-      description:
-        'Jarak antar kawat konsisten dan presisi, memastikan distribusi beban struktural merata di seluruh bentang lantai.',
-      iconName: 'Settings2'
-    },
-    {
-      id: 'feat-6',
-      title: 'Mengurangi Kawat Bendrat',
-      description:
-        'Mengurangi pemakaian kawat ikat bendrat hingga 80%, menghemat anggaran material pembantu dan tenaga kerja.',
+        'Praktis dan cepat digelar di atas floordeck atau bekisting tanpa perlu merangkai tulangan secara manual.',
       iconName: 'CheckCircle2'
     },
     {
-      id: 'feat-7',
-      title: 'Format Lembar & Gulungan',
+      id: 'feat-3',
+      title: 'Lebih Praktis dan Tahan Lama',
       description:
-        'Tersedia format lembaran (sheet 2.1×5.4 m) untuk lantai bertingkat dan gulungan (roll 2.1×54 m) untuk area luas.',
-      iconName: 'Award'
+        'Menghemat waktu pengerjaan proyek dan memberikan daya tahan struktural jangka panjang yang andal.',
+      iconName: 'Clock'
+    },
+    {
+      id: 'feat-4',
+      title: 'Anti Karat dan Tahan Lama',
+      description:
+        'Memakai bahan baku berkualitas tinggi standar SNI yang tahan terhadap korosi dan oksidasi lingkungan.',
+      iconName: 'ShieldCheck'
+    },
+    {
+      id: 'feat-5',
+      title: 'Kawat Baja Las Listrik',
+      description:
+        'Kawat baja yang dilas listrik presisi membentuk jaring (Wire Mesh) dengan ikatan geser kuat di setiap persilangan.',
+      iconName: 'Maximize2'
+    },
+    {
+      id: 'feat-6',
+      title: 'Tulangan Beton / Cor',
+      description:
+        'Wiremesh berfungsi sebagai tulangan utama untuk Beton atau yang sering dikenal dengan istilah Cor (Concrete).',
+      iconName: 'Layers'
+    },
+    {
+      id: 'feat-7',
+      title: 'Pilihan Diameter 4 - 12 mm',
+      description:
+        'Tersedia pilihan diameter kawat lengkap (4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12) sesuai perhitungan struktur.',
+      iconName: 'Settings2'
     },
     {
       id: 'feat-8',
-      title: 'Teruji Beban & Bersertifikat SNI',
+      title: 'Mencegah Retak Susut Beton',
       description:
-        'Memenuhi ketentuan standar SNI 07-0663-1995 untuk jaring kawat baja las sebagai tulangan beton teruji.',
-      iconName: 'FileCheck'
+        'Menyerap tegangan susut beton basah saat hidrasi semen untuk mencegah timbulnya retak rambut pada permukaan lantai.',
+      iconName: 'Award'
     }
   ]
 
@@ -251,7 +261,7 @@ export const useWireMeshProduct = () => {
     {
       name: 'Kawat Bendrat Pengikat Sambungan',
       subtitle: 'Kawat Pengikat Overlap Jaring',
-      image: '/assets/struktural/card-terkait-kanalum.png',
+      image: '/assets/greenhouse/acc-kawat-las.webp',
       badge: 'Kawat Pengikat',
       description:
         'Kawat lunak hitam untuk mengikat sambungan lewatan (overlapping 15 cm) antar lembar wire mesh.',

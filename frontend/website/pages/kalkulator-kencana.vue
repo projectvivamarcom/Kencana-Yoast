@@ -61,9 +61,6 @@ useHead({
       content: 'Hitung estimasi kebutuhan baja ringan, penutup atap, para-para, dan furing secara presisi, instan, dan hemat biaya dengan Kalkulator KENCANA.'
     }
   ],
-  link: [
-    { rel: 'canonical', href: 'https://kencanaindonesia.co.id/kalkulator-kencana' }
-  ]
 })
 
 // Tab Navigation

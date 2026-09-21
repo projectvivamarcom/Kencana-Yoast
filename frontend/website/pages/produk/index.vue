@@ -21,9 +21,6 @@ useHead({
     { property: 'og:image', content: '/assets/img/produk/hero-banner.webp' },
     { property: 'og:type', content: 'website' }
   ],
-  link: [
-    { rel: 'canonical', href: 'https://kencanaindonesia.co.id/produk/' }
-  ]
 })
 </script>
 

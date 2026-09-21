@@ -44,11 +44,13 @@ export const useEndStopProduct = () => {
     subCategory: 'Struktural Decking',
     subCategoryUrl: '/produk-sub-struktural-struktural-decking',
     heroBgImage: '/assets/struktural/exp-decking-floordeck-kekuatan.jpg',
-    horizontalProductImage: '/assets/struktural/prod-sub-decking-endstop.webp',
-    model3dUrl: '/assets/struktural/Floordeck.glb',
+    horizontalProductImage: '/assets/struktural/card-clean-endstop.png',
+    model3dUrl: '',
+    has3dModel: false,
+    productImage: '/assets/struktural/card-clean-endstop.png',
     introHeading: 'End Stop KENCANA® Pelat Penutup Ujung Cor Floordeck Presisi',
     introDescription:
-      'End Stop KENCANA hadir sebagai komponen pendukung dek lantai yang berfungsi untuk menutup bagian ujung gelombang plat floordeck. Komponen ini mencegah adukan beton cor agar tidak tumpah atau merembes keluar saat proses pengecoran berlangsung, sehingga hasil pengecoran menjadi lebih rapi, efisien, dan sesuai dengan volume yang diinginkan.',
+      'End Stop KENCANA hadir sebagai komponen pendukung dek lantai dengan sirip pengaku yang membantu memperkuat ikatan dengan beton setelah pengecoran serta mengurangi risiko getaran dan pergeseran. Dirancang sedemikian rupa dengan lebar tidak sampai setengah meter, membuat atap ini mudah dipasang.',
     technicalDrawingImage: '/assets/struktural/spek-endstop.png',
     technicalBannerBg: '/assets/struktural/exp-decking-floordeck-kekuatan.jpg',
     technicalBannerText:
@@ -63,7 +65,7 @@ export const useEndStopProduct = () => {
       title: 'Mencegah Luberan Semen Cor',
       description:
         'Menutup rapat celah ujung gelombang floordeck pada perbatasan balok, mencegah cairan semen beton basah merembes atau tumpah ke lantai bawah.',
-      image: '/assets/struktural/prod-sub-decking-endstop.webp',
+      image: '/assets/struktural/card-clean-endstop.png',
       imageAlt: 'End Stop Kencana Penutup Ujung'
     },
     {
@@ -86,12 +88,12 @@ export const useEndStopProduct = () => {
     }
   ]
 
-  // Bottom 4-Column Key Metrics Bar matching Image 2
+  // Bottom 4-Column Key Metrics Bar matching Image 2 & WordPress spesifikasi-2-4
   const keyMetrics: RoofingMetric[] = [
-    { label: 'Lebar Sisi', value: '1000 mm & 620 mm' },
-    { label: 'Tinggi Penutup', value: '45 mm & 54 mm' },
-    { label: 'Panjang Standar', value: 'Sesuai Profil Decking' },
-    { label: 'Pilihan Tebal', value: '0.60 – 1.00 mm' }
+    { label: 'Lebar Efektif', value: '1000 mm' },
+    { label: 'Tinggi', value: '45 mm' },
+    { label: 'Panjang', value: 'Custom' },
+    { label: 'Ketebalan', value: '0.60 | 0.65 | 0.70 | 0.75 | 1.00 mm' }
   ]
 
   // Compact 4-Row Specifications matching Image 2 Parameter box
@@ -250,7 +252,7 @@ export const useEndStopProduct = () => {
     {
       name: 'Wire Mesh M6 – M8',
       subtitle: 'Jaring Kawat Tulangan Cor Pelat',
-      image: '/assets/struktural/prod-sub-decking-wiremesh.webp',
+      image: '/assets/struktural/card-clean-wiremesh.png',
       badge: 'Tulangan Cor',
       description:
         'Jaring kawat baja las sebagai tulangan atas pelat beton cor yang dipasang di atas floordeck.',

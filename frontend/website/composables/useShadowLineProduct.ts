@@ -44,7 +44,7 @@ export const useShadowLineProduct = () => {
     subCategory: 'Rangka Plafon',
     subCategoryUrl: '/produk-sub-struktural-rangka-plafon',
     heroBgImage: '/assets/struktural/proyek-hollow-plafon.jpg',
-    horizontalProductImage: '/assets/struktural/prod-sub-plafon-shadow-line.webp',
+    horizontalProductImage: '/assets/struktural/card-clean-shadow-line.png',
     model3dUrl: '/assets/struktural/Shadow-Line.glb',
     introHeading: 'Shadow Line KENCANA® Solusi Rangka Plafon Celah Tali Air Presisi',
     introDescription:
@@ -63,7 +63,7 @@ export const useShadowLineProduct = () => {
       title: 'Efek Shadow Line 10x10 mm',
       description:
         'Menghasilkan celah estetis 1 cm seragam di sekeliling ruangan, menciptakan kesan plafon melayang yang modern dan minimalis.',
-      image: '/assets/struktural/prod-sub-plafon-shadow-line.webp',
+      image: '/assets/struktural/card-clean-shadow-line.png',
       imageAlt: 'Shadow Line Kencana Celah Tali Air'
     },
     {
@@ -212,7 +212,7 @@ export const useShadowLineProduct = () => {
     {
       name: 'Hollow Plafon KENCANA® 20×40',
       subtitle: 'Rangka Batang Utama Penggantung Presisi',
-      image: '/assets/struktural/prod-sub-plafon-hollow.webp',
+      image: '/assets/struktural/card-clean-hollow.png',
       badge: 'Rangka Utama',
       description:
         'Batang hollow pengaku dan pembagi jarak rangka plafon yang disambung secara presisi ke bibir Shadow Line.',
@@ -225,7 +225,7 @@ export const useShadowLineProduct = () => {
     {
       name: 'Wall Angle KENCANA® 20×20',
       subtitle: 'Siku Perimeter Alternatif Tanpa Celah',
-      image: '/assets/struktural/prod-sub-plafon-wall-angle.webp',
+      image: '/assets/struktural/card-clean-wall-angle.png',
       badge: 'Perimeter Siku',
       description:
         'Siku penumpu perimeter dinding untuk bagian ruangan atau area plafon yang tidak menggunakan celah tali air.',

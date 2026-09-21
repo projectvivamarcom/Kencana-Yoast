@@ -64,20 +64,10 @@ useHead({
       content: productData.heroBgImage
     },
     {
-      property: 'og:url',
-      content: 'https://kencanaindonesia.co.id/produk-sub-page-dekoratif-pintu-km/'
-    },
-    {
       property: 'og:type',
       content: 'product'
     }
   ],
-  link: [
-    {
-      rel: 'canonical',
-      href: 'https://kencanaindonesia.co.id/produk-sub-page-dekoratif-pintu-km/'
-    }
-  ]
 })
 </script>
 

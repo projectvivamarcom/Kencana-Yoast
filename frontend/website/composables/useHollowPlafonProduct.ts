@@ -44,7 +44,7 @@ export const useHollowPlafonProduct = () => {
     subCategory: 'Rangka Plafon',
     subCategoryUrl: '/produk-sub-struktural-rangka-plafon',
     heroBgImage: '/assets/struktural/proyek-hollow-plafon.jpg',
-    horizontalProductImage: '/assets/struktural/prod-sub-plafon-hollow.webp',
+    horizontalProductImage: '/assets/struktural/card-clean-hollow.png',
     model3dUrl: '/assets/struktural/Hollow-40x40-1.glb',
     introHeading: 'Hollow Plafon KENCANA® Rangka Batang Utama Penggantung Presisi',
     introDescription:
@@ -63,7 +63,7 @@ export const useHollowPlafonProduct = () => {
       title: 'Rusuk Gelombang Paten',
       description:
         'Dilengkapi motif emboss rusuk gelombang longitudinal paten Kencana yang meningkatkan daya dukung beban lentur plafon hingga 30% dibanding hollow polos.',
-      image: '/assets/struktural/prod-sub-plafon-hollow.webp',
+      image: '/assets/struktural/card-clean-hollow.png',
       imageAlt: 'Hollow Plafon Kencana Rusuk Gelombang'
     },
     {
@@ -213,7 +213,7 @@ export const useHollowPlafonProduct = () => {
     {
       name: 'Wall Angle KENCANA® 20×20',
       subtitle: 'Siku Penumpu Perimeter Dinding Plafon',
-      image: '/assets/struktural/prod-sub-plafon-wall-angle.webp',
+      image: '/assets/struktural/card-clean-wall-angle.png',
       badge: 'Perimeter Siku',
       description:
         'Profil siku L berdimensi presisi sebagai penumpu keliling hollow plafon pada tepi dinding bata/gypsum.',
@@ -226,7 +226,7 @@ export const useHollowPlafonProduct = () => {
     {
       name: 'Shadow Line KENCANA® 10×10',
       subtitle: 'Profil Tali Air Plafon Minimalis Modern',
-      image: '/assets/struktural/prod-sub-plafon-shadow-line.webp',
+      image: '/assets/struktural/card-clean-shadow-line.png',
       badge: 'Arsitektural',
       description:
         'Profil Z untuk menciptakan celah bayangan tali air (shadow gap) elegan pada batas plafon dan dinding.',
@@ -252,7 +252,7 @@ export const useHollowPlafonProduct = () => {
     {
       name: 'Dynabolt & Ramset Anchor',
       subtitle: 'Angkur Pengikat Gantungan ke Dak Beton',
-      image: '/assets/struktural/card-terkait-kanalum.png',
+      image: '/assets/roofing-walling/atap/ecoclip-baut-waferhead-clean.png',
       badge: 'Base Anchor',
       description:
         'Baut angkur ekspansi baja berkekuatan tinggi untuk mengunci posisi kawat/rod penggantung plafon ke dak beton.',

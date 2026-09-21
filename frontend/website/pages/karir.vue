@@ -457,9 +457,6 @@ useHead({
       content: 'Temukan peluang karir eksekutif, manajerial, dan operasional di PT Kencana Maju Bersama. Bergabunglah bersama 65+ cabang kami di seluruh Indonesia.'
     }
   ],
-  link: [
-    { rel: 'canonical', href: '/karir' }
-  ]
 })
 
 useSeoMeta({

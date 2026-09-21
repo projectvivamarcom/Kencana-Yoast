@@ -48,18 +48,8 @@ useHead({
       content: '/assets/greenhouse/Group-48096603-1-scaled.png'
     },
     {
-      property: 'og:url',
-      content: 'https://kencanaindonesia.co.id/detail-produk-struktural-green-house-spring-clip/'
-    },
-    {
       property: 'og:type',
       content: 'product'
-    }
-  ],
-  link: [
-    {
-      rel: 'canonical',
-      href: 'https://kencanaindonesia.co.id/detail-produk-struktural-green-house-spring-clip/'
     }
   ],
   script: [
