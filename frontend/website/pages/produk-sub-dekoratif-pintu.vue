@@ -68,20 +68,10 @@ useHead({
       content: '/assets/pintu/R-Calisto.webp'
     },
     {
-      property: 'og:url',
-      content: 'https://kencanaindonesia.co.id/produk-sub-dekoratif-pintu/'
-    },
-    {
       property: 'og:type',
       content: 'product'
     }
   ],
-  link: [
-    {
-      rel: 'canonical',
-      href: 'https://kencanaindonesia.co.id/produk-sub-dekoratif-pintu/'
-    }
-  ]
 })
 </script>
 

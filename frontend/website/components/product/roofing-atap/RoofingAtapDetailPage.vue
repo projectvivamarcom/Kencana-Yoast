@@ -33,9 +33,6 @@ const canonicalUrl = computed(() => {
 
 useHead({
   title: pageTitle,
-  link: [
-    { rel: 'canonical', href: canonicalUrl }
-  ],
   script: [
     {
       type: 'module',

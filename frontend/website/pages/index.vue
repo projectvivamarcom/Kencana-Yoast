@@ -18,7 +18,6 @@ useHead({
     { name: 'author', content: 'PT Kencana Maju Bersama' }
   ],
   link: [
-    { rel: 'canonical', href: 'https://kencanaindonesia.co.id/' },
     { rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' }
   ],
   script: [
@@ -69,7 +68,6 @@ useSeoMeta({
   title: 'KENCANA Ahlinya Baja Ringan | Tidak Tipu-Tipu | Distributor',
   ogTitle: 'KENCANA Ahlinya Baja Ringan',
   ogDescription: 'KENCANA adalah baja ringan berkualitas dari PT Kencana Maju Bersama. Terbuat dari bahan baku ber-SNI dan didistribusikan di seluruh Indonesia.',
-  ogUrl: 'https://kencanaindonesia.co.id/',
   ogSiteName: 'Kencana Ahlinya Baja Ringan',
   ogLocale: 'id_ID',
   ogImage: '/assets/img/Logo-Kencana-Ahlinya-Baja-Ringan.webp',

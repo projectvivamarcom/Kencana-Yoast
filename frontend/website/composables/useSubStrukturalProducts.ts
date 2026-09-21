@@ -27,7 +27,7 @@ export interface SubStrukturalCategoryData {
   badge: string
   heading: string
   description: string
-  canonicalUrl: string
+  canonicalUrl?: string
   products: SubStrukturalProduct[]
   projectBanner: {
     title: string
@@ -50,7 +50,6 @@ export const subStrukturalCategories: Record<string, SubStrukturalCategoryData> 
     heading: 'Koleksi Rangka Atap Baja Ringan',
     description:
       'Profil kanal C truss dan reng asimetris baja ringan Zinium® G550 berstandar SNI 8399:2017 untuk struktur kuda-kuda rangka atap yang kuat, presisi, anti rayap, dan tahan karat di segala iklim.',
-    canonicalUrl: 'https://kencanaindonesia.co.id/produk-struktural-rangkaatap/',
     products: [
       {
         id: 'kanal-c',
@@ -148,7 +147,6 @@ export const subStrukturalCategories: Record<string, SubStrukturalCategoryData> 
     heading: 'Koleksi Rangka Baja Berat Struktural',
     description:
       'Material baja struktural profil tebal bermutu tinggi untuk konstruksi bentang lebar industri, pergudangan modern, pabrik, kanopi komersial, dan bangunan bertingkat.',
-    canonicalUrl: 'https://kencanaindonesia.co.id/produk-sub-struktural-rangka-baja-berat/',
     products: [
       {
         id: 'kanalum',
@@ -237,7 +235,6 @@ export const subStrukturalCategories: Record<string, SubStrukturalCategoryData> 
     heading: 'Koleksi Sistem Rangka Partisi Dinding',
     description:
       'Sistem rangka metal stud vertikal dan U-runner horizontal presisi tinggi untuk penyekat ruangan interior papan gypsum dan papan semen yang rata, kokoh, dan tahan api.',
-    canonicalUrl: 'https://kencanaindonesia.co.id/produk-sub-struktural-rangka-partisi/',
     products: [
       {
         id: 'metal-stud',
@@ -317,7 +314,6 @@ export const subStrukturalCategories: Record<string, SubStrukturalCategoryData> 
     heading: 'Koleksi Sistem Rangka Hollow & Plafon',
     description:
       'Profil hollow plafon, wall angle, shadow line, dan furing system modular Zinium® bebas lendut untuk struktur gantungan plafon rumah dan gedung yang rapi, presisi, dan kokoh.',
-    canonicalUrl: 'https://kencanaindonesia.co.id/produk-sub-struktural-rangka-plafon/',
     products: [
       {
         id: 'hollow-plafon',
@@ -451,7 +447,6 @@ export const subStrukturalCategories: Record<string, SubStrukturalCategoryData> 
     heading: 'Koleksi Floor Decking & Pelat Lantai Komposit',
     description:
       'Plat lantai baja komposit (Floor Deck / Bondek) pengganti bekisting kayu tradisional untuk efisiensi waktu dan biaya pengecoran pelat beton bertingkat yang kokoh berstandar SNI.',
-    canonicalUrl: 'https://kencanaindonesia.co.id/produk-sub-struktural-struktural-decking/',
     products: [
       {
         id: 'ecodeck',

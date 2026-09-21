@@ -54,12 +54,6 @@ useHead({
     { property: 'og:type', content: 'product' },
     { property: 'og:site_name', content: 'Kencana Ahlinya Baja Ringan' }
   ],
-  link: [
-    {
-      rel: 'canonical',
-      href: 'http://localhost:3000/detail-produk-roofing-wailing-atap-airclad'
-    }
-  ],
   script: [
     {
       type: 'module',

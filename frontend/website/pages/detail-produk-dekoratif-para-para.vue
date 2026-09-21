@@ -65,18 +65,8 @@ useHead({
       content: '/images/products/para-para/Group-48096894-2-Medium.png'
     },
     {
-      property: 'og:url',
-      content: 'https://kencanaindonesia.co.id/detail-produk-dekoratif-para-para/'
-    },
-    {
       property: 'og:type',
       content: 'product'
-    }
-  ],
-  link: [
-    {
-      rel: 'canonical',
-      href: 'https://kencanaindonesia.co.id/detail-produk-dekoratif-para-para/'
     }
   ],
   script: [

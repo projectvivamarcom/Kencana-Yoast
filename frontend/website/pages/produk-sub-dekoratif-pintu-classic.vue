@@ -29,9 +29,6 @@ useHead({
     { property: 'og:image', content: '/assets/pintu/classic/card-pintu-ruangan-clean.png' },
     { property: 'og:type', content: 'product' }
   ],
-  link: [
-    { rel: 'canonical', href: 'https://kencanaindonesia.co.id/produk-sub-dekoratif-pintu/' }
-  ]
 })
 </script>
 

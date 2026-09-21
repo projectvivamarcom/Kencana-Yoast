@@ -55,12 +55,6 @@ useHead({
     { property: 'og:type', content: 'product' },
     { property: 'og:site_name', content: 'Kencana Ahlinya Baja Ringan' }
   ],
-  link: [
-    {
-      rel: 'canonical',
-      href: '/detail-produk-struktural-rangka-plafon-furing'
-    }
-  ],
   script: [
     {
       type: 'module',

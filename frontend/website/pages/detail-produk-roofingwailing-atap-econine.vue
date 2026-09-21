@@ -54,9 +54,6 @@ useHead({
     { property: 'og:type', content: 'product' },
     { property: 'og:site_name', content: 'Kencana Ahlinya Baja Ringan' }
   ],
-  link: [
-    { rel: 'canonical', href: 'http://localhost:3000/detail-produk-roofingwailing-atap-econine' }
-  ],
   script: [
     {
       type: 'module',

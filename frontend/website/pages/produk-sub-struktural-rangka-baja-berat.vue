@@ -13,7 +13,6 @@ const cat = getCategoryById('rangka-baja-berat')!
 
 useHead({
   title: `${cat.title} - Kencana Ahlinya Baja Ringan`,
-  link: [{ rel: 'canonical', href: cat.canonicalUrl }]
 })
 
 useSeoMeta({
@@ -21,7 +20,6 @@ useSeoMeta({
   description: cat.description,
   ogTitle: `${cat.title} - Kencana Ahlinya Baja Ringan`,
   ogDescription: cat.description,
-  ogUrl: cat.canonicalUrl,
   ogImage: '/assets/struktural/prod-sub-kanalum.webp',
   ogType: 'article',
   ogSiteName: 'Kencana Ahlinya Baja Ringan',
