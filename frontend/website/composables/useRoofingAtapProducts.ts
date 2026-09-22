@@ -3,7 +3,6 @@ export type AtapCategory = 'all' | 'boltless' | 'bolt' | 'curved' | 'specialty'
 export interface AtapProduct {
   id: string
   name: string
-  modelTag: string
   category: AtapCategory
   categoryLabel: string
   image: string
@@ -38,7 +37,6 @@ export const useRoofingAtapProducts = () => {
     {
       id: 'ecoclip',
       name: 'Ecoclip (690 & 1000)',
-      modelTag: 'Boltless System',
       category: 'boltless',
       categoryLabel: 'Boltless / Klip',
       image: '/assets/roofing-walling/atap/ecoclip.png',
@@ -49,7 +47,6 @@ export const useRoofingAtapProducts = () => {
     {
       id: 'ecosnap',
       name: 'Ecosnap',
-      modelTag: 'Snap-Lock Seam',
       category: 'boltless',
       categoryLabel: 'Boltless / Klip',
       image: '/assets/roofing-walling/atap/ecosnap.png',
@@ -60,7 +57,6 @@ export const useRoofingAtapProducts = () => {
     {
       id: 'ecospan',
       name: 'Ecospan (750 & 1000)',
-      modelTag: 'Wide Span Rib',
       category: 'bolt',
       categoryLabel: 'Baut / Rib Standard',
       image: '/assets/roofing-walling/atap/ecospan.png',
@@ -71,7 +67,6 @@ export const useRoofingAtapProducts = () => {
     {
       id: 'ecotrim',
       name: 'Ecotrim (1060)',
-      modelTag: 'Industrial Rib',
       category: 'bolt',
       categoryLabel: 'Baut / Rib Standard',
       image: '/assets/roofing-walling/atap/ecotrim.png',
@@ -82,7 +77,6 @@ export const useRoofingAtapProducts = () => {
     {
       id: 'econine',
       name: 'Econine',
-      modelTag: '9-Rib Modern',
       category: 'bolt',
       categoryLabel: 'Baut / Rib Standard',
       image: '/assets/roofing-walling/atap/econine.png',
@@ -93,7 +87,6 @@ export const useRoofingAtapProducts = () => {
     {
       id: 'gelombang-bulat',
       name: 'Gelombang Bulat',
-      modelTag: 'Sinusoidal Classic',
       category: 'bolt',
       categoryLabel: 'Baut / Rib Standard',
       image: '/assets/roofing-walling/atap/gelombang-bulat.png',
@@ -104,7 +97,6 @@ export const useRoofingAtapProducts = () => {
     {
       id: 'kr3-760',
       name: 'KR.3.760',
-      modelTag: '3 Heavy Ribs',
       category: 'bolt',
       categoryLabel: 'Baut / Rib Standard',
       image: '/assets/roofing-walling/atap/kr3.png',
@@ -115,7 +107,6 @@ export const useRoofingAtapProducts = () => {
     {
       id: 'kr5-750',
       name: 'KR.5.750',
-      modelTag: '5 Ribs Flagship',
       category: 'bolt',
       categoryLabel: 'Baut / Rib Standard',
       image: '/assets/roofing-walling/atap/kr5.png',
@@ -126,7 +117,6 @@ export const useRoofingAtapProducts = () => {
     {
       id: 'trimlock',
       name: 'Trimlock',
-      modelTag: 'Interlock Seam',
       category: 'boltless',
       categoryLabel: 'Boltless / Klip',
       image: '/assets/roofing-walling/atap/trimlock.png',
@@ -137,7 +127,6 @@ export const useRoofingAtapProducts = () => {
     {
       id: 'kr9-680',
       name: 'KR.9.680',
-      modelTag: '9 Heavy Ribs',
       category: 'bolt',
       categoryLabel: 'Baut / Rib Standard',
       image: '/assets/roofing-walling/atap/kr9.png',
@@ -148,7 +137,6 @@ export const useRoofingAtapProducts = () => {
     {
       id: 'kr10-760',
       name: 'KR.10.760',
-      modelTag: '10 Standard Ribs',
       category: 'bolt',
       categoryLabel: 'Baut / Rib Standard',
       image: '/assets/roofing-walling/atap/kr10.png',
@@ -159,7 +147,6 @@ export const useRoofingAtapProducts = () => {
     {
       id: 'kr12-930',
       name: 'KR.12.930',
-      modelTag: '12 Wide Ribs',
       category: 'bolt',
       categoryLabel: 'Baut / Rib Standard',
       image: '/assets/roofing-walling/atap/kr12.png',
@@ -170,7 +157,6 @@ export const useRoofingAtapProducts = () => {
     {
       id: 'atap-lengkung',
       name: 'Atap Lengkung',
-      modelTag: 'Crimp Curved Arch',
       category: 'curved',
       categoryLabel: 'Atap Lengkung',
       image: '/assets/roofing-walling/atap/atap-lengkung.png',
@@ -181,7 +167,6 @@ export const useRoofingAtapProducts = () => {
     {
       id: 'lengkung-flora',
       name: 'Lengkung Flora',
-      modelTag: 'Decorative Curved',
       category: 'curved',
       categoryLabel: 'Atap Lengkung',
       image: '/assets/roofing-walling/atap/lengkung-flora.png',
@@ -192,7 +177,6 @@ export const useRoofingAtapProducts = () => {
     {
       id: 'upvc',
       name: 'uPVC KENCANA®',
-      modelTag: 'Thermal & Acoustic Shield',
       category: 'specialty',
       categoryLabel: 'Transparan & Inovasi',
       image: '/assets/roofing-walling/atap/upvc.png',
@@ -203,7 +187,6 @@ export const useRoofingAtapProducts = () => {
     {
       id: 'airclad',
       name: 'Airclad',
-      modelTag: 'Ventilated Cladding',
       category: 'specialty',
       categoryLabel: 'Transparan & Inovasi',
       image: '/assets/roofing-walling/atap/airclad.png',
@@ -273,5 +256,3 @@ export const useRoofingAtapProducts = () => {
     preFooterBanner
   }
 }
-
-

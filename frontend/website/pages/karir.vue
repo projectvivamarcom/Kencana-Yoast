@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, computed, reactive, watch, onMounted } from 'vue'
+import { ref, computed, reactive, watch, onMounted, onUnmounted } from 'vue'
 import type { JobOpening } from '~/types'
 import { 
   Briefcase, 
@@ -20,20 +20,12 @@ import {
   UploadCloud, 
   Check, 
   Building2, 
-  Award, 
-  ShieldCheck, 
   Sparkles, 
-  HeartHandshake, 
-  Zap, 
-  Lightbulb, 
-  GraduationCap, 
-  Stethoscope, 
   ChevronDown,
   ChevronLeft,
   ChevronRight,
   ChevronsLeft,
   ChevronsRight,
-  HelpCircle,
   AlertCircle
 } from 'lucide-vue-next'
 
@@ -44,7 +36,7 @@ const searchQuery = ref('')
 const selectedLocation = ref('All')
 const selectedDepartment = ref('All')
 
-// Location options extracted from jobs
+// Location options extracted from jobs (sorted alphabetically)
 const locations = computed(() => {
   const locs = new Set<string>()
   jobs.forEach(j => {
@@ -52,10 +44,10 @@ const locations = computed(() => {
       locs.add(j.location.trim())
     }
   })
-  return ['All', ...Array.from(locs).sort()]
+  return Array.from(locs).sort()
 })
 
-// Department options extracted from jobs
+// Department options extracted from jobs (sorted alphabetically)
 const departments = computed(() => {
   const depts = new Set<string>()
   jobs.forEach(j => {
@@ -63,22 +55,25 @@ const departments = computed(() => {
       depts.add(j.department.trim())
     }
   })
-  return ['All', ...Array.from(depts).sort()]
+  return Array.from(depts).sort()
 })
 
-// Filtered jobs computation
+// Filtered jobs computation with safe null/undefined guards
 const filteredJobs = computed(() => {
+  const q = searchQuery.value.toLowerCase().trim()
+  const locFilter = selectedLocation.value.toLowerCase()
+  const deptFilter = selectedDepartment.value.toLowerCase()
+
   return jobs.filter(j => {
-    const q = searchQuery.value.toLowerCase().trim()
     const matchSearch = !q || 
-      j.title.toLowerCase().includes(q) ||
-      j.department.toLowerCase().includes(q) ||
-      j.location.toLowerCase().includes(q) ||
-      j.requirements.some(r => r.toLowerCase().includes(q))
+      (j.title && j.title.toLowerCase().includes(q)) ||
+      (j.department && j.department.toLowerCase().includes(q)) ||
+      (j.location && j.location.toLowerCase().includes(q)) ||
+      (Array.isArray(j.requirements) && j.requirements.some(r => r && r.toLowerCase().includes(q)))
     
-    const matchLoc = selectedLocation.value === 'All' || j.location.toLowerCase() === selectedLocation.value.toLowerCase()
-    const matchDept = selectedDepartment.value === 'All' || j.department.toLowerCase() === selectedDepartment.value.toLowerCase()
-    return matchSearch && matchLoc && matchDept
+    const matchLoc = selectedLocation.value === 'All' || (j.location && j.location.toLowerCase() === locFilter)
+    const matchDept = selectedDepartment.value === 'All' || (j.department && j.department.toLowerCase() === deptFilter)
+    return Boolean(matchSearch && matchLoc && matchDept)
   })
 })
 
@@ -86,7 +81,7 @@ const filteredJobs = computed(() => {
 const currentPage = ref(1)
 const perPage = 6
 
-const totalPages = computed(() => Math.ceil(filteredJobs.value.length / perPage))
+const totalPages = computed(() => Math.max(1, Math.ceil(filteredJobs.value.length / perPage)))
 
 const paginatedJobs = computed(() => {
   const start = (currentPage.value - 1) * perPage
@@ -173,24 +168,6 @@ const runCounterAnimation = () => {
 
   requestAnimationFrame(step)
 }
-
-onMounted(() => {
-  if (process.client) {
-    if ('IntersectionObserver' in window && statsSectionRef.value) {
-      const observer = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            runCounterAnimation()
-            observer.disconnect()
-          }
-        })
-      }, { threshold: 0.15 })
-      observer.observe(statsSectionRef.value)
-    } else {
-      runCounterAnimation()
-    }
-  }
-})
 
 // Alternating Central Timeline Data (Faithful to Kencana career pipeline with professional enhancements)
 const recruitmentTimeline = [
@@ -306,97 +283,6 @@ const toggleTip = (stepNum: number) => {
   }
 }
 
-// 5 Core Values of Insan Kencana (from Company Profile)
-const coreValues = [
-  {
-    title: 'Integritas',
-    code: 'I',
-    desc: 'Menjunjung tinggi kejujuran, etika profesi, serta konsistensi antara perkataan dan perbuatan dalam setiap aktivitas operasional.',
-    icon: ShieldCheck,
-    color: 'from-red-600 to-rose-700'
-  },
-  {
-    title: 'Kualitas',
-    code: 'K',
-    desc: 'Berkomitmen menghasilkan produk baja ringan berstandar SNI dan layanan bermutu tinggi yang melampaui ekspektasi pelanggan.',
-    icon: Award,
-    color: 'from-red-700 to-rose-800'
-  },
-  {
-    title: 'Harmoni',
-    code: 'H',
-    desc: 'Menciptakan keselarasan komunikasi, iklim kerja yang kondusif, kekeluargaan yang erat, dan rasa saling memiliki antar insan Kencana.',
-    icon: HeartHandshake,
-    color: 'from-red-800 to-rose-900'
-  },
-  {
-    title: 'Dinamis',
-    code: 'D',
-    desc: 'Cepat beradaptasi terhadap perubahan pasar, teknologi, dan tantangan industri dengan semangat pembelajar yang berdaya saing tinggi.',
-    icon: Zap,
-    color: 'from-neutral-800 to-neutral-900'
-  },
-  {
-    title: 'Inovatif',
-    code: 'I',
-    desc: 'Terus menghasilkan terobosan baru, ide-ide kreatif, dan efisiensi sistem yang membawa nilai tambah bagi kemajuan industri nasional.',
-    icon: Lightbulb,
-    color: 'from-red-950 to-black'
-  }
-]
-
-// Corporate Benefits & Perks
-const corporateBenefits = [
-  {
-    title: 'Remunerasi & Insentif Kompetitif',
-    desc: 'Paket kompensasi kompetitif dengan skema bonus berbasis performa KPI individu dan pertumbuhan cabang.',
-    icon: Coins
-  },
-  {
-    title: 'Jaminan Kesejahteraan Komprehensif',
-    desc: 'Perlindungan kesehatan menyeluruh dengan program BPJS Kesehatan, BPJS Ketenagakerjaan, serta jaminan keselamatan kerja.',
-    icon: Stethoscope
-  },
-  {
-    title: 'Kencana Talent Development',
-    desc: 'Kurikulum pelatihan terpadu, program mentoring manajerial, dan sertifikasi keahlian teknis untuk mengakselerasi jenjang karir.',
-    icon: GraduationCap
-  },
-  {
-    title: 'Jangkauan Nasional yang Luas',
-    desc: 'Peluang mobilitas karir dan pengalaman memimpin di lebih dari 65 cabang Kencana yang tersebar di seluruh wilayah Indonesia.',
-    icon: Building2
-  }
-]
-
-// Recruitment FAQs
-const faqs = ref([
-  {
-    q: 'Berapa lama proses seleksi rekrutmen di PT Kencana Maju Bersama?',
-    a: 'Rata-rata rangkaian proses seleksi berlangsung antara 1 hingga 3 pekan, tergantung posisi yang dilamar. Tim HR kami akan meninjau setiap berkas dalam 3 hari kerja setelah pengajuan diterima.',
-    open: true
-  },
-  {
-    q: 'Apakah tersedia program pelatihan bagi kandidat baru?',
-    a: 'Ya, seluruh insan Kencana yang bergabung akan mendapatkan program onboarding terstruktur serta pelatihan operasional produk baja ringan berstandar SNI di unit Kencana Academy.',
-    open: false
-  },
-  {
-    q: 'Apakah proses rekrutmen di Kencana dipungut biaya?',
-    a: 'Tidak sama sekali. Seluruh tahapan rekrutmen di PT Kencana Maju Bersama adalah 100% BEBAS BIAYA. Kami tidak pernah memungut biaya akomodasi, tiket, maupun administrasi apapun.',
-    open: false
-  },
-  {
-    q: 'Apakah saya bisa melamar untuk lokasi cabang di luar domisili saat ini?',
-    a: 'Tentu. Anda dapat memilih posisi lowongan di seluruh wilayah cabang Kencana di Indonesia selama memenuhi kualifikasi dan bersedia mengikuti ketentuan penempatan dinas.',
-    open: false
-  }
-])
-
-const toggleFaq = (idx: number) => {
-  faqs.value[idx].open = !faqs.value[idx].open
-}
-
 // Modal & Application Form State
 const activeJob = ref<JobOpening | null>(null)
 const isModalOpen = ref(false)
@@ -432,15 +318,57 @@ const closeModal = () => {
   }, 200)
 }
 
+// Lock body scroll when modal is open and handle Escape key
+const handleKeydown = (e: KeyboardEvent) => {
+  if (e.key === 'Escape' && isModalOpen.value) {
+    closeModal()
+  }
+}
+
+watch(isModalOpen, (open) => {
+  if (process.client) {
+    document.body.style.overflow = open ? 'hidden' : ''
+  }
+})
+
+onMounted(() => {
+  if (process.client) {
+    window.addEventListener('keydown', handleKeydown)
+
+    if ('IntersectionObserver' in window && statsSectionRef.value) {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            runCounterAnimation()
+            observer.disconnect()
+          }
+        })
+      }, { threshold: 0.15 })
+      observer.observe(statsSectionRef.value)
+    } else {
+      runCounterAnimation()
+    }
+  }
+})
+
+onUnmounted(() => {
+  if (process.client) {
+    window.removeEventListener('keydown', handleKeydown)
+    document.body.style.overflow = ''
+  }
+})
+
 const handleFileUpload = (e: Event) => {
   const target = e.target as HTMLInputElement
   if (target.files && target.files[0]) {
     formState.cvFileName = target.files[0].name
+  } else {
+    formState.cvFileName = ''
   }
 }
 
 const submitApplication = () => {
-  if (!formState.fullName || !formState.email || !formState.phone) return
+  if (!formState.fullName || !formState.email || !formState.phone || !formState.agreed) return
   isSubmitting.value = true
   setTimeout(() => {
     isSubmitting.value = false
@@ -570,10 +498,10 @@ useSeoMeta({
       </div>
     </section>
 
-    <!-- MAIN CONTENT WRAPPER (consistent max-width + spacing for sections 5-7) -->
+    <!-- MAIN CONTENT WRAPPER -->
     <div class="max-w-[1280px] mx-auto px-6 sm:px-10 lg:px-16 py-16 sm:py-24 space-y-20 sm:space-y-28">
 
-      <!-- 5. SECTION: ALUR REKRUTMEN (Alternating Central Timeline matching user reference) -->
+      <!-- 3. SECTION: ALUR REKRUTMEN (Alternating Central Timeline) -->
       <section id="alur-rekrutmen" class="space-y-12 scroll-mt-24">
         <!-- Section Header -->
         <div class="text-center max-w-3xl mx-auto space-y-3">
@@ -715,7 +643,7 @@ useSeoMeta({
         </div>
       </section>
 
-      <!-- 6. SECTION: LOWONGAN PEKERJAAN TERBUKA (#posisi-terbuka) -->
+      <!-- 4. SECTION: LOWONGAN PEKERJAAN TERBUKA (#posisi-terbuka) -->
       <section id="posisi-terbuka" class="space-y-10 scroll-mt-28">
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-slate-200 pb-6">
           <div class="space-y-2">
@@ -751,7 +679,7 @@ useSeoMeta({
                   class="w-full appearance-none bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-xs sm:text-sm font-semibold text-slate-800 focus:outline-none focus:border-red-500 focus:bg-white transition-all shadow-inner"
                 >
                   <option value="All">Semua Lokasi Cabang</option>
-                  <option v-for="loc in locations.filter(l => l !== 'All')" :key="loc" :value="loc">
+                  <option v-for="loc in locations" :key="loc" :value="loc">
                     Area {{ loc }}
                   </option>
                 </select>
@@ -771,7 +699,7 @@ useSeoMeta({
                   class="w-full appearance-none bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-xs sm:text-sm font-semibold text-slate-800 focus:outline-none focus:border-red-500 focus:bg-white transition-all shadow-inner"
                 >
                   <option value="All">Semua Departemen</option>
-                  <option v-for="dept in departments.filter(d => d !== 'All')" :key="dept" :value="dept">
+                  <option v-for="dept in departments" :key="dept" :value="dept">
                     {{ dept }}
                   </option>
                 </select>
@@ -840,11 +768,11 @@ useSeoMeta({
                   </div>
                 </div>
 
-                <!-- Brief Qualification Highlights -->
+                <!-- Brief Qualification Highlights (Safe rendering) -->
                 <div class="pt-2 border-t border-slate-100">
                   <p class="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-1.5">Kualifikasi Utama:</p>
                   <p class="text-xs text-slate-600 line-clamp-2 leading-relaxed">
-                    {{ job.requirements[0] }} &bull; {{ job.requirements[1] }}
+                    {{ Array.isArray(job.requirements) ? job.requirements.slice(0, 2).join(' • ') : '' }}
                   </p>
                 </div>
               </div>
@@ -948,79 +876,18 @@ useSeoMeta({
           <button 
             type="button"
             @click="selectedLocation = 'All'; selectedDepartment = 'All'; searchQuery = ''"
-            class="px-5 py-2 rounded-xl text-xs font-bold text-red-600 bg-red-50 hover:bg-red-100 transition-colors"
+            class="px-5 py-2 rounded-xl text-xs font-bold text-red-600 bg-red-50 hover:bg-red-100 transition-colors cursor-pointer"
           >
             Reset Semua Filter
           </button>
         </div>
       </section>
 
-      <!-- 7. SECTION: FAQ REKRUTMEN KENCANA -->
-      <section id="faq" class="space-y-8 bg-white rounded-3xl p-8 sm:p-12 border border-slate-200/90 shadow-sm scroll-mt-24">
-        <div class="text-center max-w-2xl mx-auto space-y-3">
-          <div class="inline-flex items-center space-x-1.5 text-xs font-bold uppercase tracking-widest text-red-600 bg-red-50 px-3 py-1 rounded-full border border-red-100">
-            <HelpCircle class="w-3.5 h-3.5 text-red-600" />
-            <span>Tanya Jawab</span>
-          </div>
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
-            Pertanyaan Seputar Rekrutmen
-          </h2>
-          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-            Informasi umum yang sering ditanyakan oleh para kandidat mengenai proses seleksi di Kencana.
-          </p>
-        </div>
 
-        <div class="max-w-3xl mx-auto divide-y divide-slate-200">
-          <div 
-            v-for="(faq, idx) in faqs" 
-            :key="idx" 
-            class="py-4"
-          >
-            <button 
-              type="button"
-              class="w-full flex items-center justify-between text-left py-2 focus:outline-none group cursor-pointer"
-              @click="toggleFaq(idx)"
-            >
-              <span 
-                class="text-sm sm:text-base font-bold transition-colors pr-4"
-                :class="faq.open ? 'text-red-600' : 'text-slate-800 group-hover:text-red-600'"
-              >
-                {{ faq.q }}
-              </span>
-              <div 
-                class="w-8 h-8 rounded-full flex items-center justify-center shrink-0 transition-colors"
-                :class="faq.open ? 'bg-red-50 text-red-600' : 'bg-slate-100 text-slate-400 group-hover:bg-red-50 group-hover:text-red-600'"
-              >
-                <ChevronDown 
-                  class="w-4 h-4 transition-transform duration-300"
-                  :class="{ 'rotate-180 text-red-600': faq.open }"
-                />
-              </div>
-            </button>
-            <div 
-              v-show="faq.open" 
-              class="pt-2 pb-3 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-100 mt-2 animate-in fade-in duration-200"
-            >
-              {{ faq.a }}
-            </div>
-          </div>
-        </div>
-
-        <!-- Fraud Alert Notice Box -->
-        <div class="max-w-3xl mx-auto p-4 rounded-2xl bg-amber-50 border border-amber-200 flex items-start space-x-3 text-xs text-amber-900">
-          <AlertCircle class="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
-          <div class="space-y-1">
-            <p class="font-bold">Himbauan Kewaspadaan Penipuan Rekrutmen:</p>
-            <p class="leading-relaxed">
-              PT Kencana Maju Bersama tidak pernah bekerja sama dengan biro perjalanan manapun dan tidak memungut biaya sepeserpun dalam seluruh rangkaian seleksi penerimaan karyawan.
-            </p>
-          </div>
-        </div>
-      </section>
 
     </div>
 
-    <!-- 8. INTERACTIVE JOB APPLICATION & DETAIL MODAL -->
+    <!-- 6. INTERACTIVE JOB APPLICATION & DETAIL MODAL -->
     <Transition name="modal-fade">
       <div 
         v-if="isModalOpen && activeJob" 
@@ -1228,22 +1095,6 @@ useSeoMeta({
 </template>
 
 <style scoped>
-/* Smooth slide and fade for active step spotlight card */
-.slide-fade-enter-active {
-  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-}
-.slide-fade-leave-active {
-  transition: all 0.2s cubic-bezier(0.7, 0, 0.84, 0);
-}
-.slide-fade-enter-from {
-  opacity: 0;
-  transform: translateY(12px) scale(0.99);
-}
-.slide-fade-leave-to {
-  opacity: 0;
-  transform: translateY(-8px) scale(0.99);
-}
-
 /* Modal bounce and blur transition */
 .modal-fade-enter-active,
 .modal-fade-leave-active {

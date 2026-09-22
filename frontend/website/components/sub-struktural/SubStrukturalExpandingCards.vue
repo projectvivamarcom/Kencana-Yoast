@@ -38,20 +38,8 @@ const onKeydown = (e: KeyboardEvent, id: string) => {
 </script>
 
 <template>
-  <section class="w-full bg-[#F9F9F9] py-12 sm:py-16 lg:py-20">
+  <section class="w-full bg-[#F9F9F9] pt-8 sm:pt-10 pb-16 sm:pb-20">
     <div class="w-full max-w-[1240px] mx-auto px-4 sm:px-6">
-      <!-- Section Header -->
-      <div class="mb-8 sm:mb-10 max-w-2xl">
-        <span class="inline-block text-[#E31E24] text-xs sm:text-sm font-bold tracking-[0.15em] uppercase mb-2">
-          Studi Kasus &amp; Solusi Teknis
-        </span>
-        <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight mb-3">
-          {{ heading }}
-        </h2>
-        <p class="text-sm sm:text-base text-slate-600 leading-relaxed font-normal">
-          {{ description }}
-        </p>
-      </div>
 
       <!-- Desktop Expanding Cards Accordion (Visible on lg and above) -->
       <div

@@ -22,7 +22,7 @@ const allRelatedProducts: RelatedProduct[] = [
     subtitle: 'Profil Utama Kuda-Kuda Baja Ringan Rekomendasi HAKI',
     category: 'Rangka Baja Ringan',
     slug: 'detail-produk-struktural-rangka-atap-kanal-c',
-    image: '/assets/struktural/prod-sub-kanal-c.webp',
+    image: '/assets/struktural/card-clean-kanal-c.png',
     badge: 'SNI 8399:2017'
   },
   {
@@ -31,7 +31,7 @@ const allRelatedProducts: RelatedProduct[] = [
     subtitle: 'Profil Reng Sudut Kunci Presisi Dudukan Genteng',
     category: 'Rangka Baja Ringan',
     slug: 'detail-produk-struktural-rangka-atap-reng',
-    image: '/assets/struktural/prod-sub-reng-asimetris.webp',
+    image: '/assets/struktural/card-clean-reng-asimetris.png',
     badge: 'SNI 8399:2017'
   },
   {
@@ -40,7 +40,7 @@ const allRelatedProducts: RelatedProduct[] = [
     subtitle: 'Profil Baja Ringan Tebal Berlapis AZ 100 Siap Pasang Tanpa Cat',
     category: 'Rangka Baja Berat',
     slug: 'detail-produk-struktural-baja-berat-kanalum',
-    image: '/assets/struktural/prod-sub-kanalum.webp',
+    image: '/assets/struktural/card-clean-kanalum.png',
     badge: 'ZINIUM® AZ 100'
   },
   {
@@ -67,7 +67,7 @@ const allRelatedProducts: RelatedProduct[] = [
     subtitle: 'Floordeck Plat Bondek Cor Komposit Motif Sirip Pengaku',
     category: 'Struktural Decking',
     slug: 'detail-produk-struktural-struktural-decking-ecodeck',
-    image: '/assets/struktural/prod-sub-decking-ecodeck.webp',
+    image: '/assets/struktural/card-clean-ecodeck.png',
     badge: 'HEMAT BETON'
   },
   {
@@ -76,7 +76,7 @@ const allRelatedProducts: RelatedProduct[] = [
     subtitle: 'Sistem Floordeck Rigid Non-Tensile untuk Hunian & Ruko',
     category: 'Struktural Decking',
     slug: 'detail-produk-struktural-struktural-decking-ecodeck-nt',
-    image: '/assets/struktural/prod-sub-decking-ecodeck-nt.webp',
+    image: '/assets/struktural/card-clean-ecodeck-nt.png',
     badge: 'RIGID SYSTEM'
   },
   {
@@ -85,7 +85,7 @@ const allRelatedProducts: RelatedProduct[] = [
     subtitle: 'Rangka Tiang Vertikal Dinding Partisi dengan Jalur Kabel',
     category: 'Rangka Partisi',
     slug: 'detail-produk-struktural-rangka-partisi-metal-stud',
-    image: '/assets/struktural/prod-sub-metal-stud.webp',
+    image: '/assets/struktural/card-clean-metal-stud.png',
     badge: 'ZINIUM® SNI'
   },
   {
@@ -94,7 +94,7 @@ const allRelatedProducts: RelatedProduct[] = [
     subtitle: 'Rangka Bantalan Horizontal Dinding Partisi Lantai & Plafon',
     category: 'Rangka Partisi',
     slug: 'detail-produk-struktural-rangka-partisi-urunner',
-    image: '/assets/struktural/prod-sub-u-runner.webp',
+    image: '/assets/struktural/card-clean-u-runner.png',
     badge: 'PRESISI TINGGI'
   },
   {
@@ -103,7 +103,7 @@ const allRelatedProducts: RelatedProduct[] = [
     subtitle: 'Profil Baja Struktural H-Beam & I-Beam Standar Konstruksi Berat',
     category: 'Rangka Baja Berat',
     slug: 'detail-produk-struktural-baja-berat-wide-flange',
-    image: '/assets/struktural/prod-sub-wide-flange.webp',
+    image: '/assets/struktural/card-clean-wide-flange.png',
     badge: 'SNI BJ 37 / SS400'
   },
   {
@@ -148,7 +148,7 @@ const allRelatedProducts: RelatedProduct[] = [
     subtitle: 'Floordeck Bentang Lebar Beban Berat Hemat Cor Beton',
     category: 'Struktural Decking',
     slug: 'detail-produk-struktural-struktural-decking-kf-620',
-    image: '/assets/struktural/prod-sub-decking-kf620.webp',
+    image: '/assets/struktural/card-clean-kf620.png',
     badge: 'HEMAT BETON 18%'
   },
   {

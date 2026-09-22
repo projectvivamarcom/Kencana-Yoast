@@ -58,7 +58,7 @@ export const subStrukturalCategories: Record<string, SubStrukturalCategoryData> 
         subtitle: 'Profil Utama Kuda-Kuda & Batang Tarik/Tekan',
         description:
           'Profil baja ringan Zinium® berkekuatan tarik tinggi G550 dengan rusuk pengaku emboss KENCANA® untuk menopang beban genteng dan angin secara optimal.',
-        image: '/assets/struktural/prod-sub-kanal-c.webp',
+        image: '/assets/struktural/card-clean-kanal-c.png',
         alt: 'Kanal C Truss Kencana',
         badge: 'ZINIUM® G550',
         specs: [
@@ -76,7 +76,7 @@ export const subStrukturalCategories: Record<string, SubStrukturalCategoryData> 
         subtitle: 'Profil Dudukan Genteng & Penutup Atap',
         description:
           'Profil reng berdesain asimetris presisi untuk tumpuan genteng metal, keramik, maupun tanah liat dengan kuncian sekrup kuat tanpa mudah melintir.',
-        image: '/assets/struktural/prod-sub-reng-asimetris.webp',
+        image: '/assets/struktural/card-clean-reng-asimetris.png',
         alt: 'Reng Asimetris Kencana',
         badge: 'SNI 8399:2017',
         specs: [
@@ -155,7 +155,7 @@ export const subStrukturalCategories: Record<string, SubStrukturalCategoryData> 
         subtitle: 'Baja Ringan Profil Tebal Tahan Karat Tanpa Cat',
         description:
           'Inovasi profil kanal berdimensi tebal berlapis pelindung Zinium® siap pakai tanpa perlu biaya dan waktu pengecatan anti karat tambahan di proyek.',
-        image: '/assets/struktural/prod-sub-kanalum.webp',
+        image: '/assets/struktural/card-clean-kanalum.png',
         alt: 'Kanalum Kencana',
         badge: 'ZINIUM® COATING',
         specs: [
@@ -191,7 +191,7 @@ export const subStrukturalCategories: Record<string, SubStrukturalCategoryData> 
         subtitle: 'Balok Struktural Utama Konstruksi Bertingkat',
         description:
           'Profil baja Wide Flange (WF / I-Beam) berdaya dukung lentur tinggi untuk kolom utama, balok transfer, dan struktur portal bentang lebar.',
-        image: '/assets/struktural/prod-sub-wide-flange.webp',
+        image: '/assets/struktural/card-clean-wide-flange.png',
         alt: 'Wide Flange Kencana',
         badge: 'HEAVY DUTY',
         specs: [
@@ -243,7 +243,7 @@ export const subStrukturalCategories: Record<string, SubStrukturalCategoryData> 
         subtitle: 'Rangka Tiang Vertikal Dinding Partisi',
         description:
           'Profil metal stud berbobot ringan dengan lubang utilitas kabel/pipa terintegrasi dan rusuk pengaku knurling untuk cengkeraman sekrup gypsum yang kuat.',
-        image: '/assets/struktural/prod-sub-metal-stud.webp',
+        image: '/assets/struktural/card-clean-metal-stud.png',
         alt: 'Metal Stud Kencana',
         badge: 'ZINIUM® SNI',
         specs: [
@@ -261,7 +261,7 @@ export const subStrukturalCategories: Record<string, SubStrukturalCategoryData> 
         subtitle: 'Rangka Bantalan Horizontal Lantai & Plafon',
         description:
           'Profil penuntun berbentuk U presisi sebagai dudukan atas dan bawah tiang metal stud agar dinding sekat kokoh, rata, dan lurus sempurna.',
-        image: '/assets/struktural/prod-sub-u-runner.webp',
+        image: '/assets/struktural/card-clean-u-runner.png',
         alt: 'U Runner Kencana',
         badge: 'PRESISI TINGGI',
         specs: [
@@ -455,7 +455,7 @@ export const subStrukturalCategories: Record<string, SubStrukturalCategoryData> 
         subtitle: 'Floordeck Profil Gelombang Efisien & Ekonomis',
         description:
           'Plat baja gelombang komposit berprofil khusus dengan embos kuncian beton untuk memperkuat daya lekat plat terhadap beton cor lantai bertingkat.',
-        image: '/assets/struktural/prod-sub-decking-ecodeck.webp',
+        image: '/assets/struktural/card-clean-ecodeck.png',
         alt: 'Ecodeck Floor Deck Kencana',
         badge: 'HEMAT BETON',
         specs: [
@@ -473,7 +473,7 @@ export const subStrukturalCategories: Record<string, SubStrukturalCategoryData> 
         subtitle: 'Floordeck Non-Tensile Konstruksi Fleksibel',
         description:
           'Varian floordeck ekonomis untuk kebutuhan lantai mezanin residensial, ruko, dan bangunan komersial berbeban menengah.',
-        image: '/assets/struktural/prod-sub-decking-ecodeck-nt.webp',
+        image: '/assets/struktural/card-clean-ecodeck-nt.png',
         alt: 'Ecodeck NT Kencana',
         badge: 'RESIDENSIAL & RUKO',
         specs: [
@@ -491,7 +491,7 @@ export const subStrukturalCategories: Record<string, SubStrukturalCategoryData> 
         subtitle: 'Floordeck Bentang Lebar Beban Berat',
         description:
           'Profil floor deck berdaya dukung tinggi dengan profil kuncian rusuk kokoh untuk bentang balok yang lebih lebar pada proyek gedung bertingkat tinggi.',
-        image: '/assets/struktural/prod-sub-decking-kf620.webp',
+        image: '/assets/struktural/card-clean-kf620.png',
         alt: 'KF 620 Floordeck Kencana',
         badge: 'HEAVY DUTY FLOOR',
         specs: [

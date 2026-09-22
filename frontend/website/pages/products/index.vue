@@ -6,6 +6,11 @@ import GentengProductGrid from '~/components/roofing-genteng/GentengProductGrid.
 import GentengExpandingCards from '~/components/roofing-genteng/GentengExpandingCards.vue'
 import GentengProjectBanner from '~/components/roofing-genteng/GentengProjectBanner.vue'
 
+import AtapHeroSection from '~/components/roofing-atap/AtapHeroSection.vue'
+import AtapProductGrid from '~/components/roofing-atap/AtapProductGrid.vue'
+import AtapExpandingCards from '~/components/roofing-atap/AtapExpandingCards.vue'
+import AtapProjectBanner from '~/components/roofing-atap/AtapProjectBanner.vue'
+
 import AksesorisHeroSection from '~/components/roofing-aksesoris/AksesorisHeroSection.vue'
 import AksesorisProductGrid from '~/components/roofing-aksesoris/AksesorisProductGrid.vue'
 import AksesorisExpandingCards from '~/components/roofing-aksesoris/AksesorisExpandingCards.vue'
@@ -21,6 +26,10 @@ import { useSubStrukturalProducts } from '~/composables/useSubStrukturalProducts
 const route = useRoute()
 const { getCategoryById } = useSubStrukturalProducts()
 
+const isAtapCat = computed(() => {
+  const cat = (route.query.cat as string || '').toLowerCase()
+  return cat === 'atap' || cat === 'spandek' || cat === 'roofing-atap'
+})
 const isGentengCat = computed(() => {
   const cat = (route.query.cat as string || '').toLowerCase()
   return cat === 'genteng' || cat === 'genteng-metal'
@@ -97,6 +106,7 @@ useHead({
     if (isPipaGalvanisCat.value) return 'Detail Produk Struktural / Pipa Galvanis - Kencana Ahlinya Baja Ringan'
     if (currentStrukturalCat.value) return `${currentStrukturalCat.value.title} - Kencana Ahlinya Baja Ringan`
     if (isGreenhouseCat.value) return 'Detail Produk Struktural Green House / Spring Clip - Kencana Ahlinya Baja Ringan'
+    if (isAtapCat.value) return 'Sub Produk Roofing & Walling / Atap - Kencana Ahlinya Baja Ringan'
     if (isGentengCat.value) return 'Sub Produk Roofing & Walling / Genteng - Kencana Ahlinya Baja Ringan'
     if (isAksesorisCat.value) return 'Sub Produk Roofing & Walling / Aksesoris - Kencana Ahlinya Baja Ringan'
     return 'Katalog Produk Baja Ringan & Genteng Metal SNI | Kencana'
@@ -111,6 +121,7 @@ useHead({
         if (isPipaGalvanisCat.value) return 'Pipa Hollow Galvanis KENCANA®. Pipa baja kotak dan persegi panjang berstandar SNI 07-2053-2006 berlapis Zinc Z12 tahan korosi untuk konstruksi kanopi, pagar minimalis, dan dekoratif.'
         if (currentStrukturalCat.value) return currentStrukturalCat.value.description
         if (isGreenhouseCat.value) return 'Produk / Struktural Green House / Spring Clip. Spring clip hadir sebagai alat bantu untuk memasang plastik UV atau paranet pada proses pembuatan greenhouse dengan rapi dan kuat dari KENCANA.'
+        if (isAtapCat.value) return 'Koleksi profil atap baja ringan berstandar SNI (Zinium®) dari KENCANA®. Pilihan sistem klip tanpa baut (Ecoclip, Ecosnap, Trimlock), profil gelombang (KR3, KR5, KR9, KR10, KR12, Ecospan, Ecotrim, Econine, Gelombang Bulat), atap lengkung, serta inovasi uPVC & Airclad.'
         if (isGentengCat.value) return 'Koleksi genteng metal berstandar SNI (Zinium®) dari KENCANA®. Pilihan genteng metal berpasir alami peredam bising (Genteng Cakra, Genteng Rocky, Genteng Tora-Tora) dan genteng metal klasik (Genteng Klasik).'
         if (isAksesorisCat.value) return 'Koleksi aksesoris atap dan dinding baja ringan KENCANA®. Ragam pilihan nok penutup bubungan (Nok Cropping, Nok Genteng, Nok Bulat, Nok Standar Segitiga, Nok Lengkung, Nok SPC) serta Turbin Ventilator ramah lingkungan.'
         return 'Katalog lengkap baja ringan Kencana Truss, genteng metal pasir, hollow gypsum, dan spandek berstandar SNI 8399:2017 & 4096:2007.'
@@ -138,6 +149,14 @@ useHead({
 
   <!-- Render Greenhouse Spring Clip experience when query cat=greenhouse is visited -->
   <GreenhouseProductPage v-else-if="isGreenhouseCat" />
+
+  <!-- Render Atap Subpage experience when query cat=atap is visited -->
+  <div v-else-if="isAtapCat" class="min-h-screen bg-slate-50 font-sans">
+    <AtapHeroSection />
+    <AtapProductGrid />
+    <AtapExpandingCards />
+    <AtapProjectBanner />
+  </div>
 
   <!-- Render Genteng Subpage experience when query cat=genteng is visited -->
   <div v-else-if="isGentengCat" class="min-h-screen bg-slate-50 font-sans">
