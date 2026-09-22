@@ -202,7 +202,7 @@ useHead({
               <!-- Product Visual (Clean HD photo, prominent sizing, no raster text) -->
               <div class="w-full h-52 sm:h-60 bg-slate-50/70 rounded-2xl mb-4 p-4 flex items-center justify-center overflow-hidden border border-slate-100">
                 <img
-                  :src="productInfo.productImage"
+                  :src="v.image || productInfo.productImage"
                   :alt="v.name"
                   class="w-full h-full object-contain transition-transform duration-500 group-hover:scale-105 drop-shadow-sm"
                   loading="lazy"
@@ -436,7 +436,126 @@ useHead({
         </div>
       </section>
 
-    
+      <!-- 7. Pilihan Tipe Bubble Insulation Section -->
+      <section id="Tipe" class="w-full scroll-mt-28 pt-6 border-t border-slate-200/80">
+        <div class="text-center max-w-xl mx-auto mb-10 space-y-1">
+          <span class="text-[10px] sm:text-xs font-bold uppercase tracking-[0.15em] text-[#B3000B]">
+            TABEL KOMPARASI TIPE
+          </span>
+          <h2 class="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
+            Pilihan Tipe Bubble Insulation KENCANA®
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-500 leading-relaxed">
+            Perbandingan spesifikasi struktur laminasi, ukuran roll, dan aplikasi kebutuhan proyek Anda.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div
+            v-for="v in variants"
+            :key="v.id"
+            class="bg-white rounded-2xl sm:rounded-3xl p-6 sm:p-7 border border-slate-200/90 shadow-xs hover:shadow-md hover:border-red-200 transition-all duration-300 flex flex-col justify-between"
+          >
+            <div>
+              <!-- Badge & Dimension -->
+              <div class="flex items-center justify-between mb-4">
+                <span class="px-2.5 py-1 rounded-lg bg-red-50 text-red-700 text-xs font-bold border border-red-100 font-mono">
+                  {{ v.badge }}
+                </span>
+                <span class="text-xs text-slate-500 font-medium">Roll {{ v.size }}</span>
+              </div>
+
+              <!-- Visual Image -->
+              <div class="w-full h-48 bg-slate-50/70 rounded-2xl mb-5 p-4 flex items-center justify-center overflow-hidden border border-slate-100">
+                <img
+                  :src="v.image || productInfo.productImage"
+                  :alt="v.name"
+                  class="max-h-full max-w-full object-contain hover:scale-105 transition-transform duration-300 drop-shadow-sm"
+                  loading="lazy"
+                />
+              </div>
+
+              <!-- Title & Subtitle -->
+              <h3 class="text-lg font-bold text-slate-900 mb-1">
+                {{ v.name }}
+              </h3>
+              <p class="text-xs text-slate-500 mb-4 leading-relaxed font-normal">
+                {{ v.subType }}
+              </p>
+
+              <!-- Detailed Spec Table/List -->
+              <div class="space-y-2.5 text-xs bg-slate-50/60 p-4 rounded-xl border border-slate-100">
+                <div class="flex justify-between py-1 border-b border-slate-200/60">
+                  <span class="text-slate-500 font-medium">Struktur:</span>
+                  <span class="font-bold text-slate-800 text-right max-w-[60%]">{{ v.spec }}</span>
+                </div>
+                <div class="flex justify-between py-1 border-b border-slate-200/60">
+                  <span class="text-slate-500 font-medium">Luas Area:</span>
+                  <span class="font-bold text-slate-800">{{ v.area }}</span>
+                </div>
+                <div class="flex justify-between py-1 border-b border-slate-200/60">
+                  <span class="text-slate-500 font-medium">Diameter Roll:</span>
+                  <span class="font-bold text-slate-800">{{ v.diameter }}</span>
+                </div>
+                <div class="flex justify-between py-1 border-b border-slate-200/60">
+                  <span class="text-slate-500 font-medium">Tebal &amp; Berat:</span>
+                  <span class="font-bold text-slate-800">{{ v.thicknessWeight }}</span>
+                </div>
+                <div class="pt-1">
+                  <span class="text-slate-500 font-medium block mb-1">Rekomendasi Aplikasi:</span>
+                  <p class="text-slate-700 font-medium leading-relaxed">{{ v.application }}</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. Aksesori & Penunjang Section -->
+      <section id="Aksesori&Penunjang" class="w-full scroll-mt-28 pt-6 border-t border-slate-200/80">
+        <div class="text-center max-w-xl mx-auto mb-10 space-y-1">
+          <span class="text-[10px] sm:text-xs font-bold uppercase tracking-[0.15em] text-[#B3000B]">
+            KOMPONEN PENUNJANG
+          </span>
+          <h2 class="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
+            Aksesori &amp; Penunjang Insulasi
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-500 leading-relaxed">
+            Perlengkapan penunjang instalasi untuk kerapatan sambungan dan bentangan yang kokoh tanpa melendut.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
+          <div
+            v-for="item in accessories"
+            :key="item.name"
+            class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs hover:shadow-md hover:border-red-200 transition-all flex flex-col justify-between group"
+          >
+            <div class="w-full h-48 bg-slate-50/70 flex items-center justify-center p-4 border-b border-slate-100 overflow-hidden">
+              <img
+                :src="item.image"
+                :alt="item.name"
+                class="max-h-[90%] max-w-[90%] object-contain group-hover:scale-105 transition-transform duration-300"
+                loading="lazy"
+              />
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between space-y-2">
+              <div>
+                <span class="text-[10px] font-bold uppercase tracking-wider text-red-600 block mb-1">
+                  {{ item.subtitle }}
+                </span>
+                <h3 class="text-base font-bold text-slate-900 tracking-tight">
+                  {{ item.name }}
+                </h3>
+                <p class="text-xs text-slate-600 leading-relaxed mt-2">
+                  {{ item.desc }}
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <!-- 9. Panduan Instalasi Section -->
       <section id="Instalasi" class="w-full scroll-mt-28 pt-6 border-t border-slate-200/80">
         <div class="text-center max-w-xl mx-auto mb-10 space-y-1">

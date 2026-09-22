@@ -158,12 +158,12 @@ useHead({
     <!-- 2. Intro Section: Product Visual + Description + 4 Variant Cards -->
     <section class="w-full bg-white pt-10 sm:pt-14 pb-12 sm:pb-16 overflow-hidden">
       <div class="max-w-[1246px] mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-8 sm:space-y-10">
-        <!-- Render of Baut Lineup -->
+        <!-- Render of Baut Lineup (Proportional Sizing) -->
         <div class="w-full flex justify-center items-center py-2">
           <img
             :src="productInfo.horizontalProductImage"
             alt="Baut SDS &amp; Waferhead KENCANA®"
-            class="w-full max-w-xl sm:max-w-2xl h-auto object-contain drop-shadow-xl transition-transform duration-500 hover:scale-[1.02]"
+            class="w-full max-w-2xl sm:max-w-3xl lg:max-w-4xl h-auto max-h-[360px] sm:max-h-[420px] object-contain drop-shadow-md transition-transform duration-500 hover:scale-[1.01]"
             loading="eager"
           />
         </div>

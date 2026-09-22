@@ -37,11 +37,11 @@ export const useBautProduct = () => {
     tagline: 'Self Drilling Screw & Waferhead Berdaya Cengkeram Tinggi',
     description:
       'KENCANA juga menyediakan baut SDS dan Waferhead dengan daya cengkeram kuat untuk mengikat material tipis tanpa merusak permukaan.',
-    heroBgImage: '/assets/pendukung/Group-48096616-scaled.png',
-    horizontalProductImage: '/assets/pendukung/Group-48096521-scaled.png',
-    productImage: '/assets/pendukung/baut_hub_card_hd.png',
-    diagramImage: '/assets/pendukung/spesifikasi-2-scaled.png',
-    technicalBannerBg: '/assets/pendukung/Group-48096616-scaled.png',
+    heroBgImage: '/assets/pendukung/Group-48096834.jpg',
+    horizontalProductImage: '/assets/pendukung/baut_showcase_hd_clean.png',
+    productImage: '/assets/pendukung/baut_showcase_hd_clean.png',
+    diagramImage: '/assets/pendukung/diagram_baut_hd.png',
+    technicalBannerBg: '/assets/pendukung/Group-48096901-scaled.jpg',
     technicalBannerText:
       'Dirancang sedemikian rupa dengan lebar tidak sampai setengah meter, membuat atap ini mudah dipasang',
     model3dUrl: '/assets/pendukung/baut.glb',
@@ -82,7 +82,7 @@ export const useBautProduct = () => {
       application: 'Kuda-kuda baja ringan (Truss), web, dan ikatan bracing struktural.',
       headType: 'Hexagon Flange 8mm',
       sizes: ['#10 x 16 mm', '#10 x 19 mm', '#12 x 20 mm'],
-      image: '/assets/pendukung/baut_hub_card_hd.png',
+      image: '/assets/pendukung/baut_sds_hex_hd.png',
       description:
         'Baut berkepala heksagonal dengan flens terintegrasi untuk memberikan torsi pengencangan maksimal menggunakan mesin bor dan magnetic socket adapter.'
     },
@@ -93,7 +93,7 @@ export const useBautProduct = () => {
       application: 'Rangka partisi gypsum, kalsiboard, plafon hollow, dan lembaran tipis.',
       headType: 'Wafer / Truss Flat Head (Philips PH2)',
       sizes: ['#8 x 13 mm', '#8 x 16 mm', '#8 x 19 mm'],
-      image: '/assets/pendukung/baut_hub_card_hd.png',
+      image: '/assets/pendukung/baut_waferhead_hd.png',
       description:
         'Memiliki kepala bulat ceper (low-profile) yang rata dengan permukaan bidang partisi gypsum atau kalsiboard sehingga memudahkan proses plamir dan finishing cat.'
     },
@@ -104,7 +104,7 @@ export const useBautProduct = () => {
       application: 'Pemasangan genteng metal, seng gelombang, atap spandek, dan dinding cladding.',
       headType: 'Hex Head 8mm + EPDM Weather Seal',
       sizes: ['#12 x 25 mm', '#12 x 45 mm', '#12 x 50 mm', '#12 x 75 mm'],
-      image: '/assets/pendukung/Group-48096834.jpg',
+      image: '/assets/pendukung/baut_roofing_epdm_hd.png',
       description:
         'Dilengkapi ring karet EPDM sintetis tahan panas dan ultraviolet untuk menyegel lubang sekrup secara sempurna, mencegah kebocoran air hujan pada atap gelombang.'
     },
