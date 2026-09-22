@@ -4,6 +4,7 @@ import { ChevronRight } from 'lucide-vue-next'
 defineProps<{
   bannerBg?: string
   bannerText: string
+  align?: 'left' | 'right' | 'center'
 }>()
 
 defineEmits<{
@@ -19,9 +20,15 @@ defineEmits<{
     <!-- Subtle gradient overlay for readability -->
     <div class="absolute inset-0 bg-black/45 sm:bg-black/35 backdrop-blur-[0.5px]"></div>
 
-    <div class="relative z-10 w-full max-w-[1246px] mx-auto px-4 sm:px-6 lg:px-12 py-12 flex flex-col items-start justify-center gap-6">
+    <div
+      class="relative z-10 w-full max-w-[1246px] mx-auto px-4 sm:px-6 lg:px-12 py-12 flex flex-col justify-center gap-6"
+      :class="align === 'right' ? 'items-end text-right' : align === 'center' ? 'items-center text-center' : 'items-start text-left'"
+    >
       <!-- Tagline / Banner Text -->
-      <div class="max-w-2xl text-left space-y-2">
+      <div
+        class="max-w-2xl space-y-2"
+        :class="align === 'right' ? 'text-right' : align === 'center' ? 'text-center' : 'text-left'"
+      >
         <h2 class="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-normal text-white leading-relaxed tracking-tight drop-shadow-md">
           {{ bannerText }}
         </h2>

@@ -9,6 +9,7 @@ export interface InsulasiVariant {
   thicknessWeight: string
   application: string
   badge: string
+  image?: string
 }
 
 export interface InsulasiFeature {
@@ -39,12 +40,12 @@ export const useInsulasiProduct = () => {
     tagline: 'Insulasi Termal & Akustik Berefisiensi Tinggi',
     description:
       'Bubble Insulation KENCANA dirancang dengan teknologi canggih, terdiri dari ribuan kantong udara yang terperangkap di antara dua lapisan reflective foil berkualitas tinggi, sehingga efektif menghalangi perpindahan panas.. Dengan R-Value hingga 15.4 dan kemampuan mengurangi suhu hingga 20°C-30°C, insulasi ini menjadi pilihan ideal untuk meningkatkan efisiensi pendinginan dan kenyamanan ruangan.',
-    heroBgImage: '/assets/pendukung/Group-48096616-scaled.png',
-    horizontalProductImage: '/assets/pendukung/Group-48096827-scaled.png',
-    productImage: '/assets/pendukung/insulasi_hub_card_hd.png',
+    heroBgImage: '/assets/pendukung/Group-48096834-1.png',
+    horizontalProductImage: '/assets/pendukung/insulasi_showcase_hd_clean.png',
+    productImage: '/assets/pendukung/insulasi_showcase_hd_clean.png',
     projectImage: '/assets/pendukung/Group-48096834-1.png',
-    diagramImage: '/assets/pendukung/Group-48097000.png',
-    technicalBannerBg: '/assets/pendukung/Group-48096616-scaled.png',
+    diagramImage: '/assets/pendukung/diagram_bubble_insulation_hd.png',
+    technicalBannerBg: '/assets/pendukung/Group-48096863-1-scaled.jpg',
     technicalBannerText:
       'Tingkatkan efisiensi termal bangunan Anda dengan Bubble Insulation KENCANA – Pilihan cerdas untuk kenyamanan maksimal!',
     model3dUrl: '/assets/pendukung/bubble-insulation.glb',
@@ -88,7 +89,8 @@ export const useInsulasiProduct = () => {
       diameter: '+/- 34 cm',
       thicknessWeight: '4 mm | +/- 5 kg (per roll)',
       application: 'Sangat cocok untuk rumah tinggal, kanopi teras, ruko, dan bangunan bertingkat.',
-      badge: 'BEST SELLER'
+      badge: 'BEST SELLER',
+      image: '/assets/pendukung/insulasi_showcase_hd_clean.png'
     },
     {
       id: 'ki-01-bac',
@@ -100,7 +102,8 @@ export const useInsulasiProduct = () => {
       diameter: '+/- 34 cm',
       thicknessWeight: '4 mm | +/- 9 kg (per roll)',
       application: 'Ideal untuk gedung olahraga, aula serbaguna, restoran, dan workshop komersial.',
-      badge: 'HEAVY DUTY'
+      badge: 'HEAVY DUTY',
+      image: '/assets/pendukung/insulasi_roll_upright_hd.png'
     },
     {
       id: 'kia-1000-lite',
@@ -112,7 +115,8 @@ export const useInsulasiProduct = () => {
       diameter: '+/- 35 cm',
       thicknessWeight: '10 mm | +/- 350 gsm',
       application: 'Direkomendasikan untuk kawasan industri, pergudangan bentang lebar, dan manufaktur berskala besar.',
-      badge: 'FIRE RETARDANT'
+      badge: 'FIRE RETARDANT',
+      image: '/assets/pendukung/insulasi_roll_horizontal_hd.png'
     }
   ]
 
@@ -154,7 +158,7 @@ export const useInsulasiProduct = () => {
       name: 'Aluminium Foil Tape KENCANA®',
       subtitle: 'Lakban Perekat Sambungan',
       desc: 'Pita perekat aluminium murni dengan daya rekat tinggi untuk menyambung celah sambungan (overlapping) lembaran insulasi agar kedap udara.',
-      image: '/assets/pendukung/insulasi_hub_card_hd.png'
+      image: '/assets/pendukung/insulasi_roll_horizontal_hd.png'
     },
     {
       name: 'Kawat Loket / Wiremesh Galvanis',
@@ -166,7 +170,7 @@ export const useInsulasiProduct = () => {
       name: 'Baut Roofing + Ring EPDM KENCANA®',
       subtitle: 'Sekrup Pengencang Kedap Air',
       desc: 'Sekrup pengunci reng dan insulasi ke gording dengan seal karet kedap air anti bocor.',
-      image: '/assets/pendukung/Group-48096834.jpg'
+      image: '/assets/pendukung/baut_hub_card_hd.png'
     }
   ]
 
