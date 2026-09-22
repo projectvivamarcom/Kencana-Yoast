@@ -35,27 +35,16 @@ const onKeydown = (e: KeyboardEvent, id: string) => {
 <template>
   <section id="referensi-proyek-aksesoris" class="w-full bg-white py-14 sm:py-18 lg:py-24 border-t border-slate-100">
     <div class="w-full max-w-[1240px] mx-auto px-4 sm:px-6">
-      <!-- Section Header -->
-      <div class="mb-8 sm:mb-12 flex flex-col md:flex-row md:items-end md:justify-between gap-4">
-        <div class="max-w-2xl">
-          <span class="inline-block text-kencana-red text-xs sm:text-sm font-bold tracking-[0.15em] uppercase mb-2">
-            PORTOFOLIO &amp; PANDUAN TEKNIS
-          </span>
-          <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight">
-            Referensi Proyek
-          </h2>
-          <p class="mt-2 text-sm sm:text-base text-slate-600 leading-relaxed">
-            Inspirasi pengaplikasian nok dan turbin ventilator KENCANA® pada beragam arsitektur atap hunian tropis,
-            pergudangan, hingga fasilitas industri, disertai panduan perawatan agar atap bebas bocor dan anti karat.
-          </p>
-        </div>
-        <NuxtLink
-          to="/proyek"
-          class="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-kencana-red hover:text-red-700 transition-colors group whitespace-nowrap self-start md:self-end"
-        >
-          <span>Lihat Semua Proyek</span>
-          <ArrowRight class="w-4 h-4 transition-transform group-hover:translate-x-1" />
-        </NuxtLink>
+      <!-- Image 2 Style: Refrensi Proyek Banner -->
+      <div class="relative w-full rounded-2xl sm:rounded-3xl md:rounded-[32px] overflow-hidden min-h-[180px] sm:min-h-[220px] md:min-h-[260px] shadow-sm flex items-center justify-center mb-8 sm:mb-12">
+        <div
+          class="absolute inset-0 w-full h-full bg-cover bg-center"
+          style="background-image: url('/assets/roofing-walling/atap/proyek/kr5-zoom-out.jpg')"
+        />
+        <div class="absolute inset-0 bg-black/45" />
+        <h2 class="relative z-10 text-2xl sm:text-3xl md:text-4xl lg:text-[40px] font-bold text-white tracking-tight drop-shadow-md text-center px-4">
+          Refrensi Proyek
+        </h2>
       </div>
 
       <!-- Desktop Expanding Cards Accordion (Visible on lg and above) -->
