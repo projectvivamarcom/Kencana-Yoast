@@ -48,7 +48,7 @@ export const useEcodeckProduct = () => {
 
   // Parameter specifications table
   const specDetails: RoofingSpecDetail[] = [
-    { label: 'Nama Produk', value: 'Ecodeck 1000 Floordeck KENCANA®' },
+    { label: 'Nama Produk', value: 'Ecodeck 1000 Floordeck KENCANA' },
     { label: 'Kategori Produk', value: 'Struktural / Struktural Decking / Floordeck Plat Bondek' },
     { label: 'Bahan Baku', value: 'Baja Lapis Zinium® / Galvanis High Tensile G550 SNI' },
     { label: 'Lebar Efektif', value: '1000 mm (1.00 Meter)' },
@@ -161,7 +161,7 @@ export const useEcodeckProduct = () => {
       ]
     },
     {
-      name: 'Wire Mesh KENCANA® U-50',
+      name: 'Wire Mesh KENCANA U-50',
       subtitle: 'Jaring Baja Las Tulangan Cor SNI',
       image: '/assets/struktural/card-clean-wiremesh.png',
       badge: 'Reinforcement',
@@ -198,7 +198,7 @@ export const useEcodeckProduct = () => {
   // Installation steps
   const installationSteps: string[] = [
     'Pastikan balok pemikul (balok baja WF atau balok beton) telah terpasang sejajar dan siap menahan beban kerja cor.',
-    'Hamparkan lembaran Ecodeck 1000 KENCANA® tegak lurus terhadap arah bentang balok tumpuan.',
+    'Hamparkan lembaran Ecodeck 1000 KENCANA tegak lurus terhadap arah bentang balok tumpuan.',
     'Kunci sambungan tumpuan lembaran ke balok tumpuan menggunakan paku ramset, stud bolt, atau las cantum.',
     'Pasang End Stop pada tepi ujung lembaran untuk mencegah tumpahan spesi beton cair saat pengecoran.',
     'Gelar jaring Wire Mesh U-50 dengan ganjal tahu beton (concrete spacer) sebelum beton cor dituangkan dan diratakan.'
@@ -213,7 +213,7 @@ export const useEcodeckProduct = () => {
     subCategoryUrl: '/produk-struktural-rangkaatap',
     heroBgImage: '/assets/img/sub-banner-kencana.png',
     introBadge: 'FLOORDECK KOMPOSIT SIRIP PENGAKU & HEMAT COR BETON',
-    introHeading: 'Ecodeck 1000 KENCANA®',
+    introHeading: 'Ecodeck 1000 KENCANA',
     introDescription:
       'Ecodeck KENCANA memiliki motif sirip pengaku sebagai connector yang dapat memberikan pegangan (gigitan) pada beton jauh lebih kuat dibandingkan produk lainnya apabila sudah dicor. Produk ini dapat mencegah adanya getaran atau pergeseran beton, serta menghemat penggunaan adukan cor beton secara signifikan.',
     sideImage: '/assets/struktural/prod-decking-ecodeck-raw.png',

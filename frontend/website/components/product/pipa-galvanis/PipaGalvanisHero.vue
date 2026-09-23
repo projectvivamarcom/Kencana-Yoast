@@ -36,7 +36,7 @@ const { productInfo } = usePipaGalvanisProduct()
           </div>
 
           <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white mb-3 leading-tight">
-            {{ productInfo.title }} <span class="text-[#E31E24]">KENCANA®</span>
+            {{ productInfo.title }} <span class="text-[#E31E24]">KENCANA</span>
           </h1>
 
           <p class="text-base sm:text-lg font-semibold text-red-300 mb-4">
@@ -109,7 +109,7 @@ const { productInfo } = usePipaGalvanisProduct()
             <div class="absolute bottom-4 left-4 right-4 bg-black/60 backdrop-blur-md px-4 py-3 rounded-2xl text-xs text-slate-200 border border-white/10 flex items-center justify-between">
               <div>
                 <span class="font-bold text-white block">Aplikasi Kanopi Carport &amp; Rangka</span>
-                <span class="text-[11px] text-slate-400">Pipa Hollow Galvanis Presisi KENCANA®</span>
+                <span class="text-[11px] text-slate-400">Pipa Hollow Galvanis Presisi KENCANA</span>
               </div>
               <span class="px-2 py-0.5 rounded bg-red-600/80 text-white font-bold text-[10px]">Tahan Karat</span>
             </div>

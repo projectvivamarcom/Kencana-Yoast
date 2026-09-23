@@ -63,10 +63,10 @@ export const usePendukungProducts = () => {
   ]
 
   const projectBanner: PendukungProjectBannerData = {
-    title: 'Referensi Proyek KENCANA®',
+    title: 'Referensi Proyek KENCANA',
     tagline: 'Aplikasi Aksesori & Produk Pendukung',
     description:
-      'Lihat bagaimana sistem talang presisi, insulasi peredam panas, dan baut SDS KENCANA® diaplikasikan pada ribuan hunian modern, ruko, gedung perkantoran, dan fasilitas industri di seluruh Indonesia.',
+      'Lihat bagaimana sistem talang presisi, insulasi peredam panas, dan baut SDS KENCANA diaplikasikan pada ribuan hunian modern, ruko, gedung perkantoran, dan fasilitas industri di seluruh Indonesia.',
     href: '/proyek-kencana',
     image: '/assets/pendukung/Mask-group-1.png',
     alt: 'Referensi Proyek Pendukung Kencana'
@@ -144,7 +144,7 @@ export const usePendukungProducts = () => {
   const seoData = {
     title: 'Produk Pendukung - Kencana Ahlinya Baja Ringan',
     description:
-      'Solusi produk pendukung konstruksi berstandar mutu tinggi KENCANA®: Talang System Zinium anti karat, Baut SDS & Fasteners berkekuatan tarik tinggi, serta Bubble Insulation peredam panas dan suara atap.',
+      'Solusi produk pendukung konstruksi berstandar mutu tinggi KENCANA: Talang System Zinium anti karat, Baut SDS & Fasteners berkekuatan tarik tinggi, serta Bubble Insulation peredam panas dan suara atap.',
     ogImage: '/assets/pendukung/talang_hub_card.webp'
   }
 

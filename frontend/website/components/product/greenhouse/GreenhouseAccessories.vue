@@ -18,7 +18,7 @@ defineProps<{
           Aksesori &amp; Penunjang
         </h2>
         <p class="text-xs sm:text-sm text-slate-500 leading-relaxed">
-          Kelengkapan pendukung untuk perakitan dan pemasangan Spring Clip kerangka greenhouse KENCANA® yang kokoh dan presisi.
+          Kelengkapan pendukung untuk perakitan dan pemasangan Spring Clip kerangka greenhouse KENCANA yang kokoh dan presisi.
         </p>
       </div>
 

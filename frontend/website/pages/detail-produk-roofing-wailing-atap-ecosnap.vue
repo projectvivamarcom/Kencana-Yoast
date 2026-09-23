@@ -42,13 +42,13 @@ useHead({
     {
       name: 'description',
       content:
-        'Produk / Roofing & Walling / Atap / Ecosnap-445. Atap snap-lock interlocking modern dengan baut tak terlihat (concealed fixing) dan lebar praktis 445 mm. Solusi atap bebas bocor dan fasad minimalis dari KENCANA®.'
+        'Produk / Roofing & Walling / Atap / Ecosnap-445. Atap snap-lock interlocking modern dengan baut tak terlihat (concealed fixing) dan lebar praktis 445 mm. Solusi atap bebas bocor dan fasad minimalis dari KENCANA.'
     },
     { property: 'og:title', content: 'Detail Produk Ecosnap-445 - Kencana Ahlinya Baja Ringan' },
     {
       property: 'og:description',
       content:
-        'Atap standing seam snap-on arsitektural modern bebas sekrup luar dengan alur pengait fixing snap anti-bocor dari KENCANA®.'
+        'Atap standing seam snap-on arsitektural modern bebas sekrup luar dengan alur pengait fixing snap anti-bocor dari KENCANA.'
     },
     { property: 'og:image', content: '/assets/roofing-walling/atap/ecosnap.png' },
     { property: 'og:type', content: 'product' },

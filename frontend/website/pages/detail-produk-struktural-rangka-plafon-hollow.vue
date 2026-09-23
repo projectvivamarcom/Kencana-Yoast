@@ -49,7 +49,7 @@ useHead({
     {
       property: 'og:description',
       content:
-        'Hollow Plafon KENCANA® berprofil kaku dengan rusuk gelombang paten, tahan karat Zinium® G550, dan bebas lendut.'
+        'Hollow Plafon KENCANA berprofil kaku dengan rusuk gelombang paten, tahan karat Zinium® G550, dan bebas lendut.'
     },
     { property: 'og:image', content: '/assets/struktural/card-clean-hollow.png' },
     { property: 'og:type', content: 'product' },
@@ -84,7 +84,7 @@ useHead({
         <div class="w-full flex justify-center items-center py-2 sm:py-4">
           <img
             :src="productData.horizontalProductImage"
-            alt="Hollow Plafon KENCANA® Profil Rangka Batang Utama Penggantung Presisi"
+            alt="Hollow Plafon KENCANA Profil Rangka Batang Utama Penggantung Presisi"
             class="w-full max-w-2xl h-auto object-contain transition-transform duration-500 hover:scale-[1.02]"
             loading="eager"
           />
@@ -94,7 +94,7 @@ useHead({
         <div class="max-w-3xl mx-auto space-y-3 px-2">
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider text-red-600 bg-red-50 border border-red-100">
             <span class="w-1.5 h-1.5 rounded-full bg-red-600"></span>
-            KENCANA® CEILING &amp; SUSPENSION SYSTEMS
+            KENCANA CEILING &amp; SUSPENSION SYSTEMS
           </div>
 
           <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
@@ -117,7 +117,7 @@ useHead({
             Teknologi &amp; Anatomi Produk
           </span>
           <h3 class="text-lg sm:text-xl md:text-2xl font-extrabold text-slate-900 tracking-tight">
-            Keunggulan Struktur &amp; Desain Hollow Plafon KENCANA®
+            Keunggulan Struktur &amp; Desain Hollow Plafon KENCANA
           </h3>
         </div>
 
@@ -232,7 +232,7 @@ useHead({
         <RoofingFeatures
           :features="features"
           title="Fitur &amp; Keunggulan"
-          subtitle="Inovasi teknologi dan rancangan presisi Hollow Plafon KENCANA® memberikan kemudahan instalasi serta ketahanan plafon bebas lendut."
+          subtitle="Inovasi teknologi dan rancangan presisi Hollow Plafon KENCANA memberikan kemudahan instalasi serta ketahanan plafon bebas lendut."
         />
       </div>
 
@@ -259,7 +259,7 @@ useHead({
       <RoofingInstallation
         :steps="installationSteps"
         title="Panduan &amp; Petunjuk Instalasi"
-        subtitle="Ikuti panduan resmi teknisi KENCANA® untuk hasil perakitan rangka plafon yang presisi, kokoh, dan rapi sempurna."
+        subtitle="Ikuti panduan resmi teknisi KENCANA untuk hasil perakitan rangka plafon yang presisi, kokoh, dan rapi sempurna."
         safety-warning="Peringatan Teknis: Pasang kawat gantungan atau rod drat dengan jarak interval maksimal 120 cm untuk mencegah lendutan pada bentang plafon."
       />
     </main>
@@ -298,7 +298,7 @@ useHead({
     <TechnicalDrawingModal
       :is-open="isTechnicalDrawingOpen"
       :image-url="productData.technicalDrawingImage"
-      title="Gambar Teknis Hollow Plafon KENCANA®"
+      title="Gambar Teknis Hollow Plafon KENCANA"
       @close="closeTechnicalDrawing"
     />
   </div>

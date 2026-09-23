@@ -182,7 +182,7 @@ const testimonial = {
     </div>
   </div>
 </section>
-    <!-- 2. "Penghargaan produk KENCANA®" (5 Trophies Grid Display) -->
+    <!-- 2. "Penghargaan produk KENCANA" (5 Trophies Grid Display) -->
     <section class="py-16 sm:py-24 bg-white border-b border-slate-100">
       <div class="max-w-[1300px] mx-auto px-6 sm:px-10 lg:px-16 space-y-10 sm:space-y-12">
         <!-- Title: "Penghargaan produk" + Logo KENCANA (gambar) -->
@@ -192,7 +192,7 @@ const testimonial = {
           </h3>
           <img
             src="/assets/img/logokmb.png"
-            alt="KENCANA® Ahlinya Baja Ringan"
+            alt="KENCANA Ahlinya Baja Ringan"
             class="h-10 sm:h-12 lg:h-14 w-auto object-contain"
           />
         </div>

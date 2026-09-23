@@ -47,7 +47,7 @@ export const useKr10Product = () => {
 
   // Parameter specifications (pure HTML table)
   const specDetails: RoofingSpecDetail[] = [
-    { label: 'Nama Produk', value: 'KR-10 (760) KENCANA®' },
+    { label: 'Nama Produk', value: 'KR-10 (760) KENCANA' },
     { label: 'Bahan Material', value: 'Baja Lapis Seng Aluminium Zinium® SNI 4096:2007' },
     { label: 'Bentuk Profil', value: '10 Gelombang Trapesium Simetris dengan Alur Pengaman' },
     { label: 'Lebar Efektif', value: '760 mm' },
@@ -218,7 +218,7 @@ export const useKr10Product = () => {
     subCategory: 'Atap',
     subCategoryUrl: '/produk-roofing-wailling-atap',
     heroBgImage: '/assets/img/produk/hero-banner.webp',
-    introBadge: 'KENCANA® Multi-Rib Series',
+    introBadge: 'KENCANA Multi-Rib Series',
     introHeading: 'Solusi Atap 10 Gelombang Simetris untuk Bangunan Bentangan Lebar & Sudut Landai',
     introDescription:
       'Atap 10 gelombang (KR10) ini sesuai untuk bangunan dengan bentangan lebar dan sudut kemiringan landai. Atap KR9, KR10, dan KR12 dapat dipesan sesuai kebutuhan ukuran proyek sehingga lebih hemat material dan cepat dalam pemasangan. Dilengkapi alur pengaman yang menjadikan produk ini aman dari kebocoran.',

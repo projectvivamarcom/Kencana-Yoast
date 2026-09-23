@@ -45,13 +45,13 @@ useHead({
     {
       name: 'description',
       content:
-        'Shadow Line KENCANA® profil Z celah tali air perimeter plafon modern 10x10 mm, mencegah retak rambut sudutan dinding dan menghasilkan efek floating ceiling mewah.'
+        'Shadow Line KENCANA profil Z celah tali air perimeter plafon modern 10x10 mm, mencegah retak rambut sudutan dinding dan menghasilkan efek floating ceiling mewah.'
     },
     { property: 'og:title', content: 'Detail Produk Struktural / Rangka Plafon / Shadow Line - Kencana Ahlinya Baja Ringan' },
     {
       property: 'og:description',
       content:
-        'Shadow Line KENCANA® profil celah bayangan arsitektural 10x10 mm, baja Zinium® G550 anti karat, kokoh, dan rapi presisi.'
+        'Shadow Line KENCANA profil celah bayangan arsitektural 10x10 mm, baja Zinium® G550 anti karat, kokoh, dan rapi presisi.'
     },
     { property: 'og:image', content: '/assets/struktural/card-clean-shadow-line.png' },
     { property: 'og:type', content: 'product' },
@@ -86,7 +86,7 @@ useHead({
         <div class="w-full flex justify-center items-center py-2 sm:py-4">
           <img
             :src="productData.horizontalProductImage"
-            alt="Shadow Line KENCANA® Profil Celah Tali Air Perimeter Plafon Presisi"
+            alt="Shadow Line KENCANA Profil Celah Tali Air Perimeter Plafon Presisi"
             class="w-full max-w-2xl h-auto object-contain transition-transform duration-500 hover:scale-[1.02]"
             loading="eager"
           />
@@ -96,7 +96,7 @@ useHead({
         <div class="max-w-3xl mx-auto space-y-3 px-2">
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider text-red-600 bg-red-50 border border-red-100">
             <span class="w-1.5 h-1.5 rounded-full bg-red-600"></span>
-            KENCANA® ARCHITECTURAL SHADOW LINE SYSTEMS
+            KENCANA ARCHITECTURAL SHADOW LINE SYSTEMS
           </div>
 
           <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
@@ -119,7 +119,7 @@ useHead({
             Teknologi &amp; Anatomi Produk
           </span>
           <h3 class="text-lg sm:text-xl md:text-2xl font-extrabold text-slate-900 tracking-tight">
-            Keunggulan Struktur &amp; Desain Shadow Line KENCANA®
+            Keunggulan Struktur &amp; Desain Shadow Line KENCANA
           </h3>
         </div>
 
@@ -234,7 +234,7 @@ useHead({
         <RoofingFeatures
           :features="features"
           title="Fitur &amp; Keunggulan"
-          subtitle="Inovasi rancangan profil Z Shadow Line KENCANA® memberikan kemewahan celah tali air rapi sekaligus mencegah retak sudutan dinding."
+          subtitle="Inovasi rancangan profil Z Shadow Line KENCANA memberikan kemewahan celah tali air rapi sekaligus mencegah retak sudutan dinding."
         />
       </div>
 
@@ -261,7 +261,7 @@ useHead({
       <RoofingInstallation
         :steps="installationSteps"
         title="Panduan &amp; Petunjuk Instalasi"
-        subtitle="Ikuti panduan resmi teknisi KENCANA® untuk hasil perakitan aksen celah tali air perimeter yang presisi dan rapi sempurna."
+        subtitle="Ikuti panduan resmi teknisi KENCANA untuk hasil perakitan aksen celah tali air perimeter yang presisi dan rapi sempurna."
         safety-warning="Peringatan Teknis: Gunakan masking tape penutup saat proses pelapisan compound dan pengecatan agar celah tali air 10x10 mm tetap bersih dan rapi sempurna."
       />
     </main>
@@ -300,7 +300,7 @@ useHead({
     <TechnicalDrawingModal
       :is-open="isTechnicalDrawingOpen"
       :image-url="productData.technicalDrawingImage"
-      title="Gambar Teknis Shadow Line KENCANA®"
+      title="Gambar Teknis Shadow Line KENCANA"
       @close="closeTechnicalDrawing"
     />
   </div>

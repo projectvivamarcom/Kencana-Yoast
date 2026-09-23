@@ -189,7 +189,7 @@ export const usePipaGalvanisProduct = () => {
   ]
 
   const specDetails: RoofingSpecDetail[] = [
-    { label: 'Nama Produk', value: 'Pipa Hollow Galvanis KENCANA®' },
+    { label: 'Nama Produk', value: 'Pipa Hollow Galvanis KENCANA' },
     { label: 'Bahan Material', value: 'Galvanis (Z12)' },
     { label: 'SNI Bahan', value: 'SNI 07-2053-2006' },
     { label: 'Bentuk Profil', value: 'Kotak (Persegi) & Persegi Panjang (Square & Rectangular Tube)' },
@@ -434,7 +434,7 @@ export const usePipaGalvanisProduct = () => {
   const seoData = {
     title: 'Detail Produk Struktural / Pipa Galvanis - Kencana Ahlinya Baja Ringan',
     description:
-      'Pipa Hollow Galvanis KENCANA®. Pipa baja kotak dan persegi panjang berstandar SNI 07-2053-2006 berlapis Zinc Z12 tahan korosi untuk konstruksi kanopi, pagar minimalis, dan dekoratif.',
+      'Pipa Hollow Galvanis KENCANA. Pipa baja kotak dan persegi panjang berstandar SNI 07-2053-2006 berlapis Zinc Z12 tahan korosi untuk konstruksi kanopi, pagar minimalis, dan dekoratif.',
     ogImage: '/assets/struktural/10-pipa-galvanis.webp'
   }
 

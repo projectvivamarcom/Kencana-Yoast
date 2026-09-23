@@ -211,6 +211,7 @@ export const useCeilingProduct = () => {
     title: 'Ceiling 3D',
     category: 'Ceiling',
     parentCategory: 'Dekoratif',
+    heroBgImage: '/assets/img/ceil.png',
     tagline: 'Inovasi Plafon Baja Ringan Dekoratif untuk Estetika Arsitektur Modern',
     description:
       'Solusi plafon inovatif berstandar SNI yang menggabungkan durabilitas baja lapis paduan aluminium-seng dengan keindahan visual kontur 3 dimensi. Dirancang dengan presisi interlocking tanpa celah, memberikan perlindungan termal optimal, efisiensi instalasi, dan kemewahan arsitektural untuk bangunan residensial maupun komersial.',

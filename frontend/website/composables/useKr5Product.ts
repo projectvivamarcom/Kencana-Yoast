@@ -47,7 +47,7 @@ export const useKr5Product = () => {
 
   // Parameter specifications (pure HTML table)
   const specDetails: RoofingSpecDetail[] = [
-    { label: 'Nama Produk', value: 'KR-5 (750) KENCANA®' },
+    { label: 'Nama Produk', value: 'KR-5 (750) KENCANA' },
     { label: 'Bahan Material', value: 'Baja Lapis Seng Aluminium Zinium® SNI 4096:2007' },
     { label: 'Bentuk Profil', value: '5 Gelombang Trapesium Simetris dengan Alur Pengaman' },
     { label: 'Lebar Efektif', value: '750 mm' },
@@ -218,7 +218,7 @@ export const useKr5Product = () => {
     subCategory: 'Atap',
     subCategoryUrl: '/produk-roofing-wailling-atap',
     heroBgImage: '/assets/img/produk/hero-banner.webp',
-    introBadge: 'KENCANA® Flagship Series',
+    introBadge: 'KENCANA Flagship Series',
     introHeading: 'Solusi Atap 5 Gelombang Terpopuler dengan Alur Pengaman Anti Bocor Teruji',
     introDescription:
       'Atap KR-5 (750) hadir sebagai solusi atap baja ringan tahan karat dengan profil 5 gelombang trapesium simetris dan bidang antargelombang yang lebar untuk menyalurkan air hujan secara terarah. Dilengkapi sistem alur pengaman overlapping untuk mencegah kebocoran.',

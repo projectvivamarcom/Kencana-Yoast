@@ -161,7 +161,7 @@ useHead({
         <div class="w-full flex justify-center items-center py-2">
           <img
             :src="productInfo.horizontalProductImage"
-            alt="Bubble Insulation KENCANA®"
+            alt="Bubble Insulation KENCANA"
             class="w-full max-w-xl sm:max-w-2xl h-auto object-contain drop-shadow-xl transition-transform duration-500 hover:scale-[1.02]"
             loading="eager"
           />
@@ -171,7 +171,7 @@ useHead({
         <div class="max-w-3xl mx-auto space-y-3 px-2">
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider text-red-600 bg-red-50 border border-red-100">
             <span class="w-1.5 h-1.5 rounded-full bg-red-600"></span>
-            KENCANA® PENDUKUNG
+            KENCANA PENDUKUNG
           </div>
 
           <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight">
@@ -443,7 +443,7 @@ useHead({
             TABEL KOMPARASI TIPE
           </span>
           <h2 class="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
-            Pilihan Tipe Bubble Insulation KENCANA®
+            Pilihan Tipe Bubble Insulation KENCANA
           </h2>
           <p class="text-xs sm:text-sm text-slate-500 leading-relaxed">
             Perbandingan spesifikasi struktur laminasi, ukuran roll, dan aplikasi kebutuhan proyek Anda.
@@ -566,7 +566,7 @@ useHead({
             Panduan &amp; Tahapan Instalasi
           </h2>
           <p class="text-xs sm:text-sm text-slate-500 leading-relaxed">
-            Tahapan penggelaran dan penyambungan Bubble Insulation berstandar teknis KENCANA® untuk efisiensi pendinginan maksimal.
+            Tahapan penggelaran dan penyambungan Bubble Insulation berstandar teknis KENCANA untuk efisiensi pendinginan maksimal.
           </p>
         </div>
 
@@ -594,7 +594,7 @@ useHead({
         <div class="mt-8 p-4 rounded-xl bg-amber-50 border border-amber-200/80 flex items-start gap-3 max-w-3xl mx-auto">
           <ShieldAlert class="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
           <p class="text-xs text-amber-800 leading-relaxed">
-            <strong>Peringatan Teknis:</strong> Selalu berikan overlapping minimal 5–10 cm pada setiap sambungan lembaran dan rekatkan erat dengan Aluminium Foil Tape KENCANA® untuk mencegah kebocoran uap udara panas.
+            <strong>Peringatan Teknis:</strong> Selalu berikan overlapping minimal 5–10 cm pada setiap sambungan lembaran dan rekatkan erat dengan Aluminium Foil Tape KENCANA untuk mencegah kebocoran uap udara panas.
           </p>
         </div>
       </section>
@@ -634,7 +634,7 @@ useHead({
     <TechnicalDrawingModal
       :is-open="isTechnicalDrawingOpen"
       :image-url="productInfo.diagramImage"
-      title="Gambar Teknis Struktur Bubble Insulation KENCANA®"
+      title="Gambar Teknis Struktur Bubble Insulation KENCANA"
       @close="closeTechnicalDrawing"
     />
   </div>

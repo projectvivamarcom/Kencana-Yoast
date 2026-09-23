@@ -14,7 +14,7 @@ definePageMeta({
 
 const pageTitle = 'Sub Produk Roofing & Walling / Aksesoris - Kencana Ahlinya Baja Ringan'
 const pageDescription =
-  'Koleksi aksesoris atap dan dinding baja ringan KENCANA®. Ragam pilihan nok penutup bubungan (Nok Cropping, Nok Genteng, Nok Bulat, Nok Standar Segitiga, Nok Lengkung, Nok SPC) serta Turbin Ventilator ramah lingkungan.'
+  'Koleksi aksesoris atap dan dinding baja ringan KENCANA. Ragam pilihan nok penutup bubungan (Nok Cropping, Nok Genteng, Nok Bulat, Nok Standar Segitiga, Nok Lengkung, Nok SPC) serta Turbin Ventilator ramah lingkungan.'
 
 useHead({
   title: pageTitle,

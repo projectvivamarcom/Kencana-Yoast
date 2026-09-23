@@ -42,13 +42,13 @@ useHead({
     {
       name: 'description',
       content:
-        'Produk / Roofing & Walling / Aksesoris / Nok Bulat. Aksesori bubungan atap setengah lingkaran aerodinamis KENCANA®, melindungi bangunan dari debu, air hujan, dan terpaan angin badai.'
+        'Produk / Roofing & Walling / Aksesoris / Nok Bulat. Aksesori bubungan atap setengah lingkaran aerodinamis KENCANA, melindungi bangunan dari debu, air hujan, dan terpaan angin badai.'
     },
     { property: 'og:title', content: 'Detail Produk Nok Bulat - Kencana Ahlinya Baja Ringan' },
     {
       property: 'og:description',
       content:
-        'Nok Bulat KENCANA® menutup celah di puncak atap secara presisi, melindungi bangunan dari debu, air hujan, dan hewan kecil.'
+        'Nok Bulat KENCANA menutup celah di puncak atap secara presisi, melindungi bangunan dari debu, air hujan, dan hewan kecil.'
     },
     { property: 'og:image', content: '/assets/roofing-walling/aksesoris/nok-bulat.png' },
     { property: 'og:type', content: 'product' },

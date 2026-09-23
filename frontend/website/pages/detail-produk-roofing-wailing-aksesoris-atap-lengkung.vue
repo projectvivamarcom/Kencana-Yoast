@@ -48,7 +48,7 @@ useHead({
     {
       property: 'og:description',
       content:
-        'Nok Atap Lengkung KENCANA® menutup celah di puncak atap lengkung, melindungi bangunan dari debu, air hujan, dan hewan kecil.'
+        'Nok Atap Lengkung KENCANA menutup celah di puncak atap lengkung, melindungi bangunan dari debu, air hujan, dan hewan kecil.'
     },
     { property: 'og:image', content: '/assets/roofing-walling/aksesoris/nok-lengkung.png' },
     { property: 'og:type', content: 'product' },

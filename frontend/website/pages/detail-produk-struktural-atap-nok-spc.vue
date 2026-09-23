@@ -42,13 +42,13 @@ useHead({
     {
       name: 'description',
       content:
-        'Produk / Roofing & Walling / Aksesoris / Nok SPC. Aksesori penutup puncak bubungan atap trapesium kaku KENCANA®, melindungi bangunan dari debu, air hujan, dan hewan kecil.'
+        'Produk / Roofing & Walling / Aksesoris / Nok SPC. Aksesori penutup puncak bubungan atap trapesium kaku KENCANA, melindungi bangunan dari debu, air hujan, dan hewan kecil.'
     },
     { property: 'og:title', content: 'Detail Produk Nok SPC - Kencana Ahlinya Baja Ringan' },
     {
       property: 'og:description',
       content:
-        'Nok SPC KENCANA® menutup celah di puncak atap secara presisi, melindungi bangunan dari debu, air hujan, dan hewan kecil.'
+        'Nok SPC KENCANA menutup celah di puncak atap secara presisi, melindungi bangunan dari debu, air hujan, dan hewan kecil.'
     },
     { property: 'og:image', content: '/assets/roofing-walling/aksesoris/nok-spc.png' },
     { property: 'og:type', content: 'product' },

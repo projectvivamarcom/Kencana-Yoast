@@ -130,7 +130,7 @@ export const useLouvreProduct = () => {
     category: 'Dekoratif',
     parentCategory: 'Dekoratif',
     heroBgImage: '/images/products/louvre/Group-48096522-2-1-scaled.png',
-    introBadge: 'KENCANA® Architectural Louvre Series',
+    introBadge: 'KENCANA Architectural Louvre Series',
     introHeading: 'Sistem Kisi Jendela Baja Ringan Modern untuk Sirkulasi Udara & Cahaya Alami',
     introDescription:
       'Solusi kisi-kisi jendela inovatif berbahan baja lapis paduan aluminium-seng Zinium® G550 berstandar SNI. Dirancang secara presisi untuk mengoptimalkan ventilasi silang alami, mencegah tampias air hujan, dan menyempurnakan estetika fasad arsitektur kontemporer.',

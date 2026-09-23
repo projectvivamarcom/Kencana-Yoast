@@ -53,7 +53,7 @@ export const useKanalCProduct = () => {
       badge: 'Berstandar Nasional Indonesia',
       title: 'SNI Resmi – Ketebalan & Lapisan Terjamin',
       description:
-        'Kanal C KENCANA® diproduksi sesuai SNI 4096:2019 (BjLAS) dan SNI 8399:2017 (Rangka Baja Ringan). Setiap profil diuji kekuatan tarik di laboratorium terakreditasi. Ketebalan presisi #TidakTipuTipu — tidak ditipiskan untuk meraup keuntungan.',
+        'Kanal C KENCANA diproduksi sesuai SNI 4096:2019 (BjLAS) dan SNI 8399:2017 (Rangka Baja Ringan). Setiap profil diuji kekuatan tarik di laboratorium terakreditasi. Ketebalan presisi #TidakTipuTipu — tidak ditipiskan untuk meraup keuntungan.',
       image: '/assets/struktural/Group-48096767-scaled.png',
       imageAlt: 'Kanal C KENCANA SNI Berstandar'
     },
@@ -71,7 +71,7 @@ export const useKanalCProduct = () => {
       badge: 'Tahan Karat',
       title: 'Rusuk Pengaku – Lebih Kuat & Kokoh',
       description:
-        'Profil Kanal C KENCANA® dilengkapi rusuk pengaku emboss longitudinal yang mencegah tekuk puntir saat perakitan kuda-kuda. Material G550 dengan tegangan leleh minimum 5500 kg/cm² untuk daya pikul beban atap optimal.',
+        'Profil Kanal C KENCANA dilengkapi rusuk pengaku emboss longitudinal yang mencegah tekuk puntir saat perakitan kuda-kuda. Material G550 dengan tegangan leleh minimum 5500 kg/cm² untuk daya pikul beban atap optimal.',
       image: '/assets/struktural/detil-produk-kanal-c-1.webp',
       imageAlt: 'Kanal C Tahan Karat Rusuk Pengaku'
     }
@@ -103,7 +103,7 @@ export const useKanalCProduct = () => {
 
   // Complete Parameter specifications table
   const specDetails: RoofingSpecDetail[] = [
-    { label: 'Nama Produk', value: 'Kanal C (Truss) KENCANA®' },
+    { label: 'Nama Produk', value: 'Kanal C (Truss) KENCANA' },
     { label: 'Kategori Produk', value: 'Struktural / Rangka Baja Ringan / Rangka Atap' },
     { label: 'Bahan Baku', value: 'Zinium® G550 (Tegangan leleh minimum 5500 kg/cm²)' },
     { label: 'SNI Material', value: '4096:2019 (BjLAS) & SNI 8399:2017 (Rangka Baja Ringan)' },
@@ -113,7 +113,7 @@ export const useKanalCProduct = () => {
     { label: 'Lebar Efektif Profil', value: '30 cm / Profil C75 (75 mm) & Profil C80 (80 mm)' },
     { label: 'Tinggi Sayap (Flange)', value: '28 cm / Flens 30 – 35 mm & Bibir Lip 6 – 9 mm' },
     { label: 'Pilihan Ketebalan', value: '0.45 | 0.50 | 0.55 | 0.60 | 0.65 | 0.70 | 0.75 | 0.80 | 0.85 | 1.00 mm (#TidakTipuTipu)' },
-    { label: 'Fitur Penguat', value: 'Profil Memiliki Rusuk Pengaku Emboss KENCANA®' },
+    { label: 'Fitur Penguat', value: 'Profil Memiliki Rusuk Pengaku Emboss KENCANA' },
     { label: 'Perangkat Lunak Desain', value: 'Software Rekayasa MaxiCAD Kencana' },
     { label: 'Uji Laboratorium', value: 'Lolos Uji Tarik & Beban Uji Lab Terakreditasi' },
     { label: 'Aplikasi Utama', value: 'Kuda-kuda rangka atap baja ringan, batang tarik & tekan, tiang struktur, rangka partisi' }
@@ -220,7 +220,7 @@ export const useKanalCProduct = () => {
       ]
     },
     {
-      name: 'Reng Asimetris KENCANA®',
+      name: 'Reng Asimetris KENCANA',
       subtitle: 'Profil Dudukan Genteng Sudut Kunci Presisi',
       image: '/assets/struktural/prod-sub-reng-asimetris.webp',
       badge: 'Reng Match',
@@ -276,8 +276,8 @@ export const useKanalCProduct = () => {
     subCategoryUrl: '/produk-struktural-rangkaatap',
     heroBgImage: '/assets/struktural/Group-48096922.png',
     horizontalProductImage: '/assets/struktural/Group-48096767-scaled.png',
-    introBadge: 'KENCANA® STRUCTURAL SERIES — SNI 4096:2019 & SNI 8399:2017',
-    introHeading: 'Kanal C (Truss) KENCANA®',
+    introBadge: 'KENCANA STRUCTURAL SERIES — SNI 4096:2019 & SNI 8399:2017',
+    introHeading: 'Kanal C (Truss) KENCANA',
     introDescription:
       'Kanal C KENCANA hadir sebagai solusi rangka baja ringan bangunan dengan ketebalan pasti dan tahan terhadap karat. Produk ini umum digunakan untuk rangka atap dan kuda-kuda baja ringan.',
     sideImage: '/assets/struktural/prod-kanal-c-raw.png',

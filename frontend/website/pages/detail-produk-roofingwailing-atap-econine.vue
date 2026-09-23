@@ -42,13 +42,13 @@ useHead({
     {
       name: 'description',
       content:
-        'Produk / Roofing & Walling / Atap / Econine. Atap baja ringan 9 gelombang rapat dinamis berdaya tahan tinggi, tahan karat Zinium®, dan berpenampilan menawan dari KENCANA®.'
+        'Produk / Roofing & Walling / Atap / Econine. Atap baja ringan 9 gelombang rapat dinamis berdaya tahan tinggi, tahan karat Zinium®, dan berpenampilan menawan dari KENCANA.'
     },
     { property: 'og:title', content: 'Detail Produk Econine - Kencana Ahlinya Baja Ringan' },
     {
       property: 'og:description',
       content:
-        'Atap 9 gelombang rapat berdaya tahan tinggi dengan estetika rapi dan simetris dari KENCANA®.'
+        'Atap 9 gelombang rapat berdaya tahan tinggi dengan estetika rapi dan simetris dari KENCANA.'
     },
     { property: 'og:image', content: '/assets/roofing-walling/atap/econine.png' },
     { property: 'og:type', content: 'product' },

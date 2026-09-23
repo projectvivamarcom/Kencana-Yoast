@@ -88,7 +88,7 @@ const nextModel = () => {
         <!-- Left Column: Title & Description -->
         <div class="lg:col-span-6 text-left">
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#E31E24]/20 border border-[#E31E24]/40 text-[#ff6b6b] text-xs font-semibold uppercase tracking-wider mb-4">
-            KENCANA® Official Architectural
+            KENCANA Official Architectural
           </div>
           <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-tight mb-4 drop-shadow-sm">
             {{ title }}

@@ -11,7 +11,7 @@ const props = withDefaults(
     subtitle?: string
   }>(),
   {
-    title: 'Tipe & Model Pintu KENCANA®',
+    title: 'Tipe & Model Pintu KENCANA',
     subtitle: 'Pilihan varian model lengkap berbahan baja ringan Zinium® G550 dengan presisi dan estetika tinggi.',
     categories: () => [
       { id: 'all', label: 'Semua Model' }
@@ -47,7 +47,7 @@ const handleSelect = (modelId: string) => {
       <!-- Section Header -->
       <div class="text-center max-w-xl mx-auto space-y-2">
         <span class="text-[10px] sm:text-xs font-bold uppercase tracking-[0.15em] text-[#B3000B]">
-          Koleksi Resmi KENCANA®
+          Koleksi Resmi KENCANA
         </span>
         <h2 class="text-xl sm:text-2xl md:text-3xl font-bold text-slate-900 tracking-tight">
           {{ title }}

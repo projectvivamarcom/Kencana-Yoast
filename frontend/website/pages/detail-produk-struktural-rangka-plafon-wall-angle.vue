@@ -49,7 +49,7 @@ useHead({
     {
       property: 'og:description',
       content:
-        'Wall Angle KENCANA® profil siku penumpu tepi dinding keliling berdimensi presisi 20x20 mm, tahan karat Zinium® G550, dan rapi sempurna.'
+        'Wall Angle KENCANA profil siku penumpu tepi dinding keliling berdimensi presisi 20x20 mm, tahan karat Zinium® G550, dan rapi sempurna.'
     },
     { property: 'og:image', content: '/assets/struktural/card-clean-wall-angle.png' },
     { property: 'og:type', content: 'product' },
@@ -84,7 +84,7 @@ useHead({
         <div class="w-full flex justify-center items-center py-2 sm:py-4">
           <img
             :src="productData.horizontalProductImage"
-            alt="Wall Angle KENCANA® Siku Penumpu Tepi Dinding Plafon Presisi"
+            alt="Wall Angle KENCANA Siku Penumpu Tepi Dinding Plafon Presisi"
             class="w-full max-w-2xl h-auto object-contain transition-transform duration-500 hover:scale-[1.02]"
             loading="eager"
           />
@@ -94,7 +94,7 @@ useHead({
         <div class="max-w-3xl mx-auto space-y-3 px-2">
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider text-red-600 bg-red-50 border border-red-100">
             <span class="w-1.5 h-1.5 rounded-full bg-red-600"></span>
-            KENCANA® PERIMETER CEILING SYSTEMS
+            KENCANA PERIMETER CEILING SYSTEMS
           </div>
 
           <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
@@ -117,7 +117,7 @@ useHead({
             Teknologi &amp; Anatomi Produk
           </span>
           <h3 class="text-lg sm:text-xl md:text-2xl font-extrabold text-slate-900 tracking-tight">
-            Keunggulan Struktur &amp; Desain Wall Angle KENCANA®
+            Keunggulan Struktur &amp; Desain Wall Angle KENCANA
           </h3>
         </div>
 
@@ -232,7 +232,7 @@ useHead({
         <RoofingFeatures
           :features="features"
           title="Fitur &amp; Keunggulan"
-          subtitle="Inovasi teknologi dan rancangan presisi Wall Angle KENCANA® memberikan kemudahan perakitan serta kelurusan garis keliling ruangan yang rapi."
+          subtitle="Inovasi teknologi dan rancangan presisi Wall Angle KENCANA memberikan kemudahan perakitan serta kelurusan garis keliling ruangan yang rapi."
         />
       </div>
 
@@ -259,7 +259,7 @@ useHead({
       <RoofingInstallation
         :steps="installationSteps"
         title="Panduan &amp; Petunjuk Instalasi"
-        subtitle="Ikuti panduan resmi teknisi KENCANA® untuk hasil perakitan rangka perimeter dinding yang presisi, kokoh, dan rapi sempurna."
+        subtitle="Ikuti panduan resmi teknisi KENCANA untuk hasil perakitan rangka perimeter dinding yang presisi, kokoh, dan rapi sempurna."
         safety-warning="Peringatan Teknis: Gunakan paku beton atau sekrup fischer dengan jarak interval maksimum 50 cm untuk memastikan Wall Angle tertambat kuat ke dinding pasangan bata."
       />
     </main>
@@ -298,7 +298,7 @@ useHead({
     <TechnicalDrawingModal
       :is-open="isTechnicalDrawingOpen"
       :image-url="productData.technicalDrawingImage"
-      title="Gambar Teknis Wall Angle KENCANA®"
+      title="Gambar Teknis Wall Angle KENCANA"
       @close="closeTechnicalDrawing"
     />
   </div>

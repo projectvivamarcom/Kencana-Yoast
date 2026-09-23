@@ -42,13 +42,13 @@ useHead({
     {
       name: 'description',
       content:
-        'Produk / Roofing & Walling / Atap / KR-5 (750). Solusi atap 5 gelombang terpopuler dengan alur pengaman anti-bocor, presisi roll-forming SNI Zinium®, dan bidang aliran air lebih lebar dari KENCANA®.'
+        'Produk / Roofing & Walling / Atap / KR-5 (750). Solusi atap 5 gelombang terpopuler dengan alur pengaman anti-bocor, presisi roll-forming SNI Zinium®, dan bidang aliran air lebih lebar dari KENCANA.'
     },
     { property: 'og:title', content: 'Detail Produk KR-5 (750) - Kencana Ahlinya Baja Ringan' },
     {
       property: 'og:description',
       content:
-        'Profil atap 5 gelombang trapesium simetris dengan alur pengaman anti bocor teruji dari KENCANA®.'
+        'Profil atap 5 gelombang trapesium simetris dengan alur pengaman anti bocor teruji dari KENCANA.'
     },
     { property: 'og:image', content: '/assets/roofing-walling/atap/kr5.png' },
     { property: 'og:type', content: 'product' },

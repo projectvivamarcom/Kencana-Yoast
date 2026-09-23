@@ -177,15 +177,15 @@ export const useRoofingAksesorisProducts = () => {
   ]
 
   const projectBanner = {
-    title: 'Referensi Proyek & Aplikasi Aksesoris KENCANA®',
+    title: 'Referensi Proyek & Aplikasi Aksesoris KENCANA',
     tagline: 'PORTOFOLIO & INSPIRASI ARSITEKTUR',
-    description: 'Eksplorasi ragam implementasi nok dan turbin ventilator KENCANA® pada berbagai kompleks perumahan modern, pergudangan, hingga gedung komersial di penjuru Indonesia.',
+    description: 'Eksplorasi ragam implementasi nok dan turbin ventilator KENCANA pada berbagai kompleks perumahan modern, pergudangan, hingga gedung komersial di penjuru Indonesia.',
     image: '/assets/roofing-walling/atap/Mask-group-1.png',
     href: '/proyek'
   }
 
   const preFooterBanner = {
-    title: 'Membangun Negeri Bersama KENCANA®',
+    title: 'Membangun Negeri Bersama KENCANA',
     image: '/assets/roofing-walling/atap/Group-48096489.png',
     alt: 'Membangun Negeri Bersama KENCANA'
   }

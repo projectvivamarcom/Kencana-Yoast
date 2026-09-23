@@ -51,7 +51,7 @@ useHead({
     {
       property: 'og:description',
       content:
-        'Wire Mesh KENCANA® jaring kawat baja las mutu tinggi U-50 berstandar SNI 07-0663-1995, hemat waktu perakitan hingga 50%, kuat dan anti retak susut.'
+        'Wire Mesh KENCANA jaring kawat baja las mutu tinggi U-50 berstandar SNI 07-0663-1995, hemat waktu perakitan hingga 50%, kuat dan anti retak susut.'
     },
     { property: 'og:image', content: '/assets/struktural/card-clean-wiremesh.png' },
     { property: 'og:type', content: 'product' },
@@ -86,7 +86,7 @@ useHead({
         <div class="w-full flex justify-center items-center py-2 sm:py-4">
           <img
             :src="productData.horizontalProductImage"
-            alt="Wire Mesh KENCANA® Jaring Baja Las Tulangan Pelat Beton SNI"
+            alt="Wire Mesh KENCANA Jaring Baja Las Tulangan Pelat Beton SNI"
             class="w-full max-w-2xl h-auto object-contain transition-transform duration-500 hover:scale-[1.02]"
             loading="eager"
           />
@@ -96,7 +96,7 @@ useHead({
         <div class="max-w-3xl mx-auto space-y-3 px-2">
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider text-red-600 bg-red-50 border border-red-100">
             <span class="w-1.5 h-1.5 rounded-full bg-red-600"></span>
-            KENCANA® STRUKTURAL DECKING
+            KENCANA STRUKTURAL DECKING
           </div>
 
           <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
@@ -125,7 +125,7 @@ useHead({
             Teknologi &amp; Anatomi Produk
           </span>
           <h3 class="text-lg sm:text-xl md:text-2xl font-extrabold text-slate-900 tracking-tight">
-            Keunggulan Struktur &amp; Desain Wire Mesh KENCANA®
+            Keunggulan Struktur &amp; Desain Wire Mesh KENCANA
           </h3>
         </div>
 
@@ -243,7 +243,7 @@ useHead({
         <RoofingFeatures
           :features="features"
           title="Fitur &amp; Keunggulan"
-          subtitle="Inovasi jaring kawat baja las elektrik Wire Mesh KENCANA® memberikan kemudahan perakitan tulangan pelat lantai, kekuatan tarik tinggi, dan mencegah retak susut beton."
+          subtitle="Inovasi jaring kawat baja las elektrik Wire Mesh KENCANA memberikan kemudahan perakitan tulangan pelat lantai, kekuatan tarik tinggi, dan mencegah retak susut beton."
         />
       </div>
 
@@ -270,7 +270,7 @@ useHead({
       <RoofingInstallation
         :steps="installationSteps"
         title="Panduan &amp; Petunjuk Instalasi"
-        subtitle="Ikuti panduan resmi teknisi KENCANA® untuk pemasangan jaring kawat baja Wire Mesh pada pelat lantai komposit yang kokoh dan aman."
+        subtitle="Ikuti panduan resmi teknisi KENCANA untuk pemasangan jaring kawat baja Wire Mesh pada pelat lantai komposit yang kokoh dan aman."
         safety-warning="Peringatan Teknis: Gunakan beton tahu (spacer) setinggi 2-3 cm untuk menjaga elevasi wire mesh agar berada tepat di posisi selimut beton dan tidak terinjak menempel ke dasar plat."
       />
     </main>
@@ -309,7 +309,7 @@ useHead({
     <TechnicalDrawingModal
       :is-open="isTechnicalDrawingOpen"
       :image-url="productData.technicalDrawingImage"
-      title="Gambar Teknis Wire Mesh KENCANA®"
+      title="Gambar Teknis Wire Mesh KENCANA"
       @close="closeTechnicalDrawing"
     />
   </div>

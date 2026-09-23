@@ -88,7 +88,7 @@ export const useStrukturalProducts = () => {
     title: 'Referensi Proyek',
     tagline: 'Portofolio & Ketangguhan Struktur',
     description:
-      'Eksplorasi ragam implementasi sistem baja struktural KENCANA® pada berbagai kawasan perumahan modern, fasilitas komersial, gedung perkantoran, hingga pergudangan industri di seluruh Indonesia.',
+      'Eksplorasi ragam implementasi sistem baja struktural KENCANA pada berbagai kawasan perumahan modern, fasilitas komersial, gedung perkantoran, hingga pergudangan industri di seluruh Indonesia.',
     href: '/proyek-kencana',
     image: '/assets/struktural/banner-ref-proyek.png',
     alt: 'Referensi Proyek Struktural Kencana'
@@ -130,7 +130,7 @@ export const useStrukturalProducts = () => {
   const seoData = {
     title: 'Produk Struktural - Kencana Ahlinya Baja Ringan',
     description:
-      'Koleksi produk baja struktural berstandar SNI dari KENCANA®. Rangka atap baja ringan truss, rangka baja berat, rangka partisi metal stud, rangka hollow plafon, struktural floor decking, dan pipa galvanis.',
+      'Koleksi produk baja struktural berstandar SNI dari KENCANA. Rangka atap baja ringan truss, rangka baja berat, rangka partisi metal stud, rangka hollow plafon, struktural floor decking, dan pipa galvanis.',
     ogImage: '/assets/struktural/prod-rangka-atap.webp'
   }
 

@@ -61,7 +61,7 @@ export const useRoofingWallingProducts = () => {
     title: 'Referensi Proyek',
     tagline: 'Portofolio & Inspirasi Arsitektur',
     description:
-      'Eksplorasi ragam implementasi produk Roofing & Walling KENCANA® pada berbagai proyek residensial, fasilitas komersial, pergudangan, hingga kawasan industri terkemuka di seluruh Indonesia.',
+      'Eksplorasi ragam implementasi produk Roofing & Walling KENCANA pada berbagai proyek residensial, fasilitas komersial, pergudangan, hingga kawasan industri terkemuka di seluruh Indonesia.',
     href: '/proyek-kencana',
     image: '/assets/roofing-walling/Mask-group-1.png',
     alt: 'Referensi Proyek Roofing & Walling Kencana'
@@ -123,7 +123,7 @@ export const useRoofingWallingProducts = () => {
   const seoData = {
     title: 'Produk Roofing & Walling - Kencana Ahlinya Baja Ringan',
     description:
-      'Solusi penutup atap, genteng metal, dan aksesoris dinding berkualitas tinggi dari KENCANA®. Kuat, tahan karat, anti bocor, dan dirancang untuk iklim tropis Indonesia.',
+      'Solusi penutup atap, genteng metal, dan aksesoris dinding berkualitas tinggi dari KENCANA. Kuat, tahan karat, anti bocor, dan dirancang untuk iklim tropis Indonesia.',
     ogImage: '/assets/roofing-walling/Group-48096732.png'
   }
 

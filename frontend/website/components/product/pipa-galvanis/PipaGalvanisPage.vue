@@ -76,7 +76,7 @@ const showVariantDrawing = (drawingUrl: string) => {
         <div class="w-full flex justify-center items-center py-2">
           <img
             :src="productData.horizontalProductImage"
-            alt="Pipa Hollow Galvanis KENCANA®"
+            alt="Pipa Hollow Galvanis KENCANA"
             class="w-full max-w-xl h-auto object-contain transition-transform duration-500 hover:scale-[1.02]"
             loading="eager"
           />
@@ -86,7 +86,7 @@ const showVariantDrawing = (drawingUrl: string) => {
         <div class="max-w-3xl mx-auto space-y-3 px-2">
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider text-red-600 bg-red-50 border border-red-100">
             <span class="w-1.5 h-1.5 rounded-full bg-red-600"></span>
-            KENCANA® STRUKTURAL
+            KENCANA STRUKTURAL
           </div>
 
           <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight">
@@ -203,7 +203,7 @@ const showVariantDrawing = (drawingUrl: string) => {
         <RoofingFeatures
           :features="features"
           title="Fitur &amp; Keunggulan"
-          subtitle="Pipa Hollow Galvanis KENCANA® diproduksi dengan presisi tinggi dan lapisan zinc Z12 untuk ketahanan korosi optimal dan estetika struktur modern."
+          subtitle="Pipa Hollow Galvanis KENCANA diproduksi dengan presisi tinggi dan lapisan zinc Z12 untuk ketahanan korosi optimal dan estetika struktur modern."
         />
       </div>
 
@@ -228,7 +228,7 @@ const showVariantDrawing = (drawingUrl: string) => {
       <RoofingInstallation
         :steps="installationSteps"
         title="Panduan &amp; Petunjuk Instalasi"
-        subtitle="Ikuti panduan teknisi resmi KENCANA® untuk pengerjaan fabrikasi, pemotongan, dan pengelasan pipa hollow galvanis yang kokoh dan tahan karat."
+        subtitle="Ikuti panduan teknisi resmi KENCANA untuk pengerjaan fabrikasi, pemotongan, dan pengelasan pipa hollow galvanis yang kokoh dan tahan karat."
         safety-warning="Peringatan Teknis: Gunakan kacamata las, sarung tangan kulit, dan masker saat proses pemotongan dan pengelasan. Selalu semprotkan cat zinc cold galvanize pada area sambungan las untuk menjaga ketahanan anti karat."
       />
     </main>
@@ -267,7 +267,7 @@ const showVariantDrawing = (drawingUrl: string) => {
     <TechnicalDrawingModal
       :is-open="isTechnicalDrawingOpen"
       :image-url="selectedDrawingImage"
-      title="Gambar Teknis Pipa Hollow Galvanis KENCANA®"
+      title="Gambar Teknis Pipa Hollow Galvanis KENCANA"
       @close="closeTechnicalDrawing"
     />
   </div>

@@ -69,7 +69,7 @@ const subscribe = () => {
               Kantor Pusat
             </h3>
             <div class="space-y-1.5 text-white/95">
-              <p class="font-semibold text-white">PT Kencana Maju Bersama</p>
+              <p class="font-semibold text-white">PT <strong class="font-bold">KENCANA</strong> Maju Bersama</p>
               <div class="flex items-start space-x-2 pt-0.5">
                 <MapPin class="w-3.5 h-3.5 mt-0.5 shrink-0" />
                 <a href="https://www.google.com/maps/place/Gedung+KENCANA/@-7.2459844,112.7341673,17z/data=!4m15!1m8!3m7!1s0x2dd7f96f81e616a1:0x578107d6bd84db1!2sGedung+KENCANA!8m2!3d-7.2459844!4d112.7367422!10e1!16s%2Fg%2F11pb1rsskq!3m5!1s0x2dd7f96f81e616a1:0x578107d6bd84db1!8m2!3d-7.2459844!4d112.7367422!16s%2Fg%2F11pb1rsskq?entry=ttu&g_ep=EgoyMDI2MDkwMi4wIKXMDSoASAFQAw%3D%3D" target="_blank" class="hover:underline font-medium">
@@ -161,31 +161,16 @@ const subscribe = () => {
             </ul>
           </div>
 
-          <!-- Col 4: Lainnya & Kencana Store House Icon -->
+          <!-- Col 4: Lainnya -->
           <div class="space-y-3.5">
             <h3 class="text-sm sm:text-base font-bold text-white tracking-wide">
               Lainnya
             </h3>
             <ul class="space-y-2 text-white/95">
               <li><NuxtLink to="/#faqs" class="hover:underline">FAQs</NuxtLink></li>
-              <li>Belanja sekarang di</li>
+              <li><NuxtLink to="/branches" class="hover:underline">Jaringan Depo &amp; Cabang</NuxtLink></li>
+              <li><NuxtLink to="/contact" class="hover:underline">Kontak Hallo KENCANA</NuxtLink></li>
             </ul>
-
-            <!-- Kencana Store Logo -->
-            <div class="pt-1">
-              <a 
-                href="https://kencanaindonesia.co.id/kencana-store" 
-                target="_blank" 
-                rel="noopener noreferrer"
-                class="inline-block hover:opacity-90 transition-opacity"
-              >
-                <img 
-                  src="/assets/img/Kencana-Store-1-1.png.webp" 
-                  alt="KENCANA STORE" 
-                  class="h-16 sm:h-20 w-auto object-contain"
-                />
-              </a>
-            </div>
           </div>
         </div>
       </div>
@@ -195,10 +180,10 @@ const subscribe = () => {
     <div class="bg-black text-white/90 py-4 px-6 sm:px-10 lg:px-16 text-xs select-none">
       <div class="max-w-[1300px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
         <div>
-          Copyright © 2025 <strong class="text-white font-bold">KENCANA®</strong>, All rights reserved.
+          Copyright © 2025 <strong class="text-white font-bold">KENCANA</strong>, All rights reserved.
         </div>
         <div class="flex items-center space-x-4 sm:space-x-6">
-          <NuxtLink to="/contact" class="hover:text-white transition-colors">Customer Service</NuxtLink>
+          <NuxtLink to="/contact" class="hover:text-white transition-colors">Hallo KENCANA</NuxtLink>
           <a href="#" @click.prevent class="hover:text-white transition-colors">Terms &amp; Conditions</a>
           <a href="#" @click.prevent class="hover:text-white transition-colors">Privacy Policy</a>
         </div>

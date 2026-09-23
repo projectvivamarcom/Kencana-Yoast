@@ -284,7 +284,7 @@ export function usePintuKMProduct() {
 
   const installationSteps = [
     'Ukur kesikuan dinding kamar mandi dan pastikan kemiringan lantai pas',
-    'Pasang kusen baja anti karat KENCANA® dengan seal peredam air',
+    'Pasang kusen baja anti karat KENCANA dengan seal peredam air',
     'Pasang engsel stainless steel SUS 304 pada kusen dan daun pintu',
     'Pasang daun pintu, handle thumbturn darurat, dan tes kelancaran sirkulasi'
   ]

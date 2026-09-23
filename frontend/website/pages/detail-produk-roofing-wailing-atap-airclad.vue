@@ -42,13 +42,13 @@ useHead({
     {
       name: 'description',
       content:
-        'Produk / Roofing & Walling / Atap / Airclad. Dinding metal ventilasi fasad pelindung bangunan dari cuaca ekstrem dan memperindah estetika modern dari KENCANA®.'
+        'Produk / Roofing & Walling / Atap / Airclad. Dinding metal ventilasi fasad pelindung bangunan dari cuaca ekstrem dan memperindah estetika modern dari KENCANA.'
     },
     { property: 'og:title', content: 'Detail Produk Airclad - Kencana Ahlinya Baja Ringan' },
     {
       property: 'og:description',
       content:
-        'Dinding metal ventilasi arsitektural pelindung dinding eksterior dan sirkulasi alami dari KENCANA®.'
+        'Dinding metal ventilasi arsitektural pelindung dinding eksterior dan sirkulasi alami dari KENCANA.'
     },
     { property: 'og:image', content: '/assets/roofing-walling/atap/airclad.png' },
     { property: 'og:type', content: 'product' },

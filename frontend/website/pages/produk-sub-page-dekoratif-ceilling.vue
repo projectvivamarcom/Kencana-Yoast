@@ -40,7 +40,7 @@ useHead({
       content:
         'Solusi plafon inovatif dengan permukaan bergelombang yang menciptakan efek visual 3D yang modern dan elegan dari KENCANA.'
     },
-    { property: 'og:image', content: '/assets/img/detil-produk-ceiling-3d.webp' },
+    { property: 'og:image', content: '/assets/img/ceil.png' },
     { property: 'og:type', content: 'product' }
   ],
   script: [
@@ -59,6 +59,7 @@ useHead({
       :title="productData.title"
       :category="productData.category"
       :parent-category="productData.parentCategory"
+      :bg-image="productData.heroBgImage || '/assets/img/ceil.png'"
     />
 
     <!-- 2. Tagline, Description & High-Res Product Visual -->

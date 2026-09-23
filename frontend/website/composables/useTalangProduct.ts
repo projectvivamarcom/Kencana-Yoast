@@ -194,7 +194,7 @@ export const useTalangProduct = () => {
   const seoData = {
     title: 'Detail Produk Pendukung / Talang - Kencana Ahlinya Baja Ringan',
     description:
-      'Talang System KENCANA® berbahan Zinium® G300 anti karat: saluran pembuangan air hujan atap lengkap dengan pipa downpipe, elbow, support, dan hanger berstandar SNI.',
+      'Talang System KENCANA berbahan Zinium® G300 anti karat: saluran pembuangan air hujan atap lengkap dengan pipa downpipe, elbow, support, dan hanger berstandar SNI.',
     ogImage: '/assets/pendukung/talang-3.png'
   }
 

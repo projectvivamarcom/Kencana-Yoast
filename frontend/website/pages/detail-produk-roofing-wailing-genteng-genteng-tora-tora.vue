@@ -42,13 +42,13 @@ useHead({
     {
       name: 'description',
       content:
-        'Produk / Roofing & Walling / Genteng / Genteng Tora - Tora. Genteng metal inovatif profil cekungan ekstra besar 25 mm daya alir air maksimal dari KENCANA®.'
+        'Produk / Roofing & Walling / Genteng / Genteng Tora - Tora. Genteng metal inovatif profil cekungan ekstra besar 25 mm daya alir air maksimal dari KENCANA.'
     },
     { property: 'og:title', content: 'Detail Produk Genteng Tora - Tora - Kencana Ahlinya Baja Ringan' },
     {
       property: 'og:description',
       content:
-        'Genteng metal cekungan ekstra dalam 25 mm dengan kuncian interlocking tahan angin badai dari KENCANA®.'
+        'Genteng metal cekungan ekstra dalam 25 mm dengan kuncian interlocking tahan angin badai dari KENCANA.'
     },
     { property: 'og:image', content: '/assets/roofing-walling/genteng/genteng-toratora.png' },
     { property: 'og:type', content: 'product' },

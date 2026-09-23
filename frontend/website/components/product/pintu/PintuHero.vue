@@ -51,7 +51,7 @@ const scrollTo = (id: string) => {
         <div class="lg:col-span-7 space-y-6 sm:space-y-8">
           <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider text-red-400 bg-red-950/80 border border-red-800/60">
             <span class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span>
-            KENCANA® Architectural Door Collection
+            KENCANA Architectural Door Collection
           </div>
 
           <h1 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-[1.15]">

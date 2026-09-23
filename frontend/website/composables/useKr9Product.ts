@@ -47,7 +47,7 @@ export const useKr9Product = () => {
 
   // Parameter specifications (pure HTML table)
   const specDetails: RoofingSpecDetail[] = [
-    { label: 'Nama Produk', value: 'KR-9 (680) KENCANA®' },
+    { label: 'Nama Produk', value: 'KR-9 (680) KENCANA' },
     { label: 'Bahan Material', value: 'Baja Lapis Seng Aluminium Zinium® SNI 4096:2007' },
     { label: 'Bentuk Profil', value: '9 Gelombang Trapesium Rapat Simetris' },
     { label: 'Lebar Efektif', value: '680 mm' },
@@ -234,7 +234,7 @@ export const useKr9Product = () => {
     subCategory: 'Atap',
     subCategoryUrl: '/produk-roofing-wailling-atap',
     heroBgImage: '/assets/img/produk/hero-banner.webp',
-    introBadge: 'KENCANA® Multi-Rib Series',
+    introBadge: 'KENCANA Multi-Rib Series',
     introHeading: 'Solusi Atap 9 Gelombang Rapat untuk Distribusi Aliran Air Hujan Optimal',
     introDescription:
       'Atap KR-9 (680) hadir sebagai solusi atap baja ringan tahan karat dengan profil sembilan gelombang yang lebih rapat untuk membagi aliran air hujan ke lebih banyak jalur. Dilengkapi alur pengaman pada sambungan overlapping, menjadikan produk ini aman dari risiko kebocoran.',

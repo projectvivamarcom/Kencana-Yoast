@@ -47,7 +47,7 @@ export const useEcosnapProduct = () => {
 
   // Parameter specifications (pure HTML table)
   const specDetails: RoofingSpecDetail[] = [
-    { label: 'Nama Produk', value: 'Ecosnap-445 (Fixing Snap) KENCANA®' },
+    { label: 'Nama Produk', value: 'Ecosnap-445 (Fixing Snap) KENCANA' },
     { label: 'Bahan Material', value: 'Baja Lapis Seng Aluminium Zinium® SNI 4096:2007' },
     { label: 'Tipe Sambungan', value: 'Snap-Lock Interlocking (Klip Tersembunyi Bebas Sekrup)' },
     { label: 'Lebar Efektif', value: '445 mm (Kompak Di Bawah 0.5 Meter)' },
@@ -231,7 +231,7 @@ export const useEcosnapProduct = () => {
     subCategory: 'Atap',
     subCategoryUrl: '/produk-roofing-wailling-atap',
     heroBgImage: '/assets/img/produk/hero-banner.webp',
-    introBadge: 'KENCANA® Architectural Standing Seam Series',
+    introBadge: 'KENCANA Architectural Standing Seam Series',
     introHeading: 'Atap Snap-Lock Interlocking Bebas Sekrup Luar dengan Estetika Minimalis Modern',
     introDescription:
       'Ecosnap dirancang dengan profil gelombang sayap inovatif yang berfungsi sebagai pengait presisi ke fixing snap dan lembaran atap berikutnya. Dengan lebar kompak tidak sampai setengah meter (445 mm), atap ini sangat praktis dan cepat dipasang. Sistem fixing snap tersembunyi memastikan permukaan luar bebas dari lubang sekrup, menghasilkan tampilan garis vertikal modern yang rapi sekaligus perlindungan 100% anti-bocor.',

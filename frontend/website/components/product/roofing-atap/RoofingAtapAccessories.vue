@@ -25,7 +25,7 @@ const generalAccessories = [
     badge: 'Ruspert Coating'
   },
   {
-    name: 'KENCANA® Bubble Insulation',
+    name: 'KENCANA Bubble Insulation',
     category: 'Insulasi Thermal & Akustik',
     description: 'Peredam radiasi panas matahari dengan reflective double foil dan gelembung udara untuk menjaga suhu ruangan sejuk serta meredam suara hujan.',
     image: '/assets/pendukung/insulasi_hub_card.webp',
@@ -56,7 +56,7 @@ const generalAccessories = [
           Produk &amp; Aksesoris Penunjang
         </h2>
         <p class="text-sm sm:text-base text-slate-600">
-          Lengkapi pemasangan {{ productTitle }} dengan komponen orisinal KENCANA® untuk menjamin kekedapan, estetika, dan ketahanan atap secara menyeluruh.
+          Lengkapi pemasangan {{ productTitle }} dengan komponen orisinal KENCANA untuk menjamin kekedapan, estetika, dan ketahanan atap secara menyeluruh.
         </p>
       </div>
 

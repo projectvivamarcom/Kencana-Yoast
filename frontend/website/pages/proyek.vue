@@ -187,7 +187,7 @@ onUnmounted(() => {
 
         <!-- Judul "Berita" — di tengah -->
         <h1 class="relative z-10 text-4xl xs:text-5xl sm:text-6xl lg:text-7xl font-extrabold text-white tracking-tight drop-shadow-lg text-center">
-          Proyek KENCANA®
+          Proyek KENCANA
         </h1>
 
         <!-- Subjudul -->

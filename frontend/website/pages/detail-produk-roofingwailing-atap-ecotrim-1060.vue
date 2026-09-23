@@ -42,13 +42,13 @@ useHead({
     {
       name: 'description',
       content:
-        'Produk / Roofing & Walling / Atap / Ecotrim-1060. Inovasi atap 5 gelombang trapesium ekstra lebar 1.060 mm dengan profil kaku anti penyok dan sistem overlapping saling mengunci dari KENCANA®.'
+        'Produk / Roofing & Walling / Atap / Ecotrim-1060. Inovasi atap 5 gelombang trapesium ekstra lebar 1.060 mm dengan profil kaku anti penyok dan sistem overlapping saling mengunci dari KENCANA.'
     },
     { property: 'og:title', content: 'Detail Produk Ecotrim-1060 - Kencana Ahlinya Baja Ringan' },
     {
       property: 'og:description',
       content:
-        'Atap 5 gelombang ekstra lebar 1060 mm yang tidak mudah penyok, kedap air, dan multifungsi untuk atap maupun wall cladding dari KENCANA®.'
+        'Atap 5 gelombang ekstra lebar 1060 mm yang tidak mudah penyok, kedap air, dan multifungsi untuk atap maupun wall cladding dari KENCANA.'
     },
     { property: 'og:image', content: '/assets/roofing-walling/atap/ecotrim.png' },
     { property: 'og:type', content: 'product' },

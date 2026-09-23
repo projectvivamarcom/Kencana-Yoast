@@ -47,7 +47,7 @@ export const useEcospanProduct = () => {
 
   // Parameter specifications (pure HTML table)
   const specDetails: RoofingSpecDetail[] = [
-    { label: 'Nama Produk', value: 'Ecospan (750 & 1000) KENCANA®' },
+    { label: 'Nama Produk', value: 'Ecospan (750 & 1000) KENCANA' },
     { label: 'Bahan Material', value: 'Baja Lapis Seng Aluminium Zinium® SNI 4096:2007' },
     { label: 'Bentuk Profil', value: 'Trapesium Bentang Lebar dengan Alur Kapiler Overlap' },
     { label: 'Lebar Efektif', value: '750 mm (Ecospan 750) & 1.000 mm (Ecospan 1000)' },
@@ -248,7 +248,7 @@ export const useEcospanProduct = () => {
     subCategory: 'Atap',
     subCategoryUrl: '/produk-roofing-wailling-atap',
     heroBgImage: '/assets/img/produk/hero-banner.webp',
-    introBadge: 'KENCANA® Wide Span Rib Series',
+    introBadge: 'KENCANA Wide Span Rib Series',
     introHeading: 'Solusi Atap Bentang Lebar dengan Alur Pengaman Kapiler Anti-Bocor & Fleksibilitas Lengkung',
     introDescription:
       'Ecospan hadir sebagai jawaban atap baja ringan trapesium modern untuk bangunan berbidang luas dan sudut kemiringan landai. Didesain dengan pilihan lebar efektif 750 mm dan 1000 mm, Ecospan mempercepat waktu pemasangan dan menghemat rangka gording. Dilengkapi alur pengaman anti bocor kapiler serta kemampuan khusus dibentuk melengkung (crimp curved), menjadikannya pilihan ideal untuk pabrik, gudang logistik, gedung serbaguna, hingga kanopi modern.',

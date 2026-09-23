@@ -106,7 +106,7 @@ export const useRoofingGentengProducts = () => {
     {
       id: 'peredam-bising',
       title: 'Peredam Suara',
-      subtitle: 'Tips Atasi Suara Bising pada Genteng Metal Saat Hujan Deras dengan Teknologi Pelapis Pasir Alami KENCANA®.',
+      subtitle: 'Tips Atasi Suara Bising pada Genteng Metal Saat Hujan Deras dengan Teknologi Pelapis Pasir Alami KENCANA.',
       image: '/assets/roofing-walling/genteng/proyek/suara-bising.jpg',
       link: '/proyek'
     },
@@ -127,15 +127,15 @@ export const useRoofingGentengProducts = () => {
   ]
 
   const projectBanner = {
-    title: 'Referensi Proyek Genteng KENCANA®',
+    title: 'Referensi Proyek Genteng KENCANA',
     tagline: 'PORTOFOLIO & INSPIRASI ARSITEKTUR',
-    description: 'Eksplorasi ragam implementasi genteng metal KENCANA® pada berbagai kawasan perumahan modern, vila peristirahatan, hingga fasilitas umum di penjuru Indonesia.',
+    description: 'Eksplorasi ragam implementasi genteng metal KENCANA pada berbagai kawasan perumahan modern, vila peristirahatan, hingga fasilitas umum di penjuru Indonesia.',
     image: '/assets/roofing-walling/atap/Mask-group-1.png',
     href: '/proyek'
   }
 
   const preFooterBanner = {
-    title: 'Membangun Negeri Bersama KENCANA®',
+    title: 'Membangun Negeri Bersama KENCANA',
     image: '/assets/roofing-walling/atap/Group-48096489.png',
     alt: 'Membangun Negeri Bersama KENCANA'
   }

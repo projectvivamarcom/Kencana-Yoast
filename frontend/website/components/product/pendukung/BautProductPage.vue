@@ -162,7 +162,7 @@ useHead({
         <div class="w-full flex justify-center items-center py-2">
           <img
             :src="productInfo.horizontalProductImage"
-            alt="Baut SDS &amp; Waferhead KENCANA®"
+            alt="Baut SDS &amp; Waferhead KENCANA"
             class="w-full max-w-2xl sm:max-w-3xl lg:max-w-4xl h-auto max-h-[360px] sm:max-h-[420px] object-contain drop-shadow-md transition-transform duration-500 hover:scale-[1.01]"
             loading="eager"
           />
@@ -172,7 +172,7 @@ useHead({
         <div class="max-w-3xl mx-auto space-y-3 px-2">
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider text-red-600 bg-red-50 border border-red-100">
             <span class="w-1.5 h-1.5 rounded-full bg-red-600"></span>
-            KENCANA® PENDUKUNG
+            KENCANA PENDUKUNG
           </div>
 
           <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight">
@@ -401,7 +401,7 @@ useHead({
             KEUNGGULAN PRODUK
           </span>
           <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
-            Fitur &amp; Keunggulan Baut KENCANA®
+            Fitur &amp; Keunggulan Baut KENCANA
           </h2>
           <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">
             Daya cengkeram kuat dan presisi dengan perlindungan anti korosi ekstra untuk menjamin keamanan konstruksi baja ringan.
@@ -442,7 +442,7 @@ useHead({
             Panduan &amp; Tahapan Instalasi
           </h2>
           <p class="text-xs sm:text-sm text-slate-500 leading-relaxed">
-            Tahapan pengencangan sekrup berstandar teknis KENCANA® untuk mempertahankan integritas sambungan baja ringan.
+            Tahapan pengencangan sekrup berstandar teknis KENCANA untuk mempertahankan integritas sambungan baja ringan.
           </p>
         </div>
 
@@ -510,7 +510,7 @@ useHead({
     <TechnicalDrawingModal
       :is-open="isTechnicalDrawingOpen"
       :image-url="productInfo.diagramImage"
-      title="Gambar Teknis Spesifikasi Baut SDS KENCANA®"
+      title="Gambar Teknis Spesifikasi Baut SDS KENCANA"
       @close="closeTechnicalDrawing"
     />
   </div>

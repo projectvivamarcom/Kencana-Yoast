@@ -115,15 +115,15 @@ useHead({
     {
       name: 'description',
       content: computed(() => {
-        if (isTalangCat.value) return 'Talang System KENCANA® berbahan Zinium® G300 anti karat: saluran pembuangan air hujan atap lengkap dengan pipa downpipe, elbow, support, dan hanger berstandar SNI.'
-        if (isBautCat.value) return 'Baut SDS (Self Drilling Screw) dan Waferhead KENCANA®: baut pengikat baja ringan, partisi, dan atap bermutu tinggi dengan lapisan anti karat Ruspert berstandar SNI.'
-        if (isInsulasiCat.value) return 'Bubble Insulation KENCANA®: peredam panas dan suara atap berefisiensi tinggi dengan daya pantul 97%, bebas serat kaca fiberglass, menurunkan suhu ruang 5-15°C.'
-        if (isPipaGalvanisCat.value) return 'Pipa Hollow Galvanis KENCANA®. Pipa baja kotak dan persegi panjang berstandar SNI 07-2053-2006 berlapis Zinc Z12 tahan korosi untuk konstruksi kanopi, pagar minimalis, dan dekoratif.'
+        if (isTalangCat.value) return 'Talang System KENCANA berbahan Zinium® G300 anti karat: saluran pembuangan air hujan atap lengkap dengan pipa downpipe, elbow, support, dan hanger berstandar SNI.'
+        if (isBautCat.value) return 'Baut SDS (Self Drilling Screw) dan Waferhead KENCANA: baut pengikat baja ringan, partisi, dan atap bermutu tinggi dengan lapisan anti karat Ruspert berstandar SNI.'
+        if (isInsulasiCat.value) return 'Bubble Insulation KENCANA: peredam panas dan suara atap berefisiensi tinggi dengan daya pantul 97%, bebas serat kaca fiberglass, menurunkan suhu ruang 5-15°C.'
+        if (isPipaGalvanisCat.value) return 'Pipa Hollow Galvanis KENCANA. Pipa baja kotak dan persegi panjang berstandar SNI 07-2053-2006 berlapis Zinc Z12 tahan korosi untuk konstruksi kanopi, pagar minimalis, dan dekoratif.'
         if (currentStrukturalCat.value) return currentStrukturalCat.value.description
         if (isGreenhouseCat.value) return 'Produk / Struktural Green House / Spring Clip. Spring clip hadir sebagai alat bantu untuk memasang plastik UV atau paranet pada proses pembuatan greenhouse dengan rapi dan kuat dari KENCANA.'
-        if (isAtapCat.value) return 'Koleksi profil atap baja ringan berstandar SNI (Zinium®) dari KENCANA®. Pilihan sistem klip tanpa baut (Ecoclip, Ecosnap, Trimlock), profil gelombang (KR3, KR5, KR9, KR10, KR12, Ecospan, Ecotrim, Econine, Gelombang Bulat), atap lengkung, serta inovasi uPVC & Airclad.'
-        if (isGentengCat.value) return 'Koleksi genteng metal berstandar SNI (Zinium®) dari KENCANA®. Pilihan genteng metal berpasir alami peredam bising (Genteng Cakra, Genteng Rocky, Genteng Tora-Tora) dan genteng metal klasik (Genteng Klasik).'
-        if (isAksesorisCat.value) return 'Koleksi aksesoris atap dan dinding baja ringan KENCANA®. Ragam pilihan nok penutup bubungan (Nok Cropping, Nok Genteng, Nok Bulat, Nok Standar Segitiga, Nok Lengkung, Nok SPC) serta Turbin Ventilator ramah lingkungan.'
+        if (isAtapCat.value) return 'Koleksi profil atap baja ringan berstandar SNI (Zinium®) dari KENCANA. Pilihan sistem klip tanpa baut (Ecoclip, Ecosnap, Trimlock), profil gelombang (KR3, KR5, KR9, KR10, KR12, Ecospan, Ecotrim, Econine, Gelombang Bulat), atap lengkung, serta inovasi uPVC & Airclad.'
+        if (isGentengCat.value) return 'Koleksi genteng metal berstandar SNI (Zinium®) dari KENCANA. Pilihan genteng metal berpasir alami peredam bising (Genteng Cakra, Genteng Rocky, Genteng Tora-Tora) dan genteng metal klasik (Genteng Klasik).'
+        if (isAksesorisCat.value) return 'Koleksi aksesoris atap dan dinding baja ringan KENCANA. Ragam pilihan nok penutup bubungan (Nok Cropping, Nok Genteng, Nok Bulat, Nok Standar Segitiga, Nok Lengkung, Nok SPC) serta Turbin Ventilator ramah lingkungan.'
         return 'Katalog lengkap baja ringan Kencana Truss, genteng metal pasir, hollow gypsum, dan spandek berstandar SNI 8399:2017 & 4096:2007.'
       })
     }

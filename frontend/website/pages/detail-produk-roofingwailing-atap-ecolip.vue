@@ -42,13 +42,13 @@ useHead({
     {
       name: 'description',
       content:
-        'Produk / Roofing & Walling / Atap / Ecoclip (690 & 1000). Atap yang dirancang dengan sistem overlapping yang presisi, dimana lembaran atap tidak mengalami pelubangan (Boltless). KENCANA® Ecoclip adalah pilihan ideal untuk atap modern bebas kebocoran.'
+        'Produk / Roofing & Walling / Atap / Ecoclip (690 & 1000). Atap yang dirancang dengan sistem overlapping yang presisi, dimana lembaran atap tidak mengalami pelubangan (Boltless). KENCANA Ecoclip adalah pilihan ideal untuk atap modern bebas kebocoran.'
     },
     { property: 'og:title', content: 'Detail Produk Ecoclip (690 & 1000) - Kencana Ahlinya Baja Ringan' },
     {
       property: 'og:description',
       content:
-        'Atap baja ringan boltless dengan sistem pengikatan tersembunyi (concealed fixing) bebas pelubangan sekrup dari KENCANA®.'
+        'Atap baja ringan boltless dengan sistem pengikatan tersembunyi (concealed fixing) bebas pelubangan sekrup dari KENCANA.'
     },
     { property: 'og:image', content: '/assets/roofing-walling/atap/ecoclip.png' },
     { property: 'og:type', content: 'product' },

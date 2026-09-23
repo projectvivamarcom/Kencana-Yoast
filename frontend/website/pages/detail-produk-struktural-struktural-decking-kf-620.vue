@@ -51,7 +51,7 @@ useHead({
     {
       property: 'og:description',
       content:
-        'KF-620 KENCANA® floordeck bentang lebar beban berat dengan rusuk kuncian dalam, hemat cor beton hingga 18.31%, dan bersertifikasi SNI.'
+        'KF-620 KENCANA floordeck bentang lebar beban berat dengan rusuk kuncian dalam, hemat cor beton hingga 18.31%, dan bersertifikasi SNI.'
     },
     { property: 'og:image', content: '/assets/struktural/prod-sub-decking-kf620.webp' },
     { property: 'og:type', content: 'product' },
@@ -86,7 +86,7 @@ useHead({
         <div class="w-full flex justify-center items-center py-2 sm:py-4">
           <img
             :src="productData.horizontalProductImage"
-            alt="KF 620 KENCANA® Floordeck Bentang Lebar Beban Berat"
+            alt="KF 620 KENCANA Floordeck Bentang Lebar Beban Berat"
             class="w-full max-w-2xl h-auto object-contain transition-transform duration-500 hover:scale-[1.02]"
             loading="eager"
           />
@@ -96,7 +96,7 @@ useHead({
         <div class="max-w-3xl mx-auto space-y-3 px-2">
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider text-red-600 bg-red-50 border border-red-100">
             <span class="w-1.5 h-1.5 rounded-full bg-red-600"></span>
-            KENCANA® COMPOSITE FLOOR DECK SYSTEMS
+            KENCANA COMPOSITE FLOOR DECK SYSTEMS
           </div>
 
           <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
@@ -119,7 +119,7 @@ useHead({
             Teknologi &amp; Anatomi Produk
           </span>
           <h3 class="text-lg sm:text-xl md:text-2xl font-extrabold text-slate-900 tracking-tight">
-            Keunggulan Struktur &amp; Desain KF 620 KENCANA®
+            Keunggulan Struktur &amp; Desain KF 620 KENCANA
           </h3>
         </div>
 
@@ -236,7 +236,7 @@ useHead({
         <RoofingFeatures
           :features="features"
           title="Fitur &amp; Keunggulan"
-          subtitle="Inovasi teknologi sirip pengaku embossed connector KF 620 KENCANA® memberikan pegangan mekanis beton maksimal serta hemat cor hingga 18.31%."
+          subtitle="Inovasi teknologi sirip pengaku embossed connector KF 620 KENCANA memberikan pegangan mekanis beton maksimal serta hemat cor hingga 18.31%."
         />
       </div>
 
@@ -263,7 +263,7 @@ useHead({
       <RoofingInstallation
         :steps="installationSteps"
         title="Panduan &amp; Petunjuk Instalasi"
-        subtitle="Ikuti panduan resmi teknisi KENCANA® untuk hasil pemasangan floordeck dan pengecoran pelat lantai yang kokoh dan aman."
+        subtitle="Ikuti panduan resmi teknisi KENCANA untuk hasil pemasangan floordeck dan pengecoran pelat lantai yang kokoh dan aman."
         safety-warning="Peringatan Teknis: Pastikan seluruh sambungan antar lembar floordeck disekrup rapat dan pasang End Stop di batas tepi balok untuk mencegah luberan semen cor basah."
       />
     </main>
@@ -302,7 +302,7 @@ useHead({
     <TechnicalDrawingModal
       :is-open="isTechnicalDrawingOpen"
       :image-url="productData.technicalDrawingImage"
-      title="Gambar Teknis Floordeck KF 620 KENCANA®"
+      title="Gambar Teknis Floordeck KF 620 KENCANA"
       @close="closeTechnicalDrawing"
     />
   </div>

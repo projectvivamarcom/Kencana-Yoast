@@ -20,11 +20,11 @@ const { getProductById } = useRoofingAtapDetailProducts()
 const product = computed(() => getProductById(props.productId))
 
 const pageTitle = computed(() => {
-  return product.value ? `${product.value.title} KENCANA® - Atap Baja Ringan Zinium SNI` : 'Detail Produk Atap KENCANA®'
+  return product.value ? `${product.value.title} KENCANA - Atap Baja Ringan Zinium SNI` : 'Detail Produk Atap KENCANA'
 })
 
 const pageDesc = computed(() => {
-  return product.value?.description || 'Atap baja ringan Zinium berkualitas tinggi dan berstandar SNI dari KENCANA®'
+  return product.value?.description || 'Atap baja ringan Zinium berkualitas tinggi dan berstandar SNI dari KENCANA'
 })
 
 const canonicalUrl = computed(() => {

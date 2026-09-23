@@ -48,13 +48,13 @@ export const useKf620Product = () => {
     model3dUrl: '/assets/struktural/Ecodeck-Reborn.glb',
     has3dModel: true,
     productImage: '/assets/struktural/prod-sub-decking-kf620.webp',
-    introHeading: 'KF-620 KENCANA® Floordeck Bentang Lebar Beban Berat',
+    introHeading: 'KF-620 KENCANA Floordeck Bentang Lebar Beban Berat',
     introDescription:
       'Dek Lantai Kencana memiliki motif sirip pengaku sebagai connnector yang dapat memberikan pegangan (gigitan) pada beton jauh lebih kuat dibandingkan produk lainnya apabila sudah dicor. Dapat mencegah adanya getaran atau pergeseran beton. Dirancang sedemikian rupa dengan lebar tidak sampai setengah meter, membuat atap ini mudah dipasang.',
     technicalDrawingImage: '/assets/struktural/spek-kf-620.png',
     technicalBannerBg: '/assets/struktural/exp-decking-floordeck-kekuatan.jpg',
     technicalBannerText:
-      'Floordeck KF-620 KENCANA® dengan motif sirip pengaku embossed connector, memberikan cengkeraman mekanis beton optimal dan menghemat volume cor hingga 18.31%.'
+      'Floordeck KF-620 KENCANA dengan motif sirip pengaku embossed connector, memberikan cengkeraman mekanis beton optimal dan menghemat volume cor hingga 18.31%.'
   }
 
   // 3 HTML Anatomy cards
@@ -112,7 +112,7 @@ export const useKf620Product = () => {
   ]
 
   const specDetails: RoofingSpecDetail[] = [
-    { label: 'Nama Produk', value: 'KF 620 Floordeck KENCANA®' },
+    { label: 'Nama Produk', value: 'KF 620 Floordeck KENCANA' },
     { label: 'Kategori Produk', value: 'Struktural / Struktural Decking / Floordeck Plat Bondek' },
     { label: 'Bahan Baku', value: 'Baja Lapis Zinium® / Galvanis High Tensile G550 SNI' },
     { label: 'SNI Material', value: 'SNI 4096:2007 / SNI 8399:2017' },
@@ -213,7 +213,7 @@ export const useKf620Product = () => {
   // Compatible accessories
   const accessories: RoofingAccessoryItem[] = [
     {
-      name: 'End Stop KENCANA® 54',
+      name: 'End Stop KENCANA 54',
       subtitle: 'Pelat Penutup Ujung Gelombang Floordeck',
       image: '/assets/struktural/card-clean-endstop.png',
       badge: 'Penutup Tepi',
@@ -268,10 +268,10 @@ export const useKf620Product = () => {
 
   // 5-step installation
   const installationSteps: string[] = [
-    'Letakkan lembaran KF-620 KENCANA® di atas balok penumpu (baja atau beton) dengan arah bentang tegak lurus terhadap arah balok.',
+    'Letakkan lembaran KF-620 KENCANA di atas balok penumpu (baja atau beton) dengan arah bentang tegak lurus terhadap arah balok.',
     'Kunci lembaran ke balok struktur menggunakan Self Drilling Screw (SDS) atau las stud bolt pada setiap lembah gelombang yang bertumpu pada balok.',
-    'Pasang End Stop KENCANA® pada ujung-ujung lembaran gelombang untuk menutup rongga dan mencegah beton cor tumpah ke celah bawah.',
-    'Gelar jaring Wire Mesh KENCANA® di atas lembaran KF-620 dengan bantalan spacer (beton tahu) setinggi 2-3 cm untuk posisi selimut beton.',
+    'Pasang End Stop KENCANA pada ujung-ujung lembaran gelombang untuk menutup rongga dan mencegah beton cor tumpah ke celah bawah.',
+    'Gelar jaring Wire Mesh KENCANA di atas lembaran KF-620 dengan bantalan spacer (beton tahu) setinggi 2-3 cm untuk posisi selimut beton.',
     'Lakukan pengecoran adukan beton (minimum mutu K-250) secara merata, padatkan dengan vibrator, lalu ratakan permukaan pelat lantai.'
   ]
 

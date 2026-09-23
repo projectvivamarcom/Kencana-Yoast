@@ -47,7 +47,7 @@ export const useGentengCakraProduct = () => {
 
   // Parameter specifications table
   const specDetails: RoofingSpecDetail[] = [
-    { label: 'Nama Produk', value: 'Genteng Cakra KENCANA®' },
+    { label: 'Nama Produk', value: 'Genteng Cakra KENCANA' },
     { label: 'Bahan Baku', value: 'Baja Lapis Zinium® (55% Al, 43.5% Zn, 1.5% Si) SNI 4096:2007' },
     { label: 'Finishing Permukaan', value: 'Taburan Pasir Alami (Rocky Granule) / Color Coated' },
     { label: 'Bentuk Profil', value: 'Multi Gelombang Simetris Berdaya Tampung Tinggi' },
@@ -216,14 +216,14 @@ export const useGentengCakraProduct = () => {
     subCategory: 'Genteng',
     subCategoryUrl: '/sub-produk-roofing-wailling-genteng',
     heroBgImage: '/assets/img/produk/hero-banner.webp',
-    introBadge: 'KENCANA® High-Capacity Metal Roof',
+    introBadge: 'KENCANA High-Capacity Metal Roof',
     introHeading: 'Genteng Metal Profil Multi-Gelombang Kuat Berdaya Tampung Air Hujan Maksimal',
     introDescription:
-      'Genteng Cakra KENCANA® merupakan genteng metal inovatif dengan profil multi-gelombang lengkung simetris yang kokoh. Dirancang khusus untuk iklim tropis dengan curah hujan tinggi, gelombang genteng Cakra mampu mengalirkan volume air besar dengan lancar tanpa risiko tampias. Tersedia dalam pilihan finishing berpasir alami (rocky) peredam bising serta pilihan warna color coated berkualitas prima.',
+      'Genteng Cakra KENCANA merupakan genteng metal inovatif dengan profil multi-gelombang lengkung simetris yang kokoh. Dirancang khusus untuk iklim tropis dengan curah hujan tinggi, gelombang genteng Cakra mampu mengalirkan volume air besar dengan lancar tanpa risiko tampias. Tersedia dalam pilihan finishing berpasir alami (rocky) peredam bising serta pilihan warna color coated berkualitas prima.',
     sideImage: '/assets/roofing-walling/genteng/genteng-cakra.png',
     technicalBannerBg: '/assets/img/produk/hero-banner.webp',
     technicalBannerText:
-      'Memiliki banyak gelombang simetris, membuat Genteng Cakra KENCANA® kokoh menampung debit air hujan deras dan aman dari kebocoran.',
+      'Memiliki banyak gelombang simetris, membuat Genteng Cakra KENCANA kokoh menampung debit air hujan deras dan aman dari kebocoran.',
     technicalDrawingImage: '/assets/img/detil-produk-genteng-cakra.webp',
     model3dUrl: '/assets/roofing-walling/genteng/Genteng-Cakra.glb',
     installationVideoUrl: 'https://www.youtube-nocookie.com/embed/N5GcDnf1gok'

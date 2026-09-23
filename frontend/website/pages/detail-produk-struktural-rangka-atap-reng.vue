@@ -41,13 +41,13 @@ useHead({
     {
       name: 'description',
       content:
-        'Produk / Struktural / Rangka Baja Ringan / Reng Asimetris. Reng Asimetris KENCANA® hadir sebagai solusi rangka baja ringan yang mampu menopang genteng dengan kokoh dan rapi.'
+        'Produk / Struktural / Rangka Baja Ringan / Reng Asimetris. Reng Asimetris KENCANA hadir sebagai solusi rangka baja ringan yang mampu menopang genteng dengan kokoh dan rapi.'
     },
     { property: 'og:title', content: 'Detail Produk Reng Asimetris - Kencana Ahlinya Baja Ringan' },
     {
       property: 'og:description',
       content:
-        'Reng Asimetris KENCANA® berdesain sudut asimetris presisi untuk dudukan genteng metal, keramik, dan beton tanpa mudah melintir.'
+        'Reng Asimetris KENCANA berdesain sudut asimetris presisi untuk dudukan genteng metal, keramik, dan beton tanpa mudah melintir.'
     },
     { property: 'og:image', content: '/assets/struktural/prod-reng-asimetris-raw.png' },
     { property: 'og:type', content: 'product' },
@@ -82,7 +82,7 @@ useHead({
         <div class="w-full flex justify-center items-center py-2 sm:py-4">
           <img
             :src="productData.horizontalProductImage"
-            alt="Reng Asimetris KENCANA® Profil Rangka Atap Baja Ringan"
+            alt="Reng Asimetris KENCANA Profil Rangka Atap Baja Ringan"
             class="w-full max-w-4xl h-auto object-contain transition-transform duration-500 hover:scale-[1.02]"
             loading="eager"
           />
@@ -92,7 +92,7 @@ useHead({
         <div class="max-w-3xl mx-auto space-y-3 px-2">
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider text-red-600 bg-red-50 border border-red-100">
             <span class="w-1.5 h-1.5 rounded-full bg-red-600"></span>
-            KENCANA® STRUCTURAL BATTEN SERIES
+            KENCANA STRUCTURAL BATTEN SERIES
           </div>
 
           <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
@@ -115,7 +115,7 @@ useHead({
             Teknologi &amp; Anatomi Produk
           </span>
           <h3 class="text-lg sm:text-xl md:text-2xl font-extrabold text-slate-900 tracking-tight">
-            Keunggulan Struktur &amp; Desain Reng Asimetris KENCANA®
+            Keunggulan Struktur &amp; Desain Reng Asimetris KENCANA
           </h3>
         </div>
 
@@ -264,7 +264,7 @@ useHead({
     <TechnicalDrawingModal
       :is-open="isTechnicalDrawingOpen"
       :image-url="productData.technicalDrawingImage"
-      title="Gambar Teknis Spek Reng Asimetris — KENCANA®"
+      title="Gambar Teknis Spek Reng Asimetris — KENCANA"
       @close="closeTechnicalDrawing"
     />
   </div>

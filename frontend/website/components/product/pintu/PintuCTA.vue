@@ -27,11 +27,11 @@ import {
             </div>
 
             <h2 class="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-tight">
-              Konsultasikan Kebutuhan Pintu Bangunan Anda Bersama KENCANA®
+              Konsultasikan Kebutuhan Pintu Bangunan Anda Bersama KENCANA
             </h2>
 
             <p class="text-sm sm:text-base md:text-lg text-slate-300 leading-relaxed max-w-2xl font-normal">
-              Baik untuk hunian pribadi, proyek residensial berskala besar, perhotelan, maupun gedung komersial, tim spesialis KENCANA® siap membantu penentuan ukuran, tipe ventilasi, dan distribusi di seluruh Indonesia.
+              Baik untuk hunian pribadi, proyek residensial berskala besar, perhotelan, maupun gedung komersial, tim spesialis KENCANA siap membantu penentuan ukuran, tipe ventilasi, dan distribusi di seluruh Indonesia.
             </p>
 
             <!-- 3 Trust Points -->

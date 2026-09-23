@@ -48,7 +48,7 @@ export const useCnpBajaHitamProduct = () => {
 
   // Parameter specifications table
   const specDetails: RoofingSpecDetail[] = [
-    { label: 'Nama Produk', value: 'CNP Baja Hitam KENCANA®' },
+    { label: 'Nama Produk', value: 'CNP Baja Hitam KENCANA' },
     { label: 'Kategori Produk', value: 'Struktural / Rangka Baja Berat / CNP Kanal Purlin' },
     { label: 'Bahan Baku', value: 'Baja Karbon Struktural (Mild Steel) Berkekuatan Tinggi Standar SNI' },
     { label: 'Bentuk Penampang', value: 'Kanal C Lip Channel dengan Lekukan Bibir Pengaku' },
@@ -67,7 +67,7 @@ export const useCnpBajaHitamProduct = () => {
       badge: 'Lubang Trekstang',
       title: 'Dilengkapi Lubang Trekstang Pabrikasi Presisi',
       description:
-        'CNP Baja Hitam KENCANA® diproduksi dengan opsi lubang trekstang bawaan pabrik, meniadakan pekerjaan bor manual di ketinggian yang berisiko dan memakan waktu lama.',
+        'CNP Baja Hitam KENCANA diproduksi dengan opsi lubang trekstang bawaan pabrik, meniadakan pekerjaan bor manual di ketinggian yang berisiko dan memakan waktu lama.',
       image: '/assets/struktural/spek-kanalum.png',
       imageAlt: 'Diagram Dimensi CNP Baja Hitam Kencana'
     },
@@ -205,7 +205,7 @@ export const useCnpBajaHitamProduct = () => {
   const installationSteps: string[] = [
     'Pastikan seluruh permukaan CNP telah dilapisi cat dasar primer meni sebelum erection dimulai.',
     'Pasang plat kupingan gording (cleat) pada sayap atas balok rafter WF sesuai jarak modul desain.',
-    'Posisikan CNP Baja Hitam KENCANA® di atas plat cleat dan pastikan arah lubang trekstang sejajar.',
+    'Posisikan CNP Baja Hitam KENCANA di atas plat cleat dan pastikan arah lubang trekstang sejajar.',
     'Kencangkan baut pengikat gording ke cleat dengan torsi pengencangan standar konstruksi.',
     'Pasang batang trekstang melalui lubang support dan kencangkan mur hingga gording benar-benar lurus waterpass.'
   ]

@@ -187,7 +187,7 @@ export function usePintuRuanganProduct() {
       badge: 'Perlindungan Maksimal',
       title: 'Kekuatan Baja Ringan Berpadu Estetika Kayu Alami',
       description:
-        'Pintu Ruangan KENCANA® menggunakan baja lapis Zinc-Aluminium berkekuatan tarik tinggi G550 berstandar SNI 4096:2007. Pintu kokoh, presisi, kebal rayap, dan tidak akan melengkung seumur hidup.',
+        'Pintu Ruangan KENCANA menggunakan baja lapis Zinc-Aluminium berkekuatan tarik tinggi G550 berstandar SNI 4096:2007. Pintu kokoh, presisi, kebal rayap, dan tidak akan melengkung seumur hidup.',
       image: '/assets/pintu/ruangan-classic/intro-door-tall.webp',
       imageAlt: 'Detail Struktur Pintu Ruangan KENCANA'
     },
@@ -288,7 +288,7 @@ export function usePintuRuanganProduct() {
 
   const installationSteps = [
     'Ukur dan periksa kesikuan lubang dinding (opening) dengan waterpass',
-    'Rakit kusen baja knock-down KENCANA® dan pasang angkur ke dinding',
+    'Rakit kusen baja knock-down KENCANA dan pasang angkur ke dinding',
     'Pasang engsel heavy-duty stainless steel pada daun pintu dan kusen',
     'Gantung daun pintu dan pasang lockset serta rubber seal hingga kedap sempurna'
   ]

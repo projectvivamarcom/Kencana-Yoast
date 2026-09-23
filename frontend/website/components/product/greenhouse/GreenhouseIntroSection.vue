@@ -12,10 +12,10 @@ withDefaults(
     cards: GreenhouseShowcaseItem[]
   }>(),
   {
-    standingImageAlt: 'Sampel Profil Spring Clip KENCANA®',
-    badgeText: 'KENCANA® Kerangka Green House Series',
+    standingImageAlt: 'Sampel Profil Spring Clip KENCANA',
+    badgeText: 'KENCANA Kerangka Green House Series',
     tagline: 'Spring Clip Penjepit Plastik UV & Paranet Greenhouse',
-    sectionTitle: 'Keunggulan Struktur & Detail Spring Clip KENCANA®',
+    sectionTitle: 'Keunggulan Struktur & Detail Spring Clip KENCANA',
     cards: () => []
   }
 )

@@ -38,13 +38,10 @@ const onKeydown = (e: KeyboardEvent, id: string) => {
       <!-- Section Header -->
       <div class="mb-8 sm:mb-10 max-w-2xl">
         <span class="inline-block text-[#E31E24] text-xs sm:text-sm font-bold tracking-[0.15em] uppercase mb-2">
-          Studi Kasus &amp; Solusi Teknis
         </span>
         <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight mb-3">
-          Keandalan Sistem Baja Struktural KENCANA®
         </h2>
         <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
-          Pelajari wawasan teknis seputar perhitungan beban rangka atap, integritas sambungan hollow plafon, dan efisiensi furing system modular untuk konstruksi yang aman dan tahan lama.
         </p>
       </div>
 

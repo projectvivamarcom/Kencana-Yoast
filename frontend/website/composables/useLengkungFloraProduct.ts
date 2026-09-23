@@ -47,7 +47,7 @@ export const useLengkungFloraProduct = () => {
 
   // Parameter specifications (pure HTML table)
   const specDetails: RoofingSpecDetail[] = [
-    { label: 'Nama Produk', value: 'Lengkung Flora KENCANA®' },
+    { label: 'Nama Produk', value: 'Lengkung Flora KENCANA' },
     { label: 'Bahan Material', value: 'Baja Lapis Seng Aluminium Zinium® SNI 4096:2007' },
     { label: 'Bentuk Profil', value: 'Motif Bunga Arsitektural Lengkung Elegan' },
     { label: 'Lebar Efektif', value: '750 mm' },
@@ -218,7 +218,7 @@ export const useLengkungFloraProduct = () => {
     subCategory: 'Atap',
     subCategoryUrl: '/produk-roofing-wailling-atap',
     heroBgImage: '/assets/img/produk/hero-banner.webp',
-    introBadge: 'KENCANA® Ornamental Flora Series',
+    introBadge: 'KENCANA Ornamental Flora Series',
     introHeading: 'Atap Kanopi dengan Bentuk Profil Bunga yang Menjadikan Fasad Lebih Elegan',
     introDescription:
       'Atap Lengkung Flora hadir sebagai solusi atap baja ringan dengan profil berbentuk motif bunga artistik yang menciptakan tampilan elegan, asri, dan modern. Sangat ideal untuk kanopi carport hunian dan paviliun bernilai estetika tinggi.',

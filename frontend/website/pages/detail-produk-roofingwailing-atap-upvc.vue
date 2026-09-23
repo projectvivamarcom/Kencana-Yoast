@@ -42,13 +42,13 @@ useHead({
     {
       name: 'description',
       content:
-        'Produk / Roofing & Walling / Atap / KENCANA uPVC. Atap uPVC dinding ganda berongga (twin-wall) anti karat, meredam panas dan kebisingan suara air hujan dari KENCANA®.'
+        'Produk / Roofing & Walling / Atap / KENCANA uPVC. Atap uPVC dinding ganda berongga (twin-wall) anti karat, meredam panas dan kebisingan suara air hujan dari KENCANA.'
     },
     { property: 'og:title', content: 'Detail Produk KENCANA uPVC - Kencana Ahlinya Baja Ringan' },
     {
       property: 'og:description',
       content:
-        'Atap uPVC twin-wall premium peredam panas dan suara dengan formula UV protection and stabilizer dari KENCANA®.'
+        'Atap uPVC twin-wall premium peredam panas dan suara dengan formula UV protection and stabilizer dari KENCANA.'
     },
     { property: 'og:image', content: '/assets/roofing-walling/atap/upvc.png' },
     { property: 'og:type', content: 'product' },

@@ -32,7 +32,7 @@ const tips = [
           Instalasi &amp; Ragam Aplikasi Lapangan
         </h2>
         <p class="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal">
-          Pipa hollow galvanis KENCANA® sangat fleksibel difabrikasi untuk berbagai kebutuhan arsitektur hunian modern, komersial, maupun fasilitas publik.
+          Pipa hollow galvanis KENCANA sangat fleksibel difabrikasi untuk berbagai kebutuhan arsitektur hunian modern, komersial, maupun fasilitas publik.
         </p>
       </div>
 
@@ -48,7 +48,7 @@ const tips = [
               Panduan Pengerjaan &amp; Keunggulan Hollow Galvanis
             </h3>
             <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-              Saksikan proses fabrikasi, presisi tekuk siku radius 1 mm, dan kemudahan pengelasan pipa hollow galvanis KENCANA® langsung dari video resmi kami.
+              Saksikan proses fabrikasi, presisi tekuk siku radius 1 mm, dan kemudahan pengelasan pipa hollow galvanis KENCANA langsung dari video resmi kami.
             </p>
             <div class="pt-2">
               <a
@@ -132,7 +132,7 @@ const tips = [
             3 Tips Menjaga Ketahanan Karat Maksimal Saat Fabrikasi
           </h3>
           <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-            Ikuti anjuran teknis dari tim ahli KENCANA® untuk memastikan struktur hollow galvanis Anda berumur panjang tanpa risiko karat dini pada titik sambungan.
+            Ikuti anjuran teknis dari tim ahli KENCANA untuk memastikan struktur hollow galvanis Anda berumur panjang tanpa risiko karat dini pada titik sambungan.
           </p>
         </div>
 

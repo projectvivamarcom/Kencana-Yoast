@@ -47,7 +47,7 @@ export const useKr12Product = () => {
 
   // Parameter specifications (pure HTML table)
   const specDetails: RoofingSpecDetail[] = [
-    { label: 'Nama Produk', value: 'KR-12 (930) KENCANA®' },
+    { label: 'Nama Produk', value: 'KR-12 (930) KENCANA' },
     { label: 'Bahan Material', value: 'Baja Lapis Seng Aluminium Zinium® SNI 4096:2007' },
     { label: 'Bentuk Profil', value: '12 Gelombang Trapesium Ekstra Lebar Simetris' },
     { label: 'Lebar Efektif', value: '930 mm (Lebar Ekstra Ekonomis)' },
@@ -218,7 +218,7 @@ export const useKr12Product = () => {
     subCategory: 'Atap',
     subCategoryUrl: '/produk-roofing-wailling-atap',
     heroBgImage: '/assets/img/produk/hero-banner.webp',
-    introBadge: 'KENCANA® Multi-Rib Series',
+    introBadge: 'KENCANA Multi-Rib Series',
     introHeading: 'Solusi Atap 12 Gelombang Ekstra Lebar 930 mm untuk Efisiensi Maksimal',
     introDescription:
       'Atap KR-12 (930) hadir sebagai solusi atap baja ringan tahan karat dengan profil 12 gelombang ekstra lebar yang mengoptimalkan penyaluran air hujan melalui lebih banyak jalur aliran. Dilengkapi sistem alur pengaman overlapping untuk mencegah kebocoran.',

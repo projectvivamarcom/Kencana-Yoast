@@ -42,13 +42,13 @@ useHead({
     {
       name: 'description',
       content:
-        'Produk / Roofing & Walling / Aksesoris / Turbin Ventilator. Solusi ventilasi alami hemat energi tanpa listrik untuk sirkulasi udara optimal pada pabrik, gudang, dan bangunan dari KENCANA®.'
+        'Produk / Roofing & Walling / Aksesoris / Turbin Ventilator. Solusi ventilasi alami hemat energi tanpa listrik untuk sirkulasi udara optimal pada pabrik, gudang, dan bangunan dari KENCANA.'
     },
     { property: 'og:title', content: 'Detail Produk Turbin Ventilator - Kencana Ahlinya Baja Ringan' },
     {
       property: 'og:description',
       content:
-        'Turbin Ventilator KENCANA® hadir sebagai solusi ventilasi yang efisien dan ekonomis untuk meningkatkan sirkulasi udara pada bangunan.'
+        'Turbin Ventilator KENCANA hadir sebagai solusi ventilasi yang efisien dan ekonomis untuk meningkatkan sirkulasi udara pada bangunan.'
     },
     { property: 'og:image', content: '/assets/roofing-walling/aksesoris/turbin-ventilator.png' },
     { property: 'og:type', content: 'product' },

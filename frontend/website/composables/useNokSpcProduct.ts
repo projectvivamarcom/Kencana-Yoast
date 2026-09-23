@@ -47,7 +47,7 @@ export const useNokSpcProduct = () => {
 
   // Parameter specifications table
   const specDetails: RoofingSpecDetail[] = [
-    { label: 'Nama Produk', value: 'Nok SPC KENCANA® (Special Profile Cap)' },
+    { label: 'Nama Produk', value: 'Nok SPC KENCANA (Special Profile Cap)' },
     { label: 'Bahan Baku', value: 'Baja Lapis Zinium® (55% Al, 43.5% Zn, 1.5% Si) SNI 4096:2007' },
     { label: 'Lapisan Pelindung', value: 'BjLAS AZ100 Resmi Kencana' },
     { label: 'Finishing Permukaan', value: 'Color Coated Premium & Zinium® Natural Spangle' },
@@ -191,10 +191,10 @@ export const useNokSpcProduct = () => {
     subCategory: 'Aksesoris',
     subCategoryUrl: '/produk-struktural-atap',
     heroBgImage: '/assets/img/produk/hero-banner.webp',
-    introBadge: 'KENCANA® Roof Accessory System',
+    introBadge: 'KENCANA Roof Accessory System',
     introHeading: 'Nok SPC (Special Profile Cap) Penutup Puncak Atap Tegas & Ekstra Kuat',
     introDescription:
-      'Nok SPC KENCANA® adalah aksesori utama pada sistem penutup atap yang berfungsi menutup celah di puncak atap, melindungi bangunan dari debu, air hujan, dan hewan kecil. Memiliki profil tekukan trapesium khusus (Special Profile Cap) dengan lebar 385 mm dan tinggi 105 mm, nok ini memberikan kekakuan mekanis tinggi serta tampilan atap modern dan kokoh. Diproduksi dari baja lapis Zinium® bersertifikasi SNI 4096:2007 yang tahan korosi puluhan tahun.',
+      'Nok SPC KENCANA adalah aksesori utama pada sistem penutup atap yang berfungsi menutup celah di puncak atap, melindungi bangunan dari debu, air hujan, dan hewan kecil. Memiliki profil tekukan trapesium khusus (Special Profile Cap) dengan lebar 385 mm dan tinggi 105 mm, nok ini memberikan kekakuan mekanis tinggi serta tampilan atap modern dan kokoh. Diproduksi dari baja lapis Zinium® bersertifikasi SNI 4096:2007 yang tahan korosi puluhan tahun.',
     sideImage: '/assets/roofing-walling/aksesoris/nok-spc.png',
     technicalBannerBg: '/assets/img/produk/hero-banner.webp',
     technicalBannerText:

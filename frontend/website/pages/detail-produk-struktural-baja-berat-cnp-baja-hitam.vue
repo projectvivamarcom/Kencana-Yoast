@@ -39,13 +39,13 @@ useHead({
     {
       name: 'description',
       content:
-        'Produk / Struktural / Rangka Baja Berat / CNP Baja Hitam. CNP Baja Hitam KENCANA® hadir sebagai solusi baja berat berprofil C dengan lubang trekstang praktis untuk gording atap dan konstruksi industri.'
+        'Produk / Struktural / Rangka Baja Berat / CNP Baja Hitam. CNP Baja Hitam KENCANA hadir sebagai solusi baja berat berprofil C dengan lubang trekstang praktis untuk gording atap dan konstruksi industri.'
     },
     { property: 'og:title', content: 'Detail Produk CNP Baja Hitam - Kencana Ahlinya Baja Ringan' },
     {
       property: 'og:description',
       content:
-        'CNP Baja Hitam KENCANA® berstandar SNI untuk struktur gording atap, tiang rangka, dan balok sekunder konstruksi bentang lebar.'
+        'CNP Baja Hitam KENCANA berstandar SNI untuk struktur gording atap, tiang rangka, dan balok sekunder konstruksi bentang lebar.'
     },
     { property: 'og:image', content: '/assets/struktural/prod-cnp-baja-raw.webp' },
     { property: 'og:type', content: 'product' },
@@ -80,7 +80,7 @@ useHead({
         <div class="w-full flex justify-center items-center py-2 sm:py-4">
           <img
             :src="productData.horizontalProductImage"
-            alt="CNP Baja Hitam KENCANA® Profil Baja Berat Struktural"
+            alt="CNP Baja Hitam KENCANA Profil Baja Berat Struktural"
             class="w-full max-w-4xl h-auto object-contain transition-transform duration-500 hover:scale-[1.02]"
             loading="eager"
           />
@@ -90,7 +90,7 @@ useHead({
         <div class="max-w-3xl mx-auto space-y-3 px-2">
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider text-red-600 bg-red-50 border border-red-100">
             <span class="w-1.5 h-1.5 rounded-full bg-red-600"></span>
-            KENCANA® HEAVY STEEL CHANNEL SERIES
+            KENCANA HEAVY STEEL CHANNEL SERIES
           </div>
 
           <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
@@ -113,7 +113,7 @@ useHead({
             Teknologi &amp; Anatomi Produk
           </span>
           <h3 class="text-lg sm:text-xl md:text-2xl font-extrabold text-slate-900 tracking-tight">
-            Keunggulan Struktur &amp; Material CNP Baja KENCANA®
+            Keunggulan Struktur &amp; Material CNP Baja KENCANA
           </h3>
         </div>
 
@@ -137,7 +137,7 @@ useHead({
                 Memiliki Bobot yang Ringan
               </p>
               <p class="text-xs sm:text-sm text-slate-500 mt-1 max-w-md mx-auto">
-                Profil CNP baja struktural KENCANA® dirancang dengan rasio kekuatan terhadap berat yang optimal, memudahkan mobilisasi dan pemasangan rangka bentang lebar.
+                Profil CNP baja struktural KENCANA dirancang dengan rasio kekuatan terhadap berat yang optimal, memudahkan mobilisasi dan pemasangan rangka bentang lebar.
               </p>
             </div>
           </div>
@@ -262,7 +262,7 @@ useHead({
     <TechnicalDrawingModal
       :is-open="isTechnicalDrawingOpen"
       :image-url="productData.technicalDrawingImage"
-      title="Gambar Teknis Spek CNP Baja Hitam — KENCANA®"
+      title="Gambar Teknis Spek CNP Baja Hitam — KENCANA"
       @close="closeTechnicalDrawing"
     />
   </div>

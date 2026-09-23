@@ -33,7 +33,7 @@ const scrollTo = (id: string) => {
           Dua Pilar Solusi Pintu Arsitektural untuk Seluruh Sudut Bangunan
         </h2>
         <p class="text-sm sm:text-base md:text-lg text-slate-600 leading-relaxed">
-          KENCANA® merevolusi konstruksi pintu di Indonesia dengan menghadirkan solusi pintu berbahan dasar <b>Baja Lapis Aluminium Seng (BjLAS) ZINIUM® G550</b>. Dirancang presisi untuk menjawab tantangan iklim tropis—dari kenyamanan akustik kamar tidur hingga ketahanan air konstan area basah kamar mandi.
+          KENCANA merevolusi konstruksi pintu di Indonesia dengan menghadirkan solusi pintu berbahan dasar <b>Baja Lapis Aluminium Seng (BjLAS) ZINIUM® G550</b>. Dirancang presisi untuk menjawab tantangan iklim tropis—dari kenyamanan akustik kamar tidur hingga ketahanan air konstan area basah kamar mandi.
         </p>
       </div>
 
@@ -52,7 +52,7 @@ const scrollTo = (id: string) => {
 
             <div class="space-y-3">
               <h3 class="text-xl sm:text-2xl lg:text-3xl font-extrabold text-slate-900 tracking-tight leading-snug">
-                Pintu Ruangan KENCANA®
+                Pintu Ruangan KENCANA
               </h3>
               <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
                 Menghadirkan keindahan serat kayu alami dan warna arsitektural modern tanpa risiko lapuk oleh rayap, melengkung karena suhu, atau menyusut. Dilengkapi sistem bantalan karet seal untuk privasi dan peredam suara antar ruangan.
@@ -102,7 +102,7 @@ const scrollTo = (id: string) => {
 
             <div class="space-y-3">
               <h3 class="text-xl sm:text-2xl lg:text-3xl font-extrabold text-slate-900 tracking-tight leading-snug">
-                Pintu Kamar Mandi KENCANA®
+                Pintu Kamar Mandi KENCANA
               </h3>
               <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
                 Jawaban tuntas atas kelemahan pintu kamar mandi konvensional seperti keropos, lapuk terkena air sabun, atau berjamur. Dilengkapi kisi jalusi louver untuk sirkulasi udara dan panel kaca buram untuk pencahayaan alami.

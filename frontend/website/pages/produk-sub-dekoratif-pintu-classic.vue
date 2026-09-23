@@ -18,13 +18,13 @@ useHead({
     {
       name: 'description',
       content:
-        'Produk / Dekoratif / Pintu. Pintu Ruangan dan Pintu Kamar Mandi KENCANA® karya anak bangsa dengan estetika dan durabilitas tinggi.'
+        'Produk / Dekoratif / Pintu. Pintu Ruangan dan Pintu Kamar Mandi KENCANA karya anak bangsa dengan estetika dan durabilitas tinggi.'
     },
     { property: 'og:title', content: 'Pintu - Kencana Ahlinya Baja Ringan' },
     {
       property: 'og:description',
       content:
-        'Pintu Ruangan dan Pintu Kamar Mandi KENCANA® karya anak bangsa dengan estetika dan durabilitas tinggi.'
+        'Pintu Ruangan dan Pintu Kamar Mandi KENCANA karya anak bangsa dengan estetika dan durabilitas tinggi.'
     },
     { property: 'og:image', content: '/assets/pintu/classic/card-pintu-ruangan-clean.png' },
     { property: 'og:type', content: 'product' }

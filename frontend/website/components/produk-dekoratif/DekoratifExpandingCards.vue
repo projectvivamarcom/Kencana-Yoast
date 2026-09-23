@@ -42,11 +42,8 @@ const onKeydown = (e: KeyboardEvent, id: string) => {
           Area Aplikasi
         </span>
         <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight mb-3">
-          Solusi Sesuai Kebutuhan Proyek Anda
         </h2>
         <p class="text-sm sm:text-base text-slate-500 leading-relaxed">
-          Jelajahi penerapan produk kami di berbagai area — mulai dari plafon, dinding, hingga
-          partisi ruangan, disesuaikan dengan karakteristik dan fungsi masing-masing ruang.
         </p>
       </div>
 

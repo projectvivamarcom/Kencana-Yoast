@@ -48,7 +48,7 @@ export const useKanalumProduct = () => {
 
   // Parameter specifications table
   const specDetails: RoofingSpecDetail[] = [
-    { label: 'Nama Produk', value: 'Kanalum (Kanal C Berat Tahan Karat) KENCANA®' },
+    { label: 'Nama Produk', value: 'Kanalum (Kanal C Berat Tahan Karat) KENCANA' },
     { label: 'Kategori Produk', value: 'Struktural / Rangka Baja Berat / Purlin & Gording' },
     { label: 'Bahan Baku', value: 'Baja Struktural Mutu Tinggi Lapis Aluminium-Seng (Hot-Dip AZ 100)' },
     { label: 'Massa Lapisan', value: '100 gram / m² (Zinc-Aluminium Alloy)' },
@@ -68,7 +68,7 @@ export const useKanalumProduct = () => {
       badge: 'Lebih Praktis Tanpa Cat',
       title: 'Hemat Biaya Proyek & Bebas Repot Pengecatan Meni',
       description:
-        'Kanalum KENCANA® telah dilapisi Aluminium-Seng Hot-Dip 100 g/m² langsung dari pabrik. Kontraktor dapat menghemat puluhan juta rupiah biaya bahan cat, upah tukang labur meni, dan mempercepat serah terima proyek pergudangan.',
+        'Kanalum KENCANA telah dilapisi Aluminium-Seng Hot-Dip 100 g/m² langsung dari pabrik. Kontraktor dapat menghemat puluhan juta rupiah biaya bahan cat, upah tukang labur meni, dan mempercepat serah terima proyek pergudangan.',
       image: '/assets/struktural/spek-kanalum.png',
       imageAlt: 'Diagram Spesifikasi Kanalum Kencana'
     },
@@ -206,7 +206,7 @@ export const useKanalumProduct = () => {
   const installationSteps: string[] = [
     'Pastikan balok rafter baja Wide Flange (WF) atau portal utama telah terpasang stabil dan terikat bracing.',
     'Pasang plat siku gording (cleat) pada sayap atas balok WF sesuai jarak sumbu gording yang direncanakan.',
-    'Angkat profil Kanalum KENCANA® dan posisikan di atas cleat, pastikan lubang support trekstang berada pada orientasi yang benar.',
+    'Angkat profil Kanalum KENCANA dan posisikan di atas cleat, pastikan lubang support trekstang berada pada orientasi yang benar.',
     'Kencangkan baut sambungan mutu tinggi antara badan Kanalum dan plat cleat gording.',
     'Pasang batang trekstang (sag rod) melewati lubang support untuk mengunci kelurusan gording sebelum lembaran atap disekrup.'
   ]

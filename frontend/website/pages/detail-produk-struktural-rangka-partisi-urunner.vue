@@ -44,13 +44,13 @@ useHead({
     {
       name: 'description',
       content:
-        'Produk / Struktural / Rangka Partisi / U Runner. U Runner KENCANA® merupakan solusi rangka dinding baja ringan yang fleksibel untuk dipadukan dengan berbagai produk cladding KENCANA, termasuk Ceiling, maupun material penutup lain seperti papan gypsum, papan semen, dan triplek.'
+        'Produk / Struktural / Rangka Partisi / U Runner. U Runner KENCANA merupakan solusi rangka dinding baja ringan yang fleksibel untuk dipadukan dengan berbagai produk cladding KENCANA, termasuk Ceiling, maupun material penutup lain seperti papan gypsum, papan semen, dan triplek.'
     },
     { property: 'og:title', content: 'Detail Produk Struktural / Rangka Partisi / U Runner - Kencana Ahlinya Baja Ringan' },
     {
       property: 'og:description',
       content:
-        'U Runner KENCANA® profil penuntun berbentuk U presisi sebagai dudukan atas dan bawah tiang metal stud agar dinding sekat kokoh, rata, dan lurus sempurna.'
+        'U Runner KENCANA profil penuntun berbentuk U presisi sebagai dudukan atas dan bawah tiang metal stud agar dinding sekat kokoh, rata, dan lurus sempurna.'
     },
     { property: 'og:image', content: '/assets/struktural/prod-sub-u-runner.webp' },
     { property: 'og:type', content: 'product' },
@@ -85,7 +85,7 @@ useHead({
         <div class="w-full flex justify-center items-center py-2 sm:py-4">
           <img
             :src="productData.horizontalProductImage"
-            alt="U Runner KENCANA® Profil Rangka Bantalan Dinding Partisi"
+            alt="U Runner KENCANA Profil Rangka Bantalan Dinding Partisi"
             class="w-full max-w-xl h-auto object-contain transition-transform duration-500 hover:scale-[1.02]"
             loading="eager"
           />
@@ -95,7 +95,7 @@ useHead({
         <div class="max-w-3xl mx-auto space-y-3 px-2">
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider text-red-600 bg-red-50 border border-red-100">
             <span class="w-1.5 h-1.5 rounded-full bg-red-600"></span>
-            KENCANA® DRYWALL &amp; PARTITION SYSTEMS
+            KENCANA DRYWALL &amp; PARTITION SYSTEMS
           </div>
 
           <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
@@ -118,7 +118,7 @@ useHead({
             Teknologi &amp; Anatomi Produk
           </span>
           <h3 class="text-lg sm:text-xl md:text-2xl font-extrabold text-slate-900 tracking-tight">
-            Keunggulan Struktur &amp; Desain U Runner KENCANA®
+            Keunggulan Struktur &amp; Desain U Runner KENCANA
           </h3>
         </div>
 
@@ -233,7 +233,7 @@ useHead({
         <RoofingFeatures
           :features="features"
           title="Fitur &amp; Keunggulan"
-          subtitle="Inovasi teknologi dan performa presisi sistem partisi KENCANA® memberikan perlindungan serta efisiensi maksimal."
+          subtitle="Inovasi teknologi dan performa presisi sistem partisi KENCANA memberikan perlindungan serta efisiensi maksimal."
         />
       </div>
 
@@ -260,7 +260,7 @@ useHead({
       <RoofingInstallation
         :steps="installationSteps"
         title="Panduan &amp; Petunjuk Instalasi"
-        subtitle="Ikuti panduan resmi teknisi KENCANA® untuk hasil perakitan rangka partisi yang presisi, kokoh, dan rapi sempurna."
+        subtitle="Ikuti panduan resmi teknisi KENCANA untuk hasil perakitan rangka partisi yang presisi, kokoh, dan rapi sempurna."
         safety-warning="Peringatan Teknis: Gunakan sekrup wafer head SDS untuk pertemuan sayap Metal Stud dan U Runner agar tidak membentuk gundukan saat ditutup papan gypsum."
       />
     </main>
@@ -273,7 +273,7 @@ useHead({
           KONSULTASI TEKNIS &amp; PEMESANAN
         </span>
         <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight max-w-2xl mx-auto">
-          Ingin Memasang Sistem Partisi Dinding KENCANA®?
+          Ingin Memasang Sistem Partisi Dinding KENCANA?
         </h2>
         <p class="text-sm sm:text-base text-slate-300 max-w-xl mx-auto leading-relaxed">
           Dapatkan panduan teknis pemasangan, perhitungan kebutuhan material U Runner &amp; Metal Stud, serta harga distributor terdekat di kota Anda.
@@ -299,7 +299,7 @@ useHead({
     <TechnicalDrawingModal
       :is-open="isTechnicalDrawingOpen"
       :image-url="productData.technicalDrawingImage"
-      title="Gambar Teknis U Runner KENCANA®"
+      title="Gambar Teknis U Runner KENCANA"
       @close="closeTechnicalDrawing"
     />
   </div>

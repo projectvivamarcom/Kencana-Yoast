@@ -14,7 +14,7 @@ definePageMeta({
 
 const pageTitle = 'Sub Produk Roofing & Walling / Atap - Kencana Ahlinya Baja Ringan'
 const pageDescription =
-  'Koleksi profil atap baja ringan berstandar SNI (Zinium®) dari KENCANA®. Pilihan sistem klip tanpa baut (Ecoclip, Ecosnap, Trimlock), profil gelombang (KR3, KR5, KR9, KR10, KR12, Ecospan, Ecotrim, Econine, Gelombang Bulat), atap lengkung, serta inovasi uPVC & Airclad.'
+  'Koleksi profil atap baja ringan berstandar SNI (Zinium®) dari KENCANA. Pilihan sistem klip tanpa baut (Ecoclip, Ecosnap, Trimlock), profil gelombang (KR3, KR5, KR9, KR10, KR12, Ecospan, Ecotrim, Econine, Gelombang Bulat), atap lengkung, serta inovasi uPVC & Airclad.'
 
 useHead({
   title: pageTitle,

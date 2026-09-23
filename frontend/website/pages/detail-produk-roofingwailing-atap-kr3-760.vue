@@ -42,13 +42,13 @@ useHead({
     {
       name: 'description',
       content:
-        'Produk / Roofing & Walling / Atap / KR-3 (760). Atap 3 gelombang trapesium dengan tinggi gelombang 30 mm (deep rib), daya tampung air debit besar, dan profil rusuk penguat tengah dari KENCANA®.'
+        'Produk / Roofing & Walling / Atap / KR-3 (760). Atap 3 gelombang trapesium dengan tinggi gelombang 30 mm (deep rib), daya tampung air debit besar, dan profil rusuk penguat tengah dari KENCANA.'
     },
     { property: 'og:title', content: 'Detail Produk KR-3 (760) - Kencana Ahlinya Baja Ringan' },
     {
       property: 'og:description',
       content:
-        'Profil atap 3 gelombang trapesium ekstra tinggi dengan daya tampung limpasan air maksimal dan rusuk penguat tengah dari KENCANA®.'
+        'Profil atap 3 gelombang trapesium ekstra tinggi dengan daya tampung limpasan air maksimal dan rusuk penguat tengah dari KENCANA.'
     },
     { property: 'og:image', content: '/assets/roofing-walling/atap/kr3.png' },
     { property: 'og:type', content: 'product' },

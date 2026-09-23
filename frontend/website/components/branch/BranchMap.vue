@@ -76,9 +76,10 @@ const buildPopupHtml = (branch: Branch) => {
           target="_blank" 
           rel="noopener noreferrer"
           class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-kencana-red text-white text-xs font-semibold hover:bg-red-700 transition-colors shadow-xs"
+          style="color: #ffffff !important;"
         >
-          <span>Google Maps</span>
-          <svg style="width:12px; height:12px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+          <span style="color: #ffffff !important;">Google Maps</span>
+          <svg style="width:12px; height:12px; color: #ffffff !important; stroke: #ffffff !important;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
         </a>
       </div>
     </div>
@@ -304,5 +305,9 @@ defineExpose({
 .kencana-custom-marker {
   background: transparent !important;
   border: none !important;
+}
+.kencana-leaflet-popup a,
+.kencana-leaflet-popup a span {
+  color: #ffffff !important;
 }
 </style>

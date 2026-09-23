@@ -48,7 +48,7 @@ export const useRengProduct = () => {
 
   // Parameter specifications table
   const specDetails: RoofingSpecDetail[] = [
-    { label: 'Nama Produk', value: 'Reng Asimetris KENCANA®' },
+    { label: 'Nama Produk', value: 'Reng Asimetris KENCANA' },
     { label: 'Kategori Produk', value: 'Struktural / Rangka Baja Ringan / Reng Atap' },
     { label: 'Bahan Baku', value: 'Baja Lapis Zinium® (55% Al, 43.5% Zn, 1.5% Si) High Tensile G550' },
     { label: 'Standar Mutu', value: 'SNI 8399:2017 (Rangka Baja Ringan) & SNI 4096:2007/2019 (BjLAS)' },
@@ -58,7 +58,7 @@ export const useRengProduct = () => {
     { label: 'Pilihan Ketebalan', value: '0.40 mm | 0.45 mm | 0.50 mm (#TidakTipuTipu)' },
     { label: 'Bentuk Penampang', value: 'Top Hat / Trapesium Asimetris dengan Bibir Pengaku Kunci' },
     { label: 'Fungsi Utama', value: 'Profil dudukan dan kuncian genteng metal, keramik, beton, dan tanah liat' },
-    { label: 'Kompatibilitas Kasau', value: 'Kanal C75, Kanal C80, dan Rangka Baja Ringan KENCANA®' }
+    { label: 'Kompatibilitas Kasau', value: 'Kanal C75, Kanal C80, dan Rangka Baja Ringan KENCANA' }
   ]
 
   // Showcase Cards
@@ -68,7 +68,7 @@ export const useRengProduct = () => {
       badge: 'Sudut Asimetris',
       title: 'Inovasi Sudut Asimetris: Genteng Rapi & Tidak Merosot',
       description:
-        'Desain kemiringan asimetris pada puncak dan sayap reng KENCANA® menciptakan kuncian ergonomis bagi dudukan genteng. Genteng terpasang lurus sejajar, tidak goyang, dan terkunci aman bahkan pada sudut kemiringan atap terjal.',
+        'Desain kemiringan asimetris pada puncak dan sayap reng KENCANA menciptakan kuncian ergonomis bagi dudukan genteng. Genteng terpasang lurus sejajar, tidak goyang, dan terkunci aman bahkan pada sudut kemiringan atap terjal.',
       image: '/assets/struktural/spek-reng-asimetris.png',
       imageAlt: 'Diagram Profil Reng Asimetris Kencana'
     },
@@ -157,7 +157,7 @@ export const useRengProduct = () => {
   // Compatible accessories
   const accessories: RoofingAccessoryItem[] = [
     {
-      name: 'Kanal C (Truss) KENCANA®',
+      name: 'Kanal C (Truss) KENCANA',
       subtitle: 'Profil Kasau Kuda-Kuda Baja Ringan Zinium® G550',
       image: '/assets/struktural/prod-sub-kanal-c.webp',
       badge: 'Kasau Match',
@@ -179,7 +179,7 @@ export const useRengProduct = () => {
       ]
     },
     {
-      name: 'Genteng Metal KENCANA®',
+      name: 'Genteng Metal KENCANA',
       subtitle: 'Genteng Zinium® Cakra, Klasik & Rocky Berpasir',
       image: '/assets/roofing-walling/genteng/genteng-cakra.png',
       badge: 'Roof Tile Match',
@@ -204,7 +204,7 @@ export const useRengProduct = () => {
 
   // Installation steps
   const installationSteps: string[] = [
-    'Pastikan seluruh kuda-kuda dan kasau Kanal C KENCANA® telah terpasang sejajar, kokoh, dan berjarak konsisten.',
+    'Pastikan seluruh kuda-kuda dan kasau Kanal C KENCANA telah terpasang sejajar, kokoh, dan berjarak konsisten.',
     'Mulai pemasangan reng dari bagian tepi bawah jurai tiris (eaves) menuju puncak bubungan atap.',
     'Ukur modul jarak antar reng menggunakan meteran atau mal pengatur jarak reng sesuai spesifikasi panjang gelombang genteng.',
     'Kencangkan sayap reng asimetris ke setiap kasau menggunakan 2 buah sekrup SDS reng di setiap titik pertemuan.',
@@ -220,7 +220,7 @@ export const useRengProduct = () => {
     subCategoryUrl: '/produk-struktural-rangkaatap',
     heroBgImage: '/assets/struktural/exp-reng-asimetris-kebanjiran.jpg',
     introBadge: 'INOVASI SUDUT ASIMETRIS KUNCI PRESISI & SNI 8399:2017',
-    introHeading: 'Reng Asimetris KENCANA®',
+    introHeading: 'Reng Asimetris KENCANA',
     introDescription:
       'Reng Asimetris KENCANA hadir sebagai solusi rangka baja ringan yang mampu menopang genteng dengan kokoh. Didesain secara inovatif dengan profil sudut asimetris yang membuat genteng terpasang dengan rapi, terkunci sempurna, dan tidak mudah merosot saat terpaan angin kencang maupun getaran.',
     sideImage: '/assets/struktural/prod-reng-asimetris-raw.png',

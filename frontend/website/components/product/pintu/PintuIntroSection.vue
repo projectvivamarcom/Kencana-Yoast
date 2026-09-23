@@ -19,10 +19,10 @@ withDefaults(
     cards: PintuShowcaseItem[]
   }>(),
   {
-    standingImageAlt: 'Sampel Pintu KENCANA®',
-    badgeText: 'KENCANA® Architectural Door Series',
+    standingImageAlt: 'Sampel Pintu KENCANA',
+    badgeText: 'KENCANA Architectural Door Series',
     tagline: 'Inovasi Pintu Baja Ringan Kuat, Presisi & Bernuansa Alami',
-    sectionTitle: 'Keunggulan Struktur & Detail Pintu KENCANA®',
+    sectionTitle: 'Keunggulan Struktur & Detail Pintu KENCANA',
     cards: () => []
   }
 )

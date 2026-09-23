@@ -47,7 +47,7 @@ export const useAircladProduct = () => {
 
   // Parameter specifications (pure HTML table)
   const specDetails: RoofingSpecDetail[] = [
-    { label: 'Nama Produk', value: 'Airclad KENCANA® (Dinding Metal Ventilasi)' },
+    { label: 'Nama Produk', value: 'Airclad KENCANA (Dinding Metal Ventilasi)' },
     { label: 'Bahan Material', value: 'Baja Lapis Seng Aluminium Zinium® SNI 4096:2007' },
     { label: 'Bentuk Profil', value: 'Interlocking Wall Cladding dengan Kisi Ventilasi' },
     { label: 'Lebar Efektif Modul', value: '200 mm – 300 mm per Panel' },
@@ -206,7 +206,7 @@ export const useAircladProduct = () => {
     subCategory: 'Atap',
     subCategoryUrl: '/produk-roofing-wailling-atap',
     heroBgImage: '/assets/img/produk/hero-banner.webp',
-    introBadge: 'KENCANA® Architectural Cladding Series',
+    introBadge: 'KENCANA Architectural Cladding Series',
     introHeading: 'Dinding Metal Ventilasi Airclad Pelindung Fasad Bangunan & Sirkulasi Alami',
     introDescription:
       'Airclad berfungsi sebagai lapisan pelindung dinding bangunan dari berbagai elemen eksternal seperti cuaca buruk (hujan, panas, angin), polusi, dan kerusakan fisik. Mampu mengubah tampilan bangunan secara keseluruhan dan memberikan nilai estetika yang tinggi pada fasad modern.',

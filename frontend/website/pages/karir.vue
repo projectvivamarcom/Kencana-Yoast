@@ -177,7 +177,7 @@ const recruitmentTimeline = [
     side: 'left',
     phase: 'Fase 01: Pendaftaran & Berkas',
     title: 'Temukan peran yang cocok untuk Anda',
-    desc: 'Temukan posisi terbuka dan temukan yang Anda inginkan di situs web KENCANA® daftar pekerjaan, atau media sosial.',
+    desc: 'Temukan posisi terbuka dan temukan yang Anda inginkan di situs web KENCANA daftar pekerjaan, atau media sosial.',
     duration: 'Mandiri (10 - 15 Menit)',
     tip: 'Pilih posisi dan cabang penempatan yang paling sesuai dengan domisili serta keahlian Anda.',
     icon: Search

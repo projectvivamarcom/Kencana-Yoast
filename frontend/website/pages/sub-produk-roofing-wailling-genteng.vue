@@ -14,7 +14,7 @@ definePageMeta({
 
 const pageTitle = 'Sub Produk Roofing & Walling / Genteng - Kencana Ahlinya Baja Ringan'
 const pageDescription =
-  'Koleksi genteng metal berstandar SNI (Zinium®) dari KENCANA®. Pilihan genteng metal berpasir alami peredam bising (Genteng Cakra, Genteng Rocky, Genteng Tora-Tora) dan genteng metal klasik (Genteng Klasik).'
+  'Koleksi genteng metal berstandar SNI (Zinium®) dari KENCANA. Pilihan genteng metal berpasir alami peredam bising (Genteng Cakra, Genteng Rocky, Genteng Tora-Tora) dan genteng metal klasik (Genteng Klasik).'
 
 useHead({
   title: pageTitle,
