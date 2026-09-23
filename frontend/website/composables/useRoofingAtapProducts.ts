@@ -111,7 +111,7 @@ export const useRoofingAtapProducts = () => {
       categoryLabel: 'Baut / Rib Standard',
       image: '/assets/roofing-walling/atap/kr5.png',
       href: '/detail-produk-roofingwailing-atap-kr5-750',
-      description: 'Produk unggulan terpopuler KENCANA®. Memiliki 5 gelombang trapesium simetris dengan talang pengaman tumpang-tindih (overlap) anti-bocor.',
+      description: 'Produk unggulan terpopuler KENCANA. Memiliki 5 gelombang trapesium simetris dengan talang pengaman tumpang-tindih (overlap) anti-bocor.',
       specs: ['Lebar Efektif: 750 mm', 'Profil Terfavorit Arsitek', 'Sistem Rusuk Kaku Anti-Lendut']
     },
     {
@@ -176,7 +176,7 @@ export const useRoofingAtapProducts = () => {
     },
     {
       id: 'upvc',
-      name: 'uPVC KENCANA®',
+      name: 'uPVC KENCANA',
       category: 'specialty',
       categoryLabel: 'Transparan & Inovasi',
       image: '/assets/roofing-walling/atap/upvc.png',
@@ -235,15 +235,15 @@ export const useRoofingAtapProducts = () => {
   ]
 
   const projectBanner = {
-    title: 'Referensi Proyek Atap KENCANA®',
+    title: 'Referensi Proyek Atap KENCANA',
     tagline: 'PORTOFOLIO & INSPIRASI ARSITEKTUR',
-    description: 'Eksplorasi ragam implementasi profil penutup atap baja ringan KENCANA® pada berbagai kawasan residensial, kompleks pergudangan, hingga infrastruktur industri berskala nasional.',
+    description: 'Eksplorasi ragam implementasi profil penutup atap baja ringan KENCANA pada berbagai kawasan residensial, kompleks pergudangan, hingga infrastruktur industri berskala nasional.',
     image: '/assets/roofing-walling/atap/Mask-group-1.png',
     href: '/proyek'
   }
 
   const preFooterBanner = {
-    title: 'Membangun Negeri Bersama KENCANA®',
+    title: 'Membangun Negeri Bersama KENCANA',
     image: '/assets/roofing-walling/atap/Group-48096489.png',
     alt: 'Membangun Negeri Bersama KENCANA'
   }

@@ -74,7 +74,7 @@ export const useWideFlangeProduct = () => {
 
   // Parameter specifications table
   const specDetails: RoofingSpecDetail[] = [
-    { label: 'Nama Produk', value: 'Besi Wide Flange (WF) KENCANA®' },
+    { label: 'Nama Produk', value: 'Besi Wide Flange (WF) KENCANA' },
     { label: 'Kategori Produk', value: 'Struktural / Rangka Baja Berat / Balok Kolom WF' },
     { label: 'Bahan Baku', value: 'Baja Karbon Struktural Mutu Tinggi (Hot Rolled Steel H-Beam / I-Beam)' },
     { label: 'Standar Mutu', value: 'SNI 07-7178-2006 (Baja Profil I-Beam & Wide Flange) & JIS G3101 SS400' },
@@ -160,7 +160,7 @@ export const useWideFlangeProduct = () => {
   // Compatible accessories
   const accessories: RoofingAccessoryItem[] = [
     {
-      name: 'Kanalum (Kanal C Berat) KENCANA®',
+      name: 'Kanalum (Kanal C Berat) KENCANA',
       subtitle: 'Gording Atap Zinium® Tahan Karat Tanpa Cat',
       image: '/assets/struktural/prod-sub-kanalum.webp',
       badge: 'Gording Match',
@@ -171,7 +171,7 @@ export const useWideFlangeProduct = () => {
       ]
     },
     {
-      name: 'CNP Baja Hitam KENCANA®',
+      name: 'CNP Baja Hitam KENCANA',
       subtitle: 'Profil Gording Rangka Dinding Industri',
       image: '/assets/struktural/card-clean-cnp-baja.png',
       badge: 'Purlin Match',
@@ -193,7 +193,7 @@ export const useWideFlangeProduct = () => {
       ]
     },
     {
-      name: 'Kanal C (Truss) KENCANA®',
+      name: 'Kanal C (Truss) KENCANA',
       subtitle: 'Rangka Kuda-Kuda Baja Ringan Zinium® G550',
       image: '/assets/struktural/prod-sub-kanal-c.webp',
       badge: 'Truss Match',

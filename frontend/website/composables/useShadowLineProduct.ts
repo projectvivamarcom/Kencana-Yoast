@@ -46,13 +46,13 @@ export const useShadowLineProduct = () => {
     heroBgImage: '/assets/struktural/proyek-hollow-plafon.jpg',
     horizontalProductImage: '/assets/struktural/card-clean-shadow-line.png',
     model3dUrl: '/assets/struktural/Shadow-Line.glb',
-    introHeading: 'Shadow Line KENCANA® Solusi Rangka Plafon Celah Tali Air Presisi',
+    introHeading: 'Shadow Line KENCANA Solusi Rangka Plafon Celah Tali Air Presisi',
     introDescription:
-      'Shadow Line KENCANA® adalah profil baja ringan berbentuk Z yang dirancang khusus untuk menciptakan efek celah tali air (shadow line) rapi dan modern di sekeliling dinding tepi plafon. Membantu mencegah retak rambut akibat muai susut dinding dan memberikan kesan plafon melayang (floating ceiling) yang mewah.',
+      'Shadow Line KENCANA adalah profil baja ringan berbentuk Z yang dirancang khusus untuk menciptakan efek celah tali air (shadow line) rapi dan modern di sekeliling dinding tepi plafon. Membantu mencegah retak rambut akibat muai susut dinding dan memberikan kesan plafon melayang (floating ceiling) yang mewah.',
     technicalDrawingImage: '/assets/img/spesifikasi-rangka-plafon.png',
     technicalBannerBg: '/assets/struktural/exp-plafon-shadow.jpg',
     technicalBannerText:
-      'Profil Z presisi tinggi KENCANA® memberikan aksen bayangan arsitektural yang konsisten, tahan korosi, dan mempercantik interior tanpa risiko retak perimeter.'
+      'Profil Z presisi tinggi KENCANA memberikan aksen bayangan arsitektural yang konsisten, tahan korosi, dan mempercantik interior tanpa risiko retak perimeter.'
   }
 
   // 3 HTML Anatomy cards
@@ -110,7 +110,7 @@ export const useShadowLineProduct = () => {
   ]
 
   const specDetails: RoofingSpecDetail[] = [
-    { label: 'Nama Produk', value: 'Shadow Line KENCANA®' },
+    { label: 'Nama Produk', value: 'Shadow Line KENCANA' },
     { label: 'Kategori Produk', value: 'Struktural / Rangka Plafon / Shadow Line Z Profile' },
     { label: 'Bahan Baku', value: 'Baja Lapis Zinium® G550 Berkekuatan Tarik Tinggi' },
     { label: 'SNI Material', value: 'SNI 4096:2007 / SNI 8399:2017' },
@@ -210,7 +210,7 @@ export const useShadowLineProduct = () => {
   // Compatible accessories
   const accessories: RoofingAccessoryItem[] = [
     {
-      name: 'Hollow Plafon KENCANA® 20×40',
+      name: 'Hollow Plafon KENCANA 20×40',
       subtitle: 'Rangka Batang Utama Penggantung Presisi',
       image: '/assets/struktural/card-clean-hollow.png',
       badge: 'Rangka Utama',
@@ -223,7 +223,7 @@ export const useShadowLineProduct = () => {
       ]
     },
     {
-      name: 'Wall Angle KENCANA® 20×20',
+      name: 'Wall Angle KENCANA 20×20',
       subtitle: 'Siku Perimeter Alternatif Tanpa Celah',
       image: '/assets/struktural/card-clean-wall-angle.png',
       badge: 'Perimeter Siku',
@@ -266,8 +266,8 @@ export const useShadowLineProduct = () => {
   // 5 Installation Steps
   const installationSteps: string[] = [
     'Tentukan garis elevasi ketinggian plafon pada sekeliling dinding ruangan menggunakan laser level atau waterpass selang, lalu tandai batas penempatan celah.',
-    'Pasang profil Shadow Line KENCANA® mengikuti garis elevasi dinding menggunakan sekrup fischer atau paku beton pada setiap jarak interval 40-50 cm.',
-    'Rakit rangka utama Hollow 40x40 dan hollow pembagi 20x40 KENCANA® dengan pola modul standar 60x60 cm, lalu kaitkan ujung batang ke penumpu Shadow Line.',
+    'Pasang profil Shadow Line KENCANA mengikuti garis elevasi dinding menggunakan sekrup fischer atau paku beton pada setiap jarak interval 40-50 cm.',
+    'Rakit rangka utama Hollow 40x40 dan hollow pembagi 20x40 KENCANA dengan pola modul standar 60x60 cm, lalu kaitkan ujung batang ke penumpu Shadow Line.',
     'Pasang lembaran papan gypsum ke rangka hollow menggunakan drywall screw. Posisikan tepi papan tepat bersandar pada bibir dalam profil Shadow Line.',
     'Rapikan pertemuan papan gypsum dengan joint tape & compound. Lindungi celah tali air 10x10 mm menggunakan masking tape sebelum pengecatan akhir.'
   ]

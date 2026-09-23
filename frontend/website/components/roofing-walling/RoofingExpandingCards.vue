@@ -38,14 +38,10 @@ const onKeydown = (e: KeyboardEvent, id: string) => {
       <!-- Section Header -->
       <div class="mb-8 sm:mb-10 max-w-2xl">
         <span class="inline-block text-[#E31E24] text-xs sm:text-sm font-bold tracking-[0.15em] uppercase mb-2">
-          Panduan &amp; Solusi Teknis
         </span>
         <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight mb-3">
-          Aplikasi &amp; Keunggulan Roofing KENCANA®
         </h2>
         <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
-          Ketahui teknik pemilihan atap, perawatan genteng metal, hingga sistem ventilasi yang tepat
-          untuk mengoptimalkan kenyamanan dan ketahanan struktur bangunan Anda.
         </p>
       </div>
 

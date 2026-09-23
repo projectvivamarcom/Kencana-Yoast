@@ -42,13 +42,13 @@ useHead({
     {
       name: 'description',
       content:
-        'Produk / Roofing & Walling / Atap / KR-10 (760). Atap baja ringan 10 gelombang simetris untuk bangunan bentangan lebar dan sudut kemiringan landai dari KENCANA®.'
+        'Produk / Roofing & Walling / Atap / KR-10 (760). Atap baja ringan 10 gelombang simetris untuk bangunan bentangan lebar dan sudut kemiringan landai dari KENCANA.'
     },
     { property: 'og:title', content: 'Detail Produk KR-10 (760) - Kencana Ahlinya Baja Ringan' },
     {
       property: 'og:description',
       content:
-        'Profil 10 gelombang simetris lebar 760 mm dengan alur pengaman anti kebocoran dari KENCANA®.'
+        'Profil 10 gelombang simetris lebar 760 mm dengan alur pengaman anti kebocoran dari KENCANA.'
     },
     { property: 'og:image', content: '/assets/roofing-walling/atap/kr10.png' },
     { property: 'og:type', content: 'product' },

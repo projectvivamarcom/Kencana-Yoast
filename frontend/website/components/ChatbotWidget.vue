@@ -478,7 +478,7 @@ const downloadConversation = (format: 'txt' | 'md' = 'txt') => {
     content += `# Riwayat Percakapan Chatbot MiCan - KENCANA\n\n`
     content += `- **Tanggal**: ${dateStr} ${timeStr} WIB\n`
     content += `- **Website**: [kencanaindonesia.co.id](https://kencanaindonesia.co.id)\n`
-    content += `- **WhatsApp CS**: [+62 811-3115-8000](https://wa.me/6281131158000)\n\n`
+    content += `- **WhatsApp Hallo KENCANA**: [+62 811-3115-8000](https://wa.me/6281131158000)\n\n`
     content += `---\n\n`
 
     messages.value.forEach((msg) => {
@@ -586,7 +586,7 @@ const sendMessage = async () => {
     messages.value.push({
       id: 'bot-err-' + Date.now(),
       role: 'assistant',
-      content: 'Koneksi ke asisten AI sedang terhambat. Silakan hubungi langsung Customer Service KENCANA via WhatsApp di [Hubungi CS via WhatsApp](https://wa.me/6281131158000).',
+      content: 'Koneksi ke asisten AI sedang terhambat. Silakan hubungi langsung Hallo KENCANA via WhatsApp di [Hubungi Hallo KENCANA via WhatsApp](https://wa.me/6281131158000).',
       time: getCurrentTime()
     })
   } finally {
@@ -603,7 +603,7 @@ const createActionButtonHtml = (url: string, customLabel?: string): string => {
   let iconSvg = `<svg class="w-3.5 h-3.5 inline-block shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>`
 
   if (cleanUrl.includes('wa.me') || cleanUrl.includes('whatsapp')) {
-    if (!customLabel) label = 'Hubungi CS via WhatsApp'
+    if (!customLabel) label = 'Hubungi Hallo KENCANA via WhatsApp'
     bgClass = 'bg-emerald-600 hover:bg-emerald-700 text-white'
     iconSvg = `<svg class="w-3.5 h-3.5 inline-block shrink-0 fill-current" viewBox="0 0 24 24"><path d="M12.031 2c-5.514 0-9.999 4.486-9.999 10 0 1.763.459 3.481 1.332 4.996l-1.364 4.986 5.105-1.338c1.458.796 3.102 1.215 4.767 1.215 5.515 0 10-4.486 10-10s-4.485-10-9.999-10zm5.828 14.218c-.244.688-1.428 1.314-1.975 1.371-.502.052-1.156.082-3.351-.828-2.802-1.162-4.593-4.01-4.735-4.198-.139-.188-1.137-1.514-1.137-2.888 0-1.374.72-2.05.975-2.332.254-.282.553-.353.738-.353.184 0 .367.002.528.01.171.008.401-.065.627.478.236.567.804 1.961.875 2.104.07.142.117.309.023.497-.094.187-.141.304-.283.472-.141.169-.297.377-.424.506-.142.143-.29.298-.125.58.165.283.735 1.214 1.577 1.965 1.084.966 1.998 1.266 2.28 1.408.283.141.448.118.614-.071.165-.188.707-.824.895-1.106.188-.283.376-.235.635-.141.259.094 1.646.776 1.928.918.283.141.471.212.542.33.07.118.07.683-.174 1.371z"/></svg>`
   } else if (cleanUrl.includes('kencanastore.co.id')) {
@@ -621,7 +621,7 @@ const createActionButtonHtml = (url: string, customLabel?: string): string => {
   }
   // Aturan tab baru (target="_blank"):
   // HANYA untuk:
-  // 1. Hubungi CS via WhatsApp (wa.me / whatsapp)
+  // 1. Hubungi Hallo KENCANA via WhatsApp (wa.me / whatsapp)
   // 2. KENCANA Store (kencanastore.co.id)
   // 3. Katalog Produk (katalog / /katalog)
   // Link lainnya (seperti Kalkulator Baja Ringan, Cabang Kencana, dll.) dibuka di halaman/tab yang sama (riwayat chat tetap tersimpan aman).
@@ -1169,7 +1169,7 @@ const copyToClipboard = async (msg: ChatMessage) => {
                   />
                 </div>
                 <div class="mt-1 text-center">
-                  <span class="font-extrabold text-red-600 text-xs tracking-wider block">KENCANA®</span>
+                  <span class="font-extrabold text-red-600 text-xs tracking-wider block">KENCANA</span>
                   <span class="text-[8px] text-slate-500 font-bold uppercase tracking-tight block">AHLINYA BAJA RINGAN</span>
                 </div>
               </div>
@@ -1445,7 +1445,7 @@ const copyToClipboard = async (msg: ChatMessage) => {
 
       <!-- FOOTER -->
       <div class="px-4 py-2 bg-slate-50 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-400 shrink-0 select-none">
-        <span class="font-medium text-slate-500">By Kencana</span>
+        <span class="font-medium text-slate-500">By <strong class="font-bold text-slate-700">KENCANA</strong></span>
         <div class="flex items-center gap-1.5 text-slate-500">
           <ShieldCheck class="w-3.5 h-3.5 text-slate-400" />
           <span>Data Anda aman bersama kami</span>

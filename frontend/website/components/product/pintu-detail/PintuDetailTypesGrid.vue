@@ -23,7 +23,7 @@ const emit = defineEmits<{
             Tipe {{ categoryName }}
           </h2>
           <p class="text-sm text-slate-500 mt-0.5">
-            Pilihan varian model pintu arsitektural berbahan baja ringan KENCANA®.
+            Pilihan varian model pintu arsitektural berbahan baja ringan KENCANA.
           </p>
         </div>
       </div>

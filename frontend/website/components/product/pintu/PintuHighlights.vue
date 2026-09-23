@@ -40,7 +40,7 @@ const getIconComponent = (iconName: string) => {
         </div>
 
         <h2 class="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight mb-4">
-          4 Keunggulan Rekayasa Pintu Baja Ringan KENCANA®
+          4 Keunggulan Rekayasa Pintu Baja Ringan KENCANA
         </h2>
 
         <p class="text-sm sm:text-base md:text-lg text-slate-600 leading-relaxed">

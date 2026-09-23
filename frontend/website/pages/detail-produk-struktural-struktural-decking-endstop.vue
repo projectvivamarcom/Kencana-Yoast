@@ -51,7 +51,7 @@ useHead({
     {
       property: 'og:description',
       content:
-        'End Stop KENCANA® pelat penutup ujung gelombang floordeck presisi, mencegah tumpahnya semen cor, berbahan Zinium® G550 anti karat.'
+        'End Stop KENCANA pelat penutup ujung gelombang floordeck presisi, mencegah tumpahnya semen cor, berbahan Zinium® G550 anti karat.'
     },
     { property: 'og:image', content: '/assets/struktural/card-clean-endstop.png' },
     { property: 'og:type', content: 'product' },
@@ -86,7 +86,7 @@ useHead({
         <div class="w-full flex justify-center items-center py-2 sm:py-4">
           <img
             :src="productData.horizontalProductImage"
-            alt="End Stop KENCANA® Pelat Penutup Ujung Cor Floordeck Presisi"
+            alt="End Stop KENCANA Pelat Penutup Ujung Cor Floordeck Presisi"
             class="w-full max-w-2xl h-auto object-contain transition-transform duration-500 hover:scale-[1.02]"
             loading="eager"
           />
@@ -96,7 +96,7 @@ useHead({
         <div class="max-w-3xl mx-auto space-y-3 px-2">
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider text-red-600 bg-red-50 border border-red-100">
             <span class="w-1.5 h-1.5 rounded-full bg-red-600"></span>
-            KENCANA® FLOOR DECK PERIMETER CLOSURES
+            KENCANA FLOOR DECK PERIMETER CLOSURES
           </div>
 
           <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
@@ -119,7 +119,7 @@ useHead({
             Teknologi &amp; Anatomi Produk
           </span>
           <h3 class="text-lg sm:text-xl md:text-2xl font-extrabold text-slate-900 tracking-tight">
-            Keunggulan Struktur &amp; Desain End Stop KENCANA®
+            Keunggulan Struktur &amp; Desain End Stop KENCANA
           </h3>
         </div>
 
@@ -236,7 +236,7 @@ useHead({
         <RoofingFeatures
           :features="features"
           title="Fitur &amp; Keunggulan"
-          subtitle="Inovasi pelat penutup End Stop KENCANA® memberikan kerapian tepi pengecoran lantai serta mencegah semen cor tumpah ke celah balok."
+          subtitle="Inovasi pelat penutup End Stop KENCANA memberikan kerapian tepi pengecoran lantai serta mencegah semen cor tumpah ke celah balok."
         />
       </div>
 
@@ -263,7 +263,7 @@ useHead({
       <RoofingInstallation
         :steps="installationSteps"
         title="Panduan &amp; Petunjuk Instalasi"
-        subtitle="Ikuti panduan resmi teknisi KENCANA® untuk pemasangan pelat End Stop penutup gelombang floordeck yang rapat dan presisi."
+        subtitle="Ikuti panduan resmi teknisi KENCANA untuk pemasangan pelat End Stop penutup gelombang floordeck yang rapat dan presisi."
         safety-warning="Peringatan Teknis: Pastikan seluruh lekukan End Stop terpasang pas pada gelombang floordeck dan disekrup kuat sebelum beton basah dituangkan."
       />
     </main>
@@ -302,7 +302,7 @@ useHead({
     <TechnicalDrawingModal
       :is-open="isTechnicalDrawingOpen"
       :image-url="productData.technicalDrawingImage"
-      title="Gambar Teknis End Stop Floordeck KENCANA®"
+      title="Gambar Teknis End Stop Floordeck KENCANA"
       @close="closeTechnicalDrawing"
     />
   </div>

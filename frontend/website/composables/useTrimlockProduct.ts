@@ -47,7 +47,7 @@ export const useTrimlockProduct = () => {
 
   // Parameter specifications (pure HTML table)
   const specDetails: RoofingSpecDetail[] = [
-    { label: 'Nama Produk', value: 'Trimlock KENCANA®' },
+    { label: 'Nama Produk', value: 'Trimlock KENCANA' },
     { label: 'Bahan Material', value: 'Baja Lapis Seng Aluminium Zinium® SNI 4096:2007' },
     { label: 'Tipe Sambungan', value: 'Boltless Concealed Fixing (Klip Tersembunyi)' },
     { label: 'Lebar Efektif', value: '650 mm' },
@@ -230,7 +230,7 @@ export const useTrimlockProduct = () => {
     subCategory: 'Atap',
     subCategoryUrl: '/produk-roofing-wailling-atap',
     heroBgImage: '/assets/img/produk/hero-banner.webp',
-    introBadge: 'KENCANA® Concealed Boltless Series',
+    introBadge: 'KENCANA Concealed Boltless Series',
     introHeading: 'Atap Boltless Sistem Klip Tersembunyi Bebas Pelubangan Baut untuk Perlindungan Maksimal',
     introDescription:
       'Trimlock hadir sebagai solusi atap baja ringan modern dengan sistem penguncian tersembunyi (concealed fixing) tanpa pelubangan sekrup tembus pada lembaran. Dilengkapi rusuk gelombang tinggi 38 mm, Trimlock memberikan kapasitas drainase air hujan optimal dan dapat diaplikasikan pada atap sudut kemiringan sangat landai hingga 2 derajat.',

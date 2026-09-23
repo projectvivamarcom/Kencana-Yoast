@@ -83,7 +83,7 @@ export const useEcoclipProduct = () => {
     subCategoryUrl: '/produk-roofing-wailling-atap',
     heroBgImage: '/assets/img/produk/hero-banner.webp',
     sideImage: '/assets/roofing-walling/atap/ecoclip.png',
-    introBadge: 'KENCANA® Boltless Roofing Series',
+    introBadge: 'KENCANA Boltless Roofing Series',
     introHeading: 'Solusi Atap & Cladding Boltless Modern Bebas Sekrup Luar',
     introDescription:
       'Ecoclip hadir sebagai solusi atap baja ringan dan cladding modern dengan tampilan rapi dan estetik tanpa sekrup terbuka (boltless). Sistem pengikatan tersembunyi (concealed fixing) serta penjepitan (fixing strap) memperkuat pemasangan dan meningkatkan ketahanan terhadap kebocoran serta beban angin tinggi.',

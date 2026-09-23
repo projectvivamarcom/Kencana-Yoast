@@ -45,7 +45,7 @@ const isTechnicalModalOpen = ref(false)
           </div>
 
           <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white mb-3 leading-tight">
-            {{ product.title }} <span class="text-[#E31E24]">KENCANA®</span>
+            {{ product.title }} <span class="text-[#E31E24]">KENCANA</span>
           </h1>
 
           <p class="text-base sm:text-lg font-semibold text-red-300 mb-4">
@@ -162,7 +162,7 @@ const isTechnicalModalOpen = ref(false)
               <h3 class="font-extrabold text-sm sm:text-base text-slate-900">
                 Gambar Teknis &amp; Dimensi {{ product.title }}
               </h3>
-              <p class="text-xs text-slate-500">Standar pabrikasi roll-forming orisinal KENCANA®</p>
+              <p class="text-xs text-slate-500">Standar pabrikasi roll-forming orisinal KENCANA</p>
             </div>
           </div>
           <button

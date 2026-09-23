@@ -49,7 +49,7 @@ useHead({
     {
       property: 'og:description',
       content:
-        'Furing System KENCANA® sistem rangka gantung modular bersuspensi klip presisi, Zinium® G550 anti lendut dan tahan karat seumur bangunan.'
+        'Furing System KENCANA sistem rangka gantung modular bersuspensi klip presisi, Zinium® G550 anti lendut dan tahan karat seumur bangunan.'
     },
     { property: 'og:image', content: '/assets/struktural/card-clean-furing.png' },
     { property: 'og:type', content: 'product' },
@@ -84,7 +84,7 @@ useHead({
         <div class="w-full flex justify-center items-center py-2 sm:py-4">
           <img
             :src="productData.horizontalProductImage"
-            alt="Furing System KENCANA® Rangka Plafon Modular Suspensi Presisi"
+            alt="Furing System KENCANA Rangka Plafon Modular Suspensi Presisi"
             class="w-full max-w-2xl h-auto object-contain transition-transform duration-500 hover:scale-[1.02]"
             loading="eager"
           />
@@ -94,7 +94,7 @@ useHead({
         <div class="max-w-3xl mx-auto space-y-3 px-2">
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider text-red-600 bg-red-50 border border-red-100">
             <span class="w-1.5 h-1.5 rounded-full bg-red-600"></span>
-            KENCANA® MODULAR SUSPENSION CEILING SYSTEMS
+            KENCANA MODULAR SUSPENSION CEILING SYSTEMS
           </div>
 
           <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
@@ -117,7 +117,7 @@ useHead({
             Teknologi &amp; Anatomi Produk
           </span>
           <h3 class="text-lg sm:text-xl md:text-2xl font-extrabold text-slate-900 tracking-tight">
-            Keunggulan Struktur &amp; Desain Furing System KENCANA®
+            Keunggulan Struktur &amp; Desain Furing System KENCANA
           </h3>
         </div>
 
@@ -232,7 +232,7 @@ useHead({
         <RoofingFeatures
           :features="features"
           title="Fitur &amp; Keunggulan"
-          subtitle="Inovasi teknologi suspensi modular Furing System KENCANA® menghadirkan kecepatan waktu instalasi dan kerataan permukaan plafon gantung yang presisi."
+          subtitle="Inovasi teknologi suspensi modular Furing System KENCANA menghadirkan kecepatan waktu instalasi dan kerataan permukaan plafon gantung yang presisi."
         />
       </div>
 
@@ -259,7 +259,7 @@ useHead({
       <RoofingInstallation
         :steps="installationSteps"
         title="Panduan &amp; Petunjuk Instalasi"
-        subtitle="Ikuti panduan resmi teknisi KENCANA® untuk perakitan rangka furing plafon gantung yang presisi, rata sempurna, dan kokoh."
+        subtitle="Ikuti panduan resmi teknisi KENCANA untuk perakitan rangka furing plafon gantung yang presisi, rata sempurna, dan kokoh."
         safety-warning="Peringatan Teknis: Kunci baut mur M4 pada hanger plafon ganda untuk memastikan batang suspensi terkunci kaku dan tidak bergeser saat pembebanan gipsum."
       />
     </main>
@@ -298,7 +298,7 @@ useHead({
     <TechnicalDrawingModal
       :is-open="isTechnicalDrawingOpen"
       :image-url="productData.technicalDrawingImage"
-      title="Gambar Teknis Furing System KENCANA®"
+      title="Gambar Teknis Furing System KENCANA"
       @close="closeTechnicalDrawing"
     />
   </div>

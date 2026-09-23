@@ -50,7 +50,7 @@ useHead({
     {
       property: 'og:description',
       content:
-        'Nok Standart KENCANA® menutup celah di puncak atap secara presisi, melindungi bangunan dari debu, air hujan, dan hewan kecil.'
+        'Nok Standart KENCANA menutup celah di puncak atap secara presisi, melindungi bangunan dari debu, air hujan, dan hewan kecil.'
     },
     { property: 'og:image', content: '/assets/roofing-walling/aksesoris/nok-standar-segitiga.png' },
     { property: 'og:type', content: 'product' },

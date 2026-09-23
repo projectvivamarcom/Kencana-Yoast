@@ -48,13 +48,13 @@ export const useEndStopProduct = () => {
     model3dUrl: '',
     has3dModel: false,
     productImage: '/assets/struktural/card-clean-endstop.png',
-    introHeading: 'End Stop KENCANA® Pelat Penutup Ujung Cor Floordeck Presisi',
+    introHeading: 'End Stop KENCANA Pelat Penutup Ujung Cor Floordeck Presisi',
     introDescription:
       'End Stop KENCANA hadir sebagai komponen pendukung dek lantai dengan sirip pengaku yang membantu memperkuat ikatan dengan beton setelah pengecoran serta mengurangi risiko getaran dan pergeseran. Dirancang sedemikian rupa dengan lebar tidak sampai setengah meter, membuat atap ini mudah dipasang.',
     technicalDrawingImage: '/assets/struktural/spek-endstop.png',
     technicalBannerBg: '/assets/struktural/exp-decking-floordeck-kekuatan.jpg',
     technicalBannerText:
-      'Pelat End Stop KENCANA® berbahan Zinium® G550, dirancang presisi untuk menutup rongga gelombang floordeck dan mencegah luberan semen cor.'
+      'Pelat End Stop KENCANA berbahan Zinium® G550, dirancang presisi untuk menutup rongga gelombang floordeck dan mencegah luberan semen cor.'
   }
 
   // 3 HTML Anatomy cards
@@ -112,7 +112,7 @@ export const useEndStopProduct = () => {
   ]
 
   const specDetails: RoofingSpecDetail[] = [
-    { label: 'Nama Produk', value: 'End Stop Floordeck KENCANA®' },
+    { label: 'Nama Produk', value: 'End Stop Floordeck KENCANA' },
     { label: 'Kategori Produk', value: 'Struktural / Struktural Decking / Endstop Profil' },
     { label: 'Bahan Baku', value: 'Baja Lapis Zinium® G550 Berkekuatan Tarik Tinggi' },
     { label: 'SNI Material', value: 'SNI 4096:2007 / SNI 8399:2017' },
@@ -267,7 +267,7 @@ export const useEndStopProduct = () => {
   // 5-step installation
   const installationSteps: string[] = [
     'Pastikan seluruh lembaran floordeck (Ecodeck atau KF-620) telah terpasang dan terkunci kencang pada balok penumpu.',
-    'Posisikan pelat End Stop KENCANA® pada ujung lembaran floordeck yang menghadap ke luar tepi balok.',
+    'Posisikan pelat End Stop KENCANA pada ujung lembaran floordeck yang menghadap ke luar tepi balok.',
     'Rapatkan lekukan End Stop tepat mengikuti bentuk profil lembah dan puncak gelombang floordeck.',
     'Kencangkan End Stop ke rusuk floordeck menggunakan sekrup SDS pada setiap jarak 30-40 cm agar terkunci rapat.',
     'Periksa kembali sambungan tepi untuk memastikan tidak ada celah terbuka sebelum adukan beton cor dituang.'

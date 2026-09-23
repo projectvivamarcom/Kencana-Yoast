@@ -47,7 +47,7 @@ export const useNokBulatProduct = () => {
 
   // Parameter specifications table
   const specDetails: RoofingSpecDetail[] = [
-    { label: 'Nama Produk', value: 'Nok Bulat KENCANA® (Round Ridge)' },
+    { label: 'Nama Produk', value: 'Nok Bulat KENCANA (Round Ridge)' },
     { label: 'Bahan Baku', value: 'Baja Lapis Zinium® (55% Al, 43.5% Zn, 1.5% Si) SNI 4096:2007' },
     { label: 'Lapisan Pelindung', value: 'BjLAS AZ100 Resmi Kencana' },
     { label: 'Finishing Permukaan', value: 'Color Coated Glossy & Varian Taburan Pasir (Rocky)' },
@@ -203,10 +203,10 @@ export const useNokBulatProduct = () => {
     subCategory: 'Aksesoris',
     subCategoryUrl: '/sub-produk-roofing-wailling-aksesoris',
     heroBgImage: '/assets/img/produk/hero-banner.webp',
-    introBadge: 'KENCANA® Roof Accessory System',
+    introBadge: 'KENCANA Roof Accessory System',
     introHeading: 'Nok Bulat Bubungan Puncak Setengah Lingkaran Aerodinamis & Elegan',
     introDescription:
-      'Nok Bulat KENCANA® adalah aksesori utama pada sistem penutup atap yang berfungsi menutup celah di puncak atap dan jurai luar bangunan. Menghadirkan profil lengkung setengah lingkaran yang elegan dan aerodinamis, nok ini memecah terpaan angin badai serta melindungi bangunan dari debu, air hujan, dan hewan kecil. Diproduksi dari baja lapis Zinium® bersertifikasi SNI 4096:2007 yang tahan karat puluhan tahun.',
+      'Nok Bulat KENCANA adalah aksesori utama pada sistem penutup atap yang berfungsi menutup celah di puncak atap dan jurai luar bangunan. Menghadirkan profil lengkung setengah lingkaran yang elegan dan aerodinamis, nok ini memecah terpaan angin badai serta melindungi bangunan dari debu, air hujan, dan hewan kecil. Diproduksi dari baja lapis Zinium® bersertifikasi SNI 4096:2007 yang tahan karat puluhan tahun.',
     sideImage: '/assets/roofing-walling/aksesoris/nok-bulat.png',
     technicalBannerBg: '/assets/img/produk/hero-banner.webp',
     technicalBannerText:

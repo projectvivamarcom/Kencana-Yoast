@@ -85,10 +85,10 @@ useHead({
     <PintuIntroSection
       :standing-image="productData.illustrationImage"
       standing-image-alt="Sampel Daun Pintu Kamar Mandi KENCANA"
-      badge-text="KENCANA® Waterproof Door Series"
+      badge-text="KENCANA Waterproof Door Series"
       :tagline="productData.secondaryTagline"
       :description="productData.tagline"
-      section-title="Keunggulan Struktur Pintu Kamar Mandi KENCANA®"
+      section-title="Keunggulan Struktur Pintu Kamar Mandi KENCANA"
       :cards="introCards"
     />
 

@@ -25,6 +25,7 @@ export interface CeilingProductData {
   title: string
   category: string
   parentCategory: string
+  heroBgImage?: string
   tagline: string
   description: string
   technicalBannerText: string

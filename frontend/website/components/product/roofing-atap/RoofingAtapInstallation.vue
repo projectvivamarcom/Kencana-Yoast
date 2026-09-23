@@ -45,7 +45,7 @@ const generalSteps = [
           Panduan &amp; Video Instalasi {{ productTitle }}
         </h2>
         <p class="text-sm sm:text-base text-slate-600">
-          Ikuti standar prosedur instalasi resmi dari KENCANA® untuk menjamin struktur atap kokoh, rapi, dan tahan bocor dalam jangka panjang.
+          Ikuti standar prosedur instalasi resmi dari KENCANA untuk menjamin struktur atap kokoh, rapi, dan tahan bocor dalam jangka panjang.
         </p>
       </div>
 
@@ -124,7 +124,7 @@ const generalSteps = [
           </div>
 
           <div class="mt-6 pt-5 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
-            <span>Perlu panduan teknik oleh aplikator tersertifikasi KENCANA®?</span>
+            <span>Perlu panduan teknik oleh aplikator tersertifikasi KENCANA?</span>
             <NuxtLink
               to="/contact"
               class="inline-flex items-center gap-1.5 font-bold text-[#E31E24] hover:text-red-700 transition-colors"
@@ -168,7 +168,7 @@ const generalSteps = [
           </div>
 
           <div class="mt-6 pt-4 border-t border-amber-200/60 text-[11px] text-amber-800 font-medium">
-            Garansi produk KENCANA® berlaku optimal jika prosedur instalasi dilakukan sesuai manual teknis resmi.
+            Garansi produk KENCANA berlaku optimal jika prosedur instalasi dilakukan sesuai manual teknis resmi.
           </div>
         </div>
       </div>

@@ -42,13 +42,13 @@ useHead({
     {
       name: 'description',
       content:
-        'Produk / Roofing & Walling / Genteng / Genteng Klasik. Genteng metal profil klasik elegan super ringan 1/10 genteng beton, anti karat dan aman gempa dari KENCANA®.'
+        'Produk / Roofing & Walling / Genteng / Genteng Klasik. Genteng metal profil klasik elegan super ringan 1/10 genteng beton, anti karat dan aman gempa dari KENCANA.'
     },
     { property: 'og:title', content: 'Detail Produk Genteng Klasik - Kencana Ahlinya Baja Ringan' },
     {
       property: 'og:description',
       content:
-        'Genteng metal klasik berbobot ringan 1/10 genteng beton berdaya tahan puluhan tahun dari KENCANA®.'
+        'Genteng metal klasik berbobot ringan 1/10 genteng beton berdaya tahan puluhan tahun dari KENCANA.'
     },
     { property: 'og:image', content: '/assets/roofing-walling/genteng/genteng-klasik.png' },
     { property: 'og:type', content: 'product' },

@@ -462,7 +462,7 @@ export const usePintuProduct = () => {
   const activeDoorSwing = ref<PintuDoorSwing>('kanan')
   const isTechnicalDrawingOpen = ref(false)
   const currentModalImage = ref('/assets/pintu/spekpinturk.png')
-  const currentModalTitle = ref('Gambar Teknis & Spesifikasi Pintu Ruangan KENCANA®')
+  const currentModalTitle = ref('Gambar Teknis & Spesifikasi Pintu Ruangan KENCANA')
 
   // Virtual Tour State
   const activeTourCategory = ref<PintuCategory>('ruangan')
@@ -499,7 +499,7 @@ export const usePintuProduct = () => {
       id: 'r-frame',
       top: '12%',
       left: '27%',
-      title: 'Kusen Modular KENCANA® & Karet EPDM',
+      title: 'Kusen Modular KENCANA & Karet EPDM',
       description: 'Kusen presisi interlocking pabrikasi dilengkapi karet gasket kedap suara untuk kenyamanan privasi kamar tidur.',
       tag: 'Kusen Kedap'
     }
@@ -583,10 +583,10 @@ export const usePintuProduct = () => {
   const openTechnicalDrawing = (category: PintuCategory = 'ruangan') => {
     if (category === 'kamar-mandi') {
       currentModalImage.value = '/assets/pintu/spekpintukm.png'
-      currentModalTitle.value = 'Gambar Teknis & Detail Spesifikasi Pintu Kamar Mandi KENCANA®'
+      currentModalTitle.value = 'Gambar Teknis & Detail Spesifikasi Pintu Kamar Mandi KENCANA'
     } else {
       currentModalImage.value = '/assets/pintu/spekpinturk.png'
-      currentModalTitle.value = 'Gambar Teknis & Detail Spesifikasi Pintu Ruangan KENCANA®'
+      currentModalTitle.value = 'Gambar Teknis & Detail Spesifikasi Pintu Ruangan KENCANA'
     }
     isTechnicalDrawingOpen.value = true
   }

@@ -46,13 +46,13 @@ export const useFuringProduct = () => {
     heroBgImage: '/assets/struktural/proyek-furing-system.jpg',
     horizontalProductImage: '/assets/struktural/card-clean-furing.png',
     model3dUrl: '/assets/struktural/Furing-35x15-1.glb',
-    introHeading: 'Furing System KENCANA® Rangka Plafon Modular Suspensi Presisi',
+    introHeading: 'Furing System KENCANA Rangka Plafon Modular Suspensi Presisi',
     introDescription:
       'Sistem Rangka Furing Kencana adalah solusi rangka plafon modular berbahan baja ringan Zinium® yang dirancang untuk kepraktisan, kecepatan pemasangan, dan kekuatan optimal. Menggunakan sistem suspensi klip (Hanger Plafon & T-Rod) yang fleksibel dan presisi, sistem furing Kencana menghasilkan bidang plafon gantung yang rata sempurna dan kokoh.',
     technicalDrawingImage: '/assets/img/spesifikasi-rangka-plafon.png',
     technicalBannerBg: '/assets/struktural/exp-plafon-furing-modern.jpg',
     technicalBannerText:
-      'Sistem rangka plafon furing KENCANA® dengan komponen hanger modular dan batang furing Zinium® G550, menghadirkan struktur gantung plafon yang kokoh, lurus, dan tahan karat.'
+      'Sistem rangka plafon furing KENCANA dengan komponen hanger modular dan batang furing Zinium® G550, menghadirkan struktur gantung plafon yang kokoh, lurus, dan tahan karat.'
   }
 
   // 3 HTML Anatomy cards
@@ -110,7 +110,7 @@ export const useFuringProduct = () => {
   ]
 
   const specDetails: RoofingSpecDetail[] = [
-    { label: 'Nama Produk', value: 'Furing System KENCANA®' },
+    { label: 'Nama Produk', value: 'Furing System KENCANA' },
     { label: 'Kategori Produk', value: 'Struktural / Rangka Plafon / Furring Channel System' },
     { label: 'Bahan Baku', value: 'Baja Lapis Zinium® G550 Berkekuatan Tarik Tinggi' },
     { label: 'SNI Material', value: 'SNI 4096:2007 / SNI 8399:2017' },
@@ -211,7 +211,7 @@ export const useFuringProduct = () => {
   // Compatible accessories
   const accessories: RoofingAccessoryItem[] = [
     {
-      name: 'Hanger Plafon KENCANA® 31×35',
+      name: 'Hanger Plafon KENCANA 31×35',
       subtitle: 'Klip Suspensi Modular Snap-On Presisi',
       image: '/assets/struktural/card-clean-furing.png',
       badge: 'Klip Suspensi',
@@ -268,8 +268,8 @@ export const useFuringProduct = () => {
   const installationSteps: string[] = [
     'Tentukan ketinggian elevasi plafon pada sekeliling dinding ruangan dengan laser level, serta tandai titik gantung suspensi pada dak beton dengan jarak 80-100 cm.',
     'Pasang angkur ramset / dynabolt pada dak beton, lalu gantungkan batang drat T-Rod M4 vertikal ke bawah sesuai tinggi rencana plafon.',
-    'Pasang Hanger Plafon KENCANA® pada ujung batang T-Rod dan kunci posisinya menggunakan mur M4 ganda untuk memastikan gantungan stabil dan kaku.',
-    'Kaitkan batang Furing KENCANA® ke dalam jepitan Hanger Plafon dengan jarak interval antar furing standar 60 cm (atau 40 cm untuk beban gipsum dobel).',
+    'Pasang Hanger Plafon KENCANA pada ujung batang T-Rod dan kunci posisinya menggunakan mur M4 ganda untuk memastikan gantungan stabil dan kaku.',
+    'Kaitkan batang Furing KENCANA ke dalam jepitan Hanger Plafon dengan jarak interval antar furing standar 60 cm (atau 40 cm untuk beban gipsum dobel).',
     'Pasang lembaran papan gypsum atau panel plafon melintang terhadap arah furing menggunakan drywall screw dengan jarak antar sekrup 20-30 cm.'
   ]
 

@@ -42,13 +42,13 @@ useHead({
     {
       name: 'description',
       content:
-        'Produk / Roofing & Walling / Atap / Lengkung Flora. Atap kanopi baja ringan profil gelombang berhias bunga elegan dan modern dari KENCANA®.'
+        'Produk / Roofing & Walling / Atap / Lengkung Flora. Atap kanopi baja ringan profil gelombang berhias bunga elegan dan modern dari KENCANA.'
     },
     { property: 'og:title', content: 'Detail Produk Lengkung Flora - Kencana Ahlinya Baja Ringan' },
     {
       property: 'og:description',
       content:
-        'Atap kanopi dengan bentuk profil bunga yang menjadikan kanopi lebih anggun, kokoh, dan modern dari KENCANA®.'
+        'Atap kanopi dengan bentuk profil bunga yang menjadikan kanopi lebih anggun, kokoh, dan modern dari KENCANA.'
     },
     { property: 'og:image', content: '/assets/roofing-walling/atap/lengkung-flora.png' },
     { property: 'og:type', content: 'product' },

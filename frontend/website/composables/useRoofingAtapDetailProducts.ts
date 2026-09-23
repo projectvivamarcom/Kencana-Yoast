@@ -133,7 +133,7 @@ export const useRoofingAtapDetailProducts = () => {
       bahanMaterial: 'Zinium® (55% Al, 43.5% Zn, 1.5% Si)',
       panjangStandar: 'Sesuai Pesanan (Cut-to-Length)',
       spesifikasi: [
-        { label: 'Nama Produk', value: 'Ecoclip (690 & 1000) KENCANA®' },
+        { label: 'Nama Produk', value: 'Ecoclip (690 & 1000) KENCANA' },
         { label: 'Bahan Material', value: 'Baja Lapis Seng Aluminium Zinium® SNI 4096:2007' },
         { label: 'Tipe Sambungan', value: 'Boltless (Klip Pengunci Tersembunyi / Concealed Fixing)' },
         { label: 'Lebar Efektif', value: '690 mm (Ecoclip 690) & 1.000 mm (Ecoclip 1000)' },
@@ -236,7 +236,7 @@ export const useRoofingAtapDetailProducts = () => {
       bahanMaterial: 'Zinium® (55% Al, 43.5% Zn, 1.5% Si)',
       panjangStandar: 'Sesuai Pesanan (Cut-to-Length)',
       spesifikasi: [
-        { label: 'Nama Produk', value: 'Ecosnap-445 (Fixingsnap) KENCANA®' },
+        { label: 'Nama Produk', value: 'Ecosnap-445 (Fixingsnap) KENCANA' },
         { label: 'Bahan Material', value: 'Baja Lapis Seng Aluminium Zinium® SNI 4096:2007' },
         { label: 'Tipe Sambungan', value: 'Snap-Lock Interlocking (Fixing Snap Tersembunyi)' },
         { label: 'Lebar Efektif', value: '445 mm (Tepat Di Bawah Setengah Meter)' },
@@ -332,7 +332,7 @@ export const useRoofingAtapDetailProducts = () => {
       bahanMaterial: 'Zinium® (55% Al, 43.5% Zn, 1.5% Si)',
       panjangStandar: 'Sesuai Pesanan (Cut-to-Length)',
       spesifikasi: [
-        { label: 'Nama Produk', value: 'Ecospan (750 & 1000) KENCANA®' },
+        { label: 'Nama Produk', value: 'Ecospan (750 & 1000) KENCANA' },
         { label: 'Bahan Material', value: 'Baja Lapis Seng Aluminium Zinium® SNI 4096:2007' },
         { label: 'Bentuk Profil', value: 'Trapesium Bentang Lebar dengan Alur Kapiler Overlap' },
         { label: 'Lebar Efektif', value: '750 mm (Ecospan 750) & 1.000 mm (Ecospan 1000)' },
@@ -435,7 +435,7 @@ export const useRoofingAtapDetailProducts = () => {
       bahanMaterial: 'Zinium® (55% Al, 43.5% Zn, 1.5% Si)',
       panjangStandar: 'Sesuai Pesanan (Cut-to-Length)',
       spesifikasi: [
-        { label: 'Nama Produk', value: 'Ecotrim-1060 KENCANA®' },
+        { label: 'Nama Produk', value: 'Ecotrim-1060 KENCANA' },
         { label: 'Bahan Material', value: 'Baja Lapis Seng Aluminium Zinium® SNI 4096:2007' },
         { label: 'Bentuk Profil', value: '5 Gelombang Trapesium dengan Rusuk Kaku Anti-Penyok' },
         { label: 'Lebar Efektif', value: '1.060 mm (Lebar Ekstra Ekonomis)' },
@@ -531,7 +531,7 @@ export const useRoofingAtapDetailProducts = () => {
       bahanMaterial: 'Zinium® (55% Al, 43.5% Zn, 1.5% Si)',
       panjangStandar: 'Sesuai Pesanan (Cut-to-Length)',
       spesifikasi: [
-        { label: 'Nama Produk', value: 'Econine KENCANA®' },
+        { label: 'Nama Produk', value: 'Econine KENCANA' },
         { label: 'Bahan Material', value: 'Baja Lapis Seng Aluminium Zinium® SNI 4096:2007' },
         { label: 'Bentuk Profil', value: '9 Gelombang Rapat (High-Density Ribs)' },
         { label: 'Lebar Efektif', value: '680 mm' },
@@ -626,7 +626,7 @@ export const useRoofingAtapDetailProducts = () => {
       bahanMaterial: 'Zinium® (55% Al, 43.5% Zn, 1.5% Si)',
       panjangStandar: 'Sesuai Pesanan (Cut-to-Length)',
       spesifikasi: [
-        { label: 'Nama Produk', value: 'Gelombang Bulat KENCANA®' },
+        { label: 'Nama Produk', value: 'Gelombang Bulat KENCANA' },
         { label: 'Bahan Material', value: 'Baja Lapis Seng Aluminium Zinium® SNI 4096:2007' },
         { label: 'Bentuk Profil', value: 'Sinusoidal (Gelombang Bulat Melengkung Mulus)' },
         { label: 'Lebar Efektif', value: '800 mm' },
@@ -721,7 +721,7 @@ export const useRoofingAtapDetailProducts = () => {
       bahanMaterial: 'Zinium® (55% Al, 43.5% Zn, 1.5% Si)',
       panjangStandar: 'Sesuai Pesanan (Cut-to-Length)',
       spesifikasi: [
-        { label: 'Nama Produk', value: 'KR-3 (760) KENCANA®' },
+        { label: 'Nama Produk', value: 'KR-3 (760) KENCANA' },
         { label: 'Bahan Material', value: 'Baja Lapis Seng Aluminium Zinium® SNI 4096:2007' },
         { label: 'Tinggi Rusuk Gelombang', value: '30 mm (Ekstra Tinggi / Deep Rib)' },
         { label: 'Lebar Efektif', value: '760 mm' },
@@ -817,7 +817,7 @@ export const useRoofingAtapDetailProducts = () => {
       bahanMaterial: 'Zinium® (55% Al, 43.5% Zn, 1.5% Si)',
       panjangStandar: 'Sesuai Pesanan (Cut-to-Length)',
       spesifikasi: [
-        { label: 'Nama Produk', value: 'KR-5 (750) KENCANA®' },
+        { label: 'Nama Produk', value: 'KR-5 (750) KENCANA' },
         { label: 'Bahan Material', value: 'Baja Lapis Seng Aluminium Zinium® SNI 4096:2007' },
         { label: 'Bentuk Profil', value: '5 Gelombang Trapesium Simetris dengan Alur Pengaman' },
         { label: 'Lebar Efektif', value: '750 mm' },

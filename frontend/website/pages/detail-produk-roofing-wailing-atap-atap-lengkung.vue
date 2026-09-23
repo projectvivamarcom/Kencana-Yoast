@@ -46,13 +46,13 @@ useHead({
     {
       name: 'description',
       content:
-        'Produk / Roofing & Walling / Atap / Atap Lengkung. Atap profil gelombang lengkung presisi dengan alur pengaman anti kebocoran dari KENCANA®.'
+        'Produk / Roofing & Walling / Atap / Atap Lengkung. Atap profil gelombang lengkung presisi dengan alur pengaman anti kebocoran dari KENCANA.'
     },
     { property: 'og:title', content: 'Detail Produk Atap Lengkung - Kencana Ahlinya Baja Ringan' },
     {
       property: 'og:description',
       content:
-        'Model atap yang bisa dilengkung sesuai arsitektur kanopi dan kubah lengkung modern dari KENCANA®.'
+        'Model atap yang bisa dilengkung sesuai arsitektur kanopi dan kubah lengkung modern dari KENCANA.'
     },
     { property: 'og:image', content: '/assets/roofing-walling/atap/atap-lengkung.png' },
     { property: 'og:type', content: 'product' },

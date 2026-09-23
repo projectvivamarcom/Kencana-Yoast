@@ -49,7 +49,7 @@ useHead({
     {
       property: 'og:description',
       content:
-        'Ecodeck NT KENCANA® menghadirkan sistem floordeck rigid dengan lebar efektif 1000 mm, hemat waktu kerja, dan kuat menopang pengecoran lantai.'
+        'Ecodeck NT KENCANA menghadirkan sistem floordeck rigid dengan lebar efektif 1000 mm, hemat waktu kerja, dan kuat menopang pengecoran lantai.'
     },
     { property: 'og:image', content: '/assets/struktural/prod-decking-ecodeck-nt-raw.png' },
     { property: 'og:type', content: 'product' },
@@ -154,7 +154,7 @@ useHead({
     <TechnicalDrawingModal
       :is-open="isTechnicalDrawingOpen"
       :image-url="productData.technicalDrawingImage"
-      title="Gambar Teknis Spek Ecodeck NT — KENCANA®"
+      title="Gambar Teknis Spek Ecodeck NT — KENCANA"
       @close="closeTechnicalDrawing"
     />
   </div>

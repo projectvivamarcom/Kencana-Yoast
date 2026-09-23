@@ -48,7 +48,7 @@ export const useTurbinVentilatorProduct = () => {
 
   // Parameter specifications table
   const specDetails: RoofingSpecDetail[] = [
-    { label: 'Nama Produk', value: 'Turbin Ventilator KENCANA®' },
+    { label: 'Nama Produk', value: 'Turbin Ventilator KENCANA' },
     { label: 'Prinsip Kerja', value: 'Thermosiphon & Hembusan Angin Alami (Zero Electricity / 0 Watt)' },
     { label: 'Tinggi Total Unit', value: '80 cm' },
     { label: 'Diameter Kincir Turbin', value: '61.5 cm (Tinggi: 42 cm, Tebal Sirip: 0.25 – 0.30 mm)' },
@@ -192,10 +192,10 @@ export const useTurbinVentilatorProduct = () => {
     subCategory: 'Aksesoris',
     subCategoryUrl: '/sub-produk-roofing-wailling-aksesoris',
     heroBgImage: '/assets/img/produk/hero-banner.webp',
-    introBadge: 'KENCANA® Natural Roof Ventilation',
+    introBadge: 'KENCANA Natural Roof Ventilation',
     introHeading: 'Turbin Ventilator Solusi Sirkulasi Udara Alami Bebas Biaya Listrik 24 Jam',
     introDescription:
-      'Turbin Ventilator KENCANA® hadir sebagai solusi ventilasi alami yang efisien dan ekonomis untuk meningkatkan sirkulasi udara pada bangunan seperti pabrik, gudang, dan ruang produksi. Dirancang khusus untuk mengeluarkan udara panas dan pengap tanpa memerlukan energi listrik, produk ini menawarkan kinerja hemat energi yang sekaligus ramah lingkungan. Bebas perawatan dan tahan karat sepanjang masa.',
+      'Turbin Ventilator KENCANA hadir sebagai solusi ventilasi alami yang efisien dan ekonomis untuk meningkatkan sirkulasi udara pada bangunan seperti pabrik, gudang, dan ruang produksi. Dirancang khusus untuk mengeluarkan udara panas dan pengap tanpa memerlukan energi listrik, produk ini menawarkan kinerja hemat energi yang sekaligus ramah lingkungan. Bebas perawatan dan tahan karat sepanjang masa.',
     sideImage: '/assets/roofing-walling/aksesoris/turbin-ventilator.png',
     technicalBannerBg: '/assets/img/produk/hero-banner.webp',
     technicalBannerText:

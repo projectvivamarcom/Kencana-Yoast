@@ -13,15 +13,15 @@ const defaultArchifest = {
   category: 'Event & Arsitektur',
   date: '15 Mei 2023',
   author: 'Tim Rekayasa Desain PT Kencana Maju Bersama',
-  excerpt: 'Ciputra World Surabaya, Indonesia — Eksplorasi material baja ringan KENCANA® dalam karya inovasi arsitektur masa depan.',
+  excerpt: 'Ciputra World Surabaya, Indonesia — Eksplorasi material baja ringan KENCANA dalam karya inovasi arsitektur masa depan.',
   image: 'https://lh3.googleusercontent.com/aida/AEtjO1Vq72oAZwhvAuwk7KHVx_UaeOBDSIz_659zsGOWURtZaO6hJhmu2sUQcVkuXcXQmC8v5t2c55pMVSzRyz_StVUFx4Ixnj7DZKjBB9LR3Zn9Mf9v1JdmPZ3DrxrXseMCHE_5tgk9OJ2m_xKKjQhO2Ey9lxz2CBReJcaWSUhyhlg5QA4U4eHkqzXIn7BpzQ0uAh_45jpEWDt79ykn-Fbua7yf-lOvqKribKIwKHe3_S4SoN1jEUteNQ2wlZxl',
-  content: `Partisipasi PT Kencana Maju Bersama dalam ajang bergengsi Archifest 2023 yang diselenggarakan di Ciputra World Surabaya menjadi momentum penting dalam memperlihatkan fleksibilitas serta kekuatan profil baja ringan untuk aplikasi arsitektural kontemporer. Melalui pameran karya instalasi ini, KENCANA® menghadirkan pembuktian bahwa baja ringan tidak hanya berfungsi sebagai elemen struktural atap tersembunyi, melainkan mampu diolah menjadi fasad, partisi modular, serta elemen estetika arsitektur berdaya saing tinggi.
+  content: `Partisipasi PT Kencana Maju Bersama dalam ajang bergengsi Archifest 2023 yang diselenggarakan di Ciputra World Surabaya menjadi momentum penting dalam memperlihatkan fleksibilitas serta kekuatan profil baja ringan untuk aplikasi arsitektural kontemporer. Melalui pameran karya instalasi ini, KENCANA menghadirkan pembuktian bahwa baja ringan tidak hanya berfungsi sebagai elemen struktural atap tersembunyi, melainkan mampu diolah menjadi fasad, partisi modular, serta elemen estetika arsitektur berdaya saing tinggi.
 
 Dalam gelaran Archifest tahun ini, para arsitek ternama, akademisi, dan praktisi konstruksi berkumpul untuk mendiskusikan paradigma material masa depan yang ramah lingkungan, efisien dalam pemasangan, dan memiliki durabilitas prima. Profil baja lapis aluminium seng (AZ) berstandar SNI produksi Kencana berhasil menarik antusiasme ratusan pengunjung yang tertarik pada konsep modularitas bangunan cepat bangun serta presisi sambungan mekanisnya.
 
 Keterangan tentang proyek yang ditampilkan mencakup eksplorasi kisi-kisi louvre baja ringan, plafon akustik struktural, serta purlin berkekuatan tarik tinggi yang dirancang adaptif terhadap bentang lebar. Pameran ini sekaligus mengedukasi publik mengenai pentingnya memilih baja ringan bergaransi resmi yang tahan terhadap iklim tropis Indonesia, kelembaban tinggi, dan risiko korosi.
 
-Keberhasilan penyelenggaraan Archifest di Surabaya ini menegaskan komitmen berkelanjutan KENCANA® untuk terus berkolaborasi bersama asosiasi arsitek (IAI), perguruan tinggi teknik terkemuka, dan para pengembang properti guna menciptakan standar hunian yang lebih aman, kokoh, dan berestetika modern.`
+Keberhasilan penyelenggaraan Archifest di Surabaya ini menegaskan komitmen berkelanjutan KENCANA untuk terus berkolaborasi bersama asosiasi arsitek (IAI), perguruan tinggi teknik terkemuka, dan para pengembang properti guna menciptakan standar hunian yang lebih aman, kokoh, dan berestetika modern.`
 }
 
 // Mengambil data artikel berdasarkan slug dari URL, fallback ke defaultArchifest
@@ -137,7 +137,7 @@ watch(() => route.params.slug, () => {
 })
 
 useHead({
-  title: computed(() => (currentArticle.value as any)?.seo?.title || `${currentArticle.value.title} | KENCANA® Indonesia`),
+  title: computed(() => (currentArticle.value as any)?.seo?.title || `${currentArticle.value.title} | KENCANA Indonesia`),
   meta: [
     { name: 'description', content: computed(() => (currentArticle.value as any)?.seo?.description || currentArticle.value.excerpt) },
     { property: 'og:title', content: computed(() => (currentArticle.value as any)?.seo?.og_title || currentArticle.value.title) },
@@ -382,7 +382,7 @@ useHead({
           <div class="bg-gradient-to-br from-red-600 to-red-800 text-white p-6 rounded-2xl shadow-md">
             <span class="inline-block px-2.5 py-1 bg-white/20 text-white rounded text-[11px] font-bold uppercase tracking-wider mb-3">Distribusi Nasional</span>
             <h4 class="text-lg font-bold mb-2">Hadir dengan 65+ Cabang</h4>
-            <p class="text-xs text-red-100 leading-relaxed mb-4">Temukan depo toko baja ringan KENCANA® terdekat di Jawa, Bali, Sumatera, Kalimantan, hingga Sulawesi.</p>
+            <p class="text-xs text-red-100 leading-relaxed mb-4">Temukan depo toko baja ringan KENCANA terdekat di Jawa, Bali, Sumatera, Kalimantan, hingga Sulawesi.</p>
             <NuxtLink to="/branches" class="inline-flex items-center justify-center w-full py-2.5 px-4 bg-white text-[#E3000F] rounded-lg font-bold text-xs uppercase tracking-wider hover:bg-gray-100 transition shadow">
               Cari Depo Terdekat
             </NuxtLink>

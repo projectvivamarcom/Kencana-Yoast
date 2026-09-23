@@ -49,7 +49,7 @@ export const useURunnerProduct = () => {
     heroBgImage: '/assets/struktural/hero-u-runner.png',
     horizontalProductImage: '/assets/struktural/part-u-runner-dudukan.png',
     model3dUrl: '/assets/struktural/U-Runner-1.glb',
-    introHeading: 'U Runner KENCANA® Solusi Bantalan Rangka Dinding Fleksibel',
+    introHeading: 'U Runner KENCANA Solusi Bantalan Rangka Dinding Fleksibel',
     introDescription:
       'U Runner merupakan solusi rangka dinding baja ringan yang fleksibel untuk dipadukan dengan berbagai produk cladding KENCANA, termasuk Ceiling, maupun material penutup lain seperti papan gypsum, papan semen, dan triplek.',
     technicalDrawingImage: '/assets/struktural/spek-u-runner.png',
@@ -115,7 +115,7 @@ export const useURunnerProduct = () => {
 
   // Complete Parameter specifications table
   const specDetails: RoofingSpecDetail[] = [
-    { label: 'Nama Produk', value: 'U Runner KENCANA®' },
+    { label: 'Nama Produk', value: 'U Runner KENCANA' },
     { label: 'Kategori Produk', value: 'Struktural / Rangka Partisi / Drywall Track' },
     { label: 'Bahan Baku', value: 'Baja Lapis Zinium® G550 Berkekuatan Tarik Tinggi' },
     { label: 'SNI Material', value: 'SNI 4096:2007 / SNI 8399:2017' },
@@ -218,7 +218,7 @@ export const useURunnerProduct = () => {
   // Compatible accessories matching partition drywall system
   const accessories: RoofingAccessoryItem[] = [
     {
-      name: 'Metal Stud KENCANA® 73×26',
+      name: 'Metal Stud KENCANA 73×26',
       subtitle: 'Rangka Tiang Vertikal Dinding Partisi dengan Jalur Kabel',
       image: '/assets/struktural/prod-sub-metal-stud.webp',
       badge: 'Pasangan Resmi',

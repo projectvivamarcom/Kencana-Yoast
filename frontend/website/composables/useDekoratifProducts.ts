@@ -64,7 +64,7 @@ export const useDekoratifProducts = () => {
   const projectBanner: DekoratifProjectBanner = {
     title: 'Referensi Proyek',
     tagline: 'Portofolio & Inspirasi Arsitektur',
-    description: 'Lihat ragam aplikasi nyata produk dekoratif KENCANA® di berbagai proyek hunian, komersial, dan residensial di seluruh Indonesia.',
+    description: 'Lihat ragam aplikasi nyata produk dekoratif KENCANA di berbagai proyek hunian, komersial, dan residensial di seluruh Indonesia.',
     href: '/proyek',
     image: '/images/produk-dekoratif/mask-group-referensi.png',
     alt: 'Referensi Proyek Kencana'

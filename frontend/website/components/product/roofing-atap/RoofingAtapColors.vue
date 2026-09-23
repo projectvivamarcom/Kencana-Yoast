@@ -123,7 +123,7 @@ const selectColor = (color: RoofingAtapColorItem) => {
           <div class="mt-6 p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-600 flex items-start gap-3">
             <Info class="w-4 h-4 text-slate-500 shrink-0 mt-0.5" />
             <div class="leading-relaxed">
-              <strong>Catatan Warna:</strong> Warna pada foto atau layar dapat sedikit berbeda dengan warna fisik produk asli karena perbedaan kalibrasi layar. KENCANA® juga menerima pemesanan warna khusus (custom color) untuk kebutuhan proyek komersial dan industrial dalam kuantitas tertentu.
+              <strong>Catatan Warna:</strong> Warna pada foto atau layar dapat sedikit berbeda dengan warna fisik produk asli karena perbedaan kalibrasi layar. KENCANA juga menerima pemesanan warna khusus (custom color) untuk kebutuhan proyek komersial dan industrial dalam kuantitas tertentu.
             </div>
           </div>
         </div>

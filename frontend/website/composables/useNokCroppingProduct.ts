@@ -47,7 +47,7 @@ export const useNokCroppingProduct = () => {
 
   // Parameter specifications table
   const specDetails: RoofingSpecDetail[] = [
-    { label: 'Nama Produk', value: 'Nok Cropping KENCANA®' },
+    { label: 'Nama Produk', value: 'Nok Cropping KENCANA' },
     { label: 'Bahan Baku', value: 'Baja Lapis Zinium® (55% Al, 43.5% Zn, 1.5% Si) SNI 4096:2007' },
     { label: 'Lapisan Pelindung', value: 'BjLAS AZ100 / AZ150 (Tahan Korosi Prima)' },
     { label: 'Finishing Permukaan', value: 'Color Coated Premium / Zinium® Regular Spangle' },
@@ -203,10 +203,10 @@ export const useNokCroppingProduct = () => {
     subCategory: 'Aksesoris',
     subCategoryUrl: '/sub-produk-roofing-wailling-aksesoris',
     heroBgImage: '/assets/img/produk/hero-banner.webp',
-    introBadge: 'KENCANA® Roof Accessory System',
+    introBadge: 'KENCANA Roof Accessory System',
     introHeading: 'Nok Cropping Penutup Puncak Atap Presisi Anti Bocor Berstandar SNI',
     introDescription:
-      'Nok Cropping KENCANA® adalah aksesori utama pada sistem penutup atap yang berfungsi menutup celah di puncak bubungan atap. Dibuat dengan profil lekukan cropping yang pas untuk lembaran atap bergelombang, nok ini melindungi bangunan secara maksimal dari tempias air hujan, debu jalanan, serta gangguan hewan kecil. Diproduksi dari baja lapis Zinium® bersertifikasi SNI 4096:2007 yang tahan korosi puluhan tahun.',
+      'Nok Cropping KENCANA adalah aksesori utama pada sistem penutup atap yang berfungsi menutup celah di puncak bubungan atap. Dibuat dengan profil lekukan cropping yang pas untuk lembaran atap bergelombang, nok ini melindungi bangunan secara maksimal dari tempias air hujan, debu jalanan, serta gangguan hewan kecil. Diproduksi dari baja lapis Zinium® bersertifikasi SNI 4096:2007 yang tahan korosi puluhan tahun.',
     sideImage: '/assets/roofing-walling/aksesoris/nok-cropping.png',
     technicalBannerBg: '/assets/img/produk/hero-banner.webp',
     technicalBannerText:

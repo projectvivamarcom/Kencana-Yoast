@@ -42,13 +42,13 @@ useHead({
     {
       name: 'description',
       content:
-        'Produk / Roofing & Walling / Atap / Ecospan (750 & 1000). Atap baja ringan bentang lebar dengan alur pengaman kapiler anti-bocor serta kemampuan dibentuk melengkung (crimp curved). Pilihan ideal untuk pabrik, gudang, dan gedung serbaguna dari KENCANA®.'
+        'Produk / Roofing & Walling / Atap / Ecospan (750 & 1000). Atap baja ringan bentang lebar dengan alur pengaman kapiler anti-bocor serta kemampuan dibentuk melengkung (crimp curved). Pilihan ideal untuk pabrik, gudang, dan gedung serbaguna dari KENCANA.'
     },
     { property: 'og:title', content: 'Detail Produk Ecospan (750 & 1000) - Kencana Ahlinya Baja Ringan' },
     {
       property: 'og:description',
       content:
-        'Profil atap trapesium bentang lebar dengan alur pengaman kapiler anti-bocor dan sistem pengunci overlapping dari KENCANA®.'
+        'Profil atap trapesium bentang lebar dengan alur pengaman kapiler anti-bocor dan sistem pengunci overlapping dari KENCANA.'
     },
     { property: 'og:image', content: '/assets/roofing-walling/atap/ecospan.png' },
     { property: 'og:type', content: 'product' },

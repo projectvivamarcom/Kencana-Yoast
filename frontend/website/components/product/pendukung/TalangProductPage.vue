@@ -161,7 +161,7 @@ useHead({
         <div class="w-full flex justify-center items-center py-2">
           <img
             :src="productInfo.horizontalProductImage"
-            alt="Talang System KENCANA®"
+            alt="Talang System KENCANA"
             class="w-full max-w-2xl sm:max-w-3xl lg:max-w-4xl h-auto max-h-[360px] sm:max-h-[420px] object-contain drop-shadow-md transition-transform duration-500 hover:scale-[1.01]"
             loading="eager"
           />
@@ -171,7 +171,7 @@ useHead({
         <div class="max-w-3xl mx-auto space-y-3 px-2">
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider text-red-600 bg-red-50 border border-red-100">
             <span class="w-1.5 h-1.5 rounded-full bg-red-600"></span>
-            KENCANA® PENDUKUNG
+            KENCANA PENDUKUNG
           </div>
 
           <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight">
@@ -435,7 +435,7 @@ useHead({
             Aksesori &amp; Penunjang Talang
           </h2>
           <p class="text-xs sm:text-sm text-slate-500 leading-relaxed">
-            Perlengkapan pengencang dan penyegel resmi KENCANA® untuk instalasi kokoh dan kedap air.
+            Perlengkapan pengencang dan penyegel resmi KENCANA untuk instalasi kokoh dan kedap air.
           </p>
         </div>
 
@@ -480,7 +480,7 @@ useHead({
             Panduan &amp; Tahapan Instalasi
           </h2>
           <p class="text-xs sm:text-sm text-slate-500 leading-relaxed">
-            Tahapan pemasangan standar aplikator KENCANA® untuk menjamin kelancaran aliran air dan ketahanan sambungan talang.
+            Tahapan pemasangan standar aplikator KENCANA untuk menjamin kelancaran aliran air dan ketahanan sambungan talang.
           </p>
         </div>
 
@@ -548,7 +548,7 @@ useHead({
     <TechnicalDrawingModal
       :is-open="isTechnicalDrawingOpen"
       :image-url="productInfo.diagramImage"
-      title="Gambar Teknis Spesifikasi Talang System KENCANA®"
+      title="Gambar Teknis Spesifikasi Talang System KENCANA"
       @close="closeTechnicalDrawing"
     />
   </div>

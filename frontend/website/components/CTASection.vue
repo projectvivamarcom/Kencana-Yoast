@@ -27,16 +27,16 @@ const handleSubscribe = () => {
         <!-- Left: Quick Direct Contact Info -->
         <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
           <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-white/10 text-red-400 border border-white/10">
-            <span>Layanan Pelanggan Resmi Kencana</span>
+            <span>Layanan Pelanggan Resmi <strong class="font-bold text-white">KENCANA</strong></span>
           </div>
 
-          <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight leading-tight">
+          <h2 class="text-3xl sm:text-4xl font-extrabold tracking-normal leading-[1.3] mt-3">
             Konsultasikan Kebutuhan Rangka &amp; Atap Anda Bersama
             <span class="text-kencana-red block sm:inline"> Ahlinya Baja Ringan</span>
           </h2>
 
-          <p class="text-sm sm:text-base text-slate-300 leading-relaxed max-w-xl mx-auto lg:mx-0">
-            Tim teknis Kencana siap membantu perhitungan estimasi rangka atap, rekomendasi profil SNI, hingga konsultasi proyek langsung di seluruh cabang Indonesia.
+          <p class="text-sm sm:text-base text-slate-300 leading-relaxed max-w-xl mx-auto lg:mx-0 mt-3">
+            Tim teknis <strong class="font-bold text-white">KENCANA</strong> siap membantu perhitungan estimasi rangka atap, rekomendasi profil SNI, hingga konsultasi proyek langsung di seluruh cabang Indonesia.
           </p>
 
           <!-- Direct Action Buttons -->

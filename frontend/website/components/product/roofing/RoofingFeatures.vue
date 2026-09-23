@@ -40,7 +40,7 @@ const props = withDefaults(
   }>(),
   {
     title: 'Fitur & Keunggulan',
-    subtitle: 'Keunggulan material dan rancangan struktural KENCANA® yang memberikan perlindungan maksimal serta efisiensi konstruksi bangunan Anda.'
+    subtitle: 'Keunggulan material dan rancangan struktural KENCANA yang memberikan perlindungan maksimal serta efisiensi konstruksi bangunan Anda.'
   }
 )
 

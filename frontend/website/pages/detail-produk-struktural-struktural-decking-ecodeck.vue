@@ -49,7 +49,7 @@ useHead({
     {
       property: 'og:description',
       content:
-        'Ecodeck KENCANA® memiliki motif sirip pengaku sebagai connector penahan getaran beton dan menghemat volume semen cor hingga ±0.0235 m³/m².'
+        'Ecodeck KENCANA memiliki motif sirip pengaku sebagai connector penahan getaran beton dan menghemat volume semen cor hingga ±0.0235 m³/m².'
     },
     { property: 'og:image', content: '/assets/struktural/prod-decking-ecodeck-raw.png' },
     { property: 'og:type', content: 'product' },
@@ -154,7 +154,7 @@ useHead({
     <TechnicalDrawingModal
       :is-open="isTechnicalDrawingOpen"
       :image-url="productData.technicalDrawingImage"
-      title="Gambar Teknis Spek Ecodeck 1000 — KENCANA®"
+      title="Gambar Teknis Spek Ecodeck 1000 — KENCANA"
       @close="closeTechnicalDrawing"
     />
   </div>

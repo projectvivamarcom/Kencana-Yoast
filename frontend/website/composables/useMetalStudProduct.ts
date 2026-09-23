@@ -49,7 +49,7 @@ export const useMetalStudProduct = () => {
     heroBgImage: '/assets/struktural/hero-metal-stud.jpg',
     horizontalProductImage: '/assets/struktural/part-metal-stud-tahanapi.png',
     model3dUrl: '/assets/struktural/Metal-Stud.glb',
-    introHeading: 'Metal Stud KENCANA® Rangka Tiang Dinding Partisi Presisi',
+    introHeading: 'Metal Stud KENCANA Rangka Tiang Dinding Partisi Presisi',
     introDescription:
       'Metal Stud KENCANA hadir sebagai solusi rangka dinding baja ringan yang presisi, dilengkapi lubang jalur kabel untuk pemasangan yang lebih praktis dan efisien waktu.',
     technicalDrawingImage: '/assets/struktural/spek-metal-stud.png',
@@ -115,7 +115,7 @@ export const useMetalStudProduct = () => {
 
   // Complete Parameter specifications table
   const specDetails: RoofingSpecDetail[] = [
-    { label: 'Nama Produk', value: 'Metal Stud KENCANA®' },
+    { label: 'Nama Produk', value: 'Metal Stud KENCANA' },
     { label: 'Kategori Produk', value: 'Struktural / Rangka Partisi / Drywall System' },
     { label: 'Bahan Baku', value: 'Baja Lapis Zinium® G550 Berkekuatan Tarik Tinggi' },
     { label: 'SNI Material', value: 'SNI 4096:2007 / SNI 8399:2017' },
@@ -218,7 +218,7 @@ export const useMetalStudProduct = () => {
   // Compatible accessories matching partition drywall system
   const accessories: RoofingAccessoryItem[] = [
     {
-      name: 'U Runner KENCANA® 75×31',
+      name: 'U Runner KENCANA 75×31',
       subtitle: 'Rangka Bantalan Horizontal Dudukan Metal Stud',
       image: '/assets/struktural/prod-sub-u-runner.webp',
       badge: 'Pasangan Resmi',

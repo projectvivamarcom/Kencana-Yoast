@@ -42,13 +42,13 @@ useHead({
     {
       name: 'description',
       content:
-        'Produk / Roofing & Walling / Atap / Trimlock. Atap baja ringan boltless dengan sistem klip tersembunyi (concealed fixing) tanpa pelubangan sekrup tembus dari KENCANA®.'
+        'Produk / Roofing & Walling / Atap / Trimlock. Atap baja ringan boltless dengan sistem klip tersembunyi (concealed fixing) tanpa pelubangan sekrup tembus dari KENCANA.'
     },
     { property: 'og:title', content: 'Detail Produk Trimlock - Kencana Ahlinya Baja Ringan' },
     {
       property: 'og:description',
       content:
-        'Atap pengunci klip tersembunyi anti bocor bebas sekrup luar dengan gelombang 38 mm dari KENCANA®.'
+        'Atap pengunci klip tersembunyi anti bocor bebas sekrup luar dengan gelombang 38 mm dari KENCANA.'
     },
     { property: 'og:image', content: '/assets/roofing-walling/atap/trimlock.png' },
     { property: 'og:type', content: 'product' },

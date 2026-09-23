@@ -42,13 +42,13 @@ useHead({
     {
       name: 'description',
       content:
-        'Produk / Roofing & Walling / Genteng / Genteng Cakra. Genteng metal profil multi-gelombang kokoh berdaya tampung debit air hujan besar dari KENCANA®.'
+        'Produk / Roofing & Walling / Genteng / Genteng Cakra. Genteng metal profil multi-gelombang kokoh berdaya tampung debit air hujan besar dari KENCANA.'
     },
     { property: 'og:title', content: 'Detail Produk Genteng Cakra - Kencana Ahlinya Baja Ringan' },
     {
       property: 'og:description',
       content:
-        'Genteng metal profil multi gelombang lengkung simetris dengan alur kapiler anti-bocor dari KENCANA®.'
+        'Genteng metal profil multi gelombang lengkung simetris dengan alur kapiler anti-bocor dari KENCANA.'
     },
     { property: 'og:image', content: '/assets/roofing-walling/genteng/genteng-cakra.png' },
     { property: 'og:type', content: 'product' },

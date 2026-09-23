@@ -46,7 +46,7 @@ export const useWallAngleProduct = () => {
     heroBgImage: '/assets/struktural/proyek-hollow-plafon.jpg',
     horizontalProductImage: '/assets/struktural/card-clean-wall-angle.png',
     model3dUrl: '/assets/struktural/Wall-Angle-Lipat-Dengan-Embos.glb',
-    introHeading: 'Wall Angle KENCANA® Siku Penumpu Tepi Dinding Plafon Presisi',
+    introHeading: 'Wall Angle KENCANA Siku Penumpu Tepi Dinding Plafon Presisi',
     introDescription:
       'Optimalkan desain plafon Anda dengan Wall Angle, solusi rangka pendukung plafon yang dirancang untuk memberikan ketahanan, presisi, dan tampilan akhir yang sempurna. Sebagai elemen penting dalam sistem plafon, Wall Angle berfungsi sebagai sudutan yang menopang dan menyelaraskan pemasangan plafon, memastikan hasil yang kuat dan rapi.',
     technicalDrawingImage: '/assets/img/spesifikasi-rangka-plafon.png',
@@ -110,7 +110,7 @@ export const useWallAngleProduct = () => {
   ]
 
   const specDetails: RoofingSpecDetail[] = [
-    { label: 'Nama Produk', value: 'Wall Angle KENCANA®' },
+    { label: 'Nama Produk', value: 'Wall Angle KENCANA' },
     { label: 'Kategori Produk', value: 'Struktural / Rangka Plafon / Perimeter Angle' },
     { label: 'Bahan Baku', value: 'Baja Lapis Zinium® G550 Berkekuatan Tarik Tinggi' },
     { label: 'SNI Material', value: 'SNI 4096:2007 / SNI 8399:2017' },
@@ -208,7 +208,7 @@ export const useWallAngleProduct = () => {
 
   const accessories: RoofingAccessoryItem[] = [
     {
-      name: 'Hollow Plafon KENCANA® 20×40',
+      name: 'Hollow Plafon KENCANA 20×40',
       subtitle: 'Rangka Batang Utama & Pembagi Plafon',
       image: '/assets/struktural/card-clean-hollow.png',
       badge: 'Pasangan Resmi',
@@ -221,7 +221,7 @@ export const useWallAngleProduct = () => {
       ]
     },
     {
-      name: 'Shadow Line KENCANA® 10×10',
+      name: 'Shadow Line KENCANA 10×10',
       subtitle: 'Profil Tali Air Plafon Minimalis Modern',
       image: '/assets/struktural/card-clean-shadow-line.png',
       badge: 'Arsitektural',

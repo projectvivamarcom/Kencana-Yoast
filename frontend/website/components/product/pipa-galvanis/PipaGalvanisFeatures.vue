@@ -64,7 +64,7 @@ const getIcon = (iconName: string) => {
           </div>
 
           <div class="mt-6 pt-4 border-t border-slate-100 flex items-center text-[11px] font-bold text-slate-400 group-hover:text-[#E31E24] transition-colors">
-            <span>Standar Mutu KENCANA®</span>
+            <span>Standar Mutu KENCANA</span>
           </div>
         </div>
       </div>

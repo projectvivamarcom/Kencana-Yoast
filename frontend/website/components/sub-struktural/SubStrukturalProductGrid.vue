@@ -32,7 +32,7 @@ defineProps<{
           <img
             :src="product.image"
             :alt="product.alt || product.title"
-            class="w-auto h-auto max-w-[92%] max-h-[88%] object-contain drop-shadow-md transition-all duration-500 group-hover:scale-108 group-hover:-translate-y-1"
+            class="w-full h-full object-contain drop-shadow-md transition-all duration-500 group-hover:scale-108 group-hover:-translate-y-1"
             loading="lazy"
           />
 

@@ -21,7 +21,7 @@ const otherProducts = computed(() => {
         <div>
           <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-100 text-[#E31E24] text-xs font-extrabold uppercase tracking-wider mb-2">
             <Layers class="w-3.5 h-3.5" />
-            <span>KATALOG ATAP KENCANA®</span>
+            <span>KATALOG ATAP KENCANA</span>
           </div>
           <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
             Varian Profil Atap Baja Ringan Lainnya

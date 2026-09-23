@@ -209,7 +209,7 @@ export const useBautProduct = () => {
   const seoData = {
     title: 'Detail Produk Pendukung / Baut - Kencana Ahlinya Baja Ringan',
     description:
-      'Baut SDS (Self Drilling Screw) dan Waferhead KENCANA®: baut pengikat baja ringan, partisi, dan atap bermutu tinggi dengan lapisan anti karat Ruspert berstandar SNI.',
+      'Baut SDS (Self Drilling Screw) dan Waferhead KENCANA: baut pengikat baja ringan, partisi, dan atap bermutu tinggi dengan lapisan anti karat Ruspert berstandar SNI.',
     ogImage: '/assets/pendukung/baut_hub_card_hd.png'
   }
 

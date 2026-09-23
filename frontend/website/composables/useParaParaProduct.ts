@@ -298,7 +298,7 @@ export const useParaParaProduct = () => {
     title: 'Para-Para',
     category: 'Para-Para',
     parentCategory: 'Dekoratif',
-    introBadge: 'KENCANA® Architectural Decorative Series',
+    introBadge: 'KENCANA Architectural Decorative Series',
     tagline: 'Inovasi Plafon Kisi-Kisi Baja Ringan untuk Estetika Arsitektur Modern',
     description:
       'Para-Para KENCANA merupakan sistem plafon bilah logam kisi-kisi inovatif berstandar SNI yang dirancang sebagai elemen estetika arsitektur interior maupun eksterior bangunan modern. Menggunakan material baja lapis paduan aluminium-seng Zinium® G550 Pre-Painted berkualitas tinggi yang tahan api, anti rayap, tahan korosi cuaca tropis, serta bebas perawatan.',

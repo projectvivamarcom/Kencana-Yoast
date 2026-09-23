@@ -74,11 +74,11 @@ useHead({
     <!-- 2. Intro Section: Physical Profile Sample + Clean HTML 3-Detail Showcase -->
     <GreenhouseIntroSection
       :standing-image="productData.sideImage"
-      :standing-image-alt="`Sampel Produk ${productData.title} KENCANA®`"
+      :standing-image-alt="`Sampel Produk ${productData.title} KENCANA`"
       :badge-text="productData.introBadge"
       :tagline="productData.introHeading"
       :description="productData.introDescription"
-      section-title="Keunggulan Struktur &amp; Detail Spring Clip KENCANA®"
+      section-title="Keunggulan Struktur &amp; Detail Spring Clip KENCANA"
       :cards="introCards"
     />
 
@@ -136,7 +136,7 @@ useHead({
     <TechnicalDrawingModal
       :is-open="isTechnicalDrawingOpen"
       :image-url="productData.technicalDrawingImage"
-      title="Gambar Teknis Profil Spring Clip — KENCANA®"
+      title="Gambar Teknis Profil Spring Clip — KENCANA"
       @close="closeTechnicalDrawing"
     />
   </div>

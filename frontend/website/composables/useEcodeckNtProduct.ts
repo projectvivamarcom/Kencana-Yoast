@@ -48,7 +48,7 @@ export const useEcodeckNtProduct = () => {
 
   // Parameter specifications table
   const specDetails: RoofingSpecDetail[] = [
-    { label: 'Nama Produk', value: 'Ecodeck NT Floordeck KENCANA®' },
+    { label: 'Nama Produk', value: 'Ecodeck NT Floordeck KENCANA' },
     { label: 'Kategori Produk', value: 'Struktural / Struktural Decking / Pelat Bondek Rigid' },
     { label: 'Bahan Baku', value: 'Baja Lapis Zinium® / Galvanis Mutu Tinggi Berstandar SNI' },
     { label: 'Lebar Efektif', value: '1000 mm (1.00 Meter)' },
@@ -161,7 +161,7 @@ export const useEcodeckNtProduct = () => {
       ]
     },
     {
-      name: 'Wire Mesh KENCANA® U-50',
+      name: 'Wire Mesh KENCANA U-50',
       subtitle: 'Tulangan Pelat Lantai Las Listrik SNI',
       image: '/assets/struktural/card-clean-wiremesh.png',
       badge: 'Reinforcement',
@@ -198,7 +198,7 @@ export const useEcodeckNtProduct = () => {
   // Installation steps
   const installationSteps: string[] = [
     'Pastikan balok struktur pemikul lantai telah rata waterpass dan siap menerima beban kerja cor.',
-    'Gelar lembaran Ecodeck NT KENCANA® melintang terhadap arah balok tumpuan secara sejajar.',
+    'Gelar lembaran Ecodeck NT KENCANA melintang terhadap arah balok tumpuan secara sejajar.',
     'Kunci overlapping antar lembaran dengan sambungan interlocking hingga klik rapat.',
     'Pasang pelat End Stop di bagian ujung lembaran floordeck agar campuran beton tidak meluber ke luar.',
     'Letakkan wire mesh di atas ganjal tahu beton setinggi 2.5 cm, kemudian lakukan penuangan beton cor secara merata.'
@@ -213,7 +213,7 @@ export const useEcodeckNtProduct = () => {
     subCategoryUrl: '/produk-struktural-rangkaatap',
     heroBgImage: '/assets/img/sub-banner-kencana.png',
     introBadge: 'SISTEM FLOORDECK RIGID MODERN & BEKISTING PERMANEN',
-    introHeading: 'Ecodeck NT KENCANA®',
+    introHeading: 'Ecodeck NT KENCANA',
     introDescription:
       'KENCANA menghadirkan sistem floordeck dengan teknologi terbaru yang lebih rigid, dirancang untuk menggantikan fungsi bekisting tradisional secara permanen. Dirancang sedemikian rupa dengan lebar efektif 1000 mm, membuat plat lantai ini mudah dipasang, hemat waktu kerja, dan memiliki kekuatan penopang yang andal.',
     sideImage: '/assets/struktural/prod-decking-ecodeck-nt-raw.png',

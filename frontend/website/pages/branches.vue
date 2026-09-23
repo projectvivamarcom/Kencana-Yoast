@@ -411,11 +411,12 @@ const resetAllFilters = () => {
                 :href="branch.googleMapsUrl"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-slate-900 text-white hover:bg-kencana-red text-xs font-bold transition-colors shadow-xs"
+                class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-slate-900 !text-white text-white hover:bg-kencana-red text-xs font-bold transition-colors shadow-xs"
+                style="color: #ffffff !important;"
                 title="Buka petunjuk arah di Google Maps"
               >
-                <span>Google Maps</span>
-                <ExternalLink class="w-3 h-3" />
+                <span class="!text-white text-white" style="color: #ffffff !important;">Google Maps</span>
+                <ExternalLink class="w-3 h-3 !text-white text-white" style="color: #ffffff !important;" />
               </a>
             </div>
           </div>
@@ -506,7 +507,7 @@ const resetAllFilters = () => {
             Butuh Bantuan Menemukan Cabang Terdekat atau Informasi Produk?
           </h3>
           <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-            Tim representatif Kencana siap membantu konsultasi proyek, perhitungan kebutuhan material, serta pemesanan produk baja ringan langsung ke depo terdekat.
+            Tim representatif <strong class="font-bold text-white">KENCANA</strong> siap membantu konsultasi proyek, perhitungan kebutuhan material, serta pemesanan produk baja ringan langsung ke depo terdekat.
           </p>
           <div class="pt-2 flex flex-wrap gap-3">
             <a
@@ -516,7 +517,7 @@ const resetAllFilters = () => {
               class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold shadow-md transition-colors"
             >
               <Phone class="w-4 h-4" />
-              <span>WhatsApp Customer Care</span>
+              <span>WhatsApp Hallo KENCANA</span>
             </a>
             <NuxtLink
               to="/contact"

@@ -155,7 +155,7 @@ export const useInsulasiProduct = () => {
 
   const accessories = [
     {
-      name: 'Aluminium Foil Tape KENCANA®',
+      name: 'Aluminium Foil Tape KENCANA',
       subtitle: 'Lakban Perekat Sambungan',
       desc: 'Pita perekat aluminium murni dengan daya rekat tinggi untuk menyambung celah sambungan (overlapping) lembaran insulasi agar kedap udara.',
       image: '/assets/pendukung/insulasi_roll_horizontal_hd.png'
@@ -167,7 +167,7 @@ export const useInsulasiProduct = () => {
       image: '/assets/pendukung/Group-48096834-1.png'
     },
     {
-      name: 'Baut Roofing + Ring EPDM KENCANA®',
+      name: 'Baut Roofing + Ring EPDM KENCANA',
       subtitle: 'Sekrup Pengencang Kedap Air',
       desc: 'Sekrup pengunci reng dan insulasi ke gording dengan seal karet kedap air anti bocor.',
       image: '/assets/pendukung/baut_hub_card_hd.png'
@@ -208,7 +208,7 @@ export const useInsulasiProduct = () => {
   const seoData = {
     title: 'Detail Produk Pendukung / Bubble Insulation - Kencana Ahlinya Baja Ringan',
     description:
-      'Bubble Insulation KENCANA®: peredam panas dan suara atap berefisiensi tinggi dengan daya pantul 97%, bebas serat kaca fiberglass, menurunkan suhu ruang 5-15°C.',
+      'Bubble Insulation KENCANA: peredam panas dan suara atap berefisiensi tinggi dengan daya pantul 97%, bebas serat kaca fiberglass, menurunkan suhu ruang 5-15°C.',
     ogImage: '/assets/pendukung/insulasi_hub_card_hd.png'
   }
 

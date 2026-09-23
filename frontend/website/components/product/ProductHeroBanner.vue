@@ -19,7 +19,7 @@ const props = withDefaults(defineProps<Props>(), {
   parentCategoryUrl: '/produk-dekoratif',
   subCategory: '',
   subCategoryUrl: '',
-  bgImage: '/assets/pintu/pintuhero.png',
+  bgImage: '/assets/img/ceil.png',
   showCta: false
 })
 </script>

@@ -36,7 +36,7 @@
         <!-- Brand Title -->
         <div class="hidden xl:flex items-center space-x-2 pl-2 border-l border-slate-800">
           <span class="w-2 h-2 rounded-full bg-red-600 animate-pulse"></span>
-          <span class="text-xs font-bold text-white tracking-wide uppercase">Katalog Resmi Kencana®</span>
+          <span class="text-xs font-bold text-white tracking-wide uppercase">Katalog Resmi KENCANA</span>
           <span class="text-[10px] text-slate-400 font-medium">Baja Ringan SNI</span>
         </div>
       </div>
@@ -272,15 +272,11 @@
             <!-- Thumbnail Container -->
             <div class="w-full aspect-[1/1.414] bg-slate-900 rounded-lg overflow-hidden flex items-center justify-center border border-slate-800/80 relative shadow-inner">
               <img 
-                v-if="pageImages[p]" 
-                :src="pageImages[p]" 
+                :src="getPageUrl(p)" 
                 class="w-full h-full object-cover select-none pointer-events-none"
                 :alt="`Hal ${p}`"
+                loading="lazy"
               />
-              <div v-else class="flex flex-col items-center justify-center text-slate-600">
-                <FileText class="w-5 h-5 mb-1 opacity-40" />
-                <span class="text-[10px]">{{ p }}</span>
-              </div>
             </div>
             <!-- Page Number Label -->
             <span class="mt-1.5 text-[11px] font-mono font-medium" :class="currentPage === p ? 'text-red-400 font-bold' : 'text-slate-400 group-hover:text-slate-200'">
@@ -308,43 +304,6 @@
         ref="canvasViewportRef" 
         class="flex-1 overflow-hidden flex flex-col items-center justify-center p-2 sm:p-6 relative bg-radial from-slate-900 via-slate-950 to-black"
       >
-        <!-- LOADING OVERLAY -->
-        <div 
-          v-if="isLoading" 
-          class="absolute inset-0 bg-slate-950/85 z-30 flex flex-col items-center justify-center space-y-4 backdrop-blur-xs animate-in fade-in"
-        >
-          <div class="relative flex items-center justify-center">
-            <div class="w-16 h-16 rounded-full border-3 border-red-500/20 border-t-red-600 animate-spin"></div>
-            <FileText class="w-6 h-6 text-red-500 absolute" />
-          </div>
-          <div class="text-center space-y-1.5">
-            <p class="text-sm font-bold text-white tracking-wide">Menyiapkan Buku Katalog 3D Kencana</p>
-            <p class="text-xs text-red-400 font-medium animate-pulse">{{ progressText }}</p>
-          </div>
-        </div>
-
-        <!-- ERROR STATE WITH FALLBACK BUTTON -->
-        <div v-if="renderError" class="my-auto max-w-md p-6 bg-slate-900 border border-red-500/40 rounded-3xl text-center space-y-4 shadow-2xl z-30">
-          <div class="w-12 h-12 rounded-full bg-red-500/20 text-red-500 mx-auto flex items-center justify-center">
-            <AlertCircle class="w-6 h-6" />
-          </div>
-          <div class="space-y-1">
-            <h3 class="text-base font-bold text-white">Gagal Memuat Buku Interaktif</h3>
-            <p class="text-xs text-slate-400 leading-relaxed">
-              {{ renderError }}
-            </p>
-          </div>
-          <div class="flex flex-col gap-2 pt-2">
-            <a 
-              :href="pdfUrl" 
-              download 
-              class="px-5 py-2.5 rounded-full text-xs font-bold text-white bg-red-600 hover:bg-red-700 shadow-md transition-colors"
-            >
-              Unduh Langsung File PDF (14.7 MB)
-            </a>
-          </div>
-        </div>
-
         <!-- 1. MODE: 3D FLIPBOOK (Realistic Page Turn Effect like WordPress PDF Viewer) -->
         <div 
           v-if="viewMode === 'spread'"
@@ -367,15 +326,11 @@
             >
               <div class="page-content w-full h-full bg-white relative overflow-hidden">
                 <img 
-                  v-if="pageImages[p]" 
-                  :src="pageImages[p]" 
-                  class="w-full h-full object-fill select-none pointer-events-none block" 
+                  :src="getPageUrl(p)" 
+                  class="w-full h-full object-fill select-none pointer-events-none block bg-white" 
                   :alt="`Katalog Halaman ${p}`"
+                  :loading="p <= 4 ? 'eager' : 'lazy'"
                 />
-                <div v-else class="w-full h-full flex flex-col items-center justify-center bg-slate-100 text-slate-400 p-4">
-                  <div class="w-8 h-8 rounded-full border-2 border-red-500/20 border-t-red-600 animate-spin mb-2"></div>
-                  <span class="text-xs font-mono font-bold text-slate-500">Memuat Halaman {{ p }}...</span>
-                </div>
                 
                 <!-- Bottom Page Corner Number -->
                 <span class="absolute bottom-2 right-3 text-[10px] text-slate-400 font-mono bg-white/85 px-1.5 py-0.5 rounded shadow-xs select-none pointer-events-none">
@@ -402,14 +357,10 @@
         >
           <div class="relative bg-white rounded-2xl shadow-[0_25px_60px_-15px_rgba(0,0,0,0.8)] border border-slate-800 overflow-hidden group max-h-[82vh] aspect-[1/1.414]">
             <img 
-              v-if="pageImages[currentPage]" 
-              :src="pageImages[currentPage]" 
-              class="w-full h-full object-fill select-none block max-h-[82vh]" 
+              :src="getPageUrl(currentPage)" 
+              class="w-full h-full object-fill select-none block max-h-[82vh] bg-white" 
               :alt="`Halaman ${currentPage}`"
             />
-            <div v-else class="w-full h-full flex items-center justify-center p-8 text-slate-400">
-              <div class="w-8 h-8 rounded-full border-2 border-red-500/20 border-t-red-600 animate-spin"></div>
-            </div>
 
             <div class="absolute bottom-2 right-3 text-[10px] text-slate-400 font-mono bg-white/85 px-2 py-0.5 rounded shadow-xs">
               {{ currentPage }} / {{ totalPages }}
@@ -561,10 +512,10 @@ definePageMeta({
 
 // PAGE HEAD SEO
 useHead({
-  title: 'Katalog Produk Kencana® | Ahlinya Baja Ringan & Genteng Metal SNI',
+  title: 'Katalog Produk KENCANA | Ahlinya Baja Ringan & Genteng Metal SNI',
   meta: [
     { name: 'description', content: 'Katalog resmi dan spesifikasi teknis lengkap produk baja ringan, genteng metal, rangka atap truss, spandek, plafon hollow, dan pintu PT Kencana Maju Bersama.' },
-    { property: 'og:title', content: 'Katalog Produk Kencana® - Ahlinya Baja Ringan SNI' },
+    { property: 'og:title', content: 'Katalog Produk KENCANA - Ahlinya Baja Ringan SNI' },
     { property: 'og:description', content: 'Lihat dan unduh katalog resmi produk Kencana Indonesia dengan efek buka buku interaktif.' },
     { property: 'og:image', content: '/images/kencana-logo.png' }
   ]
@@ -578,9 +529,12 @@ const pageInput = ref(1)
 const zoomScale = ref(1.0)
 const rotation = ref(0)
 const viewMode = ref<'spread' | 'single'>('spread')
-const isLoading = ref(true)
-const progressText = ref('Menyiapkan mesin pembaca PDF...')
+const isLoading = ref(false)
+const progressText = ref('')
 const renderError = ref<string | null>(null)
+
+// Direct static WebP catalog page resolver (instant 0ms load)
+const getPageUrl = (p: number) => `/katalog/page-${p}.webp`
 
 // UI State
 const isSidebarOpen = ref(false)
@@ -590,9 +544,6 @@ const isFullscreen = ref(false)
 const isShareModalOpen = ref(false)
 const copiedLink = ref(false)
 
-// Page Images Store (Record<pageNum, dataUrl>)
-const pageImages = ref<Record<number, string>>({})
-
 // Key to force re-mount the flipbook DOM when switching back to spread mode
 const flipbookKey = ref(0)
 
@@ -601,9 +552,7 @@ const viewerContainerRef = ref<HTMLElement | null>(null)
 const canvasViewportRef = ref<HTMLElement | null>(null)
 const bookContainerRef = ref<HTMLElement | null>(null)
 
-// PDF.js & PageFlip instances
-let pdfjsLib: any = null
-let pdfDoc: any = null
+// PageFlip instance
 let pageFlipInstance: any = null
 
 // TABLE OF CONTENTS (Authentically extracted from Katalog Kencana PDF bookmarks)
@@ -680,48 +629,13 @@ const playPaperSound = () => {
   }
 }
 
-// RENDER A SINGLE PDF PAGE TO JPEG DATA URL
-const renderPageToImage = async (pageNum: number): Promise<string | undefined> => {
-  if (pageImages.value[pageNum]) return pageImages.value[pageNum]
-  if (!pdfDoc) return
-  try {
-    const page = await pdfDoc.getPage(pageNum)
-    // High-resolution scale 1.6 (~952 x 1347 px, crisp text on retina displays)
-    const viewport = page.getViewport({ scale: 1.6 })
-    const canvas = document.createElement('canvas')
-    canvas.width = viewport.width
-    canvas.height = viewport.height
-    const ctx = canvas.getContext('2d')
-    if (!ctx) return
-
-    await page.render({ canvasContext: ctx, viewport }).promise
-    const dataUrl = canvas.toDataURL('image/jpeg', 0.85)
-    pageImages.value[pageNum] = dataUrl
-    return dataUrl
-  } catch (err) {
-    console.error(`Error rendering page ${pageNum}:`, err)
-  }
-}
-
-// ENSURE SPECIFIC PAGES ARE RENDERED
-const ensurePagesRendered = async (pagesToRender: number[]) => {
-  const promises = pagesToRender
-    .filter(p => p >= 1 && p <= totalPages.value && !pageImages.value[p])
-    .map(p => renderPageToImage(p))
-  await Promise.all(promises)
-}
-
 // INITIALIZE STPAGEFLIP (3D Realistic Book Flip Engine)
 const initPageFlip = async () => {
-  console.log('[PageFlip] initPageFlip called, bookContainerRef:', bookContainerRef.value)
-  if (!process.client || !bookContainerRef.value) {
-    console.warn('[PageFlip] Early exit - client:', process.client, 'ref:', bookContainerRef.value)
-    return
-  }
+  if (!process.client || !bookContainerRef.value) return
   try {
     const pageFlipModule = await import('page-flip')
     const PageFlipConstructor = (pageFlipModule as any).default?.PageFlip || (pageFlipModule as any).PageFlip
-    console.log('[PageFlip] Constructor found:', !!PageFlipConstructor)
+    if (!PageFlipConstructor) return
 
     // Calculate dimensions matching viewport height and width for 2-page spread
     const availableHeight = window.innerHeight - 150
@@ -735,8 +649,6 @@ const initPageFlip = async () => {
       pageHeight = Math.round(pageWidth / 0.707)
     }
 
-    console.log('[PageFlip] Dimensions:', pageWidth, 'x', pageHeight)
-
     if (bookContainerRef.value) {
       bookContainerRef.value.style.width = `${pageWidth * 2}px`
       bookContainerRef.value.style.height = `${pageHeight}px`
@@ -745,17 +657,12 @@ const initPageFlip = async () => {
     if (pageFlipInstance) {
       try { pageFlipInstance.destroy() } catch {}
       pageFlipInstance = null
-      // Wait for PageFlip to fully release the DOM before re-initializing
       await nextTick()
     }
 
     // Re-query page elements after DOM has settled
     const pageElements = bookContainerRef.value?.querySelectorAll('.book-page')
-    console.log('[PageFlip] Found .book-page elements:', pageElements?.length)
-    if (!pageElements || pageElements.length === 0) {
-      console.error('[PageFlip] No .book-page elements found! Cannot init.')
-      return
-    }
+    if (!pageElements || pageElements.length === 0) return
 
     pageFlipInstance = new PageFlipConstructor(bookContainerRef.value, {
       width: pageWidth,
@@ -766,7 +673,7 @@ const initPageFlip = async () => {
       minHeight: 300,
       maxHeight: 1250,
       drawShadow: true,
-      flippingTime: 900,
+      flippingTime: 700,
       usePortrait: false,
       autoSize: false,
       maxShadowOpacity: 0.7,
@@ -778,24 +685,12 @@ const initPageFlip = async () => {
     })
 
     pageFlipInstance.loadFromHTML(pageElements)
-    console.log('[PageFlip] Initialized successfully!')
-    if (typeof window !== 'undefined') {
-      (window as any).__pageFlipInstance = pageFlipInstance
-    }
 
     // Listen to 3D flip events
     pageFlipInstance.on('flip', (e: any) => {
       currentPage.value = e.data + 1
       pageInput.value = currentPage.value
       playPaperSound()
-
-      // Prefetch neighbor pages so subsequent flips are instantly ready
-      ensurePagesRendered([
-        currentPage.value, 
-        currentPage.value + 1, 
-        currentPage.value + 2, 
-        currentPage.value + 3
-      ])
     })
 
   } catch (err) {
@@ -815,9 +710,6 @@ const goToPage = async (page: number, fromPanel = false) => {
   if (fromPanel) {
     isSidebarOpen.value = false
   }
-
-  await ensurePagesRendered([page, page - 1, page + 1, page + 2])
-  await nextTick()
 
   if (viewMode.value === 'spread' && pageFlipInstance) {
     try {
@@ -868,22 +760,17 @@ const setViewMode = async (mode: 'spread' | 'single') => {
     viewMode.value = mode
   } else {
     // Switch to spread: increment key to force full DOM remount of .book-page elements
-    // (PageFlip mutates the DOM, so we need fresh elements on every re-init)
     viewMode.value = mode
     flipbookKey.value++
-    // Wait for Vue to fully mount the new DOM tree (v-if + :key triggers full remount)
     await nextTick()
-    // Extra frame for browser paint, so PageFlip can read correct element dimensions
-    await new Promise(r => setTimeout(r, 80))
+    await new Promise(r => setTimeout(r, 60))
     await initPageFlip()
-    // Sync to current page position
     await nextTick()
     if (pageFlipInstance) {
       try { pageFlipInstance.turnToPage(currentPage.value - 1) } catch {}
     }
   }
 }
-
 
 // ZOOM CONTROLS
 const zoomIn = () => {
@@ -952,74 +839,15 @@ const handleKeyDown = (e: KeyboardEvent) => {
   }
 }
 
-// BACKGROUND WORKER FOR REMAINING PAGES
-const renderRemainingPages = async () => {
-  for (let p = 7; p <= totalPages.value; p++) {
-    if (!pageImages.value[p]) {
-      await renderPageToImage(p)
-      // Small pause so main thread stays 60fps
-      await new Promise(r => setTimeout(r, 60))
-    }
+onMounted(async () => {
+  if (window.innerWidth < 768) {
+    viewMode.value = 'single'
+  } else {
+    viewMode.value = 'spread'
+    await nextTick()
+    await initPageFlip()
   }
-}
 
-// INITIALIZE PDF & FLIPBOOK
-const initPdf = async () => {
-  if (!process.client) return
-  isLoading.value = true
-  progressText.value = 'Menyiapkan modul pembaca...'
-
-  try {
-    pdfjsLib = await import('pdfjs-dist')
-    pdfjsLib.GlobalWorkerOptions.workerSrc = '/js/pdf.worker.min.js'
-
-    progressText.value = 'Mengunduh data katalog...'
-    const res = await fetch(pdfUrl)
-    if (!res.ok) throw new Error(`HTTP Error: ${res.status}`)
-    const arrayBuffer = await res.arrayBuffer()
-    const pdfData = new Uint8Array(arrayBuffer)
-
-    progressText.value = 'Menganalisis lembaran dokumen...'
-    const loadingTask = pdfjsLib.getDocument({ data: pdfData })
-    pdfDoc = await loadingTask.promise
-    totalPages.value = pdfDoc.numPages
-
-    // Immediately render first 8 pages for rapid startup
-    progressText.value = 'Merender halaman sampul & pembuka...'
-    await Promise.all([
-      renderPageToImage(1),
-      renderPageToImage(2),
-      renderPageToImage(3),
-      renderPageToImage(4),
-      renderPageToImage(5),
-      renderPageToImage(6),
-      renderPageToImage(7),
-      renderPageToImage(8)
-    ])
-
-    // Detect mobile screen width
-    if (window.innerWidth < 768) {
-      viewMode.value = 'single'
-    } else {
-      viewMode.value = 'spread'
-      await nextTick()
-      await initPageFlip()
-    }
-
-    isLoading.value = false
-
-    // Progressively render remaining pages in background
-    renderRemainingPages()
-
-  } catch (err: any) {
-    console.error('Error loading PDF document:', err)
-    renderError.value = 'Gagal memuat berkas Katalog Kencana secara interaktif. Silakan gunakan tombol unduh di bawah.'
-    isLoading.value = false
-  }
-}
-
-onMounted(() => {
-  initPdf()
   window.addEventListener('resize', () => {
     if (window.innerWidth < 768 && viewMode.value === 'spread') {
       viewMode.value = 'single'
@@ -1030,9 +858,7 @@ onMounted(() => {
 onUnmounted(() => {
   if (pageFlipInstance) {
     try { pageFlipInstance.destroy() } catch {}
-  }
-  if (pdfDoc) {
-    try { pdfDoc.destroy() } catch {}
+    pageFlipInstance = null
   }
 })
 </script>
@@ -1084,6 +910,16 @@ onUnmounted(() => {
   box-shadow: 0 25px 65px -15px rgba(0, 0, 0, 0.85);
   display: block;
   border-radius: 8px;
+}
+
+/* Prevent 62 pages from stacking vertically before PageFlip mounts */
+.flip-book:not(.stf__parent) {
+  position: relative;
+  overflow: hidden;
+  max-height: 80vh;
+}
+.flip-book:not(.stf__parent) .book-page:not(:first-child) {
+  display: none !important;
 }
 
 .book-page {

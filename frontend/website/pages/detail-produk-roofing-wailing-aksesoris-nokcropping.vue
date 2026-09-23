@@ -48,7 +48,7 @@ useHead({
     {
       property: 'og:description',
       content:
-        'Nok Cropping KENCANA® menutup celah di puncak atap secara presisi, melindungi bangunan dari debu, air hujan, dan hewan kecil.'
+        'Nok Cropping KENCANA menutup celah di puncak atap secara presisi, melindungi bangunan dari debu, air hujan, dan hewan kecil.'
     },
     { property: 'og:image', content: '/assets/roofing-walling/aksesoris/nok-cropping.png' },
     { property: 'og:type', content: 'product' },

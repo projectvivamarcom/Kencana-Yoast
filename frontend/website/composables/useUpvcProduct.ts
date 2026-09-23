@@ -62,7 +62,7 @@ export const useUpvcProduct = () => {
 
   // Parameter specifications (pure HTML table)
   const specDetails: RoofingSpecDetail[] = [
-    { label: 'Nama Produk', value: 'KENCANA® uPVC (Twin-Wall)' },
+    { label: 'Nama Produk', value: 'KENCANA uPVC (Twin-Wall)' },
     { label: 'Bahan Material', value: 'Unplasticized Polyvinyl Chloride (uPVC) Premium' },
     { label: 'Bentuk Profil', value: 'Twin-Wall Dinding Ganda Berongga (Hollow Insulator)' },
     { label: 'Lebar Efektif', value: '830 mm (Lebar Total 885 mm)' },
@@ -222,7 +222,7 @@ export const useUpvcProduct = () => {
     subCategory: 'Atap',
     subCategoryUrl: '/produk-roofing-wailling-atap',
     heroBgImage: '/assets/img/produk/hero-banner.webp',
-    introBadge: 'KENCANA® Premium uPVC Twin-Wall Series',
+    introBadge: 'KENCANA Premium uPVC Twin-Wall Series',
     introHeading: 'Atap uPVC Dinding Ganda Berongga Meredam Panas & Suara untuk Kesejukan Maksimal',
     introDescription:
       'KENCANA uPVC adalah atap premium yang terbuat dari bahan material unplasticized polyvinyl chloride (uPVC) berkualitas tinggi berbentuk dinding ganda berongga (twin-wall). Dilengkapi formula UV protection and stabilizer yang efektif mereduksi radiasi panas dan kebisingan suara air hujan deras.',

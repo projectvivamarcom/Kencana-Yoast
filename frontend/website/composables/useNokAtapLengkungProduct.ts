@@ -47,7 +47,7 @@ export const useNokAtapLengkungProduct = () => {
 
   // Parameter specifications table
   const specDetails: RoofingSpecDetail[] = [
-    { label: 'Nama Produk', value: 'Nok Atap Lengkung KENCANA®' },
+    { label: 'Nama Produk', value: 'Nok Atap Lengkung KENCANA' },
     { label: 'Bahan Baku', value: 'Baja Lapis Zinium® (55% Al, 43.5% Zn, 1.5% Si) SNI 4096:2007' },
     { label: 'Lapisan Pelindung', value: 'BjLAS AZ100 Resmi Kencana' },
     { label: 'Finishing Permukaan', value: 'Color Coated Premium & Zinium® Galvalume' },
@@ -191,10 +191,10 @@ export const useNokAtapLengkungProduct = () => {
     subCategory: 'Aksesoris',
     subCategoryUrl: '/sub-produk-roofing-wailling-aksesoris',
     heroBgImage: '/assets/img/produk/hero-banner.webp',
-    introBadge: 'KENCANA® Roof Accessory System',
+    introBadge: 'KENCANA Roof Accessory System',
     introHeading: 'Nok Atap Lengkung Penutup Puncak Kubah & Kanopi Melengkung Presisi',
     introDescription:
-      'Nok Atap Lengkung KENCANA® adalah aksesori utama pada sistem penutup atap yang berfungsi menutup celah di puncak atap melengkung. Diproduksi dengan mesin crimping berteknologi tinggi, nok ini dirancang khusus untuk mengikuti profil busur atap atau kanopi lengkung, melindungi bangunan dari debu, tempias air hujan, dan hewan kecil. Terbuat dari baja lapis Zinium® bersertifikasi SNI 4096:2007 yang tahan korosi puluhan tahun.',
+      'Nok Atap Lengkung KENCANA adalah aksesori utama pada sistem penutup atap yang berfungsi menutup celah di puncak atap melengkung. Diproduksi dengan mesin crimping berteknologi tinggi, nok ini dirancang khusus untuk mengikuti profil busur atap atau kanopi lengkung, melindungi bangunan dari debu, tempias air hujan, dan hewan kecil. Terbuat dari baja lapis Zinium® bersertifikasi SNI 4096:2007 yang tahan korosi puluhan tahun.',
     sideImage: '/assets/roofing-walling/aksesoris/nok-lengkung.png',
     technicalBannerBg: '/assets/img/produk/hero-banner.webp',
     technicalBannerText:

@@ -21,11 +21,9 @@ const { categoryCards } = useDekoratifProducts()
     <!-- Section Header (Company Profile feel) -->
     <div class="mb-10 sm:mb-12 max-w-2xl">
       <h1 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight mb-3">
-        Koleksi Produk Dekoratif
       </h1>
       <p class="text-sm sm:text-base text-slate-500 leading-relaxed">
-        Solusi material dekoratif premium untuk kebutuhan proyek interior dan eksterior Anda —
-        dipilih dari standar kualitas terbaik untuk hasil akhir yang tahan lama dan estetik.
+        
       </p>
     </div>
 

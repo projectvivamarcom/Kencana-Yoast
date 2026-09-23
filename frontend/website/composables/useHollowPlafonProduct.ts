@@ -46,13 +46,13 @@ export const useHollowPlafonProduct = () => {
     heroBgImage: '/assets/struktural/proyek-hollow-plafon.jpg',
     horizontalProductImage: '/assets/struktural/card-clean-hollow.png',
     model3dUrl: '/assets/struktural/Hollow-40x40-1.glb',
-    introHeading: 'Hollow Plafon KENCANA® Rangka Batang Utama Penggantung Presisi',
+    introHeading: 'Hollow Plafon KENCANA Rangka Batang Utama Penggantung Presisi',
     introDescription:
       'Hollow KENCANA hadir sebagai solusi rangka plafon baja ringan yang tahan terhadap karat, memiliki ketebalan presisi, serta sambungan yang kuat dan stabil. Memiliki profil yang kaku, ketebalan dan ukuran presisi, serta sambungan kuat bebas lendut.',
     technicalDrawingImage: '/assets/img/spesifikasi-rangka-plafon.png',
     technicalBannerBg: '/assets/struktural/exp-plafon-sambungan.jpg',
     technicalBannerText:
-      'Hollow baja ringan tahan karat KENCANA® dengan motif rusuk emboss gelombang paten, memberikan kekakuan ekstra agar bidang plafon tetap rata sempurna tanpa melendut.'
+      'Hollow baja ringan tahan karat KENCANA dengan motif rusuk emboss gelombang paten, memberikan kekakuan ekstra agar bidang plafon tetap rata sempurna tanpa melendut.'
   }
 
   // 3 HTML Anatomy cards
@@ -110,7 +110,7 @@ export const useHollowPlafonProduct = () => {
   ]
 
   const specDetails: RoofingSpecDetail[] = [
-    { label: 'Nama Produk', value: 'Hollow Plafon KENCANA®' },
+    { label: 'Nama Produk', value: 'Hollow Plafon KENCANA' },
     { label: 'Kategori Produk', value: 'Struktural / Rangka Plafon / Ceiling Batten' },
     { label: 'Bahan Baku', value: 'Baja Lapis Zinium® G550 Berkekuatan Tarik Tinggi' },
     { label: 'SNI Material', value: 'SNI 4096:2007 / SNI 8399:2017' },
@@ -119,7 +119,7 @@ export const useHollowPlafonProduct = () => {
     { label: 'Ukuran Nominal', value: '20×40 mm & 40×40 mm' },
     { label: 'Panjang Standar', value: '4.00 Meter' },
     { label: 'Pilihan Ketebalan', value: '0.25 | 0.30 | 0.35 | 0.40 | 0.44 | 0.50 | 0.55 | 0.60 mm' },
-    { label: 'Motif Permukaan', value: 'Rusuk Emboss Pengaku Gelombang KENCANA®' },
+    { label: 'Motif Permukaan', value: 'Rusuk Emboss Pengaku Gelombang KENCANA' },
     { label: 'Aplikasi', value: 'Rangka utama dan pembagi plafon gypsum, kalsiboard, PVC, dan drop ceiling' }
   ]
 
@@ -211,7 +211,7 @@ export const useHollowPlafonProduct = () => {
   // Compatible accessories
   const accessories: RoofingAccessoryItem[] = [
     {
-      name: 'Wall Angle KENCANA® 20×20',
+      name: 'Wall Angle KENCANA 20×20',
       subtitle: 'Siku Penumpu Perimeter Dinding Plafon',
       image: '/assets/struktural/card-clean-wall-angle.png',
       badge: 'Perimeter Siku',
@@ -224,7 +224,7 @@ export const useHollowPlafonProduct = () => {
       ]
     },
     {
-      name: 'Shadow Line KENCANA® 10×10',
+      name: 'Shadow Line KENCANA 10×10',
       subtitle: 'Profil Tali Air Plafon Minimalis Modern',
       image: '/assets/struktural/card-clean-shadow-line.png',
       badge: 'Arsitektural',

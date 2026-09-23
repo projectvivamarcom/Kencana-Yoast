@@ -67,7 +67,7 @@ const toggleHotspot = (hotspot: PintuSceneHotspot) => {
 const getWhatsAppUrl = (model: PintuModelItem) => {
   const roomTypeName = model.category === 'ruangan' ? 'Kamar Tidur / Interior' : 'Kamar Mandi / Area Basah'
   const text = encodeURIComponent(
-    `Halo Tim Penjualan KENCANA, saya tertarik dengan implementasi Pintu KENCANA® tipe "${model.name}" untuk aplikasi "${roomTypeName}". Mohon informasi harga, spesifikasi ukuran, dan ketersediaan stok.`
+    `Halo Tim Penjualan KENCANA, saya tertarik dengan implementasi Pintu KENCANA tipe "${model.name}" untuk aplikasi "${roomTypeName}". Mohon informasi harga, spesifikasi ukuran, dan ketersediaan stok.`
   )
   return `https://wa.me/6281131158000?text=${text}`
 }
@@ -92,7 +92,7 @@ const getWhatsAppUrl = (model: PintuModelItem) => {
         </div>
         <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight">
           Visualisasi Ruang Nyata:
-          <span class="text-red-600 block sm:inline"> House Tour Pintu KENCANA®</span>
+          <span class="text-red-600 block sm:inline"> House Tour Pintu KENCANA</span>
         </h2>
         <p class="mt-4 text-base sm:text-lg text-slate-600 leading-relaxed">
           Eksplorasi perpaduan estetika arsitektur modern dan keandalan struktural baja ringan ZINIUM® pada interior kamar tidur serta ketahanan mutlak area basah kamar mandi.
@@ -417,7 +417,7 @@ const getWhatsAppUrl = (model: PintuModelItem) => {
             <div class="text-xs">
               <span class="font-bold block text-sm">Butuh Ukuran Khusus / Custom Proyek?</span>
               <span class="text-red-100 leading-snug">
-                Pintu KENCANA® dapat diproduksi modular mengikuti opening dinding proyek komersial maupun residensial.
+                Pintu KENCANA dapat diproduksi modular mengikuti opening dinding proyek komersial maupun residensial.
               </span>
             </div>
           </div>

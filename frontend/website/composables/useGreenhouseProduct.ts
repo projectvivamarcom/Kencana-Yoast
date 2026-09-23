@@ -62,7 +62,7 @@ export function useGreenhouseProduct() {
     parentCategory: 'Struktural',
     heroBgImage: '/assets/greenhouse/greenhouse-hero-clean.jpg',
     sideImage: '/assets/greenhouse/Group-48096603-1-scaled.png',
-    introBadge: 'KENCANA® Kerangka Green House Series',
+    introBadge: 'KENCANA Kerangka Green House Series',
     introHeading: 'Spring Clip Penjepit Plastik UV & Paranet Greenhouse',
     introDescription:
       'Spring clip hadir sebagai alat bantu untuk memasang plastik UV atau paranet pada proses pembuatan greenhouse (pembangunan rangkanya). Dengan spring clip, Anda bisa memasang plastik UV dengan rapi dan kuat, dengan metode penjepitan yang dihasilkan oleh bantuan spring clip.',

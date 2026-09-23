@@ -85,10 +85,10 @@ useHead({
     <PintuIntroSection
       :standing-image="productData.illustrationImage"
       standing-image-alt="Sampel Daun Pintu Ruangan KENCANA"
-      badge-text="KENCANA® Architectural Door Series"
+      badge-text="KENCANA Architectural Door Series"
       :tagline="productData.secondaryTagline"
       :description="productData.tagline"
-      section-title="Keunggulan Struktur Pintu Ruangan KENCANA®"
+      section-title="Keunggulan Struktur Pintu Ruangan KENCANA"
       :cards="introCards"
     />
 

@@ -35,7 +35,7 @@ defineProps<{
       <div class="max-w-3xl mx-auto space-y-3 px-2">
         <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider text-red-600 bg-red-50 border border-red-100">
           <span class="w-1.5 h-1.5 rounded-full bg-red-600"></span>
-          {{ badge || 'KENCANA® Architectural Roofing Series' }}
+          {{ badge || 'KENCANA Architectural Roofing Series' }}
         </div>
 
         <h2 class="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-900 tracking-tight leading-snug">

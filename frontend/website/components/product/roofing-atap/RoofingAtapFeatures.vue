@@ -59,7 +59,7 @@ const getIconComponent = (iconName: string) => {
           Fitur &amp; Keunggulan {{ productTitle }}
         </h2>
         <p class="text-sm sm:text-base text-slate-600">
-          Inovasi profil atap baja ringan KENCANA® yang dirancang untuk performa drainase maksimal, ketahanan karat jangka panjang, dan kemudahan pemasangan.
+          Inovasi profil atap baja ringan KENCANA yang dirancang untuk performa drainase maksimal, ketahanan karat jangka panjang, dan kemudahan pemasangan.
         </p>
       </div>
 
@@ -125,7 +125,7 @@ const getIconComponent = (iconName: string) => {
           <!-- Bottom check marker -->
           <div class="mt-6 pt-4 border-t border-slate-100 flex items-center gap-2 text-xs font-bold text-emerald-600">
             <Check class="w-3.5 h-3.5" />
-            <span>Kualitas Teruji KENCANA®</span>
+            <span>Kualitas Teruji KENCANA</span>
           </div>
         </div>
       </div>

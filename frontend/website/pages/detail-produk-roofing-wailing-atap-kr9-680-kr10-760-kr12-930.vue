@@ -46,13 +46,13 @@ useHead({
     {
       name: 'description',
       content:
-        'Produk / Roofing & Walling / Atap / KR-9 (680). Atap baja ringan 9 gelombang rapat untuk distribusi aliran air hujan optimal dan bebas bocor dari KENCANA®.'
+        'Produk / Roofing & Walling / Atap / KR-9 (680). Atap baja ringan 9 gelombang rapat untuk distribusi aliran air hujan optimal dan bebas bocor dari KENCANA.'
     },
     { property: 'og:title', content: 'Detail Produk KR-9 (680) - Kencana Ahlinya Baja Ringan' },
     {
       property: 'og:description',
       content:
-        'Profil 9 gelombang rapat dengan alur pengaman anti bocor dari KENCANA®.'
+        'Profil 9 gelombang rapat dengan alur pengaman anti bocor dari KENCANA.'
     },
     { property: 'og:image', content: '/assets/roofing-walling/atap/kr9.png' },
     { property: 'og:type', content: 'product' },

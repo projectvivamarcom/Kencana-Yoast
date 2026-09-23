@@ -42,13 +42,13 @@ useHead({
     {
       name: 'description',
       content:
-        'Produk / Roofing & Walling / Aksesoris / Nok Genteng. Aksesori penutup puncak bubungan atap genteng metal KENCANA®, melindungi bangunan dari tempias air hujan, debu, dan hewan kecil.'
+        'Produk / Roofing & Walling / Aksesoris / Nok Genteng. Aksesori penutup puncak bubungan atap genteng metal KENCANA, melindungi bangunan dari tempias air hujan, debu, dan hewan kecil.'
     },
     { property: 'og:title', content: 'Detail Produk Nok Genteng - Kencana Ahlinya Baja Ringan' },
     {
       property: 'og:description',
       content:
-        'Nok Genteng KENCANA® menutup celah di puncak atap secara presisi, melindungi bangunan dari debu, air hujan, dan hewan kecil.'
+        'Nok Genteng KENCANA menutup celah di puncak atap secara presisi, melindungi bangunan dari debu, air hujan, dan hewan kecil.'
     },
     { property: 'og:image', content: '/assets/roofing-walling/aksesoris/nok-genteng.png' },
     { property: 'og:type', content: 'product' },

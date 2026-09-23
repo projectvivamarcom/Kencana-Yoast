@@ -43,7 +43,7 @@ const stepsList = computed(() => props.steps || defaultSteps)
           Petunjuk Pemasangan Ecoclip
         </h2>
         <p class="text-xs sm:text-sm text-slate-500 leading-relaxed">
-          Ikuti panduan resmi teknisi KENCANA® untuk hasil perakitan atap boltless yang presisi, kedap air 100%, dan tahan terhadap badai angin.
+          Ikuti panduan resmi teknisi KENCANA untuk hasil perakitan atap boltless yang presisi, kedap air 100%, dan tahan terhadap badai angin.
         </p>
       </div>
 
@@ -75,7 +75,7 @@ const stepsList = computed(() => props.steps || defaultSteps)
 
               <div class="absolute bottom-0 left-0 right-0 px-4 py-3 sm:px-6 sm:py-4">
                 <p class="text-white text-xs sm:text-sm font-bold drop-shadow-sm">
-                  Video Tutorial: Petunjuk Pemasangan Atap Ecoclip KENCANA®
+                  Video Tutorial: Petunjuk Pemasangan Atap Ecoclip KENCANA
                 </p>
               </div>
             </button>

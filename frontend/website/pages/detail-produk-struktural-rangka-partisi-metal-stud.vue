@@ -42,13 +42,13 @@ useHead({
     {
       name: 'description',
       content:
-        'Produk / Struktural / Rangka Partisi / Metal Stud. Metal Stud KENCANA® hadir sebagai solusi rangka dinding baja ringan yang presisi, dilengkapi lubang jalur kabel untuk pemasangan yang lebih praktis dan efisien.'
+        'Produk / Struktural / Rangka Partisi / Metal Stud. Metal Stud KENCANA hadir sebagai solusi rangka dinding baja ringan yang presisi, dilengkapi lubang jalur kabel untuk pemasangan yang lebih praktis dan efisien.'
     },
     { property: 'og:title', content: 'Detail Produk Struktural / Rangka Partisi / Metal Stud - Kencana Ahlinya Baja Ringan' },
     {
       property: 'og:description',
       content:
-        'Metal Stud KENCANA® berbobot ringan dengan lubang utilitas kabel/pipa terintegrasi dan rusuk knurling cengkeraman sekrup gypsum kuat.'
+        'Metal Stud KENCANA berbobot ringan dengan lubang utilitas kabel/pipa terintegrasi dan rusuk knurling cengkeraman sekrup gypsum kuat.'
     },
     { property: 'og:image', content: '/assets/struktural/prod-sub-metal-stud.webp' },
     { property: 'og:type', content: 'product' },
@@ -83,7 +83,7 @@ useHead({
         <div class="w-full flex justify-center items-center py-2 sm:py-4">
           <img
             :src="productData.horizontalProductImage"
-            alt="Metal Stud KENCANA® Profil Rangka Tiang Dinding Partisi"
+            alt="Metal Stud KENCANA Profil Rangka Tiang Dinding Partisi"
             class="w-full max-w-2xl h-auto object-contain transition-transform duration-500 hover:scale-[1.02]"
             loading="eager"
           />
@@ -93,7 +93,7 @@ useHead({
         <div class="max-w-3xl mx-auto space-y-3 px-2">
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider text-red-600 bg-red-50 border border-red-100">
             <span class="w-1.5 h-1.5 rounded-full bg-red-600"></span>
-            KENCANA® DRYWALL &amp; PARTITION SYSTEMS
+            KENCANA DRYWALL &amp; PARTITION SYSTEMS
           </div>
 
           <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
@@ -116,7 +116,7 @@ useHead({
             Teknologi &amp; Anatomi Produk
           </span>
           <h3 class="text-lg sm:text-xl md:text-2xl font-extrabold text-slate-900 tracking-tight">
-            Keunggulan Struktur &amp; Desain Metal Stud KENCANA®
+            Keunggulan Struktur &amp; Desain Metal Stud KENCANA
           </h3>
         </div>
 
@@ -231,7 +231,7 @@ useHead({
         <RoofingFeatures
           :features="features"
           title="Fitur &amp; Keunggulan"
-          subtitle="Inovasi teknologi dan rancangan presisi Metal Stud KENCANA® memberikan kemudahan instalasi serta stabilitas dinding maksimal."
+          subtitle="Inovasi teknologi dan rancangan presisi Metal Stud KENCANA memberikan kemudahan instalasi serta stabilitas dinding maksimal."
         />
       </div>
 
@@ -258,7 +258,7 @@ useHead({
       <RoofingInstallation
         :steps="installationSteps"
         title="Panduan &amp; Petunjuk Instalasi"
-        subtitle="Ikuti panduan resmi teknisi KENCANA® untuk hasil perakitan rangka partisi yang presisi, kokoh, dan rapi sempurna."
+        subtitle="Ikuti panduan resmi teknisi KENCANA untuk hasil perakitan rangka partisi yang presisi, kokoh, dan rapi sempurna."
         safety-warning="Peringatan Teknis: Gunakan sekrup khusus drywall bugle head dengan jarak maksimum 30 cm untuk memastikan papan gipsum terpasang kokoh pada rusuk knurling Metal Stud."
       />
     </main>
@@ -297,7 +297,7 @@ useHead({
     <TechnicalDrawingModal
       :is-open="isTechnicalDrawingOpen"
       :image-url="productData.technicalDrawingImage"
-      title="Gambar Teknis Metal Stud KENCANA®"
+      title="Gambar Teknis Metal Stud KENCANA"
       @close="closeTechnicalDrawing"
     />
   </div>

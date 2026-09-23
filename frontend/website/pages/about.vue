@@ -10,7 +10,7 @@ useHead({
   meta: [
     {
       name: 'description',
-      content: 'PT Kencana Maju Bersama adalah distributor produk-produk bahan bangunan terutama baja ringan berkualitas merek KENCANA® berstandar SNI di Indonesia.'
+      content: 'PT Kencana Maju Bersama adalah distributor produk-produk bahan bangunan terutama baja ringan berkualitas merek KENCANA berstandar SNI di Indonesia.'
     },
     { property: 'og:title', content: 'Profil Perusahaan | PT Kencana Maju Bersama' },
     { property: 'og:description', content: 'Distributor bahan bangunan baja ringan terpercaya di Indonesia dengan jaringan cabang luas.' },
@@ -21,7 +21,7 @@ useHead({
 useSeoMeta({
   title: 'Profil Perusahaan | PT Kencana Maju Bersama - Ahlinya Baja Ringan',
   ogTitle: 'PT Kencana Maju Bersama | Profil Perusahaan',
-  ogDescription: 'Perusahaan distributor bahan bangunan baja ringan terpercaya dengan merek KENCANA® Ahlinya Baja Ringan, TIDAK TIPU-TIPU.',
+  ogDescription: 'Perusahaan distributor bahan bangunan baja ringan terpercaya dengan merek KENCANA Ahlinya Baja Ringan, TIDAK TIPU-TIPU.',
   ogImage: '/assets/img/Group-48096996.png'
 })
 
@@ -70,19 +70,19 @@ const nilaiPerusahaan = [
 const keunggulanPillars = [
   {
     title: 'STANDARISASI SNI',
-    desc: 'Semua produk KENCANA® telah lulus uji dan bersertifikasi SNI Profil Rangka Baja Ringan No. 8399:2017 serta SNI BJLAS No. 4096:2007/2019 demi keselamatan bangunan Anda.'
+    desc: 'Semua produk KENCANA telah lulus uji dan bersertifikasi SNI Profil Rangka Baja Ringan No. 8399:2017 serta SNI BJLAS No. 4096:2007/2019 demi keselamatan bangunan Anda.'
   },
   {
     title: 'KOMITMEN TKDN',
-    desc: 'Tingkat Komponen Dalam Negeri (TKDN) tinggi membuktikan dedikasi penuh KENCANA® dalam memajukan industri manufaktur baja ringan serta perekonomian nasional.'
+    desc: 'Tingkat Komponen Dalam Negeri (TKDN) tinggi membuktikan dedikasi penuh KENCANA dalam memajukan industri manufaktur baja ringan serta perekonomian nasional.'
   },
   {
     title: 'SOFTWARE MAXICAD',
-    desc: 'Sistem software MaxiCAD dirancang khusus untuk perhitungan kuda-kuda baja ringan KENCANA® secara presisi, akurat, hemat waktu, dan terjamin keamanannya.'
+    desc: 'Sistem software MaxiCAD dirancang khusus untuk perhitungan kuda-kuda baja ringan KENCANA secara presisi, akurat, hemat waktu, dan terjamin keamanannya.'
   },
   {
     title: 'GARANSI HINGGA 20 TAHUN',
-    desc: 'KENCANA® memberikan jaminan perlindungan garansi resmi hingga 20 tahun terhadap ketahanan karat dan integritas struktural produk untuk ketenangan jangka panjang.'
+    desc: 'KENCANA memberikan jaminan perlindungan garansi resmi hingga 20 tahun terhadap ketahanan karat dan integritas struktural produk untuk ketenangan jangka panjang.'
   }
 ]
 </script>
@@ -106,11 +106,11 @@ const keunggulanPillars = [
     <!-- Hero Content Overlay -->
     <div class="relative z-10 w-full max-w-[1340px] mx-auto px-5 sm:px-8 md:px-10 lg:px-16 pt-20 sm:pt-24 pb-20 sm:pb-24">
       <div class="max-w-full sm:max-w-md md:max-w-xl text-white">
-        <h1 class="hero-anim hero-anim-1 text-4xl xs:text-5xl sm:text-6xl lg:text-[64px] font-extrabold text-white leading-[1.1] tracking-tight mb-4 drop-shadow-lg">
+        <h1 class="hero-anim hero-anim-1 text-4xl xs:text-5xl sm:text-6xl lg:text-[64px] font-extrabold text-white leading-[1.25] tracking-normal mb-6 drop-shadow-lg">
           Profil<br />Perusahaan
         </h1>
-        <p class="hero-anim hero-anim-2 text-xs xs:text-sm sm:text-base font-bold text-white uppercase tracking-[0.15em] sm:tracking-[0.2em] drop-shadow">
-          PT KENCANA MAJU BERSAMA
+        <p class="hero-anim hero-anim-2 text-xs xs:text-sm sm:text-base font-bold text-white uppercase tracking-[0.2em] sm:tracking-[0.25em] drop-shadow">
+          PT <strong class="font-bold">KENCANA</strong> MAJU BERSAMA
         </p>
       </div>
     </div>
@@ -156,7 +156,7 @@ const keunggulanPillars = [
 
           <!-- Title -->
           <div class="md:col-span-4 lg:col-span-3">
-            <h2 class="text-2xl sm:text-3xl md:text-3xl lg:text-[2.6rem] font-bold text-gray-800 leading-[1.15] tracking-tight">
+            <h2 class="text-2xl sm:text-3xl md:text-3xl lg:text-[2.6rem] font-bold text-gray-800 leading-[1.3] tracking-normal mb-4">
               Sejarah<br class="hidden sm:block" /> Singkat
             </h2>
           </div>
@@ -279,30 +279,25 @@ const keunggulanPillars = [
     </div>
 
 
- <!-- ========== NILAI-NILAI PERUSAHAAN ========== -->
-<section id="nilai" class="bg-[#dc0404] text-white pt-2 sm:pt-4 pb-12 sm:pb-16 md:pb-20">
+<!-- ========== NILAI-NILAI PERUSAHAAN ========== -->
+<section id="nilai" class="bg-[#dc0404] text-white pt-10 sm:pt-14 md:pt-16 pb-14 sm:pb-20">
   <div class="max-w-[1340px] mx-auto px-5 sm:px-8 md:px-10 lg:px-16">
 
     <!-- Heading -->
-    <div class="mb-8 sm:mb-10 md:mb-12">
-      <span class="block w-10 h-[3px] bg-white mb-5"></span>
-      <h2 class="text-2xl xs:text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white leading-tight tracking-tight">
+    <div class="mb-10 sm:mb-12 md:mb-16">
+      <span class="block w-10 h-[3px] bg-white mb-6"></span>
+      <h2 class="text-2xl xs:text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white leading-[1.25] sm:leading-[1.3] tracking-normal">
         Nilai - nilai<br />Perusahaan
       </h2>
     </div>
 
-    <!-- Daftar nilai: list di mobile, 5 kolom bergaris di desktop -->
-    <ul class="grid grid-cols-1 lg:grid-cols-5 border-y border-white/25 divide-y divide-white/25 lg:divide-y-0 lg:divide-x">
+    <!-- Daftar nilai: list di mobile, 5 kolom di desktop -->
+    <ul class="grid grid-cols-1 lg:grid-cols-5">
       <li
         v-for="(nilai, i) in nilaiPerusahaan"
         :key="nilai.judul"
         class="group relative flex items-center lg:flex-col lg:justify-center gap-4 lg:gap-6 px-2 lg:px-6 py-5 lg:py-14 transition-colors duration-300 hover:bg-white/[0.06]"
       >
-        <!-- Nomor -->
-        <span class="w-7 lg:w-auto text-xs font-bold tracking-[0.2em] text-white/50 lg:absolute lg:top-5 lg:left-6">
-          {{ String(i + 1).padStart(2, '0') }}
-        </span>
-
         <!-- Ikon -->
         <img
           :src="nilai.img"
@@ -326,19 +321,20 @@ const keunggulanPillars = [
 
 
     <!-- ========== KEUNGGULAN PRODUK (RED BACKGROUND: #dc0404) ========== -->
-    <section id="keunggulan" class="bg-[#dc0404] text-white pt-5 sm:pt-6 pb-12 sm:pb-20 md:pb-24">
+    <section id="keunggulan" class="bg-[#dc0404] text-white pt-12 sm:pt-16 md:pt-20 pb-16 sm:pb-24">
       <div class="max-w-[1340px] mx-auto px-5 sm:px-8 md:px-10 lg:px-16">
 
         <!-- Left Subtitle -->
-        <div class="mb-2">
-          <h3 class="text-xl xs:text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+        <div class="mb-6 sm:mb-8">
+          <span class="block w-10 h-[3px] bg-white mb-4"></span>
+          <h3 class="text-xl xs:text-2xl sm:text-3xl font-extrabold text-white leading-snug sm:leading-normal tracking-normal">
             Keunggulan<br />Produk
           </h3>
         </div>
 
         <!-- Center Big Heading -->
-        <div class="text-center my-5 sm:my-6 md:my-8">
-          <h2 class="text-2xl xs:text-3xl sm:text-4xl lg:text-5xl font-black text-white tracking-wide sm:tracking-wider uppercase drop-shadow-md">
+        <div class="text-center my-8 sm:my-10 md:my-14">
+          <h2 class="text-2xl xs:text-3xl sm:text-4xl lg:text-5xl font-black text-white tracking-wider sm:tracking-widest uppercase drop-shadow-md leading-normal">
             KEUNGGULAN PRODUK
           </h2>
         </div>
@@ -417,7 +413,7 @@ const keunggulanPillars = [
           </div>
 
           <p class="text-white/90 text-xs sm:text-[13px] max-w-xs leading-relaxed">
-            KENCANA telah memperoleh sertifikat SNI dari Badan Sertifikat SNI.
+            <strong class="font-bold">KENCANA</strong> telah memperoleh sertifikat SNI dari Badan Sertifikat SNI.
           </p>
         </div>
 

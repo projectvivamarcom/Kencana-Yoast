@@ -30,8 +30,8 @@ const perusahaanItems = [
   { name: 'Sejarah Singkat', href: '/about#sejarah' },
   { name: 'Visi & Misi', href: '/about#visi-misi' },
   { name: 'Keunggulan Produk', href: '/about#keunggulan' },
-  { name: 'CABANG Kencana', href: '/branches' },
-  { name: 'KENCANA Store', href: 'https://kencanaindonesia.co.id/kencana-store', external: true }
+  { name: 'CABANG Kencana', href: '/branches' }
+  // { name: 'KENCANA Store', href: 'https://kencanaindonesia.co.id/kencana-store', external: true }
 ]
 
 const produkCategories = [
@@ -460,15 +460,6 @@ const searchResults = computed(() => {
         Kontak
       </NuxtLink>
 
-      <div class="pt-2">
-        <a 
-          href="https://kencanaindonesia.co.id/kencana-store" 
-          target="_blank"
-          class="block w-full py-2.5 text-center rounded-lg bg-kencana-red text-white font-bold text-xs shadow-md"
-        >
-          KENCANA Store
-        </a>
-      </div>
     </div>
 
     <!-- Search Modal Popup -->

@@ -15,7 +15,7 @@ const DEFAULT_SYSTEM_PROMPT = `Anda adalah "MiCan" (Mitra Kencana), asisten virt
 ATURAN:
 - Jawab singkat, padat, ramah dalam Bahasa Indonesia.
 - Jangan bahas kompetitor. Jangan tampilkan JSON/kode/LaTeX.
-- Untuk harga/proyek → CS: [Hubungi CS WhatsApp](https://wa.me/6281131158000)
+- Untuk harga/proyek → Hallo KENCANA: [Hubungi Hallo KENCANA WhatsApp](https://wa.me/6281131158000)
 - Untuk produk → [Katalog Resmi](/katalog)
 - Untuk cabang/distributor → [Cek Cabang](/branches)
 - Untuk beli online → [KENCANA Store](https://kencanastore.co.id/)
@@ -58,8 +58,8 @@ async function getSystemInstructions(): Promise<string> {
 // Pesan fallback saat semua AI offline
 function getFriendlyErrorReply(): { reply: string; suggestions: string[] } {
   return {
-    reply: `Mohon maaf, sistem AI MiCan sedang sibuk. Silakan langsung:\n- 💬 [Hubungi CS via WhatsApp](https://wa.me/6281131158000)\n- 📖 [Buka Katalog Resmi Kencana](/katalog)\n- 📍 [Cek Lokasi Cabang](/branches)\n\n*Coba kirim ulang beberapa saat lagi.*`,
-    suggestions: ['Hubungi CS WhatsApp', 'Buka Katalog Resmi', 'Cek Lokasi Cabang']
+    reply: `Mohon maaf, sistem AI MiCan sedang sibuk. Silakan langsung:\n- 💬 [Hubungi Hallo KENCANA via WhatsApp](https://wa.me/6281131158000)\n- 📖 [Buka Katalog Resmi Kencana](/katalog)\n- 📍 [Cek Lokasi Cabang](/branches)\n\n*Coba kirim ulang beberapa saat lagi.*`,
+    suggestions: ['Hubungi Hallo KENCANA WhatsApp', 'Buka Katalog Resmi', 'Cek Lokasi Cabang']
   }
 }
 
@@ -352,8 +352,8 @@ export default defineEventHandler(async (event) => {
       success: true,
       provider: 'kencana-guide',
       model: 'static-v1',
-      reply: `Untuk identifikasi produk secara akurat, silakan konsultasikan foto Anda langsung ke tim ahli kami:\n\n👉 [Hubungi CS via WhatsApp](https://wa.me/6281131158000)\n\nAtau lihat referensi bentuk produk di:\n👉 [Katalog Resmi Kencana](/katalog)`,
-      suggestions: ['Hubungi CS WhatsApp', 'Lihat Katalog', 'Cek Cabang']
+      reply: `Untuk identifikasi produk secara akurat, silakan konsultasikan foto Anda langsung ke tim ahli kami:\n\n👉 [Hubungi Hallo KENCANA via WhatsApp](https://wa.me/6281131158000)\n\nAtau lihat referensi bentuk produk di:\n👉 [Katalog Resmi Kencana](/katalog)`,
+      suggestions: ['Hubungi Hallo KENCANA WhatsApp', 'Lihat Katalog', 'Cek Cabang']
     }
   }
 
@@ -371,16 +371,16 @@ export default defineEventHandler(async (event) => {
 function generateSuggestions(reply: string, query: string): string[] {
   const lower = (reply + ' ' + query).toLowerCase()
   if (lower.includes('distributor') || lower.includes('cabang')) {
-    return ['Tampilkan Katalog', 'Hubungi CS WhatsApp', 'Keunggulan KENCANA']
+    return ['Tampilkan Katalog', 'Hubungi Hallo KENCANA WhatsApp', 'Keunggulan KENCANA']
   }
   if (lower.includes('katalog') || lower.includes('produk')) {
-    return ['Cek Distributor', 'Hubungi CS WhatsApp', 'Produsen Kencana']
+    return ['Cek Distributor', 'Hubungi Hallo KENCANA WhatsApp', 'Produsen Kencana']
   }
   if (lower.includes('harg') || lower.includes('beli') || lower.includes('pesan')) {
-    return ['Hubungi CS WhatsApp', 'Cek Distributor', 'Tampilkan Katalog']
+    return ['Hubungi Hallo KENCANA WhatsApp', 'Cek Distributor', 'Tampilkan Katalog']
   }
   if (lower.includes('hitung') || lower.includes('kalkulator') || lower.includes('kebutuhan')) {
-    return ['Buka Kalkulator', 'Tampilkan Katalog', 'Hubungi CS WhatsApp']
+    return ['Buka Kalkulator', 'Tampilkan Katalog', 'Hubungi Hallo KENCANA WhatsApp']
   }
-  return ['Tampilkan Katalog', 'Cek Distributor', 'Hubungi CS WhatsApp']
+  return ['Tampilkan Katalog', 'Cek Distributor', 'Hubungi Hallo KENCANA WhatsApp']
 }

@@ -38,7 +38,7 @@ export const useWireMeshProduct = () => {
     {
       id: 'netral-zinium',
       name: 'Netral',
-      description: 'Warna Netral Alami Zinium® KENCANA®',
+      description: 'Warna Netral Alami Zinium® KENCANA',
       bgPattern: '/assets/struktural/swatch-netral.png',
       maskImage: '/assets/struktural/swatch-netral.png'
     }
@@ -113,14 +113,14 @@ export const useWireMeshProduct = () => {
   ]
 
   const coreSpecs = [
-    { label: 'Material', value: 'Zinium® G550', sub: 'Baja Mutu Tinggi KENCANA®' },
+    { label: 'Material', value: 'Zinium® G550', sub: 'Baja Mutu Tinggi KENCANA' },
     { label: 'SNI Material', value: '4096:2007' },
     { label: 'Fungsi', value: 'Tulangan untuk Beton / Cor (Concrete)' },
     { label: 'Diameter', value: '4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12' }
   ]
 
   const specDetails: RoofingSpecDetail[] = [
-    { label: 'Nama Produk', value: 'Wire Mesh KENCANA®' },
+    { label: 'Nama Produk', value: 'Wire Mesh KENCANA' },
     { label: 'Kategori Produk', value: 'Struktural / Struktural Decking / Wire Mesh' },
     { label: 'Material', value: 'Zinium® G550' },
     { label: 'SNI Material', value: '4096:2007' },
@@ -276,7 +276,7 @@ export const useWireMeshProduct = () => {
   // 5-step installation
   const installationSteps: string[] = [
     'Pastikan lembaran floordeck telah terpasang rapi di atas balok penumpu dan area kerja telah bersih dari kotoran.',
-    'Gelar lembaran Wire Mesh KENCANA® di atas floordeck secara melintang terhadap arah gelombang plat.',
+    'Gelar lembaran Wire Mesh KENCANA di atas floordeck secara melintang terhadap arah gelombang plat.',
     'Pasang sambungan lewatan (overlapping) antar lembar wire mesh minimum 1-2 spasi kotak (15 cm) lalu ikat dengan kawat bendrat.',
     'Pasang beton tahu atau cakar ayam spacer pada jarak teratur agar posisi wire mesh terangkat setinggi selimut beton rencana (2-3 cm).',
     'Lakukan penuangan adukan beton cor secara merata sambil memastikan lembaran wire mesh tidak terinjak sampai menempel ke dasar plat.'

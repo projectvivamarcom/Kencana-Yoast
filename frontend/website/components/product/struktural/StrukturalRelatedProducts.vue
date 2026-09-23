@@ -184,7 +184,7 @@ const otherProducts = computed(() => {
         <div>
           <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-50 border border-red-200 text-[#E31E24] text-xs font-bold uppercase tracking-wider mb-2.5">
             <Layers class="w-3.5 h-3.5" />
-            <span>PRODUK TERKAIT STRUKTURAL KENCANA®</span>
+            <span>PRODUK TERKAIT STRUKTURAL KENCANA</span>
           </div>
           <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
             Produk Terkait &amp; Solusi Rangka Lainnya

@@ -47,7 +47,7 @@ export const useAtapLengkungProduct = () => {
 
   // Parameter specifications (pure HTML table)
   const specDetails: RoofingSpecDetail[] = [
-    { label: 'Nama Produk', value: 'Atap Lengkung KENCANA® (Crimp Curved)' },
+    { label: 'Nama Produk', value: 'Atap Lengkung KENCANA (Crimp Curved)' },
     { label: 'Bahan Material', value: 'Baja Lapis Seng Aluminium Zinium® SNI 4096:2007' },
     { label: 'Bentuk Profil', value: 'Trapesium Crimp Curve Lengkung Presisi Pabrikasi' },
     { label: 'Lebar Efektif', value: '750 mm & 1.000 mm' },
@@ -226,7 +226,7 @@ export const useAtapLengkungProduct = () => {
     subCategory: 'Atap',
     subCategoryUrl: '/produk-roofing-wailling-atap',
     heroBgImage: '/assets/img/produk/hero-banner.webp',
-    introBadge: 'KENCANA® Crimp Curve Series',
+    introBadge: 'KENCANA Crimp Curve Series',
     introHeading: 'Model Atap Lengkung Presisi dengan Alur Pengaman Anti Bocor Teruji',
     introDescription:
       'Model atap yang bisa dilengkung, menyesuaikan dengan bentuk atap atau kanopi melengkung. Dilengkapi alur pengaman sehingga aman dari kebocoran saat dipasang walaupun produk sudah dilengkungkan secara crimping di pabrik.',

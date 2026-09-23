@@ -14,10 +14,10 @@ const props = withDefaults(
   }>(),
   {
     title: 'Panduan & Petunjuk Instalasi',
-    subtitle: 'Ikuti panduan resmi teknisi KENCANA® untuk hasil perakitan atap yang presisi, kedap air 100%, dan tahan lama.',
+    subtitle: 'Ikuti panduan resmi teknisi KENCANA untuk hasil perakitan atap yang presisi, kedap air 100%, dan tahan lama.',
     videoUrl: 'https://www.youtube-nocookie.com/embed/N5GcDnf1gok',
     safetyWarning: 'Peringatan Keselamatan: Jangan menggunakan mesin gerinda potong gesek panas untuk memotong lembaran agar lapisan Zinium® tidak hangus dan terkorosi. Gunakan gunting baja ringan manual atau nibbler.',
-    videoCaption: 'Video Tutorial: Petunjuk Pemasangan KENCANA®'
+    videoCaption: 'Video Tutorial: Petunjuk Pemasangan KENCANA'
   }
 )
 

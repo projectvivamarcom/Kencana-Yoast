@@ -47,7 +47,7 @@ export const useEcotrimProduct = () => {
 
   // Parameter specifications (pure HTML table)
   const specDetails: RoofingSpecDetail[] = [
-    { label: 'Nama Produk', value: 'Ecotrim-1060 KENCANA®' },
+    { label: 'Nama Produk', value: 'Ecotrim-1060 KENCANA' },
     { label: 'Bahan Material', value: 'Baja Lapis Seng Aluminium Zinium® SNI 4096:2007' },
     { label: 'Bentuk Profil', value: '5 Gelombang Trapesium dengan Rusuk Mikro Anti-Penyok' },
     { label: 'Lebar Efektif', value: '1.060 mm (Lebar Ekstra Ekonomis)' },
@@ -205,7 +205,7 @@ export const useEcotrimProduct = () => {
 
   // Step-by-step installation instructions in pure HTML code
   const installationSteps: string[] = [
-    'Pastikan struktur rangka atap atau gording telah terpasang sejajar dengan jarak bentang rekomendasi teknisi KENCANA®.',
+    'Pastikan struktur rangka atap atau gording telah terpasang sejajar dengan jarak bentang rekomendasi teknisi KENCANA.',
     'Pasang lembaran Ecotrim pertama tegak lurus terhadap garis talang dan pasang sekrup SDS pada rusuk gelombang puncak.',
     'Posisikan lembaran berikutnya dengan menumpangkan sisi rusuk overlapping hingga saling mengunci rapat.',
     'Perkuat pertemuan sayap overlap dengan baut jahit waferhead setiap jarak 50 cm untuk mencegah celah kapilaritas akibat tiupan angin.'
@@ -219,7 +219,7 @@ export const useEcotrimProduct = () => {
     subCategory: 'Atap',
     subCategoryUrl: '/produk-roofing-wailling-atap',
     heroBgImage: '/assets/img/produk/hero-banner.webp',
-    introBadge: 'KENCANA® 5-Rib Anti-Dent Series',
+    introBadge: 'KENCANA 5-Rib Anti-Dent Series',
     introHeading: 'Inovasi Atap 5 Gelombang Ekstra Lebar 1060 mm dengan Profil Kaku Tidak Mudah Penyok',
     introDescription:
       'Atap dengan 5 gelombang ini tidak hanya dilengkapi dengan overlapping yang saling mengunci dan alur pengaman, sehingga aman dari kebocoran. Inovasi profil pada Ecotrim pun membuat produk ini tidak mudah penyok. Dilengkapi pula dengan berbagai pilihan warna, menjadikan Ecotrim siap untuk mempercantik tampilan bangunan.',

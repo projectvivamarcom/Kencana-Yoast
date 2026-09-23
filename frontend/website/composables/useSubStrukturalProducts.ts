@@ -46,7 +46,7 @@ export const subStrukturalCategories: Record<string, SubStrukturalCategoryData> 
     id: 'rangka-baja-ringan',
     slug: 'rangka-baja-ringan',
     title: 'Rangka Baja Ringan',
-    badge: 'KENCANA® TRUSS & RENG SYSTEMS',
+    badge: 'KENCANA TRUSS & RENG SYSTEMS',
     heading: 'Koleksi Rangka Atap Baja Ringan',
     description:
       'Profil kanal C truss dan reng asimetris baja ringan Zinium® G550 berstandar SNI 8399:2017 untuk struktur kuda-kuda rangka atap yang kuat, presisi, anti rayap, dan tahan karat di segala iklim.',
@@ -57,7 +57,7 @@ export const subStrukturalCategories: Record<string, SubStrukturalCategoryData> 
         title: 'Kanal C (Truss)',
         subtitle: 'Profil Utama Kuda-Kuda & Batang Tarik/Tekan',
         description:
-          'Profil baja ringan Zinium® berkekuatan tarik tinggi G550 dengan rusuk pengaku emboss KENCANA® untuk menopang beban genteng dan angin secara optimal.',
+          'Profil baja ringan Zinium® berkekuatan tarik tinggi G550 dengan rusuk pengaku emboss KENCANA untuk menopang beban genteng dan angin secara optimal.',
         image: '/assets/struktural/card-clean-kanal-c.png',
         alt: 'Kanal C Truss Kencana',
         badge: 'ZINIUM® G550',
@@ -92,11 +92,11 @@ export const subStrukturalCategories: Record<string, SubStrukturalCategoryData> 
       title: 'Referensi Proyek Rangka Atap',
       tagline: 'Kekuatan Kuda-Kuda di Ratusan Ribu Hunian',
       description:
-        'Lihat implementasi struktur kuda-kuda baja ringan KENCANA® pada kawasan perumahan nasional, sekolah, rumah ibadah, dan fasilitas umum di seluruh Nusantara.',
+        'Lihat implementasi struktur kuda-kuda baja ringan KENCANA pada kawasan perumahan nasional, sekolah, rumah ibadah, dan fasilitas umum di seluruh Nusantara.',
       image: '/assets/struktural/banner-ref-proyek.png',
       href: '/proyek-kencana'
     },
-    solutionHeading: 'Keandalan Kuda-Kuda Rangka Atap KENCANA®',
+    solutionHeading: 'Keandalan Kuda-Kuda Rangka Atap KENCANA',
     solutionDescription:
       'Pelajari panduan perhitungan beban, teknik pemotongan presisi, serta pemilihan ketebalan reng dan kanal C yang aman untuk jangka panjang.',
     solutionItems: [
@@ -143,7 +143,7 @@ export const subStrukturalCategories: Record<string, SubStrukturalCategoryData> 
     id: 'rangka-baja-berat',
     slug: 'rangka-baja-berat',
     title: 'Rangka Baja Berat',
-    badge: 'KENCANA® HEAVY STRUCTURAL STEEL',
+    badge: 'KENCANA HEAVY STRUCTURAL STEEL',
     heading: 'Koleksi Rangka Baja Berat Struktural',
     description:
       'Material baja struktural profil tebal bermutu tinggi untuk konstruksi bentang lebar industri, pergudangan modern, pabrik, kanopi komersial, dan bangunan bertingkat.',
@@ -207,11 +207,11 @@ export const subStrukturalCategories: Record<string, SubStrukturalCategoryData> 
       title: 'Referensi Proyek Struktur Baja Berat',
       tagline: 'Kekuatan Konstruksi Industri & Komersial',
       description:
-        'Portofolio pemasangan konstruksi baja berat KENCANA® pada gedung pergudangan logistik, pabrik manufaktur, dan sarana komersial di seluruh Indonesia.',
+        'Portofolio pemasangan konstruksi baja berat KENCANA pada gedung pergudangan logistik, pabrik manufaktur, dan sarana komersial di seluruh Indonesia.',
       image: '/assets/struktural/banner-ref-proyek.png',
       href: '/proyek-kencana'
     },
-    solutionHeading: 'Keunggulan Baja Berat & Kanalum KENCANA®',
+    solutionHeading: 'Keunggulan Baja Berat & Kanalum KENCANA',
     solutionDescription:
       'Solusi efisiensi waktu konstruksi dan ketahanan korosi pada struktur bentang lebar tanpa repot proses pengecatan berulang.',
     solutionItems: [
@@ -231,7 +231,7 @@ export const subStrukturalCategories: Record<string, SubStrukturalCategoryData> 
     id: 'rangka-partisi',
     slug: 'rangka-partisi',
     title: 'Rangka Partisi',
-    badge: 'KENCANA® DRYWALL & PARTITION SYSTEMS',
+    badge: 'KENCANA DRYWALL & PARTITION SYSTEMS',
     heading: 'Koleksi Sistem Rangka Partisi Dinding',
     description:
       'Sistem rangka metal stud vertikal dan U-runner horizontal presisi tinggi untuk penyekat ruangan interior papan gypsum dan papan semen yang rata, kokoh, dan tahan api.',
@@ -277,11 +277,11 @@ export const subStrukturalCategories: Record<string, SubStrukturalCategoryData> 
       title: 'Referensi Proyek Partisi Ruangan',
       tagline: 'Solusi Dinding Interior Modern & Fleksibel',
       description:
-        'Implementasi sistem rangka partisi KENCANA® pada gedung perkantoran multinasional, rumah sakit, perhotelan, dan apartemen bertingkat.',
+        'Implementasi sistem rangka partisi KENCANA pada gedung perkantoran multinasional, rumah sakit, perhotelan, dan apartemen bertingkat.',
       image: '/assets/struktural/banner-ref-proyek.png',
       href: '/proyek-kencana'
     },
-    solutionHeading: 'Inovasi Dinding Partisi KENCANA®',
+    solutionHeading: 'Inovasi Dinding Partisi KENCANA',
     solutionDescription:
       'Solusi penyekat interior cepat pasang yang kedap suara, tahan api, dan kokoh dengan pengaku struktural emboss berteknologi tinggi.',
     solutionItems: [
@@ -297,7 +297,7 @@ export const subStrukturalCategories: Record<string, SubStrukturalCategoryData> 
       {
         id: 'sol-partisi-2',
         tag: 'U Runner',
-        title: 'Bukan Hanya untuk Branding, Rusuk Pengaku pada Produk KENCANA® Bisa Cegah Bangunan Ambruk?',
+        title: 'Bukan Hanya untuk Branding, Rusuk Pengaku pada Produk KENCANA Bisa Cegah Bangunan Ambruk?',
         description:
           'Pembuktian laboratorium mengenai fungsi rusuk pengaku embossing Kencana dalam mendongkrak momen inersia dan kekakuan struktural rangka.',
         image: '/assets/struktural/exp-partisi-rusuk.jpg',
@@ -310,7 +310,7 @@ export const subStrukturalCategories: Record<string, SubStrukturalCategoryData> 
     id: 'rangka-plafon',
     slug: 'rangka-plafon',
     title: 'Rangka Plafon',
-    badge: 'KENCANA® CEILING FRAMING SYSTEMS',
+    badge: 'KENCANA CEILING FRAMING SYSTEMS',
     heading: 'Koleksi Sistem Rangka Hollow & Plafon',
     description:
       'Profil hollow plafon, wall angle, shadow line, dan furing system modular Zinium® bebas lendut untuk struktur gantungan plafon rumah dan gedung yang rapi, presisi, dan kokoh.',
@@ -321,7 +321,7 @@ export const subStrukturalCategories: Record<string, SubStrukturalCategoryData> 
         title: 'Hollow Plafon',
         subtitle: 'Rangka Batang Utama Penggantung Plafon',
         description:
-          'Hollow baja ringan tahan karat dengan motif emboss pengaku gelombang KENCANA® untuk bidang plafon yang rata dan bebas gelombang melendut.',
+          'Hollow baja ringan tahan karat dengan motif emboss pengaku gelombang KENCANA untuk bidang plafon yang rata dan bebas gelombang melendut.',
         image: '/assets/struktural/card-clean-hollow.png',
         alt: 'Hollow Plafon Kencana',
         badge: 'ZINIUM® SNI',
@@ -392,7 +392,7 @@ export const subStrukturalCategories: Record<string, SubStrukturalCategoryData> 
       title: 'Referensi Proyek Rangka Plafon',
       tagline: 'Kerapian Interior di Ribuan Proyek Indonesia',
       description:
-        'Ragam aplikasi hollow plafon dan furing system KENCANA® pada ballroom hotel, pusat perbelanjaan, rumah sakit, dan perumahan modern.',
+        'Ragam aplikasi hollow plafon dan furing system KENCANA pada ballroom hotel, pusat perbelanjaan, rumah sakit, dan perumahan modern.',
       image: '/assets/struktural/banner-ref-proyek.png',
       href: '/proyek-kencana'
     },
@@ -443,7 +443,7 @@ export const subStrukturalCategories: Record<string, SubStrukturalCategoryData> 
     id: 'struktural-decking',
     slug: 'struktural-decking',
     title: 'Struktural Decking',
-    badge: 'KENCANA® COMPOSITE FLOOR DECK SYSTEMS',
+    badge: 'KENCANA COMPOSITE FLOOR DECK SYSTEMS',
     heading: 'Koleksi Floor Decking & Pelat Lantai Komposit',
     description:
       'Plat lantai baja komposit (Floor Deck / Bondek) pengganti bekisting kayu tradisional untuk efisiensi waktu dan biaya pengecoran pelat beton bertingkat yang kokoh berstandar SNI.',
@@ -543,7 +543,7 @@ export const subStrukturalCategories: Record<string, SubStrukturalCategoryData> 
       title: 'Referensi Proyek Struktural Decking',
       tagline: 'Efisiensi Cor Lantai Bertingkat Tanpa Bekisting',
       description:
-        'Penerapan floor decking KENCANA® pada proyek apartemen, rumah sakit, pusat perbelanjaan, dan ribuan rumah tinggal 2 lantai di Nusantara.',
+        'Penerapan floor decking KENCANA pada proyek apartemen, rumah sakit, pusat perbelanjaan, dan ribuan rumah tinggal 2 lantai di Nusantara.',
       image: '/assets/struktural/banner-ref-proyek.png',
       href: '/proyek-kencana'
     },
@@ -554,7 +554,7 @@ export const subStrukturalCategories: Record<string, SubStrukturalCategoryData> 
       {
         id: 'sol-deck-1',
         tag: 'Ecodeck',
-        title: 'Bangun Rumah Tumbuh 2 Lantai dengan Ecodeck KENCANA®, Solusi Cerdas untuk Hemat Dana',
+        title: 'Bangun Rumah Tumbuh 2 Lantai dengan Ecodeck KENCANA, Solusi Cerdas untuk Hemat Dana',
         description:
           'Strategi menghemat biaya struktur hingga 30% pada rumah bertumbuh dengan mengombinasikan balok baja dan floordeck Ecodeck.',
         image: '/assets/struktural/exp-decking-rumah-tumbuh.jpg',

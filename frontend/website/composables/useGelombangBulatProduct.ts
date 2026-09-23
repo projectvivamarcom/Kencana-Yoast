@@ -47,7 +47,7 @@ export const useGelombangBulatProduct = () => {
 
   // Parameter specifications (pure HTML table)
   const specDetails: RoofingSpecDetail[] = [
-    { label: 'Nama Produk', value: 'Gelombang Bulat KENCANA®' },
+    { label: 'Nama Produk', value: 'Gelombang Bulat KENCANA' },
     { label: 'Bahan Material', value: 'Baja Lapis Seng Aluminium Zinium® SNI 4096:2007' },
     { label: 'Bentuk Profil', value: 'Sinusoidal (Gelombang Bulat Mulus Timeless)' },
     { label: 'Lebar Efektif', value: '800 mm' },
@@ -218,7 +218,7 @@ export const useGelombangBulatProduct = () => {
     subCategory: 'Atap',
     subCategoryUrl: '/produk-roofing-wailling-atap',
     heroBgImage: '/assets/img/produk/hero-banner.webp',
-    introBadge: 'KENCANA® Sinusoidal Curve Series',
+    introBadge: 'KENCANA Sinusoidal Curve Series',
     introHeading: 'Desain Gelombang Bulat Timeless dengan Kekuatan Ekstra & Pembuangan Air Efisien',
     introDescription:
       'Gelombang atap dengan bentuk bulat memiliki desain yang terkesan luwes dan tidak kaku seperti profil trapesium biasa, sangat ideal untuk desain bangunan yang mengutamakan nilai estetika. Desain kurva sinusoidal memiliki ketahanan lentur prima dan kemampuan penyaluran air hujan yang sangat efisien.',
