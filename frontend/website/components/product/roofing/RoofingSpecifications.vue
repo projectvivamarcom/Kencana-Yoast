@@ -409,7 +409,7 @@ const resetCamera = () => {
                 <!-- Floating Hover / Active Preview Tooltip Popup -->
                 <div
                   v-show="hoveredSwatch?.id === swatch.id"
-                  class="absolute bottom-full left-1/2 -translate-x-1/2 mb-2.5 w-36 p-1.5 bg-white rounded-xl shadow-xl border border-slate-200/90 z-30 transition-all duration-150 pointer-events-none"
+                  class="absolute bottom-full left-1/2 -translate-x-1/2 mb-2.5 w-32 p-1.5 bg-white rounded-xl shadow-xl border border-slate-200/90 z-30 transition-all duration-150 pointer-events-none"
                 >
                   <div class="w-full rounded-lg overflow-hidden bg-slate-50/80 flex items-center justify-center p-0.5">
                     <img
@@ -418,12 +418,6 @@ const resetCamera = () => {
                       class="w-full h-auto object-contain drop-shadow-2xs"
                     />
                   </div>
-                  <p class="text-[9.5px] text-slate-600 text-center font-bold leading-snug mt-1 px-0.5 truncate">
-                    {{ swatch.name }}
-                  </p>
-                  <p class="text-[8.5px] text-slate-400 text-center font-normal leading-tight px-0.5 line-clamp-1">
-                    {{ swatch.description }}
-                  </p>
                   <!-- Tooltip Arrow -->
                   <div class="absolute -bottom-1 left-1/2 -translate-x-1/2 w-2 h-2 bg-white rotate-45 border-b border-r border-slate-200"></div>
                 </div>

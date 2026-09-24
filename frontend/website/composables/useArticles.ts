@@ -28,9 +28,9 @@ export const useArticles = async () => {
   const mapArticle = (a: any): Article & { seo?: any; rawDate?: string } => ({
     id: a.id,
     slug: a.slug,
-    title: a.title,
+    title: (a.title || '').replace(/KENCANA®|Kencana®/gi, 'KENCANA'),
     category: a.category || 'Berita',
-    excerpt: getExcerpt(a),
+    excerpt: getExcerpt(a).replace(/KENCANA®|Kencana®/gi, 'KENCANA'),
     content: a.content || '',
     author: a.author || 'Redaksi Kencana',
     date: a.date_published || a.date || (a.published_at ? new Date(a.published_at).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' }) : '20 September 2026'),

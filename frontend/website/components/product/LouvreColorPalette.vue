@@ -73,17 +73,13 @@ const selectSwatch = (swatch: LouvreColorSwatch) => {
               v-show="hoveredSwatch?.id === swatch.id || (activeSwatch.id === swatch.id && !hoveredSwatch)"
               class="absolute bottom-full left-1/2 -translate-x-1/2 mb-3 w-48 sm:w-56 p-2 bg-white rounded-2xl shadow-xl border border-slate-200 z-30 transition-all duration-200 pointer-events-none"
             >
-              <div class="w-full h-28 sm:h-32 rounded-xl overflow-hidden bg-slate-50 flex items-center justify-center mb-2">
+              <div class="w-full h-28 sm:h-32 rounded-xl overflow-hidden bg-slate-50 flex items-center justify-center">
                 <img
                   :src="swatch.maskImage"
                   :alt="swatch.name"
                   class="w-full h-full object-contain p-1"
                   loading="lazy"
                 />
-              </div>
-              <div class="text-center px-1 pb-1">
-                <span class="block text-xs font-bold text-slate-800">{{ swatch.name }}</span>
-                <span class="block text-[10px] text-slate-500 truncate">{{ swatch.description }}</span>
               </div>
               <!-- Tooltip Arrow -->
               <div class="absolute -bottom-1.5 left-1/2 -translate-x-1/2 w-3 h-3 bg-white rotate-45 border-b border-r border-slate-200"></div>

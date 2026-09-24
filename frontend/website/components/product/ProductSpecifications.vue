@@ -66,10 +66,10 @@ const colorPbrMap: Record<string, PbrConfig> = {
     metallic: 0.05
   },
   'color-hair-line-gold': {
-    factor: [0.85, 0.68, 0.35, 1.0],
-    useTexture: false,
-    roughness: 0.3,
-    metallic: 0.75
+    factor: [0.92, 0.80, 0.55, 1.0],
+    useTexture: true,
+    roughness: 0.38,
+    metallic: 0.35
   },
   'color-zinc-metal-grey': {
     factor: [0.78, 0.80, 0.82, 1.0],
@@ -398,9 +398,6 @@ onMounted(() => {
                       class="w-full h-auto object-contain drop-shadow-2xs"
                     />
                   </div>
-                  <p class="text-[9.5px] text-slate-500 text-center font-medium leading-snug mt-1 px-0.5 line-clamp-2">
-                    {{ swatch.name }}
-                  </p>
                   <!-- Tooltip Arrow -->
                   <div class="absolute -bottom-1 left-1/2 -translate-x-1/2 w-2 h-2 bg-white rotate-45 border-b border-r border-slate-200"></div>
                 </div>

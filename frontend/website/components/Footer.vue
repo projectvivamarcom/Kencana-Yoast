@@ -101,7 +101,7 @@ const subscribe = () => {
               </h4>
               <div class="flex items-center space-x-3 text-white">
                 <a 
-                  href="https://www.facebook.com/kencanabajaringan" 
+                  href="https://www.facebook.com/ahlinyabajaringan/" 
                   target="_blank" 
                   class="w-8 h-8 rounded-full border border-white hover:bg-white hover:text-red-600 flex items-center justify-center transition-colors" 
                   aria-label="Facebook"

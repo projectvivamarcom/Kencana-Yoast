@@ -176,7 +176,7 @@ onUnmounted(() => {
   <div class="font-sans bg-white min-h-screen text-slate-800 antialiased selection:bg-red-600 selection:text-white">
 
     <!-- ========== HERO SECTION ========== -->
-    <section class="relative bg-neutral-900 overflow-hidden group/hero">
+    <section class="relative bg-neutral-900 overflow-hidden group/hero animate-hero-down">
       <div class="relative w-full h-screen h-[100dvh] min-h-[600px] flex flex-col items-center justify-center px-4 pt-20 sm:pt-24">
         <img
           src="/assets/img/berita.jpg"
@@ -185,23 +185,20 @@ onUnmounted(() => {
         />
         <div class="absolute inset-0 bg-black/50"></div>
 
-        <!-- Judul "Berita" — di tengah -->
-        <h1 class="relative z-10 text-4xl xs:text-5xl sm:text-6xl lg:text-7xl font-extrabold text-white tracking-tight drop-shadow-lg text-center">
-          Proyek KENCANA
-        </h1>
+        <div class="relative z-10 flex flex-col items-center text-center max-w-xl animate-hero-content-down">
+          <!-- Judul di tengah -->
+          <h1 class="text-4xl xs:text-5xl sm:text-6xl lg:text-7xl font-extrabold text-white tracking-normal leading-[1.2] drop-shadow-lg text-center">
+            Proyek <strong class="font-extrabold text-white">KENCANA</strong>
+          </h1>
 
-        <!-- Subjudul -->
-        <p class="relative z-10 mt-4 text-sm sm:text-base md:text-lg text-white/90 leading-relaxed text-center max-w-xl drop-shadow-md">
-          Portofolio dan mahakarya konstruksi baja ringan KENCANA di seluruh Nusantara
-        </p>
-
-        <!-- Wedge divider -->
-        <div class="absolute -bottom-1 left-0 right-0 w-full pointer-events-none z-20 overflow-hidden h-8 xs:h-10 sm:h-14 md:h-16 lg:h-20">
-          <svg viewBox="0 0 1440 120" fill="none" preserveAspectRatio="none" class="w-full h-full block">
-            <path d="M0,120 L0,20 L720,95 L1440,20 L1440,120 Z" fill="rgba(255,255,255,0.45)" />
-            <path d="M0,120 L0,55 L720,120 L1440,55 L1440,120 Z" fill="#FFFFFF" />
-          </svg>
+          <!-- Subjudul -->
+          <p class="mt-4 text-sm sm:text-base md:text-lg text-white/90 leading-relaxed text-center drop-shadow-md">
+            Portofolio dan mahakarya konstruksi baja ringan <strong class="font-extrabold text-white">KENCANA</strong> di seluruh Nusantara
+          </p>
         </div>
+
+        <!-- Fan-opening curved divider (bagaikan kipas yang kebuka) -->
+        <HeroFanDivider fill-color="#FFFFFF" />
       </div>
     </section>
 

@@ -58,7 +58,7 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <div class="relative w-full h-screen h-[100dvh] min-h-[600px] overflow-hidden bg-slate-950 group select-none">
+  <div class="relative w-full h-screen h-[100dvh] min-h-[600px] overflow-hidden bg-slate-950 group select-none animate-hero-down">
     <!-- Slides Container -->
     <div 
       v-for="(slide, idx) in slides" 
@@ -74,7 +74,7 @@ onUnmounted(() => {
       <div class="absolute inset-0 bg-black/25"></div>
 
       <!-- Slide Content Container (Center Aligned as per live site) -->
-      <div class="relative z-20 max-w-[1300px] mx-auto h-full px-6 sm:px-10 lg:px-16 flex flex-col justify-center items-center text-center pt-16 sm:pt-20">
+      <div class="relative z-20 max-w-[1300px] mx-auto h-full px-6 sm:px-10 lg:px-16 flex flex-col justify-center items-center text-center pt-16 sm:pt-20 animate-hero-content-down">
         <div class="max-w-3xl space-y-6 flex flex-col items-center">
           <h1 class="text-2xl sm:text-4xl lg:text-[42px] font-normal text-white tracking-normal leading-[1.35] sm:leading-[1.4]" style="text-shadow: 0px 2px 14px rgba(0,0,0,0.6);">
             {{ slide.title }}

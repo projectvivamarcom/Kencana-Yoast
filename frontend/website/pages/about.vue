@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Download } from 'lucide-vue-next'
+import { Download, FileText } from 'lucide-vue-next'
 
 definePageMeta({
   alias: ['/perusahaan']
@@ -91,7 +91,7 @@ const keunggulanPillars = [
   <div class="font-sans bg-white overflow-x-hidden w-full">
 
 <!-- ========== HERO SECTION ========== -->
-<section class="relative bg-neutral-900 overflow-hidden group/hero">
+<section class="relative bg-white overflow-hidden group/hero animate-hero-down">
   <div class="relative w-full h-screen h-[100dvh] min-h-[600px] flex items-center">
     <!-- Hero Background Image -->
     <img
@@ -104,7 +104,7 @@ const keunggulanPillars = [
     <div class="absolute inset-0 bg-gradient-to-r from-black/75 via-black/35 to-transparent"></div>
 
     <!-- Hero Content Overlay -->
-    <div class="relative z-10 w-full max-w-[1340px] mx-auto px-5 sm:px-8 md:px-10 lg:px-16 pt-20 sm:pt-24 pb-20 sm:pb-24">
+    <div class="relative z-10 w-full max-w-[1340px] mx-auto px-5 sm:px-8 md:px-10 lg:px-16 pt-20 sm:pt-24 pb-20 sm:pb-24 animate-hero-content-down">
       <div class="max-w-full sm:max-w-md md:max-w-xl text-white">
         <h1 class="hero-anim hero-anim-1 text-4xl xs:text-5xl sm:text-6xl lg:text-[64px] font-extrabold text-white leading-[1.25] tracking-normal mb-6 drop-shadow-lg">
           Profil<br />Perusahaan
@@ -115,84 +115,55 @@ const keunggulanPillars = [
       </div>
     </div>
 
-    <!-- Straight Layered Diagonal V-Cut Divider (bottom of hero) -->
-    <div class="absolute -bottom-1 left-0 right-0 w-full pointer-events-none z-20 overflow-hidden h-10 sm:h-14 md:h-20 lg:h-28">
-      <svg
-        viewBox="0 0 1440 120"
-        fill="none"
-        preserveAspectRatio="none"
-        class="w-full h-full block"
-      >
-        <!-- Background subtle translucent layer -->
-        <path
-          d="M0,120 L0,20 L720,95 L1440,20 L1440,120 Z"
-          fill="rgba(255,255,255,0.45)"
-        />
-        <!-- Foreground solid white layer -->
-        <path
-          d="M0,120 L0,55 L720,120 L1440,55 L1440,120 Z"
-          fill="#FFFFFF"
-        />
-      </svg>
-    </div>
+    <!-- Fan-opening curved divider (bagaikan kipas yang kebuka) -->
+    <HeroFanDivider fill-color="#dc0404" />
   </div>
 </section>
 
 
     <!-- ========== BREADCRUMB ========== -->
-    <div class="bg-white px-5 sm:px-8 md:px-10 lg:px-16 pt-6 sm:pt-8 pb-3">
-      <div class="max-w-[1340px] mx-auto flex flex-wrap items-center gap-2 text-xs sm:text-sm text-gray-500">
-        <NuxtLink to="/" class="hover:text-kencana-red transition-colors font-medium">Home Page</NuxtLink>
-        <span class="text-gray-400">/</span>
-        <span class="text-gray-900 font-bold">Perusahaan</span>
+    <div class="bg-[#dc0404] px-5 sm:px-8 md:px-10 lg:px-16 pt-3 pb-3">
+      <div class="max-w-[1340px] mx-auto flex flex-wrap items-center gap-2 text-xs sm:text-sm text-white/80">
+        <NuxtLink to="/" class="hover:text-white transition-colors font-medium">Home Page</NuxtLink>
+        <span class="text-white/40">/</span>
+        <span class="text-white font-bold">Perusahaan</span>
       </div>
     </div>
 
 
     <!-- ========== SEJARAH SINGKAT ========== -->
-    <section id="sejarah" class="pt-4 sm:pt-6 pb-10 sm:pb-14 md:pb-16 bg-white">
+    <section id="sejarah" class="pt-4 sm:pt-6 pb-12 sm:pb-16 md:pb-20 bg-[#dc0404] text-white">
       <div class="max-w-[1340px] mx-auto px-5 sm:px-8 md:px-10 lg:px-16">
         <div class="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 lg:gap-12 items-start">
 
           <!-- Title -->
           <div class="md:col-span-4 lg:col-span-3">
-            <h2 class="text-2xl sm:text-3xl md:text-3xl lg:text-[2.6rem] font-bold text-gray-800 leading-[1.3] tracking-normal mb-4">
+            <span class="block w-10 h-[3px] bg-white mb-4 sm:mb-6"></span>
+            <h2 class="text-2xl sm:text-3xl md:text-3xl lg:text-[2.6rem] font-extrabold text-white leading-[1.25] sm:leading-[1.3] tracking-normal mb-4">
               Sejarah<br class="hidden sm:block" /> Singkat
             </h2>
           </div>
 
-          <!-- Description + Download PDF Button + Certification Badges -->
-          <div class="md:col-span-8 lg:col-span-5 space-y-4 text-sm sm:text-[15px] text-gray-700 leading-relaxed">
-            <p class="text-justify">
-              <strong>KENCANA</strong> tumbuh sebagai brand baja ringan yang menghadirkan solusi material konstruksi berkualitas untuk  berbagai kebutuhan pembangunan di indonesia.
-              Dengan produk berstandar SNI dan ber-TKDN, <strong>KENCANA</strong> terus menjaga kualitas melalui proses produksi, dukungan material, hingga jaringan distribusi yang terintegrasi.
+          <!-- Description + Download & View PDF Buttons -->
+          <div class="md:col-span-8 lg:col-span-5 space-y-4 text-sm sm:text-[15px] text-white/95 leading-relaxed">
+            <p class="text-justify leading-relaxed">
+              <strong class="font-bold text-white">KENCANA</strong> tumbuh sebagai brand baja ringan yang menghadirkan solusi material konstruksi berkualitas untuk berbagai kebutuhan pembangunan di Indonesia.
+              Dengan produk berstandar SNI dan ber-TKDN, <strong class="font-bold text-white">KENCANA</strong> terus menjaga kualitas melalui proses produksi, dukungan material, hingga jaringan distribusi yang terintegrasi.
             </p>
-            <p class="text-justify">
-              Sunrise Steel turut menemani perjalanan <strong>KENCANA</strong> sebagai penyedia material baja yang menjadi bagian dari rantai pasok untuk mendukung konsistensi kualitas
-              produk. Dukungan ini memperkuat komitmen <strong>KENCANA</strong> dalam menghadirkan produk baja ringan yang berkualitas, mudah dijangkau, dan relevan bagi kebutuhan konstruksi masa kini.
+            <p class="text-justify leading-relaxed">
+              Sunrise Steel turut menemani perjalanan <strong class="font-bold text-white">KENCANA</strong> sebagai penyedia material baja yang menjadi bagian dari rantai pasok untuk mendukung konsistensi kualitas
+              produk. Dukungan ini memperkuat komitmen <strong class="font-bold text-white">KENCANA</strong> dalam menghadirkan produk baja ringan yang berkualitas, mudah dijangkau, dan relevan bagi kebutuhan konstruksi masa kini.
             </p>
-
-            <!-- Download Company Profile PDF Button -->
-            <div class="pt-2">
-              <a
-                href="/docs/Company-Profile.pdf"
-                download="Company-Profile-PT-Kencana-Maju-Bersama.pdf"
-                target="_blank"
-                class="inline-flex items-center justify-center gap-2.5 bg-[#E3000F] hover:bg-red-700 text-white font-bold text-xs sm:text-sm px-6 py-3 sm:py-2.5 min-h-[44px] rounded-full transition-all duration-200 shadow-md hover:shadow-lg active:scale-95 w-full xs:w-auto"
-              >
-                <Download class="w-4 h-4 shrink-0" />
-                <span>DOWNLOAD PDF</span>
-              </a>
-            </div>
           </div>
 
           <!-- Video Player Embed -->
           <div class="md:col-span-12 lg:col-span-4 w-full">
-            <div class="relative w-full overflow-hidden rounded-2xl shadow-xl border border-gray-100 bg-slate-900 aspect-video max-w-full">
+            <div class="relative w-full overflow-hidden rounded-2xl shadow-2xl border-2 border-white/20 bg-slate-900 aspect-video max-w-full">
               <iframe
-                src="https://www.youtube.com/embed/lyIFEuSWm8E"
+                src="https://www.youtube.com/embed/DxtZaGCl2yY"
                 title="KENCANA Ahlinya Baja Ringan, TIDAK TIPU-TIPU!"
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                referrerpolicy="strict-origin-when-cross-origin"
                 allowfullscreen
                 loading="lazy"
                 class="absolute inset-0 w-full h-full border-0"
@@ -339,12 +310,12 @@ const keunggulanPillars = [
           </h2>
         </div>
 
-        <!-- Center Product Hero Graphic -->
+        <!-- Center Product Hero Graphic: Single Econine Sheet without Warranty Badge -->
         <div class="flex justify-center items-center my-5 sm:my-6 md:my-10">
-          <div class="relative max-w-[680px] w-full px-2 sm:px-4">
+          <div class="relative max-w-[640px] w-full px-2 sm:px-4">
             <img
-              src="/images/general/keunggulan-produk-transparent.png"
-              alt="Keunggulan Produk Atap Baja Ringan Kencana Bergaransi 20 Tahun"
+              src="/images/general/keunggulan-produk-econine.png"
+              alt="Keunggulan Produk Atap Baja Ringan KENCANA Econine"
               class="w-full h-auto object-contain mx-auto drop-shadow-[0_20px_35px_rgba(0,0,0,0.35)] hover:scale-105 transition-transform duration-500"
               loading="lazy"
             />

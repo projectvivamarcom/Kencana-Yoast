@@ -66,6 +66,9 @@ const formattedContent = computed(() => {
   raw = raw.replace(/<p>\s*<script[^>]*instagram\.com\/embed\.js[^>]*><\/script>\s*<\/p>/gi, '')
   raw = raw.replace(/<script[^>]*instagram\.com\/embed\.js[^>]*><\/script>/gi, '')
 
+  // Standarisasi penulisan KENCANA: tanpa simbol ® dan dibuat bold
+  raw = raw.replace(/KENCANA®|Kencana®/gi, '<strong>KENCANA</strong>')
+
   // Jika sudah berformat HTML dari WordPress (mengandung <p>, <div>, <h2>, dll)
   if (/<[a-z][\s\S]*>/i.test(raw)) {
     return raw
@@ -210,7 +213,7 @@ useHead({
 <template>
   <div class="bg-[#FBFBFB] antialiased text-gray-800">
     <!-- HERO SECTION (Ukuran sama persis dengan Halaman Artikel) -->
-    <section class="relative bg-neutral-900 overflow-hidden group/hero">
+    <section class="relative bg-neutral-900 overflow-hidden group/hero animate-hero-down">
       <div class="relative w-full h-screen h-[100dvh] min-h-[600px] flex flex-col items-center justify-center px-4 pt-20 sm:pt-24">
         <img 
           v-if="currentArticle.image"
@@ -221,29 +224,26 @@ useHead({
         <div v-if="currentArticle.image" class="absolute inset-0 bg-black/55 backdrop-blur-[1px]"></div>
         <div v-else class="absolute inset-0 bg-gradient-to-b from-neutral-950 via-neutral-900 to-neutral-950"></div>
 
-        <!-- Badge Kategori Rapi -->
-        <div class="relative z-10 mb-4 inline-flex items-center gap-2 px-4 py-1 rounded-full bg-[#E3000F] text-white text-xs font-bold tracking-wider uppercase shadow-md">
-          <span class="w-1.5 h-1.5 rounded-full bg-white animate-pulse"></span>
-          {{ currentArticle.category }}
+        <div class="relative z-10 flex flex-col items-center text-center max-w-5xl animate-hero-content-down">
+          <!-- Badge Kategori Rapi -->
+          <div class="mb-4 inline-flex items-center gap-2 px-4 py-1 rounded-full bg-[#E3000F] text-white text-xs font-bold tracking-wider uppercase shadow-md">
+            <span class="w-1.5 h-1.5 rounded-full bg-white animate-pulse"></span>
+            {{ currentArticle.category }}
+          </div>
+
+          <!-- Judul di tengah (Rapi & Seimbang) -->
+          <h1 class="text-3xl xs:text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-normal drop-shadow-xl text-center px-4 leading-[1.25]">
+            {{ currentArticle.title }}
+          </h1>
+
+          <!-- Meta Info Pill Rapi (Hanya Tanggal Publikasi) -->
+          <div class="mt-6 inline-flex items-center gap-2 text-xs sm:text-sm text-white/90 bg-black/40 backdrop-blur-md px-5 py-2 rounded-full border border-white/15 shadow-sm">
+            <span>Dipublikasikan: <strong class="text-white">{{ currentArticle.date }}</strong></span>
+          </div>
         </div>
 
-        <!-- Judul di tengah (Rapi & Seimbang) -->
-        <h1 class="relative z-10 text-3xl xs:text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight drop-shadow-xl text-center max-w-5xl px-4 leading-[1.2]">
-          {{ currentArticle.title }}
-        </h1>
-
-        <!-- Meta Info Pill Rapi (Hanya Tanggal Publikasi) -->
-        <div class="relative z-10 mt-6 inline-flex items-center gap-2 text-xs sm:text-sm text-white/90 bg-black/40 backdrop-blur-md px-5 py-2 rounded-full border border-white/15 shadow-sm">
-          <span>Dipublikasikan: <strong class="text-white">{{ currentArticle.date }}</strong></span>
-        </div>
-
-        <!-- Wedge divider (Ukuran sama dengan Halaman Berita) -->
-        <div class="absolute -bottom-1 left-0 right-0 w-full pointer-events-none z-20 overflow-hidden h-8 xs:h-10 sm:h-14 md:h-16 lg:h-20">
-          <svg viewBox="0 0 1440 120" fill="none" preserveAspectRatio="none" class="w-full h-full block">
-            <path d="M0,120 L0,20 L720,95 L1440,20 L1440,120 Z" fill="rgba(255,255,255,0.45)"></path>
-            <path d="M0,120 L0,55 L720,120 L1440,55 L1440,120 Z" fill="#FBFBFB"></path>
-          </svg>
-        </div>
+        <!-- Fan-opening curved divider (bagaikan kipas yang kebuka) -->
+        <HeroFanDivider fill-color="#FBFBFB" />
       </div>
     </section>
 
