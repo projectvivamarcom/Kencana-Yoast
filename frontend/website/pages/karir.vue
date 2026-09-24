@@ -399,7 +399,7 @@ useSeoMeta({
 <template>
   <div class="min-h-screen bg-slate-50 font-sans text-slate-800 antialiased selection:bg-red-500 selection:text-white">
     <!-- 1. HERO BANNER SECTION (Corporate Profile Polish) -->
-    <section class="relative w-full min-h-[620px] lg:min-h-[760px] bg-slate-950 overflow-hidden flex items-center">
+    <section class="relative w-full min-h-[620px] lg:min-h-[760px] bg-slate-950 overflow-hidden flex items-center animate-hero-down">
       <!-- High-res Corporate Graphic Background -->
       <img 
         src="/assets/img/karir-hero-bg.png" 
@@ -412,7 +412,7 @@ useSeoMeta({
       <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-black/40"></div>
 
       <!-- Hero Content Container -->
-      <div class="relative z-10 max-w-[1280px] w-full mx-auto px-6 sm:px-10 lg:px-16 py-24 sm:py-28">
+      <div class="relative z-10 max-w-[1280px] w-full mx-auto px-6 sm:px-10 lg:px-16 py-24 sm:py-28 animate-hero-content-down">
         <div class="max-w-3xl space-y-6">
           <!-- Corporate Badge -->
           <div class="inline-flex items-center space-x-2.5 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-xs font-semibold tracking-wider text-red-300 uppercase shadow-inner">
@@ -422,8 +422,8 @@ useSeoMeta({
 
           <!-- Main Corporate Headline -->
           <div class="space-y-2">
-            <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-[1.15]">
-              Membangun Masa Depan Gemilang Bersama <span class="text-transparent bg-clip-text bg-gradient-to-r from-red-500 via-rose-400 to-red-600">KENCANA</span>
+            <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-normal leading-[1.25]">
+              Membangun Masa Depan Gemilang Bersama <strong class="font-extrabold text-white">KENCANA</strong>
             </h1>
             <p class="text-base sm:text-xl lg:text-2xl font-light text-slate-200 leading-relaxed">
               Tumbuh dan berkarya bersama pelopor industri baja ringan berstandar nasional di Indonesia.
@@ -455,6 +455,9 @@ useSeoMeta({
           </div>
         </div>
       </div>
+
+      <!-- Fan-opening curved divider (bagaikan kipas yang kebuka) -->
+      <HeroFanDivider fill-color="#F8FAFC" />
     </section>
 
     <!-- 2. QUICK CORPORATE STATS STRIP (With Animated Counters) -->

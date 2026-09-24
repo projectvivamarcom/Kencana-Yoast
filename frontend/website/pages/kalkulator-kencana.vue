@@ -412,7 +412,7 @@ const handlePrint = () => {
 <template>
   <div class="min-h-screen bg-slate-50 text-slate-900 font-sans antialiased selection:bg-red-600 selection:text-white pb-20">
     <!-- ========== TOP HEADER BANNER ========== -->
-    <section class="relative bg-slate-950 text-white h-screen h-[100dvh] min-h-[600px] flex items-center justify-center overflow-hidden">
+    <section class="relative bg-slate-950 text-white h-screen h-[100dvh] min-h-[600px] flex items-center justify-center overflow-hidden animate-hero-down">
       <img 
         src="/assets/img/header-photo2.webp" 
         alt="Kalkulator Baja Ringan Kencana" 
@@ -420,14 +420,14 @@ const handlePrint = () => {
       />
       <div class="absolute inset-0 bg-gradient-to-b from-black/75 via-black/40 to-slate-950"></div>
 
-      <div class="relative z-10 max-w-[1300px] mx-auto px-6 sm:px-10 lg:px-16 text-center space-y-4 pt-20 sm:pt-24">
+      <div class="relative z-10 max-w-[1300px] mx-auto px-6 sm:px-10 lg:px-16 text-center space-y-4 pt-20 sm:pt-24 animate-hero-content-down">
         <div class="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider bg-white/10 text-red-400 border border-white/10 backdrop-blur-sm">
           <Calculator class="w-4 h-4" />
           <span>Alat Bantu Estimasi Konstruksi</span>
         </div>
 
-        <h1 class="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-white drop-shadow-lg">
-          Kalkulator Baja Ringan <span class="text-red-500">KENCANA</span>
+        <h1 class="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-normal leading-[1.2] text-white drop-shadow-lg">
+          Kalkulator Baja Ringan <span class="text-red-500 font-extrabold">KENCANA</span>
         </h1>
 
         <p class="text-sm sm:text-base md:text-lg text-slate-200 max-w-2xl mx-auto leading-relaxed drop-shadow">
@@ -438,6 +438,9 @@ const handlePrint = () => {
         <div class="pt-2 flex items-center justify-center gap-2">
         </div>
       </div>
+
+      <!-- Fan-opening curved divider (bagaikan kipas yang kebuka) -->
+      <HeroFanDivider fill-color="#F8FAFC" />
     </section>
 
     <!-- ========== MAIN CALCULATOR CONTAINER ========== -->

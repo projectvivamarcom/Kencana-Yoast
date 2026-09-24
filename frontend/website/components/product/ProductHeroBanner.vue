@@ -29,20 +29,19 @@ const props = withDefaults(defineProps<Props>(), {
     class="relative w-full overflow-hidden flex flex-col justify-between
            aspect-[4/5] sm:aspect-[16/11] md:aspect-[16/9] lg:aspect-[21/10]
            min-h-[380px] sm:min-h-[460px] md:min-h-[560px] lg:min-h-[680px]
-           pt-24 sm:pt-32 lg:pt-40 pb-10 sm:pb-16 lg:pb-24"
-    style="background-color: #9A9A9A"
+           pt-24 sm:pt-32 lg:pt-40 pb-16 sm:pb-24 lg:pb-32 bg-slate-900 animate-hero-down"
   >
     <!-- Background image, full cover, ratio matches container so nothing is cropped/gapped -->
     <img
       :src="bgImage"
       alt=""
-      class="absolute inset-0 w-full h-full object-cover object-center pointer-events-none select-none"
+      class="absolute inset-0 w-full h-full object-cover object-center pointer-events-none select-none transition-transform duration-1000 ease-out group-hover:scale-105"
     />
 
     <!-- Subtle gradient overlay for readability -->
-    <div class="absolute inset-0 bg-black/25"></div>
+    <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/25 to-black/35"></div>
 
-    <div class="relative z-10 w-full max-w-[1300px] mx-auto px-4 sm:px-8 lg:px-12 flex flex-col h-full justify-between">
+    <div class="relative z-10 w-full max-w-[1300px] mx-auto px-4 sm:px-8 lg:px-12 flex flex-col h-full justify-between animate-hero-content-down">
       <!-- Breadcrumb Pill Badge -->
       <div>
         <nav
@@ -69,9 +68,9 @@ const props = withDefaults(defineProps<Props>(), {
         </nav>
       </div>
 
-      <!-- Main Product Title (Centered in the hero) -->
+      <!-- Main Product Title (Centered in the hero, harmonized typography) -->
       <div class="my-auto py-8 sm:py-14 lg:py-20 text-center px-2">
-        <h1 class="text-3xl sm:text-4xl md:text-5xl lg:text-7xl font-normal text-white tracking-normal drop-shadow-md break-words">
+        <h1 class="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold text-white tracking-normal leading-tight drop-shadow-lg break-words">
           {{ title }}
         </h1>
 
@@ -85,5 +84,8 @@ const props = withDefaults(defineProps<Props>(), {
         </button>
       </div>
     </div>
+
+    <!-- Fan-opening curved divider (bagaikan kipas yang kebuka) -->
+    <HeroFanDivider fill-color="#FFFFFF" />
   </header>
 </template>

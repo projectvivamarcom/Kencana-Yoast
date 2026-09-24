@@ -31,7 +31,7 @@ useHead({
 <template>
   <div class="space-y-12 pb-20">
     <!-- Header Banner with Full Screen Height -->
-    <section class="relative bg-slate-950 text-white h-screen h-[100dvh] min-h-[600px] flex items-center justify-center overflow-hidden">
+    <section class="relative bg-slate-950 text-white h-screen h-[100dvh] min-h-[600px] flex items-center justify-center overflow-hidden animate-hero-down">
       <img 
         src="/assets/img/header-photo2.webp" 
         alt="Hubungi Kencana" 
@@ -39,15 +39,18 @@ useHead({
       />
       <div class="absolute inset-0 bg-gradient-to-b from-black/75 via-black/40 to-slate-950"></div>
 
-      <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-4 pt-20 sm:pt-24">
-        <span class="text-xs uppercase tracking-widest font-extrabold text-red-500">Hubungi Kencana</span>
-        <h1 class="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-white drop-shadow-lg">
+      <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-4 pt-20 sm:pt-24 animate-hero-content-down">
+        <span class="text-xs uppercase tracking-widest font-extrabold text-red-500">Hubungi <strong class="font-extrabold text-white">KENCANA</strong></span>
+        <h1 class="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-normal leading-[1.2] text-white drop-shadow-lg">
           Konsultasi &amp; Layanan Pelanggan
         </h1>
         <p class="text-sm sm:text-base md:text-lg text-slate-200 max-w-2xl mx-auto leading-relaxed drop-shadow">
           Tim spesialis kami siap membantu perencanaan struktur rangka atap dan penawaran material untuk proyek Anda di seluruh Indonesia.
         </p>
       </div>
+
+      <!-- Fan-opening curved divider (bagaikan kipas yang kebuka) -->
+      <HeroFanDivider fill-color="#FFFFFF" />
     </section>
 
     <!-- Main Content: Form + Office Info -->
@@ -56,7 +59,7 @@ useHead({
         <!-- Contact Information (Left) -->
         <div class="lg:col-span-5 space-y-6">
           <div class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-sm space-y-6">
-            <h2 class="text-lg font-bold text-slate-900">Kantor Pusat Kencana</h2>
+            <h2 class="text-lg font-bold text-slate-900">Kantor Pusat <strong class="font-bold">KENCANA</strong></h2>
             
             <div class="space-y-4 text-xs sm:text-sm text-slate-600">
               <div class="flex items-start space-x-3">

@@ -177,7 +177,7 @@ useHead({
   <!-- Standard Products Catalog -->
   <div v-else class="space-y-12 pb-24 font-sans">
     <!-- Header Banner with Full Screen Height -->
-    <section class="relative bg-slate-950 text-white h-screen h-[100dvh] min-h-[600px] flex items-center justify-center overflow-hidden">
+    <section class="relative bg-slate-950 text-white h-screen h-[100dvh] min-h-[600px] flex items-center justify-center overflow-hidden animate-hero-down">
       <!-- Background Image -->
       <img 
         src="/assets/img/header-photo1-1.webp" 
@@ -187,15 +187,18 @@ useHead({
       <div class="absolute inset-0 bg-gradient-to-b from-black/70 via-black/35 to-slate-950"></div>
 
       <!-- Content -->
-      <div class="relative z-10 max-w-[1300px] mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-4 pt-20 sm:pt-24">
+      <div class="relative z-10 max-w-[1300px] mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-4 pt-20 sm:pt-24 animate-hero-content-down">
         <span class="text-xs uppercase tracking-widest font-extrabold text-red-500">Solusi Konstruksi Baja Ringan</span>
-        <h1 class="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight drop-shadow-lg">
-          Katalog Produk <span class="text-red-500">KENCANA</span>
+        <h1 class="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-normal leading-[1.2] drop-shadow-lg">
+          Katalog Produk <span class="text-red-500 font-extrabold">KENCANA</span>
         </h1>
         <p class="text-sm sm:text-base md:text-lg text-slate-200 max-w-2xl mx-auto leading-relaxed drop-shadow">
           Material konstruksi baja lapis seng-aluminium berstandar SNI dengan presisi milimeter dan jaminan kualitas tidak tipu-tipu.
         </p>
       </div>
+
+      <!-- Fan-opening curved divider (bagaikan kipas yang kebuka) -->
+      <HeroFanDivider fill-color="#FFFFFF" />
     </section>
 
     <!-- Filter Buttons & Catalog Grid -->

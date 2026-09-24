@@ -17,49 +17,49 @@ export const getZiniumColorSwatches = (): ColorSwatchItem[] => [
     name: 'Biru Bromo',
     bgPattern: '/assets/roofing-walling/atap/Mask-group-5-1-300x216.png',
     maskImage: '/assets/roofing-walling/atap/Mask-group-5-1-300x216.png',
-    description: 'Biru Bromo (Color Coated Royal Blue)'
+    description: 'Color Coated Royal Blue'
   },
   {
     id: 'hijau-borneo',
     name: 'Hijau Borneo',
     bgPattern: '/assets/roofing-walling/atap/Mask-group-4-3-300x216.png',
     maskImage: '/assets/roofing-walling/atap/Mask-group-4-3-300x216.png',
-    description: 'Hijau Borneo (Color Coated Emerald Green)'
+    description: 'Color Coated Emerald Green'
   },
   {
     id: 'merah-merapi',
     name: 'Merah Merapi',
     bgPattern: '/assets/roofing-walling/atap/Mask-group-2-5-300x216.png',
     maskImage: '/assets/roofing-walling/atap/Mask-group-2-5-300x216.png',
-    description: 'Merah Merapi (Color Coated Crimson Red)'
+    description: 'Color Coated Crimson Red'
   },
   {
     id: 'merah-carita',
     name: 'Merah Carita',
     bgPattern: '/assets/roofing-walling/atap/Mask-group-1-7-300x216.png',
     maskImage: '/assets/roofing-walling/atap/Mask-group-1-7-300x216.png',
-    description: 'Merah Carita (Color Coated Scarlet Red)'
+    description: 'Color Coated Scarlet Red'
   },
   {
     id: 'coklat-bengkalis',
     name: 'Coklat Bengkalis',
     bgPattern: '/assets/roofing-walling/atap/Mask-group-1-8-300x216.png',
     maskImage: '/assets/roofing-walling/atap/Mask-group-1-8-300x216.png',
-    description: 'Coklat Bengkalis (Color Coated Brown)'
+    description: 'Color Coated Brown'
   },
   {
     id: 'hitam-rumbai',
     name: 'Hitam Rumbai',
     bgPattern: '/assets/roofing-walling/atap/Mask-group-7-300x216.png',
     maskImage: '/assets/roofing-walling/atap/Mask-group-7-300x216.png',
-    description: 'Hitam Rumbai (Color Coated Slate / Charcoal)'
+    description: 'Color Coated Slate / Charcoal'
   },
   {
     id: 'netral-zinium',
     name: 'Netral Zinium®',
     bgPattern: '/assets/roofing-walling/atap/Mask-group-1-5-300x216.png',
     maskImage: '/assets/roofing-walling/atap/Mask-group-1-5-300x216.png',
-    description: 'Zinium® Natural Spangle (Al-Zn Coated Steel)'
+    description: 'Zinium® Natural Spangle'
   }
 ]
 
