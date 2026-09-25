@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, computed, onMounted } from 'vue'
+import { ref, computed, onMounted, watch, nextTick } from 'vue'
 import {
   Building2,
   Sparkles,
@@ -12,15 +12,18 @@ import {
   Ruler,
   Info,
   Settings2,
-  Printer,
   Compass,
   MessageCircle,
   AlertCircle,
   CheckCircle2,
   User,
   MapPin,
-  FileText
+  FileText,
+  History,
+  BookmarkCheck,
+  Phone
 } from 'lucide-vue-next'
+import { useMemberAuth } from '~/composables/useMemberAuth'
 
 import type {
   RoofInputs,
@@ -111,6 +114,14 @@ const paraParaResults = ref<ParaParaResults | null>(null)
 const furingInputs = ref<FuringInputs>({ ...DEFAULT_FURING_INPUTS })
 const furingResults = ref<FuringResults | null>(null)
 
+// Calculated state for each tab (initially false so results are hidden until Hitung Estimasi is clicked)
+const hasCalculated = ref<Record<TabType, boolean>>({
+  rangkaAtap: false,
+  kebutuhanAtap: false,
+  paraPara: false,
+  furing: false
+})
+
 // Calculation loading animation
 const isCalculating = ref(false)
 const calcStepIndex = ref(0)
@@ -178,8 +189,27 @@ const setTab = (tab: TabType) => {
   calcStepIndex.value = 0
 }
 
-// Perform calculation without registration requirement
-const runCalculation = () => {
+const { user, isLoggedIn, openAuthModal, saveEstimation, openHistoryDrawer } = useMemberAuth()
+const saveSuccessToast = ref(false)
+
+// Watch user profile and pre-fill consultation name and phone
+watch(
+  user,
+  (newVal) => {
+    if (newVal) {
+      if (!clientName.value) {
+        clientName.value = newVal.name || newVal.username || ''
+      }
+      if (!clientPhone.value && newVal.phone) {
+        clientPhone.value = newVal.phone
+      }
+    }
+  },
+  { immediate: true }
+)
+
+// Core calculation logic (results displayed, but NOT saved to history until Penawaran is submitted)
+const executeCalculation = () => {
   isCalculating.value = true
   calcStepIndex.value = 0
 
@@ -200,8 +230,36 @@ const runCalculation = () => {
       } else if (activeTab.value === 'furing') {
         furingResults.value = calculateFuringEstimates(furingInputs.value)
       }
+
+      // Show results dashboard for this tab
+      hasCalculated.value[activeTab.value] = true
+
+      // Smooth scroll down to results section
+      nextTick(() => {
+        const el = document.getElementById('results-section')
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+        }
+      })
     }
   }, 250)
+}
+
+// Auth-Gated Calculation: requires member login/registration popup
+const runCalculation = () => {
+  if (!isLoggedIn.value) {
+    openAuthModal({
+      mode: 'login',
+      title: 'Masuk untuk Menghitung Estimasi',
+      subtitle: 'Silakan masuk atau buat akun KENCANA terlebih dahulu untuk menghitung kebutuhan material.',
+      onSuccess: () => {
+        executeCalculation()
+      }
+    })
+    return
+  }
+
+  executeCalculation()
 }
 
 // Resets
@@ -210,24 +268,28 @@ const resetRoof = () => {
   roofPrices.value = { ...DEFAULT_ROOF_PRICES }
   roofResults.value = null
   isCalculating.value = false
+  hasCalculated.value.rangkaAtap = false
 }
 
 const resetAtap = () => {
   atapInputs.value = { ...DEFAULT_ATAP_INPUTS }
   atapResults.value = null
   isCalculating.value = false
+  hasCalculated.value.kebutuhanAtap = false
 }
 
 const resetParaPara = () => {
   paraParaInputs.value = { ...DEFAULT_PARAPARA_INPUTS }
   paraParaResults.value = null
   isCalculating.value = false
+  hasCalculated.value.paraPara = false
 }
 
 const resetFuring = () => {
   furingInputs.value = { ...DEFAULT_FURING_INPUTS }
   furingResults.value = null
   isCalculating.value = false
+  hasCalculated.value.furing = false
 }
 
 // Initialize default calculation so user immediately sees real data and features
@@ -280,10 +342,12 @@ const furingGeometry = computed(() => {
 
 // Consultation form state
 const clientName = ref('')
+const clientPhone = ref('')
 const clientSource = ref('Website')
 const billboardCity = ref('')
 const billboardOtherCity = ref('')
 const consultError = ref('')
+const isSubmittingConsultation = ref(false)
 
 const referralSources = [
   'Website',
@@ -315,9 +379,14 @@ const billboardCities = [
   'Lainnya'
 ]
 
-const handleConsultationSubmit = () => {
+const handleConsultationSubmit = async () => {
   if (!clientName.value.trim()) {
-    consultError.value = 'Silakan masukkan nama Anda terlebih dahulu.'
+    consultError.value = 'Silakan masukkan nama lengkap Anda terlebih dahulu.'
+    return
+  }
+
+  if (!clientPhone.value.trim()) {
+    consultError.value = 'Silakan masukkan nomor WhatsApp / telepon aktif Anda.'
     return
   }
 
@@ -338,7 +407,21 @@ const handleConsultationSubmit = () => {
     }
   }
 
+  // Prompt member login if guest submits quotation
+  if (!isLoggedIn.value) {
+    openAuthModal({
+      mode: 'login',
+      title: 'Masuk untuk Mengirim Penawaran',
+      subtitle: 'Silakan masuk atau buat akun KENCANA terlebih dahulu agar penawaran dan riwayat estimasi Anda tercatat di akun Anda.',
+      onSuccess: () => {
+        handleConsultationSubmit()
+      }
+    })
+    return
+  }
+
   consultError.value = ''
+  isSubmittingConsultation.value = true
 
   let categoryName = ''
   let details = ''
@@ -382,29 +465,62 @@ const handleConsultationSubmit = () => {
 - Bracket L: ${furingResults.value.jumlahBracketL} Pcs | Tie Rod: ${furingResults.value.jumlahTieRod} Pcs`.trim()
   }
 
+  // Save Quotation Lead & Estimation into Member History Database
+  const inputsMap: Record<string, any> = {
+    rangkaAtap: roofInputs.value,
+    kebutuhanAtap: atapInputs.value,
+    paraPara: paraParaInputs.value,
+    furing: furingInputs.value
+  }
+  const resultsMap: Record<string, any> = {
+    rangkaAtap: roofResults.value,
+    kebutuhanAtap: atapResults.value,
+    paraPara: paraParaResults.value,
+    furing: furingResults.value
+  }
+
+  try {
+    await saveEstimation({
+      calculation_type: activeTab.value,
+      title: `Penawaran: ${categoryName}`,
+      inputs: {
+        ...inputsMap[activeTab.value],
+        client_name: clientName.value.trim(),
+        client_phone: clientPhone.value.trim(),
+        source: finalSource
+      },
+      results: resultsMap[activeTab.value] || {},
+      total_cost: resultsMap[activeTab.value]?.totalBiayaMaterial || undefined,
+      notes: `Sumber Info: ${finalSource} | Pemohon: ${clientName.value.trim()} (WA: ${clientPhone.value.trim()})`
+    })
+
+    saveSuccessToast.value = true
+    setTimeout(() => {
+      saveSuccessToast.value = false
+    }, 5500)
+  } catch (err) {
+    console.error('Gagal mencatat riwayat penawaran estimasi:', err)
+  } finally {
+    isSubmittingConsultation.value = false
+  }
+
   const message = `Halo Tim Halo KENCANA,
 
-Saya ingin konsultasi teknis dan penawaran material untuk hasil perhitungan kalkulator:
+Saya ingin konsultasi teknis dan penawaran material resmi untuk hasil estimasi kalkulator:
 ------------------------------------------
 Kategori: ${categoryName}
-Nama: ${clientName.value.trim()}
+Nama Pemohon: ${clientName.value.trim()}
+No. Telepon/WA: ${clientPhone.value.trim()}
 Sumber Info: ${finalSource}
 
 RINCIAN ESTIMASI KEBUTUHAN:
 ${details}
 ------------------------------------------
-Mohon informasi ketersediaan material terdekat, harga distributor, serta layanan MaxiCAD jika diperlukan. Terima kasih.`
+Mohon informasi ketersediaan material terdekat, harga distributor resmi KENCANA, serta layanan analisis gambar kerja MaxiCAD jika diperlukan. Terima kasih.`
 
   const waUrl = `https://wa.me/6281131158000?text=${encodeURIComponent(message)}`
   if (typeof window !== 'undefined') {
     window.open(waUrl, '_blank')
-  }
-}
-
-// Print Handler
-const handlePrint = () => {
-  if (typeof window !== 'undefined') {
-    window.print()
   }
 }
 </script>
@@ -486,26 +602,58 @@ const handlePrint = () => {
           </div>
         </div>
 
-        <!-- Contextual Description Banner -->
-        <div class="bg-red-50/70 border border-red-100 p-4 sm:p-5 rounded-xl flex items-start gap-3">
-          <div class="w-8 h-8 rounded-lg bg-red-100 flex items-center justify-center text-red-600 shrink-0 mt-0.5">
-            <Sparkles :size="16" />
+        <!-- Contextual Description Banner & Member History Link -->
+        <div class="bg-red-50/70 border border-red-100 p-4 sm:p-5 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="flex items-start gap-3">
+            <div class="w-8 h-8 rounded-lg bg-red-100 flex items-center justify-center text-red-600 shrink-0 mt-0.5">
+              <Sparkles :size="16" />
+            </div>
+            <div>
+              <h3 class="text-xs font-bold uppercase tracking-widest text-red-800">
+                <span v-if="activeTab === 'rangkaAtap'">PERHITUNGAN RANGKA ATAP KENCANA</span>
+                <span v-else-if="activeTab === 'kebutuhanAtap'">PERHITUNGAN PENUTUP ATAP KENCANA</span>
+                <span v-else-if="activeTab === 'paraPara'">PERHITUNGAN GRID PARA-PARA KENCANA</span>
+                <span v-else-if="activeTab === 'furing'">PERHITUNGAN FURING SYSTEM KENCANA</span>
+              </h3>
+              <p class="text-xs text-red-700 mt-1 leading-relaxed">
+                <span v-if="activeTab === 'rangkaAtap'">Hitung kebutuhan profil Kanal C, Reng pengikat, serta sekrup pengunci KENCANA berstandar SNI sesuai model atap Anda.</span>
+                <span v-else-if="activeTab === 'kebutuhanAtap'">Hitung kebutuhan lembar penutup atap KENCANA (Spandek, Trimdeck, Gelombang) beserta Fixing Strap dan sekrup pengikat.</span>
+                <span v-else-if="activeTab === 'paraPara'">Hitung kebutuhan profil hollow kisi-kisi para-para gantung KENCANA berdasarkan jarak spasi grid dan penggantung hanger.</span>
+                <span v-else-if="activeTab === 'furing'">Hitung kebutuhan batang furing, siku Wall Angle, dan sekrup drywall untuk plafon ruangan, lengkap dengan evaluasi lendutan keselamatan.</span>
+              </p>
+            </div>
           </div>
-          <div>
-            <h3 class="text-xs font-bold uppercase tracking-widest text-red-800">
-              <span v-if="activeTab === 'rangkaAtap'">PERHITUNGAN RANGKA ATAP KENCANA</span>
-              <span v-else-if="activeTab === 'kebutuhanAtap'">PERHITUNGAN PENUTUP ATAP KENCANA</span>
-              <span v-else-if="activeTab === 'paraPara'">PERHITUNGAN GRID PARA-PARA KENCANA</span>
-              <span v-else-if="activeTab === 'furing'">PERHITUNGAN FURING SYSTEM KENCANA</span>
-            </h3>
-            <p class="text-xs text-red-700 mt-1 leading-relaxed">
-              <span v-if="activeTab === 'rangkaAtap'">Hitung kebutuhan profil Kanal C, Reng pengikat, serta sekrup pengunci KENCANA berstandar SNI sesuai model atap Anda.</span>
-              <span v-else-if="activeTab === 'kebutuhanAtap'">Hitung kebutuhan lembar penutup atap KENCANA (Spandek, Trimdeck, Gelombang) beserta Fixing Strap dan sekrup pengikat.</span>
-              <span v-else-if="activeTab === 'paraPara'">Hitung kebutuhan profil hollow kisi-kisi para-para gantung KENCANA berdasarkan jarak spasi grid dan penggantung hanger.</span>
-              <span v-else-if="activeTab === 'furing'">Hitung kebutuhan batang furing, siku Wall Angle, dan sekrup drywall untuk plafon ruangan, lengkap dengan evaluasi lendutan keselamatan.</span>
-            </p>
+
+          <!-- Riwayat Estimasi Button for Logged in Member -->
+          <div v-if="isLoggedIn" class="shrink-0 flex items-center gap-2">
+            <button
+              type="button"
+              @click="openHistoryDrawer('estimations')"
+              class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white border border-red-200 text-xs font-bold text-red-600 hover:bg-red-50 hover:border-red-300 shadow-sm transition-all cursor-pointer"
+            >
+              <History class="w-3.5 h-3.5" />
+              <span>Riwayat Estimasi Saya</span>
+            </button>
           </div>
         </div>
+
+        <!-- Toast Success Notification -->
+        <Transition name="fade">
+          <div 
+            v-if="saveSuccessToast"
+            class="fixed bottom-6 right-6 z-50 bg-emerald-600 text-white px-5 py-3.5 rounded-2xl shadow-xl flex items-center gap-3 text-xs font-bold"
+          >
+            <BookmarkCheck class="w-4 h-4 shrink-0" />
+            <span>Penawaran &amp; estimasi kebutuhan berhasil dikirim dan tersimpan di akun Anda!</span>
+            <button
+              type="button"
+              @click="openHistoryDrawer('estimations')"
+              class="ml-2 bg-white/20 hover:bg-white/30 px-2.5 py-1 rounded-lg text-[11px] font-semibold underline cursor-pointer shrink-0"
+            >
+              Lihat Riwayat
+            </button>
+          </div>
+        </Transition>
 
         <!-- Split Layout: Left = Form, Right = Visualizer Diagram -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
@@ -1270,8 +1418,8 @@ const handlePrint = () => {
 
         </div>
 
-        <!-- ========== RESULTS DASHBOARD (ALWAYS DISPLAYED & FULL ACCESS) ========== -->
-        <div class="pt-6 border-t border-slate-200 space-y-6">
+        <!-- ========== RESULTS DASHBOARD (SHOWN ONLY AFTER HITUNG ESTIMASI) ========== -->
+        <div id="results-section" v-if="hasCalculated[activeTab]" class="pt-6 border-t border-slate-200 space-y-6 animate-fadeIn">
 
           <!-- 1. RESULTS: RANGKA ATAP -->
           <div v-if="activeTab === 'rangkaAtap' && roofResults" class="space-y-6">
@@ -1305,18 +1453,10 @@ const handlePrint = () => {
 
             <!-- Material Table Card -->
             <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
-              <div class="flex items-center justify-between mb-4">
+              <div class="mb-4">
                 <h4 class="text-sm font-bold text-slate-800 tracking-tight">
                   Rincian Kebutuhan Material KENCANA
                 </h4>
-                <button
-                  type="button"
-                  @click="handlePrint"
-                  class="inline-flex items-center gap-1 text-xs text-slate-600 hover:text-red-600 font-bold cursor-pointer"
-                >
-                  <Printer :size="14" />
-                  <span>Cetak / Cetak PDF</span>
-                </button>
               </div>
 
               <div class="overflow-x-auto">
@@ -1632,11 +1772,12 @@ const handlePrint = () => {
                 <div class="space-y-1.5">
                   <label class="text-xs font-bold text-white flex items-center gap-1.5">
                     <User :size="14" />
-                    Nama Lengkap Anda
+                    Nama Lengkap Anda <span class="text-red-300">*</span>
                   </label>
                   <input
                     v-model="clientName"
                     type="text"
+                    required
                     placeholder="Contoh: Bpk. Hendra Wijaya"
                     class="w-full bg-white text-slate-900 rounded-lg px-3.5 py-2.5 text-sm font-semibold focus:ring-2 focus:ring-red-400 outline-none placeholder:text-slate-400"
                   />
@@ -1644,18 +1785,32 @@ const handlePrint = () => {
 
                 <div class="space-y-1.5">
                   <label class="text-xs font-bold text-white flex items-center gap-1.5">
-                    <MapPin :size="14" />
-                    Dari mana Anda mengetahui KENCANA?
+                    <Phone :size="14" />
+                    No. WhatsApp / Telepon <span class="text-red-300">*</span>
                   </label>
-                  <select
-                    v-model="clientSource"
-                    class="w-full bg-white text-slate-900 rounded-lg px-3.5 py-2.5 text-sm font-semibold focus:ring-2 focus:ring-red-400 outline-none cursor-pointer"
-                  >
-                    <option v-for="src in referralSources" :key="src" :value="src">
-                      {{ src }}
-                    </option>
-                  </select>
+                  <input
+                    v-model="clientPhone"
+                    type="tel"
+                    required
+                    placeholder="Contoh: 08123456789"
+                    class="w-full bg-white text-slate-900 rounded-lg px-3.5 py-2.5 text-sm font-semibold focus:ring-2 focus:ring-red-400 outline-none placeholder:text-slate-400"
+                  />
                 </div>
+              </div>
+
+              <div class="space-y-1.5">
+                <label class="text-xs font-bold text-white flex items-center gap-1.5">
+                  <MapPin :size="14" />
+                  Dari mana Anda mengetahui KENCANA?
+                </label>
+                <select
+                  v-model="clientSource"
+                  class="w-full bg-white text-slate-900 rounded-lg px-3.5 py-2.5 text-sm font-semibold focus:ring-2 focus:ring-red-400 outline-none cursor-pointer"
+                >
+                  <option v-for="src in referralSources" :key="src" :value="src">
+                    {{ src }}
+                  </option>
+                </select>
               </div>
 
               <!-- Billboard City Selection if Billboard picked -->
@@ -1692,15 +1847,16 @@ const handlePrint = () => {
 
               <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-1">
                 <p class="text-[11px] text-white/80 italic">
-                  *Pesan WhatsApp akan terisi otomatis dengan ringkasan kalkulasi di atas.
+                  *Pesan WhatsApp akan terisi otomatis dengan ringkasan kalkulasi dan tersimpan di akun Anda.
                 </p>
 
                 <button
                   type="submit"
-                  class="w-full sm:w-auto bg-emerald-500 hover:bg-emerald-600 text-white font-extrabold text-sm py-3 px-7 rounded-xl transition-all duration-200 shadow-lg hover:shadow-xl flex items-center justify-center gap-2 cursor-pointer active:scale-98"
+                  :disabled="isSubmittingConsultation"
+                  class="w-full sm:w-auto bg-emerald-500 hover:bg-emerald-600 disabled:opacity-60 text-white font-extrabold text-sm py-3 px-7 rounded-xl transition-all duration-200 shadow-lg hover:shadow-xl flex items-center justify-center gap-2 cursor-pointer active:scale-98"
                 >
                   <MessageCircle :size="18" />
-                  <span>Kirim ke WhatsApp Halo KENCANA</span>
+                  <span>{{ isSubmittingConsultation ? 'Menyimpan & Menghubungkan...' : 'Kirim Penawaran ke WhatsApp Halo KENCANA' }}</span>
                 </button>
               </div>
             </form>

@@ -17,8 +17,11 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->alias([
             'permission' => CheckPermission::class,
         ]);
-        // Enable stateful api & CORS for Vue SPA
-        $middleware->statefulApi();
+        // Exempt all API routes from CSRF checks (Stateless Token-based Sanctum API)
+        $middleware->validateCsrfTokens(except: [
+            'api/*',
+            'api/v1/*',
+        ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(

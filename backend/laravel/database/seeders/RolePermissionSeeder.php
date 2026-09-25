@@ -109,6 +109,11 @@ class RolePermissionSeeder extends Seeder
             ['label' => 'HR', 'description' => 'Hanya mengelola lowongan Karir & rekrutmen']
         );
 
+        $memberRole = Role::updateOrCreate(
+            ['name' => 'member'],
+            ['label' => 'Member User', 'description' => 'Pengguna terdaftar Member Area Kencana']
+        );
+
         // 3. Assign Permissions to Roles
 
         // Super Admin gets all permissions

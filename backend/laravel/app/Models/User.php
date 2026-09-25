@@ -19,6 +19,10 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
+        'username',
+        'phone',
+        'wp_id',
+        'avatar',
     ];
 
     protected $hidden = [
@@ -30,7 +34,6 @@ class User extends Authenticatable
     {
         return [
             'email_verified_at' => 'datetime',
-            'password' => 'hashed',
         ];
     }
 
@@ -40,6 +43,22 @@ class User extends Authenticatable
     public function roles(): BelongsToMany
     {
         return $this->belongsToMany(Role::class, 'user_roles');
+    }
+
+    /**
+     * The roof & building estimation histories belonging to the user.
+     */
+    public function estimationHistories(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(EstimationHistory::class);
+    }
+
+    /**
+     * Career applications submitted by the user.
+     */
+    public function careerApplications(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(CareerApplication::class);
     }
 
     /**

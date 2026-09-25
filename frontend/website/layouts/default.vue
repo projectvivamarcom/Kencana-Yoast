@@ -1,10 +1,18 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, onMounted } from 'vue'
 import Navigation from '~/components/Navigation.vue'
 import Footer from '~/components/Footer.vue'
 import ChatbotWidget from '~/components/ChatbotWidget.vue'
+import MemberAuthModal from '~/components/auth/MemberAuthModal.vue'
+import MemberHistoryDrawer from '~/components/member/MemberHistoryDrawer.vue'
+import { useMemberAuth } from '~/composables/useMemberAuth'
 
 const route = useRoute()
+const { initAuth } = useMemberAuth()
+
+onMounted(() => {
+  initAuth()
+})
 
 const overlayPages = [
   '/', 
@@ -40,5 +48,9 @@ const isOverlayPage = computed(() => overlayPages.includes(route.path) || route.
     <Footer />
     <!-- MiCan Virtual Assistant Floating Chatbot -->
     <ChatbotWidget />
+
+    <!-- Member Area Global Components -->
+    <MemberAuthModal />
+    <MemberHistoryDrawer />
   </div>
 </template>
