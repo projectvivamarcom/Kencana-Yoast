@@ -1,0 +1,364 @@
+<?php
+
+namespace App\Http\Controllers\Api;
+
+use App\Http\Controllers\Controller;
+use App\Models\Media;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\File;
+use Illuminate\Support\Str;
+
+class MediaController extends Controller
+{
+    /**
+     * Display a listing of the media files.
+     */
+    public function index(Request $request)
+    {
+        $query = Media::query();
+
+        // 1. Filter by File Type
+        if ($request->has('type') && !empty($request->type) && $request->type !== 'all') {
+            $type = strtolower($request->type);
+            if ($type === 'images') $type = 'image';
+            if ($type === 'documents') $type = 'document';
+            $query->where('file_type', $type);
+        }
+
+        // 2. Filter by Date / Month (e.g. "2026-09" or "September 2026")
+        if ($request->has('date') && !empty($request->date) && $request->date !== 'all') {
+            $dateFilter = $request->date;
+            if (preg_match('/^(\d{4})-(\d{2})$/', $dateFilter, $m)) {
+                $query->whereYear('created_at', $m[1])
+                      ->whereMonth('created_at', $m[2]);
+            } else {
+                // If text like "September 2026"
+                try {
+                    $parsed = \Carbon\Carbon::parse("01 " . $dateFilter);
+                    $query->whereYear('created_at', $parsed->year)
+                          ->whereMonth('created_at', $parsed->month);
+                } catch (\Exception $e) {
+                    // Ignore date parse errors
+                }
+            }
+        }
+
+        // 3. Search query
+        if ($request->has('search') && !empty($request->search)) {
+            $q = $request->search;
+            $query->where(function ($sq) use ($q) {
+                $sq->where('title', 'like', "%{$q}%")
+                   ->orWhere('filename', 'like', "%{$q}%")
+                   ->orWhere('alt_text', 'like', "%{$q}%")
+                   ->orWhere('caption', 'like', "%{$q}%")
+                   ->orWhere('description', 'like', "%{$q}%");
+            });
+        }
+
+        // Order by latest
+        $media = $query->orderBy('id', 'DESC')->get();
+
+        return response()->json([
+            'status' => 'success',
+            'total' => $media->count(),
+            'data' => $media,
+        ]);
+    }
+
+    /**
+     * Store newly uploaded file(s).
+     */
+    public function store(Request $request)
+    {
+        $files = [];
+        if ($request->hasFile('files')) {
+            $files = $request->file('files');
+        } elseif ($request->hasFile('file')) {
+            $files = [$request->file('file')];
+        }
+
+        if (empty($files)) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Tidak ada file yang diunggah',
+            ], 422);
+        }
+
+        $uploadedItems = [];
+        $uploadSubDir = 'uploads/media/' . date('Y/m');
+        $targetDir = public_path($uploadSubDir);
+
+        if (!File::isDirectory($targetDir)) {
+            File::makeDirectory($targetDir, 0755, true, true);
+        }
+
+        foreach ($files as $file) {
+            if (!$file->isValid()) {
+                continue;
+            }
+
+            $originalName = $file->getClientOriginalName();
+            $ext = strtolower($file->getClientOriginalExtension());
+            $nameWithoutExt = pathinfo($originalName, PATHINFO_FILENAME);
+            $cleanBaseName = Str::slug($nameWithoutExt);
+            $uniqueFilename = $cleanBaseName . '-' . time() . '-' . Str::random(4) . '.' . $ext;
+
+            // Move file to public/uploads/media/YYYY/MM/
+            $file->move($targetDir, $uniqueFilename);
+
+            $filePath = $targetDir . DIRECTORY_SEPARATOR . $uniqueFilename;
+            $relativeUrl = '/' . $uploadSubDir . '/' . $uniqueFilename;
+            $fileSize = File::size($filePath);
+            $mimeType = File::mimeType($filePath);
+
+            // Determine file type
+            $fileType = 'document';
+            $dimensions = null;
+            $width = null;
+            $height = null;
+
+            if (str_starts_with($mimeType, 'image/')) {
+                $fileType = 'image';
+                $imgInfo = @getimagesize($filePath);
+                if ($imgInfo) {
+                    $width = $imgInfo[0];
+                    $height = $imgInfo[1];
+                    $dimensions = "{$width} by {$height} pixels";
+                }
+            } elseif (str_starts_with($mimeType, 'video/')) {
+                $fileType = 'video';
+            } elseif (str_starts_with($mimeType, 'audio/')) {
+                $fileType = 'audio';
+            }
+
+            // Human readable size
+            if ($fileSize >= 1048576) {
+                $sizeStr = round($fileSize / 1048576, 1) . ' MB';
+            } else {
+                $sizeStr = round($fileSize / 1024) . ' KB';
+            }
+
+            $humanTitle = ucwords(str_replace(['-', '_'], ' ', $nameWithoutExt));
+
+            $media = Media::create([
+                'title' => $humanTitle,
+                'filename' => $uniqueFilename,
+                'path' => $uploadSubDir . '/' . $uniqueFilename,
+                'url' => $relativeUrl,
+                'mime_type' => $mimeType,
+                'file_type' => $fileType,
+                'size' => $sizeStr,
+                'file_size' => $fileSize,
+                'dimensions' => $dimensions,
+                'width' => $width,
+                'height' => $height,
+                'alt_text' => $humanTitle,
+                'caption' => '',
+                'description' => '',
+                'user_id' => $request->user()?->id,
+            ]);
+
+            $uploadedItems[] = $media;
+        }
+
+        return response()->json([
+            'status' => 'success',
+            'message' => count($uploadedItems) . ' file berhasil diunggah ke Media Library',
+            'data' => $uploadedItems,
+        ], 201);
+    }
+
+    /**
+     * Display the specified media file.
+     */
+    public function show($id)
+    {
+        $media = Media::findOrFail($id);
+
+        return response()->json([
+            'status' => 'success',
+            'data' => $media,
+        ]);
+    }
+
+    /**
+     * Update the specified media metadata.
+     */
+    public function update(Request $request, $id)
+    {
+        $media = Media::findOrFail($id);
+
+        $validated = $request->validate([
+            'title' => 'sometimes|string|max:255',
+            'alt_text' => 'nullable|string',
+            'caption' => 'nullable|string',
+            'description' => 'nullable|string',
+        ]);
+
+        $media->update($validated);
+
+        return response()->json([
+            'status' => 'success',
+            'message' => 'Metadata media berhasil diperbarui',
+            'data' => $media,
+        ]);
+    }
+
+    /**
+     * Remove the specified media from storage.
+     */
+    public function destroy($id)
+    {
+        $media = Media::findOrFail($id);
+
+        // Delete physical file if present
+        if ($media->path) {
+            $fullPath = public_path($media->path);
+            if (File::exists($fullPath)) {
+                File::delete($fullPath);
+            }
+        }
+
+        $media->delete();
+
+        return response()->json([
+            'status' => 'success',
+            'message' => 'Media berhasil dihapus',
+        ]);
+    }
+
+    /**
+     * Bulk remove multiple media items.
+     */
+    public function bulkDestroy(Request $request)
+    {
+        $ids = $request->input('ids', []);
+        if (empty($ids) || !is_array($ids)) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Pilih minimal satu media untuk dihapus',
+            ], 422);
+        }
+
+        $items = Media::whereIn('id', $ids)->get();
+        $deletedCount = 0;
+
+        foreach ($items as $item) {
+            if ($item->path) {
+                $fullPath = public_path($item->path);
+                if (File::exists($fullPath)) {
+                    File::delete($fullPath);
+                }
+            }
+            $item->delete();
+            $deletedCount++;
+        }
+
+        return response()->json([
+            'status' => 'success',
+            'message' => "{$deletedCount} media berhasil dihapus",
+            'deleted_count' => $deletedCount,
+        ]);
+    }
+
+    /**
+     * Edit / transform the specified media image.
+     */
+    public function editImage(Request $request, $id)
+    {
+        $media = Media::find($id);
+        if (!$media) {
+            $media = new Media();
+            if (is_numeric($id) && $id > 0) {
+                $media->id = $id;
+            }
+            $media->title = $request->input('title', 'Gambar Diedit');
+            $media->file_type = 'image';
+        }
+
+        $imageData = null;
+        $ext = 'webp';
+
+        if ($request->hasFile('file')) {
+            $file = $request->file('file');
+            $imageData = file_get_contents($file->getRealPath());
+            $ext = strtolower($file->getClientOriginalExtension()) ?: 'webp';
+        } elseif ($request->has('image_data')) {
+            $raw = $request->input('image_data');
+            if (preg_match('/^data:image\/(\w+);base64,/', $raw, $type)) {
+                $ext = strtolower($type[1]);
+                $raw = substr($raw, strpos($raw, ',') + 1);
+            }
+            $imageData = base64_decode($raw);
+        }
+
+        if (!$imageData) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Data gambar tidak valid atau kosong',
+            ], 422);
+        }
+
+        $uploadSubDir = 'uploads/media/' . date('Y/m');
+        $targetDir = public_path($uploadSubDir);
+        if (!File::isDirectory($targetDir)) {
+            File::makeDirectory($targetDir, 0755, true, true);
+        }
+
+        // Clean filename
+        $originalBase = !empty($media->filename) ? pathinfo($media->filename, PATHINFO_FILENAME) : 'image';
+        $cleanBase = preg_replace('/-edited-\d+.*$/', '', $originalBase);
+        $cleanBase = preg_replace('/-\d{10}-.*$/', '', $cleanBase);
+        $safeBase = Str::slug($cleanBase) ?: 'image';
+        $uniqueFilename = $safeBase . '-edited-' . time() . '.' . ($ext === 'jpeg' ? 'jpg' : $ext);
+        $targetPath = $targetDir . DIRECTORY_SEPARATOR . $uniqueFilename;
+
+        file_put_contents($targetPath, $imageData);
+
+        // Delete old physical file if it was locally hosted in uploads/media
+        if ($media->path && str_starts_with($media->path, 'uploads/media')) {
+            $oldFullPath = public_path($media->path);
+            if (File::exists($oldFullPath) && $oldFullPath !== $targetPath) {
+                @File::delete($oldFullPath);
+            }
+        }
+
+        $fileSize = File::size($targetPath);
+        $mimeType = File::mimeType($targetPath);
+
+        // Human readable size
+        if ($fileSize >= 1048576) {
+            $sizeStr = round($fileSize / 1048576, 1) . ' MB';
+        } else {
+            $sizeStr = round($fileSize / 1024) . ' KB';
+        }
+
+        $dimensions = null;
+        $width = null;
+        $height = null;
+        $imgInfo = @getimagesize($targetPath);
+        if ($imgInfo) {
+            $width = $imgInfo[0];
+            $height = $imgInfo[1];
+            $dimensions = "{$width} by {$height} pixels";
+        }
+
+        $media->filename = $uniqueFilename;
+        $media->path = $uploadSubDir . '/' . $uniqueFilename;
+        $media->url = '/' . $uploadSubDir . '/' . $uniqueFilename;
+        $media->mime_type = $mimeType ?: 'image/' . $ext;
+        $media->file_type = 'image';
+        $media->size = $sizeStr;
+        $media->file_size = $fileSize;
+        $media->dimensions = $dimensions;
+        $media->width = $width;
+        $media->height = $height;
+        $media->save();
+
+        return response()->json([
+            'status' => 'success',
+            'message' => 'Gambar berhasil diedit dan disimpan',
+            'data' => $media,
+        ]);
+    }
+}

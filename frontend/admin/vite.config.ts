@@ -19,6 +19,15 @@ export default defineConfig({
         changeOrigin: true,
         rewrite: (path) => path.replace(/^\/api-laravel/, '')
       },
+      '/uploads': {
+        target: 'http://127.0.0.1:8080',
+        changeOrigin: true,
+        configure: (proxy) => {
+          proxy.on('proxyRes', (proxyRes) => {
+            proxyRes.headers['access-control-allow-origin'] = '*'
+          })
+        }
+      },
       '/api-seo': {
         target: 'http://127.0.0.1:8000',
         changeOrigin: true,
