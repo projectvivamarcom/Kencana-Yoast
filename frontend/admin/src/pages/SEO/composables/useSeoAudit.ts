@@ -81,7 +81,7 @@ export function useSeoAudit() {
   // Filter & Sort
   const searchQuery = ref('')
   const filterStatus = ref<'all' | 'published' | 'draft' | 'archived'>('all')
-  const filterScore = ref<'all' | 'good' | 'warn' | 'none'>('all')
+  const filterScore = ref<'all' | 'good' | 'warn' | 'poor' | 'none'>('all')
   const filterNoKeyword = ref(false)
   const filterNoImage = ref(false)
   const filterNoindex = ref(false)

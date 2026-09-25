@@ -27,6 +27,11 @@ const handleSelectFeaturedImage = (data: { item: MediaItem }) => {
 const removeImage = () => {
   emit('update:imageUrl', '')
 }
+
+const onImgError = (e: Event) => {
+  const target = e.target as HTMLImageElement
+  target.src = '/images/petaa-cabang.svg'
+}
 </script>
 
 <template>
@@ -57,6 +62,7 @@ const removeImage = () => {
             :src="imageUrl" 
             alt="Featured Image Preview" 
             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+            @error="onImgError"
           />
           <!-- Hover Overlay Hint -->
           <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center text-white text-xs font-medium">
@@ -111,6 +117,7 @@ const removeImage = () => {
       title="Featured Image"
       button-text="Set featured image"
       initial-action="featured"
+      :initial-url="imageUrl"
       @close="showMediaModal = false"
       @insert="handleSelectFeaturedImage"
     />

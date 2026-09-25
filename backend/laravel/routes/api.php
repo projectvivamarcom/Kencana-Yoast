@@ -52,6 +52,15 @@ Route::prefix('v1')->group(function () {
         ]);
     });
 
+    // Media Library API Endpoints
+    Route::get('/media', [\App\Http\Controllers\Api\MediaController::class, 'index']);
+    Route::get('/media/{id}', [\App\Http\Controllers\Api\MediaController::class, 'show']);
+    Route::post('/media', [\App\Http\Controllers\Api\MediaController::class, 'store']);
+    Route::put('/media/{id}', [\App\Http\Controllers\Api\MediaController::class, 'update']);
+    Route::post('/media/{id}/edit', [\App\Http\Controllers\Api\MediaController::class, 'editImage']);
+    Route::delete('/media/{id}', [\App\Http\Controllers\Api\MediaController::class, 'destroy']);
+    Route::post('/media/bulk-delete', [\App\Http\Controllers\Api\MediaController::class, 'bulkDestroy']);
+
     // Admin & CMS Articles API
     Route::get('/articles', function (Request $request) {
         $query = \App\Models\Article::query();
