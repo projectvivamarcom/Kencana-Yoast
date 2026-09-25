@@ -28,8 +28,10 @@ import {
   ChevronsRight,
   AlertCircle
 } from 'lucide-vue-next'
+import { useMemberAuth } from '~/composables/useMemberAuth'
 
 const { jobs } = useCareers()
+const { isLoggedIn, user: memberUser, openAuthModal, submitCareerApplication } = useMemberAuth()
 
 // Filter and Search State
 const searchQuery = ref('')
@@ -288,6 +290,7 @@ const activeJob = ref<JobOpening | null>(null)
 const isModalOpen = ref(false)
 const isSubmitting = ref(false)
 const submitSuccess = ref(false)
+const cvFileRaw = ref<File | null>(null)
 
 const formState = reactive({
   fullName: '',
@@ -299,14 +302,30 @@ const formState = reactive({
 })
 
 const openJobModal = (job: JobOpening) => {
+  if (!isLoggedIn.value) {
+    openAuthModal({
+      mode: 'login',
+      title: 'Masuk untuk Mengajukan Lamaran',
+      subtitle: `Silakan masuk atau daftar akun KENCANA terlebih dahulu untuk melamar posisi "${job.title}". Data profil Anda akan otomatis terisi.`,
+      onSuccess: () => {
+        proceedOpenJobModal(job)
+      }
+    })
+    return
+  }
+  proceedOpenJobModal(job)
+}
+
+const proceedOpenJobModal = (job: JobOpening) => {
   activeJob.value = job
   isModalOpen.value = true
   submitSuccess.value = false
-  formState.fullName = ''
-  formState.email = ''
-  formState.phone = ''
+  formState.fullName = memberUser.value?.name || ''
+  formState.email = memberUser.value?.email || ''
+  formState.phone = memberUser.value?.phone || ''
   formState.bio = ''
   formState.cvFileName = ''
+  cvFileRaw.value = null
   formState.agreed = false
 }
 
@@ -361,19 +380,35 @@ onUnmounted(() => {
 const handleFileUpload = (e: Event) => {
   const target = e.target as HTMLInputElement
   if (target.files && target.files[0]) {
+    cvFileRaw.value = target.files[0]
     formState.cvFileName = target.files[0].name
   } else {
+    cvFileRaw.value = null
     formState.cvFileName = ''
   }
 }
 
-const submitApplication = () => {
+const submitApplication = async () => {
   if (!formState.fullName || !formState.email || !formState.phone || !formState.agreed) return
   isSubmitting.value = true
-  setTimeout(() => {
-    isSubmitting.value = false
+
+  const fd = new FormData()
+  if (activeJob.value?.id) fd.append('job_id', String(activeJob.value.id))
+  fd.append('job_title', activeJob.value?.title || 'Posisi Karir Kencana')
+  fd.append('full_name', formState.fullName)
+  fd.append('email', formState.email)
+  fd.append('phone', formState.phone)
+  if (formState.bio) fd.append('bio', formState.bio)
+  if (cvFileRaw.value) fd.append('cv_file', cvFileRaw.value)
+
+  const res = await submitCareerApplication(fd)
+  isSubmitting.value = false
+
+  if (res.success) {
     submitSuccess.value = true
-  }, 900)
+  } else {
+    alert(res.message || 'Gagal mengirimkan lamaran. Silakan periksa kembali berkas Anda.')
+  }
 }
 
 // SEO Configurations - strictly without links to kencanaindonesia.co.id

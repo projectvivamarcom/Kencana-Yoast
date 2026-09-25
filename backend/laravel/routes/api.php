@@ -251,5 +251,37 @@ Route::prefix('v1')->group(function () {
                 ],
             ]);
         });
+
+        // Admin Estimations / Leads Endpoints
+        Route::get('/admin/estimations', [\App\Http\Controllers\Api\AdminEstimationController::class, 'index']);
+        Route::get('/admin/estimations/{id}', [\App\Http\Controllers\Api\AdminEstimationController::class, 'show']);
+        Route::delete('/admin/estimations/{id}', [\App\Http\Controllers\Api\AdminEstimationController::class, 'destroy']);
+    });
+
+    // ==========================================
+    // Member Area API Endpoints
+    // ==========================================
+    Route::prefix('member')->group(function () {
+        // Public member routes
+        Route::post('/register', [\App\Http\Controllers\Api\MemberAuthController::class, 'register']);
+        Route::post('/login', [\App\Http\Controllers\Api\MemberAuthController::class, 'login']);
+
+        // Authenticated member routes
+        Route::middleware('auth:sanctum')->group(function () {
+            Route::get('/me', [\App\Http\Controllers\Api\MemberAuthController::class, 'me']);
+            Route::put('/profile', [\App\Http\Controllers\Api\MemberAuthController::class, 'updateProfile']);
+            Route::post('/logout', [\App\Http\Controllers\Api\MemberAuthController::class, 'logout']);
+
+            // Estimations
+            Route::get('/estimations', [\App\Http\Controllers\Api\MemberEstimationController::class, 'index']);
+            Route::post('/estimations', [\App\Http\Controllers\Api\MemberEstimationController::class, 'store']);
+            Route::get('/estimations/{id}', [\App\Http\Controllers\Api\MemberEstimationController::class, 'show']);
+            Route::delete('/estimations/{id}', [\App\Http\Controllers\Api\MemberEstimationController::class, 'destroy']);
+
+            // Career Applications
+            Route::get('/applications', [\App\Http\Controllers\Api\MemberCareerController::class, 'index']);
+            Route::post('/applications', [\App\Http\Controllers\Api\MemberCareerController::class, 'store']);
+        });
     });
 });
+

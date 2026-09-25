@@ -15,6 +15,7 @@ class DatabaseSeeder extends Seeder
             RolePermissionSeeder::class,
             ArticleSeeder::class,
             MediaSeeder::class,
+            WordPressUserSeeder::class,
         ]);
     }
 }

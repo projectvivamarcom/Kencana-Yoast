@@ -5,8 +5,8 @@ import {
   LayoutDashboard,
   Pin,
   Package,
-  BookOpen,
   Briefcase,
+  Calculator,
   Image as ImageIcon,
   FolderTree,
   Tag as TagIcon,
@@ -164,26 +164,7 @@ const roleBadgeColor = computed(() => {
           </router-link>
         </li>
 
-        <!-- 4. Articles (Content Writer & Super Admin) -->
-        <li v-if="authStore.hasPermission('articles.view')">
-          <router-link
-            to="/articles"
-            @click="emit('close')"
-            class="flex items-center justify-between px-3 py-2 text-gray-300 hover:bg-wp-sidebarHover hover:text-[#72aee6] transition-colors relative"
-            :class="{ 'bg-wp-blue text-white font-medium': route.path === '/articles' }"
-          >
-            <div class="flex items-center space-x-2.5">
-              <BookOpen class="w-4 h-4 opacity-90" />
-              <span>Articles</span>
-            </div>
-            <span
-              v-if="route.path === '/articles'"
-              class="absolute right-0 top-0 bottom-0 w-1 bg-white"
-            ></span>
-          </router-link>
-        </li>
-
-        <!-- 5. Careers (HR & Super Admin) -->
+        <!-- 4. Careers (HR & Super Admin) -->
         <li v-if="authStore.hasPermission('careers.view')">
           <router-link
             to="/careers"
@@ -197,6 +178,25 @@ const roleBadgeColor = computed(() => {
             </div>
             <span
               v-if="route.path === '/careers'"
+              class="absolute right-0 top-0 bottom-0 w-1 bg-white"
+            ></span>
+          </router-link>
+        </li>
+
+        <!-- 5. Estimasi & Leads (Admin & Super Admin) -->
+        <li v-if="authStore.hasRole(['super_admin', 'admin'])">
+          <router-link
+            to="/estimations"
+            @click="emit('close')"
+            class="flex items-center justify-between px-3 py-2 text-gray-300 hover:bg-wp-sidebarHover hover:text-[#72aee6] transition-colors relative"
+            :class="{ 'bg-wp-blue text-white font-medium': route.path === '/estimations' }"
+          >
+            <div class="flex items-center space-x-2.5">
+              <Calculator class="w-4 h-4 opacity-90 text-amber-400" />
+              <span>Estimasi &amp; Leads</span>
+            </div>
+            <span
+              v-if="route.path === '/estimations'"
               class="absolute right-0 top-0 bottom-0 w-1 bg-white"
             ></span>
           </router-link>
