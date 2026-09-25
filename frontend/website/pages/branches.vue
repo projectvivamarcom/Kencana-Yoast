@@ -491,39 +491,6 @@ const resetAllFilters = () => {
           </div>
         </div>
       </section>
-
-      <!-- Bottom Customer Service / Hotline Banner -->
-      <section class="rounded-3xl bg-gradient-to-br from-slate-900 via-neutral-900 to-red-950 text-white p-7 sm:p-10 shadow-xl overflow-hidden relative">
-        <div class="relative z-10 max-w-2xl space-y-3">
-          <span class="px-3 py-1 rounded-full bg-red-600 text-white text-[11px] font-extrabold uppercase tracking-widest">
-            Layanan Pelanggan
-          </span>
-          <h3 class="text-xl sm:text-2xl font-extrabold leading-snug">
-            Butuh Bantuan Menemukan Cabang Terdekat atau Informasi Produk?
-          </h3>
-          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-            Tim representatif <strong class="font-bold text-white">KENCANA</strong> siap membantu konsultasi proyek, perhitungan kebutuhan material, serta pemesanan produk baja ringan langsung ke depo terdekat.
-          </p>
-          <div class="pt-2 flex flex-wrap gap-3">
-            <a
-              href="https://wa.me/628113115777?text=Halo%20Kencana,%20saya%20ingin%20informasi%20cabang%20dan%20produk"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold shadow-md transition-colors"
-            >
-              <Phone class="w-4 h-4" />
-              <span>WhatsApp Hallo KENCANA</span>
-            </a>
-            <NuxtLink
-              to="/contact"
-              class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs sm:text-sm font-bold backdrop-blur-xs border border-white/20 transition-colors"
-            >
-              <span>Hubungi Kantor Pusat</span>
-              <ChevronRight class="w-4 h-4" />
-            </NuxtLink>
-          </div>
-        </div>
-      </section>
     </main>
   </div>
 </template>

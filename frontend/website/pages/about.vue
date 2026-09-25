@@ -116,14 +116,14 @@ const keunggulanPillars = [
     </div>
 
     <!-- Fan-opening curved divider (bagaikan kipas yang kebuka) -->
-    <HeroFanDivider fill-color="#dc0404" />
+<HeroFanDivider fill-color="#ffffff" />
   </div>
 </section>
 
 
     <!-- ========== BREADCRUMB ========== -->
-    <div class="bg-[#dc0404] px-5 sm:px-8 md:px-10 lg:px-16 pt-3 pb-3">
-      <div class="max-w-[1340px] mx-auto flex flex-wrap items-center gap-2 text-xs sm:text-sm text-white/80">
+<div class="bg-white px-5 sm:px-8 md:px-10 lg:px-16 pt-3 pb-3">
+        <div class="max-w-[1340px] mx-auto flex flex-wrap items-center gap-2 text-xs sm:text-sm text-white/80">
         <NuxtLink to="/" class="hover:text-white transition-colors font-medium">Home Page</NuxtLink>
         <span class="text-white/40">/</span>
         <span class="text-white font-bold">Perusahaan</span>
@@ -131,49 +131,49 @@ const keunggulanPillars = [
     </div>
 
 
-    <!-- ========== SEJARAH SINGKAT ========== -->
-    <section id="sejarah" class="pt-4 sm:pt-6 pb-12 sm:pb-16 md:pb-20 bg-[#dc0404] text-white">
-      <div class="max-w-[1340px] mx-auto px-5 sm:px-8 md:px-10 lg:px-16">
-        <div class="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 lg:gap-12 items-start">
+  <!-- ========== SEJARAH SINGKAT ========== -->
+<section id="sejarah" class="pt-4 sm:pt-6 pb-12 sm:pb-16 md:pb-20 bg-white text-[#1A1A1A]">
+  <div class="max-w-[1340px] mx-auto px-5 sm:px-8 md:px-10 lg:px-16">
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 lg:gap-12 items-start">
 
-          <!-- Title -->
-          <div class="md:col-span-4 lg:col-span-3">
-            <span class="block w-10 h-[3px] bg-white mb-4 sm:mb-6"></span>
-            <h2 class="text-2xl sm:text-3xl md:text-3xl lg:text-[2.6rem] font-extrabold text-white leading-[1.25] sm:leading-[1.3] tracking-normal mb-4">
-              Sejarah<br class="hidden sm:block" /> Singkat
-            </h2>
-          </div>
+      <!-- Title -->
+      <div class="md:col-span-4 lg:col-span-3">
+        <span class="block w-10 h-[3px] bg-[#dc0404] mb-4 sm:mb-6"></span>
+        <h2 class="text-2xl sm:text-3xl md:text-3xl lg:text-[2.6rem] font-extrabold text-[#1A1A1A] leading-[1.25] sm:leading-[1.3] tracking-normal mb-4">
+          Sejarah<br class="hidden sm:block" /> Singkat
+        </h2>
+      </div>
 
-          <!-- Description + Download & View PDF Buttons -->
-          <div class="md:col-span-8 lg:col-span-5 space-y-4 text-sm sm:text-[15px] text-white/95 leading-relaxed">
-            <p class="text-justify leading-relaxed">
-              <strong class="font-bold text-white">KENCANA</strong> tumbuh sebagai brand baja ringan yang menghadirkan solusi material konstruksi berkualitas untuk berbagai kebutuhan pembangunan di Indonesia.
-              Dengan produk berstandar SNI dan ber-TKDN, <strong class="font-bold text-white">KENCANA</strong> terus menjaga kualitas melalui proses produksi, dukungan material, hingga jaringan distribusi yang terintegrasi.
-            </p>
-            <p class="text-justify leading-relaxed">
-              Sunrise Steel turut menemani perjalanan <strong class="font-bold text-white">KENCANA</strong> sebagai penyedia material baja yang menjadi bagian dari rantai pasok untuk mendukung konsistensi kualitas
-              produk. Dukungan ini memperkuat komitmen <strong class="font-bold text-white">KENCANA</strong> dalam menghadirkan produk baja ringan yang berkualitas, mudah dijangkau, dan relevan bagi kebutuhan konstruksi masa kini.
-            </p>
-          </div>
+      <!-- Description + Download & View PDF Buttons -->
+      <div class="md:col-span-8 lg:col-span-5 space-y-4 text-sm sm:text-[15px] text-[#1A1A1A]/85 leading-relaxed">
+        <p class="text-justify leading-relaxed">
+          <strong class="font-bold text-[#1A1A1A]">KENCANA</strong> tumbuh sebagai brand baja ringan yang menghadirkan solusi material konstruksi berkualitas untuk berbagai kebutuhan pembangunan di Indonesia.
+          Dengan produk berstandar SNI dan ber-TKDN, <strong class="font-bold text-[#1A1A1A]">KENCANA</strong> terus menjaga kualitas melalui proses produksi, dukungan material, hingga jaringan distribusi yang terintegrasi.
+        </p>
+        <p class="text-justify leading-relaxed">
+          Sunrise Steel turut menemani perjalanan <strong class="font-bold text-[#1A1A1A]">KENCANA</strong> sebagai penyedia material baja yang menjadi bagian dari rantai pasok untuk mendukung konsistensi kualitas
+          produk. Dukungan ini memperkuat komitmen <strong class="font-bold text-[#1A1A1A]">KENCANA</strong> dalam menghadirkan produk baja ringan yang berkualitas, mudah dijangkau, dan relevan bagi kebutuhan konstruksi masa kini.
+        </p>
+      </div>
 
-          <!-- Video Player Embed -->
-          <div class="md:col-span-12 lg:col-span-4 w-full">
-            <div class="relative w-full overflow-hidden rounded-2xl shadow-2xl border-2 border-white/20 bg-slate-900 aspect-video max-w-full">
-              <iframe
-                src="https://www.youtube.com/embed/DxtZaGCl2yY"
-                title="KENCANA Ahlinya Baja Ringan, TIDAK TIPU-TIPU!"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                referrerpolicy="strict-origin-when-cross-origin"
-                allowfullscreen
-                loading="lazy"
-                class="absolute inset-0 w-full h-full border-0"
-              ></iframe>
-            </div>
-          </div>
-
+      <!-- Video Player Embed -->
+      <div class="md:col-span-12 lg:col-span-4 w-full">
+        <div class="relative w-full overflow-hidden rounded-2xl shadow-2xl border-2 border-black/10 bg-slate-900 aspect-video max-w-full">
+          <iframe
+            src="https://www.youtube.com/embed/DxtZaGCl2yY"
+            title="KENCANA Ahlinya Baja Ringan, TIDAK TIPU-TIPU!"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen
+            loading="lazy"
+            class="absolute inset-0 w-full h-full border-0"
+          ></iframe>
         </div>
       </div>
-    </section>
+
+    </div>
+  </div>
+</section>
 
 
 <!-- ========== VISI & MISI (COMPACT, DIVIDED-LIST STYLE) ========== -->
@@ -233,31 +233,31 @@ const keunggulanPillars = [
   </div>
 </section>
 
-    <!-- ========== TRANSITION DIVIDER: WHITE TO RED (SHARP V-WEDGE) ========== -->
-    <div class="relative w-full overflow-hidden leading-none -mb-1">
-      <svg
-        viewBox="0 0 1440 120"
-        fill="none"
-        preserveAspectRatio="none"
-        class="w-full h-10 sm:h-14 md:h-20 lg:h-28 block"
-      >
-        <!-- Base Red Chevron Polygon -->
-        <path d="M0,0 L720,120 L1440,0 L1440,120 L0,120 Z" fill="#dc0404" />
-        <!-- Subtle Top Darker Red Wings for dimension -->
-        <path d="M0,0 L720,120 L0,25 Z" fill="rgba(0,0,0,0.12)" />
-        <path d="M1440,0 L720,120 L1440,25 Z" fill="rgba(0,0,0,0.12)" />
-      </svg>
-    </div>
+   <!-- ========== TRANSITION DIVIDER: WHITE TO GRAY (SHARP V-WEDGE) ========== -->
+<div class="relative w-full overflow-hidden leading-none -mb-1">
+  <svg
+    viewBox="0 0 1440 120"
+    fill="none"
+    preserveAspectRatio="none"
+    class="w-full h-10 sm:h-14 md:h-20 lg:h-28 block"
+  >
+    <!-- Base Gray Chevron Polygon -->
+    <path d="M0,0 L720,120 L1440,0 L1440,120 L0,120 Z" fill="#EEEEEE" />
+    <!-- Subtle Top Darker Wings for dimension -->
+    <path d="M0,0 L720,120 L0,25 Z" fill="rgba(0,0,0,0.06)" />
+    <path d="M1440,0 L720,120 L1440,25 Z" fill="rgba(0,0,0,0.06)" />
+  </svg>
+</div>
 
 
 <!-- ========== NILAI-NILAI PERUSAHAAN ========== -->
-<section id="nilai" class="bg-[#dc0404] text-white pt-10 sm:pt-14 md:pt-16 pb-14 sm:pb-20">
+<section id="nilai" class="bg-[#EEEEEE] text-[#363636] pt-10 sm:pt-14 md:pt-16 pb-14 sm:pb-20">
   <div class="max-w-[1340px] mx-auto px-5 sm:px-8 md:px-10 lg:px-16">
 
     <!-- Heading -->
     <div class="mb-10 sm:mb-12 md:mb-16">
-      <span class="block w-10 h-[3px] bg-white mb-6"></span>
-      <h2 class="text-2xl xs:text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white leading-[1.25] sm:leading-[1.3] tracking-normal">
+      <span class="block w-10 h-[3px] bg-[#363636] mb-6"></span>
+      <h2 class="text-2xl xs:text-3xl sm:text-4xl lg:text-5xl font-extrabold text-black leading-[1.25] sm:leading-[1.3] tracking-normal">
         Nilai - nilai<br />Perusahaan
       </h2>
     </div>
@@ -267,7 +267,7 @@ const keunggulanPillars = [
       <li
         v-for="(nilai, i) in nilaiPerusahaan"
         :key="nilai.judul"
-        class="group relative flex items-center lg:flex-col lg:justify-center gap-4 lg:gap-6 px-2 lg:px-6 py-5 lg:py-14 transition-colors duration-300 hover:bg-white/[0.06]"
+        class="group relative flex items-center lg:flex-col lg:justify-center gap-4 lg:gap-6 px-2 lg:px-6 py-5 lg:py-14 transition-colors duration-300 hover:bg-black/[0.04]"
       >
         <!-- Ikon -->
         <img
@@ -278,12 +278,12 @@ const keunggulanPillars = [
         />
 
         <!-- Judul -->
-        <h3 class="text-sm lg:text-[15px] font-bold text-white uppercase tracking-[0.18em] lg:text-center">
+        <h3 class="text-sm lg:text-[15px] font-bold text-black uppercase tracking-[0.18em] lg:text-center">
           {{ nilai.judul }}
         </h3>
 
         <!-- Garis aksen bawah (desktop) -->
-        <span class="hidden lg:block absolute bottom-0 left-0 h-[3px] w-0 bg-white transition-all duration-500 group-hover:w-full"></span>
+        <span class="hidden lg:block absolute bottom-0 left-0 h-[3px] w-0 bg-[#363636] transition-all duration-500 group-hover:w-full"></span>
       </li>
     </ul>
 
@@ -291,55 +291,55 @@ const keunggulanPillars = [
 </section>
 
 
-    <!-- ========== KEUNGGULAN PRODUK (RED BACKGROUND: #dc0404) ========== -->
-    <section id="keunggulan" class="bg-[#dc0404] text-white pt-12 sm:pt-16 md:pt-20 pb-16 sm:pb-24">
-      <div class="max-w-[1340px] mx-auto px-5 sm:px-8 md:px-10 lg:px-16">
+<!-- ========== KEUNGGULAN PRODUK (GRAY BACKGROUND: #EEEEEE) ========== -->
+<section id="keunggulan" class="bg-[#EEEEEE] text-[#363636] pt-12 sm:pt-16 md:pt-20 pb-16 sm:pb-24">
+  <div class="max-w-[1340px] mx-auto px-5 sm:px-8 md:px-10 lg:px-16">
 
-        <!-- Left Subtitle -->
-        <div class="mb-6 sm:mb-8">
-          <span class="block w-10 h-[3px] bg-white mb-4"></span>
-          <h3 class="text-xl xs:text-2xl sm:text-3xl font-extrabold text-white leading-snug sm:leading-normal tracking-normal">
-            Keunggulan<br />Produk
-          </h3>
-        </div>
+    <!-- Left Subtitle -->
+    <div class="mb-6 sm:mb-8">
+      <span class="block w-10 h-[3px] bg-[#363636] mb-4"></span>
+      <h3 class="text-xl xs:text-2xl sm:text-3xl font-extrabold text-black leading-snug sm:leading-normal tracking-normal">
+        Keunggulan<br />Produk
+      </h3>
+    </div>
 
-        <!-- Center Big Heading -->
-        <div class="text-center my-8 sm:my-10 md:my-14">
-          <h2 class="text-2xl xs:text-3xl sm:text-4xl lg:text-5xl font-black text-white tracking-wider sm:tracking-widest uppercase drop-shadow-md leading-normal">
-            KEUNGGULAN PRODUK
-          </h2>
-        </div>
+    <!-- Center Big Heading -->
+    <div class="text-center my-8 sm:my-10 md:my-14">
+      <h2 class="text-2xl xs:text-3xl sm:text-4xl lg:text-5xl font-black text-black tracking-wider sm:tracking-widest uppercase leading-normal">
+        KEUNGGULAN PRODUK
+      </h2>
+    </div>
 
-        <!-- Center Product Hero Graphic: Single Econine Sheet without Warranty Badge -->
-        <div class="flex justify-center items-center my-5 sm:my-6 md:my-10">
-          <div class="relative max-w-[640px] w-full px-2 sm:px-4">
-            <img
-              src="/images/general/keunggulan-produk-econine.png"
-              alt="Keunggulan Produk Atap Baja Ringan KENCANA Econine"
-              class="w-full h-auto object-contain mx-auto drop-shadow-[0_20px_35px_rgba(0,0,0,0.35)] hover:scale-105 transition-transform duration-500"
-              loading="lazy"
-            />
-          </div>
-        </div>
-
-        <!-- 4 Feature Columns -->
-        <div class="grid grid-cols-1 xs:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6 md:gap-8 pt-6 sm:pt-8 md:pt-12 text-left">
-          <div
-            v-for="(item, idx) in keunggulanPillars"
-            :key="idx"
-            class="space-y-2 border-t border-white/20 pt-4"
-          >
-            <h4 class="text-sm sm:text-base font-extrabold text-white tracking-wide uppercase">
-              {{ item.title }}
-            </h4>
-            <p class="text-white/90 text-xs sm:text-[13px] leading-relaxed">
-              {{ item.desc }}
-            </p>
-          </div>
-        </div>
-
+    <!-- Center Product Hero Graphic -->
+    <div class="flex justify-center items-center my-5 sm:my-6 md:my-10">
+      <div class="relative max-w-[640px] w-full px-2 sm:px-4">
+        <img
+          src="/images/general/keunggulan-produk-econine.png"
+          alt="Keunggulan Produk Atap Baja Ringan KENCANA Econine"
+          class="w-full h-auto object-contain mx-auto drop-shadow-[0_20px_35px_rgba(0,0,0,0.15)] hover:scale-105 transition-transform duration-500"
+          loading="lazy"
+        />
       </div>
-    </section>
+    </div>
+
+    <!-- 4 Feature Columns -->
+    <div class="grid grid-cols-1 xs:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6 md:gap-8 pt-6 sm:pt-8 md:pt-12 text-left">
+      <div
+        v-for="(item, idx) in keunggulanPillars"
+        :key="idx"
+        class="space-y-2 border-t border-black/15 pt-4"
+      >
+        <h4 class="text-sm sm:text-base font-extrabold text-black tracking-wide uppercase">
+          {{ item.title }}
+        </h4>
+        <p class="text-[#363636]/90 text-xs sm:text-[13px] leading-relaxed">
+          {{ item.desc }}
+        </p>
+      </div>
+    </div>
+
+  </div>
+</section>
 
 
     <!-- ========== SERTIFIKAT ========== -->

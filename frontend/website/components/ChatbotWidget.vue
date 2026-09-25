@@ -1084,8 +1084,7 @@ const copyToClipboard = async (msg: ChatMessage) => {
                   <Sparkles class="w-4 h-4" />
                 </div>
                 <div>
-                  <h4 class="font-bold text-slate-800 text-xs tracking-tight">Daftar Pertanyaan Populer</h4>
-                  <p class="text-[10px] text-slate-500">Pilih topik pertanyaan di bawah ini</p>
+                  <h4 class="font-bold text-slate-800 text-xs tracking-tight">FAQs</h4>
                 </div>
               </div>
               <button
@@ -1201,7 +1200,7 @@ const copyToClipboard = async (msg: ChatMessage) => {
           <!-- PERTANYAAN POPULER SECTION -->
           <div class="space-y-2 pt-1">
             <div class="flex items-center justify-between px-1">
-              <span class="text-xs font-bold text-slate-800 tracking-tight">Pertanyaan populer</span>
+              <span class="text-xs font-bold text-slate-800 tracking-tight">FAQs</span>
               <button
                 type="button"
                 @click="showQuestionsModal = true"

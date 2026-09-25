@@ -7,30 +7,29 @@ withDefaults(defineProps<{
 </script>
 
 <template>
-  <div class="absolute -bottom-1 left-0 right-0 w-full pointer-events-none z-20 overflow-hidden leading-none select-none">
+  <div class="absolute bottom-0 left-0 right-0 w-full pointer-events-none z-20 overflow-hidden leading-none select-none">
     <svg
-      viewBox="0 0 1440 140"
-      fill="none"
+      viewBox="0 0 1440 200"
       xmlns="http://www.w3.org/2000/svg"
       preserveAspectRatio="none"
-      class="w-full h-12 sm:h-18 md:h-24 lg:h-32 block"
+      class="w-full h-16 sm:h-24 md:h-32 lg:h-40 block -mb-px"
     >
-      <!-- Layer 1: Outermost gentle fan sweep (subtle transparent) -->
+      <!-- Shadow outer: paling lebar, paling terang -->
       <path
-        d="M0,45 C320,110 520,125 720,105 C960,80 1200,35 1440,15 L1440,140 L0,140 Z"
-        fill="rgba(255, 255, 255, 0.3)"
+        d="M0,-28 L720,172 L1440,-28 L1440,200 L0,200 Z"
+        fill="rgba(0,0,0,0.05)"
       />
-      <!-- Layer 2: Middle fan sweep (medium opacity) -->
+      <!-- Shadow inner: lebih sempit, lebih gelap -->
       <path
-        d="M0,75 C280,125 500,135 720,120 C980,100 1220,60 1440,40 L1440,140 L0,140 Z"
-        fill="rgba(255, 255, 255, 0.65)"
+        d="M0,-14 L720,186 L1440,-14 L1440,200 L0,200 Z"
+        fill="rgba(0,0,0,0.10)"
       />
-      <!-- Layer 3: Solid foreground fan base -->
+      <!-- Solid foreground: bentuk asli, paling depan -->
       <path
-        d="M0,105 C260,138 480,142 720,132 C960,120 1200,85 1440,65 L1440,140 L0,140 Z"
+        d="M0,0 L720,200 L1440,0 L1440,200 L0,200 Z"
         :fill="fillColor"
+        stroke="none"
       />
     </svg>
   </div>
 </template>
-
