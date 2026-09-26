@@ -90,7 +90,8 @@ export interface CareerExperience {
   description?: string
   leave_reason?: string
   last_salary?: number
-  reference?: { name?: string; phone?: string; position?: string }
+  salary_type?: string
+  reference?: { name?: string; phone?: string; relation?: string; position?: string }
   is_fresh_graduate: boolean
 }
 
@@ -126,18 +127,27 @@ export interface CareerFamily {
 export interface CareerHealthScreening {
   id?: number
   career_profile_id?: number
-  // Group A
+  // 19 Health Conditions
   blood_pressure: boolean
-  heart_disease: boolean
+  stroke?: boolean
   lung_disease: boolean
-  diabetes: boolean
+  liver_gallbladder?: boolean
   kidney_disease: boolean
   bone_disorder: boolean
-  mental_disorder: boolean
   skin_disease: boolean
+  hemorrhoid_prostate?: boolean
+  mental_disorder: boolean
   substance_abuse: boolean
+  blood_disorder?: boolean
+  vertigo_headache?: boolean
+  heart_disease: boolean
+  diabetes: boolean
   digestive_disorder: boolean
-  // Group B
+  epilepsy_nerve?: boolean
+  tumor_growth?: boolean
+  severe_injury?: boolean
+  reproductive_disorder?: boolean
+  // Group B (Physical condition)
   vision_left: string
   vision_right: string
   hearing_left: string
@@ -170,9 +180,11 @@ export interface CareerAdditionalInfo {
   job_interests?: string[]
   worked_at_kmb_before: boolean
   kmb_history_detail?: string
+  interviewed_at_kmb_before?: boolean
   recommended_by_employee: boolean
   recommender_name?: string
   info_source?: string
+  subscribe_job_alert?: boolean
 }
 
 export interface JobApplication {
