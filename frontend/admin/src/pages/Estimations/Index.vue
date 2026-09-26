@@ -68,6 +68,7 @@ interface EstimationLead {
 
 interface StatsSummary {
   total: number
+  all_time_total?: number
   rangkaAtap: number
   kebutuhanAtap: number
   paraPara: number
@@ -85,6 +86,7 @@ interface StatsSummary {
 const estimations = ref<EstimationLead[]>([])
 const stats = ref<StatsSummary>({
   total: 0,
+  all_time_total: 0,
   rangkaAtap: 0,
   kebutuhanAtap: 0,
   paraPara: 0,
@@ -241,6 +243,18 @@ const resetFilters = () => {
   dateFrom.value = ''
   dateTo.value = ''
   selectedIds.value = []
+  fetchEstimations(1)
+}
+
+// 1-Click filter toggle for calculation category
+const toggleTypeFilter = (type: string) => {
+  selectedType.value = selectedType.value === type ? 'all' : type
+  fetchEstimations(1)
+}
+
+// 1-Click filter toggle for referral source
+const toggleSourceFilter = (source: string) => {
+  selectedSource.value = selectedSource.value === source ? 'all' : source
   fetchEstimations(1)
 }
 
@@ -493,20 +507,34 @@ onMounted(() => {
     <!-- Summary Statistics Grid (Coordinated between CS & Admin) -->
     <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
       <!-- Total Penawaran -->
-      <div class="bg-white p-3.5 rounded-lg border border-wp-border shadow-xs flex items-center space-x-3">
+      <div 
+        @click="resetFilters"
+        class="bg-white hover:bg-gray-50/80 p-3.5 rounded-lg border border-wp-border shadow-xs flex items-center space-x-3 cursor-pointer transition-all"
+        title="Klik untuk reset filter ke semua data"
+      >
         <div class="w-10 h-10 rounded-lg bg-gray-100 text-gray-700 flex items-center justify-center shrink-0">
           <Calculator class="w-5 h-5" />
         </div>
         <div>
-          <div class="text-[10px] font-semibold text-gray-500 uppercase tracking-wider">Total Leads</div>
-          <div class="text-xl font-bold font-mono text-gray-900">{{ stats.total }}</div>
+          <div class="text-[10px] font-semibold text-gray-500 uppercase tracking-wider">
+            {{ (selectedDatePreset !== 'all' || hasActiveFilters) ? 'Leads Terfilter' : 'Total Leads' }}
+          </div>
+          <div class="text-xl font-bold font-mono text-gray-900">
+            {{ stats.total }}
+            <span v-if="stats.all_time_total && stats.all_time_total !== stats.total" class="text-xs font-normal text-gray-400">
+              / {{ stats.all_time_total }}
+            </span>
+          </div>
         </div>
       </div>
 
       <!-- Dialihkan ke CS Halo KENCANA (Bola ada di CS WA) -->
       <div 
         @click="selectedContactStatus = 'inbound_cs'; fetchEstimations(1)"
-        class="bg-sky-50/70 hover:bg-sky-50 p-3.5 rounded-lg border border-sky-200 shadow-xs flex items-center space-x-3 cursor-pointer transition-all"
+        class="p-3.5 rounded-lg border shadow-xs flex items-center space-x-3 cursor-pointer transition-all"
+        :class="selectedContactStatus === 'inbound_cs' 
+          ? 'bg-sky-100 border-sky-400 ring-2 ring-sky-300' 
+          : 'bg-sky-50/70 hover:bg-sky-50 border-sky-200'"
         title="User sedang chat dengan Tim CS Halo KENCANA di WhatsApp 0811-3115-8000"
       >
         <div class="w-10 h-10 rounded-lg bg-sky-500 text-white flex items-center justify-center shrink-0 shadow-xs">
@@ -521,7 +549,10 @@ onMounted(() => {
       <!-- Eskalasi ke Sales / Cabang (Perlu Tindak Lanjut Admin) -->
       <div 
         @click="selectedContactStatus = 'escalated'; fetchEstimations(1)"
-        class="bg-orange-50/70 hover:bg-orange-50 p-3.5 rounded-lg border border-orange-200 shadow-xs flex items-center space-x-3 cursor-pointer transition-all"
+        class="p-3.5 rounded-lg border shadow-xs flex items-center space-x-3 cursor-pointer transition-all"
+        :class="selectedContactStatus === 'escalated' 
+          ? 'bg-orange-100 border-orange-400 ring-2 ring-orange-300' 
+          : 'bg-orange-50/70 hover:bg-orange-50 border-orange-200'"
         title="Tim CS mengeskalasikan data ini agar Tim Admin/Sales menghubungi user"
       >
         <div class="w-10 h-10 rounded-lg bg-orange-500 text-white flex items-center justify-center shrink-0 shadow-xs">
@@ -536,7 +567,10 @@ onMounted(() => {
       <!-- Selesai Ditangani CS -->
       <div 
         @click="selectedContactStatus = 'completed'; fetchEstimations(1)"
-        class="bg-emerald-50/70 hover:bg-emerald-50 p-3.5 rounded-lg border border-emerald-200 shadow-xs flex items-center space-x-3 cursor-pointer transition-all"
+        class="p-3.5 rounded-lg border shadow-xs flex items-center space-x-3 cursor-pointer transition-all"
+        :class="selectedContactStatus === 'completed' 
+          ? 'bg-emerald-100 border-emerald-400 ring-2 ring-emerald-300' 
+          : 'bg-emerald-50/70 hover:bg-emerald-50 border-emerald-200'"
         title="Konsultasi selesai ditangani oleh tim CS Halo KENCANA"
       >
         <div class="w-10 h-10 rounded-lg bg-emerald-500 text-white flex items-center justify-center shrink-0 shadow-xs">
@@ -551,7 +585,10 @@ onMounted(() => {
       <!-- Perlu Follow-up Tambahan -->
       <div 
         @click="selectedContactStatus = 'follow_up'; fetchEstimations(1)"
-        class="bg-purple-50/70 hover:bg-purple-50 p-3.5 rounded-lg border border-purple-200 shadow-xs flex items-center space-x-3 cursor-pointer transition-all"
+        class="p-3.5 rounded-lg border shadow-xs flex items-center space-x-3 cursor-pointer transition-all"
+        :class="selectedContactStatus === 'follow_up' 
+          ? 'bg-purple-100 border-purple-400 ring-2 ring-purple-300' 
+          : 'bg-purple-50/70 hover:bg-purple-50 border-purple-200'"
         title="User belum respon CS, perlu follow-up konfirmasi dari tim admin"
       >
         <div class="w-10 h-10 rounded-lg bg-purple-500 text-white flex items-center justify-center shrink-0 shadow-xs">
@@ -560,6 +597,141 @@ onMounted(() => {
         <div>
           <div class="text-[10px] font-bold text-purple-700 uppercase tracking-wider">Perlu Follow-up</div>
           <div class="text-xl font-black font-mono text-purple-800">{{ stats.follow_up || 0 }}</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Kategori Perhitungan Estimasi (1-Click Interactive Filter) -->
+    <div class="bg-white p-3.5 rounded-lg border border-wp-border shadow-xs space-y-2.5">
+      <div class="flex items-center justify-between text-xs">
+        <div class="flex items-center space-x-2">
+          <span class="font-bold text-gray-800 flex items-center gap-1.5">
+            <Layers class="w-4 h-4 text-[#2271b1]" />
+            <span>Kategori Perhitungan Estimasi</span>
+          </span>
+          <span class="text-gray-400 text-[11px] hidden sm:inline">• Klik kartu untuk langsung memfilter tabel</span>
+        </div>
+        <div v-if="selectedType !== 'all'" class="flex items-center space-x-1.5">
+          <span class="text-[11px] text-gray-500">Filter Aktif:</span>
+          <span class="px-2 py-0.5 rounded text-[11px] font-bold bg-blue-100 text-blue-800">
+            {{ typeBadges[selectedType]?.label || selectedType }}
+          </span>
+          <button
+            @click="toggleTypeFilter('all')"
+            class="text-[11px] text-red-600 hover:underline cursor-pointer font-medium"
+          >
+            Hapus Filter
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+        <!-- Rangka Atap -->
+        <div
+          @click="toggleTypeFilter('rangkaAtap')"
+          class="p-3 rounded-lg border transition-all cursor-pointer relative shadow-xs flex items-center space-x-3"
+          :class="selectedType === 'rangkaAtap' 
+            ? 'bg-blue-50/90 border-blue-500 ring-2 ring-blue-500/20' 
+            : 'bg-slate-50/60 border-gray-200 hover:border-blue-300 hover:bg-blue-50/20'"
+        >
+          <div 
+            class="w-10 h-10 rounded-lg flex items-center justify-center shrink-0 transition-colors shadow-xs"
+            :class="selectedType === 'rangkaAtap' ? 'bg-blue-600 text-white' : 'bg-white text-blue-600 border border-blue-200'"
+          >
+            <Layers class="w-5 h-5" />
+          </div>
+          <div class="min-w-0 flex-1">
+            <div class="text-[11px] font-bold text-gray-600 truncate">Rangka Atap</div>
+            <div class="text-lg font-black font-mono text-gray-900 leading-tight">
+              {{ stats.rangkaAtap || 0 }}
+              <span class="text-[10px] font-normal text-gray-400">leads</span>
+            </div>
+            <div class="text-[10px] text-gray-400 truncate">Kanal C & Reng</div>
+          </div>
+          <div v-if="selectedType === 'rangkaAtap'" class="absolute top-2 right-2">
+            <span class="w-2 h-2 rounded-full bg-blue-600 inline-block animate-pulse"></span>
+          </div>
+        </div>
+
+        <!-- Penutup Atap -->
+        <div
+          @click="toggleTypeFilter('kebutuhanAtap')"
+          class="p-3 rounded-lg border transition-all cursor-pointer relative shadow-xs flex items-center space-x-3"
+          :class="selectedType === 'kebutuhanAtap' 
+            ? 'bg-emerald-50/90 border-emerald-500 ring-2 ring-emerald-500/20' 
+            : 'bg-slate-50/60 border-gray-200 hover:border-emerald-300 hover:bg-emerald-50/20'"
+        >
+          <div 
+            class="w-10 h-10 rounded-lg flex items-center justify-center shrink-0 transition-colors shadow-xs"
+            :class="selectedType === 'kebutuhanAtap' ? 'bg-emerald-600 text-white' : 'bg-white text-emerald-600 border border-emerald-200'"
+          >
+            <Sparkles class="w-5 h-5" />
+          </div>
+          <div class="min-w-0 flex-1">
+            <div class="text-[11px] font-bold text-gray-600 truncate">Penutup Atap</div>
+            <div class="text-lg font-black font-mono text-gray-900 leading-tight">
+              {{ stats.kebutuhanAtap || 0 }}
+              <span class="text-[10px] font-normal text-gray-400">leads</span>
+            </div>
+            <div class="text-[10px] text-gray-400 truncate">Genteng & Spandek</div>
+          </div>
+          <div v-if="selectedType === 'kebutuhanAtap'" class="absolute top-2 right-2">
+            <span class="w-2 h-2 rounded-full bg-emerald-600 inline-block animate-pulse"></span>
+          </div>
+        </div>
+
+        <!-- Plafon Para-Para -->
+        <div
+          @click="toggleTypeFilter('paraPara')"
+          class="p-3 rounded-lg border transition-all cursor-pointer relative shadow-xs flex items-center space-x-3"
+          :class="selectedType === 'paraPara' 
+            ? 'bg-purple-50/90 border-purple-500 ring-2 ring-purple-500/20' 
+            : 'bg-slate-50/60 border-gray-200 hover:border-purple-300 hover:bg-purple-50/20'"
+        >
+          <div 
+            class="w-10 h-10 rounded-lg flex items-center justify-center shrink-0 transition-colors shadow-xs"
+            :class="selectedType === 'paraPara' ? 'bg-purple-600 text-white' : 'bg-white text-purple-600 border border-purple-200'"
+          >
+            <Calculator class="w-5 h-5" />
+          </div>
+          <div class="min-w-0 flex-1">
+            <div class="text-[11px] font-bold text-gray-600 truncate">Plafon Para-Para</div>
+            <div class="text-lg font-black font-mono text-gray-900 leading-tight">
+              {{ stats.paraPara || 0 }}
+              <span class="text-[10px] font-normal text-gray-400">leads</span>
+            </div>
+            <div class="text-[10px] text-gray-400 truncate">Hollow Plafon</div>
+          </div>
+          <div v-if="selectedType === 'paraPara'" class="absolute top-2 right-2">
+            <span class="w-2 h-2 rounded-full bg-purple-600 inline-block animate-pulse"></span>
+          </div>
+        </div>
+
+        <!-- Rangka Plafon Furing -->
+        <div
+          @click="toggleTypeFilter('furing')"
+          class="p-3 rounded-lg border transition-all cursor-pointer relative shadow-xs flex items-center space-x-3"
+          :class="selectedType === 'furing' 
+            ? 'bg-amber-50/90 border-amber-500 ring-2 ring-amber-500/20' 
+            : 'bg-slate-50/60 border-gray-200 hover:border-amber-300 hover:bg-amber-50/20'"
+        >
+          <div 
+            class="w-10 h-10 rounded-lg flex items-center justify-center shrink-0 transition-colors shadow-xs"
+            :class="selectedType === 'furing' ? 'bg-amber-600 text-white' : 'bg-white text-amber-600 border border-amber-200'"
+          >
+            <FileSpreadsheet class="w-5 h-5" />
+          </div>
+          <div class="min-w-0 flex-1">
+            <div class="text-[11px] font-bold text-gray-600 truncate">Rangka Furing</div>
+            <div class="text-lg font-black font-mono text-gray-900 leading-tight">
+              {{ stats.furing || 0 }}
+              <span class="text-[10px] font-normal text-gray-400">leads</span>
+            </div>
+            <div class="text-[10px] text-gray-400 truncate">Sistem Plafon Furing</div>
+          </div>
+          <div v-if="selectedType === 'furing'" class="absolute top-2 right-2">
+            <span class="w-2 h-2 rounded-full bg-amber-600 inline-block animate-pulse"></span>
+          </div>
         </div>
       </div>
     </div>
@@ -627,7 +799,7 @@ onMounted(() => {
             <select
               v-model="selectedSource"
               @change="fetchEstimations(1)"
-              class="border border-gray-300 rounded px-2.5 py-1.5 bg-white text-gray-700 outline-none focus:border-[#2271b1] cursor-pointer"
+              class="border border-gray-300 rounded px-2.5 py-1.5 bg-white text-gray-700 outline-none focus:border-[#2271b1] cursor-pointer font-medium"
             >
               <option value="all">Semua Sumber ({{ stats.total || 0 }})</option>
               <option v-for="src in referralSources" :key="src" :value="src">
@@ -658,13 +830,60 @@ onMounted(() => {
           <button
             v-if="hasActiveFilters"
             @click="resetFilters"
-            class="px-2.5 py-1.5 text-gray-600 hover:text-red-600 bg-gray-100 hover:bg-red-50 rounded border border-gray-200 transition-colors flex items-center gap-1 cursor-pointer"
+            class="px-2.5 py-1.5 text-gray-600 hover:text-red-600 bg-gray-100 hover:bg-red-50 rounded border border-gray-200 transition-colors flex items-center gap-1 cursor-pointer font-medium"
             title="Reset semua filter"
           >
             <RotateCcw class="w-3 h-3" />
             <span>Reset</span>
           </button>
         </div>
+      </div>
+
+      <!-- Quick Sumber Filter Chips with dynamic counts -->
+      <div class="flex flex-wrap items-center gap-1.5 pt-2.5 border-t border-gray-100">
+        <span class="text-[11px] text-gray-500 font-semibold mr-1 flex items-center gap-1">
+          <span>Sumber Leads:</span>
+        </span>
+
+        <button
+          type="button"
+          @click="toggleSourceFilter('all')"
+          class="px-2.5 py-1 rounded-full text-[11px] transition-all cursor-pointer flex items-center space-x-1.5"
+          :class="selectedSource === 'all' 
+            ? 'bg-gray-900 text-white shadow-xs font-bold' 
+            : 'bg-gray-100 hover:bg-gray-200 text-gray-700 font-medium'"
+        >
+          <span>Semua Sumber</span>
+          <span 
+            class="px-1.5 py-0.2 rounded-full text-[10px] font-mono font-bold" 
+            :class="selectedSource === 'all' ? 'bg-gray-700 text-white' : 'bg-gray-200 text-gray-700'"
+          >
+            {{ stats.total || 0 }}
+          </span>
+        </button>
+
+        <button
+          v-for="src in referralSources"
+          :key="src"
+          type="button"
+          @click="toggleSourceFilter(src)"
+          class="px-2.5 py-1 rounded-full text-[11px] transition-all cursor-pointer flex items-center space-x-1.5"
+          :class="selectedSource === src 
+            ? 'bg-[#2271b1] text-white shadow-xs font-bold ring-2 ring-blue-300' 
+            : ((stats.sources?.[src] ?? 0) > 0 
+              ? 'bg-blue-50 text-blue-900 hover:bg-blue-100 border border-blue-200 font-medium' 
+              : 'bg-gray-50 text-gray-400 hover:bg-gray-100 border border-gray-200/60')"
+        >
+          <span>{{ src }}</span>
+          <span 
+            class="px-1.5 py-0.2 rounded-full text-[10px] font-mono"
+            :class="selectedSource === src 
+              ? 'bg-blue-800 text-white font-bold' 
+              : ((stats.sources?.[src] ?? 0) > 0 ? 'bg-blue-200/80 text-blue-950 font-bold' : 'bg-gray-200/50 text-gray-400')"
+          >
+            {{ stats.sources?.[src] ?? 0 }}
+          </span>
+        </button>
       </div>
 
       <!-- Custom Date Range Row -->

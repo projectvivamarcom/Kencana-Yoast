@@ -13,7 +13,10 @@ import {
   AlertCircle,
   ExternalLink,
   ChevronRight,
-  LogOut
+  LogOut,
+  Check,
+  MessageSquare,
+  ShieldCheck
 } from 'lucide-vue-next'
 import { useMemberAuth, type EstimationRecord, type CareerApplicationRecord } from '~/composables/useMemberAuth'
 
@@ -26,6 +29,7 @@ const {
   logout,
   getEstimations,
   deleteEstimation,
+  markEstimationCompleted,
   getCareerApplications,
   updateProfile,
 } = useMemberAuth()
@@ -136,6 +140,99 @@ const formatCurrency = (val?: number | null) => {
   if (!val) return 'Rp 0'
   return new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(val)
 }
+
+// ==============================================
+// Estimation Completion & CS WhatsApp Helpers
+// ==============================================
+const completingItemId = ref<number | null>(null)
+const isCompleting = ref(false)
+const completeError = ref<string | null>(null)
+
+const formatCalculationType = (type?: string) => {
+  switch (type) {
+    case 'rangkaAtap': return 'RANGKA ATAP'
+    case 'kebutuhanAtap': return 'PENUTUP ATAP'
+    case 'paraPara': return 'PLAFON PARA-PARA'
+    case 'furing': return 'RANGKA FURING'
+    default: return (type || '').replace(/([A-Z])/g, ' $1').toUpperCase().trim()
+  }
+}
+
+const getTicketCode = (item: EstimationRecord) => {
+  if (item.ticket_code) return item.ticket_code
+  return `EST-${String(item.id).padStart(5, '0')}`
+}
+
+const getStatusInfo = (status?: string) => {
+  switch (status) {
+    case 'completed':
+      return {
+        label: 'Selesai Dikonsultasikan',
+        badgeClass: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+        dotClass: 'bg-emerald-500'
+      }
+    case 'escalated':
+      return {
+        label: 'Sedang Ditangani Sales/Cabang',
+        badgeClass: 'bg-orange-50 text-orange-700 border-orange-200',
+        dotClass: 'bg-orange-500'
+      }
+    case 'follow_up':
+      return {
+        label: 'Follow-up Admin Website',
+        badgeClass: 'bg-purple-50 text-purple-700 border-purple-200',
+        dotClass: 'bg-purple-500'
+      }
+    case 'inbound_cs':
+    default:
+      return {
+        label: 'Terhubung ke CS WhatsApp',
+        badgeClass: 'bg-blue-50 text-blue-700 border-blue-200',
+        dotClass: 'bg-blue-500'
+      }
+  }
+}
+
+const openConfirmComplete = (id: number) => {
+  completingItemId.value = id
+  completeError.value = null
+}
+
+const cancelConfirmComplete = () => {
+  completingItemId.value = null
+  completeError.value = null
+}
+
+const handleMarkCompleted = async () => {
+  if (!completingItemId.value) return
+  isCompleting.value = true
+  completeError.value = null
+  try {
+    const res = await markEstimationCompleted(completingItemId.value)
+    if (res.success && res.data) {
+      const idx = estimations.value.findIndex(e => e.id === completingItemId.value)
+      if (idx !== -1) {
+        estimations.value[idx] = { ...estimations.value[idx], ...res.data }
+      }
+      completingItemId.value = null
+    } else {
+      completeError.value = res.message || 'Gagal memperbarui status konsultasi.'
+    }
+  } catch (err: any) {
+    completeError.value = err.message || 'Terjadi kesalahan sistem.'
+  } finally {
+    isCompleting.value = false
+  }
+}
+
+const continueWhatsAppChat = (item: EstimationRecord) => {
+  const ticket = getTicketCode(item)
+  const phone = '6281131158000'
+  const text = encodeURIComponent(
+    `Halo CS Halo KENCANA, saya ingin melanjutkan konsultasi terkait estimasi material [No. Tiket: #${ticket}]:\nJudul: ${item.title}\nApakah ada info ketersediaan stok? Terima kasih.`
+  )
+  window.open(`https://wa.me/${phone}?text=${text}`, '_blank')
+}
 </script>
 
 <template>
@@ -234,67 +331,119 @@ const formatCurrency = (val?: number | null) => {
               <div 
                 v-for="item in estimations" 
                 :key="item.id" 
-                class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm hover:border-red-300 transition-all space-y-2.5"
+                class="bg-white border rounded-2xl p-4 sm:p-5 shadow-xs transition-all space-y-3.5"
+                :class="item.contact_status === 'completed' ? 'border-emerald-200 bg-emerald-50/20' : 'border-slate-200/90 hover:border-slate-300'"
               >
+                <!-- Top Row: Badges -->
                 <div class="flex items-start justify-between gap-3">
-                  <div>
-                    <span class="inline-block px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-red-50 text-red-600 mb-1">
-                      {{ item.calculation_type }}
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="inline-flex items-center px-2.5 py-1 rounded-lg text-[10px] font-black tracking-wider bg-red-50 text-red-600 border border-red-200/70 shadow-2xs">
+                      {{ formatCalculationType(item.calculation_type) }}
                     </span>
-                    <h5 class="text-sm font-bold text-slate-900 leading-snug">{{ item.title }}</h5>
-                    <p class="text-[11px] text-slate-400 flex items-center gap-1 mt-0.5">
-                      <Calendar class="w-3 h-3" />
-                      {{ formatDate(item.created_at) }}
-                    </p>
+                    <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[10px] font-mono font-bold bg-slate-900 text-white tracking-wider shadow-xs">
+                      #{{ getTicketCode(item) }}
+                    </span>
                   </div>
-                  <button 
-                    type="button"
-                    @click="handleDeleteEstimation(item.id)"
-                    class="p-1.5 rounded-lg text-slate-400 hover:text-red-600 hover:bg-red-50 transition-colors cursor-pointer"
-                    title="Hapus riwayat"
-                  >
-                    <Trash2 class="w-4 h-4" />
-                  </button>
+                </div>
+
+                <!-- Title & Date -->
+                <div>
+                  <h5 class="text-sm font-bold text-slate-900 leading-snug tracking-tight">{{ item.title }}</h5>
+                  <p class="text-[11px] text-slate-400 flex items-center gap-1.5 mt-1 font-medium">
+                    <Calendar class="w-3.5 h-3.5 text-slate-400" />
+                    <span>{{ formatDate(item.created_at) }}</span>
+                  </p>
+                </div>
+
+                <!-- Status Banner -->
+                <div 
+                  class="flex items-center justify-between py-2 px-3 rounded-xl border text-xs"
+                  :class="getStatusInfo(item.contact_status).badgeClass"
+                >
+                  <div class="flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full shrink-0 animate-pulse" :class="getStatusInfo(item.contact_status).dotClass"></span>
+                    <span class="font-bold text-[11px]">{{ getStatusInfo(item.contact_status).label }}</span>
+                  </div>
+                  <span v-if="item.contact_status === 'completed'" class="text-[11px] font-bold text-emerald-700 flex items-center gap-1">
+                    <CheckCircle class="w-3.5 h-3.5 text-emerald-600" /> Selesai
+                  </span>
+                  <span v-else class="text-[11px] text-slate-500 font-medium">
+                    {{ item.contact_status === 'escalated' ? 'Tim Sales Kencana' : 'CS Halo KENCANA' }}
+                  </span>
                 </div>
 
                 <!-- Estimation Summary Badges -->
-                <div v-if="item.results" class="bg-slate-50 rounded-xl p-3 text-xs space-y-1 text-slate-700">
-                  <div v-if="item.results.totalBiayaMaterial" class="flex justify-between font-bold text-red-600">
-                    <span>Estimasi Biaya:</span>
-                    <span>{{ formatCurrency(item.results.totalBiayaMaterial) }}</span>
+                <div v-if="item.results" class="bg-slate-50/80 rounded-xl p-3.5 text-xs space-y-1.5 border border-slate-200/60">
+                  <div v-if="item.results.totalBiayaMaterial" class="flex justify-between items-center font-bold text-red-600 pb-1.5 border-b border-slate-200/60">
+                    <span class="text-slate-600 font-medium">Estimasi Biaya:</span>
+                    <span class="text-sm font-extrabold text-red-600 font-mono">{{ formatCurrency(item.results.totalBiayaMaterial) }}</span>
                   </div>
                   <!-- Rangka Atap -->
-                  <div v-if="item.results.volumeAtap" class="flex justify-between">
-                    <span class="text-slate-500">Volume Luas Atap:</span>
-                    <span class="font-bold text-slate-800">{{ item.results.volumeAtap }} m²</span>
+                  <div v-if="item.results.volumeAtap" class="flex justify-between items-center text-slate-600 py-0.5">
+                    <span class="text-slate-500 font-medium">Volume Luas Atap:</span>
+                    <span class="font-bold text-slate-900 font-mono">{{ item.results.volumeAtap }} m²</span>
                   </div>
-                  <div v-if="item.results.jumlahKanalCRounded || item.results.totalKanalC" class="flex justify-between">
-                    <span class="text-slate-500">Kanal C Kencana:</span>
-                    <span class="font-semibold">{{ item.results.jumlahKanalCRounded || item.results.totalKanalC }} Batang</span>
+                  <div v-if="item.results.jumlahKanalCRounded || item.results.totalKanalC" class="flex justify-between items-center text-slate-600 py-0.5">
+                    <span class="text-slate-500 font-medium">Kanal C Kencana:</span>
+                    <span class="font-bold text-slate-900 font-mono">{{ item.results.jumlahKanalCRounded || item.results.totalKanalC }} Batang</span>
                   </div>
-                  <div v-if="item.results.jumlahRengRounded || item.results.totalReng" class="flex justify-between">
-                    <span class="text-slate-500">Reng Kencana:</span>
-                    <span class="font-semibold">{{ item.results.jumlahRengRounded || item.results.totalReng }} Batang</span>
+                  <div v-if="item.results.jumlahRengRounded || item.results.totalReng" class="flex justify-between items-center text-slate-600 py-0.5">
+                    <span class="text-slate-500 font-medium">Reng Kencana:</span>
+                    <span class="font-bold text-slate-900 font-mono">{{ item.results.jumlahRengRounded || item.results.totalReng }} Batang</span>
                   </div>
                   <!-- Penutup Atap -->
-                  <div v-if="item.results.totalLembarOrder || item.results.totalLembar" class="flex justify-between">
-                    <span class="text-slate-500">Total Penutup Atap:</span>
-                    <span class="font-semibold">{{ item.results.totalLembarOrder || item.results.totalLembar }} Lembar ({{ item.results.totalMeterOrder }} m')</span>
+                  <div v-if="item.results.totalLembarOrder || item.results.totalLembar" class="flex justify-between items-center text-slate-600 py-0.5">
+                    <span class="text-slate-500 font-medium">Total Penutup Atap:</span>
+                    <span class="font-bold text-slate-900 font-mono">{{ item.results.totalLembarOrder || item.results.totalLembar }} Lembar ({{ item.results.totalMeterOrder }} m')</span>
                   </div>
                   <!-- Para-Para -->
-                  <div v-if="item.results.jumlahParaPara || item.results.totalHollow" class="flex justify-between">
-                    <span class="text-slate-500">Batang Hollow:</span>
-                    <span class="font-semibold">{{ item.results.jumlahParaPara || item.results.totalHollow }} Batang ({{ item.results.totalPanjangParaPara }} m)</span>
+                  <div v-if="item.results.jumlahParaPara || item.results.totalHollow" class="flex justify-between items-center text-slate-600 py-0.5">
+                    <span class="text-slate-500 font-medium">Batang Hollow:</span>
+                    <span class="font-bold text-slate-900 font-mono">{{ item.results.jumlahParaPara || item.results.totalHollow }} Batang ({{ item.results.totalPanjangParaPara }} m)</span>
                   </div>
                   <!-- Furing -->
-                  <div v-if="item.results.jumlahBatangFuring" class="flex justify-between">
-                    <span class="text-slate-500">Batang Furing Plafon:</span>
-                    <span class="font-semibold">{{ item.results.jumlahBatangFuring }} Batang</span>
+                  <div v-if="item.results.jumlahBatangFuring" class="flex justify-between items-center text-slate-600 py-0.5">
+                    <span class="text-slate-500 font-medium">Batang Furing Plafon:</span>
+                    <span class="font-bold text-slate-900 font-mono">{{ item.results.jumlahBatangFuring }} Batang</span>
                   </div>
                   <!-- Notes / Sumber Info / Kontak -->
-                  <div v-if="item.notes" class="pt-1.5 border-t border-slate-200/80 text-[11px] text-slate-500 italic">
+                  <div v-if="item.notes" class="pt-2 border-t border-slate-200/70 text-[11px] text-slate-500 leading-relaxed italic">
                     {{ item.notes }}
                   </div>
+                </div>
+
+                <!-- Action Buttons: Tandai Selesai & Chat CS -->
+                <div class="pt-1 flex flex-wrap items-center gap-2.5">
+                  <template v-if="item.contact_status !== 'completed'">
+                    <button
+                      type="button"
+                      @click="openConfirmComplete(item.id)"
+                      class="flex-1 min-w-[130px] inline-flex items-center justify-center gap-1.5 px-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold transition-all shadow-xs cursor-pointer active:scale-[0.98]"
+                      title="Klik jika penawaran Anda sudah selesai dikonsultasikan"
+                    >
+                      <CheckCircle class="w-3.5 h-3.5" />
+                      <span>Tandai Selesai</span>
+                    </button>
+
+                    <button
+                      type="button"
+                      @click="continueWhatsAppChat(item)"
+                      class="flex-1 min-w-[130px] inline-flex items-center justify-center gap-1.5 px-4 py-2.5 bg-red-600 hover:bg-red-700 text-white rounded-xl text-xs font-bold transition-all shadow-xs shadow-red-600/20 cursor-pointer active:scale-[0.98]"
+                      title="Lanjutkan chat via WhatsApp CS Halo KENCANA"
+                    >
+                      <MessageSquare class="w-3.5 h-3.5" />
+                      <span>Chat CS</span>
+                    </button>
+                  </template>
+
+                  <template v-else>
+                    <div class="w-full flex items-center text-xs text-slate-500 bg-emerald-50/80 border border-emerald-200/60 rounded-xl px-3.5 py-2.5">
+                      <span class="text-[11px] text-emerald-800 font-semibold flex items-center gap-2">
+                        <CheckCircle class="w-4 h-4 text-emerald-600 shrink-0" />
+                        <span>Konsultasi telah selesai ditangani.</span>
+                      </span>
+                    </div>
+                  </template>
                 </div>
               </div>
             </div>
@@ -377,6 +526,17 @@ const formatCurrency = (val?: number | null) => {
                   {{ profileStatus.message }}
                 </div>
 
+                <!-- Name -->
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">Nama Lengkap</label>
+                  <input 
+                    v-model="profileForm.name" 
+                    type="text" 
+                    required 
+                    class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:outline-none focus:border-red-500 focus:bg-white"
+                  />
+                </div>
+
                 <!-- Username (read only) -->
                 <div>
                   <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">Username</label>
@@ -396,17 +556,6 @@ const formatCurrency = (val?: number | null) => {
                     type="email" 
                     disabled 
                     class="w-full px-3.5 py-2.5 bg-slate-100 border border-slate-200 rounded-xl text-xs text-slate-600 cursor-not-allowed font-mono"
-                  />
-                </div>
-
-                <!-- Name -->
-                <div>
-                  <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">Nama Lengkap</label>
-                  <input 
-                    v-model="profileForm.name" 
-                    type="text" 
-                    required 
-                    class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:outline-none focus:border-red-500 focus:bg-white"
                   />
                 </div>
 
@@ -482,6 +631,57 @@ const formatCurrency = (val?: number | null) => {
               class="px-4 py-2 rounded-xl text-xs font-bold text-slate-600 hover:bg-slate-200 transition-colors cursor-pointer"
             >
               Tutup
+            </button>
+          </div>
+        </div>
+      </div>
+    </Transition>
+
+    <!-- Confirmation Modal for "Tandai Selesai" (Simpel & Bersih) -->
+    <Transition name="drawer-fade">
+      <div 
+        v-if="completingItemId !== null" 
+        class="fixed inset-0 z-[120] flex items-center justify-center bg-slate-950/40 backdrop-blur-xs p-4"
+        @click.self="cancelConfirmComplete"
+      >
+        <div class="w-full max-w-[320px] bg-white rounded-2xl shadow-xl border border-slate-100 p-5 text-center space-y-3.5">
+          <!-- Icon Bulat Hijau Simpel -->
+          <div class="w-12 h-12 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center mx-auto">
+            <CheckCircle class="w-6 h-6 stroke-[2.2]" />
+          </div>
+
+          <!-- Teks Ringkas & Jelas -->
+          <div class="space-y-1">
+            <h4 class="text-base font-bold text-slate-900">
+              Tandai Selesai?
+            </h4>
+            <p class="text-xs text-slate-500 leading-relaxed">
+              Apakah konsultasi estimasi ini sudah selesai?
+            </p>
+          </div>
+
+          <div v-if="completeError" class="p-2.5 rounded-xl bg-red-50 text-red-600 text-xs font-medium">
+            {{ completeError }}
+          </div>
+
+          <!-- Tombol Aksi Simpel -->
+          <div class="grid grid-cols-2 gap-2 pt-1">
+            <button
+              type="button"
+              @click="cancelConfirmComplete"
+              :disabled="isCompleting"
+              class="py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition-colors cursor-pointer disabled:opacity-50"
+            >
+              Batal
+            </button>
+            <button
+              type="button"
+              @click="handleMarkCompleted"
+              :disabled="isCompleting"
+              class="py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition-colors shadow-xs cursor-pointer disabled:opacity-50 flex items-center justify-center gap-1.5"
+            >
+              <span v-if="isCompleting">Memproses...</span>
+              <span v-else>Ya, Selesai</span>
             </button>
           </div>
         </div>

@@ -280,6 +280,7 @@ Route::prefix('v1')->group(function () {
             Route::post('/estimations', [\App\Http\Controllers\Api\MemberEstimationController::class, 'store']);
             Route::get('/estimations/{id}', [\App\Http\Controllers\Api\MemberEstimationController::class, 'show']);
             Route::delete('/estimations/{id}', [\App\Http\Controllers\Api\MemberEstimationController::class, 'destroy']);
+            Route::patch('/estimations/{id}/mark-completed', [\App\Http\Controllers\Api\MemberEstimationController::class, 'markCompleted']);
 
             // Career Applications
             Route::get('/applications', [\App\Http\Controllers\Api\MemberCareerController::class, 'index']);

@@ -20,6 +20,10 @@ export interface EstimationRecord {
   results: Record<string, any>
   total_cost?: number | null
   notes?: string | null
+  ticket_code?: string
+  contact_status?: 'inbound_cs' | 'completed' | 'escalated' | 'follow_up' | 'pending' | string
+  contacted_at?: string | null
+  admin_notes?: string | null
   created_at: string
   updated_at: string
 }
@@ -368,6 +372,31 @@ export const useMemberAuth = () => {
   }
 
   /**
+   * Mark estimation consultation as completed
+   */
+  const markEstimationCompleted = async (id: number) => {
+    if (!token.value) return { success: false, message: 'Silakan login terlebih dahulu.' }
+    try {
+      const res = await $fetch<{
+        status: string
+        message: string
+        data: EstimationRecord
+      }>(`${apiBase}/api/v1/member/estimations/${id}/mark-completed`, {
+        method: 'PATCH',
+        headers: {
+          Authorization: `Bearer ${token.value}`,
+        },
+      })
+      if (res.status === 'success') {
+        return { success: true, message: res.message, data: res.data }
+      }
+      return { success: false, message: 'Gagal memperbarui status.' }
+    } catch (err: any) {
+      return { success: false, message: err.data?.message || 'Gagal memperbarui status konsultasi.' }
+    }
+  }
+
+  /**
    * Submit career application
    */
   const submitCareerApplication = async (formData: FormData) => {
@@ -442,6 +471,7 @@ export const useMemberAuth = () => {
     saveEstimation,
     getEstimations,
     deleteEstimation,
+    markEstimationCompleted,
     submitCareerApplication,
     getCareerApplications,
   }

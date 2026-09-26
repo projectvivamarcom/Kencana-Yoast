@@ -96,7 +96,7 @@ class AdminEstimationController extends Controller
         $perPage = (int) $request->input('per_page', 15);
         $estimations = $query->latest()->paginate($perPage);
 
-        // Sources count breakdown for the filter dropdown
+        // Sources list definition
         $referralSources = [
             'Website',
             'Billboard',
@@ -107,29 +107,153 @@ class AdminEstimationController extends Controller
             'Televisi / Radio'
         ];
 
+        // Helper to apply base context filters (Date Range & Search query)
+        $applyBaseFilters = function ($q) use ($request) {
+            if ($search = $request->input('search')) {
+                $q->where(function ($sub) use ($search) {
+                    $sub->where('title', 'like', "%{$search}%")
+                        ->orWhere('notes', 'like', "%{$search}%")
+                        ->orWhere('calculation_type', 'like', "%{$search}%")
+                        ->orWhere('contact_status', 'like', "%{$search}%");
+
+                    if (preg_match('/(?:EST-)?(\d+)/i', $search, $matches)) {
+                        $sub->orWhere('id', (int) $matches[1]);
+                    }
+
+                    $sub->orWhereHas('user', function ($uq) use ($search) {
+                        $uq->where('name', 'like', "%{$search}%")
+                           ->orWhere('username', 'like', "%{$search}%")
+                           ->orWhere('email', 'like', "%{$search}%")
+                           ->orWhere('phone', 'like', "%{$search}%");
+                    });
+                });
+            }
+
+            $preset = $request->input('date_preset');
+            if ($preset === 'today') {
+                $q->whereDate('created_at', now()->toDateString());
+            } elseif ($preset === 'yesterday') {
+                $q->whereDate('created_at', now()->subDay()->toDateString());
+            } elseif ($preset === 'this_week') {
+                $q->whereBetween('created_at', [now()->startOfWeek(), now()->endOfWeek()]);
+            } elseif ($preset === 'this_month') {
+                $q->whereBetween('created_at', [now()->startOfMonth(), now()->endOfMonth()]);
+            } elseif ($preset === 'last_30_days') {
+                $q->whereDate('created_at', '>=', now()->subDays(30)->toDateString());
+            } else {
+                if ($dateFrom = $request->input('date_from')) {
+                    $q->whereDate('created_at', '>=', $dateFrom);
+                }
+                if ($dateTo = $request->input('date_to')) {
+                    $q->whereDate('created_at', '<=', $dateTo);
+                }
+            }
+        };
+
+        // 1. Calculation types count (scoped to active date, search, and contact status)
+        $typeCounts = [];
+        foreach (['rangkaAtap', 'kebutuhanAtap', 'paraPara', 'furing'] as $ctype) {
+            $cQuery = EstimationHistory::where('calculation_type', $ctype);
+            $applyBaseFilters($cQuery);
+
+            if ($contactStatus = $request->input('contact_status')) {
+                if ($contactStatus !== 'all') {
+                    if ($contactStatus === 'pending') {
+                        $cQuery->where(function ($sub) {
+                            $sub->where('contact_status', 'pending')->orWhereNull('contact_status');
+                        });
+                    } else {
+                        $cQuery->where('contact_status', $contactStatus);
+                    }
+                }
+            }
+            if ($source = $request->input('source')) {
+                if ($source !== 'all') {
+                    $cQuery->where(function ($sub) use ($source) {
+                        $sub->where('inputs->source', 'like', "%{$source}%")
+                            ->orWhere('notes', 'like', "%{$source}%");
+                    });
+                }
+            }
+            $typeCounts[$ctype] = $cQuery->count();
+        }
+
+        // 2. Sources count breakdown (scoped to active date, search, category, and status)
         $sourceCounts = [];
         foreach ($referralSources as $src) {
-            $sourceCounts[$src] = EstimationHistory::where(function ($q) use ($src) {
+            $sQuery = EstimationHistory::where(function ($q) use ($src) {
                 $q->where('inputs->source', 'like', "%{$src}%")
                   ->orWhere('notes', 'like', "%{$src}%");
-            })->count();
+            });
+            $applyBaseFilters($sQuery);
+
+            if ($type = $request->input('calculation_type')) {
+                if ($type !== 'all') {
+                    $sQuery->where('calculation_type', $type);
+                }
+            }
+            if ($contactStatus = $request->input('contact_status')) {
+                if ($contactStatus !== 'all') {
+                    if ($contactStatus === 'pending') {
+                        $sQuery->where(function ($sub) {
+                            $sub->where('contact_status', 'pending')->orWhereNull('contact_status');
+                        });
+                    } else {
+                        $sQuery->where('contact_status', $contactStatus);
+                    }
+                }
+            }
+            $sourceCounts[$src] = $sQuery->count();
         }
+
+        // 3. Status breakdown (scoped to active date, search, category, and source)
+        $statusCounts = [];
+        foreach (['inbound_cs', 'completed', 'escalated', 'follow_up', 'pending'] as $st) {
+            $stQuery = EstimationHistory::query();
+            $applyBaseFilters($stQuery);
+
+            if ($type = $request->input('calculation_type')) {
+                if ($type !== 'all') {
+                    $stQuery->where('calculation_type', $type);
+                }
+            }
+            if ($source = $request->input('source')) {
+                if ($source !== 'all') {
+                    $stQuery->where(function ($sub) use ($source) {
+                        $sub->where('inputs->source', 'like', "%{$source}%")
+                            ->orWhere('notes', 'like', "%{$source}%");
+                    });
+                }
+            }
+
+            if ($st === 'pending') {
+                $stQuery->where(function ($sub) {
+                    $sub->where('contact_status', 'pending')->orWhereNull('contact_status');
+                });
+            } else {
+                $stQuery->where('contact_status', $st);
+            }
+            $statusCounts[$st] = $stQuery->count();
+        }
+
+        // Base scoped total matching date & search
+        $baseTotalQuery = EstimationHistory::query();
+        $applyBaseFilters($baseTotalQuery);
+        $scopedTotal = $baseTotalQuery->count();
 
         // Stats summary for admin dashboard header and filter labels
         $stats = [
-            'total' => EstimationHistory::count(),
-            'rangkaAtap' => EstimationHistory::where('calculation_type', 'rangkaAtap')->count(),
-            'kebutuhanAtap' => EstimationHistory::where('calculation_type', 'kebutuhanAtap')->count(),
-            'paraPara' => EstimationHistory::where('calculation_type', 'paraPara')->count(),
-            'furing' => EstimationHistory::where('calculation_type', 'furing')->count(),
-            'inbound_cs' => EstimationHistory::where('contact_status', 'inbound_cs')->count(),
-            'completed' => EstimationHistory::where('contact_status', 'completed')->count(),
-            'escalated' => EstimationHistory::where('contact_status', 'escalated')->count(),
-            'follow_up' => EstimationHistory::where('contact_status', 'follow_up')->count(),
-            'pending' => EstimationHistory::where(function ($q) {
-                $q->where('contact_status', 'pending')
-                  ->orWhereNull('contact_status');
-            })->count(),
+            'total' => $scopedTotal,
+            'all_time_total' => EstimationHistory::count(),
+            'rangkaAtap' => $typeCounts['rangkaAtap'],
+            'kebutuhanAtap' => $typeCounts['kebutuhanAtap'],
+            'paraPara' => $typeCounts['paraPara'],
+            'furing' => $typeCounts['furing'],
+            'inbound_cs' => $statusCounts['inbound_cs'],
+            'completed' => $statusCounts['completed'],
+            'escalated' => $statusCounts['escalated'],
+            'follow_up' => $statusCounts['follow_up'],
+            'pending' => $statusCounts['pending'],
             'sources' => $sourceCounts,
         ];
 

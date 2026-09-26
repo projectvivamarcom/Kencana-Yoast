@@ -121,4 +121,25 @@ class MemberEstimationController extends Controller
             'message' => 'Riwayat estimasi berhasil dihapus.',
         ]);
     }
+
+    /**
+     * Mark an estimation consultation as completed by the member.
+     */
+    public function markCompleted(Request $request, int $id): JsonResponse
+    {
+        $estimation = EstimationHistory::where('user_id', $request->user()->id)
+            ->findOrFail($id);
+
+        $estimation->update([
+            'contact_status' => 'completed',
+            'contacted_at' => now(),
+            'admin_notes' => trim(($estimation->admin_notes ? $estimation->admin_notes . " | " : '') . 'Dikonfirmasi selesai oleh member pada ' . now()->format('d M Y H:i')),
+        ]);
+
+        return response()->json([
+            'status' => 'success',
+            'message' => 'Konsultasi berhasil ditandai selesai.',
+            'data' => $estimation->fresh(),
+        ]);
+    }
 }
