@@ -3,6 +3,7 @@ export interface BautVariant {
   name: string
   type: string
   application: string
+  headType: string
   sizes: string[]
   image: string
   description: string
@@ -79,6 +80,7 @@ export const useBautProduct = () => {
       name: 'Baut SDS Truss (Hex Head)',
       type: 'Self Drilling Screw Hex Flange',
       application: 'Kuda-kuda baja ringan (Truss), web, dan ikatan bracing struktural.',
+      headType: 'Hexagon Flange 8mm',
       sizes: ['#10 x 16 mm', '#10 x 19 mm', '#12 x 20 mm'],
       image: '/assets/pendukung/baut_sds_hex_hd.png',
       description:
@@ -89,6 +91,7 @@ export const useBautProduct = () => {
       name: 'Baut Waferhead (Drywall & Partisi)',
       type: 'Wafer Head Self Drilling Screw',
       application: 'Rangka partisi gypsum, kalsiboard, plafon hollow, dan lembaran tipis.',
+      headType: 'Wafer / Truss Flat Head (Philips PH2)',
       sizes: ['#8 x 13 mm', '#8 x 16 mm', '#8 x 19 mm'],
       image: '/assets/pendukung/baut_waferhead_hd.png',
       description:
@@ -99,6 +102,7 @@ export const useBautProduct = () => {
       name: 'Baut Roofing / Spandek + Karet EPDM',
       type: 'Roofing Screw with Neoprene Washer',
       application: 'Pemasangan genteng metal, seng gelombang, atap spandek, dan dinding cladding.',
+      headType: 'Hex Head 8mm + EPDM Weather Seal',
       sizes: ['#12 x 25 mm', '#12 x 45 mm', '#12 x 50 mm', '#12 x 75 mm'],
       image: '/assets/pendukung/baut_roofing_epdm_hd.png',
       description:
@@ -109,6 +113,7 @@ export const useBautProduct = () => {
       name: 'Dynabolt / Expansion Anchor',
       type: 'Heavy Duty Concrete Anchor',
       application: 'Penjangkaran dudukan bracket tiang baja ringan ke balok beton atau ring balk pondasi.',
+      headType: 'Hex Nut with Expansion Sleeve',
       sizes: ['M8 x 65 mm', 'M10 x 75 mm', 'M12 x 100 mm'],
       image: '/assets/pendukung/baut_hub_card_hd.png',
       description:

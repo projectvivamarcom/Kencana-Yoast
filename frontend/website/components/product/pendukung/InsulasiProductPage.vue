@@ -191,7 +191,13 @@ useHead({
               :key="v.id"
               class="group bg-white rounded-2xl sm:rounded-3xl p-6 sm:p-7 border border-slate-200/90 shadow-xs hover:shadow-md hover:border-red-200 transition-all duration-300 flex flex-col justify-between text-left"
             >
-
+              <!-- Card Header with Badges -->
+              <div class="flex items-center justify-between mb-4">
+                <span class="px-2.5 py-1 rounded-lg bg-red-50 text-red-700 text-xs font-bold border border-red-100 font-mono">
+                  {{ v.badge }}
+                </span>
+                <span class="text-xs text-slate-400 font-medium">Roll {{ v.size }}</span>
+              </div>
 
               <!-- Product Visual (Clean HD photo, prominent sizing, no raster text) -->
               <div class="w-full h-52 sm:h-60 bg-slate-50/70 rounded-2xl mb-4 p-4 flex items-center justify-center overflow-hidden border border-slate-100">
@@ -451,6 +457,14 @@ useHead({
             class="bg-white rounded-2xl sm:rounded-3xl p-6 sm:p-7 border border-slate-200/90 shadow-xs hover:shadow-md hover:border-red-200 transition-all duration-300 flex flex-col justify-between"
           >
             <div>
+              <!-- Badge & Dimension -->
+              <div class="flex items-center justify-between mb-4">
+                <span class="px-2.5 py-1 rounded-lg bg-red-50 text-red-700 text-xs font-bold border border-red-100 font-mono">
+                  {{ v.badge }}
+                </span>
+                <span class="text-xs text-slate-500 font-medium">Roll {{ v.size }}</span>
+              </div>
+
               <!-- Visual Image -->
               <div class="w-full h-48 bg-slate-50/70 rounded-2xl mb-5 p-4 flex items-center justify-center overflow-hidden border border-slate-100">
                 <img

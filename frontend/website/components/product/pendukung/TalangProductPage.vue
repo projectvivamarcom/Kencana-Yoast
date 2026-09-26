@@ -424,7 +424,126 @@ useHead({
           </div>
         </div>
       </section>
+
+      <!-- 8. Aksesori & Penunjang Section -->
+      <section id="Aksesori&Penunjang" class="w-full scroll-mt-28 pt-6 border-t border-slate-200/80">
+        <div class="text-center max-w-xl mx-auto mb-10 space-y-1">
+          <span class="text-[10px] sm:text-xs font-bold uppercase tracking-[0.15em] text-[#B3000B]">
+            KOMPONEN PENUNJANG
+          </span>
+          <h2 class="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
+            Aksesori &amp; Penunjang Talang
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-500 leading-relaxed">
+            Perlengkapan pengencang dan penyegel resmi KENCANA untuk instalasi kokoh dan kedap air.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
+          <div
+            v-for="item in accessories"
+            :key="item.name"
+            class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs hover:shadow-md hover:border-red-200 transition-all flex flex-col justify-between group"
+          >
+            <div class="w-full h-48 bg-slate-50/70 flex items-center justify-center p-4 border-b border-slate-100 overflow-hidden">
+              <img
+                :src="item.image"
+                :alt="item.name"
+                class="max-h-[90%] max-w-[90%] object-contain group-hover:scale-105 transition-transform duration-300"
+                loading="lazy"
+              />
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between space-y-2">
+              <div>
+                <span class="text-[10px] font-bold uppercase tracking-wider text-red-600 block mb-1">
+                  {{ item.subtitle }}
+                </span>
+                <h3 class="text-base font-bold text-slate-900 tracking-tight">
+                  {{ item.name }}
+                </h3>
+                <p class="text-xs text-slate-600 leading-relaxed mt-2">
+                  {{ item.desc }}
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 9. Panduan Instalasi Section -->
+      <section id="Instalasi" class="w-full scroll-mt-28 pt-6 border-t border-slate-200/80">
+        <div class="text-center max-w-xl mx-auto mb-10 space-y-1">
+          <span class="text-[10px] sm:text-xs font-bold uppercase tracking-[0.15em] text-[#B3000B]">
+            PETUNJUK APLIKATOR
+          </span>
+          <h2 class="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
+            Panduan &amp; Tahapan Instalasi
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-500 leading-relaxed">
+            Tahapan pemasangan standar aplikator KENCANA untuk menjamin kelancaran aliran air dan ketahanan sambungan talang.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div
+            v-for="tip in installationTips"
+            :key="tip.step"
+            class="bg-white rounded-2xl p-6 border border-slate-200 shadow-xs flex flex-col justify-between"
+          >
+            <div>
+              <span class="text-3xl font-black text-[#E3000F]/30 block mb-3 font-mono">
+                {{ tip.step }}
+              </span>
+              <h3 class="text-sm sm:text-base font-bold text-slate-900 mb-2">
+                {{ tip.title }}
+              </h3>
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                {{ tip.description }}
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Safety Callout in Pure HTML Code -->
+        <div class="mt-8 p-4 rounded-xl bg-amber-50 border border-amber-200/80 flex items-start gap-3 max-w-3xl mx-auto">
+          <ShieldAlert class="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
+          <p class="text-xs text-amber-800 leading-relaxed">
+            <strong>Peringatan Teknis:</strong> Pastikan sealant netral diaplikasikan secara merata di setiap sambungan modul talang dan kencangkan dengan sekrup SDS berpelindung karet EPDM untuk mencegah kebocoran saat hujan deras.
+          </p>
+        </div>
+      </section>
     </main>
+
+    <!-- 10. Konsultasi CTA Section -->
+    <section class="py-14 sm:py-20 bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 text-white relative overflow-hidden mt-16">
+      <div class="absolute inset-0 opacity-10 bg-[radial-gradient(#e2e8f0_1px,transparent_1px)] [background-size:16px_16px]"></div>
+      <div class="max-w-[1246px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center space-y-6">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider text-red-400 bg-red-950/60 border border-red-800/60">
+          KONSULTASI TEKNIS &amp; PEMESANAN
+        </span>
+        <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight max-w-2xl mx-auto">
+          Butuh Talang System SNI untuk Proyek Anda?
+        </h2>
+        <p class="text-sm sm:text-base text-slate-300 max-w-xl mx-auto leading-relaxed">
+          Tim spesialis teknis KENCANA siap membantu perhitungan volume modul talang, kemiringan pipa downpipe, serta penawaran distributor resmi terbaik.
+        </p>
+        <div class="pt-2 flex flex-col sm:flex-row items-center justify-center gap-4">
+          <NuxtLink
+            to="/contact"
+            class="w-full sm:w-auto inline-flex items-center justify-center px-8 py-3.5 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-sm shadow-lg shadow-red-600/30 transition-all hover:scale-105 active:scale-95"
+          >
+            Hubungi Spesialis Teknis
+          </NuxtLink>
+          <NuxtLink
+            to="/kalkulator-kencana"
+            class="w-full sm:w-auto inline-flex items-center justify-center px-8 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-sm border border-white/20 backdrop-blur-xs transition-all hover:scale-105 active:scale-95"
+          >
+            Hitung di Kalkulator
+          </NuxtLink>
+        </div>
+      </div>
+    </section>
+
     <!-- 11. Technical Drawing Modal Lightbox -->
     <TechnicalDrawingModal
       :is-open="isTechnicalDrawingOpen"
