@@ -29,9 +29,14 @@ import {
   AlertCircle
 } from 'lucide-vue-next'
 import { useMemberAuth } from '~/composables/useMemberAuth'
+import { useCareerProfile } from '~/composables/useCareerProfile'
 
 const { jobs } = useCareers()
 const { isLoggedIn, user: memberUser, openAuthModal, submitCareerApplication } = useMemberAuth()
+const { profile, fetchProfile } = useCareerProfile()
+
+const isIncompleteModalOpen = ref(false)
+const incompleteItemsList = ref<string[]>([])
 
 // Filter and Search State
 const searchQuery = ref('')
@@ -301,30 +306,49 @@ const formState = reactive({
   agreed: false
 })
 
-const openJobModal = (job: JobOpening) => {
+const openJobModal = async (job: JobOpening) => {
   if (!isLoggedIn.value) {
     openAuthModal({
       mode: 'login',
       title: 'Masuk untuk Mengajukan Lamaran',
       subtitle: `Silakan masuk atau daftar akun KENCANA terlebih dahulu untuk melamar posisi "${job.title}". Data profil Anda akan otomatis terisi.`,
-      onSuccess: () => {
-        proceedOpenJobModal(job)
+      onSuccess: async () => {
+        await proceedOpenJobModal(job)
       }
     })
     return
   }
-  proceedOpenJobModal(job)
+  await proceedOpenJobModal(job)
 }
 
-const proceedOpenJobModal = (job: JobOpening) => {
+const proceedOpenJobModal = async (job: JobOpening) => {
+  if (!profile.value) {
+    await fetchProfile()
+  }
+
+  // Check if profile is incomplete
+  if (profile.value && (!profile.value.is_eligible_to_apply || (profile.value.incomplete_sections && profile.value.incomplete_sections.length > 0))) {
+    incompleteItemsList.value = profile.value.incomplete_sections || [
+      'Data Diri',
+      'Data Diri -> Foto Profil',
+      'Data Pendidikan',
+      'Data Hubungan Keluarga',
+      'Data Pengalaman',
+      'Data Kesehatan',
+      'Informasi Tambahan (Waktu Bergabung, Riwayat Bekerja, Riwayat Proses, Referensi, CV, Ijazah & Transkrip)'
+    ]
+    isIncompleteModalOpen.value = true
+    return
+  }
+
   activeJob.value = job
   isModalOpen.value = true
   submitSuccess.value = false
-  formState.fullName = memberUser.value?.name || ''
+  formState.fullName = memberUser.value?.name || profile.value?.personal_data?.full_name || ''
   formState.email = memberUser.value?.email || ''
-  formState.phone = memberUser.value?.phone || ''
-  formState.bio = ''
-  formState.cvFileName = ''
+  formState.phone = memberUser.value?.phone || profile.value?.personal_data?.phone || ''
+  formState.bio = profile.value?.personal_data?.description || ''
+  formState.cvFileName = profile.value?.additional_info?.cv_filename || ''
   cvFileRaw.value = null
   formState.agreed = false
 }
@@ -380,8 +404,17 @@ onUnmounted(() => {
 const handleFileUpload = (e: Event) => {
   const target = e.target as HTMLInputElement
   if (target.files && target.files[0]) {
-    cvFileRaw.value = target.files[0]
-    formState.cvFileName = target.files[0].name
+    const file = target.files[0]
+    if (file.size > 2 * 1024 * 1024) {
+      alert('Ukuran berkas CV maksimal 2MB.')
+      target.value = ''
+      cvFileRaw.value = null
+      formState.cvFileName = ''
+      return
+    }
+    cvFileRaw.value = file
+    const safeName = formState.fullName ? formState.fullName.trim() : (profile.value?.personal_data?.full_name || 'Pelamar')
+    formState.cvFileName = `CV - ${safeName}.pdf`
   } else {
     cvFileRaw.value = null
     formState.cvFileName = ''
@@ -407,7 +440,13 @@ const submitApplication = async () => {
   if (res.success) {
     submitSuccess.value = true
   } else {
-    alert(res.message || 'Gagal mengirimkan lamaran. Silakan periksa kembali berkas Anda.')
+    if (res.incomplete_sections && res.incomplete_sections.length > 0) {
+      isModalOpen.value = false
+      incompleteItemsList.value = res.incomplete_sections
+      isIncompleteModalOpen.value = true
+    } else {
+      alert(res.message || 'Gagal mengirimkan lamaran. Silakan periksa kembali berkas Anda.')
+    }
   }
 }
 
@@ -1092,7 +1131,7 @@ useSeoMeta({
                       />
                       <UploadCloud class="w-5 h-5 text-slate-400 group-hover:text-red-500 group-hover:scale-110 transition-all mx-auto mb-1" />
                       <p class="text-xs text-slate-600 font-medium">
-                        {{ formState.cvFileName || 'Klik untuk memilih berkas CV (Maksimal 5MB)' }}
+                        {{ formState.cvFileName || 'Klik untuk memilih berkas CV (Maksimal 2MB)' }}
                       </p>
                     </div>
                   </div>
@@ -1129,6 +1168,9 @@ useSeoMeta({
         </div>
       </div>
     </Transition>
+
+    <!-- Modal Peringatan Data Belum Lengkap -->
+    <CareerIncompleteModal v-model="isIncompleteModalOpen" :items="incompleteItemsList" />
   </div>
 </template>
 

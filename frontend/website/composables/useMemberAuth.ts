@@ -62,25 +62,6 @@ export const useMemberAuth = () => {
   const config = useRuntimeConfig()
   const apiBase = config.public?.apiBase || 'http://127.0.0.1:8080'
 
-  // Initialize from localStorage if on client
-  const initAuth = () => {
-    if (process.client && !isInitialized.value) {
-      isInitialized.value = true
-      const savedToken = localStorage.getItem('kencana_member_token')
-      const savedUser = localStorage.getItem('kencana_member_user')
-      if (savedToken && savedUser) {
-        try {
-          token.value = savedToken
-          user.value = JSON.parse(savedUser)
-          // Silently refresh profile in background
-          fetchProfile().catch(() => {})
-        } catch {
-          logout()
-        }
-      }
-    }
-  }
-
   const isLoggedIn = computed(() => !!token.value && !!user.value)
 
   /**
@@ -422,7 +403,12 @@ export const useMemberAuth = () => {
       }
       return { success: false, message: 'Gagal mengirim lamaran.' }
     } catch (err: any) {
-      return { success: false, message: err.data?.message || 'Gagal mengirim lamaran.', errors: err.data?.errors }
+      return {
+        success: false,
+        message: err.data?.message || 'Gagal mengirim lamaran.',
+        errors: err.data?.errors,
+        incomplete_sections: err.data?.incomplete_sections,
+      }
     }
   }
 
@@ -447,10 +433,40 @@ export const useMemberAuth = () => {
     }
   }
 
+  // Initialize from localStorage if on client
+  const initAuth = () => {
+    if (process.client && !isInitialized.value) {
+      isInitialized.value = true
+      const savedToken = localStorage.getItem('kencana_member_token')
+      const savedUser = localStorage.getItem('kencana_member_user')
+      if (savedToken && savedUser) {
+        try {
+          token.value = savedToken
+          user.value = JSON.parse(savedUser)
+          // Silently refresh profile in background
+          fetchProfile().catch(() => {})
+        } catch {
+          token.value = null
+          user.value = null
+          if (process.client) {
+            localStorage.removeItem('kencana_member_token')
+            localStorage.removeItem('kencana_member_user')
+          }
+        }
+      }
+    }
+  }
+
+  // Auto-initialize on client immediately whenever composable is called
+  if (process.client && !isInitialized.value) {
+    initAuth()
+  }
+
   return {
     user,
     token,
     isLoggedIn,
+    isInitialized,
     isAuthModalOpen,
     authModalMode,
     authModalTitle,

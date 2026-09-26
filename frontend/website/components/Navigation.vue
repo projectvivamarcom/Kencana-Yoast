@@ -41,7 +41,7 @@ const toggleDropdown = (name: string) => {
   activeDropdown.value = activeDropdown.value === name ? null : name
 }
 
-const perusahaanItems = [
+const perusahaanItems: Array<{ name: string; href: string; external?: boolean }> = [
   { name: 'Sejarah Singkat', href: '/about#sejarah' },
   { name: 'Visi & Misi', href: '/about#visi-misi' },
   { name: 'Keunggulan Produk', href: '/about#keunggulan' },

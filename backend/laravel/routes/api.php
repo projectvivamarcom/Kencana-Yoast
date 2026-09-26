@@ -282,10 +282,85 @@ Route::prefix('v1')->group(function () {
             Route::delete('/estimations/{id}', [\App\Http\Controllers\Api\MemberEstimationController::class, 'destroy']);
             Route::patch('/estimations/{id}/mark-completed', [\App\Http\Controllers\Api\MemberEstimationController::class, 'markCompleted']);
 
-            // Career Applications
+            // Career Applications (Riwayat Lamaran)
             Route::get('/applications', [\App\Http\Controllers\Api\MemberCareerController::class, 'index']);
             Route::post('/applications', [\App\Http\Controllers\Api\MemberCareerController::class, 'store']);
+            Route::get('/applications/{id}', [\App\Http\Controllers\Api\MemberCareerController::class, 'show']);
+
+            // Career Profile — Root
+            Route::get('/career-profile', [\App\Http\Controllers\Api\MemberCareerProfileController::class, 'show']);
+            Route::post('/career-profile/toggle-open-to-work', [\App\Http\Controllers\Api\MemberCareerProfileController::class, 'toggleOpenToWork']);
+            Route::post('/career-profile/toggle-fresh-graduate', [\App\Http\Controllers\Api\MemberCareerProfileController::class, 'toggleFreshGraduate']);
+            Route::post('/career-profile/photo', [\App\Http\Controllers\Api\MemberCareerProfileController::class, 'uploadPhoto']);
+            Route::delete('/career-profile/photo', [\App\Http\Controllers\Api\MemberCareerProfileController::class, 'deletePhoto']);
+
+            // Section 1: Data Diri
+            Route::post('/career-profile/personal', [\App\Http\Controllers\Api\MemberCareerProfileController::class, 'savePersonalData']);
+
+            // Section 2: Pendidikan
+            Route::get('/career-profile/educations', [\App\Http\Controllers\Api\MemberCareerProfileController::class, 'listEducations']);
+            Route::post('/career-profile/educations', [\App\Http\Controllers\Api\MemberCareerProfileController::class, 'storeEducation']);
+            Route::put('/career-profile/educations/{id}', [\App\Http\Controllers\Api\MemberCareerProfileController::class, 'updateEducation']);
+            Route::delete('/career-profile/educations/{id}', [\App\Http\Controllers\Api\MemberCareerProfileController::class, 'destroyEducation']);
+
+            // Section 3: Pengalaman
+            Route::get('/career-profile/experiences', [\App\Http\Controllers\Api\MemberCareerProfileController::class, 'listExperiences']);
+            Route::post('/career-profile/experiences', [\App\Http\Controllers\Api\MemberCareerProfileController::class, 'storeExperience']);
+            Route::put('/career-profile/experiences/{id}', [\App\Http\Controllers\Api\MemberCareerProfileController::class, 'updateExperience']);
+            Route::delete('/career-profile/experiences/{id}', [\App\Http\Controllers\Api\MemberCareerProfileController::class, 'destroyExperience']);
+
+            // Section 4: Kompetensi
+            Route::get('/career-profile/competencies', [\App\Http\Controllers\Api\MemberCareerProfileController::class, 'listCompetencies']);
+            Route::post('/career-profile/competencies', [\App\Http\Controllers\Api\MemberCareerProfileController::class, 'storeCompetency']);
+            Route::put('/career-profile/competencies/{id}', [\App\Http\Controllers\Api\MemberCareerProfileController::class, 'updateCompetency']);
+            Route::delete('/career-profile/competencies/{id}', [\App\Http\Controllers\Api\MemberCareerProfileController::class, 'destroyCompetency']);
+
+            // Section 5: Keluarga
+            Route::get('/career-profile/families', [\App\Http\Controllers\Api\MemberCareerProfileController::class, 'listFamilies']);
+            Route::post('/career-profile/families', [\App\Http\Controllers\Api\MemberCareerProfileController::class, 'storeFamily']);
+            Route::put('/career-profile/families/{id}', [\App\Http\Controllers\Api\MemberCareerProfileController::class, 'updateFamily']);
+            Route::delete('/career-profile/families/{id}', [\App\Http\Controllers\Api\MemberCareerProfileController::class, 'destroyFamily']);
+
+            // Section 6: Screening Kesehatan
+            Route::post('/career-profile/health', [\App\Http\Controllers\Api\MemberCareerProfileController::class, 'saveHealthScreening']);
+
+            // Section 7: Info Tambahan & Upload CV
+            Route::post('/career-profile/additional', [\App\Http\Controllers\Api\MemberCareerProfileController::class, 'saveAdditionalInfo']);
         });
     });
+
+    // ==========================================
+    // Admin Career Endpoints
+    // ==========================================
+    Route::middleware('auth:sanctum')->prefix('admin/careers')->group(function () {
+        Route::get('/stats', [\App\Http\Controllers\Api\AdminCareerController::class, 'dashboardStats']);
+
+        // Job Postings CRUD
+        Route::get('/jobs', [\App\Http\Controllers\Api\AdminCareerController::class, 'indexJobs']);
+        Route::post('/jobs', [\App\Http\Controllers\Api\AdminCareerController::class, 'storeJob']);
+        Route::get('/jobs/{id}', [\App\Http\Controllers\Api\AdminCareerController::class, 'showJob']);
+        Route::put('/jobs/{id}', [\App\Http\Controllers\Api\AdminCareerController::class, 'updateJob']);
+        Route::delete('/jobs/{id}', [\App\Http\Controllers\Api\AdminCareerController::class, 'destroyJob']);
+
+        // Applications Management
+        Route::get('/applications', [\App\Http\Controllers\Api\AdminCareerController::class, 'indexApplications']);
+        Route::get('/applications/{id}', [\App\Http\Controllers\Api\AdminCareerController::class, 'showApplication']);
+        Route::patch('/applications/{id}/status', [\App\Http\Controllers\Api\AdminCareerController::class, 'updateStatus']);
+        Route::post('/applications/{id}/schedule-interview', [\App\Http\Controllers\Api\AdminCareerController::class, 'scheduleInterview']);
+    });
+
+    // Public job listings (no auth — Nuxt frontend /karir page)
+    Route::get('/public/jobs', function () {
+        $jobs = \App\Models\JobPosting::open()
+            ->latest()
+            ->get(['id', 'title', 'department', 'location', 'type', 'salary_range', 'deadline', 'created_at']);
+        return response()->json(['status' => 'success', 'data' => $jobs]);
+    });
+
+    Route::get('/public/jobs/{id}', function ($id) {
+        $job = \App\Models\JobPosting::where('status', 'open')->findOrFail($id);
+        return response()->json(['status' => 'success', 'data' => $job]);
+    });
 });
+
 

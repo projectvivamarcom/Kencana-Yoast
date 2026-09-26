@@ -1,4 +1,5 @@
 <script setup lang="ts">
+<script setup lang="ts">
 import { ref, computed, onMounted, watch, nextTick } from 'vue'
 import {
   Building2,

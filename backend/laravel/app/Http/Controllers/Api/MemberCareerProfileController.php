@@ -1,0 +1,742 @@
+<?php
+
+namespace App\Http\Controllers\Api;
+
+use App\Http\Controllers\Controller;
+use App\Models\CareerAdditionalInfo;
+use App\Models\CareerCompetency;
+use App\Models\CareerEducation;
+use App\Models\CareerExperience;
+use App\Models\CareerFamily;
+use App\Models\CareerHealthScreening;
+use App\Models\CareerPersonalData;
+use App\Models\CareerProfile;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\Validator;
+
+/**
+ * MemberCareerProfileController
+ *
+ * Handles all career profile management for authenticated members.
+ * Routes: /api/v1/member/career-profile/*
+ */
+class MemberCareerProfileController extends Controller
+{
+    // ─── GET: Full Profile ────────────────────────────────────
+
+    /**
+     * Get the authenticated user's complete career profile.
+     */
+    public function show(Request $request): JsonResponse
+    {
+        $user = $request->user();
+        $profile = CareerProfile::with([
+            'personalData',
+            'educations',
+            'experiences',
+            'competencies',
+            'families',
+            'healthScreening',
+            'additionalInfo',
+        ])->where('user_id', $user->id)->first();
+
+        if (!$profile) {
+            return response()->json([
+                'status'  => 'success',
+                'data'    => null,
+                'message' => 'Profil karir belum dibuat.',
+            ]);
+        }
+
+        return response()->json([
+            'status' => 'success',
+            'data'   => $this->formatProfile($profile),
+        ]);
+    }
+
+    // ─── SECTION 1: Data Diri ─────────────────────────────────
+
+    public function savePersonalData(Request $request): JsonResponse
+    {
+        $validator = Validator::make($request->all(), [
+            'full_name'      => ['required', 'string', 'max:150'],
+            'nik'            => ['nullable', 'string', 'size:16'],
+            'birth_date'     => ['nullable', 'date'],
+            'birth_place'    => ['nullable', 'string', 'max:100'],
+            'gender'         => ['nullable', 'in:male,female'],
+            'religion'       => ['nullable', 'string', 'max:30'],
+            'marital_status' => ['nullable', 'string', 'max:30'],
+            'blood_type'     => ['nullable', 'string', 'max:5'],
+            'nationality'    => ['nullable', 'string', 'max:30'],
+            'height_cm'      => ['nullable', 'integer', 'min:50', 'max:300'],
+            'weight_kg'      => ['nullable', 'integer', 'min:20', 'max:500'],
+            'address'        => ['nullable', 'string'],
+            'village'        => ['nullable', 'string', 'max:100'],
+            'district'       => ['nullable', 'string', 'max:100'],
+            'city'           => ['nullable', 'string', 'max:100'],
+            'province'       => ['nullable', 'string', 'max:100'],
+            'postal_code'    => ['nullable', 'string', 'max:10'],
+            'phone'          => ['nullable', 'string', 'max:30'],
+            'vehicles'       => ['nullable', 'array'],
+            'sim_types'      => ['nullable', 'array'],
+            'description'            => ['nullable', 'string', 'max:500'],
+            'linkedin_url'           => ['nullable', 'string', 'max:255'],
+            'social_media'           => ['nullable', 'array'],
+            'social_media.instagram' => ['nullable', 'string', 'max:100'],
+            'social_media.linkedin'  => ['nullable', 'string', 'max:100'],
+            'social_media.facebook'  => ['nullable', 'string', 'max:100'],
+            'social_media.tiktok'    => ['nullable', 'string', 'max:100'],
+        ]);
+
+        if ($validator->fails()) {
+            return response()->json(['status' => 'error', 'errors' => $validator->errors()], 422);
+        }
+
+        $profile = $this->ensureProfile($request->user());
+
+        CareerPersonalData::updateOrCreate(
+            ['career_profile_id' => $profile->id],
+            $validator->validated()
+        );
+
+        // Sync CV and Ijazah filenames if existing
+        $safeName = trim(preg_replace('/[^\w\s-]/u', '', $request->input('full_name'))) ?: 'Pelamar';
+        $additionalInfo = CareerAdditionalInfo::where('career_profile_id', $profile->id)->first();
+        if ($additionalInfo) {
+            $updates = [];
+            if ($additionalInfo->cv_path) {
+                $updates['cv_filename'] = "CV - {$safeName}.pdf";
+            }
+            if ($additionalInfo->ijazah_path) {
+                $updates['ijazah_filename'] = "Ijazah - {$safeName}.pdf";
+            }
+            if (!empty($updates)) {
+                $additionalInfo->update($updates);
+            }
+        }
+
+        $profile->recalculateCompletion();
+
+        return response()->json([
+            'status'  => 'success',
+            'message' => 'Data Diri berhasil disimpan.',
+            'data'    => ['completion_pct' => $profile->fresh()->completion_pct],
+        ]);
+    }
+
+    public function uploadPhoto(Request $request): JsonResponse
+    {
+        $request->validate([
+            'photo' => ['required', 'image', 'mimes:jpg,jpeg,png', 'max:2048'],
+        ]);
+
+        $profile = $this->ensureProfile($request->user());
+
+        // Delete old photo
+        if ($profile->photo_path) {
+            Storage::disk('public')->delete(str_replace('/storage/', '', $profile->photo_path));
+        }
+
+        $path = $request->file('photo')->store('career/photos', 'public');
+        $profile->update(['photo_path' => '/storage/' . $path]);
+
+        $fullUrl = url($profile->photo_path);
+
+        return response()->json([
+            'status'     => 'success',
+            'message'    => 'Foto profil berhasil diupload.',
+            'photo_path' => $fullUrl,
+        ]);
+    }
+
+    public function deletePhoto(Request $request): JsonResponse
+    {
+        $profile = $this->ensureProfile($request->user());
+
+        if ($profile->photo_path) {
+            Storage::disk('public')->delete(str_replace('/storage/', '', $profile->photo_path));
+            $profile->update(['photo_path' => null]);
+        }
+
+        return response()->json([
+            'status'  => 'success',
+            'message' => 'Foto profil berhasil dihapus.',
+        ]);
+    }
+
+    // ─── SECTION 2: Pendidikan ────────────────────────────────
+
+    public function listEducations(Request $request): JsonResponse
+    {
+        $profile = $this->ensureProfile($request->user());
+        return response()->json([
+            'status' => 'success',
+            'data'   => $profile->educations,
+        ]);
+    }
+
+    public function storeEducation(Request $request): JsonResponse
+    {
+        $validator = Validator::make($request->all(), [
+            'level'            => ['required', 'string', 'max:20'],
+            'institution_name' => ['required', 'string', 'max:200'],
+            'major'            => ['nullable', 'string', 'max:150'],
+            'start_year'       => ['nullable', 'integer', 'min:1970', 'max:' . date('Y')],
+            'end_year'         => ['nullable', 'integer', 'min:1970', 'max:' . (date('Y') + 5)],
+            'is_current'       => ['boolean'],
+            'gpa'              => ['nullable', 'numeric', 'min:0', 'max:4'],
+            'gpa_max'          => ['nullable', 'numeric', 'min:0', 'max:4'],
+            'achievement'      => ['nullable', 'string', 'max:255'],
+        ]);
+
+        if ($validator->fails()) {
+            return response()->json(['status' => 'error', 'errors' => $validator->errors()], 422);
+        }
+
+        $profile   = $this->ensureProfile($request->user());
+        $education = CareerEducation::create(array_merge(
+            $validator->validated(),
+            ['career_profile_id' => $profile->id]
+        ));
+
+        $profile->recalculateCompletion();
+
+        return response()->json(['status' => 'success', 'message' => 'Pendidikan berhasil ditambahkan.', 'data' => $education], 201);
+    }
+
+    public function updateEducation(Request $request, int $id): JsonResponse
+    {
+        $education = $this->findOwned(CareerEducation::class, $id, $request->user());
+
+        $validator = Validator::make($request->all(), [
+            'level'            => ['required', 'string', 'max:20'],
+            'institution_name' => ['required', 'string', 'max:200'],
+            'major'            => ['nullable', 'string', 'max:150'],
+            'start_year'       => ['nullable', 'integer'],
+            'end_year'         => ['nullable', 'integer'],
+            'is_current'       => ['boolean'],
+            'gpa'              => ['nullable', 'numeric', 'min:0', 'max:4'],
+            'gpa_max'          => ['nullable', 'numeric', 'min:0', 'max:4'],
+            'achievement'      => ['nullable', 'string', 'max:255'],
+        ]);
+
+        if ($validator->fails()) {
+            return response()->json(['status' => 'error', 'errors' => $validator->errors()], 422);
+        }
+
+        $education->update($validator->validated());
+
+        return response()->json(['status' => 'success', 'message' => 'Pendidikan berhasil diperbarui.', 'data' => $education]);
+    }
+
+    public function destroyEducation(Request $request, int $id): JsonResponse
+    {
+        $education = $this->findOwned(CareerEducation::class, $id, $request->user());
+        $education->delete();
+        $education->careerProfile->recalculateCompletion();
+
+        return response()->json(['status' => 'success', 'message' => 'Pendidikan berhasil dihapus.']);
+    }
+
+    // ─── SECTION 3: Pengalaman ────────────────────────────────
+
+    public function listExperiences(Request $request): JsonResponse
+    {
+        $profile = $this->ensureProfile($request->user());
+        return response()->json([
+            'status' => 'success',
+            'data'   => [
+                'work'         => $profile->experiences()->where('type', 'work')->get(),
+                'organization' => $profile->experiences()->where('type', 'organization')->get(),
+            ],
+        ]);
+    }
+
+    public function storeExperience(Request $request): JsonResponse
+    {
+        $validator = Validator::make($request->all(), [
+            'type'              => ['required', 'in:work,organization'],
+            'company_name'      => ['required', 'string', 'max:200'],
+            'position'          => ['required', 'string', 'max:150'],
+            'employment_type'   => ['nullable', 'string', 'max:30'],
+            'industry'          => ['nullable', 'string', 'max:100'],
+            'start_date'        => ['nullable', 'date'],
+            'end_date'          => ['nullable', 'date', 'after_or_equal:start_date'],
+            'is_current'        => ['boolean'],
+            'description'       => ['nullable', 'string'],
+            'leave_reason'      => ['nullable', 'string', 'max:255'],
+            'last_salary'       => ['nullable', 'integer', 'min:0'],
+            'salary_type'       => ['nullable', 'string', 'max:30'],
+            'reference'         => ['nullable', 'array'],
+            'reference.name'    => ['nullable', 'string', 'max:150'],
+            'reference.phone'   => ['nullable', 'string', 'max:30'],
+            'reference.position'=> ['nullable', 'string', 'max:100'],
+            'is_fresh_graduate' => ['boolean'],
+        ]);
+
+        if ($validator->fails()) {
+            return response()->json(['status' => 'error', 'errors' => $validator->errors()], 422);
+        }
+
+        $profile    = $this->ensureProfile($request->user());
+        $experience = CareerExperience::create(array_merge(
+            $validator->validated(),
+            ['career_profile_id' => $profile->id]
+        ));
+
+        $profile->recalculateCompletion();
+
+        return response()->json(['status' => 'success', 'message' => 'Pengalaman berhasil ditambahkan.', 'data' => $experience], 201);
+    }
+
+    public function updateExperience(Request $request, int $id): JsonResponse
+    {
+        $experience = $this->findOwned(CareerExperience::class, $id, $request->user());
+
+        $validator = Validator::make($request->all(), [
+            'type'              => ['required', 'in:work,organization'],
+            'company_name'      => ['required', 'string', 'max:200'],
+            'position'          => ['required', 'string', 'max:150'],
+            'employment_type'   => ['nullable', 'string', 'max:30'],
+            'industry'          => ['nullable', 'string', 'max:100'],
+            'start_date'        => ['nullable', 'date'],
+            'end_date'          => ['nullable', 'date'],
+            'is_current'        => ['boolean'],
+            'description'       => ['nullable', 'string'],
+            'leave_reason'      => ['nullable', 'string', 'max:255'],
+            'last_salary'       => ['nullable', 'integer'],
+            'salary_type'       => ['nullable', 'string', 'max:30'],
+            'reference'         => ['nullable', 'array'],
+            'is_fresh_graduate' => ['boolean'],
+        ]);
+
+        if ($validator->fails()) {
+            return response()->json(['status' => 'error', 'errors' => $validator->errors()], 422);
+        }
+
+        $experience->update($validator->validated());
+
+        return response()->json(['status' => 'success', 'message' => 'Pengalaman berhasil diperbarui.', 'data' => $experience]);
+    }
+
+    public function destroyExperience(Request $request, int $id): JsonResponse
+    {
+        $experience = $this->findOwned(CareerExperience::class, $id, $request->user());
+        $experience->delete();
+        $experience->careerProfile->recalculateCompletion();
+
+        return response()->json(['status' => 'success', 'message' => 'Pengalaman berhasil dihapus.']);
+    }
+
+    // ─── SECTION 4: Kompetensi ────────────────────────────────
+
+    public function listCompetencies(Request $request): JsonResponse
+    {
+        $profile = $this->ensureProfile($request->user());
+        return response()->json([
+            'status' => 'success',
+            'data'   => [
+                'skill'         => $profile->competencies()->where('type', 'skill')->get(),
+                'language'      => $profile->competencies()->where('type', 'language')->get(),
+                'software'      => $profile->competencies()->where('type', 'software')->get(),
+                'certification' => $profile->competencies()->where('type', 'certification')->get(),
+            ],
+        ]);
+    }
+
+    public function storeCompetency(Request $request): JsonResponse
+    {
+        $validator = Validator::make($request->all(), [
+            'type'           => ['required', 'in:skill,language,software,certification'],
+            'name'           => ['required', 'string', 'max:150'],
+            'level'          => ['nullable', 'integer', 'min:1', 'max:5'],
+            'speaking_level' => ['nullable', 'string', 'in:passive,active,very_active'],
+            'writing_level'  => ['nullable', 'string', 'in:passive,active,very_active'],
+            'issuer'         => ['nullable', 'string', 'max:150'],
+            'issued_date'    => ['nullable', 'date'],
+            'expiry_date'    => ['nullable', 'date'],
+            'no_expiry'      => ['boolean'],
+            'certificate_no' => ['nullable', 'string', 'max:100'],
+        ]);
+
+        if ($validator->fails()) {
+            return response()->json(['status' => 'error', 'errors' => $validator->errors()], 422);
+        }
+
+        $profile    = $this->ensureProfile($request->user());
+        $competency = CareerCompetency::create(array_merge(
+            $validator->validated(),
+            ['career_profile_id' => $profile->id]
+        ));
+
+        $profile->recalculateCompletion();
+
+        return response()->json(['status' => 'success', 'message' => 'Kompetensi berhasil ditambahkan.', 'data' => $competency], 201);
+    }
+
+    public function updateCompetency(Request $request, int $id): JsonResponse
+    {
+        $competency = $this->findOwned(CareerCompetency::class, $id, $request->user());
+
+        $validator = Validator::make($request->all(), [
+            'type'           => ['required', 'in:skill,language,software,certification'],
+            'name'           => ['required', 'string', 'max:150'],
+            'level'          => ['nullable', 'integer', 'min:1', 'max:5'],
+            'speaking_level' => ['nullable', 'string'],
+            'writing_level'  => ['nullable', 'string'],
+            'issuer'         => ['nullable', 'string', 'max:150'],
+            'issued_date'    => ['nullable', 'date'],
+            'expiry_date'    => ['nullable', 'date'],
+            'no_expiry'      => ['boolean'],
+            'certificate_no' => ['nullable', 'string', 'max:100'],
+        ]);
+
+        if ($validator->fails()) {
+            return response()->json(['status' => 'error', 'errors' => $validator->errors()], 422);
+        }
+
+        $competency->update($validator->validated());
+
+        return response()->json(['status' => 'success', 'message' => 'Kompetensi berhasil diperbarui.', 'data' => $competency]);
+    }
+
+    public function destroyCompetency(Request $request, int $id): JsonResponse
+    {
+        $competency = $this->findOwned(CareerCompetency::class, $id, $request->user());
+        $competency->delete();
+        $competency->careerProfile->recalculateCompletion();
+
+        return response()->json(['status' => 'success', 'message' => 'Kompetensi berhasil dihapus.']);
+    }
+
+    // ─── SECTION 5: Keluarga ─────────────────────────────────
+
+    public function listFamilies(Request $request): JsonResponse
+    {
+        $profile = $this->ensureProfile($request->user());
+        return response()->json(['status' => 'success', 'data' => $profile->families]);
+    }
+
+    public function storeFamily(Request $request): JsonResponse
+    {
+        $validator = Validator::make($request->all(), [
+            'relation'             => ['required', 'string', 'max:30'],
+            'name'                 => ['required', 'string', 'max:150'],
+            'birth_date'           => ['nullable', 'date'],
+            'occupation'           => ['nullable', 'string', 'max:100'],
+            'phone'                => ['nullable', 'string', 'max:30'],
+            'address'              => ['nullable', 'string', 'max:255'],
+            'is_emergency_contact' => ['boolean'],
+            'works_at_kmb'         => ['boolean'],
+            'kmb_position'         => ['nullable', 'string', 'max:150'],
+        ]);
+
+        if ($validator->fails()) {
+            return response()->json(['status' => 'error', 'errors' => $validator->errors()], 422);
+        }
+
+        $profile = $this->ensureProfile($request->user());
+        $family  = CareerFamily::create(array_merge(
+            $validator->validated(),
+            ['career_profile_id' => $profile->id]
+        ));
+
+        $profile->recalculateCompletion();
+
+        return response()->json(['status' => 'success', 'message' => 'Data keluarga berhasil ditambahkan.', 'data' => $family], 201);
+    }
+
+    public function updateFamily(Request $request, int $id): JsonResponse
+    {
+        $family = $this->findOwned(CareerFamily::class, $id, $request->user());
+
+        $validator = Validator::make($request->all(), [
+            'relation'             => ['required', 'string', 'max:30'],
+            'name'                 => ['required', 'string', 'max:150'],
+            'birth_date'           => ['nullable', 'date'],
+            'occupation'           => ['nullable', 'string', 'max:100'],
+            'phone'                => ['nullable', 'string', 'max:30'],
+            'address'              => ['nullable', 'string', 'max:255'],
+            'is_emergency_contact' => ['boolean'],
+            'works_at_kmb'         => ['boolean'],
+            'kmb_position'         => ['nullable', 'string', 'max:150'],
+        ]);
+
+        if ($validator->fails()) {
+            return response()->json(['status' => 'error', 'errors' => $validator->errors()], 422);
+        }
+
+        $family->update($validator->validated());
+
+        return response()->json(['status' => 'success', 'message' => 'Data keluarga berhasil diperbarui.', 'data' => $family]);
+    }
+
+    public function destroyFamily(Request $request, int $id): JsonResponse
+    {
+        $family = $this->findOwned(CareerFamily::class, $id, $request->user());
+        $family->delete();
+        $family->careerProfile->recalculateCompletion();
+
+        return response()->json(['status' => 'success', 'message' => 'Data keluarga berhasil dihapus.']);
+    }
+
+    // ─── SECTION 6: Kesehatan ─────────────────────────────────
+
+    public function saveHealthScreening(Request $request): JsonResponse
+    {
+        $profile   = $this->ensureProfile($request->user());
+        $validated = $request->only([
+            'blood_pressure', 'stroke', 'lung_disease', 'liver_gallbladder',
+            'kidney_disease', 'bone_disorder', 'skin_disease', 'hemorrhoid_prostate',
+            'mental_disorder', 'substance_abuse', 'blood_disorder', 'vertigo_headache',
+            'heart_disease', 'diabetes', 'digestive_disorder', 'epilepsy_nerve',
+            'tumor_growth', 'severe_injury', 'reproductive_disorder',
+            'vision_left', 'vision_right', 'hearing_left', 'hearing_right',
+            'uses_glasses', 'color_blind', 'physical_disability', 'disability_detail',
+            'surgery_history', 'surgery_detail', 'allergy', 'allergy_detail',
+            'additional_notes', 'treatment_notes',
+        ]);
+
+        CareerHealthScreening::updateOrCreate(
+            ['career_profile_id' => $profile->id],
+            $validated
+        );
+
+        $profile->recalculateCompletion();
+
+        return response()->json([
+            'status'  => 'success',
+            'message' => 'Screening Kesehatan berhasil disimpan.',
+            'data'    => ['completion_pct' => $profile->fresh()->completion_pct],
+        ]);
+    }
+
+    // ─── SECTION 7: Info Tambahan ─────────────────────────────
+
+    public function saveAdditionalInfo(Request $request): JsonResponse
+    {
+        $raw = $request->all();
+        foreach ([
+            'willing_shift', 'willing_relocate', 'willing_overtime',
+            'worked_at_kmb_before', 'interviewed_at_kmb_before',
+            'recommended_by_employee', 'subscribe_job_alert'
+        ] as $boolField) {
+            if (isset($raw[$boolField])) {
+                $raw[$boolField] = filter_var($raw[$boolField], FILTER_VALIDATE_BOOLEAN);
+            }
+        }
+
+        $validator = Validator::make($raw, [
+            'cv_file'                     => ['nullable', 'file', 'mimes:pdf', 'max:2048'],
+            'ijazah_file'                 => ['nullable', 'file', 'mimes:pdf', 'max:2048'],
+            'willing_shift'               => ['boolean'],
+            'willing_relocate'            => ['boolean'],
+            'willing_overtime'            => ['boolean'],
+            'available_in'                => ['nullable', 'string', 'max:30'],
+            'expected_salary'             => ['nullable', 'integer', 'min:0'],
+            'job_interests'               => ['nullable', 'array', 'max:3'],
+            'worked_at_kmb_before'        => ['boolean'],
+            'kmb_history_detail'          => ['nullable', 'string', 'max:255'],
+            'interviewed_at_kmb_before'   => ['boolean'],
+            'recommended_by_employee'     => ['boolean'],
+            'recommender_name'            => ['nullable', 'string', 'max:150'],
+            'info_source'                 => ['nullable', 'string', 'max:50'],
+            'subscribe_job_alert'         => ['boolean'],
+        ], [
+            'cv_file.max'                 => 'Ukuran berkas CV maksimal 2MB.',
+            'cv_file.mimes'               => 'Berkas CV harus berformat PDF.',
+            'ijazah_file.max'             => 'Ukuran berkas Ijazah maksimal 2MB.',
+            'ijazah_file.mimes'           => 'Berkas Ijazah harus berformat PDF.',
+        ]);
+
+        if ($validator->fails()) {
+            return response()->json(['status' => 'error', 'message' => $validator->errors()->first(), 'errors' => $validator->errors()], 422);
+        }
+
+        $profile = $this->ensureProfile($request->user());
+        $profile->loadMissing('personalData');
+        $existing = CareerAdditionalInfo::where('career_profile_id', $profile->id)->first();
+
+        // Enforce mandatory CV file
+        if (!$request->hasFile('cv_file') && empty($existing?->cv_path)) {
+            return response()->json([
+                'status'  => 'error',
+                'message' => 'Berkas CV (Curriculum Vitae) wajib diunggah.',
+                'errors'  => ['cv_file' => ['Berkas CV wajib diunggah.']],
+            ], 422);
+        }
+
+        // Enforce mandatory Ijazah file
+        if (!$request->hasFile('ijazah_file') && empty($existing?->ijazah_path)) {
+            return response()->json([
+                'status'  => 'error',
+                'message' => 'Berkas Ijazah / Transkrip Nilai wajib diunggah.',
+                'errors'  => ['ijazah_file' => ['Berkas Ijazah wajib diunggah.']],
+            ], 422);
+        }
+
+        $data = $validator->validated();
+
+        // Determine standardized file naming: CV - [Nama Lengkap].pdf / Ijazah - [Nama Lengkap].pdf
+        $fullName = $profile->personalData?->full_name ?? $request->user()->name ?? 'Pelamar';
+        $safeName = trim(preg_replace('/[^\w\s-]/u', '', $fullName)) ?: 'Pelamar';
+
+        // Handle CV upload & auto-rename
+        if ($request->hasFile('cv_file')) {
+            if ($existing?->cv_path) {
+                Storage::disk('public')->delete(str_replace('/storage/', '', $existing->cv_path));
+            }
+            $file = $request->file('cv_file');
+            $data['cv_path']     = '/storage/' . $file->store('career/cv', 'public');
+            $data['cv_filename'] = "CV - {$safeName}.pdf";
+        } elseif ($existing?->cv_path) {
+            $data['cv_filename'] = "CV - {$safeName}.pdf";
+        }
+        unset($data['cv_file']);
+
+        // Handle Ijazah upload & auto-rename
+        if ($request->hasFile('ijazah_file')) {
+            if ($existing?->ijazah_path) {
+                Storage::disk('public')->delete(str_replace('/storage/', '', $existing->ijazah_path));
+            }
+            $file = $request->file('ijazah_file');
+            $data['ijazah_path']     = '/storage/' . $file->store('career/ijazah', 'public');
+            $data['ijazah_filename'] = "Ijazah - {$safeName}.pdf";
+        } elseif ($existing?->ijazah_path) {
+            $data['ijazah_filename'] = "Ijazah - {$safeName}.pdf";
+        }
+        unset($data['ijazah_file']);
+
+        CareerAdditionalInfo::updateOrCreate(
+            ['career_profile_id' => $profile->id],
+            $data
+        );
+
+        $profile->recalculateCompletion();
+
+        return response()->json([
+            'status'  => 'success',
+            'message' => 'Informasi Tambahan berhasil disimpan.',
+            'data'    => ['completion_pct' => $profile->fresh()->completion_pct],
+        ]);
+    }
+
+    // ─── Toggle Open to Work ──────────────────────────────────
+
+    public function toggleOpenToWork(Request $request): JsonResponse
+    {
+        $profile = $this->ensureProfile($request->user());
+        $profile->update(['is_open_to_work' => !$profile->is_open_to_work]);
+
+        return response()->json([
+            'status'          => 'success',
+            'is_open_to_work' => $profile->is_open_to_work,
+        ]);
+    }
+
+    public function toggleFreshGraduate(Request $request): JsonResponse
+    {
+        $profile = $this->ensureProfile($request->user());
+        $profile->update(['is_fresh_graduate' => !$profile->is_fresh_graduate]);
+        $profile->recalculateCompletion();
+        $profile->refresh();
+
+        return response()->json([
+            'status'            => 'success',
+            'is_fresh_graduate' => (bool) $profile->is_fresh_graduate,
+            'completion_pct'    => $profile->completion_pct,
+            'sections'          => [
+                'personal_done'   => $profile->personal_done,
+                'education_done'  => $profile->education_done,
+                'experience_done' => $profile->experience_done,
+                'competency_done' => $profile->competency_done,
+                'family_done'     => $profile->family_done,
+                'health_done'     => $profile->health_done,
+                'additional_done' => $profile->additional_done,
+            ],
+            'incomplete_sections'  => $profile->incompleteSections(),
+            'is_eligible_to_apply' => $profile->isEligibleToApply(),
+            'message'              => $profile->is_fresh_graduate 
+                ? 'Status Fresh Graduate diaktifkan.' 
+                : 'Status Fresh Graduate dinonaktifkan.',
+        ]);
+    }
+
+    // ─── Private Helpers ──────────────────────────────────────
+
+    /**
+     * Find or create the career profile for a user.
+     */
+    private function ensureProfile($user): CareerProfile
+    {
+        return CareerProfile::firstOrCreate(
+            ['user_id' => $user->id],
+            ['completion_pct' => 0]
+        );
+    }
+
+    /**
+     * Find a career sub-model that belongs to the authenticated user.
+     * Returns 404 if not found or does not belong to user.
+     */
+    private function findOwned(string $modelClass, int $id, $user)
+    {
+        $profileId = CareerProfile::where('user_id', $user->id)->value('id');
+        $model     = $modelClass::where('id', $id)->where('career_profile_id', $profileId)->firstOrFail();
+
+        return $model;
+    }
+
+    /**
+     * Format profile for API response.
+     */
+    private function formatProfile(CareerProfile $profile): array
+    {
+        $photoUrl = $profile->photo_path;
+        if ($photoUrl && !str_starts_with($photoUrl, 'http://') && !str_starts_with($photoUrl, 'https://')) {
+            $photoUrl = url($photoUrl);
+        }
+
+        $additionalInfo = $profile->additionalInfo;
+        if ($additionalInfo) {
+            $fullName = $profile->personalData?->full_name ?? $profile->user?->name ?? 'Pelamar';
+            $safeName = trim(preg_replace('/[^\w\s-]/u', '', $fullName)) ?: 'Pelamar';
+            if ($additionalInfo->cv_path) {
+                $additionalInfo->cv_filename = "CV - {$safeName}.pdf";
+            }
+            if ($additionalInfo->ijazah_path) {
+                $additionalInfo->ijazah_filename = "Ijazah - {$safeName}.pdf";
+            }
+        }
+
+        return [
+            'id'                => $profile->id,
+            'user_id'           => $profile->user_id,
+            'photo_path'        => $photoUrl,
+            'completion_pct'    => $profile->completion_pct,
+            'is_open_to_work'   => $profile->is_open_to_work,
+            'is_fresh_graduate' => (bool) $profile->is_fresh_graduate,
+            'sections' => [
+                'personal_done'   => $profile->personal_done,
+                'education_done'  => $profile->education_done,
+                'experience_done' => $profile->experience_done,
+                'competency_done' => $profile->competency_done,
+                'family_done'     => $profile->family_done,
+                'health_done'     => $profile->health_done,
+                'additional_done' => $profile->additional_done,
+            ],
+            'incomplete_sections' => $profile->incompleteSections(),
+            'is_eligible_to_apply'=> $profile->isEligibleToApply(),
+            'personal_data'       => $profile->personalData,
+            'educations'          => $profile->educations,
+            'experiences'         => $profile->experiences,
+            'competencies'        => $profile->competencies,
+            'families'            => $profile->families,
+            'health_screening'    => $profile->healthScreening,
+            'additional_info'     => $additionalInfo,
+        ];
+    }
+}

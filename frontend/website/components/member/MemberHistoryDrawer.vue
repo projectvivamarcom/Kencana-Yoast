@@ -452,6 +452,23 @@ const continueWhatsAppChat = (item: EstimationRecord) => {
             <!-- 2. CAREER APPLICATIONS LIST -->
             <!-- ============================================== -->
             <div v-else-if="activeTab === 'applications'" class="space-y-3">
+              <!-- Quick links to dedicated career pages -->
+              <div class="grid grid-cols-2 gap-2 mb-1">
+                <NuxtLink
+                  to="/profil-karir"
+                  @click="closeHistoryDrawer"
+                  class="flex items-center gap-2 px-3 py-2.5 bg-slate-900 text-white rounded-xl text-xs font-bold hover:bg-slate-700 transition-colors"
+                >
+                  <span>📝</span><span>Profil Karir Saya</span>
+                </NuxtLink>
+                <NuxtLink
+                  to="/riwayat-lamaran"
+                  @click="closeHistoryDrawer"
+                  class="flex items-center gap-2 px-3 py-2.5 bg-red-600 text-white rounded-xl text-xs font-bold hover:bg-red-700 transition-colors"
+                >
+                  <span>📋</span><span>Riwayat Lengkap</span>
+                </NuxtLink>
+              </div>
               <div v-if="applications.length === 0" class="text-center py-16 bg-slate-50 rounded-2xl border border-dashed border-slate-200 p-6 space-y-3">
                 <Briefcase class="w-10 h-10 text-slate-300 mx-auto" />
                 <h4 class="text-sm font-bold text-slate-700">Belum ada lamaran karir</h4>
