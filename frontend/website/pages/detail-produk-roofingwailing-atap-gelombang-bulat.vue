@@ -42,7 +42,7 @@ useHead({
     {
       name: 'description',
       content:
-        'Produk / Roofing & Walling / Atap / Gelombang Bulat. Desain atap kurva bulat sinusoidal timeless dengan kekuatan ekstra, pembuangan air efisien, dan anti karat Zinium® dari KENCANA.'
+        'Produk / Roofing & Walling / Atap / Gelombang Bulat. Desain atap kurva bulat sinusoidal timeless dengan kekuatan ekstra, pembuangan air efisien, dan anti karat Zinium dari KENCANA.'
     },
     { property: 'og:title', content: 'Detail Produk Gelombang Bulat - Kencana Ahlinya Baja Ringan' },
     {

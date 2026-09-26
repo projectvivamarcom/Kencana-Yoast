@@ -41,7 +41,7 @@ export const useTalangProduct = () => {
     technicalBannerText:
       'Memiliki berat yang ringan, talang air bahan aluminium memudahkan pemasangan',
     model3dUrl: '/assets/pendukung/talang.glb',
-    materialName: 'Zinium® G300',
+    materialName: 'Zinium G300',
     materialSub: 'Baja Lapis Zinc-Aluminium Berstandar Mutu Tinggi',
     sni: 'SNI 4096:2007',
     panjangMax: '4 Meter',
@@ -95,21 +95,21 @@ export const useTalangProduct = () => {
   ]
 
   const coreSpecs: SpecItem[] = [
-    { label: 'Material', value: 'Zinium® G300', highlight: true },
+    { label: 'Material', value: 'Zinium G300', highlight: true },
     { label: 'SNI Material', value: '4096:2007', highlight: true },
     { label: 'Panjang Max', value: '4 Meter' },
     { label: 'Lapisan Pelindung', value: 'Zinc – Aluminium' }
   ]
 
   const colorSwatches = [
-    { id: 'natural-zinium', name: 'Natural Zinium® (Silver)', color: '#D1D5DB' },
+    { id: 'natural-zinium', name: 'Natural Zinium (Silver)', color: '#D1D5DB' },
     { id: 'black-coated', name: 'Hitam / Dark Coated', color: '#1E293B' }
   ]
 
   const features: TalangFeature[] = [
     {
       title: 'Tahan Karat & Korosi',
-      description: 'Berbahan dasar Zinium® G300 lapis Zinc-Aluminium berstandar SNI 4096:2007 yang tahan terhadap genangan air hujan asam dan cuaca ekstrem.',
+      description: 'Berbahan dasar Zinium G300 lapis Zinc-Aluminium berstandar SNI 4096:2007 yang tahan terhadap genangan air hujan asam dan cuaca ekstrem.',
       icon: 'ShieldCheck'
     },
     {
@@ -194,7 +194,7 @@ export const useTalangProduct = () => {
   const seoData = {
     title: 'Detail Produk Pendukung / Talang - Kencana Ahlinya Baja Ringan',
     description:
-      'Talang System KENCANA berbahan Zinium® G300 anti karat: saluran pembuangan air hujan atap lengkap dengan pipa downpipe, elbow, support, dan hanger berstandar SNI.',
+      'Talang System KENCANA berbahan Zinium G300 anti karat: saluran pembuangan air hujan atap lengkap dengan pipa downpipe, elbow, support, dan hanger berstandar SNI.',
     ogImage: '/assets/pendukung/talang-3.png'
   }
 

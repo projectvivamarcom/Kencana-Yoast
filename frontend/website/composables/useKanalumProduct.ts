@@ -190,13 +190,13 @@ export const useKanalumProduct = () => {
       ]
     },
     {
-      name: 'Atap Gelombang Zinium® Kencana',
+      name: 'Atap Gelombang Zinium Kencana',
       subtitle: 'Penutup Atap Industri Bentang Lebar',
       image: '/assets/roofing-walling/atap/ecospan-cutout.png',
       badge: 'Roof Sheet',
       description: 'Penutup atap bentang lebar seperti Ecospan, Ecotrim, dan Airclad yang terpasang di atas gording kanalum.',
       specs: [
-        { label: 'Lapisan', value: 'Zinium® AZ150' },
+        { label: 'Lapisan', value: 'Zinium AZ150' },
         { label: 'Garansi', value: 'Resmi Kencana' }
       ]
     }
@@ -219,7 +219,7 @@ export const useKanalumProduct = () => {
     subCategory: 'Rangka Baja Berat',
     subCategoryUrl: '/produk-sub-struktural-rangka-baja-berat',
     heroBgImage: '/assets/struktural/exp-kanalum-praktis.jpg',
-    introBadge: 'PENGGANTI CNP BAJA KONVENSIONAL LAPIS ZINIUM® AZ 100',
+    introBadge: 'PENGGANTI CNP BAJA KONVENSIONAL LAPIS ZINIUM AZ 100',
     introHeading: 'Kanalum',
     introDescription:
       'Kanalum adalah salah satu pengganti CNP baja konvensional yang sudah dilapisi Aluminium - Seng (Hot-Dip) 100 gram / M2, sehingga tahan karat dan tidak perlu pengecatan lagi.',

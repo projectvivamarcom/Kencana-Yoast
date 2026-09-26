@@ -247,7 +247,7 @@ useHead({
             Spesifikasi Talang System
           </h2>
           <p class="text-xs sm:text-sm text-slate-500 mt-1">
-            Dimensi presisi dan komposisi baja Zinium® G300 berstandar SNI 4096:2007.
+            Dimensi presisi dan komposisi baja Zinium G300 berstandar SNI 4096:2007.
           </p>
         </div>
 
@@ -397,7 +397,7 @@ useHead({
             Fitur &amp; Keunggulan Talang System
           </h2>
           <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">
-            Perlindungan maksimal dari risiko rembesan air ke dinding dan plafon dengan material Zinium® bermutu tinggi dan pengerjaan presisi.
+            Perlindungan maksimal dari risiko rembesan air ke dinding dan plafon dengan material Zinium bermutu tinggi dan pengerjaan presisi.
           </p>
         </div>
 

@@ -12,7 +12,7 @@ const props = withDefaults(
   }>(),
   {
     title: 'Tipe & Model Pintu KENCANA',
-    subtitle: 'Pilihan varian model lengkap berbahan baja ringan Zinium® G550 dengan presisi dan estetika tinggi.',
+    subtitle: 'Pilihan varian model lengkap berbahan baja ringan Zinium G550 dengan presisi dan estetika tinggi.',
     categories: () => [
       { id: 'all', label: 'Semua Model' }
     ]
@@ -88,7 +88,7 @@ const handleSelect = (modelId: string) => {
             <img
               :src="model.image"
               :alt="model.name"
-              class="h-full w-auto object-contain drop-shadow-md group-hover:scale-105 transition-transform duration-300"
+              class="h-full w-auto object-contain drop-shadow-md"
               loading="lazy"
             />
           </div>

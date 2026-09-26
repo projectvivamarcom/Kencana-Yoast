@@ -42,13 +42,13 @@ export const useTrimlockProduct = () => {
     { label: 'Lebar Efektif', value: '650 mm' },
     { label: 'Tinggi Gelombang', value: '38 mm' },
     { label: 'Tebal Standar', value: '0.35 – 0.60 mm' },
-    { label: 'Bahan Material', value: 'Zinium® G550' }
+    { label: 'Bahan Material', value: 'Zinium G550' }
   ]
 
   // Parameter specifications (pure HTML table)
   const specDetails: RoofingSpecDetail[] = [
     { label: 'Nama Produk', value: 'Trimlock KENCANA' },
-    { label: 'Bahan Material', value: 'Baja Lapis Seng Aluminium Zinium® SNI 4096:2007' },
+    { label: 'Bahan Material', value: 'Baja Lapis Seng Aluminium Zinium SNI 4096:2007' },
     { label: 'Tipe Sambungan', value: 'Boltless Concealed Fixing (Klip Tersembunyi)' },
     { label: 'Lebar Efektif', value: '650 mm' },
     { label: 'Tinggi Gelombang', value: '38 mm (High Rib Drainase)' },
@@ -119,7 +119,7 @@ export const useTrimlockProduct = () => {
     },
     {
       id: 'feat-6',
-      title: 'Lapisan Zinium® Anti Karat',
+      title: 'Lapisan Zinium Anti Karat',
       description:
         'Paduan 55% Aluminium, 43.5% Seng, dan 1.5% Silikon memberikan perlindungan korosi hingga 4x lebih tahan lama dibandingkan seng biasa.',
       iconName: 'Sparkles'
@@ -141,14 +141,14 @@ export const useTrimlockProduct = () => {
   // Compatible accessories with clean cropped product images (no raster text)
   const accessories: RoofingAccessoryItem[] = [
     {
-      name: 'Klip Pengunci Trimlock Zinium®',
+      name: 'Klip Pengunci Trimlock Zinium',
       subtitle: 'Klip Penjepit Tersembunyi',
       image: '/assets/roofing-walling/atap/ecoclip-fixing-strap-clean.png',
       badge: 'Concealed Clip',
       description:
         'Klip penahan baja mutu tinggi yang mengunci rusuk lembaran secara kokoh ke gording rangka tanpa melubangi atap luar.',
       specs: [
-        { label: 'Material', value: 'Baja Lapis Zinium® G550' },
+        { label: 'Material', value: 'Baja Lapis Zinium G550' },
         { label: 'Fungsi', value: 'Klip Pengunci Tersembunyi' }
       ]
     },
@@ -177,26 +177,26 @@ export const useTrimlockProduct = () => {
       ]
     },
     {
-      name: 'Nok C-Ridge Zinium®',
+      name: 'Nok C-Ridge Zinium',
       subtitle: 'Bubungan Atap Presisi',
       image: '/assets/roofing-walling/atap/nok-c-ridge-clean.png',
       badge: 'Weatherproof Ridge',
       description:
         'Penutup bubungan atap presisi berdaya tahan korosi tinggi yang menjamin kekedapan air di pertemuan puncak atap.',
       specs: [
-        { label: 'Material', value: 'Zinium® AZ100 SNI' },
+        { label: 'Material', value: 'Zinium AZ100 SNI' },
         { label: 'Panjang', value: 'Standar 2.000 mm / Custom' }
       ]
     },
     {
-      name: 'Flashing Penutup Zinium®',
+      name: 'Flashing Penutup Zinium',
       subtitle: 'Lisplang & Wall Flashing',
       image: '/assets/roofing-walling/atap/flashing-penutup-clean.png',
       badge: 'Proteksi Tampias',
       description:
         'Pelindung perbatasan tepi atap, dinding sopi-sopi, dan lisplang samping pencegah tempias air hujan dengan estetika seragam.',
       specs: [
-        { label: 'Material', value: 'Baja Lapis Zinium®' },
+        { label: 'Material', value: 'Baja Lapis Zinium' },
         { label: 'Finishing', value: 'Matching Profil Warna' }
       ]
     },

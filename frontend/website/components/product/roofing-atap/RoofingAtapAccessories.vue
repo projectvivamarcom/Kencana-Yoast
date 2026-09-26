@@ -9,12 +9,12 @@ const props = defineProps<{
 
 const generalAccessories = [
   {
-    name: 'Nok & Flashing Zinium®',
+    name: 'Nok & Flashing Zinium',
     category: 'Penutup Bubungan & Sudut',
-    description: 'Nok standar (C-Ridge) dan flashing kustom berbahan Zinium® presisi tinggi untuk menutup pertemuan atap agar 100% kedap air.',
+    description: 'Nok standar (C-Ridge) dan flashing kustom berbahan Zinium presisi tinggi untuk menutup pertemuan atap agar 100% kedap air.',
     image: '/assets/roofing-walling/atap/Group-48096589.png',
     link: '/products',
-    badge: 'Zinium® Steel'
+    badge: 'Zinium Steel'
   },
   {
     name: 'Baut SDS Ruspert Anti Karat',
@@ -33,7 +33,7 @@ const generalAccessories = [
     badge: 'Thermal Barrier'
   },
   {
-    name: 'Sistem Talang Air Zinium®',
+    name: 'Sistem Talang Air Zinium',
     category: 'Drainase & Saluran Hujan',
     description: 'Saluran talang kotak presisi dengan corong, sambungan elbow, dan gantungan kokoh untuk mengalirkan air hujan deras secara efisien.',
     image: '/assets/pendukung/talang_hub_card.webp',

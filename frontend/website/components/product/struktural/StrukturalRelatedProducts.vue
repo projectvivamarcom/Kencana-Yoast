@@ -41,7 +41,7 @@ const allRelatedProducts: RelatedProduct[] = [
     category: 'Rangka Baja Berat',
     slug: 'detail-produk-struktural-baja-berat-kanalum',
     image: '/assets/struktural/card-clean-kanalum.png',
-    badge: 'ZINIUM® AZ 100'
+    badge: 'ZINIUM AZ 100'
   },
   {
     id: 'cnp-baja-hitam',
@@ -86,7 +86,7 @@ const allRelatedProducts: RelatedProduct[] = [
     category: 'Rangka Partisi',
     slug: 'detail-produk-struktural-rangka-partisi-metal-stud',
     image: '/assets/struktural/card-clean-metal-stud.png',
-    badge: 'ZINIUM® SNI'
+    badge: 'ZINIUM SNI'
   },
   {
     id: 'u-runner',
@@ -113,7 +113,7 @@ const allRelatedProducts: RelatedProduct[] = [
     category: 'Rangka Plafon',
     slug: 'detail-produk-struktural-rangka-plafon-hollow',
     image: '/assets/struktural/card-clean-hollow.png',
-    badge: 'ZINIUM® G550'
+    badge: 'ZINIUM G550'
   },
   {
     id: 'wall-angle',

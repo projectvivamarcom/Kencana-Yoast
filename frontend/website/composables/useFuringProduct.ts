@@ -48,11 +48,11 @@ export const useFuringProduct = () => {
     model3dUrl: '/assets/struktural/Furing-35x15-1.glb',
     introHeading: 'Furing System KENCANA Rangka Plafon Modular Suspensi Presisi',
     introDescription:
-      'Sistem Rangka Furing Kencana adalah solusi rangka plafon modular berbahan baja ringan Zinium® yang dirancang untuk kepraktisan, kecepatan pemasangan, dan kekuatan optimal. Menggunakan sistem suspensi klip (Hanger Plafon & T-Rod) yang fleksibel dan presisi, sistem furing Kencana menghasilkan bidang plafon gantung yang rata sempurna dan kokoh.',
+      'Sistem Rangka Furing Kencana adalah solusi rangka plafon modular berbahan baja ringan Zinium yang dirancang untuk kepraktisan, kecepatan pemasangan, dan kekuatan optimal. Menggunakan sistem suspensi klip (Hanger Plafon & T-Rod) yang fleksibel dan presisi, sistem furing Kencana menghasilkan bidang plafon gantung yang rata sempurna dan kokoh.',
     technicalDrawingImage: '/assets/img/spesifikasi-rangka-plafon.png',
     technicalBannerBg: '/assets/struktural/exp-plafon-furing-modern.jpg',
     technicalBannerText:
-      'Sistem rangka plafon furing KENCANA dengan komponen hanger modular dan batang furing Zinium® G550, menghadirkan struktur gantung plafon yang kokoh, lurus, dan tahan karat.'
+      'Sistem rangka plafon furing KENCANA dengan komponen hanger modular dan batang furing Zinium G550, menghadirkan struktur gantung plafon yang kokoh, lurus, dan tahan karat.'
   }
 
   // 3 HTML Anatomy cards
@@ -69,7 +69,7 @@ export const useFuringProduct = () => {
     {
       id: 'showcase-2',
       badge: 'Kekuatan Struktural',
-      title: 'Baja Zinium® G550 Berkekuatan Tinggi',
+      title: 'Baja Zinium G550 Berkekuatan Tinggi',
       description:
         'Dibuat dari baja mutu tinggi G550 yang ringan namun memiliki ketahanan lendut luar biasa, tidak rapuh dan tahan beban gantung plafon.',
       image: '/assets/struktural/exp-plafon-furing-modern.jpg',
@@ -80,7 +80,7 @@ export const useFuringProduct = () => {
       badge: 'Tahan Korosi & Rayap',
       title: 'Perlindungan Seng-Aluminium',
       description:
-        'Lapisan pelindung Zinium® menjamin rangka bebas karat dan 100% bebas dari risiko keropos akibat serangan rayap tanah seumur bangunan.',
+        'Lapisan pelindung Zinium menjamin rangka bebas karat dan 100% bebas dari risiko keropos akibat serangan rayap tanah seumur bangunan.',
       image: '/assets/struktural/proyek-furing-system.jpg',
       imageAlt: 'Furing System Tahan Karat Rayap'
     }
@@ -103,7 +103,7 @@ export const useFuringProduct = () => {
   ]
 
   const coreSpecs = [
-    { label: 'Material', value: 'Zinium® G550', sub: 'Tegangan leleh minimum 5500 kg/cm²' },
+    { label: 'Material', value: 'Zinium G550', sub: 'Tegangan leleh minimum 5500 kg/cm²' },
     { label: 'SNI Material', value: '4096:2007 & SNI 8399:2017' },
     { label: 'Panjang Standar', value: '4.00 Meter' },
     { label: 'Lapisan Pelindung', value: 'Zinc – Aluminium' }
@@ -112,7 +112,7 @@ export const useFuringProduct = () => {
   const specDetails: RoofingSpecDetail[] = [
     { label: 'Nama Produk', value: 'Furing System KENCANA' },
     { label: 'Kategori Produk', value: 'Struktural / Rangka Plafon / Furring Channel System' },
-    { label: 'Bahan Baku', value: 'Baja Lapis Zinium® G550 Berkekuatan Tarik Tinggi' },
+    { label: 'Bahan Baku', value: 'Baja Lapis Zinium G550 Berkekuatan Tarik Tinggi' },
     { label: 'SNI Material', value: 'SNI 4096:2007 / SNI 8399:2017' },
     { label: 'Lapisan Pelindung', value: 'Aluminium-Zinc (55% Al, 43.5% Zn, 1.5% Si)' },
     { label: 'Dimensi Batang Furing', value: '33 mm × 15 mm & 35 mm × 15 mm' },
@@ -164,7 +164,7 @@ export const useFuringProduct = () => {
       id: 'feat-6',
       title: 'Anti Rayap & Karat',
       description:
-        'Lapisan Zinium® mencegah timbulnya karat dan material baja 100% tahan dari serangga perusak kayu.',
+        'Lapisan Zinium mencegah timbulnya karat dan material baja 100% tahan dari serangga perusak kayu.',
       iconName: 'CheckCircle2'
     },
     {
@@ -220,7 +220,7 @@ export const useFuringProduct = () => {
       specs: [
         { label: 'Dimensi', value: '31 × 35 mm' },
         { label: 'Tebal', value: '0.50 – 0.75 mm' },
-        { label: 'Bahan', value: 'Zinium® G550' }
+        { label: 'Bahan', value: 'Zinium G550' }
       ]
     },
     {
@@ -259,7 +259,7 @@ export const useFuringProduct = () => {
       specs: [
         { label: 'Dimensi', value: '20 × 20 mm' },
         { label: 'Panjang', value: '3.00 Meter' },
-        { label: 'Bahan', value: 'Zinium® G550' }
+        { label: 'Bahan', value: 'Zinium G550' }
       ]
     }
   ]

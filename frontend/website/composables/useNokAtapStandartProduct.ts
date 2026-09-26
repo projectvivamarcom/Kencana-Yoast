@@ -42,15 +42,15 @@ export const useNokAtapStandartProduct = () => {
     { label: 'Lebar Profil', value: '350 mm' },
     { label: 'Tinggi Profil', value: '120 mm' },
     { label: 'Panjang Standar', value: '4 Meter' },
-    { label: 'Bahan Material', value: 'Zinium® G300/G550' }
+    { label: 'Bahan Material', value: 'Zinium G300/G550' }
   ]
 
   // Parameter specifications table
   const specDetails: RoofingSpecDetail[] = [
     { label: 'Nama Produk', value: 'Nok Standart (Segitiga) KENCANA' },
-    { label: 'Bahan Baku', value: 'Baja Lapis Zinium® (55% Al, 43.5% Zn, 1.5% Si) SNI 4096:2007' },
+    { label: 'Bahan Baku', value: 'Baja Lapis Zinium (55% Al, 43.5% Zn, 1.5% Si) SNI 4096:2007' },
     { label: 'Lapisan Pelindung', value: 'BjLAS AZ100 / AZ150 Tahan Karat Optimal' },
-    { label: 'Finishing Permukaan', value: 'Color Coated Premium & Zinium® Natural Spangle' },
+    { label: 'Finishing Permukaan', value: 'Color Coated Premium & Zinium Natural Spangle' },
     { label: 'Lebar Profil', value: '350 mm' },
     { label: 'Tinggi Profil', value: '120 mm' },
     { label: 'Panjang Standar', value: '4 Meter' },
@@ -93,7 +93,7 @@ export const useNokAtapStandartProduct = () => {
     },
     {
       id: 'feat-2',
-      title: 'Baja Berkualitas Zinium® SNI 4096',
+      title: 'Baja Berkualitas Zinium SNI 4096',
       description:
         'Diproduksi dari baja lapis paduan aluminium-seng berdaya tahan karat puluhan tahun dengan standar jaminan mutu nasional.',
       iconName: 'ShieldAlert'
@@ -157,7 +157,7 @@ export const useNokAtapStandartProduct = () => {
         'Profil atap gelombang simetris 1000 mm yang umum dipadukan dengan Nok Standart.',
       specs: [
         { label: 'Lebar Efektif', value: '1000 mm' },
-        { label: 'Material', value: 'Zinium® AZ100' }
+        { label: 'Material', value: 'Zinium AZ100' }
       ]
     },
     {
@@ -206,7 +206,7 @@ export const useNokAtapStandartProduct = () => {
     introBadge: 'KENCANA Roof Accessory System',
     introHeading: 'Nok Standar Segitiga Universal Penutup Puncak Atap Andal & Kedap Air',
     introDescription:
-      'Nok Standar KENCANA adalah aksesori utama pada sistem penutup atap yang berfungsi menutup celah di puncak atap, melindungi bangunan dari debu, air hujan, dan hewan kecil. Memiliki bentang sayap lebar 350 mm dengan sudut segitiga universal, nok ini sangat fleksibel dipasang pada berbagai tingkat kemiringan atap spandek. Diproduksi dari baja lapis Zinium® bersertifikasi SNI 4096:2007 yang tahan korosi puluhan tahun.',
+      'Nok Standar KENCANA adalah aksesori utama pada sistem penutup atap yang berfungsi menutup celah di puncak atap, melindungi bangunan dari debu, air hujan, dan hewan kecil. Memiliki bentang sayap lebar 350 mm dengan sudut segitiga universal, nok ini sangat fleksibel dipasang pada berbagai tingkat kemiringan atap spandek. Diproduksi dari baja lapis Zinium bersertifikasi SNI 4096:2007 yang tahan korosi puluhan tahun.',
     sideImage: '/assets/roofing-walling/aksesoris/nok-standar-segitiga.png',
     technicalBannerBg: '/assets/img/produk/hero-banner.webp',
     technicalBannerText:

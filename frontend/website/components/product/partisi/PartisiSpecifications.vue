@@ -30,7 +30,7 @@ const props = withDefaults(
   {
     has3dModel: true,
     visualBadgeText: 'Visual Produk Resmi',
-    materialName: 'Zinium® G550',
+    materialName: 'Zinium G550',
     materialSub: 'Tegangan leleh minimum 5500 kg/cm² (Baja Mutu Tinggi)',
     sni: '4096:2007 & SNI 8399:2017'
   }
@@ -166,6 +166,25 @@ const resetCamera = () => {
 
 <template>
   <section id="Spesifikasi" class="w-full py-4 sm:py-6 scroll-mt-28">
+    <!-- Key Metrics 4-Column Bar: Moved to Top (Directly below Red Sticky Navbar) -->
+    <div class="mb-6 sm:mb-8 bg-slate-50/70 rounded-xl border border-slate-200/80 p-3.5 sm:p-4">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-0 divide-y md:divide-y-0 md:divide-x divide-slate-200/80">
+        <div
+          v-for="(metric, idx) in metrics"
+          :key="metric.label"
+          class="flex flex-col justify-center text-center px-3"
+          :class="idx > 0 ? 'pt-2 md:pt-0' : ''"
+        >
+          <span class="text-[11px] sm:text-xs font-medium text-slate-500 mb-0.5">
+            {{ metric.label }}
+          </span>
+          <span class="text-sm sm:text-base lg:text-lg font-bold font-geist text-[#B3000B] tracking-tight">
+            {{ metric.value }}
+          </span>
+        </div>
+      </div>
+    </div>
+
     <!-- Main 2-Column Section: 3D Model Viewer (Left) + Specifications & Swatches (Right) -->
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-10 items-center">
       <!-- LEFT COLUMN: Interactive 3D Model Viewer OR Product Visual Showcase -->
@@ -332,31 +351,14 @@ const resetCamera = () => {
               *Warna sesuai pemesanan
             </span>
             <span class="text-[11px] font-semibold text-slate-600 truncate max-w-[180px]">
-              {{ activeSwatch?.name || 'Netral Zinium®' }}
+              {{ activeSwatch?.name || 'Netral Zinium' }}
             </span>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- Key Metrics 4-Column Bar (Clean HTML Code placed at bottom of specs) -->
-    <div class="mt-6 sm:mt-8 bg-slate-50/70 rounded-xl border border-slate-200/80 p-3.5 sm:p-4">
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-0 divide-y md:divide-y-0 md:divide-x divide-slate-200/80">
-        <div
-          v-for="(metric, idx) in metrics"
-          :key="metric.label"
-          class="flex flex-col justify-center text-center px-3"
-          :class="idx > 0 ? 'pt-2 md:pt-0' : ''"
-        >
-          <span class="text-[11px] sm:text-xs font-medium text-slate-500 mb-0.5">
-            {{ metric.label }}
-          </span>
-          <span class="text-sm sm:text-base lg:text-lg font-bold font-geist text-[#B3000B] tracking-tight">
-            {{ metric.value }}
-          </span>
-        </div>
-      </div>
-    </div>
+    
   </section>
 </template>
 

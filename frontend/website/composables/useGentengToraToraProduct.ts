@@ -42,13 +42,13 @@ export const useGentengToraToraProduct = () => {
     { label: 'Lebar Efektif', value: '800 mm' },
     { label: 'Tinggi Gelombang', value: '25 mm' },
     { label: 'Tebal Standar', value: '0.25 – 0.50 mm' },
-    { label: 'Bahan Material', value: 'Zinium® G300/G550' }
+    { label: 'Bahan Material', value: 'Zinium G300/G550' }
   ]
 
   // Parameter specifications table
   const specDetails: RoofingSpecDetail[] = [
     { label: 'Nama Produk', value: 'Genteng Tora-Tora KENCANA' },
-    { label: 'Bahan Baku', value: 'Baja Lapis Zinium® (55% Al, 43.5% Zn, 1.5% Si) SNI 4096:2007' },
+    { label: 'Bahan Baku', value: 'Baja Lapis Zinium (55% Al, 43.5% Zn, 1.5% Si) SNI 4096:2007' },
     { label: 'Finishing Permukaan', value: 'Color Coated Premium / Varian Taburan Pasir' },
     { label: 'Bentuk Profil', value: 'Cekungan Gelombang Ekstra Besar (Deep Wave 25 mm)' },
     { label: 'Lebar Efektif', value: '800 mm' },
@@ -101,7 +101,7 @@ export const useGentengToraToraProduct = () => {
     },
     {
       id: 'feat-3',
-      title: 'Baja Berkualitas Zinium® SNI 4096:2007',
+      title: 'Baja Berkualitas Zinium SNI 4096:2007',
       description:
         'Diproduksi dari baja lapis paduan aluminium-seng berstandar SNI 4096:2007 AZ100 dengan ketahanan korosi bertahun-tahun di iklim lembap Indonesia.',
       iconName: 'ShieldCheck'
@@ -157,7 +157,7 @@ export const useGentengToraToraProduct = () => {
       description:
         'Penutup bubungan genteng metal dengan profil lekukan pas menutup rapat pertemuan puncak genteng Tora-Tora dari tempias air.',
       specs: [
-        { label: 'Material', value: 'Zinium® AZ100 SNI' },
+        { label: 'Material', value: 'Zinium AZ100 SNI' },
         { label: 'Tipe', value: 'Nok Tora-Tora Matching Color' }
       ]
     },
@@ -191,7 +191,7 @@ export const useGentengToraToraProduct = () => {
       image: '/assets/roofing-walling/atap/flashing-penutup-clean.png',
       badge: 'G550 High-Tensile',
       description:
-        'Profil reng Zinium® kuat tarik tinggi G550 dengan jarak presisi 385 mm sebagai tumpuan kokoh Genteng Tora-Tora.',
+        'Profil reng Zinium kuat tarik tinggi G550 dengan jarak presisi 385 mm sebagai tumpuan kokoh Genteng Tora-Tora.',
       specs: [
         { label: 'Material', value: 'Baja Ringan G550 SNI' },
         { label: 'Tinggi', value: '30 mm / 32 mm' }
@@ -219,7 +219,7 @@ export const useGentengToraToraProduct = () => {
     introBadge: 'KENCANA Deep Wave High-Capacity Metal Roof',
     introHeading: 'Genteng Metal Cekungan Ekstra Besar, Aliran Air Maksimal & Kuncian Anti-Badai',
     introDescription:
-      'Genteng Tora-tora KENCANA dirancang khusus dengan profil cekungan gelombang ekstra besar setinggi 25 mm yang memberikan kapasitas debit aliran air hujan tertinggi di kelasnya. Desain lekukan yang kokoh dan aerodinamis dipadu dengan sistem kuncian overlap mekanis rapat mencegah kebocoran akibat daya kapiler dan terpaan angin badai tropis. Dibuat dari baja lapis Zinium® bersertifikasi SNI 4096:2007 yang tahan korosi dan tahan lama.',
+      'Genteng Tora-tora KENCANA dirancang khusus dengan profil cekungan gelombang ekstra besar setinggi 25 mm yang memberikan kapasitas debit aliran air hujan tertinggi di kelasnya. Desain lekukan yang kokoh dan aerodinamis dipadu dengan sistem kuncian overlap mekanis rapat mencegah kebocoran akibat daya kapiler dan terpaan angin badai tropis. Dibuat dari baja lapis Zinium bersertifikasi SNI 4096:2007 yang tahan korosi dan tahan lama.',
     sideImage: '/assets/roofing-walling/genteng/genteng-toratora.png',
     technicalBannerBg: '/assets/img/produk/hero-banner.webp',
     technicalBannerText:

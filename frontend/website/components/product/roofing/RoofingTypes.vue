@@ -53,7 +53,7 @@ withDefaults(
                 {{ item.code }}
               </span>
               <span class="text-xs font-semibold text-slate-500">
-                Standar SNI Zinium®
+                Standar SNI Zinium
               </span>
             </div>
 

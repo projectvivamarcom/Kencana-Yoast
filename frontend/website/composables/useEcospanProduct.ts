@@ -42,13 +42,13 @@ export const useEcospanProduct = () => {
     { label: 'Lebar Efektif', value: '750 & 1.000 mm' },
     { label: 'Tinggi Gelombang', value: '25 mm' },
     { label: 'Tebal Standar', value: '0.25 – 0.50 mm' },
-    { label: 'Bahan Material', value: 'Zinium® G550' }
+    { label: 'Bahan Material', value: 'Zinium G550' }
   ]
 
   // Parameter specifications (pure HTML table)
   const specDetails: RoofingSpecDetail[] = [
     { label: 'Nama Produk', value: 'Ecospan (750 & 1000) KENCANA' },
-    { label: 'Bahan Material', value: 'Baja Lapis Seng Aluminium Zinium® SNI 4096:2007' },
+    { label: 'Bahan Material', value: 'Baja Lapis Seng Aluminium Zinium SNI 4096:2007' },
     { label: 'Bentuk Profil', value: 'Trapesium Bentang Lebar dengan Alur Kapiler Overlap' },
     { label: 'Lebar Efektif', value: '750 mm (Ecospan 750) & 1.000 mm (Ecospan 1000)' },
     { label: 'Tinggi Gelombang', value: '25 mm' },
@@ -127,7 +127,7 @@ export const useEcospanProduct = () => {
     },
     {
       id: 'feat-7',
-      title: 'Ketahanan Korosi Zinium®',
+      title: 'Ketahanan Korosi Zinium',
       description:
         'Paduan 55% Aluminium, 43.5% Seng, dan 1.5% Silikon memberikan ketahanan karat superior hingga 4x lebih tahan lama dibandingkan pelat seng galvanis biasa.',
       iconName: 'Sparkles'
@@ -143,7 +143,7 @@ export const useEcospanProduct = () => {
       id: 'feat-9',
       title: '7 Pilihan Warna Tropis Tahan Pudar',
       description:
-        'Tersedia dalam 7 pilihan warna Zinium® Color berteknologi pigmen UV-resistant premium yang cerah, tahan cuaca tropis, dan tidak mudah pudar.',
+        'Tersedia dalam 7 pilihan warna Zinium Color berteknologi pigmen UV-resistant premium yang cerah, tahan cuaca tropis, dan tidak mudah pudar.',
       iconName: 'Award'
     }
   ]
@@ -195,26 +195,26 @@ export const useEcospanProduct = () => {
       ]
     },
     {
-      name: 'Nok C-Ridge Zinium®',
+      name: 'Nok C-Ridge Zinium',
       subtitle: 'Bubungan Atap Presisi',
       image: '/assets/roofing-walling/atap/nok-c-ridge-clean.png',
       badge: 'Weatherproof Ridge',
       description:
         'Penutup bubungan atap trapesium presisi yang menutup pertemuan puncak atap secara rapat dari terpaan air hujan deras.',
       specs: [
-        { label: 'Material', value: 'Zinium® AZ100 SNI' },
+        { label: 'Material', value: 'Zinium AZ100 SNI' },
         { label: 'Panjang', value: 'Standar 2.000 mm / Custom' }
       ]
     },
     {
-      name: 'Flashing Penutup Zinium®',
+      name: 'Flashing Penutup Zinium',
       subtitle: 'Lisplang & Wall Flashing',
       image: '/assets/roofing-walling/atap/flashing-penutup-clean.png',
       badge: 'Proteksi Tampias',
       description:
         'Pelindung perbatasan tepi atap, lisplang samping, dan dinding sopi-sopi pencegah tempias air hujan dengan warna serasi.',
       specs: [
-        { label: 'Material', value: 'Baja Lapis Zinium®' },
+        { label: 'Material', value: 'Baja Lapis Zinium' },
         { label: 'Finishing', value: 'Matching Profil Warna' }
       ]
     },

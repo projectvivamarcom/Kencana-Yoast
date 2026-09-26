@@ -42,13 +42,13 @@ export const useGelombangBulatProduct = () => {
     { label: 'Lebar Efektif', value: '800 mm' },
     { label: 'Tinggi Gelombang', value: '18 mm' },
     { label: 'Tebal Standar', value: '0.25 – 0.40 mm' },
-    { label: 'Bahan Material', value: 'Zinium® G550' }
+    { label: 'Bahan Material', value: 'Zinium G550' }
   ]
 
   // Parameter specifications (pure HTML table)
   const specDetails: RoofingSpecDetail[] = [
     { label: 'Nama Produk', value: 'Gelombang Bulat KENCANA' },
-    { label: 'Bahan Material', value: 'Baja Lapis Seng Aluminium Zinium® SNI 4096:2007' },
+    { label: 'Bahan Material', value: 'Baja Lapis Seng Aluminium Zinium SNI 4096:2007' },
     { label: 'Bentuk Profil', value: 'Sinusoidal (Gelombang Bulat Mulus Timeless)' },
     { label: 'Lebar Efektif', value: '800 mm' },
     { label: 'Tinggi Gelombang', value: '18 mm' },
@@ -112,7 +112,7 @@ export const useGelombangBulatProduct = () => {
     },
     {
       id: 'feat-5',
-      title: 'Baja High-Tensile Zinium®',
+      title: 'Baja High-Tensile Zinium',
       description:
         'Paduan 55% Aluminium dan seng berstandar SNI memberikan perlindungan korosi jangka panjang pada iklim tropis lembap.',
       iconName: 'ShieldCheck'
@@ -165,26 +165,26 @@ export const useGelombangBulatProduct = () => {
       ]
     },
     {
-      name: 'Nok Bulat Zinium®',
+      name: 'Nok Bulat Zinium',
       subtitle: 'Bubungan Atap Lengkung Presisi',
       image: '/assets/roofing-walling/atap/nok-c-ridge-clean.png',
       badge: 'Sinusoidal Cap',
       description:
         'Penutup nok bubungan berprofil lengkung bulat serasi dengan lekuk lembaran atap sinusoidal untuk kekedapan maksimal.',
       specs: [
-        { label: 'Material', value: 'Zinium® AZ100 SNI' },
+        { label: 'Material', value: 'Zinium AZ100 SNI' },
         { label: 'Panjang', value: 'Standar 2.000 mm / Custom' }
       ]
     },
     {
-      name: 'Flashing Penutup Zinium®',
+      name: 'Flashing Penutup Zinium',
       subtitle: 'Lisplang & Wall Flashing',
       image: '/assets/roofing-walling/atap/flashing-penutup-clean.png',
       badge: 'Proteksi Tampias',
       description:
         'Pelindung pertemuan jurai luar dan lisplang samping pencegah tempias air hujan dengan estetika seragam.',
       specs: [
-        { label: 'Material', value: 'Baja Lapis Zinium®' },
+        { label: 'Material', value: 'Baja Lapis Zinium' },
         { label: 'Finishing', value: 'Matching Profil Warna' }
       ]
     },

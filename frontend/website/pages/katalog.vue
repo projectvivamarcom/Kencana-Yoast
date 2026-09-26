@@ -466,7 +466,7 @@
 
           <div class="space-y-2 pt-1">
             <a 
-              :href="`https://wa.me/?text=${encodeURIComponent('Katalog Resmi PT Kencana Maju Bersama - Ahlinya Baja Ringan: ' + shareUrl)}`"
+              :href="`https://wa.me/?text=${encodeURIComponent('Katalog Resmi PT Kencana Maju Bersama - Ahlinya Baja Ringan: ')}`"
               target="_blank"
               class="w-full py-3 px-4 rounded-xl text-xs font-bold text-white bg-emerald-600 hover:bg-emerald-700 flex items-center justify-center space-x-2 transition-colors"
             >
@@ -591,10 +591,6 @@ const tableOfContents = [
   { page: 62, title: 'Penutup & Kontak Informasi Cabang' }
 ]
 
-const shareUrl = computed(() => {
-  if (process.client) return window.location.href
-  return 'https://kencanaindonesia.co.id/katalog'
-})
 
 // SYNTHESIZED REALISTIC PAPER FLIP SOUND (Web Audio API)
 const playPaperSound = () => {
@@ -806,7 +802,6 @@ const toggleFullscreen = () => {
 
 const copyShareLink = async () => {
   if (process.client && navigator.clipboard) {
-    await navigator.clipboard.writeText(shareUrl.value)
     copiedLink.value = true
     setTimeout(() => { copiedLink.value = false }, 2500)
   }

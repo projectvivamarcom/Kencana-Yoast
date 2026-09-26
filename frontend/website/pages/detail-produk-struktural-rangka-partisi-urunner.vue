@@ -142,7 +142,7 @@ useHead({
                 Tahan Api &amp; Anti Rayap
               </p>
               <p class="text-xs sm:text-sm text-slate-500 mt-1 max-w-md mx-auto">
-                Baja ringan Zinium® non-combustible tidak menyebarkan nyala api dan kebal serangan hama rayap seumur bangunan.
+                Baja ringan Zinium non-combustible tidak menyebarkan nyala api dan kebal serangan hama rayap seumur bangunan.
               </p>
             </div>
           </div>
@@ -224,7 +224,7 @@ useHead({
           :core-specs="compactSpecs"
           :model3d-url="productData.model3dUrl"
           :swatches="colorSwatches"
-          material-name="Zinium® G550"
+          material-name="Zinium G550"
           material-sub="Tegangan leleh minimum 5500 kg/cm² (Baja Mutu Tinggi)"
           sni="4096:2007 &amp; SNI 8399:2017"
         />

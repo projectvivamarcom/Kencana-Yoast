@@ -109,7 +109,7 @@ export const usePintuProduct = () => {
       finishType: 'Wood Grain Flush Sublimation',
       colorName: 'Acacia Wood Cherry',
       badge: 'Favorit Interior',
-      description: 'Desain pintu interior mewah dengan permukaan rata bermotif urat kayu alami. Menggabungkan kehangatan kayu klasik dengan kekuatan baja ringan ZINIUM® anti susut.',
+      description: 'Desain pintu interior mewah dengan permukaan rata bermotif urat kayu alami. Menggabungkan kehangatan kayu klasik dengan kekuatan baja ringan ZINIUM anti susut.',
       features: [
         'Finishing serat kayu alami anti kelupas',
         'Struktur solid peredam suara ruangan',
@@ -264,7 +264,7 @@ export const usePintuProduct = () => {
       features: [
         'Panel kaca buram atas memaksimalkan cahaya siang hari',
         'Louver bawah mengalirkan udara segar mencegah bau lembap',
-        'Baja ZINIUM® G550 tidak akan lapuk terkena air sabun',
+        'Baja ZINIUM G550 tidak akan lapuk terkena air sabun',
         'Kusen presisi interlocking mudah dipasang pada dinding keramik'
       ],
       idealFor: 'Kamar Mandi Hunian, Toilet Tamu, Villa & Homestay',
@@ -363,7 +363,7 @@ export const usePintuProduct = () => {
       icon: 'ShieldCheck',
       title: 'Kekakuan Struktural Tertinggi (203 GPa)',
       metric: '203 GPa vs 2.7 GPa (PVC)',
-      description: 'Baja ZINIUM® memiliki modulus elastisitas 203 GPa, menjadikannya 70 kali lebih kaku dibanding pintu PVC/UPVC konvensional. Daun pintu dijamin tidak akan lendut, turun, atau menggesek lantai sepanjang masa pakai.',
+      description: 'Baja ZINIUM memiliki modulus elastisitas 203 GPa, menjadikannya 70 kali lebih kaku dibanding pintu PVC/UPVC konvensional. Daun pintu dijamin tidak akan lendut, turun, atau menggesek lantai sepanjang masa pakai.',
       detail: 'Struktur rangka interlocking yang kaku dan presisi'
     },
     {
@@ -395,12 +395,12 @@ export const usePintuProduct = () => {
   // Accessories & Hardware
   const accessories: PintuAccessoryItem[] = [
     {
-      name: 'Kusen Pintu Baja Ringan ZINIUM®',
+      name: 'Kusen Pintu Baja Ringan ZINIUM',
       subtitle: 'Rangka Penopang Struktural Presisi',
       image: '/assets/img/produk-hollow-aksesoris.png',
-      description: 'Kusen arsitektural berbahan BjLAS ZINIUM® G550 yang dicetak presisi secara pabrikasi. Tahan terhadap semen basah dan plesteran dinding bata tanpa risiko korosi atau melengkung.',
+      description: 'Kusen arsitektural berbahan BjLAS ZINIUM G550 yang dicetak presisi secara pabrikasi. Tahan terhadap semen basah dan plesteran dinding bata tanpa risiko korosi atau melengkung.',
       specs: [
-        { label: 'Material', value: 'Baja ZINIUM® G550 SNI 4096:2007' },
+        { label: 'Material', value: 'Baja ZINIUM G550 SNI 4096:2007' },
         { label: 'Ketebalan Rangka', value: 'Presisi Modular KENCANA' },
         { label: 'Sistem Kunci', value: 'Interlocking Modular Profile' },
         { label: 'Kompatibilitas', value: 'Dinding Bata, Bata Ringan & Drywall' }
@@ -491,7 +491,7 @@ export const usePintuProduct = () => {
       id: 'r-panel',
       top: '28%',
       left: '50%',
-      title: 'Panel Baja Ringan ZINIUM® Anti Susut',
+      title: 'Panel Baja Ringan ZINIUM Anti Susut',
       description: 'Inti baja mutu tinggi G550 modulus elastisitas 203 GPa dengan sublimasi serat kayu alami. Tidak akan melengkung atau menyusut akibat AC atau perubahan cuaca.',
       tag: 'Inti Struktural'
     },

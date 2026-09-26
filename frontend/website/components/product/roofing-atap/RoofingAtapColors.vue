@@ -33,7 +33,7 @@ const selectColor = (color: RoofingAtapColorItem) => {
           Pilihan Warna {{ productTitle }}
         </h2>
         <p class="text-sm sm:text-base text-slate-600">
-          Tersedia dalam 7 pilihan warna elegan berbasis cat oven berkualitas tinggi (color coated) serta varian Netral Zinium® dengan spangle berkilau tahan korosi.
+          Tersedia dalam 7 pilihan warna elegan berbasis cat oven berkualitas tinggi (color coated) serta varian Netral Zinium dengan spangle berkilau tahan korosi.
         </p>
       </div>
 

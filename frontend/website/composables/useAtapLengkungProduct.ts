@@ -42,13 +42,13 @@ export const useAtapLengkungProduct = () => {
     { label: 'Lebar Efektif', value: '750 & 1.000 mm' },
     { label: 'Radius Lengkung', value: 'Kustom (R Min 300 mm)' },
     { label: 'Tebal Standar', value: '0.30 – 0.50 mm' },
-    { label: 'Bahan Material', value: 'Zinium® G550' }
+    { label: 'Bahan Material', value: 'Zinium G550' }
   ]
 
   // Parameter specifications (pure HTML table)
   const specDetails: RoofingSpecDetail[] = [
     { label: 'Nama Produk', value: 'Atap Lengkung KENCANA (Crimp Curved)' },
-    { label: 'Bahan Material', value: 'Baja Lapis Seng Aluminium Zinium® SNI 4096:2007' },
+    { label: 'Bahan Material', value: 'Baja Lapis Seng Aluminium Zinium SNI 4096:2007' },
     { label: 'Bentuk Profil', value: 'Trapesium Crimp Curve Lengkung Presisi Pabrikasi' },
     { label: 'Lebar Efektif', value: '750 mm & 1.000 mm' },
     { label: 'Radius Lengkungan', value: 'Kustom Disesuaikan dengan Gambar Kerja Struktur' },
@@ -65,7 +65,7 @@ export const useAtapLengkungProduct = () => {
       badge: 'Crimp Curve Pabrikasi',
       title: 'Teknologi Lekukan Presisi Tanpa Merusak Lapisan',
       description:
-        'Diproses dengan mesin crimping berteknologi tinggi yang membentuk kurva mulus tanpa retak pada baja ataupun pengelupasan lapisan anti karat Zinium®.',
+        'Diproses dengan mesin crimping berteknologi tinggi yang membentuk kurva mulus tanpa retak pada baja ataupun pengelupasan lapisan anti karat Zinium.',
       image: '/assets/roofing-walling/atap/atap-lengkung.png',
       imageAlt: 'Atap Lengkung Crimp Curve Kencana'
     },
@@ -119,7 +119,7 @@ export const useAtapLengkungProduct = () => {
     },
     {
       id: 'feat-6',
-      title: 'Perlindungan Korosi Zinium® SNI',
+      title: 'Perlindungan Korosi Zinium SNI',
       description:
         'Paduan 55% Aluminium dan seng berstandar SNI memberikan proteksi terhadap karat akibat cuaca ekstrem panas dan hujan asam tropis.',
       iconName: 'Sparkles'
@@ -173,26 +173,26 @@ export const useAtapLengkungProduct = () => {
       ]
     },
     {
-      name: 'Nok Lengkung Zinium®',
+      name: 'Nok Lengkung Zinium',
       subtitle: 'Bubungan Lengkung Presisi',
       image: '/assets/roofing-walling/atap/nok-c-ridge-clean.png',
       badge: 'Curved Ridge Cap',
       description:
         'Penutup bubungan atap lengkung presisi berdaya tahan korosi tinggi menjamin kerapatan pertemuan bidang atap.',
       specs: [
-        { label: 'Material', value: 'Zinium® AZ100 SNI' },
+        { label: 'Material', value: 'Zinium AZ100 SNI' },
         { label: 'Bentuk', value: 'Radius Lengkung Matching' }
       ]
     },
     {
-      name: 'Flashing Penutup Zinium®',
+      name: 'Flashing Penutup Zinium',
       subtitle: 'Lisplang & Wall Flashing',
       image: '/assets/roofing-walling/atap/flashing-penutup-clean.png',
       badge: 'Proteksi Tampias',
       description:
         'Pelindung sudut tepi dan dinding sopi-sopi untuk estetika rapi dan proteksi tempias air hujan.',
       specs: [
-        { label: 'Material', value: 'Baja Lapis Zinium®' },
+        { label: 'Material', value: 'Baja Lapis Zinium' },
         { label: 'Finishing', value: 'Matching Profil Warna' }
       ]
     },

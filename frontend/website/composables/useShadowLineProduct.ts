@@ -78,7 +78,7 @@ export const useShadowLineProduct = () => {
     {
       id: 'showcase-3',
       badge: 'Tahan Karat',
-      title: 'Lapisan Baja Zinium® G550',
+      title: 'Lapisan Baja Zinium G550',
       description:
         'Terbuat dari baja lapis aluminium-zinc berdaya tahan tinggi yang tidak memuai, anti lapuk, dan tahan korosi dalam kelembaban tinggi.',
       image: '/assets/struktural/proyek-hollow-plafon.jpg',
@@ -103,7 +103,7 @@ export const useShadowLineProduct = () => {
   ]
 
   const coreSpecs = [
-    { label: 'Material', value: 'Zinium® G550', sub: 'Tegangan leleh minimum 5500 kg/cm²' },
+    { label: 'Material', value: 'Zinium G550', sub: 'Tegangan leleh minimum 5500 kg/cm²' },
     { label: 'SNI Material', value: '4096:2007 & SNI 8399:2017' },
     { label: 'Panjang Standar', value: '3.00 Meter' },
     { label: 'Lapisan Pelindung', value: 'Zinc – Aluminium' }
@@ -112,7 +112,7 @@ export const useShadowLineProduct = () => {
   const specDetails: RoofingSpecDetail[] = [
     { label: 'Nama Produk', value: 'Shadow Line KENCANA' },
     { label: 'Kategori Produk', value: 'Struktural / Rangka Plafon / Shadow Line Z Profile' },
-    { label: 'Bahan Baku', value: 'Baja Lapis Zinium® G550 Berkekuatan Tarik Tinggi' },
+    { label: 'Bahan Baku', value: 'Baja Lapis Zinium G550 Berkekuatan Tarik Tinggi' },
     { label: 'SNI Material', value: 'SNI 4096:2007 / SNI 8399:2017' },
     { label: 'Lapisan Pelindung', value: 'Aluminium-Zinc (55% Al, 43.5% Zn, 1.5% Si)' },
     { label: 'Dimensi Penampang', value: 'Profil Z (Celah Tali Air 10 mm x 10 mm)' },
@@ -142,7 +142,7 @@ export const useShadowLineProduct = () => {
       id: 'feat-3',
       title: 'Tahan Karat & Korosi',
       description:
-        'Lapisan Zinium® Galvalum memberikan perlindungan maksimal dari kelembaban dinding dan tetesan air atap.',
+        'Lapisan Zinium Galvalum memberikan perlindungan maksimal dari kelembaban dinding dan tetesan air atap.',
       iconName: 'Layers'
     },
     {
@@ -219,7 +219,7 @@ export const useShadowLineProduct = () => {
       specs: [
         { label: 'Dimensi', value: '20 × 40 mm' },
         { label: 'Panjang', value: '4.00 Meter' },
-        { label: 'Material', value: 'Zinium® G550' }
+        { label: 'Material', value: 'Zinium G550' }
       ]
     },
     {
@@ -232,7 +232,7 @@ export const useShadowLineProduct = () => {
       specs: [
         { label: 'Dimensi', value: '20 × 20 mm' },
         { label: 'Panjang', value: '3.00 Meter' },
-        { label: 'Material', value: 'Zinium® G550' }
+        { label: 'Material', value: 'Zinium G550' }
       ]
     },
     {

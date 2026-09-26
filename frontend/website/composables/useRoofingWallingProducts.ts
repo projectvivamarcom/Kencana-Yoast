@@ -100,13 +100,13 @@ export const useRoofingWallingProducts = () => {
     },
     {
       id: 'anti-karat',
-      title: 'Perlindungan Anti Karat Zinium®',
+      title: 'Perlindungan Anti Karat Zinium',
       tagline: 'Durabilitas Jangka Panjang',
       description:
         'Teknologi paduan Zinc-Aluminium murni berstandar SNI yang mengunci baja inti dari bahaya korosi, asam hujan, dan paparan polusi lingkungan.',
       href: '/proyek-kencana',
       image: '/assets/roofing-walling/WhatsApp-Image-2026-03-25-at-10.04.32-1.jpeg',
-      badge: 'Mutu Zinium®'
+      badge: 'Mutu Zinium'
     },
     {
       id: 'ventilasi',

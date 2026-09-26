@@ -171,7 +171,7 @@ const emit = defineEmits<{
                   {{ activeModel.badge }}
                 </span>
                 <span class="px-3 py-1 rounded-full text-xs font-semibold text-slate-600 bg-slate-100">
-                  BjLAS ZINIUM® G550 SNI
+                  BjLAS ZINIUM G550 SNI
                 </span>
               </div>
 

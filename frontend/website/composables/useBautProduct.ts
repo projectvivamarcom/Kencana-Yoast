@@ -45,7 +45,7 @@ export const useBautProduct = () => {
     technicalBannerText:
       'Dirancang sedemikian rupa dengan lebar tidak sampai setengah meter, membuat atap ini mudah dipasang',
     model3dUrl: '/assets/pendukung/baut.glb',
-    materialName: 'Baja High Tensile Zinium® G550',
+    materialName: 'Baja High Tensile Zinium G550',
     materialSub: 'Baja Mutu Tinggi Tahan Geser & Tarik Ekstrem',
     sni: 'SNI 4096:2007 / AS 3566',
     panjangMax: '13 – 75 mm',
@@ -60,7 +60,7 @@ export const useBautProduct = () => {
   ]
 
   const coreSpecs: SpecItem[] = [
-    { label: 'Material', value: 'Baja High Tensile Zinium® G550', highlight: true },
+    { label: 'Material', value: 'Baja High Tensile Zinium G550', highlight: true },
     { label: 'Standar Mutu SNI', value: 'SNI 4096:2007 / AS 3566', highlight: true },
     { label: 'Uji Korosi', value: '> 1.000 Jam Salt Spray Test', highlight: true },
     { label: 'Tingkat Kekerasan', value: 'Case Hardened (HRC 55+)' },
@@ -134,7 +134,7 @@ export const useBautProduct = () => {
     },
     {
       title: 'Perlindungan Anti Karat Ekstra',
-      description: 'Lapisan pelindung Ruspert / Zinc bermutu tinggi mencegah korosi bimetalik antara baut pengikat dan rangka Zinium®.',
+      description: 'Lapisan pelindung Ruspert / Zinc bermutu tinggi mencegah korosi bimetalik antara baut pengikat dan rangka Zinium.',
       icon: 'ShieldCheck'
     },
     {

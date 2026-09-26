@@ -42,13 +42,13 @@ export const useGentengRockyProduct = () => {
     { label: 'Lebar Efektif', value: '800 mm' },
     { label: 'Finishing Khusus', value: 'Pasir Batu Alam' },
     { label: 'Tebal Standar', value: '0.25 – 0.50 mm' },
-    { label: 'Bahan Material', value: 'Zinium® AZ100 SNI' }
+    { label: 'Bahan Material', value: 'Zinium AZ100 SNI' }
   ]
 
   // Parameter specifications table
   const specDetails: RoofingSpecDetail[] = [
     { label: 'Nama Produk', value: 'Genteng Rocky KENCANA' },
-    { label: 'Bahan Baku', value: 'Baja Lapis Zinium® (55% Al, 43.5% Zn, 1.5% Si) SNI 4096:2007' },
+    { label: 'Bahan Baku', value: 'Baja Lapis Zinium (55% Al, 43.5% Zn, 1.5% Si) SNI 4096:2007' },
     { label: 'Finishing Permukaan', value: 'Taburan Pasir Batu Alam Asli (Natural Stone Granules)' },
     { label: 'Varian Profil Pilihan', value: 'Profil Klasik, Cakra, & Tora-Tora Berpasir' },
     { label: 'Lebar Efektif', value: '800 mm' },
@@ -68,7 +68,7 @@ export const useGentengRockyProduct = () => {
       badge: 'Natural Stone Granule',
       title: 'Finishing Pasir Batu Alam Peredam Suara & Penahan Panas',
       description:
-        'Lapisan butiran batu alam alami yang terikat kuat pada permukaan baja Zinium® secara efektif mereduksi kebisingan rintik hujan lebat tropis serta menahan radiasi panas matahari, membuat ruangan di bawahnya jauh lebih sejuk dan hening.',
+        'Lapisan butiran batu alam alami yang terikat kuat pada permukaan baja Zinium secara efektif mereduksi kebisingan rintik hujan lebat tropis serta menahan radiasi panas matahari, membuat ruangan di bawahnya jauh lebih sejuk dan hening.',
       image: '/assets/img/spesifikasi-genteng-rocky-2.png',
       imageAlt: 'Spesifikasi Profil Genteng Rocky Kencana'
     },
@@ -101,7 +101,7 @@ export const useGentengRockyProduct = () => {
     },
     {
       id: 'feat-3',
-      title: 'Baja Berkualitas Zinium® SNI 4096:2007',
+      title: 'Baja Berkualitas Zinium SNI 4096:2007',
       description:
         'Didukung basis baja lapis paduan aluminium-seng berstandar SNI 4096:2007 dengan lapisan AZ100 yang kuat dan tahan karat prima.',
       iconName: 'ShieldCheck'
@@ -157,7 +157,7 @@ export const useGentengRockyProduct = () => {
       description:
         'Penutup bubungan genteng metal dengan taburan pasir batu alam yang serasi dan menutup rapat titik temu atap dari tempias air.',
       specs: [
-        { label: 'Material', value: 'Zinium® AZ100 SNI' },
+        { label: 'Material', value: 'Zinium AZ100 SNI' },
         { label: 'Finishing', value: 'Natural Stone Granules' }
       ]
     },
@@ -191,7 +191,7 @@ export const useGentengRockyProduct = () => {
       image: '/assets/roofing-walling/atap/flashing-penutup-clean.png',
       badge: 'G550 High-Tensile',
       description:
-        'Profil reng Zinium® kuat tarik tinggi G550 dengan jarak presisi 385 mm sebagai tumpuan kokoh Genteng Rocky.',
+        'Profil reng Zinium kuat tarik tinggi G550 dengan jarak presisi 385 mm sebagai tumpuan kokoh Genteng Rocky.',
       specs: [
         { label: 'Material', value: 'Baja Ringan G550 SNI' },
         { label: 'Tinggi', value: '30 mm / 32 mm' }
@@ -219,7 +219,7 @@ export const useGentengRockyProduct = () => {
     introBadge: 'KENCANA Stone Granule Metal Roof',
     introHeading: 'Genteng Metal Berpasir Alami Penahan Panas & Peredam Bising Hujan Tropis',
     introDescription:
-      'Genteng Rocky KENCANA merupakan perpaduan antara genteng metal berbahan dasar baja lapis Zinium® berkualitas tinggi dengan finishing taburan pasir batu alam alami. Lapisan pasir ini secara aktif meredam suara gemuruh hujan deras tropis dan memantulkan radiasi panas matahari, menciptakan ruangan yang lebih sejuk dan hening. Dilengkapi alur kapiler ganda pada overlapping untuk menjamin atap bebas rembesan dan tidak bocor.',
+      'Genteng Rocky KENCANA merupakan perpaduan antara genteng metal berbahan dasar baja lapis Zinium berkualitas tinggi dengan finishing taburan pasir batu alam alami. Lapisan pasir ini secara aktif meredam suara gemuruh hujan deras tropis dan memantulkan radiasi panas matahari, menciptakan ruangan yang lebih sejuk dan hening. Dilengkapi alur kapiler ganda pada overlapping untuk menjamin atap bebas rembesan dan tidak bocor.',
     sideImage: '/assets/roofing-walling/genteng/genteng-rocky.png',
     technicalBannerBg: '/assets/img/produk/hero-banner.webp',
     technicalBannerText:

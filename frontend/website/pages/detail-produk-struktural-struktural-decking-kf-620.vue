@@ -227,7 +227,7 @@ useHead({
           :has-3d-model="productData.has3dModel"
           :product-image="productData.productImage"
           :swatches="colorSwatches"
-          material-name="Zinium® G550"
+          material-name="Zinium G550"
           material-sub="Tegangan leleh minimum 5500 kg/cm² (Baja Mutu Tinggi)"
           sni="4096:2007 &amp; SNI 8399:2017"
         />

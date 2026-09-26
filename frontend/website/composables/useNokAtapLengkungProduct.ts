@@ -42,15 +42,15 @@ export const useNokAtapLengkungProduct = () => {
     { label: 'Lebar Profil', value: '520 mm' },
     { label: 'Panjang Efektif', value: '0.55 Meter' },
     { label: 'Tebal Standar', value: '0.25 – 0.50 mm' },
-    { label: 'Bahan Material', value: 'Zinium® G300/G550' }
+    { label: 'Bahan Material', value: 'Zinium G300/G550' }
   ]
 
   // Parameter specifications table
   const specDetails: RoofingSpecDetail[] = [
     { label: 'Nama Produk', value: 'Nok Atap Lengkung KENCANA' },
-    { label: 'Bahan Baku', value: 'Baja Lapis Zinium® (55% Al, 43.5% Zn, 1.5% Si) SNI 4096:2007' },
+    { label: 'Bahan Baku', value: 'Baja Lapis Zinium (55% Al, 43.5% Zn, 1.5% Si) SNI 4096:2007' },
     { label: 'Lapisan Pelindung', value: 'BjLAS AZ100 Resmi Kencana' },
-    { label: 'Finishing Permukaan', value: 'Color Coated Premium & Zinium® Galvalume' },
+    { label: 'Finishing Permukaan', value: 'Color Coated Premium & Zinium Galvalume' },
     { label: 'Lebar Profil Total', value: '520 mm' },
     { label: 'Dimensi Pembagian', value: 'Sayap Kiri 175 mm, Lekuk Tengah 200 mm, Sayap Kanan 175 mm' },
     { label: 'Panjang Standar', value: '0.55 Meter (55 cm)' },
@@ -93,7 +93,7 @@ export const useNokAtapLengkungProduct = () => {
     },
     {
       id: 'feat-2',
-      title: 'Baja Lapis Zinium® SNI 4096:2007',
+      title: 'Baja Lapis Zinium SNI 4096:2007',
       description:
         'Material paduan aluminium-seng AZ100 yang kuat, tidak rapuh saat diproses crimping, dan tahan karat puluhan tahun.',
       iconName: 'ShieldCheck'
@@ -123,7 +123,7 @@ export const useNokAtapLengkungProduct = () => {
       id: 'feat-6',
       title: 'Pilihan Warna Selaras',
       description:
-        'Tersedia dalam varian warna color coated Zinium® yang serasi dengan warna lembaran atap lengkung Anda.',
+        'Tersedia dalam varian warna color coated Zinium yang serasi dengan warna lembaran atap lengkung Anda.',
       iconName: 'Sparkles'
     }
   ]
@@ -156,7 +156,7 @@ export const useNokAtapLengkungProduct = () => {
       description:
         'Lembaran atap gelombang yang diproses lengkung presisi pabrik.',
       specs: [
-        { label: 'Material', value: 'Zinium® AZ100 SNI' },
+        { label: 'Material', value: 'Zinium AZ100 SNI' },
         { label: 'Tebal', value: '0.25 - 0.50 mm' }
       ]
     },
@@ -194,7 +194,7 @@ export const useNokAtapLengkungProduct = () => {
     introBadge: 'KENCANA Roof Accessory System',
     introHeading: 'Nok Atap Lengkung Penutup Puncak Kubah & Kanopi Melengkung Presisi',
     introDescription:
-      'Nok Atap Lengkung KENCANA adalah aksesori utama pada sistem penutup atap yang berfungsi menutup celah di puncak atap melengkung. Diproduksi dengan mesin crimping berteknologi tinggi, nok ini dirancang khusus untuk mengikuti profil busur atap atau kanopi lengkung, melindungi bangunan dari debu, tempias air hujan, dan hewan kecil. Terbuat dari baja lapis Zinium® bersertifikasi SNI 4096:2007 yang tahan korosi puluhan tahun.',
+      'Nok Atap Lengkung KENCANA adalah aksesori utama pada sistem penutup atap yang berfungsi menutup celah di puncak atap melengkung. Diproduksi dengan mesin crimping berteknologi tinggi, nok ini dirancang khusus untuk mengikuti profil busur atap atau kanopi lengkung, melindungi bangunan dari debu, tempias air hujan, dan hewan kecil. Terbuat dari baja lapis Zinium bersertifikasi SNI 4096:2007 yang tahan korosi puluhan tahun.',
     sideImage: '/assets/roofing-walling/aksesoris/nok-lengkung.png',
     technicalBannerBg: '/assets/img/produk/hero-banner.webp',
     technicalBannerText:

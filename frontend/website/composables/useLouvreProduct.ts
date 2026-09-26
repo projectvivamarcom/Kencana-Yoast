@@ -97,7 +97,7 @@ export function useLouvreFeatures(): LouvreFeatureItem[] {
     {
       id: 'feat-9',
       title: 'Bahan yang berkualitas',
-      description: 'Dibuat dari baja ringan Zinium® G550 bersertifikat SNI',
+      description: 'Dibuat dari baja ringan Zinium G550 bersertifikat SNI',
       iconName: 'award'
     }
   ]
@@ -133,7 +133,7 @@ export const useLouvreProduct = () => {
     introBadge: 'KENCANA Architectural Louvre Series',
     introHeading: 'Sistem Kisi Jendela Baja Ringan Modern untuk Sirkulasi Udara & Cahaya Alami',
     introDescription:
-      'Solusi kisi-kisi jendela inovatif berbahan baja lapis paduan aluminium-seng Zinium® G550 berstandar SNI. Dirancang secara presisi untuk mengoptimalkan ventilasi silang alami, mencegah tampias air hujan, dan menyempurnakan estetika fasad arsitektur kontemporer.',
+      'Solusi kisi-kisi jendela inovatif berbahan baja lapis paduan aluminium-seng Zinium G550 berstandar SNI. Dirancang secara presisi untuk mengoptimalkan ventilasi silang alami, mencegah tampias air hujan, dan menyempurnakan estetika fasad arsitektur kontemporer.',
     sideImage: '/images/products/louvre/louvre-standing-clean.png',
     technicalBannerBg: '/images/products/louvre/Group-48096510-1-scaled.png',
     technicalBannerText:
@@ -214,7 +214,7 @@ export const useLouvreProduct = () => {
   const materialSpecs: LouvreMaterialSpec[] = [
     {
       label: 'Material',
-      value: 'Zinium® G550',
+      value: 'Zinium G550',
       description: 'Baja lapis paduan aluminium-seng mutu tinggi 550 MPa kokoh & presisi.',
       tag: 'Baja Mutu Tinggi'
     },
@@ -246,7 +246,7 @@ export const useLouvreProduct = () => {
       name: 'Netral',
       bgPattern: '/images/products/louvre/Group-48096290-2.png',
       maskImage: '/images/products/louvre/Mask-group-1-5-300x216.png',
-      description: 'Finishing perak metalik alami Zinium® yang bersih & modern'
+      description: 'Finishing perak metalik alami Zinium yang bersih & modern'
     },
     {
       id: 'swatch-3',

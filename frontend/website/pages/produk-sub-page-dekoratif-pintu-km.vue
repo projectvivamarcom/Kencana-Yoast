@@ -113,7 +113,7 @@ useHead({
         ref="pintuSpecsRef"
         :door-models="doorModels"
         :metrics="keyMetrics"
-        material-title="Baja Zinium® G550 Tahan Lembap"
+        material-title="Baja Zinium G550 Tahan Lembap"
         sni-title="4096:2007"
         characteristics="Pintu baja ringan 100% tahan air, anti jamur, anti keropos, dan higienis untuk kamar mandi hunian dan komersial."
         :swatches="colorSwatches"

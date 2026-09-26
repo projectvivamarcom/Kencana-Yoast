@@ -42,13 +42,13 @@ export const useNokBulatProduct = () => {
     { label: 'Lebar Profil', value: '210 mm' },
     { label: 'Tinggi Profil', value: '90 mm' },
     { label: 'Panjang Standar', value: '0.90 Meter' },
-    { label: 'Bahan Material', value: 'Zinium® G300/G550' }
+    { label: 'Bahan Material', value: 'Zinium G300/G550' }
   ]
 
   // Parameter specifications table
   const specDetails: RoofingSpecDetail[] = [
     { label: 'Nama Produk', value: 'Nok Bulat KENCANA (Round Ridge)' },
-    { label: 'Bahan Baku', value: 'Baja Lapis Zinium® (55% Al, 43.5% Zn, 1.5% Si) SNI 4096:2007' },
+    { label: 'Bahan Baku', value: 'Baja Lapis Zinium (55% Al, 43.5% Zn, 1.5% Si) SNI 4096:2007' },
     { label: 'Lapisan Pelindung', value: 'BjLAS AZ100 Resmi Kencana' },
     { label: 'Finishing Permukaan', value: 'Color Coated Glossy & Varian Taburan Pasir (Rocky)' },
     { label: 'Lebar Profil', value: '210 mm' },
@@ -100,7 +100,7 @@ export const useNokBulatProduct = () => {
     },
     {
       id: 'feat-3',
-      title: 'Baja Lapis Zinium® SNI 4096:2007',
+      title: 'Baja Lapis Zinium SNI 4096:2007',
       description:
         'Ketahanan korosi superior dari paduan aluminium-seng AZ100 yang teruji tahan karat dalam berbagai cuaca ekstrem.',
       iconName: 'ShieldCheck'
@@ -135,7 +135,7 @@ export const useNokBulatProduct = () => {
       code: 'NOK-BLT-CLR-90',
       lebarEfektif: '210 mm',
       tinggiGelombang: '90 mm',
-      aplikasi: 'Panjang 0.90 Meter — Finishing cat mengkilap pilihan warna Zinium® untuk atap modern dan hunian asri.'
+      aplikasi: 'Panjang 0.90 Meter — Finishing cat mengkilap pilihan warna Zinium untuk atap modern dan hunian asri.'
     },
     {
       name: 'Nok Bulat Berpasir / Rocky (0.90M)',
@@ -157,7 +157,7 @@ export const useNokBulatProduct = () => {
         'Genteng metal klasik yang sangat serasi dipadukan dengan Nok Bulat melengkung.',
       specs: [
         { label: 'Lebar Efektif', value: '800 mm' },
-        { label: 'Material', value: 'Zinium® AZ100' }
+        { label: 'Material', value: 'Zinium AZ100' }
       ]
     },
     {
@@ -206,7 +206,7 @@ export const useNokBulatProduct = () => {
     introBadge: 'KENCANA Roof Accessory System',
     introHeading: 'Nok Bulat Bubungan Puncak Setengah Lingkaran Aerodinamis & Elegan',
     introDescription:
-      'Nok Bulat KENCANA adalah aksesori utama pada sistem penutup atap yang berfungsi menutup celah di puncak atap dan jurai luar bangunan. Menghadirkan profil lengkung setengah lingkaran yang elegan dan aerodinamis, nok ini memecah terpaan angin badai serta melindungi bangunan dari debu, air hujan, dan hewan kecil. Diproduksi dari baja lapis Zinium® bersertifikasi SNI 4096:2007 yang tahan karat puluhan tahun.',
+      'Nok Bulat KENCANA adalah aksesori utama pada sistem penutup atap yang berfungsi menutup celah di puncak atap dan jurai luar bangunan. Menghadirkan profil lengkung setengah lingkaran yang elegan dan aerodinamis, nok ini memecah terpaan angin badai serta melindungi bangunan dari debu, air hujan, dan hewan kecil. Diproduksi dari baja lapis Zinium bersertifikasi SNI 4096:2007 yang tahan karat puluhan tahun.',
     sideImage: '/assets/roofing-walling/aksesoris/nok-bulat.png',
     technicalBannerBg: '/assets/img/produk/hero-banner.webp',
     technicalBannerText:

@@ -107,7 +107,7 @@ export const useEcoclipProduct = () => {
 
   // Detailed Specifications (converting Spek-atap1-.png into pure HTML code)
   const specDetails: EcoclipSpecDetail[] = [
-    { label: 'Material', value: 'Zinium® G550', highlight: true },
+    { label: 'Material', value: 'Zinium G550', highlight: true },
     { label: 'Kuat Tarik Baja', value: 'G550 (Tegangan Leleh Min 5500 kg/cm²)', highlight: true },
     { label: 'SNI Material', value: '4096:2007, SNI 8399:2017', highlight: true },
     { label: 'Lapisan Pelindung', value: 'Zinc – Aluminium (55% Al, 43.5% Zn, 1.5% Si)' },
@@ -221,7 +221,7 @@ export const useEcoclipProduct = () => {
       description:
         'Sistem penjepitan dari bahan baja "High Tensile" (Fixing Strap) memberikan ketahanan tinggi terhadap kebocoran dan beban angin yang kuat.',
       specs: [
-        { label: 'Bahan', value: 'Baja High Tensile Zinium®' },
+        { label: 'Bahan', value: 'Baja High Tensile Zinium' },
         { label: 'Tipe', value: 'Concealed Fixing Bracket' },
         { label: 'Fungsi', value: 'Klip pengunci tanpa melubangi atap' }
       ]
@@ -253,14 +253,14 @@ export const useEcoclipProduct = () => {
       ]
     },
     {
-      name: 'Nok Standar C-Ridge & Flashing Zinium®',
-      subtitle: 'Bubungan & Flashing Tepi Zinium®',
+      name: 'Nok Standar C-Ridge & Flashing Zinium',
+      subtitle: 'Bubungan & Flashing Tepi Zinium',
       image: '/assets/roofing-walling/atap/Group-48096589.png',
-      badge: 'Zinium® Steel Ridge',
+      badge: 'Zinium Steel Ridge',
       description:
         'Penutup nok bubungan puncak dan penutup sudut tepi dinding yang presisi serta menjamin kerapatan terhadap tempias hujan angin badai.',
       specs: [
-        { label: 'Bahan', value: 'Baja Lapis Zinium® SNI 4096:2007' },
+        { label: 'Bahan', value: 'Baja Lapis Zinium SNI 4096:2007' },
         { label: 'Profil', value: 'C-Ridge / Flashing Sudut Tepi' },
         { label: 'Panjang', value: 'Custom Sesuai Kebutuhan Proyek' }
       ]

@@ -42,7 +42,7 @@ export const useRoofingAtapProducts = () => {
       image: '/assets/roofing-walling/atap/ecoclip.png',
       href: '/detail-produk-roofingwailing-atap-ecolip',
       description: 'Sistem atap klip pengunci tersembunyi tanpa melubangi lembaran atap, menjamin perlindungan 100% bebas kebocoran untuk bentang panjang dan sudut landai.',
-      specs: ['Lebar Efektif: 690 & 1000 mm', 'Sistem Penguncian Tersembunyi (Klip)', 'Baja Lapis Zinium® SNI']
+      specs: ['Lebar Efektif: 690 & 1000 mm', 'Sistem Penguncian Tersembunyi (Klip)', 'Baja Lapis Zinium SNI']
     },
     {
       id: 'ecosnap',
@@ -162,7 +162,7 @@ export const useRoofingAtapProducts = () => {
       image: '/assets/roofing-walling/atap/atap-lengkung.png',
       href: '/detail-produk-roofing-wailing-atap-atap-lengkung',
       description: 'Atap baja crimping lengkung tanpa sambungan untuk arsitektur kubah (dome), kanopi kurva, hangar pesawat, fasilitas olahraga, dan jembatan penyeberangan.',
-      specs: ['Kustom Radius Sesuai Desain Arsitek', 'Tanpa Sambungan Baut Tengah', 'Bahan Zinium® Fleksibel Berkekuatan G550']
+      specs: ['Kustom Radius Sesuai Desain Arsitek', 'Tanpa Sambungan Baut Tengah', 'Bahan Zinium Fleksibel Berkekuatan G550']
     },
     {
       id: 'lengkung-flora',

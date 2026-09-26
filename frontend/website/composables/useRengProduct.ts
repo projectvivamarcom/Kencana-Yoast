@@ -50,7 +50,7 @@ export const useRengProduct = () => {
   const specDetails: RoofingSpecDetail[] = [
     { label: 'Nama Produk', value: 'Reng Asimetris KENCANA' },
     { label: 'Kategori Produk', value: 'Struktural / Rangka Baja Ringan / Reng Atap' },
-    { label: 'Bahan Baku', value: 'Baja Lapis Zinium® (55% Al, 43.5% Zn, 1.5% Si) High Tensile G550' },
+    { label: 'Bahan Baku', value: 'Baja Lapis Zinium (55% Al, 43.5% Zn, 1.5% Si) High Tensile G550' },
     { label: 'Standar Mutu', value: 'SNI 8399:2017 (Rangka Baja Ringan) & SNI 4096:2007/2019 (BjLAS)' },
     { label: 'Lapisan Pelindung (Coating)', value: 'AZ 100 / AZ 150 (Tahan Korosi & Iklim Tropis)' },
     { label: 'Panjang Standar', value: '6.00 Meter' },
@@ -110,7 +110,7 @@ export const useRengProduct = () => {
       id: 'feat-4',
       title: 'Tahan Korosi & Rayap Tropis',
       description:
-        'Dilapisi paduan Aluminium-Zinc Zinium® tahan kelembapan udara tropis, tidak lapuk oleh serangan serangga pemakan kayu.',
+        'Dilapisi paduan Aluminium-Zinc Zinium tahan kelembapan udara tropis, tidak lapuk oleh serangan serangga pemakan kayu.',
       iconName: 'Flame'
     },
     {
@@ -158,7 +158,7 @@ export const useRengProduct = () => {
   const accessories: RoofingAccessoryItem[] = [
     {
       name: 'Kanal C (Truss) KENCANA',
-      subtitle: 'Profil Kasau Kuda-Kuda Baja Ringan Zinium® G550',
+      subtitle: 'Profil Kasau Kuda-Kuda Baja Ringan Zinium G550',
       image: '/assets/struktural/prod-sub-kanal-c.webp',
       badge: 'Kasau Match',
       description: 'Kasau utama rangka kuda-kuda tempat reng bertumpu dan disekrup dengan kuat.',
@@ -180,13 +180,13 @@ export const useRengProduct = () => {
     },
     {
       name: 'Genteng Metal KENCANA',
-      subtitle: 'Genteng Zinium® Cakra, Klasik & Rocky Berpasir',
+      subtitle: 'Genteng Zinium Cakra, Klasik & Rocky Berpasir',
       image: '/assets/roofing-walling/genteng/genteng-cakra.png',
       badge: 'Roof Tile Match',
-      description: 'Penutup atap genteng metal Zinium® varian Cakra, Klasik, Rocky, dan Tora-Tora.',
+      description: 'Penutup atap genteng metal Zinium varian Cakra, Klasik, Rocky, dan Tora-Tora.',
       specs: [
         { label: 'Lebar Efektif', value: '800 mm' },
-        { label: 'Bahan', value: 'Zinium® AZ100' }
+        { label: 'Bahan', value: 'Zinium AZ100' }
       ]
     },
     {

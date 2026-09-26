@@ -79,7 +79,7 @@ export function usePintuKMProduct() {
       category: 'glass',
       categoryLabel: 'Panel Kaca Buram',
       specs: [
-        'Material: Zinium® Tahan Lembap G550',
+        'Material: Zinium Tahan Lembap G550',
         'Fitur: Panel Kaca Buram Tempered',
         '100% Anti Karat & Lapuk'
       ]
@@ -93,7 +93,7 @@ export function usePintuKMProduct() {
       category: 'louver',
       categoryLabel: 'Ventilasi & Louver',
       specs: [
-        'Material: Zinium® Baja Ringan G550',
+        'Material: Zinium Baja Ringan G550',
         'Fitur: Celah Sirkulasi Udara Segar',
         'Mencegah Bau & Lembap Berlebih'
       ]
@@ -107,7 +107,7 @@ export function usePintuKMProduct() {
       category: 'solid',
       categoryLabel: 'Solid Minimalis',
       specs: [
-        'Material: Zinium® Baja Ringan G550',
+        'Material: Zinium Baja Ringan G550',
         'Struktur: Daun Pintu Solid Kedap',
         'Tahan Paparan Air Sabun'
       ]
@@ -121,7 +121,7 @@ export function usePintuKMProduct() {
       category: 'solid',
       categoryLabel: 'Solid Minimalis',
       specs: [
-        'Material: Zinium® Baja Ringan G550',
+        'Material: Zinium Baja Ringan G550',
         'Desain: Lis Aksen Minimalis Halus',
         'Stabilitas Dimensi Presisi'
       ]
@@ -135,7 +135,7 @@ export function usePintuKMProduct() {
       category: 'glass',
       categoryLabel: 'Panel Kaca Buram',
       specs: [
-        'Material: Zinium® Baja Ringan G550',
+        'Material: Zinium Baja Ringan G550',
         'Fitur: Kaca Buram Natural Transparan',
         'Hemat Energi Penerangan Siang'
       ]
@@ -149,7 +149,7 @@ export function usePintuKMProduct() {
       category: 'louver',
       categoryLabel: 'Ventilasi & Louver',
       specs: [
-        'Material: Zinium® Baja Ringan G550',
+        'Material: Zinium Baja Ringan G550',
         'Fitur: Louver Airflow Bawah Khusus',
         'Anti Pengap & Cepat Kering'
       ]
@@ -183,7 +183,7 @@ export function usePintuKMProduct() {
       badge: 'Tahan Kelembapan Tinggi',
       title: 'Solusi Pintu Kamar Mandi Kebal Keropos & Air',
       description:
-        'Dirancang khusus untuk area basah dan lembap ekstrem. Baja lapis Zinium® G550 tidak berkarat dan tidak keropos meskipun terpapar cipratan air sabun setiap hari.',
+        'Dirancang khusus untuk area basah dan lembap ekstrem. Baja lapis Zinium G550 tidak berkarat dan tidak keropos meskipun terpapar cipratan air sabun setiap hari.',
       image: '/assets/pintu/km-classic/intro-door-tall.webp',
       imageAlt: 'Detail Struktur Pintu Kamar Mandi KENCANA'
     },
@@ -192,7 +192,7 @@ export function usePintuKMProduct() {
       badge: '100% Anti Rayap',
       title: 'Bebas Rayap, Lapuk & Higienis Tanpa Jamur',
       description:
-        'Material metal Zinium® higienis yang tidak disukai rayap dan jamur. Sangat mudah dibersihkan dan menjaga kebersihan serta kesehatan lingkungan kamar mandi Anda seumur hidup.',
+        'Material metal Zinium higienis yang tidak disukai rayap dan jamur. Sangat mudah dibersihkan dan menjaga kebersihan serta kesehatan lingkungan kamar mandi Anda seumur hidup.',
       image: '/assets/pintu/km-classic/intro-door-top.webp',
       imageAlt: 'Detail Kusen & Panel Pintu Kamar Mandi'
     },
@@ -213,7 +213,7 @@ export function usePintuKMProduct() {
       id: 'f1',
       icon: '/assets/icons/8.png',
       title: '100% Tahan Air & Bebas Keropos',
-      description: 'Material baja lapis Zinium® G550 tahan cipratan air konstan dan kelembapan tinggi tanpa keropos.'
+      description: 'Material baja lapis Zinium G550 tahan cipratan air konstan dan kelembapan tinggi tanpa keropos.'
     },
     {
       id: 'f2',
@@ -240,9 +240,9 @@ export function usePintuKMProduct() {
       name: 'Kusen Baja Tahan Lembap',
       subtitle: 'Kusen Area Basah',
       image: '/assets/pintu/km-classic/KM-Velva.webp',
-      description: 'Kusen presisi baja Zinium® dengan segel peredam kedap air dan anti keropos seumur hidup.',
+      description: 'Kusen presisi baja Zinium dengan segel peredam kedap air dan anti keropos seumur hidup.',
       specs: [
-        { label: 'Material', value: 'Baja Zinium® G550' },
+        { label: 'Material', value: 'Baja Zinium G550' },
         { label: 'Ketebalan', value: '0.60 – 0.70 mm' },
         { label: 'Keunggulan', value: '100% Tahan Air & Sabun' }
       ]
@@ -275,7 +275,7 @@ export function usePintuKMProduct() {
       image: '/assets/pintu/km-classic/KM-Serra.webp',
       description: 'Bilah kisi ventilasi aerodinamis yang mengalirkan udara segar tanpa mengorbankan privasi.',
       specs: [
-        { label: 'Bahan', value: 'Baja Lapis Zinium®' },
+        { label: 'Bahan', value: 'Baja Lapis Zinium' },
         { label: 'Fungsi', value: 'Anti Bau & Lembap' },
         { label: 'Perawatan', value: 'Mudah Dibersihkan' }
       ]

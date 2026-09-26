@@ -103,14 +103,14 @@ export function useGreenhouseProduct() {
       label: 'Ketebalan',
       value: '0.35 - 0.50',
       unit: 'mm',
-      sublabel: 'Baja struktural Zinium®'
+      sublabel: 'Baja struktural Zinium'
     }
   ]
 
   const materialSpecs: GreenhouseMaterialSpec[] = [
     {
       label: 'Material',
-      value: 'Zinium® G300 / G550',
+      value: 'Zinium G300 / G550',
       description: 'Tegangan leleh minimum 5500 kg/cm²',
       tag: 'Baja Mutu Tinggi'
     },
@@ -140,7 +140,7 @@ export function useGreenhouseProduct() {
       name: 'Silver Zinium',
       code: 'SILVER-ZINIUM',
       image: '/assets/greenhouse/Mask-group-1-5-300x216.png',
-      description: 'Permukaan kilau spangle khas Zinium® dengan lapisan pasivasi anti karat'
+      description: 'Permukaan kilau spangle khas Zinium dengan lapisan pasivasi anti karat'
     }
   ]
 
@@ -168,7 +168,7 @@ export function useGreenhouseProduct() {
       badge: 'Daya Tahan Tinggi',
       title: 'Tahan Karat & Awet',
       description:
-        'Bahan baja lapis Zinc-Aluminium Zinium® tahan terhadap kelembapan tinggi, kabut embun greenhouse, dan semprotan pupuk kimia pertanian.',
+        'Bahan baja lapis Zinc-Aluminium Zinium tahan terhadap kelembapan tinggi, kabut embun greenhouse, dan semprotan pupuk kimia pertanian.',
       image: '/assets/greenhouse/spring-clip-detail-tahan-karat.webp',
       imageAlt: 'Tahan Karat Spring Clip'
     }
@@ -202,7 +202,7 @@ export function useGreenhouseProduct() {
     {
       id: 'feat-5',
       title: 'Anti Karat & Tahan Cuaca',
-      description: 'Memakai bahan yang berkualitas baja lapis paduan Zinc-Aluminium Zinium® yang tahan lama terhadap cuaca tropis basah.',
+      description: 'Memakai bahan yang berkualitas baja lapis paduan Zinc-Aluminium Zinium yang tahan lama terhadap cuaca tropis basah.',
       iconName: 'sparkles'
     }
   ]

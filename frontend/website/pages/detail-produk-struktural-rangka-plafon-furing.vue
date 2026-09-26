@@ -43,13 +43,13 @@ useHead({
     {
       name: 'description',
       content:
-        'Sistem Rangka Furing Kencana adalah solusi rangka plafon modular berbahan baja ringan Zinium® yang dirancang untuk kepraktisan, kecepatan pemasangan, dan kekuatan optimal.'
+        'Sistem Rangka Furing Kencana adalah solusi rangka plafon modular berbahan baja ringan Zinium yang dirancang untuk kepraktisan, kecepatan pemasangan, dan kekuatan optimal.'
     },
     { property: 'og:title', content: 'Detail Produk Struktural / Rangka Plafon / Furing - Kencana Ahlinya Baja Ringan' },
     {
       property: 'og:description',
       content:
-        'Furing System KENCANA sistem rangka gantung modular bersuspensi klip presisi, Zinium® G550 anti lendut dan tahan karat seumur bangunan.'
+        'Furing System KENCANA sistem rangka gantung modular bersuspensi klip presisi, Zinium G550 anti lendut dan tahan karat seumur bangunan.'
     },
     { property: 'og:image', content: '/assets/struktural/card-clean-furing.png' },
     { property: 'og:type', content: 'product' },
@@ -223,7 +223,7 @@ useHead({
           :core-specs="compactSpecs"
           :model3d-url="productData.model3dUrl"
           :swatches="colorSwatches"
-          material-name="Zinium® G550"
+          material-name="Zinium G550"
           material-sub="Tegangan leleh minimum 5500 kg/cm² (Baja Mutu Tinggi)"
           sni="4096:2007 &amp; SNI 8399:2017"
         />

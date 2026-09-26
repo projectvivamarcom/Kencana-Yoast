@@ -33,7 +33,7 @@ const scrollTo = (id: string) => {
           Dua Pilar Solusi Pintu Arsitektural untuk Seluruh Sudut Bangunan
         </h2>
         <p class="text-sm sm:text-base md:text-lg text-slate-600 leading-relaxed">
-          KENCANA merevolusi konstruksi pintu di Indonesia dengan menghadirkan solusi pintu berbahan dasar <b>Baja Lapis Aluminium Seng (BjLAS) ZINIUM® G550</b>. Dirancang presisi untuk menjawab tantangan iklim tropis—dari kenyamanan akustik kamar tidur hingga ketahanan air konstan area basah kamar mandi.
+          KENCANA merevolusi konstruksi pintu di Indonesia dengan menghadirkan solusi pintu berbahan dasar <b>Baja Lapis Aluminium Seng (BjLAS) ZINIUM G550</b>. Dirancang presisi untuk menjawab tantangan iklim tropis—dari kenyamanan akustik kamar tidur hingga ketahanan air konstan area basah kamar mandi.
         </p>
       </div>
 
@@ -140,7 +140,7 @@ const scrollTo = (id: string) => {
         </div>
       </div>
 
-      <!-- Comparative Engineering Fact: Baja ZINIUM® vs Bahan Konvensional -->
+      <!-- Comparative Engineering Fact: Baja ZINIUM vs Bahan Konvensional -->
       <div class="rounded-3xl bg-slate-900 text-white p-6 sm:p-10 border border-slate-800">
         <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
           <div class="max-w-xl space-y-2">
@@ -151,7 +151,7 @@ const scrollTo = (id: string) => {
               Modulus Elastisitas 203 GPa Menjamin Kepresisian Permanen
             </h4>
             <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
-              Tingkat kekakuan bahan (Modulus of Elasticity) menentukan ketahanan pintu terhadap deformasi dan lendutan. Pintu PVC umumnya hanya memiliki modulus 2.7–3.0 GPa sehingga mudah melengkung, sedangkan Baja ZINIUM® mencapai <b>203 GPa</b>.
+              Tingkat kekakuan bahan (Modulus of Elasticity) menentukan ketahanan pintu terhadap deformasi dan lendutan. Pintu PVC umumnya hanya memiliki modulus 2.7–3.0 GPa sehingga mudah melengkung, sedangkan Baja ZINIUM mencapai <b>203 GPa</b>.
             </p>
           </div>
 
@@ -167,7 +167,7 @@ const scrollTo = (id: string) => {
               <span class="text-[10px] text-amber-400 block mt-1">Rentan Rayap</span>
             </div>
             <div class="p-4 rounded-2xl bg-red-600/20 border border-red-500/50 text-center">
-              <span class="text-[11px] text-red-300 block mb-1 font-bold">Baja ZINIUM®</span>
+              <span class="text-[11px] text-red-300 block mb-1 font-bold">Baja ZINIUM</span>
               <span class="text-lg sm:text-xl font-black text-white">203 GPa</span>
               <span class="text-[10px] text-emerald-400 block mt-1 font-bold">Kaku &amp; Presisi</span>
             </div>

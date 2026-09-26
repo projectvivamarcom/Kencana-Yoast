@@ -234,7 +234,7 @@ useHead({
           :product-image="productData.productImage"
           visual-badge-text="Model 3D Wire Mesh"
           :swatches="colorSwatches"
-          material-name="Zinium® G550"
+          material-name="Zinium G550"
           material-sub="Tegangan leleh minimum 5500 kg/cm² (Baja Mutu Tinggi)"
           sni="4096:2007"
         />

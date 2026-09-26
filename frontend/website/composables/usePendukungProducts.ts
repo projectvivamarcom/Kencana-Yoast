@@ -36,7 +36,7 @@ export const usePendukungProducts = () => {
       href: '/products?cat=talang',
       image: '/assets/pendukung/talang_hub_card.webp',
       alt: 'Talang System Kencana',
-      badge: 'ZINIUM® DRAINAGE',
+      badge: 'ZINIUM DRAINAGE',
       description:
         'Sistem pembuangan dan saluran drainase air hujan atap bangunan berbahan Zinium anti karat, lengkap dengan palung saluran, pipa tegak downpipe, elbow belokan, support klem, dan bracket hanger.'
     },
@@ -123,7 +123,7 @@ export const usePendukungProducts = () => {
       category: 'Insulasi',
       tagline: 'Kombinasi Atap & Bubble Insulation',
       description:
-        'Kombinasi atap metal Zinium® bersama lapisan Bubble Insulation KENCANA menghadirkan hunian yang sejuk, hening, dan tahan cuaca ekstrem tanpa karat.',
+        'Kombinasi atap metal Zinium bersama lapisan Bubble Insulation KENCANA menghadirkan hunian yang sejuk, hening, dan tahan cuaca ekstrem tanpa karat.',
       href: '/proyek-kencana',
       image: '/assets/pendukung/kr-5-zoom-out.jpg',
       badge: 'Solusi Termal'

@@ -45,7 +45,7 @@ export const useRoofingAksesorisProducts = () => {
       description: 'Nok penutup bubungan atap dengan profil lekukan sirip presisi yang mencengkeram gelombang atap baja ringan secara sempurna, mencegah tampias air dan masuknya hama.',
       specs: [
         'Profil: Cropping lekuk gelombang presisi',
-        'Material: Baja Lapis Zinium® SNI 4096:2007',
+        'Material: Baja Lapis Zinium SNI 4096:2007',
         'Efektif Mencegah Tampias Hujan Badai'
       ]
     },
@@ -60,7 +60,7 @@ export const useRoofingAksesorisProducts = () => {
       description: 'Nok bubungan khusus atap genteng metal (Cakra, Klasik, Rocky, Tora-Tora). Memiliki sayap penutup proporsional untuk tampilan atap hunian yang rapi dan estetis.',
       specs: [
         'Finishing: Color Coated & Natural Sand Coated',
-        'Material: Baja Zinium® G300 / G550 Berkualitas',
+        'Material: Baja Zinium G300 / G550 Berkualitas',
         'Presisi Sambungan Kuncian Anti Retak'
       ]
     },
@@ -75,7 +75,7 @@ export const useRoofingAksesorisProducts = () => {
       description: 'Nok wuwungan berprofil kurva setengah lingkaran dengan emboss ribbed pengaku struktural. Menghadirkan siluet atap yang lembut, aerodinamis, dan bebas rembes.',
       specs: [
         'Desain: Setengah Lingkaran dengan Rib Penguat',
-        'Material: Zinium® Tahan Karat Optimal',
+        'Material: Zinium Tahan Karat Optimal',
         'Aliran Air Hujan Simetris dan Lancar'
       ]
     },
@@ -90,7 +90,7 @@ export const useRoofingAksesorisProducts = () => {
       description: 'Nok bubungan bentuk sudut V universal yang fleksibel untuk berbagai kemiringan atap pelana, limasan, maupun jurai. Mudah dipasang dengan proteksi maksimal.',
       specs: [
         'Bentuk: Segitiga V-Flange Universal',
-        'Material: Baja Zinium® AZ 70 - AZ 100',
+        'Material: Baja Zinium AZ 70 - AZ 100',
         'Sayap Lebar Efektif Menutup Celah Atap'
       ]
     },
@@ -105,7 +105,7 @@ export const useRoofingAksesorisProducts = () => {
       description: 'Nok bumbungan kurva dengan tekukan crimping presisi pabrikasi untuk menyambung puncak kanopi dan atap berprofil lengkung arsitektural tanpa celah.',
       specs: [
         'Pabrikasi: Crimping Lekuk Mesin Presisi',
-        'Material: High Tensile Steel Zinium® SNI',
+        'Material: High Tensile Steel Zinium SNI',
         'Sempurna untuk Kubah & Kanopi Lengkung'
       ]
     },
@@ -120,7 +120,7 @@ export const useRoofingAksesorisProducts = () => {
       description: 'Nok profil modern dengan flange pengunci khusus bergaya standing seam / clip lock. Meminimalisir sekrup tembus untuk ketahanan ekstra dari kebocoran.',
       specs: [
         'Model: SPC Flange Profil Modern',
-        'Material: Zinium® Anti Korosi Maksimal',
+        'Material: Zinium Anti Korosi Maksimal',
         'Tampilan Bersih & Tahan Terpaan Angin Kencang'
       ]
     },
@@ -135,7 +135,7 @@ export const useRoofingAksesorisProducts = () => {
       description: 'Alat sirkulasi pembuang panas dan udara lembab alami bertenaga hembusan angin tanpa listrik 24 jam nonstop. Menggunakan bearing presisi yang hening dan tahan cuaca tropis.',
       specs: [
         'Operasional: Otomatis Tenaga Angin (Bebas Listrik)',
-        'Material: Zinium® / Aluminium Anti Karat Kuat',
+        'Material: Zinium / Aluminium Anti Karat Kuat',
         'Sistem Bearing Tertutup Anti Bising & Awet'
       ]
     }

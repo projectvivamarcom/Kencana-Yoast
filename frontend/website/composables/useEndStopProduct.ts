@@ -54,7 +54,7 @@ export const useEndStopProduct = () => {
     technicalDrawingImage: '/assets/struktural/spek-endstop.png',
     technicalBannerBg: '/assets/struktural/exp-decking-floordeck-kekuatan.jpg',
     technicalBannerText:
-      'Pelat End Stop KENCANA berbahan Zinium® G550, dirancang presisi untuk menutup rongga gelombang floordeck dan mencegah luberan semen cor.'
+      'Pelat End Stop KENCANA berbahan Zinium G550, dirancang presisi untuk menutup rongga gelombang floordeck dan mencegah luberan semen cor.'
   }
 
   // 3 HTML Anatomy cards
@@ -79,8 +79,8 @@ export const useEndStopProduct = () => {
     },
     {
       id: 'showcase-3',
-      badge: 'Anti Karat Zinium®',
-      title: 'Material Baja Zinium® G550',
+      badge: 'Anti Karat Zinium',
+      title: 'Material Baja Zinium G550',
       description:
         'Dibuat dari baja lapis seng-aluminium mutu tinggi yang tahan korosi dan memiliki kekakuan prima menahan tekanan beton basah.',
       image: '/assets/struktural/exp-decking-lantai-dua.jpg',
@@ -98,14 +98,14 @@ export const useEndStopProduct = () => {
 
   // Compact 4-Row Specifications matching Image 2 Parameter box
   const compactSpecs = [
-    { label: 'Lapisan Pelindung', value: 'Zinium® G550 Tahan Karat' },
+    { label: 'Lapisan Pelindung', value: 'Zinium G550 Tahan Karat' },
     { label: 'Fungsi Utama', value: 'Penutup Ujung Gelombang Floordeck' },
     { label: 'Kompatibilitas', value: 'Ecodeck 1000 & KF-620 Kencana' },
     { label: 'Keunggulan Kerja', value: 'Mencegah Luberan Semen Cor & Hasil Rapi', isHighlight: true }
   ]
 
   const coreSpecs = [
-    { label: 'Material', value: 'Zinium® G550', sub: 'Tegangan leleh minimum 5500 kg/cm²' },
+    { label: 'Material', value: 'Zinium G550', sub: 'Tegangan leleh minimum 5500 kg/cm²' },
     { label: 'SNI Material', value: '4096:2007 & SNI 8399:2017' },
     { label: 'Tinggi Penutup', value: '45 mm & 54 mm' },
     { label: 'Lapisan Pelindung', value: 'Zinc – Aluminium' }
@@ -114,7 +114,7 @@ export const useEndStopProduct = () => {
   const specDetails: RoofingSpecDetail[] = [
     { label: 'Nama Produk', value: 'End Stop Floordeck KENCANA' },
     { label: 'Kategori Produk', value: 'Struktural / Struktural Decking / Endstop Profil' },
-    { label: 'Bahan Baku', value: 'Baja Lapis Zinium® G550 Berkekuatan Tarik Tinggi' },
+    { label: 'Bahan Baku', value: 'Baja Lapis Zinium G550 Berkekuatan Tarik Tinggi' },
     { label: 'SNI Material', value: 'SNI 4096:2007 / SNI 8399:2017' },
     { label: 'Pilihan Tinggi Profil', value: '45 mm (Ecodeck 1000) & 54 mm (KF-620)' },
     { label: 'Pilihan Lebar', value: '1000 mm & 620 mm (Custom)' },
@@ -162,9 +162,9 @@ export const useEndStopProduct = () => {
     },
     {
       id: 'feat-6',
-      title: 'Tahan Karat Lapisan Zinium®',
+      title: 'Tahan Karat Lapisan Zinium',
       description:
-        'Lapisan aluminium seng Zinium® melindungi pelat dari oksidasi dan kelembaban adukan beton cor basah.',
+        'Lapisan aluminium seng Zinium melindungi pelat dari oksidasi dan kelembaban adukan beton cor basah.',
       iconName: 'Award'
     },
     {
@@ -220,7 +220,7 @@ export const useEndStopProduct = () => {
       specs: [
         { label: 'Lebar', value: '1000 mm' },
         { label: 'Tinggi', value: '45 mm' },
-        { label: 'Material', value: 'Zinium® G550' }
+        { label: 'Material', value: 'Zinium G550' }
       ]
     },
     {

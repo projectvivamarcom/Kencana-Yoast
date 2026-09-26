@@ -42,13 +42,13 @@ export const useGentengCakraProduct = () => {
     { label: 'Lebar Efektif', value: '800 mm' },
     { label: 'Tinggi Gelombang', value: '20 mm' },
     { label: 'Tebal Standar', value: '0.25 – 0.50 mm' },
-    { label: 'Bahan Material', value: 'Zinium® G300/G550' }
+    { label: 'Bahan Material', value: 'Zinium G300/G550' }
   ]
 
   // Parameter specifications table
   const specDetails: RoofingSpecDetail[] = [
     { label: 'Nama Produk', value: 'Genteng Cakra KENCANA' },
-    { label: 'Bahan Baku', value: 'Baja Lapis Zinium® (55% Al, 43.5% Zn, 1.5% Si) SNI 4096:2007' },
+    { label: 'Bahan Baku', value: 'Baja Lapis Zinium (55% Al, 43.5% Zn, 1.5% Si) SNI 4096:2007' },
     { label: 'Finishing Permukaan', value: 'Taburan Pasir Alami (Rocky Granule) / Color Coated' },
     { label: 'Bentuk Profil', value: 'Multi Gelombang Simetris Berdaya Tampung Tinggi' },
     { label: 'Lebar Efektif', value: '800 mm' },
@@ -108,7 +108,7 @@ export const useGentengCakraProduct = () => {
     },
     {
       id: 'feat-4',
-      title: 'Baja Berkualitas Zinium® SNI 4096',
+      title: 'Baja Berkualitas Zinium SNI 4096',
       description:
         'Diproduksi dari baja lapis paduan aluminium-seng berdaya tahan karat puluhan tahun dengan standar jaminan mutu bersertifikasi SNI.',
       iconName: 'ShieldCheck'
@@ -157,7 +157,7 @@ export const useGentengCakraProduct = () => {
       description:
         'Penutup bubungan genteng metal dengan lekukan pas menutup rapat pertemuan puncak genteng Cakra dari tempias air.',
       specs: [
-        { label: 'Material', value: 'Zinium® AZ100 SNI' },
+        { label: 'Material', value: 'Zinium AZ100 SNI' },
         { label: 'Tipe', value: 'Nok Cakra Berpasir / Color' }
       ]
     },
@@ -191,7 +191,7 @@ export const useGentengCakraProduct = () => {
       image: '/assets/roofing-walling/atap/flashing-penutup-clean.png',
       badge: 'G550 High-Tensile',
       description:
-        'Profil reng baja ringan Zinium® berkekuatan tinggi dengan jarak presisi 385 mm untuk dudukan genteng Cakra.',
+        'Profil reng baja ringan Zinium berkekuatan tinggi dengan jarak presisi 385 mm untuk dudukan genteng Cakra.',
       specs: [
         { label: 'Material', value: 'Baja Ringan G550 SNI' },
         { label: 'Tinggi', value: '30 mm / 32 mm' }

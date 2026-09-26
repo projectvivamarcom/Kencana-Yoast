@@ -102,7 +102,7 @@ export const useRoofingAtapDetailProducts = () => {
     },
     {
       id: 'netral-zinium',
-      name: 'Netral Zinium®',
+      name: 'Netral Zinium',
       code: 'Galvalume Silver Spangle',
       image: '/assets/roofing-walling/atap/Mask-group-1-5-300x216.png'
     }
@@ -130,11 +130,11 @@ export const useRoofingAtapDetailProducts = () => {
       lebarEfektif: '690 mm & 1000 mm',
       tebalStandar: '0.40 – 0.75 mm BMT/TCT',
       kemiringanMin: '1° – 2° (Sangat Landai)',
-      bahanMaterial: 'Zinium® (55% Al, 43.5% Zn, 1.5% Si)',
+      bahanMaterial: 'Zinium (55% Al, 43.5% Zn, 1.5% Si)',
       panjangStandar: 'Sesuai Pesanan (Cut-to-Length)',
       spesifikasi: [
         { label: 'Nama Produk', value: 'Ecoclip (690 & 1000) KENCANA' },
-        { label: 'Bahan Material', value: 'Baja Lapis Seng Aluminium Zinium® SNI 4096:2007' },
+        { label: 'Bahan Material', value: 'Baja Lapis Seng Aluminium Zinium SNI 4096:2007' },
         { label: 'Tipe Sambungan', value: 'Boltless (Klip Pengunci Tersembunyi / Concealed Fixing)' },
         { label: 'Lebar Efektif', value: '690 mm (Ecoclip 690) & 1.000 mm (Ecoclip 1000)' },
         { label: 'Ketebalan Lembaran', value: '0.40 mm – 0.75 mm (BMT / TCT)' },
@@ -194,13 +194,13 @@ export const useRoofingAtapDetailProducts = () => {
           desc: 'Klip pengunci baja galvanis mutu tinggi penahan lembaran atap secara kokoh tanpa melubangi permukaan luar.'
         },
         {
-          name: 'Nok Standar C-Ridge Zinium®',
+          name: 'Nok Standar C-Ridge Zinium',
           image: '/assets/roofing-walling/atap/Group-48096589.png',
-          badge: 'Zinium® Steel Ridge',
+          badge: 'Zinium Steel Ridge',
           desc: 'Penutup bubungan atap presisi berdaya tahan korosi tinggi yang menjamin kekedapan air di puncak atap.'
         },
         {
-          name: 'Flashing Penutup Zinium®',
+          name: 'Flashing Penutup Zinium',
           image: '/assets/roofing-walling/atap/Group-48096567-4.png',
           badge: 'Weatherproof Flashing',
           desc: 'Pelindung sudut tepi dan dinding sopi-sopi untuk estetika rapi dan proteksi tampias air hujan angin kencang.'
@@ -233,11 +233,11 @@ export const useRoofingAtapDetailProducts = () => {
       lebarEfektif: '445 mm',
       tebalStandar: '0.30 – 0.50 mm BMT/TCT',
       kemiringanMin: '2° (Landai)',
-      bahanMaterial: 'Zinium® (55% Al, 43.5% Zn, 1.5% Si)',
+      bahanMaterial: 'Zinium (55% Al, 43.5% Zn, 1.5% Si)',
       panjangStandar: 'Sesuai Pesanan (Cut-to-Length)',
       spesifikasi: [
         { label: 'Nama Produk', value: 'Ecosnap-445 (Fixingsnap) KENCANA' },
-        { label: 'Bahan Material', value: 'Baja Lapis Seng Aluminium Zinium® SNI 4096:2007' },
+        { label: 'Bahan Material', value: 'Baja Lapis Seng Aluminium Zinium SNI 4096:2007' },
         { label: 'Tipe Sambungan', value: 'Snap-Lock Interlocking (Fixing Snap Tersembunyi)' },
         { label: 'Lebar Efektif', value: '445 mm (Tepat Di Bawah Setengah Meter)' },
         { label: 'Ketebalan Lembaran', value: '0.30 mm – 0.50 mm (BMT / TCT)' },
@@ -284,19 +284,19 @@ export const useRoofingAtapDetailProducts = () => {
       ],
       specificAccessories: [
         {
-          name: 'Fixing Snap Ecosnap Zinium®',
+          name: 'Fixing Snap Ecosnap Zinium',
           image: '/assets/roofing-walling/atap/Group-48096630.png',
           badge: 'Snap-Lock Hidden Clip',
           desc: 'Klip snap tersembunyi berteknologi interlock yang mengunci sayap atap secara kuat tanpa sekrup tembus.'
         },
         {
-          name: 'Nok Standar C-Ridge Zinium®',
+          name: 'Nok Standar C-Ridge Zinium',
           image: '/assets/roofing-walling/atap/Group-48096589.png',
-          badge: 'Zinium® Steel Ridge',
+          badge: 'Zinium Steel Ridge',
           desc: 'Penutup nok puncak atap presisi tinggi pelindung perbatasan bidang atap dari angin dan curah hujan lebat.'
         },
         {
-          name: 'Flashing Penutup Zinium®',
+          name: 'Flashing Penutup Zinium',
           image: '/assets/roofing-walling/atap/Group-48096567-4.png',
           badge: 'Weatherproof Flashing',
           desc: 'Pelindung perbatasan tepi, jurai luar, dan dinding sopi-sopi pencegah rembesan samping berpenampilan rapi.'
@@ -329,11 +329,11 @@ export const useRoofingAtapDetailProducts = () => {
       lebarEfektif: '750 mm & 1000 mm',
       tebalStandar: '0.25 – 0.50 mm BMT/TCT',
       kemiringanMin: '3°',
-      bahanMaterial: 'Zinium® (55% Al, 43.5% Zn, 1.5% Si)',
+      bahanMaterial: 'Zinium (55% Al, 43.5% Zn, 1.5% Si)',
       panjangStandar: 'Sesuai Pesanan (Cut-to-Length)',
       spesifikasi: [
         { label: 'Nama Produk', value: 'Ecospan (750 & 1000) KENCANA' },
-        { label: 'Bahan Material', value: 'Baja Lapis Seng Aluminium Zinium® SNI 4096:2007' },
+        { label: 'Bahan Material', value: 'Baja Lapis Seng Aluminium Zinium SNI 4096:2007' },
         { label: 'Bentuk Profil', value: 'Trapesium Bentang Lebar dengan Alur Kapiler Overlap' },
         { label: 'Lebar Efektif', value: '750 mm (Ecospan 750) & 1.000 mm (Ecospan 1000)' },
         { label: 'Ketebalan Lembaran', value: '0.25 mm – 0.50 mm (BMT / TCT)' },
@@ -387,13 +387,13 @@ export const useRoofingAtapDetailProducts = () => {
       ],
       specificAccessories: [
         {
-          name: 'Nok Standar C-Ridge Zinium®',
+          name: 'Nok Standar C-Ridge Zinium',
           image: '/assets/roofing-walling/atap/Group-48096589.png',
-          badge: 'Zinium® Steel Ridge',
+          badge: 'Zinium Steel Ridge',
           desc: 'Bubungan atap bersudut presisi pelindung pertemuan bidang puncak atap trapesium.'
         },
         {
-          name: 'Flashing Penutup Zinium®',
+          name: 'Flashing Penutup Zinium',
           image: '/assets/roofing-walling/atap/Group-48096567-4.png',
           badge: 'Weatherproof Flashing',
           desc: 'Pelindung lisplang dan dinding penutup samping peredam hembusan angin kencang.'
@@ -432,11 +432,11 @@ export const useRoofingAtapDetailProducts = () => {
       lebarEfektif: '1060 mm (Lebar Ekstra)',
       tebalStandar: '0.25 – 0.50 mm BMT/TCT',
       kemiringanMin: '5°',
-      bahanMaterial: 'Zinium® (55% Al, 43.5% Zn, 1.5% Si)',
+      bahanMaterial: 'Zinium (55% Al, 43.5% Zn, 1.5% Si)',
       panjangStandar: 'Sesuai Pesanan (Cut-to-Length)',
       spesifikasi: [
         { label: 'Nama Produk', value: 'Ecotrim-1060 KENCANA' },
-        { label: 'Bahan Material', value: 'Baja Lapis Seng Aluminium Zinium® SNI 4096:2007' },
+        { label: 'Bahan Material', value: 'Baja Lapis Seng Aluminium Zinium SNI 4096:2007' },
         { label: 'Bentuk Profil', value: '5 Gelombang Trapesium dengan Rusuk Kaku Anti-Penyok' },
         { label: 'Lebar Efektif', value: '1.060 mm (Lebar Ekstra Ekonomis)' },
         { label: 'Ketebalan Lembaran', value: '0.25 mm – 0.50 mm (BMT / TCT)' },
@@ -483,13 +483,13 @@ export const useRoofingAtapDetailProducts = () => {
       ],
       specificAccessories: [
         {
-          name: 'Nok Standar C-Ridge Zinium®',
+          name: 'Nok Standar C-Ridge Zinium',
           image: '/assets/roofing-walling/atap/Group-48096589.png',
-          badge: 'Zinium® Steel Ridge',
+          badge: 'Zinium Steel Ridge',
           desc: 'Penutup bubungan atap trapesium presisi dengan alur pengunci pelindung bocor.'
         },
         {
-          name: 'Flashing Penutup Zinium®',
+          name: 'Flashing Penutup Zinium',
           image: '/assets/roofing-walling/atap/Group-48096567-4.png',
           badge: 'Weatherproof Flashing',
           desc: 'Pelindung sudut dinding dan lisplang penahan rembesan air hujan bertekanan tinggi.'
@@ -528,11 +528,11 @@ export const useRoofingAtapDetailProducts = () => {
       lebarEfektif: '680 mm / 750 mm',
       tebalStandar: '0.25 – 0.45 mm BMT/TCT',
       kemiringanMin: '5°',
-      bahanMaterial: 'Zinium® (55% Al, 43.5% Zn, 1.5% Si)',
+      bahanMaterial: 'Zinium (55% Al, 43.5% Zn, 1.5% Si)',
       panjangStandar: 'Sesuai Pesanan (Cut-to-Length)',
       spesifikasi: [
         { label: 'Nama Produk', value: 'Econine KENCANA' },
-        { label: 'Bahan Material', value: 'Baja Lapis Seng Aluminium Zinium® SNI 4096:2007' },
+        { label: 'Bahan Material', value: 'Baja Lapis Seng Aluminium Zinium SNI 4096:2007' },
         { label: 'Bentuk Profil', value: '9 Gelombang Rapat (High-Density Ribs)' },
         { label: 'Lebar Efektif', value: '680 mm' },
         { label: 'Ketebalan Lembaran', value: '0.25 mm – 0.45 mm (BMT / TCT)' },
@@ -550,7 +550,7 @@ export const useRoofingAtapDetailProducts = () => {
         {
           icon: 'ShieldCheck',
           title: 'Tahan Cuaca Ekstrem',
-          subtitle: 'Proteksi Zinium® SNI',
+          subtitle: 'Proteksi Zinium SNI',
           description: 'Lapisan paduan seng-aluminium melindungi dari karat asam air hujan dan korosi atmosfer tropis Indonesia.'
         },
         {
@@ -578,13 +578,13 @@ export const useRoofingAtapDetailProducts = () => {
       ],
       specificAccessories: [
         {
-          name: 'Nok Standar C-Ridge Zinium®',
+          name: 'Nok Standar C-Ridge Zinium',
           image: '/assets/roofing-walling/atap/Group-48096589.png',
-          badge: 'Zinium® Steel Ridge',
+          badge: 'Zinium Steel Ridge',
           desc: 'Penutup nok puncak atap Zinium tahan cuaca ekstrem dan anti karat.'
         },
         {
-          name: 'Flashing Penutup Zinium®',
+          name: 'Flashing Penutup Zinium',
           image: '/assets/roofing-walling/atap/Group-48096567-4.png',
           badge: 'Weatherproof Flashing',
           desc: 'Flashing tepi kanopi dan pertemuan dinding pelindung cipratan air hujan.'
@@ -623,11 +623,11 @@ export const useRoofingAtapDetailProducts = () => {
       lebarEfektif: '800 mm',
       tebalStandar: '0.25 – 0.40 mm BMT/TCT',
       kemiringanMin: '5°',
-      bahanMaterial: 'Zinium® (55% Al, 43.5% Zn, 1.5% Si)',
+      bahanMaterial: 'Zinium (55% Al, 43.5% Zn, 1.5% Si)',
       panjangStandar: 'Sesuai Pesanan (Cut-to-Length)',
       spesifikasi: [
         { label: 'Nama Produk', value: 'Gelombang Bulat KENCANA' },
-        { label: 'Bahan Material', value: 'Baja Lapis Seng Aluminium Zinium® SNI 4096:2007' },
+        { label: 'Bahan Material', value: 'Baja Lapis Seng Aluminium Zinium SNI 4096:2007' },
         { label: 'Bentuk Profil', value: 'Sinusoidal (Gelombang Bulat Melengkung Mulus)' },
         { label: 'Lebar Efektif', value: '800 mm' },
         { label: 'Ketebalan Lembaran', value: '0.25 mm – 0.40 mm (BMT / TCT)' },
@@ -673,13 +673,13 @@ export const useRoofingAtapDetailProducts = () => {
       ],
       specificAccessories: [
         {
-          name: 'Nok Bulat Zinium®',
+          name: 'Nok Bulat Zinium',
           image: '/assets/roofing-walling/atap/Group-48096589.png',
           badge: 'Sinusoidal Ridge Cap',
           desc: 'Penutup nok bubungan berprofil lengkung bulat serasi dengan lembaran atap sinusoidal.'
         },
         {
-          name: 'Flashing Penutup Zinium®',
+          name: 'Flashing Penutup Zinium',
           image: '/assets/roofing-walling/atap/Group-48096567-4.png',
           badge: 'Weatherproof Flashing',
           desc: 'Pelindung pertemuan jurai luar dan tepi samping atap berprofil rapi.'
@@ -718,11 +718,11 @@ export const useRoofingAtapDetailProducts = () => {
       lebarEfektif: '760 mm',
       tebalStandar: '0.30 – 0.50 mm BMT/TCT',
       kemiringanMin: '3°',
-      bahanMaterial: 'Zinium® (55% Al, 43.5% Zn, 1.5% Si)',
+      bahanMaterial: 'Zinium (55% Al, 43.5% Zn, 1.5% Si)',
       panjangStandar: 'Sesuai Pesanan (Cut-to-Length)',
       spesifikasi: [
         { label: 'Nama Produk', value: 'KR-3 (760) KENCANA' },
-        { label: 'Bahan Material', value: 'Baja Lapis Seng Aluminium Zinium® SNI 4096:2007' },
+        { label: 'Bahan Material', value: 'Baja Lapis Seng Aluminium Zinium SNI 4096:2007' },
         { label: 'Tinggi Rusuk Gelombang', value: '30 mm (Ekstra Tinggi / Deep Rib)' },
         { label: 'Lebar Efektif', value: '760 mm' },
         { label: 'Jumlah Rusuk', value: '3 Gelombang Trapesium dengan Garis Rusuk Tengah' },
@@ -769,13 +769,13 @@ export const useRoofingAtapDetailProducts = () => {
       ],
       specificAccessories: [
         {
-          name: 'Nok Standar C-Ridge Zinium®',
+          name: 'Nok Standar C-Ridge Zinium',
           image: '/assets/roofing-walling/atap/Group-48096589.png',
-          badge: 'Zinium® Steel Ridge',
+          badge: 'Zinium Steel Ridge',
           desc: 'Penutup nok puncak atap berkekuatan tinggi dengan alur pengunci kedap air.'
         },
         {
-          name: 'Flashing Penutup Zinium®',
+          name: 'Flashing Penutup Zinium',
           image: '/assets/roofing-walling/atap/Group-48096567-4.png',
           badge: 'Weatherproof Flashing',
           desc: 'Pelindung jurai luar dan tepi samping atap penahan tampias badai hujan lebat.'
@@ -814,11 +814,11 @@ export const useRoofingAtapDetailProducts = () => {
       lebarEfektif: '750 mm',
       tebalStandar: '0.25 – 0.50 mm BMT/TCT',
       kemiringanMin: '5°',
-      bahanMaterial: 'Zinium® (55% Al, 43.5% Zn, 1.5% Si)',
+      bahanMaterial: 'Zinium (55% Al, 43.5% Zn, 1.5% Si)',
       panjangStandar: 'Sesuai Pesanan (Cut-to-Length)',
       spesifikasi: [
         { label: 'Nama Produk', value: 'KR-5 (750) KENCANA' },
-        { label: 'Bahan Material', value: 'Baja Lapis Seng Aluminium Zinium® SNI 4096:2007' },
+        { label: 'Bahan Material', value: 'Baja Lapis Seng Aluminium Zinium SNI 4096:2007' },
         { label: 'Bentuk Profil', value: '5 Gelombang Trapesium Simetris dengan Alur Pengaman' },
         { label: 'Lebar Efektif', value: '750 mm' },
         { label: 'Jumlah Rusuk', value: '5 Gelombang Trapesium Berjarak Presisi' },
@@ -849,7 +849,7 @@ export const useRoofingAtapDetailProducts = () => {
         {
           icon: 'ShieldCheck',
           title: 'Presisi Roll-Forming SNI',
-          subtitle: 'Bahan Zinium® Anti Karat',
+          subtitle: 'Bahan Zinium Anti Karat',
           description: 'Diproduksi dengan mesin roll-forming presisi berkecepatan tinggi yang menjamin kelurusan dan kerapatan sambungan antar lembar.'
         }
       ],
@@ -865,13 +865,13 @@ export const useRoofingAtapDetailProducts = () => {
       ],
       specificAccessories: [
         {
-          name: 'Nok Standar C-Ridge Zinium®',
+          name: 'Nok Standar C-Ridge Zinium',
           image: '/assets/roofing-walling/atap/Group-48096589.png',
-          badge: 'Zinium® Steel Ridge',
+          badge: 'Zinium Steel Ridge',
           desc: 'Penutup nok puncak atap presisi berdaya tahan korosi tinggi menjamin kerapatan puncak.'
         },
         {
-          name: 'Flashing Penutup Zinium®',
+          name: 'Flashing Penutup Zinium',
           image: '/assets/roofing-walling/atap/Group-48096567-4.png',
           badge: 'Weatherproof Flashing',
           desc: 'Pelindung sudut tepi dan dinding sopi-sopi untuk estetika rapi dan proteksi tempias air hujan.'

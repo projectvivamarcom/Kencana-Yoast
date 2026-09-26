@@ -342,7 +342,7 @@ const resetCamera = () => {
             Material
           </span>
           <h2 class="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
-            {{ materialName || 'Zinium® G550' }}
+            {{ materialName || 'Zinium G550' }}
           </h2>
           <p class="text-xs text-slate-500 font-medium">
             {{ materialSub || 'Tegangan leleh minimum 5500 kg/cm² (Baja Mutu Tinggi)' }}

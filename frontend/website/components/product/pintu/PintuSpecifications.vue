@@ -14,7 +14,7 @@ const props = withDefaults(
     initialModelId?: string
   }>(),
   {
-    materialTitle: 'Baja Zinium® G550',
+    materialTitle: 'Baja Zinium G550',
     sniTitle: '4096:2007',
     characteristics: 'Pintu baja ringan anti rayap, tidak memuai, presisi & kokoh seumur hidup',
     swatches: () => []
@@ -53,11 +53,30 @@ defineExpose({
 
 <template>
   <section id="Spesifikasi" class="w-full py-4 sm:py-8 scroll-mt-28">
+    <!-- Key Metrics 4-Column Bar: Moved to Top (Directly below Red Sticky Navbar) -->
+    <div class="mb-6 sm:mb-8 bg-slate-50/70 rounded-xl border border-slate-200/80 p-3.5 sm:p-4">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-0 divide-y md:divide-y-0 md:divide-x divide-slate-200/80">
+        <div
+          v-for="(metric, idx) in metrics"
+          :key="metric.label"
+          class="flex flex-col justify-center text-center px-3"
+          :class="idx > 0 ? 'pt-2 md:pt-0' : ''"
+        >
+          <span class="text-[11px] sm:text-xs font-medium text-slate-500 mb-0.5">
+            {{ metric.label }}
+          </span>
+          <span class="text-sm sm:text-base lg:text-lg font-bold font-geist text-[#B3000B] tracking-tight">
+            {{ metric.value }}
+          </span>
+        </div>
+      </div>
+    </div>
+
     <!-- Main 2-Column Section: Varian Pintu Showcase (Left) + Specifications & Swatches (Right) -->
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-10 items-center">
       <!-- LEFT COLUMN: Interactive Varian Pintu Showcase (Replacing 3D viewer) -->
       <div
-        class="relative w-full aspect-[4/5] sm:aspect-[4/3] lg:aspect-auto lg:h-[420px] rounded-2xl bg-gradient-to-b from-slate-50/80 via-white to-slate-50/60 flex flex-col items-center justify-between p-4 sm:p-5 overflow-hidden border border-slate-200/90 shadow-xs group"
+        class="relative w-full aspect-[4/5] sm:aspect-[4/3] lg:aspect-auto lg:h-[420px] rounded-2xl bg-gradient-to-b from-slate-50/80 via-white to-slate-50/60 flex flex-col items-center justify-between p-4 sm:p-5 border border-slate-200/90 shadow-xs"
       >
         <!-- Showcase Header -->
         <div class="w-full flex items-center justify-end z-10">
@@ -73,7 +92,7 @@ defineExpose({
         </div>
 
         <!-- Center: High-Res Transparent Door Visual -->
-        <div class="relative w-full flex-1 flex items-center justify-center py-2 overflow-hidden">
+        <div class="relative w-full flex-1 flex items-center justify-center py-2">
           <!-- Background Ambient Glow -->
           <div class="absolute w-48 h-48 rounded-full bg-red-50/60 blur-2xl -z-10 pointer-events-none"></div>
 
@@ -82,7 +101,7 @@ defineExpose({
               <img
                 :src="activeModel?.image"
                 :alt="activeModel?.name"
-                class="max-h-[250px] sm:max-h-[280px] lg:max-h-[300px] w-auto object-contain drop-shadow-md transition-transform duration-300 group-hover:scale-105"
+                class="max-h-[250px] sm:max-h-[280px] lg:max-h-[300px] w-auto object-contain drop-shadow-md"
                 loading="eager"
               />
             </div>
@@ -103,7 +122,7 @@ defineExpose({
               class="px-2.5 sm:px-3 py-1 rounded-lg text-xs font-medium transition-all duration-200 cursor-pointer focus:outline-none"
               :class="[
                 activeModelId === model.id
-                  ? 'bg-red-600 text-white font-bold shadow-xs scale-105'
+                  ? 'bg-red-600 text-white font-bold shadow-xs'
                   : 'bg-white/90 text-slate-700 hover:bg-slate-100 hover:text-slate-900 border border-slate-200/90'
               ]"
             >
@@ -215,38 +234,17 @@ defineExpose({
       </div>
     </div>
 
-    <!-- Key Metrics 4-Column Bar: Compact & Proportional (Exact match to Ceiling) -->
-    <div class="mt-6 sm:mt-8 bg-slate-50/70 rounded-xl border border-slate-200/80 p-3.5 sm:p-4">
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-0 divide-y md:divide-y-0 md:divide-x divide-slate-200/80">
-        <div
-          v-for="(metric, idx) in metrics"
-          :key="metric.label"
-          class="flex flex-col justify-center text-center px-3"
-          :class="idx > 0 ? 'pt-2 md:pt-0' : ''"
-        >
-          <span class="text-[11px] sm:text-xs font-medium text-slate-500 mb-0.5">
-            {{ metric.label }}
-          </span>
-          <span class="text-sm sm:text-base lg:text-lg font-bold font-geist text-[#B3000B] tracking-tight">
-            {{ metric.value }}
-          </span>
-        </div>
-      </div>
-    </div>
+    
   </section>
 </template>
 
 <style scoped>
 .fade-model-enter-active,
 .fade-model-leave-active {
-  transition: opacity 0.2s ease, transform 0.2s ease;
+  transition: opacity 0.2s ease;
 }
-.fade-model-enter-from {
-  opacity: 0;
-  transform: scale(0.96);
-}
+.fade-model-enter-from,
 .fade-model-leave-to {
   opacity: 0;
-  transform: scale(1.04);
 }
 </style>
