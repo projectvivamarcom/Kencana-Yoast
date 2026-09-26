@@ -8,7 +8,6 @@ export interface InsulasiVariant {
   diameter: string
   thicknessWeight: string
   application: string
-  badge: string
   image?: string
 }
 
@@ -89,7 +88,6 @@ export const useInsulasiProduct = () => {
       diameter: '+/- 34 cm',
       thicknessWeight: '4 mm | +/- 5 kg (per roll)',
       application: 'Sangat cocok untuk rumah tinggal, kanopi teras, ruko, dan bangunan bertingkat.',
-      badge: 'BEST SELLER',
       image: '/assets/pendukung/insulasi_showcase_hd_clean.png'
     },
     {
@@ -102,7 +100,6 @@ export const useInsulasiProduct = () => {
       diameter: '+/- 34 cm',
       thicknessWeight: '4 mm | +/- 9 kg (per roll)',
       application: 'Ideal untuk gedung olahraga, aula serbaguna, restoran, dan workshop komersial.',
-      badge: 'HEAVY DUTY',
       image: '/assets/pendukung/insulasi_roll_upright_hd.png'
     },
     {
@@ -115,7 +112,6 @@ export const useInsulasiProduct = () => {
       diameter: '+/- 35 cm',
       thicknessWeight: '10 mm | +/- 350 gsm',
       application: 'Direkomendasikan untuk kawasan industri, pergudangan bentang lebar, dan manufaktur berskala besar.',
-      badge: 'FIRE RETARDANT',
       image: '/assets/pendukung/insulasi_roll_horizontal_hd.png'
     }
   ]
