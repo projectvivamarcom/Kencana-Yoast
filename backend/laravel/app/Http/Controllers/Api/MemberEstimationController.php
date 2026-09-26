@@ -81,6 +81,8 @@ class MemberEstimationController extends Controller
             'results' => $validated['results'],
             'total_cost' => $validated['total_cost'] ?? null,
             'notes' => $validated['notes'] ?? null,
+            'contact_status' => 'inbound_cs',
+            'contacted_at' => now(),
         ]);
 
         return response()->json([

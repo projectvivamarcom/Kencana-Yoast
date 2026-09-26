@@ -479,8 +479,9 @@ const handleConsultationSubmit = async () => {
     furing: furingResults.value
   }
 
+  let ticketCode = ''
   try {
-    await saveEstimation({
+    const saveRes = await saveEstimation({
       calculation_type: activeTab.value,
       title: `Penawaran: ${categoryName}`,
       inputs: {
@@ -494,6 +495,10 @@ const handleConsultationSubmit = async () => {
       notes: `Sumber Info: ${finalSource} | Pemohon: ${clientName.value.trim()} (WA: ${clientPhone.value.trim()})`
     })
 
+    if (saveRes && saveRes.data) {
+      ticketCode = (saveRes.data as any).ticket_code || (saveRes.data.id ? `EST-${String(saveRes.data.id).padStart(5, '0')}` : '')
+    }
+
     saveSuccessToast.value = true
     setTimeout(() => {
       saveSuccessToast.value = false
@@ -504,9 +509,11 @@ const handleConsultationSubmit = async () => {
     isSubmittingConsultation.value = false
   }
 
+  const ticketHeader = ticketCode ? `[No. Tiket: #${ticketCode}]\n` : ''
+
   const message = `Halo Tim Halo KENCANA,
 
-Saya ingin konsultasi teknis dan penawaran material resmi untuk hasil estimasi kalkulator:
+${ticketHeader}Saya ingin konsultasi teknis dan penawaran material resmi untuk hasil estimasi kalkulator:
 ------------------------------------------
 Kategori: ${categoryName}
 Nama Pemohon: ${clientName.value.trim()}

@@ -21,7 +21,16 @@ import {
   Sparkles,
   Info,
   RotateCcw,
-  Filter
+  Filter,
+  CheckCircle2,
+  Clock,
+  CheckSquare,
+  Square,
+  AlertCircle,
+  Check,
+  Send,
+  PhoneForwarded,
+  ArrowRightCircle
 } from 'lucide-vue-next'
 import { laravelClient } from '../../services/http/laravelClient'
 import PageHeader from '../../components/common/PageHeader.vue'
@@ -42,10 +51,16 @@ interface EstimationLead {
   user_id: number
   calculation_type: 'rangkaAtap' | 'kebutuhanAtap' | 'paraPara' | 'furing'
   title: string
+  ticket_code?: string
   inputs: Record<string, any>
   results: Record<string, any>
   total_cost?: number
   notes?: string
+  contact_status?: 'inbound_cs' | 'completed' | 'escalated' | 'follow_up' | 'pending' | 'contacted'
+  contacted_at?: string | null
+  contacted_by?: number | null
+  contacted_by_user?: { id: number; name: string; username?: string } | null
+  admin_notes?: string | null
   created_at: string
   updated_at: string
   user?: EstimationUser
@@ -57,6 +72,13 @@ interface StatsSummary {
   kebutuhanAtap: number
   paraPara: number
   furing: number
+  inbound_cs?: number
+  completed?: number
+  escalated?: number
+  follow_up?: number
+  pending?: number
+  contacted?: number
+  sources?: Record<string, number>
 }
 
 // State
@@ -66,12 +88,19 @@ const stats = ref<StatsSummary>({
   rangkaAtap: 0,
   kebutuhanAtap: 0,
   paraPara: 0,
-  furing: 0
+  furing: 0,
+  inbound_cs: 0,
+  completed: 0,
+  escalated: 0,
+  follow_up: 0,
+  pending: 0,
+  sources: {}
 })
 const isLoading = ref(false)
 const search = ref('')
 const selectedType = ref('all')
 const selectedSource = ref('all')
+const selectedContactStatus = ref('all')
 const selectedDatePreset = ref('all')
 const dateFrom = ref('')
 const dateTo = ref('')
@@ -80,6 +109,11 @@ const lastPage = ref(1)
 const perPage = ref(15)
 const totalRecords = ref(0)
 const noticeMessage = ref<string | null>(null)
+
+// Selection & Bulk Actions
+const selectedIds = ref<number[]>([])
+const isBulkDeleting = ref(false)
+const isBulkDeleteModalOpen = ref(false)
 
 const referralSources = [
   'Website',
@@ -121,12 +155,76 @@ const typeBadges: Record<string, { label: string; class: string; icon: any }> = 
   }
 }
 
+// Contact status metadata & descriptions for 2-team coordination
+const statusConfig: Record<string, { label: string; shortLabel: string; badgeClass: string; icon: any; hint: string }> = {
+  inbound_cs: {
+    label: 'Dialihkan ke CS Halo KENCANA',
+    shortLabel: 'Dialihkan ke CS WA',
+    badgeClass: 'bg-sky-50 text-sky-700 border-sky-300 hover:bg-sky-100',
+    icon: PhoneForwarded,
+    hint: 'User telah membuka chat ke Tim CS Halo KENCANA (0811-3115-8000). Admin website dilarang menghubungi agar tidak bentrok.'
+  },
+  completed: {
+    label: 'Selesai Ditangani CS',
+    shortLabel: 'Selesai oleh CS',
+    badgeClass: 'bg-emerald-50 text-emerald-700 border-emerald-300 hover:bg-emerald-100',
+    icon: CheckCircle2,
+    hint: 'Konsultasi di WhatsApp Halo KENCANA sudah tuntas / deal.'
+  },
+  escalated: {
+    label: 'Eskalasi ke Sales / Cabang',
+    shortLabel: 'Eskalasi ke Sales',
+    badgeClass: 'bg-orange-50 text-orange-700 border-orange-300 hover:bg-orange-100 font-bold',
+    icon: AlertCircle,
+    hint: 'Tim CS mengalihkan ke Admin/Sales Kantor untuk penawaran PO resmi / survey lapangan.'
+  },
+  follow_up: {
+    label: 'Perlu Follow-up Tambahan',
+    shortLabel: 'Perlu Follow-up',
+    badgeClass: 'bg-purple-50 text-purple-700 border-purple-300 hover:bg-purple-100',
+    icon: ArrowRightCircle,
+    hint: 'User belum merespon chat CS setelah 1-2 hari. Admin dapat menghubungi untuk konfirmasi layanan.'
+  },
+  pending: {
+    label: 'Belum Dihubungi',
+    shortLabel: 'Belum Dihubungi',
+    badgeClass: 'bg-gray-100 text-gray-700 border-gray-300 hover:bg-gray-200',
+    icon: Clock,
+    hint: 'Data penawaran baru yang belum diproses.'
+  }
+}
+
+const getStatusMeta = (status?: string) => {
+  if (!status || status === 'contacted') {
+    return status === 'contacted' ? statusConfig.completed : statusConfig.inbound_cs
+  }
+  return statusConfig[status] || statusConfig.inbound_cs
+}
+
+// Selection helpers
+const isAllSelected = computed(() => {
+  return estimations.value.length > 0 && selectedIds.value.length === estimations.value.length
+})
+
+const isSomeSelected = computed(() => {
+  return selectedIds.value.length > 0 && selectedIds.value.length < estimations.value.length
+})
+
+const toggleSelectAll = () => {
+  if (isAllSelected.value) {
+    selectedIds.value = []
+  } else {
+    selectedIds.value = estimations.value.map(item => item.id)
+  }
+}
+
 // Check if any filter is active
 const hasActiveFilters = computed(() => {
   return (
     search.value.trim() !== '' ||
     selectedType.value !== 'all' ||
     selectedSource.value !== 'all' ||
+    selectedContactStatus.value !== 'all' ||
     selectedDatePreset.value !== 'all' ||
     dateFrom.value !== '' ||
     dateTo.value !== ''
@@ -138,9 +236,11 @@ const resetFilters = () => {
   search.value = ''
   selectedType.value = 'all'
   selectedSource.value = 'all'
+  selectedContactStatus.value = 'all'
   selectedDatePreset.value = 'all'
   dateFrom.value = ''
   dateTo.value = ''
+  selectedIds.value = []
   fetchEstimations(1)
 }
 
@@ -161,6 +261,9 @@ const fetchEstimations = async (page = 1) => {
     }
     if (selectedSource.value !== 'all') {
       params.source = selectedSource.value
+    }
+    if (selectedContactStatus.value !== 'all') {
+      params.contact_status = selectedContactStatus.value
     }
     if (selectedDatePreset.value !== 'all') {
       if (selectedDatePreset.value === 'custom') {
@@ -204,7 +307,7 @@ const closeDetail = () => {
   selectedEstimation.value = null
 }
 
-// Delete handling
+// Single Delete handling
 const requestDelete = (item: EstimationLead) => {
   itemToDelete.value = item
   isDeleteModalOpen.value = true
@@ -215,6 +318,7 @@ const confirmDelete = async () => {
   try {
     await laravelClient.delete(`/admin/estimations/${itemToDelete.value.id}`)
     noticeMessage.value = 'Data penawaran/estimasi berhasil dihapus.'
+    selectedIds.value = selectedIds.value.filter(id => id !== itemToDelete.value?.id)
     fetchEstimations(currentPage.value)
   } catch (error: any) {
     console.error('Failed to delete estimation:', error)
@@ -224,8 +328,67 @@ const confirmDelete = async () => {
   }
 }
 
+// Bulk Actions
+const requestBulkDelete = () => {
+  if (selectedIds.value.length === 0) return
+  isBulkDeleteModalOpen.value = true
+}
+
+const confirmBulkDelete = async () => {
+  if (selectedIds.value.length === 0) return
+  isBulkDeleting.value = true
+  try {
+    const res = await laravelClient.post('/admin/estimations/bulk-delete', {
+      ids: selectedIds.value
+    })
+    noticeMessage.value = res.data.message || `Sebanyak ${selectedIds.value.length} data penawaran berhasil dihapus.`
+    selectedIds.value = []
+    await fetchEstimations(currentPage.value)
+  } catch (error: any) {
+    console.error('Failed to bulk delete:', error)
+    noticeMessage.value = error.response?.data?.message || 'Gagal menghapus data terpilih.'
+  } finally {
+    isBulkDeleting.value = false
+    isBulkDeleteModalOpen.value = false
+  }
+}
+
+const handleBulkStatus = async (status: 'inbound_cs' | 'completed' | 'escalated' | 'follow_up') => {
+  if (selectedIds.value.length === 0) return
+  try {
+    const res = await laravelClient.post('/admin/estimations/bulk-contact-status', {
+      ids: selectedIds.value,
+      status
+    })
+    noticeMessage.value = res.data.message || 'Status data penawaran berhasil diperbarui.'
+    selectedIds.value = []
+    await fetchEstimations(currentPage.value)
+  } catch (error: any) {
+    console.error('Failed to bulk update status:', error)
+    noticeMessage.value = error.response?.data?.message || 'Gagal memperbarui status data terpilih.'
+  }
+}
+
+// Change status directly on item
+const setItemStatus = async (item: EstimationLead, newStatus: string) => {
+  try {
+    const res = await laravelClient.patch(`/admin/estimations/${item.id}/contact-status`, {
+      status: newStatus
+    })
+    if (res.data.status === 'success') {
+      item.contact_status = res.data.data.contact_status
+      item.contacted_at = res.data.data.contacted_at
+      item.contacted_by_user = res.data.data.contacted_by_user
+      noticeMessage.value = res.data.message || 'Status penawaran berhasil diperbarui.'
+      fetchEstimations(currentPage.value)
+    }
+  } catch (error: any) {
+    console.error('Failed to update status:', error)
+  }
+}
+
 // Formatters
-const formatDate = (dateString: string) => {
+const formatDate = (dateString?: string | null) => {
   if (!dateString) return '-'
   const d = new Date(dateString)
   return d.toLocaleString('id-ID', {
@@ -260,13 +423,36 @@ const cleanPhone = (phone?: string) => {
   return cleaned
 }
 
-const getWhatsAppLink = (item: EstimationLead) => {
+// Polite, Safe WhatsApp Link for Admin Website (Avoid double-handling)
+const getAdminWhatsAppLink = (item: EstimationLead) => {
   const phone = item.inputs?.client_phone || item.user?.phone
   if (!phone) return ''
   const phoneFormatted = cleanPhone(phone)
   const name = item.inputs?.client_name || item.user?.name || 'Bapak/Ibu'
-  const text = `Halo ${name}, terima kasih telah mengajukan penawaran estimasi ${item.title} melalui website Kencana. Kami dari tim sales & teknis MaxiCAD Kencana ingin mendiskusikan kebutuhan material Anda.`
+  const ticket = item.ticket_code || `EST-${String(item.id).padStart(5, '0')}`
+  const categoryLabel = typeBadges[item.calculation_type]?.label || item.calculation_type
+
+  const text = `Halo Bapak/Ibu ${name},\n\nKami dari Tim Kencana Pusat melihat Anda sempat membuat estimasi ${categoryLabel} di website Kencana [No. Tiket: #${ticket}] dan terhubung ke WhatsApp resmi Halo KENCANA.\n\nKami ingin memastikan apakah konsultasi Anda dengan tim CS kami sudah berjalan lancar atau ada kebutuhan teknis & penawaran resmi dari tim sales kantor/cabang kami yang perlu kami bantu lebih lanjut?\n\nTerima kasih.`
+
   return `https://wa.me/${phoneFormatted}?text=${encodeURIComponent(text)}`
+}
+
+// Action button to contact via WhatsApp safely
+const handleAdminWhatsAppContact = async (item: EstimationLead) => {
+  const waUrl = getAdminWhatsAppLink(item)
+  if (!waUrl) return
+
+  // Update status to follow_up or escalated
+  if (item.contact_status === 'inbound_cs' || item.contact_status === 'pending') {
+    await setItemStatus(item, 'follow_up')
+  }
+
+  if (typeof window !== 'undefined') {
+    window.open(waUrl, '_blank')
+  }
+
+  const clientName = item.inputs?.client_name || item.user?.name || 'Pemohon'
+  noticeMessage.value = `Membuka WhatsApp untuk konfirmasi follow-up dengan "${clientName}".`
 }
 
 onMounted(() => {
@@ -304,63 +490,84 @@ onMounted(() => {
       @dismiss="noticeMessage = null" 
     />
 
-    <!-- Summary Statistics Grid -->
+    <!-- Summary Statistics Grid (Coordinated between CS & Admin) -->
     <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+      <!-- Total Penawaran -->
       <div class="bg-white p-3.5 rounded-lg border border-wp-border shadow-xs flex items-center space-x-3">
-        <div class="w-10 h-10 rounded-lg bg-red-50 text-red-600 flex items-center justify-center shrink-0">
+        <div class="w-10 h-10 rounded-lg bg-gray-100 text-gray-700 flex items-center justify-center shrink-0">
           <Calculator class="w-5 h-5" />
         </div>
         <div>
-          <div class="text-[11px] font-semibold text-gray-500 uppercase tracking-wider">Total Penawaran</div>
+          <div class="text-[10px] font-semibold text-gray-500 uppercase tracking-wider">Total Leads</div>
           <div class="text-xl font-bold font-mono text-gray-900">{{ stats.total }}</div>
         </div>
       </div>
 
-      <div class="bg-white p-3.5 rounded-lg border border-wp-border shadow-xs flex items-center space-x-3">
-        <div class="w-10 h-10 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
-          <Layers class="w-5 h-5" />
+      <!-- Dialihkan ke CS Halo KENCANA (Bola ada di CS WA) -->
+      <div 
+        @click="selectedContactStatus = 'inbound_cs'; fetchEstimations(1)"
+        class="bg-sky-50/70 hover:bg-sky-50 p-3.5 rounded-lg border border-sky-200 shadow-xs flex items-center space-x-3 cursor-pointer transition-all"
+        title="User sedang chat dengan Tim CS Halo KENCANA di WhatsApp 0811-3115-8000"
+      >
+        <div class="w-10 h-10 rounded-lg bg-sky-500 text-white flex items-center justify-center shrink-0 shadow-xs">
+          <PhoneForwarded class="w-5 h-5" />
         </div>
         <div>
-          <div class="text-[11px] font-semibold text-gray-500 uppercase tracking-wider">Rangka Atap</div>
-          <div class="text-xl font-bold font-mono text-gray-900">{{ stats.rangkaAtap }}</div>
+          <div class="text-[10px] font-bold text-sky-700 uppercase tracking-wider">Di CS Halo KENCANA</div>
+          <div class="text-xl font-black font-mono text-sky-800">{{ stats.inbound_cs || 0 }}</div>
         </div>
       </div>
 
-      <div class="bg-white p-3.5 rounded-lg border border-wp-border shadow-xs flex items-center space-x-3">
-        <div class="w-10 h-10 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
-          <Sparkles class="w-5 h-5" />
+      <!-- Eskalasi ke Sales / Cabang (Perlu Tindak Lanjut Admin) -->
+      <div 
+        @click="selectedContactStatus = 'escalated'; fetchEstimations(1)"
+        class="bg-orange-50/70 hover:bg-orange-50 p-3.5 rounded-lg border border-orange-200 shadow-xs flex items-center space-x-3 cursor-pointer transition-all"
+        title="Tim CS mengeskalasikan data ini agar Tim Admin/Sales menghubungi user"
+      >
+        <div class="w-10 h-10 rounded-lg bg-orange-500 text-white flex items-center justify-center shrink-0 shadow-xs">
+          <AlertCircle class="w-5 h-5" />
         </div>
         <div>
-          <div class="text-[11px] font-semibold text-gray-500 uppercase tracking-wider">Penutup Atap</div>
-          <div class="text-xl font-bold font-mono text-gray-900">{{ stats.kebutuhanAtap }}</div>
+          <div class="text-[10px] font-bold text-orange-700 uppercase tracking-wider">Eskalasi ke Sales</div>
+          <div class="text-xl font-black font-mono text-orange-800">{{ stats.escalated || 0 }}</div>
         </div>
       </div>
 
-      <div class="bg-white p-3.5 rounded-lg border border-wp-border shadow-xs flex items-center space-x-3">
-        <div class="w-10 h-10 rounded-lg bg-purple-50 text-purple-600 flex items-center justify-center shrink-0">
-          <Calculator class="w-5 h-5" />
+      <!-- Selesai Ditangani CS -->
+      <div 
+        @click="selectedContactStatus = 'completed'; fetchEstimations(1)"
+        class="bg-emerald-50/70 hover:bg-emerald-50 p-3.5 rounded-lg border border-emerald-200 shadow-xs flex items-center space-x-3 cursor-pointer transition-all"
+        title="Konsultasi selesai ditangani oleh tim CS Halo KENCANA"
+      >
+        <div class="w-10 h-10 rounded-lg bg-emerald-500 text-white flex items-center justify-center shrink-0 shadow-xs">
+          <CheckCircle2 class="w-5 h-5" />
         </div>
         <div>
-          <div class="text-[11px] font-semibold text-gray-500 uppercase tracking-wider">Para-Para</div>
-          <div class="text-xl font-bold font-mono text-gray-900">{{ stats.paraPara }}</div>
+          <div class="text-[10px] font-bold text-emerald-700 uppercase tracking-wider">Selesai oleh CS</div>
+          <div class="text-xl font-black font-mono text-emerald-800">{{ (stats.completed || 0) + (stats.contacted || 0) }}</div>
         </div>
       </div>
 
-      <div class="bg-white p-3.5 rounded-lg border border-wp-border shadow-xs flex items-center space-x-3">
-        <div class="w-10 h-10 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
-          <FileSpreadsheet class="w-5 h-5" />
+      <!-- Perlu Follow-up Tambahan -->
+      <div 
+        @click="selectedContactStatus = 'follow_up'; fetchEstimations(1)"
+        class="bg-purple-50/70 hover:bg-purple-50 p-3.5 rounded-lg border border-purple-200 shadow-xs flex items-center space-x-3 cursor-pointer transition-all"
+        title="User belum respon CS, perlu follow-up konfirmasi dari tim admin"
+      >
+        <div class="w-10 h-10 rounded-lg bg-purple-500 text-white flex items-center justify-center shrink-0 shadow-xs">
+          <ArrowRightCircle class="w-5 h-5" />
         </div>
         <div>
-          <div class="text-[11px] font-semibold text-gray-500 uppercase tracking-wider">Furing Plafon</div>
-          <div class="text-xl font-bold font-mono text-gray-900">{{ stats.furing }}</div>
+          <div class="text-[10px] font-bold text-purple-700 uppercase tracking-wider">Perlu Follow-up</div>
+          <div class="text-xl font-black font-mono text-purple-800">{{ stats.follow_up || 0 }}</div>
         </div>
       </div>
     </div>
 
     <!-- Filters & Search Toolbar -->
     <div class="bg-white p-3.5 border border-wp-border rounded-lg shadow-xs space-y-3 text-xs">
-      <div class="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3">
-        <!-- Search bar -->
+      <div class="flex flex-col xl:flex-row items-stretch xl:items-center justify-between gap-3">
+        <!-- Search bar (support Ticket ID, Name, Phone, Email, Title) -->
         <div class="flex items-center space-x-2 flex-1 max-w-lg">
           <div class="relative flex-1">
             <Search class="w-3.5 h-3.5 text-gray-400 absolute left-2.5 top-1/2 -translate-y-1/2" />
@@ -368,7 +575,7 @@ onMounted(() => {
               v-model="search"
               @keyup.enter="fetchEstimations(1)"
               type="text"
-              placeholder="Cari pemohon, nomor WA, email, judul..."
+              placeholder="Cari No. Tiket (#EST-...), pemohon, nomor WA, judul..."
               class="w-full pl-8 pr-3 py-1.5 border border-gray-300 rounded focus:border-[#2271b1] focus:ring-1 focus:ring-[#2271b1] outline-none"
             />
           </div>
@@ -382,6 +589,22 @@ onMounted(() => {
 
         <!-- Filter Dropdowns Row -->
         <div class="flex flex-wrap items-center gap-2.5">
+          <!-- Status Koordinasi Filter -->
+          <div class="flex items-center space-x-1.5">
+            <span class="text-gray-500 font-medium">Status:</span>
+            <select
+              v-model="selectedContactStatus"
+              @change="fetchEstimations(1)"
+              class="border border-gray-300 rounded px-2.5 py-1.5 bg-white text-gray-700 outline-none focus:border-[#2271b1] cursor-pointer font-medium"
+            >
+              <option value="all">Semua Status ({{ stats.total || 0 }})</option>
+              <option value="inbound_cs">📱 Dialihkan ke CS WA ({{ stats.inbound_cs || 0 }})</option>
+              <option value="escalated">⚠️ Eskalasi ke Sales ({{ stats.escalated || 0 }})</option>
+              <option value="completed">✓ Selesai Ditangani CS ({{ (stats.completed || 0) + (stats.contacted || 0) }})</option>
+              <option value="follow_up">🔄 Perlu Follow-up ({{ stats.follow_up || 0 }})</option>
+            </select>
+          </div>
+
           <!-- Kategori Filter -->
           <div class="flex items-center space-x-1.5">
             <span class="text-gray-500 font-medium">Kategori:</span>
@@ -390,15 +613,15 @@ onMounted(() => {
               @change="fetchEstimations(1)"
               class="border border-gray-300 rounded px-2.5 py-1.5 bg-white text-gray-700 outline-none focus:border-[#2271b1] cursor-pointer"
             >
-              <option value="all">Semua Kategori</option>
-              <option value="rangkaAtap">Rangka Atap</option>
-              <option value="kebutuhanAtap">Penutup Atap</option>
-              <option value="paraPara">Para-Para</option>
-              <option value="furing">Furing Plafon</option>
+              <option value="all">Semua Kategori ({{ stats.total || 0 }})</option>
+              <option value="rangkaAtap">Rangka Atap ({{ stats.rangkaAtap || 0 }})</option>
+              <option value="kebutuhanAtap">Penutup Atap ({{ stats.kebutuhanAtap || 0 }})</option>
+              <option value="paraPara">Para-Para ({{ stats.paraPara || 0 }})</option>
+              <option value="furing">Furing Plafon ({{ stats.furing || 0 }})</option>
             </select>
           </div>
 
-          <!-- Sumber Info Filter -->
+          <!-- Sumber Info Filter with Exact Counts -->
           <div class="flex items-center space-x-1.5">
             <span class="text-gray-500 font-medium">Sumber:</span>
             <select
@@ -406,9 +629,9 @@ onMounted(() => {
               @change="fetchEstimations(1)"
               class="border border-gray-300 rounded px-2.5 py-1.5 bg-white text-gray-700 outline-none focus:border-[#2271b1] cursor-pointer"
             >
-              <option value="all">Semua Sumber</option>
+              <option value="all">Semua Sumber ({{ stats.total || 0 }})</option>
               <option v-for="src in referralSources" :key="src" :value="src">
-                {{ src }}
+                {{ src }} ({{ stats.sources?.[src] ?? 0 }})
               </option>
             </select>
           </div>
@@ -444,7 +667,7 @@ onMounted(() => {
         </div>
       </div>
 
-      <!-- Custom Date Range Row (Shown when custom is selected) -->
+      <!-- Custom Date Range Row -->
       <div 
         v-if="selectedDatePreset === 'custom'" 
         class="pt-2.5 border-t border-gray-100 flex flex-wrap items-center gap-3 bg-slate-50/70 p-2.5 rounded-md"
@@ -476,15 +699,74 @@ onMounted(() => {
       </div>
     </div>
 
-    <!-- Estimations Data Table -->
+    <!-- Estimations Data Table Card -->
     <div class="bg-white border border-wp-border rounded shadow-xs overflow-hidden">
+      <!-- Bulk Actions Toolbar (Shown when rows are selected) -->
+      <div 
+        v-if="selectedIds.length > 0" 
+        class="bg-blue-50 border-b border-blue-200 px-4 py-2.5 flex flex-wrap items-center justify-between gap-3 text-xs animate-in fade-in duration-150"
+      >
+        <div class="flex items-center space-x-2 text-blue-900 font-bold">
+          <CheckSquare class="w-4 h-4 text-blue-600" />
+          <span>{{ selectedIds.length }} data penawaran terpilih</span>
+        </div>
+        <div class="flex items-center space-x-2">
+          <!-- Bulk Mark Selesai CS -->
+          <button
+            @click="handleBulkStatus('completed')"
+            class="px-2.5 py-1 bg-emerald-600 hover:bg-emerald-700 text-white rounded font-medium flex items-center gap-1 shadow-xs cursor-pointer transition-colors"
+            title="Tandai selesai ditangani CS"
+          >
+            <CheckCircle2 class="w-3.5 h-3.5" />
+            <span>Tandai Selesai CS</span>
+          </button>
+          <!-- Bulk Mark Eskalasi ke Sales -->
+          <button
+            @click="handleBulkStatus('escalated')"
+            class="px-2.5 py-1 bg-orange-600 hover:bg-orange-700 text-white rounded font-medium flex items-center gap-1 shadow-xs cursor-pointer transition-colors"
+            title="Eskalasikan data ke tim sales cabang/kantor"
+          >
+            <AlertCircle class="w-3.5 h-3.5" />
+            <span>Eskalasi ke Sales</span>
+          </button>
+          <!-- Bulk Delete -->
+          <button
+            @click="requestBulkDelete"
+            class="px-2.5 py-1 bg-rose-600 hover:bg-rose-700 text-white rounded font-medium flex items-center gap-1 shadow-xs cursor-pointer transition-colors"
+            title="Hapus data terpilih"
+          >
+            <Trash2 class="w-3.5 h-3.5" />
+            <span>Hapus Terpilih ({{ selectedIds.length }})</span>
+          </button>
+          <!-- Clear Selection -->
+          <button
+            @click="selectedIds = []"
+            class="px-2 py-1 text-gray-600 hover:text-gray-900 bg-white border border-gray-300 rounded cursor-pointer"
+          >
+            Batal
+          </button>
+        </div>
+      </div>
+
       <div class="overflow-x-auto min-h-[300px]">
         <table class="w-full text-left border-collapse text-xs">
           <thead class="bg-gray-50 border-b border-wp-border text-gray-700 select-none">
             <tr>
-              <th class="px-4 py-2.5 font-semibold">Waktu / Tanggal</th>
+              <!-- Checkbox Select All -->
+              <th class="w-10 px-3 py-2.5 text-center">
+                <input
+                  type="checkbox"
+                  :checked="isAllSelected"
+                  :indeterminate.prop="isSomeSelected"
+                  @change="toggleSelectAll"
+                  class="rounded border-gray-300 text-[#2271b1] focus:ring-[#2271b1] cursor-pointer w-4 h-4"
+                  title="Pilih Semua di Halaman Ini"
+                />
+              </th>
+              <th class="px-3 py-2.5 font-semibold">Tiket &amp; Waktu</th>
               <th class="px-4 py-2.5 font-semibold">Data Pemohon</th>
-              <th class="px-4 py-2.5 font-semibold">Kategori</th>
+              <th class="px-4 py-2.5 font-semibold">Status Penanganan (CS / Admin)</th>
+              <th class="px-3 py-2.5 font-semibold">Kategori</th>
               <th class="px-4 py-2.5 font-semibold">Judul &amp; Sumber</th>
               <th class="px-4 py-2.5 font-semibold">Ringkasan Material</th>
               <th class="px-4 py-2.5 font-semibold text-right">Aksi</th>
@@ -493,7 +775,7 @@ onMounted(() => {
           <tbody class="divide-y divide-gray-100">
             <!-- Loading Row -->
             <tr v-if="isLoading">
-              <td colspan="6" class="px-4 py-12 text-center text-gray-500">
+              <td colspan="8" class="px-4 py-12 text-center text-gray-500">
                 <div class="inline-block w-6 h-6 border-2 border-[#2271b1] border-t-transparent rounded-full animate-spin mb-2"></div>
                 <div>Memuat data penawaran estimasi...</div>
               </td>
@@ -501,9 +783,9 @@ onMounted(() => {
 
             <!-- Empty Row -->
             <tr v-else-if="estimations.length === 0">
-              <td colspan="6" class="px-4 py-12 text-center text-gray-400 space-y-2">
+              <td colspan="8" class="px-4 py-12 text-center text-gray-400 space-y-2">
                 <Calculator class="w-10 h-10 text-gray-300 mx-auto" />
-                <div class="font-medium text-gray-600">Belum ada penawaran estimasi yang diajukan.</div>
+                <div class="font-medium text-gray-600">Belum ada penawaran estimasi yang sesuai.</div>
                 <div class="text-[11px] text-gray-400">Data penawaran akan otomatis muncul di sini ketika member website mengirim penawaran via WhatsApp Halo Kencana.</div>
               </td>
             </tr>
@@ -514,12 +796,29 @@ onMounted(() => {
               v-for="item in estimations" 
               :key="item.id" 
               class="hover:bg-blue-50/30 transition-colors"
+              :class="{ 'bg-blue-50/20': selectedIds.includes(item.id) }"
             >
-              <!-- Date -->
-              <td class="px-4 py-3 whitespace-nowrap text-gray-500 font-mono text-[11px]">
-                <div class="flex items-center space-x-1.5">
-                  <Calendar class="w-3.5 h-3.5 text-gray-400 shrink-0" />
-                  <span>{{ formatDate(item.created_at) }}</span>
+              <!-- Row Checkbox -->
+              <td class="w-10 px-3 py-3 text-center">
+                <input
+                  type="checkbox"
+                  :value="item.id"
+                  v-model="selectedIds"
+                  class="rounded border-gray-300 text-[#2271b1] focus:ring-[#2271b1] cursor-pointer w-4 h-4"
+                />
+              </td>
+
+              <!-- Ticket & Date -->
+              <td class="px-3 py-3 whitespace-nowrap text-gray-500 font-mono text-[11px]">
+                <div class="space-y-1">
+                  <!-- Ticket Badge -->
+                  <div class="inline-flex items-center px-1.5 py-0.5 rounded bg-slate-100 text-slate-800 font-bold border border-slate-200">
+                    #{{ item.ticket_code || `EST-${String(item.id).padStart(5, '0')}` }}
+                  </div>
+                  <div class="flex items-center space-x-1 text-gray-400">
+                    <Calendar class="w-3 h-3 shrink-0" />
+                    <span>{{ formatDate(item.created_at) }}</span>
+                  </div>
                 </div>
               </td>
 
@@ -541,8 +840,32 @@ onMounted(() => {
                 </div>
               </td>
 
+              <!-- Follow-up Status with Quick Dropdown -->
+              <td class="px-4 py-3 min-w-[210px]">
+                <div class="space-y-1">
+                  <!-- Status Selector Dropdown -->
+                  <select
+                    :value="item.contact_status || 'inbound_cs'"
+                    @change="(e) => setItemStatus(item, (e.target as HTMLSelectElement).value)"
+                    class="text-[11px] font-bold rounded-lg px-2 py-1 border transition-colors cursor-pointer outline-none w-full max-w-[190px]"
+                    :class="getStatusMeta(item.contact_status).badgeClass"
+                    :title="getStatusMeta(item.contact_status).hint"
+                  >
+                    <option value="inbound_cs">📱 Dialihkan ke CS WA</option>
+                    <option value="completed">✓ Selesai Ditangani CS</option>
+                    <option value="escalated">⚠️ Eskalasi ke Sales</option>
+                    <option value="follow_up">🔄 Perlu Follow-up</option>
+                  </select>
+
+                  <div v-if="item.contacted_at" class="text-[10px] text-gray-400">
+                    <span>Diupdate: {{ formatDate(item.contacted_at) }}</span>
+                    <span v-if="item.contacted_by_user?.name" class="text-gray-500 font-medium"> ({{ item.contacted_by_user.name }})</span>
+                  </div>
+                </div>
+              </td>
+
               <!-- Calculation Category -->
-              <td class="px-4 py-3 whitespace-nowrap">
+              <td class="px-3 py-3 whitespace-nowrap">
                 <span 
                   class="px-2 py-0.5 rounded-full text-[10px] font-bold border inline-flex items-center gap-1"
                   :class="typeBadges[item.calculation_type]?.class || 'bg-gray-100 text-gray-700'"
@@ -595,16 +918,16 @@ onMounted(() => {
               <!-- Actions -->
               <td class="px-4 py-3 text-right whitespace-nowrap">
                 <div class="flex items-center justify-end space-x-1.5">
-                  <!-- Contact WhatsApp -->
-                  <a
+                  <!-- Safe WhatsApp Follow-up for Admin Website -->
+                  <button
                     v-if="item.inputs?.client_phone || item.user?.phone"
-                    :href="getWhatsAppLink(item)"
-                    target="_blank"
-                    class="p-1.5 text-emerald-600 hover:text-emerald-800 hover:bg-emerald-50 rounded transition-colors"
-                    title="Hubungi pemohon via WhatsApp"
+                    type="button"
+                    @click="handleAdminWhatsAppContact(item)"
+                    class="p-1.5 rounded transition-all cursor-pointer text-emerald-700 hover:text-emerald-900 bg-emerald-50 hover:bg-emerald-100"
+                    title="Konfirmasi / Follow-up via WhatsApp (Pesan aman, tidak bentrok dengan CS)"
                   >
                     <MessageCircle class="w-3.5 h-3.5" />
-                  </a>
+                  </button>
 
                   <!-- View Details -->
                   <button
@@ -668,53 +991,99 @@ onMounted(() => {
     >
       <div class="bg-white rounded-xl shadow-2xl border border-gray-200 w-full max-w-2xl max-h-[90vh] overflow-y-auto">
         <!-- Modal Header -->
-        <div class="p-5 border-b border-gray-100 flex items-start justify-between bg-slate-50 rounded-t-xl">
-          <div>
+        <div class="p-4 border-b border-gray-100 flex items-center justify-between bg-slate-50/80 rounded-t-xl sticky top-0 z-10 backdrop-blur-md">
+          <div class="flex items-center space-x-2">
+            <span class="px-2 py-0.5 rounded bg-slate-200 text-slate-800 text-xs font-mono font-bold">
+              #{{ selectedEstimation.ticket_code || `EST-${String(selectedEstimation.id).padStart(5, '0')}` }}
+            </span>
             <span 
-              class="px-2.5 py-0.5 rounded-full text-[10px] font-bold border inline-flex items-center gap-1 mb-1.5"
+              class="px-2.5 py-1 rounded-full text-xs font-bold border flex items-center gap-1"
               :class="typeBadges[selectedEstimation.calculation_type]?.class || 'bg-gray-100 text-gray-700'"
             >
-              <component :is="typeBadges[selectedEstimation.calculation_type]?.icon || Calculator" class="w-3 h-3" />
-              <span>{{ typeBadges[selectedEstimation.calculation_type]?.label || selectedEstimation.calculation_type }}</span>
+              <component :is="typeBadges[selectedEstimation.calculation_type]?.icon || Calculator" class="w-3.5 h-3.5" />
+              <span>{{ typeBadges[selectedEstimation.calculation_type]?.label }}</span>
             </span>
-            <h3 class="text-base font-bold text-gray-900 leading-snug">{{ selectedEstimation.title }}</h3>
-            <p class="text-xs text-gray-500 mt-0.5 flex items-center gap-1">
-              <Calendar class="w-3.5 h-3.5" />
-              <span>Diajukan pada: {{ formatDate(selectedEstimation.created_at) }}</span>
-            </p>
+            <h3 class="font-bold text-gray-900 text-sm truncate max-w-xs">
+              {{ selectedEstimation.title }}
+            </h3>
           </div>
           <button 
+            type="button" 
             @click="closeDetail"
-            class="p-1 rounded-lg text-gray-400 hover:text-gray-700 hover:bg-gray-200 transition-colors cursor-pointer"
+            class="text-gray-400 hover:text-gray-600 p-1 rounded-lg hover:bg-gray-100 cursor-pointer"
           >
             <X class="w-5 h-5" />
           </button>
         </div>
 
         <!-- Modal Body -->
-        <div class="p-5 space-y-5 text-xs">
-          <!-- Contact Card -->
-          <div class="bg-blue-50/60 border border-blue-100 rounded-xl p-4 space-y-2">
-            <h4 class="font-bold text-blue-900 flex items-center gap-1.5 uppercase text-[11px] tracking-wider">
-              <User class="w-3.5 h-3.5 text-blue-600" />
-              Informasi Pemohon / Calon Klien
-            </h4>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-slate-700 pt-1">
+        <div class="p-5 space-y-4 text-xs">
+          <!-- Follow-up Status Card in Modal -->
+          <div 
+            class="p-4 rounded-xl border flex flex-wrap items-center justify-between gap-3"
+            :class="getStatusMeta(selectedEstimation.contact_status).badgeClass"
+          >
+            <div class="space-y-1">
+              <div class="flex items-center space-x-2">
+                <component :is="getStatusMeta(selectedEstimation.contact_status).icon" class="w-4 h-4 shrink-0" />
+                <span class="font-bold text-xs">
+                  {{ getStatusMeta(selectedEstimation.contact_status).label }}
+                </span>
+              </div>
+              <p class="text-[11px] text-gray-600 max-w-md">
+                {{ getStatusMeta(selectedEstimation.contact_status).hint }}
+              </p>
+              <div v-if="selectedEstimation.contacted_at" class="text-[10px] text-gray-500 font-mono">
+                Waktu update: {{ formatDate(selectedEstimation.contacted_at) }}
+                <span v-if="selectedEstimation.contacted_by_user?.name" class="font-semibold"> (oleh {{ selectedEstimation.contacted_by_user.name }})</span>
+              </div>
+            </div>
+
+            <!-- Status Dropdown Selector inside modal -->
+            <div>
+              <label class="block text-[10px] font-bold text-gray-500 uppercase mb-1">Ubah Status:</label>
+              <select
+                :value="selectedEstimation.contact_status || 'inbound_cs'"
+                @change="(e) => setItemStatus(selectedEstimation!, (e.target as HTMLSelectElement).value)"
+                class="bg-white border border-gray-300 text-gray-800 text-xs rounded-lg px-2.5 py-1.5 font-bold shadow-xs cursor-pointer outline-none"
+              >
+                <option value="inbound_cs">📱 Dialihkan ke CS WA</option>
+                <option value="completed">✓ Selesai Ditangani CS</option>
+                <option value="escalated">⚠️ Eskalasi ke Sales</option>
+                <option value="follow_up">🔄 Perlu Follow-up</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Applicant Information Card -->
+          <div class="bg-gray-50 border border-gray-200 rounded-xl p-3.5 space-y-2">
+            <h4 class="font-bold text-gray-800 uppercase text-[11px] tracking-wider">Informasi Pemohon &amp; Kontak</h4>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-gray-700">
               <div>
-                <span class="text-slate-400 block text-[10px]">Nama Lengkap:</span>
-                <span class="font-bold text-slate-900">{{ selectedEstimation.inputs?.client_name || selectedEstimation.user?.name || '-' }}</span>
+                <span class="text-gray-400 block text-[10px]">No. Tiket Referensi:</span>
+                <span class="font-mono font-bold text-blue-700">
+                  #{{ selectedEstimation.ticket_code || `EST-${String(selectedEstimation.id).padStart(5, '0')}` }}
+                </span>
               </div>
               <div>
-                <span class="text-slate-400 block text-[10px]">Nomor WhatsApp / Telp:</span>
-                <span class="font-bold font-mono text-emerald-700">{{ selectedEstimation.inputs?.client_phone || selectedEstimation.user?.phone || '-' }}</span>
+                <span class="text-gray-400 block text-[10px]">Nama Pemohon / Akun:</span>
+                <span class="font-semibold text-gray-900">
+                  {{ selectedEstimation.inputs?.client_name || selectedEstimation.user?.name || selectedEstimation.user?.username || '-' }}
+                </span>
               </div>
               <div>
-                <span class="text-slate-400 block text-[10px]">Email Akun:</span>
-                <span class="font-semibold text-slate-800">{{ selectedEstimation.user?.email || '-' }}</span>
+                <span class="text-gray-400 block text-[10px]">Nomor WhatsApp / Telepon:</span>
+                <span class="font-semibold font-mono text-emerald-700">
+                  {{ selectedEstimation.inputs?.client_phone || selectedEstimation.user?.phone || '-' }}
+                </span>
               </div>
               <div>
-                <span class="text-slate-400 block text-[10px]">Sumber Mengetahui Kencana:</span>
-                <span class="font-semibold text-slate-800">{{ selectedEstimation.inputs?.source || selectedEstimation.notes || '-' }}</span>
+                <span class="text-gray-400 block text-[10px]">Email Terdaftar:</span>
+                <span>{{ selectedEstimation.user?.email || '-' }}</span>
+              </div>
+              <div>
+                <span class="text-gray-400 block text-[10px]">Sumber Informasi:</span>
+                <span class="font-medium text-blue-700">{{ selectedEstimation.inputs?.source || selectedEstimation.notes || 'Website' }}</span>
               </div>
             </div>
           </div>
@@ -770,21 +1139,21 @@ onMounted(() => {
             Tutup
           </button>
 
-          <a
+          <button
             v-if="selectedEstimation.inputs?.client_phone || selectedEstimation.user?.phone"
-            :href="getWhatsAppLink(selectedEstimation)"
-            target="_blank"
-            class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2 px-4 rounded-lg flex items-center gap-1.5 shadow-sm hover:shadow transition-all"
+            type="button"
+            @click="handleAdminWhatsAppContact(selectedEstimation)"
+            class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2 px-4 rounded-lg flex items-center gap-1.5 shadow-sm hover:shadow transition-all cursor-pointer"
           >
             <MessageCircle class="w-4 h-4" />
             <span>Follow-up via WhatsApp</span>
             <ExternalLink class="w-3.5 h-3.5" />
-          </a>
+          </button>
         </div>
       </div>
     </div>
 
-    <!-- Confirm Delete Modal -->
+    <!-- Confirm Delete Modal (Single) -->
     <ConfirmDeleteModal
       :is-open="isDeleteModalOpen"
       title="Hapus Penawaran Estimasi"
@@ -793,5 +1162,45 @@ onMounted(() => {
       @confirm="confirmDelete"
       @cancel="isDeleteModalOpen = false"
     />
+
+    <!-- Confirm Bulk Delete Modal -->
+    <div 
+      v-if="isBulkDeleteModalOpen" 
+      class="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4"
+    >
+      <div class="bg-white rounded-xl shadow-2xl border border-gray-200 w-full max-w-md p-6 space-y-4">
+        <div class="flex items-center space-x-3 text-rose-600">
+          <div class="w-10 h-10 rounded-full bg-rose-100 flex items-center justify-center shrink-0">
+            <Trash2 class="w-5 h-5 text-rose-600" />
+          </div>
+          <div>
+            <h3 class="text-base font-bold text-gray-900">Hapus {{ selectedIds.length }} Data Penawaran</h3>
+            <p class="text-xs text-gray-500">Tindakan ini tidak dapat dibatalkan.</p>
+          </div>
+        </div>
+        <p class="text-xs text-gray-600">
+          Apakah Anda yakin ingin menghapus <strong>{{ selectedIds.length }} data penawaran</strong> yang dipilih secara permanen?
+        </p>
+        <div class="flex items-center justify-end space-x-2 pt-2">
+          <button 
+            type="button" 
+            @click="isBulkDeleteModalOpen = false" 
+            :disabled="isBulkDeleting"
+            class="wp-btn-secondary px-4 py-2 cursor-pointer text-xs"
+          >
+            Batal
+          </button>
+          <button 
+            type="button" 
+            @click="confirmBulkDelete" 
+            :disabled="isBulkDeleting"
+            class="px-4 py-2 bg-rose-600 hover:bg-rose-700 text-white font-bold rounded-lg text-xs cursor-pointer flex items-center gap-1.5 disabled:opacity-50"
+          >
+            <span v-if="isBulkDeleting" class="inline-block w-3.5 h-3.5 border-2 border-white border-t-transparent rounded-full animate-spin"></span>
+            <span>Ya, Hapus Terpilih</span>
+          </button>
+        </div>
+      </div>
+    </div>
   </div>
 </template>

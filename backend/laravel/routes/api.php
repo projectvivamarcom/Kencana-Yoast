@@ -256,6 +256,9 @@ Route::prefix('v1')->group(function () {
         Route::get('/admin/estimations', [\App\Http\Controllers\Api\AdminEstimationController::class, 'index']);
         Route::get('/admin/estimations/{id}', [\App\Http\Controllers\Api\AdminEstimationController::class, 'show']);
         Route::delete('/admin/estimations/{id}', [\App\Http\Controllers\Api\AdminEstimationController::class, 'destroy']);
+        Route::patch('/admin/estimations/{id}/contact-status', [\App\Http\Controllers\Api\AdminEstimationController::class, 'updateContactStatus']);
+        Route::post('/admin/estimations/bulk-delete', [\App\Http\Controllers\Api\AdminEstimationController::class, 'bulkDelete']);
+        Route::post('/admin/estimations/bulk-contact-status', [\App\Http\Controllers\Api\AdminEstimationController::class, 'bulkContactStatus']);
     });
 
     // ==========================================

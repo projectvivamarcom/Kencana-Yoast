@@ -18,13 +18,28 @@ class EstimationHistory extends Model
         'results',
         'total_cost',
         'notes',
+        'contact_status',
+        'contacted_at',
+        'contacted_by',
+        'admin_notes',
     ];
 
     protected $casts = [
         'inputs' => 'array',
         'results' => 'array',
         'total_cost' => 'decimal:2',
+        'contacted_at' => 'datetime',
     ];
+
+    protected $appends = ['ticket_code'];
+
+    /**
+     * Get the formatted ticket code for the estimation.
+     */
+    public function getTicketCodeAttribute(): string
+    {
+        return 'EST-' . str_pad((string) $this->id, 5, '0', STR_PAD_LEFT);
+    }
 
     /**
      * Get the user that owns the estimation history.
@@ -32,5 +47,13 @@ class EstimationHistory extends Model
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
+    }
+
+    /**
+     * Get the admin user who contacted the client.
+     */
+    public function contactedByUser(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'contacted_by');
     }
 }
