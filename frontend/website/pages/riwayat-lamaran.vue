@@ -756,25 +756,6 @@ watch(isLoggedIn, async (val) => {
               </div>
             </div>
 
-            <!-- Contact HR Actions -->
-            <div class="border-t border-gray-100 pt-5 space-y-2">
-              <a 
-                href="https://wa.me/6289507540555" 
-                target="_blank"
-                class="w-full py-2.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 rounded-xl font-bold flex items-center justify-center gap-1.5 transition-colors text-xs"
-              >
-                <MessageCircle class="w-4 h-4 text-emerald-600" />
-                <span>Konsultasikan via WhatsApp HRD</span>
-              </a>
-
-              <a 
-                href="mailto:recruitment@kencana.id"
-                class="w-full py-2.5 bg-gray-50 hover:bg-gray-100 text-gray-700 border border-gray-200 rounded-xl font-bold flex items-center justify-center gap-1.5 transition-colors text-xs"
-              >
-                <Mail class="w-4 h-4 text-gray-500" />
-                <span>Kirim Pertanyaan via Email</span>
-              </a>
-            </div>
 
           </template>
 
