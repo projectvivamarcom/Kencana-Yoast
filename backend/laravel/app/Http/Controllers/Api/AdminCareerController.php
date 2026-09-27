@@ -8,6 +8,7 @@ use App\Models\CareerApplication;
 use App\Models\CareerEmailLog;
 use App\Models\CareerProfile;
 use App\Models\JobPosting;
+use App\Models\User;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -435,10 +436,50 @@ class AdminCareerController extends Controller
             ])->find($application->career_profile_id);
         }
 
+        // Fallback 1: match by user_id
+        if (!$careerProfile && $application->user_id) {
+            $careerProfile = CareerProfile::with([
+                'personalData',
+                'educations',
+                'experiences',
+                'competencies',
+                'families',
+                'healthScreening',
+                'additionalInfo',
+            ])->where('user_id', $application->user_id)->first();
+
+            if ($careerProfile) {
+                $application->update(['career_profile_id' => $careerProfile->id]);
+            }
+        }
+
+        // Fallback 2: match by email
+        if (!$careerProfile && $application->email) {
+            $user = User::where('email', $application->email)->first();
+            if ($user) {
+                $careerProfile = CareerProfile::with([
+                    'personalData',
+                    'educations',
+                    'experiences',
+                    'competencies',
+                    'families',
+                    'healthScreening',
+                    'additionalInfo',
+                ])->where('user_id', $user->id)->first();
+
+                if ($careerProfile) {
+                    $application->update([
+                        'user_id'           => $user->id,
+                        'career_profile_id' => $careerProfile->id,
+                    ]);
+                }
+            }
+        }
+
         return response()->json([
             'status' => 'success',
             'data'   => [
-                'application'    => $application,
+                'application'    => $application->fresh(['user:id,name,email', 'jobPosting:id,title,department,location,type']),
                 'career_profile' => $careerProfile,
                 'email_logs'     => $application->emailLogs,
             ],

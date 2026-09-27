@@ -83,6 +83,13 @@ function formatWaUrl(phone: string): string {
   }
   return `https://wa.me/${cleaned}`
 }
+
+function formatStorageUrl(path?: string | null): string {
+  if (!path) return '#'
+  if (path.startsWith('http://') || path.startsWith('https://')) return path
+  const clean = path.replace(/^\/?storage\/?/, '')
+  return `http://127.0.0.1:8080/storage/${clean}`
+}
 </script>
 
 <template>
@@ -291,14 +298,14 @@ function formatWaUrl(phone: string): string {
 
             <!-- Tab 1: Personal Data -->
             <div v-if="activeProfileTab === 'personal'" class="space-y-3">
-              <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 p-4 bg-gray-50 rounded-xl border border-gray-200">
+              <div class="grid grid-cols-2 sm:grid-cols-3 gap-3.5 p-4 bg-gray-50 rounded-xl border border-gray-200">
                 <div>
                   <span class="text-gray-400 block text-[11px]">Nama Lengkap</span>
                   <span class="font-bold text-gray-900">{{ profile?.personal_data?.full_name || application.full_name }}</span>
                 </div>
                 <div>
                   <span class="text-gray-400 block text-[11px]">NIK KTP</span>
-                  <span class="font-medium text-gray-900">{{ profile?.personal_data?.nik || '-' }}</span>
+                  <span class="font-medium text-gray-900 font-mono">{{ profile?.personal_data?.nik || '-' }}</span>
                 </div>
                 <div>
                   <span class="text-gray-400 block text-[11px]">Tempat, Tgl Lahir</span>
@@ -316,10 +323,58 @@ function formatWaUrl(phone: string): string {
                   <span class="text-gray-400 block text-[11px]">Agama</span>
                   <span class="font-medium text-gray-900">{{ profile?.personal_data?.religion || '-' }}</span>
                 </div>
+                <div>
+                  <span class="text-gray-400 block text-[11px]">Golongan Darah</span>
+                  <span class="font-medium text-gray-900">{{ profile?.personal_data?.blood_type || '-' }}</span>
+                </div>
+                <div>
+                  <span class="text-gray-400 block text-[11px]">Tinggi / Berat Badan</span>
+                  <span class="font-medium text-gray-900">
+                    {{ profile?.personal_data?.height_cm ? `${profile.personal_data.height_cm} cm` : '-' }} / 
+                    {{ profile?.personal_data?.weight_kg ? `${profile.personal_data.weight_kg} kg` : '-' }}
+                  </span>
+                </div>
+                <div>
+                  <span class="text-gray-400 block text-[11px]">Kewarganegaraan</span>
+                  <span class="font-medium text-gray-900">{{ profile?.personal_data?.nationality || 'WNI' }}</span>
+                </div>
                 <div class="col-span-2 sm:col-span-3">
                   <span class="text-gray-400 block text-[11px]">Alamat Lengkap</span>
-                  <span class="font-medium text-gray-900">{{ profile?.personal_data?.address || '-' }}, {{ profile?.personal_data?.city || '' }} {{ profile?.personal_data?.province || '' }}</span>
+                  <span class="font-medium text-gray-900 leading-relaxed whitespace-pre-line">
+                    {{ profile?.personal_data?.address || '-' }}
+                    <span v-if="profile?.personal_data?.city || profile?.personal_data?.province" class="block text-gray-500 font-normal">
+                      {{ [profile?.personal_data?.village, profile?.personal_data?.district, profile?.personal_data?.city, profile?.personal_data?.province, profile?.personal_data?.postal_code].filter(Boolean).join(', ') }}
+                    </span>
+                  </span>
                 </div>
+              </div>
+
+              <!-- SIM & Vehicles -->
+              <div v-if="profile?.personal_data?.vehicles?.length || profile?.personal_data?.sim_types?.length" class="grid grid-cols-1 sm:grid-cols-2 gap-3 p-4 bg-gray-50 rounded-xl border border-gray-200">
+                <div v-if="profile?.personal_data?.vehicles?.length">
+                  <span class="text-gray-400 block text-[11px] mb-1.5 font-medium">Kepemilikan Kendaraan:</span>
+                  <div class="flex flex-wrap gap-1.5">
+                    <span v-for="v in profile.personal_data.vehicles" :key="v" class="px-2.5 py-1 bg-white border border-gray-200 text-gray-800 rounded-md font-medium text-[11px]">
+                      {{ v }}
+                    </span>
+                  </div>
+                </div>
+                <div v-if="profile?.personal_data?.sim_types?.length">
+                  <span class="text-gray-400 block text-[11px] mb-1.5 font-medium">Kepemilikan SIM:</span>
+                  <div class="flex flex-wrap gap-1.5">
+                    <span v-for="s in profile.personal_data.sim_types" :key="s" class="px-2.5 py-1 bg-red-50 border border-red-200 text-red-700 rounded-md font-bold text-[11px]">
+                      SIM {{ s }}
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Description / Bio -->
+              <div v-if="profile?.personal_data?.description || application.bio" class="p-4 bg-gray-50 rounded-xl border border-gray-200 space-y-1">
+                <span class="text-gray-400 block text-[11px] font-medium">Ringkasan Pribadi / Bio:</span>
+                <p class="text-gray-800 leading-relaxed whitespace-pre-line font-normal text-xs">
+                  {{ profile?.personal_data?.description || application.bio }}
+                </p>
               </div>
             </div>
 
@@ -373,16 +428,29 @@ function formatWaUrl(phone: string): string {
 
             <!-- Tab 6: Health Screening -->
             <div v-else-if="activeProfileTab === 'health'" class="space-y-3">
-              <div class="p-4 bg-gray-50 rounded-xl border border-gray-200 space-y-2">
-                <h5 class="font-bold text-gray-900">Kondisi Penglihatan &amp; Fisik:</h5>
+              <div class="p-4 bg-gray-50 rounded-xl border border-gray-200 space-y-3">
+                <h5 class="font-bold text-gray-900 text-xs">Kondisi Penglihatan &amp; Fisik:</h5>
                 <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px]">
                   <div>Mata Kiri: <strong>{{ profile?.health_screening?.vision_left || 'Normal' }}</strong></div>
                   <div>Mata Kanan: <strong>{{ profile?.health_screening?.vision_right || 'Normal' }}</strong></div>
                   <div>Kacamata: <strong>{{ profile?.health_screening?.uses_glasses ? 'Ya' : 'Tidak' }}</strong></div>
                   <div>Buta Warna: <strong>{{ profile?.health_screening?.color_blind ? 'Ya' : 'Tidak' }}</strong></div>
                 </div>
-                <div v-if="profile?.health_screening?.surgery_history" class="pt-2 border-t text-[11px] text-gray-600">
+
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-[11px] pt-2 border-t border-gray-200">
+                  <div>Pendengaran Kiri: <strong>{{ profile?.health_screening?.hearing_left || 'Normal' }}</strong></div>
+                  <div>Pendengaran Kanan: <strong>{{ profile?.health_screening?.hearing_right || 'Normal' }}</strong></div>
+                  <div>Disabilitas Fisik: <strong>{{ profile?.health_screening?.physical_disability ? 'Ya' : 'Tidak' }}</strong></div>
+                </div>
+
+                <div v-if="profile?.health_screening?.surgery_history" class="pt-2 border-t border-gray-200 text-[11px] text-gray-700">
                   <strong>Riwayat Operasi:</strong> {{ profile?.health_screening?.surgery_detail || 'Pernah operasi' }}
+                </div>
+                <div v-if="profile?.health_screening?.allergy" class="pt-1 text-[11px] text-gray-700">
+                  <strong>Alergi:</strong> {{ profile?.health_screening?.allergy_detail || 'Ada riwayat alergi' }}
+                </div>
+                <div v-if="profile?.health_screening?.treatment_notes" class="pt-1 text-[11px] text-gray-700">
+                  <strong>Catatan Pengobatan:</strong> {{ profile?.health_screening?.treatment_notes }}
                 </div>
               </div>
             </div>
@@ -390,10 +458,12 @@ function formatWaUrl(phone: string): string {
             <!-- Tab 7: Additional Info & Documents -->
             <div v-else-if="activeProfileTab === 'additional'" class="space-y-3">
               <div class="p-4 bg-gray-50 rounded-xl border border-gray-200 space-y-2">
-                <div class="grid grid-cols-2 gap-3">
+                <div class="grid grid-cols-2 gap-3 text-xs">
                   <div>
                     <span class="text-gray-400 block text-[11px]">Gaji yang Diharapkan</span>
-                    <span class="font-bold text-gray-900">Rp {{ Number(profile?.additional_info?.expected_salary || 0).toLocaleString('id-ID') }}</span>
+                    <span class="font-bold text-gray-900">
+                      {{ profile?.additional_info?.expected_salary ? `Rp ${Number(profile.additional_info.expected_salary).toLocaleString('id-ID')}` : '-' }}
+                    </span>
                   </div>
                   <div>
                     <span class="text-gray-400 block text-[11px]">Kesiapan Bergabung</span>
@@ -407,25 +477,37 @@ function formatWaUrl(phone: string): string {
                     <span class="text-gray-400 block text-[11px]">Bersedia Relokasi</span>
                     <span class="font-bold text-gray-900">{{ profile?.additional_info?.willing_relocate ? 'Ya' : 'Tidak' }}</span>
                   </div>
+                  <div>
+                    <span class="text-gray-400 block text-[11px]">Bersedia Lembur</span>
+                    <span class="font-bold text-gray-900">{{ profile?.additional_info?.willing_overtime ? 'Ya' : 'Tidak' }}</span>
+                  </div>
+                  <div>
+                    <span class="text-gray-400 block text-[11px]">Sumber Informasi</span>
+                    <span class="font-bold text-gray-900 capitalize">{{ profile?.additional_info?.info_source || 'Website' }}</span>
+                  </div>
+                </div>
+
+                <div v-if="profile?.additional_info?.worked_at_kmb_before" class="pt-2 border-t border-gray-200 text-xs text-amber-800">
+                  <strong>Pernah Bekerja di KMB:</strong> {{ profile?.additional_info?.kmb_history_detail || 'Ya' }}
                 </div>
               </div>
 
               <!-- Document Links -->
-              <div class="flex flex-wrap gap-2">
+              <div class="flex flex-wrap gap-2 pt-1">
                 <a 
-                  v-if="profile?.additional_info?.cv_path" 
-                  :href="'/storage/' + profile.additional_info.cv_path" 
+                  v-if="profile?.additional_info?.cv_path || application?.cv_path" 
+                  :href="formatStorageUrl(profile?.additional_info?.cv_path || application?.cv_path)" 
                   target="_blank"
-                  class="px-4 py-2 bg-red-600 hover:bg-red-700 text-white font-bold rounded-lg flex items-center space-x-1.5 shadow-xs cursor-pointer"
+                  class="px-4 py-2 bg-red-600 hover:bg-red-700 text-white font-bold rounded-lg flex items-center space-x-1.5 shadow-xs cursor-pointer text-xs"
                 >
                   <FileText class="w-3.5 h-3.5" />
-                  <span>Buka Berkas CV Resmi</span>
+                  <span>Buka Berkas CV ({{ profile?.additional_info?.cv_filename || application?.cv_filename || 'PDF' }})</span>
                 </a>
                 <a 
                   v-if="profile?.additional_info?.ijazah_path" 
-                  :href="'/storage/' + profile.additional_info.ijazah_path" 
+                  :href="formatStorageUrl(profile.additional_info.ijazah_path)" 
                   target="_blank"
-                  class="px-4 py-2 bg-slate-800 hover:bg-slate-900 text-white font-bold rounded-lg flex items-center space-x-1.5 shadow-xs cursor-pointer"
+                  class="px-4 py-2 bg-slate-800 hover:bg-slate-900 text-white font-bold rounded-lg flex items-center space-x-1.5 shadow-xs cursor-pointer text-xs"
                 >
                   <GraduationCap class="w-3.5 h-3.5" />
                   <span>Buka Ijazah &amp; Transkrip</span>
