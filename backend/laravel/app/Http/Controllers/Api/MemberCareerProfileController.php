@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Models\CareerAdditionalInfo;
+use App\Models\CareerApplication;
 use App\Models\CareerCompetency;
 use App\Models\CareerEducation;
 use App\Models\CareerExperience;
@@ -131,6 +132,23 @@ class MemberCareerProfileController extends Controller
         }
 
         $profile->recalculateCompletion();
+
+        // Synchronize all submitted applications for this user with latest personal data
+        $fullName = $request->input('full_name');
+        $phone = $request->input('phone');
+        $bio = $request->input('description');
+        $appUpdates = array_filter([
+            'full_name' => $fullName,
+            'phone'     => $phone,
+            'bio'       => $bio,
+        ], fn($v) => !is_null($v));
+
+        if (!empty($appUpdates)) {
+            CareerApplication::where(function ($q) use ($profile, $request) {
+                $q->where('career_profile_id', $profile->id)
+                  ->orWhere('user_id', $request->user()->id);
+            })->update($appUpdates);
+        }
 
         return response()->json([
             'status'  => 'success',
@@ -634,6 +652,18 @@ class MemberCareerProfileController extends Controller
         );
 
         $profile->recalculateCompletion();
+
+        // Synchronize CV files across applications for this user
+        $addl = CareerAdditionalInfo::where('career_profile_id', $profile->id)->first();
+        if ($addl && $addl->cv_path) {
+            CareerApplication::where(function ($q) use ($profile, $request) {
+                $q->where('career_profile_id', $profile->id)
+                  ->orWhere('user_id', $request->user()->id);
+            })->update([
+                'cv_path'     => $addl->cv_path,
+                'cv_filename' => $addl->cv_filename,
+            ]);
+        }
 
         return response()->json([
             'status'  => 'success',

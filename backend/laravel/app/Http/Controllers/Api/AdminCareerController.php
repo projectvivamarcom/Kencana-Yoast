@@ -361,8 +361,11 @@ class AdminCareerController extends Controller
      */
     public function indexApplications(Request $request): JsonResponse
     {
-        $query = CareerApplication::with(['user:id,name,email', 'jobPosting:id,title,department,location'])
-            ->latest('created_at');
+        $query = CareerApplication::with([
+            'user:id,name,email',
+            'jobPosting:id,title,department,location',
+            'careerProfile.personalData'
+        ])->latest('created_at');
 
         if ($request->filled('status') && $request->status !== 'all') {
             $query->where('status', $request->status);
@@ -473,6 +476,31 @@ class AdminCareerController extends Controller
                         'career_profile_id' => $careerProfile->id,
                     ]);
                 }
+            }
+        }
+
+        // Auto-sync application record with latest personal & additional data if present
+        if ($careerProfile && $careerProfile->personalData) {
+            $p = $careerProfile->personalData;
+            $addl = $careerProfile->additionalInfo;
+            $appSync = [];
+
+            if ($p->full_name && $application->full_name !== $p->full_name) {
+                $appSync['full_name'] = $p->full_name;
+            }
+            if ($p->phone && $application->phone !== $p->phone) {
+                $appSync['phone'] = $p->phone;
+            }
+            if ($p->description && $application->bio !== $p->description) {
+                $appSync['bio'] = $p->description;
+            }
+            if ($addl?->cv_path && $application->cv_path !== $addl->cv_path) {
+                $appSync['cv_path'] = $addl->cv_path;
+                $appSync['cv_filename'] = $addl->cv_filename;
+            }
+
+            if (!empty($appSync)) {
+                $application->update($appSync);
             }
         }
 

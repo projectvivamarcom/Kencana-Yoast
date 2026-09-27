@@ -212,12 +212,44 @@ function formatWaUrl(phone: string): string {
   return `https://wa.me/${cleaned}`
 }
 
+const apiBase = import.meta.env.VITE_LARAVEL_API_BASE_URL || 'http://127.0.0.1:8080'
+
 function formatStorageUrl(path?: string | null): string {
   if (!path) return '#'
   if (path.startsWith('http://') || path.startsWith('https://')) return path
   const clean = path.replace(/^\/?storage\/?/, '')
-  return `http://127.0.0.1:8080/storage/${clean}`
+  return `${apiBase}/storage/${clean}`
 }
+
+function formatExternalUrl(url?: string | null): string {
+  if (!url) return '#'
+  if (url.startsWith('http://') || url.startsWith('https://')) return url
+  return `https://${url}`
+}
+
+const cleanSimTypes = computed(() => {
+  const raw = profile.value?.personal_data?.sim_types
+  if (!raw || !Array.isArray(raw)) return []
+  const set = new Set<string>()
+  for (const item of raw) {
+    if (!item) continue
+    const cleaned = String(item).trim().replace(/^SIM\s*/i, '').toUpperCase()
+    if (cleaned) set.add(cleaned)
+  }
+  return Array.from(set).sort().map(s => `SIM ${s}`)
+})
+
+const candidateName = computed(() => {
+  return profile.value?.personal_data?.full_name?.trim() || application.value?.full_name?.trim() || application.value?.user?.name?.trim() || 'Pelamar'
+})
+
+const candidatePhone = computed(() => {
+  return profile.value?.personal_data?.phone?.trim() || application.value?.phone?.trim() || ''
+})
+
+const candidateEmail = computed(() => {
+  return application.value?.user?.email || application.value?.email || ''
+})
 
 function getStatusLabel(status: string): string {
   switch (status) {
@@ -354,7 +386,7 @@ defineExpose({
                 v-else 
                 class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-tr from-red-600 to-rose-600 text-white font-black text-xl flex items-center justify-center shadow-sm uppercase"
               >
-                {{ application.full_name ? application.full_name.charAt(0) : '?' }}
+                {{ candidateName.charAt(0) }}
               </div>
 
               <!-- Completion Badge if member -->
@@ -371,7 +403,7 @@ defineExpose({
             <div class="space-y-1 min-w-0">
               <div class="flex flex-wrap items-center gap-2">
                 <h2 class="text-base sm:text-lg font-bold text-gray-900 truncate">
-                  {{ application.full_name }}
+                  {{ candidateName }}
                 </h2>
 
                 <!-- Source Badge -->
@@ -399,20 +431,20 @@ defineExpose({
               <!-- Quick Contact Links -->
               <div class="flex flex-wrap items-center gap-2 pt-0.5 text-xs">
                 <a 
-                  :href="formatWaUrl(application.phone)"
+                  :href="formatWaUrl(candidatePhone)"
                   target="_blank"
                   class="inline-flex items-center space-x-1 text-emerald-700 hover:text-emerald-800 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 px-2 py-0.5 rounded-lg font-semibold transition-all text-[11px] cursor-pointer"
                 >
                   <Phone class="w-3 h-3" />
-                  <span>{{ application.phone }}</span>
+                  <span>{{ candidatePhone }}</span>
                 </a>
 
                 <a 
-                  :href="'mailto:' + application.email"
+                  :href="'mailto:' + candidateEmail"
                   class="inline-flex items-center space-x-1 text-gray-700 hover:text-gray-900 bg-gray-100 hover:bg-gray-200 border border-gray-200 px-2 py-0.5 rounded-lg font-medium transition-all text-[11px]"
                 >
                   <Mail class="w-3 h-3 text-gray-400" />
-                  <span class="truncate max-w-[160px] sm:max-w-none">{{ application.email }}</span>
+                  <span class="truncate max-w-[160px] sm:max-w-none">{{ candidateEmail }}</span>
                 </a>
 
                 <span class="text-gray-400 hidden sm:inline">&bull;</span>
@@ -608,7 +640,7 @@ defineExpose({
                     <div>
                       <span class="text-gray-500 block text-[11px] font-medium">Nama Lengkap</span>
                       <span class="font-bold text-gray-900 text-xs sm:text-sm">
-                        {{ profile?.personal_data?.full_name || application.full_name }}
+                        {{ candidateName }}
                       </span>
                     </div>
 
@@ -705,16 +737,16 @@ defineExpose({
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pb-2 border-b border-gray-200">
                 <div>
                   <span class="text-gray-500 block text-[11px] font-medium">No. HP / WhatsApp</span>
-                  <a :href="formatWaUrl(profile?.personal_data?.phone || application.phone)" target="_blank" class="font-bold text-emerald-700 hover:underline inline-flex items-center gap-1 mt-0.5">
+                  <a :href="formatWaUrl(candidatePhone)" target="_blank" class="font-bold text-emerald-700 hover:underline inline-flex items-center gap-1 mt-0.5">
                     <Phone class="w-3.5 h-3.5" />
-                    <span>{{ profile?.personal_data?.phone || application.phone }}</span>
+                    <span>{{ candidatePhone }}</span>
                   </a>
                 </div>
                 <div>
                   <span class="text-gray-500 block text-[11px] font-medium">Email Terdaftar</span>
-                  <a :href="'mailto:' + (profile?.personal_data?.email || application.email)" class="font-bold text-gray-800 hover:text-red-600 hover:underline inline-flex items-center gap-1 mt-0.5">
+                  <a :href="'mailto:' + candidateEmail" class="font-bold text-gray-800 hover:text-red-600 hover:underline inline-flex items-center gap-1 mt-0.5">
                     <Mail class="w-3.5 h-3.5 text-gray-400" />
-                    <span>{{ profile?.personal_data?.email || application.email }}</span>
+                    <span>{{ candidateEmail }}</span>
                   </a>
                 </div>
               </div>
@@ -733,18 +765,18 @@ defineExpose({
             </div>
 
             <!-- Card 3: Surat Izin Mengemudi (SIM) & Kendaraan -->
-            <div v-if="profile?.personal_data?.sim_types?.length || profile?.personal_data?.vehicles?.length" class="p-4 sm:p-5 bg-gray-50/80 rounded-xl border border-gray-200">
+            <div v-if="cleanSimTypes.length || profile?.personal_data?.vehicles?.length" class="p-4 sm:p-5 bg-gray-50/80 rounded-xl border border-gray-200">
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 
                 <!-- SIM -->
-                <div v-if="profile?.personal_data?.sim_types?.length">
+                <div v-if="cleanSimTypes.length">
                   <span class="text-gray-500 block text-[11px] mb-2 font-medium flex items-center gap-1">
                     <CreditCard class="w-3.5 h-3.5 text-red-600" />
                     <span>Surat Izin Mengemudi (SIM yang Dimiliki):</span>
                   </span>
                   <div class="flex flex-wrap gap-1.5">
                     <span 
-                      v-for="s in profile.personal_data.sim_types" 
+                      v-for="s in cleanSimTypes" 
                       :key="s" 
                       class="px-2.5 py-1 bg-red-50 border border-red-200 text-red-700 rounded-lg font-bold text-xs shadow-2xs"
                     >
@@ -791,11 +823,11 @@ defineExpose({
                 <span>Akun Media Sosial:</span>
               </span>
               <span v-if="profile?.personal_data?.social_media?.instagram" class="px-2.5 py-1 bg-white border border-gray-200 rounded-lg font-semibold text-[11px]">
-                Instagram: @{{ profile.personal_data.social_media.instagram }}
+                Instagram: @{{ profile.personal_data.social_media.instagram.replace(/^@/, '') }}
               </span>
               <a 
                 v-if="profile?.personal_data?.linkedin_url || profile?.personal_data?.social_media?.linkedin"
-                :href="profile?.personal_data?.linkedin_url || profile?.personal_data?.social_media?.linkedin"
+                :href="formatExternalUrl(profile?.personal_data?.linkedin_url || profile?.personal_data?.social_media?.linkedin)"
                 target="_blank"
                 class="px-2.5 py-1 bg-blue-50 text-blue-700 border border-blue-200 rounded-lg font-semibold text-[11px] inline-flex items-center gap-1 hover:underline"
               >
@@ -806,7 +838,7 @@ defineExpose({
                 Facebook: {{ profile.personal_data.social_media.facebook }}
               </span>
               <span v-if="profile?.personal_data?.social_media?.tiktok" class="px-2.5 py-1 bg-white border border-gray-200 rounded-lg font-semibold text-[11px]">
-                TikTok: @{{ profile.personal_data.social_media.tiktok }}
+                TikTok: @{{ profile.personal_data.social_media.tiktok.replace(/^@/, '') }}
               </span>
             </div>
 

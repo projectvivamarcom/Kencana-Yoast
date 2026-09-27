@@ -163,18 +163,18 @@ function getStatusBadge(status: string) {
               <!-- Applicant Name & Contacts -->
               <td class="px-4 py-3">
                 <div class="font-bold text-gray-900 text-xs">
-                  {{ app.full_name }}
+                  {{ (app as any).career_profile?.personal_data?.full_name || app.full_name }}
                 </div>
                 <div class="flex items-center space-x-2 mt-1">
                   <!-- WhatsApp Link Button -->
                   <a 
-                    :href="formatWaUrl(app.phone)" 
+                    :href="formatWaUrl((app as any).career_profile?.personal_data?.phone || app.phone)" 
                     target="_blank"
                     class="inline-flex items-center space-x-1 text-emerald-700 hover:text-emerald-800 bg-emerald-50 hover:bg-emerald-100 px-1.5 py-0.5 rounded text-[11px] font-medium border border-emerald-200 transition-colors"
                     title="Kirim pesan WhatsApp langsung"
                   >
                     <Phone class="w-3 h-3" />
-                    <span>{{ app.phone }}</span>
+                    <span>{{ (app as any).career_profile?.personal_data?.phone || app.phone }}</span>
                   </a>
                 </div>
                 <div class="text-[11px] text-gray-400 mt-0.5 truncate max-w-[220px]">
