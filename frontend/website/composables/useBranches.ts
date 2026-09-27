@@ -7,7 +7,7 @@ export const useBranches = () => {
     KENCANA_BRANCHES.map(b => ({
       ...b,
       phone: b.phone || '081-1311-5777', // Hotline WhatsApp Kencana Pusat
-      email: 'customercare@kencana.org'
+      email: 'customercare@kencanaindonesia.co.id'
     }))
   )
 

@@ -22,7 +22,7 @@ class CandidateNotificationMail extends Mailable
     public function __construct(
         string $emailSubject,
         string $emailBody,
-        string $senderEmail = 'recruitment@kencana.id',
+        string $senderEmail = 'recruitment@kencanaindonesia.co.id',
         string $senderName = 'HRD PT Kencana Maju Bersama',
         string $recipientName = 'Kandidat'
     ) {

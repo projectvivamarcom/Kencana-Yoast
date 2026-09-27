@@ -16,7 +16,7 @@ const emit = defineEmits<{
 
 const activeTab = ref<'edit' | 'preview'>('edit')
 const selectedTemplate = ref('interview')
-const senderEmail = ref('recruitment@kencana.id')
+const senderEmail = ref('recruitment@kencanaindonesia.co.id')
 const senderName = ref('HRD PT Kencana Maju Bersama')
 const emailSubject = ref('')
 const emailBody = ref('')
@@ -52,7 +52,7 @@ Mohon konfirmasi kehadiran Anda dengan membalas email ini selambat-lambatnya 1x2
 Hormat kami,
 Tim Rekrutmen & SDM
 PT Kencana Maju Bersama
-www.kencana.org`
+https://kencanaindonesia.co.id/`
   },
   assessment: {
     label: '📝 Panggilan Psikotes / Tes Teknis',
@@ -70,7 +70,8 @@ Mohon mempersiapkan perangkat laptop/komputer dengan koneksi internet yang stabi
 
 Hormat kami,
 Tim Rekrutmen & SDM
-PT Kencana Maju Bersama`
+PT Kencana Maju Bersama
+https://kencanaindonesia.co.id/`
   },
   offering: {
     label: '🎉 Penawaran Kerja (Offering Letter)',
@@ -91,7 +92,8 @@ Kami sangat menantikan kontribusi dan kolaborasi Anda bersama pelopor baja ringa
 
 Hormat kami,
 Manajemen & HRD
-PT Kencana Maju Bersama`
+PT Kencana Maju Bersama
+https://kencanaindonesia.co.id/`
   },
   rejection: {
     label: '🙏 Penolakan Sopan & Apresiatif',
@@ -108,7 +110,8 @@ Kami mendoakan yang terbaik bagi kesuksesan karir profesional Anda di masa yang 
 
 Hormat kami,
 Tim Rekrutmen & SDM
-PT Kencana Maju Bersama`
+PT Kencana Maju Bersama
+https://kencanaindonesia.co.id/`
   },
   custom: {
     label: '💬 Pesan Kustom / Permintaan Berkas Tambahan',
@@ -123,7 +126,8 @@ Mohon tanggapan Anda dengan membalas email ini sesegera mungkin.
 
 Hormat kami,
 Tim Rekrutmen & SDM
-PT Kencana Maju Bersama`
+PT Kencana Maju Bersama
+https://kencanaindonesia.co.id/`
   }
 }
 
@@ -285,7 +289,7 @@ async function handleSendEmail() {
               <input 
                 v-model="senderEmail"
                 type="email"
-                placeholder="recruitment@kencana.id"
+                placeholder="recruitment@kencanaindonesia.co.id"
                 class="w-full px-3 py-1.5 border border-gray-300 rounded-lg text-xs bg-white outline-none focus:ring-2 focus:ring-red-500"
               />
             </div>
@@ -330,7 +334,7 @@ async function handleSendEmail() {
             <!-- Email Mock Header -->
             <div class="bg-red-600 text-white p-4">
               <h4 class="font-black text-sm uppercase tracking-tight">PT Kencana Maju Bersama</h4>
-              <p class="text-[10px] text-red-100">Divisi Rekrutmen &amp; SDM &bull; www.kencana.org</p>
+              <p class="text-[10px] text-red-100">Divisi Rekrutmen &amp; SDM &bull; https://kencanaindonesia.co.id/</p>
             </div>
             <!-- Email Mock Body -->
             <div class="p-5 bg-white space-y-3">

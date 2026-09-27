@@ -84,7 +84,7 @@ useHead({
                 <Mail class="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
                 <div>
                   <div class="font-bold text-slate-800">Email Resmi:</div>
-                  <p class="mt-0.5 font-mono break-all">info@kencana.id / sales@kencana.id</p>
+                  <p class="mt-0.5 font-mono break-all">info@kencanaindonesia.co.id / sales@kencanaindonesia.co.id</p>
                 </div>
               </div>
 
