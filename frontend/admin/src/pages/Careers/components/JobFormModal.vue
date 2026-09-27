@@ -21,7 +21,7 @@ const form = reactive({
   title: '',
   department: 'Branch Management & Sales',
   location: '',
-  type: 'full_time' as 'full_time' | 'part_time' | 'contract' | 'internship',
+  type: 'Full Time' as string,
   education_level: 'S1 Semua Jurusan',
   experience_level: 'Minimal 5 Tahun',
   salary_range: 'Kompetitif',
@@ -75,6 +75,26 @@ const locationsList = ref<string[]>([
   'Tulungagung', 'Yogyakarta'
 ])
 
+const typesList = ref<string[]>([
+  'Full Time',
+  'Kontrak',
+  'Magang / Internship',
+  'Part Time',
+  'Freelance'
+])
+
+function matchTypeLabel(t: string | undefined | null): string {
+  if (!t) return 'Full Time'
+  switch (t.toLowerCase()) {
+    case 'full_time': return 'Full Time'
+    case 'contract': return 'Kontrak'
+    case 'internship': return 'Magang / Internship'
+    case 'part_time': return 'Part Time'
+    case 'freelance': return 'Freelance'
+    default: return t
+  }
+}
+
 async function loadSpecifications() {
   try {
     const specs = await careerService.getSpecifications()
@@ -83,6 +103,9 @@ async function loadSpecifications() {
     }
     if (specs?.locations?.length) {
       locationsList.value = specs.locations
+    }
+    if (specs?.types?.length) {
+      typesList.value = specs.types
     }
   } catch (e) {
     // fallback
@@ -101,6 +124,12 @@ function onAddNewLocation(newLoc: string) {
   }
 }
 
+function onAddNewType(newType: string) {
+  if (!typesList.value.some(t => t.toLowerCase() === newType.toLowerCase())) {
+    typesList.value.unshift(newType)
+  }
+}
+
 watch(() => props.isOpen, (open) => {
   if (open) {
     errorMessage.value = null
@@ -109,7 +138,7 @@ watch(() => props.isOpen, (open) => {
       form.title = props.jobToEdit.title || ''
       form.department = props.jobToEdit.department || 'Branch Management & Sales'
       form.location = props.jobToEdit.location || ''
-      form.type = (props.jobToEdit.type as any) || 'full_time'
+      form.type = matchTypeLabel(props.jobToEdit.type)
       form.education_level = props.jobToEdit.education_level || ''
       form.experience_level = props.jobToEdit.experience_level || ''
       form.salary_range = props.jobToEdit.salary_range || 'Kompetitif'
@@ -126,7 +155,7 @@ watch(() => props.isOpen, (open) => {
       form.title = ''
       form.department = 'Branch Management & Sales'
       form.location = 'Surabaya (Head Office)'
-      form.type = 'full_time'
+      form.type = 'Full Time'
       form.education_level = 'S1 Semua Jurusan'
       form.experience_level = 'Minimal 3-5 Tahun'
       form.salary_range = 'Kompetitif'
@@ -303,16 +332,13 @@ async function handleSubmit() {
 
             <!-- Type -->
             <div>
-              <label class="block font-semibold text-gray-700 mb-1">Tipe Pekerjaan</label>
-              <select 
+              <CreatableCombobox
+                label="Tipe Pekerjaan"
                 v-model="form.type"
-                class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 outline-none text-xs bg-white"
-              >
-                <option value="full_time">Full Time</option>
-                <option value="contract">Kontrak</option>
-                <option value="internship">Magang / Internship</option>
-                <option value="part_time">Part Time</option>
-              </select>
+                :options="typesList"
+                placeholder="Pilih tipe atau ketik baru (Enter)..."
+                @add-new="onAddNewType"
+              />
             </div>
 
             <!-- Salary Range -->

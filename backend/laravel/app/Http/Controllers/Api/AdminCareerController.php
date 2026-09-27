@@ -98,7 +98,7 @@ class AdminCareerController extends Controller
             'slug'             => ['nullable', 'string', 'max:255', 'unique:job_postings,slug'],
             'department'       => ['nullable', 'string', 'max:100'],
             'location'         => ['nullable', 'string', 'max:100'],
-            'type'             => ['required', 'in:full_time,part_time,contract,internship'],
+            'type'             => ['required', 'string', 'max:50'],
             'education_level'  => ['nullable', 'string', 'max:100'],
             'experience_level' => ['nullable', 'string', 'max:100'],
             'salary_range'     => ['nullable', 'string', 'max:100'],
@@ -148,7 +148,7 @@ class AdminCareerController extends Controller
             'slug'             => ['nullable', 'string', 'max:255', 'unique:job_postings,slug,' . $id],
             'department'       => ['nullable', 'string', 'max:100'],
             'location'         => ['nullable', 'string', 'max:100'],
-            'type'             => ['required', 'in:full_time,part_time,contract,internship'],
+            'type'             => ['required', 'string', 'max:50'],
             'education_level'  => ['nullable', 'string', 'max:100'],
             'experience_level' => ['nullable', 'string', 'max:100'],
             'salary_range'     => ['nullable', 'string', 'max:100'],
@@ -318,18 +318,26 @@ class AdminCareerController extends Controller
         $departments = array_values(array_unique(array_filter(array_merge($defaultDepartments, $dbDepartments))));
         sort($departments);
 
+        $defaultTypes = ['Full Time', 'Kontrak', 'Magang / Internship', 'Part Time', 'Freelance'];
+        $dbTypes = JobPosting::whereNotNull('type')->where('type', '!=', '')->distinct()->pluck('type')->toArray();
+        $dbTypesClean = array_map(function ($t) {
+            return match (strtolower($t)) {
+                'full_time'   => 'Full Time',
+                'contract'    => 'Kontrak',
+                'internship'  => 'Magang / Internship',
+                'part_time'   => 'Part Time',
+                'freelance'   => 'Freelance',
+                default       => $t
+            };
+        }, $dbTypes);
+        $types = array_values(array_unique(array_filter(array_merge($defaultTypes, $dbTypesClean))));
+
         return response()->json([
             'status' => 'success',
             'data'   => [
                 'locations'   => $locations,
                 'departments' => $departments,
-                'types'       => [
-                    ['value' => 'full_time', 'label' => 'Full Time'],
-                    ['value' => 'contract', 'label' => 'Kontrak'],
-                    ['value' => 'internship', 'label' => 'Magang / Internship'],
-                    ['value' => 'part_time', 'label' => 'Part Time'],
-                    ['value' => 'freelance', 'label' => 'Freelance'],
-                ]
+                'types'       => $types,
             ]
         ]);
     }

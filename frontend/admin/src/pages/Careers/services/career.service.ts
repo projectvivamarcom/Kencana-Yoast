@@ -51,7 +51,7 @@ export const careerService = {
   async getSpecifications(): Promise<{
     locations: string[]
     departments: string[]
-    types: { value: string; label: string }[]
+    types: string[]
   }> {
     const res = await laravelClient.get('/admin/careers/specifications')
     return res.data.data
