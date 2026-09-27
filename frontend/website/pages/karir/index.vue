@@ -306,49 +306,27 @@ const formState = reactive({
   agreed: false
 })
 
-const openJobModal = async (job: JobOpening) => {
-  if (!isLoggedIn.value) {
-    openAuthModal({
-      mode: 'login',
-      title: 'Masuk untuk Mengajukan Lamaran',
-      subtitle: `Silakan masuk atau daftar akun KENCANA terlebih dahulu untuk melamar posisi "${job.title}". Data profil Anda akan otomatis terisi.`,
-      onSuccess: async () => {
-        await proceedOpenJobModal(job)
-      }
-    })
-    return
-  }
-  await proceedOpenJobModal(job)
-}
-
-const proceedOpenJobModal = async (job: JobOpening) => {
-  if (!profile.value) {
-    await fetchProfile()
-  }
-
-  // Check if profile is incomplete
-  if (profile.value && (!profile.value.is_eligible_to_apply || (profile.value.incomplete_sections && profile.value.incomplete_sections.length > 0))) {
-    incompleteItemsList.value = profile.value.incomplete_sections || [
-      'Data Diri',
-      'Data Diri -> Foto Profil',
-      'Data Pendidikan',
-      'Data Hubungan Keluarga',
-      'Data Pengalaman',
-      'Data Kesehatan',
-      'Informasi Tambahan (Waktu Bergabung, Riwayat Bekerja, Riwayat Proses, Referensi, CV, Ijazah & Transkrip)'
-    ]
-    isIncompleteModalOpen.value = true
-    return
-  }
-
+const openJobModal = (job: JobOpening) => {
   activeJob.value = job
   isModalOpen.value = true
   submitSuccess.value = false
-  formState.fullName = memberUser.value?.name || profile.value?.personal_data?.full_name || ''
-  formState.email = memberUser.value?.email || ''
-  formState.phone = memberUser.value?.phone || profile.value?.personal_data?.phone || ''
-  formState.bio = profile.value?.personal_data?.description || ''
-  formState.cvFileName = profile.value?.additional_info?.cv_filename || ''
+
+  if (isLoggedIn.value) {
+    if (!profile.value) {
+      fetchProfile()
+    }
+    formState.fullName = memberUser.value?.name || profile.value?.personal_data?.full_name || ''
+    formState.email = memberUser.value?.email || ''
+    formState.phone = memberUser.value?.phone || profile.value?.personal_data?.phone || ''
+    formState.bio = profile.value?.personal_data?.description || ''
+    formState.cvFileName = profile.value?.additional_info?.cv_filename || ''
+  } else {
+    formState.fullName = ''
+    formState.email = ''
+    formState.phone = ''
+    formState.bio = ''
+    formState.cvFileName = ''
+  }
   cvFileRaw.value = null
   formState.agreed = false
 }
@@ -423,6 +401,41 @@ const handleFileUpload = (e: Event) => {
 }
 
 const submitApplication = async () => {
+  if (!isLoggedIn.value) {
+    openAuthModal({
+      mode: 'login',
+      title: 'Masuk untuk Mengajukan Lamaran',
+      subtitle: `Silakan masuk atau daftar akun KENCANA terlebih dahulu untuk melamar posisi "${activeJob.value?.title}". Data profil Anda akan otomatis terisi.`,
+      onSuccess: async () => {
+        if (!profile.value) await fetchProfile()
+        formState.fullName = memberUser.value?.name || profile.value?.personal_data?.full_name || formState.fullName
+        formState.email = memberUser.value?.email || formState.email
+        formState.phone = memberUser.value?.phone || profile.value?.personal_data?.phone || formState.phone
+      }
+    })
+    return
+  }
+
+  if (!profile.value) {
+    await fetchProfile()
+  }
+
+  // Check if profile is incomplete
+  if (profile.value && (!profile.value.is_eligible_to_apply || (profile.value.incomplete_sections && profile.value.incomplete_sections.length > 0))) {
+    incompleteItemsList.value = profile.value.incomplete_sections || [
+      'Data Diri',
+      'Data Diri -> Foto Profil',
+      'Data Pendidikan',
+      'Data Hubungan Keluarga',
+      'Data Pengalaman',
+      'Data Kesehatan',
+      'Informasi Tambahan (Waktu Bergabung, Riwayat Bekerja, Riwayat Proses, Referensi, CV, Ijazah & Transkrip)'
+    ]
+    isModalOpen.value = false
+    isIncompleteModalOpen.value = true
+    return
+  }
+
   if (!formState.fullName || !formState.email || !formState.phone || !formState.agreed) return
   isSubmitting.value = true
 
@@ -1027,13 +1040,57 @@ useSeoMeta({
 
             <!-- Split Content: Requirements & Application Form -->
             <div v-else class="grid grid-cols-1 lg:grid-cols-12 gap-8">
-              <!-- Left Column: Requirements -->
-              <div class="lg:col-span-6 space-y-6">
+              <!-- Left Column: Requirements & Job Details -->
+              <div class="lg:col-span-6 space-y-5">
+                <!-- Meta Info Badges (Salary, Education, Deadline) -->
+                <div v-if="activeJob.salary_range || activeJob.education_level || activeJob.deadline" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 p-3.5 bg-white rounded-2xl border border-slate-200 text-xs shadow-xs">
+                  <div v-if="activeJob.salary_range">
+                    <span class="text-[10px] text-slate-400 block font-medium">Kisaran Gaji:</span>
+                    <span class="font-bold text-emerald-700">{{ activeJob.salary_range }}</span>
+                  </div>
+                  <div v-if="activeJob.education_level">
+                    <span class="text-[10px] text-slate-400 block font-medium">Pendidikan:</span>
+                    <span class="font-bold text-slate-800">{{ activeJob.education_level }}</span>
+                  </div>
+                  <div v-if="activeJob.deadline">
+                    <span class="text-[10px] text-slate-400 block font-medium">Batas Waktu:</span>
+                    <span class="font-bold text-red-600">{{ activeJob.deadline }}</span>
+                  </div>
+                </div>
+
+                <!-- Description / Gambaran Umum -->
+                <div v-if="activeJob.description" class="space-y-1.5">
+                  <h4 class="text-xs font-bold text-slate-900 uppercase tracking-wider">
+                    Deskripsi Pekerjaan:
+                  </h4>
+                  <p class="text-xs sm:text-sm text-slate-700 leading-relaxed whitespace-pre-line bg-white p-3.5 rounded-2xl border border-slate-100">
+                    {{ activeJob.description }}
+                  </p>
+                </div>
+
+                <!-- Responsibilities / Tanggung Jawab -->
+                <div v-if="activeJob.responsibilities && activeJob.responsibilities.length > 0" class="space-y-1.5">
+                  <h4 class="text-xs font-bold text-slate-900 uppercase tracking-wider">
+                    Tanggung Jawab Utama:
+                  </h4>
+                  <ul class="space-y-2 bg-white p-3.5 rounded-2xl border border-slate-100">
+                    <li 
+                      v-for="(resp, idx) in activeJob.responsibilities" 
+                      :key="idx" 
+                      class="flex items-start space-x-2.5 text-xs sm:text-sm text-slate-700 leading-relaxed"
+                    >
+                      <span class="w-1.5 h-1.5 rounded-full bg-red-600 shrink-0 mt-2"></span>
+                      <span>{{ resp }}</span>
+                    </li>
+                  </ul>
+                </div>
+
+                <!-- Requirements / Kualifikasi -->
                 <div>
-                  <h4 class="text-sm sm:text-base font-extrabold text-slate-900 mb-2">
+                  <h4 class="text-xs font-bold text-slate-900 uppercase tracking-wider mb-2">
                     {{ activeJob.intro || 'Kualifikasi tenaga kerja yang kami butuhkan:' }}
                   </h4>
-                  <ul class="space-y-2.5 pt-2">
+                  <ul class="space-y-2.5 bg-white p-3.5 rounded-2xl border border-slate-100">
                     <li 
                       v-for="(req, idx) in activeJob.requirements" 
                       :key="idx" 
@@ -1041,6 +1098,23 @@ useSeoMeta({
                     >
                       <CheckCircle2 class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
                       <span>{{ req }}</span>
+                    </li>
+                  </ul>
+                </div>
+
+                <!-- Benefits & Fasilitas -->
+                <div v-if="activeJob.benefits && activeJob.benefits.length > 0" class="space-y-1.5">
+                  <h4 class="text-xs font-bold text-slate-900 uppercase tracking-wider">
+                    Benefit &amp; Fasilitas:
+                  </h4>
+                  <ul class="space-y-2 bg-white p-3.5 rounded-2xl border border-slate-100">
+                    <li 
+                      v-for="(ben, idx) in activeJob.benefits" 
+                      :key="idx" 
+                      class="flex items-start space-x-2.5 text-xs sm:text-sm text-slate-700 leading-relaxed"
+                    >
+                      <Sparkles class="w-4 h-4 text-amber-500 shrink-0 mt-0.5" />
+                      <span>{{ ben }}</span>
                     </li>
                   </ul>
                 </div>
@@ -1126,7 +1200,7 @@ useSeoMeta({
                       <input 
                         type="file" 
                         accept=".pdf,.doc,.docx" 
-                        required
+                        :required="!formState.cvFileName"
                         class="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
                         @change="handleFileUpload"
                       />
