@@ -511,9 +511,11 @@ useSeoMeta({
                   <p class="text-xs text-slate-500 mt-0.5">Ringkasan peran dan tujuan posisi ini:</p>
                 </div>
               </div>
-              <p class="text-xs sm:text-sm text-slate-700 leading-relaxed whitespace-pre-line font-medium bg-slate-50/70 p-4 rounded-2xl border border-slate-100">
-                {{ job.description }}
-              </p>
+
+              <div 
+                class="job-rich-description text-xs sm:text-sm text-slate-700 leading-relaxed font-medium bg-slate-50/70 p-4 sm:p-5 rounded-2xl border border-slate-100"
+                v-html="job.description"
+              ></div>
             </section>
 
             <!-- Card 1: Kualifikasi & Persyaratan -->
@@ -1029,3 +1031,75 @@ useSeoMeta({
     </div>
   </div>
 </template>
+
+<style scoped>
+:deep(.job-rich-description p) {
+  margin-bottom: 0.75rem;
+}
+:deep(.job-rich-description p:last-child) {
+  margin-bottom: 0;
+}
+:deep(.job-rich-description h3) {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin-top: 1rem;
+  margin-bottom: 0.5rem;
+}
+:deep(.job-rich-description h4) {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #1e293b;
+  margin-top: 0.75rem;
+  margin-bottom: 0.375rem;
+}
+:deep(.job-rich-description ul) {
+  list-style-type: disc;
+  padding-left: 1.35rem;
+  margin-top: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+:deep(.job-rich-description ol) {
+  list-style-type: decimal;
+  padding-left: 1.35rem;
+  margin-top: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+:deep(.job-rich-description li) {
+  margin-bottom: 0.25rem;
+  line-height: 1.6;
+}
+:deep(.job-rich-description strong),
+:deep(.job-rich-description b) {
+  font-weight: 700;
+  color: #0f172a;
+}
+:deep(.job-rich-description em),
+:deep(.job-rich-description i) {
+  font-style: italic;
+}
+:deep(.job-rich-description u) {
+  text-decoration: underline;
+}
+:deep(.job-rich-description s),
+:deep(.job-rich-description strike),
+:deep(.job-rich-description del) {
+  text-decoration: line-through;
+}
+:deep(.job-rich-description a) {
+  color: #dc2626;
+  text-decoration: underline;
+  font-weight: 600;
+  word-break: break-all;
+}
+:deep(.job-rich-description a:hover) {
+  color: #b91c1c;
+}
+:deep(.job-rich-description blockquote) {
+  border-left: 3px solid #cbd5e1;
+  padding-left: 0.85rem;
+  margin: 0.75rem 0;
+  font-style: italic;
+  color: #475569;
+}
+</style>

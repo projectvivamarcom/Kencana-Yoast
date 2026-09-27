@@ -38,6 +38,7 @@ const newResp = ref('')
 const newBenefit = ref('')
 
 import CreatableCombobox from './CreatableCombobox.vue'
+import JobDescriptionEditor from './JobDescriptionEditor.vue'
 
 const departmentsList = ref<string[]>([
   'Accounting',
@@ -401,19 +402,20 @@ async function handleSubmit() {
         </div>
 
         <!-- Section 2: Ringkasan & Deskripsi -->
-        <div class="space-y-4">
-          <div class="flex items-center space-x-2 pb-2 border-b border-gray-100">
-            <span class="w-2 h-2 rounded-full bg-red-600"></span>
-            <span class="font-bold text-gray-800 uppercase tracking-wider text-[11px]">2. Ringkasan & Gambaran Pekerjaan</span>
+        <div class="space-y-3">
+          <div class="flex items-center justify-between pb-2 border-b border-gray-100">
+            <div class="flex items-center space-x-2">
+              <span class="w-2 h-2 rounded-full bg-red-600"></span>
+              <span class="font-bold text-gray-800 uppercase tracking-wider text-[11px]">2. Ringkasan & Gambaran Pekerjaan</span>
+            </div>
+            <span class="text-[11px] text-gray-400">Mendukung format tebal, miring, garis bawah, list, dan heading.</span>
           </div>
 
           <div>
-            <textarea 
+            <JobDescriptionEditor
               v-model="form.description"
-              rows="3"
               placeholder="Jelaskan secara ringkas mengenai posisi pekerjaan ini..."
-              class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 outline-none text-xs leading-relaxed"
-            ></textarea>
+            />
           </div>
         </div>
 
