@@ -189,10 +189,14 @@ function getRelationLabel(rel: string): string {
 
 // ─── PRINT HANDLER (ISOLATED IFRAME FOR 100% RELIABILITY) ──
 const isPrinting = ref(false)
+const printSuccess = ref(false)
+const showSaveConfirm = ref(false)
+let printSuccessTimer: ReturnType<typeof setTimeout> | null = null
 
 function handlePrint() {
   if (isPrinting.value) return
   isPrinting.value = true
+  printSuccess.value = false
 
   const printable = document.getElementById('resume-printable-area')
   if (!printable) {
@@ -302,6 +306,19 @@ function handlePrint() {
 </html>`)
   frameDoc.close()
 
+  const showSuccess = () => {
+    isPrinting.value = false
+    // afterprint fires on BOTH Save AND Cancel — so ask user to confirm
+    showSaveConfirm.value = true
+    try {
+      if (document.body.contains(iframe)) {
+        iframe.remove()
+      }
+    } catch {
+      // ignore
+    }
+  }
+
   const cleanup = () => {
     isPrinting.value = false
     try {
@@ -316,17 +333,20 @@ function handlePrint() {
   const runPrint = () => {
     try {
       iframe.contentWindow?.focus()
+
+      // Listen for afterprint to detect dialog close (Save/Cancel)
+      if (iframe.contentWindow) {
+        iframe.contentWindow.addEventListener('afterprint', showSuccess)
+      }
+
       iframe.contentWindow?.print()
     } catch (err) {
       console.warn('Iframe print fallback to window.print():', err)
       window.print()
-    } finally {
       isPrinting.value = false
-      if (iframe.contentWindow) {
-        iframe.contentWindow.onafterprint = cleanup
-      }
-      setTimeout(cleanup, 60000)
     }
+    // Fallback cleanup in case afterprint doesn't fire
+    setTimeout(cleanup, 120000)
   }
 
   // Ensure images are fully loaded before showing print dialog
@@ -362,12 +382,29 @@ function handleKeydown(e: KeyboardEvent) {
   }
 }
 
+// Called when user clicks "Ya, Tersimpan" on the confirm prompt
+function confirmSaved() {
+  showSaveConfirm.value = false
+  printSuccess.value = true
+  if (printSuccessTimer) clearTimeout(printSuccessTimer)
+  printSuccessTimer = setTimeout(() => {
+    printSuccess.value = false
+  }, 6000)
+}
+
+// Called when user clicks "Tidak / Batal" on the confirm prompt
+function dismissConfirm() {
+  showSaveConfirm.value = false
+  printSuccess.value = false
+}
+
 onMounted(() => {
   window.addEventListener('keydown', handleKeydown)
 })
 
 onUnmounted(() => {
   window.removeEventListener('keydown', handleKeydown)
+  if (printSuccessTimer) clearTimeout(printSuccessTimer)
 })
 </script>
 
@@ -393,8 +430,22 @@ onUnmounted(() => {
         </div>
 
         <div class="flex items-center space-x-2">
-          <!-- Print / Save as PDF Button -->
+          <!-- Print / Save as PDF Button — Success State -->
           <button 
+            v-if="printSuccess"
+            type="button" 
+            @click="handlePrint"
+            class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl text-xs flex items-center space-x-1.5 shadow-sm transition-all cursor-pointer hover:shadow-md"
+            title="Resume sudah tersimpan. Klik untuk cetak ulang."
+          >
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <span>Tersimpan ✓</span>
+          </button>
+          <!-- Print / Save as PDF Button — Normal / Loading State -->
+          <button 
+            v-else
             type="button" 
             @click="handlePrint"
             :disabled="isPrinting"
@@ -950,13 +1001,49 @@ onUnmounted(() => {
 
       <!-- ─── BOTTOM ACTION BAR (Hidden on Print) ─── -->
       <div class="no-print px-6 py-3 bg-white border-t border-slate-200 flex items-center justify-between shrink-0">
-        <div class="text-xs text-slate-500 hidden sm:flex items-center gap-2">
-          <span class="px-2 py-0.5 rounded bg-amber-50 text-amber-700 border border-amber-200 font-bold text-[10px]">Tips Cetak</span>
-          <span>Pilih tujuan <strong>"Simpan sebagai PDF (Save as PDF)"</strong> dan centang opsi <strong>"Grafik latar belakang"</strong> untuk warna maksimal.</span>
+        <!-- Tips / Success Indicator Row -->
+        <div class="text-xs text-slate-500 hidden sm:flex items-center gap-2 flex-1 min-w-0 mr-4">
+          <!-- Success State -->
+          <transition
+            enter-active-class="transition-all duration-300 ease-out"
+            enter-from-class="opacity-0 translate-y-1"
+            enter-to-class="opacity-100 translate-y-0"
+            leave-active-class="transition-all duration-200 ease-in"
+            leave-from-class="opacity-100 translate-y-0"
+            leave-to-class="opacity-0 translate-y-1"
+          >
+            <div v-if="printSuccess" class="flex items-center gap-2 bg-emerald-50 border border-emerald-300 rounded-lg px-3 py-1.5 text-emerald-800 font-medium">
+              <svg class="w-4 h-4 text-emerald-600 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              <span class="font-semibold text-emerald-700">Resume PDF berhasil disimpan!</span>
+              <span class="text-emerald-600 text-[11px]">Resume sudah berhasil disimpan di komputer Anda.</span>
+            </div>
+          </transition>
+          <!-- Normal Tips State (hidden when success shown) -->
+          <div v-if="!printSuccess" class="flex items-center gap-2">
+            <span class="px-2 py-0.5 rounded bg-amber-50 text-amber-700 border border-amber-200 font-bold text-[10px] shrink-0">Tips Cetak</span>
+            <span class="truncate">Pilih tujuan <strong>"Simpan sebagai PDF"</strong> dan centang <strong>"Grafik latar belakang"</strong> agar warna tampil sempurna.</span>
+          </div>
         </div>
 
-        <div class="flex items-center space-x-2.5 w-full sm:w-auto justify-end">
+        <div class="flex items-center space-x-2.5 w-full sm:w-auto justify-end shrink-0">
+          <!-- Success: Download button turns green -->
           <button 
+            v-if="printSuccess"
+            type="button" 
+            @click="handlePrint"
+            class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl text-xs flex items-center space-x-1.5 cursor-pointer shadow-xs transition-colors hover:shadow-md"
+            title="Cetak lagi"
+          >
+            <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <span>Tersimpan &mdash; Cetak Lagi?</span>
+          </button>
+          <!-- Normal: Download button -->
+          <button 
+            v-else
             type="button" 
             @click="handlePrint"
             :disabled="isPrinting"
@@ -1010,5 +1097,11 @@ onUnmounted(() => {
     -webkit-print-color-adjust: exact !important;
     print-color-adjust: exact !important;
   }
+}
+
+/* Progress bar shrink animation for success toast auto-dismiss */
+@keyframes shrink-x {
+  from { width: 100%; }
+  to   { width: 0%; }
 }
 </style>

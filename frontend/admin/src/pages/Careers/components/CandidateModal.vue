@@ -1562,16 +1562,6 @@ defineExpose({
           </div>
 
           <div class="flex items-center space-x-2.5 w-full sm:w-auto justify-end">
-            <!-- Unduh / Cetak Resume PDF Button -->
-            <button 
-              type="button" 
-              @click="showResumeModal = true"
-              class="px-4 py-2 bg-slate-800 hover:bg-slate-900 text-white font-bold rounded-xl shadow-xs flex items-center space-x-1.5 cursor-pointer text-xs transition-colors"
-              title="Buka Ringkasan Resume CV Format PDF"
-            >
-              <FileDown class="w-3.5 h-3.5 text-red-400" />
-              <span>Unduh Resume PDF</span>
-            </button>
 
             <!-- Tulis Email Button -->
             <button 
