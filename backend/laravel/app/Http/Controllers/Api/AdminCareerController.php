@@ -3,25 +3,26 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Mail\CandidateNotificationMail;
 use App\Models\CareerApplication;
+use App\Models\CareerEmailLog;
 use App\Models\CareerProfile;
 use App\Models\JobPosting;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Validator;
+use Illuminate\Support\Str;
 
-/**
- * AdminCareerController
- *
- * Handles job postings CRUD and application pipeline management for admin.
- * Routes: /api/v1/admin/careers/*
- */
 class AdminCareerController extends Controller
 {
-    // ─── JOB POSTINGS ─────────────────────────────────────────
+    // ═════════════════════════════════════════════════════════════
+    // 1. JOB POSTINGS MANAGEMENT
+    // ═════════════════════════════════════════════════════════════
 
     /**
-     * List all job postings with applicant counts.
+     * List all job postings with applicant counts, views, and conversion rates.
      */
     public function indexJobs(Request $request): JsonResponse
     {
@@ -33,6 +34,9 @@ class AdminCareerController extends Controller
         if ($request->filled('department')) {
             $query->where('department', $request->department);
         }
+        if ($request->filled('location')) {
+            $query->where('location', $request->location);
+        }
         if ($request->filled('search')) {
             $q = $request->search;
             $query->where(fn($sq) => $sq->where('title', 'like', "%{$q}%")
@@ -41,6 +45,12 @@ class AdminCareerController extends Controller
         }
 
         $jobs = $query->withCount('applications')->latest()->paginate($request->input('per_page', 20));
+
+        // Aggregate statistics
+        $allJobs = JobPosting::all();
+        $totalViews = $allJobs->sum('views_count');
+        $totalApps = CareerApplication::count();
+        $avgConversion = $totalViews > 0 ? round(($totalApps / $totalViews) * 100, 1) : 0;
 
         return response()->json([
             'status'     => 'success',
@@ -52,10 +62,13 @@ class AdminCareerController extends Controller
                 'total'        => $jobs->total(),
             ],
             'stats' => [
-                'total'  => JobPosting::count(),
-                'open'   => JobPosting::where('status', 'open')->count(),
-                'draft'  => JobPosting::where('status', 'draft')->count(),
-                'closed' => JobPosting::where('status', 'closed')->count(),
+                'total'          => $allJobs->count(),
+                'open'           => $allJobs->where('status', 'open')->count(),
+                'draft'          => $allJobs->where('status', 'draft')->count(),
+                'closed'         => $allJobs->where('status', 'closed')->count(),
+                'total_views'    => $totalViews,
+                'total_apps'     => $totalApps,
+                'avg_conversion' => $avgConversion,
             ],
         ]);
     }
@@ -63,45 +76,68 @@ class AdminCareerController extends Controller
     /**
      * Show a single job posting.
      */
-    public function showJob(int $id): JsonResponse
+    public function showJob($id): JsonResponse
     {
-        $job = JobPosting::withCount('applications')->findOrFail($id);
-        return response()->json(['status' => 'success', 'data' => $job]);
+        $job = is_numeric($id)
+            ? JobPosting::withCount('applications')->findOrFail($id)
+            : JobPosting::withCount('applications')->where('slug', $id)->firstOrFail();
+
+        return response()->json([
+            'status' => 'success',
+            'data'   => $job
+        ]);
     }
 
     /**
-     * Create a new job posting.
+     * Create a new job posting ("Post New Job").
      */
     public function storeJob(Request $request): JsonResponse
     {
         $validator = Validator::make($request->all(), [
             'title'            => ['required', 'string', 'max:200'],
+            'slug'             => ['nullable', 'string', 'max:255', 'unique:job_postings,slug'],
             'department'       => ['nullable', 'string', 'max:100'],
             'location'         => ['nullable', 'string', 'max:100'],
             'type'             => ['required', 'in:full_time,part_time,contract,internship'],
-            'description'      => ['nullable', 'string'],
-            'requirements'     => ['nullable', 'string'],
-            'responsibilities' => ['nullable', 'string'],
+            'education_level'  => ['nullable', 'string', 'max:100'],
+            'experience_level' => ['nullable', 'string', 'max:100'],
             'salary_range'     => ['nullable', 'string', 'max:100'],
+            'deadline'         => ['nullable', 'date'],
             'status'           => ['required', 'in:open,draft,closed'],
-            'deadline'         => ['nullable', 'date', 'after_or_equal:today'],
+            'description'      => ['nullable', 'string'],
+            'requirements'     => ['nullable'],
+            'responsibilities' => ['nullable'],
+            'benefits'         => ['nullable'],
         ]);
 
         if ($validator->fails()) {
             return response()->json(['status' => 'error', 'errors' => $validator->errors()], 422);
         }
 
-        $job = JobPosting::create($validator->validated());
+        $data = $validator->validated();
+
+        // Encode array fields to JSON if provided as array
+        if (isset($data['requirements']) && is_array($data['requirements'])) {
+            $data['requirements'] = json_encode($data['requirements']);
+        }
+        if (isset($data['responsibilities']) && is_array($data['responsibilities'])) {
+            $data['responsibilities'] = json_encode($data['responsibilities']);
+        }
+        if (isset($data['benefits']) && is_array($data['benefits'])) {
+            $data['benefits'] = json_encode($data['benefits']);
+        }
+
+        $job = JobPosting::create($data);
 
         return response()->json([
             'status'  => 'success',
-            'message' => 'Lowongan kerja berhasil dibuat.',
+            'message' => 'Lowongan kerja baru berhasil dibuat.',
             'data'    => $job,
         ], 201);
     }
 
     /**
-     * Update a job posting.
+     * Update an existing job posting.
      */
     public function updateJob(Request $request, int $id): JsonResponse
     {
@@ -109,27 +145,43 @@ class AdminCareerController extends Controller
 
         $validator = Validator::make($request->all(), [
             'title'            => ['required', 'string', 'max:200'],
+            'slug'             => ['nullable', 'string', 'max:255', 'unique:job_postings,slug,' . $id],
             'department'       => ['nullable', 'string', 'max:100'],
             'location'         => ['nullable', 'string', 'max:100'],
             'type'             => ['required', 'in:full_time,part_time,contract,internship'],
-            'description'      => ['nullable', 'string'],
-            'requirements'     => ['nullable', 'string'],
-            'responsibilities' => ['nullable', 'string'],
+            'education_level'  => ['nullable', 'string', 'max:100'],
+            'experience_level' => ['nullable', 'string', 'max:100'],
             'salary_range'     => ['nullable', 'string', 'max:100'],
-            'status'           => ['required', 'in:open,draft,closed'],
             'deadline'         => ['nullable', 'date'],
+            'status'           => ['required', 'in:open,draft,closed'],
+            'description'      => ['nullable', 'string'],
+            'requirements'     => ['nullable'],
+            'responsibilities' => ['nullable'],
+            'benefits'         => ['nullable'],
         ]);
 
         if ($validator->fails()) {
             return response()->json(['status' => 'error', 'errors' => $validator->errors()], 422);
         }
 
-        $job->update($validator->validated());
+        $data = $validator->validated();
+
+        if (isset($data['requirements']) && is_array($data['requirements'])) {
+            $data['requirements'] = json_encode($data['requirements']);
+        }
+        if (isset($data['responsibilities']) && is_array($data['responsibilities'])) {
+            $data['responsibilities'] = json_encode($data['responsibilities']);
+        }
+        if (isset($data['benefits']) && is_array($data['benefits'])) {
+            $data['benefits'] = json_encode($data['benefits']);
+        }
+
+        $job->update($data);
 
         return response()->json([
             'status'  => 'success',
             'message' => 'Lowongan kerja berhasil diperbarui.',
-            'data'    => $job,
+            'data'    => $job->fresh(),
         ]);
     }
 
@@ -144,26 +196,170 @@ class AdminCareerController extends Controller
         return response()->json(['status' => 'success', 'message' => 'Lowongan kerja berhasil dihapus.']);
     }
 
-    // ─── APPLICATIONS ─────────────────────────────────────────
+    /**
+     * Close job and optionally auto-reject remaining non-hired applicants!
+     */
+    public function closeJobAndRejectRest(Request $request, int $id): JsonResponse
+    {
+        $job = JobPosting::findOrFail($id);
+        $rejectRemaining = $request->boolean('reject_remaining', true);
+        $rejectionReason = $request->input('rejection_reason', 'Posisi telah terisi oleh kandidat lain.');
+
+        DB::beginTransaction();
+        try {
+            // Close the job posting
+            $job->update(['status' => 'closed']);
+
+            $rejectedCount = 0;
+            if ($rejectRemaining) {
+                // Reject all applicants for this job who are not 'accepted' and not already 'rejected'
+                $query = CareerApplication::where(function ($q) use ($job) {
+                    $q->where('job_posting_id', $job->id)
+                      ->orWhere('job_id', String($job->id))
+                      ->orWhere('job_title', $job->title);
+                })->whereNotIn('status', ['accepted', 'rejected']);
+
+                $rejectedCount = $query->count();
+                $query->update([
+                    'status'           => 'rejected',
+                    'rejection_reason' => $rejectionReason,
+                    'updated_at'       => now()
+                ]);
+            }
+
+            DB::commit();
+
+            return response()->json([
+                'status'         => 'success',
+                'message'        => "Lowongan berhasil ditutup. {$rejectedCount} pelamar lainnya telah otomatis ditandai sebagai ditolak.",
+                'rejected_count' => $rejectedCount,
+                'job'            => $job->fresh()
+            ]);
+        } catch (\Exception $e) {
+            DB::rollBack();
+            return response()->json(['status' => 'error', 'message' => $e->getMessage()], 500);
+        }
+    }
 
     /**
-     * List all applications with optional filters.
+     * Extend job deadline.
+     */
+    public function extendDeadline(Request $request, int $id): JsonResponse
+    {
+        $job = JobPosting::findOrFail($id);
+
+        $validator = Validator::make($request->all(), [
+            'deadline' => ['required', 'date', 'after:today'],
+        ]);
+
+        if ($validator->fails()) {
+            return response()->json(['status' => 'error', 'errors' => $validator->errors()], 422);
+        }
+
+        $job->update([
+            'deadline' => $request->deadline,
+            'status'   => 'open' // re-open if it was expired/closed
+        ]);
+
+        return response()->json([
+            'status'  => 'success',
+            'message' => 'Batas waktu lowongan berhasil diperpanjang.',
+            'data'    => $job->fresh()
+        ]);
+    }
+
+    /**
+     * Get job specifications (departments, locations, types) merged with DB distinct values.
+     */
+    public function getSpecifications(): JsonResponse
+    {
+        $defaultLocations = [
+            'Badung', 'Balikpapan', 'Bandung', 'Banjarmasin', 'Banyuwangi', 'Bekasi', 'Bima', 'Bogor',
+            'Cilacap', 'Cirebon', 'Denpasar', 'Garut', 'Gorontalo', 'Gresik', 'Jakarta', 'Jambi',
+            'Jember', 'Jombang', 'Karanganyar', 'Kebumen', 'Kediri', 'Kendari', 'Kolaka', 'Bombana',
+            'Konawe Utara', 'Kudus', 'Kupang', 'Lampung', 'Lombok', 'Lumajang', 'Madiun', 'Magelang',
+            'Magetan', 'Makassar', 'Malang', 'Manado', 'Mojokerto', 'Morowali', 'Nganjuk', 'Ngawi',
+            'Padang', 'Palangkaraya', 'Palembang', 'Palu', 'Pekalongan', 'Pekanbaru', 'Ponorogo',
+            'Pontianak', 'Probolinggo', 'Purwakarta', 'Purwodadi', 'Purwokerto', 'Samarinda', 'Semarang',
+            'Sidoarjo', 'Singaraja', 'Situbondo', 'Solo', 'Sukabumi', 'Sulawesi Tenggara', 'Surabaya',
+            'Surabaya (Head Office)', 'Tangerang', 'Tasikmalaya', 'Tegal', 'Temanggung', 'Tuban',
+            'Tulungagung', 'Yogyakarta'
+        ];
+
+        $defaultDepartments = [
+            'Accounting',
+            'Admin Gudang',
+            'Administration',
+            'Branch Management & Sales',
+            'Engineering & R&D',
+            'Finance & Accounting',
+            'General Administration',
+            'HRGA',
+            'Human Resources (HRD)',
+            'IT Support',
+            'Information Technology',
+            'Manufacturing & Produksi',
+            'Marketing Communication',
+            'Marketing & Creative',
+            'Operations & Warehouse',
+            'Receptionist',
+            'Sales Project',
+            'Sales Retail',
+            'Supply Chain',
+            'Telemarketing'
+        ];
+
+        $dbLocations = JobPosting::whereNotNull('location')->where('location', '!=', '')->distinct()->pluck('location')->toArray();
+        $dbDepartments = JobPosting::whereNotNull('department')->where('department', '!=', '')->distinct()->pluck('department')->toArray();
+
+        $locations = array_values(array_unique(array_filter(array_merge($defaultLocations, $dbLocations))));
+        sort($locations);
+
+        $departments = array_values(array_unique(array_filter(array_merge($defaultDepartments, $dbDepartments))));
+        sort($departments);
+
+        return response()->json([
+            'status' => 'success',
+            'data'   => [
+                'locations'   => $locations,
+                'departments' => $departments,
+                'types'       => [
+                    ['value' => 'full_time', 'label' => 'Full Time'],
+                    ['value' => 'contract', 'label' => 'Kontrak'],
+                    ['value' => 'internship', 'label' => 'Magang / Internship'],
+                    ['value' => 'part_time', 'label' => 'Part Time'],
+                    ['value' => 'freelance', 'label' => 'Freelance'],
+                ]
+            ]
+        ]);
+    }
+
+    // ═════════════════════════════════════════════════════════════
+    // 2. APPLICANT MANAGEMENT (ATS PIPELINE)
+    // ═════════════════════════════════════════════════════════════
+
+    /**
+     * List all applications with rich filters (job, status, source, search).
      */
     public function indexApplications(Request $request): JsonResponse
     {
-        $query = CareerApplication::with(['user:id,name,email', 'jobPosting:id,title,department'])
-            ->latest();
+        $query = CareerApplication::with(['user:id,name,email', 'jobPosting:id,title,department,location'])
+            ->latest('created_at');
 
-        if ($request->filled('status')) {
+        if ($request->filled('status') && $request->status !== 'all') {
             $query->where('status', $request->status);
         }
-        if ($request->filled('job_posting_id')) {
+        if ($request->filled('source') && $request->source !== 'all') {
+            $query->where('source', $request->source);
+        }
+        if ($request->filled('job_posting_id') && $request->job_posting_id !== 'all') {
             $query->where('job_posting_id', $request->job_posting_id);
         }
         if ($request->filled('search')) {
             $q = $request->search;
             $query->where(fn($sq) => $sq->where('full_name', 'like', "%{$q}%")
                                         ->orWhere('email', 'like', "%{$q}%")
+                                        ->orWhere('phone', 'like', "%{$q}%")
                                         ->orWhere('job_title', 'like', "%{$q}%"));
         }
         if ($request->filled('date_from')) {
@@ -173,7 +369,7 @@ class AdminCareerController extends Controller
             $query->whereDate('created_at', '<=', $request->date_to);
         }
 
-        $applications = $query->paginate($request->input('per_page', 20));
+        $applications = $query->paginate($request->input('per_page', 25));
 
         return response()->json([
             'status'     => 'success',
@@ -185,28 +381,30 @@ class AdminCareerController extends Controller
                 'total'        => $applications->total(),
             ],
             'stats' => [
-                'total'     => CareerApplication::count(),
-                'pending'   => CareerApplication::where('status', 'pending')->count(),
-                'reviewed'  => CareerApplication::where('status', 'reviewed')->count(),
-                'interview' => CareerApplication::where('status', 'interview')->count(),
-                'offering'  => CareerApplication::where('status', 'offering')->count(),
-                'accepted'  => CareerApplication::where('status', 'accepted')->count(),
-                'rejected'  => CareerApplication::where('status', 'rejected')->count(),
+                'total'         => CareerApplication::count(),
+                'members'       => CareerApplication::where('source', 'member')->count(),
+                'wp_legacy'     => CareerApplication::where('source', 'legacy_wordpress')->count(),
+                'pending'       => CareerApplication::where('status', 'pending')->count(),
+                'reviewed'      => CareerApplication::where('status', 'reviewed')->count(),
+                'interview'     => CareerApplication::where('status', 'interview')->count(),
+                'offering'      => CareerApplication::where('status', 'offering')->count(),
+                'accepted'      => CareerApplication::where('status', 'accepted')->count(),
+                'rejected'      => CareerApplication::where('status', 'rejected')->count(),
             ],
         ]);
     }
 
     /**
-     * Show a single application with full career profile.
+     * Show full candidate details (including 7-section profile if member, and email logs).
      */
     public function showApplication(int $id): JsonResponse
     {
         $application = CareerApplication::with([
             'user:id,name,email',
             'jobPosting:id,title,department,location,type',
+            'emailLogs'
         ])->findOrFail($id);
 
-        // Also load career profile if linked
         $careerProfile = null;
         if ($application->career_profile_id) {
             $careerProfile = CareerProfile::with([
@@ -225,13 +423,13 @@ class AdminCareerController extends Controller
             'data'   => [
                 'application'    => $application,
                 'career_profile' => $careerProfile,
+                'email_logs'     => $application->emailLogs,
             ],
         ]);
     }
 
     /**
-     * Update application status (pipeline move).
-     * Valid statuses: pending → reviewed → interview → offering → accepted | rejected
+     * Update single application status.
      */
     public function updateStatus(Request $request, int $id): JsonResponse
     {
@@ -252,12 +450,6 @@ class AdminCareerController extends Controller
 
         $application->update($validator->validated());
 
-        // Update job posting applicant count if status changes to accepted
-        if ($application->status === 'accepted' && $application->job_posting_id) {
-            JobPosting::where('id', $application->job_posting_id)
-                ->increment('applicants_count');
-        }
-
         return response()->json([
             'status'  => 'success',
             'message' => 'Status lamaran berhasil diperbarui.',
@@ -266,74 +458,209 @@ class AdminCareerController extends Controller
     }
 
     /**
-     * Schedule interview for an application.
+     * BULK ACTION: Update status for multiple candidates at once!
+     * (E.g. mass-reject 99 applicants in 1 click).
      */
-    public function scheduleInterview(Request $request, int $id): JsonResponse
+    public function bulkUpdateStatus(Request $request): JsonResponse
     {
-        $application = CareerApplication::findOrFail($id);
-
         $validator = Validator::make($request->all(), [
-            'interview_at'       => ['required', 'date', 'after:now'],
-            'interview_location' => ['required', 'string', 'max:255'],
-            'interview_type'     => ['required', 'in:offline,online'],
-            'hr_notes'           => ['nullable', 'string'],
+            'ids'              => ['required', 'array', 'min:1'],
+            'ids.*'            => ['integer'],
+            'status'           => ['required', 'in:pending,reviewed,interview,offering,accepted,rejected'],
+            'hr_notes'         => ['nullable', 'string'],
+            'rejection_reason' => ['nullable', 'string'],
         ]);
 
         if ($validator->fails()) {
             return response()->json(['status' => 'error', 'errors' => $validator->errors()], 422);
         }
 
-        $application->update([
-            'status'             => 'interview',
-            'interview_at'       => $request->interview_at,
-            'interview_location' => $request->interview_location,
-            'interview_type'     => $request->interview_type,
-            'hr_notes'           => $request->hr_notes,
-        ]);
+        $ids = $request->ids;
+        $status = $request->status;
+        $updateData = [
+            'status'     => $status,
+            'updated_at' => now(),
+        ];
+
+        if ($request->filled('hr_notes')) {
+            $updateData['hr_notes'] = $request->hr_notes;
+        }
+        if ($request->filled('rejection_reason') && $status === 'rejected') {
+            $updateData['rejection_reason'] = $request->rejection_reason;
+        }
+
+        $count = CareerApplication::whereIn('id', $ids)->update($updateData);
 
         return response()->json([
-            'status'  => 'success',
-            'message' => 'Jadwal interview berhasil ditetapkan.',
-            'data'    => $application->fresh(),
+            'status'        => 'success',
+            'message'       => "Berhasil memperbarui status {$count} pelamar menjadi '{$status}'.",
+            'updated_count' => $count,
         ]);
     }
 
     /**
-     * Dashboard statistics for careers.
+     * Send email to candidate with custom template & sender.
      */
-    public function dashboardStats(): JsonResponse
+    public function sendEmail(Request $request, int $id): JsonResponse
     {
-        $totalApplications = CareerApplication::count();
-        $thisMonth         = CareerApplication::whereMonth('created_at', now()->month)->count();
+        $application = CareerApplication::findOrFail($id);
 
-        // Pipeline distribution
-        $pipeline = CareerApplication::selectRaw('status, count(*) as count')
-            ->groupBy('status')
-            ->pluck('count', 'status');
+        $validator = Validator::make($request->all(), [
+            'sender_email'  => ['required', 'email'],
+            'sender_name'   => ['nullable', 'string', 'max:150'],
+            'subject'       => ['required', 'string', 'max:255'],
+            'body'          => ['required', 'string'],
+            'template_type' => ['nullable', 'string', 'max:50'],
+        ]);
 
-        // Top job postings by applicants
-        $topJobs = JobPosting::withCount('applications')
-            ->orderByDesc('applications_count')
-            ->limit(5)
-            ->get(['id', 'title', 'department', 'status']);
+        if ($validator->fails()) {
+            return response()->json(['status' => 'error', 'errors' => $validator->errors()], 422);
+        }
 
-        // Monthly trend (last 6 months)
-        $trend = CareerApplication::selectRaw('DATE_FORMAT(created_at, "%Y-%m") as month, count(*) as count')
-            ->where('created_at', '>=', now()->subMonths(6))
-            ->groupBy('month')
-            ->orderBy('month')
+        $senderEmail  = $request->sender_email;
+        $senderName   = $request->sender_name ?: 'HRD PT Kencana Maju Bersama';
+        $subject      = $request->subject;
+        $body         = $request->body;
+        $templateType = $request->template_type ?: 'custom';
+
+        try {
+            // Send the email via Laravel Mail
+            Mail::to($application->email)->send(
+                new CandidateNotificationMail(
+                    emailSubject: $subject,
+                    emailBody: $body,
+                    senderEmail: $senderEmail,
+                    senderName: $senderName,
+                    recipientName: $application->full_name
+                )
+            );
+
+            // Record log in career_email_logs
+            $log = CareerEmailLog::create([
+                'career_application_id' => $application->id,
+                'sender_email'          => $senderEmail,
+                'sender_name'           => $senderName,
+                'recipient_email'       => $application->email,
+                'recipient_name'        => $application->full_name,
+                'template_type'         => $templateType,
+                'subject'               => $subject,
+                'body'                  => $body,
+                'sent_by_user_id'       => $request->user()?->id,
+                'sent_at'               => now(),
+            ]);
+
+            return response()->json([
+                'status'  => 'success',
+                'message' => 'Email berhasil dikirimkan ke kandidat.',
+                'data'    => $log,
+            ]);
+        } catch (\Exception $e) {
+            return response()->json([
+                'status'  => 'error',
+                'message' => 'Gagal mengirim email: ' . $e->getMessage()
+            ], 500);
+        }
+    }
+
+    /**
+     * Get email logs for an application.
+     */
+    public function getEmailLogs(int $id): JsonResponse
+    {
+        $application = CareerApplication::findOrFail($id);
+        $logs = CareerEmailLog::where('career_application_id', $application->id)
+            ->latest()
+            ->get();
+
+        return response()->json([
+            'status' => 'success',
+            'data'   => $logs,
+        ]);
+    }
+
+    // ═════════════════════════════════════════════════════════════
+    // 3. PUBLIC WEBSITE ENDPOINTS (FOR NUXT FRONTEND)
+    // ═════════════════════════════════════════════════════════════
+
+    /**
+     * Public list of published, non-expired jobs.
+     */
+    public function publicIndex(Request $request): JsonResponse
+    {
+        $query = JobPosting::where('status', 'open')
+            ->where(function ($q) {
+                $q->whereNull('deadline')
+                  ->orWhere('deadline', '>=', now()->toDateString());
+            });
+
+        if ($request->filled('department') && $request->department !== 'All') {
+            $query->where('department', $request->department);
+        }
+        if ($request->filled('location') && $request->location !== 'All') {
+            $query->where('location', $request->location);
+        }
+        if ($request->filled('search')) {
+            $q = $request->search;
+            $query->where(fn($sq) => $sq->where('title', 'like', "%{$q}%")
+                                        ->orWhere('department', 'like', "%{$q}%")
+                                        ->orWhere('location', 'like', "%{$q}%"));
+        }
+
+        $jobs = $query->latest()->get();
+
+        return response()->json([
+            'status' => 'success',
+            'total'  => $jobs->count(),
+            'data'   => $jobs,
+        ]);
+    }
+
+    /**
+     * Public single job details by slug or ID.
+     */
+    public function publicShow($slugOrId): JsonResponse
+    {
+        $job = is_numeric($slugOrId)
+            ? JobPosting::findOrFail($slugOrId)
+            : JobPosting::where('slug', $slugOrId)->firstOrFail();
+
+        // Increment view count safely
+        $job->increment('views_count');
+
+        // Similar jobs
+        $similar = JobPosting::where('id', '!=', $job->id)
+            ->where('status', 'open')
+            ->where(function ($q) {
+                $q->whereNull('deadline')
+                  ->orWhere('deadline', '>=', now()->toDateString());
+            })
+            ->where('department', $job->department)
+            ->limit(3)
             ->get();
 
         return response()->json([
             'status' => 'success',
             'data'   => [
-                'total_applications' => $totalApplications,
-                'this_month'         => $thisMonth,
-                'open_jobs'          => JobPosting::where('status', 'open')->count(),
-                'pipeline'           => $pipeline,
-                'top_jobs'           => $topJobs,
-                'trend'              => $trend,
-            ],
+                'job'     => $job->fresh(),
+                'similar' => $similar,
+            ]
         ]);
     }
+
+    /**
+     * Public view increment endpoint.
+     */
+    public function publicIncrementView($slugOrId): JsonResponse
+    {
+        $job = is_numeric($slugOrId)
+            ? JobPosting::find($slugOrId)
+            : JobPosting::where('slug', $slugOrId)->first();
+
+        if ($job) {
+            $job->increment('views_count');
+        }
+
+        return response()->json(['status' => 'success']);
+    }
 }
+

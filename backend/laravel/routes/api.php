@@ -364,12 +364,20 @@ Route::prefix('v1')->group(function () {
         Route::get('/jobs/{id}', [\App\Http\Controllers\Api\AdminCareerController::class, 'showJob']);
         Route::put('/jobs/{id}', [\App\Http\Controllers\Api\AdminCareerController::class, 'updateJob']);
         Route::delete('/jobs/{id}', [\App\Http\Controllers\Api\AdminCareerController::class, 'destroyJob']);
+        Route::post('/jobs/{id}/close', [\App\Http\Controllers\Api\AdminCareerController::class, 'closeJobAndRejectRest']);
+        Route::post('/jobs/{id}/extend', [\App\Http\Controllers\Api\AdminCareerController::class, 'extendDeadline']);
+
+        // Specifications (Master locations, departments, types)
+        Route::get('/specifications', [\App\Http\Controllers\Api\AdminCareerController::class, 'getSpecifications']);
 
         // Applications Management
         Route::get('/applications', [\App\Http\Controllers\Api\AdminCareerController::class, 'indexApplications']);
         Route::get('/applications/{id}', [\App\Http\Controllers\Api\AdminCareerController::class, 'showApplication']);
         Route::patch('/applications/{id}/status', [\App\Http\Controllers\Api\AdminCareerController::class, 'updateStatus']);
         Route::post('/applications/{id}/schedule-interview', [\App\Http\Controllers\Api\AdminCareerController::class, 'scheduleInterview']);
+        Route::post('/applications/bulk-status', [\App\Http\Controllers\Api\AdminCareerController::class, 'bulkUpdateStatus']);
+        Route::post('/applications/{id}/send-email', [\App\Http\Controllers\Api\AdminCareerController::class, 'sendEmail']);
+        Route::get('/applications/{id}/email-logs', [\App\Http\Controllers\Api\AdminCareerController::class, 'getEmailLogs']);
     });
 
     // Public job listings (no auth — Nuxt frontend /karir page)
@@ -384,6 +392,8 @@ Route::prefix('v1')->group(function () {
         $job = \App\Models\JobPosting::where('status', 'open')->findOrFail($id);
         return response()->json(['status' => 'success', 'data' => $job]);
     });
+
+    Route::get('/public/job-specifications', [\App\Http\Controllers\Api\AdminCareerController::class, 'getSpecifications']);
 });
 
 

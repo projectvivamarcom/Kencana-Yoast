@@ -37,7 +37,7 @@ const route = useRoute()
 const router = useRouter()
 const slug = computed(() => (route.params.slug as string) || '')
 
-const { jobs } = useCareers()
+const { jobs, incrementView } = useCareers()
 const { isLoggedIn, user, openAuthModal, initAuth } = useMemberAuth()
 const {
   profile,
@@ -69,6 +69,17 @@ const getSimilarJobs = (currentId: string, limit = 3) => {
 // Current Job Data
 const job = computed(() => getJobById(slug.value))
 const similarJobs = computed(() => getSimilarJobs(slug.value, 3))
+
+// Expired detection
+const isJobExpired = computed(() => {
+  if (job.value?.is_expired) return true
+  if (job.value?.deadline) {
+    const d = new Date(job.value.deadline)
+    d.setHours(23, 59, 59, 999)
+    if (d < new Date()) return true
+  }
+  return false
+})
 
 // Application State
 const isSubmitting = ref(false)
@@ -130,6 +141,9 @@ onMounted(async () => {
   if (isLoggedIn.value) {
     await fetchProfile()
     await checkAlreadyApplied()
+  }
+  if (slug.value) {
+    incrementView(slug.value)
   }
 })
 
@@ -624,8 +638,29 @@ useSeoMeta({
                 <p class="text-xs text-slate-500 mt-0.5">Lamar posisi ini dengan profil karir Anda</p>
               </div>
 
+              <!-- ─── CASE 0: JIKA LOWONGAN TELAH DITUTUP / KEDALUWARSA ─── -->
+              <div v-if="isJobExpired" class="space-y-4 text-center py-4">
+                <div class="w-14 h-14 bg-amber-100 text-amber-600 rounded-full flex items-center justify-center mx-auto shadow-xs">
+                  <Clock class="w-7 h-7" />
+                </div>
+                <div>
+                  <h4 class="text-base font-bold text-slate-900">Pendaftaran Telah Ditutup</h4>
+                  <p class="text-xs text-slate-500 mt-1 leading-relaxed">
+                    Lowongan untuk posisi <strong>{{ job?.title }}</strong> telah melewati batas waktu pendaftaran (deadline) dan tidak lagi menerima aplikasi baru.
+                  </p>
+                </div>
+                <div class="pt-2">
+                  <NuxtLink
+                    to="/karir"
+                    class="block w-full py-3 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition-colors text-center shadow-xs"
+                  >
+                    Lihat Lowongan Lainnya
+                  </NuxtLink>
+                </div>
+              </div>
+
               <!-- ─── CASE 1: JIKA SUDAH PERNAH MELAMAR ─── -->
-              <div v-if="hasApplied || submitSuccess" class="space-y-4 text-center py-4">
+              <div v-else-if="hasApplied || submitSuccess" class="space-y-4 text-center py-4">
                 <div class="w-14 h-14 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto shadow-xs">
                   <CheckCircle2 class="w-7 h-7" />
                 </div>
