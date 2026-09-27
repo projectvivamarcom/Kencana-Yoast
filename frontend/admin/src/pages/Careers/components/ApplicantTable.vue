@@ -1,19 +1,6 @@
 <script setup lang="ts">
 import { ref, computed } from 'vue'
-import { 
-  Phone, 
-  ExternalLink, 
-  Eye, 
-  Send, 
-  FileText, 
-  CheckSquare, 
-  Square, 
-  AlertCircle,
-  Clock,
-  CheckCircle2,
-  XCircle,
-  HelpCircle
-} from 'lucide-vue-next'
+import { Phone, Eye } from 'lucide-vue-next'
 import type { CareerApplication } from '../types/career.types'
 
 const props = defineProps<{
@@ -66,17 +53,17 @@ function formatWaUrl(phone: string): string {
 function getStatusBadge(status: string) {
   switch (status) {
     case 'accepted':
-      return { label: 'Diterima (Hired)', class: 'bg-emerald-50 text-emerald-700 border-emerald-300' }
+      return { label: 'Diterima (Hired)', class: 'bg-emerald-50 text-emerald-700 border-emerald-200/90', dot: 'bg-emerald-500' }
     case 'interview':
-      return { label: 'Wawancara', class: 'bg-purple-50 text-purple-700 border-purple-300' }
+      return { label: 'Wawancara', class: 'bg-violet-50 text-violet-700 border-violet-200/90', dot: 'bg-violet-500' }
     case 'offering':
-      return { label: 'Offering', class: 'bg-indigo-50 text-indigo-700 border-indigo-300' }
+      return { label: 'Offering', class: 'bg-indigo-50 text-indigo-700 border-indigo-200/90', dot: 'bg-indigo-500' }
     case 'reviewed':
-      return { label: 'Ditinjau', class: 'bg-blue-50 text-blue-700 border-blue-300' }
+      return { label: 'Ditinjau', class: 'bg-blue-50 text-blue-700 border-blue-200/90', dot: 'bg-blue-500' }
     case 'rejected':
-      return { label: 'Ditolak', class: 'bg-red-50 text-red-700 border-red-300' }
+      return { label: 'Ditolak', class: 'bg-rose-50 text-rose-700 border-rose-200/90', dot: 'bg-rose-400' }
     default:
-      return { label: 'Pending', class: 'bg-amber-50 text-amber-700 border-amber-300' }
+      return { label: 'Pending', class: 'bg-amber-50 text-amber-700 border-amber-200/90', dot: 'bg-amber-500' }
   }
 }
 </script>
@@ -87,81 +74,84 @@ function getStatusBadge(status: string) {
     <!-- ─── BULK ACTION TOOLBAR (WHEN CHECKED) ─── -->
     <div 
       v-if="selectedIds.length > 0" 
-      class="bg-red-50 border border-red-200 rounded-xl p-3 flex flex-wrap items-center justify-between gap-3 text-xs animate-in fade-in duration-150"
+      class="bg-slate-900 text-white rounded-2xl p-3.5 px-5 flex flex-wrap items-center justify-between gap-3 text-xs shadow-md animate-in fade-in duration-150"
     >
-      <div class="flex items-center space-x-2 font-bold text-red-900">
-        <span class="w-6 h-6 rounded-full bg-red-600 text-white flex items-center justify-center text-xs">
+      <div class="flex items-center space-x-2 font-semibold">
+        <span class="w-5 h-5 rounded-full bg-red-600 text-white text-[11px] font-mono flex items-center justify-center font-bold">
           {{ selectedIds.length }}
         </span>
-        <span>Pelamar Dipilih untuk Aksi Massal</span>
+        <span>Pelamar Dipilih</span>
       </div>
 
-      <div class="flex items-center space-x-2">
-        <span class="text-gray-600 font-medium">Ubah Status Terpilih Menjadi:</span>
+      <div class="flex items-center space-x-2.5">
+        <span class="text-slate-300 text-xs">Ubah Status Menjadi:</span>
         <select 
           v-model="bulkTargetStatus"
-          class="px-3 py-1.5 border border-red-300 rounded-lg bg-white font-bold text-gray-800 outline-none focus:ring-2 focus:ring-red-500"
+          class="px-3 py-1.5 border border-slate-700 rounded-lg bg-slate-800 text-white font-medium text-xs outline-none focus:ring-1 focus:ring-red-500"
         >
-          <option value="rejected">✕ Ditolak (Belum Terpilih)</option>
-          <option value="reviewed">👁️ Reviewed (Ditinjau)</option>
-          <option value="interview">📅 Wawancara</option>
-          <option value="offering">🎉 Offering</option>
-          <option value="accepted">✓ Diterima (Hired)</option>
-          <option value="pending">⏳ Kembalikan ke Pending</option>
+          <option value="rejected">Ditolak</option>
+          <option value="reviewed">Ditinjau (Reviewed)</option>
+          <option value="interview">Wawancara</option>
+          <option value="offering">Offering</option>
+          <option value="accepted">Diterima (Hired)</option>
+          <option value="pending">Kembalikan ke Pending</option>
         </select>
         <button 
           type="button"
           @click="emit('bulk-status', bulkTargetStatus)"
-          class="px-4 py-1.5 bg-red-600 hover:bg-red-700 text-white font-bold rounded-lg shadow-xs transition-colors cursor-pointer"
+          class="px-3.5 py-1.5 bg-red-600 hover:bg-red-700 text-white font-semibold rounded-lg text-xs transition-colors cursor-pointer"
         >
-          Terapkan ke {{ selectedIds.length }} Pelamar
+          Terapkan
         </button>
       </div>
     </div>
 
     <!-- ─── MAIN TABLE CONTAINER ─── -->
-    <div class="bg-white border border-wp-border rounded-xl shadow-xs overflow-hidden">
+    <div class="bg-white border border-slate-200 rounded-2xl shadow-xs overflow-hidden">
       <div class="overflow-x-auto min-h-[300px]">
         <table class="w-full text-left border-collapse text-xs">
-          <thead class="bg-gray-50 border-b border-wp-border text-gray-700 select-none">
+          <thead class="bg-slate-50/75 border-b border-slate-200 text-slate-600 select-none">
             <tr>
               <!-- Checkbox Select All -->
-              <th class="w-10 px-3 py-3 text-center">
+              <th class="w-10 px-4 py-3.5 text-center">
                 <input 
                   type="checkbox"
                   :checked="allSelected"
                   @change="toggleSelectAll"
-                  class="w-4 h-4 text-red-600 rounded border-gray-300 focus:ring-red-500 cursor-pointer"
+                  class="w-4 h-4 text-red-600 rounded border-slate-300 focus:ring-red-500 cursor-pointer"
                 />
               </th>
-              <th class="px-4 py-3 font-semibold min-w-[200px]">Nama Pelamar &amp; Kontak</th>
-              <th class="px-4 py-3 font-semibold min-w-[180px]">Posisi yang Dilamar</th>
-              <th class="px-4 py-3 font-semibold text-center">Tipe / Sumber</th>
-              <th class="px-4 py-3 font-semibold">Tanggal Melamar</th>
-              <th class="px-4 py-3 font-semibold text-center">Status</th>
-              <th class="px-4 py-3 font-semibold text-right min-w-[100px]">Aksi</th>
+              <th class="px-4 py-3.5 font-semibold min-w-[200px]">Nama Pelamar &amp; Kontak</th>
+              <th class="px-4 py-3.5 font-semibold min-w-[180px]">Posisi yang Dilamar</th>
+              <th class="px-4 py-3.5 font-semibold text-center">Sumber</th>
+              <th class="px-4 py-3.5 font-semibold">Tanggal Melamar</th>
+              <th class="px-4 py-3.5 font-semibold text-center">Status</th>
+              <th class="px-5 py-3.5 font-semibold text-right min-w-[100px]">Aksi</th>
             </tr>
           </thead>
-          <tbody class="divide-y divide-gray-100">
+          <tbody class="divide-y divide-slate-100">
             <tr 
               v-for="app in applications" 
               :key="app.id"
-              class="hover:bg-blue-50/30 transition-colors"
-              :class="{ 'bg-red-50/20': selectedIds.includes(app.id) }"
+              class="hover:bg-slate-50/60 transition-colors"
+              :class="{ 'bg-red-50/30': selectedIds.includes(app.id) }"
             >
               <!-- Checkbox Row -->
-              <td class="px-3 py-3 text-center">
+              <td class="px-4 py-3.5 text-center">
                 <input 
                   type="checkbox"
                   :checked="selectedIds.includes(app.id)"
                   @change="toggleSelectRow(app.id)"
-                  class="w-4 h-4 text-red-600 rounded border-gray-300 focus:ring-red-500 cursor-pointer"
+                  class="w-4 h-4 text-red-600 rounded border-slate-300 focus:ring-red-500 cursor-pointer"
                 />
               </td>
 
               <!-- Applicant Name & Contacts -->
-              <td class="px-4 py-3">
-                <div class="font-bold text-gray-900 text-xs">
+              <td class="px-4 py-3.5">
+                <div 
+                  class="font-semibold text-slate-900 hover:text-red-600 cursor-pointer text-xs transition-colors"
+                  @click="emit('view-candidate', app.id)"
+                >
                   {{ (app as any).career_profile?.personal_data?.full_name || app.full_name }}
                 </div>
                 <div class="flex items-center space-x-2 mt-1">
@@ -169,74 +159,72 @@ function getStatusBadge(status: string) {
                   <a 
                     :href="formatWaUrl((app as any).career_profile?.personal_data?.phone || app.phone)" 
                     target="_blank"
-                    class="inline-flex items-center space-x-1 text-emerald-700 hover:text-emerald-800 bg-emerald-50 hover:bg-emerald-100 px-1.5 py-0.5 rounded text-[11px] font-medium border border-emerald-200 transition-colors"
-                    title="Kirim pesan WhatsApp langsung"
+                    class="inline-flex items-center space-x-1 text-slate-600 hover:text-emerald-700 bg-slate-100 hover:bg-emerald-50 px-1.5 py-0.5 rounded text-[11px] font-mono transition-colors"
+                    title="Kirim pesan WhatsApp"
                   >
-                    <Phone class="w-3 h-3" />
+                    <Phone class="w-2.5 h-2.5" />
                     <span>{{ (app as any).career_profile?.personal_data?.phone || app.phone }}</span>
                   </a>
                 </div>
-                <div class="text-[11px] text-gray-400 mt-0.5 truncate max-w-[220px]">
+                <div class="text-[11px] text-slate-400 mt-0.5 truncate max-w-[220px]">
                   {{ app.email }}
                 </div>
               </td>
 
               <!-- Applied Position -->
-              <td class="px-4 py-3 font-semibold text-gray-800">
-                <span>{{ app.job_title }}</span>
-                <span v-if="app.job_posting?.location" class="block text-[11px] font-normal text-gray-400">
+              <td class="px-4 py-3.5">
+                <span class="font-medium text-slate-800 block">{{ app.job_title }}</span>
+                <span v-if="app.job_posting?.location" class="text-[11px] text-slate-400 block mt-0.5">
                   {{ app.job_posting.location }}
                 </span>
               </td>
 
               <!-- Source / Member Type -->
-              <td class="px-4 py-3 text-center">
+              <td class="px-4 py-3.5 text-center">
                 <span 
-                  class="px-2 py-0.5 rounded-full text-[10px] font-bold border"
-                  :class="app.source === 'member' ? 'bg-emerald-50 text-emerald-700 border-emerald-300' : 'bg-blue-50 text-blue-700 border-blue-300'"
+                  class="inline-block px-2 py-0.5 rounded-full text-[10px] font-semibold border"
+                  :class="app.source === 'member' ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : 'bg-slate-100 text-slate-600 border-slate-200'"
                 >
-                  {{ app.source === 'member' ? 'Member 100%' : 'Arsip WP' }}
+                  {{ app.source === 'member' ? 'Member 100%' : 'Tamu (WP)' }}
                 </span>
               </td>
 
               <!-- Date -->
-              <td class="px-4 py-3 text-gray-600 whitespace-nowrap text-[11px]">
+              <td class="px-4 py-3.5 text-slate-500 whitespace-nowrap text-[11px]">
                 {{ new Date(app.created_at).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' }) }}
               </td>
 
               <!-- Status Badge -->
-              <td class="px-4 py-3 text-center">
+              <td class="px-4 py-3.5 text-center">
                 <span 
-                  class="px-2.5 py-0.5 rounded-full text-[11px] font-bold border"
+                  class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-medium border"
                   :class="getStatusBadge(app.status).class"
                 >
-                  {{ getStatusBadge(app.status).label }}
+                  <span class="w-1.5 h-1.5 rounded-full shrink-0" :class="getStatusBadge(app.status).dot"></span>
+                  <span>{{ getStatusBadge(app.status).label }}</span>
                 </span>
               </td>
 
               <!-- Action Buttons -->
-              <td class="px-4 py-3 text-right">
-                <div class="flex items-center justify-end">
-                  <!-- Lihat Detail Profil Lengkap -->
-                  <button 
-                    type="button"
-                    @click="emit('view-candidate', app.id)"
-                    class="px-3 py-1 bg-gray-100 hover:bg-gray-200 text-gray-700 hover:text-gray-900 font-bold rounded-lg transition-all flex items-center space-x-1.5 cursor-pointer text-xs shadow-2xs"
-                    title="Lihat Detail Profil Kandidat"
-                  >
-                    <Eye class="w-3.5 h-3.5 text-gray-500" />
-                    <span>Detail</span>
-                  </button>
-                </div>
+              <td class="px-5 py-3.5 text-right">
+                <button 
+                  type="button"
+                  @click="emit('view-candidate', app.id)"
+                  class="px-2.5 py-1 text-slate-600 hover:text-slate-900 hover:bg-slate-100 font-semibold rounded-lg transition-colors inline-flex items-center space-x-1 cursor-pointer text-xs border border-slate-200/80"
+                  title="Lihat Detail Profil Kandidat"
+                >
+                  <Eye class="w-3 h-3 text-slate-400" />
+                  <span>Detail</span>
+                </button>
               </td>
             </tr>
 
             <!-- Empty State -->
             <tr v-if="applications.length === 0">
-              <td colspan="7" class="text-center py-12 text-gray-400">
-                <div class="space-y-1">
-                  <p class="font-bold text-sm">Tidak ada pelamar ditemukan</p>
-                  <p class="text-xs">Coba sesuaikan filter pencarian atau posisi lowongan.</p>
+              <td colspan="7" class="text-center py-14 text-slate-400">
+                <div class="space-y-1.5">
+                  <p class="font-semibold text-slate-700 text-sm">Tidak ada pelamar ditemukan</p>
+                  <p class="text-xs text-slate-400">Coba sesuaikan filter pencarian atau posisi lowongan.</p>
                 </div>
               </td>
             </tr>
@@ -247,4 +235,3 @@ function getStatusBadge(status: string) {
 
   </div>
 </template>
-

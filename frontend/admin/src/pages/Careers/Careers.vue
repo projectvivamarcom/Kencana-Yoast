@@ -1,25 +1,11 @@
 <script setup lang="ts">
-import { ref } from 'vue'
-import { 
-  Plus, 
-  Briefcase, 
-  Users, 
-  Eye, 
-  TrendingUp, 
-  Search, 
-  Calendar, 
-  CheckCircle2, 
-  Clock, 
-  XCircle, 
-  Database, 
-  Mail, 
-  ShieldCheck 
-} from 'lucide-vue-next'
+import { ref, computed } from 'vue'
+import { Plus, Search } from 'lucide-vue-next'
 import { useCareers } from './composables/useCareers'
-import PageHeader from '../../components/common/PageHeader.vue'
 import AdminNotice from '../../components/common/AdminNotice.vue'
 import ConfirmDeleteModal from '../../components/common/ConfirmDeleteModal.vue'
 
+import RecruitmentAnalytics from './components/RecruitmentAnalytics.vue'
 import CareerTable from './components/CareerTable.vue'
 import ApplicantTable from './components/ApplicantTable.vue'
 import JobFormModal from './components/JobFormModal.vue'
@@ -80,27 +66,53 @@ function handleEmailSent() {
   onEmailSent()
   candidateModalRef.value?.reloadEmailLogs?.()
 }
+
+// Extract distinct departments for job filters
+const availableDepartments = computed(() => {
+  const depts = new Set<string>()
+  jobs.value.forEach(j => {
+    if (j.department && j.department.trim()) {
+      depts.add(j.department.trim())
+    }
+  })
+  return Array.from(depts).sort()
+})
+
+// Quick stage filter click helper
+function setAppStatusFilter(status: string) {
+  appFilters.value.status = status
+  fetchApplications()
+}
 </script>
 
 <template>
-  <div class="space-y-5">
+  <div class="space-y-6 max-w-7xl mx-auto pb-10">
     
-    <!-- ─── PAGE HEADER ─── -->
-    <PageHeader 
-      title="Karir & Rekrutmen (ATS)" 
-      :total-count="activeTab === 'jobs' ? (jobStats.total || jobs.length) : (appStats.total || applications.length)" 
-      :total-label="activeTab === 'jobs' ? 'Lowongan' : 'Pelamar'"
-    >
-      <template #actions>
+    <!-- ─── MODERN ATS HEADER ─── -->
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-slate-200 gap-4">
+      <div>
+        <div class="flex items-center gap-2.5">
+          <h1 class="text-xl font-bold text-slate-900 tracking-tight">Karir &amp; Rekrutmen</h1>
+          <span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 text-[11px] font-mono font-medium">
+            ATS Portal
+          </span>
+        </div>
+        <p class="text-xs text-slate-500 mt-0.5">
+          Kelola lowongan aktif, pantau proses seleksi pelamar, dan tinjau performa rekrutmen Kencana.
+        </p>
+      </div>
+
+      <div class="flex items-center space-x-2.5">
         <button 
+          type="button"
           @click="openNewJobModal"
-          class="wp-btn-primary text-xs py-1.5 px-3 flex items-center space-x-1.5 cursor-pointer shadow-xs"
+          class="px-3.5 py-2 bg-red-600 hover:bg-red-700 text-white font-semibold rounded-xl text-xs inline-flex items-center space-x-1.5 shadow-xs transition-colors cursor-pointer"
         >
           <Plus class="w-3.5 h-3.5" />
-          <span>Post New Job</span>
+          <span>Buat Lowongan Baru</span>
         </button>
-      </template>
-    </PageHeader>
+      </div>
+    </div>
 
     <!-- ─── NOTICE ALERT ─── -->
     <AdminNotice 
@@ -109,90 +121,163 @@ function handleEmailSent() {
       @dismiss="noticeMessage = null" 
     />
 
-    <!-- ─── DUAL TAB NAVIGATION ─── -->
-    <div class="flex items-center space-x-2 border-b border-gray-200">
+    <!-- ─── INDUSTRIAL RECRUITMENT KPI BAR ─── -->
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-3.5">
+      <!-- 1. Lowongan Aktif -->
+      <div 
+        @click="activeTab = 'jobs'"
+        class="bg-white border border-slate-200 rounded-2xl p-4 shadow-xs hover:border-slate-300 transition-all cursor-pointer"
+      >
+        <span class="text-[11px] font-medium text-slate-400 block mb-1">Lowongan Aktif</span>
+        <div class="flex items-baseline gap-1.5">
+          <span class="text-2xl font-bold font-mono text-slate-900">{{ jobStats.open ?? jobs.filter(j => j.status === 'open').length }}</span>
+          <span class="text-xs text-slate-400 font-mono">/ {{ jobStats.total ?? jobs.length }} total</span>
+        </div>
+        <span class="text-[11px] text-slate-500 mt-1 block">Posisi sedang menerima pelamar</span>
+      </div>
+
+      <!-- 2. Total Pelamar -->
+      <div 
+        @click="activeTab = 'applicants'"
+        class="bg-white border border-slate-200 rounded-2xl p-4 shadow-xs hover:border-slate-300 transition-all cursor-pointer"
+      >
+        <span class="text-[11px] font-medium text-slate-400 block mb-1">Total Pelamar</span>
+        <div class="flex items-baseline gap-1.5">
+          <span class="text-2xl font-bold font-mono text-slate-900">{{ appStats.total ?? applications.length }}</span>
+          <span class="text-xs text-emerald-600 font-mono font-medium">({{ appStats.members ?? 0 }} member)</span>
+        </div>
+        <span class="text-[11px] text-slate-500 mt-1 block">Seluruh berkas yang terdaftar</span>
+      </div>
+
+      <!-- 3. Sedang Diproses -->
+      <div 
+        @click="activeTab = 'applicants'"
+        class="bg-white border border-slate-200 rounded-2xl p-4 shadow-xs hover:border-slate-300 transition-all cursor-pointer"
+      >
+        <span class="text-[11px] font-medium text-slate-400 block mb-1">Kandidat Diproses</span>
+        <div class="flex items-baseline gap-1.5">
+          <span class="text-2xl font-bold font-mono text-slate-900">
+            {{ (appStats.pending || 0) + (appStats.reviewed || 0) + (appStats.interview || 0) + (appStats.offering || 0) }}
+          </span>
+          <span class="text-xs text-slate-400 font-mono">aktif</span>
+        </div>
+        <span class="text-[11px] text-slate-500 mt-1 block">Review, wawancara, &amp; offering</span>
+      </div>
+
+      <!-- 4. Diterima (Hired) -->
+      <div 
+        @click="activeTab = 'applicants'"
+        class="bg-white border border-slate-200 rounded-2xl p-4 shadow-xs hover:border-slate-300 transition-all cursor-pointer"
+      >
+        <span class="text-[11px] font-medium text-slate-400 block mb-1">Diterima (Hired)</span>
+        <div class="flex items-baseline gap-1.5">
+          <span class="text-2xl font-bold font-mono text-emerald-700">{{ appStats.accepted ?? 0 }}</span>
+          <span class="text-xs text-slate-400 font-mono">kandidat</span>
+        </div>
+        <span class="text-[11px] text-slate-500 mt-1 block">Resmi bergabung di tim KMB</span>
+      </div>
+    </div>
+
+    <!-- ─── RECRUITMENT NAVIGATION TABS ─── -->
+    <div class="flex items-center space-x-1 border-b border-slate-200">
+      <!-- Tab 1: Overview & Analytics -->
+      <button 
+        type="button"
+        @click="activeTab = 'overview'"
+        class="pb-3 px-4 text-xs font-semibold border-b-2 transition-all cursor-pointer flex items-center space-x-2"
+        :class="activeTab === 'overview' ? 'border-red-600 text-red-600' : 'border-transparent text-slate-500 hover:text-slate-900'"
+      >
+        <span>Ringkasan &amp; Analisis</span>
+      </button>
+
+      <!-- Tab 2: Lowongan Kerja -->
       <button 
         type="button"
         @click="activeTab = 'jobs'"
-        class="pb-3 px-4 text-xs font-bold border-b-2 flex items-center space-x-2 cursor-pointer transition-all"
-        :class="activeTab === 'jobs' ? 'border-red-600 text-red-600' : 'border-transparent text-gray-500 hover:text-gray-800'"
+        class="pb-3 px-4 text-xs font-semibold border-b-2 transition-all cursor-pointer flex items-center space-x-2"
+        :class="activeTab === 'jobs' ? 'border-red-600 text-red-600' : 'border-transparent text-slate-500 hover:text-slate-900'"
       >
-        <Briefcase class="w-4 h-4" />
-        <span>Daftar Lowongan Kerja</span>
-        <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-gray-100 text-gray-700">
-          {{ jobStats.total || jobs.length }}
+        <span>Daftar Lowongan</span>
+        <span 
+          class="px-2 py-0.5 rounded-full text-[10px] font-mono font-semibold"
+          :class="activeTab === 'jobs' ? 'bg-red-50 text-red-700' : 'bg-slate-100 text-slate-600'"
+        >
+          {{ jobStats.total ?? jobs.length }}
         </span>
       </button>
 
+      <!-- Tab 3: Kelola Pelamar (ATS Pipeline) -->
       <button 
         type="button"
         @click="activeTab = 'applicants'"
-        class="pb-3 px-4 text-xs font-bold border-b-2 flex items-center space-x-2 cursor-pointer transition-all"
-        :class="activeTab === 'applicants' ? 'border-red-600 text-red-600' : 'border-transparent text-gray-500 hover:text-gray-800'"
+        class="pb-3 px-4 text-xs font-semibold border-b-2 transition-all cursor-pointer flex items-center space-x-2"
+        :class="activeTab === 'applicants' ? 'border-red-600 text-red-600' : 'border-transparent text-slate-500 hover:text-slate-900'"
       >
-        <Users class="w-4 h-4" />
-        <span>Kelola Pelamar (ATS Pipeline)</span>
-        <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-red-100 text-red-700">
-          {{ appStats.total || applications.length }}
+        <span>Pipeline Pelamar</span>
+        <span 
+          class="px-2 py-0.5 rounded-full text-[10px] font-mono font-semibold"
+          :class="activeTab === 'applicants' ? 'bg-red-50 text-red-700' : 'bg-slate-100 text-slate-600'"
+        >
+          {{ appStats.total ?? applications.length }}
         </span>
       </button>
     </div>
 
     <!-- ═════════════════════════════════════════════════════════════ -->
-    <!-- TAB 1: LOWONGAN KERJA (JOB POSTINGS)                         -->
+    <!-- TAB 1: RINGKASAN & ANALISIS (OVERVIEW / ATS FUNNEL)           -->
     <!-- ═════════════════════════════════════════════════════════════ -->
-    <div v-if="activeTab === 'jobs'" class="space-y-4">
-      
-      <!-- Top Metrics Cards -->
-      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
-        <div class="bg-white p-4 rounded-xl border border-wp-border shadow-xs">
-          <span class="text-[11px] text-gray-500 font-medium block">Total Lowongan</span>
-          <span class="text-xl font-black text-gray-900">{{ jobStats.total || jobs.length }}</span>
-        </div>
-        <div class="bg-white p-4 rounded-xl border border-wp-border shadow-xs">
-          <span class="text-[11px] text-emerald-600 font-medium block">Lowongan Aktif (Open)</span>
-          <span class="text-xl font-black text-emerald-700">{{ jobStats.open || 0 }}</span>
-        </div>
-        <div class="bg-white p-4 rounded-xl border border-wp-border shadow-xs">
-          <span class="text-[11px] text-blue-600 font-medium block">Total Tayangan (Views)</span>
-          <span class="text-xl font-black text-blue-700">{{ jobStats.total_views || 0 }}</span>
-        </div>
-        <div class="bg-white p-4 rounded-xl border border-wp-border shadow-xs">
-          <span class="text-[11px] text-purple-600 font-medium block">Total Lamaran Masuk</span>
-          <span class="text-xl font-black text-purple-700">{{ jobStats.total_apps || 0 }}</span>
-        </div>
-        <div class="bg-white p-4 rounded-xl border border-wp-border shadow-xs">
-          <span class="text-[11px] text-amber-600 font-medium block">Rata-Rata Konversi</span>
-          <span class="text-xl font-black text-amber-700">{{ jobStats.avg_conversion || 0 }}%</span>
-        </div>
-      </div>
+    <div v-if="activeTab === 'overview'">
+      <RecruitmentAnalytics 
+        :job-stats="jobStats"
+        :app-stats="appStats"
+        :jobs="jobs"
+        :applications="applications"
+        @navigate-tab="activeTab = $event"
+        @filter-status="setAppStatusFilter"
+      />
+    </div>
 
-      <!-- Filters & Search Toolbar -->
-      <div class="bg-white p-3.5 rounded-xl border border-wp-border shadow-xs flex flex-wrap items-center justify-between gap-3 text-xs">
-        <div class="flex flex-wrap items-center gap-2">
+    <!-- ═════════════════════════════════════════════════════════════ -->
+    <!-- TAB 2: DAFTAR LOWONGAN KERJA                                  -->
+    <!-- ═════════════════════════════════════════════════════════════ -->
+    <div v-else-if="activeTab === 'jobs'" class="space-y-4">
+      
+      <!-- Filters Toolbar -->
+      <div class="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-xs flex flex-wrap items-center justify-between gap-3 text-xs">
+        <div class="flex flex-wrap items-center gap-2.5">
           <!-- Status Filter -->
           <select 
             v-model="jobFilters.status"
             @change="fetchJobs"
-            class="px-2.5 py-1.5 border border-gray-300 rounded-lg bg-white outline-none focus:ring-1 focus:ring-red-500"
+            class="px-3 py-1.5 border border-slate-200 rounded-xl bg-white text-slate-700 outline-none focus:ring-1 focus:ring-red-500 font-medium cursor-pointer"
           >
-            <option value="all">Semua Status</option>
-            <option value="open">🟢 Aktif (Open)</option>
-            <option value="draft">🟡 Draft</option>
-            <option value="closed">🔴 Ditutup (Closed)</option>
+            <option value="all">Semua Status Lowongan</option>
+            <option value="open">Aktif (Open)</option>
+            <option value="draft">Draft</option>
+            <option value="closed">Ditutup (Closed)</option>
+          </select>
+
+          <!-- Department Filter -->
+          <select 
+            v-model="jobFilters.department"
+            @change="fetchJobs"
+            class="px-3 py-1.5 border border-slate-200 rounded-xl bg-white text-slate-700 outline-none focus:ring-1 focus:ring-red-500 font-medium cursor-pointer max-w-[200px]"
+          >
+            <option value="all">Semua Departemen</option>
+            <option v-for="d in availableDepartments" :key="d" :value="d">{{ d }}</option>
           </select>
         </div>
 
         <!-- Search Input -->
-        <div class="relative w-full sm:w-64">
+        <div class="relative w-full sm:w-72">
           <input 
             v-model="jobFilters.search"
             @input="fetchJobs"
             type="text"
-            placeholder="Cari lowongan / lokasi..."
-            class="w-full pl-8 pr-3 py-1.5 border border-gray-300 rounded-lg outline-none focus:ring-2 focus:ring-red-500 text-xs"
+            placeholder="Cari posisi atau lokasi..."
+            class="w-full pl-8 pr-3 py-1.5 border border-slate-200 rounded-xl outline-none focus:ring-1 focus:ring-red-500 text-xs text-slate-800 placeholder:text-slate-400"
           />
-          <Search class="w-3.5 h-3.5 text-gray-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+          <Search class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
         </div>
       </div>
 
@@ -207,92 +292,105 @@ function handleEmailSent() {
     </div>
 
     <!-- ═════════════════════════════════════════════════════════════ -->
-    <!-- TAB 2: KELOLA PELAMAR (ATS CANDIDATE PIPELINE)               -->
+    <!-- TAB 3: KELOLA PELAMAR (ATS PIPELINE)                         -->
     <!-- ═════════════════════════════════════════════════════════════ -->
     <div v-else class="space-y-4">
       
-      <!-- Top Applicant Metrics Cards -->
-      <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2.5">
-        <div class="bg-white p-3 rounded-xl border border-wp-border shadow-xs">
-          <span class="text-[10px] text-gray-500 font-medium block">Total Pelamar</span>
-          <span class="text-lg font-black text-gray-900">{{ appStats.total || applications.length }}</span>
-        </div>
-        <div class="bg-white p-3 rounded-xl border border-wp-border shadow-xs">
-          <span class="text-[10px] text-emerald-600 font-medium block">Member 100%</span>
-          <span class="text-lg font-black text-emerald-700">{{ appStats.members || 0 }}</span>
-        </div>
-        <div class="bg-white p-3 rounded-xl border border-wp-border shadow-xs">
-          <span class="text-[10px] text-blue-600 font-medium block">Arsip WordPress</span>
-          <span class="text-lg font-black text-blue-700">{{ appStats.wp_legacy || 0 }}</span>
-        </div>
-        <div class="bg-white p-3 rounded-xl border border-wp-border shadow-xs">
-          <span class="text-[10px] text-amber-600 font-medium block">Menunggu Review</span>
-          <span class="text-lg font-black text-amber-700">{{ appStats.pending || 0 }}</span>
-        </div>
-        <div class="bg-white p-3 rounded-xl border border-wp-border shadow-xs">
-          <span class="text-[10px] text-purple-600 font-medium block">Wawancara</span>
-          <span class="text-lg font-black text-purple-700">{{ appStats.interview || 0 }}</span>
-        </div>
-        <div class="bg-white p-3 rounded-xl border border-wp-border shadow-xs">
-          <span class="text-[10px] text-emerald-600 font-medium block">Diterima (Hired)</span>
-          <span class="text-lg font-black text-emerald-700">{{ appStats.accepted || 0 }}</span>
-        </div>
-        <div class="bg-white p-3 rounded-xl border border-wp-border shadow-xs">
-          <span class="text-[10px] text-rose-600 font-medium block">Ditolak</span>
-          <span class="text-lg font-black text-rose-700">{{ appStats.rejected || 0 }}</span>
-        </div>
+      <!-- Quick Stage Filter Strip -->
+      <div class="flex items-center gap-1.5 overflow-x-auto pb-1 text-xs">
+        <button
+          type="button"
+          @click="setAppStatusFilter('all')"
+          class="px-3 py-1.5 rounded-xl font-medium transition-colors cursor-pointer shrink-0"
+          :class="appFilters.status === 'all' ? 'bg-slate-900 text-white' : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50'"
+        >
+          Semua ({{ appStats.total ?? applications.length }})
+        </button>
+        <button
+          type="button"
+          @click="setAppStatusFilter('pending')"
+          class="px-3 py-1.5 rounded-xl font-medium transition-colors cursor-pointer shrink-0"
+          :class="appFilters.status === 'pending' ? 'bg-amber-600 text-white' : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50'"
+        >
+          Pending ({{ appStats.pending ?? 0 }})
+        </button>
+        <button
+          type="button"
+          @click="setAppStatusFilter('reviewed')"
+          class="px-3 py-1.5 rounded-xl font-medium transition-colors cursor-pointer shrink-0"
+          :class="appFilters.status === 'reviewed' ? 'bg-blue-600 text-white' : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50'"
+        >
+          Ditinjau ({{ appStats.reviewed ?? 0 }})
+        </button>
+        <button
+          type="button"
+          @click="setAppStatusFilter('interview')"
+          class="px-3 py-1.5 rounded-xl font-medium transition-colors cursor-pointer shrink-0"
+          :class="appFilters.status === 'interview' ? 'bg-violet-600 text-white' : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50'"
+        >
+          Wawancara ({{ appStats.interview ?? 0 }})
+        </button>
+        <button
+          type="button"
+          @click="setAppStatusFilter('offering')"
+          class="px-3 py-1.5 rounded-xl font-medium transition-colors cursor-pointer shrink-0"
+          :class="appFilters.status === 'offering' ? 'bg-indigo-600 text-white' : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50'"
+        >
+          Offering ({{ appStats.offering ?? 0 }})
+        </button>
+        <button
+          type="button"
+          @click="setAppStatusFilter('accepted')"
+          class="px-3 py-1.5 rounded-xl font-medium transition-colors cursor-pointer shrink-0"
+          :class="appFilters.status === 'accepted' ? 'bg-emerald-600 text-white' : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50'"
+        >
+          Diterima ({{ appStats.accepted ?? 0 }})
+        </button>
+        <button
+          type="button"
+          @click="setAppStatusFilter('rejected')"
+          class="px-3 py-1.5 rounded-xl font-medium transition-colors cursor-pointer shrink-0"
+          :class="appFilters.status === 'rejected' ? 'bg-rose-600 text-white' : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50'"
+        >
+          Ditolak ({{ appStats.rejected ?? 0 }})
+        </button>
       </div>
 
       <!-- Applicant Filters Toolbar -->
-      <div class="bg-white p-3.5 rounded-xl border border-wp-border shadow-xs flex flex-wrap items-center justify-between gap-3 text-xs">
-        <div class="flex flex-wrap items-center gap-2">
+      <div class="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-xs flex flex-wrap items-center justify-between gap-3 text-xs">
+        <div class="flex flex-wrap items-center gap-2.5">
           <!-- Filter Posisi Lowongan -->
           <select 
             v-model="appFilters.job_posting_id"
             @change="fetchApplications"
-            class="px-2.5 py-1.5 border border-gray-300 rounded-lg bg-white outline-none focus:ring-1 focus:ring-red-500 max-w-[200px]"
+            class="px-3 py-1.5 border border-slate-200 rounded-xl bg-white text-slate-700 outline-none focus:ring-1 focus:ring-red-500 font-medium max-w-[220px] cursor-pointer"
           >
             <option value="all">Semua Posisi Lowongan</option>
             <option v-for="j in jobs" :key="j.id" :value="j.id">{{ j.title }}</option>
           </select>
 
-          <!-- Filter Sumber / Tipe -->
+          <!-- Filter Sumber -->
           <select 
             v-model="appFilters.source"
             @change="fetchApplications"
-            class="px-2.5 py-1.5 border border-gray-300 rounded-lg bg-white outline-none focus:ring-1 focus:ring-red-500"
+            class="px-3 py-1.5 border border-slate-200 rounded-xl bg-white text-slate-700 outline-none focus:ring-1 focus:ring-red-500 font-medium cursor-pointer"
           >
             <option value="all">Semua Sumber</option>
             <option value="member">Member Terverifikasi 100%</option>
-            <option value="legacy_wordpress">Arsip WordPress (Tamu)</option>
-          </select>
-
-          <!-- Filter Status Pipeline -->
-          <select 
-            v-model="appFilters.status"
-            @change="fetchApplications"
-            class="px-2.5 py-1.5 border border-gray-300 rounded-lg bg-white outline-none focus:ring-1 focus:ring-red-500"
-          >
-            <option value="all">Semua Status</option>
-            <option value="pending">Pending</option>
-            <option value="reviewed">Ditinjau</option>
-            <option value="interview">Wawancara</option>
-            <option value="offering">Offering</option>
-            <option value="accepted">Diterima</option>
-            <option value="rejected">Ditolak</option>
+            <option value="legacy_wordpress">Arsip Tamu (WordPress)</option>
           </select>
         </div>
 
         <!-- Search Applicant -->
-        <div class="relative w-full sm:w-64">
+        <div class="relative w-full sm:w-72">
           <input 
             v-model="appFilters.search"
             @input="fetchApplications"
             type="text"
             placeholder="Cari nama, email, no HP..."
-            class="w-full pl-8 pr-3 py-1.5 border border-gray-300 rounded-lg outline-none focus:ring-2 focus:ring-red-500 text-xs"
+            class="w-full pl-8 pr-3 py-1.5 border border-slate-200 rounded-xl outline-none focus:ring-1 focus:ring-red-500 text-xs text-slate-800 placeholder:text-slate-400"
           />
-          <Search class="w-3.5 h-3.5 text-gray-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+          <Search class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
         </div>
       </div>
 
@@ -345,7 +443,7 @@ function handleEmailSent() {
       @cancel="isDeleteModalOpen = false"
     />
 
-    <!-- 5. Full Candidate Details Modal (7 sections for members or contact+CV for WP) -->
+    <!-- 5. Full Candidate Details Modal -->
     <CandidateModal 
       ref="candidateModalRef"
       :is-open="isCandidateModalOpen"
@@ -355,7 +453,7 @@ function handleEmailSent() {
       @open-email="openEmailModal"
     />
 
-    <!-- 6. Manual Send Email Modal (HRD controlled) -->
+    <!-- 6. Manual Send Email Modal -->
     <SendEmailModal 
       :is-open="isEmailModalOpen"
       :candidate="candidateForEmail"
@@ -365,4 +463,3 @@ function handleEmailSent() {
 
   </div>
 </template>
-

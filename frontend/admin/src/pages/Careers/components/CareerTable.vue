@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Briefcase, Edit, Trash2, Eye, Users, AlertCircle, Clock, Calendar, CheckCircle } from 'lucide-vue-next'
+import { Edit, Trash2, Clock, Calendar } from 'lucide-vue-next'
 import type { JobPosting } from '../types/career.types'
 
 defineProps<{
@@ -15,109 +15,110 @@ const emit = defineEmits<{
 
 function getStatusBadge(job: JobPosting) {
   if (job.status === 'closed') {
-    return { label: 'Ditutup', class: 'bg-red-50 text-red-700 border-red-300' }
+    return { label: 'Ditutup', class: 'bg-slate-100 text-slate-600 border-slate-200', dot: 'bg-slate-400' }
   }
   if (job.is_expired) {
-    return { label: 'Kedaluwarsa', class: 'bg-amber-50 text-amber-700 border-amber-300' }
+    return { label: 'Kedaluwarsa', class: 'bg-amber-50 text-amber-700 border-amber-200', dot: 'bg-amber-500' }
   }
   if (job.status === 'draft') {
-    return { label: 'Draft', class: 'bg-gray-100 text-gray-600 border-gray-300' }
+    return { label: 'Draft', class: 'bg-slate-50 text-slate-500 border-slate-200', dot: 'bg-slate-400' }
   }
-  return { label: 'Aktif (Open)', class: 'bg-emerald-50 text-emerald-700 border-emerald-300' }
+  return { label: 'Aktif (Open)', class: 'bg-emerald-50 text-emerald-700 border-emerald-200/90', dot: 'bg-emerald-500' }
 }
 </script>
 
 <template>
-  <div class="bg-white border border-wp-border rounded-xl shadow-xs overflow-hidden">
-    <div class="overflow-x-auto min-h-[250px]">
+  <div class="bg-white border border-slate-200 rounded-2xl shadow-xs overflow-hidden">
+    <div class="overflow-x-auto min-h-[260px]">
       <table class="w-full text-left border-collapse text-xs">
-        <thead class="bg-gray-50 border-b border-wp-border text-gray-700 select-none">
+        <thead class="bg-slate-50/75 border-b border-slate-200 text-slate-600 select-none">
           <tr>
-            <th class="px-4 py-3 font-semibold min-w-[220px]">Posisi Lowongan</th>
-            <th class="px-4 py-3 font-semibold">Departemen &amp; Lokasi</th>
-            <th class="px-4 py-3 font-semibold text-center">Batas Waktu (Deadline)</th>
-            <th class="px-4 py-3 font-semibold text-center">Tayangan (Views)</th>
-            <th class="px-4 py-3 font-semibold text-center">Pelamar</th>
-            <th class="px-4 py-3 font-semibold text-center">Konversi (%)</th>
-            <th class="px-4 py-3 font-semibold text-center">Status</th>
-            <th class="px-4 py-3 font-semibold text-right min-w-[150px]">Aksi</th>
+            <th class="px-5 py-3.5 font-semibold min-w-[240px]">Posisi Lowongan</th>
+            <th class="px-4 py-3.5 font-semibold min-w-[180px]">Departemen &amp; Lokasi</th>
+            <th class="px-4 py-3.5 font-semibold text-center">Batas Waktu</th>
+            <th class="px-4 py-3.5 font-semibold text-center">Tayangan</th>
+            <th class="px-4 py-3.5 font-semibold text-center">Pelamar</th>
+            <th class="px-4 py-3.5 font-semibold text-center">Konversi</th>
+            <th class="px-4 py-3.5 font-semibold text-center">Status</th>
+            <th class="px-5 py-3.5 font-semibold text-right min-w-[130px]">Aksi</th>
           </tr>
         </thead>
-        <tbody class="divide-y divide-gray-100">
-          <tr v-for="job in jobs" :key="job.id" class="hover:bg-blue-50/30 transition-colors">
+        <tbody class="divide-y divide-slate-100">
+          <tr 
+            v-for="job in jobs" 
+            :key="job.id" 
+            class="hover:bg-slate-50/60 transition-colors group"
+          >
             <!-- Position Title -->
-            <td class="px-4 py-3.5 font-bold text-gray-900">
-              <div class="flex items-center space-x-2">
-                <Briefcase class="w-4 h-4 text-red-600 shrink-0" />
-                <span class="hover:text-red-600 transition-colors cursor-pointer" @click="emit('edit', job)">
-                  {{ job.title }}
-                </span>
+            <td class="px-5 py-3.5">
+              <div 
+                class="font-semibold text-slate-900 group-hover:text-red-600 transition-colors cursor-pointer text-xs"
+                @click="emit('edit', job)"
+              >
+                {{ job.title }}
               </div>
-              <div class="text-[11px] font-normal text-gray-400 mt-0.5">
-                Slug: /karir/{{ job.slug || job.id }}
+              <div class="text-[11px] text-slate-400 mt-0.5 font-mono">
+                /karir/{{ job.slug || job.id }}
               </div>
             </td>
 
             <!-- Department & Location -->
-            <td class="px-4 py-3.5 text-gray-700">
-              <span class="font-semibold block text-gray-800">{{ job.department || 'General' }}</span>
-              <span class="text-gray-500 text-[11px]">{{ job.location || 'Semua Cabang' }}</span>
+            <td class="px-4 py-3.5">
+              <span class="font-medium text-slate-800 block">{{ job.department || 'Umum / Lainnya' }}</span>
+              <span class="text-slate-400 text-[11px]">{{ job.location || 'Semua Cabang' }}</span>
             </td>
 
             <!-- Deadline -->
-            <td class="px-4 py-3.5 text-center text-gray-600 whitespace-nowrap">
-              <div v-if="job.deadline" class="space-y-0.5">
-                <span class="font-medium text-[11px]">
+            <td class="px-4 py-3.5 text-center whitespace-nowrap">
+              <div v-if="job.deadline">
+                <span class="font-medium text-slate-700 text-[11px]">
                   {{ new Date(job.deadline).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' }) }}
                 </span>
                 <span 
                   v-if="job.is_expired" 
-                  class="block text-[10px] text-red-600 font-bold"
+                  class="block text-[10px] text-rose-600 font-semibold"
                 >
                   Sudah Berakhir
                 </span>
               </div>
-              <span v-else class="text-gray-400 text-[11px]">Tidak ada batas</span>
+              <span v-else class="text-slate-400 text-[11px]">Tanpa Batas</span>
             </td>
 
             <!-- Views -->
-            <td class="px-4 py-3.5 text-center font-mono font-bold text-gray-700">
-              <span class="inline-flex items-center space-x-1">
-                <Eye class="w-3 h-3 text-gray-400" />
-                <span>{{ job.views_count || 0 }}</span>
-              </span>
+            <td class="px-4 py-3.5 text-center font-mono text-slate-600">
+              {{ (job.views_count || 0).toLocaleString('id-ID') }}
             </td>
 
             <!-- Applicants -->
-            <td class="px-4 py-3.5 text-center font-mono font-bold text-blue-600">
-              <span class="inline-flex items-center space-x-1">
-                <Users class="w-3 h-3 text-blue-400" />
-                <span>{{ job.applicants_count || 0 }}</span>
+            <td class="px-4 py-3.5 text-center font-mono font-semibold text-slate-900">
+              <span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-800 text-[11px]">
+                {{ (job.applicants_count || 0).toLocaleString('id-ID') }}
               </span>
             </td>
 
             <!-- Conversion Rate -->
-            <td class="px-4 py-3.5 text-center font-mono text-[11px] font-bold text-emerald-700">
+            <td class="px-4 py-3.5 text-center font-mono text-[11px] text-slate-600">
               {{ job.conversion_rate || 0 }}%
             </td>
 
             <!-- Status Badge -->
             <td class="px-4 py-3.5 text-center">
               <span 
-                class="px-2.5 py-0.5 rounded-full text-[10px] font-bold border"
+                class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-medium border"
                 :class="getStatusBadge(job).class"
               >
-                {{ getStatusBadge(job).label }}
+                <span class="w-1.5 h-1.5 rounded-full shrink-0" :class="getStatusBadge(job).dot"></span>
+                <span>{{ getStatusBadge(job).label }}</span>
               </span>
             </td>
 
             <!-- Action Buttons -->
-            <td class="px-4 py-3.5 text-right">
-              <div class="flex items-center justify-end space-x-1.5">
+            <td class="px-5 py-3.5 text-right">
+              <div class="inline-flex items-center space-x-1">
                 <!-- Edit Job -->
                 <button 
                   @click="emit('edit', job)"
-                  class="p-1.5 text-gray-500 hover:text-blue-600 hover:bg-blue-50 rounded-md transition-colors cursor-pointer"
+                  class="p-1.5 text-slate-400 hover:text-slate-900 hover:bg-slate-100 rounded-lg transition-colors cursor-pointer"
                   title="Edit Lowongan"
                 >
                   <Edit class="w-3.5 h-3.5" />
@@ -126,7 +127,7 @@ function getStatusBadge(job: JobPosting) {
                 <!-- Extend Deadline -->
                 <button 
                   @click="emit('extend-deadline', job)"
-                  class="p-1.5 text-gray-500 hover:text-amber-600 hover:bg-amber-50 rounded-md transition-colors cursor-pointer"
+                  class="p-1.5 text-slate-400 hover:text-amber-700 hover:bg-amber-50 rounded-lg transition-colors cursor-pointer"
                   title="Perpanjang Batas Waktu"
                 >
                   <Calendar class="w-3.5 h-3.5" />
@@ -136,7 +137,7 @@ function getStatusBadge(job: JobPosting) {
                 <button 
                   v-if="job.status === 'open'"
                   @click="emit('close-job', job)"
-                  class="p-1.5 text-gray-500 hover:text-orange-600 hover:bg-orange-50 rounded-md transition-colors cursor-pointer"
+                  class="p-1.5 text-slate-400 hover:text-orange-700 hover:bg-orange-50 rounded-lg transition-colors cursor-pointer"
                   title="Tutup Lowongan & Selesaikan Pelamar Lain"
                 >
                   <Clock class="w-3.5 h-3.5" />
@@ -145,7 +146,7 @@ function getStatusBadge(job: JobPosting) {
                 <!-- Delete Job -->
                 <button 
                   @click="emit('delete', job)" 
-                  class="p-1.5 text-gray-500 hover:text-rose-600 hover:bg-rose-50 rounded-md transition-colors cursor-pointer"
+                  class="p-1.5 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition-colors cursor-pointer"
                   title="Hapus Lowongan"
                 >
                   <Trash2 class="w-3.5 h-3.5" />
@@ -156,10 +157,10 @@ function getStatusBadge(job: JobPosting) {
 
           <!-- Empty State -->
           <tr v-if="jobs.length === 0">
-            <td colspan="8" class="px-4 py-12 text-center text-gray-400">
-              <div class="space-y-1">
-                <p class="font-bold text-sm">Tidak ada data lowongan ditemukan</p>
-                <p class="text-xs">Klik tombol "Post New Job" untuk menerbitkan lowongan pekerjaan baru.</p>
+            <td colspan="8" class="px-5 py-14 text-center text-slate-400">
+              <div class="space-y-1.5">
+                <p class="font-semibold text-slate-700 text-sm">Tidak ada lowongan yang sesuai</p>
+                <p class="text-xs text-slate-400">Silakan ubah filter pencarian atau buat lowongan pekerjaan baru.</p>
               </div>
             </td>
           </tr>
@@ -168,4 +169,3 @@ function getStatusBadge(job: JobPosting) {
     </div>
   </div>
 </template>
-

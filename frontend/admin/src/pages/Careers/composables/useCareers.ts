@@ -3,7 +3,7 @@ import type { JobPosting, CareerApplication } from '../types/career.types'
 import { careerService } from '../services/career.service'
 
 export function useCareers() {
-  const activeTab = ref<'jobs' | 'applicants'>('jobs')
+  const activeTab = ref<'overview' | 'jobs' | 'applicants'>('overview')
 
   // ─── STATE: JOBS ──────────────────────────────────────────
   const jobs = ref<JobPosting[]>([])
