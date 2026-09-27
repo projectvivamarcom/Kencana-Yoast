@@ -16,7 +16,7 @@ const emit = defineEmits<{
 
 const activeTab = ref<'edit' | 'preview'>('edit')
 const selectedTemplate = ref('interview')
-const senderEmail = ref('recruitment@kencanaindonesia.co.id')
+const senderEmail = ref('admin@kencanaindonesia.co.id')
 const senderName = ref('HRD PT Kencana Maju Bersama')
 const emailSubject = ref('')
 const emailBody = ref('')
@@ -289,7 +289,7 @@ async function handleSendEmail() {
               <input 
                 v-model="senderEmail"
                 type="email"
-                placeholder="recruitment@kencanaindonesia.co.id"
+                placeholder="admin@kencanaindonesia.co.id"
                 class="w-full px-3 py-1.5 border border-gray-300 rounded-lg text-xs bg-white outline-none focus:ring-2 focus:ring-red-500"
               />
             </div>
