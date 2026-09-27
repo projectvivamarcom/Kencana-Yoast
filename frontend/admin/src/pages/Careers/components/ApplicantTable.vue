@@ -2,7 +2,6 @@
 import { ref, computed } from 'vue'
 import { 
   Phone, 
-  Mail, 
   ExternalLink, 
   Eye, 
   Send, 
@@ -140,7 +139,7 @@ function getStatusBadge(status: string) {
               <th class="px-4 py-3 font-semibold text-center">Tipe / Sumber</th>
               <th class="px-4 py-3 font-semibold">Tanggal Melamar</th>
               <th class="px-4 py-3 font-semibold text-center">Status</th>
-              <th class="px-4 py-3 font-semibold text-right min-w-[160px]">Aksi</th>
+              <th class="px-4 py-3 font-semibold text-right min-w-[100px]">Aksi</th>
             </tr>
           </thead>
           <tbody class="divide-y divide-gray-100">
@@ -217,17 +216,7 @@ function getStatusBadge(status: string) {
 
               <!-- Action Buttons -->
               <td class="px-4 py-3 text-right">
-                <div class="flex items-center justify-end space-x-2">
-                  <!-- Kirim Email Manual -->
-                  <button 
-                    type="button"
-                    @click="emit('open-email', app)"
-                    class="p-1.5 text-gray-500 hover:text-red-600 hover:bg-red-50 rounded-lg transition-colors cursor-pointer"
-                    title="Kirim Email ke Pelamar"
-                  >
-                    <Mail class="w-4 h-4" />
-                  </button>
-
+                <div class="flex items-center justify-end">
                   <!-- Lihat Detail Profil Lengkap -->
                   <button 
                     type="button"

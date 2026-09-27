@@ -356,7 +356,7 @@ defineExpose({
 
 <template>
   <div v-if="isOpen" class="fixed inset-0 z-50 overflow-y-auto bg-black/60 backdrop-blur-xs flex items-center justify-center p-2.5 sm:p-5">
-    <div class="bg-white rounded-2xl shadow-2xl border border-gray-100 max-w-5xl lg:max-w-6xl w-full max-h-[92vh] flex flex-col overflow-hidden animate-in fade-in zoom-in-95 duration-200">
+    <div class="bg-white rounded-2xl shadow-2xl border border-gray-100 max-w-5xl lg:max-w-6xl w-full h-[88vh] min-h-[580px] max-h-[92vh] flex flex-col overflow-hidden animate-in fade-in zoom-in-95 duration-200">
       
       <!-- ─── LOADING STATE ─── -->
       <div v-if="isLoading" class="p-16 text-center space-y-4 my-auto">
@@ -371,7 +371,7 @@ defineExpose({
       <template v-else-if="application">
         
         <!-- ─── 1. EXECUTIVE HEADER PROFILE BAR ─── -->
-        <div class="p-4 sm:p-5 border-b border-gray-200 bg-gradient-to-r from-gray-50/90 via-white to-gray-50/90 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="p-4 sm:p-5 border-b border-gray-200 bg-gradient-to-r from-gray-50/90 via-white to-gray-50/90 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shrink-0">
           <div class="flex items-center space-x-3.5">
             
             <!-- Avatar Thumbnail -->
@@ -503,7 +503,7 @@ defineExpose({
         </div>
 
         <!-- ─── 2. TAB NAVIGATION (FULL-WIDTH GRID, ZERO HORIZONTAL SCROLL) ─── -->
-        <div class="grid grid-cols-4 lg:grid-cols-8 gap-1.5 p-2 sm:p-2.5 bg-gray-50/90 border-b border-gray-200 select-none">
+        <div class="grid grid-cols-4 lg:grid-cols-8 gap-1.5 p-2 sm:p-2.5 bg-gray-50/90 border-b border-gray-200 select-none shrink-0">
           <button 
             v-for="tab in tabList"
             :key="tab.id"
@@ -527,7 +527,7 @@ defineExpose({
         </div>
 
         <!-- ─── 3. TAB CONTENT BODY (SCROLLABLE VERTICALLY) ─── -->
-        <div class="flex-1 overflow-y-auto p-4 sm:p-6 space-y-5 text-xs bg-white">
+        <div class="flex-1 min-h-0 overflow-y-auto p-4 sm:p-6 space-y-5 text-xs bg-white">
           
           <!-- ═════════════════════════════════════════════════════════════ -->
           <!-- CASE A: LEGACY WORDPRESS APPLICANT (ARSIP VIEW)               -->
@@ -1539,7 +1539,7 @@ defineExpose({
         </div>
 
         <!-- ─── 4. EXECUTIVE MODAL FOOTER ─── -->
-        <div class="px-6 py-3.5 border-t border-gray-200 bg-gray-50 flex flex-col sm:flex-row items-center justify-between gap-3">
+        <div class="px-6 py-3.5 border-t border-gray-200 bg-gray-50 flex flex-col sm:flex-row items-center justify-between gap-3 shrink-0">
           <div class="flex items-center space-x-2 text-[11px] text-gray-500">
             <span>ID Pelamar: <strong class="font-mono text-gray-800">#{{ application.id }}</strong></span>
             <span>&bull;</span>
