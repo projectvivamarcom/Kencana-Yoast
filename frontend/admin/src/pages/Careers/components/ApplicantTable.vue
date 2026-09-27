@@ -64,6 +64,13 @@ function formatWaUrl(phone: string): string {
   return `https://wa.me/${cleaned}`
 }
 
+function formatStorageUrl(path?: string | null): string {
+  if (!path) return '#'
+  if (path.startsWith('http://') || path.startsWith('https://')) return path
+  const clean = path.replace(/^\/?storage\/?/, '')
+  return `http://127.0.0.1:8080/storage/${clean}`
+}
+
 function getStatusBadge(status: string) {
   switch (status) {
     case 'accepted':
@@ -231,7 +238,7 @@ function getStatusBadge(status: string) {
                   <!-- Unduh CV PDF -->
                   <a 
                     v-if="app.cv_path"
-                    :href="app.cv_path" 
+                    :href="formatStorageUrl(app.cv_path)" 
                     target="_blank"
                     class="p-1.5 text-gray-500 hover:text-blue-600 hover:bg-blue-50 rounded-md transition-colors cursor-pointer"
                     title="Buka Berkas CV PDF"

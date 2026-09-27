@@ -196,7 +196,7 @@ async function handleSendEmail() {
 </script>
 
 <template>
-  <div v-if="isOpen && candidate" class="fixed inset-0 z-50 overflow-y-auto bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
+  <div v-if="isOpen && candidate" class="fixed inset-0 z-[60] overflow-y-auto bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl shadow-2xl border border-gray-200 max-w-2xl w-full flex flex-col overflow-hidden animate-in fade-in zoom-in-95 duration-200 max-h-[92vh]">
       
       <!-- Header -->

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { ref } from 'vue'
 import { 
   Plus, 
   Briefcase, 
@@ -26,6 +27,8 @@ import CloseJobModal from './components/CloseJobModal.vue'
 import ExtendDeadlineModal from './components/ExtendDeadlineModal.vue'
 import CandidateModal from './components/CandidateModal.vue'
 import SendEmailModal from './components/SendEmailModal.vue'
+
+const candidateModalRef = ref<any>(null)
 
 const {
   activeTab,
@@ -72,6 +75,11 @@ const {
   onStatusChanged,
   onEmailSent,
 } = useCareers()
+
+function handleEmailSent(result: any) {
+  onEmailSent()
+  candidateModalRef.value?.reloadEmailLogs?.()
+}
 </script>
 
 <template>
@@ -339,6 +347,7 @@ const {
 
     <!-- 5. Full Candidate Details Modal (7 sections for members or contact+CV for WP) -->
     <CandidateModal 
+      ref="candidateModalRef"
       :is-open="isCandidateModalOpen"
       :candidate-id="selectedCandidateId"
       @close="isCandidateModalOpen = false"
@@ -351,7 +360,7 @@ const {
       :is-open="isEmailModalOpen"
       :candidate="candidateForEmail"
       @close="isEmailModalOpen = false"
-      @sent="onEmailSent"
+      @sent="handleEmailSent"
     />
 
   </div>
