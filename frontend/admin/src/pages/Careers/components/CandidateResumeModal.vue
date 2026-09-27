@@ -24,7 +24,8 @@ import {
   ShieldCheck,
   Clock,
   DollarSign,
-  Check
+  Check,
+  BookmarkCheck
 } from 'lucide-vue-next'
 import type { CareerApplication, CareerProfileDetails } from '../types/career.types'
 
@@ -58,16 +59,43 @@ const appliedLocation = computed(() => {
   return props.application?.job_posting?.location || props.profile?.personal_data?.city || 'Indonesia'
 })
 
+// Normalize and deduplicate SIM badges cleanly
 const cleanSimTypes = computed(() => {
   const raw = props.profile?.personal_data?.sim_types
   if (!raw) return []
-  if (Array.isArray(raw)) return raw.filter(Boolean)
-  try {
-    const parsed = typeof raw === 'string' ? JSON.parse(raw) : raw
-    return Array.isArray(parsed) ? parsed.filter(Boolean) : []
-  } catch {
-    return []
+  let list: string[] = []
+  if (Array.isArray(raw)) {
+    list = raw.filter(Boolean)
+  } else {
+    try {
+      const parsed = typeof raw === 'string' ? JSON.parse(raw) : raw
+      if (Array.isArray(parsed)) list = parsed.filter(Boolean)
+    } catch {
+      list = []
+    }
   }
+  
+  // Format into consistent "SIM X" and remove duplicates
+  const formatted = list.map(item => {
+    const clean = String(item).trim()
+    const code = clean.replace(/^SIM\s*/i, '').toUpperCase()
+    return `SIM ${code}`
+  }).filter(s => s !== 'SIM ')
+
+  return Array.from(new Set(formatted))
+})
+
+// Competencies helpers
+const skillsList = computed(() => {
+  return (props.profile?.competencies || []).filter((c: any) => c.type === 'skill' || c.type === 'software')
+})
+
+const languagesList = computed(() => {
+  return (props.profile?.competencies || []).filter((c: any) => c.type === 'language')
+})
+
+const certificationsList = computed(() => {
+  return (props.profile?.competencies || []).filter((c: any) => c.type === 'certification')
 })
 
 // ─── HELPERS ────────────────────────────────────────────────
@@ -100,15 +128,15 @@ function calculateAge(birthDateStr?: string | null): string {
 }
 
 function calculateBmi(heightCm?: number | null, weightKg?: number | null): string {
-  if (!heightCm || !weightKg) return '-'
+  if (!heightCm || !weightKg) return ''
   const m = heightCm / 100
   const bmi = weightKg / (m * m)
-  if (isNaN(bmi) || bmi <= 0) return '-'
+  if (isNaN(bmi) || bmi <= 0) return ''
   let label = 'Normal'
   if (bmi < 18.5) label = 'Underweight'
   else if (bmi >= 25 && bmi < 30) label = 'Overweight'
   else if (bmi >= 30) label = 'Obesitas'
-  return `${bmi.toFixed(1)} (${label})`
+  return `(BMI: ${bmi.toFixed(1)} - ${label})`
 }
 
 function formatRupiah(amount?: number | string | null): string {
@@ -148,13 +176,13 @@ function getAvailableInLabel(val?: string | null): string {
 
 function getRelationLabel(rel: string): string {
   const map: Record<string, string> = {
-    father: 'Ayah Kandung',
-    mother: 'Ibu Kandung',
-    spouse: 'Suami / Istri',
+    father: 'Ayah',
+    mother: 'Ibu',
+    spouse: 'Pasangan',
     child_1: 'Anak ke-1',
     child_2: 'Anak ke-2',
     child_3: 'Anak ke-3',
-    emergency_contact: 'Kontak Darurat'
+    emergency_contact: 'Darurat'
   }
   return map[rel] || rel
 }
@@ -168,18 +196,21 @@ function handlePrint() {
 <template>
   <div v-if="isOpen && application" class="fixed inset-0 z-50 overflow-y-auto bg-slate-900/80 backdrop-blur-xs flex justify-center p-2 sm:p-4 md:p-6 print:p-0 print:bg-white print:static print:overflow-visible">
     
-    <!-- Modal Container -->
+    <!-- Modal Dialog Shell -->
     <div class="relative w-full max-w-5xl bg-slate-100 rounded-3xl shadow-2xl flex flex-col overflow-hidden my-auto print:shadow-none print:rounded-none print:w-full print:max-w-none print:bg-white print:m-0">
       
       <!-- ─── TOP ACTION BAR (Hidden on Print) ─── -->
       <div class="no-print px-5 py-3.5 bg-slate-900 text-white flex items-center justify-between border-b border-slate-800 shrink-0">
         <div class="flex items-center space-x-3">
-          <div class="w-8 h-8 rounded-xl bg-red-600 flex items-center justify-center text-white shadow-xs font-bold text-sm">
+          <div class="w-8 h-8 rounded-xl bg-red-600 flex items-center justify-center text-white shadow-xs font-bold text-xs">
             CV
           </div>
           <div>
-            <h3 class="text-sm font-bold text-white">Ringkasan Resume Eksekutif Pelamar</h3>
-            <p class="text-[11px] text-slate-400">Format standar A4 siap review dan unduh / cetak PDF</p>
+            <h3 class="text-sm font-bold text-white flex items-center gap-2">
+              <span>Resume Eksekutif Pelamar</span>
+              <span class="text-[10px] px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 font-mono">Standar A4</span>
+            </h3>
+            <p class="text-[11px] text-slate-400">Rangkuman seluruh data terverifikasi siap ditinjau dan dicetak/disimpan ke PDF</p>
           </div>
         </div>
 
@@ -215,22 +246,25 @@ function handlePrint() {
         <!-- ═════════════════════════════════════════════════════════════════════════ -->
         <article 
           id="resume-printable-area" 
-          class="w-full max-w-[210mm] bg-white rounded-2xl shadow-xl border border-slate-200/80 p-6 sm:p-8 md:p-10 text-slate-800 print:border-none print:shadow-none print:rounded-none print:p-0 print:m-0 print:max-w-none text-[11px] leading-relaxed font-sans"
+          class="w-full max-w-[210mm] bg-white rounded-2xl shadow-xl border border-slate-200/80 p-6 sm:p-8 md:p-9 text-slate-800 print:border-none print:shadow-none print:rounded-none print:p-0 print:m-0 print:max-w-none text-[11px] leading-relaxed font-sans overflow-hidden"
         >
           
-          <!-- ─── HEADER RESUME RESMI KENCANA ─── -->
-          <header class="border-b-2 border-slate-900 pb-5 mb-5">
-            <!-- Brand Topbar -->
-            <div class="flex items-center justify-between border-b border-slate-100 pb-3 mb-4">
+          <!-- Decorative Top Accent Bar -->
+          <div class="h-2 w-full bg-gradient-to-r from-red-600 via-rose-600 to-red-700 rounded-t-lg mb-5"></div>
+
+          <!-- ─── 1. HEADER RESUME RESMI ─── -->
+          <header class="border-b border-slate-200 pb-5 mb-5">
+            <!-- Brand Letterhead Topbar -->
+            <div class="flex items-center justify-between pb-3 mb-4 border-b border-slate-100">
               <div class="flex items-center space-x-2.5">
                 <div class="w-3.5 h-3.5 rounded bg-red-600"></div>
                 <div class="tracking-tight">
                   <span class="font-black text-xs text-slate-900 uppercase tracking-wider">PT KENCANA MAJU BERSAMA</span>
-                  <span class="text-[10px] text-slate-500 font-medium ml-2 border-l border-slate-300 pl-2">Portal Rekrutmen &amp; SDM</span>
+                  <span class="text-[10px] text-slate-400 font-medium ml-2 border-l border-slate-200 pl-2">Portal Rekrutmen &amp; SDM</span>
                 </div>
               </div>
               <div class="text-[10px] text-slate-500 font-mono">
-                ID Pelamar: <strong class="text-slate-900">#{{ application.id }}</strong> &bull; {{ formatDateIndo(application.created_at) }}
+                ID Pelamar: <strong class="text-slate-900 font-bold">#{{ application.id }}</strong> &bull; Terdaftar: {{ formatDateIndo(application.created_at) }}
               </div>
             </div>
 
@@ -239,7 +273,7 @@ function handlePrint() {
               
               <!-- Foto Profil Resmi -->
               <div class="shrink-0">
-                <div class="w-24 h-28 sm:w-28 sm:h-32 rounded-xl overflow-hidden border-2 border-slate-200 shadow-sm bg-slate-100 flex items-center justify-center relative">
+                <div class="w-24 h-28 sm:w-28 sm:h-32 rounded-2xl overflow-hidden border-2 border-slate-200 shadow-sm bg-slate-100 flex items-center justify-center relative">
                   <img 
                     v-if="profile?.photo_path" 
                     :src="formatStorageUrl(profile.photo_path)" 
@@ -254,42 +288,41 @@ function handlePrint() {
               </div>
 
               <!-- Main Identity & Meta -->
-              <div class="flex-1 min-w-0 space-y-1.5">
+              <div class="flex-1 min-w-0 space-y-2">
                 <div class="flex flex-wrap items-center gap-2">
-                  <h1 class="text-xl sm:text-2xl font-black text-slate-900 tracking-tight uppercase">
+                  <h1 class="text-xl sm:text-2xl font-black text-slate-900 tracking-tight uppercase break-words">
                     {{ candidateName }}
                   </h1>
-                  <span 
-                    class="px-2 py-0.5 rounded text-[9px] font-bold uppercase tracking-wider bg-emerald-100 text-emerald-800 border border-emerald-300"
-                  >
-                    Profil Terverifikasi
+                  <span class="px-2 py-0.5 rounded-full text-[9px] font-bold uppercase tracking-wider bg-emerald-50 text-emerald-700 border border-emerald-200 flex items-center gap-1">
+                    <ShieldCheck class="w-3 h-3 text-emerald-600" />
+                    <span>Member Terverifikasi</span>
                   </span>
                 </div>
 
                 <!-- Position Applied -->
                 <div class="flex flex-wrap items-center gap-2 text-xs">
                   <span class="text-slate-500 font-medium">Melamar Posisi:</span>
-                  <span class="font-bold text-red-700 bg-red-50 border border-red-200 px-2 py-0.5 rounded text-xs uppercase">
+                  <span class="font-extrabold text-red-700 bg-red-50 border border-red-200 px-2.5 py-0.5 rounded-md text-xs uppercase tracking-wide">
                     {{ appliedPosition }}
                   </span>
                   <span class="text-slate-400">&bull;</span>
-                  <span class="font-medium text-slate-700 flex items-center gap-1">
-                    <MapPin class="w-3 h-3 text-red-600 shrink-0" />
+                  <span class="font-medium text-slate-700 flex items-center gap-1 text-[11px]">
+                    <MapPin class="w-3.5 h-3.5 text-red-500 shrink-0" />
                     {{ appliedLocation }}
                   </span>
                 </div>
 
                 <!-- Quick Contacts Strip -->
-                <div class="pt-2 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[11px] text-slate-600 font-medium">
-                  <span class="flex items-center gap-1.5">
+                <div class="pt-1 flex flex-wrap items-center gap-2 text-[11px] text-slate-600">
+                  <span class="px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-200/80 flex items-center gap-1.5 font-medium text-slate-800">
                     <Phone class="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-                    <strong class="font-mono text-slate-900">{{ candidatePhone }}</strong>
+                    <span class="font-mono font-semibold">{{ candidatePhone }}</span>
                   </span>
-                  <span class="flex items-center gap-1.5">
+                  <span class="px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-200/80 flex items-center gap-1.5 font-medium text-slate-800">
                     <Mail class="w-3.5 h-3.5 text-slate-500 shrink-0" />
                     <span>{{ candidateEmail }}</span>
                   </span>
-                  <span v-if="profile?.personal_data?.address" class="flex items-center gap-1.5 truncate max-w-sm">
+                  <span v-if="profile?.personal_data?.address" class="px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-200/80 flex items-center gap-1.5 font-medium text-slate-700 max-w-sm truncate">
                     <MapPin class="w-3.5 h-3.5 text-red-500 shrink-0" />
                     <span class="truncate">{{ profile.personal_data.city ? `${profile.personal_data.city}, ${profile.personal_data.province || ''}` : profile.personal_data.address }}</span>
                   </span>
@@ -299,120 +332,138 @@ function handlePrint() {
             </div>
           </header>
 
-          <!-- ─── DUA KOLOM RESUME UTAMA ─── -->
+          <!-- ─── 2. DUA KOLOM RESUME UTAMA ─── -->
           <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
             
             <!-- ═══════════════════════════════════════════════════════ -->
-            <!-- ─── KOLOM KIRI / SIDEBAR (4 Kolom / 35%) ────────────── -->
+            <!-- ─── KOLOM KIRI / SIDEBAR (4 Kolom / 33%) ────────────── -->
             <!-- ═══════════════════════════════════════════════════════ -->
-            <aside class="md:col-span-4 space-y-4 pr-0 md:pr-2 border-r-0 md:border-r border-slate-200">
+            <aside class="md:col-span-4 space-y-4 pr-0 md:pr-3 border-r-0 md:border-r border-slate-200">
               
               <!-- 1. DATA PRIBADI & KEPENDUDUKAN -->
               <section class="space-y-2">
-                <h3 class="font-black text-xs text-slate-900 uppercase tracking-wider flex items-center gap-1.5 pb-1 border-b border-slate-200">
-                  <User class="w-3.5 h-3.5 text-red-600" />
-                  <span>Data Pribadi</span>
-                </h3>
+                <div class="flex items-center gap-2 pb-1 border-b border-slate-200">
+                  <div class="w-1.5 h-3.5 bg-red-600 rounded-full"></div>
+                  <h3 class="font-black text-xs text-slate-900 uppercase tracking-wider">
+                    Data Pribadi
+                  </h3>
+                </div>
 
-                <dl class="space-y-1.5 text-[10.5px]">
-                  <div v-if="profile?.personal_data?.nik">
-                    <dt class="text-slate-400 font-medium">NIK</dt>
-                    <dd class="font-mono font-bold text-slate-900 tracking-wider">{{ profile.personal_data.nik }}</dd>
+                <div class="space-y-1.5 text-[10.5px]">
+                  <div v-if="profile?.personal_data?.nik" class="pb-1 border-b border-slate-100">
+                    <div class="text-slate-400 font-medium text-[10px]">Nomor Induk Kependudukan (NIK)</div>
+                    <div class="font-mono font-bold text-slate-900 tracking-wider">{{ profile.personal_data.nik }}</div>
                   </div>
-                  <div>
-                    <dt class="text-slate-400 font-medium">Tempat, Tanggal Lahir</dt>
-                    <dd class="font-semibold text-slate-800">
+
+                  <div class="pb-1 border-b border-slate-100">
+                    <div class="text-slate-400 font-medium text-[10px]">Tempat, Tanggal Lahir</div>
+                    <div class="font-semibold text-slate-800">
                       {{ profile?.personal_data?.birth_place ? `${profile.personal_data.birth_place}, ` : '' }}
                       {{ formatDateIndo(profile?.personal_data?.birth_date) }}
-                      <span v-if="calculateAge(profile?.personal_data?.birth_date)" class="text-red-700 font-bold ml-1">
+                      <span v-if="calculateAge(profile?.personal_data?.birth_date)" class="text-red-700 font-bold ml-0.5">
                         ({{ calculateAge(profile?.personal_data?.birth_date) }})
                       </span>
-                    </dd>
-                  </div>
-                  <div class="grid grid-cols-2 gap-2">
-                    <div>
-                      <dt class="text-slate-400 font-medium">Jenis Kelamin</dt>
-                      <dd class="font-semibold text-slate-800">{{ getGenderLabel(profile?.personal_data?.gender) }}</dd>
-                    </div>
-                    <div>
-                      <dt class="text-slate-400 font-medium">Agama</dt>
-                      <dd class="font-semibold text-slate-800">{{ profile?.personal_data?.religion || '-' }}</dd>
                     </div>
                   </div>
-                  <div class="grid grid-cols-2 gap-2">
+
+                  <div class="grid grid-cols-2 gap-2 pb-1 border-b border-slate-100">
                     <div>
-                      <dt class="text-slate-400 font-medium">Status Nikah</dt>
-                      <dd class="font-semibold text-slate-800">{{ profile?.personal_data?.marital_status || '-' }}</dd>
+                      <div class="text-slate-400 font-medium text-[10px]">Jenis Kelamin</div>
+                      <div class="font-semibold text-slate-800">{{ getGenderLabel(profile?.personal_data?.gender) }}</div>
                     </div>
                     <div>
-                      <dt class="text-slate-400 font-medium">Gol. Darah</dt>
-                      <dd class="font-semibold text-slate-800">{{ profile?.personal_data?.blood_type || '-' }}</dd>
+                      <div class="text-slate-400 font-medium text-[10px]">Agama</div>
+                      <div class="font-semibold text-slate-800">{{ profile?.personal_data?.religion || '-' }}</div>
                     </div>
                   </div>
-                  <div v-if="profile?.personal_data?.height_cm || profile?.personal_data?.weight_kg">
-                    <dt class="text-slate-400 font-medium">Fisik (TB / BB / BMI)</dt>
-                    <dd class="font-semibold text-slate-800">
+
+                  <div class="grid grid-cols-2 gap-2 pb-1 border-b border-slate-100">
+                    <div>
+                      <div class="text-slate-400 font-medium text-[10px]">Status Nikah</div>
+                      <div class="font-semibold text-slate-800">{{ profile?.personal_data?.marital_status || '-' }}</div>
+                    </div>
+                    <div>
+                      <div class="text-slate-400 font-medium text-[10px]">Gol. Darah</div>
+                      <div class="font-semibold text-slate-800">{{ profile?.personal_data?.blood_type || '-' }}</div>
+                    </div>
+                  </div>
+
+                  <div v-if="profile?.personal_data?.height_cm || profile?.personal_data?.weight_kg" class="pb-1 border-b border-slate-100">
+                    <div class="text-slate-400 font-medium text-[10px]">Fisik (TB / BB / BMI)</div>
+                    <div class="font-semibold text-slate-800">
                       {{ profile.personal_data.height_cm || '-' }} cm / {{ profile.personal_data.weight_kg || '-' }} kg 
-                      <span class="text-slate-500 font-normal">({{ calculateBmi(profile.personal_data.height_cm, profile.personal_data.weight_kg) }})</span>
-                    </dd>
+                      <span v-if="calculateBmi(profile.personal_data.height_cm, profile.personal_data.weight_kg)" class="text-slate-500 font-normal ml-0.5">
+                        {{ calculateBmi(profile.personal_data.height_cm, profile.personal_data.weight_kg) }}
+                      </span>
+                    </div>
                   </div>
+
                   <div>
-                    <dt class="text-slate-400 font-medium">Kewarganegaraan</dt>
-                    <dd class="font-semibold text-slate-800">{{ profile?.personal_data?.nationality || 'WNI' }}</dd>
+                    <div class="text-slate-400 font-medium text-[10px]">Kewarganegaraan</div>
+                    <div class="font-semibold text-slate-800">{{ profile?.personal_data?.nationality || 'WNI' }}</div>
                   </div>
-                  <div v-if="cleanSimTypes.length">
-                    <dt class="text-slate-400 font-medium">SIM yang Dimiliki</dt>
-                    <dd class="flex flex-wrap gap-1 mt-0.5">
+
+                  <!-- SIM Chips -->
+                  <div v-if="cleanSimTypes.length" class="pt-1">
+                    <div class="text-slate-400 font-medium text-[10px] mb-1">SIM yang Dimiliki:</div>
+                    <div class="flex flex-wrap gap-1">
                       <span 
                         v-for="s in cleanSimTypes" 
                         :key="s" 
-                        class="px-1.5 py-0.5 bg-red-50 text-red-700 border border-red-200 rounded font-bold text-[10px]"
+                        class="px-2 py-0.5 bg-red-50 text-red-700 border border-red-200 rounded font-bold text-[10px]"
                       >
                         {{ s }}
-                      </span>
-                    </dd>
-                  </div>
-                </dl>
-              </section>
-
-              <!-- 2. KEAHLIAN & KOMPETENSI TEKNIS -->
-              <section v-if="profile?.competencies?.length" class="space-y-2 pt-1">
-                <h3 class="font-black text-xs text-slate-900 uppercase tracking-wider flex items-center gap-1.5 pb-1 border-b border-slate-200">
-                  <Star class="w-3.5 h-3.5 text-amber-500" />
-                  <span>Keahlian &amp; Software</span>
-                </h3>
-
-                <div class="space-y-1.5">
-                  <div 
-                    v-for="(comp, i) in profile.competencies.filter((c: any) => c.type === 'skill' || c.type === 'software')" 
-                    :key="i"
-                    class="space-y-0.5"
-                  >
-                    <div class="flex items-center justify-between text-[10.5px]">
-                      <span class="font-semibold text-slate-800">{{ comp.name }}</span>
-                      <span v-if="comp.level" class="text-amber-500 text-[10px] font-mono">
-                        {{ '★'.repeat(comp.level) }}{{ '☆'.repeat(Math.max(0, 5 - comp.level)) }}
                       </span>
                     </div>
                   </div>
                 </div>
               </section>
 
-              <!-- 3. KEMAMPUAN BAHASA -->
-              <section v-if="profile?.competencies?.some((c: any) => c.type === 'language')" class="space-y-2 pt-1">
-                <h3 class="font-black text-xs text-slate-900 uppercase tracking-wider flex items-center gap-1.5 pb-1 border-b border-slate-200">
-                  <Globe class="w-3.5 h-3.5 text-blue-600" />
-                  <span>Penguasaan Bahasa</span>
-                </h3>
+              <!-- 2. KEAHLIAN & SOFTWARE (Rating Dots) -->
+              <section v-if="skillsList.length" class="space-y-2 pt-1">
+                <div class="flex items-center gap-2 pb-1 border-b border-slate-200">
+                  <div class="w-1.5 h-3.5 bg-amber-500 rounded-full"></div>
+                  <h3 class="font-black text-xs text-slate-900 uppercase tracking-wider">
+                    Keahlian &amp; Software
+                  </h3>
+                </div>
 
-                <div class="space-y-1 text-[10.5px]">
+                <div class="space-y-1.5 text-[10.5px]">
                   <div 
-                    v-for="(lang, i) in profile.competencies.filter((c: any) => c.type === 'language')" 
+                    v-for="(comp, i) in skillsList" 
                     :key="i"
                     class="flex items-center justify-between py-0.5 border-b border-slate-100 last:border-none"
                   >
+                    <span class="font-semibold text-slate-800 truncate pr-2">{{ comp.name }}</span>
+                    <div v-if="comp.level" class="flex items-center space-x-1 shrink-0" :title="`Tingkat ${comp.level} dari 5`">
+                      <span 
+                        v-for="dot in 5" 
+                        :key="dot"
+                        class="w-1.5 h-1.5 rounded-full"
+                        :class="dot <= comp.level ? 'bg-red-600' : 'bg-slate-200'"
+                      ></span>
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              <!-- 3. PENGUASAAN BAHASA -->
+              <section v-if="languagesList.length" class="space-y-2 pt-1">
+                <div class="flex items-center gap-2 pb-1 border-b border-slate-200">
+                  <div class="w-1.5 h-3.5 bg-blue-600 rounded-full"></div>
+                  <h3 class="font-black text-xs text-slate-900 uppercase tracking-wider">
+                    Penguasaan Bahasa
+                  </h3>
+                </div>
+
+                <div class="space-y-1 text-[10.5px]">
+                  <div 
+                    v-for="(lang, i) in languagesList" 
+                    :key="i"
+                    class="flex items-center justify-between py-1 border-b border-slate-100 last:border-none"
+                  >
                     <span class="font-semibold text-slate-800">{{ lang.name }}</span>
-                    <span class="text-[10px] text-slate-600 capitalize">
+                    <span class="text-[9.5px] px-1.5 py-0.2 bg-blue-50 text-blue-700 border border-blue-200 rounded font-semibold capitalize">
                       {{ lang.speaking_level || 'Aktif' }}
                     </span>
                   </div>
@@ -421,26 +472,28 @@ function handlePrint() {
 
               <!-- 4. KONTAK DARURAT & KELUARGA -->
               <section v-if="profile?.families?.length" class="space-y-2 pt-1">
-                <h3 class="font-black text-xs text-slate-900 uppercase tracking-wider flex items-center gap-1.5 pb-1 border-b border-slate-200">
-                  <Users class="w-3.5 h-3.5 text-emerald-600" />
-                  <span>Kontak Darurat / Keluarga</span>
-                </h3>
+                <div class="flex items-center gap-2 pb-1 border-b border-slate-200">
+                  <div class="w-1.5 h-3.5 bg-emerald-600 rounded-full"></div>
+                  <h3 class="font-black text-xs text-slate-900 uppercase tracking-wider">
+                    Kontak Darurat / Keluarga
+                  </h3>
+                </div>
 
                 <div class="space-y-1.5 text-[10.5px]">
                   <div 
                     v-for="(fam, i) in profile.families" 
                     :key="i"
-                    class="p-1.5 bg-slate-50 rounded border border-slate-100 space-y-0.5"
+                    class="p-2 bg-slate-50/80 rounded-lg border border-slate-200/70 space-y-0.5 break-inside-avoid"
                   >
                     <div class="flex items-center justify-between">
-                      <span class="font-bold text-slate-900">{{ fam.name }}</span>
-                      <span class="text-[9.5px] px-1 py-0.2 rounded bg-slate-200 font-semibold text-slate-700">
+                      <span class="font-bold text-slate-900 truncate pr-1">{{ fam.name }}</span>
+                      <span class="text-[9px] px-1.5 py-0.2 rounded bg-slate-200 font-semibold text-slate-700 shrink-0">
                         {{ getRelationLabel(fam.relation) }}
                       </span>
                     </div>
-                    <div class="text-[10px] text-slate-500 flex items-center justify-between">
-                      <span>{{ fam.occupation || '-' }}</span>
-                      <span v-if="fam.phone" class="font-mono font-medium text-slate-800">{{ fam.phone }}</span>
+                    <div class="text-[10px] text-slate-500 flex items-center justify-between pt-0.5">
+                      <span class="truncate">{{ fam.occupation || '-' }}</span>
+                      <span v-if="fam.phone" class="font-mono font-medium text-slate-900 shrink-0">{{ fam.phone }}</span>
                     </div>
                   </div>
                 </div>
@@ -448,59 +501,63 @@ function handlePrint() {
 
               <!-- 5. PREFERENSI KERJA & KESIAPAN -->
               <section v-if="profile?.additional_info" class="space-y-2 pt-1">
-                <h3 class="font-black text-xs text-slate-900 uppercase tracking-wider flex items-center gap-1.5 pb-1 border-b border-slate-200">
-                  <Clock class="w-3.5 h-3.5 text-indigo-600" />
-                  <span>Kesiapan Kerja</span>
-                </h3>
+                <div class="flex items-center gap-2 pb-1 border-b border-slate-200">
+                  <div class="w-1.5 h-3.5 bg-indigo-600 rounded-full"></div>
+                  <h3 class="font-black text-xs text-slate-900 uppercase tracking-wider">
+                    Kesiapan Kerja
+                  </h3>
+                </div>
 
-                <dl class="space-y-1 text-[10px]">
-                  <div class="flex items-center justify-between">
-                    <dt class="text-slate-400">Siap Bergabung:</dt>
-                    <dd class="font-bold text-slate-800">{{ getAvailableInLabel(profile.additional_info.available_in) }}</dd>
+                <div class="space-y-1 text-[10px]">
+                  <div class="flex items-center justify-between py-0.5 border-b border-slate-100">
+                    <span class="text-slate-400">Siap Bergabung:</span>
+                    <strong class="font-bold text-slate-800">{{ getAvailableInLabel(profile.additional_info.available_in) }}</strong>
                   </div>
-                  <div v-if="profile.additional_info.expected_salary" class="flex items-center justify-between">
-                    <dt class="text-slate-400">Gaji Diharapkan:</dt>
-                    <dd class="font-bold text-red-700">{{ formatRupiah(profile.additional_info.expected_salary) }}</dd>
+                  <div v-if="profile.additional_info.expected_salary" class="flex items-center justify-between py-0.5 border-b border-slate-100">
+                    <span class="text-slate-400">Gaji Diharapkan:</span>
+                    <strong class="font-bold text-red-700 font-mono">{{ formatRupiah(profile.additional_info.expected_salary) }}</strong>
                   </div>
-                  <div class="flex items-center justify-between">
-                    <dt class="text-slate-400">Sedia Dinas / Relokasi:</dt>
-                    <dd class="font-semibold text-slate-800">{{ profile.additional_info.willing_relocate ? 'Ya, Bersedia' : 'Tidak' }}</dd>
+                  <div class="flex items-center justify-between py-0.5 border-b border-slate-100">
+                    <span class="text-slate-400">Sedia Dinas/Relokasi:</span>
+                    <span class="font-semibold text-slate-800">{{ profile.additional_info.willing_relocate ? 'Ya, Bersedia' : 'Tidak' }}</span>
                   </div>
-                  <div class="flex items-center justify-between">
-                    <dt class="text-slate-400">Sedia Kerja Shift / Lembur:</dt>
-                    <dd class="font-semibold text-slate-800">
+                  <div class="flex items-center justify-between py-0.5 border-b border-slate-100">
+                    <span class="text-slate-400">Sedia Shift/Lembur:</span>
+                    <span class="font-semibold text-slate-800">
                       {{ (profile.additional_info.willing_shift || profile.additional_info.willing_overtime) ? 'Ya, Bersedia' : 'Tidak' }}
-                    </dd>
+                    </span>
                   </div>
-                  <div v-if="profile.additional_info.info_source" class="flex items-center justify-between">
-                    <dt class="text-slate-400">Sumber Info:</dt>
-                    <dd class="font-medium text-slate-700 capitalize">{{ profile.additional_info.info_source }}</dd>
+                  <div v-if="profile.additional_info.info_source" class="flex items-center justify-between py-0.5">
+                    <span class="text-slate-400">Sumber Informasi:</span>
+                    <span class="font-medium text-slate-700 capitalize">{{ profile.additional_info.info_source }}</span>
                   </div>
-                </dl>
+                </div>
               </section>
 
               <!-- 6. SKRINING KESEHATAN SINGKAT -->
               <section v-if="profile?.health_screening" class="space-y-1.5 pt-1">
-                <h3 class="font-black text-xs text-slate-900 uppercase tracking-wider flex items-center gap-1.5 pb-1 border-b border-slate-200">
-                  <HeartPulse class="w-3.5 h-3.5 text-rose-600" />
-                  <span>Kondisi Kesehatan</span>
-                </h3>
+                <div class="flex items-center gap-2 pb-1 border-b border-slate-200">
+                  <div class="w-1.5 h-3.5 bg-rose-600 rounded-full"></div>
+                  <h3 class="font-black text-xs text-slate-900 uppercase tracking-wider">
+                    Kondisi Kesehatan
+                  </h3>
+                </div>
 
                 <div class="text-[10px] space-y-1 text-slate-600">
-                  <div class="flex items-center gap-1.5 text-emerald-700 font-semibold">
+                  <div class="flex items-center gap-1.5 text-emerald-700 font-semibold bg-emerald-50/70 p-1.5 rounded border border-emerald-100">
                     <CheckCircle2 class="w-3.5 h-3.5 shrink-0" />
-                    <span>Deklarasi Bebas Penyakit Kronis Utama</span>
+                    <span>Deklarasi Bebas Penyakit Kronis</span>
                   </div>
-                  <div class="flex items-center justify-between text-slate-700">
+                  <div class="flex items-center justify-between text-slate-700 px-1">
                     <span>Penglihatan / Kacamata:</span>
                     <span class="font-medium">{{ profile.health_screening.uses_glasses ? 'Pakai Kacamata' : 'Normal' }}</span>
                   </div>
-                  <div class="flex items-center justify-between text-slate-700">
+                  <div class="flex items-center justify-between text-slate-700 px-1">
                     <span>Buta Warna:</span>
                     <span class="font-medium">{{ profile.health_screening.color_blind ? 'Ya' : 'Tidak' }}</span>
                   </div>
-                  <p v-if="profile.health_screening.treatment_notes" class="text-[9.5px] italic text-slate-500 pt-0.5">
-                    Catatan: {{ profile.health_screening.treatment_notes }}
+                  <p v-if="profile.health_screening.treatment_notes" class="text-[9.5px] italic text-slate-500 pt-0.5 px-1 break-words">
+                    Catatan Medis: {{ profile.health_screening.treatment_notes }}
                   </p>
                 </div>
               </section>
@@ -508,136 +565,160 @@ function handlePrint() {
             </aside>
 
             <!-- ═══════════════════════════════════════════════════════ -->
-            <!-- ─── KOLOM KANAN / BODY UTAMA (8 Kolom / 65%) ────────── -->
+            <!-- ─── KOLOM KANAN / BODY UTAMA (8 Kolom / 67%) ────────── -->
             <!-- ═══════════════════════════════════════════════════════ -->
-            <main class="md:col-span-8 space-y-5">
+            <main class="md:col-span-8 space-y-5 min-w-0">
               
-              <!-- 1. TENTANG SAYA / BIO RINGKAS -->
-              <section v-if="profile?.personal_data?.description || application.bio" class="space-y-1.5">
-                <h2 class="font-black text-xs text-slate-900 uppercase tracking-wider flex items-center gap-1.5 pb-1 border-b-2 border-red-600">
-                  <FileText class="w-4 h-4 text-red-600" />
-                  <span>Ringkasan Profil &amp; Motivasi</span>
-                </h2>
-                <p class="text-[11px] text-slate-700 leading-relaxed whitespace-pre-line text-justify">
+              <!-- 1. TENTANG SAYA / BIO RINGKAS (RAPUH DARI OVERFLOW) -->
+              <section v-if="profile?.personal_data?.description || application.bio" class="space-y-2">
+                <div class="flex items-center justify-between pb-1.5 border-b-2 border-red-600">
+                  <div class="flex items-center space-x-2">
+                    <FileText class="w-4 h-4 text-red-600" />
+                    <h2 class="font-black text-xs text-slate-900 uppercase tracking-wider">
+                      Ringkasan Profil &amp; Motivasi
+                    </h2>
+                  </div>
+                </div>
+                
+                <!-- Anti-overflow Container -->
+                <div class="p-3.5 rounded-xl bg-slate-50/80 border border-slate-200/80 text-[11px] text-slate-700 leading-relaxed break-words break-all whitespace-pre-line text-justify shadow-2xs">
                   {{ profile?.personal_data?.description || application.bio }}
-                </p>
+                </div>
               </section>
 
               <!-- 2. RIWAYAT PENGALAMAN KERJA & ORGANISASI -->
               <section class="space-y-3">
-                <h2 class="font-black text-xs text-slate-900 uppercase tracking-wider flex items-center gap-1.5 pb-1 border-b-2 border-red-600">
-                  <Briefcase class="w-4 h-4 text-red-600" />
-                  <span>Pengalaman Kerja &amp; Organisasi</span>
-                </h2>
+                <div class="flex items-center justify-between pb-1.5 border-b-2 border-red-600">
+                  <div class="flex items-center space-x-2">
+                    <Briefcase class="w-4 h-4 text-red-600" />
+                    <h2 class="font-black text-xs text-slate-900 uppercase tracking-wider">
+                      Pengalaman Kerja &amp; Organisasi
+                    </h2>
+                  </div>
+                  <span v-if="profile?.experiences?.length" class="text-[10px] text-slate-400 font-medium">
+                    {{ profile.experiences.length }} Posisi
+                  </span>
+                </div>
 
-                <div v-if="profile?.experiences?.length" class="space-y-3 relative border-l-2 border-slate-200 ml-2 pl-4">
+                <div v-if="profile?.experiences?.length" class="space-y-2.5">
                   <div 
                     v-for="(exp, i) in profile.experiences" 
                     :key="i"
-                    class="space-y-1 relative group break-inside-avoid"
+                    class="p-3.5 rounded-xl bg-slate-50/80 border border-slate-200/90 space-y-1.5 break-inside-avoid shadow-2xs"
                   >
-                    <!-- Dot Marker -->
-                    <span class="absolute -left-[21px] top-1 w-2.5 h-2.5 rounded-full bg-red-600 ring-4 ring-white"></span>
-                    
-                    <div class="flex flex-wrap items-baseline justify-between gap-1">
+                    <!-- Header Posisi & Tanggal -->
+                    <div class="flex flex-wrap items-baseline justify-between gap-1.5">
                       <h4 class="font-bold text-slate-900 text-xs">
                         {{ exp.position }}
                       </h4>
-                      <span class="text-[10px] font-mono font-semibold text-red-700 bg-red-50 px-2 py-0.2 rounded border border-red-100">
+                      <span class="text-[10px] font-mono font-bold text-red-700 bg-red-50 border border-red-200/80 px-2 py-0.5 rounded-full shrink-0">
                         {{ formatDateIndo(exp.start_date) }} &mdash; {{ exp.is_current ? 'Sekarang' : formatDateIndo(exp.end_date) }}
                       </span>
                     </div>
 
-                    <div class="flex flex-wrap items-center gap-2 text-[11px] text-slate-600 font-medium">
-                      <span class="text-slate-900 font-semibold">{{ exp.company_name }}</span>
-                      <span v-if="exp.employment_type" class="text-[10px] text-slate-500 capitalize">&bull; {{ exp.employment_type }}</span>
-                      <span v-if="exp.last_salary" class="text-[10px] text-slate-500">&bull; Gaji: {{ formatRupiah(exp.last_salary) }}</span>
+                    <!-- Perusahaan & Tipe Kerja -->
+                    <div class="flex flex-wrap items-center gap-2 text-[10.5px] text-slate-600 font-medium">
+                      <span class="text-slate-900 font-bold flex items-center gap-1">
+                        <Building2 class="w-3 h-3 text-red-600" />
+                        {{ exp.company_name }}
+                      </span>
+                      <span v-if="exp.employment_type" class="px-1.5 py-0.2 bg-white rounded border border-slate-200 text-[9.5px] capitalize">{{ exp.employment_type }}</span>
+                      <span v-if="exp.last_salary" class="text-slate-500 font-mono">&bull; Gaji: {{ formatRupiah(exp.last_salary) }}</span>
                     </div>
 
-                    <p v-if="exp.description" class="text-[10.5px] text-slate-600 whitespace-pre-line leading-relaxed text-justify pt-0.5">
+                    <!-- Jobdesk Description (Anti-overflow) -->
+                    <p v-if="exp.description" class="text-[10.5px] text-slate-700 whitespace-pre-line leading-relaxed break-words break-all text-justify pt-0.5">
                       {{ exp.description }}
                     </p>
 
-                    <div v-if="exp.leave_reason" class="text-[10px] text-slate-500 italic">
+                    <!-- Alasan Berhenti -->
+                    <div v-if="exp.leave_reason" class="text-[10px] text-slate-500 italic bg-white/70 px-2.5 py-1 rounded border border-slate-100 break-words">
                       Alasan berhenti: {{ exp.leave_reason }}
                     </div>
 
-                    <div v-if="exp.reference?.name" class="text-[10px] text-slate-600 bg-slate-50 p-1.5 rounded border border-slate-100 mt-1">
-                      <strong>Referensi:</strong> {{ exp.reference.name }} ({{ exp.reference.position || 'Atasan' }} - {{ exp.reference.phone || '-' }})
+                    <!-- Kontak Referensi -->
+                    <div v-if="exp.reference?.name" class="text-[10px] text-slate-700 bg-emerald-50/70 border border-emerald-200/80 p-2 rounded-lg flex items-center gap-1.5 break-words">
+                      <span class="w-1.5 h-1.5 rounded-full bg-emerald-600 shrink-0"></span>
+                      <span><strong>Referensi:</strong> {{ exp.reference.name }} ({{ exp.reference.position || 'Atasan' }} &bull; <strong class="font-mono text-slate-900">{{ exp.reference.phone || '-' }}</strong>)</span>
                     </div>
                   </div>
                 </div>
 
-                <div v-else class="p-3 bg-slate-50 rounded-lg text-slate-500 italic text-[11px]">
+                <div v-else class="p-3.5 bg-slate-50 rounded-xl border border-dashed border-slate-200 text-slate-500 italic text-[11px] text-center">
                   Fresh Graduate / Belum memiliki riwayat pengalaman kerja formal.
                 </div>
               </section>
 
               <!-- 3. RIWAYAT PENDIDIKAN FORMAL -->
               <section class="space-y-3">
-                <h2 class="font-black text-xs text-slate-900 uppercase tracking-wider flex items-center gap-1.5 pb-1 border-b-2 border-red-600">
-                  <GraduationCap class="w-4 h-4 text-red-600" />
-                  <span>Riwayat Pendidikan Formal</span>
-                </h2>
+                <div class="flex items-center justify-between pb-1.5 border-b-2 border-red-600">
+                  <div class="flex items-center space-x-2">
+                    <GraduationCap class="w-4 h-4 text-red-600" />
+                    <h2 class="font-black text-xs text-slate-900 uppercase tracking-wider">
+                      Riwayat Pendidikan Formal
+                    </h2>
+                  </div>
+                </div>
 
-                <div v-if="profile?.educations?.length" class="space-y-2.5 relative border-l-2 border-slate-200 ml-2 pl-4">
+                <div v-if="profile?.educations?.length" class="space-y-2">
                   <div 
                     v-for="(edu, i) in profile.educations" 
                     :key="i"
-                    class="space-y-0.5 relative break-inside-avoid"
+                    class="p-3 rounded-xl bg-slate-50/80 border border-slate-200/90 space-y-1 break-inside-avoid shadow-2xs"
                   >
-                    <!-- Dot Marker -->
-                    <span class="absolute -left-[21px] top-1 w-2.5 h-2.5 rounded-full bg-slate-800 ring-4 ring-white"></span>
-
-                    <div class="flex flex-wrap items-baseline justify-between gap-1">
-                      <h4 class="font-bold text-slate-900 text-xs">
-                        <span class="text-red-700 font-extrabold mr-1">{{ edu.level }}</span>
-                        <span>{{ edu.institution_name }}</span>
+                    <div class="flex flex-wrap items-baseline justify-between gap-1.5">
+                      <h4 class="font-bold text-slate-900 text-xs flex items-center gap-1.5">
+                        <span class="px-1.5 py-0.5 rounded bg-red-600 text-white font-extrabold text-[9px] uppercase tracking-wider">{{ edu.level }}</span>
+                        <span class="break-words">{{ edu.institution_name }}</span>
                       </h4>
-                      <span class="text-[10px] font-mono text-slate-500">
+                      <span class="text-[10px] font-mono text-slate-500 font-medium shrink-0">
                         {{ edu.start_year }} &mdash; {{ edu.is_current ? 'Sekarang' : (edu.end_year || 'Selesai') }}
                       </span>
                     </div>
 
-                    <div class="flex flex-wrap items-center gap-2 text-[10.5px] text-slate-600">
-                      <span v-if="edu.major" class="font-medium text-slate-800">Jurusan: {{ edu.major }}</span>
-                      <span v-if="edu.gpa" class="font-bold text-slate-900 bg-slate-100 px-1.5 py-0.2 rounded text-[10px]">
+                    <div class="flex flex-wrap items-center gap-2 text-[10.5px]">
+                      <span v-if="edu.major" class="font-medium text-slate-800">Jurusan: <strong>{{ edu.major }}</strong></span>
+                      <span v-if="edu.gpa" class="font-bold text-emerald-800 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded font-mono text-[10px]">
                         IPK: {{ edu.gpa }} {{ edu.gpa_max ? `/ ${edu.gpa_max}` : '' }}
                       </span>
                     </div>
 
-                    <p v-if="edu.achievement" class="text-[10px] text-slate-500 italic">
-                      Prestasi / Skripsi: {{ edu.achievement }}
+                    <p v-if="edu.achievement" class="text-[10px] text-slate-600 italic pt-0.5 break-words">
+                      Prestasi / Tugas Akhir: {{ edu.achievement }}
                     </p>
                   </div>
                 </div>
 
-                <div v-else class="p-3 bg-slate-50 rounded-lg text-slate-500 italic text-[11px]">
+                <div v-else class="p-3 bg-slate-50 rounded-xl border border-dashed border-slate-200 text-slate-500 italic text-[11px] text-center">
                   Data riwayat pendidikan belum ditambahkan.
                 </div>
               </section>
 
               <!-- 4. SERTIFIKASI & PELATIHAN RESMI -->
-              <section v-if="profile?.competencies?.some((c: any) => c.type === 'certification')" class="space-y-2.5">
-                <h2 class="font-black text-xs text-slate-900 uppercase tracking-wider flex items-center gap-1.5 pb-1 border-b-2 border-red-600">
-                  <Award class="w-4 h-4 text-red-600" />
-                  <span>Sertifikasi &amp; Lisensi Keahlian</span>
-                </h2>
+              <section v-if="certificationsList.length" class="space-y-2">
+                <div class="flex items-center justify-between pb-1.5 border-b-2 border-red-600">
+                  <div class="flex items-center space-x-2">
+                    <Award class="w-4 h-4 text-red-600" />
+                    <h2 class="font-black text-xs text-slate-900 uppercase tracking-wider">
+                      Sertifikasi &amp; Lisensi Keahlian
+                    </h2>
+                  </div>
+                </div>
 
                 <div class="space-y-1.5">
                   <div 
-                    v-for="(cert, i) in profile.competencies.filter((c: any) => c.type === 'certification')" 
+                    v-for="(cert, i) in certificationsList" 
                     :key="i"
-                    class="p-2 bg-slate-50 rounded-lg border border-slate-200/80 flex items-start justify-between gap-2 break-inside-avoid"
+                    class="p-2.5 bg-slate-50/80 rounded-xl border border-slate-200/90 flex items-start justify-between gap-2 break-inside-avoid shadow-2xs"
                   >
                     <div>
                       <h4 class="font-bold text-slate-900 text-xs">{{ cert.name }}</h4>
                       <p class="text-[10px] text-slate-600">
-                        Penerbit: <span class="font-medium">{{ cert.issuer || '-' }}</span>
-                        <span v-if="cert.certificate_no" class="ml-2 font-mono">No: {{ cert.certificate_no }}</span>
+                        Penerbit: <strong class="text-slate-800">{{ cert.issuer || '-' }}</strong>
+                        <span v-if="cert.certificate_no" class="ml-2 font-mono text-slate-500">No: {{ cert.certificate_no }}</span>
                       </p>
                     </div>
-                    <span v-if="cert.issued_date" class="text-[10px] font-mono text-slate-500 shrink-0">
+                    <span v-if="cert.issued_date" class="text-[10px] font-mono text-slate-500 shrink-0 font-medium">
                       {{ formatDateIndo(cert.issued_date) }}
                     </span>
                   </div>
@@ -646,19 +727,21 @@ function handlePrint() {
 
               <!-- 5. DOKUMEN ASLI KANDIDAT -->
               <section v-if="application.cv_path || profile?.additional_info?.ijazah_path" class="space-y-1.5 pt-1">
-                <h2 class="font-black text-xs text-slate-900 uppercase tracking-wider flex items-center gap-1.5 pb-1 border-b border-slate-200">
-                  <FileText class="w-3.5 h-3.5 text-slate-500" />
-                  <span>Berkas Dokumen Lampiran</span>
-                </h2>
+                <div class="flex items-center gap-1.5 pb-1 border-b border-slate-200">
+                  <FileText class="w-3.5 h-3.5 text-slate-400" />
+                  <h3 class="font-bold text-[10.5px] text-slate-700 uppercase tracking-wider">
+                    Berkas Lampiran Resmi Pelamar
+                  </h3>
+                </div>
 
-                <div class="grid grid-cols-2 gap-2 text-[10px]">
-                  <div class="p-2 rounded bg-slate-50 border border-slate-200 flex items-center gap-1.5">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[10px]">
+                  <div class="p-2 rounded-lg bg-slate-50 border border-slate-200 flex items-center gap-1.5">
                     <Check class="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-                    <span class="truncate">CV Asli Terlampir: <strong>{{ application.cv_filename || 'Dokumen CV' }}</strong></span>
+                    <span class="truncate">CV Asli: <strong class="text-slate-800">{{ application.cv_filename || 'Dokumen CV' }}</strong></span>
                   </div>
-                  <div v-if="profile?.additional_info?.ijazah_path" class="p-2 rounded bg-slate-50 border border-slate-200 flex items-center gap-1.5">
+                  <div v-if="profile?.additional_info?.ijazah_path" class="p-2 rounded-lg bg-slate-50 border border-slate-200 flex items-center gap-1.5">
                     <Check class="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-                    <span class="truncate">Ijazah Terlampir: <strong>{{ profile.additional_info.ijazah_filename || 'Ijazah & Transkrip' }}</strong></span>
+                    <span class="truncate">Ijazah: <strong class="text-slate-800">{{ profile.additional_info.ijazah_filename || 'Ijazah & Transkrip' }}</strong></span>
                   </div>
                 </div>
               </section>
@@ -667,7 +750,7 @@ function handlePrint() {
 
           </div>
 
-          <!-- ─── FOOTER VERIFIKASI RESMI KENCANA ─── -->
+          <!-- ─── 3. FOOTER VERIFIKASI RESMI KENCANA ─── -->
           <footer class="mt-8 pt-4 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between text-[9.5px] text-slate-400 gap-2">
             <div class="flex items-center gap-2">
               <span class="w-2 h-2 rounded-full bg-red-600"></span>
@@ -692,7 +775,7 @@ function handlePrint() {
           <button 
             type="button" 
             @click="handlePrint"
-            class="px-4 py-2 bg-red-600 hover:bg-red-700 text-white font-bold rounded-xl text-xs flex items-center space-x-1.5 cursor-pointer shadow-xs transition-colors"
+            class="px-4 py-2 bg-red-600 hover:bg-red-700 text-white font-bold rounded-xl text-xs flex items-center space-x-1.5 cursor-pointer shadow-xs transition-colors hover:shadow-md"
           >
             <Download class="w-3.5 h-3.5" />
             <span>Unduh / Simpan sebagai PDF</span>
