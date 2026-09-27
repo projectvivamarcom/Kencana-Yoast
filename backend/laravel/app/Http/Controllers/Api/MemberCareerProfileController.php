@@ -51,6 +51,18 @@ class MemberCareerProfileController extends Controller
             ]);
         }
 
+        $profile->recalculateCompletion();
+        $profile->refresh();
+        $profile->loadMissing([
+            'personalData',
+            'educations',
+            'experiences',
+            'competencies',
+            'families',
+            'healthScreening',
+            'additionalInfo',
+        ]);
+
         return response()->json([
             'status' => 'success',
             'data'   => $this->formatProfile($profile),
@@ -130,7 +142,11 @@ class MemberCareerProfileController extends Controller
     public function uploadPhoto(Request $request): JsonResponse
     {
         $request->validate([
-            'photo' => ['required', 'image', 'mimes:jpg,jpeg,png', 'max:2048'],
+            'photo' => ['required', 'image', 'mimes:jpg,jpeg,png', 'max:500'],
+        ], [
+            'photo.max' => 'Ukuran file foto maksimal 500 KB.',
+            'photo.mimes' => 'Format file foto harus berupa JPG, JPEG, atau PNG.',
+            'photo.image' => 'File yang diunggah harus berupa gambar.',
         ]);
 
         $profile = $this->ensureProfile($request->user());
@@ -142,6 +158,7 @@ class MemberCareerProfileController extends Controller
 
         $path = $request->file('photo')->store('career/photos', 'public');
         $profile->update(['photo_path' => '/storage/' . $path]);
+        $profile->recalculateCompletion();
 
         $fullUrl = url($profile->photo_path);
 
@@ -159,6 +176,7 @@ class MemberCareerProfileController extends Controller
         if ($profile->photo_path) {
             Storage::disk('public')->delete(str_replace('/storage/', '', $profile->photo_path));
             $profile->update(['photo_path' => null]);
+            $profile->recalculateCompletion();
         }
 
         return response()->json([

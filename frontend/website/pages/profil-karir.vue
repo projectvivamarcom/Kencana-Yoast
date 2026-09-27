@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { ref, computed, onMounted, watch } from 'vue'
 import {
-  Camera, Upload, FileText, Check, Plus, Pencil, Trash2, X,
-  ChevronRight, ChevronLeft, ArrowRight, AlertCircle, Info,
+  Camera, Upload, FileText, Check, Plus, Pencil, Trash2, X, Move,
+  ChevronRight, ChevronLeft, ChevronDown, ArrowRight, AlertCircle, Info,
   ExternalLink, RefreshCw, Eye, Sparkles, User, GraduationCap,
   Briefcase, Award, Users, HeartPulse, ClipboardCheck
 } from 'lucide-vue-next'
@@ -52,11 +52,16 @@ const sectionList: SectionItem[] = [
 
 const activeSection = ref('personal')
 const currentIndex = computed(() => sectionList.findIndex(s => s.key === activeSection.value))
-const sectionDone = (flag: string) => !!(profile.value?.sections as any)?.[flag]
+const sectionDone = (flag: string) => {
+  if (flag === 'personal_done') {
+    return !!(profile.value?.sections as any)?.personal_done && !!profile.value?.photo_path
+  }
+  return !!(profile.value?.sections as any)?.[flag]
+}
 
 const completedSectionsCount = computed(() => {
   if (!profile.value?.sections) return 0
-  return sectionList.filter(s => !!(profile.value?.sections as any)?.[s.flag]).length
+  return sectionList.filter(s => sectionDone(s.flag)).length
 })
 
 // ── Incomplete Modal State ────────────────────────────────
@@ -124,17 +129,27 @@ watch(() => profile.value?.photo_path, () => {
 const onPhotoChange = async (e: Event) => {
   const file = (e.target as HTMLInputElement).files?.[0]
   if (!file) return
-  if (file.size > 2 * 1024 * 1024) {
-    showToast('warning', 'Ukuran foto maksimal 2MB.')
+  if (!['image/jpeg', 'image/png', 'image/jpg'].includes(file.type)) {
+    showToast('error', 'Format foto harus berupa JPG, JPEG, atau PNG.')
     return
   }
+  // Maksimal 500 KB sesuai permintaan user
+  if (file.size > 500 * 1024) {
+    showToast('warning', 'Ukuran foto maksimal 500 KB.')
+    return
+  }
+
   isUploadingPhoto.value = true
   try {
     photoLoadError.value = false
-    await uploadPhoto(file)
-    showToast('success', 'Foto profil berhasil diperbarui.')
+    const res = await uploadPhoto(file)
+    if (res?.status === 'success' || res?.photo_path) {
+      showToast('success', 'Foto profil berhasil diunggah.')
+    } else {
+      showToast('error', 'Gagal mengunggah foto.')
+    }
   } catch (err: any) {
-    showToast('error', err?.data?.message || 'Gagal upload foto. Pastikan format JPG/PNG dan ukuran < 2MB.')
+    showToast('error', err?.data?.message || 'Gagal mengunggah foto. Pastikan format JPG/PNG dan ukuran maksimal 500 KB.')
   } finally {
     isUploadingPhoto.value = false
     if (photoInputRef.value) photoInputRef.value.value = ''
@@ -884,17 +899,49 @@ const onSaveAddl = async () => {
 }
 
 // ── Step Navigation Controller ────────────────────────────
+const isMobileSectionMenuOpen = ref(true)
+
+const scrollToFormOnMobile = () => {
+  if (typeof window !== 'undefined' && window.innerWidth < 1024) {
+    const el = document.getElementById('form-section-content')
+    if (el) {
+      const yOffset = -72 // leave space for top fixed navbar
+      const y = el.getBoundingClientRect().top + window.pageYOffset + yOffset
+      window.scrollTo({ top: y, behavior: 'smooth' })
+      return true
+    }
+  }
+  return false
+}
+
+const selectSection = (key: SectionKey) => {
+  activeSection.value = key
+  if (typeof window !== 'undefined') {
+    if (!scrollToFormOnMobile()) {
+      window.scrollTo({ top: 0, behavior: 'smooth' })
+    }
+  }
+}
+
 const goToNextSection = () => {
   if (currentIndex.value < sectionList.length - 1) {
     activeSection.value = sectionList[currentIndex.value + 1].key
-    window.scrollTo({ top: 0, behavior: 'smooth' })
+    if (typeof window !== 'undefined') {
+      if (!scrollToFormOnMobile()) {
+        window.scrollTo({ top: 0, behavior: 'smooth' })
+      }
+    }
   }
 }
 
 const goToPrevSection = () => {
   if (currentIndex.value > 0) {
     activeSection.value = sectionList[currentIndex.value - 1].key
-    window.scrollTo({ top: 0, behavior: 'smooth' })
+    if (typeof window !== 'undefined') {
+      if (!scrollToFormOnMobile()) {
+        window.scrollTo({ top: 0, behavior: 'smooth' })
+      }
+    }
   }
 }
 
@@ -948,35 +995,11 @@ const educationLevels = ['SD', 'SMP', 'SMA', 'SMK', 'D1', 'D2', 'D3', 'D4', 'S1'
 <template>
   <div class="min-h-screen bg-[#f8fafc] text-slate-800 pb-16">
 
-    <!-- Top Sub-Navigation / Breadcrumb Bar -->
-    <div class="bg-white border-b border-slate-200/80 mt-16 sticky top-16 z-30 shadow-sm">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between">
-        <div class="flex items-center gap-2 text-xs sm:text-sm">
-          <NuxtLink to="/karir" class="text-slate-500 hover:text-red-600 transition-colors font-medium">Karir</NuxtLink>
-          <span class="text-slate-300">/</span>
-          <span class="text-slate-900 font-semibold">Profil Karir Saya</span>
-        </div>
-        
-        <div class="flex items-center gap-3">
-          <div class="hidden sm:flex items-center gap-2 text-xs font-medium text-slate-500">
-            <span>Kelengkapan:</span>
-            <span class="font-bold text-slate-900">{{ profile?.completion_pct ?? 0 }}%</span>
-          </div>
-          <NuxtLink
-            to="/karir"
-            class="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-lg border border-slate-200 hover:border-slate-300 text-slate-700 bg-white hover:bg-slate-50 transition-colors"
-          >
-            <span>Kembali ke Karir</span>
-          </NuxtLink>
-        </div>
-      </div>
-    </div>
-
     <!-- Notification Toast -->
     <Transition name="toast-slide">
       <div
         v-if="toast"
-        class="fixed top-28 right-4 md:right-8 z-50 bg-white rounded-xl shadow-xl border border-slate-200 p-4 max-w-sm md:max-w-md w-full overflow-hidden"
+        class="fixed top-20 right-4 md:right-8 z-50 bg-white rounded-xl shadow-xl border border-slate-200 p-4 max-w-sm md:max-w-md w-full overflow-hidden"
       >
         <div class="flex items-start gap-3">
           <div
@@ -1026,45 +1049,116 @@ const educationLevels = ['SD', 'SMP', 'SMA', 'SMK', 'D1', 'D2', 'D3', 'D4', 'S1'
       </div>
     </Transition>
 
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 pt-6">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 pt-20 sm:pt-22">
 
-      <!-- Top Header Card -->
-      <div class="bg-white rounded-2xl border border-slate-200/80 p-5 sm:p-6 mb-6 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <div>
-          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] font-semibold bg-red-50 text-red-700 tracking-wide mb-2">
-            PORTAL REKRUTMEN KENCANA
-          </span>
-          <h1 class="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">Formulir Profil Karir</h1>
-          <p class="text-xs sm:text-sm text-slate-500 mt-1 max-w-2xl leading-relaxed">
-            Data profil yang lengkap dan valid akan langsung digunakan oleh tim HRD untuk verifikasi dan seleksi berkas lamaran Anda.
-          </p>
+      <!-- Breadcrumb Navigation -->
+      <nav class="flex items-center gap-2 text-xs sm:text-sm mb-4" aria-label="Breadcrumb">
+        <NuxtLink to="/karir" class="text-slate-500 hover:text-red-600 transition-colors font-medium">
+          Karir
+        </NuxtLink>
+        <span class="text-slate-300">/</span>
+        <span class="text-slate-900 font-semibold">Profil Karir Saya</span>
+      </nav>
+
+      <!-- Top Header Card (Modern Candidate Dashboard Hub) -->
+      <div class="bg-white rounded-2xl border-t-4 border-t-red-600 border-x border-b border-slate-200/90 mb-6 shadow-sm overflow-hidden">
+        <!-- Main Info Row -->
+        <div class="p-5 sm:p-7 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div class="max-w-2xl">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-[11px] font-bold bg-red-50 text-red-700 tracking-wide mb-2.5 border border-red-200/60">
+              <span class="w-1.5 h-1.5 rounded-full bg-red-600 animate-pulse" />
+              <span>PORTAL REKRUTMEN PT KENCANA MAJU BERSAMA</span>
+            </div>
+            <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight flex items-center gap-2 flex-wrap">
+              <span>Formulir Profil Karir</span>
+              <span v-if="applicantName && applicantName !== 'Pelamar'" class="text-slate-400 font-normal text-base hidden sm:inline">
+                · {{ applicantName }}
+              </span>
+            </h1>
+            <p class="text-xs sm:text-sm text-slate-500 mt-1.5 leading-relaxed">
+              Lengkapi 7 langkah profil karir Anda secara akurat. Data yang valid akan otomatis digunakan oleh tim HRD Kencana saat Anda melamar lowongan.
+            </p>
+          </div>
+
+          <!-- Progress Widget & Quick Action Button -->
+          <div class="bg-slate-50/90 rounded-2xl border border-slate-200/90 p-4 sm:p-5 min-w-[280px] lg:max-w-xs w-full shadow-xs flex flex-col justify-between gap-3 shrink-0">
+            <div>
+              <div class="flex items-center justify-between mb-1.5">
+                <span class="text-xs font-bold text-slate-800">Status Kelengkapan</span>
+                <span class="text-xs font-extrabold text-red-600 font-mono">{{ profile?.completion_pct ?? 0 }}%</span>
+              </div>
+              <div class="h-2.5 bg-slate-200 rounded-full overflow-hidden p-0.5">
+                <div
+                  class="h-full bg-gradient-to-r from-red-600 to-red-500 rounded-full transition-all duration-500 shadow-xs"
+                  :style="{ width: `${profile?.completion_pct ?? 0}%` }"
+                />
+              </div>
+              <div class="flex items-center justify-between text-[11px] mt-1.5">
+                <span class="text-slate-500 font-medium">{{ completedSectionsCount }} dari 7 bagian terisi</span>
+                <span v-if="profile?.is_eligible_to_apply" class="text-emerald-700 font-bold flex items-center gap-1">
+                  <Check class="w-3.5 h-3.5 stroke-[2.5]" /> Siap Melamar
+                </span>
+                <button
+                  v-else
+                  type="button"
+                  class="font-semibold text-red-600 hover:text-red-700 underline cursor-pointer"
+                  @click="isIncompleteModalOpen = true"
+                >
+                  Cek Kekurangan
+                </button>
+              </div>
+            </div>
+
+            <!-- Direct CTA Button inside Header -->
+            <NuxtLink
+              v-if="profile?.is_eligible_to_apply"
+              to="/karir"
+              class="w-full py-2.5 px-4 rounded-xl bg-red-600 hover:bg-red-700 active:scale-95 text-white text-xs font-bold transition-all shadow-sm shadow-red-600/30 flex items-center justify-center gap-2"
+            >
+              <span>Lamar Pekerjaan Sekarang</span>
+              <ArrowRight class="w-3.5 h-3.5" />
+            </NuxtLink>
+            <button
+              v-else
+              type="button"
+              @click="isIncompleteModalOpen = true"
+              class="w-full py-2.5 px-4 rounded-xl bg-red-600 hover:bg-red-700 active:scale-95 text-white text-xs font-bold transition-all shadow-sm shadow-red-600/30 flex items-center justify-center gap-2 cursor-pointer"
+            >
+              <span>Lengkapi Profil ({{ 7 - completedSectionsCount }} Bagian Lagi)</span>
+              <ArrowRight class="w-3.5 h-3.5" />
+            </button>
+          </div>
         </div>
 
-        <!-- Overall Completion Widget -->
-        <div class="bg-slate-50 rounded-xl border border-slate-200/80 p-4 min-w-[240px] shrink-0">
-          <div class="flex items-center justify-between mb-2">
-            <span class="text-xs font-semibold text-slate-700">Progres Pengisian</span>
-            <span class="text-xs font-bold text-red-600">{{ profile?.completion_pct ?? 0 }}% Selesai</span>
-          </div>
-          <div class="h-2 bg-slate-200 rounded-full overflow-hidden mb-2">
-            <div
-              class="h-full bg-red-600 rounded-full transition-all duration-500"
-              :style="{ width: `${profile?.completion_pct ?? 0}%` }"
-            />
-          </div>
-          <div class="flex items-center justify-between text-[11px]">
-            <span class="text-slate-500">{{ completedSectionsCount }} dari 7 bagian terisi</span>
-            <button
-              v-if="!profile?.is_eligible_to_apply"
-              type="button"
-              class="font-semibold text-red-600 hover:text-red-700 underline cursor-pointer"
-              @click="isIncompleteModalOpen = true"
-            >
-              Cek Kekurangan
-            </button>
-            <span v-else class="text-emerald-600 font-semibold flex items-center gap-1">
-              <Check class="w-3.5 h-3.5" /> Siap Melamar
+        <!-- 7-Step Interactive Quick-Nav Strip -->
+        <div class="bg-slate-50/70 border-t border-slate-200/80 px-4 sm:px-6 py-2.5 overflow-x-auto scrollbar-none">
+          <div class="flex items-center gap-2 min-w-max">
+            <span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider mr-1 hidden sm:inline">
+              Langkah:
             </span>
+            <button
+              v-for="sec in sectionList"
+              :key="sec.key"
+              type="button"
+              :class="[
+                'px-3 py-1.5 rounded-lg text-xs font-semibold transition-all flex items-center gap-1.5 cursor-pointer border',
+                activeSection === sec.key
+                  ? 'bg-red-600 text-white border-red-600 shadow-sm shadow-red-600/20 font-bold'
+                  : sectionDone(sec.flag)
+                    ? 'bg-white text-slate-800 border-slate-200 hover:border-slate-300 hover:bg-slate-100/60'
+                    : 'bg-white/60 text-slate-500 border-slate-200 hover:bg-white hover:text-slate-800'
+              ]"
+              @click="selectSection(sec.key)"
+            >
+              <span class="font-mono text-[10px]" :class="activeSection === sec.key ? 'text-white/80' : 'text-slate-400'">
+                {{ sec.num }}
+              </span>
+              <span>{{ sec.shortLabel }}</span>
+              <Check
+                v-if="sectionDone(sec.flag)"
+                :class="['w-3.5 h-3.5 stroke-[2.5]', activeSection === sec.key ? 'text-white' : 'text-emerald-600']"
+              />
+            </button>
           </div>
         </div>
       </div>
@@ -1073,7 +1167,7 @@ const educationLevels = ['SD', 'SMP', 'SMA', 'SMK', 'D1', 'D2', 'D3', 'D4', 'S1'
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
 
         <!-- ════════ SIDEBAR NAVIGATION ════════ -->
-        <aside class="lg:col-span-4 flex flex-col gap-4 lg:sticky lg:top-32">
+        <aside class="lg:col-span-4 flex flex-col gap-4 lg:sticky lg:top-20">
 
           <!-- User Card -->
           <div class="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-sm">
@@ -1170,12 +1264,34 @@ const educationLevels = ['SD', 'SMP', 'SMA', 'SMK', 'D1', 'D2', 'D3', 'D4', 'S1'
           </div>
 
           <!-- Section Navigation Menu -->
-          <div class="bg-white rounded-2xl border border-slate-200/80 p-2 shadow-sm">
-            <div class="px-3 pt-2 pb-1.5 text-[11px] font-bold text-slate-400 uppercase tracking-wider">
-              Daftar Bagian Formulir
+          <div class="bg-white rounded-2xl border border-slate-200/80 p-2 sm:p-2.5 shadow-sm">
+            <div
+              class="px-3 pt-2 pb-1.5 flex items-center justify-between cursor-pointer lg:cursor-default select-none"
+              @click="isMobileSectionMenuOpen = !isMobileSectionMenuOpen"
+            >
+              <div class="flex items-center gap-2">
+                <span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">
+                  Daftar Bagian Formulir
+                </span>
+                <span class="lg:hidden text-[10px] font-bold text-red-600 bg-red-50 px-2 py-0.5 rounded-full border border-red-200/60 font-mono">
+                  Langkah {{ currentIndex + 1 }}/7
+                </span>
+              </div>
+              <button
+                type="button"
+                class="lg:hidden text-[11px] font-bold text-slate-500 hover:text-red-600 flex items-center gap-1 cursor-pointer transition-colors"
+              >
+                <span>{{ isMobileSectionMenuOpen ? 'Sembunyikan' : 'Buka Menu' }}</span>
+                <ChevronDown class="w-3.5 h-3.5 transition-transform duration-200" :class="{ 'rotate-180': isMobileSectionMenuOpen }" />
+              </button>
             </div>
 
-            <nav class="space-y-1">
+            <nav
+              :class="[
+                'space-y-1 mt-1 transition-all',
+                isMobileSectionMenuOpen ? 'block' : 'hidden lg:block'
+              ]"
+            >
               <button
                 v-for="sec in sectionList"
                 :key="sec.key"
@@ -1186,7 +1302,7 @@ const educationLevels = ['SD', 'SMP', 'SMA', 'SMK', 'D1', 'D2', 'D3', 'D4', 'S1'
                     ? 'bg-red-50 text-red-900 border-l-3 border-red-600 font-bold pl-2.5'
                     : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'
                 ]"
-                @click="activeSection = sec.key; window.scrollTo({ top: 0, behavior: 'smooth' })"
+                @click="selectSection(sec.key)"
               >
                 <div class="flex items-center gap-2.5 min-w-0">
                   <span
@@ -1205,22 +1321,24 @@ const educationLevels = ['SD', 'SMP', 'SMA', 'SMK', 'D1', 'D2', 'D3', 'D4', 'S1'
                   <span
                     v-if="sectionDone(sec.flag)"
                     class="w-5 h-5 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center border border-emerald-200/80"
-                    title="Bagian ini sudah terisi"
+                    title="Bagian ini sudah terisi lengkap"
                   >
                     <Check class="w-3 h-3 stroke-[2.5]" />
                   </span>
                   <span
                     v-else
-                    class="w-2 h-2 rounded-full bg-slate-200 group-hover:bg-slate-300"
-                    title="Belum lengkap"
-                  />
+                    class="w-5 h-5 rounded-full bg-amber-50 text-amber-600 flex items-center justify-center border border-amber-200/80"
+                    title="Bagian ini belum lengkap"
+                  >
+                    <AlertCircle class="w-3 h-3 stroke-[2.2]" />
+                  </span>
                 </div>
               </button>
             </nav>
           </div>
 
-          <!-- Quick Job Vacancies CTA Card -->
-          <div class="bg-slate-900 text-white rounded-2xl p-5 shadow-sm">
+          <!-- Quick Job Vacancies CTA Card (Desktop View Only: Visible on large screens in sidebar) -->
+          <div class="hidden lg:block bg-slate-900 text-white rounded-2xl p-5 shadow-sm">
             <h4 class="text-sm font-bold tracking-tight">Cari Peluang Karir</h4>
             <p class="text-xs text-slate-300 mt-1 leading-relaxed">
               Lihat posisi yang sedang dibuka dan lamar secara langsung begitu profil Anda siap.
@@ -1246,7 +1364,7 @@ const educationLevels = ['SD', 'SMP', 'SMA', 'SMK', 'D1', 'D2', 'D3', 'D4', 'S1'
         </aside>
 
         <!-- ════════ MAIN CONTENT AREA ════════ -->
-        <main class="lg:col-span-8 min-w-0">
+        <main id="form-section-content" class="lg:col-span-8 min-w-0">
 
           <!-- Loading State -->
           <div v-if="isLoading" class="bg-white rounded-2xl p-16 text-center border border-slate-200/80 shadow-sm">
@@ -1265,20 +1383,96 @@ const educationLevels = ['SD', 'SMP', 'SMA', 'SMK', 'D1', 'D2', 'D3', 'D4', 'S1'
                     <span class="text-[11px] font-bold text-red-600 uppercase tracking-wider">Langkah 01 / 07</span>
                     <span
                       v-if="sectionDone('personal_done')"
-                      class="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-md"
+                      class="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200/80 px-2 py-0.5 rounded-md"
                     >
-                      <Check class="w-3 h-3" /> Terisi Lengkap
+                      <Check class="w-3 h-3 stroke-[2.5]" /> Terisi Lengkap
+                    </span>
+                    <span
+                      v-else
+                      class="inline-flex items-center gap-1 text-[11px] font-semibold text-amber-700 bg-amber-50 border border-amber-200/80 px-2 py-0.5 rounded-md"
+                    >
+                      <AlertCircle class="w-3 h-3 stroke-[2]" /> Belum Lengkap
                     </span>
                   </div>
                   <h2 class="text-lg font-bold text-slate-900">Data Diri & Identitas</h2>
                   <p class="text-xs text-slate-500 mt-0.5">Informasi identitas dasar sesuai KTP resmi yang masih berlaku.</p>
                 </div>
 
-                <!-- Info Guide Banner -->
-                <div class="bg-slate-50 border border-slate-200/70 rounded-xl p-3.5 mb-6 flex items-start gap-3">
-                  <Info class="w-4 h-4 text-slate-500 shrink-0 mt-0.5" />
-                  <div class="text-xs text-slate-600 leading-relaxed">
-                    <span class="font-semibold text-slate-800">Ketentuan Foto Profil:</span> Format JPG, JPEG, atau PNG dengan ukuran maksimal 2MB. Pastikan wajah terlihat jelas menghadap ke depan dengan pakaian rapi.
+                <!-- Upload Foto Profil (Ultra Clean & Modern) -->
+                <div class="mb-5">
+                  <div class="flex items-center justify-between mb-1.5 flex-wrap gap-1.5">
+                    <label class="form-label mb-0">
+                      Foto Profil <span class="text-red-500">*</span>
+                    </label>
+                    <span class="inline-flex items-center text-[11px] font-semibold text-amber-700 bg-amber-50 border border-amber-200/80 px-2.5 py-0.5 rounded-md">
+                      Ekstensi: JPG, JPEG, PNG (Maksimal 500 KB)
+                    </span>
+                  </div>
+
+                  <div class="flex items-center gap-3 p-1.5 sm:p-2 bg-white border border-slate-200 hover:border-slate-300 focus-within:border-red-500 focus-within:ring-2 focus-within:ring-red-500/10 rounded-xl transition-all shadow-xs group">
+                    <!-- Action Button (Red KMB Theme) -->
+                    <button
+                      type="button"
+                      :disabled="isUploadingPhoto"
+                      @click="photoInputRef?.click()"
+                      class="inline-flex items-center gap-2 px-4 py-2 bg-red-600 hover:bg-red-700 active:scale-98 text-white text-xs font-bold rounded-lg transition-all shadow-xs cursor-pointer shrink-0 disabled:opacity-50"
+                    >
+                      <div v-if="isUploadingPhoto" class="w-3.5 h-3.5 border-2 border-white border-t-transparent rounded-full animate-spin" />
+                      <Upload v-else class="w-3.5 h-3.5" />
+                      <span>{{ isUploadingPhoto ? 'Mengunggah...' : currentPhotoUrl ? 'Ganti File' : 'Pilih File' }}</span>
+                    </button>
+
+                    <!-- File Info & Status -->
+                    <div class="flex-1 min-w-0 flex items-center justify-between gap-3 pr-1">
+                      <!-- When Photo Exists -->
+                      <div v-if="currentPhotoUrl" class="flex items-center gap-2.5 min-w-0">
+                        <div
+                          class="w-8 h-8 rounded-lg overflow-hidden border border-slate-200 bg-slate-100 shrink-0 cursor-pointer shadow-xs hover:ring-2 hover:ring-red-500/30 transition-all"
+                          @click="photoPreviewModal = true"
+                          title="Klik untuk melihat foto original"
+                        >
+                          <img :src="currentPhotoUrl" alt="Thumbnail Foto" class="w-full h-full object-cover" />
+                        </div>
+                        <div class="min-w-0">
+                          <div class="text-xs font-bold text-slate-800 truncate">Foto profil aktif</div>
+                          <div class="text-[11px] text-emerald-600 font-semibold flex items-center gap-1">
+                            <Check class="w-3 h-3 stroke-[2.5]" /> Dokumen terunggah
+                          </div>
+                        </div>
+                      </div>
+
+                      <!-- When Uploading -->
+                      <div v-else-if="isUploadingPhoto" class="flex items-center gap-2 text-xs font-semibold text-red-600">
+                        <div class="w-3.5 h-3.5 border-2 border-red-600 border-t-transparent rounded-full animate-spin" />
+                        <span>Sedang mengunggah foto profil...</span>
+                      </div>
+
+                      <!-- When Empty -->
+                      <div v-else class="text-xs sm:text-sm text-slate-400 select-none">
+                        Belum ada file dipilih
+                      </div>
+
+                      <!-- Actions when Photo Exists -->
+                      <div v-if="currentPhotoUrl" class="flex items-center gap-1.5 shrink-0">
+                        <button
+                          type="button"
+                          @click="photoPreviewModal = true"
+                          class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold text-slate-700 hover:text-red-600 bg-slate-50 hover:bg-slate-100 rounded-lg border border-slate-200 transition-all cursor-pointer shadow-2xs"
+                          title="Lihat foto profil original"
+                        >
+                          <Eye class="w-3.5 h-3.5 text-slate-500" />
+                          <span>Lihat Foto</span>
+                        </button>
+                        <button
+                          type="button"
+                          @click="onDeletePhoto"
+                          class="p-1.5 text-slate-400 hover:text-red-600 hover:bg-red-50 rounded-lg transition-colors cursor-pointer"
+                          title="Hapus foto profil"
+                        >
+                          <Trash2 class="w-3.5 h-3.5" />
+                        </button>
+                      </div>
+                    </div>
                   </div>
                 </div>
 
@@ -1327,8 +1521,8 @@ const educationLevels = ['SD', 'SMP', 'SMA', 'SMK', 'D1', 'D2', 'D3', 'D4', 'S1'
                       <button
                         type="button"
                         :class="[
-                          'flex-1 py-2 text-xs font-semibold rounded-lg transition-all cursor-pointer text-center',
-                          personalForm.gender === 'male' ? 'bg-white text-red-600 shadow-sm font-bold' : 'text-slate-600 hover:text-slate-900'
+                          'flex-1 py-2 text-xs font-bold rounded-lg transition-all cursor-pointer text-center',
+                          personalForm.gender === 'male' ? 'bg-red-600 text-white shadow-sm' : 'text-slate-600 hover:text-slate-900'
                         ]"
                         @click="personalForm.gender = 'male'"
                       >
@@ -1337,8 +1531,8 @@ const educationLevels = ['SD', 'SMP', 'SMA', 'SMK', 'D1', 'D2', 'D3', 'D4', 'S1'
                       <button
                         type="button"
                         :class="[
-                          'flex-1 py-2 text-xs font-semibold rounded-lg transition-all cursor-pointer text-center',
-                          personalForm.gender === 'female' ? 'bg-white text-red-600 shadow-sm font-bold' : 'text-slate-600 hover:text-slate-900'
+                          'flex-1 py-2 text-xs font-bold rounded-lg transition-all cursor-pointer text-center',
+                          personalForm.gender === 'female' ? 'bg-red-600 text-white shadow-sm' : 'text-slate-600 hover:text-slate-900'
                         ]"
                         @click="personalForm.gender = 'female'"
                       >
@@ -1535,9 +1729,15 @@ const educationLevels = ['SD', 'SMP', 'SMA', 'SMK', 'D1', 'D2', 'D3', 'D4', 'S1'
                       <span class="text-[11px] font-bold text-red-600 uppercase tracking-wider">Langkah 02 / 07</span>
                       <span
                         v-if="sectionDone('education_done')"
-                        class="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-md"
+                        class="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200/80 px-2 py-0.5 rounded-md"
                       >
-                        <Check class="w-3 h-3" /> Terisi
+                        <Check class="w-3 h-3 stroke-[2.5]" /> Terisi Lengkap
+                      </span>
+                      <span
+                        v-else
+                        class="inline-flex items-center gap-1 text-[11px] font-semibold text-amber-700 bg-amber-50 border border-amber-200/80 px-2 py-0.5 rounded-md"
+                      >
+                        <AlertCircle class="w-3 h-3 stroke-[2]" /> Belum Lengkap
                       </span>
                     </div>
                     <h2 class="text-lg font-bold text-slate-900">Riwayat Pendidikan</h2>
@@ -1563,49 +1763,56 @@ const educationLevels = ['SD', 'SMP', 'SMA', 'SMK', 'D1', 'D2', 'D3', 'D4', 'S1'
                 </div>
 
                 <!-- List of educations -->
-                <div v-if="!profile?.educations?.length" class="text-center py-12 border-2 border-dashed border-slate-200 rounded-xl">
+                <div v-if="!profile?.educations?.length" class="text-center py-10 border-2 border-dashed border-slate-200 rounded-2xl bg-slate-50/50">
                   <GraduationCap class="w-10 h-10 text-slate-300 mx-auto mb-2" />
-                  <div class="text-xs font-semibold text-slate-700">Belum ada data pendidikan</div>
-                  <div class="text-[11px] text-slate-400 mt-0.5">Klik tombol di atas untuk menambahkan riwayat pendidikan Anda.</div>
+                  <div class="text-xs font-bold text-slate-800">Belum ada riwayat pendidikan</div>
+                  <div class="text-[11px] text-slate-400 mt-1">Cantumkan minimal 1 riwayat pendidikan formal terakhir Anda melalui tombol di atas.</div>
                 </div>
 
                 <div v-else class="space-y-3">
                   <div
                     v-for="edu in profile.educations"
                     :key="edu.id"
-                    class="p-4 rounded-xl border border-slate-200 bg-white hover:border-slate-300 transition-colors flex items-start justify-between gap-4"
+                    class="p-4 sm:p-5 rounded-2xl border border-slate-200/90 bg-white hover:border-red-300 hover:shadow-xs transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-4 group"
                   >
                     <div class="min-w-0">
-                      <div class="flex items-center gap-2 flex-wrap">
-                        <span class="px-2 py-0.5 rounded text-[11px] font-bold bg-slate-100 text-slate-700 font-mono">
-                          {{ edu.level }}
+                      <div class="flex items-center gap-2.5 flex-wrap">
+                        <span class="px-2.5 py-1 rounded-lg text-xs font-black bg-red-50 text-red-700 border border-red-200/80 font-mono tracking-wide">
+                          {{ edu.level?.toUpperCase() }}
                         </span>
-                        <span class="text-sm font-bold text-slate-900">{{ edu.institution_name }}</span>
+                        <span class="text-sm sm:text-base font-bold text-slate-900 group-hover:text-red-700 transition-colors">
+                          {{ edu.institution_name }}
+                        </span>
                       </div>
                       <div class="text-xs text-slate-600 mt-1 font-medium">{{ edu.major || 'Semua Jurusan' }}</div>
-                      <div class="flex items-center gap-3 text-[11px] text-slate-400 mt-2">
-                        <span>{{ edu.start_year }} – {{ edu.is_current ? 'Masih Belajar' : (edu.end_year || '-') }}</span>
-                        <span>·</span>
-                        <span v-if="edu.gpa">IPK / Nilai: <strong class="text-slate-700">{{ edu.gpa }}</strong> / {{ edu.gpa_max || '4.00' }}</span>
+                      <div class="flex items-center gap-2 text-[11px] text-slate-500 mt-2 flex-wrap">
+                        <span class="px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-700 font-medium">
+                          {{ edu.start_year }} – {{ edu.is_current ? 'Masih Belajar' : (edu.end_year || '-') }}
+                        </span>
+                        <span v-if="edu.gpa" class="px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-700 font-medium">
+                          Nilai / IPK: <strong class="text-red-600">{{ edu.gpa }}</strong> / {{ edu.gpa_max || '4.00' }}
+                        </span>
                       </div>
                     </div>
 
-                    <div class="flex items-center gap-1.5 shrink-0">
+                    <div class="flex items-center gap-2 shrink-0 pt-2 sm:pt-0 border-t sm:border-t-0 border-slate-100">
                       <button
                         type="button"
-                        class="p-1.5 rounded-lg border border-slate-200 hover:bg-slate-50 text-slate-600 transition-colors"
+                        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 hover:border-red-300 hover:bg-red-50/40 text-slate-700 hover:text-red-700 text-xs font-semibold transition-colors cursor-pointer"
                         title="Edit Data"
                         @click="openEduModal(edu)"
                       >
-                        <Pencil class="w-3.5 h-3.5" />
+                        <Pencil class="w-3.5 h-3.5 text-slate-500" />
+                        <span>Edit</span>
                       </button>
                       <button
                         type="button"
-                        class="p-1.5 rounded-lg border border-red-100 bg-red-50/50 hover:bg-red-100 text-red-600 transition-colors"
+                        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-red-200 bg-red-50/60 hover:bg-red-100 text-red-600 text-xs font-semibold transition-colors cursor-pointer"
                         title="Hapus Data"
                         @click="onDeleteEducation(edu.id)"
                       >
                         <Trash2 class="w-3.5 h-3.5" />
+                        <span>Hapus</span>
                       </button>
                     </div>
                   </div>
@@ -1642,9 +1849,15 @@ const educationLevels = ['SD', 'SMP', 'SMA', 'SMK', 'D1', 'D2', 'D3', 'D4', 'S1'
                     <span class="text-[11px] font-bold text-red-600 uppercase tracking-wider">Langkah 03 / 07</span>
                     <span
                       v-if="sectionDone('experience_done')"
-                      class="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-md"
+                      class="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200/80 px-2 py-0.5 rounded-md"
                     >
-                      <Check class="w-3 h-3" /> Terisi
+                      <Check class="w-3 h-3 stroke-[2.5]" /> Terisi Lengkap
+                    </span>
+                    <span
+                      v-else
+                      class="inline-flex items-center gap-1 text-[11px] font-semibold text-amber-700 bg-amber-50 border border-amber-200/80 px-2 py-0.5 rounded-md"
+                    >
+                      <AlertCircle class="w-3 h-3 stroke-[2]" /> Belum Lengkap
                     </span>
                   </div>
                   <h2 class="text-lg font-bold text-slate-900">Pengalaman Kerja & Organisasi</h2>
@@ -1696,7 +1909,7 @@ const educationLevels = ['SD', 'SMP', 'SMA', 'SMK', 'D1', 'D2', 'D3', 'D4', 'S1'
                     </div>
                     <button
                       type="button"
-                      class="btn-secondary text-xs inline-flex items-center gap-1.5"
+                      class="btn-primary text-xs inline-flex items-center gap-1.5"
                       @click="openExpModal('work')"
                     >
                       <Plus class="w-3.5 h-3.5" />
@@ -1704,22 +1917,23 @@ const educationLevels = ['SD', 'SMP', 'SMA', 'SMK', 'D1', 'D2', 'D3', 'D4', 'S1'
                     </button>
                   </div>
 
-                  <div v-if="!profile?.experiences?.filter(e => e.type === 'work' && !e.is_fresh_graduate).length" class="text-center py-8 border-2 border-dashed border-slate-200 rounded-xl">
+                  <div v-if="!profile?.experiences?.filter(e => e.type === 'work' && !e.is_fresh_graduate).length" class="text-center py-8 border-2 border-dashed border-slate-200 rounded-2xl bg-slate-50/50">
                     <Briefcase class="w-8 h-8 text-slate-300 mx-auto mb-2" />
-                    <div class="text-xs text-slate-500">Belum ada data pengalaman kerja</div>
+                    <div class="text-xs font-bold text-slate-700">Belum ada data pengalaman kerja</div>
+                    <div class="text-[11px] text-slate-400 mt-1">Fresh graduate dapat mengosongkan jika belum memiliki pengalaman kerja formal.</div>
                   </div>
 
                   <div v-else class="space-y-3">
                     <div
                       v-for="exp in profile.experiences.filter(e => e.type === 'work' && !e.is_fresh_graduate)"
                       :key="exp.id"
-                      class="p-4 rounded-xl border border-slate-200 bg-white hover:border-slate-300 transition-colors flex items-start justify-between gap-4"
+                      class="p-4 sm:p-5 rounded-2xl border border-slate-200/90 bg-white hover:border-red-300 hover:shadow-xs transition-all flex flex-col sm:flex-row sm:items-start justify-between gap-4 group"
                     >
                       <div class="min-w-0">
                         <div class="flex items-center gap-2 flex-wrap">
-                          <span class="text-sm font-bold text-slate-900">{{ exp.position }}</span>
-                          <span v-if="exp.is_current" class="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-50 text-emerald-700">Masih Aktif</span>
-                          <span v-if="exp.employment_type" class="px-2 py-0.5 rounded text-[10px] font-medium bg-slate-100 text-slate-600">{{ exp.employment_type }}</span>
+                          <span class="text-sm sm:text-base font-bold text-slate-900 group-hover:text-red-700 transition-colors">{{ exp.position }}</span>
+                          <span v-if="exp.is_current" class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">Masih Aktif</span>
+                          <span v-if="exp.employment_type" class="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-slate-100 text-slate-700">{{ exp.employment_type }}</span>
                         </div>
                         <div class="text-xs text-slate-600 mt-1 font-medium">{{ exp.company_name }} · {{ exp.industry || 'Industri Umum' }}</div>
                         <div class="text-[11px] text-slate-400 mt-1.5">
@@ -1727,22 +1941,24 @@ const educationLevels = ['SD', 'SMP', 'SMA', 'SMK', 'D1', 'D2', 'D3', 'D4', 'S1'
                         </div>
                       </div>
 
-                      <div class="flex items-center gap-1.5 shrink-0">
+                      <div class="flex items-center gap-2 shrink-0 pt-2 sm:pt-0 border-t sm:border-t-0 border-slate-100">
                         <button
                           type="button"
-                          class="p-1.5 rounded-lg border border-slate-200 hover:bg-slate-50 text-slate-600 transition-colors"
+                          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 hover:border-red-300 hover:bg-red-50/40 text-slate-700 hover:text-red-700 text-xs font-semibold transition-colors cursor-pointer"
                           title="Edit Data"
                           @click="openExpModal('work', exp)"
                         >
-                          <Pencil class="w-3.5 h-3.5" />
+                          <Pencil class="w-3.5 h-3.5 text-slate-500" />
+                          <span>Edit</span>
                         </button>
                         <button
                           type="button"
-                          class="p-1.5 rounded-lg border border-red-100 bg-red-50/50 hover:bg-red-100 text-red-600 transition-colors"
+                          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-red-200 bg-red-50/60 hover:bg-red-100 text-red-600 text-xs font-semibold transition-colors cursor-pointer"
                           title="Hapus Data"
                           @click="onDeleteExperience(exp.id)"
                         >
                           <Trash2 class="w-3.5 h-3.5" />
+                          <span>Hapus</span>
                         </button>
                       </div>
                     </div>
@@ -1758,7 +1974,7 @@ const educationLevels = ['SD', 'SMP', 'SMA', 'SMK', 'D1', 'D2', 'D3', 'D4', 'S1'
                     </div>
                     <button
                       type="button"
-                      class="btn-secondary text-xs inline-flex items-center gap-1.5"
+                      class="btn-primary text-xs inline-flex items-center gap-1.5"
                       @click="openExpModal('organization')"
                     >
                       <Plus class="w-3.5 h-3.5" />
@@ -1766,21 +1982,22 @@ const educationLevels = ['SD', 'SMP', 'SMA', 'SMK', 'D1', 'D2', 'D3', 'D4', 'S1'
                     </button>
                   </div>
 
-                  <div v-if="!profile?.experiences?.filter(e => e.type === 'organization').length" class="text-center py-8 border-2 border-dashed border-slate-200 rounded-xl">
+                  <div v-if="!profile?.experiences?.filter(e => e.type === 'organization').length" class="text-center py-8 border-2 border-dashed border-slate-200 rounded-2xl bg-slate-50/50">
                     <Users class="w-8 h-8 text-slate-300 mx-auto mb-2" />
-                    <div class="text-xs text-slate-500">Belum ada data pengalaman organisasi</div>
+                    <div class="text-xs font-bold text-slate-700">Belum ada data pengalaman organisasi</div>
+                    <div class="text-[11px] text-slate-400 mt-1">Pengalaman kepanitiaan, kampus, atau komunitas kerja dapat ditambahkan melalui tombol di atas.</div>
                   </div>
 
                   <div v-else class="space-y-3">
                     <div
                       v-for="exp in profile.experiences.filter(e => e.type === 'organization')"
                       :key="exp.id"
-                      class="p-4 rounded-xl border border-slate-200 bg-white hover:border-slate-300 transition-colors flex items-start justify-between gap-4"
+                      class="p-4 sm:p-5 rounded-2xl border border-slate-200/90 bg-white hover:border-red-300 hover:shadow-xs transition-all flex flex-col sm:flex-row sm:items-start justify-between gap-4 group"
                     >
                       <div class="min-w-0">
                         <div class="flex items-center gap-2 flex-wrap">
-                          <span class="text-sm font-bold text-slate-900">{{ exp.position }}</span>
-                          <span v-if="exp.is_current" class="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-50 text-emerald-700">Masih Aktif</span>
+                          <span class="text-sm sm:text-base font-bold text-slate-900 group-hover:text-red-700 transition-colors">{{ exp.position }}</span>
+                          <span v-if="exp.is_current" class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">Masih Aktif</span>
                         </div>
                         <div class="text-xs text-slate-600 mt-1 font-medium">{{ exp.company_name }}</div>
                         <div class="text-[11px] text-slate-400 mt-1.5">
@@ -1788,22 +2005,24 @@ const educationLevels = ['SD', 'SMP', 'SMA', 'SMK', 'D1', 'D2', 'D3', 'D4', 'S1'
                         </div>
                       </div>
 
-                      <div class="flex items-center gap-1.5 shrink-0">
+                      <div class="flex items-center gap-2 shrink-0 pt-2 sm:pt-0 border-t sm:border-t-0 border-slate-100">
                         <button
                           type="button"
-                          class="p-1.5 rounded-lg border border-slate-200 hover:bg-slate-50 text-slate-600 transition-colors"
+                          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 hover:border-red-300 hover:bg-red-50/40 text-slate-700 hover:text-red-700 text-xs font-semibold transition-colors cursor-pointer"
                           title="Edit Data"
                           @click="openExpModal('organization', exp)"
                         >
-                          <Pencil class="w-3.5 h-3.5" />
+                          <Pencil class="w-3.5 h-3.5 text-slate-500" />
+                          <span>Edit</span>
                         </button>
                         <button
                           type="button"
-                          class="p-1.5 rounded-lg border border-red-100 bg-red-50/50 hover:bg-red-100 text-red-600 transition-colors"
+                          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-red-200 bg-red-50/60 hover:bg-red-100 text-red-600 text-xs font-semibold transition-colors cursor-pointer"
                           title="Hapus Data"
                           @click="onDeleteExperience(exp.id)"
                         >
                           <Trash2 class="w-3.5 h-3.5" />
+                          <span>Hapus</span>
                         </button>
                       </div>
                     </div>
@@ -1841,9 +2060,15 @@ const educationLevels = ['SD', 'SMP', 'SMA', 'SMK', 'D1', 'D2', 'D3', 'D4', 'S1'
                     <span class="text-[11px] font-bold text-red-600 uppercase tracking-wider">Langkah 04 / 07</span>
                     <span
                       v-if="sectionDone('competency_done')"
-                      class="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-md"
+                      class="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200/80 px-2 py-0.5 rounded-md"
                     >
-                      <Check class="w-3 h-3" /> Terisi
+                      <Check class="w-3 h-3 stroke-[2.5]" /> Terisi Lengkap
+                    </span>
+                    <span
+                      v-else
+                      class="inline-flex items-center gap-1 text-[11px] font-semibold text-amber-700 bg-amber-50 border border-amber-200/80 px-2 py-0.5 rounded-md"
+                    >
+                      <AlertCircle class="w-3 h-3 stroke-[2]" /> Belum Lengkap
                     </span>
                   </div>
                   <h2 class="text-lg font-bold text-slate-900">Kompetensi & Sertifikasi</h2>
@@ -1859,7 +2084,7 @@ const educationLevels = ['SD', 'SMP', 'SMA', 'SMK', 'D1', 'D2', 'D3', 'D4', 'S1'
                     </div>
                     <button
                       type="button"
-                      class="btn-secondary text-xs inline-flex items-center gap-1.5"
+                      class="btn-primary text-xs inline-flex items-center gap-1.5"
                       @click="openCompModal()"
                     >
                       <Plus class="w-3.5 h-3.5" />
@@ -1867,46 +2092,49 @@ const educationLevels = ['SD', 'SMP', 'SMA', 'SMK', 'D1', 'D2', 'D3', 'D4', 'S1'
                     </button>
                   </div>
 
-                  <div v-if="!skillAndSoftwareList.length" class="text-center py-8 border-2 border-dashed border-slate-200 rounded-xl">
+                  <div v-if="!skillAndSoftwareList.length" class="text-center py-8 border-2 border-dashed border-slate-200 rounded-2xl bg-slate-50/50">
                     <Sparkles class="w-8 h-8 text-slate-300 mx-auto mb-2" />
-                    <div class="text-xs text-slate-500">Belum ada kompetensi yang ditambahkan</div>
+                    <div class="text-xs font-bold text-slate-700">Belum ada kompetensi yang ditambahkan</div>
+                    <div class="text-[11px] text-slate-400 mt-1">Tambahkan keahlian teknis atau software kerja yang Anda kuasai melalui tombol di atas.</div>
                   </div>
 
                   <div v-else class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div
                       v-for="comp in skillAndSoftwareList"
                       :key="comp.id"
-                      class="p-3.5 rounded-xl border border-slate-200 bg-white hover:border-slate-300 transition-colors flex items-center justify-between gap-3"
+                      class="p-4 rounded-2xl border border-slate-200/90 bg-white hover:border-red-300 hover:shadow-xs transition-all flex items-center justify-between gap-3 group"
                     >
                       <div class="min-w-0">
-                        <div class="text-xs font-bold text-slate-900 truncate">{{ comp.name }}</div>
+                        <div class="text-xs sm:text-sm font-bold text-slate-900 truncate group-hover:text-red-700 transition-colors">{{ comp.name }}</div>
                         <div class="flex items-center gap-2 mt-1">
-                          <span class="text-[10px] font-semibold text-slate-500 uppercase tracking-wide">
+                          <span class="text-[10px] font-bold text-slate-600 uppercase tracking-wide px-2 py-0.5 rounded bg-slate-100">
                             {{ comp.type === 'skill' ? 'Keahlian' : comp.type === 'language' ? 'Bahasa' : 'Software' }}
                           </span>
                           <span class="text-slate-300">·</span>
-                          <span class="text-[11px] font-medium text-amber-600">
+                          <span class="text-[11px] font-bold text-amber-600">
                             {{ levelLabel(comp.level) }} ({{ comp.level }}/5)
                           </span>
                         </div>
                       </div>
 
-                      <div class="flex items-center gap-1 shrink-0">
+                      <div class="flex items-center gap-1.5 shrink-0">
                         <button
                           type="button"
-                          class="p-1 rounded hover:bg-slate-100 text-slate-500 transition-colors"
+                          class="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl border border-slate-200 hover:border-red-300 hover:bg-red-50/40 text-slate-700 hover:text-red-700 text-xs font-semibold transition-colors cursor-pointer"
                           title="Edit"
                           @click="openCompModal(comp)"
                         >
-                          <Pencil class="w-3.5 h-3.5" />
+                          <Pencil class="w-3.5 h-3.5 text-slate-500" />
+                          <span>Edit</span>
                         </button>
                         <button
                           type="button"
-                          class="p-1 rounded hover:bg-red-50 text-red-500 transition-colors"
+                          class="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl border border-red-200 bg-red-50/60 hover:bg-red-100 text-red-600 text-xs font-semibold transition-colors cursor-pointer"
                           title="Hapus"
                           @click="onDeleteCompetency(comp.id)"
                         >
                           <Trash2 class="w-3.5 h-3.5" />
+                          <span>Hapus</span>
                         </button>
                       </div>
                     </div>
@@ -1922,7 +2150,7 @@ const educationLevels = ['SD', 'SMP', 'SMA', 'SMK', 'D1', 'D2', 'D3', 'D4', 'S1'
                     </div>
                     <button
                       type="button"
-                      class="btn-secondary text-xs inline-flex items-center gap-1.5"
+                      class="btn-primary text-xs inline-flex items-center gap-1.5"
                       @click="openCertModal()"
                     >
                       <Plus class="w-3.5 h-3.5" />
@@ -1930,41 +2158,44 @@ const educationLevels = ['SD', 'SMP', 'SMA', 'SMK', 'D1', 'D2', 'D3', 'D4', 'S1'
                     </button>
                   </div>
 
-                  <div v-if="!certificationList.length" class="text-center py-8 border-2 border-dashed border-slate-200 rounded-xl">
+                  <div v-if="!certificationList.length" class="text-center py-8 border-2 border-dashed border-slate-200 rounded-2xl bg-slate-50/50">
                     <Award class="w-8 h-8 text-slate-300 mx-auto mb-2" />
-                    <div class="text-xs text-slate-500">Belum ada sertifikasi yang ditambahkan</div>
+                    <div class="text-xs font-bold text-slate-700">Belum ada sertifikasi yang ditambahkan</div>
+                    <div class="text-[11px] text-slate-400 mt-1">Sertifikat pelatihan kursus, kompetensi profesi, atau lisensi resmi dapat ditambahkan melalui tombol di atas.</div>
                   </div>
 
                   <div v-else class="space-y-3">
                     <div
                       v-for="cert in certificationList"
                       :key="cert.id"
-                      class="p-4 rounded-xl border border-slate-200 bg-white hover:border-slate-300 transition-colors flex items-start justify-between gap-4"
+                      class="p-4 sm:p-5 rounded-2xl border border-slate-200/90 bg-white hover:border-red-300 hover:shadow-xs transition-all flex flex-col sm:flex-row sm:items-start justify-between gap-4 group"
                     >
                       <div class="min-w-0">
-                        <div class="text-sm font-bold text-slate-900">{{ cert.name }}</div>
-                        <div class="text-xs text-slate-600 mt-0.5">{{ cert.issuer }}</div>
+                        <div class="text-sm sm:text-base font-bold text-slate-900 group-hover:text-red-700 transition-colors">{{ cert.name }}</div>
+                        <div class="text-xs text-slate-600 mt-0.5 font-medium">{{ cert.issuer }}</div>
                         <div class="text-[11px] text-slate-400 mt-1.5">
                           Diterbitkan: {{ cert.issued_date?.slice(0, 10) }} · {{ cert.no_expiry ? 'Berlaku Selamanya' : `Berlaku s/d ${cert.expiry_date?.slice(0, 10)}` }}
                         </div>
                       </div>
 
-                      <div class="flex items-center gap-1.5 shrink-0">
+                      <div class="flex items-center gap-2 shrink-0 pt-2 sm:pt-0 border-t sm:border-t-0 border-slate-100">
                         <button
                           type="button"
-                          class="p-1.5 rounded-lg border border-slate-200 hover:bg-slate-50 text-slate-600 transition-colors"
+                          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 hover:border-red-300 hover:bg-red-50/40 text-slate-700 hover:text-red-700 text-xs font-semibold transition-colors cursor-pointer"
                           title="Edit"
                           @click="openCertModal(cert)"
                         >
-                          <Pencil class="w-3.5 h-3.5" />
+                          <Pencil class="w-3.5 h-3.5 text-slate-500" />
+                          <span>Edit</span>
                         </button>
                         <button
                           type="button"
-                          class="p-1.5 rounded-lg border border-red-100 bg-red-50/50 hover:bg-red-100 text-red-600 transition-colors"
+                          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-red-200 bg-red-50/60 hover:bg-red-100 text-red-600 text-xs font-semibold transition-colors cursor-pointer"
                           title="Hapus"
                           @click="onDeleteCompetency(cert.id)"
                         >
                           <Trash2 class="w-3.5 h-3.5" />
+                          <span>Hapus</span>
                         </button>
                       </div>
                     </div>
@@ -2002,9 +2233,15 @@ const educationLevels = ['SD', 'SMP', 'SMA', 'SMK', 'D1', 'D2', 'D3', 'D4', 'S1'
                     <span class="text-[11px] font-bold text-red-600 uppercase tracking-wider">Langkah 05 / 07</span>
                     <span
                       v-if="sectionDone('family_done')"
-                      class="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-md"
+                      class="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200/80 px-2 py-0.5 rounded-md"
                     >
-                      <Check class="w-3 h-3" /> Terisi Lengkap
+                      <Check class="w-3 h-3 stroke-[2.5]" /> Terisi Lengkap
+                    </span>
+                    <span
+                      v-else
+                      class="inline-flex items-center gap-1 text-[11px] font-semibold text-amber-700 bg-amber-50 border border-amber-200/80 px-2 py-0.5 rounded-md"
+                    >
+                      <AlertCircle class="w-3 h-3 stroke-[2]" /> Belum Lengkap
                     </span>
                   </div>
                   <h2 class="text-lg font-bold text-slate-900">Hubungan Keluarga & Kontak Darurat</h2>
@@ -2024,8 +2261,8 @@ const educationLevels = ['SD', 'SMP', 'SMA', 'SMK', 'D1', 'D2', 'D3', 'D4', 'S1'
                         <button
                           type="button"
                           :class="[
-                            'flex-1 py-1.5 text-xs font-semibold rounded-lg transition-all cursor-pointer text-center',
-                            hasKmbRelative === 'tidak' ? 'bg-white text-slate-900 shadow-sm font-bold' : 'text-slate-600 hover:text-slate-900'
+                            'flex-1 py-1.5 text-xs font-bold rounded-lg transition-all cursor-pointer text-center',
+                            hasKmbRelative === 'tidak' ? 'bg-red-600 text-white shadow-sm' : 'text-slate-600 hover:text-slate-900'
                           ]"
                           @click="hasKmbRelative = 'tidak'"
                         >
@@ -2034,8 +2271,8 @@ const educationLevels = ['SD', 'SMP', 'SMA', 'SMK', 'D1', 'D2', 'D3', 'D4', 'S1'
                         <button
                           type="button"
                           :class="[
-                            'flex-1 py-1.5 text-xs font-semibold rounded-lg transition-all cursor-pointer text-center',
-                            hasKmbRelative === 'ya' ? 'bg-white text-red-600 shadow-sm font-bold' : 'text-slate-600 hover:text-slate-900'
+                            'flex-1 py-1.5 text-xs font-bold rounded-lg transition-all cursor-pointer text-center',
+                            hasKmbRelative === 'ya' ? 'bg-red-600 text-white shadow-sm' : 'text-slate-600 hover:text-slate-900'
                           ]"
                           @click="hasKmbRelative = 'ya'"
                         >
@@ -2123,9 +2360,15 @@ const educationLevels = ['SD', 'SMP', 'SMA', 'SMK', 'D1', 'D2', 'D3', 'D4', 'S1'
                     <span class="text-[11px] font-bold text-red-600 uppercase tracking-wider">Langkah 06 / 07</span>
                     <span
                       v-if="sectionDone('health_done')"
-                      class="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-md"
+                      class="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200/80 px-2 py-0.5 rounded-md"
                     >
-                      <Check class="w-3 h-3" /> Terisi Lengkap
+                      <Check class="w-3 h-3 stroke-[2.5]" /> Terisi Lengkap
+                    </span>
+                    <span
+                      v-else
+                      class="inline-flex items-center gap-1 text-[11px] font-semibold text-amber-700 bg-amber-50 border border-amber-200/80 px-2 py-0.5 rounded-md"
+                    >
+                      <AlertCircle class="w-3 h-3 stroke-[2]" /> Belum Lengkap
                     </span>
                   </div>
                   <h2 class="text-lg font-bold text-slate-900">Screening Riwayat Kesehatan</h2>
@@ -2341,9 +2584,15 @@ const educationLevels = ['SD', 'SMP', 'SMA', 'SMK', 'D1', 'D2', 'D3', 'D4', 'S1'
                     <span class="text-[11px] font-bold text-red-600 uppercase tracking-wider">Langkah 07 / 07</span>
                     <span
                       v-if="sectionDone('additional_done')"
-                      class="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-md"
+                      class="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200/80 px-2 py-0.5 rounded-md"
                     >
-                      <Check class="w-3 h-3" /> Terisi Lengkap
+                      <Check class="w-3 h-3 stroke-[2.5]" /> Terisi Lengkap
+                    </span>
+                    <span
+                      v-else
+                      class="inline-flex items-center gap-1 text-[11px] font-semibold text-amber-700 bg-amber-50 border border-amber-200/80 px-2 py-0.5 rounded-md"
+                    >
+                      <AlertCircle class="w-3 h-3 stroke-[2]" /> Belum Lengkap
                     </span>
                   </div>
                   <h2 class="text-lg font-bold text-slate-900">Dokumen Berkas & Preferensi Kerja</h2>
@@ -2588,9 +2837,35 @@ const educationLevels = ['SD', 'SMP', 'SMA', 'SMK', 'D1', 'D2', 'D3', 'D4', 'S1'
                 </div>
               </div>
             </div>
-
           </template>
         </main>
+
+        <!-- Quick Job Vacancies CTA Card (Mobile View Only: Placed at the very bottom so it doesn't disturb form filling) -->
+        <div class="lg:hidden col-span-1 mt-2 mb-4">
+          <div class="bg-slate-900 text-white rounded-2xl p-5 shadow-sm">
+            <h4 class="text-sm font-bold tracking-tight">Cari Peluang Karir</h4>
+            <p class="text-xs text-slate-300 mt-1 leading-relaxed">
+              Lihat posisi yang sedang dibuka dan lamar secara langsung begitu profil Anda siap.
+            </p>
+            <div class="mt-4">
+              <button
+                v-if="!profile?.is_eligible_to_apply"
+                type="button"
+                @click="isIncompleteModalOpen = true"
+                class="w-full text-center py-2.5 px-4 rounded-xl bg-red-600 hover:bg-red-700 active:scale-95 text-white text-xs font-bold transition-all shadow-sm shadow-red-600/20 cursor-pointer"
+              >
+                Lihat Lowongan Pekerjaan
+              </button>
+              <NuxtLink
+                v-else
+                to="/karir"
+                class="block w-full text-center py-2.5 px-4 rounded-xl bg-red-600 hover:bg-red-700 active:scale-95 text-white text-xs font-bold transition-all shadow-sm shadow-red-600/20"
+              >
+                Lihat Lowongan Pekerjaan
+              </NuxtLink>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -2913,32 +3188,49 @@ const educationLevels = ['SD', 'SMP', 'SMA', 'SMK', 'D1', 'D2', 'D3', 'D4', 'S1'
       </div>
     </Teleport>
 
-    <!-- Modal Photo Preview -->
+    <!-- Modal Photo Preview (Lihat Foto Profil Original) -->
     <Teleport to="body">
       <div v-if="photoPreviewModal && currentPhotoUrl" class="modal-overlay" @click.self="photoPreviewModal = false">
-        <div class="bg-white rounded-2xl shadow-xl max-w-sm w-full p-5 text-center border border-slate-200">
+        <div class="bg-white rounded-2xl shadow-xl max-w-md w-full p-5 border border-slate-200 animate-in fade-in zoom-in-95 duration-150">
           <div class="flex items-center justify-between pb-3 border-b border-slate-100 mb-4">
-            <h3 class="text-sm font-bold text-slate-900">Foto Profil</h3>
-            <button @click="photoPreviewModal = false" class="text-slate-400 hover:text-slate-600 p-1">
+            <div class="flex items-center gap-2">
+              <Camera class="w-4 h-4 text-red-600" />
+              <h3 class="text-sm font-bold text-slate-900">Lihat Foto Profil</h3>
+            </div>
+            <button @click="photoPreviewModal = false" class="text-slate-400 hover:text-slate-600 p-1 rounded-lg hover:bg-slate-100 transition-colors">
               <X class="w-4 h-4" />
             </button>
           </div>
-          <div class="w-56 h-56 mx-auto rounded-xl overflow-hidden border border-slate-200 bg-slate-50 mb-4 shadow-inner">
-            <img :src="currentPhotoUrl" class="w-full h-full object-cover" />
+
+          <!-- Original Photo Container (Full Aspect Ratio) -->
+          <div class="max-h-[60vh] rounded-xl overflow-hidden border border-slate-200 bg-slate-950/5 flex items-center justify-center mb-4 p-2 shadow-inner">
+            <img :src="currentPhotoUrl" alt="Foto Profil" class="max-h-[55vh] max-w-full w-auto h-auto rounded-lg object-contain mx-auto shadow-sm" />
           </div>
-          <div class="flex gap-2 justify-center">
+
+          <div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-100">
             <button
-              class="btn-secondary text-xs"
-              @click="photoInputRef?.click(); photoPreviewModal = false"
-            >
-              Ganti Foto
-            </button>
-            <button
-              class="px-3.5 py-2 bg-red-50 text-red-600 text-xs font-semibold rounded-xl border border-red-200 hover:bg-red-100 transition-colors cursor-pointer"
-              @click="onDeletePhoto(); photoPreviewModal = false"
+              type="button"
+              class="px-3.5 py-2 bg-red-50 text-red-600 hover:bg-red-100 text-xs font-semibold rounded-xl border border-red-200 transition-colors cursor-pointer"
+              @click="onDeletePhoto"
             >
               Hapus Foto
             </button>
+            <div class="flex gap-2">
+              <button
+                type="button"
+                class="btn-secondary text-xs"
+                @click="photoInputRef?.click(); photoPreviewModal = false"
+              >
+                Ganti File
+              </button>
+              <button
+                type="button"
+                class="btn-primary text-xs"
+                @click="photoPreviewModal = false"
+              >
+                Tutup
+              </button>
+            </div>
           </div>
         </div>
       </div>
@@ -2960,7 +3252,7 @@ const educationLevels = ['SD', 'SMP', 'SMA', 'SMK', 'D1', 'D2', 'D3', 'D4', 'S1'
   @apply px-4 py-2.5 bg-red-600 hover:bg-red-700 active:scale-95 text-white text-xs sm:text-sm font-bold rounded-xl transition-all shadow-sm disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer;
 }
 .btn-secondary {
-  @apply px-3.5 py-2.5 bg-white border border-slate-200 text-slate-700 text-xs sm:text-sm font-semibold rounded-xl hover:bg-slate-50 transition-colors cursor-pointer;
+  @apply px-3.5 py-2.5 bg-white border border-slate-200 text-slate-700 text-xs sm:text-sm font-semibold rounded-xl hover:bg-slate-50 hover:border-slate-300 hover:text-red-600 transition-colors cursor-pointer;
 }
 .modal-overlay {
   @apply fixed inset-0 bg-slate-900/40 backdrop-blur-sm z-50 flex items-center justify-center p-4;

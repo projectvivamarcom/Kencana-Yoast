@@ -91,7 +91,7 @@ class CareerProfile extends Model
      */
     public function recalculateCompletion(): void
     {
-        $p = $this->personalData;
+        $p = $this->relationLoaded('personalData') ? $this->personalData : $this->personalData()->first();
         $personalDone = (bool) (
             $p
             && !empty($p->full_name)
@@ -105,6 +105,7 @@ class CareerProfile extends Model
             && !empty($p->address)
             && !empty($p->city)
             && !empty($p->province)
+            && !empty($this->photo_path)
         );
 
         $educationDone = $this->educations()->whereNotNull('level')->whereNotNull('institution_name')->exists();
@@ -161,7 +162,21 @@ class CareerProfile extends Model
         $incomplete = [];
 
         // Data Diri
-        if (!$this->personalData()->exists()) {
+        $p = $this->relationLoaded('personalData') ? $this->personalData : $this->personalData()->first();
+        if (
+            !$p
+            || empty($p->full_name)
+            || empty($p->nik) || strlen(trim($p->nik)) !== 16
+            || empty($p->birth_date)
+            || empty($p->birth_place)
+            || empty($p->gender)
+            || empty($p->religion)
+            || empty($p->marital_status)
+            || empty($p->phone)
+            || empty($p->address)
+            || empty($p->city)
+            || empty($p->province)
+        ) {
             $incomplete[] = 'Data Diri';
         }
 

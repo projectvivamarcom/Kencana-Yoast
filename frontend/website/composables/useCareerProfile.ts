@@ -305,11 +305,19 @@ export const useCareerProfile = () => {
     return `${base}${path.startsWith('/') ? '' : '/'}${path}`
   }
 
-  const uploadPhoto = async (file: File) => {
+  const getPhotoProxyUrl = (path?: string | null): string => {
+    if (!path) return ''
+    const base = apiBase.replace(/\/$/, '')
+    const cleanPath = path.replace(/^https?:\/\/[^\/]+/, '').replace(/^\/storage\//, '')
+    return `${base}/api/v1/career-profile/photo-proxy?path=${encodeURIComponent(cleanPath)}`
+  }
+
+  const uploadPhoto = async (file: File | Blob) => {
     isSaving.value = true
     try {
       const form = new FormData()
-      form.append('photo', file)
+      const fileName = file instanceof File ? file.name : 'profile-photo.jpg'
+      form.append('photo', file, fileName)
       const res = await $fetch<{ status: string; photo_path: string }>(
         `${apiBase}/api/v1/member/career-profile/photo`,
         { method: 'POST', headers: { Authorization: `Bearer ${getToken()}` }, body: form }
@@ -638,6 +646,7 @@ export const useCareerProfile = () => {
     uploadPhoto,
     deletePhoto,
     getPhotoUrl,
+    getPhotoProxyUrl,
     savePersonalData,
     addEducation,
     updateEducation,

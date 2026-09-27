@@ -61,6 +61,29 @@ Route::prefix('v1')->group(function () {
     Route::delete('/media/{id}', [\App\Http\Controllers\Api\MediaController::class, 'destroy']);
     Route::post('/media/bulk-delete', [\App\Http\Controllers\Api\MediaController::class, 'bulkDestroy']);
 
+    // Career Profile Photo Proxy (CORS Enabled for canvas cropper)
+    Route::get('/career-profile/photo-proxy', function (Request $request) {
+        $path = $request->query('path');
+        if (!$path) {
+            return response()->json(['error' => 'Missing path parameter'], 400);
+        }
+        $cleaned = str_replace(['..', '/storage/'], ['', ''], $path);
+        $disk = \Illuminate\Support\Facades\Storage::disk('public');
+        if (!$disk->exists($cleaned)) {
+            return response()->json(['error' => 'Photo not found'], 404);
+        }
+        $file = $disk->get($cleaned);
+        $mime = $disk->mimeType($cleaned) ?: 'image/jpeg';
+
+        return response($file, 200, [
+            'Content-Type' => $mime,
+            'Cache-Control' => 'no-cache, private',
+            'Access-Control-Allow-Origin' => '*',
+            'Access-Control-Allow-Methods' => 'GET, OPTIONS',
+            'Access-Control-Allow-Headers' => '*',
+        ]);
+    });
+
     // Admin & CMS Articles API
     Route::get('/articles', function (Request $request) {
         $query = \App\Models\Article::query();

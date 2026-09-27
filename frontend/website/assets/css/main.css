@@ -1,7 +1,8 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap');
+
 /* ==========================================================================
    TYPOGRAPHY CONFIGURATION:
-   - Raleway: Body text & letters
-   - Geist: Numbers & digits
+   - Plus Jakarta Sans: Primary font for all text & headings
    ========================================================================== */
 
 /* Import via Google Fonts (letakkan di <head>, bukan di CSS, kalau pakai link tag):
@@ -71,7 +72,7 @@
 
 @layer base {
   html, body, button, input, select, textarea {
-    font-family: 'GeistDigits', 'Raleway', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
   }
 
   html, body {
@@ -98,16 +99,16 @@
 
 @layer utilities {
   .font-sans {
-    font-family: 'GeistDigits', 'Raleway', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif !important;
+    font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif !important;
   }
 
   .font-mono {
-    font-family: 'GeistDigits', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace !important;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace !important;
   }
 
-  /* Ensure numbers use Geist with crisp tabular figures */
+  /* Ensure numbers use Plus Jakarta Sans */
   .font-numbers, .tabular-nums {
-    font-family: 'GeistDigits', 'Geist', sans-serif !important;
+    font-family: 'Plus Jakarta Sans', sans-serif !important;
     font-feature-settings: "tnum" 1;
   }
 }
