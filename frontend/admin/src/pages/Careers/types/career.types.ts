@@ -78,6 +78,8 @@ export interface CareerProfileDetails {
   photo_path?: string | null
   completion_pct: number
   is_eligible_to_apply: boolean
+  is_fresh_graduate?: boolean
+  is_open_to_work?: boolean
   personal_data?: any
   educations?: any[]
   experiences?: any[]
