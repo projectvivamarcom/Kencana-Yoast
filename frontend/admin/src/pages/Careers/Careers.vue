@@ -28,8 +28,6 @@ import ExtendDeadlineModal from './components/ExtendDeadlineModal.vue'
 import CandidateModal from './components/CandidateModal.vue'
 import SendEmailModal from './components/SendEmailModal.vue'
 
-const candidateModalRef = ref<any>(null)
-
 const {
   activeTab,
   jobs,
@@ -76,7 +74,9 @@ const {
   onEmailSent,
 } = useCareers()
 
-function handleEmailSent(result: any) {
+const candidateModalRef = ref<any>(null)
+
+function handleEmailSent() {
   onEmailSent()
   candidateModalRef.value?.reloadEmailLogs?.()
 }

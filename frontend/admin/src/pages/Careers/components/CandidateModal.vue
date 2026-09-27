@@ -34,7 +34,8 @@ import {
   ChevronRight,
   Stethoscope,
   Eye,
-  FileDown
+  FileDown,
+  Star
 } from 'lucide-vue-next'
 import type { CareerApplication, CareerProfileDetails, CareerEmailLog } from '../types/career.types'
 import { careerService } from '../services/career.service'
@@ -398,12 +399,12 @@ defineExpose({
                   class="text-xs font-bold py-1 pl-2 pr-7 rounded-lg border-0 bg-transparent outline-none cursor-pointer focus:ring-0"
                   :class="getStatusBadgeClass(application.status)"
                 >
-                  <option value="pending">⏳ Pending (Masuk)</option>
-                  <option value="reviewed">👁️ Reviewed (Ditinjau)</option>
-                  <option value="interview">📅 Wawancara</option>
-                  <option value="offering">🎉 Offering</option>
-                  <option value="accepted">✓ Diterima (Hired)</option>
-                  <option value="rejected">✕ Ditolak</option>
+                  <option value="pending">Pending (Masuk)</option>
+                  <option value="reviewed">Ditinjau (Reviewed)</option>
+                  <option value="interview">Wawancara (Interview)</option>
+                  <option value="offering">Offering (Penawaran)</option>
+                  <option value="accepted">Diterima (Hired)</option>
+                  <option value="rejected">Ditolak</option>
                 </select>
               </div>
             </div>
@@ -916,8 +917,13 @@ defineExpose({
                 </div>
 
                 <!-- Star Rating Representation -->
-                <div v-if="comp.level" class="flex items-center space-x-1 text-amber-500 text-sm">
-                  <span v-for="n in 5" :key="n" :class="n <= (comp.level || 5) ? 'text-amber-500' : 'text-gray-300'">★</span>
+                <div v-if="comp.level" class="flex items-center space-x-0.5">
+                  <Star 
+                    v-for="n in 5" 
+                    :key="n" 
+                    class="w-3.5 h-3.5"
+                    :class="n <= (comp.level || 5) ? 'text-amber-400 fill-amber-400' : 'text-gray-200'"
+                  />
                 </div>
               </div>
             </div>
@@ -944,9 +950,9 @@ defineExpose({
                   </span>
                   <span 
                     v-if="fam.is_emergency_contact" 
-                    class="px-2 py-0.5 bg-rose-100 text-rose-800 border border-rose-300 rounded-md font-black text-[10px]"
+                    class="px-2 py-0.5 bg-rose-50 text-rose-700 border border-rose-200 rounded-md font-bold text-[10px]"
                   >
-                    🚨 Kontak Darurat
+                    Kontak Darurat
                   </span>
                 </div>
                 <div class="text-xs text-gray-500">
@@ -1048,10 +1054,10 @@ defineExpose({
                 >
                   <span class="text-[11px] font-semibold leading-tight">{{ item.label }}</span>
                   <span 
-                    class="text-[10px] font-bold px-1.5 py-0.5 rounded w-fit"
+                    class="text-[10px] font-bold px-2 py-0.5 rounded w-fit"
                     :class="item.hasHistory ? 'bg-red-600 text-white' : 'bg-emerald-50 text-emerald-700 border border-emerald-200'"
                   >
-                    {{ item.hasHistory ? 'Ada Riwayat' : '✓ Bebas' }}
+                    {{ item.hasHistory ? 'Ada Riwayat' : 'Bebas' }}
                   </span>
                 </div>
               </div>
@@ -1131,39 +1137,48 @@ defineExpose({
 
               <div class="grid grid-cols-2 sm:grid-cols-3 gap-3.5 text-xs">
                 <div>
-                  <span class="text-gray-400 block text-[11px] font-medium">Gaji yang Diharapkan</span>
+                  <span class="text-gray-500 block text-[11px] font-medium">Gaji yang Diharapkan</span>
                   <span class="font-bold text-gray-900 text-sm">
                     {{ formatRupiah(profile?.additional_info?.expected_salary) }}
                   </span>
                 </div>
                 <div>
-                  <span class="text-gray-400 block text-[11px] font-medium">Kesiapan Bergabung</span>
+                  <span class="text-gray-500 block text-[11px] font-medium">Kesiapan Bergabung</span>
                   <span class="font-semibold text-gray-900">
                     {{ profile?.additional_info?.available_in || 'Segera' }}
                   </span>
                 </div>
                 <div>
-                  <span class="text-gray-400 block text-[11px] font-medium">Sumber Informasi Lowongan</span>
+                  <span class="text-gray-500 block text-[11px] font-medium">Sumber Lowongan</span>
                   <span class="font-semibold text-gray-900 capitalize">
                     {{ profile?.additional_info?.info_source || 'Website Karir Kencana' }}
                   </span>
                 </div>
                 <div>
-                  <span class="text-gray-400 block text-[11px] font-medium">Bersedia Kerja Shift</span>
-                  <span class="font-bold" :class="profile?.additional_info?.willing_shift ? 'text-emerald-700' : 'text-gray-600'">
-                    {{ profile?.additional_info?.willing_shift ? '✓ Ya' : 'Tidak' }}
+                  <span class="text-gray-500 block text-[11px] font-medium mb-1">Bersedia Kerja Shift</span>
+                  <span 
+                    class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-bold"
+                    :class="profile?.additional_info?.willing_shift ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-gray-100 text-gray-600 border border-gray-200'"
+                  >
+                    {{ profile?.additional_info?.willing_shift ? 'Bersedia' : 'Tidak' }}
                   </span>
                 </div>
                 <div>
-                  <span class="text-gray-400 block text-[11px] font-medium">Bersedia Relokasi</span>
-                  <span class="font-bold" :class="profile?.additional_info?.willing_relocate ? 'text-emerald-700' : 'text-gray-600'">
-                    {{ profile?.additional_info?.willing_relocate ? '✓ Ya' : 'Tidak' }}
+                  <span class="text-gray-500 block text-[11px] font-medium mb-1">Bersedia Relokasi</span>
+                  <span 
+                    class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-bold"
+                    :class="profile?.additional_info?.willing_relocate ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-gray-100 text-gray-600 border border-gray-200'"
+                  >
+                    {{ profile?.additional_info?.willing_relocate ? 'Bersedia' : 'Tidak' }}
                   </span>
                 </div>
                 <div>
-                  <span class="text-gray-400 block text-[11px] font-medium">Bersedia Lembur</span>
-                  <span class="font-bold" :class="profile?.additional_info?.willing_overtime ? 'text-emerald-700' : 'text-gray-600'">
-                    {{ profile?.additional_info?.willing_overtime ? '✓ Ya' : 'Tidak' }}
+                  <span class="text-gray-500 block text-[11px] font-medium mb-1">Bersedia Lembur</span>
+                  <span 
+                    class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-bold"
+                    :class="profile?.additional_info?.willing_overtime ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-gray-100 text-gray-600 border border-gray-200'"
+                  >
+                    {{ profile?.additional_info?.willing_overtime ? 'Bersedia' : 'Tidak' }}
                   </span>
                 </div>
               </div>

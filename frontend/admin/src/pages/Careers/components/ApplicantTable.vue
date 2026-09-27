@@ -64,13 +64,6 @@ function formatWaUrl(phone: string): string {
   return `https://wa.me/${cleaned}`
 }
 
-function formatStorageUrl(path?: string | null): string {
-  if (!path) return '#'
-  if (path.startsWith('http://') || path.startsWith('https://')) return path
-  const clean = path.replace(/^\/?storage\/?/, '')
-  return `http://127.0.0.1:8080/storage/${clean}`
-}
-
 function getStatusBadge(status: string) {
   switch (status) {
     case 'accepted':
@@ -224,36 +217,25 @@ function getStatusBadge(status: string) {
 
               <!-- Action Buttons -->
               <td class="px-4 py-3 text-right">
-                <div class="flex items-center justify-end space-x-1.5">
+                <div class="flex items-center justify-end space-x-2">
                   <!-- Kirim Email Manual -->
                   <button 
                     type="button"
                     @click="emit('open-email', app)"
-                    class="p-1.5 text-gray-500 hover:text-red-600 hover:bg-red-50 rounded-md transition-colors cursor-pointer"
+                    class="p-1.5 text-gray-500 hover:text-red-600 hover:bg-red-50 rounded-lg transition-colors cursor-pointer"
                     title="Kirim Email ke Pelamar"
                   >
                     <Mail class="w-4 h-4" />
                   </button>
 
-                  <!-- Unduh CV PDF -->
-                  <a 
-                    v-if="app.cv_path"
-                    :href="formatStorageUrl(app.cv_path)" 
-                    target="_blank"
-                    class="p-1.5 text-gray-500 hover:text-blue-600 hover:bg-blue-50 rounded-md transition-colors cursor-pointer"
-                    title="Buka Berkas CV PDF"
-                  >
-                    <FileText class="w-4 h-4" />
-                  </a>
-
                   <!-- Lihat Detail Profil Lengkap -->
                   <button 
                     type="button"
                     @click="emit('view-candidate', app.id)"
-                    class="px-2 py-1 bg-gray-100 hover:bg-gray-200 text-gray-700 font-semibold rounded-md transition-colors flex items-center space-x-1 cursor-pointer"
+                    class="px-3 py-1 bg-gray-100 hover:bg-gray-200 text-gray-700 hover:text-gray-900 font-bold rounded-lg transition-all flex items-center space-x-1.5 cursor-pointer text-xs shadow-2xs"
                     title="Lihat Detail Profil Kandidat"
                   >
-                    <Eye class="w-3.5 h-3.5" />
+                    <Eye class="w-3.5 h-3.5 text-gray-500" />
                     <span>Detail</span>
                   </button>
                 </div>
