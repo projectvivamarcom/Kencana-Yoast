@@ -37,7 +37,7 @@ const route = useRoute()
 const router = useRouter()
 const slug = computed(() => (route.params.slug as string) || '')
 
-const { jobs, incrementView } = useCareers()
+const { jobs, fetchLiveJobs, incrementView } = useCareers()
 const { isLoggedIn, user, openAuthModal, initAuth } = useMemberAuth()
 const {
   profile,
@@ -52,8 +52,19 @@ const {
 const getJobById = (idOrSlug: string) => {
   if (!idOrSlug) return undefined
   const clean = String(idOrSlug).trim().toLowerCase()
-  return jobs.find(j => String(j.id).toLowerCase() === clean)
+  return jobs.find(j => 
+    String(j.id).toLowerCase() === clean || 
+    String((j as any).slug || '').toLowerCase() === clean ||
+    String((j as any).raw_id || '').toLowerCase() === clean
+  )
 }
+
+onMounted(() => {
+  fetchLiveJobs()
+  if (slug.value) {
+    incrementView(slug.value)
+  }
+})
 
 const getSimilarJobs = (currentId: string, limit = 3) => {
   const current = getJobById(currentId)

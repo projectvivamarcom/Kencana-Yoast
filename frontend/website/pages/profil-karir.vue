@@ -914,7 +914,7 @@ const scrollToFormOnMobile = () => {
   return false
 }
 
-const selectSection = (key: SectionKey) => {
+const selectSection = (key: string) => {
   activeSection.value = key
   if (typeof window !== 'undefined') {
     if (!scrollToFormOnMobile()) {

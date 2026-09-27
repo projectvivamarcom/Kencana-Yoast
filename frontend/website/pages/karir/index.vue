@@ -31,7 +31,7 @@ import {
 import { useMemberAuth } from '~/composables/useMemberAuth'
 import { useCareerProfile } from '~/composables/useCareerProfile'
 
-const { jobs } = useCareers()
+const { jobs, fetchLiveJobs } = useCareers()
 const { isLoggedIn, user: memberUser, openAuthModal, submitCareerApplication } = useMemberAuth()
 const { profile, fetchProfile } = useCareerProfile()
 
@@ -375,6 +375,7 @@ watch(isModalOpen, (open) => {
 })
 
 onMounted(() => {
+  fetchLiveJobs()
   if (process.client) {
     window.addEventListener('keydown', handleKeydown)
 

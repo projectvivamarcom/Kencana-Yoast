@@ -126,6 +126,15 @@ class AdminCareerController extends Controller
         if (isset($data['benefits']) && is_array($data['benefits'])) {
             $data['benefits'] = json_encode($data['benefits']);
         }
+        if (empty($data['slug'])) {
+            $baseSlug = Str::slug($data['title']);
+            $slug = $baseSlug ?: 'lowongan';
+            $counter = 1;
+            while (JobPosting::where('slug', $slug)->exists()) {
+                $slug = $baseSlug . '-' . $counter++;
+            }
+            $data['slug'] = $slug;
+        }
 
         $job = JobPosting::create($data);
 

@@ -381,18 +381,9 @@ Route::prefix('v1')->group(function () {
     });
 
     // Public job listings (no auth — Nuxt frontend /karir page)
-    Route::get('/public/jobs', function () {
-        $jobs = \App\Models\JobPosting::open()
-            ->latest()
-            ->get(['id', 'title', 'department', 'location', 'type', 'salary_range', 'deadline', 'created_at']);
-        return response()->json(['status' => 'success', 'data' => $jobs]);
-    });
-
-    Route::get('/public/jobs/{id}', function ($id) {
-        $job = \App\Models\JobPosting::where('status', 'open')->findOrFail($id);
-        return response()->json(['status' => 'success', 'data' => $job]);
-    });
-
+    Route::get('/public/jobs', [\App\Http\Controllers\Api\AdminCareerController::class, 'publicIndex']);
+    Route::get('/public/jobs/{slugOrId}', [\App\Http\Controllers\Api\AdminCareerController::class, 'publicShow']);
+    Route::post('/public/jobs/{slugOrId}/view', [\App\Http\Controllers\Api\AdminCareerController::class, 'publicIncrementView']);
     Route::get('/public/job-specifications', [\App\Http\Controllers\Api\AdminCareerController::class, 'getSpecifications']);
 });
 

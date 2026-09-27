@@ -4,7 +4,7 @@ export interface JobPosting {
   slug: string
   department: string | null
   location: string | null
-  type: 'full_time' | 'part_time' | 'contract' | 'internship'
+  type: string
   education_level?: string | null
   experience_level?: string | null
   salary_range?: string | null
