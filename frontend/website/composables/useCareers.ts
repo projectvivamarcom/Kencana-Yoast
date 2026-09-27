@@ -161,5 +161,27 @@ export const useCareers = () => {
     }
   ]
 
-  return { jobs }
+  const getJobById = (idOrSlug: string): JobOpening | undefined => {
+    if (!idOrSlug) return undefined
+    const clean = String(idOrSlug).trim().toLowerCase()
+    return jobs.find(j => String(j.id).toLowerCase() === clean)
+  }
+
+  const getSimilarJobs = (currentId: string, limit = 3): JobOpening[] => {
+    const current = getJobById(currentId)
+    const list = jobs.filter(j => String(j.id).toLowerCase() !== String(currentId).toLowerCase())
+    if (!current) return list.slice(0, limit)
+
+    return list.sort((a, b) => {
+      if (a.department === current.department && b.department !== current.department) return -1
+      if (b.department === current.department && a.department !== current.department) return 1
+      return 0
+    }).slice(0, limit)
+  }
+
+  return { 
+    jobs,
+    getJobById,
+    getSimilarJobs
+  }
 }
