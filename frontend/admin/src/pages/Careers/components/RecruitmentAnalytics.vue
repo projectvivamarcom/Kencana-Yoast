@@ -159,7 +159,7 @@ const memberPct = computed(() => {
     <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-xs">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-slate-100 gap-2">
         <div>
-          <h3 class="text-sm font-semibold text-slate-900 tracking-tight">Recruitment Funnel &amp; Konversi Pelamar</h3>
+          <h3 class="text-sm font-semibold text-slate-900 tracking-tight">Alur Seleksi &amp; Konversi Pelamar</h3>
           <p class="text-xs text-slate-500 mt-0.5">Pantau tingkat kelolosan kandidat dari pendaftaran awal hingga penempatan kerja (hired).</p>
         </div>
         <div class="text-xs text-slate-400 font-mono">
@@ -220,7 +220,7 @@ const memberPct = computed(() => {
           @click="emit('navigate-tab', 'applicants')"
           class="text-xs text-red-600 hover:text-red-700 font-medium cursor-pointer"
         >
-          Lihat Pipeline Detail &rarr;
+          Lihat Data Pelamar &rarr;
         </button>
       </div>
     </div>
@@ -235,7 +235,7 @@ const memberPct = computed(() => {
             <h4 class="text-xs font-semibold text-slate-900 tracking-tight">Distribusi Status Pelamar</h4>
             <span class="text-[11px] font-mono text-slate-400">{{ totalApplicants }} total</span>
           </div>
-          <p class="text-[11px] text-slate-500 mb-4">Proporsi kandidat pada setiap tahap dalam sistem ATS.</p>
+          <p class="text-[11px] text-slate-500 mb-4">Proporsi kandidat pada setiap tahap proses seleksi.</p>
 
           <!-- Segmented Multi-Color Bar -->
           <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden flex shadow-inner mb-4">

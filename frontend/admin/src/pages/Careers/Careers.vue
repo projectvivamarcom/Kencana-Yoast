@@ -93,9 +93,6 @@ function setAppStatusFilter(status: string) {
       <div>
         <div class="flex items-center gap-2.5">
           <h1 class="text-xl font-bold text-slate-900 tracking-tight">Karir &amp; Rekrutmen</h1>
-          <span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 text-[11px] font-mono font-medium">
-            ATS Portal
-          </span>
         </div>
         <p class="text-xs text-slate-500 mt-0.5">
           Kelola lowongan aktif, pantau proses seleksi pelamar, dan tinjau performa rekrutmen Kencana.
@@ -206,14 +203,14 @@ function setAppStatusFilter(status: string) {
         </span>
       </button>
 
-      <!-- Tab 3: Kelola Pelamar (ATS Pipeline) -->
+      <!-- Tab 3: Kelola Pelamar -->
       <button 
         type="button"
         @click="activeTab = 'applicants'"
         class="pb-3 px-4 text-xs font-semibold border-b-2 transition-all cursor-pointer flex items-center space-x-2"
         :class="activeTab === 'applicants' ? 'border-red-600 text-red-600' : 'border-transparent text-slate-500 hover:text-slate-900'"
       >
-        <span>Pipeline Pelamar</span>
+        <span>Daftar Pelamar</span>
         <span 
           class="px-2 py-0.5 rounded-full text-[10px] font-mono font-semibold"
           :class="activeTab === 'applicants' ? 'bg-red-50 text-red-700' : 'bg-slate-100 text-slate-600'"
