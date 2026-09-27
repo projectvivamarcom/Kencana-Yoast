@@ -502,3 +502,4 @@ function formatWaUrl(phone: string): string {
     </div>
   </div>
 </template>
+

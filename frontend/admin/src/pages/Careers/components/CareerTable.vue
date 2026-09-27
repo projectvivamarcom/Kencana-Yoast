@@ -168,3 +168,4 @@ function getStatusBadge(job: JobPosting) {
     </div>
   </div>
 </template>
+
