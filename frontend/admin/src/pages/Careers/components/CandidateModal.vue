@@ -34,11 +34,14 @@ import {
 } from 'lucide-vue-next'
 import type { CareerApplication, CareerProfileDetails, CareerEmailLog } from '../types/career.types'
 import { careerService } from '../services/career.service'
+import CandidateResumeModal from './CandidateResumeModal.vue'
 
 const props = defineProps<{
   isOpen: boolean
   candidateId: number | null
 }>()
+
+const showResumeModal = ref(false)
 
 const emit = defineEmits<{
   (e: 'close'): void
@@ -468,9 +471,20 @@ defineExpose({
               <X class="w-5 h-5" />
             </button>
 
-            <!-- Status Pipeline Selector -->
-            <div class="order-1 sm:order-2 flex items-center space-x-2 bg-white px-3 py-1.5 rounded-xl border border-gray-200 shadow-2xs">
-              <span class="text-[11px] font-bold text-gray-500 uppercase tracking-wider">Status:</span>
+            <!-- Status Pipeline Selector & Resume Button -->
+            <div class="order-1 sm:order-2 flex items-center space-x-2">
+              <button 
+                type="button"
+                @click="showResumeModal = true"
+                class="px-3 py-1.5 bg-slate-800 hover:bg-slate-900 text-white font-bold rounded-xl text-xs flex items-center space-x-1.5 shadow-2xs transition-colors cursor-pointer"
+                title="Buka & Unduh Resume CV PDF"
+              >
+                <FileDown class="w-3.5 h-3.5 text-red-400" />
+                <span class="hidden sm:inline">Resume PDF</span>
+              </button>
+
+              <div class="flex items-center space-x-2 bg-white px-3 py-1.5 rounded-xl border border-gray-200 shadow-2xs">
+                <span class="text-[11px] font-bold text-gray-500 uppercase tracking-wider">Status:</span>
               <div class="relative">
                 <select 
                   :value="application.status"
@@ -490,6 +504,7 @@ defineExpose({
             </div>
           </div>
         </div>
+      </div>
 
         <!-- ─── STATUS FEEDBACK BANNER ─── -->
         <div 
@@ -1547,6 +1562,17 @@ defineExpose({
           </div>
 
           <div class="flex items-center space-x-2.5 w-full sm:w-auto justify-end">
+            <!-- Unduh / Cetak Resume PDF Button -->
+            <button 
+              type="button" 
+              @click="showResumeModal = true"
+              class="px-4 py-2 bg-slate-800 hover:bg-slate-900 text-white font-bold rounded-xl shadow-xs flex items-center space-x-1.5 cursor-pointer text-xs transition-colors"
+              title="Buka Ringkasan Resume CV Format PDF"
+            >
+              <FileDown class="w-3.5 h-3.5 text-red-400" />
+              <span>Unduh Resume PDF</span>
+            </button>
+
             <!-- Tulis Email Button -->
             <button 
               type="button"
@@ -1569,6 +1595,14 @@ defineExpose({
         </div>
 
       </template>
+
+      <!-- ─── RESUME PDF MODAL ─── -->
+      <CandidateResumeModal
+        :is-open="showResumeModal"
+        :application="application"
+        :profile="profile"
+        @close="showResumeModal = false"
+      />
 
     </div>
   </div>
