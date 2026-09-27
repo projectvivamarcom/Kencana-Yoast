@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, ref, onMounted, onUnmounted } from 'vue'
 import {
   Printer,
   Download,
@@ -187,10 +187,188 @@ function getRelationLabel(rel: string): string {
   return map[rel] || rel
 }
 
-// ─── PRINT HANDLER ──────────────────────────────────────────
+// ─── PRINT HANDLER (ISOLATED IFRAME FOR 100% RELIABILITY) ──
+const isPrinting = ref(false)
+
 function handlePrint() {
-  window.print()
+  if (isPrinting.value) return
+  isPrinting.value = true
+
+  const printable = document.getElementById('resume-printable-area')
+  if (!printable) {
+    isPrinting.value = false
+    window.print()
+    return
+  }
+
+  // Remove existing print frame if present
+  const oldFrame = document.getElementById('kencana-resume-print-frame')
+  if (oldFrame) {
+    oldFrame.remove()
+  }
+
+  // Collect all stylesheets and style tags from current document
+  const styleNodes = Array.from(document.querySelectorAll('link[rel="stylesheet"], style'))
+  const stylesHtml = styleNodes.map(node => node.outerHTML).join('\n')
+
+  // Create isolated invisible iframe
+  const iframe = document.createElement('iframe')
+  iframe.id = 'kencana-resume-print-frame'
+  iframe.setAttribute(
+    'style',
+    'position: fixed; top: -9999px; left: -9999px; width: 210mm; height: 297mm; border: none; opacity: 0; pointer-events: none; z-index: -999;'
+  )
+  document.body.appendChild(iframe)
+
+  const frameDoc = iframe.contentWindow?.document
+  if (!frameDoc || !iframe.contentWindow) {
+    isPrinting.value = false
+    iframe.remove()
+    window.print()
+    return
+  }
+
+  const cleanDocTitle = `Resume_${candidateName.value.replace(/[^a-zA-Z0-9_\-]/g, '_')}`
+
+  frameDoc.open()
+  frameDoc.write(`<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>${cleanDocTitle}</title>
+  ${stylesHtml}
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 8mm 10mm 10mm 10mm;
+    }
+    *, *::before, *::after {
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+      box-sizing: border-box !important;
+    }
+    html, body {
+      background: #ffffff !important;
+      color: #0f172a !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important;
+      width: 100% !important;
+      height: auto !important;
+      overflow: visible !important;
+      font-size: 11px !important;
+      line-height: 1.5 !important;
+    }
+    #resume-printable-area {
+      display: block !important;
+      width: 100% !important;
+      max-width: 100% !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      box-shadow: none !important;
+      border: none !important;
+      border-radius: 0 !important;
+      background: #ffffff !important;
+      overflow: visible !important;
+    }
+    .resume-grid {
+      display: grid !important;
+      grid-template-columns: 32% 65% !important;
+      gap: 3% !important;
+      align-items: start !important;
+    }
+    .resume-sidebar {
+      grid-column: span 1 !important;
+      border-right: 1px solid #cbd5e1 !important;
+      padding-right: 12px !important;
+    }
+    .resume-main {
+      grid-column: span 1 !important;
+      min-width: 0 !important;
+    }
+    .break-inside-avoid, section, article {
+      break-inside: avoid !important;
+      page-break-inside: avoid !important;
+    }
+    .no-print {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  ${printable.outerHTML}
+</body>
+</html>`)
+  frameDoc.close()
+
+  const cleanup = () => {
+    isPrinting.value = false
+    try {
+      if (document.body.contains(iframe)) {
+        iframe.remove()
+      }
+    } catch {
+      // ignore
+    }
+  }
+
+  const runPrint = () => {
+    try {
+      iframe.contentWindow?.focus()
+      iframe.contentWindow?.print()
+    } catch (err) {
+      console.warn('Iframe print fallback to window.print():', err)
+      window.print()
+    } finally {
+      isPrinting.value = false
+      if (iframe.contentWindow) {
+        iframe.contentWindow.onafterprint = cleanup
+      }
+      setTimeout(cleanup, 60000)
+    }
+  }
+
+  // Ensure images are fully loaded before showing print dialog
+  const images = Array.from(frameDoc.images)
+  if (images.length === 0) {
+    setTimeout(runPrint, 250)
+  } else {
+    let pending = images.length
+    const onImgDone = () => {
+      pending--
+      if (pending <= 0) {
+        setTimeout(runPrint, 150)
+      }
+    }
+    images.forEach(img => {
+      if (img.complete) {
+        onImgDone()
+      } else {
+        img.onload = onImgDone
+        img.onerror = onImgDone
+      }
+    })
+    setTimeout(runPrint, 1000)
+  }
 }
+
+function handleKeydown(e: KeyboardEvent) {
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'p') {
+    if (props.isOpen) {
+      e.preventDefault()
+      handlePrint()
+    }
+  }
+}
+
+onMounted(() => {
+  window.addEventListener('keydown', handleKeydown)
+})
+
+onUnmounted(() => {
+  window.removeEventListener('keydown', handleKeydown)
+})
 </script>
 
 <template>
@@ -219,11 +397,16 @@ function handlePrint() {
           <button 
             type="button" 
             @click="handlePrint"
-            class="px-4 py-2 bg-red-600 hover:bg-red-700 text-white font-bold rounded-xl text-xs flex items-center space-x-1.5 shadow-sm transition-all cursor-pointer hover:shadow-md"
+            :disabled="isPrinting"
+            class="px-4 py-2 bg-red-600 hover:bg-red-700 disabled:opacity-60 text-white font-bold rounded-xl text-xs flex items-center space-x-1.5 shadow-sm transition-all cursor-pointer hover:shadow-md"
             title="Cetak atau Simpan Dokumen sebagai PDF"
           >
-            <Printer class="w-4 h-4" />
-            <span>Cetak / Simpan PDF</span>
+            <Printer v-if="!isPrinting" class="w-4 h-4" />
+            <svg v-else class="animate-spin -ml-0.5 mr-1 h-3.5 w-3.5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+              <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+              <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+            </svg>
+            <span>{{ isPrinting ? 'Menyiapkan Dokumen...' : 'Cetak / Simpan PDF' }}</span>
           </button>
 
           <!-- Close Button -->
@@ -246,11 +429,11 @@ function handlePrint() {
         <!-- ═════════════════════════════════════════════════════════════════════════ -->
         <article 
           id="resume-printable-area" 
-          class="w-full max-w-[210mm] bg-white rounded-2xl shadow-xl border border-slate-200/80 p-6 sm:p-8 md:p-9 text-slate-800 print:border-none print:shadow-none print:rounded-none print:p-0 print:m-0 print:max-w-none text-[11px] leading-relaxed font-sans overflow-hidden"
+          class="w-full max-w-[210mm] bg-white rounded-2xl shadow-xl border border-slate-200/80 p-6 sm:p-8 md:p-9 text-slate-800 print:border-none print:shadow-none print:rounded-none print:p-0 print:m-0 print:max-w-none text-[11px] leading-relaxed font-sans overflow-hidden print:overflow-visible"
         >
           
           <!-- Decorative Top Accent Bar -->
-          <div class="h-2 w-full bg-gradient-to-r from-red-600 via-rose-600 to-red-700 rounded-t-lg mb-5"></div>
+          <div class="h-2 w-full bg-gradient-to-r from-red-600 via-rose-600 to-red-700 rounded-t-lg mb-5 border-t-4 border-red-600"></div>
 
           <!-- ─── 1. HEADER RESUME RESMI ─── -->
           <header class="border-b border-slate-200 pb-5 mb-5">
@@ -333,17 +516,17 @@ function handlePrint() {
           </header>
 
           <!-- ─── 2. DUA KOLOM RESUME UTAMA ─── -->
-          <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-start print:grid-cols-12 resume-grid">
             
             <!-- ═══════════════════════════════════════════════════════ -->
             <!-- ─── KOLOM KIRI / SIDEBAR (4 Kolom / 33%) ────────────── -->
             <!-- ═══════════════════════════════════════════════════════ -->
-            <aside class="md:col-span-4 space-y-4 pr-0 md:pr-3 border-r-0 md:border-r border-slate-200">
+            <aside class="md:col-span-4 print:col-span-4 space-y-4 pr-0 md:pr-3 print:pr-3 border-r-0 md:border-r print:border-r border-slate-200 resume-sidebar">
               
               <!-- 1. DATA PRIBADI & KEPENDUDUKAN -->
               <section class="space-y-2">
                 <div class="flex items-center gap-2 pb-1 border-b border-slate-200">
-                  <div class="w-1.5 h-3.5 bg-red-600 rounded-full"></div>
+                  <div class="w-1.5 h-3.5 bg-red-600 rounded-full border border-red-600"></div>
                   <h3 class="font-black text-xs text-slate-900 uppercase tracking-wider">
                     Data Pribadi
                   </h3>
@@ -422,7 +605,7 @@ function handlePrint() {
               <!-- 2. KEAHLIAN & SOFTWARE (Rating Dots) -->
               <section v-if="skillsList.length" class="space-y-2 pt-1">
                 <div class="flex items-center gap-2 pb-1 border-b border-slate-200">
-                  <div class="w-1.5 h-3.5 bg-amber-500 rounded-full"></div>
+                  <div class="w-1.5 h-3.5 bg-amber-500 rounded-full border border-amber-500"></div>
                   <h3 class="font-black text-xs text-slate-900 uppercase tracking-wider">
                     Keahlian &amp; Software
                   </h3>
@@ -439,8 +622,8 @@ function handlePrint() {
                       <span 
                         v-for="dot in 5" 
                         :key="dot"
-                        class="w-1.5 h-1.5 rounded-full"
-                        :class="dot <= comp.level ? 'bg-red-600' : 'bg-slate-200'"
+                        class="w-2 h-2 rounded-full inline-block"
+                        :class="dot <= comp.level ? 'bg-red-600 border border-red-600' : 'bg-slate-100 border border-slate-300'"
                       ></span>
                     </div>
                   </div>
@@ -450,7 +633,7 @@ function handlePrint() {
               <!-- 3. PENGUASAAN BAHASA -->
               <section v-if="languagesList.length" class="space-y-2 pt-1">
                 <div class="flex items-center gap-2 pb-1 border-b border-slate-200">
-                  <div class="w-1.5 h-3.5 bg-blue-600 rounded-full"></div>
+                  <div class="w-1.5 h-3.5 bg-blue-600 rounded-full border border-blue-600"></div>
                   <h3 class="font-black text-xs text-slate-900 uppercase tracking-wider">
                     Penguasaan Bahasa
                   </h3>
@@ -473,7 +656,7 @@ function handlePrint() {
               <!-- 4. KONTAK DARURAT & KELUARGA -->
               <section v-if="profile?.families?.length" class="space-y-2 pt-1">
                 <div class="flex items-center gap-2 pb-1 border-b border-slate-200">
-                  <div class="w-1.5 h-3.5 bg-emerald-600 rounded-full"></div>
+                  <div class="w-1.5 h-3.5 bg-emerald-600 rounded-full border border-emerald-600"></div>
                   <h3 class="font-black text-xs text-slate-900 uppercase tracking-wider">
                     Kontak Darurat / Keluarga
                   </h3>
@@ -502,7 +685,7 @@ function handlePrint() {
               <!-- 5. PREFERENSI KERJA & KESIAPAN -->
               <section v-if="profile?.additional_info" class="space-y-2 pt-1">
                 <div class="flex items-center gap-2 pb-1 border-b border-slate-200">
-                  <div class="w-1.5 h-3.5 bg-indigo-600 rounded-full"></div>
+                  <div class="w-1.5 h-3.5 bg-indigo-600 rounded-full border border-indigo-600"></div>
                   <h3 class="font-black text-xs text-slate-900 uppercase tracking-wider">
                     Kesiapan Kerja
                   </h3>
@@ -537,7 +720,7 @@ function handlePrint() {
               <!-- 6. SKRINING KESEHATAN SINGKAT -->
               <section v-if="profile?.health_screening" class="space-y-1.5 pt-1">
                 <div class="flex items-center gap-2 pb-1 border-b border-slate-200">
-                  <div class="w-1.5 h-3.5 bg-rose-600 rounded-full"></div>
+                  <div class="w-1.5 h-3.5 bg-rose-600 rounded-full border border-rose-600"></div>
                   <h3 class="font-black text-xs text-slate-900 uppercase tracking-wider">
                     Kondisi Kesehatan
                   </h3>
@@ -567,7 +750,7 @@ function handlePrint() {
             <!-- ═══════════════════════════════════════════════════════ -->
             <!-- ─── KOLOM KANAN / BODY UTAMA (8 Kolom / 67%) ────────── -->
             <!-- ═══════════════════════════════════════════════════════ -->
-            <main class="md:col-span-8 space-y-5 min-w-0">
+            <main class="md:col-span-8 print:col-span-8 space-y-5 min-w-0 resume-main">
               
               <!-- 1. TENTANG SAYA / BIO RINGKAS (RAPUH DARI OVERFLOW) -->
               <section v-if="profile?.personal_data?.description || application.bio" class="space-y-2">
@@ -767,18 +950,24 @@ function handlePrint() {
 
       <!-- ─── BOTTOM ACTION BAR (Hidden on Print) ─── -->
       <div class="no-print px-6 py-3 bg-white border-t border-slate-200 flex items-center justify-between shrink-0">
-        <span class="text-xs text-slate-500 hidden sm:inline">
-          Tips: Pada kotak dialog Cetak, pilih tujuan <strong>"Simpan sebagai PDF (Save as PDF)"</strong> untuk mengunduh berkas.
-        </span>
+        <div class="text-xs text-slate-500 hidden sm:flex items-center gap-2">
+          <span class="px-2 py-0.5 rounded bg-amber-50 text-amber-700 border border-amber-200 font-bold text-[10px]">Tips Cetak</span>
+          <span>Pilih tujuan <strong>"Simpan sebagai PDF (Save as PDF)"</strong> dan centang opsi <strong>"Grafik latar belakang"</strong> untuk warna maksimal.</span>
+        </div>
 
         <div class="flex items-center space-x-2.5 w-full sm:w-auto justify-end">
           <button 
             type="button" 
             @click="handlePrint"
-            class="px-4 py-2 bg-red-600 hover:bg-red-700 text-white font-bold rounded-xl text-xs flex items-center space-x-1.5 cursor-pointer shadow-xs transition-colors hover:shadow-md"
+            :disabled="isPrinting"
+            class="px-4 py-2 bg-red-600 hover:bg-red-700 disabled:opacity-60 text-white font-bold rounded-xl text-xs flex items-center space-x-1.5 cursor-pointer shadow-xs transition-colors hover:shadow-md"
           >
-            <Download class="w-3.5 h-3.5" />
-            <span>Unduh / Simpan sebagai PDF</span>
+            <Download v-if="!isPrinting" class="w-3.5 h-3.5" />
+            <svg v-else class="animate-spin -ml-0.5 mr-1 h-3.5 w-3.5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+              <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+              <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+            </svg>
+            <span>{{ isPrinting ? 'Menyiapkan Dokumen...' : 'Unduh / Simpan sebagai PDF' }}</span>
           </button>
           <button 
             type="button" 
@@ -797,25 +986,19 @@ function handlePrint() {
 
 <style scoped>
 @media print {
-  /* Hide all elements on the page except the resume sheet */
-  :global(body *) {
-    visibility: hidden;
-  }
-  #resume-printable-area,
-  #resume-printable-area * {
-    visibility: visible !important;
-  }
-  #resume-printable-area {
-    position: absolute !important;
-    left: 0 !important;
-    top: 0 !important;
-    width: 100% !important;
-    max-width: 100% !important;
+  :global(html),
+  :global(body) {
+    background: #ffffff !important;
+    color: #0f172a !important;
     margin: 0 !important;
     padding: 0 !important;
-    border: none !important;
-    box-shadow: none !important;
-    background: white !important;
+    height: auto !important;
+    min-height: 100% !important;
+    overflow: visible !important;
+  }
+
+  .no-print {
+    display: none !important;
   }
 
   @page {
@@ -823,11 +1006,7 @@ function handlePrint() {
     margin: 8mm 10mm 10mm 10mm;
   }
 
-  .no-print {
-    display: none !important;
-  }
-
-  * {
+  *, *::before, *::after {
     -webkit-print-color-adjust: exact !important;
     print-color-adjust: exact !important;
   }
