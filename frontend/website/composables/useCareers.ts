@@ -1,4 +1,4 @@
-import { reactive, onMounted } from 'vue'
+import { ref, reactive, onMounted } from 'vue'
 import type { JobOpening } from '~/types'
 
 const fallbackJobs: JobOpening[] = [
@@ -201,27 +201,31 @@ function mapApiJob(j: any): JobOpening {
 
 // Global shared reactive state
 const sharedJobs = reactive<JobOpening[]>([...fallbackJobs])
-let hasFetched = false
+const isFetchingJobs = ref(false)
+const hasFetched = ref(false)
 
 export const useCareers = () => {
   const config = useRuntimeConfig()
   const apiBase = config.public?.apiBase || 'http://127.0.0.1:8080'
 
   const fetchLiveJobs = async () => {
+    isFetchingJobs.value = true
     try {
       const res = await $fetch<{ status: string; data: any[] }>(`${apiBase}/api/v1/public/jobs`)
       if (res?.data && Array.isArray(res.data) && res.data.length > 0) {
         const mapped = res.data.map(mapApiJob)
         sharedJobs.splice(0, sharedJobs.length, ...mapped)
-        hasFetched = true
       }
     } catch (err) {
       console.warn('Failed to fetch live career jobs, using fallback:', err)
+    } finally {
+      isFetchingJobs.value = false
+      hasFetched.value = true
     }
   }
 
   // Trigger fetch on client mount
-  if (import.meta.client && !hasFetched) {
+  if (import.meta.client && !hasFetched.value) {
     fetchLiveJobs()
   }
 
@@ -235,5 +239,7 @@ export const useCareers = () => {
     jobs: sharedJobs,
     fetchLiveJobs,
     incrementView,
+    isFetchingJobs,
+    hasFetched,
   }
 }

@@ -37,7 +37,7 @@ const route = useRoute()
 const router = useRouter()
 const slug = computed(() => (route.params.slug as string) || '')
 
-const { jobs, fetchLiveJobs, incrementView } = useCareers()
+const { jobs, fetchLiveJobs, incrementView, isFetchingJobs, hasFetched } = useCareers()
 const { isLoggedIn, user, openAuthModal, initAuth } = useMemberAuth()
 const {
   profile,
@@ -51,7 +51,7 @@ const {
 // Safe helper functions defined directly to prevent any HMR cache mismatch
 const getJobById = (idOrSlug: string) => {
   if (!idOrSlug) return undefined
-  const clean = String(idOrSlug).trim().toLowerCase()
+  const clean = decodeURIComponent(String(idOrSlug)).trim().toLowerCase()
   return jobs.find(j => 
     String(j.id).toLowerCase() === clean || 
     String((j as any).slug || '').toLowerCase() === clean ||
@@ -79,7 +79,19 @@ const getSimilarJobs = (currentId: string, limit = 3) => {
 
 // Current Job Data
 const job = computed(() => getJobById(slug.value))
+const isJobLoading = computed(() => !job.value && (!hasFetched.value || isFetchingJobs.value))
 const similarJobs = computed(() => getSimilarJobs(slug.value, 3))
+
+const formattedDeadline = computed(() => {
+  if (!job.value?.deadline) return ''
+  try {
+    const d = new Date(job.value.deadline)
+    if (isNaN(d.getTime())) return job.value.deadline
+    return d.toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' })
+  } catch {
+    return job.value.deadline
+  }
+})
 
 // Expired detection
 const isJobExpired = computed(() => {
@@ -195,7 +207,8 @@ const onApply = async () => {
 
   isSubmitting.value = true
   try {
-    const res = await submitApplication(null, job.value?.title || 'Posisi Karir Kencana')
+    const rawId = (job.value as any)?.raw_id || (typeof job.value?.id === 'number' ? job.value.id : null)
+    const res = await submitApplication(rawId, job.value?.title || 'Posisi Karir Kencana')
     if (res.success) {
       submitSuccess.value = true
       hasApplied.value = true
@@ -240,6 +253,9 @@ const shareToLinkedin = () => {
 
 // Dynamic Responsibilities tailored to position
 const roleResponsibilities = computed(() => {
+  if (job.value?.responsibilities && Array.isArray(job.value.responsibilities) && job.value.responsibilities.length > 0) {
+    return job.value.responsibilities
+  }
   const title = job.value?.title?.toLowerCase() || ''
   if (title.includes('branch manager')) {
     return [
@@ -352,8 +368,18 @@ useSeoMeta({
         </NuxtLink>
       </nav>
 
+      <!-- ════════ LOADING SKELETON STATE ════════ -->
+      <div v-if="isJobLoading" class="bg-white rounded-3xl border border-slate-200/80 p-12 text-center max-w-xl mx-auto shadow-sm my-12 animate-pulse space-y-4">
+        <div class="w-14 h-14 bg-slate-100 rounded-2xl mx-auto flex items-center justify-center text-slate-300">
+          <Briefcase class="w-7 h-7" />
+        </div>
+        <div class="h-5 bg-slate-200 rounded-full w-56 mx-auto"></div>
+        <div class="h-3.5 bg-slate-100 rounded-full w-72 mx-auto"></div>
+        <p class="text-xs text-slate-400 pt-2 font-medium">Memuat rincian posisi lowongan...</p>
+      </div>
+
       <!-- ════════ 404 STATE: JOB NOT FOUND ════════ -->
-      <div v-if="!job" class="bg-white rounded-3xl border border-slate-200/80 p-12 text-center max-w-xl mx-auto shadow-sm my-12">
+      <div v-else-if="!job" class="bg-white rounded-3xl border border-slate-200/80 p-12 text-center max-w-xl mx-auto shadow-sm my-12">
         <div class="w-16 h-16 bg-red-50 rounded-2xl flex items-center justify-center text-red-600 mx-auto mb-4">
           <Briefcase class="w-8 h-8" />
         </div>
@@ -414,8 +440,21 @@ useSeoMeta({
                 <span class="text-slate-300 hidden sm:inline">•</span>
                 <div class="flex items-center gap-1.5">
                   <GraduationCap class="w-4 h-4 text-slate-400" />
-                  <span>Pendidikan Minimal S1</span>
+                  <span>{{ job.education_level || 'Pendidikan Minimal S1' }}</span>
                 </div>
+                <template v-if="job.salary_range">
+                  <span class="text-slate-300 hidden sm:inline">•</span>
+                  <div class="flex items-center gap-1.5 font-bold text-emerald-700 bg-emerald-50 border border-emerald-200/60 px-2.5 py-0.5 rounded-md">
+                    <span>Gaji: {{ job.salary_range }}</span>
+                  </div>
+                </template>
+                <template v-if="job.deadline">
+                  <span class="text-slate-300 hidden sm:inline">•</span>
+                  <div class="flex items-center gap-1.5 font-semibold text-rose-600 bg-rose-50 border border-rose-200/60 px-2.5 py-0.5 rounded-md">
+                    <Calendar class="w-3.5 h-3.5" />
+                    <span>Batas Waktu: {{ formattedDeadline }}</span>
+                  </div>
+                </template>
                 <span class="text-slate-300 hidden sm:inline">•</span>
                 <div class="flex items-center gap-1.5 text-emerald-600 font-semibold">
                   <ShieldCheck class="w-4 h-4" />
@@ -460,6 +499,22 @@ useSeoMeta({
 
           <!-- ──────────────── LEFT / MAIN COLUMN (7 or 8 Cols) ──────────────── -->
           <main class="lg:col-span-7 xl:col-span-8 space-y-6">
+
+            <!-- Card 0: Deskripsi Pekerjaan -->
+            <section v-if="job.description" class="bg-white rounded-3xl border border-slate-200/80 p-6 sm:p-8 shadow-sm">
+              <div class="flex items-center gap-3 border-b border-slate-100 pb-4 mb-4">
+                <div class="w-10 h-10 rounded-2xl bg-red-50 text-red-600 flex items-center justify-center shrink-0">
+                  <FileText class="w-5 h-5" />
+                </div>
+                <div>
+                  <h2 class="text-base sm:text-lg font-bold text-slate-900">Deskripsi Pekerjaan</h2>
+                  <p class="text-xs text-slate-500 mt-0.5">Ringkasan peran dan tujuan posisi ini:</p>
+                </div>
+              </div>
+              <p class="text-xs sm:text-sm text-slate-700 leading-relaxed whitespace-pre-line font-medium bg-slate-50/70 p-4 rounded-2xl border border-slate-100">
+                {{ job.description }}
+              </p>
+            </section>
 
             <!-- Card 1: Kualifikasi & Persyaratan -->
             <section class="bg-white rounded-3xl border border-slate-200/80 p-6 sm:p-8 shadow-sm">
@@ -526,6 +581,21 @@ useSeoMeta({
                 <div>
                   <h2 class="text-base sm:text-lg font-bold text-slate-900">Keuntungan Berkarir di KENCANA</h2>
                   <p class="text-xs text-slate-500 mt-0.5">Benefit dan fasilitas yang mendukung kesejahteraan karyawan:</p>
+                </div>
+              </div>
+
+              <!-- Specific Position Benefits -->
+              <div v-if="job.benefits && job.benefits.length > 0" class="mb-5 space-y-2">
+                <h3 class="text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Benefit Spesifik Posisi:</h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  <div 
+                    v-for="(ben, idx) in job.benefits" 
+                    :key="idx"
+                    class="flex items-center gap-2.5 p-3 rounded-2xl bg-amber-50/70 border border-amber-200/70 text-xs text-amber-950 font-medium"
+                  >
+                    <Sparkles class="w-4 h-4 text-amber-500 shrink-0" />
+                    <span>{{ ben }}</span>
+                  </div>
                 </div>
               </div>
 
