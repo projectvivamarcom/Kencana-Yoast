@@ -293,16 +293,14 @@ watch(isLoggedIn, async (val) => {
 <template>
   <div class="min-h-screen bg-slate-50/60 pb-16">
 
-    <!-- ─── BREADCRUMB ─── -->
-    <div class="bg-white border-b border-gray-200 mt-16">
-      <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3 flex items-center gap-2 text-xs font-medium text-gray-500">
-        <NuxtLink to="/karir" class="text-red-600 hover:text-red-700 transition-colors">Karir</NuxtLink>
-        <span class="text-gray-300">/</span>
-        <span class="text-gray-800">Riwayat Lamaran Saya</span>
-      </div>
-    </div>
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 pt-6 pb-12 space-y-6">
 
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 pt-8 pb-12 space-y-6">
+      <!-- ─── BREADCRUMB / PENANDA HALAMAN ─── -->
+      <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-xs font-medium text-gray-500">
+        <NuxtLink to="/karir" class="text-red-600 hover:text-red-700 transition-colors font-medium">Karir</NuxtLink>
+        <span class="text-gray-300">/</span>
+        <span class="text-gray-700 font-semibold">Riwayat Lamaran Saya</span>
+      </nav>
 
       <!-- ─── PAGE HEADER ─── -->
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
