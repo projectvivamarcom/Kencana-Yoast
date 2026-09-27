@@ -290,8 +290,94 @@ const toggleTip = (stepNum: number) => {
   }
 }
 
+// Modal & Application Form State
+const activeJob = ref<JobOpening | null>(null)
+const isModalOpen = ref(false)
+const isSubmitting = ref(false)
+const submitSuccess = ref(false)
+const cvFileRaw = ref<File | null>(null)
+
+const formState = reactive({
+  fullName: '',
+  email: '',
+  phone: '',
+  bio: '',
+  cvFileName: '',
+  agreed: false
+})
+
+const openJobModal = async (job: JobOpening) => {
+  if (!isLoggedIn.value) {
+    openAuthModal({
+      mode: 'login',
+      title: 'Masuk untuk Mengajukan Lamaran',
+      subtitle: `Silakan masuk atau daftar akun KENCANA terlebih dahulu untuk melamar posisi "${job.title}". Data profil Anda akan otomatis terisi.`,
+      onSuccess: async () => {
+        await proceedOpenJobModal(job)
+      }
+    })
+    return
+  }
+  await proceedOpenJobModal(job)
+}
+
+const proceedOpenJobModal = async (job: JobOpening) => {
+  if (!profile.value) {
+    await fetchProfile()
+  }
+
+  // Check if profile is incomplete
+  if (profile.value && (!profile.value.is_eligible_to_apply || (profile.value.incomplete_sections && profile.value.incomplete_sections.length > 0))) {
+    incompleteItemsList.value = profile.value.incomplete_sections || [
+      'Data Diri',
+      'Data Diri -> Foto Profil',
+      'Data Pendidikan',
+      'Data Hubungan Keluarga',
+      'Data Pengalaman',
+      'Data Kesehatan',
+      'Informasi Tambahan (Waktu Bergabung, Riwayat Bekerja, Riwayat Proses, Referensi, CV, Ijazah & Transkrip)'
+    ]
+    isIncompleteModalOpen.value = true
+    return
+  }
+
+  activeJob.value = job
+  isModalOpen.value = true
+  submitSuccess.value = false
+  formState.fullName = memberUser.value?.name || profile.value?.personal_data?.full_name || ''
+  formState.email = memberUser.value?.email || ''
+  formState.phone = memberUser.value?.phone || profile.value?.personal_data?.phone || ''
+  formState.bio = profile.value?.personal_data?.description || ''
+  formState.cvFileName = profile.value?.additional_info?.cv_filename || ''
+  cvFileRaw.value = null
+  formState.agreed = false
+}
+
+const closeModal = () => {
+  isModalOpen.value = false
+  setTimeout(() => {
+    activeJob.value = null
+    submitSuccess.value = false
+  }, 200)
+}
+
+// Lock body scroll when modal is open and handle Escape key
+const handleKeydown = (e: KeyboardEvent) => {
+  if (e.key === 'Escape' && isModalOpen.value) {
+    closeModal()
+  }
+}
+
+watch(isModalOpen, (open) => {
+  if (process.client) {
+    document.body.style.overflow = open ? 'hidden' : ''
+  }
+})
+
 onMounted(() => {
   if (process.client) {
+    window.addEventListener('keydown', handleKeydown)
+
     if ('IntersectionObserver' in window && statsSectionRef.value) {
       const observer = new IntersectionObserver((entries) => {
         entries.forEach((entry) => {
@@ -307,6 +393,62 @@ onMounted(() => {
     }
   }
 })
+
+onUnmounted(() => {
+  if (process.client) {
+    window.removeEventListener('keydown', handleKeydown)
+    document.body.style.overflow = ''
+  }
+})
+
+const handleFileUpload = (e: Event) => {
+  const target = e.target as HTMLInputElement
+  if (target.files && target.files[0]) {
+    const file = target.files[0]
+    if (file.size > 2 * 1024 * 1024) {
+      alert('Ukuran berkas CV maksimal 2MB.')
+      target.value = ''
+      cvFileRaw.value = null
+      formState.cvFileName = ''
+      return
+    }
+    cvFileRaw.value = file
+    const safeName = formState.fullName ? formState.fullName.trim() : (profile.value?.personal_data?.full_name || 'Pelamar')
+    formState.cvFileName = `CV - ${safeName}.pdf`
+  } else {
+    cvFileRaw.value = null
+    formState.cvFileName = ''
+  }
+}
+
+const submitApplication = async () => {
+  if (!formState.fullName || !formState.email || !formState.phone || !formState.agreed) return
+  isSubmitting.value = true
+
+  const fd = new FormData()
+  if (activeJob.value?.id) fd.append('job_id', String(activeJob.value.id))
+  fd.append('job_title', activeJob.value?.title || 'Posisi Karir Kencana')
+  fd.append('full_name', formState.fullName)
+  fd.append('email', formState.email)
+  fd.append('phone', formState.phone)
+  if (formState.bio) fd.append('bio', formState.bio)
+  if (cvFileRaw.value) fd.append('cv_file', cvFileRaw.value)
+
+  const res = await submitCareerApplication(fd)
+  isSubmitting.value = false
+
+  if (res.success) {
+    submitSuccess.value = true
+  } else {
+    if (res.incomplete_sections && res.incomplete_sections.length > 0) {
+      isModalOpen.value = false
+      incompleteItemsList.value = res.incomplete_sections
+      isIncompleteModalOpen.value = true
+    } else {
+      alert(res.message || 'Gagal mengirimkan lamaran. Silakan periksa kembali berkas Anda.')
+    }
+  }
+}
 
 // SEO Configurations - strictly without links to kencanaindonesia.co.id
 useHead({
@@ -664,13 +806,12 @@ useSeoMeta({
         <!-- 3-COLUMN JOB CARDS GRID (MAX 6 PER HALAMAN) -->
         <div v-if="filteredJobs.length > 0" class="space-y-8">
           <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            <NuxtLink 
+            <div 
               v-for="job in paginatedJobs" 
               :key="job.id"
-              :to="`/karir/${job.id}`"
               class="bg-white rounded-2xl border border-slate-200/90 p-6 sm:p-7 shadow-sm hover:shadow-2xl hover:border-red-300 hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between group cursor-pointer relative overflow-hidden"
+              @click="openJobModal(job)"
             >
-
               <!-- Glowing Top Accent Line on Hover -->
               <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-red-600 via-rose-500 to-red-600 rounded-t-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
 
@@ -715,15 +856,16 @@ useSeoMeta({
 
               <!-- Card Bottom Action -->
               <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between">
-                <span 
+                <button 
+                  type="button"
                   class="inline-flex items-center space-x-1.5 text-xs font-bold text-red-600 group-hover:text-red-700 transition-colors"
                 >
-                  <span>Lihat Detail Lowongan</span>
+                  <span>Lihat Detail & Lamar</span>
                   <span class="group-hover:translate-x-1.5 transition-transform duration-300">→</span>
-                </span>
-                <span class="text-[11px] text-slate-400 font-medium">Buka Halaman</span>
+                </button>
+                <span class="text-[11px] text-slate-400 font-medium">Buka Portal</span>
               </div>
-            </NuxtLink>
+            </div>
           </div>
 
           <!-- ========== PAGINATION CONTROLS (MAX 6 ITEMS PER PAGE) ========== -->
@@ -821,5 +963,230 @@ useSeoMeta({
 
 
     </div>
+
+    <!-- 6. INTERACTIVE JOB APPLICATION & DETAIL MODAL -->
+    <Transition name="modal-fade">
+      <div 
+        v-if="isModalOpen && activeJob" 
+        class="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/60 backdrop-blur-sm overflow-y-auto"
+        @click.self="closeModal"
+      >
+        <div 
+          class="bg-white rounded-3xl max-w-4xl w-full max-h-[90vh] flex flex-col overflow-hidden shadow-2xl border border-slate-200 relative animate-in fade-in zoom-in-95 duration-200"
+        >
+          <!-- Modal Header -->
+          <div class="p-6 sm:p-7 border-b border-slate-200 flex items-start justify-between bg-slate-50/80">
+            <div class="space-y-2 pr-6">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-red-100 text-red-700">
+                  {{ activeJob.type }}
+                </span>
+                <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-slate-200 text-slate-800 flex items-center gap-1">
+                  <MapPin class="w-3 h-3 text-red-600" />
+                  {{ activeJob.location }}
+                </span>
+                <span class="text-xs font-medium px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600">
+                  {{ activeJob.department }}
+                </span>
+              </div>
+              <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 uppercase tracking-tight">
+                {{ activeJob.title }}
+              </h2>
+            </div>
+            <button 
+              type="button" 
+              @click="closeModal"
+              class="p-2 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-200/70 transition-transform duration-200 hover:rotate-90 cursor-pointer"
+            >
+              <X class="w-5 h-5" />
+            </button>
+          </div>
+
+          <!-- Modal Body -->
+          <div class="p-6 sm:p-8 overflow-y-auto space-y-8">
+            <!-- Submission Success State -->
+            <div v-if="submitSuccess" class="py-12 text-center space-y-4">
+              <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 mx-auto flex items-center justify-center shadow-lg animate-bounce">
+                <Check class="w-8 h-8" />
+              </div>
+              <div class="space-y-1">
+                <h3 class="text-2xl font-extrabold text-slate-900">Lamaran Anda Telah Berhasil Terkirim!</h3>
+                <p class="text-sm text-slate-600 max-w-md mx-auto leading-relaxed">
+                  Terima kasih telah mengajukan lamaran untuk posisi <strong>{{ activeJob.title }}</strong>. Tim Rekrutmen Kencana akan meninjau kualifikasi Anda dan menghubungi Anda bila memenuhi kriteria.
+                </p>
+              </div>
+              <button 
+                type="button" 
+                @click="closeModal"
+                class="mt-4 px-7 py-3 rounded-full text-xs font-bold text-white bg-slate-900 hover:bg-slate-800 shadow-md transition-colors cursor-pointer"
+              >
+                Tutup Jendela
+              </button>
+            </div>
+
+            <!-- Split Content: Requirements & Application Form -->
+            <div v-else class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+              <!-- Left Column: Requirements -->
+              <div class="lg:col-span-6 space-y-6">
+                <div>
+                  <h4 class="text-sm sm:text-base font-extrabold text-slate-900 mb-2">
+                    {{ activeJob.intro || 'Kualifikasi tenaga kerja yang kami butuhkan:' }}
+                  </h4>
+                  <ul class="space-y-2.5 pt-2">
+                    <li 
+                      v-for="(req, idx) in activeJob.requirements" 
+                      :key="idx" 
+                      class="flex items-start space-x-2.5 text-xs sm:text-sm text-slate-700 leading-relaxed"
+                    >
+                      <CheckCircle2 class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                      <span>{{ req }}</span>
+                    </li>
+                  </ul>
+                </div>
+
+                <div class="p-4 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-800 space-y-1">
+                  <p class="font-bold">Maklumat Bebas Biaya:</p>
+                  <p>Seluruh proses seleksi penerimaan karyawan di PT Kencana Maju Bersama tidak memungut biaya apapun.</p>
+                </div>
+              </div>
+
+              <!-- Right Column: Application Form -->
+              <div class="lg:col-span-6 bg-slate-50 p-6 sm:p-7 rounded-2xl border border-slate-200 space-y-4">
+                <h4 class="text-sm sm:text-base font-extrabold text-slate-900">
+                  Formulir Lamaran Kerja
+                </h4>
+
+                <form @submit.prevent="submitApplication" class="space-y-4">
+                  <!-- Full Name -->
+                  <div>
+                    <label for="applicant-name" class="block text-xs font-bold text-slate-700 mb-1">
+                      Nama Lengkap <span class="text-red-500">*</span>
+                    </label>
+                    <input 
+                      id="applicant-name"
+                      v-model="formState.fullName"
+                      type="text" 
+                      required
+                      placeholder="Contoh: Budi Santoso"
+                      class="w-full bg-white border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs text-slate-900 focus:outline-none focus:border-red-500 shadow-inner"
+                    />
+                  </div>
+
+                  <!-- Email -->
+                  <div>
+                    <label for="applicant-email" class="block text-xs font-bold text-slate-700 mb-1">
+                      Alamat Email <span class="text-red-500">*</span>
+                    </label>
+                    <input 
+                      id="applicant-email"
+                      v-model="formState.email"
+                      type="email" 
+                      required
+                      placeholder="nama@email.com"
+                      class="w-full bg-white border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs text-slate-900 focus:outline-none focus:border-red-500 shadow-inner"
+                    />
+                  </div>
+
+                  <!-- Phone / WhatsApp -->
+                  <div>
+                    <label for="applicant-phone" class="block text-xs font-bold text-slate-700 mb-1">
+                      Nomor Telepon / WhatsApp <span class="text-red-500">*</span>
+                    </label>
+                    <input 
+                      id="applicant-phone"
+                      v-model="formState.phone"
+                      type="tel" 
+                      required
+                      placeholder="081234567890"
+                      class="w-full bg-white border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs text-slate-900 focus:outline-none focus:border-red-500 shadow-inner"
+                    />
+                  </div>
+
+                  <!-- Bio / Message -->
+                  <div>
+                    <label for="applicant-bio" class="block text-xs font-bold text-slate-700 mb-1">
+                      Deskripsi Singkat / Pengantar
+                    </label>
+                    <textarea 
+                      id="applicant-bio"
+                      v-model="formState.bio"
+                      rows="3"
+                      placeholder="Tuliskan ringkasan pengalaman dan motivasi Anda..."
+                      class="w-full bg-white border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs text-slate-900 focus:outline-none focus:border-red-500 shadow-inner"
+                    ></textarea>
+                  </div>
+
+                  <!-- File Upload -->
+                  <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">
+                      Unggah CV / Resume (.pdf / .doc) <span class="text-red-500">*</span>
+                    </label>
+                    <div class="relative border-2 border-dashed border-slate-300 rounded-xl p-4 text-center hover:border-red-500 transition-colors bg-white cursor-pointer group">
+                      <input 
+                        type="file" 
+                        accept=".pdf,.doc,.docx" 
+                        required
+                        class="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
+                        @change="handleFileUpload"
+                      />
+                      <UploadCloud class="w-5 h-5 text-slate-400 group-hover:text-red-500 group-hover:scale-110 transition-all mx-auto mb-1" />
+                      <p class="text-xs text-slate-600 font-medium">
+                        {{ formState.cvFileName || 'Klik untuk memilih berkas CV (Maksimal 2MB)' }}
+                      </p>
+                    </div>
+                  </div>
+
+                  <!-- Consent Checkbox -->
+                  <div class="flex items-start space-x-2 pt-1">
+                    <input 
+                      id="consent" 
+                      v-model="formState.agreed"
+                      type="checkbox" 
+                      required
+                      class="mt-0.5 rounded border-slate-300 text-red-600 focus:ring-red-500 cursor-pointer"
+                    />
+                    <label for="consent" class="text-[11px] text-slate-600 leading-tight cursor-pointer">
+                      Saya menyatakan seluruh data yang saya masukkan adalah benar dan siap mengikuti rangkaian seleksi rekrutmen.
+                    </label>
+                  </div>
+
+                  <!-- Submit Button -->
+                  <div class="pt-2">
+                    <button 
+                      type="submit"
+                      :disabled="isSubmitting || !formState.agreed"
+                      class="w-full bg-[#060606] hover:bg-slate-800 disabled:opacity-50 text-white font-bold text-xs py-3.5 px-6 rounded-full transition-all flex items-center justify-center space-x-2 shadow-lg hover:shadow-xl hover:scale-[1.01] active:scale-95 cursor-pointer"
+                    >
+                      <span v-if="isSubmitting">Mengirimkan Lamaran...</span>
+                      <span v-else>Kirim Lamaran</span>
+                    </button>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </Transition>
+
+    <!-- Modal Peringatan Data Belum Lengkap -->
+    <CareerIncompleteModal v-model="isIncompleteModalOpen" :items="incompleteItemsList" />
   </div>
 </template>
+
+<style scoped>
+/* Modal bounce and blur transition */
+.modal-fade-enter-active,
+.modal-fade-leave-active {
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.modal-fade-enter-from,
+.modal-fade-leave-to {
+  opacity: 0;
+}
+.modal-fade-enter-from .animate-in,
+.modal-fade-leave-to .animate-in {
+  transform: scale(0.96);
+  opacity: 0;
+}
+</style>
