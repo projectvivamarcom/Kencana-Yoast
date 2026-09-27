@@ -615,7 +615,7 @@ class AdminCareerController extends Controller
                 new CandidateNotificationMail(
                     emailSubject: $subject,
                     emailBody: $body,
-                    senderEmail: $senderEmail,
+                    replyToEmail: $senderEmail,
                     senderName: $senderName,
                     recipientName: $application->full_name
                 )

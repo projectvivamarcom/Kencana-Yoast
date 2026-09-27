@@ -16,7 +16,7 @@ const emit = defineEmits<{
 
 const activeTab = ref<'edit' | 'preview'>('edit')
 const selectedTemplate = ref('interview')
-const senderEmail = ref('admin@kencanaindonesia.co.id')
+const senderEmail = ref('hr@kencanaindonesia.co.id')
 const senderName = ref('HRD PT Kencana Maju Bersama')
 const emailSubject = ref('')
 const emailBody = ref('')
@@ -285,13 +285,14 @@ async function handleSendEmail() {
           <!-- Sender Details -->
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 p-3 rounded-xl bg-gray-50 border border-gray-200">
             <div>
-              <label class="block font-semibold text-gray-700 mb-1">Email Pengirim HRD (Reply-To)</label>
+              <label class="block font-semibold text-gray-700 mb-1">Email Balasan HRD (Reply-To)</label>
               <input 
                 v-model="senderEmail"
                 type="email"
-                placeholder="admin@kencanaindonesia.co.id"
+                placeholder="hr@kencanaindonesia.co.id"
                 class="w-full px-3 py-1.5 border border-gray-300 rounded-lg text-xs bg-white outline-none focus:ring-2 focus:ring-red-500"
               />
+              <span class="text-[10px] text-gray-400 mt-0.5 block">Balasan dari kandidat akan langsung masuk ke email ini.</span>
             </div>
             <div>
               <label class="block font-semibold text-gray-700 mb-1">Nama Pengirim</label>
@@ -301,6 +302,7 @@ async function handleSendEmail() {
                 placeholder="HRD PT Kencana Maju Bersama"
                 class="w-full px-3 py-1.5 border border-gray-300 rounded-lg text-xs bg-white outline-none focus:ring-2 focus:ring-red-500"
               />
+              <span class="text-[10px] text-gray-400 mt-0.5 block">Identitas pengirim yang dilihat oleh kandidat.</span>
             </div>
           </div>
 
@@ -340,7 +342,8 @@ async function handleSendEmail() {
             <div class="p-5 bg-white space-y-3">
               <div class="text-[11px] text-gray-400 border-b pb-2 space-y-0.5">
                 <div><strong>Kepada:</strong> {{ candidate.full_name }} &lt;{{ candidate.email }}&gt;</div>
-                <div><strong>Dari:</strong> {{ senderName }} &lt;{{ senderEmail }}&gt;</div>
+                <div><strong>Pengirim Resmi:</strong> {{ senderName }} &lt;admin@kencanaindonesia.co.id&gt;</div>
+                <div><strong>Balas Ke (Reply-To):</strong> {{ senderEmail || 'hr@kencanaindonesia.co.id' }}</div>
                 <div><strong>Subjek:</strong> {{ emailSubject }}</div>
               </div>
               <div class="pt-2 text-xs text-gray-800 whitespace-pre-line leading-relaxed font-sans">
