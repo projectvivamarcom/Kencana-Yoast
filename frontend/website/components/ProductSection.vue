@@ -45,7 +45,7 @@ const products: FeaturedProduct[] = [
     id: '3',
     title: 'Ceiling',
     subtitle: 'Dekoratif 3D',
-    image: '/assets/img/ceiling-transparent.png',
+    image: '/assets/img/home/ceiling.png',
     link: '/produk-sub-page-dekoratif-ceilling',
     category: 'dekoratif',
     categoryName: 'Dekoratif'
@@ -54,7 +54,7 @@ const products: FeaturedProduct[] = [
     id: '4',
     title: 'Atap',
     subtitle: 'uPVC Kencana',
-    image: '/assets/img/atap-upvc-transparent.png',
+    image: '/assets/img/home/upvc.png',
     link: '/detail-produk-roofingwailing-atap-upvc',
     category: 'roofing-walling',
     categoryName: 'Roofing & Walling'
@@ -63,7 +63,7 @@ const products: FeaturedProduct[] = [
     id: '5',
     title: 'Atap',
     subtitle: 'Baja Ringan Spandek',
-    image: '/assets/img/atap-transparent.png',
+    image: '/assets/img/home/atap.png',
     link: '/produk-roofing-wailling-atap',
     category: 'roofing-walling',
     categoryName: 'Roofing & Walling'
@@ -72,7 +72,7 @@ const products: FeaturedProduct[] = [
     id: '6',
     title: 'Genteng',
     subtitle: 'Metal Pasir & Polos',
-    image: '/assets/img/genteng-transparent.png',
+    image: '/assets/img/home/genteng.png',
     link: '/products?cat=genteng',
     category: 'roofing-walling',
     categoryName: 'Roofing & Walling'
@@ -81,7 +81,7 @@ const products: FeaturedProduct[] = [
     id: '7',
     title: 'Rangka Atap',
     subtitle: 'Truss Baja Ringan SNI',
-    image: '/assets/img/rangka-atap-transparent.png',
+    image: '/assets/img/home/rangkaatap.png',
     link: '/produk-struktural-2',
     category: 'struktural',
     categoryName: 'Struktural'
