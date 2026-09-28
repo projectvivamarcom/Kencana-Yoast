@@ -232,7 +232,7 @@ useHead({
         </div>
 
         <!-- Judul di tengah (Rapi & Seimbang) -->
-        <h1 class="text-3xl xs:text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-normal drop-shadow-xl text-center px-4 leading-[1.25]">
+        <h1 class="text-3xl xs:text-4xl sm:text-5xl lg:text-6xl font-normal text-white tracking-normal drop-shadow-sm text-center px-4 leading-[1.25]">
           {{ currentArticle.title }}
         </h1>
 

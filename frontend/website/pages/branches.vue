@@ -161,9 +161,9 @@ const resetAllFilters = () => {
             <Globe2 class="w-3.5 h-3.5" />
             <span>Jangkauan Distribusi Nasional</span>
           </div>
-          <h1 class="text-3xl xs:text-4xl sm:text-5xl lg:text-[54px] font-extrabold text-white leading-[1.25] tracking-normal">
+          <h1 class="text-3xl xs:text-4xl sm:text-5xl lg:text-[54px] font-normal text-white leading-[1.25] tracking-normal">
             Distributor &amp; Cabang <br class="hidden sm:inline" />
-            <span class="text-red-500 font-extrabold">KENCANA</span> Indonesia
+            <span class="text-red-500 font-normal">KENCANA</span> Indonesia
           </h1>
           <p class="text-xs xs:text-sm sm:text-base text-slate-200 font-medium leading-relaxed max-w-xl">
             Temukan jaringan pabrik, kantor cabang, dan depo resmi PT Kencana Maju Bersama (KMB) yang tersebar di {{ branches.length }} titik strategis di seluruh wilayah Nusantara.

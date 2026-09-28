@@ -115,7 +115,7 @@ const toggleSortOrder = () => {
 
       <div class="relative z-10 flex flex-col items-center justify-center text-center max-w-xl mx-auto my-auto px-4 pt-20 sm:pt-24 animate-hero-content-down">
         <!-- Judul "Berita & Edukasi" -->
-        <h1 class="text-4xl xs:text-5xl sm:text-6xl lg:text-7xl font-extrabold text-white tracking-normal leading-[1.2] drop-shadow-lg text-center">
+        <h1 class="text-4xl xs:text-5xl sm:text-6xl lg:text-7xl font-normal text-white tracking-normal leading-[1.2] drop-shadow-sm text-center">
           Berita &amp; Edukasi
         </h1>
 

@@ -54,7 +54,7 @@ const scrollTo = (id: string) => {
             KENCANA Architectural Door Collection
           </div>
 
-          <h1 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-[1.15]">
+          <h1 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-normal text-white tracking-normal leading-[1.15]">
             Pintu Baja Ringan ZINIUM: <br class="hidden sm:inline" />
             <span class="text-transparent bg-clip-text bg-gradient-to-r from-white via-slate-100 to-slate-400">
               Presisi, Anti Lapuk &amp; Tahan Air Seumur Hidup.

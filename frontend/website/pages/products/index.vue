@@ -190,8 +190,8 @@ useHead({
       <!-- Content -->
       <div class="relative z-10 max-w-[1300px] mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-4 pt-20 sm:pt-24 animate-hero-content-down">
         <span class="text-xs uppercase tracking-widest font-extrabold text-red-500">Solusi Konstruksi Baja Ringan</span>
-        <h1 class="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-normal leading-[1.2] drop-shadow-lg">
-          Katalog Produk <span class="text-red-500 font-extrabold">KENCANA</span>
+        <h1 class="text-4xl sm:text-6xl lg:text-7xl font-normal tracking-normal leading-[1.2] drop-shadow-sm">
+          Katalog Produk <span class="text-red-500 font-normal">KENCANA</span>
         </h1>
         <p class="text-sm sm:text-base md:text-lg text-slate-200 max-w-2xl mx-auto leading-relaxed drop-shadow">
           Material konstruksi baja lapis seng-aluminium berstandar SNI dengan presisi milimeter dan jaminan kualitas tidak tipu-tipu.

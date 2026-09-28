@@ -44,7 +44,7 @@ const isTechnicalModalOpen = ref(false)
             {{ product.categoryBadge }}
           </div>
 
-          <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white mb-3 leading-tight">
+          <h1 class="text-3xl sm:text-4xl lg:text-5xl font-normal tracking-normal text-white mb-3 leading-tight">
             {{ product.title }} <span class="text-[#E31E24]">KENCANA</span>
           </h1>
 

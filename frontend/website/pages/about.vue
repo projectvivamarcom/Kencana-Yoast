@@ -105,7 +105,7 @@ const keunggulanPillars = [
   <!-- Hero Content Overlay -->
   <div class="relative z-10 w-full max-w-[1340px] mx-auto px-5 sm:px-8 md:px-10 lg:px-16 pt-20 sm:pt-24 pb-12 sm:pb-16 animate-hero-content-down">
     <div class="max-w-full sm:max-w-md md:max-w-xl text-white">
-      <h1 class="hero-anim hero-anim-1 text-4xl xs:text-5xl sm:text-6xl lg:text-[64px] font-extrabold text-white leading-[1.25] tracking-normal mb-6 drop-shadow-lg">
+      <h1 class="hero-anim hero-anim-1 text-4xl xs:text-5xl sm:text-6xl lg:text-[64px] font-normal text-white leading-[1.25] tracking-normal mb-6 drop-shadow-sm">
         Profil<br />Perusahaan
       </h1>
       <p class="hero-anim hero-anim-2 text-xs xs:text-sm sm:text-base font-bold text-white uppercase tracking-[0.2em] sm:tracking-[0.25em] drop-shadow">
