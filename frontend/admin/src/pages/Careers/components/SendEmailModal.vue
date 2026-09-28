@@ -31,104 +31,87 @@ const templates: Record<string, { label: string; subject: string; body: string }
   interview: {
     label: '📅 Undangan Wawancara Kerja (Interview)',
     subject: 'Undangan Wawancara Kerja: {posisi_lowongan} - PT Kencana Maju Bersama',
-    body: `Yth. Sdr/i. {nama_pelamar},
-
-Terima kasih atas minat dan lamaran yang Anda ajukan untuk posisi {posisi_lowongan} di PT Kencana Maju Bersama.
-
-Setelah melalui seleksi berkas awal, kami mengundang Anda untuk mengikuti tahapan Wawancara Kerja yang akan diselenggarakan pada:
-
-Hari, Tanggal : [Hari, Tanggal Wawancara]
-Waktu          : [Jam Pelaksanaan, contoh: 09.00 WIB]
-Metode         : [Tatap Muka / Online via Google Meet/Zoom]
-Lokasi/Link    : [Alamat Kantor Cabang / Tautan Meeting]
-Bertemu dengan : Tim HR & User PT Kencana Maju Bersama
-
-Hal-hal yang perlu dipersiapkan:
-1. Mengenakan pakaian formal dan rapi
-2. Membawa berkas CV, KTP, dan Ijazah asli (untuk verifikasi)
-3. Hadir 15 menit sebelum jadwal wawancara dimulai
-
-Mohon konfirmasi kehadiran Anda dengan membalas email ini selambat-lambatnya 1x24 jam sebelum jadwal wawancara.
-
-Hormat kami,
-Tim Rekrutmen & SDM
-PT Kencana Maju Bersama
-https://kencanaindonesia.co.id/`
+    body: `<p>Yth. Sdr/i. <strong>{nama_pelamar}</strong>,</p>
+<p>Terima kasih atas minat dan lamaran yang Anda ajukan untuk posisi <strong>{posisi_lowongan}</strong> di PT Kencana Maju Bersama.</p>
+<p>Setelah melalui seleksi berkas awal, kami mengundang Anda untuk mengikuti tahapan <strong>Wawancara Kerja</strong> yang akan diselenggarakan pada:</p>
+<p>
+<strong>Hari, Tanggal :</strong> [Hari, Tanggal Wawancara]<br>
+<strong>Waktu :</strong> [Jam Pelaksanaan, contoh: 09.00 WIB]<br>
+<strong>Metode :</strong> [Tatap Muka / Online via Google Meet/Zoom]<br>
+<strong>Lokasi / Link :</strong> [Alamat Kantor Cabang / Tautan Meeting]<br>
+<strong>Bertemu dengan :</strong> Tim HR &amp; User PT Kencana Maju Bersama
+</p>
+<p><strong>Hal-hal yang perlu dipersiapkan:</strong></p>
+<ul>
+<li>Mengenakan pakaian formal dan rapi</li>
+<li>Membawa berkas CV, KTP, dan Ijazah asli (untuk verifikasi)</li>
+<li>Hadir 15 menit sebelum jadwal wawancara dimulai</li>
+</ul>
+<p>Mohon konfirmasi kehadiran Anda dengan membalas email ini selambat-lambatnya 1x24 jam sebelum jadwal wawancara.</p>
+<p>Hormat kami,<br>
+<strong>Tim Rekrutmen &amp; SDM</strong><br>
+PT Kencana Maju Bersama<br>
+<a href="https://kencanaindonesia.co.id/">https://kencanaindonesia.co.id/</a></p>`
   },
   assessment: {
     label: '📝 Panggilan Psikotes / Tes Teknis',
     subject: 'Undangan Tes Teknis / Psikotes: {posisi_lowongan} - PT Kencana Maju Bersama',
-    body: `Yth. Sdr/i. {nama_pelamar},
-
-Melanjutkan proses rekrutmen untuk posisi {posisi_lowongan}, kami mengundang Anda untuk mengikuti tahapan Tes Kemampuan & Psikotes pada:
-
-Hari, Tanggal : [Hari, Tanggal]
-Waktu          : [Waktu Pelaksanaan]
-Platform       : [Online / Offline di Kantor Kencana]
-Instruksi      : [Tautan atau Petunjuk Khusus]
-
-Mohon mempersiapkan perangkat laptop/komputer dengan koneksi internet yang stabil selama pengerjaan tes berlangsung.
-
-Hormat kami,
-Tim Rekrutmen & SDM
-PT Kencana Maju Bersama
-https://kencanaindonesia.co.id/`
+    body: `<p>Yth. Sdr/i. <strong>{nama_pelamar}</strong>,</p>
+<p>Melanjutkan proses rekrutmen untuk posisi <strong>{posisi_lowongan}</strong>, kami mengundang Anda untuk mengikuti tahapan <strong>Tes Kemampuan &amp; Psikotes</strong> pada:</p>
+<p>
+<strong>Hari, Tanggal :</strong> [Hari, Tanggal]<br>
+<strong>Waktu :</strong> [Waktu Pelaksanaan]<br>
+<strong>Platform :</strong> [Online / Offline di Kantor Kencana]<br>
+<strong>Instruksi :</strong> [Tautan atau Petunjuk Khusus]
+</p>
+<p>Mohon mempersiapkan perangkat laptop/komputer dengan koneksi internet yang stabil selama pengerjaan tes berlangsung.</p>
+<p>Hormat kami,<br>
+<strong>Tim Rekrutmen &amp; SDM</strong><br>
+PT Kencana Maju Bersama<br>
+<a href="https://kencanaindonesia.co.id/">https://kencanaindonesia.co.id/</a></p>`
   },
   offering: {
     label: '🎉 Penawaran Kerja (Offering Letter)',
     subject: 'Pemberitahuan Penawaran Kerja (Job Offering): {posisi_lowongan} - PT Kencana Maju Bersama',
-    body: `Yth. Sdr/i. {nama_pelamar},
-
-Selamat! Berdasarkan hasil evaluasi seluruh tahapan seleksi, kami dengan senang hati menyampaikan penawaran resmi untuk bergabung bersama keluarga besar PT Kencana Maju Bersama pada posisi:
-
-Posisi       : {posisi_lowongan}
-Penempatan   : [Lokasi Cabang / Kantor Pusat]
-Tanggal Mulai: [Tanggal Masuk Kerja]
-
-Rincian paket kompensasi, tunjangan fasilitas, serta draft perjanjian kerja kami lampirkan dalam dokumen resmi penawaran ini.
-
-Mohon konfirmasi kesediaan dan tanda tangan Anda selambat-lambatnya 3 (tiga) hari kerja sejak email ini diterima.
-
-Kami sangat menantikan kontribusi dan kolaborasi Anda bersama pelopor baja ringan terpercaya di Indonesia.
-
-Hormat kami,
-Manajemen & HRD
-PT Kencana Maju Bersama
-https://kencanaindonesia.co.id/`
+    body: `<p>Yth. Sdr/i. <strong>{nama_pelamar}</strong>,</p>
+<p>Selamat! Berdasarkan hasil evaluasi seluruh tahapan seleksi, kami dengan senang hati menyampaikan penawaran resmi untuk bergabung bersama keluarga besar PT Kencana Maju Bersama pada posisi:</p>
+<p>
+<strong>Posisi :</strong> {posisi_lowongan}<br>
+<strong>Penempatan :</strong> [Lokasi Cabang / Kantor Pusat]<br>
+<strong>Tanggal Mulai :</strong> [Tanggal Masuk Kerja]
+</p>
+<p>Rincian paket kompensasi, tunjangan fasilitas, serta draft perjanjian kerja kami lampirkan dalam dokumen resmi penawaran ini.</p>
+<p>Mohon konfirmasi kesediaan dan tanda tangan Anda selambat-lambatnya 3 (tiga) hari kerja sejak email ini diterima.</p>
+<p>Kami sangat menantikan kontribusi dan kolaborasi Anda bersama pelopor baja ringan terpercaya di Indonesia.</p>
+<p>Hormat kami,<br>
+<strong>Manajemen &amp; HRD</strong><br>
+PT Kencana Maju Bersama<br>
+<a href="https://kencanaindonesia.co.id/">https://kencanaindonesia.co.id/</a></p>`
   },
   rejection: {
     label: '🙏 Penolakan Sopan & Apresiatif',
     subject: 'Pembaruan Status Lamaran: {posisi_lowongan} - PT Kencana Maju Bersama',
-    body: `Yth. Sdr/i. {nama_pelamar},
-
-Terima kasih atas waktu, usaha, dan antusiasme Anda dalam mengikuti proses seleksi untuk posisi {posisi_lowongan} di PT Kencana Maju Bersama.
-
-Setelah mempertimbangkan secara seksama seluruh kualifikasi dan kebutuhan formasi saat ini, dengan berat hati kami sampaikan bahwa kami belum dapat melanjutkan lamaran Anda ke tahapan berikutnya.
-
-Keputusan ini bukanlah cerminan dari kemampuan Anda, melainkan kesesuaian profil dengan kebutuhan spesifik posisi yang tersedia saat ini. Profil Anda akan tetap tersimpan dalam Talent Pool kami untuk peluang karir di masa depan.
-
-Kami mendoakan yang terbaik bagi kesuksesan karir profesional Anda di masa yang akan datang.
-
-Hormat kami,
-Tim Rekrutmen & SDM
-PT Kencana Maju Bersama
-https://kencanaindonesia.co.id/`
+    body: `<p>Yth. Sdr/i. <strong>{nama_pelamar}</strong>,</p>
+<p>Terima kasih atas waktu, usaha, dan antusiasme Anda dalam mengikuti proses seleksi untuk posisi <strong>{posisi_lowongan}</strong> di PT Kencana Maju Bersama.</p>
+<p>Setelah mempertimbangkan secara seksama seluruh kualifikasi dan kebutuhan formasi saat ini, dengan berat hati kami sampaikan bahwa kami belum dapat melanjutkan lamaran Anda ke tahapan berikutnya.</p>
+<p>Keputusan ini bukanlah cerminan dari kemampuan Anda, melainkan kesesuaian profil dengan kebutuhan spesifik posisi yang tersedia saat ini. Profil Anda akan tetap tersimpan dalam Talent Pool kami untuk peluang karir di masa depan.</p>
+<p>Kami mendoakan yang terbaik bagi kesuksesan karir profesional Anda di masa yang akan datang.</p>
+<p>Hormat kami,<br>
+<strong>Tim Rekrutmen &amp; SDM</strong><br>
+PT Kencana Maju Bersama<br>
+<a href="https://kencanaindonesia.co.id/">https://kencanaindonesia.co.id/</a></p>`
   },
   custom: {
     label: '💬 Pesan Kustom / Permintaan Berkas Tambahan',
     subject: 'Informasi Lamaran: {posisi_lowongan} - PT Kencana Maju Bersama',
-    body: `Yth. Sdr/i. {nama_pelamar},
-
-Terkait dengan lamaran kerja Anda untuk posisi {posisi_lowongan} di PT Kencana Maju Bersama, terdapat beberapa hal yang perlu kami konfirmasikan:
-
-[Tuliskan pesan atau permintaan berkas tambahan di sini]
-
-Mohon tanggapan Anda dengan membalas email ini sesegera mungkin.
-
-Hormat kami,
-Tim Rekrutmen & SDM
-PT Kencana Maju Bersama
-https://kencanaindonesia.co.id/`
+    body: `<p>Yth. Sdr/i. <strong>{nama_pelamar}</strong>,</p>
+<p>Terkait dengan lamaran kerja Anda untuk posisi <strong>{posisi_lowongan}</strong> di PT Kencana Maju Bersama, terdapat beberapa hal yang perlu kami konfirmasikan:</p>
+<p>[Tuliskan pesan atau permintaan berkas tambahan di sini]</p>
+<p>Mohon tanggapan Anda dengan membalas email ini sesegera mungkin.</p>
+<p>Hormat kami,<br>
+<strong>Tim Rekrutmen &amp; SDM</strong><br>
+PT Kencana Maju Bersama<br>
+<a href="https://kencanaindonesia.co.id/">https://kencanaindonesia.co.id/</a></p>`
   }
 }
 

@@ -128,6 +128,19 @@ function handleRemoveLink() {
   exec('unlink')
 }
 
+function normalizeHtml(val?: string): string {
+  if (!val) return ''
+  // If it already contains HTML block or break tags, return as-is
+  if (/<(p|div|h[1-6]|ul|ol|li|blockquote|table|br)[\s\S]*>/i.test(val)) {
+    return val
+  }
+  // Otherwise convert plain text newlines to clean HTML paragraphs
+  return val
+    .split(/\r?\n\s*\r?\n/)
+    .map(para => `<p>${para.trim().replace(/\r?\n/g, '<br>')}</p>`)
+    .join('')
+}
+
 // Switch between Visual (WYSIWYG) and Code (HTML source)
 function setMode(newMode: 'visual' | 'code') {
   if (mode.value === newMode) return
@@ -137,7 +150,7 @@ function setMode(newMode: 'visual' | 'code') {
     mode.value = 'visual'
     nextTick(() => {
       if (editorRef.value) {
-        editorRef.value.innerHTML = props.modelValue || ''
+        editorRef.value.innerHTML = normalizeHtml(props.modelValue)
       }
     })
   }
@@ -160,9 +173,10 @@ function handlePaste(e: ClipboardEvent) {
 // Watch modelValue from outside (e.g. when opening modal for edit)
 watch(() => props.modelValue, (newVal) => {
   if (editorRef.value && mode.value === 'visual') {
+    const formatted = normalizeHtml(newVal)
     // Only update innerHTML if it's different to prevent resetting cursor
-    if (editorRef.value.innerHTML !== newVal) {
-      editorRef.value.innerHTML = newVal || ''
+    if (editorRef.value.innerHTML !== formatted && editorRef.value.innerHTML !== newVal) {
+      editorRef.value.innerHTML = formatted
     }
   }
 })
@@ -180,7 +194,7 @@ const charCount = computed(() => {
 
 onMounted(() => {
   if (editorRef.value) {
-    editorRef.value.innerHTML = props.modelValue || ''
+    editorRef.value.innerHTML = normalizeHtml(props.modelValue)
   }
   document.addEventListener('selectionchange', updateActiveStates)
 })
