@@ -193,7 +193,7 @@ async function handleSendEmail() {
       emit('close')
     }, 1200)
   } catch (err: any) {
-    errorMessage.value = err.response?.data?.message || 'Gagal mengirim email.'
+    errorMessage.value = err.response?.data?.message || err.message || 'Gagal mengirim email.'
     showConfirmDialog.value = false
   } finally {
     isSubmitting.value = false

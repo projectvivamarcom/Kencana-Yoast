@@ -108,7 +108,9 @@ export const careerService = {
     body: string
     template_type?: string
   }): Promise<CareerEmailLog> {
-    const res = await laravelClient.post(`/admin/careers/applications/${id}/send-email`, payload)
+    const res = await laravelClient.post(`/admin/careers/applications/${id}/send-email`, payload, {
+      timeout: 60000
+    })
     return res.data.data
   },
 

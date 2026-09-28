@@ -8,7 +8,7 @@ export const laravelClient = axios.create({
     'Content-Type': 'application/json',
     Accept: 'application/json'
   },
-  timeout: 15000
+  timeout: 30000
 })
 
 // Attach Bearer Token automatically
