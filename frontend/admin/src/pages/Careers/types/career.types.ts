@@ -43,8 +43,6 @@ export interface CareerApplication {
   interview_type?: 'offline' | 'online' | null
   hr_notes?: string | null
   rejection_reason?: string | null
-  email_logs_count?: number
-  email_logs?: CareerEmailLog[]
   created_at: string
   updated_at: string
   job_posting?: {

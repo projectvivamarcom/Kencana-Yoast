@@ -3,7 +3,6 @@ import { ref, watch, computed } from 'vue'
 import { 
   X, 
   Mail, 
-  MailCheck,
   Phone, 
   ExternalLink, 
   FileText, 
@@ -290,7 +289,7 @@ const tabList = computed(() => [
   { id: 'family' as const, label: 'Keluarga', icon: Users, count: profile.value?.families?.length || 0 },
   { id: 'health' as const, label: 'Kesehatan', icon: HeartPulse },
   { id: 'additional' as const, label: 'Dokumen', icon: FileText },
-  { id: 'communication' as const, label: 'Email & Catatan HRD', icon: emailLogs.value.length > 0 ? MailCheck : MessageSquare, count: emailLogs.value.length },
+  { id: 'communication' as const, label: 'Catatan HRD', icon: MessageSquare, count: emailLogs.value.length },
 ])
 
 // ─── COMPUTED DATA SECTIONS MATCHING APPLICANT INPUT FORM ────
@@ -421,24 +420,6 @@ defineExpose({
                 >
                   <ShieldCheck v-if="application.source === 'member'" class="w-3 h-3 text-emerald-600" />
                   <span>{{ application.source === 'member' ? 'Member Terverifikasi' : 'Arsip WordPress' }}</span>
-                </span>
-
-                <!-- Email Sent Badge -->
-                <span 
-                  v-if="emailLogs.length > 0"
-                  class="inline-flex items-center space-x-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 tracking-wide cursor-pointer hover:bg-emerald-100 transition-colors"
-                  :title="'Sudah terkirim ' + emailLogs.length + ' email ke kandidat ini. Klik tab Catatan HRD untuk melihat.'"
-                  @click="activeProfileTab = 'communication'"
-                >
-                  <MailCheck class="w-3 h-3 text-emerald-600" />
-                  <span>{{ emailLogs.length }} Email Terkirim</span>
-                </span>
-                <span 
-                  v-else
-                  class="inline-flex items-center space-x-1 px-2 py-0.5 rounded-full text-[10px] font-medium bg-slate-100 text-slate-500 border border-slate-200 tracking-wide"
-                >
-                  <Mail class="w-3 h-3 text-slate-400" />
-                  <span>Belum Diemail</span>
                 </span>
               </div>
 

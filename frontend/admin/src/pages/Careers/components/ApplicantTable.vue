@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref, computed } from 'vue'
-import { Phone, Eye, MailCheck, Mail, Send } from 'lucide-vue-next'
+import { Phone, Eye } from 'lucide-vue-next'
 import type { CareerApplication } from '../types/career.types'
 
 const props = defineProps<{
@@ -125,8 +125,8 @@ function getStatusBadge(status: string) {
               <th class="px-4 py-3.5 font-semibold min-w-[180px]">Posisi yang Dilamar</th>
               <th class="px-4 py-3.5 font-semibold text-center">Sumber</th>
               <th class="px-4 py-3.5 font-semibold">Tanggal Melamar</th>
-              <th class="px-4 py-3.5 font-semibold text-center">Status &amp; Email</th>
-              <th class="px-5 py-3.5 font-semibold text-right min-w-[120px]">Aksi</th>
+              <th class="px-4 py-3.5 font-semibold text-center">Status</th>
+              <th class="px-5 py-3.5 font-semibold text-right min-w-[100px]">Aksi</th>
             </tr>
           </thead>
           <tbody class="divide-y divide-slate-100">
@@ -194,59 +194,28 @@ function getStatusBadge(status: string) {
                 {{ new Date(app.created_at).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' }) }}
               </td>
 
-              <!-- Status & Email Indicator -->
+              <!-- Status Badge -->
               <td class="px-4 py-3.5 text-center">
-                <div class="flex flex-col items-center gap-1.5">
-                  <span 
-                    class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-medium border"
-                    :class="getStatusBadge(app.status).class"
-                  >
-                    <span class="w-1.5 h-1.5 rounded-full shrink-0" :class="getStatusBadge(app.status).dot"></span>
-                    <span>{{ getStatusBadge(app.status).label }}</span>
-                  </span>
-
-                  <!-- Email Sent Indicator Badge -->
-                  <span 
-                    v-if="(app.email_logs_count || 0) > 0"
-                    class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200/90 shadow-2xs"
-                    :title="'Email telah terkirim ' + app.email_logs_count + ' kali ke kandidat ini'"
-                  >
-                    <MailCheck class="w-3 h-3 text-emerald-600 shrink-0" />
-                    <span>Email Terkirim ({{ app.email_logs_count }})</span>
-                  </span>
-                  <span 
-                    v-else
-                    class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-normal text-slate-400 bg-slate-50 border border-slate-200/60"
-                  >
-                    <Mail class="w-2.5 h-2.5 text-slate-300 shrink-0" />
-                    <span>Belum Diemail</span>
-                  </span>
-                </div>
+                <span 
+                  class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-medium border"
+                  :class="getStatusBadge(app.status).class"
+                >
+                  <span class="w-1.5 h-1.5 rounded-full shrink-0" :class="getStatusBadge(app.status).dot"></span>
+                  <span>{{ getStatusBadge(app.status).label }}</span>
+                </span>
               </td>
 
               <!-- Action Buttons -->
-              <td class="px-5 py-3.5 text-right whitespace-nowrap">
-                <div class="inline-flex items-center space-x-1.5 justify-end">
-                  <button 
-                    type="button"
-                    @click="emit('open-email', app)"
-                    class="px-2 py-1 text-red-600 hover:text-red-700 hover:bg-red-50 font-semibold rounded-lg transition-colors inline-flex items-center space-x-1 cursor-pointer text-xs border border-red-200/70"
-                    title="Kirim / Tulis Email ke Kandidat Ini"
-                  >
-                    <Send class="w-3 h-3 text-red-500" />
-                    <span class="hidden sm:inline">Email</span>
-                  </button>
-
-                  <button 
-                    type="button"
-                    @click="emit('view-candidate', app.id)"
-                    class="px-2.5 py-1 text-slate-600 hover:text-slate-900 hover:bg-slate-100 font-semibold rounded-lg transition-colors inline-flex items-center space-x-1 cursor-pointer text-xs border border-slate-200/80"
-                    title="Lihat Detail Profil Kandidat"
-                  >
-                    <Eye class="w-3 h-3 text-slate-400" />
-                    <span>Detail</span>
-                  </button>
-                </div>
+              <td class="px-5 py-3.5 text-right">
+                <button 
+                  type="button"
+                  @click="emit('view-candidate', app.id)"
+                  class="px-2.5 py-1 text-slate-600 hover:text-slate-900 hover:bg-slate-100 font-semibold rounded-lg transition-colors inline-flex items-center space-x-1 cursor-pointer text-xs border border-slate-200/80"
+                  title="Lihat Detail Profil Kandidat"
+                >
+                  <Eye class="w-3 h-3 text-slate-400" />
+                  <span>Detail</span>
+                </button>
               </td>
             </tr>
 

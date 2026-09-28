@@ -397,9 +397,8 @@ class AdminCareerController extends Controller
         $query = CareerApplication::with([
             'user:id,name,email',
             'jobPosting:id,title,department,location',
-            'careerProfile.personalData',
-            'emailLogs' => fn($q) => $q->latest()->take(1),
-        ])->withCount('emailLogs')->latest('created_at');
+            'careerProfile.personalData'
+        ])->latest('created_at');
 
         if ($request->filled('status') && $request->status !== 'all') {
             $query->where('status', $request->status);
