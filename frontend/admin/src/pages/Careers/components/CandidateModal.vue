@@ -19,7 +19,6 @@ import {
   ShieldCheck,
   Calendar,
   MapPin,
-  Car,
   CreditCard,
   Copy,
   Check,
@@ -783,44 +782,20 @@ defineExpose({
               </div>
             </div>
 
-            <!-- Card 3: Surat Izin Mengemudi (SIM) & Kendaraan -->
-            <div v-if="cleanSimTypes.length || profile?.personal_data?.vehicles?.length" class="p-4 sm:p-5 bg-gray-50/80 rounded-xl border border-gray-200">
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                
-                <!-- SIM -->
-                <div v-if="cleanSimTypes.length">
-                  <span class="text-gray-500 block text-[11px] mb-2 font-medium flex items-center gap-1">
-                    <CreditCard class="w-3.5 h-3.5 text-red-600" />
-                    <span>Surat Izin Mengemudi (SIM yang Dimiliki):</span>
-                  </span>
-                  <div class="flex flex-wrap gap-1.5">
-                    <span 
-                      v-for="s in cleanSimTypes" 
-                      :key="s" 
-                      class="px-2.5 py-1 bg-red-50 border border-red-200 text-red-700 rounded-lg font-bold text-xs shadow-2xs"
-                    >
-                      {{ s }}
-                    </span>
-                  </div>
-                </div>
-
-                <!-- Kendaraan -->
-                <div v-if="profile?.personal_data?.vehicles?.length">
-                  <span class="text-gray-500 block text-[11px] mb-2 font-medium flex items-center gap-1">
-                    <Car class="w-3.5 h-3.5 text-gray-500" />
-                    <span>Kepemilikan Kendaraan:</span>
-                  </span>
-                  <div class="flex flex-wrap gap-1.5">
-                    <span 
-                      v-for="v in profile.personal_data.vehicles" 
-                      :key="v" 
-                      class="px-2.5 py-1 bg-white border border-gray-200 text-gray-800 rounded-lg font-semibold text-xs shadow-2xs capitalize"
-                    >
-                      {{ v }}
-                    </span>
-                  </div>
-                </div>
-
+            <!-- Card 3: Surat Izin Mengemudi (SIM) -->
+            <div v-if="cleanSimTypes.length" class="p-4 sm:p-5 bg-gray-50/80 rounded-xl border border-gray-200">
+              <span class="text-gray-500 block text-[11px] mb-2 font-medium flex items-center gap-1">
+                <CreditCard class="w-3.5 h-3.5 text-red-600" />
+                <span>Surat Izin Mengemudi (SIM yang Dimiliki):</span>
+              </span>
+              <div class="flex flex-wrap gap-1.5">
+                <span 
+                  v-for="s in cleanSimTypes" 
+                  :key="s" 
+                  class="px-2.5 py-1 bg-red-50 border border-red-200 text-red-700 rounded-lg font-bold text-xs shadow-2xs"
+                >
+                  {{ s }}
+                </span>
               </div>
             </div>
 
