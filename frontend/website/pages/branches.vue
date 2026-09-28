@@ -143,37 +143,32 @@ const resetAllFilters = () => {
 <template>
   <div class="space-y-10 sm:space-y-14 pb-24 bg-white">
     <!-- ========== HERO SECTION ========== -->
-    <section class="relative bg-white overflow-hidden group/hero animate-hero-down">
-      <div class="relative w-full h-[380px] sm:h-[440px] lg:h-[500px] flex items-center">
-        <!-- Hero Background Image -->
-        <img
-          src="/assets/img/Group-48096996.png"
-          alt="Jaringan Distribusi dan Cabang Kencana Indonesia"
-          class="absolute inset-0 w-full h-full object-cover object-center group-hover/hero:scale-105 transition-transform duration-700 ease-out"
-          loading="eager"
-        />
-        <!-- Gradient Overlay -->
-        <div class="absolute inset-0 bg-gradient-to-r from-black/85 via-black/55 to-black/30"></div>
+    <section class="relative w-full aspect-[1.53] min-h-[480px] sm:min-h-[580px] md:min-h-[680px] lg:min-h-[800px] xl:min-h-[920px] 2xl:min-h-[1100px] max-h-[1259px] bg-neutral-900 overflow-hidden group/hero animate-hero-down flex flex-col justify-center">
+      <!-- Hero Background Image -->
+      <img
+        src="/assets/img/Group-48096996.png"
+        alt="Jaringan Distribusi dan Cabang Kencana Indonesia"
+        class="absolute inset-0 w-full h-full object-cover object-center aspect-[1.53] pointer-events-none select-none transition-transform duration-700 ease-out"
+        loading="eager"
+      />
+      <!-- Figma Standard Overlay #00000066 -->
+      <div class="absolute inset-0 bg-[#00000066]" aria-hidden="true"></div>
 
-        <!-- Hero Content Overlay -->
-        <div class="relative z-10 w-full max-w-[1340px] mx-auto px-5 sm:px-8 md:px-10 lg:px-16 pt-16 sm:pt-20 animate-hero-content-down">
-          <div class="max-w-2xl text-white space-y-3">
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-600/90 text-white text-xs font-extrabold uppercase tracking-widest backdrop-blur-xs">
-              <Globe2 class="w-3.5 h-3.5" />
-              <span>Jangkauan Distribusi Nasional</span>
-            </div>
-            <h1 class="text-3xl xs:text-4xl sm:text-5xl lg:text-[54px] font-extrabold text-white leading-[1.25] tracking-normal">
-              Distributor &amp; Cabang <br class="hidden sm:inline" />
-              <span class="text-red-500 font-extrabold">KENCANA</span> Indonesia
-            </h1>
-            <p class="text-xs xs:text-sm sm:text-base text-slate-200 font-medium leading-relaxed max-w-xl">
-              Temukan jaringan pabrik, kantor cabang, dan depo resmi PT Kencana Maju Bersama (KMB) yang tersebar di {{ branches.length }} titik strategis di seluruh wilayah Nusantara.
-            </p>
+      <!-- Hero Content Overlay -->
+      <div class="relative z-10 w-full max-w-[1340px] mx-auto px-5 sm:px-8 md:px-10 lg:px-16 pt-20 sm:pt-24 pb-12 sm:pb-16 animate-hero-content-down">
+        <div class="max-w-2xl text-white space-y-3">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-600/90 text-white text-xs font-extrabold uppercase tracking-widest backdrop-blur-xs">
+            <Globe2 class="w-3.5 h-3.5" />
+            <span>Jangkauan Distribusi Nasional</span>
           </div>
+          <h1 class="text-3xl xs:text-4xl sm:text-5xl lg:text-[54px] font-extrabold text-white leading-[1.25] tracking-normal">
+            Distributor &amp; Cabang <br class="hidden sm:inline" />
+            <span class="text-red-500 font-extrabold">KENCANA</span> Indonesia
+          </h1>
+          <p class="text-xs xs:text-sm sm:text-base text-slate-200 font-medium leading-relaxed max-w-xl">
+            Temukan jaringan pabrik, kantor cabang, dan depo resmi PT Kencana Maju Bersama (KMB) yang tersebar di {{ branches.length }} titik strategis di seluruh wilayah Nusantara.
+          </p>
         </div>
-
-        <!-- Fan-opening curved divider (bagaikan kipas yang kebuka) -->
-        <HeroFanDivider fill-color="#FFFFFF" />
       </div>
     </section>
 

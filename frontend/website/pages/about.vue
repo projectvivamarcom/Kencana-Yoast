@@ -91,32 +91,27 @@ const keunggulanPillars = [
   <div class="font-sans bg-white overflow-x-hidden w-full">
 
 <!-- ========== HERO SECTION ========== -->
-<section class="relative bg-white overflow-hidden group/hero animate-hero-down">
-  <div class="relative w-full h-screen h-[100dvh] min-h-[600px] flex items-center">
-    <!-- Hero Background Image -->
-    <img
-      src="/assets/img/Group-48096996.png"
-      alt="Profil Perusahaan PT Kencana Maju Bersama"
-      class="absolute inset-0 w-full h-full object-cover object-center group-hover/hero:scale-105 transition-transform duration-700 ease-out"
-      loading="eager"
-    />
-    <!-- Subtle gradient overlay on the left for contrast -->
-    <div class="absolute inset-0 bg-gradient-to-r from-black/75 via-black/35 to-transparent"></div>
+<section class="relative w-full aspect-[1.53] min-h-[480px] sm:min-h-[580px] md:min-h-[680px] lg:min-h-[800px] xl:min-h-[920px] 2xl:min-h-[1100px] max-h-[1259px] bg-neutral-900 overflow-hidden group/hero animate-hero-down flex flex-col justify-center">
+  <!-- Hero Background Image -->
+  <img
+    src="/assets/img/Group-48096996.png"
+    alt="Profil Perusahaan PT Kencana Maju Bersama"
+    class="absolute inset-0 w-full h-full object-cover object-center aspect-[1.53] pointer-events-none select-none transition-transform duration-700 ease-out"
+    loading="eager"
+  />
+  <!-- Figma Standard Overlay #00000066 -->
+  <div class="absolute inset-0 bg-[#00000066]" aria-hidden="true"></div>
 
-    <!-- Hero Content Overlay -->
-<div class="relative z-10 w-full max-w-[1340px] mx-auto pl-0 sm:pl-1 md:pl-2 lg:pl-3 pr-5 sm:pr-8 md:pr-10 lg:pr-16 pt-20 sm:pt-24 pb-20 sm:pb-24 animate-hero-content-down">
-          <div class="max-w-full sm:max-w-md md:max-w-xl text-white">
-        <h1 class="hero-anim hero-anim-1 text-4xl xs:text-5xl sm:text-6xl lg:text-[64px] font-extrabold text-white leading-[1.25] tracking-normal mb-6 drop-shadow-lg">
-          Profil<br />Perusahaan
-        </h1>
-        <p class="hero-anim hero-anim-2 text-xs xs:text-sm sm:text-base font-bold text-white uppercase tracking-[0.2em] sm:tracking-[0.25em] drop-shadow">
-          PT <strong class="font-bold">KENCANA</strong> MAJU BERSAMA
-        </p>
-      </div>
+  <!-- Hero Content Overlay -->
+  <div class="relative z-10 w-full max-w-[1340px] mx-auto px-5 sm:px-8 md:px-10 lg:px-16 pt-20 sm:pt-24 pb-12 sm:pb-16 animate-hero-content-down">
+    <div class="max-w-full sm:max-w-md md:max-w-xl text-white">
+      <h1 class="hero-anim hero-anim-1 text-4xl xs:text-5xl sm:text-6xl lg:text-[64px] font-extrabold text-white leading-[1.25] tracking-normal mb-6 drop-shadow-lg">
+        Profil<br />Perusahaan
+      </h1>
+      <p class="hero-anim hero-anim-2 text-xs xs:text-sm sm:text-base font-bold text-white uppercase tracking-[0.2em] sm:tracking-[0.25em] drop-shadow">
+        PT <strong class="font-bold">KENCANA</strong> MAJU BERSAMA
+      </p>
     </div>
-
-    <!-- Fan-opening curved divider (bagaikan kipas yang kebuka) -->
-<HeroFanDivider fill-color="#ffffff" />
   </div>
 </section>
 

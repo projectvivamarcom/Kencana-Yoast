@@ -176,15 +176,16 @@ useHead({
 
   <!-- Standard Products Catalog -->
   <div v-else class="space-y-12 pb-24 font-sans">
-    <!-- Header Banner with Full Screen Height -->
-    <section class="relative bg-slate-950 text-white min-h-[480px] sm:min-h-[560px] py-24 sm:py-32 flex items-center justify-center overflow-hidden animate-hero-down">
+    <!-- Header Banner matching Figma standard -->
+    <section class="relative w-full aspect-[1.53] min-h-[480px] sm:min-h-[580px] md:min-h-[680px] lg:min-h-[800px] xl:min-h-[920px] 2xl:min-h-[1100px] max-h-[1259px] bg-slate-950 text-white flex items-center justify-center overflow-hidden animate-hero-down">
       <!-- Background Image -->
       <img 
         src="/assets/img/header-photo1-1.webp" 
         alt="Katalog Produk Kencana" 
-        class="absolute inset-0 w-full h-full object-cover object-center pointer-events-none opacity-40"
+        class="absolute inset-0 w-full h-full object-cover object-center aspect-[1.53] pointer-events-none select-none opacity-90"
       />
-      <div class="absolute inset-0 bg-gradient-to-b from-black/70 via-black/35 to-slate-950"></div>
+      <!-- Figma Standard Overlay #00000066 -->
+      <div class="absolute inset-0 bg-[#00000066]" aria-hidden="true"></div>
 
       <!-- Content -->
       <div class="relative z-10 max-w-[1300px] mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-4 pt-20 sm:pt-24 animate-hero-content-down">

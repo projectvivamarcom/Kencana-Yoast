@@ -687,7 +687,7 @@ export function generateCffSchema() {
 export function generateCffCss(): string {
   return `/* Redesigned Kalkulator KENCANA (CFF Custom Theme) */
 .cp_cfields {
-  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  font-family: 'GeistDigits', 'Raleway', sans-serif !important;
   color: #1e293b !important;
   background-color: #ffffff !important;
   border-radius: 12px !important;

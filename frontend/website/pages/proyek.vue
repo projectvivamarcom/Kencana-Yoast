@@ -176,29 +176,25 @@ onUnmounted(() => {
   <div class="font-sans bg-white min-h-screen text-slate-800 antialiased selection:bg-red-600 selection:text-white">
 
     <!-- ========== HERO SECTION ========== -->
-    <section class="relative bg-neutral-900 overflow-hidden group/hero animate-hero-down">
-      <div class="relative w-full h-screen h-[100dvh] min-h-[600px] flex flex-col items-center justify-center px-4 pt-20 sm:pt-24">
-        <img
-          src="/assets/img/berita.jpg"
-          alt="Berita PT Kencana Maju Bersama"
-          class="absolute inset-0 w-full h-full object-cover object-center group-hover/hero:scale-105 transition-transform duration-700 ease-out"
-        />
-        <div class="absolute inset-0 bg-black/50"></div>
+    <section class="relative w-full aspect-[1.53] min-h-[480px] sm:min-h-[580px] md:min-h-[680px] lg:min-h-[800px] xl:min-h-[920px] 2xl:min-h-[1100px] max-h-[1259px] bg-neutral-900 overflow-hidden group/hero animate-hero-down flex flex-col justify-between">
+      <img
+        src="/assets/img/berita.jpg"
+        alt="Proyek PT Kencana Maju Bersama"
+        class="absolute inset-0 w-full h-full object-cover object-center aspect-[1.53] pointer-events-none select-none transition-transform duration-700 ease-out"
+      />
+      <!-- Figma Standard Overlay #00000066 -->
+      <div class="absolute inset-0 bg-[#00000066]" aria-hidden="true"></div>
 
-        <div class="relative z-10 flex flex-col items-center text-center max-w-xl animate-hero-content-down">
-          <!-- Judul di tengah -->
-          <h1 class="text-4xl xs:text-5xl sm:text-6xl lg:text-7xl font-extrabold text-white tracking-normal leading-[1.2] drop-shadow-lg text-center">
-            Proyek <strong class="font-extrabold text-white">KENCANA</strong>
-          </h1>
+      <div class="relative z-10 flex flex-col items-center justify-center text-center max-w-xl mx-auto my-auto px-4 pt-20 sm:pt-24 animate-hero-content-down">
+        <!-- Judul di tengah -->
+        <h1 class="text-4xl xs:text-5xl sm:text-6xl lg:text-7xl font-extrabold text-white tracking-normal leading-[1.2] drop-shadow-lg text-center">
+          Proyek <strong class="font-extrabold text-white">KENCANA</strong>
+        </h1>
 
-          <!-- Subjudul -->
-          <p class="mt-4 text-sm sm:text-base md:text-lg text-white/90 leading-relaxed text-center drop-shadow-md">
-            Portofolio dan mahakarya konstruksi baja ringan <strong class="font-extrabold text-white">KENCANA</strong> di seluruh Nusantara
-          </p>
-        </div>
-
-        <!-- Fan-opening curved divider (bagaikan kipas yang kebuka) -->
-        <HeroFanDivider fill-color="#FFFFFF" />
+        <!-- Subjudul -->
+        <p class="mt-4 text-sm sm:text-base md:text-lg text-white/90 leading-relaxed text-center drop-shadow-md">
+          Portofolio dan mahakarya konstruksi baja ringan <strong class="font-extrabold text-white">KENCANA</strong> di seluruh Nusantara
+        </p>
       </div>
     </section>
 

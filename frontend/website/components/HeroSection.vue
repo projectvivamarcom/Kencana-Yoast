@@ -58,7 +58,7 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <div class="relative w-full h-screen h-[100dvh] min-h-[600px] overflow-hidden bg-slate-950 group select-none animate-hero-down">
+  <section class="relative w-full aspect-[1.53] min-h-[480px] sm:min-h-[580px] md:min-h-[680px] lg:min-h-[800px] xl:min-h-[920px] 2xl:min-h-[1100px] max-h-[1259px] overflow-hidden bg-slate-950 group select-none animate-hero-down">
     <!-- Slides Container -->
     <div 
       v-for="(slide, idx) in slides" 
@@ -66,17 +66,19 @@ onUnmounted(() => {
       class="absolute inset-0 transition-opacity duration-1000 ease-in-out"
       :class="currentSlide === idx ? 'opacity-100 z-10' : 'opacity-0 z-0 pointer-events-none'"
     >
-      <!-- Background Image with Soft Contrast Overlay -->
-      <div 
-        class="absolute inset-0 bg-cover bg-center bg-no-repeat"
-        :style="{ backgroundImage: `url(${slide.image})` }"
-      ></div>
-      <div class="absolute inset-0 bg-black/25"></div>
+      <!-- Background Image matching Figma 1.53 aspect ratio -->
+      <img
+        :src="slide.image"
+        :alt="slide.title"
+        class="absolute inset-0 w-full h-full object-cover object-center aspect-[1.53] pointer-events-none select-none transition-transform duration-1000 ease-out"
+      />
+      <!-- Figma Standard Overlay #00000066 -->
+      <div class="absolute inset-0 bg-[#00000066]" aria-hidden="true"></div>
 
       <!-- Slide Content Container (Center Aligned as per live site) -->
-      <div class="relative z-20 max-w-[1300px] mx-auto h-full px-6 sm:px-10 lg:px-16 flex flex-col justify-center items-center text-center pt-16 sm:pt-20 animate-hero-content-down">
+      <div class="relative z-20 max-w-[1300px] mx-auto h-full px-6 sm:px-10 lg:px-16 flex flex-col justify-center items-center text-center pt-20 sm:pt-24 animate-hero-content-down">
         <div class="max-w-3xl space-y-6 flex flex-col items-center">
-          <h1 class="text-2xl sm:text-4xl lg:text-[42px] font-normal text-white tracking-normal leading-[1.35] sm:leading-[1.4]" style="text-shadow: 0px 2px 14px rgba(0,0,0,0.6);">
+          <h1 class="text-2xl sm:text-4xl lg:text-[42px] font-normal text-white tracking-normal leading-[1.35] sm:leading-[1.4] drop-shadow-lg">
             {{ slide.title }}
             <br />
             Produk <strong class="font-extrabold text-white">{{ slide.highlight }}</strong>
@@ -125,5 +127,5 @@ onUnmounted(() => {
         :aria-label="`Slide ${idx + 1}`"
       ></button>
     </div>
-  </div>
+  </section>
 </template>

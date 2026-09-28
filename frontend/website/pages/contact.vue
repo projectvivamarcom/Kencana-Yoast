@@ -30,14 +30,15 @@ useHead({
 
 <template>
   <div class="space-y-12 pb-20">
-    <!-- Header Banner with Full Screen Height -->
-    <section class="relative bg-slate-950 text-white h-screen h-[100dvh] min-h-[600px] flex items-center justify-center overflow-hidden animate-hero-down">
+    <!-- Header Banner -->
+    <section class="relative w-full aspect-[1.53] min-h-[480px] sm:min-h-[580px] md:min-h-[680px] lg:min-h-[800px] xl:min-h-[920px] 2xl:min-h-[1100px] max-h-[1259px] bg-neutral-900 overflow-hidden group/hero animate-hero-down flex flex-col justify-center text-white">
       <img 
         src="/assets/img/header-photo2.webp" 
         alt="Hubungi Kencana" 
-        class="absolute inset-0 w-full h-full object-cover object-center pointer-events-none opacity-35"
+        class="absolute inset-0 w-full h-full object-cover object-center aspect-[1.53] pointer-events-none select-none transition-transform duration-700 ease-out"
       />
-      <div class="absolute inset-0 bg-gradient-to-b from-black/75 via-black/40 to-slate-950"></div>
+      <!-- Figma Standard Overlay #00000066 -->
+      <div class="absolute inset-0 bg-[#00000066]" aria-hidden="true"></div>
 
       <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-4 pt-20 sm:pt-24 animate-hero-content-down">
         <span class="text-xs uppercase tracking-widest font-extrabold text-red-500">Hubungi <strong class="font-extrabold text-white">KENCANA</strong></span>
@@ -48,9 +49,6 @@ useHead({
           Tim spesialis kami siap membantu perencanaan struktur rangka atap dan penawaran material untuk proyek Anda di seluruh Indonesia.
         </p>
       </div>
-
-      <!-- Fan-opening curved divider (bagaikan kipas yang kebuka) -->
-      <HeroFanDivider fill-color="#FFFFFF" />
     </section>
 
     <!-- Main Content: Form + Office Info -->

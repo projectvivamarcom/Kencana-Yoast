@@ -434,20 +434,18 @@ useSeoMeta({
 <template>
   <div class="min-h-screen bg-slate-50 font-sans text-slate-800 antialiased selection:bg-red-500 selection:text-white">
     <!-- 1. HERO BANNER SECTION (Corporate Profile Polish) -->
-    <section class="relative w-full min-h-[620px] lg:min-h-[760px] bg-slate-950 overflow-hidden flex items-center animate-hero-down">
+    <section class="relative w-full aspect-[1.53] min-h-[480px] sm:min-h-[580px] md:min-h-[680px] lg:min-h-[800px] xl:min-h-[920px] 2xl:min-h-[1100px] max-h-[1259px] bg-neutral-900 overflow-hidden group/hero animate-hero-down flex flex-col justify-center">
       <!-- High-res Corporate Graphic Background -->
       <img 
         src="/assets/img/karir-hero-bg.png" 
         alt="Kencana Karir Hero" 
-        class="absolute inset-0 w-full h-full object-cover object-center pointer-events-none opacity-85"
+        class="absolute inset-0 w-full h-full object-cover object-center aspect-[1.53] pointer-events-none select-none transition-transform duration-700 ease-out"
       />
-      
-      <!-- Multi-layered Elegant Gradient Overlay -->
-      <div class="absolute inset-0 bg-gradient-to-r from-slate-950 via-slate-950/80 to-transparent"></div>
-      <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-black/40"></div>
+      <!-- Figma Standard Overlay #00000066 -->
+      <div class="absolute inset-0 bg-[#00000066]" aria-hidden="true"></div>
 
       <!-- Hero Content Container -->
-      <div class="relative z-10 max-w-[1280px] w-full mx-auto px-6 sm:px-10 lg:px-16 py-24 sm:py-28 animate-hero-content-down">
+      <div class="relative z-10 max-w-[1280px] w-full mx-auto px-6 sm:px-10 lg:px-16 pt-20 sm:pt-24 pb-16 animate-hero-content-down">
         <div class="max-w-3xl space-y-6">
           <!-- Corporate Badge -->
           <div class="inline-flex items-center space-x-2.5 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-xs font-semibold tracking-wider text-red-300 uppercase shadow-inner">
@@ -490,9 +488,6 @@ useSeoMeta({
           </div>
         </div>
       </div>
-
-      <!-- Fan-opening curved divider (bagaikan kipas yang kebuka) -->
-      <HeroFanDivider fill-color="#F8FAFC" />
     </section>
 
     <!-- 2. QUICK CORPORATE STATS STRIP (With Animated Counters) -->

@@ -212,38 +212,34 @@ useHead({
 
 <template>
   <div class="bg-[#FBFBFB] antialiased text-gray-800">
-    <!-- HERO SECTION (Ukuran sama persis dengan Halaman Artikel) -->
-    <section class="relative bg-neutral-900 overflow-hidden group/hero animate-hero-down">
-      <div class="relative w-full h-screen h-[100dvh] min-h-[600px] flex flex-col items-center justify-center px-4 pt-20 sm:pt-24">
-        <img 
-          v-if="currentArticle.image"
-          :src="currentArticle.image" 
-          :alt="currentArticle.title" 
-          class="absolute inset-0 w-full h-full object-cover object-center group-hover/hero:scale-105 transition-transform duration-700 ease-out"
-        >
-        <div v-if="currentArticle.image" class="absolute inset-0 bg-black/55 backdrop-blur-[1px]"></div>
-        <div v-else class="absolute inset-0 bg-gradient-to-b from-neutral-950 via-neutral-900 to-neutral-950"></div>
+    <!-- HERO SECTION (Ukuran sama persis sesuai standar Figma) -->
+    <section class="relative w-full aspect-[1.53] min-h-[480px] sm:min-h-[580px] md:min-h-[680px] lg:min-h-[800px] xl:min-h-[920px] 2xl:min-h-[1100px] max-h-[1259px] bg-neutral-900 overflow-hidden group/hero animate-hero-down flex flex-col justify-between">
+      <img 
+        v-if="currentArticle.image"
+        :src="currentArticle.image" 
+        :alt="currentArticle.title" 
+        class="absolute inset-0 w-full h-full object-cover object-center aspect-[1.53] pointer-events-none select-none transition-transform duration-700 ease-out"
+      />
+      <!-- Figma Standard Overlay #00000066 -->
+      <div v-if="currentArticle.image" class="absolute inset-0 bg-[#00000066]" aria-hidden="true"></div>
+      <div v-else class="absolute inset-0 bg-gradient-to-b from-neutral-950 via-neutral-900 to-neutral-950"></div>
 
-        <div class="relative z-10 flex flex-col items-center text-center max-w-5xl animate-hero-content-down">
-          <!-- Badge Kategori Rapi -->
-          <div class="mb-4 inline-flex items-center gap-2 px-4 py-1 rounded-full bg-[#E3000F] text-white text-xs font-bold tracking-wider uppercase shadow-md">
-            <span class="w-1.5 h-1.5 rounded-full bg-white animate-pulse"></span>
-            {{ currentArticle.category }}
-          </div>
-
-          <!-- Judul di tengah (Rapi & Seimbang) -->
-          <h1 class="text-3xl xs:text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-normal drop-shadow-xl text-center px-4 leading-[1.25]">
-            {{ currentArticle.title }}
-          </h1>
-
-          <!-- Meta Info Pill Rapi (Hanya Tanggal Publikasi) -->
-          <div class="mt-6 inline-flex items-center gap-2 text-xs sm:text-sm text-white/90 bg-black/40 backdrop-blur-md px-5 py-2 rounded-full border border-white/15 shadow-sm">
-            <span>Dipublikasikan: <strong class="text-white">{{ currentArticle.date }}</strong></span>
-          </div>
+      <div class="relative z-10 flex flex-col items-center justify-center text-center max-w-5xl mx-auto my-auto px-4 pt-20 sm:pt-24 animate-hero-content-down">
+        <!-- Badge Kategori Rapi -->
+        <div class="mb-4 inline-flex items-center gap-2 px-4 py-1 rounded-full bg-[#E3000F] text-white text-xs font-bold tracking-wider uppercase shadow-md">
+          <span class="w-1.5 h-1.5 rounded-full bg-white animate-pulse"></span>
+          {{ currentArticle.category }}
         </div>
 
-        <!-- Fan-opening curved divider (bagaikan kipas yang kebuka) -->
-        <HeroFanDivider fill-color="#FBFBFB" />
+        <!-- Judul di tengah (Rapi & Seimbang) -->
+        <h1 class="text-3xl xs:text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-normal drop-shadow-xl text-center px-4 leading-[1.25]">
+          {{ currentArticle.title }}
+        </h1>
+
+        <!-- Meta Info Pill Rapi (Hanya Tanggal Publikasi) -->
+        <div class="mt-6 inline-flex items-center gap-2 text-xs sm:text-sm text-white/90 bg-black/40 backdrop-blur-md px-5 py-2 rounded-full border border-white/15 shadow-sm">
+          <span>Dipublikasikan: <strong class="text-white">{{ currentArticle.date }}</strong></span>
+        </div>
       </div>
     </section>
 

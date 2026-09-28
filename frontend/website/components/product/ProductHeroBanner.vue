@@ -27,7 +27,7 @@ const props = withDefaults(defineProps<Props>(), {
 <template>
   <header
     class="relative w-full overflow-hidden flex flex-col justify-between
-           aspect-[1.53] min-h-[380px] sm:min-h-[480px] md:min-h-[580px] lg:min-h-[700px] xl:min-h-[850px] 2xl:min-h-[1050px] max-h-[1259px]
+           aspect-[1.53] min-h-[480px] sm:min-h-[580px] md:min-h-[680px] lg:min-h-[800px] xl:min-h-[920px] 2xl:min-h-[1100px] max-h-[1259px]
            pt-24 sm:pt-32 lg:pt-40 pb-16 sm:pb-24 lg:pb-32 bg-slate-900 animate-hero-down"
   >
     <!-- Background image, full cover, matching Figma 1.53 aspect ratio -->
