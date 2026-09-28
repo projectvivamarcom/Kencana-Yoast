@@ -1,9 +1,8 @@
 <script setup lang="ts">
 import { ref, watch, computed } from 'vue'
-import { Mail, Send, Eye, Edit3, X, AlertCircle, CheckCircle, ShieldCheck, CheckCircle2, MailCheck, Check } from 'lucide-vue-next'
+import { Mail, Send, Eye, Edit3, X, AlertCircle, CheckCircle, ShieldCheck } from 'lucide-vue-next'
 import type { CareerApplication } from '../types/career.types'
 import { careerService } from '../services/career.service'
-import JobDescriptionEditor from './JobDescriptionEditor.vue'
 
 const props = defineProps<{
   isOpen: boolean
@@ -23,7 +22,6 @@ const emailSubject = ref('')
 const emailBody = ref('')
 
 const isSubmitting = ref(false)
-const isSentSuccess = ref(false)
 const errorMessage = ref<string | null>(null)
 const successMessage = ref<string | null>(null)
 const showConfirmDialog = ref(false)
@@ -32,78 +30,109 @@ const templates: Record<string, { label: string; subject: string; body: string }
   interview: {
     label: '📅 Undangan Wawancara Kerja (Interview)',
     subject: 'Undangan Wawancara Kerja: {posisi_lowongan} - PT Kencana Maju Bersama',
-    body: `<p>Yth. Sdr/i. <strong>{nama_pelamar}</strong>,</p>
-<p>Terima kasih atas minat dan lamaran yang Anda ajukan untuk posisi <strong>{posisi_lowongan}</strong> di PT Kencana Maju Bersama.</p>
-<p>Setelah melalui seleksi berkas awal, kami mengundang Anda untuk mengikuti tahapan Wawancara Kerja yang akan diselenggarakan pada:</p>
-<ul>
-  <li><strong>Hari, Tanggal:</strong> [Hari, Tanggal Wawancara]</li>
-  <li><strong>Waktu:</strong> [Jam Pelaksanaan, contoh: 09.00 WIB]</li>
-  <li><strong>Metode:</strong> [Tatap Muka / Online via Google Meet/Zoom]</li>
-  <li><strong>Lokasi / Link:</strong> [Alamat Kantor Cabang / Tautan Meeting]</li>
-  <li><strong>Bertemu dengan:</strong> Tim HR &amp; User PT Kencana Maju Bersama</li>
-</ul>
-<p><strong>Hal-hal yang perlu dipersiapkan:</strong></p>
-<ol>
-  <li>Mengenakan pakaian formal dan rapi</li>
-  <li>Membawa berkas CV, KTP, dan Ijazah asli (untuk verifikasi)</li>
-  <li>Hadir 15 menit sebelum jadwal wawancara dimulai</li>
-</ol>
-<p>Mohon konfirmasi kehadiran Anda dengan membalas email ini selambat-lambatnya 1x24 jam sebelum jadwal wawancara.</p>
-<p>Hormat kami,<br><strong>Tim Rekrutmen &amp; SDM</strong><br>PT Kencana Maju Bersama<br><a href="https://kencanaindonesia.co.id/">https://kencanaindonesia.co.id/</a></p>`
+    body: `Yth. Sdr/i. {nama_pelamar},
+
+Terima kasih atas minat dan lamaran yang Anda ajukan untuk posisi {posisi_lowongan} di PT Kencana Maju Bersama.
+
+Setelah melalui seleksi berkas awal, kami mengundang Anda untuk mengikuti tahapan Wawancara Kerja yang akan diselenggarakan pada:
+
+Hari, Tanggal : [Hari, Tanggal Wawancara]
+Waktu          : [Jam Pelaksanaan, contoh: 09.00 WIB]
+Metode         : [Tatap Muka / Online via Google Meet/Zoom]
+Lokasi/Link    : [Alamat Kantor Cabang / Tautan Meeting]
+Bertemu dengan : Tim HR & User PT Kencana Maju Bersama
+
+Hal-hal yang perlu dipersiapkan:
+1. Mengenakan pakaian formal dan rapi
+2. Membawa berkas CV, KTP, dan Ijazah asli (untuk verifikasi)
+3. Hadir 15 menit sebelum jadwal wawancara dimulai
+
+Mohon konfirmasi kehadiran Anda dengan membalas email ini selambat-lambatnya 1x24 jam sebelum jadwal wawancara.
+
+Hormat kami,
+Tim Rekrutmen & SDM
+PT Kencana Maju Bersama
+https://kencanaindonesia.co.id/`
   },
   assessment: {
     label: '📝 Panggilan Psikotes / Tes Teknis',
     subject: 'Undangan Tes Teknis / Psikotes: {posisi_lowongan} - PT Kencana Maju Bersama',
-    body: `<p>Yth. Sdr/i. <strong>{nama_pelamar}</strong>,</p>
-<p>Melanjutkan proses rekrutmen untuk posisi <strong>{posisi_lowongan}</strong> di PT Kencana Maju Bersama, kami mengundang Anda untuk mengikuti tahapan Tes Kemampuan &amp; Psikotes pada:</p>
-<ul>
-  <li><strong>Hari, Tanggal:</strong> [Hari, Tanggal]</li>
-  <li><strong>Waktu:</strong> [Waktu Pelaksanaan, contoh: 10.00 WIB]</li>
-  <li><strong>Platform:</strong> [Online / Offline di Kantor Kencana]</li>
-  <li><strong>Instruksi:</strong> [Tautan atau Petunjuk Khusus]</li>
-</ul>
-<p>Mohon mempersiapkan perangkat laptop/komputer dengan koneksi internet yang stabil selama pengerjaan tes berlangsung.</p>
-<p>Hormat kami,<br><strong>Tim Rekrutmen &amp; SDM</strong><br>PT Kencana Maju Bersama<br><a href="https://kencanaindonesia.co.id/">https://kencanaindonesia.co.id/</a></p>`
+    body: `Yth. Sdr/i. {nama_pelamar},
+
+Melanjutkan proses rekrutmen untuk posisi {posisi_lowongan}, kami mengundang Anda untuk mengikuti tahapan Tes Kemampuan & Psikotes pada:
+
+Hari, Tanggal : [Hari, Tanggal]
+Waktu          : [Waktu Pelaksanaan]
+Platform       : [Online / Offline di Kantor Kencana]
+Instruksi      : [Tautan atau Petunjuk Khusus]
+
+Mohon mempersiapkan perangkat laptop/komputer dengan koneksi internet yang stabil selama pengerjaan tes berlangsung.
+
+Hormat kami,
+Tim Rekrutmen & SDM
+PT Kencana Maju Bersama
+https://kencanaindonesia.co.id/`
   },
   offering: {
     label: '🎉 Penawaran Kerja (Offering Letter)',
     subject: 'Pemberitahuan Penawaran Kerja (Job Offering): {posisi_lowongan} - PT Kencana Maju Bersama',
-    body: `<p>Yth. Sdr/i. <strong>{nama_pelamar}</strong>,</p>
-<p>Selamat! Berdasarkan hasil evaluasi seluruh tahapan seleksi yang telah Anda lalui, kami dengan bangga menyampaikan penawaran resmi untuk bergabung bersama keluarga besar PT Kencana Maju Bersama pada posisi:</p>
-<ul>
-  <li><strong>Posisi:</strong> <strong>{posisi_lowongan}</strong></li>
-  <li><strong>Penempatan:</strong> [Lokasi Cabang / Kantor Pusat]</li>
-  <li><strong>Tanggal Mulai Kerja:</strong> [Tanggal Masuk Kerja]</li>
-</ul>
-<p>Rincian paket kompensasi, tunjangan fasilitas, serta draft perjanjian kerja kami lampirkan dalam dokumen resmi penawaran ini.</p>
-<p>Mohon konfirmasi kesediaan dan tanda tangan Anda selambat-lambatnya 3 (tiga) hari kerja sejak email ini diterima.</p>
-<p>Kami sangat menantikan kontribusi dan kolaborasi Anda bersama pelopor baja ringan terpercaya di Indonesia.</p>
-<p>Hormat kami,<br><strong>Manajemen &amp; HRD</strong><br>PT Kencana Maju Bersama<br><a href="https://kencanaindonesia.co.id/">https://kencanaindonesia.co.id/</a></p>`
+    body: `Yth. Sdr/i. {nama_pelamar},
+
+Selamat! Berdasarkan hasil evaluasi seluruh tahapan seleksi, kami dengan senang hati menyampaikan penawaran resmi untuk bergabung bersama keluarga besar PT Kencana Maju Bersama pada posisi:
+
+Posisi       : {posisi_lowongan}
+Penempatan   : [Lokasi Cabang / Kantor Pusat]
+Tanggal Mulai: [Tanggal Masuk Kerja]
+
+Rincian paket kompensasi, tunjangan fasilitas, serta draft perjanjian kerja kami lampirkan dalam dokumen resmi penawaran ini.
+
+Mohon konfirmasi kesediaan dan tanda tangan Anda selambat-lambatnya 3 (tiga) hari kerja sejak email ini diterima.
+
+Kami sangat menantikan kontribusi dan kolaborasi Anda bersama pelopor baja ringan terpercaya di Indonesia.
+
+Hormat kami,
+Manajemen & HRD
+PT Kencana Maju Bersama
+https://kencanaindonesia.co.id/`
   },
   rejection: {
     label: '🙏 Penolakan Sopan & Apresiatif',
     subject: 'Pembaruan Status Lamaran: {posisi_lowongan} - PT Kencana Maju Bersama',
-    body: `<p>Yth. Sdr/i. <strong>{nama_pelamar}</strong>,</p>
-<p>Terima kasih atas waktu, usaha, dan antusiasme yang Anda tunjukkan selama mengikuti proses seleksi untuk posisi <strong>{posisi_lowongan}</strong> di PT Kencana Maju Bersama.</p>
-<p>Setelah mempertimbangkan secara seksama seluruh kualifikasi dan kebutuhan formasi saat ini, dengan berat hati kami sampaikan bahwa kami belum dapat melanjutkan lamaran Anda ke tahapan berikutnya.</p>
-<p>Keputusan ini bukanlah cerminan dari kemampuan Anda, melainkan kesesuaian profil dengan kebutuhan spesifik posisi yang tersedia saat ini. Profil Anda akan tetap tersimpan dalam <em>Talent Pool</em> kami untuk peluang karir di masa depan.</p>
-<p>Kami mendoakan yang terbaik bagi kesuksesan karir profesional Anda di masa yang akan datang.</p>
-<p>Hormat kami,<br><strong>Tim Rekrutmen &amp; SDM</strong><br>PT Kencana Maju Bersama<br><a href="https://kencanaindonesia.co.id/">https://kencanaindonesia.co.id/</a></p>`
+    body: `Yth. Sdr/i. {nama_pelamar},
+
+Terima kasih atas waktu, usaha, dan antusiasme Anda dalam mengikuti proses seleksi untuk posisi {posisi_lowongan} di PT Kencana Maju Bersama.
+
+Setelah mempertimbangkan secara seksama seluruh kualifikasi dan kebutuhan formasi saat ini, dengan berat hati kami sampaikan bahwa kami belum dapat melanjutkan lamaran Anda ke tahapan berikutnya.
+
+Keputusan ini bukanlah cerminan dari kemampuan Anda, melainkan kesesuaian profil dengan kebutuhan spesifik posisi yang tersedia saat ini. Profil Anda akan tetap tersimpan dalam Talent Pool kami untuk peluang karir di masa depan.
+
+Kami mendoakan yang terbaik bagi kesuksesan karir profesional Anda di masa yang akan datang.
+
+Hormat kami,
+Tim Rekrutmen & SDM
+PT Kencana Maju Bersama
+https://kencanaindonesia.co.id/`
   },
   custom: {
     label: '💬 Pesan Kustom / Permintaan Berkas Tambahan',
     subject: 'Informasi Lamaran: {posisi_lowongan} - PT Kencana Maju Bersama',
-    body: `<p>Yth. Sdr/i. <strong>{nama_pelamar}</strong>,</p>
-<p>Terkait dengan lamaran kerja Anda untuk posisi <strong>{posisi_lowongan}</strong> di PT Kencana Maju Bersama, terdapat beberapa hal yang perlu kami konfirmasikan:</p>
-<p>[Tuliskan pesan atau permintaan berkas tambahan di sini]</p>
-<p>Mohon tanggapan Anda dengan membalas email ini sesegera mungkin.</p>
-<p>Hormat kami,<br><strong>Tim Rekrutmen &amp; SDM</strong><br>PT Kencana Maju Bersama<br><a href="https://kencanaindonesia.co.id/">https://kencanaindonesia.co.id/</a></p>`
+    body: `Yth. Sdr/i. {nama_pelamar},
+
+Terkait dengan lamaran kerja Anda untuk posisi {posisi_lowongan} di PT Kencana Maju Bersama, terdapat beberapa hal yang perlu kami konfirmasikan:
+
+[Tuliskan pesan atau permintaan berkas tambahan di sini]
+
+Mohon tanggapan Anda dengan membalas email ini sesegera mungkin.
+
+Hormat kami,
+Tim Rekrutmen & SDM
+PT Kencana Maju Bersama
+https://kencanaindonesia.co.id/`
   }
 }
 
 watch(() => props.isOpen, (open) => {
   if (open && props.candidate) {
-    isSentSuccess.value = false
     errorMessage.value = null
     successMessage.value = null
     showConfirmDialog.value = false
@@ -132,8 +161,7 @@ function applyTemplate(type: string) {
 }
 
 function promptSendConfirm() {
-  const cleanBody = emailBody.value.replace(/<[^>]*>/g, '').trim()
-  if (!emailSubject.value.trim() || !cleanBody) {
+  if (!emailSubject.value.trim() || !emailBody.value.trim()) {
     errorMessage.value = 'Subjek dan isi pesan wajib diisi.'
     return
   }
@@ -157,9 +185,13 @@ async function handleSendEmail() {
     }
 
     const log = await careerService.sendEmail(props.candidate.id, payload)
+    successMessage.value = `Email berhasil dikirimkan ke ${props.candidate.email}`
     showConfirmDialog.value = false
-    isSentSuccess.value = true
-    emit('sent', { log, candidate: props.candidate, subject: emailSubject.value })
+
+    emit('sent', log)
+    setTimeout(() => {
+      emit('close')
+    }, 1200)
   } catch (err: any) {
     errorMessage.value = err.response?.data?.message || err.message || 'Gagal mengirim email.'
     showConfirmDialog.value = false
@@ -171,7 +203,7 @@ async function handleSendEmail() {
 
 <template>
   <div v-if="isOpen && candidate" class="fixed inset-0 z-[60] overflow-y-auto bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl shadow-2xl border border-gray-200 max-w-3xl w-full flex flex-col overflow-hidden animate-in fade-in zoom-in-95 duration-200 max-h-[92vh]">
+    <div class="bg-white rounded-2xl shadow-2xl border border-gray-200 max-w-2xl w-full flex flex-col overflow-hidden animate-in fade-in zoom-in-95 duration-200 max-h-[92vh]">
       
       <!-- Header -->
       <div class="px-6 py-4 border-b border-gray-200 bg-gray-50 flex items-center justify-between">
@@ -196,66 +228,11 @@ async function handleSendEmail() {
         </button>
       </div>
 
-      <!-- ── SUCCESS SCREEN ── -->
-      <div v-if="isSentSuccess" class="p-8 sm:p-10 text-center flex flex-col items-center justify-center space-y-4 animate-in fade-in zoom-in-95 duration-200">
-        <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center shadow-sm ring-8 ring-emerald-50">
-          <CheckCircle2 class="w-10 h-10 stroke-[2.5]" />
-        </div>
-        
-        <div class="space-y-1">
-          <h3 class="text-lg sm:text-xl font-black text-gray-900">
-            Email Berhasil Dikirimkan!
-          </h3>
-          <p class="text-xs text-gray-500 max-w-md mx-auto leading-relaxed">
-            Pesan undangan resmi telah berhasil diproses dan dikirimkan ke email kandidat:
-          </p>
-        </div>
-
-        <div class="w-full max-w-md bg-gray-50 rounded-xl border border-gray-200 p-4 text-left text-xs space-y-2.5 shadow-2xs">
-          <div class="flex items-center justify-between pb-2 border-b border-gray-200/80">
-            <span class="text-gray-500 font-medium">Penerima:</span>
-            <span class="font-bold text-gray-900">{{ candidate.full_name }}</span>
-          </div>
-          <div class="flex items-center justify-between pb-2 border-b border-gray-200/80">
-            <span class="text-gray-500 font-medium">Email Tujuan:</span>
-            <span class="font-mono text-emerald-700 font-bold">{{ candidate.email }}</span>
-          </div>
-          <div class="flex items-center justify-between pb-2 border-b border-gray-200/80">
-            <span class="text-gray-500 font-medium">Subjek Email:</span>
-            <span class="font-semibold text-gray-800 truncate max-w-[240px]" :title="emailSubject">{{ emailSubject }}</span>
-          </div>
-          <div class="flex items-center justify-between pb-2 border-b border-gray-200/80">
-            <span class="text-gray-500 font-medium">Email Balasan (Reply-To):</span>
-            <span class="font-medium text-gray-700">{{ senderEmail }}</span>
-          </div>
-          <div class="flex items-center justify-between pt-0.5">
-            <span class="text-gray-500 font-medium">Status:</span>
-            <span class="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-700 bg-emerald-100/70 border border-emerald-200 px-2.5 py-0.5 rounded-full">
-              <MailCheck class="w-3.5 h-3.5 text-emerald-600" />
-              Terkirim &amp; Tercatat di Riwayat
-            </span>
-          </div>
-        </div>
-
-        <div class="pt-3 w-full max-w-md">
-          <button 
-            type="button"
-            @click="emit('close')"
-            class="w-full py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl text-xs shadow-md hover:shadow-lg transition-all flex items-center justify-center space-x-2 cursor-pointer"
-          >
-            <Check class="w-4 h-4 stroke-[2.5]" />
-            <span>Selesai &amp; Tutup</span>
-          </button>
-        </div>
+      <!-- Notice Bar -->
+      <div class="bg-blue-50/70 border-b border-blue-100 px-6 py-2.5 flex items-center space-x-2 text-xs text-blue-800">
+        <ShieldCheck class="w-4 h-4 text-blue-600 shrink-0" />
+        <span>Mode Manual Terkendali: Email hanya akan terkirim setelah Anda meninjau dan menekan konfirmasi kirim.</span>
       </div>
-
-      <!-- ── FORM CONTENT (WHEN NOT YET SENT) ── -->
-      <template v-else>
-        <!-- Notice Bar -->
-        <div class="bg-blue-50/70 border-b border-blue-100 px-6 py-2.5 flex items-center space-x-2 text-xs text-blue-800">
-          <ShieldCheck class="w-4 h-4 text-blue-600 shrink-0" />
-          <span>Mode Manual Terkendali: Email hanya akan terkirim setelah Anda meninjau dan menekan konfirmasi kirim.</span>
-        </div>
 
       <!-- Tab Switcher -->
       <div class="flex border-b border-gray-200 px-6 pt-2 bg-white">
@@ -290,7 +267,7 @@ async function handleSendEmail() {
         </div>
 
         <!-- ── TAB 1: EDIT FORM ── -->
-        <div v-show="activeTab === 'edit'" class="space-y-4">
+        <div v-if="activeTab === 'edit'" class="space-y-4">
           <!-- Template Selector -->
           <div>
             <label class="block font-semibold text-gray-700 mb-1">
@@ -343,21 +320,20 @@ async function handleSendEmail() {
 
           <!-- Message Body Editor -->
           <div>
-            <div class="flex items-center justify-between mb-1.5">
+            <div class="flex items-center justify-between mb-1">
               <label class="font-semibold text-gray-700">Isi Pesan (Bisa Diedit Bebas):</label>
-              <span class="text-[10px] text-gray-400">Gunakan toolbar untuk format teks tebal, miring, daftar poin, dan tautan.</span>
+              <span class="text-[10px] text-gray-400">Silakan sesuaikan tanggal/lokasi di dalam tanda [ ... ]</span>
             </div>
-            <JobDescriptionEditor 
+            <textarea 
               v-model="emailBody"
-              placeholder="Tuliskan isi pesan atau undangan rekrutmen di sini..."
-              min-height="min-h-[180px]"
-              max-height="max-h-[340px]"
-            />
+              rows="9"
+              class="w-full px-3 py-2 border border-gray-300 rounded-lg text-xs leading-relaxed outline-none focus:ring-2 focus:ring-red-500 font-mono"
+            ></textarea>
           </div>
         </div>
 
         <!-- ── TAB 2: LIVE PREVIEW ── -->
-        <div v-show="activeTab === 'preview'" class="space-y-4">
+        <div v-else class="space-y-4">
           <div class="border border-gray-200 rounded-xl overflow-hidden shadow-xs">
             <!-- Email Mock Header -->
             <div class="bg-red-600 text-white p-4">
@@ -372,13 +348,8 @@ async function handleSendEmail() {
                 <div><strong>Balas Ke (Reply-To):</strong> {{ senderEmail || 'hr@kencanaindonesia.co.id' }}</div>
                 <div><strong>Subjek:</strong> {{ emailSubject }}</div>
               </div>
-              <div 
-                v-if="emailBody"
-                class="pt-2 text-xs text-gray-800 leading-relaxed font-sans email-preview-content"
-                v-html="emailBody"
-              ></div>
-              <div v-else class="pt-2 text-xs text-gray-400 italic">
-                (Isi pesan masih kosong)
+              <div class="pt-2 text-xs text-gray-800 whitespace-pre-line leading-relaxed font-sans">
+                {{ emailBody }}
               </div>
             </div>
             <!-- Email Mock Footer -->
@@ -440,59 +411,8 @@ async function handleSendEmail() {
           </button>
         </div>
       </div>
-      </template>
 
     </div>
   </div>
 </template>
-
-<style scoped>
-.email-preview-content :deep(p) {
-  margin-bottom: 0.75rem;
-}
-.email-preview-content :deep(ul) {
-  list-style-type: disc;
-  padding-left: 1.25rem;
-  margin-top: 0.25rem;
-  margin-bottom: 0.75rem;
-}
-.email-preview-content :deep(ol) {
-  list-style-type: decimal;
-  padding-left: 1.25rem;
-  margin-top: 0.25rem;
-  margin-bottom: 0.75rem;
-}
-.email-preview-content :deep(li) {
-  margin-bottom: 0.25rem;
-}
-.email-preview-content :deep(h3) {
-  font-size: 1.1rem;
-  font-weight: 700;
-  color: #111827;
-  margin-top: 0.75rem;
-  margin-bottom: 0.35rem;
-}
-.email-preview-content :deep(h4) {
-  font-size: 0.95rem;
-  font-weight: 600;
-  color: #1f2937;
-  margin-top: 0.5rem;
-  margin-bottom: 0.25rem;
-}
-.email-preview-content :deep(blockquote) {
-  border-left: 3px solid #dc2626;
-  padding-left: 0.75rem;
-  margin: 0.5rem 0;
-  font-style: italic;
-  color: #4b5563;
-}
-.email-preview-content :deep(a) {
-  color: #dc2626;
-  text-decoration: underline;
-}
-.email-preview-content :deep(strong),
-.email-preview-content :deep(b) {
-  font-weight: 700;
-}
-</style>
 
