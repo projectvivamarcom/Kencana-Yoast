@@ -192,6 +192,22 @@ const setTab = (tab: TabType) => {
 const { user, isLoggedIn, openAuthModal, saveEstimation, openHistoryDrawer } = useMemberAuth()
 const saveSuccessToast = ref(false)
 
+// Watch user profile and pre-fill consultation name and phone
+watch(
+  user,
+  (newVal) => {
+    if (newVal) {
+      if (!clientName.value) {
+        clientName.value = newVal.name || newVal.username || ''
+      }
+      if (!clientPhone.value && newVal.phone) {
+        clientPhone.value = newVal.phone
+      }
+    }
+  },
+  { immediate: true }
+)
+
 // Core calculation logic (results displayed, but NOT saved to history until Penawaran is submitted)
 const executeCalculation = () => {
   isCalculating.value = true
@@ -333,22 +349,6 @@ const billboardOtherCity = ref('')
 const consultError = ref('')
 const isSubmittingConsultation = ref(false)
 
-// Watch user profile and pre-fill consultation name and phone
-watch(
-  user,
-  (newVal) => {
-    if (newVal) {
-      if (!clientName.value) {
-        clientName.value = newVal.name || newVal.username || ''
-      }
-      if (!clientPhone.value && newVal.phone) {
-        clientPhone.value = newVal.phone
-      }
-    }
-  },
-  { immediate: true }
-)
-
 const referralSources = [
   'Website',
   'Billboard',
@@ -479,9 +479,8 @@ const handleConsultationSubmit = async () => {
     furing: furingResults.value
   }
 
-  let ticketCode = ''
   try {
-    const saveRes = await saveEstimation({
+    await saveEstimation({
       calculation_type: activeTab.value,
       title: `Penawaran: ${categoryName}`,
       inputs: {
@@ -495,10 +494,6 @@ const handleConsultationSubmit = async () => {
       notes: `Sumber Info: ${finalSource} | Pemohon: ${clientName.value.trim()} (WA: ${clientPhone.value.trim()})`
     })
 
-    if (saveRes && saveRes.data) {
-      ticketCode = (saveRes.data as any).ticket_code || (saveRes.data.id ? `EST-${String(saveRes.data.id).padStart(5, '0')}` : '')
-    }
-
     saveSuccessToast.value = true
     setTimeout(() => {
       saveSuccessToast.value = false
@@ -509,11 +504,9 @@ const handleConsultationSubmit = async () => {
     isSubmittingConsultation.value = false
   }
 
-  const ticketHeader = ticketCode ? `[No. Tiket: #${ticketCode}]\n` : ''
-
   const message = `Halo Tim Halo KENCANA,
 
-${ticketHeader}Saya ingin konsultasi teknis dan penawaran material resmi untuk hasil estimasi kalkulator:
+Saya ingin konsultasi teknis dan penawaran material resmi untuk hasil estimasi kalkulator:
 ------------------------------------------
 Kategori: ${categoryName}
 Nama Pemohon: ${clientName.value.trim()}

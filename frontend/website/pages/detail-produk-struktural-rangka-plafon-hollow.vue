@@ -49,7 +49,7 @@ useHead({
     {
       property: 'og:description',
       content:
-        'Hollow Plafon KENCANA berprofil kaku dengan rusuk gelombang paten, tahan karat Zinium® G550, dan bebas lendut.'
+        'Hollow Plafon KENCANA berprofil kaku dengan rusuk gelombang paten, tahan karat Zinium G550, dan bebas lendut.'
     },
     { property: 'og:image', content: '/assets/struktural/card-clean-hollow.png' },
     { property: 'og:type', content: 'product' },
@@ -223,7 +223,7 @@ useHead({
           :core-specs="compactSpecs"
           :model3d-url="productData.model3dUrl"
           :swatches="colorSwatches"
-          material-name="Zinium® G550"
+          material-name="Zinium G550"
           material-sub="Tegangan leleh minimum 5500 kg/cm² (Baja Mutu Tinggi)"
           sni="4096:2007 &amp; SNI 8399:2017"
         />

@@ -52,7 +52,7 @@ useHead({
     {
       name: 'description',
       content:
-        'Produk Sub Dekoratif / Pintu KENCANA. Solusi pintu ruangan minimalis modern dan pintu kamar mandi tahan air 100% berbahan Baja Lapis Aluminium Seng (BjLAS) ZINIUM® G550 SNI 4096:2007. Anti rayap, anti lapuk, modulus elastisitas 203 GPa, dan zero warping seumur hidup.'
+        'Produk Sub Dekoratif / Pintu KENCANA. Solusi pintu ruangan minimalis modern dan pintu kamar mandi tahan air 100% berbahan Baja Lapis Aluminium Seng (BjLAS) ZINIUM G550 SNI 4096:2007. Anti rayap, anti lapuk, modulus elastisitas 203 GPa, dan zero warping seumur hidup.'
     },
     {
       property: 'og:title',
@@ -61,7 +61,7 @@ useHead({
     {
       property: 'og:description',
       content:
-        'Inovasi pintu arsitektural berbahan baja ringan ZINIUM® G550 SNI 4096:2007. Menghadirkan 12 model eksklusif Pintu Ruangan dan Pintu Kamar Mandi tahan air, anti rayap, dan berperedam suara dari KENCANA.'
+        'Inovasi pintu arsitektural berbahan baja ringan ZINIUM G550 SNI 4096:2007. Menghadirkan 12 model eksklusif Pintu Ruangan dan Pintu Kamar Mandi tahan air, anti rayap, dan berperedam suara dari KENCANA.'
     },
     {
       property: 'og:image',
@@ -90,7 +90,7 @@ useHead({
 
     <!-- 3. Main Architectural Sections Container -->
     <main>
-      <!-- Section A: Overview Kategori & Filosofi Material ZINIUM® -->
+      <!-- Section A: Overview Kategori & Filosofi Material ZINIUM -->
       <PintuOverview />
 
       <!-- Section B: Pintu Ruangan KENCANA (6 Models Data-Driven) -->

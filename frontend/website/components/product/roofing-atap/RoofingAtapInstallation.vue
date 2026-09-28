@@ -147,7 +147,7 @@ const generalSteps = [
               <div class="flex items-start gap-2.5">
                 <AlertTriangle class="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
                 <div>
-                  <strong>Hindari Pemotongan dengan Gerinda Gesek:</strong> Percikan api gerinda dapat merusak lapisan Zinium® dan menyebabkan karat awal. Selalu gunakan gunting baja atau alat pemotong mekanik berkecepatan rendah (nibbler/shear).
+                  <strong>Hindari Pemotongan dengan Gerinda Gesek:</strong> Percikan api gerinda dapat merusak lapisan Zinium dan menyebabkan karat awal. Selalu gunakan gunting baja atau alat pemotong mekanik berkecepatan rendah (nibbler/shear).
                 </div>
               </div>
 
@@ -161,7 +161,7 @@ const generalSteps = [
               <div class="flex items-start gap-2.5">
                 <AlertTriangle class="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
                 <div>
-                  <strong>Gunakan Sekrup Berkualitas Ruspert:</strong> Jangan mencampur atap Zinium® dengan sekrup non-galvanis berkualitas rendah untuk menghindari korosi bimetalik.
+                  <strong>Gunakan Sekrup Berkualitas Ruspert:</strong> Jangan mencampur atap Zinium dengan sekrup non-galvanis berkualitas rendah untuk menghindari korosi bimetalik.
                 </div>
               </div>
             </div>

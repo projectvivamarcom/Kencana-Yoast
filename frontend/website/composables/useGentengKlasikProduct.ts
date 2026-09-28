@@ -42,14 +42,14 @@ export const useGentengKlasikProduct = () => {
     { label: 'Lebar Efektif', value: '800 mm' },
     { label: 'Tinggi Gelombang', value: '15 mm' },
     { label: 'Tebal Standar', value: '0.25 – 0.50 mm' },
-    { label: 'Bahan Material', value: 'Zinium® G300/G550' }
+    { label: 'Bahan Material', value: 'Zinium G300/G550' }
   ]
 
   // Parameter specifications table
   const specDetails: RoofingSpecDetail[] = [
     { label: 'Nama Produk', value: 'Genteng Klasik KENCANA' },
-    { label: 'Bahan Baku', value: 'Baja Lapis Zinium® (55% Al, 43.5% Zn, 1.5% Si) SNI 4096:2007' },
-    { label: 'Finishing Permukaan', value: 'Color Coated Premium / Zinium® Galvalume' },
+    { label: 'Bahan Baku', value: 'Baja Lapis Zinium (55% Al, 43.5% Zn, 1.5% Si) SNI 4096:2007' },
+    { label: 'Finishing Permukaan', value: 'Color Coated Premium / Zinium Galvalume' },
     { label: 'Bentuk Profil', value: 'Gelombang Tradisional Klasik Timeless' },
     { label: 'Lebar Efektif', value: '800 mm' },
     { label: 'Tinggi Gelombang', value: '15 mm' },
@@ -101,7 +101,7 @@ export const useGentengKlasikProduct = () => {
     },
     {
       id: 'feat-3',
-      title: 'Baja Berkualitas Zinium® SNI 4096:2007',
+      title: 'Baja Berkualitas Zinium SNI 4096:2007',
       description:
         'Dibuat dari baja lapis paduan aluminium-seng berstandar SNI 4096:2007 dengan lapisan AZ100 yang terbukti tahan karat puluhan tahun.',
       iconName: 'ShieldCheck'
@@ -157,7 +157,7 @@ export const useGentengKlasikProduct = () => {
       description:
         'Penutup bubungan genteng metal dengan lekukan presisi menutup pertemuan puncak bidang genteng Klasik dari tempias air.',
       specs: [
-        { label: 'Material', value: 'Zinium® AZ100 SNI' },
+        { label: 'Material', value: 'Zinium AZ100 SNI' },
         { label: 'Tipe', value: 'Nok Klasik Color Coated' }
       ]
     },
@@ -191,7 +191,7 @@ export const useGentengKlasikProduct = () => {
       image: '/assets/roofing-walling/atap/flashing-penutup-clean.png',
       badge: 'G550 High-Tensile',
       description:
-        'Profil reng baja ringan Zinium® berkekuatan tinggi G550 dengan jarak presisi 385 mm dudukan genteng Klasik.',
+        'Profil reng baja ringan Zinium berkekuatan tinggi G550 dengan jarak presisi 385 mm dudukan genteng Klasik.',
       specs: [
         { label: 'Material', value: 'Baja Ringan G550 SNI' },
         { label: 'Tinggi', value: '30 mm / 32 mm' }
@@ -219,7 +219,7 @@ export const useGentengKlasikProduct = () => {
     introBadge: 'KENCANA Classic Metal Roof',
     introHeading: 'Genteng Metal Profil Klasik Elegan, Sangat Ringan & Andal untuk Iklim Tropis',
     introDescription:
-      'Genteng Klasik KENCANA adalah genteng metal berkualitas tinggi dengan profil gelombang tradisional yang elegan dan tak lekang oleh waktu. Dibuat dari baja lapis Zinium® bersertifikasi SNI 4096:2007, genteng ini memiliki bobot hanya 1/10 dari genteng beton konvensional, menjadikannya pilihan paling aman untuk wilayah rawan gempa dan kawasan bertanah gambut. Dilengkapi alur kapiler anti-bocor serta daya tahan terhadap karat, rayap, dan cuaca ekstrem.',
+      'Genteng Klasik KENCANA adalah genteng metal berkualitas tinggi dengan profil gelombang tradisional yang elegan dan tak lekang oleh waktu. Dibuat dari baja lapis Zinium bersertifikasi SNI 4096:2007, genteng ini memiliki bobot hanya 1/10 dari genteng beton konvensional, menjadikannya pilihan paling aman untuk wilayah rawan gempa dan kawasan bertanah gambut. Dilengkapi alur kapiler anti-bocor serta daya tahan terhadap karat, rayap, dan cuaca ekstrem.',
     sideImage: '/assets/roofing-walling/genteng/genteng-klasik.png',
     technicalBannerBg: '/assets/img/produk/hero-banner.webp',
     technicalBannerText:

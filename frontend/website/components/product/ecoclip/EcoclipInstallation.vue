@@ -113,7 +113,7 @@ const stepsList = computed(() => props.steps || defaultSteps)
           <div class="p-3.5 rounded-xl bg-amber-50 border border-amber-200/80 flex items-start gap-2.5">
             <ShieldAlert class="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
             <p class="text-[11px] sm:text-xs text-amber-800 leading-relaxed">
-              <strong>Peringatan Keselamatan:</strong> Jangan menggunakan mesin gerinda potong gesek panas untuk memotong lembaran agar lapisan Zinium® tidak hangus dan terkorosi. Gunakan gunting baja ringan manual atau nibbler.
+              <strong>Peringatan Keselamatan:</strong> Jangan menggunakan mesin gerinda potong gesek panas untuk memotong lembaran agar lapisan Zinium tidak hangus dan terkorosi. Gunakan gunting baja ringan manual atau nibbler.
             </p>
           </div>
         </div>

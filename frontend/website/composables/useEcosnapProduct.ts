@@ -42,13 +42,13 @@ export const useEcosnapProduct = () => {
     { label: 'Lebar Efektif', value: '445 mm' },
     { label: 'Tinggi Gelombang', value: '40 mm' },
     { label: 'Tebal Standar', value: '0.25 – 0.50 mm' },
-    { label: 'Bahan Material', value: 'Zinium® G550' }
+    { label: 'Bahan Material', value: 'Zinium G550' }
   ]
 
   // Parameter specifications (pure HTML table)
   const specDetails: RoofingSpecDetail[] = [
     { label: 'Nama Produk', value: 'Ecosnap-445 (Fixing Snap) KENCANA' },
-    { label: 'Bahan Material', value: 'Baja Lapis Seng Aluminium Zinium® SNI 4096:2007' },
+    { label: 'Bahan Material', value: 'Baja Lapis Seng Aluminium Zinium SNI 4096:2007' },
     { label: 'Tipe Sambungan', value: 'Snap-Lock Interlocking (Klip Tersembunyi Bebas Sekrup)' },
     { label: 'Lebar Efektif', value: '445 mm (Kompak Di Bawah 0.5 Meter)' },
     { label: 'Tinggi Gelombang', value: '40 mm (Standing Seam Profile)' },
@@ -142,14 +142,14 @@ export const useEcosnapProduct = () => {
   // Compatible accessories with clean cropped product images (no raster text)
   const accessories: RoofingAccessoryItem[] = [
     {
-      name: 'Fixing Snap Ecosnap Zinium®',
+      name: 'Fixing Snap Ecosnap Zinium',
       subtitle: 'Klip Pengunci Tersembunyi',
       image: '/assets/roofing-walling/atap/ecosnap-fixing-snap-clean.png',
       badge: 'Komponen Orisinal',
       description:
-        'Klip snap-lock tersembunyi khusus dari baja Zinium® mutu tinggi untuk menjepit sayap lembaran atap secara presisi tanpa sekrup tembus.',
+        'Klip snap-lock tersembunyi khusus dari baja Zinium mutu tinggi untuk menjepit sayap lembaran atap secara presisi tanpa sekrup tembus.',
       specs: [
-        { label: 'Material', value: 'Baja Galvanis Zinium® G550' },
+        { label: 'Material', value: 'Baja Galvanis Zinium G550' },
         { label: 'Fungsi', value: 'Pengunci Sambungan Interlock' }
       ]
     },
@@ -178,26 +178,26 @@ export const useEcosnapProduct = () => {
       ]
     },
     {
-      name: 'Nok C-Ridge Zinium®',
+      name: 'Nok C-Ridge Zinium',
       subtitle: 'Bubungan Atap Presisi',
       image: '/assets/roofing-walling/atap/nok-c-ridge-clean.png',
       badge: 'Weatherproof Ridge',
       description:
         'Penutup bubungan atap presisi berdaya tahan korosi tinggi yang menjamin kekedapan air di pertemuan puncak atap sudut landai.',
       specs: [
-        { label: 'Material', value: 'Zinium® AZ100 SNI' },
+        { label: 'Material', value: 'Zinium AZ100 SNI' },
         { label: 'Panjang', value: 'Standar 2.000 mm / Custom' }
       ]
     },
     {
-      name: 'Flashing Penutup Zinium®',
+      name: 'Flashing Penutup Zinium',
       subtitle: 'Lisplang & Wall Flashing',
       image: '/assets/roofing-walling/atap/flashing-penutup-clean.png',
       badge: 'Proteksi Tampias',
       description:
         'Pelindung perbatasan tepi atap, dinding sopi-sopi, dan lisplang samping pencegah tempias air hujan dengan warna serasi.',
       specs: [
-        { label: 'Material', value: 'Baja Lapis Zinium®' },
+        { label: 'Material', value: 'Baja Lapis Zinium' },
         { label: 'Finishing', value: 'Matching Profil Warna' }
       ]
     },

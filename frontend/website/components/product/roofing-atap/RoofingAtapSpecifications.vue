@@ -32,7 +32,7 @@ const openImageModal = (src: string, title: string) => {
           Spesifikasi Teknis {{ product.title }}
         </h2>
         <p class="text-sm sm:text-base text-slate-600">
-          Standar ukuran presisi tinggi berstandar SNI 4096:2007 dengan bahan baku baja lapis aluminium seng Zinium® berkualitas teruji.
+          Standar ukuran presisi tinggi berstandar SNI 4096:2007 dengan bahan baku baja lapis aluminium seng Zinium berkualitas teruji.
         </p>
       </div>
 
@@ -67,7 +67,7 @@ const openImageModal = (src: string, title: string) => {
             <ShieldCheck class="w-5 h-5" />
           </div>
           <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Bahan Material</span>
-          <span class="text-xs sm:text-sm font-extrabold text-slate-900 mt-1">Zinium® G550 (55% Al)</span>
+          <span class="text-xs sm:text-sm font-extrabold text-slate-900 mt-1">Zinium G550 (55% Al)</span>
         </div>
       </div>
 

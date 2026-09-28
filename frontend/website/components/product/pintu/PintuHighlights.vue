@@ -44,7 +44,7 @@ const getIconComponent = (iconName: string) => {
         </h2>
 
         <p class="text-sm sm:text-base md:text-lg text-slate-600 leading-relaxed">
-          Dirancang memenuhi standar tertinggi arsitektur tropis Indonesia. Menggabungkan ketahanan bahan baja lapis paduan aluminium seng ZINIUM® dengan kepresisian manufaktur berstandar SNI 4096:2007.
+          Dirancang memenuhi standar tertinggi arsitektur tropis Indonesia. Menggabungkan ketahanan bahan baja lapis paduan aluminium seng ZINIUM dengan kepresisian manufaktur berstandar SNI 4096:2007.
         </p>
       </div>
 
@@ -102,7 +102,7 @@ const getIconComponent = (iconName: string) => {
             SNI Resmi
           </span>
           <span class="px-3.5 py-1.5 rounded-xl bg-red-50 text-red-600 text-xs font-bold border border-red-100">
-            ZINIUM® G550
+            ZINIUM G550
           </span>
         </div>
       </div>

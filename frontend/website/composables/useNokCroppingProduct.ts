@@ -42,15 +42,15 @@ export const useNokCroppingProduct = () => {
     { label: 'Lebar Profil', value: '385 mm' },
     { label: 'Tinggi Profil', value: '105 mm' },
     { label: 'Panjang Standar', value: '6 m (Bisa Custom)' },
-    { label: 'Bahan Material', value: 'Zinium® G300/G550' }
+    { label: 'Bahan Material', value: 'Zinium G300/G550' }
   ]
 
   // Parameter specifications table
   const specDetails: RoofingSpecDetail[] = [
     { label: 'Nama Produk', value: 'Nok Cropping KENCANA' },
-    { label: 'Bahan Baku', value: 'Baja Lapis Zinium® (55% Al, 43.5% Zn, 1.5% Si) SNI 4096:2007' },
+    { label: 'Bahan Baku', value: 'Baja Lapis Zinium (55% Al, 43.5% Zn, 1.5% Si) SNI 4096:2007' },
     { label: 'Lapisan Pelindung', value: 'BjLAS AZ100 / AZ150 (Tahan Korosi Prima)' },
-    { label: 'Finishing Permukaan', value: 'Color Coated Premium / Zinium® Regular Spangle' },
+    { label: 'Finishing Permukaan', value: 'Color Coated Premium / Zinium Regular Spangle' },
     { label: 'Lebar Profil', value: '385 mm' },
     { label: 'Tinggi Profil', value: '105 mm' },
     { label: 'Panjang Standar', value: '6 Meter (Tersedia opsi panjang custom)' },
@@ -74,9 +74,9 @@ export const useNokCroppingProduct = () => {
     {
       id: 'showcase-2',
       badge: 'Heavy Duty Protection',
-      title: 'Baja Lapis Zinium® AZ100 Tahan Karat & Bebas Korosi',
+      title: 'Baja Lapis Zinium AZ100 Tahan Karat & Bebas Korosi',
       description:
-        'Terbuat dari material baja paduan seng-aluminium Zinium® berkualitas tinggi yang tahan terhadap paparan cuaca tropis ekstrem, panas matahari, dan asam air hujan.',
+        'Terbuat dari material baja paduan seng-aluminium Zinium berkualitas tinggi yang tahan terhadap paparan cuaca tropis ekstrem, panas matahari, dan asam air hujan.',
       image: '/assets/roofing-walling/aksesoris/nok-cropping.png',
       imageAlt: 'Nok Cropping Kencana'
     }
@@ -100,7 +100,7 @@ export const useNokCroppingProduct = () => {
     },
     {
       id: 'feat-3',
-      title: 'Material Zinium® SNI 4096:2007',
+      title: 'Material Zinium SNI 4096:2007',
       description:
         'Standar resmi SNI dengan lapisan pelindung paduan aluminium-seng AZ100 memberikan ketahanan karat puluhan tahun.',
       iconName: 'Sparkles'
@@ -123,7 +123,7 @@ export const useNokCroppingProduct = () => {
       id: 'feat-6',
       title: 'Pilihan Warna Selaras dengan Atap',
       description:
-        'Tersedia dalam spektrum warna Zinium® Color Coated yang serasi dengan warna lembaran atap bangunan Anda.',
+        'Tersedia dalam spektrum warna Zinium Color Coated yang serasi dengan warna lembaran atap bangunan Anda.',
       iconName: 'Sparkles'
     }
   ]
@@ -168,7 +168,7 @@ export const useNokCroppingProduct = () => {
       description:
         'Komponen pelindung sisi pinggir dan perbatasan antara dinding dengan ujung nok cropping.',
       specs: [
-        { label: 'Material', value: 'Zinium® AZ100 SNI' },
+        { label: 'Material', value: 'Zinium AZ100 SNI' },
         { label: 'Panjang', value: 'Custom Sesuai Kebutuhan' }
       ]
     },
@@ -206,7 +206,7 @@ export const useNokCroppingProduct = () => {
     introBadge: 'KENCANA Roof Accessory System',
     introHeading: 'Nok Cropping Penutup Puncak Atap Presisi Anti Bocor Berstandar SNI',
     introDescription:
-      'Nok Cropping KENCANA adalah aksesori utama pada sistem penutup atap yang berfungsi menutup celah di puncak bubungan atap. Dibuat dengan profil lekukan cropping yang pas untuk lembaran atap bergelombang, nok ini melindungi bangunan secara maksimal dari tempias air hujan, debu jalanan, serta gangguan hewan kecil. Diproduksi dari baja lapis Zinium® bersertifikasi SNI 4096:2007 yang tahan korosi puluhan tahun.',
+      'Nok Cropping KENCANA adalah aksesori utama pada sistem penutup atap yang berfungsi menutup celah di puncak bubungan atap. Dibuat dengan profil lekukan cropping yang pas untuk lembaran atap bergelombang, nok ini melindungi bangunan secara maksimal dari tempias air hujan, debu jalanan, serta gangguan hewan kecil. Diproduksi dari baja lapis Zinium bersertifikasi SNI 4096:2007 yang tahan korosi puluhan tahun.',
     sideImage: '/assets/roofing-walling/aksesoris/nok-cropping.png',
     technicalBannerBg: '/assets/img/produk/hero-banner.webp',
     technicalBannerText:

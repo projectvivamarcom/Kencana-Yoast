@@ -50,7 +50,7 @@ export const useEcodeckNtProduct = () => {
   const specDetails: RoofingSpecDetail[] = [
     { label: 'Nama Produk', value: 'Ecodeck NT Floordeck KENCANA' },
     { label: 'Kategori Produk', value: 'Struktural / Struktural Decking / Pelat Bondek Rigid' },
-    { label: 'Bahan Baku', value: 'Baja Lapis Zinium® / Galvanis Mutu Tinggi Berstandar SNI' },
+    { label: 'Bahan Baku', value: 'Baja Lapis Zinium / Galvanis Mutu Tinggi Berstandar SNI' },
     { label: 'Lebar Efektif', value: '1000 mm (1.00 Meter)' },
     { label: 'Tinggi Gelombang', value: '45 mm' },
     { label: 'Panjang Lembaran', value: 'Custom sesuai bentang balok proyek (Maksimum 12 Meter)' },

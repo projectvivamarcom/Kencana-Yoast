@@ -44,7 +44,7 @@ export const useRoofingGentengProducts = () => {
       description: 'Genteng metal berlapis batuan pasir alami (stone coated) dengan profil lekuk simetris elegan. Meredam suara rintik hujan dan panas matahari secara superior.',
       specs: [
         'Finishing: Taburan Pasir Vulkanik Alami',
-        'Material: Baja Zinium® G300 / G550 SNI',
+        'Material: Baja Zinium G300 / G550 SNI',
         'Alur Kapiler Ganda Anti Bocor'
       ]
     },
@@ -71,7 +71,7 @@ export const useRoofingGentengProducts = () => {
       categoryLabel: 'Genteng Metal Pasir',
       image: '/assets/roofing-walling/genteng/genteng-rocky.png',
       href: '/detail-produk-roofing-wailing-genteng-genteng-rocky',
-      description: 'Perpaduan genteng metal BjLAS Zinium® dengan profil cekungan ekstra besar untuk daya tampung dan laju alir air hujan deras lebih optimal tanpa risiko tampias.',
+      description: 'Perpaduan genteng metal BjLAS Zinium dengan profil cekungan ekstra besar untuk daya tampung dan laju alir air hujan deras lebih optimal tanpa risiko tampias.',
       specs: [
         'Profil Cekungan Dalam Berdaya Alir Tinggi',
         'Finishing: Granule Sand Coating Anti Karat',

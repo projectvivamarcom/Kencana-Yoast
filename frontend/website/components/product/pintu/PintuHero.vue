@@ -55,14 +55,14 @@ const scrollTo = (id: string) => {
           </div>
 
           <h1 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-[1.15]">
-            Pintu Baja Ringan ZINIUM®: <br class="hidden sm:inline" />
+            Pintu Baja Ringan ZINIUM: <br class="hidden sm:inline" />
             <span class="text-transparent bg-clip-text bg-gradient-to-r from-white via-slate-100 to-slate-400">
               Presisi, Anti Lapuk &amp; Tahan Air Seumur Hidup.
             </span>
           </h1>
 
           <p class="text-sm sm:text-base md:text-lg text-slate-300 leading-relaxed font-normal max-w-2xl">
-            Inovasi pintu arsitektural modern berbahan dasar Baja Lapis Aluminium Seng (BjLAS) ZINIUM® G550 berstandar <b>SNI 4096:2007</b>. Menggabungkan estetika kayu mewah dan minimalis kontemporer dengan kekakuan struktural <b>203 GPa</b>—kebal rayap, anti memuai, dan dilengkapi sistem karet peredam suara untuk hunian masa kini.
+            Inovasi pintu arsitektural modern berbahan dasar Baja Lapis Aluminium Seng (BjLAS) ZINIUM G550 berstandar <b>SNI 4096:2007</b>. Menggabungkan estetika kayu mewah dan minimalis kontemporer dengan kekakuan struktural <b>203 GPa</b>—kebal rayap, anti memuai, dan dilengkapi sistem karet peredam suara untuk hunian masa kini.
           </p>
 
           <!-- CTAs -->
@@ -90,7 +90,7 @@ const scrollTo = (id: string) => {
           <div class="pt-4 border-t border-slate-800/80 flex items-center gap-4 sm:gap-6 flex-wrap text-xs text-slate-400">
             <span class="inline-flex items-center gap-1.5">
               <CheckCircle2 :size="15" class="text-red-500 shrink-0" />
-              <span>Baja Ringan ZINIUM® G550</span>
+              <span>Baja Ringan ZINIUM G550</span>
             </span>
             <span class="inline-flex items-center gap-1.5">
               <CheckCircle2 :size="15" class="text-red-500 shrink-0" />

@@ -25,12 +25,11 @@ export default {
         }
       },
       fontFamily: {
-        sans: ['"Plus Jakarta Sans"', 'ui-sans-serif', 'system-ui', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', 'sans-serif'],
-        jakarta: ['"Plus Jakarta Sans"', 'sans-serif'],
-        raleway: ['"Plus Jakarta Sans"', 'sans-serif'],
-        geist: ['"Plus Jakarta Sans"', 'sans-serif'],
-        numbers: ['"Plus Jakarta Sans"', 'sans-serif'],
-        mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace']
+        sans: ['GeistDigits', 'Raleway', 'ui-sans-serif', 'system-ui', '-apple-system', 'sans-serif'],
+        raleway: ['Raleway', 'sans-serif'],
+        geist: ['Geist', 'sans-serif'],
+        numbers: ['GeistDigits', 'Geist', 'sans-serif'],
+        mono: ['GeistDigits', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace']
       }
     },
   },

@@ -161,7 +161,7 @@ export const useWideFlangeProduct = () => {
   const accessories: RoofingAccessoryItem[] = [
     {
       name: 'Kanalum (Kanal C Berat) KENCANA',
-      subtitle: 'Gording Atap Zinium® Tahan Karat Tanpa Cat',
+      subtitle: 'Gording Atap Zinium Tahan Karat Tanpa Cat',
       image: '/assets/struktural/prod-sub-kanalum.webp',
       badge: 'Gording Match',
       description: 'Gording atap bentang lebar yang bertumpu langsung di atas rafter balok Wide Flange.',
@@ -194,7 +194,7 @@ export const useWideFlangeProduct = () => {
     },
     {
       name: 'Kanal C (Truss) KENCANA',
-      subtitle: 'Rangka Kuda-Kuda Baja Ringan Zinium® G550',
+      subtitle: 'Rangka Kuda-Kuda Baja Ringan Zinium G550',
       image: '/assets/struktural/prod-sub-kanal-c.webp',
       badge: 'Truss Match',
       description: 'Rangka baja ringan pengisi kubah dan overstek di atas struktur portal balok WF.',

@@ -137,7 +137,7 @@ const getIconComponent = (iconName: string) => {
             <Award class="w-6 h-6" />
           </div>
           <div>
-            <h4 class="text-base sm:text-lg font-bold text-white">Garansi Material Baja Zinium® SNI</h4>
+            <h4 class="text-base sm:text-lg font-bold text-white">Garansi Material Baja Zinium SNI</h4>
             <p class="text-xs sm:text-sm text-slate-300">
               Diproduksi dengan standar kontrol kualitas ketat, memenuhi SNI 4096:2007 untuk ketahanan korosi hingga puluhan tahun.
             </p>

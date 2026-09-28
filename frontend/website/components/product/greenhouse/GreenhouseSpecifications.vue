@@ -36,6 +36,32 @@ const resetCamera = () => {
 
 <template>
   <section id="spesifikasi" class="w-full py-4 sm:py-8 scroll-mt-28">
+    <!-- TOP KEY METRICS BAR: 4 Columns (Moved to Top) -->
+    <div class="mb-6 sm:mb-8 w-full">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 lg:gap-6">
+        <div
+          v-for="(metric, idx) in metrics"
+          :key="idx"
+          class="bg-white rounded-xl sm:rounded-2xl p-4 sm:p-5 border border-slate-200/90 shadow-2xs text-center flex flex-col justify-center items-center hover:border-red-300 hover:shadow-xs transition-all"
+        >
+          <span class="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">
+            {{ metric.label }}
+          </span>
+          <div class="flex items-baseline justify-center gap-1">
+            <span class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-red-600 font-sans tracking-tight">
+              {{ metric.value }}
+            </span>
+            <span v-if="metric.unit" class="text-xs sm:text-sm font-bold text-slate-600">
+              {{ metric.unit }}
+            </span>
+          </div>
+          <span v-if="metric.sublabel" class="text-[10px] sm:text-xs text-slate-400 mt-1 font-normal">
+            {{ metric.sublabel }}
+          </span>
+        </div>
+      </div>
+    </div>
+
     <!-- Main 2-Column Section: 3D Model Viewer (Left) + Specifications & Swatches (Right) -->
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-10 items-center">
       <!-- LEFT COLUMN: Interactive 3D Model Viewer -->
@@ -94,7 +120,7 @@ const resetCamera = () => {
             Material
           </span>
           <h2 class="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
-            Zinium® G300 / G550
+            Zinium G300 / G550
           </h2>
           <p class="text-xs sm:text-sm text-slate-500 font-medium mt-0.5">
             Tegangan leleh minimum 5500 kg/cm²
@@ -167,30 +193,6 @@ const resetCamera = () => {
       </div>
     </div>
 
-    <!-- BOTTOM KEY METRICS BAR: 4 Columns (HTML Cards matching standard template) -->
-    <div class="mt-8 sm:mt-12 w-full">
-      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 lg:gap-6">
-        <div
-          v-for="(metric, idx) in metrics"
-          :key="idx"
-          class="bg-white rounded-xl sm:rounded-2xl p-4 sm:p-5 border border-slate-200/90 shadow-2xs text-center flex flex-col justify-center items-center hover:border-red-300 hover:shadow-xs transition-all"
-        >
-          <span class="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">
-            {{ metric.label }}
-          </span>
-          <div class="flex items-baseline justify-center gap-1">
-            <span class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-red-600 font-sans tracking-tight">
-              {{ metric.value }}
-            </span>
-            <span v-if="metric.unit" class="text-xs sm:text-sm font-bold text-slate-600">
-              {{ metric.unit }}
-            </span>
-          </div>
-          <span v-if="metric.sublabel" class="text-[10px] sm:text-xs text-slate-400 mt-1 font-normal">
-            {{ metric.sublabel }}
-          </span>
-        </div>
-      </div>
-    </div>
+    
   </section>
 </template>

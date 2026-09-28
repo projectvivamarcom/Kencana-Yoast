@@ -42,13 +42,13 @@ export const useAircladProduct = () => {
     { label: 'Lebar Modul', value: '200 – 300 mm' },
     { label: 'Celah Ventilasi', value: '25 mm' },
     { label: 'Tebal Standar', value: '0.40 – 0.70 mm' },
-    { label: 'Bahan Material', value: 'Zinium® G550' }
+    { label: 'Bahan Material', value: 'Zinium G550' }
   ]
 
   // Parameter specifications (pure HTML table)
   const specDetails: RoofingSpecDetail[] = [
     { label: 'Nama Produk', value: 'Airclad KENCANA (Dinding Metal Ventilasi)' },
-    { label: 'Bahan Material', value: 'Baja Lapis Seng Aluminium Zinium® SNI 4096:2007' },
+    { label: 'Bahan Material', value: 'Baja Lapis Seng Aluminium Zinium SNI 4096:2007' },
     { label: 'Bentuk Profil', value: 'Interlocking Wall Cladding dengan Kisi Ventilasi' },
     { label: 'Lebar Efektif Modul', value: '200 mm – 300 mm per Panel' },
     { label: 'Bukaan Ventilasi', value: 'Kisi-Kisi Sirkulasi Udara Terarah (Louvered Gap)' },
@@ -107,7 +107,7 @@ export const useAircladProduct = () => {
       id: 'feat-4',
       title: 'Mengurangi Biaya Perawatan Rutin',
       description:
-        'Permukaan logam anti karat Zinium® mengeliminasi kebutuhan pengecatan ulang dinding plesteran secara berkala.',
+        'Permukaan logam anti karat Zinium mengeliminasi kebutuhan pengecatan ulang dinding plesteran secara berkala.',
       iconName: 'Coins'
     },
     {
@@ -119,7 +119,7 @@ export const useAircladProduct = () => {
     },
     {
       id: 'feat-6',
-      title: 'Tahan Karat Zinium® SNI',
+      title: 'Tahan Karat Zinium SNI',
       description:
         'Paduan 55% Aluminium dan seng berstandar SNI memberikan ketahanan jangka panjang terhadap cuaca tropis Indonesia.',
       iconName: 'Sun'
@@ -160,7 +160,7 @@ export const useAircladProduct = () => {
       description:
         'Besi hollow galvalum Kencana sebagai rangka perataan dinding untuk menopang panel Airclad secara presisi.',
       specs: [
-        { label: 'Bahan', value: 'Zinium® G550 Hollow' },
+        { label: 'Bahan', value: 'Zinium G550 Hollow' },
         { label: 'Ukuran', value: '20x40 mm / 40x40 mm' }
       ]
     },
@@ -172,7 +172,7 @@ export const useAircladProduct = () => {
       description:
         'Profil penutup sudut luar, sudut dalam, dan perimeter tepi dinding Airclad untuk hasil akhir yang rapi dan serasi.',
       specs: [
-        { label: 'Material', value: 'Baja Lapis Zinium®' },
+        { label: 'Material', value: 'Baja Lapis Zinium' },
         { label: 'Finishing', value: 'Matching Profil Warna' }
       ]
     },

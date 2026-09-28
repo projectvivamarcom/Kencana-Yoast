@@ -158,7 +158,7 @@ useHead({
               </div>
               <div class="w-full sm:w-1/2 text-center sm:text-left space-y-1">
                 <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-100 inline-block">
-                  Zinium® AZ 100
+                  Zinium AZ 100
                 </span>
                 <p class="text-sm sm:text-base font-extrabold text-slate-900 leading-snug">
                   Berlapis Aluminium-Zinc (AZ) 100
@@ -221,7 +221,7 @@ useHead({
           :spec-details="specDetails"
           :model3d-url="productData.model3dUrl"
           :swatches="colorSwatches"
-          material-name="Zinium® G550"
+          material-name="Zinium G550"
           material-sub="Tegangan leleh minimum 5500 kg/cm² (Baja Mutu Tinggi)"
           sni="4096:2019 &amp; SNI 8399:2017"
         />

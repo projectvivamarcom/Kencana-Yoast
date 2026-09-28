@@ -42,13 +42,13 @@ export const useNokGentengProduct = () => {
     { label: 'Lebar Profil', value: '230 mm' },
     { label: 'Panjang Standar', value: '3 Meter' },
     { label: 'Tebal Standar', value: '0.25 – 0.50 mm' },
-    { label: 'Bahan Material', value: 'Zinium® G300/G550' }
+    { label: 'Bahan Material', value: 'Zinium G300/G550' }
   ]
 
   // Parameter specifications table
   const specDetails: RoofingSpecDetail[] = [
     { label: 'Nama Produk', value: 'Nok Genteng Metal KENCANA' },
-    { label: 'Bahan Baku', value: 'Baja Lapis Zinium® (55% Al, 43.5% Zn, 1.5% Si) SNI 4096:2007' },
+    { label: 'Bahan Baku', value: 'Baja Lapis Zinium (55% Al, 43.5% Zn, 1.5% Si) SNI 4096:2007' },
     { label: 'Lapisan Pelindung', value: 'BjLAS AZ100 Resmi Kencana' },
     { label: 'Finishing Permukaan', value: 'Color Coated Glossy & Taburan Pasir Batu Alam (Rocky)' },
     { label: 'Lebar Profil', value: '230 mm' },
@@ -95,12 +95,12 @@ export const useNokGentengProduct = () => {
       id: 'feat-2',
       title: 'Tersedia Varian Berpasir & Warna Halus',
       description:
-        'Hadir dalam pilihan warna cat Zinium® dan finishing taburan pasir batu alam (rocky) yang selaras dengan jenis genteng yang dipasang.',
+        'Hadir dalam pilihan warna cat Zinium dan finishing taburan pasir batu alam (rocky) yang selaras dengan jenis genteng yang dipasang.',
       iconName: 'Sparkles'
     },
     {
       id: 'feat-3',
-      title: 'Baja Lapis Zinium® SNI 4096:2007',
+      title: 'Baja Lapis Zinium SNI 4096:2007',
       description:
         'Material bermutu tinggi dengan lapisan AZ100 yang terbukti tahan karat puluhan tahun di bawah iklim tropis Indonesia.',
       iconName: 'ShieldAlert'
@@ -157,7 +157,7 @@ export const useNokGentengProduct = () => {
         'Genteng metal tradisional dengan profil gelombang anggun dan bobot ekstra ringan.',
       specs: [
         { label: 'Lebar Efektif', value: '800 mm' },
-        { label: 'Material', value: 'Zinium® AZ100' }
+        { label: 'Material', value: 'Zinium AZ100' }
       ]
     },
     {
@@ -206,7 +206,7 @@ export const useNokGentengProduct = () => {
     introBadge: 'KENCANA Roof Accessory System',
     introHeading: 'Nok Genteng Metal Penutup Puncak Bubungan Rapi, Presisi & Kedap Air',
     introDescription:
-      'Nok Genteng KENCANA adalah aksesori utama pada sistem penutup atap yang berfungsi menutup celah di puncak atap dan jurai luar genteng metal. Didesain secara presisi mengikuti geometri atap genteng metal Kencana, nok ini melindungi bangunan dari tempias air hujan, debu, dan hewan kecil. Terbuat dari baja lapis Zinium® bersertifikasi SNI 4096:2007 yang tahan karat puluhan tahun.',
+      'Nok Genteng KENCANA adalah aksesori utama pada sistem penutup atap yang berfungsi menutup celah di puncak atap dan jurai luar genteng metal. Didesain secara presisi mengikuti geometri atap genteng metal Kencana, nok ini melindungi bangunan dari tempias air hujan, debu, dan hewan kecil. Terbuat dari baja lapis Zinium bersertifikasi SNI 4096:2007 yang tahan karat puluhan tahun.',
     sideImage: '/assets/roofing-walling/aksesoris/nok-genteng.png',
     technicalBannerBg: '/assets/img/produk/hero-banner.webp',
     technicalBannerText:

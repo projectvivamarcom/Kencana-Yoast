@@ -80,7 +80,7 @@ const isTechnicalModalOpen = ref(false)
             </div>
             <div class="bg-slate-800/80 rounded-xl p-3 border border-slate-700/60">
               <div class="text-[10px] text-slate-400 uppercase font-semibold">Material Baja</div>
-              <div class="text-xs sm:text-sm font-bold text-white mt-0.5">Zinium® G550</div>
+              <div class="text-xs sm:text-sm font-bold text-white mt-0.5">Zinium G550</div>
             </div>
             <div class="bg-slate-800/80 rounded-xl p-3 border border-slate-700/60">
               <div class="text-[10px] text-slate-400 uppercase font-semibold">Lebar Efektif</div>

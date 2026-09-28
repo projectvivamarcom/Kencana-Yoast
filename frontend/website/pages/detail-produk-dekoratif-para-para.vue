@@ -49,7 +49,7 @@ useHead({
     {
       name: 'description',
       content:
-        'Produk / Dekoratif / Para-Para. Inovasi kisi-kisi baja ringan dekoratif untuk estetika, ventilasi, dan sirkulasi cahaya optimal. Berbahan ZINIUM® G550 berstandar SNI.'
+        'Produk / Dekoratif / Para-Para. Inovasi kisi-kisi baja ringan dekoratif untuk estetika, ventilasi, dan sirkulasi cahaya optimal. Berbahan ZINIUM G550 berstandar SNI.'
     },
     {
       property: 'og:title',

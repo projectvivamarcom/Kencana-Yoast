@@ -48,7 +48,7 @@ useHead({
     {
       name: 'description',
       content:
-        'Pintu Ruangan KENCANA hadir sebagai solusi inovatif berbahan baja ringan Zinium® yang kuat, estetis, dan bebas rayap seumur hidup untuk kamar tidur dan berbagai jenis ruangan.'
+        'Pintu Ruangan KENCANA hadir sebagai solusi inovatif berbahan baja ringan Zinium yang kuat, estetis, dan bebas rayap seumur hidup untuk kamar tidur dan berbagai jenis ruangan.'
     },
     {
       property: 'og:title',
@@ -57,7 +57,7 @@ useHead({
     {
       property: 'og:description',
       content:
-        'Pintu Ruangan KENCANA hadir sebagai solusi inovatif berbahan baja ringan Zinium®, kuat, estetis, dan bebas rayap untuk berbagai desain bangunan.'
+        'Pintu Ruangan KENCANA hadir sebagai solusi inovatif berbahan baja ringan Zinium, kuat, estetis, dan bebas rayap untuk berbagai desain bangunan.'
     },
     {
       property: 'og:image',
@@ -113,7 +113,7 @@ useHead({
         ref="pintuSpecsRef"
         :door-models="doorModels"
         :metrics="keyMetrics"
-        material-title="Baja Zinium® G550"
+        material-title="Baja Zinium G550"
         sni-title="4096:2007"
         characteristics="Pintu baja ringan anti rayap, tidak memuai, presisi & kokoh seumur hidup untuk berbagai konsep interior."
         :swatches="colorSwatches"
@@ -132,7 +132,7 @@ useHead({
         :door-models="doorModels"
         :categories="filterCategories"
         title="Tipe &amp; Model Pintu Ruangan"
-        subtitle="Pilihan varian model pintu ruangan lengkap berbahan baja Zinium® G550 dengan presisi dan estetika serat kayu alami."
+        subtitle="Pilihan varian model pintu ruangan lengkap berbahan baja Zinium G550 dengan presisi dan estetika serat kayu alami."
         @select-model="handleSelectModelFromTypes"
         @open-technical-drawing="openTechnicalDrawing"
       />

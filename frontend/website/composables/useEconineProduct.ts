@@ -42,13 +42,13 @@ export const useEconineProduct = () => {
     { label: 'Lebar Efektif', value: '680 mm' },
     { label: 'Tinggi Gelombang', value: '12 mm' },
     { label: 'Tebal Standar', value: '0.25 – 0.45 mm' },
-    { label: 'Bahan Material', value: 'Zinium® G550' }
+    { label: 'Bahan Material', value: 'Zinium G550' }
   ]
 
   // Parameter specifications (pure HTML table)
   const specDetails: RoofingSpecDetail[] = [
     { label: 'Nama Produk', value: 'Econine KENCANA' },
-    { label: 'Bahan Material', value: 'Baja Lapis Seng Aluminium Zinium® SNI 4096:2007' },
+    { label: 'Bahan Material', value: 'Baja Lapis Seng Aluminium Zinium SNI 4096:2007' },
     { label: 'Bentuk Profil', value: '9 Gelombang Rapat (High-Density Ribs)' },
     { label: 'Lebar Efektif', value: '680 mm' },
     { label: 'Tinggi Gelombang', value: '12 mm' },
@@ -71,7 +71,7 @@ export const useEconineProduct = () => {
     },
     {
       id: 'showcase-2',
-      badge: 'Zinium® Anti-Karat',
+      badge: 'Zinium Anti-Karat',
       title: 'Perlindungan Maksimal Cuaca Ekstrem',
       description:
         'Dilapisi paduan 55% Aluminium dan 43.5% Seng berstandar SNI yang terbukti tahan terhadap asam hujan tropis dan panas menyengat.',
@@ -93,7 +93,7 @@ export const useEconineProduct = () => {
       id: 'feat-2',
       title: 'Tahan Cuaca Ekstrem Tropis',
       description:
-        'Baja lapis Zinium® memberikan ketahanan superior terhadap panas terik matahari dan asam air hujan Indonesia tanpa korosi.',
+        'Baja lapis Zinium memberikan ketahanan superior terhadap panas terik matahari dan asam air hujan Indonesia tanpa korosi.',
       iconName: 'ShieldCheck'
     },
     {
@@ -165,26 +165,26 @@ export const useEconineProduct = () => {
       ]
     },
     {
-      name: 'Nok C-Ridge Zinium®',
+      name: 'Nok C-Ridge Zinium',
       subtitle: 'Bubungan Atap Presisi',
       image: '/assets/roofing-walling/atap/nok-c-ridge-clean.png',
       badge: 'Weatherproof Ridge',
       description:
         'Penutup nok puncak atap Zinium tahan cuaca ekstrem dan anti karat pelindung pertemuan bidang atap.',
       specs: [
-        { label: 'Material', value: 'Zinium® AZ100 SNI' },
+        { label: 'Material', value: 'Zinium AZ100 SNI' },
         { label: 'Panjang', value: 'Standar 2.000 mm / Custom' }
       ]
     },
     {
-      name: 'Flashing Penutup Zinium®',
+      name: 'Flashing Penutup Zinium',
       subtitle: 'Lisplang & Wall Flashing',
       image: '/assets/roofing-walling/atap/flashing-penutup-clean.png',
       badge: 'Proteksi Tampias',
       description:
         'Flashing tepi kanopi dan pertemuan dinding pelindung cipratan tempias air hujan dengan estetika seragam.',
       specs: [
-        { label: 'Material', value: 'Baja Lapis Zinium®' },
+        { label: 'Material', value: 'Baja Lapis Zinium' },
         { label: 'Finishing', value: 'Matching Profil Warna' }
       ]
     },
@@ -205,7 +205,7 @@ export const useEconineProduct = () => {
   // Step-by-step installation instructions in pure HTML code
   const installationSteps: string[] = [
     'Gunakan sekrup SDS setiap dua lembah gelombang pada tumpuan gording luar dan ujung bubungan atap.',
-    'Potong lembaran hanya menggunakan gunting baja ringan manual atau nibbler (hindari gerinda potong panas agar lapisan Zinium® tidak rusak).',
+    'Potong lembaran hanya menggunakan gunting baja ringan manual atau nibbler (hindari gerinda potong panas agar lapisan Zinium tidak rusak).',
     'Pastikan overlap minimal 150-200 mm pada sambungan memanjang jika menggunakan dua lembaran bertingkat.',
     'Kencangkan sekrup secara bertahap dengan torsi pas agar washer karet EPDM menempel sempurna tanpa retak.'
   ]
@@ -221,7 +221,7 @@ export const useEconineProduct = () => {
     introBadge: 'KENCANA 9-Rib Series',
     introHeading: 'Atap 9 Gelombang Rapat Dinamis Berdaya Tahan Tinggi untuk Perlindungan Maksimal',
     introDescription:
-      'Atap Econine merupakan produk atap baja ringan KENCANA dengan profil 9 gelombang rapat. Dibuat dari material baja mutu tinggi dengan lapisan pelindung Zinium® anti karat, Econine memastikan bangunan Anda tetap aman, sejuk, dan tahan lama dalam berbagai kondisi cuaca ekstrem tropis.',
+      'Atap Econine merupakan produk atap baja ringan KENCANA dengan profil 9 gelombang rapat. Dibuat dari material baja mutu tinggi dengan lapisan pelindung Zinium anti karat, Econine memastikan bangunan Anda tetap aman, sejuk, dan tahan lama dalam berbagai kondisi cuaca ekstrem tropis.',
     sideImage: '/assets/roofing-walling/atap/econine.png',
     technicalBannerBg: '/assets/img/produk/hero-banner.webp',
     technicalBannerText:

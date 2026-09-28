@@ -35,7 +35,7 @@ export const useStrukturalProducts = () => {
       image: '/assets/struktural/prod-rangka-atap.webp',
       alt: 'Rangka Baja Ringan Kencana',
       description:
-        'Profil kanal C (Truss) dan reng baja ringan Zinium® G550 berstandar SNI 8399:2017 untuk struktur rangka atap yang kokoh, presisi, anti karat, dan anti rayap.'
+        'Profil kanal C (Truss) dan reng baja ringan Zinium G550 berstandar SNI 8399:2017 untuk struktur rangka atap yang kokoh, presisi, anti karat, dan anti rayap.'
     },
     {
       id: 'rangka-baja-berat',
@@ -62,7 +62,7 @@ export const useStrukturalProducts = () => {
       image: '/assets/struktural/prod-rangka-plafon.webp',
       alt: 'Rangka Plafon Kencana',
       description:
-        'Profil hollow plafon dan furing system Zinium® bebas lendut untuk struktur penggantung plafon rumah dan gedung bertingkat yang rapi dan presisi.'
+        'Profil hollow plafon dan furing system Zinium bebas lendut untuk struktur penggantung plafon rumah dan gedung bertingkat yang rapi dan presisi.'
     },
     {
       id: 'struktural-decking',
@@ -100,7 +100,7 @@ export const useStrukturalProducts = () => {
       title: 'Genteng Tanah Liat Pakai Rangka Atap Baja Ringan, Apakah Aman dan Kuat?',
       tagline: 'Kalkulasi Beban & Kuda-Kuda',
       description:
-        'Analisis teknis daya dukung beban dan bentang kuda-kuda truss Zinium® untuk menopang genteng tanah liat berbobot berat secara stabil, presisi, dan aman bertahun-tahun.',
+        'Analisis teknis daya dukung beban dan bentang kuda-kuda truss Zinium untuk menopang genteng tanah liat berbobot berat secara stabil, presisi, dan aman bertahun-tahun.',
       href: '/proyek-kencana',
       image: '/assets/struktural/proyek-atap-smkn.jpg',
       badge: 'Rangka Atap Baja Ringan'

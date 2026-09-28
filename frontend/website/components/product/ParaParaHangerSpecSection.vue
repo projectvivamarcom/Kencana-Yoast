@@ -266,7 +266,7 @@ const resetCamera = () => {
               Material
             </span>
             <h3 class="text-lg sm:text-xl font-bold text-slate-900 leading-tight">
-              Zinium® G550
+              Zinium G550
             </h3>
             <span class="text-xs text-slate-500 font-medium">
               Tegangan leleh minimum 5500 kg/cm²
@@ -379,7 +379,7 @@ const resetCamera = () => {
               Tidak Mudah Berkarat
             </span>
             <span class="text-[11px] text-slate-500 mt-0.5">
-              Bahan ZINIUM® SNI
+              Bahan ZINIUM SNI
             </span>
           </div>
 

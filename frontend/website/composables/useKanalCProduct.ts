@@ -39,10 +39,10 @@ export const useKanalCProduct = () => {
   const colorSwatches: ColorSwatchItem[] = [
     {
       id: 'netral-zinium',
-      name: 'Netral (Natural Zinium®)',
+      name: 'Netral (Natural Zinium)',
       bgPattern: '/assets/struktural/warna-kanal-c.png',
       maskImage: '/assets/struktural/warna-kanal-c.png',
-      description: 'Warna standar Zinium® Galvalum KENCANA (55% Al, 43.5% Zn, 1.5% Si)'
+      description: 'Warna standar Zinium Galvalum KENCANA (55% Al, 43.5% Zn, 1.5% Si)'
     }
   ]
 
@@ -59,8 +59,8 @@ export const useKanalCProduct = () => {
     },
     {
       id: 'showcase-2',
-      badge: 'Berlapis Zinium® AZ 100',
-      title: 'Lapisan Zinium® – Anti Karat Optimal',
+      badge: 'Berlapis Zinium AZ 100',
+      title: 'Lapisan Zinium – Anti Karat Optimal',
       description:
         'Dilapisi paduan Zinc-Aluminium (55% Al + 43.5% Zn + 1.5% Si) dengan massa AZ 100 / AZ 150. Pola spangle (bunga baja) yang rapat dan mengkilap menandakan kualitas pelapisan prima yang tahan iklim tropis puluhan tahun.',
       image: '/assets/struktural/warna-kanal-c.png',
@@ -87,7 +87,7 @@ export const useKanalCProduct = () => {
 
   // Key core specs matching right column in Screenshot 5
   const coreSpecs = [
-    { label: 'Material', value: 'Zinium® G550', sub: 'Tegangan leleh minimum 5500 kg/cm2' },
+    { label: 'Material', value: 'Zinium G550', sub: 'Tegangan leleh minimum 5500 kg/cm2' },
     { label: 'SNI Material', value: '4096:2019' },
     { label: 'Panjang Max', value: '6 Meter' },
     { label: 'Lapisan pelindung', value: 'Zinc – Aluminium' }
@@ -105,7 +105,7 @@ export const useKanalCProduct = () => {
   const specDetails: RoofingSpecDetail[] = [
     { label: 'Nama Produk', value: 'Kanal C (Truss) KENCANA' },
     { label: 'Kategori Produk', value: 'Struktural / Rangka Baja Ringan / Rangka Atap' },
-    { label: 'Bahan Baku', value: 'Zinium® G550 (Tegangan leleh minimum 5500 kg/cm²)' },
+    { label: 'Bahan Baku', value: 'Zinium G550 (Tegangan leleh minimum 5500 kg/cm²)' },
     { label: 'SNI Material', value: '4096:2019 (BjLAS) & SNI 8399:2017 (Rangka Baja Ringan)' },
     { label: 'Rekomendasi Resmi', value: 'HAKI (Himpunan Ahli Konstruksi Indonesia)' },
     { label: 'Lapisan Pelindung', value: 'Zinc – Aluminium (AZ 100 / AZ 150)' },
@@ -167,7 +167,7 @@ export const useKanalCProduct = () => {
       id: 'feat-7',
       title: 'Spangle/bunga baja nampak jelas',
       description:
-        'Pola kristal spangle (bunga baja) nampak jelas, rapat, dan mengkilap cerah pada permukaan, menandakan kualitas pelapisan baja Zinium® yang prima.',
+        'Pola kristal spangle (bunga baja) nampak jelas, rapat, dan mengkilap cerah pada permukaan, menandakan kualitas pelapisan baja Zinium yang prima.',
       iconName: 'Sparkles'
     },
     {

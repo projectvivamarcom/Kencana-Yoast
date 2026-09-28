@@ -49,7 +49,7 @@ useHead({
     {
       property: 'og:description',
       content:
-        'Wall Angle KENCANA profil siku penumpu tepi dinding keliling berdimensi presisi 20x20 mm, tahan karat Zinium® G550, dan rapi sempurna.'
+        'Wall Angle KENCANA profil siku penumpu tepi dinding keliling berdimensi presisi 20x20 mm, tahan karat Zinium G550, dan rapi sempurna.'
     },
     { property: 'og:image', content: '/assets/struktural/card-clean-wall-angle.png' },
     { property: 'og:type', content: 'product' },
@@ -223,7 +223,7 @@ useHead({
           :core-specs="compactSpecs"
           :model3d-url="productData.model3dUrl"
           :swatches="colorSwatches"
-          material-name="Zinium® G550"
+          material-name="Zinium G550"
           material-sub="Tegangan leleh minimum 5500 kg/cm² (Baja Mutu Tinggi)"
           sni="4096:2007 &amp; SNI 8399:2017"
         />

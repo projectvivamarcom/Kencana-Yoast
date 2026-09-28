@@ -43,7 +43,7 @@ export const useTurbinVentilatorProduct = () => {
     { label: 'Tinggi Total', value: '80 cm' },
     { label: 'Diameter Kincir', value: '61.5 cm' },
     { label: 'Kebutuhan Listrik', value: '0 Watt (Alami)' },
-    { label: 'Material Pisau', value: 'Aluminium / Zinium®' }
+    { label: 'Material Pisau', value: 'Aluminium / Zinium' }
   ]
 
   // Parameter specifications table
@@ -54,7 +54,7 @@ export const useTurbinVentilatorProduct = () => {
     { label: 'Diameter Kincir Turbin', value: '61.5 cm (Tinggi: 42 cm, Tebal Sirip: 0.25 – 0.30 mm)' },
     { label: 'Dimensi Pangkon Atas', value: 'Diameter Lingkaran: 55 cm' },
     { label: 'Dimensi Pangkon Bawah', value: 'Panjang 74 cm x Lebar 64 cm x Tinggi 43 cm (Tebal: 0.40 – 0.45 mm)' },
-    { label: 'Material Kincir', value: 'Aluminium Ringan Mutu Tinggi / Baja Lapis Zinium® Anti Karat' },
+    { label: 'Material Kincir', value: 'Aluminium Ringan Mutu Tinggi / Baja Lapis Zinium Anti Karat' },
     { label: 'Bearing System', value: 'Heavy Duty Sealed Precision Bearing (Tahan Air & Debu)' },
     { label: 'Fungsi Utama', value: 'Menghisap udara panas, pengap, debu, dan asap dari dalam ruangan secara kontinu' },
     { label: 'Aplikasi Bangunan', value: 'Pabrik Manufaktur, Gudang Logistik, Workshop, GOR, Rumah Tinggal' },
@@ -103,7 +103,7 @@ export const useTurbinVentilatorProduct = () => {
       id: 'feat-3',
       title: 'Material Tahan Karat & Ringan',
       description:
-        'Dibuat dari paduan aluminium dan Zinium® yang tahan terhadap uap kimia ringan dan hujan asam tropis tanpa risiko berkarat.',
+        'Dibuat dari paduan aluminium dan Zinium yang tahan terhadap uap kimia ringan dan hujan asam tropis tanpa risiko berkarat.',
       iconName: 'ShieldAlert'
     },
     {
@@ -157,7 +157,7 @@ export const useTurbinVentilatorProduct = () => {
       description:
         'Plat penyesuai lekuk gelombang atap spandek untuk dudukan pangkon turbin yang rata dan kedap air.',
       specs: [
-        { label: 'Material', value: 'Zinium® AZ100 SNI' },
+        { label: 'Material', value: 'Zinium AZ100 SNI' },
         { label: 'Tebal', value: '0.40 - 0.50 mm' }
       ]
     },

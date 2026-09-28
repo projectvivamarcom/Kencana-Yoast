@@ -49,7 +49,7 @@ export const subStrukturalCategories: Record<string, SubStrukturalCategoryData> 
     badge: 'KENCANA TRUSS & RENG SYSTEMS',
     heading: 'Koleksi Rangka Atap Baja Ringan',
     description:
-      'Profil kanal C truss dan reng asimetris baja ringan Zinium® G550 berstandar SNI 8399:2017 untuk struktur kuda-kuda rangka atap yang kuat, presisi, anti rayap, dan tahan karat di segala iklim.',
+      'Profil kanal C truss dan reng asimetris baja ringan Zinium G550 berstandar SNI 8399:2017 untuk struktur kuda-kuda rangka atap yang kuat, presisi, anti rayap, dan tahan karat di segala iklim.',
     products: [
       {
         id: 'kanal-c',
@@ -57,10 +57,10 @@ export const subStrukturalCategories: Record<string, SubStrukturalCategoryData> 
         title: 'Kanal C (Truss)',
         subtitle: 'Profil Utama Kuda-Kuda & Batang Tarik/Tekan',
         description:
-          'Profil baja ringan Zinium® berkekuatan tarik tinggi G550 dengan rusuk pengaku emboss KENCANA untuk menopang beban genteng dan angin secara optimal.',
+          'Profil baja ringan Zinium berkekuatan tarik tinggi G550 dengan rusuk pengaku emboss KENCANA untuk menopang beban genteng dan angin secara optimal.',
         image: '/assets/struktural/card-clean-kanal-c.png',
         alt: 'Kanal C Truss Kencana',
-        badge: 'ZINIUM® G550',
+        badge: 'ZINIUM G550',
         specs: [
           'Kuat Tarik: G550 (5500 kg/cm²)',
           'Standar: SNI 8399:2017 Resmi',
@@ -80,7 +80,7 @@ export const subStrukturalCategories: Record<string, SubStrukturalCategoryData> 
         alt: 'Reng Asimetris Kencana',
         badge: 'SNI 8399:2017',
         specs: [
-          'Bahan: Zinium® High Tensile',
+          'Bahan: Zinium High Tensile',
           'Varian: TH 25, TH 30, TH 45',
           'Anti Karat: Bebas Korosi Tropis',
           'Fitur: Sudut Asimetris Kunci Presisi'
@@ -114,7 +114,7 @@ export const subStrukturalCategories: Record<string, SubStrukturalCategoryData> 
         tag: 'Kanal C',
         title: 'Cara Potong Kanal C Baja Ringan: Lebih Baik Gunting Baja Ringan atau Gerinda?',
         description:
-          'Ulasan teknis mengapa memotong baja ringan dengan gunting khusus lebih aman menjaga lapisan pelindung anti karat Zinium® dibandingkan gerinda panas.',
+          'Ulasan teknis mengapa memotong baja ringan dengan gunting khusus lebih aman menjaga lapisan pelindung anti karat Zinium dibandingkan gerinda panas.',
         image: '/assets/struktural/exp-kanal-c-potong.jpg',
         href: '/proyek-kencana'
       },
@@ -154,10 +154,10 @@ export const subStrukturalCategories: Record<string, SubStrukturalCategoryData> 
         title: 'Kanalum (Kanal C Berat)',
         subtitle: 'Baja Ringan Profil Tebal Tahan Karat Tanpa Cat',
         description:
-          'Inovasi profil kanal berdimensi tebal berlapis pelindung Zinium® siap pakai tanpa perlu biaya dan waktu pengecatan anti karat tambahan di proyek.',
+          'Inovasi profil kanal berdimensi tebal berlapis pelindung Zinium siap pakai tanpa perlu biaya dan waktu pengecatan anti karat tambahan di proyek.',
         image: '/assets/struktural/card-clean-kanalum.png',
         alt: 'Kanalum Kencana',
-        badge: 'ZINIUM® COATING',
+        badge: 'ZINIUM COATING',
         specs: [
           'Finishing: Siap Pasang Tanpa Cat',
           'Ketahanan: Tahan Korosi Ekstrem',
@@ -245,7 +245,7 @@ export const subStrukturalCategories: Record<string, SubStrukturalCategoryData> 
           'Profil metal stud berbobot ringan dengan lubang utilitas kabel/pipa terintegrasi dan rusuk pengaku knurling untuk cengkeraman sekrup gypsum yang kuat.',
         image: '/assets/struktural/card-clean-metal-stud.png',
         alt: 'Metal Stud Kencana',
-        badge: 'ZINIUM® SNI',
+        badge: 'ZINIUM SNI',
         specs: [
           'Lubang Utilitas: Jalur Kabel & Pipa Rapi',
           'Knurling: Sekrup Tidak Mudah Meleset',
@@ -313,7 +313,7 @@ export const subStrukturalCategories: Record<string, SubStrukturalCategoryData> 
     badge: 'KENCANA CEILING FRAMING SYSTEMS',
     heading: 'Koleksi Sistem Rangka Hollow & Plafon',
     description:
-      'Profil hollow plafon, wall angle, shadow line, dan furing system modular Zinium® bebas lendut untuk struktur gantungan plafon rumah dan gedung yang rapi, presisi, dan kokoh.',
+      'Profil hollow plafon, wall angle, shadow line, dan furing system modular Zinium bebas lendut untuk struktur gantungan plafon rumah dan gedung yang rapi, presisi, dan kokoh.',
     products: [
       {
         id: 'hollow-plafon',
@@ -324,7 +324,7 @@ export const subStrukturalCategories: Record<string, SubStrukturalCategoryData> 
           'Hollow baja ringan tahan karat dengan motif emboss pengaku gelombang KENCANA untuk bidang plafon yang rata dan bebas gelombang melendut.',
         image: '/assets/struktural/card-clean-hollow.png',
         alt: 'Hollow Plafon Kencana',
-        badge: 'ZINIUM® SNI',
+        badge: 'ZINIUM SNI',
         specs: [
           'Ukuran: 20x40 & 40x40',
           'Emboss: Rusuk Pengaku Gelombang Paten',
@@ -344,7 +344,7 @@ export const subStrukturalCategories: Record<string, SubStrukturalCategoryData> 
         alt: 'Wall Angle Kencana',
         badge: 'PERIMETER SIKU',
         specs: [
-          'Bahan: Zinium® Tahan Karat',
+          'Bahan: Zinium Tahan Karat',
           'Bentuk: Siku L Presisi 90°',
           'Fungsi: Dudukan Tepi Keliling Dinding',
           'Finishing: Rapi Tanpa Celah'
@@ -459,7 +459,7 @@ export const subStrukturalCategories: Record<string, SubStrukturalCategoryData> 
         alt: 'Ecodeck Floor Deck Kencana',
         badge: 'HEMAT BETON',
         specs: [
-          'Bahan: Baja Zinium® Berkekuatan Tinggi',
+          'Bahan: Baja Zinium Berkekuatan Tinggi',
           'Fungsi: Bekisting Tetap & Tulangan Bawah',
           'Efisiensi: Mengurangi Volume Cor Beton',
           'Keamanan: Tahan Getaran & Kuat Beban'

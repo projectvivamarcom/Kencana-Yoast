@@ -86,6 +86,5 @@ const props = withDefaults(defineProps<Props>(), {
     </div>
 
     <!-- Fan-opening curved divider (bagaikan kipas yang kebuka) -->
-    <HeroFanDivider fill-color="#FFFFFF" />
   </header>
 </template>

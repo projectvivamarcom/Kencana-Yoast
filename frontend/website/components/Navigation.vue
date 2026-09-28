@@ -41,7 +41,7 @@ const toggleDropdown = (name: string) => {
   activeDropdown.value = activeDropdown.value === name ? null : name
 }
 
-const perusahaanItems: Array<{ name: string; href: string; external?: boolean }> = [
+const perusahaanItems = [
   { name: 'Sejarah Singkat', href: '/about#sejarah' },
   { name: 'Visi & Misi', href: '/about#visi-misi' },
   { name: 'Keunggulan Produk', href: '/about#keunggulan' },
@@ -125,9 +125,23 @@ const overlayPaths = [
   '/products/dekoratif-para-para',
   '/produk/dekoratif-para-para',
   '/detail-produk-dekoratif-para-para',
-  '/produk-sub-page-dekoratif-pintu'
+  '/produk-sub-page-dekoratif-pintu',
+  '/produk-sub-dekoratif-pintu-classic',
+  '/produk-sub-page-dekoratif-pintu-km',
+  '/detail-produk-dekoratif-pintu-ruangan',
+  '/produk-dekoratif'
 ]
-const isOverlayHero = computed(() => overlayPaths.includes(route.path) || route.path.startsWith('/articles/'))
+const isOverlayHero = computed(() => {
+  const p = route.path
+  return (
+    overlayPaths.includes(p) ||
+    p.startsWith('/articles/') ||
+    p.startsWith('/produk-sub-') ||
+    p.startsWith('/detail-produk-') ||
+    p.startsWith('/products/') ||
+    p.startsWith('/produk/')
+  )
+})
 const isTransparent = computed(() => isOverlayHero.value && !isScrolled.value && !isMobileMenuOpen.value)
 
 // Search Results Quick Data

@@ -42,7 +42,7 @@ export function usePintuRuanganProduct() {
   const keyMetrics = [
     { label: 'Tebal Daun Pintu', value: '0.40 - 0.45 mm' },
     { label: 'Tebal Kusen Pintu', value: '0.60 - 0.70 mm' },
-    { label: 'Material Dasar', value: 'Baja Zinium® G550' },
+    { label: 'Material Dasar', value: 'Baja Zinium G550' },
     { label: 'Standar Mutu SNI', value: 'SNI 4096:2007' }
   ]
 
@@ -77,7 +77,7 @@ export function usePintuRuanganProduct() {
       category: 'modern',
       categoryLabel: 'Minimalis Kontemporer',
       specs: [
-        'Material: Zinium® Baja Ringan G550',
+        'Material: Zinium Baja Ringan G550',
         'Finishing: Serat Kayu Tahan Gores',
         '100% Bebas Rayap & Karat'
       ]
@@ -91,7 +91,7 @@ export function usePintuRuanganProduct() {
       category: 'classic',
       categoryLabel: 'Motif Kayu Solid',
       specs: [
-        'Material: Zinium® Baja Ringan G550',
+        'Material: Zinium Baja Ringan G550',
         'Finishing: Tekstur Kayu Premium',
         'Peredam Suara Lebih Kedap'
       ]
@@ -105,7 +105,7 @@ export function usePintuRuanganProduct() {
       category: 'modern',
       categoryLabel: 'Minimalis Kontemporer',
       specs: [
-        'Material: Zinium® Baja Ringan G550',
+        'Material: Zinium Baja Ringan G550',
         'Finishing: Serat Kayu Natural',
         'Struktur Presisi Anti Muai'
       ]
@@ -119,7 +119,7 @@ export function usePintuRuanganProduct() {
       category: 'classic',
       categoryLabel: 'Motif Kayu Solid',
       specs: [
-        'Material: Zinium® Baja Ringan G550',
+        'Material: Zinium Baja Ringan G550',
         'Finishing: Kayu Jati / Walnut Mewah',
         'Kekuatan Mekanis Tinggi'
       ]
@@ -133,7 +133,7 @@ export function usePintuRuanganProduct() {
       category: 'modern',
       categoryLabel: 'Minimalis Kontemporer',
       specs: [
-        'Material: Zinium® Baja Ringan G550',
+        'Material: Zinium Baja Ringan G550',
         'Finishing: Kayu Oak Natural',
         'Ringan & Tahan Lama'
       ]
@@ -147,7 +147,7 @@ export function usePintuRuanganProduct() {
       category: 'classic',
       categoryLabel: 'Motif Kayu Solid',
       specs: [
-        'Material: Zinium® Baja Ringan G550',
+        'Material: Zinium Baja Ringan G550',
         'Finishing: Serat Kayu Alami Mewah',
         'Awet Tanpa Perlu Plitur'
       ]
@@ -246,7 +246,7 @@ export function usePintuRuanganProduct() {
       image: '/assets/pintu/ruangan-classic/DSC8464-copy-5-1.png',
       description: 'Didesain khusus pas dengan daun pintu untuk peredaman optimal dan kemudahan pemasangan knock-down.',
       specs: [
-        { label: 'Material', value: 'Baja Zinium® G550' },
+        { label: 'Material', value: 'Baja Zinium G550' },
         { label: 'Ketebalan', value: '0.60 – 0.70 mm' },
         { label: 'Sistem', value: 'Knock-Down Presisi' }
       ]

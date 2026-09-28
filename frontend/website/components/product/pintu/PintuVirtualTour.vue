@@ -95,7 +95,7 @@ const getWhatsAppUrl = (model: PintuModelItem) => {
           <span class="text-red-600 block sm:inline"> House Tour Pintu KENCANA</span>
         </h2>
         <p class="mt-4 text-base sm:text-lg text-slate-600 leading-relaxed">
-          Eksplorasi perpaduan estetika arsitektur modern dan keandalan struktural baja ringan ZINIUM® pada interior kamar tidur serta ketahanan mutlak area basah kamar mandi.
+          Eksplorasi perpaduan estetika arsitektur modern dan keandalan struktural baja ringan ZINIUM pada interior kamar tidur serta ketahanan mutlak area basah kamar mandi.
         </p>
 
         <!-- Room Environment Switcher Tabs -->
@@ -344,7 +344,7 @@ const getWhatsAppUrl = (model: PintuModelItem) => {
                   </svg>
                 </div>
                 <div>
-                  <h5 class="text-xs font-bold text-slate-900">Performa Material ZINIUM®</h5>
+                  <h5 class="text-xs font-bold text-slate-900">Performa Material ZINIUM</h5>
                   <p class="text-xs text-slate-500 mt-0.5">
                     Modulus 203 GPa menjamin daun pintu kaku, presisi menutup tanpa bergesekan dengan lantai atau kusen.
                   </p>

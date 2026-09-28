@@ -48,14 +48,4 @@ export interface JobOpening {
   intro?: string
   description?: string
   requirements: string[]
-  responsibilities?: string[]
-  benefits?: string[]
-  deadline?: string | null
-  salary_range?: string | null
-  education_level?: string | null
-  experience_level?: string | null
-  slug?: string | null
-  views_count?: number
-  is_expired?: boolean
-  raw_id?: number | string
 }

@@ -133,7 +133,7 @@ export const useCeilingProduct = () => {
         { label: 'Panjang', value: '4 meter' },
         { label: 'Ketebalan', value: '0.25 | 0.30 | 0.35 | 0.40 | 0.45 | 0.50 | 0.60 mm' },
         { label: 'Warna', value: 'Netral' },
-        { label: 'Material', value: 'ZINIUM® G550' }
+        { label: 'Material', value: 'ZINIUM G550' }
       ]
     },
     {

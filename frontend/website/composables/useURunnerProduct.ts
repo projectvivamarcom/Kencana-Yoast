@@ -35,7 +35,7 @@ export const useURunnerProduct = () => {
     { id: 'Instalasi', label: 'Instalasi' }
   ]
 
-  // Official Zinium Color Swatches (defaulting to Netral Zinium®)
+  // Official Zinium Color Swatches (defaulting to Netral Zinium)
   const colorSwatches: ColorSwatchItem[] = getZiniumColorSwatches()
 
   // Product metadata
@@ -107,7 +107,7 @@ export const useURunnerProduct = () => {
 
   // Key core specs matching live website
   const coreSpecs = [
-    { label: 'Material', value: 'Zinium® G550', sub: 'Tegangan leleh minimum 5500 kg/cm²' },
+    { label: 'Material', value: 'Zinium G550', sub: 'Tegangan leleh minimum 5500 kg/cm²' },
     { label: 'SNI Material', value: '4096:2007' },
     { label: 'Panjang Standar', value: '3 Meter' },
     { label: 'Lapisan Pelindung', value: 'Zinc – Aluminium' }
@@ -117,7 +117,7 @@ export const useURunnerProduct = () => {
   const specDetails: RoofingSpecDetail[] = [
     { label: 'Nama Produk', value: 'U Runner KENCANA' },
     { label: 'Kategori Produk', value: 'Struktural / Rangka Partisi / Drywall Track' },
-    { label: 'Bahan Baku', value: 'Baja Lapis Zinium® G550 Berkekuatan Tarik Tinggi' },
+    { label: 'Bahan Baku', value: 'Baja Lapis Zinium G550 Berkekuatan Tarik Tinggi' },
     { label: 'SNI Material', value: 'SNI 4096:2007 / SNI 8399:2017' },
     { label: 'Lapisan Pelindung', value: 'Aluminium-Zinc (55% Al, 43.5% Zn, 1.5% Si)' },
     { label: 'Dimensi Web x Flange', value: '75 mm x 31 mm' },
@@ -150,7 +150,7 @@ export const useURunnerProduct = () => {
       id: 'feat-3',
       title: 'Tanpa Pengecatan Ulang',
       description:
-        'Lapisan Zinium® melindungi permukaan baja dari karat secara permanen tanpa perlu biaya pelapisan cat anti-karat tambahan.',
+        'Lapisan Zinium melindungi permukaan baja dari karat secara permanen tanpa perlu biaya pelapisan cat anti-karat tambahan.',
       iconName: 'Sparkles'
     },
     {
@@ -178,7 +178,7 @@ export const useURunnerProduct = () => {
       id: 'feat-7',
       title: 'Spangle/Bunga Baja Nampak Jelas',
       description:
-        'Kristal spangle Zinium® yang berkilau rapat menandakan ketebalan lapisan aluminium seng merata sempurna di seluruh permukaan.',
+        'Kristal spangle Zinium yang berkilau rapat menandakan ketebalan lapisan aluminium seng merata sempurna di seluruh permukaan.',
       iconName: 'Award'
     },
     {
@@ -227,7 +227,7 @@ export const useURunnerProduct = () => {
       specs: [
         { label: 'Dimensi', value: '73 × 26 mm' },
         { label: 'Panjang', value: '3.00 Meter' },
-        { label: 'Material', value: 'Zinium® G550' }
+        { label: 'Material', value: 'Zinium G550' }
       ]
     },
     {

@@ -194,7 +194,7 @@ const resetCamera = () => {
             Material
           </span>
           <h2 class="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
-            Zinium® G550
+            Zinium G550
           </h2>
         </div>
 

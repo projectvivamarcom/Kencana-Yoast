@@ -98,14 +98,14 @@ export const useKf620Product = () => {
 
   // Compact 4-Row Specifications matching Image 2 Parameter box
   const compactSpecs = [
-    { label: 'Lapisan Pelindung', value: 'Zinium® / Galvanis High-Tensile G550' },
+    { label: 'Lapisan Pelindung', value: 'Zinium / Galvanis High-Tensile G550' },
     { label: 'Profil Permukaan', value: 'Motif Sirip Pengaku Embossed Connector' },
     { label: 'Efisiensi Cor', value: 'Hemat Beton hingga 18.31%' },
     { label: 'Kapasitas Beban', value: 'Heavy Duty Bentang Lebar Beban Berat (High-Rise)', isHighlight: true }
   ]
 
   const coreSpecs = [
-    { label: 'Material', value: 'Zinium® G550', sub: 'Tegangan leleh minimum 5500 kg/cm²' },
+    { label: 'Material', value: 'Zinium G550', sub: 'Tegangan leleh minimum 5500 kg/cm²' },
     { label: 'SNI Material', value: '4096:2007 & SNI 8399:2017' },
     { label: 'Lebar Efektif', value: '620 mm' },
     { label: 'Lapisan Pelindung', value: 'Zinc – Aluminium' }
@@ -114,7 +114,7 @@ export const useKf620Product = () => {
   const specDetails: RoofingSpecDetail[] = [
     { label: 'Nama Produk', value: 'KF 620 Floordeck KENCANA' },
     { label: 'Kategori Produk', value: 'Struktural / Struktural Decking / Floordeck Plat Bondek' },
-    { label: 'Bahan Baku', value: 'Baja Lapis Zinium® / Galvanis High Tensile G550 SNI' },
+    { label: 'Bahan Baku', value: 'Baja Lapis Zinium / Galvanis High Tensile G550 SNI' },
     { label: 'SNI Material', value: 'SNI 4096:2007 / SNI 8399:2017' },
     { label: 'Lebar Efektif', value: '620 mm' },
     { label: 'Tinggi Gelombang', value: '54 mm' },
@@ -164,7 +164,7 @@ export const useKf620Product = () => {
     },
     {
       id: 'feat-6',
-      title: 'Tahan Korosi Lapisan Zinium®',
+      title: 'Tahan Korosi Lapisan Zinium',
       description:
         'Perlindungan paduan aluminium-seng menjamin ketahanan karat jangka panjang di bawah lantai yang tertutup.',
       iconName: 'Award'
@@ -221,7 +221,7 @@ export const useKf620Product = () => {
         'Pelat penutup ujung gelombang KF 620 untuk mencegah tumpahnya adukan semen cor pada batas balok tepi.',
       specs: [
         { label: 'Tinggi', value: '54 mm' },
-        { label: 'Material', value: 'Zinium® G550' },
+        { label: 'Material', value: 'Zinium G550' },
         { label: 'Fungsi', value: 'Anti Luberan Semen' }
       ]
     },

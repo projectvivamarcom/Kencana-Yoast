@@ -51,7 +51,7 @@ useHead({
     {
       property: 'og:description',
       content:
-        'Shadow Line KENCANA profil celah bayangan arsitektural 10x10 mm, baja Zinium® G550 anti karat, kokoh, dan rapi presisi.'
+        'Shadow Line KENCANA profil celah bayangan arsitektural 10x10 mm, baja Zinium G550 anti karat, kokoh, dan rapi presisi.'
     },
     { property: 'og:image', content: '/assets/struktural/card-clean-shadow-line.png' },
     { property: 'og:type', content: 'product' },
@@ -225,7 +225,7 @@ useHead({
           :core-specs="compactSpecs"
           :model3d-url="productData.model3dUrl"
           :swatches="colorSwatches"
-          material-name="Zinium® G550"
+          material-name="Zinium G550"
           material-sub="Tegangan leleh minimum 5500 kg/cm² (Baja Mutu Tinggi)"
           sni="4096:2007 &amp; SNI 8399:2017"
         />

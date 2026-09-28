@@ -38,7 +38,7 @@ export const useWireMeshProduct = () => {
     {
       id: 'netral-zinium',
       name: 'Netral',
-      description: 'Warna Netral Alami Zinium® KENCANA',
+      description: 'Warna Netral Alami Zinium KENCANA',
       bgPattern: '/assets/struktural/swatch-netral.png',
       maskImage: '/assets/struktural/swatch-netral.png'
     }
@@ -106,14 +106,14 @@ export const useWireMeshProduct = () => {
 
   // Compact 4-Row Specifications matching Image 2 Parameter box & WordPress
   const compactSpecs = [
-    { label: 'Material', value: 'Zinium® G550' },
+    { label: 'Material', value: 'Zinium G550' },
     { label: 'SNI Material', value: '4096:2007' },
     { label: 'Fungsi Utama', value: 'Tulangan Beton / Cor (Concrete)', isHighlight: true },
     { label: 'Pilihan Diameter', value: '4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12' }
   ]
 
   const coreSpecs = [
-    { label: 'Material', value: 'Zinium® G550', sub: 'Baja Mutu Tinggi KENCANA' },
+    { label: 'Material', value: 'Zinium G550', sub: 'Baja Mutu Tinggi KENCANA' },
     { label: 'SNI Material', value: '4096:2007' },
     { label: 'Fungsi', value: 'Tulangan untuk Beton / Cor (Concrete)' },
     { label: 'Diameter', value: '4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12' }
@@ -122,7 +122,7 @@ export const useWireMeshProduct = () => {
   const specDetails: RoofingSpecDetail[] = [
     { label: 'Nama Produk', value: 'Wire Mesh KENCANA' },
     { label: 'Kategori Produk', value: 'Struktural / Struktural Decking / Wire Mesh' },
-    { label: 'Material', value: 'Zinium® G550' },
+    { label: 'Material', value: 'Zinium G550' },
     { label: 'SNI Material', value: '4096:2007' },
     { label: 'Standar Fabrikasi', value: 'SNI 07-0663-1995 (Jaring Kawat Baja Las)' },
     { label: 'Pilihan Diameter', value: '4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12' },
@@ -229,7 +229,7 @@ export const useWireMeshProduct = () => {
       specs: [
         { label: 'Lebar', value: '1000 mm' },
         { label: 'Tinggi', value: '45 mm' },
-        { label: 'Material', value: 'Zinium® G550' }
+        { label: 'Material', value: 'Zinium G550' }
       ]
     },
     {

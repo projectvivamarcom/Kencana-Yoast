@@ -50,7 +50,7 @@ export const useEcodeckProduct = () => {
   const specDetails: RoofingSpecDetail[] = [
     { label: 'Nama Produk', value: 'Ecodeck 1000 Floordeck KENCANA' },
     { label: 'Kategori Produk', value: 'Struktural / Struktural Decking / Floordeck Plat Bondek' },
-    { label: 'Bahan Baku', value: 'Baja Lapis Zinium® / Galvanis High Tensile G550 SNI' },
+    { label: 'Bahan Baku', value: 'Baja Lapis Zinium / Galvanis High Tensile G550 SNI' },
     { label: 'Lebar Efektif', value: '1000 mm (1.00 Meter)' },
     { label: 'Tinggi Gelombang', value: '45 mm' },
     { label: 'Panjang Lembaran', value: 'Custom sesuai bentang balok proyek (Maksimum 12 Meter)' },

@@ -1,7 +1,7 @@
 import type { ColorSwatchItem } from '~/types/product'
 
 /**
- * Official Zinium® Color Coated swatches for KENCANA Roofing products.
+ * Official Zinium Color Coated swatches for KENCANA Roofing products.
  * Exact 1:1 mapping with verified image files and text labels:
  * - Mask-group-5-1: Biru Bromo (Blue)
  * - Mask-group-4-3: Hijau Borneo (Green)
@@ -56,10 +56,10 @@ export const getZiniumColorSwatches = (): ColorSwatchItem[] => [
   },
   {
     id: 'netral-zinium',
-    name: 'Netral Zinium®',
+    name: 'Netral Zinium',
     bgPattern: '/assets/roofing-walling/atap/Mask-group-1-5-300x216.png',
     maskImage: '/assets/roofing-walling/atap/Mask-group-1-5-300x216.png',
-    description: 'Zinium® Natural Spangle'
+    description: 'Zinium Natural Spangle'
   }
 ]
 

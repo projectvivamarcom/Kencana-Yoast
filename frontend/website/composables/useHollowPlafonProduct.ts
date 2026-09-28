@@ -71,7 +71,7 @@ export const useHollowPlafonProduct = () => {
       badge: 'Ketahanan Korosi',
       title: 'Tahan Karat & Anti Rayap',
       description:
-        'Lapisan Zinium® Galvalum melindungi baja dari karat akibat kelembaban atap dan semen bocor, serta 100% kebal dari serangan rayap seumur bangunan.',
+        'Lapisan Zinium Galvalum melindungi baja dari karat akibat kelembaban atap dan semen bocor, serta 100% kebal dari serangan rayap seumur bangunan.',
       image: '/assets/struktural/exp-plafon-sambungan.jpg',
       imageAlt: 'Hollow Plafon Tahan Karat'
     },
@@ -103,7 +103,7 @@ export const useHollowPlafonProduct = () => {
   ]
 
   const coreSpecs = [
-    { label: 'Material', value: 'Zinium® G550', sub: 'Tegangan leleh minimum 5500 kg/cm²' },
+    { label: 'Material', value: 'Zinium G550', sub: 'Tegangan leleh minimum 5500 kg/cm²' },
     { label: 'SNI Material', value: '4096:2007 & SNI 8399:2017' },
     { label: 'Panjang Standar', value: '4.00 Meter' },
     { label: 'Lapisan Pelindung', value: 'Zinc – Aluminium' }
@@ -112,7 +112,7 @@ export const useHollowPlafonProduct = () => {
   const specDetails: RoofingSpecDetail[] = [
     { label: 'Nama Produk', value: 'Hollow Plafon KENCANA' },
     { label: 'Kategori Produk', value: 'Struktural / Rangka Plafon / Ceiling Batten' },
-    { label: 'Bahan Baku', value: 'Baja Lapis Zinium® G550 Berkekuatan Tarik Tinggi' },
+    { label: 'Bahan Baku', value: 'Baja Lapis Zinium G550 Berkekuatan Tarik Tinggi' },
     { label: 'SNI Material', value: 'SNI 4096:2007 / SNI 8399:2017' },
     { label: 'Lapisan Pelindung', value: 'Aluminium-Zinc (55% Al, 43.5% Zn, 1.5% Si)' },
     { label: 'Pilihan Ukuran Profil', value: '13×33, 14×36, 15×30, 30×30, 33×33, 36×36 mm' },
@@ -150,7 +150,7 @@ export const useHollowPlafonProduct = () => {
       id: 'feat-4',
       title: 'Umur Pakai Lebih Lama',
       description:
-        'Terbuat dari bahan baja lapis Zinium® mutu tinggi yang tahan deformasi, tidak melengkung, dan awet puluhan tahun.',
+        'Terbuat dari bahan baja lapis Zinium mutu tinggi yang tahan deformasi, tidak melengkung, dan awet puluhan tahun.',
       iconName: 'ShieldCheck'
     },
     {
@@ -220,7 +220,7 @@ export const useHollowPlafonProduct = () => {
       specs: [
         { label: 'Dimensi', value: '20 × 20 mm' },
         { label: 'Panjang', value: '3.00 Meter' },
-        { label: 'Material', value: 'Zinium® G550' }
+        { label: 'Material', value: 'Zinium G550' }
       ]
     },
     {

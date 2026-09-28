@@ -72,7 +72,7 @@ export const useParaParaProduct = () => {
   const materialSpecs: ParaParaMaterialSpec[] = [
     {
       label: 'Material Utama',
-      value: 'ZINIUM® G550',
+      value: 'ZINIUM G550',
       description: 'Baja paduan lapis seng dan aluminium berkualitas tinggi tahan korosi',
       tag: 'Baja Ringan'
     },
@@ -174,7 +174,7 @@ export const useParaParaProduct = () => {
     {
       id: 'feat-5',
       title: 'Anti Rayap & Tahan Karat',
-      description: 'Bahan dasar baja lapis paduan seng-aluminium ZINIUM® kebal dari gigitan rayap, jamur, dan karat.',
+      description: 'Bahan dasar baja lapis paduan seng-aluminium ZINIUM kebal dari gigitan rayap, jamur, dan karat.',
       iconName: 'ShieldCheck'
     },
     {
@@ -199,7 +199,7 @@ export const useParaParaProduct = () => {
 
   // 4 Core Highlight Badges
   const highlightBadges = [
-    { label: 'Tidak Mudah Berkarat', icon: 'Shield', detail: 'Baja ZINIUM® SNI' },
+    { label: 'Tidak Mudah Berkarat', icon: 'Shield', detail: 'Baja ZINIUM SNI' },
     { label: 'Anti Rayap & Jamur', icon: 'BugOff', detail: 'Bebas Perawatan' },
     { label: 'Ringan Namun Kokoh', icon: 'Feather', detail: 'Presisi Tinggi' },
     { label: 'Pemasangan Cepat', icon: 'Wrench', detail: 'Sistem Hanger Interlocking' }
@@ -258,7 +258,7 @@ export const useParaParaProduct = () => {
       description: 'Profil pelindung list tepi dinding untuk memberikan hasil akhir instalasi kisi-kisi yang rapi, rapat, dan terlindungi.',
       specs: [
         { label: 'Ketebalan', value: '0.75 – 1.00 mm' },
-        { label: 'Material', value: 'ZINIUM® G550' },
+        { label: 'Material', value: 'ZINIUM G550' },
         { label: 'Aplikasi', value: 'Gantungan T-ROD & List Tepi' }
       ]
     }
@@ -270,7 +270,7 @@ export const useParaParaProduct = () => {
       badge: 'Profil Bilah Presisi SNI',
       title: 'Profil Bilah Kisi-Kisi Baja Ringan Para-Para',
       description:
-        'Didesain secara presisi dengan varian dimensi 30×54 mm hingga 114×24 mm berbahan ZINIUM® G550 berstandar SNI 4096:2007. Memberikan tampilan tekstur serat kayu alami yang elegan, berbobot ringan, tahan cuaca tropis, serta tidak membebani konstruksi struktur bangunan.',
+        'Didesain secara presisi dengan varian dimensi 30×54 mm hingga 114×24 mm berbahan ZINIUM G550 berstandar SNI 4096:2007. Memberikan tampilan tekstur serat kayu alami yang elegan, berbobot ringan, tahan cuaca tropis, serta tidak membebani konstruksi struktur bangunan.',
       image: '/images/products/para-para/para-para-1-clean.png',
       imageAlt: 'Profil Bilah Kisi-Kisi Para-Para KENCANA'
     },
@@ -301,7 +301,7 @@ export const useParaParaProduct = () => {
     introBadge: 'KENCANA Architectural Decorative Series',
     tagline: 'Inovasi Plafon Kisi-Kisi Baja Ringan untuk Estetika Arsitektur Modern',
     description:
-      'Para-Para KENCANA merupakan sistem plafon bilah logam kisi-kisi inovatif berstandar SNI yang dirancang sebagai elemen estetika arsitektur interior maupun eksterior bangunan modern. Menggunakan material baja lapis paduan aluminium-seng Zinium® G550 Pre-Painted berkualitas tinggi yang tahan api, anti rayap, tahan korosi cuaca tropis, serta bebas perawatan.',
+      'Para-Para KENCANA merupakan sistem plafon bilah logam kisi-kisi inovatif berstandar SNI yang dirancang sebagai elemen estetika arsitektur interior maupun eksterior bangunan modern. Menggunakan material baja lapis paduan aluminium-seng Zinium G550 Pre-Painted berkualitas tinggi yang tahan api, anti rayap, tahan korosi cuaca tropis, serta bebas perawatan.',
     heroBgImage: '/images/products/para-para/Group-48096894-2-Medium.png',
     sideImage: '/images/products/para-para/Group-48096597-2.png',
     technicalBannerBg: '/images/products/para-para/Group-48096602-1-scaled.jpg',

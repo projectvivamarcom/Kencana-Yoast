@@ -50,7 +50,7 @@ defineProps<{
         <div class="pt-3 flex items-center justify-center gap-2 sm:gap-3 flex-wrap text-xs text-slate-500 font-medium">
           <span class="inline-flex items-center gap-1.5 bg-slate-50 border border-slate-200/80 px-3 py-1 rounded-lg">
             <span class="w-1.5 h-1.5 rounded-full bg-red-600"></span>
-            Baja Ringan ZINIUM® G550
+            Baja Ringan ZINIUM G550
           </span>
           <span class="inline-flex items-center gap-1.5 bg-slate-50 border border-slate-200/80 px-3 py-1 rounded-lg">
             <span class="w-1.5 h-1.5 rounded-full bg-red-600"></span>

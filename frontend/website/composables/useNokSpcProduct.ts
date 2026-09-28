@@ -42,15 +42,15 @@ export const useNokSpcProduct = () => {
     { label: 'Lebar Profil', value: '385 mm' },
     { label: 'Tinggi Profil', value: '105 mm' },
     { label: 'Panjang Standar', value: '3 Meter' },
-    { label: 'Bahan Material', value: 'Zinium® G300/G550' }
+    { label: 'Bahan Material', value: 'Zinium G300/G550' }
   ]
 
   // Parameter specifications table
   const specDetails: RoofingSpecDetail[] = [
     { label: 'Nama Produk', value: 'Nok SPC KENCANA (Special Profile Cap)' },
-    { label: 'Bahan Baku', value: 'Baja Lapis Zinium® (55% Al, 43.5% Zn, 1.5% Si) SNI 4096:2007' },
+    { label: 'Bahan Baku', value: 'Baja Lapis Zinium (55% Al, 43.5% Zn, 1.5% Si) SNI 4096:2007' },
     { label: 'Lapisan Pelindung', value: 'BjLAS AZ100 Resmi Kencana' },
-    { label: 'Finishing Permukaan', value: 'Color Coated Premium & Zinium® Natural Spangle' },
+    { label: 'Finishing Permukaan', value: 'Color Coated Premium & Zinium Natural Spangle' },
     { label: 'Lebar Profil', value: '385 mm' },
     { label: 'Tinggi Profil', value: '105 mm' },
     { label: 'Panjang Standar', value: '3 Meter' },
@@ -100,7 +100,7 @@ export const useNokSpcProduct = () => {
     },
     {
       id: 'feat-3',
-      title: 'Baja Lapis Zinium® SNI 4096:2007',
+      title: 'Baja Lapis Zinium SNI 4096:2007',
       description:
         'Bahan baku berkualitas tinggi dengan lapisan AZ100 yang memberikan perlindungan karat jangka panjang.',
       iconName: 'ShieldAlert'
@@ -123,7 +123,7 @@ export const useNokSpcProduct = () => {
       id: 'feat-6',
       title: 'Pilihan Warna Selaras dengan Atap',
       description:
-        'Dapat dipesan dengan variasi warna Color Coated Zinium® yang serasi dengan warna atap utama bangunan.',
+        'Dapat dipesan dengan variasi warna Color Coated Zinium yang serasi dengan warna atap utama bangunan.',
       iconName: 'Sparkles'
     }
   ]
@@ -157,7 +157,7 @@ export const useNokSpcProduct = () => {
         'Atap gelombang simetris 1000 mm yang sangat cocok menggunakan Nok SPC.',
       specs: [
         { label: 'Lebar Efektif', value: '1000 mm' },
-        { label: 'Material', value: 'Zinium® AZ100' }
+        { label: 'Material', value: 'Zinium AZ100' }
       ]
     },
     {
@@ -194,7 +194,7 @@ export const useNokSpcProduct = () => {
     introBadge: 'KENCANA Roof Accessory System',
     introHeading: 'Nok SPC (Special Profile Cap) Penutup Puncak Atap Tegas & Ekstra Kuat',
     introDescription:
-      'Nok SPC KENCANA adalah aksesori utama pada sistem penutup atap yang berfungsi menutup celah di puncak atap, melindungi bangunan dari debu, air hujan, dan hewan kecil. Memiliki profil tekukan trapesium khusus (Special Profile Cap) dengan lebar 385 mm dan tinggi 105 mm, nok ini memberikan kekakuan mekanis tinggi serta tampilan atap modern dan kokoh. Diproduksi dari baja lapis Zinium® bersertifikasi SNI 4096:2007 yang tahan korosi puluhan tahun.',
+      'Nok SPC KENCANA adalah aksesori utama pada sistem penutup atap yang berfungsi menutup celah di puncak atap, melindungi bangunan dari debu, air hujan, dan hewan kecil. Memiliki profil tekukan trapesium khusus (Special Profile Cap) dengan lebar 385 mm dan tinggi 105 mm, nok ini memberikan kekakuan mekanis tinggi serta tampilan atap modern dan kokoh. Diproduksi dari baja lapis Zinium bersertifikasi SNI 4096:2007 yang tahan korosi puluhan tahun.',
     sideImage: '/assets/roofing-walling/aksesoris/nok-spc.png',
     technicalBannerBg: '/assets/img/produk/hero-banner.webp',
     technicalBannerText:
