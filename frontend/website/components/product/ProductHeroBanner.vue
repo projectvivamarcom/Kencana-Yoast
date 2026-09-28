@@ -27,19 +27,18 @@ const props = withDefaults(defineProps<Props>(), {
 <template>
   <header
     class="relative w-full overflow-hidden flex flex-col justify-between
-           aspect-[4/5] sm:aspect-[16/11] md:aspect-[16/9] lg:aspect-[21/10]
-           min-h-[380px] sm:min-h-[460px] md:min-h-[560px] lg:min-h-[680px]
+           aspect-[1.53] min-h-[380px] sm:min-h-[480px] md:min-h-[580px] lg:min-h-[700px] xl:min-h-[850px] 2xl:min-h-[1050px] max-h-[1259px]
            pt-24 sm:pt-32 lg:pt-40 pb-16 sm:pb-24 lg:pb-32 bg-slate-900 animate-hero-down"
   >
-    <!-- Background image, full cover, ratio matches container so nothing is cropped/gapped -->
+    <!-- Background image, full cover, matching Figma 1.53 aspect ratio -->
     <img
       :src="bgImage"
       alt=""
-      class="absolute inset-0 w-full h-full object-cover object-center pointer-events-none select-none transition-transform duration-1000 ease-out group-hover:scale-105"
+      class="absolute inset-0 w-full h-full object-cover object-center aspect-[1.53] pointer-events-none select-none transition-transform duration-1000 ease-out group-hover:scale-105"
     />
 
-    <!-- Subtle gradient overlay for readability -->
-    <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/25 to-black/35"></div>
+    <!-- Figma overlay: #00000066 (40% black overlay) -->
+    <div class="absolute inset-0 bg-[#00000066]" aria-hidden="true"></div>
 
     <div class="relative z-10 w-full max-w-[1300px] mx-auto px-4 sm:px-8 lg:px-12 flex flex-col h-full justify-between animate-hero-content-down">
       <!-- Breadcrumb Pill Badge -->
