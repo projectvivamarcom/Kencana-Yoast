@@ -1,61 +1,237 @@
 import { ref, computed, onMounted } from 'vue'
-import type { JobOpening } from '../types/career.types'
+import type { JobPosting, CareerApplication } from '../types/career.types'
 import { careerService } from '../services/career.service'
 
 export function useCareers() {
-  const jobs = ref<JobOpening[]>([])
-  const search = ref('')
-  const selectedDepartment = ref('All')
-  const noticeMessage = ref<string | null>(null)
-  const isDeleteModalOpen = ref(false)
-  const jobToDelete = ref<JobOpening | null>(null)
+  const activeTab = ref<'overview' | 'jobs' | 'applicants'>('overview')
 
-  const departments = ['All', 'Engineering & R&D', 'Manufacturing', 'Sales & Marketing', 'Brand & Communications', 'Supply Chain']
-
-  const filteredJobs = computed(() => {
-    return jobs.value.filter((j) => {
-      const matchSearch = j.title.toLowerCase().includes(search.value.toLowerCase()) || 
-                          j.location.toLowerCase().includes(search.value.toLowerCase())
-      const matchDept = selectedDepartment.value === 'All' || j.department === selectedDepartment.value
-      return matchSearch && matchDept
-    })
+  // ─── STATE: JOBS ──────────────────────────────────────────
+  const jobs = ref<JobPosting[]>([])
+  const isJobsLoading = ref(false)
+  const jobStats = ref<any>({})
+  const jobFilters = ref({
+    search: '',
+    department: 'all',
+    status: 'all',
   })
 
-  const requestDelete = (job: JobOpening) => {
+  // ─── STATE: APPLICANTS ────────────────────────────────────
+  const applications = ref<CareerApplication[]>([])
+  const isAppsLoading = ref(false)
+  const appStats = ref<any>({})
+  const selectedAppIds = ref<number[]>([])
+  const appFilters = ref({
+    search: '',
+    job_posting_id: 'all',
+    status: 'all',
+    source: 'all', // 'all', 'member', 'legacy_wordpress'
+  })
+
+  // ─── MODAL STATES ─────────────────────────────────────────
+  const isJobModalOpen = ref(false)
+  const jobToEdit = ref<JobPosting | null>(null)
+
+  const isCloseJobModalOpen = ref(false)
+  const jobToClose = ref<JobPosting | null>(null)
+
+  const isExtendModalOpen = ref(false)
+  const jobToExtend = ref<JobPosting | null>(null)
+
+  const isDeleteModalOpen = ref(false)
+  const jobToDelete = ref<JobPosting | null>(null)
+
+  const isCandidateModalOpen = ref(false)
+  const selectedCandidateId = ref<number | null>(null)
+
+  const isEmailModalOpen = ref(false)
+  const candidateForEmail = ref<CareerApplication | null>(null)
+
+  const noticeMessage = ref<string | null>(null)
+
+  // ─── FETCH JOBS ───────────────────────────────────────────
+  async function fetchJobs() {
+    isJobsLoading.value = true
+    try {
+      const params: any = {}
+      if (jobFilters.value.search) params.search = jobFilters.value.search
+      if (jobFilters.value.department !== 'all') params.department = jobFilters.value.department
+      if (jobFilters.value.status !== 'all') params.status = jobFilters.value.status
+
+      const res = await careerService.getJobs(params)
+      jobs.value = res.data
+      jobStats.value = res.stats || {}
+    } catch (err) {
+      console.error('Failed to fetch jobs', err)
+    } finally {
+      isJobsLoading.value = false
+    }
+  }
+
+  // ─── FETCH APPLICANTS ─────────────────────────────────────
+  async function fetchApplications() {
+    isAppsLoading.value = true
+    try {
+      const params: any = {}
+      if (appFilters.value.search) params.search = appFilters.value.search
+      if (appFilters.value.job_posting_id !== 'all') params.job_posting_id = appFilters.value.job_posting_id
+      if (appFilters.value.status !== 'all') params.status = appFilters.value.status
+      if (appFilters.value.source !== 'all') params.source = appFilters.value.source
+
+      const res = await careerService.getApplications(params)
+      applications.value = res.data
+      appStats.value = res.stats || {}
+      selectedAppIds.value = [] // reset selection
+    } catch (err) {
+      console.error('Failed to fetch applications', err)
+    } finally {
+      isAppsLoading.value = false
+    }
+  }
+
+  // ─── JOB ACTIONS ──────────────────────────────────────────
+  function openNewJobModal() {
+    jobToEdit.value = null
+    isJobModalOpen.value = true
+  }
+
+  function openEditJobModal(job: JobPosting) {
+    jobToEdit.value = job
+    isJobModalOpen.value = true
+  }
+
+  function openCloseJobModal(job: JobPosting) {
+    jobToClose.value = job
+    isCloseJobModalOpen.value = true
+  }
+
+  function openExtendModal(job: JobPosting) {
+    jobToExtend.value = job
+    isExtendModalOpen.value = true
+  }
+
+  function requestDeleteJob(job: JobPosting) {
     jobToDelete.value = job
     isDeleteModalOpen.value = true
   }
 
-  const confirmDelete = () => {
+  async function confirmDeleteJob() {
     if (!jobToDelete.value) return
-    const id = jobToDelete.value.id
-    jobs.value = jobs.value.filter((j) => j.id !== id)
-    isDeleteModalOpen.value = false
-    jobToDelete.value = null
-    noticeMessage.value = 'Lowongan berhasil dihapus.'
-    setTimeout(() => { noticeMessage.value = null }, 3000)
+    try {
+      await careerService.deleteJob(jobToDelete.value.id)
+      noticeMessage.value = `Lowongan "${jobToDelete.value.title}" berhasil dihapus.`
+      isDeleteModalOpen.value = false
+      jobToDelete.value = null
+      await fetchJobs()
+    } catch (err: any) {
+      alert(err.response?.data?.message || 'Gagal menghapus lowongan.')
+    }
   }
 
-  const cancelDelete = () => {
-    isDeleteModalOpen.value = false
-    jobToDelete.value = null
+  function onJobSaved() {
+    noticeMessage.value = 'Data lowongan berhasil disimpan.'
+    fetchJobs()
   }
 
-  onMounted(async () => {
-    jobs.value = await careerService.getJobs()
+  function onJobClosed(res: any) {
+    noticeMessage.value = res.message || 'Lowongan berhasil ditutup.'
+    fetchJobs()
+    if (activeTab.value === 'applicants') {
+      fetchApplications()
+    }
+  }
+
+  function onJobExtended() {
+    noticeMessage.value = 'Batas waktu lowongan berhasil diperpanjang.'
+    fetchJobs()
+  }
+
+  // ─── APPLICANT ACTIONS ────────────────────────────────────
+  function viewCandidate(id: number) {
+    selectedCandidateId.value = id
+    isCandidateModalOpen.value = true
+  }
+
+  function openEmailModal(candidate: CareerApplication) {
+    candidateForEmail.value = candidate
+    isEmailModalOpen.value = true
+  }
+
+  async function handleBulkStatusChange(status: string) {
+    if (selectedAppIds.value.length === 0) return
+
+    const count = selectedAppIds.value.length
+    if (!confirm(`Yakin ingin mengubah status ${count} pelamar terpilih menjadi '${status}'?`)) {
+      return
+    }
+
+    try {
+      const res = await careerService.bulkUpdateStatus(selectedAppIds.value, status)
+      noticeMessage.value = res.message || `Berhasil memperbarui ${count} pelamar.`
+      await fetchApplications()
+      await fetchJobs()
+    } catch (err: any) {
+      alert(err.response?.data?.message || 'Gagal memperbarui status pelamar massal.')
+    }
+  }
+
+  function onStatusChanged() {
+    fetchApplications()
+  }
+
+  function onEmailSent() {
+    noticeMessage.value = 'Email berhasil terkirim dan tercatat di riwayat.'
+    fetchApplications()
+  }
+
+  onMounted(() => {
+    fetchJobs()
+    fetchApplications()
   })
 
   return {
+    activeTab,
     jobs,
-    search,
-    selectedDepartment,
-    departments,
-    filteredJobs,
+    isJobsLoading,
+    jobStats,
+    jobFilters,
+    applications,
+    isAppsLoading,
+    appStats,
+    selectedAppIds,
+    appFilters,
     noticeMessage,
+
+    // Modals
+    isJobModalOpen,
+    jobToEdit,
+    isCloseJobModalOpen,
+    jobToClose,
+    isExtendModalOpen,
+    jobToExtend,
     isDeleteModalOpen,
     jobToDelete,
-    requestDelete,
-    confirmDelete,
-    cancelDelete
+    isCandidateModalOpen,
+    selectedCandidateId,
+    isEmailModalOpen,
+    candidateForEmail,
+
+    // Methods
+    fetchJobs,
+    fetchApplications,
+    openNewJobModal,
+    openEditJobModal,
+    openCloseJobModal,
+    openExtendModal,
+    requestDeleteJob,
+    confirmDeleteJob,
+    onJobSaved,
+    onJobClosed,
+    onJobExtended,
+    viewCandidate,
+    openEmailModal,
+    handleBulkStatusChange,
+    onStatusChanged,
+    onEmailSent,
   }
 }
+

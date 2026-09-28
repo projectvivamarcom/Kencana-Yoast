@@ -14,20 +14,30 @@ class AdminEstimationController extends Controller
      */
     public function index(Request $request): JsonResponse
     {
-        $query = EstimationHistory::with(['user:id,name,username,email,phone,avatar']);
+        $query = EstimationHistory::with([
+            'user:id,name,username,email,phone,avatar',
+            'contactedByUser:id,name,username'
+        ]);
 
-        // Search query
+        // Search query (search across name, phone, email, title, notes, and ticket ID)
         if ($search = $request->input('search')) {
             $query->where(function ($q) use ($search) {
                 $q->where('title', 'like', "%{$search}%")
                   ->orWhere('notes', 'like', "%{$search}%")
                   ->orWhere('calculation_type', 'like', "%{$search}%")
-                  ->orWhereHas('user', function ($uq) use ($search) {
-                      $uq->where('name', 'like', "%{$search}%")
-                         ->orWhere('username', 'like', "%{$search}%")
-                         ->orWhere('email', 'like', "%{$search}%")
-                         ->orWhere('phone', 'like', "%{$search}%");
-                  });
+                  ->orWhere('contact_status', 'like', "%{$search}%");
+
+                // Search by Ticket Code (e.g. EST-00024 or 24)
+                if (preg_match('/(?:EST-)?(\d+)/i', $search, $matches)) {
+                    $q->orWhere('id', (int) $matches[1]);
+                }
+
+                $q->orWhereHas('user', function ($uq) use ($search) {
+                    $uq->where('name', 'like', "%{$search}%")
+                       ->orWhere('username', 'like', "%{$search}%")
+                       ->orWhere('email', 'like', "%{$search}%")
+                       ->orWhere('phone', 'like', "%{$search}%");
+                });
             });
         }
 
@@ -35,6 +45,20 @@ class AdminEstimationController extends Controller
         if ($type = $request->input('calculation_type')) {
             if ($type !== 'all') {
                 $query->where('calculation_type', $type);
+            }
+        }
+
+        // Filter by contact status
+        if ($contactStatus = $request->input('contact_status')) {
+            if ($contactStatus !== 'all') {
+                if ($contactStatus === 'pending') {
+                    $query->where(function ($q) {
+                        $q->where('contact_status', 'pending')
+                          ->orWhereNull('contact_status');
+                    });
+                } else {
+                    $query->where('contact_status', $contactStatus);
+                }
             }
         }
 
@@ -72,13 +96,165 @@ class AdminEstimationController extends Controller
         $perPage = (int) $request->input('per_page', 15);
         $estimations = $query->latest()->paginate($perPage);
 
-        // Stats summary for admin dashboard header
+        // Sources list definition
+        $referralSources = [
+            'Website',
+            'Billboard',
+            'Instagram',
+            'TikTok',
+            'Pameran Konstruksi',
+            'Rekomendasi Kontraktor / Tukang',
+            'Televisi / Radio'
+        ];
+
+        // Helper to apply base context filters (Date Range & Search query)
+        $applyBaseFilters = function ($q) use ($request) {
+            if ($search = $request->input('search')) {
+                $q->where(function ($sub) use ($search) {
+                    $sub->where('title', 'like', "%{$search}%")
+                        ->orWhere('notes', 'like', "%{$search}%")
+                        ->orWhere('calculation_type', 'like', "%{$search}%")
+                        ->orWhere('contact_status', 'like', "%{$search}%");
+
+                    if (preg_match('/(?:EST-)?(\d+)/i', $search, $matches)) {
+                        $sub->orWhere('id', (int) $matches[1]);
+                    }
+
+                    $sub->orWhereHas('user', function ($uq) use ($search) {
+                        $uq->where('name', 'like', "%{$search}%")
+                           ->orWhere('username', 'like', "%{$search}%")
+                           ->orWhere('email', 'like', "%{$search}%")
+                           ->orWhere('phone', 'like', "%{$search}%");
+                    });
+                });
+            }
+
+            $preset = $request->input('date_preset');
+            if ($preset === 'today') {
+                $q->whereDate('created_at', now()->toDateString());
+            } elseif ($preset === 'yesterday') {
+                $q->whereDate('created_at', now()->subDay()->toDateString());
+            } elseif ($preset === 'this_week') {
+                $q->whereBetween('created_at', [now()->startOfWeek(), now()->endOfWeek()]);
+            } elseif ($preset === 'this_month') {
+                $q->whereBetween('created_at', [now()->startOfMonth(), now()->endOfMonth()]);
+            } elseif ($preset === 'last_30_days') {
+                $q->whereDate('created_at', '>=', now()->subDays(30)->toDateString());
+            } else {
+                if ($dateFrom = $request->input('date_from')) {
+                    $q->whereDate('created_at', '>=', $dateFrom);
+                }
+                if ($dateTo = $request->input('date_to')) {
+                    $q->whereDate('created_at', '<=', $dateTo);
+                }
+            }
+        };
+
+        // 1. Calculation types count (scoped to active date, search, and contact status)
+        $typeCounts = [];
+        foreach (['rangkaAtap', 'kebutuhanAtap', 'paraPara', 'furing'] as $ctype) {
+            $cQuery = EstimationHistory::where('calculation_type', $ctype);
+            $applyBaseFilters($cQuery);
+
+            if ($contactStatus = $request->input('contact_status')) {
+                if ($contactStatus !== 'all') {
+                    if ($contactStatus === 'pending') {
+                        $cQuery->where(function ($sub) {
+                            $sub->where('contact_status', 'pending')->orWhereNull('contact_status');
+                        });
+                    } else {
+                        $cQuery->where('contact_status', $contactStatus);
+                    }
+                }
+            }
+            if ($source = $request->input('source')) {
+                if ($source !== 'all') {
+                    $cQuery->where(function ($sub) use ($source) {
+                        $sub->where('inputs->source', 'like', "%{$source}%")
+                            ->orWhere('notes', 'like', "%{$source}%");
+                    });
+                }
+            }
+            $typeCounts[$ctype] = $cQuery->count();
+        }
+
+        // 2. Sources count breakdown (scoped to active date, search, category, and status)
+        $sourceCounts = [];
+        foreach ($referralSources as $src) {
+            $sQuery = EstimationHistory::where(function ($q) use ($src) {
+                $q->where('inputs->source', 'like', "%{$src}%")
+                  ->orWhere('notes', 'like', "%{$src}%");
+            });
+            $applyBaseFilters($sQuery);
+
+            if ($type = $request->input('calculation_type')) {
+                if ($type !== 'all') {
+                    $sQuery->where('calculation_type', $type);
+                }
+            }
+            if ($contactStatus = $request->input('contact_status')) {
+                if ($contactStatus !== 'all') {
+                    if ($contactStatus === 'pending') {
+                        $sQuery->where(function ($sub) {
+                            $sub->where('contact_status', 'pending')->orWhereNull('contact_status');
+                        });
+                    } else {
+                        $sQuery->where('contact_status', $contactStatus);
+                    }
+                }
+            }
+            $sourceCounts[$src] = $sQuery->count();
+        }
+
+        // 3. Status breakdown (scoped to active date, search, category, and source)
+        $statusCounts = [];
+        foreach (['inbound_cs', 'completed', 'escalated', 'follow_up', 'pending'] as $st) {
+            $stQuery = EstimationHistory::query();
+            $applyBaseFilters($stQuery);
+
+            if ($type = $request->input('calculation_type')) {
+                if ($type !== 'all') {
+                    $stQuery->where('calculation_type', $type);
+                }
+            }
+            if ($source = $request->input('source')) {
+                if ($source !== 'all') {
+                    $stQuery->where(function ($sub) use ($source) {
+                        $sub->where('inputs->source', 'like', "%{$source}%")
+                            ->orWhere('notes', 'like', "%{$source}%");
+                    });
+                }
+            }
+
+            if ($st === 'pending') {
+                $stQuery->where(function ($sub) {
+                    $sub->where('contact_status', 'pending')->orWhereNull('contact_status');
+                });
+            } else {
+                $stQuery->where('contact_status', $st);
+            }
+            $statusCounts[$st] = $stQuery->count();
+        }
+
+        // Base scoped total matching date & search
+        $baseTotalQuery = EstimationHistory::query();
+        $applyBaseFilters($baseTotalQuery);
+        $scopedTotal = $baseTotalQuery->count();
+
+        // Stats summary for admin dashboard header and filter labels
         $stats = [
-            'total' => EstimationHistory::count(),
-            'rangkaAtap' => EstimationHistory::where('calculation_type', 'rangkaAtap')->count(),
-            'kebutuhanAtap' => EstimationHistory::where('calculation_type', 'kebutuhanAtap')->count(),
-            'paraPara' => EstimationHistory::where('calculation_type', 'paraPara')->count(),
-            'furing' => EstimationHistory::where('calculation_type', 'furing')->count(),
+            'total' => $scopedTotal,
+            'all_time_total' => EstimationHistory::count(),
+            'rangkaAtap' => $typeCounts['rangkaAtap'],
+            'kebutuhanAtap' => $typeCounts['kebutuhanAtap'],
+            'paraPara' => $typeCounts['paraPara'],
+            'furing' => $typeCounts['furing'],
+            'inbound_cs' => $statusCounts['inbound_cs'],
+            'completed' => $statusCounts['completed'],
+            'escalated' => $statusCounts['escalated'],
+            'follow_up' => $statusCounts['follow_up'],
+            'pending' => $statusCounts['pending'],
+            'sources' => $sourceCounts,
         ];
 
         return response()->json([
@@ -99,11 +275,116 @@ class AdminEstimationController extends Controller
      */
     public function show(int $id): JsonResponse
     {
-        $estimation = EstimationHistory::with(['user:id,name,username,email,phone,avatar'])->findOrFail($id);
+        $estimation = EstimationHistory::with([
+            'user:id,name,username,email,phone,avatar',
+            'contactedByUser:id,name,username'
+        ])->findOrFail($id);
 
         return response()->json([
             'status' => 'success',
             'data' => $estimation,
+        ]);
+    }
+
+    /**
+     * Update contact/follow-up status of an estimation lead.
+     */
+    public function updateContactStatus(Request $request, int $id): JsonResponse
+    {
+        $request->validate([
+            'status' => 'required|in:inbound_cs,completed,escalated,follow_up,pending',
+            'admin_notes' => 'nullable|string|max:1000',
+        ]);
+
+        $estimation = EstimationHistory::findOrFail($id);
+        $status = $request->input('status');
+
+        $statusLabels = [
+            'inbound_cs' => 'Dialihkan ke CS Halo KENCANA',
+            'completed' => 'Selesai Ditangani CS',
+            'escalated' => 'Eskalasi ke Sales / Cabang',
+            'follow_up' => 'Perlu Follow-up Tambahan',
+            'pending' => 'Belum Dihubungi',
+        ];
+        $label = $statusLabels[$status] ?? $status;
+
+        $estimation->contact_status = $status;
+        if (in_array($status, ['inbound_cs', 'completed', 'escalated', 'follow_up'])) {
+            $estimation->contacted_at = now();
+            $estimation->contacted_by = $request->user()?->id;
+        } else {
+            $estimation->contacted_at = null;
+            $estimation->contacted_by = null;
+        }
+
+        if ($request->has('admin_notes')) {
+            $estimation->admin_notes = $request->input('admin_notes');
+        }
+
+        $estimation->save();
+
+        $estimation->load([
+            'user:id,name,username,email,phone,avatar',
+            'contactedByUser:id,name,username'
+        ]);
+
+        return response()->json([
+            'status' => 'success',
+            'message' => "Status penawaran berhasil diubah menjadi: {$label}.",
+            'data' => $estimation,
+        ]);
+    }
+
+    /**
+     * Bulk delete estimation records.
+     */
+    public function bulkDelete(Request $request): JsonResponse
+    {
+        $request->validate([
+            'ids' => 'required|array|min:1',
+            'ids.*' => 'integer|exists:estimation_histories,id',
+        ]);
+
+        $count = EstimationHistory::whereIn('id', $request->input('ids'))->delete();
+
+        return response()->json([
+            'status' => 'success',
+            'message' => "Sebanyak {$count} data penawaran estimasi berhasil dihapus.",
+        ]);
+    }
+
+    /**
+     * Bulk update contact status.
+     */
+    public function bulkContactStatus(Request $request): JsonResponse
+    {
+        $request->validate([
+            'ids' => 'required|array|min:1',
+            'ids.*' => 'integer|exists:estimation_histories,id',
+            'status' => 'required|in:inbound_cs,completed,escalated,follow_up,pending',
+        ]);
+
+        $status = $request->input('status');
+        $statusLabels = [
+            'inbound_cs' => 'Dialihkan ke CS Halo KENCANA',
+            'completed' => 'Selesai Ditangani CS',
+            'escalated' => 'Eskalasi ke Sales / Cabang',
+            'follow_up' => 'Perlu Follow-up Tambahan',
+            'pending' => 'Belum Dihubungi',
+        ];
+        $label = $statusLabels[$status] ?? $status;
+
+        $updateData = [
+            'contact_status' => $status,
+            'contacted_at' => in_array($status, ['inbound_cs', 'completed', 'escalated', 'follow_up']) ? now() : null,
+            'contacted_by' => in_array($status, ['inbound_cs', 'completed', 'escalated', 'follow_up']) ? $request->user()?->id : null,
+        ];
+
+        $count = EstimationHistory::whereIn('id', $request->input('ids'))->update($updateData);
+
+        return response()->json([
+            'status' => 'success',
+            'message' => "Sebanyak {$count} data penawaran berhasil diubah menjadi: {$label}.",
         ]);
     }
 

@@ -44,7 +44,7 @@ const emit = defineEmits<{
             @input="emit('update:email', ($event.target as HTMLInputElement).value)"
             type="email"
             required
-            placeholder="nama@kencana.id"
+            placeholder="nama@kencanaindonesia.co.id"
             class="w-full pl-9 pr-3 py-2.5 bg-[#0f1217] border border-[#2b313a] rounded-lg text-gray-200 placeholder-gray-500 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-colors"
           />
         </div>

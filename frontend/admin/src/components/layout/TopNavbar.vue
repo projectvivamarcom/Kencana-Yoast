@@ -184,7 +184,7 @@ async function handleLogout() {
         >
           <div class="px-3 py-2 border-b border-gray-700">
             <p class="font-semibold text-white truncate">{{ authStore.user?.name || 'Admin Kencana' }}</p>
-            <p class="text-gray-400 text-[11px] truncate">{{ authStore.user?.email || 'admin@kencana.id' }}</p>
+            <p class="text-gray-400 text-[11px] truncate">{{ authStore.user?.email || 'admin@kencanaindonesia.co.id' }}</p>
             <div class="mt-1.5">
               <span class="text-[10px] px-1.5 py-0.5 rounded font-semibold border" :class="roleBadgeClass">
                 {{ authStore.user?.role_label || authStore.role }}

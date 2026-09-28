@@ -30,3 +30,7 @@ Thumbs.db
 # Uploads (runtime)
 backend/laravel/public/uploads/*
 !backend/laravel/public/uploads/.gitkeep
+
+# WordPress SQL Dumps
+database/wpaj_*.sql
+database/migrate_wordpress_careers.js

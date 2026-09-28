@@ -3,7 +3,7 @@ import { ref } from 'vue'
 export function useSettings() {
   const siteTitle = ref('Kencana Properti & Baja Ringan')
   const tagline = ref('Solusi Konstruksi Kokoh & Hunian Mewah Berstandar SNI')
-  const adminEmail = ref('admin@kencana.id')
+  const adminEmail = ref('admin@kencanaindonesia.co.id')
   const apiBaseUrl = ref(import.meta.env.VITE_API_BASE_URL || 'http://127.0.0.1:8000')
   const defaultRobotsMeta = ref('index, follow')
   const enableAutoAnalysis = ref(true)
