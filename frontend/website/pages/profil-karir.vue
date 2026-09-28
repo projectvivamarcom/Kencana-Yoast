@@ -206,6 +206,11 @@ const initPersonalForm = () => {
 }
 
 const onSavePersonal = async (advanceToNext = true) => {
+  // Validasi foto profil: wajib upload sebelum data diri bisa disimpan
+  if (!profile.value?.photo_path) {
+    showToast('warning', 'Foto Profil wajib diunggah terlebih dahulu sebelum menyimpan Data Diri.')
+    return false
+  }
   if (!personalForm.value.full_name?.trim()) {
     showToast('warning', 'Kolom Nama Lengkap wajib diisi.')
     return false
