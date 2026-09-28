@@ -715,9 +715,8 @@ useSeoMeta({
                 <ShieldCheck class="w-5 h-5" />
               </div>
               <div class="space-y-1 text-xs text-amber-900 leading-relaxed">
-                <div class="font-bold text-sm text-amber-950">Maklumat Resmi Bebas Biaya Rekrutmen</div>
                 <p>
-                  Seluruh proses rekrutmen dan seleksi calon karyawan di <strong>PT Kencana Maju Bersama</strong> tidak pernah memungut biaya apapun (bebas biaya 100%). Kami tidak pernah bekerja sama dengan agen perjalanan atau biro tiket manapun.
+                  Seluruh proses rekrutmen dan seleksi calon karyawan di <strong>PT Kencana Maju Bersama</strong> tidak pernah memungut biaya apapun (bebas biaya 100%).
                 </p>
                 <p class="text-[11px] text-amber-800 pt-1 font-medium">
                   Harap berhati-hati terhadap segala bentuk penipuan yang mengatasnamakan manajemen Kencana.
