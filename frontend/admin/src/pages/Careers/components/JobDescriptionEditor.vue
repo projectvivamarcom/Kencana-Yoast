@@ -25,9 +25,13 @@ import {
 const props = withDefaults(defineProps<{
   modelValue?: string
   placeholder?: string
+  minHeight?: string
+  maxHeight?: string
 }>(), {
   modelValue: '',
-  placeholder: 'Jelaskan ringkasan posisi, tujuan jabatan, serta gambaran umum tanggung jawab pekerjaan...'
+  placeholder: 'Jelaskan ringkasan posisi, tujuan jabatan, serta gambaran umum tanggung jawab pekerjaan...',
+  minHeight: 'min-h-[140px]',
+  maxHeight: 'max-h-[340px]'
 })
 
 const emit = defineEmits<{
@@ -425,7 +429,7 @@ onUnmounted(() => {
     </div>
 
     <!-- ─── EDITOR CONTENT AREA ─── -->
-    <div class="relative min-h-[140px] max-h-[340px] flex flex-col">
+    <div :class="['relative flex flex-col', minHeight, maxHeight]">
       <!-- Visual Mode: contenteditable -->
       <div
         v-show="mode === 'visual'"
@@ -436,7 +440,7 @@ onUnmounted(() => {
         @keyup="updateActiveStates"
         @mouseup="updateActiveStates"
         :data-placeholder="placeholder"
-        class="rich-editor-content flex-1 px-3.5 py-3 text-xs sm:text-[13px] text-gray-800 leading-relaxed outline-none overflow-y-auto min-h-[140px] max-h-[340px]"
+        :class="['rich-editor-content flex-1 px-3.5 py-3 text-xs sm:text-[13px] text-gray-800 leading-relaxed outline-none overflow-y-auto', minHeight, maxHeight]"
       ></div>
 
       <!-- Code Mode: Raw HTML Textarea -->
@@ -446,7 +450,7 @@ onUnmounted(() => {
         :value="modelValue"
         @input="handleCodeInput"
         placeholder="Tulis kode HTML langsung di sini..."
-        class="flex-1 w-full p-3 font-mono text-xs text-gray-800 bg-gray-50/50 outline-none border-0 resize-y min-h-[140px] max-h-[340px] leading-relaxed"
+        :class="['flex-1 w-full p-3 font-mono text-xs text-gray-800 bg-gray-50/50 outline-none border-0 resize-y leading-relaxed', minHeight, maxHeight]"
       ></textarea>
     </div>
 

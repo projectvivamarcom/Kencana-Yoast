@@ -1523,9 +1523,10 @@ defineExpose({
                     </span>
                   </div>
 
-                  <p class="text-gray-600 font-mono text-[11px] leading-relaxed whitespace-pre-line bg-gray-50 p-2.5 rounded-lg border border-gray-100 max-h-24 overflow-y-auto">
-                    {{ log.body }}
-                  </p>
+                  <div 
+                    class="text-gray-700 text-[11px] leading-relaxed bg-gray-50 p-2.5 rounded-lg border border-gray-100 max-h-36 overflow-y-auto"
+                    v-html="log.body"
+                  ></div>
 
                   <div class="flex items-center justify-between text-[10px] text-gray-400 pt-1">
                     <span>Pengirim: {{ log.sender_name || log.sender_email }} &rarr; {{ log.recipient_email }}</span>

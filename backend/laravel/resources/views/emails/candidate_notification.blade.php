@@ -4,6 +4,17 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{{ $emailSubject }}</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; line-height: 1.6; color: #334155; }
+    p { margin: 0 0 12px 0; }
+    ul, ol { margin: 0 0 12px 0; padding-left: 20px; }
+    li { margin-bottom: 4px; }
+    h3 { margin: 16px 0 8px 0; font-size: 16px; color: #0f172a; }
+    h4 { margin: 14px 0 6px 0; font-size: 14px; color: #1e293b; }
+    blockquote { border-left: 3px solid #dc2626; padding-left: 12px; margin: 12px 0; color: #475569; font-style: italic; }
+    a { color: #dc2626; text-decoration: underline; }
+    strong, b { font-weight: 700; color: #0f172a; }
+  </style>
 </head>
 <body style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; line-height: 1.6; color: #334155; background-color: #f8fafc; margin: 0; padding: 24px;">
   <table role="presentation" width="100%" border="0" cellspacing="0" cellpadding="0">
@@ -23,8 +34,12 @@
           </tr>
           <!-- Content Body -->
           <tr>
-            <td style="padding: 28px 24px; font-size: 14px; color: #1e293b; white-space: pre-line; line-height: 1.7;">
-{!! nl2br(e($emailBody)) !!}
+            <td style="padding: 28px 24px; font-size: 14px; color: #1e293b; line-height: 1.7;">
+              @if(strip_tags($emailBody) !== $emailBody)
+                {!! $emailBody !!}
+              @else
+                <div style="white-space: pre-line;">{!! nl2br(e($emailBody)) !!}</div>
+              @endif
             </td>
           </tr>
           <!-- Footer -->
