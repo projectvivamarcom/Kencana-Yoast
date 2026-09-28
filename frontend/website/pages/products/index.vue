@@ -177,7 +177,7 @@ useHead({
   <!-- Standard Products Catalog -->
   <div v-else class="space-y-12 pb-24 font-sans">
     <!-- Header Banner with Full Screen Height -->
-    <section class="relative bg-slate-950 text-white h-screen h-[100dvh] min-h-[600px] flex items-center justify-center overflow-hidden animate-hero-down">
+    <section class="relative bg-slate-950 text-white min-h-[480px] sm:min-h-[560px] py-24 sm:py-32 flex items-center justify-center overflow-hidden animate-hero-down">
       <!-- Background Image -->
       <img 
         src="/assets/img/header-photo1-1.webp" 
@@ -196,9 +196,6 @@ useHead({
           Material konstruksi baja lapis seng-aluminium berstandar SNI dengan presisi milimeter dan jaminan kualitas tidak tipu-tipu.
         </p>
       </div>
-
-      <!-- Fan-opening curved divider (bagaikan kipas yang kebuka) -->
-      <HeroFanDivider fill-color="#FFFFFF" />
     </section>
 
     <!-- Filter Buttons & Catalog Grid -->

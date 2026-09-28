@@ -23,6 +23,8 @@ const overlayPages = [
   '/proyek-kencana', 
   '/articles', 
   '/branches', 
+  '/distributor-kencana',
+  '/cabang',
   '/karir', 
   '/careers', 
   '/kalkulator', 
@@ -34,9 +36,27 @@ const overlayPages = [
   '/produk-sub-page-dekoratif-ceilling',
   '/products/dekoratif-ceiling',
   '/detail-produk-dekoratif-ceilling',
+  '/produk-sub-page-dekoratif-para-para',
+  '/products/dekoratif-para-para',
+  '/produk/dekoratif-para-para',
+  '/detail-produk-dekoratif-para-para',
+  '/produk-sub-page-dekoratif-pintu',
+  '/produk-sub-dekoratif-pintu-classic',
+  '/produk-sub-page-dekoratif-pintu-km',
+  '/detail-produk-dekoratif-pintu-ruangan',
   '/produk-dekoratif'
 ]
-const isOverlayPage = computed(() => overlayPages.includes(route.path) || route.path.startsWith('/articles/'))
+const isOverlayPage = computed(() => {
+  const p = route.path
+  return (
+    overlayPages.includes(p) ||
+    p.startsWith('/articles/') ||
+    p.startsWith('/produk-sub-') ||
+    p.startsWith('/detail-produk-') ||
+    p.startsWith('/products/') ||
+    p.startsWith('/produk/')
+  )
+})
 </script>
 
 <template>
