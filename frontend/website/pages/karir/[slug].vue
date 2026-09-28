@@ -94,6 +94,26 @@ const formattedDeadline = computed(() => {
   }
 })
 
+// Sanitize job description: remove literal \r\n text & strip data-* attributes
+const formattedDescription = computed(() => {
+  let html = job.value?.description || ''
+  if (!html) return ''
+
+  // 1. Remove literal escaped sequences (stored as \\r\\n or \\n in DB)
+  html = html.replace(/\\r\\n/g, '')
+  html = html.replace(/\\n/g, '')
+  html = html.replace(/\\r/g, '')
+
+  // 2. Strip data-start and data-end attributes from all tags
+  html = html.replace(/\s+data-start="[^"]*"/g, '')
+  html = html.replace(/\s+data-end="[^"]*"/g, '')
+
+  // 3. Remove empty paragraphs left over
+  html = html.replace(/<p[^>]*>\s*<\/p>/g, '')
+
+  return html
+})
+
 // Expired detection
 const isJobExpired = computed(() => {
   if (job.value?.is_expired) return true
@@ -515,7 +535,7 @@ useSeoMeta({
 
               <div 
                 class="job-rich-description text-xs sm:text-sm text-slate-700 leading-relaxed font-medium bg-slate-50/70 p-4 sm:p-5 rounded-2xl border border-slate-100"
-                v-html="job.description"
+                v-html="formattedDescription"
               ></div>
             </section>
 
