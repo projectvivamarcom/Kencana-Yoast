@@ -42,41 +42,41 @@ const pillars = [
       class="relative overflow-hidden bg-white py-16 sm:py-20 lg:py-24"
     >
       <!-- Floating Decorative Product - Left Side (1.png + 2.png) -->
-      <!-- Downpipe enters from top-left with elbow floating in lower-middle -->
+      <!-- Anchored from bottom so elbow and horizontal mouth sit at vertical center -->
       <div
-        class="floating-product-left pointer-events-none select-none absolute left-[-20px] sm:left-[-10px] lg:left-0 top-0 sm:top-2 lg:top-4 z-0"
+        class="floating-product-left pointer-events-none select-none absolute left-[-25px] sm:left-[-15px] lg:left-0 bottom-[-15px] sm:bottom-0 lg:bottom-2 z-0"
         aria-hidden="true"
       >
-        <div class="relative w-[160px] sm:w-[240px] md:w-[300px] lg:w-[380px]">
+        <div class="relative w-[150px] sm:w-[220px] md:w-[280px] lg:w-[350px]">
           <!-- Main Black Corrugated/Roofing Elbow (1.png) -->
           <img
             src="/assets/img/homepage/1.png"
             alt="Decorative Product Left"
-            class="w-full h-auto object-contain drop-shadow-[0_12px_24px_rgba(0,0,0,0.12)]"
+            class="w-full h-auto object-contain drop-shadow-[0_14px_28px_rgba(0,0,0,0.14)]"
             loading="lazy"
           />
-          <!-- Matching Endcap (2.png) positioned below the elbow -->
+          <!-- Matching Endcap (2.png) positioned at lower left below elbow -->
           <img
             src="/assets/img/homepage/2.png"
             alt=""
-            class="absolute -bottom-8 sm:-bottom-12 left-2 sm:left-4 w-[28%] h-auto object-contain drop-shadow-[0_8px_16px_rgba(0,0,0,0.15)]"
+            class="absolute bottom-1 sm:bottom-2 left-2 sm:left-4 w-[28%] h-auto object-contain drop-shadow-[0_8px_18px_rgba(0,0,0,0.18)]"
             loading="lazy"
           />
         </div>
       </div>
 
       <!-- Floating Decorative Product - Right Side (4.png + 3.png) -->
-      <!-- Metal profile enters from right with cutout and companion bracket -->
+      <!-- Anchored from top so companion bracket and cutout window float gracefully -->
       <div
-        class="floating-product-right pointer-events-none select-none absolute right-[-20px] sm:right-[-10px] lg:right-0 top-2 sm:top-4 lg:top-6 z-0"
+        class="floating-product-right pointer-events-none select-none absolute right-[-25px] sm:right-[-15px] lg:right-0 top-[-25px] sm:top-[-15px] lg:top-0 z-0"
         aria-hidden="true"
       >
-        <div class="relative w-[140px] sm:w-[200px] md:w-[250px] lg:w-[320px]">
-          <!-- Companion Bracket (3.png) floating near top of profile -->
+        <div class="relative w-[130px] sm:w-[190px] md:w-[240px] lg:w-[300px]">
+          <!-- Companion Bracket (3.png) floating near top-right -->
           <img
             src="/assets/img/homepage/3.png"
             alt=""
-            class="absolute -top-6 sm:-top-8 right-6 sm:right-10 w-[30%] h-auto object-contain drop-shadow-[0_6px_14px_rgba(0,0,0,0.12)]"
+            class="absolute top-2 sm:top-4 right-6 sm:right-10 w-[30%] h-auto object-contain drop-shadow-[0_6px_14px_rgba(0,0,0,0.12)]"
             loading="lazy"
           />
           <!-- Main Black Metal/Profile Element (4.png) -->
