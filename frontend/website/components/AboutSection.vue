@@ -36,47 +36,91 @@ const pillars = [
   <div class="w-full overflow-hidden font-sans">
 
     <!-- ===================================================== -->
-    <!-- 1. BANNER -->
+    <!-- 1. BANNER DENGAN FLOATING DECORATIVE PRODUCTS -->
     <!-- ===================================================== -->
     <section
-      class="relative bg-cover bg-center bg-no-repeat
-             py-16 sm:py-20 lg:py-24"
-      style="background-image: url('/images/banners/about-bg.png');"
+      class="relative overflow-hidden bg-white py-16 sm:py-20 lg:py-24"
     >
+      <!-- Floating Decorative Product - Left Side (1.png + 2.png) -->
+      <!-- Anchored from bottom so elbow and horizontal mouth sit at vertical center -->
       <div
-        class="mx-auto flex max-w-[1300px]
+        class="floating-product-left pointer-events-none select-none absolute left-[-25px] sm:left-[-15px] lg:left-0 bottom-[-15px] sm:bottom-0 lg:bottom-2 z-0"
+        aria-hidden="true"
+      >
+        <div class="relative w-[150px] sm:w-[220px] md:w-[280px] lg:w-[350px]">
+          <!-- Main Black Corrugated/Roofing Elbow (1.png) -->
+          <img
+            src="/assets/img/homepage/1.png"
+            alt="Decorative Product Left"
+            class="w-full h-auto object-contain drop-shadow-[0_14px_28px_rgba(0,0,0,0.14)]"
+            loading="lazy"
+          />
+          <!-- Matching Endcap (2.png) positioned at lower left below elbow -->
+          <img
+            src="/assets/img/homepage/2.png"
+            alt=""
+            class="absolute bottom-1 sm:bottom-2 left-2 sm:left-4 w-[28%] h-auto object-contain drop-shadow-[0_8px_18px_rgba(0,0,0,0.18)]"
+            loading="lazy"
+          />
+        </div>
+      </div>
+
+      <!-- Floating Decorative Product - Right Side (4.png + 3.png) -->
+      <!-- Anchored from top so companion bracket and cutout window float gracefully -->
+      <div
+        class="floating-product-right pointer-events-none select-none absolute right-[-25px] sm:right-[-15px] lg:right-0 top-[-25px] sm:top-[-15px] lg:top-0 z-0"
+        aria-hidden="true"
+      >
+        <div class="relative w-[130px] sm:w-[190px] md:w-[240px] lg:w-[300px]">
+          <!-- Companion Bracket (3.png) floating near top-right -->
+          <img
+            src="/assets/img/homepage/3.png"
+            alt=""
+            class="absolute top-2 sm:top-4 right-6 sm:right-10 w-[30%] h-auto object-contain drop-shadow-[0_6px_14px_rgba(0,0,0,0.12)]"
+            loading="lazy"
+          />
+          <!-- Main Black Metal/Profile Element (4.png) -->
+          <img
+            src="/assets/img/homepage/4.png"
+            alt="Decorative Product Right"
+            class="w-full h-auto object-contain drop-shadow-[0_14px_28px_rgba(0,0,0,0.14)]"
+            loading="lazy"
+          />
+        </div>
+      </div>
+
+      <!-- Center Content: Matching layout in Figma reference -->
+      <!-- Headline text on top, #tidak TIPU TIPU mascot underneath -->
+      <div
+        class="relative z-10 mx-auto flex max-w-[1300px]
                flex-col items-center justify-center
                px-6 text-center sm:px-10 lg:px-16"
       >
         <div class="flex flex-col items-center">
 
-          <!-- #tidak TIPU TIPU -->
+          <!-- Headline Text -->
+          <h3
+            class="text-xl sm:text-2xl lg:text-[27px] font-normal tracking-tight text-slate-800 leading-tight"
+          >
+            Ahli dalam Produk
+          </h3>
+          <p
+            class="mt-1 text-xl sm:text-2xl lg:text-[27px] tracking-tight leading-tight text-slate-900"
+          >
+            <span class="font-bold">Baja Ringan</span>
+            <span class="font-normal text-slate-800"> Sejak 1991</span>
+          </p>
+
+          <!-- #tidak TIPU TIPU Mascot Underneath -->
           <div
-            class="mb-3 w-28
-                   sm:mb-4 sm:w-32
-                   lg:w-36"
+            class="mt-4 sm:mt-5 w-24 sm:w-28 lg:w-32"
           >
             <img
               src="/images/general/ttt-1.svg"
               alt="#tidak TIPU TIPU"
-              class="block h-auto w-full object-contain"
+              class="block h-auto w-full object-contain mx-auto"
             />
           </div>
-
-          <!-- Main Text -->
-          <h3
-            class="text-sm font-semibold leading-tight
-                   text-slate-900
-                   sm:text-lg
-                   lg:text-[23px]"
-          >
-            <span>Ahli dalam Produk</span>
-            <br />
-            <span class="font-extrabold text-red-600">
-              Baja Ringan
-            </span>
-            <span> Sejak 1991</span>
-          </h3>
 
         </div>
       </div>
@@ -199,3 +243,94 @@ const pillars = [
 
   </div>
 </template>
+
+<style scoped>
+/* Floating Decorative Animations */
+.floating-product-left {
+  animation: floatLeftProduct 5.5s ease-in-out infinite !important;
+  will-change: transform;
+}
+
+.floating-product-right {
+  animation: floatRightProduct 6.5s ease-in-out 0.8s infinite !important;
+  will-change: transform;
+}
+
+@keyframes floatLeftProduct {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-16px) rotate(-2deg);
+  }
+}
+
+@keyframes floatRightProduct {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(16px) rotate(2deg);
+  }
+}
+
+/* Tablet adjustments */
+@media (max-width: 1023px) {
+  .floating-product-left {
+    animation: floatLeftTablet 5s ease-in-out infinite !important;
+    opacity: 0.85;
+  }
+  .floating-product-right {
+    animation: floatRightTablet 6s ease-in-out 0.8s infinite !important;
+    opacity: 0.85;
+  }
+}
+
+@keyframes floatLeftTablet {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(-1.5deg);
+  }
+}
+
+@keyframes floatRightTablet {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(10px) rotate(1.5deg);
+  }
+}
+
+/* Mobile adjustments */
+@media (max-width: 639px) {
+  .floating-product-left {
+    animation: floatLeftMobile 4.5s ease-in-out infinite !important;
+    opacity: 0.35;
+  }
+  .floating-product-right {
+    animation: floatRightMobile 5.2s ease-in-out 0.6s infinite !important;
+    opacity: 0.35;
+  }
+}
+
+@keyframes floatLeftMobile {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-6px) rotate(-1deg);
+  }
+}
+
+@keyframes floatRightMobile {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(6px) rotate(1deg);
+  }
+}
+</style>
