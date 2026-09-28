@@ -82,6 +82,7 @@ const job = computed(() => getJobById(slug.value))
 const isJobLoading = computed(() => !job.value && (!hasFetched.value || isFetchingJobs.value))
 const similarJobs = computed(() => getSimilarJobs(slug.value, 3))
 
+
 const formattedDeadline = computed(() => {
   if (!job.value?.deadline) return ''
   try {
