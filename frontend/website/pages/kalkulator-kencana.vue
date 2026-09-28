@@ -192,22 +192,6 @@ const setTab = (tab: TabType) => {
 const { user, isLoggedIn, openAuthModal, saveEstimation, openHistoryDrawer } = useMemberAuth()
 const saveSuccessToast = ref(false)
 
-// Watch user profile and pre-fill consultation name and phone
-watch(
-  user,
-  (newVal) => {
-    if (newVal) {
-      if (!clientName.value) {
-        clientName.value = newVal.name || newVal.username || ''
-      }
-      if (!clientPhone.value && newVal.phone) {
-        clientPhone.value = newVal.phone
-      }
-    }
-  },
-  { immediate: true }
-)
-
 // Core calculation logic (results displayed, but NOT saved to history until Penawaran is submitted)
 const executeCalculation = () => {
   isCalculating.value = true
@@ -348,6 +332,22 @@ const billboardCity = ref('')
 const billboardOtherCity = ref('')
 const consultError = ref('')
 const isSubmittingConsultation = ref(false)
+
+// Watch user profile and pre-fill consultation name and phone
+watch(
+  user,
+  (newVal) => {
+    if (newVal) {
+      if (!clientName.value) {
+        clientName.value = newVal.name || newVal.username || ''
+      }
+      if (!clientPhone.value && newVal.phone) {
+        clientPhone.value = newVal.phone
+      }
+    }
+  },
+  { immediate: true }
+)
 
 const referralSources = [
   'Website',
