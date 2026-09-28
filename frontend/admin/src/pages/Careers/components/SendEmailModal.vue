@@ -16,7 +16,7 @@ const emit = defineEmits<{
 
 const activeTab = ref<'edit' | 'preview'>('edit')
 const selectedTemplate = ref('interview')
-const senderEmail = ref('hr@kencanaindonesia.co.id')
+const senderEmail = ref('admin@kencanaindonesia.co.id')
 const senderName = ref('HRD PT Kencana Maju Bersama')
 const emailSubject = ref('')
 const emailBody = ref('')
