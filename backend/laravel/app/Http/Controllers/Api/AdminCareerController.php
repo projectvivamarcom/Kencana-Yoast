@@ -19,6 +19,39 @@ use Illuminate\Support\Str;
 class AdminCareerController extends Controller
 {
     // ═════════════════════════════════════════════════════════════
+    // 0. DASHBOARD STATS
+    // ═════════════════════════════════════════════════════════════
+
+    /**
+     * Overall dashboard statistics for Career & ATS system.
+     */
+    public function dashboardStats(): JsonResponse
+    {
+        $allJobs = JobPosting::all();
+        $totalViews = $allJobs->sum('views_count');
+        $totalApps = CareerApplication::count();
+
+        return response()->json([
+            'status' => 'success',
+            'data'   => [
+                'total_jobs'        => $allJobs->count(),
+                'open_jobs'         => $allJobs->where('status', 'open')->count(),
+                'closed_jobs'       => $allJobs->where('status', 'closed')->count(),
+                'draft_jobs'        => $allJobs->where('status', 'draft')->count(),
+                'total_applicants'  => $totalApps,
+                'pending_apps'      => CareerApplication::where('status', 'pending')->count(),
+                'reviewed_apps'     => CareerApplication::where('status', 'reviewed')->count(),
+                'interview_apps'    => CareerApplication::where('status', 'interview')->count(),
+                'offering_apps'     => CareerApplication::where('status', 'offering')->count(),
+                'accepted_apps'     => CareerApplication::where('status', 'accepted')->count(),
+                'rejected_apps'     => CareerApplication::where('status', 'rejected')->count(),
+                'total_views'       => $totalViews,
+                'avg_conversion'    => $totalViews > 0 ? round(($totalApps / $totalViews) * 100, 1) : 0,
+            ]
+        ]);
+    }
+
+    // ═════════════════════════════════════════════════════════════
     // 1. JOB POSTINGS MANAGEMENT
     // ═════════════════════════════════════════════════════════════
 
