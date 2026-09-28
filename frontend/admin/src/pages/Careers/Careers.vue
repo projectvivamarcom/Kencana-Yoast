@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref, computed } from 'vue'
-import { Plus, Search, MailCheck, CheckCircle2, X } from 'lucide-vue-next'
+import { Plus, Search } from 'lucide-vue-next'
 import { useCareers } from './composables/useCareers'
 import AdminNotice from '../../components/common/AdminNotice.vue'
 import ConfirmDeleteModal from '../../components/common/ConfirmDeleteModal.vue'
@@ -61,26 +61,10 @@ const {
 } = useCareers()
 
 const candidateModalRef = ref<any>(null)
-const emailToast = ref<{ show: boolean; candidateName: string; email: string; subject?: string } | null>(null)
 
-function handleEmailSent(data?: any) {
+function handleEmailSent() {
   onEmailSent()
   candidateModalRef.value?.reloadEmailLogs?.()
-  
-  const name = data?.candidate?.full_name || 'Kandidat'
-  const email = data?.candidate?.email || ''
-  const subject = data?.subject || 'Undangan Rekrutmen'
-
-  emailToast.value = {
-    show: true,
-    candidateName: name,
-    email: email,
-    subject: subject
-  }
-
-  setTimeout(() => {
-    if (emailToast.value) emailToast.value.show = false
-  }, 6500)
 }
 
 // Extract distinct departments for job filters
@@ -473,34 +457,6 @@ function setAppStatusFilter(status: string) {
       @close="isEmailModalOpen = false"
       @sent="handleEmailSent"
     />
-
-    <!-- ─── FLOATING EMAIL TOAST POPUP (TOP-RIGHT Z-[100]) ─── -->
-    <Teleport to="body">
-      <div 
-        v-if="emailToast?.show"
-        class="fixed top-6 right-6 z-[100] max-w-sm w-full bg-slate-900/95 backdrop-blur-md text-white p-4 rounded-2xl shadow-2xl border border-slate-700/80 flex items-start space-x-3 animate-in slide-in-from-top-4 fade-in duration-300"
-      >
-        <div class="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0 border border-emerald-500/30 shadow-xs">
-          <MailCheck class="w-5 h-5 text-emerald-400" />
-        </div>
-        <div class="flex-1 min-w-0 pr-1">
-          <h4 class="font-bold text-sm text-emerald-400 flex items-center gap-1.5">
-            <span>Email Berhasil Dikirim!</span>
-          </h4>
-          <p class="text-xs text-slate-300 mt-1 leading-snug">
-            Pesan undangan resmi telah terkirim ke <strong class="text-white">{{ emailToast.candidateName }}</strong>
-            <span v-if="emailToast.email" class="block font-mono text-[11px] text-slate-400 truncate mt-0.5">{{ emailToast.email }}</span>
-          </p>
-        </div>
-        <button 
-          type="button" 
-          @click="emailToast.show = false"
-          class="text-slate-400 hover:text-white p-1 rounded-lg hover:bg-slate-800 transition-colors cursor-pointer"
-        >
-          <X class="w-4 h-4" />
-        </button>
-      </div>
-    </Teleport>
 
   </div>
 </template>

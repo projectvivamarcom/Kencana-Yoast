@@ -188,8 +188,76 @@ async function handleSendEmail() {
 
 <template>
   <div v-if="isOpen && candidate" class="fixed inset-0 z-[60] overflow-y-auto bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl shadow-2xl border border-gray-200 max-w-3xl w-full flex flex-col overflow-hidden animate-in fade-in zoom-in-95 duration-200 max-h-[92vh]">
+    <!-- ── 1. POPUP SUKSES TERKIRIM (TAMPILAN KHUSUS, RAPI, & PROPORSIONAL) ── -->
+    <div 
+      v-if="isSentSuccess"
+      class="bg-white rounded-2xl shadow-2xl border border-gray-200 max-w-md w-full overflow-hidden animate-in fade-in zoom-in-95 duration-200 p-6 sm:p-7 relative text-center"
+    >
+      <button 
+        type="button"
+        @click="emit('close')"
+        class="absolute top-4 right-4 text-gray-400 hover:text-gray-600 hover:bg-gray-100 p-1.5 rounded-lg transition-colors cursor-pointer"
+        title="Tutup"
+      >
+        <X class="w-4 h-4" />
+      </button>
+
+      <!-- Icon Centang Hijau Elegan -->
+      <div class="w-16 h-16 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center ring-8 ring-emerald-50/70 shadow-2xs mx-auto mb-3.5">
+        <CheckCircle2 class="w-9 h-9 stroke-[2.5]" />
+      </div>
       
+      <!-- Judul & Keterangan -->
+      <h3 class="text-xl font-bold text-gray-900 tracking-tight">
+        Email Berhasil Dikirimkan!
+      </h3>
+      <p class="text-xs text-gray-500 mt-1 max-w-xs mx-auto leading-relaxed">
+        Pesan undangan resmi telah berhasil diproses dan dikirimkan ke email kandidat:
+      </p>
+
+      <!-- Rincian Pengiriman -->
+      <div class="w-full bg-gray-50/90 rounded-xl border border-gray-200/90 p-4 my-4 text-left text-xs space-y-2.5 shadow-2xs">
+        <div class="flex items-center justify-between pb-2 border-b border-gray-200/70">
+          <span class="text-gray-500 font-medium">Penerima:</span>
+          <span class="font-bold text-gray-900">{{ candidate.full_name }}</span>
+        </div>
+        <div class="flex items-center justify-between pb-2 border-b border-gray-200/70">
+          <span class="text-gray-500 font-medium">Email Tujuan:</span>
+          <span class="font-mono text-emerald-700 font-semibold bg-emerald-50/80 px-2 py-0.5 rounded border border-emerald-200/60">{{ candidate.email }}</span>
+        </div>
+        <div class="flex items-start justify-between pb-2 border-b border-gray-200/70 gap-2">
+          <span class="text-gray-500 font-medium shrink-0">Subjek:</span>
+          <span class="font-medium text-gray-800 text-right line-clamp-2" :title="emailSubject">{{ emailSubject }}</span>
+        </div>
+        <div class="flex items-center justify-between pb-2 border-b border-gray-200/70">
+          <span class="text-gray-500 font-medium">Balas Ke (Reply-To):</span>
+          <span class="font-medium text-gray-700 font-mono text-[11px]">{{ senderEmail }}</span>
+        </div>
+        <div class="flex items-center justify-between pt-0.5">
+          <span class="text-gray-500 font-medium">Status:</span>
+          <span class="inline-flex items-center gap-1.5 text-[11px] font-bold text-emerald-700 bg-emerald-100/80 border border-emerald-200 px-2.5 py-0.5 rounded-full">
+            <MailCheck class="w-3.5 h-3.5 text-emerald-600" />
+            Terkirim &amp; Tercatat di Riwayat
+          </span>
+        </div>
+      </div>
+
+      <!-- Tombol Selesai & Tutup -->
+      <button 
+        type="button"
+        @click="emit('close')"
+        class="w-full py-2.5 px-4 bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 text-white font-bold rounded-xl text-xs shadow-md hover:shadow-lg transition-all flex items-center justify-center space-x-2 cursor-pointer"
+      >
+        <Check class="w-4 h-4 stroke-[2.5]" />
+        <span>Selesai &amp; Tutup</span>
+      </button>
+    </div>
+
+    <!-- ── 2. MODAL FORM PENGIRIMAN (EDITOR & PREVIEW) ── -->
+    <div 
+      v-else
+      class="bg-white rounded-2xl shadow-2xl border border-gray-200 max-w-3xl w-full flex flex-col overflow-hidden animate-in fade-in zoom-in-95 duration-200 max-h-[92vh]"
+    >
       <!-- Header -->
       <div class="px-6 py-4 border-b border-gray-200 bg-gray-50 flex items-center justify-between">
         <div class="flex items-center space-x-3">
@@ -213,66 +281,11 @@ async function handleSendEmail() {
         </button>
       </div>
 
-      <!-- ── SUCCESS SCREEN ── -->
-      <div v-if="isSentSuccess" class="p-8 sm:p-10 text-center flex flex-col items-center justify-center space-y-4 animate-in fade-in zoom-in-95 duration-200">
-        <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center shadow-sm ring-8 ring-emerald-50">
-          <CheckCircle2 class="w-10 h-10 stroke-[2.5]" />
-        </div>
-        
-        <div class="space-y-1">
-          <h3 class="text-lg sm:text-xl font-black text-gray-900">
-            Email Berhasil Dikirimkan!
-          </h3>
-          <p class="text-xs text-gray-500 max-w-md mx-auto leading-relaxed">
-            Pesan undangan resmi telah berhasil diproses dan dikirimkan ke email kandidat:
-          </p>
-        </div>
-
-        <div class="w-full max-w-md bg-gray-50 rounded-xl border border-gray-200 p-4 text-left text-xs space-y-2.5 shadow-2xs">
-          <div class="flex items-center justify-between pb-2 border-b border-gray-200/80">
-            <span class="text-gray-500 font-medium">Penerima:</span>
-            <span class="font-bold text-gray-900">{{ candidate.full_name }}</span>
-          </div>
-          <div class="flex items-center justify-between pb-2 border-b border-gray-200/80">
-            <span class="text-gray-500 font-medium">Email Tujuan:</span>
-            <span class="font-mono text-emerald-700 font-bold">{{ candidate.email }}</span>
-          </div>
-          <div class="flex items-center justify-between pb-2 border-b border-gray-200/80">
-            <span class="text-gray-500 font-medium">Subjek Email:</span>
-            <span class="font-semibold text-gray-800 truncate max-w-[240px]" :title="emailSubject">{{ emailSubject }}</span>
-          </div>
-          <div class="flex items-center justify-between pb-2 border-b border-gray-200/80">
-            <span class="text-gray-500 font-medium">Email Balasan (Reply-To):</span>
-            <span class="font-medium text-gray-700">{{ senderEmail }}</span>
-          </div>
-          <div class="flex items-center justify-between pt-0.5">
-            <span class="text-gray-500 font-medium">Status:</span>
-            <span class="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-700 bg-emerald-100/70 border border-emerald-200 px-2.5 py-0.5 rounded-full">
-              <MailCheck class="w-3.5 h-3.5 text-emerald-600" />
-              Terkirim &amp; Tercatat di Riwayat
-            </span>
-          </div>
-        </div>
-
-        <div class="pt-3 w-full max-w-md">
-          <button 
-            type="button"
-            @click="emit('close')"
-            class="w-full py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl text-xs shadow-md hover:shadow-lg transition-all flex items-center justify-center space-x-2 cursor-pointer"
-          >
-            <Check class="w-4 h-4 stroke-[2.5]" />
-            <span>Selesai &amp; Tutup</span>
-          </button>
-        </div>
+      <!-- Notice Bar -->
+      <div class="bg-blue-50/70 border-b border-blue-100 px-6 py-2.5 flex items-center space-x-2 text-xs text-blue-800">
+        <ShieldCheck class="w-4 h-4 text-blue-600 shrink-0" />
+        <span>Mode Manual Terkendali: Email hanya akan terkirim setelah Anda meninjau dan menekan konfirmasi kirim.</span>
       </div>
-
-      <!-- ── FORM CONTENT (WHEN NOT YET SENT) ── -->
-      <template v-else>
-        <!-- Notice Bar -->
-        <div class="bg-blue-50/70 border-b border-blue-100 px-6 py-2.5 flex items-center space-x-2 text-xs text-blue-800">
-          <ShieldCheck class="w-4 h-4 text-blue-600 shrink-0" />
-          <span>Mode Manual Terkendali: Email hanya akan terkirim setelah Anda meninjau dan menekan konfirmasi kirim.</span>
-        </div>
 
       <!-- Tab Switcher -->
       <div class="flex border-b border-gray-200 px-6 pt-2 bg-white">
@@ -457,7 +470,6 @@ async function handleSendEmail() {
           </button>
         </div>
       </div>
-      </template>
 
     </div>
   </div>
