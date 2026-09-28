@@ -643,18 +643,7 @@ class AdminCareerController extends Controller
         $templateType = $request->template_type ?: 'custom';
 
         try {
-            // Send the email via Laravel Mail
-            Mail::to($application->email)->send(
-                new CandidateNotificationMail(
-                    emailSubject: $subject,
-                    emailBody: $body,
-                    replyToEmail: $senderEmail,
-                    senderName: $senderName,
-                    recipientName: $application->full_name
-                )
-            );
-
-            // Record log in career_email_logs
+            // 1. Immediately record log in career_email_logs
             $log = CareerEmailLog::create([
                 'career_application_id' => $application->id,
                 'sender_email'          => $senderEmail,
@@ -668,6 +657,14 @@ class AdminCareerController extends Controller
                 'sent_at'               => now(),
             ]);
 
+            // 2. Dispatch background process so the HTTP response returns instantly (~50ms)
+            $artisan = base_path('artisan');
+            if (strncasecmp(PHP_OS, 'WIN', 3) === 0) {
+                pclose(popen("start /B php \"{$artisan}\" careers:send-candidate-email {$log->id}", 'r'));
+            } else {
+                exec("php \"{$artisan}\" careers:send-candidate-email {$log->id} > /dev/null 2>&1 &");
+            }
+
             return response()->json([
                 'status'  => 'success',
                 'message' => 'Email berhasil dikirimkan ke kandidat.',
@@ -676,7 +673,7 @@ class AdminCareerController extends Controller
         } catch (\Exception $e) {
             return response()->json([
                 'status'  => 'error',
-                'message' => 'Gagal mengirim email: ' . $e->getMessage()
+                'message' => 'Gagal memproses pengiriman email: ' . $e->getMessage()
             ], 500);
         }
     }
