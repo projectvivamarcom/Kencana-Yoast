@@ -3,6 +3,7 @@ import { ref, watch, computed } from 'vue'
 import { Mail, Send, Eye, Edit3, X, AlertCircle, CheckCircle, ShieldCheck } from 'lucide-vue-next'
 import type { CareerApplication } from '../types/career.types'
 import { careerService } from '../services/career.service'
+import JobDescriptionEditor from './JobDescriptionEditor.vue'
 
 const props = defineProps<{
   isOpen: boolean
@@ -320,15 +321,16 @@ async function handleSendEmail() {
 
           <!-- Message Body Editor -->
           <div>
-            <div class="flex items-center justify-between mb-1">
+            <div class="flex items-center justify-between mb-1.5">
               <label class="font-semibold text-gray-700">Isi Pesan (Bisa Diedit Bebas):</label>
-              <span class="text-[10px] text-gray-400">Silakan sesuaikan tanggal/lokasi di dalam tanda [ ... ]</span>
+              <span class="text-[10px] text-gray-400">Gunakan toolbar untuk format teks tebal, miring, daftar poin, dan tautan.</span>
             </div>
-            <textarea 
+            <JobDescriptionEditor 
               v-model="emailBody"
-              rows="9"
-              class="w-full px-3 py-2 border border-gray-300 rounded-lg text-xs leading-relaxed outline-none focus:ring-2 focus:ring-red-500 font-mono"
-            ></textarea>
+              placeholder="Tuliskan isi pesan atau undangan rekrutmen di sini..."
+              min-height="min-h-[180px]"
+              max-height="max-h-[340px]"
+            />
           </div>
         </div>
 
@@ -348,8 +350,13 @@ async function handleSendEmail() {
                 <div><strong>Balas Ke (Reply-To):</strong> {{ senderEmail || 'hr@kencanaindonesia.co.id' }}</div>
                 <div><strong>Subjek:</strong> {{ emailSubject }}</div>
               </div>
-              <div class="pt-2 text-xs text-gray-800 whitespace-pre-line leading-relaxed font-sans">
-                {{ emailBody }}
+              <div 
+                v-if="emailBody"
+                class="pt-2 text-xs text-gray-800 leading-relaxed font-sans email-preview-content"
+                v-html="emailBody"
+              ></div>
+              <div v-else class="pt-2 text-xs text-gray-400 italic">
+                (Isi pesan masih kosong)
               </div>
             </div>
             <!-- Email Mock Footer -->
@@ -415,4 +422,54 @@ async function handleSendEmail() {
     </div>
   </div>
 </template>
+
+<style scoped>
+.email-preview-content :deep(p) {
+  margin-bottom: 0.75rem;
+}
+.email-preview-content :deep(ul) {
+  list-style-type: disc;
+  padding-left: 1.25rem;
+  margin-top: 0.25rem;
+  margin-bottom: 0.75rem;
+}
+.email-preview-content :deep(ol) {
+  list-style-type: decimal;
+  padding-left: 1.25rem;
+  margin-top: 0.25rem;
+  margin-bottom: 0.75rem;
+}
+.email-preview-content :deep(li) {
+  margin-bottom: 0.25rem;
+}
+.email-preview-content :deep(h3) {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #111827;
+  margin-top: 0.75rem;
+  margin-bottom: 0.35rem;
+}
+.email-preview-content :deep(h4) {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #1f2937;
+  margin-top: 0.5rem;
+  margin-bottom: 0.25rem;
+}
+.email-preview-content :deep(blockquote) {
+  border-left: 3px solid #dc2626;
+  padding-left: 0.75rem;
+  margin: 0.5rem 0;
+  font-style: italic;
+  color: #4b5563;
+}
+.email-preview-content :deep(a) {
+  color: #dc2626;
+  text-decoration: underline;
+}
+.email-preview-content :deep(strong),
+.email-preview-content :deep(b) {
+  font-weight: 700;
+}
+</style>
 
