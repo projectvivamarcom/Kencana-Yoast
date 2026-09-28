@@ -455,8 +455,8 @@ useSeoMeta({
 
           <!-- Main Corporate Headline -->
           <div class="space-y-2">
-            <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-normal leading-[1.25]">
-              Membangun Masa Depan Gemilang Bersama <strong class="font-extrabold text-white">KENCANA</strong>
+            <h1 class="text-3xl sm:text-5xl lg:text-6xl font-normal text-white tracking-normal leading-[1.25]">
+              Membangun Masa Depan Gemilang Bersama <span class="font-normal text-white">KENCANA</span>
             </h1>
             <p class="text-base sm:text-xl lg:text-2xl font-light text-slate-200 leading-relaxed">
               Tumbuh dan berkarya bersama pelopor industri baja ringan berstandar nasional di Indonesia.
