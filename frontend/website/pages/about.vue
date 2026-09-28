@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { Download, FileText } from 'lucide-vue-next'
+import { ref, onMounted, nextTick } from 'vue'
+import { Download, FileText, RotateCcw, Maximize2 } from 'lucide-vue-next'
 
 definePageMeta({
   alias: ['/perusahaan']
@@ -16,7 +17,80 @@ useHead({
     { property: 'og:description', content: 'Distributor bahan bangunan baja ringan terpercaya di Indonesia dengan jaringan cabang luas.' },
     { property: 'og:image', content: '/assets/img/Group-48096996.png' }
   ],
+  script: [
+    {
+      type: 'module',
+      src: 'https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js'
+    }
+  ]
 })
+
+// 3D Red Model Viewer Configuration (Merah Merapi)
+const modelViewerRef = ref<any>(null)
+const isModelLoaded = ref(false)
+
+// Calibrated PBR Metallic Roughness factors for Bold Crimson Red (Merah Merapi)
+const redFactor: [number, number, number, number] = [0.85, 0.08, 0.08, 1.0]
+const redRoughness = 0.35
+const redMetallic = 0.15
+
+const applyRedColorToModel = () => {
+  const mv = modelViewerRef.value
+  if (!mv || !mv.model) return
+  const materials = mv.model.materials || []
+  try {
+    for (const m of materials) {
+      if (m.pbrMetallicRoughness) {
+        if (typeof m.pbrMetallicRoughness.setBaseColorFactor === 'function') {
+          m.pbrMetallicRoughness.setBaseColorFactor(redFactor)
+        }
+        if (typeof m.pbrMetallicRoughness.setRoughnessFactor === 'function') {
+          m.pbrMetallicRoughness.setRoughnessFactor(redRoughness)
+        }
+        if (typeof m.pbrMetallicRoughness.setMetallicFactor === 'function') {
+          m.pbrMetallicRoughness.setMetallicFactor(redMetallic)
+        }
+      }
+    }
+  } catch (e) {
+    console.error('Error applying red color to 3D model:', e)
+  }
+}
+
+const handleModelLoad = () => {
+  isModelLoaded.value = true
+  applyRedColorToModel()
+}
+
+onMounted(() => {
+  nextTick(() => {
+    const mv = modelViewerRef.value
+    if (mv) {
+      mv.addEventListener('load', handleModelLoad)
+      if (mv.model && mv.model.materials) {
+        handleModelLoad()
+      }
+    }
+  })
+})
+
+const toggleFullscreen = () => {
+  const mv = modelViewerRef.value
+  if (!mv) return
+  if (document.fullscreenElement) {
+    document.exitFullscreen().catch(() => {})
+  } else if (mv.requestFullscreen) {
+    mv.requestFullscreen().catch(() => {})
+  }
+}
+
+const resetCamera = () => {
+  const mv = modelViewerRef.value
+  if (mv) {
+    mv.cameraOrbit = '40deg 60deg auto'
+    mv.jumpCameraToGoal?.()
+  }
+}
 
 useSeoMeta({
   title: 'Profil Perusahaan | PT Kencana Maju Bersama - Ahlinya Baja Ringan',
@@ -305,15 +379,51 @@ const keunggulanPillars = [
       </h2>
     </div>
 
-    <!-- Center Product Hero Graphic -->
-    <div class="flex justify-center items-center my-5 sm:my-6 md:my-10">
-      <div class="relative max-w-[640px] w-full px-2 sm:px-4">
-        <img
-          src="/images/general/keunggulan-produk-econine.png"
-          alt="Keunggulan Produk Atap Baja Ringan KENCANA Econine"
-          class="w-full h-auto object-contain mx-auto drop-shadow-[0_20px_35px_rgba(0,0,0,0.15)] hover:scale-105 transition-transform duration-500"
-          loading="lazy"
-        />
+    <!-- Center Product Hero Graphic: 3D Interactive Animated Model (Red Atap Econine) -->
+    <div class="flex justify-center items-center my-4 sm:my-6 md:my-8">
+      <div class="relative max-w-[720px] w-full h-[320px] sm:h-[380px] md:h-[440px] px-2 sm:px-4 flex items-center justify-center">
+        <model-viewer
+          ref="modelViewerRef"
+          src="/assets/roofing-walling/atap/Econine.glb"
+          loading="eager"
+          alt="3D Model Keunggulan Produk Atap Baja Ringan KENCANA Econine"
+          camera-controls
+          auto-rotate
+          auto-rotate-delay="0"
+          rotation-per-second="18deg"
+          shadow-intensity="1.2"
+          shadow-softness="0.8"
+          exposure="1.15"
+          camera-orbit="40deg 60deg auto"
+          min-camera-orbit="auto auto auto"
+          max-camera-orbit="auto auto auto"
+          touch-action="pan-y"
+          interaction-prompt="none"
+          class="w-full h-full bg-transparent focus:outline-none cursor-grab active:cursor-grabbing"
+          style="--poster-color: transparent;"
+        >
+          <!-- Controls: Reset Camera & Fullscreen Button -->
+          <div class="absolute bottom-2.5 right-2.5 sm:bottom-3 sm:right-3 z-10 flex items-center gap-1.5">
+            <button
+              type="button"
+              @click="resetCamera"
+              class="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-white/90 hover:bg-white text-slate-700 hover:text-red-600 shadow-sm hover:shadow border border-slate-200/90 flex items-center justify-center transition-all cursor-pointer focus:outline-none"
+              title="Reset Tampilan 3D"
+              aria-label="Reset Camera Position"
+            >
+              <RotateCcw :size="15" />
+            </button>
+            <button
+              type="button"
+              @click="toggleFullscreen"
+              class="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-white/90 hover:bg-white text-slate-700 hover:text-red-600 shadow-sm hover:shadow border border-slate-200/90 flex items-center justify-center transition-all cursor-pointer focus:outline-none"
+              title="Layar Penuh"
+              aria-label="Toggle Fullscreen"
+            >
+              <Maximize2 :size="16" />
+            </button>
+          </div>
+        </model-viewer>
       </div>
     </div>
 
