@@ -20,18 +20,21 @@ class MemberCareerController extends Controller
         $user = $request->user();
 
         $applications = CareerApplication::with(['jobPosting:id,title,department,location,type'])
-            ->where('user_id', $user->id)
+            ->where(function ($q) use ($user) {
+                $q->where('user_id', $user->id)
+                  ->orWhere('email', $user->email);
+            })
             ->latest()
             ->paginate($request->input('per_page', 20));
 
         $stats = [
-            'total'     => CareerApplication::where('user_id', $user->id)->count(),
-            'pending'   => CareerApplication::where('user_id', $user->id)->where('status', 'pending')->count(),
-            'reviewed'  => CareerApplication::where('user_id', $user->id)->where('status', 'reviewed')->count(),
-            'interview' => CareerApplication::where('user_id', $user->id)->where('status', 'interview')->count(),
-            'offering'  => CareerApplication::where('user_id', $user->id)->where('status', 'offering')->count(),
-            'accepted'  => CareerApplication::where('user_id', $user->id)->where('status', 'accepted')->count(),
-            'rejected'  => CareerApplication::where('user_id', $user->id)->where('status', 'rejected')->count(),
+            'total'     => CareerApplication::where(fn($q) => $q->where('user_id', $user->id)->orWhere('email', $user->email))->count(),
+            'pending'   => CareerApplication::where(fn($q) => $q->where('user_id', $user->id)->orWhere('email', $user->email))->where('status', 'pending')->count(),
+            'reviewed'  => CareerApplication::where(fn($q) => $q->where('user_id', $user->id)->orWhere('email', $user->email))->where('status', 'reviewed')->count(),
+            'interview' => CareerApplication::where(fn($q) => $q->where('user_id', $user->id)->orWhere('email', $user->email))->where('status', 'interview')->count(),
+            'offering'  => CareerApplication::where(fn($q) => $q->where('user_id', $user->id)->orWhere('email', $user->email))->where('status', 'offering')->count(),
+            'accepted'  => CareerApplication::where(fn($q) => $q->where('user_id', $user->id)->orWhere('email', $user->email))->where('status', 'accepted')->count(),
+            'rejected'  => CareerApplication::where(fn($q) => $q->where('user_id', $user->id)->orWhere('email', $user->email))->where('status', 'rejected')->count(),
         ];
 
         return response()->json([
@@ -53,7 +56,10 @@ class MemberCareerController extends Controller
     public function show(Request $request, int $id): JsonResponse
     {
         $application = CareerApplication::with(['jobPosting:id,title,department,location,type,requirements,responsibilities'])
-            ->where('user_id', $request->user()->id)
+            ->where(function ($q) use ($request) {
+                $q->where('user_id', $request->user()->id)
+                  ->orWhere('email', $request->user()->email);
+            })
             ->findOrFail($id);
 
         return response()->json(['status' => 'success', 'data' => $application]);
@@ -132,6 +138,7 @@ class MemberCareerController extends Controller
             'cv_path'           => $careerProfile->additionalInfo?->cv_path,
             'cv_filename'       => $cvFilename,
             'status'            => 'pending',
+            'source'            => 'member',
         ]);
 
         return response()->json([

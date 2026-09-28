@@ -150,6 +150,10 @@ const apiBase = import.meta.env.VITE_LARAVEL_API_BASE_URL || 'http://127.0.0.1:8
 
 function formatStorageUrl(path?: string | null): string {
   if (!path) return ''
+  if (path.includes('/storage/')) {
+    const clean = path.substring(path.indexOf('/storage/')).replace(/^\/?storage\/?/, '')
+    return `${apiBase}/storage/${clean}`
+  }
   if (path.startsWith('http://') || path.startsWith('https://')) return path
   const clean = path.replace(/^\/?storage\/?/, '')
   return `${apiBase}/storage/${clean}`
