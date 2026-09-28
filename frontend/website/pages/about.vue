@@ -27,7 +27,6 @@ useHead({
 
 // 3D Red Model Viewer Configuration (Merah Merapi)
 const modelViewerRef = ref<any>(null)
-const isModelLoaded = ref(false)
 
 // Calibrated PBR Metallic Roughness factors for Bold Crimson Red (Merah Merapi)
 const redFactor: [number, number, number, number] = [0.85, 0.08, 0.08, 1.0]
@@ -35,9 +34,10 @@ const redRoughness = 0.35
 const redMetallic = 0.15
 
 const applyRedColorToModel = () => {
-  const mv = modelViewerRef.value
-  if (!mv || !mv.model) return
+  const mv = modelViewerRef.value || (typeof document !== 'undefined' ? document.querySelector('#keunggulan model-viewer') : null) as any
+  if (!mv || !mv.model) return false
   const materials = mv.model.materials || []
+  if (!materials.length) return false
   try {
     for (const m of materials) {
       if (m.pbrMetallicRoughness) {
@@ -52,30 +52,40 @@ const applyRedColorToModel = () => {
         }
       }
     }
+    return true
   } catch (e) {
     console.error('Error applying red color to 3D model:', e)
+    return false
   }
 }
 
 const handleModelLoad = () => {
-  isModelLoaded.value = true
   applyRedColorToModel()
 }
 
 onMounted(() => {
   nextTick(() => {
-    const mv = modelViewerRef.value
+    applyRedColorToModel()
+    const mv = modelViewerRef.value || document.querySelector('#keunggulan model-viewer')
     if (mv) {
       mv.addEventListener('load', handleModelLoad)
-      if (mv.model && mv.model.materials) {
+      if (mv.model && mv.model.materials?.length) {
         handleModelLoad()
       }
     }
   })
+
+  // Timer retry to guarantee color is applied once model is ready
+  const timer = setInterval(() => {
+    if (applyRedColorToModel()) {
+      clearInterval(timer)
+    }
+  }, 250)
+  setTimeout(() => clearInterval(timer), 8000)
 })
 
 const toggleFullscreen = () => {
-  const mv = modelViewerRef.value
+  const mv = modelViewerRef.value || document.querySelector('#keunggulan model-viewer')
   if (!mv) return
   if (document.fullscreenElement) {
     document.exitFullscreen().catch(() => {})
@@ -85,7 +95,7 @@ const toggleFullscreen = () => {
 }
 
 const resetCamera = () => {
-  const mv = modelViewerRef.value
+  const mv = modelViewerRef.value || document.querySelector('#keunggulan model-viewer')
   if (mv) {
     mv.cameraOrbit = '40deg 60deg auto'
     mv.jumpCameraToGoal?.()
@@ -381,7 +391,7 @@ const keunggulanPillars = [
 
     <!-- Center Product Hero Graphic: 3D Interactive Animated Model (Red Atap Econine) -->
     <div class="flex justify-center items-center my-4 sm:my-6 md:my-8">
-      <div class="relative max-w-[720px] w-full h-[320px] sm:h-[380px] md:h-[440px] px-2 sm:px-4 flex items-center justify-center">
+      <div class="relative max-w-[760px] w-full h-[320px] sm:h-[380px] md:h-[440px] px-2 sm:px-4 flex items-center justify-center">
         <model-viewer
           ref="modelViewerRef"
           src="/assets/roofing-walling/atap/Econine.glb"
@@ -399,6 +409,7 @@ const keunggulanPillars = [
           max-camera-orbit="auto auto auto"
           touch-action="pan-y"
           interaction-prompt="none"
+          @load="handleModelLoad"
           class="w-full h-full bg-transparent focus:outline-none cursor-grab active:cursor-grabbing"
           style="--poster-color: transparent;"
         >
