@@ -27,6 +27,15 @@ export default defineConfig({
                     });
                 }
             },
+            '/storage': {
+                target: 'http://127.0.0.1:8080',
+                changeOrigin: true,
+                configure: function (proxy) {
+                    proxy.on('proxyRes', function (proxyRes) {
+                        proxyRes.headers['access-control-allow-origin'] = '*';
+                    });
+                }
+            },
             '/api-seo': {
                 target: 'http://127.0.0.1:8000',
                 changeOrigin: true,

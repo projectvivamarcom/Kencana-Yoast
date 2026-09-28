@@ -300,8 +300,13 @@ export const useCareerProfile = () => {
 
   const getPhotoUrl = (path?: string | null): string => {
     if (!path) return ''
-    if (path.startsWith('http://') || path.startsWith('https://')) return path
     const base = apiBase.replace(/\/$/, '')
+    // Normalize any local storage path (whether relative or containing legacy/different host/port)
+    if (path.includes('/storage/')) {
+      const relativePath = path.substring(path.indexOf('/storage/'))
+      return `${base}${relativePath}`
+    }
+    if (path.startsWith('http://') || path.startsWith('https://')) return path
     return `${base}${path.startsWith('/') ? '' : '/'}${path}`
   }
 

@@ -22,7 +22,8 @@ import {
   ChevronLeft,
   ChevronRight,
   ChevronsLeft,
-  ChevronsRight
+  ChevronsRight,
+  Sparkles
 } from 'lucide-vue-next'
 import { useCareers } from '~/composables/useCareers'
 
