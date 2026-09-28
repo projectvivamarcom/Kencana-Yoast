@@ -565,6 +565,23 @@ class MemberCareerProfileController extends Controller
             }
         }
 
+        // Decode job_interests if sent as JSON string via FormData
+        if (isset($raw['job_interests'])) {
+            if (is_string($raw['job_interests'])) {
+                $decoded = json_decode($raw['job_interests'], true);
+                $raw['job_interests'] = is_array($decoded) ? $decoded : array_filter(array_map('trim', explode(',', $raw['job_interests'])));
+            }
+        }
+
+        // Sanitize expected_salary if empty string
+        if (isset($raw['expected_salary'])) {
+            if ($raw['expected_salary'] === '' || $raw['expected_salary'] === null) {
+                $raw['expected_salary'] = null;
+            } else {
+                $raw['expected_salary'] = (int) $raw['expected_salary'];
+            }
+        }
+
         $validator = Validator::make($raw, [
             'cv_file'                     => ['nullable', 'file', 'mimes:pdf', 'max:2048'],
             'ijazah_file'                 => ['nullable', 'file', 'mimes:pdf', 'max:2048'],
