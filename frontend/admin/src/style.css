@@ -94,3 +94,10 @@
   background: transparent !important;
   border: none !important;
 }
+.leaflet-popup-content a.kencana-popup-btn,
+.leaflet-popup-content a.kencana-popup-btn span,
+.kencana-popup-btn,
+.kencana-popup-btn span {
+  color: #ffffff !important;
+  text-decoration: none !important;
+}

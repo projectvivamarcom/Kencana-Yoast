@@ -162,7 +162,7 @@ const buildMapPopup = (branch: BranchItem) => {
       <div class="flex items-center gap-2 pt-2 border-t border-slate-100">
         ${
           branch.google_maps_url
-            ? `<a href="${branch.google_maps_url}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 bg-red-600 hover:bg-red-700 text-white text-[11px] font-bold rounded-lg transition-colors">Buka Maps</a>`
+            ? `<a href="${branch.google_maps_url}" target="_blank" rel="noopener noreferrer" class="kencana-popup-btn inline-flex items-center justify-center px-3 py-1.5 bg-[#E3000F] hover:bg-[#B3000B] text-white text-[11px] font-bold rounded-lg transition-colors shadow-2xs" style="color: #ffffff !important; text-decoration: none !important;"><span style="color: #ffffff !important;">Buka Maps</span></a>`
             : ''
         }
       </div>
@@ -1091,6 +1091,13 @@ onUnmounted(() => {
 }
 :deep(.leaflet-popup-content) {
   margin: 8px 12px;
+}
+:deep(.leaflet-popup-content a),
+:deep(.leaflet-popup-content a:hover),
+:deep(.leaflet-popup-content a:visited),
+:deep(.leaflet-popup-content a span) {
+  color: #ffffff !important;
+  text-decoration: none !important;
 }
 </style>
 
