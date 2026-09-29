@@ -69,3 +69,4 @@ class BranchSeeder extends Seeder
         $this->command->info("Berhasil mengimpor {$count} cabang Kencana ke database.");
     }
 }
+

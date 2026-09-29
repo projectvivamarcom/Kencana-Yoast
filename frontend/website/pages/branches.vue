@@ -28,9 +28,6 @@ const {
   fetchLiveBranches
 } = useBranches()
 
-// Fetch live branches from Laravel database during SSR & hydrate on client
-await fetchLiveBranches()
-
 onMounted(() => {
   fetchLiveBranches()
 })

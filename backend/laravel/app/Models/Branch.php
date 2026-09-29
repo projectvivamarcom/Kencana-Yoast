@@ -86,3 +86,4 @@ class Branch extends Model
         });
     }
 }
+
