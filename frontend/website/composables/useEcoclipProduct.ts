@@ -101,8 +101,8 @@ export const useEcoclipProduct = () => {
   const keyMetrics: EcoclipMetric[] = [
     { label: 'Lebar Efektif', value: '690 mm & 1000 mm' },
     { label: 'Tinggi Gelombang', value: '37 mm' },
-    { label: 'Ketebalan', value: '0.30 – 0.50 mm' },
-    { label: 'Panjang Maksimum', value: 'Sesuai pesanan, di atas 14 m bisa ROS' }
+    { label: 'Ketebalan', value: '0.30 | 0.35 | 0.40 | 0.45 | 0.50 mm' },
+    { label: 'Panjang Maksimum', value: '14 M (*>14 M ROS)' }
   ]
 
   // Detailed Specifications (converting Spek-atap1-.png into pure HTML code)
@@ -111,7 +111,8 @@ export const useEcoclipProduct = () => {
     { label: 'Kuat Tarik Baja', value: 'G550 (Tegangan Leleh Min 5500 kg/cm²)', highlight: true },
     { label: 'SNI Material', value: '4096:2007, SNI 8399:2017', highlight: true },
     { label: 'Lapisan Pelindung', value: 'Zinc – Aluminium (55% Al, 43.5% Zn, 1.5% Si)' },
-    { label: 'Panjang Lembaran', value: 'Sesuai pesanan, di atas 14 m bisa ROS' },
+    { label: 'Panjang Max', value: '14 Meter (*>14 M dapat menggunakan Roll On Site / ROS)' },
+    { label: 'Sudut Kemiringan', value: '5° Maksimal 60° (Sudut Sangat Landai Mulai 1°)' },
     { label: 'Tipe Sambungan', value: 'Boltless (Klip Pengunci Tersembunyi / Concealed Fixing)' }
   ]
 
@@ -137,8 +138,8 @@ export const useEcoclipProduct = () => {
     },
     {
       id: 'low-slope-efficiency',
-      badge: 'Drainase Optimal',
-      title: 'Kapasitas Aliran Air Hujan Tinggi',
+      badge: 'Efisiensi Sudut Landai',
+      title: 'Aplikasi Kemiringan Sangat Landai (Mulai 1°)',
       description:
         'Ketinggian rusuk 37 mm mengalirkan debit air hujan deras secara cepat dan lancar tanpa resiko luapan, ideal untuk bangunan berbentang panjang.',
       image: '/assets/roofing-walling/atap/Detail-Produk-Ecoclip-1.png',

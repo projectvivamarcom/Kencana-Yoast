@@ -63,10 +63,10 @@ export const useParaParaProduct = () => {
   ]
 
   const keyMetrics: ParaParaMetric[] = [
-    { label: 'Tinggi Profil', value: '30 mm' },
-    { label: 'Tinggi Sayap', value: '54 mm | 79 mm' },
+    { label: 'Pilihan Lebar x Tinggi', value: '30×54 | 30×79 | 72×24 | 114×24 mm' },
     { label: 'Rentang Ketebalan', value: '0.35 – 0.55 mm' },
-    { label: 'Panjang Profil', value: 'Custom' }
+    { label: 'Panjang Profil', value: 'Sesuai Kebutuhan (Custom)' },
+    { label: 'Dimensi Rangka Hanger', value: '31×35 mm (0.75 mm)' }
   ]
 
   const materialSpecs: ParaParaMaterialSpec[] = [

@@ -41,7 +41,7 @@ export const useGentengToraToraProduct = () => {
   const keyMetrics: RoofingMetric[] = [
     { label: 'Lebar Efektif', value: '800 mm' },
     { label: 'Tinggi Gelombang', value: '15 mm' },
-    { label: 'Tebal Standar', value: '0.25 – 0.40 mm' },
+    { label: 'Tebal Standar', value: '0.25 – 0.50 mm' },
     { label: 'Bahan Material', value: 'Zinium G300/G550' }
   ]
 
@@ -50,12 +50,13 @@ export const useGentengToraToraProduct = () => {
     { label: 'Nama Produk', value: 'Genteng Tora-Tora KENCANA' },
     { label: 'Bahan Baku', value: 'Baja Lapis Zinium (55% Al, 43.5% Zn, 1.5% Si) SNI 4096:2007' },
     { label: 'Finishing Permukaan', value: 'Color Coated Premium / Varian Taburan Pasir' },
-    { label: 'Bentuk Profil', value: 'Profil Cekungan Tora-Tora' },
+    { label: 'Bentuk Profil', value: 'Cekungan Gelombang Ekstra Besar (Deep Wave 25 mm)' },
     { label: 'Lebar Efektif', value: '800 mm' },
-    { label: 'Tinggi Gelombang', value: '15 mm' },
+    { label: 'Tinggi Gelombang', value: '25 mm (Tertinggi di kelasnya)' },
     { label: 'Ukuran Daun', value: '1 Susun (385 x 800 mm) / 2 Susun (770 x 800 mm)' },
-    { label: 'Ketebalan Standar', value: '0.25 – 0.40 mm' },
+    { label: 'Ketebalan Standar', value: '0.25 | 0.30 | 0.35 | 0.40 | 0.50 mm' },
     { label: 'Jarak Reng Rekomendasi', value: '385 mm' },
+    { label: 'Sudut Kemiringan Atap', value: '15° – 60°' },
     { label: 'Bobot Lembaran', value: '± 1.5 – 2.0 kg/lembar (Sangat Ringan, 1/10 Genteng Beton)' },
     { label: 'Sertifikasi & Standar Mutu', value: 'SNI 4096:2007, BjLAS AZ100 Resmi Kencana' }
   ]

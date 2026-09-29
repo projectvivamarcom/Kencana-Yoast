@@ -40,8 +40,8 @@ export const useGentengKlasikProduct = () => {
   // Key metrics 4-column bar
   const keyMetrics: RoofingMetric[] = [
     { label: 'Lebar Efektif', value: '800 mm' },
-    { label: 'Tinggi Gelombang', value: '25 mm' },
-    { label: 'Tebal Standar', value: '0.25 – 0.40 mm' },
+    { label: 'Tinggi Gelombang', value: '15 mm' },
+    { label: 'Tebal Standar', value: '0.25 – 0.50 mm' },
     { label: 'Bahan Material', value: 'Zinium G300/G550' }
   ]
 
@@ -52,10 +52,11 @@ export const useGentengKlasikProduct = () => {
     { label: 'Finishing Permukaan', value: 'Color Coated Premium / Zinium Galvalume' },
     { label: 'Bentuk Profil', value: 'Gelombang Tradisional Klasik Timeless' },
     { label: 'Lebar Efektif', value: '800 mm' },
-    { label: 'Tinggi Gelombang', value: '25 mm' },
+    { label: 'Tinggi Gelombang', value: '15 mm' },
     { label: 'Ukuran Daun', value: '1 Susun (385 x 800 mm) / 2 Susun (770 x 800 mm)' },
-    { label: 'Ketebalan Standar', value: '0.25 – 0.40 mm' },
+    { label: 'Ketebalan Standar', value: '0.25 | 0.30 | 0.35 | 0.40 | 0.50 mm' },
     { label: 'Jarak Reng Rekomendasi', value: '385 mm' },
+    { label: 'Sudut Kemiringan Atap', value: '15° – 60°' },
     { label: 'Bobot Lembaran', value: '± 1.4 – 1.8 kg/lembar (Ringan, 1/10 Bobot Genteng Beton)' },
     { label: 'Sertifikasi & Standar Mutu', value: 'SNI 4096:2007, BjLAS AZ100 Resmi Kencana' }
   ]
@@ -134,14 +135,14 @@ export const useGentengKlasikProduct = () => {
       name: 'Genteng Klasik 1 Susun (1x4 Daun)',
       code: 'KLASIK-1S-800',
       lebarEfektif: '800 mm',
-      tinggiGelombang: '25 mm',
+      tinggiGelombang: '15 mm',
       aplikasi: '385 x 800 mm — Fleksibel untuk bidang atap bersudut bervariasi, perumahan, atap teras, dan kanopi.'
     },
     {
       name: 'Genteng Klasik 2 Susun (2x4 Daun)',
       code: 'KLASIK-2S-800',
       lebarEfektif: '800 mm',
-      tinggiGelombang: '25 mm',
+      tinggiGelombang: '15 mm',
       aplikasi: '770 x 800 mm — Ukuran standar terfavorit untuk atap hunian utama, meminimalkan sambungan lembaran dan mempercepat pemasangan.'
     }
   ]

@@ -54,7 +54,7 @@ export const useNokBulatProduct = () => {
     { label: 'Lebar Profil', value: '210 mm' },
     { label: 'Tinggi Lengkung', value: '90 mm' },
     { label: 'Panjang Efektif', value: '0.90 Meter (90 cm)' },
-    { label: 'Pilihan Ketebalan', value: '0.25 – 0.40 mm' },
+    { label: 'Pilihan Ketebalan', value: '0.25 | 0.30 | 0.35 | 0.40 | 0.45 | 0.50 mm' },
     { label: 'Bentuk Geometri', value: 'Setengah Lingkaran Aerodinamis (Half Round)' },
     { label: 'Aplikasi Atap', value: 'Atap Genteng Metal, Atap Spandek, dan Atap Hunian Mewah' },
     { label: 'Sertifikasi Mutu', value: 'SNI 4096:2007 & SNI 8399:2017' }

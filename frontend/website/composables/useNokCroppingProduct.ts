@@ -54,7 +54,7 @@ export const useNokCroppingProduct = () => {
     { label: 'Lebar Profil', value: '385 mm' },
     { label: 'Tinggi Profil', value: '105 mm' },
     { label: 'Panjang Standar', value: '6 Meter (Tersedia opsi panjang custom)' },
-    { label: 'Pilihan Ketebalan', value: '0.25 – 0.35 mm' },
+    { label: 'Pilihan Ketebalan', value: '0.25 | 0.30 | 0.35 | 0.40 | 0.45 | 0.50 mm' },
     { label: 'Fungsi Utama', value: 'Penutup celah bubungan puncak atap berprofil gelombang cropping' },
     { label: 'Kompatibilitas Atap', value: 'Atap Ecospan, KR-3, KR-5, Trimlock, dan Atap Galvalum Kencana' },
     { label: 'Sertifikasi Mutu', value: 'SNI 4096:2007, Standar Kualitas Kencana Resmi' }

@@ -79,10 +79,10 @@ export const useKanalCProduct = () => {
 
   // Top 4-Column Dimension Metrics Bar matching live website Screenshot 5 exactly
   const dimensionMetrics = [
-    { label: 'Lebar Efektif', value: 'C75 / C80' },
-    { label: 'Panjang', value: '6 m' },
-    { label: 'Ketebalan', value: '0.45 – 1.00 mm' },
-    { label: 'Material', value: 'G550 SNI' }
+    { label: 'Lebar Efektif', value: '30 cm' },
+    { label: 'Tinggi', value: '28 cm' },
+    { label: 'Panjang', value: '6 M' },
+    { label: 'Ketebalan', value: '0.45 | 0.50 | 0.55 | 0.60 | 0.65 | 0.70 | 0.75 | 0.80 | 0.85 | 1.00 mm' }
   ]
 
   // Key core specs matching right column in Screenshot 5

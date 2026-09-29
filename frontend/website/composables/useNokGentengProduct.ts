@@ -41,7 +41,7 @@ export const useNokGentengProduct = () => {
   const keyMetrics: RoofingMetric[] = [
     { label: 'Lebar Profil', value: '230 mm' },
     { label: 'Panjang Standar', value: '3 Meter' },
-    { label: 'Tebal Standar', value: '0.25 – 0.40 mm' },
+    { label: 'Tebal Standar', value: '0.25 – 0.50 mm' },
     { label: 'Bahan Material', value: 'Zinium G300/G550' }
   ]
 
@@ -54,7 +54,7 @@ export const useNokGentengProduct = () => {
     { label: 'Lebar Profil', value: '230 mm' },
     { label: 'Tinggi Sayap & Puncak', value: '30 mm (Sayap) / 97 mm (Sisi Miring)' },
     { label: 'Panjang Standar', value: '3 Meter' },
-    { label: 'Pilihan Ketebalan', value: '0.25 – 0.40 mm' },
+    { label: 'Pilihan Ketebalan', value: '0.25 | 0.30 | 0.35 | 0.40 | 0.45 | 0.50 mm' },
     { label: 'Fungsi Utama', value: 'Penutup puncak bubungan dan jurai luar pada atap genteng metal' },
     { label: 'Kompatibilitas Genteng', value: 'Genteng Klasik, Genteng Cakra, Genteng Rocky, Genteng Tora-Tora' },
     { label: 'Sertifikasi Mutu', value: 'SNI 4096:2007 & SNI 8399:2017' }

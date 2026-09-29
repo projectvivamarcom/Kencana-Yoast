@@ -88,38 +88,37 @@ export const useShadowLineProduct = () => {
 
   // Bottom 4-Column Key Metrics Bar matching Image 2
   const keyMetrics: RoofingMetric[] = [
-    { label: 'Lebar', value: '25 mm + 10 mm' },
-    { label: 'Tinggi Lekukan', value: '10 mm' },
-    { label: 'Panjang', value: '3 m' },
-    { label: 'Ketebalan', value: '0.35 – 0.50 mm' }
+    { label: 'Celah Tali Air', value: '10 × 10 mm' },
+    { label: 'Panjang Standar', value: '3.00 Meter' },
+    { label: 'Pilihan Tebal', value: '0.35 – 0.50 mm' },
+    { label: 'Bentuk Penampang', value: 'Profil Z Presisi' }
   ]
 
   // Compact 4-Row Specifications matching Image 2 Parameter box
   const compactSpecs = [
     { label: 'Lapisan Pelindung', value: 'Zinc – Aluminium (55% Al, 43.5% Zn, 1.5% Si)' },
-    { label: 'Dimensi Celah', value: '10 mm (Efek Bayangan Melayang)' },
-    { label: 'Panjang Standar', value: '3 m' },
-    { label: 'Fungsi Arsitektural', value: 'Menciptakan celah antara plafon dan dinding', isHighlight: true }
+    { label: 'Dimensi Celah', value: '10 mm × 10 mm (Efek Bayangan Melayang)' },
+    { label: 'Panjang Standar', value: '3.00 Meter (*Custom potongan tersedia)' },
+    { label: 'Fungsi Arsitektural', value: 'Mencegah Retak Sudut Perimeter Dinding', isHighlight: true }
   ]
 
   const coreSpecs = [
     { label: 'Material', value: 'Zinium G550', sub: 'Tegangan leleh minimum 5500 kg/cm²' },
     { label: 'SNI Material', value: '4096:2007 & SNI 8399:2017' },
-    { label: 'Panjang', value: '3 m' },
-    { label: 'Ketebalan', value: '0.35 – 0.50 mm' }
+    { label: 'Panjang Standar', value: '3.00 Meter' },
+    { label: 'Lapisan Pelindung', value: 'Zinc – Aluminium' }
   ]
 
   const specDetails: RoofingSpecDetail[] = [
     { label: 'Nama Produk', value: 'Shadow Line KENCANA' },
-    { label: 'Kategori Produk', value: 'Struktural / Rangka Plafon / Aksesori Plafon' },
+    { label: 'Kategori Produk', value: 'Struktural / Rangka Plafon / Shadow Line Z Profile' },
     { label: 'Bahan Baku', value: 'Baja Lapis Zinium G550 Berkekuatan Tarik Tinggi' },
     { label: 'SNI Material', value: 'SNI 4096:2007 / SNI 8399:2017' },
     { label: 'Lapisan Pelindung', value: 'Aluminium-Zinc (55% Al, 43.5% Zn, 1.5% Si)' },
-    { label: 'Dimensi Lebar', value: '25 mm + 10 mm (Lekukan ke atas)' },
-    { label: 'Tinggi Lekukan', value: '10 mm (Celah 1 cm)' },
-    { label: 'Panjang Standar', value: '3 m' },
-    { label: 'Ketebalan', value: '0.35 – 0.50 mm' },
-    { label: 'Fungsi', value: 'Menciptakan celah antara plafon dan dinding serta menyamarkan dinding tidak rata' },
+    { label: 'Dimensi Penampang', value: 'Profil Z (Celah Tali Air 10 mm x 10 mm)' },
+    { label: 'Panjang Standar', value: '3.00 Meter' },
+    { label: 'Pilihan Ketebalan', value: '0.35 mm | 0.40 mm | 0.45 mm | 0.50 mm' },
+    { label: 'Aplikasi Pemasangan', value: 'Perimeter keliling tepi dinding untuk gypsum / board' },
     { label: 'Sifat Material', value: 'Anti rayap, anti lapuk, tahan api, tidak memuai/susut' }
   ]
 

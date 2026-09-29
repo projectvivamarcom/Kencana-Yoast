@@ -39,21 +39,21 @@ export const useAtapLengkungProduct = () => {
 
   // Key metrics 4-column bar (pure HTML code)
   const keyMetrics: RoofingMetric[] = [
-    { label: 'Lebar Efektif', value: '750 mm' },
-    { label: 'Panjang Standar', value: '1 Meter' },
-    { label: 'Tebal Standar', value: '0.25 – 0.35 mm' },
+    { label: 'Lebar Efektif', value: '750 & 1.000 mm' },
+    { label: 'Radius Lengkung', value: 'Kustom (R Min 300 mm)' },
+    { label: 'Tebal Standar', value: '0.30 – 0.50 mm' },
     { label: 'Bahan Material', value: 'Zinium G550' }
   ]
 
   // Parameter specifications (pure HTML table)
   const specDetails: RoofingSpecDetail[] = [
-    { label: 'Nama Produk', value: 'Atap Lengkung KENCANA' },
+    { label: 'Nama Produk', value: 'Atap Lengkung KENCANA (Crimp Curved)' },
     { label: 'Bahan Material', value: 'Baja Lapis Seng Aluminium Zinium SNI 4096:2007' },
-    { label: 'Bentuk Profil', value: 'Model Atap Melengkung (Crimp Curve)' },
-    { label: 'Lebar Efektif', value: '750 mm' },
-    { label: 'Dimensi Standar', value: 'Sisi Horizontal 500 mm, Lengkung 300 mm (15 crimp), Vertikal 200 mm' },
-    { label: 'Ketebalan Lembaran', value: '0.25 mm – 0.35 mm (BMT / TCT)' },
-    { label: 'Panjang Lembaran', value: '1 Meter' },
+    { label: 'Bentuk Profil', value: 'Trapesium Crimp Curve Lengkung Presisi Pabrikasi' },
+    { label: 'Lebar Efektif', value: '750 mm & 1.000 mm' },
+    { label: 'Radius Lengkungan', value: 'Kustom Disesuaikan dengan Gambar Kerja Struktur' },
+    { label: 'Ketebalan Lembaran', value: '0.30 mm – 0.50 mm (BMT / TCT)' },
+    { label: 'Kemiringan Atap', value: 'Fleksibel untuk Kubah, Kanopi, dan Pelengkung' },
     { label: 'Kuat Tarik Baja', value: 'G550 (≥ 550 MPa, High Tensile)' },
     { label: 'Standar Mutu', value: 'SNI 4096:2007, SNI 8399:2017' }
   ]

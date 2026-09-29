@@ -41,7 +41,7 @@ export const useEcosnapProduct = () => {
   const keyMetrics: RoofingMetric[] = [
     { label: 'Lebar Efektif', value: '445 mm' },
     { label: 'Tinggi Gelombang', value: '40 mm' },
-    { label: 'Tebal Standar', value: '0.35 – 0.50 mm' },
+    { label: 'Tebal Standar', value: '0.25 – 0.50 mm' },
     { label: 'Bahan Material', value: 'Zinium G550' }
   ]
 
@@ -50,10 +50,11 @@ export const useEcosnapProduct = () => {
     { label: 'Nama Produk', value: 'Ecosnap-445 (Fixing Snap) KENCANA' },
     { label: 'Bahan Material', value: 'Baja Lapis Seng Aluminium Zinium SNI 4096:2007' },
     { label: 'Tipe Sambungan', value: 'Snap-Lock Interlocking (Klip Tersembunyi Bebas Sekrup)' },
-    { label: 'Lebar Efektif', value: '445 mm' },
-    { label: 'Tinggi Gelombang', value: '40 mm' },
-    { label: 'Ketebalan Lembaran', value: '0.35 mm – 0.50 mm (BMT / TCT)' },
-    { label: 'Panjang Lembaran', value: 'Sesuai pesanan, di atas 14 m bisa ROS' },
+    { label: 'Lebar Efektif', value: '445 mm (Kompak Di Bawah 0.5 Meter)' },
+    { label: 'Tinggi Gelombang', value: '40 mm (Standing Seam Profile)' },
+    { label: 'Ketebalan Lembaran', value: '0.25 mm – 0.50 mm (BMT / TCT)' },
+    { label: 'Panjang Lembaran', value: 'Custom Sesuai Kebutuhan Lapangan (Tanpa Sambungan)' },
+    { label: 'Kemiringan Minimum', value: '2° (Sudut Landai)' },
     { label: 'Kuat Tarik Baja', value: 'G550 (≥ 550 MPa, High Tensile)' },
     { label: 'Standar Mutu', value: 'SNI 4096:2007, SNI 8399:2017' }
   ]

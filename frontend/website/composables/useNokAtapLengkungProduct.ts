@@ -41,7 +41,7 @@ export const useNokAtapLengkungProduct = () => {
   const keyMetrics: RoofingMetric[] = [
     { label: 'Lebar Profil', value: '520 mm' },
     { label: 'Panjang Efektif', value: '0.55 Meter' },
-    { label: 'Tebal Standar', value: '0.25 – 0.35 mm' },
+    { label: 'Tebal Standar', value: '0.25 – 0.50 mm' },
     { label: 'Bahan Material', value: 'Zinium G300/G550' }
   ]
 
@@ -54,7 +54,7 @@ export const useNokAtapLengkungProduct = () => {
     { label: 'Lebar Profil Total', value: '520 mm' },
     { label: 'Dimensi Pembagian', value: 'Sayap Kiri 175 mm, Lekuk Tengah 200 mm, Sayap Kanan 175 mm' },
     { label: 'Panjang Standar', value: '0.55 Meter (55 cm)' },
-    { label: 'Pilihan Ketebalan', value: '0.25 – 0.35 mm' },
+    { label: 'Pilihan Ketebalan', value: '0.25 | 0.30 | 0.35 | 0.40 | 0.45 | 0.50 mm' },
     { label: 'Bentuk Geometri', value: 'Lengkung Crimping Khusus Atap Melengkung' },
     { label: 'Aplikasi Atap', value: 'Atap Lengkung Kencana, Kanopi Curved, Kubah, Fasilitas Olahraga' },
     { label: 'Sertifikasi Mutu', value: 'SNI 4096:2007 & SNI 8399:2017' }

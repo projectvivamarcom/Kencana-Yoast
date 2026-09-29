@@ -40,8 +40,8 @@ export const useLengkungFloraProduct = () => {
   // Key metrics 4-column bar (pure HTML code)
   const keyMetrics: RoofingMetric[] = [
     { label: 'Lebar Efektif', value: '750 mm' },
-    { label: 'Tinggi Profil', value: '20 mm' },
-    { label: 'Tebal Standar', value: '0.25 – 0.35 mm' },
+    { label: 'Tinggi Profil', value: '20 mm (Motif Bunga)' },
+    { label: 'Tebal Standar', value: '0.25 – 0.40 mm' },
     { label: 'Bahan Material', value: 'Zinium G550' }
   ]
 
@@ -49,11 +49,11 @@ export const useLengkungFloraProduct = () => {
   const specDetails: RoofingSpecDetail[] = [
     { label: 'Nama Produk', value: 'Lengkung Flora KENCANA' },
     { label: 'Bahan Material', value: 'Baja Lapis Seng Aluminium Zinium SNI 4096:2007' },
-    { label: 'Bentuk Profil', value: 'Motif Lengkung Flora' },
+    { label: 'Bentuk Profil', value: 'Motif Bunga Arsitektural Lengkung Elegan' },
     { label: 'Lebar Efektif', value: '750 mm' },
     { label: 'Tinggi Profil', value: '20 mm' },
-    { label: 'Ketebalan Lembaran', value: '0.25 mm – 0.35 mm (BMT / TCT)' },
-    { label: 'Panjang Standar', value: '1 Meter (Dimensi: Sisi Horizontal 500 mm, Lengkung 300 mm 15 crimp, Vertikal 200 mm)' },
+    { label: 'Ketebalan Lembaran', value: '0.25 mm – 0.40 mm (BMT / TCT)' },
+    { label: 'Kemiringan Minimum', value: '5°' },
     { label: 'Kuat Tarik Baja', value: 'G550 (≥ 550 MPa, High Tensile)' },
     { label: 'Standar Mutu', value: 'SNI 4096:2007, SNI 8399:2017' }
   ]

@@ -100,34 +100,36 @@ export const useWireMeshProduct = () => {
   const keyMetrics: RoofingMetric[] = [
     { label: 'Lebar Efektif', value: '-' },
     { label: 'Tinggi', value: '-' },
-    { label: 'Panjang', value: 'Lembar / Roll' },
-    { label: 'Diameter', value: '4 | 5 | 6 | 7 | 9 | 11 mm' }
+    { label: 'Panjang', value: '-' },
+    { label: 'Diameter', value: '4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12' }
   ]
 
   // Compact 4-Row Specifications matching Image 2 Parameter box & WordPress
   const compactSpecs = [
-    { label: 'Kualitas Mutu', value: 'U-50 (Tegangan Batas 5.000 kg/cm²)' },
-    { label: 'Standar Mutu', value: 'SNI Resmi, Toleransi 0,1 mm' },
-    { label: 'Fungsi Utama', value: 'Tulangan untuk Beton / Cor (Concrete)', isHighlight: true },
-    { label: 'Pilihan Diameter', value: '4 | 5 | 6 | 7 | 9 | 11 mm' }
+    { label: 'Material', value: 'Zinium G550' },
+    { label: 'SNI Material', value: '4096:2007' },
+    { label: 'Fungsi Utama', value: 'Tulangan Beton / Cor (Concrete)', isHighlight: true },
+    { label: 'Pilihan Diameter', value: '4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12' }
   ]
 
   const coreSpecs = [
-    { label: 'Kualitas Mutu', value: 'U-50', sub: 'SNI Resmi' },
-    { label: 'Toleransi', value: '0,1 mm' },
+    { label: 'Material', value: 'Zinium G550', sub: 'Baja Mutu Tinggi KENCANA' },
+    { label: 'SNI Material', value: '4096:2007' },
     { label: 'Fungsi', value: 'Tulangan untuk Beton / Cor (Concrete)' },
-    { label: 'Diameter', value: '4 | 5 | 6 | 7 | 9 | 11 mm' }
+    { label: 'Diameter', value: '4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12' }
   ]
 
   const specDetails: RoofingSpecDetail[] = [
     { label: 'Nama Produk', value: 'Wire Mesh KENCANA' },
     { label: 'Kategori Produk', value: 'Struktural / Struktural Decking / Wire Mesh' },
-    { label: 'Kualitas Mutu', value: 'U-50 (Tegangan batas 5.000 kg/cm²)' },
-    { label: 'Kekuatan Las', value: 'Tegangan geser kampuh las minimal 2.500 kg/cm²' },
-    { label: 'Toleransi Dimensi', value: 'Toleransi 0,1 mm' },
-    { label: 'Pilihan Diameter', value: '4 | 5 | 6 | 7 | 9 | 11 mm' },
-    { label: 'Bentuk Pasokan', value: 'Lembaran maupun Roll (Ukuran khusus sesuai permintaan)' },
-    { label: 'Aplikasi Proyek', value: 'Tulangan untuk Beton / Cor (Concrete)' }
+    { label: 'Material', value: 'Zinium G550' },
+    { label: 'SNI Material', value: '4096:2007' },
+    { label: 'Standar Fabrikasi', value: 'SNI 07-0663-1995 (Jaring Kawat Baja Las)' },
+    { label: 'Pilihan Diameter', value: '4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12' },
+    { label: 'Ukuran Lembaran', value: '2.10 Meter × 5.40 Meter' },
+    { label: 'Ukuran Gulungan (Roll)', value: '2.10 Meter × 54.00 Meter' },
+    { label: 'Jarak Spasi Jaring', value: '150 mm × 150 mm (Las Elektrik Otomatis)' },
+    { label: 'Aplikasi Proyek', value: 'Tulangan untuk Beton / Cor (Concrete), pelat lantai floordeck, jalan, saluran air' }
   ]
 
   // 8 pure-code Features matching WordPress live content & Gambar 2

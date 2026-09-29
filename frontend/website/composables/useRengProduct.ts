@@ -43,7 +43,7 @@ export const useRengProduct = () => {
     { label: 'Lebar Efektif', value: '30 mm' },
     { label: 'Tinggi', value: '28 mm' },
     { label: 'Panjang', value: '6 M' },
-    { label: 'Ketebalan', value: '0.35 – 0.50 mm' }
+    { label: 'Ketebalan', value: '0.40 | 0.45 | 0.50 mm' }
   ]
 
   // Parameter specifications table
@@ -55,7 +55,7 @@ export const useRengProduct = () => {
     { label: 'Lapisan Pelindung (Coating)', value: 'AZ 100 / AZ 150 (Tahan Korosi & Iklim Tropis)' },
     { label: 'Panjang Standar', value: '6.00 Meter' },
     { label: 'Varian Profil', value: 'TH 25 (T:25mm), TH 30 (T:30mm), TH 45 (T:45mm)' },
-    { label: 'Pilihan Ketebalan', value: '0.35 – 0.50 mm (#TidakTipuTipu)' },
+    { label: 'Pilihan Ketebalan', value: '0.40 mm | 0.45 mm | 0.50 mm (#TidakTipuTipu)' },
     { label: 'Bentuk Penampang', value: 'Top Hat / Trapesium Asimetris dengan Bibir Pengaku Kunci' },
     { label: 'Fungsi Utama', value: 'Profil dudukan dan kuncian genteng metal, keramik, beton, dan tanah liat' },
     { label: 'Kompatibilitas Kasau', value: 'Kanal C75, Kanal C80, dan Rangka Baja Ringan KENCANA' }
