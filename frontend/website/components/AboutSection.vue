@@ -335,31 +335,31 @@ const pillars = [
   }
 }
 
-/* Accessibility: Support for reduced motion (gentle micro-drift without aggressive rotation) */
+/* Accessibility: Support for reduced motion (subtle, gentle floating without aggressive motion) */
 @media (prefers-reduced-motion: reduce) {
   .floating-product-left {
-    animation: floatLeftReduced 8s ease-in-out infinite alternate !important;
+    animation: floatLeftReduced 5.5s ease-in-out infinite alternate !important;
   }
   .floating-product-right {
-    animation: floatRightReduced 9s ease-in-out 1s infinite alternate !important;
+    animation: floatRightReduced 6.5s ease-in-out 0.8s infinite alternate !important;
   }
 }
 
 @keyframes floatLeftReduced {
   from {
-    transform: translate3d(0, 0, 0);
+    transform: translate3d(0, 0, 0) rotate(0deg);
   }
   to {
-    transform: translate3d(0, -8px, 0);
+    transform: translate3d(0, -12px, 0) rotate(-1.8deg);
   }
 }
 
 @keyframes floatRightReduced {
   from {
-    transform: translate3d(0, 0, 0);
+    transform: translate3d(0, 0, 0) rotate(0deg);
   }
   to {
-    transform: translate3d(0, 8px, 0);
+    transform: translate3d(0, 12px, 0) rotate(1.8deg);
   }
 }
 </style>
