@@ -16,6 +16,7 @@ import Media from '../pages/Media/Media.vue'
 import SeoAudit from '../pages/SEO/SeoAudit.vue'
 import Settings from '../pages/Settings/Settings.vue'
 import Estimations from '../pages/Estimations/Index.vue'
+import Branches from '../pages/Branches/Branches.vue'
 
 const routes = [
   {
@@ -75,6 +76,12 @@ const routes = [
     name: 'Careers',
     component: Careers,
     meta: { requiresAuth: true, permission: 'careers.view', title: 'Lowongan Karir ‹ Kencana Admin' }
+  },
+  {
+    path: '/branches',
+    name: 'Branches',
+    component: Branches,
+    meta: { requiresAuth: true, permission: 'branches.view', title: 'Jaringan Cabang & Depo ‹ Kencana Admin' }
   },
   {
     path: '/estimations',
