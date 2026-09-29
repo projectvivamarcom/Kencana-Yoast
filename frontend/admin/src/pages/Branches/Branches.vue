@@ -24,6 +24,8 @@ import {
   Globe2,
   ShieldCheck,
   CheckCircle2,
+  Maximize2,
+  Minimize2,
   X
 } from 'lucide-vue-next'
 import { branchService, type BranchItem, type BranchStats } from '../../services/branchService'
@@ -34,8 +36,10 @@ import BranchModal from './components/BranchModal.vue'
 import L from 'leaflet'
 import 'leaflet/dist/leaflet.css'
 
-// View mode: 'split' (both Map & Table), 'table' (Table only), or 'map' (Map only)
-const viewMode = ref<'split' | 'table' | 'map'>('split')
+// Map View Options
+const isMapExpanded = ref(false)
+const selectedBranchId = ref<number | null>(null)
+const markersMap = new Map<number, L.Marker>()
 
 // State
 const branches = ref<BranchItem[]>([])
@@ -172,14 +176,11 @@ const initOverviewMap = () => {
     overviewMap = L.map(overviewMapEl.value, {
       center: [-2.5489, 118.0149], // Indonesia Center
       zoom: 5,
-      zoomControl: true,
-      scrollWheelZoom: true
+      zoomControl: true
     })
 
-    // OpenStreetMap standard tile layer (100% free, no API key required)
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
-      maxZoom: 19
+      attribution: '&copy; OpenStreetMap contributors'
     }).addTo(overviewMap)
 
     overviewLayer = L.layerGroup().addTo(overviewMap)
@@ -191,6 +192,7 @@ const initOverviewMap = () => {
 const renderOverviewMarkers = () => {
   if (!overviewMap || !overviewLayer) return
   overviewLayer.clearLayers()
+  markersMap.clear()
 
   const listToRender = allBranches.value.filter((b) => {
     if (selectedRegion.value !== 'Semua' && b.region !== selectedRegion.value) return false
@@ -219,17 +221,22 @@ const renderOverviewMarkers = () => {
     latlngs.push([lat, lng])
 
     const marker = L.marker([lat, lng], {
-      icon: createMapPinIcon(false, branch.is_headquarters)
+      icon: createMapPinIcon(selectedBranchId.value === branch.id, branch.is_headquarters)
     })
 
     marker.bindPopup(buildMapPopup(branch))
+    marker.on('click', () => {
+      selectedBranchId.value = branch.id
+    })
+
+    markersMap.set(branch.id, marker)
     overviewLayer!.addLayer(marker)
   })
 
   if (latlngs.length > 0) {
     try {
       const bounds = L.latLngBounds(latlngs)
-      overviewMap.fitBounds(bounds, { padding: [50, 50], maxZoom: 14 })
+      overviewMap.fitBounds(bounds, { padding: [40, 40], maxZoom: 14 })
     } catch (e) {
       console.warn('fitBounds error:', e)
     }
@@ -239,6 +246,59 @@ const renderOverviewMarkers = () => {
     overviewMap?.invalidateSize()
   }, 200)
 }
+
+// Map resize animation helper
+const onMapResizeToggle = () => {
+  setTimeout(() => {
+    overviewMap?.invalidateSize()
+  }, 350)
+}
+
+// Focus and Fly to branch on map from table row
+const focusBranchOnMap = (branch: BranchItem) => {
+  if (!branch.latitude || !branch.longitude) {
+    showToast('info', `Cabang ${branch.name} belum memiliki titik koordinat GPS.`)
+    return
+  }
+  const lat = Number(branch.latitude)
+  const lng = Number(branch.longitude)
+  if (isNaN(lat) || isNaN(lng)) return
+
+  selectedBranchId.value = branch.id
+
+  if (overviewMapEl.value) {
+    overviewMapEl.value.scrollIntoView({ behavior: 'smooth', block: 'center' })
+  }
+
+  if (overviewMap) {
+    overviewMap.flyTo([lat, lng], 15, { duration: 1.2 })
+    const marker = markersMap.get(branch.id)
+    if (marker) {
+      setTimeout(() => {
+        marker.openPopup()
+      }, 700)
+    }
+  }
+}
+
+// Filtered branches count for badge
+const filteredBranchesCount = computed(() => {
+  return allBranches.value.filter((b) => {
+    if (selectedRegion.value !== 'Semua' && b.region !== selectedRegion.value) return false
+    if (selectedType.value !== 'Semua' && b.type !== selectedType.value) return false
+    if (selectedStatus.value === 'active' && !b.is_active) return false
+    if (selectedStatus.value === 'inactive' && b.is_active) return false
+    if (searchQuery.value) {
+      const q = searchQuery.value.toLowerCase()
+      return (
+        b.name.toLowerCase().includes(q) ||
+        b.city.toLowerCase().includes(q) ||
+        b.address.toLowerCase().includes(q)
+      )
+    }
+    return true
+  }).length
+})
 
 // Reset Map to Indonesia Full View
 const resetMapView = () => {
@@ -274,10 +334,8 @@ const fetchAllBranches = async () => {
   try {
     const res = await branchService.getBranches({ all: true })
     allBranches.value = res.data || []
-    if (viewMode.value !== 'table') {
-      nextTick(() => {
-        initOverviewMap()
-      })
+    if (overviewMap) {
+      renderOverviewMarkers()
     }
   } catch (error) {
     console.error('Failed to load all branches for map:', error)
@@ -300,58 +358,15 @@ watch(searchQuery, () => {
   searchTimeout = setTimeout(() => {
     currentPage.value = 1
     fetchBranches()
-    if (viewMode.value !== 'table') {
-      renderOverviewMarkers()
-    }
+    renderOverviewMarkers()
   }, 350)
 })
 
 watch([selectedRegion, selectedType, selectedStatus], () => {
   currentPage.value = 1
   fetchBranches()
-  if (viewMode.value !== 'table') {
-    renderOverviewMarkers()
-  }
+  renderOverviewMarkers()
 })
-
-watch(viewMode, (mode) => {
-  if (mode !== 'table') {
-    nextTick(() => {
-      initOverviewMap()
-      setTimeout(() => {
-        overviewMap?.invalidateSize()
-      }, 150)
-    })
-  }
-})
-
-const focusBranchOnMap = (branch: BranchItem) => {
-  if (viewMode.value === 'table') {
-    viewMode.value = 'split'
-  }
-  nextTick(() => {
-    if (!overviewMap) {
-      initOverviewMap()
-    }
-    if (overviewMap && branch.latitude && branch.longitude) {
-      overviewMap.setView([Number(branch.latitude), Number(branch.longitude)], 15)
-      setTimeout(() => {
-        overviewLayer?.eachLayer((layer: any) => {
-          if (layer.getLatLng) {
-            const latlng = layer.getLatLng()
-            if (
-              Math.abs(latlng.lat - Number(branch.latitude)) < 0.0001 &&
-              Math.abs(latlng.lng - Number(branch.longitude)) < 0.0001
-            ) {
-              layer.openPopup()
-            }
-          }
-        })
-      }, 300)
-      overviewMapEl.value?.scrollIntoView({ behavior: 'smooth', block: 'center' })
-    }
-  })
-}
 
 // Toggle Status
 const handleToggleStatus = async (branch: BranchItem) => {
@@ -506,14 +521,13 @@ const exportToCsv = () => {
 }
 
 onMounted(async () => {
-  fetchStats()
-  fetchBranches()
-  await fetchAllBranches()
+  await Promise.all([
+    fetchBranches(),
+    fetchAllBranches(),
+    fetchStats()
+  ])
   nextTick(() => {
     initOverviewMap()
-    setTimeout(() => {
-      overviewMap?.invalidateSize()
-    }, 200)
   })
 })
 </script>
@@ -655,36 +669,10 @@ onMounted(async () => {
           />
         </div>
 
-        <!-- Mode Toggle (Peta & Tabel, Hanya Peta, Hanya Tabel) -->
-        <div class="flex items-center p-1 bg-slate-100 rounded-xl border border-slate-200/80 shrink-0">
-          <button
-            type="button"
-            @click="viewMode = 'split'"
-            class="px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer"
-            :class="viewMode === 'split' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-500 hover:text-slate-800'"
-          >
-            <Layers class="w-3.5 h-3.5 text-red-600" />
-            <span>Peta &amp; Tabel</span>
-          </button>
-
-          <button
-            type="button"
-            @click="viewMode = 'map'"
-            class="px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer"
-            :class="viewMode === 'map' ? 'bg-white text-red-600 shadow-xs' : 'text-slate-500 hover:text-slate-800'"
-          >
-            <MapPin class="w-3.5 h-3.5" />
-            <span>Hanya Peta</span>
-          </button>
-
-          <button
-            type="button"
-            @click="viewMode = 'table'"
-            class="px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer"
-            :class="viewMode === 'table' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-500 hover:text-slate-800'"
-          >
-            <span>Hanya Tabel</span>
-          </button>
+        <!-- Status indicator for unified view -->
+        <div class="flex items-center gap-2 text-xs text-slate-600 bg-slate-50 px-3.5 py-1.5 rounded-xl border border-slate-200/70">
+          <div class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></div>
+          <span class="font-semibold text-slate-700">Tampilan Terpadu (Peta &amp; Tabel)</span>
         </div>
       </div>
 
@@ -737,52 +725,96 @@ onMounted(async () => {
     </div>
 
     <!-- ======================================================== -->
-    <!-- INTERACTIVE LEAFLET MAP VIEW                             -->
+    <!-- SECTION 1: INTERACTIVE SEBARAN MAP                       -->
     <!-- ======================================================== -->
-    <div v-show="viewMode === 'split' || viewMode === 'map'" class="bg-white rounded-2xl border border-slate-200/90 shadow-xs overflow-hidden">
-      <!-- Map Header Tools -->
-      <div class="p-4 border-b border-slate-200 bg-slate-50/80 flex items-center justify-between">
-        <div class="flex items-center space-x-2">
-          <div class="w-3 h-3 rounded-full bg-red-600 animate-pulse"></div>
-          <span class="text-xs font-bold text-slate-900">Peta Sebaran Real-Time Kencana</span>
-          <span class="text-[11px] font-mono text-slate-500">({{ allBranches.length }} Titik Terpetakan)</span>
+    <div class="bg-white rounded-2xl border border-slate-200/90 shadow-xs overflow-hidden">
+      <!-- Map Header & Controls -->
+      <div class="px-5 py-3.5 border-b border-slate-200 bg-slate-50/80 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center space-x-2.5">
+          <div class="w-8 h-8 rounded-xl bg-red-50 text-red-600 flex items-center justify-center border border-red-100">
+            <MapPin class="w-4 h-4" />
+          </div>
+          <div>
+            <div class="text-xs font-bold text-slate-900 flex items-center gap-2">
+              <span>Peta Persebaran Jaringan Kencana</span>
+              <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-red-50 text-red-700 border border-red-200">
+                {{ filteredBranchesCount }} Titik Terpetakan
+              </span>
+            </div>
+            <div class="text-[11px] text-slate-500">
+              Visualisasi geografis seluruh kantor cabang, pabrik, dan depo logistik se-Indonesia
+            </div>
+          </div>
         </div>
+
         <div class="flex items-center space-x-2">
+          <!-- Reset Map View -->
           <button
             @click="resetMapView"
-            class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 hover:bg-slate-100 text-xs font-semibold text-slate-700 transition-colors flex items-center gap-1 cursor-pointer"
+            type="button"
+            class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 hover:bg-slate-100 text-xs font-semibold text-slate-700 transition-colors flex items-center gap-1.5 cursor-pointer shadow-2xs"
+            title="Kembalikan tampilan peta ke seluruh wilayah Indonesia"
           >
             <RotateCcw class="w-3.5 h-3.5" />
-            <span>Reset Tampilan Indonesia</span>
+            <span>Fokus Indonesia</span>
+          </button>
+
+          <!-- Toggle Map Size / Expand -->
+          <button
+            @click="isMapExpanded = !isMapExpanded; onMapResizeToggle()"
+            type="button"
+            class="px-3 py-1.5 rounded-lg border text-xs font-semibold transition-colors flex items-center gap-1.5 cursor-pointer shadow-2xs"
+            :class="isMapExpanded ? 'bg-red-50 text-red-700 border-red-200 hover:bg-red-100' : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-100'"
+            :title="isMapExpanded ? 'Kecilkan tinggi peta' : 'Perbesar tinggi peta'"
+          >
+            <Maximize2 v-if="!isMapExpanded" class="w-3.5 h-3.5" />
+            <Minimize2 v-else class="w-3.5 h-3.5" />
+            <span>{{ isMapExpanded ? 'Peta Kompak' : 'Perluas Peta' }}</span>
           </button>
         </div>
       </div>
 
-      <!-- Map Container -->
-      <div ref="overviewMapEl" class="w-full bg-slate-100 z-10" :class="viewMode === 'map' ? 'h-[620px]' : 'h-[440px]'"></div>
+      <!-- Map Element -->
+      <div
+        ref="overviewMapEl"
+        class="w-full bg-slate-100 transition-all duration-300 z-10"
+        :class="isMapExpanded ? 'h-[520px]' : 'h-[360px]'"
+      ></div>
 
-      <!-- Map Legend Bar -->
-      <div class="p-3 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between text-xs text-slate-600 gap-2">
+      <!-- Map Footer Legend & Guide -->
+      <div class="px-4 py-2.5 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between text-xs text-slate-600 gap-2 select-none">
         <div class="flex items-center gap-4">
-          <div class="flex items-center gap-1.5">
-            <span class="w-3 h-3 rounded-full bg-[#E3000F] inline-block"></span>
-            <span>Kantor Cabang KMB &amp; Depo</span>
+          <div class="flex items-center gap-1.5 font-medium">
+            <span class="w-3 h-3 rounded-full bg-[#E3000F] inline-block shadow-xs"></span>
+            <span>Kantor Cabang &amp; Depo</span>
           </div>
-          <div class="flex items-center gap-1.5">
-            <span class="w-3 h-3 rounded-full bg-[#990000] inline-block"></span>
+          <div class="flex items-center gap-1.5 font-medium">
+            <span class="w-3 h-3 rounded-full bg-[#990000] inline-block shadow-xs"></span>
             <span>Kantor Pusat KMB</span>
           </div>
         </div>
-        <div class="text-[11px] text-slate-400">
-          * Klik pada pin marker di peta untuk melihat ringkasan detail cabang
+        <div class="text-[11px] text-slate-500 flex items-center gap-1">
+          <Sparkles class="w-3.5 h-3.5 text-amber-500" />
+          <span>Klik tombol <strong>Lihat di Peta</strong> pada baris tabel di bawah untuk menyorot lokasi cabang secara otomatis.</span>
         </div>
       </div>
     </div>
 
     <!-- ======================================================== -->
-    <!-- DATA TABLE VIEW                                          -->
+    <!-- SECTION 2: DATA TABLE VIEW                               -->
     <!-- ======================================================== -->
-    <div v-show="viewMode === 'split' || viewMode === 'table'" class="bg-white rounded-2xl border border-slate-200/90 shadow-xs overflow-hidden">
+    <div class="bg-white rounded-2xl border border-slate-200/90 shadow-xs overflow-hidden">
+      <!-- Table Header Bar -->
+      <div class="px-5 py-3.5 border-b border-slate-200 bg-slate-50/80 flex items-center justify-between">
+        <div class="flex items-center space-x-2">
+          <Layers class="w-4 h-4 text-slate-500" />
+          <h3 class="text-xs font-bold text-slate-900">Daftar Rinci Cabang &amp; Depo</h3>
+          <span class="text-[11px] text-slate-500 font-mono">({{ totalBranches }} Cabang)</span>
+        </div>
+        <div class="text-xs text-slate-500">
+          Halaman <strong class="text-slate-800">{{ currentPage }}</strong> dari {{ lastPage }}
+        </div>
+      </div>
       <!-- Loading indicator -->
       <div v-if="isLoading" class="p-8 text-center text-slate-500 text-xs">
         <div class="inline-block animate-spin text-lg mb-2">🔄</div>
@@ -858,15 +890,29 @@ onMounted(async () => {
                 <div class="line-clamp-2 text-slate-600 leading-relaxed" :title="b.address">
                   {{ b.address }}
                 </div>
-                <div class="flex items-center gap-1.5 mt-1 font-mono text-[10px] text-slate-400">
-                  <span>{{ b.latitude }}, {{ b.longitude }}</span>
+                <div class="flex items-center flex-wrap gap-1.5 mt-1.5">
+                  <div class="inline-flex items-center gap-1 font-mono text-[10px] text-slate-500 bg-slate-100 px-2 py-0.5 rounded-md border border-slate-200/60">
+                    <span>{{ b.latitude }}, {{ b.longitude }}</span>
+                    <button
+                      @click="copyCoordinates(b)"
+                      class="p-0.5 text-slate-400 hover:text-slate-700 transition-colors cursor-pointer"
+                      title="Salin Koordinat"
+                    >
+                      <Check v-if="copiedId === b.id" class="w-3 h-3 text-emerald-600" />
+                      <Copy v-else class="w-3 h-3" />
+                    </button>
+                  </div>
+
+                  <!-- Lihat di Peta Button -->
                   <button
-                    @click="copyCoordinates(b)"
-                    class="p-0.5 text-slate-400 hover:text-slate-700 transition-colors cursor-pointer"
-                    title="Salin Koordinat"
+                    v-if="b.latitude && b.longitude"
+                    type="button"
+                    @click="focusBranchOnMap(b)"
+                    class="inline-flex items-center gap-1 text-[10px] font-bold text-red-600 hover:text-red-700 bg-red-50 hover:bg-red-100 px-2 py-0.5 rounded-md border border-red-200/60 transition-colors cursor-pointer"
+                    title="Sorot titik ini pada peta di atas"
                   >
-                    <Check v-if="copiedId === b.id" class="w-3 h-3 text-emerald-600" />
-                    <Copy v-else class="w-3 h-3" />
+                    <MapPin class="w-3 h-3" />
+                    <span>Lihat di Peta</span>
                   </button>
                 </div>
               </td>
@@ -903,13 +949,15 @@ onMounted(async () => {
               <!-- Aksi -->
               <td class="py-3 px-4 text-right whitespace-nowrap">
                 <div class="flex items-center justify-end space-x-1">
-                  <!-- Fokus di Peta -->
+                  <!-- Focus Map Button -->
                   <button
+                    v-if="b.latitude && b.longitude"
+                    type="button"
                     @click="focusBranchOnMap(b)"
                     class="p-1.5 rounded-lg text-slate-400 hover:text-red-600 hover:bg-red-50 transition-colors cursor-pointer"
-                    title="Fokus Lokasi Cabang di Peta"
+                    title="Fokuskan & Buka Titik di Peta"
                   >
-                    <MapPin class="w-4 h-4 text-red-600" />
+                    <Navigation class="w-4 h-4" />
                   </button>
 
                   <!-- Google Maps Link -->
@@ -973,6 +1021,7 @@ onMounted(async () => {
       </div>
     </div>
 
+
     <!-- Modals -->
     <BranchModal
       :isOpen="isModalOpen"
@@ -1006,3 +1055,4 @@ onMounted(async () => {
   margin: 8px 12px;
 }
 </style>
+
