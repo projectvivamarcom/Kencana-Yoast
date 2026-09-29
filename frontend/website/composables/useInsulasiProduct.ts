@@ -56,20 +56,25 @@ export const useInsulasiProduct = () => {
   }
 
   const keyMetrics: KeyMetric[] = [
-    { label: 'Daya Pantul Panas', value: '97%' },
-    { label: 'Reduksi Suhu Ruang', value: '5°C – 15°C' },
-    { label: 'Lebar Roll', value: '1.20 Meter' },
-    { label: 'Panjang Roll', value: '25 M | 30 M' }
+    { label: 'KI-01 BM Tebal | Berat', value: '4 mm | +/- 5 kg/roll' },
+    { label: 'KI-01 BAC Tebal | Berat', value: '4 mm | +/- 9 kg/roll' },
+    { label: 'KIA-1000 Lite Tebal | Berat', value: '10 mm | +/- 350 gsm' },
+    { label: 'Ukuran Roll', value: '(25 m x 1,2 m) | (30 m x 1,2 m)' },
   ]
 
   const coreSpecs: SpecItem[] = [
-    { label: 'Daya Pantul Panas', value: '97% Radiant Heat Reflected', highlight: true },
-    { label: 'Emisivitas Permukaan', value: '0.03 – 0.05 (Hampir Nol Emisi Panas)', highlight: true },
-    { label: 'Kandungan Serat Kaca', value: '0% (Fiberglass-Free, Aman & Tidak Gatal)', highlight: true },
-    { label: 'Komposisi Struktur', value: 'Reflective Foil + Polyethylene Air Bubble Core' },
-    { label: 'Reduksi Tingkat Suara', value: 'Meredam kebisingan rintik & hujan deras 6–10 dB' },
-    { label: 'Ketahanan Api', value: 'Tersedia Opsi FR (Fire Retardant Class 1)' },
-    { label: 'Ketahanan Lembap', value: 'Tahan Air, Anti Jamur & Anti Bakteri (Non-Toxic)' }
+    { label: 'KI-01 BM Spec', value: 'MPET + Bubble + MPET' },
+    { label: 'KI-01 BM Size (PxL)', value: '+/- (25 m x 1,2 m) +/- 30 m²' },
+    { label: 'KI-01 BM Diameter', value: '+/- 34 cm' },
+    { label: 'KI-01 BM Thck | Wgt', value: '4 mm | +/- 5 kg (per roll)' },
+    { label: 'KI-01 BAC Spec', value: 'Alu Co. + Bubble + Alu Co.' },
+    { label: 'KI-01 BAC Size (PxL)', value: '+/- (25 m x 1,2 m) +/- 30 m²' },
+    { label: 'KI-01 BAC Diameter', value: '+/- 34 cm' },
+    { label: 'KI-01 BAC Thck | Wgt', value: '4 mm | +/- 9 kg (per roll)' },
+    { label: 'KIA-1000 Lite Spec', value: 'AL Foil - Bubble - AL Foil (7 mic)' },
+    { label: 'KIA-1000 Lite Size (PxL)', value: '+/- (30 m x 1,2 m) +/- 36 m²' },
+    { label: 'KIA-1000 Lite Diameter', value: '+/- 3,5 cm' },
+    { label: 'KIA-1000 Lite Thck | Wgt', value: '10 mm | +/- 350 gsm' },
   ]
 
   const colorSwatches = [

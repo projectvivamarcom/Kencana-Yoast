@@ -43,9 +43,10 @@ export const useRoofingGentengProducts = () => {
       href: '/detail-produk-roofing-wailing-genteng-genteng-cakra',
       description: 'Genteng metal berlapis batuan pasir alami (stone coated) dengan profil lekuk simetris elegan. Meredam suara rintik hujan dan panas matahari secara superior.',
       specs: [
-        'Finishing: Taburan Pasir Vulkanik Alami',
-        'Material: Baja Zinium G300 / G550 SNI',
-        'Alur Kapiler Ganda Anti Bocor'
+        'Lebar Efektif: 800 mm',
+        'Tinggi Gelombang: 20 mm',
+        'Ukuran: 385x800 | 770x800 mm',
+        'Ketebalan: 0.25 - 0.40 mm'
       ]
     },
     {
@@ -58,9 +59,10 @@ export const useRoofingGentengProducts = () => {
       href: '/detail-produk-roofing-wailing-genteng-genteng-klasik',
       description: 'Genteng metal berpenampilan mengkilap (color coated gloss) dengan estetika tradisional yang timeless. Berbobot sangat ringan, kuat, dan hemat struktur rangka.',
       specs: [
-        'Finishing: Color Coated Glossy Paint',
-        'Pola Gelombang: 2x4 (8 Daun Tradisional)',
-        'Bobot Ringan & Tahan Cuaca Tropis'
+        'Lebar Efektif: 800 mm',
+        'Tinggi Gelombang: 25 mm',
+        'Ukuran: 385x800 | 770x800 mm',
+        'Ketebalan: 0.25 - 0.40 mm'
       ]
     },
     {
@@ -73,9 +75,10 @@ export const useRoofingGentengProducts = () => {
       href: '/detail-produk-roofing-wailing-genteng-genteng-rocky',
       description: 'Perpaduan genteng metal BjLAS Zinium dengan profil cekungan ekstra besar untuk daya tampung dan laju alir air hujan deras lebih optimal tanpa risiko tampias.',
       specs: [
-        'Profil Cekungan Dalam Berdaya Alir Tinggi',
-        'Finishing: Granule Sand Coating Anti Karat',
-        'Overlapping Presisi dengan Kunci Mekanis'
+        'Finishing: Taburan Pasir Batu Alam',
+        'Lebar Efektif: 800 mm',
+        'Ketebalan: 0.25 - 0.40 mm',
+        'Ukuran: 385x800 | 770x800 mm'
       ]
     },
     {
@@ -88,9 +91,10 @@ export const useRoofingGentengProducts = () => {
       href: '/detail-produk-roofing-wailing-genteng-genteng-tora-tora',
       description: 'Genteng metal modern bertekstur kokoh dengan lekuk tegas minimalis, memberikan ketahanan tinggi terhadap terpaan angin badai dan tampilan arsitektur modern.',
       specs: [
-        'Sistem Kuncian Interlock Anti Lepas',
-        'Finishing: Taburan Pasir Tebal & Awet',
-        'Tahan Benturan dan Anti Jamur'
+        'Lebar Efektif: 800 mm',
+        'Tinggi Gelombang: 15 mm',
+        'Ukuran: 385x800 | 770x800 mm',
+        'Ketebalan: 0.25 - 0.40 mm'
       ]
     }
   ]

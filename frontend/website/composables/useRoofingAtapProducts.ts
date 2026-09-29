@@ -42,7 +42,11 @@ export const useRoofingAtapProducts = () => {
       image: '/assets/roofing-walling/atap/ecoclip.png',
       href: '/detail-produk-roofingwailing-atap-ecolip',
       description: 'Sistem atap klip pengunci tersembunyi tanpa melubangi lembaran atap, menjamin perlindungan 100% bebas kebocoran untuk bentang panjang dan sudut landai.',
-      specs: ['Lebar Efektif: 690 & 1000 mm', 'Sistem Penguncian Tersembunyi (Klip)', 'Baja Lapis Zinium SNI']
+      specs: [
+        'Lebar Efektif: 690 & 1000 mm',
+        'Tinggi Gelombang: 37 mm',
+        'Ketebalan: 0.30 - 0.50 mm'
+      ]
     },
     {
       id: 'ecosnap',
@@ -52,7 +56,11 @@ export const useRoofingAtapProducts = () => {
       image: '/assets/roofing-walling/atap/ecosnap.png',
       href: '/detail-produk-roofing-wailing-atap-ecosnap',
       description: 'Atap berdiri (standing seam snap-lock) modern dengan alur minimalis elegan, menghadirkan estetika arsitektural kontemporer bebas paku sekrup luar.',
-      specs: ['Sistem Snap-On Interlocking', 'Tampilan Arsitektural Modern', 'Bebas Risiko Korosi Sekrup']
+      specs: [
+        'Lebar Efektif: 445 mm',
+        'Tinggi Gelombang: 40 mm',
+        'Ketebalan: 0.35 - 0.50 mm'
+      ]
     },
     {
       id: 'ecospan',
@@ -62,7 +70,11 @@ export const useRoofingAtapProducts = () => {
       image: '/assets/roofing-walling/atap/ecospan.png',
       href: '/detail-produk-roofingwailing-atap-ecospan-7501000',
       description: 'Profil atap gelombang trapesium lebar berdaya tampung air hujan tinggi, sangat efisien dan hemat biaya untuk bangunan gudang dan pabrik komersial.',
-      specs: ['Lebar Efektif: 750 & 1000 mm', 'Alur Kapiler Anti-Tampias', 'Optimal untuk Bentang Lebar']
+      specs: [
+        'Lebar Efektif: 750 & 1000 mm',
+        'Tinggi Gelombang: 25 mm',
+        'Ketebalan: 0.25 - 0.50 mm'
+      ]
     },
     {
       id: 'ecotrim',
@@ -72,7 +84,11 @@ export const useRoofingAtapProducts = () => {
       image: '/assets/roofing-walling/atap/ecotrim.png',
       href: '/detail-produk-roofingwailing-atap-ecotrim-1060',
       description: 'Profil atap dan dinding cladding ekonomis dengan gelombang rusuk kaku yang memberikan kekuatan struktural tinggi serta kemudahan instalasi.',
-      specs: ['Lebar Efektif: 1060 mm', 'Fungsi Ganda (Atap & Dinding Cladding)', 'Pemasangan Cepat & Presisi']
+      specs: [
+        'Lebar Efektif: 1060 mm',
+        'Tinggi Gelombang: 25 mm',
+        'Ketebalan: 0.25 - 0.50 mm'
+      ]
     },
     {
       id: 'econine',
@@ -82,7 +98,11 @@ export const useRoofingAtapProducts = () => {
       image: '/assets/roofing-walling/atap/econine.png',
       href: '/detail-produk-roofingwailing-atap-econine',
       description: 'Atap 9 gelombang rapat berprofil dinamis yang cocok untuk kanopi, hunian minimalis modern, bangunan fasilitas umum, dan kanopi komersial.',
-      specs: ['Profil 9 Gelombang Rapat', 'Kekakuan Lembaran Maksimal', 'Estetika Rapi dan Simetris']
+      specs: [
+        'Lebar Efektif: 765 mm',
+        'Tinggi Gelombang: 15 mm',
+        'Ketebalan: 0.25 - 0.50 mm'
+      ]
     },
     {
       id: 'gelombang-bulat',
@@ -92,7 +112,11 @@ export const useRoofingAtapProducts = () => {
       image: '/assets/roofing-walling/atap/gelombang-bulat.png',
       href: '/detail-produk-roofingwailing-atap-gelombang-bulat',
       description: 'Profil atap gelombang bulat klasik berkarakter timeless yang fleksibel, tahan benturan, dan telah teruji andal puluhan tahun di iklim tropis.',
-      specs: ['Bentuk Gelombang Sinusoidal', 'Kekuatan Distribusi Beban Merata', 'Tahan Terhadap Angin Kencang']
+      specs: [
+        'Lebar Efektif: 800 mm',
+        'Tinggi Gelombang: 18 mm',
+        'Ketebalan: 0.25 - 0.50 mm'
+      ]
     },
     {
       id: 'kr3-760',
@@ -102,7 +126,11 @@ export const useRoofingAtapProducts = () => {
       image: '/assets/roofing-walling/atap/kr3.png',
       href: '/detail-produk-roofingwailing-atap-kr3-760',
       description: 'Profil 3 gelombang tinggi yang kokoh dengan kapasitas debit air sangat besar, dirancang untuk proyek industri dengan bentang gording panjang.',
-      specs: ['Lebar Efektif: 760 mm', 'Tinggi Rusuk Ekstra Maksimal', 'Kapasitas Aliran Air Tinggi']
+      specs: [
+        'Lebar Efektif: 760 mm',
+        'Tinggi Gelombang: 30 mm',
+        'Ketebalan: 0.30 - 0.50 mm'
+      ]
     },
     {
       id: 'kr5-750',
@@ -112,7 +140,11 @@ export const useRoofingAtapProducts = () => {
       image: '/assets/roofing-walling/atap/kr5.png',
       href: '/detail-produk-roofingwailing-atap-kr5-750',
       description: 'Produk unggulan terpopuler KENCANA. Memiliki 5 gelombang trapesium simetris dengan talang pengaman tumpang-tindih (overlap) anti-bocor.',
-      specs: ['Lebar Efektif: 750 mm', 'Profil Terfavorit Arsitek', 'Sistem Rusuk Kaku Anti-Lendut']
+      specs: [
+        'Lebar Efektif: 750 mm',
+        'Tinggi Gelombang: 25 mm',
+        'Ketebalan: 0.25 - 0.50 mm'
+      ]
     },
     {
       id: 'trimlock',
@@ -122,7 +154,11 @@ export const useRoofingAtapProducts = () => {
       image: '/assets/roofing-walling/atap/trimlock.png',
       href: '/detail-produk-roofing-wailing-atap-trimlock',
       description: 'Atap interlock tanpa sekrup luar dengan sambungan mekanis presisi tinggi, ideal untuk bangunan beratap datar atau sudut kemiringan rendah hingga 2 derajat.',
-      specs: ['Sudut Kemiringan Rendah (hingga 2°)', 'Sistem Penguncian Mekanis Klip', '100% Kedap Air']
+      specs: [
+        'Lebar Efektif: 760 mm',
+        'Tinggi Gelombang: 30 mm',
+        'Ketebalan: 0.25 - 0.50 mm'
+      ]
     },
     {
       id: 'kr9-680',
@@ -132,7 +168,11 @@ export const useRoofingAtapProducts = () => {
       image: '/assets/roofing-walling/atap/kr9.png',
       href: '/detail-produk-roofing-wailing-atap-kr9-680-kr10-760-kr12-930',
       description: 'Atap gelombang rapat dengan kekakuan lateral tinggi, cocok diaplikasikan pada atap perisai dan limasan kompleks yang membutuhkan presisi pemotongan.',
-      specs: ['Lebar Efektif: 680 mm', 'Profil Rusuk Berkerapatan Tinggi', 'Mudah Diterapkan pada Atap Limasan']
+      specs: [
+        'Lebar Efektif: 680 mm',
+        'Tinggi Gelombang: 25 mm',
+        'Ketebalan: 0.25 - 0.50 mm'
+      ]
     },
     {
       id: 'kr10-760',
@@ -142,7 +182,11 @@ export const useRoofingAtapProducts = () => {
       image: '/assets/roofing-walling/atap/kr10.png',
       href: '/detail-produk-roofing-wailing-atap-kr10-760',
       description: 'Profil 10 gelombang serbaguna untuk bangunan residensial, dinding pembatas partisi luar, dan pelindung fasad tahan benturan.',
-      specs: ['Lebar Efektif: 760 mm', 'Kombinasi Estetika & Kekakuan', 'Anti Rayap & Tahan Karat']
+      specs: [
+        'Lebar Efektif: 760 mm',
+        'Tinggi Gelombang: 20 mm',
+        'Ketebalan: 0.25 - 0.50 mm'
+      ]
     },
     {
       id: 'kr12-930',
@@ -152,7 +196,11 @@ export const useRoofingAtapProducts = () => {
       image: '/assets/roofing-walling/atap/kr12.png',
       href: '/detail-produk-roofing-wailing-atap-kr12-930',
       description: 'Profil 12 gelombang berbidang tutup ekstra lebar 930 mm untuk mempercepat efisiensi pemasangan dan meminimalkan jumlah sambungan lembaran.',
-      specs: ['Lebar Efektif: 930 mm', 'Efisiensi Waktu Pasang 30% Lebih Cepat', 'Ideal untuk Dinding & Plafon Luar']
+      specs: [
+        'Lebar Efektif: 930 mm',
+        'Tinggi Gelombang: 25 mm',
+        'Ketebalan: 0.25 - 0.50 mm'
+      ]
     },
     {
       id: 'atap-lengkung',
@@ -162,7 +210,11 @@ export const useRoofingAtapProducts = () => {
       image: '/assets/roofing-walling/atap/atap-lengkung.png',
       href: '/detail-produk-roofing-wailing-atap-atap-lengkung',
       description: 'Atap baja crimping lengkung tanpa sambungan untuk arsitektur kubah (dome), kanopi kurva, hangar pesawat, fasilitas olahraga, dan jembatan penyeberangan.',
-      specs: ['Kustom Radius Sesuai Desain Arsitek', 'Tanpa Sambungan Baut Tengah', 'Bahan Zinium Fleksibel Berkekuatan G550']
+      specs: [
+        'Lebar: 750 mm',
+        'Ketebalan: 0.25 - 0.35 mm',
+        'Panjang: 1 m'
+      ]
     },
     {
       id: 'lengkung-flora',
@@ -172,7 +224,11 @@ export const useRoofingAtapProducts = () => {
       image: '/assets/roofing-walling/atap/lengkung-flora.png',
       href: '/detail-produk-roofing-wailing-atap-lengkung-flora',
       description: 'Inovasi atap lengkung dekoratif bertema ornamen flora untuk mempercantik teras hunian premium, gazebo, dan area drop-off gedung perkantoran.',
-      specs: ['Aksen Dekoratif Bernilai Artistik', 'Presisi Mesin Crimp Otomatis', 'Tahan Panas dan Hujan Deras']
+      specs: [
+        'Lebar: 750 mm',
+        'Ketebalan: 0.25 - 0.35 mm',
+        'Panjang: 1 m'
+      ]
     },
     {
       id: 'upvc',
@@ -182,7 +238,11 @@ export const useRoofingAtapProducts = () => {
       image: '/assets/roofing-walling/atap/upvc.png',
       href: '/detail-produk-roofingwailing-atap-upvc',
       description: 'Atap polimer uPVC berlapis ganda (twin wall) dengan ruang udara insulasi suara dan peredam panas maksimal, sangat tahan zat asam kimia dan korosi laut.',
-      specs: ['Peredam Panas & Suara Hujan Unggul', 'Anti Karat 100% (Tahan Uap Asam & Garam Laut)', 'Struktur Berongga Kuat']
+      specs: [
+        'Single Layer: Tebal 1.20 | 1.50 mm',
+        'Double Layer: Tebal 10 | 11 mm',
+        'Panjang Maksimum: 12 m'
+      ]
     },
     {
       id: 'airclad',
@@ -192,7 +252,11 @@ export const useRoofingAtapProducts = () => {
       image: '/assets/roofing-walling/atap/airclad.png',
       href: '/detail-produk-roofing-wailing-atap-airclad',
       description: 'Sistem kisi dinding ventilasi baja perforasi untuk sirkulasi udara alami dan pencahayaan efisien pada bangunan industri, pabrik, dan genset room.',
-      specs: ['Sirkulasi Alami Aliran Udara', 'Perforasi Presisi Berteknologi Tinggi', 'Mengurangi Beban Panas Ruangan']
+      specs: [
+        'Lebar Efektif: 905 mm',
+        'Tinggi Gelombang: 40 mm',
+        'Ketebalan: 0.30 - 0.60 mm'
+      ]
     }
   ]
 

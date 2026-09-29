@@ -41,20 +41,17 @@ export const useKr3Product = () => {
   const keyMetrics: RoofingMetric[] = [
     { label: 'Lebar Efektif', value: '760 mm' },
     { label: 'Tinggi Gelombang', value: '30 mm' },
-    { label: 'Tebal Standar', value: '0.30 – 0.50 mm' },
-    { label: 'Bahan Material', value: 'Zinium G550' }
+    { label: 'Ketebalan', value: '0.30 - 0.50 mm' },
+    { label: 'Panjang', value: 'Sesuai pesanan' },
   ]
 
   // Parameter specifications (pure HTML table)
   const specDetails: RoofingSpecDetail[] = [
-    { label: 'Nama Produk', value: 'KR-3 (760) KENCANA' },
-    { label: 'Bahan Material', value: 'Baja Lapis Seng Aluminium Zinium SNI 4096:2007' },
-    { label: 'Tinggi Rusuk Gelombang', value: '30 mm (Ekstra Tinggi / Deep Rib)' },
+    { label: 'Nama Produk', value: 'KR-3 (760)' },
     { label: 'Lebar Efektif', value: '760 mm' },
-    { label: 'Jumlah Rusuk', value: '3 Gelombang Trapesium dengan Garis Rusuk Tengah' },
-    { label: 'Ketebalan Lembaran', value: '0.30 mm – 0.50 mm (BMT / TCT)' },
-    { label: 'Kuat Tarik Baja', value: 'G550 (≥ 550 MPa, High Tensile)' },
-    { label: 'Standar Mutu', value: 'SNI 4096:2007, SNI 8399:2017' }
+    { label: 'Tinggi Gelombang', value: '30 mm' },
+    { label: 'Ketebalan', value: '0.30 - 0.50 mm' },
+    { label: 'Panjang', value: 'Sesuai pesanan' },
   ]
 
   // 2-Column Showcase Cards in Pure HTML Code

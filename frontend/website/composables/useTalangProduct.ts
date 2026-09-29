@@ -50,9 +50,9 @@ export const useTalangProduct = () => {
 
   const keyMetrics: KeyMetric[] = [
     { label: 'Lebar Efektif', value: '90 mm' },
-    { label: 'Tinggi', value: '83 mm' },
-    { label: 'Panjang', value: '4 M' },
-    { label: 'Ketebalan', value: '0.30 | 0.35 | 0.40 | 0.45 | 0.50 mm' }
+    { label: 'Tinggi Profil', value: '83 mm' },
+    { label: 'Panjang', value: '4 m' },
+    { label: 'Ketebalan', value: '0.30 | 0.35 | 0.40 | 0.45 | 0.50 mm' },
   ]
 
   const components: TalangComponent[] = [
@@ -95,10 +95,10 @@ export const useTalangProduct = () => {
   ]
 
   const coreSpecs: SpecItem[] = [
-    { label: 'Material', value: 'Zinium G300', highlight: true },
-    { label: 'SNI Material', value: '4096:2007', highlight: true },
-    { label: 'Panjang Max', value: '4 Meter' },
-    { label: 'Lapisan Pelindung', value: 'Zinc – Aluminium' }
+    { label: 'Lebar Efektif', value: '90 mm' },
+    { label: 'Tinggi Profil', value: '83 mm' },
+    { label: 'Panjang', value: '4 m' },
+    { label: 'Ketebalan', value: '0.30 | 0.35 | 0.40 | 0.45 | 0.50 mm' },
   ]
 
   const colorSwatches = [

@@ -41,23 +41,17 @@ export const useNokBulatProduct = () => {
   const keyMetrics: RoofingMetric[] = [
     { label: 'Lebar Profil', value: '210 mm' },
     { label: 'Tinggi Profil', value: '90 mm' },
-    { label: 'Panjang Standar', value: '0.90 Meter' },
-    { label: 'Bahan Material', value: 'Zinium G300/G550' }
+    { label: 'Panjang', value: '0,90 m' },
+    { label: 'Ketebalan', value: '0.25 - 0.40 mm' },
   ]
 
   // Parameter specifications table
   const specDetails: RoofingSpecDetail[] = [
-    { label: 'Nama Produk', value: 'Nok Bulat KENCANA (Round Ridge)' },
-    { label: 'Bahan Baku', value: 'Baja Lapis Zinium (55% Al, 43.5% Zn, 1.5% Si) SNI 4096:2007' },
-    { label: 'Lapisan Pelindung', value: 'BjLAS AZ100 Resmi Kencana' },
-    { label: 'Finishing Permukaan', value: 'Color Coated Glossy & Varian Taburan Pasir (Rocky)' },
+    { label: 'Nama Produk', value: 'Nok Bulat' },
     { label: 'Lebar Profil', value: '210 mm' },
-    { label: 'Tinggi Lengkung', value: '90 mm' },
-    { label: 'Panjang Efektif', value: '0.90 Meter (90 cm)' },
-    { label: 'Pilihan Ketebalan', value: '0.25 – 0.40 mm' },
-    { label: 'Bentuk Geometri', value: 'Setengah Lingkaran Aerodinamis (Half Round)' },
-    { label: 'Aplikasi Atap', value: 'Atap Genteng Metal, Atap Spandek, dan Atap Hunian Mewah' },
-    { label: 'Sertifikasi Mutu', value: 'SNI 4096:2007 & SNI 8399:2017' }
+    { label: 'Tinggi Profil', value: '90 mm' },
+    { label: 'Panjang', value: '0,90 m' },
+    { label: 'Ketebalan', value: '0.25 - 0.40 mm' },
   ]
 
   // Showcase Cards

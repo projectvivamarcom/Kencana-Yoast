@@ -41,20 +41,17 @@ export const useEconineProduct = () => {
   const keyMetrics: RoofingMetric[] = [
     { label: 'Lebar Efektif', value: '765 mm' },
     { label: 'Tinggi Gelombang', value: '15 mm' },
-    { label: 'Tebal Standar', value: '0.25 – 0.50 mm' },
-    { label: 'Bahan Material', value: 'Zinium G550' }
+    { label: 'Ketebalan', value: '0.25 - 0.50 mm' },
+    { label: 'Panjang', value: 'Sesuai pesanan, di atas 14 m bisa ROS' },
   ]
 
   // Parameter specifications (pure HTML table)
   const specDetails: RoofingSpecDetail[] = [
-    { label: 'Nama Produk', value: 'Econine KENCANA' },
-    { label: 'Bahan Material', value: 'Baja Lapis Seng Aluminium Zinium SNI 4096:2007' },
-    { label: 'Bentuk Profil', value: '9 Gelombang Rapat (High-Density Ribs)' },
+    { label: 'Nama Produk', value: 'Econine 765' },
     { label: 'Lebar Efektif', value: '765 mm' },
     { label: 'Tinggi Gelombang', value: '15 mm' },
-    { label: 'Ketebalan Lembaran', value: '0.25 mm – 0.50 mm (BMT / TCT)' },
-    { label: 'Kuat Tarik Baja', value: 'G550 (≥ 550 MPa, High Tensile)' },
-    { label: 'Standar Mutu', value: 'SNI 4096:2007, SNI 8399:2017' }
+    { label: 'Ketebalan', value: '0.25 - 0.50 mm' },
+    { label: 'Panjang', value: 'Sesuai pesanan, di atas 14 m bisa ROS' },
   ]
 
   // 2-Column Showcase Cards in Pure HTML Code

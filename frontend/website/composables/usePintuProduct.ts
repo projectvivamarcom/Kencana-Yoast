@@ -70,30 +70,10 @@ export const usePintuProduct = () => {
 
   // Core Engineering Metrics
   const keyMetrics: PintuMetric[] = [
-    {
-      label: 'Modulus Elastisitas',
-      value: '203',
-      unit: 'GPa',
-      description: '70x lebih kaku dibanding pintu PVC/UPVC (2.7–3.0 GPa), daun pintu kokoh anti seret'
-    },
-    {
-      label: 'Yield Strength',
-      value: '550',
-      unit: 'MPa',
-      description: 'Baja mutu tinggi G550 dengan daya tahan beban dan ketahanan benturan maksimal'
-    },
-    {
-      label: 'Standar Mutu Nasional',
-      value: '4096:2007',
-      unit: 'SNI',
-      description: 'Baja Lapis Paduan Aluminium Seng (BjLAS) berstandar resmi Standar Nasional Indonesia'
-    },
-    {
-      label: 'Proteksi Tropis',
-      value: '100%',
-      unit: 'Tahan Rayap & Karat',
-      description: 'Zero maintenance seumur hidup, kebal hama rayap kayu dan tahan kelembapan konstan'
-    }
+    { label: 'Pintu Ruangan Dimensi', value: '90 x 210 cm (Tebal: 0.55 mm)' },
+    { label: 'Pintu KM Dimensi', value: '70 x 200 cm (Tebal: 0.35 mm)' },
+    { label: 'Pintu KM Material', value: 'Bj. LAS G550' },
+    { label: 'Dimensi Khusus', value: 'Custom' },
   ]
 
   // 6 Models of Pintu Ruangan

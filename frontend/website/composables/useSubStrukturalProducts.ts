@@ -62,11 +62,11 @@ export const subStrukturalCategories: Record<string, SubStrukturalCategoryData> 
         alt: 'Kanal C Truss Kencana',
         badge: 'ZINIUM G550',
         specs: [
-          'Kuat Tarik: G550 (5500 kg/cm²)',
-          'Standar: SNI 8399:2017 Resmi',
-          'Lapisan: AZ 100 / AZ 150 Zinc-Aluminium',
-          'Tipe Profil: C75 & C80 Presisi'
-        ],
+        'Panjang: 6 m',
+        'Ketebalan: 0.45 - 1.00 mm',
+        'Profil: C80, C75, C75 Klasik',
+        'Material: G 550 (SNI)'
+      ],
         href: '/detail-produk-struktural-rangka-atap-kanal-c'
       },
       {
@@ -80,11 +80,11 @@ export const subStrukturalCategories: Record<string, SubStrukturalCategoryData> 
         alt: 'Reng Asimetris Kencana',
         badge: 'SNI 8399:2017',
         specs: [
-          'Bahan: Zinium High Tensile',
-          'Varian: TH 25, TH 30, TH 45',
-          'Anti Karat: Bebas Korosi Tropis',
-          'Fitur: Sudut Asimetris Kunci Presisi'
-        ],
+        'Panjang: 6 m',
+        'Ketebalan: 0.35 - 0.50 mm',
+        'Varian: TH 25, TH 30, TH 45',
+        'Material: G 550 (SNI)'
+      ],
         href: '/detail-produk-struktural-rangka-atap-reng'
       }
     ],
@@ -159,11 +159,11 @@ export const subStrukturalCategories: Record<string, SubStrukturalCategoryData> 
         alt: 'Kanalum Kencana',
         badge: 'ZINIUM COATING',
         specs: [
-          'Finishing: Siap Pasang Tanpa Cat',
-          'Ketahanan: Tahan Korosi Ekstrem',
-          'Aplikasi: Rangka Gudang & Kanopi',
-          'Efisiensi: Hemat Biaya & Waktu Pengerjaan'
-        ],
+        'Panjang: 6 m',
+        'Ketebalan: 1.00 - 2.25 mm',
+        'Lapisan: Hot-Dip 100 g/m²',
+        'Dimensi: C 100 s/d C 150'
+      ],
         href: '/detail-produk-struktural-baja-berat-kanalum'
       },
       {
@@ -177,11 +177,9 @@ export const subStrukturalCategories: Record<string, SubStrukturalCategoryData> 
         alt: 'CNP Baja Hitam Kencana',
         badge: 'SNI INDUSTRI',
         specs: [
-          'Bahan: Mild Steel Struktural Kokoh',
-          'Standar: Toleransi Presisi SNI',
-          'Varian: Beragam Dimensi Standar',
-          'Karakteristik: Kuat Menerima Beban Berat'
-        ],
+        'Dimensi: C 100x50 | C 125x50 | C 150x50 mm',
+        'Ketebalan: 1.75 - 2.50 mm'
+      ],
         href: '/detail-produk-struktural-baja-berat-cnp-baja-hitam'
       },
       {
@@ -195,11 +193,10 @@ export const subStrukturalCategories: Record<string, SubStrukturalCategoryData> 
         alt: 'Wide Flange Kencana',
         badge: 'HEAVY DUTY',
         specs: [
-          'Profil: Wide Flange Beam Struktural',
-          'Daya Tahan: Momen & Lentur Maksimal',
-          'Aplikasi: Kolom & Balok Utama Gedung',
-          'Kualitas: Sertifikasi Pabrik Tepercaya'
-        ],
+        'Dimensi: 150x75 s/d 600x300 mm',
+        'Tebal: t1: 4.5-12 mm | t2: 7-20 mm',
+        'Berat: 14.00 - 151.00 kg/m'
+      ],
         href: '/detail-produk-struktural-baja-berat-wide-flange'
       }
     ],
@@ -247,11 +244,11 @@ export const subStrukturalCategories: Record<string, SubStrukturalCategoryData> 
         alt: 'Metal Stud Kencana',
         badge: 'ZINIUM SNI',
         specs: [
-          'Lubang Utilitas: Jalur Kabel & Pipa Rapi',
-          'Knurling: Sekrup Tidak Mudah Meleset',
-          'Ketahanan: Anti Rayap & Tahan Api',
-          'Akurasi: Siku 90° Tegak Lurus'
-        ],
+        'Tinggi Profil: 73 mm',
+        'Lebar: 26 mm',
+        'Panjang: 3 m',
+        'Ketebalan: 0.35 - 0.50 mm'
+      ],
         href: '/detail-produk-struktural-rangka-partisi-metal-stud'
       },
       {
@@ -265,11 +262,11 @@ export const subStrukturalCategories: Record<string, SubStrukturalCategoryData> 
         alt: 'U Runner Kencana',
         badge: 'PRESISI TINGGI',
         specs: [
-          'Bentuk: Kanal U Presisi Milimeter',
-          'Pemasangan: Cepat & Mudah Dirakit',
-          'Pasangan: Kompatibel Metal Stud Kencana',
-          'Bahan: Baja Lapis Seng-Aluminium Anti Karat'
-        ],
+        'Tinggi Profil: 75 mm',
+        'Lebar: 31 mm',
+        'Panjang: 3 m',
+        'Ketebalan: 0.35 - 0.50 mm'
+      ],
         href: '/detail-produk-struktural-rangka-partisi-urunner'
       }
     ],
@@ -326,11 +323,10 @@ export const subStrukturalCategories: Record<string, SubStrukturalCategoryData> 
         alt: 'Hollow Plafon Kencana',
         badge: 'ZINIUM SNI',
         specs: [
-          'Ukuran: 20x40 & 40x40',
-          'Emboss: Rusuk Pengaku Gelombang Paten',
-          'Ketahanan: Anti Rayap & Korosi Tropis',
-          'Kelebihan: Bobot Ringan Berdaya Dukung Kuat'
-        ],
+        'Panjang: 4 m',
+        'Ketebalan: 0.25 - 0.60 mm',
+        'Ukuran: 13x33 s/d 40x40 mm'
+      ],
         href: '/detail-produk-struktural-rangka-plafon-hollow'
       },
       {
@@ -344,11 +340,11 @@ export const subStrukturalCategories: Record<string, SubStrukturalCategoryData> 
         alt: 'Wall Angle Kencana',
         badge: 'PERIMETER SIKU',
         specs: [
-          'Bahan: Zinium Tahan Karat',
-          'Bentuk: Siku L Presisi 90°',
-          'Fungsi: Dudukan Tepi Keliling Dinding',
-          'Finishing: Rapi Tanpa Celah'
-        ],
+        'Lebar: 20 mm',
+        'Tinggi: 20 mm',
+        'Panjang: 3 m',
+        'Ketebalan: 0.30 - 0.55 mm'
+      ],
         href: '/detail-produk-struktural-rangka-plafon-wall-angle'
       },
       {
@@ -362,11 +358,11 @@ export const subStrukturalCategories: Record<string, SubStrukturalCategoryData> 
         alt: 'Shadow Line Kencana',
         badge: 'ARSITEKTURAL',
         specs: [
-          'Desain: Efek Bayangan Tali Air Modern',
-          'Kerapian: Mencegah Retak Sudut Perimeter',
-          'Aplikasi: Interior Mewah & Minimalis',
-          'Instalasi: Cepat & Simetris'
-        ],
+        'Lebar: 25 mm + 10 mm',
+        'Tinggi Lekukan: 10 mm',
+        'Panjang: 3 m',
+        'Ketebalan: 0.35 - 0.50 mm'
+      ],
         href: '/detail-produk-struktural-rangka-atap-shadow-line'
       },
       {
@@ -380,11 +376,11 @@ export const subStrukturalCategories: Record<string, SubStrukturalCategoryData> 
         alt: 'Furing System Kencana',
         badge: 'MODULAR SYSTEM',
         specs: [
-          'Sistem: Klip Kuncian Interlock Otomatis',
-          'Efisiensi: Hemat 40% Waktu Pasang',
-          'Leveling: Presisi Bidang Datar Sempurna',
-          'Beban: Distribusi Beban Merata'
-        ],
+        'Tinggi Profil: 33 | 35 mm',
+        'Tinggi Sayap: 15 mm',
+        'Ketebalan: 0.35 - 0.60 mm',
+        'Panjang: Custom'
+      ],
         href: '/detail-produk-struktural-rangka-plafon-furing'
       }
     ],
@@ -459,11 +455,11 @@ export const subStrukturalCategories: Record<string, SubStrukturalCategoryData> 
         alt: 'Ecodeck Floor Deck Kencana',
         badge: 'HEMAT BETON',
         specs: [
-          'Bahan: Baja Zinium Berkekuatan Tinggi',
-          'Fungsi: Bekisting Tetap & Tulangan Bawah',
-          'Efisiensi: Mengurangi Volume Cor Beton',
-          'Keamanan: Tahan Getaran & Kuat Beban'
-        ],
+        'Lebar Efektif: 1000 mm',
+        'Tinggi: 45 mm',
+        'Panjang: Custom',
+        'Ketebalan: 0.60 - 1.00 mm'
+      ],
         href: '/detail-produk-struktural-struktural-decking-ecodeck'
       },
       {
@@ -477,11 +473,11 @@ export const subStrukturalCategories: Record<string, SubStrukturalCategoryData> 
         alt: 'Ecodeck NT Kencana',
         badge: 'RESIDENSIAL & RUKO',
         specs: [
-          'Aplikasi: Lantai 2 Rumah & Ruko',
-          'Pemasangan: Tanpa Perancah Kayu Rumit',
-          'Bahan: Baja Lapis Seng Tahan Karat',
-          'Kekuatan: Daya Lekat Optimal'
-        ],
+        'Lebar Efektif: 1000 mm',
+        'Tinggi: 45 mm',
+        'Panjang: Custom',
+        'Ketebalan: 0.75 - 1.00 mm'
+      ],
         href: '/detail-produk-struktural-struktural-decking-ecodeck-nt'
       },
       {
@@ -495,11 +491,11 @@ export const subStrukturalCategories: Record<string, SubStrukturalCategoryData> 
         alt: 'KF 620 Floordeck Kencana',
         badge: 'HEAVY DUTY FLOOR',
         specs: [
-          'Lebar Efektif: 620 mm',
-          'Profil: Kuncian Rusuk Dalam',
-          'Aplikasi: High Rise Building & Pabrik',
-          'Standar: Lulus Pengujian Beban Struktur'
-        ],
+        'Lebar Efektif: 620 mm',
+        'Tinggi: 55 mm',
+        'Panjang: Custom',
+        'Ketebalan: 0.75 mm'
+      ],
         href: '/detail-produk-struktural-struktural-decking-kf-620'
       },
       {
@@ -513,11 +509,10 @@ export const subStrukturalCategories: Record<string, SubStrukturalCategoryData> 
         alt: 'End Stop Floordeck Kencana',
         badge: 'AKSESORIS COR',
         specs: [
-          'Fungsi: Penahan Spesi Cor Beton Basah',
-          'Material: Baja Galvanis Presisi',
-          'Instalasi: Cepat Terpasang di Ujung Gelombang',
-          'Kebersihan: Hasil Tepi Cor Rapi'
-        ],
+        'Ketebalan: 0.40 - 0.60 mm',
+        'Panjang: 4 m',
+        'Penghematan Beton: +/- 0.0235 m³ / 1 m²'
+      ],
         href: '/detail-produk-struktural-struktural-decking-endstop'
       },
       {
@@ -531,11 +526,10 @@ export const subStrukturalCategories: Record<string, SubStrukturalCategoryData> 
         alt: 'Wire Mesh Kencana',
         badge: 'SNI 07-0663',
         specs: [
-          'Bahan: Kawat Baja Mutu Tinggi U-50',
-          'Proses: Electrical Spot Welding Presisi',
-          'Kekuatan: Homogen & Spasi Akurat',
-          'Standar: Standar Nasional Indonesia'
-        ],
+        'Diameter: 4 | 5 | 6 | 7 | 9 | 11 mm',
+        'Kualitas: U-50 (SNI)',
+        'Toleransi: 0,1 mm'
+      ],
         href: '/detail-produk-struktural-struktural-decking-wiremesh'
       }
     ],

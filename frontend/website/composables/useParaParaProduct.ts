@@ -63,35 +63,20 @@ export const useParaParaProduct = () => {
   ]
 
   const keyMetrics: ParaParaMetric[] = [
-    { label: 'Tinggi Profil', value: '30 mm' },
     { label: 'Tinggi Sayap', value: '54 mm | 79 mm' },
-    { label: 'Rentang Ketebalan', value: '0.35 – 0.55 mm' },
-    { label: 'Panjang Profil', value: 'Custom' }
+    { label: 'Ketebalan', value: '0.35 - 0.55 mm' },
+    { label: 'Lebar Bibir', value: '7 mm' },
+    { label: 'Tinggi Profil', value: '30 mm' },
   ]
 
   const materialSpecs: ParaParaMaterialSpec[] = [
-    {
-      label: 'Material Utama',
-      value: 'ZINIUM G550',
-      description: 'Baja paduan lapis seng dan aluminium berkualitas tinggi tahan korosi',
-      tag: 'Baja Ringan'
-    },
-    {
-      label: 'Standar Mutu SNI',
-      value: 'SNI 4096:2007',
-      description: 'Baja Lembaran Lapis Paduan Aluminium-Seng (BjLAS)',
-      tag: 'Resmi'
-    },
-    {
-      label: 'Proteksi Tahan Cuaca',
-      value: 'Zinc-Aluminium Anti Korosi',
-      description: 'Tahan terpaan cuaca tropis, tidak lapuk, dan kebal serangan rayap'
-    },
-    {
-      label: 'Sistem Rangka Hanger',
-      value: 'Hanger Presisi 0.75 mm',
-      description: 'Sistem kuncian interlocking modular yang rapi dan kuat'
-    }
+    { label: 'Nama Produk', value: 'Para-Para' },
+    { label: 'Tinggi Sayap', value: '54 mm | 79 mm' },
+    { label: 'Ketebalan', value: '0.35 - 0.55 mm' },
+    { label: 'Lebar Bibir', value: '7 mm' },
+    { label: 'Tinggi Profil', value: '30 mm' },
+    { label: 'Panjang', value: 'Custom' },
+    { label: 'Aksesori', value: 'Bracket, Tie Rod M4 + Mur, Hanger' },
   ]
 
   // 5 Official Colors inspected from the live website

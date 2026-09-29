@@ -88,39 +88,33 @@ export const useHollowPlafonProduct = () => {
 
   // Bottom 4-Column Key Metrics Bar matching Image 2
   const keyMetrics: RoofingMetric[] = [
-    { label: 'Ukuran Profil', value: '20×40 & 40×40 mm' },
-    { label: 'Panjang Standar', value: '4.00 Meter' },
-    { label: 'Pilihan Tebal', value: '0.25 – 0.60 mm' },
-    { label: 'Lapisan Pelindung', value: 'Zinc – Aluminium' }
+    { label: 'Panjang', value: '4 m' },
+    { label: 'Ketebalan', value: '0.25 - 0.60 mm' },
+    { label: 'Ukuran Kotak', value: '30x30 | 33x33 | 36x36 | 40x40' },
+    { label: 'Ukuran Persegi Panjang', value: '13x33 | 14x36 | 15x30 | 20x40' },
   ]
 
   // Compact 4-Row Specifications matching Image 2 Parameter box
   const compactSpecs = [
-    { label: 'Lapisan Pelindung', value: 'Zinc – Aluminium (55% Al, 43.5% Zn, 1.5% Si)' },
-    { label: 'Pilihan Ukuran', value: '15×30, 30×30, 14×36, 36×36 mm (20×40 & 40×40)' },
-    { label: 'Panjang Maksimum', value: '4.00 Meter (*Custom potongan tersedia)' },
-    { label: 'Fitur Khusus', value: 'Rusuk Pengaku Gelombang Paten (#TidakTipuTipu)', isHighlight: true }
+    { label: 'Panjang', value: '4 m' },
+    { label: 'Ketebalan', value: '0.25 - 0.60 mm' },
+    { label: 'Ukuran 1', value: '13x33 | 14x36 | 15x30 | 20x40' },
+    { label: 'Ukuran 2', value: '30x30 | 33x33 | 36x36 | 40x40' },
   ]
 
   const coreSpecs = [
-    { label: 'Material', value: 'Zinium G550', sub: 'Tegangan leleh minimum 5500 kg/cm²' },
-    { label: 'SNI Material', value: '4096:2007 & SNI 8399:2017' },
-    { label: 'Panjang Standar', value: '4.00 Meter' },
-    { label: 'Lapisan Pelindung', value: 'Zinc – Aluminium' }
+    { label: 'Panjang', value: '4 m' },
+    { label: 'Ketebalan', value: '0.25 - 0.60 mm' },
+    { label: 'Ukuran 1', value: '13x33 | 14x36 | 15x30 | 20x40' },
+    { label: 'Ukuran 2', value: '30x30 | 33x33 | 36x36 | 40x40' },
   ]
 
   const specDetails: RoofingSpecDetail[] = [
-    { label: 'Nama Produk', value: 'Hollow Plafon KENCANA' },
-    { label: 'Kategori Produk', value: 'Struktural / Rangka Plafon / Ceiling Batten' },
-    { label: 'Bahan Baku', value: 'Baja Lapis Zinium G550 Berkekuatan Tarik Tinggi' },
-    { label: 'SNI Material', value: 'SNI 4096:2007 / SNI 8399:2017' },
-    { label: 'Lapisan Pelindung', value: 'Aluminium-Zinc (55% Al, 43.5% Zn, 1.5% Si)' },
-    { label: 'Pilihan Ukuran Profil', value: '13×33, 14×36, 15×30, 30×30, 33×33, 36×36 mm' },
-    { label: 'Ukuran Nominal', value: '20×40 mm & 40×40 mm' },
-    { label: 'Panjang Standar', value: '4.00 Meter' },
-    { label: 'Pilihan Ketebalan', value: '0.25 | 0.30 | 0.35 | 0.40 | 0.44 | 0.50 | 0.55 | 0.60 mm' },
-    { label: 'Motif Permukaan', value: 'Rusuk Emboss Pengaku Gelombang KENCANA' },
-    { label: 'Aplikasi', value: 'Rangka utama dan pembagi plafon gypsum, kalsiboard, PVC, dan drop ceiling' }
+    { label: 'Nama Produk', value: 'Hollow Plafon' },
+    { label: 'Panjang', value: '4 m' },
+    { label: 'Ketebalan', value: '0.25 - 0.60 mm (Khusus 20x40 & 40x40: 0.25 - 0.60 mm)' },
+    { label: 'Pilihan Ukuran 1', value: '13x33 | 14x36 | 15x30 | 20x40' },
+    { label: 'Pilihan Ukuran 2', value: '30x30 | 33x33 | 36x36 | 40x40' },
   ]
 
   // The 8 EXACT Features from live site

@@ -167,40 +167,34 @@ export const usePipaGalvanisProduct = () => {
 
   // Bottom 4-Column Key Metrics Bar matching Image 2 & WordPress spesifikasi
   const keyMetrics: RoofingMetric[] = [
-    { label: 'Ukuran', value: '15×35 | 35×35 | 20×40 | 40×60 | 20×20 | 40×40 mm' },
-    { label: 'Ketebalan', value: '0.60 – 2.30 mm' },
+    { label: 'Ketebalan', value: '0.60 - 2.30 mm' },
     { label: 'Panjang', value: '6 m' },
-    { label: 'Radius Sudut', value: '1 mm (Siku 90°)' }
+    { label: 'Ukuran Persegi Panjang', value: '15x35 | 20x40 | 40x60 mm' },
+    { label: 'Ukuran Kotak', value: '20x20 | 35x35 | 40x40 mm' },
   ]
 
   // Compact 4-Row Specifications matching Image 2 Parameter box
   const compactSpecs = [
-    { label: 'Bahan Material', value: 'Galvanis (Zinc Coated)' },
-    { label: 'SNI Bahan', value: 'SNI Resmi Kencana' },
-    { label: 'Bentuk Profil', value: 'Kotak & Persegi Panjang', isHighlight: true },
-    { label: 'Panjang Standar', value: '6 m' }
+    { label: 'Ketebalan', value: '0.60 - 2.30 mm' },
+    { label: 'Panjang', value: '6 m' },
+    { label: 'Ukuran 1', value: '15x35 | 20x40 | 40x60 mm' },
+    { label: 'Ukuran 2', value: '20x20 | 35x35 | 40x40 mm' },
   ]
 
   const coreSpecs = [
-    { label: 'Bahan', value: 'Galvanis', sub: 'Baja Berlapis Zinc' },
-    { label: 'SNI Bahan', value: 'SNI Resmi Kencana' },
-    { label: 'Rentang Tebal', value: '0.60 – 2.30 mm' },
-    { label: 'Panjang', value: '6 m' }
+    { label: 'Ketebalan', value: '0.60 - 2.30 mm' },
+    { label: 'Panjang', value: '6 m' },
+    { label: 'Ukuran 1', value: '15x35 | 20x40 | 40x60 mm' },
+    { label: 'Ukuran 2', value: '20x20 | 35x35 | 40x40 mm' },
   ]
 
   const specDetails: RoofingSpecDetail[] = [
-    { label: 'Nama Produk', value: 'Pipa Hollow Galvanis KENCANA' },
-    { label: 'Bahan Material', value: 'Baja Berlapis Zinc (Galvanis)' },
-    { label: 'SNI Bahan', value: 'SNI Resmi Kencana' },
-    { label: 'Bentuk Profil', value: 'Kotak (Persegi) & Persegi Panjang (Pipa Kotak)' },
-    { label: 'Pilihan Ukuran', value: '15×35 | 20×40 | 40×60 mm & 20×20 | 35×35 | 40×40 mm' },
-    { label: 'Rentang Ketebalan', value: '0.60 – 2.30 mm' },
-    { label: 'Panjang Standar', value: '6 m' },
-    { label: 'Radius Sudut (Corner)', value: 'Radius 1 mm (Presisi siku 90° sempurna)' },
-    { label: 'Proteksi Sambungan Las', value: 'Ditutup lapisan zinc setara (Perlindungan sama di semua sisi)' },
-    { label: 'Warna / Finishing', value: 'Netral (Silver Metallic Zinc Coating)' },
-    { label: 'Kuat Tarik (Tensile)', value: '≥ 400 MPa (Baja struktural mutu tinggi)' },
-    { label: 'Metode Pengerjaan', value: 'Pengelasan Listrik (MIG/TIG/SMAW), Pemotongan Gerinda, Baut SDS' }
+    { label: 'Nama Produk', value: 'Pipa Hollow Galvanis' },
+    { label: 'Bahan Material', value: 'Baja dilapisi bahan Zinc' },
+    { label: 'Ketebalan', value: '0.60 - 2.30 mm' },
+    { label: 'Panjang', value: '6 m' },
+    { label: 'Ukuran Persegi Panjang', value: '15x35 | 20x40 | 40x60 mm' },
+    { label: 'Ukuran Kotak', value: '20x20 | 35x35 | 40x40 mm' },
   ]
 
   // 8 pure-code Features matching Gambar 2 & WordPress live infographic

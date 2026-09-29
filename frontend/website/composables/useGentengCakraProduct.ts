@@ -41,23 +41,18 @@ export const useGentengCakraProduct = () => {
   const keyMetrics: RoofingMetric[] = [
     { label: 'Lebar Efektif', value: '800 mm' },
     { label: 'Tinggi Gelombang', value: '20 mm' },
-    { label: 'Tebal Standar', value: '0.25 – 0.40 mm' },
-    { label: 'Bahan Material', value: 'Zinium G300/G550' }
+    { label: 'Ukuran Daun', value: '385 x 800 mm | 770 x 800 mm' },
+    { label: 'Ketebalan', value: '0.25 - 0.40 mm' },
   ]
 
   // Parameter specifications table
   const specDetails: RoofingSpecDetail[] = [
-    { label: 'Nama Produk', value: 'Genteng Cakra KENCANA' },
-    { label: 'Bahan Baku', value: 'Baja Lapis Zinium (55% Al, 43.5% Zn, 1.5% Si) SNI 4096:2007' },
-    { label: 'Finishing Permukaan', value: 'Taburan Pasir Alami (Rocky Granule) / Color Coated' },
-    { label: 'Bentuk Profil', value: 'Multi Gelombang Simetris Berdaya Tampung Tinggi' },
+    { label: 'Nama Produk', value: 'Genteng Cakra' },
     { label: 'Lebar Efektif', value: '800 mm' },
     { label: 'Tinggi Gelombang', value: '20 mm' },
-    { label: 'Ukuran Daun', value: '1 Susun (385 x 800 mm) / 2 Susun (770 x 800 mm)' },
-    { label: 'Ketebalan Standar', value: '0.25 – 0.40 mm' },
-    { label: 'Jarak Reng Rekomendasi', value: '385 mm' },
-    { label: 'Bobot Lembaran', value: '± 1.5 – 2.0 kg/lembar (Sangat Ringan, 1/10 Genteng Beton)' },
-    { label: 'Sertifikasi & Garansi', value: 'SNI 4096:2007, BjLAS AZ100 Resmi Kencana' }
+    { label: 'Ukuran 1 Susun', value: '385 x 800 mm' },
+    { label: 'Ukuran 2 Susun', value: '770 x 800 mm' },
+    { label: 'Ketebalan', value: '0.25 - 0.40 mm' },
   ]
 
   // Showcase Cards

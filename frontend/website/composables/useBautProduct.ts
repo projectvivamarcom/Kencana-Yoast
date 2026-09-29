@@ -52,20 +52,17 @@ export const useBautProduct = () => {
   }
 
   const keyMetrics: KeyMetric[] = [
-    { label: 'Diameter Baut', value: '#8 | #10 | #12' },
-    { label: 'Panjang', value: '13 – 50 mm' },
-    { label: 'Bahan Baku', value: 'High Tensile G550' },
-    { label: 'Lapisan Pelindung', value: 'Ruspert / Zinc' }
+    { label: 'Tipe Baut', value: 'SDS & Waferhead' },
+    { label: 'Ukuran Baut SDS', value: '10x16 s/d 12x75, 8x13' },
+    { label: 'Ukuran Baut Waferhead', value: '10x16 | 10x22 | 10x25' },
+    { label: 'Daya Cengkram', value: 'Luas, tanpa merusak permukaan' },
   ]
 
   const coreSpecs: SpecItem[] = [
-    { label: 'Material', value: 'Baja High Tensile Zinium G550', highlight: true },
-    { label: 'Standar Mutu SNI', value: 'SNI 4096:2007 / AS 3566', highlight: true },
-    { label: 'Uji Korosi', value: '> 1.000 Jam Salt Spray Test', highlight: true },
-    { label: 'Tingkat Kekerasan', value: 'Case Hardened (HRC 55+)' },
-    { label: 'Tipe Ulir', value: 'Full Thread Presisi Berdaya Cengkeram Tinggi' },
-    { label: 'Drive Type', value: 'Hex Socket 8mm / Philips #2' },
-    { label: 'Kemasan Standar', value: 'Box isi 500 pcs / 1.000 pcs' }
+    { label: 'Nama Produk', value: 'Baut SDS & Baut Waferhead' },
+    { label: 'Ukuran Baut SDS', value: '10 x 16 | 10 x 19 | 12 x 20 | 12 x 45 | 12 x 50 | 12 x 75 | 8 x 13' },
+    { label: 'Ukuran Baut Waferhead', value: '10 x 16 | 10 x 22 | 10 x 25' },
+    { label: 'Karakteristik', value: 'Berdaya cengkram luas, mengamankan material tipis tanpa merusak permukaan' },
   ]
 
   const colorSwatches = [

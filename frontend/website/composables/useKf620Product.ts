@@ -91,38 +91,32 @@ export const useKf620Product = () => {
   // Bottom 4-Column Key Metrics Bar matching Image 2 & WordPress spesifikasi-18
   const keyMetrics: RoofingMetric[] = [
     { label: 'Lebar Efektif', value: '620 mm' },
-    { label: 'Tinggi Gelombang', value: '55 mm' },
-    { label: 'Panjang Standar', value: 'Custom' },
-    { label: 'Pilihan Tebal', value: '0.75 mm' }
+    { label: 'Tinggi', value: '55 mm' },
+    { label: 'Panjang', value: 'Custom' },
+    { label: 'Ketebalan', value: '0.75 mm' },
   ]
 
   // Compact 4-Row Specifications matching Image 2 Parameter box
   const compactSpecs = [
-    { label: 'Lapisan Pelindung', value: 'Zinium / Galvanis High-Tensile G550' },
-    { label: 'Profil Permukaan', value: 'Motif Sirip Pengaku Embossed Connector' },
-    { label: 'Efisiensi Cor', value: 'Hemat Beton hingga 18.31%' },
-    { label: 'Kapasitas Beban', value: 'Heavy Duty Bentang Lebar Beban Berat (High-Rise)', isHighlight: true }
+    { label: 'Lebar Efektif', value: '620 mm' },
+    { label: 'Tinggi', value: '55 mm' },
+    { label: 'Panjang', value: 'Custom' },
+    { label: 'Ketebalan', value: '0.75 mm' },
   ]
 
   const coreSpecs = [
-    { label: 'Material', value: 'Zinium G550', sub: 'Tegangan leleh minimum 5500 kg/cm²' },
-    { label: 'SNI Material', value: '4096:2007 & SNI 8399:2017' },
     { label: 'Lebar Efektif', value: '620 mm' },
-    { label: 'Lapisan Pelindung', value: 'Zinc – Aluminium' }
+    { label: 'Tinggi', value: '55 mm' },
+    { label: 'Panjang', value: 'Custom' },
+    { label: 'Ketebalan', value: '0.75 mm' },
   ]
 
   const specDetails: RoofingSpecDetail[] = [
-    { label: 'Nama Produk', value: 'KF 620 Floordeck KENCANA' },
-    { label: 'Kategori Produk', value: 'Struktural / Struktural Decking / Floordeck Plat Bondek' },
-    { label: 'Bahan Baku', value: 'Baja Lapis Zinium / Galvanis High Tensile G550 SNI' },
-    { label: 'SNI Material', value: 'SNI 4096:2007 / SNI 8399:2017' },
+    { label: 'Nama Produk', value: 'KF 620' },
     { label: 'Lebar Efektif', value: '620 mm' },
-    { label: 'Tinggi Gelombang', value: '55 mm' },
-    { label: 'Panjang Lembaran', value: 'Custom sesuai pesanan proyek' },
-    { label: 'Pilihan Ketebalan', value: '0.75 mm' },
-    { label: 'Profil Permukaan', value: 'Motif Sirip Pengaku Embossed Connector Penahan Geser Beton' },
-    { label: 'Efisiensi Cor', value: 'Mereduksi kubikasi cor beton hingga 18.31%' },
-    { label: 'Aplikasi Proyek', value: 'Gedung bertingkat tinggi, pabrik, pergudangan berat, jembatan & mezanin' }
+    { label: 'Tinggi', value: '55 mm' },
+    { label: 'Panjang', value: 'Custom' },
+    { label: 'Ketebalan', value: '0.75 mm' },
   ]
 
   // 8 pure-code Features matching Gambar 2

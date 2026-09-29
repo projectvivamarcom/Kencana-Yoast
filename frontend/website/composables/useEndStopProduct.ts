@@ -90,37 +90,33 @@ export const useEndStopProduct = () => {
 
   // Bottom 4-Column Key Metrics Bar matching Image 2 & WordPress spesifikasi-2-4
   const keyMetrics: RoofingMetric[] = [
-    { label: 'Lebar Efektif', value: '-' },
-    { label: 'Tinggi', value: '-' },
+    { label: 'Ketebalan', value: '0.40 - 0.60 mm' },
     { label: 'Panjang', value: '4 m' },
-    { label: 'Ketebalan', value: '0.40 – 0.60 mm' }
+    { label: 'Penghematan Beton', value: '+/- 0.0235 m³ / 1 m²' },
+    { label: 'Fungsi', value: 'Menahan luberan air beton cor' },
   ]
 
   // Compact 4-Row Specifications matching Image 2 Parameter box
   const compactSpecs = [
-    { label: 'Lapisan Pelindung', value: 'Zinium G550 Tahan Karat' },
-    { label: 'Fungsi Utama', value: 'Penutup Ujung Gelombang Floordeck' },
-    { label: 'Efisiensi', value: 'Penghematan beton ± 0.0235 m³/m²' },
-    { label: 'Keunggulan Kerja', value: 'Menahan luberan air beton cor & hasil rapi', isHighlight: true }
+    { label: 'Ketebalan', value: '0.40 - 0.60 mm' },
+    { label: 'Panjang', value: '4 m' },
+    { label: 'Penghematan Beton', value: '+/- 0.0235 m³ / 1 m²' },
+    { label: 'Fungsi', value: 'Menahan luberan air beton cor' },
   ]
 
   const coreSpecs = [
-    { label: 'Material', value: 'Zinium G550', sub: 'Tegangan leleh minimum 5500 kg/cm²' },
-    { label: 'SNI Material', value: '4096:2007 & SNI 8399:2017' },
+    { label: 'Ketebalan', value: '0.40 - 0.60 mm' },
     { label: 'Panjang', value: '4 m' },
-    { label: 'Ketebalan', value: '0.40 – 0.60 mm' }
+    { label: 'Penghematan Beton', value: '+/- 0.0235 m³ / 1 m²' },
+    { label: 'Fungsi', value: 'Menahan luberan air beton cor' },
   ]
 
   const specDetails: RoofingSpecDetail[] = [
-    { label: 'Nama Produk', value: 'End Stop Floordeck KENCANA' },
-    { label: 'Kategori Produk', value: 'Struktural / Struktural Decking / End Stop Aksesoris Dek' },
-    { label: 'Bahan Baku', value: 'Baja Lapis Zinium G550 Berkekuatan Tarik Tinggi' },
-    { label: 'SNI Material', value: 'SNI 4096:2007 / SNI 8399:2017' },
-    { label: 'Panjang Standar', value: '4 Meter' },
-    { label: 'Pilihan Ketebalan', value: '0.40 – 0.60 mm' },
-    { label: 'Fungsi Aplikasi', value: 'Menahan luberan air beton cor dan menghasilkan beton yang lebih rapi' },
-    { label: 'Penghematan Beton', value: '± 0.0235 m³ / 1 m²' },
-    { label: 'Sifat Material', value: 'Tahan korosi, kaku, presisi lekuk, tidak berkarat' }
+    { label: 'Nama Produk', value: 'End Stop' },
+    { label: 'Ketebalan', value: '0.40 - 0.60 mm' },
+    { label: 'Panjang', value: '4 m' },
+    { label: 'Penghematan Beton', value: '+/- 0.0235 m³ / 1 m²' },
+    { label: 'Fungsi', value: 'Menahan luberan air beton cor dan menghasilkan beton yang lebih rapi' },
   ]
 
   // 8 pure-code Features matching Gambar 2

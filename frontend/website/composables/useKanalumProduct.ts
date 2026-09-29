@@ -40,25 +40,22 @@ export const useKanalumProduct = () => {
 
   // Key metrics 4-column bar matching live site
   const keyMetrics: RoofingMetric[] = [
-    { label: 'Dimensi', value: 'C 100 – C 150' },
-    { label: 'Panjang', value: '6 M' },
-    { label: 'Ketebalan', value: '1.00 – 2.25 mm' },
-    { label: 'Lapisan Pelindung', value: 'AZ 100 (100 gr/m²)' }
+    { label: 'Panjang', value: '6 m' },
+    { label: 'Ketebalan', value: '1.00 | 1.80 | 2.00 | 2.20 | 2.25 mm' },
+    { label: 'Lapisan', value: 'Hot-Dip 100 gram/m²' },
+    { label: 'Dimensi', value: 'C 100 s/d C 150' },
   ]
 
   // Parameter specifications table
   const specDetails: RoofingSpecDetail[] = [
-    { label: 'Nama Produk', value: 'Kanalum (Kanal C Berat Tahan Karat) KENCANA' },
-    { label: 'Kategori Produk', value: 'Struktural / Rangka Baja Berat / Purlin & Gording' },
-    { label: 'Bahan Baku', value: 'Baja Struktural Mutu Tinggi Lapis Aluminium-Seng (Hot-Dip AZ 100)' },
-    { label: 'Massa Lapisan', value: '100 gram / m² (Zinc-Aluminium Alloy)' },
-    { label: 'Standar Mutu', value: 'SNI Terverifikasi untuk Konstruksi Gedung & Gudang' },
-    { label: 'Panjang Standar', value: '6.00 Meter' },
-    { label: 'Pilihan Dimensi Profil', value: 'C100 (100x26 mm), C120 (120x31 mm), C125 (125x45 mm), C150 (150x50 mm)' },
-    { label: 'Pilihan Ketebalan', value: '1.00 | 1.80 | 2.00 | 2.20 | 2.25 mm (#TidakTipuTipu)' },
-    { label: 'Keunggulan Efisiensi', value: 'Siap langsung dipasang tanpa perlu proses & biaya cat meni tambahan' },
-    { label: 'Fitur Khusus', value: 'Tersedia lubang support/trekstang pabrikasi presisi untuk sambungan tie rod' },
-    { label: 'Aplikasi Konstruksi', value: 'Gording atap bentang lebar, tiang kanopi komersial, balok sekunder gudang' }
+    { label: 'Nama Produk', value: 'Kanalum' },
+    { label: 'Panjang', value: '6 m' },
+    { label: 'Dimensi 1', value: 'C 100 x 30 x 15 mm' },
+    { label: 'Dimensi 2', value: 'C 100 x 50 x 20 mm' },
+    { label: 'Dimensi 3', value: 'C 125 x 50 x 20 mm' },
+    { label: 'Dimensi 4', value: 'C 150 x 50 x 20 mm' },
+    { label: 'Ketebalan', value: '1.00 | 1.80 | 2.00 | 2.20 | 2.25 mm' },
+    { label: 'Lapisan', value: 'Aluminium - Seng (Hot-Dip) 100 gram/m²' },
   ]
 
   // Showcase Cards

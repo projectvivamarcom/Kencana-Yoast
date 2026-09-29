@@ -41,10 +41,10 @@ export function usePintuKMProduct() {
   ]
 
   const keyMetrics = [
-    { label: 'Dimensi Standar', value: '70 × 200 cm (Custom)' },
-    { label: 'Tebal Daun Pintu', value: '0.35 mm' },
-    { label: 'Tebal Kusen Pintu', value: '0.60 - 0.70 mm' },
-    { label: 'Ketahanan Air', value: '100% Waterproof' }
+    { label: 'Lebar', value: '70 cm' },
+    { label: 'Tinggi', value: '200 cm' },
+    { label: 'Dimensi', value: 'Custom' },
+    { label: 'Ketebalan', value: '0.35 mm' },
   ]
 
   const productData = {

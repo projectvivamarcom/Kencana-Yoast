@@ -40,24 +40,18 @@ export const useNokAtapLengkungProduct = () => {
   // Key metrics 4-column bar
   const keyMetrics: RoofingMetric[] = [
     { label: 'Lebar Profil', value: '520 mm' },
-    { label: 'Panjang Efektif', value: '0.55 Meter' },
-    { label: 'Tebal Standar', value: '0.25 – 0.35 mm' },
-    { label: 'Bahan Material', value: 'Zinium G300/G550' }
+    { label: 'Tinggi Profil', value: '- mm' },
+    { label: 'Panjang', value: '0,55 m' },
+    { label: 'Ketebalan', value: '0.25 - 0.35 mm' },
   ]
 
   // Parameter specifications table
   const specDetails: RoofingSpecDetail[] = [
-    { label: 'Nama Produk', value: 'Nok Atap Lengkung KENCANA' },
-    { label: 'Bahan Baku', value: 'Baja Lapis Zinium (55% Al, 43.5% Zn, 1.5% Si) SNI 4096:2007' },
-    { label: 'Lapisan Pelindung', value: 'BjLAS AZ100 Resmi Kencana' },
-    { label: 'Finishing Permukaan', value: 'Color Coated Premium & Zinium Galvalume' },
-    { label: 'Lebar Profil Total', value: '520 mm' },
-    { label: 'Dimensi Pembagian', value: 'Sayap Kiri 175 mm, Lekuk Tengah 200 mm, Sayap Kanan 175 mm' },
-    { label: 'Panjang Standar', value: '0.55 Meter (55 cm)' },
-    { label: 'Pilihan Ketebalan', value: '0.25 – 0.35 mm' },
-    { label: 'Bentuk Geometri', value: 'Lengkung Crimping Khusus Atap Melengkung' },
-    { label: 'Aplikasi Atap', value: 'Atap Lengkung Kencana, Kanopi Curved, Kubah, Fasilitas Olahraga' },
-    { label: 'Sertifikasi Mutu', value: 'SNI 4096:2007 & SNI 8399:2017' }
+    { label: 'Nama Produk', value: 'Nok Lengkung' },
+    { label: 'Lebar Profil', value: '520 mm' },
+    { label: 'Tinggi Profil', value: '- mm' },
+    { label: 'Panjang', value: '0,55 m' },
+    { label: 'Ketebalan', value: '0.25 - 0.35 mm' },
   ]
 
   // Showcase Cards

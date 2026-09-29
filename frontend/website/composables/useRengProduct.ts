@@ -40,25 +40,20 @@ export const useRengProduct = () => {
 
   // Key metrics 4-column bar matching live site
   const keyMetrics: RoofingMetric[] = [
-    { label: 'Lebar Efektif', value: '30 mm' },
-    { label: 'Tinggi', value: '28 mm' },
-    { label: 'Panjang', value: '6 M' },
-    { label: 'Ketebalan', value: '0.35 – 0.50 mm' }
+    { label: 'Panjang', value: '6 m' },
+    { label: 'Ketebalan', value: '0.35 - 0.50 mm' },
+    { label: 'Varian Profil', value: 'TH 25 | TH 30 | TH 45' },
+    { label: 'Material', value: 'G 550 (SNI)' },
   ]
 
   // Parameter specifications table
   const specDetails: RoofingSpecDetail[] = [
-    { label: 'Nama Produk', value: 'Reng Asimetris KENCANA' },
-    { label: 'Kategori Produk', value: 'Struktural / Rangka Baja Ringan / Reng Atap' },
-    { label: 'Bahan Baku', value: 'Baja Lapis Zinium (55% Al, 43.5% Zn, 1.5% Si) High Tensile G550' },
-    { label: 'Standar Mutu', value: 'SNI 8399:2017 (Rangka Baja Ringan) & SNI 4096:2007/2019 (BjLAS)' },
-    { label: 'Lapisan Pelindung (Coating)', value: 'AZ 100 / AZ 150 (Tahan Korosi & Iklim Tropis)' },
-    { label: 'Panjang Standar', value: '6.00 Meter' },
-    { label: 'Varian Profil', value: 'TH 25 (T:25mm), TH 30 (T:30mm), TH 45 (T:45mm)' },
-    { label: 'Pilihan Ketebalan', value: '0.35 – 0.50 mm (#TidakTipuTipu)' },
-    { label: 'Bentuk Penampang', value: 'Top Hat / Trapesium Asimetris dengan Bibir Pengaku Kunci' },
-    { label: 'Fungsi Utama', value: 'Profil dudukan dan kuncian genteng metal, keramik, beton, dan tanah liat' },
-    { label: 'Kompatibilitas Kasau', value: 'Kanal C75, Kanal C80, dan Rangka Baja Ringan KENCANA' }
+    { label: 'Nama Produk', value: 'Reng Asimetris' },
+    { label: 'Panjang', value: '6 m' },
+    { label: 'Ketebalan', value: '0.35 - 0.50 mm' },
+    { label: 'Varian Profil', value: 'TH 25 (T:25 mm), TH 30 (T:30 mm), TH 45 (T:45 mm)' },
+    { label: 'Material', value: 'G 550' },
+    { label: 'Standar Mutu', value: 'SNI BjLAS 4096:2007/2019, SNI 8399:2017' },
   ]
 
   // Showcase Cards

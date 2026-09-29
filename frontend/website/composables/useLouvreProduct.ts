@@ -184,52 +184,19 @@ export const useLouvreProduct = () => {
 
   // Pure HTML/Vue data matching 2026 catalog
   const keyMetrics: LouvreMetric[] = [
-    {
-      label: 'Lebar',
-      value: '150 cm',
-      unit: '',
-      sublabel: 'Lebar dimensi standar'
-    },
-    {
-      label: 'Tinggi',
-      value: '250 cm',
-      unit: '',
-      sublabel: 'Tinggi dimensi standar'
-    },
-    {
-      label: 'Dimensi',
-      value: 'Custom',
-      unit: '',
-      sublabel: 'Disesuaikan dengan pesanan'
-    },
-    {
-      label: 'Ketebalan',
-      value: '0.35 – 0.50 mm',
-      unit: '',
-      sublabel: 'Ketebalan profil baja ringan'
-    }
+    { label: 'Lebar', value: '150 cm' },
+    { label: 'Tinggi', value: '250 cm' },
+    { label: 'Dimensi', value: 'Custom' },
+    { label: 'Ketebalan', value: '0.35 - 0.50 mm' },
   ]
 
   // Pure HTML/Vue data transformed from raster Group-48096474.png
   const materialSpecs: LouvreMaterialSpec[] = [
-    {
-      label: 'Material',
-      value: 'Zinium G550',
-      description: 'Baja lapis paduan aluminium-seng mutu tinggi 550 MPa kokoh & presisi.',
-      tag: 'Baja Mutu Tinggi'
-    },
-    {
-      label: 'SNI Material',
-      value: '4096:2007',
-      description: 'Bersertifikat Standar Nasional Indonesia untuk lembaran baja lapis aluminium-seng.',
-      tag: 'SNI Resmi'
-    },
-    {
-      label: 'Lapisan Pelindung',
-      value: 'Zinc – Aluminium',
-      description: 'Perlindungan ganda ekstra terhadap oksidasi karat dan paparan cuaca tropis ekstrem.',
-      tag: 'Anti Karat'
-    }
+    { label: 'Nama Produk', value: 'Louvre' },
+    { label: 'Lebar', value: '150 cm' },
+    { label: 'Tinggi', value: '250 cm' },
+    { label: 'Dimensi', value: 'Custom' },
+    { label: 'Ketebalan', value: '0.35 - 0.50 mm' },
   ]
 
   // 5 Authentic Louvre Color Swatches matching official site

@@ -41,21 +41,17 @@ export const useAircladProduct = () => {
   const keyMetrics: RoofingMetric[] = [
     { label: 'Lebar Efektif', value: '905 mm' },
     { label: 'Tinggi Gelombang', value: '40 mm' },
-    { label: 'Tebal Standar', value: '0.30 – 0.60 mm' },
-    { label: 'Bahan Material', value: 'Zinium G550' }
+    { label: 'Ketebalan', value: '0.30 - 0.60 mm' },
+    { label: 'Panjang', value: 'Sesuai pesanan' },
   ]
 
   // Parameter specifications (pure HTML table)
   const specDetails: RoofingSpecDetail[] = [
-    { label: 'Nama Produk', value: 'Airclad KENCANA (Dinding Metal Ventilasi)' },
-    { label: 'Bahan Material', value: 'Baja Lapis Seng Aluminium Zinium SNI 4096:2007' },
-    { label: 'Bentuk Profil', value: 'Interlocking Wall Cladding dengan Kisi Ventilasi' },
+    { label: 'Nama Produk', value: 'AirClad (Dinding Metal Ventilasi)' },
     { label: 'Lebar Efektif', value: '905 mm' },
     { label: 'Tinggi Gelombang', value: '40 mm' },
-    { label: 'Ketebalan Lembaran', value: '0.30 mm – 0.60 mm (BMT / TCT)' },
-    { label: 'Fungsi Utama', value: 'Pelindung Dinding Eksterior & Fasad Berventilasi' },
-    { label: 'Kuat Tarik Baja', value: 'G550 (≥ 550 MPa, High Tensile)' },
-    { label: 'Standar Mutu', value: 'SNI 4096:2007, SNI 8399:2017' }
+    { label: 'Panjang', value: 'Sesuai pesanan' },
+    { label: 'Ketebalan', value: '0.30 - 0.60 mm' },
   ]
 
   // 2-Column Showcase Cards in Pure HTML Code

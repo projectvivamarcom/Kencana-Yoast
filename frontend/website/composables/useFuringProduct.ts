@@ -88,39 +88,37 @@ export const useFuringProduct = () => {
 
   // Bottom 4-Column Key Metrics Bar matching Image 2
   const keyMetrics: RoofingMetric[] = [
-    { label: 'Ukuran Profil', value: '33×15 & 35×15 mm' },
-    { label: 'Panjang Standar', value: 'Custom' },
-    { label: 'Pilihan Tebal', value: '0.35 – 0.60 mm' },
-    { label: 'Sistem Rangka', value: 'Modular Suspensi Klip' }
+    { label: 'Tinggi Profil Furing', value: '33 | 35 mm' },
+    { label: 'Tinggi Sayap', value: '15 mm' },
+    { label: 'Ketebalan', value: '0.35 - 0.60 mm' },
+    { label: 'Panjang', value: 'Custom' },
   ]
 
   // Compact 4-Row Specifications matching Image 2 Parameter box
   const compactSpecs = [
-    { label: 'Lapisan Pelindung', value: 'Zinc – Aluminium (55% Al, 43.5% Zn, 1.5% Si)' },
-    { label: 'Pilihan Profil', value: 'Tinggi Profil 33 | 35 mm, Tinggi Sayap 15 mm' },
-    { label: 'Panjang Standar', value: 'Custom Sesuai Kebutuhan' },
-    { label: 'Pasangan Komponen', value: 'Hanger Plafon, Bracket, Tie Rod M4 + Mur', isHighlight: true }
+    { label: 'Tinggi Profil Furing', value: '33 | 35 mm' },
+    { label: 'Lebar Bibir Furing', value: '8.5 | 9.6 mm' },
+    { label: 'Tinggi Sayap', value: '15 mm' },
+    { label: 'Ketebalan', value: '0.35 - 0.60 mm' },
   ]
 
   const coreSpecs = [
-    { label: 'Material', value: 'Zinium G550', sub: 'Tegangan leleh minimum 5500 kg/cm²' },
-    { label: 'SNI Material', value: '4096:2007 & SNI 8399:2017' },
-    { label: 'Panjang', value: 'Custom' },
-    { label: 'Ketebalan', value: '0.35 – 0.60 mm' }
+    { label: 'Tinggi Profil Furing', value: '33 | 35 mm' },
+    { label: 'Lebar Bibir Furing', value: '8.5 | 9.6 mm' },
+    { label: 'Tinggi Sayap', value: '15 mm' },
+    { label: 'Ketebalan', value: '0.35 - 0.60 mm' },
   ]
 
   const specDetails: RoofingSpecDetail[] = [
-    { label: 'Nama Produk', value: 'Furing System KENCANA' },
-    { label: 'Kategori Produk', value: 'Struktural / Rangka Plafon / Furring Channel System' },
-    { label: 'Bahan Baku', value: 'Baja Lapis Zinium G550 Berkekuatan Tarik Tinggi' },
-    { label: 'SNI Material', value: 'SNI 4096:2007 / SNI 8399:2017' },
-    { label: 'Lapisan Pelindung', value: 'Aluminium-Zinc (55% Al, 43.5% Zn, 1.5% Si)' },
-    { label: 'Dimensi Batang Furing', value: 'Tinggi Profil 33 | 35 mm, Lebar Bibir 8.5 | 9.6 mm, Tinggi Sayap 15 mm' },
-    { label: 'Dimensi Hanger Plafon', value: 'Tinggi Profil 35 mm, Lebar Bibir 31 mm' },
-    { label: 'Panjang Standar', value: 'Custom Sesuai Permintaan' },
-    { label: 'Pilihan Ketebalan Furing', value: '0.35 – 0.60 mm' },
-    { label: 'Sistem Penggantung', value: 'Tie Rod M4 + Mur + Hanger + Bracket' },
-    { label: 'Sifat Material', value: 'Anti rayap, anti lapuk, tahan lentur tinggi, tidak merambatkan api' }
+    { label: 'Nama Produk', value: 'Furing System' },
+    { label: 'Furing Tinggi Profil', value: '33 | 35 mm' },
+    { label: 'Furing Lebar Bibir', value: '8.5 | 9.6 mm' },
+    { label: 'Furing Tinggi Sayap', value: '15 mm' },
+    { label: 'Furing Ketebalan', value: '0.35 - 0.60 mm' },
+    { label: 'Furing Panjang', value: 'Custom' },
+    { label: 'Hanger Tinggi Profil', value: '35 mm' },
+    { label: 'Hanger Lebar Bibir', value: '31 mm' },
+    { label: 'Aksesori Komponen', value: 'Tie Rod M4 + Mur, Bracket, Hanger' },
   ]
 
   // 8 pure-code Features matching Gambar 2

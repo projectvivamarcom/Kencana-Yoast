@@ -41,23 +41,17 @@ export const useNokAtapStandartProduct = () => {
   const keyMetrics: RoofingMetric[] = [
     { label: 'Lebar Profil', value: '350 mm' },
     { label: 'Tinggi Profil', value: '120 mm' },
-    { label: 'Panjang Standar', value: '4 Meter' },
-    { label: 'Bahan Material', value: 'Zinium G300/G550' }
+    { label: 'Panjang', value: '4 m' },
+    { label: 'Ketebalan', value: '0.25 - 0.35 mm' },
   ]
 
   // Parameter specifications table
   const specDetails: RoofingSpecDetail[] = [
-    { label: 'Nama Produk', value: 'Nok Standart (Segitiga) KENCANA' },
-    { label: 'Bahan Baku', value: 'Baja Lapis Zinium (55% Al, 43.5% Zn, 1.5% Si) SNI 4096:2007' },
-    { label: 'Lapisan Pelindung', value: 'BjLAS AZ100 / AZ150 Tahan Karat Optimal' },
-    { label: 'Finishing Permukaan', value: 'Color Coated Premium & Zinium Natural Spangle' },
+    { label: 'Nama Produk', value: 'Nok Standar (Segitiga)' },
     { label: 'Lebar Profil', value: '350 mm' },
     { label: 'Tinggi Profil', value: '120 mm' },
-    { label: 'Panjang Standar', value: '4 Meter' },
-    { label: 'Pilihan Ketebalan', value: '0.25 | 0.30 | 0.35 | 0.40 | 0.45 | 0.50 mm' },
-    { label: 'Bentuk Geometri', value: 'Segitiga Klasik Universal (Apex Ridge)' },
-    { label: 'Aplikasi Atap', value: 'Atap KR-3, KR-5, KR-9, KR-10, Ecospan, Ecotrim, dan Spandek' },
-    { label: 'Sertifikasi Mutu', value: 'SNI 4096:2007, BjLAS Resmi Kencana' }
+    { label: 'Panjang', value: '4 m' },
+    { label: 'Ketebalan', value: '0.25 - 0.35 mm' },
   ]
 
   // Showcase Cards

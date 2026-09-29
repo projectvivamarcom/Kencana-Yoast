@@ -79,44 +79,39 @@ export const useKanalCProduct = () => {
 
   // Top 4-Column Dimension Metrics Bar matching live website Screenshot 5 exactly
   const dimensionMetrics = [
-    { label: 'Lebar Efektif', value: 'C75 / C80' },
     { label: 'Panjang', value: '6 m' },
-    { label: 'Ketebalan', value: '0.45 – 1.00 mm' },
-    { label: 'Material', value: 'G550 SNI' }
+    { label: 'Ketebalan', value: '0.45 - 1.00 mm' },
+    { label: 'Material', value: 'G 550' },
+    { label: 'Standar Mutu', value: 'SNI BjLAS 4096:2007/2019 & SNI 8399:2017' },
   ]
 
   // Key core specs matching right column in Screenshot 5
   const coreSpecs = [
-    { label: 'Material', value: 'Zinium G550', sub: 'Tegangan leleh minimum 5500 kg/cm2' },
-    { label: 'SNI Material', value: '4096:2019' },
-    { label: 'Panjang Max', value: '6 Meter' },
-    { label: 'Lapisan pelindung', value: 'Zinc – Aluminium' }
+    { label: 'Panjang', value: '6 m' },
+    { label: 'Ketebalan', value: '0.45 - 1.00 mm' },
+    { label: 'Material', value: 'G 550' },
+    { label: 'Standar Mutu', value: 'SNI BjLAS 4096:2007/2019 & SNI 8399:2017' },
   ]
 
   // Key metrics for components requiring RoofingMetric[] - dimension bar
   const keyMetrics: RoofingMetric[] = [
-    { label: 'Lebar Efektif', value: '30 cm' },
-    { label: 'Tinggi Sayap', value: '28 cm' },
-    { label: 'Panjang Max', value: '6 Meter' },
-    { label: 'Pilihan Tebal', value: '0.45 – 1.00 mm' }
+    { label: 'Panjang', value: '6 m' },
+    { label: 'Ketebalan', value: '0.45 - 1.00 mm' },
+    { label: 'Material', value: 'G 550' },
+    { label: 'Standar Mutu', value: 'SNI BjLAS 4096:2007/2019 & SNI 8399:2017' },
   ]
 
   // Complete Parameter specifications table
   const specDetails: RoofingSpecDetail[] = [
-    { label: 'Nama Produk', value: 'Kanal C (Truss) KENCANA' },
-    { label: 'Kategori Produk', value: 'Struktural / Rangka Baja Ringan / Rangka Atap' },
-    { label: 'Bahan Baku', value: 'Zinium G550 (Tegangan leleh minimum 5500 kg/cm²)' },
-    { label: 'SNI Material', value: '4096:2019 (BjLAS) & SNI 8399:2017 (Rangka Baja Ringan)' },
-    { label: 'Rekomendasi Resmi', value: 'HAKI (Himpunan Ahli Konstruksi Indonesia)' },
-    { label: 'Lapisan Pelindung', value: 'Zinc – Aluminium (AZ 100 / AZ 150)' },
-    { label: 'Panjang Max', value: '6.00 Meter' },
-    { label: 'Lebar Efektif Profil', value: '30 cm / Profil C75 (75 mm) & Profil C80 (80 mm)' },
-    { label: 'Tinggi Sayap (Flange)', value: '28 cm / Flens 30 – 35 mm & Bibir Lip 6 – 9 mm' },
-    { label: 'Pilihan Ketebalan', value: '0.45 | 0.50 | 0.55 | 0.60 | 0.65 | 0.70 | 0.75 | 0.80 | 0.85 | 1.00 mm (#TidakTipuTipu)' },
-    { label: 'Fitur Penguat', value: 'Profil Memiliki Rusuk Pengaku Emboss KENCANA' },
-    { label: 'Perangkat Lunak Desain', value: 'Software Rekayasa MaxiCAD Kencana' },
-    { label: 'Uji Laboratorium', value: 'Lolos Uji Tarik & Beban Uji Lab Terakreditasi' },
-    { label: 'Aplikasi Utama', value: 'Kuda-kuda rangka atap baja ringan, batang tarik & tekan, tiang struktur, rangka partisi' }
+    { label: 'Nama Produk', value: 'Kanal C' },
+    { label: 'Panjang', value: '6 m' },
+    { label: 'Ketebalan', value: '0.45 - 1.00 mm' },
+    { label: 'Profil C80', value: '80 x 30 x 9 x 8 mm' },
+    { label: 'Profil C75', value: '75 x 35 x 9 x 8 mm' },
+    { label: 'Profil C75 Klasik', value: '75 x 33 x 8 x 8 mm' },
+    { label: 'Material', value: 'G 550' },
+    { label: 'Standar Mutu', value: 'SNI BjLAS 4096:2007/2019, SNI 8399:2017' },
+    { label: 'Rekomendasi', value: 'HAKI (Himpunan Ahli Konstruksi Indonesia)' },
   ]
 
   // The 8 EXACT Features from original infographic Group-48096761-scaled.png

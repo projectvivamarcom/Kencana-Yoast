@@ -41,23 +41,17 @@ export const useNokCroppingProduct = () => {
   const keyMetrics: RoofingMetric[] = [
     { label: 'Lebar Profil', value: '385 mm' },
     { label: 'Tinggi Profil', value: '105 mm' },
-    { label: 'Panjang Standar', value: '6 m (Bisa Custom)' },
-    { label: 'Bahan Material', value: 'Zinium G300/G550' }
+    { label: 'Panjang', value: '6 m, dan bisa custom' },
+    { label: 'Ketebalan', value: '0.25 - 0.35 mm' },
   ]
 
   // Parameter specifications table
   const specDetails: RoofingSpecDetail[] = [
-    { label: 'Nama Produk', value: 'Nok Cropping KENCANA' },
-    { label: 'Bahan Baku', value: 'Baja Lapis Zinium (55% Al, 43.5% Zn, 1.5% Si) SNI 4096:2007' },
-    { label: 'Lapisan Pelindung', value: 'BjLAS AZ100 / AZ150 (Tahan Korosi Prima)' },
-    { label: 'Finishing Permukaan', value: 'Color Coated Premium / Zinium Regular Spangle' },
+    { label: 'Nama Produk', value: 'Nok Cropping' },
     { label: 'Lebar Profil', value: '385 mm' },
     { label: 'Tinggi Profil', value: '105 mm' },
-    { label: 'Panjang Standar', value: '6 Meter (Tersedia opsi panjang custom)' },
-    { label: 'Pilihan Ketebalan', value: '0.25 – 0.35 mm' },
-    { label: 'Fungsi Utama', value: 'Penutup celah bubungan puncak atap berprofil gelombang cropping' },
-    { label: 'Kompatibilitas Atap', value: 'Atap Ecospan, KR-3, KR-5, Trimlock, dan Atap Galvalum Kencana' },
-    { label: 'Sertifikasi Mutu', value: 'SNI 4096:2007, Standar Kualitas Kencana Resmi' }
+    { label: 'Panjang', value: '6 m, dan bisa custom' },
+    { label: 'Ketebalan', value: '0.25 - 0.35 mm' },
   ]
 
   // Showcase Cards

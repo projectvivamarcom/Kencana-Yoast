@@ -40,24 +40,17 @@ export const useCnpBajaHitamProduct = () => {
 
   // Key metrics 4-column bar matching live site
   const keyMetrics: RoofingMetric[] = [
-    { label: 'Dimensi', value: 'C 100 – C 150' },
-    { label: 'Panjang', value: '6 M' },
-    { label: 'Ketebalan', value: '1.75 – 2.50 mm' },
-    { label: 'Standar Mutu', value: 'SNI 4096:2007' }
+    { label: 'Dimensi', value: 'C 100x50 | C 125x50 | C 150x50 mm' },
+    { label: 'Ketebalan', value: '1.75 | 1.80 | 2.00 | 2.20 | 2.25 | 2.30 | 2.50 mm' },
+    { label: 'Tipe', value: 'Kanal Purlin' },
+    { label: 'Aplikasi', value: 'Gording atap, dinding cladding, tiang' },
   ]
 
   // Parameter specifications table
   const specDetails: RoofingSpecDetail[] = [
-    { label: 'Nama Produk', value: 'CNP Baja Hitam KENCANA' },
-    { label: 'Kategori Produk', value: 'Struktural / Rangka Baja Berat / CNP Kanal Purlin' },
-    { label: 'Bahan Baku', value: 'Baja Karbon Struktural (Mild Steel) Berkekuatan Tinggi Standar SNI' },
-    { label: 'Bentuk Penampang', value: 'Kanal C Lip Channel dengan Lekukan Bibir Pengaku' },
-    { label: 'Panjang Standar', value: '6.00 Meter' },
-    { label: 'Varian Dimensi', value: 'C 100 x 50 mm, C 125 x 50 mm, C 150 x 50 mm' },
-    { label: 'Pilihan Ketebalan', value: '1.75 | 1.80 | 2.00 | 2.20 | 2.25 | 2.30 | 2.50 mm' },
-    { label: 'Fitur Khusus', value: 'Tersedia lubang support/trekstang pabrikasi presisi untuk kemudahan instalasi baut' },
-    { label: 'Karakteristik', value: 'Daya dukung beban aksial & lentur sangat tinggi, mudah dilas & disambung baut' },
-    { label: 'Aplikasi Utama', value: 'Gording atap bentang lebar, dinding pembungkus (cladding), balok sekunder, tiang kanopi' }
+    { label: 'Nama Produk', value: 'CNP Baja Hitam' },
+    { label: 'Dimensi', value: 'C 100 x 50 | C 125 x 50 | C 150 x 50 mm' },
+    { label: 'Ketebalan', value: '1.75 | 1.80 | 2.00 | 2.20 | 2.25 | 2.30 | 2.50 mm' },
   ]
 
   // Showcase Cards

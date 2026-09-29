@@ -98,36 +98,36 @@ export const useWireMeshProduct = () => {
 
   // Bottom 4-Column Key Metrics Bar matching Image 2 & WordPress spesifikasi
   const keyMetrics: RoofingMetric[] = [
-    { label: 'Lebar Efektif', value: '-' },
-    { label: 'Tinggi', value: '-' },
-    { label: 'Panjang', value: 'Lembar / Roll' },
-    { label: 'Diameter', value: '4 | 5 | 6 | 7 | 9 | 11 mm' }
+    { label: 'Diameter', value: '4 | 5 | 6 | 7 | 9 | 11 mm' },
+    { label: 'Kualitas Mutu', value: 'U-50 (SNI)' },
+    { label: 'Tegangan Batas', value: '5.000 kg/cm²' },
+    { label: 'Toleransi', value: '0,1 mm' },
   ]
 
   // Compact 4-Row Specifications matching Image 2 Parameter box & WordPress
   const compactSpecs = [
-    { label: 'Kualitas Mutu', value: 'U-50 (Tegangan Batas 5.000 kg/cm²)' },
-    { label: 'Standar Mutu', value: 'SNI Resmi, Toleransi 0,1 mm' },
-    { label: 'Fungsi Utama', value: 'Tulangan untuk Beton / Cor (Concrete)', isHighlight: true },
-    { label: 'Pilihan Diameter', value: '4 | 5 | 6 | 7 | 9 | 11 mm' }
+    { label: 'Diameter', value: '4 | 5 | 6 | 7 | 9 | 11 mm' },
+    { label: 'Kualitas Mutu', value: 'U-50' },
+    { label: 'Tegangan Batas', value: '5.000 kg/cm²' },
+    { label: 'Toleransi', value: '0,1 mm' },
   ]
 
   const coreSpecs = [
-    { label: 'Kualitas Mutu', value: 'U-50', sub: 'SNI Resmi' },
+    { label: 'Diameter', value: '4 | 5 | 6 | 7 | 9 | 11 mm' },
+    { label: 'Kualitas Mutu', value: 'U-50' },
+    { label: 'Tegangan Batas', value: '5.000 kg/cm²' },
     { label: 'Toleransi', value: '0,1 mm' },
-    { label: 'Fungsi', value: 'Tulangan untuk Beton / Cor (Concrete)' },
-    { label: 'Diameter', value: '4 | 5 | 6 | 7 | 9 | 11 mm' }
   ]
 
   const specDetails: RoofingSpecDetail[] = [
-    { label: 'Nama Produk', value: 'Wire Mesh KENCANA' },
-    { label: 'Kategori Produk', value: 'Struktural / Struktural Decking / Wire Mesh' },
-    { label: 'Kualitas Mutu', value: 'U-50 (Tegangan batas 5.000 kg/cm²)' },
-    { label: 'Kekuatan Las', value: 'Tegangan geser kampuh las minimal 2.500 kg/cm²' },
-    { label: 'Toleransi Dimensi', value: 'Toleransi 0,1 mm' },
-    { label: 'Pilihan Diameter', value: '4 | 5 | 6 | 7 | 9 | 11 mm' },
-    { label: 'Bentuk Pasokan', value: 'Lembaran maupun Roll (Ukuran khusus sesuai permintaan)' },
-    { label: 'Aplikasi Proyek', value: 'Tulangan untuk Beton / Cor (Concrete)' }
+    { label: 'Nama Produk', value: 'Wire Mesh' },
+    { label: 'Diameter', value: '4 | 5 | 6 | 7 | 9 | 11 mm' },
+    { label: 'Kualitas', value: 'U-50' },
+    { label: 'Standar Mutu', value: 'SNI' },
+    { label: 'Tegangan Batas', value: '5.000 kg/cm²' },
+    { label: 'Tegangan Geser Las', value: 'min 2.500 kg/cm²' },
+    { label: 'Toleransi', value: '0,1 mm' },
+    { label: 'Bentuk Pasokan', value: 'Lembar maupun roll, ukuran khusus sesuai permintaan' },
   ]
 
   // 8 pure-code Features matching WordPress live content & Gambar 2

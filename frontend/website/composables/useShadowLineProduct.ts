@@ -91,36 +91,30 @@ export const useShadowLineProduct = () => {
     { label: 'Lebar', value: '25 mm + 10 mm' },
     { label: 'Tinggi Lekukan', value: '10 mm' },
     { label: 'Panjang', value: '3 m' },
-    { label: 'Ketebalan', value: '0.35 – 0.50 mm' }
+    { label: 'Ketebalan', value: '0.35 - 0.50 mm' },
   ]
 
   // Compact 4-Row Specifications matching Image 2 Parameter box
   const compactSpecs = [
-    { label: 'Lapisan Pelindung', value: 'Zinc – Aluminium (55% Al, 43.5% Zn, 1.5% Si)' },
-    { label: 'Dimensi Celah', value: '10 mm (Efek Bayangan Melayang)' },
-    { label: 'Panjang Standar', value: '3 m' },
-    { label: 'Fungsi Arsitektural', value: 'Menciptakan celah antara plafon dan dinding', isHighlight: true }
+    { label: 'Lebar', value: '25 mm + 10 mm (Lekukan ke atas)' },
+    { label: 'Tinggi Lekukan', value: '10 mm' },
+    { label: 'Panjang', value: '3 m' },
+    { label: 'Ketebalan', value: '0.35 - 0.50 mm' },
   ]
 
   const coreSpecs = [
-    { label: 'Material', value: 'Zinium G550', sub: 'Tegangan leleh minimum 5500 kg/cm²' },
-    { label: 'SNI Material', value: '4096:2007 & SNI 8399:2017' },
+    { label: 'Lebar', value: '25 mm + 10 mm (Lekukan ke atas)' },
+    { label: 'Tinggi Lekukan', value: '10 mm' },
     { label: 'Panjang', value: '3 m' },
-    { label: 'Ketebalan', value: '0.35 – 0.50 mm' }
+    { label: 'Ketebalan', value: '0.35 - 0.50 mm' },
   ]
 
   const specDetails: RoofingSpecDetail[] = [
-    { label: 'Nama Produk', value: 'Shadow Line KENCANA' },
-    { label: 'Kategori Produk', value: 'Struktural / Rangka Plafon / Aksesori Plafon' },
-    { label: 'Bahan Baku', value: 'Baja Lapis Zinium G550 Berkekuatan Tarik Tinggi' },
-    { label: 'SNI Material', value: 'SNI 4096:2007 / SNI 8399:2017' },
-    { label: 'Lapisan Pelindung', value: 'Aluminium-Zinc (55% Al, 43.5% Zn, 1.5% Si)' },
-    { label: 'Dimensi Lebar', value: '25 mm + 10 mm (Lekukan ke atas)' },
-    { label: 'Tinggi Lekukan', value: '10 mm (Celah 1 cm)' },
-    { label: 'Panjang Standar', value: '3 m' },
-    { label: 'Ketebalan', value: '0.35 – 0.50 mm' },
-    { label: 'Fungsi', value: 'Menciptakan celah antara plafon dan dinding serta menyamarkan dinding tidak rata' },
-    { label: 'Sifat Material', value: 'Anti rayap, anti lapuk, tahan api, tidak memuai/susut' }
+    { label: 'Nama Produk', value: 'Shadow Line' },
+    { label: 'Lebar', value: '25 mm + 10 mm (Lekukan ke atas)' },
+    { label: 'Tinggi Lekukan', value: '10 mm' },
+    { label: 'Panjang', value: '3 m' },
+    { label: 'Ketebalan', value: '0.35 - 0.50 mm' },
   ]
 
   // 8 pure-code Features matching Gambar 2

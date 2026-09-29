@@ -39,23 +39,20 @@ export const useEcospanProduct = () => {
 
   // Key metrics 4-column bar (pure HTML code)
   const keyMetrics: RoofingMetric[] = [
-    { label: 'Lebar Efektif', value: '750 & 1.000 mm' },
+    { label: 'Lebar Efektif', value: '750 mm & 1000 mm' },
     { label: 'Tinggi Gelombang', value: '25 mm' },
-    { label: 'Tebal Standar', value: '0.25 – 0.50 mm' },
-    { label: 'Bahan Material', value: 'Zinium G550' }
+    { label: 'Ketebalan', value: '0.25 - 0.50 mm' },
+    { label: 'Panjang', value: 'Sesuai pesanan, di atas 14 m bisa ROS' },
   ]
 
   // Parameter specifications (pure HTML table)
   const specDetails: RoofingSpecDetail[] = [
-    { label: 'Nama Produk', value: 'Ecospan (750 & 1000) KENCANA' },
-    { label: 'Bahan Material', value: 'Baja Lapis Seng Aluminium Zinium SNI 4096:2007' },
-    { label: 'Bentuk Profil', value: 'Trapesium Bentang Lebar dengan Alur Kapiler Overlap' },
-    { label: 'Lebar Efektif', value: '750 mm (Ecospan 750) & 1.000 mm (Ecospan 1000)' },
+    { label: 'Nama Produk', value: 'Ecospan (750 & 1000)' },
+    { label: 'Lebar Efektif Ecospan 750', value: '750 mm' },
+    { label: 'Lebar Efektif Ecospan 1000', value: '1000 mm' },
     { label: 'Tinggi Gelombang', value: '25 mm' },
-    { label: 'Ketebalan Lembaran', value: '0.25 mm – 0.50 mm (BMT / TCT)' },
-    { label: 'Kuat Tarik Baja', value: 'G550 (≥ 550 MPa, High Tensile Steel)' },
-    { label: 'Aplikasi Khusus', value: 'Dapat Diproses Crimping Melengkung (Crimp Curved Roof)' },
-    { label: 'Standar Mutu', value: 'SNI 4096:2007, SNI 8399:2017' }
+    { label: 'Ketebalan', value: '0.25 - 0.50 mm' },
+    { label: 'Panjang', value: 'Sesuai pesanan, di atas 14 m bisa ROS' },
   ]
 
   // 2-Column Showcase Cards in Pure HTML Code

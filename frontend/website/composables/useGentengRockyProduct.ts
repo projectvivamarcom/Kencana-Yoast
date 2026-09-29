@@ -40,24 +40,22 @@ export const useGentengRockyProduct = () => {
   // Key metrics 4-column bar
   const keyMetrics: RoofingMetric[] = [
     { label: 'Lebar Efektif', value: '800 mm' },
-    { label: 'Finishing Khusus', value: 'Pasir Batu Alam' },
-    { label: 'Tebal Standar', value: '0.25 – 0.40 mm' },
-    { label: 'Bahan Material', value: 'Zinium AZ100 SNI' }
+    { label: 'Finishing', value: 'Taburan Pasir Batu Alam' },
+    { label: 'Ukuran Daun', value: '385 x 800 mm | 770 x 800 mm' },
+    { label: 'Ketebalan', value: '0.25 - 0.40 mm' },
   ]
 
   // Parameter specifications table
   const specDetails: RoofingSpecDetail[] = [
-    { label: 'Nama Produk', value: 'Genteng Rocky KENCANA' },
-    { label: 'Bahan Baku', value: 'Baja Lapis Zinium (55% Al, 43.5% Zn, 1.5% Si) SNI 4096:2007' },
-    { label: 'Finishing Permukaan', value: 'Taburan Pasir Batu Alam Asli (Natural Stone Granules)' },
-    { label: 'Varian Profil Pilihan', value: 'Profil Klasik, Cakra, & Tora-Tora Berpasir' },
+    { label: 'Nama Produk', value: 'Genteng Rocky (Klasik, Tora-Tora, Cakra)' },
+    { label: 'Finishing', value: 'Taburan pasir dari batu alam' },
     { label: 'Lebar Efektif', value: '800 mm' },
-    { label: 'Tinggi Gelombang', value: '15 – 25 mm' },
-    { label: 'Ukuran Daun', value: '1 Susun (385 x 800 mm) / 2 Susun (770 x 800 mm)' },
-    { label: 'Ketebalan Standar', value: '0.25 – 0.40 mm' },
-    { label: 'Jarak Reng Rekomendasi', value: '385 mm' },
-    { label: 'Fitur Isolasi', value: 'Meredam Bising Suara Hujan & Mengurangi Rambatan Panas' },
-    { label: 'Sertifikasi & Standar Mutu', value: 'SNI 4096:2007, BjLAS AZ100 Resmi Kencana' }
+    { label: 'Ukuran 1 Susun', value: '385 x 800 mm' },
+    { label: 'Ukuran 2 Susun', value: '770 x 800 mm' },
+    { label: 'Ketebalan', value: '0.25 - 0.40 mm' },
+    { label: 'Tinggi Gelombang Klasik', value: '25 mm' },
+    { label: 'Tinggi Gelombang Tora-Tora', value: '15 mm' },
+    { label: 'Tinggi Gelombang Cakra', value: '20 mm' },
   ]
 
   // Showcase Cards

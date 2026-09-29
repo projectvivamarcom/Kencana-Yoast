@@ -82,56 +82,18 @@ export function useGreenhouseProduct() {
   ]
 
   const keyMetrics: GreenhouseMetric[] = [
-    {
-      label: 'Lebar',
-      value: '30',
-      unit: 'mm',
-      sublabel: 'Lebar profil rel presisi'
-    },
-    {
-      label: 'Tinggi',
-      value: '11',
-      unit: 'mm',
-      sublabel: 'Kedalaman kuncian rel'
-    },
-    {
-      label: 'Panjang',
-      value: 'Custom',
-      sublabel: 'Sesuai kebutuhan bentang'
-    },
-    {
-      label: 'Ketebalan',
-      value: '0.35 - 0.50',
-      unit: 'mm',
-      sublabel: 'Baja struktural Zinium'
-    }
+    { label: 'Lebar', value: '30 mm' },
+    { label: 'Tinggi', value: '11 mm' },
+    { label: 'Panjang', value: 'Custom' },
+    { label: 'Ketebalan', value: '0.35 - 0.50 mm' },
   ]
 
   const materialSpecs: GreenhouseMaterialSpec[] = [
-    {
-      label: 'Material',
-      value: 'Zinium G300 / G550',
-      description: 'Tegangan leleh minimum 5500 kg/cm²',
-      tag: 'Baja Mutu Tinggi'
-    },
-    {
-      label: 'SNI Material',
-      value: '4096:2007',
-      description: 'Standar Nasional Indonesia baja lapis paduan aluminium-seng',
-      tag: 'Tersertifikasi SNI'
-    },
-    {
-      label: 'Panjang Maksimal',
-      value: 'Custom',
-      description: 'Dapat disesuaikan dengan dimensi struktur rangka greenhouse',
-      tag: 'Custom Order'
-    },
-    {
-      label: 'Lapisan Pelindung',
-      value: 'Zinc - Aluminium',
-      description: 'Proteksi superior anti karat terhadap kelembapan tinggi dan paparan pupuk',
-      tag: 'Anti Korosi'
-    }
+    { label: 'Nama Produk', value: 'Spring Clip' },
+    { label: 'Lebar', value: '30 mm' },
+    { label: 'Tinggi', value: '11 mm' },
+    { label: 'Panjang', value: 'Custom' },
+    { label: 'Ketebalan', value: '0.35 - 0.50 mm' },
   ]
 
   const colorSwatches: GreenhouseColorSwatch[] = [

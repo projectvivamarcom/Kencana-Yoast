@@ -56,14 +56,16 @@ export const useCeilingProduct = () => {
   const keyMetrics: CeilingMetric[] = [
     { label: 'Lebar Efektif', value: '210 mm' },
     { label: 'Tinggi Gelombang', value: '10 mm' },
-    { label: 'Panjang Maximum', value: '3 M' },
-    { label: 'Ketebalan', value: '0.30 – 0.55 mm' }
+    { label: 'Ketebalan', value: '0.30 - 0.55 mm' },
+    { label: 'Panjang Maksimal', value: '3 m' },
   ]
 
   const specDetails: CeilingSpecDetail[] = [
-    { label: 'Bahan', value: 'Pre-Painted Galvalum', highlight: true },
-    { label: 'SNI Bahan', value: '4096:2007', highlight: true },
-    { label: 'Karakteristik', value: 'Memberikan tampilan 3D pada permukaan plafon' }
+    { label: 'Nama Produk', value: 'Ceiling 3D' },
+    { label: 'Lebar Efektif', value: '210 mm' },
+    { label: 'Tinggi Gelombang', value: '10 mm' },
+    { label: 'Ketebalan', value: '0.30 - 0.55 mm' },
+    { label: 'Panjang Maksimal', value: '3 m' },
   ]
 
   const features: CeilingFeatureItem[] = [

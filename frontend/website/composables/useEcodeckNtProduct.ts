@@ -40,25 +40,19 @@ export const useEcodeckNtProduct = () => {
 
   // Key metrics 4-column bar
   const keyMetrics: RoofingMetric[] = [
-    { label: 'Teknologi', value: 'Rigid Deck System' },
     { label: 'Lebar Efektif', value: '1000 mm' },
-    { label: 'Tinggi Gelombang', value: '45 mm' },
-    { label: 'Pilihan Tebal', value: '0.75 – 1.00 mm' }
+    { label: 'Tinggi', value: '45 mm' },
+    { label: 'Panjang', value: 'Custom' },
+    { label: 'Ketebalan', value: '0.75 - 1.00 mm' },
   ]
 
   // Parameter specifications table
   const specDetails: RoofingSpecDetail[] = [
-    { label: 'Nama Produk', value: 'Ecodeck NT Floordeck KENCANA' },
-    { label: 'Kategori Produk', value: 'Struktural / Struktural Decking / Pelat Bondek Rigid' },
-    { label: 'Bahan Baku', value: 'Baja Lapis Zinium / Galvanis Mutu Tinggi Berstandar SNI' },
-    { label: 'Lebar Efektif', value: '1000 mm (1.00 Meter)' },
-    { label: 'Tinggi Gelombang', value: '45 mm' },
-    { label: 'Panjang Lembaran', value: 'Custom sesuai bentang balok proyek (Maksimum 12 Meter)' },
-    { label: 'Pilihan Ketebalan', value: '0.60 | 0.65 | 0.70 | 0.75 | 1.00 mm (#TidakTipuTipu)' },
-    { label: 'Karakteristik Desain', value: 'Profil gelombang rigid dengan kuncian interlocking presisi antar lembaran' },
-    { label: 'Fungsi Utama', value: 'Menggantikan bekisting kayu tradisional secara permanen dan menopang cor dak lantai' },
-    { label: 'Keunggulan Lapangan', value: 'Pemasangan cepat tanpa perancah kayu rumit, efisiensi waktu pengecoran lantai' },
-    { label: 'Aplikasi Proyek', value: 'Rumah tinggal 2-3 lantai, ruko, bangunan komersial, mezanin industri' }
+    { label: 'Nama Produk', value: 'Ecodeck NT 1000' },
+    { label: 'Lebar Efektif', value: '1000 mm' },
+    { label: 'Tinggi', value: '45 mm' },
+    { label: 'Panjang', value: 'Custom' },
+    { label: 'Ketebalan', value: '0.75 - 1.00 mm' },
   ]
 
   // Showcase Cards

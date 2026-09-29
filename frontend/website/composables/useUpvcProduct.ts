@@ -54,24 +54,25 @@ export const useUpvcProduct = () => {
 
   // Key metrics 4-column bar (pure HTML code)
   const keyMetrics: RoofingMetric[] = [
-    { label: 'Lebar Efektif', value: '830 mm' },
-    { label: 'Ketebalan', value: '10 mm Twin-Wall' },
-    { label: 'Peredaman Suhu', value: 'Turun s/d 8°C' },
-    { label: 'Bahan Material', value: 'uPVC Premium + UV' }
+    { label: 'Single Layer Tebal', value: '1.20 | 1.50 mm' },
+    { label: 'Double Layer Tebal', value: '10 | 11 mm' },
+    { label: 'Panjang Maksimum', value: '12 m' },
+    { label: 'Sistem', value: 'Interlocking System' },
   ]
 
   // Parameter specifications (pure HTML table)
   const specDetails: RoofingSpecDetail[] = [
-    { label: 'Nama Produk', value: 'KENCANA uPVC (Twin-Wall)' },
-    { label: 'Bahan Material', value: 'Unplasticized Polyvinyl Chloride (uPVC) Premium' },
-    { label: 'Bentuk Profil', value: 'Twin-Wall Dinding Ganda Berongga (Hollow Insulator)' },
-    { label: 'Lebar Efektif', value: '830 mm (Lebar Total 885 mm)' },
-    { label: 'Ketebalan Total', value: '10 mm (Struktur Sangat Kaku & Kokoh)' },
-    { label: 'Panjang Lembaran', value: 'Custom Sesuai Kebutuhan Lapangan' },
-    { label: 'Peredaman Panas', value: 'Efektif Menurunkan Suhu Ruang 6°C – 8°C' },
-    { label: 'Peredaman Suara', value: 'Meredam Suara Hujan Deras hingga 20 dB (Senyap)' },
-    { label: 'Ketahanan Korosi', value: '100% Bebas Karat, Tahan Asam & Garam Pesisir' },
-    { label: 'Ketahanan Api', value: 'Self-Extinguishing (Padam Sendiri Saat Terbakar)' }
+    { label: 'Nama Produk', value: 'Atap uPVC KENCANA' },
+    { label: 'Bahan Material', value: 'Unplasticized Polyvinyl Chloride (uPVC)' },
+    { label: 'Sistem', value: 'Interlocking System' },
+    { label: 'Single Layer Lebar Efektif', value: '765 mm' },
+    { label: 'Single Layer Tinggi Profil', value: '28 mm' },
+    { label: 'Single Layer Panjang Maksimum', value: '12 m' },
+    { label: 'Single Layer Tebal', value: '1.20 | 1.50 mm' },
+    { label: 'Double Layer Lebar Efektif', value: '860 | 750 mm' },
+    { label: 'Double Layer Tinggi Profil', value: '45 | 40 mm' },
+    { label: 'Double Layer Panjang Maksimum', value: '12 m' },
+    { label: 'Double Layer Ketebalan', value: '10 | 11 mm' },
   ]
 
   // 2-Column Showcase Cards in Pure HTML Code

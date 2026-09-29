@@ -41,24 +41,18 @@ export const useEcodeckProduct = () => {
   // Key metrics 4-column bar
   const keyMetrics: RoofingMetric[] = [
     { label: 'Lebar Efektif', value: '1000 mm' },
-    { label: 'Tinggi Gelombang', value: '45 mm' },
-    { label: 'Hemat Beton', value: '±0.0235 m³/m²' },
-    { label: 'Pilihan Tebal', value: '0.60 – 1.00 mm' }
+    { label: 'Tinggi', value: '45 mm' },
+    { label: 'Panjang', value: 'Custom' },
+    { label: 'Ketebalan', value: '0.60 - 1.00 mm' },
   ]
 
   // Parameter specifications table
   const specDetails: RoofingSpecDetail[] = [
-    { label: 'Nama Produk', value: 'Ecodeck 1000 Floordeck KENCANA' },
-    { label: 'Kategori Produk', value: 'Struktural / Struktural Decking / Floordeck Plat Bondek' },
-    { label: 'Bahan Baku', value: 'Baja Lapis Zinium / Galvanis High Tensile G550 SNI' },
-    { label: 'Lebar Efektif', value: '1000 mm (1.00 Meter)' },
-    { label: 'Tinggi Gelombang', value: '45 mm' },
-    { label: 'Panjang Lembaran', value: 'Custom sesuai bentang balok proyek (Maksimum 12 Meter)' },
-    { label: 'Pilihan Ketebalan', value: '0.60 | 0.65 | 0.70 | 0.75 | 1.00 mm (#TidakTipuTipu)' },
-    { label: 'Profil Permukaan', value: 'Motif Sirip Pengaku Embossed Connector Penahan Geser Beton' },
-    { label: 'Efisiensi Cor Beton', value: 'Hemat volume cor ±0.0235 m³ per m² luas lantai dibanding cor dak konvensional' },
-    { label: 'Fungsi Ganda', value: 'Berfungsi sebagai bekisting permanen sekaligus tulangan positif bawah pelat lantai' },
-    { label: 'Aplikasi Proyek', value: 'Lantai bertingkat ruko, gedung perkantoran, rumah tinggal 2 lantai, mezanin pabrik' }
+    { label: 'Nama Produk', value: 'Ecodeck 1000' },
+    { label: 'Lebar Efektif', value: '1000 mm' },
+    { label: 'Tinggi', value: '45 mm' },
+    { label: 'Panjang', value: 'Custom' },
+    { label: 'Ketebalan', value: '0.60 - 1.00 mm' },
   ]
 
   // Showcase Cards

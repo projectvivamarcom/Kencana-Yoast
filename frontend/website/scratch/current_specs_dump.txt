@@ -1,0 +1,841 @@
+=== useAircladProduct.ts ===
+  keyMetrics (4 items):
+    - Lebar Efektif: 905 mm
+    - Tinggi Gelombang: 40 mm
+    - Ketebalan: 0.30 - 0.60 mm
+    - Panjang: Sesuai pesanan
+  specDetails (5 items):
+    - Nama Produk: AirClad (Dinding Metal Ventilasi)
+    - Lebar Efektif: 905 mm
+    - Tinggi Gelombang: 40 mm
+    - Panjang: Sesuai pesanan
+    - Ketebalan: 0.30 - 0.60 mm
+
+=== useAtapLengkungProduct.ts ===
+  keyMetrics (4 items):
+    - Lebar Efektif: 750 mm
+    - Ketebalan: 0.25 - 0.35 mm
+    - Panjang: 1 m
+    - Dimensi Standar: 500 x 300 x 200 mm
+  specDetails (7 items):
+    - Nama Produk: Atap Lengkung (Lengkung Flora)
+    - Lebar: 750 mm
+    - Ketebalan: 0.25 - 0.35 mm
+    - Panjang: 1 m
+    - Sisi Horizontal: 500 mm
+    - Sisi Lengkung: 300 mm (15 crimp)
+    - Sisi Vertikal: 200 mm
+
+=== useBautProduct.ts ===
+  keyMetrics (4 items):
+    - Tipe Baut: SDS & Waferhead
+    - Ukuran Baut SDS: 10x16 s/d 12x75, 8x13
+    - Ukuran Baut Waferhead: 10x16 | 10x22 | 10x25
+    - Daya Cengkram: Luas, tanpa merusak permukaan
+  coreSpecs (4 items):
+    - Nama Produk: Baut SDS & Baut Waferhead
+    - Ukuran Baut SDS: 10 x 16 | 10 x 19 | 12 x 20 | 12 x 45 | 12 x 50 | 12 x 75 | 8 x 13
+    - Ukuran Baut Waferhead: 10 x 16 | 10 x 22 | 10 x 25
+    - Karakteristik: Berdaya cengkram luas, mengamankan material tipis tanpa merusak permukaan
+
+=== useCeilingProduct.ts ===
+  keyMetrics (4 items):
+    - Lebar Efektif: 210 mm
+    - Tinggi Gelombang: 10 mm
+    - Ketebalan: 0.30 - 0.55 mm
+    - Panjang Maksimal: 3 m
+  specDetails (5 items):
+    - Nama Produk: Ceiling 3D
+    - Lebar Efektif: 210 mm
+    - Tinggi Gelombang: 10 mm
+    - Ketebalan: 0.30 - 0.55 mm
+    - Panjang Maksimal: 3 m
+
+=== useCnpBajaHitamProduct.ts ===
+  keyMetrics (4 items):
+    - Dimensi: C 100x50 | C 125x50 | C 150x50 mm
+    - Ketebalan: 1.75 | 1.80 | 2.00 | 2.20 | 2.25 | 2.30 | 2.50 mm
+    - Tipe: Kanal Purlin
+    - Aplikasi: Gording atap, dinding cladding, tiang
+  specDetails (3 items):
+    - Nama Produk: CNP Baja Hitam
+    - Dimensi: C 100 x 50 | C 125 x 50 | C 150 x 50 mm
+    - Ketebalan: 1.75 | 1.80 | 2.00 | 2.20 | 2.25 | 2.30 | 2.50 mm
+
+=== useEcoclipProduct.ts ===
+  keyMetrics (4 items):
+    - Lebar Efektif: 690 mm & 1000 mm
+    - Tinggi Gelombang: 37 mm
+    - Ketebalan: 0.30 - 0.50 mm
+    - Panjang: Sesuai pesanan, di atas 14 m bisa ROS
+  specDetails (7 items):
+    - Nama Produk: Ecoclip (1000 & 690)
+    - Lebar Efektif Ecoclip 1000: 1000 mm
+    - Lebar Efektif Ecoclip 690: 690 mm
+    - Tinggi Gelombang: 37 mm
+    - Ketebalan: 0.30 - 0.50 mm
+    - Tipe: Boltless
+    - Panjang: Sesuai pesanan, di atas 14 m bisa ROS
+
+=== useEcodeckNtProduct.ts ===
+  keyMetrics (4 items):
+    - Lebar Efektif: 1000 mm
+    - Tinggi: 45 mm
+    - Panjang: Custom
+    - Ketebalan: 0.75 - 1.00 mm
+  specDetails (5 items):
+    - Nama Produk: Ecodeck NT 1000
+    - Lebar Efektif: 1000 mm
+    - Tinggi: 45 mm
+    - Panjang: Custom
+    - Ketebalan: 0.75 - 1.00 mm
+
+=== useEcodeckProduct.ts ===
+  keyMetrics (4 items):
+    - Lebar Efektif: 1000 mm
+    - Tinggi: 45 mm
+    - Panjang: Custom
+    - Ketebalan: 0.60 - 1.00 mm
+  specDetails (5 items):
+    - Nama Produk: Ecodeck 1000
+    - Lebar Efektif: 1000 mm
+    - Tinggi: 45 mm
+    - Panjang: Custom
+    - Ketebalan: 0.60 - 1.00 mm
+
+=== useEconineProduct.ts ===
+  keyMetrics (4 items):
+    - Lebar Efektif: 765 mm
+    - Tinggi Gelombang: 15 mm
+    - Ketebalan: 0.25 - 0.50 mm
+    - Panjang: Sesuai pesanan, di atas 14 m bisa ROS
+  specDetails (5 items):
+    - Nama Produk: Econine 765
+    - Lebar Efektif: 765 mm
+    - Tinggi Gelombang: 15 mm
+    - Ketebalan: 0.25 - 0.50 mm
+    - Panjang: Sesuai pesanan, di atas 14 m bisa ROS
+
+=== useEcosnapProduct.ts ===
+  keyMetrics (4 items):
+    - Lebar Efektif: 445 mm
+    - Tinggi Gelombang: 40 mm
+    - Ketebalan: 0.35 - 0.50 mm
+    - Panjang: Sesuai pesanan, di atas 14 m bisa ROS
+  specDetails (6 items):
+    - Nama Produk: Ecosnap 450
+    - Lebar Efektif: 445 mm
+    - Tinggi Gelombang: 40 mm
+    - Ketebalan: 0.35 - 0.50 mm
+    - Tipe: Boltless
+    - Panjang: Sesuai pesanan, di atas 14 m bisa ROS
+
+=== useEcospanProduct.ts ===
+  keyMetrics (4 items):
+    - Lebar Efektif: 750 mm & 1000 mm
+    - Tinggi Gelombang: 25 mm
+    - Ketebalan: 0.25 - 0.50 mm
+    - Panjang: Sesuai pesanan, di atas 14 m bisa ROS
+  specDetails (6 items):
+    - Nama Produk: Ecospan (750 & 1000)
+    - Lebar Efektif Ecospan 750: 750 mm
+    - Lebar Efektif Ecospan 1000: 1000 mm
+    - Tinggi Gelombang: 25 mm
+    - Ketebalan: 0.25 - 0.50 mm
+    - Panjang: Sesuai pesanan, di atas 14 m bisa ROS
+
+=== useEcotrimProduct.ts ===
+  keyMetrics (4 items):
+    - Lebar Efektif: 1060 mm
+    - Tinggi Gelombang: 25 mm
+    - Ketebalan: 0.25 - 0.50 mm
+    - Panjang: Sesuai pesanan, di atas 14 m bisa ROS
+  specDetails (5 items):
+    - Nama Produk: Ecotrim 1060
+    - Lebar Efektif: 1060 mm
+    - Tinggi Gelombang: 25 mm
+    - Ketebalan: 0.25 - 0.50 mm
+    - Panjang: Sesuai pesanan, di atas 14 m bisa ROS
+
+=== useEndStopProduct.ts ===
+  keyMetrics (4 items):
+    - Ketebalan: 0.40 - 0.60 mm
+    - Panjang: 4 m
+    - Penghematan Beton: +/- 0.0235 m³ / 1 m²
+    - Fungsi: Menahan luberan air beton cor
+  compactSpecs (4 items):
+    - Ketebalan: 0.40 - 0.60 mm
+    - Panjang: 4 m
+    - Penghematan Beton: +/- 0.0235 m³ / 1 m²
+    - Fungsi: Menahan luberan air beton cor
+  coreSpecs (4 items):
+    - Ketebalan: 0.40 - 0.60 mm
+    - Panjang: 4 m
+    - Penghematan Beton: +/- 0.0235 m³ / 1 m²
+    - Fungsi: Menahan luberan air beton cor
+  specDetails (5 items):
+    - Nama Produk: End Stop
+    - Ketebalan: 0.40 - 0.60 mm
+    - Panjang: 4 m
+    - Penghematan Beton: +/- 0.0235 m³ / 1 m²
+    - Fungsi: Menahan luberan air beton cor dan menghasilkan beton yang lebih rapi
+
+=== useFuringProduct.ts ===
+  keyMetrics (4 items):
+    - Tinggi Profil Furing: 33 | 35 mm
+    - Tinggi Sayap: 15 mm
+    - Ketebalan: 0.35 - 0.60 mm
+    - Panjang: Custom
+  compactSpecs (4 items):
+    - Tinggi Profil Furing: 33 | 35 mm
+    - Lebar Bibir Furing: 8.5 | 9.6 mm
+    - Tinggi Sayap: 15 mm
+    - Ketebalan: 0.35 - 0.60 mm
+  coreSpecs (4 items):
+    - Tinggi Profil Furing: 33 | 35 mm
+    - Lebar Bibir Furing: 8.5 | 9.6 mm
+    - Tinggi Sayap: 15 mm
+    - Ketebalan: 0.35 - 0.60 mm
+  specDetails (9 items):
+    - Nama Produk: Furing System
+    - Furing Tinggi Profil: 33 | 35 mm
+    - Furing Lebar Bibir: 8.5 | 9.6 mm
+    - Furing Tinggi Sayap: 15 mm
+    - Furing Ketebalan: 0.35 - 0.60 mm
+    - Furing Panjang: Custom
+    - Hanger Tinggi Profil: 35 mm
+    - Hanger Lebar Bibir: 31 mm
+    - Aksesori Komponen: Tie Rod M4 + Mur, Bracket, Hanger
+
+=== useGelombangBulatProduct.ts ===
+  keyMetrics (4 items):
+    - Lebar Efektif: 800 mm
+    - Tinggi Gelombang: 18 mm
+    - Ketebalan: 0.25 - 0.50 mm
+    - Panjang: Sesuai pesanan, di atas 14 m bisa ROS
+  specDetails (5 items):
+    - Nama Produk: Gelombang Bulat 800
+    - Lebar Efektif: 800 mm
+    - Tinggi Gelombang: 18 mm
+    - Ketebalan: 0.25 - 0.50 mm
+    - Panjang: Sesuai pesanan, di atas 14 m bisa ROS
+
+=== useGentengCakraProduct.ts ===
+  keyMetrics (4 items):
+    - Lebar Efektif: 800 mm
+    - Tinggi Gelombang: 20 mm
+    - Ukuran Daun: 385 x 800 mm | 770 x 800 mm
+    - Ketebalan: 0.25 - 0.40 mm
+  specDetails (6 items):
+    - Nama Produk: Genteng Cakra
+    - Lebar Efektif: 800 mm
+    - Tinggi Gelombang: 20 mm
+    - Ukuran 1 Susun: 385 x 800 mm
+    - Ukuran 2 Susun: 770 x 800 mm
+    - Ketebalan: 0.25 - 0.40 mm
+
+=== useGentengKlasikProduct.ts ===
+  keyMetrics (4 items):
+    - Lebar Efektif: 800 mm
+    - Tinggi Gelombang: 25 mm
+    - Ukuran Daun: 385 x 800 mm | 770 x 800 mm
+    - Ketebalan: 0.25 - 0.40 mm
+  specDetails (6 items):
+    - Nama Produk: Genteng Klasik
+    - Lebar Efektif: 800 mm
+    - Tinggi Gelombang: 25 mm
+    - Ukuran 1 Susun: 385 x 800 mm
+    - Ukuran 2 Susun: 770 x 800 mm
+    - Ketebalan: 0.25 - 0.40 mm
+
+=== useGentengRockyProduct.ts ===
+  keyMetrics (4 items):
+    - Lebar Efektif: 800 mm
+    - Finishing: Taburan Pasir Batu Alam
+    - Ukuran Daun: 385 x 800 mm | 770 x 800 mm
+    - Ketebalan: 0.25 - 0.40 mm
+  specDetails (9 items):
+    - Nama Produk: Genteng Rocky (Klasik, Tora-Tora, Cakra)
+    - Finishing: Taburan pasir dari batu alam
+    - Lebar Efektif: 800 mm
+    - Ukuran 1 Susun: 385 x 800 mm
+    - Ukuran 2 Susun: 770 x 800 mm
+    - Ketebalan: 0.25 - 0.40 mm
+    - Tinggi Gelombang Klasik: 25 mm
+    - Tinggi Gelombang Tora-Tora: 15 mm
+    - Tinggi Gelombang Cakra: 20 mm
+
+=== useGentengToraToraProduct.ts ===
+  keyMetrics (4 items):
+    - Lebar Efektif: 800 mm
+    - Tinggi Gelombang: 15 mm
+    - Ukuran Daun: 385 x 800 mm | 770 x 800 mm
+    - Ketebalan: 0.25 - 0.40 mm
+  specDetails (6 items):
+    - Nama Produk: Genteng Tora-Tora
+    - Lebar Efektif: 800 mm
+    - Tinggi Gelombang: 15 mm
+    - Ukuran 1 Susun: 385 x 800 mm
+    - Ukuran 2 Susun: 770 x 800 mm
+    - Ketebalan: 0.25 - 0.40 mm
+
+=== useGreenhouseProduct.ts ===
+  keyMetrics (4 items):
+    - Lebar: 30 mm
+    - Tinggi: 11 mm
+    - Panjang: Custom
+    - Ketebalan: 0.35 - 0.50 mm
+  materialSpecs (5 items):
+    - Nama Produk: Spring Clip
+    - Lebar: 30 mm
+    - Tinggi: 11 mm
+    - Panjang: Custom
+    - Ketebalan: 0.35 - 0.50 mm
+
+=== useHollowPlafonProduct.ts ===
+  keyMetrics (4 items):
+    - Panjang: 4 m
+    - Ketebalan: 0.25 - 0.60 mm
+    - Ukuran Kotak: 30x30 | 33x33 | 36x36 | 40x40
+    - Ukuran Persegi Panjang: 13x33 | 14x36 | 15x30 | 20x40
+  compactSpecs (4 items):
+    - Panjang: 4 m
+    - Ketebalan: 0.25 - 0.60 mm
+    - Ukuran 1: 13x33 | 14x36 | 15x30 | 20x40
+    - Ukuran 2: 30x30 | 33x33 | 36x36 | 40x40
+  coreSpecs (4 items):
+    - Panjang: 4 m
+    - Ketebalan: 0.25 - 0.60 mm
+    - Ukuran 1: 13x33 | 14x36 | 15x30 | 20x40
+    - Ukuran 2: 30x30 | 33x33 | 36x36 | 40x40
+  specDetails (5 items):
+    - Nama Produk: Hollow Plafon
+    - Panjang: 4 m
+    - Ketebalan: 0.25 - 0.60 mm (Khusus 20x40 & 40x40: 0.25 - 0.60 mm)
+    - Pilihan Ukuran 1: 13x33 | 14x36 | 15x30 | 20x40
+    - Pilihan Ukuran 2: 30x30 | 33x33 | 36x36 | 40x40
+
+=== useInsulasiProduct.ts ===
+  keyMetrics (4 items):
+    - KI-01 BM Tebal | Berat: 4 mm | +/- 5 kg/roll
+    - KI-01 BAC Tebal | Berat: 4 mm | +/- 9 kg/roll
+    - KIA-1000 Lite Tebal | Berat: 10 mm | +/- 350 gsm
+    - Ukuran Roll: (25 m x 1,2 m) | (30 m x 1,2 m)
+  coreSpecs (12 items):
+    - KI-01 BM Spec: MPET + Bubble + MPET
+    - KI-01 BM Size (PxL): +/- (25 m x 1,2 m) +/- 30 m²
+    - KI-01 BM Diameter: +/- 34 cm
+    - KI-01 BM Thck | Wgt: 4 mm | +/- 5 kg (per roll)
+    - KI-01 BAC Spec: Alu Co. + Bubble + Alu Co.
+    - KI-01 BAC Size (PxL): +/- (25 m x 1,2 m) +/- 30 m²
+    - KI-01 BAC Diameter: +/- 34 cm
+    - KI-01 BAC Thck | Wgt: 4 mm | +/- 9 kg (per roll)
+    - KIA-1000 Lite Spec: AL Foil - Bubble - AL Foil (7 mic)
+    - KIA-1000 Lite Size (PxL): +/- (30 m x 1,2 m) +/- 36 m²
+    - KIA-1000 Lite Diameter: +/- 3,5 cm
+    - KIA-1000 Lite Thck | Wgt: 10 mm | +/- 350 gsm
+
+=== useKanalCProduct.ts ===
+  dimensionMetrics (4 items):
+    - Panjang: 6 m
+    - Ketebalan: 0.45 - 1.00 mm
+    - Material: G 550
+    - Standar Mutu: SNI BjLAS 4096:2007/2019 & SNI 8399:2017
+  coreSpecs (4 items):
+    - Panjang: 6 m
+    - Ketebalan: 0.45 - 1.00 mm
+    - Material: G 550
+    - Standar Mutu: SNI BjLAS 4096:2007/2019 & SNI 8399:2017
+  keyMetrics (4 items):
+    - Panjang: 6 m
+    - Ketebalan: 0.45 - 1.00 mm
+    - Material: G 550
+    - Standar Mutu: SNI BjLAS 4096:2007/2019 & SNI 8399:2017
+  specDetails (9 items):
+    - Nama Produk: Kanal C
+    - Panjang: 6 m
+    - Ketebalan: 0.45 - 1.00 mm
+    - Profil C80: 80 x 30 x 9 x 8 mm
+    - Profil C75: 75 x 35 x 9 x 8 mm
+    - Profil C75 Klasik: 75 x 33 x 8 x 8 mm
+    - Material: G 550
+    - Standar Mutu: SNI BjLAS 4096:2007/2019, SNI 8399:2017
+    - Rekomendasi: HAKI (Himpunan Ahli Konstruksi Indonesia)
+
+=== useKanalumProduct.ts ===
+  keyMetrics (4 items):
+    - Panjang: 6 m
+    - Ketebalan: 1.00 | 1.80 | 2.00 | 2.20 | 2.25 mm
+    - Lapisan: Hot-Dip 100 gram/m²
+    - Dimensi: C 100 s/d C 150
+  specDetails (8 items):
+    - Nama Produk: Kanalum
+    - Panjang: 6 m
+    - Dimensi 1: C 100 x 30 x 15 mm
+    - Dimensi 2: C 100 x 50 x 20 mm
+    - Dimensi 3: C 125 x 50 x 20 mm
+    - Dimensi 4: C 150 x 50 x 20 mm
+    - Ketebalan: 1.00 | 1.80 | 2.00 | 2.20 | 2.25 mm
+    - Lapisan: Aluminium - Seng (Hot-Dip) 100 gram/m²
+
+=== useKf620Product.ts ===
+  keyMetrics (4 items):
+    - Lebar Efektif: 620 mm
+    - Tinggi: 55 mm
+    - Panjang: Custom
+    - Ketebalan: 0.75 mm
+  compactSpecs (4 items):
+    - Lebar Efektif: 620 mm
+    - Tinggi: 55 mm
+    - Panjang: Custom
+    - Ketebalan: 0.75 mm
+  coreSpecs (4 items):
+    - Lebar Efektif: 620 mm
+    - Tinggi: 55 mm
+    - Panjang: Custom
+    - Ketebalan: 0.75 mm
+  specDetails (5 items):
+    - Nama Produk: KF 620
+    - Lebar Efektif: 620 mm
+    - Tinggi: 55 mm
+    - Panjang: Custom
+    - Ketebalan: 0.75 mm
+
+=== useKr10Product.ts ===
+  keyMetrics (4 items):
+    - Lebar Efektif: 760 mm
+    - Tinggi Gelombang: 20 mm
+    - Ketebalan: 0.25 - 0.50 mm
+    - Panjang: Sesuai pesanan
+  specDetails (5 items):
+    - Nama Produk: KR-10 (760)
+    - Lebar Efektif: 760 mm
+    - Tinggi Gelombang: 20 mm
+    - Ketebalan: 0.25 - 0.50 mm
+    - Panjang: Sesuai pesanan
+
+=== useKr12Product.ts ===
+  keyMetrics (4 items):
+    - Lebar Efektif: 930 mm
+    - Tinggi Gelombang: 25 mm
+    - Ketebalan: 0.25 - 0.50 mm
+    - Panjang: Sesuai pesanan, di atas 14 m bisa ROS
+  specDetails (5 items):
+    - Nama Produk: KR-12 (930)
+    - Lebar Efektif: 930 mm
+    - Tinggi Gelombang: 25 mm
+    - Ketebalan: 0.25 - 0.50 mm
+    - Panjang: Sesuai pesanan, di atas 14 m bisa ROS
+
+=== useKr3Product.ts ===
+  keyMetrics (4 items):
+    - Lebar Efektif: 760 mm
+    - Tinggi Gelombang: 30 mm
+    - Ketebalan: 0.30 - 0.50 mm
+    - Panjang: Sesuai pesanan
+  specDetails (5 items):
+    - Nama Produk: KR-3 (760)
+    - Lebar Efektif: 760 mm
+    - Tinggi Gelombang: 30 mm
+    - Ketebalan: 0.30 - 0.50 mm
+    - Panjang: Sesuai pesanan
+
+=== useKr5Product.ts ===
+  keyMetrics (4 items):
+    - Lebar Efektif: 750 mm
+    - Tinggi Gelombang: 25 mm
+    - Ketebalan: 0.25 - 0.50 mm
+    - Panjang: Sesuai pesanan, di atas 14 m bisa ROS
+  specDetails (5 items):
+    - Nama Produk: KR-5 (750)
+    - Lebar Efektif: 750 mm
+    - Tinggi Gelombang: 25 mm
+    - Ketebalan: 0.25 - 0.50 mm
+    - Panjang: Sesuai pesanan, di atas 14 m bisa ROS
+
+=== useKr9Product.ts ===
+  keyMetrics (4 items):
+    - Lebar Efektif: 680 mm
+    - Tinggi Gelombang: 25 mm
+    - Ketebalan: 0.25 - 0.50 mm
+    - Panjang: Sesuai pesanan, di atas 14 m bisa ROS
+  specDetails (5 items):
+    - Nama Produk: KR-9 (680)
+    - Lebar Efektif: 680 mm
+    - Tinggi Gelombang: 25 mm
+    - Ketebalan: 0.25 - 0.50 mm
+    - Panjang: Sesuai pesanan, di atas 14 m bisa ROS
+
+=== useLengkungFloraProduct.ts ===
+  keyMetrics (4 items):
+    - Lebar Efektif: 750 mm
+    - Ketebalan: 0.25 - 0.35 mm
+    - Panjang: 1 m
+    - Dimensi Standar: 500 x 300 x 200 mm
+  specDetails (7 items):
+    - Nama Produk: Lengkung Flora
+    - Lebar: 750 mm
+    - Ketebalan: 0.25 - 0.35 mm
+    - Panjang: 1 m
+    - Sisi Horizontal: 500 mm
+    - Sisi Lengkung: 300 mm (15 crimp)
+    - Sisi Vertikal: 200 mm
+
+=== useLouvreProduct.ts ===
+  keyMetrics (4 items):
+    - Lebar: 150 cm
+    - Tinggi: 250 cm
+    - Dimensi: Custom
+    - Ketebalan: 0.35 - 0.50 mm
+  materialSpecs (5 items):
+    - Nama Produk: Louvre
+    - Lebar: 150 cm
+    - Tinggi: 250 cm
+    - Dimensi: Custom
+    - Ketebalan: 0.35 - 0.50 mm
+
+=== useMetalStudProduct.ts ===
+  keyMetrics (4 items):
+    - Tinggi Profil: 73 mm
+    - Lebar: 26 mm
+    - Panjang: 3 m
+    - Ketebalan: 0.35 - 0.50 mm
+  compactSpecs (4 items):
+    - Tinggi Profil: 73 mm
+    - Lebar: 26 mm
+    - Panjang: 3 m
+    - Ketebalan: 0.35 - 0.50 mm
+  coreSpecs (4 items):
+    - Tinggi Profil: 73 mm
+    - Lebar: 26 mm
+    - Panjang: 3 m
+    - Ketebalan: 0.35 - 0.50 mm
+  specDetails (6 items):
+    - Nama Produk: Metal Stud
+    - Tinggi Profil: 73 mm
+    - Lebar: 26 mm
+    - Panjang: 3 m
+    - Ketebalan: 0.35 - 0.50 mm
+    - Fitur: Dilengkapi dengan lubang sebagai jalur kabel
+
+=== useNokAtapLengkungProduct.ts ===
+  keyMetrics (4 items):
+    - Lebar Profil: 520 mm
+    - Tinggi Profil: - mm
+    - Panjang: 0,55 m
+    - Ketebalan: 0.25 - 0.35 mm
+  specDetails (5 items):
+    - Nama Produk: Nok Lengkung
+    - Lebar Profil: 520 mm
+    - Tinggi Profil: - mm
+    - Panjang: 0,55 m
+    - Ketebalan: 0.25 - 0.35 mm
+
+=== useNokAtapStandartProduct.ts ===
+  keyMetrics (4 items):
+    - Lebar Profil: 350 mm
+    - Tinggi Profil: 120 mm
+    - Panjang: 4 m
+    - Ketebalan: 0.25 - 0.35 mm
+  specDetails (5 items):
+    - Nama Produk: Nok Standar (Segitiga)
+    - Lebar Profil: 350 mm
+    - Tinggi Profil: 120 mm
+    - Panjang: 4 m
+    - Ketebalan: 0.25 - 0.35 mm
+
+=== useNokBulatProduct.ts ===
+  keyMetrics (4 items):
+    - Lebar Profil: 210 mm
+    - Tinggi Profil: 90 mm
+    - Panjang: 0,90 m
+    - Ketebalan: 0.25 - 0.40 mm
+  specDetails (5 items):
+    - Nama Produk: Nok Bulat
+    - Lebar Profil: 210 mm
+    - Tinggi Profil: 90 mm
+    - Panjang: 0,90 m
+    - Ketebalan: 0.25 - 0.40 mm
+
+=== useNokCroppingProduct.ts ===
+  keyMetrics (4 items):
+    - Lebar Profil: 385 mm
+    - Tinggi Profil: 105 mm
+    - Panjang: 6 m, dan bisa custom
+    - Ketebalan: 0.25 - 0.35 mm
+  specDetails (5 items):
+    - Nama Produk: Nok Cropping
+    - Lebar Profil: 385 mm
+    - Tinggi Profil: 105 mm
+    - Panjang: 6 m, dan bisa custom
+    - Ketebalan: 0.25 - 0.35 mm
+
+=== useNokGentengProduct.ts ===
+  keyMetrics (4 items):
+    - Lebar Profil: 230 mm
+    - Tinggi Profil: - mm
+    - Panjang: 3 m
+    - Ketebalan: 0.25 - 0.40 mm
+  specDetails (5 items):
+    - Nama Produk: Nok Genteng
+    - Lebar Profil: 230 mm
+    - Tinggi Profil: - mm
+    - Panjang: 3 m
+    - Ketebalan: 0.25 - 0.40 mm
+
+=== useNokSpcProduct.ts ===
+  keyMetrics (4 items):
+    - Lebar Profil: 385 mm
+    - Tinggi Profil: 105 mm
+    - Panjang: 3 m
+    - Ketebalan: 0.25 - 0.35 mm
+  specDetails (5 items):
+    - Nama Produk: Nok SPC 450
+    - Lebar Profil: 385 mm
+    - Tinggi Profil: 105 mm
+    - Panjang: 3 m
+    - Ketebalan: 0.25 - 0.35 mm
+
+=== useParaParaProduct.ts ===
+  keyMetrics (4 items):
+    - Tinggi Sayap: 54 mm | 79 mm
+    - Ketebalan: 0.35 - 0.55 mm
+    - Lebar Bibir: 7 mm
+    - Tinggi Profil: 30 mm
+  materialSpecs (7 items):
+    - Nama Produk: Para-Para
+    - Tinggi Sayap: 54 mm | 79 mm
+    - Ketebalan: 0.35 - 0.55 mm
+    - Lebar Bibir: 7 mm
+    - Tinggi Profil: 30 mm
+    - Panjang: Custom
+    - Aksesori: Bracket, Tie Rod M4 + Mur, Hanger
+
+=== usePintuKMProduct.ts ===
+  keyMetrics (4 items):
+    - Lebar: 70 cm
+    - Tinggi: 200 cm
+    - Dimensi: Custom
+    - Ketebalan: 0.35 mm
+
+=== usePintuProduct.ts ===
+  keyMetrics (4 items):
+    - Pintu Ruangan Dimensi: 90 x 210 cm (Tebal: 0.55 mm)
+    - Pintu KM Dimensi: 70 x 200 cm (Tebal: 0.35 mm)
+    - Pintu KM Material: Bj. LAS G550
+    - Dimensi Khusus: Custom
+
+=== usePintuRuanganProduct.ts ===
+  keyMetrics (4 items):
+    - Lebar: 90 cm
+    - Tinggi: 210 cm
+    - Dimensi: Custom
+    - Ketebalan: 0.55 mm
+
+=== usePipaGalvanisProduct.ts ===
+  keyMetrics (4 items):
+    - Ketebalan: 0.60 - 2.30 mm
+    - Panjang: 6 m
+    - Ukuran Persegi Panjang: 15x35 | 20x40 | 40x60 mm
+    - Ukuran Kotak: 20x20 | 35x35 | 40x40 mm
+  compactSpecs (4 items):
+    - Ketebalan: 0.60 - 2.30 mm
+    - Panjang: 6 m
+    - Ukuran 1: 15x35 | 20x40 | 40x60 mm
+    - Ukuran 2: 20x20 | 35x35 | 40x40 mm
+  coreSpecs (4 items):
+    - Ketebalan: 0.60 - 2.30 mm
+    - Panjang: 6 m
+    - Ukuran 1: 15x35 | 20x40 | 40x60 mm
+    - Ukuran 2: 20x20 | 35x35 | 40x40 mm
+  specDetails (6 items):
+    - Nama Produk: Pipa Hollow Galvanis
+    - Bahan Material: Baja dilapisi bahan Zinc
+    - Ketebalan: 0.60 - 2.30 mm
+    - Panjang: 6 m
+    - Ukuran Persegi Panjang: 15x35 | 20x40 | 40x60 mm
+    - Ukuran Kotak: 20x20 | 35x35 | 40x40 mm
+
+=== useRengProduct.ts ===
+  keyMetrics (4 items):
+    - Panjang: 6 m
+    - Ketebalan: 0.35 - 0.50 mm
+    - Varian Profil: TH 25 | TH 30 | TH 45
+    - Material: G 550 (SNI)
+  specDetails (6 items):
+    - Nama Produk: Reng Asimetris
+    - Panjang: 6 m
+    - Ketebalan: 0.35 - 0.50 mm
+    - Varian Profil: TH 25 (T:25 mm), TH 30 (T:30 mm), TH 45 (T:45 mm)
+    - Material: G 550
+    - Standar Mutu: SNI BjLAS 4096:2007/2019, SNI 8399:2017
+
+=== useShadowLineProduct.ts ===
+  keyMetrics (4 items):
+    - Lebar: 25 mm + 10 mm
+    - Tinggi Lekukan: 10 mm
+    - Panjang: 3 m
+    - Ketebalan: 0.35 - 0.50 mm
+  compactSpecs (4 items):
+    - Lebar: 25 mm + 10 mm (Lekukan ke atas)
+    - Tinggi Lekukan: 10 mm
+    - Panjang: 3 m
+    - Ketebalan: 0.35 - 0.50 mm
+  coreSpecs (4 items):
+    - Lebar: 25 mm + 10 mm (Lekukan ke atas)
+    - Tinggi Lekukan: 10 mm
+    - Panjang: 3 m
+    - Ketebalan: 0.35 - 0.50 mm
+  specDetails (5 items):
+    - Nama Produk: Shadow Line
+    - Lebar: 25 mm + 10 mm (Lekukan ke atas)
+    - Tinggi Lekukan: 10 mm
+    - Panjang: 3 m
+    - Ketebalan: 0.35 - 0.50 mm
+
+=== useTalangProduct.ts ===
+  keyMetrics (4 items):
+    - Lebar Efektif: 90 mm
+    - Tinggi Profil: 83 mm
+    - Panjang: 4 m
+    - Ketebalan: 0.30 | 0.35 | 0.40 | 0.45 | 0.50 mm
+  coreSpecs (4 items):
+    - Lebar Efektif: 90 mm
+    - Tinggi Profil: 83 mm
+    - Panjang: 4 m
+    - Ketebalan: 0.30 | 0.35 | 0.40 | 0.45 | 0.50 mm
+
+=== useTrimlockProduct.ts ===
+  keyMetrics (4 items):
+    - Lebar Efektif: 760 mm
+    - Tinggi Gelombang: 30 mm
+    - Ketebalan: 0.25 - 0.50 mm
+    - Panjang: Sesuai pesanan, di atas 14 m bisa ROS
+  specDetails (5 items):
+    - Nama Produk: Trimlock 760
+    - Lebar Efektif: 760 mm
+    - Tinggi Gelombang: 30 mm
+    - Ketebalan: 0.25 - 0.50 mm
+    - Panjang: Sesuai pesanan, di atas 14 m bisa ROS
+
+=== useTurbinVentilatorProduct.ts ===
+  keyMetrics (4 items):
+    - Tinggi Total: 80 cm
+    - Diameter Kincir: 61.5 cm
+    - Tinggi Kincir: 42 cm
+    - Pangkon Atas: Diameter 55 cm
+  specDetails (8 items):
+    - Nama Produk: Turbin Ventilator
+    - Tinggi Total: 80 cm
+    - Kincir Tinggi: 42 cm
+    - Kincir Diameter: 61.5 cm
+    - Kincir Ketebalan: 0.25 - 0.30 mm
+    - Pangkon Atas Diameter: 55 cm
+    - Pangkon Bawah Dimensi: Panjang 74 cm x Lebar 64 cm x Tinggi 43 cm
+    - Pangkon Ketebalan: 0.40 - 0.45 mm
+
+=== useURunnerProduct.ts ===
+  keyMetrics (4 items):
+    - Tinggi Profil: 75 mm
+    - Lebar: 31 mm
+    - Panjang: 3 m
+    - Ketebalan: 0.35 - 0.50 mm
+  compactSpecs (4 items):
+    - Tinggi Profil: 75 mm
+    - Lebar: 31 mm
+    - Panjang: 3 m
+    - Ketebalan: 0.35 - 0.50 mm
+  coreSpecs (4 items):
+    - Tinggi Profil: 75 mm
+    - Lebar: 31 mm
+    - Panjang: 3 m
+    - Ketebalan: 0.35 - 0.50 mm
+  specDetails (5 items):
+    - Nama Produk: U Runner
+    - Tinggi Profil: 75 mm
+    - Lebar: 31 mm
+    - Panjang: 3 m
+    - Ketebalan: 0.35 - 0.50 mm
+
+=== useUpvcProduct.ts ===
+  keyMetrics (4 items):
+    - Single Layer Tebal: 1.20 | 1.50 mm
+    - Double Layer Tebal: 10 | 11 mm
+    - Panjang Maksimum: 12 m
+    - Sistem: Interlocking System
+  specDetails (11 items):
+    - Nama Produk: Atap uPVC KENCANA
+    - Bahan Material: Unplasticized Polyvinyl Chloride (uPVC)
+    - Sistem: Interlocking System
+    - Single Layer Lebar Efektif: 765 mm
+    - Single Layer Tinggi Profil: 28 mm
+    - Single Layer Panjang Maksimum: 12 m
+    - Single Layer Tebal: 1.20 | 1.50 mm
+    - Double Layer Lebar Efektif: 860 | 750 mm
+    - Double Layer Tinggi Profil: 45 | 40 mm
+    - Double Layer Panjang Maksimum: 12 m
+    - Double Layer Ketebalan: 10 | 11 mm
+
+=== useWallAngleProduct.ts ===
+  keyMetrics (4 items):
+    - Lebar: 20 mm
+    - Tinggi: 20 mm
+    - Panjang: 3 m
+    - Ketebalan: 0.30 - 0.55 mm
+  compactSpecs (4 items):
+    - Lebar: 20 mm
+    - Tinggi: 20 mm
+    - Panjang: 3 m
+    - Ketebalan: 0.30 - 0.55 mm
+  coreSpecs (4 items):
+    - Lebar: 20 mm
+    - Tinggi: 20 mm
+    - Panjang: 3 m
+    - Ketebalan: 0.30 - 0.55 mm
+  specDetails (6 items):
+    - Nama Produk: Wall Angle
+    - Lebar: 20 mm
+    - Tinggi: 20 mm
+    - Panjang: 3 m
+    - Ketebalan: 0.30 - 0.55 mm
+    - Varian: Tanpa Lipat & Lipat
+
+=== useWideFlangeProduct.ts ===
+  keyMetrics (4 items):
+    - Dimensi H x B: 150x75 s/d 600x300 mm
+    - Tebal t1 (Web): 4.5 - 12 mm
+    - Tebal t2 (Flange): 7 - 20 mm
+    - Rentang Berat: 14.00 - 151.00 kg/m
+  specDetails (5 items):
+    - Nama Produk: Besi Wide Flange (WF)
+    - Dimensi H x B: 150 x 75 mm hingga 600 x 300 mm
+    - Tebal t1 (Web): 4.5 mm – 12 mm
+    - Tebal t2 (Flange): 7 mm – 20 mm
+    - Rentang Berat: 14.00 – 151.00 kg/m
+
+=== useWireMeshProduct.ts ===
+  keyMetrics (4 items):
+    - Diameter: 4 | 5 | 6 | 7 | 9 | 11 mm
+    - Kualitas Mutu: U-50 (SNI)
+    - Tegangan Batas: 5.000 kg/cm²
+    - Toleransi: 0,1 mm
+  compactSpecs (4 items):
+    - Diameter: 4 | 5 | 6 | 7 | 9 | 11 mm
+    - Kualitas Mutu: U-50
+    - Tegangan Batas: 5.000 kg/cm²
+    - Toleransi: 0,1 mm
+  coreSpecs (4 items):
+    - Diameter: 4 | 5 | 6 | 7 | 9 | 11 mm
+    - Kualitas Mutu: U-50
+    - Tegangan Batas: 5.000 kg/cm²
+    - Toleransi: 0,1 mm
+  specDetails (8 items):
+    - Nama Produk: Wire Mesh
+    - Diameter: 4 | 5 | 6 | 7 | 9 | 11 mm
+    - Kualitas: U-50
+    - Standar Mutu: SNI
+    - Tegangan Batas: 5.000 kg/cm²
+    - Tegangan Geser Las: min 2.500 kg/cm²
+    - Toleransi: 0,1 mm
+    - Bentuk Pasokan: Lembar maupun roll, ukuran khusus sesuai permintaan
+

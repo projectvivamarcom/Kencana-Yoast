@@ -47,10 +47,10 @@ export const useWideFlangeProduct = () => {
 
   // Key metrics 4-column bar matching live site
   const keyMetrics: RoofingMetric[] = [
-    { label: 'Dimensi', value: '150x75 s/d 600x300' },
-    { label: 'Panjang Standar', value: '12 Meter' },
-    { label: 'Rentang Berat', value: '14.00 – 151.00 kg/m' },
-    { label: 'Standar Mutu', value: 'SNI 07-7178-2006' }
+    { label: 'Dimensi H x B', value: '150x75 s/d 600x300 mm' },
+    { label: 'Tebal t1 (Web)', value: '4.5 - 12 mm' },
+    { label: 'Tebal t2 (Flange)', value: '7 - 20 mm' },
+    { label: 'Rentang Berat', value: '14.00 - 151.00 kg/m' },
   ]
 
   // Dimension matrix table from live site
@@ -74,16 +74,11 @@ export const useWideFlangeProduct = () => {
 
   // Parameter specifications table
   const specDetails: RoofingSpecDetail[] = [
-    { label: 'Nama Produk', value: 'Besi Wide Flange (WF) KENCANA' },
-    { label: 'Kategori Produk', value: 'Struktural / Rangka Baja Berat / Balok Kolom WF' },
-    { label: 'Bahan Baku', value: 'Baja Karbon Struktural Mutu Tinggi (Hot Rolled Steel H-Beam / I-Beam)' },
-    { label: 'Standar Mutu', value: 'SNI 07-7178-2006 (Baja Profil I-Beam & Wide Flange) & JIS G3101 SS400' },
-    { label: 'Panjang Standar', value: '12.00 Meter' },
-    { label: 'Rentang Dimensi', value: '150 x 75 mm hingga 600 x 300 mm' },
-    { label: 'Rentang Berat', value: '14.00 kg/m hingga 151.00 kg/m' },
-    { label: 'Kapasitas Beban', value: 'Daya dukung momen lentur (bending) dan beban aksial sangat tinggi' },
-    { label: 'Metode Sambungan', value: 'Sambungan Baut Mutu Tinggi (HTB A325) dan Pengelasan Struktural' },
-    { label: 'Aplikasi Konstruksi', value: 'Kolom utama portal gedung, balok lantai jembatan, girder crane gudang, struktur pabrik bentang lebar' }
+    { label: 'Nama Produk', value: 'Besi Wide Flange (WF)' },
+    { label: 'Dimensi H x B', value: '150 x 75 mm hingga 600 x 300 mm' },
+    { label: 'Tebal t1 (Web)', value: '4.5 mm – 12 mm' },
+    { label: 'Tebal t2 (Flange)', value: '7 mm – 20 mm' },
+    { label: 'Rentang Berat', value: '14.00 – 151.00 kg/m' },
   ]
 
   // Features list

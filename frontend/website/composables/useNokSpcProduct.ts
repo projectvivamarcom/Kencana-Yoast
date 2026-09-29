@@ -41,23 +41,17 @@ export const useNokSpcProduct = () => {
   const keyMetrics: RoofingMetric[] = [
     { label: 'Lebar Profil', value: '385 mm' },
     { label: 'Tinggi Profil', value: '105 mm' },
-    { label: 'Panjang Standar', value: '3 Meter' },
-    { label: 'Bahan Material', value: 'Zinium G300/G550' }
+    { label: 'Panjang', value: '3 m' },
+    { label: 'Ketebalan', value: '0.25 - 0.35 mm' },
   ]
 
   // Parameter specifications table
   const specDetails: RoofingSpecDetail[] = [
-    { label: 'Nama Produk', value: 'Nok SPC KENCANA (Special Profile Cap)' },
-    { label: 'Bahan Baku', value: 'Baja Lapis Zinium (55% Al, 43.5% Zn, 1.5% Si) SNI 4096:2007' },
-    { label: 'Lapisan Pelindung', value: 'BjLAS AZ100 Resmi Kencana' },
-    { label: 'Finishing Permukaan', value: 'Color Coated Premium & Zinium Natural Spangle' },
+    { label: 'Nama Produk', value: 'Nok SPC 450' },
     { label: 'Lebar Profil', value: '385 mm' },
     { label: 'Tinggi Profil', value: '105 mm' },
-    { label: 'Panjang Standar', value: '3 Meter' },
-    { label: 'Pilihan Ketebalan', value: '0.25 | 0.30 | 0.35 | 0.40 | 0.45 | 0.50 mm' },
-    { label: 'Bentuk Geometri', value: 'Trapesium Tegas Modern (Special Cap Profile)' },
-    { label: 'Aplikasi Atap', value: 'Atap Industri, Pergudangan, Ruko, dan Bangunan Komersial Modern' },
-    { label: 'Sertifikasi Mutu', value: 'SNI 4096:2007 & SNI 8399:2017' }
+    { label: 'Panjang', value: '3 m' },
+    { label: 'Ketebalan', value: '0.25 - 0.35 mm' },
   ]
 
   // Showcase Cards
