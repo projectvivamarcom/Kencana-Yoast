@@ -125,93 +125,92 @@ const testimonial = {
 </script>
 
 <template>
-    <div class="w-full space-y-0 overflow-hidden font-sans">
-  <!-- 1. "Proyek Roll On Site" Section with Local Video Background -->
-```vue
-<section
-  id="roll-on-site"
-  class="relative w-full aspect-[16/9] min-h-0 overflow-hidden bg-slate-950 text-white select-none"
->
-  <!-- Background Local Video -->
-  <div class="absolute inset-0 overflow-hidden pointer-events-none z-0">
-    <video
-      class="absolute inset-0 w-full h-full object-cover"
-      autoplay
-      muted
-      loop
-      playsinline
-      disablepictureinpicture
-      preload="auto"
+  <div class="w-full space-y-0 overflow-hidden font-sans">
+
+    <!-- 1. "Proyek Roll On Site" Section with Local Video Background -->
+        <section
+      id="roll-on-site"
+      class="relative w-full aspect-[16/9] min-h-0 overflow-hidden bg-slate-950 text-white select-none"
     >
-      <source
-        src="/assets/img/vid/ROLL-ON-SITE-ROS-ELEVATOR-DI-KARAWANG.mp4"
-        type="video/mp4"
-      />
-    </video>
-
-    <!-- Contrast Overlay -->
-    <div class="absolute inset-0 bg-black/25"></div>
-  </div>
-
-  <!-- Content -->
-  <div class="relative z-10 h-full flex items-end">
-    <div class="max-w-[1000px] w-full mx-auto px-4 sm:px-6 pb-6">
-      <div
-        class="border-2 border-white rounded-[28px] p-6 lg:p-7
-        bg-black/25 backdrop-blur-[2px]
-        flex flex-col lg:flex-row items-center justify-between
-        gap-5 lg:gap-8 shadow-2xl"
-      >
-        <!-- Text Left -->
-        <div class="space-y-2.5 max-w-lg text-left">
-          <h2
-            class="text-2xl sm:text-3xl lg:text-[32px]
-            font-extrabold text-white tracking-tight leading-tight"
+        <!-- Background Local Video -->
+        <div class="absolute inset-0 overflow-hidden pointer-events-none z-0">
+          <video
+            class="absolute inset-0 w-full h-full object-cover"
+            autoplay
+            muted
+            loop
+            playsinline
+            disablepictureinpicture
+            preload="auto"
           >
-            Proyek Roll On Site
-          </h2>
+            <source
+              src="/assets/img/vid/ROLL-ON-SITE-ROS-ELEVATOR-DI-KARAWANG.mp4"
+              type="video/mp4"
+            />
+          </video>
 
-          <p
-            class="text-xs sm:text-[13px] text-white/95
-            leading-relaxed font-normal"
-          >
-            Atap yang digunakan untuk Roll On Site diproduksi secara langsung
-            di lokasi proyek, sehingga memberikan efisiensi bagi customer,
-            baik dari segi biaya maupun waktu dalam pemasangan atap.
-          </p>
+          <!-- Contrast Overlay -->
+          <div class="absolute inset-0 bg-black/25"></div>
+        </div>
 
-          <div class="pt-1">
-            <a
-              href="https://www.youtube.com/watch?v=JKPQ9NDGy8Q"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="inline-block px-6 py-2 rounded-full
-              bg-white hover:bg-slate-100 text-slate-900
-              font-bold text-xs shadow-lg transition-all
-              transform hover:scale-105"
+        <!-- Content -->
+        <div class="relative z-10 h-full flex items-end">
+          <div class="max-w-[1388px] w-full mx-auto px-4 sm:px-6 pb-6">
+            <div
+              class="border-2 border-white rounded-[28px] p-6 lg:p-7
+              bg-black/25 backdrop-blur-[2px]
+              flex flex-col lg:flex-row items-center justify-between
+              gap-5 lg:gap-8 shadow-2xl"
             >
-              Selengkapnya
-            </a>
+              <!-- Text Left -->
+              <div class="space-y-2.5 max-w-lg text-left">
+                <h2
+                  class="text-2xl sm:text-3xl lg:text-[32px]
+                  font-extrabold text-white tracking-tight leading-tight"
+                >
+                  Proyek Roll On Site
+                </h2>
+
+                <p
+                  class="text-xs sm:text-[13px] text-white/95
+                  leading-relaxed font-normal"
+                >
+                  Atap yang digunakan untuk Roll On Site diproduksi secara langsung
+                  di lokasi proyek, sehingga memberikan efisiensi bagi customer,
+                  baik dari segi biaya maupun waktu dalam pemasangan atap.
+                </p>
+
+                <div class="pt-1">
+                  <a
+                    href="https://www.youtube.com/watch?v=JKPQ9NDGy8Q"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-block px-6 py-2 rounded-full
+                    bg-white hover:bg-slate-100 text-slate-900
+                    font-bold text-xs shadow-lg transition-all
+                    transform hover:scale-105"
+                  >
+                    Selengkapnya
+                  </a>
+                </div>
+              </div>
+
+              <!-- Machine & Crew Image -->
+              <div
+                class="w-full lg:w-auto max-w-[300px]
+                rounded-xl overflow-hidden shadow-2xl
+                shrink-0 border border-white/20"
+              >
+                <img
+                  src="/images/general/mask-roll-on-site.png"
+                  alt="Proyek Roll On Site Kencana"
+                  class="w-full h-auto object-cover rounded-xl"
+                />
+              </div>
+            </div>
           </div>
         </div>
-
-        <!-- Machine & Crew Image -->
-        <div
-          class="w-full lg:w-auto max-w-[300px]
-          rounded-xl overflow-hidden shadow-2xl
-          shrink-0 border border-white/20"
-        >
-          <img
-            src="/images/general/mask-roll-on-site.png"
-            alt="Proyek Roll On Site Kencana"
-            class="w-full h-auto object-cover rounded-xl"
-          />
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-```
+    </section>
 
     <!-- 2. "Penghargaan produk KENCANA" (5 Trophies Grid Display) -->
     <section class="py-16 sm:py-24 bg-white border-b border-slate-100">
@@ -227,90 +226,92 @@ const testimonial = {
             class="h-10 sm:h-12 lg:h-14 w-auto object-contain"
           />
         </div>
-    <!-- 5 Trophies Grid (Static caption text + hover animation on trophy, no modal) -->
-    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-6 sm:gap-8 items-start">
-      <div
-        v-for="trophy in trophies"
-        :key="trophy.id"
-        class="relative flex flex-col items-center text-center group"
-      >
-        <!-- Trophy Image Container with Hover Float (no background box) -->
-        <div class="relative w-full h-52 sm:h-60 lg:h-72 flex items-center justify-center p-3 transition-all duration-300 group-hover:-translate-y-2">
-          <img
-            :src="trophy.image"
-            :alt="trophy.title"
-            class="max-h-full max-w-full object-contain drop-shadow-md transition-all duration-300 group-hover:scale-110 group-hover:drop-shadow-2xl"
-            loading="lazy"
-          />
-        </div>
 
-        <!-- Static Caption Text -->
-        <div class="mt-3 px-1">
-          <p class="text-sm font-semibold text-gray-500 leading-snug transition-colors duration-300 group-hover:text-red-600">
-            {{ trophy.title }}
-          </p>
-          <p v-if="trophy.subtitle" class="text-sm font-semibold text-gray-500 leading-snug transition-colors duration-300 group-hover:text-red-600">
-            {{ trophy.subtitle }}
-          </p>
+        <!-- 5 Trophies Grid (Static caption text + hover animation on trophy, no modal) -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-6 sm:gap-8 items-start">
+          <div
+            v-for="trophy in trophies"
+            :key="trophy.id"
+            class="relative flex flex-col items-center text-center group"
+          >
+            <!-- Trophy Image Container with Hover Float (no background box) -->
+            <div class="relative w-full h-52 sm:h-60 lg:h-72 flex items-center justify-center p-3 transition-all duration-300 group-hover:-translate-y-2">
+              <img
+                :src="trophy.image"
+                :alt="trophy.title"
+                class="max-h-full max-w-full object-contain drop-shadow-md transition-all duration-300 group-hover:scale-110 group-hover:drop-shadow-2xl"
+                loading="lazy"
+              />
+            </div>
+
+            <!-- Static Caption Text -->
+            <div class="mt-3 px-1">
+              <p class="text-sm font-semibold text-gray-500 leading-snug transition-colors duration-300 group-hover:text-red-600">
+                {{ trophy.title }}
+              </p>
+              <p v-if="trophy.subtitle" class="text-sm font-semibold text-gray-500 leading-snug transition-colors duration-300 group-hover:text-red-600">
+                {{ trophy.subtitle }}
+              </p>
+            </div>
+          </div>
         </div>
-      </div>
-    </div>
       </div>
     </section>
 
-  <!-- 3. "Apa Kata #SobatKENCANA" (Exact Match to Official Website) -->
-  <section class="relative pt-12 sm:pt-16 lg:pt-14 pb-12 sm:pb-16 lg:pb-0 bg-white border-t border-slate-100 overflow-hidden select-none">
-    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-12">
-      <div class="grid grid-cols-1 lg:grid-cols-12 items-end gap-8 lg:gap-4 min-h-[480px] lg:min-h-[580px]">
-        
-        <!-- Left: Arie Dwi Andhika Image (Flush to Bottom) -->
-        <div class="lg:col-span-5 flex justify-center lg:justify-start items-end order-2 lg:order-1 self-end">
-          <img 
-            :src="testimonial.image" 
-            :alt="testimonial.author" 
-            class="max-h-[380px] sm:max-h-[460px] lg:max-h-[580px] xl:max-h-[640px] w-auto object-contain object-bottom select-none pointer-events-none"
-            loading="lazy"
-          />
-        </div>
-
-        <!-- Right: Testimonial Text Content (Clean & Exact Match) -->
-        <div class="lg:col-span-7 flex flex-col items-center justify-center text-center px-4 sm:px-8 lg:px-12 order-1 lg:order-2 py-4 lg:py-16 self-center">
-          <!-- Gray Heading Above Quote -->
-          <h2 class="text-3xl sm:text-4xl lg:text-[44px] font-bold text-slate-400 tracking-tight leading-tight">
-            Apa Kata
-            <br />
-            <span class="font-extrabold text-slate-500">#SobatKENCANA</span>
-          </h2>
-
-          <!-- Red Quote Mark Icon -->
-          <div class="my-6 sm:my-8 lg:my-9 flex justify-center">
+    <!-- 3. "Apa Kata #SobatKENCANA" (Exact Match to Official Website) -->
+    <section class="relative pt-12 sm:pt-16 lg:pt-14 pb-12 sm:pb-16 lg:pb-0 bg-white border-t border-slate-100 overflow-hidden select-none">
+      <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-12">
+        <div class="grid grid-cols-1 lg:grid-cols-12 items-end gap-8 lg:gap-4 min-h-[480px] lg:min-h-[580px]">
+          
+          <!-- Left: Arie Dwi Andhika Image (Flush to Bottom) -->
+          <div class="lg:col-span-5 flex justify-center lg:justify-start items-end order-2 lg:order-1 self-end">
             <img 
-              :src="testimonial.quoteIcon" 
-              alt="Quote" 
-              class="w-16 sm:w-20 lg:w-[88px] h-auto object-contain select-none"
+              :src="testimonial.image" 
+              :alt="testimonial.author" 
+              class="max-h-[380px] sm:max-h-[460px] lg:max-h-[580px] xl:max-h-[640px] w-auto object-contain object-bottom select-none pointer-events-none"
               loading="lazy"
             />
           </div>
 
-          <!-- Testimonial Quote Text (Natural 2-line break on desktop) -->
-          <p class="text-sm sm:text-base lg:text-[15px] text-slate-600 font-normal leading-relaxed max-w-sm sm:max-w-md lg:max-w-[480px] mx-auto">
-            {{ testimonial.quote }}
-          </p>
+          <!-- Right: Testimonial Text Content (Clean & Exact Match) -->
+          <div class="lg:col-span-7 flex flex-col items-center justify-center text-center px-4 sm:px-8 lg:px-12 order-1 lg:order-2 py-4 lg:py-16 self-center">
+            <!-- Gray Heading Above Quote -->
+            <h2 class="text-3xl sm:text-4xl lg:text-[44px] font-bold text-slate-400 tracking-tight leading-tight">
+              Apa Kata
+              <br />
+              <span class="font-extrabold text-slate-500">#SobatKENCANA</span>
+            </h2>
 
-          <!-- Author Info -->
-          <div class="mt-6 sm:mt-8 space-y-0.5">
-            <h3 class="text-sm sm:text-base font-bold text-slate-800">
-              {{ testimonial.author }}
-            </h3>
-            <p class="text-xs sm:text-[13px] text-slate-500 font-normal">
-              {{ testimonial.role }}
+            <!-- Red Quote Mark Icon -->
+            <div class="my-6 sm:my-8 lg:my-9 flex justify-center">
+              <img 
+                :src="testimonial.quoteIcon" 
+                alt="Quote" 
+                class="w-16 sm:w-20 lg:w-[88px] h-auto object-contain select-none"
+                loading="lazy"
+              />
+            </div>
+
+            <!-- Testimonial Quote Text (Natural 2-line break on desktop) -->
+            <p class="text-sm sm:text-base lg:text-[15px] text-slate-600 font-normal leading-relaxed max-w-sm sm:max-w-md lg:max-w-[480px] mx-auto">
+              {{ testimonial.quote }}
             </p>
-          </div>
-        </div>
 
+            <!-- Author Info -->
+            <div class="mt-6 sm:mt-8 space-y-0.5">
+              <h3 class="text-sm sm:text-base font-bold text-slate-800">
+                {{ testimonial.author }}
+              </h3>
+              <p class="text-xs sm:text-[13px] text-slate-500 font-normal">
+                {{ testimonial.role }}
+              </p>
+            </div>
+          </div>
+
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
+
     <!-- 4. Trophy Lightbox Modal (Full clarity popup like in Proyek) -->
     <Teleport to="body">
       <Transition

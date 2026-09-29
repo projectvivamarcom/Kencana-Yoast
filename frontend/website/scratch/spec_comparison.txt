@@ -1,0 +1,1976 @@
+=== SPEC COMPARISON SUMMARY ===
+
+# Penutup Atap
+
+## Produk: Ecotrim 1060 (Atap)
+Katalog 2026 specs:
+  - Lebar efektif: 1060 mm
+  - Tinggi gelombang: 25 mm
+  - Ketebalan: 0.25 – 0.50 mm
+  - Panjang: Sesuai pesanan; di atas 14 m bisa ROS
+  Composable: useEcotrimProduct.ts
+    [keyMetrics]:
+      Lebar Efektif: 1.060 mm
+      Tinggi Gelombang: 25 mm
+      Tebal Standar: 0.25 – 0.60 mm
+      Bahan Material: Zinium G550
+    [specDetails]:
+      Nama Produk: Ecotrim-1060 KENCANA
+      Bahan Material: Baja Lapis Seng Aluminium Zinium SNI 4096:2007
+      Bentuk Profil: 5 Gelombang Trapesium dengan Rusuk Mikro Anti-Penyok
+      Lebar Efektif: 1.060 mm (Lebar Ekstra Ekonomis)
+      Tinggi Gelombang: 25 mm
+      Ketebalan Lembaran: 0.25 mm – 0.60 mm (BMT / TCT)
+      Kemiringan Minimum: 5°
+      Kuat Tarik Baja: G550 (≥ 550 MPa, High Tensile)
+      Fungsi Aplikasi: Atap Bangunan & Dinding Cladding Eksterior
+      Standar Mutu: SNI 4096:2007, SNI 8399:2017
+    [accessories]:
+      Ukuran: 12-14 x 50 mm
+      Seal Ring: EPDM Weather-Resistant
+      Ukuran: 10-16 x 16 mm
+      Fungsi: Jahit Overlap Sambungan Rusuk
+      Material: Zinium AZ100 SNI
+      Panjang: Standar 2.000 mm / Custom
+      Material: Baja Lapis Zinium
+      Finishing: Matching Profil Warna
+      Tipe: Aluminium Double Foil Foam
+      Efisiensi: Meredam Suhu s/d 8°C
+
+## Produk: Econine 765 (Atap)
+Katalog 2026 specs:
+  - Lebar efektif: 765 mm
+  - Tinggi gelombang: 15 mm
+  - Ketebalan: 0.25 – 0.50 mm
+  - Panjang: Sesuai pesanan; di atas 14 m bisa ROS
+  Composable: useEconineProduct.ts
+    [keyMetrics]:
+      Lebar Efektif: 680 mm
+      Tinggi Gelombang: 12 mm
+      Tebal Standar: 0.25 – 0.45 mm
+      Bahan Material: Zinium G550
+    [specDetails]:
+      Nama Produk: Econine KENCANA
+      Bahan Material: Baja Lapis Seng Aluminium Zinium SNI 4096:2007
+      Bentuk Profil: 9 Gelombang Rapat (High-Density Ribs)
+      Lebar Efektif: 680 mm
+      Tinggi Gelombang: 12 mm
+      Ketebalan Lembaran: 0.25 mm – 0.45 mm (BMT / TCT)
+      Kemiringan Minimum: 5°
+      Kuat Tarik Baja: G550 (≥ 550 MPa, High Tensile)
+      Standar Mutu: SNI 4096:2007, SNI 8399:2017
+    [accessories]:
+      Ukuran: 12-14 x 50 mm
+      Seal Ring: EPDM Weather-Resistant
+      Ukuran: 10-16 x 16 mm
+      Fungsi: Jahit Overlap Sambungan
+      Material: Zinium AZ100 SNI
+      Panjang: Standar 2.000 mm / Custom
+      Material: Baja Lapis Zinium
+      Finishing: Matching Profil Warna
+      Tipe: Aluminium Double Foil Foam
+      Efisiensi: Meredam Suhu s/d 8°C
+
+## Produk: Ecospan 750 (Atap)
+Katalog 2026 specs:
+  - Lebar efektif: 750 mm
+  - Tinggi gelombang: 25 mm
+  - Ketebalan: 0.25 – 0.50 mm
+  - Panjang: Sesuai pesanan; di atas 14 m bisa ROS
+  Composable: useEcospanProduct.ts
+    [keyMetrics]:
+      Lebar Efektif: 750 & 1.000 mm
+      Tinggi Gelombang: 25 mm
+      Tebal Standar: 0.25 – 0.50 mm
+      Bahan Material: Zinium G550
+    [specDetails]:
+      Nama Produk: Ecospan (750 & 1000) KENCANA
+      Bahan Material: Baja Lapis Seng Aluminium Zinium SNI 4096:2007
+      Bentuk Profil: Trapesium Bentang Lebar dengan Alur Kapiler Overlap
+      Lebar Efektif: 750 mm (Ecospan 750) & 1.000 mm (Ecospan 1000)
+      Tinggi Gelombang: 25 mm
+      Ketebalan Lembaran: 0.25 mm – 0.50 mm (BMT / TCT)
+      Kemiringan Minimum: 3° (Sudut Kemiringan Landai)
+      Kuat Tarik Baja: G550 (≥ 550 MPa, High Tensile Steel)
+      Aplikasi Khusus: Dapat Diproses Crimping Melengkung (Crimp Curved Roof)
+      Standar Mutu: SNI 4096:2007, SNI 8399:2017
+    [accessories]:
+      Ukuran: 12-14 x 50 mm
+      Seal Ring: EPDM Weather-Resistant
+      Ukuran: 10-16 x 16 mm
+      Fungsi: Jahit Overlap Sambungan Rusuk
+      Material: Zinium AZ100 SNI
+      Panjang: Standar 2.000 mm / Custom
+      Material: Baja Lapis Zinium
+      Finishing: Matching Profil Warna
+      Tipe: Aluminium Double Foil Foam
+      Efisiensi: Meredam Suhu s/d 8°C
+
+## Produk: Ecospan 1000 (Atap)
+Katalog 2026 specs:
+  - Lebar efektif: 1000 mm
+  - Tinggi gelombang: 25 mm
+  - Ketebalan: 0.25 – 0.50 mm
+  - Panjang: Sesuai pesanan; di atas 14 m bisa ROS
+  Composable: useEcospanProduct.ts
+    [keyMetrics]:
+      Lebar Efektif: 750 & 1.000 mm
+      Tinggi Gelombang: 25 mm
+      Tebal Standar: 0.25 – 0.50 mm
+      Bahan Material: Zinium G550
+    [specDetails]:
+      Nama Produk: Ecospan (750 & 1000) KENCANA
+      Bahan Material: Baja Lapis Seng Aluminium Zinium SNI 4096:2007
+      Bentuk Profil: Trapesium Bentang Lebar dengan Alur Kapiler Overlap
+      Lebar Efektif: 750 mm (Ecospan 750) & 1.000 mm (Ecospan 1000)
+      Tinggi Gelombang: 25 mm
+      Ketebalan Lembaran: 0.25 mm – 0.50 mm (BMT / TCT)
+      Kemiringan Minimum: 3° (Sudut Kemiringan Landai)
+      Kuat Tarik Baja: G550 (≥ 550 MPa, High Tensile Steel)
+      Aplikasi Khusus: Dapat Diproses Crimping Melengkung (Crimp Curved Roof)
+      Standar Mutu: SNI 4096:2007, SNI 8399:2017
+    [accessories]:
+      Ukuran: 12-14 x 50 mm
+      Seal Ring: EPDM Weather-Resistant
+      Ukuran: 10-16 x 16 mm
+      Fungsi: Jahit Overlap Sambungan Rusuk
+      Material: Zinium AZ100 SNI
+      Panjang: Standar 2.000 mm / Custom
+      Material: Baja Lapis Zinium
+      Finishing: Matching Profil Warna
+      Tipe: Aluminium Double Foil Foam
+      Efisiensi: Meredam Suhu s/d 8°C
+
+## Produk: KR-5 (750) (Atap)
+Katalog 2026 specs:
+  - Lebar efektif: 750 mm
+  - Tinggi gelombang: 25 mm
+  - Ketebalan: 0.25 – 0.50 mm
+  - Panjang: Sesuai pesanan; di atas 14 m bisa ROS
+  Composable: useKr5Product.ts
+    [keyMetrics]:
+      Lebar Efektif: 750 mm
+      Tinggi Gelombang: 25 mm
+      Tebal Standar: 0.25 – 0.50 mm
+      Bahan Material: Zinium G550
+    [specDetails]:
+      Nama Produk: KR-5 (750) KENCANA
+      Bahan Material: Baja Lapis Seng Aluminium Zinium SNI 4096:2007
+      Bentuk Profil: 5 Gelombang Trapesium Simetris dengan Alur Pengaman
+      Lebar Efektif: 750 mm
+      Tinggi Gelombang: 25 mm
+      Ketebalan Lembaran: 0.25 mm – 0.50 mm (BMT / TCT)
+      Kemiringan Minimum: 5°
+      Kuat Tarik Baja: G550 (≥ 550 MPa, High Tensile)
+      Standar Mutu: SNI 4096:2007, SNI 8399:2017
+    [accessories]:
+      Ukuran: 12-14 x 50 mm
+      Seal Ring: EPDM Weather-Resistant
+      Ukuran: 10-16 x 16 mm
+      Fungsi: Jahit Overlap Sambungan
+      Material: Zinium AZ100 SNI
+      Panjang: Standar 2.000 mm / Custom
+      Material: Baja Lapis Zinium
+      Finishing: Matching Profil Warna
+      Tipe: Aluminium Double Foil Foam
+      Efisiensi: Meredam Suhu s/d 8°C
+
+## Produk: KR-9 (680) (Atap)
+Katalog 2026 specs:
+  - Lebar efektif: 680 mm
+  - Tinggi gelombang: 25 mm
+  - Ketebalan: 0.25 – 0.50 mm
+  - Panjang: Sesuai pesanan; di atas 14 m bisa ROS
+  Composable: useKr9Product.ts
+    [keyMetrics]:
+      Lebar Efektif: 680 mm
+      Tinggi Gelombang: 18 mm
+      Tebal Standar: 0.25 – 0.50 mm
+      Bahan Material: Zinium G550
+    [specDetails]:
+      Nama Produk: KR-9 (680) KENCANA
+      Bahan Material: Baja Lapis Seng Aluminium Zinium SNI 4096:2007
+      Bentuk Profil: 9 Gelombang Trapesium Rapat Simetris
+      Lebar Efektif: 680 mm
+      Tinggi Gelombang: 18 mm
+      Ketebalan Lembaran: 0.25 mm – 0.50 mm (BMT / TCT)
+      Kemiringan Minimum: 5°
+      Kuat Tarik Baja: G550 (≥ 550 MPa, High Tensile)
+      Standar Mutu: SNI 4096:2007, SNI 8399:2017
+    [accessories]:
+      Ukuran: 12-14 x 50 mm
+      Seal Ring: EPDM Weather-Resistant
+      Ukuran: 10-16 x 16 mm
+      Fungsi: Jahit Overlap Sambungan
+      Material: Zinium AZ100 SNI
+      Panjang: Standar 2.000 mm / Custom
+      Material: Baja Lapis Zinium
+      Finishing: Matching Profil Warna
+      Tipe: Aluminium Double Foil Foam
+      Efisiensi: Meredam Suhu s/d 8°C
+
+## Produk: KR-12 (930) (Atap)
+Katalog 2026 specs:
+  - Lebar efektif: 930 mm
+  - Tinggi gelombang: 25 mm
+  - Ketebalan: 0.25 – 0.50 mm
+  - Panjang: Sesuai pesanan; di atas 14 m bisa ROS
+  Composable: useKr12Product.ts
+    [keyMetrics]:
+      Lebar Efektif: 930 mm
+      Tinggi Gelombang: 15 mm
+      Tebal Standar: 0.25 – 0.50 mm
+      Bahan Material: Zinium G550
+    [specDetails]:
+      Nama Produk: KR-12 (930) KENCANA
+      Bahan Material: Baja Lapis Seng Aluminium Zinium SNI 4096:2007
+      Bentuk Profil: 12 Gelombang Trapesium Ekstra Lebar Simetris
+      Lebar Efektif: 930 mm (Lebar Ekstra Ekonomis)
+      Tinggi Gelombang: 15 mm
+      Ketebalan Lembaran: 0.25 mm – 0.50 mm (BMT / TCT)
+      Kemiringan Minimum: 5°
+      Kuat Tarik Baja: G550 (≥ 550 MPa, High Tensile)
+      Standar Mutu: SNI 4096:2007, SNI 8399:2017
+    [accessories]:
+      Ukuran: 12-14 x 50 mm
+      Seal Ring: EPDM Weather-Resistant
+      Ukuran: 10-16 x 16 mm
+      Fungsi: Jahit Overlap Sambungan
+      Material: Zinium AZ100 SNI
+      Panjang: Standar 2.000 mm / Custom
+      Material: Baja Lapis Zinium
+      Finishing: Matching Profil Warna
+      Tipe: Aluminium Double Foil Foam
+      Efisiensi: Meredam Suhu s/d 8°C
+
+## Produk: Gelombang Bulat (Atap)
+Katalog 2026 specs:
+  - Lebar efektif: 800 mm
+  - Tinggi gelombang: 18 mm
+  - Ketebalan: 0.25 – 0.50 mm
+  - Panjang: Sesuai pesanan; di atas 14 m bisa ROS
+  Composable: useGelombangBulatProduct.ts
+    [keyMetrics]:
+      Lebar Efektif: 800 mm
+      Tinggi Gelombang: 18 mm
+      Tebal Standar: 0.25 – 0.40 mm
+      Bahan Material: Zinium G550
+    [specDetails]:
+      Nama Produk: Gelombang Bulat KENCANA
+      Bahan Material: Baja Lapis Seng Aluminium Zinium SNI 4096:2007
+      Bentuk Profil: Sinusoidal (Gelombang Bulat Mulus Timeless)
+      Lebar Efektif: 800 mm
+      Tinggi Gelombang: 18 mm
+      Ketebalan Lembaran: 0.25 mm – 0.40 mm (BMT / TCT)
+      Kemiringan Minimum: 5°
+      Kuat Tarik Baja: G550 (≥ 550 MPa, High Tensile)
+      Standar Mutu: SNI 4096:2007, SNI 8399:2017
+    [accessories]:
+      Ukuran: 12-14 x 50 mm
+      Seal Ring: EPDM Weather-Resistant
+      Ukuran: 10-16 x 16 mm
+      Fungsi: Jahit Overlap Sambungan
+      Material: Zinium AZ100 SNI
+      Panjang: Standar 2.000 mm / Custom
+      Material: Baja Lapis Zinium
+      Finishing: Matching Profil Warna
+      Tipe: Aluminium Double Foil Foam
+      Efisiensi: Meredam Suhu s/d 8°C
+
+## Produk: Trimlock 760 (Atap)
+Katalog 2026 specs:
+  - Lebar efektif: 760 mm
+  - Tinggi gelombang: 30 mm
+  - Ketebalan: 0.25 – 0.50 mm
+  - Panjang: Sesuai pesanan; di atas 14 m bisa ROS
+  Composable: useTrimlockProduct.ts
+    [keyMetrics]:
+      Lebar Efektif: 650 mm
+      Tinggi Gelombang: 38 mm
+      Tebal Standar: 0.35 – 0.60 mm
+      Bahan Material: Zinium G550
+    [specDetails]:
+      Nama Produk: Trimlock KENCANA
+      Bahan Material: Baja Lapis Seng Aluminium Zinium SNI 4096:2007
+      Tipe Sambungan: Boltless Concealed Fixing (Klip Tersembunyi)
+      Lebar Efektif: 650 mm
+      Tinggi Gelombang: 38 mm (High Rib Drainase)
+      Ketebalan Lembaran: 0.35 mm – 0.60 mm (BMT / TCT)
+      Kemiringan Minimum: 2° (Sudut Kemiringan Sangat Landai)
+      Kuat Tarik Baja: G550 (≥ 550 MPa, High Tensile)
+      Standar Mutu: SNI 4096:2007, SNI 8399:2017
+    [accessories]:
+      Material: Baja Lapis Zinium G550
+      Fungsi: Klip Pengunci Tersembunyi
+      Ukuran: 12-14 x 20 mm / 50 mm
+      Lapisan: Ruspert Anti Karat Tropis
+      Tipe Kepala: Wafer Head Pipih Rata
+      Kelebihan: Rata Sempurna & Kuat Cengkeram
+      Material: Zinium AZ100 SNI
+      Panjang: Standar 2.000 mm / Custom
+      Material: Baja Lapis Zinium
+      Finishing: Matching Profil Warna
+      Tipe: Aluminium Double Foil Foam
+      Efisiensi: Meredam Suhu s/d 8°C
+
+## Produk: Ecosnap 450 (Atap Boltless)
+Katalog 2026 specs:
+  - Lebar efektif: 445 mm
+  - Tinggi gelombang: 40 mm
+  - Ketebalan: 0.35 – 0.50 mm
+  - Panjang: Sesuai pesanan; di atas 14 m bisa ROS
+  Composable: useEcosnapProduct.ts
+    [keyMetrics]:
+      Lebar Efektif: 445 mm
+      Tinggi Gelombang: 40 mm
+      Tebal Standar: 0.25 – 0.50 mm
+      Bahan Material: Zinium G550
+    [specDetails]:
+      Nama Produk: Ecosnap-445 (Fixing Snap) KENCANA
+      Bahan Material: Baja Lapis Seng Aluminium Zinium SNI 4096:2007
+      Tipe Sambungan: Snap-Lock Interlocking (Klip Tersembunyi Bebas Sekrup)
+      Lebar Efektif: 445 mm (Kompak Di Bawah 0.5 Meter)
+      Tinggi Gelombang: 40 mm (Standing Seam Profile)
+      Ketebalan Lembaran: 0.25 mm – 0.50 mm (BMT / TCT)
+      Panjang Lembaran: Custom Sesuai Kebutuhan Lapangan (Tanpa Sambungan)
+      Kemiringan Minimum: 2° (Sudut Landai)
+      Kuat Tarik Baja: G550 (≥ 550 MPa, High Tensile)
+      Standar Mutu: SNI 4096:2007, SNI 8399:2017
+    [accessories]:
+      Material: Baja Galvanis Zinium G550
+      Fungsi: Pengunci Sambungan Interlock
+      Ukuran: 12-14 x 20 mm / 50 mm
+      Lapisan: Ruspert Anti Karat Tropis
+      Tipe Kepala: Wafer Head Pipih Rata
+      Kelebihan: Rata Sempurna & Kuat Cengkeram
+      Material: Zinium AZ100 SNI
+      Panjang: Standar 2.000 mm / Custom
+      Material: Baja Lapis Zinium
+      Finishing: Matching Profil Warna
+      Tipe: Aluminium Double Foil Foam
+      Efisiensi: Meredam Suhu s/d 8°C
+
+## Produk: Ecoclip 690 (Atap Boltless)
+Katalog 2026 specs:
+  - Lebar efektif: 690 mm
+  - Tinggi gelombang: 37 mm
+  - Ketebalan: 0.30 – 0.50 mm
+  - Panjang: Sesuai pesanan; di atas 14 m bisa ROS
+  Composable: useEcoclipProduct.ts
+    [keyMetrics]:
+      Lebar Efektif: 690 mm & 1000 mm
+      Tinggi Gelombang: 37 mm
+      Ketebalan: 0.30 | 0.35 | 0.40 | 0.45 | 0.50 mm
+      Panjang Maksimum: 14 M (*>14 M ROS)
+    [specDetails]:
+      Material: Zinium G550
+      Kuat Tarik Baja: G550 (Tegangan Leleh Min 5500 kg/cm²)
+      SNI Material: 4096:2007, SNI 8399:2017
+      Lapisan Pelindung: Zinc – Aluminium (55% Al, 43.5% Zn, 1.5% Si)
+      Panjang Max: 14 Meter (*>14 M dapat menggunakan Roll On Site / ROS)
+      Sudut Kemiringan: 5° Maksimal 60° (Sudut Sangat Landai Mulai 1°)
+      Tipe Sambungan: Boltless (Klip Pengunci Tersembunyi / Concealed Fixing)
+    [accessories]:
+      Bahan: Baja High Tensile Zinium
+      Tipe: Concealed Fixing Bracket
+      Fungsi: Klip pengunci tanpa melubangi atap
+      Ukuran: 8 x 13 | 12 x 20 | 12 x 45 | 12 x 50
+      Ujung: Mata Bor Self-Drilling
+      Lapisan: Ruspert Anti Karat ber-Ring EPDM
+      Ukuran: 10 x 35 | 10 x 22 | 10 x 16
+      Kepala: Wafer Head / Flange Lebar
+      Aplikasi: Pengikatan klip strap ke gording
+      Bahan: Baja Lapis Zinium SNI 4096:2007
+      Profil: C-Ridge / Flashing Sudut Tepi
+      Panjang: Custom Sesuai Kebutuhan Proyek
+
+## Produk: Ecoclip 1000 (Atap Boltless)
+Katalog 2026 specs:
+  - Lebar efektif: 1000 mm
+  - Tinggi gelombang: 37 mm
+  - Ketebalan: 0.30 – 0.50 mm
+  - Panjang: Sesuai pesanan; di atas 14 m bisa ROS
+  Composable: useEcoclipProduct.ts
+    [keyMetrics]:
+      Lebar Efektif: 690 mm & 1000 mm
+      Tinggi Gelombang: 37 mm
+      Ketebalan: 0.30 | 0.35 | 0.40 | 0.45 | 0.50 mm
+      Panjang Maksimum: 14 M (*>14 M ROS)
+    [specDetails]:
+      Material: Zinium G550
+      Kuat Tarik Baja: G550 (Tegangan Leleh Min 5500 kg/cm²)
+      SNI Material: 4096:2007, SNI 8399:2017
+      Lapisan Pelindung: Zinc – Aluminium (55% Al, 43.5% Zn, 1.5% Si)
+      Panjang Max: 14 Meter (*>14 M dapat menggunakan Roll On Site / ROS)
+      Sudut Kemiringan: 5° Maksimal 60° (Sudut Sangat Landai Mulai 1°)
+      Tipe Sambungan: Boltless (Klip Pengunci Tersembunyi / Concealed Fixing)
+    [accessories]:
+      Bahan: Baja High Tensile Zinium
+      Tipe: Concealed Fixing Bracket
+      Fungsi: Klip pengunci tanpa melubangi atap
+      Ukuran: 8 x 13 | 12 x 20 | 12 x 45 | 12 x 50
+      Ujung: Mata Bor Self-Drilling
+      Lapisan: Ruspert Anti Karat ber-Ring EPDM
+      Ukuran: 10 x 35 | 10 x 22 | 10 x 16
+      Kepala: Wafer Head / Flange Lebar
+      Aplikasi: Pengikatan klip strap ke gording
+      Bahan: Baja Lapis Zinium SNI 4096:2007
+      Profil: C-Ridge / Flashing Sudut Tepi
+      Panjang: Custom Sesuai Kebutuhan Proyek
+
+## Produk: Lengkung Flora (Atap Lengkung)
+Katalog 2026 specs:
+  - Sisi horizontal: 500 mm
+  - Sisi lengkung: 300 mm
+  - Sisi vertikal: 200 mm
+  - Ketebalan: 0.25 – 0.35 mm
+  - Panjang: 1 m
+  Composable: useLengkungFloraProduct.ts
+    [keyMetrics]:
+      Lebar Efektif: 750 mm
+      Tinggi Profil: 20 mm (Motif Bunga)
+      Tebal Standar: 0.25 – 0.40 mm
+      Bahan Material: Zinium G550
+    [specDetails]:
+      Nama Produk: Lengkung Flora KENCANA
+      Bahan Material: Baja Lapis Seng Aluminium Zinium SNI 4096:2007
+      Bentuk Profil: Motif Bunga Arsitektural Lengkung Elegan
+      Lebar Efektif: 750 mm
+      Tinggi Profil: 20 mm
+      Ketebalan Lembaran: 0.25 mm – 0.40 mm (BMT / TCT)
+      Kemiringan Minimum: 5°
+      Kuat Tarik Baja: G550 (≥ 550 MPa, High Tensile)
+      Standar Mutu: SNI 4096:2007, SNI 8399:2017
+    [accessories]:
+      Ukuran: 12-14 x 50 mm
+      Seal Ring: EPDM Weather-Resistant
+      Ukuran: 10-16 x 16 mm
+      Fungsi: Jahit Overlap Sambungan
+      Material: Zinium AZ100 SNI
+      Panjang: Standar 2.000 mm / Custom
+      Material: Baja Lapis Zinium
+      Finishing: Matching Profil Warna
+      Tipe: Aluminium Double Foil Foam
+      Efisiensi: Meredam Suhu s/d 8°C
+
+## Produk: Atap Rocky (Finishing taburan pasir batu alam)
+Katalog 2026 specs:
+  - Tersedia untuk: Hampir semua atap KENCANA
+  Composable: useAtapLengkungProduct.ts
+    [keyMetrics]:
+      Lebar Efektif: 750 & 1.000 mm
+      Radius Lengkung: Kustom (R Min 300 mm)
+      Tebal Standar: 0.30 – 0.50 mm
+      Bahan Material: Zinium G550
+    [specDetails]:
+      Nama Produk: Atap Lengkung KENCANA (Crimp Curved)
+      Bahan Material: Baja Lapis Seng Aluminium Zinium SNI 4096:2007
+      Bentuk Profil: Trapesium Crimp Curve Lengkung Presisi Pabrikasi
+      Lebar Efektif: 750 mm & 1.000 mm
+      Radius Lengkungan: Kustom Disesuaikan dengan Gambar Kerja Struktur
+      Ketebalan Lembaran: 0.30 mm – 0.50 mm (BMT / TCT)
+      Kemiringan Atap: Fleksibel untuk Kubah, Kanopi, dan Pelengkung
+      Kuat Tarik Baja: G550 (≥ 550 MPa, High Tensile)
+      Standar Mutu: SNI 4096:2007, SNI 8399:2017
+    [accessories]:
+      Ukuran: 12-14 x 50 mm
+      Seal Ring: EPDM Weather-Resistant
+      Ukuran: 10-16 x 16 mm
+      Fungsi: Jahit Overlap Sambungan
+      Material: Zinium AZ100 SNI
+      Bentuk: Radius Lengkung Matching
+      Material: Baja Lapis Zinium
+      Finishing: Matching Profil Warna
+      Tipe: Aluminium Double Foil Foam
+      Efisiensi: Meredam Suhu s/d 8°C
+
+## Produk: Atap uPVC Double Layer (Atap uPVC · Interlocking System)
+Katalog 2026 specs:
+  - Lebar efektif: 860 | 750 mm
+  - Tinggi profil: 45 | 40 mm
+  - Ketebalan: 10 | 11 mm
+  - Panjang: Maksimum 12 m
+  Composable: useUpvcProduct.ts
+    [keyMetrics]:
+      Lebar Efektif: 830 mm
+      Ketebalan: 10 mm Twin-Wall
+      Peredaman Suhu: Turun s/d 8°C
+      Bahan Material: uPVC Premium + UV
+    [specDetails]:
+      Nama Produk: KENCANA uPVC (Twin-Wall)
+      Bahan Material: Unplasticized Polyvinyl Chloride (uPVC) Premium
+      Bentuk Profil: Twin-Wall Dinding Ganda Berongga (Hollow Insulator)
+      Lebar Efektif: 830 mm (Lebar Total 885 mm)
+      Ketebalan Total: 10 mm (Struktur Sangat Kaku & Kokoh)
+      Panjang Lembaran: Custom Sesuai Kebutuhan Lapangan
+      Peredaman Panas: Efektif Menurunkan Suhu Ruang 6°C – 8°C
+      Peredaman Suara: Meredam Suara Hujan Deras hingga 20 dB (Senyap)
+      Ketahanan Korosi: 100% Bebas Karat, Tahan Asam & Garam Pesisir
+      Ketahanan Api: Self-Extinguishing (Padam Sendiri Saat Terbakar)
+    [accessories]:
+      Ukuran: 12-14 x 75 mm
+      Seal Cap: uPVC Matching Color Cap
+      Material: uPVC Twin-Wall Matching
+      Warna: Putih Doff / Biru Doff
+      Material: uPVC Anti Karat
+      Finishing: Matching Color
+      Tipe: Aluminium Double Foil Foam
+      Efisiensi: Meredam Suhu Ekstra
+
+## Produk: Atap uPVC Single Layer (Atap uPVC)
+Katalog 2026 specs:
+  - Lebar efektif: 765 mm
+  - Tinggi profil: 28 mm
+  - Tebal: 1.20 | 1.50 mm
+  - Panjang: Maksimum 12 m
+  Composable: useUpvcProduct.ts
+    [keyMetrics]:
+      Lebar Efektif: 830 mm
+      Ketebalan: 10 mm Twin-Wall
+      Peredaman Suhu: Turun s/d 8°C
+      Bahan Material: uPVC Premium + UV
+    [specDetails]:
+      Nama Produk: KENCANA uPVC (Twin-Wall)
+      Bahan Material: Unplasticized Polyvinyl Chloride (uPVC) Premium
+      Bentuk Profil: Twin-Wall Dinding Ganda Berongga (Hollow Insulator)
+      Lebar Efektif: 830 mm (Lebar Total 885 mm)
+      Ketebalan Total: 10 mm (Struktur Sangat Kaku & Kokoh)
+      Panjang Lembaran: Custom Sesuai Kebutuhan Lapangan
+      Peredaman Panas: Efektif Menurunkan Suhu Ruang 6°C – 8°C
+      Peredaman Suara: Meredam Suara Hujan Deras hingga 20 dB (Senyap)
+      Ketahanan Korosi: 100% Bebas Karat, Tahan Asam & Garam Pesisir
+      Ketahanan Api: Self-Extinguishing (Padam Sendiri Saat Terbakar)
+    [accessories]:
+      Ukuran: 12-14 x 75 mm
+      Seal Cap: uPVC Matching Color Cap
+      Material: uPVC Twin-Wall Matching
+      Warna: Putih Doff / Biru Doff
+      Material: uPVC Anti Karat
+      Finishing: Matching Color
+      Tipe: Aluminium Double Foil Foam
+      Efisiensi: Meredam Suhu Ekstra
+
+## Produk: Fiber Lux (Atap penerang (skylight) serat kaca)
+Katalog 2026 specs:
+  - Clear: Hijau muda, meneruskan 50–70% cahaya
+  - Cool: Putih muda, meneruskan 40–50% cahaya
+  - Transparan: Bening, meneruskan 70–80% cahaya
+
+## Produk: Genteng Metal (Genteng)
+Katalog 2026 specs:
+  - Ketebalan: 0.25 – 0.40 mm
+  - Ukuran 1 susun: 385 × 800 mm
+  - Ukuran 2 susun: 770 × 800 mm
+  - Tinggi gelombang: Klasik 25 · Tora-Tora 15 · Cakra 20 mm
+  - Lebar efektif: 800 mm
+  Composable: useGentengKlasikProduct.ts
+    [keyMetrics]:
+      Lebar Efektif: 800 mm
+      Tinggi Gelombang: 15 mm
+      Tebal Standar: 0.25 – 0.50 mm
+      Bahan Material: Zinium G300/G550
+    [specDetails]:
+      Nama Produk: Genteng Klasik KENCANA
+      Bahan Baku: Baja Lapis Zinium (55% Al, 43.5% Zn, 1.5% Si) SNI 4096:2007
+      Finishing Permukaan: Color Coated Premium / Zinium Galvalume
+      Bentuk Profil: Gelombang Tradisional Klasik Timeless
+      Lebar Efektif: 800 mm
+      Tinggi Gelombang: 15 mm
+      Ukuran Daun: 1 Susun (385 x 800 mm) / 2 Susun (770 x 800 mm)
+      Ketebalan Standar: 0.25 | 0.30 | 0.35 | 0.40 | 0.50 mm
+      Jarak Reng Rekomendasi: 385 mm
+      Sudut Kemiringan Atap: 15° – 60°
+      Bobot Lembaran: ± 1.4 – 1.8 kg/lembar (Ringan, 1/10 Bobot Genteng Beton)
+      Sertifikasi & Standar Mutu: SNI 4096:2007, BjLAS AZ100 Resmi Kencana
+    [accessories]:
+      Material: Zinium AZ100 SNI
+      Tipe: Nok Klasik Color Coated
+      Lebar Profil: 230 mm
+      Finishing: Matching Warna Atap
+      Ukuran: 10-16 x 20 mm
+      Coating: Ruspert Anti-Corrosion
+      Material: Baja Ringan G550 SNI
+      Tinggi: 30 mm / 32 mm
+  Composable: useGentengToraToraProduct.ts
+    [keyMetrics]:
+      Lebar Efektif: 800 mm
+      Tinggi Gelombang: 25 mm
+      Tebal Standar: 0.25 – 0.50 mm
+      Bahan Material: Zinium G300/G550
+    [specDetails]:
+      Nama Produk: Genteng Tora-Tora KENCANA
+      Bahan Baku: Baja Lapis Zinium (55% Al, 43.5% Zn, 1.5% Si) SNI 4096:2007
+      Finishing Permukaan: Color Coated Premium / Varian Taburan Pasir
+      Bentuk Profil: Cekungan Gelombang Ekstra Besar (Deep Wave 25 mm)
+      Lebar Efektif: 800 mm
+      Tinggi Gelombang: 25 mm (Tertinggi di kelasnya)
+      Ukuran Daun: 1 Susun (385 x 800 mm) / 2 Susun (770 x 800 mm)
+      Ketebalan Standar: 0.25 | 0.30 | 0.35 | 0.40 | 0.50 mm
+      Jarak Reng Rekomendasi: 385 mm
+      Sudut Kemiringan Atap: 15° – 60°
+      Bobot Lembaran: ± 1.5 – 2.0 kg/lembar (Sangat Ringan, 1/10 Genteng Beton)
+      Sertifikasi & Standar Mutu: SNI 4096:2007, BjLAS AZ100 Resmi Kencana
+    [accessories]:
+      Material: Zinium AZ100 SNI
+      Tipe: Nok Tora-Tora Matching Color
+      Lebar Profil: 230 mm
+      Finishing: Matching Warna Atap
+      Ukuran: 10-16 x 20 mm
+      Coating: Ruspert Anti-Corrosion
+      Material: Baja Ringan G550 SNI
+      Tinggi: 30 mm / 32 mm
+  Composable: useGentengCakraProduct.ts
+    [keyMetrics]:
+      Lebar Efektif: 800 mm
+      Tinggi Gelombang: 20 mm
+      Tebal Standar: 0.25 – 0.50 mm
+      Bahan Material: Zinium G300/G550
+    [specDetails]:
+      Nama Produk: Genteng Cakra KENCANA
+      Bahan Baku: Baja Lapis Zinium (55% Al, 43.5% Zn, 1.5% Si) SNI 4096:2007
+      Finishing Permukaan: Taburan Pasir Alami (Rocky Granule) / Color Coated
+      Bentuk Profil: Multi Gelombang Simetris Berdaya Tampung Tinggi
+      Lebar Efektif: 800 mm
+      Tinggi Gelombang: 20 mm
+      Ukuran Daun: 1 Susun (385 x 800 mm) / 2 Susun (770 x 800 mm)
+      Ketebalan Standar: 0.25 | 0.30 | 0.35 | 0.40 | 0.50 mm
+      Jarak Reng Rekomendasi: 385 mm
+      Sudut Kemiringan Atap: 15° – 60°
+      Bobot Lembaran: ± 1.5 – 2.0 kg/lembar (Sangat Ringan, 1/10 Genteng Beton)
+      Sertifikasi & Garansi: SNI 4096:2007, BjLAS AZ100 Resmi Kencana
+    [accessories]:
+      Material: Zinium AZ100 SNI
+      Tipe: Nok Cakra Berpasir / Color
+      Lebar Profil: 230 mm
+      Finishing: Matching Warna Atap
+      Ukuran: 10-16 x 20 mm
+      Coating: Ruspert Anti-Corrosion
+      Material: Baja Ringan G550 SNI
+      Tinggi: 30 mm / 32 mm
+
+## Produk: Genteng Rocky (Genteng · Finishing Rocky)
+Katalog 2026 specs:
+  - Ketebalan: 0.25 – 0.40 mm
+  - Ukuran 1 susun: 385 × 800 mm
+  - Ukuran 2 susun: 770 × 800 mm
+  - Tinggi gelombang: Klasik 25 · Tora-Tora 15 · Cakra 20 mm
+  - Lebar efektif: 800 mm
+  Composable: useGentengRockyProduct.ts
+    [keyMetrics]:
+      Lebar Efektif: 800 mm
+      Finishing Khusus: Pasir Batu Alam
+      Tebal Standar: 0.25 – 0.50 mm
+      Bahan Material: Zinium AZ100 SNI
+    [specDetails]:
+      Nama Produk: Genteng Rocky KENCANA
+      Bahan Baku: Baja Lapis Zinium (55% Al, 43.5% Zn, 1.5% Si) SNI 4096:2007
+      Finishing Permukaan: Taburan Pasir Batu Alam Asli (Natural Stone Granules)
+      Varian Profil Pilihan: Profil Klasik, Cakra, & Tora-Tora Berpasir
+      Lebar Efektif: 800 mm
+      Tinggi Gelombang: 15 – 25 mm
+      Ukuran Daun: 1 Susun (385 x 800 mm) / 2 Susun (770 x 800 mm)
+      Ketebalan Standar: 0.25 | 0.30 | 0.35 | 0.40 | 0.50 mm
+      Jarak Reng Rekomendasi: 385 mm
+      Sudut Kemiringan Atap: 15° – 60°
+      Fitur Isolasi: Meredam Bising Suara Hujan & Mengurangi Rambatan Panas
+      Sertifikasi & Standar Mutu: SNI 4096:2007, BjLAS AZ100 Resmi Kencana
+    [accessories]:
+      Material: Zinium AZ100 SNI
+      Finishing: Natural Stone Granules
+      Lebar Profil: 230 mm
+      Finishing: Matching Warna Pasir
+      Ukuran: 10-16 x 20 mm
+      Coating: Ruspert Anti-Corrosion
+      Material: Baja Ringan G550 SNI
+      Tinggi: 30 mm / 32 mm
+
+## Produk: Nok Lengkung (Aksesori penutup puncak atap)
+Katalog 2026 specs:
+  - Lebar profil: 520 mm
+  - Tinggi profil: —
+  - Ketebalan: 0.25 – 0.35 mm
+  - Panjang: 0,55 m
+  Composable: useNokAtapLengkungProduct.ts
+    [keyMetrics]:
+      Lebar Profil: 520 mm
+      Panjang Efektif: 0.55 Meter
+      Tebal Standar: 0.25 – 0.50 mm
+      Bahan Material: Zinium G300/G550
+    [specDetails]:
+      Nama Produk: Nok Atap Lengkung KENCANA
+      Bahan Baku: Baja Lapis Zinium (55% Al, 43.5% Zn, 1.5% Si) SNI 4096:2007
+      Lapisan Pelindung: BjLAS AZ100 Resmi Kencana
+      Finishing Permukaan: Color Coated Premium & Zinium Galvalume
+      Lebar Profil Total: 520 mm
+      Dimensi Pembagian: Sayap Kiri 175 mm, Lekuk Tengah 200 mm, Sayap Kanan 175 mm
+      Panjang Standar: 0.55 Meter (55 cm)
+      Pilihan Ketebalan: 0.25 | 0.30 | 0.35 | 0.40 | 0.45 | 0.50 mm
+      Bentuk Geometri: Lengkung Crimping Khusus Atap Melengkung
+      Aplikasi Atap: Atap Lengkung Kencana, Kanopi Curved, Kubah, Fasilitas Olahraga
+      Sertifikasi Mutu: SNI 4096:2007 & SNI 8399:2017
+    [accessories]:
+      Material: Zinium AZ100 SNI
+      Tebal: 0.25 - 0.50 mm
+      Ukuran: 12-14 x 50 mm
+      Coating: Ruspert Anti-Corrosion
+
+## Produk: Nok SPC 450 (Aksesori penutup puncak atap)
+Katalog 2026 specs:
+  - Lebar profil: 385 mm
+  - Tinggi profil: 105 mm
+  - Ketebalan: 0.25 – 0.35 mm
+  - Panjang: 6 m (bisa custom)
+  Composable: useNokSpcProduct.ts
+    [keyMetrics]:
+      Lebar Profil: 385 mm
+      Tinggi Profil: 105 mm
+      Panjang Standar: 3 Meter
+      Bahan Material: Zinium G300/G550
+    [specDetails]:
+      Nama Produk: Nok SPC KENCANA (Special Profile Cap)
+      Bahan Baku: Baja Lapis Zinium (55% Al, 43.5% Zn, 1.5% Si) SNI 4096:2007
+      Lapisan Pelindung: BjLAS AZ100 Resmi Kencana
+      Finishing Permukaan: Color Coated Premium & Zinium Natural Spangle
+      Lebar Profil: 385 mm
+      Tinggi Profil: 105 mm
+      Panjang Standar: 3 Meter
+      Pilihan Ketebalan: 0.25 | 0.30 | 0.35 | 0.40 | 0.45 | 0.50 mm
+      Bentuk Geometri: Trapesium Tegas Modern (Special Cap Profile)
+      Aplikasi Atap: Atap Industri, Pergudangan, Ruko, dan Bangunan Komersial Modern
+      Sertifikasi Mutu: SNI 4096:2007 & SNI 8399:2017
+    [accessories]:
+      Lebar Efektif: 1000 mm
+      Material: Zinium AZ100
+      Ukuran: 12-14 x 50 mm
+      Coating: Ruspert Anti-Corrosion
+
+## Produk: Nok Cropping (Aksesori penutup puncak atap)
+Katalog 2026 specs:
+  - Lebar profil: 385 mm
+  - Tinggi profil: 105 mm
+  - Ketebalan: 0.25 – 0.35 mm
+  - Panjang: 3 m
+  Composable: useNokCroppingProduct.ts
+    [keyMetrics]:
+      Lebar Profil: 385 mm
+      Tinggi Profil: 105 mm
+      Panjang Standar: 6 m (Bisa Custom)
+      Bahan Material: Zinium G300/G550
+    [specDetails]:
+      Nama Produk: Nok Cropping KENCANA
+      Bahan Baku: Baja Lapis Zinium (55% Al, 43.5% Zn, 1.5% Si) SNI 4096:2007
+      Lapisan Pelindung: BjLAS AZ100 / AZ150 (Tahan Korosi Prima)
+      Finishing Permukaan: Color Coated Premium / Zinium Regular Spangle
+      Lebar Profil: 385 mm
+      Tinggi Profil: 105 mm
+      Panjang Standar: 6 Meter (Tersedia opsi panjang custom)
+      Pilihan Ketebalan: 0.25 | 0.30 | 0.35 | 0.40 | 0.45 | 0.50 mm
+      Fungsi Utama: Penutup celah bubungan puncak atap berprofil gelombang cropping
+      Kompatibilitas Atap: Atap Ecospan, KR-3, KR-5, Trimlock, dan Atap Galvalum Kencana
+      Sertifikasi Mutu: SNI 4096:2007, Standar Kualitas Kencana Resmi
+    [accessories]:
+      Ukuran: 12-14 x 50 mm
+      Coating: Ruspert Anti-Corrosion
+      Material: Zinium AZ100 SNI
+      Panjang: Custom Sesuai Kebutuhan
+      Lebar Efektif: 1000 mm
+      Tinggi Gelombang: 25 mm
+
+## Produk: Nok Standar (Segitiga) (Aksesori penutup puncak atap)
+Katalog 2026 specs:
+  - Lebar profil: 350 mm
+  - Tinggi profil: 120 mm
+  - Ketebalan: 0.25 – 0.35 mm
+  - Panjang: 4 m
+  Composable: useNokAtapStandartProduct.ts
+    [keyMetrics]:
+      Lebar Profil: 350 mm
+      Tinggi Profil: 120 mm
+      Panjang Standar: 4 Meter
+      Bahan Material: Zinium G300/G550
+    [specDetails]:
+      Nama Produk: Nok Standart (Segitiga) KENCANA
+      Bahan Baku: Baja Lapis Zinium (55% Al, 43.5% Zn, 1.5% Si) SNI 4096:2007
+      Lapisan Pelindung: BjLAS AZ100 / AZ150 Tahan Karat Optimal
+      Finishing Permukaan: Color Coated Premium & Zinium Natural Spangle
+      Lebar Profil: 350 mm
+      Tinggi Profil: 120 mm
+      Panjang Standar: 4 Meter
+      Pilihan Ketebalan: 0.25 | 0.30 | 0.35 | 0.40 | 0.45 | 0.50 mm
+      Bentuk Geometri: Segitiga Klasik Universal (Apex Ridge)
+      Aplikasi Atap: Atap KR-3, KR-5, KR-9, KR-10, Ecospan, Ecotrim, dan Spandek
+      Sertifikasi Mutu: SNI 4096:2007, BjLAS Resmi Kencana
+    [accessories]:
+      Lebar Efektif: 1000 mm
+      Material: Zinium AZ100
+      Lebar Efektif: 750 mm
+      Tinggi Gelombang: 25 mm
+      Ukuran: 12-14 x 50 mm
+      Coating: Ruspert Anti-Corrosion
+
+## Produk: Nok Bulat (Aksesori penutup puncak atap)
+Katalog 2026 specs:
+  - Lebar profil: 210 mm
+  - Tinggi profil: 90 mm
+  - Ketebalan: 0.25 – 0.40 mm
+  - Panjang: 0,90 m
+  Composable: useNokBulatProduct.ts
+    [keyMetrics]:
+      Lebar Profil: 210 mm
+      Tinggi Profil: 90 mm
+      Panjang Standar: 0.90 Meter
+      Bahan Material: Zinium G300/G550
+    [specDetails]:
+      Nama Produk: Nok Bulat KENCANA (Round Ridge)
+      Bahan Baku: Baja Lapis Zinium (55% Al, 43.5% Zn, 1.5% Si) SNI 4096:2007
+      Lapisan Pelindung: BjLAS AZ100 Resmi Kencana
+      Finishing Permukaan: Color Coated Glossy & Varian Taburan Pasir (Rocky)
+      Lebar Profil: 210 mm
+      Tinggi Lengkung: 90 mm
+      Panjang Efektif: 0.90 Meter (90 cm)
+      Pilihan Ketebalan: 0.25 | 0.30 | 0.35 | 0.40 | 0.45 | 0.50 mm
+      Bentuk Geometri: Setengah Lingkaran Aerodinamis (Half Round)
+      Aplikasi Atap: Atap Genteng Metal, Atap Spandek, dan Atap Hunian Mewah
+      Sertifikasi Mutu: SNI 4096:2007 & SNI 8399:2017
+    [accessories]:
+      Lebar Efektif: 800 mm
+      Material: Zinium AZ100
+      Finishing: Natural Stone Granules
+      Lebar Efektif: 800 mm
+      Ukuran: 10-16 x 20 mm
+      Coating: Ruspert Anti-Corrosion
+
+## Produk: Nok Genteng (Aksesori penutup puncak atap)
+Katalog 2026 specs:
+  - Lebar profil: 230 mm
+  - Tinggi profil: —
+  - Ketebalan: 0.25 – 0.40 mm
+  - Panjang: 3 m
+  Composable: useNokGentengProduct.ts
+    [keyMetrics]:
+      Lebar Profil: 230 mm
+      Panjang Standar: 3 Meter
+      Tebal Standar: 0.25 – 0.50 mm
+      Bahan Material: Zinium G300/G550
+    [specDetails]:
+      Nama Produk: Nok Genteng Metal KENCANA
+      Bahan Baku: Baja Lapis Zinium (55% Al, 43.5% Zn, 1.5% Si) SNI 4096:2007
+      Lapisan Pelindung: BjLAS AZ100 Resmi Kencana
+      Finishing Permukaan: Color Coated Glossy & Taburan Pasir Batu Alam (Rocky)
+      Lebar Profil: 230 mm
+      Tinggi Sayap & Puncak: 30 mm (Sayap) / 97 mm (Sisi Miring)
+      Panjang Standar: 3 Meter
+      Pilihan Ketebalan: 0.25 | 0.30 | 0.35 | 0.40 | 0.45 | 0.50 mm
+      Fungsi Utama: Penutup puncak bubungan dan jurai luar pada atap genteng metal
+      Kompatibilitas Genteng: Genteng Klasik, Genteng Cakra, Genteng Rocky, Genteng Tora-Tora
+      Sertifikasi Mutu: SNI 4096:2007 & SNI 8399:2017
+    [accessories]:
+      Lebar Efektif: 800 mm
+      Material: Zinium AZ100
+      Finishing: Natural Stone Granules
+      Lebar Efektif: 800 mm
+      Ukuran: 10-16 x 20 mm
+      Coating: Ruspert Anti-Corrosion
+
+## Produk: Bubble Insulation KI-01 BM (Foil Laminated Air Bubble (FLAB) · Bubble Metalizing Double Side)
+Katalog 2026 specs:
+  - Spec: MPET + Bubble + MPET
+  - Ukuran (P×L): ± 25 m × 1,2 m (± 30 m²)
+  - Diameter roll: ± 34 cm
+  - Tebal | Berat: 4 mm | ± 5 kg per roll
+  Composable: useInsulasiProduct.ts
+    [keyMetrics]:
+      Daya Pantul Panas: 97%
+      Reduksi Suhu Ruang: 5°C – 15°C
+      Lebar Roll: 1.20 Meter
+      Panjang Roll: 25 M | 30 M
+    [coreSpecs]:
+      Daya Pantul Panas: 97% Radiant Heat Reflected
+      Emisivitas Permukaan: 0.03 – 0.05 (Hampir Nol Emisi Panas)
+      Kandungan Serat Kaca: 0% (Fiberglass-Free, Aman & Tidak Gatal)
+      Komposisi Struktur: Reflective Foil + Polyethylene Air Bubble Core
+      Reduksi Tingkat Suara: Meredam kebisingan rintik & hujan deras 6–10 dB
+      Ketahanan Api: Tersedia Opsi FR (Fire Retardant Class 1)
+      Ketahanan Lembap: Tahan Air, Anti Jamur & Anti Bakteri (Non-Toxic)
+
+## Produk: Bubble Insulation KI-01 BAC (Foil Laminated Air Bubble (FLAB) · Bubble Aluminium Coating Double Side (Glossy/Doff))
+Katalog 2026 specs:
+  - Spec: Alu Co. + Bubble + Alu Co.
+  - Ukuran (P×L): ± 25 m × 1,2 m (± 30 m²)
+  - Diameter roll: ± 34 cm
+  - Tebal | Berat: 4 mm | ± 9 kg per roll
+  Composable: useInsulasiProduct.ts
+    [keyMetrics]:
+      Daya Pantul Panas: 97%
+      Reduksi Suhu Ruang: 5°C – 15°C
+      Lebar Roll: 1.20 Meter
+      Panjang Roll: 25 M | 30 M
+    [coreSpecs]:
+      Daya Pantul Panas: 97% Radiant Heat Reflected
+      Emisivitas Permukaan: 0.03 – 0.05 (Hampir Nol Emisi Panas)
+      Kandungan Serat Kaca: 0% (Fiberglass-Free, Aman & Tidak Gatal)
+      Komposisi Struktur: Reflective Foil + Polyethylene Air Bubble Core
+      Reduksi Tingkat Suara: Meredam kebisingan rintik & hujan deras 6–10 dB
+      Ketahanan Api: Tersedia Opsi FR (Fire Retardant Class 1)
+      Ketahanan Lembap: Tahan Air, Anti Jamur & Anti Bakteri (Non-Toxic)
+
+## Produk: Bubble Insulation KIA-1000 (Lite) (Bubble Aluminium Insulation FR)
+Katalog 2026 specs:
+  - Spec: AL Foil – Bubble – AL Foil (7 mic)
+  - Ukuran (P×L): ± 30 m × 1,2 m (± 36 m²)
+  - Diameter roll: ± 3,5 cm
+  - Tebal | Berat: 10 mm | ± 350 gsm
+  Composable: useInsulasiProduct.ts
+    [keyMetrics]:
+      Daya Pantul Panas: 97%
+      Reduksi Suhu Ruang: 5°C – 15°C
+      Lebar Roll: 1.20 Meter
+      Panjang Roll: 25 M | 30 M
+    [coreSpecs]:
+      Daya Pantul Panas: 97% Radiant Heat Reflected
+      Emisivitas Permukaan: 0.03 – 0.05 (Hampir Nol Emisi Panas)
+      Kandungan Serat Kaca: 0% (Fiberglass-Free, Aman & Tidak Gatal)
+      Komposisi Struktur: Reflective Foil + Polyethylene Air Bubble Core
+      Reduksi Tingkat Suara: Meredam kebisingan rintik & hujan deras 6–10 dB
+      Ketahanan Api: Tersedia Opsi FR (Fire Retardant Class 1)
+      Ketahanan Lembap: Tahan Air, Anti Jamur & Anti Bakteri (Non-Toxic)
+
+## Produk: Baut SDS (Baut pendukung atap)
+Katalog 2026 specs:
+  - Ukuran: 10×16 | 10×19 | 12×20 | 12×45 | 12×50 | 12×75
+  Composable: useBautProduct.ts
+    [keyMetrics]:
+      Diameter Baut: #8 | #10 | #12
+      Panjang: 13 – 50 mm
+      Bahan Baku: High Tensile G550
+      Lapisan Pelindung: Ruspert / Zinc
+    [coreSpecs]:
+      Material: Baja High Tensile Zinium G550
+      Standar Mutu SNI: SNI 4096:2007 / AS 3566
+      Uji Korosi: > 1.000 Jam Salt Spray Test
+      Tingkat Kekerasan: Case Hardened (HRC 55+)
+      Tipe Ulir: Full Thread Presisi Berdaya Cengkeram Tinggi
+      Drive Type: Hex Socket 8mm / Philips #2
+      Kemasan Standar: Box isi 500 pcs / 1.000 pcs
+
+## Produk: Baut Waferhead (Baut pendukung atap)
+Katalog 2026 specs:
+  - Ukuran: 8×13 | 10×16 | 10×22 | 10×25
+  Composable: useBautProduct.ts
+    [keyMetrics]:
+      Diameter Baut: #8 | #10 | #12
+      Panjang: 13 – 50 mm
+      Bahan Baku: High Tensile G550
+      Lapisan Pelindung: Ruspert / Zinc
+    [coreSpecs]:
+      Material: Baja High Tensile Zinium G550
+      Standar Mutu SNI: SNI 4096:2007 / AS 3566
+      Uji Korosi: > 1.000 Jam Salt Spray Test
+      Tingkat Kekerasan: Case Hardened (HRC 55+)
+      Tipe Ulir: Full Thread Presisi Berdaya Cengkeram Tinggi
+      Drive Type: Hex Socket 8mm / Philips #2
+      Kemasan Standar: Box isi 500 pcs / 1.000 pcs
+
+## Produk: Roll on Site (ROS) (Layanan produksi atap di lokasi proyek)
+Katalog 2026 specs:
+  - Sistem: Roll on Site · Roll on Site Elevator
+# Struktural
+
+## Produk: Ecodeck 1000 (Dek lantai)
+Katalog 2026 specs:
+  - Lebar efektif: 1000 mm
+  - Tinggi: 45 mm
+  - Panjang: Custom
+  - Ketebalan: 0.60 – 1.00 mm
+  Composable: useEcodeckProduct.ts
+    [keyMetrics]:
+      Lebar Efektif: 1000 mm
+      Tinggi Gelombang: 45 mm
+      Hemat Beton: ±0.0235 m³/m²
+      Pilihan Tebal: 0.60 – 1.00 mm
+    [specDetails]:
+      Nama Produk: Ecodeck 1000 Floordeck KENCANA
+      Kategori Produk: Struktural / Struktural Decking / Floordeck Plat Bondek
+      Bahan Baku: Baja Lapis Zinium / Galvanis High Tensile G550 SNI
+      Lebar Efektif: 1000 mm (1.00 Meter)
+      Tinggi Gelombang: 45 mm
+      Panjang Lembaran: Custom sesuai bentang balok proyek (Maksimum 12 Meter)
+      Pilihan Ketebalan: 0.60 | 0.65 | 0.70 | 0.75 | 1.00 mm (#TidakTipuTipu)
+      Profil Permukaan: Motif Sirip Pengaku Embossed Connector Penahan Geser Beton
+      Efisiensi Cor Beton: Hemat volume cor ±0.0235 m³ per m² luas lantai dibanding cor dak konvensional
+      Fungsi Ganda: Berfungsi sebagai bekisting permanen sekaligus tulangan positif bawah pelat lantai
+      Aplikasi Proyek: Lantai bertingkat ruko, gedung perkantoran, rumah tinggal 2 lantai, mezanin pabrik
+    [accessories]:
+      Ukuran: 80x100 s/d 80x200 mm
+      Panjang: Maksimum 4.00 Meter
+      Kualitas: Baja Mutu U-50
+      Diameter: M4 s/d M12
+      Fungsi: Pengunci Komposit Baja-Beton
+      Metode: Stud Welding
+      Standar: SNI Struktural
+      Daya Dukung: Momen Lentur Tinggi
+
+## Produk: Ecodeck NT 1000 (Dek lantai · Sistem rigid)
+Katalog 2026 specs:
+  - Lebar efektif: 1000 mm
+  - Tinggi: 45 mm
+  - Panjang: Custom
+  - Ketebalan: 0.75 – 1.00 mm
+  Composable: useEcodeckNtProduct.ts
+    [keyMetrics]:
+      Teknologi: Rigid Deck System
+      Lebar Efektif: 1000 mm
+      Tinggi Gelombang: 45 mm
+      Pilihan Tebal: 0.60 – 1.00 mm
+    [specDetails]:
+      Nama Produk: Ecodeck NT Floordeck KENCANA
+      Kategori Produk: Struktural / Struktural Decking / Pelat Bondek Rigid
+      Bahan Baku: Baja Lapis Zinium / Galvanis Mutu Tinggi Berstandar SNI
+      Lebar Efektif: 1000 mm (1.00 Meter)
+      Tinggi Gelombang: 45 mm
+      Panjang Lembaran: Custom sesuai bentang balok proyek (Maksimum 12 Meter)
+      Pilihan Ketebalan: 0.60 | 0.65 | 0.70 | 0.75 | 1.00 mm (#TidakTipuTipu)
+      Karakteristik Desain: Profil gelombang rigid dengan kuncian interlocking presisi antar lembaran
+      Fungsi Utama: Menggantikan bekisting kayu tradisional secara permanen dan menopang cor dak lantai
+      Keunggulan Lapangan: Pemasangan cepat tanpa perancah kayu rumit, efisiensi waktu pengecoran lantai
+      Aplikasi Proyek: Rumah tinggal 2-3 lantai, ruko, bangunan komersial, mezanin industri
+    [accessories]:
+      Ukuran: 80x100 s/d 80x200 mm
+      Finishing: Galvanis Presisi
+      Tegangan Batas: 5000 kg/cm² (U-50)
+      Standar: SNI 07-0663
+      Aplikasi: Fixing ke Balok Tumpuan
+      Daya Ikat: Tinggi & Anti Geser
+      Standar: SNI Baja Struktural
+      Kualitas: High Strength Steel
+
+## Produk: KF 620 (Dek lantai)
+Katalog 2026 specs:
+  - Lebar efektif: 620 mm
+  - Tinggi: 55 mm
+  - Panjang: Custom
+  - Ketebalan: 0.75 mm
+  Composable: useKf620Product.ts
+    [keyMetrics]:
+      Lebar Efektif: 620 mm
+      Tinggi Gelombang: 54 mm
+      Panjang Standar: Custom
+      Pilihan Tebal: 0.60 | 0.65 | 0.70 | 0.75 | 1.00 mm
+    [compactSpecs]:
+      Lapisan Pelindung: Zinium / Galvanis High-Tensile G550
+      Profil Permukaan: Motif Sirip Pengaku Embossed Connector
+      Efisiensi Cor: Hemat Beton hingga 18.31%
+      Kapasitas Beban: Heavy Duty Bentang Lebar Beban Berat (High-Rise)
+    [coreSpecs]:
+      Material: Zinium G550
+      SNI Material: 4096:2007 & SNI 8399:2017
+      Lebar Efektif: 620 mm
+      Lapisan Pelindung: Zinc – Aluminium
+    [specDetails]:
+      Nama Produk: KF 620 Floordeck KENCANA
+      Kategori Produk: Struktural / Struktural Decking / Floordeck Plat Bondek
+      Bahan Baku: Baja Lapis Zinium / Galvanis High Tensile G550 SNI
+      SNI Material: SNI 4096:2007 / SNI 8399:2017
+      Lebar Efektif: 620 mm
+      Tinggi Gelombang: 54 mm
+      Panjang Lembaran: Custom sesuai bentang balok proyek (Maksimum 12.00 Meter)
+      Pilihan Ketebalan: 0.60 mm | 0.65 mm | 0.70 mm | 0.75 mm | 1.00 mm
+      Profil Permukaan: Motif Sirip Pengaku Embossed Connector Penahan Geser Beton
+      Efisiensi Cor: Mereduksi kubikasi cor beton hingga 18.31%
+      Aplikasi Proyek: Gedung bertingkat tinggi, pabrik, pergudangan berat, jembatan & mezanin
+    [accessories]:
+      Tinggi: 54 mm
+      Material: Zinium G550
+      Fungsi: Anti Luberan Semen
+      Diameter: M6 | M8 | M10
+      Ukuran: 2.1 × 5.4 Meter
+      Standar: SNI 07-0663-1995
+      Ukuran: 12 × 20 mm / 12 × 45 mm
+      Kepala: Hex Washer Head
+      Bahan: Baja Galvanis Kuat Geser
+      Diameter: 16 mm / 19 mm
+      Panjang: 100 mm / 120 mm
+      Aplikasi: Struktur Komposit Gedung
+
+## Produk: End Stop (Aksesori dek)
+Katalog 2026 specs:
+  - Panjang: 4 m
+  - Ketebalan: 0.40 – 0.60 mm
+  - Penghematan beton: ± 0.0235 m³ per 1 m²
+  Composable: useEndStopProduct.ts
+    [keyMetrics]:
+      Lebar Efektif: 1000 mm
+      Tinggi: 45 mm
+      Panjang: Custom
+      Ketebalan: 0.60 | 0.65 | 0.70 | 0.75 | 1.00 mm
+    [compactSpecs]:
+      Lapisan Pelindung: Zinium G550 Tahan Karat
+      Fungsi Utama: Penutup Ujung Gelombang Floordeck
+      Kompatibilitas: Ecodeck 1000 & KF-620 Kencana
+      Keunggulan Kerja: Mencegah Luberan Semen Cor & Hasil Rapi
+    [coreSpecs]:
+      Material: Zinium G550
+      SNI Material: 4096:2007 & SNI 8399:2017
+      Tinggi Penutup: 45 mm & 54 mm
+      Lapisan Pelindung: Zinc – Aluminium
+    [specDetails]:
+      Nama Produk: End Stop Floordeck KENCANA
+      Kategori Produk: Struktural / Struktural Decking / Endstop Profil
+      Bahan Baku: Baja Lapis Zinium G550 Berkekuatan Tarik Tinggi
+      SNI Material: SNI 4096:2007 / SNI 8399:2017
+      Pilihan Tinggi Profil: 45 mm (Ecodeck 1000) & 54 mm (KF-620)
+      Pilihan Lebar: 1000 mm & 620 mm (Custom)
+      Pilihan Ketebalan: 0.60 mm | 0.65 mm | 0.70 mm | 0.75 mm | 1.00 mm
+      Fungsi Aplikasi: Penyekat tepi batas cor pelat floordeck pada balok
+      Sifat Material: Tahan korosi, kaku, presisi lekuk 90°, tidak berkarat
+    [accessories]:
+      Lebar: 1000 mm
+      Tinggi: 45 mm
+      Material: Zinium G550
+      Lebar: 620 mm
+      Tinggi: 54 mm
+      Hemat Cor: Hingga 18.31%
+      Ukuran: 8 × 13 mm / 10 × 16 mm
+      Mata Bor: Sharp Point SDS
+      Finishing: Zinc Plated Coated
+      Diameter: M6 | M7 | M8
+      Spasi: 150 × 150 mm
+      Mutu: Baja U-50 SNI
+
+## Produk: Wire Mesh (Tulangan beton (cor))
+Katalog 2026 specs:
+  - Diameter: 4 | 5 | 6 | 7 | 9 | 11 mm
+  - Tegangan batas: 5.000 kg/cm² (U-50)
+  - Tegangan geser kampuh las: min. 2.500 kg/cm²
+  - Toleransi: 0,1 mm
+  Composable: useWireMeshProduct.ts
+    [keyMetrics]:
+      Lebar Efektif: -
+      Tinggi: -
+      Panjang: -
+      Diameter: 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12
+    [compactSpecs]:
+      Material: Zinium G550
+      SNI Material: 4096:2007
+      Fungsi Utama: Tulangan Beton / Cor (Concrete)
+      Pilihan Diameter: 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12
+    [coreSpecs]:
+      Material: Zinium G550
+      SNI Material: 4096:2007
+      Fungsi: Tulangan untuk Beton / Cor (Concrete)
+      Diameter: 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12
+    [specDetails]:
+      Nama Produk: Wire Mesh KENCANA
+      Kategori Produk: Struktural / Struktural Decking / Wire Mesh
+      Material: Zinium G550
+      SNI Material: 4096:2007
+      Standar Fabrikasi: SNI 07-0663-1995 (Jaring Kawat Baja Las)
+      Pilihan Diameter: 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12
+      Ukuran Lembaran: 2.10 Meter × 5.40 Meter
+      Ukuran Gulungan (Roll): 2.10 Meter × 54.00 Meter
+      Jarak Spasi Jaring: 150 mm × 150 mm (Las Elektrik Otomatis)
+      Aplikasi Proyek: Tulangan untuk Beton / Cor (Concrete), pelat lantai floordeck, jalan, saluran air
+    [accessories]:
+      Lebar: 1000 mm
+      Tinggi: 45 mm
+      Material: Zinium G550
+      Lebar: 620 mm
+      Tinggi: 54 mm
+      Hemat Cor: 18.31%
+      Tinggi: 20 – 30 mm
+      Bahan: Mortar Beton Padat
+      Fungsi: Jarak Selimut Cor
+      Diameter: BWG 21 (0.8 mm)
+      Sifat: Lunak & Ulet
+      Aplikasi: Overlap Sambungan
+# Rangka
+
+## Produk: Kanal C (Rangka atap · G550 · SNI BjLAS 4096)
+Katalog 2026 specs:
+  - Ketebalan: 0.45 – 1.00 mm
+  - Panjang: 6 m
+  Composable: useKanalCProduct.ts
+    [dimensionMetrics]:
+      Lebar Efektif: 30 cm
+      Tinggi: 28 cm
+      Panjang: 6 M
+      Ketebalan: 0.45 | 0.50 | 0.55 | 0.60 | 0.65 | 0.70 | 0.75 | 0.80 | 0.85 | 1.00 mm
+    [coreSpecs]:
+      Material: Zinium G550
+      SNI Material: 4096:2019
+      Panjang Max: 6 Meter
+      Lapisan pelindung: Zinc – Aluminium
+    [keyMetrics]:
+      Lebar Efektif: 30 cm
+      Tinggi Sayap: 28 cm
+      Panjang Max: 6 Meter
+      Pilihan Tebal: 0.45 – 1.00 mm
+    [specDetails]:
+      Nama Produk: Kanal C (Truss) KENCANA
+      Kategori Produk: Struktural / Rangka Baja Ringan / Rangka Atap
+      Bahan Baku: Zinium G550 (Tegangan leleh minimum 5500 kg/cm²)
+      SNI Material: 4096:2019 (BjLAS) & SNI 8399:2017 (Rangka Baja Ringan)
+      Rekomendasi Resmi: HAKI (Himpunan Ahli Konstruksi Indonesia)
+      Lapisan Pelindung: Zinc – Aluminium (AZ 100 / AZ 150)
+      Panjang Max: 6.00 Meter
+      Lebar Efektif Profil: 30 cm / Profil C75 (75 mm) & Profil C80 (80 mm)
+      Tinggi Sayap (Flange): 28 cm / Flens 30 – 35 mm & Bibir Lip 6 – 9 mm
+      Pilihan Ketebalan: 0.45 | 0.50 | 0.55 | 0.60 | 0.65 | 0.70 | 0.75 | 0.80 | 0.85 | 1.00 mm (#TidakTipuTipu)
+      Fitur Penguat: Profil Memiliki Rusuk Pengaku Emboss KENCANA
+      Perangkat Lunak Desain: Software Rekayasa MaxiCAD Kencana
+      Uji Laboratorium: Lolos Uji Tarik & Beban Uji Lab Terakreditasi
+      Aplikasi Utama: Kuda-kuda rangka atap baja ringan, batang tarik & tekan, tiang struktur, rangka partisi
+    [accessories]:
+      Pilihan Ukuran: 8 x 13 | 12 x 20 | 12 x 45 | 12 x 50
+      Mata Bor: Self-Drilling Point Presisi
+      Fitur: Ulir Tajam Ruspert Coated Anti Seleb
+      Panjang: 6.00 Meter
+      Varian Tipe: TH 25, TH 30, TH 45
+      Material: Baja Galvanis Tebal Mutu Tinggi
+      Aplikasi: Angkur Balok Beton Ring Balk
+      Tipe: Double Side Foil + Bubble
+      Reflektansi: Hingga 97% Panas Radiasi
+
+## Produk: Reng Asimetris (Rangka atap · G550)
+Katalog 2026 specs:
+  - Ketebalan: 0.35 – 0.50 mm
+  - Panjang: 6 m
+  Composable: useRengProduct.ts
+    [keyMetrics]:
+      Lebar Efektif: 30 mm
+      Tinggi: 28 mm
+      Panjang: 6 M
+      Ketebalan: 0.40 | 0.45 | 0.50 mm
+    [specDetails]:
+      Nama Produk: Reng Asimetris KENCANA
+      Kategori Produk: Struktural / Rangka Baja Ringan / Reng Atap
+      Bahan Baku: Baja Lapis Zinium (55% Al, 43.5% Zn, 1.5% Si) High Tensile G550
+      Standar Mutu: SNI 8399:2017 (Rangka Baja Ringan) & SNI 4096:2007/2019 (BjLAS)
+      Lapisan Pelindung (Coating): AZ 100 / AZ 150 (Tahan Korosi & Iklim Tropis)
+      Panjang Standar: 6.00 Meter
+      Varian Profil: TH 25 (T:25mm), TH 30 (T:30mm), TH 45 (T:45mm)
+      Pilihan Ketebalan: 0.40 mm | 0.45 mm | 0.50 mm (#TidakTipuTipu)
+      Bentuk Penampang: Top Hat / Trapesium Asimetris dengan Bibir Pengaku Kunci
+      Fungsi Utama: Profil dudukan dan kuncian genteng metal, keramik, beton, dan tanah liat
+      Kompatibilitas Kasau: Kanal C75, Kanal C80, dan Rangka Baja Ringan KENCANA
+    [accessories]:
+      Panjang: 6.00 Meter
+      Standar: SNI 8399:2017
+      Ukuran: 10-16 x 16 mm
+      Tipe Kepala: Hex Washer Head
+      Lebar Efektif: 800 mm
+      Bahan: Zinium AZ100
+      Panjang: 3.00 Meter
+      Koneksi: Presisi Anti Tempias
+
+## Produk: Hollow (Plafon) (Rangka plafon)
+Katalog 2026 specs:
+  - Ukuran: 30×30 | 33×33 | 36×36 | 40×40 | 13×33 | 14×36 | 15×30 | 20×40
+  - Ketebalan: 0.25 – 0.60 mm
+  - Panjang: 4 m
+  Composable: useHollowPlafonProduct.ts
+    [keyMetrics]:
+      Ukuran Profil: 20×40 & 40×40 mm
+      Panjang Standar: 4.00 Meter
+      Pilihan Tebal: 0.25 – 0.60 mm
+      Lapisan Pelindung: Zinc – Aluminium
+    [compactSpecs]:
+      Lapisan Pelindung: Zinc – Aluminium (55% Al, 43.5% Zn, 1.5% Si)
+      Pilihan Ukuran: 15×30, 30×30, 14×36, 36×36 mm (20×40 & 40×40)
+      Panjang Maksimum: 4.00 Meter (*Custom potongan tersedia)
+      Fitur Khusus: Rusuk Pengaku Gelombang Paten (#TidakTipuTipu)
+    [coreSpecs]:
+      Material: Zinium G550
+      SNI Material: 4096:2007 & SNI 8399:2017
+      Panjang Standar: 4.00 Meter
+      Lapisan Pelindung: Zinc – Aluminium
+    [specDetails]:
+      Nama Produk: Hollow Plafon KENCANA
+      Kategori Produk: Struktural / Rangka Plafon / Ceiling Batten
+      Bahan Baku: Baja Lapis Zinium G550 Berkekuatan Tarik Tinggi
+      SNI Material: SNI 4096:2007 / SNI 8399:2017
+      Lapisan Pelindung: Aluminium-Zinc (55% Al, 43.5% Zn, 1.5% Si)
+      Pilihan Ukuran Profil: 13×33, 14×36, 15×30, 30×30, 33×33, 36×36 mm
+      Ukuran Nominal: 20×40 mm & 40×40 mm
+      Panjang Standar: 4.00 Meter
+      Pilihan Ketebalan: 0.25 | 0.30 | 0.35 | 0.40 | 0.44 | 0.50 | 0.55 | 0.60 mm
+      Motif Permukaan: Rusuk Emboss Pengaku Gelombang KENCANA
+      Aplikasi: Rangka utama dan pembagi plafon gypsum, kalsiboard, PVC, dan drop ceiling
+    [accessories]:
+      Dimensi: 20 × 20 mm
+      Panjang: 3.00 Meter
+      Material: Zinium G550
+      Celah: 10 × 10 mm
+      Panjang: 3.00 Meter
+      Fungsi: Anti Retak Sudut
+      Pilihan Ukuran: 6 × 1
+      Tipe Kepala: Bugle Head Sharp Point
+      Finishing: Black Phosphate Coated
+      Ukuran: M8 × 40 mm / M10 × 50 mm
+      Bahan: Baja Galvanis Tahan Getaran
+      Aplikasi: Anchor Penggantung Dak Beton
+
+## Produk: Furing System (Rangka plafon)
+Katalog 2026 specs:
+  - Ketebalan: 0.35 – 0.60 mm
+  - Tinggi sayap | profil: 15 mm | 35 mm
+  - Tinggi profil: 33 | 35 mm
+  - Lebar bibir: 31 mm
+  - Lebar bibir (hanger): 8.5 | 9.6 mm
+  - Panjang: Custom
+  Composable: useFuringProduct.ts
+    [keyMetrics]:
+      Ukuran Profil: 33×15 & 35×15 mm
+      Panjang Standar: 4.00 Meter
+      Pilihan Tebal: 0.35 – 0.55 mm
+      Sistem Rangka: Modular Suspensi Klip
+    [compactSpecs]:
+      Lapisan Pelindung: Zinc – Aluminium (55% Al, 43.5% Zn, 1.5% Si)
+      Pilihan Profil: 33 mm × 15 mm & 35 mm × 15 mm
+      Panjang Standar: 4.00 Meter (*Custom potongan tersedia)
+      Pasangan Komponen: Hanger Plafon, T-Rod M4, Mur M4, Flashing
+    [coreSpecs]:
+      Material: Zinium G550
+      SNI Material: 4096:2007 & SNI 8399:2017
+      Panjang Standar: 4.00 Meter
+      Lapisan Pelindung: Zinc – Aluminium
+    [specDetails]:
+      Nama Produk: Furing System KENCANA
+      Kategori Produk: Struktural / Rangka Plafon / Furring Channel System
+      Bahan Baku: Baja Lapis Zinium G550 Berkekuatan Tarik Tinggi
+      SNI Material: SNI 4096:2007 / SNI 8399:2017
+      Lapisan Pelindung: Aluminium-Zinc (55% Al, 43.5% Zn, 1.5% Si)
+      Dimensi Batang Furing: 33 mm × 15 mm & 35 mm × 15 mm
+      Dimensi Hanger Plafon: 31 mm × 35 mm
+      Panjang Standar: 4.00 Meter
+      Pilihan Ketebalan Furing: 0.35 mm | 0.40 mm | 0.45 mm | 0.55 mm
+      Sistem Penggantung: T-Rod M4 Drat Berulir + Mur M4 + Hanger Klip
+      Sifat Material: Anti rayap, anti lapuk, tahan lentur tinggi, tidak merambatkan api
+    [accessories]:
+      Dimensi: 31 × 35 mm
+      Tebal: 0.50 – 0.75 mm
+      Bahan: Zinium G550
+      Diameter: M4 (4 mm)
+      Ulir: Full Thread Drat
+      Finishing: Zinc Plated Galvanis
+      Ukuran: Hex Nut M4
+      Material: Baja Galvanis Tahan Tekan
+      Fungsi: Leveling Ketinggian
+      Dimensi: 20 × 20 mm
+      Panjang: 3.00 Meter
+      Bahan: Zinium G550
+
+## Produk: Wall Angle (Aksesori plafon)
+Katalog 2026 specs:
+  - Lebar: 20 mm
+  - Tinggi: 20 mm
+  - Panjang: 3 m
+  - Ketebalan: 0.30 – 0.55 mm
+  Composable: useWallAngleProduct.ts
+    [keyMetrics]:
+      Ukuran Profil: 20 × 20 mm
+      Panjang Standar: 3.00 Meter
+      Pilihan Tebal: 0.35 – 0.50 mm
+      Bentuk Penampang: Siku L 90°
+    [compactSpecs]:
+      Lapisan Pelindung: Zinc – Aluminium (55% Al, 43.5% Zn, 1.5% Si)
+      Dimensi Sayap: 20 mm × 20 mm (Presisi Siku 90°)
+      Panjang Standar: 3.00 Meter (*Custom potongan tersedia)
+      Fungsi Perimeter: Dudukan Tepi Keliling Rangka Plafon
+    [coreSpecs]:
+      Material: Zinium G550
+      SNI Material: 4096:2007 & SNI 8399:2017
+      Panjang Standar: 3.00 Meter
+      Lapisan Pelindung: Zinc – Aluminium
+    [specDetails]:
+      Nama Produk: Wall Angle KENCANA
+      Kategori Produk: Struktural / Rangka Plafon / Perimeter Angle
+      Bahan Baku: Baja Lapis Zinium G550 Berkekuatan Tarik Tinggi
+      SNI Material: SNI 4096:2007 / SNI 8399:2017
+      Lapisan Pelindung: Aluminium-Zinc (55% Al, 43.5% Zn, 1.5% Si)
+      Dimensi Profil: 20 mm x 20 mm
+      Panjang Standar: 3.00 Meter
+      Pilihan Ketebalan: 0.35 mm | 0.40 mm | 0.45 mm | 0.50 mm
+      Sudut Tekukan: Siku L 90° Presisi
+      Aplikasi: Penumpu keliling hollow plafon dan furing pada tepi dinding ruangan
+    [accessories]:
+      Dimensi: 20 × 40 mm
+      Panjang: 4.00 Meter
+      Material: Zinium G550
+      Celah: 10 × 10 mm
+      Panjang: 3.00 Meter
+      Fungsi: Anti Retak Sudut
+      Pilihan Ukuran: 6 × 1
+      Tipe Kepala: Bugle Head Sharp Point
+      Finishing: Black Phosphate Coated
+      Ukuran: 1
+      Bahan: Baja Karbon Keras
+      Aplikasi: Pengikatan Siku ke Dinding
+
+## Produk: Shadow Line (Aksesori plafon)
+Katalog 2026 specs:
+  - Lebar: 25 mm + 10 mm (lekukan ke atas)
+  - Tinggi lekukan: 10 mm
+  - Panjang: 3 m
+  - Ketebalan: 0.35 – 0.50 mm
+  Composable: useShadowLineProduct.ts
+    [keyMetrics]:
+      Celah Tali Air: 10 × 10 mm
+      Panjang Standar: 3.00 Meter
+      Pilihan Tebal: 0.35 – 0.50 mm
+      Bentuk Penampang: Profil Z Presisi
+    [compactSpecs]:
+      Lapisan Pelindung: Zinc – Aluminium (55% Al, 43.5% Zn, 1.5% Si)
+      Dimensi Celah: 10 mm × 10 mm (Efek Bayangan Melayang)
+      Panjang Standar: 3.00 Meter (*Custom potongan tersedia)
+      Fungsi Arsitektural: Mencegah Retak Sudut Perimeter Dinding
+    [coreSpecs]:
+      Material: Zinium G550
+      SNI Material: 4096:2007 & SNI 8399:2017
+      Panjang Standar: 3.00 Meter
+      Lapisan Pelindung: Zinc – Aluminium
+    [specDetails]:
+      Nama Produk: Shadow Line KENCANA
+      Kategori Produk: Struktural / Rangka Plafon / Shadow Line Z Profile
+      Bahan Baku: Baja Lapis Zinium G550 Berkekuatan Tarik Tinggi
+      SNI Material: SNI 4096:2007 / SNI 8399:2017
+      Lapisan Pelindung: Aluminium-Zinc (55% Al, 43.5% Zn, 1.5% Si)
+      Dimensi Penampang: Profil Z (Celah Tali Air 10 mm x 10 mm)
+      Panjang Standar: 3.00 Meter
+      Pilihan Ketebalan: 0.35 mm | 0.40 mm | 0.45 mm | 0.50 mm
+      Aplikasi Pemasangan: Perimeter keliling tepi dinding untuk gypsum / board
+      Sifat Material: Anti rayap, anti lapuk, tahan api, tidak memuai/susut
+    [accessories]:
+      Dimensi: 20 × 40 mm
+      Panjang: 4.00 Meter
+      Material: Zinium G550
+      Dimensi: 20 × 20 mm
+      Panjang: 3.00 Meter
+      Material: Zinium G550
+      Ukuran: 6 × 1
+      Tipe Kepala: Bugle Head Sharp
+      Finishing: Black Phosphate
+      Tipe Pita: Perforated Paper Tape
+      Pasta: Compound Serat Halus
+      Aplikasi: Perapian Nat Sambungan
+
+## Produk: Metal Stud (Rangka partisi)
+Katalog 2026 specs:
+  - Lebar: 26 mm
+  - Tinggi profil: 73 mm
+  - Panjang: 3 m
+  - Ketebalan: 0.35 – 0.50 mm
+  Composable: useMetalStudProduct.ts
+    [keyMetrics]:
+      Lebar Efektif: 73 × 26 mm
+      Tinggi Sayap: 26 mm
+      Ketebalan: 0.35 | 0.40 | 0.45 | 0.50 mm
+      Panjang Standar: 3.00 Meter
+    [compactSpecs]:
+      Lapisan Pelindung: Zinc – Aluminium (55% Al, 43.5% Zn, 1.5% Si)
+      Dimensi Web x Flange: 73 mm x 26 mm
+      Panjang Maksimum: 3.00 Meter (*>3 M dapat kustom)
+      Fitur Khusus: Lubang Jalur Kabel & Rusuk Knurling
+    [coreSpecs]:
+      Material: Zinium G550
+      SNI Material: 4096:2007
+      Panjang Standar: 3 Meter
+      Lapisan Pelindung: Zinc – Aluminium
+    [specDetails]:
+      Nama Produk: Metal Stud KENCANA
+      Kategori Produk: Struktural / Rangka Partisi / Drywall System
+      Bahan Baku: Baja Lapis Zinium G550 Berkekuatan Tarik Tinggi
+      SNI Material: SNI 4096:2007 / SNI 8399:2017
+      Lapisan Pelindung: Aluminium-Zinc (55% Al, 43.5% Zn, 1.5% Si)
+      Dimensi Web x Flange: 73 mm x 26 mm
+      Panjang Standar: 3.00 Meter (Custom potongan tersedia)
+      Pilihan Ketebalan: 0.35 mm | 0.40 mm | 0.45 mm | 0.50 mm (#TidakTipuTipu)
+      Fitur Khusus: Lubang punch hole utilitas kabel & knurling anti-selip sekrup
+      Pasangan Sistem: Kompatibel presisi dengan U Runner Kencana 75x31 mm
+      Kompatibilitas Penutup: Papan Gypsum, Kalsiboard / GRC Board, Multipleks, PVC Cladding
+      Ketahanan Karat: Tahan korosi tinggi di iklim tropis lembab
+      Aplikasi Bangunan: Dinding partisi sekat perkantoran, hotel, rumah sakit, apartemen, hunian tinggal
+    [accessories]:
+      Dimensi: 75 × 31 mm
+      Panjang: 3.00 Meter
+      Material: Zinium G550
+      Pilihan Ukuran: 6 × 1
+      Mata Bor: Sharp Point / Bugle Head
+      Finishing: Black Phosphate Coated
+      Ukuran: M8 × 40 mm / M10 × 50 mm
+      Bahan: Baja Galvanis Tahan Tekan
+      Aplikasi: Anchor U-Runner ke Lantai Beton
+
+## Produk: U Runner (Rangka partisi)
+Katalog 2026 specs:
+  - Lebar: 31 mm
+  - Tinggi profil: 75 mm
+  - Panjang: 3 m
+  - Ketebalan: 0.35 – 0.50 mm
+  Composable: useURunnerProduct.ts
+    [keyMetrics]:
+      Lebar Efektif: 75 × 31 mm
+      Tinggi Sayap: 31 mm
+      Ketebalan: 0.35 | 0.40 | 0.45 | 0.50 mm
+      Panjang Standar: 3.00 Meter
+    [compactSpecs]:
+      Lapisan Pelindung: Zinc – Aluminium (55% Al, 43.5% Zn, 1.5% Si)
+      Dimensi Web x Flange: 75 mm x 31 mm
+      Panjang Maksimum: 3.00 Meter (*>3 M dapat kustom)
+      Pasangan Sistem: Dudukan Tiang Metal Stud Kencana
+    [coreSpecs]:
+      Material: Zinium G550
+      SNI Material: 4096:2007
+      Panjang Standar: 3 Meter
+      Lapisan Pelindung: Zinc – Aluminium
+    [specDetails]:
+      Nama Produk: U Runner KENCANA
+      Kategori Produk: Struktural / Rangka Partisi / Drywall Track
+      Bahan Baku: Baja Lapis Zinium G550 Berkekuatan Tarik Tinggi
+      SNI Material: SNI 4096:2007 / SNI 8399:2017
+      Lapisan Pelindung: Aluminium-Zinc (55% Al, 43.5% Zn, 1.5% Si)
+      Dimensi Web x Flange: 75 mm x 31 mm
+      Panjang Standar: 3.00 Meter (Custom potongan tersedia)
+      Pilihan Ketebalan: 0.35 mm | 0.40 mm | 0.45 mm | 0.50 mm (#TidakTipuTipu)
+      Bentuk Penampang: Kanal U Terbuka Presisi Tanpa Lipatan Bibir Dalam
+      Pasangan Sistem: Kompatibel presisi sebagai bantalan Metal Stud Kencana 73x26 mm
+      Kompatibilitas Penutup: Papan Gypsum, Kalsiboard / GRC Board, Multipleks, PVC Cladding
+      Ketahanan Karat: Tahan korosi tinggi di iklim tropis lembab
+      Aplikasi Pemasangan: Track dudukan lantai dan plafon untuk dinding partisi interior komersial & residensial
+    [accessories]:
+      Dimensi: 73 × 26 mm
+      Panjang: 3.00 Meter
+      Material: Zinium G550
+      Ukuran: M8 × 40 mm / M10 × 50 mm
+      Bahan: Baja Galvanis Tahan Getaran
+      Aplikasi: Penguncian Track Bawah & Atas
+      Ukuran: 10 × 16 mm / 8 × 13 mm
+      Mata Bor: Self Drilling Wafer Head
+      Finishing: Zinc Plated Anti Karat
+
+## Produk: Spring Clip (Support greenhouse)
+Katalog 2026 specs:
+  - Lebar: 30 mm
+  - Tinggi: 11 mm
+  - Panjang: Custom
+  - Ketebalan: 0.35 – 0.50 mm
+  Composable: useGreenhouseProduct.ts
+    [keyMetrics]:
+      Lebar: 30
+      Tinggi: 11
+      Panjang: Custom
+      Ketebalan: 0.35 - 0.50
+    [materialSpecs]:
+      Material: Zinium G300 / G550
+      SNI Material: 4096:2007
+      Panjang Maksimal: Custom
+      Lapisan Pelindung: Zinc - Aluminium
+
+## Produk: CNP Hitam (Kanal purlin · baja berat)
+Katalog 2026 specs:
+  - Dimensi: C 100×30×15 | 100×50×20 | 125×50×20 | 150×50×20 mm
+  - Ketebalan: 1.75 | 1.80 | 2.00 | 2.20 | 2.25 | 2.30 | 2.50 mm
+  - Panjang: 6 m
+  Composable: useCnpBajaHitamProduct.ts
+    [keyMetrics]:
+      Dimensi: C 100 – C 150
+      Panjang: 6 M
+      Ketebalan: 1.00 – 2.25 mm
+      Standar Mutu: SNI 4096:2007
+    [specDetails]:
+      Nama Produk: CNP Baja Hitam KENCANA
+      Kategori Produk: Struktural / Rangka Baja Berat / CNP Kanal Purlin
+      Bahan Baku: Baja Karbon Struktural (Mild Steel) Berkekuatan Tinggi Standar SNI
+      Bentuk Penampang: Kanal C Lip Channel dengan Lekukan Bibir Pengaku
+      Panjang Standar: 6.00 Meter
+      Varian Dimensi: C100 (100x50 mm), C125 (125x50 mm), C150 (150x50/65 mm), C200 (200x75 mm)
+      Pilihan Ketebalan: 1.20 | 1.60 | 2.00 | 2.30 | 3.20 mm (#TidakTipuTipu)
+      Fitur Khusus: Tersedia lubang support/trekstang pabrikasi presisi untuk kemudahan instalasi baut
+      Karakteristik: Daya dukung beban aksial & lentur sangat tinggi, mudah dilas & disambung baut
+      Aplikasi Utama: Gording atap bentang lebar, dinding pembungkus (cladding), balok sekunder, tiang kanopi
+    [accessories]:
+      Finishing: Baja Ulir Presisi
+      Fungsi: Tie Rod Anti Defleksi
+      Standar: SNI Struktural
+      Tipe: I-Beam / WF
+      Grade: Grade 8.8 High Tensile
+      Aplikasi: Sambungan Konstruksi Baja
+      Bahan: Zinc Chromate Primer
+      Warna: Abu-Abu / Merah Meni
+
+## Produk: Kanalum (Kanal purlin · lapis Aluminium-Seng 100 g/m²)
+Katalog 2026 specs:
+  - Dimensi: C 100×30×15 | 100×50×20 | 125×50×20 | 150×50×20 mm
+  - Ketebalan: 1.00 | 1.80 | 2.00 | 2.20 | 2.25 mm
+  - Panjang: 6 m
+  Composable: useKanalumProduct.ts
+    [keyMetrics]:
+      Dimensi: C 100 – C 150
+      Panjang: 6 M
+      Ketebalan: 1.00 – 2.25 mm
+      Lapisan Pelindung: AZ 100 (100 gr/m²)
+    [specDetails]:
+      Nama Produk: Kanalum (Kanal C Berat Tahan Karat) KENCANA
+      Kategori Produk: Struktural / Rangka Baja Berat / Purlin & Gording
+      Bahan Baku: Baja Struktural Mutu Tinggi Lapis Aluminium-Seng (Hot-Dip AZ 100)
+      Massa Lapisan: 100 gram / m² (Zinc-Aluminium Alloy)
+      Standar Mutu: SNI Terverifikasi untuk Konstruksi Gedung & Gudang
+      Panjang Standar: 6.00 Meter
+      Pilihan Dimensi Profil: C100 (100x26 mm), C120 (120x31 mm), C125 (125x45 mm), C150 (150x50 mm)
+      Pilihan Ketebalan: 1.00 | 1.80 | 2.00 | 2.20 | 2.25 mm (#TidakTipuTipu)
+      Keunggulan Efisiensi: Siap langsung dipasang tanpa perlu proses & biaya cat meni tambahan
+      Fitur Khusus: Tersedia lubang support/trekstang pabrikasi presisi untuk sambungan tie rod
+      Aplikasi Konstruksi: Gording atap bentang lebar, tiang kanopi komersial, balok sekunder gudang
+    [accessories]:
+      Finishing: Electro Galvanized
+      Aplikasi: Pengaku Gording
+      Standar: SNI Struktural
+      Kualitas: High Tensile Beam
+      Ketebalan: 4.5 - 6.0 mm
+      Tipe: Plat Siku Bersayap
+      Lapisan: Zinium AZ150
+      Garansi: Resmi Kencana
+
+## Produk: Pipa Hollow Galvanis (Pipa kotak berlapis Zinc)
+Katalog 2026 specs:
+  - Ukuran: 15×35 | 20×40 | 40×60 | 35×35 | 20×20 | 40×40 mm
+  - Ketebalan: 0.60 – 2.30 mm
+  - Panjang: 6 m
+  Composable: usePipaGalvanisProduct.ts
+    [keyMetrics]:
+      Ukuran: 15×35 | 35×35 | 20×40 | 40×60 | 20×20 | 40×40
+      Ketebalan: (0.60 – 2.30) mm
+      Panjang: 6.000 mm (6M)
+      Radius Sudut: 1 mm (Siku 90°)
+    [compactSpecs]:
+      Bahan Material: Galvanis (Z12)
+      SNI Bahan: SNI 07-2053-2006
+      Bentuk Profil: Kotak & Persegi Panjang (Siku 90°)
+      Panjang Standar: 6.000 mm (6 Meter per Batang)
+    [coreSpecs]:
+      Bahan: Galvanis (Z12)
+      SNI Bahan: SNI 07-2053-2006
+      Rentang Tebal: (0.60 – 2.30) mm
+      Radius Sudut: 1 mm (Siku 90°)
+    [specDetails]:
+      Nama Produk: Pipa Hollow Galvanis KENCANA
+      Bahan Material: Galvanis (Z12)
+      SNI Bahan: SNI 07-2053-2006
+      Bentuk Profil: Kotak (Persegi) & Persegi Panjang (Square & Rectangular Tube)
+      Pilihan Ukuran: 15×35 | 35×35 | 20×40 | 40×60 | 20×20 | 40×40 mm
+      Rentang Ketebalan: (0.60 – 2.30) mm
+      Panjang Standar: 6.000 mm (6,00 Meter per Batang)
+      Radius Sudut (Corner): Radius 1 mm (Presisi siku 90° sempurna)
+      Proteksi Sambungan Las: Ditutup lapisan zinc setara (Perlindungan sama di semua sisi)
+      Warna / Finishing: Netral (Silver Metallic Zinc Coating)
+      Kuat Tarik (Tensile): ≥ 400 MPa (Baja struktural mutu tinggi)
+      Metode Pengerjaan: Pengelasan Listrik (MIG/TIG/SMAW), Pemotongan Gerinda, Baut SDS
+    [accessories]:
+      Tipe: Hex Washer Head
+      Lapisan: Zinc Ruspert
+      Aplikasi: Rangka Kanopi
+      Bahan: HDPE / Karet Padat
+      Ukuran: Sesuai Dimensi Pipa
+      Fungsi: Kedap Air & Estetika
+      Kandungan: 95% Zinc Murni
+      Warna: Silver Metallic
+      Aplikasi: Sambungan Las
+      Bahan: Baja Galvanis
+      Ukuran: M10 – M16
+      Aplikasi: Fondasi Kolom
+
+## Produk: Besi WF (Wide Flange) (Baja struktur · balok dan kolom)
+Katalog 2026 specs:
+  - Dimensi: 150×75 hingga 600×300 mm
+  - Berat: 14.00 – 151.00 kg/m
+  Composable: useWideFlangeProduct.ts
+    [keyMetrics]:
+      Dimensi: 150x75 s/d 600x300
+      Panjang Standar: 12 Meter
+      Rentang Berat: 14.00 – 151.00 kg/m
+      Standar Mutu: SNI 07-7178-2006
+    [specDetails]:
+      Nama Produk: Besi Wide Flange (WF) KENCANA
+      Kategori Produk: Struktural / Rangka Baja Berat / Balok Kolom WF
+      Bahan Baku: Baja Karbon Struktural Mutu Tinggi (Hot Rolled Steel H-Beam / I-Beam)
+      Standar Mutu: SNI 07-7178-2006 (Baja Profil I-Beam & Wide Flange) & JIS G3101 SS400
+      Panjang Standar: 12.00 Meter
+      Rentang Dimensi: 150 x 75 mm hingga 600 x 300 mm
+      Rentang Berat: 14.00 kg/m hingga 151.00 kg/m
+      Kapasitas Beban: Daya dukung momen lentur (bending) dan beban aksial sangat tinggi
+      Metode Sambungan: Sambungan Baut Mutu Tinggi (HTB A325) dan Pengelasan Struktural
+      Aplikasi Konstruksi: Kolom utama portal gedung, balok lantai jembatan, girder crane gudang, struktur pabrik bentang lebar
+    [accessories]:
+      Panjang: 6.00 Meter
+      Lapisan: AZ 100 Hot-Dip
+      Panjang: 6.00 Meter
+      Standar: SNI Industri
+      Grade: A325 / Grade 8.8
+      Finishing: Black / Galvanized
+      Kuat Tarik: G550 (5500 kg/cm²)
+      Standar: SNI 8399:2017
+
+## Produk: P.E.B. Light (Pre-Engineered Building)
+Katalog 2026 specs:
+  - Lapisan: Hot Dip Galvanized Z220 (220 g/m²)
+  - Modulus elastisitas: 200.000 N/mm²
+  - Min. tensile stress: 450 MPa
+  - Min. yield strength: 450 MPa
+  - Wind code: ASCE 7-10
+  - Earthquake code: IBC 2006-2009, ASCE 7-05, SKSNI 1726:2012
+  - Design code: AISI 1996, 2001, 2016
+  - Design load: PPURG 1987, SNI 1727:2013
+
+## Produk: P.E.B. Heavy (Pre-Engineered Building)
+Katalog 2026 specs:
+  - Struktur baja: Built up ASTM A572 Gr50 · Hot rolled SS400
+  - Purlin, girt: Galvanized steel G450
+  - Blasting: SA 2,5
+  - Epoxy paint: 100 micron (DGT), 2 layer
+  - Baut: Mild steel grade 4.6 · High strength grade 8.8
+  - Anchor bolt: Grade 4.6
+# Plafon & Dinding
+
+## Produk: Ceiling 3D (Ceiling · Ceiling 3D PU)
+Katalog 2026 specs:
+  - Lebar efektif: 210 mm
+  - Ketebalan: 0.30 – 0.55 mm
+  - Tinggi gelombang: 10 mm
+  - Panjang: Maksimal 3 m
+  Composable: useCeilingProduct.ts
+    [keyMetrics]:
+      Lebar Efektif: 210 mm
+      Tinggi Gelombang: 10 mm
+      Panjang Maximum: 3 M
+      Ketebalan: (0.30 – 0.60) mm
+    [specDetails]:
+      Bahan: Pre-Painted Galvalum
+      SNI Bahan: 4096:2007
+      Karakteristik: Memberikan tampilan 3D pada permukaan plafon
+    [accessories]:
+      Ukuran: 13×33, 14×36, 15×30, 20×40, 30×30, 33×33, 36×36, 40×40
+      Panjang: 4 meter
+      Ketebalan: 0.25 | 0.30 | 0.35 | 0.40 | 0.45 | 0.50 | 0.60 mm
+      Warna: Netral
+      Material: ZINIUM G550
+      Ukuran: 10×35, 10×22, 10×16
+
+## Produk: Para-Para (Plafon logam berpanel · klip-lock)
+Katalog 2026 specs:
+  - Lebar bibir: 7 mm
+  - Tinggi sayap: 54 mm | 79 mm
+  - Tinggi profil: 30 mm
+  - Panjang: Custom
+  - Ketebalan: 0.35 – 0.55 mm
+  Composable: useParaParaProduct.ts
+    [keyMetrics]:
+      Pilihan Lebar x Tinggi: 30×54 | 30×79 | 72×24 | 114×24 mm
+      Rentang Ketebalan: 0.35 – 0.55 mm
+      Panjang Profil: Sesuai Kebutuhan (Custom)
+      Dimensi Rangka Hanger: 31×35 mm (0.75 mm)
+    [materialSpecs]:
+      Material Utama: ZINIUM G550
+      Standar Mutu SNI: SNI 4096:2007
+      Proteksi Tahan Cuaca: Zinc-Aluminium Anti Korosi
+      Sistem Rangka Hanger: Hanger Presisi 0.75 mm
+    [accessories]:
+      Ukuran: 8×13 | 12×20 | 12×45 | 12×50
+      Material: Baja Karbon Galvanis Anti Korosi
+      Fitur: Mata Bor Self-Drilling Presisi
+      Ukuran Ulir: M4 (4 mm)
+      Lebar Sisi: 7 mm
+      Tinggi Mur: 3.2 mm (Pitch 0.7 mm)
+      Diameter: M4 (4 mm)
+      Panjang: Sesuai Kebutuhan (Custom)
+      Material: Baja Ulir Lapis Galvanis
+      Material: Baja Karbon Tinggi Teruji
+      Daya Rekat: Kuat pada Media Beton & Batu
+      Aplikasi: Penjangkaran Sudut Rangka
+      Ketebalan: 0.75 – 1.00 mm
+      Material: ZINIUM G550
+      Aplikasi: Gantungan T-ROD & List Tepi
+
+## Produk: Para-Para Rocky (Plafon logam · finishing taburan pasir)
+Katalog 2026 specs:
+  - Spesifikasi: Sama dengan Para-Para
+  - Finishing: Taburan pasir batu alam
+  Composable: useParaParaProduct.ts
+    [keyMetrics]:
+      Pilihan Lebar x Tinggi: 30×54 | 30×79 | 72×24 | 114×24 mm
+      Rentang Ketebalan: 0.35 – 0.55 mm
+      Panjang Profil: Sesuai Kebutuhan (Custom)
+      Dimensi Rangka Hanger: 31×35 mm (0.75 mm)
+    [materialSpecs]:
+      Material Utama: ZINIUM G550
+      Standar Mutu SNI: SNI 4096:2007
+      Proteksi Tahan Cuaca: Zinc-Aluminium Anti Korosi
+      Sistem Rangka Hanger: Hanger Presisi 0.75 mm
+    [accessories]:
+      Ukuran: 8×13 | 12×20 | 12×45 | 12×50
+      Material: Baja Karbon Galvanis Anti Korosi
+      Fitur: Mata Bor Self-Drilling Presisi
+      Ukuran Ulir: M4 (4 mm)
+      Lebar Sisi: 7 mm
+      Tinggi Mur: 3.2 mm (Pitch 0.7 mm)
+      Diameter: M4 (4 mm)
+      Panjang: Sesuai Kebutuhan (Custom)
+      Material: Baja Ulir Lapis Galvanis
+      Material: Baja Karbon Tinggi Teruji
+      Daya Rekat: Kuat pada Media Beton & Batu
+      Aplikasi: Penjangkaran Sudut Rangka
+      Ketebalan: 0.75 – 1.00 mm
+      Material: ZINIUM G550
+      Aplikasi: Gantungan T-ROD & List Tepi
+
+## Produk: AirClad (Dinding metal ventilasi)
+Katalog 2026 specs:
+  - Lebar efektif: 905 mm
+  - Tinggi gelombang: 40 mm
+  - Ketebalan: 0.30 – 0.60 mm
+  - Panjang: Sesuai pesanan
+  Composable: useAircladProduct.ts
+    [keyMetrics]:
+      Lebar Modul: 200 – 300 mm
+      Celah Ventilasi: 25 mm
+      Tebal Standar: 0.40 – 0.70 mm
+      Bahan Material: Zinium G550
+    [specDetails]:
+      Nama Produk: Airclad KENCANA (Dinding Metal Ventilasi)
+      Bahan Material: Baja Lapis Seng Aluminium Zinium SNI 4096:2007
+      Bentuk Profil: Interlocking Wall Cladding dengan Kisi Ventilasi
+      Lebar Efektif Modul: 200 mm – 300 mm per Panel
+      Bukaan Ventilasi: Kisi-Kisi Sirkulasi Udara Terarah (Louvered Gap)
+      Ketebalan Lembaran: 0.40 mm – 0.70 mm (BMT / TCT)
+      Fungsi Utama: Pelindung Dinding Eksterior & Fasad Berventilasi
+      Kuat Tarik Baja: G550 (≥ 550 MPa, High Tensile)
+      Standar Mutu: SNI 4096:2007, SNI 8399:2017
+    [accessories]:
+      Ukuran: 10-16 x 20 mm
+      Kepala Baut: Waferhead Low Profile
+      Bahan: Zinium G550 Hollow
+      Ukuran: 20x40 mm / 40x40 mm
+      Material: Baja Lapis Zinium
+      Finishing: Matching Profil Warna
+      Tipe: Aluminium Double Foil Foam
+      Efisiensi: Meredam Suhu Dinding
+# Pintu
+
+## Produk: Pintu Ruangan (Pintu baja ringan)
+Katalog 2026 specs:
+  - Lebar: 90 cm
+  - Tinggi: 210 cm
+  - Dimensi: Custom
+  - Ketebalan: 0.55 mm
+  Composable: usePintuRuanganProduct.ts
+    [keyMetrics]:
+      Tebal Daun Pintu: 0.40 - 0.45 mm
+      Tebal Kusen Pintu: 0.60 - 0.70 mm
+      Material Dasar: Baja Zinium G550
+      Standar Mutu SNI: SNI 4096:2007
+    [accessoriesList]:
+      Material: Baja Zinium G550
+      Ketebalan: 0.60 – 0.70 mm
+      Sistem: Knock-Down Presisi
+      Bahan: Stainless Steel SUS 304
+      Model: Lever Handle / Cylinder Lock
+      Standar: Residensial & Komersial
+      Bahan: Stainless Steel 304
+      Bantalan: 4 Ball Bearing Heavy-Duty
+      Kapasitas: Beban hingga 60 kg
+      Material: EPDM High Elasticity
+      Fungsi: Meredam Suara & Debu
+      Karakteristik: Elastis & Awet
+
+## Produk: Pintu Kamar Mandi (Pintu baja ringan)
+Katalog 2026 specs:
+  - Lebar: 70 cm
+  - Tinggi: 200 cm
+  - Dimensi: Custom
+  - Ketebalan: 0.35 mm
+  Composable: usePintuKMProduct.ts
+    [keyMetrics]:
+      Ketahanan Air: 100% Waterproof
+      Tebal Daun Pintu: 0.40 - 0.45 mm
+      Tebal Kusen Pintu: 0.60 - 0.70 mm
+      Standar Mutu SNI: SNI 4096:2007
+    [accessoriesList]:
+      Material: Baja Zinium G550
+      Ketebalan: 0.60 – 0.70 mm
+      Keunggulan: 100% Tahan Air & Sabun
+      Bahan: Stainless Steel SUS 304
+      Fitur: Emergency Release Slot
+      Standar: Anti Karat Area Lembap
+      Material: Full Stainless SUS 304
+      Karakteristik: Kebal Korosi Air Sabun
+      Beban: Hingga 50 kg
+      Bahan: Baja Lapis Zinium
+      Fungsi: Anti Bau & Lembap
+      Perawatan: Mudah Dibersihkan
+# Ventilasi & Talang
+
+## Produk: Turbin Ventilator (Ventilasi tanpa listrik, bebas perawatan)
+Katalog 2026 specs:
+  - Tinggi total: 80 cm
+  - Pangkon sisi atas: Diameter 55 cm
+  - Pangkon sisi bawah: 74 × 64 × 43 cm
+  - Ketebalan pangkon: 0.40 – 0.45 mm
+  - Kincir: Ø 61.5 cm · tinggi 42 cm
+  - Ketebalan kincir: 0.25 – 0.30 mm
+  Composable: useTurbinVentilatorProduct.ts
+    [keyMetrics]:
+      Tinggi Total: 80 cm
+      Diameter Kincir: 61.5 cm
+      Kebutuhan Listrik: 0 Watt (Alami)
+      Material Pisau: Aluminium / Zinium
+    [specDetails]:
+      Nama Produk: Turbin Ventilator KENCANA
+      Prinsip Kerja: Thermosiphon & Hembusan Angin Alami (Zero Electricity / 0 Watt)
+      Tinggi Total Unit: 80 cm
+      Diameter Kincir Turbin: 61.5 cm (Tinggi: 42 cm, Tebal Sirip: 0.25 – 0.30 mm)
+      Dimensi Pangkon Atas: Diameter Lingkaran: 55 cm
+      Dimensi Pangkon Bawah: Panjang 74 cm x Lebar 64 cm x Tinggi 43 cm (Tebal: 0.40 – 0.45 mm)
+      Material Kincir: Aluminium Ringan Mutu Tinggi / Baja Lapis Zinium Anti Karat
+      Bearing System: Heavy Duty Sealed Precision Bearing (Tahan Air & Debu)
+      Fungsi Utama: Menghisap udara panas, pengap, debu, dan asap dari dalam ruangan secara kontinu
+      Aplikasi Bangunan: Pabrik Manufaktur, Gudang Logistik, Workshop, GOR, Rumah Tinggal
+      Biaya Perawatan: Bebas Perawatan (Maintenance-Free) & Tidak Berisik
+    [accessories]:
+      Material: Zinium AZ100 SNI
+      Tebal: 0.40 - 0.50 mm
+      Ukuran: 12-14 x 50 mm
+      Coating: Ruspert Anti-Corrosion
+
+## Produk: Talang System (Talang air hujan)
+Katalog 2026 specs:
+  - Lebar efektif: 90 mm
+  - Tinggi profil: 83 mm
+  - Panjang: 4 m
+  - Ketebalan: 0.30 | 0.35 | 0.40 | 0.45 | 0.50 mm
+  Composable: useTalangProduct.ts
+    [keyMetrics]:
+      Lebar Efektif: 90 mm
+      Tinggi: 87 mm
+      Panjang: 4 M
+      Ketebalan: 0.30 | 0.35 | 0.40 | 0.45 | 0.50 mm
+    [coreSpecs]:
+      Material: Zinium G300
+      SNI Material: 4096:2007
+      Panjang Max: 4 Meter
+      Lapisan Pelindung: Zinc – Aluminium
+
+## Produk: Louvre (Sirkulasi udara dan cahaya alami)
+Katalog 2026 specs:
+  - Lebar: 150 cm
+  - Tinggi: 250 cm
+  - Dimensi: Custom
+  - Ketebalan: 0.35 – 0.50 mm
+  Composable: useLouvreProduct.ts
+    [keyMetrics]:
+      Lebar Max / Kolom: 1,5 M
+      Tinggi Max / Kolom: 2,5 M
+      Panjang: Custom
+      Ketebalan: 0.35 – 0.60 mm
+    [materialSpecs]:
+      Material: Zinium G550
+      SNI Material: 4096:2007
+      Lapisan Pelindung: Zinc – Aluminium

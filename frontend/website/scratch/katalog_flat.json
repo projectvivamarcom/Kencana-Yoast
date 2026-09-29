@@ -1,0 +1,767 @@
+{
+  "Ecotrim 1060": {
+    "cat": "Penutup Atap",
+    "tipe": "Atap",
+    "desc": null,
+    "specs": {
+      "Lebar efektif": "1060 mm",
+      "Tinggi gelombang": "25 mm",
+      "Ketebalan": "0.25 – 0.50 mm",
+      "Panjang": "Sesuai pesanan; di atas 14 m bisa ROS"
+    },
+    "variants": []
+  },
+  "Econine 765": {
+    "cat": "Penutup Atap",
+    "tipe": "Atap",
+    "desc": null,
+    "specs": {
+      "Lebar efektif": "765 mm",
+      "Tinggi gelombang": "15 mm",
+      "Ketebalan": "0.25 – 0.50 mm",
+      "Panjang": "Sesuai pesanan; di atas 14 m bisa ROS"
+    },
+    "variants": []
+  },
+  "Ecospan 750": {
+    "cat": "Penutup Atap",
+    "tipe": "Atap",
+    "desc": null,
+    "specs": {
+      "Lebar efektif": "750 mm",
+      "Tinggi gelombang": "25 mm",
+      "Ketebalan": "0.25 – 0.50 mm",
+      "Panjang": "Sesuai pesanan; di atas 14 m bisa ROS"
+    },
+    "variants": []
+  },
+  "Ecospan 1000": {
+    "cat": "Penutup Atap",
+    "tipe": "Atap",
+    "desc": null,
+    "specs": {
+      "Lebar efektif": "1000 mm",
+      "Tinggi gelombang": "25 mm",
+      "Ketebalan": "0.25 – 0.50 mm",
+      "Panjang": "Sesuai pesanan; di atas 14 m bisa ROS"
+    },
+    "variants": []
+  },
+  "KR-5 (750)": {
+    "cat": "Penutup Atap",
+    "tipe": "Atap",
+    "desc": null,
+    "specs": {
+      "Lebar efektif": "750 mm",
+      "Tinggi gelombang": "25 mm",
+      "Ketebalan": "0.25 – 0.50 mm",
+      "Panjang": "Sesuai pesanan; di atas 14 m bisa ROS"
+    },
+    "variants": []
+  },
+  "KR-9 (680)": {
+    "cat": "Penutup Atap",
+    "tipe": "Atap",
+    "desc": null,
+    "specs": {
+      "Lebar efektif": "680 mm",
+      "Tinggi gelombang": "25 mm",
+      "Ketebalan": "0.25 – 0.50 mm",
+      "Panjang": "Sesuai pesanan; di atas 14 m bisa ROS"
+    },
+    "variants": []
+  },
+  "KR-12 (930)": {
+    "cat": "Penutup Atap",
+    "tipe": "Atap",
+    "desc": null,
+    "specs": {
+      "Lebar efektif": "930 mm",
+      "Tinggi gelombang": "25 mm",
+      "Ketebalan": "0.25 – 0.50 mm",
+      "Panjang": "Sesuai pesanan; di atas 14 m bisa ROS"
+    },
+    "variants": []
+  },
+  "Gelombang Bulat": {
+    "cat": "Penutup Atap",
+    "tipe": "Atap",
+    "desc": null,
+    "specs": {
+      "Lebar efektif": "800 mm",
+      "Tinggi gelombang": "18 mm",
+      "Ketebalan": "0.25 – 0.50 mm",
+      "Panjang": "Sesuai pesanan; di atas 14 m bisa ROS"
+    },
+    "variants": []
+  },
+  "Trimlock 760": {
+    "cat": "Penutup Atap",
+    "tipe": "Atap",
+    "desc": null,
+    "specs": {
+      "Lebar efektif": "760 mm",
+      "Tinggi gelombang": "30 mm",
+      "Ketebalan": "0.25 – 0.50 mm",
+      "Panjang": "Sesuai pesanan; di atas 14 m bisa ROS"
+    },
+    "variants": []
+  },
+  "Ecosnap 450": {
+    "cat": "Penutup Atap",
+    "tipe": "Atap Boltless",
+    "desc": null,
+    "specs": {
+      "Lebar efektif": "445 mm",
+      "Tinggi gelombang": "40 mm",
+      "Ketebalan": "0.35 – 0.50 mm",
+      "Panjang": "Sesuai pesanan; di atas 14 m bisa ROS"
+    },
+    "variants": []
+  },
+  "Ecoclip 690": {
+    "cat": "Penutup Atap",
+    "tipe": "Atap Boltless",
+    "desc": null,
+    "specs": {
+      "Lebar efektif": "690 mm",
+      "Tinggi gelombang": "37 mm",
+      "Ketebalan": "0.30 – 0.50 mm",
+      "Panjang": "Sesuai pesanan; di atas 14 m bisa ROS"
+    },
+    "variants": []
+  },
+  "Ecoclip 1000": {
+    "cat": "Penutup Atap",
+    "tipe": "Atap Boltless",
+    "desc": null,
+    "specs": {
+      "Lebar efektif": "1000 mm",
+      "Tinggi gelombang": "37 mm",
+      "Ketebalan": "0.30 – 0.50 mm",
+      "Panjang": "Sesuai pesanan; di atas 14 m bisa ROS"
+    },
+    "variants": []
+  },
+  "Lengkung Flora": {
+    "cat": "Penutup Atap",
+    "tipe": "Atap Lengkung",
+    "desc": "Bisa dilengkung mengikuti bentuk atap/kanopi, tetap punya alur pengaman anti bocor.",
+    "specs": {
+      "Sisi horizontal": "500 mm",
+      "Sisi lengkung": "300 mm",
+      "Sisi vertikal": "200 mm",
+      "Ketebalan": "0.25 – 0.35 mm",
+      "Panjang": "1 m"
+    },
+    "variants": []
+  },
+  "Atap Rocky": {
+    "cat": "Penutup Atap",
+    "tipe": "Finishing taburan pasir batu alam",
+    "desc": "Meredam bising saat hujan dan menahan panas. Hampir semua atap KENCANA bisa dibuat Rocky.",
+    "specs": {
+      "Tersedia untuk": "Hampir semua atap KENCANA"
+    },
+    "variants": []
+  },
+  "Atap uPVC Double Layer": {
+    "cat": "Penutup Atap",
+    "tipe": "Atap uPVC · Interlocking System",
+    "desc": "Bahan unplasticized polyvinyl chloride dengan UV protection dan stabilizer, mereduksi panas dan kebisingan.",
+    "specs": {
+      "Lebar efektif": "860 | 750 mm",
+      "Tinggi profil": "45 | 40 mm",
+      "Ketebalan": "10 | 11 mm",
+      "Panjang": "Maksimum 12 m"
+    },
+    "variants": [
+      "Tipe 860",
+      "Tipe 750"
+    ]
+  },
+  "Atap uPVC Single Layer": {
+    "cat": "Penutup Atap",
+    "tipe": "Atap uPVC",
+    "desc": null,
+    "specs": {
+      "Lebar efektif": "765 mm",
+      "Tinggi profil": "28 mm",
+      "Tebal": "1.20 | 1.50 mm",
+      "Panjang": "Maksimum 12 m"
+    },
+    "variants": []
+  },
+  "Fiber Lux": {
+    "cat": "Penutup Atap",
+    "tipe": "Atap penerang (skylight) serat kaca",
+    "desc": "Translucent, double layer UV protection (plastik UV dan gelcoat anti UV) untuk atap dan dinding.",
+    "specs": {
+      "Clear": "Hijau muda, meneruskan 50–70% cahaya",
+      "Cool": "Putih muda, meneruskan 40–50% cahaya",
+      "Transparan": "Bening, meneruskan 70–80% cahaya"
+    },
+    "variants": [
+      "Clear",
+      "Cool",
+      "Transparan"
+    ]
+  },
+  "Genteng Metal": {
+    "cat": "Penutup Atap",
+    "tipe": "Genteng",
+    "desc": "Profil cekungan besar (Klasik), ringan hanya 1/10 genteng beton (Tora-Tora, cocok daerah rawan gempa dan tanah gambut), banyak gelombang (Cakra).",
+    "specs": {
+      "Ketebalan": "0.25 – 0.40 mm",
+      "Ukuran 1 susun": "385 × 800 mm",
+      "Ukuran 2 susun": "770 × 800 mm",
+      "Tinggi gelombang": "Klasik 25 · Tora-Tora 15 · Cakra 20 mm",
+      "Lebar efektif": "800 mm"
+    },
+    "variants": [
+      "Klasik",
+      "Tora-Tora",
+      "Cakra"
+    ]
+  },
+  "Genteng Rocky": {
+    "cat": "Penutup Atap",
+    "tipe": "Genteng · Finishing Rocky",
+    "desc": "Genteng Klasik, Tora-Tora, dan Cakra dengan taburan pasir batu alam.",
+    "specs": {
+      "Ketebalan": "0.25 – 0.40 mm",
+      "Ukuran 1 susun": "385 × 800 mm",
+      "Ukuran 2 susun": "770 × 800 mm",
+      "Tinggi gelombang": "Klasik 25 · Tora-Tora 15 · Cakra 20 mm",
+      "Lebar efektif": "800 mm"
+    },
+    "variants": [
+      "Klasik",
+      "Tora-Tora",
+      "Cakra"
+    ]
+  },
+  "Nok Lengkung": {
+    "cat": "Penutup Atap",
+    "tipe": "Aksesori penutup puncak atap",
+    "desc": null,
+    "specs": {
+      "Lebar profil": "520 mm",
+      "Tinggi profil": "—",
+      "Ketebalan": "0.25 – 0.35 mm",
+      "Panjang": "0,55 m"
+    },
+    "variants": []
+  },
+  "Nok SPC 450": {
+    "cat": "Penutup Atap",
+    "tipe": "Aksesori penutup puncak atap",
+    "desc": null,
+    "specs": {
+      "Lebar profil": "385 mm",
+      "Tinggi profil": "105 mm",
+      "Ketebalan": "0.25 – 0.35 mm",
+      "Panjang": "6 m (bisa custom)"
+    },
+    "variants": []
+  },
+  "Nok Cropping": {
+    "cat": "Penutup Atap",
+    "tipe": "Aksesori penutup puncak atap",
+    "desc": null,
+    "specs": {
+      "Lebar profil": "385 mm",
+      "Tinggi profil": "105 mm",
+      "Ketebalan": "0.25 – 0.35 mm",
+      "Panjang": "3 m"
+    },
+    "variants": []
+  },
+  "Nok Standar (Segitiga)": {
+    "cat": "Penutup Atap",
+    "tipe": "Aksesori penutup puncak atap",
+    "desc": null,
+    "specs": {
+      "Lebar profil": "350 mm",
+      "Tinggi profil": "120 mm",
+      "Ketebalan": "0.25 – 0.35 mm",
+      "Panjang": "4 m"
+    },
+    "variants": []
+  },
+  "Nok Bulat": {
+    "cat": "Penutup Atap",
+    "tipe": "Aksesori penutup puncak atap",
+    "desc": null,
+    "specs": {
+      "Lebar profil": "210 mm",
+      "Tinggi profil": "90 mm",
+      "Ketebalan": "0.25 – 0.40 mm",
+      "Panjang": "0,90 m"
+    },
+    "variants": []
+  },
+  "Nok Genteng": {
+    "cat": "Penutup Atap",
+    "tipe": "Aksesori penutup puncak atap",
+    "desc": null,
+    "specs": {
+      "Lebar profil": "230 mm",
+      "Tinggi profil": "—",
+      "Ketebalan": "0.25 – 0.40 mm",
+      "Panjang": "3 m"
+    },
+    "variants": []
+  },
+  "Bubble Insulation KI-01 BM": {
+    "cat": "Penutup Atap",
+    "tipe": "Foil Laminated Air Bubble (FLAB) · Bubble Metalizing Double Side",
+    "desc": null,
+    "specs": {
+      "Spec": "MPET + Bubble + MPET",
+      "Ukuran (P×L)": "± 25 m × 1,2 m (± 30 m²)",
+      "Diameter roll": "± 34 cm",
+      "Tebal | Berat": "4 mm | ± 5 kg per roll"
+    },
+    "variants": []
+  },
+  "Bubble Insulation KI-01 BAC": {
+    "cat": "Penutup Atap",
+    "tipe": "Foil Laminated Air Bubble (FLAB) · Bubble Aluminium Coating Double Side (Glossy/Doff)",
+    "desc": null,
+    "specs": {
+      "Spec": "Alu Co. + Bubble + Alu Co.",
+      "Ukuran (P×L)": "± 25 m × 1,2 m (± 30 m²)",
+      "Diameter roll": "± 34 cm",
+      "Tebal | Berat": "4 mm | ± 9 kg per roll"
+    },
+    "variants": []
+  },
+  "Bubble Insulation KIA-1000 (Lite)": {
+    "cat": "Penutup Atap",
+    "tipe": "Bubble Aluminium Insulation FR",
+    "desc": null,
+    "specs": {
+      "Spec": "AL Foil – Bubble – AL Foil (7 mic)",
+      "Ukuran (P×L)": "± 30 m × 1,2 m (± 36 m²)",
+      "Diameter roll": "± 3,5 cm",
+      "Tebal | Berat": "10 mm | ± 350 gsm"
+    },
+    "variants": []
+  },
+  "Baut SDS": {
+    "cat": "Penutup Atap",
+    "tipe": "Baut pendukung atap",
+    "desc": null,
+    "specs": {
+      "Ukuran": "10×16 | 10×19 | 12×20 | 12×45 | 12×50 | 12×75"
+    },
+    "variants": [
+      "10×16",
+      "10×19",
+      "12×20",
+      "12×45",
+      "12×50",
+      "12×75"
+    ]
+  },
+  "Baut Waferhead": {
+    "cat": "Penutup Atap",
+    "tipe": "Baut pendukung atap",
+    "desc": null,
+    "specs": {
+      "Ukuran": "8×13 | 10×16 | 10×22 | 10×25"
+    },
+    "variants": [
+      "8×13",
+      "10×16",
+      "10×22",
+      "10×25"
+    ]
+  },
+  "Roll on Site (ROS)": {
+    "cat": "Penutup Atap",
+    "tipe": "Layanan produksi atap di lokasi proyek",
+    "desc": "Atap diproduksi langsung di proyek tanpa sambungan. Roll on Site Elevator menaikkan gulungan dengan elevator dan memproduksi atap di atas rangka.",
+    "specs": {
+      "Sistem": "Roll on Site · Roll on Site Elevator"
+    },
+    "variants": []
+  },
+  "Ecodeck 1000": {
+    "cat": "Struktural",
+    "tipe": "Dek lantai",
+    "desc": "Motif sirip pengaku sebagai connector, mengunci beton lebih kuat dan mencegah pergeseran.",
+    "specs": {
+      "Lebar efektif": "1000 mm",
+      "Tinggi": "45 mm",
+      "Panjang": "Custom",
+      "Ketebalan": "0.60 – 1.00 mm"
+    },
+    "variants": []
+  },
+  "Ecodeck NT 1000": {
+    "cat": "Struktural",
+    "tipe": "Dek lantai · Sistem rigid",
+    "desc": "Menggantikan fungsi bekisting tradisional secara permanen.",
+    "specs": {
+      "Lebar efektif": "1000 mm",
+      "Tinggi": "45 mm",
+      "Panjang": "Custom",
+      "Ketebalan": "0.75 – 1.00 mm"
+    },
+    "variants": []
+  },
+  "KF 620": {
+    "cat": "Struktural",
+    "tipe": "Dek lantai",
+    "desc": null,
+    "specs": {
+      "Lebar efektif": "620 mm",
+      "Tinggi": "55 mm",
+      "Panjang": "Custom",
+      "Ketebalan": "0.75 mm"
+    },
+    "variants": []
+  },
+  "End Stop": {
+    "cat": "Struktural",
+    "tipe": "Aksesori dek",
+    "desc": "Penghalang di tepi Ecodeck agar campuran beton tidak tumpah dan ketebalan cor konsisten.",
+    "specs": {
+      "Panjang": "4 m",
+      "Ketebalan": "0.40 – 0.60 mm",
+      "Penghematan beton": "± 0.0235 m³ per 1 m²"
+    },
+    "variants": []
+  },
+  "Wire Mesh": {
+    "cat": "Struktural",
+    "tipe": "Tulangan beton (cor)",
+    "desc": "Diproduksi sesuai SNI, bisa ukuran khusus, lembar maupun roll.",
+    "specs": {
+      "Diameter": "4 | 5 | 6 | 7 | 9 | 11 mm",
+      "Tegangan batas": "5.000 kg/cm² (U-50)",
+      "Tegangan geser kampuh las": "min. 2.500 kg/cm²",
+      "Toleransi": "0,1 mm"
+    },
+    "variants": []
+  },
+  "Kanal C": {
+    "cat": "Rangka",
+    "tipe": "Rangka atap · G550 · SNI BjLAS 4096",
+    "desc": "Direkomendasikan HAKI, ketebalan dan AZ sesuai SNI 8399:2017.",
+    "specs": {
+      "Ketebalan": "0.45 – 1.00 mm",
+      "Panjang": "6 m"
+    },
+    "variants": [
+      "C80",
+      "C75",
+      "C75 Klasik"
+    ]
+  },
+  "Reng Asimetris": {
+    "cat": "Rangka",
+    "tipe": "Rangka atap · G550",
+    "desc": "Genteng terpasang rapi dan tidak mudah merosot.",
+    "specs": {
+      "Ketebalan": "0.35 – 0.50 mm",
+      "Panjang": "6 m"
+    },
+    "variants": [
+      "TH 25",
+      "TH 30",
+      "TH 45"
+    ]
+  },
+  "Hollow (Plafon)": {
+    "cat": "Rangka",
+    "tipe": "Rangka plafon",
+    "desc": "Inovasi rusuk pengaku, tahan karat dan kaku.",
+    "specs": {
+      "Ukuran": "30×30 | 33×33 | 36×36 | 40×40 | 13×33 | 14×36 | 15×30 | 20×40",
+      "Ketebalan": "0.25 – 0.60 mm",
+      "Panjang": "4 m"
+    },
+    "variants": []
+  },
+  "Furing System": {
+    "cat": "Rangka",
+    "tipe": "Rangka plafon",
+    "desc": "Alternatif sistem plafon untuk konstruksi komersial dan residensial. Termasuk Bracket, Tie Rod M4 + Mur, Furing Hanger.",
+    "specs": {
+      "Ketebalan": "0.35 – 0.60 mm",
+      "Tinggi sayap | profil": "15 mm | 35 mm",
+      "Tinggi profil": "33 | 35 mm",
+      "Lebar bibir": "31 mm",
+      "Lebar bibir (hanger)": "8.5 | 9.6 mm",
+      "Panjang": "Custom"
+    },
+    "variants": []
+  },
+  "Wall Angle": {
+    "cat": "Rangka",
+    "tipe": "Aksesori plafon",
+    "desc": null,
+    "specs": {
+      "Lebar": "20 mm",
+      "Tinggi": "20 mm",
+      "Panjang": "3 m",
+      "Ketebalan": "0.30 – 0.55 mm"
+    },
+    "variants": []
+  },
+  "Shadow Line": {
+    "cat": "Rangka",
+    "tipe": "Aksesori plafon",
+    "desc": "Celah 1 cm antara plafon dan dinding, plafon tampak melayang.",
+    "specs": {
+      "Lebar": "25 mm + 10 mm (lekukan ke atas)",
+      "Tinggi lekukan": "10 mm",
+      "Panjang": "3 m",
+      "Ketebalan": "0.35 – 0.50 mm"
+    },
+    "variants": [
+      "Lipat",
+      "Tanpa Lipat"
+    ]
+  },
+  "Metal Stud": {
+    "cat": "Rangka",
+    "tipe": "Rangka partisi",
+    "desc": "Tahan api, rigid, berlubang jalur kabel.",
+    "specs": {
+      "Lebar": "26 mm",
+      "Tinggi profil": "73 mm",
+      "Panjang": "3 m",
+      "Ketebalan": "0.35 – 0.50 mm"
+    },
+    "variants": []
+  },
+  "U Runner": {
+    "cat": "Rangka",
+    "tipe": "Rangka partisi",
+    "desc": null,
+    "specs": {
+      "Lebar": "31 mm",
+      "Tinggi profil": "75 mm",
+      "Panjang": "3 m",
+      "Ketebalan": "0.35 – 0.50 mm"
+    },
+    "variants": []
+  },
+  "Spring Clip": {
+    "cat": "Rangka",
+    "tipe": "Support greenhouse",
+    "desc": "Alat bantu pasang plastik UV atau paranet pada rangka greenhouse.",
+    "specs": {
+      "Lebar": "30 mm",
+      "Tinggi": "11 mm",
+      "Panjang": "Custom",
+      "Ketebalan": "0.35 – 0.50 mm"
+    },
+    "variants": []
+  },
+  "CNP Hitam": {
+    "cat": "Rangka",
+    "tipe": "Kanal purlin · baja berat",
+    "desc": "Untuk gording atap, dinding cladding, kanopi, pagar, hingga tiang.",
+    "specs": {
+      "Dimensi": "C 100×30×15 | 100×50×20 | 125×50×20 | 150×50×20 mm",
+      "Ketebalan": "1.75 | 1.80 | 2.00 | 2.20 | 2.25 | 2.30 | 2.50 mm",
+      "Panjang": "6 m"
+    },
+    "variants": []
+  },
+  "Kanalum": {
+    "cat": "Rangka",
+    "tipe": "Kanal purlin · lapis Aluminium-Seng 100 g/m²",
+    "desc": "Pengganti CNP konvensional, tahan karat tanpa pengecatan.",
+    "specs": {
+      "Dimensi": "C 100×30×15 | 100×50×20 | 125×50×20 | 150×50×20 mm",
+      "Ketebalan": "1.00 | 1.80 | 2.00 | 2.20 | 2.25 mm",
+      "Panjang": "6 m"
+    },
+    "variants": []
+  },
+  "Pipa Hollow Galvanis": {
+    "cat": "Rangka",
+    "tipe": "Pipa kotak berlapis Zinc",
+    "desc": null,
+    "specs": {
+      "Ukuran": "15×35 | 20×40 | 40×60 | 35×35 | 20×20 | 40×40 mm",
+      "Ketebalan": "0.60 – 2.30 mm",
+      "Panjang": "6 m"
+    },
+    "variants": [
+      "15×35",
+      "20×40",
+      "40×60",
+      "35×35",
+      "20×20",
+      "40×40"
+    ]
+  },
+  "Besi WF (Wide Flange)": {
+    "cat": "Rangka",
+    "tipe": "Baja struktur · balok dan kolom",
+    "desc": "Dimensi H×B (t1/t2 mm, berat kg/m): 150×75 (5/7, 14.00) · 198×99 (4.5/7, 18.17) · 200×100 (5.5/8, 21.33) · 248×124 (5/8, 25.67) · 250×125 (6/9, 29.58) · 298×149 (5.5/8, 32.00) · 300×150 (6.5/9, 36.67) · 346×174 (6/9, 41.42) · 350×175 (7/11, 49.58) · 396×199 (7/11, 56.58) · 400×200 (8/13, 66.00) · 450×200 (9/14, 76.00) · 500×200 (10/16, 89.58) · 600×200 (11/17, 106.00) · 588×300 (12/20, 151.00)",
+    "specs": {
+      "Dimensi": "150×75 hingga 600×300 mm",
+      "Berat": "14.00 – 151.00 kg/m"
+    },
+    "variants": []
+  },
+  "P.E.B. Light": {
+    "cat": "Rangka",
+    "tipe": "Pre-Engineered Building",
+    "desc": "Struktur baja berat presisi, difabrikasi di pabrik lalu dirakit di lokasi.",
+    "specs": {
+      "Lapisan": "Hot Dip Galvanized Z220 (220 g/m²)",
+      "Modulus elastisitas": "200.000 N/mm²",
+      "Min. tensile stress": "450 MPa",
+      "Min. yield strength": "450 MPa",
+      "Wind code": "ASCE 7-10",
+      "Earthquake code": "IBC 2006-2009, ASCE 7-05, SKSNI 1726:2012",
+      "Design code": "AISI 1996, 2001, 2016",
+      "Design load": "PPURG 1987, SNI 1727:2013"
+    },
+    "variants": []
+  },
+  "P.E.B. Heavy": {
+    "cat": "Rangka",
+    "tipe": "Pre-Engineered Building",
+    "desc": "Untuk pabrik, gudang, hanggar pesawat, galangan kapal, hingga depo kereta api.",
+    "specs": {
+      "Struktur baja": "Built up ASTM A572 Gr50 · Hot rolled SS400",
+      "Purlin, girt": "Galvanized steel G450",
+      "Blasting": "SA 2,5",
+      "Epoxy paint": "100 micron (DGT), 2 layer",
+      "Baut": "Mild steel grade 4.6 · High strength grade 8.8",
+      "Anchor bolt": "Grade 4.6"
+    },
+    "variants": []
+  },
+  "Ceiling 3D": {
+    "cat": "Plafon & Dinding",
+    "tipe": "Ceiling · Ceiling 3D PU",
+    "desc": "Permukaan bergelombang dengan efek visual 3D. Dilengkapi T-Connector dan Wall Angle.",
+    "specs": {
+      "Lebar efektif": "210 mm",
+      "Ketebalan": "0.30 – 0.55 mm",
+      "Tinggi gelombang": "10 mm",
+      "Panjang": "Maksimal 3 m"
+    },
+    "variants": []
+  },
+  "Para-Para": {
+    "cat": "Plafon & Dinding",
+    "tipe": "Plafon logam berpanel · klip-lock",
+    "desc": "Pre-painted, pemasangan tanpa baut atau sekrup. Dengan Hanger Bracket dan Tie Rod M4 + Mur.",
+    "specs": {
+      "Lebar bibir": "7 mm",
+      "Tinggi sayap": "54 mm | 79 mm",
+      "Tinggi profil": "30 mm",
+      "Panjang": "Custom",
+      "Ketebalan": "0.35 – 0.55 mm"
+    },
+    "variants": []
+  },
+  "Para-Para Rocky": {
+    "cat": "Plafon & Dinding",
+    "tipe": "Plafon logam · finishing taburan pasir",
+    "desc": null,
+    "specs": {
+      "Spesifikasi": "Sama dengan Para-Para",
+      "Finishing": "Taburan pasir batu alam"
+    },
+    "variants": []
+  },
+  "AirClad": {
+    "cat": "Plafon & Dinding",
+    "tipe": "Dinding metal ventilasi",
+    "desc": "Sirkulasi udara alami tanpa kisi-kisi ventilasi.",
+    "specs": {
+      "Lebar efektif": "905 mm",
+      "Tinggi gelombang": "40 mm",
+      "Ketebalan": "0.30 – 0.60 mm",
+      "Panjang": "Sesuai pesanan"
+    },
+    "variants": []
+  },
+  "Pintu Ruangan": {
+    "cat": "Pintu",
+    "tipe": "Pintu baja ringan",
+    "desc": null,
+    "specs": {
+      "Lebar": "90 cm",
+      "Tinggi": "210 cm",
+      "Dimensi": "Custom",
+      "Ketebalan": "0.55 mm"
+    },
+    "variants": [
+      "Fuerte",
+      "Calisto",
+      "Cova",
+      "Esencia",
+      "Sentinel",
+      "Celeste"
+    ]
+  },
+  "Pintu Kamar Mandi": {
+    "cat": "Pintu",
+    "tipe": "Pintu baja ringan",
+    "desc": null,
+    "specs": {
+      "Lebar": "70 cm",
+      "Tinggi": "200 cm",
+      "Dimensi": "Custom",
+      "Ketebalan": "0.35 mm"
+    },
+    "variants": [
+      "Brisa",
+      "Serra",
+      "Velva",
+      "Frosta"
+    ]
+  },
+  "Turbin Ventilator": {
+    "cat": "Ventilasi & Talang",
+    "tipe": "Ventilasi tanpa listrik, bebas perawatan",
+    "desc": "Untuk pabrik, gudang, dan ruang produksi.",
+    "specs": {
+      "Tinggi total": "80 cm",
+      "Pangkon sisi atas": "Diameter 55 cm",
+      "Pangkon sisi bawah": "74 × 64 × 43 cm",
+      "Ketebalan pangkon": "0.40 – 0.45 mm",
+      "Kincir": "Ø 61.5 cm · tinggi 42 cm",
+      "Ketebalan kincir": "0.25 – 0.30 mm"
+    },
+    "variants": []
+  },
+  "Talang System": {
+    "cat": "Ventilasi & Talang",
+    "tipe": "Talang air hujan",
+    "desc": "Komponen: Talang, End Cap, Elbow, Support, Hanger, Downpipe.",
+    "specs": {
+      "Lebar efektif": "90 mm",
+      "Tinggi profil": "83 mm",
+      "Panjang": "4 m",
+      "Ketebalan": "0.30 | 0.35 | 0.40 | 0.45 | 0.50 mm"
+    },
+    "variants": []
+  },
+  "Louvre": {
+    "cat": "Ventilasi & Talang",
+    "tipe": "Sirkulasi udara dan cahaya alami",
+    "desc": "Mencegah air hujan masuk.",
+    "specs": {
+      "Lebar": "150 cm",
+      "Tinggi": "250 cm",
+      "Dimensi": "Custom",
+      "Ketebalan": "0.35 – 0.50 mm"
+    },
+    "variants": []
+  }
+}

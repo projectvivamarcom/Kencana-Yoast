@@ -9,7 +9,6 @@ export interface FeaturedProduct {
   image: string
   link: string
   category: 'dekoratif' | 'roofing-walling' | 'struktural' | 'pendukung'
-  categoryName: string
   imageClass?: string
 }
 
@@ -31,7 +30,6 @@ const products: FeaturedProduct[] = [
     image: '/assets/img/pintu-ruangan-hd.png',
     link: '/detail-produk-dekoratif-pintu-ruangan/',
     category: 'dekoratif',
-    categoryName: 'Dekoratif',
     imageClass: 'max-h-[82%] max-w-[65%]'
   },
   {
@@ -41,7 +39,6 @@ const products: FeaturedProduct[] = [
     image: '/assets/img/pintu-kamar-mandi-hd.png',
     link: '/produk-sub-page-dekoratif-pintu-km/',
     category: 'dekoratif',
-    categoryName: 'Dekoratif',
     imageClass: 'max-h-[82%] max-w-[65%]'
   },
   {
@@ -51,7 +48,6 @@ const products: FeaturedProduct[] = [
     image: '/assets/img/home/ceiling.png',
     link: '/produk-sub-page-dekoratif-ceilling',
     category: 'dekoratif',
-    categoryName: 'Dekoratif',
     imageClass: 'max-h-[80%] max-w-[70%]'
   },
   {
@@ -61,7 +57,6 @@ const products: FeaturedProduct[] = [
     image: '/assets/img/home/upvc-clean.png',
     link: '/detail-produk-roofingwailing-atap-upvc',
     category: 'roofing-walling',
-    categoryName: 'Roofing & Walling',
     imageClass: 'w-[90%] sm:w-[94%] max-h-[75%]'
   },
   {
@@ -71,7 +66,6 @@ const products: FeaturedProduct[] = [
     image: '/assets/img/home/atap.png',
     link: '/produk-roofing-wailling-atap',
     category: 'roofing-walling',
-    categoryName: 'Roofing & Walling',
     imageClass: 'max-h-[84%] max-w-[80%]'
   },
   {
@@ -81,7 +75,6 @@ const products: FeaturedProduct[] = [
     image: '/assets/img/home/genteng-clean.png',
     link: '/products?cat=genteng',
     category: 'roofing-walling',
-    categoryName: 'Roofing & Walling',
     imageClass: 'w-[88%] sm:w-[92%] max-h-[75%]'
   },
   {
@@ -91,7 +84,6 @@ const products: FeaturedProduct[] = [
     image: '/assets/img/home/rangkaatap-clean.png',
     link: '/produk-struktural-2',
     category: 'struktural',
-    categoryName: 'Struktural',
     imageClass: 'max-h-[80%] max-w-[82%]'
   },
   {
@@ -101,7 +93,6 @@ const products: FeaturedProduct[] = [
     image: '/assets/img/home/rangka-clean.png',
     link: '/products?cat=rangka-plafon',
     category: 'struktural',
-    categoryName: 'Struktural',
     imageClass: 'max-h-[82%] max-w-[80%]'
   },
   {
@@ -111,7 +102,6 @@ const products: FeaturedProduct[] = [
     image: '/assets/img/home/decking-clean.png',
     link: '/products?cat=struktural-decking',
     category: 'struktural',
-    categoryName: 'Struktural',
     imageClass: 'w-[88%] sm:w-[92%] max-h-[75%]'
   },
   {
@@ -121,7 +111,6 @@ const products: FeaturedProduct[] = [
     image: '/assets/struktural/card-clean-kanalum.png',
     link: '/detail-produk-struktural-baja-berat-kanalum',
     category: 'struktural',
-    categoryName: 'Struktural',
     imageClass: 'w-[88%] sm:w-[92%] max-h-[75%]'
   },
   {
@@ -131,7 +120,6 @@ const products: FeaturedProduct[] = [
     image: '/assets/img/home/pendukung-clean.png',
     link: '/products?cat=insulasi',
     category: 'pendukung',
-    categoryName: 'Pendukung',
     imageClass: 'max-h-[82%] max-w-[80%]'
   }
 ]
@@ -198,10 +186,7 @@ const getCategoryCount = (catId: string) => {
         >
           <!-- Product Image Box: Non-cutting container with ample breathing room -->
           <div class="w-full h-64 sm:h-72 flex items-center justify-center p-5 sm:p-6 bg-gradient-to-b from-slate-50/70 to-white relative overflow-hidden group-hover:from-red-50/30 group-hover:to-white transition-colors">
-            <!-- Category Badge at Top Left -->
-            <span class="absolute top-3.5 left-3.5 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider rounded-lg bg-white/95 backdrop-blur-xs text-slate-600 border border-slate-200/80 shadow-2xs group-hover:border-red-200 group-hover:text-red-600 transition-colors z-10">
-              {{ p.categoryName }}
-            </span>
+
 
             <!-- Image: Proportional sizing per product shape -->
             <img 

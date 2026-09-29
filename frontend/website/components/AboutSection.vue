@@ -39,11 +39,11 @@ const pillars = [
     <!-- 1. BANNER DENGAN FLOATING DECORATIVE PRODUCTS -->
     <!-- ===================================================== -->
     <section
-      class="relative z-[45] h-[240px] bg-gradient-to-b from-white to-[#efefef]
-             sm:h-[300px] md:h-auto md:aspect-[662/203]"
+      class="relative z-[45] h-[180px] bg-gradient-to-b from-white to-[#efefef]
+             sm:h-[220px] md:h-auto md:aspect-[1920/400]"
     >
       <!-- 1.png : siku hitam kiri (naik sedikit ke area hero) -->
-      <div class="fy fy-a pointer-events-none absolute left-0 top-[-14%] z-0 w-[24%] md:top-[-42%] md:w-[21%]" aria-hidden="true">
+      <div class="fy fy-a pointer-events-none absolute left-0 top-[-33.6px] sm:top-[-42px] z-0 w-[16%] md:top-[-12.88vw] md:w-[14%]" aria-hidden="true">
         <img
           src="/assets/img/homepage/1.png"
           alt=""
@@ -53,7 +53,7 @@ const pillars = [
       </div>
 
       <!-- 2.png : end cap kiri bawah (sisi kiri terpotong tepi layar, atas tetap utuh) -->
-      <div class="fy fy-b pointer-events-none absolute left-[-5%] top-[64%] z-0 w-[13%] md:left-[-4%] md:top-[68%] md:w-[10%]" aria-hidden="true">
+      <div class="fy fy-b pointer-events-none absolute left-[-5%] top-[153.6px] sm:top-[192px] z-0 w-[9%] md:left-[-3%] md:top-[20.85vw] md:w-[7%]" aria-hidden="true">
         <img
           src="/assets/img/homepage/2.png"
           alt=""
@@ -63,7 +63,7 @@ const pillars = [
       </div>
 
       <!-- 3.png : bracket kecil kanan atas -->
-      <div class="fy fy-c pointer-events-none absolute left-[88%] top-[6%] z-0 w-[9%] md:left-[91.5%] md:top-[5%] md:w-[6.5%]" aria-hidden="true">
+      <div class="fy fy-c pointer-events-none absolute left-[88%] top-[14.4px] sm:top-[18px] z-0 w-[6.5%] md:left-[92%] md:top-[1.53vw] md:w-[4.5%]" aria-hidden="true">
         <img
           src="/assets/img/homepage/3.png"
           alt=""
@@ -73,7 +73,7 @@ const pillars = [
       </div>
 
       <!-- 4.png : profil hitam kanan (turun sampai ke section 2) -->
-      <div class="fy fy-d pointer-events-none absolute right-0 top-[24%] z-0 w-[22%] md:top-[27%] md:w-[18%]" aria-hidden="true">
+      <div class="fy fy-d pointer-events-none absolute right-0 top-[57.6px] sm:top-[72px] z-0 w-[15%] md:top-[8.28vw] md:w-[12%]" aria-hidden="true">
         <img
           src="/assets/img/homepage/4.png"
           alt=""
@@ -169,42 +169,54 @@ const pillars = [
 </template>
 
 <style scoped>
-/* Gerak naik-turun saja (tanpa miring, tanpa geser samping) */
+/* Gerak lebih hidup: naik-turun besar + geser samping + miring halus */
+/* Dua lapis supaya mulus: wrapper (.fy) gerak vertikal, gambar (.fx) goyang samping + miring.
+   Masing-masing hanya 1 segmen (0% -> 100%) dengan easing sinus, jadi tidak ada "berhenti" di tengah. */
 @keyframes floatY {
   from { transform: translate3d(0, 0, 0); }
   to   { transform: translate3d(0, var(--dy), 0); }
 }
 
+@keyframes sway {
+  from { transform: translate3d(calc(var(--dx) * -1), 0, 0) rotate(calc(var(--rot) * -1)); }
+  to   { transform: translate3d(var(--dx), 0, 0) rotate(var(--rot)); }
+}
+
 .fy {
-  animation: floatY var(--dur-y) ease-in-out var(--delay, 0s) infinite alternate;
+  animation: floatY var(--dur-y) cubic-bezier(0.45, 0, 0.55, 1) var(--delay, 0s) infinite alternate;
   will-change: transform;
 }
 
 .fx {
+  animation: sway calc(var(--dur-y) * 1.35) cubic-bezier(0.45, 0, 0.55, 1) var(--delay, 0s) infinite alternate;
+  will-change: transform;
   backface-visibility: hidden;
+  transform-origin: center;
 }
 
 /* Siku hitam kiri: rim light tipis supaya siluetnya tetap terbaca di atas foto hero yang gelap */
 .fx-a { filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.55)) drop-shadow(0 10px 18px rgba(0, 0, 0, 0.12)); }
 
-/* Tiap elemen beda jarak, durasi & delay supaya tidak bergerak serempak */
-.fy-a { --dy: 60px;  --dur-y: 3.4s; --delay: 0s; }     /* Siku hitam kiri */
-.fy-b { --dy: -46px; --dur-y: 2.8s; --delay: -1.5s; }  /* End cap kiri bawah */
-.fy-c { --dy: 52px;  --dur-y: 2.6s; --delay: -0.8s; }  /* Bracket kecil kanan atas */
-.fy-d { --dy: -64px; --dur-y: 4s;   --delay: -2.4s; }  /* Profil hitam kanan */
+/* Tiap elemen beda jarak, durasi, rotasi & delay supaya tidak bergerak serempak */
+.fy-a { --dy: 170px;  --dx: 34px;  --rot: 12deg;  --dur-y: 2s;   --delay: 0s; }     /* Siku hitam kiri */
+.fy-b { --dy: -140px; --dx: -28px; --rot: -16deg; --dur-y: 1.7s; --delay: -1s; }    /* End cap kiri bawah */
+.fy-c { --dy: 150px;  --dx: -30px; --rot: 18deg;  --dur-y: 1.6s; --delay: -0.5s; }  /* Bracket kecil kanan atas */
+.fy-d { --dy: -180px; --dx: 36px;  --rot: -10deg; --dur-y: 2.3s; --delay: -1.4s; }  /* Profil hitam kanan */
 
-/* Mobile & tablet kecil: gerak lebih pendek, disesuaikan per elemen */
+/* Mobile & tablet kecil: tetap terlihat jelas tapi disesuaikan ukuran layar */
 @media (max-width: 767px) {
-  .fy-a { --dy: 16px; }
-  .fy-b { --dy: -12px; }
-  .fy-c { --dy: 14px; }
-  .fy-d { --dy: -18px; }
+  .fy-a { --dy: 56px;  --dx: 14px;  --rot: 9deg; }
+  .fy-b { --dy: -46px; --dx: -10px; --rot: -12deg; }
+  .fy-c { --dy: 50px;  --dx: -10px; --rot: 14deg; }
+  .fy-d { --dy: -60px; --dx: 14px;  --rot: -8deg; }
 }
 
-/* Reduce motion: dikurangi jadi sangat halus (bukan dimatikan) */
+/* Reduce motion: dikurangi jadi halus (bukan dimatikan) */
 @media (prefers-reduced-motion: reduce) {
   .fy {
-    --dy: 10px !important;
+    --dy: 12px !important;
+    --dx: 0px !important;
+    --rot: 0deg !important;
   }
 }
 </style>
