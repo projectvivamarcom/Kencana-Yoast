@@ -42,12 +42,12 @@ const pillars = [
       class="relative bg-white pt-10 sm:pt-14 lg:pt-16 pb-14 sm:pb-18 lg:pb-22"
     >
       <!-- Floating Decorative Product - Left Side (1.png + 2.png) -->
-      <!-- Anchored from top-left matching Image 2 reference so top slant is not clipped -->
+      <!-- Anchored so elbow floats nicely beside center text and mouth stays cleanly above Kelebihan Produk -->
       <div
-        class="floating-product-left pointer-events-none select-none absolute left-[-20px] sm:left-[-10px] lg:left-0 top-0 sm:top-2 lg:top-3 z-0"
+        class="floating-product-left pointer-events-none select-none absolute left-[-15px] sm:left-[-10px] lg:left-0 top-[-25px] sm:top-[-20px] lg:top-[-15px] z-0"
         aria-hidden="true"
       >
-        <div class="relative w-[150px] sm:w-[210px] md:w-[270px] lg:w-[330px]">
+        <div class="relative w-[130px] sm:w-[180px] md:w-[230px] lg:w-[275px]">
           <!-- Main Black Corrugated/Roofing Elbow (1.png) -->
           <img
             src="/assets/img/homepage/1.png"
@@ -59,7 +59,7 @@ const pillars = [
           <img
             src="/assets/img/homepage/2.png"
             alt=""
-            class="absolute bottom-2 sm:bottom-4 left-3 sm:left-6 w-[26%] h-auto object-contain drop-shadow-[0_8px_18px_rgba(0,0,0,0.18)]"
+            class="absolute bottom-2 sm:bottom-4 left-2 sm:left-4 w-[28%] h-auto object-contain drop-shadow-[0_8px_18px_rgba(0,0,0,0.18)]"
             loading="lazy"
           />
         </div>
@@ -68,22 +68,22 @@ const pillars = [
       <!-- Floating Decorative Product - Right Side (4.png + 3.png) -->
       <!-- Anchored so bracket floats inside with breathing room and profile extends gracefully into Section 2 -->
       <div
-        class="floating-product-right pointer-events-none select-none absolute right-[-15px] sm:right-[-5px] lg:right-2 top-2 sm:top-3 lg:top-4 z-0"
+        class="floating-product-right pointer-events-none select-none absolute right-[-15px] sm:right-[-5px] lg:right-0 top-1 sm:top-2 lg:top-3 z-0"
         aria-hidden="true"
       >
-        <div class="relative w-[140px] sm:w-[195px] md:w-[250px] lg:w-[310px]">
-          <!-- Companion Bracket (3.png) floating near top-right with margin from screen edge -->
+        <div class="relative w-[130px] sm:w-[180px] md:w-[230px] lg:w-[280px]">
+          <!-- Companion Bracket (3.png) floating near top-right with margin from screen edge and below top boundary -->
           <img
             src="/assets/img/homepage/3.png"
             alt=""
-            class="absolute -top-3 sm:-top-5 lg:-top-7 right-8 sm:right-12 lg:right-16 w-[30%] sm:w-[32%] h-auto object-contain drop-shadow-[0_6px_14px_rgba(0,0,0,0.12)]"
+            class="absolute top-2 sm:top-3 lg:top-4 right-6 sm:right-10 lg:right-14 w-[32%] sm:w-[34%] h-auto object-contain drop-shadow-[0_6px_14px_rgba(0,0,0,0.12)]"
             loading="lazy"
           />
-          <!-- Main Black Metal/Profile Element (4.png) extending down into next section -->
+          <!-- Main Black Metal/Profile Element (4.png) starting below bracket and extending down into next section -->
           <img
             src="/assets/img/homepage/4.png"
             alt="Decorative Product Right"
-            class="w-full h-auto object-contain drop-shadow-[0_14px_28px_rgba(0,0,0,0.14)]"
+            class="w-full h-auto object-contain drop-shadow-[0_14px_28px_rgba(0,0,0,0.14)] mt-8 sm:mt-10 lg:mt-12"
             loading="lazy"
           />
         </div>
