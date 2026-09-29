@@ -43,7 +43,7 @@ export const useEcodeckNtProduct = () => {
     { label: 'Teknologi', value: 'Rigid Deck System' },
     { label: 'Lebar Efektif', value: '1000 mm' },
     { label: 'Tinggi Gelombang', value: '45 mm' },
-    { label: 'Pilihan Tebal', value: '0.60 – 1.00 mm' }
+    { label: 'Pilihan Tebal', value: '0.75 – 1.00 mm' }
   ]
 
   // Parameter specifications table

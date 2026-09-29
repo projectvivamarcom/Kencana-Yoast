@@ -41,7 +41,7 @@ export const useGelombangBulatProduct = () => {
   const keyMetrics: RoofingMetric[] = [
     { label: 'Lebar Efektif', value: '800 mm' },
     { label: 'Tinggi Gelombang', value: '18 mm' },
-    { label: 'Tebal Standar', value: '0.25 – 0.40 mm' },
+    { label: 'Tebal Standar', value: '0.25 – 0.50 mm' },
     { label: 'Bahan Material', value: 'Zinium G550' }
   ]
 
@@ -52,8 +52,7 @@ export const useGelombangBulatProduct = () => {
     { label: 'Bentuk Profil', value: 'Sinusoidal (Gelombang Bulat Mulus Timeless)' },
     { label: 'Lebar Efektif', value: '800 mm' },
     { label: 'Tinggi Gelombang', value: '18 mm' },
-    { label: 'Ketebalan Lembaran', value: '0.25 mm – 0.40 mm (BMT / TCT)' },
-    { label: 'Kemiringan Minimum', value: '5°' },
+    { label: 'Ketebalan Lembaran', value: '0.25 mm – 0.50 mm (BMT / TCT)' },
     { label: 'Kuat Tarik Baja', value: 'G550 (≥ 550 MPa, High Tensile)' },
     { label: 'Standar Mutu', value: 'SNI 4096:2007, SNI 8399:2017' }
   ]

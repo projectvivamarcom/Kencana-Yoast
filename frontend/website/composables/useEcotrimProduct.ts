@@ -41,7 +41,7 @@ export const useEcotrimProduct = () => {
   const keyMetrics: RoofingMetric[] = [
     { label: 'Lebar Efektif', value: '1.060 mm' },
     { label: 'Tinggi Gelombang', value: '25 mm' },
-    { label: 'Tebal Standar', value: '0.25 – 0.60 mm' },
+    { label: 'Tebal Standar', value: '0.25 – 0.50 mm' },
     { label: 'Bahan Material', value: 'Zinium G550' }
   ]
 
@@ -52,8 +52,7 @@ export const useEcotrimProduct = () => {
     { label: 'Bentuk Profil', value: '5 Gelombang Trapesium dengan Rusuk Mikro Anti-Penyok' },
     { label: 'Lebar Efektif', value: '1.060 mm (Lebar Ekstra Ekonomis)' },
     { label: 'Tinggi Gelombang', value: '25 mm' },
-    { label: 'Ketebalan Lembaran', value: '0.25 mm – 0.60 mm (BMT / TCT)' },
-    { label: 'Kemiringan Minimum', value: '5°' },
+    { label: 'Ketebalan Lembaran', value: '0.25 mm – 0.50 mm (BMT / TCT)' },
     { label: 'Kuat Tarik Baja', value: 'G550 (≥ 550 MPa, High Tensile)' },
     { label: 'Fungsi Aplikasi', value: 'Atap Bangunan & Dinding Cladding Eksterior' },
     { label: 'Standar Mutu', value: 'SNI 4096:2007, SNI 8399:2017' }

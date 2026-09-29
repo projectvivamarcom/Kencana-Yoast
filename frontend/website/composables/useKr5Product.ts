@@ -53,7 +53,6 @@ export const useKr5Product = () => {
     { label: 'Lebar Efektif', value: '750 mm' },
     { label: 'Tinggi Gelombang', value: '25 mm' },
     { label: 'Ketebalan Lembaran', value: '0.25 mm – 0.50 mm (BMT / TCT)' },
-    { label: 'Kemiringan Minimum', value: '5°' },
     { label: 'Kuat Tarik Baja', value: 'G550 (≥ 550 MPa, High Tensile)' },
     { label: 'Standar Mutu', value: 'SNI 4096:2007, SNI 8399:2017' }
   ]

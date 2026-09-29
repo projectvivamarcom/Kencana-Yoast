@@ -39,9 +39,9 @@ export const useEconineProduct = () => {
 
   // Key metrics 4-column bar (pure HTML code)
   const keyMetrics: RoofingMetric[] = [
-    { label: 'Lebar Efektif', value: '680 mm' },
-    { label: 'Tinggi Gelombang', value: '12 mm' },
-    { label: 'Tebal Standar', value: '0.25 – 0.45 mm' },
+    { label: 'Lebar Efektif', value: '765 mm' },
+    { label: 'Tinggi Gelombang', value: '15 mm' },
+    { label: 'Tebal Standar', value: '0.25 – 0.50 mm' },
     { label: 'Bahan Material', value: 'Zinium G550' }
   ]
 
@@ -50,10 +50,9 @@ export const useEconineProduct = () => {
     { label: 'Nama Produk', value: 'Econine KENCANA' },
     { label: 'Bahan Material', value: 'Baja Lapis Seng Aluminium Zinium SNI 4096:2007' },
     { label: 'Bentuk Profil', value: '9 Gelombang Rapat (High-Density Ribs)' },
-    { label: 'Lebar Efektif', value: '680 mm' },
-    { label: 'Tinggi Gelombang', value: '12 mm' },
-    { label: 'Ketebalan Lembaran', value: '0.25 mm – 0.45 mm (BMT / TCT)' },
-    { label: 'Kemiringan Minimum', value: '5°' },
+    { label: 'Lebar Efektif', value: '765 mm' },
+    { label: 'Tinggi Gelombang', value: '15 mm' },
+    { label: 'Ketebalan Lembaran', value: '0.25 mm – 0.50 mm (BMT / TCT)' },
     { label: 'Kuat Tarik Baja', value: 'G550 (≥ 550 MPa, High Tensile)' },
     { label: 'Standar Mutu', value: 'SNI 4096:2007, SNI 8399:2017' }
   ]
@@ -129,10 +128,10 @@ export const useEconineProduct = () => {
   // Modular types list
   const typesList: RoofingTypeItem[] = [
     {
-      name: 'Econine 680',
+      name: 'Econine 765',
       code: 'ECONINE-680',
-      lebarEfektif: '680 mm',
-      tinggiGelombang: '12 mm',
+      lebarEfektif: '765 mm',
+      tinggiGelombang: '15 mm',
       aplikasi:
         'Kanopi carport, teras rumah minimalis, selasar pertokoan, shelter parkir, dan atap hunian modern.'
     }

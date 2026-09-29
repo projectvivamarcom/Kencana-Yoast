@@ -89,23 +89,23 @@ export const useWallAngleProduct = () => {
   // Bottom 4-Column Key Metrics Bar matching Image 2
   const keyMetrics: RoofingMetric[] = [
     { label: 'Ukuran Profil', value: '20 × 20 mm' },
-    { label: 'Panjang Standar', value: '3.00 Meter' },
-    { label: 'Pilihan Tebal', value: '0.35 – 0.50 mm' },
-    { label: 'Bentuk Penampang', value: 'Siku L 90°' }
+    { label: 'Panjang Standar', value: '3 m' },
+    { label: 'Pilihan Tebal', value: '0.30 – 0.55 mm' },
+    { label: 'Bentuk Penampang', value: 'Siku L 90° (Lipat & Tanpa Lipat)' }
   ]
 
   // Compact 4-Row Specifications matching Image 2 Parameter box
   const compactSpecs = [
     { label: 'Lapisan Pelindung', value: 'Zinc – Aluminium (55% Al, 43.5% Zn, 1.5% Si)' },
     { label: 'Dimensi Sayap', value: '20 mm × 20 mm (Presisi Siku 90°)' },
-    { label: 'Panjang Standar', value: '3.00 Meter (*Custom potongan tersedia)' },
+    { label: 'Panjang Standar', value: '3 m' },
     { label: 'Fungsi Perimeter', value: 'Dudukan Tepi Keliling Rangka Plafon', isHighlight: true }
   ]
 
   const coreSpecs = [
     { label: 'Material', value: 'Zinium G550', sub: 'Tegangan leleh minimum 5500 kg/cm²' },
     { label: 'SNI Material', value: '4096:2007 & SNI 8399:2017' },
-    { label: 'Panjang Standar', value: '3.00 Meter' },
+    { label: 'Panjang Standar', value: '3 m' },
     { label: 'Lapisan Pelindung', value: 'Zinc – Aluminium' }
   ]
 
@@ -117,7 +117,7 @@ export const useWallAngleProduct = () => {
     { label: 'Lapisan Pelindung', value: 'Aluminium-Zinc (55% Al, 43.5% Zn, 1.5% Si)' },
     { label: 'Dimensi Profil', value: '20 mm x 20 mm' },
     { label: 'Panjang Standar', value: '3.00 Meter' },
-    { label: 'Pilihan Ketebalan', value: '0.35 mm | 0.40 mm | 0.45 mm | 0.50 mm' },
+    { label: 'Pilihan Ketebalan', value: '0.30 – 0.55 mm' },
     { label: 'Sudut Tekukan', value: 'Siku L 90° Presisi' },
     { label: 'Aplikasi', value: 'Penumpu keliling hollow plafon dan furing pada tepi dinding ruangan' }
   ]

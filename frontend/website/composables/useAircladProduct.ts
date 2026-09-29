@@ -39,9 +39,9 @@ export const useAircladProduct = () => {
 
   // Key metrics 4-column bar (pure HTML code)
   const keyMetrics: RoofingMetric[] = [
-    { label: 'Lebar Modul', value: '200 – 300 mm' },
-    { label: 'Celah Ventilasi', value: '25 mm' },
-    { label: 'Tebal Standar', value: '0.40 – 0.70 mm' },
+    { label: 'Lebar Efektif', value: '905 mm' },
+    { label: 'Tinggi Gelombang', value: '40 mm' },
+    { label: 'Tebal Standar', value: '0.30 – 0.60 mm' },
     { label: 'Bahan Material', value: 'Zinium G550' }
   ]
 
@@ -50,9 +50,9 @@ export const useAircladProduct = () => {
     { label: 'Nama Produk', value: 'Airclad KENCANA (Dinding Metal Ventilasi)' },
     { label: 'Bahan Material', value: 'Baja Lapis Seng Aluminium Zinium SNI 4096:2007' },
     { label: 'Bentuk Profil', value: 'Interlocking Wall Cladding dengan Kisi Ventilasi' },
-    { label: 'Lebar Efektif Modul', value: '200 mm – 300 mm per Panel' },
-    { label: 'Bukaan Ventilasi', value: 'Kisi-Kisi Sirkulasi Udara Terarah (Louvered Gap)' },
-    { label: 'Ketebalan Lembaran', value: '0.40 mm – 0.70 mm (BMT / TCT)' },
+    { label: 'Lebar Efektif', value: '905 mm' },
+    { label: 'Tinggi Gelombang', value: '40 mm' },
+    { label: 'Ketebalan Lembaran', value: '0.30 mm – 0.60 mm (BMT / TCT)' },
     { label: 'Fungsi Utama', value: 'Pelindung Dinding Eksterior & Fasad Berventilasi' },
     { label: 'Kuat Tarik Baja', value: 'G550 (≥ 550 MPa, High Tensile)' },
     { label: 'Standar Mutu', value: 'SNI 4096:2007, SNI 8399:2017' }
@@ -129,10 +129,10 @@ export const useAircladProduct = () => {
   // Modular types list
   const typesList: RoofingTypeItem[] = [
     {
-      name: 'Airclad 200',
-      code: 'AIRCLAD-200',
-      lebarEfektif: '200 mm',
-      tinggiGelombang: '25 mm (Celah Kisi)',
+      name: 'Airclad 905',
+      code: 'AIRCLAD-905',
+      lebarEfektif: '905 mm',
+      tinggiGelombang: '40 mm',
       aplikasi:
         'Fasad gedung komersial, dinding luar pabrik modern, pelapis dinding ruko, dan dinding ventilasi ruang genset/mesin.'
     }

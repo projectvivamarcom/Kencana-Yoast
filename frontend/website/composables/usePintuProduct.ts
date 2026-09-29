@@ -117,7 +117,7 @@ export const usePintuProduct = () => {
         'Zero warping: tidak melengkung di cuaca ekstrem'
       ],
       idealFor: 'Kamar Tidur Utama, Ruang Kerja, Studio Pribadi',
-      dimensions: '800 × 2000 mm / 900 × 2100 mm'
+      dimensions: '90 × 210 cm (Custom)'
     },
     {
       id: 'celeste',
@@ -138,7 +138,7 @@ export const usePintuProduct = () => {
         'Bantalan karet gasket kedap debu dan suara'
       ],
       idealFor: 'Pintu Kamar Tidur Modern, Apartemen, Ruang Rapat',
-      dimensions: '800 × 2000 mm / 900 × 2100 mm'
+      dimensions: '90 × 210 cm (Custom)'
     },
     {
       id: 'cova',
@@ -159,7 +159,7 @@ export const usePintuProduct = () => {
         'Cocok untuk partisi ruang kantor dan living room'
       ],
       idealFor: 'Ruang Keluarga, Ruang Rapat Kantor, Balkon Interior',
-      dimensions: '800 × 2000 mm / 900 × 2100 mm'
+      dimensions: '90 × 210 cm (Custom)'
     },
     {
       id: 'esencia',
@@ -180,7 +180,7 @@ export const usePintuProduct = () => {
         'Bebas dari rayap bubuk dan jamur pelapukan'
       ],
       idealFor: 'Kamar Tidur Tamu, Kamar Hotel, Ruang Direksi',
-      dimensions: '800 × 2000 mm / 900 × 2100 mm'
+      dimensions: '90 × 210 cm (Custom)'
     },
     {
       id: 'fuerte-ruangan',
@@ -201,7 +201,7 @@ export const usePintuProduct = () => {
         'Tahan goresan dan benturan harian'
       ],
       idealFor: 'Kamar Anak, Ruang Belajar, Koridor Interior',
-      dimensions: '800 × 2000 mm / 900 × 2100 mm'
+      dimensions: '90 × 210 cm (Custom)'
     },
     {
       id: 'sentinel',
@@ -222,7 +222,7 @@ export const usePintuProduct = () => {
         'Tidak merambatkan api (Fire-retardant metal core)'
       ],
       idealFor: 'Ruang Kantor, Ruang Kerja Eksekutif, Kamar Tidur',
-      dimensions: '800 × 2000 mm / 900 × 2100 mm'
+      dimensions: '90 × 210 cm (Custom)'
     }
   ]
 
@@ -247,7 +247,7 @@ export const usePintuProduct = () => {
         'Kebal dari lumut, jamur hitam, dan pembusukan'
       ],
       idealFor: 'Kamar Mandi Utama, Toilet Residensial, Master Bathroom',
-      dimensions: '700 × 2000 mm / 800 × 2000 mm'
+      dimensions: '70 × 200 cm (Custom)'
     },
     {
       id: 'frosta',
@@ -268,7 +268,7 @@ export const usePintuProduct = () => {
         'Kusen presisi interlocking mudah dipasang pada dinding keramik'
       ],
       idealFor: 'Kamar Mandi Hunian, Toilet Tamu, Villa & Homestay',
-      dimensions: '700 × 2000 mm / 800 × 2000 mm'
+      dimensions: '70 × 200 cm (Custom)'
     },
     {
       id: 'fuerte-km',
@@ -289,7 +289,7 @@ export const usePintuProduct = () => {
         'Material 100% logam anorganik anti rayap'
       ],
       idealFor: 'Kamar Mandi Basah, Area Laundry, Toilet Umum',
-      dimensions: '700 × 2000 mm / 800 × 2000 mm'
+      dimensions: '70 × 200 cm (Custom)'
     },
     {
       id: 'fuerte-2',
@@ -310,7 +310,7 @@ export const usePintuProduct = () => {
         'Pembersihan sangat mudah cukup dilap kain basah'
       ],
       idealFor: 'Kamar Mandi Privat, Toilet Kering, Kamar Bilas',
-      dimensions: '700 × 2000 mm / 800 × 2000 mm'
+      dimensions: '70 × 200 cm (Custom)'
     },
     {
       id: 'serra',
@@ -331,7 +331,7 @@ export const usePintuProduct = () => {
         'Tidak berisik saat terhembus angin'
       ],
       idealFor: 'Kamar Mandi Servis, Toilet Umum Kantor, Kost Modern',
-      dimensions: '700 × 2000 mm / 800 × 2000 mm'
+      dimensions: '70 × 200 cm (Custom)'
     },
     {
       id: 'velva',
@@ -352,7 +352,7 @@ export const usePintuProduct = () => {
         'Pilihan ideal untuk kamar mandi bernuansa zen'
       ],
       idealFor: 'Kamar Mandi Hunian Minimalis, Hotel Butik, Cafe & Resto',
-      dimensions: '700 × 2000 mm / 800 × 2000 mm'
+      dimensions: '70 × 200 cm (Custom)'
     }
   ]
 

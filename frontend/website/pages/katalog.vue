@@ -194,9 +194,9 @@
         <!-- Download Button -->
         <a 
           :href="pdfUrl" 
-          download="Katalog-Kencana-Indonesia.pdf"
+          download="KATALOG KENCANA 2026_compressed.pdf"
           class="flex items-center space-x-1.5 px-2.5 sm:px-3 py-2 sm:py-1.5 rounded-xl text-xs font-bold text-white bg-red-600 hover:bg-red-700 shadow-md transition-all hover:scale-105 active:scale-95"
-          title="Unduh Berkas PDF Lengkap (14.7 MB)"
+          title="Unduh Berkas PDF Lengkap (75.2 MB)"
           aria-label="Unduh PDF"
         >
           <Download class="w-4 h-4" />
@@ -548,8 +548,8 @@ useHead({
 })
 
 // STATE VARIABLES
-const pdfUrl = '/docs/KatalogKencana.pdf'
-const totalPages = ref(62)
+const pdfUrl = '/docs/KATALOG KENCANA 2026_compressed.pdf'
+const totalPages = ref(61)
 const currentPage = ref(1)
 const pageInput = ref(1)
 const zoomScale = ref(1.0)
@@ -596,40 +596,64 @@ const whatsappHref = computed(
   () => `https://wa.me/?text=${encodeURIComponent('Katalog Resmi PT Kencana Maju Bersama - Ahlinya Baja Ringan: ' + shareUrl.value)}`
 )
 
-// TABLE OF CONTENTS (Authentically extracted from Katalog Kencana PDF bookmarks)
+// TABLE OF CONTENTS (Authentically extracted from Katalog Kencana 2026 61 Halaman)
 const tableOfContents = [
-  { page: 1, title: 'Cover Katalog Kencana' },
-  { page: 4, title: 'Profil Perusahaan & Komitmen #TidakTipuTipu' },
-  { page: 6, title: 'Ketebalan Konsisten & Jaminan Mutu' },
-  { page: 7, title: 'Standar Nasional Indonesia (SNI)' },
-  { page: 8, title: 'Jaringan Distribusi 65+ Titik Cabang' },
-  { page: 9, title: 'Kategori Produk Penutup Atap' },
-  { page: 10, title: 'Atap KR-3 (Gelombang Efektif 765 mm)' },
-  { page: 11, title: 'Atap KR-5 (Gelombang Efektif 760 mm)' },
-  { page: 12, title: 'Atap KR-9 (Gelombang Efektif 800 mm)' },
-  { page: 13, title: 'Atap KR-10 (Gelombang Efektif 680 mm)' },
-  { page: 14, title: 'Atap KR-12 (Gelombang Efektif 930 mm)' },
-  { page: 16, title: 'Atap Ecotrim & Ecoclip (Tanpa Sekrup)' },
-  { page: 19, title: 'Genteng Metal Minimalis & Klasik' },
-  { page: 21, title: 'Seng Gelombang & Atap UPVC Kencana' },
-  { page: 23, title: 'Floordeck & Bondek Plat Lantai Cor' },
-  { page: 29, title: 'Rangka Atap Baja Ringan (Truss Kencana)' },
-  { page: 34, title: 'Reng Baja Ringan Kencana' },
-  { page: 35, title: 'Rangka Plafon, Metal Furing & Hollow' },
-  { page: 37, title: 'Aksesoris Rangka & Braket Penyambung' },
-  { page: 38, title: 'Rangka Partisi Dinding Baja Ringan' },
-  { page: 39, title: 'Rangka Baja Berat (H-Beam & IWF)' },
-  { page: 42, title: 'PEB System (Pre-Engineered Building)' },
-  { page: 45, title: 'Ceiling Plafon Dekoratif Kencana' },
-  { page: 46, title: 'Para-Para Baja Ringan Dekoratif' },
-  { page: 48, title: 'Green House & Spring Clip' },
-  { page: 50, title: 'Pintu Ruangan Kencana Modern' },
-  { page: 52, title: 'Pintu Kamar Mandi Kencana Premium' },
-  { page: 53, title: 'Air Clad (Insulasi Atap Peredam Panas)' },
-  { page: 55, title: 'Turbin Ventilator Kencana' },
-  { page: 57, title: 'Talang Air Baja Ringan Presisi' },
-  { page: 59, title: 'Louvre / Kisi-Kisi Alumunium' },
-  { page: 62, title: 'Penutup & Kontak Informasi Cabang' }
+  { page: 1, title: 'Cover Katalog Kencana 2026' },
+  { page: 4, title: 'Sekilas Tentang PT Kencana Maju Bersama' },
+  { page: 6, title: 'Beralih ke Ketebalan & Lapisan Baja Ringan' },
+  { page: 7, title: 'Standar Nasional Indonesia (SNI) & Garansi' },
+  { page: 8, title: 'Jaringan Distribusi Kantor Cabang KENCANA' },
+  { page: 9, title: 'Kategori Penutup Atap' },
+  { page: 10, title: 'Atap Ecotrim 1060 & Econine 765' },
+  { page: 11, title: 'Atap Ecospan 750 & Ecospan 1000' },
+  { page: 12, title: 'Atap KR-5 (750) & KR-9 (680)' },
+  { page: 13, title: 'Atap Gelombang Bulat 800 & KR-12 (930)' },
+  { page: 14, title: 'Atap Trimlock 760 & Ecosnap 450 (Boltless)' },
+  { page: 15, title: 'Atap Ecoclip 690 & Ecoclip 1000 (Boltless)' },
+  { page: 16, title: 'Atap Lengkung (Lengkung Flora)' },
+  { page: 17, title: 'Atap Rocky (Finishing Pasir Batu Alam)' },
+  { page: 18, title: 'Atap uPVC (Single & Double Layer)' },
+  { page: 19, title: 'Atap Fiber (Fiber Lux Skylight Serat Kaca)' },
+  { page: 20, title: 'Roll on Site (ROS) & ROS Elevator' },
+  { page: 21, title: 'Genteng Metal (Klasik, Tora-Tora, Cakra)' },
+  { page: 22, title: 'Genteng Rocky (Klasik, Tora-Tora, Cakra)' },
+  { page: 23, title: 'Nok Lengkung, Nok SPC 450, Nok Cropping' },
+  { page: 24, title: 'Nok Standar Segitiga, Nok Bulat, Nok Genteng' },
+  { page: 25, title: 'Bubble Insulation (KI-01 BM, KI-01 BAC, KIA-1000 Lite)' },
+  { page: 26, title: 'Baut Pendukung (Baut SDS & Baut Waferhead)' },
+  { page: 27, title: 'Kategori Struktural Dek' },
+  { page: 28, title: 'Floordeck (Ecodeck 1000, Ecodeck NT 1000, KF 620)' },
+  { page: 29, title: 'Aksesori Dek (End Stop)' },
+  { page: 30, title: 'Wire Mesh (Tulangan Beton Cor U-50)' },
+  { page: 31, title: 'Kategori Rangka' },
+  { page: 32, title: 'Kanal C (C80, C75, C75 Klasik) & Reng Asimetris' },
+  { page: 34, title: 'Rangka Plafon (Hollow Plafon)' },
+  { page: 35, title: 'Rangka Plafon Furing System & Aksesoris' },
+  { page: 36, title: 'Aksesori Plafon (Shadow Line & Wall Angle)' },
+  { page: 37, title: 'Rangka Partisi (Metal Stud & U Runner)' },
+  { page: 38, title: 'Kanal Purlin (Kanalum AZ100 & CNP Hitam)' },
+  { page: 39, title: 'Pipa Hollow Galvanis' },
+  { page: 40, title: 'Besi Wide Flange (WF)' },
+  { page: 41, title: 'P.E.B. System Light' },
+  { page: 42, title: 'P.E.B. System Heavy' },
+  { page: 43, title: 'Kategori Penutup Plafon & Dinding' },
+  { page: 44, title: 'Ceiling 3D & Ceiling 3D PU' },
+  { page: 45, title: 'Para-Para & Para-Para Rocky' },
+  { page: 47, title: 'Kategori Support Greenhouse' },
+  { page: 48, title: 'Support Greenhouse (Spring Clip)' },
+  { page: 49, title: 'Kategori Pintu' },
+  { page: 50, title: 'Pintu Ruangan (Celeste, Fuerte, Calisto, Sentinel, Esencia, Cova)' },
+  { page: 51, title: 'Pintu Kamar Mandi (Brisa, Frosta, Fuerte, Serra, Velva)' },
+  { page: 52, title: 'Kategori Cladding' },
+  { page: 53, title: 'AirClad (Dinding Metal Ventilasi)' },
+  { page: 54, title: 'Kategori Ventilasi' },
+  { page: 55, title: 'Turbin Ventilator' },
+  { page: 56, title: 'Kategori Talang System' },
+  { page: 57, title: 'Talang System (Talang, End Cap, Elbow, Support, Hanger, Downpipe)' },
+  { page: 58, title: 'Kategori Louvre' },
+  { page: 59, title: 'Louvre (Sirkulasi Udara & Cahaya Alami)' },
+  { page: 60, title: 'Halo KENCANA & Konsultasi' },
+  { page: 61, title: 'Alamat Kantor Pusat, Cabang & Media Sosial' }
 ]
 
 

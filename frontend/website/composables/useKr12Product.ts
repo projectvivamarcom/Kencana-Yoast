@@ -40,7 +40,7 @@ export const useKr12Product = () => {
   // Key metrics 4-column bar (pure HTML code)
   const keyMetrics: RoofingMetric[] = [
     { label: 'Lebar Efektif', value: '930 mm' },
-    { label: 'Tinggi Gelombang', value: '15 mm' },
+    { label: 'Tinggi Gelombang', value: '25 mm' },
     { label: 'Tebal Standar', value: '0.25 – 0.50 mm' },
     { label: 'Bahan Material', value: 'Zinium G550' }
   ]
@@ -51,9 +51,8 @@ export const useKr12Product = () => {
     { label: 'Bahan Material', value: 'Baja Lapis Seng Aluminium Zinium SNI 4096:2007' },
     { label: 'Bentuk Profil', value: '12 Gelombang Trapesium Ekstra Lebar Simetris' },
     { label: 'Lebar Efektif', value: '930 mm (Lebar Ekstra Ekonomis)' },
-    { label: 'Tinggi Gelombang', value: '15 mm' },
+    { label: 'Tinggi Gelombang', value: '25 mm' },
     { label: 'Ketebalan Lembaran', value: '0.25 mm – 0.50 mm (BMT / TCT)' },
-    { label: 'Kemiringan Minimum', value: '5°' },
     { label: 'Kuat Tarik Baja', value: 'G550 (≥ 550 MPa, High Tensile)' },
     { label: 'Standar Mutu', value: 'SNI 4096:2007, SNI 8399:2017' }
   ]
@@ -132,7 +131,7 @@ export const useKr12Product = () => {
       name: 'KR-12 (930)',
       code: 'KR-12-930',
       lebarEfektif: '930 mm',
-      tinggiGelombang: '15 mm',
+      tinggiGelombang: '25 mm',
       aplikasi:
         'Proyek bentang lebar industri, pabrik manufaktur, gudang logistik, ruko komersial, dan kanopi ekstra luas.'
     }

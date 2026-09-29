@@ -41,10 +41,10 @@ export function usePintuKMProduct() {
   ]
 
   const keyMetrics = [
-    { label: 'Ketahanan Air', value: '100% Waterproof' },
-    { label: 'Tebal Daun Pintu', value: '0.40 - 0.45 mm' },
+    { label: 'Dimensi Standar', value: '70 × 200 cm (Custom)' },
+    { label: 'Tebal Daun Pintu', value: '0.35 mm' },
     { label: 'Tebal Kusen Pintu', value: '0.60 - 0.70 mm' },
-    { label: 'Standar Mutu SNI', value: 'SNI 4096:2007' }
+    { label: 'Ketahanan Air', value: '100% Waterproof' }
   ]
 
   const productData = {

@@ -167,35 +167,35 @@ export const usePipaGalvanisProduct = () => {
 
   // Bottom 4-Column Key Metrics Bar matching Image 2 & WordPress spesifikasi
   const keyMetrics: RoofingMetric[] = [
-    { label: 'Ukuran', value: '15×35 | 35×35 | 20×40 | 40×60 | 20×20 | 40×40' },
-    { label: 'Ketebalan', value: '(0.60 – 2.30) mm' },
-    { label: 'Panjang', value: '6.000 mm (6M)' },
+    { label: 'Ukuran', value: '15×35 | 35×35 | 20×40 | 40×60 | 20×20 | 40×40 mm' },
+    { label: 'Ketebalan', value: '0.60 – 2.30 mm' },
+    { label: 'Panjang', value: '6 m' },
     { label: 'Radius Sudut', value: '1 mm (Siku 90°)' }
   ]
 
   // Compact 4-Row Specifications matching Image 2 Parameter box
   const compactSpecs = [
-    { label: 'Bahan Material', value: 'Galvanis (Z12)' },
-    { label: 'SNI Bahan', value: 'SNI 07-2053-2006' },
-    { label: 'Bentuk Profil', value: 'Kotak & Persegi Panjang (Siku 90°)', isHighlight: true },
-    { label: 'Panjang Standar', value: '6.000 mm (6 Meter per Batang)' }
+    { label: 'Bahan Material', value: 'Galvanis (Zinc Coated)' },
+    { label: 'SNI Bahan', value: 'SNI Resmi Kencana' },
+    { label: 'Bentuk Profil', value: 'Kotak & Persegi Panjang', isHighlight: true },
+    { label: 'Panjang Standar', value: '6 m' }
   ]
 
   const coreSpecs = [
-    { label: 'Bahan', value: 'Galvanis (Z12)', sub: 'Baja Karbon Berlapis Zinc Murni' },
-    { label: 'SNI Bahan', value: 'SNI 07-2053-2006' },
-    { label: 'Rentang Tebal', value: '(0.60 – 2.30) mm' },
-    { label: 'Radius Sudut', value: '1 mm (Siku 90°)' }
+    { label: 'Bahan', value: 'Galvanis', sub: 'Baja Berlapis Zinc' },
+    { label: 'SNI Bahan', value: 'SNI Resmi Kencana' },
+    { label: 'Rentang Tebal', value: '0.60 – 2.30 mm' },
+    { label: 'Panjang', value: '6 m' }
   ]
 
   const specDetails: RoofingSpecDetail[] = [
     { label: 'Nama Produk', value: 'Pipa Hollow Galvanis KENCANA' },
-    { label: 'Bahan Material', value: 'Galvanis (Z12)' },
-    { label: 'SNI Bahan', value: 'SNI 07-2053-2006' },
-    { label: 'Bentuk Profil', value: 'Kotak (Persegi) & Persegi Panjang (Square & Rectangular Tube)' },
-    { label: 'Pilihan Ukuran', value: '15×35 | 35×35 | 20×40 | 40×60 | 20×20 | 40×40 mm' },
-    { label: 'Rentang Ketebalan', value: '(0.60 – 2.30) mm' },
-    { label: 'Panjang Standar', value: '6.000 mm (6,00 Meter per Batang)' },
+    { label: 'Bahan Material', value: 'Baja Berlapis Zinc (Galvanis)' },
+    { label: 'SNI Bahan', value: 'SNI Resmi Kencana' },
+    { label: 'Bentuk Profil', value: 'Kotak (Persegi) & Persegi Panjang (Pipa Kotak)' },
+    { label: 'Pilihan Ukuran', value: '15×35 | 20×40 | 40×60 mm & 20×20 | 35×35 | 40×40 mm' },
+    { label: 'Rentang Ketebalan', value: '0.60 – 2.30 mm' },
+    { label: 'Panjang Standar', value: '6 m' },
     { label: 'Radius Sudut (Corner)', value: 'Radius 1 mm (Presisi siku 90° sempurna)' },
     { label: 'Proteksi Sambungan Las', value: 'Ditutup lapisan zinc setara (Perlindungan sama di semua sisi)' },
     { label: 'Warna / Finishing', value: 'Netral (Silver Metallic Zinc Coating)' },

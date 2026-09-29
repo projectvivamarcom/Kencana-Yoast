@@ -57,7 +57,7 @@ export const useCeilingProduct = () => {
     { label: 'Lebar Efektif', value: '210 mm' },
     { label: 'Tinggi Gelombang', value: '10 mm' },
     { label: 'Panjang Maximum', value: '3 M' },
-    { label: 'Ketebalan', value: '(0.30 – 0.60) mm' }
+    { label: 'Ketebalan', value: '0.30 – 0.55 mm' }
   ]
 
   const specDetails: CeilingSpecDetail[] = [

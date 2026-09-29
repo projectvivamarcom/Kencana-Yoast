@@ -91,9 +91,9 @@ export const useKf620Product = () => {
   // Bottom 4-Column Key Metrics Bar matching Image 2 & WordPress spesifikasi-18
   const keyMetrics: RoofingMetric[] = [
     { label: 'Lebar Efektif', value: '620 mm' },
-    { label: 'Tinggi Gelombang', value: '54 mm' },
+    { label: 'Tinggi Gelombang', value: '55 mm' },
     { label: 'Panjang Standar', value: 'Custom' },
-    { label: 'Pilihan Tebal', value: '0.60 | 0.65 | 0.70 | 0.75 | 1.00 mm' }
+    { label: 'Pilihan Tebal', value: '0.75 mm' }
   ]
 
   // Compact 4-Row Specifications matching Image 2 Parameter box
@@ -117,9 +117,9 @@ export const useKf620Product = () => {
     { label: 'Bahan Baku', value: 'Baja Lapis Zinium / Galvanis High Tensile G550 SNI' },
     { label: 'SNI Material', value: 'SNI 4096:2007 / SNI 8399:2017' },
     { label: 'Lebar Efektif', value: '620 mm' },
-    { label: 'Tinggi Gelombang', value: '54 mm' },
-    { label: 'Panjang Lembaran', value: 'Custom sesuai bentang balok proyek (Maksimum 12.00 Meter)' },
-    { label: 'Pilihan Ketebalan', value: '0.60 mm | 0.65 mm | 0.70 mm | 0.75 mm | 1.00 mm' },
+    { label: 'Tinggi Gelombang', value: '55 mm' },
+    { label: 'Panjang Lembaran', value: 'Custom sesuai pesanan proyek' },
+    { label: 'Pilihan Ketebalan', value: '0.75 mm' },
     { label: 'Profil Permukaan', value: 'Motif Sirip Pengaku Embossed Connector Penahan Geser Beton' },
     { label: 'Efisiensi Cor', value: 'Mereduksi kubikasi cor beton hingga 18.31%' },
     { label: 'Aplikasi Proyek', value: 'Gedung bertingkat tinggi, pabrik, pergudangan berat, jembatan & mezanin' }

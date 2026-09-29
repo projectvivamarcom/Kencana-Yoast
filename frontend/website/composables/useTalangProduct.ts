@@ -50,7 +50,7 @@ export const useTalangProduct = () => {
 
   const keyMetrics: KeyMetric[] = [
     { label: 'Lebar Efektif', value: '90 mm' },
-    { label: 'Tinggi', value: '87 mm' },
+    { label: 'Tinggi', value: '83 mm' },
     { label: 'Panjang', value: '4 M' },
     { label: 'Ketebalan', value: '0.30 | 0.35 | 0.40 | 0.45 | 0.50 mm' }
   ]

@@ -40,10 +40,10 @@ export function usePintuRuanganProduct() {
   ]
 
   const keyMetrics = [
-    { label: 'Tebal Daun Pintu', value: '0.40 - 0.45 mm' },
-    { label: 'Tebal Kusen Pintu', value: '0.60 - 0.70 mm' },
+    { label: 'Dimensi Standar', value: '90 × 210 cm (Custom)' },
+    { label: 'Tebal Daun Pintu', value: '0.55 mm' },
     { label: 'Material Dasar', value: 'Baja Zinium G550' },
-    { label: 'Standar Mutu SNI', value: 'SNI 4096:2007' }
+    { label: 'Tebal Kusen Pintu', value: '0.60 - 0.70 mm' }
   ]
 
   const productData = {

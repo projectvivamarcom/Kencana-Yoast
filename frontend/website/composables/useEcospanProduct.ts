@@ -53,7 +53,6 @@ export const useEcospanProduct = () => {
     { label: 'Lebar Efektif', value: '750 mm (Ecospan 750) & 1.000 mm (Ecospan 1000)' },
     { label: 'Tinggi Gelombang', value: '25 mm' },
     { label: 'Ketebalan Lembaran', value: '0.25 mm – 0.50 mm (BMT / TCT)' },
-    { label: 'Kemiringan Minimum', value: '3° (Sudut Kemiringan Landai)' },
     { label: 'Kuat Tarik Baja', value: 'G550 (≥ 550 MPa, High Tensile Steel)' },
     { label: 'Aplikasi Khusus', value: 'Dapat Diproses Crimping Melengkung (Crimp Curved Roof)' },
     { label: 'Standar Mutu', value: 'SNI 4096:2007, SNI 8399:2017' }

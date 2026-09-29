@@ -53,7 +53,6 @@ export const useKr3Product = () => {
     { label: 'Lebar Efektif', value: '760 mm' },
     { label: 'Jumlah Rusuk', value: '3 Gelombang Trapesium dengan Garis Rusuk Tengah' },
     { label: 'Ketebalan Lembaran', value: '0.30 mm – 0.50 mm (BMT / TCT)' },
-    { label: 'Kemiringan Minimum', value: '3° (Sudut Landai)' },
     { label: 'Kuat Tarik Baja', value: 'G550 (≥ 550 MPa, High Tensile)' },
     { label: 'Standar Mutu', value: 'SNI 4096:2007, SNI 8399:2017' }
   ]

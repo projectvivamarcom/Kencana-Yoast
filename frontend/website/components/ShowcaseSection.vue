@@ -144,7 +144,7 @@ const testimonial = {
             preload="auto"
           >
             <source
-              src="/assets/img/vid/ROLL-ON-SITE-ROS-ELEVATOR-DI-KARAWANG.mp4"
+              src="/assets/img/vid/KOMPILASI ROS KENCANA.mp4"
               type="video/mp4"
             />
           </video>
@@ -154,14 +154,14 @@ const testimonial = {
         </div>
 
         <!-- Content -->
-        <div class="relative z-10 h-full flex items-end">
-          <div class="max-w-[1388px] w-full mx-auto px-4 sm:px-6 pb-6">
-            <div
-              class="border-2 border-white rounded-[28px] p-6 lg:p-7
-              bg-black/25 backdrop-blur-[2px]
-              flex flex-col lg:flex-row items-center justify-between
-              gap-5 lg:gap-8 shadow-2xl"
-            >
+        <div class="relative z-10 h-full flex items-end px-4 sm:px-6">
+          <div class="w-full max-w-[1480px] mx-auto pb-6">
+          <div
+            class="border-2 border-white rounded-[28px] p-6 lg:p-7
+            bg-black/25 backdrop-blur-[2px]
+            flex flex-col lg:flex-row items-center justify-between
+            gap-5 lg:gap-8 shadow-2xl"
+          >
               <!-- Text Left -->
               <div class="space-y-2.5 max-w-lg text-left">
                 <h2
@@ -182,7 +182,7 @@ const testimonial = {
 
                 <div class="pt-1">
                   <a
-                    href="https://www.youtube.com/watch?v=JKPQ9NDGy8Q"
+                    href="https://www.youtube.com/@kencanabajaringan"
                     target="_blank"
                     rel="noopener noreferrer"
                     class="inline-block px-6 py-2 rounded-full
@@ -197,14 +197,14 @@ const testimonial = {
 
               <!-- Machine & Crew Image -->
               <div
-                class="w-full lg:w-auto max-w-[300px]
+                class="w-full max-w-[300px] lg:max-w-[640px] lg:w-[45%] lg:h-[170px]
                 rounded-xl overflow-hidden shadow-2xl
                 shrink-0 border border-white/20"
               >
                 <img
-                  src="/images/general/mask-roll-on-site.png"
+                  src="/assets/img/home/fotovid.jpeg"
                   alt="Proyek Roll On Site Kencana"
-                  class="w-full h-auto object-cover rounded-xl"
+                  class="w-full h-auto lg:h-full object-cover rounded-xl"
                 />
               </div>
             </div>

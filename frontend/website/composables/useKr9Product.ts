@@ -40,7 +40,7 @@ export const useKr9Product = () => {
   // Key metrics 4-column bar (pure HTML code)
   const keyMetrics: RoofingMetric[] = [
     { label: 'Lebar Efektif', value: '680 mm' },
-    { label: 'Tinggi Gelombang', value: '18 mm' },
+    { label: 'Tinggi Gelombang', value: '25 mm' },
     { label: 'Tebal Standar', value: '0.25 – 0.50 mm' },
     { label: 'Bahan Material', value: 'Zinium G550' }
   ]
@@ -51,9 +51,8 @@ export const useKr9Product = () => {
     { label: 'Bahan Material', value: 'Baja Lapis Seng Aluminium Zinium SNI 4096:2007' },
     { label: 'Bentuk Profil', value: '9 Gelombang Trapesium Rapat Simetris' },
     { label: 'Lebar Efektif', value: '680 mm' },
-    { label: 'Tinggi Gelombang', value: '18 mm' },
+    { label: 'Tinggi Gelombang', value: '25 mm' },
     { label: 'Ketebalan Lembaran', value: '0.25 mm – 0.50 mm (BMT / TCT)' },
-    { label: 'Kemiringan Minimum', value: '5°' },
     { label: 'Kuat Tarik Baja', value: 'G550 (≥ 550 MPa, High Tensile)' },
     { label: 'Standar Mutu', value: 'SNI 4096:2007, SNI 8399:2017' }
   ]
@@ -132,7 +131,7 @@ export const useKr9Product = () => {
       name: 'KR-9 (680)',
       code: 'KR-9-680',
       lebarEfektif: '680 mm',
-      tinggiGelombang: '18 mm',
+      tinggiGelombang: '25 mm',
       aplikasi:
         'Atap hunian perumahan, ruko, garasi carport, shelter fasilitas umum, dan kanopi minimalis modern.'
     },
