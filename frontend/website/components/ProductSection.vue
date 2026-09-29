@@ -10,6 +10,7 @@ export interface FeaturedProduct {
   link: string
   category: 'dekoratif' | 'roofing-walling' | 'struktural' | 'pendukung'
   categoryName: string
+  imageClass?: string
 }
 
 const categories = [
@@ -30,7 +31,8 @@ const products: FeaturedProduct[] = [
     image: '/assets/img/pintu-ruangan-hd.png',
     link: '/detail-produk-dekoratif-pintu-ruangan/',
     category: 'dekoratif',
-    categoryName: 'Dekoratif'
+    categoryName: 'Dekoratif',
+    imageClass: 'max-h-[82%] max-w-[65%]'
   },
   {
     id: '2',
@@ -39,7 +41,8 @@ const products: FeaturedProduct[] = [
     image: '/assets/img/pintu-kamar-mandi-hd.png',
     link: '/produk-sub-page-dekoratif-pintu-km/',
     category: 'dekoratif',
-    categoryName: 'Dekoratif'
+    categoryName: 'Dekoratif',
+    imageClass: 'max-h-[82%] max-w-[65%]'
   },
   {
     id: '3',
@@ -48,16 +51,18 @@ const products: FeaturedProduct[] = [
     image: '/assets/img/home/ceiling.png',
     link: '/produk-sub-page-dekoratif-ceilling',
     category: 'dekoratif',
-    categoryName: 'Dekoratif'
+    categoryName: 'Dekoratif',
+    imageClass: 'max-h-[80%] max-w-[70%]'
   },
   {
     id: '4',
     title: 'Atap',
     subtitle: 'uPVC Kencana',
-    image: '/assets/img/home/upvc.png',
+    image: '/assets/img/home/upvc-clean.png',
     link: '/detail-produk-roofingwailing-atap-upvc',
     category: 'roofing-walling',
-    categoryName: 'Roofing & Walling'
+    categoryName: 'Roofing & Walling',
+    imageClass: 'w-[90%] sm:w-[94%] max-h-[75%]'
   },
   {
     id: '5',
@@ -66,43 +71,48 @@ const products: FeaturedProduct[] = [
     image: '/assets/img/home/atap.png',
     link: '/produk-roofing-wailling-atap',
     category: 'roofing-walling',
-    categoryName: 'Roofing & Walling'
+    categoryName: 'Roofing & Walling',
+    imageClass: 'max-h-[84%] max-w-[80%]'
   },
   {
     id: '6',
     title: 'Genteng',
     subtitle: 'Metal Pasir & Polos',
-    image: '/assets/img/home/genteng.png',
+    image: '/assets/img/home/genteng-clean.png',
     link: '/products?cat=genteng',
     category: 'roofing-walling',
-    categoryName: 'Roofing & Walling'
+    categoryName: 'Roofing & Walling',
+    imageClass: 'w-[88%] sm:w-[92%] max-h-[75%]'
   },
   {
     id: '7',
     title: 'Rangka Atap',
     subtitle: 'Truss Baja Ringan SNI',
-    image: '/assets/img/home/rangkaatap.png',
+    image: '/assets/img/home/rangkaatap-clean.png',
     link: '/produk-struktural-2',
     category: 'struktural',
-    categoryName: 'Struktural'
+    categoryName: 'Struktural',
+    imageClass: 'max-h-[80%] max-w-[82%]'
   },
   {
     id: '8',
     title: 'Rangka',
     subtitle: 'Plafon & Partisi',
-    image: '/assets/img/rangka-transparent.png',
+    image: '/assets/img/home/rangka-clean.png',
     link: '/products?cat=rangka-plafon',
     category: 'struktural',
-    categoryName: 'Struktural'
+    categoryName: 'Struktural',
+    imageClass: 'max-h-[82%] max-w-[80%]'
   },
   {
     id: '9',
     title: 'Struktural',
     subtitle: 'Decking / Floordeck',
-    image: '/assets/img/decking-transparent.png',
+    image: '/assets/img/home/decking-clean.png',
     link: '/products?cat=struktural-decking',
     category: 'struktural',
-    categoryName: 'Struktural'
+    categoryName: 'Struktural',
+    imageClass: 'w-[88%] sm:w-[92%] max-h-[75%]'
   },
   {
     id: '10',
@@ -111,16 +121,18 @@ const products: FeaturedProduct[] = [
     image: '/assets/struktural/card-clean-kanalum.png',
     link: '/detail-produk-struktural-baja-berat-kanalum',
     category: 'struktural',
-    categoryName: 'Struktural'
+    categoryName: 'Struktural',
+    imageClass: 'w-[88%] sm:w-[92%] max-h-[75%]'
   },
   {
     id: '11',
     title: 'Produk',
     subtitle: 'Pendukung & Insulasi',
-    image: '/assets/img/produk-pendukung-transparent.png',
+    image: '/assets/img/home/pendukung-clean.png',
     link: '/products?cat=insulasi',
     category: 'pendukung',
-    categoryName: 'Pendukung'
+    categoryName: 'Pendukung',
+    imageClass: 'max-h-[82%] max-w-[80%]'
   }
 ]
 
@@ -185,18 +197,21 @@ const getCategoryCount = (catId: string) => {
           class="group flex flex-col bg-white border border-slate-200/90 hover:border-red-600 hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 rounded-2xl overflow-hidden relative"
         >
           <!-- Product Image Box: Non-cutting container with ample breathing room -->
-          <div class="w-full h-64 sm:h-72 flex items-center justify-center p-6 bg-gradient-to-b from-slate-50/70 to-white relative overflow-hidden group-hover:from-red-50/30 group-hover:to-white transition-colors">
+          <div class="w-full h-64 sm:h-72 flex items-center justify-center p-5 sm:p-6 bg-gradient-to-b from-slate-50/70 to-white relative overflow-hidden group-hover:from-red-50/30 group-hover:to-white transition-colors">
             <!-- Category Badge at Top Left -->
             <span class="absolute top-3.5 left-3.5 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider rounded-lg bg-white/95 backdrop-blur-xs text-slate-600 border border-slate-200/80 shadow-2xs group-hover:border-red-200 group-hover:text-red-600 transition-colors z-10">
               {{ p.categoryName }}
             </span>
 
-            <!-- Image: max-h-[82%] and max-w-[82%] guarantee it NEVER touches the edges even when scaled -->
+            <!-- Image: Proportional sizing per product shape -->
             <img 
               :src="p.image" 
               :alt="`${p.title} ${p.subtitle}`"
               loading="lazy"
-              class="max-h-[82%] max-w-[82%] object-contain drop-shadow-md transform group-hover:scale-106 transition-transform duration-300 pointer-events-none select-none"
+              :class="[
+                p.imageClass || 'max-h-[82%] max-w-[82%]',
+                'object-contain drop-shadow-md transform group-hover:scale-106 transition-transform duration-300 pointer-events-none select-none'
+              ]"
             />
           </div>
 
