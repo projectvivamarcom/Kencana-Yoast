@@ -129,14 +129,11 @@ const initOrUpdateMap = () => {
     mapInstance = L.map(mapElement.value, {
       center: [lat, lng],
       zoom: 14,
-      zoomControl: true,
-      scrollWheelZoom: true
+      zoomControl: true
     })
 
-    // OpenStreetMap standard tile layer (100% free, no API key required)
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
-      maxZoom: 19
+      attribution: '&copy; OpenStreetMap contributors'
     }).addTo(mapInstance)
 
     markerInstance = L.marker([lat, lng], {
@@ -157,7 +154,7 @@ const initOrUpdateMap = () => {
     markerInstance.on('dragend', (e: any) => {
       const pos = e.target.getLatLng()
       form.value.latitude = Number(pos.lat.toFixed(7))
-      form.value.longitude = Number(pos.lng.toFixed(7))
+      form.value.longitude = Number(pos.latlng ? pos.latlng.lng.toFixed(7) : pos.lng.toFixed(7))
     })
   } else {
     mapInstance.setView([lat, lng], mapInstance.getZoom() || 14)
@@ -167,11 +164,9 @@ const initOrUpdateMap = () => {
     }
   }
 
-  nextTick(() => {
-    setTimeout(() => {
-      mapInstance?.invalidateSize()
-    }, 150)
-  })
+  setTimeout(() => {
+    mapInstance?.invalidateSize()
+  }, 200)
 }
 
 // Watchers
@@ -218,6 +213,10 @@ watch(
           notes: ''
         }
       }
+
+      nextTick(() => {
+        initOrUpdateMap()
+      })
     } else {
       if (mapInstance) {
         mapInstance.remove()
@@ -233,10 +232,7 @@ watch(
   (tab) => {
     if (tab === 'location') {
       nextTick(() => {
-        setTimeout(() => {
-          initOrUpdateMap()
-          mapInstance?.invalidateSize()
-        }, 100)
+        initOrUpdateMap()
       })
     }
   }
@@ -886,3 +882,4 @@ const handleSave = () => {
   border-radius: 12px;
 }
 </style>
+
