@@ -90,37 +90,37 @@ export const useEndStopProduct = () => {
 
   // Bottom 4-Column Key Metrics Bar matching Image 2 & WordPress spesifikasi-2-4
   const keyMetrics: RoofingMetric[] = [
-    { label: 'Lebar Efektif', value: '1000 mm' },
-    { label: 'Tinggi', value: '45 mm' },
-    { label: 'Panjang', value: 'Custom' },
-    { label: 'Ketebalan', value: '0.60 | 0.65 | 0.70 | 0.75 | 1.00 mm' }
+    { label: 'Lebar Efektif', value: '-' },
+    { label: 'Tinggi', value: '-' },
+    { label: 'Panjang', value: '4 m' },
+    { label: 'Ketebalan', value: '0.40 – 0.60 mm' }
   ]
 
   // Compact 4-Row Specifications matching Image 2 Parameter box
   const compactSpecs = [
     { label: 'Lapisan Pelindung', value: 'Zinium G550 Tahan Karat' },
     { label: 'Fungsi Utama', value: 'Penutup Ujung Gelombang Floordeck' },
-    { label: 'Kompatibilitas', value: 'Ecodeck 1000 & KF-620 Kencana' },
-    { label: 'Keunggulan Kerja', value: 'Mencegah Luberan Semen Cor & Hasil Rapi', isHighlight: true }
+    { label: 'Efisiensi', value: 'Penghematan beton ± 0.0235 m³/m²' },
+    { label: 'Keunggulan Kerja', value: 'Menahan luberan air beton cor & hasil rapi', isHighlight: true }
   ]
 
   const coreSpecs = [
     { label: 'Material', value: 'Zinium G550', sub: 'Tegangan leleh minimum 5500 kg/cm²' },
     { label: 'SNI Material', value: '4096:2007 & SNI 8399:2017' },
-    { label: 'Tinggi Penutup', value: '45 mm & 54 mm' },
-    { label: 'Lapisan Pelindung', value: 'Zinc – Aluminium' }
+    { label: 'Panjang', value: '4 m' },
+    { label: 'Ketebalan', value: '0.40 – 0.60 mm' }
   ]
 
   const specDetails: RoofingSpecDetail[] = [
     { label: 'Nama Produk', value: 'End Stop Floordeck KENCANA' },
-    { label: 'Kategori Produk', value: 'Struktural / Struktural Decking / Endstop Profil' },
+    { label: 'Kategori Produk', value: 'Struktural / Struktural Decking / End Stop Aksesoris Dek' },
     { label: 'Bahan Baku', value: 'Baja Lapis Zinium G550 Berkekuatan Tarik Tinggi' },
     { label: 'SNI Material', value: 'SNI 4096:2007 / SNI 8399:2017' },
-    { label: 'Pilihan Tinggi Profil', value: '45 mm (Ecodeck 1000) & 54 mm (KF-620)' },
-    { label: 'Pilihan Lebar', value: '1000 mm & 620 mm (Custom)' },
-    { label: 'Pilihan Ketebalan', value: '0.60 mm | 0.65 mm | 0.70 mm | 0.75 mm | 1.00 mm' },
-    { label: 'Fungsi Aplikasi', value: 'Penyekat tepi batas cor pelat floordeck pada balok' },
-    { label: 'Sifat Material', value: 'Tahan korosi, kaku, presisi lekuk 90°, tidak berkarat' }
+    { label: 'Panjang Standar', value: '4 Meter' },
+    { label: 'Pilihan Ketebalan', value: '0.40 – 0.60 mm' },
+    { label: 'Fungsi Aplikasi', value: 'Menahan luberan air beton cor dan menghasilkan beton yang lebih rapi' },
+    { label: 'Penghematan Beton', value: '± 0.0235 m³ / 1 m²' },
+    { label: 'Sifat Material', value: 'Tahan korosi, kaku, presisi lekuk, tidak berkarat' }
   ]
 
   // 8 pure-code Features matching Gambar 2

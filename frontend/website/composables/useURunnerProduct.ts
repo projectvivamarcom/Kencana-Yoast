@@ -91,17 +91,17 @@ export const useURunnerProduct = () => {
 
   // Bottom 4-Column Key Metrics Bar matching Image 2
   const keyMetrics: RoofingMetric[] = [
-    { label: 'Lebar Efektif', value: '75 × 31 mm' },
-    { label: 'Tinggi Sayap', value: '31 mm' },
-    { label: 'Ketebalan', value: '0.35 | 0.40 | 0.45 | 0.50 mm' },
-    { label: 'Panjang Standar', value: '3.00 Meter' }
+    { label: 'Tinggi Profil', value: '75 mm' },
+    { label: 'Lebar', value: '31 mm' },
+    { label: 'Ketebalan', value: '0.35 – 0.50 mm' },
+    { label: 'Panjang Standar', value: '3 m' }
   ]
 
   // Compact 4-Row Specifications matching Image 2 Parameter box
   const compactSpecs = [
     { label: 'Lapisan Pelindung', value: 'Zinc – Aluminium (55% Al, 43.5% Zn, 1.5% Si)' },
     { label: 'Dimensi Web x Flange', value: '75 mm x 31 mm' },
-    { label: 'Panjang Maksimum', value: '3.00 Meter (*>3 M dapat kustom)' },
+    { label: 'Panjang Maksimum', value: '3 m' },
     { label: 'Pasangan Sistem', value: 'Dudukan Tiang Metal Stud Kencana', isHighlight: true }
   ]
 
@@ -109,7 +109,7 @@ export const useURunnerProduct = () => {
   const coreSpecs = [
     { label: 'Material', value: 'Zinium G550', sub: 'Tegangan leleh minimum 5500 kg/cm²' },
     { label: 'SNI Material', value: '4096:2007' },
-    { label: 'Panjang Standar', value: '3 Meter' },
+    { label: 'Panjang Standar', value: '3 m' },
     { label: 'Lapisan Pelindung', value: 'Zinc – Aluminium' }
   ]
 
@@ -120,9 +120,10 @@ export const useURunnerProduct = () => {
     { label: 'Bahan Baku', value: 'Baja Lapis Zinium G550 Berkekuatan Tarik Tinggi' },
     { label: 'SNI Material', value: 'SNI 4096:2007 / SNI 8399:2017' },
     { label: 'Lapisan Pelindung', value: 'Aluminium-Zinc (55% Al, 43.5% Zn, 1.5% Si)' },
-    { label: 'Dimensi Web x Flange', value: '75 mm x 31 mm' },
-    { label: 'Panjang Standar', value: '3.00 Meter (Custom potongan tersedia)' },
-    { label: 'Pilihan Ketebalan', value: '0.35 mm | 0.40 mm | 0.45 mm | 0.50 mm (#TidakTipuTipu)' },
+    { label: 'Tinggi Profil', value: '75 mm' },
+    { label: 'Lebar', value: '31 mm' },
+    { label: 'Panjang Standar', value: '3 m' },
+    { label: 'Pilihan Ketebalan', value: '0.35 – 0.50 mm (#TidakTipuTipu)' },
     { label: 'Bentuk Penampang', value: 'Kanal U Terbuka Presisi Tanpa Lipatan Bibir Dalam' },
     { label: 'Pasangan Sistem', value: 'Kompatibel presisi sebagai bantalan Metal Stud Kencana 73x26 mm' },
     { label: 'Kompatibilitas Penutup', value: 'Papan Gypsum, Kalsiboard / GRC Board, Multipleks, PVC Cladding' },

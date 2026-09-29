@@ -182,22 +182,22 @@ export const useLouvreProduct = () => {
     { id: 'Instalasi', label: 'Instalasi' }
   ]
 
-  // Pure HTML/Vue data transformed from raster spek-louvre.png
+  // Pure HTML/Vue data matching 2026 catalog
   const keyMetrics: LouvreMetric[] = [
     {
-      label: 'Lebar Max / Kolom',
-      value: '1,5 M',
-      unit: 'M',
-      sublabel: 'Lebar maksimum per kolom'
+      label: 'Lebar',
+      value: '150 cm',
+      unit: '',
+      sublabel: 'Lebar dimensi standar'
     },
     {
-      label: 'Tinggi Max / Kolom',
-      value: '2,5 M',
-      unit: 'M',
-      sublabel: 'Tinggi maksimum per kolom'
+      label: 'Tinggi',
+      value: '250 cm',
+      unit: '',
+      sublabel: 'Tinggi dimensi standar'
     },
     {
-      label: 'Panjang',
+      label: 'Dimensi',
       value: 'Custom',
       unit: '',
       sublabel: 'Disesuaikan dengan pesanan'
@@ -205,7 +205,7 @@ export const useLouvreProduct = () => {
     {
       label: 'Ketebalan',
       value: '0.35 – 0.50 mm',
-      unit: 'mm',
+      unit: '',
       sublabel: 'Ketebalan profil baja ringan'
     }
   ]

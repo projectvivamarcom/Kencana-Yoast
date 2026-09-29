@@ -39,21 +39,21 @@ export const useTrimlockProduct = () => {
 
   // Key metrics 4-column bar (pure HTML code)
   const keyMetrics: RoofingMetric[] = [
-    { label: 'Lebar Efektif', value: '650 mm' },
-    { label: 'Tinggi Gelombang', value: '38 mm' },
-    { label: 'Tebal Standar', value: '0.35 – 0.60 mm' },
+    { label: 'Lebar Efektif', value: '760 mm' },
+    { label: 'Tinggi Gelombang', value: '30 mm' },
+    { label: 'Tebal Standar', value: '0.25 – 0.50 mm' },
     { label: 'Bahan Material', value: 'Zinium G550' }
   ]
 
   // Parameter specifications (pure HTML table)
   const specDetails: RoofingSpecDetail[] = [
-    { label: 'Nama Produk', value: 'Trimlock KENCANA' },
+    { label: 'Nama Produk', value: 'Trimlock 760 KENCANA' },
     { label: 'Bahan Material', value: 'Baja Lapis Seng Aluminium Zinium SNI 4096:2007' },
     { label: 'Tipe Sambungan', value: 'Boltless Concealed Fixing (Klip Tersembunyi)' },
-    { label: 'Lebar Efektif', value: '650 mm' },
-    { label: 'Tinggi Gelombang', value: '38 mm (High Rib Drainase)' },
-    { label: 'Ketebalan Lembaran', value: '0.35 mm – 0.60 mm (BMT / TCT)' },
-    { label: 'Kemiringan Minimum', value: '2° (Sudut Kemiringan Sangat Landai)' },
+    { label: 'Lebar Efektif', value: '760 mm' },
+    { label: 'Tinggi Gelombang', value: '30 mm' },
+    { label: 'Ketebalan Lembaran', value: '0.25 mm – 0.50 mm (BMT / TCT)' },
+    { label: 'Panjang Lembaran', value: 'Sesuai pesanan, di atas 14 m bisa ROS' },
     { label: 'Kuat Tarik Baja', value: 'G550 (≥ 550 MPa, High Tensile)' },
     { label: 'Standar Mutu', value: 'SNI 4096:2007, SNI 8399:2017' }
   ]
@@ -71,10 +71,10 @@ export const useTrimlockProduct = () => {
     },
     {
       id: 'showcase-2',
-      badge: 'Rusuk Tinggi 38 mm',
-      title: 'Kapasitas Drainase & Sudut Sangat Landai',
+      badge: 'Rusuk Tinggi 30 mm',
+      title: 'Kapasitas Drainase & Profil Presisi',
       description:
-        'Ketinggian rusuk 38 mm mampu mengalirkan volume air hujan berkapasitas besar dan dapat dipasang pada atap bentang lebar dengan sudut kemiringan hingga 2 derajat.',
+        'Ketinggian rusuk 30 mm dengan sistem baut tersembunyi mampu mengalirkan volume air hujan secara optimal untuk bangunan bentang lebar.',
       image: '/assets/roofing-walling/atap/spek-trimlock.png',
       imageAlt: 'Gambar Teknis Profil Trimlock Kencana'
     }
@@ -98,9 +98,9 @@ export const useTrimlockProduct = () => {
     },
     {
       id: 'feat-3',
-      title: 'Sudut Sangat Landai (Hingga 2°)',
+      title: 'Profil Rusuk 30 mm',
       description:
-        'Desain alur rusuk tinggi 38 mm mampu menampung limpasan air deras pada atap bangunan bentang panjang dengan sudut kemiringan sangat landai.',
+        'Desain alur rusuk tinggi 30 mm dengan lebar efektif 760 mm mampu mengalirkan limpasan air secara optimal.',
       iconName: 'SlidersHorizontal'
     },
     {
@@ -129,12 +129,12 @@ export const useTrimlockProduct = () => {
   // Modular types list
   const typesList: RoofingTypeItem[] = [
     {
-      name: 'Trimlock 650',
-      code: 'TRIMLOCK-650',
-      lebarEfektif: '650 mm',
-      tinggiGelombang: '38 mm',
+      name: 'Trimlock 760',
+      code: 'TRIMLOCK-760',
+      lebarEfektif: '760 mm',
+      tinggiGelombang: '30 mm',
       aplikasi:
-        'Bangunan industri bentang lebar, pabrik manufaktur, gudang logistik, dan fasilitas komersial bersudut kemiringan landai.'
+        'Bangunan industri bentang lebar, pabrik manufaktur, gudang logistik, dan fasilitas komersial.'
     }
   ]
 
@@ -233,7 +233,7 @@ export const useTrimlockProduct = () => {
     introBadge: 'KENCANA Concealed Boltless Series',
     introHeading: 'Atap Boltless Sistem Klip Tersembunyi Bebas Pelubangan Baut untuk Perlindungan Maksimal',
     introDescription:
-      'Trimlock hadir sebagai solusi atap baja ringan modern dengan sistem penguncian tersembunyi (concealed fixing) tanpa pelubangan sekrup tembus pada lembaran. Dilengkapi rusuk gelombang tinggi 38 mm, Trimlock memberikan kapasitas drainase air hujan optimal dan dapat diaplikasikan pada atap sudut kemiringan sangat landai hingga 2 derajat.',
+      'Trimlock 760 hadir sebagai solusi atap baja ringan modern dengan sistem penguncian tersembunyi (concealed fixing) tanpa pelubangan sekrup tembus pada lembaran. Dilengkapi rusuk gelombang tinggi 30 mm dan lebar efektif 760 mm, Trimlock memberikan kapasitas drainase air hujan optimal untuk bangunan bentang lebar.',
     sideImage: '/assets/roofing-walling/atap/trimlock.png',
     technicalBannerBg: '/assets/img/produk/hero-banner.webp',
     technicalBannerText:

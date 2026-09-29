@@ -41,7 +41,7 @@ export const useGentengRockyProduct = () => {
   const keyMetrics: RoofingMetric[] = [
     { label: 'Lebar Efektif', value: '800 mm' },
     { label: 'Finishing Khusus', value: 'Pasir Batu Alam' },
-    { label: 'Tebal Standar', value: '0.25 – 0.50 mm' },
+    { label: 'Tebal Standar', value: '0.25 – 0.40 mm' },
     { label: 'Bahan Material', value: 'Zinium AZ100 SNI' }
   ]
 
@@ -54,9 +54,8 @@ export const useGentengRockyProduct = () => {
     { label: 'Lebar Efektif', value: '800 mm' },
     { label: 'Tinggi Gelombang', value: '15 – 25 mm' },
     { label: 'Ukuran Daun', value: '1 Susun (385 x 800 mm) / 2 Susun (770 x 800 mm)' },
-    { label: 'Ketebalan Standar', value: '0.25 | 0.30 | 0.35 | 0.40 | 0.50 mm' },
+    { label: 'Ketebalan Standar', value: '0.25 – 0.40 mm' },
     { label: 'Jarak Reng Rekomendasi', value: '385 mm' },
-    { label: 'Sudut Kemiringan Atap', value: '15° – 60°' },
     { label: 'Fitur Isolasi', value: 'Meredam Bising Suara Hujan & Mengurangi Rambatan Panas' },
     { label: 'Sertifikasi & Standar Mutu', value: 'SNI 4096:2007, BjLAS AZ100 Resmi Kencana' }
   ]

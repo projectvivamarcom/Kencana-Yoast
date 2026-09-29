@@ -53,8 +53,8 @@ export const useCnpBajaHitamProduct = () => {
     { label: 'Bahan Baku', value: 'Baja Karbon Struktural (Mild Steel) Berkekuatan Tinggi Standar SNI' },
     { label: 'Bentuk Penampang', value: 'Kanal C Lip Channel dengan Lekukan Bibir Pengaku' },
     { label: 'Panjang Standar', value: '6.00 Meter' },
-    { label: 'Varian Dimensi', value: 'C100 (100x50 mm), C125 (125x50 mm), C150 (150x50/65 mm), C200 (200x75 mm)' },
-    { label: 'Pilihan Ketebalan', value: '1.20 | 1.60 | 2.00 | 2.30 | 3.20 mm (#TidakTipuTipu)' },
+    { label: 'Varian Dimensi', value: 'C 100 x 50 mm, C 125 x 50 mm, C 150 x 50 mm' },
+    { label: 'Pilihan Ketebalan', value: '1.75 | 1.80 | 2.00 | 2.20 | 2.25 | 2.30 | 2.50 mm' },
     { label: 'Fitur Khusus', value: 'Tersedia lubang support/trekstang pabrikasi presisi untuk kemudahan instalasi baut' },
     { label: 'Karakteristik', value: 'Daya dukung beban aksial & lentur sangat tinggi, mudah dilas & disambung baut' },
     { label: 'Aplikasi Utama', value: 'Gording atap bentang lebar, dinding pembungkus (cladding), balok sekunder, tiang kanopi' }

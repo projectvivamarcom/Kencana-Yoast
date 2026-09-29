@@ -1,7 +1,7 @@
 import fs from 'fs';
 import * as pdfjsLib from 'pdfjs-dist/build/pdf.js';
 
-const data = new Uint8Array(fs.readFileSync('public/docs/KatalogKencana.pdf'));
+const data = new Uint8Array(fs.readFileSync('public/docs/KATALOG KENCANA 2026_compressed.pdf'));
 
 async function parsePdf() {
   const loadingTask = pdfjsLib.getDocument({ data });
