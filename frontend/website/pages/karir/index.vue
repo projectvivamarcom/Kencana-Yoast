@@ -117,7 +117,9 @@ const visiblePageNumbers = computed(() => {
 const goToPage = (page: number) => {
   if (page < 1 || page > totalPages.value) return
   currentPage.value = page
-  const el = document.getElementById('posisi-terbuka')
+  // Scroll ke awal daftar kartu (bukan ke judul section), supaya di HP
+  // pengguna tidak tertahan di filter yang tinggi
+  const el = document.getElementById('daftar-lowongan')
   if (el) {
     el.scrollIntoView({ behavior: 'smooth', block: 'start' })
   }
@@ -321,30 +323,32 @@ useSeoMeta({
 </script>
 
 <template>
-  <div class="min-h-screen bg-slate-50 font-sans text-slate-800 antialiased selection:bg-red-500 selection:text-white">
+  <div class="min-h-dvh overflow-x-clip bg-slate-50 font-sans text-slate-800 antialiased selection:bg-red-500 selection:text-white">
     <!-- 1. HERO BANNER SECTION (Corporate Profile Polish) -->
-    <section class="relative w-full aspect-[1.53] min-h-[480px] sm:min-h-[580px] md:min-h-[680px] lg:min-h-[800px] xl:min-h-[920px] 2xl:min-h-[1100px] max-h-[1259px] bg-neutral-900 overflow-hidden group/hero animate-hero-down flex flex-col justify-center">
+    <!-- Mobile: tinggi mengikuti isi (aspect-auto). Rasio 1.53 hanya dipakai mulai sm ke atas. -->
+    <section class="relative w-full aspect-auto min-h-[560px] sm:aspect-[1.53] sm:min-h-[580px] md:min-h-[680px] lg:min-h-[800px] xl:min-h-[920px] 2xl:min-h-[1100px] max-h-[1259px] bg-neutral-900 overflow-hidden group/hero animate-hero-down flex flex-col justify-center">
       <!-- High-res Corporate Graphic Background -->
       <img 
         src="/assets/img/karir-hero-bg.png" 
         alt="Kencana Karir Hero" 
-        class="absolute inset-0 w-full h-full object-cover object-center aspect-[1.53] pointer-events-none select-none transition-transform duration-700 ease-out"
+        class="absolute inset-0 w-full h-full object-cover object-center pointer-events-none select-none transition-transform duration-700 ease-out"
       />
       <!-- Figma Standard Overlay #00000066 -->
       <div class="absolute inset-0 bg-[#00000066]" aria-hidden="true"></div>
 
       <!-- Hero Content Container -->
-      <div class="relative z-10 max-w-[1280px] w-full mx-auto px-6 sm:px-10 lg:px-16 pt-20 sm:pt-24 pb-16 animate-hero-content-down">
-        <div class="max-w-3xl space-y-6">
+      <div class="relative z-10 max-w-[1280px] w-full mx-auto px-5 sm:px-10 lg:px-16 pt-24 pb-20 sm:pt-24 sm:pb-16 animate-hero-content-down">
+        <div class="max-w-3xl space-y-5 sm:space-y-6">
           <!-- Corporate Badge -->
-          <div class="inline-flex items-center space-x-2.5 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-xs font-semibold tracking-wider text-red-300 uppercase shadow-inner">
-            <span class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span>
-            <span>Portal Karir & Talenta — PT Kencana Maju Bersama</span>
+          <div class="inline-flex items-center space-x-2.5 px-3.5 sm:px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-[10px] sm:text-xs font-semibold tracking-wider text-red-300 uppercase shadow-inner">
+            <span class="w-2 h-2 rounded-full bg-red-500 animate-pulse shrink-0"></span>
+            <span class="sm:hidden">Portal Karir KENCANA</span>
+            <span class="hidden sm:inline">Portal Karir & Talenta — PT Kencana Maju Bersama</span>
           </div>
 
           <!-- Main Corporate Headline -->
-          <div class="space-y-2">
-            <h1 class="text-3xl sm:text-5xl lg:text-6xl font-normal text-white tracking-normal leading-[1.25]">
+          <div class="space-y-3 sm:space-y-2">
+            <h1 class="text-[28px] sm:text-5xl lg:text-6xl font-normal text-white tracking-normal leading-[1.25]">
               Membangun Masa Depan Gemilang Bersama <span class="font-normal text-white">KENCANA</span>
             </h1>
             <p class="text-base sm:text-xl lg:text-2xl font-light text-slate-200 leading-relaxed">
@@ -358,10 +362,10 @@ useSeoMeta({
           </p>
 
           <!-- Call to Action Buttons -->
-          <div class="flex flex-wrap items-center gap-4 pt-2">
+          <div class="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-3 sm:gap-4 pt-2">
             <a 
               href="#posisi-terbuka"
-              class="inline-flex items-center space-x-2.5 px-7 py-3.5 rounded-xl font-bold text-sm text-white shadow-xl hover:shadow-red-600/30 transition-all duration-300 hover:scale-[1.02]"
+              class="inline-flex w-full sm:w-auto items-center justify-center space-x-2.5 px-7 py-3.5 rounded-xl font-bold text-sm text-white shadow-xl hover:shadow-red-600/30 transition-all duration-300 hover:scale-[1.02]"
               style="background: linear-gradient(135deg, #FF2E2E 0%, #C60505 100%);"
             >
               <span>Lihat Lowongan Terbuka</span>
@@ -370,7 +374,7 @@ useSeoMeta({
 
             <a 
               href="#alur-rekrutmen"
-              class="inline-flex items-center space-x-2 px-6 py-3.5 rounded-xl font-semibold text-sm text-white/90 bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/20 transition-all duration-300 hover:text-white"
+              class="inline-flex w-full sm:w-auto items-center justify-center space-x-2 px-6 py-3.5 rounded-xl font-semibold text-sm text-white/90 bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/20 transition-all duration-300 hover:text-white"
             >
               <span>Lihat Alur Rekrutmen</span>
             </a>
@@ -380,10 +384,10 @@ useSeoMeta({
     </section>
 
     <!-- 2. QUICK CORPORATE STATS STRIP (With Animated Counters) -->
-    <section ref="statsSectionRef" class="relative z-20 -mt-10 sm:-mt-14 max-w-[1246px] mx-auto px-5 sm:px-8 lg:px-10">
-      <div class="bg-white rounded-2xl shadow-xl border border-slate-200/80 p-6 sm:p-8 grid grid-cols-2 md:grid-cols-4 gap-6 sm:gap-8 divide-y md:divide-y-0 md:divide-x divide-slate-100">
+    <section ref="statsSectionRef" class="relative z-20 -mt-10 sm:-mt-14 max-w-[1246px] mx-auto px-4 sm:px-8 lg:px-10">
+      <div class="bg-white rounded-2xl shadow-xl border border-slate-200/80 p-5 sm:p-8 grid grid-cols-2 md:grid-cols-4 gap-x-4 gap-y-6 sm:gap-8">
         <!-- Stat 1: Tahun Pengalaman -->
-        <div class="flex flex-col items-center text-center px-3 pt-4 md:pt-0">
+        <div class="flex flex-col items-center text-center px-1 sm:px-3">
           <div class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight flex items-baseline">
             <span>{{ countYears }}</span><span class="text-red-600">+</span>
           </div>
@@ -392,7 +396,7 @@ useSeoMeta({
         </div>
 
         <!-- Stat 2: Titik Cabang Distribusi -->
-        <div class="flex flex-col items-center text-center px-3 pt-4 md:pt-0">
+        <div class="flex flex-col items-center text-center px-1 sm:px-3 md:border-l md:border-slate-100">
           <div class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight flex items-baseline">
             <span>{{ countBranches }}</span><span class="text-red-600">+</span>
           </div>
@@ -401,7 +405,7 @@ useSeoMeta({
         </div>
 
         <!-- Stat 3: Standar SNI & AZ100 -->
-        <div class="flex flex-col items-center text-center px-3 pt-4 md:pt-0">
+        <div class="flex flex-col items-center text-center px-1 sm:px-3 pt-5 border-t border-slate-100 md:pt-0 md:border-t-0 md:border-l">
           <div class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight flex items-baseline">
             <span>{{ countSni }}</span><span class="text-red-600">%</span>
           </div>
@@ -410,7 +414,7 @@ useSeoMeta({
         </div>
 
         <!-- Stat 4: Insan Kencana (1000++) -->
-        <div class="flex flex-col items-center text-center px-3 pt-4 md:pt-0">
+        <div class="flex flex-col items-center text-center px-1 sm:px-3 pt-5 border-t border-slate-100 md:pt-0 md:border-t-0 md:border-l">
           <div class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight flex items-baseline">
             <span>{{ countEmployees }}</span><span class="text-red-600">++</span>
           </div>
@@ -421,10 +425,10 @@ useSeoMeta({
     </section>
 
     <!-- MAIN CONTENT WRAPPER -->
-    <div class="max-w-[1280px] mx-auto px-6 sm:px-10 lg:px-16 py-16 sm:py-24 space-y-20 sm:space-y-28">
+    <div class="max-w-[1280px] mx-auto px-5 sm:px-10 lg:px-16 py-12 sm:py-24 space-y-14 sm:space-y-28">
 
       <!-- 3. SECTION: ALUR REKRUTMEN (Alternating Central Timeline) -->
-      <section id="alur-rekrutmen" class="space-y-12 scroll-mt-24">
+      <section id="alur-rekrutmen" class="space-y-10 sm:space-y-12 scroll-mt-24">
         <!-- Section Header -->
         <div class="text-center max-w-3xl mx-auto space-y-3">
           <div class="inline-flex items-center space-x-2 text-xs font-bold uppercase tracking-widest text-red-600 bg-red-50 px-4 py-1.5 rounded-full border border-red-200 shadow-xs">
@@ -434,21 +438,22 @@ useSeoMeta({
           <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
             Bagaimana cara menjadi bagian dari kami
           </h2>
-          <p class="text-xs sm:text-base text-slate-600 leading-relaxed max-w-2xl mx-auto">
+          <p class="text-sm sm:text-base text-slate-600 leading-relaxed max-w-2xl mx-auto">
             Bergabung dengan <span class="font-bold text-red-600">KENCANA</span> dan temukan tempat untuk bertumbuh! Lihat proses aplikasi kami di bawah. Jika anda memiliki bakat yang kami butuhkan, kami akan segera menerima Anda!
           </p>
         </div>
 
         <!-- TIMELINE CONTAINER -->
-        <div class="relative max-w-4xl mx-auto px-4 sm:px-6">
-          <!-- Central Vertical Line (Desktop: exact center; Mobile: left-aligned at 32px) -->
-          <div class="absolute left-8 md:left-1/2 top-6 bottom-10 w-0.5 -translate-x-1/2 bg-slate-200 -z-0">
+        <!-- Tanpa padding horizontal: garis & node memakai acuan kiri yang sama (left-5 di mobile) -->
+        <div class="relative max-w-4xl mx-auto">
+          <!-- Central Vertical Line (Desktop: exact center; Mobile: left-aligned at 20px) -->
+          <div class="absolute left-5 md:left-1/2 top-6 bottom-10 w-0.5 -translate-x-1/2 bg-slate-200 -z-0">
             <!-- Animated Flowing Gradient Light Bar on the Track -->
             <div class="sticky top-1/2 -translate-y-1/2 w-1.5 h-28 -ml-0.5 bg-gradient-to-b from-transparent via-red-500 to-transparent rounded-full blur-[1px] animate-pulse"></div>
           </div>
 
           <!-- 9 Alternating Timeline Items -->
-          <div class="space-y-10 md:space-y-14 relative z-10">
+          <div class="space-y-6 md:space-y-14 relative z-10">
             <div 
               v-for="item in recruitmentTimeline" 
               :key="item.step"
@@ -459,26 +464,26 @@ useSeoMeta({
               <div class="hidden md:block md:w-1/2"></div>
 
               <!-- 2. CENTER ICON NODE ON THE VERTICAL LINE -->
-              <div class="absolute left-8 md:left-1/2 -translate-x-1/2 z-20 flex items-center justify-center">
+              <div class="absolute left-5 md:left-1/2 top-4 md:top-auto -translate-x-1/2 z-20 flex items-center justify-center">
                 <div class="relative flex items-center justify-center">
                   <!-- Subtle Ambient Ping Ring on Hover -->
                   <span class="absolute w-12 h-12 rounded-full bg-red-500/0 group-hover:bg-red-500/15 group-hover:animate-ping transition-all duration-300 pointer-events-none"></span>
                   
                   <!-- Circle Icon Node -->
-                  <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-white border-2 border-red-500 text-red-600 shadow-md flex items-center justify-center group-hover:scale-115 group-hover:bg-red-600 group-hover:text-white group-hover:border-red-600 group-hover:shadow-lg group-hover:shadow-red-500/25 transition-all duration-300">
-                    <component :is="item.icon" class="w-5 h-5 transition-transform duration-300 group-hover:rotate-6" />
+                  <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-white border-2 border-red-500 text-red-600 shadow-md flex items-center justify-center group-hover:scale-115 group-hover:bg-red-600 group-hover:text-white group-hover:border-red-600 group-hover:shadow-lg group-hover:shadow-red-500/25 transition-all duration-300">
+                    <component :is="item.icon" class="w-4 h-4 sm:w-5 sm:h-5 transition-transform duration-300 group-hover:rotate-6" />
                   </div>
                 </div>
               </div>
 
               <!-- 3. TIMELINE CARD CONTAINER (Alternating Left / Right) -->
               <div 
-                class="w-full pl-16 md:pl-0 md:w-1/2"
+                class="w-full pl-14 md:pl-0 md:w-1/2"
                 :class="item.side === 'left' ? 'md:pr-10' : 'md:pl-10'"
               >
                 <!-- Card Component -->
                 <div 
-                  class="relative bg-white rounded-2xl border border-slate-200/90 shadow-sm p-5 sm:p-6 transition-all duration-300 group-hover:-translate-y-1.5 group-hover:shadow-xl group-hover:border-red-400 overflow-hidden"
+                  class="relative bg-white rounded-2xl border border-slate-200/90 shadow-sm p-4 sm:p-6 transition-all duration-300 group-hover:-translate-y-1.5 group-hover:shadow-xl group-hover:border-red-400 overflow-hidden"
                   :class="item.step === 9 ? 'border-red-300 bg-gradient-to-br from-white via-red-50/20 to-white' : ''"
                 >
                   <!-- Top Hover Accent Line -->
@@ -486,8 +491,8 @@ useSeoMeta({
 
                   <div class="space-y-3">
                     <!-- Top Info Pill -->
-                    <div class="flex items-center justify-between">
-                      <div class="flex items-center space-x-2">
+                    <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5">
+                      <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
                         <span class="px-2 py-0.5 rounded text-[10px] font-extrabold uppercase tracking-wider bg-red-50 text-red-600 border border-red-200">
                           Tahap {{ item.stepNum }}
                         </span>
@@ -507,7 +512,7 @@ useSeoMeta({
                     </h3>
 
                     <!-- Step Description -->
-                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                    <p class="text-[13px] sm:text-sm text-slate-600 leading-relaxed">
                       {{ item.desc }}
                     </p>
 
@@ -521,7 +526,7 @@ useSeoMeta({
                       <button
                         type="button"
                         @click="toggleTip(item.step)"
-                        class="text-[11px] font-bold text-red-600 hover:text-red-700 flex items-center space-x-1 transition-colors cursor-pointer"
+                        class="py-1.5 -my-1.5 text-[11px] font-bold text-red-600 hover:text-red-700 flex items-center space-x-1 transition-colors cursor-pointer"
                       >
                         <span>{{ expandedTips.includes(item.step) ? 'Tutup Panduan' : 'Tips Sukses HR' }}</span>
                         <ChevronDown 
@@ -553,21 +558,21 @@ useSeoMeta({
         </div>
 
         <!-- Section Bottom CTA -->
-        <div class="text-center pt-6">
+        <div class="text-center pt-2 sm:pt-6">
           <a 
             href="#posisi-terbuka"
-            class="inline-flex items-center space-x-2 px-7 py-3.5 rounded-xl font-bold text-sm text-white shadow-lg hover:shadow-red-600/30 transition-all duration-300 hover:scale-[1.02]"
+            class="inline-flex w-full sm:w-auto items-center justify-center space-x-2 px-6 sm:px-7 py-3.5 rounded-xl font-bold text-sm text-white shadow-lg hover:shadow-red-600/30 transition-all duration-300 hover:scale-[1.02]"
             style="background: linear-gradient(135deg, #FF2E2E 0%, #C60505 100%);"
           >
             <span>Mulai Perjalanan Karir Anda Sekarang</span>
-            <ArrowRight class="w-4 h-4" />
+            <ArrowRight class="w-4 h-4 shrink-0" />
           </a>
         </div>
       </section>
 
       <!-- 4. SECTION: LOWONGAN PEKERJAAN TERBUKA (#posisi-terbuka) -->
-      <section id="posisi-terbuka" class="space-y-10 scroll-mt-28">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-slate-200 pb-6">
+      <section id="posisi-terbuka" class="space-y-8 sm:space-y-10 scroll-mt-28">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6 border-b border-slate-200 pb-5 sm:pb-6">
           <div class="space-y-2">
             <div class="inline-flex items-center space-x-1.5 text-xs font-bold uppercase tracking-widest text-red-600 bg-red-50 px-3 py-1 rounded-full border border-red-100">
               <span>Kesempatan Karir Aktif</span>
@@ -575,7 +580,7 @@ useSeoMeta({
             <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
               Kami Memiliki Posisi Terbuka Sekarang!
             </h2>
-            <p class="text-xs sm:text-sm text-slate-600">
+            <p class="text-sm text-slate-600">
               Menampilkan lowongan resmi untuk posisi kepemimpinan dan operasional di berbagai cabang Kencana di Indonesia.
             </p>
           </div>
@@ -587,7 +592,8 @@ useSeoMeta({
         </div>
 
         <!-- Search & Filter Controls Bar -->
-        <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-4">
+        <!-- Font input/select 16px di mobile agar iOS Safari tidak auto-zoom saat fokus -->
+        <div class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 shadow-sm space-y-4">
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-4">
             <!-- Location Filter -->
             <div class="lg:col-span-4">
@@ -598,7 +604,7 @@ useSeoMeta({
                 <select 
                   id="location-filter"
                   v-model="selectedLocation"
-                  class="w-full appearance-none bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-xs sm:text-sm font-semibold text-slate-800 focus:outline-none focus:border-red-500 focus:bg-white transition-all shadow-inner"
+                  class="w-full appearance-none bg-slate-50 border border-slate-200 rounded-xl pl-4 pr-10 py-3 sm:py-2.5 text-base sm:text-sm font-semibold text-slate-800 focus:outline-none focus:border-red-500 focus:bg-white transition-all shadow-inner"
                 >
                   <option value="All">Semua Lokasi Cabang</option>
                   <option v-for="loc in locations" :key="loc" :value="loc">
@@ -618,7 +624,7 @@ useSeoMeta({
                 <select 
                   id="dept-filter"
                   v-model="selectedDepartment"
-                  class="w-full appearance-none bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-xs sm:text-sm font-semibold text-slate-800 focus:outline-none focus:border-red-500 focus:bg-white transition-all shadow-inner"
+                  class="w-full appearance-none bg-slate-50 border border-slate-200 rounded-xl pl-4 pr-10 py-3 sm:py-2.5 text-base sm:text-sm font-semibold text-slate-800 focus:outline-none focus:border-red-500 focus:bg-white transition-all shadow-inner"
                 >
                   <option value="All">Semua Departemen</option>
                   <option v-for="dept in departments" :key="dept" :value="dept">
@@ -630,7 +636,7 @@ useSeoMeta({
             </div>
 
             <!-- Keyword Search -->
-            <div class="lg:col-span-4">
+            <div class="sm:col-span-2 lg:col-span-4">
               <label for="job-search" class="block text-xs font-bold text-slate-700 mb-1.5">
                 Cari Kata Kunci
               </label>
@@ -640,7 +646,7 @@ useSeoMeta({
                   v-model="searchQuery"
                   type="text"
                   placeholder="Cari posisi, kualifikasi..."
-                  class="w-full bg-slate-50 border border-slate-200 rounded-xl pl-10 pr-4 py-2.5 text-xs sm:text-sm text-slate-900 focus:outline-none focus:border-red-500 focus:bg-white transition-all shadow-inner placeholder:text-slate-400"
+                  class="w-full bg-slate-50 border border-slate-200 rounded-xl pl-10 pr-4 py-3 sm:py-2.5 text-base sm:text-sm text-slate-900 focus:outline-none focus:border-red-500 focus:bg-white transition-all shadow-inner placeholder:text-slate-400"
                 />
                 <Search class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
               </div>
@@ -649,20 +655,20 @@ useSeoMeta({
         </div>
 
         <!-- 3-COLUMN JOB CARDS GRID (MAX 6 PER HALAMAN) -->
-        <div v-if="filteredJobs.length > 0" class="space-y-8">
-          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div v-if="filteredJobs.length > 0" id="daftar-lowongan" class="space-y-8 scroll-mt-24">
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
             <NuxtLink 
               v-for="job in paginatedJobs" 
               :key="job.id"
               :to="`/karir/${job.slug || job.id}`"
-              class="bg-white rounded-2xl border border-slate-200/90 p-6 sm:p-7 shadow-sm hover:shadow-2xl hover:border-red-300 hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between group cursor-pointer relative overflow-hidden"
+              class="bg-white rounded-2xl border border-slate-200/90 p-5 sm:p-7 shadow-sm hover:shadow-2xl hover:border-red-300 hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between group cursor-pointer relative overflow-hidden"
             >
               <!-- Glowing Top Accent Line on Hover -->
               <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-red-600 via-rose-500 to-red-600 rounded-t-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
 
               <div class="space-y-4">
                 <!-- Department Tag & Contract Type -->
-                <div class="flex items-center justify-between">
+                <div class="flex flex-wrap items-center justify-between gap-2">
                   <span class="text-[11px] font-bold text-red-600 bg-red-50 border border-red-100 px-2.5 py-1 rounded-full">
                     {{ job.department }}
                   </span>
@@ -673,15 +679,15 @@ useSeoMeta({
 
                 <!-- Title -->
                 <div>
-                  <h3 class="text-base sm:text-[18px] font-extrabold text-slate-900 group-hover:text-red-600 transition-colors uppercase tracking-tight leading-snug">
+                  <h3 class="text-base sm:text-[18px] font-extrabold text-slate-900 group-hover:text-red-600 transition-colors uppercase tracking-tight leading-snug break-words">
                     {{ job.title }}
                   </h3>
                 </div>
 
                 <!-- Location & Info Specs -->
                 <div class="space-y-2 text-xs text-slate-600 pt-1">
-                  <div class="flex items-center space-x-2">
-                    <MapPin class="w-4 h-4 text-red-500 shrink-0" />
+                  <div class="flex items-start space-x-2">
+                    <MapPin class="w-4 h-4 text-red-500 shrink-0 mt-px" />
                     <span class="font-medium text-slate-700">Penempatan: {{ job.location }}</span>
                   </div>
                   <div class="flex items-center space-x-2">
@@ -700,12 +706,12 @@ useSeoMeta({
               </div>
 
               <!-- Card Bottom Action -->
-              <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between">
+              <div class="mt-5 sm:mt-6 pt-4 border-t border-slate-100 flex items-center justify-between">
                 <span class="inline-flex items-center space-x-1.5 text-xs font-bold text-red-600 group-hover:text-red-700 transition-colors">
                   <span>Lihat Detail & Lamar</span>
                   <span class="group-hover:translate-x-1.5 transition-transform duration-300">→</span>
                 </span>
-                <span class="text-[11px] text-slate-400 font-medium">Buka Halaman</span>
+                <span class="text-[11px] text-slate-400 font-medium hidden min-[400px]:inline">Buka Halaman</span>
               </div>
             </NuxtLink>
           </div>
@@ -716,19 +722,20 @@ useSeoMeta({
             class="pt-6 pb-2 border-t border-slate-200/80 flex flex-col sm:flex-row items-center justify-between gap-4"
           >
             <!-- Counter text -->
-            <p class="text-xs text-slate-500 font-medium order-2 sm:order-1">
+            <p class="text-xs text-slate-500 font-medium order-2 sm:order-1 text-center sm:text-left">
               Menampilkan <span class="font-bold text-slate-900">{{ startItem }} - {{ endItem }}</span> dari <span class="font-bold text-slate-900">{{ filteredJobs.length }}</span> posisi lowongan
             </p>
 
-            <!-- Buttons Group -->
-            <div class="inline-flex items-center gap-1.5 order-1 sm:order-2">
+            <!-- Buttons Group (tombol halaman pertama/terakhir disembunyikan di HP agar muat) -->
+            <div class="inline-flex items-center gap-1 sm:gap-1.5 order-1 sm:order-2">
               <!-- First Page -->
               <button
                 v-if="currentPage > 3 && totalPages > 5"
                 type="button"
                 @click="goToPage(1)"
-                class="w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center rounded-xl bg-white border border-slate-200 text-slate-600 hover:text-red-600 hover:border-red-300 text-xs font-bold transition-all active:scale-95 shadow-sm cursor-pointer"
+                class="hidden sm:flex w-9 h-9 items-center justify-center rounded-xl bg-white border border-slate-200 text-slate-600 hover:text-red-600 hover:border-red-300 text-xs font-bold transition-all active:scale-95 shadow-sm cursor-pointer"
                 title="Halaman Pertama"
+                aria-label="Halaman pertama"
               >
                 <ChevronsLeft class="w-4 h-4" />
               </button>
@@ -738,8 +745,9 @@ useSeoMeta({
                 type="button"
                 @click="goToPage(currentPage - 1)"
                 :disabled="currentPage === 1"
-                class="w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center rounded-xl bg-white border border-slate-200 text-slate-600 hover:text-red-600 hover:border-red-300 disabled:opacity-40 disabled:pointer-events-none text-xs font-bold transition-all active:scale-95 shadow-sm cursor-pointer"
+                class="w-10 h-10 sm:w-9 sm:h-9 flex items-center justify-center rounded-xl bg-white border border-slate-200 text-slate-600 hover:text-red-600 hover:border-red-300 disabled:opacity-40 disabled:pointer-events-none text-xs font-bold transition-all active:scale-95 shadow-sm cursor-pointer"
                 title="Halaman Sebelumnya"
+                aria-label="Halaman sebelumnya"
               >
                 <ChevronLeft class="w-4 h-4" />
               </button>
@@ -750,7 +758,7 @@ useSeoMeta({
                 :key="page"
                 type="button"
                 @click="goToPage(page)"
-                class="w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center rounded-xl text-xs font-bold transition-all active:scale-95 shadow-sm cursor-pointer"
+                class="w-9 h-10 sm:w-9 sm:h-9 flex items-center justify-center rounded-xl text-xs font-bold transition-all active:scale-95 shadow-sm cursor-pointer"
                 :class="
                   currentPage === page
                     ? 'bg-red-600 text-white shadow-md shadow-red-600/30'
@@ -765,8 +773,9 @@ useSeoMeta({
                 type="button"
                 @click="goToPage(currentPage + 1)"
                 :disabled="currentPage === totalPages"
-                class="w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center rounded-xl bg-white border border-slate-200 text-slate-600 hover:text-red-600 hover:border-red-300 disabled:opacity-40 disabled:pointer-events-none text-xs font-bold transition-all active:scale-95 shadow-sm cursor-pointer"
+                class="w-10 h-10 sm:w-9 sm:h-9 flex items-center justify-center rounded-xl bg-white border border-slate-200 text-slate-600 hover:text-red-600 hover:border-red-300 disabled:opacity-40 disabled:pointer-events-none text-xs font-bold transition-all active:scale-95 shadow-sm cursor-pointer"
                 title="Halaman Berikutnya"
+                aria-label="Halaman berikutnya"
               >
                 <ChevronRight class="w-4 h-4" />
               </button>
@@ -776,8 +785,9 @@ useSeoMeta({
                 v-if="currentPage < totalPages - 2 && totalPages > 5"
                 type="button"
                 @click="goToPage(totalPages)"
-                class="w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center rounded-xl bg-white border border-slate-200 text-slate-600 hover:text-red-600 hover:border-red-300 text-xs font-bold transition-all active:scale-95 shadow-sm cursor-pointer"
+                class="hidden sm:flex w-9 h-9 items-center justify-center rounded-xl bg-white border border-slate-200 text-slate-600 hover:text-red-600 hover:border-red-300 text-xs font-bold transition-all active:scale-95 shadow-sm cursor-pointer"
                 title="Halaman Terakhir"
+                aria-label="Halaman terakhir"
               >
                 <ChevronsRight class="w-4 h-4" />
               </button>
@@ -786,7 +796,7 @@ useSeoMeta({
         </div>
 
         <!-- Empty Results Message -->
-        <div v-else class="text-center py-16 bg-white rounded-3xl border border-slate-200 p-8 space-y-3">
+        <div v-else class="text-center py-12 sm:py-16 bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 space-y-3">
           <Briefcase class="w-12 h-12 text-slate-300 mx-auto" />
           <h3 class="text-base font-bold text-slate-800">Tidak ada lowongan yang cocok dengan kriteria pencarian</h3>
           <p class="text-xs text-slate-500 max-w-sm mx-auto">
@@ -795,7 +805,7 @@ useSeoMeta({
           <button 
             type="button"
             @click="selectedLocation = 'All'; selectedDepartment = 'All'; searchQuery = ''"
-            class="px-5 py-2 rounded-xl text-xs font-bold text-red-600 bg-red-50 hover:bg-red-100 transition-colors cursor-pointer"
+            class="px-5 py-2.5 rounded-xl text-xs font-bold text-red-600 bg-red-50 hover:bg-red-100 transition-colors cursor-pointer"
           >
             Reset Semua Filter
           </button>
