@@ -6,6 +6,7 @@ import {
   Pin,
   Package,
   Briefcase,
+  MapPin,
   Calculator,
   Image as ImageIcon,
   FolderTree,
@@ -178,6 +179,25 @@ const roleBadgeColor = computed(() => {
             </div>
             <span
               v-if="route.path === '/careers'"
+              class="absolute right-0 top-0 bottom-0 w-1 bg-white"
+            ></span>
+          </router-link>
+        </li>
+
+        <!-- 5. Cabang & Depo (Admin & Super Admin) -->
+        <li v-if="authStore.hasRole(['super_admin', 'admin']) || authStore.hasPermission('branches.view')">
+          <router-link
+            to="/branches"
+            @click="emit('close')"
+            class="flex items-center justify-between px-3 py-2 text-gray-300 hover:bg-wp-sidebarHover hover:text-[#72aee6] transition-colors relative"
+            :class="{ 'bg-wp-blue text-white font-medium': route.path === '/branches' }"
+          >
+            <div class="flex items-center space-x-2.5">
+              <MapPin class="w-4 h-4 opacity-90 text-red-400" />
+              <span>Cabang &amp; Depo</span>
+            </div>
+            <span
+              v-if="route.path === '/branches'"
               class="absolute right-0 top-0 bottom-0 w-1 bg-white"
             ></span>
           </router-link>

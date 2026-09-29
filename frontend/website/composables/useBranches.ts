@@ -11,6 +11,9 @@ export const useBranches = () => {
     }))
   )
 
+  const isLoading = ref(false)
+  const isLiveFetched = ref(false)
+
   const regions = [
     'Semua',
     'Jawa',
@@ -54,6 +57,29 @@ export const useBranches = () => {
     return counts
   })
 
+  const fetchLiveBranches = async () => {
+    isLoading.value = true
+    try {
+      const config = useRuntimeConfig()
+      const apiBase = config.public?.apiBase || 'http://127.0.0.1:8080'
+      const url = `${apiBase.replace(/\/$/, '')}/api/v1/public/branches`
+      const res = await $fetch<{ status: string; total: number; data: any[] }>(url)
+      if (res && res.status === 'success' && Array.isArray(res.data) && res.data.length > 0) {
+        branches.value = res.data.map(b => ({
+          ...b,
+          phone: b.phone || '081-1311-5777',
+          email: b.email || 'customercare@kencana.org'
+        }))
+        isLiveFetched.value = true
+      }
+    } catch (e) {
+      // Graceful fallback to static data
+      console.warn('Menggunakan data statis cabang Kencana:', e)
+    } finally {
+      isLoading.value = false
+    }
+  }
+
   return {
     branches,
     regions,
@@ -61,6 +87,9 @@ export const useBranches = () => {
     searchQuery,
     selectedBranchId,
     filteredBranches,
-    regionCounts
+    regionCounts,
+    isLoading,
+    isLiveFetched,
+    fetchLiveBranches
   }
 }

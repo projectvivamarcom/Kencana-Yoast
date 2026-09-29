@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, computed, watch, nextTick } from 'vue'
+import { ref, computed, watch, nextTick, onMounted } from 'vue'
 import { 
   MapPin, 
   Phone, 
@@ -24,8 +24,13 @@ const {
   searchQuery,
   selectedBranchId,
   filteredBranches,
-  regionCounts
+  regionCounts,
+  fetchLiveBranches
 } = useBranches()
+
+onMounted(() => {
+  fetchLiveBranches()
+})
 
 definePageMeta({
   alias: ['/distributor-kencana', '/cabang']

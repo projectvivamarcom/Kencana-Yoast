@@ -385,6 +385,24 @@ Route::prefix('v1')->group(function () {
     Route::get('/public/jobs/{slugOrId}', [\App\Http\Controllers\Api\AdminCareerController::class, 'publicShow']);
     Route::post('/public/jobs/{slugOrId}/view', [\App\Http\Controllers\Api\AdminCareerController::class, 'publicIncrementView']);
     Route::get('/public/job-specifications', [\App\Http\Controllers\Api\AdminCareerController::class, 'getSpecifications']);
+
+    // ==========================================
+    // Admin Branch & Depo Network Endpoints
+    // ==========================================
+    Route::middleware('auth:sanctum')->prefix('admin/branches')->group(function () {
+        Route::get('/stats', [\App\Http\Controllers\Api\AdminBranchController::class, 'stats']);
+        Route::get('/', [\App\Http\Controllers\Api\AdminBranchController::class, 'index']);
+        Route::post('/', [\App\Http\Controllers\Api\AdminBranchController::class, 'store']);
+        Route::post('/seed-default', [\App\Http\Controllers\Api\AdminBranchController::class, 'seedDefault']);
+        Route::get('/{id}', [\App\Http\Controllers\Api\AdminBranchController::class, 'show']);
+        Route::put('/{id}', [\App\Http\Controllers\Api\AdminBranchController::class, 'update']);
+        Route::delete('/{id}', [\App\Http\Controllers\Api\AdminBranchController::class, 'destroy']);
+        Route::patch('/{id}/toggle-status', [\App\Http\Controllers\Api\AdminBranchController::class, 'toggleStatus']);
+    });
+
+    // Public Branches Endpoint (Nuxt website /cabang & map view)
+    Route::get('/public/branches', [\App\Http\Controllers\Api\AdminBranchController::class, 'publicIndex']);
+    Route::get('/public/branches/{id}', [\App\Http\Controllers\Api\AdminBranchController::class, 'publicShow']);
 });
 
 
