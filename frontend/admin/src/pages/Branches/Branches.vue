@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, onMounted, computed, watch, nextTick } from 'vue'
+import { ref, onMounted, onUnmounted, computed, watch, nextTick } from 'vue'
 import {
   MapPin,
   Building2,
@@ -40,6 +40,7 @@ import 'leaflet/dist/leaflet.css'
 const isMapExpanded = ref(false)
 const selectedBranchId = ref<number | null>(null)
 const markersMap = new Map<number, L.Marker>()
+let resizeObserver: ResizeObserver | null = null
 
 // State
 const branches = ref<BranchItem[]>([])
@@ -176,14 +177,29 @@ const initOverviewMap = () => {
     overviewMap = L.map(overviewMapEl.value, {
       center: [-2.5489, 118.0149], // Indonesia Center
       zoom: 5,
-      zoomControl: true
+      zoomControl: true,
+      scrollWheelZoom: true
     })
 
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      attribution: '&copy; OpenStreetMap contributors'
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+      maxZoom: 19,
+      minZoom: 3,
+      keepBuffer: 8
     }).addTo(overviewMap)
 
     overviewLayer = L.layerGroup().addTo(overviewMap)
+
+    // Automatically invalidate size whenever container dimensions change
+    if (typeof ResizeObserver !== 'undefined' && overviewMapEl.value) {
+      if (resizeObserver) resizeObserver.disconnect()
+      resizeObserver = new ResizeObserver(() => {
+        if (overviewMap) {
+          overviewMap.invalidateSize({ pan: false })
+        }
+      })
+      resizeObserver.observe(overviewMapEl.value)
+    }
   }
 
   renderOverviewMarkers()
@@ -249,9 +265,19 @@ const renderOverviewMarkers = () => {
 
 // Map resize animation helper
 const onMapResizeToggle = () => {
-  setTimeout(() => {
-    overviewMap?.invalidateSize()
-  }, 350)
+  nextTick(() => {
+    if (!overviewMap) return
+    overviewMap.invalidateSize({ pan: false })
+    requestAnimationFrame(() => {
+      overviewMap?.invalidateSize({ pan: false })
+      if (selectedBranchId.value) {
+        const branch = allBranches.value.find((b) => b.id === selectedBranchId.value)
+        if (branch && branch.latitude && branch.longitude) {
+          overviewMap?.panTo([Number(branch.latitude), Number(branch.longitude)], { animate: false })
+        }
+      }
+    })
+  })
 }
 
 // Focus and Fly to branch on map from table row
@@ -271,12 +297,13 @@ const focusBranchOnMap = (branch: BranchItem) => {
   }
 
   if (overviewMap) {
-    overviewMap.flyTo([lat, lng], 15, { duration: 1.2 })
+    overviewMap.setView([lat, lng], 15)
+    overviewMap.invalidateSize({ pan: false })
     const marker = markersMap.get(branch.id)
     if (marker) {
       setTimeout(() => {
         marker.openPopup()
-      }, 700)
+      }, 300)
     }
   }
 }
@@ -530,6 +557,17 @@ onMounted(async () => {
     initOverviewMap()
   })
 })
+
+onUnmounted(() => {
+  if (resizeObserver) {
+    resizeObserver.disconnect()
+    resizeObserver = null
+  }
+  if (overviewMap) {
+    overviewMap.remove()
+    overviewMap = null
+  }
+})
 </script>
 
 <template>
@@ -777,8 +815,8 @@ onMounted(async () => {
       <!-- Map Element -->
       <div
         ref="overviewMapEl"
-        class="w-full bg-slate-100 transition-all duration-300 z-10"
-        :class="isMapExpanded ? 'h-[520px]' : 'h-[360px]'"
+        class="w-full bg-slate-100 relative"
+        :style="{ height: isMapExpanded ? '540px' : '380px' }"
       ></div>
 
       <!-- Map Footer Legend & Guide -->

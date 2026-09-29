@@ -79,21 +79,12 @@
 /* Leaflet Maps & Tailwind CSS Compatibility Fixes */
 .leaflet-container {
   font-family: inherit;
+  isolation: isolate;
   z-index: 1;
 }
 .leaflet-container img {
   max-width: none !important;
   max-height: none !important;
-}
-.leaflet-tile {
-  visibility: inherit !important;
-}
-.leaflet-pane {
-  z-index: 10 !important;
-}
-.leaflet-top,
-.leaflet-bottom {
-  z-index: 20 !important;
 }
 .kencana-custom-marker {
   background: transparent !important;
