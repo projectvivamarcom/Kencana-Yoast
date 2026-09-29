@@ -247,90 +247,101 @@ const pillars = [
 <style scoped>
 /* Floating Decorative Animations */
 .floating-product-left {
-  animation: floatLeftProduct 5.5s ease-in-out infinite !important;
+  animation: floatLeftProduct 5s ease-in-out infinite alternate !important;
   will-change: transform;
 }
 
 .floating-product-right {
-  animation: floatRightProduct 6.5s ease-in-out 0.8s infinite !important;
+  animation: floatRightProduct 6.2s ease-in-out 0.8s infinite alternate !important;
   will-change: transform;
 }
 
+/* Desktop Keyframes: translate3d + rotate with infinite alternate */
 @keyframes floatLeftProduct {
-  0%, 100% {
-    transform: translateY(0px) rotate(0deg);
+  from {
+    transform: translate3d(0, 0, 0) rotate(0deg);
   }
-  50% {
-    transform: translateY(-16px) rotate(-2deg);
+  to {
+    transform: translate3d(0, -14px, 0) rotate(-2.5deg);
   }
 }
 
 @keyframes floatRightProduct {
-  0%, 100% {
-    transform: translateY(0px) rotate(0deg);
+  from {
+    transform: translate3d(0, 0, 0) rotate(0deg);
   }
-  50% {
-    transform: translateY(16px) rotate(2deg);
+  to {
+    transform: translate3d(0, 15px, 0) rotate(2.2deg);
   }
 }
 
-/* Tablet adjustments */
+/* Tablet adjustments (max-width: 1023px) */
 @media (max-width: 1023px) {
   .floating-product-left {
-    animation: floatLeftTablet 5s ease-in-out infinite !important;
+    animation: floatLeftTablet 4.8s ease-in-out infinite alternate !important;
     opacity: 0.85;
   }
   .floating-product-right {
-    animation: floatRightTablet 6s ease-in-out 0.8s infinite !important;
+    animation: floatRightTablet 5.8s ease-in-out 0.8s infinite alternate !important;
     opacity: 0.85;
   }
 }
 
 @keyframes floatLeftTablet {
-  0%, 100% {
-    transform: translateY(0px) rotate(0deg);
+  from {
+    transform: translate3d(0, 0, 0) rotate(0deg);
   }
-  50% {
-    transform: translateY(-10px) rotate(-1.5deg);
+  to {
+    transform: translate3d(0, -10px, 0) rotate(-1.8deg);
   }
 }
 
 @keyframes floatRightTablet {
-  0%, 100% {
-    transform: translateY(0px) rotate(0deg);
+  from {
+    transform: translate3d(0, 0, 0) rotate(0deg);
   }
-  50% {
-    transform: translateY(10px) rotate(1.5deg);
+  to {
+    transform: translate3d(0, 10px, 0) rotate(1.6deg);
   }
 }
 
-/* Mobile adjustments */
+/* Mobile adjustments (max-width: 639px) */
 @media (max-width: 639px) {
   .floating-product-left {
-    animation: floatLeftMobile 4.5s ease-in-out infinite !important;
+    animation: floatLeftMobile 4.2s ease-in-out infinite alternate !important;
     opacity: 0.35;
   }
   .floating-product-right {
-    animation: floatRightMobile 5.2s ease-in-out 0.6s infinite !important;
+    animation: floatRightMobile 5.2s ease-in-out 0.6s infinite alternate !important;
     opacity: 0.35;
   }
 }
 
 @keyframes floatLeftMobile {
-  0%, 100% {
-    transform: translateY(0px) rotate(0deg);
+  from {
+    transform: translate3d(0, 0, 0) rotate(0deg);
   }
-  50% {
-    transform: translateY(-6px) rotate(-1deg);
+  to {
+    transform: translate3d(0, -6px, 0) rotate(-1deg);
   }
 }
 
 @keyframes floatRightMobile {
-  0%, 100% {
-    transform: translateY(0px) rotate(0deg);
+  from {
+    transform: translate3d(0, 0, 0) rotate(0deg);
   }
-  50% {
-    transform: translateY(6px) rotate(1deg);
+  to {
+    transform: translate3d(0, 6px, 0) rotate(1deg);
+  }
+}
+
+/* Accessibility: Support for reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .floating-product-left,
+  .floating-product-right {
+    animation: none !important;
+    transform: none !important;
+    will-change: auto !important;
   }
 }
 </style>
