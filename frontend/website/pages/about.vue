@@ -394,7 +394,7 @@ const keunggulanPillars = [
 
 
 <!-- ========== KEUNGGULAN PRODUK (GRAY BACKGROUND: #EEEEEE) ========== -->
-<section id="keunggulan" class="bg-[#EEEEEE] text-[#363636] pt-12 sm:pt-16 md:pt-20 pb-16 sm:pb-24">
+<section id="keunggulan" class="bg-[#EEEEEE] text-[#363636] pt-12 sm:pt-16 md:pt-20 pb-6 sm:pb-8 md:pb-8">
   <div class="max-w-[1340px] mx-auto px-5 sm:px-8 md:px-10 lg:px-16">
 
     <!-- Left Subtitle -->
@@ -514,7 +514,7 @@ const keunggulanPillars = [
     <!-- ========== SERTIFIKAT ========== -->
     <!-- FIX: bg dipasang langsung di section ini (bukan cuma di div pembungkus luar),
          supaya sama persis polanya dengan section banner di halaman Berita yang sudah terbukti tidak ada gap -->
-    <section id="sertifikat" class="bg-[#C90000] text-white py-12 sm:py-16 md:py-24">
+    <section id="sertifikat" class="bg-[#C90000] text-white pt-6 sm:pt-8 md:pt-8 pb-12 sm:pb-16 md:pb-20">
       <div class="max-w-[1100px] mx-auto px-5 sm:px-8 md:px-10 lg:px-16">
       <div class="grid grid-cols-1 md:grid-cols-2 gap-10 sm:gap-12 md:gap-16 items-start">
 
