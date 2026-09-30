@@ -98,3 +98,4 @@ try {
     Write-Host "Semua akses review telah dimatikan dengan aman. Komputer Anda tertutup kembali." -ForegroundColor Green
     Start-Sleep -Seconds 1
 }
+
