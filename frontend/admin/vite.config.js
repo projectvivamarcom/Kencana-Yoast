@@ -12,6 +12,7 @@ export default defineConfig({
     server: {
         port: 5173,
         host: true,
+        allowedHosts: ['.loca.lt', '.trycloudflare.com', 'kencana-admin.loca.lt', 'localhost', '127.0.0.1'],
         proxy: {
             '/api-laravel': {
                 target: 'http://127.0.0.1:8080',

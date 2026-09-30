@@ -43,7 +43,7 @@ export default defineNuxtConfig({
 
   vite: {
     server: {
-      allowedHosts: true
+      allowedHosts: ['.loca.lt', '.trycloudflare.com', 'kencana-indonesia.loca.lt', 'localhost', '127.0.0.1']
     }
   },
 
