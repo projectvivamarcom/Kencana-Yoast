@@ -1,6 +1,6 @@
 import axios from 'axios'
 
-const LARAVEL_API_BASE_URL = import.meta.env.VITE_LARAVEL_API_BASE_URL || 'http://127.0.0.1:8080'
+const LARAVEL_API_BASE_URL = import.meta.env.VITE_LARAVEL_API_BASE_URL || '/api-laravel'
 
 export const laravelClient = axios.create({
   baseURL: `${LARAVEL_API_BASE_URL}/api/v1`,

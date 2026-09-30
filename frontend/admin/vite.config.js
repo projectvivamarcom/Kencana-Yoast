@@ -11,7 +11,7 @@ export default defineConfig({
     },
     server: {
         port: 5173,
-        host: true,
+        host: '0.0.0.0',
         allowedHosts: ['.kencanaindonesia.co.id', '.loca.lt', '.trycloudflare.com', 'localhost', '127.0.0.1'],
         proxy: {
             '/api-laravel': {
@@ -20,6 +20,15 @@ export default defineConfig({
                 rewrite: function (path) { return path.replace(/^\/api-laravel/, ''); }
             },
             '/uploads': {
+                target: 'http://127.0.0.1:8080',
+                changeOrigin: true,
+                configure: function (proxy) {
+                    proxy.on('proxyRes', function (proxyRes) {
+                        proxyRes.headers['access-control-allow-origin'] = '*';
+                    });
+                }
+            },
+            '/storage': {
                 target: 'http://127.0.0.1:8080',
                 changeOrigin: true,
                 configure: function (proxy) {

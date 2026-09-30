@@ -214,7 +214,7 @@ function formatWaUrl(phone: string): string {
   return `https://wa.me/${cleaned}`
 }
 
-const apiBase = import.meta.env.VITE_LARAVEL_API_BASE_URL || 'http://127.0.0.1:8080'
+const apiBase = import.meta.env.VITE_LARAVEL_API_BASE_URL || ''
 
 function formatStorageUrl(path?: string | null): string {
   if (!path) return '#'
