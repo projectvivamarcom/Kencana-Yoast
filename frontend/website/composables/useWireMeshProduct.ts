@@ -39,7 +39,7 @@ export const useWireMeshProduct = () => {
       id: 'netral-zinium',
       name: 'Netral',
       description: 'Warna Netral Alami Zinium KENCANA',
-      bgPattern: '/assets/struktural/swatch-netral.png',
+      bgPattern: '/assets/roofing-walling/atap/swatch-clean-netral-zinium.png',
       maskImage: '/assets/struktural/swatch-netral.png'
     }
   ]

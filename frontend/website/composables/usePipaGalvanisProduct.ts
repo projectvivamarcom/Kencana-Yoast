@@ -52,7 +52,7 @@ export const usePipaGalvanisProduct = () => {
       id: 'netral-galvanis',
       name: 'Netral',
       description: 'Warna Alami Silver Metallic Zinc Galvanis',
-      bgPattern: '/assets/struktural/swatch-netral.png',
+      bgPattern: '/assets/roofing-walling/atap/swatch-clean-netral-zinium.png',
       maskImage: '/assets/struktural/swatch-netral.png'
     }
   ]
