@@ -40,7 +40,7 @@ export const useKanalCProduct = () => {
     {
       id: 'netral-zinium',
       name: 'Netral (Natural Zinium)',
-      bgPattern: '/assets/roofing-walling/atap/swatch-clean-netral-zinium.png',
+      bgPattern: '/assets/struktural/warna-kanal-c.png',
       maskImage: '/assets/struktural/warna-kanal-c.png',
       description: 'Warna standar Zinium Galvalum KENCANA (55% Al, 43.5% Zn, 1.5% Si)'
     }
