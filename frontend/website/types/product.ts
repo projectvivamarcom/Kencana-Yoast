@@ -11,9 +11,11 @@ export interface NavSectionItem {
 export interface ColorSwatchItem {
   id: string
   name: string
-  bgPattern: string
-  maskImage: string
+  bgPattern?: string
+  maskImage?: string
   description?: string
+  color?: string
+  colorCode?: string
 }
 
 export interface SpecificationItem {

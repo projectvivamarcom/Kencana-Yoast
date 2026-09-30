@@ -4,8 +4,8 @@ import ProductHeroBanner from '~/components/product/ProductHeroBanner.vue'
 import EcoclipIntroSection from '~/components/product/ecoclip/EcoclipIntroSection.vue'
 import EcoclipTechnicalBanner from '~/components/product/ecoclip/EcoclipTechnicalBanner.vue'
 import ProductStickyNav from '~/components/product/ProductStickyNav.vue'
-import EcoclipSpecifications from '~/components/product/ecoclip/EcoclipSpecifications.vue'
-import EcoclipFeatures from '~/components/product/ecoclip/EcoclipFeatures.vue'
+import RoofingSpecifications from '~/components/product/roofing/RoofingSpecifications.vue'
+import RoofingFeatures from '~/components/product/roofing/RoofingFeatures.vue'
 import EcoclipTypes from '~/components/product/ecoclip/EcoclipTypes.vue'
 import EcoclipAccessories from '~/components/product/ecoclip/EcoclipAccessories.vue'
 import EcoclipInstallation from '~/components/product/ecoclip/EcoclipInstallation.vue'
@@ -105,17 +105,17 @@ useHead({
         class="w-full rounded-3xl sm:rounded-[32px] border border-slate-200/70 p-6 sm:p-10 lg:p-14 shadow-xs transition-all"
         style="background: radial-gradient(ellipse at center, #FFFFFF 40%, #F0F0F0 100%);"
       >
-        <EcoclipSpecifications
-        :metrics="keyMetrics"
-        :spec-details="specDetails"
-        :model3d-url="productData.model3dUrl"
-        :swatches="colorSwatches"
-      />
+        <RoofingSpecifications
+          :metrics="keyMetrics"
+          :spec-details="specDetails"
+          :model3d-url="productData.model3dUrl"
+          :swatches="colorSwatches"
+        />
 
-      <!-- Fitur & Keunggulan: 7 Cards in Pure HTML Typography with Modern Lucide Icons (Replacing image text) -->
-      <EcoclipFeatures
-        :features="features"
-      />
+        <!-- Fitur & Keunggulan: Clean HTML Typography with Modern Lucide Icons -->
+        <RoofingFeatures
+          :features="features"
+        />
       </div>
 
       <!-- Tipe: Ecoclip 690 & Ecoclip 1000 in Pure HTML Cards -->

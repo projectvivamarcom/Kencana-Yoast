@@ -1,11 +1,12 @@
 <script setup lang="ts">
+import { computed } from 'vue'
 import { useLouvreProduct } from '~/composables/useLouvreProduct'
 import ProductHeroBanner from '~/components/product/ProductHeroBanner.vue'
 import LouvreIntroSection from '~/components/product/LouvreIntroSection.vue'
 import LouvreTechnicalBanner from '~/components/product/LouvreTechnicalBanner.vue'
-import LouvreStickyNav from '~/components/product/LouvreStickyNav.vue'
-import LouvreSpecifications from '~/components/product/LouvreSpecifications.vue'
-import LouvreFeatures from '~/components/product/LouvreFeatures.vue'
+import ProductStickyNav from '~/components/product/ProductStickyNav.vue'
+import RoofingSpecifications from '~/components/product/roofing/RoofingSpecifications.vue'
+import RoofingFeatures from '~/components/product/roofing/RoofingFeatures.vue'
 import LouvreInstallationVideo from '~/components/product/LouvreInstallationVideo.vue'
 import TechnicalDrawingModal from '~/components/product/TechnicalDrawingModal.vue'
 
@@ -26,6 +27,17 @@ const {
   openTechnicalDrawing,
   closeTechnicalDrawing
 } = useLouvreProduct()
+
+const specDetails = computed(() => materialSpecs)
+
+const formattedFeatures = computed(() =>
+  features.map((f, i) => ({
+    id: f.id || `louvre-feat-${i}`,
+    title: f.title,
+    description: f.description || '',
+    iconName: f.iconName || 'ShieldCheck'
+  }))
+)
 
 useHead({
   title: 'Detail Produk Dekoratif / Louvre - Kencana Ahlinya Baja Ringan',
@@ -89,7 +101,7 @@ useHead({
     />
 
     <!-- 4. Sticky Red Navigation Pill Bar -->
-    <LouvreStickyNav
+    <ProductStickyNav
       :sections="navSections"
       v-model:active-section="activeNavSection"
     />
@@ -101,17 +113,15 @@ useHead({
         class="w-full rounded-3xl sm:rounded-[32px] border border-slate-200/70 p-6 sm:p-10 lg:p-14 shadow-xs transition-all"
         style="background: radial-gradient(ellipse at center, #FFFFFF 40%, #F0F0F0 100%);"
       >
-        <!-- Spesifikasi: 4-Column Metric Bar (HTML) + 3D Interactive Model + Zinium G550 Specs (HTML) + Integrated Color Swatches -->
-        <LouvreSpecifications
+        <RoofingSpecifications
           :metrics="keyMetrics"
-          :material-specs="materialSpecs"
-          :model-3d-url="productData.model3dUrl"
+          :spec-details="specDetails"
+          :model3d-url="productData.model3dUrl"
           :swatches="colorSwatches"
         />
 
-        <!-- Fitur & Keunggulan: 9 Cards in Pure HTML with Modern Icons -->
-        <LouvreFeatures
-          :features="features"
+        <RoofingFeatures
+          :features="formattedFeatures"
         />
       </div>
 

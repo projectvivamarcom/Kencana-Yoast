@@ -400,9 +400,15 @@ const resetCamera = () => {
                   :aria-label="`Pilih warna ${swatch.name}`"
                 >
                   <img
+                    v-if="swatch.bgPattern"
                     :src="swatch.bgPattern"
                     :alt="swatch.name"
                     class="w-full h-full object-cover"
+                  />
+                  <span
+                    v-else-if="swatch.colorCode || (swatch as any).color"
+                    class="w-full h-full block"
+                    :style="{ backgroundColor: swatch.colorCode || (swatch as any).color }"
                   />
                 </button>
 

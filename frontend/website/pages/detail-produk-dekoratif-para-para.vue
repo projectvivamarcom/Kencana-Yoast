@@ -1,11 +1,12 @@
 <script setup lang="ts">
+import { computed } from 'vue'
 import { useParaParaProduct } from '~/composables/useParaParaProduct'
 import ProductHeroBanner from '~/components/product/ProductHeroBanner.vue'
 import ParaParaIntroSection from '~/components/product/ParaParaIntroSection.vue'
 import LouvreTechnicalBanner from '~/components/product/LouvreTechnicalBanner.vue'
 import ProductStickyNav from '~/components/product/ProductStickyNav.vue'
-import ParaParaSpecifications from '~/components/product/ParaParaSpecifications.vue'
-import ParaParaFeatures from '~/components/product/ParaParaFeatures.vue'
+import RoofingSpecifications from '~/components/product/roofing/RoofingSpecifications.vue'
+import RoofingFeatures from '~/components/product/roofing/RoofingFeatures.vue'
 import ParaParaHangerSpecSection from '~/components/product/ParaParaHangerSpecSection.vue'
 import ParaParaAccessoriesSection from '~/components/product/ParaParaAccessoriesSection.vue'
 import ProductInstallationVideo from '~/components/product/ProductInstallationVideo.vue'
@@ -35,6 +36,17 @@ const {
   openTechnicalDrawing,
   closeTechnicalDrawing
 } = useParaParaProduct()
+
+const specDetails = computed(() => materialSpecs)
+
+const formattedFeatures = computed(() =>
+  features.map((f, i) => ({
+    id: f.id || `para-feat-${i}`,
+    title: f.title,
+    description: f.description || '',
+    iconName: f.iconName || 'ShieldCheck'
+  }))
+)
 
 const paraParaSteps = [
   'Ukur dan tentukan elevasi ketinggian rangka plafon kisi-kisi',
@@ -117,23 +129,15 @@ useHead({
         class="w-full rounded-3xl sm:rounded-[32px] border border-slate-200/70 p-6 sm:p-10 lg:p-14 shadow-xs transition-all"
         style="background: radial-gradient(ellipse at center, #FFFFFF 40%, #F0F0F0 100%);"
       >
-        <!-- Section A: Spesifikasi Para-Para & 3D Interactive Model with PBR Colors -->
-        <ParaParaSpecifications
+        <RoofingSpecifications
           :metrics="keyMetrics"
-          :material-specs="materialSpecs"
+          :spec-details="specDetails"
+          :model3d-url="productData.model3dUrl"
           :swatches="colorSwatches"
-          :active-color="activeColor"
-          :model-url="productData.model3dUrl"
-          :hanger-model-url="productData.hangerModel3dUrl"
-          :technical-profile-image="productData.technicalProfileImage"
-          :technical-hanger-image="productData.technicalHangerImage"
-          @select-color="selectColor"
-          @open-technical-drawing="openTechnicalDrawing"
         />
 
-        <!-- Section B: Fitur & Keunggulan (8 Cards in Pure HTML with Modern Icons) -->
-        <ParaParaFeatures
-          :features="features"
+        <RoofingFeatures
+          :features="formattedFeatures"
         />
       </div>
 
