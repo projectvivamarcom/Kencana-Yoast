@@ -12,6 +12,11 @@ export default defineNuxtConfig({
     '@nuxtjs/tailwindcss'
   ],
 
+  routeRules: {
+    '/api/v1/**': { proxy: 'http://127.0.0.1:8080/api/v1/**' },
+    '/uploads/**': { proxy: 'http://127.0.0.1:8080/uploads/**' }
+  },
+
   runtimeConfig: {
     aiProvider: process.env.AI_PROVIDER || 'gemini', // 'groq' | 'gemini' | 'ollama'
     groqApiKey: process.env.GROQ_API_KEY || '',
@@ -26,7 +31,7 @@ export default defineNuxtConfig({
     qdrantApiKey: process.env.QDRANT_API_KEY || '',
     qdrantCollection: process.env.QDRANT_COLLECTION || 'Chatbot-Mican-Kencana',
     public: {
-      apiBase: process.env.NUXT_PUBLIC_API_BASE || 'http://127.0.0.1:8080',
+      apiBase: process.env.NUXT_PUBLIC_API_BASE || '',
       chatbotName: 'MiCan',
       chatbotStatus: 'Online · Siap membantu Anda'
     }
@@ -35,6 +40,12 @@ export default defineNuxtConfig({
   css: [
     'leaflet/dist/leaflet.css'
   ],
+
+  vite: {
+    server: {
+      allowedHosts: true
+    }
+  },
 
   vue: {
     compilerOptions: {
