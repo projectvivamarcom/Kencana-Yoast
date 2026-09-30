@@ -415,31 +415,6 @@ const keunggulanPillars = [
     <!-- Center Product 3D Interactive Models: HANYA 3D SAJA TANPA ELEMEN LAIN, TANPA TOMBOL RESET ATAU PERBESAR -->
     <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 my-6 sm:my-8 md:my-12 items-center">
       <!-- 1. Atap Econine (Merah Merapi) -->
-      <div class="w-full h-[300px] sm:h-[350px] md:h-[400px] flex items-center justify-center">
-        <model-viewer
-          data-model-id="atap"
-          src="/assets/roofing-walling/atap/Econine.glb"
-          alt="3D Model Keunggulan Produk Atap Baja Ringan KENCANA Econine"
-          loading="eager"
-          camera-controls
-          auto-rotate
-          auto-rotate-delay="0"
-          rotation-per-second="18deg"
-          shadow-intensity="1.2"
-          shadow-softness="0.8"
-          exposure="1.15"
-          camera-orbit="40deg 60deg auto"
-          min-camera-orbit="auto auto auto"
-          max-camera-orbit="auto auto auto"
-          touch-action="pan-y"
-          interaction-prompt="none"
-          @load="(e: Event) => handleModelLoad(keunggulanModels[0], e)"
-          class="w-full h-full bg-transparent focus:outline-none cursor-grab active:cursor-grabbing"
-          style="--poster-color: transparent;"
-        >
-        </model-viewer>
-      </div>
-
       <!-- 2. Ceiling 3D (Cherry Wood) -->
       <div class="w-full h-[300px] sm:h-[350px] md:h-[400px] flex items-center justify-center">
         <model-viewer
@@ -465,7 +440,30 @@ const keunggulanPillars = [
         >
         </model-viewer>
       </div>
-
+ <div class="w-full h-[300px] sm:h-[350px] md:h-[400px] flex items-center justify-center">
+        <model-viewer
+          data-model-id="atap"
+          src="/assets/roofing-walling/atap/Econine.glb"
+          alt="3D Model Keunggulan Produk Atap Baja Ringan KENCANA Econine"
+          loading="eager"
+          camera-controls
+          auto-rotate
+          auto-rotate-delay="0"
+          rotation-per-second="18deg"
+          shadow-intensity="1.2"
+          shadow-softness="0.8"
+          exposure="1.15"
+          camera-orbit="40deg 60deg auto"
+          min-camera-orbit="auto auto auto"
+          max-camera-orbit="auto auto auto"
+          touch-action="pan-y"
+          interaction-prompt="none"
+          @load="(e: Event) => handleModelLoad(keunggulanModels[0], e)"
+          class="w-full h-full bg-transparent focus:outline-none cursor-grab active:cursor-grabbing"
+          style="--poster-color: transparent;"
+        >
+        </model-viewer>
+      </div>
       <!-- 3. Airclad (Coklat Bengkalis) -->
       <div class="w-full h-[300px] sm:h-[350px] md:h-[400px] flex items-center justify-center">
         <model-viewer
