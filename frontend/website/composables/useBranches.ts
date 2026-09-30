@@ -61,7 +61,7 @@ export const useBranches = () => {
     isLoading.value = true
     try {
       const config = useRuntimeConfig()
-      const apiBase = config.public?.apiBase || 'http://127.0.0.1:8080'
+      const apiBase = config.public?.apiBase || ''
       const url = `${apiBase.replace(/\/$/, '')}/api/v1/public/branches`
       const res = await $fetch<{ status: string; total: number; data: any[] }>(url)
       if (res && res.status === 'success' && Array.isArray(res.data) && res.data.length > 0) {

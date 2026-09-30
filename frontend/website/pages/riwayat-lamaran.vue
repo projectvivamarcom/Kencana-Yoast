@@ -214,7 +214,7 @@ const formatStorageUrl = (path?: string | null) => {
   if (!path) return '#'
   if (path.startsWith('http://') || path.startsWith('https://')) return path
   const clean = path.replace(/^\/?storage\/?/, '')
-  return `http://127.0.0.1:8080/storage/${clean}`
+  return `/storage/${clean}`
 }
 
 // ── Activity Timeline Generator ────────────────────────────

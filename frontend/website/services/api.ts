@@ -4,7 +4,7 @@
  */
 
 export const getApiBaseUrl = () => {
-  return process.env.NUXT_PUBLIC_API_BASE || 'http://127.0.0.1:8080'
+  return process.env.NUXT_PUBLIC_API_BASE || ''
 }
 
 export const websiteApi = {

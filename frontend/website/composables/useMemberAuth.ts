@@ -60,7 +60,7 @@ const historyDrawerTab = ref<'estimations' | 'applications' | 'profile'>('estima
 
 export const useMemberAuth = () => {
   const config = useRuntimeConfig()
-  const apiBase = config.public?.apiBase || 'http://127.0.0.1:8080'
+  const apiBase = config.public?.apiBase || ''
 
   const isLoggedIn = computed(() => !!token.value && !!user.value)
 

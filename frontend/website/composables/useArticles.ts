@@ -4,7 +4,7 @@ import wpArticles from '../server/data/wordpress_articles.json'
 
 export const useArticles = async () => {
   const config = useRuntimeConfig()
-  const apiBase = config.public?.apiBase || 'http://127.0.0.1:8080'
+  const apiBase = config.public?.apiBase || ''
 
   const stripHtml = (html: string) => {
     if (!html) return ''

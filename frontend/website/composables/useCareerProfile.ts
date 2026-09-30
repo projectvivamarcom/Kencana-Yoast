@@ -226,7 +226,7 @@ const error = ref<string | null>(null)
 
 export const useCareerProfile = () => {
   const config = useRuntimeConfig()
-  const apiBase = config.public?.apiBase || 'http://127.0.0.1:8080'
+  const apiBase = config.public?.apiBase || ''
 
   const getToken = (): string | null => {
     if (process.client) return localStorage.getItem('kencana_member_token')

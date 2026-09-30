@@ -206,7 +206,7 @@ const hasFetched = ref(false)
 
 export const useCareers = () => {
   const config = useRuntimeConfig()
-  const apiBase = config.public?.apiBase || 'http://127.0.0.1:8080'
+  const apiBase = config.public?.apiBase || ''
 
   const fetchLiveJobs = async () => {
     isFetchingJobs.value = true

@@ -3,6 +3,10 @@
 export default defineNuxtConfig({
   compatibilityDate: '2025-01-01',
   devtools: { enabled: false },
+  devServer: {
+    host: '0.0.0.0',
+    port: 3000
+  },
 
   experimental: {
     appManifest: false
@@ -14,7 +18,8 @@ export default defineNuxtConfig({
 
   routeRules: {
     '/api/v1/**': { proxy: 'http://127.0.0.1:8080/api/v1/**' },
-    '/uploads/**': { proxy: 'http://127.0.0.1:8080/uploads/**' }
+    '/uploads/**': { proxy: 'http://127.0.0.1:8080/uploads/**' },
+    '/storage/**': { proxy: 'http://127.0.0.1:8080/storage/**' }
   },
 
   runtimeConfig: {
