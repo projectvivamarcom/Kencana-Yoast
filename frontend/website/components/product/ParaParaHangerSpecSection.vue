@@ -266,8 +266,21 @@ const resetCamera = () => {
               Material
             </span>
             <h3 class="text-lg sm:text-xl font-bold text-slate-900 leading-tight">
-              Bahan Pre-painted
+              Zinium G550
             </h3>
+            <span class="text-xs text-slate-500 font-medium">
+              Tegangan leleh minimum 5500 kg/cm²
+            </span>
+          </div>
+
+          <!-- SNI Material -->
+          <div>
+            <span class="text-[11px] sm:text-xs font-semibold text-slate-500 block mb-0.5">
+              SNI Material
+            </span>
+            <div class="text-lg sm:text-xl font-bold font-geist text-slate-900 leading-tight">
+              4096:2007
+            </div>
           </div>
 
           <!-- Lapisan Pelindung -->

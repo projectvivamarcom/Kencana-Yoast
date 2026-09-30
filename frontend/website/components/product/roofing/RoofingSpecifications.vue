@@ -28,8 +28,7 @@ const modelViewerRef = ref<any>(null)
 const isModelLoaded = ref(false)
 
 // Select default swatch: prefer 'netral-zinium' or 'putih-doff', otherwise first available
-const defaultSwatch = computed<ColorSwatchItem | null>(() => {
-  if (!props.swatches || props.swatches.length === 0) return null
+const defaultSwatch = computed<ColorSwatchItem>(() => {
   return (
     props.swatches.find(s => s.id === 'netral-zinium') ||
     props.swatches.find(s => s.id === 'putih-doff') ||
@@ -37,7 +36,7 @@ const defaultSwatch = computed<ColorSwatchItem | null>(() => {
   )
 })
 
-const activeSwatch = ref<ColorSwatchItem | null>(defaultSwatch.value)
+const activeSwatch = ref<ColorSwatchItem>(defaultSwatch.value)
 const hoveredSwatch = ref<ColorSwatchItem | null>(null)
 
 // Watch props.swatches changes
@@ -113,21 +112,6 @@ const colorConfig: Record<string, ColorVariantData> = {
     factor: [1.0, 1.0, 1.0, 1.0],
     roughness: 0.5,
     metallic: 0.5
-  },
-  'netral': {
-    factor: [1.0, 1.0, 1.0, 1.0],
-    roughness: 0.5,
-    metallic: 0.5
-  },
-  'hitam-baja': {
-    factor: [0.18, 0.18, 0.20, 1.0],
-    roughness: 0.5,
-    metallic: 0.5
-  },
-  'abu-abu-wf': {
-    factor: [0.35, 0.36, 0.38, 1.0],
-    roughness: 0.45,
-    metallic: 0.6
   },
   // uPVC Colors
   'putih-doff': {
@@ -409,7 +393,7 @@ const resetCamera = () => {
                   type="button"
                   class="w-5 h-5 sm:w-6 sm:h-6 rounded-full overflow-hidden transition-all duration-200 cursor-pointer relative shrink-0 focus:outline-none"
                   :class="[
-                    activeSwatch?.id === swatch.id
+                    activeSwatch.id === swatch.id
                       ? 'ring-2 ring-red-600 ring-offset-1 scale-110 shadow-sm border border-transparent'
                       : 'hover:scale-110 hover:shadow-xs border border-black/10'
                   ]"
