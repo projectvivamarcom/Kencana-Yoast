@@ -1,11 +1,12 @@
 <script setup lang="ts">
-import { ref, onMounted, onUnmounted } from 'vue'
+import { ref, onMounted, onUnmounted, computed } from 'vue'
 import { 
   Menu, 
   X, 
   ChevronDown, 
   Search, 
   User, 
+  CircleUser,
   ExternalLink,
   Calculator,
   Briefcase,
@@ -22,6 +23,19 @@ const searchQuery = ref('')
 const activeDropdown = ref<string | null>(null)
 const isUserMenuOpen = ref(false)
 
+let dropdownTimer: any = null
+
+const handleMouseEnter = (name: string) => {
+  if (dropdownTimer) clearTimeout(dropdownTimer)
+  activeDropdown.value = name
+}
+
+const handleMouseLeave = () => {
+  dropdownTimer = setTimeout(() => {
+    activeDropdown.value = null
+  }, 150)
+}
+
 const { user, isLoggedIn, openAuthModal, openHistoryDrawer, logout } = useMemberAuth()
 
 const handleScroll = () => {
@@ -34,6 +48,7 @@ onMounted(() => {
 })
 
 onUnmounted(() => {
+  if (dropdownTimer) clearTimeout(dropdownTimer)
   window.removeEventListener('scroll', handleScroll)
 })
 
@@ -92,8 +107,8 @@ const produkCategories = [
     title: 'Pendukung',
     href: '/produk-pendukung',
     items: [
-      { name: 'Baut', href: '/products?cat=baut' },
       { name: 'Talang', href: '/products?cat=talang' },
+      { name: 'Baut', href: '/products?cat=baut' },
       { name: 'Insulasi', href: '/products?cat=insulasi' }
     ]
   }
@@ -192,73 +207,50 @@ const searchResults = computed(() => {
         </NuxtLink>
 
         <!-- Desktop Menu Links -->
-        <nav class="hidden lg:flex items-center space-x-3.5 xl:space-x-5 2xl:space-x-6 text-[13px] xl:text-[14px] 2xl:text-[15px] font-medium tracking-normal">
-          <!-- Produk Mega Menu -->
-          <div class="relative group" @mouseenter="activeDropdown = 'produk'" @mouseleave="activeDropdown = null">
+        <!-- Desktop Menu Links -->
+        <nav class="hidden lg:flex items-center space-x-4 xl:space-x-6 2xl:space-x-7 text-[13px] xl:text-[14px] 2xl:text-[15px] font-medium tracking-normal h-full">
+          <!-- Produk Mega Menu Trigger -->
+          <div 
+            class="h-full flex items-center" 
+            @mouseenter="handleMouseEnter('produk')" 
+            @mouseleave="handleMouseLeave"
+          >
             <NuxtLink 
               to="/produk"
-              class="inline-flex items-center space-x-1 py-2 transition-colors cursor-pointer"
-              :class="isTransparent ? 'text-white hover:text-red-400' : (route.path.startsWith('/produk') || route.path.startsWith('/products') ? 'text-kencana-red font-bold' : 'text-slate-900 hover:text-kencana-red')"
+              class="py-2 transition-colors cursor-pointer"
+              :class="[
+                activeDropdown === 'produk' || route.path.startsWith('/produk') || route.path.startsWith('/products')
+                  ? 'text-[#E3000F] font-bold'
+                  : (isTransparent ? 'text-white hover:text-[#E3000F]' : 'text-slate-900 hover:text-[#E3000F]')
+              ]"
             >
               <span>Produk</span>
-              <ChevronDown 
-                class="w-3.5 h-3.5 transition-transform group-hover:rotate-180" 
-                :class="isTransparent ? 'text-white/80' : 'text-slate-400'"
-              />
             </NuxtLink>
-
-            <!-- Mega Menu Dropdown -->
-            <div 
-              v-show="activeDropdown === 'produk'"
-              class="absolute -left-48 lg:-left-60 xl:-left-64 top-full pt-2 w-[1040px] max-w-[95vw] animate-fadeIn"
-            >
-              <div class="bg-white rounded-2xl shadow-2xl border border-slate-100 p-6 text-slate-800">
-                <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 xl:gap-6">
-                  <div v-for="cat in produkCategories" :key="cat.title" class="space-y-3">
-                    <NuxtLink 
-                      v-if="cat.href" 
-                      :to="cat.href" 
-                      class="text-xs font-extrabold uppercase tracking-wider text-slate-900 hover:text-kencana-red border-b border-red-500 pb-1.5 inline-block transition-colors"
-                    >
-                      {{ cat.title }}
-                    </NuxtLink>
-                    <div v-else class="text-xs font-extrabold uppercase tracking-wider text-slate-900 border-b border-red-500 pb-1.5 inline-block">
-                      {{ cat.title }}
-                    </div>
-                    <ul class="space-y-1.5 text-xs text-slate-600">
-                      <li v-for="item in cat.items" :key="item.name">
-                        <NuxtLink :to="item.href" class="hover:text-kencana-red transition-colors block py-0.5">
-                          {{ item.name }}
-                        </NuxtLink>
-                      </li>
-                    </ul>
-                  </div>
-                </div>
-              </div>
-            </div>
           </div>   
 
           <!-- Perusahaan Dropdown -->
-          <div class="relative group" @mouseenter="activeDropdown = 'perusahaan'" @mouseleave="activeDropdown = null">
+          <div 
+            class="relative h-full flex items-center group" 
+            @mouseenter="handleMouseEnter('perusahaan')" 
+            @mouseleave="handleMouseLeave"
+          >
             <NuxtLink 
               to="/about"
-              class="inline-flex items-center space-x-1 py-2 transition-colors font-medium"
+              class="py-2 transition-colors font-medium cursor-pointer"
               :class="[
-                (route.path === '/about' || route.path.startsWith('/perusahaan'))
-                  ? (isTransparent ? 'text-red-500 font-semibold' : 'text-kencana-red font-semibold')
-                  : (isTransparent ? 'text-white hover:text-red-400' : 'text-slate-900 hover:text-kencana-red')
+                (activeDropdown === 'perusahaan' || route.path === '/about' || route.path.startsWith('/perusahaan'))
+                  ? 'text-[#E3000F] font-semibold'
+                  : (isTransparent ? 'text-white hover:text-[#E3000F]' : 'text-slate-900 hover:text-[#E3000F]')
               ]"
             >
               <span>Perusahaan</span>
-              <ChevronDown 
-                class="w-3.5 h-3.5 transition-transform group-hover:rotate-180" 
-                :class="(route.path === '/about' || route.path.startsWith('/perusahaan')) ? (isTransparent ? 'text-red-500' : 'text-kencana-red') : (isTransparent ? 'text-white/80' : 'text-slate-400')"
-              />
             </NuxtLink>
 
             <div 
               v-show="activeDropdown === 'perusahaan'"
               class="absolute left-0 top-full pt-2 w-56 animate-fadeIn"
+              @mouseenter="handleMouseEnter('perusahaan')"
+              @mouseleave="handleMouseLeave"
             >
               <div class="bg-white rounded-xl shadow-xl border border-slate-100 py-2 divide-y divide-slate-50 text-slate-800">
                 <div class="py-1">
@@ -269,7 +261,7 @@ const searchResults = computed(() => {
                       target="_blank"
                       rel="noopener noreferrer"
                       @click="activeDropdown = null"
-                      class="block px-4 py-2 text-xs font-semibold text-slate-700 hover:text-kencana-red hover:bg-slate-50 transition-colors"
+                      class="block px-4 py-2 text-xs font-semibold text-slate-700 hover:text-[#E3000F] hover:bg-slate-50 transition-colors"
                     >
                       {{ item.name }}
                     </a>
@@ -277,7 +269,7 @@ const searchResults = computed(() => {
                       v-else
                       :to="item.href"
                       @click="activeDropdown = null"
-                      class="block px-4 py-2 text-xs font-semibold text-slate-700 hover:text-kencana-red hover:bg-slate-50 transition-colors"
+                      class="block px-4 py-2 text-xs font-semibold text-slate-700 hover:text-[#E3000F] hover:bg-slate-50 transition-colors"
                     >
                       {{ item.name }}
                     </NuxtLink>
@@ -291,8 +283,8 @@ const searchResults = computed(() => {
           <NuxtLink 
             to="/katalog" 
             class="py-2 transition-colors"
-            :class="isTransparent ? 'text-white hover:text-red-400' : 'text-slate-900 hover:text-kencana-red'"
-            active-class="!text-kencana-red font-bold"
+            :class="isTransparent ? 'text-white hover:text-[#E3000F]' : 'text-slate-900 hover:text-[#E3000F]'"
+            active-class="!text-[#E3000F] font-bold"
           >
             Katalog
           </NuxtLink>
@@ -301,8 +293,8 @@ const searchResults = computed(() => {
           <NuxtLink 
             to="/articles" 
             class="py-2 transition-colors"
-            :class="isTransparent ? 'text-white hover:text-red-400' : 'text-slate-900 hover:text-kencana-red'"
-            active-class="!text-kencana-red"
+            :class="isTransparent ? 'text-white hover:text-[#E3000F]' : 'text-slate-900 hover:text-[#E3000F]'"
+            active-class="!text-[#E3000F]"
           >
             Berita
           </NuxtLink>
@@ -311,8 +303,8 @@ const searchResults = computed(() => {
           <NuxtLink 
             to="/proyek" 
             class="py-2 transition-colors"
-            :class="isTransparent ? 'text-white hover:text-red-400' : 'text-slate-900 hover:text-kencana-red'"
-            active-class="!text-kencana-red"
+            :class="isTransparent ? 'text-white hover:text-[#E3000F]' : 'text-slate-900 hover:text-[#E3000F]'"
+            active-class="!text-[#E3000F]"
           >
             Proyek
           </NuxtLink>
@@ -321,8 +313,8 @@ const searchResults = computed(() => {
           <NuxtLink 
             to="/kalkulator-kencana" 
             class="py-2 transition-colors"
-            :class="isTransparent ? 'text-white hover:text-red-400' : 'text-slate-900 hover:text-kencana-red'"
-            active-class="!text-kencana-red"
+            :class="isTransparent ? 'text-white hover:text-[#E3000F]' : 'text-slate-900 hover:text-[#E3000F]'"
+            active-class="!text-[#E3000F]"
           >
             Kalkulator
           </NuxtLink>
@@ -331,8 +323,8 @@ const searchResults = computed(() => {
           <NuxtLink 
             to="/karir" 
             class="py-2 transition-colors"
-            :class="isTransparent ? 'text-white hover:text-red-400' : 'text-slate-900 hover:text-kencana-red'"
-            active-class="!text-kencana-red"
+            :class="isTransparent ? 'text-white hover:text-[#E3000F]' : 'text-slate-900 hover:text-[#E3000F]'"
+            active-class="!text-[#E3000F]"
           >
             Karir
           </NuxtLink>
@@ -344,11 +336,11 @@ const searchResults = computed(() => {
           <button 
             type="button"
             @click="isSearchOpen = true"
-            class="p-2 rounded-full transition-colors"
-            :class="isTransparent ? 'text-white hover:text-red-400 hover:bg-white/10' : 'text-slate-800 hover:text-kencana-red hover:bg-slate-100'"
+            class="p-2 rounded-full transition-colors cursor-pointer"
+            :class="isTransparent ? 'text-white hover:text-[#E3000F] hover:bg-white/10' : 'text-slate-800 hover:text-[#E3000F] hover:bg-slate-100'"
             aria-label="Cari produk atau informasi"
           >
-            <Search class="w-5 h-5" />
+            <Search class="w-5 h-5 sm:w-[22px] sm:h-[22px]" />
           </button>
 
           <!-- Member Area Account Menu (Logged In vs Guest) -->
@@ -358,14 +350,12 @@ const searchResults = computed(() => {
               v-if="!isLoggedIn"
               type="button"
               @click="openAuthModal({ mode: 'login' })"
-              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer shadow-sm"
-              :class="isTransparent 
-                ? 'bg-white/20 hover:bg-white text-white hover:text-red-700 backdrop-blur-md' 
-                : 'bg-red-600 hover:bg-red-700 text-white shadow-red-600/20'"
+              class="p-2 rounded-full transition-colors cursor-pointer"
+              :class="isTransparent ? 'text-white hover:text-[#E3000F] hover:bg-white/10' : 'text-slate-800 hover:text-[#E3000F] hover:bg-slate-100'"
               title="Masuk atau Daftar Akun Member Kencana"
+              aria-label="Akun Member"
             >
-              <User class="w-4 h-4" />
-              <span class="hidden sm:inline">Masuk / Daftar</span>
+              <CircleUser class="w-5 h-5 sm:w-[22px] sm:h-[22px]" />
             </button>
 
             <!-- Logged In: Member Profile Avatar & Dropdown -->
@@ -373,17 +363,12 @@ const searchResults = computed(() => {
               v-else
               type="button"
               @click="isUserMenuOpen = !isUserMenuOpen"
-              class="inline-flex items-center gap-2 px-2.5 py-1.5 rounded-full transition-all cursor-pointer"
-              :class="isTransparent ? 'bg-white/20 hover:bg-white/30 text-white' : 'bg-slate-100 hover:bg-slate-200 text-slate-800'"
+              class="p-2 rounded-full transition-colors cursor-pointer relative"
+              :class="isTransparent ? 'text-white hover:text-[#E3000F] hover:bg-white/10' : 'text-slate-800 hover:text-[#E3000F] hover:bg-slate-100'"
               aria-label="Menu Akun Member"
             >
-              <div class="w-7 h-7 rounded-full bg-red-600 text-white font-bold flex items-center justify-center text-xs shadow-inner">
-                {{ user?.name ? user.name.charAt(0).toUpperCase() : 'M' }}
-              </div>
-              <span class="hidden md:inline text-xs font-bold max-w-[100px] truncate">
-                {{ user?.name?.split(' ')[0] || user?.username }}
-              </span>
-              <ChevronDown class="w-3.5 h-3.5 transition-transform" :class="isUserMenuOpen ? 'rotate-180' : ''" />
+              <CircleUser class="w-5 h-5 sm:w-[22px] sm:h-[22px] text-red-600" />
+              <span class="absolute top-1.5 right-1.5 w-2 h-2 bg-emerald-500 rounded-full ring-2 ring-white"></span>
             </button>
 
             <!-- Dropdown Menu -->
@@ -455,6 +440,60 @@ const searchResults = computed(() => {
         </div>
       </div>
     </div>
+
+    <!-- Desktop Mega Menu Dropdown (Full Width Edge-to-Edge) -->
+    <transition
+      enter-active-class="transition duration-200 ease-out"
+      enter-from-class="opacity-0 -translate-y-2"
+      enter-to-class="opacity-100 translate-y-0"
+      leave-active-class="transition duration-150 ease-in"
+      leave-from-class="opacity-100 translate-y-0"
+      leave-to-class="opacity-0 -translate-y-2"
+    >
+      <div 
+        v-show="activeDropdown === 'produk'"
+        class="hidden lg:block w-full bg-white text-slate-800 shadow-2xl border-t border-slate-100"
+        @mouseenter="handleMouseEnter('produk')"
+        @mouseleave="handleMouseLeave"
+      >
+        <div class="w-full max-w-[1450px] 2xl:max-w-[1550px] mx-auto px-6 sm:px-10 lg:px-16 py-8 sm:py-10">
+          <div class="grid grid-cols-5 gap-6 xl:gap-8 2xl:gap-10">
+            <div v-for="cat in produkCategories" :key="cat.title" class="space-y-3.5">
+              <!-- Category Header with solid dark underline -->
+              <div>
+                <NuxtLink 
+                  v-if="cat.href" 
+                  :to="cat.href" 
+                  @click="activeDropdown = null"
+                  class="text-[13px] sm:text-sm font-bold text-slate-900 hover:text-[#E3000F] border-b border-slate-900 pb-1.5 inline-block transition-colors"
+                >
+                  {{ cat.title }}
+                </NuxtLink>
+                <div 
+                  v-else 
+                  class="text-[13px] sm:text-sm font-bold text-slate-900 border-b border-slate-900 pb-1.5 inline-block"
+                >
+                  {{ cat.title }}
+                </div>
+              </div>
+
+              <!-- Sub-items List -->
+              <ul class="space-y-2 text-xs sm:text-[13px] text-slate-600">
+                <li v-for="item in cat.items" :key="item.name">
+                  <NuxtLink 
+                    :to="item.href" 
+                    @click="activeDropdown = null"
+                    class="hover:text-[#E3000F] transition-colors block py-0.5 font-normal leading-normal"
+                  >
+                    {{ item.name }}
+                  </NuxtLink>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </transition>
 
     <!-- Mobile Drawer Menu -->
     <div 
