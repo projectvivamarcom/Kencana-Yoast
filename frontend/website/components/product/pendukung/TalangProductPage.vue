@@ -246,9 +246,7 @@ useHead({
           <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
             Spesifikasi Talang System
           </h2>
-          <p class="text-xs sm:text-sm text-slate-500 mt-1">
-            Dimensi presisi dan komposisi baja Zinium G300 berstandar SNI 4096:2007.
-          </p>
+          
         </div>
 
         <!-- Key Metrics 4-Column Bar in Pure HTML Code (Replaces raster text images) -->
@@ -328,7 +326,7 @@ useHead({
 
           <!-- Right: Pure Code Specs (Replaces Group-48096485-3.png raster image) -->
           <div class="flex flex-col justify-center space-y-5 text-left">
-            <div>
+            <div v-if="productInfo.materialName">
               <span class="text-[11px] sm:text-xs font-semibold text-slate-500 uppercase tracking-wider block mb-0.5">
                 Material
               </span>
@@ -340,7 +338,7 @@ useHead({
               </p>
             </div>
 
-            <div>
+            <div v-if="productInfo.sni">
               <span class="text-[11px] sm:text-xs font-semibold text-slate-500 uppercase tracking-wider block mb-0.5">
                 SNI Material
               </span>

@@ -238,9 +238,6 @@ useHead({
             <h3 class="text-sm sm:text-base font-extrabold text-slate-900 tracking-tight">
               Tabel Matriks Dimensi &amp; Berat Besi Wide Flange (WF)
             </h3>
-            <span class="text-xs font-bold text-red-600 bg-red-50 px-2.5 py-1 rounded-full border border-red-100">
-              SNI 07-7178-2006
-            </span>
           </div>
 
           <div class="overflow-x-auto">

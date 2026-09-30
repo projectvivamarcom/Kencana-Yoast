@@ -135,7 +135,7 @@ defineExpose({
       <!-- RIGHT COLUMN: Real Typography Specifications & Dynamic Color Selector -->
       <div class="flex flex-col justify-center space-y-4 sm:space-y-5">
         <!-- 1. Bahan -->
-        <div>
+        <div v-if="materialTitle">
           <span class="text-[11px] sm:text-xs font-semibold text-slate-500 uppercase tracking-wider block mb-0.5">
             Bahan Material
           </span>
@@ -146,7 +146,7 @@ defineExpose({
         </div>
 
         <!-- 2. SNI Bahan -->
-        <div>
+        <div v-if="sniTitle">
           <span class="text-[11px] sm:text-xs font-semibold text-slate-500 uppercase tracking-wider block mb-0.5">
             Standar Mutu SNI
           </span>
@@ -156,7 +156,7 @@ defineExpose({
         </div>
 
         <!-- 3. Karakteristik / Keunggulan Teknis -->
-        <div>
+        <div v-if="characteristics">
           <span class="text-[11px] sm:text-xs font-semibold text-slate-500 uppercase tracking-wider block mb-0.5">
             Karakteristik Produk
           </span>

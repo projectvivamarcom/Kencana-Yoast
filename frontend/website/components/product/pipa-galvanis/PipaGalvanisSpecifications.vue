@@ -36,13 +36,11 @@ const { specifications, productInfo } = usePipaGalvanisProduct()
               Bahan Material
             </div>
             <h3 class="text-2xl font-extrabold text-slate-900 mb-1">
-              Galvanis (Z12)
+              Baja Lapis Zinc
             </h3>
-            <div class="text-sm font-bold text-[#E31E24] mb-3">
-              SNI 07-2053-2006
-            </div>
+            
             <p class="text-xs text-slate-600 leading-relaxed">
-              Baja karbon struktural berlapis zinc murni Z12 tahan karat optimal terhadap kelembapan udara tropis.
+              Pipa kotak (persegi) yang terbuat dari baja dan dilapisi oleh pelindung yang terbuat dari bahan Zinc.
             </p>
           </div>
           <div class="mt-6 pt-4 border-t border-slate-100 flex items-center gap-3">

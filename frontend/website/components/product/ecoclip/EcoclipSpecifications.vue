@@ -199,46 +199,16 @@ const resetCamera = () => {
 
       <!-- RIGHT COLUMN: Real Typography Specifications & Color Selector (Text Code) -->
       <div class="flex flex-col justify-center space-y-4 sm:space-y-5">
-        <!-- 1. Material -->
-        <div>
-          <span class="text-[11px] sm:text-xs font-semibold text-slate-500 uppercase tracking-wider block mb-0.5">
-            Material
-          </span>
-          <h2 class="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
-            Zinium G550
-          </h2>
-          <p class="text-xs text-slate-500 font-medium">
-            Tegangan leleh minimum 5500 kg/cm² (Baja Mutu Tinggi)
-          </p>
-        </div>
-
-        <!-- 2. SNI Material -->
-        <div>
-          <span class="text-[11px] sm:text-xs font-semibold text-slate-500 uppercase tracking-wider block mb-0.5">
-            SNI Material
-          </span>
-          <div class="text-xl sm:text-2xl font-bold font-geist text-slate-900 tracking-tight">
-            4096:2007 &amp; SNI 8399:2017
-          </div>
-        </div>
-
-        <!-- 3. Lapisan Pelindung & Karakteristik (Text Code from Spek-atap1-.png) -->
-        <div class="space-y-1.5 bg-slate-50/80 p-3.5 rounded-xl border border-slate-200/70">
-          <div class="flex items-center justify-between text-xs sm:text-sm">
-            <span class="text-slate-500 font-medium">Lapisan Pelindung:</span>
-            <span class="font-bold text-slate-800">Zinc – Aluminium (55% Al, 43.5% Zn, 1.5% Si)</span>
-          </div>
-          <div class="flex items-center justify-between text-xs sm:text-sm pt-1 border-t border-slate-200/60">
-            <span class="text-slate-500 font-medium">Sudut Kemiringan:</span>
-            <span class="font-bold text-slate-800">5° Maksimal 60° (Mulai 1° Sangat Landai)</span>
-          </div>
-          <div class="flex items-center justify-between text-xs sm:text-sm pt-1 border-t border-slate-200/60">
-            <span class="text-slate-500 font-medium">Panjang Maksimum:</span>
-            <span class="font-bold text-slate-800">14 Meter (*>14 M dapat menggunakan ROS)</span>
-          </div>
-          <div class="flex items-center justify-between text-xs sm:text-sm pt-1 border-t border-slate-200/60">
-            <span class="text-slate-500 font-medium">Tipe Sambungan:</span>
-            <span class="font-bold text-emerald-700">Boltless (Klip Pengunci Tersembunyi)</span>
+        <!-- Parameter Specifications (Text Code) -->
+        <div v-if="specDetails && specDetails.length" class="space-y-1.5 bg-slate-50/80 p-3.5 rounded-xl border border-slate-200/70">
+          <div
+            v-for="(item, idx) in specDetails"
+            :key="item.label"
+            class="flex items-center justify-between text-xs sm:text-sm"
+            :class="idx > 0 ? 'pt-1.5 border-t border-slate-200/60' : ''"
+          >
+            <span class="text-slate-500 font-medium">{{ item.label }}:</span>
+            <span class="font-bold text-slate-800">{{ item.value }}</span>
           </div>
         </div>
 

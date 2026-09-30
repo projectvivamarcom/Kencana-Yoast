@@ -44,9 +44,9 @@ export const useBautProduct = () => {
     technicalBannerText:
       'Dirancang sedemikian rupa dengan lebar tidak sampai setengah meter, membuat atap ini mudah dipasang',
     model3dUrl: '/assets/pendukung/baut.glb',
-    materialName: 'Baja High Tensile Zinium G550',
-    materialSub: 'Baja Mutu Tinggi Tahan Geser & Tarik Ekstrem',
-    sni: 'SNI 4096:2007 / AS 3566',
+    materialName: '',
+    materialSub: '',
+    sni: '',
     panjangMax: '13 – 75 mm',
     lapisanPelindung: 'Ruspert Coating / Class 3 Zinc Electroplate'
   }

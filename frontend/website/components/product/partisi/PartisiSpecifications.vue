@@ -255,7 +255,7 @@ const resetCamera = () => {
       <!-- RIGHT COLUMN: Real Typography Specifications & Color Selector -->
       <div class="flex flex-col justify-center space-y-4 sm:space-y-5">
         <!-- 1. Material -->
-        <div>
+        <div v-if="materialName">
           <span class="text-[11px] sm:text-xs font-semibold text-slate-500 uppercase tracking-wider block mb-0.5">
             Material
           </span>
@@ -268,7 +268,7 @@ const resetCamera = () => {
         </div>
 
         <!-- 2. SNI Material -->
-        <div>
+        <div v-if="sni">
           <span class="text-[11px] sm:text-xs font-semibold text-slate-500 uppercase tracking-wider block mb-0.5">
             SNI Material
           </span>
@@ -293,7 +293,7 @@ const resetCamera = () => {
         </div>
 
         <!-- 4. Interactive Color Swatches Row -->
-        <div class="pt-1">
+        <div v-if="swatches && swatches.length > 0" class="pt-1">
           <div class="flex items-center gap-2.5 sm:gap-3 flex-wrap">
             <span class="text-xs font-bold text-slate-700 shrink-0">
               Warna

@@ -221,9 +221,6 @@ useHead({
           :spec-details="specDetails"
           :model3d-url="productData.model3dUrl"
           :swatches="colorSwatches"
-          material-name="Zinium G550"
-          material-sub="Tegangan leleh minimum 5500 kg/cm² (Baja Mutu Tinggi)"
-          sni="4096:2019 &amp; SNI 8399:2017"
         />
 
         <!-- Fitur & Keunggulan: 8 feature cards with Lucide icons -->

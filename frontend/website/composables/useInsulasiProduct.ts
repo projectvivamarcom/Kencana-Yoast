@@ -48,9 +48,9 @@ export const useInsulasiProduct = () => {
     technicalBannerText:
       'Tingkatkan efisiensi termal bangunan Anda dengan Bubble Insulation KENCANA – Pilihan cerdas untuk kenyamanan maksimal!',
     model3dUrl: '/assets/pendukung/bubble-insulation.glb',
-    materialName: 'Reflective Foil + Air Bubble Core',
-    materialSub: 'Laminasi Aluminium Foil Kemurnian Tinggi Bebas Serat Kaca',
-    sni: 'Standar Mutu Uji Termal & Akustik',
+    materialName: '',
+    materialSub: '',
+    sni: '',
     panjangMax: 'Roll 25 M / 30 M',
     lapisanPelindung: 'Double Sided Reflective Aluminium Foil'
   }

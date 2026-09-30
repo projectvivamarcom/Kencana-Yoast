@@ -114,56 +114,17 @@ const resetCamera = () => {
 
       <!-- RIGHT COLUMN: Real Typography Specifications & Finishing -->
       <div class="flex flex-col justify-center space-y-4 sm:space-y-5">
-        <!-- 1. Material -->
-        <div>
-          <span class="text-[11px] sm:text-xs font-semibold text-slate-500 uppercase tracking-wider block mb-0.5">
-            Material
-          </span>
-          <h2 class="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
-            Zinium G300 / G550
-          </h2>
-          <p class="text-xs sm:text-sm text-slate-500 font-medium mt-0.5">
-            Tegangan leleh minimum 5500 kg/cm²
-          </p>
-        </div>
-
-        <!-- 2. SNI Bahan -->
-        <div>
-          <span class="text-[11px] sm:text-xs font-semibold text-slate-500 uppercase tracking-wider block mb-0.5">
-            SNI Material
-          </span>
-          <div class="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight font-mono">
-            4096:2007
+        <!-- Parameter Specifications (Text Code) -->
+        <div v-if="materialSpecs && materialSpecs.length" class="space-y-1.5 bg-slate-50/80 p-3.5 rounded-xl border border-slate-200/70">
+          <div
+            v-for="(item, idx) in materialSpecs"
+            :key="item.label"
+            class="flex items-center justify-between text-xs sm:text-sm"
+            :class="idx > 0 ? 'pt-1.5 border-t border-slate-200/60' : ''"
+          >
+            <span class="text-slate-500 font-medium">{{ item.label }}:</span>
+            <span class="font-bold text-slate-800">{{ item.value }}</span>
           </div>
-          <p class="text-xs text-slate-500 mt-0.5">
-            Standar Nasional Indonesia baja lapis aluminium-seng
-          </p>
-        </div>
-
-        <!-- 3. Panjang Max -->
-        <div>
-          <span class="text-[11px] sm:text-xs font-semibold text-slate-500 uppercase tracking-wider block mb-0.5">
-            Panjang Maksimal
-          </span>
-          <p class="text-base sm:text-lg font-bold text-slate-800 tracking-tight">
-            Custom
-          </p>
-          <p class="text-xs text-slate-500 mt-0.5">
-            Disesuaikan dengan bentang busur &amp; tiang greenhouse
-          </p>
-        </div>
-
-        <!-- 4. Lapisan Pelindung & Karakteristik -->
-        <div>
-          <span class="text-[11px] sm:text-xs font-semibold text-slate-500 uppercase tracking-wider block mb-0.5">
-            Lapisan Pelindung
-          </span>
-          <p class="text-base sm:text-lg font-bold text-slate-800 tracking-tight mb-1">
-            Zinc – Aluminium
-          </p>
-          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed max-w-md">
-            Ketahanan prima terhadap kelembapan tinggi, kabut embun mikroklimat tanaman, dan paparan pupuk pertanian.
-          </p>
         </div>
 
         <!-- 5. Interactive Finishing Swatch -->

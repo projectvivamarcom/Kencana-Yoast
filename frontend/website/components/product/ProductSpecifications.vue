@@ -325,31 +325,17 @@ onMounted(() => {
 
       <!-- RIGHT COLUMN: Real Typography Specifications & Dynamic Color Selector -->
       <div class="flex flex-col justify-center space-y-4 sm:space-y-5">
-        <!-- 1. Bahan -->
-        <div>
-          <span class="text-[11px] sm:text-xs font-semibold text-slate-500 uppercase tracking-wider block mb-0.5">
-            Bahan
-          </span>
-          <h2 class="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
-            Pre-Painted Galvalum
-          </h2>
-        </div>
-
-        <!-- 2. SNI Bahan -->
-        <div>
-          <span class="text-[11px] sm:text-xs font-semibold text-slate-500 uppercase tracking-wider block mb-0.5">
-            SNI Bahan
-          </span>
-          <div class="text-xl sm:text-2xl font-bold font-geist text-slate-900 tracking-tight">
-            4096:2007
+        <!-- Parameter Specifications (Text Code, replacing images) -->
+        <div v-if="specDetails && specDetails.length" class="space-y-1.5 bg-slate-50/80 p-3.5 rounded-xl border border-slate-200/70">
+          <div
+            v-for="(item, idx) in specDetails"
+            :key="item.label"
+            class="flex items-center justify-between text-xs sm:text-sm"
+            :class="idx > 0 ? 'pt-1.5 border-t border-slate-200/60' : ''"
+          >
+            <span class="text-slate-500 font-medium">{{ item.label }}:</span>
+            <span class="font-bold text-slate-800">{{ item.value }}</span>
           </div>
-        </div>
-
-        <!-- 3. Karakteristik / Keunggulan 3D -->
-        <div>
-          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed max-w-md">
-            Memberikan tampilan 3D pada permukaan plafon
-          </p>
         </div>
 
         <!-- 4. Interactive Color Swatches Row -->

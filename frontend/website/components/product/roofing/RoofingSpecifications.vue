@@ -337,25 +337,25 @@ const resetCamera = () => {
       <!-- RIGHT COLUMN: Real Typography Specifications & Color Selector (Text Code) -->
       <div class="flex flex-col justify-center space-y-4 sm:space-y-5">
         <!-- 1. Material -->
-        <div>
+        <div v-if="materialName">
           <span class="text-[11px] sm:text-xs font-semibold text-slate-500 uppercase tracking-wider block mb-0.5">
             Material
           </span>
           <h2 class="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
-            {{ materialName || 'Zinium G550' }}
+            {{ materialName }}
           </h2>
-          <p class="text-xs text-slate-500 font-medium">
-            {{ materialSub || 'Tegangan leleh minimum 5500 kg/cm² (Baja Mutu Tinggi)' }}
+          <p v-if="materialSub" class="text-xs text-slate-500 font-medium">
+            {{ materialSub }}
           </p>
         </div>
 
         <!-- 2. SNI Material -->
-        <div>
+        <div v-if="sni">
           <span class="text-[11px] sm:text-xs font-semibold text-slate-500 uppercase tracking-wider block mb-0.5">
             SNI Material
           </span>
           <div class="text-xl sm:text-2xl font-bold font-geist text-slate-900 tracking-tight">
-            {{ sni || '4096:2007 & SNI 8399:2017' }}
+            {{ sni }}
           </div>
         </div>
 
@@ -373,7 +373,7 @@ const resetCamera = () => {
         </div>
 
         <!-- 4. Interactive Color Swatches Row -->
-        <div class="pt-1">
+        <div v-if="swatches && swatches.length > 0" class="pt-1">
           <div class="flex items-center gap-2.5 sm:gap-3 flex-wrap">
             <span class="text-xs font-bold text-slate-700 shrink-0">
               Warna

@@ -41,9 +41,9 @@ export const useTalangProduct = () => {
     technicalBannerText:
       'Memiliki berat yang ringan, talang air bahan aluminium memudahkan pemasangan',
     model3dUrl: '/assets/pendukung/talang.glb',
-    materialName: 'Zinium G300',
-    materialSub: 'Baja Lapis Zinc-Aluminium Berstandar Mutu Tinggi',
-    sni: 'SNI 4096:2007',
+    materialName: '',
+    materialSub: '',
+    sni: '',
     panjangMax: '4 Meter',
     lapisanPelindung: 'Zinc – Aluminium'
   }

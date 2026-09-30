@@ -356,37 +356,17 @@ onMounted(() => {
 
       <!-- RIGHT COLUMN: Real Typography Specifications & Color Selector -->
       <div class="flex flex-col justify-center space-y-4 sm:space-y-5">
-        <!-- 1. Material -->
-        <div>
-          <span class="text-[11px] sm:text-xs font-semibold text-slate-500 uppercase tracking-wider block mb-0.5">
-            Material
-          </span>
-          <h2 class="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
-            Zinium G550
-          </h2>
-        </div>
-
-        <!-- 2. SNI Bahan -->
-        <div>
-          <span class="text-[11px] sm:text-xs font-semibold text-slate-500 uppercase tracking-wider block mb-0.5">
-            SNI Material
-          </span>
-          <div class="text-xl sm:text-2xl font-bold font-geist text-slate-900 tracking-tight">
-            4096:2007
+        <!-- Parameter Specifications (Text Code) -->
+        <div v-if="materialSpecs && materialSpecs.length" class="space-y-1.5 bg-slate-50/80 p-3.5 rounded-xl border border-slate-200/70">
+          <div
+            v-for="(item, idx) in materialSpecs"
+            :key="item.label"
+            class="flex items-center justify-between text-xs sm:text-sm"
+            :class="idx > 0 ? 'pt-1.5 border-t border-slate-200/60' : ''"
+          >
+            <span class="text-slate-500 font-medium">{{ item.label }}:</span>
+            <span class="font-bold text-slate-800">{{ item.value }}</span>
           </div>
-        </div>
-
-        <!-- 3. Lapisan Pelindung & Karakteristik -->
-        <div>
-          <span class="text-[11px] sm:text-xs font-semibold text-slate-500 uppercase tracking-wider block mb-0.5">
-            Lapisan Pelindung &amp; Fungsi
-          </span>
-          <p class="text-sm font-bold text-slate-800 tracking-tight mb-1">
-            Baja Paduan Seng – Aluminium (BjLAS)
-          </p>
-          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed max-w-md">
-            Kisi-kisi dekoratif untuk pengaturan sirkulasi udara alami dan estetika langit-langit modern tanpa membebani struktur.
-          </p>
         </div>
 
         <!-- 4. Interactive Color Swatches Row -->
