@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref, onMounted, nextTick } from 'vue'
-import { Download, FileText, ChevronLeft, ChevronRight } from 'lucide-vue-next'
+import { Download, FileText } from 'lucide-vue-next'
 
 definePageMeta({
   alias: ['/perusahaan']
@@ -25,7 +25,7 @@ useHead({
   ]
 })
 
-// 3D Models Configuration for Keunggulan Produk (Ceiling Cherry Wood, Atap Merah Merapi di tengah, Airclad Coklat Bengkalis)
+// 3D Models Configuration for Keunggulan Produk (Atap, Ceiling Cherry Wood, Airclad Coklat Bengkalis)
 interface KeunggulanModelItem {
   id: string
   name: string
@@ -39,6 +39,16 @@ interface KeunggulanModelItem {
 
 const keunggulanModels: KeunggulanModelItem[] = [
   {
+    id: 'atap',
+    name: 'Atap Econine',
+    src: '/assets/roofing-walling/atap/Econine.glb',
+    alt: '3D Model Keunggulan Produk Atap Baja Ringan KENCANA Econine',
+    cameraOrbit: '40deg 60deg auto',
+    factor: [0.85, 0.08, 0.08, 1.0],
+    roughness: 0.35,
+    metallic: 0.15
+  },
+  {
     id: 'ceiling',
     name: 'Ceiling 3D',
     src: '/models/Ceiling-3D-Embos.glb',
@@ -47,16 +57,6 @@ const keunggulanModels: KeunggulanModelItem[] = [
     factor: [1.0, 1.0, 1.0, 1.0],
     roughness: 0.45,
     metallic: 0.05
-  },
-  {
-    id: 'atap',
-    name: 'Atap Econine',
-    src: '/assets/roofing-walling/atap/Econine.glb',
-    alt: '3D Model Keunggulan Produk Atap Baja Ringan KENCANA Econine Merah Merapi',
-    cameraOrbit: '40deg 60deg auto',
-    factor: [0.85, 0.08, 0.08, 1.0],
-    roughness: 0.35,
-    metallic: 0.15
   },
   {
     id: 'airclad',
@@ -69,22 +69,6 @@ const keunggulanModels: KeunggulanModelItem[] = [
     metallic: 0.18
   }
 ]
-
-const mobileIndex = ref(1) // Default to center red Atap Econine
-
-const prevModel = () => {
-  mobileIndex.value = (mobileIndex.value - 1 + keunggulanModels.length) % keunggulanModels.length
-  nextTick(() => {
-    applyAllModelColors()
-  })
-}
-
-const nextModel = () => {
-  mobileIndex.value = (mobileIndex.value + 1) % keunggulanModels.length
-  nextTick(() => {
-    applyAllModelColors()
-  })
-}
 
 const applyColorToModelElement = (mv: any, item: KeunggulanModelItem) => {
   if (!mv || !mv.model) return false
@@ -429,125 +413,83 @@ const keunggulanPillars = [
     </div>
 
     <!-- Center Product 3D Interactive Models: HANYA 3D SAJA TANPA ELEMEN LAIN, TANPA TOMBOL RESET ATAU PERBESAR -->
-    <div class="relative w-full max-w-[440px] md:max-w-none mx-auto my-6 sm:my-8 md:my-12">
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 items-center">
-        <!-- 1. Ceiling 3D (Cherry Wood) -->
-        <div
-          class="w-full h-[280px] xs:h-[320px] sm:h-[350px] md:h-[400px] items-center justify-center"
-          :class="mobileIndex === 0 ? 'flex' : 'hidden md:flex'"
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 my-6 sm:my-8 md:my-12 items-center">
+      <!-- 1. Atap Econine (Merah Merapi) -->
+      <div class="w-full h-[300px] sm:h-[350px] md:h-[400px] flex items-center justify-center">
+        <model-viewer
+          data-model-id="atap"
+          src="/assets/roofing-walling/atap/Econine.glb"
+          alt="3D Model Keunggulan Produk Atap Baja Ringan KENCANA Econine"
+          loading="eager"
+          camera-controls
+          auto-rotate
+          auto-rotate-delay="0"
+          rotation-per-second="18deg"
+          shadow-intensity="1.2"
+          shadow-softness="0.8"
+          exposure="1.15"
+          camera-orbit="40deg 60deg auto"
+          min-camera-orbit="auto auto auto"
+          max-camera-orbit="auto auto auto"
+          touch-action="pan-y"
+          interaction-prompt="none"
+          @load="(e: Event) => handleModelLoad(keunggulanModels[0], e)"
+          class="w-full h-full bg-transparent focus:outline-none cursor-grab active:cursor-grabbing"
+          style="--poster-color: transparent;"
         >
-          <model-viewer
-            data-model-id="ceiling"
-            src="/models/Ceiling-3D-Embos.glb"
-            alt="3D Model Keunggulan Produk Ceiling 3D KENCANA Cherry Wood"
-            loading="eager"
-            camera-controls
-            auto-rotate
-            auto-rotate-delay="0"
-            rotation-per-second="18deg"
-            shadow-intensity="1.2"
-            shadow-softness="0.8"
-            exposure="1.15"
-            camera-orbit="40deg 65deg auto"
-            min-camera-orbit="auto auto auto"
-            max-camera-orbit="auto auto auto"
-            touch-action="pan-y"
-            interaction-prompt="none"
-            @load="(e: Event) => handleModelLoad(keunggulanModels[0], e)"
-            class="w-full h-full bg-transparent focus:outline-none cursor-grab active:cursor-grabbing"
-            style="--poster-color: transparent;"
-          >
-          </model-viewer>
-        </div>
-
-        <!-- 2. Atap Econine (Merah Merapi) - DITENGAH -->
-        <div
-          class="w-full h-[280px] xs:h-[320px] sm:h-[350px] md:h-[400px] items-center justify-center"
-          :class="mobileIndex === 1 ? 'flex' : 'hidden md:flex'"
-        >
-          <model-viewer
-            data-model-id="atap"
-            src="/assets/roofing-walling/atap/Econine.glb"
-            alt="3D Model Keunggulan Produk Atap Baja Ringan KENCANA Econine Merah Merapi"
-            loading="eager"
-            camera-controls
-            auto-rotate
-            auto-rotate-delay="0"
-            rotation-per-second="18deg"
-            shadow-intensity="1.2"
-            shadow-softness="0.8"
-            exposure="1.15"
-            camera-orbit="40deg 60deg auto"
-            min-camera-orbit="auto auto auto"
-            max-camera-orbit="auto auto auto"
-            touch-action="pan-y"
-            interaction-prompt="none"
-            @load="(e: Event) => handleModelLoad(keunggulanModels[1], e)"
-            class="w-full h-full bg-transparent focus:outline-none cursor-grab active:cursor-grabbing"
-            style="--poster-color: transparent;"
-          >
-          </model-viewer>
-        </div>
-
-        <!-- 3. Airclad (Coklat Bengkalis) -->
-        <div
-          class="w-full h-[280px] xs:h-[320px] sm:h-[350px] md:h-[400px] items-center justify-center"
-          :class="mobileIndex === 2 ? 'flex' : 'hidden md:flex'"
-        >
-          <model-viewer
-            data-model-id="airclad"
-            src="/assets/roofing-walling/atap/Airclad.glb"
-            alt="3D Model Keunggulan Produk Dinding Ventilasi KENCANA Airclad Coklat Bengkalis"
-            loading="eager"
-            camera-controls
-            auto-rotate
-            auto-rotate-delay="0"
-            rotation-per-second="18deg"
-            shadow-intensity="1.2"
-            shadow-softness="0.8"
-            exposure="1.15"
-            camera-orbit="40deg 60deg auto"
-            min-camera-orbit="auto auto auto"
-            max-camera-orbit="auto auto auto"
-            touch-action="pan-y"
-            interaction-prompt="none"
-            @load="(e: Event) => handleModelLoad(keunggulanModels[2], e)"
-            class="w-full h-full bg-transparent focus:outline-none cursor-grab active:cursor-grabbing"
-            style="--poster-color: transparent;"
-          >
-          </model-viewer>
-        </div>
+        </model-viewer>
       </div>
 
-      <!-- Mobile Prev & Next Navigation Buttons -->
-      <button
-        type="button"
-        @click="prevModel"
-        class="md:hidden absolute -left-1 sm:left-0 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/90 hover:bg-white text-gray-800 shadow-md border border-gray-200/80 flex items-center justify-center transition-all active:scale-90 z-10"
-        aria-label="Model Sebelumnya"
-      >
-        <ChevronLeft class="w-5 h-5" />
-      </button>
-      <button
-        type="button"
-        @click="nextModel"
-        class="md:hidden absolute -right-1 sm:right-0 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/90 hover:bg-white text-gray-800 shadow-md border border-gray-200/80 flex items-center justify-center transition-all active:scale-90 z-10"
-        aria-label="Model Selanjutnya"
-      >
-        <ChevronRight class="w-5 h-5" />
-      </button>
+      <!-- 2. Ceiling 3D (Cherry Wood) -->
+      <div class="w-full h-[300px] sm:h-[350px] md:h-[400px] flex items-center justify-center">
+        <model-viewer
+          data-model-id="ceiling"
+          src="/models/Ceiling-3D-Embos.glb"
+          alt="3D Model Keunggulan Produk Ceiling 3D KENCANA Cherry Wood"
+          loading="eager"
+          camera-controls
+          auto-rotate
+          auto-rotate-delay="0"
+          rotation-per-second="18deg"
+          shadow-intensity="1.2"
+          shadow-softness="0.8"
+          exposure="1.15"
+          camera-orbit="40deg 65deg auto"
+          min-camera-orbit="auto auto auto"
+          max-camera-orbit="auto auto auto"
+          touch-action="pan-y"
+          interaction-prompt="none"
+          @load="(e: Event) => handleModelLoad(keunggulanModels[1], e)"
+          class="w-full h-full bg-transparent focus:outline-none cursor-grab active:cursor-grabbing"
+          style="--poster-color: transparent;"
+        >
+        </model-viewer>
+      </div>
 
-      <!-- Mobile Pagination Dots -->
-      <div class="flex md:hidden items-center justify-center gap-2 mt-3">
-        <button
-          v-for="(_, idx) in keunggulanModels"
-          :key="idx"
-          type="button"
-          @click="mobileIndex = idx; nextTick(() => applyAllModelColors())"
-          class="h-2 rounded-full transition-all duration-300"
-          :class="mobileIndex === idx ? 'w-6 bg-[#C90000]' : 'w-2 bg-gray-300 hover:bg-gray-400'"
-          :aria-label="`Pilih 3D model ${idx + 1}`"
-        />
+      <!-- 3. Airclad (Coklat Bengkalis) -->
+      <div class="w-full h-[300px] sm:h-[350px] md:h-[400px] flex items-center justify-center">
+        <model-viewer
+          data-model-id="airclad"
+          src="/assets/roofing-walling/atap/Airclad.glb"
+          alt="3D Model Keunggulan Produk Dinding Ventilasi KENCANA Airclad Coklat Bengkalis"
+          loading="eager"
+          camera-controls
+          auto-rotate
+          auto-rotate-delay="0"
+          rotation-per-second="18deg"
+          shadow-intensity="1.2"
+          shadow-softness="0.8"
+          exposure="1.15"
+          camera-orbit="40deg 60deg auto"
+          min-camera-orbit="auto auto auto"
+          max-camera-orbit="auto auto auto"
+          touch-action="pan-y"
+          interaction-prompt="none"
+          @load="(e: Event) => handleModelLoad(keunggulanModels[2], e)"
+          class="w-full h-full bg-transparent focus:outline-none cursor-grab active:cursor-grabbing"
+          style="--poster-color: transparent;"
+        >
+        </model-viewer>
       </div>
     </div>
 
