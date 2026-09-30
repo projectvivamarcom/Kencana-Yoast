@@ -3,6 +3,7 @@ import { useWideFlangeProduct } from '~/composables/useWideFlangeProduct'
 import ProductHeroBanner from '~/components/product/ProductHeroBanner.vue'
 import RoofingTechnicalBanner from '~/components/product/roofing/RoofingTechnicalBanner.vue'
 import ProductStickyNav from '~/components/product/ProductStickyNav.vue'
+import RoofingSpecifications from '~/components/product/roofing/RoofingSpecifications.vue'
 import RoofingFeatures from '~/components/product/roofing/RoofingFeatures.vue'
 import RoofingTypes from '~/components/product/roofing/RoofingTypes.vue'
 import RoofingAccessories from '~/components/product/roofing/RoofingAccessories.vue'
@@ -21,6 +22,7 @@ const {
   productData,
   navSections,
   keyMetrics,
+  colorSwatches,
   wfTable,
   specDetails,
   features,
@@ -205,32 +207,28 @@ useHead({
     <main class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-12 sm:space-y-16">
       <!-- Unified Specifications & Features Card Box matching live site (radial-gradient) -->
       <div
-        id="Spesifikasi"
-        class="w-full rounded-3xl sm:rounded-[32px] border border-slate-200/70 p-6 sm:p-10 lg:p-14 shadow-xs transition-all space-y-10 sm:space-y-12"
+        class="w-full rounded-3xl sm:rounded-[32px] border border-slate-200/70 p-6 sm:p-10 lg:p-14 shadow-xs transition-all"
         style="background: radial-gradient(ellipse at center, #FFFFFF 40%, #F0F0F0 100%);"
       >
-        <!-- Section Title -->
-        <div class="text-center max-w-md mx-auto">
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
-            Spesifikasi
-          </h2>
-        </div>
+        <RoofingSpecifications
+          :metrics="keyMetrics"
+          :spec-details="specDetails"
+          :model3d-url="productData.model3dUrl"
+          :swatches="colorSwatches"
+        />
 
-        <!-- 4-Column Key Metrics Bar -->
-        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6">
-          <div
-            v-for="(metric, idx) in keyMetrics"
-            :key="idx"
-            class="bg-white/90 backdrop-blur-xs rounded-2xl p-4 sm:p-5 border border-slate-200/80 shadow-xs text-center"
-          >
-            <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1">
-              {{ metric.label }}
-            </p>
-            <p class="text-base sm:text-lg font-extrabold text-[#C90000]">
-              {{ metric.value }}
-            </p>
-          </div>
-        </div>
+        <!-- Fitur & Keunggulan: Clean HTML Typography with Modern Lucide Icons -->
+        <RoofingFeatures
+          :features="features"
+        />
+      </div>
+
+      <!-- Tipe & Dimensi: Pure HTML Cards + Dimensional Matrix Table -->
+      <section id="Tipe" class="w-full space-y-8 scroll-mt-28 lg:scroll-mt-36">
+        <RoofingTypes
+          :product-title="productData.title"
+          :types="typesList"
+        />
 
         <!-- Dimensional Matrix Table from Live Site -->
         <div class="bg-white rounded-2xl border border-slate-200/90 shadow-xs overflow-hidden">
@@ -268,39 +266,7 @@ useHead({
             </table>
           </div>
         </div>
-
-        <!-- Parameter Specifications Detail Table -->
-        <div class="bg-white rounded-2xl border border-slate-200/90 shadow-xs overflow-hidden">
-          <div class="px-6 py-4 border-b border-slate-200/80 bg-slate-50/80">
-            <h3 class="text-sm sm:text-base font-extrabold text-slate-900 tracking-tight">
-              Parameter Spesifikasi Teknis Lengkap
-            </h3>
-          </div>
-          <div class="divide-y divide-slate-100 text-xs sm:text-sm">
-            <div
-              v-for="(spec, idx) in specDetails"
-              :key="idx"
-              class="grid grid-cols-1 sm:grid-cols-3 p-4 sm:px-6 hover:bg-slate-50/60 transition-colors"
-            >
-              <div class="font-bold text-slate-700 sm:col-span-1">{{ spec.label }}</div>
-              <div class="text-slate-600 sm:col-span-2 mt-1 sm:mt-0 font-normal">{{ spec.value }}</div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Fitur & Keunggulan: Clean HTML Typography with Modern Lucide Icons -->
-        <div id="Fitur&Keunggulan" class="pt-4">
-          <RoofingFeatures
-            :features="features"
-          />
-        </div>
-      </div>
-
-      <!-- Tipe & Dimensi: Pure HTML Cards -->
-      <RoofingTypes
-        :product-title="productData.title"
-        :types="typesList"
-      />
+      </section>
 
       <!-- Aksesoris & Penunjang: Pure HTML Cards with Clean Photos -->
       <RoofingAccessories

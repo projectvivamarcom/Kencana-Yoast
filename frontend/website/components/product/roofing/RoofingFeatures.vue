@@ -22,7 +22,13 @@ import {
   HelpCircle,
   Monitor,
   FlaskConical,
-  FileCheck
+  FileCheck,
+  Crosshair,
+  Activity,
+  Wrench,
+  Sun,
+  VolumeX,
+  Feather
 } from 'lucide-vue-next'
 
 export interface RoofingFeatureItem {
@@ -66,7 +72,13 @@ const iconMap: Record<string, any> = {
   ShieldAlert,
   Monitor,
   FlaskConical,
-  FileCheck
+  FileCheck,
+  Crosshair,
+  Activity,
+  Wrench,
+  Sun,
+  VolumeX,
+  Feather
 }
 
 const resolveIcon = (name?: string, fallbackIdx = 0) => {

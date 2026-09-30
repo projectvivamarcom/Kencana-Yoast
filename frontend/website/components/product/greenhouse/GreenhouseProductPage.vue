@@ -96,19 +96,25 @@ useHead({
     />
 
     <!-- 5. Main Product Content Container -->
-    <main class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-12 py-6">
-      <!-- Spesifikasi: 3D Model Viewer + Material Specs + Swatch + 4 Key Metrics Bar -->
-      <GreenhouseSpecifications
-        :metrics="keyMetrics"
-        :material-specs="materialSpecs"
-        :model3d-url="productData.model3dUrl"
-        :swatches="colorSwatches"
-      />
+    <main class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-12 sm:space-y-16">
+      <!-- Unified Specifications & Features Card Box matching live site (radial-gradient) -->
+      <div
+        class="w-full rounded-3xl sm:rounded-[32px] border border-slate-200/70 p-6 sm:p-10 lg:p-14 shadow-xs transition-all"
+        style="background: radial-gradient(ellipse at center, #FFFFFF 40%, #F0F0F0 100%);"
+      >
+        <!-- Spesifikasi: 3D Model Viewer + Material Specs + Swatch + 4 Key Metrics Bar -->
+        <GreenhouseSpecifications
+          :metrics="keyMetrics"
+          :material-specs="materialSpecs"
+          :model3d-url="productData.model3dUrl"
+          :swatches="colorSwatches"
+        />
 
-      <!-- Fitur & Keunggulan: 5 Cards with Modern Lucide Icons -->
-      <GreenhouseFeatures
-        :features="features"
-      />
+        <!-- Fitur & Keunggulan: 5 Cards with Modern Lucide Icons -->
+        <GreenhouseFeatures
+          :features="features"
+        />
+      </div>
 
       <!-- Aksesoris & Penunjang: Baut Waferhead, Kawat Las, Drilling Screw -->
       <GreenhouseAccessories

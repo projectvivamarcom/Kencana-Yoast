@@ -111,25 +111,31 @@ useHead({
     />
 
     <!-- 5. Main Product Content Sections Container -->
-    <main class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-12 py-6">
-      <!-- Section A: Spesifikasi Para-Para & 3D Interactive Model with PBR Colors -->
-      <ParaParaSpecifications
-        :metrics="keyMetrics"
-        :material-specs="materialSpecs"
-        :swatches="colorSwatches"
-        :active-color="activeColor"
-        :model-url="productData.model3dUrl"
-        :hanger-model-url="productData.hangerModel3dUrl"
-        :technical-profile-image="productData.technicalProfileImage"
-        :technical-hanger-image="productData.technicalHangerImage"
-        @select-color="selectColor"
-        @open-technical-drawing="openTechnicalDrawing"
-      />
+    <main class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-12 sm:space-y-16">
+      <!-- Unified Specifications & Features Card Box matching live site (radial-gradient) -->
+      <div
+        class="w-full rounded-3xl sm:rounded-[32px] border border-slate-200/70 p-6 sm:p-10 lg:p-14 shadow-xs transition-all"
+        style="background: radial-gradient(ellipse at center, #FFFFFF 40%, #F0F0F0 100%);"
+      >
+        <!-- Section A: Spesifikasi Para-Para & 3D Interactive Model with PBR Colors -->
+        <ParaParaSpecifications
+          :metrics="keyMetrics"
+          :material-specs="materialSpecs"
+          :swatches="colorSwatches"
+          :active-color="activeColor"
+          :model-url="productData.model3dUrl"
+          :hanger-model-url="productData.hangerModel3dUrl"
+          :technical-profile-image="productData.technicalProfileImage"
+          :technical-hanger-image="productData.technicalHangerImage"
+          @select-color="selectColor"
+          @open-technical-drawing="openTechnicalDrawing"
+        />
 
-      <!-- Section B: Fitur & Keunggulan (8 Cards in Pure HTML with Modern Icons) -->
-      <ParaParaFeatures
-        :features="features"
-      />
+        <!-- Section B: Fitur & Keunggulan (8 Cards in Pure HTML with Modern Icons) -->
+        <ParaParaFeatures
+          :features="features"
+        />
+      </div>
 
       <!-- Section C: Spesifikasi Hanger Plafon (3D Model #2 with Hanger-Plafon.glb) -->
       <ParaParaHangerSpecSection

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, onMounted, nextTick } from 'vue'
+import { ref, computed, onMounted, nextTick } from 'vue'
 import {
   Zap,
   Layers,
@@ -16,6 +16,7 @@ import { useBautProduct } from '~/composables/useBautProduct'
 import ProductHeroBanner from '~/components/product/ProductHeroBanner.vue'
 import RoofingTechnicalBanner from '~/components/product/roofing/RoofingTechnicalBanner.vue'
 import ProductStickyNav from '~/components/product/ProductStickyNav.vue'
+import RoofingFeatures from '~/components/product/roofing/RoofingFeatures.vue'
 import TechnicalDrawingModal from '~/components/product/TechnicalDrawingModal.vue'
 
 const {
@@ -30,6 +31,15 @@ const {
   navSections,
   seoData
 } = useBautProduct()
+
+const roofingFormattedFeatures = computed(() =>
+  features.map((f, i) => ({
+    id: `baut-feat-${i}`,
+    title: f.title,
+    description: f.description,
+    iconName: f.icon
+  }))
+)
 
 const activeSection = ref('Spesifikasi')
 const isTechnicalDrawingOpen = ref(false)
@@ -385,45 +395,14 @@ useHead({
             </div>
           </div>
         </div>
+
+        <!-- Fitur & Keunggulan: Clean HTML Typography with Modern Lucide Icons -->
+        <RoofingFeatures
+          :features="roofingFormattedFeatures"
+          title="Fitur &amp; Keunggulan Baut KENCANA"
+          subtitle="Daya cengkeram kuat dan presisi dengan perlindungan anti korosi ekstra untuk menjamin keamanan konstruksi baja ringan."
+        />
       </div>
-
-      <!-- 6. Fitur & Keunggulan Section (Pure Code with Lucide Icons, NO raster banners) -->
-      <section id="Fitur&Keunggulan" class="w-full scroll-mt-28">
-        <div class="text-center max-w-2xl mx-auto mb-10">
-          <span class="text-[10px] sm:text-xs font-bold uppercase tracking-[0.15em] text-[#B3000B] block mb-1">
-            KEUNGGULAN PRODUK
-          </span>
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
-            Fitur &amp; Keunggulan Baut KENCANA
-          </h2>
-          <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">
-            Daya cengkeram kuat dan presisi dengan perlindungan anti korosi ekstra untuk menjamin keamanan konstruksi baja ringan.
-          </p>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          <div
-            v-for="(feature, index) in features"
-            :key="index"
-            class="bg-white rounded-2xl p-6 border border-slate-200/90 shadow-xs hover:shadow-md transition-all duration-300 hover:-translate-y-1 flex flex-col justify-start"
-          >
-            <!-- Modern Red Badge with Lucide Icon -->
-            <div class="w-12 h-12 rounded-xl bg-red-50 text-[#E3000F] flex items-center justify-center mb-4">
-              <component :is="iconMap[feature.icon]" :size="24" class="stroke-[1.8]" />
-            </div>
-
-            <!-- Title in Pure Typography -->
-            <h3 class="text-base font-bold text-slate-900 mb-2 leading-snug">
-              {{ feature.title }}
-            </h3>
-
-            <!-- Description in Pure Typography -->
-            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal">
-              {{ feature.description }}
-            </p>
-          </div>
-        </div>
-      </section>
     </main>
 
     <!-- 11. Technical Drawing Modal Lightbox -->

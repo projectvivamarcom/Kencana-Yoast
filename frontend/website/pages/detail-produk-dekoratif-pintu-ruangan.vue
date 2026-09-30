@@ -107,22 +107,28 @@ useHead({
     />
 
     <!-- 5. Main Product Content Sections Container -->
-    <main class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-12 py-6">
-      <!-- Section 1: Spesifikasi & Varian Pintu (Replacing 3D Model Viewer) -->
-      <PintuSpecifications
-        ref="pintuSpecsRef"
-        :door-models="doorModels"
-        :metrics="keyMetrics"
-        :swatches="colorSwatches"
-        :initial-model-id="selectedModelId"
-        @select-model="selectModel"
-        @open-technical-drawing="openTechnicalDrawing"
-      />
+    <main class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-12 sm:space-y-16">
+      <!-- Unified Specifications & Features Card Box matching live site (radial-gradient) -->
+      <div
+        class="w-full rounded-3xl sm:rounded-[32px] border border-slate-200/70 p-6 sm:p-10 lg:p-14 shadow-xs transition-all"
+        style="background: radial-gradient(ellipse at center, #FFFFFF 40%, #F0F0F0 100%);"
+      >
+        <!-- Section 1: Spesifikasi & Varian Pintu (Replacing 3D Model Viewer) -->
+        <PintuSpecifications
+          ref="pintuSpecsRef"
+          :door-models="doorModels"
+          :metrics="keyMetrics"
+          :swatches="colorSwatches"
+          :initial-model-id="selectedModelId"
+          @select-model="selectModel"
+          @open-technical-drawing="openTechnicalDrawing"
+        />
 
-      <!-- Section 2: Fitur & Keunggulan (Pure HTML Typography & Authentic Icons) -->
-      <ProductFeatures
-        :features="features"
-      />
+        <!-- Section 2: Fitur & Keunggulan (Pure HTML Typography & Authentic Icons) -->
+        <ProductFeatures
+          :features="features"
+        />
+      </div>
 
       <!-- Section 3: Tipe & Varian Model Pintu Lengkap (Full Catalog Grid) -->
       <PintuTypesSection

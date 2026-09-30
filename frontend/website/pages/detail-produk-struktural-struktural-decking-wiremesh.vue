@@ -3,7 +3,7 @@ import { useWireMeshProduct } from '~/composables/useWireMeshProduct'
 import ProductHeroBanner from '~/components/product/ProductHeroBanner.vue'
 import RoofingTechnicalBanner from '~/components/product/roofing/RoofingTechnicalBanner.vue'
 import ProductStickyNav from '~/components/product/ProductStickyNav.vue'
-import PartisiSpecifications from '~/components/product/partisi/PartisiSpecifications.vue'
+import RoofingSpecifications from '~/components/product/roofing/RoofingSpecifications.vue'
 import RoofingFeatures from '~/components/product/roofing/RoofingFeatures.vue'
 import RoofingTypes from '~/components/product/roofing/RoofingTypes.vue'
 import RoofingAccessories from '~/components/product/roofing/RoofingAccessories.vue'
@@ -226,13 +226,10 @@ useHead({
         class="w-full rounded-3xl sm:rounded-[32px] border border-slate-200/70 p-6 sm:p-10 lg:p-14 shadow-xs transition-all"
         style="background: radial-gradient(ellipse at center, #FFFFFF 40%, #F0F0F0 100%);"
       >
-        <PartisiSpecifications
+        <RoofingSpecifications
           :metrics="keyMetrics"
-          :core-specs="compactSpecs"
-          :model3d-url="productData.model3dUrl"
-          :has-3d-model="productData.has3dModel"
-          :product-image="productData.productImage"
-          visual-badge-text="Model 3D Wire Mesh"
+          :spec-details="specDetails"
+          :model3d-url="productData.model3dUrl || productData.productImage"
           :swatches="colorSwatches"
         />
 

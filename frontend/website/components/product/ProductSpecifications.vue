@@ -257,7 +257,7 @@ onMounted(() => {
 <template>
   <section id="Spesifikasi" class="w-full py-2 sm:py-4 scroll-mt-28">
     <!-- Key Metrics 4-Column Bar: Moved to Top (Directly below Red Sticky Navbar) -->
-    <div class="mb-6 sm:mb-8 bg-white/90 rounded-xl border border-slate-200/80 p-3.5 sm:p-4 shadow-2xs">
+    <div class="mb-6 sm:mb-8 bg-slate-50/80 rounded-xl border border-slate-200/80 p-3.5 sm:p-4 shadow-xs">
       <div class="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-0 divide-y md:divide-y-0 md:divide-x divide-slate-200/80">
         <div
           v-for="(metric, idx) in metrics"
