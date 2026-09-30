@@ -56,7 +56,8 @@ Write-Host "  -> Password Tunnel IP: $myIp" -ForegroundColor Green
 Write-Host ""
 Write-Host "[3/4] Menghubungkan tunnel ke internet..." -ForegroundColor Cyan
 
-# Bersihkan sisa proses localtunnel jika ada
+# Bersihkan sisa proses lama agar tidak bentrok
+Stop-Process -Name cloudflared -Force -ErrorAction SilentlyContinue
 Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -like "*localtunnel*" } | ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }
 
 # File log sementara untuk menangkap link yang aktif
@@ -81,12 +82,16 @@ if (Test-Path $cfExe) {
     $cfAdminJob = Start-Process -FilePath $cfExe -ArgumentList "tunnel --url http://localhost:5173 --http-host-header localhost:5173" -RedirectStandardError $cfAdminLog -WindowStyle Hidden -PassThru
 }
 
-# Tunggu URL siap (maksimal 7 detik)
+# Tunggu URL siap dengan indikator progres (maksimal 20 detik)
+Write-Host "  -> Mengambil link publik Cloudflare & Localtunnel..." -ForegroundColor Yellow -NoNewline
+
 $ltWebUrl = "https://kencana-indonesia.loca.lt"
 $ltAdminUrl = "https://kencana-admin.loca.lt"
 
-for ($i = 0; $i -lt 14; $i++) {
+for ($i = 0; $i -lt 35; $i++) {
     Start-Sleep -Milliseconds 500
+    Write-Host -NoNewline "."
+
     if (!$cfWebUrl -and (Test-Path $cfWebLog)) {
         $m = Select-String -Path $cfWebLog -Pattern 'https://[a-zA-Z0-9-]+\.trycloudflare\.com'
         if ($m) { $cfWebUrl = $m.Matches[0].Value }
@@ -105,8 +110,9 @@ for ($i = 0; $i -lt 14; $i++) {
     }
     if ($cfWebUrl -and $cfAdminUrl) { break }
 }
+Write-Host " SIAP!" -ForegroundColor Green
 
-# Salin link website utama ke clipboard otomatis
+# Salin link website utama ke clipboard otomatis (prioritas Cloudflare)
 if ($cfWebUrl) {
     Set-Clipboard -Value $cfWebUrl -ErrorAction SilentlyContinue
 } elseif ($ltWebUrl) {
@@ -121,11 +127,15 @@ Write-Host "====================================================================
 Write-Host "         KENCANA INDONESIA - SEMUA LINK REVIEW SIAP DIGUNAKAN             " -ForegroundColor Green
 Write-Host "==========================================================================" -ForegroundColor Red
 Write-Host ""
-if ($cfWebUrl -and $cfAdminUrl) {
+if ($cfWebUrl -or $cfAdminUrl) {
     Write-Host "  [OPSI A] LINK CLOUDFLARE (DIREKOMENDASIKAN - CEPAT & TANPA PASSWORD):" -ForegroundColor Green
-    Write-Host "      >> Website    : $cfWebUrl" -ForegroundColor Cyan
-    Write-Host "      >> Admin Panel: $cfAdminUrl" -ForegroundColor Cyan
-    Write-Host "      *(Tinggal klik langsung terbuka, tidak butuh password sama sekali)*" -ForegroundColor Gray
+    if ($cfWebUrl) {
+        Write-Host "      >> Website    : $cfWebUrl" -ForegroundColor Cyan
+    }
+    if ($cfAdminUrl) {
+        Write-Host "      >> Admin Panel: $cfAdminUrl" -ForegroundColor Cyan
+    }
+    Write-Host "      *(Langsung klik tanpa perlu password sama sekali)*" -ForegroundColor Gray
     Write-Host ""
 }
 Write-Host "  [OPSI B] LINK TETAP (LOCALTUNNEL - NAMA DOMAIN TIDAK BERUBAH):" -ForegroundColor Yellow
@@ -136,7 +146,11 @@ Write-Host "      *(Hanya jika muncul tombol 'Click to Submit Tunnel Password' s
 Write-Host ""
 Write-Host "==========================================================================" -ForegroundColor Red
 Write-Host "  STATUS: SEMUA SISTEM (WEBSITE, ADMIN, API) BERJALAN DENGAN BAIK         " -ForegroundColor Green
-Write-Host "  >> Link Website sudah otomatis disalin ke Clipboard (tinggal Ctrl+V)    " -ForegroundColor White
+if ($cfWebUrl) {
+    Write-Host "  >> Link Website Cloudflare sudah otomatis tersalin ke Clipboard (Ctrl+V) " -ForegroundColor White
+} else {
+    Write-Host "  >> Link Website sudah otomatis tersalin ke Clipboard (tinggal Ctrl+V)    " -ForegroundColor White
+}
 Write-Host "  >> Jendela ini AKAN TERUS AKTIF selama tim sedang mereview.             " -ForegroundColor Yellow
 Write-Host "  >> Ketik 'stop' lalu tekan Enter untuk mematikan semua link review.     " -ForegroundColor White
 Write-Host "==========================================================================" -ForegroundColor Red
@@ -156,6 +170,7 @@ try {
     if ($ltAdminJob -and !$ltAdminJob.HasExited) { Stop-Process -Id $ltAdminJob.Id -Force -ErrorAction SilentlyContinue }
     if ($cfWebJob -and !$cfWebJob.HasExited) { Stop-Process -Id $cfWebJob.Id -Force -ErrorAction SilentlyContinue }
     if ($cfAdminJob -and !$cfAdminJob.HasExited) { Stop-Process -Id $cfAdminJob.Id -Force -ErrorAction SilentlyContinue }
+    Stop-Process -Name cloudflared -Force -ErrorAction SilentlyContinue
     Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -like "*localtunnel*" } | ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }
     if ($cfWebLog -and (Test-Path $cfWebLog)) { Remove-Item $cfWebLog -ErrorAction SilentlyContinue }
     if ($cfAdminLog -and (Test-Path $cfAdminLog)) { Remove-Item $cfAdminLog -ErrorAction SilentlyContinue }
