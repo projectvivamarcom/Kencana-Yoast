@@ -56,12 +56,24 @@ const toggleDropdown = (name: string) => {
   activeDropdown.value = activeDropdown.value === name ? null : name
 }
 
+const perusahaanColumns = [
+  [
+    { name: 'Sejarah Singkat', href: '/about#sejarah' },
+    { name: 'Visi & Misi', href: '/about#visi-misi' },
+    { name: 'Keunggulan Produk', href: '/about#keunggulan' }
+  ],
+  [
+    { name: 'CABANG Kencana', href: '/branches' },
+    { name: 'KENCANA Store', href: 'https://kencanaindonesia.co.id/kencana-store', external: true }
+  ]
+]
+
 const perusahaanItems = [
   { name: 'Sejarah Singkat', href: '/about#sejarah' },
   { name: 'Visi & Misi', href: '/about#visi-misi' },
   { name: 'Keunggulan Produk', href: '/about#keunggulan' },
-  { name: 'CABANG Kencana', href: '/branches' }
-  // { name: 'KENCANA Store', href: 'https://kencanaindonesia.co.id/kencana-store', external: true }
+  { name: 'CABANG Kencana', href: '/branches' },
+  { name: 'KENCANA Store', href: 'https://kencanaindonesia.co.id/kencana-store', external: true }
 ]
 
 const produkCategories = [
@@ -228,9 +240,9 @@ const searchResults = computed(() => {
             </NuxtLink>
           </div>   
 
-          <!-- Perusahaan Dropdown -->
+          <!-- Perusahaan Trigger -->
           <div 
-            class="relative h-full flex items-center group" 
+            class="h-full flex items-center" 
             @mouseenter="handleMouseEnter('perusahaan')" 
             @mouseleave="handleMouseLeave"
           >
@@ -239,44 +251,12 @@ const searchResults = computed(() => {
               class="py-2 transition-colors font-medium cursor-pointer"
               :class="[
                 (activeDropdown === 'perusahaan' || route.path === '/about' || route.path.startsWith('/perusahaan'))
-                  ? 'text-[#E3000F] font-semibold'
+                  ? 'text-[#E3000F] font-bold'
                   : (isTransparent ? 'text-white hover:text-[#E3000F]' : 'text-slate-900 hover:text-[#E3000F]')
               ]"
             >
               <span>Perusahaan</span>
             </NuxtLink>
-
-            <div 
-              v-show="activeDropdown === 'perusahaan'"
-              class="absolute left-0 top-full pt-2 w-56 animate-fadeIn"
-              @mouseenter="handleMouseEnter('perusahaan')"
-              @mouseleave="handleMouseLeave"
-            >
-              <div class="bg-white rounded-xl shadow-xl border border-slate-100 py-2 divide-y divide-slate-50 text-slate-800">
-                <div class="py-1">
-                  <template v-for="item in perusahaanItems" :key="item.name">
-                    <a
-                      v-if="item.external"
-                      :href="item.href"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      @click="activeDropdown = null"
-                      class="block px-4 py-2 text-xs font-semibold text-slate-700 hover:text-[#E3000F] hover:bg-slate-50 transition-colors"
-                    >
-                      {{ item.name }}
-                    </a>
-                    <NuxtLink
-                      v-else
-                      :to="item.href"
-                      @click="activeDropdown = null"
-                      class="block px-4 py-2 text-xs font-semibold text-slate-700 hover:text-[#E3000F] hover:bg-slate-50 transition-colors"
-                    >
-                      {{ item.name }}
-                    </NuxtLink>
-                  </template>
-                </div>
-              </div>
-            </div>
           </div>
 
           <!-- Katalog Link (Internal Interactive Flipbook Reader) -->
@@ -481,6 +461,76 @@ const searchResults = computed(() => {
               <ul class="space-y-2 text-xs sm:text-[13px] text-slate-600">
                 <li v-for="item in cat.items" :key="item.name">
                   <NuxtLink 
+                    :to="item.href" 
+                    @click="activeDropdown = null"
+                    class="hover:text-[#E3000F] transition-colors block py-0.5 font-normal leading-normal"
+                  >
+                    {{ item.name }}
+                  </NuxtLink>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </transition>
+
+    <!-- Desktop Perusahaan Mega Menu Dropdown (Full Width Edge-to-Edge) -->
+    <transition
+      enter-active-class="transition duration-200 ease-out"
+      enter-from-class="opacity-0 -translate-y-2"
+      enter-to-class="opacity-100 translate-y-0"
+      leave-active-class="transition duration-150 ease-in"
+      leave-from-class="opacity-100 translate-y-0"
+      leave-to-class="opacity-0 -translate-y-2"
+    >
+      <div 
+        v-show="activeDropdown === 'perusahaan'"
+        class="hidden lg:block w-full bg-white text-slate-800 shadow-2xl border-t border-slate-100"
+        @mouseenter="handleMouseEnter('perusahaan')"
+        @mouseleave="handleMouseLeave"
+      >
+        <div class="w-full max-w-[1450px] 2xl:max-w-[1550px] mx-auto px-6 sm:px-10 lg:px-16 py-8 sm:py-10">
+          <div class="max-w-[490px] space-y-3.5">
+            <!-- Category Header with solid dark underline spanning max-w-[490px] -->
+            <div>
+              <NuxtLink 
+                to="/about" 
+                @click="activeDropdown = null"
+                class="text-[13px] sm:text-sm font-bold text-slate-900 hover:text-[#E3000F] border-b border-slate-900 pb-1.5 block w-full transition-colors"
+              >
+                Profil Perusahaan
+              </NuxtLink>
+            </div>
+
+            <!-- 2 Sub-Columns List -->
+            <div class="grid grid-cols-2 gap-8 pt-1">
+              <ul class="space-y-2 text-xs sm:text-[13px] text-slate-600">
+                <li v-for="item in perusahaanColumns[0]" :key="item.name">
+                  <NuxtLink 
+                    :to="item.href" 
+                    @click="activeDropdown = null"
+                    class="hover:text-[#E3000F] transition-colors block py-0.5 font-normal leading-normal"
+                  >
+                    {{ item.name }}
+                  </NuxtLink>
+                </li>
+              </ul>
+
+              <ul class="space-y-2 text-xs sm:text-[13px] text-slate-600">
+                <li v-for="item in perusahaanColumns[1]" :key="item.name">
+                  <a
+                    v-if="item.external"
+                    :href="item.href"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    @click="activeDropdown = null"
+                    class="hover:text-[#E3000F] transition-colors block py-0.5 font-normal leading-normal"
+                  >
+                    {{ item.name }}
+                  </a>
+                  <NuxtLink 
+                    v-else
                     :to="item.href" 
                     @click="activeDropdown = null"
                     class="hover:text-[#E3000F] transition-colors block py-0.5 font-normal leading-normal"
