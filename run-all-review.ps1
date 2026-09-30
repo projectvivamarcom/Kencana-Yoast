@@ -40,7 +40,7 @@ if (!$adminRunning) {
     Write-Host "  -> Admin Panel (Port 5173): AKTIF" -ForegroundColor Green
 }
 
-# 2. Mengambil Password IP Publik untuk Localtunnel
+# 2. Mengambil Password IP Publik Anda
 Write-Host ""
 Write-Host "[2/4] Mengambil password IP publik Anda..." -ForegroundColor Cyan
 $myIp = "36.78.141.70"
@@ -52,16 +52,22 @@ try {
 } catch {}
 Write-Host "  -> Password Tunnel IP: $myIp" -ForegroundColor Green
 
-# 3. Membersihkan proses tunnel lama & menjalankan Cloudflare & Localtunnel
+# 3. Membersihkan proses tunnel lama & menghubungkan ke internet
 Write-Host ""
 Write-Host "[3/4] Menghubungkan tunnel ke internet..." -ForegroundColor Cyan
 
 # Bersihkan sisa proses localtunnel jika ada
 Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -like "*localtunnel*" } | ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }
 
+# File log sementara untuk menangkap link yang aktif
+$ltWebLog = [System.IO.Path]::GetTempFileName()
+$ltAdminLog = [System.IO.Path]::GetTempFileName()
+$cfWebLog = [System.IO.Path]::GetTempFileName()
+$cfAdminLog = [System.IO.Path]::GetTempFileName()
+
 # Jalankan Localtunnel (Link Tetap)
-$ltWebJob = Start-Process -FilePath "cmd.exe" -ArgumentList "/c npx --yes localtunnel --port 3000 --subdomain kencana-indonesia" -WindowStyle Hidden -PassThru
-$ltAdminJob = Start-Process -FilePath "cmd.exe" -ArgumentList "/c npx --yes localtunnel --port 5173 --subdomain kencana-admin" -WindowStyle Hidden -PassThru
+$ltWebJob = Start-Process -FilePath "cmd.exe" -ArgumentList "/c npx --yes localtunnel --port 3000 --subdomain kencana-indonesia" -RedirectStandardOutput $ltWebLog -WindowStyle Hidden -PassThru
+$ltAdminJob = Start-Process -FilePath "cmd.exe" -ArgumentList "/c npx --yes localtunnel --port 5173 --subdomain kencana-admin" -RedirectStandardOutput $ltAdminLog -WindowStyle Hidden -PassThru
 
 # Jalankan Cloudflare Tunnel (Link Cepat Tanpa Password)
 $cfExe = "C:\Program Files (x86)\cloudflared\cloudflared.exe"
@@ -71,29 +77,45 @@ $cfWebUrl = ""
 $cfAdminUrl = ""
 
 if (Test-Path $cfExe) {
-    $cfWebLog = [System.IO.Path]::GetTempFileName()
-    $cfAdminLog = [System.IO.Path]::GetTempFileName()
-
     $cfWebJob = Start-Process -FilePath $cfExe -ArgumentList "tunnel --url http://localhost:3000 --http-host-header localhost:3000" -RedirectStandardError $cfWebLog -WindowStyle Hidden -PassThru
     $cfAdminJob = Start-Process -FilePath $cfExe -ArgumentList "tunnel --url http://localhost:5173 --http-host-header localhost:5173" -RedirectStandardError $cfAdminLog -WindowStyle Hidden -PassThru
+}
 
-    for ($i = 0; $i -lt 14; $i++) {
-        Start-Sleep -Milliseconds 500
-        if (!$cfWebUrl -and (Test-Path $cfWebLog)) {
-            $m = Select-String -Path $cfWebLog -Pattern 'https://[a-zA-Z0-9-]+\.trycloudflare\.com'
-            if ($m) { $cfWebUrl = $m.Matches[0].Value }
-        }
-        if (!$cfAdminUrl -and (Test-Path $cfAdminLog)) {
-            $m = Select-String -Path $cfAdminLog -Pattern 'https://[a-zA-Z0-9-]+\.trycloudflare\.com'
-            if ($m) { $cfAdminUrl = $m.Matches[0].Value }
-        }
-        if ($cfWebUrl -and $cfAdminUrl) { break }
+# Tunggu URL siap (maksimal 7 detik)
+$ltWebUrl = "https://kencana-indonesia.loca.lt"
+$ltAdminUrl = "https://kencana-admin.loca.lt"
+
+for ($i = 0; $i -lt 14; $i++) {
+    Start-Sleep -Milliseconds 500
+    if (!$cfWebUrl -and (Test-Path $cfWebLog)) {
+        $m = Select-String -Path $cfWebLog -Pattern 'https://[a-zA-Z0-9-]+\.trycloudflare\.com'
+        if ($m) { $cfWebUrl = $m.Matches[0].Value }
     }
+    if (!$cfAdminUrl -and (Test-Path $cfAdminLog)) {
+        $m = Select-String -Path $cfAdminLog -Pattern 'https://[a-zA-Z0-9-]+\.trycloudflare\.com'
+        if ($m) { $cfAdminUrl = $m.Matches[0].Value }
+    }
+    if (Test-Path $ltWebLog) {
+        $m = Select-String -Path $ltWebLog -Pattern 'https://[a-zA-Z0-9-]+\.loca\.lt'
+        if ($m) { $ltWebUrl = $m.Matches[0].Value }
+    }
+    if (Test-Path $ltAdminLog) {
+        $m = Select-String -Path $ltAdminLog -Pattern 'https://[a-zA-Z0-9-]+\.loca\.lt'
+        if ($m) { $ltAdminUrl = $m.Matches[0].Value }
+    }
+    if ($cfWebUrl -and $cfAdminUrl) { break }
+}
+
+# Salin link website utama ke clipboard otomatis
+if ($cfWebUrl) {
+    Set-Clipboard -Value $cfWebUrl -ErrorAction SilentlyContinue
+} elseif ($ltWebUrl) {
+    Set-Clipboard -Value $ltWebUrl -ErrorAction SilentlyContinue
 }
 
 Write-Host "[4/4] Sistem siap!" -ForegroundColor Green
 
-# 4. Tampilkan Tampilan Siap Pakai
+# 4. Tampilkan Dashboard Siap Pakai
 Clear-Host
 Write-Host "==========================================================================" -ForegroundColor Red
 Write-Host "         KENCANA INDONESIA - SEMUA LINK REVIEW SIAP DIGUNAKAN             " -ForegroundColor Green
@@ -103,24 +125,32 @@ if ($cfWebUrl -and $cfAdminUrl) {
     Write-Host "  [OPSI A] LINK CLOUDFLARE (DIREKOMENDASIKAN - CEPAT & TANPA PASSWORD):" -ForegroundColor Green
     Write-Host "      >> Website    : $cfWebUrl" -ForegroundColor Cyan
     Write-Host "      >> Admin Panel: $cfAdminUrl" -ForegroundColor Cyan
+    Write-Host "      *(Tinggal klik langsung terbuka, tidak butuh password sama sekali)*" -ForegroundColor Gray
     Write-Host ""
 }
 Write-Host "  [OPSI B] LINK TETAP (LOCALTUNNEL - NAMA DOMAIN TIDAK BERUBAH):" -ForegroundColor Yellow
-Write-Host "      >> Website    : https://kencana-indonesia.loca.lt" -ForegroundColor Cyan
-Write-Host "      >> Admin Panel: https://kencana-admin.loca.lt" -ForegroundColor Cyan
+Write-Host "      >> Website    : $ltWebUrl" -ForegroundColor Cyan
+Write-Host "      >> Admin Panel: $ltAdminUrl" -ForegroundColor Cyan
 Write-Host "      >> Password IP: $myIp" -ForegroundColor Magenta
-Write-Host "         *(Hanya jika muncul tombol 'Click to Submit Tunnel Password' saat pertama buka)*" -ForegroundColor Gray
+Write-Host "      *(Hanya jika muncul tombol 'Click to Submit Tunnel Password' saat pertama buka)*" -ForegroundColor Gray
 Write-Host ""
 Write-Host "==========================================================================" -ForegroundColor Red
 Write-Host "  STATUS: SEMUA SISTEM (WEBSITE, ADMIN, API) BERJALAN DENGAN BAIK         " -ForegroundColor Green
-Write-Host "  (Biarkan jendela ini tetap terbuka selama tim sedang mereview.          " -ForegroundColor White
-Write-Host "   Tekan tombol apa saja untuk mematikan semua akses link).                " -ForegroundColor White
+Write-Host "  >> Link Website sudah otomatis disalin ke Clipboard (tinggal Ctrl+V)    " -ForegroundColor White
+Write-Host "  >> Jendela ini AKAN TERUS AKTIF selama tim sedang mereview.             " -ForegroundColor Yellow
+Write-Host "  >> Ketik 'stop' lalu tekan Enter untuk mematikan semua link review.     " -ForegroundColor White
 Write-Host "==========================================================================" -ForegroundColor Red
 Write-Host ""
 
 try {
-    $null = $Host.UI.RawUI.ReadKey("NoEcho,IncludeKeyDown")
+    while ($true) {
+        $userAction = Read-Host "Ketik 'stop' untuk mematikan tunnel"
+        if ($userAction -match '^\s*(stop|exit|keluar|q)\s*$') {
+            break
+        }
+    }
 } finally {
+    Write-Host ""
     Write-Host "Menghentikan semua link tunnel..." -ForegroundColor Yellow
     if ($ltWebJob -and !$ltWebJob.HasExited) { Stop-Process -Id $ltWebJob.Id -Force -ErrorAction SilentlyContinue }
     if ($ltAdminJob -and !$ltAdminJob.HasExited) { Stop-Process -Id $ltAdminJob.Id -Force -ErrorAction SilentlyContinue }
@@ -129,6 +159,8 @@ try {
     Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -like "*localtunnel*" } | ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }
     if ($cfWebLog -and (Test-Path $cfWebLog)) { Remove-Item $cfWebLog -ErrorAction SilentlyContinue }
     if ($cfAdminLog -and (Test-Path $cfAdminLog)) { Remove-Item $cfAdminLog -ErrorAction SilentlyContinue }
+    if ($ltWebLog -and (Test-Path $ltWebLog)) { Remove-Item $ltWebLog -ErrorAction SilentlyContinue }
+    if ($ltAdminLog -and (Test-Path $ltAdminLog)) { Remove-Item $ltAdminLog -ErrorAction SilentlyContinue }
     Write-Host "Semua link telah dimatikan dengan aman. Komputer Anda tertutup kembali." -ForegroundColor Green
     Start-Sleep -Seconds 1
 }
