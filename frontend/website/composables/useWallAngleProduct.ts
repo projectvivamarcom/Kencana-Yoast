@@ -1,5 +1,5 @@
 import { ref } from 'vue'
-import { getZiniumColorSwatches } from '~/composables/useRoofingColors'
+import { getStructuralNetralSwatches } from '~/composables/useRoofingColors'
 import type { NavSectionItem, ColorSwatchItem } from '~/types/product'
 import type {
   RoofingMetric,
@@ -34,7 +34,7 @@ export const useWallAngleProduct = () => {
     { id: 'Instalasi', label: 'Instalasi' }
   ]
 
-  const colorSwatches: ColorSwatchItem[] = getZiniumColorSwatches()
+  const colorSwatches: ColorSwatchItem[] = getStructuralNetralSwatches('zinium')
 
   const productData = {
     title: 'Wall Angle',

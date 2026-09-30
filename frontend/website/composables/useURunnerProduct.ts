@@ -1,5 +1,5 @@
 import { ref } from 'vue'
-import { getZiniumColorSwatches } from '~/composables/useRoofingColors'
+import { getStructuralNetralSwatches } from '~/composables/useRoofingColors'
 import type { NavSectionItem, ColorSwatchItem } from '~/types/product'
 import type {
   RoofingMetric,
@@ -35,8 +35,8 @@ export const useURunnerProduct = () => {
     { id: 'Instalasi', label: 'Instalasi' }
   ]
 
-  // Official Zinium Color Swatches (defaulting to Netral Zinium)
-  const colorSwatches: ColorSwatchItem[] = getZiniumColorSwatches()
+  // Official Zinium Color Swatches (defaulting to Netral)
+  const colorSwatches: ColorSwatchItem[] = getStructuralNetralSwatches('zinium')
 
   // Product metadata
   const productData = {

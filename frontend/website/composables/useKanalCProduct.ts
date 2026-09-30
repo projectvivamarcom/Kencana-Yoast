@@ -1,4 +1,4 @@
-import { getZiniumColorSwatches } from '~/composables/useRoofingColors'
+import { getStructuralNetralSwatches } from '~/composables/useRoofingColors'
 import { ref } from 'vue'
 import type { NavSectionItem, ColorSwatchItem } from '~/types/product'
 import type {
@@ -36,15 +36,7 @@ export const useKanalCProduct = () => {
     { id: 'Instalasi', label: 'Instalasi' }
   ]
 
-  const colorSwatches: ColorSwatchItem[] = [
-    {
-      id: 'netral-zinium',
-      name: 'Netral (Natural Zinium)',
-      bgPattern: '/assets/struktural/warna-kanal-c.png',
-      maskImage: '/assets/struktural/warna-kanal-c.png',
-      description: 'Warna standar Zinium Galvalum KENCANA (55% Al, 43.5% Zn, 1.5% Si)'
-    }
-  ]
+  const colorSwatches: ColorSwatchItem[] = getStructuralNetralSwatches('zinium')
 
   // Showcase items (replacing anatomy image with text - 3 HTML cards)
   const showcaseItems = [
@@ -71,7 +63,7 @@ export const useKanalCProduct = () => {
       badge: 'Tahan Karat',
       title: 'Rusuk Pengaku – Lebih Kuat & Kokoh',
       description:
-        'Profil Kanal C KENCANA dilengkapi rusuk pengaku emboss longitudinal yang mencegah tekuk puntir saat perakitan kuda-kuda. Material G550 dengan tegangan leleh minimum 5500 kg/cm² untuk daya pikul beban atap optimal.',
+        'Profil Kanal C KENCANA dilengkapi rusuk pengaku emboss longitudinal yang mencegah tekuk puntir saat perakitan kuda-kuda. Menggunakan material G550 untuk daya pikul beban atap optimal.',
       image: '/assets/struktural/detil-produk-kanal-c-1.webp',
       imageAlt: 'Kanal C Tahan Karat Rusuk Pengaku'
     }
@@ -127,7 +119,7 @@ export const useKanalCProduct = () => {
       id: 'feat-2',
       title: 'Material G.550 (Tensile Strength)',
       description:
-        'Sudah memiliki SNI BjLAS 4096:2007/2019. Baja bermutu tinggi dengan tegangan leleh minimum 5500 kg/cm² untuk kapasitas pikul beban atap optimal.',
+        'Sudah memiliki SNI BjLAS 4096:2007/2019. Baja bermutu tinggi G 550 untuk kapasitas pikul beban atap optimal.',
       iconName: 'Scale'
     },
     {

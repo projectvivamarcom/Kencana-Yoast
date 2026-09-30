@@ -1,4 +1,4 @@
-import { getZiniumColorSwatches } from '~/composables/useRoofingColors'
+import { getStructuralNetralSwatches } from '~/composables/useRoofingColors'
 import { ref } from 'vue'
 import type { NavSectionItem, ColorSwatchItem } from '~/types/product'
 import type {
@@ -43,7 +43,7 @@ export const useWideFlangeProduct = () => {
     { id: 'Instalasi', label: 'Instalasi' }
   ]
 
-  const colorSwatches: ColorSwatchItem[] = getZiniumColorSwatches()
+  const colorSwatches: ColorSwatchItem[] = getStructuralNetralSwatches('wf-steel')
 
   // Key metrics 4-column bar matching live site
   const keyMetrics: RoofingMetric[] = [
@@ -106,9 +106,9 @@ export const useWideFlangeProduct = () => {
     },
     {
       id: 'feat-4',
-      title: 'Standar Mutu SNI 07-7178-2006',
+      title: 'Standar Mutu Terjamin',
       description:
-        'Diproduksi dengan toleransi presisi dan komposisi kimia terstandar nasional #TidakTipuTipu.',
+        'Diproduksi dengan toleransi presisi dan komposisi kimia terstandar #TidakTipuTipu.',
       iconName: 'Award'
     },
     {
@@ -194,7 +194,7 @@ export const useWideFlangeProduct = () => {
       badge: 'Truss Match',
       description: 'Rangka baja ringan pengisi kubah dan overstek di atas struktur portal balok WF.',
       specs: [
-        { label: 'Kuat Tarik', value: 'G550 (5500 kg/cm²)' },
+        { label: 'Material', value: 'Baja Ringan Zinium' },
         { label: 'Standar', value: 'SNI 8399:2017' }
       ]
     }
@@ -217,7 +217,7 @@ export const useWideFlangeProduct = () => {
     subCategory: 'Rangka Baja Berat',
     subCategoryUrl: '/produk-sub-struktural-rangka-baja-berat',
     heroBgImage: '/assets/struktural/exp-kanalum-praktis.jpg',
-    introBadge: 'STRUKTUR BAJA BERAT BENTANG PANJANG & SNI 07-7178-2006',
+    introBadge: 'STRUKTUR BAJA BERAT BENTANG PANJANG',
     introHeading: 'Besi Wide Flange (WF)',
     introDescription:
       'Fungsi utamanya meliputi penggunaan sebagai balok penopang horizontal atau kolom vertikal pada berbagai bangunan, jembatan, dan struktur lainnya. WF sangat efektif untuk menopang beban berat di bentang panjang, menjadikannya pilihan ideal untuk konstruksi industri, gudang, gedung bertingkat, dan infrastruktur.',

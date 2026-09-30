@@ -1,4 +1,4 @@
-import { getZiniumColorSwatches } from '~/composables/useRoofingColors'
+import { getStructuralNetralSwatches } from '~/composables/useRoofingColors'
 import { ref } from 'vue'
 import type { NavSectionItem, ColorSwatchItem } from '~/types/product'
 import type {
@@ -36,7 +36,7 @@ export const useKanalumProduct = () => {
     { id: 'Instalasi', label: 'Instalasi' }
   ]
 
-  const colorSwatches: ColorSwatchItem[] = getZiniumColorSwatches()
+  const colorSwatches: ColorSwatchItem[] = getStructuralNetralSwatches('zinium')
 
   // Key metrics 4-column bar matching live site
   const keyMetrics: RoofingMetric[] = [

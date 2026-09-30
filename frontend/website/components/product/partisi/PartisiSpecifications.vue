@@ -22,7 +22,7 @@ const props = withDefaults(
     has3dModel?: boolean
     productImage?: string
     visualBadgeText?: string
-    swatches: ColorSwatchItem[]
+    swatches?: ColorSwatchItem[]
     materialName?: string
     materialSub?: string
     sni?: string
@@ -30,9 +30,7 @@ const props = withDefaults(
   {
     has3dModel: true,
     visualBadgeText: 'Visual Produk Resmi',
-    materialName: 'Zinium G550',
-    materialSub: 'Tegangan leleh minimum 5500 kg/cm² (Baja Mutu Tinggi)',
-    sni: '4096:2007 & SNI 8399:2017'
+    swatches: () => []
   }
 )
 
@@ -40,8 +38,10 @@ const modelViewerRef = ref<any>(null)
 const isModelLoaded = ref(false)
 
 // Select default swatch: prefer 'netral-zinium', otherwise the last or first swatch
-const defaultSwatch = props.swatches.find(s => s.id === 'netral-zinium') || props.swatches[props.swatches.length - 1] || props.swatches[0]
-const activeSwatch = ref<ColorSwatchItem>(defaultSwatch)
+const defaultSwatch = props.swatches && props.swatches.length > 0
+  ? (props.swatches.find(s => s.id === 'netral-zinium') || props.swatches[props.swatches.length - 1] || props.swatches[0])
+  : null
+const activeSwatch = ref<ColorSwatchItem | null>(defaultSwatch)
 const hoveredSwatch = ref<ColorSwatchItem | null>(null)
 
 interface ColorVariantData {
@@ -96,6 +96,21 @@ const colorConfig: Record<string, ColorVariantData> = {
     factor: [0.88, 0.89, 0.90, 1.0],
     roughness: 0.3,
     metallic: 0.7
+  },
+  'netral': {
+    factor: [0.88, 0.89, 0.90, 1.0],
+    roughness: 0.3,
+    metallic: 0.7
+  },
+  'hitam-baja': {
+    factor: [0.18, 0.18, 0.20, 1.0],
+    roughness: 0.5,
+    metallic: 0.5
+  },
+  'abu-abu-wf': {
+    factor: [0.35, 0.36, 0.38, 1.0],
+    roughness: 0.45,
+    metallic: 0.6
   }
 }
 

@@ -1,4 +1,4 @@
-import { getZiniumColorSwatches } from '~/composables/useRoofingColors'
+import { getStructuralNetralSwatches } from '~/composables/useRoofingColors'
 import { ref } from 'vue'
 import type { NavSectionItem, ColorSwatchItem } from '~/types/product'
 import type {
@@ -35,8 +35,8 @@ export const useTurbinVentilatorProduct = () => {
     { id: 'Instalasi', label: 'Instalasi' }
   ]
 
-  // Natural Aluminum & Silver finish
-  const colorSwatches: ColorSwatchItem[] = getZiniumColorSwatches()
+  // Natural Aluminum & Silver finish (Netral)
+  const colorSwatches: ColorSwatchItem[] = getStructuralNetralSwatches('zinium')
 
   // Key metrics 4-column bar
   const keyMetrics: RoofingMetric[] = [

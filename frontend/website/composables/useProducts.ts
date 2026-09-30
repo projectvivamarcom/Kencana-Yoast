@@ -8,7 +8,7 @@ export const useProducts = () => {
       name: 'Kencana Truss (Rangka Baja Ringan)',
       category: 'Baja Ringan',
       tagline: 'Standar Emas Rangka Atap Rumah & Gedung Modern SNI 8399:2017',
-      description: 'Kencana Truss diproduksi dari baja lapis seng dan aluminium (Galvalume) berkekuatan tarik tinggi G550 (5500 kg/cm2). Anti rayap, tahan korosi, dan memiliki profil presisi dengan rusuk pengaku ganda yang menjamin kestabilan struktur atap rumah dan gedung bertingkat.',
+      description: 'Kencana Truss diproduksi dari baja lapis seng dan aluminium berkekuatan tarik tinggi G550. Anti rayap, tahan korosi, dan memiliki profil presisi dengan rusuk pengaku ganda yang menjamin kestabilan struktur atap rumah dan gedung bertingkat.',
       image: '/assets/img/detil-produk-kanal-c.webp',
       specifications: {
         'Bahan Dasar': 'Baja High Tensile G550',
