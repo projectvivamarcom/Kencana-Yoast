@@ -7,7 +7,6 @@ import {
   Search, 
   User, 
   CircleUser,
-  ExternalLink,
   Calculator,
   Briefcase,
   LogOut,
@@ -216,7 +215,6 @@ const searchResults = computed(() => {
           />
         </NuxtLink>
 
-        <!-- Desktop Menu Links -->
         <!-- Desktop Menu Links -->
         <nav class="hidden lg:flex items-center space-x-4 xl:space-x-6 2xl:space-x-7 text-[13px] xl:text-[14px] 2xl:text-[15px] font-medium tracking-normal h-full">
           <!-- Produk Mega Menu Trigger -->
@@ -489,57 +487,43 @@ const searchResults = computed(() => {
         @mouseleave="handleMouseLeave"
       >
         <div class="w-full max-w-[1450px] 2xl:max-w-[1550px] mx-auto px-6 sm:px-10 lg:px-16 py-8 sm:py-10">
-          <div class="grid grid-cols-5 gap-6 xl:gap-8 2xl:gap-10">
-            <!-- Profil Perusahaan spanning Column 1 and Column 2 -->
-            <div class="col-span-2 space-y-3.5">
-              <!-- Category Header with solid dark underline spanning Col 1 and Col 2 -->
-              <div>
-                <NuxtLink 
-                  to="/about" 
-                  @click="activeDropdown = null"
-                  class="text-[13px] sm:text-sm font-bold text-slate-900 hover:text-[#E3000F] border-b border-slate-900 pb-1.5 block w-full transition-colors"
-                >
-                  Profil Perusahaan
-                </NuxtLink>
-              </div>
+          <div class="max-w-[490px] space-y-3.5">
+            <!-- Category Header with solid dark underline spanning max-w-[490px] -->
+            <div>
+              <NuxtLink 
+                to="/about" 
+                @click="activeDropdown = null"
+                class="text-[13px] sm:text-sm font-bold text-slate-900 hover:text-[#E3000F] border-b border-slate-900 pb-1.5 block w-full transition-colors"
+              >
+                Profil Perusahaan
+              </NuxtLink>
+            </div>
 
-              <!-- 2 Sub-Columns matching Column 1 and Column 2 widths -->
-              <div class="grid grid-cols-2 gap-6 xl:gap-8 2xl:gap-10 pt-1">
-                <ul class="space-y-2 text-xs sm:text-[13px] text-slate-600">
-                  <li v-for="item in perusahaanColumns[0]" :key="item.name">
-                    <NuxtLink 
-                      :to="item.href" 
-                      @click="activeDropdown = null"
-                      class="hover:text-[#E3000F] transition-colors block py-0.5 font-normal leading-normal"
-                    >
-                      {{ item.name }}
-                    </NuxtLink>
-                  </li>
-                </ul>
+            <!-- 2 Sub-Columns List -->
+            <div class="grid grid-cols-2 gap-8 pt-1">
+              <ul class="space-y-2 text-xs sm:text-[13px] text-slate-600">
+                <li v-for="item in perusahaanColumns[0]" :key="item.name">
+                  <NuxtLink 
+                    :to="item.href" 
+                    @click="activeDropdown = null"
+                    class="hover:text-[#E3000F] transition-colors block py-0.5 font-normal leading-normal"
+                  >
+                    {{ item.name }}
+                  </NuxtLink>
+                </li>
+              </ul>
 
-                <ul class="space-y-2 text-xs sm:text-[13px] text-slate-600">
-                  <li v-for="item in perusahaanColumns[1]" :key="item.name">
-                    <a
-                      v-if="item.external"
-                      :href="item.href"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      @click="activeDropdown = null"
-                      class="hover:text-[#E3000F] transition-colors block py-0.5 font-normal leading-normal"
-                    >
-                      {{ item.name }}
-                    </a>
-                    <NuxtLink 
-                      v-else
-                      :to="item.href" 
-                      @click="activeDropdown = null"
-                      class="hover:text-[#E3000F] transition-colors block py-0.5 font-normal leading-normal"
-                    >
-                      {{ item.name }}
-                    </NuxtLink>
-                  </li>
-                </ul>
-              </div>
+              <ul class="space-y-2 text-xs sm:text-[13px] text-slate-600">
+                <li v-for="item in perusahaanColumns[1]" :key="item.name">
+                  <NuxtLink 
+                    :to="item.href" 
+                    @click="activeDropdown = null"
+                    class="hover:text-[#E3000F] transition-colors block py-0.5 font-normal leading-normal"
+                  >
+                    {{ item.name }}
+                  </NuxtLink>
+                </li>
+              </ul>
             </div>
           </div>
         </div>
@@ -663,26 +647,15 @@ const searchResults = computed(() => {
           </button>
         </div>
         <div v-show="activeDropdown === 'mobile-perusahaan'" class="pl-4 py-1 space-y-1 text-xs">
-          <template v-for="item in perusahaanItems" :key="item.name">
-            <a
-              v-if="item.external"
-              :href="item.href"
-              target="_blank"
-              rel="noopener noreferrer"
-              @click="isMobileMenuOpen = false"
-              class="block py-1.5 text-slate-600 hover:text-kencana-red min-h-[36px] flex items-center"
-            >
-              {{ item.name }}
-            </a>
-            <NuxtLink 
-              v-else
-              :to="item.href"
-              @click="isMobileMenuOpen = false"
-              class="block py-1.5 text-slate-600 hover:text-kencana-red min-h-[36px] flex items-center"
-            >
-              {{ item.name }}
-            </NuxtLink>
-          </template>
+          <NuxtLink 
+            v-for="item in perusahaanItems" 
+            :key="item.name"
+            :to="item.href"
+            @click="isMobileMenuOpen = false"
+            class="block py-1.5 text-slate-600 hover:text-kencana-red min-h-[36px] flex items-center"
+          >
+            {{ item.name }}
+          </NuxtLink>
         </div>
       </div>
 
