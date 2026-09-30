@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { ref, onMounted, nextTick } from 'vue'
-import { Download, FileText, RotateCcw, Maximize2 } from 'lucide-vue-next'
+import { ref, computed, onMounted, nextTick } from 'vue'
+import { Download, FileText } from 'lucide-vue-next'
 
 definePageMeta({
   alias: ['/perusahaan']
@@ -25,82 +25,125 @@ useHead({
   ]
 })
 
-// 3D Red Model Viewer Configuration (Merah Merapi)
-const modelViewerRef = ref<any>(null)
+// 3D Models Configuration for Keunggulan Produk
+interface KeunggulanModelItem {
+  id: string
+  name: string
+  category: string
+  colorName: string
+  colorHex: string
+  src: string
+  alt: string
+  cameraOrbit: string
+  factor?: [number, number, number, number]
+  roughness?: number
+  metallic?: number
+}
 
-// Calibrated PBR Metallic Roughness factors for Bold Crimson Red (Merah Merapi)
-const redFactor: [number, number, number, number] = [0.85, 0.08, 0.08, 1.0]
-const redRoughness = 0.35
-const redMetallic = 0.15
+const keunggulanModels: KeunggulanModelItem[] = [
+  {
+    id: 'atap',
+    name: 'Atap Econine',
+    category: 'Roofing & Walling',
+    colorName: 'Merah Merapi',
+    colorHex: '#C90000',
+    src: '/assets/roofing-walling/atap/Econine.glb',
+    alt: '3D Model Keunggulan Produk Atap Baja Ringan KENCANA Econine',
+    cameraOrbit: '40deg 60deg auto',
+    factor: [0.85, 0.08, 0.08, 1.0],
+    roughness: 0.35,
+    metallic: 0.15
+  },
+  {
+    id: 'ceiling',
+    name: 'Ceiling 3D',
+    category: 'Dekoratif / Arsitektural',
+    colorName: 'Cherry Wood',
+    colorHex: '#8B4513',
+    src: '/models/Ceiling-3D-Embos.glb',
+    alt: '3D Model Keunggulan Produk Ceiling 3D KENCANA Cherry Wood',
+    cameraOrbit: '40deg 65deg auto',
+    factor: [1.0, 1.0, 1.0, 1.0],
+    roughness: 0.45,
+    metallic: 0.05
+  },
+  {
+    id: 'airclad',
+    name: 'Airclad',
+    category: 'Dinding & Ventilasi',
+    colorName: 'Coklat Bengkalis',
+    colorHex: '#5C3826',
+    src: '/assets/roofing-walling/atap/Airclad.glb',
+    alt: '3D Model Keunggulan Produk Dinding Ventilasi KENCANA Airclad Coklat Bengkalis',
+    cameraOrbit: '40deg 60deg auto',
+    factor: [0.55, 0.30, 0.16, 1.0],
+    roughness: 0.42,
+    metallic: 0.18
+  }
+]
 
-const applyRedColorToModel = () => {
-  const mv = modelViewerRef.value || (typeof document !== 'undefined' ? document.querySelector('#keunggulan model-viewer') : null) as any
+const active3dFilter = ref('all')
+
+const visibleModels = computed(() => {
+  if (active3dFilter.value === 'all') return keunggulanModels
+  return keunggulanModels.filter(m => m.id === active3dFilter.value)
+})
+
+const applyColorToModelElement = (mv: any, item: KeunggulanModelItem) => {
   if (!mv || !mv.model) return false
   const materials = mv.model.materials || []
   if (!materials.length) return false
   try {
     for (const m of materials) {
       if (m.pbrMetallicRoughness) {
-        if (typeof m.pbrMetallicRoughness.setBaseColorFactor === 'function') {
-          m.pbrMetallicRoughness.setBaseColorFactor(redFactor)
+        if (item.factor && typeof m.pbrMetallicRoughness.setBaseColorFactor === 'function') {
+          m.pbrMetallicRoughness.setBaseColorFactor(item.factor)
         }
-        if (typeof m.pbrMetallicRoughness.setRoughnessFactor === 'function') {
-          m.pbrMetallicRoughness.setRoughnessFactor(redRoughness)
+        if (item.roughness !== undefined && typeof m.pbrMetallicRoughness.setRoughnessFactor === 'function') {
+          m.pbrMetallicRoughness.setRoughnessFactor(item.roughness)
         }
-        if (typeof m.pbrMetallicRoughness.setMetallicFactor === 'function') {
-          m.pbrMetallicRoughness.setMetallicFactor(redMetallic)
+        if (item.metallic !== undefined && typeof m.pbrMetallicRoughness.setMetallicFactor === 'function') {
+          m.pbrMetallicRoughness.setMetallicFactor(item.metallic)
         }
       }
     }
     return true
   } catch (e) {
-    console.error('Error applying red color to 3D model:', e)
+    console.error('Error applying color to 3D model:', item.id, e)
     return false
   }
 }
 
-const handleModelLoad = () => {
-  applyRedColorToModel()
+const handleModelLoad = (item: KeunggulanModelItem, event: Event) => {
+  const mv = event.target as any
+  if (mv) {
+    applyColorToModelElement(mv, item)
+  }
+}
+
+const applyAllModelColors = () => {
+  if (typeof document === 'undefined') return
+  const mvs = document.querySelectorAll('#keunggulan model-viewer')
+  mvs.forEach((mv: any) => {
+    const modelId = mv.getAttribute('data-model-id')
+    const item = keunggulanModels.find(m => m.id === modelId)
+    if (item && mv.model) {
+      applyColorToModelElement(mv, item)
+    }
+  })
 }
 
 onMounted(() => {
   nextTick(() => {
-    applyRedColorToModel()
-    const mv = modelViewerRef.value || document.querySelector('#keunggulan model-viewer')
-    if (mv) {
-      mv.addEventListener('load', handleModelLoad)
-      if (mv.model && mv.model.materials?.length) {
-        handleModelLoad()
-      }
-    }
+    applyAllModelColors()
   })
 
-  // Timer retry to guarantee color is applied once model is ready
+  // Timer retry to guarantee colors are applied once models load
   const timer = setInterval(() => {
-    if (applyRedColorToModel()) {
-      clearInterval(timer)
-    }
-  }, 250)
+    applyAllModelColors()
+  }, 350)
   setTimeout(() => clearInterval(timer), 8000)
 })
-
-const toggleFullscreen = () => {
-  const mv = modelViewerRef.value || document.querySelector('#keunggulan model-viewer')
-  if (!mv) return
-  if (document.fullscreenElement) {
-    document.exitFullscreen().catch(() => {})
-  } else if (mv.requestFullscreen) {
-    mv.requestFullscreen().catch(() => {})
-  }
-}
-
-const resetCamera = () => {
-  const mv = modelViewerRef.value || document.querySelector('#keunggulan model-viewer')
-  if (mv) {
-    mv.cameraOrbit = '40deg 60deg auto'
-    mv.jumpCameraToGoal?.()
-  }
-}
 
 useSeoMeta({
   title: 'Profil Perusahaan | PT Kencana Maju Bersama - Ahlinya Baja Ringan',
@@ -382,59 +425,102 @@ const keunggulanPillars = [
       </h3>
     </div>
 
-    <!-- Center Big Heading -->
-    <div class="text-center my-8 sm:my-10 md:my-14">
-      <h2 class="text-2xl xs:text-3xl sm:text-4xl lg:text-5xl font-black text-black tracking-wider sm:tracking-widest uppercase leading-normal">
+    <!-- Center Big Heading with normal letter spacing -->
+    <div class="text-center my-8 sm:my-10 md:my-12">
+      <h2 class="text-2xl xs:text-3xl sm:text-4xl lg:text-5xl font-black text-black tracking-normal uppercase leading-normal">
         KEUNGGULAN PRODUK
       </h2>
     </div>
 
-    <!-- Center Product Hero Graphic: 3D Interactive Animated Model (Red Atap Econine) -->
-    <div class="flex justify-center items-center my-4 sm:my-6 md:my-8">
-      <div class="relative max-w-[760px] w-full h-[320px] sm:h-[380px] md:h-[440px] px-2 sm:px-4 flex items-center justify-center">
-        <model-viewer
-          ref="modelViewerRef"
-          src="/assets/roofing-walling/atap/Econine.glb"
-          loading="eager"
-          alt="3D Model Keunggulan Produk Atap Baja Ringan KENCANA Econine"
-          camera-controls
-          auto-rotate
-          auto-rotate-delay="0"
-          rotation-per-second="18deg"
-          shadow-intensity="1.2"
-          shadow-softness="0.8"
-          exposure="1.15"
-          camera-orbit="40deg 60deg auto"
-          min-camera-orbit="auto auto auto"
-          max-camera-orbit="auto auto auto"
-          touch-action="pan-y"
-          interaction-prompt="none"
-          @load="handleModelLoad"
-          class="w-full h-full bg-transparent focus:outline-none cursor-grab active:cursor-grabbing"
-          style="--poster-color: transparent;"
+    <!-- Filter Tabs (Desktop & Mobile) -->
+    <div class="flex items-center justify-center gap-2 sm:gap-3 flex-wrap mb-6 sm:mb-8">
+      <button
+        type="button"
+        @click="active3dFilter = 'all'"
+        class="px-4 py-2 rounded-full text-xs sm:text-sm font-bold transition-all cursor-pointer"
+        :class="active3dFilter === 'all' 
+          ? 'bg-black text-white shadow-sm' 
+          : 'bg-white/80 hover:bg-white text-slate-700 hover:text-black border border-slate-200/80'"
+      >
+        Semua Produk
+      </button>
+      <button
+        v-for="model in keunggulanModels"
+        :key="model.id"
+        type="button"
+        @click="active3dFilter = model.id"
+        class="px-4 py-2 rounded-full text-xs sm:text-sm font-bold transition-all flex items-center gap-2 cursor-pointer"
+        :class="active3dFilter === model.id 
+          ? 'bg-black text-white shadow-sm' 
+          : 'bg-white/80 hover:bg-white text-slate-700 hover:text-black border border-slate-200/80'"
+      >
+        <span class="w-2.5 h-2.5 rounded-full inline-block" :style="{ backgroundColor: model.colorHex }"></span>
+        <span>{{ model.name }}</span>
+      </button>
+    </div>
+
+    <!-- 3D Interactive Models Showcase (No Reset or Perbesar Buttons) -->
+    <div 
+      class="my-4 sm:my-6 md:my-8"
+      :class="active3dFilter === 'all' 
+        ? 'grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8' 
+        : 'max-w-[760px] mx-auto'"
+    >
+      <div
+        v-for="item in visibleModels"
+        :key="item.id"
+        class="bg-white/85 backdrop-blur-xs rounded-2xl sm:rounded-3xl border border-black/5 p-5 sm:p-6 flex flex-col justify-between shadow-xs hover:shadow-md transition-all group"
+      >
+        <!-- Card Top: Category Badge & Color Swatch Info -->
+        <div class="flex items-center justify-between gap-2 mb-2">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-red-600 bg-red-50 px-2.5 py-0.5 rounded-full border border-red-100">
+            {{ item.category }}
+          </span>
+          <span class="flex items-center gap-1.5 text-xs font-semibold text-slate-600">
+            <span class="w-2.5 h-2.5 rounded-full inline-block ring-1 ring-black/10" :style="{ backgroundColor: item.colorHex }"></span>
+            {{ item.colorName }}
+          </span>
+        </div>
+
+        <h3 class="text-base sm:text-lg font-extrabold text-black mb-1">
+          {{ item.name }}
+        </h3>
+
+        <!-- 3D Model Canvas (No Reset, No Maximize Buttons) -->
+        <div 
+          class="w-full flex items-center justify-center my-2"
+          :class="active3dFilter === 'all' ? 'h-[260px] sm:h-[280px] lg:h-[300px]' : 'h-[320px] sm:h-[380px] md:h-[420px]'"
         >
-          <!-- Controls: Reset Camera & Fullscreen Button -->
-          <div class="absolute bottom-2.5 right-2.5 sm:bottom-3 sm:right-3 z-10 flex items-center gap-1.5">
-            <button
-              type="button"
-              @click="resetCamera"
-              class="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-white/90 hover:bg-white text-slate-700 hover:text-red-600 shadow-sm hover:shadow border border-slate-200/90 flex items-center justify-center transition-all cursor-pointer focus:outline-none"
-              title="Reset Tampilan 3D"
-              aria-label="Reset Camera Position"
-            >
-              <RotateCcw :size="15" />
-            </button>
-            <button
-              type="button"
-              @click="toggleFullscreen"
-              class="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-white/90 hover:bg-white text-slate-700 hover:text-red-600 shadow-sm hover:shadow border border-slate-200/90 flex items-center justify-center transition-all cursor-pointer focus:outline-none"
-              title="Layar Penuh"
-              aria-label="Toggle Fullscreen"
-            >
-              <Maximize2 :size="16" />
-            </button>
-          </div>
-        </model-viewer>
+          <model-viewer
+            :data-model-id="item.id"
+            :src="item.src"
+            :alt="item.alt"
+            loading="eager"
+            camera-controls
+            auto-rotate
+            auto-rotate-delay="0"
+            rotation-per-second="18deg"
+            shadow-intensity="1.2"
+            shadow-softness="0.8"
+            exposure="1.15"
+            :camera-orbit="item.cameraOrbit"
+            min-camera-orbit="auto auto auto"
+            max-camera-orbit="auto auto auto"
+            touch-action="pan-y"
+            interaction-prompt="none"
+            @load="(e: Event) => handleModelLoad(item, e)"
+            class="w-full h-full bg-transparent focus:outline-none cursor-grab active:cursor-grabbing"
+            style="--poster-color: transparent;"
+          >
+          </model-viewer>
+        </div>
+
+        <!-- Card Footer -->
+        <div class="pt-3 border-t border-slate-100 text-center">
+          <p class="text-[11px] sm:text-xs text-slate-500 font-medium">
+            Putar 3D untuk melihat detail sudut produk
+          </p>
+        </div>
       </div>
     </div>
 
