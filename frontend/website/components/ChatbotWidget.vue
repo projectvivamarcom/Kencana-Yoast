@@ -103,7 +103,7 @@ const allPopularCategories = [
     questions: [
       'Berapa perkiraan harga baja ringan Kencana?',
       'Bagaimana cara menghitung kebutuhan baja ringan dengan kalkulator?',
-      'Bagaimana cara memesan produk resmi Kencana?',
+      'Bagaimana cara belanja di KENCANA Store secara online?',
       'Berapa harga genteng metal pasir Kencana?'
     ]
   },
@@ -120,10 +120,10 @@ const allPopularCategories = [
 // Quick Action Cards
 const quickActions = [
   {
-    title: 'Cabang & Distributor',
-    desc: 'Lokasi cabang resmi terdekat',
-    icon: Package,
-    action: () => sendQuickQuery('Bagaimana cara mencari lokasi distributor atau cabang resmi Kencana terdekat?')
+    title: 'KENCANA Store',
+    desc: 'Belanja produk resmi online',
+    icon: ShoppingBag,
+    action: () => sendQuickQuery('Bagaimana cara belanja di KENCANA Store?')
   },
   {
     title: 'Kalkulator Baja Ringan',

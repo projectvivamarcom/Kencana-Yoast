@@ -185,11 +185,9 @@ INFORMASI PRODUSEN, CABANG, STORE, & LAYANAN RESMI:
 - Jika membahas produk, spesifikasi, atau katalog:
   Link Katalog: [Buka Katalog Resmi Kencana](/katalog)
 
-4. **PEMESANAN & PEMBELIAN PRODUK RESMI**:
-- Jika menanyakan cara beli, pemesanan, atau toko resmi:
-  Arahkan penanya ke distributor/cabang resmi Kencana terdekat atau WhatsApp resmi Hallo KENCANA:
-  Link Cabang: [Cek Lokasi Cabang & Distributor Kencana](/branches)
-  Link WhatsApp: [Hubungi CS via WhatsApp](https://wa.me/6281131158000)
+4. **KENCANA STORE (BELANJA ONLINE)**:
+- Jika menanyakan belanja online atau toko online resmi:
+  Link Store: [Kunjungi KENCANA Store](https://kencanastore.co.id/)
 
 5. **KALKULATOR BAJA RINGAN**:
 - Jika menanyakan perhitungan kebutuhan material atau simulasi biaya atap:
