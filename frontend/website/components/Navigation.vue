@@ -62,8 +62,7 @@ const perusahaanColumns = [
     { name: 'Keunggulan Produk', href: '/about#keunggulan' }
   ],
   [
-    { name: 'CABANG Kencana', href: '/branches' },
-    { name: 'KENCANA Store', href: 'https://kencanaindonesia.co.id/kencana-store', external: true }
+    { name: 'CABANG Kencana', href: '/branches' }
   ]
 ]
 
@@ -71,8 +70,7 @@ const perusahaanItems = [
   { name: 'Sejarah Singkat', href: '/about#sejarah' },
   { name: 'Visi & Misi', href: '/about#visi-misi' },
   { name: 'Keunggulan Produk', href: '/about#keunggulan' },
-  { name: 'CABANG Kencana', href: '/branches' },
-  { name: 'KENCANA Store', href: 'https://kencanaindonesia.co.id/kencana-store', external: true }
+  { name: 'CABANG Kencana', href: '/branches' }
 ]
 
 const produkCategories = [
