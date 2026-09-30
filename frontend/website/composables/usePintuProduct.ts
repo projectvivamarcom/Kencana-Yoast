@@ -34,7 +34,7 @@ export interface PintuMetric {
   label: string
   value: string
   unit?: string
-  description?: string
+  description: string
 }
 
 export interface PintuAccessoryItem {

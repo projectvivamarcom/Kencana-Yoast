@@ -1,12 +1,11 @@
 <script setup lang="ts">
-import { computed } from 'vue'
 import { useCeilingProduct } from '~/composables/useCeilingProduct'
 import ProductHeroBanner from '~/components/product/ProductHeroBanner.vue'
 import ProductIntroSection from '~/components/product/ProductIntroSection.vue'
 import ProductTechnicalBanner from '~/components/product/ProductTechnicalBanner.vue'
 import ProductStickyNav from '~/components/product/ProductStickyNav.vue'
-import RoofingSpecifications from '~/components/product/roofing/RoofingSpecifications.vue'
-import RoofingFeatures from '~/components/product/roofing/RoofingFeatures.vue'
+import ProductSpecifications from '~/components/product/ProductSpecifications.vue'
+import ProductFeatures from '~/components/product/ProductFeatures.vue'
 import ProductAccessories from '~/components/product/ProductAccessories.vue'
 import ProductInstallationVideo from '~/components/product/ProductInstallationVideo.vue'
 import TechnicalDrawingModal from '~/components/product/TechnicalDrawingModal.vue'
@@ -26,15 +25,6 @@ const {
   openTechnicalDrawing,
   closeTechnicalDrawing
 } = useCeilingProduct()
-
-const formattedFeatures = computed(() =>
-  features.map((f, i) => ({
-    id: f.id || `ceil-feat-${i}`,
-    title: f.title,
-    description: f.description || '',
-    iconName: ['Wrench', 'Coins', 'Ruler', 'ShieldCheck', 'Sparkles', 'Layers', 'CheckCircle2'][i % 7]
-  }))
-)
 
 useHead({
   title: 'Detail Produk Dekoratif / Ceilling 3D - Kencana Ahlinya Baja Ringan',
@@ -98,16 +88,15 @@ useHead({
         style="background: radial-gradient(ellipse at center, #FFFFFF 40%, #F0F0F0 100%);"
       >
         <!-- Spesifikasi & 3D Model with Interactive Color Swatches -->
-        <RoofingSpecifications
+        <ProductSpecifications
           :metrics="keyMetrics"
           :spec-details="specDetails"
-          :model3d-url="productData.heroBgImage || '/assets/img/ceil.png'"
           :swatches="productData.colorSwatches"
         />
 
-        <!-- Fitur & Keunggulan -->
-        <RoofingFeatures
-          :features="formattedFeatures"
+        <!-- Fitur & Keunggulan (Real HTML Typography & Authentic Icons) -->
+        <ProductFeatures
+          :features="features"
         />
       </div>
 

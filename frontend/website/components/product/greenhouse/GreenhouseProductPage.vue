@@ -1,12 +1,11 @@
 <script setup lang="ts">
-import { computed } from 'vue'
 import { useGreenhouseProduct } from '~/composables/useGreenhouseProduct'
 import ProductHeroBanner from '~/components/product/ProductHeroBanner.vue'
 import GreenhouseIntroSection from '~/components/product/greenhouse/GreenhouseIntroSection.vue'
 import GreenhouseTechnicalBanner from '~/components/product/greenhouse/GreenhouseTechnicalBanner.vue'
 import ProductStickyNav from '~/components/product/ProductStickyNav.vue'
-import RoofingSpecifications from '~/components/product/roofing/RoofingSpecifications.vue'
-import RoofingFeatures from '~/components/product/roofing/RoofingFeatures.vue'
+import GreenhouseSpecifications from '~/components/product/greenhouse/GreenhouseSpecifications.vue'
+import GreenhouseFeatures from '~/components/product/greenhouse/GreenhouseFeatures.vue'
 import GreenhouseAccessories from '~/components/product/greenhouse/GreenhouseAccessories.vue'
 import ProductInstallationVideo from '~/components/product/ProductInstallationVideo.vue'
 import TechnicalDrawingModal from '~/components/product/TechnicalDrawingModal.vue'
@@ -26,15 +25,6 @@ const {
   openTechnicalDrawing,
   closeTechnicalDrawing
 } = useGreenhouseProduct()
-
-const specDetails = computed(() => materialSpecs)
-const formattedSwatches = computed(() =>
-  colorSwatches.map(s => ({
-    id: s.id,
-    name: s.name,
-    bgPattern: s.image || ''
-  }))
-)
 
 useHead({
   title: 'Detail Produk Struktural Green House / Spring Clip - Kencana Ahlinya Baja Ringan',
@@ -113,15 +103,15 @@ useHead({
         style="background: radial-gradient(ellipse at center, #FFFFFF 40%, #F0F0F0 100%);"
       >
         <!-- Spesifikasi: 3D Model Viewer + Material Specs + Swatch + 4 Key Metrics Bar -->
-        <RoofingSpecifications
+        <GreenhouseSpecifications
           :metrics="keyMetrics"
-          :spec-details="specDetails"
+          :material-specs="materialSpecs"
           :model3d-url="productData.model3dUrl"
-          :swatches="formattedSwatches"
+          :swatches="colorSwatches"
         />
 
         <!-- Fitur & Keunggulan: 5 Cards with Modern Lucide Icons -->
-        <RoofingFeatures
+        <GreenhouseFeatures
           :features="features"
         />
       </div>
