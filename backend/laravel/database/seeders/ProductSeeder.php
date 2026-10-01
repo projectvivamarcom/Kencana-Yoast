@@ -1,0 +1,1388 @@
+<?php
+
+namespace Database\Seeders;
+
+use App\Models\Product;
+use App\Models\ProductCategory;
+use Illuminate\Database\Seeder;
+use Illuminate\Support\Str;
+
+class ProductSeeder extends Seeder
+{
+    /**
+     * Run the database seeds.
+     */
+    public function run(): void
+    {
+        $categoriesData = [
+            [
+                'id' => 1,
+                'name' => 'Rangka Baja Ringan',
+                'slug' => 'rangka-baja-ringan',
+                'template_type' => 'structural-spec',
+                'icon' => '🏗️',
+                'description' => 'Profil kanal C truss, reng asimetris, dan shadow line Zinium G550 berstandar SNI 8399:2017 untuk struktur rangka atap kokoh, presisi, anti karat, dan anti rayap.',
+                'sort_order' => 1,
+                'is_active' => true,
+            ],
+            [
+                'id' => 2,
+                'name' => 'Rangka Baja Berat',
+                'slug' => 'rangka-baja-berat',
+                'template_type' => 'structural-spec',
+                'icon' => '🏭',
+                'description' => 'Baja struktural profil tebal bermutu tinggi untuk konstruksi bentang lebar, struktur kanopi industri, pergudangan, dan gedung bertingkat.',
+                'sort_order' => 2,
+                'is_active' => true,
+            ],
+            [
+                'id' => 3,
+                'name' => 'Rangka Partisi',
+                'slug' => 'rangka-partisi',
+                'template_type' => 'structural-spec',
+                'icon' => '📐',
+                'description' => 'Sistem rangka metal stud dan U-runner presisi untuk penyekat dinding interior papan gypsum dan semen yang kokoh, rata, dan cepat dipasang.',
+                'sort_order' => 3,
+                'is_active' => true,
+            ],
+            [
+                'id' => 4,
+                'name' => 'Rangka Plafon',
+                'slug' => 'rangka-plafon',
+                'template_type' => 'structural-spec',
+                'icon' => '🏠',
+                'description' => 'Profil hollow plafon dan furing system Zinium bebas lendut untuk struktur penggantung plafon rumah dan gedung bertingkat rapi dan presisi.',
+                'sort_order' => 4,
+                'is_active' => true,
+            ],
+            [
+                'id' => 5,
+                'name' => 'Struktural Decking',
+                'slug' => 'struktural-decking',
+                'template_type' => 'structural-spec',
+                'icon' => '🏢',
+                'description' => 'Plat lantai baja komposit (Floor Deck / Bondek) pengganti bekisting kayu tradisional untuk efisiensi pengecoran lantai beton bertingkat hingga 50%.',
+                'sort_order' => 5,
+                'is_active' => true,
+            ],
+            [
+                'id' => 6,
+                'name' => 'Roofing & Atap Spandek',
+                'slug' => 'roofing-atap',
+                'template_type' => 'roofing-visual',
+                'icon' => '🛡️',
+                'description' => 'Ragam profil atap spandek galvalum gelombang trapesium, seam-lock boltless, atap lengkung crimping, dan atap UPVC bebas bocor.',
+                'sort_order' => 6,
+                'is_active' => true,
+            ],
+            [
+                'id' => 7,
+                'name' => 'Genteng Metal',
+                'slug' => 'genteng-metal',
+                'template_type' => 'roofing-visual',
+                'icon' => '🏛️',
+                'description' => 'Genteng metal berpasir batuan alam vulkanik (stone coated) peredam suara hujan dan panas matahari tropis anti bocor.',
+                'sort_order' => 7,
+                'is_active' => true,
+            ],
+            [
+                'id' => 8,
+                'name' => 'Aksesoris Atap',
+                'slug' => 'aksesoris-atap',
+                'template_type' => 'structural-spec',
+                'icon' => '⚙️',
+                'description' => 'Bubungan nok standar, nok bulat, nok genteng, nok cropping, dan turbin ventilator sirkulasi udara bebas listrik.',
+                'sort_order' => 8,
+                'is_active' => true,
+            ],
+            [
+                'id' => 9,
+                'name' => 'Dekoratif & Pintu',
+                'slug' => 'dekoratif-pintu',
+                'template_type' => 'decorative-door',
+                'icon' => '🚪',
+                'description' => 'Pintu baja ruangan, pintu kamar mandi, pintu classic, ceiling 3D panel kayu tahan api, kisi-kisi louvre, dan elemen para-para.',
+                'sort_order' => 9,
+                'is_active' => true,
+            ],
+            [
+                'id' => 10,
+                'name' => 'Pendukung & Insulasi',
+                'slug' => 'pendukung-insulasi',
+                'template_type' => 'insulation-tech',
+                'icon' => '❄️',
+                'description' => 'Bubble insulation aluminium foil penolak panas, sekrup roofing baut SDS anti karat ruspert, dan sistem talang jurai air baja.',
+                'sort_order' => 10,
+                'is_active' => true,
+            ],
+        ];
+
+        foreach ($categoriesData as $c) {
+            ProductCategory::updateOrCreate(['id' => $c['id']], $c);
+        }
+
+        // ==========================================
+        // PRODUCTS DATA
+        // ==========================================
+        $productsData = [
+            // ─── 1. Rangka Baja Ringan ───
+            [
+                'product_category_id' => 1,
+                'name' => 'Kanal C (Truss)',
+                'slug' => 'kanal-c',
+                'tagline' => 'Profil Utama Kuda-Kuda & Batang Tarik/Tekan Zinium G550 SNI',
+                'description' => 'Kanal C KENCANA diproduksi sesuai SNI 4096:2019 (BjLAS) dan SNI 8399:2017 (Rangka Baja Ringan). Dilengkapi rusuk pengaku emboss longitudinal yang mencegah tekuk puntir saat perakitan kuda-kuda, menggunakan baja high-tensile G550 berlapis Zinium AZ 100.',
+                'hero_image' => '/assets/struktural/warna-kanal-c.png',
+                'thumbnail' => '/assets/struktural/card-clean-kanal-c.png',
+                'status' => 'active',
+                'sort_order' => 1,
+                'whatsapp_number' => '6281234567890',
+                'whatsapp_message' => 'Halo Kencana, saya ingin konsultasi mengenai produk Kanal C Truss.',
+                'fields' => [
+                    'page_url' => '/detail-produk-struktural-rangka-atap-kanal-c',
+                    'sni_standard' => 'SNI 4096:2019 & SNI 8399:2017',
+                    'specs' => [
+                        ['label' => 'Panjang Standar', 'value' => '6 meter'],
+                        ['label' => 'Rentang Ketebalan', 'value' => '0.45 mm s/d 1.00 mm (TCT)'],
+                        ['label' => 'Varian Profil', 'value' => 'C80 (80x30), C75 (75x35), C75 Klasik (75x33)'],
+                        ['label' => 'Kekuatan Tarik', 'value' => 'G 550 (5500 kg/cm²)'],
+                        ['label' => 'Lapisan Anti Karat', 'value' => 'Zinium AZ 100 (55% Al, 43.5% Zn, 1.5% Si)'],
+                        ['label' => 'Sertifikasi Rekomendasi', 'value' => 'HAKI (Himpunan Ahli Konstruksi Indonesia)']
+                    ],
+                    'advantages' => [
+                        'Anti Rayap & Anti Karat Seumur Hidup berkat Lapisan Zinium AZ 100',
+                        'Rusuk Pengaku Emboss Kencana Menghindari Tekuk Puntir',
+                        'Telah Teruji Laboratorium Terakreditasi dan Bersertifikat SNI Resmi',
+                        'Tersedia Software Perhitungan Struktur Resmi MaxiCAD'
+                    ]
+                ]
+            ],
+            [
+                'product_category_id' => 1,
+                'name' => 'Reng Asimetris',
+                'slug' => 'reng-asimetris',
+                'tagline' => 'Profil Dudukan Genteng & Penutup Atap Presisi Anti Melintir',
+                'description' => 'Profil reng berdesain asimetris presisi untuk tumpuan genteng metal, keramik, maupun tanah liat dengan kuncian sekrup kuat tanpa mudah melintir.',
+                'hero_image' => '/assets/struktural/prod-rangka-atap.webp',
+                'thumbnail' => '/assets/struktural/card-clean-reng-asimetris.png',
+                'status' => 'active',
+                'sort_order' => 2,
+                'whatsapp_number' => '6281234567890',
+                'whatsapp_message' => 'Halo Kencana, saya ingin menanyakan reng asimetris.',
+                'fields' => [
+                    'page_url' => '/detail-produk-struktural-rangka-atap-reng',
+                    'sni_standard' => 'SNI 8399:2017',
+                    'specs' => [
+                        ['label' => 'Panjang', 'value' => '6 meter'],
+                        ['label' => 'Ketebalan', 'value' => '0.35 - 0.50 mm'],
+                        ['label' => 'Varian Profil', 'value' => 'TH 25, TH 30, TH 45'],
+                        ['label' => 'Material Dasar', 'value' => 'G 550 (SNI 4096)']
+                    ],
+                    'advantages' => [
+                        'Desain asimetris mempermudah pengencangan sekrup reng',
+                        'Baja high tensile G550 sangat kuat menopang genteng keramik & tanah liat',
+                        'Bobot ringan mengurangi beban fondasi hingga 80%'
+                    ]
+                ]
+            ],
+            [
+                'product_category_id' => 1,
+                'name' => 'Shadow Line',
+                'slug' => 'shadow-line',
+                'tagline' => 'Profil Transisi Plafon & Dinding Rapi Minimalis Anti Retak',
+                'description' => 'Profil baja ringan untuk membuat celah bayangan estetis (shadow gap) antara dinding dan plafon interior modern agar tampilan rapi dan bebas retak.',
+                'hero_image' => '/assets/struktural/prod-rangka-atap.webp',
+                'thumbnail' => '/assets/struktural/prod-rangka-atap.webp',
+                'status' => 'active',
+                'sort_order' => 3,
+                'fields' => [
+                    'page_url' => '/detail-produk-struktural-rangka-atap-shadow-line',
+                    'sni_standard' => 'SNI BjLAS 4096',
+                    'specs' => [
+                        ['label' => 'Panjang', 'value' => '3 meter'],
+                        ['label' => 'Dimensi Profil', 'value' => '10 x 10 mm / 15 x 15 mm'],
+                        ['label' => 'Bahan', 'value' => 'Zinium Galvalume AZ 70 / AZ 100']
+                    ],
+                    'advantages' => [
+                        'Memberikan aksen shadow line minimalis modern interior',
+                        'Mencegah retak rambut pada pertemuan bidang plafon dan dinding'
+                    ]
+                ]
+            ],
+
+            // ─── 2. Rangka Baja Berat ───
+            [
+                'product_category_id' => 2,
+                'name' => 'CNP Baja Hitam',
+                'slug' => 'cnp-baja-hitam',
+                'tagline' => 'Kanal C Baja Karbon Kokoh untuk Konstruksi Struktur Bentang Lebar',
+                'description' => 'Profil CNP baja hitam berkualitas prima untuk konstruksi gording atap, tiang kanopi bentang lebar, dan kerangka gedung industri pergudangan.',
+                'hero_image' => '/assets/struktural/prod-rangka-berat.webp',
+                'thumbnail' => '/assets/struktural/prod-rangka-berat.webp',
+                'status' => 'active',
+                'sort_order' => 4,
+                'fields' => [
+                    'page_url' => '/detail-produk-struktural-baja-berat-cnp-baja-hitam',
+                    'sni_standard' => 'SNI 07-0052',
+                    'specs' => [
+                        ['label' => 'Panjang', 'value' => '6 meter'],
+                        ['label' => 'Ketebalan', 'value' => '1.6 mm - 3.2 mm'],
+                        ['label' => 'Dimensi', 'value' => '100x50, 125x50, 150x50, 200x50 mm']
+                    ],
+                    'advantages' => [
+                        'Kekuatan momen lentur tinggi untuk bentang gording atap lebar',
+                        'Mudah dilas dan dirakit bersama rangka baja struktural berat'
+                    ]
+                ]
+            ],
+            [
+                'product_category_id' => 2,
+                'name' => 'Kanalum (Kanal C Galvalum Berat)',
+                'slug' => 'kanalum',
+                'tagline' => 'Kanal C Profil Baja Paduan Ringan Kuat Tahan Korosi Kimia',
+                'description' => 'Kanalum menggabungkan dimensi baja berat dengan ketahanan korosi paduan aluminium seng. Cocok untuk lingkungan pesisir dan pabrik bersuasana korosif.',
+                'hero_image' => '/assets/struktural/prod-rangka-berat.webp',
+                'thumbnail' => '/assets/struktural/prod-rangka-berat.webp',
+                'status' => 'active',
+                'sort_order' => 5,
+                'fields' => [
+                    'page_url' => '/detail-produk-struktural-baja-berat-kanalum',
+                    'sni_standard' => 'SNI BjLAS 4096',
+                    'specs' => [
+                        ['label' => 'Panjang', 'value' => '6 meter'],
+                        ['label' => 'Ketebalan', 'value' => '1.20 mm - 2.00 mm'],
+                        ['label' => 'Lapisan', 'value' => 'Zinium Galvalume AZ 100']
+                    ],
+                    'advantages' => [
+                        'Tidak perlu dicat dasar / anti-karat lagi (bebas biaya finishing)',
+                        'Tahan kelembapan tinggi dan paparan udara laut'
+                    ]
+                ]
+            ],
+            [
+                'product_category_id' => 2,
+                'name' => 'Wide Flange (WF)',
+                'slug' => 'wide-flange',
+                'tagline' => 'Balok Baja Struktural H-Beam & I-Beam Mutu Tinggi Gedung Bertingkat',
+                'description' => 'Balok baja Wide Flange standar SNI untuk kolom utama, balok lantai, dan rangka bentang lebar gedung bertingkat dan pabrik komersial.',
+                'hero_image' => '/assets/struktural/prod-rangka-berat.webp',
+                'thumbnail' => '/assets/struktural/prod-rangka-berat.webp',
+                'status' => 'active',
+                'sort_order' => 6,
+                'fields' => [
+                    'page_url' => '/detail-produk-struktural-baja-berat-wide-flange',
+                    'sni_standard' => 'SNI 07-7178',
+                    'specs' => [
+                        ['label' => 'Panjang', 'value' => '12 meter'],
+                        ['label' => 'Mutu Baja', 'value' => 'SS400 / BJ37 / ASTM A36'],
+                        ['label' => 'Rentang Ukuran', 'value' => 'WF 100 hingga WF 600']
+                    ],
+                    'advantages' => [
+                        'Kapasitas beban aksial dan momen lentur maksimum',
+                        'Standar toleransi ukuran presisi sesuai SNI konstruksi nasional'
+                    ]
+                ]
+            ],
+
+            // ─── 3. Rangka Partisi ───
+            [
+                'product_category_id' => 3,
+                'name' => 'Metal Stud',
+                'slug' => 'metal-stud',
+                'tagline' => 'Rangka Vertikal Penyekat Dinding Interior Presisi & Kuat',
+                'description' => 'Metal stud KENCANA berbahan Zinium untuk tiang vertikal rangka dinding partisi gypsum, kalsium silikat, dan partisi akustik kantor.',
+                'hero_image' => '/assets/struktural/prod-rangka-partisi.webp',
+                'thumbnail' => '/assets/struktural/prod-rangka-partisi.webp',
+                'status' => 'active',
+                'sort_order' => 7,
+                'fields' => [
+                    'page_url' => '/detail-produk-struktural-rangka-partisi-metal-stud',
+                    'sni_standard' => 'SNI 8399:2017',
+                    'specs' => [
+                        ['label' => 'Panjang', 'value' => '3 meter'],
+                        ['label' => 'Dimensi Profil', 'value' => 'MS 50, MS 75, MS 100'],
+                        ['label' => 'Ketebalan', 'value' => '0.40 - 0.70 mm']
+                    ],
+                    'advantages' => [
+                        'Dilengkapi lubang knok-out kabel listrik dan perpipaan',
+                        'Dinding partisi lurus dan tidak menyusut seperti kayu'
+                    ]
+                ]
+            ],
+            [
+                'product_category_id' => 3,
+                'name' => 'U-Runner',
+                'slug' => 'urunner',
+                'tagline' => 'Profil Bantalan Bawah & Atas Partisi Dinding Kokoh Presisi',
+                'description' => 'Profil U-track KENCANA dipasang pada lantai dan dak plafon sebagai jalur bantalan jepit untuk rangka vertikal metal stud.',
+                'hero_image' => '/assets/struktural/prod-rangka-partisi.webp',
+                'thumbnail' => '/assets/struktural/prod-rangka-partisi.webp',
+                'status' => 'active',
+                'sort_order' => 8,
+                'fields' => [
+                    'page_url' => '/detail-produk-struktural-rangka-partisi-urunner',
+                    'sni_standard' => 'SNI 8399:2017',
+                    'specs' => [
+                        ['label' => 'Panjang', 'value' => '3 meter'],
+                        ['label' => 'Dimensi Profil', 'value' => 'UR 52, UR 77, UR 102'],
+                        ['label' => 'Ketebalan', 'value' => '0.40 - 0.70 mm']
+                    ],
+                    'advantages' => [
+                        'Kuncian presisi mengapit metal stud tanpa goyang',
+                        'Anti karat dan tahan rembesan air lantai'
+                    ]
+                ]
+            ],
+
+            // ─── 4. Rangka Plafon ───
+            [
+                'product_category_id' => 4,
+                'name' => 'Hollow Plafon Kencana',
+                'slug' => 'hollow-plafon',
+                'tagline' => 'Rangka Plafon Lurus Presisi Tanpa Gelombang dan Lendutan',
+                'description' => 'Hollow Kencana dirancang khusus sebagai rangka penggantung plafon gypsum, PVC, dan partisi dinding. Dibuat dengan motif embos khas Kencana yang menjamin cengkeraman sekrup lebih kokoh.',
+                'hero_image' => '/assets/img/detil-produk-hollow.webp',
+                'thumbnail' => '/assets/struktural/prod-rangka-plafon.webp',
+                'status' => 'active',
+                'sort_order' => 9,
+                'fields' => [
+                    'page_url' => '/detail-produk-struktural-rangka-plafon-hollow',
+                    'sni_standard' => 'SNI 8399:2017 & SNI 4096',
+                    'specs' => [
+                        ['label' => 'Dimensi Profil', 'value' => '20x40 mm & 40x40 mm'],
+                        ['label' => 'Panjang Standar', 'value' => '4.00 meter'],
+                        ['label' => 'Ketebalan', 'value' => '0.25 mm s/d 0.40 mm TCT'],
+                        ['label' => 'Embossing', 'value' => 'Full Emboss Logo Kencana Original']
+                    ],
+                    'advantages' => [
+                        'Tidak Melengkung atau Berkerut',
+                        'Tahan Api dan Tahan Kelembapan Tinggi',
+                        'Drat Sekrup Mengunci Kuat Tanpa Selip',
+                        'Finishing Rapi dan Rata Sempurna'
+                    ]
+                ]
+            ],
+            [
+                'product_category_id' => 4,
+                'name' => 'Furing System',
+                'slug' => 'furing-system',
+                'tagline' => 'Sistem Rangka Plafon Modular Cepat Pasang Bebas Retak',
+                'description' => 'Sistem rangka furing berdesain interlocking yang mempercepat pemasangan plafon gypsum dengan hasil rata sempurna dan tahan getaran.',
+                'hero_image' => '/assets/struktural/proyek-furing-system.jpg',
+                'thumbnail' => '/assets/struktural/prod-rangka-plafon.webp',
+                'status' => 'active',
+                'sort_order' => 10,
+                'fields' => [
+                    'page_url' => '/detail-produk-struktural-rangka-plafon-furing',
+                    'sni_standard' => 'SNI 8399:2017',
+                    'specs' => [
+                        ['label' => 'Panjang', 'value' => '4 meter'],
+                        ['label' => 'Tipe Profil', 'value' => 'Main Channel & Top Cross Furring Channel'],
+                        ['label' => 'Material', 'value' => 'Zinium Galvalume AZ 100']
+                    ],
+                    'advantages' => [
+                        'Hemat waktu pengerjaan hingga 40% dibanding hollow konvensional',
+                        'Hasil bidang plafon bebas lendut dan garis sambungan rapi'
+                    ]
+                ]
+            ],
+            [
+                'product_category_id' => 4,
+                'name' => 'Wall Angle',
+                'slug' => 'wall-angle',
+                'tagline' => 'Siku Tepi Penyangga Rangka Plafon di Sepanjang Dinding Ruangan',
+                'description' => 'Profil siku L galvanis berembos untuk tepi dudukan bidang rangka plafon di pertemuan dengan dinding keliling ruangan.',
+                'hero_image' => '/assets/struktural/prod-rangka-plafon.webp',
+                'thumbnail' => '/assets/struktural/prod-rangka-plafon.webp',
+                'status' => 'active',
+                'sort_order' => 11,
+                'fields' => [
+                    'page_url' => '/detail-produk-struktural-rangka-plafon-wall-angle',
+                    'sni_standard' => 'SNI 8399:2017',
+                    'specs' => [
+                        ['label' => 'Panjang', 'value' => '3 meter'],
+                        ['label' => 'Ukuran Sudut', 'value' => '20 x 20 mm & 25 x 25 mm'],
+                        ['label' => 'Ketebalan', 'value' => '0.25 - 0.40 mm']
+                    ],
+                    'advantages' => [
+                        'Siku 90 derajat presisi memudahkan pemasangan di sudut dinding',
+                        'Permukaan bertekstur membuat sekrup pengunci tidak slip'
+                    ]
+                ]
+            ],
+
+            // ─── 5. Struktural Decking ───
+            [
+                'product_category_id' => 5,
+                'name' => 'Floor Deck Bondek KF-620',
+                'slug' => 'kf-620',
+                'tagline' => 'Bekisting Dak Beton Cepat Hemat Perancah & Tulangan Bawah',
+                'description' => 'Bondek Kencana KF-620 menggantikan peran bekisting kayu dan tulangan bawah pada pengecoran pelat lantai komposit. Mempercepat proses pengecoran hingga 50%.',
+                'hero_image' => '/assets/img/8-KF-620.webp',
+                'thumbnail' => '/assets/struktural/prod-struktural-decking.webp',
+                'status' => 'active',
+                'sort_order' => 12,
+                'fields' => [
+                    'page_url' => '/detail-produk-struktural-struktural-decking-kf-620',
+                    'sni_standard' => 'SNI BjLAS 4096 / G550',
+                    'specs' => [
+                        ['label' => 'Lebar Efektif', 'value' => '620 mm'],
+                        ['label' => 'Tinggi Gelombang', 'value' => '50 mm dengan Embos Penjepit Beton'],
+                        ['label' => 'Ketebalan', 'value' => '0.75 mm & 1.00 mm'],
+                        ['label' => 'Baja', 'value' => 'Galvanis High Tensile Z220 / Z275']
+                    ],
+                    'advantages' => [
+                        'Menghemat Volume Beton Cor Hingga 15%',
+                        'Mengurangi Kebutuhan Tiang Penyangga / Scaffolding',
+                        'Pengerjaan Multi-Lantai Bisa Dilakukan Bersamaan'
+                    ]
+                ]
+            ],
+            [
+                'product_category_id' => 5,
+                'name' => 'Ecodeck',
+                'slug' => 'ecodeck',
+                'tagline' => 'Plat Lantai Komposit Baja Berkekuatan Tarik Tinggi G550 Lebar 1000mm',
+                'description' => 'Floor deck ekonomis dengan lebar efektif 1000mm yang menghemat jumlah lembaran per meter persegi dak lantai.',
+                'hero_image' => '/assets/struktural/prod-struktural-decking.webp',
+                'thumbnail' => '/assets/struktural/prod-struktural-decking.webp',
+                'status' => 'active',
+                'sort_order' => 13,
+                'fields' => [
+                    'page_url' => '/detail-produk-struktural-struktural-decking-ecodeck',
+                    'sni_standard' => 'SNI BjLAS 4096',
+                    'specs' => [
+                        ['label' => 'Lebar Efektif', 'value' => '1000 mm'],
+                        ['label' => 'Tebal Plat', 'value' => '0.70 mm s/d 1.00 mm'],
+                        ['label' => 'Panjang', 'value' => 'Bisa pesan sesuai ukuran bentang cor']
+                    ],
+                    'advantages' => [
+                        'Lebar efektif 1 meter mempercepat waktu pasang di lapangan',
+                        'Rusuk pengunci mengikat beton dan baja sebagai satu kesatuan komposit'
+                    ]
+                ]
+            ],
+            [
+                'product_category_id' => 5,
+                'name' => 'Ecodeck NT',
+                'slug' => 'ecodeck-nt',
+                'tagline' => 'Floor Deck Tanpa Sambungan Khusus Bentang Sedang & Luas',
+                'description' => 'Varian Ecodeck Non-Trough untuk optimasi struktur pelat lantai tertentu dengan ketebalan coran merata.',
+                'hero_image' => '/assets/struktural/prod-struktural-decking.webp',
+                'thumbnail' => '/assets/struktural/prod-struktural-decking.webp',
+                'status' => 'active',
+                'sort_order' => 14,
+                'fields' => [
+                    'page_url' => '/detail-produk-struktural-struktural-decking-ecodeck-nt',
+                    'sni_standard' => 'SNI BjLAS 4096',
+                    'specs' => [
+                        ['label' => 'Lebar Efektif', 'value' => '880 mm - 1000 mm'],
+                        ['label' => 'Tebal', 'value' => '0.75 mm']
+                    ],
+                    'advantages' => [
+                        'Ketahanan lendut tinggi saat proses pengecoran basah',
+                        'Meminimalisir retak susut pada beton'
+                    ]
+                ]
+            ],
+            [
+                'product_category_id' => 5,
+                'name' => 'Endstop Bondek',
+                'slug' => 'endstop',
+                'tagline' => 'Penutup Ujung Gelombang Bondek Mencegah Kebocoran Coran Beton',
+                'description' => 'Aksesoris plat galvanis penutup rongga ujung gelombang floor deck agar pasta semen tidak tumpah dan bekisting tepi rapi.',
+                'hero_image' => '/assets/struktural/prod-struktural-decking.webp',
+                'thumbnail' => '/assets/struktural/prod-struktural-decking.webp',
+                'status' => 'active',
+                'sort_order' => 15,
+                'fields' => [
+                    'page_url' => '/detail-produk-struktural-struktural-decking-endstop',
+                    'sni_standard' => 'SNI BjLAS 4096',
+                    'specs' => [
+                        ['label' => 'Profil Cocok', 'value' => 'Bondek KF-620 & Ecodeck'],
+                        ['label' => 'Material', 'value' => 'Galvanis Z200']
+                    ],
+                    'advantages' => [
+                        'Mencegah semen cor terbuang saat penuangan',
+                        'Tepi balok dak beton menjadi rapi dan presisi'
+                    ]
+                ]
+            ],
+            [
+                'product_category_id' => 5,
+                'name' => 'Wiremesh',
+                'slug' => 'wiremesh',
+                'tagline' => 'Besi Anyam Ulir Tulangan Pengecoran Pelat Lantai Beton Standar SNI',
+                'description' => 'Jaring kawat baja las ulir mutu U-50 untuk tulangan tarik pelat lantai cor beton bertingkat, jalan beton, dan fondasi.',
+                'hero_image' => '/assets/struktural/prod-struktural-decking.webp',
+                'thumbnail' => '/assets/struktural/prod-struktural-decking.webp',
+                'status' => 'active',
+                'sort_order' => 16,
+                'fields' => [
+                    'page_url' => '/detail-produk-struktural-struktural-decking-wiremesh',
+                    'sni_standard' => 'SNI 07-0663-1995',
+                    'specs' => [
+                        ['label' => 'Ukuran Lembar', 'value' => '2.1 x 5.4 meter (atau Roll 2.1 x 54 m)'],
+                        ['label' => 'Diameter Kawat', 'value' => 'M6, M7, M8, M10'],
+                        ['label' => 'Spasi Anyaman', 'value' => '150 x 150 mm']
+                    ],
+                    'advantages' => [
+                        'Pengelasan otomatis presisi menjamin jarak tulangan seragam',
+                        'Pemasangan 3x lebih cepat dibanding merakit besi beton manual'
+                    ]
+                ]
+            ],
+
+            // ─── 6. Roofing & Atap Spandek ───
+            [
+                'product_category_id' => 6,
+                'name' => 'Atap Spandek KR.3.760',
+                'slug' => 'kr3-760',
+                'tagline' => 'Atap Kanopi & Pergudangan Modern Praktis Bebas Sambungan',
+                'description' => 'Atap spandek Kencana KR3 memiliki profil gelombang trapesium yang dirancang untuk mengalirkan air hujan dengan debit tinggi tanpa risiko meluap atau rembes.',
+                'hero_image' => '/assets/img/detil-produk-kr3.webp',
+                'thumbnail' => '/assets/roofing-walling/atap/prod-kr3.png',
+                'status' => 'active',
+                'sort_order' => 17,
+                'fields' => [
+                    'page_url' => '/detail-produk-roofingwailing-atap-kr3-760',
+                    'sni_standard' => 'SNI BjLAS 4096:2019',
+                    'specs' => [
+                        ['label' => 'Lebar Efektif', 'value' => '760 mm'],
+                        ['label' => 'Tinggi Gelombang', 'value' => '25 mm'],
+                        ['label' => 'Tebal Plat', 'value' => '0.25 mm s/d 0.50 mm'],
+                        ['label' => 'Panjang', 'value' => 'Custom Roll on Site tanpa sambungan']
+                    ],
+                    'advantages' => [
+                        'Bisa Custom Panjang Tanpa Sambungan (Bebas Bocor)',
+                        'Pilihan Zinium Mengkilap atau Warna Colorbond Tropis',
+                        'Sangat cocok untuk Pabrik, Ruko, Gudang, dan Kanopi Rumah'
+                    ]
+                ]
+            ],
+            [
+                'product_category_id' => 6,
+                'name' => 'Atap Spandek KR.5.750',
+                'slug' => 'kr5-750',
+                'tagline' => 'Profil Atap 5 Gelombang Kokoh Anti Meluap Pabrik & Pergudangan',
+                'description' => 'Spandek 5 rusuk dengan profil puncak gelombang tinggi dan alur talang lebar untuk daya tampung debit hujan ekstrem bentang panjang.',
+                'hero_image' => '/assets/roofing-walling/atap/prod-kr5.png',
+                'thumbnail' => '/assets/roofing-walling/atap/prod-kr5.png',
+                'status' => 'active',
+                'sort_order' => 18,
+                'fields' => [
+                    'page_url' => '/detail-produk-roofingwailing-atap-kr5-750',
+                    'sni_standard' => 'SNI BjLAS 4096',
+                    'specs' => [
+                        ['label' => 'Lebar Efektif', 'value' => '750 mm'],
+                        ['label' => 'Tinggi Gelombang', 'value' => '30 mm'],
+                        ['label' => 'Ketebalan', 'value' => '0.30 - 0.50 mm']
+                    ],
+                    'advantages' => [
+                        '5 rusuk memperkuat ketahanan bending terhadap hembusan angin kencang',
+                        'Kemiringan atap minimum hingga 5 derajat'
+                    ]
+                ]
+            ],
+            [
+                'product_category_id' => 6,
+                'name' => 'Atap Spandek KR.9 / KR.10 / KR.12',
+                'slug' => 'kr9-kr10-kr12',
+                'tagline' => 'Ragam Profil Lebar Gelombang Spandek Efisiensi Penutup Atap Maksimal',
+                'description' => 'Seri spandek Kencana bentang lebar dengan efektivitas penutupan atap hingga 930 mm untuk penghematan maksimal pada proyek pergudangan industri besar.',
+                'hero_image' => '/assets/roofing-walling/atap/prod-kr10.png',
+                'thumbnail' => '/assets/roofing-walling/atap/prod-kr10.png',
+                'status' => 'active',
+                'sort_order' => 19,
+                'fields' => [
+                    'page_url' => '/detail-produk-roofing-wailing-atap-kr9-680-kr10-760-kr12-930',
+                    'sni_standard' => 'SNI BjLAS 4096',
+                    'specs' => [
+                        ['label' => 'Varian', 'value' => 'KR.9 (680 mm), KR.10 (760 mm), KR.12 (930 mm)'],
+                        ['label' => 'Ketebalan', 'value' => '0.30 mm - 0.60 mm']
+                    ],
+                    'advantages' => [
+                        'Efisiensi biaya struktur penutup atap bentang lebar',
+                        'Bahan Zinium G550 tahan cuaca ekstrem bergaransi'
+                    ]
+                ]
+            ],
+            [
+                'product_category_id' => 6,
+                'name' => 'Ecoclip (690 & 1000)',
+                'slug' => 'ecoclip',
+                'tagline' => 'Atap Seam Lock Boltless Tanpa Lubang Sekrup Bebas Bocor Seumur Hidup',
+                'description' => 'Inovasi atap sistem klem tersembunyi (concealed fixing) tanpa menembus lembaran atap dengan sekrup sehingga bebas risiko kebocoran 100%.',
+                'hero_image' => '/assets/roofing-walling/atap/prod-ecoclip.png',
+                'thumbnail' => '/assets/roofing-walling/atap/prod-ecoclip.png',
+                'status' => 'active',
+                'sort_order' => 20,
+                'fields' => [
+                    'page_url' => '/detail-produk-roofingwailing-atap-ecolip',
+                    'sni_standard' => 'SNI BjLAS 4096',
+                    'specs' => [
+                        ['label' => 'Lebar Efektif', 'value' => '690 mm & 1000 mm'],
+                        ['label' => 'Tinggi Rusuk', 'value' => '40 mm'],
+                        ['label' => 'Sistem Kunci', 'value' => 'Boltless Klip Baja Tersembunyi']
+                    ],
+                    'advantages' => [
+                        'Tanpa lubang sekrup pada bidang atap (nol risiko rembes)',
+                        'Memungkinkan pemuaian panas atap secara alami tanpa merusak klip'
+                    ]
+                ]
+            ],
+            [
+                'product_category_id' => 6,
+                'name' => 'Ecosnap',
+                'slug' => 'ecosnap',
+                'tagline' => 'Sistem Kunci Snap-On Modern Atap Kanopi Minimalis Rumah Mewah',
+                'description' => 'Atap snap-on bergaris bersih modern tanpa sekrup luar, menghadirkan estetika fasade dan kanopi hunian prestisius.',
+                'hero_image' => '/assets/roofing-walling/atap/prod-ecosnap.png',
+                'thumbnail' => '/assets/roofing-walling/atap/prod-ecosnap.png',
+                'status' => 'active',
+                'sort_order' => 21,
+                'fields' => [
+                    'page_url' => '/detail-produk-roofing-wailing-atap-ecosnap',
+                    'sni_standard' => 'SNI BjLAS 4096',
+                    'specs' => [
+                        ['label' => 'Lebar Efektif', 'value' => '450 mm - 500 mm'],
+                        ['label' => 'Model Kuncian', 'value' => 'Snap-Lock Interlocking']
+                    ],
+                    'advantages' => [
+                        'Estetika arsitektur minimalis tanpa kepala baut terlihat',
+                        'Pemasangan klik praktis dan cepat'
+                    ]
+                ]
+            ],
+            [
+                'product_category_id' => 6,
+                'name' => 'Ecospan (750 & 1000)',
+                'slug' => 'ecospan',
+                'tagline' => 'Atap Bentang Lebar Kuat Aliran Air Deras Sudut Kemiringan Rendah',
+                'description' => 'Profil atap gelombang trapesium dengan talang kapiler anti-bocor untuk kemiringan atap rendah (low slope) 3 derajat.',
+                'hero_image' => '/assets/roofing-walling/atap/prod-ecospan.png',
+                'thumbnail' => '/assets/roofing-walling/atap/prod-ecospan.png',
+                'status' => 'active',
+                'sort_order' => 22,
+                'fields' => [
+                    'page_url' => '/detail-produk-roofingwailing-atap-ecospan-7501000',
+                    'sni_standard' => 'SNI BjLAS 4096',
+                    'specs' => [
+                        ['label' => 'Lebar Efektif', 'value' => '750 mm & 1000 mm'],
+                        ['label' => 'Fitur Khusus', 'value' => 'Anti-Capillary Groove']
+                    ],
+                    'advantages' => [
+                        'Alur kapiler menahan naiknya air akibat angin kencang',
+                        'Daya bentang purlin lebih panjang menghemat baja gording'
+                    ]
+                ]
+            ],
+            [
+                'product_category_id' => 6,
+                'name' => 'Ecotrim (1060)',
+                'slug' => 'ecotrim',
+                'tagline' => 'Profil Penutup Atap & Dinding Walling Lebar Efektif 1060mm Hemat Biaya',
+                'description' => 'Profil ekstra lebar 1060mm yang paling ekonomis untuk penutup dinding luar (wall cladding) pabrik dan gudang modern.',
+                'hero_image' => '/assets/roofing-walling/atap/prod-ecotrim.png',
+                'thumbnail' => '/assets/roofing-walling/atap/prod-ecotrim.png',
+                'status' => 'active',
+                'sort_order' => 23,
+                'fields' => [
+                    'page_url' => '/detail-produk-roofingwailing-atap-ecotrim-1060',
+                    'sni_standard' => 'SNI BjLAS 4096',
+                    'specs' => [
+                        ['label' => 'Lebar Efektif', 'value' => '1060 mm'],
+                        ['label' => 'Aplikasi', 'value' => 'Roofing & Walling Cladding']
+                    ],
+                    'advantages' => [
+                        'Lembaran paling lebar menghemat sambungan overlap',
+                        'Ringan dan cepat dipasang'
+                    ]
+                ]
+            ],
+            [
+                'product_category_id' => 6,
+                'name' => 'Econine',
+                'slug' => 'econine',
+                'tagline' => 'Atap Profil 9 Gelombang Rapat Cantik untuk Dinding Fasade & Kanopi',
+                'description' => 'Desain 9 rusuk gelombang rapat yang memberikan aksen tekstur modern pada fasade gedung dan kanopi rumah.',
+                'hero_image' => '/assets/roofing-walling/atap/prod-econine.png',
+                'thumbnail' => '/assets/roofing-walling/atap/prod-econine.png',
+                'status' => 'active',
+                'sort_order' => 24,
+                'fields' => [
+                    'page_url' => '/detail-produk-roofingwailing-atap-econine',
+                    'sni_standard' => 'SNI BjLAS 4096',
+                    'specs' => [
+                        ['label' => 'Lebar Efektif', 'value' => '760 mm'],
+                        ['label' => 'Jumlah Rusuk', 'value' => '9 Gelombang Rapat']
+                    ],
+                    'advantages' => [
+                        'Tampilan tekstur dinding vertikal maupun horizontal yang estetis',
+                        'Tahan benturan berkat rusuk rapat'
+                    ]
+                ]
+            ],
+            [
+                'product_category_id' => 6,
+                'name' => 'Gelombang Bulat',
+                'slug' => 'gelombang-bulat',
+                'tagline' => 'Atap Gelombang Sinus Tradisional Sentuhan Modern Zinium Tahan Karat',
+                'description' => 'Profil gelombang sinus bundar klasik dengan ketahanan baja Galvalume Zinium modern yang tidak lapuk seperti seng seng lama.',
+                'hero_image' => '/assets/roofing-walling/atap/prod-gelombang-bulat.png',
+                'thumbnail' => '/assets/roofing-walling/atap/prod-gelombang-bulat.png',
+                'status' => 'active',
+                'sort_order' => 25,
+                'fields' => [
+                    'page_url' => '/detail-produk-roofingwailing-atap-gelombang-bulat',
+                    'sni_standard' => 'SNI BjLAS 4096',
+                    'specs' => [
+                        ['label' => 'Lebar Efektif', 'value' => '800 mm'],
+                        ['label' => 'Tinggi Gelombang', 'value' => '18 mm (Sinusoidal)']
+                    ],
+                    'advantages' => [
+                        'Bentuk bulat alami mengalirkan air ke semua arah',
+                        'Anti karat Zinium 4x lebih tahan dibanding seng galvanis biasa'
+                    ]
+                ]
+            ],
+            [
+                'product_category_id' => 6,
+                'name' => 'Trimlock',
+                'slug' => 'trimlock',
+                'tagline' => 'Atap Komersial Kuncian Tersembunyi Khusus Bangunan Industri Modern',
+                'description' => 'Profil atap rusuk tinggi berkuncian tersembunyi yang kokoh menahan hisapan angin badai pada kawasan industri dan bandar udara.',
+                'hero_image' => '/assets/roofing-walling/atap/prod-trimlock.png',
+                'thumbnail' => '/assets/roofing-walling/atap/prod-trimlock.png',
+                'status' => 'active',
+                'sort_order' => 26,
+                'fields' => [
+                    'page_url' => '/detail-produk-roofing-wailing-atap-trimlock',
+                    'sni_standard' => 'SNI BjLAS 4096',
+                    'specs' => [
+                        ['label' => 'Lebar Efektif', 'value' => '1000 mm'],
+                        ['label' => 'Ketinggian Rusuk', 'value' => '28 mm']
+                    ],
+                    'advantages' => [
+                        'Kuncian klip kuat bebas paku menembus bidang atap',
+                        'Kapasitas aliran air hujan deras terbaik'
+                    ]
+                ]
+            ],
+            [
+                'product_category_id' => 6,
+                'name' => 'Atap Lengkung',
+                'slug' => 'atap-lengkung',
+                'tagline' => 'Roll Crimping Lengkung Presisi Stadion, Terminal, & Carport Melengkung',
+                'description' => 'Atap gelombang yang diproses roll crimping melengkung presisi di pabrik sesuai radius desain arsitek untuk canopy dan kubah gedung.',
+                'hero_image' => '/assets/roofing-walling/atap/prod-atap-lengkung.png',
+                'thumbnail' => '/assets/roofing-walling/atap/prod-atap-lengkung.png',
+                'status' => 'active',
+                'sort_order' => 27,
+                'fields' => [
+                    'page_url' => '/detail-produk-roofing-wailing-atap-atap-lengkung',
+                    'sni_standard' => 'SNI BjLAS 4096',
+                    'specs' => [
+                        ['label' => 'Radius Lengkung', 'value' => 'Custom sesuai gambar teknis arsitek'],
+                        ['label' => 'Profil Dasar', 'value' => 'KR3, KR5, atau Gelombang Bulat']
+                    ],
+                    'advantages' => [
+                        'Bebas sambungan di puncak lengkung kubah atap',
+                        'Mempercantik bentuk arsitektur lengkung modern'
+                    ]
+                ]
+            ],
+            [
+                'product_category_id' => 6,
+                'name' => 'Atap Lengkung Flora',
+                'slug' => 'lengkung-flora',
+                'tagline' => 'Estetika Lengkung Kubah Alami Eksklusif Arsitektur Tropis Modern',
+                'description' => 'Atap lengkung khusus bermotif embossed flora yang memadukan keindahan seni dan kekuatan baja Galvalum untuk bangunan ikonik.',
+                'hero_image' => '/assets/roofing-walling/atap/prod-atap-lengkung.png',
+                'thumbnail' => '/assets/roofing-walling/atap/prod-atap-lengkung.png',
+                'status' => 'active',
+                'sort_order' => 28,
+                'fields' => [
+                    'page_url' => '/detail-produk-roofing-wailing-atap-lengkung-flora',
+                    'sni_standard' => 'SNI BjLAS 4096',
+                    'specs' => [
+                        ['label' => 'Pola Emboss', 'value' => 'Flora Arsitektural'],
+                        ['label' => 'Bahan', 'value' => 'Zinium AZ 100']
+                    ],
+                    'advantages' => [
+                        'Kesan visual eksklusif dan bernilai estetika tinggi',
+                        'Meredam pantulan kilau matahari'
+                    ]
+                ]
+            ],
+            [
+                'product_category_id' => 6,
+                'name' => 'Airclad',
+                'slug' => 'airclad',
+                'tagline' => 'Panel Dinding Cladding Berongga Ventilasi Sejuk & Elegan',
+                'description' => 'Inovasi pelapis dinding luar bersirkulasi udara (ventilated facade) yang menjaga suhu dinding gedung tetap sejuk dan hemat energi AC.',
+                'hero_image' => '/assets/roofing-walling/atap/prod-airclad.png',
+                'thumbnail' => '/assets/roofing-walling/atap/prod-airclad.png',
+                'status' => 'active',
+                'sort_order' => 29,
+                'fields' => [
+                    'page_url' => '/detail-produk-roofing-wailing-atap-airclad',
+                    'sni_standard' => 'SNI BjLAS 4096',
+                    'specs' => [
+                        ['label' => 'Tipe Panel', 'value' => 'Ventilated Cladding Panel'],
+                        ['label' => 'Material', 'value' => 'Colorbond & Zinium']
+                    ],
+                    'advantages' => [
+                        'Mengurangi radiasi panas masuk ke dalam ruangan gedung',
+                        'Tampilan fasade dinding modern futuristik'
+                    ]
+                ]
+            ],
+            [
+                'product_category_id' => 6,
+                'name' => 'Atap UPVC Kencana',
+                'slug' => 'atap-upvc',
+                'tagline' => 'Atap Gelombang UPVC Dingin Tahan Asam & Garam Pesisir Pantai',
+                'description' => 'Atap UPVC berongga ganda (twin-wall) yang meredam panas dan suara hujan ekstrem serta anti karat 100% di lingkungan pabrik kimia dan tepi laut.',
+                'hero_image' => '/assets/roofing-walling/atap/prod-upvc.png',
+                'thumbnail' => '/assets/roofing-walling/atap/prod-upvc.png',
+                'status' => 'active',
+                'sort_order' => 30,
+                'fields' => [
+                    'page_url' => '/detail-produk-roofingwailing-atap-upvc',
+                    'sni_standard' => 'ISO 9001 / ASTM',
+                    'specs' => [
+                        ['label' => 'Tebal Plat', 'value' => '10 mm Twinwall'],
+                        ['label' => 'Lebar Efektif', 'value' => '830 mm'],
+                        ['label' => 'Warna', 'value' => 'Putih Doff & Biru Muda']
+                    ],
+                    'advantages' => [
+                        'Suhu di bawah atap 5 derajat lebih sejuk tanpa insulasi tambahan',
+                        'Tahan zat kimia asam, alkali, dan udara berkadar garam tinggi'
+                    ]
+                ]
+            ],
+
+            // ─── 7. Genteng Metal ───
+            [
+                'product_category_id' => 7,
+                'name' => 'Genteng Klasik Kencana',
+                'slug' => 'genteng-klasik',
+                'tagline' => 'Genteng Metal Pasir Alami 2x4 Klasik 8 Daun Peredam Panas & Suara',
+                'description' => 'Genteng metal Kencana Klasik menggabungkan kekuatan baja Galvalume Zinium dengan lapisan batuan alam vulkanik (stone coated) untuk meredam suara hujan dan panas matahari tropis secara optimal.',
+                'hero_image' => '/assets/img/detil-produk-genteng-klasik.webp',
+                'thumbnail' => '/assets/roofing-walling/genteng/prod-genteng-klasik.png',
+                'status' => 'active',
+                'sort_order' => 31,
+                'fields' => [
+                    'page_url' => '/detail-produk-roofing-wailing-genteng-genteng-klasik',
+                    'sni_standard' => 'SNI 07-4096 / SNI 8399',
+                    'specs' => [
+                        ['label' => 'Tipe Pola', 'value' => 'Klasik 2x4 (8 daun)'],
+                        ['label' => 'Lebar Efektif', 'value' => '800 mm'],
+                        ['label' => 'Tinggi Gelombang', 'value' => '25 mm'],
+                        ['label' => 'Ukuran Daun', 'value' => '385 x 800 mm | 770 x 800 mm'],
+                        ['label' => 'Ketebalan Baja', 'value' => '0.25 - 0.40 mm'],
+                        ['label' => 'Lapisan Atas', 'value' => 'Batuan Alam Vulkanik Natural + Acrylic Resin']
+                    ],
+                    'advantages' => [
+                        'Lapisan pasir alami menahan suara gemuruh hujan',
+                        'Hanya 1/6 berat genteng beton (fondasi rumah jauh lebih hemat)',
+                        'Sistem kuncian interlocking rapat tidak terbang diterjang badai',
+                        'Warna tahan pudar terhadap sinar ultraviolet puluhan tahun'
+                    ]
+                ]
+            ],
+            [
+                'product_category_id' => 7,
+                'name' => 'Genteng Cakra Kencana',
+                'slug' => 'genteng-cakra',
+                'tagline' => 'Pola Geometris Minimalis Modern Genteng Metal Berbatuan Vulkanik',
+                'description' => 'Genteng metal bertekstur modern minimalis untuk gaya hunian kontemporer dengan perlindungan pelapis batu alam anti lumut.',
+                'hero_image' => '/assets/roofing-walling/genteng/prod-genteng-cakra.png',
+                'thumbnail' => '/assets/roofing-walling/genteng/prod-genteng-cakra.png',
+                'status' => 'active',
+                'sort_order' => 32,
+                'fields' => [
+                    'page_url' => '/detail-produk-roofing-wailing-genteng-genteng-cakra',
+                    'sni_standard' => 'SNI BjLAS 4096',
+                    'specs' => [
+                        ['label' => 'Tipe Pola', 'value' => 'Cakra Modern Minimalis'],
+                        ['label' => 'Lebar Efektif', 'value' => '800 mm'],
+                        ['label' => 'Ketebalan', 'value' => '0.25 - 0.35 mm']
+                    ],
+                    'advantages' => [
+                        'Garis lekuk tegas menambah kegagahan arsitektur modern',
+                        'Lapisan acrylic coating anti rontok batuan'
+                    ]
+                ]
+            ],
+            [
+                'product_category_id' => 7,
+                'name' => 'Genteng Rocky Kencana',
+                'slug' => 'genteng-rocky',
+                'tagline' => 'Profil Kokoh Tekstur Batu Alam Garang Ketahanan Badai Maksimal',
+                'description' => 'Genteng metal dengan profil gelombang kokoh ala sirap bebatuan alam pegunungan untuk villa dan rumah resor eksklusif.',
+                'hero_image' => '/assets/roofing-walling/genteng/prod-genteng-rocky.png',
+                'thumbnail' => '/assets/roofing-walling/genteng/prod-genteng-rocky.png',
+                'status' => 'active',
+                'sort_order' => 33,
+                'fields' => [
+                    'page_url' => '/detail-produk-roofing-wailing-genteng-genteng-rocky',
+                    'sni_standard' => 'SNI BjLAS 4096',
+                    'specs' => [
+                        ['label' => 'Pola', 'value' => 'Rocky Shingle Stone Coated'],
+                        ['label' => 'Tebal', 'value' => '0.30 - 0.40 mm']
+                    ],
+                    'advantages' => [
+                        'Kesan mewah bebatuan alam tanpa beban berat di atap',
+                        'Tahan benturan ranting jatuh dan cuaca pegunungan'
+                    ]
+                ]
+            ],
+            [
+                'product_category_id' => 7,
+                'name' => 'Genteng Tora-Tora Kencana',
+                'slug' => 'genteng-tora-tora',
+                'tagline' => 'Genteng Metal Ekonomis Kuat Tahan Bocor Pilihan Cerdas Hunian Keluarga',
+                'description' => 'Genteng metal berkualitas tinggi dengan harga ekonomis bersahabat, cocok untuk perumahan subsidi, komersial, maupun renovasi rumah.',
+                'hero_image' => '/assets/roofing-walling/genteng/prod-genteng-tora-tora.png',
+                'thumbnail' => '/assets/roofing-walling/genteng/prod-genteng-tora-tora.png',
+                'status' => 'active',
+                'sort_order' => 34,
+                'fields' => [
+                    'page_url' => '/detail-produk-roofing-wailing-genteng-genteng-tora-tora',
+                    'sni_standard' => 'SNI BjLAS 4096',
+                    'specs' => [
+                        ['label' => 'Tipe', 'value' => 'Tora-Tora Color & Pasir'],
+                        ['label' => 'Ketebalan', 'value' => '0.20 - 0.30 mm']
+                    ],
+                    'advantages' => [
+                        'Harga paling terjangkau dengan mutu baja Zinium terjamin',
+                        'Bebas rayap dan tidak pecah saat pengiriman'
+                    ]
+                ]
+            ],
+
+            // ─── 8. Aksesoris Atap ───
+            [
+                'product_category_id' => 8,
+                'name' => 'Nok Standar (Segitiga)',
+                'slug' => 'nok-standar',
+                'tagline' => 'Bubungan Atap Segitiga Presisi Kuncian Kedap Air Pertemuan Bidang Atap',
+                'description' => 'Nok jurai segitiga penutup sambungan puncak dan pertemuan dua bidang atap spandek agar air hujan tidak rembes masuk ke rangka.',
+                'hero_image' => '/assets/roofing-walling/aksesoris/prod-nok-standar.png',
+                'thumbnail' => '/assets/roofing-walling/aksesoris/prod-nok-standar.png',
+                'status' => 'active',
+                'sort_order' => 35,
+                'fields' => [
+                    'page_url' => '/detail-produk-struktural-atap-nok-atap-standart',
+                    'sni_standard' => 'SNI BjLAS 4096',
+                    'specs' => [
+                        ['label' => 'Panjang Efektif', 'value' => '900 mm - 1000 mm'],
+                        ['label' => 'Bahan', 'value' => 'Zinium AZ 100 & Colorbond']
+                    ],
+                    'advantages' => [
+                        'Menutup celah puncak atap secara rapat dan rapi',
+                        'Warna senada dengan atap spandek'
+                    ]
+                ]
+            ],
+            [
+                'product_category_id' => 8,
+                'name' => 'Nok Bulat',
+                'slug' => 'nok-bulat',
+                'tagline' => 'Bubungan Setengah Lingkaran Anggun untuk Atap Genteng Metal Berpasir',
+                'description' => 'Bubungan bulat berpasir alam untuk melengkapi tampilan atap genteng metal klasik agar puncak atap tampak mewah dan anti rembes.',
+                'hero_image' => '/assets/roofing-walling/aksesoris/prod-nok-bulat.png',
+                'thumbnail' => '/assets/roofing-walling/aksesoris/prod-nok-bulat.png',
+                'status' => 'active',
+                'sort_order' => 36,
+                'fields' => [
+                    'page_url' => '/detail-produk-roofing-wailing-aksesoris-nokbulat',
+                    'sni_standard' => 'SNI BjLAS 4096',
+                    'specs' => [
+                        ['label' => 'Panjang', 'value' => '400 mm'],
+                        ['label' => 'Lapisan', 'value' => 'Natural Stone Granules Berpasir']
+                    ],
+                    'advantages' => [
+                        'Bentuk setengah lingkaran anggun menutupi sekrup jurai',
+                        'Warna dan tekstur pasir identik dengan genteng metal'
+                    ]
+                ]
+            ],
+            [
+                'product_category_id' => 8,
+                'name' => 'Nok Genteng Kencana',
+                'slug' => 'nok-genteng',
+                'tagline' => 'Nok Penutup Puncak Atap Profil Khusus Genteng Metal Kencana',
+                'description' => 'Nok bersirap khusus yang dirancang presisi mengikuti kontur pola gelombang genteng metal Kencana.',
+                'hero_image' => '/assets/roofing-walling/aksesoris/prod-nok-genteng.png',
+                'thumbnail' => '/assets/roofing-walling/aksesoris/prod-nok-genteng.png',
+                'status' => 'active',
+                'sort_order' => 37,
+                'fields' => [
+                    'page_url' => '/detail-produk-struktural-atap-nok-genteng',
+                    'sni_standard' => 'SNI BjLAS 4096',
+                    'specs' => [
+                        ['label' => 'Panjang', 'value' => '900 mm'],
+                        ['label' => 'Material', 'value' => 'Baja Galvalum Zinium']
+                    ],
+                    'advantages' => [
+                        'Kuncian pas di atas daun genteng tanpa perlu ditekuk manual',
+                        'Mengurangi risiko bocor di sambungan jurai luar'
+                    ]
+                ]
+            ],
+            [
+                'product_category_id' => 8,
+                'name' => 'Nok Cropping',
+                'slug' => 'nok-cropping',
+                'tagline' => 'Bubungan Lekuk Presisi Mengikuti Gelombang Spandek Tanpa Celah Air',
+                'description' => 'Nok yang dipotong mesin CNC sesuai gelombang spandek KR3 atau KR5 sehingga menempel rapat tanpa perlu insulasi tambahan.',
+                'hero_image' => '/assets/roofing-walling/aksesoris/prod-nok-cropping.png',
+                'thumbnail' => '/assets/roofing-walling/aksesoris/prod-nok-cropping.png',
+                'status' => 'active',
+                'sort_order' => 38,
+                'fields' => [
+                    'page_url' => '/detail-produk-roofing-wailing-aksesoris-nokcropping',
+                    'sni_standard' => 'SNI BjLAS 4096',
+                    'specs' => [
+                        ['label' => 'Tipe Potongan', 'value' => 'Presisi lekuk gelombang KR3 & KR5'],
+                        ['label' => 'Bahan', 'value' => 'Zinium AZ 100']
+                    ],
+                    'advantages' => [
+                        'Mencegah tampias air hujan deras berangin kencang',
+                        'Tampilan sambungan atap jauh lebih rapi'
+                    ]
+                ]
+            ],
+            [
+                'product_category_id' => 8,
+                'name' => 'Nok SPC',
+                'slug' => 'nok-spc',
+                'tagline' => 'Aksesoris Bubungan Khusus Penutup Pertemuan Sudut Jurai Komposit',
+                'description' => 'Aksesoris nok flat & cover flashing penutup jurai dalam dan jurai luar untuk atap dengan konfigurasi sudut arsitektur rumit.',
+                'hero_image' => '/assets/roofing-walling/aksesoris/prod-nok-spc.png',
+                'thumbnail' => '/assets/roofing-walling/aksesoris/prod-nok-spc.png',
+                'status' => 'active',
+                'sort_order' => 39,
+                'fields' => [
+                    'page_url' => '/detail-produk-struktural-atap-nok-spc',
+                    'sni_standard' => 'SNI BjLAS 4096',
+                    'specs' => [
+                        ['label' => 'Material', 'value' => 'Galvalume Sheet High Grade'],
+                        ['label' => 'Ukuran', 'value' => 'Dibuat custom sesuai sudut kemiringan atap']
+                    ],
+                    'advantages' => [
+                        'Fleksibel disesuaikan dengan berbagai kemiringan bidang atap',
+                        'Finishing sudut atap terlindung dari tampias'
+                    ]
+                ]
+            ],
+            [
+                'product_category_id' => 8,
+                'name' => 'Turbin Ventilator Kencana',
+                'slug' => 'turbin-ventilator',
+                'tagline' => 'Ventilator Sirkulasi Udara Otomatis Penggerak Angin Bebas Listrik',
+                'description' => 'Turbin ventilator atap aluminium yang berputar otomatis hanya dengan hembusan angin lemah untuk menghisap udara panas dan pengap dari dalam pabrik atau gudang.',
+                'hero_image' => '/assets/roofing-walling/aksesoris/prod-turbin-ventilator.png',
+                'thumbnail' => '/assets/roofing-walling/aksesoris/prod-turbin-ventilator.png',
+                'status' => 'active',
+                'sort_order' => 40,
+                'fields' => [
+                    'page_url' => '/detail-produk-struktural-atap-turbin-ventilator',
+                    'sni_standard' => 'Standar Mutu Kencana Industri',
+                    'specs' => [
+                        ['label' => 'Diameter Cerobong', 'value' => '16 inch, 20 inch, 24 inch, 30 inch, 36 inch'],
+                        ['label' => 'Material Baling-Baling', 'value' => 'Aluminium Ringan Anti Karat'],
+                        ['label' => 'Bearing', 'value' => 'Heavy Duty Sealed Bearing Anti Macet & Bebas Suara Bising']
+                    ],
+                    'advantages' => [
+                        'Berputar 24 jam non-stop tanpa biaya listrik sama sekali',
+                        'Mengurangi suhu ruangan hingga 5 derajat Celsius',
+                        'Bebas suara berisik berkat bearing tertutup presisi'
+                    ]
+                ]
+            ],
+
+            // ─── 9. Dekoratif & Pintu ───
+            [
+                'product_category_id' => 9,
+                'name' => 'Pintu Ruangan Kencana',
+                'slug' => 'pintu-ruangan',
+                'tagline' => 'Pintu Baja Modern Tahan Cuaca, Anti Rayap, dan Kedap Suara',
+                'description' => 'Pintu ruangan Kencana dirancang dengan estetika minimalis modern, material baja kuat anti karat, dan sistem kunci presisi tinggi untuk kenyamanan dan keamanan hunian.',
+                'hero_image' => '/assets/img/Detail-Produk-Pintu-Ruangan.webp',
+                'thumbnail' => '/assets/dekoratif/prod-pintu-ruangan.png',
+                'status' => 'active',
+                'sort_order' => 41,
+                'fields' => [
+                    'page_url' => '/detail-produk-dekoratif-pintu-ruangan',
+                    'sni_standard' => 'Standar Mutu Kencana Interior',
+                    'specs' => [
+                        ['label' => 'Bahan Rangka & Daun', 'value' => 'Baja Lapis Zincalume'],
+                        ['label' => 'Finishing', 'value' => 'Powder Coating Premium Motif Kayu & Solid'],
+                        ['label' => 'Dimensi Kusen', 'value' => 'Standar 80x200 cm & 90x210 cm'],
+                        ['label' => 'Aksesoris Bawaan', 'value' => 'Handle Stainless Steel, Mortise Lock, Karet Peredam']
+                    ],
+                    'advantages' => [
+                        'Anti Rayap dan Tidak Menyusut atau Memuai karena Perubahan Suara',
+                        'Tahan Benturan Keras dan Dilengkapi Karet Peredam Kedap Suara',
+                        'Pemasangan Sangat Praktis Lengkap Kusen dan Engsel'
+                    ]
+                ]
+            ],
+            [
+                'product_category_id' => 9,
+                'name' => 'Pintu Kamar Mandi Kencana',
+                'slug' => 'pintu-kamar-mandi',
+                'tagline' => 'Pintu Baja Lapis Khusus Anti Air Lembap Karat Ruang Kamar Mandi',
+                'description' => 'Pintu kamar mandi baja dengan lapisan pelindung anti-air dan anti-karat yang tidak akan keropos terkena cipratan sabun dan air mandi.',
+                'hero_image' => '/assets/dekoratif/prod-pintu-km.png',
+                'thumbnail' => '/assets/dekoratif/prod-pintu-km.png',
+                'status' => 'active',
+                'sort_order' => 42,
+                'fields' => [
+                    'page_url' => '/produk-sub-page-dekoratif-pintu-km',
+                    'sni_standard' => 'Standar Mutu Kencana Interior',
+                    'specs' => [
+                        ['label' => 'Ukuran Kusen', 'value' => '70 x 200 cm'],
+                        ['label' => 'Fitur Khusus', 'value' => 'Jalusi Ventilasi Udara Bawah & Kunci Slot Kunci Putar']
+                    ],
+                    'advantages' => [
+                        '100% Anti Keropos Terkena Air dan Zat Asam Pembersih Lantai',
+                        'Tidak Akan Melengkung seperti Pintu Kayu atau Pintu PVC Tipis'
+                    ]
+                ]
+            ],
+            [
+                'product_category_id' => 9,
+                'name' => 'Pintu Classic Kencana',
+                'slug' => 'pintu-classic',
+                'tagline' => 'Pintu Baja Elegan Ornamen Klasik Kemewahan Akses Utama Rumah',
+                'description' => 'Pintu baja utama dengan emboss panel klasik mewah untuk pintu depan rumah bergaya elegan Eropa kontemporer.',
+                'hero_image' => '/assets/dekoratif/prod-pintu-classic.png',
+                'thumbnail' => '/assets/dekoratif/prod-pintu-classic.png',
+                'status' => 'active',
+                'sort_order' => 43,
+                'fields' => [
+                    'page_url' => '/produk-sub-dekoratif-pintu-classic',
+                    'sni_standard' => 'Standar Mutu Kencana Interior',
+                    'specs' => [
+                        ['label' => 'Dimensi', 'value' => 'Single Door (90x210) & Mother-Son Door (120x210)'],
+                        ['label' => 'Penguncian', 'value' => 'Multi-Point Locking System Anti Maling']
+                    ],
+                    'advantages' => [
+                        'Kombinasi ornamen ukir klasik dengan kekuatan baja proteksi tinggi',
+                        'Kunci multi-point mengunci di 5 titik sekaligus'
+                    ]
+                ]
+            ],
+            [
+                'product_category_id' => 9,
+                'name' => 'Ceiling 3D & Plafon Dekoratif',
+                'slug' => 'ceiling-3d',
+                'tagline' => 'Panel Plafon Dekoratif Motif Kayu Estetis Tahan Api Non-Combustible',
+                'description' => 'Panel ceiling 3D Kencana menghadirkan nuansa mewah alami motif kayu tanpa khawatir lapuk atau dimakan rayap. Pilihan ideal untuk interior rumah, hotel, dan kantor.',
+                'hero_image' => '/assets/img/Detail-Produk-Ceiling-3D.webp',
+                'thumbnail' => '/assets/dekoratif/prod-ceiling.png',
+                'status' => 'active',
+                'sort_order' => 44,
+                'fields' => [
+                    'page_url' => '/produk-sub-page-dekoratif-ceilling',
+                    'sni_standard' => 'SNI 4096 / Uji Tahan Api',
+                    'specs' => [
+                        ['label' => 'Material Dasar', 'value' => 'Baja Galvalume Berkualitas Tinggi'],
+                        ['label' => 'Tekstur Permukaan', 'value' => 'Embos Serat Kayu Alami 3D'],
+                        ['label' => 'Dimensi Lebar', 'value' => '150 mm & 200 mm'],
+                        ['label' => 'Pemasangan', 'value' => 'Interlocking Celah Tersembunyi']
+                    ],
+                    'advantages' => [
+                        'Tidak Merambatkan Api (Non-Combustible Grade A)',
+                        'Tahan Air dan Bebas Lembap Bocor',
+                        'Warna dan Tekstur Kayu Tahan Puluhan Tahun Bebas Perawatan'
+                    ]
+                ]
+            ],
+            [
+                'product_category_id' => 9,
+                'name' => 'Louvre (Kisi-Kisi Baja)',
+                'slug' => 'louvre',
+                'tagline' => 'Kisi-Kisi Ventilasi Fasad Baja Cantik Pengatur Sirkulasi Udara',
+                'description' => 'Sistem kisi-kisi louvre arsitektural untuk sirkulasi udara alami dan penahan silau cahaya matahari pada fasade gedung dan area parkir.',
+                'hero_image' => '/assets/dekoratif/prod-louvre.png',
+                'thumbnail' => '/assets/dekoratif/prod-louvre.png',
+                'status' => 'active',
+                'sort_order' => 45,
+                'fields' => [
+                    'page_url' => '/produk-sub-page-dekoratif-louvre',
+                    'sni_standard' => 'SNI BjLAS 4096',
+                    'specs' => [
+                        ['label' => 'Sudut Kemiringan', 'value' => '45 derajat penahan tampias'],
+                        ['label' => 'Finishing', 'value' => 'Powder Coating Arsitektural Custom Color']
+                    ],
+                    'advantages' => [
+                        'Udara mengalir bebas sementara air hujan tidak dapat masuk',
+                        'Menambah nilai estetika fasad bangunan modern'
+                    ]
+                ]
+            ],
+            [
+                'product_category_id' => 9,
+                'name' => 'Para-Para Kencana',
+                'slug' => 'para-para',
+                'tagline' => 'Elemen Dekoratif Kanopi & Shading Arsitektur Modern Rumah Tropis',
+                'description' => 'Rangka kisi-kisi peneduh matahari (pergola / shading screen) berbahan baja Galvalum ringan yang kokoh dan bebas perawatan karat.',
+                'hero_image' => '/assets/dekoratif/prod-para-para.png',
+                'thumbnail' => '/assets/dekoratif/prod-para-para.png',
+                'status' => 'active',
+                'sort_order' => 46,
+                'fields' => [
+                    'page_url' => '/detail-produk-dekoratif-para-para',
+                    'sni_standard' => 'SNI 8399:2017',
+                    'specs' => [
+                        ['label' => 'Dimensi Profil', 'value' => 'Custom Box 40x40, 50x100 mm'],
+                        ['label' => 'Bahan', 'value' => 'Zinium Galvalum G550']
+                    ],
+                    'advantages' => [
+                        'Sangat ringan dipasang pada struktur balkon dan kanopi',
+                        'Anti lapuk dibanding balok kayu tradisional'
+                    ]
+                ]
+            ],
+
+            // ─── 10. Pendukung & Insulasi ───
+            [
+                'product_category_id' => 10,
+                'name' => 'Bubble Insulation Kencana',
+                'slug' => 'bubble-insulation',
+                'tagline' => 'Insulasi Termal & Akustik Berefisiensi Tinggi Reduksi Suhu 20°-30°C',
+                'description' => 'Bubble Insulation KENCANA dirancang dengan ribuan kantong udara yang terperangkap di antara dua lapisan reflective aluminium foil berkualitas tinggi, sehingga efektif menolak 97% radiasi panas dan meredam suara hujan.',
+                'hero_image' => '/assets/pendukung/Group-48096834-1.png',
+                'thumbnail' => '/assets/pendukung/insulasi_showcase_hd_clean.png',
+                'status' => 'active',
+                'sort_order' => 47,
+                'fields' => [
+                    'page_url' => '/detail-produk-pendukung-bubble-insulation',
+                    'sni_standard' => 'Standar Mutu Uji R-Value Termal',
+                    'specs' => [
+                        ['label' => 'Panjang Roll', 'value' => 'Roll 25 Meter / 30 Meter'],
+                        ['label' => 'Lebar Roll', 'value' => '1.20 Meter'],
+                        ['label' => 'Ketebalan', 'value' => '4 mm s/d 8 mm Double Bubble'],
+                        ['label' => 'Lapisan', 'value' => 'Double Sided Reflective Aluminium Foil 97% Rejection'],
+                        ['label' => 'Reduksi Panas', 'value' => 'Menurunkan suhu atap hingga 20°C - 30°C']
+                    ],
+                    'advantages' => [
+                        'Menolak 97% Panas Radiasi Matahari Tropis Masuk ke Ruangan',
+                        'Meredam Suara Berisik Hujan Deras pada Atap Seng Spandek',
+                        'Material Ringan, Kuat, Tidak Beracun, dan Tidak Menyebabkan Gatal',
+                        'Tahan Robek Berkat Jalinan Serat Bertulang'
+                    ]
+                ]
+            ],
+            [
+                'product_category_id' => 10,
+                'name' => 'Baut SDS & Fasteners Kencana',
+                'slug' => 'baut-sds',
+                'tagline' => 'Sekrup Roofing Self-Drilling Anti Karat Standar Internasional',
+                'description' => 'Baut SDS (Self Drilling Screw) Kencana dilengkapi lapisan anti-karat ruspert dan cincin karet EPDM kedap air untuk memastikan pemasangan atap bebas bocor.',
+                'hero_image' => '/assets/img/baut-sds.jpg',
+                'thumbnail' => '/assets/pendukung/prod-baut.png',
+                'status' => 'active',
+                'sort_order' => 48,
+                'fields' => [
+                    'page_url' => '/detail-produk-pendukung-baut',
+                    'sni_standard' => 'AS 3566 Kategori Tahan Karat Kelas 3',
+                    'specs' => [
+                        ['label' => 'Lapisan Anti Karat', 'value' => 'Ruspert Coating Tahan Karat 1000 Jam SST'],
+                        ['label' => 'Tipe Kepala', 'value' => 'Hex Washer Head with EPDM Rubber'],
+                        ['label' => 'Ukuran Sekrup', 'value' => '10x19, 12x25, 12x50, 12x65 mm']
+                    ],
+                    'advantages' => [
+                        'Ujung Bor Super Tajam Menembus Baja Tebal Tanpa Selip',
+                        'Cincin Karet EPDM Fleksibel Tidak Getas Menahan Air Hujan',
+                        'Daya Cengkeram Torsi Ekstra Kuat'
+                    ]
+                ]
+            ],
+            [
+                'product_category_id' => 10,
+                'name' => 'Talang System Kencana',
+                'slug' => 'talang-system',
+                'tagline' => 'Talang Jurai Air Baja Zinium Presisi Bebas Karat Aliran Air Lancar',
+                'description' => 'Sistem talang jurai air hujan berbahan Zinium Galvalume yang tahan karat dan dirancang khusus untuk mengalirkan air hujan deras dari atap bangunan secara tuntas.',
+                'hero_image' => '/assets/pendukung/prod-talang.png',
+                'thumbnail' => '/assets/pendukung/prod-talang.png',
+                'status' => 'active',
+                'sort_order' => 49,
+                'fields' => [
+                    'page_url' => '/detail-produk-pendukung-talang',
+                    'sni_standard' => 'SNI BjLAS 4096',
+                    'specs' => [
+                        ['label' => 'Panjang', 'value' => '3 meter & 4 meter'],
+                        ['label' => 'Bahan Dasar', 'value' => 'Zinium Galvalum AZ 100 Tahan Karat'],
+                        ['label' => 'Dimensi Jurai', 'value' => 'Lebar bentang 300 mm, 450 mm, 600 mm']
+                    ],
+                    'advantages' => [
+                        'Bebas lapuk atau pecah seperti talang plastik PVC',
+                        'Kapasitas debit air besar mencegah air meluap ke plafon'
+                    ]
+                ]
+            ],
+            [
+                'product_category_id' => 10,
+                'name' => 'Pipa Galvanis Kotak & Bulat',
+                'slug' => 'pipa-galvanis-serbaguna',
+                'tagline' => 'Pipa Kotak & Hollow Galvanis Tahan Korosi untuk Pagar & Kanopi',
+                'description' => 'Pipa kotak dan pipa bulat lapis seng galvanis untuk aneka kebutuhan konstruksi pagar minimalis, tiang teralis, rangka kanopi, dan kerangka arsitektur.',
+                'hero_image' => '/assets/struktural/prod-pipa-galvanis.webp',
+                'thumbnail' => '/assets/struktural/prod-pipa-galvanis.webp',
+                'status' => 'active',
+                'sort_order' => 50,
+                'fields' => [
+                    'page_url' => '/detail-produk-struktural-pipa-galvanis',
+                    'sni_standard' => 'SNI 0039 / SNI 07-0138',
+                    'specs' => [
+                        ['label' => 'Panjang', 'value' => '6 meter'],
+                        ['label' => 'Varian Dimensi', 'value' => '20x20, 40x40, 40x60, 50x50, 50x100 mm'],
+                        ['label' => 'Ketebalan Dinding', 'value' => '1.0 mm s/d 2.0 mm']
+                    ],
+                    'advantages' => [
+                        'Lapisan galvanis melindungi dari karat dan korosi cuaca luar',
+                        'Permukaan rata dan halus memudahkan proses pengecatan'
+                    ]
+                ]
+            ],
+            [
+                'product_category_id' => 10,
+                'name' => 'Spring Clip Green House',
+                'slug' => 'spring-clip-green-house',
+                'tagline' => 'Klip Pengunci Plastik UV & Kerangka Green House Modern',
+                'description' => 'Sistem klip pengunci kawat pegas dalam rel aluminium galvanis untuk mengikat plastik UV dan insect net pada konstruksi greenhouse pertanian presisi.',
+                'hero_image' => '/assets/struktural/banner-greenhouse.png',
+                'thumbnail' => '/assets/struktural/banner-greenhouse.png',
+                'status' => 'active',
+                'sort_order' => 51,
+                'fields' => [
+                    'page_url' => '/detail-produk-struktural-green-house-spring-clip',
+                    'sni_standard' => 'Standar Mutu Agrikultur Kencana',
+                    'specs' => [
+                        ['label' => 'Panjang Profil Rel', 'value' => '2 meter / 3 meter'],
+                        ['label' => 'Kawat Pengunci', 'value' => 'Kawat Baja Pegas Lapis Plastik Anti Robek']
+                    ],
+                    'advantages' => [
+                        'Mengikat plastik UV dengan kuat tanpa melubangi atau merobek plastik',
+                        'Memudahkan penggantian dan perawatan atap greenhouse'
+                    ]
+                ]
+            ],
+        ];
+
+        foreach ($productsData as $p) {
+            Product::updateOrCreate(['slug' => $p['slug']], $p);
+        }
+
+        $this->command->info('Produk (' . count($productsData) . ' item) dan Kategori (' . count($categoriesData) . ' item) berhasil di-seed!');
+    }
+}

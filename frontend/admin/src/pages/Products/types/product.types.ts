@@ -89,6 +89,7 @@ export interface Product {
   whatsapp_message: string | null
   status: ProductStatus
   sort_order: number
+  page_url?: string
   created_at: string
   updated_at: string
 }

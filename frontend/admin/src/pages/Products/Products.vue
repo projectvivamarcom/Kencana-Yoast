@@ -131,7 +131,7 @@ const STATUS_LABEL: Record<string, { label: string; cls: string }> = {
           <tr v-for="product in filteredProducts" :key="product.id" class="hover:bg-gray-50 transition-colors">
             <td class="px-4 py-3">
               <div class="font-medium text-gray-800">{{ product.name }}</div>
-              <div class="text-xs text-gray-400">/produk/{{ product.slug }}</div>
+              <div class="text-xs text-gray-400">{{ product.page_url || `/produk/${product.slug}` }}</div>
               <div v-if="product.tagline" class="text-xs text-gray-500 italic mt-0.5">{{ product.tagline }}</div>
             </td>
             <td class="px-4 py-3 text-gray-600">{{ product.category?.name ?? '—' }}</td>
@@ -151,7 +151,7 @@ const STATUS_LABEL: Record<string, { label: string; cls: string }> = {
             <td class="px-4 py-3 text-right">
               <div class="flex items-center justify-end gap-2">
                 <a
-                  :href="`/produk/${product.slug}`"
+                  :href="product.page_url || `/produk/${product.slug}`"
                   target="_blank"
                   class="text-xs text-gray-500 hover:text-blue-600 underline"
                 >

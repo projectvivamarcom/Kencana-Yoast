@@ -35,6 +35,13 @@ class Product extends Model
         'sort_order' => 'integer',
     ];
 
+    protected $appends = ['page_url'];
+
+    public function getPageUrlAttribute(): string
+    {
+        return $this->fields['page_url'] ?? ('/produk/' . $this->slug);
+    }
+
     // Auto-generate slug from name
     protected static function booted(): void
     {

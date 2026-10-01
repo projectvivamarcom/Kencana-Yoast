@@ -20,6 +20,8 @@ const props = withDefaults(
 const displayImage = computed(() => {
   return props.ogImage || 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=800&auto=format&fit=crop'
 })
+
+const currentHost = typeof window !== 'undefined' ? window.location.host : 'kencana'
 </script>
 
 <template>
@@ -53,7 +55,7 @@ const displayImage = computed(() => {
       <!-- Content Area -->
       <div class="p-3 bg-white border-t border-gray-100 space-y-1">
         <span class="text-[11px] font-semibold text-gray-500 uppercase tracking-wider block">
-          {{ domain || (typeof window !== 'undefined' ? window.location.host : 'kencana') }}
+          {{ domain || currentHost }}
         </span>
         <h4 class="font-bold text-sm text-gray-900 leading-snug line-clamp-2 hover:underline cursor-pointer">
           {{ title || 'Judul Konten untuk Pratinjau Media Sosial' }}

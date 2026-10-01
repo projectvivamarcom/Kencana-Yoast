@@ -17,6 +17,8 @@ class DatabaseSeeder extends Seeder
             MediaSeeder::class,
             WordPressUserSeeder::class,
             WordpressCareersSeeder::class,
+            BranchSeeder::class,
+            ProductSeeder::class,
         ]);
     }
 }
