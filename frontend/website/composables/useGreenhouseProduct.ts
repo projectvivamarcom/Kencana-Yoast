@@ -101,7 +101,7 @@ export function useGreenhouseProduct() {
       id: 'silver-zinium',
       name: 'Silver Zinium',
       code: 'SILVER-ZINIUM',
-      image: '/assets/greenhouse/Mask-group-1-5-300x216.png',
+      image: '/assets/roofing-walling/atap/swatch-clean-netral-zinium.png',
       description: 'Permukaan kilau spangle khas Zinium dengan lapisan pasivasi anti karat'
     }
   ]

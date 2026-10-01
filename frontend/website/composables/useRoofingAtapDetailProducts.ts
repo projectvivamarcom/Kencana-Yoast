@@ -68,43 +68,43 @@ export const useRoofingAtapDetailProducts = () => {
       id: 'biru-bromo',
       name: 'Biru Bromo',
       code: 'Color Coated Blue',
-      image: '/assets/roofing-walling/atap/Mask-group-1-7-300x216.png'
+      image: '/assets/roofing-walling/atap/swatch-clean-biru-bromo.png'
     },
     {
       id: 'hijau-borneo',
       name: 'Hijau Borneo',
       code: 'Color Coated Green',
-      image: '/assets/roofing-walling/atap/Mask-group-2-5-300x216.png'
+      image: '/assets/roofing-walling/atap/swatch-clean-hijau-borneo.png'
     },
     {
       id: 'merah-merapi',
       name: 'Merah Merapi',
       code: 'Color Coated Deep Red',
-      image: '/assets/roofing-walling/atap/Mask-group-4-3-300x216.png'
+      image: '/assets/roofing-walling/atap/swatch-clean-merah-merapi.png'
     },
     {
       id: 'merah-carita',
       name: 'Merah Carita',
       code: 'Color Coated Bright Red',
-      image: '/assets/roofing-walling/atap/Mask-group-5-1-300x216.png'
+      image: '/assets/roofing-walling/atap/swatch-clean-merah-carita.png'
     },
     {
       id: 'coklat-toraja',
       name: 'Coklat Toraja',
       code: 'Color Coated Brown',
-      image: '/assets/roofing-walling/atap/Mask-group-1-8-300x216.png'
+      image: '/assets/roofing-walling/atap/swatch-clean-coklat-bengkalis.png'
     },
     {
       id: 'abu-abu',
       name: 'Abu-Abu Metalik',
       code: 'Color Coated Gray',
-      image: '/assets/roofing-walling/atap/Mask-group-7-300x216.png'
+      image: '/assets/roofing-walling/atap/swatch-clean-hitam-rumbai.png'
     },
     {
       id: 'netral-zinium',
       name: 'Netral Zinium',
       code: 'Galvalume Silver Spangle',
-      image: '/assets/roofing-walling/atap/Mask-group-1-5-300x216.png'
+      image: '/assets/roofing-walling/atap/swatch-clean-netral-zinium.png'
     }
   ]
 

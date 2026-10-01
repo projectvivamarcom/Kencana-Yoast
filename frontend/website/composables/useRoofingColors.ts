@@ -15,49 +15,49 @@ export const getZiniumColorSwatches = (): ColorSwatchItem[] => [
   {
     id: 'biru-bromo',
     name: 'Biru Bromo',
-    bgPattern: '/assets/roofing-walling/atap/Mask-group-5-1-300x216.png',
+    bgPattern: '/assets/roofing-walling/atap/swatch-clean-biru-bromo.png',
     maskImage: '/assets/roofing-walling/atap/Mask-group-5-1-300x216.png',
     description: 'Color Coated Royal Blue'
   },
   {
     id: 'hijau-borneo',
     name: 'Hijau Borneo',
-    bgPattern: '/assets/roofing-walling/atap/Mask-group-4-3-300x216.png',
+    bgPattern: '/assets/roofing-walling/atap/swatch-clean-hijau-borneo.png',
     maskImage: '/assets/roofing-walling/atap/Mask-group-4-3-300x216.png',
     description: 'Color Coated Emerald Green'
   },
   {
     id: 'merah-merapi',
     name: 'Merah Merapi',
-    bgPattern: '/assets/roofing-walling/atap/Mask-group-2-5-300x216.png',
+    bgPattern: '/assets/roofing-walling/atap/swatch-clean-merah-merapi.png',
     maskImage: '/assets/roofing-walling/atap/Mask-group-2-5-300x216.png',
     description: 'Color Coated Crimson Red'
   },
   {
     id: 'merah-carita',
     name: 'Merah Carita',
-    bgPattern: '/assets/roofing-walling/atap/Mask-group-1-7-300x216.png',
+    bgPattern: '/assets/roofing-walling/atap/swatch-clean-merah-carita.png',
     maskImage: '/assets/roofing-walling/atap/Mask-group-1-7-300x216.png',
     description: 'Color Coated Scarlet Red'
   },
   {
     id: 'coklat-bengkalis',
     name: 'Coklat Bengkalis',
-    bgPattern: '/assets/roofing-walling/atap/Mask-group-1-8-300x216.png',
+    bgPattern: '/assets/roofing-walling/atap/swatch-clean-coklat-bengkalis.png',
     maskImage: '/assets/roofing-walling/atap/Mask-group-1-8-300x216.png',
     description: 'Color Coated Brown'
   },
   {
     id: 'hitam-rumbai',
     name: 'Hitam Rumbai',
-    bgPattern: '/assets/roofing-walling/atap/Mask-group-7-300x216.png',
+    bgPattern: '/assets/roofing-walling/atap/swatch-clean-hitam-rumbai.png',
     maskImage: '/assets/roofing-walling/atap/Mask-group-7-300x216.png',
     description: 'Color Coated Slate / Charcoal'
   },
   {
     id: 'netral-zinium',
     name: 'Netral Zinium',
-    bgPattern: '/assets/roofing-walling/atap/Mask-group-1-5-300x216.png',
+    bgPattern: '/assets/roofing-walling/atap/swatch-clean-netral-zinium.png',
     maskImage: '/assets/roofing-walling/atap/Mask-group-1-5-300x216.png',
     description: 'Zinium Natural Spangle'
   }
