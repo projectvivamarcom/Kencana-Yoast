@@ -21,6 +21,10 @@ export function useProducts() {
   const productToDelete = ref<Product | null>(null)
   const isSaving = ref(false)
 
+  // Pagination
+  const currentPage = ref(1)
+  const perPage = ref(10)
+
   // Filtered products
   const filteredProducts = computed(() => {
     let list = products.value
@@ -38,6 +42,30 @@ export function useProducts() {
       list = list.filter(p => p.status === selectedStatus.value)
     }
     return list
+  })
+
+  // Watch filters to reset page
+  const totalPages = computed(() => Math.ceil(filteredProducts.value.length / perPage.value) || 1)
+
+  const paginatedProducts = computed(() => {
+    const start = (currentPage.value - 1) * perPage.value
+    return filteredProducts.value.slice(start, start + perPage.value)
+  })
+
+  function resetFilters() {
+    search.value = ''
+    selectedCategoryId.value = null
+    selectedStatus.value = ''
+    currentPage.value = 1
+  }
+
+  // Quick stats
+  const stats = computed(() => {
+    const total = products.value.length
+    const active = products.value.filter(p => p.status === 'active').length
+    const comingSoon = products.value.filter(p => p.status === 'coming_soon').length
+    const cats = categories.value.length
+    return { total, active, comingSoon, cats }
   })
 
   // Empty form
@@ -187,6 +215,12 @@ export function useProducts() {
     editingProduct,
     isDeleteModalOpen,
     productToDelete,
+    currentPage,
+    perPage,
+    totalPages,
+    paginatedProducts,
+    resetFilters,
+    stats,
     isSaving,
     form,
     openCreate,
