@@ -16,21 +16,21 @@ const items: AccordionItem[] = [
     title: 'Pintu Kamar Mandi',
     subtitle: 'Trik Agar Pintu Kamar Mandi Bebas dari Jamur. Lihat selengkapnya tentang proyek ini.',
     image: '/assets/pintu/classic/accordion-km-1.webp',
-    link: 'https://kencanaindonesia.co.id/trik-agar-pintu-kamar-mandi-bebas-dari-jamur/'
+    link: '/articles/trik-agar-pintu-kamar-mandi-bebas-dari-jamur'
   },
   {
     id: 2,
     title: 'Pintu Ruangan',
     subtitle: 'Pintu Ruangan KENCANA: Estetika dan Durabilitas Karya Anak Bangsa. Lihat selengkapnya tentang proyek ini.',
     image: '/assets/pintu/classic/accordion-ruangan-2.webp',
-    link: 'https://kencanaindonesia.co.id/pintu-ruangan-kencana-baja-ringan/'
+    link: '/articles/pintu-ruangan-kencana-baja-ringan'
   },
   {
     id: 3,
     title: 'Pintu Kamar Mandi',
     subtitle: 'Pintu Kamar Mandi KENCANA, Jadi Pelengkap Tampilan Rumah Minimalis. Lihat selengkapnya tentang proyek ini.',
     image: '/assets/pintu/classic/accordion-km-1.webp',
-    link: 'https://kencanaindonesia.co.id/pintu-kamar-mandi-kencana-jadi-pelengkap-tampilan-rumah-minimalis/'
+    link: '/articles/pintu-kamar-mandi-kencana-jadi-pelengkap-tampilan-rumah-minimalis'
   }
 ]
 

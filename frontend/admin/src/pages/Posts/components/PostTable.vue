@@ -143,7 +143,7 @@ const handleDelete = (post: Post) => {
                   </button>
                   <span>|</span>
                   <a 
-                    :href="post.canonicalUrl || `https://kencanaindonesia.co.id/${post.slug}/`" 
+                    :href="post.canonicalUrl?.startsWith('/') ? post.canonicalUrl : `/articles/${post.slug}`" 
                     target="_blank" 
                     rel="noopener"
                     class="text-gray-500 hover:text-gray-800 hover:underline"

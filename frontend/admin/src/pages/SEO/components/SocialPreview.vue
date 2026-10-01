@@ -12,7 +12,7 @@ const props = withDefaults(
   }>(),
   {
     ogImage: '',
-    domain: 'kencanaindonesia.co.id',
+    domain: '',
     platform: 'facebook'
   }
 )
@@ -53,7 +53,7 @@ const displayImage = computed(() => {
       <!-- Content Area -->
       <div class="p-3 bg-white border-t border-gray-100 space-y-1">
         <span class="text-[11px] font-semibold text-gray-500 uppercase tracking-wider block">
-          {{ domain }}
+          {{ domain || (typeof window !== 'undefined' ? window.location.host : 'kencana') }}
         </span>
         <h4 class="font-bold text-sm text-gray-900 leading-snug line-clamp-2 hover:underline cursor-pointer">
           {{ title || 'Judul Konten untuk Pratinjau Media Sosial' }}

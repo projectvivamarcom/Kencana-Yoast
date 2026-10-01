@@ -25,7 +25,7 @@ return new class extends Migration
             // General
             ['key' => 'site_name',              'value' => 'Kencana Ahlinya Baja Ringan', 'type' => 'string', 'group' => 'general', 'label' => 'Nama Website',        'description' => 'Nama website yang muncul di judul halaman'],
             ['key' => 'title_separator',        'value' => ' | ',                          'type' => 'string', 'group' => 'general', 'label' => 'Separator Judul',    'description' => 'Pemisah antara judul halaman dan nama website'],
-            ['key' => 'default_og_image',       'value' => 'https://kencanaindonesia.co.id/wp-content/uploads/2022/07/logo-kencana.png', 'type' => 'string', 'group' => 'general', 'label' => 'Default OG Image', 'description' => 'Gambar fallback untuk Open Graph jika artikel tidak punya gambar'],
+            ['key' => 'default_og_image',       'value' => '/assets/img/Logo-Kencana-Ahlinya-Baja-Ringan.webp', 'type' => 'string', 'group' => 'general', 'label' => 'Default OG Image', 'description' => 'Gambar fallback untuk Open Graph jika artikel tidak punya gambar'],
             ['key' => 'robots_global',          'value' => 'index, follow',                'type' => 'string', 'group' => 'general', 'label' => 'Robots Default',     'description' => 'Direktif robots default untuk semua halaman'],
 
             // Social
@@ -36,8 +36,8 @@ return new class extends Migration
             // Schema Organization
             ['key' => 'schema_org_type',        'value' => 'Organization',                 'type' => 'string', 'group' => 'schema', 'label' => 'Tipe Organisasi',      'description' => 'Tipe Schema.org (Organization atau LocalBusiness)'],
             ['key' => 'schema_org_name',        'value' => 'PT Kencana Maju Bersama',      'type' => 'string', 'group' => 'schema', 'label' => 'Nama Perusahaan',      'description' => 'Nama resmi perusahaan untuk Schema.org'],
-            ['key' => 'schema_org_url',         'value' => 'https://kencanaindonesia.co.id','type' => 'string', 'group' => 'schema', 'label' => 'URL Website',          'description' => 'URL utama website perusahaan'],
-            ['key' => 'schema_org_logo',        'value' => 'https://kencanaindonesia.co.id/wp-content/uploads/2022/07/logo-kencana.png', 'type' => 'string', 'group' => 'schema', 'label' => 'URL Logo',     'description' => 'URL logo perusahaan untuk Schema.org'],
+            ['key' => 'schema_org_url',         'value' => '/','type' => 'string', 'group' => 'schema', 'label' => 'URL Website',          'description' => 'URL utama website perusahaan'],
+            ['key' => 'schema_org_logo',        'value' => '/assets/img/Logo-Kencana-Ahlinya-Baja-Ringan.webp', 'type' => 'string', 'group' => 'schema', 'label' => 'URL Logo',     'description' => 'URL logo perusahaan untuk Schema.org'],
             ['key' => 'schema_org_description', 'value' => 'Distributor baja ringan terpercaya di Indonesia dengan produk berkualitas SNI.',  'type' => 'string', 'group' => 'schema', 'label' => 'Deskripsi',  'description' => 'Deskripsi singkat perusahaan untuk Schema.org'],
             ['key' => 'schema_org_phone',       'value' => '',                             'type' => 'string', 'group' => 'schema', 'label' => 'No. Telepon',          'description' => 'Nomor telepon perusahaan'],
             ['key' => 'schema_org_address',     'value' => '',                             'type' => 'string', 'group' => 'schema', 'label' => 'Alamat',               'description' => 'Alamat kantor perusahaan'],

@@ -565,7 +565,7 @@ const insertVariable = (varText: string) => {
                 type="text"
                 :value="canonicalUrl"
                 @input="emit('update:canonicalUrl', ($event.target as HTMLInputElement).value)"
-                placeholder="https://kencanaindonesia.co.id/example"
+                placeholder="/articles/example"
                 class="border border-[#8c8f94] rounded-[3px] px-2.5 py-1 text-xs bg-white w-full outline-none"
               />
             </div>

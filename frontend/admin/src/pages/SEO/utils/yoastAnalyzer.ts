@@ -266,7 +266,7 @@ export function analyzeYoastSeo(params: {
 
   // 11. Internal links & Outbound links
   const hasOutbound = /href=["']https?:\/\//i.test(params.content)
-  const hasInternal = /href=["'](\/|#)/i.test(params.content) || params.content.includes('kencanaindonesia.co.id')
+  const hasInternal = /href=["'](\/|#)/i.test(params.content)
   if (hasOutbound) {
     seoGood.push({
       id: 'outbound-links',

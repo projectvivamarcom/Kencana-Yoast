@@ -637,7 +637,7 @@ const technicalChecks = computed(() => [
     status: 'good' as const,
     message: props.canonicalUrl
       ? `Canonical URL kustom aktif: ${props.canonicalUrl}`
-      : `Canonical URL default otomatis aktif: https://kencanaindonesia.co.id/${props.slug || 'artikel'}/`
+      : `Canonical URL default otomatis aktif: /articles/${props.slug || 'artikel'}`
   },
   {
     name: 'Robots Meta Directives (Indeks & Penelusuran)',
@@ -1634,7 +1634,7 @@ const aiSuggestions = computed(() => {
               type="url"
               :value="canonicalUrl"
               @input="emit('update:canonicalUrl', ($event.target as HTMLInputElement).value)"
-              placeholder="https://kencanaindonesia.co.id/istilah-baja-ringan-bjls-bjlas-bjams/"
+              placeholder="/articles/istilah-baja-ringan-bjls-bjlas-bjams"
               class="w-full text-xs px-3 py-2 border border-[#cbd5e1] rounded bg-white font-mono outline-none focus:border-[#2271b1]"
             />
             <p class="text-[11px] text-gray-500 mt-1">Kosongkan jika ingin menggunakan URL default artikel.</p>
@@ -1680,7 +1680,7 @@ const aiSuggestions = computed(() => {
             </div>
             <div class="text-[12px] text-[#202124] leading-tight">
               <span class="font-medium text-[#202124]">Kencana Ahlinya Baja Ringan</span>
-              <span class="text-[#5f6368] block text-[11px] font-mono">https://kencanaindonesia.co.id › {{ slug || 'your-slug-here' }}</span>
+              <span class="text-[#5f6368] block text-[11px] font-mono">articles › {{ slug || 'your-slug-here' }}</span>
             </div>
           </div>
 
@@ -1846,7 +1846,7 @@ const aiSuggestions = computed(() => {
                 <span v-else class="text-xs text-gray-400">Featured Image Card</span>
               </div>
               <div class="p-3 space-y-1">
-                <span class="text-[10px] text-gray-400 uppercase tracking-wider font-mono">kencanaindonesia.co.id</span>
+                <span class="text-[10px] text-gray-400 uppercase tracking-wider font-mono">kencana</span>
                 <h5 class="text-xs font-bold text-gray-900 line-clamp-1">{{ ogTitle || effectiveTitle || 'Judul Facebook' }}</h5>
                 <p class="text-[11px] text-gray-600 line-clamp-2">{{ ogDescription || metaDescription || 'Deskripsi ulasan artikel Facebook...' }}</p>
               </div>
@@ -1879,7 +1879,7 @@ const aiSuggestions = computed(() => {
                   type="text"
                   :value="ogImage"
                   @input="emit('update:ogImage', ($event.target as HTMLInputElement).value)"
-                  :placeholder="featuredImage || 'https://kencanaindonesia.co.id/gambar.jpg'"
+                  :placeholder="featuredImage || '/assets/img/Logo-Kencana-Ahlinya-Baja-Ringan.webp'"
                   class="w-full px-2.5 py-1.5 border border-[#cbd5e1] rounded bg-white outline-none focus:border-[#2271b1]"
                 />
                 <p class="text-[11px] text-gray-500 mt-0.5">Otomatis menggunakan Featured Image jika dikosongkan.</p>
@@ -1900,7 +1900,7 @@ const aiSuggestions = computed(() => {
                 <span v-else class="text-xs text-gray-400">Featured Image Card</span>
               </div>
               <div class="p-3 space-y-1">
-                <span class="text-[10px] text-gray-400 uppercase tracking-wider font-mono">kencanaindonesia.co.id</span>
+                <span class="text-[10px] text-gray-400 uppercase tracking-wider font-mono">kencana</span>
                 <h5 class="text-xs font-bold text-gray-900 line-clamp-1">{{ twitterTitle || effectiveTitle || 'Judul Twitter / X' }}</h5>
                 <p class="text-[11px] text-gray-600 line-clamp-2">{{ twitterDescription || metaDescription || 'Deskripsi postingan Twitter / X...' }}</p>
               </div>
@@ -1933,7 +1933,7 @@ const aiSuggestions = computed(() => {
                   type="text"
                   :value="twitterImage"
                   @input="emit('update:twitterImage', ($event.target as HTMLInputElement).value)"
-                  :placeholder="featuredImage || 'https://kencanaindonesia.co.id/gambar.jpg'"
+                  :placeholder="featuredImage || '/assets/img/Logo-Kencana-Ahlinya-Baja-Ringan.webp'"
                   class="w-full px-2.5 py-1.5 border border-[#cbd5e1] rounded bg-white outline-none focus:border-[#2271b1]"
                 />
                 <p class="text-[11px] text-gray-500 mt-0.5">Otomatis menggunakan Featured Image jika dikosongkan.</p>

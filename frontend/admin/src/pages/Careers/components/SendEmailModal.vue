@@ -51,8 +51,7 @@ const templates: Record<string, { label: string; subject: string; body: string }
 <p>Mohon konfirmasi kehadiran Anda dengan membalas email ini selambat-lambatnya 1x24 jam sebelum jadwal wawancara.</p>
 <p>Hormat kami,<br>
 <strong>Tim Rekrutmen &amp; SDM</strong><br>
-PT Kencana Maju Bersama<br>
-<a href="https://kencanaindonesia.co.id/">https://kencanaindonesia.co.id/</a></p>`
+PT Kencana Maju Bersama</p>`
   },
   assessment: {
     label: '📝 Panggilan Psikotes / Tes Teknis',
@@ -68,8 +67,7 @@ PT Kencana Maju Bersama<br>
 <p>Mohon mempersiapkan perangkat laptop/komputer dengan koneksi internet yang stabil selama pengerjaan tes berlangsung.</p>
 <p>Hormat kami,<br>
 <strong>Tim Rekrutmen &amp; SDM</strong><br>
-PT Kencana Maju Bersama<br>
-<a href="https://kencanaindonesia.co.id/">https://kencanaindonesia.co.id/</a></p>`
+PT Kencana Maju Bersama</p>`
   },
   offering: {
     label: '🎉 Penawaran Kerja (Offering Letter)',
@@ -86,8 +84,7 @@ PT Kencana Maju Bersama<br>
 <p>Kami sangat menantikan kontribusi dan kolaborasi Anda bersama pelopor baja ringan terpercaya di Indonesia.</p>
 <p>Hormat kami,<br>
 <strong>Manajemen &amp; HRD</strong><br>
-PT Kencana Maju Bersama<br>
-<a href="https://kencanaindonesia.co.id/">https://kencanaindonesia.co.id/</a></p>`
+PT Kencana Maju Bersama</p>`
   },
   rejection: {
     label: '🙏 Penolakan Sopan & Apresiatif',
@@ -99,8 +96,7 @@ PT Kencana Maju Bersama<br>
 <p>Kami mendoakan yang terbaik bagi kesuksesan karir profesional Anda di masa yang akan datang.</p>
 <p>Hormat kami,<br>
 <strong>Tim Rekrutmen &amp; SDM</strong><br>
-PT Kencana Maju Bersama<br>
-<a href="https://kencanaindonesia.co.id/">https://kencanaindonesia.co.id/</a></p>`
+PT Kencana Maju Bersama</p>`
   },
   custom: {
     label: '💬 Pesan Kustom / Permintaan Berkas Tambahan',
@@ -111,8 +107,7 @@ PT Kencana Maju Bersama<br>
 <p>Mohon tanggapan Anda dengan membalas email ini sesegera mungkin.</p>
 <p>Hormat kami,<br>
 <strong>Tim Rekrutmen &amp; SDM</strong><br>
-PT Kencana Maju Bersama<br>
-<a href="https://kencanaindonesia.co.id/">https://kencanaindonesia.co.id/</a></p>`
+PT Kencana Maju Bersama</p>`
   }
 }
 
@@ -392,7 +387,7 @@ async function handleSendEmail() {
             <!-- Email Mock Header -->
             <div class="bg-red-600 text-white p-4">
               <h4 class="font-black text-sm uppercase tracking-tight">PT Kencana Maju Bersama</h4>
-              <p class="text-[10px] text-red-100">Divisi Rekrutmen &amp; SDM &bull; https://kencanaindonesia.co.id/</p>
+              <p class="text-[10px] text-red-100">Divisi Rekrutmen &amp; SDM</p>
             </div>
             <!-- Email Mock Body -->
             <div class="p-5 bg-white space-y-3">

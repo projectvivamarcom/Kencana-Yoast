@@ -343,7 +343,7 @@ const filteredExistingPosts = computed(() => {
 })
 
 const selectExistingPost = (post: any) => {
-  linkModalData.value.url = `https://kencanaindonesia.co.id/${post.slug}/`
+  linkModalData.value.url = `/articles/${post.slug}`
   if (!linkModalData.value.text.trim()) {
     linkModalData.value.text = post.title
   }
@@ -1295,7 +1295,7 @@ const cleanHtmlFormatting = () => {
     <!-- Permalink (Slug) row -->
     <div class="flex items-center flex-wrap gap-1 text-xs text-wp-textMuted bg-gray-50/80 px-3 py-1.5 rounded border border-gray-200">
       <span class="font-semibold text-gray-700">Permalink:</span>
-      <span class="text-gray-500">https://kencanaindonesia.co.id/</span>
+      <span class="text-gray-500">/articles/</span>
 
       <!-- Display or Edit mode for slug -->
       <template v-if="!isEditingSlug">

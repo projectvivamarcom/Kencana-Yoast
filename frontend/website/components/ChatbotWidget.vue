@@ -456,12 +456,15 @@ const downloadConversation = (format: 'txt' | 'md' = 'txt') => {
   let content = ''
   let mimeType = 'text/plain;charset=utf-8'
   let fileName = `Percakapan_MiCan_Kencana_${fileDate}`
+  const currentOrigin = typeof window !== 'undefined' ? window.location.origin : ''
 
   if (format === 'txt') {
     content += `====================================================\n`
     content += `   RIWAYAT PERCAKAPAN CHATBOT MICAN - KENCANA\n`
     content += `   Tanggal : ${dateStr} ${timeStr} WIB\n`
-    content += `   Website : https://kencanaindonesia.co.id\n`
+    if (currentOrigin) {
+      content += `   Website : ${currentOrigin}\n`
+    }
     content += `   WhatsApp: https://wa.me/6281131158000\n`
     content += `====================================================\n\n`
 
@@ -477,7 +480,9 @@ const downloadConversation = (format: 'txt' | 'md' = 'txt') => {
   } else {
     content += `# Riwayat Percakapan Chatbot MiCan - KENCANA\n\n`
     content += `- **Tanggal**: ${dateStr} ${timeStr} WIB\n`
-    content += `- **Website**: [kencanaindonesia.co.id](https://kencanaindonesia.co.id)\n`
+    if (currentOrigin) {
+      content += `- **Website**: ${currentOrigin}\n`
+    }
     content += `- **WhatsApp Hallo KENCANA**: [+62 811-3115-8000](https://wa.me/6281131158000)\n\n`
     content += `---\n\n`
 

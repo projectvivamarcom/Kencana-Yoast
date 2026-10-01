@@ -12,7 +12,7 @@ const props = withDefaults(
   }>(),
   {
     featuredImage: '',
-    domain: 'https://kencanaindonesia.co.id'
+    domain: ''
   }
 )
 
@@ -40,7 +40,8 @@ const metaStatus = computed(() => {
 
 const breadcrumb = computed(() => {
   const cleanSlug = props.slug.trim().toLowerCase().replace(/\s+/g, '-') || 'sample-post'
-  return `kencanaindonesia.co.id › ${cleanSlug}`
+  const host = props.domain ? props.domain.replace(/^https?:\/\//, '').replace(/\/$/, '') : (typeof window !== 'undefined' ? window.location.host : 'kencana')
+  return `${host} › articles › ${cleanSlug}`
 })
 </script>
 

@@ -32,14 +32,14 @@ export const useSeoSettings = () => {
       return {
         site_name: 'Kencana Ahlinya Baja Ringan',
         title_separator: ' | ',
-        default_og_image: 'https://kencanaindonesia.co.id/wp-content/uploads/2022/07/logo-kencana.png',
+        default_og_image: '/assets/img/Logo-Kencana-Ahlinya-Baja-Ringan.webp',
         robots_global: 'index, follow',
         google_site_verification: '',
         google_analytics_id: '',
         google_tag_manager_id: '',
         twitter_card_default: 'summary_large_image',
         schema_org_name: 'PT Kencana Maju Bersama',
-        schema_org_url: 'https://kencanaindonesia.co.id',
+        schema_org_url: '/',
         max_image_preview: 'large',
       }
     }
@@ -47,14 +47,14 @@ export const useSeoSettings = () => {
     default: () => ({
       site_name: 'Kencana Ahlinya Baja Ringan',
       title_separator: ' | ',
-      default_og_image: 'https://kencanaindonesia.co.id/wp-content/uploads/2022/07/logo-kencana.png',
+      default_og_image: '/assets/img/Logo-Kencana-Ahlinya-Baja-Ringan.webp',
       robots_global: 'index, follow',
       google_site_verification: '',
       google_analytics_id: '',
       google_tag_manager_id: '',
       twitter_card_default: 'summary_large_image',
       schema_org_name: 'PT Kencana Maju Bersama',
-      schema_org_url: 'https://kencanaindonesia.co.id',
+      schema_org_url: '/',
       max_image_preview: 'large',
     })
   })

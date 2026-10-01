@@ -221,7 +221,7 @@ function scoreBadge(score: number | null) {
             type="url"
             :value="article.canonical_url || ''"
             @input="update('canonical_url', ($event.target as HTMLInputElement).value)"
-            :placeholder="`https://kencanaindonesia.co.id/${article.slug}/`"
+            :placeholder="`/articles/${article.slug}`"
             class="w-full px-3 py-2.5 border border-[#cbd5e1] rounded-lg bg-white font-mono outline-none focus:border-[#2271b1] focus:ring-1 focus:ring-[#2271b1]/20"
           />
           <p class="text-[11px] text-[#64748b]">Kosongkan untuk menggunakan URL default artikel.</p>
@@ -237,7 +237,7 @@ function scoreBadge(score: number | null) {
             type="url"
             :value="article.og_image || ''"
             @input="update('og_image', ($event.target as HTMLInputElement).value)"
-            placeholder="https://kencanaindonesia.co.id/wp-content/uploads/..."
+            placeholder="/assets/img/... atau URL gambar"
             class="w-full px-3 py-2.5 border border-[#cbd5e1] rounded-lg bg-white outline-none focus:border-[#2271b1] focus:ring-1 focus:ring-[#2271b1]/20"
           />
           <div v-if="article.og_image" class="rounded-lg overflow-hidden border border-gray-200">

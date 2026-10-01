@@ -66,7 +66,7 @@ export function useSeoAudit() {
   const testSeoTitle = ref('Perumahan Modern Kencana Hills Surabaya Barat | Kencana Properti')
   const testMetaDescription = ref('Kencana Hills menghadirkan kawasan perumahan modern dengan fasilitas lengkap di Surabaya Barat. Investasi terbaik dengan nilai capital gain tinggi.')
   const testContent = ref(`Kencana Hills adalah perumahan modern yang dirancang untuk kenyamanan keluarga urban masa kini. Dilengkapi infrastruktur bawah tanah, area komersial, dan sistem keamanan terpadu.\n\nKeunggulan Kencana Hills\nSetiap unit rumah dibangun menggunakan material berkualitas tinggi seperti rangka baja ringan Kencana Truss dan genteng metal anti bocor. Hubungi agen resmi kami untuk penawaran khusus minggu ini.`)
-  const testCanonicalUrl = ref('https://kencanaindonesia.co.id/perumahan-modern-kencana-hills-investasi/')
+  const testCanonicalUrl = ref('/articles/perumahan-modern-kencana-hills-investasi')
   const testRobotsMeta = ref('index, follow')
   const featuredImage = ref('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1200&auto=format&fit=crop')
   const seoScore = ref(86)

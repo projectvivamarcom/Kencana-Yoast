@@ -302,7 +302,7 @@ onMounted(() => {
   }
 })
 
-// SEO Configurations - strictly without links to kencanaindonesia.co.id
+// SEO Configurations (Internal Routes)
 useHead({
   title: 'Karir & Budaya Kerja PT Kencana Maju Bersama - Ahlinya Baja Ringan',
   meta: [

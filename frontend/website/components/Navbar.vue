@@ -21,7 +21,6 @@ const perusahaanSubmenu = [
   { name: 'Keunggulan Produk', path: '/about#keunggulan' },
   { name: 'CABANG Kencana', path: '/branches' },
   { name: 'Karir', path: '/careers' },
-  { name: 'KENCANA Store', path: 'https://kencanaindonesia.co.id/kencana-store', external: true },
 ]
 </script>
 

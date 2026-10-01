@@ -28,7 +28,7 @@
                 PT Kencana Maju Bersama
               </h1>
               <p style="color: #fee2e2; margin: 4px 0 0 0; font-size: 12px;">
-                Divisi Rekrutmen &amp; SDM &bull; <a href="https://kencanaindonesia.co.id/" style="color: #ffffff; text-decoration: underline;">https://kencanaindonesia.co.id/</a>
+                Divisi Rekrutmen &amp; SDM
               </p>
             </td>
           </tr>
@@ -47,7 +47,7 @@
             <td style="background-color: #f1f5f9; padding: 18px 24px; text-align: center; border-top: 1px solid #e2e8f0;">
               <p style="margin: 0; font-size: 11px; color: #64748b; font-weight: 500;">
                 PT Kencana Maju Bersama &bull; Ahlinya Baja Ringan Indonesia<br>
-                Website Resmi: <a href="https://kencanaindonesia.co.id/" style="color: #dc2626; font-weight: 600; text-decoration: none;">https://kencanaindonesia.co.id/</a><br>
+                
                 <span style="font-size: 10px; color: #94a3b8; display: inline-block; margin-top: 4px;">Seluruh tahapan rekrutmen tidak dipungut biaya apapun.</span>
               </p>
             </td>

@@ -173,7 +173,14 @@ useHead({
       innerHTML: computed(() => {
         const art = currentArticle.value as any
         const schemaType = art?.seo?.schema_article_type || 'Article'
-        const canonicalUrl = art?.seo?.canonical || art?.canonicalUrl || `https://kencanaindonesia.co.id/${art?.slug || route.params.slug}/`
+        let rawCanonical = art?.seo?.canonical || art?.canonicalUrl || ''
+        if (rawCanonical.startsWith('http://') || rawCanonical.startsWith('https://')) {
+          rawCanonical = rawCanonical.replace(/^https?:\/\/[^/]+/i, '')
+          if (!rawCanonical.startsWith('/articles/') && rawCanonical) {
+            rawCanonical = `/articles${rawCanonical.startsWith('/') ? '' : '/'}${rawCanonical}`
+          }
+        }
+        const canonicalUrl = rawCanonical || `/articles/${art?.slug || route.params.slug}`
         const imageUrl = art?.seo?.og_image || art?.image || ''
 
         const schema = {
@@ -191,15 +198,15 @@ useHead({
           'author': {
             '@type': 'Organization',
             'name': art?.author || 'Redaksi Kencana',
-            'url': 'https://kencanaindonesia.co.id'
+            'url': '/'
           },
           'publisher': {
             '@type': 'Organization',
             'name': 'PT Kencana Maju Bersama',
-            'url': 'https://kencanaindonesia.co.id',
+            'url': '/',
             'logo': {
               '@type': 'ImageObject',
-              'url': 'https://kencanaindonesia.co.id/wp-content/uploads/2022/07/logo-kencana.png'
+              'url': '/assets/img/Logo-Kencana-Ahlinya-Baja-Ringan.webp'
             }
           }
         }

@@ -115,7 +115,7 @@ function setBlockFormat(tag: string) {
 function handleInsertLink() {
   if (mode.value === 'code') return
   const currentSelection = window.getSelection()?.toString() || ''
-  const url = prompt('Masukkan tautan URL (contoh: https://kencanaindonesia.co.id):', 'https://')
+  const url = prompt('Masukkan tautan URL (contoh: /karir):', 'https://')
   if (url && url !== 'https://') {
     if (editorRef.value) editorRef.value.focus()
     document.execCommand('createLink', false, url)

@@ -28,12 +28,12 @@ useHead({
         '@graph': [
           {
             '@type': 'Organization',
-            '@id': 'https://kencanaindonesia.co.id/#organization',
+            '@id': '/#organization',
             'name': 'PT Kencana Maju Bersama',
-            'url': 'https://kencanaindonesia.co.id/',
+            'url': '/',
             'logo': {
               '@type': 'ImageObject',
-              'url': 'https://kencanaindonesia.co.id/assets/img/Logo-Kencana-Ahlinya-Baja-Ringan.webp'
+              'url': '/assets/img/Logo-Kencana-Ahlinya-Baja-Ringan.webp'
             },
             'contactPoint': {
               '@type': 'ContactPoint',
@@ -53,8 +53,8 @@ useHead({
           },
           {
             '@type': 'WebSite',
-            '@id': 'https://kencanaindonesia.co.id/#website',
-            'url': 'https://kencanaindonesia.co.id/',
+            '@id': '/#website',
+            'url': '/',
             'name': 'Kencana Ahlinya Baja Ringan',
             'description': 'Ahlinya Baja Ringan Tidak Tipu-Tipu'
           }

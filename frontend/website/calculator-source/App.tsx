@@ -220,16 +220,12 @@ export default function App() {
   const [showLoginModal, setShowLoginModal] = useState(false);
 
   // Detect if we are running in the AI Studio preview/development/sandbox environment
-  // We must explicitly ensure it is NOT embedded as an iframe on the live kencanaindonesia.co.id website.
+  // We must explicitly ensure it is NOT embedded as an iframe on the live production website.
   const isPreviewEnv = typeof window !== 'undefined' && (
     (window.location.hostname.includes('run.app') || 
      window.location.hostname.includes('localhost') || 
      window.location.hostname.includes('127.0.0.1') ||
      window.location.hostname.includes('google.com')) &&
-    !document.referrer.includes('kencanaindonesia.co.id') &&
-    !(typeof window.location.ancestorOrigins !== 'undefined' && 
-      Array.from(window.location.ancestorOrigins).some((origin: string) => origin.includes('kencanaindonesia.co.id'))) &&
-    !window.location.search.includes('kencanaindonesia.co.id')
   );
 
   // Sync simulated state with localStorage and keep in sync
@@ -241,8 +237,8 @@ export default function App() {
   const handleRedirectToWP = (action: 'login' | 'register') => {
     if (typeof window !== 'undefined') {
       // Base domains and fallback URLs pointing to your WordPress site
-      const defaultWpBase = 'https://kencanaindonesia.co.id';
-      const defaultWpCalculator = 'https://kencanaindonesia.co.id/kalkulator-baja-ringan-kencana/';
+      const defaultWpBase = '';
+      const defaultWpCalculator = '/kalkulator-kencana';
       
       const loginUrl = (window as any).wpLoginUrl || (window as any).UM_login_url || `${defaultWpBase}/login/`;
       const registerUrl = (window as any).wpRegisterUrl || (window as any).UM_register_url || `${defaultWpBase}/register/`;

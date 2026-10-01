@@ -992,7 +992,7 @@ onUnmounted(() => {
           <footer class="mt-8 pt-4 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between text-[9.5px] text-slate-400 gap-2">
             <div class="flex items-center gap-2">
               <span class="w-2 h-2 rounded-full bg-red-600"></span>
-              <span>Dokumen Resmi Rekrutmen PT Kencana Maju Bersama &bull; <a href="https://kencanaindonesia.co.id/" class="text-red-700 underline font-semibold">https://kencanaindonesia.co.id/</a></span>
+              <span>Dokumen Resmi Rekrutmen PT Kencana Maju Bersama &bull; <span class="text-red-700 font-semibold">Portal Karir Resmi</span></span>
             </div>
             <div class="font-mono">
               Dokumen Rahasia &bull; Digenerate pada: {{ new Date().toLocaleString('id-ID') }}
