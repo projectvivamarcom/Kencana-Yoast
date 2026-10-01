@@ -1,22 +1,16 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { computed } from 'vue'
 
-defineProps<{
-  tagline?: string
-  description: string
-}>()
-
-// Data kartu showcase yang 100% bisa diedit langsung di code
 export interface ShowcaseItem {
-  id: string
+  id?: string
   badge: string
   title: string
   description: string
   image: string
-  imageAlt: string
+  imageAlt?: string
 }
 
-const showcaseItems = ref<ShowcaseItem[]>([
+const defaultShowcaseItems: ShowcaseItem[] = [
   {
     id: 'pu-insulation',
     badge: 'Isolasi Termal & Efisiensi Energi',
@@ -44,18 +38,46 @@ const showcaseItems = ref<ShowcaseItem[]>([
     image: '/assets/img/ceiling-feature-profile-clean.png',
     imageAlt: 'Profil Interlocking Ceiling 3D KENCANA'
   }
-])
+]
+
+const props = withDefaults(
+  defineProps<{
+    tagline?: string
+    description?: string
+    categoryTag?: string
+    productImage?: string
+    showcaseHeading?: string
+    showcaseItems?: ShowcaseItem[]
+    hideShowcase?: boolean
+  }>(),
+  {
+    tagline: '',
+    description: '',
+    categoryTag: 'KENCANA Architectural Series',
+    productImage: '/assets/img/ceiling-standing-trimmed.png',
+    showcaseHeading: 'Keunggulan Struktur & Desain Produk',
+    showcaseItems: () => [],
+    hideShowcase: false
+  }
+)
+
+const resolvedShowcase = computed(() => {
+  if (props.showcaseItems && props.showcaseItems.length > 0) {
+    return props.showcaseItems
+  }
+  return defaultShowcaseItems
+})
 </script>
 
 <template>
   <section class="w-full overflow-hidden bg-white">
     <!-- 1. Intro Section: Centered Product Visual & Professional Company Profile Typography -->
     <div class="max-w-[1246px] mx-auto px-4 sm:px-6 lg:px-8 pt-10 sm:pt-14 pb-12 sm:pb-16 text-center">
-      <!-- Centered Standing Product Visual (Clean, Seamless, No Box/Shadow) -->
-      <div class="flex justify-center items-center mb-8 sm:mb-10">
+      <!-- Centered Standing Product Visual -->
+      <div v-if="productImage" class="flex justify-center items-center mb-8 sm:mb-10">
         <img
-          src="/assets/img/ceiling-standing-trimmed.png"
-          alt="Sampel Panel Ceiling 3D KENCANA"
+          :src="productImage"
+          :alt="tagline || 'Visual Produk Kencana'"
           class="w-auto h-[260px] sm:h-[360px] md:h-[440px] object-contain transition-transform duration-500 hover:scale-105"
           loading="lazy"
         />
@@ -63,23 +85,23 @@ const showcaseItems = ref<ShowcaseItem[]>([
 
       <!-- Professional Company Profile Heading & Description -->
       <div class="max-w-3xl mx-auto space-y-3 px-2">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider text-red-600 bg-red-50 border border-red-100">
+        <div v-if="categoryTag" class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider text-red-600 bg-red-50 border border-red-100">
           <span class="w-1.5 h-1.5 rounded-full bg-red-600"></span>
-          KENCANA Architectural Ceiling Series
+          {{ categoryTag }}
         </div>
 
-        <h2 class="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-900 tracking-tight leading-snug">
-          {{ tagline || 'Inovasi Plafon Baja Ringan Dekoratif untuk Estetika Arsitektur Modern' }}
+        <h2 v-if="tagline" class="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-900 tracking-tight leading-snug">
+          {{ tagline }}
         </h2>
 
-        <p class="text-xs sm:text-sm md:text-base text-slate-600 leading-relaxed font-normal max-w-2xl mx-auto">
+        <p v-if="description" class="text-xs sm:text-sm md:text-base text-slate-600 leading-relaxed font-normal max-w-2xl mx-auto">
           {{ description }}
         </p>
       </div>
     </div>
 
-    <!-- 2. Interactive Feature Showcase Section (Pure HTML Code - 100% Editable) -->
-    <div class="w-full bg-[#F8F9FA] py-10 sm:py-14 lg:py-16 border-y border-slate-200/70">
+    <!-- 2. Interactive Feature Showcase Section -->
+    <div v-if="!hideShowcase && resolvedShowcase.length > 0" class="w-full bg-[#F8F9FA] py-10 sm:py-14 lg:py-16 border-y border-slate-200/70">
       <div class="max-w-[1246px] mx-auto px-4 sm:px-6 lg:px-8">
         <!-- Section Header -->
         <div class="text-center max-w-xl mx-auto mb-8 sm:mb-12">
@@ -87,81 +109,93 @@ const showcaseItems = ref<ShowcaseItem[]>([
             Teknologi &amp; Anatomi Produk
           </span>
           <h3 class="text-lg sm:text-xl md:text-2xl font-extrabold text-slate-900 tracking-tight">
-            Keunggulan Struktur Plafon Ceiling KENCANA
+            {{ showcaseHeading }}
           </h3>
         </div>
 
-        <!-- 2-Column Grid: Featured Large Card (Left) + 2 Stacked Cards (Right) -->
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
-          <!-- Featured Card: Lapisan Polyurethane (PU) (Left: 7 cols) -->
+        <!-- 3-Item Layout: Featured Large Card (Left) + 2 Stacked Cards (Right) -->
+        <div v-if="resolvedShowcase.length >= 3" class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
+          <!-- Featured Card (Left: 7 cols) -->
           <div class="lg:col-span-7 bg-white rounded-2xl sm:rounded-3xl p-6 sm:p-8 border border-slate-200/90 shadow-xs hover:shadow-md transition-all flex flex-col justify-between group">
             <div class="relative w-full aspect-[16/10] sm:aspect-[16/9] flex items-center justify-center overflow-hidden mb-6 bg-transparent rounded-xl p-2">
               <img
-                :src="showcaseItems[0].image"
-                :alt="showcaseItems[0].imageAlt"
+                :src="resolvedShowcase[0].image"
+                :alt="resolvedShowcase[0].imageAlt || resolvedShowcase[0].title"
                 class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300"
                 loading="lazy"
               />
             </div>
             <div class="space-y-2">
               <span class="text-[11px] font-bold uppercase tracking-wider text-red-600 bg-red-50 px-2.5 py-1 rounded-md border border-red-100/80 inline-block">
-                {{ showcaseItems[0].badge }}
+                {{ resolvedShowcase[0].badge }}
               </span>
               <h4 class="text-base sm:text-lg lg:text-xl font-extrabold text-slate-900 leading-snug">
-                {{ showcaseItems[0].title }}
+                {{ resolvedShowcase[0].title }}
               </h4>
               <p class="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal">
-                {{ showcaseItems[0].description }}
+                {{ resolvedShowcase[0].description }}
               </p>
             </div>
           </div>
 
-          <!-- Stacked Cards: Menyimpan Udara & Ceiling 3D (Right: 5 cols) -->
+          <!-- Stacked Cards (Right: 5 cols) -->
           <div class="lg:col-span-5 flex flex-col gap-6 lg:gap-8 justify-between">
-            <!-- Card 2: Menyimpan Udara -->
-            <div class="bg-white rounded-2xl sm:rounded-3xl p-5 sm:p-6 border border-slate-200/90 shadow-xs hover:shadow-md transition-all flex flex-col justify-between group flex-1">
+            <div
+              v-for="(item, idx) in resolvedShowcase.slice(1, 3)"
+              :key="idx"
+              class="bg-white rounded-2xl sm:rounded-3xl p-5 sm:p-6 border border-slate-200/90 shadow-xs hover:shadow-md transition-all flex flex-col justify-between group flex-1"
+            >
               <div class="relative w-full h-[140px] sm:h-[160px] flex items-center justify-center overflow-hidden mb-4 bg-transparent rounded-xl p-2">
                 <img
-                  :src="showcaseItems[1].image"
-                  :alt="showcaseItems[1].imageAlt"
+                  :src="item.image"
+                  :alt="item.imageAlt || item.title"
                   class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300"
                   loading="lazy"
                 />
               </div>
               <div class="space-y-1.5">
-                <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-md border border-emerald-100 inline-block">
-                  {{ showcaseItems[1].badge }}
+                <span
+                  class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-md border inline-block"
+                  :class="idx === 0 ? 'text-emerald-700 bg-emerald-50 border-emerald-100' : 'text-blue-700 bg-blue-50 border-blue-100'"
+                >
+                  {{ item.badge }}
                 </span>
                 <h4 class="text-sm sm:text-base font-extrabold text-slate-900 leading-snug">
-                  {{ showcaseItems[1].title }}
+                  {{ item.title }}
                 </h4>
                 <p class="text-xs text-slate-600 leading-relaxed font-normal">
-                  {{ showcaseItems[1].description }}
+                  {{ item.description }}
                 </p>
               </div>
             </div>
+          </div>
+        </div>
 
-            <!-- Card 3: Ceiling 3D Profile -->
-            <div class="bg-white rounded-2xl sm:rounded-3xl p-5 sm:p-6 border border-slate-200/90 shadow-xs hover:shadow-md transition-all flex flex-col justify-between group flex-1">
-              <div class="relative w-full h-[140px] sm:h-[160px] flex items-center justify-center overflow-hidden mb-4 bg-transparent rounded-xl p-2">
-                <img
-                  :src="showcaseItems[2].image"
-                  :alt="showcaseItems[2].imageAlt"
-                  class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300"
-                  loading="lazy"
-                />
-              </div>
-              <div class="space-y-1.5">
-                <span class="text-[11px] font-bold uppercase tracking-wider text-blue-700 bg-blue-50 px-2.5 py-0.5 rounded-md border border-blue-100 inline-block">
-                  {{ showcaseItems[2].badge }}
-                </span>
-                <h4 class="text-sm sm:text-base font-extrabold text-slate-900 leading-snug">
-                  {{ showcaseItems[2].title }}
-                </h4>
-                <p class="text-xs text-slate-600 leading-relaxed font-normal">
-                  {{ showcaseItems[2].description }}
-                </p>
-              </div>
+        <!-- 1 or 2 Items Layout -->
+        <div v-else class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 items-stretch">
+          <div
+            v-for="(item, idx) in resolvedShowcase"
+            :key="idx"
+            class="bg-white rounded-2xl sm:rounded-3xl p-6 sm:p-8 border border-slate-200/90 shadow-xs hover:shadow-md transition-all flex flex-col justify-between group"
+          >
+            <div class="relative w-full h-[200px] flex items-center justify-center overflow-hidden mb-4 bg-transparent rounded-xl p-2">
+              <img
+                :src="item.image"
+                :alt="item.imageAlt || item.title"
+                class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300"
+                loading="lazy"
+              />
+            </div>
+            <div class="space-y-2">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-red-600 bg-red-50 px-2.5 py-1 rounded-md border border-red-100/80 inline-block">
+                {{ item.badge }}
+              </span>
+              <h4 class="text-base sm:text-lg font-extrabold text-slate-900 leading-snug">
+                {{ item.title }}
+              </h4>
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal">
+                {{ item.description }}
+              </p>
             </div>
           </div>
         </div>

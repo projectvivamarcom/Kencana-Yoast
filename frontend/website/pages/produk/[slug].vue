@@ -1,5 +1,15 @@
 <script setup lang="ts">
+import { ref, computed } from 'vue'
 import { usePublicProducts } from '~/composables/usePublicProducts'
+import ProductHeroBanner from '~/components/product/ProductHeroBanner.vue'
+import ProductIntroSection from '~/components/product/ProductIntroSection.vue'
+import ProductTechnicalBanner from '~/components/product/ProductTechnicalBanner.vue'
+import ProductStickyNav from '~/components/product/ProductStickyNav.vue'
+import ProductSpecifications from '~/components/product/ProductSpecifications.vue'
+import ProductFeatures from '~/components/product/ProductFeatures.vue'
+import ProductAccessories from '~/components/product/ProductAccessories.vue'
+import ProductInstallationVideo from '~/components/product/ProductInstallationVideo.vue'
+import TechnicalDrawingModal from '~/components/product/TechnicalDrawingModal.vue'
 
 const route = useRoute()
 const slug = route.params.slug as string
@@ -9,205 +19,238 @@ const { getProductBySlug } = usePublicProducts()
 // SSR data fetch
 const { data: product, error } = await useAsyncData(`product-${slug}`, () => getProductBySlug(slug))
 
-// 404 if not found
 if (!product.value || error.value) {
   throw createError({ statusCode: 404, statusMessage: 'Halaman produk tidak ditemukan' })
 }
 
-const p = product.value
-const category = p.category
-const templateType = category?.template_type ?? 'general-page'
+const p = computed(() => product.value!)
+const f = computed(() => p.value.fields || {})
+const category = computed(() => p.value.category)
 
-// SEO
-useSeoMeta({
-  title: p.seo_title || `${p.name} | Kencana`,
-  description: p.meta_description || p.tagline || p.description || '',
-  ogTitle: p.seo_title || p.name,
-  ogDescription: p.meta_description || p.tagline || '',
-  ogImage: p.og_image || p.hero_image || ''
+// Active nav tab & scroll navigation
+const activeNavSection = ref('Spesifikasi')
+
+// Dimensions & Specifications
+const keyMetrics = computed(() => {
+  return f.value.metrics || f.value.key_metrics || []
 })
 
-// Helpers
+const specDetails = computed(() => {
+  return f.value.specs || f.value.spec_details || []
+})
+
+const swatches = computed(() => {
+  return f.value.swatches || f.value.colors || []
+})
+
+// Features with icons
+const features = computed(() => {
+  if (f.value.features && Array.isArray(f.value.features) && f.value.features.length > 0) {
+    return f.value.features
+  }
+  if (f.value.advantages && Array.isArray(f.value.advantages) && f.value.advantages.length > 0) {
+    return f.value.advantages.map((adv: string, idx: number) => ({
+      id: `adv-${idx}`,
+      title: adv,
+      description: '',
+      icon: '/assets/img/icon-termite.png'
+    }))
+  }
+  return []
+})
+
+// Accessories
+const accessories = computed(() => {
+  return f.value.accessories || []
+})
+
+// Installation Video
+const videoUrl = computed(() => {
+  return f.value.video_url || f.value.installation_video_url || ''
+})
+
+const installationSteps = computed(() => {
+  return f.value.installation_steps || f.value.steps || []
+})
+
+// Conditional section check
+const hasSpecs = computed(() => keyMetrics.value.length > 0 || specDetails.value.length > 0)
+const hasFeatures = computed(() => features.value.length > 0)
+const hasAccessories = computed(() => accessories.value.length > 0)
+const hasVideo = computed(() => !!videoUrl.value)
+
+// Dynamic navigation tabs based on available content blocks
+const navSections = computed(() => {
+  const sections = []
+  if (hasSpecs.value) sections.push({ id: 'Spesifikasi', label: 'Spesifikasi' })
+  if (hasFeatures.value) sections.push({ id: 'Fitur&Keunggulan', label: 'Fitur & Keunggulan' })
+  if (hasAccessories.value) sections.push({ id: 'Aksesoris&Penunjang', label: 'Aksesori & Penunjang' })
+  if (hasVideo.value) sections.push({ id: 'Instalasi', label: 'Instalasi' })
+  return sections
+})
+
+// Technical Drawing Lightbox
+const isTechnicalDrawingOpen = ref(false)
+const technicalDrawingImage = computed(() => {
+  return f.value.technical_image || f.value.technical_drawing || '/assets/img/spekceiling.png'
+})
+
+function openTechnicalDrawing() {
+  isTechnicalDrawingOpen.value = true
+}
+
+function closeTechnicalDrawing() {
+  isTechnicalDrawingOpen.value = false
+}
+
+// WhatsApp CTA Link
 const waLink = computed(() => {
-  const num = p.whatsapp_number || '6281234567890'
-  const msg = encodeURIComponent(p.whatsapp_message || `Halo, saya ingin tahu lebih lanjut tentang ${p.name}`)
+  const num = p.value.whatsapp_number || '6281234567890'
+  const msg = encodeURIComponent(p.value.whatsapp_message || `Halo Kencana, saya ingin konsultasi mengenai ${p.value.name}`)
   return `https://wa.me/${num}?text=${msg}`
 })
 
-const STATUS_BADGE: Record<string, { label: string; cls: string }> = {
-  active:       { label: 'Tersedia',     cls: 'bg-green-100 text-green-800' },
-  coming_soon:  { label: 'Segera Hadir', cls: 'bg-yellow-100 text-yellow-800' },
-  discontinued: { label: 'Tidak Tersedia', cls: 'bg-gray-100 text-gray-600' }
-}
+// SEO Head
+useHead({
+  title: p.value.seo_title || `${p.value.name} - Kencana Ahlinya Baja Ringan`,
+  meta: [
+    {
+      name: 'description',
+      content: p.value.meta_description || p.value.tagline || p.value.description || ''
+    },
+    { property: 'og:title', content: p.value.seo_title || p.value.name },
+    {
+      property: 'og:description',
+      content: p.value.meta_description || p.value.tagline || ''
+    },
+    { property: 'og:image', content: p.value.og_image || p.value.hero_image || '/assets/img/ceil.png' },
+    { property: 'og:type', content: 'product' }
+  ],
+  script: [
+    {
+      type: 'module',
+      src: 'https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js'
+    }
+  ]
+})
 </script>
 
 <template>
-  <div class="min-h-screen bg-white">
-    <!-- ── HERO ── -->
-    <section
-      class="relative bg-gray-900 text-white py-24 px-6"
-      :style="p.hero_image ? `background-image: url('${p.hero_image}'); background-size: cover; background-position: center;` : ''"
-    >
-      <!-- Overlay -->
-      <div v-if="p.hero_image" class="absolute inset-0 bg-black/60" />
-      <div class="relative max-w-5xl mx-auto">
-        <!-- Breadcrumb -->
-        <nav class="text-sm text-gray-300 mb-4 flex items-center gap-2">
-          <NuxtLink to="/" class="hover:text-white">Beranda</NuxtLink>
-          <span>/</span>
-          <NuxtLink to="/produk" class="hover:text-white">Produk</NuxtLink>
-          <span>/</span>
-          <span class="text-white">{{ p.name }}</span>
-        </nav>
+  <div class="min-h-screen bg-white text-slate-800 font-sans antialiased selection:bg-red-600 selection:text-white">
+    <!-- 1. Hero Banner with Category Breadcrumbs -->
+    <ProductHeroBanner
+      :title="p.name"
+      :category="category?.name || 'PRODUK'"
+      :parent-category="category?.name || 'Produk'"
+      :parent-category-url="`/produk?kategori=${category?.slug || ''}`"
+      :bg-image="p.hero_image || '/assets/img/ceil.png'"
+    />
 
-        <!-- Category badge -->
-        <div v-if="category" class="mb-3">
-          <span class="text-xs bg-white/20 text-white px-3 py-1 rounded-full">
-            {{ category.icon }} {{ category.name }}
-          </span>
-        </div>
+    <!-- 2. Intro Section: Hook, Standing Mockup Visual & Showcase Cards -->
+    <ProductIntroSection
+      :tagline="p.tagline || ''"
+      :description="p.description || ''"
+      :category-tag="f.category_tag || (category?.name ? `KENCANA ${category.name.toUpperCase()} SERIES` : '')"
+      :product-image="p.thumbnail || f.product_image || '/assets/img/ceiling-standing-trimmed.png'"
+      :showcase-heading="f.showcase_heading || `Keunggulan Desain & Struktur ${p.name}`"
+      :showcase-items="f.showcase_items || []"
+      :hide-showcase="f.hide_showcase === true"
+    />
 
-        <h1 class="text-3xl md:text-5xl font-bold mb-4 leading-tight">{{ p.name }}</h1>
-        <p v-if="p.tagline" class="text-lg md:text-xl text-gray-200 mb-6 max-w-2xl">{{ p.tagline }}</p>
+    <!-- 3. Technical Banner / Quote Section -->
+    <ProductTechnicalBanner
+      v-if="f.banner_text || !f.hide_technical_banner"
+      :banner-text="f.banner_text || ''"
+      :technical-image="technicalDrawingImage"
+      :banner-bg-image="f.banner_bg_image || ''"
+      :cta-text="f.cta_text || 'Konsultasi Sekarang'"
+      :cta-url="waLink"
+      @open-technical-drawing="openTechnicalDrawing"
+    />
 
-        <!-- Status + CTA -->
-        <div class="flex flex-wrap items-center gap-4">
-          <span
-            class="text-xs px-3 py-1 rounded-full font-medium"
-            :class="STATUS_BADGE[p.status]?.cls"
-          >
-            {{ STATUS_BADGE[p.status]?.label }}
-          </span>
-          <a
-            v-if="p.status === 'active'"
-            :href="waLink"
-            target="_blank"
-            class="inline-flex items-center gap-2 bg-green-500 hover:bg-green-600 text-white px-5 py-2.5 rounded-lg font-medium transition-colors text-sm"
-          >
-            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
-              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
-            </svg>
-            Tanya via WhatsApp
-          </a>
-          <a
-            v-if="p.brochure_pdf"
-            :href="p.brochure_pdf"
-            target="_blank"
-            class="inline-flex items-center gap-2 border border-white/40 text-white hover:bg-white/10 px-5 py-2.5 rounded-lg font-medium transition-colors text-sm"
-          >
-            ↓ Download Brosur
-          </a>
-        </div>
+    <!-- 4. Sticky Section Navigation Bar -->
+    <ProductStickyNav
+      v-if="navSections.length > 0"
+      :sections="navSections"
+      v-model:active-section="activeNavSection"
+    />
+
+    <!-- 5. Main Product Content Container -->
+    <main class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-12 sm:space-y-16">
+      <!-- Unified Specifications & Features Card Box matching live site (radial-gradient) -->
+      <div
+        v-if="hasSpecs || hasFeatures"
+        class="w-full rounded-3xl sm:rounded-[32px] border border-slate-200/70 p-6 sm:p-10 lg:p-14 shadow-xs transition-all"
+        style="background: radial-gradient(ellipse at center, #FFFFFF 40%, #F0F0F0 100%);"
+      >
+        <!-- Spesifikasi, 4 Metrik & Color Swatches -->
+        <ProductSpecifications
+          v-if="hasSpecs"
+          :metrics="keyMetrics"
+          :spec-details="specDetails"
+          :swatches="swatches"
+        />
+
+        <!-- Fitur & Keunggulan dengan Autentik Icons -->
+        <ProductFeatures
+          v-if="hasFeatures"
+          :features="features"
+        />
       </div>
-    </section>
 
-    <!-- ── MAIN CONTENT ── -->
-    <div class="max-w-5xl mx-auto px-6 py-12 space-y-12">
+      <!-- Aksesoris & Penunjang -->
+      <ProductAccessories
+        v-if="hasAccessories"
+        :accessories="accessories"
+      />
 
-      <!-- Description -->
-      <section v-if="p.description">
-        <h2 class="text-2xl font-bold text-gray-800 mb-4">Tentang Produk</h2>
-        <p class="text-gray-600 leading-relaxed text-lg">{{ p.description }}</p>
-      </section>
+      <!-- Video Panduan Instalasi & Langkah Pemasangan -->
+      <ProductInstallationVideo
+        v-if="hasVideo"
+        :video-url="videoUrl"
+        :steps="installationSteps"
+      />
 
-      <!-- ─── TEMPLATE: structural-spec ─── -->
-      <template v-if="templateType === 'structural-spec' && p.fields">
-        <!-- Specs Table -->
-        <section v-if="p.fields.specs?.length">
-          <h2 class="text-2xl font-bold text-gray-800 mb-6">Spesifikasi Teknis</h2>
-          <div class="overflow-hidden rounded-xl border border-gray-200">
-            <table class="w-full text-sm">
-              <thead class="bg-gray-50">
-                <tr>
-                  <th class="text-left px-4 py-3 font-medium text-gray-500 w-1/3">Spesifikasi</th>
-                  <th class="text-left px-4 py-3 font-medium text-gray-500">Nilai</th>
-                </tr>
-              </thead>
-              <tbody class="divide-y divide-gray-100">
-                <tr v-for="(row, i) in p.fields.specs" :key="i" class="hover:bg-gray-50">
-                  <td class="px-4 py-3 text-gray-500">{{ row.label }}</td>
-                  <td class="px-4 py-3 font-medium text-gray-800">{{ row.value }}</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-          <p v-if="p.fields.sni_standard" class="mt-3 text-sm text-gray-500">
-            Standar: <strong>{{ p.fields.sni_standard }}</strong>
-          </p>
-        </section>
-
-        <!-- Advantages -->
-        <section v-if="p.fields.advantages?.length">
-          <h2 class="text-2xl font-bold text-gray-800 mb-6">Keunggulan Produk</h2>
-          <ul class="grid grid-cols-1 md:grid-cols-2 gap-3">
-            <li
-              v-for="(adv, i) in p.fields.advantages" :key="i"
-              class="flex items-start gap-3 bg-blue-50 rounded-lg p-4"
-            >
-              <span class="text-blue-500 font-bold text-lg leading-none mt-0.5">✓</span>
-              <span class="text-gray-700">{{ adv }}</span>
-            </li>
-          </ul>
-        </section>
-      </template>
-
-      <!-- ─── TEMPLATE: general-page ─── -->
-      <template v-if="templateType === 'general-page' && p.fields?.sections?.length">
-        <section v-for="(section, i) in p.fields.sections" :key="i">
-          <div :class="i % 2 === 0 ? 'md:flex-row' : 'md:flex-row-reverse'" class="flex flex-col md:flex gap-8 items-center">
-            <div :class="section.image ? 'md:w-1/2' : 'w-full'">
-              <h2 v-if="section.title" class="text-2xl font-bold text-gray-800 mb-4">{{ section.title }}</h2>
-              <p class="text-gray-600 leading-relaxed whitespace-pre-line">{{ section.body }}</p>
-            </div>
-            <div v-if="section.image" class="md:w-1/2">
-              <img :src="section.image" :alt="section.title" class="w-full rounded-xl object-cover shadow-md" />
-            </div>
-          </div>
-        </section>
-      </template>
-
-      <!-- ─── TEMPLATE: other (placeholder) ─── -->
-      <template v-if="!['structural-spec', 'general-page'].includes(templateType) && p.fields">
-        <section class="bg-gray-50 rounded-xl p-6">
-          <p class="text-gray-500 text-sm">Template <strong>{{ templateType }}</strong> — konten tersedia dalam versi mendatang.</p>
-        </section>
-      </template>
-
-      <!-- ── Download Assets ── -->
-      <section v-if="p.brochure_pdf || p.spec_sheet_pdf" class="border-t pt-8">
-        <h2 class="text-xl font-bold text-gray-800 mb-4">Unduh Dokumen</h2>
-        <div class="flex flex-wrap gap-3">
+      <!-- Download Dokumen & Brosur (Jika Tersedia) -->
+      <section v-if="p.brochure_pdf || p.spec_sheet_pdf" class="border-t border-slate-200 pt-10 text-center">
+        <h3 class="text-xl font-bold text-slate-900 mb-4">Unduh Dokumen Teknis</h3>
+        <div class="flex flex-wrap justify-center gap-4">
           <a
             v-if="p.brochure_pdf"
             :href="p.brochure_pdf"
             target="_blank"
-            class="inline-flex items-center gap-2 bg-red-50 text-red-700 border border-red-200 hover:bg-red-100 px-4 py-2.5 rounded-lg text-sm font-medium transition-colors"
+            class="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-bold text-white bg-red-600 hover:bg-red-700 shadow-md transition-all"
           >
-            📄 Brosur Produk
+            <span>📄 Download Brosur {{ p.name }} (PDF)</span>
           </a>
           <a
             v-if="p.spec_sheet_pdf"
             :href="p.spec_sheet_pdf"
             target="_blank"
-            class="inline-flex items-center gap-2 bg-blue-50 text-blue-700 border border-blue-200 hover:bg-blue-100 px-4 py-2.5 rounded-lg text-sm font-medium transition-colors"
+            class="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-bold text-slate-800 bg-slate-100 hover:bg-slate-200 border border-slate-300 transition-all"
           >
-            📋 Lembar Spesifikasi
+            <span>📋 Download Lembar Spesifikasi Teknis</span>
           </a>
         </div>
       </section>
+    </main>
 
-      <!-- ── CTA Bottom ── -->
-      <section v-if="p.status === 'active'" class="bg-blue-600 rounded-2xl p-8 text-white text-center">
-        <h2 class="text-2xl font-bold mb-2">Tertarik dengan {{ p.name }}?</h2>
-        <p class="text-blue-100 mb-6">Hubungi tim kami untuk informasi harga, ketersediaan, dan konsultasi teknis.</p>
-        <a
-          :href="waLink"
-          target="_blank"
-          class="inline-flex items-center gap-2 bg-white text-blue-700 hover:bg-blue-50 px-6 py-3 rounded-xl font-semibold transition-colors"
-        >
-          Konsultasi Sekarang
-        </a>
-      </section>
-    </div>
+    <!-- ========== PRE-FOOTER BANNER: MEMBANGUN NEGERI BERSAMA KENCANA ========== -->
+    <section class="w-full bg-[#C90000] overflow-hidden leading-none block mt-16">
+      <img
+        src="/assets/img/prefoot.png"
+        alt="Membangun Negeri Bersama KENCANA"
+        class="w-full h-auto object-cover block"
+        loading="lazy"
+      />
+    </section>
+
+    <!-- 7. Lightbox Modal: Gambar Teknis Spek -->
+    <TechnicalDrawingModal
+      :is-open="isTechnicalDrawingOpen"
+      :image-url="technicalDrawingImage"
+      :title="`Gambar Teknis Spesifikasi ${p.name} — KENCANA`"
+      @close="closeTechnicalDrawing"
+    />
   </div>
 </template>

@@ -7,17 +7,29 @@ import { ChevronRight, X, Download } from 'lucide-vue-next'
 import defaultBannerImage from '~/assets/img/Group-48096920-1.jpg'
 import defaultTechnicalImage from '~/assets/img/spekceiling.png'
 
-const props = defineProps<{
-  bannerText?: string
-  technicalImage?: string
-}>()
+const props = withDefaults(
+  defineProps<{
+    bannerText?: string
+    technicalImage?: string
+    bannerBgImage?: string
+    ctaText?: string
+    ctaUrl?: string
+  }>(),
+  {
+    bannerText: '',
+    technicalImage: '',
+    bannerBgImage: '',
+    ctaText: '',
+    ctaUrl: ''
+  }
+)
 
 const showTechnicalDrawing = ref(false)
 
 // Resolves to the prop if one was passed in, otherwise falls back to the imported default.
 const resolvedTechnicalImage = computed(() => props.technicalImage || defaultTechnicalImage)
 const bannerStyle = computed(() => ({
-  backgroundImage: `url('${defaultBannerImage}')`,
+  backgroundImage: `url('${props.bannerBgImage || defaultBannerImage}')`,
   backgroundColor: '#1e293b'
 }))
 
@@ -53,16 +65,29 @@ function closeModal() {
           {{ bannerText || 'Dibuat dari material berkualitas tinggi dengan finishing premium, KENCANA Ceiling adalah pilihan ideal bagi Anda yang menginginkan plafon dengan kesan modern.' }}
         </h2>
 
-        <!-- Action Button -->
-        <button
-          type="button"
-          @click="openModal"
-          class="inline-flex items-center gap-2 px-6 py-3 rounded-full text-xs sm:text-sm font-bold text-slate-900 bg-white hover:bg-white/90 shadow-lg hover:shadow-xl transition-all duration-200 focus:outline-none focus:ring-4 focus:ring-white/30"
-          aria-label="Buka Gambar Teknis Spek Ceiling 3D"
-        >
-          <span>Lihat Gambar Teknis</span>
-          <ChevronRight :size="16" class="stroke-[2.5]" />
-        </button>
+        <!-- Action Buttons -->
+        <div class="flex flex-wrap items-center gap-3">
+          <a
+            v-if="ctaUrl"
+            :href="ctaUrl"
+            target="_blank"
+            class="inline-flex items-center gap-2 px-6 py-3 rounded-full text-xs sm:text-sm font-bold text-slate-900 bg-white hover:bg-white/90 shadow-lg hover:shadow-xl transition-all duration-200 focus:outline-none focus:ring-4 focus:ring-white/30"
+          >
+            <span>{{ ctaText || 'Konsultasi Sekarang' }}</span>
+            <ChevronRight :size="16" class="stroke-[2.5]" />
+          </a>
+
+          <button
+            v-if="!ctaUrl || technicalImage"
+            type="button"
+            @click="openModal"
+            class="inline-flex items-center gap-2 px-6 py-3 rounded-full text-xs sm:text-sm font-bold text-white bg-white/20 hover:bg-white/30 border border-white/40 shadow-lg transition-all duration-200 focus:outline-none"
+            aria-label="Buka Gambar Teknis"
+          >
+            <span>Lihat Gambar Teknis</span>
+            <ChevronRight :size="16" class="stroke-[2.5]" />
+          </button>
+        </div>
       </div>
     </div>
   </section>

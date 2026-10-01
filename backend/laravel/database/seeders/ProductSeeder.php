@@ -1183,25 +1183,95 @@ class ProductSeeder extends Seeder
                 'product_category_id' => 9,
                 'name' => 'Ceiling 3D & Plafon Dekoratif',
                 'slug' => 'ceiling-3d',
-                'tagline' => 'Panel Plafon Dekoratif Motif Kayu Estetis Tahan Api Non-Combustible',
-                'description' => 'Panel ceiling 3D Kencana menghadirkan nuansa mewah alami motif kayu tanpa khawatir lapuk atau dimakan rayap. Pilihan ideal untuk interior rumah, hotel, dan kantor.',
-                'hero_image' => '/assets/img/Detail-Produk-Ceiling-3D.webp',
-                'thumbnail' => '/assets/dekoratif/prod-ceiling.png',
+                'tagline' => 'Inovasi Plafon Baja Ringan Dekoratif Cantik & Estetika Arsitektur Modern',
+                'description' => 'Produk plafon inovatif KENCANA dengan permukaan bergelombang yang menciptakan efek visual 3D modern dan elegan. Dibuat dari material baja bermutu tinggi dengan finishing premium, KENCANA Ceiling adalah pilihan ideal bagi Anda yang menginginkan plafon dengan kesan berkelas, tahan rayap, dan tidak merambatkan api.',
+                'hero_image' => '/assets/img/ceil.png',
+                'thumbnail' => '/assets/img/ceiling-standing-trimmed.png',
                 'status' => 'active',
                 'sort_order' => 44,
+                'whatsapp_number' => '6281234567890',
+                'whatsapp_message' => 'Halo Kencana, saya ingin konsultasi mengenai Ceiling 3D Plafon.',
                 'fields' => [
-                    'page_url' => '/produk-sub-page-dekoratif-ceilling',
-                    'sni_standard' => 'SNI 4096 / Uji Tahan Api',
-                    'specs' => [
-                        ['label' => 'Material Dasar', 'value' => 'Baja Galvalume Berkualitas Tinggi'],
-                        ['label' => 'Tekstur Permukaan', 'value' => 'Embos Serat Kayu Alami 3D'],
-                        ['label' => 'Dimensi Lebar', 'value' => '150 mm & 200 mm'],
-                        ['label' => 'Pemasangan', 'value' => 'Interlocking Celah Tersembunyi']
+                    'page_url' => '/detail-produk-dekoratif-ceilling',
+                    'category_tag' => 'KENCANA ARCHITECTURAL CEILING SERIES',
+                    'product_image' => '/assets/img/ceiling-standing-trimmed.png',
+                    'showcase_heading' => 'Keunggulan Struktur Plafon Ceiling KENCANA',
+                    'showcase_items' => [
+                        [
+                            'badge' => 'Isolasi Termal & Efisiensi Energi',
+                            'title' => 'Menahan Panas dengan Lapisan Polyurethane (PU)',
+                            'description' => 'Lapisan busa Polyurethane (PU) padat berdensitas tinggi untuk meredam suhu panas matahari dan kebisingan secara optimal, menjaga ruangan tetap sejuk dan hemat konsumsi listrik pendingin ruangan.',
+                            'image' => '/assets/img/ceiling-feature-pu-clean.png'
+                        ],
+                        [
+                            'badge' => 'Sirkulasi Alami',
+                            'title' => 'Menyimpan Udara',
+                            'description' => 'Geometri gelombang kontur menciptakan bantalan rongga udara yang melancarkan ventilasi alami, mereduksi kelembapan, dan menstabilkan suhu ruangan.',
+                            'image' => '/assets/img/ceiling-feature-air-clean.png'
+                        ],
+                        [
+                            'badge' => 'Presisi Sambungan Interlock',
+                            'title' => 'Ceiling 3D',
+                            'description' => 'Sistem profil kuncian presisi tanpa celah sambungan sekrup yang tampak, menghasilkan plafon rata, kokoh, dan berdimensi estetis modern.',
+                            'image' => '/assets/img/ceiling-feature-profile-clean.png'
+                        ]
                     ],
-                    'advantages' => [
-                        'Tidak Merambatkan Api (Non-Combustible Grade A)',
-                        'Tahan Air dan Bebas Lembap Bocor',
-                        'Warna dan Tekstur Kayu Tahan Puluhan Tahun Bebas Perawatan'
+                    'banner_text' => 'Dibuat dari material berkualitas tinggi dengan finishing premium, KENCANA Ceiling adalah pilihan ideal bagi Anda yang menginginkan plafon dengan kesan modern.',
+                    'banner_bg_image' => '/assets/img/Group-48096920-1.jpg',
+                    'technical_image' => '/assets/img/spekceiling.png',
+                    'cta_text' => 'Konsultasi Sekarang',
+                    'metrics' => [
+                        ['label' => 'Lebar Efektif', 'value' => '210 mm'],
+                        ['label' => 'Tinggi Gelombang', 'value' => '10 mm'],
+                        ['label' => 'Ketebalan', 'value' => '0.30 - 0.55 mm'],
+                        ['label' => 'Panjang Maksimal', 'value' => '3 m (Custom)']
+                    ],
+                    'specs' => [
+                        ['label' => 'Nama Produk', 'value' => 'Ceiling 3D'],
+                        ['label' => 'Lebar Efektif', 'value' => '210 mm'],
+                        ['label' => 'Tinggi Gelombang', 'value' => '10 mm'],
+                        ['label' => 'Ketebalan', 'value' => '0.30 - 0.55 mm'],
+                        ['label' => 'Panjang Maksimal', 'value' => '3 m (Dapat dipesan custom)'],
+                        ['label' => 'Bahan Dasar', 'value' => 'Baja Galvalume Zinium High Quality'],
+                        ['label' => 'Ketahanan Api', 'value' => 'Non-Combustible Grade A']
+                    ],
+                    'swatches' => [
+                        ['id' => 'color-black', 'name' => 'Black', 'bgPattern' => '/assets/img/color/Group-48096290-1.png', 'description' => 'Finishing hitam arang berkelas & modern'],
+                        ['id' => 'color-cherry-wood', 'name' => 'Cherry Wood', 'bgPattern' => '/assets/img/color/Group-48096295-1-1.png', 'description' => 'Finishing serat kayu cherry bernuansa hangat alami'],
+                        ['id' => 'color-acacia-wood', 'name' => 'Acacia Wood', 'bgPattern' => '/assets/img/color/Group-48096289-2.png', 'description' => 'Finishing serat kayu akasia eksotis nan mewah'],
+                        ['id' => 'color-white', 'name' => 'White', 'bgPattern' => '/assets/img/color/Group-48096293-7.png', 'description' => 'Finishing putih bersih elegan & terang'],
+                        ['id' => 'color-grey', 'name' => 'Grey', 'bgPattern' => '/assets/img/color/Group-48096292-1.png', 'description' => 'Finishing abu-abu netral minimalis kontemporer']
+                    ],
+                    'features' => [
+                        ['id' => 'f1', 'icon' => '/assets/icons/1.png', 'title' => 'Pemasangan lebih praktis & cepat', 'description' => 'Berbentuk panel yang mudah untuk pemasangan'],
+                        ['id' => 'f2', 'icon' => '/assets/icons/2.png', 'title' => 'Biaya pemasangan lebih efisien', 'description' => 'Pemasangan lebih cepat karena minim aksesoris'],
+                        ['id' => 'f3', 'icon' => '/assets/icons/3.png', 'title' => 'Panjang sesuai pesanan', 'description' => 'Sesuai kebutuhan ruangan proyek'],
+                        ['id' => 'f4', 'icon' => '/assets/icons/4.png', 'title' => 'Umur pakai lebih lama', 'description' => 'Terbuat dari bahan baja ringan berkualitas'],
+                        ['id' => 'f5', 'icon' => '/assets/icons/5.png', 'title' => 'Bebas perawatan', 'description' => 'Tidak lapuk atau menyusut'],
+                        ['id' => 'f6', 'icon' => '/assets/icons/6.png', 'title' => 'Tidak perlu dicat', 'description' => 'Warna dan tekstur kayu permanen'],
+                        ['id' => 'f7', 'icon' => '/assets/icons/7.png', 'title' => 'Anti jamur & rayap', 'description' => '100% tahan air dan kelembapan'],
+                        ['id' => 'f8', 'icon' => '/assets/icons/8.png', 'title' => 'Tahan Karat', 'description' => 'Bahan Zinium teruji iklim tropis']
+                    ],
+                    'accessories' => [
+                        [
+                            'name' => 'Hollow Plafon Kencana',
+                            'subtitle' => 'Rangka Penggantung',
+                            'image' => '/assets/img/produk-hollow-aksesoris.png',
+                            'description' => 'Hollow baja ringan Zinium G550 untuk konstruksi rangka plafon presisi, lurus, dan kuat menahan beban panel.'
+                        ],
+                        [
+                            'name' => 'Baut Waferhead Khusus',
+                            'subtitle' => 'Fiksasi & Pengikat',
+                            'image' => '/assets/img/produk-baut-waferhead.png',
+                            'description' => 'Baut berkepala pipih rata untuk mengencangkan panel ceiling tanpa menonjol dan tidak mengganggu interlocking.'
+                        ]
+                    ],
+                    'video_url' => 'https://www.youtube.com/watch?v=0h5G2cW3Npk',
+                    'installation_steps' => [
+                        'Ukur dan tandai elevasi ketinggian plafon ruangan',
+                        'Pasang rangka hollow plafon atau furing KENCANA dengan jarak presisi',
+                        'Kaitkan lembar panel Ceiling 3D secara berurutan pada rel kuncian',
+                        'Kunci sambungan interlock hingga rapat, rata sempurna, dan bebas celah'
                     ]
                 ]
             ],
