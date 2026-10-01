@@ -223,58 +223,7 @@ useHead({
         />
       </div>
 
-      <!-- Tipe & Dimensi: Pure HTML Cards + Dimensional Matrix Table -->
-      <section id="Tipe" class="w-full space-y-8 scroll-mt-28 lg:scroll-mt-36">
-        <RoofingTypes
-          :product-title="productData.title"
-          :types="typesList"
-        />
-
-        <!-- Dimensional Matrix Table from Live Site -->
-        <div class="bg-white rounded-2xl border border-slate-200/90 shadow-xs overflow-hidden">
-          <div class="px-6 py-4 border-b border-slate-200/80 bg-slate-50/80 flex items-center justify-between">
-            <h3 class="text-sm sm:text-base font-extrabold text-slate-900 tracking-tight">
-              Tabel Matriks Dimensi &amp; Berat Besi Wide Flange (WF)
-            </h3>
-          </div>
-
-          <div class="overflow-x-auto">
-            <table class="w-full text-left text-xs sm:text-sm">
-              <thead class="bg-slate-100/80 text-slate-700 font-bold border-b border-slate-200">
-                <tr>
-                  <th class="py-3 px-4 sm:px-6 text-red-700">Dimensi</th>
-                  <th class="py-3 px-4 sm:px-6 text-red-700">H x B (mm)</th>
-                  <th class="py-3 px-4 sm:px-6 text-red-700">t1 (mm)</th>
-                  <th class="py-3 px-4 sm:px-6 text-red-700">t2 (mm)</th>
-                  <th class="py-3 px-4 sm:px-6 text-red-700">Berat (kg/m)</th>
-                </tr>
-              </thead>
-              <tbody class="divide-y divide-slate-100 font-medium text-slate-700">
-                <tr
-                  v-for="(row, idx) in wfTable"
-                  :key="idx"
-                  :class="idx % 2 === 0 ? 'bg-white' : 'bg-slate-50/50'"
-                  class="hover:bg-red-50/40 transition-colors"
-                >
-                  <td class="py-3 px-4 sm:px-6 font-bold text-slate-900">{{ row.dimensi }}</td>
-                  <td class="py-3 px-4 sm:px-6">{{ row.hxb }}</td>
-                  <td class="py-3 px-4 sm:px-6">{{ row.t1 }}</td>
-                  <td class="py-3 px-4 sm:px-6">{{ row.t2 }}</td>
-                  <td class="py-3 px-4 sm:px-6 font-bold text-slate-900">{{ row.berat }}</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
-      <!-- Aksesoris & Penunjang: Pure HTML Cards with Clean Photos -->
-      <RoofingAccessories
-        :accessories="accessories"
-      />
-
-      <!-- Produk Terkait Section -->
-      <StrukturalRelatedProducts current-product-id="wide-flange" />
+   
 
       <!-- Video Panduan & Checklist Instalasi -->
       <RoofingInstallation

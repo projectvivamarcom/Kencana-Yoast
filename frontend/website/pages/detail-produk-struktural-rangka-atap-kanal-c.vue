@@ -229,40 +229,6 @@ useHead({
         />
       </div>
 
-      <!-- Tipe & Dimensi: 3 HTML Cards -->
-      <RoofingTypes
-        :product-title="productData.title"
-        :types="typesList"
-        height-label="Tinggi Sayap (Flange)"
-      />
-
-      <!-- Pilihan Ketebalan Presisi Standar SNI 8399:2017 (#TidakTipuTipu) -->
-      <div class="bg-slate-50/80 rounded-2xl border border-slate-200/80 p-6 sm:p-8 text-center max-w-4xl mx-auto space-y-4">
-        <span class="text-xs sm:text-sm font-bold uppercase tracking-wider text-slate-600 block">
-          Pilihan Ketebalan Presisi Standar SNI 8399:2017 (#TidakTipuTipu)
-        </span>
-        <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3">
-          <span
-            v-for="thick in ['0.45 mm', '0.50 mm', '0.55 mm', '0.60 mm', '0.65 mm', '0.70 mm', '0.75 mm', '0.80 mm', '0.85 mm', '1.00 mm']"
-            :key="thick"
-            class="px-3.5 py-1.5 bg-white rounded-lg border border-slate-200 text-xs sm:text-sm font-bold text-slate-800 shadow-2xs hover:border-red-400 hover:text-red-600 transition-colors"
-          >
-            {{ thick }}
-          </span>
-        </div>
-        <p class="text-[11px] sm:text-xs text-slate-400 italic">
-          *Toleransi ketebalan dijamin presisi dan konsisten dari ujung ke ujung tanpa pengurangan dimensi
-        </p>
-      </div>
-
-      <!-- Aksesoris & Penunjang: 4-column HTML Cards with Clean Photos -->
-      <RoofingAccessories
-        :accessories="accessories"
-      />
-
-      <!-- Produk Terkait Section -->
-      <StrukturalRelatedProducts current-product-id="kanal-c" />
-
       <!-- Video Panduan & Checklist Instalasi -->
       <RoofingInstallation
         :video-url="productData.installationVideoUrl"

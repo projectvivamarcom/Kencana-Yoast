@@ -241,23 +241,12 @@ useHead({
         />
       </div>
 
-      <!-- 7. Tipe Section -->
-      <RoofingTypes
-        :product-title="productData.title"
-        :types="typesList"
-        height-label="Diameter Kawat"
-      />
 
       <!-- 8. Aksesori & Penunjang Section -->
       <RoofingAccessories
         :accessories="accessories"
         title="Aksesori &amp; Penunjang Decking"
         subtitle="Kelengkapan komponen pendukung resmi untuk perakitan floordeck dan pengecoran pelat lantai yang kokoh dan rapi."
-      />
-
-      <!-- 9. Related Products Section -->
-      <StrukturalRelatedProducts
-        current-product-id="wiremesh"
       />
 
       <!-- 10. Panduan Instalasi Section -->

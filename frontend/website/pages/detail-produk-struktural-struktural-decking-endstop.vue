@@ -235,23 +235,11 @@ useHead({
         />
       </div>
 
-      <!-- 7. Tipe Section -->
-      <RoofingTypes
-        :product-title="productData.title"
-        :types="typesList"
-        height-label="Tinggi Penutup"
-      />
-
       <!-- 8. Aksesori & Penunjang Section -->
       <RoofingAccessories
         :accessories="accessories"
         title="Aksesori &amp; Penunjang Decking"
         subtitle="Kelengkapan komponen pendukung resmi untuk perakitan floordeck dan pengecoran pelat lantai yang kokoh dan rapi."
-      />
-
-      <!-- 9. Related Products Section -->
-      <StrukturalRelatedProducts
-        current-product-id="endstop"
       />
 
       <!-- 10. Panduan Instalasi Section -->

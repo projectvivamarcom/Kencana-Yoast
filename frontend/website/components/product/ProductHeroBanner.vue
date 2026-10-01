@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { computed } from 'vue'
 import { ArrowDown } from 'lucide-vue-next'
 
 interface Props {
@@ -12,6 +13,8 @@ interface Props {
   showCta?: boolean
 }
 
+const DEFAULT_BG = '/assets/img/galvaniss.webp'
+
 const props = withDefaults(defineProps<Props>(), {
   title: 'Produk',
   category: 'DEKORATIF',
@@ -19,9 +22,12 @@ const props = withDefaults(defineProps<Props>(), {
   parentCategoryUrl: '/produk-dekoratif',
   subCategory: '',
   subCategoryUrl: '',
-  bgImage: '/assets/img/ceil.png',
+  bgImage: DEFAULT_BG,
   showCta: false
 })
+
+// Fallback juga untuk string kosong ('') yang tidak ditangani oleh default props
+const resolvedBg = computed(() => props.bgImage || DEFAULT_BG)
 </script>
 
 <template>
@@ -30,11 +36,11 @@ const props = withDefaults(defineProps<Props>(), {
            aspect-[1.53] min-h-[380px] sm:min-h-[480px] md:min-h-[580px] lg:min-h-[700px] xl:min-h-[850px] 2xl:min-h-[1050px] max-h-[1259px]
            pt-24 sm:pt-32 lg:pt-40 pb-16 sm:pb-24 lg:pb-32 bg-slate-900 animate-hero-down"
   >
-    <!-- Background image, full cover, matching Figma 1.53 aspect ratio -->
+    <!-- Background image, full cover -->
     <img
-      :src="bgImage"
+      :src="resolvedBg"
       alt=""
-      class="absolute inset-0 w-full h-full object-cover object-center aspect-[1.53] pointer-events-none select-none transition-transform duration-1000 ease-out group-hover:scale-105"
+      class="absolute inset-0 w-full h-full object-cover object-center pointer-events-none select-none"
     />
 
     <!-- Figma overlay: #00000066 (40% black overlay) -->
@@ -67,7 +73,7 @@ const props = withDefaults(defineProps<Props>(), {
         </nav>
       </div>
 
-      <!-- Main Product Title (Centered in the hero, harmonized typography) -->
+      <!-- Main Product Title (Centered in the hero) -->
       <div class="my-auto py-8 sm:py-14 lg:py-20 text-center px-2">
         <h1 class="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-normal text-white tracking-normal leading-tight drop-shadow-sm break-words">
           {{ title }}
@@ -83,7 +89,5 @@ const props = withDefaults(defineProps<Props>(), {
         </button>
       </div>
     </div>
-
-    <!-- Fan-opening curved divider (bagaikan kipas yang kebuka) -->
   </header>
 </template>

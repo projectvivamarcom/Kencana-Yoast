@@ -235,23 +235,12 @@ useHead({
         />
       </div>
 
-      <!-- 7. Tipe Section -->
-      <RoofingTypes
-        :product-title="productData.title"
-        :types="typesList"
-        height-label="Tinggi Gelombang"
-      />
 
       <!-- 8. Aksesori & Penunjang Section -->
       <RoofingAccessories
         :accessories="accessories"
         title="Aksesori &amp; Penunjang Floordeck"
         subtitle="Kelengkapan komponen pendukung resmi untuk pengecoran pelat lantai komposit yang presisi, kokoh, dan tahan lama."
-      />
-
-      <!-- 9. Related Products Section -->
-      <StrukturalRelatedProducts
-        current-product-id="kf-620"
       />
 
       <!-- 10. Panduan Instalasi Section -->

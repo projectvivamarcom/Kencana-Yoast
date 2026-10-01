@@ -119,19 +119,10 @@ useHead({
         />
       </div>
 
-      <!-- Tipe & Spesifikasi: Pure HTML Cards -->
-      <RoofingTypes
-        :product-title="productData.title"
-        :types="typesList"
-      />
-
       <!-- Aksesoris & Penunjang: Pure HTML Cards with Clean Photos -->
       <RoofingAccessories
         :accessories="accessories"
       />
-
-      <!-- Produk Terkait Section -->
-      <StrukturalRelatedProducts current-product-id="ecodeck" />
 
       <!-- Video Panduan & Checklist Instalasi -->
       <RoofingInstallation

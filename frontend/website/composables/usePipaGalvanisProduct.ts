@@ -57,29 +57,28 @@ export const usePipaGalvanisProduct = () => {
     }
   ]
 
-  const productData = {
-    title: 'Pipa Hollow Galvanis',
-    category: 'Pipa Galvanis',
-    parentCategory: 'Produk',
-    parentCategoryUrl: '/products',
-    subCategory: 'Struktural',
-    subCategoryUrl: '/products?cat=pipa-galvanis',
-    heroBgImage: '/assets/struktural/rangka-struktural-pipa-galvanis-1.jpg',
-    horizontalProductImage: '/assets/struktural/10-pipa-galvanis.webp',
-    model3dUrl: '/assets/struktural/pipa-galvanis.glb',
-    has3dModel: true,
-    productImage: '/assets/struktural/pipa-clean-40x60.png',
-    introHeading: 'Pipa Hollow Galvanis',
-    introDescription:
-      'Pipa Hollow Galvanis merupakan pipa berbentuk bulat dan kotak (persegi) yang terbuat dari baja dan dilapisi oleh pelindung yang terbuat dari bahan Zinc. Lapisan zinc tersebut ditujukan untuk melindungi baja dari korosi sehingga penggunaannya lebih awet. Selain itu, konstruksi baja yang kuat membuat pipa galvanis tahan banting dan tahan lama.',
-    quoteHighlight:
-      'Pipa kotak (persegi) yang terbuat dari baja dan dilapisi oleh pelindung yang terbuat dari bahan Zinc',
-    technicalDrawingImage: '/assets/struktural/Group-48096809-2.png',
-    technicalBannerBg: '/assets/struktural/exp-decking-floordeck-kekuatan.jpg',
-    technicalBannerText:
-      'Pipa kotak (persegi) yang terbuat dari baja dan dilapisi oleh pelindung yang terbuat dari bahan Zinc'
-  }
-
+ const productData = {
+  title: 'Pipa Hollow Galvanis',
+  category: 'Pipa Galvanis',
+  parentCategory: 'Produk',
+  parentCategoryUrl: '/products',
+  subCategory: 'Struktural',
+  subCategoryUrl: '/products?cat=pipa-galvanis',
+  heroBgImage: '/assets/img/pipa/pipagalv.jpg',
+  productImage: '/assets/img/pipa/pipagalv.jpg',
+  horizontalProductImage: '/assets/img/pipa/pipaG.png',
+  model3dUrl: '/assets/struktural/pipa-galvanis.glb',
+  has3dModel: true,
+  introHeading: 'Pipa Hollow Galvanis',
+  introDescription:
+    'Pipa Hollow Galvanis merupakan pipa berbentuk bulat dan kotak (persegi) yang terbuat dari baja dan dilapisi oleh pelindung yang terbuat dari bahan Zinc. Lapisan zinc tersebut ditujukan untuk melindungi baja dari korosi sehingga penggunaannya lebih awet. Selain itu, konstruksi baja yang kuat membuat pipa galvanis tahan banting dan tahan lama.',
+  quoteHighlight:
+    'Pipa kotak (persegi) yang terbuat dari baja dan dilapisi oleh pelindung yang terbuat dari bahan Zinc',
+  technicalDrawingImage: '/assets/struktural/Group-48096809-2.png',
+  technicalBannerBg: '/assets/struktural/exp-decking-floordeck-kekuatan.jpg',
+  technicalBannerText:
+    'Pipa kotak (persegi) yang terbuat dari baja dan dilapisi oleh pelindung yang terbuat dari bahan Zinc'
+}
   // 6 Authentic Product Sizes from Kencana Factory matching Live Site
   const variants: PipaVariant[] = [
     {

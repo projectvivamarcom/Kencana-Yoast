@@ -234,24 +234,6 @@ useHead({
         />
       </div>
 
-      <!-- 7. Tipe Section -->
-      <RoofingTypes
-        :product-title="productData.title"
-        :types="typesList"
-        height-label="Tinggi Sayap (Flange)"
-      />
-
-      <!-- 8. Aksesori & Penunjang Section -->
-      <RoofingAccessories
-        :accessories="accessories"
-        title="Aksesori &amp; Penunjang Partisi"
-        subtitle="Kelengkapan komponen pendukung resmi untuk pemasangan dinding partisi yang presisi, kokoh, dan tahan lama."
-      />
-
-      <!-- 9. Related Products Section -->
-      <StrukturalRelatedProducts
-        current-product-id="u-runner"
-      />
 
       <!-- 10. Panduan Instalasi Section -->
       <RoofingInstallation
@@ -262,34 +244,14 @@ useHead({
       />
     </main>
 
-    <!-- 12. Konsultasi CTA Section -->
-    <section class="py-14 sm:py-20 bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 text-white relative overflow-hidden">
-      <div class="absolute inset-0 opacity-10 bg-[radial-gradient(#e2e8f0_1px,transparent_1px)] [background-size:16px_16px]"></div>
-      <div class="max-w-[1246px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center space-y-6">
-        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider text-red-400 bg-red-950/60 border border-red-800/60">
-          KONSULTASI TEKNIS &amp; PEMESANAN
-        </span>
-        <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight max-w-2xl mx-auto">
-          Ingin Memasang Sistem Partisi Dinding KENCANA?
-        </h2>
-        <p class="text-sm sm:text-base text-slate-300 max-w-xl mx-auto leading-relaxed">
-          Dapatkan panduan teknis pemasangan, perhitungan kebutuhan material U Runner &amp; Metal Stud, serta harga distributor terdekat di kota Anda.
-        </p>
-        <div class="pt-2 flex flex-col sm:flex-row items-center justify-center gap-4">
-          <NuxtLink
-            to="/contact"
-            class="w-full sm:w-auto inline-flex items-center justify-center px-8 py-3.5 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-sm shadow-lg shadow-red-600/30 transition-all hover:scale-105 active:scale-95"
-          >
-            Hubungi Spesialis Teknis
-          </NuxtLink>
-          <NuxtLink
-            to="/kalkulator-kencana"
-            class="w-full sm:w-auto inline-flex items-center justify-center px-8 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-sm border border-white/20 backdrop-blur-xs transition-all hover:scale-105 active:scale-95"
-          >
-            Hitung di Kalkulator
-          </NuxtLink>
-        </div>
-      </div>
+         <!-- 6. Prefooter Banner: Membangun Negeri Bersama KENCANA (Full-Width Edge-to-Edge) -->
+    <section class="w-full bg-[#C90000] overflow-hidden leading-none block">
+      <img
+        src="/assets/img/prefoot.png"
+        alt="Membangun Negeri Bersama KENCANA"
+        class="w-full h-auto object-cover block"
+        loading="lazy"
+      />
     </section>
 
     <!-- 13. Technical Drawing Modal Lightbox -->
