@@ -37,6 +37,7 @@ const authStore = useAuthStore()
 
 // State for expandable submenus
 const postsSubmenuOpen = ref(true)
+const productsOpen = ref(true)
 
 const isPostsActive = computed(() => {
   return route.path.startsWith('/posts') || route.path === '/categories' || route.path === '/tags'
@@ -148,22 +149,49 @@ const roleBadgeColor = computed(() => {
 
         <!-- 3. Products (Admin & Super Admin) -->
         <li v-if="authStore.hasPermission('products.view')">
-          <router-link
-            to="/products"
-            @click="emit('close')"
-            class="flex items-center justify-between px-3 py-2 text-gray-300 hover:bg-wp-sidebarHover hover:text-[#72aee6] transition-colors relative"
-            :class="{ 'bg-wp-blue text-white font-medium': route.path === '/products' }"
+          <!-- Parent: Products -->
+          <div
+            class="flex items-center justify-between px-3 py-2 text-gray-300 hover:bg-wp-sidebarHover hover:text-[#72aee6] transition-colors cursor-pointer"
+            :class="{ 'bg-wp-blue text-white font-medium': route.path.startsWith('/products') }"
+            @click="productsOpen = !productsOpen"
           >
             <div class="flex items-center space-x-2.5">
               <Package class="w-4 h-4 opacity-90" />
-              <span>Products</span>
+              <span>Produk</span>
             </div>
-            <span
-              v-if="route.path === '/products'"
-              class="absolute right-0 top-0 bottom-0 w-1 bg-white"
-            ></span>
-          </router-link>
+            <svg
+              class="w-3 h-3 transition-transform"
+              :class="{ 'rotate-90': productsOpen }"
+              fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"
+            >
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+            </svg>
+          </div>
+          <!-- Submenu -->
+          <ul v-if="productsOpen" class="bg-black/20 border-l border-wp-blue/30 ml-4">
+            <li>
+              <router-link
+                to="/products"
+                @click="emit('close')"
+                class="flex items-center px-4 py-1.5 text-xs text-gray-400 hover:text-[#72aee6] transition-colors"
+                :class="{ 'text-white font-medium': route.path === '/products' }"
+              >
+                Semua Produk
+              </router-link>
+            </li>
+            <li>
+              <router-link
+                to="/products/categories"
+                @click="emit('close')"
+                class="flex items-center px-4 py-1.5 text-xs text-gray-400 hover:text-[#72aee6] transition-colors"
+                :class="{ 'text-white font-medium': route.path === '/products/categories' }"
+              >
+                Kategori Produk
+              </router-link>
+            </li>
+          </ul>
         </li>
+
 
         <!-- 4. Careers (HR & Super Admin) -->
         <li v-if="authStore.hasPermission('careers.view')">

@@ -1,61 +1,66 @@
-import type { Product } from '../types/product.types'
+import { laravelClient } from '../../../services/http/laravelClient'
+import type { Product, ProductForm, ProductCategory, ProductCategoryForm } from '../types/product.types'
 
-const initialProducts: Product[] = [
-  {
-    id: 1,
-    sku: 'KCN-TRS-C75',
-    name: 'Kencana Truss C75.75',
-    category: 'Baja Ringan',
-    specification: 'Galvalume SNI 4096:2007 | TCT 0.75mm',
-    unit: 'Batang (6m)',
-    status: 'Active',
-    dateAdded: '2026-02-15'
+// ─────────────────────────────────────────
+// Product Categories API
+// ─────────────────────────────────────────
+export const productCategoryService = {
+  async getAll(): Promise<ProductCategory[]> {
+    const res = await laravelClient.get('/api/v1/admin/product-categories')
+    return res.data.data
   },
-  {
-    id: 2,
-    sku: 'KCN-GNT-MTL',
-    name: 'Genteng Metal Kencana Pasir 2x4',
-    category: 'Genteng Metal',
-    specification: 'Ketebalan 0.25mm | Lapisan Batuan Alami',
-    unit: 'Lembar',
-    status: 'Active',
-    dateAdded: '2026-02-18'
+
+  async getOne(id: number): Promise<ProductCategory> {
+    const res = await laravelClient.get(`/api/v1/admin/product-categories/${id}`)
+    return res.data.data
   },
-  {
-    id: 3,
-    sku: 'KCN-HLW-4040',
-    name: 'Hollow Plafon Kencana 40x40',
-    category: 'Hollow & Plafon',
-    specification: 'Zinc-Aluminium Alloy | TCT 0.30mm',
-    unit: 'Batang (4m)',
-    status: 'Active',
-    dateAdded: '2026-02-20'
+
+  async create(payload: Partial<ProductCategoryForm>): Promise<ProductCategory> {
+    const res = await laravelClient.post('/api/v1/admin/product-categories', payload)
+    return res.data.data
   },
-  {
-    id: 4,
-    sku: 'KCN-SPD-1000',
-    name: 'Atap Spandek Kencana Eco 1000',
-    category: 'Atap & Spandek',
-    specification: 'Lebar Efektif 1000mm | Panjang Custom',
-    unit: 'Meter Lari',
-    status: 'Active',
-    dateAdded: '2026-02-22'
+
+  async update(id: number, payload: Partial<ProductCategoryForm>): Promise<ProductCategory> {
+    const res = await laravelClient.put(`/api/v1/admin/product-categories/${id}`, payload)
+    return res.data.data
   },
-  {
-    id: 5,
-    sku: 'KCN-FLR-DK',
-    name: 'Floor Deck Kencana Bondek W-1000',
-    category: 'Floor Deck',
-    specification: 'High Tensile Steel G550 | Tebal 0.75mm',
-    unit: 'Meter Lari',
-    status: 'Draft',
-    dateAdded: '2026-02-25'
+
+  async delete(id: number): Promise<void> {
+    await laravelClient.delete(`/api/v1/admin/product-categories/${id}`)
   }
-]
+}
 
+// ─────────────────────────────────────────
+// Products API
+// ─────────────────────────────────────────
 export const productService = {
-  async getProducts(): Promise<Product[]> {
-    return [...initialProducts]
+  async getAll(params?: { search?: string; category_id?: number; status?: string }): Promise<Product[]> {
+    const res = await laravelClient.get('/api/v1/admin/products', { params })
+    return res.data.data
+  },
+
+  async getOne(id: number): Promise<Product> {
+    const res = await laravelClient.get(`/api/v1/admin/products/${id}`)
+    return res.data.data
+  },
+
+  async create(payload: Partial<ProductForm>): Promise<Product> {
+    const res = await laravelClient.post('/api/v1/admin/products', payload)
+    return res.data.data
+  },
+
+  async update(id: number, payload: Partial<ProductForm>): Promise<Product> {
+    const res = await laravelClient.put(`/api/v1/admin/products/${id}`, payload)
+    return res.data.data
+  },
+
+  async delete(id: number): Promise<void> {
+    await laravelClient.delete(`/api/v1/admin/products/${id}`)
+  },
+
+  async toggleStatus(id: number): Promise<Product> {
+    const res = await laravelClient.patch(`/api/v1/admin/products/${id}/toggle-status`)
+    return res.data.data
   }
 }
 

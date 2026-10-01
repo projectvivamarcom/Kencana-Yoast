@@ -1,61 +1,201 @@
-import { ref, computed, onMounted } from 'vue'
-import type { Product } from '../types/product.types'
-import { productService } from '../services/product.service'
+import { ref, computed } from 'vue'
+import { productService, productCategoryService } from '../services/product.service'
+import type { Product, ProductCategory, ProductForm, ProductStatus } from '../types/product.types'
 
 export function useProducts() {
   const products = ref<Product[]>([])
-  const search = ref('')
-  const selectedCategory = ref('All')
+  const categories = ref<ProductCategory[]>([])
+  const isLoading = ref(false)
   const noticeMessage = ref<string | null>(null)
+  const noticeType = ref<'success' | 'error'>('success')
+
+  // Filters
+  const search = ref('')
+  const selectedCategoryId = ref<number | null>(null)
+  const selectedStatus = ref<string>('')
+
+  // Modal state
+  const isModalOpen = ref(false)
+  const editingProduct = ref<Product | null>(null)
   const isDeleteModalOpen = ref(false)
   const productToDelete = ref<Product | null>(null)
+  const isSaving = ref(false)
 
-  const categories = ['All', 'Baja Ringan', 'Genteng Metal', 'Hollow & Plafon', 'Atap & Spandek', 'Floor Deck']
-
+  // Filtered products
   const filteredProducts = computed(() => {
-    return products.value.filter((p) => {
-      const matchSearch = p.name.toLowerCase().includes(search.value.toLowerCase()) || 
-                          p.sku.toLowerCase().includes(search.value.toLowerCase())
-      const matchCat = selectedCategory.value === 'All' || p.category === selectedCategory.value
-      return matchSearch && matchCat
-    })
+    let list = products.value
+    if (search.value) {
+      const q = search.value.toLowerCase()
+      list = list.filter(p =>
+        p.name.toLowerCase().includes(q) ||
+        (p.tagline ?? '').toLowerCase().includes(q)
+      )
+    }
+    if (selectedCategoryId.value) {
+      list = list.filter(p => p.product_category_id === selectedCategoryId.value)
+    }
+    if (selectedStatus.value) {
+      list = list.filter(p => p.status === selectedStatus.value)
+    }
+    return list
   })
 
-  const requestDelete = (product: Product) => {
+  // Empty form
+  const emptyForm = (): ProductForm => ({
+    product_category_id: null,
+    name: '',
+    slug: '',
+    tagline: '',
+    description: '',
+    hero_image: '',
+    thumbnail: '',
+    fields: {},
+    brochure_pdf: '',
+    spec_sheet_pdf: '',
+    seo_title: '',
+    meta_description: '',
+    og_image: '',
+    whatsapp_number: '',
+    whatsapp_message: '',
+    status: 'active',
+    sort_order: 0
+  })
+
+  const form = ref<ProductForm>(emptyForm())
+
+  // ─── FETCH ───────────────────────────────
+  async function fetchAll() {
+    isLoading.value = true
+    try {
+      const [prods, cats] = await Promise.all([
+        productService.getAll(),
+        productCategoryService.getAll()
+      ])
+      products.value = prods
+      categories.value = cats
+    } catch (e: any) {
+      showNotice('Gagal memuat data: ' + (e?.response?.data?.message || e.message), 'error')
+    } finally {
+      isLoading.value = false
+    }
+  }
+
+  // ─── MODAL ──────────────────────────────
+  function openCreate() {
+    editingProduct.value = null
+    form.value = emptyForm()
+    isModalOpen.value = true
+  }
+
+  function openEdit(product: Product) {
+    editingProduct.value = product
+    form.value = {
+      product_category_id: product.product_category_id,
+      name: product.name,
+      slug: product.slug,
+      tagline: product.tagline ?? '',
+      description: product.description ?? '',
+      hero_image: product.hero_image ?? '',
+      thumbnail: product.thumbnail ?? '',
+      fields: product.fields ?? {},
+      brochure_pdf: product.brochure_pdf ?? '',
+      spec_sheet_pdf: product.spec_sheet_pdf ?? '',
+      seo_title: product.seo_title ?? '',
+      meta_description: product.meta_description ?? '',
+      og_image: product.og_image ?? '',
+      whatsapp_number: product.whatsapp_number ?? '',
+      whatsapp_message: product.whatsapp_message ?? '',
+      status: product.status,
+      sort_order: product.sort_order
+    }
+    isModalOpen.value = true
+  }
+
+  function closeModal() {
+    isModalOpen.value = false
+    editingProduct.value = null
+    form.value = emptyForm()
+  }
+
+  // ─── SAVE ───────────────────────────────
+  async function saveProduct() {
+    isSaving.value = true
+    try {
+      if (editingProduct.value) {
+        const updated = await productService.update(editingProduct.value.id, form.value)
+        const idx = products.value.findIndex(p => p.id === updated.id)
+        if (idx !== -1) products.value[idx] = updated
+        showNotice(`Produk "${updated.name}" berhasil diperbarui`)
+      } else {
+        const created = await productService.create(form.value)
+        products.value.unshift(created)
+        showNotice(`Produk "${created.name}" berhasil ditambahkan`)
+      }
+      closeModal()
+    } catch (e: any) {
+      showNotice('Gagal menyimpan: ' + (e?.response?.data?.message || e.message), 'error')
+    } finally {
+      isSaving.value = false
+    }
+  }
+
+  // ─── DELETE ─────────────────────────────
+  function requestDelete(product: Product) {
     productToDelete.value = product
     isDeleteModalOpen.value = true
   }
 
-  const confirmDelete = () => {
+  async function confirmDelete() {
     if (!productToDelete.value) return
-    const id = productToDelete.value.id
-    products.value = products.value.filter((p) => p.id !== id)
-    isDeleteModalOpen.value = false
-    productToDelete.value = null
-    noticeMessage.value = 'Produk berhasil dihapus.'
-    setTimeout(() => { noticeMessage.value = null }, 3000)
+    try {
+      await productService.delete(productToDelete.value.id)
+      products.value = products.value.filter(p => p.id !== productToDelete.value!.id)
+      showNotice(`Produk "${productToDelete.value.name}" berhasil dihapus`)
+    } catch (e: any) {
+      showNotice(e?.response?.data?.message || 'Gagal menghapus produk', 'error')
+    } finally {
+      isDeleteModalOpen.value = false
+      productToDelete.value = null
+    }
   }
 
-  const cancelDelete = () => {
+  function cancelDelete() {
     isDeleteModalOpen.value = false
     productToDelete.value = null
   }
 
-  onMounted(async () => {
-    products.value = await productService.getProducts()
-  })
+  // ─── HELPERS ────────────────────────────
+  function showNotice(msg: string, type: 'success' | 'error' = 'success') {
+    noticeMessage.value = msg
+    noticeType.value = type
+  }
+
+  // Init
+  fetchAll()
 
   return {
     products,
-    search,
-    selectedCategory,
     categories,
     filteredProducts,
+    isLoading,
     noticeMessage,
+    noticeType,
+    search,
+    selectedCategoryId,
+    selectedStatus,
+    isModalOpen,
+    editingProduct,
     isDeleteModalOpen,
     productToDelete,
+    isSaving,
+    form,
+    openCreate,
+    openEdit,
+    closeModal,
+    saveProduct,
     requestDelete,
     confirmDelete,
-    cancelDelete
+    cancelDelete,
+    fetchAll
   }
 }

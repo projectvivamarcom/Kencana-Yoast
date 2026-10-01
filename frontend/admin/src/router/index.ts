@@ -8,6 +8,7 @@ import Posts from '../pages/Posts/Posts.vue'
 import AddPost from '../pages/Posts/AddPost.vue'
 import EditPost from '../pages/Posts/EditPost.vue'
 import Products from '../pages/Products/Products.vue'
+import ProductCategories from '../pages/Products/ProductCategories.vue'
 import Articles from '../pages/Articles/Articles.vue'
 import Careers from '../pages/Careers/Careers.vue'
 import Categories from '../pages/Categories/Categories.vue'
@@ -63,7 +64,13 @@ const routes = [
     path: '/products',
     name: 'Products',
     component: Products,
-    meta: { requiresAuth: true, permission: 'products.view', title: 'Katalog Produk SNI ‹ Kencana Admin' }
+    meta: { requiresAuth: true, permission: 'products.view', title: 'Halaman Produk ‹ Kencana Admin' }
+  },
+  {
+    path: '/products/categories',
+    name: 'ProductCategories',
+    component: ProductCategories,
+    meta: { requiresAuth: true, permission: 'products.view', title: 'Kategori Produk ‹ Kencana Admin' }
   },
   {
     path: '/articles',

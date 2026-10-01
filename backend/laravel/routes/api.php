@@ -403,6 +403,34 @@ Route::prefix('v1')->group(function () {
     // Public Branches Endpoint (Nuxt website /cabang & map view)
     Route::get('/public/branches', [\App\Http\Controllers\Api\AdminBranchController::class, 'publicIndex']);
     Route::get('/public/branches/{id}', [\App\Http\Controllers\Api\AdminBranchController::class, 'publicShow']);
+
+    // ==========================================
+    // Admin Product Categories Endpoints
+    // ==========================================
+    Route::middleware('auth:sanctum')->prefix('admin/product-categories')->group(function () {
+        Route::get('/', [\App\Http\Controllers\Api\AdminProductController::class, 'indexCategories']);
+        Route::post('/', [\App\Http\Controllers\Api\AdminProductController::class, 'storeCategory']);
+        Route::get('/{id}', [\App\Http\Controllers\Api\AdminProductController::class, 'showCategory']);
+        Route::put('/{id}', [\App\Http\Controllers\Api\AdminProductController::class, 'updateCategory']);
+        Route::delete('/{id}', [\App\Http\Controllers\Api\AdminProductController::class, 'destroyCategory']);
+    });
+
+    // ==========================================
+    // Admin Products Endpoints
+    // ==========================================
+    Route::middleware('auth:sanctum')->prefix('admin/products')->group(function () {
+        Route::get('/', [\App\Http\Controllers\Api\AdminProductController::class, 'index']);
+        Route::post('/', [\App\Http\Controllers\Api\AdminProductController::class, 'store']);
+        Route::get('/{id}', [\App\Http\Controllers\Api\AdminProductController::class, 'show']);
+        Route::put('/{id}', [\App\Http\Controllers\Api\AdminProductController::class, 'update']);
+        Route::delete('/{id}', [\App\Http\Controllers\Api\AdminProductController::class, 'destroy']);
+        Route::patch('/{id}/toggle-status', [\App\Http\Controllers\Api\AdminProductController::class, 'toggleStatus']);
+    });
+
+    // Public Product Endpoints (Nuxt website)
+    Route::get('/public/product-categories', [\App\Http\Controllers\Api\AdminProductController::class, 'publicCategories']);
+    Route::get('/public/products', [\App\Http\Controllers\Api\AdminProductController::class, 'publicIndex']);
+    Route::get('/public/products/{slug}', [\App\Http\Controllers\Api\AdminProductController::class, 'publicShow']);
 });
 
 
