@@ -37,25 +37,13 @@ defineProps<{
               class="max-h-[85%] max-w-[85%] object-contain group-hover:scale-105 transition-transform duration-300"
               loading="lazy"
             />
-            <span class="absolute top-3 right-3 px-2.5 py-0.5 rounded-full bg-white text-slate-600 text-[10px] font-bold border border-slate-200 shadow-2xs">
-              {{ item.badge }}
-            </span>
           </div>
 
           <!-- Content (Real Typography) -->
           <div class="p-5 sm:p-6 flex-1 flex flex-col justify-between">
-            <div>
-              <span class="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-[#E31E24] block mb-1">
-                {{ item.subtitle }}
-              </span>
-              <h3 class="text-base sm:text-lg font-bold text-slate-900 tracking-tight mb-2">
-                {{ item.name }}
-              </h3>
-
-              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
-                {{ item.description }}
-              </p>
-            </div>
+            <h3 class="text-base sm:text-lg font-bold text-slate-900 tracking-tight mb-4">
+              {{ item.name }}
+            </h3>
 
             <!-- Specs Table in Pure HTML Code -->
             <div class="pt-4 border-t border-slate-100 space-y-2 bg-slate-50/50 -mx-5 -mb-5 sm:-mx-6 sm:-mb-6 p-4 rounded-b-2xl">

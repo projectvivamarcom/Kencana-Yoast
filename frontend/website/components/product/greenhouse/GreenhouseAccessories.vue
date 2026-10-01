@@ -42,17 +42,9 @@ defineProps<{
 
             <!-- Content -->
             <div class="p-5 sm:p-6 space-y-2">
-              <div class="inline-block">
-                <span class="text-[11px] font-bold uppercase tracking-wider text-red-700 bg-red-50 px-2.5 py-0.5 rounded-md border border-red-100/80">
-                  {{ item.badge }}
-                </span>
-              </div>
               <h3 class="text-base sm:text-lg font-bold text-slate-900 tracking-tight leading-snug">
                 {{ item.name }}
               </h3>
-              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal">
-                {{ item.description }}
-              </p>
             </div>
           </div>
 

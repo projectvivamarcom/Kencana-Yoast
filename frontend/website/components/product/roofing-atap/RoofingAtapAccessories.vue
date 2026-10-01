@@ -75,18 +75,12 @@ const generalAccessories = [
                 class="max-h-full max-w-full object-contain transition-transform duration-300 group-hover:scale-105"
                 loading="lazy"
               />
-              <span class="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-slate-900/80 text-white text-[10px] font-bold">
-                {{ item.badge }}
-              </span>
             </div>
             <div class="p-5 flex-1 flex flex-col justify-between">
               <div>
                 <h3 class="text-base font-extrabold text-slate-900 group-hover:text-[#E31E24] transition-colors mb-2">
                   {{ item.name }}
                 </h3>
-                <p class="text-xs text-slate-600 leading-relaxed">
-                  {{ item.desc }}
-                </p>
               </div>
               <div class="mt-4 pt-3 border-t border-slate-200 flex items-center justify-between text-xs font-bold text-emerald-600">
                 <span class="inline-flex items-center gap-1">
@@ -117,9 +111,6 @@ const generalAccessories = [
                 class="max-h-full max-w-full object-contain transition-transform duration-300 group-hover:scale-105"
                 loading="lazy"
               />
-              <span class="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-slate-900/80 text-white text-[10px] font-bold">
-                {{ item.badge }}
-              </span>
             </div>
 
             <!-- Content -->
@@ -131,9 +122,6 @@ const generalAccessories = [
                 <h3 class="text-base font-extrabold text-slate-900 group-hover:text-[#E31E24] transition-colors mb-2">
                   {{ item.name }}
                 </h3>
-                <p class="text-xs text-slate-600 leading-relaxed">
-                  {{ item.description }}
-                </p>
               </div>
 
               <!-- Action Link -->
