@@ -107,19 +107,6 @@ const showVariantDrawing = (drawingUrl: string) => {
               :key="v.id"
               class="group bg-white rounded-2xl sm:rounded-3xl p-5 sm:p-6 border border-slate-200/90 shadow-xs hover:shadow-md hover:border-red-200 transition-all duration-300 flex flex-col justify-between text-left"
             >
-              <!-- Card Header with Dimension Badge -->
-              <div class="flex items-center justify-between mb-3">
-                <span class="px-2.5 py-1 rounded-lg bg-red-50 text-red-700 text-xs font-bold border border-red-100 font-mono">
-                  {{ v.dimension }}
-                </span>
-                <span
-                  v-if="v.popular"
-                  class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-100"
-                >
-                  Populer
-                </span>
-              </div>
-
               <!-- Product Image Cutout -->
               <div class="w-full flex items-center justify-center p-3 h-44 sm:h-48 bg-slate-50/70 rounded-2xl mb-4 overflow-hidden">
                 <img
@@ -141,25 +128,6 @@ const showVariantDrawing = (drawingUrl: string) => {
                 <p class="text-xs text-slate-600 line-clamp-2 leading-relaxed">
                   {{ v.bestFor }}
                 </p>
-              </div>
-
-              <!-- Action Button: View Technical Drawing -->
-              <div class="pt-3 border-t border-slate-100 flex items-center justify-between">
-                <button
-                  type="button"
-                  @click="showVariantDrawing(v.drawingImage)"
-                  class="inline-flex items-center gap-1.5 text-xs font-bold text-red-600 hover:text-red-700 transition-colors cursor-pointer"
-                >
-                  <Ruler class="w-3.5 h-3.5" />
-                  <span>Gambar Teknis</span>
-                </button>
-                <a
-                  href="#tipe-varian"
-                  class="inline-flex items-center gap-1 text-xs font-semibold text-slate-500 hover:text-slate-800 transition-colors"
-                >
-                  <span>Detail</span>
-                  <ArrowRight class="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
-                </a>
               </div>
             </div>
           </div>
@@ -202,23 +170,6 @@ const showVariantDrawing = (drawingUrl: string) => {
         />
       </div>
 
-      <!-- 6. Tipe Section: Interactive Dimension Inspector with Technical Drawing -->
-      <div id="Tipe">
-        <PipaGalvanisVariants />
-      </div>
-
-      <!-- 7. Aksesori & Penunjang Section -->
-      <RoofingAccessories
-        :accessories="accessories"
-        title="Aksesori &amp; Penunjang Pipa Galvanis"
-        subtitle="Kelengkapan komponen pendukung resmi untuk perakitan kanopi, pagar, dan struktur rangka pipa galvanis yang kokoh dan rapi."
-      />
-
-      <!-- 8. Related Products Section -->
-      <StrukturalRelatedProducts
-        current-product-id="pipa-galvanis"
-      />
-
       <!-- 9. Panduan Instalasi Section -->
       <RoofingInstallation
         :steps="installationSteps"
@@ -227,36 +178,6 @@ const showVariantDrawing = (drawingUrl: string) => {
         safety-warning="Peringatan Teknis: Gunakan kacamata las, sarung tangan kulit, dan masker saat proses pemotongan dan pengelasan. Selalu semprotkan cat zinc cold galvanize pada area sambungan las untuk menjaga ketahanan anti karat."
       />
     </main>
-
-    <!-- 10. Konsultasi CTA Section -->
-    <section class="py-14 sm:py-20 bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 text-white relative overflow-hidden">
-      <div class="absolute inset-0 opacity-10 bg-[radial-gradient(#e2e8f0_1px,transparent_1px)] [background-size:16px_16px]"></div>
-      <div class="max-w-[1246px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center space-y-6">
-        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider text-red-400 bg-red-950/60 border border-red-800/60">
-          KONSULTASI TEKNIS &amp; PEMESANAN
-        </span>
-        <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight max-w-2xl mx-auto">
-          Butuh Pipa Hollow Galvanis SNI untuk Proyek Anda?
-        </h2>
-        <p class="text-sm sm:text-base text-slate-300 max-w-xl mx-auto leading-relaxed">
-          Tim spesialis teknis KENCANA siap membantu perhitungan volume batang pipa hollow galvanis, rekomendasi ukuran dimensi rangka, serta penawaran distributor resmi terbaik.
-        </p>
-        <div class="pt-2 flex flex-col sm:flex-row items-center justify-center gap-4">
-          <NuxtLink
-            to="/contact"
-            class="w-full sm:w-auto inline-flex items-center justify-center px-8 py-3.5 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-sm shadow-lg shadow-red-600/30 transition-all hover:scale-105 active:scale-95"
-          >
-            Hubungi Spesialis Teknis
-          </NuxtLink>
-          <NuxtLink
-            to="/kalkulator-kencana"
-            class="w-full sm:w-auto inline-flex items-center justify-center px-8 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-sm border border-white/20 backdrop-blur-xs transition-all hover:scale-105 active:scale-95"
-          >
-            Hitung di Kalkulator
-          </NuxtLink>
-        </div>
-      </div>
-    </section>
 
     <!-- 11. Technical Drawing Modal Lightbox -->
     <TechnicalDrawingModal
