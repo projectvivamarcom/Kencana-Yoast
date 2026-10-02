@@ -43,9 +43,14 @@ defineProps<{
 
           <!-- Content -->
           <div class="p-5 sm:p-6">
+            <h3 class="text-base sm:text-lg font-bold text-slate-900 tracking-tight mb-1.5"> </h3>
             <h3 class="text-base sm:text-lg font-bold text-slate-900 tracking-tight mb-4">
               {{ item.name }}
             </h3>
+
+            <p class="text-xs sm:text-sm text-slate-500 leading-relaxed mb-4">
+              {{ item.description }}
+            </p>
 
             <!-- Specs -->
             <div class="pt-4 border-t border-slate-100 space-y-2">

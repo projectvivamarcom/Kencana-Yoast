@@ -193,6 +193,23 @@ const keunggulanPillars = [
   }
 ]
 </script>
+<style scoped>
+.fan-blade {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;   /* poros di titik V bawah tengah */
+  animation: fan-wave 4s ease-in-out infinite;
+}
+.fan-blade-2 { animation-delay: .25s; }
+
+@keyframes fan-wave {
+  0%, 100% { transform: scaleY(1) skewX(0deg); }
+  50%      { transform: scaleY(1.12) skewX(-1.5deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fan-blade { animation: none; }
+}
+</style>
 
 <template>
   <div class="font-sans bg-white overflow-x-hidden w-full">
@@ -206,10 +223,9 @@ const keunggulanPillars = [
     class="absolute inset-0 w-full h-full object-cover object-center aspect-[1.53] pointer-events-none select-none transition-transform duration-700 ease-out"
     loading="eager"
   />
-  <!-- Figma Standard Overlay #00000066 -->
   <div class="absolute inset-0 bg-[#00000066]" aria-hidden="true"></div>
 
-  <!-- Hero Content Overlay -->
+  <!-- Hero Content Overlay (tidak berubah) -->
   <div class="relative z-10 w-full max-w-[1340px] mx-auto px-5 sm:px-8 md:px-10 lg:px-16 pt-20 sm:pt-24 pb-12 sm:pb-16 animate-hero-content-down">
     <div class="max-w-full sm:max-w-md md:max-w-xl text-white">
       <h1 class="hero-anim hero-anim-1 text-4xl xs:text-5xl sm:text-6xl lg:text-[64px] font-normal text-white leading-[1.25] tracking-normal mb-6 drop-shadow-sm">
@@ -220,6 +236,26 @@ const keunggulanPillars = [
       </p>
     </div>
   </div>
+
+  <svg
+    class="absolute bottom-[-1px] left-0 w-full h-[60px] sm:h-[90px] lg:h-[130px] xl:h-[150px] z-20 pointer-events-none"
+    viewBox="0 0 1440 150"
+    preserveAspectRatio="none"
+    aria-hidden="true"
+  >
+    <!-- Bilah 1: paling belakang, abu-abu transparan -->
+    <path class="fan-blade fan-blade-1"
+      d="M0,0 Q480,95 720,150 Q960,95 1440,0 V150 H0 Z"
+      fill="#ffffff" fill-opacity="0.35" />
+    <!-- Bilah 2: abu-abu muda -->
+    <path class="fan-blade fan-blade-2"
+      d="M0,35 Q480,110 720,150 Q960,110 1440,35 V150 H0 Z"
+      fill="#e9e9e9" fill-opacity="0.9" />
+    <!-- Bilah 3: putih (menyatu dengan section berikutnya) -->
+    <path
+      d="M0,70 Q480,125 720,150 Q960,125 1440,70 V150 H0 Z"
+      fill="#ffffff" />
+  </svg>
 </section>
 
 

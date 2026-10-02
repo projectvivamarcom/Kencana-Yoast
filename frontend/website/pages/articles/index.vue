@@ -100,31 +100,66 @@ const toggleSortOrder = () => {
 }
 </script>
 
+<style scoped>
+.fan-blade {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: fan-wave 4s ease-in-out infinite;
+}
+.fan-blade-2 { animation-delay: .25s; }
+
+@keyframes fan-wave {
+  0%, 100% { transform: scaleY(1) skewX(0deg); }
+  50%      { transform: scaleY(1.12) skewX(-1.5deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fan-blade { animation: none; }
+}</style>
+
+
 <template>
   <div class="font-sans bg-white min-h-screen">
 
-    <!-- ========== HERO SECTION ========== -->
-    <section class="relative w-full aspect-[1.53] min-h-[480px] sm:min-h-[580px] md:min-h-[680px] lg:min-h-[800px] xl:min-h-[920px] 2xl:min-h-[1100px] max-h-[1259px] bg-neutral-900 overflow-hidden group/hero animate-hero-down flex flex-col justify-between">
-      <img
-        src="/assets/img/berita.jpg"
-        alt="Berita PT Kencana Maju Bersama"
-        class="absolute inset-0 w-full h-full object-cover object-center aspect-[1.53] pointer-events-none select-none transition-transform duration-700 ease-out"
-      />
-      <!-- Figma Standard Overlay #00000066 -->
-      <div class="absolute inset-0 bg-[#00000066]" aria-hidden="true"></div>
+   <!-- ========== HERO SECTION ========== -->
+<section class="relative w-full aspect-[1.53] min-h-[480px] sm:min-h-[580px] md:min-h-[680px] lg:min-h-[800px] xl:min-h-[920px] 2xl:min-h-[1100px] max-h-[1259px] bg-neutral-900 overflow-hidden group/hero animate-hero-down flex flex-col justify-between">
+  <img
+    src="/assets/img/berita.jpg"
+    alt="Berita PT Kencana Maju Bersama"
+    class="absolute inset-0 w-full h-full object-cover object-center aspect-[1.53] pointer-events-none select-none transition-transform duration-700 ease-out"
+  />
+  <!-- Figma Standard Overlay #00000066 -->
+  <div class="absolute inset-0 bg-[#00000066]" aria-hidden="true"></div>
 
-      <div class="relative z-10 flex flex-col items-center justify-center text-center max-w-xl mx-auto my-auto px-4 pt-20 sm:pt-24 animate-hero-content-down">
-        <!-- Judul "Berita & Edukasi" -->
-        <h1 class="text-4xl xs:text-5xl sm:text-6xl lg:text-7xl font-normal text-white tracking-normal leading-[1.2] drop-shadow-sm text-center">
-          Berita &amp; Edukasi
-        </h1>
+  <div class="relative z-10 flex flex-col items-center justify-center text-center max-w-xl mx-auto my-auto px-4 pt-20 sm:pt-24 pb-16 sm:pb-24 lg:pb-32 animate-hero-content-down">
+    <!-- Judul "Berita & Edukasi" -->
+    <h1 class="text-4xl xs:text-5xl sm:text-6xl lg:text-7xl font-normal text-white tracking-normal leading-[1.2] drop-shadow-sm text-center">
+      Berita
+    </h1>
+    
+  </div>
 
-        <!-- Subjudul -->
-        <p class="mt-4 text-sm sm:text-base md:text-lg text-white/90 leading-relaxed text-center drop-shadow-md">
-          Informasi terkini, edukasi konstruksi, dan inovasi baja ringan SNI dari <strong class="font-extrabold text-white">KENCANA</strong>
-        </p>
-      </div>
-    </section>
+  <!-- ========== FAN / KIPAS BOTTOM SHAPE ========== -->
+  <svg
+    class="absolute bottom-[-1px] left-0 w-full h-[60px] sm:h-[90px] lg:h-[130px] xl:h-[150px] z-20 pointer-events-none"
+    viewBox="0 0 1440 150"
+    preserveAspectRatio="none"
+    aria-hidden="true"
+  >
+    <!-- Bilah 1: paling belakang, putih transparan -->
+    <path class="fan-blade fan-blade-1"
+      d="M0,0 Q480,95 720,150 Q960,95 1440,0 V150 H0 Z"
+      fill="#ffffff" fill-opacity="0.35" />
+    <!-- Bilah 2: abu-abu muda -->
+    <path class="fan-blade fan-blade-2"
+      d="M0,35 Q480,110 720,150 Q960,110 1440,35 V150 H0 Z"
+      fill="#e9e9e9" fill-opacity="0.9" />
+    <!-- Bilah 3: putih solid (menyatu dengan section berikutnya) -->
+    <path
+      d="M0,70 Q480,125 720,150 Q960,125 1440,70 V150 H0 Z"
+      fill="#ffffff" />
+  </svg>
+</section>
 
     <!-- ========== BREADCRUMB ========== -->
     <div class="max-w-[1300px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-16 pt-6 sm:pt-8 pb-2">
