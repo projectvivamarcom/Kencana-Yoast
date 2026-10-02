@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, computed, watch, nextTick } from 'vue'
+import { ref, computed, watch, nextTick, onMounted, onUnmounted } from 'vue'
 import {
   ArrowLeft, Save, Loader2, ExternalLink,
   Package, Image as ImageIcon, Sliders, Video,
@@ -9,7 +9,8 @@ import {
   Smartphone, ChevronDown, ChevronRight,
   Droplets, Truck, Wind, Coins, Clock, Wrench,
   Hammer, Flame, Home, Award, Edit3, ArrowUp,
-  MousePointerClick, Ruler, Play, ShieldAlert, Check
+  MousePointerClick, Ruler, Play, ShieldAlert, Check,
+  ZoomIn, ZoomOut, Download, X, RotateCcw, Maximize2, Box, EyeOff
 } from 'lucide-vue-next'
 import type { Product, ProductCategory, ProductForm, TemplateType } from '../types/product.types'
 import { TEMPLATE_OPTIONS } from '../types/product.types'
@@ -96,6 +97,10 @@ function handleMediaInsert(data: { item: MediaItem }) {
     updateSubField('mockup_image', url)
   } else if (mediaTargetField.value === 'side_image') {
     updateSubField('side_image', url)
+  } else if (mediaTargetField.value === 'spec_image') {
+    updateSubField('spec_image', url)
+  } else if (mediaTargetField.value === 'model3d_url') {
+    updateSubField('model3d_url', url)
   } else if (mediaTargetField.value === 'technical_image') {
     updateSubField('technical_image', url)
   } else if (mediaTargetField.value === 'banner_bg_image') {
@@ -289,6 +294,13 @@ const features = computed(() => {
 const POPULAR_ICONS = [
   'ShieldCheck', 'Layers', 'EyeOff', 'Droplets', 'Truck', 'Wind', 'Coins', 'CheckCircle2', 'Clock', 'Wrench', 'Hammer', 'Flame', 'Home', 'Award'
 ]
+const iconMap: Record<string, any> = {
+  ShieldCheck, Layers, EyeOff, Droplets, Truck, Wind, Coins,
+  CheckCircle2, Clock, Wrench, Hammer, Flame, Home, Award
+}
+function getFeatureIcon(name: string) {
+  return iconMap[name] || ShieldCheck
+}
 function addFeature() {
   const list = [...features.value, { id: `f-${Date.now()}`, icon: 'ShieldCheck', title: 'Keunggulan Produk', description: 'Deskripsi keunggulan produk...' }]
   updateSubField('features', list)
@@ -311,7 +323,7 @@ const variants = computed(() => {
   return Array.isArray(v) && v.length > 0 ? v : defaultVariants
 })
 function addVariant() {
-  const list = [...variants.value, { name: 'Varian Profil Baru', code: '', lebar_efektif: '1000 mm', tinggi_gelombang: '37 mm', aplikasi: 'Aplikasi bangunan...', image: '' }]
+  const list = [...variants.value, { name: 'Varian Profil Baru', code: 'ECOCLIP-NEW', lebar_efektif: '1000 mm', tinggi_gelombang: '37 mm', aplikasi: 'Aplikasi bangunan...', image: '' }]
   updateSubField('variants', list)
 }
 function updateVariant(idx: number, prop: string, val: string) {
@@ -329,6 +341,7 @@ const defaultAccessories = [
     subtitle: 'Sistem Penjepitan Baja High Tensile',
     image: '/assets/roofing-walling/atap/ecoclip-fixing-strap-clean.png',
     badge: 'Baja High Tensile',
+    description: 'Sistem penjepitan dari bahan baja High Tensile memberikan ketahanan tinggi terhadap kebocoran dan beban angin yang kuat.',
     specs: [
       { label: 'Bahan', value: 'Baja High Tensile Zinium' },
       { label: 'Tipe', value: 'Concealed Fixing Bracket' },
@@ -340,6 +353,7 @@ const defaultAccessories = [
     subtitle: 'Self Drilling Screw (SDS) / Sekrup TEK',
     image: '/assets/roofing-walling/atap/ecoclip-drilling-screw-clean.png',
     badge: 'Self Drilling Screw',
+    description: 'Self Drilling Screw (SDS) mirip dengan sekrup lembaran logam, tetapi dengan ujung model mata bor yang mengebor sendiri.',
     specs: [
       { label: 'Ukuran', value: '8x13 | 12x20 | 12x45 | 12x50' },
       { label: 'Ujung', value: 'Mata Bor Self-Drilling' },
@@ -351,6 +365,7 @@ const defaultAccessories = [
     subtitle: 'Baut Kepala Datar Flange Lebar',
     image: '/assets/roofing-walling/atap/ecoclip-baut-waferhead-clean.png',
     badge: 'Kepala Datar Lebar',
+    description: 'Baut yang memiliki kepala datar dengan permukaan melebar untuk mengencangkan lembaran logam dan rangka.',
     specs: [
       { label: 'Ukuran', value: '10 x 35 | 10 x 22 | 10 x 16' },
       { label: 'Kepala', value: 'Wafer Head / Flange Lebar' },
@@ -362,6 +377,7 @@ const defaultAccessories = [
     subtitle: 'Bubungan & Flashing Tepi Zinium',
     image: '/assets/roofing-walling/atap/Group-48096589.png',
     badge: 'Zinium Steel Ridge',
+    description: 'Penutup nok bubungan puncak dan penutup sudut tepi dinding yang presisi serta menjamin kerapatan terhadap tempias hujan.',
     specs: [
       { label: 'Bahan', value: 'Baja Lapis Zinium SNI 4096:2007' },
       { label: 'Profil', value: 'C-Ridge / Flashing Sudut Tepi' },
@@ -374,15 +390,44 @@ const accessories = computed(() => {
   return Array.isArray(a) && a.length > 0 ? a : defaultAccessories
 })
 function addAccessory() {
-  const list = [...accessories.value, { name: 'Aksesoris Baru', subtitle: 'Penunjang', badge: 'Original Kencana', description: 'Deskripsi aksesoris...', image: '' }]
+  const list = [
+    ...accessories.value,
+    {
+      name: 'Aksesoris Baru',
+      subtitle: 'Komponen Pendukung',
+      image: '',
+      badge: 'Komponen Asli',
+      description: 'Deskripsi komponen aksesoris...',
+      specs: [
+        { label: 'Bahan', value: 'Baja Ringan Zinium' },
+        { label: 'Fungsi', value: 'Pengikat Konstruksi' }
+      ]
+    }
+  ]
   updateSubField('accessories', list)
 }
-function updateAccessory(idx: number, prop: string, val: string) {
+function updateAccessory(idx: number, prop: string, val: any) {
   const list = accessories.value.map((a: any, i: number) => i === idx ? { ...a, [prop]: val } : a)
   updateSubField('accessories', list)
 }
 function removeAccessory(idx: number) {
   updateSubField('accessories', accessories.value.filter((_: any, i: number) => i !== idx))
+}
+function addAccessorySpec(aIdx: number) {
+  const a = accessories.value[aIdx]
+  const currentSpecs = Array.isArray(a.specs) ? [...a.specs] : []
+  currentSpecs.push({ label: 'Parameter', value: '-' })
+  updateAccessory(aIdx, 'specs', currentSpecs)
+}
+function updateAccessorySpec(aIdx: number, sIdx: number, prop: 'label' | 'value', val: string) {
+  const a = accessories.value[aIdx]
+  const currentSpecs = Array.isArray(a.specs) ? a.specs.map((s: any, i: number) => i === sIdx ? { ...s, [prop]: val } : s) : []
+  updateAccessory(aIdx, 'specs', currentSpecs)
+}
+function removeAccessorySpec(aIdx: number, sIdx: number) {
+  const a = accessories.value[aIdx]
+  const currentSpecs = Array.isArray(a.specs) ? a.specs.filter((_: any, i: number) => i !== sIdx) : []
+  updateAccessory(aIdx, 'specs', currentSpecs)
 }
 
 // 8. Installation Steps
@@ -430,6 +475,98 @@ function scrollCanvasTop() {
     container.scrollTo({ top: 0, behavior: 'smooth' })
   }
 }
+
+// ─── FITUR ECOLIP ASLI: MODAL GAMBAR TEKNIS, STICKY NAV, 3D MODEL & WHATSAPP ───
+
+// Lightbox Modal Gambar Teknis
+const isTechnicalDrawingOpen = ref(false)
+const isTechnicalDrawingZoomed = ref(false)
+function openTechnicalDrawing() {
+  isTechnicalDrawingOpen.value = true
+  isTechnicalDrawingZoomed.value = false
+}
+function closeTechnicalDrawing() {
+  isTechnicalDrawingOpen.value = false
+  isTechnicalDrawingZoomed.value = false
+}
+function toggleTechnicalDrawingZoom() {
+  isTechnicalDrawingZoomed.value = !isTechnicalDrawingZoomed.value
+}
+const onTechnicalKeyDown = (e: KeyboardEvent) => {
+  if (e.key === 'Escape' && isTechnicalDrawingOpen.value) {
+    closeTechnicalDrawing()
+  }
+}
+const technicalDrawingUrl = computed(() => {
+  return getFields().technical_image || getFields().technical_drawing_image || getFields().technical_drawing || '/assets/roofing-walling/atap/Detail-Produk-Ecoclip-1.png'
+})
+
+// Sticky Red Navigation Bar
+const activeNavSection = ref('canvas-section-spesifikasi')
+const navSections = [
+  { id: 'canvas-section-spesifikasi', label: 'Spesifikasi' },
+  { id: 'canvas-section-fitur', label: 'Fitur & Keunggulan' },
+  { id: 'canvas-section-tipe', label: 'Tipe' },
+  { id: 'canvas-section-aksesoris', label: 'Aksesori & Penunjang' },
+  { id: 'canvas-section-instalasi', label: 'Instalasi' }
+]
+function scrollToCanvasSection(id: string) {
+  activeNavSection.value = id
+  const el = document.getElementById(id)
+  if (el) {
+    el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  }
+}
+
+// 3D Model Viewer vs 2D Render mode
+type VisualViewMode = '3d' | '2d'
+const visualViewMode = ref<VisualViewMode>('3d')
+const modelViewerRef = ref<any>(null)
+function reset3dCamera() {
+  const mv = modelViewerRef.value
+  if (mv) {
+    mv.cameraOrbit = '40deg 60deg auto'
+    mv.jumpCameraToGoal?.()
+  }
+}
+function toggle3dFullscreen() {
+  const mv = modelViewerRef.value
+  if (!mv) return
+  if (document.fullscreenElement) {
+    document.exitFullscreen().catch(() => {})
+  } else if (mv.requestFullscreen) {
+    mv.requestFullscreen().catch(() => {})
+  }
+}
+const model3dUrl = computed(() => {
+  return getFields().model3d_url || '/assets/roofing-walling/atap/ecoclip-690.glb'
+})
+const specImageUrl = computed(() => {
+  return getFields().spec_image || getFields().side_image || props.form.thumbnail || '/assets/roofing-walling/atap/ecoclip.png'
+})
+
+// WhatsApp Consultation URL
+const whatsappUrl = computed(() => {
+  const num = props.form.whatsapp_number || '6281131158222'
+  const cleanNum = num.replace(/[^0-9]/g, '')
+  const text = encodeURIComponent(`Halo KENCANA Ahlinya Baja Ringan, saya tertarik untuk konsultasi proyek produk ${props.form.name || 'Ecoclip (690 & 1000)'}.`)
+  return `https://wa.me/${cleanNum}?text=${text}`
+})
+
+// Dynamic Script Loader for model-viewer & keyboard listener
+onMounted(() => {
+  window.addEventListener('keydown', onTechnicalKeyDown)
+  if (typeof window !== 'undefined' && !customElements.get('model-viewer')) {
+    const script = document.createElement('script')
+    script.type = 'module'
+    script.src = 'https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js'
+    document.head.appendChild(script)
+  }
+})
+
+onUnmounted(() => {
+  window.removeEventListener('keydown', onTechnicalKeyDown)
+})
 </script>
 
 <template>
@@ -869,6 +1006,15 @@ function scrollCanvasTop() {
                   </button>
                 </div>
               </div>
+
+              <button
+                type="button"
+                @click="openTechnicalDrawing"
+                class="w-full mt-2 py-2 px-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-[11px] font-bold flex items-center justify-center gap-2 cursor-pointer shadow-xs transition"
+              >
+                <Maximize2 class="w-3.5 h-3.5 text-red-500" />
+                <span>Buka Modal Gambar Teknis (Lightbox)</span>
+              </button>
             </div>
           </div>
 
@@ -1025,6 +1171,49 @@ function scrollCanvasTop() {
                   </div>
                 </div>
               </div>
+
+              <!-- 3D Model & 2D Render Image Options -->
+              <div class="space-y-2.5 pt-2 border-t border-slate-200/80">
+                <span class="text-[11px] font-bold text-slate-700">Visual 3D &amp; 2D Produk</span>
+                <div class="space-y-1">
+                  <label class="block text-[10px] font-semibold text-slate-600">Model 3D (.glb file)</label>
+                  <div class="flex items-center gap-1.5">
+                    <input
+                      :value="getFields().model3d_url || '/assets/roofing-walling/atap/ecoclip-690.glb'"
+                      @input="updateSubField('model3d_url', ($event.target as HTMLInputElement).value)"
+                      type="text"
+                      placeholder="/assets/.../ecoclip-690.glb"
+                      class="flex-1 px-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-slate-800 text-[10px] font-mono outline-hidden"
+                    />
+                    <button
+                      type="button"
+                      @click="openMedia('model3d_url')"
+                      class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-[10px] text-slate-700 font-bold cursor-pointer shrink-0"
+                    >
+                      Pilih
+                    </button>
+                  </div>
+                </div>
+                <div class="space-y-1">
+                  <label class="block text-[10px] font-semibold text-slate-600">Foto Render 2D Produk</label>
+                  <div class="flex items-center gap-1.5">
+                    <input
+                      :value="getFields().spec_image || '/assets/roofing-walling/atap/ecoclip.png'"
+                      @input="updateSubField('spec_image', ($event.target as HTMLInputElement).value)"
+                      type="text"
+                      placeholder="/assets/.../ecoclip.png"
+                      class="flex-1 px-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-slate-800 text-[10px] font-mono outline-hidden"
+                    />
+                    <button
+                      type="button"
+                      @click="openMedia('spec_image')"
+                      class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-[10px] text-slate-700 font-bold cursor-pointer shrink-0"
+                    >
+                      Pilih
+                    </button>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
 
@@ -1117,18 +1306,28 @@ function scrollCanvasTop() {
             </button>
 
             <div v-show="openSections.variants" class="p-4 border-t border-slate-100 space-y-3 bg-slate-50/40">
+              <div class="flex justify-end">
+                <button
+                  type="button"
+                  @click="addVariant"
+                  class="text-[10px] text-red-600 hover:text-red-700 font-bold flex items-center gap-1 cursor-pointer"
+                >
+                  <Plus class="w-3 h-3" /> Tambah Varian Profil
+                </button>
+              </div>
+
               <div class="space-y-2.5">
                 <div
                   v-for="(v, vIdx) in variants"
                   :key="vIdx"
-                  class="p-3 bg-white rounded-xl border border-slate-200 shadow-2xs space-y-2"
+                  class="p-3 bg-white rounded-xl border border-slate-200 shadow-2xs space-y-2 relative group"
                 >
-                  <div class="flex items-center justify-between">
+                  <div class="flex items-center justify-between gap-1.5">
                     <input
                       :value="v.name"
                       @input="updateVariant(vIdx, 'name', ($event.target as HTMLInputElement).value)"
                       type="text"
-                      placeholder="Nama Varian"
+                      placeholder="Nama Varian (cth: Ecoclip 690)"
                       class="flex-1 px-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-slate-900 text-[11px] font-bold outline-hidden"
                     />
                     <input
@@ -1136,8 +1335,16 @@ function scrollCanvasTop() {
                       @input="updateVariant(vIdx, 'code', ($event.target as HTMLInputElement).value)"
                       type="text"
                       placeholder="Kode"
-                      class="w-24 px-2 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-red-600 text-[10px] font-mono font-bold outline-hidden ml-2"
+                      class="w-24 px-2 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-red-600 text-[10px] font-mono font-bold outline-hidden"
                     />
+                    <button
+                      type="button"
+                      @click="removeVariant(vIdx)"
+                      class="text-slate-400 hover:text-rose-600 p-1 cursor-pointer"
+                      title="Hapus Varian"
+                    >
+                      <Trash2 class="w-3.5 h-3.5" />
+                    </button>
                   </div>
                   <div class="grid grid-cols-2 gap-1.5">
                     <input
@@ -1145,14 +1352,14 @@ function scrollCanvasTop() {
                       @input="updateVariant(vIdx, 'lebar_efektif', ($event.target as HTMLInputElement).value)"
                       type="text"
                       placeholder="Lebar Efektif (cth: 690 mm)"
-                      class="px-2 py-1 rounded bg-slate-50 border border-slate-200 text-slate-800 text-[10px] outline-hidden"
+                      class="px-2 py-1 rounded bg-slate-50 border border-slate-200 text-slate-800 text-[10px] outline-hidden font-medium"
                     />
                     <input
                       :value="v.tinggi_gelombang"
                       @input="updateVariant(vIdx, 'tinggi_gelombang', ($event.target as HTMLInputElement).value)"
                       type="text"
                       placeholder="Tinggi Gelombang (cth: 37 mm)"
-                      class="px-2 py-1 rounded bg-slate-50 border border-slate-200 text-slate-800 text-[10px] outline-hidden"
+                      class="px-2 py-1 rounded bg-slate-50 border border-slate-200 text-slate-800 text-[10px] outline-hidden font-medium"
                     />
                   </div>
                   <textarea
@@ -1180,32 +1387,69 @@ function scrollCanvasTop() {
             >
               <div class="flex items-center gap-2.5">
                 <span class="w-6 h-6 rounded-lg bg-orange-50 text-orange-600 flex items-center justify-center font-bold text-xs">9</span>
-                <span class="text-xs font-bold text-slate-900">Aksesoris &amp; Komponen Kompatibel</span>
+                <span class="text-xs font-bold text-slate-900">Aksesoris &amp; Komponen Kompatibel ({{ accessories.length }})</span>
               </div>
               <ChevronDown class="w-4 h-4 text-slate-400 transition-transform" :class="{ 'rotate-180': openSections.accessories }" />
             </button>
 
             <div v-show="openSections.accessories" class="p-4 border-t border-slate-100 space-y-3 bg-slate-50/40">
-              <div class="space-y-2.5">
+              <div class="flex justify-end">
+                <button
+                  type="button"
+                  @click="addAccessory"
+                  class="text-[10px] text-red-600 hover:text-red-700 font-bold flex items-center gap-1 cursor-pointer"
+                >
+                  <Plus class="w-3 h-3" /> Tambah Aksesoris
+                </button>
+              </div>
+
+              <div class="space-y-3">
                 <div
                   v-for="(a, aIdx) in accessories"
                   :key="aIdx"
-                  class="p-3 bg-white rounded-xl border border-slate-200 shadow-2xs space-y-2"
+                  class="p-3 bg-white rounded-xl border border-slate-200 shadow-2xs space-y-2 relative"
                 >
-                  <input
-                    :value="a.name"
-                    @input="updateAccessory(aIdx, 'name', ($event.target as HTMLInputElement).value)"
-                    type="text"
-                    placeholder="Nama Aksesoris"
-                    class="w-full px-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-slate-900 text-[11px] font-bold outline-hidden"
-                  />
+                  <div class="flex items-center justify-between gap-1.5">
+                    <input
+                      :value="a.name"
+                      @input="updateAccessory(aIdx, 'name', ($event.target as HTMLInputElement).value)"
+                      type="text"
+                      placeholder="Nama Aksesoris"
+                      class="flex-1 px-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-slate-900 text-[11px] font-bold outline-hidden"
+                    />
+                    <input
+                      :value="a.badge || ''"
+                      @input="updateAccessory(aIdx, 'badge', ($event.target as HTMLInputElement).value)"
+                      type="text"
+                      placeholder="Badge Tag"
+                      class="w-28 px-2 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-amber-700 text-[10px] font-bold outline-hidden"
+                    />
+                    <button
+                      type="button"
+                      @click="removeAccessory(aIdx)"
+                      class="text-slate-400 hover:text-rose-600 p-1 cursor-pointer"
+                      title="Hapus Aksesoris"
+                    >
+                      <Trash2 class="w-3.5 h-3.5" />
+                    </button>
+                  </div>
+
                   <input
                     :value="a.subtitle || ''"
                     @input="updateAccessory(aIdx, 'subtitle', ($event.target as HTMLInputElement).value)"
                     type="text"
                     placeholder="Subtitle / Keterangan"
-                    class="w-full px-2 py-1 rounded bg-slate-50 border border-slate-200 text-slate-700 text-[10px] outline-hidden"
+                    class="w-full px-2 py-1 rounded bg-slate-50 border border-slate-200 text-slate-700 text-[10px] outline-hidden font-medium"
                   />
+
+                  <textarea
+                    :value="a.description || ''"
+                    @input="updateAccessory(aIdx, 'description', ($event.target as HTMLTextAreaElement).value)"
+                    rows="2"
+                    placeholder="Deskripsi fungsi komponen..."
+                    class="w-full px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-200 text-slate-700 text-[10px] outline-hidden leading-relaxed"
+                  ></textarea>
+
                   <div class="flex items-center gap-1.5">
                     <input
                       :value="a.image || ''"
@@ -1221,6 +1465,47 @@ function scrollCanvasTop() {
                     >
                       Pilih
                     </button>
+                  </div>
+
+                  <!-- Specs for this accessory -->
+                  <div class="space-y-1.5 pt-2 border-t border-slate-100">
+                    <div class="flex items-center justify-between">
+                      <span class="text-[10px] font-bold text-slate-600">Spesifikasi Komponen</span>
+                      <button
+                        type="button"
+                        @click="addAccessorySpec(aIdx)"
+                        class="text-[9px] text-red-600 hover:text-red-700 font-bold flex items-center gap-0.5 cursor-pointer"
+                      >
+                        <Plus class="w-2.5 h-2.5" /> Baris
+                      </button>
+                    </div>
+                    <div
+                      v-for="(spec, sIdx) in a.specs"
+                      :key="sIdx"
+                      class="flex items-center gap-1"
+                    >
+                      <input
+                        :value="spec.label"
+                        @input="updateAccessorySpec(aIdx, sIdx, 'label', ($event.target as HTMLInputElement).value)"
+                        type="text"
+                        placeholder="Label"
+                        class="w-24 px-2 py-0.5 rounded bg-slate-50 border border-slate-200 text-[9px] text-slate-600 outline-hidden font-semibold"
+                      />
+                      <input
+                        :value="spec.value"
+                        @input="updateAccessorySpec(aIdx, sIdx, 'value', ($event.target as HTMLInputElement).value)"
+                        type="text"
+                        placeholder="Nilai"
+                        class="flex-1 px-2 py-0.5 rounded bg-slate-50 border border-slate-200 text-[9px] text-slate-800 outline-hidden"
+                      />
+                      <button
+                        type="button"
+                        @click="removeAccessorySpec(aIdx, sIdx)"
+                        class="text-slate-300 hover:text-rose-500 p-0.5 cursor-pointer"
+                      >
+                        <Trash2 class="w-3 h-3" />
+                      </button>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -1295,6 +1580,17 @@ function scrollCanvasTop() {
                   </div>
                 </div>
               </div>
+
+              <div class="space-y-1 pt-2 border-t border-slate-200/80">
+                <label class="block text-[11px] font-bold text-slate-700">Catatan Peringatan Instalasi</label>
+                <textarea
+                  :value="getFields().installation_warning || 'Pastikan penggunaan sekrup dan fixing strap asli KENCANA untuk menjamin ketahanan terhadap kebocoran dan garansi produk.'"
+                  @input="updateSubField('installation_warning', ($event.target as HTMLTextAreaElement).value)"
+                  rows="2"
+                  placeholder="Peringatan penting..."
+                  class="w-full px-3 py-2 rounded-xl bg-white border border-slate-300 text-slate-900 outline-hidden leading-relaxed text-xs shadow-2xs"
+                ></textarea>
+              </div>
             </div>
           </div>
 
@@ -1348,7 +1644,29 @@ function scrollCanvasTop() {
                 </div>
               </div>
 
+              <div class="space-y-1 pt-2 border-t border-slate-200/80">
+                <label class="block text-[11px] font-bold text-slate-700">Tagline Pre-Footer</label>
+                <input
+                  :value="getFields().prefooter_tagline || 'Membangun Negeri'"
+                  @input="updateSubField('prefooter_tagline', ($event.target as HTMLInputElement).value)"
+                  type="text"
+                  placeholder="Membangun Negeri"
+                  class="w-full px-3 py-2 rounded-xl bg-white border border-slate-300 text-slate-900 outline-hidden text-xs shadow-2xs"
+                />
+              </div>
+
               <div class="space-y-1">
+                <label class="block text-[11px] font-bold text-slate-700">Heading Pre-Footer</label>
+                <input
+                  :value="getFields().prefooter_heading || 'Bersama KENCANA'"
+                  @input="updateSubField('prefooter_heading', ($event.target as HTMLInputElement).value)"
+                  type="text"
+                  placeholder="Bersama KENCANA"
+                  class="w-full px-3 py-2 rounded-xl bg-white border border-slate-300 text-slate-900 outline-hidden text-xs shadow-2xs"
+                />
+              </div>
+
+              <div class="space-y-1 pt-2 border-t border-slate-200/80">
                 <label class="block text-[11px] font-bold text-slate-700">SEO Meta Title</label>
                 <input
                   :value="form.seo_title"
@@ -1597,6 +1915,9 @@ function scrollCanvasTop() {
                         <h4 class="text-sm sm:text-base font-extrabold text-slate-900 leading-snug">
                           {{ showcaseItems[1].title }}
                         </h4>
+                        <p class="text-xs text-slate-600 leading-relaxed font-normal">
+                          {{ showcaseItems[1].description }}
+                        </p>
                       </div>
                     </div>
 
@@ -1616,6 +1937,9 @@ function scrollCanvasTop() {
                         <h4 class="text-sm sm:text-base font-extrabold text-slate-900 leading-snug">
                           {{ showcaseItems[2].title }}
                         </h4>
+                        <p class="text-xs text-slate-600 leading-relaxed font-normal">
+                          {{ showcaseItems[2].description }}
+                        </p>
                       </div>
                     </div>
                   </div>
@@ -1654,30 +1978,47 @@ function scrollCanvasTop() {
                   </h3>
 
                   <div class="pt-2">
-                    <span class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-bold text-slate-900 bg-white shadow-md hover:bg-slate-100 transition">
-                      <span>Lihat Gambar Teknis</span>
-                    </span>
+                    <button
+                      type="button"
+                      @click.stop="openTechnicalDrawing"
+                      class="inline-flex items-center gap-2.5 px-5 py-2.5 sm:px-6 sm:py-3 rounded-full text-xs sm:text-sm font-bold text-[#696969] bg-white hover:bg-slate-50 active:bg-slate-100 shadow-md hover:shadow-xl transform hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 cursor-pointer focus:outline-none"
+                      title="Klik untuk membuka gambar teknis spesifikasi blueprint"
+                    >
+                      <span>Gambar Teknis</span>
+                      <div class="flex items-center text-[#696969]">
+                        <ChevronRight :size="16" class="-mr-1.5 stroke-[2.5]" />
+                        <ChevronRight :size="16" class="stroke-[2.5]" />
+                      </div>
+                    </button>
                   </div>
                 </div>
               </div>
             </section>
 
             <!-- 5. STICKY RED NAVIGATION BAR (Matching ProductStickyNav.vue) -->
-            <div class="w-full bg-[#E31E24] py-3 px-4 sticky top-0 z-10 flex justify-center shadow-md">
-              <div class="inline-flex items-center gap-6 sm:gap-10 text-xs sm:text-sm font-bold text-white overflow-x-auto max-w-full">
-                <span class="border-b-2 border-white pb-0.5">Spesifikasi</span>
-                <span class="opacity-90 hover:opacity-100 transition">Fitur &amp; Keunggulan</span>
-                <span class="opacity-90 hover:opacity-100 transition">Tipe</span>
-                <span class="opacity-90 hover:opacity-100 transition">Aksesori &amp; Penunjang</span>
-                <span class="opacity-90 hover:opacity-100 transition">Instalasi</span>
+            <div class="w-full bg-[#E31E24] text-white py-2 sm:py-2.5 px-4 sticky top-0 z-20 flex justify-center shadow-md">
+              <div class="inline-flex items-center gap-2 sm:gap-6 text-xs sm:text-sm font-bold text-white overflow-x-auto max-w-full">
+                <button
+                  v-for="sec in navSections"
+                  :key="sec.id"
+                  type="button"
+                  @click.stop="scrollToCanvasSection(sec.id)"
+                  class="px-3 py-1.5 rounded-xl transition-all duration-200 cursor-pointer focus:outline-none text-center"
+                  :class="activeNavSection === sec.id
+                    ? 'bg-white/20 text-white font-extrabold scale-105 border-b-2 border-white'
+                    : 'text-white/85 hover:text-white hover:bg-white/10 font-semibold'"
+                >
+                  {{ sec.label }}
+                </button>
               </div>
             </div>
 
             <!-- 6. UNIFIED SPECIFICATIONS & FEATURES RADIAL BOX (Matching Screenshot) -->
             <main class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-12">
               <div
+                id="canvas-section-spesifikasi"
                 @click="focusSection('specs')"
-                class="w-full rounded-3xl sm:rounded-[32px] border border-slate-200/70 p-6 sm:p-10 lg:p-14 shadow-xs space-y-8 group cursor-pointer transition-all hover:ring-4 hover:ring-red-500/80 hover:ring-inset relative"
+                class="w-full rounded-3xl sm:rounded-[32px] border border-slate-200/70 p-6 sm:p-10 lg:p-14 shadow-xs space-y-8 group cursor-pointer transition-all hover:ring-4 hover:ring-red-500/80 hover:ring-inset relative scroll-mt-20"
                 style="background: radial-gradient(ellipse at center, #FFFFFF 40%, #F0F0F0 100%);"
                 title="Klik untuk mengedit Spesifikasi, Metrik & Warna"
               >
@@ -1709,13 +2050,78 @@ function scrollCanvasTop() {
 
                 <!-- 2-Column: 3D Model / Render Visual (Left) + Specifications Table & Colors (Right) -->
                 <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
-                  <!-- Left: Product Sample Render -->
-                  <div class="relative w-full aspect-[4/3] rounded-2xl bg-white border border-slate-100 flex items-center justify-center p-6 shadow-xs">
-                    <img
-                      src="/assets/roofing-walling/atap/ecoclip.png"
-                      alt="Ecoclip 690 KENCANA"
-                      class="max-h-full max-w-full object-contain"
-                    />
+                  <!-- Left: Interactive 3D Model / 2D Render Container -->
+                  <div class="relative w-full aspect-[4/3] rounded-2xl bg-white border border-slate-100 flex flex-col items-center justify-center p-3 sm:p-4 shadow-xs overflow-hidden">
+                    <!-- View Mode Switcher -->
+                    <div class="absolute top-3 left-3 z-10 flex items-center bg-slate-100/90 backdrop-blur-xs p-1 rounded-xl border border-slate-200 shadow-2xs">
+                      <button
+                        type="button"
+                        @click.stop="visualViewMode = '3d'"
+                        class="px-2.5 py-1 rounded-lg text-[10px] font-bold flex items-center gap-1 transition cursor-pointer"
+                        :class="visualViewMode === '3d' ? 'bg-white text-red-600 shadow-xs' : 'text-slate-500 hover:text-slate-800'"
+                      >
+                        <Box class="w-3 h-3" />
+                        <span>3D Model 360°</span>
+                      </button>
+                      <button
+                        type="button"
+                        @click.stop="visualViewMode = '2d'"
+                        class="px-2.5 py-1 rounded-lg text-[10px] font-bold flex items-center gap-1 transition cursor-pointer"
+                        :class="visualViewMode === '2d' ? 'bg-white text-red-600 shadow-xs' : 'text-slate-500 hover:text-slate-800'"
+                      >
+                        <ImageIcon class="w-3 h-3" />
+                        <span>Foto Render 2D</span>
+                      </button>
+                    </div>
+
+                    <!-- 3D Model Viewer -->
+                    <div v-if="visualViewMode === '3d'" class="w-full h-full pt-8 flex items-center justify-center relative">
+                      <model-viewer
+                        ref="modelViewerRef"
+                        :src="model3dUrl"
+                        loading="eager"
+                        alt="3D Model Ecoclip KENCANA"
+                        camera-controls
+                        auto-rotate
+                        auto-rotate-delay="1500"
+                        rotation-per-second="18deg"
+                        shadow-intensity="1"
+                        shadow-softness="0.75"
+                        exposure="1.08"
+                        camera-orbit="40deg 60deg auto"
+                        touch-action="pan-y"
+                        class="w-full h-full bg-transparent focus:outline-none cursor-grab active:cursor-grabbing"
+                        style="--poster-color: transparent;"
+                      >
+                        <div class="absolute bottom-2 right-2 z-10 flex items-center gap-1.5">
+                          <button
+                            type="button"
+                            @click.stop="reset3dCamera"
+                            class="w-7 h-7 rounded-lg bg-white/95 hover:bg-white text-slate-700 hover:text-red-600 shadow-xs border border-slate-200 flex items-center justify-center transition cursor-pointer"
+                            title="Reset Sudut Pandang"
+                          >
+                            <RotateCcw :size="13" />
+                          </button>
+                          <button
+                            type="button"
+                            @click.stop="toggle3dFullscreen"
+                            class="w-7 h-7 rounded-lg bg-white/95 hover:bg-white text-slate-700 hover:text-red-600 shadow-xs border border-slate-200 flex items-center justify-center transition cursor-pointer"
+                            title="Layar Penuh"
+                          >
+                            <Maximize2 :size="14" />
+                          </button>
+                        </div>
+                      </model-viewer>
+                    </div>
+
+                    <!-- 2D Product Render -->
+                    <div v-else class="w-full h-full pt-8 flex items-center justify-center">
+                      <img
+                        :src="specImageUrl"
+                        :alt="form.name || 'Ecoclip 690 KENCANA'"
+                        class="max-h-full max-w-full object-contain hover:scale-105 transition-transform duration-300"
+                      />
+                    </div>
                   </div>
 
                   <!-- Right: Parameters Table & Interactive Colors -->
@@ -1750,7 +2156,7 @@ function scrollCanvasTop() {
                           ></button>
                         </div>
                         <span v-if="previewSelectedColor" class="text-xs font-bold text-slate-700">
-                          {{ previewSelectedColor.name }}
+                          {{ previewSelectedColor.name }} {{ previewSelectedColor.code ? `(${previewSelectedColor.code})` : '' }}
                         </span>
                       </div>
                     </div>
@@ -1759,8 +2165,9 @@ function scrollCanvasTop() {
 
                 <!-- 7 Fitur & Keunggulan Cards in Pure HTML Typography with Modern Icons -->
                 <div
+                  id="canvas-section-fitur"
                   @click.stop="focusSection('features')"
-                  class="pt-8 border-t border-slate-200/80 space-y-6"
+                  class="pt-8 border-t border-slate-200/80 space-y-6 scroll-mt-20"
                 >
                   <div class="text-center max-w-xl mx-auto space-y-1">
                     <span class="text-[10px] sm:text-xs font-bold uppercase tracking-[0.15em] text-[#B3000B]">
@@ -1780,7 +2187,7 @@ function scrollCanvasTop() {
                     >
                       <div class="space-y-2">
                         <div class="w-8 h-8 rounded-lg bg-red-50 text-[#E31E24] flex items-center justify-center mb-1 font-bold">
-                          <ShieldCheck class="w-4 h-4" />
+                          <component :is="getFeatureIcon(item.icon)" class="w-4 h-4" />
                         </div>
                         <h4 class="text-sm font-bold text-slate-900 group-hover:text-[#E31E24] transition-colors leading-snug">
                           {{ item.title }}
@@ -1796,8 +2203,9 @@ function scrollCanvasTop() {
 
               <!-- 7. PILIHAN TIPE ECOCLIP (Matching EcoclipTypes.vue) -->
               <section
+                id="canvas-section-tipe"
                 @click="focusSection('variants')"
-                class="w-full py-6 scroll-mt-28 border-t border-slate-200/80 group cursor-pointer transition-all hover:ring-4 hover:ring-red-500/80 hover:ring-inset rounded-2xl relative p-4"
+                class="w-full py-6 scroll-mt-20 border-t border-slate-200/80 group cursor-pointer transition-all hover:ring-4 hover:ring-red-500/80 hover:ring-inset rounded-2xl relative p-4"
                 title="Klik untuk mengedit Pilihan Tipe Ecoclip"
               >
                 <div class="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity z-20 pointer-events-none">
@@ -1871,9 +2279,14 @@ function scrollCanvasTop() {
                           <CheckCircle2 class="w-4 h-4" />
                           <span>Presisi Teruji Boltless</span>
                         </div>
-                        <span class="text-xs font-bold text-[#E31E24]">
+                        <a
+                          :href="whatsappUrl"
+                          target="_blank"
+                          @click.stop
+                          class="text-xs font-bold text-[#E31E24] hover:underline"
+                        >
                           Konsultasi Proyek &raquo;
-                        </span>
+                        </a>
                       </div>
                     </div>
                   </div>
@@ -1882,8 +2295,9 @@ function scrollCanvasTop() {
 
               <!-- 8. PRODUK & AKSESORIS PENUNJANG (Matching EcoclipAccessories.vue) -->
               <section
+                id="canvas-section-aksesoris"
                 @click="focusSection('accessories')"
-                class="w-full py-8 border-t border-slate-200/80 group cursor-pointer transition-all hover:ring-4 hover:ring-red-500/80 hover:ring-inset rounded-2xl relative p-4"
+                class="w-full py-8 scroll-mt-20 border-t border-slate-200/80 group cursor-pointer transition-all hover:ring-4 hover:ring-red-500/80 hover:ring-inset rounded-2xl relative p-4"
                 title="Klik untuk mengedit Aksesoris"
               >
                 <div class="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity z-20 pointer-events-none">
@@ -1925,15 +2339,24 @@ function scrollCanvasTop() {
 
                       <!-- Content -->
                       <div class="p-5 flex-1 flex flex-col justify-between">
-                        <div>
-                          <h3 class="text-sm sm:text-base font-bold text-slate-900 tracking-tight mb-1">
+                        <div class="space-y-1">
+                          <span
+                            v-if="item.badge"
+                            class="inline-block px-2 py-0.5 rounded-md bg-amber-50 border border-amber-200 text-amber-800 text-[10px] font-bold uppercase tracking-wider mb-1"
+                          >
+                            {{ item.badge }}
+                          </span>
+                          <h3 class="text-sm sm:text-base font-bold text-slate-900 tracking-tight leading-snug">
                             {{ item.name }}
                           </h3>
-                          <p class="text-[11px] text-slate-500 mb-3">{{ item.subtitle }}</p>
+                          <p v-if="item.subtitle" class="text-[11px] font-medium text-slate-500">{{ item.subtitle }}</p>
+                          <p v-if="item.description" class="text-xs text-slate-600 leading-relaxed font-normal pt-1">
+                            {{ item.description }}
+                          </p>
                         </div>
 
                         <!-- Specs Table in Pure HTML Code -->
-                        <div v-if="item.specs && item.specs.length" class="pt-3 border-t border-slate-100 space-y-1.5 bg-slate-50/50 -mx-5 -mb-5 p-3 rounded-b-2xl">
+                        <div v-if="item.specs && item.specs.length" class="pt-3 border-t border-slate-100 space-y-1.5 bg-slate-50/50 -mx-5 -mb-5 p-3 rounded-b-2xl mt-4">
                           <div
                             v-for="spec in item.specs"
                             :key="spec.label"
@@ -1955,8 +2378,9 @@ function scrollCanvasTop() {
 
               <!-- 9. PANDUAN & VIDEO INSTALASI (Matching EcoclipInstallation.vue) -->
               <section
+                id="canvas-section-instalasi"
                 @click="focusSection('video')"
-                class="w-full py-8 border-t border-slate-200/80 group cursor-pointer transition-all hover:ring-4 hover:ring-red-500/80 hover:ring-inset rounded-2xl relative p-4"
+                class="w-full py-8 scroll-mt-20 border-t border-slate-200/80 group cursor-pointer transition-all hover:ring-4 hover:ring-red-500/80 hover:ring-inset rounded-2xl relative p-4"
                 title="Klik untuk mengedit Video & Cara Pasang"
               >
                 <div class="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity z-20 pointer-events-none">
@@ -2019,7 +2443,7 @@ function scrollCanvasTop() {
                           <span>Penting untuk Diperhatikan</span>
                         </div>
                         <p class="text-[11px] leading-relaxed text-amber-700">
-                          Pastikan penggunaan sekrup dan fixing strap asli KENCANA untuk menjamin ketahanan terhadap kebocoran dan garansi produk.
+                          {{ getFields().installation_warning || 'Pastikan penggunaan sekrup dan fixing strap asli KENCANA untuk menjamin ketahanan terhadap kebocoran dan garansi produk.' }}
                         </p>
                       </div>
                     </div>
@@ -2043,19 +2467,24 @@ function scrollCanvasTop() {
 
               <div class="w-full py-12 px-6 text-center text-white space-y-3">
                 <span class="text-xs uppercase tracking-widest font-extrabold text-red-200">
-                  Membangun Negeri
+                  {{ getFields().prefooter_tagline || 'Membangun Negeri' }}
                 </span>
                 <h3 class="text-2xl sm:text-4xl font-black text-white tracking-tight">
-                  Bersama KENCANA
+                  {{ getFields().prefooter_heading || 'Bersama KENCANA' }}
                 </h3>
                 <p class="text-xs sm:text-sm text-red-100 max-w-lg mx-auto leading-relaxed">
                   Solusi konstruksi atap spandek, genteng metal, dan rangka baja ringan terbaik dan terpercaya di Indonesia.
                 </p>
                 <div class="pt-2 flex items-center justify-center gap-3">
-                  <span class="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-white text-red-700 text-xs font-bold shadow-md">
-                    <MessageCircle class="w-4 h-4" />
+                  <a
+                    :href="whatsappUrl"
+                    target="_blank"
+                    @click.stop
+                    class="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-white hover:bg-slate-50 text-red-700 text-xs font-bold shadow-md cursor-pointer transition"
+                  >
+                    <MessageCircle class="w-4 h-4 text-emerald-600" />
                     <span>Konsultasi Proyek Sekarang</span>
-                  </span>
+                  </a>
                 </div>
               </div>
             </section>
@@ -2115,6 +2544,86 @@ function scrollCanvasTop() {
       @close="showMediaModal = false"
       @insert="handleMediaInsert"
     />
+
+    <!-- Lightbox Modal: Gambar Teknis Spek Ecoclip Blueprint (Replicating TechnicalDrawingModal.vue) -->
+    <Teleport to="body">
+      <Transition
+        enter-active-class="transition duration-200 ease-out"
+        enter-from-class="opacity-0"
+        enter-to-class="opacity-100"
+        leave-active-class="transition duration-150 ease-in"
+        leave-from-class="opacity-100"
+        leave-to-class="opacity-0"
+      >
+        <div
+          v-if="isTechnicalDrawingOpen"
+          class="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/80 backdrop-blur-sm"
+          @click.self="closeTechnicalDrawing"
+        >
+          <!-- Modal Container -->
+          <div class="relative w-full max-w-5xl max-h-[92vh] bg-white rounded-2xl sm:rounded-3xl shadow-2xl overflow-hidden flex flex-col border border-slate-700/20 animate-in fade-in zoom-in-95 duration-200">
+            <!-- Header Bar -->
+            <div class="px-5 py-3.5 bg-slate-900 text-white flex items-center justify-between border-b border-slate-800">
+              <div class="flex items-center space-x-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-red-600"></span>
+                <h3 class="text-sm sm:text-base font-bold tracking-tight">
+                  Gambar Teknis Spek {{ form.name || 'Ecoclip (690 & 1000)' }} — KENCANA
+                </h3>
+              </div>
+
+              <!-- Controls -->
+              <div class="flex items-center space-x-2">
+                <button
+                  type="button"
+                  @click="toggleTechnicalDrawingZoom"
+                  class="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white transition-colors cursor-pointer"
+                  :title="isTechnicalDrawingZoomed ? 'Perkecil' : 'Perbesar'"
+                >
+                  <ZoomOut v-if="isTechnicalDrawingZoomed" :size="18" />
+                  <ZoomIn v-else :size="18" />
+                </button>
+
+                <a
+                  :href="technicalDrawingUrl"
+                  :download="technicalDrawingUrl.split('/').pop() || 'spesifikasi-teknis.png'"
+                  target="_blank"
+                  class="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white transition-colors cursor-pointer"
+                  title="Download Gambar"
+                >
+                  <Download :size="18" />
+                </a>
+
+                <button
+                  type="button"
+                  @click="closeTechnicalDrawing"
+                  class="p-2 rounded-lg bg-red-600/90 hover:bg-red-600 text-white transition-colors cursor-pointer"
+                  title="Tutup (Esc)"
+                >
+                  <X :size="18" />
+                </button>
+              </div>
+            </div>
+
+            <!-- Image Viewer Content -->
+            <div class="flex-1 overflow-auto p-4 sm:p-6 bg-slate-100 flex items-center justify-center">
+              <img
+                :src="technicalDrawingUrl"
+                :alt="form.name || 'Gambar Teknis Spesifikasi'"
+                class="h-auto transition-all duration-300 select-none"
+                :class="isTechnicalDrawingZoomed ? 'max-w-none w-[150%] cursor-zoom-out' : 'max-w-full max-h-[75vh] object-contain cursor-zoom-in'"
+                @click="toggleTechnicalDrawingZoom"
+              />
+            </div>
+
+            <!-- Footer Caption -->
+            <div class="px-5 py-2.5 bg-slate-900/90 text-slate-300 text-[11px] sm:text-xs flex items-center justify-between">
+              <span>PT Kencana Maju Bersama — Dokumen Teknis Resmi</span>
+              <span class="text-slate-400">Klik gambar untuk zoom</span>
+            </div>
+          </div>
+        </div>
+      </Transition>
+    </Teleport>
   </div>
 </template>
 
