@@ -1,112 +1,141 @@
 <script setup lang="ts">
 import { ref, computed, onMounted, onUnmounted } from 'vue'
+import { useEcoclipProduct } from '~/composables/useEcoclipProduct'
 import ProductHeroBanner from '~/components/product/ProductHeroBanner.vue'
-import ProductIntroSection from '~/components/product/ProductIntroSection.vue'
-import ProductTechnicalBanner from '~/components/product/ProductTechnicalBanner.vue'
+import EcoclipIntroSection from '~/components/product/ecoclip/EcoclipIntroSection.vue'
+import EcoclipTechnicalBanner from '~/components/product/ecoclip/EcoclipTechnicalBanner.vue'
 import ProductStickyNav from '~/components/product/ProductStickyNav.vue'
-import ProductSpecifications from '~/components/product/ProductSpecifications.vue'
-import ProductFeatures from '~/components/product/ProductFeatures.vue'
-import ProductAccessories from '~/components/product/ProductAccessories.vue'
-import ProductInstallationVideo from '~/components/product/ProductInstallationVideo.vue'
+import EcoclipSpecifications from '~/components/product/ecoclip/EcoclipSpecifications.vue'
+import EcoclipFeatures from '~/components/product/ecoclip/EcoclipFeatures.vue'
+import EcoclipTypes from '~/components/product/ecoclip/EcoclipTypes.vue'
+import EcoclipAccessories from '~/components/product/ecoclip/EcoclipAccessories.vue'
+import EcoclipInstallation from '~/components/product/ecoclip/EcoclipInstallation.vue'
 import TechnicalDrawingModal from '~/components/product/TechnicalDrawingModal.vue'
 
 definePageMeta({
   layout: false
 })
 
-const product = ref<any>(null)
-const isLoaded = ref(false)
+// Load official Ecoclip frontend defaults
+const {
+  productData: defData,
+  colorSwatches: defSwatches,
+  keyMetrics: defMetrics,
+  specDetails: defSpecs,
+  showcaseItems: defShowcase,
+  features: defFeatures,
+  typesList: defTypes,
+  accessories: defAccessories,
+  installationSteps: defSteps
+} = useEcoclipProduct()
 
-// Active nav tab & scroll navigation
-const activeNavSection = ref('Spesifikasi')
+// Incoming product data from Admin ProductEditor via postMessage
+const product = ref<any>(null)
 
 const p = computed(() => product.value || {})
 const f = computed(() => p.value.fields || {})
 const category = computed(() => p.value.category || {})
 
-// Dimensions & Specifications
+// Data bindings with robust fallbacks to actual frontend values
+const title = computed(() => p.value.name || defData.title)
+const categoryName = computed(() => category.value?.name ? category.value.name.toUpperCase() : defData.category)
+const parentCategory = computed(() => category.value?.name || defData.parentCategory)
+const heroBgImage = computed(() => p.value.hero_image || defData.heroBgImage)
+
+const introBadge = computed(() => {
+  if (f.value.intro_badge) return f.value.intro_badge
+  if (f.value.category_tag) return f.value.category_tag
+  if (category.value?.name) return `KENCANA ${category.value.name.toUpperCase()} SERIES`
+  return defData.introBadge
+})
+const introHeading = computed(() => f.value.intro_heading || p.value.tagline || defData.introHeading)
+const introDescription = computed(() => p.value.description || defData.introDescription)
+const sideImage = computed(() => p.value.thumbnail || f.value.spec_image || f.value.side_image || defData.sideImage)
+
+const showcaseItems = computed(() => {
+  if (Array.isArray(f.value.showcase_items) && f.value.showcase_items.length > 0) {
+    return f.value.showcase_items
+  }
+  return defShowcase
+})
+
+const technicalBannerText = computed(() => f.value.technical_banner_text || f.value.banner_text || defData.technicalBannerText)
+const technicalBannerBg = computed(() => f.value.banner_bg_image || heroBgImage.value)
+const technicalDrawingImage = computed(() => f.value.technical_image || f.value.technical_drawing || defData.technicalDrawingImage)
+const model3dUrl = computed(() => f.value.model3d_url || defData.model3dUrl)
+
 const keyMetrics = computed(() => {
-  return f.value.metrics || f.value.key_metrics || []
+  if (Array.isArray(f.value.metrics) && f.value.metrics.length > 0) {
+    return f.value.metrics
+  }
+  return defMetrics
 })
 
 const specDetails = computed(() => {
-  return f.value.specs || f.value.spec_details || []
+  if (Array.isArray(f.value.specs) && f.value.specs.length > 0) {
+    return f.value.specs
+  }
+  return defSpecs
 })
 
-const swatches = computed(() => {
-  return f.value.swatches || f.value.colors || []
+const colorSwatches = computed(() => {
+  if (Array.isArray(f.value.swatches) && f.value.swatches.length > 0) {
+    return f.value.swatches
+  }
+  return defSwatches
 })
 
-// Features with icons
 const features = computed(() => {
-  if (f.value.features && Array.isArray(f.value.features) && f.value.features.length > 0) {
+  if (Array.isArray(f.value.features) && f.value.features.length > 0) {
     return f.value.features
   }
-  if (f.value.advantages && Array.isArray(f.value.advantages) && f.value.advantages.length > 0) {
-    return f.value.advantages.map((adv: string, idx: number) => ({
-      id: `adv-${idx}`,
-      title: adv,
-      description: '',
-      icon: '/assets/img/icon-termite.png'
-    }))
+  return defFeatures
+})
+
+const typesList = computed(() => {
+  if (Array.isArray(f.value.variants) && f.value.variants.length > 0) {
+    return f.value.variants
   }
-  return []
+  return defTypes
 })
 
-// Accessories
 const accessories = computed(() => {
-  return f.value.accessories || []
+  if (Array.isArray(f.value.accessories) && f.value.accessories.length > 0) {
+    return f.value.accessories
+  }
+  return defAccessories
 })
 
-// Installation Video
-const videoUrl = computed(() => {
-  return f.value.video_url || f.value.installation_video_url || ''
-})
-
+const installationVideoUrl = computed(() => f.value.video_url || defData.installationVideoUrl)
 const installationSteps = computed(() => {
-  return f.value.installation_steps || f.value.steps || []
+  if (Array.isArray(f.value.installation_steps) && f.value.installation_steps.length > 0) {
+    return f.value.installation_steps
+  }
+  return defSteps
 })
 
-// Conditional section check
-const hasSpecs = computed(() => keyMetrics.value.length > 0 || specDetails.value.length > 0)
-const hasFeatures = computed(() => features.value.length > 0)
-const hasAccessories = computed(() => accessories.value.length > 0)
-const hasVideo = computed(() => !!videoUrl.value)
+// Navigation tabs
+const activeNavSection = ref('Spesifikasi')
+const navSections = [
+  { id: 'Spesifikasi', label: 'Spesifikasi' },
+  { id: 'Fitur&Keunggulan', label: 'Fitur & Keunggulan' },
+  { id: 'Tipe', label: 'Tipe' },
+  { id: 'Aksesoris&Penunjang', label: 'Aksesori & Penunjang' },
+  { id: 'Instalasi', label: 'Instalasi' }
+]
 
-// Dynamic navigation tabs based on available content blocks
-const navSections = computed(() => {
-  const sections = []
-  if (hasSpecs.value) sections.push({ id: 'Spesifikasi', label: 'Spesifikasi' })
-  if (hasFeatures.value) sections.push({ id: 'Fitur&Keunggulan', label: 'Fitur & Keunggulan' })
-  if (hasAccessories.value) sections.push({ id: 'Aksesoris&Penunjang', label: 'Aksesori & Penunjang' })
-  if (hasVideo.value) sections.push({ id: 'Instalasi', label: 'Instalasi' })
-  return sections
-})
-
-// Technical Drawing Lightbox
+// Lightbox modal state
 const isTechnicalDrawingOpen = ref(false)
-const technicalDrawingImage = computed(() => {
-  return f.value.technical_image || f.value.technical_drawing || '/assets/img/spekceiling.png'
-})
-
 function openTechnicalDrawing() {
   isTechnicalDrawingOpen.value = true
 }
-
 function closeTechnicalDrawing() {
   isTechnicalDrawingOpen.value = false
 }
 
-// WhatsApp CTA Link
-const waLink = computed(() => {
-  const num = p.value.whatsapp_number || '6281234567890'
-  const msg = encodeURIComponent(p.value.whatsapp_message || `Halo Kencana, saya ingin konsultasi mengenai ${p.value.name || 'produk'}`)
-  return `https://wa.me/${num}?text=${msg}`
-})
-
-// Simplified SEO Head for preview
+// Head configuration with model-viewer loader
 useHead({
-  title: computed(() => p.value.name ? `Preview: ${p.value.name}` : 'Product Preview'),
+  title: computed(() => `Preview: ${title.value} — KENCANA`),
   script: [
     {
       type: 'module',
@@ -115,104 +144,98 @@ useHead({
   ]
 })
 
-const messageHandler = (event: MessageEvent) => {
-  if (event.data?.type === 'product-preview-update') {
-    product.value = event.data.product
-    isLoaded.value = true
+// Listen to postMessage from Admin ProductEditor
+function handleMessage(event: MessageEvent) {
+  let data = event.data
+  if (typeof data === 'string') {
+    try {
+      data = JSON.parse(data)
+    } catch {
+      return
+    }
+  }
+  if (data?.type === 'product-preview-update' && data.product) {
+    product.value = data.product
   }
 }
 
 onMounted(() => {
-  window.addEventListener('message', messageHandler)
-  // Let parent know we are ready to receive data
+  window.addEventListener('message', handleMessage)
+  // Let parent editor know the preview frame is mounted and ready
   window.parent?.postMessage({ type: 'preview-ready' }, '*')
 })
 
 onUnmounted(() => {
-  window.removeEventListener('message', messageHandler)
+  window.removeEventListener('message', handleMessage)
 })
 </script>
 
 <template>
-  <div v-if="!isLoaded" class="min-h-screen flex items-center justify-center bg-slate-50">
-    <div class="text-center">
-      <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-red-600 mx-auto"></div>
-      <p class="mt-4 text-slate-500 font-medium">Memuat pratinjau produk...</p>
-    </div>
-  </div>
-
-  <div v-else class="min-h-screen bg-white text-slate-800 font-sans antialiased selection:bg-red-600 selection:text-white">
+  <div class="min-h-screen bg-white text-slate-800 font-sans antialiased selection:bg-red-600 selection:text-white">
     <!-- 1. Hero Banner with Category Breadcrumbs -->
     <ProductHeroBanner
-      :title="p.name"
-      :category="category?.name || 'PRODUK'"
-      :parent-category="category?.name || 'Produk'"
+      :title="title"
+      :category="categoryName"
+      :parent-category="parentCategory"
       :parent-category-url="`/produk?kategori=${category?.slug || ''}`"
-      :bg-image="p.hero_image || '/assets/img/ceil.png'"
+      :bg-image="heroBgImage"
     />
 
-    <!-- 2. Intro Section: Hook, Standing Mockup Visual & Showcase Cards -->
-    <ProductIntroSection
-      :tagline="p.tagline || ''"
-      :description="p.description || ''"
-      :category-tag="f.category_tag || (category?.name ? `KENCANA ${category.name.toUpperCase()} SERIES` : '')"
-      :product-image="p.thumbnail || f.product_image || '/assets/img/ceiling-standing-trimmed.png'"
-      :showcase-heading="f.showcase_heading || `Keunggulan Desain & Struktur ${p.name || ''}`"
-      :showcase-items="f.showcase_items || []"
-      :hide-showcase="f.hide_showcase === true"
+    <!-- 2. Intro Section: Heading, Description, Standing Sample & Clean HTML Feature Showcase -->
+    <EcoclipIntroSection
+      :badge="introBadge"
+      :heading="introHeading"
+      :description="introDescription"
+      :side-image="sideImage"
+      :showcase-items="showcaseItems"
     />
 
-    <!-- 3. Technical Banner / Quote Section -->
-    <ProductTechnicalBanner
-      v-if="f.banner_text || !f.hide_technical_banner"
-      :banner-text="f.banner_text || ''"
-      :technical-image="technicalDrawingImage"
-      :banner-bg-image="f.banner_bg_image || ''"
-      :cta-text="f.cta_text || 'Konsultasi Sekarang'"
-      :cta-url="waLink"
+    <!-- 3. Technical Banner: Tagline & Gambar Teknis Modal Button -->
+    <EcoclipTechnicalBanner
+      :banner-bg="technicalBannerBg"
+      :banner-text="technicalBannerText"
       @open-technical-drawing="openTechnicalDrawing"
     />
 
-    <!-- 4. Sticky Section Navigation Bar -->
+    <!-- 4. Sticky Red Navigation Pill Bar -->
     <ProductStickyNav
-      v-if="navSections.length > 0"
       :sections="navSections"
       v-model:active-section="activeNavSection"
     />
 
-    <!-- 5. Main Product Content Container -->
+    <!-- 5. Main Product Content Sections Container -->
     <main class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-12 sm:space-y-16">
       <!-- Unified Specifications & Features Card Box matching live site (radial-gradient) -->
       <div
-        v-if="hasSpecs || hasFeatures"
         class="w-full rounded-3xl sm:rounded-[32px] border border-slate-200/70 p-6 sm:p-10 lg:p-14 shadow-xs transition-all"
         style="background: radial-gradient(ellipse at center, #FFFFFF 40%, #F0F0F0 100%);"
       >
-        <!-- Spesifikasi, 4 Metrik & Color Swatches -->
-        <ProductSpecifications
-          v-if="hasSpecs"
+        <EcoclipSpecifications
           :metrics="keyMetrics"
           :spec-details="specDetails"
-          :swatches="swatches"
+          :model3d-url="model3dUrl"
+          :swatches="colorSwatches"
         />
 
-        <!-- Fitur & Keunggulan dengan Autentik Icons -->
-        <ProductFeatures
-          v-if="hasFeatures"
+        <!-- Fitur & Keunggulan: Pure HTML Cards with Lucide Icons -->
+        <EcoclipFeatures
           :features="features"
         />
       </div>
 
-      <!-- Aksesoris & Penunjang -->
-      <ProductAccessories
-        v-if="hasAccessories"
+      <!-- Tipe: Ecoclip 690 & Ecoclip 1000 in Pure HTML Cards -->
+      <EcoclipTypes
+        :types="typesList"
+      />
+
+      <!-- Aksesoris & Penunjang: Pure HTML Cards with Clean Photos -->
+      <EcoclipAccessories
         :accessories="accessories"
       />
 
-      <!-- Video Panduan Instalasi & Langkah Pemasangan -->
-      <ProductInstallationVideo
-        v-if="hasVideo"
-        :video-url="videoUrl"
+      <!-- Video Panduan Instalasi -->
+      <EcoclipInstallation
+        :video-url="installationVideoUrl"
         :steps="installationSteps"
       />
 
@@ -226,7 +249,7 @@ onUnmounted(() => {
             target="_blank"
             class="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-bold text-white bg-red-600 hover:bg-red-700 shadow-md transition-all"
           >
-            <span>📄 Download Brosur {{ p.name }} (PDF)</span>
+            <span>📄 Download Brosur {{ title }} (PDF)</span>
           </a>
           <a
             v-if="p.spec_sheet_pdf"
@@ -240,8 +263,8 @@ onUnmounted(() => {
       </section>
     </main>
 
-    <!-- ========== PRE-FOOTER BANNER: MEMBANGUN NEGERI BERSAMA KENCANA ========== -->
-    <section class="w-full bg-[#C90000] overflow-hidden leading-none block mt-16">
+    <!-- 6. Prefooter Banner: Membangun Negeri Bersama KENCANA (Full-Width Edge-to-Edge) -->
+    <section class="w-full bg-[#C90000] overflow-hidden leading-none block">
       <img
         src="/assets/img/prefoot.png"
         alt="Membangun Negeri Bersama KENCANA"
@@ -250,11 +273,11 @@ onUnmounted(() => {
       />
     </section>
 
-    <!-- 7. Lightbox Modal: Gambar Teknis Spek -->
+    <!-- 7. Lightbox Modal: Gambar Teknis Spek Ecoclip Blueprint -->
     <TechnicalDrawingModal
       :is-open="isTechnicalDrawingOpen"
       :image-url="technicalDrawingImage"
-      :title="`Gambar Teknis Spesifikasi ${p.name || ''} — KENCANA`"
+      :title="`Gambar Teknis Spek ${title} — KENCANA`"
       @close="closeTechnicalDrawing"
     />
   </div>

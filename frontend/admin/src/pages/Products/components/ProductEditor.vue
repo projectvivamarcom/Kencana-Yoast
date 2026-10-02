@@ -521,10 +521,15 @@ function buildPreviewProduct() {
 // Send product data to iframe preview
 function syncPreview() {
   if (!previewIframeRef.value?.contentWindow) return
-  previewIframeRef.value.contentWindow.postMessage({
-    type: 'product-preview-update',
-    product: buildPreviewProduct()
-  }, '*')
+  try {
+    const raw = JSON.parse(JSON.stringify(buildPreviewProduct()))
+    previewIframeRef.value.contentWindow.postMessage({
+      type: 'product-preview-update',
+      product: raw
+    }, '*')
+  } catch (err) {
+    console.error('[ProductEditor] Error syncing preview:', err)
+  }
 }
 
 // Triggered when iframe finishes loading
