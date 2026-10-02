@@ -1,8 +1,9 @@
 <script setup lang="ts">
-import { ref, onMounted, nextTick } from 'vue'
+import { ref, computed, watch, onMounted, nextTick } from 'vue'
 import { Maximize2, RotateCcw } from 'lucide-vue-next'
 import type { EcoclipMetric, EcoclipSpecDetail } from '~/composables/useEcoclipProduct'
 import type { ColorSwatchItem } from '~/types/product'
+import { getZiniumColorSwatches } from '~/composables/useRoofingColors'
 
 const props = withDefaults(
   defineProps<{
@@ -21,53 +22,189 @@ const props = withDefaults(
 
 const modelViewerRef = ref<any>(null)
 const isModelLoaded = ref(false)
-const activeSwatch = ref<ColorSwatchItem | null>(props.swatches?.[6] || props.swatches?.[0] || null)
-const hoveredSwatch = ref<ColorSwatchItem | null>(null)
 
 interface ColorVariantData {
   factor: [number, number, number, number]
   roughness: number
   metallic: number
+  bgPattern?: string
+  maskImage?: string
+  hex?: string
 }
 
-// 7 Zinium Color configurations
-const colorConfig: Record<string, ColorVariantData> = {
+// Zinium color master configurations with verified public assets and 3D PBR factors
+const ZINIUM_COLOR_MAP: Record<string, ColorVariantData> = {
   'biru-bromo': {
     factor: [0.12, 0.28, 0.58, 1.0],
     roughness: 0.38,
-    metallic: 0.15
+    metallic: 0.15,
+    bgPattern: '/assets/roofing-walling/atap/swatch-clean-biru-bromo.png',
+    maskImage: '/assets/roofing-walling/atap/Mask-group-5-1-300x216.png',
+    hex: '#1A365D'
   },
   'hijau-borneo': {
     factor: [0.15, 0.45, 0.25, 1.0],
     roughness: 0.38,
-    metallic: 0.15
+    metallic: 0.15,
+    bgPattern: '/assets/roofing-walling/atap/swatch-clean-hijau-borneo.png',
+    maskImage: '/assets/roofing-walling/atap/Mask-group-4-3-300x216.png',
+    hex: '#22543D'
   },
   'merah-merapi': {
     factor: [0.55, 0.12, 0.12, 1.0],
     roughness: 0.38,
-    metallic: 0.15
+    metallic: 0.15,
+    bgPattern: '/assets/roofing-walling/atap/swatch-clean-merah-merapi.png',
+    maskImage: '/assets/roofing-walling/atap/Mask-group-2-5-300x216.png',
+    hex: '#B91C1C'
   },
   'merah-carita': {
     factor: [0.72, 0.15, 0.15, 1.0],
     roughness: 0.38,
-    metallic: 0.15
+    metallic: 0.15,
+    bgPattern: '/assets/roofing-walling/atap/swatch-clean-merah-carita.png',
+    maskImage: '/assets/roofing-walling/atap/Mask-group-1-7-300x216.png',
+    hex: '#9B2C2C'
+  },
+  'coklat-bengkalis': {
+    factor: [0.42, 0.26, 0.18, 1.0],
+    roughness: 0.42,
+    metallic: 0.15,
+    bgPattern: '/assets/roofing-walling/atap/swatch-clean-coklat-bengkalis.png',
+    maskImage: '/assets/roofing-walling/atap/Mask-group-1-8-300x216.png',
+    hex: '#744210'
   },
   'coklat-toraja': {
     factor: [0.42, 0.26, 0.18, 1.0],
     roughness: 0.42,
-    metallic: 0.15
+    metallic: 0.15,
+    bgPattern: '/assets/roofing-walling/atap/swatch-clean-coklat-bengkalis.png',
+    maskImage: '/assets/roofing-walling/atap/Mask-group-1-8-300x216.png',
+    hex: '#744210'
+  },
+  'hitam-rumbai': {
+    factor: [0.45, 0.45, 0.48, 1.0],
+    roughness: 0.35,
+    metallic: 0.3,
+    bgPattern: '/assets/roofing-walling/atap/swatch-clean-hitam-rumbai.png',
+    maskImage: '/assets/roofing-walling/atap/Mask-group-7-300x216.png',
+    hex: '#4A5568'
   },
   'abu-abu': {
     factor: [0.45, 0.45, 0.48, 1.0],
     roughness: 0.35,
-    metallic: 0.3
+    metallic: 0.3,
+    bgPattern: '/assets/roofing-walling/atap/swatch-clean-hitam-rumbai.png',
+    maskImage: '/assets/roofing-walling/atap/Mask-group-7-300x216.png',
+    hex: '#4A5568'
+  },
+  'abu-abu-kelabu': {
+    factor: [0.45, 0.45, 0.48, 1.0],
+    roughness: 0.35,
+    metallic: 0.3,
+    bgPattern: '/assets/roofing-walling/atap/swatch-clean-hitam-rumbai.png',
+    maskImage: '/assets/roofing-walling/atap/Mask-group-7-300x216.png',
+    hex: '#4A5568'
   },
   'netral-zinium': {
     factor: [0.85, 0.86, 0.88, 1.0],
     roughness: 0.3,
-    metallic: 0.7
+    metallic: 0.7,
+    bgPattern: '/assets/roofing-walling/atap/swatch-clean-netral-zinium.png',
+    maskImage: '/assets/roofing-walling/atap/Mask-group-1-5-300x216.png',
+    hex: '#CBD5E0'
+  },
+  'natural-zinium': {
+    factor: [0.85, 0.86, 0.88, 1.0],
+    roughness: 0.3,
+    metallic: 0.7,
+    bgPattern: '/assets/roofing-walling/atap/swatch-clean-netral-zinium.png',
+    maskImage: '/assets/roofing-walling/atap/Mask-group-1-5-300x216.png',
+    hex: '#CBD5E0'
+  },
+  'natural-zinium-silver': {
+    factor: [0.85, 0.86, 0.88, 1.0],
+    roughness: 0.3,
+    metallic: 0.7,
+    bgPattern: '/assets/roofing-walling/atap/swatch-clean-netral-zinium.png',
+    maskImage: '/assets/roofing-walling/atap/Mask-group-1-5-300x216.png',
+    hex: '#CBD5E0'
   }
 }
+
+const normalizeSlug = (str?: string) => {
+  if (!str) return ''
+  return str.toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+}
+
+const findColorConfig = (swatch: any): ColorVariantData | undefined => {
+  if (!swatch) return undefined
+  const idSlug = normalizeSlug(swatch.id)
+  if (idSlug && ZINIUM_COLOR_MAP[idSlug]) return ZINIUM_COLOR_MAP[idSlug]
+
+  const nameSlug = normalizeSlug(swatch.name)
+  if (nameSlug && ZINIUM_COLOR_MAP[nameSlug]) return ZINIUM_COLOR_MAP[nameSlug]
+
+  const codeSlug = normalizeSlug(swatch.code)
+  if (codeSlug && ZINIUM_COLOR_MAP[codeSlug]) return ZINIUM_COLOR_MAP[codeSlug]
+
+  for (const key of Object.keys(ZINIUM_COLOR_MAP)) {
+    if (nameSlug.includes(key) || key.includes(nameSlug)) {
+      return ZINIUM_COLOR_MAP[key]
+    }
+  }
+
+  return undefined
+}
+
+// Robust normalized swatches that guarantees every swatch has id, hex, and if available, bgPattern & maskImage
+const normalizedSwatches = computed<ColorSwatchItem[]>(() => {
+  const rawList = props.swatches && props.swatches.length > 0 ? props.swatches : getZiniumColorSwatches()
+  return rawList.map((s, idx) => {
+    const matched = findColorConfig(s)
+    const id = s.id || normalizeSlug(s.name) || `color-${idx}`
+    const bgPattern = s.bgPattern || matched?.bgPattern || ''
+    const maskImage = s.maskImage || matched?.maskImage || ''
+    const hex = s.hex || matched?.hex || '#CBD5E0'
+    return {
+      ...s,
+      id,
+      name: s.name || `Warna ${idx + 1}`,
+      bgPattern,
+      maskImage,
+      hex,
+      code: s.code || ''
+    }
+  })
+})
+
+const activeSwatch = ref<ColorSwatchItem | null>(null)
+const hoveredSwatch = ref<ColorSwatchItem | null>(null)
+
+// Sync activeSwatch when normalizedSwatches changes
+watch(
+  normalizedSwatches,
+  (swatches) => {
+    if (!swatches.length) {
+      activeSwatch.value = null
+      return
+    }
+    if (!activeSwatch.value) {
+      activeSwatch.value = swatches[6] || swatches[0]
+      if (isModelLoaded.value) {
+        applyColorToModel(activeSwatch.value)
+      }
+    } else {
+      const found = swatches.find((s) => s.id === activeSwatch.value?.id || s.name === activeSwatch.value?.name)
+      if (found) {
+        activeSwatch.value = found
+      } else {
+        activeSwatch.value = swatches[0]
+      }
+    }
+  },
+  { immediate: true }
+)
 
 const applyColorToModel = (swatch: ColorSwatchItem | null) => {
   if (!swatch) return
@@ -75,7 +212,8 @@ const applyColorToModel = (swatch: ColorSwatchItem | null) => {
   const mv = modelViewerRef.value
   if (!mv || !mv.model) return
 
-  const cfg = colorConfig[swatch.id] || { factor: [0.85, 0.86, 0.88, 1.0], roughness: 0.35, metallic: 0.6 }
+  const matched = findColorConfig(swatch)
+  const cfg = matched || { factor: [0.85, 0.86, 0.88, 1.0] as [number, number, number, number], roughness: 0.35, metallic: 0.6 }
 
   try {
     const materials = mv.model.materials || []
@@ -233,7 +371,7 @@ const resetCamera = () => {
         </div>
 
         <!-- 4. Interactive Color Swatches Row -->
-        <div v-if="swatches && swatches.length > 0" class="pt-1">
+        <div v-if="normalizedSwatches && normalizedSwatches.length > 0" class="pt-1">
           <div class="flex items-center gap-2.5 sm:gap-3 flex-wrap">
             <span class="text-xs font-bold text-slate-700 shrink-0">
               Warna
@@ -242,7 +380,7 @@ const resetCamera = () => {
             <!-- Rounded Pill Capsule holding the circular swatches -->
             <div class="inline-flex items-center gap-2 bg-slate-100/90 border border-slate-200/80 rounded-full px-3 py-1.5 shadow-inner">
               <div
-                v-for="swatch in swatches"
+                v-for="swatch in normalizedSwatches"
                 :key="swatch.id"
                 class="relative group"
                 @mouseenter="hoveredSwatch = swatch"
@@ -252,17 +390,20 @@ const resetCamera = () => {
                 <button
                   type="button"
                   class="w-5 h-5 sm:w-6 sm:h-6 rounded-full overflow-hidden transition-all duration-200 cursor-pointer relative shrink-0 focus:outline-none"
+                  :style="{ backgroundColor: swatch.hex || '#CBD5E0' }"
                   :class="[
-                    activeSwatch.id === swatch.id
+                    activeSwatch?.id === swatch.id
                       ? 'ring-2 ring-red-600 ring-offset-1 scale-110 shadow-sm border border-transparent'
                       : 'hover:scale-110 hover:shadow-xs border border-black/10'
                   ]"
                   :aria-label="`Pilih warna ${swatch.name}`"
                 >
                   <img
+                    v-if="swatch.bgPattern"
                     :src="swatch.bgPattern"
                     :alt="swatch.name"
                     class="w-full h-full object-cover"
+                    @error="($event.target as HTMLElement).style.display = 'none'"
                   />
                 </button>
 
@@ -271,12 +412,24 @@ const resetCamera = () => {
                   v-show="hoveredSwatch?.id === swatch.id"
                   class="absolute bottom-full left-1/2 -translate-x-1/2 mb-2.5 w-32 p-1.5 bg-white rounded-xl shadow-xl border border-slate-200/90 z-30 transition-all duration-150 pointer-events-none"
                 >
-                  <div class="w-full rounded-lg overflow-hidden bg-slate-50/80 flex items-center justify-center p-0.5">
+                  <div class="w-full rounded-lg overflow-hidden bg-slate-50/80 flex items-center justify-center p-0.5 min-h-[50px]">
                     <img
+                      v-if="swatch.maskImage"
                       :src="swatch.maskImage"
                       :alt="swatch.name"
                       class="w-full h-auto object-contain drop-shadow-2xs"
+                      @error="($event.target as HTMLElement).style.display = 'none'"
                     />
+                    <div
+                      v-else
+                      class="w-full h-12 rounded flex items-center justify-center text-xs font-bold text-white shadow-xs"
+                      :style="{ backgroundColor: swatch.hex || '#64748B' }"
+                    >
+                      {{ swatch.code || swatch.name }}
+                    </div>
+                  </div>
+                  <div class="mt-1 text-center font-bold text-[11px] text-slate-800 leading-tight">
+                    {{ swatch.name }}
                   </div>
                   <!-- Tooltip Arrow -->
                   <div class="absolute -bottom-1 left-1/2 -translate-x-1/2 w-2 h-2 bg-white rotate-45 border-b border-r border-slate-200"></div>
@@ -291,7 +444,7 @@ const resetCamera = () => {
               *Warna sesuai pemesanan
             </span>
             <span class="text-[11px] font-semibold text-slate-600 truncate max-w-[180px]">
-              {{ activeSwatch.name }}
+              {{ activeSwatch?.name || '' }}
             </span>
           </div>
         </div>

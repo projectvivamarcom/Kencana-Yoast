@@ -1,7 +1,8 @@
 <script setup lang="ts">
-import { ref, computed, onMounted, nextTick } from 'vue'
+import { ref, computed, watch, onMounted, nextTick } from 'vue'
 import type { CeilingMetric, CeilingSpecDetail } from '~/composables/useCeilingProduct'
 import type { ColorSwatchItem } from '~/types/product'
+import { getZiniumColorSwatches } from '~/composables/useRoofingColors'
 import { Maximize2, RotateCcw } from 'lucide-vue-next'
 
 const props = withDefaults(
@@ -139,12 +140,81 @@ const defaultSwatches: ColorSwatchItem[] = [
   }
 ]
 
-const displayedSwatches = computed(() => {
-  return props.swatches && props.swatches.length > 0 ? props.swatches : defaultSwatches
+const normalizeSlug = (str?: string) => {
+  if (!str) return ''
+  return str.toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+}
+
+const ziniumSwatches = getZiniumColorSwatches()
+
+const displayedSwatches = computed<ColorSwatchItem[]>(() => {
+  const raw = props.swatches && props.swatches.length > 0 ? props.swatches : defaultSwatches
+  return raw.map((s, idx) => {
+    let bgPattern = s.bgPattern || ''
+    let maskImage = s.maskImage || ''
+    let hex = s.hex || ''
+
+    if (!bgPattern || !maskImage) {
+      const sSlug = normalizeSlug(s.name || s.id || s.code)
+      // Check ceiling defaults
+      const foundCeiling = defaultSwatches.find((d) => normalizeSlug(d.name) === sSlug || d.id === s.id)
+      if (foundCeiling) {
+        if (!bgPattern) bgPattern = foundCeiling.bgPattern || ''
+        if (!maskImage) maskImage = foundCeiling.maskImage || ''
+        if (!hex) hex = foundCeiling.hex || ''
+      } else {
+        // Check Zinium swatches
+        const foundZinium = ziniumSwatches.find((z) => {
+          const zSlug = normalizeSlug(z.name)
+          const zId = normalizeSlug(z.id)
+          return zSlug === sSlug || zId === sSlug || sSlug.includes(zSlug) || zSlug.includes(sSlug)
+        })
+        if (foundZinium) {
+          if (!bgPattern) bgPattern = foundZinium.bgPattern || ''
+          if (!maskImage) maskImage = foundZinium.maskImage || ''
+          if (!hex) hex = foundZinium.hex || ''
+        }
+      }
+    }
+
+    return {
+      ...s,
+      id: s.id || normalizeSlug(s.name) || `swatch-${idx}`,
+      name: s.name || `Warna ${idx + 1}`,
+      bgPattern,
+      maskImage,
+      hex: hex || '#CBD5E0',
+      code: s.code || ''
+    }
+  })
 })
 
-const activeSwatch = ref<ColorSwatchItem>(displayedSwatches.value[1] || displayedSwatches.value[0])
+const activeSwatch = ref<ColorSwatchItem | null>(null)
 const hoveredSwatch = ref<ColorSwatchItem | null>(null)
+
+watch(
+  displayedSwatches,
+  (swatches) => {
+    if (!swatches.length) {
+      activeSwatch.value = null
+      return
+    }
+    if (!activeSwatch.value) {
+      activeSwatch.value = swatches[1] || swatches[0]
+      if (isModelLoaded.value) {
+        applyColorToModel(activeSwatch.value)
+      }
+    } else {
+      const found = swatches.find((s) => s.id === activeSwatch.value?.id || s.name === activeSwatch.value?.name)
+      if (found) {
+        activeSwatch.value = found
+      } else {
+        activeSwatch.value = swatches[0]
+      }
+    }
+  },
+  { immediate: true }
+)
 
 const applyColorToModel = (swatch: ColorSwatchItem) => {
   activeSwatch.value = swatch
@@ -358,6 +428,7 @@ onMounted(() => {
                 <button
                   type="button"
                   class="w-5 h-5 sm:w-6 sm:h-6 rounded-full overflow-hidden transition-all duration-200 cursor-pointer relative shrink-0 focus:outline-none"
+                  :style="{ backgroundColor: swatch.hex || '#CBD5E0' }"
                   :class="[
                     activeSwatch?.id === swatch.id
                       ? 'ring-2 ring-red-600 ring-offset-1 scale-110 shadow-sm border border-transparent'
@@ -366,9 +437,11 @@ onMounted(() => {
                   :aria-label="`Pilih warna ${swatch.name}`"
                 >
                   <img
+                    v-if="swatch.bgPattern"
                     :src="swatch.bgPattern"
                     :alt="swatch.name"
                     class="w-full h-full object-cover"
+                    @error="($event.target as HTMLElement).style.display = 'none'"
                   />
                 </button>
 
@@ -377,12 +450,24 @@ onMounted(() => {
                   v-show="hoveredSwatch?.id === swatch.id"
                   class="absolute bottom-full left-1/2 -translate-x-1/2 mb-2.5 w-32 p-1.5 bg-white rounded-xl shadow-xl border border-slate-200/90 z-30 transition-all duration-150 pointer-events-none"
                 >
-                  <div class="w-full rounded-lg overflow-hidden bg-slate-50/80 flex items-center justify-center p-0.5">
+                  <div class="w-full rounded-lg overflow-hidden bg-slate-50/80 flex items-center justify-center p-0.5 min-h-[50px]">
                     <img
+                      v-if="swatch.maskImage"
                       :src="swatch.maskImage"
                       :alt="swatch.name"
                       class="w-full h-auto object-contain drop-shadow-2xs"
+                      @error="($event.target as HTMLElement).style.display = 'none'"
                     />
+                    <div
+                      v-else
+                      class="w-full h-12 rounded flex items-center justify-center text-xs font-bold text-white shadow-xs"
+                      :style="{ backgroundColor: swatch.hex || '#64748B' }"
+                    >
+                      {{ swatch.code || swatch.name }}
+                    </div>
+                  </div>
+                  <div class="mt-1 text-center font-bold text-[11px] text-slate-800 leading-tight">
+                    {{ swatch.name }}
                   </div>
                   <!-- Tooltip Arrow -->
                   <div class="absolute -bottom-1 left-1/2 -translate-x-1/2 w-2 h-2 bg-white rotate-45 border-b border-r border-slate-200"></div>
@@ -397,7 +482,7 @@ onMounted(() => {
               *Warna sesuai pemesanan
             </span>
             <span class="text-[11px] font-semibold text-slate-600 truncate max-w-[180px]">
-              {{ activeSwatch?.name }}
+              {{ activeSwatch?.name || '' }}
             </span>
           </div>
         </div>
