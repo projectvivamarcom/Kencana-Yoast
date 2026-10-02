@@ -15,12 +15,13 @@ defineProps<{
     <!-- 1. Intro Section: Centered Product Visual & Professional Company Profile Typography -->
     <div class="max-w-[1246px] mx-auto px-4 sm:px-6 lg:px-8 pt-10 sm:pt-14 pb-12 sm:pb-16 text-center">
       <!-- Centered Standing Product Visual (Clean, Seamless, No Box/Shadow) -->
-      <div class="flex justify-center items-center mb-8 sm:mb-10">
+      <div v-if="sideImage" class="flex justify-center items-center mb-8 sm:mb-10">
         <img
           :src="sideImage"
-          :alt="`Produk ${heading} KENCANA`"
+          :alt="`Produk ${heading || 'KENCANA'} KENCANA`"
           class="w-auto h-[260px] sm:h-[360px] md:h-[440px] object-contain transition-transform duration-500 hover:scale-105"
           loading="lazy"
+          @error="(e: any) => { if (e?.target) e.target.style.display = 'none' }"
         />
       </div>
 

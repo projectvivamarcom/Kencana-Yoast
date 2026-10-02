@@ -17,7 +17,7 @@ definePageMeta({
   layout: false
 })
 
-// Load official Ecoclip frontend defaults
+// Load official Ecoclip and Template Presets
 const {
   productData: defData,
   colorSwatches: defSwatches,
@@ -30,12 +30,22 @@ const {
   installationSteps: defSteps
 } = useEcoclipProduct()
 
+const { getPreset } = useProductTemplatePresets()
+
 // Incoming product data from Admin ProductEditor via postMessage
 const product = ref<any>(null)
 
 const p = computed(() => product.value || {})
 const f = computed(() => p.value.fields || {})
 const category = computed(() => p.value.category || {})
+
+// Active template type
+const activeTemplate = computed<string>(() => {
+  return f.value.template_type || category.value?.template_type || 'roofing-visual'
+})
+
+// Current template preset based on active template
+const currentPreset = computed(() => getPreset(activeTemplate.value))
 
 // Active section for Elementor-like canvas selection
 const activeSectionId = ref<string>('hero')
@@ -74,11 +84,6 @@ const isEcoclip = computed(() => {
   return name.includes('ecoclip') || slug.includes('ecoclip')
 })
 
-// Active template type
-const activeTemplate = computed<string>(() => {
-  return f.value.template_type || category.value?.template_type || 'roofing-visual'
-})
-
 // Template visibility mapping matching Admin
 const isSectionVisible = (sec: string): boolean => {
   if (activeTemplate.value === 'structural-spec') {
@@ -93,53 +98,56 @@ const isSectionVisible = (sec: string): boolean => {
   return true
 }
 
-// Data bindings with robust fallbacks to actual frontend values
-const title = computed(() => p.value.name || (isEcoclip.value ? defData.title : 'Nama Produk'))
+// Data bindings with robust fallbacks to template presets (so new products have full materials)
+const title = computed(() => p.value.name || currentPreset.value.name)
 const categoryName = computed(() => category.value?.name ? category.value.name.toUpperCase() : (isEcoclip.value ? defData.category : 'PRODUK'))
-const parentCategory = computed(() => category.value?.name || (isEcoclip.value ? defData.parentCategory : 'Produk'))
-const heroBgImage = computed(() => p.value.hero_image || (isEcoclip.value ? defData.heroBgImage : '/assets/img/ceil.png'))
+const parentCategory = computed(() => category.value?.name || (isEcoclip.value ? defData.parentCategory : 'Produk KENCANA'))
+const heroBgImage = computed(() => p.value.hero_image || currentPreset.value.hero_image)
 
 const introBadge = computed(() => {
   if (f.value.intro_badge) return f.value.intro_badge
   if (f.value.category_tag) return f.value.category_tag
   if (category.value?.name) return `KENCANA ${category.value.name.toUpperCase()} SERIES`
-  return isEcoclip.value ? defData.introBadge : 'KENCANA SERIES'
+  return currentPreset.value.fields.intro_badge
 })
-const introHeading = computed(() => f.value.intro_heading || p.value.tagline || (isEcoclip.value ? defData.introHeading : ''))
-const introDescription = computed(() => p.value.description || (isEcoclip.value ? defData.introDescription : ''))
-const sideImage = computed(() => p.value.thumbnail || f.value.spec_image || f.value.side_image || (isEcoclip.value ? defData.sideImage : ''))
+const introHeading = computed(() => f.value.intro_heading || p.value.tagline || currentPreset.value.fields.intro_heading)
+const introDescription = computed(() => p.value.description || currentPreset.value.description)
+const sideImage = computed(() => p.value.thumbnail || f.value.spec_image || f.value.side_image || currentPreset.value.thumbnail)
 
 const showcaseItems = computed(() => {
   if (Array.isArray(f.value.showcase_items) && f.value.showcase_items.length > 0) {
     return f.value.showcase_items
   }
-  return isEcoclip.value ? defShowcase : []
+  return isEcoclip.value ? defShowcase : currentPreset.value.fields.showcase_items
 })
 
-const technicalBannerText = computed(() => f.value.technical_banner_text || f.value.banner_text || (isEcoclip.value ? defData.technicalBannerText : ''))
+const technicalBannerText = computed(() => f.value.technical_banner_text || f.value.banner_text || currentPreset.value.fields.technical_banner_text)
 const technicalBannerBg = computed(() => f.value.banner_bg_image || heroBgImage.value)
-const technicalDrawingImage = computed(() => f.value.technical_image || f.value.technical_drawing || (isEcoclip.value ? defData.technicalDrawingImage : ''))
-const model3dUrl = computed(() => f.value.model3d_url || (isEcoclip.value ? defData.model3dUrl : ''))
+const technicalDrawingImage = computed(() => f.value.technical_image || f.value.technical_drawing || currentPreset.value.fields.technical_image)
+const model3dUrl = computed(() => f.value.model3d_url || currentPreset.value.fields.model3d_url || '')
 
 const keyMetrics = computed(() => {
   if (Array.isArray(f.value.metrics) && f.value.metrics.length > 0) {
     return f.value.metrics
   }
-  return isEcoclip.value ? defMetrics : []
+  return isEcoclip.value ? defMetrics : currentPreset.value.fields.metrics
 })
 
 const specDetails = computed(() => {
   if (Array.isArray(f.value.specs) && f.value.specs.length > 0) {
     return f.value.specs
   }
-  return isEcoclip.value ? defSpecs : []
+  return isEcoclip.value ? defSpecs : currentPreset.value.fields.specs
 })
 
 const colorSwatches = computed(() => {
   if (Array.isArray(f.value.swatches) && f.value.swatches.length > 0) {
     return f.value.swatches
   }
-  return isEcoclip.value ? defSwatches : []
+  if (Array.isArray(f.value.colors) && f.value.colors.length > 0) {
+    return f.value.colors
+  }
+  return defSwatches.length > 0 ? defSwatches : currentPreset.value.fields.colors
 })
 
 const features = computed(() => {
@@ -154,32 +162,32 @@ const features = computed(() => {
       icon: 'ShieldCheck'
     }))
   }
-  return isEcoclip.value ? defFeatures : []
+  return isEcoclip.value ? defFeatures : currentPreset.value.fields.features
 })
 
 const typesList = computed(() => {
   if (Array.isArray(f.value.variants) && f.value.variants.length > 0) {
     return f.value.variants
   }
-  return isEcoclip.value ? defTypes : []
+  return isEcoclip.value ? defTypes : currentPreset.value.fields.variants
 })
 
 const accessories = computed(() => {
   if (Array.isArray(f.value.accessories) && f.value.accessories.length > 0) {
     return f.value.accessories
   }
-  return isEcoclip.value ? defAccessories : []
+  return isEcoclip.value ? defAccessories : currentPreset.value.fields.accessories
 })
 
 const installationVideoUrl = computed(() => {
   if (f.value.video_url) return f.value.video_url
-  return isEcoclip.value ? defData.installationVideoUrl : ''
+  return currentPreset.value.fields.video_url
 })
 const installationSteps = computed(() => {
   if (Array.isArray(f.value.installation_steps) && f.value.installation_steps.length > 0) {
     return f.value.installation_steps
   }
-  return isEcoclip.value ? defSteps : []
+  return isEcoclip.value ? defSteps : currentPreset.value.fields.installation_steps
 })
 
 // Presence flags for conditional section rendering

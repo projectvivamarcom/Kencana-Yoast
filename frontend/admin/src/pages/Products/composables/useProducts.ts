@@ -1,6 +1,7 @@
 import { ref, computed } from 'vue'
 import { productService, productCategoryService } from '../services/product.service'
-import type { Product, ProductCategory, ProductForm, ProductStatus } from '../types/product.types'
+import type { Product, ProductCategory, ProductForm, ProductStatus, TemplateType } from '../types/product.types'
+import { getTemplatePreset } from '../utils/templatePresets'
 
 export function useProducts() {
   const products = ref<Product[]>([])
@@ -115,40 +116,46 @@ export function useProducts() {
       ? categories.value.find(c => c.id === selectedCategoryId.value)
       : categories.value[0]) ?? null
 
-    const f = emptyForm()
-    if (defaultCat) {
-      f.product_category_id = defaultCat.id
-      f.fields = {
-        template_type: defaultCat.template_type
-      }
-    }
-    form.value = f
+    const templateType = (defaultCat?.template_type || 'roofing-visual') as TemplateType
+    form.value = getTemplatePreset(templateType, defaultCat?.id ?? null, defaultCat?.name)
     isModalOpen.value = true
   }
 
   function openEdit(product: Product) {
     editingProduct.value = product
     const cat = categories.value.find(c => c.id === product.product_category_id)
+    const templateType = (product.fields?.template_type || cat?.template_type || 'roofing-visual') as TemplateType
+    const preset = getTemplatePreset(templateType, product.product_category_id, cat?.name)
+
     const existingFields = { ...(product.fields ?? {}) }
-    if (!existingFields.template_type && cat?.template_type) {
-      existingFields.template_type = cat.template_type
+    if (!existingFields.template_type) {
+      existingFields.template_type = templateType
     }
+
+    // Merge any missing arrays or default texts from preset so editor & canvas are 100% filled
+    for (const key of Object.keys(preset.fields) as (keyof typeof preset.fields)[]) {
+      const val = existingFields[key]
+      if (val === undefined || val === null || (Array.isArray(val) && val.length === 0) || val === '') {
+        existingFields[key] = preset.fields[key]
+      }
+    }
+
     form.value = {
       product_category_id: product.product_category_id,
-      name: product.name,
-      slug: product.slug,
-      tagline: product.tagline ?? '',
-      description: product.description ?? '',
-      hero_image: product.hero_image ?? '',
-      thumbnail: product.thumbnail ?? '',
+      name: product.name || preset.name,
+      slug: product.slug || preset.slug,
+      tagline: product.tagline || preset.tagline,
+      description: product.description || preset.description,
+      hero_image: product.hero_image || preset.hero_image,
+      thumbnail: product.thumbnail || preset.thumbnail,
       fields: existingFields,
-      brochure_pdf: product.brochure_pdf ?? '',
-      spec_sheet_pdf: product.spec_sheet_pdf ?? '',
-      seo_title: product.seo_title ?? '',
-      meta_description: product.meta_description ?? '',
-      og_image: product.og_image ?? '',
-      whatsapp_number: product.whatsapp_number ?? '',
-      whatsapp_message: product.whatsapp_message ?? '',
+      brochure_pdf: product.brochure_pdf || preset.brochure_pdf,
+      spec_sheet_pdf: product.spec_sheet_pdf || preset.spec_sheet_pdf,
+      seo_title: product.seo_title || preset.seo_title,
+      meta_description: product.meta_description || preset.meta_description,
+      og_image: product.og_image || preset.og_image,
+      whatsapp_number: product.whatsapp_number || preset.whatsapp_number,
+      whatsapp_message: product.whatsapp_message || preset.whatsapp_message,
       status: product.status,
       sort_order: product.sort_order
     }

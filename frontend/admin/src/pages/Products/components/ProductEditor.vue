@@ -14,6 +14,7 @@ import {
 } from 'lucide-vue-next'
 import type { Product, ProductCategory, ProductForm, TemplateType } from '../types/product.types'
 import { TEMPLATE_OPTIONS } from '../types/product.types'
+import { TEMPLATE_PRESETS, getTemplatePreset } from '../utils/templatePresets'
 import MediaModal from '@/pages/Posts/components/MediaModal.vue'
 import type { MediaItem } from '@/pages/Media/types/media.types'
 
@@ -108,15 +109,23 @@ function focusSection(sec: SectionKey, targetField?: string) {
 // Atomically change category and template_type together
 function onCategoryChange(catId: number | null) {
   const cat = props.categories.find(c => c.id === catId)
-  const newFields = { ...getFields() }
-  if (cat && cat.template_type) {
-    newFields.template_type = cat.template_type
+  const templateType = (cat && cat.template_type) ? cat.template_type : activeTemplate.value
+
+  if (!isEdit.value) {
+    // When creating a new product: prefill with complete template preset for this category
+    const preset = getTemplatePreset(templateType, catId, cat?.name)
+    emit('update:form', preset)
+  } else {
+    const newFields = { ...getFields() }
+    if (templateType) {
+      newFields.template_type = templateType
+    }
+    emit('update:form', {
+      ...props.form,
+      product_category_id: catId,
+      fields: newFields
+    })
   }
-  emit('update:form', {
-    ...props.form,
-    product_category_id: catId,
-    fields: newFields
-  })
 }
 
 // Media Modal Management
@@ -189,6 +198,21 @@ const activeTemplate = computed<TemplateType>({
   }
 })
 
+// Current template preset based on active template
+const activePreset = computed(() => {
+  return TEMPLATE_PRESETS[activeTemplate.value] || TEMPLATE_PRESETS['roofing-visual']
+})
+
+function applyTemplatePreset() {
+  const preset = getTemplatePreset(activeTemplate.value, props.form.product_category_id, selectedCategory.value?.name)
+  emit('update:form', {
+    ...preset,
+    name: props.form.name || preset.name,
+    slug: props.form.slug || preset.slug,
+    status: props.form.status || 'active'
+  })
+}
+
 // Template-specific section visibility map (Step 10, 11, 13)
 const TEMPLATE_SECTION_MAP: Record<TemplateType, SectionKey[]> = {
   'roofing-visual': ['basic', 'hero', 'intro', 'showcase', 'tech_banner', 'specs', 'features', 'variants', 'accessories', 'video', 'cta_seo'],
@@ -230,16 +254,10 @@ const isEcoclip = computed(() => {
 })
 
 // 1. 4-Metrics Bar
-const defaultMetrics = [
-  { label: 'Lebar Efektif', value: '690 mm & 1000 mm' },
-  { label: 'Tinggi Gelombang', value: '37 mm' },
-  { label: 'Ketebalan', value: '0.30 - 0.50 mm' },
-  { label: 'Panjang', value: 'Sesuai pesanan, di atas 14 m bisa ROS' }
-]
 const metrics = computed(() => {
   const m = getFields().metrics
   if (Array.isArray(m) && m.length > 0) return m
-  return isEcoclip.value ? defaultMetrics : []
+  return activePreset.value.fields.metrics
 })
 function addMetric() {
   const list = [...metrics.value, { label: 'Spesifikasi', value: '-' }]
@@ -254,19 +272,10 @@ function removeMetric(idx: number) {
 }
 
 // 2. Specifications Table
-const defaultSpecs = [
-  { label: 'Nama Produk', value: 'Ecoclip (1000 & 690)' },
-  { label: 'Lebar Efektif Ecoclip 1000', value: '1000 mm' },
-  { label: 'Lebar Efektif Ecoclip 690', value: '690 mm' },
-  { label: 'Tinggi Gelombang', value: '37 mm' },
-  { label: 'Ketebalan', value: '0.30 - 0.50 mm' },
-  { label: 'Tipe', value: 'Boltless' },
-  { label: 'Panjang', value: 'Sesuai pesanan, di atas 14 m bisa ROS' }
-]
 const specs = computed(() => {
   const s = getFields().specs || getFields().spec_details
   if (Array.isArray(s) && s.length > 0) return s
-  return isEcoclip.value ? defaultSpecs : []
+  return activePreset.value.fields.specs
 })
 function addSpec() {
   const list = [...specs.value, { label: 'Parameter', value: '-' }]
@@ -281,18 +290,10 @@ function removeSpec(idx: number) {
 }
 
 // 3. Color Swatches (Official Zinium Colors)
-const defaultColors = [
-  { name: 'Biru Bromo', hex: '#1A365D', code: 'BB-01' },
-  { name: 'Merah Carita', hex: '#9B2C2C', code: 'MC-02' },
-  { name: 'Hijau Borneo', hex: '#22543D', code: 'HB-03' },
-  { name: 'Coklat Toraja', hex: '#744210', code: 'CT-04' },
-  { name: 'Abu-abu Kelabu', hex: '#4A5568', code: 'AK-05' },
-  { name: 'Natural Zinium', hex: '#CBD5E0', code: 'NZ-06' }
-]
 const colors = computed(() => {
   const c = getFields().colors || getFields().swatches
   if (Array.isArray(c) && c.length > 0) return c
-  return isEcoclip.value ? defaultColors : []
+  return activePreset.value.fields.colors
 })
 function addColor() {
   const list = [...colors.value, { name: 'Warna Baru', hex: '#E31E24', code: 'KMB-01' }]
@@ -315,33 +316,10 @@ watch(colors, (newColors) => {
 }, { immediate: true })
 
 // 4. Feature Showcase Items (The 3 Highlight Cards in EcoclipIntroSection)
-const defaultShowcaseItems = [
-  {
-    id: 'boltless-overlapping',
-    badge: 'Sistem Overlapping Presisi',
-    title: 'Tidak Mengalami Pelubangan Sekrup Luar (Boltless)',
-    description: 'Lembaran atap dipasang tanpa pelubangan sekrup terbuka, mengeliminasi risiko kebocoran dan memberikan tampilan permukaan atap yang bersih, mulus, dan mewah.',
-    image: '/assets/roofing-walling/atap/ecoclip.png'
-  },
-  {
-    id: 'fixing-strap-wind',
-    badge: 'Tahan Beban Angin Kuat',
-    title: 'Sistem Penjepitan Fixing Strap Baja High Tensile',
-    description: 'Klip pengunci concealed fixing menahan lembaran atap secara menyeluruh dan seragam, teruji kokoh menghadapi gaya hisap angin kencang.',
-    image: '/assets/roofing-walling/atap/ecoclip-fixing-strap-clean.png'
-  },
-  {
-    id: 'low-slope-efficiency',
-    badge: 'Drainase Optimal',
-    title: 'Kapasitas Aliran Air Hujan Tinggi',
-    description: 'Ketinggian rusuk 37 mm mengalirkan debit air hujan deras secara cepat dan lancar tanpa resiko luapan, ideal untuk bangunan berbentang panjang.',
-    image: '/assets/roofing-walling/atap/Detail-Produk-Ecoclip-1.png'
-  }
-]
 const showcaseItems = computed(() => {
   const items = getFields().showcase_items
   if (Array.isArray(items) && items.length > 0) return items
-  return isEcoclip.value ? defaultShowcaseItems : []
+  return activePreset.value.fields.showcase_items
 })
 function updateShowcaseItem(idx: number, prop: string, val: string) {
   const list = showcaseItems.value.map((item: any, i: number) => i === idx ? { ...item, [prop]: val } : item)
@@ -349,15 +327,6 @@ function updateShowcaseItem(idx: number, prop: string, val: string) {
 }
 
 // 5. Features / Keunggulan
-const defaultFeatures = [
-  { id: 'f1', icon: 'ShieldCheck', title: 'Tidak Mengalami Pelubangan (Boltless)', description: 'Lembaran atap tidak mengalami pelubangan baut luar sehingga 100% bebas bocor.' },
-  { id: 'f2', icon: 'Layers', title: 'Profil Pengunci Interlocking', description: 'Terdapat profil pengunci pada bibir overlapping yang mengait rapat secara presisi.' },
-  { id: 'f3', icon: 'EyeOff', title: 'Pengikat Tersembunyi', description: 'Sistem pengikat yang tersembunyi di bawah profil aman dari paparan cuaca.' },
-  { id: 'f4', icon: 'Droplets', title: 'Tahan Bocor & Air Menggenang', description: 'Ketahanan tinggi terhadap hujan deras dan tempias angin badai tropis.' },
-  { id: 'f5', icon: 'Truck', title: 'Fasilitas Roll On Site (ROS)', description: 'Panjang >14 M dapat diproduksi langsung di area proyek tanpa sambungan memanjang.' },
-  { id: 'f6', icon: 'Wind', title: 'Menahan Beban Angin Kuat', description: 'Sistem fixing strap menahan lembaran secara menyeluruh, teruji aman terhadap angin badai.' },
-  { id: 'f7', icon: 'Coins', title: 'Mengurangi Biaya Perawatan', description: 'Bebas dari risiko sekrup luar yang berkarat, hemat biaya perbaikan jangka panjang.' }
-]
 const features = computed(() => {
   const f = getFields().features
   if (Array.isArray(f) && f.length > 0) return f
@@ -370,7 +339,7 @@ const features = computed(() => {
       description: ''
     }))
   }
-  return isEcoclip.value ? defaultFeatures : []
+  return activePreset.value.fields.features
 })
 const POPULAR_ICONS = [
   'ShieldCheck', 'Layers', 'EyeOff', 'Droplets', 'Truck', 'Wind', 'Coins', 'CheckCircle2', 'Clock', 'Wrench', 'Hammer', 'Flame', 'Home', 'Award'
@@ -395,14 +364,10 @@ function removeFeature(idx: number) {
 }
 
 // 6. Variants / Pilihan Profil
-const defaultVariants = [
-  { name: 'Ecoclip 690', code: 'ECOCLIP-690', lebar_efektif: '690 mm', tinggi_gelombang: '37 mm', aplikasi: 'Atap bentang lebar, bangunan industri, pabrik, dan kanopi komersial dengan kemiringan sangat landai.', image: '/assets/roofing-walling/atap/prod-ecoclip.png' },
-  { name: 'Ecoclip 1000', code: 'ECOCLIP-1000', lebar_efektif: '1000 mm (1 Meter)', tinggi_gelombang: '37 mm', aplikasi: 'Gudang logistik dan pabrik manufaktur skala besar dengan kecepatan pemasangan dan produktivitas tinggi.', image: '/assets/roofing-walling/atap/prod-ecoclip.png' }
-]
 const variants = computed(() => {
   const v = getFields().variants
   if (Array.isArray(v) && v.length > 0) return v
-  return isEcoclip.value ? defaultVariants : []
+  return activePreset.value.fields.variants
 })
 function addVariant() {
   const list = [...variants.value, { name: 'Varian Profil Baru', code: 'VARIAN-NEW', lebar_efektif: '1000 mm', tinggi_gelombang: '37 mm', aplikasi: 'Aplikasi bangunan...', image: '' }]
@@ -417,60 +382,10 @@ function removeVariant(idx: number) {
 }
 
 // 7. Accessories
-const defaultAccessories = [
-  {
-    name: 'Fixing Strap',
-    subtitle: 'Sistem Penjepitan Baja High Tensile',
-    image: '/assets/roofing-walling/atap/ecoclip-fixing-strap-clean.png',
-    badge: 'Baja High Tensile',
-    description: 'Sistem penjepitan dari bahan baja High Tensile memberikan ketahanan tinggi terhadap kebocoran dan beban angin yang kuat.',
-    specs: [
-      { label: 'Bahan', value: 'Baja High Tensile Zinium' },
-      { label: 'Tipe', value: 'Concealed Fixing Bracket' },
-      { label: 'Fungsi', value: 'Klip pengunci tanpa melubangi atap' }
-    ]
-  },
-  {
-    name: 'Drilling Screw',
-    subtitle: 'Self Drilling Screw (SDS) / Sekrup TEK',
-    image: '/assets/roofing-walling/atap/ecoclip-drilling-screw-clean.png',
-    badge: 'Self Drilling Screw',
-    description: 'Self Drilling Screw (SDS) mirip dengan sekrup lembaran logam, tetapi dengan ujung model mata bor yang mengebor sendiri.',
-    specs: [
-      { label: 'Ukuran', value: '8x13 | 12x20 | 12x45 | 12x50' },
-      { label: 'Ujung', value: 'Mata Bor Self-Drilling' },
-      { label: 'Lapisan', value: 'Ruspert Anti Karat ber-Ring EPDM' }
-    ]
-  },
-  {
-    name: 'Baut Waferhead',
-    subtitle: 'Baut Kepala Datar Flange Lebar',
-    image: '/assets/roofing-walling/atap/ecoclip-baut-waferhead-clean.png',
-    badge: 'Kepala Datar Lebar',
-    description: 'Baut yang memiliki kepala datar dengan permukaan melebar untuk mengencangkan lembaran logam dan rangka.',
-    specs: [
-      { label: 'Ukuran', value: '10 x 35 | 10 x 22 | 10 x 16' },
-      { label: 'Kepala', value: 'Wafer Head / Flange Lebar' },
-      { label: 'Aplikasi', value: 'Pengikatan klip strap ke gording' }
-    ]
-  },
-  {
-    name: 'Nok Standar C-Ridge & Flashing',
-    subtitle: 'Bubungan & Flashing Tepi Zinium',
-    image: '/assets/roofing-walling/atap/Group-48096589.png',
-    badge: 'Zinium Steel Ridge',
-    description: 'Penutup nok bubungan puncak dan penutup sudut tepi dinding yang presisi serta menjamin kerapatan terhadap tempias hujan.',
-    specs: [
-      { label: 'Bahan', value: 'Baja Lapis Zinium SNI 4096:2007' },
-      { label: 'Profil', value: 'C-Ridge / Flashing Sudut Tepi' },
-      { label: 'Panjang', value: 'Custom Sesuai Kebutuhan Proyek' }
-    ]
-  }
-]
 const accessories = computed(() => {
   const a = getFields().accessories
   if (Array.isArray(a) && a.length > 0) return a
-  return isEcoclip.value ? defaultAccessories : []
+  return activePreset.value.fields.accessories
 })
 function addAccessory() {
   const list = [
@@ -514,16 +429,10 @@ function removeAccessorySpec(aIdx: number, sIdx: number) {
 }
 
 // 8. Installation Steps
-const defaultSteps = [
-  'Ukur dan tandai jarak penempatan klip fixing strap pada gording sesuai modul 690 mm atau 1000 mm.',
-  'Kencangkan fixing strap ke rangka gording menggunakan Baut Waferhead atau Drilling Screw SDS.',
-  'Kaitkan rusuk pertama lembaran Ecoclip pada klip hingga terdengar bunyi klik interlocking rapat dan kencang.',
-  'Gunakan alat penekan (crimping tool) pada sambungan overlap untuk memastikan penguncian sempurna di sepanjang bentang atap.'
-]
 const steps = computed(() => {
   const st = getFields().installation_steps
   if (Array.isArray(st) && st.length > 0) return st
-  return isEcoclip.value ? defaultSteps : []
+  return activePreset.value.fields.installation_steps
 })
 function addStep() {
   const list = [...steps.value, 'Instruksi langkah pemasangan...']
@@ -568,12 +477,12 @@ function buildPreviewProduct() {
   const cat = selectedCategory.value
   return {
     id: props.product?.id || null,
-    name: props.form.name,
-    slug: props.form.slug,
-    tagline: props.form.tagline,
-    description: props.form.description,
-    hero_image: props.form.hero_image,
-    thumbnail: props.form.thumbnail,
+    name: props.form.name || activePreset.value.name,
+    slug: props.form.slug || activePreset.value.slug,
+    tagline: props.form.tagline || activePreset.value.tagline,
+    description: props.form.description || activePreset.value.description,
+    hero_image: props.form.hero_image || activePreset.value.hero_image,
+    thumbnail: props.form.thumbnail || activePreset.value.thumbnail,
     fields: {
       ...props.form.fields,
       metrics: metrics.value,
@@ -587,14 +496,14 @@ function buildPreviewProduct() {
       installation_steps: steps.value,
       template_type: activeTemplate.value
     },
-    brochure_pdf: props.form.brochure_pdf,
-    spec_sheet_pdf: props.form.spec_sheet_pdf,
-    whatsapp_number: props.form.whatsapp_number,
-    whatsapp_message: props.form.whatsapp_message,
-    seo_title: props.form.seo_title,
-    meta_description: props.form.meta_description,
-    og_image: props.form.og_image,
-    status: props.form.status,
+    brochure_pdf: props.form.brochure_pdf || activePreset.value.brochure_pdf,
+    spec_sheet_pdf: props.form.spec_sheet_pdf || activePreset.value.spec_sheet_pdf,
+    whatsapp_number: props.form.whatsapp_number || activePreset.value.whatsapp_number,
+    whatsapp_message: props.form.whatsapp_message || activePreset.value.whatsapp_message,
+    seo_title: props.form.seo_title || activePreset.value.seo_title,
+    meta_description: props.form.meta_description || activePreset.value.meta_description,
+    og_image: props.form.og_image || activePreset.value.hero_image,
+    status: props.form.status || 'active',
     category: cat ? { id: cat.id, name: cat.name, slug: cat.slug, template_type: cat.template_type } : null
   }
 }
@@ -604,19 +513,31 @@ function handleSave() {
   const currentFields = { ...getFields() }
   currentFields.template_type = activeTemplate.value
 
-  if (isEcoclip.value) {
-    if (!currentFields.metrics || currentFields.metrics.length === 0) currentFields.metrics = metrics.value
-    if (!currentFields.specs || currentFields.specs.length === 0) currentFields.specs = specs.value
-    if (!currentFields.colors || currentFields.colors.length === 0) currentFields.colors = colors.value
-    if (!currentFields.showcase_items || currentFields.showcase_items.length === 0) currentFields.showcase_items = showcaseItems.value
-    if (!currentFields.features || currentFields.features.length === 0) currentFields.features = features.value
-    if (!currentFields.variants || currentFields.variants.length === 0) currentFields.variants = variants.value
-    if (!currentFields.accessories || currentFields.accessories.length === 0) currentFields.accessories = accessories.value
-    if (!currentFields.installation_steps || currentFields.installation_steps.length === 0) currentFields.installation_steps = steps.value
-  }
+  if (!currentFields.metrics || currentFields.metrics.length === 0) currentFields.metrics = metrics.value
+  if (!currentFields.specs || currentFields.specs.length === 0) currentFields.specs = specs.value
+  if (!currentFields.colors || currentFields.colors.length === 0) currentFields.colors = colors.value
+  if (!currentFields.showcase_items || currentFields.showcase_items.length === 0) currentFields.showcase_items = showcaseItems.value
+  if (!currentFields.features || currentFields.features.length === 0) currentFields.features = features.value
+  if (!currentFields.variants || currentFields.variants.length === 0) currentFields.variants = variants.value
+  if (!currentFields.accessories || currentFields.accessories.length === 0) currentFields.accessories = accessories.value
+  if (!currentFields.installation_steps || currentFields.installation_steps.length === 0) currentFields.installation_steps = steps.value
+
+  if (!currentFields.intro_badge) currentFields.intro_badge = activePreset.value.fields.intro_badge
+  if (!currentFields.intro_heading) currentFields.intro_heading = activePreset.value.fields.intro_heading
+  if (!currentFields.technical_banner_text) currentFields.technical_banner_text = activePreset.value.fields.technical_banner_text
+  if (!currentFields.technical_image) currentFields.technical_image = activePreset.value.fields.technical_image
+  if (!currentFields.video_url) currentFields.video_url = activePreset.value.fields.video_url
+  if (!currentFields.installation_warning) currentFields.installation_warning = activePreset.value.fields.installation_warning
+  if (!currentFields.prefooter_tagline) currentFields.prefooter_tagline = activePreset.value.fields.prefooter_tagline
+  if (!currentFields.prefooter_heading) currentFields.prefooter_heading = activePreset.value.fields.prefooter_heading
 
   emit('update:form', {
     ...props.form,
+    name: props.form.name || activePreset.value.name,
+    tagline: props.form.tagline || activePreset.value.tagline,
+    description: props.form.description || activePreset.value.description,
+    hero_image: props.form.hero_image || activePreset.value.hero_image,
+    thumbnail: props.form.thumbnail || activePreset.value.thumbnail,
     fields: currentFields
   })
 
@@ -810,6 +731,16 @@ onUnmounted(() => {
           <p v-else class="text-[11px] text-slate-500 leading-tight">
             {{ TEMPLATE_OPTIONS.find(o => o.value === activeTemplate)?.description }}
           </p>
+
+          <button
+            type="button"
+            @click="applyTemplatePreset"
+            class="w-full inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-700 font-bold text-[11px] border border-blue-200/80 transition cursor-pointer shadow-2xs mt-1"
+            title="Muat isi materi standar untuk template ini"
+          >
+            <Sparkles class="w-3.5 h-3.5 text-blue-600" />
+            <span>Isi Otomatis Materi Template Ini</span>
+          </button>
         </div>
 
         <!-- Scrollable Accordion Section List -->
@@ -918,7 +849,7 @@ onUnmounted(() => {
                 <label class="block text-[11px] font-bold text-slate-700">Gambar Latar Hero (Background Banner)</label>
                 <div class="flex items-center gap-2">
                   <input
-                    :value="form.hero_image"
+                    :value="form.hero_image || activePreset.hero_image"
                     @input="updateField('hero_image', ($event.target as HTMLInputElement).value)"
                     type="text"
                     placeholder="/assets/img/produk/hero-banner.webp"
@@ -959,7 +890,7 @@ onUnmounted(() => {
                 <label class="block text-[11px] font-bold text-slate-700">Gambar Visual Utama (Side / Horizontal Image)</label>
                 <div class="flex items-center gap-2">
                   <input
-                    :value="getFields().side_image || form.thumbnail || '/assets/roofing-walling/atap/ecoclip.png'"
+                    :value="getFields().side_image || form.thumbnail || activePreset.thumbnail"
                     @input="updateSubField('side_image', ($event.target as HTMLInputElement).value)"
                     type="text"
                     placeholder="/assets/roofing-walling/atap/ecoclip.png"
@@ -978,7 +909,7 @@ onUnmounted(() => {
               <div class="space-y-1">
                 <label class="block text-[11px] font-bold text-slate-700">Series Badge (Pita Merah)</label>
                 <input
-                  :value="getFields().intro_badge || 'KENCANA Boltless Roofing Series'"
+                  :value="getFields().intro_badge || activePreset.fields.intro_badge"
                   @input="updateSubField('intro_badge', ($event.target as HTMLInputElement).value)"
                   type="text"
                   placeholder="KENCANA Boltless Roofing Series"
@@ -989,7 +920,7 @@ onUnmounted(() => {
               <div class="space-y-1">
                 <label class="block text-[11px] font-bold text-slate-700">Judul Heading Pengenalan</label>
                 <input
-                  :value="getFields().intro_heading || 'Solusi Atap & Cladding Boltless Modern Bebas Sekrup Luar'"
+                  :value="getFields().intro_heading || activePreset.fields.intro_heading"
                   @input="updateSubField('intro_heading', ($event.target as HTMLInputElement).value)"
                   type="text"
                   placeholder="Solusi Atap & Cladding Boltless Modern Bebas Sekrup Luar"
@@ -1000,7 +931,7 @@ onUnmounted(() => {
               <div class="space-y-1">
                 <label class="block text-[11px] font-bold text-slate-700">Deskripsi Lengkap Produk</label>
                 <textarea
-                  :value="form.description || 'Ecoclip hadir sebagai solusi atap baja ringan dan cladding modern dengan tampilan rapi dan estetik tanpa sekrup terbuka (boltless)...'"
+                  :value="form.description || activePreset.description"
                   @input="updateField('description', ($event.target as HTMLTextAreaElement).value)"
                   rows="4"
                   placeholder="Jelaskan profil produk..."
@@ -1102,7 +1033,7 @@ onUnmounted(() => {
               <div class="space-y-1">
                 <label class="block text-[11px] font-bold text-slate-700">Teks Slogan / Quote Teknis</label>
                 <textarea
-                  :value="getFields().technical_banner_text || 'Atap yang dirancang dengan sistem overlapping yang presisi, dimana lembaran atap tidak mengalami pelubangan (Boltless)'"
+                  :value="getFields().technical_banner_text || activePreset.fields.technical_banner_text"
                   @input="updateSubField('technical_banner_text', ($event.target as HTMLTextAreaElement).value)"
                   rows="2"
                   class="w-full px-3 py-2 rounded-xl bg-white border border-slate-300 text-slate-900 outline-hidden leading-relaxed text-xs shadow-2xs"
@@ -1113,7 +1044,7 @@ onUnmounted(() => {
                 <label class="block text-[11px] font-bold text-slate-700">Gambar Teknis Blueprint / Skematik</label>
                 <div class="flex items-center gap-2">
                   <input
-                    :value="getFields().technical_image || '/assets/roofing-walling/atap/Detail-Produk-Ecoclip-1.png'"
+                    :value="getFields().technical_image || activePreset.fields.technical_image"
                     @input="updateSubField('technical_image', ($event.target as HTMLInputElement).value)"
                     type="text"
                     placeholder="/assets/roofing-walling/atap/Detail-Produk-Ecoclip-1.png"
@@ -1652,7 +1583,7 @@ onUnmounted(() => {
               <div class="space-y-1">
                 <label class="block text-[11px] font-bold text-slate-700">URL YouTube Video Tutorial</label>
                 <input
-                  :value="getFields().video_url || 'https://www.youtube-nocookie.com/embed/N5GcDnf1gok'"
+                  :value="getFields().video_url || activePreset.fields.video_url"
                   @input="updateSubField('video_url', ($event.target as HTMLInputElement).value)"
                   type="text"
                   placeholder="https://www.youtube.com/watch?v=..."
@@ -1702,7 +1633,7 @@ onUnmounted(() => {
               <div class="space-y-1 pt-2 border-t border-slate-200/80">
                 <label class="block text-[11px] font-bold text-slate-700">Catatan Peringatan Instalasi</label>
                 <textarea
-                  :value="getFields().installation_warning || 'Pastikan penggunaan sekrup dan fixing strap asli KENCANA untuk menjamin ketahanan terhadap kebocoran dan garansi produk.'"
+                  :value="getFields().installation_warning || activePreset.fields.installation_warning"
                   @input="updateSubField('installation_warning', ($event.target as HTMLTextAreaElement).value)"
                   rows="2"
                   placeholder="Peringatan penting..."
@@ -1734,7 +1665,7 @@ onUnmounted(() => {
               <div class="space-y-1">
                 <label class="block text-[11px] font-bold text-slate-700">Nomor WhatsApp Konsultasi</label>
                 <input
-                  :value="form.whatsapp_number || '6281131158222'"
+                  :value="form.whatsapp_number || activePreset.whatsapp_number"
                   @input="updateField('whatsapp_number', ($event.target as HTMLInputElement).value)"
                   type="text"
                   placeholder="6281131158222"
@@ -1746,7 +1677,7 @@ onUnmounted(() => {
                 <label class="block text-[11px] font-bold text-slate-700">Tautan Brosur PDF</label>
                 <div class="flex items-center gap-2">
                   <input
-                    :value="form.brochure_pdf || '/assets/pdf/katalog-ecoclip.pdf'"
+                    :value="form.brochure_pdf || activePreset.brochure_pdf"
                     @input="updateField('brochure_pdf', ($event.target as HTMLInputElement).value)"
                     type="text"
                     placeholder="/assets/pdf/katalog-ecoclip.pdf"
@@ -1765,7 +1696,7 @@ onUnmounted(() => {
               <div class="space-y-1 pt-2 border-t border-slate-200/80">
                 <label class="block text-[11px] font-bold text-slate-700">Tagline Pre-Footer</label>
                 <input
-                  :value="getFields().prefooter_tagline || 'Membangun Negeri'"
+                  :value="getFields().prefooter_tagline || activePreset.fields.prefooter_tagline"
                   @input="updateSubField('prefooter_tagline', ($event.target as HTMLInputElement).value)"
                   type="text"
                   placeholder="Membangun Negeri"
@@ -1776,7 +1707,7 @@ onUnmounted(() => {
               <div class="space-y-1">
                 <label class="block text-[11px] font-bold text-slate-700">Heading Pre-Footer</label>
                 <input
-                  :value="getFields().prefooter_heading || 'Bersama KENCANA'"
+                  :value="getFields().prefooter_heading || activePreset.fields.prefooter_heading"
                   @input="updateSubField('prefooter_heading', ($event.target as HTMLInputElement).value)"
                   type="text"
                   placeholder="Bersama KENCANA"
