@@ -90,7 +90,7 @@ const products: FeaturedProduct[] = [
     id: '8',
     title: 'Rangka',
     subtitle: 'Plafon & Partisi',
-    image: '/assets/img/home/33.png',
+    image: '/assets/img/home/rangka-clean.png',
     link: '/products?cat=rangka-plafon',
     category: 'struktural',
     imageClass: 'max-h-[82%] max-w-[80%]'
@@ -108,7 +108,7 @@ const products: FeaturedProduct[] = [
     id: '10',
     title: 'Baja Berat',
     subtitle: 'Kanalum High-Tensile',
-    image: '/assets/img/home/22.png',
+    image: '/assets/struktural/card-clean-kanalum.png',
     link: '/detail-produk-struktural-baja-berat-kanalum',
     category: 'struktural',
     imageClass: 'w-[88%] sm:w-[92%] max-h-[75%]'

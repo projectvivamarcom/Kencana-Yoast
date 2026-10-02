@@ -94,6 +94,16 @@ const faqs = [
           </div>
         </div>
       </div>
+
+      <!-- Certification Logos Banner (SNI, UKAS, KAN, MAXI CAD, GPA) -->
+      <div class="max-w-3xl mx-auto pt-6 text-center">
+        <img 
+          src="/assets/img/sni-dkk.png" 
+          alt="Sertifikasi KENCANA Ahlinya Baja Ringan" 
+          class="w-full max-w-2xl mx-auto h-auto object-contain opacity-90 hover:opacity-100 transition-opacity"
+          loading="lazy"
+        />
+      </div>
     </div>
   </section>
 </template>
