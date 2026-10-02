@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, computed, watch } from 'vue'
+import { ref, computed, watch, nextTick } from 'vue'
 import {
   ArrowLeft, Save, Loader2, ExternalLink,
   Package, Image as ImageIcon, Sliders, Video,
@@ -7,9 +7,9 @@ import {
   Sparkles, Layers, ShieldCheck, Grid,
   MessageCircle, FileDown, Monitor, Tablet,
   Smartphone, ChevronDown, ChevronRight,
-  Droplets, Truck, Wind, Coins, Clock, Wrench, EyeOff,
-  PhoneCall, Check, Info, Maximize2, RotateCcw,
-  Hammer, Flame, Home, Award
+  Droplets, Truck, Wind, Coins, Clock, Wrench,
+  Hammer, Flame, Home, Award, Edit3, ArrowUp,
+  MousePointerClick
 } from 'lucide-vue-next'
 import type { Product, ProductCategory, ProductForm, TemplateType } from '../types/product.types'
 import { TEMPLATE_OPTIONS } from '../types/product.types'
@@ -51,8 +51,25 @@ const openSections = ref<Record<SectionKey, boolean>>({
   cta_seo: false
 })
 
+const activeEditingSection = ref<SectionKey | null>('basic')
+
 function toggleSection(sec: SectionKey) {
   openSections.value[sec] = !openSections.value[sec]
+  if (openSections.value[sec]) {
+    activeEditingSection.value = sec
+  }
+}
+
+// Focus & scroll to a section in sidebar when clicked from the Canvas
+function focusSection(sec: SectionKey) {
+  openSections.value[sec] = true
+  activeEditingSection.value = sec
+  nextTick(() => {
+    const el = document.getElementById(`sidebar-section-${sec}`)
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' })
+    }
+  })
 }
 
 // Media Modal Management
@@ -262,7 +279,15 @@ const publicPreviewUrl = computed(() => {
   return '/produk'
 })
 
-// ─── TEMPLATE PRESET LOADERS (ACCORDING TO FRONTEND CATEGORIES) ───
+// Scroll canvas to top helper
+function scrollCanvasTop() {
+  const container = document.getElementById('canvas-viewport-container')
+  if (container) {
+    container.scrollTo({ top: 0, behavior: 'smooth' })
+  }
+}
+
+// ─── TEMPLATE PRESET LOADERS ───
 
 function applyCurrentTemplatePreset() {
   const t = activeTemplate.value
@@ -279,7 +304,6 @@ function applyCurrentTemplatePreset() {
   }
 }
 
-// 1. Roofing Visual Preset (e.g. Ecoclip / Spandek / Genteng)
 function applyRoofingPreset() {
   const confirmApply = window.confirm('Terapkan template Atap & Penutup Dinding (Roofing Visual) pada produk ini?')
   if (!confirmApply) return
@@ -356,7 +380,6 @@ function applyRoofingPreset() {
   ])
 }
 
-// 2. Structural & Spesifikasi Preset (e.g. Kanal C / Reng / Hollow / Plafon / Decking)
 function applyStructuralPreset() {
   const confirmApply = window.confirm('Terapkan template Rangka Baja Ringan & Struktural (Structural Spec) pada produk ini?')
   if (!confirmApply) return
@@ -425,7 +448,6 @@ function applyStructuralPreset() {
   ])
 }
 
-// 3. Decorative & Door Preset (e.g. Pintu Baja Classic / PVC Ceiling)
 function applyDecorativeDoorPreset() {
   const confirmApply = window.confirm('Terapkan template Dekoratif & Pintu pada produk ini?')
   if (!confirmApply) return
@@ -492,7 +514,6 @@ function applyDecorativeDoorPreset() {
   ])
 }
 
-// 4. Insulation Tech Preset
 function applyInsulationPreset() {
   const confirmApply = window.confirm('Terapkan template Insulasi & Produk Pendukung pada produk ini?')
   if (!confirmApply) return
@@ -552,7 +573,6 @@ function applyInsulationPreset() {
   ])
 }
 
-// 5. General Page Preset
 function applyGeneralPreset() {
   applyRoofingPreset()
   updateSubField('template_type', 'general-page')
@@ -561,99 +581,98 @@ function applyGeneralPreset() {
 </script>
 
 <template>
-  <div class="flex flex-col h-[calc(100vh-5rem)] -mx-4 -my-6 sm:-mx-6 bg-slate-900 text-slate-100 select-none overflow-hidden">
+  <div class="flex flex-col h-[calc(100vh-5.5rem)] -mx-4 -my-6 sm:-mx-6 bg-slate-100 text-slate-800 select-none overflow-hidden font-sans">
     <!-- ───────────────────────────────────────────────────────────── -->
-    <!-- 1. ELEMENTOR-STYLE TOP NAVIGATION BAR -->
+    <!-- 1. TOP CONTROL BAR (CLEAN, MODERN, LIGHT & CRISP) -->
     <!-- ───────────────────────────────────────────────────────────── -->
-    <header class="h-14 px-4 bg-slate-950 border-b border-slate-800 flex items-center justify-between gap-4 shrink-0 z-30">
+    <header class="h-14 px-4 sm:px-6 bg-white border-b border-slate-200/90 flex items-center justify-between gap-4 shrink-0 z-30 shadow-2xs">
       <!-- Left: Back Button & Product Name -->
       <div class="flex items-center gap-3 min-w-0">
         <button
           type="button"
           @click="emit('back')"
-          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white bg-slate-800 hover:bg-slate-700 transition cursor-pointer shrink-0"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold text-slate-700 hover:text-slate-900 bg-slate-100 hover:bg-slate-200 transition cursor-pointer shrink-0"
           title="Kembali ke tabel katalog produk"
         >
           <ArrowLeft class="w-4 h-4" />
           <span class="hidden sm:inline">Kembali</span>
         </button>
 
-        <div class="h-5 w-px bg-slate-800 hidden sm:block"></div>
+        <div class="h-5 w-px bg-slate-200 hidden sm:block"></div>
 
-        <div class="min-w-0">
-          <div class="flex items-center gap-2">
-            <span class="text-xs font-bold text-red-500 uppercase tracking-wider hidden md:inline">Page Builder</span>
-            <span class="text-slate-600 hidden md:inline">•</span>
-            <h1 class="text-sm font-extrabold text-white truncate max-w-[180px] sm:max-w-xs">
-              {{ form.name || 'Produk Baru Tanpa Nama' }}
-            </h1>
-            <span
-              class="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase shrink-0"
-              :class="form.status === 'active' ? 'bg-emerald-950 text-emerald-400 border border-emerald-800' : 'bg-slate-800 text-slate-400'"
-            >
-              {{ form.status === 'active' ? 'Aktif' : form.status }}
-            </span>
-          </div>
+        <div class="min-w-0 flex items-center gap-2">
+          <span class="px-2 py-0.5 rounded-md bg-red-50 text-red-600 font-extrabold text-[10px] uppercase tracking-wider hidden md:inline">
+            Page Builder
+          </span>
+          <h1 class="text-sm font-black text-slate-900 truncate max-w-[160px] sm:max-w-xs">
+            {{ form.name || 'Produk Baru Tanpa Nama' }}
+          </h1>
+          <span
+            class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase shrink-0"
+            :class="form.status === 'active' ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-slate-100 text-slate-600'"
+          >
+            {{ form.status === 'active' ? 'Aktif' : form.status }}
+          </span>
         </div>
       </div>
 
-      <!-- Center: Responsive Device Viewport Switcher -->
-      <div class="flex items-center bg-slate-900 border border-slate-800 rounded-xl p-0.5">
+      <!-- Center: Responsive Device Switcher -->
+      <div class="flex items-center bg-slate-100/90 border border-slate-200/80 rounded-xl p-1 shadow-inner">
         <button
           type="button"
           @click="deviceMode = 'desktop'"
-          class="flex items-center gap-1 px-3 py-1 rounded-lg text-xs font-semibold transition cursor-pointer"
-          :class="deviceMode === 'desktop' ? 'bg-red-600 text-white shadow-xs' : 'text-slate-400 hover:text-slate-200'"
+          class="flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-bold transition cursor-pointer"
+          :class="deviceMode === 'desktop' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-500 hover:text-slate-800'"
           title="Tampilan Desktop (PC)"
         >
-          <Monitor class="w-3.5 h-3.5" />
+          <Monitor class="w-3.5 h-3.5 text-blue-600" />
           <span class="hidden md:inline">Desktop</span>
         </button>
 
         <button
           type="button"
           @click="deviceMode = 'tablet'"
-          class="flex items-center gap-1 px-3 py-1 rounded-lg text-xs font-semibold transition cursor-pointer"
-          :class="deviceMode === 'tablet' ? 'bg-red-600 text-white shadow-xs' : 'text-slate-400 hover:text-slate-200'"
+          class="flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-bold transition cursor-pointer"
+          :class="deviceMode === 'tablet' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-500 hover:text-slate-800'"
           title="Tampilan Tablet (768px)"
         >
-          <Tablet class="w-3.5 h-3.5" />
+          <Tablet class="w-3.5 h-3.5 text-purple-600" />
           <span class="hidden md:inline">Tablet</span>
         </button>
 
         <button
           type="button"
           @click="deviceMode = 'mobile'"
-          class="flex items-center gap-1 px-3 py-1 rounded-lg text-xs font-semibold transition cursor-pointer"
-          :class="deviceMode === 'mobile' ? 'bg-red-600 text-white shadow-xs' : 'text-slate-400 hover:text-slate-200'"
-          title="Tampilan Mobile Smartphone (375px)"
+          class="flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-bold transition cursor-pointer"
+          :class="deviceMode === 'mobile' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-500 hover:text-slate-800'"
+          title="Tampilan Smartphone (375px)"
         >
-          <Smartphone class="w-3.5 h-3.5" />
+          <Smartphone class="w-3.5 h-3.5 text-emerald-600" />
           <span class="hidden md:inline">Mobile</span>
         </button>
       </div>
 
       <!-- Right: Action Buttons -->
       <div class="flex items-center gap-2 shrink-0">
-        <!-- Preset Button (Adapts to Active Template) -->
+        <!-- Preset Button -->
         <button
           type="button"
           @click="applyCurrentTemplatePreset"
-          class="hidden lg:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-amber-300 bg-amber-950/60 border border-amber-800/80 hover:bg-amber-900/60 transition cursor-pointer"
+          class="hidden lg:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold text-amber-700 bg-amber-50 border border-amber-200/90 hover:bg-amber-100 transition cursor-pointer shadow-2xs"
           :title="`Terapkan contoh data lengkap template ${activeTemplate}`"
         >
-          <Sparkles class="w-3.5 h-3.5" />
-          <span>Preset {{ activeTemplate === 'roofing-visual' ? 'Atap Ecoclip' : activeTemplate === 'structural-spec' ? 'Kanal C (Truss)' : activeTemplate === 'decorative-door' ? 'Pintu Baja' : activeTemplate === 'insulation-tech' ? 'Insulasi' : 'Standar' }}</span>
+          <Sparkles class="w-3.5 h-3.5 text-amber-500" />
+          <span>Contoh {{ activeTemplate === 'roofing-visual' ? 'Atap Ecoclip' : activeTemplate === 'structural-spec' ? 'Kanal C (Truss)' : activeTemplate === 'decorative-door' ? 'Pintu Baja' : activeTemplate === 'insulation-tech' ? 'Insulasi' : 'Standar' }}</span>
         </button>
 
         <a
           v-if="form.slug"
           :href="publicPreviewUrl"
           target="_blank"
-          class="hidden sm:inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white bg-slate-800 hover:bg-slate-700 transition"
+          class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold text-slate-600 hover:text-slate-900 bg-slate-100 hover:bg-slate-200 transition"
           title="Lihat halaman di frontend website"
         >
-          <ExternalLink class="w-3.5 h-3.5" />
+          <ExternalLink class="w-3.5 h-3.5 text-slate-500" />
           <span class="hidden xl:inline">Live URL</span>
         </a>
 
@@ -661,11 +680,11 @@ function applyGeneralPreset() {
           type="button"
           @click="emit('save')"
           :disabled="isSaving"
-          class="inline-flex items-center gap-2 px-4 py-1.5 rounded-lg text-xs font-bold text-white bg-red-600 hover:bg-red-500 shadow-md shadow-red-600/30 transition disabled:opacity-50 cursor-pointer"
+          class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold text-white bg-red-600 hover:bg-red-700 shadow-md shadow-red-600/20 transition disabled:opacity-50 cursor-pointer"
         >
-          <Loader2 v-if="isSaving" class="w-3.5 h-3.5 animate-spin" />
-          <Save v-else class="w-3.5 h-3.5" />
-          <span>{{ isSaving ? 'Menyimpan...' : 'Simpan' }}</span>
+          <Loader2 v-if="isSaving" class="w-4 h-4 animate-spin" />
+          <Save v-else class="w-4 h-4" />
+          <span>{{ isSaving ? 'Menyimpan...' : 'Simpan Perubahan' }}</span>
         </button>
       </div>
     </header>
@@ -674,65 +693,69 @@ function applyGeneralPreset() {
     <!-- 2. SPLIT-SCREEN WORKSPACE: SIDEBAR CONTROLS + LIVE CANVAS -->
     <!-- ───────────────────────────────────────────────────────────── -->
     <div class="flex-1 flex overflow-hidden">
-      <!-- ─── LEFT: SIDEBAR CONTROLS (ELEMENTOR STYLE) ─── -->
-      <aside class="w-[380px] sm:w-[420px] bg-slate-900 border-r border-slate-800 flex flex-col shrink-0 overflow-hidden select-text">
+      <!-- ─── LEFT: SIDEBAR CONTROLS (CLEAN, WHITE, INTUITIVE) ─── -->
+      <aside class="w-[380px] sm:w-[420px] bg-white border-r border-slate-200/90 flex flex-col shrink-0 overflow-hidden select-text shadow-xs">
         <!-- Sidebar Header: Template Kategori Selector -->
-        <div class="p-3.5 bg-slate-950/80 border-b border-slate-800 space-y-2 shrink-0">
+        <div class="p-4 bg-slate-50/70 border-b border-slate-200/90 space-y-2 shrink-0">
           <div class="flex items-center justify-between">
-            <span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Template Kategori Frontend</span>
-            <span class="text-[10px] text-red-400 font-mono font-bold">{{ activeTemplate }}</span>
+            <span class="text-[11px] font-extrabold text-slate-500 uppercase tracking-wider">Template Kategori Frontend</span>
+            <span class="px-2 py-0.5 rounded-full bg-slate-200/80 text-[10px] text-slate-700 font-mono font-bold">{{ activeTemplate }}</span>
           </div>
           <select
             v-model="activeTemplate"
-            class="w-full px-3 py-2 text-xs rounded-xl bg-slate-900 border border-slate-700 text-slate-100 focus:border-red-500 outline-hidden cursor-pointer"
+            class="w-full px-3 py-2 text-xs font-bold rounded-xl bg-white border border-slate-300 text-slate-900 focus:border-red-500 focus:ring-2 focus:ring-red-500/10 outline-hidden cursor-pointer shadow-2xs"
           >
             <option v-for="opt in TEMPLATE_OPTIONS" :key="opt.value" :value="opt.value">
               {{ opt.label }}
             </option>
           </select>
-          <p class="text-[10px] text-slate-400 leading-tight">
+          <p class="text-[11px] text-slate-500 leading-tight">
             {{ TEMPLATE_OPTIONS.find(o => o.value === activeTemplate)?.description }}
           </p>
         </div>
 
         <!-- Scrollable Accordion Section List -->
-        <div class="flex-1 overflow-y-auto p-3.5 space-y-2.5 custom-scrollbar text-xs">
+        <div class="flex-1 overflow-y-auto p-4 space-y-3 custom-scrollbar text-xs">
           <!-- SECTION 1: Identitas & Status -->
-          <div class="bg-slate-950/60 rounded-xl border border-slate-800 overflow-hidden">
+          <div
+            :id="'sidebar-section-basic'"
+            class="bg-white rounded-2xl border transition-all shadow-2xs overflow-hidden"
+            :class="activeEditingSection === 'basic' ? 'border-red-500 ring-2 ring-red-500/20 shadow-xs' : 'border-slate-200/90'"
+          >
             <button
               type="button"
               @click="toggleSection('basic')"
-              class="w-full px-3.5 py-3 flex items-center justify-between text-left font-bold text-slate-200 hover:bg-slate-800/50 transition cursor-pointer"
+              class="w-full px-4 py-3 flex items-center justify-between text-left font-bold text-slate-800 hover:bg-slate-50 transition cursor-pointer"
             >
-              <div class="flex items-center gap-2">
-                <Package class="w-4 h-4 text-red-500" />
-                <span>1. Identitas &amp; Status Produk</span>
+              <div class="flex items-center gap-2.5">
+                <span class="w-6 h-6 rounded-lg bg-red-50 text-red-600 flex items-center justify-center font-bold text-xs">1</span>
+                <span class="text-xs font-bold text-slate-900">Identitas &amp; Status Produk</span>
               </div>
-              <ChevronDown class="w-4 h-4 text-slate-500 transition-transform" :class="{ 'rotate-180': openSections.basic }" />
+              <ChevronDown class="w-4 h-4 text-slate-400 transition-transform" :class="{ 'rotate-180': openSections.basic }" />
             </button>
 
-            <div v-show="openSections.basic" class="p-3.5 border-t border-slate-800/80 space-y-3 bg-slate-900/60">
+            <div v-show="openSections.basic" class="p-4 border-t border-slate-100 space-y-3.5 bg-slate-50/40">
               <div class="space-y-1">
-                <label class="block text-[11px] font-semibold text-slate-400">Nama Produk *</label>
+                <label class="block text-[11px] font-bold text-slate-700">Nama Produk *</label>
                 <input
                   :value="form.name"
                   @input="updateField('name', ($event.target as HTMLInputElement).value)"
                   type="text"
                   placeholder="Contoh: Ecoclip (690 & 1000)"
-                  class="w-full px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-slate-100 focus:border-red-500 outline-hidden font-medium"
+                  class="w-full px-3 py-2 rounded-xl bg-white border border-slate-300 text-slate-900 focus:border-red-500 focus:ring-2 focus:ring-red-500/10 outline-hidden font-semibold text-xs shadow-2xs"
                 />
               </div>
 
               <div class="space-y-1">
                 <div class="flex items-center justify-between">
-                  <label class="block text-[11px] font-semibold text-slate-400">Slug URL *</label>
+                  <label class="block text-[11px] font-bold text-slate-700">Slug URL *</label>
                   <button
                     type="button"
                     @click="isSlugLocked = !isSlugLocked"
-                    class="text-[10px] text-slate-400 hover:text-slate-200 flex items-center gap-1 cursor-pointer"
+                    class="text-[10px] font-semibold text-slate-500 hover:text-slate-800 flex items-center gap-1 cursor-pointer"
                   >
                     <component :is="isSlugLocked ? Lock : Unlock" class="w-3 h-3" />
-                    <span>{{ isSlugLocked ? 'Terkunci' : 'Ketik Manual' }}</span>
+                    <span>{{ isSlugLocked ? 'Terkunci Otomatis' : 'Ketik Manual' }}</span>
                   </button>
                 </div>
                 <input
@@ -741,17 +764,17 @@ function applyGeneralPreset() {
                   @input="updateField('slug', ($event.target as HTMLInputElement).value)"
                   type="text"
                   placeholder="ecoclip-690-1000"
-                  class="w-full px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-slate-100 font-mono disabled:opacity-50 outline-hidden"
+                  class="w-full px-3 py-2 rounded-xl bg-white border border-slate-300 text-slate-900 font-mono disabled:bg-slate-100 disabled:text-slate-500 outline-hidden text-xs shadow-2xs"
                 />
               </div>
 
-              <div class="grid grid-cols-2 gap-2">
+              <div class="grid grid-cols-2 gap-2.5">
                 <div class="space-y-1">
-                  <label class="block text-[11px] font-semibold text-slate-400">Kategori</label>
+                  <label class="block text-[11px] font-bold text-slate-700">Kategori</label>
                   <select
                     :value="form.product_category_id"
                     @change="updateField('product_category_id', Number(($event.target as HTMLSelectElement).value) || null)"
-                    class="w-full px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-slate-100 outline-hidden"
+                    class="w-full px-2.5 py-2 rounded-xl bg-white border border-slate-300 text-slate-900 outline-hidden text-xs shadow-2xs"
                   >
                     <option :value="null">Pilih Kategori...</option>
                     <option v-for="cat in categories" :key="cat.id" :value="cat.id">{{ cat.name }}</option>
@@ -759,11 +782,11 @@ function applyGeneralPreset() {
                 </div>
 
                 <div class="space-y-1">
-                  <label class="block text-[11px] font-semibold text-slate-400">Status Tayang</label>
+                  <label class="block text-[11px] font-bold text-slate-700">Status Tayang</label>
                   <select
                     :value="form.status"
                     @change="updateField('status', ($event.target as HTMLSelectElement).value as any)"
-                    class="w-full px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-slate-100 outline-hidden"
+                    class="w-full px-2.5 py-2 rounded-xl bg-white border border-slate-300 text-slate-900 outline-hidden text-xs shadow-2xs"
                   >
                     <option value="active">Aktif (Live)</option>
                     <option value="coming_soon">Coming Soon</option>
@@ -773,94 +796,102 @@ function applyGeneralPreset() {
               </div>
 
               <div class="space-y-1">
-                <label class="block text-[11px] font-semibold text-slate-400">Series Badge (Pita Highlight Kencana)</label>
+                <label class="block text-[11px] font-bold text-slate-700">Series Badge (Pita Highlight Kencana)</label>
                 <input
                   :value="getFields().badge || ''"
                   @input="updateSubField('badge', ($event.target as HTMLInputElement).value)"
                   type="text"
                   :placeholder="activeTemplate === 'structural-spec' ? 'KENCANA STRUCTURAL TRUSS SERIES' : activeTemplate === 'decorative-door' ? 'KENCANA DECORATIVE & DOOR ARCHITECTURE SERIES' : 'KENCANA ROOFING & WALLING SERIES'"
-                  class="w-full px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-slate-100 outline-hidden"
+                  class="w-full px-3 py-2 rounded-xl bg-white border border-slate-300 text-slate-900 outline-hidden text-xs shadow-2xs"
                 />
               </div>
 
               <div class="space-y-1">
-                <label class="block text-[11px] font-semibold text-slate-400">Tagline / Subjudul Utama</label>
+                <label class="block text-[11px] font-bold text-slate-700">Tagline / Subjudul Utama</label>
                 <textarea
                   :value="form.tagline"
                   @input="updateField('tagline', ($event.target as HTMLTextAreaElement).value)"
                   rows="2"
                   placeholder="Tuliskan tagline produk..."
-                  class="w-full px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-slate-100 outline-hidden leading-relaxed"
+                  class="w-full px-3 py-2 rounded-xl bg-white border border-slate-300 text-slate-900 outline-hidden leading-relaxed text-xs shadow-2xs"
                 ></textarea>
               </div>
             </div>
           </div>
 
           <!-- SECTION 2: Hero Banner & Background -->
-          <div class="bg-slate-950/60 rounded-xl border border-slate-800 overflow-hidden">
+          <div
+            :id="'sidebar-section-hero'"
+            class="bg-white rounded-2xl border transition-all shadow-2xs overflow-hidden"
+            :class="activeEditingSection === 'hero' ? 'border-red-500 ring-2 ring-red-500/20 shadow-xs' : 'border-slate-200/90'"
+          >
             <button
               type="button"
               @click="toggleSection('hero')"
-              class="w-full px-3.5 py-3 flex items-center justify-between text-left font-bold text-slate-200 hover:bg-slate-800/50 transition cursor-pointer"
+              class="w-full px-4 py-3 flex items-center justify-between text-left font-bold text-slate-800 hover:bg-slate-50 transition cursor-pointer"
             >
-              <div class="flex items-center gap-2">
-                <ImageIcon class="w-4 h-4 text-blue-400" />
-                <span>2. Hero Banner (Persis Frontend)</span>
+              <div class="flex items-center gap-2.5">
+                <span class="w-6 h-6 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center font-bold text-xs">2</span>
+                <span class="text-xs font-bold text-slate-900">Hero Banner &amp; Latar Belakang</span>
               </div>
-              <ChevronDown class="w-4 h-4 text-slate-500 transition-transform" :class="{ 'rotate-180': openSections.hero }" />
+              <ChevronDown class="w-4 h-4 text-slate-400 transition-transform" :class="{ 'rotate-180': openSections.hero }" />
             </button>
 
-            <div v-show="openSections.hero" class="p-3.5 border-t border-slate-800/80 space-y-3 bg-slate-900/60">
+            <div v-show="openSections.hero" class="p-4 border-t border-slate-100 space-y-3.5 bg-slate-50/40">
               <div class="space-y-1">
-                <label class="block text-[11px] font-semibold text-slate-400">Gambar Latar Hero (Background Banner)</label>
+                <label class="block text-[11px] font-bold text-slate-700">Gambar Latar Hero (Background Banner)</label>
                 <div class="flex items-center gap-2">
                   <input
                     :value="form.hero_image"
                     @input="updateField('hero_image', ($event.target as HTMLInputElement).value)"
                     type="text"
                     placeholder="/assets/img/galvaniss.webp"
-                    class="flex-1 px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-slate-100 text-[11px] font-mono outline-hidden"
+                    class="flex-1 px-3 py-2 rounded-xl bg-white border border-slate-300 text-slate-900 text-[11px] font-mono outline-hidden shadow-2xs"
                   />
                   <button
                     type="button"
                     @click="openMedia('hero_image')"
-                    class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold cursor-pointer shrink-0"
+                    class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold cursor-pointer shrink-0 shadow-2xs"
                   >
-                    Pilih
+                    Pilih File
                   </button>
                 </div>
               </div>
 
               <div class="space-y-1">
-                <label class="block text-[11px] font-semibold text-slate-400">Standar Mutu SNI / Sertifikasi</label>
+                <label class="block text-[11px] font-bold text-slate-700">Standar Mutu SNI / Sertifikasi</label>
                 <input
                   :value="getFields().sni_standard || ''"
                   @input="updateSubField('sni_standard', ($event.target as HTMLInputElement).value)"
                   type="text"
                   placeholder="SNI 8399:2017 atau SNI BjLAS 4096:2007"
-                  class="w-full px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-slate-100 outline-hidden"
+                  class="w-full px-3 py-2 rounded-xl bg-white border border-slate-300 text-slate-900 outline-hidden text-xs shadow-2xs"
                 />
               </div>
             </div>
           </div>
 
           <!-- SECTION 3: Intro & Visual Mockup -->
-          <div class="bg-slate-950/60 rounded-xl border border-slate-800 overflow-hidden">
+          <div
+            :id="'sidebar-section-intro'"
+            class="bg-white rounded-2xl border transition-all shadow-2xs overflow-hidden"
+            :class="activeEditingSection === 'intro' ? 'border-red-500 ring-2 ring-red-500/20 shadow-xs' : 'border-slate-200/90'"
+          >
             <button
               type="button"
               @click="toggleSection('intro')"
-              class="w-full px-3.5 py-3 flex items-center justify-between text-left font-bold text-slate-200 hover:bg-slate-800/50 transition cursor-pointer"
+              class="w-full px-4 py-3 flex items-center justify-between text-left font-bold text-slate-800 hover:bg-slate-50 transition cursor-pointer"
             >
-              <div class="flex items-center gap-2">
-                <Layers class="w-4 h-4 text-emerald-400" />
-                <span>3. Intro &amp; Visual {{ activeTemplate === 'structural-spec' ? 'Profil Horizontal' : 'Mockup' }}</span>
+              <div class="flex items-center gap-2.5">
+                <span class="w-6 h-6 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center font-bold text-xs">3</span>
+                <span class="text-xs font-bold text-slate-900">Intro &amp; Visual {{ activeTemplate === 'structural-spec' ? 'Profil Horizontal' : 'Mockup' }}</span>
               </div>
-              <ChevronDown class="w-4 h-4 text-slate-500 transition-transform" :class="{ 'rotate-180': openSections.intro }" />
+              <ChevronDown class="w-4 h-4 text-slate-400 transition-transform" :class="{ 'rotate-180': openSections.intro }" />
             </button>
 
-            <div v-show="openSections.intro" class="p-3.5 border-t border-slate-800/80 space-y-3 bg-slate-900/60">
+            <div v-show="openSections.intro" class="p-4 border-t border-slate-100 space-y-3.5 bg-slate-50/40">
               <div class="space-y-1">
-                <label class="block text-[11px] font-semibold text-slate-400">
+                <label class="block text-[11px] font-bold text-slate-700">
                   {{ activeTemplate === 'structural-spec' ? 'Gambar Profil Horizontal (Kanal C / Hollow / Reng)' : 'Foto Mockup Visual Produk' }}
                 </label>
                 <div class="flex items-center gap-2">
@@ -869,82 +900,86 @@ function applyGeneralPreset() {
                     @input="updateSubField(activeTemplate === 'structural-spec' ? 'horizontal_image' : 'mockup_image', ($event.target as HTMLInputElement).value)"
                     type="text"
                     placeholder="/assets/roofing-walling/atap/prod-ecoclip.png"
-                    class="flex-1 px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-slate-100 text-[11px] font-mono outline-hidden"
+                    class="flex-1 px-3 py-2 rounded-xl bg-white border border-slate-300 text-slate-900 text-[11px] font-mono outline-hidden shadow-2xs"
                   />
                   <button
                     type="button"
                     @click="openMedia(activeTemplate === 'structural-spec' ? 'horizontal_image' : 'mockup_image')"
-                    class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold cursor-pointer shrink-0"
+                    class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold cursor-pointer shrink-0 shadow-2xs"
                   >
-                    Pilih
+                    Pilih File
                   </button>
                 </div>
               </div>
 
               <div class="space-y-1">
-                <label class="block text-[11px] font-semibold text-slate-400">Judul Heading Pengenalan</label>
+                <label class="block text-[11px] font-bold text-slate-700">Judul Heading Pengenalan</label>
                 <input
                   :value="getFields().intro_heading || ''"
                   @input="updateSubField('intro_heading', ($event.target as HTMLInputElement).value)"
                   type="text"
                   placeholder="Contoh: Rangka Baja Ringan Kuat, Presisi, dan Anti Rayap"
-                  class="w-full px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-slate-100 outline-hidden font-medium"
+                  class="w-full px-3 py-2 rounded-xl bg-white border border-slate-300 text-slate-900 outline-hidden font-bold text-xs shadow-2xs"
                 />
               </div>
 
               <div class="space-y-1">
-                <label class="block text-[11px] font-semibold text-slate-400">Deskripsi Lengkap Produk</label>
+                <label class="block text-[11px] font-bold text-slate-700">Deskripsi Lengkap Produk</label>
                 <textarea
                   :value="form.description"
                   @input="updateField('description', ($event.target as HTMLTextAreaElement).value)"
                   rows="4"
                   placeholder="Jelaskan profil produk, kelebihan, dan fungsi utamanya..."
-                  class="w-full px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-slate-100 outline-hidden leading-relaxed"
+                  class="w-full px-3 py-2 rounded-xl bg-white border border-slate-300 text-slate-900 outline-hidden leading-relaxed text-xs shadow-2xs"
                 ></textarea>
               </div>
             </div>
           </div>
 
           <!-- SECTION 4: Technical Banner Section -->
-          <div class="bg-slate-950/60 rounded-xl border border-slate-800 overflow-hidden">
+          <div
+            :id="'sidebar-section-tech_banner'"
+            class="bg-white rounded-2xl border transition-all shadow-2xs overflow-hidden"
+            :class="activeEditingSection === 'tech_banner' ? 'border-red-500 ring-2 ring-red-500/20 shadow-xs' : 'border-slate-200/90'"
+          >
             <button
               type="button"
               @click="toggleSection('tech_banner')"
-              class="w-full px-3.5 py-3 flex items-center justify-between text-left font-bold text-slate-200 hover:bg-slate-800/50 transition cursor-pointer"
+              class="w-full px-4 py-3 flex items-center justify-between text-left font-bold text-slate-800 hover:bg-slate-50 transition cursor-pointer"
             >
-              <div class="flex items-center gap-2">
-                <Award class="w-4 h-4 text-rose-400" />
-                <span>4. Technical Quote Banner</span>
+              <div class="flex items-center gap-2.5">
+                <span class="w-6 h-6 rounded-lg bg-rose-50 text-rose-600 flex items-center justify-center font-bold text-xs">4</span>
+                <span class="text-xs font-bold text-slate-900">Technical Quote Banner</span>
               </div>
-              <ChevronDown class="w-4 h-4 text-slate-500 transition-transform" :class="{ 'rotate-180': openSections.tech_banner }" />
+              <ChevronDown class="w-4 h-4 text-slate-400 transition-transform" :class="{ 'rotate-180': openSections.tech_banner }" />
             </button>
 
-            <div v-show="openSections.tech_banner" class="p-3.5 border-t border-slate-800/80 space-y-3 bg-slate-900/60">
+            <div v-show="openSections.tech_banner" class="p-4 border-t border-slate-100 space-y-3.5 bg-slate-50/40">
               <div class="space-y-1">
-                <label class="block text-[11px] font-semibold text-slate-400">Teks Quote Teknis / Slogan Banner</label>
+                <label class="block text-[11px] font-bold text-slate-700">Teks Slogan / Quote Teknis</label>
                 <textarea
                   :value="getFields().banner_text || ''"
                   @input="updateSubField('banner_text', ($event.target as HTMLTextAreaElement).value)"
                   rows="2"
                   placeholder="Contoh: Solusi atap bentang lebar dengan sistem interlocking klem bebas bocor"
-                  class="w-full px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-slate-100 outline-hidden leading-relaxed"
+                  class="w-full px-3 py-2 rounded-xl bg-white border border-slate-300 text-slate-900 outline-hidden leading-relaxed text-xs shadow-2xs"
                 ></textarea>
               </div>
 
               <div class="space-y-1">
-                <label class="block text-[11px] font-semibold text-slate-400">Gambar Teknis Blueprint / Skematik</label>
+                <label class="block text-[11px] font-bold text-slate-700">Gambar Teknis Blueprint / Skematik</label>
                 <div class="flex items-center gap-2">
                   <input
                     :value="getFields().technical_image || ''"
                     @input="updateSubField('technical_image', ($event.target as HTMLInputElement).value)"
                     type="text"
                     placeholder="/assets/img/spekceiling.png"
-                    class="flex-1 px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-slate-100 text-[11px] font-mono outline-hidden"
+                    class="flex-1 px-3 py-2 rounded-xl bg-white border border-slate-300 text-slate-900 text-[11px] font-mono outline-hidden shadow-2xs"
                   />
                   <button
                     type="button"
                     @click="openMedia('technical_image')"
-                    class="px-2.5 py-1.5 rounded-lg bg-slate-800 text-[11px] text-slate-200 font-semibold cursor-pointer shrink-0"
+                    class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold cursor-pointer shrink-0 shadow-2xs"
                   >
                     Pilih
                   </button>
@@ -954,28 +989,32 @@ function applyGeneralPreset() {
           </div>
 
           <!-- SECTION 5: Spesifikasi, Metrik & Swatches -->
-          <div class="bg-slate-950/60 rounded-xl border border-slate-800 overflow-hidden">
+          <div
+            :id="'sidebar-section-specs'"
+            class="bg-white rounded-2xl border transition-all shadow-2xs overflow-hidden"
+            :class="activeEditingSection === 'specs' ? 'border-red-500 ring-2 ring-red-500/20 shadow-xs' : 'border-slate-200/90'"
+          >
             <button
               type="button"
               @click="toggleSection('specs')"
-              class="w-full px-3.5 py-3 flex items-center justify-between text-left font-bold text-slate-200 hover:bg-slate-800/50 transition cursor-pointer"
+              class="w-full px-4 py-3 flex items-center justify-between text-left font-bold text-slate-800 hover:bg-slate-50 transition cursor-pointer"
             >
-              <div class="flex items-center gap-2">
-                <Sliders class="w-4 h-4 text-purple-400" />
-                <span>5. Spesifikasi &amp; Warna (Radial Box)</span>
+              <div class="flex items-center gap-2.5">
+                <span class="w-6 h-6 rounded-lg bg-purple-50 text-purple-600 flex items-center justify-center font-bold text-xs">5</span>
+                <span class="text-xs font-bold text-slate-900">Spesifikasi &amp; Warna (Radial Box)</span>
               </div>
-              <ChevronDown class="w-4 h-4 text-slate-500 transition-transform" :class="{ 'rotate-180': openSections.specs }" />
+              <ChevronDown class="w-4 h-4 text-slate-400 transition-transform" :class="{ 'rotate-180': openSections.specs }" />
             </button>
 
-            <div v-show="openSections.specs" class="p-3.5 border-t border-slate-800/80 space-y-4 bg-slate-900/60">
+            <div v-show="openSections.specs" class="p-4 border-t border-slate-100 space-y-4 bg-slate-50/40">
               <!-- 4-Metrics Bar -->
               <div class="space-y-2">
                 <div class="flex items-center justify-between">
-                  <span class="text-[11px] font-bold text-slate-300">4 Kolom Metrik Utama (#B3000B)</span>
+                  <span class="text-[11px] font-bold text-slate-700">4 Kolom Metrik Utama (#B3000B)</span>
                   <button
                     type="button"
                     @click="addMetric"
-                    class="text-[10px] text-red-400 hover:text-red-300 font-bold flex items-center gap-0.5 cursor-pointer"
+                    class="text-[10px] text-red-600 hover:text-red-700 font-bold flex items-center gap-0.5 cursor-pointer"
                   >
                     <Plus class="w-3 h-3" /> Tambah
                   </button>
@@ -984,26 +1023,26 @@ function applyGeneralPreset() {
                   <div
                     v-for="(m, mIdx) in metrics"
                     :key="mIdx"
-                    class="flex items-center gap-1.5 p-1.5 bg-slate-950 rounded-lg border border-slate-800"
+                    class="flex items-center gap-1.5 p-1.5 bg-white rounded-xl border border-slate-200 shadow-2xs"
                   >
                     <input
                       :value="m.label"
                       @input="updateMetric(mIdx, 'label', ($event.target as HTMLInputElement).value)"
                       type="text"
                       placeholder="Label"
-                      class="w-1/2 px-2 py-1 rounded bg-slate-900 border border-slate-700 text-slate-200 text-[11px] outline-hidden"
+                      class="w-1/2 px-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-slate-800 text-[11px] font-medium outline-hidden"
                     />
                     <input
                       :value="m.value"
                       @input="updateMetric(mIdx, 'value', ($event.target as HTMLInputElement).value)"
                       type="text"
                       placeholder="Nilai"
-                      class="w-1/2 px-2 py-1 rounded bg-slate-900 border border-slate-700 text-slate-200 text-[11px] outline-hidden font-bold"
+                      class="w-1/2 px-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-red-700 text-[11px] outline-hidden font-bold"
                     />
                     <button
                       type="button"
                       @click="removeMetric(mIdx)"
-                      class="text-slate-500 hover:text-rose-400 p-1 cursor-pointer"
+                      class="text-slate-400 hover:text-rose-600 p-1 cursor-pointer"
                     >
                       <Trash2 class="w-3.5 h-3.5" />
                     </button>
@@ -1012,13 +1051,13 @@ function applyGeneralPreset() {
               </div>
 
               <!-- Specs Table Rows -->
-              <div class="space-y-2 pt-2 border-t border-slate-800">
+              <div class="space-y-2 pt-2 border-t border-slate-200/80">
                 <div class="flex items-center justify-between">
-                  <span class="text-[11px] font-bold text-slate-300">Tabel Spesifikasi Teknis</span>
+                  <span class="text-[11px] font-bold text-slate-700">Tabel Spesifikasi Teknis</span>
                   <button
                     type="button"
                     @click="addSpec"
-                    class="text-[10px] text-red-400 hover:text-red-300 font-bold flex items-center gap-0.5 cursor-pointer"
+                    class="text-[10px] text-red-600 hover:text-red-700 font-bold flex items-center gap-0.5 cursor-pointer"
                   >
                     <Plus class="w-3 h-3" /> Tambah Baris
                   </button>
@@ -1027,26 +1066,26 @@ function applyGeneralPreset() {
                   <div
                     v-for="(s, sIdx) in specs"
                     :key="sIdx"
-                    class="flex items-center gap-1.5 p-1.5 bg-slate-950 rounded-lg border border-slate-800"
+                    class="flex items-center gap-1.5 p-1.5 bg-white rounded-xl border border-slate-200 shadow-2xs"
                   >
                     <input
                       :value="s.label"
                       @input="updateSpec(sIdx, 'label', ($event.target as HTMLInputElement).value)"
                       type="text"
                       placeholder="Parameter"
-                      class="w-1/2 px-2 py-1 rounded bg-slate-900 border border-slate-700 text-slate-200 text-[11px] outline-hidden"
+                      class="w-1/2 px-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-slate-800 text-[11px] outline-hidden"
                     />
                     <input
                       :value="s.value"
                       @input="updateSpec(sIdx, 'value', ($event.target as HTMLInputElement).value)"
                       type="text"
                       placeholder="Nilai Spek"
-                      class="w-1/2 px-2 py-1 rounded bg-slate-900 border border-slate-700 text-slate-200 text-[11px] outline-hidden font-medium"
+                      class="w-1/2 px-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-slate-900 text-[11px] outline-hidden font-bold"
                     />
                     <button
                       type="button"
                       @click="removeSpec(sIdx)"
-                      class="text-slate-500 hover:text-rose-400 p-1 cursor-pointer"
+                      class="text-slate-400 hover:text-rose-600 p-1 cursor-pointer"
                     >
                       <Trash2 class="w-3.5 h-3.5" />
                     </button>
@@ -1055,15 +1094,15 @@ function applyGeneralPreset() {
               </div>
 
               <!-- Color / Texture Swatches -->
-              <div class="space-y-2 pt-2 border-t border-slate-800">
+              <div class="space-y-2 pt-2 border-t border-slate-200/80">
                 <div class="flex items-center justify-between">
-                  <span class="text-[11px] font-bold text-slate-300">
+                  <span class="text-[11px] font-bold text-slate-700">
                     {{ activeTemplate === 'decorative-door' ? 'Tekstur Corak Kayu' : 'Pilihan Warna Zinium' }}
                   </span>
                   <button
                     type="button"
                     @click="addColor"
-                    class="text-[10px] text-red-400 hover:text-red-300 font-bold flex items-center gap-0.5 cursor-pointer"
+                    class="text-[10px] text-red-600 hover:text-red-700 font-bold flex items-center gap-0.5 cursor-pointer"
                   >
                     <Plus class="w-3 h-3" /> Tambah
                   </button>
@@ -1072,32 +1111,32 @@ function applyGeneralPreset() {
                   <div
                     v-for="(c, cIdx) in colors"
                     :key="cIdx"
-                    class="flex items-center gap-1.5 p-1.5 bg-slate-950 rounded-lg border border-slate-800"
+                    class="flex items-center gap-1.5 p-1.5 bg-white rounded-xl border border-slate-200 shadow-2xs"
                   >
                     <input
                       :value="c.hex"
                       @input="updateColor(cIdx, 'hex', ($event.target as HTMLInputElement).value)"
                       type="color"
-                      class="w-7 h-7 rounded border border-slate-700 bg-transparent cursor-pointer shrink-0"
+                      class="w-7 h-7 rounded border border-slate-300 bg-transparent cursor-pointer shrink-0"
                     />
                     <input
                       :value="c.name"
                       @input="updateColor(cIdx, 'name', ($event.target as HTMLInputElement).value)"
                       type="text"
                       placeholder="Nama Warna"
-                      class="flex-1 px-2 py-1 rounded bg-slate-900 border border-slate-700 text-slate-200 text-[11px] outline-hidden"
+                      class="flex-1 px-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-slate-800 text-[11px] outline-hidden font-medium"
                     />
                     <input
                       :value="c.code || ''"
                       @input="updateColor(cIdx, 'code', ($event.target as HTMLInputElement).value)"
                       type="text"
                       placeholder="Kode"
-                      class="w-16 px-1.5 py-1 rounded bg-slate-900 border border-slate-700 text-slate-200 text-[10px] font-mono outline-hidden"
+                      class="w-16 px-2 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-slate-600 text-[10px] font-mono outline-hidden"
                     />
                     <button
                       type="button"
                       @click="removeColor(cIdx)"
-                      class="text-slate-500 hover:text-rose-400 p-1 cursor-pointer"
+                      class="text-slate-400 hover:text-rose-600 p-1 cursor-pointer"
                     >
                       <Trash2 class="w-3.5 h-3.5" />
                     </button>
@@ -1108,25 +1147,29 @@ function applyGeneralPreset() {
           </div>
 
           <!-- SECTION 6: Fitur & Keunggulan -->
-          <div class="bg-slate-950/60 rounded-xl border border-slate-800 overflow-hidden">
+          <div
+            :id="'sidebar-section-features'"
+            class="bg-white rounded-2xl border transition-all shadow-2xs overflow-hidden"
+            :class="activeEditingSection === 'features' ? 'border-red-500 ring-2 ring-red-500/20 shadow-xs' : 'border-slate-200/90'"
+          >
             <button
               type="button"
               @click="toggleSection('features')"
-              class="w-full px-3.5 py-3 flex items-center justify-between text-left font-bold text-slate-200 hover:bg-slate-800/50 transition cursor-pointer"
+              class="w-full px-4 py-3 flex items-center justify-between text-left font-bold text-slate-800 hover:bg-slate-50 transition cursor-pointer"
             >
-              <div class="flex items-center gap-2">
-                <ShieldCheck class="w-4 h-4 text-amber-400" />
-                <span>6. Fitur &amp; Keunggulan ({{ features.length }})</span>
+              <div class="flex items-center gap-2.5">
+                <span class="w-6 h-6 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center font-bold text-xs">6</span>
+                <span class="text-xs font-bold text-slate-900">Fitur &amp; Keunggulan ({{ features.length }})</span>
               </div>
-              <ChevronDown class="w-4 h-4 text-slate-500 transition-transform" :class="{ 'rotate-180': openSections.features }" />
+              <ChevronDown class="w-4 h-4 text-slate-400 transition-transform" :class="{ 'rotate-180': openSections.features }" />
             </button>
 
-            <div v-show="openSections.features" class="p-3.5 border-t border-slate-800/80 space-y-3 bg-slate-900/60">
+            <div v-show="openSections.features" class="p-4 border-t border-slate-100 space-y-3 bg-slate-50/40">
               <div class="flex justify-end">
                 <button
                   type="button"
                   @click="addFeature"
-                  class="text-[10px] text-red-400 hover:text-red-300 font-bold flex items-center gap-1 cursor-pointer"
+                  class="text-[10px] text-red-600 hover:text-red-700 font-bold flex items-center gap-1 cursor-pointer"
                 >
                   <Plus class="w-3 h-3" /> Tambah Keunggulan
                 </button>
@@ -1136,20 +1179,20 @@ function applyGeneralPreset() {
                 <div
                   v-for="(f, fIdx) in features"
                   :key="fIdx"
-                  class="p-2.5 bg-slate-950 rounded-lg border border-slate-800 space-y-2"
+                  class="p-3 bg-white rounded-xl border border-slate-200 shadow-2xs space-y-2"
                 >
                   <div class="flex items-center justify-between gap-2">
                     <select
                       :value="f.icon || 'ShieldCheck'"
                       @change="updateFeature(fIdx, 'icon', ($event.target as HTMLSelectElement).value)"
-                      class="px-2 py-1 rounded bg-slate-900 border border-slate-700 text-slate-200 text-[10px] outline-hidden"
+                      class="px-2 py-1 rounded-lg bg-slate-50 border border-slate-200 text-slate-700 text-[10px] font-bold outline-hidden"
                     >
                       <option v-for="ic in POPULAR_ICONS" :key="ic" :value="ic">{{ ic }}</option>
                     </select>
                     <button
                       type="button"
                       @click="removeFeature(fIdx)"
-                      class="text-slate-500 hover:text-rose-400 cursor-pointer"
+                      class="text-slate-400 hover:text-rose-600 cursor-pointer"
                     >
                       <Trash2 class="w-3.5 h-3.5" />
                     </button>
@@ -1159,14 +1202,14 @@ function applyGeneralPreset() {
                     @input="updateFeature(fIdx, 'title', ($event.target as HTMLInputElement).value)"
                     type="text"
                     placeholder="Judul Keunggulan"
-                    class="w-full px-2 py-1 rounded bg-slate-900 border border-slate-700 text-slate-200 text-[11px] font-bold outline-hidden"
+                    class="w-full px-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-slate-900 text-[11px] font-bold outline-hidden"
                   />
                   <textarea
                     :value="f.description"
                     @input="updateFeature(fIdx, 'description', ($event.target as HTMLTextAreaElement).value)"
                     rows="2"
                     placeholder="Penjelasan keunggulan produk..."
-                    class="w-full px-2 py-1 rounded bg-slate-900 border border-slate-700 text-slate-300 text-[11px] outline-hidden leading-relaxed"
+                    class="w-full px-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-slate-700 text-[11px] outline-hidden leading-relaxed"
                   ></textarea>
                 </div>
               </div>
@@ -1174,25 +1217,29 @@ function applyGeneralPreset() {
           </div>
 
           <!-- SECTION 7: Varian Profil Produk -->
-          <div class="bg-slate-950/60 rounded-xl border border-slate-800 overflow-hidden">
+          <div
+            :id="'sidebar-section-variants'"
+            class="bg-white rounded-2xl border transition-all shadow-2xs overflow-hidden"
+            :class="activeEditingSection === 'variants' ? 'border-red-500 ring-2 ring-red-500/20 shadow-xs' : 'border-slate-200/90'"
+          >
             <button
               type="button"
               @click="toggleSection('variants')"
-              class="w-full px-3.5 py-3 flex items-center justify-between text-left font-bold text-slate-200 hover:bg-slate-800/50 transition cursor-pointer"
+              class="w-full px-4 py-3 flex items-center justify-between text-left font-bold text-slate-800 hover:bg-slate-50 transition cursor-pointer"
             >
-              <div class="flex items-center gap-2">
-                <Grid class="w-4 h-4 text-cyan-400" />
-                <span>7. Pilihan Profil / Tipe ({{ variants.length }})</span>
+              <div class="flex items-center gap-2.5">
+                <span class="w-6 h-6 rounded-lg bg-cyan-50 text-cyan-600 flex items-center justify-center font-bold text-xs">7</span>
+                <span class="text-xs font-bold text-slate-900">Pilihan Profil / Tipe ({{ variants.length }})</span>
               </div>
-              <ChevronDown class="w-4 h-4 text-slate-500 transition-transform" :class="{ 'rotate-180': openSections.variants }" />
+              <ChevronDown class="w-4 h-4 text-slate-400 transition-transform" :class="{ 'rotate-180': openSections.variants }" />
             </button>
 
-            <div v-show="openSections.variants" class="p-3.5 border-t border-slate-800/80 space-y-3 bg-slate-900/60">
+            <div v-show="openSections.variants" class="p-4 border-t border-slate-100 space-y-3 bg-slate-50/40">
               <div class="flex justify-end">
                 <button
                   type="button"
                   @click="addVariant"
-                  class="text-[10px] text-red-400 hover:text-red-300 font-bold flex items-center gap-1 cursor-pointer"
+                  class="text-[10px] text-red-600 hover:text-red-700 font-bold flex items-center gap-1 cursor-pointer"
                 >
                   <Plus class="w-3 h-3" /> Tambah Profil
                 </button>
@@ -1202,7 +1249,7 @@ function applyGeneralPreset() {
                 <div
                   v-for="(v, vIdx) in variants"
                   :key="vIdx"
-                  class="p-2.5 bg-slate-950 rounded-lg border border-slate-800 space-y-2"
+                  class="p-3 bg-white rounded-xl border border-slate-200 shadow-2xs space-y-2"
                 >
                   <div class="flex items-center justify-between">
                     <input
@@ -1210,12 +1257,12 @@ function applyGeneralPreset() {
                       @input="updateVariant(vIdx, 'name', ($event.target as HTMLInputElement).value)"
                       type="text"
                       placeholder="Nama Varian (cth: Ecoclip 690 atau C75.100)"
-                      class="flex-1 px-2 py-1 rounded bg-slate-900 border border-slate-700 text-slate-200 text-[11px] font-bold outline-hidden"
+                      class="flex-1 px-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-slate-900 text-[11px] font-bold outline-hidden"
                     />
                     <button
                       type="button"
                       @click="removeVariant(vIdx)"
-                      class="text-slate-500 hover:text-rose-400 ml-2 cursor-pointer"
+                      class="text-slate-400 hover:text-rose-600 ml-2 cursor-pointer"
                     >
                       <Trash2 class="w-3.5 h-3.5" />
                     </button>
@@ -1226,14 +1273,14 @@ function applyGeneralPreset() {
                       @input="updateVariant(vIdx, 'lebar_efektif', ($event.target as HTMLInputElement).value)"
                       type="text"
                       placeholder="Lebar Efektif / Tebal"
-                      class="px-2 py-1 rounded bg-slate-900 border border-slate-700 text-slate-200 text-[10px] outline-hidden"
+                      class="px-2 py-1 rounded bg-slate-50 border border-slate-200 text-slate-800 text-[10px] outline-hidden"
                     />
                     <input
                       :value="v.tinggi_gelombang"
                       @input="updateVariant(vIdx, 'tinggi_gelombang', ($event.target as HTMLInputElement).value)"
                       type="text"
                       placeholder="Tinggi Gelombang / Dimensi"
-                      class="px-2 py-1 rounded bg-slate-900 border border-slate-700 text-slate-200 text-[10px] outline-hidden"
+                      class="px-2 py-1 rounded bg-slate-50 border border-slate-200 text-slate-800 text-[10px] outline-hidden"
                     />
                   </div>
                   <div class="flex items-center gap-1.5">
@@ -1242,12 +1289,12 @@ function applyGeneralPreset() {
                       @input="updateVariant(vIdx, 'image', ($event.target as HTMLInputElement).value)"
                       type="text"
                       placeholder="URL Gambar Profil"
-                      class="flex-1 px-2 py-1 rounded bg-slate-900 border border-slate-700 text-slate-300 text-[10px] font-mono outline-hidden"
+                      class="flex-1 px-2 py-1 rounded bg-slate-50 border border-slate-200 text-slate-700 text-[10px] font-mono outline-hidden"
                     />
                     <button
                       type="button"
                       @click="openMedia('variants', vIdx)"
-                      class="px-2 py-1 rounded bg-slate-800 text-[10px] text-slate-300 font-semibold cursor-pointer shrink-0"
+                      class="px-2 py-1 rounded bg-slate-100 hover:bg-slate-200 text-[10px] text-slate-700 font-bold cursor-pointer shrink-0"
                     >
                       Gambar
                     </button>
@@ -1258,25 +1305,29 @@ function applyGeneralPreset() {
           </div>
 
           <!-- SECTION 8: Aksesoris Penunjang -->
-          <div class="bg-slate-950/60 rounded-xl border border-slate-800 overflow-hidden">
+          <div
+            :id="'sidebar-section-accessories'"
+            class="bg-white rounded-2xl border transition-all shadow-2xs overflow-hidden"
+            :class="activeEditingSection === 'accessories' ? 'border-red-500 ring-2 ring-red-500/20 shadow-xs' : 'border-slate-200/90'"
+          >
             <button
               type="button"
               @click="toggleSection('accessories')"
-              class="w-full px-3.5 py-3 flex items-center justify-between text-left font-bold text-slate-200 hover:bg-slate-800/50 transition cursor-pointer"
+              class="w-full px-4 py-3 flex items-center justify-between text-left font-bold text-slate-800 hover:bg-slate-50 transition cursor-pointer"
             >
-              <div class="flex items-center gap-2">
-                <Wrench class="w-4 h-4 text-orange-400" />
-                <span>8. Aksesoris Penunjang ({{ accessories.length }})</span>
+              <div class="flex items-center gap-2.5">
+                <span class="w-6 h-6 rounded-lg bg-orange-50 text-orange-600 flex items-center justify-center font-bold text-xs">8</span>
+                <span class="text-xs font-bold text-slate-900">Aksesoris Penunjang ({{ accessories.length }})</span>
               </div>
-              <ChevronDown class="w-4 h-4 text-slate-500 transition-transform" :class="{ 'rotate-180': openSections.accessories }" />
+              <ChevronDown class="w-4 h-4 text-slate-400 transition-transform" :class="{ 'rotate-180': openSections.accessories }" />
             </button>
 
-            <div v-show="openSections.accessories" class="p-3.5 border-t border-slate-800/80 space-y-3 bg-slate-900/60">
+            <div v-show="openSections.accessories" class="p-4 border-t border-slate-100 space-y-3 bg-slate-50/40">
               <div class="flex justify-end">
                 <button
                   type="button"
                   @click="addAccessory"
-                  class="text-[10px] text-red-400 hover:text-red-300 font-bold flex items-center gap-1 cursor-pointer"
+                  class="text-[10px] text-red-600 hover:text-red-700 font-bold flex items-center gap-1 cursor-pointer"
                 >
                   <Plus class="w-3 h-3" /> Tambah Aksesoris
                 </button>
@@ -1286,7 +1337,7 @@ function applyGeneralPreset() {
                 <div
                   v-for="(a, aIdx) in accessories"
                   :key="aIdx"
-                  class="p-2.5 bg-slate-950 rounded-lg border border-slate-800 space-y-2"
+                  class="p-3 bg-white rounded-xl border border-slate-200 shadow-2xs space-y-2"
                 >
                   <div class="flex items-center justify-between">
                     <input
@@ -1294,12 +1345,12 @@ function applyGeneralPreset() {
                       @input="updateAccessory(aIdx, 'name', ($event.target as HTMLInputElement).value)"
                       type="text"
                       placeholder="Nama Aksesoris"
-                      class="flex-1 px-2 py-1 rounded bg-slate-900 border border-slate-700 text-slate-200 text-[11px] font-bold outline-hidden"
+                      class="flex-1 px-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-slate-900 text-[11px] font-bold outline-hidden"
                     />
                     <button
                       type="button"
                       @click="removeAccessory(aIdx)"
-                      class="text-slate-500 hover:text-rose-400 ml-2 cursor-pointer"
+                      class="text-slate-400 hover:text-rose-600 ml-2 cursor-pointer"
                     >
                       <Trash2 class="w-3.5 h-3.5" />
                     </button>
@@ -1309,7 +1360,7 @@ function applyGeneralPreset() {
                     @input="updateAccessory(aIdx, 'subtitle', ($event.target as HTMLInputElement).value)"
                     type="text"
                     placeholder="Subtitle / Keterangan"
-                    class="w-full px-2 py-1 rounded bg-slate-900 border border-slate-700 text-slate-300 text-[10px] outline-hidden"
+                    class="w-full px-2 py-1 rounded bg-slate-50 border border-slate-200 text-slate-700 text-[10px] outline-hidden"
                   />
                   <div class="flex items-center gap-1.5">
                     <input
@@ -1317,12 +1368,12 @@ function applyGeneralPreset() {
                       @input="updateAccessory(aIdx, 'image', ($event.target as HTMLInputElement).value)"
                       type="text"
                       placeholder="URL Gambar Aksesoris"
-                      class="flex-1 px-2 py-1 rounded bg-slate-900 border border-slate-700 text-slate-300 text-[10px] font-mono outline-hidden"
+                      class="flex-1 px-2 py-1 rounded bg-slate-50 border border-slate-200 text-slate-700 text-[10px] font-mono outline-hidden"
                     />
                     <button
                       type="button"
                       @click="openMedia('accessories', aIdx)"
-                      class="px-2 py-1 rounded bg-slate-800 text-[10px] text-slate-300 font-semibold cursor-pointer shrink-0"
+                      class="px-2 py-1 rounded bg-slate-100 hover:bg-slate-200 text-[10px] text-slate-700 font-bold cursor-pointer shrink-0"
                     >
                       Pilih
                     </button>
@@ -1333,39 +1384,43 @@ function applyGeneralPreset() {
           </div>
 
           <!-- SECTION 9: Video & Cara Pasang -->
-          <div class="bg-slate-950/60 rounded-xl border border-slate-800 overflow-hidden">
+          <div
+            :id="'sidebar-section-video'"
+            class="bg-white rounded-2xl border transition-all shadow-2xs overflow-hidden"
+            :class="activeEditingSection === 'video' ? 'border-red-500 ring-2 ring-red-500/20 shadow-xs' : 'border-slate-200/90'"
+          >
             <button
               type="button"
               @click="toggleSection('video')"
-              class="w-full px-3.5 py-3 flex items-center justify-between text-left font-bold text-slate-200 hover:bg-slate-800/50 transition cursor-pointer"
+              class="w-full px-4 py-3 flex items-center justify-between text-left font-bold text-slate-800 hover:bg-slate-50 transition cursor-pointer"
             >
-              <div class="flex items-center gap-2">
-                <Video class="w-4 h-4 text-rose-400" />
-                <span>9. Video &amp; Panduan Pemasangan</span>
+              <div class="flex items-center gap-2.5">
+                <span class="w-6 h-6 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center font-bold text-xs">9</span>
+                <span class="text-xs font-bold text-slate-900">Video &amp; Panduan Pemasangan</span>
               </div>
-              <ChevronDown class="w-4 h-4 text-slate-500 transition-transform" :class="{ 'rotate-180': openSections.video }" />
+              <ChevronDown class="w-4 h-4 text-slate-400 transition-transform" :class="{ 'rotate-180': openSections.video }" />
             </button>
 
-            <div v-show="openSections.video" class="p-3.5 border-t border-slate-800/80 space-y-3 bg-slate-900/60">
+            <div v-show="openSections.video" class="p-4 border-t border-slate-100 space-y-3.5 bg-slate-50/40">
               <div class="space-y-1">
-                <label class="block text-[11px] font-semibold text-slate-400">URL YouTube Video Tutorial</label>
+                <label class="block text-[11px] font-bold text-slate-700">URL YouTube Video Tutorial</label>
                 <input
                   :value="getFields().video_url || ''"
                   @input="updateSubField('video_url', ($event.target as HTMLInputElement).value)"
                   type="text"
                   placeholder="https://www.youtube.com/watch?v=..."
-                  class="w-full px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-slate-100 text-[11px] font-mono outline-hidden"
+                  class="w-full px-3 py-2 rounded-xl bg-white border border-slate-300 text-slate-900 text-[11px] font-mono outline-hidden shadow-2xs"
                 />
               </div>
 
               <!-- Installation steps -->
-              <div class="space-y-2 pt-2 border-t border-slate-800">
+              <div class="space-y-2 pt-2 border-t border-slate-200/80">
                 <div class="flex items-center justify-between">
-                  <span class="text-[11px] font-bold text-slate-300">Langkah Pemasangan ({{ steps.length }})</span>
+                  <span class="text-[11px] font-bold text-slate-700">Langkah Pemasangan ({{ steps.length }})</span>
                   <button
                     type="button"
                     @click="addStep"
-                    class="text-[10px] text-red-400 hover:text-red-300 font-bold flex items-center gap-0.5 cursor-pointer"
+                    class="text-[10px] text-red-600 hover:text-red-700 font-bold flex items-center gap-0.5 cursor-pointer"
                   >
                     <Plus class="w-3 h-3" /> Tambah Langkah
                   </button>
@@ -1374,9 +1429,9 @@ function applyGeneralPreset() {
                   <div
                     v-for="(st, stIdx) in steps"
                     :key="stIdx"
-                    class="flex items-start gap-1.5 p-1.5 bg-slate-950 rounded-lg border border-slate-800"
+                    class="flex items-start gap-2 p-2 bg-white rounded-xl border border-slate-200 shadow-2xs"
                   >
-                    <span class="w-4 h-4 rounded-full bg-red-600 text-white text-[9px] font-bold flex items-center justify-center shrink-0 mt-1">
+                    <span class="w-5 h-5 rounded-full bg-red-600 text-white text-[9px] font-bold flex items-center justify-center shrink-0 mt-0.5">
                       {{ stIdx + 1 }}
                     </span>
                     <textarea
@@ -1384,12 +1439,12 @@ function applyGeneralPreset() {
                       @input="updateStep(stIdx, ($event.target as HTMLTextAreaElement).value)"
                       rows="2"
                       placeholder="Instruksi langkah..."
-                      class="flex-1 px-2 py-1 rounded bg-slate-900 border border-slate-700 text-slate-200 text-[11px] outline-hidden leading-relaxed"
+                      class="flex-1 px-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-slate-800 text-[11px] outline-hidden leading-relaxed"
                     ></textarea>
                     <button
                       type="button"
                       @click="removeStep(stIdx)"
-                      class="text-slate-500 hover:text-rose-400 p-1 cursor-pointer"
+                      class="text-slate-400 hover:text-rose-600 p-1 cursor-pointer"
                     >
                       <Trash2 class="w-3.5 h-3.5" />
                     </button>
@@ -1400,45 +1455,49 @@ function applyGeneralPreset() {
           </div>
 
           <!-- SECTION 10: Kontak, Brosur & SEO -->
-          <div class="bg-slate-950/60 rounded-xl border border-slate-800 overflow-hidden">
+          <div
+            :id="'sidebar-section-cta_seo'"
+            class="bg-white rounded-2xl border transition-all shadow-2xs overflow-hidden"
+            :class="activeEditingSection === 'cta_seo' ? 'border-red-500 ring-2 ring-red-500/20 shadow-xs' : 'border-slate-200/90'"
+          >
             <button
               type="button"
               @click="toggleSection('cta_seo')"
-              class="w-full px-3.5 py-3 flex items-center justify-between text-left font-bold text-slate-200 hover:bg-slate-800/50 transition cursor-pointer"
+              class="w-full px-4 py-3 flex items-center justify-between text-left font-bold text-slate-800 hover:bg-slate-50 transition cursor-pointer"
             >
-              <div class="flex items-center gap-2">
-                <MessageCircle class="w-4 h-4 text-emerald-400" />
-                <span>10. WhatsApp, Brosur PDF &amp; SEO</span>
+              <div class="flex items-center gap-2.5">
+                <span class="w-6 h-6 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center font-bold text-xs">10</span>
+                <span class="text-xs font-bold text-slate-900">WhatsApp, Brosur PDF &amp; SEO</span>
               </div>
-              <ChevronDown class="w-4 h-4 text-slate-500 transition-transform" :class="{ 'rotate-180': openSections.cta_seo }" />
+              <ChevronDown class="w-4 h-4 text-slate-400 transition-transform" :class="{ 'rotate-180': openSections.cta_seo }" />
             </button>
 
-            <div v-show="openSections.cta_seo" class="p-3.5 border-t border-slate-800/80 space-y-3 bg-slate-900/60">
+            <div v-show="openSections.cta_seo" class="p-4 border-t border-slate-100 space-y-3.5 bg-slate-50/40">
               <div class="space-y-1">
-                <label class="block text-[11px] font-semibold text-slate-400">Nomor WhatsApp Konsultasi</label>
+                <label class="block text-[11px] font-bold text-slate-700">Nomor WhatsApp Konsultasi</label>
                 <input
                   :value="form.whatsapp_number"
                   @input="updateField('whatsapp_number', ($event.target as HTMLInputElement).value)"
                   type="text"
                   placeholder="6281131158222"
-                  class="w-full px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-slate-100 font-mono outline-hidden"
+                  class="w-full px-3 py-2 rounded-xl bg-white border border-slate-300 text-slate-900 font-mono outline-hidden text-xs shadow-2xs"
                 />
               </div>
 
               <div class="space-y-1">
-                <label class="block text-[11px] font-semibold text-slate-400">Tautan Brosur PDF</label>
+                <label class="block text-[11px] font-bold text-slate-700">Tautan Brosur PDF</label>
                 <div class="flex items-center gap-2">
                   <input
                     :value="form.brochure_pdf"
                     @input="updateField('brochure_pdf', ($event.target as HTMLInputElement).value)"
                     type="text"
                     placeholder="/assets/pdf/katalog-ecoclip.pdf"
-                    class="flex-1 px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-slate-100 text-[11px] font-mono outline-hidden"
+                    class="flex-1 px-3 py-2 rounded-xl bg-white border border-slate-300 text-slate-900 text-[11px] font-mono outline-hidden shadow-2xs"
                   />
                   <button
                     type="button"
                     @click="openMedia('brochure_pdf')"
-                    class="px-2.5 py-1.5 rounded-lg bg-slate-800 text-[11px] text-slate-200 font-semibold cursor-pointer shrink-0"
+                    class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold cursor-pointer shrink-0 shadow-2xs"
                   >
                     File
                   </button>
@@ -1446,24 +1505,24 @@ function applyGeneralPreset() {
               </div>
 
               <div class="space-y-1">
-                <label class="block text-[11px] font-semibold text-slate-400">SEO Meta Title</label>
+                <label class="block text-[11px] font-bold text-slate-700">SEO Meta Title</label>
                 <input
                   :value="form.seo_title"
                   @input="updateField('seo_title', ($event.target as HTMLInputElement).value)"
                   type="text"
                   placeholder="Ecoclip (690 & 1000) - Kencana"
-                  class="w-full px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-slate-100 outline-hidden"
+                  class="w-full px-3 py-2 rounded-xl bg-white border border-slate-300 text-slate-900 outline-hidden text-xs shadow-2xs"
                 />
               </div>
 
               <div class="space-y-1">
-                <label class="block text-[11px] font-semibold text-slate-400">SEO Meta Description</label>
+                <label class="block text-[11px] font-bold text-slate-700">SEO Meta Description</label>
                 <textarea
                   :value="form.meta_description"
                   @input="updateField('meta_description', ($event.target as HTMLTextAreaElement).value)"
                   rows="2"
                   placeholder="Deskripsi produk untuk Google Search..."
-                  class="w-full px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-slate-100 outline-hidden leading-relaxed"
+                  class="w-full px-3 py-2 rounded-xl bg-white border border-slate-300 text-slate-900 outline-hidden leading-relaxed text-xs shadow-2xs"
                 ></textarea>
               </div>
             </div>
@@ -1471,36 +1530,47 @@ function applyGeneralPreset() {
         </div>
       </aside>
 
-      <!-- ─── RIGHT: LIVE VISUAL CANVAS (AUTHENTIC FRONTEND TEMPLATE MATCH) ─── -->
-      <main class="flex-1 bg-slate-950/90 overflow-y-auto p-4 sm:p-6 lg:p-8 flex flex-col items-center select-text custom-scrollbar">
+      <!-- ─── RIGHT: LIVE VISUAL CANVAS (INTERACTIVE CLICK-TO-EDIT & SMOOTH SCROLL) ─── -->
+      <main
+        id="canvas-viewport-container"
+        class="flex-1 bg-slate-200/90 overflow-y-auto p-4 sm:p-6 lg:p-8 flex flex-col items-center select-text custom-scrollbar scroll-smooth relative"
+      >
+        <!-- Canvas Frame Floating Notice -->
+        <div class="mb-3 px-4 py-1.5 rounded-full bg-white/95 backdrop-blur-md border border-slate-300/80 shadow-xs text-[11px] font-semibold text-slate-600 flex items-center gap-2 sticky top-0 z-30">
+          <MousePointerClick class="w-3.5 h-3.5 text-red-600 animate-pulse" />
+          <span>Klik komponen di bawah untuk langsung mengedit di panel kiri</span>
+          <span class="text-slate-300">•</span>
+          <span class="text-slate-500 font-mono text-[10px]">Scroll ke bawah untuk melihat seluruh halaman</span>
+        </div>
+
         <!-- Visual Canvas Wrapper (Adapts to Device Mode) -->
         <div
-          class="transition-all duration-300 bg-white text-slate-800 shadow-2xl relative"
+          class="transition-all duration-300 bg-white text-slate-800 shadow-2xl relative w-full mb-12"
           :class="{
-            'w-full max-w-5xl rounded-2xl border border-slate-700/80 overflow-hidden': deviceMode === 'desktop',
-            'w-[768px] rounded-3xl border-8 border-slate-800 shadow-slate-950/80 overflow-hidden my-auto': deviceMode === 'tablet',
-            'w-[375px] rounded-[40px] border-[10px] border-slate-800 shadow-slate-950/80 overflow-hidden my-auto': deviceMode === 'mobile',
+            'max-w-5xl rounded-2xl border border-slate-300/90 overflow-visible': deviceMode === 'desktop',
+            'w-[768px] rounded-3xl border-8 border-slate-800 shadow-slate-900/60 overflow-visible': deviceMode === 'tablet',
+            'w-[375px] rounded-[40px] border-[10px] border-slate-800 shadow-slate-900/60 overflow-visible': deviceMode === 'mobile',
           }"
         >
           <!-- Mock Browser / Mobile Header -->
           <div
             v-if="deviceMode === 'desktop'"
-            class="h-8 bg-slate-100 border-b border-slate-200 px-4 flex items-center justify-between text-[11px] text-slate-500 shrink-0"
+            class="h-9 bg-slate-100 border-b border-slate-200/90 px-4 flex items-center justify-between text-[11px] text-slate-500 shrink-0 rounded-t-2xl"
           >
             <div class="flex items-center gap-1.5">
               <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
               <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
               <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
             </div>
-            <div class="px-3 py-0.5 rounded-md bg-white border border-slate-200 font-mono text-[10px] text-slate-600 flex items-center gap-1.5">
+            <div class="px-4 py-1 rounded-md bg-white border border-slate-200 font-mono text-[10px] text-slate-600 flex items-center gap-1.5 shadow-2xs">
               <span>https://kencana.id/produk/{{ form.slug || 'nama-produk' }}</span>
             </div>
-            <span class="text-[10px] font-semibold text-slate-400">Preview: {{ activeTemplate }}</span>
+            <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Preview: {{ activeTemplate }}</span>
           </div>
 
           <div
             v-else-if="deviceMode === 'mobile'"
-            class="h-6 bg-slate-800 flex items-center justify-center relative shrink-0"
+            class="h-6 bg-slate-800 flex items-center justify-center relative shrink-0 rounded-t-[30px]"
           >
             <div class="w-24 h-3.5 bg-slate-950 rounded-b-xl"></div>
           </div>
@@ -1508,9 +1578,21 @@ function applyGeneralPreset() {
           <!-- ═══════════════════════════════════════════════════════════ -->
           <!-- AUTHENTIC KENCANA FRONTEND TEMPLATE RENDER -->
           <!-- ═══════════════════════════════════════════════════════════ -->
-          <div class="bg-white min-h-[800px] text-slate-800 font-sans antialiased">
+          <div class="bg-white min-h-[800px] text-slate-800 font-sans antialiased overflow-hidden">
             <!-- 1. HERO BANNER WITH BREADCRUMBS & CENTERED TITLE (Matching ProductHeroBanner.vue) -->
-            <header class="relative w-full overflow-hidden flex flex-col justify-between min-h-[340px] sm:min-h-[420px] pt-16 pb-12 bg-slate-900">
+            <header
+              @click="focusSection('hero')"
+              class="relative w-full overflow-hidden flex flex-col justify-between min-h-[360px] sm:min-h-[440px] pt-16 pb-12 bg-slate-900 group cursor-pointer transition-all hover:ring-4 hover:ring-red-500/80 hover:ring-inset"
+              title="Klik untuk mengedit Hero Banner"
+            >
+              <!-- Hover Edit Badge -->
+              <div class="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity z-20 pointer-events-none">
+                <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-red-600 text-white text-[11px] font-extrabold shadow-lg">
+                  <Edit3 class="w-3.5 h-3.5" />
+                  <span>Edit Hero Banner</span>
+                </span>
+              </div>
+
               <!-- Background image full cover -->
               <img
                 :src="form.hero_image || (activeTemplate === 'structural-spec' ? '/assets/img/galvaniss.webp' : activeTemplate === 'decorative-door' ? '/assets/img/ceil.png' : '/assets/roofing-walling/atap/prod-ecoclip.png')"
@@ -1554,8 +1636,17 @@ function applyGeneralPreset() {
             <!-- TEMPLATE VARIANT A: STRUCTURAL SPEC (Giant Horizontal Profile Visual - Like Kanal C / Hollow) -->
             <section
               v-if="activeTemplate === 'structural-spec'"
-              class="w-full bg-white pt-8 pb-10 text-center overflow-hidden border-b border-slate-100"
+              @click="focusSection('intro')"
+              class="w-full bg-white pt-8 pb-10 text-center overflow-hidden border-b border-slate-100 group cursor-pointer transition-all hover:ring-4 hover:ring-red-500/80 hover:ring-inset relative"
+              title="Klik untuk mengedit Profil & Intro"
             >
+              <div class="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity z-20 pointer-events-none">
+                <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-red-600 text-white text-[11px] font-extrabold shadow-lg">
+                  <Edit3 class="w-3.5 h-3.5" />
+                  <span>Edit Profil &amp; Intro</span>
+                </span>
+              </div>
+
               <div class="max-w-4xl mx-auto px-4 space-y-6">
                 <!-- Giant Horizontal Render of Profile -->
                 <div class="w-full flex justify-center items-center py-2">
@@ -1587,8 +1678,17 @@ function applyGeneralPreset() {
             <!-- TEMPLATE VARIANT B: ROOFING VISUAL (Standing 3D Mockup + Feature Showcase - Like Ecoclip / Spandek) -->
             <section
               v-else-if="activeTemplate === 'roofing-visual'"
-              class="w-full bg-white pt-8 pb-10 overflow-hidden border-b border-slate-100"
+              @click="focusSection('intro')"
+              class="w-full bg-white pt-8 pb-10 overflow-hidden border-b border-slate-100 group cursor-pointer transition-all hover:ring-4 hover:ring-red-500/80 hover:ring-inset relative"
+              title="Klik untuk mengedit Mockup & Intro"
             >
+              <div class="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity z-20 pointer-events-none">
+                <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-red-600 text-white text-[11px] font-extrabold shadow-lg">
+                  <Edit3 class="w-3.5 h-3.5" />
+                  <span>Edit Mockup &amp; Intro</span>
+                </span>
+              </div>
+
               <div class="max-w-4xl mx-auto px-4 sm:px-6">
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
                   <!-- Standing Mockup Visual -->
@@ -1623,8 +1723,17 @@ function applyGeneralPreset() {
             <!-- TEMPLATE VARIANT C: DECORATIVE / DOOR (Door Lifestyle Render) -->
             <section
               v-else-if="activeTemplate === 'decorative-door'"
-              class="w-full bg-white pt-8 pb-10 overflow-hidden border-b border-slate-100"
+              @click="focusSection('intro')"
+              class="w-full bg-white pt-8 pb-10 overflow-hidden border-b border-slate-100 group cursor-pointer transition-all hover:ring-4 hover:ring-red-500/80 hover:ring-inset relative"
+              title="Klik untuk mengedit Daun Pintu & Intro"
             >
+              <div class="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity z-20 pointer-events-none">
+                <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-red-600 text-white text-[11px] font-extrabold shadow-lg">
+                  <Edit3 class="w-3.5 h-3.5" />
+                  <span>Edit Daun Pintu &amp; Intro</span>
+                </span>
+              </div>
+
               <div class="max-w-4xl mx-auto px-4 sm:px-6">
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
                   <!-- Standing Door Mockup -->
@@ -1653,7 +1762,18 @@ function applyGeneralPreset() {
             </section>
 
             <!-- TEMPLATE VARIANT D: GENERAL / INSULATION -->
-            <section v-else class="w-full bg-white pt-8 pb-10 overflow-hidden border-b border-slate-100">
+            <section
+              v-else
+              @click="focusSection('intro')"
+              class="w-full bg-white pt-8 pb-10 overflow-hidden border-b border-slate-100 group cursor-pointer transition-all hover:ring-4 hover:ring-red-500/80 hover:ring-inset relative"
+            >
+              <div class="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity z-20 pointer-events-none">
+                <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-red-600 text-white text-[11px] font-extrabold shadow-lg">
+                  <Edit3 class="w-3.5 h-3.5" />
+                  <span>Edit Intro</span>
+                </span>
+              </div>
+
               <div class="max-w-4xl mx-auto px-4 sm:px-6">
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
                   <div class="bg-slate-50 rounded-2xl p-6 border border-slate-200 flex items-center justify-center min-h-[200px]">
@@ -1681,10 +1801,19 @@ function applyGeneralPreset() {
             <!-- 3. TECHNICAL BANNER SECTION (Matching ProductTechnicalBanner.vue) -->
             <section
               v-if="getFields().banner_text || !getFields().hide_technical_banner"
-              class="relative w-full min-h-[220px] bg-slate-900 bg-cover bg-center flex items-center overflow-hidden"
+              @click="focusSection('tech_banner')"
+              class="relative w-full min-h-[220px] bg-slate-900 bg-cover bg-center flex items-center overflow-hidden group cursor-pointer transition-all hover:ring-4 hover:ring-red-500/80 hover:ring-inset"
               style="background-image: url('/assets/roofing-walling/atap/banner-teknis.jpg'); background-color: #1e293b;"
+              title="Klik untuk mengedit Technical Quote Banner"
             >
-              <!-- Directional gradient from black/75 to transparent -->
+              <div class="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity z-20 pointer-events-none">
+                <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-red-600 text-white text-[11px] font-extrabold shadow-lg">
+                  <Edit3 class="w-3.5 h-3.5" />
+                  <span>Edit Quote Teknis</span>
+                </span>
+              </div>
+
+              <!-- Directional gradient from black/80 to transparent -->
               <div class="absolute inset-0 bg-gradient-to-r from-black/80 via-black/40 to-transparent"></div>
 
               <div class="relative z-10 w-full max-w-4xl mx-auto px-6 py-8">
@@ -1697,19 +1826,16 @@ function applyGeneralPreset() {
                     {{ getFields().banner_text || 'Diproduksi dengan mesin roll-forming berteknologi tinggi untuk memastikan presisi lekukan profil yang sempurna' }}
                   </h3>
                   <div class="pt-1">
-                    <button
-                      type="button"
-                      class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold text-white bg-red-600 hover:bg-red-500 shadow-sm transition"
-                    >
+                    <span class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold text-white bg-red-600 shadow-sm">
                       <span>Lihat Gambar Teknis</span>
-                    </button>
+                    </span>
                   </div>
                 </div>
               </div>
             </section>
 
             <!-- 4. STICKY RED NAVIGATION PILLS (Matching ProductStickyNav.vue) -->
-            <div class="w-full bg-white/95 backdrop-blur-md border-b border-slate-200/80 py-2.5 px-4 sticky top-8 z-10 flex justify-center">
+            <div class="w-full bg-white/95 backdrop-blur-md border-b border-slate-200/80 py-2.5 px-4 sticky top-0 z-10 flex justify-center">
               <div class="inline-flex items-center gap-1.5 p-1 rounded-full bg-slate-100 border border-slate-200 text-xs overflow-x-auto max-w-full">
                 <span class="px-3 py-1 rounded-full bg-red-600 text-white font-bold shadow-2xs">Spesifikasi</span>
                 <span class="px-3 py-1 rounded-full text-slate-600 font-semibold hover:text-slate-900">Fitur &amp; Keunggulan</span>
@@ -1722,9 +1848,18 @@ function applyGeneralPreset() {
             <!-- 5. SIGNATURE RADIAL-GRADIENT BOX (Matching Frontend ProductSpecifications.vue) -->
             <main class="max-w-4xl mx-auto px-4 py-8 space-y-8">
               <div
-                class="w-full rounded-3xl border border-slate-200/70 p-6 sm:p-8 shadow-xs space-y-6"
+                @click="focusSection('specs')"
+                class="w-full rounded-3xl border border-slate-200/70 p-6 sm:p-8 shadow-xs space-y-6 group cursor-pointer transition-all hover:ring-4 hover:ring-red-500/80 hover:ring-inset relative"
                 style="background: radial-gradient(ellipse at center, #FFFFFF 40%, #F0F0F0 100%);"
+                title="Klik untuk mengedit Metrik, Spesifikasi & Warna"
               >
+                <div class="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity z-20 pointer-events-none">
+                  <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-red-600 text-white text-[11px] font-extrabold shadow-lg">
+                    <Edit3 class="w-3.5 h-3.5" />
+                    <span>Edit Spesifikasi &amp; Warna</span>
+                  </span>
+                </div>
+
                 <!-- Key Metrics 4-Column Bar with Red Accent (#B3000B) -->
                 <div v-if="metrics.length > 0" class="bg-slate-50/80 rounded-xl border border-slate-200/80 p-3.5 shadow-2xs">
                   <div class="grid grid-cols-2 md:grid-cols-4 gap-2 md:gap-0 divide-y md:divide-y-0 md:divide-x divide-slate-200/80">
@@ -1767,7 +1902,7 @@ function applyGeneralPreset() {
                         v-for="(c, cIdx) in colors"
                         :key="cIdx"
                         type="button"
-                        @click="previewSelectedColor = c"
+                        @click.stop="previewSelectedColor = c"
                         class="w-7 h-7 rounded-full border transition-all cursor-pointer relative"
                         :class="previewSelectedColor?.name === c.name ? 'ring-2 ring-red-600 ring-offset-2 scale-110' : 'border-slate-300 hover:scale-105'"
                         :style="{ backgroundColor: c.hex }"
@@ -1803,7 +1938,19 @@ function applyGeneralPreset() {
               </div>
 
               <!-- 6. VARIANTS / PROFIL (Matching Frontend Types Grid) -->
-              <section v-if="variants.length > 0" class="space-y-4">
+              <section
+                v-if="variants.length > 0"
+                @click="focusSection('variants')"
+                class="space-y-4 group cursor-pointer transition-all hover:ring-4 hover:ring-red-500/80 hover:ring-inset p-4 rounded-2xl relative"
+                title="Klik untuk mengedit Varian Profil"
+              >
+                <div class="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity z-20 pointer-events-none">
+                  <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-red-600 text-white text-[11px] font-extrabold shadow-lg">
+                    <Edit3 class="w-3.5 h-3.5" />
+                    <span>Edit Varian Profil</span>
+                  </span>
+                </div>
+
                 <div class="text-center space-y-1">
                   <span class="text-[11px] font-bold text-red-600 uppercase tracking-wider">Tipe &amp; Model</span>
                   <h3 class="text-lg font-black text-slate-900">Pilihan Varian Profil</h3>
@@ -1838,7 +1985,19 @@ function applyGeneralPreset() {
               </section>
 
               <!-- 7. AKSESORIS & PENUNJANG (Matching Frontend Accessories) -->
-              <section v-if="accessories.length > 0" class="space-y-4">
+              <section
+                v-if="accessories.length > 0"
+                @click="focusSection('accessories')"
+                class="space-y-4 group cursor-pointer transition-all hover:ring-4 hover:ring-red-500/80 hover:ring-inset p-4 rounded-2xl relative"
+                title="Klik untuk mengedit Aksesoris"
+              >
+                <div class="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity z-20 pointer-events-none">
+                  <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-red-600 text-white text-[11px] font-extrabold shadow-lg">
+                    <Edit3 class="w-3.5 h-3.5" />
+                    <span>Edit Aksesoris</span>
+                  </span>
+                </div>
+
                 <div class="text-center space-y-1">
                   <span class="text-[11px] font-bold text-red-600 uppercase tracking-wider">Aksesoris Original Kencana</span>
                   <h3 class="text-lg font-black text-slate-900">Produk Pendukung &amp; Aksesoris</h3>
@@ -1863,7 +2022,19 @@ function applyGeneralPreset() {
               </section>
 
               <!-- 8. VIDEO PANDUAN & INSTALASI -->
-              <section v-if="youtubeEmbedUrl || steps.length > 0" class="space-y-4">
+              <section
+                v-if="youtubeEmbedUrl || steps.length > 0"
+                @click="focusSection('video')"
+                class="space-y-4 group cursor-pointer transition-all hover:ring-4 hover:ring-red-500/80 hover:ring-inset p-4 rounded-2xl relative"
+                title="Klik untuk mengedit Video & Cara Pasang"
+              >
+                <div class="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity z-20 pointer-events-none">
+                  <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-red-600 text-white text-[11px] font-extrabold shadow-lg">
+                    <Edit3 class="w-3.5 h-3.5" />
+                    <span>Edit Video &amp; Pemasangan</span>
+                  </span>
+                </div>
+
                 <div class="text-center space-y-1">
                   <span class="text-[11px] font-bold text-red-600 uppercase tracking-wider">Panduan Teknis</span>
                   <h3 class="text-lg font-black text-slate-900">Tata Cara Pemasangan di Lapangan</h3>
@@ -1873,9 +2044,7 @@ function applyGeneralPreset() {
                   <div v-if="youtubeEmbedUrl" class="aspect-video bg-black rounded-xl overflow-hidden shadow-md">
                     <iframe
                       :src="youtubeEmbedUrl"
-                      class="w-full h-full border-0"
-                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                      allowfullscreen
+                      class="w-full h-full border-0 pointer-events-none"
                     ></iframe>
                   </div>
                   <div v-else class="aspect-video bg-slate-100 rounded-xl flex items-center justify-center text-slate-400 text-xs">
@@ -1899,15 +2068,42 @@ function applyGeneralPreset() {
             </main>
 
             <!-- 9. PRE-FOOTER BANNER (Matching Frontend prefoot) -->
-            <section class="w-full bg-[#C90000] py-8 px-6 text-center text-white space-y-2 mt-10">
+            <section
+              @click="focusSection('cta_seo')"
+              class="w-full bg-[#C90000] py-8 px-6 text-center text-white space-y-2 mt-10 group cursor-pointer transition-all hover:ring-4 hover:ring-white hover:ring-inset relative"
+              title="Klik untuk mengedit Kontak WhatsApp & Brosur"
+            >
+              <div class="absolute top-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity z-20 pointer-events-none">
+                <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-white text-red-600 text-[11px] font-extrabold shadow-lg">
+                  <Edit3 class="w-3.5 h-3.5" />
+                  <span>Edit Kontak &amp; Brosur</span>
+                </span>
+              </div>
+
               <div class="text-[10px] sm:text-xs uppercase tracking-widest font-extrabold text-red-200">Kencana Ahlinya Baja Ringan</div>
               <h3 class="text-xl sm:text-3xl font-black text-white tracking-tight">Membangun Negeri Bersama KENCANA</h3>
               <p class="text-xs text-red-100 max-w-xl mx-auto leading-relaxed">
                 Solusi atap spandek, rangka baja ringan, dan partisi arsitektural terpercaya untuk pembangunan Indonesia.
               </p>
+              <div class="pt-2 flex items-center justify-center gap-3">
+                <span class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white text-red-700 text-xs font-bold shadow-sm">
+                  <MessageCircle class="w-4 h-4" />
+                  <span>Hubungi WhatsApp</span>
+                </span>
+              </div>
             </section>
           </div>
         </div>
+
+        <!-- Floating Back To Top Button -->
+        <button
+          type="button"
+          @click="scrollCanvasTop"
+          class="fixed bottom-6 right-8 z-30 p-2.5 rounded-full bg-slate-900/90 text-white hover:bg-red-600 shadow-xl border border-slate-700 transition cursor-pointer flex items-center justify-center group"
+          title="Scroll ke atas canvas"
+        >
+          <ArrowUp class="w-4 h-4 group-hover:-translate-y-0.5 transition-transform" />
+        </button>
       </main>
     </div>
 
@@ -1929,10 +2125,10 @@ function applyGeneralPreset() {
   height: 6px;
 }
 .custom-scrollbar::-webkit-scrollbar-track {
-  background: rgba(15, 23, 42, 0.6);
+  background: rgba(226, 232, 240, 0.6);
 }
 .custom-scrollbar::-webkit-scrollbar-thumb {
-  background: rgba(71, 85, 105, 0.6);
+  background: rgba(148, 163, 184, 0.6);
   border-radius: 4px;
 }
 .custom-scrollbar::-webkit-scrollbar-thumb:hover {
