@@ -29,7 +29,7 @@ export interface TemplatePresetContent {
     prefooter_heading: string
     metrics: Array<{ label: string; value: string; unit?: string }>
     specs: Array<{ label: string; value: string; highlight?: boolean }>
-    colors: Array<{ name: string; hex: string; code: string }>
+    colors: Array<{ id?: string; name: string; hex: string; code: string; bgPattern?: string; maskImage?: string; description?: string }>
     showcase_items: Array<{ id: string; badge: string; title: string; description: string; image: string }>
     features: Array<{ id: string; icon: string; title: string; description: string }>
     variants: Array<{ name: string; code: string; lebar_efektif: string; tinggi_gelombang: string; aplikasi: string; image?: string }>
@@ -84,12 +84,54 @@ export const TEMPLATE_PRESETS: Record<TemplateType, TemplatePresetContent> = {
         { label: 'Panjang', value: 'Custom (Dapat diproduksi Roll On Site)' }
       ],
       colors: [
-        { name: 'Biru Bromo', hex: '#1A365D', code: 'BB-01' },
-        { name: 'Merah Carita', hex: '#9B2C2C', code: 'MC-02' },
-        { name: 'Hijau Borneo', hex: '#22543D', code: 'HB-03' },
-        { name: 'Coklat Toraja', hex: '#744210', code: 'CT-04' },
-        { name: 'Abu-abu Kelabu', hex: '#4A5568', code: 'AK-05' },
-        { name: 'Natural Zinium', hex: '#CBD5E0', code: 'NZ-06' }
+        {
+          id: 'biru-bromo',
+          name: 'Biru Bromo',
+          hex: '#1A365D',
+          code: 'BB-01',
+          bgPattern: '/assets/roofing-walling/atap/swatch-clean-biru-bromo.png',
+          maskImage: '/assets/roofing-walling/atap/Mask-group-5-1-300x216.png'
+        },
+        {
+          id: 'merah-carita',
+          name: 'Merah Carita',
+          hex: '#9B2C2C',
+          code: 'MC-02',
+          bgPattern: '/assets/roofing-walling/atap/swatch-clean-merah-carita.png',
+          maskImage: '/assets/roofing-walling/atap/Mask-group-1-7-300x216.png'
+        },
+        {
+          id: 'hijau-borneo',
+          name: 'Hijau Borneo',
+          hex: '#22543D',
+          code: 'HB-03',
+          bgPattern: '/assets/roofing-walling/atap/swatch-clean-hijau-borneo.png',
+          maskImage: '/assets/roofing-walling/atap/Mask-group-4-3-300x216.png'
+        },
+        {
+          id: 'coklat-bengkalis',
+          name: 'Coklat Toraja',
+          hex: '#744210',
+          code: 'CT-04',
+          bgPattern: '/assets/roofing-walling/atap/swatch-clean-coklat-bengkalis.png',
+          maskImage: '/assets/roofing-walling/atap/Mask-group-1-8-300x216.png'
+        },
+        {
+          id: 'hitam-rumbai',
+          name: 'Abu-abu Kelabu',
+          hex: '#4A5568',
+          code: 'AK-05',
+          bgPattern: '/assets/roofing-walling/atap/swatch-clean-hitam-rumbai.png',
+          maskImage: '/assets/roofing-walling/atap/Mask-group-7-300x216.png'
+        },
+        {
+          id: 'netral-zinium',
+          name: 'Natural Zinium',
+          hex: '#CBD5E0',
+          code: 'NZ-06',
+          bgPattern: '/assets/roofing-walling/atap/swatch-clean-netral-zinium.png',
+          maskImage: '/assets/roofing-walling/atap/Mask-group-1-5-300x216.png'
+        }
       ],
       showcase_items: [
         {
