@@ -4,16 +4,24 @@ import { Maximize2, RotateCcw } from 'lucide-vue-next'
 import type { EcoclipMetric, EcoclipSpecDetail } from '~/composables/useEcoclipProduct'
 import type { ColorSwatchItem } from '~/types/product'
 
-const props = defineProps<{
-  metrics: EcoclipMetric[]
-  specDetails: EcoclipSpecDetail[]
-  model3dUrl: string
-  swatches: ColorSwatchItem[]
-}>()
+const props = withDefaults(
+  defineProps<{
+    metrics: EcoclipMetric[]
+    specDetails: EcoclipSpecDetail[]
+    model3dUrl?: string
+    productImage?: string
+    swatches?: ColorSwatchItem[]
+  }>(),
+  {
+    model3dUrl: '',
+    productImage: '',
+    swatches: () => []
+  }
+)
 
 const modelViewerRef = ref<any>(null)
 const isModelLoaded = ref(false)
-const activeSwatch = ref<ColorSwatchItem>(props.swatches[6] || props.swatches[0]) // Netral Zinium default
+const activeSwatch = ref<ColorSwatchItem | null>(props.swatches?.[6] || props.swatches?.[0] || null)
 const hoveredSwatch = ref<ColorSwatchItem | null>(null)
 
 interface ColorVariantData {
@@ -61,7 +69,8 @@ const colorConfig: Record<string, ColorVariantData> = {
   }
 }
 
-const applyColorToModel = (swatch: ColorSwatchItem) => {
+const applyColorToModel = (swatch: ColorSwatchItem | null) => {
+  if (!swatch) return
   activeSwatch.value = swatch
   const mv = modelViewerRef.value
   if (!mv || !mv.model) return
@@ -129,7 +138,7 @@ const resetCamera = () => {
 <template>
   <section id="Spesifikasi" class="w-full py-4 sm:py-8 scroll-mt-28">
     <!-- Key Metrics 4-Column Bar: Moved to Top (Directly below Red Sticky Navbar) -->
-    <div class="mb-6 sm:mb-8 bg-slate-50/70 rounded-xl border border-slate-200/80 p-3.5 sm:p-4">
+    <div v-if="metrics && metrics.length > 0" class="mb-6 sm:mb-8 bg-slate-50/70 rounded-xl border border-slate-200/80 p-3.5 sm:p-4">
       <div class="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-0 divide-y md:divide-y-0 md:divide-x divide-slate-200/80">
         <div
           v-for="(metric, idx) in metrics"
@@ -147,15 +156,16 @@ const resetCamera = () => {
       </div>
     </div>
 
-    <!-- Main 2-Column Section: 3D Model Viewer (Left) + Specifications & Swatches (Right) -->
+    <!-- Main 2-Column Section: 3D Model Viewer or 2D Product Visual (Left) + Specifications & Swatches (Right) -->
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-10 items-center">
-      <!-- LEFT COLUMN: Interactive 3D Model Viewer -->
-      <div class="relative w-full aspect-square sm:aspect-[4/3] lg:aspect-auto lg:h-[380px] rounded-2xl bg-gradient-to-b from-slate-50/50 to-white flex items-center justify-center overflow-hidden border border-slate-100 shadow-xs">
+      <!-- LEFT COLUMN: Interactive 3D Model Viewer OR 2D Product Visual -->
+      <div class="relative w-full aspect-square sm:aspect-[4/3] lg:aspect-auto lg:h-[380px] rounded-2xl bg-gradient-to-b from-slate-50/50 to-white flex items-center justify-center overflow-hidden border border-slate-100 shadow-xs p-4">
         <model-viewer
+          v-if="model3dUrl"
           ref="modelViewerRef"
           :src="model3dUrl"
           loading="eager"
-          alt="3D Model Ecoclip 690 KENCANA"
+          alt="3D Model KENCANA"
           camera-controls
           auto-rotate
           auto-rotate-delay="1500"
@@ -195,6 +205,16 @@ const resetCamera = () => {
             </button>
           </div>
         </model-viewer>
+        <img
+          v-else-if="productImage"
+          :src="productImage"
+          alt="Visual Produk"
+          class="max-w-[85%] max-h-[85%] object-contain drop-shadow-md"
+          loading="lazy"
+        />
+        <div v-else class="text-slate-400 text-xs text-center font-medium">
+          PT Kencana Maju Bersama
+        </div>
       </div>
 
       <!-- RIGHT COLUMN: Real Typography Specifications & Color Selector (Text Code) -->
@@ -213,7 +233,7 @@ const resetCamera = () => {
         </div>
 
         <!-- 4. Interactive Color Swatches Row -->
-        <div class="pt-1">
+        <div v-if="swatches && swatches.length > 0" class="pt-1">
           <div class="flex items-center gap-2.5 sm:gap-3 flex-wrap">
             <span class="text-xs font-bold text-slate-700 shrink-0">
               Warna

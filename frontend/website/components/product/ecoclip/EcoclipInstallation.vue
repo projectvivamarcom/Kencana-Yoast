@@ -11,7 +11,7 @@ const props = defineProps<{
 const isPlaying = ref(false)
 
 const videoId = computed(() => {
-  const match = props.videoUrl.match(/(?:embed\/|v=|youtu\.be\/)([a-zA-Z0-9_-]+)/)
+  const match = (props.videoUrl || '').match(/(?:embed\/|v=|youtu\.be\/)([a-zA-Z0-9_-]+)/)
   return match ? match[1] : 'N5GcDnf1gok'
 })
 

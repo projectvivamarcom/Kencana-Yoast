@@ -36,93 +36,121 @@ const p = computed(() => product.value || {})
 const f = computed(() => p.value.fields || {})
 const category = computed(() => p.value.category || {})
 
+// Detect if current preview product is Ecoclip
+const isEcoclip = computed(() => {
+  const name = (p.value.name || '').toLowerCase()
+  const slug = (p.value.slug || '').toLowerCase()
+  return name.includes('ecoclip') || slug.includes('ecoclip')
+})
+
 // Data bindings with robust fallbacks to actual frontend values
-const title = computed(() => p.value.name || defData.title)
-const categoryName = computed(() => category.value?.name ? category.value.name.toUpperCase() : defData.category)
-const parentCategory = computed(() => category.value?.name || defData.parentCategory)
-const heroBgImage = computed(() => p.value.hero_image || defData.heroBgImage)
+const title = computed(() => p.value.name || (isEcoclip.value ? defData.title : 'Nama Produk'))
+const categoryName = computed(() => category.value?.name ? category.value.name.toUpperCase() : (isEcoclip.value ? defData.category : 'PRODUK'))
+const parentCategory = computed(() => category.value?.name || (isEcoclip.value ? defData.parentCategory : 'Produk'))
+const heroBgImage = computed(() => p.value.hero_image || (isEcoclip.value ? defData.heroBgImage : '/assets/img/ceil.png'))
 
 const introBadge = computed(() => {
   if (f.value.intro_badge) return f.value.intro_badge
   if (f.value.category_tag) return f.value.category_tag
   if (category.value?.name) return `KENCANA ${category.value.name.toUpperCase()} SERIES`
-  return defData.introBadge
+  return isEcoclip.value ? defData.introBadge : 'KENCANA SERIES'
 })
-const introHeading = computed(() => f.value.intro_heading || p.value.tagline || defData.introHeading)
-const introDescription = computed(() => p.value.description || defData.introDescription)
-const sideImage = computed(() => p.value.thumbnail || f.value.spec_image || f.value.side_image || defData.sideImage)
+const introHeading = computed(() => f.value.intro_heading || p.value.tagline || (isEcoclip.value ? defData.introHeading : ''))
+const introDescription = computed(() => p.value.description || (isEcoclip.value ? defData.introDescription : ''))
+const sideImage = computed(() => p.value.thumbnail || f.value.spec_image || f.value.side_image || (isEcoclip.value ? defData.sideImage : ''))
 
 const showcaseItems = computed(() => {
   if (Array.isArray(f.value.showcase_items) && f.value.showcase_items.length > 0) {
     return f.value.showcase_items
   }
-  return defShowcase
+  return isEcoclip.value ? defShowcase : []
 })
 
-const technicalBannerText = computed(() => f.value.technical_banner_text || f.value.banner_text || defData.technicalBannerText)
+const technicalBannerText = computed(() => f.value.technical_banner_text || f.value.banner_text || (isEcoclip.value ? defData.technicalBannerText : ''))
 const technicalBannerBg = computed(() => f.value.banner_bg_image || heroBgImage.value)
-const technicalDrawingImage = computed(() => f.value.technical_image || f.value.technical_drawing || defData.technicalDrawingImage)
-const model3dUrl = computed(() => f.value.model3d_url || defData.model3dUrl)
+const technicalDrawingImage = computed(() => f.value.technical_image || f.value.technical_drawing || (isEcoclip.value ? defData.technicalDrawingImage : ''))
+const model3dUrl = computed(() => f.value.model3d_url || (isEcoclip.value ? defData.model3dUrl : ''))
 
 const keyMetrics = computed(() => {
   if (Array.isArray(f.value.metrics) && f.value.metrics.length > 0) {
     return f.value.metrics
   }
-  return defMetrics
+  return isEcoclip.value ? defMetrics : []
 })
 
 const specDetails = computed(() => {
   if (Array.isArray(f.value.specs) && f.value.specs.length > 0) {
     return f.value.specs
   }
-  return defSpecs
+  return isEcoclip.value ? defSpecs : []
 })
 
 const colorSwatches = computed(() => {
   if (Array.isArray(f.value.swatches) && f.value.swatches.length > 0) {
     return f.value.swatches
   }
-  return defSwatches
+  return isEcoclip.value ? defSwatches : []
 })
 
 const features = computed(() => {
   if (Array.isArray(f.value.features) && f.value.features.length > 0) {
     return f.value.features
   }
-  return defFeatures
+  if (Array.isArray(f.value.advantages) && f.value.advantages.length > 0) {
+    return f.value.advantages.map((adv: string, idx: number) => ({
+      id: `adv-${idx}`,
+      title: adv,
+      description: '',
+      icon: 'ShieldCheck'
+    }))
+  }
+  return isEcoclip.value ? defFeatures : []
 })
 
 const typesList = computed(() => {
   if (Array.isArray(f.value.variants) && f.value.variants.length > 0) {
     return f.value.variants
   }
-  return defTypes
+  return isEcoclip.value ? defTypes : []
 })
 
 const accessories = computed(() => {
   if (Array.isArray(f.value.accessories) && f.value.accessories.length > 0) {
     return f.value.accessories
   }
-  return defAccessories
+  return isEcoclip.value ? defAccessories : []
 })
 
-const installationVideoUrl = computed(() => f.value.video_url || defData.installationVideoUrl)
+const installationVideoUrl = computed(() => {
+  if (f.value.video_url) return f.value.video_url
+  return isEcoclip.value ? defData.installationVideoUrl : ''
+})
 const installationSteps = computed(() => {
   if (Array.isArray(f.value.installation_steps) && f.value.installation_steps.length > 0) {
     return f.value.installation_steps
   }
-  return defSteps
+  return isEcoclip.value ? defSteps : []
 })
 
-// Navigation tabs
+// Presence flags for conditional section rendering
+const hasSpecs = computed(() => keyMetrics.value.length > 0 || specDetails.value.length > 0 || !!model3dUrl.value || !!sideImage.value)
+const hasFeatures = computed(() => features.value.length > 0)
+const hasTypes = computed(() => typesList.value.length > 0)
+const hasAccessories = computed(() => accessories.value.length > 0)
+const hasInstallation = computed(() => !!installationVideoUrl.value || installationSteps.value.length > 0)
+const hasTechnicalBanner = computed(() => !!technicalBannerText.value || !!technicalDrawingImage.value)
+
+// Dynamic navigation tabs based on available sections
 const activeNavSection = ref('Spesifikasi')
-const navSections = [
-  { id: 'Spesifikasi', label: 'Spesifikasi' },
-  { id: 'Fitur&Keunggulan', label: 'Fitur & Keunggulan' },
-  { id: 'Tipe', label: 'Tipe' },
-  { id: 'Aksesoris&Penunjang', label: 'Aksesori & Penunjang' },
-  { id: 'Instalasi', label: 'Instalasi' }
-]
+const navSections = computed(() => {
+  const sections = []
+  if (hasSpecs.value) sections.push({ id: 'Spesifikasi', label: 'Spesifikasi' })
+  if (hasFeatures.value) sections.push({ id: 'Fitur&Keunggulan', label: 'Fitur & Keunggulan' })
+  if (hasTypes.value) sections.push({ id: 'Tipe', label: 'Tipe' })
+  if (hasAccessories.value) sections.push({ id: 'Aksesoris&Penunjang', label: 'Aksesori & Penunjang' })
+  if (hasInstallation.value) sections.push({ id: 'Instalasi', label: 'Instalasi' })
+  return sections
+})
 
 // Lightbox modal state
 const isTechnicalDrawingOpen = ref(false)
@@ -192,6 +220,7 @@ onUnmounted(() => {
 
     <!-- 3. Technical Banner: Tagline & Gambar Teknis Modal Button -->
     <EcoclipTechnicalBanner
+      v-if="hasTechnicalBanner"
       :banner-bg="technicalBannerBg"
       :banner-text="technicalBannerText"
       @open-technical-drawing="openTechnicalDrawing"
@@ -199,6 +228,7 @@ onUnmounted(() => {
 
     <!-- 4. Sticky Red Navigation Pill Bar -->
     <ProductStickyNav
+      v-if="navSections.length > 0"
       :sections="navSections"
       v-model:active-section="activeNavSection"
     />
@@ -207,34 +237,41 @@ onUnmounted(() => {
     <main class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-12 sm:space-y-16">
       <!-- Unified Specifications & Features Card Box matching live site (radial-gradient) -->
       <div
+        v-if="hasSpecs || hasFeatures"
         class="w-full rounded-3xl sm:rounded-[32px] border border-slate-200/70 p-6 sm:p-10 lg:p-14 shadow-xs transition-all"
         style="background: radial-gradient(ellipse at center, #FFFFFF 40%, #F0F0F0 100%);"
       >
         <EcoclipSpecifications
+          v-if="hasSpecs"
           :metrics="keyMetrics"
           :spec-details="specDetails"
           :model3d-url="model3dUrl"
+          :product-image="sideImage"
           :swatches="colorSwatches"
         />
 
         <!-- Fitur & Keunggulan: Pure HTML Cards with Lucide Icons -->
         <EcoclipFeatures
+          v-if="hasFeatures"
           :features="features"
         />
       </div>
 
       <!-- Tipe: Ecoclip 690 & Ecoclip 1000 in Pure HTML Cards -->
       <EcoclipTypes
+        v-if="hasTypes"
         :types="typesList"
       />
 
       <!-- Aksesoris & Penunjang: Pure HTML Cards with Clean Photos -->
       <EcoclipAccessories
+        v-if="hasAccessories"
         :accessories="accessories"
       />
 
       <!-- Video Panduan Instalasi -->
       <EcoclipInstallation
+        v-if="hasInstallation"
         :video-url="installationVideoUrl"
         :steps="installationSteps"
       />

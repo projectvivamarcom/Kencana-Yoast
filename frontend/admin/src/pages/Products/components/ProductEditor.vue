@@ -177,6 +177,13 @@ watch(() => props.form.product_category_id, (catId) => {
 
 // ─── DYNAMIC DATA ARRAYS (MATCHING FRONTEND ECOCLIP / ROOFING / STRUKTURAL) ───
 
+// Detect if current product is Ecoclip
+const isEcoclip = computed(() => {
+  const name = (props.form.name || '').toLowerCase()
+  const slug = (props.form.slug || '').toLowerCase()
+  return name.includes('ecoclip') || slug.includes('ecoclip')
+})
+
 // 1. 4-Metrics Bar
 const defaultMetrics = [
   { label: 'Lebar Efektif', value: '690 mm & 1000 mm' },
@@ -186,7 +193,8 @@ const defaultMetrics = [
 ]
 const metrics = computed(() => {
   const m = getFields().metrics
-  return Array.isArray(m) && m.length > 0 ? m : defaultMetrics
+  if (Array.isArray(m) && m.length > 0) return m
+  return isEcoclip.value ? defaultMetrics : []
 })
 function addMetric() {
   const list = [...metrics.value, { label: 'Spesifikasi', value: '-' }]
@@ -211,8 +219,9 @@ const defaultSpecs = [
   { label: 'Panjang', value: 'Sesuai pesanan, di atas 14 m bisa ROS' }
 ]
 const specs = computed(() => {
-  const s = getFields().specs
-  return Array.isArray(s) && s.length > 0 ? s : defaultSpecs
+  const s = getFields().specs || getFields().spec_details
+  if (Array.isArray(s) && s.length > 0) return s
+  return isEcoclip.value ? defaultSpecs : []
 })
 function addSpec() {
   const list = [...specs.value, { label: 'Parameter', value: '-' }]
@@ -237,7 +246,8 @@ const defaultColors = [
 ]
 const colors = computed(() => {
   const c = getFields().colors || getFields().swatches
-  return Array.isArray(c) && c.length > 0 ? c : defaultColors
+  if (Array.isArray(c) && c.length > 0) return c
+  return isEcoclip.value ? defaultColors : []
 })
 function addColor() {
   const list = [...colors.value, { name: 'Warna Baru', hex: '#E31E24', code: 'KMB-01' }]
@@ -285,14 +295,15 @@ const defaultShowcaseItems = [
 ]
 const showcaseItems = computed(() => {
   const items = getFields().showcase_items
-  return Array.isArray(items) && items.length > 0 ? items : defaultShowcaseItems
+  if (Array.isArray(items) && items.length > 0) return items
+  return isEcoclip.value ? defaultShowcaseItems : []
 })
 function updateShowcaseItem(idx: number, prop: string, val: string) {
   const list = showcaseItems.value.map((item: any, i: number) => i === idx ? { ...item, [prop]: val } : item)
   updateSubField('showcase_items', list)
 }
 
-// 5. Features / Keunggulan (7 Cards)
+// 5. Features / Keunggulan
 const defaultFeatures = [
   { id: 'f1', icon: 'ShieldCheck', title: 'Tidak Mengalami Pelubangan (Boltless)', description: 'Lembaran atap tidak mengalami pelubangan baut luar sehingga 100% bebas bocor.' },
   { id: 'f2', icon: 'Layers', title: 'Profil Pengunci Interlocking', description: 'Terdapat profil pengunci pada bibir overlapping yang mengait rapat secara presisi.' },
@@ -304,7 +315,17 @@ const defaultFeatures = [
 ]
 const features = computed(() => {
   const f = getFields().features
-  return Array.isArray(f) && f.length > 0 ? f : defaultFeatures
+  if (Array.isArray(f) && f.length > 0) return f
+  const adv = getFields().advantages
+  if (Array.isArray(adv) && adv.length > 0) {
+    return adv.map((a: string, i: number) => ({
+      id: `adv-${i}`,
+      icon: 'ShieldCheck',
+      title: a,
+      description: ''
+    }))
+  }
+  return isEcoclip.value ? defaultFeatures : []
 })
 const POPULAR_ICONS = [
   'ShieldCheck', 'Layers', 'EyeOff', 'Droplets', 'Truck', 'Wind', 'Coins', 'CheckCircle2', 'Clock', 'Wrench', 'Hammer', 'Flame', 'Home', 'Award'
@@ -328,17 +349,18 @@ function removeFeature(idx: number) {
   updateSubField('features', features.value.filter((_: any, i: number) => i !== idx))
 }
 
-// 6. Variants / Pilihan Profil (Ecoclip 690 & Ecoclip 1000)
+// 6. Variants / Pilihan Profil
 const defaultVariants = [
   { name: 'Ecoclip 690', code: 'ECOCLIP-690', lebar_efektif: '690 mm', tinggi_gelombang: '37 mm', aplikasi: 'Atap bentang lebar, bangunan industri, pabrik, dan kanopi komersial dengan kemiringan sangat landai.', image: '/assets/roofing-walling/atap/prod-ecoclip.png' },
   { name: 'Ecoclip 1000', code: 'ECOCLIP-1000', lebar_efektif: '1000 mm (1 Meter)', tinggi_gelombang: '37 mm', aplikasi: 'Gudang logistik dan pabrik manufaktur skala besar dengan kecepatan pemasangan dan produktivitas tinggi.', image: '/assets/roofing-walling/atap/prod-ecoclip.png' }
 ]
 const variants = computed(() => {
   const v = getFields().variants
-  return Array.isArray(v) && v.length > 0 ? v : defaultVariants
+  if (Array.isArray(v) && v.length > 0) return v
+  return isEcoclip.value ? defaultVariants : []
 })
 function addVariant() {
-  const list = [...variants.value, { name: 'Varian Profil Baru', code: 'ECOCLIP-NEW', lebar_efektif: '1000 mm', tinggi_gelombang: '37 mm', aplikasi: 'Aplikasi bangunan...', image: '' }]
+  const list = [...variants.value, { name: 'Varian Profil Baru', code: 'VARIAN-NEW', lebar_efektif: '1000 mm', tinggi_gelombang: '37 mm', aplikasi: 'Aplikasi bangunan...', image: '' }]
   updateSubField('variants', list)
 }
 function updateVariant(idx: number, prop: string, val: string) {
@@ -349,7 +371,7 @@ function removeVariant(idx: number) {
   updateSubField('variants', variants.value.filter((_: any, i: number) => i !== idx))
 }
 
-// 7. Accessories (Fixing Strap, SDS, Waferhead, Nok)
+// 7. Accessories
 const defaultAccessories = [
   {
     name: 'Fixing Strap',
@@ -402,7 +424,8 @@ const defaultAccessories = [
 ]
 const accessories = computed(() => {
   const a = getFields().accessories
-  return Array.isArray(a) && a.length > 0 ? a : defaultAccessories
+  if (Array.isArray(a) && a.length > 0) return a
+  return isEcoclip.value ? defaultAccessories : []
 })
 function addAccessory() {
   const list = [
@@ -454,7 +477,8 @@ const defaultSteps = [
 ]
 const steps = computed(() => {
   const st = getFields().installation_steps
-  return Array.isArray(st) && st.length > 0 ? st : defaultSteps
+  if (Array.isArray(st) && st.length > 0) return st
+  return isEcoclip.value ? defaultSteps : []
 })
 function addStep() {
   const list = [...steps.value, 'Instruksi langkah pemasangan...']
@@ -505,7 +529,19 @@ function buildPreviewProduct() {
     description: props.form.description,
     hero_image: props.form.hero_image,
     thumbnail: props.form.thumbnail,
-    fields: props.form.fields || {},
+    fields: {
+      ...props.form.fields,
+      metrics: metrics.value,
+      specs: specs.value,
+      swatches: colors.value,
+      colors: colors.value,
+      features: features.value,
+      showcase_items: showcaseItems.value,
+      variants: variants.value,
+      accessories: accessories.value,
+      installation_steps: steps.value,
+      template_type: activeTemplate.value
+    },
     brochure_pdf: props.form.brochure_pdf,
     spec_sheet_pdf: props.form.spec_sheet_pdf,
     whatsapp_number: props.form.whatsapp_number,
@@ -516,6 +552,32 @@ function buildPreviewProduct() {
     status: props.form.status,
     category: cat ? { id: cat.id, name: cat.name, slug: cat.slug, template_type: cat.template_type } : null
   }
+}
+
+// Ensure all populated fields are saved cleanly
+function handleSave() {
+  const currentFields = { ...getFields() }
+  currentFields.template_type = activeTemplate.value
+
+  if (isEcoclip.value) {
+    if (!currentFields.metrics || currentFields.metrics.length === 0) currentFields.metrics = metrics.value
+    if (!currentFields.specs || currentFields.specs.length === 0) currentFields.specs = specs.value
+    if (!currentFields.colors || currentFields.colors.length === 0) currentFields.colors = colors.value
+    if (!currentFields.showcase_items || currentFields.showcase_items.length === 0) currentFields.showcase_items = showcaseItems.value
+    if (!currentFields.features || currentFields.features.length === 0) currentFields.features = features.value
+    if (!currentFields.variants || currentFields.variants.length === 0) currentFields.variants = variants.value
+    if (!currentFields.accessories || currentFields.accessories.length === 0) currentFields.accessories = accessories.value
+    if (!currentFields.installation_steps || currentFields.installation_steps.length === 0) currentFields.installation_steps = steps.value
+  }
+
+  emit('update:form', {
+    ...props.form,
+    fields: currentFields
+  })
+
+  nextTick(() => {
+    emit('save')
+  })
 }
 
 // Send product data to iframe preview
@@ -658,7 +720,7 @@ onUnmounted(() => {
 
         <button
           type="button"
-          @click="emit('save')"
+          @click="handleSave"
           :disabled="isSaving"
           class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold text-white bg-red-600 hover:bg-red-700 shadow-md shadow-red-600/20 transition disabled:opacity-50 cursor-pointer"
         >

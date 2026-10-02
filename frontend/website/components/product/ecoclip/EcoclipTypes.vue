@@ -51,14 +51,14 @@ defineProps<{
                   <Ruler class="w-4 h-4 text-slate-400" />
                   <span>Lebar Efektif:</span>
                 </span>
-                <span class="font-extrabold text-slate-900">{{ item.lebarEfektif }}</span>
+                <span class="font-extrabold text-slate-900">{{ item.lebarEfektif || (item as any).lebar_efektif || '-' }}</span>
               </div>
               <div class="flex items-center justify-between text-xs sm:text-sm pt-2 border-t border-slate-200/60">
                 <span class="text-slate-500 flex items-center gap-1.5 font-medium">
                   <Layers class="w-4 h-4 text-slate-400" />
                   <span>Tinggi Gelombang:</span>
                 </span>
-                <span class="font-extrabold text-slate-900">{{ item.tinggiGelombang }}</span>
+                <span class="font-extrabold text-slate-900">{{ item.tinggiGelombang || (item as any).tinggi_gelombang || '-' }}</span>
               </div>
             </div>
 
