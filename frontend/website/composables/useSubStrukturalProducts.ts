@@ -173,7 +173,7 @@ export const subStrukturalCategories: Record<string, SubStrukturalCategoryData> 
         subtitle: 'Profil C Kanal Konstruksi Industri',
         description:
           'Profil baja kanal C hitam struktural berstandar SNI untuk gording atap, tiang rangka, dan balok sekunder konstruksi pergudangan bentang lebar.',
-        image: '/assets/struktural/card-clean-cnp-baja-hitam.png',
+        image: '/assets/struktural/card-clean-cnp-baja.png',
         alt: 'CNP Baja Hitam Kencana',
         badge: 'SNI INDUSTRI',
         specs: [

@@ -32,7 +32,7 @@ export const useStrukturalProducts = () => {
       id: 'rangka-baja-ringan',
       title: 'Rangka Baja Ringan',
       href: '/products?cat=rangka-baja-ringan',
-      image: '/assets/struktural/card-clean-kanal-c.png',
+      image: '/assets/struktural/prod-rangka-atap.webp',
       alt: 'Rangka Baja Ringan Kencana',
       description:
         'Profil kanal C (Truss) dan reng baja ringan Zinium G550 berstandar SNI 8399:2017 untuk struktur rangka atap yang kokoh, presisi, anti karat, dan anti rayap.'
@@ -41,7 +41,7 @@ export const useStrukturalProducts = () => {
       id: 'rangka-baja-berat',
       title: 'Rangka Baja Berat',
       href: '/products?cat=rangka-baja-berat',
-      image: '/assets/struktural/card-clean-kanalum.png',
+      image: '/assets/struktural/prod-rangka-berat.webp',
       alt: 'Rangka Baja Berat Kencana',
       description:
         'Baja struktural profil tebal bermutu tinggi untuk konstruksi bentang lebar, struktur kanopi industri, pergudangan, dan bangunan bertingkat.'
@@ -50,7 +50,7 @@ export const useStrukturalProducts = () => {
       id: 'rangka-partisi',
       title: 'Rangka Partisi',
       href: '/products?cat=rangka-partisi',
-      image: '/assets/struktural/card-clean-metal-stud.png',
+      image: '/assets/struktural/prod-rangka-partisi.webp',
       alt: 'Rangka Partisi Kencana',
       description:
         'Sistem rangka metal stud dan U-track presisi untuk penyekat dinding interior papan gypsum dan semen yang kokoh, rata, dan cepat dipasang.'
@@ -59,7 +59,7 @@ export const useStrukturalProducts = () => {
       id: 'rangka-plafon',
       title: 'Rangka Plafon',
       href: '/products?cat=rangka-plafon',
-      image: '/assets/struktural/card-clean-hollow.png',
+      image: '/assets/struktural/prod-rangka-plafon.webp',
       alt: 'Rangka Plafon Kencana',
       description:
         'Profil hollow plafon dan furing system Zinium bebas lendut untuk struktur penggantung plafon rumah dan gedung bertingkat yang rapi dan presisi.'
@@ -68,7 +68,7 @@ export const useStrukturalProducts = () => {
       id: 'struktural-decking',
       title: 'Struktural Decking',
       href: '/products?cat=struktural-decking',
-      image: '/assets/struktural/card-clean-ecodeck.png',
+      image: '/assets/struktural/prod-struktural-decking.webp',
       alt: 'Struktural Decking Kencana',
       description:
         'Plat lantai baja komposit (Floor Deck / Bondek) pengganti bekisting kayu tradisional untuk efisiensi pengecoran lantai beton bertingkat.'
@@ -77,7 +77,7 @@ export const useStrukturalProducts = () => {
       id: 'pipa-galvanis',
       title: 'Pipa Galvanis',
       href: '/products?cat=pipa-galvanis',
-      image: '/assets/struktural/card-clean-pipa-galvanis.png',
+      image: '/assets/struktural/prod-pipa-galvanis.webp',
       alt: 'Pipa Galvanis Kencana',
       description:
         'Pipa kotak dan hollow galvanis tahan karat dengan berbagai varian dimensi ketebalan untuk konstruksi pagar, kanopi, dan kerangka arsitektural.'

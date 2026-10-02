@@ -6,9 +6,7 @@ definePageMeta({
   alias: [
     '/produk-struktural-rangkaatap/',
     '/produk-sub-struktural-rangka-atap',
-    '/produk-sub-struktural-rangka-atap/',
-    '/produk-sub-struktural-rangka-baja-ringan',
-    '/produk-sub-struktural-rangka-baja-ringan/'
+    '/produk-sub-struktural-rangka-atap/'
   ]
 })
 
