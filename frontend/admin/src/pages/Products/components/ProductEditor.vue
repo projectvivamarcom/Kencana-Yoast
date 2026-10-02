@@ -8,7 +8,8 @@ import {
   MessageCircle, FileDown, Monitor, Tablet,
   Smartphone, ChevronDown, ChevronRight,
   Droplets, Truck, Wind, Coins, Clock, Wrench, EyeOff,
-  PhoneCall, Check, Info
+  PhoneCall, Check, Info, Maximize2, RotateCcw,
+  Hammer, Flame, Home, Award
 } from 'lucide-vue-next'
 import type { Product, ProductCategory, ProductForm, TemplateType } from '../types/product.types'
 import { TEMPLATE_OPTIONS } from '../types/product.types'
@@ -36,11 +37,12 @@ type DeviceMode = 'desktop' | 'tablet' | 'mobile'
 const deviceMode = ref<DeviceMode>('desktop')
 
 // Accordion sections in Sidebar
-type SectionKey = 'basic' | 'hero' | 'intro' | 'specs' | 'features' | 'variants' | 'accessories' | 'video' | 'cta_seo'
+type SectionKey = 'basic' | 'hero' | 'intro' | 'tech_banner' | 'specs' | 'features' | 'variants' | 'accessories' | 'video' | 'cta_seo'
 const openSections = ref<Record<SectionKey, boolean>>({
   basic: true,
   hero: true,
   intro: false,
+  tech_banner: false,
   specs: false,
   features: false,
   variants: false,
@@ -51,10 +53,6 @@ const openSections = ref<Record<SectionKey, boolean>>({
 
 function toggleSection(sec: SectionKey) {
   openSections.value[sec] = !openSections.value[sec]
-}
-
-function expandSection(sec: SectionKey) {
-  openSections.value[sec] = true
 }
 
 // Media Modal Management
@@ -78,8 +76,12 @@ function handleMediaInsert(data: { item: MediaItem }) {
     updateField('brochure_pdf', url)
   } else if (mediaTargetField.value === 'mockup_image') {
     updateSubField('mockup_image', url)
-  } else if (mediaTargetField.value === 'showcase_image1') {
-    updateSubField('showcase_image1', url)
+  } else if (mediaTargetField.value === 'horizontal_image') {
+    updateSubField('horizontal_image', url)
+  } else if (mediaTargetField.value === 'technical_image') {
+    updateSubField('technical_image', url)
+  } else if (mediaTargetField.value === 'banner_bg_image') {
+    updateSubField('banner_bg_image', url)
   } else if (mediaTargetField.value === 'accessories' && mediaTargetIndex.value !== null) {
     updateAccessory(mediaTargetIndex.value, 'image', url)
   } else if (mediaTargetField.value === 'variants' && mediaTargetIndex.value !== null) {
@@ -107,7 +109,7 @@ const selectedCategory = computed(() =>
   props.categories.find(c => c.id === props.form.product_category_id) ?? null
 )
 
-// Active template type
+// Active template type (defaults to category template or 'roofing-visual')
 const activeTemplate = computed<TemplateType>({
   get: () => {
     return getFields().template_type || selectedCategory.value?.template_type || 'roofing-visual'
@@ -188,7 +190,7 @@ watch(colors, (newColors) => {
 // 4. Features / Keunggulan
 const features = computed(() => getFields().features || [])
 const POPULAR_ICONS = [
-  'ShieldCheck', 'Layers', 'EyeOff', 'Droplets', 'Truck', 'Wind', 'Coins', 'CheckCircle2', 'Clock', 'Wrench'
+  'ShieldCheck', 'Layers', 'EyeOff', 'Droplets', 'Truck', 'Wind', 'Coins', 'CheckCircle2', 'Clock', 'Wrench', 'Hammer', 'Flame', 'Home', 'Award'
 ]
 function addFeature() {
   const list = [...features.value, { id: `f-${Date.now()}`, icon: 'ShieldCheck', title: 'Keunggulan Produk', description: 'Deskripsi keunggulan produk...' }]
@@ -260,9 +262,26 @@ const publicPreviewUrl = computed(() => {
   return '/produk'
 })
 
-// Pre-fill Ecoclip Template Defaults helper
-function applyEcoclipPreset() {
-  const confirmApply = window.confirm('Terapkan template standar Atap Ecoclip pada produk ini?')
+// ─── TEMPLATE PRESET LOADERS (ACCORDING TO FRONTEND CATEGORIES) ───
+
+function applyCurrentTemplatePreset() {
+  const t = activeTemplate.value
+  if (t === 'roofing-visual') {
+    applyRoofingPreset()
+  } else if (t === 'structural-spec') {
+    applyStructuralPreset()
+  } else if (t === 'decorative-door') {
+    applyDecorativeDoorPreset()
+  } else if (t === 'insulation-tech') {
+    applyInsulationPreset()
+  } else {
+    applyGeneralPreset()
+  }
+}
+
+// 1. Roofing Visual Preset (e.g. Ecoclip / Spandek / Genteng)
+function applyRoofingPreset() {
+  const confirmApply = window.confirm('Terapkan template Atap & Penutup Dinding (Roofing Visual) pada produk ini?')
   if (!confirmApply) return
 
   updateField('name', props.form.name || 'Ecoclip (690 & 1000)')
@@ -274,9 +293,11 @@ function applyEcoclipPreset() {
   updateField('whatsapp_message', 'Halo Kencana, saya ingin konsultasi mengenai produk Atap Ecoclip')
 
   updateSubField('template_type', 'roofing-visual')
-  updateSubField('badge', 'ATAP SEAMLESS TANPA SAMBUNGAN')
+  updateSubField('badge', 'KENCANA ROOFING & WALLING SERIES')
+  updateSubField('intro_heading', 'Inovasi Atap Seam Lock Bebas Pelubangan')
   updateSubField('sni_standard', 'SNI BjLAS 4096:2007')
   updateSubField('mockup_image', '/assets/roofing-walling/atap/prod-ecoclip.png')
+  updateSubField('banner_text', 'Solusi atap bentang lebar dengan sistem interlocking klem bebas bocor')
   updateSubField('video_url', 'https://www.youtube-nocookie.com/embed/N5GcDnf1gok')
 
   updateSubField('metrics', [
@@ -334,6 +355,209 @@ function applyEcoclipPreset() {
     'Gunakan alat penekan (crimping tool) pada sambungan overlap untuk memastikan penguncian sempurna di sepanjang bentang atap.'
   ])
 }
+
+// 2. Structural & Spesifikasi Preset (e.g. Kanal C / Reng / Hollow / Plafon / Decking)
+function applyStructuralPreset() {
+  const confirmApply = window.confirm('Terapkan template Rangka Baja Ringan & Struktural (Structural Spec) pada produk ini?')
+  if (!confirmApply) return
+
+  updateField('name', props.form.name || 'Kanal C (Truss 75)')
+  updateField('tagline', 'Rangka Baja Ringan Berprofil Kaku dengan Ketebalan Pasti #TidakTipuTipu')
+  updateField('description', 'Kanal C KENCANA hadir sebagai solusi rangka atap baja ringan dan kuda-kuda bangunan dengan ketebalan pasti, rusuk pengaku paten, serta ketahanan tinggi terhadap karat bersertifikat SNI 8399:2017.')
+  updateField('hero_image', '/assets/img/galvaniss.webp')
+  updateField('thumbnail', '/assets/struktural/Group-48096767-scaled.png')
+  updateField('whatsapp_number', '6281131158222')
+  updateField('whatsapp_message', 'Halo Kencana, saya ingin konsultasi mengenai produk Rangka Baja Kanal C')
+
+  updateSubField('template_type', 'structural-spec')
+  updateSubField('badge', 'KENCANA STRUCTURAL TRUSS SERIES')
+  updateSubField('intro_heading', 'Rangka Baja Ringan Kuat, Presisi, dan Anti Rayap')
+  updateSubField('sni_standard', 'SNI 8399:2017 Profil Rangka')
+  updateSubField('horizontal_image', '/assets/struktural/Group-48096767-scaled.png')
+  updateSubField('mockup_image', '/assets/struktural/Group-48096767-scaled.png')
+  updateSubField('banner_text', 'Ketebalan baja pasti berstandar SNI 8399:2017 menjamin integritas struktur kuda-kuda bangunan Anda')
+
+  updateSubField('metrics', [
+    { label: 'Tinggi Profil', value: '75 mm (C75)' },
+    { label: 'Mutu Baja', value: 'High Tensile G550' },
+    { label: 'Lapisan Karat', value: 'Zinium AZ100' },
+    { label: 'Panjang Batang', value: '6.00 Meter' }
+  ])
+
+  updateSubField('specs', [
+    { label: 'Standar Mutu', value: 'SNI 8399:2017' },
+    { label: 'Kuat Tarik Leleh', value: '5.500 kg/cm² (G550)' },
+    { label: 'Bahan Dasar', value: 'Baja Lapis Zinium (55% Al, 43.5% Zn)' },
+    { label: 'Tebal Pilihan (TCT)', value: '0.65 mm, 0.70 mm, 0.75 mm, 1.00 mm' },
+    { label: 'Lebar Flange', value: '35 mm' },
+    { label: 'Lebar Lip', value: '6 mm - 7 mm' }
+  ])
+
+  updateSubField('colors', [
+    { name: 'Natural Zinium Silver', hex: '#CBD5E0', code: 'ZN-01' }
+  ])
+
+  updateSubField('features', [
+    { id: 'f1', icon: 'Hammer', title: 'Ketebalan Pasti #TidakTipuTipu', description: 'Ketebalan profil terukur presisi sesuai cap label tanpa pengurangan toleransi.' },
+    { id: 'f2', icon: 'ShieldCheck', title: 'Baja Mutu Tinggi G550', description: 'Memiliki daya tahan beban lentur dan tarik sangat kuat untuk bentang lebar.' },
+    { id: 'f3', icon: 'Layers', title: 'Rusuk Pengaku Embos Paten', description: 'Dilengkapi lekukan profil rusuk khusus pada badan profil guna menambah kekakuan.' },
+    { id: 'f4', icon: 'Award', title: 'Anti Rayap & Anti Karat', description: 'Lapisan aluminium-zinc Zinium AZ100 melindungi baja dari karat hingga puluhan tahun.' }
+  ])
+
+  updateSubField('variants', [
+    { name: 'Kanal C C75.100', code: 'C75-100', lebar_efektif: 'Tebal 1.00 mm', tinggi_gelombang: 'H: 75 mm', aplikasi: 'Bentang atap sangat lebar, bangunan gudang, dan struktur komersial.', image: '/assets/struktural/Group-48096767-scaled.png' },
+    { name: 'Kanal C C75.75', code: 'C75-75', lebar_efektif: 'Tebal 0.75 mm', tinggi_gelombang: 'H: 75 mm', aplikasi: 'Standar kuda-kuda atap rumah tinggal modern bentang 6 - 12 meter.', image: '/assets/struktural/Group-48096767-scaled.png' },
+    { name: 'Kanal C C75.70', code: 'C75-70', lebar_efektif: 'Tebal 0.70 mm', tinggi_gelombang: 'H: 75 mm', aplikasi: 'Rangka atap rumah tinggal ringan dan kanopi garasi.', image: '/assets/struktural/Group-48096767-scaled.png' },
+    { name: 'Kanal C C75.65', code: 'C75-65', lebar_efektif: 'Tebal 0.65 mm', tinggi_gelombang: 'H: 75 mm', aplikasi: 'Batang pengisi (web bracing) kuda-kuda dan rangka sekunder.', image: '/assets/struktural/Group-48096767-scaled.png' }
+  ])
+
+  updateSubField('accessories', [
+    { name: 'Self Drilling Screw SDS Truss', subtitle: 'Sekrup Baja Ruspert Anti Karat', badge: 'Ruspert Coating', description: 'Sekrup pengikat antar profil kanal C dengan kepala heksagonal kuat.', image: '/assets/roofing-walling/atap/ecoclip-drilling-screw-clean.png' },
+    { name: 'Dynabolt M8 / M10', subtitle: 'Jangkar Pengikat Kolom Ringbalk', badge: 'Heavy Anchor', description: 'Jangkar baja untuk mengunci tumpuan kuda-kuda pada balok beton gedung.', image: '/assets/roofing-walling/atap/ecoclip-baut-waferhead-clean.png' },
+    { name: 'Reng Baja Ringan Kencana', subtitle: 'Dudukan Genteng Presisi', badge: 'Asimetris Zinium', description: 'Profil reng penopang genteng metal maupun genteng keramik.', image: '/assets/struktural/Group-48096767-scaled.png' }
+  ])
+
+  updateSubField('installation_steps', [
+    'Rakit profil kanal C menjadi kuda-kuda segitiga di area bawah sesuai denah rencana atap.',
+    'Kencangkan setiap titik pertemuan joint profil menggunakan minimal 2 - 3 baut SDS Truss.',
+    'Angkat dan posisikan kuda-kuda di atas balok ringbalk, lalu kunci tumpuan dengan dynabolt.',
+    'Pasang batang pengaku ikatan angin (bracing) dan pasang profil reng di atas punggung kanal C.'
+  ])
+}
+
+// 3. Decorative & Door Preset (e.g. Pintu Baja Classic / PVC Ceiling)
+function applyDecorativeDoorPreset() {
+  const confirmApply = window.confirm('Terapkan template Dekoratif & Pintu pada produk ini?')
+  if (!confirmApply) return
+
+  updateField('name', props.form.name || 'Pintu Baja Classic Motif Kayu')
+  updateField('tagline', 'Pintu Baja Modern Motif Serat Kayu Alami 100% Anti Rayap & Tahan Air')
+  updateField('description', 'Pintu baja Kencana memadukan kemewahan tekstur serat kayu alami dengan ketangguhan baja lapis galvanis. Tidak akan melengkung, lapuk, atau dimakan rayap.')
+  updateField('hero_image', '/assets/img/ceil.png')
+  updateField('thumbnail', '/assets/img/ceiling-standing-trimmed.png')
+  updateField('whatsapp_number', '6281131158222')
+  updateField('whatsapp_message', 'Halo Kencana, saya ingin konsultasi mengenai produk Pintu Baja')
+
+  updateSubField('template_type', 'decorative-door')
+  updateSubField('badge', 'KENCANA DECORATIVE & DOOR ARCHITECTURE SERIES')
+  updateSubField('intro_heading', 'Keindahan Serat Kayu dengan Ketangguhan Baja Mutu Tinggi')
+  updateSubField('sni_standard', 'Tahan Cuaca Tropis')
+  updateSubField('mockup_image', '/assets/img/ceiling-standing-trimmed.png')
+  updateSubField('banner_text', 'Estetika kemewahan serat kayu berpadu dengan ketangguhan baja anti rayap seumur hidup')
+
+  updateSubField('metrics', [
+    { label: 'Tebal Daun', value: '40 mm' },
+    { label: 'Bahan Dasar', value: 'Baja Zinium G300' },
+    { label: 'Finishing', value: 'Heat Woodgrain PVC' },
+    { label: 'Dimensi Kusen', value: '80x200 & 90x210 cm' }
+  ])
+
+  updateSubField('specs', [
+    { label: 'Tebal Plat Daun Pintu', value: '0.60 mm Galvalum' },
+    { label: 'Tebal Plat Kusen', value: '1.00 mm Baja Rigid' },
+    { label: 'Peredam Suara', value: 'Honeycomb Polyurethane Core' },
+    { label: 'Sistem Kunci', value: 'Multi-Point Security Lock' },
+    { label: 'Ketahanan Air', value: '100% Bebas Lapuk & Jamur' }
+  ])
+
+  updateSubField('colors', [
+    { name: 'Jati Natural Brown', hex: '#8B4513', code: 'JT-01' },
+    { name: 'Walnut Dark Wood', hex: '#3E2723', code: 'WN-02' },
+    { name: 'White Minimalist', hex: '#F8FAFC', code: 'WH-03' },
+    { name: 'Charcoal Modern', hex: '#334155', code: 'CH-04' }
+  ])
+
+  updateSubField('features', [
+    { id: 'f1', icon: 'Home', title: '100% Anti Rayap & Lapuk', description: 'Terbuat dari baja galvanis utuh, bebas resiko lapuk karena lembab atau rayap.' },
+    { id: 'f2', icon: 'Droplets', title: 'Tahan Air & Cuaca Lembab', description: 'Cocok untuk pintu utama, kamar tidur, hingga pintu kamar mandi.' },
+    { id: 'f3', icon: 'Layers', title: 'Tidak Melengkung / Muai', description: 'Struktur rangka baja kaku memastikan pintu selalu presisi buka tutup.' },
+    { id: 'f4', icon: 'ShieldCheck', title: 'Peredam Suara Honeycomb', description: 'Mengurangi transmisi kebisingan luar untuk privasi ruangan maksimal.' }
+  ])
+
+  updateSubField('variants', [
+    { name: 'Pintu Utama Single 90x210', code: 'DOOR-90210', lebar_efektif: '900 x 2100 mm', tinggi_gelombang: 'Tebal: 40 mm', aplikasi: 'Pintu masuk utama hunian rumah, villa, dan kantor.', image: '/assets/img/ceiling-standing-trimmed.png' },
+    { name: 'Pintu Kamar Tidur 80x200', code: 'DOOR-80200', lebar_efektif: '800 x 2000 mm', tinggi_gelombang: 'Tebal: 40 mm', aplikasi: 'Pintu kamar tidur dan ruang kerja interior.', image: '/assets/img/ceiling-standing-trimmed.png' }
+  ])
+
+  updateSubField('accessories', [
+    { name: 'Handle Lockset Stainless Steel', subtitle: 'Gagang Pintu Ergonomis', badge: 'SUS 304', description: 'Set handle dan pelat kunci stainless steel anti karat.', image: '/assets/roofing-walling/atap/ecoclip-fixing-strap-clean.png' },
+    { name: 'Engsel Baja Heavy Duty', subtitle: 'Engsel Daun Pintu Kuat', badge: 'Heavy Duty', description: 'Engsel baja mampu menahan beban daun pintu hingga 80 kg.', image: '/assets/roofing-walling/atap/ecoclip-baut-waferhead-clean.png' }
+  ])
+
+  updateSubField('installation_steps', [
+    'Pastikan bukaan opening dinding bata / partisi telah siku dan rata air.',
+    'Posisikan kusen pintu baja pada opening, pasang fischer atau dynabolt ke dinding.',
+    'Gantung daun pintu pada engsel kusen dan cek kelancaran ayunan buka tutup.',
+    'Pasang silinder kunci multi-point dan handle stainless steel pada daun pintu.'
+  ])
+}
+
+// 4. Insulation Tech Preset
+function applyInsulationPreset() {
+  const confirmApply = window.confirm('Terapkan template Insulasi & Produk Pendukung pada produk ini?')
+  if (!confirmApply) return
+
+  updateField('name', props.form.name || 'Insulasi Atap Alum Foil Bubble')
+  updateField('tagline', 'Peredam Panas & Suara Efisiensi Tinggi Menolak Radiasi Panas 97%')
+  updateField('description', 'Insulasi reflektif berbahan aluminium murni ganda dengan bantalan gelembung udara padat untuk memantulkan radiasi panas matahari dan mereduksi suara hujan pada atap gedung.')
+  updateField('hero_image', '/assets/img/galvaniss.webp')
+  updateField('thumbnail', '/assets/img/galvaniss.webp')
+  updateField('whatsapp_number', '6281131158222')
+  updateField('whatsapp_message', 'Halo Kencana, saya ingin konsultasi mengenai produk Insulasi Atap')
+
+  updateSubField('template_type', 'insulation-tech')
+  updateSubField('badge', 'KENCANA THERMAL & SUPPORT SYSTEMS')
+  updateSubField('intro_heading', 'Efisiensi Energi Maksimal dengan Refleksi Panas Murni')
+  updateSubField('sni_standard', 'ASTM C1371 Thermal Test Passed')
+  updateSubField('banner_text', 'Menolak 97% radiasi panas atap untuk hunian yang lebih sejuk dan hemat energi pendingin ruangan')
+
+  updateSubField('metrics', [
+    { label: 'Reflektifitas', value: '97% Panas' },
+    { label: 'Emisivitas', value: '0.03' },
+    { label: 'Ketebalan', value: '4 mm & 8 mm' },
+    { label: 'Lebar Roll', value: '1.20 x 25 M' }
+  ])
+
+  updateSubField('specs', [
+    { label: 'Struktur Lapisan', value: 'Pure Aluminium + Air Bubble + Pure Foil' },
+    { label: 'Daya Redam Suara', value: '6 - 8 dB Noise Reduction' },
+    { label: 'Standar Tahan Api', value: 'Class 0 Fire Retardant' },
+    { label: 'Berat Jenis', value: '280 g/m²' }
+  ])
+
+  updateSubField('colors', [
+    { name: 'Double Silver Foil', hex: '#D1D5DB', code: 'SF-01' }
+  ])
+
+  updateSubField('features', [
+    { id: 'f1', icon: 'Flame', title: 'Menolak 97% Radiasi Panas', description: 'Memantulkan kembali radiasi sinar inframerah matahari sebelum menembus plafon.' },
+    { id: 'f2', icon: 'ShieldCheck', title: 'Bebas Serat Beracun & Gatal', description: 'Aman dipasang tanpa perlengkapan APD khusus, ramah lingkungan dan bebas debu.' }
+  ])
+
+  updateSubField('variants', [
+    { name: 'Single Bubble 4mm', code: 'BUBBLE-4MM', lebar_efektif: '1.2 x 25 Meter', tinggi_gelombang: 'Tebal: 4 mm', aplikasi: 'Atap rumah tinggal, kanopi teras, dan ruko.', image: '/assets/img/galvaniss.webp' },
+    { name: 'Double Bubble 8mm', code: 'BUBBLE-8MM', lebar_efektif: '1.2 x 25 Meter', tinggi_gelombang: 'Tebal: 8 mm', aplikasi: 'Gedung pabrik industri, gudang logistik bentang luas.', image: '/assets/img/galvaniss.webp' }
+  ])
+
+  updateSubField('accessories', [
+    { name: 'Aluminium Foil Tape 50mm', subtitle: 'Pita Sambungan Kedap Udara', badge: 'High Adhesive', description: 'Menutup celah overlapping sambungan lembaran foil secara rapat.', image: '/assets/roofing-walling/atap/ecoclip-fixing-strap-clean.png' },
+    { name: 'Wiremesh Galvanis M4', subtitle: 'Jaring Penahan Insulasi', badge: 'Galvanized Mesh', description: 'Jaring penahan bentangan insulasi di bawah gording atap.', image: '/assets/roofing-walling/atap/ecoclip-baut-waferhead-clean.png' }
+  ])
+
+  updateSubField('installation_steps', [
+    'Bentangkan wiremesh galvanis di atas rangka gording atap.',
+    'Hamparkan lembaran insulasi aluminium foil bubble di atas jaring wiremesh secara merata.',
+    'Rekatkan sambungan antar lembaran menggunakan Aluminium Foil Tape Kencana.',
+    'Pasang lembaran atap spandek di atas insulasi dan kencangkan sekrup penahan.'
+  ])
+}
+
+// 5. General Page Preset
+function applyGeneralPreset() {
+  applyRoofingPreset()
+  updateSubField('template_type', 'general-page')
+  updateSubField('badge', 'KENCANA PRODUCT SERIES')
+}
 </script>
 
 <template>
@@ -360,7 +584,7 @@ function applyEcoclipPreset() {
           <div class="flex items-center gap-2">
             <span class="text-xs font-bold text-red-500 uppercase tracking-wider hidden md:inline">Page Builder</span>
             <span class="text-slate-600 hidden md:inline">•</span>
-            <h1 class="text-sm font-extrabold text-white truncate max-w-[200px] sm:max-w-xs">
+            <h1 class="text-sm font-extrabold text-white truncate max-w-[180px] sm:max-w-xs">
               {{ form.name || 'Produk Baru Tanpa Nama' }}
             </h1>
             <span
@@ -411,14 +635,15 @@ function applyEcoclipPreset() {
 
       <!-- Right: Action Buttons -->
       <div class="flex items-center gap-2 shrink-0">
+        <!-- Preset Button (Adapts to Active Template) -->
         <button
           type="button"
-          @click="applyEcoclipPreset"
+          @click="applyCurrentTemplatePreset"
           class="hidden lg:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-amber-300 bg-amber-950/60 border border-amber-800/80 hover:bg-amber-900/60 transition cursor-pointer"
-          title="Muat data referensi lengkap Atap Ecoclip"
+          :title="`Terapkan contoh data lengkap template ${activeTemplate}`"
         >
           <Sparkles class="w-3.5 h-3.5" />
-          <span>Preset Ecoclip</span>
+          <span>Preset {{ activeTemplate === 'roofing-visual' ? 'Atap Ecoclip' : activeTemplate === 'structural-spec' ? 'Kanal C (Truss)' : activeTemplate === 'decorative-door' ? 'Pintu Baja' : activeTemplate === 'insulation-tech' ? 'Insulasi' : 'Standar' }}</span>
         </button>
 
         <a
@@ -454,8 +679,8 @@ function applyEcoclipPreset() {
         <!-- Sidebar Header: Template Kategori Selector -->
         <div class="p-3.5 bg-slate-950/80 border-b border-slate-800 space-y-2 shrink-0">
           <div class="flex items-center justify-between">
-            <span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Template Kategori</span>
-            <span class="text-[10px] text-slate-500">Live Customizer</span>
+            <span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Template Kategori Frontend</span>
+            <span class="text-[10px] text-red-400 font-mono font-bold">{{ activeTemplate }}</span>
           </div>
           <select
             v-model="activeTemplate"
@@ -465,6 +690,9 @@ function applyEcoclipPreset() {
               {{ opt.label }}
             </option>
           </select>
+          <p class="text-[10px] text-slate-400 leading-tight">
+            {{ TEMPLATE_OPTIONS.find(o => o.value === activeTemplate)?.description }}
+          </p>
         </div>
 
         <!-- Scrollable Accordion Section List -->
@@ -545,12 +773,12 @@ function applyEcoclipPreset() {
               </div>
 
               <div class="space-y-1">
-                <label class="block text-[11px] font-semibold text-slate-400">Badge Atas (Pita Highlight)</label>
+                <label class="block text-[11px] font-semibold text-slate-400">Series Badge (Pita Highlight Kencana)</label>
                 <input
                   :value="getFields().badge || ''"
                   @input="updateSubField('badge', ($event.target as HTMLInputElement).value)"
                   type="text"
-                  placeholder="Contoh: ATAP SEAMLESS TANPA SAMBUNGAN"
+                  :placeholder="activeTemplate === 'structural-spec' ? 'KENCANA STRUCTURAL TRUSS SERIES' : activeTemplate === 'decorative-door' ? 'KENCANA DECORATIVE & DOOR ARCHITECTURE SERIES' : 'KENCANA ROOFING & WALLING SERIES'"
                   class="w-full px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-slate-100 outline-hidden"
                 />
               </div>
@@ -561,14 +789,14 @@ function applyEcoclipPreset() {
                   :value="form.tagline"
                   @input="updateField('tagline', ($event.target as HTMLTextAreaElement).value)"
                   rows="2"
-                  placeholder="Contoh: Atap Seam Lock Boltless Tanpa Lubang Sekrup Bebas Bocor Seumur Hidup"
+                  placeholder="Tuliskan tagline produk..."
                   class="w-full px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-slate-100 outline-hidden leading-relaxed"
                 ></textarea>
               </div>
             </div>
           </div>
 
-          <!-- SECTION 2: Hero & Banner Visual -->
+          <!-- SECTION 2: Hero Banner & Background -->
           <div class="bg-slate-950/60 rounded-xl border border-slate-800 overflow-hidden">
             <button
               type="button"
@@ -577,20 +805,20 @@ function applyEcoclipPreset() {
             >
               <div class="flex items-center gap-2">
                 <ImageIcon class="w-4 h-4 text-blue-400" />
-                <span>2. Hero Banner &amp; Background</span>
+                <span>2. Hero Banner (Persis Frontend)</span>
               </div>
               <ChevronDown class="w-4 h-4 text-slate-500 transition-transform" :class="{ 'rotate-180': openSections.hero }" />
             </button>
 
             <div v-show="openSections.hero" class="p-3.5 border-t border-slate-800/80 space-y-3 bg-slate-900/60">
               <div class="space-y-1">
-                <label class="block text-[11px] font-semibold text-slate-400">Hero Image / Banner Produk</label>
+                <label class="block text-[11px] font-semibold text-slate-400">Gambar Latar Hero (Background Banner)</label>
                 <div class="flex items-center gap-2">
                   <input
                     :value="form.hero_image"
                     @input="updateField('hero_image', ($event.target as HTMLInputElement).value)"
                     type="text"
-                    placeholder="/assets/roofing-walling/atap/prod-ecoclip.png"
+                    placeholder="/assets/img/galvaniss.webp"
                     class="flex-1 px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-slate-100 text-[11px] font-mono outline-hidden"
                   />
                   <button
@@ -598,25 +826,25 @@ function applyEcoclipPreset() {
                     @click="openMedia('hero_image')"
                     class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold cursor-pointer shrink-0"
                   >
-                    Pilih File
+                    Pilih
                   </button>
                 </div>
               </div>
 
               <div class="space-y-1">
-                <label class="block text-[11px] font-semibold text-slate-400">Standar SNI / Sertifikasi</label>
+                <label class="block text-[11px] font-semibold text-slate-400">Standar Mutu SNI / Sertifikasi</label>
                 <input
                   :value="getFields().sni_standard || ''"
                   @input="updateSubField('sni_standard', ($event.target as HTMLInputElement).value)"
                   type="text"
-                  placeholder="SNI BjLAS 4096:2007"
+                  placeholder="SNI 8399:2017 atau SNI BjLAS 4096:2007"
                   class="w-full px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-slate-100 outline-hidden"
                 />
               </div>
             </div>
           </div>
 
-          <!-- SECTION 3: Mockup & Perkenalan -->
+          <!-- SECTION 3: Intro & Visual Mockup -->
           <div class="bg-slate-950/60 rounded-xl border border-slate-800 overflow-hidden">
             <button
               type="button"
@@ -625,30 +853,43 @@ function applyEcoclipPreset() {
             >
               <div class="flex items-center gap-2">
                 <Layers class="w-4 h-4 text-emerald-400" />
-                <span>3. Mockup &amp; Penjelasan Visual</span>
+                <span>3. Intro &amp; Visual {{ activeTemplate === 'structural-spec' ? 'Profil Horizontal' : 'Mockup' }}</span>
               </div>
               <ChevronDown class="w-4 h-4 text-slate-500 transition-transform" :class="{ 'rotate-180': openSections.intro }" />
             </button>
 
             <div v-show="openSections.intro" class="p-3.5 border-t border-slate-800/80 space-y-3 bg-slate-900/60">
               <div class="space-y-1">
-                <label class="block text-[11px] font-semibold text-slate-400">Foto Mockup Visual Produk</label>
+                <label class="block text-[11px] font-semibold text-slate-400">
+                  {{ activeTemplate === 'structural-spec' ? 'Gambar Profil Horizontal (Kanal C / Hollow / Reng)' : 'Foto Mockup Visual Produk' }}
+                </label>
                 <div class="flex items-center gap-2">
                   <input
-                    :value="getFields().mockup_image || form.hero_image"
-                    @input="updateSubField('mockup_image', ($event.target as HTMLInputElement).value)"
+                    :value="getFields().horizontal_image || getFields().mockup_image || form.thumbnail || form.hero_image"
+                    @input="updateSubField(activeTemplate === 'structural-spec' ? 'horizontal_image' : 'mockup_image', ($event.target as HTMLInputElement).value)"
                     type="text"
                     placeholder="/assets/roofing-walling/atap/prod-ecoclip.png"
                     class="flex-1 px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-slate-100 text-[11px] font-mono outline-hidden"
                   />
                   <button
                     type="button"
-                    @click="openMedia('mockup_image')"
+                    @click="openMedia(activeTemplate === 'structural-spec' ? 'horizontal_image' : 'mockup_image')"
                     class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold cursor-pointer shrink-0"
                   >
-                    Pilih File
+                    Pilih
                   </button>
                 </div>
+              </div>
+
+              <div class="space-y-1">
+                <label class="block text-[11px] font-semibold text-slate-400">Judul Heading Pengenalan</label>
+                <input
+                  :value="getFields().intro_heading || ''"
+                  @input="updateSubField('intro_heading', ($event.target as HTMLInputElement).value)"
+                  type="text"
+                  placeholder="Contoh: Rangka Baja Ringan Kuat, Presisi, dan Anti Rayap"
+                  class="w-full px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-slate-100 outline-hidden font-medium"
+                />
               </div>
 
               <div class="space-y-1">
@@ -664,7 +905,55 @@ function applyEcoclipPreset() {
             </div>
           </div>
 
-          <!-- SECTION 4: Spesifikasi & Pilihan Warna -->
+          <!-- SECTION 4: Technical Banner Section -->
+          <div class="bg-slate-950/60 rounded-xl border border-slate-800 overflow-hidden">
+            <button
+              type="button"
+              @click="toggleSection('tech_banner')"
+              class="w-full px-3.5 py-3 flex items-center justify-between text-left font-bold text-slate-200 hover:bg-slate-800/50 transition cursor-pointer"
+            >
+              <div class="flex items-center gap-2">
+                <Award class="w-4 h-4 text-rose-400" />
+                <span>4. Technical Quote Banner</span>
+              </div>
+              <ChevronDown class="w-4 h-4 text-slate-500 transition-transform" :class="{ 'rotate-180': openSections.tech_banner }" />
+            </button>
+
+            <div v-show="openSections.tech_banner" class="p-3.5 border-t border-slate-800/80 space-y-3 bg-slate-900/60">
+              <div class="space-y-1">
+                <label class="block text-[11px] font-semibold text-slate-400">Teks Quote Teknis / Slogan Banner</label>
+                <textarea
+                  :value="getFields().banner_text || ''"
+                  @input="updateSubField('banner_text', ($event.target as HTMLTextAreaElement).value)"
+                  rows="2"
+                  placeholder="Contoh: Solusi atap bentang lebar dengan sistem interlocking klem bebas bocor"
+                  class="w-full px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-slate-100 outline-hidden leading-relaxed"
+                ></textarea>
+              </div>
+
+              <div class="space-y-1">
+                <label class="block text-[11px] font-semibold text-slate-400">Gambar Teknis Blueprint / Skematik</label>
+                <div class="flex items-center gap-2">
+                  <input
+                    :value="getFields().technical_image || ''"
+                    @input="updateSubField('technical_image', ($event.target as HTMLInputElement).value)"
+                    type="text"
+                    placeholder="/assets/img/spekceiling.png"
+                    class="flex-1 px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-slate-100 text-[11px] font-mono outline-hidden"
+                  />
+                  <button
+                    type="button"
+                    @click="openMedia('technical_image')"
+                    class="px-2.5 py-1.5 rounded-lg bg-slate-800 text-[11px] text-slate-200 font-semibold cursor-pointer shrink-0"
+                  >
+                    Pilih
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- SECTION 5: Spesifikasi, Metrik & Swatches -->
           <div class="bg-slate-950/60 rounded-xl border border-slate-800 overflow-hidden">
             <button
               type="button"
@@ -673,7 +962,7 @@ function applyEcoclipPreset() {
             >
               <div class="flex items-center gap-2">
                 <Sliders class="w-4 h-4 text-purple-400" />
-                <span>4. Spesifikasi &amp; Pilihan Warna</span>
+                <span>5. Spesifikasi &amp; Warna (Radial Box)</span>
               </div>
               <ChevronDown class="w-4 h-4 text-slate-500 transition-transform" :class="{ 'rotate-180': openSections.specs }" />
             </button>
@@ -682,7 +971,7 @@ function applyEcoclipPreset() {
               <!-- 4-Metrics Bar -->
               <div class="space-y-2">
                 <div class="flex items-center justify-between">
-                  <span class="text-[11px] font-bold text-slate-300">4 Kartu Metrik Utama</span>
+                  <span class="text-[11px] font-bold text-slate-300">4 Kolom Metrik Utama (#B3000B)</span>
                   <button
                     type="button"
                     @click="addMetric"
@@ -701,14 +990,14 @@ function applyEcoclipPreset() {
                       :value="m.label"
                       @input="updateMetric(mIdx, 'label', ($event.target as HTMLInputElement).value)"
                       type="text"
-                      placeholder="Label (cth: Tebal)"
+                      placeholder="Label"
                       class="w-1/2 px-2 py-1 rounded bg-slate-900 border border-slate-700 text-slate-200 text-[11px] outline-hidden"
                     />
                     <input
                       :value="m.value"
                       @input="updateMetric(mIdx, 'value', ($event.target as HTMLInputElement).value)"
                       type="text"
-                      placeholder="Nilai (cth: 0.40 mm)"
+                      placeholder="Nilai"
                       class="w-1/2 px-2 py-1 rounded bg-slate-900 border border-slate-700 text-slate-200 text-[11px] outline-hidden font-bold"
                     />
                     <button
@@ -765,16 +1054,18 @@ function applyEcoclipPreset() {
                 </div>
               </div>
 
-              <!-- Color Swatches -->
+              <!-- Color / Texture Swatches -->
               <div class="space-y-2 pt-2 border-t border-slate-800">
                 <div class="flex items-center justify-between">
-                  <span class="text-[11px] font-bold text-slate-300">Pilihan Warna Zinium</span>
+                  <span class="text-[11px] font-bold text-slate-300">
+                    {{ activeTemplate === 'decorative-door' ? 'Tekstur Corak Kayu' : 'Pilihan Warna Zinium' }}
+                  </span>
                   <button
                     type="button"
                     @click="addColor"
                     class="text-[10px] text-red-400 hover:text-red-300 font-bold flex items-center gap-0.5 cursor-pointer"
                   >
-                    <Plus class="w-3 h-3" /> Tambah Warna
+                    <Plus class="w-3 h-3" /> Tambah
                   </button>
                 </div>
                 <div class="space-y-1.5">
@@ -816,7 +1107,7 @@ function applyEcoclipPreset() {
             </div>
           </div>
 
-          <!-- SECTION 5: Fitur & Keunggulan -->
+          <!-- SECTION 6: Fitur & Keunggulan -->
           <div class="bg-slate-950/60 rounded-xl border border-slate-800 overflow-hidden">
             <button
               type="button"
@@ -825,7 +1116,7 @@ function applyEcoclipPreset() {
             >
               <div class="flex items-center gap-2">
                 <ShieldCheck class="w-4 h-4 text-amber-400" />
-                <span>5. Fitur &amp; Keunggulan ({{ features.length }})</span>
+                <span>6. Fitur &amp; Keunggulan ({{ features.length }})</span>
               </div>
               <ChevronDown class="w-4 h-4 text-slate-500 transition-transform" :class="{ 'rotate-180': openSections.features }" />
             </button>
@@ -882,7 +1173,7 @@ function applyEcoclipPreset() {
             </div>
           </div>
 
-          <!-- SECTION 6: Varian Profil Produk -->
+          <!-- SECTION 7: Varian Profil Produk -->
           <div class="bg-slate-950/60 rounded-xl border border-slate-800 overflow-hidden">
             <button
               type="button"
@@ -891,7 +1182,7 @@ function applyEcoclipPreset() {
             >
               <div class="flex items-center gap-2">
                 <Grid class="w-4 h-4 text-cyan-400" />
-                <span>6. Varian Profil ({{ variants.length }})</span>
+                <span>7. Pilihan Profil / Tipe ({{ variants.length }})</span>
               </div>
               <ChevronDown class="w-4 h-4 text-slate-500 transition-transform" :class="{ 'rotate-180': openSections.variants }" />
             </button>
@@ -918,7 +1209,7 @@ function applyEcoclipPreset() {
                       :value="v.name"
                       @input="updateVariant(vIdx, 'name', ($event.target as HTMLInputElement).value)"
                       type="text"
-                      placeholder="Nama Varian (cth: Ecoclip 690)"
+                      placeholder="Nama Varian (cth: Ecoclip 690 atau C75.100)"
                       class="flex-1 px-2 py-1 rounded bg-slate-900 border border-slate-700 text-slate-200 text-[11px] font-bold outline-hidden"
                     />
                     <button
@@ -934,14 +1225,14 @@ function applyEcoclipPreset() {
                       :value="v.lebar_efektif"
                       @input="updateVariant(vIdx, 'lebar_efektif', ($event.target as HTMLInputElement).value)"
                       type="text"
-                      placeholder="Lebar Efektif (cth: 690 mm)"
+                      placeholder="Lebar Efektif / Tebal"
                       class="px-2 py-1 rounded bg-slate-900 border border-slate-700 text-slate-200 text-[10px] outline-hidden"
                     />
                     <input
                       :value="v.tinggi_gelombang"
                       @input="updateVariant(vIdx, 'tinggi_gelombang', ($event.target as HTMLInputElement).value)"
                       type="text"
-                      placeholder="Tinggi (cth: 37 mm)"
+                      placeholder="Tinggi Gelombang / Dimensi"
                       class="px-2 py-1 rounded bg-slate-900 border border-slate-700 text-slate-200 text-[10px] outline-hidden"
                     />
                   </div>
@@ -966,7 +1257,7 @@ function applyEcoclipPreset() {
             </div>
           </div>
 
-          <!-- SECTION 7: Aksesoris Penunjang -->
+          <!-- SECTION 8: Aksesoris Penunjang -->
           <div class="bg-slate-950/60 rounded-xl border border-slate-800 overflow-hidden">
             <button
               type="button"
@@ -975,7 +1266,7 @@ function applyEcoclipPreset() {
             >
               <div class="flex items-center gap-2">
                 <Wrench class="w-4 h-4 text-orange-400" />
-                <span>7. Aksesoris Penunjang ({{ accessories.length }})</span>
+                <span>8. Aksesoris Penunjang ({{ accessories.length }})</span>
               </div>
               <ChevronDown class="w-4 h-4 text-slate-500 transition-transform" :class="{ 'rotate-180': openSections.accessories }" />
             </button>
@@ -1017,7 +1308,7 @@ function applyEcoclipPreset() {
                     :value="a.subtitle || ''"
                     @input="updateAccessory(aIdx, 'subtitle', ($event.target as HTMLInputElement).value)"
                     type="text"
-                    placeholder="Subtitle / Keterangan (cth: High Tensile)"
+                    placeholder="Subtitle / Keterangan"
                     class="w-full px-2 py-1 rounded bg-slate-900 border border-slate-700 text-slate-300 text-[10px] outline-hidden"
                   />
                   <div class="flex items-center gap-1.5">
@@ -1041,7 +1332,7 @@ function applyEcoclipPreset() {
             </div>
           </div>
 
-          <!-- SECTION 8: Video & Cara Pasang -->
+          <!-- SECTION 9: Video & Cara Pasang -->
           <div class="bg-slate-950/60 rounded-xl border border-slate-800 overflow-hidden">
             <button
               type="button"
@@ -1050,7 +1341,7 @@ function applyEcoclipPreset() {
             >
               <div class="flex items-center gap-2">
                 <Video class="w-4 h-4 text-rose-400" />
-                <span>8. Video &amp; Cara Pasang</span>
+                <span>9. Video &amp; Panduan Pemasangan</span>
               </div>
               <ChevronDown class="w-4 h-4 text-slate-500 transition-transform" :class="{ 'rotate-180': openSections.video }" />
             </button>
@@ -1108,7 +1399,7 @@ function applyEcoclipPreset() {
             </div>
           </div>
 
-          <!-- SECTION 9: Kontak & SEO -->
+          <!-- SECTION 10: Kontak, Brosur & SEO -->
           <div class="bg-slate-950/60 rounded-xl border border-slate-800 overflow-hidden">
             <button
               type="button"
@@ -1117,7 +1408,7 @@ function applyEcoclipPreset() {
             >
               <div class="flex items-center gap-2">
                 <MessageCircle class="w-4 h-4 text-emerald-400" />
-                <span>9. WhatsApp, Brosur &amp; SEO</span>
+                <span>10. WhatsApp, Brosur PDF &amp; SEO</span>
               </div>
               <ChevronDown class="w-4 h-4 text-slate-500 transition-transform" :class="{ 'rotate-180': openSections.cta_seo }" />
             </button>
@@ -1129,7 +1420,7 @@ function applyEcoclipPreset() {
                   :value="form.whatsapp_number"
                   @input="updateField('whatsapp_number', ($event.target as HTMLInputElement).value)"
                   type="text"
-                  placeholder="6281234567890"
+                  placeholder="6281131158222"
                   class="w-full px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-slate-100 font-mono outline-hidden"
                 />
               </div>
@@ -1171,7 +1462,7 @@ function applyEcoclipPreset() {
                   :value="form.meta_description"
                   @input="updateField('meta_description', ($event.target as HTMLTextAreaElement).value)"
                   rows="2"
-                  placeholder="Deskripsi produk untuk hasil pencarian Google..."
+                  placeholder="Deskripsi produk untuk Google Search..."
                   class="w-full px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-slate-100 outline-hidden leading-relaxed"
                 ></textarea>
               </div>
@@ -1180,21 +1471,21 @@ function applyEcoclipPreset() {
         </div>
       </aside>
 
-      <!-- ─── RIGHT: LIVE VISUAL CANVAS (ELEMENTOR STYLE) ─── -->
+      <!-- ─── RIGHT: LIVE VISUAL CANVAS (AUTHENTIC FRONTEND TEMPLATE MATCH) ─── -->
       <main class="flex-1 bg-slate-950/90 overflow-y-auto p-4 sm:p-6 lg:p-8 flex flex-col items-center select-text custom-scrollbar">
         <!-- Visual Canvas Wrapper (Adapts to Device Mode) -->
         <div
-          class="transition-all duration-300 bg-white text-slate-900 shadow-2xl relative"
+          class="transition-all duration-300 bg-white text-slate-800 shadow-2xl relative"
           :class="{
             'w-full max-w-5xl rounded-2xl border border-slate-700/80 overflow-hidden': deviceMode === 'desktop',
             'w-[768px] rounded-3xl border-8 border-slate-800 shadow-slate-950/80 overflow-hidden my-auto': deviceMode === 'tablet',
             'w-[375px] rounded-[40px] border-[10px] border-slate-800 shadow-slate-950/80 overflow-hidden my-auto': deviceMode === 'mobile',
           }"
         >
-          <!-- Mock Browser / Mobile Notch Header (For Realistic Context) -->
+          <!-- Mock Browser / Mobile Header -->
           <div
             v-if="deviceMode === 'desktop'"
-            class="h-8 bg-slate-100 border-b border-slate-200 px-4 flex items-center justify-between text-[11px] text-slate-500"
+            class="h-8 bg-slate-100 border-b border-slate-200 px-4 flex items-center justify-between text-[11px] text-slate-500 shrink-0"
           >
             <div class="flex items-center gap-1.5">
               <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
@@ -1204,263 +1495,360 @@ function applyEcoclipPreset() {
             <div class="px-3 py-0.5 rounded-md bg-white border border-slate-200 font-mono text-[10px] text-slate-600 flex items-center gap-1.5">
               <span>https://kencana.id/produk/{{ form.slug || 'nama-produk' }}</span>
             </div>
-            <span class="text-[10px] font-semibold text-slate-400">Desktop Preview</span>
+            <span class="text-[10px] font-semibold text-slate-400">Preview: {{ activeTemplate }}</span>
           </div>
 
           <div
             v-else-if="deviceMode === 'mobile'"
-            class="h-6 bg-slate-800 flex items-center justify-center relative"
+            class="h-6 bg-slate-800 flex items-center justify-center relative shrink-0"
           >
             <div class="w-24 h-3.5 bg-slate-950 rounded-b-xl"></div>
           </div>
 
           <!-- ═══════════════════════════════════════════════════════════ -->
-          <!-- REALISTIC KENCANA PRODUCT PAGE LIVE RENDER -->
+          <!-- AUTHENTIC KENCANA FRONTEND TEMPLATE RENDER -->
           <!-- ═══════════════════════════════════════════════════════════ -->
-          <div class="bg-white">
-            <!-- 1. HERO PRODUCT SECTION -->
-            <section class="relative bg-gradient-to-br from-slate-950 via-slate-900 to-red-950 text-white py-12 px-6 sm:px-10 overflow-hidden">
-              <!-- Background subtle pattern -->
-              <div class="absolute inset-0 opacity-15 bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:16px_16px]"></div>
+          <div class="bg-white min-h-[800px] text-slate-800 font-sans antialiased">
+            <!-- 1. HERO BANNER WITH BREADCRUMBS & CENTERED TITLE (Matching ProductHeroBanner.vue) -->
+            <header class="relative w-full overflow-hidden flex flex-col justify-between min-h-[340px] sm:min-h-[420px] pt-16 pb-12 bg-slate-900">
+              <!-- Background image full cover -->
+              <img
+                :src="form.hero_image || (activeTemplate === 'structural-spec' ? '/assets/img/galvaniss.webp' : activeTemplate === 'decorative-door' ? '/assets/img/ceil.png' : '/assets/roofing-walling/atap/prod-ecoclip.png')"
+                alt=""
+                class="absolute inset-0 w-full h-full object-cover object-center pointer-events-none select-none"
+              />
+              <!-- Figma overlay: #00000066 (40% black overlay) -->
+              <div class="absolute inset-0 bg-[#00000066]" aria-hidden="true"></div>
 
-              <div class="relative z-10 max-w-4xl mx-auto space-y-4">
-                <!-- Breadcrumbs -->
-                <div class="flex items-center gap-2 text-xs text-slate-400 font-medium">
-                  <span>Beranda</span>
-                  <span>/</span>
-                  <span>Produk</span>
-                  <span>/</span>
-                  <span class="text-red-400 font-semibold">{{ selectedCategory?.name || 'Katalog Kencana' }}</span>
+              <div class="relative z-10 w-full max-w-[1240px] mx-auto px-4 sm:px-8 flex flex-col h-full justify-between">
+                <!-- Breadcrumb Pill Badge (Authentic Frontend Style) -->
+                <div>
+                  <nav
+                    aria-label="Breadcrumb"
+                    class="inline-flex flex-wrap items-center px-4 py-1.5 sm:px-6 sm:py-2 rounded-full border border-white/80 bg-white/20 backdrop-blur-md text-white text-[11px] sm:text-xs font-medium shadow-xs"
+                  >
+                    <span>Produk</span>
+                    <span class="mx-1.5 text-white/60">/</span>
+                    <span>{{ selectedCategory?.name || (activeTemplate === 'structural-spec' ? 'Rangka Baja Ringan' : activeTemplate === 'decorative-door' ? 'Dekoratif & Pintu' : 'Roofing & Walling') }}</span>
+                    <span class="mx-1.5 text-white/60">/</span>
+                    <span class="text-white font-bold truncate">
+                      {{ form.name || 'Nama Produk' }}
+                    </span>
+                  </nav>
                 </div>
 
-                <!-- Top Badge (if any) -->
-                <div v-if="getFields().badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-600/30 border border-red-500/50 text-red-300 text-[11px] font-bold uppercase tracking-wider">
-                  <Sparkles class="w-3.5 h-3.5 text-red-400" />
-                  <span>{{ getFields().badge }}</span>
-                </div>
-
-                <!-- Product Title -->
-                <h1 class="text-2xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight leading-tight">
-                  {{ form.name || 'Nama Produk Kencana' }}
-                </h1>
-
-                <!-- Tagline -->
-                <p class="text-sm sm:text-base text-slate-300 max-w-2xl leading-relaxed">
-                  {{ form.tagline || 'Tagline atau subjudul keunggulan spesifik produk akan tampil di sini secara dinamis.' }}
-                </p>
-
-                <!-- Action CTA in Hero -->
-                <div class="flex flex-wrap items-center gap-3 pt-2">
-                  <a
-                    :href="form.whatsapp_number ? `https://wa.me/${form.whatsapp_number}` : '#'"
-                    target="_blank"
-                    class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-red-600 text-white font-bold text-xs shadow-lg shadow-red-600/30 hover:bg-red-500 transition"
-                  >
-                    <MessageCircle class="w-4 h-4" />
-                    <span>Konsultasi Proyek</span>
-                  </a>
-                  <a
-                    v-if="form.brochure_pdf"
-                    :href="form.brochure_pdf"
-                    target="_blank"
-                    class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white font-bold text-xs transition"
-                  >
-                    <FileDown class="w-4 h-4" />
-                    <span>Download Brosur</span>
-                  </a>
+                <!-- Main Product Title (Centered in the hero, drop-shadow) -->
+                <div class="my-auto py-8 sm:py-12 text-center px-2">
+                  <h1 class="text-3xl sm:text-5xl font-normal text-white tracking-normal leading-tight drop-shadow-md">
+                    {{ form.name || 'Nama Produk Kencana' }}
+                  </h1>
+                  <p v-if="form.tagline" class="text-xs sm:text-sm text-slate-200 max-w-xl mx-auto mt-3 drop-shadow leading-relaxed">
+                    {{ form.tagline }}
+                  </p>
                 </div>
               </div>
-            </section>
+            </header>
 
-            <!-- 2. PRODUCT INTRODUCTION & VISUAL MOCKUP -->
-            <section class="py-10 px-6 sm:px-10 border-b border-slate-100">
-              <div class="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
-                <!-- Mockup Visual -->
-                <div class="relative bg-slate-50 rounded-2xl p-6 border border-slate-200/80 flex items-center justify-center min-h-[220px]">
+            <!-- 2. INTRO SECTION (ADAPTS ACCORDING TO FRONTEND CATEGORY) -->
+
+            <!-- TEMPLATE VARIANT A: STRUCTURAL SPEC (Giant Horizontal Profile Visual - Like Kanal C / Hollow) -->
+            <section
+              v-if="activeTemplate === 'structural-spec'"
+              class="w-full bg-white pt-8 pb-10 text-center overflow-hidden border-b border-slate-100"
+            >
+              <div class="max-w-4xl mx-auto px-4 space-y-6">
+                <!-- Giant Horizontal Render of Profile -->
+                <div class="w-full flex justify-center items-center py-2">
                   <img
-                    v-if="getFields().mockup_image || form.hero_image"
-                    :src="getFields().mockup_image || form.hero_image"
+                    :src="getFields().horizontal_image || form.thumbnail || form.hero_image || '/assets/struktural/Group-48096767-scaled.png'"
                     :alt="form.name"
-                    class="max-h-56 max-w-full object-contain drop-shadow-xl"
+                    class="w-full max-w-2xl h-auto max-h-56 object-contain drop-shadow-md transition-transform duration-500 hover:scale-[1.02]"
                   />
-                  <div v-else class="text-center text-slate-400 space-y-2">
-                    <ImageIcon class="w-12 h-12 mx-auto stroke-1" />
-                    <p class="text-xs">Visual foto / mockup produk akan tampil di sini</p>
-                  </div>
-
-                  <!-- SNI Floating Badge -->
-                  <div v-if="getFields().sni_standard" class="absolute bottom-3 right-3 bg-white/90 backdrop-blur px-2.5 py-1 rounded-lg border border-slate-200 text-[10px] font-bold text-slate-700 shadow-xs flex items-center gap-1">
-                    <CheckCircle2 class="w-3.5 h-3.5 text-emerald-600" />
-                    <span>{{ getFields().sni_standard }}</span>
-                  </div>
                 </div>
 
-                <!-- Text Description -->
-                <div class="space-y-4">
-                  <div class="space-y-1">
-                    <span class="text-xs font-bold text-red-600 uppercase tracking-wider">Inovasi Kencana</span>
-                    <h2 class="text-xl sm:text-2xl font-black text-slate-900 leading-snug">
-                      Solusi Terbaik untuk Struktur &amp; Arsitektur Modern
-                    </h2>
+                <!-- Centered Badge, Title & Description -->
+                <div class="max-w-2xl mx-auto space-y-2.5 px-2">
+                  <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider text-red-600 bg-red-50 border border-red-100">
+                    <span class="w-1.5 h-1.5 rounded-full bg-red-600"></span>
+                    {{ getFields().badge || 'KENCANA STRUCTURAL TRUSS SERIES' }}
                   </div>
+
+                  <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">
+                    {{ getFields().intro_heading || 'Solusi Rangka Baja Ringan Kokoh & Tahan Karat' }}
+                  </h2>
+
                   <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                    {{ form.description || 'Deskripsi pengenalan produk Kencana. Anda dapat mengedit teks ini secara real-time pada panel samping.' }}
+                    {{ form.description || 'Profil baja berkekuatan tarik tinggi G550 berstandar SNI menjamin keawetan dan keselamatan struktur bangunan Anda.' }}
                   </p>
                 </div>
               </div>
             </section>
 
-            <!-- 3. KEY METRICS BAR -->
-            <section v-if="metrics.length > 0" class="py-6 px-6 sm:px-10 bg-slate-50/80 border-b border-slate-200/80">
-              <div class="max-w-4xl mx-auto">
-                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                  <div
-                    v-for="(m, mIdx) in metrics"
-                    :key="mIdx"
-                    class="bg-white p-3.5 rounded-xl border border-slate-200/90 shadow-2xs text-center space-y-1"
-                  >
-                    <span class="text-[10px] font-bold text-slate-500 uppercase tracking-wider block">{{ m.label || 'Spesifikasi' }}</span>
-                    <span class="text-sm sm:text-base font-extrabold text-slate-900 block">{{ m.value || '-' }}</span>
+            <!-- TEMPLATE VARIANT B: ROOFING VISUAL (Standing 3D Mockup + Feature Showcase - Like Ecoclip / Spandek) -->
+            <section
+              v-else-if="activeTemplate === 'roofing-visual'"
+              class="w-full bg-white pt-8 pb-10 overflow-hidden border-b border-slate-100"
+            >
+              <div class="max-w-4xl mx-auto px-4 sm:px-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                  <!-- Standing Mockup Visual -->
+                  <div class="relative bg-slate-50/80 rounded-2xl p-6 border border-slate-200/80 flex items-center justify-center min-h-[220px]">
+                    <img
+                      :src="getFields().mockup_image || form.thumbnail || form.hero_image || '/assets/roofing-walling/atap/prod-ecoclip.png'"
+                      :alt="form.name"
+                      class="max-h-56 max-w-full object-contain drop-shadow-xl"
+                    />
+                    <div v-if="getFields().sni_standard" class="absolute bottom-3 right-3 bg-white/95 backdrop-blur px-2.5 py-1 rounded-lg border border-slate-200 text-[10px] font-bold text-slate-700 shadow-2xs flex items-center gap-1">
+                      <CheckCircle2 class="w-3.5 h-3.5 text-emerald-600" />
+                      <span>{{ getFields().sni_standard }}</span>
+                    </div>
+                  </div>
+
+                  <!-- Text Details -->
+                  <div class="space-y-3">
+                    <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider text-red-600 bg-red-50 border border-red-100">
+                      {{ getFields().badge || 'KENCANA ROOFING & WALLING SERIES' }}
+                    </div>
+                    <h2 class="text-xl sm:text-2xl font-black text-slate-900 leading-snug">
+                      {{ getFields().intro_heading || 'Inovasi Atap Seam Lock Bebas Pelubangan' }}
+                    </h2>
+                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                      {{ form.description || 'Atap sistem klem tersembunyi tanpa pelubangan sekrup luar untuk perlindungan maksimal bebas bocor seumur hidup.' }}
+                    </p>
                   </div>
                 </div>
               </div>
             </section>
 
-            <!-- 4. TECHNICAL SPECIFICATIONS & COLOR SWATCHES -->
-            <section class="py-10 px-6 sm:px-10 border-b border-slate-100">
-              <div class="max-w-4xl mx-auto space-y-8">
-                <div class="text-center space-y-1 max-w-xl mx-auto">
-                  <span class="text-xs font-bold text-red-600 uppercase tracking-wider">Standar Mutu Teknis</span>
-                  <h3 class="text-xl sm:text-2xl font-black text-slate-900">Spesifikasi Detail Produk</h3>
-                  <p class="text-xs text-slate-500">Diproduksi secara presisi dengan teknologi roll-forming modern berstandar SNI.</p>
-                </div>
-
-                <!-- Specs Table -->
-                <div v-if="specs.length > 0" class="bg-white rounded-xl border border-slate-200 overflow-hidden shadow-2xs">
-                  <table class="w-full text-xs text-left border-collapse">
-                    <tbody>
-                      <tr
-                        v-for="(s, sIdx) in specs"
-                        :key="sIdx"
-                        class="border-b border-slate-100 hover:bg-slate-50/70 transition"
-                        :class="sIdx % 2 === 0 ? 'bg-white' : 'bg-slate-50/40'"
-                      >
-                        <td class="py-2.5 px-4 font-bold text-slate-700 w-1/2">{{ s.label }}</td>
-                        <td class="py-2.5 px-4 text-slate-900 font-semibold w-1/2">{{ s.value }}</td>
-                      </tr>
-                    </tbody>
-                  </table>
-                </div>
-
-                <!-- Zinium Color Swatches Grid -->
-                <div v-if="colors.length > 0" class="p-6 bg-slate-50 rounded-2xl border border-slate-200/90 space-y-4">
-                  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                    <div>
-                      <h4 class="text-sm font-extrabold text-slate-900">Pilihan Warna Zinium Bersertifikasi</h4>
-                      <p class="text-xs text-slate-500">Lapisan cat tahan pudar, cuaca ekstrem, dan korosi jangka panjang.</p>
-                    </div>
-                    <span v-if="previewSelectedColor" class="text-xs font-bold text-slate-800 bg-white px-3 py-1 rounded-full border border-slate-200 shadow-2xs">
-                      Pilihan: {{ previewSelectedColor.name }} ({{ previewSelectedColor.code || previewSelectedColor.hex }})
-                    </span>
+            <!-- TEMPLATE VARIANT C: DECORATIVE / DOOR (Door Lifestyle Render) -->
+            <section
+              v-else-if="activeTemplate === 'decorative-door'"
+              class="w-full bg-white pt-8 pb-10 overflow-hidden border-b border-slate-100"
+            >
+              <div class="max-w-4xl mx-auto px-4 sm:px-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                  <!-- Standing Door Mockup -->
+                  <div class="relative bg-slate-50/80 rounded-2xl p-6 border border-slate-200/80 flex items-center justify-center min-h-[240px]">
+                    <img
+                      :src="getFields().mockup_image || form.thumbnail || form.hero_image || '/assets/img/ceiling-standing-trimmed.png'"
+                      :alt="form.name"
+                      class="max-h-64 max-w-full object-contain drop-shadow-xl"
+                    />
                   </div>
 
-                  <div class="flex flex-wrap gap-2.5">
+                  <!-- Details -->
+                  <div class="space-y-3">
+                    <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider text-red-600 bg-red-50 border border-red-100">
+                      {{ getFields().badge || 'KENCANA DECORATIVE & DOOR ARCHITECTURE SERIES' }}
+                    </div>
+                    <h2 class="text-xl sm:text-2xl font-black text-slate-900 leading-snug">
+                      {{ getFields().intro_heading || 'Keindahan Serat Kayu dengan Ketangguhan Baja Mutu Tinggi' }}
+                    </h2>
+                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                      {{ form.description || 'Pintu baja motif kayu presisi dengan sistem keamanan multi-point lock. 100% tahan air, anti rayap, dan tidak melengkung.' }}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- TEMPLATE VARIANT D: GENERAL / INSULATION -->
+            <section v-else class="w-full bg-white pt-8 pb-10 overflow-hidden border-b border-slate-100">
+              <div class="max-w-4xl mx-auto px-4 sm:px-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                  <div class="bg-slate-50 rounded-2xl p-6 border border-slate-200 flex items-center justify-center min-h-[200px]">
+                    <img
+                      :src="form.thumbnail || form.hero_image || '/assets/img/galvaniss.webp'"
+                      :alt="form.name"
+                      class="max-h-48 max-w-full object-contain drop-shadow-md"
+                    />
+                  </div>
+                  <div class="space-y-3">
+                    <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider text-red-600 bg-red-50 border border-red-100">
+                      {{ getFields().badge || 'KENCANA PRODUCT SERIES' }}
+                    </div>
+                    <h2 class="text-xl sm:text-2xl font-black text-slate-900 leading-snug">
+                      {{ getFields().intro_heading || form.name }}
+                    </h2>
+                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                      {{ form.description || 'Informasi detail spesifikasi dan keunggulan produk Kencana.' }}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- 3. TECHNICAL BANNER SECTION (Matching ProductTechnicalBanner.vue) -->
+            <section
+              v-if="getFields().banner_text || !getFields().hide_technical_banner"
+              class="relative w-full min-h-[220px] bg-slate-900 bg-cover bg-center flex items-center overflow-hidden"
+              style="background-image: url('/assets/roofing-walling/atap/banner-teknis.jpg'); background-color: #1e293b;"
+            >
+              <!-- Directional gradient from black/75 to transparent -->
+              <div class="absolute inset-0 bg-gradient-to-r from-black/80 via-black/40 to-transparent"></div>
+
+              <div class="relative z-10 w-full max-w-4xl mx-auto px-6 py-8">
+                <div class="max-w-md space-y-3">
+                  <div class="flex items-center gap-2">
+                    <span class="w-6 h-px bg-white/60"></span>
+                    <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-white/80">Kualitas &amp; Presisi SNI</span>
+                  </div>
+                  <h3 class="text-base sm:text-lg font-black text-white leading-snug">
+                    {{ getFields().banner_text || 'Diproduksi dengan mesin roll-forming berteknologi tinggi untuk memastikan presisi lekukan profil yang sempurna' }}
+                  </h3>
+                  <div class="pt-1">
                     <button
-                      v-for="(c, cIdx) in colors"
-                      :key="cIdx"
                       type="button"
-                      @click="previewSelectedColor = c"
-                      class="flex items-center gap-2 px-3 py-1.5 rounded-xl border transition-all cursor-pointer shadow-2xs text-left"
-                      :class="previewSelectedColor === c ? 'bg-white border-red-500 ring-2 ring-red-500/20 shadow-xs' : 'bg-white border-slate-200 hover:border-slate-300'"
+                      class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold text-white bg-red-600 hover:bg-red-500 shadow-sm transition"
                     >
-                      <span class="w-5 h-5 rounded-full border border-slate-300/80 shrink-0" :style="{ backgroundColor: c.hex }"></span>
-                      <div class="text-[11px] leading-tight">
-                        <span class="font-bold text-slate-800 block">{{ c.name }}</span>
-                        <span class="text-[9px] text-slate-400 font-mono block">{{ c.code || c.hex }}</span>
-                      </div>
+                      <span>Lihat Gambar Teknis</span>
                     </button>
                   </div>
                 </div>
               </div>
             </section>
 
-            <!-- 5. FEATURES / KEUNGGULAN GRID -->
-            <section v-if="features.length > 0" class="py-10 px-6 sm:px-10 bg-slate-50/50 border-b border-slate-100">
-              <div class="max-w-4xl mx-auto space-y-6">
-                <div class="text-center space-y-1 max-w-xl mx-auto">
-                  <span class="text-xs font-bold text-red-600 uppercase tracking-wider">Nilai Tambah</span>
-                  <h3 class="text-xl sm:text-2xl font-black text-slate-900">Keunggulan Utama Produk</h3>
+            <!-- 4. STICKY RED NAVIGATION PILLS (Matching ProductStickyNav.vue) -->
+            <div class="w-full bg-white/95 backdrop-blur-md border-b border-slate-200/80 py-2.5 px-4 sticky top-8 z-10 flex justify-center">
+              <div class="inline-flex items-center gap-1.5 p-1 rounded-full bg-slate-100 border border-slate-200 text-xs overflow-x-auto max-w-full">
+                <span class="px-3 py-1 rounded-full bg-red-600 text-white font-bold shadow-2xs">Spesifikasi</span>
+                <span class="px-3 py-1 rounded-full text-slate-600 font-semibold hover:text-slate-900">Fitur &amp; Keunggulan</span>
+                <span v-if="variants.length > 0" class="px-3 py-1 rounded-full text-slate-600 font-semibold hover:text-slate-900">Pilihan Profil</span>
+                <span v-if="accessories.length > 0" class="px-3 py-1 rounded-full text-slate-600 font-semibold hover:text-slate-900">Aksesori &amp; Penunjang</span>
+                <span v-if="youtubeEmbedUrl || steps.length > 0" class="px-3 py-1 rounded-full text-slate-600 font-semibold hover:text-slate-900">Instalasi</span>
+              </div>
+            </div>
+
+            <!-- 5. SIGNATURE RADIAL-GRADIENT BOX (Matching Frontend ProductSpecifications.vue) -->
+            <main class="max-w-4xl mx-auto px-4 py-8 space-y-8">
+              <div
+                class="w-full rounded-3xl border border-slate-200/70 p-6 sm:p-8 shadow-xs space-y-6"
+                style="background: radial-gradient(ellipse at center, #FFFFFF 40%, #F0F0F0 100%);"
+              >
+                <!-- Key Metrics 4-Column Bar with Red Accent (#B3000B) -->
+                <div v-if="metrics.length > 0" class="bg-slate-50/80 rounded-xl border border-slate-200/80 p-3.5 shadow-2xs">
+                  <div class="grid grid-cols-2 md:grid-cols-4 gap-2 md:gap-0 divide-y md:divide-y-0 md:divide-x divide-slate-200/80">
+                    <div
+                      v-for="(m, mIdx) in metrics"
+                      :key="mIdx"
+                      class="flex flex-col justify-center text-center px-2 py-1"
+                    >
+                      <span class="text-[10px] sm:text-[11px] font-medium text-slate-500 mb-0.5">{{ m.label }}</span>
+                      <span class="text-sm sm:text-base font-bold text-[#B3000B] tracking-tight">{{ m.value }}</span>
+                    </div>
+                  </div>
                 </div>
 
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                  <div
-                    v-for="(f, fIdx) in features"
-                    :key="fIdx"
-                    class="bg-white p-4 rounded-xl border border-slate-200/90 shadow-2xs space-y-2 hover:border-red-200 transition"
-                  >
-                    <div class="w-8 h-8 rounded-lg bg-red-50 text-red-600 flex items-center justify-center font-bold">
-                      <ShieldCheck class="w-4 h-4" />
+                <!-- 2-Column: Specs Table & Swatches -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
+                  <!-- Left: Specs Table -->
+                  <div class="space-y-1.5 bg-slate-50/80 p-3.5 rounded-xl border border-slate-200/70">
+                    <h4 class="text-xs font-bold text-slate-900 mb-2 uppercase tracking-wider">Parameter Teknis</h4>
+                    <div
+                      v-for="(s, sIdx) in specs"
+                      :key="sIdx"
+                      class="flex items-center justify-between text-xs py-1"
+                      :class="sIdx > 0 ? 'border-t border-slate-200/60 pt-1' : ''"
+                    >
+                      <span class="text-slate-500 font-medium">{{ s.label }}:</span>
+                      <span class="font-bold text-slate-800">{{ s.value }}</span>
                     </div>
-                    <h4 class="text-xs font-extrabold text-slate-900 leading-snug">{{ f.title }}</h4>
-                    <p class="text-[11px] text-slate-600 leading-relaxed">{{ f.description }}</p>
+                  </div>
+
+                  <!-- Right: Color / Finish Swatches -->
+                  <div class="space-y-3">
+                    <h4 class="text-xs font-bold text-slate-900 uppercase tracking-wider">
+                      {{ activeTemplate === 'decorative-door' ? 'Pilihan Finishing Motif' : 'Pilihan Warna Zinium' }}
+                    </h4>
+
+                    <!-- Capsule holding swatches -->
+                    <div class="flex items-center gap-2 flex-wrap">
+                      <button
+                        v-for="(c, cIdx) in colors"
+                        :key="cIdx"
+                        type="button"
+                        @click="previewSelectedColor = c"
+                        class="w-7 h-7 rounded-full border transition-all cursor-pointer relative"
+                        :class="previewSelectedColor?.name === c.name ? 'ring-2 ring-red-600 ring-offset-2 scale-110' : 'border-slate-300 hover:scale-105'"
+                        :style="{ backgroundColor: c.hex }"
+                        :title="`${c.name} (${c.code || c.hex})`"
+                      ></button>
+                    </div>
+
+                    <div v-if="previewSelectedColor" class="p-2.5 rounded-xl bg-white border border-slate-200 shadow-2xs text-xs">
+                      <span class="text-slate-400 text-[10px] block">Warna Terpilih:</span>
+                      <strong class="text-slate-800">{{ previewSelectedColor.name }}</strong>
+                      <span class="text-slate-500 font-mono ml-2 text-[10px]">{{ previewSelectedColor.code || previewSelectedColor.hex }}</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Features & Keunggulan List with Lucide Icons -->
+                <div v-if="features.length > 0" class="pt-4 border-t border-slate-200/80 space-y-3">
+                  <h4 class="text-xs font-bold text-slate-900 uppercase tracking-wider text-center">Fitur &amp; Keunggulan Produk</h4>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
+                    <div
+                      v-for="(f, fIdx) in features"
+                      :key="fIdx"
+                      class="bg-white p-3 rounded-xl border border-slate-200/90 shadow-2xs space-y-1 hover:border-red-200 transition"
+                    >
+                      <div class="w-7 h-7 rounded-lg bg-red-50 text-red-600 flex items-center justify-center font-bold">
+                        <ShieldCheck class="w-4 h-4" />
+                      </div>
+                      <h5 class="text-xs font-extrabold text-slate-900">{{ f.title }}</h5>
+                      <p class="text-[10px] text-slate-600 leading-relaxed">{{ f.description }}</p>
+                    </div>
                   </div>
                 </div>
               </div>
-            </section>
 
-            <!-- 6. VARIANTS / PILIHAN PROFIL -->
-            <section v-if="variants.length > 0" class="py-10 px-6 sm:px-10 border-b border-slate-100">
-              <div class="max-w-4xl mx-auto space-y-6">
-                <div class="text-center space-y-1 max-w-xl mx-auto">
-                  <span class="text-xs font-bold text-red-600 uppercase tracking-wider">Tipe &amp; Model</span>
-                  <h3 class="text-xl sm:text-2xl font-black text-slate-900">Pilihan Varian Profil</h3>
+              <!-- 6. VARIANTS / PROFIL (Matching Frontend Types Grid) -->
+              <section v-if="variants.length > 0" class="space-y-4">
+                <div class="text-center space-y-1">
+                  <span class="text-[11px] font-bold text-red-600 uppercase tracking-wider">Tipe &amp; Model</span>
+                  <h3 class="text-lg font-black text-slate-900">Pilihan Varian Profil</h3>
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div
                     v-for="(v, vIdx) in variants"
                     :key="vIdx"
-                    class="bg-white p-5 rounded-2xl border border-slate-200 shadow-2xs flex flex-col justify-between space-y-3"
+                    class="bg-white p-4 rounded-2xl border border-slate-200 shadow-2xs space-y-2.5"
                   >
-                    <div class="space-y-2">
-                      <div class="flex items-center justify-between">
-                        <h4 class="text-sm font-extrabold text-slate-900">{{ v.name }}</h4>
-                        <span v-if="v.code" class="text-[10px] font-mono font-bold text-red-600 bg-red-50 px-2 py-0.5 rounded">{{ v.code }}</span>
+                    <div class="flex items-center justify-between">
+                      <h4 class="text-xs font-extrabold text-slate-900">{{ v.name }}</h4>
+                      <span v-if="v.code" class="text-[9px] font-mono font-bold text-red-600 bg-red-50 px-2 py-0.5 rounded">{{ v.code }}</span>
+                    </div>
+                    <div class="h-24 bg-slate-50 rounded-xl flex items-center justify-center overflow-hidden border border-slate-100">
+                      <img v-if="v.image" :src="v.image" :alt="v.name" class="max-h-20 max-w-full object-contain" />
+                      <span v-else class="text-[10px] text-slate-400">Gambar Profil</span>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2 text-[10px]">
+                      <div class="p-1.5 rounded bg-slate-50 border border-slate-100">
+                        <span class="text-slate-400 block text-[8px] uppercase font-bold">Lebar / Tebal</span>
+                        <span class="font-bold text-slate-800">{{ v.lebar_efektif || '-' }}</span>
                       </div>
-                      <div class="h-28 bg-slate-50 rounded-xl border border-slate-100 flex items-center justify-center overflow-hidden">
-                        <img v-if="v.image" :src="v.image" :alt="v.name" class="max-h-24 max-w-full object-contain" />
-                        <span v-else class="text-[11px] text-slate-400">Gambar Varian Profil</span>
+                      <div class="p-1.5 rounded bg-slate-50 border border-slate-100">
+                        <span class="text-slate-400 block text-[8px] uppercase font-bold">Tinggi Gelombang</span>
+                        <span class="font-bold text-slate-800">{{ v.tinggi_gelombang || '-' }}</span>
                       </div>
-                      <div class="grid grid-cols-2 gap-2 text-[11px] pt-1">
-                        <div class="p-2 rounded-lg bg-slate-50 border border-slate-100">
-                          <span class="text-slate-400 block text-[9px] uppercase font-bold">Lebar Efektif</span>
-                          <span class="font-bold text-slate-800">{{ v.lebar_efektif || '-' }}</span>
-                        </div>
-                        <div class="p-2 rounded-lg bg-slate-50 border border-slate-100">
-                          <span class="text-slate-400 block text-[9px] uppercase font-bold">Tinggi Gelombang</span>
-                          <span class="font-bold text-slate-800">{{ v.tinggi_gelombang || '-' }}</span>
-                        </div>
-                      </div>
-                      <p v-if="v.aplikasi" class="text-[11px] text-slate-500 leading-relaxed">{{ v.aplikasi }}</p>
                     </div>
                   </div>
                 </div>
-              </div>
-            </section>
+              </section>
 
-            <!-- 7. ACCESSORIES / AKSESORIS PENUNJANG -->
-            <section v-if="accessories.length > 0" class="py-10 px-6 sm:px-10 bg-slate-50/50 border-b border-slate-100">
-              <div class="max-w-4xl mx-auto space-y-6">
-                <div class="text-center space-y-1 max-w-xl mx-auto">
-                  <span class="text-xs font-bold text-red-600 uppercase tracking-wider">Aksesoris Asli Kencana</span>
-                  <h3 class="text-xl sm:text-2xl font-black text-slate-900">Produk Pendukung &amp; Aksesoris</h3>
+              <!-- 7. AKSESORIS & PENUNJANG (Matching Frontend Accessories) -->
+              <section v-if="accessories.length > 0" class="space-y-4">
+                <div class="text-center space-y-1">
+                  <span class="text-[11px] font-bold text-red-600 uppercase tracking-wider">Aksesoris Original Kencana</span>
+                  <h3 class="text-lg font-black text-slate-900">Produk Pendukung &amp; Aksesoris</h3>
                 </div>
 
                 <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
                   <div
                     v-for="(a, aIdx) in accessories"
                     :key="aIdx"
-                    class="bg-white p-3.5 rounded-xl border border-slate-200/90 shadow-2xs space-y-2 text-center"
+                    class="bg-white p-3 rounded-xl border border-slate-200/90 shadow-2xs space-y-2 text-center"
                   >
                     <div class="h-20 bg-slate-50 rounded-lg flex items-center justify-center overflow-hidden border border-slate-100">
                       <img v-if="a.image" :src="a.image" :alt="a.name" class="max-h-16 max-w-full object-contain" />
@@ -1468,24 +1856,21 @@ function applyEcoclipPreset() {
                     </div>
                     <div>
                       <h5 class="text-[11px] font-extrabold text-slate-900 leading-snug">{{ a.name }}</h5>
-                      <span v-if="a.subtitle" class="text-[10px] text-slate-500 block leading-tight">{{ a.subtitle }}</span>
+                      <span v-if="a.subtitle" class="text-[9px] text-slate-500 block leading-tight">{{ a.subtitle }}</span>
                     </div>
                   </div>
                 </div>
-              </div>
-            </section>
+              </section>
 
-            <!-- 8. VIDEO TUTORIAL & INSTALLATION STEPS -->
-            <section v-if="youtubeEmbedUrl || steps.length > 0" class="py-10 px-6 sm:px-10 border-b border-slate-100">
-              <div class="max-w-4xl mx-auto space-y-6">
-                <div class="text-center space-y-1 max-w-xl mx-auto">
-                  <span class="text-xs font-bold text-red-600 uppercase tracking-wider">Panduan Teknis</span>
-                  <h3 class="text-xl sm:text-2xl font-black text-slate-900">Tata Cara Pemasangan di Lapangan</h3>
+              <!-- 8. VIDEO PANDUAN & INSTALASI -->
+              <section v-if="youtubeEmbedUrl || steps.length > 0" class="space-y-4">
+                <div class="text-center space-y-1">
+                  <span class="text-[11px] font-bold text-red-600 uppercase tracking-wider">Panduan Teknis</span>
+                  <h3 class="text-lg font-black text-slate-900">Tata Cara Pemasangan di Lapangan</h3>
                 </div>
 
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
-                  <!-- Video Embed -->
-                  <div v-if="youtubeEmbedUrl" class="aspect-video bg-black rounded-2xl overflow-hidden shadow-md">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-center">
+                  <div v-if="youtubeEmbedUrl" class="aspect-video bg-black rounded-xl overflow-hidden shadow-md">
                     <iframe
                       :src="youtubeEmbedUrl"
                       class="w-full h-full border-0"
@@ -1493,16 +1878,15 @@ function applyEcoclipPreset() {
                       allowfullscreen
                     ></iframe>
                   </div>
-                  <div v-else class="aspect-video bg-slate-100 rounded-2xl flex items-center justify-center text-slate-400 text-xs">
-                    Input link video YouTube di panel samping untuk preview video
+                  <div v-else class="aspect-video bg-slate-100 rounded-xl flex items-center justify-center text-slate-400 text-xs">
+                    Video YouTube tutorial belum diisi
                   </div>
 
-                  <!-- Steps List -->
-                  <div class="space-y-3">
+                  <div class="space-y-2">
                     <div
                       v-for="(st, sIdx) in steps"
                       :key="sIdx"
-                      class="flex items-start gap-3 p-3 rounded-xl bg-slate-50 border border-slate-200/80"
+                      class="flex items-start gap-2.5 p-2.5 rounded-xl bg-slate-50 border border-slate-200/80"
                     >
                       <span class="w-5 h-5 rounded-full bg-red-600 text-white font-bold text-[10px] flex items-center justify-center shrink-0 mt-0.5">
                         {{ sIdx + 1 }}
@@ -1511,37 +1895,16 @@ function applyEcoclipPreset() {
                     </div>
                   </div>
                 </div>
-              </div>
-            </section>
+              </section>
+            </main>
 
-            <!-- 9. FINAL CTA BANNER -->
-            <section class="py-12 px-6 sm:px-10 bg-slate-900 text-white text-center">
-              <div class="max-w-2xl mx-auto space-y-4">
-                <span class="text-xs font-bold text-red-400 uppercase tracking-wider">Kencana Ahlinya Baja Ringan</span>
-                <h3 class="text-xl sm:text-3xl font-black text-white">Membangun Negeri Bersama KENCANA</h3>
-                <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                  Konsultasikan kebutuhan konstruksi atap, rangka baja ringan, dan partisi gedung bersama tim teknis profesional kami.
-                </p>
-                <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
-                  <a
-                    :href="form.whatsapp_number ? `https://wa.me/${form.whatsapp_number}?text=${encodeURIComponent(form.whatsapp_message || 'Halo Kencana, saya ingin konsultasi produk ini.')}` : '#'"
-                    target="_blank"
-                    class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-red-600 hover:bg-red-500 text-white font-bold text-xs shadow-lg transition"
-                  >
-                    <MessageCircle class="w-4 h-4" />
-                    <span>Konsultasi WhatsApp Sekarang</span>
-                  </a>
-                  <a
-                    v-if="form.brochure_pdf"
-                    :href="form.brochure_pdf"
-                    target="_blank"
-                    class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white font-bold text-xs transition"
-                  >
-                    <FileDown class="w-4 h-4" />
-                    <span>Unduh Brosur Lengkap</span>
-                  </a>
-                </div>
-              </div>
+            <!-- 9. PRE-FOOTER BANNER (Matching Frontend prefoot) -->
+            <section class="w-full bg-[#C90000] py-8 px-6 text-center text-white space-y-2 mt-10">
+              <div class="text-[10px] sm:text-xs uppercase tracking-widest font-extrabold text-red-200">Kencana Ahlinya Baja Ringan</div>
+              <h3 class="text-xl sm:text-3xl font-black text-white tracking-tight">Membangun Negeri Bersama KENCANA</h3>
+              <p class="text-xs text-red-100 max-w-xl mx-auto leading-relaxed">
+                Solusi atap spandek, rangka baja ringan, dan partisi arsitektural terpercaya untuk pembangunan Indonesia.
+              </p>
             </section>
           </div>
         </div>
