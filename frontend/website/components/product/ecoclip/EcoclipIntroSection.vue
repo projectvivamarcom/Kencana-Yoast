@@ -7,6 +7,7 @@ defineProps<{
   description: string
   sideImage: string
   showcaseItems: EcoclipShowcaseItem[]
+  showcaseHeading?: string
 }>()
 </script>
 
@@ -51,7 +52,7 @@ defineProps<{
             Teknologi &amp; Anatomi Produk
           </span>
           <h3 class="text-lg sm:text-xl md:text-2xl font-extrabold text-slate-900 tracking-tight">
-            Keunggulan Struktur &amp; Desain Ecoclip KENCANA
+            {{ showcaseHeading || `Keunggulan Struktur &amp; Desain ${heading || 'KENCANA'}` }}
           </h3>
         </div>
 

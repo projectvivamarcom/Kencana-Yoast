@@ -73,11 +73,20 @@ const installationSteps = computed(() => {
   return f.value.installation_steps || f.value.steps || []
 })
 
+// Check if a section has been hidden by admin
+const isSectionHidden = (sec: string): boolean => {
+  const hiddenList = f.value.hidden_sections || []
+  return Array.isArray(hiddenList) && hiddenList.includes(sec)
+}
+
 // Conditional section check
-const hasSpecs = computed(() => keyMetrics.value.length > 0 || specDetails.value.length > 0)
-const hasFeatures = computed(() => features.value.length > 0)
-const hasAccessories = computed(() => accessories.value.length > 0)
-const hasVideo = computed(() => !!videoUrl.value)
+const hasHero = computed(() => !isSectionHidden('hero'))
+const hasIntro = computed(() => !isSectionHidden('intro'))
+const hasTechnicalBanner = computed(() => !isSectionHidden('tech_banner') && (f.value.banner_text || !f.value.hide_technical_banner))
+const hasSpecs = computed(() => !isSectionHidden('specs') && (keyMetrics.value.length > 0 || specDetails.value.length > 0))
+const hasFeatures = computed(() => !isSectionHidden('features') && features.value.length > 0)
+const hasAccessories = computed(() => !isSectionHidden('accessories') && accessories.value.length > 0)
+const hasVideo = computed(() => !isSectionHidden('video') && !!videoUrl.value)
 
 // Dynamic navigation tabs based on available content blocks
 const navSections = computed(() => {
@@ -139,6 +148,7 @@ useHead({
   <div class="min-h-screen bg-white text-slate-800 font-sans antialiased selection:bg-red-600 selection:text-white">
     <!-- 1. Hero Banner with Category Breadcrumbs -->
     <ProductHeroBanner
+      v-if="hasHero"
       :title="p.name"
       :category="category?.name || 'PRODUK'"
       :parent-category="category?.name || 'Produk'"
@@ -148,6 +158,7 @@ useHead({
 
     <!-- 2. Intro Section: Hook, Standing Mockup Visual & Showcase Cards -->
     <ProductIntroSection
+      v-if="hasIntro"
       :tagline="p.tagline || ''"
       :description="p.description || ''"
       :category-tag="f.category_tag || (category?.name ? `KENCANA ${category.name.toUpperCase()} SERIES` : '')"
@@ -159,7 +170,7 @@ useHead({
 
     <!-- 3. Technical Banner / Quote Section -->
     <ProductTechnicalBanner
-      v-if="f.banner_text || !f.hide_technical_banner"
+      v-if="hasTechnicalBanner"
       :banner-text="f.banner_text || ''"
       :technical-image="technicalDrawingImage"
       :banner-bg-image="f.banner_bg_image || ''"
@@ -210,29 +221,6 @@ useHead({
         :video-url="videoUrl"
         :steps="installationSteps"
       />
-
-      <!-- Download Dokumen & Brosur (Jika Tersedia) -->
-      <section v-if="p.brochure_pdf || p.spec_sheet_pdf" class="border-t border-slate-200 pt-10 text-center">
-        <h3 class="text-xl font-bold text-slate-900 mb-4">Unduh Dokumen Teknis</h3>
-        <div class="flex flex-wrap justify-center gap-4">
-          <a
-            v-if="p.brochure_pdf"
-            :href="p.brochure_pdf"
-            target="_blank"
-            class="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-bold text-white bg-red-600 hover:bg-red-700 shadow-md transition-all"
-          >
-            <span>📄 Download Brosur {{ p.name }} (PDF)</span>
-          </a>
-          <a
-            v-if="p.spec_sheet_pdf"
-            :href="p.spec_sheet_pdf"
-            target="_blank"
-            class="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-bold text-slate-800 bg-slate-100 hover:bg-slate-200 border border-slate-300 transition-all"
-          >
-            <span>📋 Download Lembar Spesifikasi Teknis</span>
-          </a>
-        </div>
-      </section>
     </main>
 
     <!-- ========== PRE-FOOTER BANNER: MEMBANGUN NEGERI BERSAMA KENCANA ========== -->

@@ -21,6 +21,9 @@ export interface TemplatePresetContent {
     technical_image: string
     model3d_url?: string
     video_url: string
+    video_caption?: string
+    showcase_heading?: string
+    hidden_sections?: string[]
     installation_warning: string
     prefooter_tagline: string
     prefooter_heading: string
@@ -189,7 +192,7 @@ export const TEMPLATE_PRESETS: Record<TemplateType, TemplatePresetContent> = {
     tagline: 'Rangka Kuda-Kuda Baja Ringan Struktural Berstandar SNI 8399:2017',
     description: 'Kanal C (Truss) KENCANA diproduksi menggunakan bahan baku baja lapis Zinium berkekuatan tarik tinggi (High Tensile G550). Dilengkapi rusuk pengaku ganda (rib stiffener) untuk memberikan momen inersia optimal, akurasi dimensi tinggi, dan ketahanan terhadap puntir serta tekuk struktural.',
     hero_image: '/assets/img/produk/hero-banner.webp',
-    thumbnail: '/assets/roofing-walling/atap/ecoclip.png',
+    thumbnail: '/assets/struktural/prod-sub-kanal-c.webp',
     brochure_pdf: '/assets/pdf/katalog-truss.pdf',
     spec_sheet_pdf: '/assets/pdf/spesifikasi-truss.pdf',
     whatsapp_number: '6281131158222',
@@ -198,10 +201,12 @@ export const TEMPLATE_PRESETS: Record<TemplateType, TemplatePresetContent> = {
       template_type: 'structural-spec',
       intro_badge: 'KENCANA Structural Truss Series',
       intro_heading: 'Kekuatan Struktural Maksimal Baja High Tensile G550 Berstandar SNI',
+      showcase_heading: 'Keunggulan Struktur & Profil Kanal C KENCANA',
       technical_banner_text: 'Profil struktural dengan rusuk pengaku ganda dan bahan baja lapis Zinium anti korosi, teruji kuat untuk konstruksi kuda-kuda modern.',
-      technical_image: '/assets/roofing-walling/atap/Detail-Produk-Ecoclip-1.png',
-      model3d_url: '/assets/roofing-walling/atap/ecoclip-690.glb',
-      video_url: 'https://www.youtube-nocookie.com/embed/N5GcDnf1gok',
+      technical_image: '/assets/struktural/spek-kanal-c.png',
+      model3d_url: '/assets/struktural/Reng-TH25.glb',
+      video_url: 'https://www.youtube-nocookie.com/embed/bX_9_R5k2_c',
+      video_caption: 'Video Tutorial: Petunjuk Perakitan Rangka Kuda-Kuda Kanal C KENCANA',
       installation_warning: 'Pastikan desain bentang dan perakitan rangka menggunakan software analisis struktur KENCANA serta baut SDS bersertifikat.',
       prefooter_tagline: 'Kekuatan Struktur Terpercaya',
       prefooter_heading: 'Bangun Rangka Atap Aman & Kokoh Bersama KENCANA',
@@ -230,21 +235,21 @@ export const TEMPLATE_PRESETS: Record<TemplateType, TemplatePresetContent> = {
           badge: 'High Tensile Strength',
           title: 'Kekuatan Leleh Minimum 550 MPa (G550)',
           description: 'Material baja struktural mutu tinggi memberikan rasio kekuatan terhadap bobot yang optimal, menghemat beban fondasi bangunan.',
-          image: '/assets/roofing-walling/atap/ecoclip.png'
+          image: '/assets/struktural/prod-sub-kanal-c.webp'
         },
         {
           id: 'rib-stiffener',
           badge: 'Double Rib Stiffener',
           title: 'Rusuk Pengaku Tambahan Tahan Puntir',
           description: 'Profil lekukan di sepanjang badan web kanal C meningkatkan ketahanan momen inersia terhadap tekuk lokal.',
-          image: '/assets/roofing-walling/atap/Detail-Produk-Ecoclip-1.png'
+          image: '/assets/struktural/spek-kanal-c.png'
         },
         {
           id: 'sni-certified',
           badge: 'SNI Resmi & Bergaransi',
           title: 'Cap Timbul Logo & SNI di Setiap Batang',
-          description: 'Jaminan keaslian dan kepastian spesifikasi material dengan sertifikasi SNI 8399:2017.',
-          image: '/assets/roofing-walling/atap/ecoclip-fixing-strap-clean.png'
+          description: 'Jaminan keaslian dan kepastian spesifikasi material dengan sertifikasi SNI 8399:2017 terpasang di ribuan proyek.',
+          image: '/assets/struktural/proyek-atap-smkn.jpg'
         }
       ],
       features: [
@@ -262,7 +267,7 @@ export const TEMPLATE_PRESETS: Record<TemplateType, TemplatePresetContent> = {
           lebar_efektif: '75 mm x 35 mm',
           tinggi_gelombang: 'Panjang 6 m',
           aplikasi: 'Rangka utama kuda-kuda atap rumah tinggal, ruko, gedung kantor, dan sekolah.',
-          image: '/assets/roofing-walling/atap/ecoclip.png'
+          image: '/assets/struktural/prod-sub-kanal-c.webp'
         },
         {
           name: 'Kanal C75.100 (Tebal 1.00 mm)',
@@ -270,14 +275,14 @@ export const TEMPLATE_PRESETS: Record<TemplateType, TemplatePresetContent> = {
           lebar_efektif: '75 mm x 35 mm',
           tinggi_gelombang: 'Panjang 6 m',
           aplikasi: 'Kuda-kuda bentang lebar >12 meter, struktur pergudangan, dan kanopi bentang luas.',
-          image: '/assets/roofing-walling/atap/ecoclip.png'
+          image: '/assets/struktural/prod-kanal-c-raw.png'
         }
       ],
       accessories: [
         {
           name: 'Baut SDS Hex Head Truss',
           subtitle: 'Self Drilling Screw #10 x 19 & #12 x 20',
-          image: '/assets/roofing-walling/atap/ecoclip-drilling-screw-clean.png',
+          image: '/assets/greenhouse/acc-drilling-screw.webp',
           badge: 'Original SNI',
           description: 'Sekrup baut khusus perakitan rangka baja ringan dengan ulir tajam dan lapisan anti karat.',
           specs: [
@@ -288,7 +293,7 @@ export const TEMPLATE_PRESETS: Record<TemplateType, TemplatePresetContent> = {
         {
           name: 'Dynabolt M8 x 65 mm',
           subtitle: 'Angkur Pengikat Ring Balok Beton',
-          image: '/assets/roofing-walling/atap/ecoclip-fixing-strap-clean.png',
+          image: '/assets/greenhouse/acc-baut-waferhead.webp',
           badge: 'Heavy Duty',
           description: 'Angkur pengunci dudukan kuda-kuda ke balok beton tumpuan bangunan.',
           specs: [
@@ -300,7 +305,7 @@ export const TEMPLATE_PRESETS: Record<TemplateType, TemplatePresetContent> = {
       installation_steps: [
         'Lakukan pengukuran bentang balok dan pastikan elevasi tumpuan sudah sejajar / waterpass.',
         'Rakit kuda-kuda sesuai perhitungan gambar kerja struktur menggunakan baut SDS minimum 3 titik per sambungan.',
-        'Dirikan kuda-kuda, pasang tali pengaku sementara, dan kunci angkur dynabolt pada tumpuan balok.',
+        'Dirikan kuda-kuda secara tegak lurus, pasang tali pengaku sementara, dan kunci angkur dynabolt pada tumpuan balok ring.',
         'Pasang ikatan angin (bracing lateral & diagonal) serta reng baja ringan di atas kuda-kuda.'
       ]
     }
@@ -312,7 +317,7 @@ export const TEMPLATE_PRESETS: Record<TemplateType, TemplatePresetContent> = {
     tagline: 'Sentuhan Kemewahan Modern Tahan Air, Anti Rayap & Bebas Karat',
     description: 'Pintu dan produk dekoratif KENCANA menghadirkan estetika premium untuk interior dan eksterior hunian modern. Dibuat dengan presisi tinggi berbahan tahan air, anti rayap, dan minim perawatan.',
     hero_image: '/assets/img/produk/hero-banner.webp',
-    thumbnail: '/assets/roofing-walling/atap/ecoclip.png',
+    thumbnail: '/assets/pintu/ruangan-classic/intro-door-tall.webp',
     brochure_pdf: '/assets/pdf/katalog-pintu.pdf',
     spec_sheet_pdf: '/assets/pdf/spesifikasi-pintu.pdf',
     whatsapp_number: '6281131158222',
@@ -321,10 +326,12 @@ export const TEMPLATE_PRESETS: Record<TemplateType, TemplatePresetContent> = {
       template_type: 'decorative-door',
       intro_badge: 'KENCANA Architectural Living Series',
       intro_heading: 'Kemewahan Estetika Modern dengan Ketahanan Bebas Lapuk Seumur Hidup',
+      showcase_heading: 'Keunggulan Desain & Durabilitas Pintu KENCANA',
       technical_banner_text: 'Panel dekoratif berpresisi tinggi dengan finishing tahan gores dan perlindungan terhadap kelembapan ekstrem.',
-      technical_image: '/assets/roofing-walling/atap/Detail-Produk-Ecoclip-1.png',
-      model3d_url: '/assets/roofing-walling/atap/ecoclip-690.glb',
+      technical_image: '/assets/pintu/ruangan-classic/spek-pintu-ruangan.png',
+      model3d_url: '/assets/struktural/Shadow-Line.glb',
       video_url: 'https://www.youtube-nocookie.com/embed/N5GcDnf1gok',
+      video_caption: 'Video Tutorial: Petunjuk Pemasangan Pintu KENCANA',
       installation_warning: 'Pastikan pemasangan kusen menggunakan sekrup dan perekat yang tepat untuk menjaga kerapatan suara dan presisi swing.',
       prefooter_tagline: 'Estetika & Kenyamanan Rumah',
       prefooter_heading: 'Wujudkan Interior Impian Anda Bersama KENCANA',
@@ -353,21 +360,21 @@ export const TEMPLATE_PRESETS: Record<TemplateType, TemplatePresetContent> = {
           badge: '100% Waterproof',
           title: 'Tahan Air & Kelembapan Kamar Mandi',
           description: 'Tidak memuai, melengkung, atau rusak meski terkena cipratan air setiap hari secara konstan.',
-          image: '/assets/roofing-walling/atap/ecoclip.png'
+          image: '/assets/pintu/ruangan-classic/intro-door-tall.webp'
         },
         {
           id: 'termite-free',
           badge: 'Anti Rayap Seumur Hidup',
           title: 'Bebas Risiko Serangan Hama Kayu',
           description: 'Material sintetis berteknologi tinggi memastikan investasi pintu Anda terlindungi selamanya.',
-          image: '/assets/roofing-walling/atap/Detail-Produk-Ecoclip-1.png'
+          image: '/assets/pintu/ruangan-classic/intro-door-handle.webp'
         },
         {
           id: 'premium-wood-look',
           badge: 'Tekstur Kayu Elegan',
           title: 'Sentuhan Alami Mirip Kayu Solid',
           description: 'Finishing emboss serat kayu bertekstur memberikan nuansa hangat dan mewah di setiap ruangan.',
-          image: '/assets/roofing-walling/atap/ecoclip-fixing-strap-clean.png'
+          image: '/assets/pintu/ruangan-classic/mican_001.webp'
         }
       ],
       features: [
@@ -383,7 +390,7 @@ export const TEMPLATE_PRESETS: Record<TemplateType, TemplatePresetContent> = {
           lebar_efektif: '80 x 210 cm',
           tinggi_gelombang: 'Tebal 38 mm',
           aplikasi: 'Pintu kamar tidur, pintu ruang kerja, dan ruang utama keluarga.',
-          image: '/assets/roofing-walling/atap/ecoclip.png'
+          image: '/assets/pintu/ruangan-classic/R-Calisto.webp'
         },
         {
           name: 'Pintu Tipe Bathroom Solid',
@@ -391,14 +398,14 @@ export const TEMPLATE_PRESETS: Record<TemplateType, TemplatePresetContent> = {
           lebar_efektif: '70 x 200 cm',
           tinggi_gelombang: 'Tebal 38 mm',
           aplikasi: 'Pintu kamar mandi, toilet hotel, dan area servis basah.',
-          image: '/assets/roofing-walling/atap/ecoclip.png'
+          image: '/assets/pintu/ruangan-classic/R-Celeste.webp'
         }
       ],
       accessories: [
         {
           name: 'Handle & Lockset Stainless SUS 304',
           subtitle: 'Kunci Pintu Komputer Anti Karat',
-          image: '/assets/roofing-walling/atap/ecoclip-drilling-screw-clean.png',
+          image: '/assets/pintu/ruangan-classic/intro-door-handle.webp',
           badge: 'SUS 304',
           description: 'Handle pintu ergonomis dengan mekanisme silinder kuningan awet dan presisi.',
           specs: [
@@ -409,7 +416,7 @@ export const TEMPLATE_PRESETS: Record<TemplateType, TemplatePresetContent> = {
         {
           name: 'Engsel Pintu Heavy Duty 4 Inci',
           subtitle: 'Beban Hingga 60 Kg per Daun',
-          image: '/assets/roofing-walling/atap/ecoclip-fixing-strap-clean.png',
+          image: '/assets/pintu/ruangan-classic/intro-door-top.webp',
           badge: 'Bantalan Bearing',
           description: 'Engsel dengan bantalan bearing stainless untuk putaran pintu yang halus dan senyap.',
           specs: [
@@ -433,7 +440,7 @@ export const TEMPLATE_PRESETS: Record<TemplateType, TemplatePresetContent> = {
     tagline: 'Perlindungan Panas & Reduksi Radiasi Suhu Hingga 97%',
     description: 'Insulasi KENCANA dirancang dengan lapisan pure aluminium foil ganda dan inti gelembung udara isolator. Efektif memantulkan sinar ultraviolet dan radiasi panas matahari dari atap, menciptakan hunian sejuk serta hemat energi listrik pendingin.',
     hero_image: '/assets/img/produk/hero-banner.webp',
-    thumbnail: '/assets/roofing-walling/atap/ecoclip.png',
+    thumbnail: '/assets/pendukung/insulasi_roll_horizontal_hd.png',
     brochure_pdf: '/assets/pdf/katalog-insulasi.pdf',
     spec_sheet_pdf: '/assets/pdf/spesifikasi-insulasi.pdf',
     whatsapp_number: '6281131158222',
@@ -442,10 +449,12 @@ export const TEMPLATE_PRESETS: Record<TemplateType, TemplatePresetContent> = {
       template_type: 'insulation-tech',
       intro_badge: 'KENCANA Thermal Insulation Series',
       intro_heading: 'Ruangan Lebih Sejuk Alami dengan Reflektivitas Panas Hingga 97%',
+      showcase_heading: 'Keunggulan Proteksi Termal Insulasi KENCANA',
       technical_banner_text: 'Inti gelembung udara isolatif memutus rambatan konduksi dan pure aluminium foil memantulkan radiasi panas matahari.',
-      technical_image: '/assets/roofing-walling/atap/Detail-Produk-Ecoclip-1.png',
-      model3d_url: '/assets/roofing-walling/atap/ecoclip-690.glb',
+      technical_image: '/assets/pendukung/spesifikasi-2-scaled.png',
+      model3d_url: '/assets/pendukung/talang.glb',
       video_url: 'https://www.youtube-nocookie.com/embed/N5GcDnf1gok',
+      video_caption: 'Video Tutorial: Petunjuk Pemasangan Insulasi Termal KENCANA',
       installation_warning: 'Gunakan aluminium tape khusus KENCANA pada setiap sambungan agar tidak ada celah hawa panas yang bocor ke plafon.',
       prefooter_tagline: 'Kesejukan & Efisiensi Energi',
       prefooter_heading: 'Hemat Biaya Listrik AC dengan Insulasi KENCANA',
@@ -471,21 +480,21 @@ export const TEMPLATE_PRESETS: Record<TemplateType, TemplatePresetContent> = {
           badge: 'Pure Aluminium Shield',
           title: 'Memantulkan 97% Radiasi Termal',
           description: 'Lapisan foil murni menahan panas matahari langsung dari atap tanpa menyerapnya ke bawah.',
-          image: '/assets/roofing-walling/atap/ecoclip.png'
+          image: '/assets/pendukung/insulasi_showcase_hd_clean.png'
         },
         {
           id: 'bubble-barrier',
           badge: 'Air Bubble Core',
           title: 'Memutus Rambatan Panas Konduksi',
           description: 'Kantong udara tertutup memerangkap energi panas sehingga suhu di bawah atap tetap stabil dingin.',
-          image: '/assets/roofing-walling/atap/Detail-Produk-Ecoclip-1.png'
+          image: '/assets/pendukung/insulasi_roll_upright_hd.png'
         },
         {
           id: 'safe-clean',
           badge: 'Sehat & Non-Alergi',
           title: 'Bebas Debu Serat Kaca (Fiberglass-Free)',
           description: 'Aman dihirup, tidak menyebabkan gatal pada kulit, dan ramah lingkungan.',
-          image: '/assets/roofing-walling/atap/ecoclip-fixing-strap-clean.png'
+          image: '/assets/pendukung/insulasi_hub_card_hd.png'
         }
       ],
       features: [
@@ -501,7 +510,7 @@ export const TEMPLATE_PRESETS: Record<TemplateType, TemplatePresetContent> = {
           lebar_efektif: '1.2 m x 25 m',
           tinggi_gelombang: 'Tebal 4 mm',
           aplikasi: 'Rumah tinggal, ruko, dan kanopi carport.',
-          image: '/assets/roofing-walling/atap/ecoclip.png'
+          image: '/assets/pendukung/insulasi_roll_horizontal_hd.png'
         },
         {
           name: 'Bubble Foil Double Side 8 mm',
@@ -509,14 +518,14 @@ export const TEMPLATE_PRESETS: Record<TemplateType, TemplatePresetContent> = {
           lebar_efektif: '1.2 m x 25 m',
           tinggi_gelombang: 'Tebal 8 mm',
           aplikasi: 'Pabrik manufaktur, gudang logistik, dan gelanggang olahraga.',
-          image: '/assets/roofing-walling/atap/ecoclip.png'
+          image: '/assets/pendukung/insulasi_roll_upright_hd.png'
         }
       ],
       accessories: [
         {
           name: 'Aluminium Foil Tape 2 Inci',
           subtitle: 'Lakban Perekat Sambungan Tahan Panas',
-          image: '/assets/roofing-walling/atap/ecoclip-baut-waferhead-clean.png',
+          image: '/assets/greenhouse/acc-baut-waferhead.webp',
           badge: 'High Adhesion',
           description: 'Lakban aluminium murni dengan perekat akrilik tahan panas untuk menutup celah antar sambungan.',
           specs: [
@@ -525,14 +534,14 @@ export const TEMPLATE_PRESETS: Record<TemplateType, TemplatePresetContent> = {
           ]
         },
         {
-          name: 'Kawat Roofmesh Galvanis',
-          subtitle: 'Kawat Anyam Penopang Insulasi',
-          image: '/assets/roofing-walling/atap/ecoclip-fixing-strap-clean.png',
+          name: 'Support Bracket Talang Air & Penahan',
+          subtitle: 'Klem Penyangga Baja Zinium',
+          image: '/assets/pendukung/talang_support_downpipe_hd.png',
           badge: 'Anti Karat',
-          description: 'Kawat jaring galvanis penahan lembaran insulasi agar tidak melorot di antara jarak gording.',
+          description: 'Braket penyangga kokoh penahan debit air hujan lebat.',
           specs: [
-            { label: 'Spasi', value: '75 x 75 mm' },
-            { label: 'Diameter', value: '1.2 mm Galvanis' }
+            { label: 'Bahan', value: 'Baja Lapis Zinium SNI' },
+            { label: 'Ketebalan', value: '1.2 mm Heavy Duty' }
           ]
         }
       ],
@@ -551,7 +560,7 @@ export const TEMPLATE_PRESETS: Record<TemplateType, TemplatePresetContent> = {
     tagline: 'Kualitas Baja Ringan & Bahan Bangunan Terpercaya Berstandar SNI',
     description: 'Koleksi produk berkualitas dari KENCANA dirancang untuk memberikan kepuasan, keamanan, dan efisiensi terbaik bagi pembangunan gedung, rumah, dan infrastruktur modern di seluruh Indonesia.',
     hero_image: '/assets/img/produk/hero-banner.webp',
-    thumbnail: '/assets/roofing-walling/atap/ecoclip.png',
+    thumbnail: '/assets/pendukung/Kencana-Store-1-1.png',
     brochure_pdf: '/assets/pdf/katalog-kencana.pdf',
     spec_sheet_pdf: '/assets/pdf/spesifikasi-kencana.pdf',
     whatsapp_number: '6281131158222',
@@ -560,10 +569,12 @@ export const TEMPLATE_PRESETS: Record<TemplateType, TemplatePresetContent> = {
       template_type: 'general-page',
       intro_badge: 'KENCANA Indonesia Quality Series',
       intro_heading: 'Solusi Konstruksi Modern Terpercaya dengan Standar Mutu SNI',
+      showcase_heading: 'Keunggulan Mutu & Kualitas KENCANA',
       technical_banner_text: 'Komitmen KENCANA dalam menghadirkan bahan bangunan bermutu tinggi untuk ketahanan proyek Anda.',
-      technical_image: '/assets/roofing-walling/atap/Detail-Produk-Ecoclip-1.png',
-      model3d_url: '/assets/roofing-walling/atap/ecoclip-690.glb',
+      technical_image: '/assets/img/spekceiling.png',
+      model3d_url: '',
       video_url: 'https://www.youtube-nocookie.com/embed/N5GcDnf1gok',
+      video_caption: 'Video Tutorial: Petunjuk Pemasangan Produk KENCANA',
       installation_warning: 'Pastikan pemasangan produk dilakukan sesuai instruksi teknis KENCANA untuk menjamin ketahanan dan garansi resmi.',
       prefooter_tagline: 'Membangun Bersama KENCANA',
       prefooter_heading: 'Percayakan Solusi Bangunan Anda pada Ahlinya',
@@ -590,21 +601,21 @@ export const TEMPLATE_PRESETS: Record<TemplateType, TemplatePresetContent> = {
           badge: 'Standar SNI',
           title: 'Kualitas Mutu Teruji Laboratorium',
           description: 'Setiap produk melewati uji mutu ketat demi menjamin keamanan struktur bangunan Anda.',
-          image: '/assets/roofing-walling/atap/ecoclip.png'
+          image: '/assets/pendukung/Kencana-Store-1-1.png'
         },
         {
           id: 'national-network',
           badge: '50+ Cabang',
           title: 'Distribusi Cepat ke Seluruh Indonesia',
           description: 'Didukung puluhan pabrik dan depo resmi untuk memastikan suplai material lancar tepat waktu.',
-          image: '/assets/roofing-walling/atap/Detail-Produk-Ecoclip-1.png'
+          image: '/assets/struktural/proyek-atap-smkn.jpg'
         },
         {
           id: 'durable-value',
           badge: 'Tahan Lama',
           title: 'Investasi Jangka Panjang yang Menguntungkan',
           description: 'Ketahanan tinggi terhadap cuaca tropis meminimalkan biaya perbaikan dan perawatan gedung.',
-          image: '/assets/roofing-walling/atap/ecoclip-fixing-strap-clean.png'
+          image: '/assets/img/spekceiling.png'
         }
       ],
       features: [
@@ -619,14 +630,14 @@ export const TEMPLATE_PRESETS: Record<TemplateType, TemplatePresetContent> = {
           lebar_efektif: 'Sesuai Standar',
           tinggi_gelombang: 'Presisi',
           aplikasi: 'Bangunan komersial, residensial, dan industri.',
-          image: '/assets/roofing-walling/atap/ecoclip.png'
+          image: '/assets/pendukung/Kencana-Store-1-1.png'
         }
       ],
       accessories: [
         {
           name: 'Aksesoris Penunjang Original',
           subtitle: 'Komponen Kompatibel KENCANA',
-          image: '/assets/roofing-walling/atap/ecoclip-drilling-screw-clean.png',
+          image: '/assets/greenhouse/acc-drilling-screw.webp',
           badge: 'Original',
           description: 'Perlengkapan pengikat dan baut standar SNI untuk hasil pemasangan maksimal.',
           specs: [

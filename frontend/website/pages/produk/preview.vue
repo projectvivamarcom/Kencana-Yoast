@@ -84,19 +84,24 @@ const isEcoclip = computed(() => {
   return name.includes('ecoclip') || slug.includes('ecoclip')
 })
 
-// Template visibility mapping matching Admin
-const isSectionVisible = (sec: string): boolean => {
+// User-toggled hidden sections from admin + template visibility rules
+const isSectionHidden = (sec: string): boolean => {
+  const hiddenList = f.value.hidden_sections || []
+  if (Array.isArray(hiddenList) && hiddenList.includes(sec)) {
+    return true
+  }
+  // Template-specific section exclusions
   if (activeTemplate.value === 'structural-spec') {
-    return ['basic', 'hero', 'intro', 'tech_banner', 'specs', 'features', 'accessories', 'video', 'cta_seo'].includes(sec)
+    if (!['basic', 'hero', 'intro', 'tech_banner', 'specs', 'features', 'variants', 'accessories', 'video', 'cta_seo'].includes(sec)) return true
+  } else if (activeTemplate.value === 'insulation-tech') {
+    if (!['basic', 'hero', 'intro', 'showcase', 'tech_banner', 'specs', 'features', 'variants', 'accessories', 'video', 'cta_seo'].includes(sec)) return true
+  } else if (activeTemplate.value === 'decorative-door') {
+    if (!['basic', 'hero', 'intro', 'showcase', 'specs', 'features', 'variants', 'accessories', 'video', 'cta_seo'].includes(sec)) return true
   }
-  if (activeTemplate.value === 'insulation-tech') {
-    return ['basic', 'hero', 'intro', 'showcase', 'tech_banner', 'specs', 'features', 'cta_seo'].includes(sec)
-  }
-  if (activeTemplate.value === 'decorative-door') {
-    return ['basic', 'hero', 'intro', 'showcase', 'specs', 'features', 'variants', 'accessories', 'cta_seo'].includes(sec)
-  }
-  return true
+  return false
 }
+
+const isSectionVisible = (sec: string): boolean => !isSectionHidden(sec)
 
 // Data bindings with robust fallbacks to template presets (so new products have full materials)
 const title = computed(() => p.value.name || currentPreset.value.name)
@@ -190,7 +195,17 @@ const installationSteps = computed(() => {
   return isEcoclip.value ? defSteps : currentPreset.value.fields.installation_steps
 })
 
+const showcaseHeading = computed(() => {
+  return f.value.showcase_heading || currentPreset.value.fields.showcase_heading || `Keunggulan Struktur & Desain ${title.value}`
+})
+
+const videoCaption = computed(() => {
+  return f.value.video_caption || currentPreset.value.fields.video_caption || `Video Tutorial: Petunjuk Pemasangan ${title.value}`
+})
+
 // Presence flags for conditional section rendering
+const hasHero = computed(() => isSectionVisible('hero'))
+const hasIntro = computed(() => isSectionVisible('intro'))
 const hasSpecs = computed(() => isSectionVisible('specs') && (keyMetrics.value.length > 0 || specDetails.value.length > 0 || !!model3dUrl.value || !!sideImage.value))
 const hasFeatures = computed(() => isSectionVisible('features') && features.value.length > 0)
 const hasTypes = computed(() => isSectionVisible('variants') && typesList.value.length > 0)
@@ -292,6 +307,7 @@ onUnmounted(() => {
 
     <!-- 1. Hero Banner with Category Breadcrumbs (Section 2) -->
     <div
+      v-if="hasHero"
       id="canvas-section-hero"
       class="relative group/section transition-all duration-200 cursor-pointer"
       :class="{
@@ -323,6 +339,7 @@ onUnmounted(() => {
 
     <!-- 2. Intro Section: Heading, Description & Visual (Section 3 & 4) -->
     <div
+      v-if="hasIntro"
       id="canvas-section-intro"
       class="relative group/section transition-all duration-200 cursor-pointer"
       :class="{
@@ -349,6 +366,7 @@ onUnmounted(() => {
         :description="introDescription"
         :side-image="sideImage"
         :showcase-items="hasShowcase ? showcaseItems : []"
+        :showcase-heading="showcaseHeading"
       />
     </div>
 
@@ -534,64 +552,42 @@ onUnmounted(() => {
         <EcoclipInstallation
           :video-url="installationVideoUrl"
           :steps="installationSteps"
+          :product-name="title"
+          :video-caption="videoCaption"
         />
-      </div>
-
-      <!-- Section 11: Download Dokumen & Brosur (Jika Tersedia) -->
-      <div
-        v-if="p.brochure_pdf || p.spec_sheet_pdf"
-        id="canvas-section-cta_seo"
-        class="relative group/section transition-all duration-200 cursor-pointer rounded-2xl p-4"
-        :class="{
-          'outline outline-3 outline-blue-600 outline-offset-[-2px] ring-4 ring-blue-500/25 z-20': activeSectionId === 'cta_seo',
-          'hover:outline hover:outline-2 hover:outline-dashed hover:outline-blue-500/90 hover:outline-offset-[-2px] hover:z-10': activeSectionId !== 'cta_seo'
-        }"
-        @click="selectSection('cta_seo', undefined, $event)"
-      >
-        <div
-          class="absolute top-2 left-4 z-30 transition-all duration-150 flex items-center gap-1.5 px-3 py-1 rounded-md text-white text-[11px] font-bold shadow-md pointer-events-auto"
-          :class="activeSectionId === 'cta_seo' ? 'bg-blue-600 ring-2 ring-white opacity-100 scale-105' : 'bg-blue-600/90 opacity-0 group-hover/section:opacity-100 hover:bg-blue-600'"
-          @click.stop="selectSection('cta_seo', undefined, $event)"
-        >
-          <span class="w-1.5 h-1.5 rounded-full bg-white animate-pulse" v-if="activeSectionId === 'cta_seo'"></span>
-          <Edit3 class="w-3.5 h-3.5" />
-          <span>Edit Dokumen Unduhan &amp; SEO</span>
-          <span class="text-[9px] bg-black/25 px-1 py-0.5 rounded font-mono">#11</span>
-        </div>
-
-        <section class="border-t border-slate-200 pt-8 text-center">
-          <h3 class="text-xl font-bold text-slate-900 mb-4">Unduh Dokumen Teknis</h3>
-          <div class="flex flex-wrap justify-center gap-4">
-            <a
-              v-if="p.brochure_pdf"
-              :href="p.brochure_pdf"
-              target="_blank"
-              class="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-bold text-white bg-red-600 hover:bg-red-700 shadow-md transition-all"
-            >
-              <span>📄 Download Brosur {{ title }} (PDF)</span>
-            </a>
-            <a
-              v-if="p.spec_sheet_pdf"
-              :href="p.spec_sheet_pdf"
-              target="_blank"
-              class="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-bold text-slate-800 bg-slate-100 hover:bg-slate-200 border border-slate-300 transition-all"
-            >
-              <span>📋 Download Lembar Spesifikasi Teknis</span>
-            </a>
-          </div>
-        </section>
       </div>
     </main>
 
     <!-- 6. Prefooter Banner: Membangun Negeri Bersama KENCANA (Full-Width Edge-to-Edge) -->
-    <section class="w-full bg-[#C90000] overflow-hidden leading-none block mt-12">
-      <img
-        src="/assets/img/prefoot.png"
-        alt="Membangun Negeri Bersama KENCANA"
-        class="w-full h-auto object-cover block"
-        loading="lazy"
-      />
-    </section>
+    <div
+      id="canvas-section-cta_seo"
+      class="relative group/section transition-all duration-200 cursor-pointer block mt-12"
+      :class="{
+        'outline outline-3 outline-blue-600 outline-offset-[-2px] ring-4 ring-blue-500/25 z-20': activeSectionId === 'cta_seo',
+        'hover:outline hover:outline-2 hover:outline-dashed hover:outline-blue-500/90 hover:outline-offset-[-2px] hover:z-10': activeSectionId !== 'cta_seo'
+      }"
+      @click="selectSection('cta_seo', undefined, $event)"
+    >
+      <div
+        class="absolute top-4 left-4 z-30 transition-all duration-150 flex items-center gap-1.5 px-3 py-1 rounded-md text-white text-[11px] font-bold shadow-md pointer-events-auto"
+        :class="activeSectionId === 'cta_seo' ? 'bg-blue-600 ring-2 ring-white opacity-100 scale-105' : 'bg-blue-600/90 opacity-0 group-hover/section:opacity-100 hover:bg-blue-600'"
+        @click.stop="selectSection('cta_seo', undefined, $event)"
+      >
+        <span class="w-1.5 h-1.5 rounded-full bg-white animate-pulse" v-if="activeSectionId === 'cta_seo'"></span>
+        <Edit3 class="w-3.5 h-3.5" />
+        <span>Edit Pre-Footer &amp; SEO</span>
+        <span class="text-[9px] bg-black/25 px-1 py-0.5 rounded font-mono">#11</span>
+      </div>
+
+      <section class="w-full bg-[#C90000] overflow-hidden leading-none block">
+        <img
+          src="/assets/img/prefoot.png"
+          alt="Membangun Negeri Bersama KENCANA"
+          class="w-full h-auto object-cover block"
+          loading="lazy"
+        />
+      </section>
+    </div>
 
     <!-- 7. Lightbox Modal: Gambar Teknis Spek Ecoclip Blueprint -->
     <TechnicalDrawingModal

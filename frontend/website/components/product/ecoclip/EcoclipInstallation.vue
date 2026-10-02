@@ -6,9 +6,17 @@ const props = defineProps<{
   videoUrl: string
   thumbnail?: string
   steps?: string[]
+  productName?: string
+  videoCaption?: string
 }>()
 
 const isPlaying = ref(false)
+
+const computedCaption = computed(() => {
+  if (props.videoCaption) return props.videoCaption
+  if (props.productName) return `Video Tutorial: Petunjuk Pemasangan ${props.productName}`
+  return 'Video Tutorial: Petunjuk Pemasangan KENCANA'
+})
 
 const videoId = computed(() => {
   const match = (props.videoUrl || '').match(/(?:embed\/|v=|youtu\.be\/)([a-zA-Z0-9_-]+)/)
@@ -57,11 +65,11 @@ const stepsList = computed(() => props.steps || defaultSteps)
               type="button"
               @click="isPlaying = true"
               class="group absolute inset-0 w-full h-full focus:outline-none cursor-pointer"
-              aria-label="Putar video petunjuk pemasangan Ecoclip"
+              :aria-label="computedCaption"
             >
               <img
                 :src="thumbnailSrc"
-                alt="Video Petunjuk Pemasangan Ecoclip KENCANA"
+                :alt="computedCaption"
                 class="w-full h-full object-cover"
                 loading="lazy"
               />
@@ -75,7 +83,7 @@ const stepsList = computed(() => props.steps || defaultSteps)
 
               <div class="absolute bottom-0 left-0 right-0 px-4 py-3 sm:px-6 sm:py-4">
                 <p class="text-white text-xs sm:text-sm font-bold drop-shadow-sm">
-                  Video Tutorial: Petunjuk Pemasangan Atap Ecoclip KENCANA
+                  {{ computedCaption }}
                 </p>
               </div>
             </button>
@@ -83,7 +91,7 @@ const stepsList = computed(() => props.steps || defaultSteps)
             <iframe
               v-else
               :src="embedSrc"
-              title="Petunjuk Pemasangan Ecoclip KENCANA"
+              :title="computedCaption"
               class="w-full h-full border-0"
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
               allowfullscreen
