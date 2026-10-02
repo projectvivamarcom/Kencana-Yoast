@@ -9,7 +9,7 @@ import { useProducts } from './composables/useProducts'
 import PageHeader from '../../components/common/PageHeader.vue'
 import AdminNotice from '../../components/common/AdminNotice.vue'
 import ConfirmDeleteModal from '../../components/common/ConfirmDeleteModal.vue'
-import ProductModal from './components/ProductModal.vue'
+import ProductEditor from './components/ProductEditor.vue'
 import { TEMPLATE_OPTIONS } from './types/product.types'
 
 const {
@@ -71,41 +71,56 @@ const STATUS_BADGE: Record<string, { label: string; dot: string; cls: string }> 
 </script>
 
 <template>
-  <div class="space-y-6">
-    <!-- Top Page Header -->
-    <PageHeader
-      title="Katalog & Halaman Produk"
-      subtitle="Kelola tampilan landing page, spesifikasi teknis, varian warna, dan brosur seluruh produk Kencana"
-      :total-count="stats.total"
-      total-label="Produk Terdaftar"
-    >
-      <template #actions>
-        <button
-          @click="fetchAll"
-          class="inline-flex items-center space-x-1.5 px-3 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold shadow-xs transition-colors cursor-pointer"
-          :disabled="isLoading"
-          title="Segarkan data dari server"
-        >
-          <RefreshCw class="w-3.5 h-3.5" :class="{ 'animate-spin': isLoading }" />
-          <span>Refresh</span>
-        </button>
-
-        <button
-          @click="openCreate"
-          class="inline-flex items-center space-x-2 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow-md shadow-blue-500/20 transition-all cursor-pointer"
-        >
-          <Plus class="w-4 h-4" />
-          <span>Tambah Produk Baru</span>
-        </button>
-      </template>
-    </PageHeader>
-
+  <div>
     <!-- Global Notice Message -->
     <AdminNotice
       :message="noticeMessage"
       :type="noticeType ?? 'success'"
+      class="mb-4"
       @dismiss="noticeMessage = null"
     />
+
+    <!-- Full-page Product Page Editor View -->
+    <ProductEditor
+      v-if="isModalOpen"
+      :product="editingProduct"
+      :form="form"
+      :categories="categories"
+      :is-saving="isSaving"
+      @update:form="form = $event"
+      @save="saveProduct"
+      @back="closeModal"
+    />
+
+    <!-- Catalog Table & Metrics View -->
+    <div v-else class="space-y-6">
+      <!-- Top Page Header -->
+      <PageHeader
+        title="Katalog & Halaman Produk"
+        subtitle="Kelola tampilan landing page, spesifikasi teknis, varian warna, dan brosur seluruh produk Kencana"
+        :total-count="stats.total"
+        total-label="Produk Terdaftar"
+      >
+        <template #actions>
+          <button
+            @click="fetchAll"
+            class="inline-flex items-center space-x-1.5 px-3 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold shadow-xs transition-colors cursor-pointer"
+            :disabled="isLoading"
+            title="Segarkan data dari server"
+          >
+            <RefreshCw class="w-3.5 h-3.5" :class="{ 'animate-spin': isLoading }" />
+            <span>Refresh</span>
+          </button>
+
+          <button
+            @click="openCreate"
+            class="inline-flex items-center space-x-2 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow-md shadow-blue-500/20 transition-all cursor-pointer"
+          >
+            <Plus class="w-4 h-4" />
+            <span>Tambah Produk Baru</span>
+          </button>
+        </template>
+      </PageHeader>
 
     <!-- KPI Metric Cards Grid -->
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -429,18 +444,7 @@ const STATUS_BADGE: Record<string, { label: string; dot: string; cls: string }> 
         </div>
       </div>
     </div>
-
-    <!-- Product Create / Edit Modal -->
-    <ProductModal
-      :is-open="isModalOpen"
-      :editing-product="editingProduct"
-      :form="form"
-      :categories="categories"
-      :is-saving="isSaving"
-      @update:form="form = $event"
-      @save="saveProduct"
-      @close="closeModal"
-    />
+    </div>
 
     <!-- Confirm Delete Modal -->
     <ConfirmDeleteModal
