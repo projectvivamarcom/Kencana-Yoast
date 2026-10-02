@@ -171,7 +171,7 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <div class="min-h-screen bg-white text-slate-800 font-sans antialiased selection:bg-red-600 selection:text-white">
+  <div class="min-h-screen w-full overflow-x-hidden bg-white text-slate-800 font-sans antialiased selection:bg-red-600 selection:text-white">
     <!-- 1. Hero Banner with Category Breadcrumbs -->
     <ProductHeroBanner
       :title="title"
@@ -282,3 +282,4 @@ onUnmounted(() => {
     />
   </div>
 </template>
+

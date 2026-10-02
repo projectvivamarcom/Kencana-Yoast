@@ -614,7 +614,7 @@ onUnmounted(() => {
           @click="deviceMode = 'desktop'"
           class="flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-bold transition cursor-pointer"
           :class="deviceMode === 'desktop' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-500 hover:text-slate-800'"
-          title="Tampilan Desktop (PC)"
+          title="Tampilan Desktop (Full Responsive)"
         >
           <Monitor class="w-3.5 h-3.5 text-blue-600" />
           <span class="hidden md:inline">Desktop</span>
@@ -625,10 +625,10 @@ onUnmounted(() => {
           @click="deviceMode = 'tablet'"
           class="flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-bold transition cursor-pointer"
           :class="deviceMode === 'tablet' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-500 hover:text-slate-800'"
-          title="Tampilan Tablet (768px)"
+          title="Tampilan Tablet (768px iPad)"
         >
           <Tablet class="w-3.5 h-3.5 text-purple-600" />
-          <span class="hidden md:inline">Tablet</span>
+          <span class="hidden md:inline">Tablet (768px)</span>
         </button>
 
         <button
@@ -636,10 +636,10 @@ onUnmounted(() => {
           @click="deviceMode = 'mobile'"
           class="flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-bold transition cursor-pointer"
           :class="deviceMode === 'mobile' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-500 hover:text-slate-800'"
-          title="Tampilan Smartphone (375px)"
+          title="Tampilan Smartphone (390px iPhone/Android)"
         >
           <Smartphone class="w-3.5 h-3.5 text-emerald-600" />
-          <span class="hidden md:inline">Mobile</span>
+          <span class="hidden md:inline">Mobile (390px)</span>
         </button>
       </div>
 
@@ -1693,16 +1693,20 @@ onUnmounted(() => {
       </aside>
 
       <!-- ─── RIGHT: LIVE FRONTEND PREVIEW (ACTUAL NUXT COMPONENTS VIA IFRAME) ─── -->
-      <main class="flex-1 bg-slate-200/90 overflow-hidden flex flex-col items-center relative">
+      <main class="flex-1 bg-slate-100 overflow-hidden flex flex-col items-center relative">
         <!-- Preview Status Bar -->
-        <div class="w-full px-4 py-2 bg-white/95 backdrop-blur-md border-b border-slate-200/90 flex items-center justify-between shrink-0 z-10">
+        <div class="w-full px-4 py-2 bg-white border-b border-slate-200/90 flex items-center justify-between shrink-0 z-10 shadow-2xs">
           <div class="flex items-center gap-2 text-[11px]">
             <span
               class="w-2 h-2 rounded-full"
               :class="isPreviewReady ? 'bg-emerald-500' : 'bg-amber-500 animate-pulse'"
             ></span>
-            <span class="font-semibold text-slate-600">
+            <span class="font-semibold text-slate-700">
               {{ isPreviewReady ? 'Live Preview — Komponen Frontend Asli' : 'Menghubungkan ke preview...' }}
+            </span>
+            <span class="text-slate-300">|</span>
+            <span class="text-slate-500 font-mono text-[10px]">
+              {{ deviceMode === 'desktop' ? 'Desktop View (Full Width 100%)' : deviceMode === 'tablet' ? 'iPad / Tablet (768 × 1024 px)' : 'Smartphone (390 × 844 px)' }}
             </span>
           </div>
           <div class="flex items-center gap-2">
@@ -1710,47 +1714,62 @@ onUnmounted(() => {
               v-if="form.slug"
               :href="publicPreviewUrl"
               target="_blank"
-              class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[10px] font-bold text-slate-500 hover:text-slate-900 bg-slate-100 hover:bg-slate-200 transition"
+              class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-[10px] font-bold text-slate-600 hover:text-slate-900 bg-slate-100 hover:bg-slate-200 border border-slate-200/80 transition"
               title="Buka halaman frontend di tab baru"
             >
               <ExternalLink class="w-3 h-3" />
-              <span>Buka di Frontend</span>
+              <span>Buka di Tab Baru</span>
             </a>
           </div>
         </div>
 
-        <!-- Iframe Container (Adapts to Device Mode) -->
-        <div class="flex-1 w-full overflow-auto flex justify-center p-4 sm:p-6 lg:p-8 custom-scrollbar">
+        <!-- Iframe Canvas Viewport -->
+        <div
+          class="flex-1 w-full flex items-center justify-center transition-all duration-300"
+          :class="deviceMode === 'desktop' ? 'p-2 sm:p-3 overflow-hidden' : 'p-4 sm:p-6 overflow-y-auto custom-scrollbar'"
+        >
+          <!-- Device Frame Wrapper -->
           <div
-            class="transition-all duration-300 bg-white shadow-2xl relative h-fit"
+            class="transition-all duration-300 bg-white shadow-2xl relative flex flex-col"
             :class="{
-              'w-full max-w-5xl rounded-2xl border border-slate-300/90 overflow-hidden': deviceMode === 'desktop',
-              'w-[768px] rounded-3xl border-8 border-slate-800 shadow-slate-900/60 overflow-hidden': deviceMode === 'tablet',
-              'w-[375px] rounded-[40px] border-[10px] border-slate-800 shadow-slate-900/60 overflow-hidden': deviceMode === 'mobile',
+              'w-full h-full rounded-xl border border-slate-300/90 overflow-hidden': deviceMode === 'desktop',
+              'w-[768px] h-[calc(100vh-130px)] max-h-[1024px] rounded-3xl border-8 border-slate-800 shadow-2xl overflow-hidden shrink-0 my-auto': deviceMode === 'tablet',
+              'w-[390px] h-[calc(100vh-130px)] max-h-[844px] rounded-[44px] border-[10px] border-slate-900 shadow-2xl overflow-hidden shrink-0 my-auto': deviceMode === 'mobile',
             }"
           >
             <!-- Mock Browser Chrome (Desktop only) -->
             <div
               v-if="deviceMode === 'desktop'"
-              class="h-9 bg-slate-100 border-b border-slate-200/90 px-4 flex items-center justify-between text-[11px] text-slate-500 shrink-0 rounded-t-2xl"
+              class="h-8 bg-slate-100 border-b border-slate-200/90 px-3 flex items-center justify-between text-[11px] text-slate-500 shrink-0 select-none"
             >
               <div class="flex items-center gap-1.5">
                 <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
                 <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
                 <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
               </div>
-              <div class="px-4 py-1 rounded-md bg-white border border-slate-200 font-mono text-[10px] text-slate-600 flex items-center gap-1.5 shadow-2xs">
-                <span>https://kencana.id/produk/{{ form.slug || 'produk-baru' }}</span>
+              <div class="px-4 py-0.5 rounded-md bg-white border border-slate-200 font-mono text-[10px] text-slate-600 flex items-center gap-1.5 shadow-2xs max-w-md truncate">
+                <span class="text-slate-400">https://</span>
+                <span class="text-slate-800 font-medium">kencana.id/produk/{{ form.slug || 'detail-produk-ecoclip' }}</span>
               </div>
-              <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Frontend View</span>
+              <span class="text-[9px] font-bold text-slate-400 uppercase tracking-wider">Frontend Nuxt 3</span>
             </div>
 
-            <!-- Mobile Notch (Mobile only) -->
+            <!-- Tablet Bezel Top Notch (Tablet only) -->
+            <div
+              v-if="deviceMode === 'tablet'"
+              class="h-4 bg-slate-800 flex items-center justify-center shrink-0"
+            >
+              <span class="w-2 h-2 rounded-full bg-slate-700"></span>
+            </div>
+
+            <!-- Mobile Dynamic Island / Notch (Mobile only) -->
             <div
               v-if="deviceMode === 'mobile'"
-              class="h-8 bg-slate-900 flex items-end justify-center pb-1"
+              class="h-7 bg-slate-900 flex items-center justify-center shrink-0 pt-1"
             >
-              <div class="w-28 h-5 rounded-b-xl bg-slate-800 border border-slate-700"></div>
+              <div class="w-24 h-4 rounded-full bg-black border border-slate-800 flex items-center justify-end px-2">
+                <span class="w-2 h-2 rounded-full bg-slate-900"></span>
+              </div>
             </div>
 
             <!-- ACTUAL FRONTEND IFRAME -->
@@ -1758,11 +1777,7 @@ onUnmounted(() => {
               ref="previewIframeRef"
               :src="previewBaseUrl"
               @load="onIframeLoad"
-              class="w-full border-0 bg-white"
-              :style="{
-                height: deviceMode === 'mobile' ? '700px' : deviceMode === 'tablet' ? '1024px' : '900px',
-                minHeight: '600px'
-              }"
+              class="w-full flex-1 border-0 bg-white"
               sandbox="allow-scripts allow-same-origin allow-popups allow-forms"
               title="Preview Halaman Produk Frontend"
             ></iframe>
