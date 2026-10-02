@@ -205,23 +205,32 @@ const activePreset = computed(() => {
   return TEMPLATE_PRESETS[activeTemplate.value] || TEMPLATE_PRESETS['roofing-visual']
 })
 
-function applyTemplatePreset() {
-  const preset = getTemplatePreset(activeTemplate.value, props.form.product_category_id, selectedCategory.value?.name)
+function applyTemplatePreset(targetTemplate?: TemplateType | Event) {
+  const tpl = (typeof targetTemplate === 'string' ? targetTemplate : undefined) || activeTemplate.value
+  const preset = getTemplatePreset(tpl, props.form.product_category_id, selectedCategory.value?.name)
   emit('update:form', {
     ...preset,
     name: props.form.name || preset.name,
     slug: props.form.slug || preset.slug,
     status: props.form.status || 'active'
   })
+  nextTick(() => {
+    syncPreview()
+  })
 }
 
-// Template-specific section visibility map (Step 10, 11, 13)
+function onTemplateSelectChange(newTemplate: TemplateType) {
+  activeTemplate.value = newTemplate
+  applyTemplatePreset(newTemplate)
+}
+
+// Template-specific section visibility map (All modular sections available with smart presets)
 const TEMPLATE_SECTION_MAP: Record<TemplateType, SectionKey[]> = {
   'roofing-visual': ['basic', 'hero', 'intro', 'showcase', 'tech_banner', 'specs', 'features', 'variants', 'accessories', 'video', 'cta_seo'],
-  'structural-spec': ['basic', 'hero', 'intro', 'tech_banner', 'specs', 'features', 'accessories', 'video', 'cta_seo'],
-  'insulation-tech': ['basic', 'hero', 'intro', 'showcase', 'tech_banner', 'specs', 'features', 'cta_seo'],
-  'decorative-door': ['basic', 'hero', 'intro', 'showcase', 'specs', 'features', 'variants', 'accessories', 'cta_seo'],
-  'general-page': ['basic', 'hero', 'intro', 'showcase', 'specs', 'features', 'cta_seo']
+  'structural-spec': ['basic', 'hero', 'intro', 'showcase', 'tech_banner', 'specs', 'features', 'variants', 'accessories', 'video', 'cta_seo'],
+  'insulation-tech': ['basic', 'hero', 'intro', 'showcase', 'tech_banner', 'specs', 'features', 'variants', 'accessories', 'video', 'cta_seo'],
+  'decorative-door': ['basic', 'hero', 'intro', 'showcase', 'specs', 'features', 'variants', 'accessories', 'video', 'cta_seo'],
+  'general-page': ['basic', 'hero', 'intro', 'showcase', 'specs', 'features', 'variants', 'accessories', 'video', 'cta_seo']
 }
 
 function isSectionVisible(sec: SectionKey): boolean {
@@ -750,7 +759,8 @@ onUnmounted(() => {
             <span class="px-2 py-0.5 rounded-full bg-blue-50 text-[10px] text-blue-700 font-mono font-bold">{{ activeTemplate }}</span>
           </div>
           <select
-            v-model="activeTemplate"
+            :value="activeTemplate"
+            @change="onTemplateSelectChange(($event.target as HTMLSelectElement).value as TemplateType)"
             class="w-full px-3 py-2 text-xs font-bold rounded-xl bg-white border border-slate-300 text-slate-900 focus:border-red-500 focus:ring-2 focus:ring-red-500/10 outline-hidden cursor-pointer shadow-2xs"
           >
             <option v-for="opt in TEMPLATE_OPTIONS" :key="opt.value" :value="opt.value">
@@ -767,7 +777,7 @@ onUnmounted(() => {
 
           <button
             type="button"
-            @click="applyTemplatePreset"
+            @click="applyTemplatePreset()"
             class="w-full inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-700 font-bold text-[11px] border border-blue-200/80 transition cursor-pointer shadow-2xs mt-1"
             title="Muat isi materi standar untuk template ini"
           >
@@ -1045,50 +1055,91 @@ onUnmounted(() => {
             </div>
 
             <div v-show="openSections.showcase" class="p-4 border-t border-slate-100 space-y-4 bg-slate-50/40">
+              <!-- Section Heading Input -->
+              <div class="space-y-1">
+                <label class="block text-[11px] font-bold text-slate-700">Judul Heading Section Anatomi / Showcase</label>
+                <input
+                  :value="getFields().showcase_heading || activePreset.fields.showcase_heading"
+                  @input="updateSubField('showcase_heading', ($event.target as HTMLInputElement).value)"
+                  type="text"
+                  placeholder="Keunggulan Struktur & Profil Kanal C KENCANA"
+                  class="w-full px-3 py-2 rounded-xl bg-white border border-slate-300 text-slate-900 outline-hidden font-bold text-xs shadow-2xs"
+                />
+              </div>
+
+              <!-- 3 Showcase Cards -->
               <div
                 v-for="(item, idx) in showcaseItems"
                 :key="item.id || idx"
-                class="p-3 bg-white rounded-xl border border-slate-200 shadow-2xs space-y-2"
+                class="p-3.5 bg-white rounded-xl border border-slate-200 shadow-2xs space-y-3"
               >
+                <!-- Card Header with Badge -->
                 <div class="flex items-center justify-between">
-                  <span class="font-bold text-slate-800 text-[11px]">Kartu {{ idx === 0 ? '1 (Besar Kiri)' : idx === 1 ? '2 (Kanan Atas)' : '3 (Kanan Bawah)' }}</span>
+                  <span class="font-extrabold text-slate-900 text-xs">
+                    Kartu {{ idx === 0 ? '1 (Utama Kiri - Lebar)' : idx === 1 ? '2 (Kanan Atas)' : '3 (Kanan Bawah)' }}
+                  </span>
                   <input
                     :value="item.badge"
                     @input="updateShowcaseItem(idx, 'badge', ($event.target as HTMLInputElement).value)"
                     type="text"
-                    placeholder="Badge (cth: Sistem Overlapping)"
-                    class="px-2 py-0.5 rounded bg-slate-50 border border-slate-200 text-slate-700 text-[10px] font-bold outline-hidden"
+                    placeholder="Badge (cth: High Tensile)"
+                    class="px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-200 text-slate-700 text-[10px] font-bold outline-hidden"
                   />
                 </div>
-                <input
-                  :value="item.title"
-                  @input="updateShowcaseItem(idx, 'title', ($event.target as HTMLInputElement).value)"
-                  type="text"
-                  placeholder="Judul Kartu"
-                  class="w-full px-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-slate-900 text-[11px] font-bold outline-hidden"
-                />
-                <textarea
-                  :value="item.description"
-                  @input="updateShowcaseItem(idx, 'description', ($event.target as HTMLTextAreaElement).value)"
-                  rows="2"
-                  placeholder="Penjelasan kartu..."
-                  class="w-full px-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-slate-700 text-[11px] outline-hidden leading-relaxed"
-                ></textarea>
-                <div class="flex items-center gap-1.5">
+
+                <!-- Card Image Upload & Thumbnail Preview -->
+                <div class="space-y-1.5">
+                  <label class="block text-[11px] font-bold text-slate-700">Gambar Kartu (Ilustrasi / Foto Proyek)</label>
+                  <div class="flex items-center gap-2">
+                    <div class="w-10 h-10 rounded-lg bg-slate-100 border border-slate-200 shrink-0 overflow-hidden flex items-center justify-center">
+                      <img
+                        v-if="item.image"
+                        :src="item.image"
+                        alt="Thumbnail"
+                        class="w-full h-full object-contain"
+                        @error="(e: any) => { if (e?.target) e.target.style.display = 'none' }"
+                      />
+                      <ImageIcon v-else class="w-4 h-4 text-slate-400" />
+                    </div>
+                    <input
+                      :value="item.image"
+                      @input="updateShowcaseItem(idx, 'image', ($event.target as HTMLInputElement).value)"
+                      type="text"
+                      placeholder="/assets/struktural/prod-sub-kanal-c.webp"
+                      class="flex-1 px-3 py-1.5 rounded-xl bg-white border border-slate-300 text-slate-900 text-[11px] font-mono outline-hidden shadow-2xs"
+                    />
+                    <button
+                      type="button"
+                      @click="openMedia('showcase', idx)"
+                      class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs cursor-pointer shrink-0 shadow-2xs transition"
+                    >
+                      Pilih File
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Card Title -->
+                <div class="space-y-1">
+                  <label class="block text-[11px] font-bold text-slate-700">Judul Kartu</label>
                   <input
-                    :value="item.image"
-                    @input="updateShowcaseItem(idx, 'image', ($event.target as HTMLInputElement).value)"
+                    :value="item.title"
+                    @input="updateShowcaseItem(idx, 'title', ($event.target as HTMLInputElement).value)"
                     type="text"
-                    placeholder="URL Gambar"
-                    class="flex-1 px-2 py-1 rounded bg-slate-50 border border-slate-200 text-slate-700 text-[10px] font-mono outline-hidden"
+                    placeholder="Judul Kartu"
+                    class="w-full px-3 py-1.5 rounded-xl bg-white border border-slate-300 text-slate-900 text-xs font-bold outline-hidden shadow-2xs"
                   />
-                  <button
-                    type="button"
-                    @click="openMedia('showcase', idx)"
-                    class="px-2 py-1 rounded bg-slate-100 hover:bg-slate-200 text-[10px] text-slate-700 font-bold cursor-pointer shrink-0"
-                  >
-                    Pilih
-                  </button>
+                </div>
+
+                <!-- Card Description -->
+                <div class="space-y-1">
+                  <label class="block text-[11px] font-bold text-slate-700">Deskripsi Penjelasan</label>
+                  <textarea
+                    :value="item.description"
+                    @input="updateShowcaseItem(idx, 'description', ($event.target as HTMLTextAreaElement).value)"
+                    rows="2"
+                    placeholder="Jelaskan keunggulan atau spesifikasi pada kartu ini..."
+                    class="w-full px-3 py-1.5 rounded-xl bg-white border border-slate-300 text-slate-700 text-xs outline-hidden leading-relaxed shadow-2xs"
+                  ></textarea>
                 </div>
               </div>
             </div>

@@ -1,14 +1,24 @@
 <script setup lang="ts">
 import type { EcoclipShowcaseItem } from '~/composables/useEcoclipProduct'
 
-defineProps<{
-  badge?: string
-  heading: string
-  description: string
-  sideImage: string
-  showcaseItems: EcoclipShowcaseItem[]
-  showcaseHeading?: string
-}>()
+withDefaults(
+  defineProps<{
+    badge?: string
+    heading: string
+    description: string
+    sideImage: string
+    showcaseItems?: EcoclipShowcaseItem[]
+    showcaseHeading?: string
+  }>(),
+  {
+    badge: '',
+    heading: '',
+    description: '',
+    sideImage: '',
+    showcaseItems: () => [],
+    showcaseHeading: ''
+  }
+)
 </script>
 
 <template>
@@ -44,7 +54,7 @@ defineProps<{
     </div>
 
     <!-- 2. Interactive Feature Showcase Section (Pure HTML Code - 100% Editable) -->
-    <div class="w-full bg-[#F8F9FA] py-10 sm:py-14 lg:py-16 border-y border-slate-200/70">
+    <div v-if="showcaseItems && showcaseItems.length >= 3" class="w-full bg-[#F8F9FA] py-10 sm:py-14 lg:py-16 border-y border-slate-200/70">
       <div class="max-w-[1246px] mx-auto px-4 sm:px-6 lg:px-8">
         <!-- Section Header -->
         <div class="text-center max-w-xl mx-auto mb-8 sm:mb-12">

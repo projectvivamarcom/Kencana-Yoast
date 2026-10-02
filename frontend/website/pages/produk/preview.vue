@@ -4,6 +4,7 @@ import { Edit3, Layers, Box, Check, ArrowRight, ExternalLink } from 'lucide-vue-
 import { useEcoclipProduct } from '~/composables/useEcoclipProduct'
 import ProductHeroBanner from '~/components/product/ProductHeroBanner.vue'
 import EcoclipIntroSection from '~/components/product/ecoclip/EcoclipIntroSection.vue'
+import EcoclipShowcaseSection from '~/components/product/ecoclip/EcoclipShowcaseSection.vue'
 import EcoclipTechnicalBanner from '~/components/product/ecoclip/EcoclipTechnicalBanner.vue'
 import ProductStickyNav from '~/components/product/ProductStickyNav.vue'
 import EcoclipSpecifications from '~/components/product/ecoclip/EcoclipSpecifications.vue'
@@ -92,10 +93,12 @@ const isSectionHidden = (sec: string): boolean => {
   }
   // Template-specific section exclusions
   if (activeTemplate.value === 'structural-spec') {
-    if (!['basic', 'hero', 'intro', 'tech_banner', 'specs', 'features', 'variants', 'accessories', 'video', 'cta_seo'].includes(sec)) return true
+    if (!['basic', 'hero', 'intro', 'showcase', 'tech_banner', 'specs', 'features', 'variants', 'accessories', 'video', 'cta_seo'].includes(sec)) return true
   } else if (activeTemplate.value === 'insulation-tech') {
     if (!['basic', 'hero', 'intro', 'showcase', 'tech_banner', 'specs', 'features', 'variants', 'accessories', 'video', 'cta_seo'].includes(sec)) return true
   } else if (activeTemplate.value === 'decorative-door') {
+    if (!['basic', 'hero', 'intro', 'showcase', 'specs', 'features', 'variants', 'accessories', 'video', 'cta_seo'].includes(sec)) return true
+  } else if (activeTemplate.value === 'general-page') {
     if (!['basic', 'hero', 'intro', 'showcase', 'specs', 'features', 'variants', 'accessories', 'video', 'cta_seo'].includes(sec)) return true
   }
   return false
@@ -337,21 +340,21 @@ onUnmounted(() => {
       />
     </div>
 
-    <!-- 2. Intro Section: Heading, Description & Visual (Section 3 & 4) -->
+    <!-- 2. Intro Section: Heading, Description & Visual (Section 3) -->
     <div
       v-if="hasIntro"
       id="canvas-section-intro"
       class="relative group/section transition-all duration-200 cursor-pointer"
       :class="{
-        'outline outline-3 outline-blue-600 outline-offset-[-3px] ring-4 ring-blue-500/25 z-20': activeSectionId === 'intro' || activeSectionId === 'showcase',
-        'hover:outline hover:outline-2 hover:outline-dashed hover:outline-blue-500/90 hover:outline-offset-[-2px] hover:z-10': activeSectionId !== 'intro' && activeSectionId !== 'showcase'
+        'outline outline-3 outline-blue-600 outline-offset-[-3px] ring-4 ring-blue-500/25 z-20': activeSectionId === 'intro',
+        'hover:outline hover:outline-2 hover:outline-dashed hover:outline-blue-500/90 hover:outline-offset-[-2px] hover:z-10': activeSectionId !== 'intro'
       }"
       @click="selectSection('intro', undefined, $event)"
     >
       <!-- Elementor Floating Handle -->
       <div
         class="absolute top-3 left-4 z-30 transition-all duration-150 flex items-center gap-1.5 px-3 py-1 rounded-md text-white text-[11px] font-bold shadow-md pointer-events-auto"
-        :class="(activeSectionId === 'intro' || activeSectionId === 'showcase') ? 'bg-blue-600 ring-2 ring-white opacity-100 scale-105' : 'bg-blue-600/90 opacity-0 group-hover/section:opacity-100 hover:bg-blue-600'"
+        :class="activeSectionId === 'intro' ? 'bg-blue-600 ring-2 ring-white opacity-100 scale-105' : 'bg-blue-600/90 opacity-0 group-hover/section:opacity-100 hover:bg-blue-600'"
         @click.stop="selectSection('intro', undefined, $event)"
       >
         <span class="w-1.5 h-1.5 rounded-full bg-white animate-pulse" v-if="activeSectionId === 'intro'"></span>
@@ -365,8 +368,36 @@ onUnmounted(() => {
         :heading="introHeading"
         :description="introDescription"
         :side-image="sideImage"
-        :showcase-items="hasShowcase ? showcaseItems : []"
+      />
+    </div>
+
+    <!-- 2b. Showcase Anatomi 3 Kartu Keunggulan Desain (Section 4) -->
+    <div
+      v-if="hasShowcase"
+      id="canvas-section-showcase"
+      class="relative group/section transition-all duration-200 cursor-pointer"
+      :class="{
+        'outline outline-3 outline-blue-600 outline-offset-[-3px] ring-4 ring-blue-500/25 z-20': activeSectionId === 'showcase',
+        'hover:outline hover:outline-2 hover:outline-dashed hover:outline-blue-500/90 hover:outline-offset-[-2px] hover:z-10': activeSectionId !== 'showcase'
+      }"
+      @click="selectSection('showcase', undefined, $event)"
+    >
+      <!-- Elementor Floating Handle -->
+      <div
+        class="absolute top-3 left-4 z-30 transition-all duration-150 flex items-center gap-1.5 px-3 py-1 rounded-md text-white text-[11px] font-bold shadow-md pointer-events-auto"
+        :class="activeSectionId === 'showcase' ? 'bg-blue-600 ring-2 ring-white opacity-100 scale-105' : 'bg-blue-600/90 opacity-0 group-hover/section:opacity-100 hover:bg-blue-600'"
+        @click.stop="selectSection('showcase', undefined, $event)"
+      >
+        <span class="w-1.5 h-1.5 rounded-full bg-white animate-pulse" v-if="activeSectionId === 'showcase'"></span>
+        <Edit3 class="w-3.5 h-3.5" />
+        <span>Edit Anatomi &amp; 3 Kartu Keunggulan</span>
+        <span class="text-[9px] bg-black/25 px-1 py-0.5 rounded font-mono">#4</span>
+      </div>
+
+      <EcoclipShowcaseSection
+        :showcase-items="showcaseItems"
         :showcase-heading="showcaseHeading"
+        :heading="introHeading"
       />
     </div>
 
