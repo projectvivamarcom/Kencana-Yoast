@@ -54,23 +54,68 @@ const openSections = ref<Record<SectionKey, boolean>>({
 })
 
 const activeEditingSection = ref<SectionKey | null>('basic')
+const recentlyFocusedSection = ref<SectionKey | null>(null)
+let focusTimeout: any = null
 
 function toggleSection(sec: SectionKey) {
   openSections.value[sec] = !openSections.value[sec]
   if (openSections.value[sec]) {
     activeEditingSection.value = sec
+    // Notify iframe to scroll to and highlight section
+    if (previewIframeRef.value?.contentWindow) {
+      previewIframeRef.value.contentWindow.postMessage({
+        type: 'scroll-canvas-section',
+        sectionId: sec
+      }, '*')
+    }
   }
 }
 
 // Focus & scroll to a section in sidebar when clicked from the Canvas
-function focusSection(sec: SectionKey) {
+function focusSection(sec: SectionKey, targetField?: string) {
   openSections.value[sec] = true
   activeEditingSection.value = sec
+  recentlyFocusedSection.value = sec
+  if (focusTimeout) clearTimeout(focusTimeout)
+  focusTimeout = setTimeout(() => {
+    recentlyFocusedSection.value = null
+  }, 2200)
+
   nextTick(() => {
     const el = document.getElementById(`sidebar-section-${sec}`)
     if (el) {
       el.scrollIntoView({ behavior: 'smooth', block: 'center' })
     }
+    if (targetField) {
+      setTimeout(() => {
+        const inputEl = document.querySelector(`[data-field="${targetField}"]`) || document.getElementById(`input-${targetField}`)
+        if (inputEl) {
+          (inputEl as HTMLElement).focus()
+        }
+      }, 250)
+    }
+  })
+
+  // Sync active section to iframe
+  if (previewIframeRef.value?.contentWindow) {
+    previewIframeRef.value.contentWindow.postMessage({
+      type: 'set-active-section',
+      sectionId: sec
+    }, '*')
+  }
+}
+
+// Atomically change category and template_type together
+function onCategoryChange(catId: number | null) {
+  const cat = props.categories.find(c => c.id === catId)
+  const newFields = { ...getFields() }
+  if (cat && cat.template_type) {
+    newFields.template_type = cat.template_type
+  }
+  emit('update:form', {
+    ...props.form,
+    product_category_id: catId,
+    fields: newFields
   })
 }
 
@@ -601,11 +646,18 @@ function onIframeLoad() {
   }, 250)
 }
 
-// Listen for preview ready signal from iframe
+// Listen for messages from iframe preview
 function onPreviewMessage(event: MessageEvent) {
-  if (event.data?.type === 'preview-ready') {
+  let data = event.data
+  if (typeof data === 'string') {
+    try { data = JSON.parse(data) } catch { return }
+  }
+  if (data?.type === 'preview-ready') {
     isPreviewReady.value = true
     nextTick(() => syncPreview())
+  }
+  if (data?.type === 'canvas-select-section' && data.sectionId) {
+    focusSection(data.sectionId, data.targetField)
   }
 }
 
@@ -741,7 +793,7 @@ onUnmounted(() => {
         <div class="p-4 bg-slate-50/70 border-b border-slate-200/90 space-y-2 shrink-0">
           <div class="flex items-center justify-between">
             <span class="text-[11px] font-extrabold text-slate-500 uppercase tracking-wider">Template Halaman Produk</span>
-            <span class="px-2 py-0.5 rounded-full bg-red-50 text-[10px] text-red-700 font-mono font-bold">{{ activeTemplate }}</span>
+            <span class="px-2 py-0.5 rounded-full bg-blue-50 text-[10px] text-blue-700 font-mono font-bold">{{ activeTemplate }}</span>
           </div>
           <select
             v-model="activeTemplate"
@@ -751,7 +803,11 @@ onUnmounted(() => {
               {{ opt.label }}
             </option>
           </select>
-          <p class="text-[11px] text-slate-500 leading-tight">
+          <div v-if="selectedCategory" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-800 text-[11px] font-semibold border border-emerald-200/70">
+            <Check class="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+            <span>Sinkron kategori: <strong>{{ selectedCategory.name }}</strong></span>
+          </div>
+          <p v-else class="text-[11px] text-slate-500 leading-tight">
             {{ TEMPLATE_OPTIONS.find(o => o.value === activeTemplate)?.description }}
           </p>
         </div>
@@ -762,7 +818,7 @@ onUnmounted(() => {
           <div
             :id="'sidebar-section-basic'"
             class="bg-white rounded-2xl border transition-all shadow-2xs overflow-hidden"
-            :class="activeEditingSection === 'basic' ? 'border-red-500 ring-2 ring-red-500/20 shadow-xs' : 'border-slate-200/90'"
+            :class="recentlyFocusedSection === 'basic' ? 'border-blue-600 ring-4 ring-blue-500/30 shadow-md scale-[1.01]' : (activeEditingSection === 'basic' ? 'border-red-500 ring-2 ring-red-500/20 shadow-xs' : 'border-slate-200/90')"
           >
             <button
               type="button"
@@ -815,8 +871,8 @@ onUnmounted(() => {
                   <label class="block text-[11px] font-bold text-slate-700">Kategori</label>
                   <select
                     :value="form.product_category_id"
-                    @change="updateField('product_category_id', Number(($event.target as HTMLSelectElement).value) || null)"
-                    class="w-full px-2.5 py-2 rounded-xl bg-white border border-slate-300 text-slate-900 outline-hidden text-xs shadow-2xs"
+                    @change="onCategoryChange(Number(($event.target as HTMLSelectElement).value) || null)"
+                    class="w-full px-2.5 py-2 rounded-xl bg-white border border-slate-300 text-slate-900 outline-hidden text-xs shadow-2xs font-semibold focus:border-red-500 focus:ring-2 focus:ring-red-500/10 cursor-pointer"
                   >
                     <option :value="null">Pilih Kategori...</option>
                     <option v-for="cat in categories" :key="cat.id" :value="cat.id">{{ cat.name }}</option>
@@ -843,7 +899,7 @@ onUnmounted(() => {
           <div
             :id="'sidebar-section-hero'"
             class="bg-white rounded-2xl border transition-all shadow-2xs overflow-hidden"
-            :class="activeEditingSection === 'hero' ? 'border-red-500 ring-2 ring-red-500/20 shadow-xs' : 'border-slate-200/90'"
+            :class="recentlyFocusedSection === 'hero' ? 'border-blue-600 ring-4 ring-blue-500/30 shadow-md scale-[1.01]' : (activeEditingSection === 'hero' ? 'border-red-500 ring-2 ring-red-500/20 shadow-xs' : 'border-slate-200/90')"
           >
             <button
               type="button"
@@ -884,7 +940,7 @@ onUnmounted(() => {
           <div
             :id="'sidebar-section-intro'"
             class="bg-white rounded-2xl border transition-all shadow-2xs overflow-hidden"
-            :class="activeEditingSection === 'intro' ? 'border-red-500 ring-2 ring-red-500/20 shadow-xs' : 'border-slate-200/90'"
+            :class="recentlyFocusedSection === 'intro' ? 'border-blue-600 ring-4 ring-blue-500/30 shadow-md scale-[1.01]' : (activeEditingSection === 'intro' ? 'border-red-500 ring-2 ring-red-500/20 shadow-xs' : 'border-slate-200/90')"
           >
             <button
               type="button"
@@ -959,7 +1015,7 @@ onUnmounted(() => {
             v-if="isSectionVisible('showcase')"
             :id="'sidebar-section-showcase'"
             class="bg-white rounded-2xl border transition-all shadow-2xs overflow-hidden"
-            :class="activeEditingSection === 'showcase' ? 'border-red-500 ring-2 ring-red-500/20 shadow-xs' : 'border-slate-200/90'"
+            :class="recentlyFocusedSection === 'showcase' ? 'border-blue-600 ring-4 ring-blue-500/30 shadow-md scale-[1.01]' : (activeEditingSection === 'showcase' ? 'border-red-500 ring-2 ring-red-500/20 shadow-xs' : 'border-slate-200/90')"
           >
             <button
               type="button"
@@ -1028,7 +1084,7 @@ onUnmounted(() => {
             v-if="isSectionVisible('tech_banner')"
             :id="'sidebar-section-tech_banner'"
             class="bg-white rounded-2xl border transition-all shadow-2xs overflow-hidden"
-            :class="activeEditingSection === 'tech_banner' ? 'border-red-500 ring-2 ring-red-500/20 shadow-xs' : 'border-slate-200/90'"
+            :class="recentlyFocusedSection === 'tech_banner' ? 'border-blue-600 ring-4 ring-blue-500/30 shadow-md scale-[1.01]' : (activeEditingSection === 'tech_banner' ? 'border-red-500 ring-2 ring-red-500/20 shadow-xs' : 'border-slate-200/90')"
           >
             <button
               type="button"
@@ -1080,7 +1136,7 @@ onUnmounted(() => {
             v-if="isSectionVisible('specs')"
             :id="'sidebar-section-specs'"
             class="bg-white rounded-2xl border transition-all shadow-2xs overflow-hidden"
-            :class="activeEditingSection === 'specs' ? 'border-red-500 ring-2 ring-red-500/20 shadow-xs' : 'border-slate-200/90'"
+            :class="recentlyFocusedSection === 'specs' ? 'border-blue-600 ring-4 ring-blue-500/30 shadow-md scale-[1.01]' : (activeEditingSection === 'specs' ? 'border-red-500 ring-2 ring-red-500/20 shadow-xs' : 'border-slate-200/90')"
           >
             <button
               type="button"
@@ -1279,8 +1335,8 @@ onUnmounted(() => {
           <div
             v-if="isSectionVisible('features')"
             :id="'sidebar-section-features'"
-            class="bg-white rounded-2xl border transition-all shadow-2xs overflow-hidden"
-            :class="activeEditingSection === 'features' ? 'border-red-500 ring-2 ring-red-500/20 shadow-xs' : 'border-slate-200/90'"
+            class="bg-white rounded-2xl border transition-all duration-300 shadow-2xs overflow-hidden scroll-mt-4"
+            :class="recentlyFocusedSection === 'features' ? 'border-blue-600 ring-4 ring-blue-500/30 shadow-md scale-[1.01]' : (activeEditingSection === 'features' ? 'border-red-500 ring-2 ring-red-500/20 shadow-xs' : 'border-slate-200/90')"
           >
             <button
               type="button"
@@ -1350,8 +1406,8 @@ onUnmounted(() => {
           <div
             v-if="isSectionVisible('variants')"
             :id="'sidebar-section-variants'"
-            class="bg-white rounded-2xl border transition-all shadow-2xs overflow-hidden"
-            :class="activeEditingSection === 'variants' ? 'border-red-500 ring-2 ring-red-500/20 shadow-xs' : 'border-slate-200/90'"
+            class="bg-white rounded-2xl border transition-all duration-300 shadow-2xs overflow-hidden scroll-mt-4"
+            :class="recentlyFocusedSection === 'variants' ? 'border-blue-600 ring-4 ring-blue-500/30 shadow-md scale-[1.01]' : (activeEditingSection === 'variants' ? 'border-red-500 ring-2 ring-red-500/20 shadow-xs' : 'border-slate-200/90')"
           >
             <button
               type="button"
@@ -1438,8 +1494,8 @@ onUnmounted(() => {
           <div
             v-if="isSectionVisible('accessories')"
             :id="'sidebar-section-accessories'"
-            class="bg-white rounded-2xl border transition-all shadow-2xs overflow-hidden"
-            :class="activeEditingSection === 'accessories' ? 'border-red-500 ring-2 ring-red-500/20 shadow-xs' : 'border-slate-200/90'"
+            class="bg-white rounded-2xl border transition-all duration-300 shadow-2xs overflow-hidden scroll-mt-4"
+            :class="recentlyFocusedSection === 'accessories' ? 'border-blue-600 ring-4 ring-blue-500/30 shadow-md scale-[1.01]' : (activeEditingSection === 'accessories' ? 'border-red-500 ring-2 ring-red-500/20 shadow-xs' : 'border-slate-200/90')"
           >
             <button
               type="button"
@@ -1564,7 +1620,7 @@ onUnmounted(() => {
                         @click="removeAccessorySpec(aIdx, sIdx)"
                         class="text-slate-300 hover:text-rose-500 p-0.5 cursor-pointer"
                       >
-                        <Trash2 class="w-3 h-3" />
+                        <Trash2 class="w-3.5 h-3.5" />
                       </button>
                     </div>
                   </div>
@@ -1577,8 +1633,8 @@ onUnmounted(() => {
           <div
             v-if="isSectionVisible('video')"
             :id="'sidebar-section-video'"
-            class="bg-white rounded-2xl border transition-all shadow-2xs overflow-hidden"
-            :class="activeEditingSection === 'video' ? 'border-red-500 ring-2 ring-red-500/20 shadow-xs' : 'border-slate-200/90'"
+            class="bg-white rounded-2xl border transition-all duration-300 shadow-2xs overflow-hidden scroll-mt-4"
+            :class="recentlyFocusedSection === 'video' ? 'border-blue-600 ring-4 ring-blue-500/30 shadow-md scale-[1.01]' : (activeEditingSection === 'video' ? 'border-red-500 ring-2 ring-red-500/20 shadow-xs' : 'border-slate-200/90')"
           >
             <button
               type="button"
@@ -1659,8 +1715,8 @@ onUnmounted(() => {
           <!-- SECTION 11: Kontak & SEO -->
           <div
             :id="'sidebar-section-cta_seo'"
-            class="bg-white rounded-2xl border transition-all shadow-2xs overflow-hidden"
-            :class="activeEditingSection === 'cta_seo' ? 'border-red-500 ring-2 ring-red-500/20 shadow-xs' : 'border-slate-200/90'"
+            class="bg-white rounded-2xl border transition-all duration-300 shadow-2xs overflow-hidden scroll-mt-4"
+            :class="recentlyFocusedSection === 'cta_seo' ? 'border-blue-600 ring-4 ring-blue-500/30 shadow-md scale-[1.01]' : (activeEditingSection === 'cta_seo' ? 'border-red-500 ring-2 ring-red-500/20 shadow-xs' : 'border-slate-200/90')"
           >
             <button
               type="button"
@@ -1768,7 +1824,12 @@ onUnmounted(() => {
             </span>
             <span class="text-slate-300">|</span>
             <span class="text-slate-500 font-mono text-[10px]">
-              {{ deviceMode === 'desktop' ? 'Desktop View (Full Width 100%)' : deviceMode === 'tablet' ? 'iPad / Tablet (768 × 1024 px)' : 'Smartphone (390 × 844 px)' }}
+              {{ deviceMode === 'desktop' ? 'Desktop (100%)' : deviceMode === 'tablet' ? 'Tablet (768px)' : 'Mobile (390px)' }}
+            </span>
+            <span class="text-slate-300">|</span>
+            <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 font-semibold text-[10px] border border-blue-200/80">
+              <span class="w-1.5 h-1.5 rounded-full bg-blue-600"></span>
+              Elementor Canvas: Klik section untuk edit
             </span>
           </div>
           <div class="flex items-center gap-2">

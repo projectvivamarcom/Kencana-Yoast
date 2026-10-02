@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ref, computed, onMounted, onUnmounted } from 'vue'
+import { Edit3, Layers, Box, Check, ArrowRight, ExternalLink } from 'lucide-vue-next'
 import { useEcoclipProduct } from '~/composables/useEcoclipProduct'
 import ProductHeroBanner from '~/components/product/ProductHeroBanner.vue'
 import EcoclipIntroSection from '~/components/product/ecoclip/EcoclipIntroSection.vue'
@@ -36,12 +37,61 @@ const p = computed(() => product.value || {})
 const f = computed(() => p.value.fields || {})
 const category = computed(() => p.value.category || {})
 
+// Active section for Elementor-like canvas selection
+const activeSectionId = ref<string>('hero')
+
+const SECTION_LABELS: Record<string, string> = {
+  basic: '1. Identitas & Status',
+  hero: '2. Hero Banner',
+  intro: '3. Intro & Visual Utama',
+  showcase: '4. Showcase Anatomi',
+  tech_banner: '5. Technical Banner',
+  specs: '6. Spesifikasi & 3D',
+  features: '7. Fitur & Keunggulan',
+  variants: '8. Pilihan Tipe / Profil',
+  accessories: '9. Aksesoris Penunjang',
+  video: '10. Video & Panduan Pemasangan',
+  cta_seo: '11. Unduh Dokumen & SEO'
+}
+const activeSectionLabel = computed(() => SECTION_LABELS[activeSectionId.value] || 'Pilih Section')
+
+function selectSection(sectionId: string, targetField?: string, event?: Event) {
+  if (event) {
+    event.stopPropagation()
+  }
+  activeSectionId.value = sectionId
+  window.parent?.postMessage({
+    type: 'canvas-select-section',
+    sectionId,
+    targetField
+  }, '*')
+}
+
 // Detect if current preview product is Ecoclip
 const isEcoclip = computed(() => {
   const name = (p.value.name || '').toLowerCase()
   const slug = (p.value.slug || '').toLowerCase()
   return name.includes('ecoclip') || slug.includes('ecoclip')
 })
+
+// Active template type
+const activeTemplate = computed<string>(() => {
+  return f.value.template_type || category.value?.template_type || 'roofing-visual'
+})
+
+// Template visibility mapping matching Admin
+const isSectionVisible = (sec: string): boolean => {
+  if (activeTemplate.value === 'structural-spec') {
+    return ['basic', 'hero', 'intro', 'tech_banner', 'specs', 'features', 'accessories', 'video', 'cta_seo'].includes(sec)
+  }
+  if (activeTemplate.value === 'insulation-tech') {
+    return ['basic', 'hero', 'intro', 'showcase', 'tech_banner', 'specs', 'features', 'cta_seo'].includes(sec)
+  }
+  if (activeTemplate.value === 'decorative-door') {
+    return ['basic', 'hero', 'intro', 'showcase', 'specs', 'features', 'variants', 'accessories', 'cta_seo'].includes(sec)
+  }
+  return true
+}
 
 // Data bindings with robust fallbacks to actual frontend values
 const title = computed(() => p.value.name || (isEcoclip.value ? defData.title : 'Nama Produk'))
@@ -133,12 +183,13 @@ const installationSteps = computed(() => {
 })
 
 // Presence flags for conditional section rendering
-const hasSpecs = computed(() => keyMetrics.value.length > 0 || specDetails.value.length > 0 || !!model3dUrl.value || !!sideImage.value)
-const hasFeatures = computed(() => features.value.length > 0)
-const hasTypes = computed(() => typesList.value.length > 0)
-const hasAccessories = computed(() => accessories.value.length > 0)
-const hasInstallation = computed(() => !!installationVideoUrl.value || installationSteps.value.length > 0)
-const hasTechnicalBanner = computed(() => !!technicalBannerText.value || !!technicalDrawingImage.value)
+const hasSpecs = computed(() => isSectionVisible('specs') && (keyMetrics.value.length > 0 || specDetails.value.length > 0 || !!model3dUrl.value || !!sideImage.value))
+const hasFeatures = computed(() => isSectionVisible('features') && features.value.length > 0)
+const hasTypes = computed(() => isSectionVisible('variants') && typesList.value.length > 0)
+const hasAccessories = computed(() => isSectionVisible('accessories') && accessories.value.length > 0)
+const hasInstallation = computed(() => isSectionVisible('video') && (!!installationVideoUrl.value || installationSteps.value.length > 0))
+const hasTechnicalBanner = computed(() => isSectionVisible('tech_banner') && (!!technicalBannerText.value || !!technicalDrawingImage.value))
+const hasShowcase = computed(() => isSectionVisible('showcase') && showcaseItems.value.length >= 3)
 
 // Dynamic navigation tabs based on available sections
 const activeNavSection = ref('Spesifikasi')
@@ -185,6 +236,16 @@ function handleMessage(event: MessageEvent) {
   if (data?.type === 'product-preview-update' && data.product) {
     product.value = data.product
   }
+  if (data?.type === 'set-active-section' && data.sectionId) {
+    activeSectionId.value = data.sectionId
+  }
+  if (data?.type === 'scroll-canvas-section' && data.sectionId) {
+    activeSectionId.value = data.sectionId
+    const el = document.getElementById(`canvas-section-${data.sectionId}`)
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' })
+    }
+  }
 }
 
 onMounted(() => {
@@ -199,32 +260,118 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <div class="min-h-screen w-full overflow-x-hidden bg-white text-slate-800 font-sans antialiased selection:bg-red-600 selection:text-white">
-    <!-- 1. Hero Banner with Category Breadcrumbs -->
-    <ProductHeroBanner
-      :title="title"
-      :category="categoryName"
-      :parent-category="parentCategory"
-      :parent-category-url="`/produk?kategori=${category?.slug || ''}`"
-      :bg-image="heroBgImage"
-    />
+  <div class="min-h-screen w-full overflow-x-hidden bg-white text-slate-800 font-sans antialiased selection:bg-red-600 selection:text-white pb-16">
+    <!-- Elementor Mode Top Status Bar -->
+    <header class="sticky top-0 z-50 bg-slate-900/95 backdrop-blur-md text-white px-4 py-2 flex items-center justify-between text-xs shadow-md border-b border-slate-700/80 select-none">
+      <div class="flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-blue-400 animate-pulse"></span>
+        <span class="font-bold text-slate-100 flex items-center gap-1.5">
+          <Layers class="w-3.5 h-3.5 text-blue-400" />
+          <span>Elementor Canvas Grid:</span>
+        </span>
+        <span class="text-slate-300 text-[11px] hidden sm:inline">Klik section atau komponen apapun untuk langsung mengedit di sidebar</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <span class="text-slate-400 text-[11px] hidden md:inline">Section Aktif:</span>
+        <span
+          class="px-2.5 py-0.5 rounded-full text-white font-extrabold text-[10px] uppercase tracking-wider transition-colors shadow-2xs"
+          :class="activeSectionId ? 'bg-blue-600' : 'bg-slate-700'"
+        >
+          {{ activeSectionLabel }}
+        </span>
+      </div>
+    </header>
 
-    <!-- 2. Intro Section: Heading, Description, Standing Sample & Clean HTML Feature Showcase -->
-    <EcoclipIntroSection
-      :badge="introBadge"
-      :heading="introHeading"
-      :description="introDescription"
-      :side-image="sideImage"
-      :showcase-items="showcaseItems"
-    />
+    <!-- 1. Hero Banner with Category Breadcrumbs (Section 2) -->
+    <div
+      id="canvas-section-hero"
+      class="relative group/section transition-all duration-200 cursor-pointer"
+      :class="{
+        'outline outline-3 outline-blue-600 outline-offset-[-3px] ring-4 ring-blue-500/25 z-20': activeSectionId === 'hero',
+        'hover:outline hover:outline-2 hover:outline-dashed hover:outline-blue-500/90 hover:outline-offset-[-2px] hover:z-10': activeSectionId !== 'hero'
+      }"
+      @click="selectSection('hero', undefined, $event)"
+    >
+      <!-- Elementor Floating Handle -->
+      <div
+        class="absolute top-3 left-4 z-30 transition-all duration-150 flex items-center gap-1.5 px-3 py-1 rounded-md text-white text-[11px] font-bold shadow-md pointer-events-auto"
+        :class="activeSectionId === 'hero' ? 'bg-blue-600 ring-2 ring-white opacity-100 scale-105' : 'bg-blue-600/90 opacity-0 group-hover/section:opacity-100 hover:bg-blue-600'"
+        @click.stop="selectSection('hero', undefined, $event)"
+      >
+        <span class="w-1.5 h-1.5 rounded-full bg-white animate-pulse" v-if="activeSectionId === 'hero'"></span>
+        <Edit3 class="w-3.5 h-3.5" />
+        <span>Edit Hero Banner</span>
+        <span class="text-[9px] bg-black/25 px-1 py-0.5 rounded font-mono">#2</span>
+      </div>
 
-    <!-- 3. Technical Banner: Tagline & Gambar Teknis Modal Button -->
-    <EcoclipTechnicalBanner
+      <ProductHeroBanner
+        :title="title"
+        :category="categoryName"
+        :parent-category="parentCategory"
+        :parent-category-url="`/produk?kategori=${category?.slug || ''}`"
+        :bg-image="heroBgImage"
+      />
+    </div>
+
+    <!-- 2. Intro Section: Heading, Description & Visual (Section 3 & 4) -->
+    <div
+      id="canvas-section-intro"
+      class="relative group/section transition-all duration-200 cursor-pointer"
+      :class="{
+        'outline outline-3 outline-blue-600 outline-offset-[-3px] ring-4 ring-blue-500/25 z-20': activeSectionId === 'intro' || activeSectionId === 'showcase',
+        'hover:outline hover:outline-2 hover:outline-dashed hover:outline-blue-500/90 hover:outline-offset-[-2px] hover:z-10': activeSectionId !== 'intro' && activeSectionId !== 'showcase'
+      }"
+      @click="selectSection('intro', undefined, $event)"
+    >
+      <!-- Elementor Floating Handle -->
+      <div
+        class="absolute top-3 left-4 z-30 transition-all duration-150 flex items-center gap-1.5 px-3 py-1 rounded-md text-white text-[11px] font-bold shadow-md pointer-events-auto"
+        :class="(activeSectionId === 'intro' || activeSectionId === 'showcase') ? 'bg-blue-600 ring-2 ring-white opacity-100 scale-105' : 'bg-blue-600/90 opacity-0 group-hover/section:opacity-100 hover:bg-blue-600'"
+        @click.stop="selectSection('intro', undefined, $event)"
+      >
+        <span class="w-1.5 h-1.5 rounded-full bg-white animate-pulse" v-if="activeSectionId === 'intro'"></span>
+        <Edit3 class="w-3.5 h-3.5" />
+        <span>Edit Intro &amp; Visual Utama</span>
+        <span class="text-[9px] bg-black/25 px-1 py-0.5 rounded font-mono">#3</span>
+      </div>
+
+      <EcoclipIntroSection
+        :badge="introBadge"
+        :heading="introHeading"
+        :description="introDescription"
+        :side-image="sideImage"
+        :showcase-items="hasShowcase ? showcaseItems : []"
+      />
+    </div>
+
+    <!-- 3. Technical Banner: Tagline & Gambar Teknis Modal Button (Section 5) -->
+    <div
       v-if="hasTechnicalBanner"
-      :banner-bg="technicalBannerBg"
-      :banner-text="technicalBannerText"
-      @open-technical-drawing="openTechnicalDrawing"
-    />
+      id="canvas-section-tech_banner"
+      class="relative group/section transition-all duration-200 cursor-pointer"
+      :class="{
+        'outline outline-3 outline-blue-600 outline-offset-[-3px] ring-4 ring-blue-500/25 z-20': activeSectionId === 'tech_banner',
+        'hover:outline hover:outline-2 hover:outline-dashed hover:outline-blue-500/90 hover:outline-offset-[-2px] hover:z-10': activeSectionId !== 'tech_banner'
+      }"
+      @click="selectSection('tech_banner', undefined, $event)"
+    >
+      <div
+        class="absolute top-3 left-4 z-30 transition-all duration-150 flex items-center gap-1.5 px-3 py-1 rounded-md text-white text-[11px] font-bold shadow-md pointer-events-auto"
+        :class="activeSectionId === 'tech_banner' ? 'bg-blue-600 ring-2 ring-white opacity-100 scale-105' : 'bg-blue-600/90 opacity-0 group-hover/section:opacity-100 hover:bg-blue-600'"
+        @click.stop="selectSection('tech_banner', undefined, $event)"
+      >
+        <span class="w-1.5 h-1.5 rounded-full bg-white animate-pulse" v-if="activeSectionId === 'tech_banner'"></span>
+        <Edit3 class="w-3.5 h-3.5" />
+        <span>Edit Technical Banner &amp; Gambar Teknis</span>
+        <span class="text-[9px] bg-black/25 px-1 py-0.5 rounded font-mono">#5</span>
+      </div>
+
+      <EcoclipTechnicalBanner
+        :banner-bg="technicalBannerBg"
+        :banner-text="technicalBannerText"
+        @open-technical-drawing="openTechnicalDrawing"
+      />
+    </div>
 
     <!-- 4. Sticky Red Navigation Pill Bar -->
     <ProductStickyNav
@@ -238,70 +385,198 @@ onUnmounted(() => {
       <!-- Unified Specifications & Features Card Box matching live site (radial-gradient) -->
       <div
         v-if="hasSpecs || hasFeatures"
-        class="w-full rounded-3xl sm:rounded-[32px] border border-slate-200/70 p-6 sm:p-10 lg:p-14 shadow-xs transition-all"
+        class="w-full rounded-3xl sm:rounded-[32px] border border-slate-200/70 p-6 sm:p-10 lg:p-14 shadow-xs transition-all space-y-8"
         style="background: radial-gradient(ellipse at center, #FFFFFF 40%, #F0F0F0 100%);"
       >
-        <EcoclipSpecifications
+        <!-- Section 6: Spesifikasi, Metrik & 3D / Visual -->
+        <div
           v-if="hasSpecs"
-          :metrics="keyMetrics"
-          :spec-details="specDetails"
-          :model3d-url="model3dUrl"
-          :product-image="sideImage"
-          :swatches="colorSwatches"
-        />
+          id="canvas-section-specs"
+          class="relative group/section transition-all duration-200 cursor-pointer rounded-2xl p-2 sm:p-3"
+          :class="{
+            'outline outline-3 outline-blue-600 outline-offset-[-2px] ring-4 ring-blue-500/25 z-20': activeSectionId === 'specs',
+            'hover:outline hover:outline-2 hover:outline-dashed hover:outline-blue-500/90 hover:outline-offset-[-2px] hover:z-10': activeSectionId !== 'specs'
+          }"
+          @click="selectSection('specs', undefined, $event)"
+        >
+          <div
+            class="absolute top-2 left-4 z-30 transition-all duration-150 flex items-center gap-1.5 px-3 py-1 rounded-md text-white text-[11px] font-bold shadow-md pointer-events-auto"
+            :class="activeSectionId === 'specs' ? 'bg-blue-600 ring-2 ring-white opacity-100 scale-105' : 'bg-blue-600/90 opacity-0 group-hover/section:opacity-100 hover:bg-blue-600'"
+            @click.stop="selectSection('specs', undefined, $event)"
+          >
+            <span class="w-1.5 h-1.5 rounded-full bg-white animate-pulse" v-if="activeSectionId === 'specs'"></span>
+            <Edit3 class="w-3.5 h-3.5" />
+            <span>Edit Spesifikasi, Metrik &amp; Warna</span>
+            <span class="text-[9px] bg-black/25 px-1 py-0.5 rounded font-mono">#6</span>
+          </div>
 
-        <!-- Fitur & Keunggulan: Pure HTML Cards with Lucide Icons -->
-        <EcoclipFeatures
+          <EcoclipSpecifications
+            :metrics="keyMetrics"
+            :spec-details="specDetails"
+            :model3d-url="model3dUrl"
+            :product-image="sideImage"
+            :swatches="colorSwatches"
+          />
+        </div>
+
+        <!-- Section 7: Fitur & Keunggulan: Pure HTML Cards with Lucide Icons -->
+        <div
           v-if="hasFeatures"
-          :features="features"
+          id="canvas-section-features"
+          class="relative group/section transition-all duration-200 cursor-pointer rounded-2xl p-2 sm:p-3"
+          :class="{
+            'outline outline-3 outline-blue-600 outline-offset-[-2px] ring-4 ring-blue-500/25 z-20': activeSectionId === 'features',
+            'hover:outline hover:outline-2 hover:outline-dashed hover:outline-blue-500/90 hover:outline-offset-[-2px] hover:z-10': activeSectionId !== 'features'
+          }"
+          @click="selectSection('features', undefined, $event)"
+        >
+          <div
+            class="absolute top-2 left-4 z-30 transition-all duration-150 flex items-center gap-1.5 px-3 py-1 rounded-md text-white text-[11px] font-bold shadow-md pointer-events-auto"
+            :class="activeSectionId === 'features' ? 'bg-blue-600 ring-2 ring-white opacity-100 scale-105' : 'bg-blue-600/90 opacity-0 group-hover/section:opacity-100 hover:bg-blue-600'"
+            @click.stop="selectSection('features', undefined, $event)"
+          >
+            <span class="w-1.5 h-1.5 rounded-full bg-white animate-pulse" v-if="activeSectionId === 'features'"></span>
+            <Edit3 class="w-3.5 h-3.5" />
+            <span>Edit Fitur &amp; Keunggulan</span>
+            <span class="text-[9px] bg-black/25 px-1 py-0.5 rounded font-mono">#7</span>
+          </div>
+
+          <EcoclipFeatures
+            :features="features"
+          />
+        </div>
+      </div>
+
+      <!-- Section 8: Tipe: Ecoclip 690 & Ecoclip 1000 in Pure HTML Cards -->
+      <div
+        v-if="hasTypes"
+        id="canvas-section-variants"
+        class="relative group/section transition-all duration-200 cursor-pointer rounded-2xl p-2"
+        :class="{
+          'outline outline-3 outline-blue-600 outline-offset-[-2px] ring-4 ring-blue-500/25 z-20': activeSectionId === 'variants',
+          'hover:outline hover:outline-2 hover:outline-dashed hover:outline-blue-500/90 hover:outline-offset-[-2px] hover:z-10': activeSectionId !== 'variants'
+        }"
+        @click="selectSection('variants', undefined, $event)"
+      >
+        <div
+          class="absolute top-2 left-4 z-30 transition-all duration-150 flex items-center gap-1.5 px-3 py-1 rounded-md text-white text-[11px] font-bold shadow-md pointer-events-auto"
+          :class="activeSectionId === 'variants' ? 'bg-blue-600 ring-2 ring-white opacity-100 scale-105' : 'bg-blue-600/90 opacity-0 group-hover/section:opacity-100 hover:bg-blue-600'"
+          @click.stop="selectSection('variants', undefined, $event)"
+        >
+          <span class="w-1.5 h-1.5 rounded-full bg-white animate-pulse" v-if="activeSectionId === 'variants'"></span>
+          <Edit3 class="w-3.5 h-3.5" />
+          <span>Edit Pilihan Tipe / Profil</span>
+          <span class="text-[9px] bg-black/25 px-1 py-0.5 rounded font-mono">#8</span>
+        </div>
+
+        <EcoclipTypes
+          :types="typesList"
         />
       </div>
 
-      <!-- Tipe: Ecoclip 690 & Ecoclip 1000 in Pure HTML Cards -->
-      <EcoclipTypes
-        v-if="hasTypes"
-        :types="typesList"
-      />
-
-      <!-- Aksesoris & Penunjang: Pure HTML Cards with Clean Photos -->
-      <EcoclipAccessories
+      <!-- Section 9: Aksesoris & Penunjang: Pure HTML Cards with Clean Photos -->
+      <div
         v-if="hasAccessories"
-        :accessories="accessories"
-      />
-
-      <!-- Video Panduan Instalasi -->
-      <EcoclipInstallation
-        v-if="hasInstallation"
-        :video-url="installationVideoUrl"
-        :steps="installationSteps"
-      />
-
-      <!-- Download Dokumen & Brosur (Jika Tersedia) -->
-      <section v-if="p.brochure_pdf || p.spec_sheet_pdf" class="border-t border-slate-200 pt-10 text-center">
-        <h3 class="text-xl font-bold text-slate-900 mb-4">Unduh Dokumen Teknis</h3>
-        <div class="flex flex-wrap justify-center gap-4">
-          <a
-            v-if="p.brochure_pdf"
-            :href="p.brochure_pdf"
-            target="_blank"
-            class="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-bold text-white bg-red-600 hover:bg-red-700 shadow-md transition-all"
-          >
-            <span>📄 Download Brosur {{ title }} (PDF)</span>
-          </a>
-          <a
-            v-if="p.spec_sheet_pdf"
-            :href="p.spec_sheet_pdf"
-            target="_blank"
-            class="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-bold text-slate-800 bg-slate-100 hover:bg-slate-200 border border-slate-300 transition-all"
-          >
-            <span>📋 Download Lembar Spesifikasi Teknis</span>
-          </a>
+        id="canvas-section-accessories"
+        class="relative group/section transition-all duration-200 cursor-pointer rounded-2xl p-2"
+        :class="{
+          'outline outline-3 outline-blue-600 outline-offset-[-2px] ring-4 ring-blue-500/25 z-20': activeSectionId === 'accessories',
+          'hover:outline hover:outline-2 hover:outline-dashed hover:outline-blue-500/90 hover:outline-offset-[-2px] hover:z-10': activeSectionId !== 'accessories'
+        }"
+        @click="selectSection('accessories', undefined, $event)"
+      >
+        <div
+          class="absolute top-2 left-4 z-30 transition-all duration-150 flex items-center gap-1.5 px-3 py-1 rounded-md text-white text-[11px] font-bold shadow-md pointer-events-auto"
+          :class="activeSectionId === 'accessories' ? 'bg-blue-600 ring-2 ring-white opacity-100 scale-105' : 'bg-blue-600/90 opacity-0 group-hover/section:opacity-100 hover:bg-blue-600'"
+          @click.stop="selectSection('accessories', undefined, $event)"
+        >
+          <span class="w-1.5 h-1.5 rounded-full bg-white animate-pulse" v-if="activeSectionId === 'accessories'"></span>
+          <Edit3 class="w-3.5 h-3.5" />
+          <span>Edit Aksesoris Penunjang</span>
+          <span class="text-[9px] bg-black/25 px-1 py-0.5 rounded font-mono">#9</span>
         </div>
-      </section>
+
+        <EcoclipAccessories
+          :accessories="accessories"
+        />
+      </div>
+
+      <!-- Section 10: Video Panduan Instalasi -->
+      <div
+        v-if="hasInstallation"
+        id="canvas-section-video"
+        class="relative group/section transition-all duration-200 cursor-pointer rounded-2xl p-2"
+        :class="{
+          'outline outline-3 outline-blue-600 outline-offset-[-2px] ring-4 ring-blue-500/25 z-20': activeSectionId === 'video',
+          'hover:outline hover:outline-2 hover:outline-dashed hover:outline-blue-500/90 hover:outline-offset-[-2px] hover:z-10': activeSectionId !== 'video'
+        }"
+        @click="selectSection('video', undefined, $event)"
+      >
+        <div
+          class="absolute top-2 left-4 z-30 transition-all duration-150 flex items-center gap-1.5 px-3 py-1 rounded-md text-white text-[11px] font-bold shadow-md pointer-events-auto"
+          :class="activeSectionId === 'video' ? 'bg-blue-600 ring-2 ring-white opacity-100 scale-105' : 'bg-blue-600/90 opacity-0 group-hover/section:opacity-100 hover:bg-blue-600'"
+          @click.stop="selectSection('video', undefined, $event)"
+        >
+          <span class="w-1.5 h-1.5 rounded-full bg-white animate-pulse" v-if="activeSectionId === 'video'"></span>
+          <Edit3 class="w-3.5 h-3.5" />
+          <span>Edit Video &amp; Panduan Pemasangan</span>
+          <span class="text-[9px] bg-black/25 px-1 py-0.5 rounded font-mono">#10</span>
+        </div>
+
+        <EcoclipInstallation
+          :video-url="installationVideoUrl"
+          :steps="installationSteps"
+        />
+      </div>
+
+      <!-- Section 11: Download Dokumen & Brosur (Jika Tersedia) -->
+      <div
+        v-if="p.brochure_pdf || p.spec_sheet_pdf"
+        id="canvas-section-cta_seo"
+        class="relative group/section transition-all duration-200 cursor-pointer rounded-2xl p-4"
+        :class="{
+          'outline outline-3 outline-blue-600 outline-offset-[-2px] ring-4 ring-blue-500/25 z-20': activeSectionId === 'cta_seo',
+          'hover:outline hover:outline-2 hover:outline-dashed hover:outline-blue-500/90 hover:outline-offset-[-2px] hover:z-10': activeSectionId !== 'cta_seo'
+        }"
+        @click="selectSection('cta_seo', undefined, $event)"
+      >
+        <div
+          class="absolute top-2 left-4 z-30 transition-all duration-150 flex items-center gap-1.5 px-3 py-1 rounded-md text-white text-[11px] font-bold shadow-md pointer-events-auto"
+          :class="activeSectionId === 'cta_seo' ? 'bg-blue-600 ring-2 ring-white opacity-100 scale-105' : 'bg-blue-600/90 opacity-0 group-hover/section:opacity-100 hover:bg-blue-600'"
+          @click.stop="selectSection('cta_seo', undefined, $event)"
+        >
+          <span class="w-1.5 h-1.5 rounded-full bg-white animate-pulse" v-if="activeSectionId === 'cta_seo'"></span>
+          <Edit3 class="w-3.5 h-3.5" />
+          <span>Edit Dokumen Unduhan &amp; SEO</span>
+          <span class="text-[9px] bg-black/25 px-1 py-0.5 rounded font-mono">#11</span>
+        </div>
+
+        <section class="border-t border-slate-200 pt-8 text-center">
+          <h3 class="text-xl font-bold text-slate-900 mb-4">Unduh Dokumen Teknis</h3>
+          <div class="flex flex-wrap justify-center gap-4">
+            <a
+              v-if="p.brochure_pdf"
+              :href="p.brochure_pdf"
+              target="_blank"
+              class="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-bold text-white bg-red-600 hover:bg-red-700 shadow-md transition-all"
+            >
+              <span>📄 Download Brosur {{ title }} (PDF)</span>
+            </a>
+            <a
+              v-if="p.spec_sheet_pdf"
+              :href="p.spec_sheet_pdf"
+              target="_blank"
+              class="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-bold text-slate-800 bg-slate-100 hover:bg-slate-200 border border-slate-300 transition-all"
+            >
+              <span>📋 Download Lembar Spesifikasi Teknis</span>
+            </a>
+          </div>
+        </section>
+      </div>
     </main>
 
     <!-- 6. Prefooter Banner: Membangun Negeri Bersama KENCANA (Full-Width Edge-to-Edge) -->
-    <section class="w-full bg-[#C90000] overflow-hidden leading-none block">
+    <section class="w-full bg-[#C90000] overflow-hidden leading-none block mt-12">
       <img
         src="/assets/img/prefoot.png"
         alt="Membangun Negeri Bersama KENCANA"

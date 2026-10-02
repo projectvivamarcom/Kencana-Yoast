@@ -111,12 +111,28 @@ export function useProducts() {
   // ─── MODAL ──────────────────────────────
   function openCreate() {
     editingProduct.value = null
-    form.value = emptyForm()
+    const defaultCat = (selectedCategoryId.value
+      ? categories.value.find(c => c.id === selectedCategoryId.value)
+      : categories.value[0]) ?? null
+
+    const f = emptyForm()
+    if (defaultCat) {
+      f.product_category_id = defaultCat.id
+      f.fields = {
+        template_type: defaultCat.template_type
+      }
+    }
+    form.value = f
     isModalOpen.value = true
   }
 
   function openEdit(product: Product) {
     editingProduct.value = product
+    const cat = categories.value.find(c => c.id === product.product_category_id)
+    const existingFields = { ...(product.fields ?? {}) }
+    if (!existingFields.template_type && cat?.template_type) {
+      existingFields.template_type = cat.template_type
+    }
     form.value = {
       product_category_id: product.product_category_id,
       name: product.name,
@@ -125,7 +141,7 @@ export function useProducts() {
       description: product.description ?? '',
       hero_image: product.hero_image ?? '',
       thumbnail: product.thumbnail ?? '',
-      fields: product.fields ?? {},
+      fields: existingFields,
       brochure_pdf: product.brochure_pdf ?? '',
       spec_sheet_pdf: product.spec_sheet_pdf ?? '',
       seo_title: product.seo_title ?? '',
