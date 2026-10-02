@@ -196,13 +196,13 @@ export const useNokCroppingProduct = () => {
     parentCategoryUrl: '/produk-struktural-2',
     subCategory: 'Aksesoris',
     subCategoryUrl: '/sub-produk-roofing-wailling-aksesoris',
-    heroBgImage: '/assets/img/produk/hero-banner.webp',
+    heroBgImage: '/assets/roofing-walling/aksesoris/hero/hero-nok-cropping.webp',
     introBadge: 'KENCANA Roof Accessory System',
     introHeading: 'Nok Cropping Penutup Puncak Atap Presisi Anti Bocor Berstandar SNI',
     introDescription:
       'Nok Cropping KENCANA adalah aksesori utama pada sistem penutup atap yang berfungsi menutup celah di puncak bubungan atap. Dibuat dengan profil lekukan cropping yang pas untuk lembaran atap bergelombang, nok ini melindungi bangunan secara maksimal dari tempias air hujan, debu jalanan, serta gangguan hewan kecil. Diproduksi dari baja lapis Zinium bersertifikasi SNI 4096:2007 yang tahan korosi puluhan tahun.',
     sideImage: '/assets/roofing-walling/aksesoris/nok-cropping.png',
-    technicalBannerBg: '/assets/img/produk/hero-banner.webp',
+    technicalBannerBg: '/assets/roofing-walling/aksesoris/hero/hero-nok-cropping.webp',
     technicalBannerText:
       'Menutup celah di puncak atap secara presisi, melindungi bangunan dari debu, air hujan, dan hewan kecil.',
     technicalDrawingImage: '/assets/roofing-walling/aksesoris/spek-nok-cropping.png',

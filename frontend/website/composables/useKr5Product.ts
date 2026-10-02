@@ -213,13 +213,13 @@ export const useKr5Product = () => {
     parentCategoryUrl: '/produk',
     subCategory: 'Atap',
     subCategoryUrl: '/produk-roofing-wailling-atap',
-    heroBgImage: '/assets/img/produk/hero-banner.webp',
+    heroBgImage: '/assets/roofing-walling/atap/hero/hero-kr5.png',
     introBadge: 'KENCANA Flagship Series',
     introHeading: 'Solusi Atap 5 Gelombang Terpopuler dengan Alur Pengaman Anti Bocor Teruji',
     introDescription:
       'Atap KR-5 (750) hadir sebagai solusi atap baja ringan tahan karat dengan profil 5 gelombang trapesium simetris dan bidang antargelombang yang lebar untuk menyalurkan air hujan secara terarah. Dilengkapi sistem alur pengaman overlapping untuk mencegah kebocoran.',
     sideImage: '/assets/roofing-walling/atap/kr5.png',
-    technicalBannerBg: '/assets/img/produk/hero-banner.webp',
+    technicalBannerBg: '/assets/roofing-walling/atap/hero/hero-kr5.png',
     technicalBannerText:
       'KR5 juga dilengkapi dengan alur pengaman yang fungsinya mencegah kebocoran pada pemakaian atap.',
     technicalDrawingImage: '/assets/roofing-walling/atap/spesifikasi-4-scaled.png',

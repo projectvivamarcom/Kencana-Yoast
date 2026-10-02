@@ -213,13 +213,13 @@ export const useGelombangBulatProduct = () => {
     parentCategoryUrl: '/produk',
     subCategory: 'Atap',
     subCategoryUrl: '/produk-roofing-wailling-atap',
-    heroBgImage: '/assets/img/produk/hero-banner.webp',
+    heroBgImage: '/assets/roofing-walling/atap/hero/hero-gelombang-bulat.webp',
     introBadge: 'KENCANA Sinusoidal Curve Series',
     introHeading: 'Desain Gelombang Bulat Timeless dengan Kekuatan Ekstra & Pembuangan Air Efisien',
     introDescription:
       'Gelombang atap dengan bentuk bulat memiliki desain yang terkesan luwes dan tidak kaku seperti profil trapesium biasa, sangat ideal untuk desain bangunan yang mengutamakan nilai estetika. Desain kurva sinusoidal memiliki ketahanan lentur prima dan kemampuan penyaluran air hujan yang sangat efisien.',
     sideImage: '/assets/roofing-walling/atap/gelombang-bulat.png',
-    technicalBannerBg: '/assets/img/produk/hero-banner.webp',
+    technicalBannerBg: '/assets/roofing-walling/atap/hero/hero-gelombang-bulat.webp',
     technicalBannerText:
       'Design gelombang bulat memiliki tambahan kekuatan dan pembuangan air yang lebih efisien.',
     technicalDrawingImage: '/assets/roofing-walling/atap/spesifikasi-4-2-scaled.png',

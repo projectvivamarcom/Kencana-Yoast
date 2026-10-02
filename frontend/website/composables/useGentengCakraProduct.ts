@@ -209,13 +209,13 @@ export const useGentengCakraProduct = () => {
     parentCategoryUrl: '/produk',
     subCategory: 'Genteng',
     subCategoryUrl: '/sub-produk-roofing-wailling-genteng',
-    heroBgImage: '/assets/img/produk/hero-banner.webp',
+    heroBgImage: '/assets/roofing-walling/genteng/hero/hero-cakra.webp',
     introBadge: 'KENCANA High-Capacity Metal Roof',
     introHeading: 'Genteng Metal Profil Multi-Gelombang Kuat Berdaya Tampung Air Hujan Maksimal',
     introDescription:
       'Genteng Cakra KENCANA merupakan genteng metal inovatif dengan profil multi-gelombang lengkung simetris yang kokoh. Dirancang khusus untuk iklim tropis dengan curah hujan tinggi, gelombang genteng Cakra mampu mengalirkan volume air besar dengan lancar tanpa risiko tampias. Tersedia dalam pilihan finishing berpasir alami (rocky) peredam bising serta pilihan warna color coated berkualitas prima.',
     sideImage: '/assets/roofing-walling/genteng/genteng-cakra.png',
-    technicalBannerBg: '/assets/img/produk/hero-banner.webp',
+    technicalBannerBg: '/assets/roofing-walling/genteng/hero/hero-cakra.webp',
     technicalBannerText:
       'Memiliki banyak gelombang simetris, membuat Genteng Cakra KENCANA kokoh menampung debit air hujan deras dan aman dari kebocoran.',
     technicalDrawingImage: '/assets/img/detil-produk-genteng-cakra.webp',

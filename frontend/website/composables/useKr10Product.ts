@@ -213,13 +213,13 @@ export const useKr10Product = () => {
     parentCategoryUrl: '/produk',
     subCategory: 'Atap',
     subCategoryUrl: '/produk-roofing-wailling-atap',
-    heroBgImage: '/assets/img/produk/hero-banner.webp',
+    heroBgImage: '/assets/roofing-walling/atap/hero/hero-kr10.png',
     introBadge: 'KENCANA Multi-Rib Series',
     introHeading: 'Solusi Atap 10 Gelombang Simetris untuk Bangunan Bentangan Lebar & Sudut Landai',
     introDescription:
       'Atap 10 gelombang (KR10) ini sesuai untuk bangunan dengan bentangan lebar dan sudut kemiringan landai. Atap KR9, KR10, dan KR12 dapat dipesan sesuai kebutuhan ukuran proyek sehingga lebih hemat material dan cepat dalam pemasangan. Dilengkapi alur pengaman yang menjadikan produk ini aman dari kebocoran.',
     sideImage: '/assets/roofing-walling/atap/kr10.png',
-    technicalBannerBg: '/assets/img/produk/hero-banner.webp',
+    technicalBannerBg: '/assets/roofing-walling/atap/hero/hero-kr10.png',
     technicalBannerText:
       'Atap 10 gelombang (KR10) ini sesuai untuk bangunan dengan bentangan lebar dan landai, dilengkapi alur pengaman anti kebocoran.',
     technicalDrawingImage: '/assets/roofing-walling/atap/spek-kr9-kr10-kr12.png',

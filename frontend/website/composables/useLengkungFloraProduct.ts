@@ -215,13 +215,13 @@ export const useLengkungFloraProduct = () => {
     parentCategoryUrl: '/produk',
     subCategory: 'Atap',
     subCategoryUrl: '/produk-roofing-wailling-atap',
-    heroBgImage: '/assets/img/produk/hero-banner.webp',
+    heroBgImage: '/assets/roofing-walling/atap/hero/hero-lengkung-flora.webp',
     introBadge: 'KENCANA Ornamental Flora Series',
     introHeading: 'Atap Kanopi dengan Bentuk Profil Bunga yang Menjadikan Fasad Lebih Elegan',
     introDescription:
       'Atap Lengkung Flora hadir sebagai solusi atap baja ringan dengan profil berbentuk motif bunga artistik yang menciptakan tampilan elegan, asri, dan modern. Sangat ideal untuk kanopi carport hunian dan paviliun bernilai estetika tinggi.',
     sideImage: '/assets/roofing-walling/atap/lengkung-flora.png',
-    technicalBannerBg: '/assets/img/produk/hero-banner.webp',
+    technicalBannerBg: '/assets/roofing-walling/atap/hero/hero-lengkung-flora.webp',
     technicalBannerText:
       'Atap kanopi dengan bentuk profil bunga yang menjadikan atap kanopi lebih elegan dan modern.',
     technicalDrawingImage: '/assets/roofing-walling/atap/spesifikasi-4-scaled.png',

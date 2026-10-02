@@ -188,13 +188,13 @@ export const useTurbinVentilatorProduct = () => {
     parentCategoryUrl: '/produk-struktural-2',
     subCategory: 'Aksesoris',
     subCategoryUrl: '/sub-produk-roofing-wailling-aksesoris',
-    heroBgImage: '/assets/img/produk/hero-banner.webp',
+    heroBgImage: '/assets/roofing-walling/aksesoris/hero/hero-turbin-ventilator.webp',
     introBadge: 'KENCANA Natural Roof Ventilation',
     introHeading: 'Turbin Ventilator Solusi Sirkulasi Udara Alami Bebas Biaya Listrik 24 Jam',
     introDescription:
       'Turbin Ventilator KENCANA hadir sebagai solusi ventilasi alami yang efisien dan ekonomis untuk meningkatkan sirkulasi udara pada bangunan seperti pabrik, gudang, dan ruang produksi. Dirancang khusus untuk mengeluarkan udara panas dan pengap tanpa memerlukan energi listrik, produk ini menawarkan kinerja hemat energi yang sekaligus ramah lingkungan. Bebas perawatan dan tahan karat sepanjang masa.',
     sideImage: '/assets/roofing-walling/aksesoris/turbin-ventilator.png',
-    technicalBannerBg: '/assets/img/produk/hero-banner.webp',
+    technicalBannerBg: '/assets/roofing-walling/aksesoris/hero/hero-turbin-ventilator.webp',
     technicalBannerText:
       'Solusi ventilasi yang efisien dan ekonomis untuk meningkatkan sirkulasi udara pada bangunan tanpa energi listrik.',
     technicalDrawingImage: '/assets/roofing-walling/aksesoris/spek-turbin-ventilator.png',

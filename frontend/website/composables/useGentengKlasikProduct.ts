@@ -209,13 +209,13 @@ export const useGentengKlasikProduct = () => {
     parentCategoryUrl: '/produk',
     subCategory: 'Genteng',
     subCategoryUrl: '/sub-produk-roofing-wailling-genteng',
-    heroBgImage: '/assets/img/produk/hero-banner.webp',
+    heroBgImage: '/assets/roofing-walling/genteng/hero/hero-klasik.webp',
     introBadge: 'KENCANA Classic Metal Roof',
     introHeading: 'Genteng Metal Profil Klasik Elegan, Sangat Ringan & Andal untuk Iklim Tropis',
     introDescription:
       'Genteng Klasik KENCANA adalah genteng metal berkualitas tinggi dengan profil gelombang tradisional yang elegan dan tak lekang oleh waktu. Dibuat dari baja lapis Zinium bersertifikasi SNI 4096:2007, genteng ini memiliki bobot hanya 1/10 dari genteng beton konvensional, menjadikannya pilihan paling aman untuk wilayah rawan gempa dan kawasan bertanah gambut. Dilengkapi alur kapiler anti-bocor serta daya tahan terhadap karat, rayap, dan cuaca ekstrem.',
     sideImage: '/assets/roofing-walling/genteng/genteng-klasik.png',
-    technicalBannerBg: '/assets/img/produk/hero-banner.webp',
+    technicalBannerBg: '/assets/roofing-walling/genteng/hero/hero-klasik.webp',
     technicalBannerText:
       'Genteng metal klasik ini sangat cocok digunakan di daerah rawan gempa atau tanah gambut dengan bobot ringan hanya 1/10 genteng beton.',
     technicalDrawingImage: '/assets/img/detil-produk-genteng-klasik.webp',

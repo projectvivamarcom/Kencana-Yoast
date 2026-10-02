@@ -196,13 +196,13 @@ export const useNokGentengProduct = () => {
     parentCategoryUrl: '/produk-struktural-2',
     subCategory: 'Aksesoris',
     subCategoryUrl: '/sub-produk-roofing-wailling-aksesoris',
-    heroBgImage: '/assets/img/produk/hero-banner.webp',
+    heroBgImage: '/assets/roofing-walling/aksesoris/hero/hero-nok-genteng.jpg',
     introBadge: 'KENCANA Roof Accessory System',
     introHeading: 'Nok Genteng Metal Penutup Puncak Bubungan Rapi, Presisi & Kedap Air',
     introDescription:
       'Nok Genteng KENCANA adalah aksesori utama pada sistem penutup atap yang berfungsi menutup celah di puncak atap dan jurai luar genteng metal. Didesain secara presisi mengikuti geometri atap genteng metal Kencana, nok ini melindungi bangunan dari tempias air hujan, debu, dan hewan kecil. Terbuat dari baja lapis Zinium bersertifikasi SNI 4096:2007 yang tahan karat puluhan tahun.',
     sideImage: '/assets/roofing-walling/aksesoris/nok-genteng.png',
-    technicalBannerBg: '/assets/img/produk/hero-banner.webp',
+    technicalBannerBg: '/assets/roofing-walling/aksesoris/hero/hero-nok-genteng.jpg',
     technicalBannerText:
       'Menutup celah di puncak atap, melindungi bangunan dari debu, air hujan, dan hewan kecil.',
     technicalDrawingImage: '/assets/roofing-walling/aksesoris/spek-nok-genteng.png',

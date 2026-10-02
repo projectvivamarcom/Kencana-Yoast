@@ -184,13 +184,13 @@ export const useNokSpcProduct = () => {
     parentCategoryUrl: '/produk-struktural-2',
     subCategory: 'Aksesoris',
     subCategoryUrl: '/produk-struktural-atap',
-    heroBgImage: '/assets/img/produk/hero-banner.webp',
+    heroBgImage: '/assets/roofing-walling/aksesoris/hero/hero-nok-spc.webp',
     introBadge: 'KENCANA Roof Accessory System',
     introHeading: 'Nok SPC (Special Profile Cap) Penutup Puncak Atap Tegas & Ekstra Kuat',
     introDescription:
       'Nok SPC KENCANA adalah aksesori utama pada sistem penutup atap yang berfungsi menutup celah di puncak atap, melindungi bangunan dari debu, air hujan, dan hewan kecil. Memiliki profil tekukan trapesium khusus (Special Profile Cap) dengan lebar 385 mm dan tinggi 105 mm, nok ini memberikan kekakuan mekanis tinggi serta tampilan atap modern dan kokoh. Diproduksi dari baja lapis Zinium bersertifikasi SNI 4096:2007 yang tahan korosi puluhan tahun.',
     sideImage: '/assets/roofing-walling/aksesoris/nok-spc.png',
-    technicalBannerBg: '/assets/img/produk/hero-banner.webp',
+    technicalBannerBg: '/assets/roofing-walling/aksesoris/hero/hero-nok-spc.webp',
     technicalBannerText:
       'Menutup celah di puncak atap, melindungi bangunan dari debu, air hujan, dan hewan kecil.',
     technicalDrawingImage: '/assets/roofing-walling/aksesoris/spek-nok-spc.png',

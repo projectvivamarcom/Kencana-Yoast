@@ -243,13 +243,13 @@ export const useEcospanProduct = () => {
     parentCategoryUrl: '/produk',
     subCategory: 'Atap',
     subCategoryUrl: '/produk-roofing-wailling-atap',
-    heroBgImage: '/assets/img/produk/hero-banner.webp',
+    heroBgImage: '/assets/roofing-walling/atap/hero/hero-ecospan.png',
     introBadge: 'KENCANA Wide Span Rib Series',
     introHeading: 'Solusi Atap Bentang Lebar dengan Alur Pengaman Kapiler Anti-Bocor & Fleksibilitas Lengkung',
     introDescription:
       'Ecospan hadir sebagai jawaban atap baja ringan trapesium modern untuk bangunan berbidang luas dan sudut kemiringan landai. Didesain dengan pilihan lebar efektif 750 mm dan 1000 mm, Ecospan mempercepat waktu pemasangan dan menghemat rangka gording. Dilengkapi alur pengaman anti bocor kapiler serta kemampuan khusus dibentuk melengkung (crimp curved), menjadikannya pilihan ideal untuk pabrik, gudang logistik, gedung serbaguna, hingga kanopi modern.',
     sideImage: '/assets/roofing-walling/atap/ecospan.png',
-    technicalBannerBg: '/assets/img/produk/hero-banner.webp',
+    technicalBannerBg: '/assets/roofing-walling/atap/hero/hero-ecospan.png',
     technicalBannerText:
       'Alur pengaman anti bocor serta sistem pengunci overlapping yang presisi untuk perlindungan maksimal bangunan bentang luas.',
     technicalDrawingImage: '/assets/roofing-walling/atap/spesifikasi-ecospan-scaled.png',

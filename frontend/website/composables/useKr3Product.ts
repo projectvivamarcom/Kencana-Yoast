@@ -213,13 +213,13 @@ export const useKr3Product = () => {
     parentCategoryUrl: '/produk',
     subCategory: 'Atap',
     subCategoryUrl: '/produk-roofing-wailling-atap',
-    heroBgImage: '/assets/img/produk/hero-banner.webp',
+    heroBgImage: '/assets/roofing-walling/atap/hero/hero-kr3.webp',
     introBadge: 'KENCANA Deep Rib Series',
     introHeading: 'Tinggi Gelombang 30 mm dengan Kapasitas Debit Air Sangat Besar & Rusuk Penguat Tengah',
     introDescription:
       'Memiliki tinggi gelombang 30 mm dengan 3 rusuk utama membuat KR-3 memiliki daya tampung air limpasan yang sangat lega. Dilengkapi profil garis penguat pada bagian tengah bidang bawah gelombang sehingga struktur atap jauh lebih kaku dan tahan lendut. Alur pengaman pada bagian overlapping mencegah kebocoran air secara optimal.',
     sideImage: '/assets/roofing-walling/atap/kr3.png',
-    technicalBannerBg: '/assets/img/produk/hero-banner.webp',
+    technicalBannerBg: '/assets/roofing-walling/atap/hero/hero-kr3.webp',
     technicalBannerText:
       'Memiliki profil garis pada bagian tengah sehingga membuat profil atap ini lebih kuat dan aman dari limpasan debit air hujan deras.',
     technicalDrawingImage: '/assets/roofing-walling/atap/spesifikasi-2-2-scaled.png',

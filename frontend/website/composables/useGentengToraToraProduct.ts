@@ -209,13 +209,13 @@ export const useGentengToraToraProduct = () => {
     parentCategoryUrl: '/produk',
     subCategory: 'Genteng',
     subCategoryUrl: '/sub-produk-roofing-wailling-genteng',
-    heroBgImage: '/assets/img/produk/hero-banner.webp',
+    heroBgImage: '/assets/roofing-walling/genteng/hero/hero-tora-tora.webp',
     introBadge: 'KENCANA Deep Wave High-Capacity Metal Roof',
     introHeading: 'Genteng Metal Cekungan Ekstra Besar, Aliran Air Maksimal & Kuncian Anti-Badai',
     introDescription:
       'Genteng Tora-tora KENCANA dirancang khusus dengan profil cekungan gelombang ekstra besar setinggi 25 mm yang memberikan kapasitas debit aliran air hujan tertinggi di kelasnya. Desain lekukan yang kokoh dan aerodinamis dipadu dengan sistem kuncian overlap mekanis rapat mencegah kebocoran akibat daya kapiler dan terpaan angin badai tropis. Dibuat dari baja lapis Zinium bersertifikasi SNI 4096:2007 yang tahan korosi dan tahan lama.',
     sideImage: '/assets/roofing-walling/genteng/genteng-toratora.png',
-    technicalBannerBg: '/assets/img/produk/hero-banner.webp',
+    technicalBannerBg: '/assets/roofing-walling/genteng/hero/hero-tora-tora.webp',
     technicalBannerText:
       'Memiliki profil dengan cekungan lebih besar membuatnya mampu menampung lebih banyak air dengan alur kapiler overlapping yang aman dari kebocoran.',
     technicalDrawingImage: '/assets/img/detil-produk-genteng-tora-tora.webp',

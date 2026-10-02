@@ -196,13 +196,13 @@ export const useNokAtapStandartProduct = () => {
     parentCategoryUrl: '/produk-struktural-2',
     subCategory: 'Aksesoris',
     subCategoryUrl: '/sub-produk-roofing-wailling-aksesoris',
-    heroBgImage: '/assets/img/produk/hero-banner.webp',
+    heroBgImage: '/assets/roofing-walling/aksesoris/hero/hero-nok-standart.webp',
     introBadge: 'KENCANA Roof Accessory System',
     introHeading: 'Nok Standar Segitiga Universal Penutup Puncak Atap Andal & Kedap Air',
     introDescription:
       'Nok Standar KENCANA adalah aksesori utama pada sistem penutup atap yang berfungsi menutup celah di puncak atap, melindungi bangunan dari debu, air hujan, dan hewan kecil. Memiliki bentang sayap lebar 350 mm dengan sudut segitiga universal, nok ini sangat fleksibel dipasang pada berbagai tingkat kemiringan atap spandek. Diproduksi dari baja lapis Zinium bersertifikasi SNI 4096:2007 yang tahan korosi puluhan tahun.',
     sideImage: '/assets/roofing-walling/aksesoris/nok-standar-segitiga.png',
-    technicalBannerBg: '/assets/img/produk/hero-banner.webp',
+    technicalBannerBg: '/assets/roofing-walling/aksesoris/hero/hero-nok-standart.webp',
     technicalBannerText:
       'Menutup celah di puncak atap, melindungi bangunan dari debu, air hujan, dan hewan kecil.',
     technicalDrawingImage: '/assets/roofing-walling/aksesoris/spek-nok-standar.png',

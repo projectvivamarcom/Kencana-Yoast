@@ -223,13 +223,13 @@ export const useAtapLengkungProduct = () => {
     parentCategoryUrl: '/produk-roofing-wailling-2',
     subCategory: 'Atap',
     subCategoryUrl: '/produk-roofing-wailling-atap',
-    heroBgImage: '/assets/img/produk/hero-banner.webp',
+    heroBgImage: '/assets/roofing-walling/atap/hero/hero-atap-lengkung.webp',
     introBadge: 'KENCANA Crimp Curve Series',
     introHeading: 'Model Atap Lengkung Presisi dengan Alur Pengaman Anti Bocor Teruji',
     introDescription:
       'Model atap yang bisa dilengkung, menyesuaikan dengan bentuk atap atau kanopi melengkung. Dilengkapi alur pengaman sehingga aman dari kebocoran saat dipasang walaupun produk sudah dilengkungkan secara crimping di pabrik.',
     sideImage: '/assets/roofing-walling/atap/atap-lengkung.png',
-    technicalBannerBg: '/assets/img/produk/hero-banner.webp',
+    technicalBannerBg: '/assets/roofing-walling/atap/hero/hero-atap-lengkung.webp',
     technicalBannerText:
       'Memiliki alur pengaman sehingga aman dari kebocoran saat dipasang walaupun produk sudah dilengkung.',
     technicalDrawingImage: '/assets/roofing-walling/atap/spesifikasi-ecospan-scaled.png',

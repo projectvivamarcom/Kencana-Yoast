@@ -212,13 +212,13 @@ export const useGentengRockyProduct = () => {
     parentCategoryUrl: '/produk',
     subCategory: 'Genteng',
     subCategoryUrl: '/sub-produk-roofing-wailling-genteng',
-    heroBgImage: '/assets/img/produk/hero-banner.webp',
+    heroBgImage: '/assets/roofing-walling/genteng/hero/hero-rocky.webp',
     introBadge: 'KENCANA Stone Granule Metal Roof',
     introHeading: 'Genteng Metal Berpasir Alami Penahan Panas & Peredam Bising Hujan Tropis',
     introDescription:
       'Genteng Rocky KENCANA merupakan perpaduan antara genteng metal berbahan dasar baja lapis Zinium berkualitas tinggi dengan finishing taburan pasir batu alam alami. Lapisan pasir ini secara aktif meredam suara gemuruh hujan deras tropis dan memantulkan radiasi panas matahari, menciptakan ruangan yang lebih sejuk dan hening. Dilengkapi alur kapiler ganda pada overlapping untuk menjamin atap bebas rembesan dan tidak bocor.',
     sideImage: '/assets/roofing-walling/genteng/genteng-rocky.png',
-    technicalBannerBg: '/assets/img/produk/hero-banner.webp',
+    technicalBannerBg: '/assets/roofing-walling/genteng/hero/hero-rocky.webp',
     technicalBannerText:
       'Perpaduan genteng metal dan taburan pasir batu alam BjLAS berkualitas dengan alur kapiler overlapping menjadikan Genteng Rocky aman dari kebocoran.',
     technicalDrawingImage: '/assets/img/spesifikasi-genteng-rocky-2.png',

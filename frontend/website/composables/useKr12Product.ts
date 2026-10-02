@@ -213,13 +213,13 @@ export const useKr12Product = () => {
     parentCategoryUrl: '/produk',
     subCategory: 'Atap',
     subCategoryUrl: '/produk-roofing-wailling-atap',
-    heroBgImage: '/assets/img/produk/hero-banner.webp',
+    heroBgImage: '/assets/roofing-walling/atap/hero/hero-kr12.png',
     introBadge: 'KENCANA Multi-Rib Series',
     introHeading: 'Solusi Atap 12 Gelombang Ekstra Lebar 930 mm untuk Efisiensi Maksimal',
     introDescription:
       'Atap KR-12 (930) hadir sebagai solusi atap baja ringan tahan karat dengan profil 12 gelombang ekstra lebar yang mengoptimalkan penyaluran air hujan melalui lebih banyak jalur aliran. Dilengkapi sistem alur pengaman overlapping untuk mencegah kebocoran.',
     sideImage: '/assets/roofing-walling/atap/kr12.png',
-    technicalBannerBg: '/assets/img/produk/hero-banner.webp',
+    technicalBannerBg: '/assets/roofing-walling/atap/hero/hero-kr12.png',
     technicalBannerText:
       'Dilengkapi pula dengan alur pengaman, menjadikan produk ini aman dari kebocoran.',
     technicalDrawingImage: '/assets/roofing-walling/atap/spek-kr9-kr10-kr12.png',

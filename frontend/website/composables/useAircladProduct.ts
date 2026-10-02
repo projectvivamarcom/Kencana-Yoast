@@ -201,13 +201,13 @@ export const useAircladProduct = () => {
     parentCategoryUrl: '/produk',
     subCategory: 'Atap',
     subCategoryUrl: '/produk-roofing-wailling-atap',
-    heroBgImage: '/assets/img/produk/hero-banner.webp',
+    heroBgImage: '/assets/roofing-walling/atap/hero/hero-airclad.webp',
     introBadge: 'KENCANA Architectural Cladding Series',
     introHeading: 'Dinding Metal Ventilasi Airclad Pelindung Fasad Bangunan & Sirkulasi Alami',
     introDescription:
       'Airclad berfungsi sebagai lapisan pelindung dinding bangunan dari berbagai elemen eksternal seperti cuaca buruk (hujan, panas, angin), polusi, dan kerusakan fisik. Mampu mengubah tampilan bangunan secara keseluruhan dan memberikan nilai estetika yang tinggi pada fasad modern.',
     sideImage: '/assets/roofing-walling/atap/airclad.png',
-    technicalBannerBg: '/assets/img/produk/hero-banner.webp',
+    technicalBannerBg: '/assets/roofing-walling/atap/hero/hero-airclad.webp',
     technicalBannerText:
       'Melindungi dinding dari kerusakan, Airclad dapat mengurangi kebutuhan perbaikan dan perawatan rutin pada eksterior bangunan.',
     technicalDrawingImage: '/assets/roofing-walling/atap/spek-airclad.png',
