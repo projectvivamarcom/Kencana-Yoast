@@ -1,30 +1,67 @@
 <script setup lang="ts">
+import { ref, computed } from 'vue'
 import { ChevronRight } from 'lucide-vue-next'
+// Gambar ada di frontend/website/assets/img (bukan public), jadi harus di-import
+// supaya diproses Vite/Nuxt dan mendapat URL yang valid.
+import springBgDefault from '~/assets/img/SPRING.jpg'
 
-withDefaults(
+const props = withDefaults(
   defineProps<{
-    bannerBg?: string
+    bannerBg?: string // opsional; kalau kosong atau gagal dimuat, pakai SPRING.jpg dari assets
     bannerText?: string
+    /** CSS object-position untuk gambar, contoh: 'center top', '50% 30%', 'center bottom' */
+    bgPosition?: string
   }>(),
   {
-    bannerBg: '/assets/img/banner-tek.png',
-    bannerText:
-      'Dengan spring clip, Anda bisa memasang plastik UV dengan rapi dan kuat, dengan metode penjepitan yang dihasilkan oleh bantuan spring clip.'
+    bannerBg: undefined,
+    bannerText: undefined,
+    bgPosition: 'center top'
   }
 )
 
 defineEmits<{
   (e: 'open-technical-drawing'): void
 }>()
+
+const customFailed = ref(false)
+const imgFailed = ref(false)
+
+// Pakai gambar dari prop dulu; kalau gagal, pakai SPRING.jpg dari assets
+const bgSrc = computed(() =>
+  props.bannerBg && !customFailed.value ? props.bannerBg : springBgDefault
+)
+
+const onImgError = () => {
+  if (props.bannerBg && !customFailed.value) {
+    console.warn('[GreenhouseTechnicalBanner] banner-bg gagal dimuat, pakai SPRING.jpg:', props.bannerBg)
+    customFailed.value = true
+    return
+  }
+  imgFailed.value = true
+  console.warn('[GreenhouseTechnicalBanner] SPRING.jpg juga gagal dimuat:', springBgDefault)
+}
 </script>
 
 <template>
   <section
-    class="relative w-full min-h-[300px] sm:min-h-[380px] md:min-h-[460px] lg:min-h-[520px] bg-cover bg-center flex items-center overflow-hidden border-y border-slate-200"
-    :style="{ backgroundImage: `url('${bannerBg}')`, backgroundColor: '#1e293b' }"
+    class="relative w-full min-h-[300px] sm:min-h-[380px] md:min-h-[460px] lg:min-h-[520px] flex items-center overflow-hidden border-y border-slate-200 bg-slate-800"
   >
-    <!-- Dark gradient overlay for text readability -->
-    <div class="absolute inset-0 bg-black/50 sm:bg-black/40 backdrop-blur-[0.5px]"></div>
+    <!-- Background image -->
+    <img
+      v-if="!imgFailed"
+      :key="bgSrc"
+      :src="bgSrc"
+      alt=""
+      aria-hidden="true"
+      class="absolute inset-0 w-full h-full object-cover"
+      :style="{ objectPosition: bgPosition }"
+      loading="lazy"
+      decoding="async"
+      @error="onImgError"
+    />
+
+    <!-- Overlay gradasi: gelap di kiri (area teks), hampir transparan di kanan -->
+    <div class="absolute inset-0 bg-gradient-to-r from-black/65 via-black/25 to-transparent"></div>
 
     <div class="relative z-10 w-full max-w-[1246px] mx-auto px-4 sm:px-6 lg:px-12 py-12 flex flex-col items-start justify-center gap-6">
       <!-- Tagline / Statement -->
@@ -40,9 +77,9 @@ defineEmits<{
       <div>
         <button
           type="button"
-          @click="$emit('open-technical-drawing')"
           class="inline-flex items-center gap-2.5 px-5 py-2.5 sm:px-6 sm:py-3 rounded-full text-xs sm:text-sm font-bold text-[#696969] bg-white hover:bg-slate-50 active:bg-slate-100 shadow-md hover:shadow-xl transform hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 cursor-pointer focus:outline-none focus:ring-4 focus:ring-white/40"
           aria-label="Buka Gambar Teknis Spring Clip"
+          @click="$emit('open-technical-drawing')"
         >
           <span>Gambar Teknis</span>
           <div class="flex items-center text-[#696969]">
