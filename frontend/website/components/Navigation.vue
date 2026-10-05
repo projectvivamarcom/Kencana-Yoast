@@ -13,8 +13,11 @@ import {
   Sparkles
 } from 'lucide-vue-next'
 import { useMemberAuth } from '~/composables/useMemberAuth'
+import { useI18n } from '~/composables/useI18n'
+import LanguageSwitcher from '~/components/LanguageSwitcher.vue'
 
 const route = useRoute()
+const { t, locale } = useI18n()
 const isScrolled = ref(false)
 const isMobileMenuOpen = ref(false)
 const isSearchOpen = ref(false)
@@ -55,73 +58,73 @@ const toggleDropdown = (name: string) => {
   activeDropdown.value = activeDropdown.value === name ? null : name
 }
 
-const perusahaanColumns = [
+const perusahaanColumns = computed(() => [
   [
-    { name: 'Sejarah Singkat', href: '/about#sejarah' },
-    { name: 'Visi & Misi', href: '/about#visi-misi' },
-    { name: 'Keunggulan Produk', href: '/about#keunggulan' }
+    { name: t('nav.history_brief'), href: '/about#sejarah' },
+    { name: t('nav.vision_mission'), href: '/about#visi-misi' },
+    { name: t('nav.product_advantages'), href: '/about#keunggulan' }
   ],
   [
-    { name: 'CABANG Kencana', href: '/branches' }
+    { name: t('nav.kencana_branches'), href: '/branches' }
   ]
-]
+])
 
-const perusahaanItems = [
-  { name: 'Sejarah Singkat', href: '/about#sejarah' },
-  { name: 'Visi & Misi', href: '/about#visi-misi' },
-  { name: 'Keunggulan Produk', href: '/about#keunggulan' },
-  { name: 'CABANG Kencana', href: '/branches' }
-]
+const perusahaanItems = computed(() => [
+  { name: t('nav.history_brief'), href: '/about#sejarah' },
+  { name: t('nav.vision_mission'), href: '/about#visi-misi' },
+  { name: t('nav.product_advantages'), href: '/about#keunggulan' },
+  { name: t('nav.kencana_branches'), href: '/branches' }
+])
 
-const produkCategories = [
+const produkCategories = computed(() => [
   {
-    title: 'Dekoratif/Arsitektural',
+    title: t('nav.cat_decorative'),
     href: '/produk-dekoratif',
     items: [
-      { name: 'Ceiling', href: '/produk-sub-page-dekoratif-ceilling' },
-      { name: 'Louvre', href: '/produk-sub-page-dekoratif-louvre' },
-      { name: 'Pintu', href: '/produk-sub-dekoratif-pintu-classic' },
-      { name: 'Para - para', href: '/produk-sub-page-dekoratif-para-para' }
+      { name: t('nav.sub_ceiling'), href: '/produk-sub-page-dekoratif-ceilling' },
+      { name: t('nav.sub_louvre'), href: '/produk-sub-page-dekoratif-louvre' },
+      { name: t('nav.sub_doors'), href: '/produk-sub-dekoratif-pintu-classic' },
+      { name: t('nav.sub_parapara'), href: '/produk-sub-page-dekoratif-para-para' }
     ]
   },
   {
-    title: 'Roofing & Walling',
+    title: t('nav.cat_roofing_walling'),
     href: '/produk-roofing-wailling-2',
     items: [
-      { name: 'Atap', href: '/produk-roofing-wailling-atap' },
-      { name: 'Genteng', href: '/products?cat=genteng' },
-      { name: 'Aksesoris', href: '/products?cat=aksesoris' },
+      { name: t('nav.sub_roof'), href: '/produk-roofing-wailling-atap' },
+      { name: t('nav.sub_tiles'), href: '/products?cat=genteng' },
+      { name: t('nav.sub_accessories'), href: '/products?cat=aksesoris' },
     ]
   },
-    {
-    title: 'Kerangka Green House',
+  {
+    title: t('nav.cat_greenhouse'),
     href: '/products?cat=greenhouse',
     items: [
-      { name: 'Spring Clip', href: '/products?cat=greenhouse' },
+      { name: t('nav.sub_springclip'), href: '/products?cat=greenhouse' },
     ]
   },
   {
-    title: 'Struktural',
+    title: t('nav.cat_structural'),
     href: '/produk-struktural-2',
     items: [
-      { name: 'Rangka Baja Ringan', href: '/products?cat=rangka-baja-ringan' },
-      { name: 'Rangka Baja Berat', href: '/products?cat=rangka-baja-berat' },
-      { name: 'Rangka Partisi', href: '/products?cat=rangka-partisi' },
-      { name: 'Rangka Plafon', href: '/products?cat=rangka-plafon' },
-      { name: 'Struktural Decking', href: '/products?cat=struktural-decking' },
-      { name: 'Pipa Galvanis', href: '/products?cat=pipa-galvanis' }
+      { name: t('nav.sub_truss'), href: '/products?cat=rangka-baja-ringan' },
+      { name: t('nav.sub_heavy_steel'), href: '/products?cat=rangka-baja-berat' },
+      { name: t('nav.sub_partition'), href: '/products?cat=rangka-partisi' },
+      { name: t('nav.sub_ceiling_frame'), href: '/products?cat=rangka-plafon' },
+      { name: t('nav.sub_decking'), href: '/products?cat=struktural-decking' },
+      { name: t('nav.sub_galvanized_pipe'), href: '/products?cat=pipa-galvanis' }
     ]
   },
   {
-    title: 'Pendukung',
+    title: t('nav.cat_supporting'),
     href: '/produk-pendukung',
     items: [
-      { name: 'Talang', href: '/products?cat=talang' },
-      { name: 'Baut', href: '/products?cat=baut' },
-      { name: 'Insulasi', href: '/products?cat=insulasi' }
+      { name: t('nav.sub_gutters'), href: '/products?cat=talang' },
+      { name: t('nav.sub_screws'), href: '/products?cat=baut' },
+      { name: t('nav.sub_insulation'), href: '/products?cat=insulasi' }
     ]
   }
-]
+])
 const overlayPaths = [
   '/', 
   '/perusahaan', 
@@ -169,22 +172,22 @@ const isOverlayHero = computed(() => {
 const isTransparent = computed(() => isOverlayHero.value && !isScrolled.value && !isMobileMenuOpen.value)
 
 // Search Results Quick Data
-const searchableItems = [
-  { name: 'Portofolio Proyek Kencana Baja Ringan', type: 'Proyek', link: '/proyek' },
-  { name: 'Atap Baja Ringan Spandek', type: 'Produk', link: '/products?cat=atap' },
-  { name: 'Genteng Metal Pasir & Polos', type: 'Produk', link: '/products?cat=genteng' },
-  { name: 'Truss & Reng Baja Ringan SNI', type: 'Produk', link: '/products?cat=rangka-baja-ringan' },
-  { name: 'Hollow Plafon & Furing', type: 'Produk', link: '/products?cat=rangka-plafon' },
-  { name: 'Kalkulator Baja Ringan Kencana', type: 'Kalkulator', link: '/kalkulator-kencana' },
-  { name: 'Lowongan Kerja PT Kencana Maju Bersama', type: 'Karir', link: '/karir' },
-  { name: 'Daftar 50+ Cabang Kencana di Indonesia', type: 'Cabang', link: '/branches' },
-  { name: 'Profil PT Kencana Maju Bersama', type: 'Tentang Kami', link: '/about' }
-]
+const searchableItems = computed(() => [
+  { name: 'Portofolio Proyek Kencana Baja Ringan', type: t('nav.projects'), link: '/proyek' },
+  { name: 'Atap Baja Ringan Spandek', type: t('nav.products'), link: '/products?cat=atap' },
+  { name: 'Genteng Metal Pasir & Polos', type: t('nav.products'), link: '/products?cat=genteng' },
+  { name: 'Truss & Reng Baja Ringan SNI', type: t('nav.products'), link: '/products?cat=rangka-baja-ringan' },
+  { name: 'Hollow Plafon & Furing', type: t('nav.products'), link: '/products?cat=rangka-plafon' },
+  { name: 'Kalkulator Baja Ringan Kencana', type: t('nav.calculator'), link: '/kalkulator-kencana' },
+  { name: 'Lowongan Kerja PT Kencana Maju Bersama', type: t('nav.careers'), link: '/karir' },
+  { name: 'Daftar 50+ Cabang Kencana di Indonesia', type: t('nav.branches'), link: '/branches' },
+  { name: 'Profil PT Kencana Maju Bersama', type: t('nav.company'), link: '/about' }
+])
 
 const searchResults = computed(() => {
   if (!searchQuery.value.trim()) return []
   const q = searchQuery.value.toLowerCase()
-  return searchableItems.filter(item => item.name.toLowerCase().includes(q) || item.type.toLowerCase().includes(q))
+  return searchableItems.value.filter(item => item.name.toLowerCase().includes(q) || item.type.toLowerCase().includes(q))
 })
 </script>
 
@@ -232,7 +235,7 @@ const searchResults = computed(() => {
                   : (isTransparent ? 'text-white hover:text-[#E3000F]' : 'text-slate-900 hover:text-[#E3000F]')
               ]"
             >
-              <span>Produk</span>
+              <span>{{ t('nav.products') }}</span>
             </NuxtLink>
           </div>   
 
@@ -251,7 +254,7 @@ const searchResults = computed(() => {
                   : (isTransparent ? 'text-white hover:text-[#E3000F]' : 'text-slate-900 hover:text-[#E3000F]')
               ]"
             >
-              <span>Perusahaan</span>
+              <span>{{ t('nav.company') }}</span>
             </NuxtLink>
           </div>
 
@@ -262,7 +265,7 @@ const searchResults = computed(() => {
             :class="isTransparent ? 'text-white hover:text-[#E3000F]' : 'text-slate-900 hover:text-[#E3000F]'"
             active-class="!text-[#E3000F] font-bold"
           >
-            Katalog
+            {{ t('nav.catalog') }}
           </NuxtLink>
 
           <!-- Berita Link -->
@@ -272,7 +275,7 @@ const searchResults = computed(() => {
             :class="isTransparent ? 'text-white hover:text-[#E3000F]' : 'text-slate-900 hover:text-[#E3000F]'"
             active-class="!text-[#E3000F]"
           >
-            Berita
+            {{ t('nav.news') }}
           </NuxtLink>
 
           <!-- Proyek Link -->
@@ -282,7 +285,7 @@ const searchResults = computed(() => {
             :class="isTransparent ? 'text-white hover:text-[#E3000F]' : 'text-slate-900 hover:text-[#E3000F]'"
             active-class="!text-[#E3000F]"
           >
-            Proyek
+            {{ t('nav.projects') }}
           </NuxtLink>
 
           <!-- Kalkulator Link -->
@@ -292,7 +295,7 @@ const searchResults = computed(() => {
             :class="isTransparent ? 'text-white hover:text-[#E3000F]' : 'text-slate-900 hover:text-[#E3000F]'"
             active-class="!text-[#E3000F]"
           >
-            Kalkulator
+            {{ t('nav.calculator') }}
           </NuxtLink>
 
           <!-- Karir Link -->
@@ -302,19 +305,22 @@ const searchResults = computed(() => {
             :class="isTransparent ? 'text-white hover:text-[#E3000F]' : 'text-slate-900 hover:text-[#E3000F]'"
             active-class="!text-[#E3000F]"
           >
-            Karir
+            {{ t('nav.careers') }}
           </NuxtLink>
         </nav>
 
         <!-- Right Side: Search Icon & User Icon -->
         <div class="flex items-center space-x-2 sm:space-x-3">
+          <!-- Language Switcher: ID | EN (Sebelum icon Search, setelah menu navigasi) -->
+          <LanguageSwitcher :is-transparent="isTransparent" class="mr-0.5 sm:mr-1" />
+
           <!-- Search Icon Button -->
           <button 
             type="button"
             @click="isSearchOpen = true"
             class="p-2 rounded-full transition-colors cursor-pointer"
             :class="isTransparent ? 'text-white hover:text-[#E3000F] hover:bg-white/10' : 'text-slate-800 hover:text-[#E3000F] hover:bg-slate-100'"
-            aria-label="Cari produk atau informasi"
+            :aria-label="t('nav.search_aria')"
           >
             <Search class="w-5 h-5 sm:w-[22px] sm:h-[22px]" />
           </button>
@@ -328,8 +334,8 @@ const searchResults = computed(() => {
               @click="openAuthModal({ mode: 'login' })"
               class="p-2 rounded-full transition-colors cursor-pointer"
               :class="isTransparent ? 'text-white hover:text-[#E3000F] hover:bg-white/10' : 'text-slate-800 hover:text-[#E3000F] hover:bg-slate-100'"
-              title="Masuk atau Daftar Akun Member Kencana"
-              aria-label="Akun Member"
+              :title="t('nav.account_guest_title')"
+              :aria-label="t('nav.account_member_aria')"
             >
               <CircleUser class="w-5 h-5 sm:w-[22px] sm:h-[22px]" />
             </button>
@@ -341,7 +347,7 @@ const searchResults = computed(() => {
               @click="isUserMenuOpen = !isUserMenuOpen"
               class="p-2 rounded-full transition-colors cursor-pointer relative"
               :class="isTransparent ? 'text-white hover:text-[#E3000F] hover:bg-white/10' : 'text-slate-800 hover:text-[#E3000F] hover:bg-slate-100'"
-              aria-label="Menu Akun Member"
+              :aria-label="t('nav.account_member_aria')"
             >
               <CircleUser class="w-5 h-5 sm:w-[22px] sm:h-[22px] text-red-600" />
               <span class="absolute top-1.5 right-1.5 w-2 h-2 bg-emerald-500 rounded-full ring-2 ring-white"></span>
@@ -368,7 +374,7 @@ const searchResults = computed(() => {
                   class="w-full px-4 py-2.5 text-left font-medium text-slate-700 hover:bg-red-50 hover:text-red-600 flex items-center gap-2.5 transition-colors cursor-pointer"
                 >
                   <Calculator class="w-4 h-4 text-red-500" />
-                  <span>Riwayat Estimasi Atap</span>
+                  <span>{{ t('nav.account_history_est') }}</span>
                 </button>
                 <button 
                   type="button"
@@ -376,7 +382,7 @@ const searchResults = computed(() => {
                   class="w-full px-4 py-2.5 text-left font-medium text-slate-700 hover:bg-red-50 hover:text-red-600 flex items-center gap-2.5 transition-colors cursor-pointer"
                 >
                   <Briefcase class="w-4 h-4 text-red-500" />
-                  <span>Lamaran Karir Saya</span>
+                  <span>{{ t('nav.account_history_jobs') }}</span>
                 </button>
                 <button 
                   type="button"
@@ -384,7 +390,7 @@ const searchResults = computed(() => {
                   class="w-full px-4 py-2.5 text-left font-medium text-slate-700 hover:bg-red-50 hover:text-red-600 flex items-center gap-2.5 transition-colors cursor-pointer"
                 >
                   <User class="w-4 h-4 text-red-500" />
-                  <span>Profil & Kata Sandi</span>
+                  <span>{{ t('nav.account_profile') }}</span>
                 </button>
               </div>
 
@@ -396,7 +402,7 @@ const searchResults = computed(() => {
                   class="w-full px-4 py-2 text-left font-bold text-red-600 hover:bg-red-50 flex items-center gap-2.5 transition-colors cursor-pointer"
                 >
                   <LogOut class="w-4 h-4" />
-                  <span>Keluar Akun</span>
+                  <span>{{ t('nav.account_logout') }}</span>
                 </button>
               </div>
             </div>
@@ -495,7 +501,7 @@ const searchResults = computed(() => {
                 @click="activeDropdown = null"
                 class="text-[13px] sm:text-sm font-bold text-slate-900 hover:text-[#E3000F] border-b border-slate-900 pb-1.5 block w-full transition-colors"
               >
-                Profil Perusahaan
+                {{ t('nav.company_profile') }}
               </NuxtLink>
             </div>
 
@@ -535,6 +541,9 @@ const searchResults = computed(() => {
       v-show="isMobileMenuOpen"
       class="lg:hidden bg-white text-slate-900 border-t border-slate-100 px-6 py-5 space-y-3 shadow-2xl max-h-[85vh] overflow-y-auto animate-fadeIn"
     >
+      <!-- Mobile Language Switcher -->
+      <LanguageSwitcher variant="drawer" class="mb-3" />
+
       <!-- Mobile Member Profile / Login Card -->
       <div class="p-4 rounded-2xl bg-slate-50 border border-slate-100 mb-2">
         <div v-if="isLoggedIn" class="space-y-3">
@@ -554,7 +563,7 @@ const searchResults = computed(() => {
               class="py-2 px-2.5 rounded-xl bg-white border border-slate-200 text-slate-700 hover:text-red-600 text-center truncate flex items-center justify-center gap-1.5"
             >
               <Calculator class="w-3.5 h-3.5 text-red-500" />
-              <span>Estimasi</span>
+              <span>{{ t('nav.account_estimations_short') }}</span>
             </button>
             <button 
               type="button" 
@@ -562,7 +571,7 @@ const searchResults = computed(() => {
               class="py-2 px-2.5 rounded-xl bg-white border border-slate-200 text-slate-700 hover:text-red-600 text-center truncate flex items-center justify-center gap-1.5"
             >
               <Briefcase class="w-3.5 h-3.5 text-red-500" />
-              <span>Lamaran</span>
+              <span>{{ t('nav.account_applications_short') }}</span>
             </button>
           </div>
           <button 
@@ -570,24 +579,24 @@ const searchResults = computed(() => {
             @click="isMobileMenuOpen = false; logout()"
             class="w-full text-center text-xs font-bold text-red-600 hover:underline pt-1 cursor-pointer"
           >
-            Keluar dari Akun
+            {{ t('nav.account_logout_mobile') }}
           </button>
         </div>
         <div v-else class="text-center space-y-2">
-          <p class="text-xs text-slate-600">Masuk untuk melihat riwayat estimasi & melamar karir</p>
+          <p class="text-xs text-slate-600">{{ t('nav.account_login_prompt') }}</p>
           <button 
-            type="button"
+            type="button" 
             @click="isMobileMenuOpen = false; openAuthModal({ mode: 'login' })"
             class="w-full py-2.5 px-4 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-xs shadow-md shadow-red-600/20 transition-all flex items-center justify-center gap-2 cursor-pointer"
           >
             <User class="w-4 h-4" />
-            <span>Masuk / Daftar Akun Member</span>
+            <span>{{ t('nav.account_login_btn') }}</span>
           </button>
         </div>
       </div>
 
       <NuxtLink to="/" @click="isMobileMenuOpen = false" class="block py-2.5 text-sm font-bold text-slate-900 border-b border-slate-50 min-h-[44px] flex items-center">
-        Beranda
+        {{ t('nav.home') }}
       </NuxtLink>
 
       <!-- Mobile Produk Accordion -->
@@ -598,7 +607,7 @@ const searchResults = computed(() => {
             @click="isMobileMenuOpen = false" 
             class="flex-1 py-2.5 text-sm font-bold text-slate-900 hover:text-kencana-red"
           >
-            Produk
+            {{ t('nav.products') }}
           </NuxtLink>
           <button 
             type="button" 
@@ -635,10 +644,10 @@ const searchResults = computed(() => {
             @click="isMobileMenuOpen = false" 
             class="flex-1 py-2.5 text-sm font-bold text-slate-900 hover:text-kencana-red"
           >
-            Perusahaan
+            {{ t('nav.company') }}
           </NuxtLink>
           <button 
-            type="button"
+            type="button" 
             @click="toggleDropdown('mobile-perusahaan')"
             class="p-2.5 text-slate-500 hover:text-slate-900 focus:outline-none"
             aria-label="Toggle submenu Perusahaan"
@@ -660,25 +669,25 @@ const searchResults = computed(() => {
       </div>
 
       <NuxtLink to="/katalog" @click="isMobileMenuOpen = false" class="block py-2.5 text-sm font-bold text-slate-900 border-b border-slate-50 min-h-[44px] flex items-center">
-        Katalog
+        {{ t('nav.catalog') }}
       </NuxtLink>
       <NuxtLink to="/articles" @click="isMobileMenuOpen = false" class="block py-2.5 text-sm font-bold text-slate-900 border-b border-slate-50 min-h-[44px] flex items-center">
-        Berita
+        {{ t('nav.news') }}
       </NuxtLink>
       <NuxtLink to="/proyek" @click="isMobileMenuOpen = false" class="block py-2.5 text-sm font-bold text-slate-900 border-b border-slate-50 min-h-[44px] flex items-center">
-        Proyek
+        {{ t('nav.projects') }}
       </NuxtLink>
       <NuxtLink to="/kalkulator-kencana" @click="isMobileMenuOpen = false" class="block py-2.5 text-sm font-bold text-slate-900 border-b border-slate-50 min-h-[44px] flex items-center">
-        Kalkulator
+        {{ t('nav.calculator') }}
       </NuxtLink>
       <NuxtLink to="/karir" @click="isMobileMenuOpen = false" class="block py-2.5 text-sm font-bold text-slate-900 border-b border-slate-50 min-h-[44px] flex items-center">
-        Karir
+        {{ t('nav.careers') }}
       </NuxtLink>
       <NuxtLink to="/branches" @click="isMobileMenuOpen = false" class="block py-2.5 text-sm font-bold text-slate-900 border-b border-slate-50 min-h-[44px] flex items-center">
-        Cabang
+        {{ t('nav.branches') }}
       </NuxtLink>
       <NuxtLink to="/contact" @click="isMobileMenuOpen = false" class="block py-2.5 text-sm font-bold text-slate-900 min-h-[44px] flex items-center">
-        Kontak
+        {{ t('nav.contact') }}
       </NuxtLink>
 
     </div>
@@ -697,7 +706,7 @@ const searchResults = computed(() => {
             v-model="searchQuery"
             type="text"
             autofocus
-            placeholder="Cari produk, artikel, cabang, atau dokumen..."
+            :placeholder="t('nav.search_placeholder')"
             class="flex-1 text-slate-900 text-sm sm:text-base focus:outline-none"
           />
           <button 
@@ -729,20 +738,27 @@ const searchResults = computed(() => {
           </div>
 
           <div v-else-if="searchQuery.trim()" class="text-center py-8 text-xs text-slate-400">
-            Tidak ditemukan hasil untuk "{{ searchQuery }}"
+            {{ t('nav.search_no_results', { query: searchQuery }) }}
           </div>
 
           <div v-else class="space-y-3">
-            <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Paling Sering Dicari:</p>
+            <p class="text-xs font-bold uppercase tracking-wider text-slate-400">{{ t('nav.search_popular') }}</p>
             <div class="flex flex-wrap gap-2">
               <NuxtLink 
-                v-for="tag in ['Kalkulator Baja Ringan', 'Atap Spandek', 'Genteng Metal', 'Karir', 'Cabang', 'MaxiCAD']"
-                :key="tag"
-                :to="tag === 'Karir' ? '/karir' : tag === 'Kalkulator Baja Ringan' ? '/kalkulator-kencana' : '/products'"
+                v-for="tag in [
+                  { label: t('nav.search_tag_calculator'), link: '/kalkulator-kencana' },
+                  { label: t('nav.search_tag_spandek'), link: '/products?cat=atap' },
+                  { label: t('nav.search_tag_genteng'), link: '/products?cat=genteng' },
+                  { label: t('nav.search_tag_careers'), link: '/karir' },
+                  { label: t('nav.search_tag_branches'), link: '/branches' },
+                  { label: t('nav.search_tag_maxicad'), link: '/products' }
+                ]"
+                :key="tag.label"
+                :to="tag.link"
                 @click="isSearchOpen = false"
                 class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-red-50 hover:text-kencana-red text-xs font-semibold text-slate-700 transition-colors"
               >  
-                {{ tag }}
+                {{ tag.label }}
               </NuxtLink>
             </div>
           </div>

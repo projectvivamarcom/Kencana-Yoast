@@ -4,6 +4,40 @@ import type { CeilingMetric, CeilingSpecDetail } from '~/composables/useCeilingP
 import type { ColorSwatchItem } from '~/types/product'
 import { getZiniumColorSwatches } from '~/composables/useRoofingColors'
 import { Maximize2, RotateCcw } from 'lucide-vue-next'
+import { useI18n } from '~/composables/useI18n'
+
+const { t, locale } = useI18n()
+
+const formatMetricLabel = (label: string) => {
+  const map: Record<string, string> = {
+    'Lebar': t('product_page.width'),
+    'Tinggi': t('product_page.height'),
+    'Panjang': t('product_page.length'),
+    'Ketebalan': t('product_page.thickness'),
+    'Lebar Efektif': t('product_page.effective_width'),
+    'Tebal Standar': t('product_page.standard_thickness'),
+    'Sudut Kemiringan Min': t('product_page.min_slope'),
+    'Bahan Material': t('product_page.steel_material'),
+    'Nama Produk': t('product_page.product_name'),
+    'Standar SNI': t('product_page.sni_standard')
+  }
+  return map[label] || label
+}
+
+const formatSpecLabel = (label: string) => {
+  const map: Record<string, string> = {
+    'Lebar': t('product_page.width'),
+    'Tinggi': t('product_page.height'),
+    'Panjang': t('product_page.length'),
+    'Ketebalan': t('product_page.thickness'),
+    'Lebar Efektif': t('product_page.effective_width'),
+    'Tebal Standar': t('product_page.standard_thickness'),
+    'Bahan Material': t('product_page.steel_material'),
+    'Nama Produk': t('product_page.product_name'),
+    'Standar SNI': t('product_page.sni_standard')
+  }
+  return map[label] || label
+}
 
 const props = withDefaults(
   defineProps<{
@@ -336,7 +370,7 @@ onMounted(() => {
           :class="idx > 0 ? 'pt-2 md:pt-0' : ''"
         >
           <span class="text-[11px] sm:text-xs font-medium text-slate-500 mb-0.5">
-            {{ metric.label }}
+            {{ formatMetricLabel(metric.label) }}
           </span>
           <span class="text-sm sm:text-base lg:text-lg font-bold font-geist text-[#B3000B] tracking-tight">
             {{ metric.value }}
@@ -375,8 +409,8 @@ onMounted(() => {
               type="button"
               @click="resetCamera"
               class="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-white/95 hover:bg-white text-slate-700 hover:text-red-600 shadow-sm hover:shadow border border-slate-200/90 flex items-center justify-center transition-all cursor-pointer focus:outline-none"
-              title="Reset Tampilan 3D"
-              aria-label="Reset Camera Position"
+              :title="t('product_page.reset_3d')"
+              :aria-label="t('product_page.reset_3d')"
             >
               <RotateCcw :size="15" />
             </button>
@@ -384,8 +418,8 @@ onMounted(() => {
               type="button"
               @click="toggleFullscreen"
               class="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-white/95 hover:bg-white text-slate-700 hover:text-red-600 shadow-sm hover:shadow border border-slate-200/90 flex items-center justify-center transition-all cursor-pointer focus:outline-none"
-              title="Layar Penuh"
-              aria-label="Toggle Fullscreen"
+              :title="t('product_page.fullscreen')"
+              :aria-label="t('product_page.fullscreen')"
             >
               <Maximize2 :size="16" />
             </button>
@@ -403,7 +437,7 @@ onMounted(() => {
             class="flex items-center justify-between text-xs sm:text-sm"
             :class="idx > 0 ? 'pt-1.5 border-t border-slate-200/60' : ''"
           >
-            <span class="text-slate-500 font-medium">{{ item.label }}:</span>
+            <span class="text-slate-500 font-medium">{{ formatSpecLabel(item.label) }}:</span>
             <span class="font-bold text-slate-800">{{ item.value }}</span>
           </div>
         </div>
@@ -412,7 +446,7 @@ onMounted(() => {
         <div class="pt-1">
           <div class="flex items-center gap-2.5 sm:gap-3 flex-wrap">
             <span class="text-xs font-bold text-slate-700 shrink-0">
-              Warna
+              {{ t('product_page.color') }}
             </span>
 
             <!-- Rounded Pill Capsule holding the 8 circular swatches -->
@@ -479,7 +513,7 @@ onMounted(() => {
           <!-- Color Footnote -->
           <div class="flex items-center justify-between mt-2 max-w-sm">
             <span class="text-[11px] text-slate-400 italic font-medium">
-              *Warna sesuai pemesanan
+              {{ t('product_page.color_custom_note') }}
             </span>
             <span class="text-[11px] font-semibold text-slate-600 truncate max-w-[180px]">
               {{ activeSwatch?.name || '' }}

@@ -51,7 +51,7 @@ export const useWireMeshProduct = () => {
     parentCategoryUrl: '/products',
     subCategory: 'Struktural Decking',
     subCategoryUrl: '/products?cat=struktural-decking',
-    heroBgImage: '/assets/struktural/decking-hero-bg.png',
+    heroBgImage: '/assets/struktural/hero-decking-wire_mesh.png',
     horizontalProductImage: '/assets/struktural/card-clean-wiremesh.png',
     model3dUrl: '/assets/struktural/wiremesh.glb',
     has3dModel: true,
@@ -60,7 +60,7 @@ export const useWireMeshProduct = () => {
     introDescription:
       'Kawat baja yang dilas listrik membentuk jaring (Wire Mesh) Wiremesh berfungsi sebagai tulangan untuk Beton atau yang sering dikenal dengan istilah "Cor" (Concrete). Sebagai tulangan untuk Beton atau yang sering dikenal dengan istilah "Cor" (Concrete).',
     technicalDrawingImage: '/assets/struktural/spek-wiremesh.png',
-    technicalBannerBg: '/assets/struktural/decking-technical-banner.jpg',
+    technicalBannerBg: '/assets/struktural/tech-banner-wiremesh.jpg',
     technicalBannerText:
       'Sebagai tulangan untuk Beton atau yang sering dikenal dengan istilah "Cor" (Concrete)'
   }
@@ -82,8 +82,8 @@ export const useWireMeshProduct = () => {
       title: 'Spasi Anyaman Presisi 150×150 mm',
       description:
         'Proses pengelasan listrik otomatis di setiap titik silang menghasilkan ikatan geser las kuat sesuai standar SNI dan jarak antar kawat seragam.',
-      image: '/assets/struktural/exp-decking-floordeck-kekuatan.jpg',
-      imageAlt: 'Wire Mesh Las Elektrik Presisi'
+      image: '/assets/struktural/wiremesh-detail-las-presisi.png',
+      imageAlt: 'Detail Sambungan Las Elektrik Presisi Wire Mesh Kencana'
     },
     {
       id: 'showcase-3',
@@ -91,8 +91,8 @@ export const useWireMeshProduct = () => {
       title: 'Hemat Waktu Kerja hingga 50%',
       description:
         'Format lembaran siap pasang langsung digelar di atas floordeck tanpa perlu menganyam dan mengikat kawat bendrat satu per satu secara manual.',
-      image: '/assets/struktural/exp-decking-lantai-dua.jpg',
-      imageAlt: 'Wire Mesh Hemat Waktu Kerja'
+      image: '/assets/struktural/wiremesh-lembaran-siap-pasang.png',
+      imageAlt: 'Format Lembaran Wire Mesh Siap Pasang Kencana'
     }
   ]
 

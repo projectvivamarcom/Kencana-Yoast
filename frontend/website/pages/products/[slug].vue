@@ -1,8 +1,11 @@
 <script setup lang="ts">
+import { computed } from 'vue'
 import { useRoute } from 'vue-router'
-import { ArrowLeft, ShieldCheck, CheckCircle2, PhoneCall, Download } from 'lucide-vue-next'
+import { ArrowLeft, CheckCircle2, PhoneCall, Download } from 'lucide-vue-next'
+import { useI18n } from '~/composables/useI18n'
 
 const route = useRoute()
+const { t, locale } = useI18n()
 const { getProductBySlug } = useProducts()
 
 const product = computed(() => {
@@ -10,15 +13,61 @@ const product = computed(() => {
 })
 
 useHead({
-  title: computed(() => product.value ? `${product.value.name} | Kencana Ahlinya Baja Ringan` : 'Produk Kencana'),
+  title: computed(() => product.value ? `${product.value.name} | Kencana Ahlinya Baja Ringan` : (t('product_page.not_found') || 'Produk Kencana')),
   meta: [
     { name: 'description', content: computed(() => product.value ? product.value.description : '') }
   ]
 })
 
+const getCategoryLabel = (cat: string) => {
+  const map: Record<string, string> = {
+    'Semua': t('catalog.cat_all'),
+    'Baja Ringan': t('catalog.cat_baja_ringan'),
+    'Genteng Metal': t('catalog.cat_genteng_metal'),
+    'Hollow Plafon': t('catalog.cat_hollow_plafon'),
+    'Atap & Spandek': t('catalog.cat_atap_spandek'),
+    'Floor Deck': t('catalog.cat_floor_deck'),
+    'Dekoratif': t('catalog.cat_dekoratif'),
+    'Pendukung': t('catalog.cat_pendukung')
+  }
+  return map[cat] || cat
+}
+
+const formatSpecKey = (key: string) => {
+  const map: Record<string, string> = {
+    'Bahan Dasar': 'Base Material',
+    'Lapisan Pelindung': 'Protective Coating',
+    'Standar Uji': 'Testing Standard',
+    'Profil': 'Profile',
+    'Ketebalan': 'Thickness',
+    'Tipe Pola': 'Pattern Type',
+    'Lapisan Atas': 'Top Layer',
+    'Bobot': 'Weight',
+    'Pilihan Warna': 'Color Choices',
+    'Dimensi Profil': 'Profile Dimension',
+    'Panjang Standar': 'Standard Length',
+    'Embossing': 'Embossing',
+    'Aplikasi': 'Application',
+    'Lebar Efektif': 'Effective Width',
+    'Tinggi Gelombang': 'Wave Height',
+    'Panjang': 'Length',
+    'Bahan': 'Material',
+    'Finishing': 'Finishing',
+    'Dimensi': 'Dimensions',
+    'Fitur': 'Features',
+    'Material': 'Material',
+    'Tekstur': 'Texture',
+    'Dimensi Lebar': 'Width Dimension',
+    'Lapisan': 'Coating',
+    'Tipe': 'Type',
+    'Ukuran': 'Size'
+  }
+  return locale.value === 'en' && map[key] ? map[key] : key
+}
+
 const handleDownloadBrochure = () => {
   if (import.meta.client) {
-    alert('Brosur spesifikasi teknis sedang diunduh.')
+    alert(locale.value === 'en' ? 'Technical brochure is being downloaded.' : 'Brosur spesifikasi teknis sedang diunduh.')
   }
 }
 </script>
@@ -30,7 +79,7 @@ const handleDownloadBrochure = () => {
       <div>
         <NuxtLink to="/products" class="inline-flex items-center space-x-1.5 text-xs font-bold text-red-600 hover:text-red-700 hover:underline">
           <ArrowLeft class="w-3.5 h-3.5" />
-          <span>Kembali ke Katalog Produk</span>
+          <span>{{ t('product_page.back_to_catalog') }}</span>
         </NuxtLink>
       </div>
 
@@ -48,7 +97,7 @@ const handleDownloadBrochure = () => {
           <div class="lg:col-span-6 space-y-6">
             <div class="space-y-2">
               <span class="inline-block bg-red-50 text-red-700 border border-red-200 text-[11px] font-extrabold px-3 py-1 rounded-full uppercase tracking-wider">
-                {{ product.category }}
+                {{ getCategoryLabel(product.category) }}
               </span>
               <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 leading-tight">
                 {{ product.name }}
@@ -64,7 +113,7 @@ const handleDownloadBrochure = () => {
 
             <!-- Features Checklist -->
             <div class="space-y-2.5 pt-2">
-              <h3 class="text-xs font-bold uppercase tracking-wider text-slate-900">Keunggulan Utama:</h3>
+              <h3 class="text-xs font-bold uppercase tracking-wider text-slate-900">{{ t('product_page.core_advantages') }}:</h3>
               <ul class="space-y-2 text-xs sm:text-[13px] text-slate-700">
                 <li v-for="(feat, idx) in product.features" :key="idx" class="flex items-start space-x-2">
                   <CheckCircle2 class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
@@ -76,13 +125,15 @@ const handleDownloadBrochure = () => {
             <!-- Actions (Touch-friendly) -->
             <div class="pt-4 flex flex-wrap gap-3">
               <a 
-                :href="`https://wa.me/6281131158000?text=Halo%20Kencana,%20saya%20ingin%20tanya%20spesifikasi%20dan%20harga%20produk%20${encodeURIComponent(product.name)}`" 
+                :href="locale === 'en'
+                  ? `https://wa.me/6281131158000?text=Hello%20Kencana,%20I%20would%20like%20to%20inquire%20about%20specifications%20and%20pricing%20for%20${encodeURIComponent(product.name)}`
+                  : `https://wa.me/6281131158000?text=Halo%20Kencana,%20saya%20ingin%20tanya%20spesifikasi%20dan%20harga%20produk%20${encodeURIComponent(product.name)}`" 
                 target="_blank"
                 rel="noopener noreferrer"
                 class="px-6 py-3 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-xs shadow-md flex items-center space-x-2 transition-all cursor-pointer"
               >
                 <PhoneCall class="w-4 h-4" />
-                <span>Minta Penawaran Harga</span>
+                <span>{{ t('product_page.request_quote') }}</span>
               </a>
               <button 
                 type="button"
@@ -90,7 +141,7 @@ const handleDownloadBrochure = () => {
                 class="px-5 py-3 rounded-xl bg-white hover:bg-slate-50 border border-slate-300 text-slate-700 font-bold text-xs flex items-center space-x-2 transition-colors cursor-pointer"
               >
                 <Download class="w-4 h-4" />
-                <span>Unduh Brosur Teknis</span>
+                <span>{{ t('product_page.download_brochure') }}</span>
               </button>
             </div>
           </div>
@@ -98,12 +149,12 @@ const handleDownloadBrochure = () => {
 
         <!-- Specifications Table (Separated Text in Clean Semantic HTML) -->
         <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 space-y-4 shadow-sm">
-          <h2 class="text-lg sm:text-xl font-bold text-slate-900">Spesifikasi Teknis Produk</h2>
+          <h2 class="text-lg sm:text-xl font-bold text-slate-900">{{ t('product_page.product_tech_specs') }}</h2>
           <div class="overflow-x-auto">
             <table class="w-full text-left text-xs sm:text-sm border-collapse">
               <tbody class="divide-y divide-slate-100">
                 <tr v-for="(val, key) in product.specifications" :key="key" class="hover:bg-slate-50/60">
-                  <td class="py-3 px-4 font-bold text-slate-800 w-1/3">{{ key }}</td>
+                  <td class="py-3 px-4 font-bold text-slate-800 w-1/3">{{ formatSpecKey(String(key)) }}</td>
                   <td class="py-3 px-4 text-slate-600 font-medium">{{ val }}</td>
                 </tr>
               </tbody>
@@ -113,9 +164,9 @@ const handleDownloadBrochure = () => {
       </div>
 
       <div v-else class="text-center py-20">
-        <h2 class="text-xl font-bold text-slate-800">Produk Tidak Ditemukan</h2>
+        <h2 class="text-xl font-bold text-slate-800">{{ t('product_page.not_found') }}</h2>
         <NuxtLink to="/products" class="text-red-600 underline text-sm mt-2 inline-block">
-          Kembali ke Katalog Produk
+          {{ t('product_page.back_to_catalog') }}
         </NuxtLink>
       </div>
     </div>

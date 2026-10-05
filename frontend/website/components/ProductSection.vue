@@ -1,6 +1,9 @@
 <script setup lang="ts">
 import { ref, computed } from 'vue'
 import { ArrowRight, Layers, Sparkles } from 'lucide-vue-next'
+import { useI18n } from '~/composables/useI18n'
+
+const { t, locale } = useI18n()
 
 export interface FeaturedProduct {
   id: string
@@ -12,13 +15,13 @@ export interface FeaturedProduct {
   imageClass?: string
 }
 
-const categories = [
-  { id: 'all', label: 'Semua Produk' },
-  { id: 'dekoratif', label: 'Dekoratif' },
+const categories = computed(() => [
+  { id: 'all', label: locale.value === 'en' ? 'All Products' : 'Semua Produk' },
+  { id: 'dekoratif', label: locale.value === 'en' ? 'Decorative' : 'Dekoratif' },
   { id: 'roofing-walling', label: 'Roofing & Walling' },
-  { id: 'struktural', label: 'Struktural' },
-  { id: 'pendukung', label: 'Pendukung' }
-]
+  { id: 'struktural', label: locale.value === 'en' ? 'Structural' : 'Struktural' },
+  { id: 'pendukung', label: locale.value === 'en' ? 'Supporting' : 'Pendukung' }
+])
 
 const selectedCategory = ref('all')
 
@@ -145,10 +148,10 @@ const getCategoryCount = (catId: string) => {
           Kualitas #TidakTipuTipu
         </span>
         <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight">
-          Produk Unggulan Kami
+          {{ t('home.featured_products') }}
         </h2>
         <p class="text-sm sm:text-base text-slate-500 max-w-2xl mx-auto mt-3">
-          Ragam pilihan produk baja ringan berstandar SNI dan bergaransi resmi untuk kebutuhan konstruksi residensial, komersial, maupun industri.
+          {{ locale === 'en' ? 'A selection of SNI-standard lightweight steel products with official warranty for residential, commercial, and industrial construction needs.' : 'Ragam pilihan produk baja ringan berstandar SNI dan bergaransi resmi untuk kebutuhan konstruksi residensial, komersial, maupun industri.' }}
         </p>
       </div>
 
@@ -224,7 +227,7 @@ const getCategoryCount = (catId: string) => {
           class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-white hover:bg-red-600 text-slate-800 hover:text-white font-bold text-sm border-2 border-slate-200 hover:border-red-600 shadow-sm hover:shadow-lg hover:shadow-red-600/20 transition-all duration-300 group"
         >
           <Layers class="w-4 h-4 text-red-600 group-hover:text-white transition-colors" />
-          <span>Lihat Seluruh Katalog Produk Kencana</span>
+          <span>{{ locale === 'en' ? 'View Entire Kencana Product Catalog' : 'Lihat Seluruh Katalog Produk Kencana' }}</span>
           <ArrowRight class="w-4 h-4 group-hover:translate-x-1 transition-transform" />
         </NuxtLink>
       </div>

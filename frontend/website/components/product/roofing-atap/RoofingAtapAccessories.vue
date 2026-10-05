@@ -1,46 +1,61 @@
 <script setup lang="ts">
+import { computed } from 'vue'
 import { ArrowUpRight, Wrench, Shield, CheckCircle } from 'lucide-vue-next'
 import type { RoofingAtapAccessoryItem } from '~/composables/useRoofingAtapDetailProducts'
+import { useI18n } from '~/composables/useI18n'
+
+const { t, locale } = useI18n()
 
 const props = defineProps<{
   productTitle: string
   specificAccessories?: RoofingAtapAccessoryItem[]
 }>()
 
-const generalAccessories = [
-  {
-    name: 'Nok & Flashing Zinium',
-    category: 'Penutup Bubungan & Sudut',
-    description: 'Nok standar (C-Ridge) dan flashing kustom berbahan Zinium presisi tinggi untuk menutup pertemuan atap agar 100% kedap air.',
-    image: '/assets/roofing-walling/atap/Group-48096589.png',
-    link: '/products',
-    badge: 'Zinium Steel'
-  },
-  {
-    name: 'Baut SDS Ruspert Anti Karat',
-    category: 'Fasteners & Sekrup Pengikat',
-    description: 'Sekrup self-drilling dengan coating Ruspert tahan korosi hingga 1000 jam salt spray test, dilengkapi washer EPDM fleksibel kedap air.',
-    image: '/assets/pendukung/baut_hub_card.webp',
-    link: '/products?cat=baut',
-    badge: 'Ruspert Coating'
-  },
-  {
-    name: 'KENCANA Bubble Insulation',
-    category: 'Insulasi Thermal & Akustik',
-    description: 'Peredam radiasi panas matahari dengan reflective double foil dan gelembung udara untuk menjaga suhu ruangan sejuk serta meredam suara hujan.',
-    image: '/assets/pendukung/insulasi_hub_card.webp',
-    link: '/products?cat=insulasi',
-    badge: 'Thermal Barrier'
-  },
-  {
-    name: 'Sistem Talang Air Zinium',
-    category: 'Drainase & Saluran Hujan',
-    description: 'Saluran talang kotak presisi dengan corong, sambungan elbow, dan gantungan kokoh untuk mengalirkan air hujan deras secara efisien.',
-    image: '/assets/pendukung/talang_hub_card.webp',
-    link: '/products?cat=talang',
-    badge: 'Heavy Rain Flow'
-  }
-]
+const generalAccessories = computed(() => {
+  const isEn = locale.value === 'en'
+  return [
+    {
+      name: 'Nok & Flashing Zinium',
+      category: isEn ? 'Ridge Cap & Flashing' : 'Penutup Bubungan & Sudut',
+      description: isEn
+        ? 'Standard C-Ridge and custom flashings made from high-precision Zinium to seal roof intersections 100% waterproof.'
+        : 'Nok standar (C-Ridge) dan flashing kustom berbahan Zinium presisi tinggi untuk menutup pertemuan atap agar 100% kedap air.',
+      image: '/assets/roofing-walling/atap/Group-48096589.png',
+      link: '/products',
+      badge: 'Zinium Steel'
+    },
+    {
+      name: 'Baut SDS Ruspert Anti Karat',
+      category: isEn ? 'Fasteners & Screws' : 'Fasteners & Sekrup Pengikat',
+      description: isEn
+        ? 'Self-drilling screws with Ruspert coating corrosion-resistant up to 1000 hours salt spray test, with flexible EPDM waterproof washers.'
+        : 'Sekrup self-drilling dengan coating Ruspert tahan korosi hingga 1000 jam salt spray test, dilengkapi washer EPDM fleksibel kedap air.',
+      image: '/assets/pendukung/baut_hub_card.webp',
+      link: '/products?cat=baut',
+      badge: 'Ruspert Coating'
+    },
+    {
+      name: 'KENCANA Bubble Insulation',
+      category: isEn ? 'Thermal & Acoustic Insulation' : 'Insulasi Thermal & Akustik',
+      description: isEn
+        ? 'Solar heat radiation barrier with reflective double foil and air bubbles to keep room temperatures cool and muffle rain noise.'
+        : 'Peredam radiasi panas matahari dengan reflective double foil dan gelembung udara untuk menjaga suhu ruangan sejuk serta meredam suara hujan.',
+      image: '/assets/pendukung/insulasi_hub_card.webp',
+      link: '/products?cat=insulasi',
+      badge: 'Thermal Barrier'
+    },
+    {
+      name: 'Sistem Talang Air Zinium',
+      category: isEn ? 'Drainage & Rainwater Channel' : 'Drainase & Saluran Hujan',
+      description: isEn
+        ? 'Precision square gutter system with drop outlets, elbow joints, and sturdy hangers for efficient heavy rain flow.'
+        : 'Saluran talang kotak presisi dengan corong, sambungan elbow, dan gantungan kokoh untuk mengalirkan air hujan deras secara efisien.',
+      image: '/assets/pendukung/talang_hub_card.webp',
+      link: '/products?cat=talang',
+      badge: 'Heavy Rain Flow'
+    }
+  ]
+})
 </script>
 
 <template>
@@ -50,13 +65,13 @@ const generalAccessories = [
       <div class="text-center max-w-3xl mx-auto mb-12">
         <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-100 text-[#E31E24] text-xs font-extrabold uppercase tracking-wider mb-3">
           <Wrench class="w-3.5 h-3.5" />
-          <span>KOMPONEN PELENGKAP</span>
+          <span>{{ t('product_page.complementary_components') }}</span>
         </div>
         <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight mb-3">
-          Produk &amp; Aksesoris Penunjang
+          {{ t('product_page.accessories_support') }}
         </h2>
         <p class="text-sm sm:text-base text-slate-600">
-          Lengkapi pemasangan {{ productTitle }} dengan komponen orisinal KENCANA untuk menjamin kekedapan, estetika, dan ketahanan atap secara menyeluruh.
+          {{ locale === 'en' ? 'Complete your ' + productTitle + ' installation with genuine KENCANA components to ensure overall waterproofing, aesthetics, and roof durability.' : 'Lengkapi pemasangan ' + productTitle + ' dengan komponen orisinal KENCANA untuk menjamin kekedapan, estetika, dan ketahanan atap secara menyeluruh.' }}
         </p>
       </div>
 
@@ -84,7 +99,7 @@ const generalAccessories = [
               </div>
               <div class="mt-4 pt-3 border-t border-slate-200 flex items-center justify-between text-xs font-bold text-emerald-600">
                 <span class="inline-flex items-center gap-1">
-                  <CheckCircle class="w-3.5 h-3.5" /> Kompatibel Resmi
+                  <CheckCircle class="w-3.5 h-3.5" /> {{ locale === 'en' ? 'Officially Compatible' : 'Kompatibel Resmi' }}
                 </span>
               </div>
             </div>
@@ -95,7 +110,7 @@ const generalAccessories = [
       <!-- General Supporting Accessories Grid -->
       <div>
         <h3 v-if="specificAccessories && specificAccessories.length" class="text-base font-bold text-slate-900 mb-5">
-          Sistem Insulasi, Fastener &amp; Drainase Tambahan:
+          {{ locale === 'en' ? 'Additional Insulation, Fastener & Drainage Systems:' : 'Sistem Insulasi, Fastener & Drainase Tambahan:' }}
         </h3>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           <div
@@ -130,7 +145,7 @@ const generalAccessories = [
                   :to="item.link"
                   class="inline-flex items-center gap-1.5 text-xs font-bold text-[#E31E24] hover:text-red-700 transition-colors"
                 >
-                  <span>Lihat Detail</span>
+                  <span>{{ locale === 'en' ? 'View Details' : 'Lihat Detail' }}</span>
                   <ArrowUpRight class="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </NuxtLink>
                 <CheckCircle class="w-4 h-4 text-emerald-600" />

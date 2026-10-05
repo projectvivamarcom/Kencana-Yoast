@@ -22,8 +22,10 @@ import TalangProductPage from '~/components/product/pendukung/TalangProductPage.
 import BautProductPage from '~/components/product/pendukung/BautProductPage.vue'
 import InsulasiProductPage from '~/components/product/pendukung/InsulasiProductPage.vue'
 import { useSubStrukturalProducts } from '~/composables/useSubStrukturalProducts'
+import { useI18n } from '~/composables/useI18n'
 
 const route = useRoute()
+const { t } = useI18n()
 const { getCategoryById } = useSubStrukturalProducts()
 
 const isAtapCat = computed(() => {
@@ -91,7 +93,30 @@ const currentStrukturalCat = computed(() => {
 const { products } = useProducts()
 
 const selectedCategory = ref('Semua')
-const categories = ['Semua', 'Baja Ringan', 'Genteng Metal', 'Hollow Plafon', 'Atap & Spandek', 'Floor Deck', 'Dekoratif', 'Pendukung']
+const categories = computed(() => [
+  { id: 'Semua', label: t('catalog.cat_all') },
+  { id: 'Baja Ringan', label: t('catalog.cat_baja_ringan') },
+  { id: 'Genteng Metal', label: t('catalog.cat_genteng_metal') },
+  { id: 'Hollow Plafon', label: t('catalog.cat_hollow_plafon') },
+  { id: 'Atap & Spandek', label: t('catalog.cat_atap_spandek') },
+  { id: 'Floor Deck', label: t('catalog.cat_floor_deck') },
+  { id: 'Dekoratif', label: t('catalog.cat_dekoratif') },
+  { id: 'Pendukung', label: t('catalog.cat_pendukung') }
+])
+
+const getCategoryLabel = (cat: string) => {
+  const map: Record<string, string> = {
+    'Semua': t('catalog.cat_all'),
+    'Baja Ringan': t('catalog.cat_baja_ringan'),
+    'Genteng Metal': t('catalog.cat_genteng_metal'),
+    'Hollow Plafon': t('catalog.cat_hollow_plafon'),
+    'Atap & Spandek': t('catalog.cat_atap_spandek'),
+    'Floor Deck': t('catalog.cat_floor_deck'),
+    'Dekoratif': t('catalog.cat_dekoratif'),
+    'Pendukung': t('catalog.cat_pendukung')
+  }
+  return map[cat] || cat
+}
 
 const filteredProducts = computed(() => {
   if (selectedCategory.value === 'Semua') return products
@@ -189,12 +214,12 @@ useHead({
 
       <!-- Content -->
       <div class="relative z-10 max-w-[1300px] mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-4 pt-20 sm:pt-24 animate-hero-content-down">
-        <span class="text-xs uppercase tracking-widest font-extrabold text-red-500">Solusi Konstruksi Baja Ringan</span>
+        <span class="text-xs uppercase tracking-widest font-extrabold text-red-500">{{ t('catalog.construction_solutions') }}</span>
         <h1 class="text-4xl sm:text-6xl lg:text-7xl font-normal tracking-normal leading-[1.2] drop-shadow-sm">
-          Katalog Produk <span class="text-red-500 font-normal">KENCANA</span>
+          {{ t('catalog.product_catalog') }} <span class="text-red-500 font-normal">KENCANA</span>
         </h1>
         <p class="text-sm sm:text-base md:text-lg text-slate-200 max-w-2xl mx-auto leading-relaxed drop-shadow">
-          Material konstruksi baja lapis seng-aluminium berstandar SNI dengan presisi milimeter dan jaminan kualitas tidak tipu-tipu.
+          {{ t('catalog.catalog_hero_desc') }}
         </p>
       </div>
     </section>
@@ -205,14 +230,14 @@ useHead({
       <div class="flex items-center justify-center flex-wrap gap-2 sm:gap-2.5">
         <button
           v-for="cat in categories"
-          :key="cat"
-          @click="selectedCategory = cat"
+          :key="cat.id"
+          @click="selectedCategory = cat.id"
           class="px-4 py-2 sm:px-5 sm:py-2.5 rounded-full text-xs sm:text-[13px] font-bold transition-all cursor-pointer select-none"
-          :class="selectedCategory === cat 
+          :class="selectedCategory === cat.id 
             ? 'bg-red-600 text-white shadow-md' 
             : 'bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 hover:border-slate-300'"
         >
-          {{ cat }}
+          {{ cat.label }}
         </button>
       </div>
 
@@ -232,7 +257,7 @@ useHead({
               class="max-h-full max-w-full object-contain group-hover:scale-105 transition-transform duration-500"
             />
             <span class="absolute top-3 left-3 bg-red-600 text-white text-[10px] font-bold px-2.5 py-0.5 rounded-md uppercase tracking-wider shadow-sm">
-              {{ product.category }}
+              {{ getCategoryLabel(product.category) }}
             </span>
           </div>
 
@@ -256,7 +281,7 @@ useHead({
                 :to="`/products/${product.slug}`"
                 class="text-xs font-bold text-red-600 hover:text-red-700 hover:underline flex items-center space-x-0.5 py-1"
               >
-                <span>Lihat Spesifikasi</span>
+                <span>{{ t('catalog.view_specs') }}</span>
                 <ChevronRight class="w-3.5 h-3.5" />
               </NuxtLink>
             </div>  

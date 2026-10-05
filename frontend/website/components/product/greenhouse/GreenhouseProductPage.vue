@@ -1,5 +1,7 @@
 <script setup lang="ts">
+import { computed } from 'vue'
 import { useGreenhouseProduct } from '~/composables/useGreenhouseProduct'
+import { useI18n } from '~/composables/useI18n'
 import ProductHeroBanner from '~/components/product/ProductHeroBanner.vue'
 import GreenhouseIntroSection from '~/components/product/greenhouse/GreenhouseIntroSection.vue'
 import GreenhouseTechnicalBanner from '~/components/product/greenhouse/GreenhouseTechnicalBanner.vue'
@@ -9,6 +11,8 @@ import GreenhouseFeatures from '~/components/product/greenhouse/GreenhouseFeatur
 import GreenhouseAccessories from '~/components/product/greenhouse/GreenhouseAccessories.vue'
 import ProductInstallationVideo from '~/components/product/ProductInstallationVideo.vue'
 import TechnicalDrawingModal from '~/components/product/TechnicalDrawingModal.vue'
+
+const { t, locale } = useI18n()
 
 const {
   productData,
@@ -27,21 +31,31 @@ const {
 } = useGreenhouseProduct()
 
 useHead({
-  title: 'Detail Produk Struktural Green House / Spring Clip - Kencana Ahlinya Baja Ringan',
+  title: computed(() => locale.value === 'en'
+    ? 'Product Detail Structural Green House / Spring Clip - Kencana Light Steel Expert'
+    : 'Detail Produk Struktural Green House / Spring Clip - Kencana Ahlinya Baja Ringan'
+  ),
   meta: [
     {
       name: 'description',
-      content:
-        'Produk / Struktural Green House / Spring Clip. Spring clip hadir sebagai alat bantu untuk memasang plastik UV atau paranet pada proses pembuatan greenhouse (pembangunan rangkanya). Dengan spring clip, Anda bisa memasang plastik UV dengan rapi dan kuat, dengan metode penjepitan yang dihasilkan oleh bantuan spring clip.'
+      content: computed(() => locale.value === 'en'
+        ? 'Products / Structural Green House / Spring Clip. Spring clip serves as an auxiliary tool for installing UV plastic or shading net during greenhouse construction.'
+        : 'Produk / Struktural Green House / Spring Clip. Spring clip hadir sebagai alat bantu untuk memasang plastik UV atau paranet pada proses pembuatan greenhouse (pembangunan rangkanya). Dengan spring clip, Anda bisa memasang plastik UV dengan rapi dan kuat, dengan metode penjepitan yang dihasilkan oleh bantuan spring clip.'
+      )
     },
     {
       property: 'og:title',
-      content: 'Detail Produk Struktural Green House / Spring Clip - Kencana Ahlinya Baja Ringan'
+      content: computed(() => locale.value === 'en'
+        ? 'Product Detail Structural Green House / Spring Clip - Kencana Light Steel Expert'
+        : 'Detail Produk Struktural Green House / Spring Clip - Kencana Ahlinya Baja Ringan'
+      )
     },
     {
       property: 'og:description',
-      content:
-        'Spring clip hadir sebagai alat bantu untuk memasang plastik UV atau paranet pada proses pembuatan greenhouse dengan rapi dan kuat dari KENCANA.'
+      content: computed(() => locale.value === 'en'
+        ? 'Spring clip serves as an auxiliary tool for installing UV plastic or shading net during greenhouse construction neatly and firmly from KENCANA.'
+        : 'Spring clip hadir sebagai alat bantu untuk memasang plastik UV atau paranet pada proses pembuatan greenhouse dengan rapi dan kuat dari KENCANA.'
+      )
     },
     {
       property: 'og:image',
@@ -74,11 +88,11 @@ useHead({
     <!-- 2. Intro Section: Physical Profile Sample + Clean HTML 3-Detail Showcase -->
     <GreenhouseIntroSection
       :standing-image="productData.sideImage"
-      :standing-image-alt="`Sampel Produk ${productData.title} KENCANA`"
+      :standing-image-alt="locale === 'en' ? `KENCANA ${productData.title} Product Sample` : `Sampel Produk ${productData.title} KENCANA`"
       :badge-text="productData.introBadge"
       :tagline="productData.introHeading"
       :description="productData.introDescription"
-      section-title="Keunggulan Struktur &amp; Detail Spring Clip KENCANA"
+      :section-title="locale === 'en' ? 'Structural Superiority & KENCANA Spring Clip Details' : 'Keunggulan Struktur & Detail Spring Clip KENCANA'"
       :cards="introCards"
     />
 
@@ -132,7 +146,7 @@ useHead({
     <section class="w-full bg-[#C90000] overflow-hidden leading-none block">
       <img
         src="/assets/img/prefoot.png"
-        alt="Membangun Negeri Bersama KENCANA"
+        :alt="locale === 'en' ? 'Building the Nation with KENCANA' : 'Membangun Negeri Bersama KENCANA'"
         class="w-full h-auto object-cover block"
         loading="lazy"
       />
@@ -142,7 +156,7 @@ useHead({
     <TechnicalDrawingModal
       :is-open="isTechnicalDrawingOpen"
       :image-url="productData.technicalDrawingImage"
-      title="Gambar Teknis Profil Spring Clip — KENCANA"
+      :title="locale === 'en' ? 'Technical Drawing Spring Clip Profile — KENCANA' : 'Gambar Teknis Profil Spring Clip — KENCANA'"
       @close="closeTechnicalDrawing"
     />
   </div>

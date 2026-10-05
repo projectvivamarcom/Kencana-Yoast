@@ -1,3 +1,6 @@
+import { computed } from 'vue'
+import { useI18n } from '~/composables/useI18n'
+
 export interface ProductCategory {
   id: string
   title: string
@@ -15,16 +18,18 @@ export interface ApplicationReference {
 }
 
 export const useProductCatalog = () => {
-  const heroData = {
-    image: '/assets/img/produk/hero-banner.webp',
-    alt: 'Layanan dan Produk Kencana Ahlinya Baja Ringan'
-  }
+  const { t, locale } = useI18n()
 
-  const categories: ProductCategory[] = [
+  const heroData = computed(() => ({
+    image: '/assets/img/produk/hero-banner.webp',
+    alt: locale.value === 'en' ? 'Kencana Lightweight Steel Services & Products' : 'Layanan dan Produk Kencana Ahlinya Baja Ringan'
+  }))
+
+  const categories = computed<ProductCategory[]>(() => [
     {
       id: 'dekoratif',
-      title: 'Dekoratif/Arsitektural',
-      subTitle: 'Produk',
+      title: locale.value === 'en' ? 'Decorative/Architectural' : 'Dekoratif/Arsitektural',
+      subTitle: locale.value === 'en' ? 'Products' : 'Produk',
       href: '/produk-dekoratif',
       image: '/assets/img/produk/cat-dekoratif.png',
       alt: 'Produk Dekoratif dan Arsitektural Kencana'
@@ -32,23 +37,23 @@ export const useProductCatalog = () => {
     {
       id: 'roofing-walling',
       title: 'Roofing & Walling',
-      subTitle: 'Produk',
+      subTitle: locale.value === 'en' ? 'Products' : 'Produk',
       href: '/products?cat=roofing',
       image: '/assets/img/produk/cat-roofing.png',
       alt: 'Produk Roofing and Walling Kencana'
     },
     {
       id: 'struktural',
-      title: 'Struktural',
-      subTitle: 'Produk',
+      title: locale.value === 'en' ? 'Structural' : 'Struktural',
+      subTitle: locale.value === 'en' ? 'Products' : 'Produk',
       href: '/products?cat=struktural',
       image: '/assets/img/produk/cat-struktural.png',
       alt: 'Produk Baja Struktural Kencana'
     },
     {
       id: 'greenhouse',
-      title: 'Kerangka Green House',
-      subTitle: 'Produk',
+      title: locale.value === 'en' ? 'Greenhouse Frame' : 'Kerangka Green House',
+      subTitle: locale.value === 'en' ? 'Products' : 'Produk',
       href: '/products?cat=greenhouse',
       image: '/assets/img/produk/cat-greenhouse.png',
       alt: 'Produk Kerangka Green House Kencana'
@@ -56,47 +61,47 @@ export const useProductCatalog = () => {
     {
       id: 'peb',
       title: 'PEB Kencana',
-      subTitle: 'Produk',
+      subTitle: locale.value === 'en' ? 'Products' : 'Produk',
       href: '/products?cat=peb',
       image: '/assets/img/produk/cat-peb.png',
       alt: 'Produk Pre-Engineered Building Kencana'
     },
     {
       id: 'pendukung',
-      title: 'Pendukung',
-      subTitle: 'Produk',
+      title: locale.value === 'en' ? 'Supporting' : 'Pendukung',
+      subTitle: locale.value === 'en' ? 'Products' : 'Produk',
       href: '/products?cat=pendukung',
       image: '/assets/img/produk/cat-pendukung.png',
       alt: 'Produk Komponen Pendukung Kencana'
     }
-  ]
+  ])
 
-  const applicationReferences: ApplicationReference[] = [
+  const applicationReferences = computed<ApplicationReference[]>(() => [
     {
       id: 'app-1',
-      title: 'Pintu Interior Minimalis',
+      title: locale.value === 'en' ? 'Minimalist Interior Door' : 'Pintu Interior Minimalis',
       image: '/assets/img/produk/app-pintu.png',
       alt: 'Referensi Aplikasi Pintu Kencana'
     },
     {
       id: 'app-2',
-      title: 'Interior Kamar Mandi & Partisi',
+      title: locale.value === 'en' ? 'Bathroom Interior & Partition' : 'Interior Kamar Mandi & Partisi',
       image: '/assets/img/produk/app-5-1.png',
       alt: 'Referensi Aplikasi Interior Kencana'
     },
     {
       id: 'app-3',
-      title: 'Talang Air & Sistem Atap Baja Ringan',
+      title: locale.value === 'en' ? 'Rain Gutter & Steel Roofing System' : 'Talang Air & Sistem Atap Baja Ringan',
       image: '/assets/img/produk/app-gutter.png',
       alt: 'Referensi Aplikasi Talang Air Kencana'
     },
     {
       id: 'app-4',
-      title: 'Kanopi & Fasad Arsitektural',
+      title: locale.value === 'en' ? 'Architectural Canopy & Facade' : 'Kanopi & Fasad Arsitektural',
       image: '/assets/img/produk/app-whatsapp.png',
       alt: 'Referensi Aplikasi Fasad Kencana'
     }
-  ]
+  ])
 
   return {
     heroData,
@@ -104,4 +109,3 @@ export const useProductCatalog = () => {
     applicationReferences
   }
 }
-

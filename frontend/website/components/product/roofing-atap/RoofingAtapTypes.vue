@@ -1,6 +1,9 @@
 <script setup lang="ts">
 import { LayoutGrid, CheckCircle2, ArrowRight, Ruler, Layers } from 'lucide-vue-next'
 import type { RoofingAtapTypeItem } from '~/composables/useRoofingAtapDetailProducts'
+import { useI18n } from '~/composables/useI18n'
+
+const { t, locale } = useI18n()
 
 defineProps<{
   types?: RoofingAtapTypeItem[]
@@ -15,13 +18,13 @@ defineProps<{
       <div class="text-center max-w-3xl mx-auto mb-12">
         <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-100 text-[#E31E24] text-xs font-extrabold uppercase tracking-wider mb-3">
           <LayoutGrid class="w-3.5 h-3.5" />
-          <span>TIPE &amp; VARIAN UKURAN</span>
+          <span>{{ t('product_page.types_size_variants') }}</span>
         </div>
         <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight mb-3">
-          Pilihan Tipe {{ productTitle }}
+          {{ t('product_page.type_choices') }} {{ productTitle }}
         </h2>
         <p class="text-sm sm:text-base text-slate-600">
-          Tersedia dalam varian ukuran lebar modular untuk menyesuaikan bentang bangunan, kecepatan waktu perakitan, dan efisiensi anggaran proyek Anda.
+          {{ locale === 'en' ? 'Available in modular width options to suit building spans, assembly speed, and your project budget efficiency.' : 'Tersedia dalam varian ukuran lebar modular untuk menyesuaikan bentang bangunan, kecepatan waktu perakitan, dan efisiensi anggaran proyek Anda.' }}
         </p>
       </div>
 
@@ -53,21 +56,21 @@ defineProps<{
               <div class="flex items-center justify-between text-xs sm:text-sm">
                 <span class="text-slate-500 flex items-center gap-1.5 font-medium">
                   <Ruler class="w-4 h-4 text-slate-400" />
-                  <span>Lebar Efektif:</span>
+                  <span>{{ t('product_page.effective_width') }}:</span>
                 </span>
                 <span class="font-extrabold text-slate-900">{{ item.lebarEfektif }}</span>
               </div>
               <div class="flex items-center justify-between text-xs sm:text-sm pt-2 border-t border-slate-100">
                 <span class="text-slate-500 flex items-center gap-1.5 font-medium">
                   <Layers class="w-4 h-4 text-slate-400" />
-                  <span>Tinggi Gelombang:</span>
+                  <span>{{ locale === 'en' ? 'Rib Height:' : 'Tinggi Gelombang:' }}</span>
                 </span>
                 <span class="font-extrabold text-slate-900">{{ item.tinggiGelombang }}</span>
               </div>
             </div>
 
             <div class="text-xs text-slate-600 leading-relaxed">
-              <strong class="text-slate-900 block mb-1">Aplikasi Rekomendasi:</strong>
+              <strong class="text-slate-900 block mb-1">{{ locale === 'en' ? 'Recommended Application:' : 'Aplikasi Rekomendasi:' }}</strong>
               {{ item.aplikasi }}
             </div>
           </div>
@@ -75,13 +78,13 @@ defineProps<{
           <div class="mt-6 pt-4 border-t border-slate-200 flex items-center justify-between">
             <div class="flex items-center gap-1.5 text-xs font-bold text-emerald-600">
               <CheckCircle2 class="w-4 h-4" />
-              <span>Presisi Teruji</span>
+              <span>{{ locale === 'en' ? 'Tested Precision' : 'Presisi Teruji' }}</span>
             </div>
             <NuxtLink
               to="/contact"
               class="inline-flex items-center gap-1 text-xs font-bold text-[#E31E24] hover:text-red-700 transition-colors"
             >
-              <span>Minta Sampel &amp; Brosur</span>
+              <span>{{ locale === 'en' ? 'Request Sample & Brochure' : 'Minta Sampel & Brosur' }}</span>
               <ArrowRight class="w-3.5 h-3.5" />
             </NuxtLink>
           </div>
@@ -94,20 +97,19 @@ defineProps<{
         class="max-w-2xl mx-auto bg-slate-50 rounded-2xl p-6 sm:p-8 border border-slate-200 text-center"
       >
         <h3 class="text-lg font-bold text-slate-900 mb-2">
-          Format Standar Modular {{ productTitle }}
+          {{ locale === 'en' ? 'Standard Modular Format ' + productTitle : 'Format Standar Modular ' + productTitle }}
         </h3>
         <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
-          Produk diproduksi presisi tinggi secara custom (cut-to-length) sesuai ukuran bentang konstruksi proyek Anda, menjamin kemudahan pemasangan tanpa sambungan berlebih.
+          {{ locale === 'en' ? 'Products are manufactured with high precision on a custom (cut-to-length) basis according to your project construction span, ensuring easy installation without excessive joints.' : 'Produk diproduksi presisi tinggi secara custom (cut-to-length) sesuai ukuran bentang konstruksi proyek Anda, menjamin kemudahan pemasangan tanpa sambungan berlebih.' }}
         </p>
         <NuxtLink
           to="/contact"
           class="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#E31E24] text-white text-xs font-bold hover:bg-red-700 transition-colors"
         >
-          <span>Konsultasi Ukuran Custom</span>
+          <span>{{ locale === 'en' ? 'Consult Custom Dimensions' : 'Konsultasi Ukuran Custom' }}</span>
           <ArrowRight class="w-4 h-4" />
         </NuxtLink>
       </div>
     </div>
   </section>
 </template>
-

@@ -205,15 +205,15 @@ export const useEcodeckNtProduct = () => {
     parentCategoryUrl: '/produk-struktural-2',
     subCategory: 'Struktural Decking',
     subCategoryUrl: '/products?cat=struktural-decking',
-    heroBgImage: '/assets/struktural/decking-hero-bg.png',
+    heroBgImage: '/assets/struktural/hero-decking-ecodeck_nt.png',
     introBadge: 'SISTEM FLOORDECK RIGID MODERN & BEKISTING PERMANEN',
     introHeading: 'Ecodeck NT KENCANA',
     introDescription:
       'KENCANA menghadirkan sistem floordeck dengan teknologi terbaru yang lebih rigid, dirancang untuk menggantikan fungsi bekisting tradisional secara permanen. Dirancang sedemikian rupa dengan lebar efektif 1000 mm, membuat plat lantai ini mudah dipasang, hemat waktu kerja, dan memiliki kekuatan penopang yang andal.',
     sideImage: '/assets/struktural/prod-decking-ecodeck-nt-raw.png',
-    technicalBannerBg: '/assets/struktural/decking-technical-banner.jpg',
+    technicalBannerBg: '/assets/struktural/tech-banner-ecodeck_nt.jpg',
     technicalBannerText:
-      'Dirancang sedemikian rupa dengan teknologi rigid, membuat floordeck ini mudah dipasang dan kokoh menggantikan bekisting kayu.',
+      'Dirancang sedemikian rupa dengan lebar tidak sampai setengah meter, membuat atap ini mudah dipasang',
     technicalDrawingImage: '/assets/struktural/spek-ecodeck-nt.png',
     model3dUrl: '/assets/struktural/Ecodeck-Reborn.glb',
     installationVideoUrl: 'https://www.youtube-nocookie.com/embed/g2D2qUe173E'

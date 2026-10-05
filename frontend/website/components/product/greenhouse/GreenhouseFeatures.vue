@@ -7,6 +7,9 @@ import {
   Sparkles
 } from 'lucide-vue-next'
 import type { GreenhouseFeatureItem } from '~/composables/useGreenhouseProduct'
+import { useI18n } from '~/composables/useI18n'
+
+const { t } = useI18n()
 
 defineProps<{
   features: GreenhouseFeatureItem[]
@@ -27,7 +30,7 @@ const iconMap = [
       <!-- Section Header: Warm bronze centered title matching Ceiling & Louvre -->
       <div class="text-center">
         <h2 class="text-xl sm:text-2xl font-bold text-[#8A5B2D] tracking-tight">
-          Fitur &amp; Keunggulan
+          {{ t('product_page.features_advantages') }}
         </h2>
       </div>
 

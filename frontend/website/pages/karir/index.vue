@@ -26,7 +26,9 @@ import {
   Sparkles
 } from 'lucide-vue-next'
 import { useCareers } from '~/composables/useCareers'
+import { useI18n } from '~/composables/useI18n'
 
+const { t } = useI18n()
 const { jobs, fetchLiveJobs } = useCareers()
 
 // Filter and Search State
@@ -304,19 +306,19 @@ onMounted(() => {
 
 // SEO Configurations (Internal Routes)
 useHead({
-  title: 'Karir & Budaya Kerja PT Kencana Maju Bersama - Ahlinya Baja Ringan',
+  title: computed(() => `${t('careers.title', {}, 'Karir')} & Budaya Kerja PT Kencana Maju Bersama - Ahlinya Baja Ringan`),
   meta: [
     {
       name: 'description',
-      content: 'Temukan peluang karir eksekutif, manajerial, dan operasional di PT Kencana Maju Bersama. Bergabunglah bersama 65+ cabang kami di seluruh Indonesia.'
+      content: computed(() => t('careers.subtitle', {}, 'Temukan peluang karir eksekutif, manajerial, dan operasional di PT Kencana Maju Bersama. Bergabunglah bersama 65+ cabang kami di seluruh Indonesia.'))
     }
   ],
 })
 
 useSeoMeta({
-  title: 'Karir & Budaya Kerja PT Kencana Maju Bersama - Ahlinya Baja Ringan',
-  ogTitle: 'Karir & Peluang Kerja PT Kencana Maju Bersama',
-  ogDescription: 'Bergabung dengan pelopor industri baja ringan berstandar SNI di Indonesia. Temukan posisi karir yang sesuai dengan aspirasi profesional Anda.',
+  title: computed(() => `${t('careers.title', {}, 'Karir')} & Budaya Kerja PT Kencana Maju Bersama - Ahlinya Baja Ringan`),
+  ogTitle: computed(() => `${t('careers.title', {}, 'Karir')} & Peluang Kerja PT Kencana Maju Bersama`),
+  ogDescription: computed(() => t('careers.subtitle', {}, 'Bergabung dengan pelopor industri baja ringan berstandar SNI di Indonesia. Temukan posisi karir yang sesuai dengan aspirasi profesional Anda.')),
   ogUrl: '/karir',
   ogImage: '/assets/img/Logo-Kencana-Ahlinya-Baja-Ringan.webp'
 })
@@ -598,7 +600,7 @@ useSeoMeta({
             <!-- Location Filter -->
             <div class="lg:col-span-4">
               <label for="location-filter" class="block text-xs font-bold text-slate-700 mb-1.5">
-                Pilih Lokasi Cabang
+                {{ t('careers.location', {}, 'Pilih Lokasi Cabang') }}
               </label>
               <div class="relative">
                 <select 
@@ -606,7 +608,7 @@ useSeoMeta({
                   v-model="selectedLocation"
                   class="w-full appearance-none bg-slate-50 border border-slate-200 rounded-xl pl-4 pr-10 py-3 sm:py-2.5 text-base sm:text-sm font-semibold text-slate-800 focus:outline-none focus:border-red-500 focus:bg-white transition-all shadow-inner"
                 >
-                  <option value="All">Semua Lokasi Cabang</option>
+                  <option value="All">{{ t('careers.all_locations', {}, 'Semua Lokasi Cabang') }}</option>
                   <option v-for="loc in locations" :key="loc" :value="loc">
                     Area {{ loc }}
                   </option>
@@ -618,7 +620,7 @@ useSeoMeta({
             <!-- Department Filter -->
             <div class="lg:col-span-4">
               <label for="dept-filter" class="block text-xs font-bold text-slate-700 mb-1.5">
-                Departemen / Divisi
+                {{ t('careers.department', {}, 'Departemen / Divisi') }}
               </label>
               <div class="relative">
                 <select 
@@ -626,7 +628,7 @@ useSeoMeta({
                   v-model="selectedDepartment"
                   class="w-full appearance-none bg-slate-50 border border-slate-200 rounded-xl pl-4 pr-10 py-3 sm:py-2.5 text-base sm:text-sm font-semibold text-slate-800 focus:outline-none focus:border-red-500 focus:bg-white transition-all shadow-inner"
                 >
-                  <option value="All">Semua Departemen</option>
+                  <option value="All">{{ t('careers.all_departments', {}, 'Semua Departemen') }}</option>
                   <option v-for="dept in departments" :key="dept" :value="dept">
                     {{ dept }}
                   </option>
@@ -638,14 +640,14 @@ useSeoMeta({
             <!-- Keyword Search -->
             <div class="sm:col-span-2 lg:col-span-4">
               <label for="job-search" class="block text-xs font-bold text-slate-700 mb-1.5">
-                Cari Kata Kunci
+                {{ t('common.search', {}, 'Cari Kata Kunci') }}
               </label>
               <div class="relative">
                 <input 
                   id="job-search"
                   v-model="searchQuery"
                   type="text"
-                  placeholder="Cari posisi, kualifikasi..."
+                  :placeholder="t('careers.search_placeholder', {}, 'Cari posisi, kualifikasi...')"
                   class="w-full bg-slate-50 border border-slate-200 rounded-xl pl-10 pr-4 py-3 sm:py-2.5 text-base sm:text-sm text-slate-900 focus:outline-none focus:border-red-500 focus:bg-white transition-all shadow-inner placeholder:text-slate-400"
                 />
                 <Search class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
@@ -708,10 +710,10 @@ useSeoMeta({
               <!-- Card Bottom Action -->
               <div class="mt-5 sm:mt-6 pt-4 border-t border-slate-100 flex items-center justify-between">
                 <span class="inline-flex items-center space-x-1.5 text-xs font-bold text-red-600 group-hover:text-red-700 transition-colors">
-                  <span>Lihat Detail & Lamar</span>
+                  <span>{{ t('careers.apply_now', {}, 'Lihat Detail & Lamar') }}</span>
                   <span class="group-hover:translate-x-1.5 transition-transform duration-300">→</span>
                 </span>
-                <span class="text-[11px] text-slate-400 font-medium hidden min-[400px]:inline">Buka Halaman</span>
+                <span class="text-[11px] text-slate-400 font-medium hidden min-[400px]:inline">{{ t('common.view_detail', {}, 'Buka Halaman') }}</span>
               </div>
             </NuxtLink>
           </div>
@@ -798,16 +800,16 @@ useSeoMeta({
         <!-- Empty Results Message -->
         <div v-else class="text-center py-12 sm:py-16 bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 space-y-3">
           <Briefcase class="w-12 h-12 text-slate-300 mx-auto" />
-          <h3 class="text-base font-bold text-slate-800">Tidak ada lowongan yang cocok dengan kriteria pencarian</h3>
+          <h3 class="text-base font-bold text-slate-800">{{ t('careers.empty', {}, 'Tidak ada lowongan yang cocok dengan kriteria pencarian') }}</h3>
           <p class="text-xs text-slate-500 max-w-sm mx-auto">
-            Coba setel kembali filter lokasi atau kata kunci pencarian untuk melihat seluruh posisi yang tersedia.
+            {{ t('careers.empty_desc', {}, 'Coba setel kembali filter lokasi atau kata kunci pencarian untuk melihat seluruh posisi yang tersedia.') }}
           </p>
           <button 
             type="button"
             @click="selectedLocation = 'All'; selectedDepartment = 'All'; searchQuery = ''"
             class="px-5 py-2.5 rounded-xl text-xs font-bold text-red-600 bg-red-50 hover:bg-red-100 transition-colors cursor-pointer"
           >
-            Reset Semua Filter
+            {{ t('careers.reset_filter', {}, 'Reset Semua Filter') }}
           </button>
         </div>
       </section>

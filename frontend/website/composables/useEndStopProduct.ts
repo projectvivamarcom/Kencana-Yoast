@@ -43,7 +43,7 @@ export const useEndStopProduct = () => {
     parentCategoryUrl: '/products',
     subCategory: 'Struktural Decking',
     subCategoryUrl: '/products?cat=struktural-decking',
-    heroBgImage: '/assets/struktural/decking-hero-bg.png',
+    heroBgImage: '/assets/struktural/hero-decking-end_stop.webp',
     horizontalProductImage: '/assets/struktural/card-clean-endstop.png',
     model3dUrl: '',
     has3dModel: false,
@@ -52,9 +52,9 @@ export const useEndStopProduct = () => {
     introDescription:
       'End Stop KENCANA hadir sebagai komponen pendukung dek lantai dengan sirip pengaku yang membantu memperkuat ikatan dengan beton setelah pengecoran serta mengurangi risiko getaran dan pergeseran. Dirancang sedemikian rupa dengan lebar tidak sampai setengah meter, membuat atap ini mudah dipasang.',
     technicalDrawingImage: '/assets/struktural/spek-endstop.png',
-    technicalBannerBg: '/assets/struktural/decking-technical-banner.jpg',
+    technicalBannerBg: '/assets/struktural/tech-banner-endstop.jpg',
     technicalBannerText:
-      'Pelat End Stop KENCANA berbahan Zinium G550, dirancang presisi untuk menutup rongga gelombang floordeck dan mencegah luberan semen cor.'
+      'Dirancang sedemikian rupa dengan lebar tidak sampai setengah meter, membuat atap ini mudah dipasang'
   }
 
   // 3 HTML Anatomy cards
@@ -74,8 +74,8 @@ export const useEndStopProduct = () => {
       title: 'Hasil Pengecoran Rapi & Presisi',
       description:
         'Memberikan batas tepi cor beton yang rata, lurus, dan padat sempurna tanpa perlu pembongkaran bekisting papan kayu tepi yang rumit.',
-      image: '/assets/struktural/exp-decking-floordeck-kekuatan.jpg',
-      imageAlt: 'End Stop Hasil Pengecoran Rapi'
+      image: '/assets/struktural/endstop-detail-instalasi-tepi.png',
+      imageAlt: 'Instalasi End Stop Kencana Penahan Tepi Pengecoran'
     },
     {
       id: 'showcase-3',
@@ -83,8 +83,8 @@ export const useEndStopProduct = () => {
       title: 'Material Baja Zinium G550',
       description:
         'Dibuat dari baja lapis seng-aluminium mutu tinggi yang tahan korosi dan memiliki kekakuan prima menahan tekanan beton basah.',
-      image: '/assets/struktural/exp-decking-lantai-dua.jpg',
-      imageAlt: 'End Stop Tahan Karat Zinium'
+      image: '/assets/struktural/endstop-detail-zinium-g550.jpg',
+      imageAlt: 'Profil End Stop Baja Zinium G550 Kencana'
     }
   ]
 

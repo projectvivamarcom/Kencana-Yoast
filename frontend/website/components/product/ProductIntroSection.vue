@@ -1,5 +1,8 @@
 <script setup lang="ts">
 import { computed } from 'vue'
+import { useI18n } from '~/composables/useI18n'
+
+const { t, locale } = useI18n()
 
 export interface ShowcaseItem {
   id?: string
@@ -10,35 +13,41 @@ export interface ShowcaseItem {
   imageAlt?: string
 }
 
-const defaultShowcaseItems: ShowcaseItem[] = [
-  {
-    id: 'pu-insulation',
-    badge: 'Isolasi Termal & Efisiensi Energi',
-    title: 'Menahan Panas dengan Lapisan Polyurethane (PU)',
-    description:
-      'Lapisan busa Polyurethane (PU) padat berdensitas tinggi untuk meredam suhu panas matahari dan kebisingan secara optimal, menjaga ruangan tetap sejuk dan hemat konsumsi listrik pendingin ruangan.',
-    image: '/assets/img/ceiling-feature-pu-clean.png',
-    imageAlt: 'Menahan Panas dengan Lapisan Polyurethane (PU)'
-  },
-  {
-    id: 'air-pocket',
-    badge: 'Sirkulasi Alami',
-    title: 'Menyimpan Udara',
-    description:
-      'Geometri gelombang kontur menciptakan bantalan rongga udara yang melancarkan ventilasi alami, mereduksi kelembapan, dan menstabilkan suhu ruangan.',
-    image: '/assets/img/ceiling-feature-air-clean.png',
-    imageAlt: 'Rongga Udara Ceiling 3D'
-  },
-  {
-    id: 'ceiling-3d',
-    badge: 'Presisi Sambungan Interlock',
-    title: 'Ceiling 3D',
-    description:
-      'Sistem profil kuncian presisi tanpa celah sambungan sekrup yang tampak, menghasilkan plafon rata, kokoh, dan berdimensi estetis modern.',
-    image: '/assets/img/ceiling-feature-profile-clean.png',
-    imageAlt: 'Profil Interlocking Ceiling 3D KENCANA'
-  }
-]
+const defaultShowcaseItems = computed<ShowcaseItem[]>(() => {
+  const isEn = locale.value === 'en'
+  return [
+    {
+      id: 'pu-insulation',
+      badge: isEn ? 'Thermal Insulation & Energy Efficiency' : 'Isolasi Termal & Efisiensi Energi',
+      title: isEn ? 'Heat Retention with Polyurethane (PU) Layer' : 'Menahan Panas dengan Lapisan Polyurethane (PU)',
+      description: isEn
+        ? 'High-density solid Polyurethane (PU) foam layer to optimally dampen solar heat and noise, keeping the room cool and saving air conditioning electricity.'
+        : 'Lapisan busa Polyurethane (PU) padat berdensitas tinggi untuk meredam suhu panas matahari dan kebisingan secara optimal, menjaga ruangan tetap sejuk dan hemat konsumsi listrik pendingin ruangan.',
+      image: '/assets/img/ceiling-feature-pu-clean.png',
+      imageAlt: isEn ? 'Heat Retention with Polyurethane (PU) Layer' : 'Menahan Panas dengan Lapisan Polyurethane (PU)'
+    },
+    {
+      id: 'air-pocket',
+      badge: isEn ? 'Natural Circulation' : 'Sirkulasi Alami',
+      title: isEn ? 'Air Pocket Reservoir' : 'Menyimpan Udara',
+      description: isEn
+        ? 'Contoured wave geometry creates air cavity cushions that promote natural ventilation, reduce humidity, and stabilize room temperature.'
+        : 'Geometri gelombang kontur menciptakan bantalan rongga udara yang melancarkan ventilasi alami, mereduksi kelembapan, dan menstabilkan suhu ruangan.',
+      image: '/assets/img/ceiling-feature-air-clean.png',
+      imageAlt: isEn ? '3D Ceiling Air Pocket' : 'Rongga Udara Ceiling 3D'
+    },
+    {
+      id: 'ceiling-3d',
+      badge: isEn ? 'Interlock Joint Precision' : 'Presisi Sambungan Interlock',
+      title: 'Ceiling 3D',
+      description: isEn
+        ? 'Precision locking profile system with no visible screw joints, creating a smooth, sturdy ceiling with modern aesthetics.'
+        : 'Sistem profil kuncian presisi tanpa celah sambungan sekrup yang tampak, menghasilkan plafon rata, kokoh, dan berdimensi estetis modern.',
+      image: '/assets/img/ceiling-feature-profile-clean.png',
+      imageAlt: isEn ? 'KENCANA 3D Ceiling Interlocking Profile' : 'Profil Interlocking Ceiling 3D KENCANA'
+    }
+  ]
+})
 
 const props = withDefaults(
   defineProps<{
@@ -55,7 +64,7 @@ const props = withDefaults(
     description: '',
     categoryTag: 'KENCANA Architectural Series',
     productImage: '/assets/img/ceiling-standing-trimmed.png',
-    showcaseHeading: 'Keunggulan Struktur & Desain Produk',
+    showcaseHeading: '',
     showcaseItems: () => [],
     hideShowcase: false
   }
@@ -65,7 +74,7 @@ const resolvedShowcase = computed(() => {
   if (props.showcaseItems && props.showcaseItems.length > 0) {
     return props.showcaseItems
   }
-  return defaultShowcaseItems
+  return defaultShowcaseItems.value
 })
 </script>
 
@@ -106,10 +115,10 @@ const resolvedShowcase = computed(() => {
         <!-- Section Header -->
         <div class="text-center max-w-xl mx-auto mb-8 sm:mb-12">
           <span class="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-slate-500 block mb-1">
-            Teknologi &amp; Anatomi Produk
+            {{ t('product_page.tech_anatomy') }}
           </span>
           <h3 class="text-lg sm:text-xl md:text-2xl font-extrabold text-slate-900 tracking-tight">
-            {{ showcaseHeading }}
+            {{ showcaseHeading || t('product_page.structure_design_heading') }}
           </h3>
         </div>
 

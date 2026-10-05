@@ -12,6 +12,9 @@ import {
   ShieldCheck,
   Sparkles
 } from 'lucide-vue-next'
+import { useI18n } from '~/composables/useI18n'
+
+const { t, locale } = useI18n()
 
 // ShowcaseSection: Proyek Roll On Site (Video YT), Penghargaan Produk (5 Piala), & Apa Kata #SobatKENCANA
 
@@ -168,16 +171,17 @@ const testimonial = {
                   class="text-2xl sm:text-3xl lg:text-[32px]
                   font-extrabold text-white tracking-tight leading-tight"
                 >
-                  Proyek Roll On Site
+                  {{ t('home.showcase_roll_on_site') }}
                 </h2>
 
                 <p
                   class="text-xs sm:text-[13px] text-white/95
                   leading-relaxed font-normal"
                 >
-                  Atap yang digunakan untuk Roll On Site diproduksi secara langsung
-                  di lokasi proyek, sehingga memberikan efisiensi bagi customer,
-                  baik dari segi biaya maupun waktu dalam pemasangan atap.
+                  {{ locale === 'en' 
+                    ? 'Roofing manufactured directly on project sites provides outstanding cost and time efficiency for customers during installation.'
+                    : 'Atap yang digunakan untuk Roll On Site diproduksi secara langsung di lokasi proyek, sehingga memberikan efisiensi bagi customer, baik dari segi biaya maupun waktu dalam pemasangan atap.'
+                  }}
                 </p>
 
                 <div class="pt-1">
@@ -190,7 +194,7 @@ const testimonial = {
                     font-bold text-xs shadow-lg transition-all
                     transform hover:scale-105"
                   >
-                    Selengkapnya
+                    {{ t('common.read_more') }}
                   </a>
                 </div>
               </div>
@@ -218,7 +222,7 @@ const testimonial = {
         <!-- Title: "Penghargaan produk" + Logo KENCANA (gambar) -->
         <div class="space-y-2">
           <h3 class="text-xl sm:text-2xl font-bold text-red-600">
-            Penghargaan produk
+            {{ t('home.showcase_awards') }}
           </h3>
           <img
             src="/assets/img/logokmb.png"
@@ -277,9 +281,9 @@ const testimonial = {
           <div class="lg:col-span-7 flex flex-col items-center justify-center text-center px-4 sm:px-8 lg:px-12 order-1 lg:order-2 py-4 lg:py-16 self-center">
             <!-- Gray Heading Above Quote -->
             <h2 class="text-3xl sm:text-4xl lg:text-[44px] font-bold text-slate-400 tracking-tight leading-tight">
-              Apa Kata
+              {{ locale === 'en' ? 'What' : 'Apa Kata' }}
               <br />
-              <span class="font-extrabold text-slate-500">#SobatKENCANA</span>
+              <span class="font-extrabold text-slate-500">#SobatKENCANA {{ locale === 'en' ? 'Say' : '' }}</span>
             </h2>
 
             <!-- Red Quote Mark Icon -->

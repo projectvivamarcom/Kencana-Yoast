@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ref, onMounted, onUnmounted } from 'vue'
+import { useI18n } from '~/composables/useI18n'
 import type { NavSectionItem } from '~/types/product'
 
 const props = defineProps<{
@@ -10,6 +11,22 @@ const props = defineProps<{
 const emit = defineEmits<{
   (e: 'update:activeSection', id: string): void
 }>()
+
+const { t } = useI18n()
+
+const formatLabel = (label: string) => {
+  const map: Record<string, string> = {
+    'Spesifikasi': t('product_page.specs') || 'Spesifikasi',
+    'Fitur & Keunggulan': t('product_page.features_advantages') || 'Fitur & Keunggulan',
+    'Aksesori & Penunjang': t('product_page.accessories_support') || 'Aksesori & Penunjang',
+    'Komponen Pelengkap': t('product_page.complementary_components') || 'Komponen Pelengkap',
+    'Pilihan Warna': t('product_page.color_choices') || 'Pilihan Warna',
+    'Pilihan Tipe': t('product_page.type_choices') || 'Pilihan Tipe',
+    'Tipe': t('product_page.type_choices') || 'Tipe',
+    'Instalasi': t('product_page.installation') || 'Instalasi'
+  }
+  return map[label] || label
+}
 
 const scrollToSection = (id: string) => {
   emit('update:activeSection', id)
@@ -64,7 +81,7 @@ onUnmounted(() => {
             ? 'text-white font-extrabold scale-[1.02]'
             : 'text-white/85 hover:text-white hover:bg-white/10 font-semibold'"
         >
-          {{ sec.label }}
+          {{ formatLabel(sec.label) }}
         </button>
       </div>
     </div>

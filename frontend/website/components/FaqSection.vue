@@ -1,5 +1,8 @@
 <script setup lang="ts">
 import { ref } from 'vue'
+import { useI18n } from '~/composables/useI18n'
+
+const { t, locale } = useI18n()
 
 // Default open index is 0 as seen in live site Screenshot 3
 const openIndex = ref<number | null>(0)
@@ -65,7 +68,7 @@ const faqs = [
           FAQs
         </h2>
         <p class="text-xs sm:text-sm text-slate-500 font-normal">
-          Kami akan menjawab pertanyaan yang sering diajukan tentang KENCANA
+          {{ locale === 'en' ? 'Frequently asked questions and answers about KENCANA' : 'Kami akan menjawab pertanyaan yang sering diajukan tentang KENCANA' }}
         </p>
       </div>
 

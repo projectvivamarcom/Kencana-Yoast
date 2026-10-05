@@ -13,11 +13,11 @@
         <NuxtLink 
           to="/" 
           class="flex items-center space-x-1.5 px-2.5 py-2 sm:py-1.5 rounded-xl text-xs font-semibold text-slate-300 hover:text-white hover:bg-slate-800 transition-colors"
-          title="Kembali ke Beranda Kencana"
-          aria-label="Kembali ke Beranda"
+          :title="locale === 'en' ? 'Back to Kencana Home' : 'Kembali ke Beranda Kencana'"
+          :aria-label="t('catalog.home')"
         >
           <ArrowLeft class="w-4 h-4 text-red-500" />
-          <span class="hidden md:inline">Beranda</span>
+          <span class="hidden md:inline">{{ t('catalog.home') }}</span>
         </NuxtLink>
 
         <div class="h-5 w-px bg-slate-800 hidden sm:block"></div>
@@ -28,18 +28,18 @@
           @click="toggleSidebar" 
           class="p-2 rounded-xl text-slate-300 hover:text-white hover:bg-slate-800 transition-colors flex items-center space-x-1.5 text-xs font-medium cursor-pointer"
           :class="isSidebarOpen ? 'bg-red-600/20 text-red-400 border border-red-500/30' : ''"
-          title="Buka / Tutup Panel Halaman & Daftar Isi"
-          aria-label="Buka atau tutup daftar isi"
+          :title="locale === 'en' ? 'Open / Close Table of Contents' : 'Buka / Tutup Panel Halaman & Daftar Isi'"
+          :aria-label="locale === 'en' ? 'Table of contents' : 'Daftar isi'"
         >
           <Menu class="w-4 h-4" />
-          <span class="hidden lg:inline">{{ isSidebarOpen ? 'Tutup Panel' : 'Daftar Isi & Lembar' }}</span>
+          <span class="hidden lg:inline">{{ isSidebarOpen ? t('catalog.close_toc') : t('catalog.toc') }}</span>
         </button>
 
         <!-- Brand Title -->
         <div class="hidden xl:flex items-center space-x-2 pl-2 border-l border-slate-800">
           <span class="w-2 h-2 rounded-full bg-red-600 animate-pulse"></span>
-          <span class="text-xs font-bold text-white tracking-wide uppercase">Katalog Resmi KENCANA</span>
-          <span class="text-[10px] text-slate-400 font-medium">Baja Ringan SNI</span>
+          <span class="text-xs font-bold text-white tracking-wide uppercase">{{ t('catalog.official_title') }}</span>
+          <span class="text-[10px] text-slate-400 font-medium">{{ t('catalog.sni_badge') }}</span>
         </div>
       </div>
 
@@ -154,16 +154,19 @@
         </button>
       </div>
 
-      <!-- Right: Sound, Fullscreen, Download & Share -->
+      <!-- Right: Language Switcher, Sound, Fullscreen, Download & Share -->
       <div class="flex items-center space-x-0.5 sm:space-x-2 shrink-0">
+        <!-- Minimalist Language Switcher in Catalog -->
+        <LanguageSwitcher :is-transparent="true" class="mr-1 sm:mr-2" />
+
         <!-- Sound FX Toggle -->
         <button 
           type="button" 
           @click="isSoundEnabled = !isSoundEnabled"
           class="p-2 rounded-xl transition-colors cursor-pointer"
           :class="isSoundEnabled ? 'text-amber-400 hover:bg-slate-800' : 'text-slate-600 hover:text-slate-400 hover:bg-slate-800'"
-          :title="isSoundEnabled ? 'Suara Lembaran Kertas Aktif' : 'Suara Lembaran Kertas Nonaktif'"
-          :aria-label="isSoundEnabled ? 'Matikan suara' : 'Nyalakan suara'"
+          :title="isSoundEnabled ? (locale === 'en' ? 'Paper Sound FX Active' : 'Suara Lembaran Kertas Aktif') : (locale === 'en' ? 'Paper Sound FX Muted' : 'Suara Lembaran Kertas Nonaktif')"
+          :aria-label="isSoundEnabled ? 'Mute sound' : 'Unmute sound'"
         >
           <Volume2 v-if="isSoundEnabled" class="w-4 h-4" />
           <VolumeX v-else class="w-4 h-4" />
@@ -174,7 +177,7 @@
           type="button" 
           @click="toggleFullscreen"
           class="p-2 rounded-xl text-slate-300 hover:text-white hover:bg-slate-800 transition-colors hidden sm:block cursor-pointer"
-          title="Layar Penuh"
+          :title="locale === 'en' ? 'Fullscreen' : 'Layar Penuh'"
         >
           <Maximize2 v-if="!isFullscreen" class="w-4 h-4" />
           <Minimize2 v-else class="w-4 h-4" />
@@ -185,7 +188,7 @@
           type="button" 
           @click="isShareModalOpen = true"
           class="p-2 rounded-xl text-slate-300 hover:text-white hover:bg-slate-800 transition-colors cursor-pointer"
-          title="Bagikan Katalog"
+          :title="locale === 'en' ? 'Share Catalog' : 'Bagikan Katalog'"
           aria-label="Bagikan katalog"
         >
           <Share2 class="w-4 h-4" />
@@ -196,11 +199,11 @@
           :href="pdfUrl" 
           download="KATALOG KENCANA 2026_compressed.pdf"
           class="flex items-center space-x-1.5 px-2.5 sm:px-3 py-2 sm:py-1.5 rounded-xl text-xs font-bold text-white bg-red-600 hover:bg-red-700 shadow-md transition-all hover:scale-105 active:scale-95"
-          title="Unduh Berkas PDF Lengkap (75.2 MB)"
+          :title="locale === 'en' ? 'Download Full PDF File (75.2 MB)' : 'Unduh Berkas PDF Lengkap (75.2 MB)'"
           aria-label="Unduh PDF"
         >
           <Download class="w-4 h-4" />
-          <span class="hidden sm:inline">Unduh PDF</span>
+          <span class="hidden sm:inline">{{ t('catalog.download_pdf') }}</span>
         </a>
       </div>
     </header>
@@ -530,6 +533,10 @@ import {
   Minus, Plus, RotateCw, Volume2, VolumeX, Maximize2, 
   Minimize2, Share2, Download, List, Grid, X, AlertCircle, Copy, Check 
 } from 'lucide-vue-next'
+import { useI18n } from '~/composables/useI18n'
+import LanguageSwitcher from '~/components/LanguageSwitcher.vue'
+
+const { t, locale } = useI18n()
 
 // Standalone full viewport PDF viewer layout
 definePageMeta({

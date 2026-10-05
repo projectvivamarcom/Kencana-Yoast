@@ -10,6 +10,9 @@ import RoofingAtapAccessories from './RoofingAtapAccessories.vue'
 import RoofingAtapInstallation from './RoofingAtapInstallation.vue'
 import RoofingAtapRelatedProducts from './RoofingAtapRelatedProducts.vue'
 import { useRoofingAtapDetailProducts } from '~/composables/useRoofingAtapDetailProducts'
+import { useI18n } from '~/composables/useI18n'
+
+const { locale } = useI18n()
 
 const props = defineProps<{
   productId: string
@@ -20,11 +23,16 @@ const { getProductById } = useRoofingAtapDetailProducts()
 const product = computed(() => getProductById(props.productId))
 
 const pageTitle = computed(() => {
-  return product.value ? `${product.value.title} KENCANA - Atap Baja Ringan Zinium SNI` : 'Detail Produk Atap KENCANA'
+  if (!product.value) return locale.value === 'en' ? 'KENCANA Roof Product Details' : 'Detail Produk Atap KENCANA'
+  return locale.value === 'en'
+    ? `${product.value.title} KENCANA - SNI Zinium Lightweight Steel Roof`
+    : `${product.value.title} KENCANA - Atap Baja Ringan Zinium SNI`
 })
 
 const pageDesc = computed(() => {
-  return product.value?.description || 'Atap baja ringan Zinium berkualitas tinggi dan berstandar SNI dari KENCANA'
+  return product.value?.description || (locale.value === 'en'
+    ? 'High-grade Zinium lightweight steel roof with SNI certified standards from KENCANA'
+    : 'Atap baja ringan Zinium berkualitas tinggi dan berstandar SNI dari KENCANA')
 })
 
 const canonicalUrl = computed(() => {
@@ -50,7 +58,7 @@ useSeoMeta({
   ogImage: computed(() => product.value?.heroImage || '/assets/img/logo-kencana.png'),
   ogType: 'article',
   ogSiteName: 'Kencana Ahlinya Baja Ringan',
-  ogLocale: 'id_ID',
+  ogLocale: computed(() => locale.value === 'en' ? 'en_US' : 'id_ID'),
   twitterCard: 'summary_large_image'
 })
 </script>
@@ -103,7 +111,7 @@ useSeoMeta({
     <section class="w-full bg-[#C90000] overflow-hidden leading-none block">
       <img
         src="/assets/img/prefoot.png"
-        alt="Membangun Negeri Bersama KENCANA"
+        :alt="locale === 'en' ? 'Building the Nation with KENCANA' : 'Membangun Negeri Bersama KENCANA'"
         class="w-full h-auto object-cover block"
         loading="lazy"
       />
@@ -112,13 +120,13 @@ useSeoMeta({
 
   <!-- Fallback if not found -->
   <div v-else class="min-h-[60vh] flex flex-col items-center justify-center text-center p-8">
-    <h2 class="text-2xl font-bold text-slate-800 mb-2">Produk Tidak Ditemukan</h2>
-    <p class="text-sm text-slate-600 mb-6">Produk atap yang Anda cari tidak tersedia dalam katalog sistem.</p>
+    <h2 class="text-2xl font-bold text-slate-800 mb-2">{{ locale === 'en' ? 'Product Not Found' : 'Produk Tidak Ditemukan' }}</h2>
+    <p class="text-sm text-slate-600 mb-6">{{ locale === 'en' ? 'The roof product you are looking for is not available in the catalog system.' : 'Produk atap yang Anda cari tidak tersedia dalam katalog sistem.' }}</p>
     <NuxtLink
       to="/produk-roofing-wailling-atap"
       class="px-6 py-2.5 rounded-full bg-[#E31E24] text-white text-xs font-bold"
     >
-      Kembali ke Katalog Atap
+      {{ locale === 'en' ? 'Back to Roof Catalog' : 'Kembali ke Katalog Atap' }}
     </NuxtLink>
   </div>
 </template>

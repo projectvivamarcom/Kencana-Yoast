@@ -24,6 +24,9 @@ import {
   Phone
 } from 'lucide-vue-next'
 import { useMemberAuth } from '~/composables/useMemberAuth'
+import { useI18n } from '~/composables/useI18n'
+
+const { t } = useI18n()
 
 import type {
   RoofInputs,
@@ -57,11 +60,11 @@ import {
 } from '~/utils/kalkulator'
 
 useHead({
-  title: 'Kalkulator Baja Ringan KENCANA Membantu Menghemat Biaya',
+  title: computed(() => `${t('calculator.title', {}, 'Kalkulator Baja Ringan KENCANA')} Membantu Menghemat Biaya`),
   meta: [
     {
       name: 'description',
-      content: 'Hitung estimasi kebutuhan baja ringan, penutup atap, para-para, dan furing secara presisi, instan, dan hemat biaya dengan Kalkulator KENCANA.'
+      content: computed(() => t('calculator.subtitle', {}, 'Hitung estimasi kebutuhan baja ringan, penutup atap, para-para, dan furing secara presisi, instan, dan hemat biaya dengan Kalkulator KENCANA.'))
     }
   ],
 })
@@ -70,32 +73,32 @@ useHead({
 type TabType = 'rangkaAtap' | 'kebutuhanAtap' | 'paraPara' | 'furing'
 const activeTab = ref<TabType>('rangkaAtap')
 
-const tabs = [
+const tabs = computed(() => [
   {
     id: 'rangkaAtap' as TabType,
-    label: 'Rangka Atap',
+    label: t('calculator.roof_tab', {}, 'Rangka Atap'),
     description: 'Kanal C & Reng',
     imageSrc: '/assets/img/kalkulator/rangka-atap.webp'
   },
   {
     id: 'kebutuhanAtap' as TabType,
-    label: 'Penutup Atap',
+    label: t('calculator.roofing_tab', {}, 'Penutup Atap'),
     description: 'Spandek & Trimdeck',
     imageSrc: '/assets/img/kalkulator/penutup-atap.webp'
   },
   {
     id: 'paraPara' as TabType,
-    label: 'Para - para',
+    label: t('calculator.parapara_tab', {}, 'Para - para'),
     description: 'Hollow Slats Trellis',
     imageSrc: '/assets/img/kalkulator/para-para.webp'
   },
   {
     id: 'furing' as TabType,
-    label: 'Furing',
+    label: t('calculator.ceiling_tab', {}, 'Furing'),
     description: 'Plafon & Wall Angle',
     imageSrc: '/assets/img/kalkulator/furing.webp'
   }
-]
+])
 
 // 1. RANGKA ATAP STATE
 const roofInputs = ref<RoofInputs>({ ...DEFAULT_ROOF_INPUTS })
@@ -554,7 +557,7 @@ Mohon informasi ketersediaan material terdekat, harga distributor resmi KENCANA,
           <div class="flex items-center gap-2 mb-3">
             <span class="flex items-center justify-center w-5 h-5 rounded-full bg-red-100 text-red-600 text-xs font-bold font-mono">1</span>
             <h2 class="text-xs font-bold uppercase tracking-wider text-slate-700">
-              Pilih Kategori Produk KENCANA
+              {{ t('calculator.select_category', {}, 'Pilih Kategori Produk KENCANA') }}
             </h2>
           </div>
 
@@ -632,7 +635,7 @@ Mohon informasi ketersediaan material terdekat, harga distributor resmi KENCANA,
               class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white border border-red-200 text-xs font-bold text-red-600 hover:bg-red-50 hover:border-red-300 shadow-sm transition-all cursor-pointer"
             >
               <History class="w-3.5 h-3.5" />
-              <span>Riwayat Estimasi Saya</span>
+              <span>{{ t('calculator.my_estimations', {}, 'Riwayat Estimasi Saya') }}</span>
             </button>
           </div>
         </div>
@@ -811,16 +814,16 @@ Mohon informasi ketersediaan material terdekat, harga distributor resmi KENCANA,
                   class="flex-1 bg-red-600 hover:bg-red-700 text-white font-extrabold text-sm py-3 px-6 rounded-xl transition-all duration-200 shadow-md hover:shadow-lg active:scale-98 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
                 >
                   <Calculator :size="18" />
-                  <span>{{ isCalculating ? 'Mengkalkulasi...' : 'Hitung Estimasi Kebutuhan' }}</span>
+                  <span>{{ isCalculating ? t('calculator.calculating', {}, 'Mengkalkulasi...') : t('calculator.calculate_btn', {}, 'Hitung Estimasi Kebutuhan') }}</span>
                 </button>
                 <button
                   type="button"
                   @click="resetRoof"
                   class="px-4 py-3 bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold text-sm rounded-xl transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
-                  title="Reset nilai ke awal"
+                  :title="t('calculator.reset_btn', {}, 'Reset')"
                 >
                   <RotateCcw :size="16" />
-                  <span>Reset</span>
+                  <span>{{ t('calculator.reset_btn', {}, 'Reset') }}</span>
                 </button>
               </div>
             </form>
@@ -940,15 +943,16 @@ Mohon informasi ketersediaan material terdekat, harga distributor resmi KENCANA,
                   class="flex-1 bg-red-600 hover:bg-red-700 text-white font-extrabold text-sm py-3 px-6 rounded-xl transition-all duration-200 shadow-md hover:shadow-lg active:scale-98 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
                 >
                   <Calculator :size="18" />
-                  <span>{{ isCalculating ? 'Mengkalkulasi...' : 'Hitung Estimasi Kebutuhan' }}</span>
+                  <span>{{ isCalculating ? t('calculator.calculating', {}, 'Mengkalkulasi...') : t('calculator.calculate_btn', {}, 'Hitung Estimasi Kebutuhan') }}</span>
                 </button>
                 <button
                   type="button"
                   @click="resetAtap"
                   class="px-4 py-3 bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold text-sm rounded-xl transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
+                  :title="t('calculator.reset_btn', {}, 'Reset')"
                 >
                   <RotateCcw :size="16" />
-                  <span>Reset</span>
+                  <span>{{ t('calculator.reset_btn', {}, 'Reset') }}</span>
                 </button>
               </div>
             </form>
@@ -1048,15 +1052,16 @@ Mohon informasi ketersediaan material terdekat, harga distributor resmi KENCANA,
                   class="flex-1 bg-red-600 hover:bg-red-700 text-white font-extrabold text-sm py-3 px-6 rounded-xl transition-all duration-200 shadow-md hover:shadow-lg active:scale-98 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
                 >
                   <Calculator :size="18" />
-                  <span>{{ isCalculating ? 'Mengkalkulasi...' : 'Hitung Estimasi Kebutuhan' }}</span>
+                  <span>{{ isCalculating ? t('calculator.calculating', {}, 'Mengkalkulasi...') : t('calculator.calculate_btn', {}, 'Hitung Estimasi Kebutuhan') }}</span>
                 </button>
                 <button
                   type="button"
                   @click="resetParaPara"
                   class="px-4 py-3 bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold text-sm rounded-xl transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
+                  :title="t('calculator.reset_btn', {}, 'Reset')"
                 >
                   <RotateCcw :size="16" />
-                  <span>Reset</span>
+                  <span>{{ t('calculator.reset_btn', {}, 'Reset') }}</span>
                 </button>
               </div>
             </form>
@@ -1170,15 +1175,16 @@ Mohon informasi ketersediaan material terdekat, harga distributor resmi KENCANA,
                   class="flex-1 bg-red-600 hover:bg-red-700 text-white font-extrabold text-sm py-3 px-6 rounded-xl transition-all duration-200 shadow-md hover:shadow-lg active:scale-98 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
                 >
                   <Calculator :size="18" />
-                  <span>{{ isCalculating ? 'Mengkalkulasi...' : 'Hitung Estimasi Kebutuhan' }}</span>
+                  <span>{{ isCalculating ? t('calculator.calculating', {}, 'Mengkalkulasi...') : t('calculator.calculate_btn', {}, 'Hitung Estimasi Kebutuhan') }}</span>
                 </button>
                 <button
                   type="button"
                   @click="resetFuring"
                   class="px-4 py-3 bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold text-sm rounded-xl transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
+                  :title="t('calculator.reset_btn', {}, 'Reset')"
                 >
                   <RotateCcw :size="16" />
-                  <span>Reset</span>
+                  <span>{{ t('calculator.reset_btn', {}, 'Reset') }}</span>
                 </button>
               </div>
             </form>

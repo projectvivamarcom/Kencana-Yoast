@@ -2,6 +2,9 @@
 import { ref } from 'vue'
 import { FileText, ShieldCheck, Ruler, Compass, Layers, CheckCircle2, ZoomIn, Box, Image as ImageIcon } from 'lucide-vue-next'
 import type { RoofingAtapDetail } from '~/composables/useRoofingAtapDetailProducts'
+import { useI18n } from '~/composables/useI18n'
+
+const { t, locale } = useI18n()
 
 const props = defineProps<{
   product: RoofingAtapDetail
@@ -26,13 +29,13 @@ const openImageModal = (src: string, title: string) => {
       <div class="text-center max-w-3xl mx-auto mb-12">
         <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-100 text-[#E31E24] text-xs font-extrabold uppercase tracking-wider mb-3">
           <FileText class="w-3.5 h-3.5" />
-          <span>DATA TEKNIS &amp; PROFIL</span>
+          <span>{{ t('product_page.tech_data_profile') }}</span>
         </div>
         <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight mb-3">
-          Spesifikasi Teknis {{ product.title }}
+          {{ t('product_page.tech_specs') }} {{ product.title }}
         </h2>
         <p class="text-sm sm:text-base text-slate-600">
-          Standar ukuran presisi tinggi berstandar SNI 4096:2007 dengan bahan baku baja lapis aluminium seng Zinium berkualitas teruji.
+          {{ locale === 'en' ? 'High precision standards certified to SNI 4096:2007 with proven quality Zinium aluminium-zinc coated steel.' : 'Standar ukuran presisi tinggi berstandar SNI 4096:2007 dengan bahan baku baja lapis aluminium seng Zinium berkualitas teruji.' }}
         </p>
       </div>
 
@@ -42,7 +45,7 @@ const openImageModal = (src: string, title: string) => {
           <div class="w-10 h-10 rounded-xl bg-red-50 text-[#E31E24] flex items-center justify-center mb-3">
             <Ruler class="w-5 h-5" />
           </div>
-          <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Lebar Efektif</span>
+          <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">{{ t('product_page.effective_width') }}</span>
           <span class="text-base sm:text-lg font-extrabold text-slate-900 mt-1">{{ product.lebarEfektif }}</span>
         </div>
 
@@ -50,7 +53,7 @@ const openImageModal = (src: string, title: string) => {
           <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center mb-3">
             <Layers class="w-5 h-5" />
           </div>
-          <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Tebal Standar</span>
+          <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">{{ t('product_page.standard_thickness') }}</span>
           <span class="text-base sm:text-lg font-extrabold text-slate-900 mt-1">{{ product.tebalStandar }}</span>
         </div>
 
@@ -58,7 +61,7 @@ const openImageModal = (src: string, title: string) => {
           <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center mb-3">
             <Compass class="w-5 h-5" />
           </div>
-          <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Sudut Kemiringan Min</span>
+          <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">{{ t('product_page.min_slope') }}</span>
           <span class="text-base sm:text-lg font-extrabold text-slate-900 mt-1">{{ product.kemiringanMin }}</span>
         </div>
 
@@ -66,7 +69,7 @@ const openImageModal = (src: string, title: string) => {
           <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center mb-3">
             <ShieldCheck class="w-5 h-5" />
           </div>
-          <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Bahan Material</span>
+          <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">{{ t('product_page.steel_material') }}</span>
           <span class="text-xs sm:text-sm font-extrabold text-slate-900 mt-1">Zinium G550 (55% Al)</span>
         </div>
       </div>
@@ -78,8 +81,8 @@ const openImageModal = (src: string, title: string) => {
           <div>
             <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-slate-100 mb-4 gap-3">
               <div>
-                <h3 class="text-base font-bold text-slate-900">Visual Teknis &amp; Model 3D</h3>
-                <p class="text-xs text-slate-500">Putar model 3D atau lihat gambar potongan melintang</p>
+                <h3 class="text-base font-bold text-slate-900">{{ t('product_page.tech_visual_3d') }}</h3>
+                <p class="text-xs text-slate-500">{{ t('product_page.rotate_3d_or_diagram') }}</p>
               </div>
 
               <!-- View Switcher Tabs -->
@@ -92,7 +95,7 @@ const openImageModal = (src: string, title: string) => {
                   :class="activeTab === '3d' ? 'bg-white text-slate-900 shadow-2xs font-extrabold text-[#E31E24]' : 'text-slate-600 hover:text-slate-900'"
                 >
                   <Box class="w-3.5 h-3.5" />
-                  <span>3D Interaktif</span>
+                  <span>{{ t('product_page.interactive_3d') }}</span>
                 </button>
 
                 <button
@@ -102,7 +105,7 @@ const openImageModal = (src: string, title: string) => {
                   :class="activeTab === 'diagram' ? 'bg-white text-slate-900 shadow-2xs font-extrabold text-[#E31E24]' : 'text-slate-600 hover:text-slate-900'"
                 >
                   <ImageIcon class="w-3.5 h-3.5" />
-                  <span>Potongan Profil</span>
+                  <span>{{ t('product_page.profile_cross_section') }}</span>
                 </button>
 
                 <button
@@ -113,7 +116,7 @@ const openImageModal = (src: string, title: string) => {
                   :class="activeTab === 'spekGraphic' ? 'bg-white text-slate-900 shadow-2xs font-extrabold text-[#E31E24]' : 'text-slate-600 hover:text-slate-900'"
                 >
                   <FileText class="w-3.5 h-3.5" />
-                  <span>Detail Spek</span>
+                  <span>{{ t('product_page.spec_detail') }}</span>
                 </button>
               </div>
             </div>
@@ -140,7 +143,7 @@ const openImageModal = (src: string, title: string) => {
 
               <div class="absolute bottom-3 left-3 px-2.5 py-1 rounded-full bg-slate-900/80 backdrop-blur-xs text-white text-[10px] font-semibold flex items-center gap-1.5 pointer-events-none">
                 <Box class="w-3 h-3 text-red-400" />
-                <span>Geser untuk memutar 360°</span>
+                <span>{{ t('product_page.drag_rotate_360') }}</span>
               </div>
             </div>
 
@@ -158,7 +161,7 @@ const openImageModal = (src: string, title: string) => {
               <button
                 @click="openImageModal(product.diagramImage, `Gambar Potongan Profil ${product.title}`)"
                 type="button"
-                aria-label="Perbesar gambar potongan melintang"
+                :aria-label="t('product_page.zoom_in')"
                 class="absolute bottom-3 right-3 p-2 bg-white/95 hover:bg-white text-slate-700 rounded-lg shadow-sm border border-slate-200 transition-colors cursor-pointer"
               >
                 <ZoomIn class="w-4 h-4" />
@@ -179,7 +182,7 @@ const openImageModal = (src: string, title: string) => {
               <button
                 @click="openImageModal(product.spekGraphicImage, `Grafik Parameter Spesifikasi ${product.title}`)"
                 type="button"
-                aria-label="Perbesar grafik parameter spesifikasi"
+                :aria-label="t('product_page.zoom_in')"
                 class="absolute bottom-3 right-3 p-2 bg-white/95 hover:bg-white text-slate-700 rounded-lg shadow-sm border border-slate-200 transition-colors cursor-pointer"
               >
                 <ZoomIn class="w-4 h-4" />
@@ -190,7 +193,7 @@ const openImageModal = (src: string, title: string) => {
           <div class="mt-4 p-3.5 rounded-xl bg-amber-50/80 border border-amber-200/80 text-xs text-amber-900 flex items-start gap-2.5">
             <CheckCircle2 class="w-4 h-4 text-amber-700 shrink-0 mt-0.5" />
             <div class="leading-relaxed">
-              <strong>Catatan Pabrikasi:</strong> Panjang lembaran diproduksi secara custom sesuai pesanan proyek di lokasi (cut-to-length) guna meminimalisir sambungan memanjang dan mencegah risiko kebocoran.
+              <strong>{{ locale === 'en' ? 'Fabrication Note:' : 'Catatan Pabrikasi:' }}</strong> {{ locale === 'en' ? 'Sheet length is custom produced according to on-site project orders (cut-to-length) to minimize longitudinal laps and prevent leakage risks.' : 'Panjang lembaran diproduksi secara custom sesuai pesanan proyek di lokasi (cut-to-length) guna meminimalisir sambungan memanjang dan mencegah risiko kebocoran.' }}
             </div>
           </div>
         </div>
@@ -199,11 +202,11 @@ const openImageModal = (src: string, title: string) => {
         <div class="lg:col-span-6 bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
           <div class="pb-4 border-b border-slate-100 mb-4 flex items-center justify-between">
             <div>
-              <h3 class="text-base font-bold text-slate-900">Tabel Parameter Spesifikasi</h3>
-              <p class="text-xs text-slate-500">Spesifikasi material berstandar SNI</p>
+              <h3 class="text-base font-bold text-slate-900">{{ locale === 'en' ? 'Specification Parameter Table' : 'Tabel Parameter Spesifikasi' }}</h3>
+              <p class="text-xs text-slate-500">{{ locale === 'en' ? 'SNI certified material specifications' : 'Spesifikasi material berstandar SNI' }}</p>
             </div>
             <span class="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800">
-              SNI 4096:2007 Terverifikasi
+              {{ locale === 'en' ? 'SNI 4096:2007 Verified' : 'SNI 4096:2007 Terverifikasi' }}
             </span>
           </div>
 
@@ -221,13 +224,13 @@ const openImageModal = (src: string, title: string) => {
           <!-- Bottom CTA Action inside spec card -->
           <div class="mt-6 pt-4 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-3">
             <div class="text-xs text-slate-500">
-              Butuh spesifikasi ketebalan atau coating khusus?
+              {{ t('product_page.need_custom_coating') }}
             </div>
             <NuxtLink
               to="/contact"
               class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg bg-slate-900 hover:bg-[#E31E24] text-white text-xs font-bold transition-colors"
             >
-              <span>Hubungi Tim Teknis</span>
+              <span>{{ t('product_page.contact_tech_team') }}</span>
             </NuxtLink>
           </div>
         </div>

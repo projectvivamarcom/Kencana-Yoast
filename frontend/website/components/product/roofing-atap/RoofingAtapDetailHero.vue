@@ -2,6 +2,9 @@
 import { ref } from 'vue'
 import { ChevronRight, ArrowRight, ChevronsRight, ZoomIn, X, FileImage } from 'lucide-vue-next'
 import type { RoofingAtapDetail } from '~/composables/useRoofingAtapDetailProducts'
+import { useI18n } from '~/composables/useI18n'
+
+const { t, locale } = useI18n()
 
 const props = defineProps<{
   product: RoofingAtapDetail
@@ -20,7 +23,7 @@ const isTechnicalModalOpen = ref(false)
       <!-- Breadcrumb Nav -->
       <nav class="flex items-center gap-2 text-xs sm:text-sm text-slate-400 font-medium mb-6" aria-label="Breadcrumb">
         <NuxtLink to="/products" class="hover:text-white transition-colors">
-          Produk
+          {{ t('breadcrumb.products') }}
         </NuxtLink>
         <ChevronRight class="w-3.5 h-3.5 text-slate-500" />
         <NuxtLink to="/produk-roofing-wailling-atap" class="hover:text-white transition-colors">
@@ -28,7 +31,7 @@ const isTechnicalModalOpen = ref(false)
         </NuxtLink>
         <ChevronRight class="w-3.5 h-3.5 text-slate-500" />
         <NuxtLink to="/produk-roofing-wailling-atap" class="hover:text-white transition-colors">
-          Atap
+          {{ locale === 'en' ? 'Roof' : 'Atap' }}
         </NuxtLink>
         <ChevronRight class="w-3.5 h-3.5 text-slate-500" />
         <span class="text-red-400 font-bold" aria-current="page">
@@ -67,7 +70,7 @@ const isTechnicalModalOpen = ref(false)
               class="shrink-0 inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#E31E24] hover:bg-red-700 text-white font-bold text-xs transition-all shadow-sm hover:scale-105 cursor-pointer"
             >
               <FileImage class="w-3.5 h-3.5" />
-              <span>Gambar Teknis</span>
+              <span>{{ t('product_page.technical_drawing') }}</span>
               <ChevronsRight class="w-3.5 h-3.5" />
             </button>
           </div>
@@ -75,19 +78,19 @@ const isTechnicalModalOpen = ref(false)
           <!-- Key Highlights Badges -->
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-8">
             <div class="bg-slate-800/80 rounded-xl p-3 border border-slate-700/60">
-              <div class="text-[10px] text-slate-400 uppercase font-semibold">Standar SNI</div>
+              <div class="text-[10px] text-slate-400 uppercase font-semibold">{{ t('product_page.sni_standard') }}</div>
               <div class="text-xs sm:text-sm font-bold text-white mt-0.5">SNI 4096:2007</div>
             </div>
             <div class="bg-slate-800/80 rounded-xl p-3 border border-slate-700/60">
-              <div class="text-[10px] text-slate-400 uppercase font-semibold">Material Baja</div>
+              <div class="text-[10px] text-slate-400 uppercase font-semibold">{{ t('product_page.steel_material') }}</div>
               <div class="text-xs sm:text-sm font-bold text-white mt-0.5">Zinium G550</div>
             </div>
             <div class="bg-slate-800/80 rounded-xl p-3 border border-slate-700/60">
-              <div class="text-[10px] text-slate-400 uppercase font-semibold">Lebar Efektif</div>
+              <div class="text-[10px] text-slate-400 uppercase font-semibold">{{ t('product_page.effective_width') }}</div>
               <div class="text-xs sm:text-sm font-bold text-white mt-0.5">{{ product.lebarEfektif }}</div>
             </div>
             <div class="bg-slate-800/80 rounded-xl p-3 border border-slate-700/60">
-              <div class="text-[10px] text-slate-400 uppercase font-semibold">Kemiringan Min</div>
+              <div class="text-[10px] text-slate-400 uppercase font-semibold">{{ t('product_page.min_slope') }}</div>
               <div class="text-xs sm:text-sm font-bold text-white mt-0.5">{{ product.kemiringanMin }}</div>
             </div>
           </div>
@@ -98,27 +101,27 @@ const isTechnicalModalOpen = ref(false)
               to="/contact"
               class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#E31E24] hover:bg-red-700 text-white font-bold text-xs sm:text-sm transition-all duration-300 shadow-lg shadow-red-900/30 hover:shadow-red-900/50 hover:scale-105"
             >
-              <span>Konsultasi &amp; Penawaran</span>
+              <span>{{ t('product_page.consult_quotation') }}</span>
               <ArrowRight class="w-4 h-4" />
             </NuxtLink>
             <a
               href="#spesifikasi"
               class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-200 hover:text-white font-semibold text-xs sm:text-sm transition-colors border border-slate-700"
             >
-              <span>Spesifikasi &amp; 3D</span>
+              <span>{{ locale === 'en' ? 'Specifications & 3D' : 'Spesifikasi & 3D' }}</span>
             </a>
             <a
               v-if="product.typesList && product.typesList.length"
               href="#tipe"
               class="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-slate-800/80 hover:bg-slate-700 text-slate-200 hover:text-white font-semibold text-xs sm:text-sm transition-colors border border-slate-700/80"
             >
-              <span>Pilihan Tipe</span>
+              <span>{{ locale === 'en' ? 'Profile Types' : 'Pilihan Tipe' }}</span>
             </a>
             <a
               href="#warna"
               class="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-transparent hover:bg-white/10 text-slate-300 hover:text-white text-xs sm:text-sm font-medium transition-colors"
             >
-              <span>Pilihan Warna</span>
+              <span>{{ locale === 'en' ? 'Color Options' : 'Pilihan Warna' }}</span>
             </a>
           </div>
         </div>
@@ -135,10 +138,10 @@ const isTechnicalModalOpen = ref(false)
             <div class="absolute bottom-4 left-4 right-4 flex items-center justify-between pointer-events-none">
               <div class="px-3 py-1 rounded-lg bg-slate-950/85 backdrop-blur-xs text-xs font-bold text-white border border-slate-700/60">
                 <span>{{ product.codeName }}</span>
-                <span class="text-[10px] text-slate-400 block font-normal">Garansi Karat &amp; Bocor SNI</span>
+                <span class="text-[10px] text-slate-400 block font-normal">{{ locale === 'en' ? 'SNI Rust & Leak Warranty' : 'Garansi Karat & Bocor SNI' }}</span>
               </div>
               <span class="px-2.5 py-1 rounded-md bg-[#E31E24] text-[10px] font-extrabold text-white uppercase tracking-wider">
-                Profil Asli
+                {{ locale === 'en' ? 'Authentic Profile' : 'Profil Asli' }}
               </span>
             </div>
           </div>
@@ -160,16 +163,16 @@ const isTechnicalModalOpen = ref(false)
             </div>
             <div>
               <h3 class="font-extrabold text-sm sm:text-base text-slate-900">
-                Gambar Teknis &amp; Dimensi {{ product.title }}
+                {{ locale === 'en' ? 'Technical Drawing & Dimensions ' + product.title : 'Gambar Teknis & Dimensi ' + product.title }}
               </h3>
-              <p class="text-xs text-slate-500">Standar pabrikasi roll-forming orisinal KENCANA</p>
+              <p class="text-xs text-slate-500">{{ locale === 'en' ? 'Original KENCANA roll-forming fabrication standard' : 'Standar pabrikasi roll-forming orisinal KENCANA' }}</p>
             </div>
           </div>
           <button
             @click="isTechnicalModalOpen = false"
             type="button"
             class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center font-bold text-sm transition-colors cursor-pointer"
-            aria-label="Tutup modal"
+            :aria-label="t('product_page.close')"
           >
             <X class="w-4 h-4" />
           </button>
@@ -184,12 +187,12 @@ const isTechnicalModalOpen = ref(false)
         </div>
 
         <div class="p-4 bg-white border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-600">
-          <span>Tersedia panjang custom (cut-to-length) sesuai ukuran bentang konstruksi proyek Anda.</span>
+          <span>{{ locale === 'en' ? 'Custom lengths (cut-to-length) available according to your project construction span.' : 'Tersedia panjang custom (cut-to-length) sesuai ukuran bentang konstruksi proyek Anda.' }}</span>
           <NuxtLink
             to="/contact"
             class="px-5 py-2 rounded-xl bg-[#E31E24] hover:bg-red-700 text-white font-bold transition-colors"
           >
-            Minta Penawaran Proyek
+            {{ locale === 'en' ? 'Request Project Quote' : 'Minta Penawaran Proyek' }}
           </NuxtLink>
         </div>
       </div>

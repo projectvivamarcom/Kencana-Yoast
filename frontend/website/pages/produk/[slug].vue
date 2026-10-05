@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref, computed } from 'vue'
 import { usePublicProducts } from '~/composables/usePublicProducts'
+import { useI18n } from '~/composables/useI18n'
 import ProductHeroBanner from '~/components/product/ProductHeroBanner.vue'
 import ProductIntroSection from '~/components/product/ProductIntroSection.vue'
 import ProductTechnicalBanner from '~/components/product/ProductTechnicalBanner.vue'
@@ -88,13 +89,15 @@ const hasFeatures = computed(() => !isSectionHidden('features') && features.valu
 const hasAccessories = computed(() => !isSectionHidden('accessories') && accessories.value.length > 0)
 const hasVideo = computed(() => !isSectionHidden('video') && !!videoUrl.value)
 
+const { t, locale } = useI18n()
+
 // Dynamic navigation tabs based on available content blocks
 const navSections = computed(() => {
   const sections = []
-  if (hasSpecs.value) sections.push({ id: 'Spesifikasi', label: 'Spesifikasi' })
-  if (hasFeatures.value) sections.push({ id: 'Fitur&Keunggulan', label: 'Fitur & Keunggulan' })
-  if (hasAccessories.value) sections.push({ id: 'Aksesoris&Penunjang', label: 'Aksesori & Penunjang' })
-  if (hasVideo.value) sections.push({ id: 'Instalasi', label: 'Instalasi' })
+  if (hasSpecs.value) sections.push({ id: 'Spesifikasi', label: locale.value === 'en' ? 'Specifications' : 'Spesifikasi' })
+  if (hasFeatures.value) sections.push({ id: 'Fitur&Keunggulan', label: locale.value === 'en' ? 'Features & Advantages' : 'Fitur & Keunggulan' })
+  if (hasAccessories.value) sections.push({ id: 'Aksesoris&Penunjang', label: locale.value === 'en' ? 'Accessories & Support' : 'Aksesori & Penunjang' })
+  if (hasVideo.value) sections.push({ id: 'Instalasi', label: locale.value === 'en' ? 'Installation' : 'Instalasi' })
   return sections
 })
 

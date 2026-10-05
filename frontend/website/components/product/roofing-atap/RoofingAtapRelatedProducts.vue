@@ -1,6 +1,10 @@
 <script setup lang="ts">
+import { computed } from 'vue'
 import { ArrowRight, Layers } from 'lucide-vue-next'
 import { useRoofingAtapDetailProducts } from '~/composables/useRoofingAtapDetailProducts'
+import { useI18n } from '~/composables/useI18n'
+
+const { t, locale } = useI18n()
 
 const props = defineProps<{
   currentProductId: string
@@ -21,13 +25,13 @@ const otherProducts = computed(() => {
         <div>
           <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-100 text-[#E31E24] text-xs font-extrabold uppercase tracking-wider mb-2">
             <Layers class="w-3.5 h-3.5" />
-            <span>KATALOG ATAP KENCANA</span>
+            <span>{{ t('product_page.kencana_roof_catalog') }}</span>
           </div>
           <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
-            Varian Profil Atap Baja Ringan Lainnya
+            {{ t('product_page.other_roof_variants') }}
           </h2>
           <p class="text-xs sm:text-sm text-slate-600 mt-1">
-            Pilih profil atap sesuai kebutuhan bentang, kemiringan, dan estetika arsitektur proyek Anda.
+            {{ locale === 'en' ? 'Choose roofing profiles according to your project span, slope, and architectural aesthetics.' : 'Pilih profil atap sesuai kebutuhan bentang, kemiringan, dan estetika arsitektur proyek Anda.' }}
           </p>
         </div>
 
@@ -35,7 +39,7 @@ const otherProducts = computed(() => {
           to="/produk-roofing-wailling-atap"
           class="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-[#E31E24] hover:text-red-700 transition-colors"
         >
-          <span>Lihat Semua Koleksi Roofing &amp; Walling</span>
+          <span>{{ t('product_page.view_all_roofing_walling') }}</span>
           <ArrowRight class="w-4 h-4" />
         </NuxtLink>
       </div>
@@ -69,7 +73,7 @@ const otherProducts = computed(() => {
           </div>
 
           <div class="mt-4 pt-3 border-t border-slate-200 flex items-center justify-between text-xs font-bold text-[#E31E24]">
-            <span>Detail Profil</span>
+            <span>{{ locale === 'en' ? 'Profile Details' : 'Detail Profil' }}</span>
             <ArrowRight class="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
           </div>
         </NuxtLink>
@@ -77,4 +81,3 @@ const otherProducts = computed(() => {
     </div>
   </section>
 </template>
-

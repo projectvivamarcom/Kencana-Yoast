@@ -1,6 +1,9 @@
 <script setup lang="ts">
 import { ref, onMounted, nextTick } from 'vue'
 import { Download, FileText } from 'lucide-vue-next'
+import { useI18n } from '~/composables/useI18n'
+
+const { t, locale } = useI18n()
 
 definePageMeta({
   alias: ['/perusahaan']
@@ -229,7 +232,7 @@ const keunggulanPillars = [
   <div class="relative z-10 w-full max-w-[1340px] mx-auto px-5 sm:px-8 md:px-10 lg:px-16 pt-20 sm:pt-24 pb-12 sm:pb-16 animate-hero-content-down">
     <div class="max-w-full sm:max-w-md md:max-w-xl text-white">
       <h1 class="hero-anim hero-anim-1 text-4xl xs:text-5xl sm:text-6xl lg:text-[64px] font-normal text-white leading-[1.25] tracking-normal mb-6 drop-shadow-sm">
-        Profil<br />Perusahaan
+        {{ locale === 'en' ? 'Company' : 'Profil' }}<br />{{ locale === 'en' ? 'Profile' : 'Perusahaan' }}
       </h1>
       <p class="hero-anim hero-anim-2 text-xs xs:text-sm sm:text-base font-bold text-white uppercase tracking-[0.2em] sm:tracking-[0.25em] drop-shadow">
         PT <strong class="font-bold">KENCANA</strong> MAJU BERSAMA
@@ -261,10 +264,10 @@ const keunggulanPillars = [
 
     <!-- ========== BREADCRUMB ========== -->
 <div class="bg-white px-5 sm:px-8 md:px-10 lg:px-16 pt-3 pb-3">
-        <div class="max-w-[1340px] mx-auto flex flex-wrap items-center gap-2 text-xs sm:text-sm text-white/80">
-        <NuxtLink to="/" class="hover:text-white transition-colors font-medium">Home Page</NuxtLink>
-        <span class="text-white/40">/</span>
-        <span class="text-white font-bold">Perusahaan</span>
+        <div class="max-w-[1340px] mx-auto flex flex-wrap items-center gap-2 text-xs sm:text-sm text-slate-500">
+        <NuxtLink to="/" class="hover:text-red-600 transition-colors font-medium">{{ t('breadcrumb.home') }}</NuxtLink>
+        <span class="text-slate-300">/</span>
+        <span class="text-slate-900 font-bold">{{ t('breadcrumb.company') }}</span>
       </div>
     </div>
 
@@ -278,7 +281,7 @@ const keunggulanPillars = [
       <div class="md:col-span-4 lg:col-span-3">
         <span class="block w-10 h-[3px] bg-[#dc0404] mb-4 sm:mb-6"></span>
         <h2 class="text-2xl sm:text-3xl md:text-3xl lg:text-[2.6rem] font-extrabold text-[#1A1A1A] leading-[1.25] sm:leading-[1.3] tracking-normal mb-4">
-          Sejarah<br class="hidden sm:block" /> Singkat
+          {{ locale === 'en' ? 'Brief' : 'Sejarah' }}<br class="hidden sm:block" /> {{ locale === 'en' ? 'History' : 'Singkat' }}
         </h2>
       </div>
 
@@ -332,11 +335,11 @@ const keunggulanPillars = [
         <div class="relative z-10 h-full flex flex-col justify-between p-5 xs:p-6 sm:p-8 lg:p-10">
         <span class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm border border-white/20 rounded-full px-3 py-1.5 text-white text-[11px] sm:text-xs font-bold uppercase tracking-[0.14em] w-fit">
           <span class="w-4 h-[2px] bg-[#E4231C]"></span>
-          Visi Perusahaan
+          {{ locale === 'en' ? 'Company Vision' : 'Visi Perusahaan' }}
         </span>
 
          <h3 class="text-base xs:text-lg sm:text-xl lg:text-[22px] font-semibold text-white leading-[1.45] tracking-[-0.005em] max-w-[260px] drop-shadow-sm">
-          Menjadi perusahaan distribusi bahan bangunan terbesar di Indonesia
+          {{ locale === 'en' ? 'To be the largest building material distribution company in Indonesia' : 'Menjadi perusahaan distribusi bahan bangunan terbesar di Indonesia' }}
         </h3>
         </div>
       </div>
@@ -345,7 +348,7 @@ const keunggulanPillars = [
     <div class="md:col-span-7 rounded-2xl bg-[#F7F5F2] border border-black/5 p-5 xs:p-6 sm:p-8 lg:p-10 flex flex-col justify-center">
       <span class="inline-flex items-center gap-2 text-[#1A1A1A]/60 text-[11px] sm:text-xs font-semibold uppercase tracking-[0.14em] mb-5 sm:mb-6">
         <span class="w-5 h-[2px] bg-[#E4231C]"></span>
-        Misi Perusahaan
+        {{ locale === 'en' ? 'Company Mission' : 'Misi Perusahaan' }}
       </span>
 
       <ol class="divide-y divide-black/10">

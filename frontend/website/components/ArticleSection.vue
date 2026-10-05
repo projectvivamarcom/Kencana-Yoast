@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { ref } from 'vue'
+import { useI18n } from '~/composables/useI18n'
 
+const { t, locale } = useI18n()
 const activeCard = ref<number>(3)
 
 const cards = [
@@ -40,16 +42,16 @@ const cards = [
         <h2
           class="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl lg:text-[34px]"
         >
-          Simak Berita Terkini
+          {{ t('home.news_title') }}
         </h2>
 
         <p
           class="mt-3 max-w-[1080px] text-[13px] leading-6 text-slate-600 sm:text-sm lg:text-[15px]"
         >
-          KENCANA menyajikan konten yang relevan dan terpercaya untuk mendukung wawasan
-          Anda di dunia konstruksi. Temukan kabar terkini seputar kegiatan-kegiatan
-          penting perusahaan, Corporate Social Responsibility (CSR), pameran, info
-          produk, hingga artikel teknis baja ringan.
+          {{ locale === 'en' 
+            ? 'KENCANA presents relevant and trusted insights to empower your construction knowledge. Discover the latest updates on company milestones, CSR initiatives, exhibitions, product news, and technical lightweight steel articles.'
+            : 'KENCANA menyajikan konten yang relevan dan terpercaya untuk mendukung wawasan Anda di dunia konstruksi. Temukan kabar terkini seputar kegiatan-kegiatan penting perusahaan, Corporate Social Responsibility (CSR), pameran, info produk, hingga artikel teknis baja ringan.'
+          }}
         </p>
       </div>
 

@@ -211,9 +211,9 @@ export const useEcodeckProduct = () => {
     introDescription:
       'Ecodeck KENCANA memiliki motif sirip pengaku sebagai connector yang dapat memberikan pegangan (gigitan) pada beton jauh lebih kuat dibandingkan produk lainnya apabila sudah dicor. Produk ini dapat mencegah adanya getaran atau pergeseran beton, serta menghemat penggunaan adukan cor beton secara signifikan.',
     sideImage: '/assets/struktural/prod-decking-ecodeck-raw.png',
-    technicalBannerBg: '/assets/struktural/decking-technical-banner.jpg',
+    technicalBannerBg: '/assets/struktural/tech-banner-ecodeck.jpg',
     technicalBannerText:
-      'Dirancang sedemikian rupa dengan lebar efektif 1000 mm, membuat plat lantai ini mudah dipasang dan menghemat volume cor beton.',
+      'Dirancang sedemikian rupa dengan lebar tidak sampai setengah meter, membuat atap ini mudah dipasang',
     technicalDrawingImage: '/assets/struktural/spek-ecodeck.png',
     model3dUrl: '/assets/struktural/Floordeck.glb',
     installationVideoUrl: 'https://www.youtube-nocookie.com/embed/g2D2qUe173E'

@@ -1,25 +1,32 @@
 <script setup lang="ts">
-import { ref, onMounted, onUnmounted } from 'vue'
+import { ref, computed, onMounted, onUnmounted } from 'vue'
+import { useI18n } from '~/composables/useI18n'
 
-const navItems = [
-  { id: 'spesifikasi', label: 'Spesifikasi & 3D' },
-  { id: 'warna', label: 'Pilihan Warna' },
-  { id: 'fitur-keunggulan', label: 'Fitur & Keunggulan' },
-  { id: 'tipe', label: 'Tipe Profil' },
-  { id: 'aksesori-penunjang', label: 'Aksesori & Penunjang' },
-  { id: 'instalasi', label: 'Panduan & Video Instalasi' },
-  { id: 'produk-lainnya', label: 'Varian Atap Lainnya' }
-]
+const { locale } = useI18n()
+
+const navItems = computed(() => {
+  const isEn = locale.value === 'en'
+  return [
+    { id: 'spesifikasi', label: isEn ? 'Specifications & 3D' : 'Spesifikasi & 3D' },
+    { id: 'warna', label: isEn ? 'Color Options' : 'Pilihan Warna' },
+    { id: 'fitur-keunggulan', label: isEn ? 'Features & Advantages' : 'Fitur & Keunggulan' },
+    { id: 'tipe', label: isEn ? 'Profile Types' : 'Tipe Profil' },
+    { id: 'aksesori-penunjang', label: isEn ? 'Accessories & Support' : 'Aksesori & Penunjang' },
+    { id: 'instalasi', label: isEn ? 'Installation Guide & Video' : 'Panduan & Video Instalasi' },
+    { id: 'produk-lainnya', label: isEn ? 'Other Roof Variants' : 'Varian Atap Lainnya' }
+  ]
+})
 
 const activeSection = ref('spesifikasi')
 
 const updateActiveSection = () => {
   const scrollPos = window.scrollY + 220
-  for (let i = navItems.length - 1; i >= 0; i--) {
-    const el = document.getElementById(navItems[i].id)
+  const items = navItems.value
+  for (let i = items.length - 1; i >= 0; i--) {
+    const el = document.getElementById(items[i].id)
     if (el) {
       if (scrollPos >= el.offsetTop) {
-        activeSection.value = navItems[i].id
+        activeSection.value = items[i].id
         break
       }
     }

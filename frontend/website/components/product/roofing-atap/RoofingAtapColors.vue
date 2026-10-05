@@ -2,6 +2,9 @@
 import { ref } from 'vue'
 import { Palette, Check, Sparkles, Info } from 'lucide-vue-next'
 import type { RoofingAtapColorItem } from '~/composables/useRoofingAtapDetailProducts'
+import { useI18n } from '~/composables/useI18n'
+
+const { t, locale } = useI18n()
 
 const props = defineProps<{
   colors: RoofingAtapColorItem[]
@@ -27,13 +30,13 @@ const selectColor = (color: RoofingAtapColorItem) => {
       <div class="text-center max-w-3xl mx-auto mb-12">
         <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-100 text-[#E31E24] text-xs font-extrabold uppercase tracking-wider mb-3">
           <Palette class="w-3.5 h-3.5" />
-          <span>ESTETIKA &amp; FINISHING</span>
+          <span>{{ t('product_page.aesthetics_finishing') }}</span>
         </div>
         <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight mb-3">
-          Pilihan Warna {{ productTitle }}
+          {{ t('product_page.color_choices') }} {{ productTitle }}
         </h2>
         <p class="text-sm sm:text-base text-slate-600">
-          Tersedia dalam 7 pilihan warna elegan berbasis cat oven berkualitas tinggi (color coated) serta varian Netral Zinium dengan spangle berkilau tahan korosi.
+          {{ locale === 'en' ? 'Available in 7 elegant oven-baked color coated choices as well as Neutral Zinium variants with corrosion-resistant glittering spangles.' : 'Tersedia dalam 7 pilihan warna elegan berbasis cat oven berkualitas tinggi (color coated) serta varian Netral Zinium dengan spangle berkilau tahan korosi.' }}
         </p>
       </div>
 
@@ -53,7 +56,7 @@ const selectColor = (color: RoofingAtapColorItem) => {
             </div>
           </div>
 
-          <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">Warna Terpilih</span>
+          <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">{{ t('product_page.selected_color') }}</span>
           <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-0.5">
             {{ selectedColor.name }}
           </h3>
@@ -62,18 +65,18 @@ const selectColor = (color: RoofingAtapColorItem) => {
           </p>
 
           <p class="text-xs text-slate-500 mt-3 max-w-sm leading-relaxed">
-            Lapisan cat oven tahan cuaca tropis, tidak mudah pudar, dan memberikan perlindungan ganda terhadap paparan radiasi sinar ultraviolet (UV).
+            {{ locale === 'en' ? 'Tropical weather resistant oven-baked coating, fade-resistant, providing dual protection against solar ultraviolet (UV) radiation.' : 'Lapisan cat oven tahan cuaca tropis, tidak mudah pudar, dan memberikan perlindungan ganda terhadap paparan radiasi sinar ultraviolet (UV).' }}
           </p>
 
           <div class="mt-5 w-full pt-4 border-t border-slate-200/70 flex items-center justify-center gap-4 text-xs font-semibold text-slate-600">
             <span class="inline-flex items-center gap-1">
-              <Check class="w-3.5 h-3.5 text-emerald-600" /> Anti Pudar UV
+              <Check class="w-3.5 h-3.5 text-emerald-600" /> {{ locale === 'en' ? 'UV Fade Resistant' : 'Anti Pudar UV' }}
             </span>
             <span class="inline-flex items-center gap-1">
-              <Check class="w-3.5 h-3.5 text-emerald-600" /> Tahan Gores
+              <Check class="w-3.5 h-3.5 text-emerald-600" /> {{ locale === 'en' ? 'Scratch Resistant' : 'Tahan Gores' }}
             </span>
             <span class="inline-flex items-center gap-1">
-              <Check class="w-3.5 h-3.5 text-emerald-600" /> Tahan Karat
+              <Check class="w-3.5 h-3.5 text-emerald-600" /> {{ locale === 'en' ? 'Rust Resistant' : 'Tahan Karat' }}
             </span>
           </div>
         </div>
@@ -92,6 +95,7 @@ const selectColor = (color: RoofingAtapColorItem) => {
                   ? 'bg-red-50/50 border-[#E31E24] shadow-md ring-2 ring-[#E31E24]/20'
                   : 'bg-white border-slate-200 hover:border-slate-300 hover:shadow-2xs'
               ]"
+              :aria-label="locale === 'en' ? 'Select color ' + color.name : 'Pilih warna ' + color.name"
             >
               <!-- Swatch Image -->
               <div class="w-full aspect-4/3 rounded-xl overflow-hidden bg-slate-100 mb-2.5 relative">
@@ -123,7 +127,7 @@ const selectColor = (color: RoofingAtapColorItem) => {
           <div class="mt-6 p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-600 flex items-start gap-3">
             <Info class="w-4 h-4 text-slate-500 shrink-0 mt-0.5" />
             <div class="leading-relaxed">
-              <strong>Catatan Warna:</strong> Warna pada foto atau layar dapat sedikit berbeda dengan warna fisik produk asli karena perbedaan kalibrasi layar. KENCANA juga menerima pemesanan warna khusus (custom color) untuk kebutuhan proyek komersial dan industrial dalam kuantitas tertentu.
+              <strong>{{ locale === 'en' ? 'Color Note:' : 'Catatan Warna:' }}</strong> {{ locale === 'en' ? 'Colors on photos or screens may vary slightly from actual physical products due to display calibration. KENCANA also accepts custom color orders for commercial and industrial projects at specific minimum quantities.' : 'Warna pada foto atau layar dapat sedikit berbeda dengan warna fisik produk asli karena perbedaan kalibrasi layar. KENCANA juga menerima pemesanan warna khusus (custom color) untuk kebutuhan proyek komersial dan industrial dalam kuantitas tertentu.' }}
             </div>
           </div>
         </div>
@@ -131,4 +135,3 @@ const selectColor = (color: RoofingAtapColorItem) => {
     </div>
   </section>
 </template>
-

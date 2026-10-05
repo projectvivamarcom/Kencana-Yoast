@@ -1,40 +1,42 @@
 <script setup lang="ts">
-import { ref, onMounted, onUnmounted } from 'vue'
+import { ref, onMounted, onUnmounted, computed } from 'vue'
 import { ChevronLeft, ChevronRight } from 'lucide-vue-next'
+import { useI18n } from '~/composables/useI18n'
 
+const { t, locale } = useI18n()
 const currentSlide = ref(0)
 let timer: ReturnType<typeof setInterval> | null = null
 
-const slides = [
+const slides = computed(() => [
   {
     image: '/assets/img/hero-section-1.webp',
-    title: 'Membangun Negeri dengan',
+    title: t('home.hero_slide1_title'),
     highlight: 'KENCANA',
-    buttonText: 'Proyek Kami',
+    buttonText: t('common.our_projects'),
     buttonLink: '/about#proyek'
   },
   {
     image: '/assets/img/header-photo1-1.webp',
-    title: 'Solusi Baja Ringan Terbaik',
+    title: t('home.hero_slide2_title'),
     highlight: 'KENCANA',
-    buttonText: 'Proyek Kami',
+    buttonText: t('common.our_projects'),
     buttonLink: '/about#proyek'
   },
   {
     image: '/assets/img/header-photo2.webp',
-    title: 'Membangun Negeri dengan',
+    title: t('home.hero_slide3_title'),
     highlight: 'KENCANA',
-    buttonText: 'Proyek Kami',
+    buttonText: t('common.our_projects'),
     buttonLink: '/about#proyek'
   },
   {
     image: '/assets/img/proyek-kanalum.webp',
-    title: 'Kualitas Kuat Teruji Sejak 1991',
+    title: t('home.hero_slide4_title'),
     highlight: 'KENCANA',
-    buttonText: 'Proyek Kami',
+    buttonText: t('common.our_projects'),
     buttonLink: '/about#proyek'
   }
-]
+])
 
 const nextSlide = () => {
   currentSlide.value = (currentSlide.value + 1) % slides.length
@@ -81,7 +83,7 @@ onUnmounted(() => {
           <h1 class="text-2xl sm:text-4xl lg:text-[42px] font-normal text-white tracking-normal leading-[1.35] sm:leading-[1.4] drop-shadow-sm">
             {{ slide.title }}
             <br />
-            Produk <span class="font-normal text-white">{{ slide.highlight }}</span>
+            {{ locale === 'en' ? 'Products' : 'Produk' }} <span class="font-normal text-white">{{ slide.highlight }}</span>
           </h1>
 
           <div class="pt-2">

@@ -6,6 +6,9 @@ import type {
   GreenhouseMaterialSpec,
   GreenhouseColorSwatch
 } from '~/composables/useGreenhouseProduct'
+import { useI18n } from '~/composables/useI18n'
+
+const { t } = useI18n()
 
 defineProps<{
   metrics: GreenhouseMetric[]
@@ -100,8 +103,8 @@ const resetCamera = () => {
           <button
             type="button"
             class="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-white/95 hover:bg-white text-slate-700 hover:text-red-600 shadow-sm hover:shadow border border-slate-200/90 flex items-center justify-center transition-all cursor-pointer focus:outline-none"
-            title="Reset Tampilan 3D"
-            aria-label="Reset Camera Position"
+            :title="t('product_page.reset_3d')"
+            :aria-label="t('product_page.reset_3d')"
             @click="resetCamera"
           >
             <RotateCcw :size="15" />
@@ -109,8 +112,8 @@ const resetCamera = () => {
           <button
             type="button"
             class="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-white/95 hover:bg-white text-slate-700 hover:text-red-600 shadow-sm hover:shadow border border-slate-200/90 flex items-center justify-center transition-all cursor-pointer focus:outline-none"
-            title="Layar Penuh"
-            aria-label="Toggle Fullscreen"
+            :title="t('product_page.fullscreen')"
+            :aria-label="t('product_page.fullscreen')"
             @click="toggleFullscreen"
           >
             <Maximize2 :size="16" />
@@ -136,7 +139,7 @@ const resetCamera = () => {
         </div>
 
         <div v-if="swatches && swatches.length" class="flex flex-wrap items-center gap-3">
-          <span class="text-xs font-bold text-slate-700 shrink-0">Finishing</span>
+          <span class="text-xs font-bold text-slate-700 shrink-0">{{ t('product_page.finishing') }}</span>
           <div class="inline-flex flex-wrap items-center gap-2">
             <div
               v-for="swatch in swatches"

@@ -1,5 +1,8 @@
 <script setup lang="ts">
 import type { GreenhouseAccessoryItem } from '~/composables/useGreenhouseProduct'
+import { useI18n } from '~/composables/useI18n'
+
+const { t } = useI18n()
 
 defineProps<{
   accessories: GreenhouseAccessoryItem[]
@@ -16,13 +19,13 @@ defineProps<{
       <!-- Section Header -->
       <div class="text-center max-w-xl mx-auto space-y-2">
         <span class="text-[10px] sm:text-xs font-bold uppercase tracking-[0.15em] text-[#B3000B]">
-          Komponen Kompatibel
+          {{ t('product_page.compatible_components') }}
         </span>
         <h2 class="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
-          Aksesori &amp; Penunjang
+          {{ t('product_page.accessories_support') }}
         </h2>
         <p class="text-xs sm:text-sm text-slate-500 leading-relaxed">
-          Kelengkapan pendukung untuk perakitan dan pemasangan Spring Clip kerangka greenhouse KENCANA yang kokoh dan presisi.
+          {{ t('product_page.greenhouse_accessories_desc') }}
         </p>
       </div>
 
@@ -50,7 +53,7 @@ defineProps<{
             </h3>
 
             <div class="pt-3 border-t border-slate-100">
-              <span class="text-xs font-semibold text-slate-700 block mb-1.5">Spesifikasi:</span>
+              <span class="text-xs font-semibold text-slate-700 block mb-1.5">{{ t('product_page.specs') }}:</span>
               <p class="text-xs sm:text-[13px] font-medium text-slate-600 leading-relaxed bg-slate-50 px-3 py-2 rounded-lg border border-slate-200/60">
                 {{ item.specs }}
               </p>

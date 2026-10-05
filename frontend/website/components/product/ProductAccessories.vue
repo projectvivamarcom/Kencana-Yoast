@@ -1,5 +1,8 @@
 <script setup lang="ts">
 import type { AccessoryItem } from '~/composables/useCeilingProduct'
+import { useI18n } from '~/composables/useI18n'
+
+const { t } = useI18n()
 
 defineProps<{
   accessories: AccessoryItem[]
@@ -14,13 +17,13 @@ defineProps<{
       <!-- Section Header -->
       <div class="text-center max-w-xl mx-auto space-y-2">
         <span class="text-[10px] sm:text-xs font-bold uppercase tracking-[0.15em] text-[#B3000B]">
-          Komponen Kompatibel
+          {{ t('product_page.compatible_components') }}
         </span>
         <h2 class="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
-          Aksesori &amp; Penunjang
+          {{ t('product_page.accessories_support') }}
         </h2>
         <p class="text-xs sm:text-sm text-slate-500 leading-relaxed">
-          Kelengkapan pendukung untuk pemasangan Ceiling 3D KENCANA yang presisi dan tahan lama.
+          {{ t('product_page.accessories_desc') }}
         </p>
       </div>
 

@@ -2,6 +2,9 @@
 import { ref } from 'vue'
 import { ChevronLeft, ChevronRight, Plus } from 'lucide-vue-next'
 import type { ProductCategory } from '~/composables/useProductCatalog'
+import { useI18n } from '~/composables/useI18n'
+
+const { locale } = useI18n()
 
 defineProps<{
   categories: ProductCategory[]
@@ -31,7 +34,7 @@ const scroll = (direction: 'left' | 'right') => {
           type="button"
           @click="scroll('left')"
           class="absolute -left-3 sm:-left-5 top-1/2 -translate-y-1/2 z-20 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white/95 hover:bg-white text-slate-700 hover:text-red-600 shadow-lg border border-slate-200/80 flex items-center justify-center transition-all duration-200 transform hover:scale-105 active:scale-95 focus:outline-none cursor-pointer"
-          aria-label="Kategori Sebelumnya"
+          :aria-label="locale === 'en' ? 'Previous Category' : 'Kategori Sebelumnya'"
         >
           <ChevronLeft :size="22" class="stroke-[2.5]" />
         </button>
@@ -40,7 +43,7 @@ const scroll = (direction: 'left' | 'right') => {
           type="button"
           @click="scroll('right')"
           class="absolute -right-3 sm:-right-5 top-1/2 -translate-y-1/2 z-20 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white/95 hover:bg-white text-slate-700 hover:text-red-600 shadow-lg border border-slate-200/80 flex items-center justify-center transition-all duration-200 transform hover:scale-105 active:scale-95 focus:outline-none cursor-pointer"
-          aria-label="Kategori Selanjutnya"
+          :aria-label="locale === 'en' ? 'Next Category' : 'Kategori Selanjutnya'"
         >
           <ChevronRight :size="22" class="stroke-[2.5]" />
         </button>

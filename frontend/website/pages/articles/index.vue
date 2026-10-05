@@ -1,23 +1,28 @@
 <script setup lang="ts">
 import { ref, computed, unref } from 'vue'
 import { ArrowLeft, ArrowRight, Calendar, ArrowUpDown } from 'lucide-vue-next'
+import { useI18n } from '~/composables/useI18n'
 
+const { t } = useI18n()
 const { articles } = await useArticles()
 
 useHead({
-  title: 'Berita - Kencana Ahlinya Baja Ringan',
+  title: computed(() => `${t('articles.title', {}, 'Berita')} - Kencana Ahlinya Baja Ringan`),
   meta: [
-    { name: 'description', content: 'Temukan berita terbaru dari kami. Artikel edukatif, tips konstruksi, dan kabar terkini dari PT Kencana Maju Bersama.' }
+    { name: 'description', content: computed(() => t('articles.subtitle', {}, 'Temukan berita terbaru dari kami. Artikel edukatif, tips konstruksi, dan kabar terkini dari PT Kencana Maju Bersama.')) }
   ],
 })
 
 const categories = computed(() => {
   const list = unref(articles) || []
-  const cats = new Set(list.map((a: any) => a.category))
-  return ['View all', ...Array.from(cats).sort()]
+  const cats = new Set(list.map((a: any) => a.category).filter(Boolean))
+  return [
+    { id: 'all', label: t('articles.view_all', {}, 'Semua Berita') },
+    ...Array.from(cats).sort().map(cat => ({ id: cat, label: cat }))
+  ]
 })
 
-const activeCategory = ref('View all')
+const activeCategory = ref('all')
 const sortField = ref<'date' | 'name'>('date')
 const sortOrder = ref<'desc' | 'asc'>('desc')
 const currentPage = ref(1)
@@ -26,7 +31,7 @@ const perPage = 12 // 3 baris x 4 kolom = 12 artikel per halaman
 const filteredArticles = computed(() => {
   let list = [...(unref(articles) || [])] as any[]
 
-  if (activeCategory.value !== 'View all') {
+  if (activeCategory.value !== 'all') {
     list = list.filter((a: any) => a.category === activeCategory.value)
   }
 
@@ -132,11 +137,10 @@ const toggleSortOrder = () => {
   <div class="absolute inset-0 bg-[#00000066]" aria-hidden="true"></div>
 
   <div class="relative z-10 flex flex-col items-center justify-center text-center max-w-xl mx-auto my-auto px-4 pt-20 sm:pt-24 pb-16 sm:pb-24 lg:pb-32 animate-hero-content-down">
-    <!-- Judul "Berita & Edukasi" -->
+    <!-- Judul Berita -->
     <h1 class="text-4xl xs:text-5xl sm:text-6xl lg:text-7xl font-normal text-white tracking-normal leading-[1.2] drop-shadow-sm text-center">
-      Berita
+      {{ t('articles.title', {}, 'Berita') }}
     </h1>
-    
   </div>
 
   <!-- ========== FAN / KIPAS BOTTOM SHAPE ========== -->
@@ -164,9 +168,9 @@ const toggleSortOrder = () => {
     <!-- ========== BREADCRUMB ========== -->
     <div class="max-w-[1300px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-16 pt-6 sm:pt-8 pb-2">
       <div class="flex items-center gap-1.5 text-xs sm:text-sm text-gray-500 flex-wrap">
-        <NuxtLink to="/" class="hover:text-[#E3000F] transition-colors font-medium">Home Page</NuxtLink>
+        <NuxtLink to="/" class="hover:text-[#E3000F] transition-colors font-medium">{{ t('nav.home', {}, 'Home Page') }}</NuxtLink>
         <span class="text-gray-400">/</span>
-        <span class="text-gray-900 font-semibold">Berita</span>
+        <span class="text-gray-900 font-semibold">{{ t('articles.title', {}, 'Berita') }}</span>
       </div>
     </div>
 
@@ -178,15 +182,15 @@ const toggleSortOrder = () => {
         <div class="w-full flex items-center gap-x-4 sm:gap-x-5 gap-y-2 overflow-x-auto sm:overflow-visible sm:flex-wrap sm:justify-center no-scrollbar px-1 sm:px-0">
           <button
             v-for="cat in categories"
-            :key="cat"
+            :key="cat.id"
             type="button"
-            @click="setCategory(cat)"
+            @click="setCategory(cat.id)"
             class="shrink-0 text-xs sm:text-[13px] font-medium py-2 sm:py-0 sm:pb-0.5 border-b-2 transition-colors whitespace-nowrap"
-            :class="activeCategory === cat
+            :class="activeCategory === cat.id
               ? 'text-slate-900 border-[#E3000F]'
               : 'text-slate-500 border-transparent hover:text-slate-800'"
           >
-            {{ cat }}
+            {{ cat.label }}
           </button>
         </div>
 
@@ -198,7 +202,7 @@ const toggleSortOrder = () => {
             :aria-pressed="sortField === 'date'"
             :class="sortField === 'date' ? 'text-[#E3000F]' : 'text-slate-400 hover:text-slate-600'"
             class="p-1.5 -m-1.5"
-            title="Urutkan berdasarkan tanggal"
+            :title="t('articles.sort_date', {}, 'Urutkan berdasarkan tanggal')"
           >
             <Calendar class="w-4 h-4" />
           </button>
@@ -206,7 +210,7 @@ const toggleSortOrder = () => {
           <button
             type="button"
             @click="toggleSortOrder"
-            :title="sortOrder === 'desc' ? 'Terbaru ke terlama' : 'Terlama ke terbaru'"
+            :title="sortOrder === 'desc' ? t('articles.sort_newest', {}, 'Terbaru ke terlama') : t('articles.sort_oldest', {}, 'Terlama ke terbaru')"
             class="flex items-center gap-0.5 text-slate-400 hover:text-slate-600 transition-colors p-1.5 -m-1.5"
           >
             <span class="w-2 h-2 rounded-full" :class="sortOrder === 'desc' ? 'bg-[#E3000F]' : 'bg-slate-300'"></span>
@@ -219,7 +223,7 @@ const toggleSortOrder = () => {
             @click="setSortByName"
             :class="sortField === 'name' ? 'text-[#E3000F] font-bold' : 'text-slate-400 hover:text-slate-600 font-semibold'"
             class="text-xs transition-colors p-1.5 -m-1.5"
-            title="Urutkan berdasarkan nama"
+            :title="t('articles.sort_name', {}, 'Urutkan berdasarkan nama')"
           >
             Az
           </button>
@@ -251,7 +255,7 @@ const toggleSortOrder = () => {
               <svg class="w-10 h-10 stroke-[1.2] text-slate-300 mb-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="m2.25 15.75 5.159-5.159a2.25 2.25 0 0 1 3.182 0l5.159 5.159m-1.5-1.5 1.409-1.409a2.25 2.25 0 0 1 3.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 0 0 1.5-1.5V6a1.5 1.5 0 0 0-1.5-1.5H3.75A1.5 1.5 0 0 0 2.25 6v12a1.5 1.5 0 0 0 1.5 1.5Zm10.5-11.25h.008v.008h-.008V8.25Zm.375 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Z" />
               </svg>
-              <span class="text-[10px] tracking-wider uppercase font-medium text-slate-400">Tidak ada gambar</span>
+              <span class="text-[10px] tracking-wider uppercase font-medium text-slate-400">{{ t('articles.no_image', {}, 'Tidak ada gambar') }}</span>
             </div>
           </div>
 
@@ -267,14 +271,14 @@ const toggleSortOrder = () => {
               :to="`/articles/${article.slug}`"
               class="text-[11px] sm:text-xs font-semibold text-[#E3000F] hover:underline mt-1 inline-block py-1"
             >
-              Selengkapnya
+              {{ t('common.read_more', {}, 'Selengkapnya') }}
             </NuxtLink>
           </div>
         </article>
       </div>
 
       <div v-else class="text-center py-16 sm:py-24 text-slate-400 text-sm px-4">
-        Belum ada artikel untuk kategori ini.
+        {{ t('articles.empty', {}, 'Belum ada artikel untuk kategori ini.') }}
       </div>
     </section>
 

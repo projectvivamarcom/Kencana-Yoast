@@ -1,5 +1,8 @@
 <script setup lang="ts">
 import type { GreenhouseShowcaseItem } from '~/composables/useGreenhouseProduct'
+import { useI18n } from '~/composables/useI18n'
+
+const { t } = useI18n()
 
 withDefaults(
   defineProps<{
@@ -60,7 +63,7 @@ withDefaults(
         <!-- Section Header -->
         <div class="text-center max-w-xl mx-auto mb-8 sm:mb-12">
           <span class="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-slate-500 block mb-1">
-            Teknologi &amp; Detail Material
+            {{ t('product_page.tech_anatomy') }}
           </span>
           <h3 class="text-lg sm:text-xl md:text-2xl font-extrabold text-slate-900 tracking-tight">
             {{ sectionTitle }}

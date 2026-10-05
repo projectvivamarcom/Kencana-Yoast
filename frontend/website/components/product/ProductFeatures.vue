@@ -1,6 +1,9 @@
 <script setup lang="ts">
 import type { CeilingFeatureItem } from '~/composables/useCeilingProduct'
 import { Sparkles } from 'lucide-vue-next'
+import { useI18n } from '~/composables/useI18n'
+
+const { t } = useI18n()
 
 defineProps<{
   features: CeilingFeatureItem[]
@@ -13,7 +16,7 @@ defineProps<{
       <!-- Section Header: Centered title matching live web and screenshot -->
       <div class="text-center">
         <h2 class="text-xl sm:text-2xl lg:text-[26px] font-bold text-slate-800 tracking-tight">
-          Fitur &amp; Keunggulan
+          {{ t('product_page.features_advantages') }}
         </h2>
       </div>
 

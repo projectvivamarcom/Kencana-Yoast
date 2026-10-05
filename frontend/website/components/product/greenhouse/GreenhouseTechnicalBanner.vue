@@ -4,6 +4,9 @@ import { ChevronRight } from 'lucide-vue-next'
 // Gambar ada di frontend/website/assets/img (bukan public), jadi harus di-import
 // supaya diproses Vite/Nuxt dan mendapat URL yang valid.
 import springBgDefault from '~/assets/img/SPRING.jpg'
+import { useI18n } from '~/composables/useI18n'
+
+const { t, locale } = useI18n()
 
 const props = withDefaults(
   defineProps<{
@@ -66,10 +69,18 @@ const onImgError = () => {
     <div class="relative z-10 w-full max-w-[1246px] mx-auto px-4 sm:px-6 lg:px-12 py-12 flex flex-col items-start justify-center gap-6">
       <!-- Tagline / Statement -->
       <div class="max-w-2xl text-left space-y-2">
-        <h2 class="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-normal text-white leading-relaxed tracking-tight drop-shadow-md">
-          Dengan spring clip, Anda bisa memasang <br class="hidden sm:inline" />
-          plastik UV dengan <b class="font-bold text-white">rapi dan kuat,</b> <br class="hidden sm:inline" />
-          dengan metode penjepitan presisi.
+        <h2 v-if="bannerText" class="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-normal text-white leading-relaxed tracking-tight drop-shadow-md">
+          {{ bannerText }}
+        </h2>
+        <h2 v-else class="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-normal text-white leading-relaxed tracking-tight drop-shadow-md">
+          <template v-if="locale === 'en'">
+            With spring clips, you can install UV plastic <b class="font-bold text-white">neatly and firmly,</b> with precision clamping methods.
+          </template>
+          <template v-else>
+            Dengan spring clip, Anda bisa memasang <br class="hidden sm:inline" />
+            plastik UV dengan <b class="font-bold text-white">rapi dan kuat,</b> <br class="hidden sm:inline" />
+            dengan metode penjepitan presisi.
+          </template>
         </h2>
       </div>
 
@@ -78,10 +89,10 @@ const onImgError = () => {
         <button
           type="button"
           class="inline-flex items-center gap-2.5 px-5 py-2.5 sm:px-6 sm:py-3 rounded-full text-xs sm:text-sm font-bold text-[#696969] bg-white hover:bg-slate-50 active:bg-slate-100 shadow-md hover:shadow-xl transform hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 cursor-pointer focus:outline-none focus:ring-4 focus:ring-white/40"
-          aria-label="Buka Gambar Teknis Spring Clip"
+          :aria-label="t('product_page.technical_drawing')"
           @click="$emit('open-technical-drawing')"
         >
-          <span>Gambar Teknis</span>
+          <span>{{ t('product_page.technical_drawing') }}</span>
           <div class="flex items-center text-[#696969]">
             <ChevronRight :size="16" class="-mr-1.5 stroke-[2.5]" />
             <ChevronRight :size="16" class="stroke-[2.5]" />

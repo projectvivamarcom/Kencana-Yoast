@@ -1,7 +1,9 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import { MapPin, Phone, Mail, Instagram, Facebook, Linkedin } from 'lucide-vue-next'
+import { useI18n } from '~/composables/useI18n'
 
+const { t } = useI18n()
 const email = ref('')
 const isSubscribed = ref(false)
 
@@ -38,25 +40,25 @@ const subscribe = () => {
           <!-- Newsletter Form Right -->
           <div class="w-full lg:w-auto space-y-2 text-left">
             <p class="text-xs sm:text-sm font-semibold text-white">
-              Dapatkan Update Penawaran Terbaik dengan Berlangganan dibawah ini!
+              {{ t('footer.newsletter_title') }}
             </p>
             <form @submit.prevent="subscribe" class="flex items-center gap-2 max-w-md">
               <input 
                 v-model="email"
                 type="email" 
                 required
-                placeholder="Email@gmail.com" 
+                :placeholder="t('footer.newsletter_placeholder')" 
                 class="flex-1 px-4 py-2 rounded-md text-slate-900 bg-white text-xs sm:text-sm focus:outline-none shadow-sm placeholder:text-slate-400"
               />
               <button 
                 type="submit"
                 class="px-5 py-2 rounded-md bg-black hover:bg-slate-900 text-white font-bold text-xs sm:text-sm transition-colors shadow-sm cursor-pointer"
               >
-                Kirim
+                {{ t('footer.newsletter_btn') }}
               </button>
             </form>
             <p v-if="isSubscribed" class="text-xs text-white font-medium">
-              ✓ Terima kasih telah berlangganan penawaran Kencana!
+              {{ t('footer.newsletter_thanks') }}
             </p>
           </div>
         </div>
@@ -66,7 +68,7 @@ const subscribe = () => {
           <!-- Col 1: Kantor Pusat & Social Links -->
           <div class="space-y-3.5">
             <h3 class="text-sm sm:text-base font-bold text-white tracking-wide">
-              Kantor Pusat
+              {{ t('footer.head_office') }}
             </h3>
             <div class="space-y-1.5 text-white/95">
               <p class="font-semibold text-white">PT <strong class="font-bold">KENCANA</strong> Maju Bersama</p>
@@ -97,7 +99,7 @@ const subscribe = () => {
             <!-- Social Links (White Outline Circles: f, camera, in) -->
             <div class="pt-3 space-y-2">
               <h4 class="text-xs sm:text-sm font-bold text-white">
-                Temukan Kami di
+                {{ t('footer.find_us') }}
               </h4>
               <div class="flex items-center space-x-3 text-white">
                 <a 
@@ -131,13 +133,13 @@ const subscribe = () => {
           <!-- Col 2: Tentang Kami -->
           <div class="space-y-3.5">
             <h3 class="text-sm sm:text-base font-bold text-white tracking-wide">
-              Tentang Kami
+              {{ t('footer.about_us') }}
             </h3>
             <ul class="space-y-2 text-white/95">
-              <li><NuxtLink to="/about" class="hover:underline">Perusahaan Kami</NuxtLink></li>
-              <li><a href="https://wa.me/6281131158000" target="_blank" class="hover:underline">Hubungi Halo KENCANA</a></li>
-              <li><NuxtLink to="/articles" class="hover:underline">Berita &amp; Acara</NuxtLink></li>
-              <li><NuxtLink to="/branches" class="hover:underline">Cabang KENCANA</NuxtLink></li>
+              <li><NuxtLink to="/about" class="hover:underline">{{ t('footer.our_company') }}</NuxtLink></li>
+              <li><a href="https://wa.me/6281131158000" target="_blank" class="hover:underline">{{ t('footer.contact_halo') }}</a></li>
+              <li><NuxtLink to="/articles" class="hover:underline">{{ t('footer.news_events') }}</NuxtLink></li>
+              <li><NuxtLink to="/branches" class="hover:underline">{{ t('footer.branches_title') }}</NuxtLink></li>
             </ul>
 
             <!-- Certification Logos Strip (SNI, UKAS, KAN, MAXI CAD, GPA) - Transparent PNG -->
@@ -153,23 +155,23 @@ const subscribe = () => {
           <!-- Col 3: Produk -->
           <div class="space-y-3.5">
             <h3 class="text-sm sm:text-base font-bold text-white tracking-wide">
-              Produk
+              {{ t('footer.products_col') }}
             </h3>
             <ul class="space-y-2 text-white/95">
-              <li><NuxtLink to="/about#proyek" class="hover:underline">Portofolio Proyek</NuxtLink></li>
-              <li><NuxtLink to="/kalkulator-kencana" class="hover:underline">Estimasi Biaya</NuxtLink></li>
+              <li><NuxtLink to="/about#proyek" class="hover:underline">{{ t('footer.project_portfolio') }}</NuxtLink></li>
+              <li><NuxtLink to="/kalkulator-kencana" class="hover:underline">{{ t('footer.cost_estimation') }}</NuxtLink></li>
             </ul>
           </div>
 
           <!-- Col 4: Lainnya -->
           <div class="space-y-3.5">
             <h3 class="text-sm sm:text-base font-bold text-white tracking-wide">
-              Lainnya
+              {{ t('footer.other') }}
             </h3>
             <ul class="space-y-2 text-white/95">
-              <li><NuxtLink to="/#faqs" class="hover:underline">FAQs</NuxtLink></li>
-              <li><NuxtLink to="/branches" class="hover:underline">Jaringan Depo &amp; Cabang</NuxtLink></li>
-              <li><NuxtLink to="/contact" class="hover:underline">Kontak Hallo KENCANA</NuxtLink></li>
+              <li><NuxtLink to="/#faqs" class="hover:underline">{{ t('footer.faqs') }}</NuxtLink></li>
+              <li><NuxtLink to="/branches" class="hover:underline">{{ t('footer.depo_network') }}</NuxtLink></li>
+              <li><NuxtLink to="/contact" class="hover:underline">{{ t('footer.contact_us_link') }}</NuxtLink></li>
             </ul>
           </div>
         </div>

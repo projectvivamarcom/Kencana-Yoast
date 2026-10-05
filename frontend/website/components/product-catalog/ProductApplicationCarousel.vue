@@ -2,6 +2,9 @@
 import { ref } from 'vue'
 import { ChevronLeft, ChevronRight } from 'lucide-vue-next'
 import type { ApplicationReference } from '~/composables/useProductCatalog'
+import { useI18n } from '~/composables/useI18n'
+
+const { t, locale } = useI18n()
 
 defineProps<{
   references: ApplicationReference[]
@@ -26,7 +29,7 @@ const scroll = (direction: 'left' | 'right') => {
       <!-- Section Title: Red Raleway Heading (Matching Screenshot & Elementor Heading) -->
       <div class="text-center mb-8 sm:mb-12">
         <h2 class="text-2xl sm:text-3xl lg:text-4xl font-normal text-[#E3000F] tracking-tight leading-snug">
-          Referensi Pengaplikasian Produk <br />
+          {{ locale === 'en' ? 'Product Application Reference' : 'Referensi Pengaplikasian Produk' }} <br />
           <b class="font-extrabold text-[#E3000F]">KENCANA</b>
         </h2>
       </div>
@@ -39,7 +42,7 @@ const scroll = (direction: 'left' | 'right') => {
           type="button"
           @click="scroll('left')"
           class="absolute -left-3 sm:-left-5 top-1/2 -translate-y-1/2 z-20 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white/95 hover:bg-white text-slate-700 hover:text-red-600 shadow-lg border border-slate-200/80 flex items-center justify-center transition-all duration-200 transform hover:scale-105 active:scale-95 focus:outline-none cursor-pointer"
-          aria-label="Aplikasi Sebelumnya"
+          :aria-label="locale === 'en' ? 'Previous Application' : 'Aplikasi Sebelumnya'"
         >
           <ChevronLeft :size="22" class="stroke-[2.5]" />
         </button>
@@ -48,7 +51,7 @@ const scroll = (direction: 'left' | 'right') => {
           type="button"
           @click="scroll('right')"
           class="absolute -right-3 sm:-right-5 top-1/2 -translate-y-1/2 z-20 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white/95 hover:bg-white text-slate-700 hover:text-red-600 shadow-lg border border-slate-200/80 flex items-center justify-center transition-all duration-200 transform hover:scale-105 active:scale-95 focus:outline-none cursor-pointer"
-          aria-label="Aplikasi Selanjutnya"
+          :aria-label="locale === 'en' ? 'Next Application' : 'Aplikasi Selanjutnya'"
         >
           <ChevronRight :size="22" class="stroke-[2.5]" />
         </button>

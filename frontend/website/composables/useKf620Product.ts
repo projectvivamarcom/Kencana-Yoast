@@ -43,7 +43,7 @@ export const useKf620Product = () => {
     parentCategoryUrl: '/products',
     subCategory: 'Struktural Decking',
     subCategoryUrl: '/products?cat=struktural-decking',
-    heroBgImage: '/assets/struktural/decking-hero-bg.png',
+    heroBgImage: '/assets/struktural/hero-decking-kf_620.webp',
     horizontalProductImage: '/assets/struktural/prod-sub-decking-kf620.webp',
     model3dUrl: '/assets/struktural/Ecodeck-Reborn.glb',
     has3dModel: true,
@@ -52,9 +52,9 @@ export const useKf620Product = () => {
     introDescription:
       'Dek Lantai Kencana memiliki motif sirip pengaku sebagai connnector yang dapat memberikan pegangan (gigitan) pada beton jauh lebih kuat dibandingkan produk lainnya apabila sudah dicor. Dapat mencegah adanya getaran atau pergeseran beton. Dirancang sedemikian rupa dengan lebar tidak sampai setengah meter, membuat atap ini mudah dipasang.',
     technicalDrawingImage: '/assets/struktural/spek-kf-620.png',
-    technicalBannerBg: '/assets/struktural/decking-technical-banner.jpg',
+    technicalBannerBg: '/assets/struktural/tech-banner-kf_620.jpg',
     technicalBannerText:
-      'Floordeck KF-620 KENCANA dengan motif sirip pengaku embossed connector, memberikan cengkeraman mekanis beton optimal dan menghemat volume cor hingga 18.31%.'
+      'Dirancang sedemikian rupa dengan lebar tidak sampai setengah meter, membuat atap ini mudah dipasang'
   }
 
   // 3 HTML Anatomy cards

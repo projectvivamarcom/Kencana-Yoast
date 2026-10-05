@@ -1,6 +1,9 @@
 <script setup lang="ts">
 import { ref, computed } from 'vue'
 import { Play, CheckCircle2 } from 'lucide-vue-next'
+import { useI18n } from '~/composables/useI18n'
+
+const { t, locale } = useI18n()
 
 const props = defineProps<{
   videoUrl: string
@@ -21,12 +24,19 @@ const thumbnailSrc = computed(
 
 const embedSrc = computed(() => `https://www.youtube.com/embed/${videoId.value}?autoplay=1&rel=0&modestbranding=1`)
 
-const defaultSteps = [
-  'Ukur dan tandai area plafon sesuai rangka',
-  'Pasang rangka hollow sebagai dudukan panel',
-  'Kaitkan panel ceiling 3D secara berurutan',
-  'Kunci sambungan hingga rapi dan presisi',
-]
+const defaultSteps = computed(() => {
+  return locale.value === 'en' ? [
+    'Measure and mark ceiling area according to frame layout',
+    'Install hollow frame as panel support foundation',
+    'Interlock 3D ceiling panels sequentially',
+    'Lock joints neatly and with precision'
+  ] : [
+    'Ukur dan tandai area plafon sesuai rangka',
+    'Pasang rangka hollow sebagai dudukan panel',
+    'Kaitkan panel ceiling 3D secara berurutan',
+    'Kunci sambungan hingga rapi dan presisi'
+  ]
+})
 </script>
 
 <template>
@@ -36,13 +46,13 @@ const defaultSteps = [
       <!-- Section Title -->
       <div class="text-center max-w-xl mx-auto space-y-2">
         <span class="text-[10px] sm:text-xs font-bold uppercase tracking-[0.15em] text-[#B3000B]">
-          Panduan Instalasi
+          {{ t('product_page.installation_guide') }}
         </span>
         <h2 class="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
-          Pemasangan yang Presisi &amp; Mudah
+          {{ t('product_page.easy_installation') }}
         </h2>
         <p class="text-xs sm:text-sm text-slate-500 leading-relaxed">
-          Ikuti panduan resmi KENCANA untuk hasil pemasangan yang rapi, cepat, dan tahan lama.
+          {{ t('product_page.follow_guide') }}
         </p>
       </div>
 
@@ -57,11 +67,11 @@ const defaultSteps = [
               type="button"
               @click="isPlaying = true"
               class="group absolute inset-0 w-full h-full focus:outline-none"
-              aria-label="Putar video panduan instalasi"
+              :aria-label="t('product_page.installation_guide')"
             >
               <img
                 :src="thumbnailSrc"
-                alt="Panduan Instalasi Ceiling 3D KENCANA"
+                alt="Installation Guide"
                 class="w-full h-full object-cover"
                 loading="lazy"
               />
@@ -75,7 +85,7 @@ const defaultSteps = [
 
               <div class="absolute bottom-0 left-0 right-0 px-4 py-3 sm:px-5 sm:py-4">
                 <p class="text-white text-xs sm:text-sm font-semibold drop-shadow-sm">
-                  Cara Pasang Ceiling 3D KENCANA
+                  {{ locale === 'en' ? 'How to Install KENCANA 3D Ceiling' : 'Cara Pasang Ceiling 3D KENCANA' }}
                 </p>
               </div>
             </button>
@@ -83,7 +93,7 @@ const defaultSteps = [
             <iframe
               v-else
               :src="embedSrc"
-              title="Video Panduan Instalasi Ceiling 3D KENCANA"
+              :title="locale === 'en' ? 'Installation Guide Video' : 'Video Panduan Instalasi'"
               class="w-full h-full border-0"
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
               allowfullscreen
@@ -94,7 +104,7 @@ const defaultSteps = [
         <!-- Steps summary (2/5 width on desktop) -->
         <div class="lg:col-span-2 space-y-4">
           <h3 class="text-sm sm:text-base font-bold text-slate-800">
-            Tahapan Pemasangan
+            {{ t('product_page.installation_steps') }}
           </h3>
           <ul class="space-y-3">
             <li
@@ -109,7 +119,7 @@ const defaultSteps = [
             </li>
           </ul>
           <p class="text-[11px] sm:text-xs text-slate-400 leading-relaxed pt-1">
-            Butuh bantuan teknis? Hubungi tim aplikator resmi KENCANA di area Anda.
+            {{ t('product_page.need_help') }}
           </p>
         </div>
 

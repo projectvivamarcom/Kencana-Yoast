@@ -1,5 +1,10 @@
 <script setup lang="ts">
-const pillars = [
+import { computed } from 'vue'
+import { useI18n } from '~/composables/useI18n'
+
+const { t, locale } = useI18n()
+
+const pillars = computed(() => [
   {
     title: 'SNI',
     icon: '/images/general/icon-sni.png',
@@ -12,24 +17,30 @@ const pillars = [
     title: 'TKDN',
     icon: '/images/general/icon-tkdn.png',
     descriptions: [
-      'Sebagai bentuk komitmen perusahaan dalam ekonomi Indonesia serta membangun kepercayaan dengan pemangku kepentingan dan konsumen.'
+      locale.value === 'en'
+        ? 'As the company\'s commitment to the Indonesian economy and building trust with stakeholders and consumers.'
+        : 'Sebagai bentuk komitmen perusahaan dalam ekonomi Indonesia serta membangun kepercayaan dengan pemangku kepentingan dan konsumen.'
     ]
   },
   {
     title: 'MaxiCAD',
     icon: '/images/general/icon-maxicad.png',
     descriptions: [
-      'Program khusus yang dirancang untuk kuda kuda Baja Ringan KENCANA, guna menjamin keamanan dan efisiensi struktur.'
+      locale.value === 'en'
+        ? 'A dedicated software designed for KENCANA lightweight steel trusses to ensure structural safety and efficiency.'
+        : 'Program khusus yang dirancang untuk kuda kuda Baja Ringan KENCANA, guna menjamin keamanan dan efisiensi struktur.'
     ]
   },
   {
-    title: 'GARANSI',
+    title: locale.value === 'en' ? 'WARRANTY' : 'GARANSI',
     icon: '/images/general/icon-garansi.png',
     descriptions: [
-      'KENCANA menghadirkan produk berkualitas yang dijamin dengan GARANSI hingga *20 tahun.'
+      locale.value === 'en'
+        ? 'KENCANA delivers premium quality products guaranteed with a WARRANTY up to *20 years.'
+        : 'KENCANA menghadirkan produk berkualitas yang dijamin dengan GARANSI hingga *20 tahun.'
     ]
   }
-]
+])
 </script>
 
 <template>
@@ -111,7 +122,7 @@ const pillars = [
         <!-- SECTION TITLE -->
         <div class="mb-6 sm:mb-7 lg:mb-8">
           <h3 class="text-xl font-bold leading-tight text-red-600 sm:text-2xl">
-            Kelebihan produk
+            {{ t('home.about_advantages') }}
           </h3>
 
           <!-- LOGO KENCANA -->

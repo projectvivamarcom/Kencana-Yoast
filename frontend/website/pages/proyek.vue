@@ -1,13 +1,16 @@
 <script setup lang="ts">
 import { ref, computed, onMounted, onUnmounted } from 'vue'
 import { Search, X, ChevronLeft, ChevronRight } from 'lucide-vue-next'
+import { useI18n } from '~/composables/useI18n'
+
+const { t } = useI18n()
 
 useHead({
-  title: 'Proyek - Kencana Ahlinya Baja Ringan',
+  title: computed(() => `${t('projects.title', {}, 'Proyek')} - Kencana Ahlinya Baja Ringan`),
   meta: [
     {
       name: 'description',
-      content: 'Portofolio proyek nasional yang mempercayakan baja ringan KENCANA untuk struktur atap dan konstruksi bangunan di seluruh Indonesia.'
+      content: computed(() => t('projects.subtitle', {}, 'Portofolio proyek nasional yang mempercayakan baja ringan KENCANA untuk struktur atap dan konstruksi bangunan di seluruh Indonesia.'))
     }
   ],
 })
@@ -95,17 +98,25 @@ const projects: Project[] = [
   }
 ]
 
-const categories = ['Semua', 'Proyek Komersial', 'Industri', 'Institusi', 'Residensial']
-const activeCategory = ref('Semua')
+const categoryFilters = computed(() => [
+  { key: 'all', label: t('projects.all', {}, 'Semua'), category: 'Semua' },
+  { key: 'commercial', label: t('projects.commercial', {}, 'Proyek Komersial'), category: 'Proyek Komersial' },
+  { key: 'industrial', label: t('projects.industrial', {}, 'Industri'), category: 'Industri' },
+  { key: 'institutional', label: t('projects.institutional', {}, 'Institusi'), category: 'Institusi' },
+  { key: 'residential', label: t('projects.residential', {}, 'Residensial'), category: 'Residensial' },
+])
+const activeCategory = ref('all')
 
 // Pagination / Load more state (default 6 items, like in Elementor)
 const visibleCount = ref(6)
 
 const filteredProjects = computed(() => {
-  if (activeCategory.value === 'Semua') {
+  if (activeCategory.value === 'all') {
     return projects
   }
-  return projects.filter(p => p.category === activeCategory.value)
+  const match = categoryFilters.value.find(c => c.key === activeCategory.value)
+  if (!match) return projects
+  return projects.filter(p => p.category === match.category)
 })
 
 const displayedProjects = computed(() => {
@@ -116,13 +127,18 @@ const hasMore = computed(() => {
   return visibleCount.value < filteredProjects.value.length
 })
 
-const setCategory = (cat: string) => {
-  activeCategory.value = cat
+const setCategory = (catKey: string) => {
+  activeCategory.value = catKey
   visibleCount.value = 6
 }
 
 const loadMore = () => {
   visibleCount.value += 6
+}
+
+const getCategoryLabel = (catVal: string) => {
+  const match = categoryFilters.value.find(c => c.category === catVal)
+  return match ? match.label : catVal
 }
 
 // Lightbox Modal state
@@ -204,11 +220,11 @@ onUnmounted(() => {
 
   <div class="relative z-10 flex flex-col items-center justify-center text-center max-w-xl mx-auto my-auto px-4 pt-20 sm:pt-24 pb-16 sm:pb-24 lg:pb-32 animate-hero-content-down">
     <h1 class="text-4xl xs:text-5xl sm:text-6xl lg:text-7xl font-normal text-white tracking-normal leading-[1.2] drop-shadow-sm text-center">
-      Proyek
+      {{ t('projects.title', {}, 'Proyek') }}
     </h1>
 
     <p class="mt-4 text-sm sm:text-base md:text-lg text-white/90 leading-relaxed text-center drop-shadow-md">
-      Portofolio dan mahakarya konstruksi baja ringan <strong class="font-extrabold text-white">KENCANA</strong> di seluruh Nusantara
+      {{ t('projects.subtitle', {}, 'Portofolio dan mahakarya konstruksi baja ringan KENCANA di seluruh Nusantara') }}
     </p>
   </div>
 
@@ -231,25 +247,25 @@ onUnmounted(() => {
       <!-- Breadcrumb -->
       <nav aria-label="Breadcrumb" class="flex items-center gap-1.5 text-xs sm:text-sm text-slate-500 mb-6 sm:mb-8">
         <NuxtLink to="/" class="hover:text-[#C90000] transition-colors font-medium">
-          Home Page
+          {{ t('nav.home', {}, 'Home Page') }}
         </NuxtLink>
         <span class="text-slate-400">/</span>
-        <span class="text-slate-900 font-bold">Proyek</span>
+        <span class="text-slate-900 font-bold">{{ t('projects.title', {}, 'Proyek') }}</span>
       </nav>
 
       <!-- Category Filter Pills (Matches Elementor .premium-img-gallery-filter) -->
       <div class="flex items-center gap-2 overflow-x-auto pb-2 mb-8 sm:mb-10 no-scrollbar">
         <button
-          v-for="cat in categories"
-          :key="cat"
+          v-for="cat in categoryFilters"
+          :key="cat.key"
           type="button"
-          @click="setCategory(cat)"
+          @click="setCategory(cat.key)"
           class="shrink-0 px-4 sm:px-5 py-2 rounded-full text-xs font-semibold tracking-wide transition-all duration-200 whitespace-nowrap"
-          :class="activeCategory === cat
+          :class="activeCategory === cat.key
             ? 'bg-[#D90000] text-white shadow-sm'
             : 'bg-transparent text-[#7D7D7D] hover:bg-[#BFBFBF] hover:text-white'"
         >
-          {{ cat }}
+          {{ cat.label }}
         </button>
       </div>
 
@@ -292,17 +308,17 @@ onUnmounted(() => {
 
       <!-- Empty State -->
       <div v-else class="text-center py-20 text-slate-400 text-sm">
-        Tidak ada proyek dalam kategori ini.
+        {{ t('common.empty', {}, 'Tidak ada proyek dalam kategori ini.') }}
       </div>
 
-      <!-- Load More "Selanjutnya" Button (Matches Elementor .premium-gallery-load-more-btn) -->
+      <!-- Load More Button -->
       <div v-if="hasMore" class="flex justify-center mt-12 sm:mt-14">
         <button
           type="button"
           @click="loadMore"
           class="bg-[#D90000] hover:bg-[#B30000] text-white text-xs font-semibold px-8 py-3 rounded-full transition-all duration-200 shadow-md hover:shadow-lg active:scale-95"
         >
-          Selanjutnya
+          {{ t('common.load_more', {}, 'Selanjutnya') }}
         </button>
       </div>
     </section>
@@ -337,7 +353,7 @@ onUnmounted(() => {
             type="button"
             @click="closeLightbox"
             class="absolute top-4 right-4 sm:top-6 sm:right-6 text-white/80 hover:text-white bg-white/10 hover:bg-white/20 p-2.5 rounded-full transition-colors z-20"
-            aria-label="Tutup"
+            :aria-label="t('common.close', {}, 'Tutup')"
           >
             <X class="w-6 h-6" />
           </button>
@@ -347,7 +363,7 @@ onUnmounted(() => {
             type="button"
             @click.stop="prevProject"
             class="absolute left-3 sm:left-6 text-white/80 hover:text-white bg-white/10 hover:bg-white/20 p-3 rounded-full transition-colors z-20"
-            aria-label="Sebelumnya"
+            :aria-label="t('catalog.prev_page', {}, 'Sebelumnya')"
           >
             <ChevronLeft class="w-6 h-6" />
           </button>
@@ -357,7 +373,7 @@ onUnmounted(() => {
             type="button"
             @click.stop="nextProject"
             class="absolute right-3 sm:right-6 text-white/80 hover:text-white bg-white/10 hover:bg-white/20 p-3 rounded-full transition-colors z-20"
-            aria-label="Selanjutnya"
+            :aria-label="t('catalog.next_page', {}, 'Selanjutnya')"
           >
             <ChevronRight class="w-6 h-6" />
           </button>
@@ -371,7 +387,7 @@ onUnmounted(() => {
             />
             <div class="mt-4 text-center">
               <span class="inline-block bg-[#D90000] text-white text-xs font-bold px-4 py-1.5 rounded-full uppercase tracking-wider shadow">
-                {{ activeLightbox.category }}
+                {{ getCategoryLabel(activeLightbox.category) }}
               </span>
               <h3 class="text-white text-lg sm:text-xl font-bold mt-2">
                 {{ activeLightbox.name }}
