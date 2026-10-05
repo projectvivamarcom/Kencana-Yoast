@@ -204,14 +204,14 @@ export const useEcodeckProduct = () => {
     parentCategory: 'Struktural',
     parentCategoryUrl: '/produk-struktural-2',
     subCategory: 'Struktural Decking',
-    subCategoryUrl: '/produk-struktural-rangkaatap',
-    heroBgImage: '/assets/img/sub-banner-kencana.png',
+    subCategoryUrl: '/products?cat=struktural-decking',
+    heroBgImage: '/assets/struktural/decking-hero-bg.png',
     introBadge: 'FLOORDECK KOMPOSIT SIRIP PENGAKU & HEMAT COR BETON',
     introHeading: 'Ecodeck 1000 KENCANA',
     introDescription:
       'Ecodeck KENCANA memiliki motif sirip pengaku sebagai connector yang dapat memberikan pegangan (gigitan) pada beton jauh lebih kuat dibandingkan produk lainnya apabila sudah dicor. Produk ini dapat mencegah adanya getaran atau pergeseran beton, serta menghemat penggunaan adukan cor beton secara signifikan.',
     sideImage: '/assets/struktural/prod-decking-ecodeck-raw.png',
-    technicalBannerBg: '/assets/img/sub-banner-kencana.png',
+    technicalBannerBg: '/assets/struktural/decking-technical-banner.jpg',
     technicalBannerText:
       'Dirancang sedemikian rupa dengan lebar efektif 1000 mm, membuat plat lantai ini mudah dipasang dan menghemat volume cor beton.',
     technicalDrawingImage: '/assets/struktural/spek-ecodeck.png',

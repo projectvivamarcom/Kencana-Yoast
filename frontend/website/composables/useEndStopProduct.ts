@@ -42,8 +42,8 @@ export const useEndStopProduct = () => {
     parentCategory: 'Produk',
     parentCategoryUrl: '/products',
     subCategory: 'Struktural Decking',
-    subCategoryUrl: '/produk-sub-struktural-struktural-decking',
-    heroBgImage: '/assets/struktural/exp-decking-floordeck-kekuatan.jpg',
+    subCategoryUrl: '/products?cat=struktural-decking',
+    heroBgImage: '/assets/struktural/decking-hero-bg.png',
     horizontalProductImage: '/assets/struktural/card-clean-endstop.png',
     model3dUrl: '',
     has3dModel: false,
@@ -52,7 +52,7 @@ export const useEndStopProduct = () => {
     introDescription:
       'End Stop KENCANA hadir sebagai komponen pendukung dek lantai dengan sirip pengaku yang membantu memperkuat ikatan dengan beton setelah pengecoran serta mengurangi risiko getaran dan pergeseran. Dirancang sedemikian rupa dengan lebar tidak sampai setengah meter, membuat atap ini mudah dipasang.',
     technicalDrawingImage: '/assets/struktural/spek-endstop.png',
-    technicalBannerBg: '/assets/struktural/exp-decking-floordeck-kekuatan.jpg',
+    technicalBannerBg: '/assets/struktural/decking-technical-banner.jpg',
     technicalBannerText:
       'Pelat End Stop KENCANA berbahan Zinium G550, dirancang presisi untuk menutup rongga gelombang floordeck dan mencegah luberan semen cor.'
   }

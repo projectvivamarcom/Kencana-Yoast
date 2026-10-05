@@ -108,7 +108,7 @@ const products: FeaturedProduct[] = [
     id: '10',
     title: 'Baja Berat',
     subtitle: 'Kanalum High-Tensile',
-    image: '/assets/struktural/prod-kanalum-clean.png',
+    image: '/assets/img/home/bajaberat-clean.png',
     link: '/detail-produk-struktural-baja-berat-kanalum',
     category: 'struktural',
     imageClass: 'w-[88%] sm:w-[92%] max-h-[75%]'

@@ -50,8 +50,8 @@ export const useWireMeshProduct = () => {
     parentCategory: 'Produk',
     parentCategoryUrl: '/products',
     subCategory: 'Struktural Decking',
-    subCategoryUrl: '/produk-sub-struktural-struktural-decking',
-    heroBgImage: '/assets/struktural/exp-decking-floordeck-kekuatan.jpg',
+    subCategoryUrl: '/products?cat=struktural-decking',
+    heroBgImage: '/assets/struktural/decking-hero-bg.png',
     horizontalProductImage: '/assets/struktural/card-clean-wiremesh.png',
     model3dUrl: '/assets/struktural/wiremesh.glb',
     has3dModel: true,
@@ -60,7 +60,7 @@ export const useWireMeshProduct = () => {
     introDescription:
       'Kawat baja yang dilas listrik membentuk jaring (Wire Mesh) Wiremesh berfungsi sebagai tulangan untuk Beton atau yang sering dikenal dengan istilah "Cor" (Concrete). Sebagai tulangan untuk Beton atau yang sering dikenal dengan istilah "Cor" (Concrete).',
     technicalDrawingImage: '/assets/struktural/spek-wiremesh.png',
-    technicalBannerBg: '/assets/struktural/exp-decking-floordeck-kekuatan.jpg',
+    technicalBannerBg: '/assets/struktural/decking-technical-banner.jpg',
     technicalBannerText:
       'Sebagai tulangan untuk Beton atau yang sering dikenal dengan istilah "Cor" (Concrete)'
   }
