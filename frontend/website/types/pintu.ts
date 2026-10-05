@@ -2,11 +2,11 @@ export interface DoorModel {
   id: string
   name: string
   image: string
-  description: string
+  description?: string
   tag?: string
   category: string
-  categoryLabel: string
-  specs: string[]
+  categoryLabel?: string
+  specs?: string[]
 }
 
 export interface PintuColorSwatchItem {

@@ -72,85 +72,38 @@ export function usePintuRuanganProduct() {
       id: 'sentinel',
       name: 'Sentinel',
       image: '/assets/pintu/ruangan-classic/R-Sentinel.webp',
-      description: 'Aksen garis vertikal tegas modern dengan keteguhan profil baja ringan presisi.',
-      tag: 'Best Design',
       category: 'modern',
-      categoryLabel: 'Minimalis Kontemporer',
-      specs: [
-        'Material: Zinium Baja Ringan G550',
-        'Finishing: Serat Kayu Tahan Gores',
-        '100% Bebas Rayap & Karat'
-      ]
     },
     {
       id: 'fuerte',
       name: 'Fuerte',
       image: '/assets/pintu/ruangan-classic/R-Fuerte.webp',
-      description: 'Desain minimalis solid berbobot kokoh, pilihan sempurna untuk kamar tidur dan ruang privasi.',
-      tag: 'Heavy Duty',
       category: 'classic',
-      categoryLabel: 'Motif Kayu Solid',
-      specs: [
-        'Material: Zinium Baja Ringan G550',
-        'Finishing: Tekstur Kayu Premium',
-        'Peredam Suara Lebih Kedap'
-      ]
     },
     {
       id: 'esencia',
       name: 'Esencia',
       image: '/assets/pintu/ruangan-classic/R-Esencia.webp',
-      description: 'Sentuhan estetik kontemporer dengan lekukan aksen artistik yang halus dan berkelas.',
-      tag: 'Contemporary',
       category: 'modern',
-      categoryLabel: 'Minimalis Kontemporer',
-      specs: [
-        'Material: Zinium Baja Ringan G550',
-        'Finishing: Serat Kayu Natural',
-        'Struktur Presisi Anti Muai'
-      ]
     },
     {
       id: 'cova',
       name: 'Cova',
       image: '/assets/pintu/ruangan-classic/R-Cova.webp',
-      description: 'Pintu dengan profil permukaan dinamis berpadu dengan kehangatan motif serat kayu mewah.',
-      tag: 'Popular Choice',
       category: 'classic',
-      categoryLabel: 'Motif Kayu Solid',
-      specs: [
-        'Material: Zinium Baja Ringan G550',
-        'Finishing: Kayu Jati / Walnut Mewah',
-        'Kekuatan Mekanis Tinggi'
-      ]
+
     },
     {
       id: 'celeste',
       name: 'Celeste',
       image: '/assets/pintu/ruangan-classic/R-Celeste.webp',
-      description: 'Tampilan bersih dan minimalis modern, menghadirkan kesan ruangan lebih terang dan lapang.',
-      tag: 'Minimalist',
       category: 'modern',
-      categoryLabel: 'Minimalis Kontemporer',
-      specs: [
-        'Material: Zinium Baja Ringan G550',
-        'Finishing: Kayu Oak Natural',
-        'Ringan & Tahan Lama'
-      ]
     },
     {
       id: 'calisto',
       name: 'Calisto',
       image: '/assets/pintu/ruangan-classic/R-Calisto.webp',
-      description: 'Model klasik modern favorit keluarga Indonesia dengan ketahanan tinggi dan estetika abadi.',
-      tag: 'Recommended',
       category: 'classic',
-      categoryLabel: 'Motif Kayu Solid',
-      specs: [
-        'Material: Zinium Baja Ringan G550',
-        'Finishing: Serat Kayu Alami Mewah',
-        'Awet Tanpa Perlu Plitur'
-      ]
     }
   ]
 

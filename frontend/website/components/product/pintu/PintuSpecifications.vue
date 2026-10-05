@@ -78,18 +78,7 @@ defineExpose({
       <div
         class="relative w-full aspect-[4/5] sm:aspect-[4/3] lg:aspect-auto lg:h-[420px] rounded-2xl bg-gradient-to-b from-slate-50/80 via-white to-slate-50/60 flex flex-col items-center justify-between p-4 sm:p-5 border border-slate-200/90 shadow-xs"
       >
-        <!-- Showcase Header -->
-        <div class="w-full flex items-center justify-end z-10">
-          <button
-            type="button"
-            @click="handleOpenDrawing"
-            class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 hover:text-red-600 bg-white/95 hover:bg-white px-2.5 py-1 rounded-lg border border-slate-200 shadow-xs transition-all cursor-pointer"
-            title="Lihat Gambar Teknis"
-          >
-            <Maximize2 :size="13" />
-            <span class="hidden sm:inline">Gambar Teknis</span>
-          </button>
-        </div>
+
 
         <!-- Center: High-Res Transparent Door Visual -->
         <div class="relative w-full flex-1 flex items-center justify-center py-2">

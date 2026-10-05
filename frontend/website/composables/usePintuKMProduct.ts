@@ -74,85 +74,38 @@ export function usePintuKMProduct() {
       id: 'velva',
       name: 'Velva',
       image: '/assets/pintu/km-classic/KM-Velva.webp',
-      description: 'Desain modern dengan panel buram atas, menjaga privasi maksimal sekaligus meneruskan bias cahaya.',
-      tag: 'Best Privacy',
       category: 'glass',
-      categoryLabel: 'Panel Kaca Buram',
-      specs: [
-        'Material: Zinium Tahan Lembap G550',
-        'Fitur: Panel Kaca Buram Tempered',
-        '100% Anti Karat & Lapuk'
-      ]
     },
     {
       id: 'serra',
       name: 'Serra',
       image: '/assets/pintu/km-classic/KM-Serra.webp',
-      description: 'Pintu kamar mandi bermotif kisi horizontal dengan celah ventilasi sirkulasi udara optimal.',
-      tag: 'Ventilated',
       category: 'louver',
-      categoryLabel: 'Ventilasi & Louver',
-      specs: [
-        'Material: Zinium Baja Ringan G550',
-        'Fitur: Celah Sirkulasi Udara Segar',
-        'Mencegah Bau & Lembap Berlebih'
-      ]
     },
     {
       id: 'fuerte',
       name: 'Fuerte',
       image: '/assets/pintu/km-classic/KM-Fuerte.webp',
-      description: 'Model solid minimalis dengan ketahanan maksimal terhadap cipratan air konstan setiap hari.',
-      tag: 'Waterproof',
       category: 'solid',
-      categoryLabel: 'Solid Minimalis',
-      specs: [
-        'Material: Zinium Baja Ringan G550',
-        'Struktur: Daun Pintu Solid Kedap',
-        'Tahan Paparan Air Sabun'
-      ]
     },
     {
       id: 'fuerte-2',
       name: 'Fuerte 2',
       image: '/assets/pintu/km-classic/KM-Fuerte-2.webp',
-      description: 'Varian Fuerte dengan aksen lis kontemporer untuk kamar mandi hotel, vila, dan residensial modern.',
-      tag: 'Modern Line',
       category: 'solid',
-      categoryLabel: 'Solid Minimalis',
-      specs: [
-        'Material: Zinium Baja Ringan G550',
-        'Desain: Lis Aksen Minimalis Halus',
-        'Stabilitas Dimensi Presisi'
-      ]
     },
     {
       id: 'frosta',
       name: 'Frosta',
       image: '/assets/pintu/km-classic/KM-Frosta.webp',
-      description: 'Dilengkapi kaca buram estetis yang meneruskan pencahayaan alami tanpa silau dan tetap privat.',
-      tag: 'Recommended',
       category: 'glass',
-      categoryLabel: 'Panel Kaca Buram',
-      specs: [
-        'Material: Zinium Baja Ringan G550',
-        'Fitur: Kaca Buram Natural Transparan',
-        'Hemat Energi Penerangan Siang'
-      ]
+
     },
     {
       id: 'brisa',
       name: 'Brisa',
       image: '/assets/pintu/km-classic/KM-Brisa.webp',
-      description: 'Pintu kamar mandi dengan louver sirkulasi bawah agar ruang selalu sejuk, segar, dan bebas jamur.',
-      tag: 'Fresh Air',
       category: 'louver',
-      categoryLabel: 'Ventilasi & Louver',
-      specs: [
-        'Material: Zinium Baja Ringan G550',
-        'Fitur: Louver Airflow Bawah Khusus',
-        'Anti Pengap & Cepat Kering'
-      ]
     }
   ]
 
