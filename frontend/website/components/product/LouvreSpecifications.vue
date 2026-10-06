@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref, computed, onMounted, nextTick } from 'vue'
-import { Maximize2, RotateCcw, Box } from 'lucide-vue-next'
+import { Maximize2, RotateCcw } from 'lucide-vue-next'
 import type { LouvreMetric, LouvreMaterialSpec, LouvreColorSwatch } from '~/composables/useLouvreProduct'
 import { useI18n } from '~/composables/useI18n'
 

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ArrowRight, Layers } from 'lucide-vue-next'
+import { ArrowRight } from 'lucide-vue-next'
 
 const props = defineProps<{
   currentProductId: string
@@ -183,7 +183,7 @@ const otherProducts = computed(() => {
       <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 sm:mb-10 gap-4">
         <div>
           <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-50 border border-red-200 text-[#E31E24] text-xs font-bold uppercase tracking-wider mb-2.5">
-            <Layers class="w-3.5 h-3.5" />
+            <img src="/assets/img/icon/overlay (1) 1.png" class="w-3.5 h-3.5 object-contain" alt="" />
             <span>PRODUK TERKAIT STRUKTURAL KENCANA</span>
           </div>
           <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">

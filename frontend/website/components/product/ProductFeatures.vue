@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { CeilingFeatureItem } from '~/composables/useCeilingProduct'
-import { getFeatureIconUrl } from '~/composables/useProductFeatureIcon'
+import { Sparkles } from 'lucide-vue-next'
 import { useI18n } from '~/composables/useI18n'
 
 const { t } = useI18n()
@@ -30,7 +30,7 @@ defineProps<{
           <!-- Feature Icon -->
           <div class="w-12 h-12 flex items-center justify-start">
             <img
-              :src="getFeatureIconUrl(item)"
+              :src="item.icon"
               :alt="item.title"
               class="w-auto h-10 object-contain group-hover:scale-105 transition-transform duration-200"
             />
