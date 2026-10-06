@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref, computed } from 'vue'
-import { ChevronRight, ShieldCheck } from 'lucide-vue-next'
+import { ChevronRight } from 'lucide-vue-next'
 import GentengHeroSection from '~/components/roofing-genteng/GentengHeroSection.vue'
 import GentengProductGrid from '~/components/roofing-genteng/GentengProductGrid.vue'
 import GentengExpandingCards from '~/components/roofing-genteng/GentengExpandingCards.vue'
@@ -275,7 +275,7 @@ useHead({
 
             <div class="pt-3 border-t border-slate-100 flex items-center justify-between">
               <span class="text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded flex items-center space-x-1 border border-emerald-200/60">
-                <ShieldCheck class="w-3.5 h-3.5 text-emerald-600" />
+                <img src="/assets/img/icon/certificate 1.png" class="w-3.5 h-3.5 object-contain" alt="SNI" />
                 <span>SNI</span>
               </span>
               <NuxtLink 

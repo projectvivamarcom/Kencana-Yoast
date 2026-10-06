@@ -9,7 +9,7 @@ let timer: ReturnType<typeof setInterval> | null = null
 
 const slides = computed(() => [
   {
-    image: '/assets/img/hero-section-1.webp',
+    image: '/assets/img/hero-section-1-new.png',
     title: t('home.hero_slide1_title'),
     highlight: 'KENCANA',
     buttonText: t('common.our_projects'),
@@ -38,12 +38,14 @@ const slides = computed(() => [
   }
 ])
 
+// BUG FIX: slides adalah ComputedRef → wajib pakai .value.length
+// slides.length = undefined → n % undefined = NaN → semua slide opacity-0 (layar hitam)
 const nextSlide = () => {
-  currentSlide.value = (currentSlide.value + 1) % slides.length
+  currentSlide.value = (currentSlide.value + 1) % slides.value.length
 }
 
 const prevSlide = () => {
-  currentSlide.value = (currentSlide.value - 1 + slides.length) % slides.length
+  currentSlide.value = (currentSlide.value - 1 + slides.value.length) % slides.value.length
 }
 
 const setSlide = (idx: number) => {

@@ -115,6 +115,23 @@ watch([selectedRegion, searchQuery], () => {
   currentPage.value = 1
 })
 
+// When user types a city in search, fly the map to the matching location
+watch(searchQuery, (q) => {
+  if (!q.trim()) return
+  nextTick(() => {
+    const matches = filteredBranches.value
+    if (!matches.length || !branchMapRef.value) return
+
+    if (matches.length === 1) {
+      // Single match: fly to it and open popup
+      branchMapRef.value.flyToBranch(matches[0])
+    } else {
+      // Multiple matches: fly to first result silently (zoom 12)
+      branchMapRef.value.flyToCity(matches[0].lat, matches[0].lng, 12)
+    }
+  })
+})
+
 const goToPage = (page: number) => {
   if (page < 1 || page > totalPages.value) return
   currentPage.value = page
@@ -141,11 +158,18 @@ useHead({
 
 const handleSelectBranchFromCard = (branch: Branch) => {
   selectedBranchId.value = branch.id
-  // Scroll to map smoothly
+  // Scroll map section to center of viewport (so popup has room above marker)
   if (mapSectionRef.value) {
     mapSectionRef.value.scrollIntoView({ behavior: 'smooth', block: 'center' })
   }
+  // Wait for scroll to finish (~600ms), then fly to branch and open popup
+  setTimeout(() => {
+    if (branchMapRef.value) {
+      branchMapRef.value.flyToBranch(branch)
+    }
+  }, 650)
 }
+
 
 const handleSelectBranchFromMap = (branch: Branch) => {
   selectedBranchId.value = branch.id

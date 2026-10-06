@@ -53,43 +53,43 @@ const pillars = computed(() => [
       class="relative z-[45] h-[180px] bg-gradient-to-b from-white to-[#efefef]
              sm:h-[220px] md:h-auto md:aspect-[1920/400]"
     >
-      <!-- 1.png : siku hitam kiri (naik sedikit ke area hero) -->
-      <div class="fy fy-a pointer-events-none absolute left-0 top-[-33.6px] sm:top-[-42px] z-0 w-[16%] md:top-[-12.88vw] md:w-[14%]" aria-hidden="true">
+      <!-- 1.png : siku hitam kiri (naik sedikit anggun ke area hero) -->
+      <div class="pointer-events-none absolute left-0 top-[-33.6px] sm:top-[-42px] z-0 w-[16%] md:top-[-12.88vw] md:w-[14%]" aria-hidden="true">
         <img
           src="/assets/img/homepage/1.png"
           alt=""
           loading="lazy"
-          class="fx fx-a block h-auto w-full select-none"
+          class="talang-float-1 block h-auto w-full select-none"
         />
       </div>
 
-      <!-- 2.png : end cap kiri bawah (sisi kiri terpotong tepi layar, atas tetap utuh) -->
-      <div class="fy fy-b pointer-events-none absolute left-[-5%] top-[153.6px] sm:top-[192px] z-0 w-[9%] md:left-[-3%] md:top-[20.85vw] md:w-[7%]" aria-hidden="true">
+      <!-- 2.png : end cap kiri bawah (utuh di sisi kiri bawah) -->
+      <div class="pointer-events-none absolute left-0 top-[153.6px] sm:top-[192px] z-0 w-[9%] md:left-0 md:top-[20.85vw] md:w-[7%]" aria-hidden="true">
         <img
           src="/assets/img/homepage/2.png"
           alt=""
           loading="lazy"
-          class="fx fx-b block h-auto w-full select-none drop-shadow-[0_8px_14px_rgba(0,0,0,0.15)]"
+          class="talang-float-2 block h-auto w-full select-none drop-shadow-[0_8px_14px_rgba(0,0,0,0.15)]"
         />
       </div>
 
-      <!-- 3.png : bracket kecil kanan atas -->
-      <div class="fy fy-c pointer-events-none absolute left-[88%] top-[14.4px] sm:top-[18px] z-0 w-[6.5%] md:left-[92%] md:top-[1.53vw] md:w-[4.5%]" aria-hidden="true">
+      <!-- 3.png : bracket kecil kanan atas (melayang di kanan atas) -->
+      <div class="pointer-events-none absolute left-[88%] top-[14.4px] sm:top-[18px] z-0 w-[6.5%] md:left-[92%] md:top-[1.53vw] md:w-[4.5%]" aria-hidden="true">
         <img
           src="/assets/img/homepage/3.png"
           alt=""
           loading="lazy"
-          class="fx fx-c block h-auto w-full select-none drop-shadow-[0_6px_10px_rgba(0,0,0,0.10)]"
+          class="talang-float-3 block h-auto w-full select-none drop-shadow-[0_6px_10px_rgba(0,0,0,0.10)]"
         />
       </div>
 
-      <!-- 4.png : profil hitam kanan (turun sampai ke section 2) -->
-      <div class="fy fy-d pointer-events-none absolute right-0 top-[57.6px] sm:top-[72px] z-0 w-[15%] md:top-[8.28vw] md:w-[12%]" aria-hidden="true">
+      <!-- 4.png : profil hitam kanan (turun sampai ke sisi kanan) -->
+      <div class="pointer-events-none absolute right-0 top-[57.6px] sm:top-[72px] z-0 w-[15%] md:top-[8.28vw] md:w-[12%]" aria-hidden="true">
         <img
           src="/assets/img/homepage/4.png"
           alt=""
           loading="lazy"
-          class="fx fx-d block h-auto w-full select-none drop-shadow-[0_10px_18px_rgba(0,0,0,0.14)]"
+          class="talang-float-4 block h-auto w-full select-none drop-shadow-[0_10px_18px_rgba(0,0,0,0.14)]"
         />
       </div>
 
@@ -180,54 +180,111 @@ const pillars = computed(() => [
 </template>
 
 <style scoped>
-/* Gerak lebih hidup: naik-turun besar + geser samping + miring halus */
-/* Dua lapis supaya mulus: wrapper (.fy) gerak vertikal, gambar (.fx) goyang samping + miring.
-   Masing-masing hanya 1 segmen (0% -> 100%) dengan easing sinus, jadi tidak ada "berhenti" di tengah. */
-@keyframes floatY {
-  from { transform: translate3d(0, 0, 0); }
-  to   { transform: translate3d(0, var(--dy), 0); }
+/*
+  Animasi floating talang yang halus, slow, tenang, dan stabil di SEMUA device (Mobile, Tablet, Desktop).
+  - Menggunakan 1 transform tunggal per elemen (mencegah glitch nested transform & beat frequency).
+  - Menggunakan kurva sinusoidal murni (0% -> 50% -> 100%) dengan durasi panjang (6.5s - 8.5s).
+  - Tanpa kalkulasi dinamis calc() yang sering error / getar pada WebKit / Mobile Safari.
+*/
+@keyframes floatA {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(3px, -12px, 0) rotate(1.5deg);
+  }
 }
 
-@keyframes sway {
-  from { transform: translate3d(calc(var(--dx) * -1), 0, 0) rotate(calc(var(--rot) * -1)); }
-  to   { transform: translate3d(var(--dx), 0, 0) rotate(var(--rot)); }
+@keyframes floatB {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(-2px, 10px, 0) rotate(-1.5deg);
+  }
 }
 
-.fy {
-  animation: floatY var(--dur-y) cubic-bezier(0.45, 0, 0.55, 1) var(--delay, 0s) infinite alternate;
+@keyframes floatC {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(-2px, -8px, 0) rotate(2deg);
+  }
+}
+
+@keyframes floatD {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(3px, -14px, 0) rotate(-1.5deg);
+  }
+}
+
+/* Penerapan animasi pada masing-masing talang */
+.talang-float-1 {
+  animation: floatA 7s ease-in-out infinite;
   will-change: transform;
+  transform-origin: center center;
+  filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.45)) drop-shadow(0 8px 14px rgba(0, 0, 0, 0.10));
 }
 
-.fx {
-  animation: sway calc(var(--dur-y) * 1.35) cubic-bezier(0.45, 0, 0.55, 1) var(--delay, 0s) infinite alternate;
+.talang-float-2 {
+  animation: floatB 8s ease-in-out -2s infinite;
   will-change: transform;
-  backface-visibility: hidden;
-  transform-origin: center;
+  transform-origin: center center;
 }
 
-/* Siku hitam kiri: rim light tipis supaya siluetnya tetap terbaca di atas foto hero yang gelap */
-.fx-a { filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.55)) drop-shadow(0 10px 18px rgba(0, 0, 0, 0.12)); }
+.talang-float-3 {
+  animation: floatC 6.5s ease-in-out -1.2s infinite;
+  will-change: transform;
+  transform-origin: center center;
+}
 
-/* Tiap elemen beda jarak, durasi, rotasi & delay supaya tidak bergerak serempak */
-.fy-a { --dy: 170px;  --dx: 34px;  --rot: 12deg;  --dur-y: 2s;   --delay: 0s; }     /* Siku hitam kiri */
-.fy-b { --dy: -140px; --dx: -28px; --rot: -16deg; --dur-y: 1.7s; --delay: -1s; }    /* End cap kiri bawah */
-.fy-c { --dy: 150px;  --dx: -30px; --rot: 18deg;  --dur-y: 1.6s; --delay: -0.5s; }  /* Bracket kecil kanan atas */
-.fy-d { --dy: -180px; --dx: 36px;  --rot: -10deg; --dur-y: 2.3s; --delay: -1.4s; }  /* Profil hitam kanan */
+.talang-float-4 {
+  animation: floatD 8.5s ease-in-out -3.5s infinite;
+  will-change: transform;
+  transform-origin: center center;
+}
 
-/* Mobile & tablet kecil: tetap terlihat jelas tapi disesuaikan ukuran layar */
+/* =========================================================
+   Mobile & Tablet (max-width: 767px): Gerakan mikro agar tenang dan tidak bergetar di HP
+   ========================================================= */
 @media (max-width: 767px) {
-  .fy-a { --dy: 56px;  --dx: 14px;  --rot: 9deg; }
-  .fy-b { --dy: -46px; --dx: -10px; --rot: -12deg; }
-  .fy-c { --dy: 50px;  --dx: -10px; --rot: 14deg; }
-  .fy-d { --dy: -60px; --dx: 14px;  --rot: -8deg; }
+  @keyframes floatA {
+    0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+    50%      { transform: translate3d(1px, -5px, 0) rotate(0.8deg); }
+  }
+
+  @keyframes floatB {
+    0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+    50%      { transform: translate3d(-1px, 4px, 0) rotate(-0.8deg); }
+  }
+
+  @keyframes floatC {
+    0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+    50%      { transform: translate3d(-1px, -4px, 0) rotate(1deg); }
+  }
+
+  @keyframes floatD {
+    0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+    50%      { transform: translate3d(1px, -6px, 0) rotate(-0.8deg); }
+  }
+
+  .talang-float-1 { animation-duration: 6s; }
+  .talang-float-2 { animation-duration: 7s; }
+  .talang-float-3 { animation-duration: 5.5s; }
+  .talang-float-4 { animation-duration: 7.5s; }
 }
 
-/* Reduce motion: dikurangi jadi halus (bukan dimatikan) */
+/* Accessibility: nonaktifkan jika pengguna memilih reduce motion */
 @media (prefers-reduced-motion: reduce) {
-  .fy {
-    --dy: 12px !important;
-    --dx: 0px !important;
-    --rot: 0deg !important;
+  .talang-float-1,
+  .talang-float-2,
+  .talang-float-3,
+  .talang-float-4 {
+    animation: none !important;
   }
 }
 </style>

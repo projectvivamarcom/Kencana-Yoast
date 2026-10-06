@@ -220,15 +220,18 @@ watch(
   { deep: true }
 )
 
-// Watch for selectedBranchId change (e.g. user clicks "Lihat di Peta" on card)
-watch(
-  () => props.selectedBranchId,
-  (newId) => {
-    nextTick(() => {
-      highlightSelectedBranch(newId)
-    })
-  }
-)
+// NOTE: selectedBranchId watch disabled — fly is now controlled by parent
+// via flyToBranch() with explicit timing to avoid double-fly conflicts.
+// The icon highlight still happens via flyToBranch in defineExpose.
+// watch(
+//   () => props.selectedBranchId,
+//   (newId) => {
+//     nextTick(() => {
+//       highlightSelectedBranch(newId)
+//     })
+//   }
+// )
+
 
 onUnmounted(() => {
   if (mapInstance) {
@@ -239,8 +242,29 @@ onUnmounted(() => {
 
 defineExpose({
   resetView,
+  // Called from card "Lihat di Peta" click — parent waits 650ms for scroll, then calls this
   flyToBranch: (branch: Branch) => {
-    highlightSelectedBranch(branch.id)
+    if (!mapInstance || !L) return
+    // Update all icons: highlight selected, reset others
+    markerMap.forEach((marker, id) => {
+      const b = props.branches.find(b => b.id === id)
+      if (b) {
+        const isPusat = b.type === 'Kantor Pusat' || b.name.toLowerCase().includes('kantor pusat')
+        marker.setIcon(createPinIcon(id === branch.id, isPusat))
+      }
+    })
+    // Fly to location
+    mapInstance.flyTo([branch.lat, branch.lng], 15, { duration: 1.2 })
+    // Open popup after fly
+    setTimeout(() => {
+      const marker = markerMap.get(branch.id)
+      if (marker) marker.openPopup()
+    }, 800)
+  },
+  // Called from search watch — fly to coordinates without opening popup
+  flyToCity: (lat: number, lng: number, zoom = 12) => {
+    if (!mapInstance) return
+    mapInstance.flyTo([lat, lng], zoom, { duration: 1.2 })
   }
 })
 </script>
