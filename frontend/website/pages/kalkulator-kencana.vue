@@ -26,7 +26,7 @@ import {
 import { useMemberAuth } from '~/composables/useMemberAuth'
 import { useI18n } from '~/composables/useI18n'
 
-const { t } = useI18n()
+const { t, locale } = useI18n()
 
 import type {
   RoofInputs,
@@ -59,15 +59,19 @@ import {
   getAtapProfileLabel
 } from '~/utils/kalkulator'
 
-useHead({
-  title: computed(() => `${t('calculator.title', {}, 'Kalkulator Baja Ringan KENCANA')} Membantu Menghemat Biaya`),
+useHead(() => ({
+  title: locale.value === 'en'
+    ? 'KENCANA Lightweight Steel Calculator | Save Costs & Precise Estimates'
+    : `${t('calculator.title', {}, 'Kalkulator Baja Ringan KENCANA')} Membantu Menghemat Biaya`,
   meta: [
     {
       name: 'description',
-      content: computed(() => t('calculator.subtitle', {}, 'Hitung estimasi kebutuhan baja ringan, penutup atap, para-para, dan furing secara presisi, instan, dan hemat biaya dengan Kalkulator KENCANA.'))
+      content: locale.value === 'en'
+        ? 'Calculate precise and instant estimates for lightweight steel truss, roof covering, trellis slats, and furring ceiling with KENCANA Calculator.'
+        : t('calculator.subtitle', {}, 'Hitung estimasi kebutuhan baja ringan, penutup atap, para-para, dan furing secara presisi, instan, dan hemat biaya dengan Kalkulator KENCANA.')
     }
   ],
-})
+}))
 
 // Tab Navigation
 type TabType = 'rangkaAtap' | 'kebutuhanAtap' | 'paraPara' | 'furing'
@@ -77,25 +81,25 @@ const tabs = computed(() => [
   {
     id: 'rangkaAtap' as TabType,
     label: t('calculator.roof_tab', {}, 'Rangka Atap'),
-    description: 'Kanal C & Reng',
+    description: locale.value === 'en' ? 'C-Channel & Batten' : 'Kanal C & Reng',
     imageSrc: '/assets/img/kalkulator/rangka-atap.webp'
   },
   {
     id: 'kebutuhanAtap' as TabType,
     label: t('calculator.roofing_tab', {}, 'Penutup Atap'),
-    description: 'Spandek & Trimdeck',
+    description: locale.value === 'en' ? 'Spandek & Trimdeck' : 'Spandek & Trimdeck',
     imageSrc: '/assets/img/kalkulator/penutup-atap.webp'
   },
   {
     id: 'paraPara' as TabType,
     label: t('calculator.parapara_tab', {}, 'Para - para'),
-    description: 'Hollow Slats Trellis',
+    description: locale.value === 'en' ? 'Hollow Slats Trellis' : 'Hollow Slats Trellis',
     imageSrc: '/assets/img/kalkulator/para-para.webp'
   },
   {
     id: 'furing' as TabType,
     label: t('calculator.ceiling_tab', {}, 'Furing'),
-    description: 'Plafon & Wall Angle',
+    description: locale.value === 'en' ? 'Ceiling & Wall Angle' : 'Plafon & Wall Angle',
     imageSrc: '/assets/img/kalkulator/furing.webp'
   }
 ])
@@ -130,9 +134,18 @@ const isCalculating = ref(false)
 const calcStepIndex = ref(0)
 
 const calculationSteps = computed(() => {
+  const isEn = locale.value === 'en'
   switch (activeTab.value) {
     case 'rangkaAtap':
-      return [
+      return isEn ? [
+        'Analyzing roof construction type...',
+        'Evaluating roof slope pitch angle...',
+        'Calculating surface area volume (m²)...',
+        'Calculating KENCANA C-Channel requirements...',
+        'Evaluating KENCANA batten requirements...',
+        'Estimating self-drilling screws...',
+        'Finalizing material breakdown estimate...'
+      ] : [
         'Menganalisis jenis konstruksi atap...',
         'Mengevaluasi sudut kemiringan atap...',
         'Menghitung volume luas permukaan (m²)...',
@@ -142,7 +155,15 @@ const calculationSteps = computed(() => {
         'Menyelesaikan rincian kebutuhan material...'
       ]
     case 'kebutuhanAtap':
-      return [
+      return isEn ? [
+        'Analyzing roof span dimensions...',
+        'Loading KENCANA roof effective width profile...',
+        'Calculating roof sheets required per slope...',
+        'Calculating total linear meter requirements...',
+        'Evaluating KENCANA Fixing Strap accessories...',
+        'Estimating specialized fasteners...',
+        'Finalizing roof covering estimate...'
+      ] : [
         'Menganalisis dimensi bentangan atap...',
         'Membaca profil spesifikasi lebar efektif penutup atap KENCANA...',
         'Menghitung kebutuhan lembar penutup atap per sisi...',
@@ -152,7 +173,14 @@ const calculationSteps = computed(() => {
         'Menyusun rincian estimasi penutup atap...'
       ]
     case 'paraPara':
-      return [
+      return isEn ? [
+        'Analyzing para-para area dimensions...',
+        'Evaluating grid spacing configuration...',
+        'Calculating total linear length...',
+        'Estimating KENCANA Hollow bars count...',
+        'Estimating cross-fixation screws...',
+        'Finalizing total material requirements...'
+      ] : [
         'Menganalisis dimensi area para-para...',
         'Mengevaluasi konfigurasi jarak spasi grid...',
         'Menghitung total panjang kebutuhan linear...',
@@ -161,7 +189,14 @@ const calculationSteps = computed(() => {
         'Mengkalkulasi total kebutuhan material...'
       ]
     case 'furing':
-      return [
+      return isEn ? [
+        'Analyzing ceiling room surface area...',
+        'Evaluating main & cross furring spacing...',
+        'Calculating total furring requirements...',
+        'Calculating Wall Angle L bracket requirements...',
+        'Evaluating permissible deflection & safety limits...',
+        'Finalizing total material requirements...'
+      ] : [
         'Menganalisis dimensi luas plafon ruangan...',
         'Mengevaluasi spasi furing utama & pembagi...',
         'Mengkalkulasi total kebutuhan furing...',
@@ -237,8 +272,10 @@ const runCalculation = () => {
   if (!isLoggedIn.value) {
     openAuthModal({
       mode: 'login',
-      title: 'Masuk untuk Menghitung Estimasi',
-      subtitle: 'Silakan masuk atau buat akun KENCANA terlebih dahulu untuk menghitung kebutuhan material.',
+      title: locale.value === 'en' ? 'Sign In to Calculate Estimates' : 'Masuk untuk Menghitung Estimasi',
+      subtitle: locale.value === 'en' 
+        ? 'Please sign in or create a KENCANA account first to calculate material requirements.' 
+        : 'Silakan masuk atau buat akun KENCANA terlebih dahulu untuk menghitung kebutuhan material.',
       onSuccess: () => {
         executeCalculation()
       }
@@ -352,7 +389,15 @@ watch(
   { immediate: true }
 )
 
-const referralSources = [
+const referralSources = computed(() => locale.value === 'en' ? [
+  'Website',
+  'Billboard',
+  'Instagram',
+  'TikTok',
+  'Construction Expo',
+  'Contractor / Builder Recommendation',
+  'Television / Radio'
+] : [
   'Website',
   'Billboard',
   'Instagram',
@@ -360,9 +405,11 @@ const referralSources = [
   'Pameran Konstruksi',
   'Rekomendasi Kontraktor / Tukang',
   'Televisi / Radio'
-]
+])
 
-const billboardCities = [
+const isOtherCity = computed(() => billboardCity.value === 'Lainnya' || billboardCity.value === 'Other')
+
+const billboardCities = computed(() => [
   'SURABAYA',
   'JAKARTA ARAH BANDARA',
   'BANDUNG',
@@ -379,29 +426,29 @@ const billboardCities = [
   'PALEMBANG',
   'JAMBI',
   'PEKANBARU',
-  'Lainnya'
-]
+  locale.value === 'en' ? 'Other' : 'Lainnya'
+])
 
 const handleConsultationSubmit = async () => {
   if (!clientName.value.trim()) {
-    consultError.value = 'Silakan masukkan nama lengkap Anda terlebih dahulu.'
+    consultError.value = locale.value === 'en' ? 'Please enter your full name first.' : 'Silakan masukkan nama lengkap Anda terlebih dahulu.'
     return
   }
 
   if (!clientPhone.value.trim()) {
-    consultError.value = 'Silakan masukkan nomor WhatsApp / telepon aktif Anda.'
+    consultError.value = locale.value === 'en' ? 'Please enter your active WhatsApp / phone number.' : 'Silakan masukkan nomor WhatsApp / telepon aktif Anda.'
     return
   }
 
   let finalSource = clientSource.value
   if (clientSource.value === 'Billboard') {
     if (!billboardCity.value) {
-      consultError.value = 'Silakan pilih lokasi Billboard yang Anda lihat.'
+      consultError.value = locale.value === 'en' ? 'Please select the Billboard location you saw.' : 'Silakan pilih lokasi Billboard yang Anda lihat.'
       return
     }
-    if (billboardCity.value === 'Lainnya') {
+    if (isOtherCity.value) {
       if (!billboardOtherCity.value.trim()) {
-        consultError.value = 'Silakan sebutkan kota lokasi Billboard.'
+        consultError.value = locale.value === 'en' ? 'Please specify the Billboard city location.' : 'Silakan sebutkan kota lokasi Billboard.'
         return
       }
       finalSource = `Billboard (${billboardOtherCity.value.trim()})`
@@ -414,8 +461,10 @@ const handleConsultationSubmit = async () => {
   if (!isLoggedIn.value) {
     openAuthModal({
       mode: 'login',
-      title: 'Masuk untuk Mengirim Penawaran',
-      subtitle: 'Silakan masuk atau buat akun KENCANA terlebih dahulu agar penawaran dan riwayat estimasi Anda tercatat di akun Anda.',
+      title: locale.value === 'en' ? 'Sign In to Submit Quotation' : 'Masuk untuk Mengirim Penawaran',
+      subtitle: locale.value === 'en' 
+        ? 'Please sign in or create a KENCANA account so your quotation and estimation history are recorded in your account.'
+        : 'Silakan masuk atau buat akun KENCANA terlebih dahulu agar penawaran dan riwayat estimasi Anda tercatat di akun Anda.',
       onSuccess: () => {
         handleConsultationSubmit()
       }
@@ -540,7 +589,7 @@ Mohon informasi ketersediaan material terdekat, harga distributor resmi KENCANA,
         <div class="bg-red-50 border border-red-100 rounded-xl p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs sm:text-sm text-slate-700">
           <div class="flex items-center space-x-2.5">
             <Info class="w-4 h-4 text-kencana-red shrink-0" />
-            <span>Kalkulator ini memberikan estimasi jumlah kebutuhan material riil di lapangan. Untuk analisis struktur kuda-kuda bersertifikat, konsultasikan gratis ke tim MaxiCAD Kencana.</span>
+            <span>{{ locale === 'en' ? 'This calculator provides on-site real material requirement estimates. For certified truss structural analysis, consult for free with the Kencana MaxiCAD engineering team.' : 'Kalkulator ini memberikan estimasi jumlah kebutuhan material riil di lapangan. Untuk analisis struktur kuda-kuda bersertifikat, konsultasikan gratis ke tim MaxiCAD Kencana.' }}</span>
           </div>
           <a
             href="https://wa.me/6281131158000?text=Halo%20Kencana,%20saya%20ingin%20konsultasi%20perhitungan%20kalkulator%20baja%20ringan"
@@ -613,16 +662,16 @@ Mohon informasi ketersediaan material terdekat, harga distributor resmi KENCANA,
             </div>
             <div>
               <h3 class="text-xs font-bold uppercase tracking-widest text-red-800">
-                <span v-if="activeTab === 'rangkaAtap'">PERHITUNGAN RANGKA ATAP KENCANA</span>
-                <span v-else-if="activeTab === 'kebutuhanAtap'">PERHITUNGAN PENUTUP ATAP KENCANA</span>
-                <span v-else-if="activeTab === 'paraPara'">PERHITUNGAN GRID PARA-PARA KENCANA</span>
-                <span v-else-if="activeTab === 'furing'">PERHITUNGAN FURING SYSTEM KENCANA</span>
+                <span v-if="activeTab === 'rangkaAtap'">{{ locale === 'en' ? 'KENCANA ROOF TRUSS ESTIMATE' : 'PERHITUNGAN RANGKA ATAP KENCANA' }}</span>
+                <span v-else-if="activeTab === 'kebutuhanAtap'">{{ locale === 'en' ? 'KENCANA ROOF COVERING ESTIMATE' : 'PERHITUNGAN PENUTUP ATAP KENCANA' }}</span>
+                <span v-else-if="activeTab === 'paraPara'">{{ locale === 'en' ? 'KENCANA TRELLIS SLATS ESTIMATE' : 'PERHITUNGAN GRID PARA-PARA KENCANA' }}</span>
+                <span v-else-if="activeTab === 'furing'">{{ locale === 'en' ? 'KENCANA FURRING SYSTEM ESTIMATE' : 'PERHITUNGAN FURING SYSTEM KENCANA' }}</span>
               </h3>
               <p class="text-xs text-red-700 mt-1 leading-relaxed">
-                <span v-if="activeTab === 'rangkaAtap'">Hitung kebutuhan profil Kanal C, Reng pengikat, serta sekrup pengunci KENCANA berstandar SNI sesuai model atap Anda.</span>
-                <span v-else-if="activeTab === 'kebutuhanAtap'">Hitung kebutuhan lembar penutup atap KENCANA (Spandek, Trimdeck, Gelombang) beserta Fixing Strap dan sekrup pengikat.</span>
-                <span v-else-if="activeTab === 'paraPara'">Hitung kebutuhan profil hollow kisi-kisi para-para gantung KENCANA berdasarkan jarak spasi grid dan penggantung hanger.</span>
-                <span v-else-if="activeTab === 'furing'">Hitung kebutuhan batang furing, siku Wall Angle, dan sekrup drywall untuk plafon ruangan, lengkap dengan evaluasi lendutan keselamatan.</span>
+                <span v-if="activeTab === 'rangkaAtap'">{{ locale === 'en' ? 'Calculate SNI certified KENCANA C-Channel, batten tie, and fastener screw requirements according to your roof pitch and model.' : 'Hitung kebutuhan profil Kanal C, Reng pengikat, serta sekrup pengunci KENCANA berstandar SNI sesuai model atap Anda.' }}</span>
+                <span v-else-if="activeTab === 'kebutuhanAtap'">{{ locale === 'en' ? 'Calculate KENCANA roof sheets (Spandek, Trimdeck, Corrugated) along with Fixing Straps and fasteners.' : 'Hitung kebutuhan lembar penutup atap KENCANA (Spandek, Trimdeck, Gelombang) beserta Fixing Strap dan sekrup pengikat.' }}</span>
+                <span v-else-if="activeTab === 'paraPara'">{{ locale === 'en' ? 'Calculate KENCANA suspended trellis hollow profile requirements based on grid spacing and hanger supports.' : 'Hitung kebutuhan profil hollow kisi-kisi para-para gantung KENCANA berdasarkan jarak spasi grid dan penggantung hanger.' }}</span>
+                <span v-else-if="activeTab === 'furing'">{{ locale === 'en' ? 'Calculate furring channels, Wall Angle brackets, and drywall screws for ceiling installations, complete with safety deflection evaluation.' : 'Hitung kebutuhan batang furing, siku Wall Angle, dan sekrup drywall untuk plafon ruangan, lengkap dengan evaluasi lendutan keselamatan.' }}</span>
               </p>
             </div>
           </div>
@@ -647,13 +696,13 @@ Mohon informasi ketersediaan material terdekat, harga distributor resmi KENCANA,
             class="fixed bottom-6 right-6 z-50 bg-emerald-600 text-white px-5 py-3.5 rounded-2xl shadow-xl flex items-center gap-3 text-xs font-bold"
           >
             <BookmarkCheck class="w-4 h-4 shrink-0" />
-            <span>Penawaran &amp; estimasi kebutuhan berhasil dikirim dan tersimpan di akun Anda!</span>
+            <span>{{ locale === 'en' ? 'Quotation & material estimation successfully submitted and saved to your account!' : 'Penawaran & estimasi kebutuhan berhasil dikirim dan tersimpan di akun Anda!' }}</span>
             <button
               type="button"
               @click="openHistoryDrawer('estimations')"
               class="ml-2 bg-white/20 hover:bg-white/30 px-2.5 py-1 rounded-lg text-[11px] font-semibold underline cursor-pointer shrink-0"
             >
-              Lihat Riwayat
+              {{ locale === 'en' ? 'View History' : 'Lihat Riwayat' }}
             </button>
           </div>
         </Transition>
@@ -670,7 +719,7 @@ Mohon informasi ketersediaan material terdekat, harga distributor resmi KENCANA,
               <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm space-y-4">
                 <label class="text-xs font-bold uppercase tracking-widest text-slate-500 flex items-center gap-2">
                   <span class="flex items-center justify-center w-5 h-5 rounded-full bg-red-100 text-red-600 text-xs font-mono font-bold">2</span>
-                  Pilih Model Desain Atap
+                  {{ locale === 'en' ? 'Select Roof Design Model' : 'Pilih Model Desain Atap' }}
                 </label>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -696,7 +745,7 @@ Mohon informasi ketersediaan material terdekat, harga distributor resmi KENCANA,
                       </svg>
                     </div>
                     <div class="flex items-center justify-between w-full mt-2">
-                      <h4 class="text-sm font-bold text-slate-800">Atap Pelana</h4>
+                      <h4 class="text-sm font-bold text-slate-800">{{ locale === 'en' ? 'Gable Roof (Pelana)' : 'Atap Pelana' }}</h4>
                       <div class="w-5 h-5 rounded-full flex items-center justify-center transition-all"
                         :class="roofInputs.roofType === 'Pelana' ? 'bg-red-600 text-white' : 'border border-slate-300'">
                         <Check v-if="roofInputs.roofType === 'Pelana'" :size="12" />
@@ -725,7 +774,7 @@ Mohon informasi ketersediaan material terdekat, harga distributor resmi KENCANA,
                       </svg>
                     </div>
                     <div class="flex items-center justify-between w-full mt-2">
-                      <h4 class="text-sm font-bold text-slate-800">Atap Limas / Perisai</h4>
+                      <h4 class="text-sm font-bold text-slate-800">{{ locale === 'en' ? 'Hip Roof (Limas / Perisai)' : 'Atap Limas / Perisai' }}</h4>
                       <div class="w-5 h-5 rounded-full flex items-center justify-center transition-all"
                         :class="roofInputs.roofType === 'Limas' ? 'bg-red-600 text-white' : 'border border-slate-300'">
                         <Check v-if="roofInputs.roofType === 'Limas'" :size="12" />
@@ -739,13 +788,13 @@ Mohon informasi ketersediaan material terdekat, harga distributor resmi KENCANA,
               <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm space-y-4">
                 <label class="text-xs font-bold uppercase tracking-widest text-slate-500 flex items-center gap-2">
                   <span class="flex items-center justify-center w-5 h-5 rounded-full bg-red-100 text-red-600 text-xs font-mono font-bold">3</span>
-                  Dimensi Luas Bangunan &amp; Sudut
+                  {{ locale === 'en' ? 'Building Dimensions & Pitch Angle' : 'Dimensi Luas Bangunan & Sudut' }}
                 </label>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <!-- Lebar -->
                   <div class="space-y-1.5">
-                    <label class="text-xs font-bold text-slate-700">Lebar Atap (m)</label>
+                    <label class="text-xs font-bold text-slate-700">{{ locale === 'en' ? 'Roof Width (m)' : 'Lebar Atap (m)' }}</label>
                     <div class="relative flex items-center">
                       <input
                         v-model.number="roofInputs.lebarAtap"
@@ -755,13 +804,13 @@ Mohon informasi ketersediaan material terdekat, harga distributor resmi KENCANA,
                         step="0.5"
                         class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3.5 py-2.5 text-sm font-bold text-slate-800 focus:bg-white focus:ring-2 focus:ring-red-500 outline-none"
                       />
-                      <span class="absolute right-3 text-xs text-slate-400 font-semibold">Meter</span>
+                      <span class="absolute right-3 text-xs text-slate-400 font-semibold">{{ locale === 'en' ? 'Meters' : 'Meter' }}</span>
                     </div>
                   </div>
 
                   <!-- Panjang -->
                   <div class="space-y-1.5">
-                    <label class="text-xs font-bold text-slate-700">Panjang Atap (m)</label>
+                    <label class="text-xs font-bold text-slate-700">{{ locale === 'en' ? 'Roof Length (m)' : 'Panjang Atap (m)' }}</label>
                     <div class="relative flex items-center">
                       <input
                         v-model.number="roofInputs.panjangAtap"
@@ -771,26 +820,26 @@ Mohon informasi ketersediaan material terdekat, harga distributor resmi KENCANA,
                         step="0.5"
                         class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3.5 py-2.5 text-sm font-bold text-slate-800 focus:bg-white focus:ring-2 focus:ring-red-500 outline-none"
                       />
-                      <span class="absolute right-3 text-xs text-slate-400 font-semibold">Meter</span>
+                      <span class="absolute right-3 text-xs text-slate-400 font-semibold">{{ locale === 'en' ? 'Meters' : 'Meter' }}</span>
                     </div>
                   </div>
 
                   <!-- Sudut Kemiringan -->
                   <div class="space-y-1.5">
-                    <label class="text-xs font-bold text-slate-700">Sudut Kemiringan (Derajat)</label>
+                    <label class="text-xs font-bold text-slate-700">{{ locale === 'en' ? 'Slope Pitch Angle (Degrees)' : 'Sudut Kemiringan (Derajat)' }}</label>
                     <select
                       v-model.number="roofInputs.sudutKemiringan"
                       class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3.5 py-2.5 text-sm font-semibold text-slate-800 focus:bg-white focus:ring-2 focus:ring-red-500 outline-none cursor-pointer"
                     >
                       <option v-for="(cosVal, deg) in SLOPE_ANGLE_COS_MAP" :key="deg" :value="Number(deg)">
-                        {{ deg }}° (cos: {{ cosVal }}) {{ Number(deg) === 30 ? '— Standar Populer' : '' }}
+                        {{ deg }}° (cos: {{ cosVal }}) {{ Number(deg) === 30 ? (locale === 'en' ? '— Standard Popular' : '— Standar Populer') : '' }}
                       </option>
                     </select>
                   </div>
 
                   <!-- Overstek -->
                   <div class="space-y-1.5">
-                    <label class="text-xs font-bold text-slate-700">Overstek / Teritisan (m)</label>
+                    <label class="text-xs font-bold text-slate-700">{{ locale === 'en' ? 'Overhang / Eaves (m)' : 'Overstek / Teritisan (m)' }}</label>
                     <div class="relative flex items-center">
                       <input
                         v-model.number="roofInputs.overstek"
@@ -800,7 +849,7 @@ Mohon informasi ketersediaan material terdekat, harga distributor resmi KENCANA,
                         step="0.1"
                         class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3.5 py-2.5 text-sm font-bold text-slate-800 focus:bg-white focus:ring-2 focus:ring-red-500 outline-none"
                       />
-                      <span class="absolute right-3 text-xs text-slate-400 font-semibold">Meter</span>
+                      <span class="absolute right-3 text-xs text-slate-400 font-semibold">{{ locale === 'en' ? 'Meters' : 'Meter' }}</span>
                     </div>
                   </div>
                 </div>
@@ -833,14 +882,14 @@ Mohon informasi ketersediaan material terdekat, harga distributor resmi KENCANA,
               <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm space-y-5">
                 <label class="text-xs font-bold uppercase tracking-widest text-slate-500 flex items-center gap-2">
                   <span class="flex items-center justify-center w-5 h-5 rounded-full bg-red-100 text-red-600 text-xs font-mono font-bold">2</span>
-                  Parameter Penutup Atap KENCANA
+                  {{ locale === 'en' ? 'KENCANA Roof Covering Parameters' : 'Parameter Penutup Atap KENCANA' }}
                 </label>
 
                 <!-- Jenis Profil Atap -->
                 <div class="space-y-1.5">
                   <label class="text-xs font-bold text-slate-700 flex items-center gap-1.5">
                     <Hash :size="14" class="text-slate-400" />
-                    Jenis / Profil Atap Logam
+                    {{ locale === 'en' ? 'Metal Roof Profile / Type' : 'Jenis / Profil Atap Logam' }}
                   </label>
                   <select
                     v-model="atapInputs.jenisAtap"
@@ -856,7 +905,7 @@ Mohon informasi ketersediaan material terdekat, harga distributor resmi KENCANA,
                 <div class="space-y-2">
                   <label class="text-xs font-bold text-slate-700 flex items-center gap-1.5">
                     <Ruler :size="14" class="text-slate-400" />
-                    Model Konstruksi Atap
+                    {{ locale === 'en' ? 'Roof Construction Model' : 'Model Konstruksi Atap' }}
                   </label>
                   <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <button
@@ -868,14 +917,14 @@ Mohon informasi ketersediaan material terdekat, harga distributor resmi KENCANA,
                         : 'border-slate-200 hover:border-slate-300 bg-white'"
                     >
                       <div class="flex items-center justify-between">
-                        <span class="text-xs font-bold text-slate-800">Atap Pelana (2 Sisi)</span>
+                        <span class="text-xs font-bold text-slate-800">{{ locale === 'en' ? 'Gable Roof (2 Slopes)' : 'Atap Pelana (2 Sisi)' }}</span>
                         <div class="w-4 h-4 rounded-full flex items-center justify-center"
                           :class="atapInputs.modelAtap === 'Pelana' ? 'bg-red-600 text-white' : 'border border-slate-300'">
                           <Check v-if="atapInputs.modelAtap === 'Pelana'" :size="10" />
                         </div>
                       </div>
                       <p class="text-[11px] text-slate-500 leading-snug">
-                        Terdiri dari 2 bidang miring kembar kiri dan kanan.
+                        {{ locale === 'en' ? 'Consists of two symmetrical sloping planes.' : 'Terdiri dari 2 bidang miring kembar kiri dan kanan.' }}
                       </p>
                     </button>
 
@@ -888,14 +937,14 @@ Mohon informasi ketersediaan material terdekat, harga distributor resmi KENCANA,
                         : 'border-slate-200 hover:border-slate-300 bg-white'"
                     >
                       <div class="flex items-center justify-between">
-                        <span class="text-xs font-bold text-slate-800">Atap Miring / Skillion (1 Sisi)</span>
+                        <span class="text-xs font-bold text-slate-800">{{ locale === 'en' ? 'Skillion / Shed Roof (1 Slope)' : 'Atap Miring / Skillion (1 Sisi)' }}</span>
                         <div class="w-4 h-4 rounded-full flex items-center justify-center"
                           :class="atapInputs.modelAtap === 'Skillion' ? 'bg-red-600 text-white' : 'border border-slate-300'">
                           <Check v-if="atapInputs.modelAtap === 'Skillion'" :size="10" />
                         </div>
                       </div>
                       <p class="text-[11px] text-slate-500 leading-snug">
-                        Atap satu bidang miring tunggal / kanopi teras.
+                        {{ locale === 'en' ? 'Single sloping plane or canopy porch.' : 'Atap satu bidang miring tunggal / kanopi teras.' }}
                       </p>
                     </button>
                   </div>
@@ -904,7 +953,7 @@ Mohon informasi ketersediaan material terdekat, harga distributor resmi KENCANA,
                 <!-- Dimensi -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div class="space-y-1.5">
-                    <label class="text-xs font-bold text-slate-700">Panjang Lereng Atap (m)</label>
+                    <label class="text-xs font-bold text-slate-700">{{ locale === 'en' ? 'Roof Slope Length (m)' : 'Panjang Lereng Atap (m)' }}</label>
                     <div class="relative flex items-center">
                       <input
                         v-model.number="atapInputs.panjangAtap"
@@ -914,12 +963,12 @@ Mohon informasi ketersediaan material terdekat, harga distributor resmi KENCANA,
                         step="0.1"
                         class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3.5 py-2.5 text-sm font-bold text-slate-800 focus:bg-white focus:ring-2 focus:ring-red-500 outline-none"
                       />
-                      <span class="absolute right-3 text-xs text-slate-400 font-semibold">Meter</span>
+                      <span class="absolute right-3 text-xs text-slate-400 font-semibold">{{ locale === 'en' ? 'Meters' : 'Meter' }}</span>
                     </div>
                   </div>
 
                   <div class="space-y-1.5">
-                    <label class="text-xs font-bold text-slate-700">Lebar Bentangan Atap (m)</label>
+                    <label class="text-xs font-bold text-slate-700">{{ locale === 'en' ? 'Roof Span Width (m)' : 'Lebar Bentangan Atap (m)' }}</label>
                     <div class="relative flex items-center">
                       <input
                         v-model.number="atapInputs.lebarAtap"
@@ -929,7 +978,7 @@ Mohon informasi ketersediaan material terdekat, harga distributor resmi KENCANA,
                         step="0.1"
                         class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3.5 py-2.5 text-sm font-bold text-slate-800 focus:bg-white focus:ring-2 focus:ring-red-500 outline-none"
                       />
-                      <span class="absolute right-3 text-xs text-slate-400 font-semibold">Meter</span>
+                      <span class="absolute right-3 text-xs text-slate-400 font-semibold">{{ locale === 'en' ? 'Meters' : 'Meter' }}</span>
                     </div>
                   </div>
                 </div>
@@ -962,35 +1011,35 @@ Mohon informasi ketersediaan material terdekat, harga distributor resmi KENCANA,
               <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm space-y-5">
                 <label class="text-xs font-bold uppercase tracking-widest text-slate-500 flex items-center gap-2">
                   <span class="flex items-center justify-center w-5 h-5 rounded-full bg-red-100 text-red-600 text-xs font-mono font-bold">2</span>
-                  Parameter Desain Para-Para KENCANA
+                  {{ locale === 'en' ? 'KENCANA Trellis Slats Design Parameters' : 'Parameter Desain Para-Para KENCANA' }}
                 </label>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div class="space-y-1.5">
                     <label class="text-xs font-bold text-slate-700 flex items-center gap-1.5">
                       <Hash :size="14" class="text-slate-400" />
-                      Tipe Profil Para-Para
+                      {{ locale === 'en' ? 'Trellis Profile Type' : 'Tipe Profil Para-Para' }}
                     </label>
                     <select
                       v-model="paraParaInputs.tipeParaPara"
                       class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3.5 py-2.5 text-sm font-semibold text-slate-800 focus:bg-white focus:ring-2 focus:ring-red-500 outline-none cursor-pointer"
                     >
-                      <option value="30x54">Para - Para 30x54 (Standar)</option>
-                      <option value="30x79">Para - Para 30x79 (Lebar)</option>
+                      <option value="30x54">{{ locale === 'en' ? 'Para - Para 30x54 (Standard)' : 'Para - Para 30x54 (Standar)' }}</option>
+                      <option value="30x79">{{ locale === 'en' ? 'Para - Para 30x79 (Wide)' : 'Para - Para 30x79 (Lebar)' }}</option>
                     </select>
                   </div>
 
                   <div class="space-y-1.5">
                     <label class="text-xs font-bold text-slate-700 flex items-center gap-1.5">
                       <Ruler :size="14" class="text-slate-400" />
-                      Jarak Gantungan Hanger
+                      {{ locale === 'en' ? 'Hanger Suspension Spacing' : 'Jarak Gantungan Hanger' }}
                     </label>
                     <select
                       v-model.number="paraParaInputs.jarakHanger"
                       class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3.5 py-2.5 text-sm font-semibold text-slate-800 focus:bg-white focus:ring-2 focus:ring-red-500 outline-none cursor-pointer"
                     >
-                      <option :value="1200">1200 mm (Standar Umum)</option>
-                      <option :value="1500">1500 mm (Jarak Lebar)</option>
+                      <option :value="1200">{{ locale === 'en' ? '1200 mm (Standard)' : '1200 mm (Standar Umum)' }}</option>
+                      <option :value="1500">{{ locale === 'en' ? '1500 mm (Wide Spacing)' : '1500 mm (Jarak Lebar)' }}</option>
                     </select>
                   </div>
                 </div>
@@ -998,7 +1047,7 @@ Mohon informasi ketersediaan material terdekat, harga distributor resmi KENCANA,
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div class="space-y-1.5">
                     <div class="flex justify-between items-center">
-                      <label class="text-xs font-bold text-slate-700">Panjang Area (mm)</label>
+                      <label class="text-xs font-bold text-slate-700">{{ locale === 'en' ? 'Area Length (mm)' : 'Panjang Area (mm)' }}</label>
                       <span class="text-[10px] text-slate-400 font-mono bg-slate-100 px-1.5 py-0.5 rounded font-semibold">
                         {{ (paraParaInputs.panjangArea / 1000).toFixed(2) }} m
                       </span>
@@ -1014,7 +1063,7 @@ Mohon informasi ketersediaan material terdekat, harga distributor resmi KENCANA,
 
                   <div class="space-y-1.5">
                     <div class="flex justify-between items-center">
-                      <label class="text-xs font-bold text-slate-700">Lebar Area (mm)</label>
+                      <label class="text-xs font-bold text-slate-700">{{ locale === 'en' ? 'Area Width (mm)' : 'Lebar Area (mm)' }}</label>
                       <span class="text-[10px] text-slate-400 font-mono bg-slate-100 px-1.5 py-0.5 rounded font-semibold">
                         {{ (paraParaInputs.lebarArea / 1000).toFixed(2) }} m
                       </span>
@@ -1031,15 +1080,15 @@ Mohon informasi ketersediaan material terdekat, harga distributor resmi KENCANA,
 
                 <!-- Jarak Spasi Antar Kisi -->
                 <div class="space-y-1.5">
-                  <label class="text-xs font-bold text-slate-700">Jarak Spasi Antar Kisi (Grid Gap)</label>
+                  <label class="text-xs font-bold text-slate-700">{{ locale === 'en' ? 'Slat Grid Spacing (Gap)' : 'Jarak Spasi Antar Kisi (Grid Gap)' }}</label>
                   <select
                     v-model.number="paraParaInputs.jarakSpasi"
                     class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3.5 py-2.5 text-sm font-semibold text-slate-800 focus:bg-white focus:ring-2 focus:ring-red-500 outline-none cursor-pointer"
                   >
-                    <option :value="0">Spasi 0 (Kerapatan 42 mm)</option>
-                    <option :value="1">Spasi 1 (Kerapatan 54 mm)</option>
-                    <option :value="2">Spasi 2 (Kerapatan 60 mm)</option>
-                    <option :value="3">Spasi 3 (Kerapatan 75 mm)</option>
+                    <option :value="0">{{ locale === 'en' ? 'Gap 0 (42 mm Pitch)' : 'Spasi 0 (Kerapatan 42 mm)' }}</option>
+                    <option :value="1">{{ locale === 'en' ? 'Gap 1 (54 mm Pitch)' : 'Spasi 1 (Kerapatan 54 mm)' }}</option>
+                    <option :value="2">{{ locale === 'en' ? 'Gap 2 (60 mm Pitch)' : 'Spasi 2 (Kerapatan 60 mm)' }}</option>
+                    <option :value="3">{{ locale === 'en' ? 'Gap 3 (75 mm Pitch)' : 'Spasi 3 (Kerapatan 75 mm)' }}</option>
                   </select>
                 </div>
               </div>
@@ -1071,58 +1120,58 @@ Mohon informasi ketersediaan material terdekat, harga distributor resmi KENCANA,
               <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm space-y-5">
                 <label class="text-xs font-bold uppercase tracking-widest text-slate-500 flex items-center gap-2">
                   <span class="flex items-center justify-center w-5 h-5 rounded-full bg-red-100 text-red-600 text-xs font-mono font-bold">2</span>
-                  Parameter Desain Plafon Furing KENCANA
+                  {{ locale === 'en' ? 'KENCANA Furring Ceiling Design Parameters' : 'Parameter Desain Plafon Furing KENCANA' }}
                 </label>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div class="space-y-1.5">
-                    <label class="text-xs font-bold text-slate-700">Tipe Batang Furing</label>
+                    <label class="text-xs font-bold text-slate-700">{{ locale === 'en' ? 'Furring Channel Type' : 'Tipe Batang Furing' }}</label>
                     <select
                       v-model="furingInputs.tipeFuring"
                       class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3.5 py-2.5 text-sm font-semibold text-slate-800 focus:bg-white focus:ring-2 focus:ring-red-500 outline-none cursor-pointer"
                     >
-                      <option value="33x15">Furing 33x15 (Standar)</option>
-                      <option value="35x15">Furing 35x15 (Ekstra Kokoh)</option>
+                      <option value="33x15">{{ locale === 'en' ? 'Furring 33x15 (Standard)' : 'Furing 33x15 (Standar)' }}</option>
+                      <option value="35x15">{{ locale === 'en' ? 'Furring 35x15 (Extra Sturdy)' : 'Furing 35x15 (Ekstra Kokoh)' }}</option>
                     </select>
                   </div>
 
                   <div class="space-y-1.5">
-                    <label class="text-xs font-bold text-slate-700">Tebal Baja Furing (BMT)</label>
+                    <label class="text-xs font-bold text-slate-700">{{ locale === 'en' ? 'Furring Steel Thickness (BMT)' : 'Tebal Baja Furing (BMT)' }}</label>
                     <select
                       v-model.number="furingInputs.tebalFuring"
                       class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3.5 py-2.5 text-sm font-semibold text-slate-800 focus:bg-white focus:ring-2 focus:ring-red-500 outline-none cursor-pointer"
                     >
-                      <option :value="0.35">0.35 mm (Standar Plafon Rumah)</option>
+                      <option :value="0.35">{{ locale === 'en' ? '0.35 mm (Residential Standard)' : '0.35 mm (Standar Plafon Rumah)' }}</option>
                       <option :value="0.40">0.40 mm</option>
                       <option :value="0.45">0.45 mm</option>
                       <option :value="0.50">0.50 mm</option>
-                      <option :value="0.55">0.55 mm (Tebal Proyek Komersial)</option>
+                      <option :value="0.55">{{ locale === 'en' ? '0.55 mm (Commercial Grade)' : '0.55 mm (Tebal Proyek Komersial)' }}</option>
                     </select>
                   </div>
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div class="space-y-1.5">
-                    <label class="text-xs font-bold text-slate-700">Jarak Rangka Furing</label>
+                    <label class="text-xs font-bold text-slate-700">{{ locale === 'en' ? 'Furring Frame Spacing' : 'Jarak Rangka Furing' }}</label>
                     <select
                       :value="furingInputs.jarakFuring"
                       @change="handleJarakFuringChange(Number(($event.target as HTMLSelectElement).value))"
                       class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3.5 py-2.5 text-sm font-semibold text-slate-800 focus:bg-white focus:ring-2 focus:ring-red-500 outline-none cursor-pointer"
                     >
-                      <option :value="600">600 mm (Rekomendasi Standar)</option>
+                      <option :value="600">{{ locale === 'en' ? '600 mm (Standard Recommendation)' : '600 mm (Rekomendasi Standar)' }}</option>
                       <option :value="1200">1200 mm</option>
                     </select>
                   </div>
 
                   <div class="space-y-1.5">
-                    <label class="text-xs font-bold text-slate-700">Jarak Hanger Penggantung</label>
+                    <label class="text-xs font-bold text-slate-700">{{ locale === 'en' ? 'Hanger Suspension Spacing' : 'Jarak Hanger Penggantung' }}</label>
                     <select
                       :value="furingInputs.jarakHanger"
                       @change="handleJarakHangerChange(Number(($event.target as HTMLSelectElement).value))"
                       class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3.5 py-2.5 text-sm font-semibold text-slate-800 focus:bg-white focus:ring-2 focus:ring-red-500 outline-none cursor-pointer"
                     >
-                      <option :value="1200">1200 mm (Standar)</option>
-                      <option :value="600">600 mm (Ekstra Kerapatan)</option>
+                      <option :value="1200">{{ locale === 'en' ? '1200 mm (Standard)' : '1200 mm (Standar)' }}</option>
+                      <option :value="600">{{ locale === 'en' ? '600 mm (Dense Spacing)' : '600 mm (Ekstra Kerapatan)' }}</option>
                     </select>
                   </div>
                 </div>
@@ -1130,7 +1179,7 @@ Mohon informasi ketersediaan material terdekat, harga distributor resmi KENCANA,
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
                   <div class="space-y-1.5">
                     <div class="flex justify-between items-center">
-                      <label class="text-xs font-bold text-slate-700">Panjang Ruang (mm)</label>
+                      <label class="text-xs font-bold text-slate-700">{{ locale === 'en' ? 'Room Length (mm)' : 'Panjang Ruang (mm)' }}</label>
                     </div>
                     <input
                       v-model.number="furingInputs.panjangArea"
@@ -1143,7 +1192,7 @@ Mohon informasi ketersediaan material terdekat, harga distributor resmi KENCANA,
 
                   <div class="space-y-1.5">
                     <div class="flex justify-between items-center">
-                      <label class="text-xs font-bold text-slate-700">Lebar Ruang (mm)</label>
+                      <label class="text-xs font-bold text-slate-700">{{ locale === 'en' ? 'Room Width (mm)' : 'Lebar Ruang (mm)' }}</label>
                     </div>
                     <input
                       v-model.number="furingInputs.lebarArea"
@@ -1155,7 +1204,7 @@ Mohon informasi ketersediaan material terdekat, harga distributor resmi KENCANA,
                   </div>
 
                   <div class="space-y-1.5">
-                    <label class="text-xs font-bold text-slate-700">Beban Plafon (kg/m²)</label>
+                    <label class="text-xs font-bold text-slate-700">{{ locale === 'en' ? 'Ceiling Load (kg/m²)' : 'Beban Plafon (kg/m²)' }}</label>
                     <input
                       v-model.number="furingInputs.beratPlafon"
                       type="number"
@@ -1193,7 +1242,7 @@ Mohon informasi ketersediaan material terdekat, harga distributor resmi KENCANA,
             <div v-if="isCalculating" class="bg-red-50/70 border border-red-200 rounded-xl p-5 space-y-3 animate-fadeIn">
               <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-red-700">
                 <div class="w-4 h-4 border-2 border-red-600 border-t-transparent rounded-full animate-spin"></div>
-                <span>Proses Perhitungan Struktur KENCANA Sedang Berjalan...</span>
+                <span>{{ locale === 'en' ? 'KENCANA Structural Calculation in Progress...' : 'Proses Perhitungan Struktur KENCANA Sedang Berjalan...' }}</span>
               </div>
               <ul class="space-y-1.5 text-xs text-slate-600 pl-6">
                 <li
@@ -1221,10 +1270,10 @@ Mohon informasi ketersediaan material terdekat, harga distributor resmi KENCANA,
                 <div>
                   <span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest block">Interactive Diagram</span>
                   <h4 class="text-xs sm:text-sm font-bold text-slate-800">
-                    <span v-if="activeTab === 'rangkaAtap'">Visualisasi Struktur Atap</span>
-                    <span v-else-if="activeTab === 'kebutuhanAtap'">Pola Pasang Penutup Atap</span>
-                    <span v-else-if="activeTab === 'paraPara'">Rancangan Grid Para-Para</span>
-                    <span v-else-if="activeTab === 'furing'">Pola Rangka Plafon Furing</span>
+                    <span v-if="activeTab === 'rangkaAtap'">{{ locale === 'en' ? 'Roof Truss Structure' : 'Visualisasi Struktur Atap' }}</span>
+                    <span v-else-if="activeTab === 'kebutuhanAtap'">{{ locale === 'en' ? 'Roof Covering Layout' : 'Pola Pasang Penutup Atap' }}</span>
+                    <span v-else-if="activeTab === 'paraPara'">{{ locale === 'en' ? 'Trellis Slats Grid' : 'Rancangan Grid Para-Para' }}</span>
+                    <span v-else-if="activeTab === 'furing'">{{ locale === 'en' ? 'Furring Ceiling Framing' : 'Pola Rangka Plafon Furing' }}</span>
                   </h4>
                 </div>
                 <span class="inline-flex items-center gap-1.5 bg-white border border-slate-200 px-2.5 py-1 rounded-full text-[11px] font-semibold text-slate-600 shadow-xs">
@@ -1267,16 +1316,16 @@ Mohon informasi ketersediaan material terdekat, harga distributor resmi KENCANA,
                         stroke-linejoin="round"
                       />
                       <line x1="110" y1="140" x2="110" y2="140 - roofHeightPx" stroke="#1e293b" stroke-width="1.5" stroke-dasharray="3 3" />
-                      <text x="110" y="215" fill="#1e293b" font-size="9" font-weight="bold" text-anchor="middle">TAMPAK DEPAN ({{ roofInputs.sudutKemiringan }}°)</text>
+                      <text x="110" y="215" fill="#1e293b" font-size="9" font-weight="bold" text-anchor="middle">{{ locale === 'en' ? 'FRONT VIEW' : 'TAMPAK DEPAN' }} ({{ roofInputs.sudutKemiringan }}°)</text>
                     </g>
                     <g transform="translate(250, 20)">
                       <rect x="20" y="50" width="160" height="110" fill="url(#roofGrad2)" stroke="#1e293b" stroke-width="2" stroke-linejoin="round" />
                       <line x1="100" y1="50" x2="100" y2="160" stroke="#dc2626" stroke-width="2.5" />
                       <line x1="20" y1="180" x2="180" y2="180" stroke="#1e293b" stroke-width="1" marker-end="url(#arrow-slate)" marker-start="url(#arrow-slate)" />
-                      <text x="100" y="195" fill="#1e293b" font-size="9" font-weight="bold" text-anchor="middle">Panjang: {{ roofInputs.panjangAtap }}m</text>
+                      <text x="100" y="195" fill="#1e293b" font-size="9" font-weight="bold" text-anchor="middle">{{ locale === 'en' ? 'Length' : 'Panjang' }}: {{ roofInputs.panjangAtap }}m</text>
                       <line x1="195" y1="50" x2="195" y2="160" stroke="#1e293b" stroke-width="1" marker-end="url(#arrow-slate)" marker-start="url(#arrow-slate)" />
-                      <text x="205" y="110" fill="#1e293b" font-size="9" font-weight="bold">Lebar: {{ roofInputs.lebarAtap }}m</text>
-                      <text x="100" y="40" fill="#64748b" font-size="9" font-weight="bold" text-anchor="middle">TAMPAK ATAS</text>
+                      <text x="205" y="110" fill="#1e293b" font-size="9" font-weight="bold">{{ locale === 'en' ? 'Width' : 'Lebar' }}: {{ roofInputs.lebarAtap }}m</text>
+                      <text x="100" y="40" fill="#64748b" font-size="9" font-weight="bold" text-anchor="middle">{{ locale === 'en' ? 'TOP VIEW' : 'TAMPAK ATAS' }}</text>
                     </g>
                   </g>
 
@@ -1291,7 +1340,7 @@ Mohon informasi ketersediaan material terdekat, harga distributor resmi KENCANA,
                         stroke-width="2.5"
                         stroke-linejoin="round"
                       />
-                      <text x="110" y="215" fill="#1e293b" font-size="9" font-weight="bold" text-anchor="middle">TAMPAK DEPAN (LIMAS)</text>
+                      <text x="110" y="215" fill="#1e293b" font-size="9" font-weight="bold" text-anchor="middle">{{ locale === 'en' ? 'FRONT VIEW (HIP)' : 'TAMPAK DEPAN (LIMAS)' }}</text>
                     </g>
                     <g transform="translate(250, 20)">
                       <rect x="20" y="50" width="160" height="110" fill="url(#roofGrad2)" stroke="#1e293b" stroke-width="2" stroke-linejoin="round" />
@@ -1302,8 +1351,8 @@ Mohon informasi ketersediaan material terdekat, harga distributor resmi KENCANA,
                       <line x1="20" y1="160" x2="60" y2="105" stroke="#dc2626" stroke-width="2" />
                       <line x1="180" y1="50" x2="140" y2="105" stroke="#dc2626" stroke-width="2" />
                       <line x1="180" y1="160" x2="140" y2="105" stroke="#dc2626" stroke-width="2" />
-                      <text x="100" y="40" fill="#64748b" font-size="9" font-weight="bold" text-anchor="middle">TAMPAK ATAS (JURAI)</text>
-                      <text x="100" y="125" fill="#dc2626" font-size="8" font-weight="bold" text-anchor="middle">Nok Tengah</text>
+                      <text x="100" y="40" fill="#64748b" font-size="9" font-weight="bold" text-anchor="middle">{{ locale === 'en' ? 'TOP VIEW (HIP)' : 'TAMPAK ATAS (JURAI)' }}</text>
+                      <text x="100" y="125" fill="#dc2626" font-size="8" font-weight="bold" text-anchor="middle">{{ locale === 'en' ? 'Center Ridge' : 'Nok Tengah' }}</text>
                     </g>
                   </g>
 
@@ -1314,10 +1363,10 @@ Mohon informasi ketersediaan material terdekat, harga distributor resmi KENCANA,
                       <!-- Corrugation lines -->
                       <line v-for="n in 9" :key="n" :x1="20 + n * 22" y1="30" :x2="20 + n * 22" y2="170" stroke="#fca5a5" stroke-width="1.5" />
                       <line x1="20" y1="190" x2="240" y2="190" stroke="#1e293b" stroke-width="1" marker-end="url(#arrow-slate)" marker-start="url(#arrow-slate)" />
-                      <text x="130" y="205" fill="#1e293b" font-size="10" font-weight="bold" text-anchor="middle">Lebar Bentangan: {{ atapInputs.lebarAtap }} m</text>
+                      <text x="130" y="205" fill="#1e293b" font-size="10" font-weight="bold" text-anchor="middle">{{ locale === 'en' ? 'Span Width' : 'Lebar Bentangan' }}: {{ atapInputs.lebarAtap }} m</text>
                       <line x1="255" y1="30" x2="255" y2="170" stroke="#1e293b" stroke-width="1" marker-end="url(#arrow-slate)" marker-start="url(#arrow-slate)" />
-                      <text x="265" y="105" fill="#1e293b" font-size="10" font-weight="bold">Panjang Lereng: {{ atapInputs.panjangAtap }} m</text>
-                      <text x="130" y="20" fill="#7f1d1d" font-size="10" font-weight="bold" text-anchor="middle">Profil: {{ getAtapProfileLabel(atapInputs.jenisAtap) }}</text>
+                      <text x="265" y="105" fill="#1e293b" font-size="10" font-weight="bold">{{ locale === 'en' ? 'Slope Length' : 'Panjang Lereng' }}: {{ atapInputs.panjangAtap }} m</text>
+                      <text x="130" y="20" fill="#7f1d1d" font-size="10" font-weight="bold" text-anchor="middle">{{ locale === 'en' ? 'Profile' : 'Profil' }}: {{ getAtapProfileLabel(atapInputs.jenisAtap) }}</text>
                     </g>
                   </g>
 
@@ -1354,7 +1403,7 @@ Mohon informasi ketersediaan material terdekat, harga distributor resmi KENCANA,
                         stroke-width="1"
                       />
                       <text x="120" y="200" fill="#1e293b" font-size="9" font-weight="bold" text-anchor="middle">
-                        Panjang: {{ paraParaGeometry.lM }}m × Lebar: {{ paraParaGeometry.wM }}m
+                        {{ locale === 'en' ? 'Length' : 'Panjang' }}: {{ paraParaGeometry.lM }}m × {{ locale === 'en' ? 'Width' : 'Lebar' }}: {{ paraParaGeometry.wM }}m
                       </text>
                     </g>
                   </g>
@@ -1393,7 +1442,7 @@ Mohon informasi ketersediaan material terdekat, harga distributor resmi KENCANA,
                         stroke-dasharray="3 3"
                       />
                       <text x="120" y="200" fill="#1e293b" font-size="9" font-weight="bold" text-anchor="middle">
-                        Furing Plafon: {{ furingGeometry.lM }}m × {{ furingGeometry.wM }}m
+                        {{ locale === 'en' ? 'Ceiling Furring' : 'Furing Plafon' }}: {{ furingGeometry.lM }}m × {{ furingGeometry.wM }}m
                       </text>
                     </g>
                   </g>
@@ -1404,9 +1453,9 @@ Mohon informasi ketersediaan material terdekat, harga distributor resmi KENCANA,
               <div class="pt-3 border-t border-slate-200/80 text-[11px] text-slate-500 flex items-center justify-between">
                 <span class="flex items-center gap-1 font-semibold text-slate-700">
                   <Compass :size="13" class="text-red-600" />
-                  Presisi Geometris Kencana
+                  {{ locale === 'en' ? 'Kencana Geometric Precision' : 'Presisi Geometris Kencana' }}
                 </span>
-                <span class="text-slate-400">Dimensi diperbarui otomatis</span>
+                <span class="text-slate-400">{{ locale === 'en' ? 'Dimensions updated automatically' : 'Dimensi diperbarui otomatis' }}</span>
               </div>
             </div>
 
@@ -1414,10 +1463,10 @@ Mohon informasi ketersediaan material terdekat, harga distributor resmi KENCANA,
             <div class="bg-white border border-slate-200 rounded-xl p-4 text-xs text-slate-600 space-y-2">
               <div class="font-bold text-slate-800 flex items-center gap-1.5">
                 <Info :size="14" class="text-red-600" />
-                Tips Pemasangan SNI
+                {{ locale === 'en' ? 'SNI Installation Tips' : 'Tips Pemasangan SNI' }}
               </div>
               <p class="text-[11px] leading-relaxed text-slate-500">
-                Gunakan sekrup original SDS KENCANA berlapis galvanis tahan karat agar struktur awet puluhan tahun dan tidak mudah longgar akibat getaran angin.
+                {{ locale === 'en' ? 'Use original rust-resistant galvanized KENCANA SDS screws so the structure lasts decades and does not loosen from wind vibrations.' : 'Gunakan sekrup original SDS KENCANA berlapis galvanis tahan karat agar struktur awet puluhan tahun dan tidak mudah longgar akibat getaran angin.' }}
               </p>
             </div>
           </div>
@@ -1435,25 +1484,25 @@ Mohon informasi ketersediaan material terdekat, harga distributor resmi KENCANA,
                 <div class="flex items-center gap-2">
                   <span class="bg-red-600 text-white font-mono text-[9px] font-bold tracking-widest uppercase px-2.5 py-0.5 rounded-full flex items-center gap-1 shadow-xs">
                     <Sparkles :size="10" />
-                    ESTIMASI SELESAI
+                    {{ locale === 'en' ? 'ESTIMATION COMPLETED' : 'ESTIMASI SELESAI' }}
                   </span>
-                  <span class="text-xs text-slate-500 font-medium">Berdasarkan Dimensi Atap {{ roofInputs.roofType }}</span>
+                  <span class="text-xs text-slate-500 font-medium">{{ locale === 'en' ? `Based on ${roofInputs.roofType} Roof Dimensions` : `Berdasarkan Dimensi Atap ${roofInputs.roofType}` }}</span>
                 </div>
-                <span class="text-xs font-bold text-red-500 uppercase tracking-wider block">Luas Volume Bidang Atap</span>
+                <span class="text-xs font-bold text-red-500 uppercase tracking-wider block">{{ locale === 'en' ? 'Roof Surface Area Volume' : 'Luas Volume Bidang Atap' }}</span>
                 <h3 class="text-3xl sm:text-4xl font-mono font-bold text-red-600 tracking-tight">
                   {{ formatNumber(roofResults.volumeAtap, 1) }} m²
                 </h3>
                 <p class="text-xs text-slate-500 max-w-md leading-relaxed">
-                  Estimasi kebutuhan profil Kanal C, Reng pengikat, dan sekrup SDS KENCANA tersertifikasi SNI.
+                  {{ locale === 'en' ? 'Estimated requirements for SNI-certified KENCANA C-Channel, batten tie, and SDS screws.' : 'Estimasi kebutuhan profil Kanal C, Reng pengikat, dan sekrup SDS KENCANA tersertifikasi SNI.' }}
                 </p>
               </div>
 
               <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 text-right space-y-1 self-start md:self-auto">
-                <span class="text-[10px] uppercase font-bold text-slate-500 tracking-wider block">Total Material Utama</span>
+                <span class="text-[10px] uppercase font-bold text-slate-500 tracking-wider block">{{ locale === 'en' ? 'Total Main Material' : 'Total Material Utama' }}</span>
                 <div class="text-lg sm:text-xl font-mono font-black text-slate-900">
-                  {{ roofResults.jumlahKanalCRounded + roofResults.jumlahRengRounded }} Batang
+                  {{ roofResults.jumlahKanalCRounded + roofResults.jumlahRengRounded }} {{ locale === 'en' ? 'Bars' : 'Batang' }}
                 </div>
-                <span class="text-[10px] text-slate-500 italic block">{{ roofResults.jumlahKanalCRounded }} C75/C80 + {{ roofResults.jumlahRengRounded }} Reng</span>
+                <span class="text-[10px] text-slate-500 italic block">{{ roofResults.jumlahKanalCRounded }} C75/C80 + {{ roofResults.jumlahRengRounded }} {{ locale === 'en' ? 'Batten' : 'Reng' }}</span>
               </div>
             </div>
 
@@ -1461,7 +1510,7 @@ Mohon informasi ketersediaan material terdekat, harga distributor resmi KENCANA,
             <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
               <div class="mb-4">
                 <h4 class="text-sm font-bold text-slate-800 tracking-tight">
-                  Rincian Kebutuhan Material KENCANA
+                  {{ locale === 'en' ? 'KENCANA Material Requirement Breakdown' : 'Rincian Kebutuhan Material KENCANA' }}
                 </h4>
               </div>
 
@@ -1469,34 +1518,34 @@ Mohon informasi ketersediaan material terdekat, harga distributor resmi KENCANA,
                 <table class="w-full text-left border-collapse">
                   <thead>
                     <tr class="border-b border-slate-100 text-[10px] font-bold text-slate-400 uppercase tracking-wider">
-                      <th class="pb-3">Deskripsi Produk</th>
-                      <th class="pb-3">Peruntukan / Fungsi</th>
-                      <th class="pb-3 text-right">Volume Kebutuhan</th>
+                      <th class="pb-3">{{ locale === 'en' ? 'Product Description' : 'Deskripsi Produk' }}</th>
+                      <th class="pb-3">{{ locale === 'en' ? 'Application / Function' : 'Peruntukan / Fungsi' }}</th>
+                      <th class="pb-3 text-right">{{ locale === 'en' ? 'Required Volume' : 'Volume Kebutuhan' }}</th>
                     </tr>
                   </thead>
                   <tbody class="divide-y divide-slate-100 text-xs text-slate-700">
                     <tr>
                       <td class="py-3.5 pr-2">
                         <div class="font-bold text-slate-800">KENCANA Kanal C</div>
-                        <div class="text-[10px] text-slate-400 mt-0.5">Profil Baja Ringan C75 / C80</div>
+                        <div class="text-[10px] text-slate-400 mt-0.5">{{ locale === 'en' ? 'Lightweight Steel Profile C75 / C80' : 'Profil Baja Ringan C75 / C80' }}</div>
                       </td>
-                      <td class="py-3.5 text-slate-500 italic text-[11px]">Rangka Atap Utama (Kuda-kuda &amp; Usuk)</td>
-                      <td class="py-3.5 text-right font-mono font-extrabold text-slate-900">{{ roofResults.jumlahKanalCRounded }} Batang</td>
+                      <td class="py-3.5 text-slate-500 italic text-[11px]">{{ locale === 'en' ? 'Main Roof Framing (Truss & Rafters)' : 'Rangka Atap Utama (Kuda-kuda & Usuk)' }}</td>
+                      <td class="py-3.5 text-right font-mono font-extrabold text-slate-900">{{ roofResults.jumlahKanalCRounded }} {{ locale === 'en' ? 'Bars' : 'Batang' }}</td>
                     </tr>
                     <tr>
                       <td class="py-3.5 pr-2">
                         <div class="font-bold text-slate-800">KENCANA Reng</div>
-                        <div class="text-[10px] text-slate-400 mt-0.5">Profil Reng Pengikat</div>
+                        <div class="text-[10px] text-slate-400 mt-0.5">{{ locale === 'en' ? 'Tie Batten Profile' : 'Profil Reng Pengikat' }}</div>
                       </td>
-                      <td class="py-3.5 text-slate-500 italic text-[11px]">Reng Tumpuan Genteng / Atap KENCANA</td>
-                      <td class="py-3.5 text-right font-mono font-extrabold text-slate-900">{{ roofResults.jumlahRengRounded }} Batang</td>
+                      <td class="py-3.5 text-slate-500 italic text-[11px]">{{ locale === 'en' ? 'Batten Support for KENCANA Roof Tiles' : 'Reng Tumpuan Genteng / Atap KENCANA' }}</td>
+                      <td class="py-3.5 text-right font-mono font-extrabold text-slate-900">{{ roofResults.jumlahRengRounded }} {{ locale === 'en' ? 'Bars' : 'Batang' }}</td>
                     </tr>
                     <tr>
                       <td class="py-3.5 pr-2">
-                        <div class="font-bold text-slate-800">Sekrup KENCANA</div>
-                        <div class="text-[10px] text-slate-400 mt-0.5">Self-Drilling Screw (SDS) Baja Ringan</div>
+                        <div class="font-bold text-slate-800">{{ locale === 'en' ? 'KENCANA Fasteners' : 'Sekrup KENCANA' }}</div>
+                        <div class="text-[10px] text-slate-400 mt-0.5">{{ locale === 'en' ? 'Lightweight Steel Self-Drilling Screws (SDS)' : 'Self-Drilling Screw (SDS) Baja Ringan' }}</div>
                       </td>
-                      <td class="py-3.5 text-slate-500 italic text-[11px]">Sekrup Pengikat Sambungan Profil &amp; Reng</td>
+                      <td class="py-3.5 text-slate-500 italic text-[11px]">{{ locale === 'en' ? 'Fastener Screws for Profile & Batten Joints' : 'Sekrup Pengikat Sambungan Profil & Reng' }}</td>
                       <td class="py-3.5 text-right font-mono font-extrabold text-slate-900">{{ formatNumber(roofResults.jumlahSekrup) }} Pcs</td>
                     </tr>
                   </tbody>
@@ -1505,7 +1554,7 @@ Mohon informasi ketersediaan material terdekat, harga distributor resmi KENCANA,
 
               <div class="bg-red-50/50 border border-red-100 rounded-xl p-3.5 flex gap-2.5 mt-5 text-[11px] text-red-800 leading-relaxed italic">
                 <Info :size="16" class="text-red-600 shrink-0 mt-0.5" />
-                <span>Batang profil SNI dan pengencang telah dibulatkan ke atas demi kepraktisan pembelian di toko &amp; distributor resmi KENCANA.</span>
+                <span>{{ locale === 'en' ? 'SNI profiles and fasteners have been rounded up for purchasing practicality at official KENCANA stores & distributors.' : 'Batang profil SNI dan pengencang telah dibulatkan ke atas demi kepraktisan pembelian di toko & distributor resmi KENCANA.' }}</span>
               </div>
             </div>
           </div>
@@ -1517,66 +1566,66 @@ Mohon informasi ketersediaan material terdekat, harga distributor resmi KENCANA,
                 <div class="flex items-center gap-2">
                   <span class="bg-red-600 text-white font-mono text-[9px] font-bold tracking-widest uppercase px-2.5 py-0.5 rounded-full flex items-center gap-1 shadow-xs">
                     <Sparkles :size="10" />
-                    ESTIMASI SELESAI
+                    {{ locale === 'en' ? 'ESTIMATION COMPLETED' : 'ESTIMASI SELESAI' }}
                   </span>
-                  <span class="text-xs text-slate-500 font-medium">Model {{ atapResults.modelAtap }}</span>
+                  <span class="text-xs text-slate-500 font-medium">{{ locale === 'en' ? `Model ${atapResults.modelAtap}` : `Model ${atapResults.modelAtap}` }}</span>
                 </div>
-                <span class="text-xs font-bold text-red-500 uppercase tracking-wider block">Kebutuhan Utama Lembar Penutup</span>
+                <span class="text-xs font-bold text-red-500 uppercase tracking-wider block">{{ locale === 'en' ? 'Main Roof Covering Requirement' : 'Kebutuhan Utama Lembar Penutup' }}</span>
                 <h3 class="text-3xl sm:text-4xl font-mono font-bold text-red-600 tracking-tight">
                   {{ formatNumber(atapResults.totalMeterOrder, 1) }} m'
                 </h3>
                 <p class="text-xs text-slate-500 max-w-md leading-relaxed">
-                  Total panjang meter lari lembaran {{ getAtapProfileLabel(atapInputs.jenisAtap) }} yang perlu dipesan.
+                  {{ locale === 'en' ? `Total linear meters of ${getAtapProfileLabel(atapInputs.jenisAtap)} sheets to order.` : `Total panjang meter lari lembaran ${getAtapProfileLabel(atapInputs.jenisAtap)} yang perlu dipesan.` }}
                 </p>
               </div>
 
               <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 text-right space-y-1 self-start md:self-auto">
-                <span class="text-[10px] uppercase font-bold text-slate-600 tracking-wider block">Total Lembaran Order</span>
+                <span class="text-[10px] uppercase font-bold text-slate-600 tracking-wider block">{{ locale === 'en' ? 'Total Sheet Order' : 'Total Lembaran Order' }}</span>
                 <div class="text-xl sm:text-2xl font-mono font-black text-slate-900">
-                  {{ atapResults.totalLembarOrder }} Lembar
+                  {{ atapResults.totalLembarOrder }} {{ locale === 'en' ? 'Sheets' : 'Lembar' }}
                 </div>
-                <span class="text-[10px] text-slate-500 italic block">{{ atapResults.jumlahLembarSatuSisi }} lembar per sisi</span>
+                <span class="text-[10px] text-slate-500 italic block">{{ atapResults.jumlahLembarSatuSisi }} {{ locale === 'en' ? 'sheets per slope' : 'lembar per sisi' }}</span>
               </div>
             </div>
 
             <!-- Material Table Card -->
             <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
               <h4 class="text-sm font-bold text-slate-800 tracking-tight mb-4">
-                Rincian Kebutuhan Penutup Atap &amp; Aksesoris
+                {{ locale === 'en' ? 'Roof Covering & Accessories Breakdown' : 'Rincian Kebutuhan Penutup Atap & Aksesoris' }}
               </h4>
 
               <div class="overflow-x-auto">
                 <table class="w-full text-left border-collapse">
                   <thead>
                     <tr class="border-b border-slate-100 text-[10px] font-bold text-slate-400 uppercase tracking-wider">
-                      <th class="pb-3">Deskripsi Material</th>
-                      <th class="pb-3">Spesifikasi Detail</th>
-                      <th class="pb-3 text-right">Jumlah / Volume</th>
+                      <th class="pb-3">{{ locale === 'en' ? 'Material Description' : 'Deskripsi Material' }}</th>
+                      <th class="pb-3">{{ locale === 'en' ? 'Detailed Specification' : 'Spesifikasi Detail' }}</th>
+                      <th class="pb-3 text-right">{{ locale === 'en' ? 'Quantity / Volume' : 'Jumlah / Volume' }}</th>
                     </tr>
                   </thead>
                   <tbody class="divide-y divide-slate-100 text-xs text-slate-700">
                     <tr>
                       <td class="py-3.5 pr-2">
-                        <div class="font-bold text-slate-800">Lembar Atap KENCANA</div>
+                        <div class="font-bold text-slate-800">{{ locale === 'en' ? 'KENCANA Roof Sheets' : 'Lembar Atap KENCANA' }}</div>
                         <div class="text-[10px] text-slate-400 mt-0.5">{{ getAtapProfileLabel(atapInputs.jenisAtap) }}</div>
                       </td>
-                      <td class="py-3.5 text-slate-500 italic text-[11px]">Lebar Efektif {{ (atapResults.lebarEfektif * 1000).toFixed(0) }} mm</td>
-                      <td class="py-3.5 text-right font-mono font-extrabold text-slate-900">{{ atapResults.totalLembarOrder }} Lembar ({{ atapResults.totalMeterOrder }} m')</td>
+                      <td class="py-3.5 text-slate-500 italic text-[11px]">{{ locale === 'en' ? 'Effective Width' : 'Lebar Efektif' }} {{ (atapResults.lebarEfektif * 1000).toFixed(0) }} mm</td>
+                      <td class="py-3.5 text-right font-mono font-extrabold text-slate-900">{{ atapResults.totalLembarOrder }} {{ locale === 'en' ? 'Sheets' : 'Lembar' }} ({{ atapResults.totalMeterOrder }} m')</td>
                     </tr>
                     <tr v-if="atapResults.fixingStrap > 0">
                       <td class="py-3.5 pr-2">
                         <div class="font-bold text-slate-800">Fixing Strap KENCANA</div>
-                        <div class="text-[10px] text-slate-400 mt-0.5">Klip Pengikat Tersembunyi (Clip-lock)</div>
+                        <div class="text-[10px] text-slate-400 mt-0.5">{{ locale === 'en' ? 'Concealed Fixing Clip (Clip-lock)' : 'Klip Pengikat Tersembunyi (Clip-lock)' }}</div>
                       </td>
-                      <td class="py-3.5 text-slate-500 italic text-[11px]">Klem Pengait Lembar Atap</td>
+                      <td class="py-3.5 text-slate-500 italic text-[11px]">{{ locale === 'en' ? 'Roof Sheet Retaining Clamp' : 'Klem Pengait Lembar Atap' }}</td>
                       <td class="py-3.5 text-right font-mono font-extrabold text-slate-900">{{ formatNumber(atapResults.fixingStrap) }} Pcs</td>
                     </tr>
                     <tr>
                       <td class="py-3.5 pr-2">
-                        <div class="font-bold text-slate-800">Sekrup Pengikat Atap</div>
-                        <div class="text-[10px] text-slate-400 mt-0.5">Self-Drilling Screw dengan Karet EPDM Anti Bocor</div>
+                        <div class="font-bold text-slate-800">{{ locale === 'en' ? 'Roof Fastener Screws' : 'Sekrup Pengikat Atap' }}</div>
+                        <div class="text-[10px] text-slate-400 mt-0.5">{{ locale === 'en' ? 'Self-Drilling Screw with Leakproof EPDM Washer' : 'Self-Drilling Screw dengan Karet EPDM Anti Bocor' }}</div>
                       </td>
-                      <td class="py-3.5 text-slate-500 italic text-[11px]">Pengencang ke Reng / Gording Baja Ringan</td>
+                      <td class="py-3.5 text-slate-500 italic text-[11px]">{{ locale === 'en' ? 'Fasteners to Batten / Purlin Frame' : 'Pengencang ke Reng / Gording Baja Ringan' }}</td>
                       <td class="py-3.5 text-right font-mono font-extrabold text-slate-900">{{ formatNumber(atapResults.jumlahSekrup) }} Pcs</td>
                     </tr>
                   </tbody>
@@ -1592,75 +1641,75 @@ Mohon informasi ketersediaan material terdekat, harga distributor resmi KENCANA,
                 <div class="flex items-center gap-2">
                   <span class="bg-red-600 text-white font-mono text-[9px] font-bold tracking-widest uppercase px-2.5 py-0.5 rounded-full flex items-center gap-1 shadow-xs">
                     <Sparkles :size="10" />
-                    ESTIMASI SELESAI
+                    {{ locale === 'en' ? 'ESTIMATION COMPLETED' : 'ESTIMASI SELESAI' }}
                   </span>
-                  <span class="text-xs text-slate-500 font-medium">Tipe {{ paraParaInputs.tipeParaPara }}</span>
+                  <span class="text-xs text-slate-500 font-medium">{{ locale === 'en' ? `Type ${paraParaInputs.tipeParaPara}` : `Tipe ${paraParaInputs.tipeParaPara}` }}</span>
                 </div>
-                <span class="text-xs font-bold text-red-500 uppercase tracking-wider block">Luas Area Para-Para</span>
+                <span class="text-xs font-bold text-red-500 uppercase tracking-wider block">{{ locale === 'en' ? 'Trellis Slats Surface Area' : 'Luas Area Para-Para' }}</span>
                 <h3 class="text-3xl sm:text-4xl font-mono font-bold text-red-600 tracking-tight">
                   {{ formatNumber(paraParaResults.area, 1) }} m²
                 </h3>
                 <p class="text-xs text-slate-500 max-w-md leading-relaxed">
-                  Estimasi kebutuhan kisi-kisi hollow, gantungan hanger, dan bracket L pengikat.
+                  {{ locale === 'en' ? 'Estimated requirements for hollow slats, hanger suspension, and L-bracket clips.' : 'Estimasi kebutuhan kisi-kisi hollow, gantungan hanger, dan bracket L pengikat.' }}
                 </p>
               </div>
 
               <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 text-right space-y-1 self-start md:self-auto">
-                <span class="text-[10px] uppercase font-bold text-slate-600 tracking-wider block">Batang Hollow Utama</span>
+                <span class="text-[10px] uppercase font-bold text-slate-600 tracking-wider block">{{ locale === 'en' ? 'Main Hollow Bars' : 'Batang Hollow Utama' }}</span>
                 <div class="text-xl sm:text-2xl font-mono font-black text-slate-900">
-                  {{ paraParaResults.jumlahParaPara }} Batang
+                  {{ paraParaResults.jumlahParaPara }} {{ locale === 'en' ? 'Bars' : 'Batang' }}
                 </div>
-                <span class="text-[10px] text-slate-500 italic block">Total {{ paraParaResults.totalPanjangParaPara }} m linear</span>
+                <span class="text-[10px] text-slate-500 italic block">{{ locale === 'en' ? `Total ${paraParaResults.totalPanjangParaPara} linear m` : `Total ${paraParaResults.totalPanjangParaPara} m linear` }}</span>
               </div>
             </div>
 
             <!-- Material Table Card -->
             <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
               <h4 class="text-sm font-bold text-slate-800 tracking-tight mb-4">
-                Rincian Komponen Grid Para-Para KENCANA
+                {{ locale === 'en' ? 'KENCANA Trellis Slats Grid Breakdown' : 'Rincian Komponen Grid Para-Para KENCANA' }}
               </h4>
 
               <div class="overflow-x-auto">
                 <table class="w-full text-left border-collapse">
                   <thead>
                     <tr class="border-b border-slate-100 text-[10px] font-bold text-slate-400 uppercase tracking-wider">
-                      <th class="pb-3">Komponen Grid</th>
-                      <th class="pb-3">Keterangan Teknis</th>
-                      <th class="pb-3 text-right">Volume</th>
+                      <th class="pb-3">{{ locale === 'en' ? 'Grid Component' : 'Komponen Grid' }}</th>
+                      <th class="pb-3">{{ locale === 'en' ? 'Technical Details' : 'Keterangan Teknis' }}</th>
+                      <th class="pb-3 text-right">{{ locale === 'en' ? 'Volume' : 'Volume' }}</th>
                     </tr>
                   </thead>
                   <tbody class="divide-y divide-slate-100 text-xs text-slate-700">
                     <tr>
                       <td class="py-3.5 pr-2">
-                        <div class="font-bold text-slate-800">Profil Hollow KENCANA</div>
-                        <div class="text-[10px] text-slate-400 mt-0.5">Tipe {{ paraParaInputs.tipeParaPara }}</div>
+                        <div class="font-bold text-slate-800">{{ locale === 'en' ? 'KENCANA Hollow Profile' : 'Profil Hollow KENCANA' }}</div>
+                        <div class="text-[10px] text-slate-400 mt-0.5">{{ locale === 'en' ? `Type ${paraParaInputs.tipeParaPara}` : `Tipe ${paraParaInputs.tipeParaPara}` }}</div>
                       </td>
-                      <td class="py-3.5 text-slate-500 italic text-[11px]">Panjang potong @{{ paraParaResults.panjangParaPara }} m</td>
-                      <td class="py-3.5 text-right font-mono font-extrabold text-slate-900">{{ paraParaResults.jumlahParaPara }} Batang</td>
+                      <td class="py-3.5 text-slate-500 italic text-[11px]">{{ locale === 'en' ? `Cut length @${paraParaResults.panjangParaPara} m` : `Panjang potong @${paraParaResults.panjangParaPara} m` }}</td>
+                      <td class="py-3.5 text-right font-mono font-extrabold text-slate-900">{{ paraParaResults.jumlahParaPara }} {{ locale === 'en' ? 'Bars' : 'Batang' }}</td>
                     </tr>
                     <tr>
                       <td class="py-3.5 pr-2">
-                        <div class="font-bold text-slate-800">Tutup Ujung Para-Para</div>
-                        <div class="text-[10px] text-slate-400 mt-0.5">End Cap Estetik</div>
+                        <div class="font-bold text-slate-800">{{ locale === 'en' ? 'Trellis End Caps' : 'Tutup Ujung Para-Para' }}</div>
+                        <div class="text-[10px] text-slate-400 mt-0.5">{{ locale === 'en' ? 'Aesthetic End Cap' : 'End Cap Estetik' }}</div>
                       </td>
-                      <td class="py-3.5 text-slate-500 italic text-[11px]">Penutup kedua sisi batang hollow</td>
+                      <td class="py-3.5 text-slate-500 italic text-[11px]">{{ locale === 'en' ? 'Covers both ends of hollow bars' : 'Penutup kedua sisi batang hollow' }}</td>
                       <td class="py-3.5 text-right font-mono font-extrabold text-slate-900">{{ paraParaResults.jumlahTutupParaPara }} Pcs</td>
                     </tr>
                     <tr>
                       <td class="py-3.5 pr-2">
-                        <div class="font-bold text-slate-800">Batang Gantungan Hanger</div>
-                        <div class="text-[10px] text-slate-400 mt-0.5">Spasi Gantungan {{ paraParaInputs.jarakHanger }} mm</div>
+                        <div class="font-bold text-slate-800">{{ locale === 'en' ? 'Suspension Hanger Rods' : 'Batang Gantungan Hanger' }}</div>
+                        <div class="text-[10px] text-slate-400 mt-0.5">{{ locale === 'en' ? `Hanger Spacing ${paraParaInputs.jarakHanger} mm` : `Spasi Gantungan ${paraParaInputs.jarakHanger} mm` }}</div>
                       </td>
-                      <td class="py-3.5 text-slate-500 italic text-[11px]">Total panjang {{ paraParaResults.totalPanjangHanger }} m</td>
-                      <td class="py-3.5 text-right font-mono font-extrabold text-slate-900">{{ paraParaResults.jumlahHanger }} Batang</td>
+                      <td class="py-3.5 text-slate-500 italic text-[11px]">{{ locale === 'en' ? `Total length ${paraParaResults.totalPanjangHanger} m` : `Total panjang ${paraParaResults.totalPanjangHanger} m` }}</td>
+                      <td class="py-3.5 text-right font-mono font-extrabold text-slate-900">{{ paraParaResults.jumlahHanger }} {{ locale === 'en' ? 'Bars' : 'Batang' }}</td>
                     </tr>
                     <tr>
                       <td class="py-3.5 pr-2">
-                        <div class="font-bold text-slate-800">Braket L &amp; Tie Rod</div>
-                        <div class="text-[10px] text-slate-400 mt-0.5">Pengait Struktur Utama</div>
+                        <div class="font-bold text-slate-800">{{ locale === 'en' ? 'L-Bracket & Tie Rod' : 'Braket L & Tie Rod' }}</div>
+                        <div class="text-[10px] text-slate-400 mt-0.5">{{ locale === 'en' ? 'Main Structure Anchors' : 'Pengait Struktur Utama' }}</div>
                       </td>
-                      <td class="py-3.5 text-slate-500 italic text-[11px]">Pengencang plafon ke dak beton / rangka atas</td>
-                      <td class="py-3.5 text-right font-mono font-extrabold text-slate-900">{{ paraParaResults.braketL }} Set</td>
+                      <td class="py-3.5 text-slate-500 italic text-[11px]">{{ locale === 'en' ? 'Ceiling fasteners to concrete slab / top roof frame' : 'Pengencang plafon ke dak beton / rangka atas' }}</td>
+                      <td class="py-3.5 text-right font-mono font-extrabold text-slate-900">{{ paraParaResults.braketL }} {{ locale === 'en' ? 'Sets' : 'Set' }}</td>
                     </tr>
                   </tbody>
                 </table>
@@ -1675,11 +1724,11 @@ Mohon informasi ketersediaan material terdekat, harga distributor resmi KENCANA,
                 <div class="flex items-center gap-2">
                   <span class="bg-red-600 text-white font-mono text-[9px] font-bold tracking-widest uppercase px-2.5 py-0.5 rounded-full flex items-center gap-1 shadow-xs">
                     <Sparkles :size="10" />
-                    ESTIMASI SELESAI
+                    {{ locale === 'en' ? 'ESTIMATION COMPLETED' : 'ESTIMASI SELESAI' }}
                   </span>
-                  <span class="text-xs text-slate-500 font-medium">Tipe {{ furingInputs.tipeFuring }} ({{ furingInputs.tebalFuring }} mm)</span>
+                  <span class="text-xs text-slate-500 font-medium">{{ locale === 'en' ? `Type ${furingInputs.tipeFuring} (${furingInputs.tebalFuring} mm)` : `Tipe ${furingInputs.tipeFuring} (${furingInputs.tebalFuring} mm)` }}</span>
                 </div>
-                <span class="text-xs font-bold text-red-500 uppercase tracking-wider block">Evaluasi Keamanan Lendutan Konstruksi</span>
+                <span class="text-xs font-bold text-red-500 uppercase tracking-wider block">{{ locale === 'en' ? 'Structural Deflection Safety Evaluation' : 'Evaluasi Keamanan Lendutan Konstruksi' }}</span>
                 <div class="flex items-center gap-3">
                   <span
                     class="text-xl sm:text-2xl font-black px-3.5 py-1.5 rounded-xl border font-mono"
@@ -1687,69 +1736,69 @@ Mohon informasi ketersediaan material terdekat, harga distributor resmi KENCANA,
                       ? 'bg-emerald-50 text-emerald-700 border-emerald-300'
                       : 'bg-red-50 text-red-700 border-red-300'"
                   >
-                    {{ furingResults.statusIzin }}
+                    {{ furingResults.statusIzin.includes('AMAN') ? (locale === 'en' ? 'SAFE' : 'AMAN') : furingResults.statusIzin }}
                   </span>
                   <span class="text-xs text-slate-500">
-                    Lendutan: <b class="text-slate-800">{{ furingResults.lendutanMaksimum }} mm</b> (Batas Izin: {{ furingResults.izin }} mm)
+                    {{ locale === 'en' ? 'Deflection:' : 'Lendutan:' }} <b class="text-slate-800">{{ furingResults.lendutanMaksimum }} mm</b> {{ locale === 'en' ? `(Allowable Limit: ${furingResults.izin} mm)` : `(Batas Izin: ${furingResults.izin} mm)` }}
                   </span>
                 </div>
               </div>
 
               <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 text-right space-y-1 self-start md:self-auto">
-                <span class="text-[10px] uppercase font-bold text-slate-600 tracking-wider block">Batang Furing Utama</span>
+                <span class="text-[10px] uppercase font-bold text-slate-600 tracking-wider block">{{ locale === 'en' ? 'Main Furring Bars' : 'Batang Furing Utama' }}</span>
                 <div class="text-xl sm:text-2xl font-mono font-black text-slate-900">
-                  {{ furingResults.jumlahBatangFuring }} Batang
+                  {{ furingResults.jumlahBatangFuring }} {{ locale === 'en' ? 'Bars' : 'Batang' }}
                 </div>
-                <span class="text-[10px] text-slate-500 italic block">Total {{ furingResults.totalPanjangFuringM }} m linear</span>
+                <span class="text-[10px] text-slate-500 italic block">{{ locale === 'en' ? `Total ${furingResults.totalPanjangFuringM} linear m` : `Total ${furingResults.totalPanjangFuringM} m linear` }}</span>
               </div>
             </div>
 
             <!-- Material Table Card -->
             <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
               <h4 class="text-sm font-bold text-slate-800 tracking-tight mb-4">
-                Rincian Komponen Plafon Furing KENCANA
+                {{ locale === 'en' ? 'KENCANA Furring Ceiling Breakdown' : 'Rincian Komponen Plafon Furing KENCANA' }}
               </h4>
 
               <div class="overflow-x-auto">
                 <table class="w-full text-left border-collapse">
                   <thead>
                     <tr class="border-b border-slate-100 text-[10px] font-bold text-slate-400 uppercase tracking-wider">
-                      <th class="pb-3">Komponen Furing</th>
-                      <th class="pb-3">Keterangan Teknis</th>
-                      <th class="pb-3 text-right">Volume</th>
+                      <th class="pb-3">{{ locale === 'en' ? 'Furring Component' : 'Komponen Furing' }}</th>
+                      <th class="pb-3">{{ locale === 'en' ? 'Technical Details' : 'Keterangan Teknis' }}</th>
+                      <th class="pb-3 text-right">{{ locale === 'en' ? 'Volume' : 'Volume' }}</th>
                     </tr>
                   </thead>
                   <tbody class="divide-y divide-slate-100 text-xs text-slate-700">
                     <tr>
                       <td class="py-3.5 pr-2">
-                        <div class="font-bold text-slate-800">Batang Furing KENCANA</div>
-                        <div class="text-[10px] text-slate-400 mt-0.5">Tipe {{ furingInputs.tipeFuring }} (BMT {{ furingInputs.tebalFuring }} mm)</div>
+                        <div class="font-bold text-slate-800">{{ locale === 'en' ? 'KENCANA Furring Channel' : 'Batang Furing KENCANA' }}</div>
+                        <div class="text-[10px] text-slate-400 mt-0.5">{{ locale === 'en' ? `Type ${furingInputs.tipeFuring} (BMT ${furingInputs.tebalFuring} mm)` : `Tipe ${furingInputs.tipeFuring} (BMT ${furingInputs.tebalFuring} mm)` }}</div>
                       </td>
-                      <td class="py-3.5 text-slate-500 italic text-[11px]">Rangka Tumpuan Papan Gypsum / GRC</td>
-                      <td class="py-3.5 text-right font-mono font-extrabold text-slate-900">{{ furingResults.jumlahBatangFuring }} Batang</td>
+                      <td class="py-3.5 text-slate-500 italic text-[11px]">{{ locale === 'en' ? 'Support Frame for Gypsum / GRC Boards' : 'Rangka Tumpuan Papan Gypsum / GRC' }}</td>
+                      <td class="py-3.5 text-right font-mono font-extrabold text-slate-900">{{ furingResults.jumlahBatangFuring }} {{ locale === 'en' ? 'Bars' : 'Batang' }}</td>
                     </tr>
                     <tr>
                       <td class="py-3.5 pr-2">
-                        <div class="font-bold text-slate-800">Batang Hanger Penggantung</div>
-                        <div class="text-[10px] text-slate-400 mt-0.5">Gantungan Rangka Plafon</div>
+                        <div class="font-bold text-slate-800">{{ locale === 'en' ? 'Suspension Hanger Rods' : 'Batang Hanger Penggantung' }}</div>
+                        <div class="text-[10px] text-slate-400 mt-0.5">{{ locale === 'en' ? 'Ceiling Frame Suspension' : 'Gantungan Rangka Plafon' }}</div>
                       </td>
-                      <td class="py-3.5 text-slate-500 italic text-[11px]">Spasi Hanger {{ furingInputs.jarakHanger }} mm</td>
-                      <td class="py-3.5 text-right font-mono font-extrabold text-slate-900">{{ furingResults.jumlahBatangHanger }} Batang</td>
+                      <td class="py-3.5 text-slate-500 italic text-[11px]">{{ locale === 'en' ? `Hanger Spacing ${furingInputs.jarakHanger} mm` : `Spasi Hanger ${furingInputs.jarakHanger} mm` }}</td>
+                      <td class="py-3.5 text-right font-mono font-extrabold text-slate-900">{{ furingResults.jumlahBatangHanger }} {{ locale === 'en' ? 'Bars' : 'Batang' }}</td>
                     </tr>
                     <tr>
                       <td class="py-3.5 pr-2">
-                        <div class="font-bold text-slate-800">Bracket L Pengunci</div>
-                        <div class="text-[10px] text-slate-400 mt-0.5">Penyambung Batang Silang</div>
+                        <div class="font-bold text-slate-800">{{ locale === 'en' ? 'L-Bracket Locking Clip' : 'Bracket L Pengunci' }}</div>
+                        <div class="text-[10px] text-slate-400 mt-0.5">{{ locale === 'en' ? 'Cross Channel Connector' : 'Penyambung Batang Silang' }}</div>
                       </td>
-                      <td class="py-3.5 text-slate-500 italic text-[11px]">Klip Sambungan Furing &amp; Hanger</td>
+                      <td class="py-3.5 text-slate-500 italic text-[11px]">{{ locale === 'en' ? 'Joint Clip for Furring & Hanger' : 'Klip Sambungan Furing & Hanger' }}</td>
                       <td class="py-3.5 text-right font-mono font-extrabold text-slate-900">{{ furingResults.jumlahBracketL }} Pcs</td>
                     </tr>
                     <tr>
                       <td class="py-3.5 pr-2">
-                        <div class="font-bold text-slate-800">Aksesoris Tie Rod</div>
-                        <div class="text-[10px] text-slate-400 mt-0.5">Pengatur Level Kerataan Plafon</div>
+                        <div class="font-bold text-slate-800">{{ locale === 'en' ? 'Tie Rod Accessories' : 'Aksesoris Tie Rod' }}</div>
+                        <div class="text-[10px] text-slate-400 mt-0.5">{{ locale === 'en' ? 'Ceiling Level Alignment Adjuster' : 'Pengatur Level Kerataan Plafon' }}</div>
                       </td>
-                      <td class="py-3.5 text-slate-500 italic text-[11px]">Batang Kawat Ulir Penggantung</td>
+                      <td class="py-3.5 text-slate-500 italic text-[11px]">{{ locale === 'en' ? 'Threaded Suspension Rods' : 'Batang Kawat Ulir Penggantung' }}</td>
                       <td class="py-3.5 text-right font-mono font-extrabold text-slate-900">{{ furingResults.jumlahTieRod }} Pcs</td>
                     </tr>
                   </tbody>
@@ -1763,13 +1812,13 @@ Mohon informasi ketersediaan material terdekat, harga distributor resmi KENCANA,
             <div class="relative z-10 max-w-2xl space-y-2">
               <div class="inline-flex items-center gap-2 bg-white/20 px-3 py-1 rounded-full text-xs font-bold tracking-wide">
                 <MessageCircle :size="14" />
-                <span>Konsultasi Teknis Tim MaxiCAD Kencana</span>
+                <span>{{ locale === 'en' ? 'Kencana MaxiCAD Technical Consultation' : 'Konsultasi Teknis Tim MaxiCAD Kencana' }}</span>
               </div>
               <h3 class="text-xl sm:text-2xl font-extrabold tracking-tight">
-                Dapatkan Penawaran Harga &amp; Analisis Struktur Resmi
+                {{ locale === 'en' ? 'Get Official Price Quotation & Structural Analysis' : 'Dapatkan Penawaran Harga & Analisis Struktur Resmi' }}
               </h3>
               <p class="text-xs sm:text-sm text-white/90 leading-relaxed">
-                Ingin kepastian gambar kerja CAD, sertifikat uji kekuatan angin/gempa, atau harga distributor terdekat di kota Anda? Kirim hasil estimasi ini langsung ke WhatsApp resmi Halo KENCANA.
+                {{ locale === 'en' ? 'Need certified CAD shop drawings, wind/earthquake structural testing, or authorized distributor pricing in your area? Send these estimation results directly to Halo KENCANA official WhatsApp.' : 'Ingin kepastian gambar kerja CAD, sertifikat uji kekuatan angin/gempa, atau harga distributor terdekat di kota Anda? Kirim hasil estimasi ini langsung ke WhatsApp resmi Halo KENCANA.' }}
               </p>
             </div>
 
@@ -1778,13 +1827,13 @@ Mohon informasi ketersediaan material terdekat, harga distributor resmi KENCANA,
                 <div class="space-y-1.5">
                   <label class="text-xs font-bold text-white flex items-center gap-1.5">
                     <User :size="14" />
-                    Nama Lengkap Anda <span class="text-red-300">*</span>
+                    {{ locale === 'en' ? 'Your Full Name' : 'Nama Lengkap Anda' }} <span class="text-red-300">*</span>
                   </label>
                   <input
                     v-model="clientName"
                     type="text"
                     required
-                    placeholder="Contoh: Bpk. Hendra Wijaya"
+                    :placeholder="locale === 'en' ? 'Example: John Doe' : 'Contoh: Bpk. Hendra Wijaya'"
                     class="w-full bg-white text-slate-900 rounded-lg px-3.5 py-2.5 text-sm font-semibold focus:ring-2 focus:ring-red-400 outline-none placeholder:text-slate-400"
                   />
                 </div>
@@ -1792,13 +1841,13 @@ Mohon informasi ketersediaan material terdekat, harga distributor resmi KENCANA,
                 <div class="space-y-1.5">
                   <label class="text-xs font-bold text-white flex items-center gap-1.5">
                     <Phone :size="14" />
-                    No. WhatsApp / Telepon <span class="text-red-300">*</span>
+                    {{ locale === 'en' ? 'WhatsApp / Phone Number' : 'No. WhatsApp / Telepon' }} <span class="text-red-300">*</span>
                   </label>
                   <input
                     v-model="clientPhone"
                     type="tel"
                     required
-                    placeholder="Contoh: 08123456789"
+                    :placeholder="locale === 'en' ? 'Example: 08123456789' : 'Contoh: 08123456789'"
                     class="w-full bg-white text-slate-900 rounded-lg px-3.5 py-2.5 text-sm font-semibold focus:ring-2 focus:ring-red-400 outline-none placeholder:text-slate-400"
                   />
                 </div>
@@ -1807,7 +1856,7 @@ Mohon informasi ketersediaan material terdekat, harga distributor resmi KENCANA,
               <div class="space-y-1.5">
                 <label class="text-xs font-bold text-white flex items-center gap-1.5">
                   <MapPin :size="14" />
-                  Dari mana Anda mengetahui KENCANA?
+                  {{ locale === 'en' ? 'How did you hear about KENCANA?' : 'Dari mana Anda mengetahui KENCANA?' }}
                 </label>
                 <select
                   v-model="clientSource"
@@ -1822,24 +1871,24 @@ Mohon informasi ketersediaan material terdekat, harga distributor resmi KENCANA,
               <!-- Billboard City Selection if Billboard picked -->
               <div v-if="clientSource === 'Billboard'" class="grid grid-cols-1 sm:grid-cols-2 gap-4 animate-fadeIn">
                 <div class="space-y-1.5">
-                  <label class="text-xs font-bold text-white">Lokasi Kota Billboard</label>
+                  <label class="text-xs font-bold text-white">{{ locale === 'en' ? 'Billboard City Location' : 'Lokasi Kota Billboard' }}</label>
                   <select
                     v-model="billboardCity"
                     class="w-full bg-white text-slate-900 rounded-lg px-3.5 py-2.5 text-sm font-semibold focus:ring-2 focus:ring-red-400 outline-none cursor-pointer"
                   >
-                    <option value="" disabled>Pilih Kota Lokasi Billboard</option>
+                    <option value="" disabled>{{ locale === 'en' ? 'Select Billboard City Location' : 'Pilih Kota Lokasi Billboard' }}</option>
                     <option v-for="city in billboardCities" :key="city" :value="city">
                       {{ city }}
                     </option>
                   </select>
                 </div>
 
-                <div v-if="billboardCity === 'Lainnya'" class="space-y-1.5">
-                  <label class="text-xs font-bold text-white">Sebutkan Kota Lainnya</label>
+                <div v-if="isOtherCity" class="space-y-1.5">
+                  <label class="text-xs font-bold text-white">{{ locale === 'en' ? 'Specify Other City' : 'Sebutkan Kota Lainnya' }}</label>
                   <input
                     v-model="billboardOtherCity"
                     type="text"
-                    placeholder="Nama kota..."
+                    :placeholder="locale === 'en' ? 'City name...' : 'Nama kota...'"
                     class="w-full bg-white text-slate-900 rounded-lg px-3.5 py-2.5 text-sm font-semibold focus:ring-2 focus:ring-red-400 outline-none"
                   />
                 </div>
@@ -1853,7 +1902,7 @@ Mohon informasi ketersediaan material terdekat, harga distributor resmi KENCANA,
 
               <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-1">
                 <p class="text-[11px] text-white/80 italic">
-                  *Pesan WhatsApp akan terisi otomatis dengan ringkasan kalkulasi dan tersimpan di akun Anda.
+                  {{ locale === 'en' ? '*WhatsApp message will be auto-filled with calculation summary and saved to your account.' : '*Pesan WhatsApp akan terisi otomatis dengan ringkasan kalkulasi dan tersimpan di akun Anda.' }}
                 </p>
 
                 <button
@@ -1862,7 +1911,7 @@ Mohon informasi ketersediaan material terdekat, harga distributor resmi KENCANA,
                   class="w-full sm:w-auto bg-emerald-500 hover:bg-emerald-600 disabled:opacity-60 text-white font-extrabold text-sm py-3 px-7 rounded-xl transition-all duration-200 shadow-lg hover:shadow-xl flex items-center justify-center gap-2 cursor-pointer active:scale-98"
                 >
                   <MessageCircle :size="18" />
-                  <span>{{ isSubmittingConsultation ? 'Menyimpan & Menghubungkan...' : 'Kirim Penawaran ke WhatsApp Halo KENCANA' }}</span>
+                  <span>{{ isSubmittingConsultation ? (locale === 'en' ? 'Saving & Connecting...' : 'Menyimpan & Menghubungkan...') : (locale === 'en' ? 'Send Quotation to Halo KENCANA WhatsApp' : 'Kirim Penawaran ke WhatsApp Halo KENCANA') }}</span>
                 </button>
               </div>
             </form>

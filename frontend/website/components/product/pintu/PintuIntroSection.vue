@@ -1,4 +1,7 @@
 <script setup lang="ts">
+import { computed } from 'vue'
+import { useI18n } from '~/composables/useI18n'
+
 export interface PintuShowcaseItem {
   id: string
   badge: string
@@ -7,6 +10,9 @@ export interface PintuShowcaseItem {
   image: string
   imageAlt?: string
 }
+
+const { locale } = useI18n()
+const isEn = computed(() => locale.value === 'en')
 
 withDefaults(
   defineProps<{
@@ -65,7 +71,7 @@ withDefaults(
         <!-- Section Header -->
         <div class="text-center max-w-xl mx-auto mb-8 sm:mb-12">
           <span class="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-slate-500 block mb-1">
-            Teknologi &amp; Detail Material
+            {{ isEn ? 'Technology & Material Details' : 'Teknologi & Detail Material' }}
           </span>
           <h3 class="text-lg sm:text-xl md:text-2xl font-extrabold text-slate-900 tracking-tight">
             {{ sectionTitle }}

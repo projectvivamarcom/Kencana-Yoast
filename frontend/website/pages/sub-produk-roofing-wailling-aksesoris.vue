@@ -3,6 +3,8 @@ import AksesorisHeroSection from '~/components/roofing-aksesoris/AksesorisHeroSe
 import AksesorisProductGrid from '~/components/roofing-aksesoris/AksesorisProductGrid.vue'
 import AksesorisExpandingCards from '~/components/roofing-aksesoris/AksesorisExpandingCards.vue'
 import AksesorisProjectBanner from '~/components/roofing-aksesoris/AksesorisProjectBanner.vue'
+import { useRoofingAksesorisProducts } from '~/composables/useRoofingAksesorisProducts'
+import { useI18n } from '~/composables/useI18n'
 
 definePageMeta({
   alias: [
@@ -12,25 +14,25 @@ definePageMeta({
   ]
 })
 
-const pageTitle = 'Sub Produk Roofing & Walling / Aksesoris - Kencana Ahlinya Baja Ringan'
-const pageDescription =
-  'Koleksi aksesoris atap dan dinding baja ringan KENCANA. Ragam pilihan nok penutup bubungan (Nok Cropping, Nok Genteng, Nok Bulat, Nok Standar Segitiga, Nok Lengkung, Nok SPC) serta Turbin Ventilator ramah lingkungan.'
+const { locale } = useI18n()
+const { seoData } = useRoofingAksesorisProducts()
 
 useHead({
-  title: pageTitle,
+  title: () => seoData.value.title,
 })
 
 useSeoMeta({
-  title: pageTitle,
-  description: pageDescription,
-  ogTitle: pageTitle,
-  ogDescription: pageDescription,
-  ogImage: '/assets/roofing-walling/aksesoris/nok-cropping.png',
+  title: () => seoData.value.title,
+  description: () => seoData.value.description,
+  ogTitle: () => seoData.value.title,
+  ogDescription: () => seoData.value.description,
+  ogImage: () => seoData.value.ogImage,
   ogType: 'article',
+  ogLocale: () => locale.value === 'en' ? 'en_US' : 'id_ID',
   twitterCard: 'summary_large_image',
-  twitterTitle: pageTitle,
-  twitterDescription: pageDescription,
-  twitterImage: '/assets/roofing-walling/aksesoris/nok-cropping.png'
+  twitterTitle: () => seoData.value.title,
+  twitterDescription: () => seoData.value.description,
+  twitterImage: () => seoData.value.ogImage
 })
 </script>
 
@@ -49,4 +51,3 @@ useSeoMeta({
     <AksesorisProjectBanner />
   </main>
 </template>
-

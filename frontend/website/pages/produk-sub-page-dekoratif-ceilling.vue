@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { computed } from 'vue'
 import { useCeilingProduct } from '~/composables/useCeilingProduct'
 import ProductHeroBanner from '~/components/product/ProductHeroBanner.vue'
 import ProductIntroSection from '~/components/product/ProductIntroSection.vue'
@@ -9,10 +10,14 @@ import ProductFeatures from '~/components/product/ProductFeatures.vue'
 import ProductAccessories from '~/components/product/ProductAccessories.vue'
 import ProductInstallationVideo from '~/components/product/ProductInstallationVideo.vue'
 import TechnicalDrawingModal from '~/components/product/TechnicalDrawingModal.vue'
+import { useI18n } from '~/composables/useI18n'
 
 definePageMeta({
   alias: ['/products/dekoratif-ceiling', '/detail-produk-dekoratif-ceilling']
 })
+
+const { locale } = useI18n()
+const isEn = computed(() => locale.value === 'en')
 
 const {
   productData,
@@ -27,18 +32,27 @@ const {
 } = useCeilingProduct()
 
 useHead({
-  title: 'Detail Produk Dekoratif / Ceilling 3D - Kencana Ahlinya Baja Ringan',
+  title: () => (isEn.value
+    ? 'Decorative Product Details / Ceiling 3D - Kencana Lightweight Steel Expert'
+    : 'Detail Produk Dekoratif / Ceilling 3D - Kencana Ahlinya Baja Ringan'),
   meta: [
     {
       name: 'description',
-      content:
-        'Produk / Dekoratif / Ceiling 3D. Solusi plafon inovatif dengan permukaan bergelombang yang menciptakan efek visual 3D yang modern dan elegan. Dibuat dari material berkualitas tinggi dengan finishing premium, KENCANA Ceiling adalah pilihan ideal bagi Anda yang menginginkan plafon dengan kesan modern.'
+      content: () => (isEn.value
+        ? 'Products / Decorative / Ceiling 3D. Innovative ceiling solution with a corrugated profile creating a modern and elegant 3D visual effect.'
+        : 'Produk / Dekoratif / Ceiling 3D. Solusi plafon inovatif dengan permukaan bergelombang yang menciptakan efek visual 3D yang modern dan elegan. Dibuat dari material berkualitas tinggi dengan finishing premium, KENCANA Ceiling adalah pilihan ideal bagi Anda yang menginginkan plafon dengan kesan modern.')
     },
-    { property: 'og:title', content: 'Detail Produk Dekoratif / Ceilling 3D - Kencana Ahlinya Baja Ringan' },
+    {
+      property: 'og:title',
+      content: () => (isEn.value
+        ? 'Decorative Product Details / Ceiling 3D - Kencana Lightweight Steel Expert'
+        : 'Detail Produk Dekoratif / Ceilling 3D - Kencana Ahlinya Baja Ringan')
+    },
     {
       property: 'og:description',
-      content:
-        'Solusi plafon inovatif dengan permukaan bergelombang yang menciptakan efek visual 3D yang modern dan elegan dari KENCANA.'
+      content: () => (isEn.value
+        ? 'Innovative ceiling solution with a corrugated profile creating a modern and elegant 3D visual effect from KENCANA.'
+        : 'Solusi plafon inovatif dengan permukaan bergelombang yang menciptakan efek visual 3D yang modern dan elegan dari KENCANA.')
     },
     { property: 'og:image', content: '/assets/img/ceil.png' },
     { property: 'og:type', content: 'product' }
@@ -111,11 +125,11 @@ useHead({
       />
     </main>
 
-  <!-- ========== PRE-FOOTER BANNER: MEMBANGUN NEGERI BERSAMA KENCANA ========== -->
+    <!-- ========== PRE-FOOTER BANNER: MEMBANGUN NEGERI BERSAMA KENCANA ========== -->
     <section class="w-full bg-[#C90000] overflow-hidden leading-none block">
       <img
         src="/assets/img/prefoot.png"
-        alt="Membangun Negeri Bersama KENCANA"
+        :alt="isEn ? 'Building the Nation with KENCANA' : 'Membangun Negeri Bersama KENCANA'"
         class="w-full h-auto object-cover block"
         loading="lazy"
       />
@@ -125,9 +139,8 @@ useHead({
     <TechnicalDrawingModal
       :is-open="isTechnicalDrawingOpen"
       :image-url="productData.technicalDrawingImage"
-      title="Gambar Teknis Spek Ceiling 3D PU — KENCANA"
+      :title="isEn ? '3D PU Ceiling Technical Drawing Specifications — KENCANA' : 'Gambar Teknis Spek Ceiling 3D PU — KENCANA'"
       @close="closeTechnicalDrawing"
     />
   </div>
 </template>
-

@@ -1,6 +1,9 @@
 <script setup lang="ts">
 import { computed, onMounted, watch, nextTick, unref } from 'vue'
 import { useRoute } from 'vue-router'
+import { useI18n } from '~/composables/useI18n'
+
+const { t, locale } = useI18n()
 
 const route = useRoute()
 const { getArticleBySlug, articles } = await useArticles()
@@ -49,13 +52,13 @@ const categories = [
 ]
 
 // Produk best seller
-const bestSellers = [
-  { code: 'GT', name: 'Genteng Tora-Tora', desc: 'Genteng Metal Anti Bocor & Elegan', isRed: true, link: '/products' },
-  { code: 'KC', name: 'Kanal C Truss SNI', desc: 'Profil Rangka Atap Kencana', isRed: false, link: '/products' },
-  { code: 'RG', name: 'Reng Asimetris Presisi', desc: 'Kuncian Reng Kokoh Anti Melintir', isRed: false, link: '/products' },
-  { code: 'KR', name: 'Atap KR 5 - 750 Spandek', desc: 'Profil 5 Gelombang Industri & Gudang', isRed: false, link: '/products' },
-  { code: 'ED', name: 'Ecodeck Decking', desc: 'Bondek Pengganti Bekisting Cor', isRed: false, link: '/products' }
-]
+const bestSellers = computed(() => [
+  { code: 'GT', name: 'Genteng Tora-Tora', desc: locale.value === 'en' ? 'Leak-Proof & Elegant Metal Tile' : 'Genteng Metal Anti Bocor & Elegan', isRed: true, link: '/products' },
+  { code: 'KC', name: 'Kanal C Truss SNI', desc: locale.value === 'en' ? 'Kencana Roof Truss Profile' : 'Profil Rangka Atap Kencana', isRed: false, link: '/products' },
+  { code: 'RG', name: 'Reng Asimetris Presisi', desc: locale.value === 'en' ? 'Precision Asymmetric Batten Lock' : 'Kuncian Reng Kokoh Anti Melintir', isRed: false, link: '/products' },
+  { code: 'KR', name: 'Atap KR 5 - 750 Spandek', desc: locale.value === 'en' ? '5-Rib Industrial & Warehouse Profile' : 'Profil 5 Gelombang Industri & Gudang', isRed: false, link: '/products' },
+  { code: 'ED', name: 'Ecodeck Decking', desc: locale.value === 'en' ? 'Permanent Concrete Formwork Deck' : 'Bondek Pengganti Bekisting Cor', isRed: false, link: '/products' }
+])
 
 // Mengubah konten artikel agar tag HTML dari WordPress dirender sempurna
 const formattedContent = computed(() => {
@@ -245,7 +248,7 @@ useHead({
 
         <!-- Meta Info Pill Rapi (Hanya Tanggal Publikasi) -->
         <div class="mt-6 inline-flex items-center gap-2 text-xs sm:text-sm text-white/90 bg-black/40 backdrop-blur-md px-5 py-2 rounded-full border border-white/15 shadow-sm">
-          <span>Dipublikasikan: <strong class="text-white">{{ currentArticle.date }}</strong></span>
+          <span>{{ locale === 'en' ? 'Published:' : 'Dipublikasikan:' }} <strong class="text-white">{{ currentArticle.date }}</strong></span>
         </div>
       </div>
     </section>
@@ -254,9 +257,9 @@ useHead({
     <main class="max-w-[1440px] mx-auto px-6 lg:px-12 py-12">
       <!-- Breadcrumb -->
       <nav class="flex items-center gap-2 text-xs sm:text-sm text-gray-500 mb-8 pb-4 border-b border-gray-200">
-        <NuxtLink to="/" class="hover:text-[#E3000F] transition">Home Page</NuxtLink>
+        <NuxtLink to="/" class="hover:text-[#E3000F] transition">{{ t('breadcrumb.home') }}</NuxtLink>
         <span class="text-gray-400">/</span>
-        <NuxtLink to="/articles" class="hover:text-[#E3000F] transition">Berita</NuxtLink>
+        <NuxtLink to="/articles" class="hover:text-[#E3000F] transition">{{ t('breadcrumb.news') }}</NuxtLink>
         <span class="text-gray-400">/</span>
         <span class="text-gray-900 font-semibold line-clamp-1">{{ currentArticle.title }}</span>
       </nav>
@@ -275,7 +278,7 @@ useHead({
             >
             <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent p-4 text-xs text-gray-200 flex justify-between items-center">
               <span>{{ currentArticle.title }}</span>
-              <span class="text-gray-300 font-mono text-[11px]">Dokumentasi Kencana</span>
+              <span class="text-gray-300 font-mono text-[11px]">{{ locale === 'en' ? 'Kencana Documentation' : 'Dokumentasi Kencana' }}</span>
             </div>
           </div>
 
@@ -301,7 +304,7 @@ useHead({
 
           <!-- KATEGORI POPULER -->
           <div class="mb-4">
-            <h3 class="text-2xl font-bold text-gray-900 mb-4 font-sans">Kategori Populer</h3>
+            <h3 class="text-2xl font-bold text-gray-900 mb-4 font-sans">{{ locale === 'en' ? 'Popular Categories' : 'Kategori Populer' }}</h3>
             <div class="flex flex-wrap gap-3">
               <NuxtLink 
                 v-for="cat in categories" 
@@ -324,9 +327,9 @@ useHead({
             <div class="flex items-center justify-between pb-3 border-b border-gray-100 mb-4">
               <h3 class="text-lg font-bold text-gray-900 font-sans flex items-center gap-2">
                 <span class="w-2.5 h-2.5 rounded-full bg-[#E3000F]"></span>
-                Artikel Terbaru Kami
+                {{ locale === 'en' ? 'Our Latest Articles' : 'Artikel Terbaru Kami' }}
               </h3>
-              <NuxtLink to="/articles" class="text-xs text-[#E3000F] font-semibold hover:underline">Lihat Semua</NuxtLink>
+              <NuxtLink to="/articles" class="text-xs text-[#E3000F] font-semibold hover:underline">{{ t('common.view_all') }}</NuxtLink>
             </div>
 
             <!-- List Items -->
@@ -352,7 +355,7 @@ useHead({
             <div class="flex items-center justify-between pb-3 border-b border-gray-100 mb-5">
               <h3 class="text-lg font-bold text-gray-900 font-sans flex items-center gap-2">
                 <span class="w-2.5 h-2.5 rounded-full bg-[#E3000F]"></span>
-                Produk Best Seller
+                {{ locale === 'en' ? 'Best Seller Products' : 'Produk Best Seller' }}
               </h3>
               <span class="text-xs bg-red-50 text-[#E3000F] px-2 py-1 rounded font-bold">SNI &amp; TKDN</span>
             </div>
@@ -383,11 +386,11 @@ useHead({
 
           <!-- WIDGET 3: 65+ CABANG DEPO INFO -->
           <div class="bg-gradient-to-br from-red-600 to-red-800 text-white p-6 rounded-2xl shadow-md">
-            <span class="inline-block px-2.5 py-1 bg-white/20 text-white rounded text-[11px] font-bold uppercase tracking-wider mb-3">Distribusi Nasional</span>
-            <h4 class="text-lg font-bold mb-2">Hadir dengan 65+ Cabang</h4>
-            <p class="text-xs text-red-100 leading-relaxed mb-4">Temukan depo toko baja ringan KENCANA terdekat di Jawa, Bali, Sumatera, Kalimantan, hingga Sulawesi.</p>
+            <span class="inline-block px-2.5 py-1 bg-white/20 text-white rounded text-[11px] font-bold uppercase tracking-wider mb-3">{{ locale === 'en' ? 'National Distribution' : 'Distribusi Nasional' }}</span>
+            <h4 class="text-lg font-bold mb-2">{{ locale === 'en' ? 'Available in 65+ Branches' : 'Hadir dengan 65+ Cabang' }}</h4>
+            <p class="text-xs text-red-100 leading-relaxed mb-4">{{ locale === 'en' ? 'Find the nearest KENCANA lightweight steel depot store across Java, Bali, Sumatra, Kalimantan, and Sulawesi.' : 'Temukan depo toko baja ringan KENCANA terdekat di Jawa, Bali, Sumatera, Kalimantan, hingga Sulawesi.' }}</p>
             <NuxtLink to="/branches" class="inline-flex items-center justify-center w-full py-2.5 px-4 bg-white text-[#E3000F] rounded-lg font-bold text-xs uppercase tracking-wider hover:bg-gray-100 transition shadow">
-              Cari Depo Terdekat
+              {{ locale === 'en' ? 'Find Nearest Depot' : 'Cari Depo Terdekat' }}
             </NuxtLink>
           </div>
 
@@ -399,11 +402,11 @@ useHead({
       <section class="mt-20 pt-12 border-t border-gray-200">
         <div class="flex items-center justify-between mb-8">
           <div>
-            <span class="text-xs font-bold text-[#E3000F] uppercase tracking-wider block mb-1">Edukasi &amp; Publikasi</span>
-            <h3 class="text-3xl font-bold text-gray-900 font-sans">Artikel Terkait</h3>
+            <span class="text-xs font-bold text-[#E3000F] uppercase tracking-wider block mb-1">{{ locale === 'en' ? 'Education & Publications' : 'Edukasi & Publikasi' }}</span>
+            <h3 class="text-3xl font-bold text-gray-900 font-sans">{{ locale === 'en' ? 'Related Articles' : 'Artikel Terkait' }}</h3>
           </div>
           <NuxtLink to="/articles" class="text-sm font-semibold text-[#E3000F] hover:underline flex items-center gap-1">
-            Lihat Semua Berita <span aria-hidden="true">→</span>
+            {{ locale === 'en' ? 'View All News' : 'Lihat Semua Berita' }} <span aria-hidden="true">→</span>
           </NuxtLink>
         </div>
 
@@ -426,7 +429,7 @@ useHead({
                 <svg class="w-8 h-8 stroke-[1.2] text-slate-300 mb-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="m2.25 15.75 5.159-5.159a2.25 2.25 0 0 1 3.182 0l5.159 5.159m-1.5-1.5 1.409-1.409a2.25 2.25 0 0 1 3.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 0 0 1.5-1.5V6a1.5 1.5 0 0 0-1.5-1.5H3.75A1.5 1.5 0 0 0 2.25 6v12a1.5 1.5 0 0 0 1.5 1.5Zm10.5-11.25h.008v.008h-.008V8.25Zm.375 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Z" />
                 </svg>
-                <span class="text-[10px] tracking-wider uppercase font-medium text-slate-400">Tidak ada gambar</span>
+                <span class="text-[10px] tracking-wider uppercase font-medium text-slate-400">{{ t('articles.no_image') }}</span>
               </div>
               <span class="absolute top-3 left-3 bg-[#494949] text-white text-xs font-semibold px-3 py-1 rounded">
                 {{ rel.category }}
@@ -441,7 +444,7 @@ useHead({
               </p>
               <div class="mt-auto pt-4 border-t border-gray-100 flex items-center justify-between text-xs text-gray-400">
                 <span>{{ rel.date }}</span>
-                <span class="text-[#E3000F] font-semibold">Baca Selengkapnya →</span>
+                <span class="text-[#E3000F] font-semibold">{{ t('articles.read_more') }} →</span>
               </div>
             </div>
           </NuxtLink>

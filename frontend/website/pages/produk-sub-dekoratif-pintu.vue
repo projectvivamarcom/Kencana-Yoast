@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { computed } from 'vue'
+import { useI18n } from '~/composables/useI18n'
 import { usePintuProduct } from '~/composables/usePintuProduct'
 import PintuHero from '~/components/product/pintu/PintuHero.vue'
 import ProductStickyNav from '~/components/product/ProductStickyNav.vue'
@@ -19,6 +21,9 @@ definePageMeta({
   ]
 })
 
+const { locale } = useI18n()
+const isEn = computed(() => locale.value === 'en')
+
 const {
   navSections,
   activeNavSection,
@@ -26,7 +31,6 @@ const {
   roomDoorModels,
   bathroomDoorModels,
   engineeringHighlights,
-  accessories,
   activeRoomModel,
   activeBathroomModel,
   activeDoorSwing,
@@ -47,21 +51,27 @@ const {
 } = usePintuProduct()
 
 useHead({
-  title: 'Produk Dekoratif Pintu Baja Ringan - Kencana Ahlinya Baja Ringan',
+  title: () => isEn.value
+    ? 'Decorative Lightweight Steel Door Products - Kencana Lightweight Steel Expert'
+    : 'Produk Dekoratif Pintu Baja Ringan - Kencana Ahlinya Baja Ringan',
   meta: [
     {
       name: 'description',
-      content:
-        'Produk Sub Dekoratif / Pintu KENCANA. Solusi pintu ruangan minimalis modern dan pintu kamar mandi tahan air 100% berbahan Baja Lapis Aluminium Seng (BjLAS) ZINIUM G550 SNI 4096:2007. Anti rayap, anti lapuk, modulus elastisitas 203 GPa, dan zero warping seumur hidup.'
+      content: () => isEn.value
+        ? 'Decorative Sub-Products / KENCANA Doors. Modern minimalist room doors and 100% waterproof bathroom doors made from Aluminium-Zinc Coated Steel (BjLAS) ZINIUM G550 SNI 4096:2007. Termite proof, rot proof, 203 GPa modulus of elasticity, and zero warping for a lifetime.'
+        : 'Produk Sub Dekoratif / Pintu KENCANA. Solusi pintu ruangan minimalis modern dan pintu kamar mandi tahan air 100% berbahan Baja Lapis Aluminium Seng (BjLAS) ZINIUM G550 SNI 4096:2007. Anti rayap, anti lapuk, modulus elastisitas 203 GPa, dan zero warping seumur hidup.'
     },
     {
       property: 'og:title',
-      content: 'Produk Dekoratif Pintu Baja Ringan - Kencana Ahlinya Baja Ringan'
+      content: () => isEn.value
+        ? 'Decorative Lightweight Steel Door Products - Kencana Lightweight Steel Expert'
+        : 'Produk Dekoratif Pintu Baja Ringan - Kencana Ahlinya Baja Ringan'
     },
     {
       property: 'og:description',
-      content:
-        'Inovasi pintu arsitektural berbahan baja ringan ZINIUM G550 SNI 4096:2007. Menghadirkan 12 model eksklusif Pintu Ruangan dan Pintu Kamar Mandi tahan air, anti rayap, dan berperedam suara dari KENCANA.'
+      content: () => isEn.value
+        ? 'Architectural door innovation made from lightweight steel ZINIUM G550 SNI 4096:2007. Featuring 12 exclusive models of Room Doors and Bathroom Doors, waterproof, termite-proof, and sound-damped by KENCANA.'
+        : 'Inovasi pintu arsitektural berbahan baja ringan ZINIUM G550 SNI 4096:2007. Menghadirkan 12 model eksklusif Pintu Ruangan dan Pintu Kamar Mandi tahan air, anti rayap, dan berperedam suara dari KENCANA.'
     },
     {
       property: 'og:image',
@@ -140,7 +150,7 @@ useHead({
     <section class="w-full bg-[#C90000] overflow-hidden leading-none block">
       <img
         src="/assets/img/prefoot.png"
-        alt="Membangun Negeri Bersama KENCANA"
+        :alt="isEn ? 'Building the Nation Together with KENCANA' : 'Membangun Negeri Bersama KENCANA'"
         class="w-full h-auto object-cover block"
         loading="lazy"
       />

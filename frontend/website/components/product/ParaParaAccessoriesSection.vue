@@ -1,5 +1,10 @@
 <script setup lang="ts">
+import { computed } from 'vue'
 import type { ParaParaAccessoryItem } from '~/composables/useParaParaProduct'
+import { useI18n } from '~/composables/useI18n'
+
+const { locale } = useI18n()
+const isEn = computed(() => locale.value === 'en')
 
 defineProps<{
   accessories: ParaParaAccessoryItem[]
@@ -13,13 +18,15 @@ defineProps<{
       <!-- Section Header matching Ceiling & Louvre -->
       <div class="text-center max-w-xl mx-auto space-y-2">
         <span class="text-[10px] sm:text-xs font-bold uppercase tracking-[0.15em] text-[#B3000B]">
-          Komponen Kompatibel
+          {{ isEn ? 'Compatible Components' : 'Komponen Kompatibel' }}
         </span>
         <h2 class="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
-          Aksesori &amp; Penunjang
+          {{ isEn ? 'Accessories & Support' : 'Aksesori & Penunjang' }}
         </h2>
         <p class="text-xs sm:text-sm text-slate-500 leading-relaxed">
-          Kelengkapan pendukung untuk pemasangan Para-Para KENCANA yang presisi, kokoh, dan tahan lama.
+          {{ isEn
+            ? 'Supporting components for precise, sturdy, and durable KENCANA Para-Para installation.'
+            : 'Kelengkapan pendukung untuk pemasangan Para-Para KENCANA yang presisi, kokoh, dan tahan lama.' }}
         </p>
       </div>
 
@@ -79,4 +86,3 @@ defineProps<{
     </div>
   </section>
 </template>
-

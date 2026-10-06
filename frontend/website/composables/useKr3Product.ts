@@ -47,7 +47,7 @@ export const useKr3Product = () => {
 
   // Parameter specifications (pure HTML table)
   const specDetails: RoofingSpecDetail[] = [
-    { label: 'Nama Produk', value: 'KR-3 (760)' },
+    { label: 'Nama Produk', value: 'KR 3760' },
     { label: 'Lebar Efektif', value: '760 mm' },
     { label: 'Tinggi Gelombang', value: '30 mm' },
     { label: 'Ketebalan', value: '0.30 - 0.50 mm' },
@@ -125,7 +125,7 @@ export const useKr3Product = () => {
   // Modular types list
   const typesList: RoofingTypeItem[] = [
     {
-      name: 'KR-3 (760)',
+      name: 'KR 3760',
       code: 'KR-3-760',
       lebarEfektif: '760 mm',
       tinggiGelombang: '30 mm (Deep Rib)',
@@ -207,7 +207,7 @@ export const useKr3Product = () => {
   ]
 
   const productData = {
-    title: 'KR-3 (760)',
+    title: 'KR 3760',
     category: 'Roofing & Walling',
     parentCategory: 'Produk',
     parentCategoryUrl: '/produk',

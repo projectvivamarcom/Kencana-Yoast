@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { computed } from 'vue'
 import { useParaParaProduct } from '~/composables/useParaParaProduct'
 import ProductHeroBanner from '~/components/product/ProductHeroBanner.vue'
 import ParaParaIntroSection from '~/components/product/ParaParaIntroSection.vue'
@@ -10,6 +11,7 @@ import ParaParaHangerSpecSection from '~/components/product/ParaParaHangerSpecSe
 import ParaParaAccessoriesSection from '~/components/product/ParaParaAccessoriesSection.vue'
 import ProductInstallationVideo from '~/components/product/ProductInstallationVideo.vue'
 import TechnicalDrawingModal from '~/components/product/TechnicalDrawingModal.vue'
+import { useI18n } from '~/composables/useI18n'
 
 definePageMeta({
   alias: [
@@ -18,6 +20,9 @@ definePageMeta({
     '/produk/dekoratif-para-para'
   ]
 })
+
+const { locale } = useI18n()
+const isEn = computed(() => locale.value === 'en')
 
 const {
   productData,
@@ -36,29 +41,40 @@ const {
   closeTechnicalDrawing
 } = useParaParaProduct()
 
-const paraParaSteps = [
+const paraParaSteps = computed(() => isEn.value ? [
+  'Measure and determine the elevation height of the louver ceiling frame',
+  'Install T-ROD M4 suspension rods and secure with precision M4 nuts',
+  'Assemble 0.75 mm interlocking modular ceiling hanger frames',
+  'Clip on Para-Para grille blades until tightly locked without visible screws'
+] : [
   'Ukur dan tentukan elevasi ketinggian rangka plafon kisi-kisi',
   'Pasang batang penggantung T-ROD M4 dan kunci dengan Mur M4 presisi',
   'Pasang rangka Hanger Plafon interlocking modular 0.75 mm',
   'Kaitkan bilah kisi-kisi Para-Para hingga terkunci rapat tanpa baut'
-]
+])
 
 useHead({
-  title: 'Detail Produk Dekoratif / Para-Para - Kencana Ahlinya Baja Ringan',
+  title: () => (isEn.value
+    ? 'Decorative Product Details / Para-Para - Kencana Lightweight Steel Expert'
+    : 'Detail Produk Dekoratif / Para-Para - Kencana Ahlinya Baja Ringan'),
   meta: [
     {
       name: 'description',
-      content:
-        'Produk / Dekoratif / Para-Para. Inovasi kisi-kisi baja ringan dekoratif untuk estetika, ventilasi, dan sirkulasi cahaya optimal. Berbahan ZINIUM G550 berstandar SNI.'
+      content: () => (isEn.value
+        ? 'Products / Decorative / Para-Para. Lightweight steel decorative louver innovation for optimal aesthetics, ventilation, and daylighting. Made of SNI-standard ZINIUM G550.'
+        : 'Produk / Dekoratif / Para-Para. Inovasi kisi-kisi baja ringan dekoratif untuk estetika, ventilasi, dan sirkulasi cahaya optimal. Berbahan ZINIUM G550 berstandar SNI.')
     },
     {
       property: 'og:title',
-      content: 'Detail Produk Dekoratif / Para-Para - Kencana Ahlinya Baja Ringan'
+      content: () => (isEn.value
+        ? 'Decorative Product Details / Para-Para - Kencana Lightweight Steel Expert'
+        : 'Detail Produk Dekoratif / Para-Para - Kencana Ahlinya Baja Ringan')
     },
     {
       property: 'og:description',
-      content:
-        'Inovasi kisi-kisi baja ringan dekoratif untuk estetika, ventilasi, dan sirkulasi cahaya optimal dari KENCANA.'
+      content: () => (isEn.value
+        ? 'Lightweight steel decorative louver innovation for optimal aesthetics, ventilation, and daylighting from KENCANA.'
+        : 'Inovasi kisi-kisi baja ringan dekoratif untuk estetika, ventilasi, dan sirkulasi cahaya optimal dari KENCANA.')
     },
     {
       property: 'og:image',
@@ -161,7 +177,7 @@ useHead({
     <section class="w-full bg-[#C90000] overflow-hidden leading-none block">
       <img
         src="/assets/img/prefoot.png"
-        alt="Membangun Negeri Bersama KENCANA"
+        :alt="isEn ? 'Building the Nation with KENCANA' : 'Membangun Negeri Bersama KENCANA'"
         class="w-full h-auto object-cover block"
         loading="lazy"
       />
@@ -171,9 +187,8 @@ useHead({
     <TechnicalDrawingModal
       :is-open="isTechnicalDrawingOpen"
       :image-url="productData.technicalDrawingImage"
-      title="Gambar Teknis Spesifikasi Para-Para Plafon KENCANA"
+      :title="isEn ? 'KENCANA Para-Para Ceiling Technical Drawing Specifications' : 'Gambar Teknis Spesifikasi Para-Para Plafon KENCANA'"
       @close="closeTechnicalDrawing"
     />
   </div>
 </template>
-

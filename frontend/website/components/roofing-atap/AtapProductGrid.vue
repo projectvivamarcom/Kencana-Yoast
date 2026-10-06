@@ -2,14 +2,16 @@
 import { ref, computed } from 'vue'
 import { Search, ArrowUpRight, X } from 'lucide-vue-next'
 import { useRoofingAtapProducts, type AtapCategory } from '~/composables/useRoofingAtapProducts'
+import { useI18n } from '~/composables/useI18n'
 
+const { locale } = useI18n()
 const { filterCategories, atapProducts } = useRoofingAtapProducts()
 
 const activeCategory = ref<AtapCategory>('all')
 const searchQuery = ref('')
 
 const filteredProducts = computed(() => {
-  return atapProducts.filter((product) => {
+  return atapProducts.value.filter((product) => {
     const matchesCategory =
       activeCategory.value === 'all' || product.category === activeCategory.value
 
@@ -58,15 +60,15 @@ const clearSearch = () => {
           <input
             v-model="searchQuery"
             type="text"
-            placeholder="Cari profil atap (e.g. KR5, Ecoclip)..."
+            :placeholder="locale === 'en' ? 'Search roof profiles (e.g. KR5, Ecoclip)...' : 'Cari profil atap (e.g. KR5, Ecoclip)...'"
             class="w-full pl-9 pr-8 py-2 text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-full focus:outline-none focus:ring-2 focus:ring-[#E31E24] focus:bg-white transition-all"
-            aria-label="Cari profil atap"
+            :aria-label="locale === 'en' ? 'Search roof profile' : 'Cari profil atap'"
           />
           <Search class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
           <button
             v-if="searchQuery"
             class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 cursor-pointer"
-            aria-label="Reset pencarian"
+            :aria-label="locale === 'en' ? 'Reset search' : 'Reset pencarian'"
             @click="clearSearch"
           >
             <X class="w-3.5 h-3.5" />
@@ -77,16 +79,16 @@ const clearSearch = () => {
       <!-- Result Counter -->
       <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
         <div>
-          Menampilkan <span class="font-bold text-slate-900">{{ filteredProducts.length }}</span> profil atap
-          <span v-if="activeCategory !== 'all'"> pada kategori <span class="font-bold text-[#E31E24]">{{ filterCategories.find(c => c.id === activeCategory)?.label }}</span></span>
-          <span v-if="searchQuery"> dengan kata kunci "<span class="font-bold text-slate-900">{{ searchQuery }}</span>"</span>
+          {{ locale === 'en' ? 'Showing' : 'Menampilkan' }} <span class="font-bold text-slate-900">{{ filteredProducts.length }}</span> {{ locale === 'en' ? 'roof profiles' : 'profil atap' }}
+          <span v-if="activeCategory !== 'all'"> {{ locale === 'en' ? 'in category' : 'pada kategori' }} <span class="font-bold text-[#E31E24]">{{ filterCategories.find(c => c.id === activeCategory)?.label }}</span></span>
+          <span v-if="searchQuery"> {{ locale === 'en' ? 'with keyword' : 'dengan kata kunci' }} "<span class="font-bold text-slate-900">{{ searchQuery }}</span>"</span>
         </div>
         <button
           v-if="activeCategory !== 'all' || searchQuery"
           class="text-[#E31E24] hover:underline font-semibold cursor-pointer"
           @click="activeCategory = 'all'; clearSearch()"
         >
-          Reset Filter
+          {{ locale === 'en' ? 'Reset Filters' : 'Reset Filter' }}
         </button>
       </div>
     </div>
@@ -99,15 +101,17 @@ const clearSearch = () => {
       <div class="w-12 h-12 rounded-full bg-slate-200 flex items-center justify-center mx-auto mb-3 text-slate-500">
         <Search class="w-6 h-6" />
       </div>
-      <h3 class="text-base font-bold text-slate-900 mb-1">Profil Atap Tidak Ditemukan</h3>
+      <h3 class="text-base font-bold text-slate-900 mb-1">
+        {{ locale === 'en' ? 'Roof Profile Not Found' : 'Profil Atap Tidak Ditemukan' }}
+      </h3>
       <p class="text-xs sm:text-sm text-slate-500 max-w-sm mx-auto mb-4">
-        Tidak ada produk atap yang sesuai dengan kata kunci atau filter yang Anda pilih. Silakan coba filter lainnya.
+        {{ locale === 'en' ? 'No roof products match your search keyword or selected filter. Please try another filter.' : 'Tidak ada produk atap yang sesuai dengan kata kunci atau filter yang Anda pilih. Silakan coba filter lainnya.' }}
       </p>
       <button
         class="px-4 py-2 bg-[#E31E24] text-white text-xs sm:text-sm font-semibold rounded-full hover:bg-red-700 transition-colors cursor-pointer"
         @click="activeCategory = 'all'; clearSearch()"
       >
-        Tampilkan Semua Profil
+        {{ locale === 'en' ? 'Show All Profiles' : 'Tampilkan Semua Profil' }}
       </button>
     </div>
 
@@ -130,19 +134,19 @@ const clearSearch = () => {
             class="w-auto h-auto max-w-[92%] max-h-[88%] object-contain drop-shadow-md transition-all duration-500 group-hover:scale-108 group-hover:-translate-y-1"
             loading="lazy"
           />
-            <!-- Top Action Icon -->
-            <div class="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/90 backdrop-blur-sm shadow-sm flex items-center justify-center text-slate-600 group-hover:bg-[#E31E24] group-hover:text-white transition-all duration-300">
-              <ArrowUpRight class="w-4 h-4" />
-            </div>
+          <!-- Top Action Icon -->
+          <div class="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/90 backdrop-blur-sm shadow-sm flex items-center justify-center text-slate-600 group-hover:bg-[#E31E24] group-hover:text-white transition-all duration-300">
+            <ArrowUpRight class="w-4 h-4" />
           </div>
+        </div>
 
-          <!-- Content Details -->
-          <div class="p-4 sm:p-5">
-            <h3 class="text-base sm:text-lg font-extrabold text-slate-900 group-hover:text-[#E31E24] transition-colors leading-snug">
-              {{ product.name }}
-            </h3>
-          </div>
-        </NuxtLink>
+        <!-- Content Details -->
+        <div class="p-4 sm:p-5">
+          <h3 class="text-base sm:text-lg font-extrabold text-slate-900 group-hover:text-[#E31E24] transition-colors leading-snug">
+            {{ product.name }}
+          </h3>
+        </div>
+      </NuxtLink>
     </div>
   </section>
 </template>

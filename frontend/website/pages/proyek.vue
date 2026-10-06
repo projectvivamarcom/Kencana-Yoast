@@ -3,7 +3,7 @@ import { ref, computed, onMounted, onUnmounted } from 'vue'
 import { Search, X, ChevronLeft, ChevronRight } from 'lucide-vue-next'
 import { useI18n } from '~/composables/useI18n'
 
-const { t } = useI18n()
+const { locale, t } = useI18n()
 
 useHead({
   title: computed(() => `${t('projects.title', {}, 'Proyek')} - Kencana Ahlinya Baja Ringan`),
@@ -18,6 +18,7 @@ useHead({
 interface Project {
   id: number
   name: string
+  nameEn: string
   category: 'Institusi' | 'Proyek Komersial' | 'Industri' | 'Residensial'
   image: string
 }
@@ -27,72 +28,84 @@ const projects: Project[] = [
   {
     id: 1,
     name: 'Sekolah',
+    nameEn: 'School',
     category: 'Institusi',
     image: '/images/proyek/Sekolah-Citra-Berkat-Citraland.png'
   },
   {
     id: 2,
     name: 'Stadion',
+    nameEn: 'Stadium',
     category: 'Proyek Komersial',
     image: '/images/proyek/Stadion-Segiri-Samarinda-1.png'
   },
   {
     id: 3,
     name: 'Ballroom Hotel',
+    nameEn: 'Hotel Ballroom',
     category: 'Proyek Komersial',
     image: '/images/proyek/Ballroom-Hotel-Grand-Whiz-Trawas-1.png'
   },
   {
     id: 4,
     name: 'Pos Paspampres',
+    nameEn: 'Presidential Security Post',
     category: 'Proyek Komersial',
     image: '/images/proyek/Pos-Paspampres-Hambalang-1.png'
   },
   {
     id: 5,
     name: 'Pergudangan',
+    nameEn: 'Warehousing',
     category: 'Industri',
     image: '/images/proyek/Pergudangan-Purwokerto-1.png'
   },
   {
     id: 6,
     name: 'Hangar Bandara',
+    nameEn: 'Airport Hangar',
     category: 'Industri',
     image: '/images/proyek/Hangar-Bandara-Doho-Kediri-1-1.png'
   },
   {
     id: 7,
     name: 'Pabrik Makanan',
+    nameEn: 'Food Factory',
     category: 'Industri',
     image: '/images/proyek/Pabrik-Garuda-Food-Bandung-1.png'
   },
   {
     id: 8,
     name: 'GM Alat Berat / Traktor',
+    nameEn: 'Heavy Equipment Facility',
     category: 'Industri',
     image: '/images/proyek/GM-Traktor-Balikpapan-1.png'
   },
   {
     id: 9,
     name: 'Pergudangan Pabrik',
+    nameEn: 'Factory Warehousing',
     category: 'Industri',
     image: '/images/proyek/Pergudangan-Manyar-Win-Gresik-1.png'
   },
   {
     id: 10,
     name: 'Pabrik Kue',
+    nameEn: 'Bakery Factory',
     category: 'Industri',
     image: '/images/proyek/Pabrik-Bakpia-Kukus-Semarang-1.png'
   },
   {
     id: 11,
     name: 'Kandang Ayam',
+    nameEn: 'Poultry Farm Building',
     category: 'Industri',
     image: '/images/proyek/Kandang-Ayam-Sukabumi-1.png'
   },
   {
     id: 12,
     name: 'Perumahan',
+    nameEn: 'Residential Housing',
     category: 'Residensial',
     image: '/images/proyek/DJI_0680.JPG.webp'
   }
@@ -300,7 +313,7 @@ onUnmounted(() => {
           <!-- Bottom Red Caption Bar (100% Matches Elementor .premium-gallery-caption) -->
           <div class="bg-[#D90000] text-center py-2.5 px-4 shadow-[0_0_10px_0_rgba(0,0,0,0.5)]">
             <span class="text-white text-xs font-bold uppercase tracking-wider block truncate">
-              {{ item.name }}
+              {{ locale === 'en' ? item.nameEn : item.name }}
             </span>
           </div>
         </div>
@@ -390,7 +403,7 @@ onUnmounted(() => {
                 {{ getCategoryLabel(activeLightbox.category) }}
               </span>
               <h3 class="text-white text-lg sm:text-xl font-bold mt-2">
-                {{ activeLightbox.name }}
+                {{ locale === 'en' ? activeLightbox.nameEn : activeLightbox.name }}
               </h3>
             </div>
           </div>

@@ -47,7 +47,7 @@ export const useKr9Product = () => {
 
   // Parameter specifications (pure HTML table)
   const specDetails: RoofingSpecDetail[] = [
-    { label: 'Nama Produk', value: 'KR-9 (680)' },
+    { label: 'Nama Produk', value: 'KR 9680' },
     { label: 'Lebar Efektif', value: '680 mm' },
     { label: 'Tinggi Gelombang', value: '25 mm' },
     { label: 'Ketebalan', value: '0.25 - 0.50 mm' },
@@ -122,10 +122,10 @@ export const useKr9Product = () => {
     }
   ]
 
-  // Modular types list (KR-9, KR-10, KR-12)
+  // Modular types list (KR 9680, KR 10760, KR 12930)
   const typesList: RoofingTypeItem[] = [
     {
-      name: 'KR-9 (680)',
+      name: 'KR 9680',
       code: 'KR-9-680',
       lebarEfektif: '680 mm',
       tinggiGelombang: '25 mm',
@@ -133,7 +133,7 @@ export const useKr9Product = () => {
         'Atap hunian perumahan, ruko, garasi carport, shelter fasilitas umum, dan kanopi minimalis modern.'
     },
     {
-      name: 'KR-10 (760)',
+      name: 'KR 10760',
       code: 'KR-10-760',
       lebarEfektif: '760 mm',
       tinggiGelombang: '20 mm',
@@ -141,7 +141,7 @@ export const useKr9Product = () => {
         'Bangunan bentangan lebar, gudang komersial, pabrik, dan perumahan sudut landai.'
     },
     {
-      name: 'KR-12 (930)',
+      name: 'KR 12930',
       code: 'KR-12-930',
       lebarEfektif: '930 mm',
       tinggiGelombang: '15 mm',
@@ -223,7 +223,7 @@ export const useKr9Product = () => {
   ]
 
   const productData = {
-    title: 'KR-9 (680)',
+    title: 'KR 9680',
     category: 'Roofing & Walling',
     parentCategory: 'Produk',
     parentCategoryUrl: '/produk',

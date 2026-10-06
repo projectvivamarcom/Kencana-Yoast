@@ -1,5 +1,8 @@
 <script setup lang="ts">
 import { ChevronRight } from 'lucide-vue-next'
+import { useI18n } from '~/composables/useI18n'
+
+const { locale } = useI18n()
 </script>
 
 <template>
@@ -10,7 +13,7 @@ import { ChevronRight } from 'lucide-vue-next'
       </NuxtLink>
       <ChevronRight class="w-3.5 h-3.5 text-slate-400 shrink-0" />
       <NuxtLink to="/produk" class="hover:text-[#E31E24] transition-colors">
-        Produk
+        {{ locale === 'en' ? 'Products' : 'Produk' }}
       </NuxtLink>
       <ChevronRight class="w-3.5 h-3.5 text-slate-400 shrink-0" />
       <NuxtLink to="/produk-roofing-wailling-2" class="hover:text-[#E31E24] transition-colors">
@@ -18,7 +21,7 @@ import { ChevronRight } from 'lucide-vue-next'
       </NuxtLink>
       <ChevronRight class="w-3.5 h-3.5 text-slate-400 shrink-0" />
       <span class="text-[#E31E24] font-bold" aria-current="page">
-        Aksesoris
+        {{ locale === 'en' ? 'Accessories' : 'Aksesoris' }}
       </span>
     </nav>
   </header>

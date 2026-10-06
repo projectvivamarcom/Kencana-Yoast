@@ -45,7 +45,7 @@
 
       <!-- Center (Mobile): judul singkat, navigasi halaman ada di bar bawah -->
       <div class="sm:hidden flex-1 min-w-0 text-center">
-        <span class="block truncate text-sm font-bold text-white">Katalog KENCANA</span>
+        <span class="block truncate text-sm font-bold text-white">{{ locale === 'en' ? 'KENCANA Catalog' : 'Katalog KENCANA' }}</span>
       </div>
 
       <!-- Center (Tablet & Desktop): Page Navigation & Zoom & View Mode Controls -->
@@ -56,7 +56,7 @@
           @click="prevPage" 
           :disabled="currentPage <= 1 || isLoading"
           class="p-2 rounded-xl text-slate-200 hover:text-white hover:bg-slate-800 disabled:opacity-30 disabled:hover:bg-transparent transition-all cursor-pointer"
-          title="Halaman Sebelumnya (Panah Kiri)"
+          :title="locale === 'en' ? 'Previous Page (Left Arrow)' : 'Halaman Sebelumnya (Panah Kiri)'"
         >
           <ChevronLeft class="w-4 h-4 sm:w-5 sm:h-5" />
         </button>
@@ -82,7 +82,7 @@
           @click="nextPage" 
           :disabled="currentPage >= totalPages || isLoading"
           class="p-2 rounded-xl text-slate-200 hover:text-white hover:bg-slate-800 disabled:opacity-30 disabled:hover:bg-transparent transition-all cursor-pointer"
-          title="Halaman Berikutnya (Panah Kanan)"
+          :title="locale === 'en' ? 'Next Page (Right Arrow)' : 'Halaman Berikutnya (Panah Kanan)'"
         >
           <ChevronRight class="w-4 h-4 sm:w-5 sm:h-5" />
         </button>
@@ -96,20 +96,20 @@
             @click="setViewMode('spread')"
             :class="viewMode === 'spread' ? 'bg-red-600 text-white font-bold shadow' : 'text-slate-400 hover:text-slate-200'"
             class="px-2.5 py-1 rounded-lg transition-all flex items-center space-x-1 cursor-pointer"
-            title="Mode Buku 3D Flip (Bisa Buka & Tarik Lembaran)"
+            :title="locale === 'en' ? '3D Flip Book Mode (Turn and drag pages)' : 'Mode Buku 3D Flip (Bisa Buka & Tarik Lembaran)'"
           >
             <BookOpen class="w-3.5 h-3.5" />
-            <span class="hidden lg:inline">Buku 3D Flip</span>
+            <span class="hidden lg:inline">{{ locale === 'en' ? '3D Flip Book' : 'Buku 3D Flip' }}</span>
           </button>
           <button 
             type="button" 
             @click="setViewMode('single')"
             :class="viewMode === 'single' ? 'bg-red-600 text-white font-bold shadow' : 'text-slate-400 hover:text-slate-200'"
             class="px-2.5 py-1 rounded-lg transition-all flex items-center space-x-1 cursor-pointer"
-            title="Mode 1 Halaman"
+            :title="locale === 'en' ? 'Single Page Mode' : 'Mode 1 Halaman'"
           >
             <FileText class="w-3.5 h-3.5" />
-            <span class="hidden lg:inline">1 Halaman</span>
+            <span class="hidden lg:inline">{{ locale === 'en' ? 'Single Page' : '1 Halaman' }}</span>
           </button>
         </div>
 
@@ -121,7 +121,7 @@
             type="button" 
             @click="zoomOut" 
             class="p-1 text-slate-400 hover:text-white transition-colors cursor-pointer"
-            title="Perkecil (-)"
+            :title="locale === 'en' ? 'Zoom Out (-)' : 'Perkecil (-)'"
           >
             <Minus class="w-3.5 h-3.5" />
           </button>
@@ -129,7 +129,7 @@
             type="button" 
             @click="resetZoom"
             class="px-1.5 font-bold text-slate-200 hover:text-red-400 transition-colors cursor-pointer"
-            title="Reset Ukuran Pas Layar"
+            :title="locale === 'en' ? 'Fit to Screen' : 'Reset Ukuran Pas Layar'"
           >
             {{ Math.round(zoomScale * 100) }}%
           </button>
@@ -137,7 +137,7 @@
             type="button" 
             @click="zoomIn" 
             class="p-1 text-slate-400 hover:text-white transition-colors cursor-pointer"
-            title="Perbesar (+)"
+            :title="locale === 'en' ? 'Zoom In (+)' : 'Perbesar (+)'"
           >
             <Plus class="w-3.5 h-3.5" />
           </button>
@@ -148,7 +148,7 @@
           type="button" 
           @click="rotateClockwise"
           class="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800 transition-colors hidden sm:block cursor-pointer"
-          title="Putar Dokumen 90 Derajat"
+          :title="locale === 'en' ? 'Rotate Document 90 Degrees' : 'Putar Dokumen 90 Derajat'"
         >
           <RotateCw class="w-4 h-4" />
         </button>
@@ -226,7 +226,7 @@
               class="px-2.5 sm:px-3 py-1.5 sm:py-1 rounded-lg transition-colors cursor-pointer flex items-center space-x-1.5"
             >
               <List class="w-3.5 h-3.5" />
-              <span>Daftar Isi</span>
+              <span>{{ locale === 'en' ? 'Table of Contents' : 'Daftar Isi' }}</span>
             </button>
             <button 
               type="button"
@@ -235,7 +235,7 @@
               class="px-2.5 sm:px-3 py-1.5 sm:py-1 rounded-lg transition-colors cursor-pointer flex items-center space-x-1.5"
             >
               <Grid class="w-3.5 h-3.5" />
-              <span>Lembar ({{ totalPages }})</span>
+              <span>{{ locale === 'en' ? 'Pages' : 'Lembar' }} ({{ totalPages }})</span>
             </button>
           </div>
 
@@ -243,8 +243,8 @@
             type="button" 
             @click="isSidebarOpen = false" 
             class="p-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 cursor-pointer"
-            title="Tutup Panel"
-            aria-label="Tutup panel"
+            :title="locale === 'en' ? 'Close Panel' : 'Tutup Panel'"
+            :aria-label="locale === 'en' ? 'Close panel' : 'Tutup panel'"
           >
             <X class="w-4 h-4" />
           </button>
@@ -253,7 +253,7 @@
         <!-- Sidebar Content: Tab 1 - Daftar Isi (Table of Contents) -->
         <div v-show="sidebarTab === 'toc'" class="flex-1 overflow-y-auto overscroll-contain p-3 space-y-1 divide-y divide-slate-800/40">
           <div class="pb-2 pt-1">
-            <p class="text-[11px] font-bold text-slate-400 uppercase tracking-wider px-2">Kategori Produk & Halaman</p>
+            <p class="text-[11px] font-bold text-slate-400 uppercase tracking-wider px-2">{{ locale === 'en' ? 'Product Categories & Pages' : 'Kategori Produk & Halaman' }}</p>
           </div>
 
           <button 
@@ -269,7 +269,7 @@
               <span class="truncate">{{ item.title }}</span>
             </div>
             <span class="px-2 py-0.5 rounded text-[10px] font-mono shrink-0" :class="currentPage === item.page ? 'bg-red-500 text-white font-bold' : 'bg-slate-800 text-slate-400'">
-              Hal. {{ item.page }}
+              {{ locale === 'en' ? 'p.' : 'Hal.' }} {{ item.page }}
             </span>
           </button>
         </div>
@@ -288,20 +288,20 @@
               <img 
                 :src="getPageUrl(p)" 
                 class="w-full h-full object-cover select-none pointer-events-none"
-                :alt="`Hal ${p}`"
+                :alt="locale === 'en' ? `Page ${p}` : `Hal ${p}`"
                 loading="lazy"
               />
             </div>
             <!-- Page Number Label -->
             <span class="mt-1.5 text-[11px] font-mono font-medium" :class="currentPage === p ? 'text-red-400 font-bold' : 'text-slate-400 group-hover:text-slate-200'">
-              Halaman {{ p }}
+              {{ locale === 'en' ? `Page ${p}` : `Halaman ${p}` }}
             </span>
           </div>
         </div>
 
         <!-- Sidebar Footer Action -->
         <div class="p-3 border-t border-slate-800 bg-slate-950/80 flex items-center justify-between text-xs text-slate-400">
-          <span>Katalog Kencana 2025/2026</span>
+          <span>{{ locale === 'en' ? 'Kencana Catalog 2025/2026' : 'Katalog Kencana 2025/2026' }}</span>
           <span class="text-red-400 font-bold">SNI & AZ100</span>
         </div>
       </aside>
@@ -345,7 +345,7 @@
                 <img 
                   :src="getPageUrl(p)" 
                   class="w-full h-full object-fill select-none pointer-events-none block bg-white" 
-                  :alt="`Katalog Halaman ${p}`"
+                  :alt="locale === 'en' ? `Catalog Page ${p}` : `Katalog Halaman ${p}`"
                   :loading="p <= 4 ? 'eager' : 'lazy'"
                 />
                 
@@ -360,9 +360,9 @@
           <!-- Bottom Book Hints & Controls -->
           <div class="mt-3 flex items-center space-x-2 text-xs text-slate-400 z-10">
             <span class="w-1.5 h-1.5 rounded-full bg-red-500"></span>
-            <span>Halaman {{ currentPage }} dari {{ totalPages }}</span>
+            <span>{{ locale === 'en' ? `Page ${currentPage} of ${totalPages}` : `Halaman ${currentPage} dari ${totalPages}` }}</span>
             <span class="text-slate-600">•</span>
-            <span class="text-slate-500 hidden sm:inline">Tarik sudut lembaran atau klik tepi buku untuk membalik halaman</span>
+            <span class="text-slate-500 hidden sm:inline">{{ locale === 'en' ? 'Drag page corner or click book edge to turn page' : 'Tarik sudut lembaran atau klik tepi buku untuk membalik halaman' }}</span>
           </div>
         </div>
 
@@ -378,7 +378,7 @@
             <img 
               :src="getPageUrl(currentPage)" 
               class="w-full h-full object-fill select-none block bg-white" 
-              :alt="`Halaman ${currentPage}`"
+              :alt="locale === 'en' ? `Page ${currentPage}` : `Halaman ${currentPage}`"
               draggable="false"
             />
 
@@ -388,28 +388,28 @@
 
             <!-- Left & Right Hover Buttons -->
             <button 
-              type="button"
+              type="button" 
               @click="prevPage"
               class="absolute left-0 top-0 bottom-0 w-12 sm:w-16 opacity-0 hover:opacity-100 bg-gradient-to-r from-black/40 to-transparent flex items-center justify-start pl-2 sm:pl-3 text-white transition-opacity cursor-pointer"
-              title="Halaman Sebelumnya"
-              aria-label="Halaman sebelumnya"
+              :title="locale === 'en' ? 'Previous Page' : 'Halaman Sebelumnya'"
+              :aria-label="locale === 'en' ? 'Previous page' : 'Halaman sebelumnya'"
             >
               <ChevronLeft class="w-8 h-8 drop-shadow" />
             </button>
             <button 
-              type="button"
+              type="button" 
               @click="nextPage"
               class="absolute right-0 top-0 bottom-0 w-12 sm:w-16 opacity-0 hover:opacity-100 bg-gradient-to-l from-black/40 to-transparent flex items-center justify-end pr-2 sm:pr-3 text-white transition-opacity cursor-pointer"
-              title="Halaman Berikutnya"
-              aria-label="Halaman berikutnya"
+              :title="locale === 'en' ? 'Next Page' : 'Halaman Berikutnya'"
+              :aria-label="locale === 'en' ? 'Next page' : 'Halaman berikutnya'"
             >
               <ChevronRight class="w-8 h-8 drop-shadow" />
             </button>
           </div>
 
           <div class="mt-3 text-xs text-slate-400 text-center">
-            Halaman {{ currentPage }} dari {{ totalPages }}
-            <span class="sm:hidden text-slate-600"> • geser untuk ganti halaman</span>
+            {{ locale === 'en' ? `Page ${currentPage} of ${totalPages}` : `Halaman ${currentPage} dari ${totalPages}` }}
+            <span class="sm:hidden text-slate-600"> • {{ locale === 'en' ? 'swipe to turn page' : 'geser untuk ganti halaman' }}</span>
           </div>
         </div>
 
@@ -422,8 +422,8 @@
         type="button" 
         @click="toggleSidebar" 
         class="p-2.5 text-slate-300 hover:text-white cursor-pointer"
-        title="Daftar Isi"
-        aria-label="Daftar isi"
+        :title="locale === 'en' ? 'Table of Contents' : 'Daftar Isi'"
+        :aria-label="locale === 'en' ? 'Table of contents' : 'Daftar isi'"
       >
         <List class="w-5 h-5" />
       </button>
@@ -434,7 +434,7 @@
           @click="prevPage" 
           :disabled="currentPage <= 1"
           class="p-2.5 text-slate-200 disabled:opacity-30 cursor-pointer"
-          aria-label="Halaman sebelumnya"
+          :aria-label="locale === 'en' ? 'Previous page' : 'Halaman sebelumnya'"
         >
           <ChevronLeft class="w-5 h-5" />
         </button>
@@ -448,7 +448,7 @@
           @click="nextPage" 
           :disabled="currentPage >= totalPages"
           class="p-2.5 text-slate-200 disabled:opacity-30 cursor-pointer"
-          aria-label="Halaman berikutnya"
+          :aria-label="locale === 'en' ? 'Next page' : 'Halaman berikutnya'"
         >
           <ChevronRight class="w-5 h-5" />
         </button>
@@ -459,8 +459,8 @@
           type="button" 
           @click="zoomOut" 
           class="p-2.5 text-slate-300 cursor-pointer"
-          title="Zoom Out"
-          aria-label="Perkecil"
+          :title="locale === 'en' ? 'Zoom Out' : 'Perkecil'"
+          :aria-label="locale === 'en' ? 'Zoom out' : 'Perkecil'"
         >
           <Minus class="w-4 h-4" />
         </button>
@@ -468,8 +468,8 @@
           type="button" 
           @click="zoomIn" 
           class="p-2.5 text-slate-300 cursor-pointer"
-          title="Zoom In"
-          aria-label="Perbesar"
+          :title="locale === 'en' ? 'Zoom In' : 'Perbesar'"
+          :aria-label="locale === 'en' ? 'Zoom in' : 'Perbesar'"
         >
           <Plus class="w-4 h-4" />
         </button>
@@ -488,8 +488,8 @@
             <Share2 class="w-6 h-6" />
           </div>
           <div class="space-y-1">
-            <h3 class="text-lg font-bold text-white">Bagikan Katalog Kencana</h3>
-            <p class="text-xs text-slate-400">Bagikan katalog produk resmi baja ringan dan genteng metal ke rekan Anda.</p>
+            <h3 class="text-lg font-bold text-white">{{ locale === 'en' ? 'Share Kencana Catalog' : 'Bagikan Katalog Kencana' }}</h3>
+            <p class="text-xs text-slate-400">{{ locale === 'en' ? 'Share the official lightweight steel and metal tile catalog with your colleagues.' : 'Bagikan katalog produk resmi baja ringan dan genteng metal ke rekan Anda.' }}</p>
           </div>
 
           <div class="space-y-2 pt-1">
@@ -499,7 +499,7 @@
               rel="noopener"
               class="w-full py-3 px-4 rounded-xl text-xs font-bold text-white bg-emerald-600 hover:bg-emerald-700 flex items-center justify-center space-x-2 transition-colors"
             >
-              <span>Bagikan via WhatsApp</span>
+              <span>{{ locale === 'en' ? 'Share via WhatsApp' : 'Bagikan via WhatsApp' }}</span>
             </a>
             <button 
               type="button"
@@ -508,7 +508,7 @@
             >
               <Check v-if="copiedLink" class="w-4 h-4 text-emerald-400" />
               <Copy v-else class="w-4 h-4 text-slate-400" />
-              <span>{{ copiedLink ? 'Tautan Berhasil Disalin!' : 'Salin Tautan Katalog' }}</span>
+              <span>{{ copiedLink ? (locale === 'en' ? 'Link Copied Successfully!' : 'Tautan Berhasil Disalin!') : (locale === 'en' ? 'Copy Catalog Link' : 'Salin Tautan Katalog') }}</span>
             </button>
           </div>
 
@@ -517,7 +517,7 @@
             @click="isShareModalOpen = false"
             class="text-xs text-slate-500 hover:text-slate-300 font-medium cursor-pointer"
           >
-            Tutup
+            {{ locale === 'en' ? 'Close' : 'Tutup' }}
           </button>
         </div>
       </div>
@@ -544,15 +544,32 @@ definePageMeta({
 })
 
 // PAGE HEAD SEO
-useHead({
-  title: 'Katalog Produk KENCANA | Ahlinya Baja Ringan & Genteng Metal SNI',
+useHead(() => ({
+  title: locale.value === 'en' 
+    ? 'Product Catalog KENCANA | Lightweight Steel & SNI Metal Tile Expert'
+    : 'Katalog Produk KENCANA | Ahlinya Baja Ringan & Genteng Metal SNI',
   meta: [
-    { name: 'description', content: 'Katalog resmi dan spesifikasi teknis lengkap produk baja ringan, genteng metal, rangka atap truss, spandek, plafon hollow, dan pintu PT Kencana Maju Bersama.' },
-    { property: 'og:title', content: 'Katalog Produk KENCANA - Ahlinya Baja Ringan SNI' },
-    { property: 'og:description', content: 'Lihat dan unduh katalog resmi produk Kencana Indonesia dengan efek buka buku interaktif.' },
+    { 
+      name: 'description', 
+      content: locale.value === 'en'
+        ? 'Official catalog and complete technical specifications for lightweight steel, metal tiles, truss, spandek, hollow ceiling, and doors by PT Kencana Maju Bersama.'
+        : 'Katalog resmi dan spesifikasi teknis lengkap produk baja ringan, genteng metal, rangka atap truss, spandek, plafon hollow, dan pintu PT Kencana Maju Bersama.' 
+    },
+    { 
+      property: 'og:title', 
+      content: locale.value === 'en'
+        ? 'Product Catalog KENCANA - Lightweight Steel Expert'
+        : 'Katalog Produk KENCANA - Ahlinya Baja Ringan SNI' 
+    },
+    { 
+      property: 'og:description', 
+      content: locale.value === 'en'
+        ? 'View and download the official Kencana Indonesia product catalog with interactive flipbook experience.'
+        : 'Lihat dan unduh katalog resmi produk Kencana Indonesia dengan efek buka buku interaktif.' 
+    },
     { property: 'og:image', content: '/images/kencana-logo.png' }
   ]
-})
+}))
 
 // STATE VARIABLES
 const pdfUrl = '/docs/KATALOG KENCANA 2026_compressed.pdf'
@@ -604,64 +621,71 @@ const whatsappHref = computed(
 )
 
 // TABLE OF CONTENTS (Authentically extracted from Katalog Kencana 2026 61 Halaman)
-const tableOfContents = [
-  { page: 1, title: 'Cover Katalog Kencana 2026' },
-  { page: 4, title: 'Sekilas Tentang PT Kencana Maju Bersama' },
-  { page: 6, title: 'Beralih ke Ketebalan & Lapisan Baja Ringan' },
-  { page: 7, title: 'Standar Nasional Indonesia (SNI) & Garansi' },
-  { page: 8, title: 'Jaringan Distribusi Kantor Cabang KENCANA' },
-  { page: 9, title: 'Kategori Penutup Atap' },
-  { page: 10, title: 'Atap Ecotrim 1060 & Econine 765' },
-  { page: 11, title: 'Atap Ecospan 750 & Ecospan 1000' },
-  { page: 12, title: 'Atap KR-5 (750) & KR-9 (680)' },
-  { page: 13, title: 'Atap Gelombang Bulat 800 & KR-12 (930)' },
-  { page: 14, title: 'Atap Trimlock 760 & Ecosnap 450 (Boltless)' },
-  { page: 15, title: 'Atap Ecoclip 690 & Ecoclip 1000 (Boltless)' },
-  { page: 16, title: 'Atap Lengkung (Lengkung Flora)' },
-  { page: 17, title: 'Atap Rocky (Finishing Pasir Batu Alam)' },
-  { page: 18, title: 'Atap uPVC (Single & Double Layer)' },
-  { page: 19, title: 'Atap Fiber (Fiber Lux Skylight Serat Kaca)' },
-  { page: 20, title: 'Roll on Site (ROS) & ROS Elevator' },
-  { page: 21, title: 'Genteng Metal (Klasik, Tora-Tora, Cakra)' },
-  { page: 22, title: 'Genteng Rocky (Klasik, Tora-Tora, Cakra)' },
-  { page: 23, title: 'Nok Lengkung, Nok SPC 450, Nok Cropping' },
-  { page: 24, title: 'Nok Standar Segitiga, Nok Bulat, Nok Genteng' },
-  { page: 25, title: 'Bubble Insulation (KI-01 BM, KI-01 BAC, KIA-1000 Lite)' },
-  { page: 26, title: 'Baut Pendukung (Baut SDS & Baut Waferhead)' },
-  { page: 27, title: 'Kategori Struktural Dek' },
-  { page: 28, title: 'Floordeck (Ecodeck 1000, Ecodeck NT 1000, KF 620)' },
-  { page: 29, title: 'Aksesori Dek (End Stop)' },
-  { page: 30, title: 'Wire Mesh (Tulangan Beton Cor U-50)' },
-  { page: 31, title: 'Kategori Rangka' },
-  { page: 32, title: 'Kanal C (C80, C75, C75 Klasik) & Reng Asimetris' },
-  { page: 34, title: 'Rangka Plafon (Hollow Plafon)' },
-  { page: 35, title: 'Rangka Plafon Furing System & Aksesoris' },
-  { page: 36, title: 'Aksesori Plafon (Shadow Line & Wall Angle)' },
-  { page: 37, title: 'Rangka Partisi (Metal Stud & U Runner)' },
-  { page: 38, title: 'Kanal Purlin (Kanalum AZ100 & CNP Hitam)' },
-  { page: 39, title: 'Pipa Hollow Galvanis' },
-  { page: 40, title: 'Besi Wide Flange (WF)' },
-  { page: 41, title: 'P.E.B. System Light' },
-  { page: 42, title: 'P.E.B. System Heavy' },
-  { page: 43, title: 'Kategori Penutup Plafon & Dinding' },
-  { page: 44, title: 'Ceiling 3D & Ceiling 3D PU' },
-  { page: 45, title: 'Para-Para & Para-Para Rocky' },
-  { page: 47, title: 'Kategori Support Greenhouse' },
-  { page: 48, title: 'Support Greenhouse (Spring Clip)' },
-  { page: 49, title: 'Kategori Pintu' },
-  { page: 50, title: 'Pintu Ruangan (Celeste, Fuerte, Calisto, Sentinel, Esencia, Cova)' },
-  { page: 51, title: 'Pintu Kamar Mandi (Brisa, Frosta, Fuerte, Serra, Velva)' },
-  { page: 52, title: 'Kategori Cladding' },
-  { page: 53, title: 'AirClad (Dinding Metal Ventilasi)' },
-  { page: 54, title: 'Kategori Ventilasi' },
-  { page: 55, title: 'Turbin Ventilator' },
-  { page: 56, title: 'Kategori Talang System' },
-  { page: 57, title: 'Talang System (Talang, End Cap, Elbow, Support, Hanger, Downpipe)' },
-  { page: 58, title: 'Kategori Louvre' },
-  { page: 59, title: 'Louvre (Sirkulasi Udara & Cahaya Alami)' },
-  { page: 60, title: 'Halo KENCANA & Konsultasi' },
-  { page: 61, title: 'Alamat Kantor Pusat, Cabang & Media Sosial' }
+const rawTableOfContents = [
+  { page: 1, titleId: 'Cover Katalog Kencana 2026', titleEn: 'Kencana Catalog Cover 2026' },
+  { page: 4, titleId: 'Sekilas Tentang PT Kencana Maju Bersama', titleEn: 'About PT Kencana Maju Bersama' },
+  { page: 6, titleId: 'Beralih ke Ketebalan & Lapisan Baja Ringan', titleEn: 'Understanding Thickness & Steel Coating' },
+  { page: 7, titleId: 'Standar Nasional Indonesia (SNI) & Garansi', titleEn: 'Indonesian National Standard (SNI) & Warranty' },
+  { page: 8, titleId: 'Jaringan Distribusi Kantor Cabang KENCANA', titleEn: 'Distribution Network & Branch Offices' },
+  { page: 9, titleId: 'Kategori Penutup Atap', titleEn: 'Roof Covering Category' },
+  { page: 10, titleId: 'Atap Ecotrim 1060 & Econine 765', titleEn: 'Ecotrim 1060 & Econine 765 Roofing' },
+  { page: 11, titleId: 'Atap Ecospan 750 & Ecospan 1000', titleEn: 'Ecospan 750 & Ecospan 1000 Roofing' },
+  { page: 12, titleId: 'Atap KR-5 (750) & KR-9 (680)', titleEn: 'KR-5 (750) & KR-9 (680) Roofing' },
+  { page: 13, titleId: 'Atap Gelombang Bulat 800 & KR-12 (930)', titleEn: 'Round Corrugated 800 & KR-12 (930) Roofing' },
+  { page: 14, titleId: 'Atap Trimlock 760 & Ecosnap 450 (Boltless)', titleEn: 'Trimlock 760 & Ecosnap 450 (Boltless) Roofing' },
+  { page: 15, titleId: 'Atap Ecoclip 690 & Ecoclip 1000 (Boltless)', titleEn: 'Ecoclip 690 & Ecoclip 1000 (Boltless) Roofing' },
+  { page: 16, titleId: 'Atap Lengkung (Lengkung Flora)', titleEn: 'Curved Roofing (Flora Curve)' },
+  { page: 17, titleId: 'Atap Rocky (Finishing Pasir Batu Alam)', titleEn: 'Rocky Roofing (Natural Stone Sandy Finish)' },
+  { page: 18, titleId: 'Atap uPVC (Single & Double Layer)', titleEn: 'uPVC Roofing (Single & Double Layer)' },
+  { page: 19, titleId: 'Atap Fiber (Fiber Lux Skylight Serat Kaca)', titleEn: 'Fiber Roofing (Fiber Lux Skylight)' },
+  { page: 20, titleId: 'Roll on Site (ROS) & ROS Elevator', titleEn: 'Roll on Site (ROS) & ROS Elevator' },
+  { page: 21, titleId: 'Genteng Metal (Klasik, Tora-Tora, Cakra)', titleEn: 'Metal Tile (Classic, Tora-Tora, Cakra)' },
+  { page: 22, titleId: 'Genteng Rocky (Klasik, Tora-Tora, Cakra)', titleEn: 'Rocky Metal Tile (Classic, Tora-Tora, Cakra)' },
+  { page: 23, titleId: 'Nok Lengkung, Nok SPC 450, Nok Cropping', titleEn: 'Curved Ridge, SPC 450 Ridge, Cropping Ridge' },
+  { page: 24, titleId: 'Nok Standar Segitiga, Nok Bulat, Nok Genteng', titleEn: 'Triangle Ridge, Round Ridge, Tile Ridge' },
+  { page: 25, titleId: 'Bubble Insulation (KI-01 BM, KI-01 BAC, KIA-1000 Lite)', titleEn: 'Bubble Insulation (KI-01 BM, KI-01 BAC, KIA-1000 Lite)' },
+  { page: 26, titleId: 'Baut Pendukung (Baut SDS & Baut Waferhead)', titleEn: 'Support Screws (SDS Screws & Waferhead Screws)' },
+  { page: 27, titleId: 'Kategori Struktural Dek', titleEn: 'Structural Deck Category' },
+  { page: 28, titleId: 'Floordeck (Ecodeck 1000, Ecodeck NT 1000, KF 620)', titleEn: 'Floordeck (Ecodeck 1000, Ecodeck NT 1000, KF 620)' },
+  { page: 29, titleId: 'Aksesori Dek (End Stop)', titleEn: 'Deck Accessories (End Stop)' },
+  { page: 30, titleId: 'Wire Mesh (Tulangan Beton Cor U-50)', titleEn: 'Wire Mesh (Cast Concrete Reinforcement U-50)' },
+  { page: 31, titleId: 'Kategori Rangka', titleEn: 'Truss & Framing Category' },
+  { page: 32, titleId: 'Kanal C (C80, C75, C75 Klasik) & Reng Asimetris', titleEn: 'C-Channel (C80, C75, C75 Classic) & Asymmetric Batten' },
+  { page: 34, titleId: 'Rangka Plafon (Hollow Plafon)', titleEn: 'Ceiling Framing (Ceiling Hollow)' },
+  { page: 35, titleId: 'Rangka Plafon Furing System & Aksesoris', titleEn: 'Ceiling Furring System & Accessories' },
+  { page: 36, titleId: 'Aksesori Plafon (Shadow Line & Wall Angle)', titleEn: 'Ceiling Accessories (Shadow Line & Wall Angle)' },
+  { page: 37, titleId: 'Rangka Partisi (Metal Stud & U Runner)', titleEn: 'Partition Framing (Metal Stud & U Runner)' },
+  { page: 38, titleId: 'Kanal Purlin (Kanalum AZ100 & CNP Hitam)', titleEn: 'Purlin Channel (Kanalum AZ100 & Black CNP)' },
+  { page: 39, titleId: 'Pipa Hollow Galvanis', titleEn: 'Galvanized Hollow Pipe' },
+  { page: 40, titleId: 'Besi Wide Flange (WF)', titleEn: 'Wide Flange (WF) Steel' },
+  { page: 41, titleId: 'P.E.B. System Light', titleEn: 'P.E.B. System Light' },
+  { page: 42, titleId: 'P.E.B. System Heavy', titleEn: 'P.E.B. System Heavy' },
+  { page: 43, titleId: 'Kategori Penutup Plafon & Dinding', titleEn: 'Ceiling & Wall Cladding Category' },
+  { page: 44, titleId: 'Ceiling 3D & Ceiling 3D PU', titleEn: 'Ceiling 3D & Ceiling 3D PU' },
+  { page: 45, titleId: 'Para-Para & Para-Para Rocky', titleEn: 'Para-Para & Para-Para Rocky' },
+  { page: 47, titleId: 'Kategori Support Greenhouse', titleEn: 'Greenhouse Support Category' },
+  { page: 48, titleId: 'Support Greenhouse (Spring Clip)', titleEn: 'Greenhouse Support (Spring Clip)' },
+  { page: 49, titleId: 'Kategori Pintu', titleEn: 'Doors Category' },
+  { page: 50, titleId: 'Pintu Ruangan (Celeste, Fuerte, Calisto, Sentinel, Esencia, Cova)', titleEn: 'Interior Doors (Celeste, Fuerte, Calisto, Sentinel, Esencia, Cova)' },
+  { page: 51, titleId: 'Pintu Kamar Mandi (Brisa, Frosta, Fuerte, Serra, Velva)', titleEn: 'Bathroom Doors (Brisa, Frosta, Fuerte, Serra, Velva)' },
+  { page: 52, titleId: 'Kategori Cladding', titleEn: 'Cladding Category' },
+  { page: 53, titleId: 'AirClad (Dinding Metal Ventilasi)', titleEn: 'AirClad (Ventilated Metal Wall)' },
+  { page: 54, titleId: 'Kategori Ventilasi', titleEn: 'Ventilation Category' },
+  { page: 55, titleId: 'Turbin Ventilator', titleEn: 'Turbine Ventilator' },
+  { page: 56, titleId: 'Kategori Talang System', titleEn: 'Gutter System Category' },
+  { page: 57, titleId: 'Talang System (Talang, End Cap, Elbow, Support, Hanger, Downpipe)', titleEn: 'Gutter System (Gutter, End Cap, Elbow, Support, Hanger, Downpipe)' },
+  { page: 58, titleId: 'Kategori Louvre', titleEn: 'Louvre Category' },
+  { page: 59, titleId: 'Louvre (Sirkulasi Udara & Cahaya Alami)', titleEn: 'Louvre (Natural Air Circulation & Daylight)' },
+  { page: 60, titleId: 'Halo KENCANA & Konsultasi', titleEn: 'Halo KENCANA & Consultation' },
+  { page: 61, titleId: 'Alamat Kantor Pusat, Cabang & Media Sosial', titleEn: 'Head Office, Branch Offices & Social Media' }
 ]
+
+const tableOfContents = computed(() => 
+  rawTableOfContents.map(item => ({
+    page: item.page,
+    title: locale.value === 'en' ? item.titleEn : item.titleId
+  }))
+)
 
 
 // SYNTHESIZED REALISTIC PAPER FLIP SOUND (Web Audio API)

@@ -37,14 +37,14 @@ const {
 } = useKr12Product()
 
 useHead({
-  title: 'Detail Produk Roofing & Walling / KR-12 (930) - Kencana Ahlinya Baja Ringan',
+  title: 'Detail Produk Roofing & Walling / KR 12930 - Kencana Ahlinya Baja Ringan',
   meta: [
     {
       name: 'description',
       content:
-        'Produk / Roofing & Walling / Atap / KR-12 (930). Atap baja ringan 12 gelombang ekstra lebar 930 mm untuk efisiensi pemasangan dan kapasitas aliran air optimal dari KENCANA.'
+        'Produk / Roofing & Walling / Atap / KR 12930. Atap baja ringan 12 gelombang ekstra lebar 930 mm untuk efisiensi pemasangan dan kapasitas aliran air optimal dari KENCANA.'
     },
-    { property: 'og:title', content: 'Detail Produk KR-12 (930) - Kencana Ahlinya Baja Ringan' },
+    { property: 'og:title', content: 'Detail Produk KR 12930 - Kencana Ahlinya Baja Ringan' },
     {
       property: 'og:description',
       content:
@@ -146,11 +146,11 @@ useHead({
       />
     </section>
 
-    <!-- 7. Lightbox Modal: Gambar Teknis Spek KR12 Blueprint -->
+    <!-- 7. Lightbox Modal: Gambar Teknis Spek KR 12930 Blueprint -->
     <TechnicalDrawingModal
       :is-open="isTechnicalDrawingOpen"
       :image-url="productData.technicalDrawingImage"
-      title="Gambar Teknis Spek KR-12 (930) — KENCANA"
+      title="Gambar Teknis Spek KR 12930 — KENCANA"
       @close="closeTechnicalDrawing"
     />
   </div>

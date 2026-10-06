@@ -29,53 +29,66 @@ interface TrophyItem {
 }
 
 // Data Penghargaan Produk dengan detail lengkap untuk Lightbox Modal
-const trophies: TrophyItem[] = [
-  {
-    id: 1,
-    image: '/assets/img/piala-1.png',
-    title: 'Best Choice Brand',
-    subtitle: 'Light Steel Construction Systems',
-    year: '2023 - 2024',
-    organizer: 'Property & Construction Indonesia',
-    desc: 'Penghargaan bergengsi sebagai merek pilihan terbaik untuk sistem konstruksi baja ringan dengan ketahanan dan kepresisian SNI teruji.'
-  },
-  {
-    id: 2,
-    image: '/assets/img/piala-2.png',
-    title: 'Anugrah Ekonomi Hijau Inovasi',
-    subtitle: 'Produk Baja Ringan Ramah Lingkungan',
-    year: '2024',
-    organizer: 'Kementerian Lingkungan Hidup & Kehutanan RI',
-    desc: 'Apresiasi inovasi material ramah lingkungan dan proses produksi manufaktur baja ringan hemat energi serta berkelanjutan.'
-  },
-  {
-    id: 3,
-    image: '/assets/img/piala-3.png',
-    title: 'Perusahaan Peduli',
-    subtitle: 'Pembangunan Berkelanjutan',
-    year: '2023',
-    organizer: 'Indonesia Sustainable Development Forum',
-    desc: 'Pengakuan atas komitmen dan kontribusi nyata dalam percepatan pembangunan infrastruktur nasional yang tangguh di berbagai daerah.'
-  },
-  {
-    id: 4,
-    image: '/assets/img/piala-4.png',
-    title: 'Outstanding Contribution in',
-    subtitle: 'Economic Growth & Industry',
-    year: '2024',
-    organizer: 'National Business Excellence Awards',
-    desc: 'Penghargaan atas kontribusi signifikan terhadap pertumbuhan ekonomi nasional dan penyerapan tenaga kerja di sektor konstruksi.'
-  },
-  {
-    id: 5,
-    image: '/assets/img/piala-5.png',
-    title: 'Best Choice',
-    subtitle: 'Building Material Excellence',
-    year: '2024',
-    organizer: 'Indonesia Property Watch & Golden Property Awards',
-    desc: 'Pilihan utama para arsitek, kontraktor, dan pengembang properti terkemuka di seluruh pelosok Nusantara.'
-  }
-]
+const trophies = computed<TrophyItem[]>(() => {
+  const isEn = locale.value === 'en'
+  return [
+    {
+      id: 1,
+      image: '/assets/img/piala-1.png',
+      title: 'Best Choice Brand',
+      subtitle: 'Light Steel Construction Systems',
+      year: '2023 - 2024',
+      organizer: 'Property & Construction Indonesia',
+      desc: isEn
+        ? 'Prestigious award as the best brand choice for lightweight steel construction systems with proven SNI durability and precision.'
+        : 'Penghargaan bergengsi sebagai merek pilihan terbaik untuk sistem konstruksi baja ringan dengan ketahanan dan kepresisian SNI teruji.'
+    },
+    {
+      id: 2,
+      image: '/assets/img/piala-2.png',
+      title: isEn ? 'Green Economy Innovation Award' : 'Anugrah Ekonomi Hijau Inovasi',
+      subtitle: isEn ? 'Eco-Friendly Lightweight Steel Products' : 'Produk Baja Ringan Ramah Lingkungan',
+      year: '2024',
+      organizer: isEn ? 'Ministry of Environment and Forestry RI' : 'Kementerian Lingkungan Hidup & Kehutanan RI',
+      desc: isEn
+        ? 'Appreciation for environmentally friendly material innovations and energy-efficient sustainable lightweight steel manufacturing processes.'
+        : 'Apresiasi inovasi material ramah lingkungan dan proses produksi manufaktur baja ringan hemat energi serta berkelanjutan.'
+    },
+    {
+      id: 3,
+      image: '/assets/img/piala-3.png',
+      title: isEn ? 'Caring Corporate Award' : 'Perusahaan Peduli',
+      subtitle: isEn ? 'Sustainable Infrastructure Development' : 'Pembangunan Berkelanjutan',
+      year: '2023',
+      organizer: 'Indonesia Sustainable Development Forum',
+      desc: isEn
+        ? 'Recognition for tangible commitment and contribution to accelerating resilient national infrastructure development across various regions.'
+        : 'Pengakuan atas komitmen dan kontribusi nyata dalam percepatan pembangunan infrastruktur nasional yang tangguh di berbagai daerah.'
+    },
+    {
+      id: 4,
+      image: '/assets/img/piala-4.png',
+      title: 'Outstanding Contribution in',
+      subtitle: 'Economic Growth & Industry',
+      year: '2024',
+      organizer: 'National Business Excellence Awards',
+      desc: isEn
+        ? 'Award for significant contribution to national economic growth and job creation in the construction industry sector.'
+        : 'Penghargaan atas kontribusi signifikan terhadap pertumbuhan ekonomi nasional dan penyerapan tenaga kerja di sektor konstruksi.'
+    },
+    {
+      id: 5,
+      image: '/assets/img/piala-5.png',
+      title: 'Best Choice',
+      subtitle: 'Building Material Excellence',
+      year: '2024',
+      organizer: 'Indonesia Property Watch & Golden Property Awards',
+      desc: isEn
+        ? 'Top primary choice of leading architects, contractors, and property developers across the Indonesian archipelago.'
+        : 'Pilihan utama para arsitek, kontraktor, dan pengembang properti terkemuka di seluruh pelosok Nusantara.'
+    }
+  ]
+})
 
 // Lightbox Modal state
 const activeTrophy = ref<TrophyItem | null>(null)
@@ -90,16 +103,18 @@ const closeTrophyModal = () => {
 
 const prevTrophy = () => {
   if (!activeTrophy.value) return
-  const currentIndex = trophies.findIndex(t => t.id === activeTrophy.value?.id)
-  const prevIndex = (currentIndex - 1 + trophies.length) % trophies.length
-  activeTrophy.value = trophies[prevIndex]
+  const list = trophies.value
+  const currentIndex = list.findIndex(t => t.id === activeTrophy.value?.id)
+  const prevIndex = (currentIndex - 1 + list.length) % list.length
+  activeTrophy.value = list[prevIndex]
 }
 
 const nextTrophy = () => {
   if (!activeTrophy.value) return
-  const currentIndex = trophies.findIndex(t => t.id === activeTrophy.value?.id)
-  const nextIndex = (currentIndex + 1) % trophies.length
-  activeTrophy.value = trophies[nextIndex]
+  const list = trophies.value
+  const currentIndex = list.findIndex(t => t.id === activeTrophy.value?.id)
+  const nextIndex = (currentIndex + 1) % list.length
+  activeTrophy.value = list[nextIndex]
 }
 
 const handleKeydown = (e: KeyboardEvent) => {
@@ -118,13 +133,18 @@ onUnmounted(() => {
 })
 
 // Testimonial Data (#SobatKENCANA)
-const testimonial = {
-  quote: 'Saya sangat puas dengan kualitas baja ringan Kencana. Bahannya kuat, presisi, dan tahan lama.',
-  author: 'Arie Dwi Andhika',
-  role: 'Artis Indonesia',
-  image: '/images/general/arie-side.png',
-  quoteIcon: '/images/general/red-quote-transparent.png'
-}
+const testimonial = computed(() => {
+  const isEn = locale.value === 'en'
+  return {
+    quote: isEn
+      ? 'I am very satisfied with the quality of Kencana lightweight steel. The material is strong, precise, and durable.'
+      : 'Saya sangat puas dengan kualitas baja ringan Kencana. Bahannya kuat, presisi, dan tahan lama.',
+    author: 'Arie Dwi Andhika',
+    role: isEn ? 'Indonesian Actor / Public Figure' : 'Artis Indonesia',
+    image: '/images/general/arie-side.png',
+    quoteIcon: '/images/general/red-quote-transparent.png'
+  }
+})
 </script>
 
 <template>

@@ -1,8 +1,10 @@
 <script setup lang="ts">
+import { computed } from 'vue'
 import PintuClassicBreadcrumb from '~/components/product/pintu-classic/PintuClassicBreadcrumb.vue'
 import PintuClassicCategoryGrid from '~/components/product/pintu-classic/PintuClassicCategoryGrid.vue'
 import PintuClassicProjectBanner from '~/components/product/pintu-classic/PintuClassicProjectBanner.vue'
 import PintuClassicExpandingCards from '~/components/product/pintu-classic/PintuClassicExpandingCards.vue'
+import { useI18n } from '~/composables/useI18n'
 
 definePageMeta({
   alias: [
@@ -12,19 +14,27 @@ definePageMeta({
   ]
 })
 
+const { locale } = useI18n()
+const isEn = computed(() => locale.value === 'en')
+
 useHead({
-  title: 'Pintu - Kencana Ahlinya Baja Ringan',
+  title: () => (isEn.value ? 'Doors - Kencana Lightweight Steel Expert' : 'Pintu - Kencana Ahlinya Baja Ringan'),
   meta: [
     {
       name: 'description',
-      content:
-        'Produk / Dekoratif / Pintu. Pintu Ruangan dan Pintu Kamar Mandi KENCANA karya anak bangsa dengan estetika dan durabilitas tinggi.'
+      content: () => (isEn.value
+        ? 'Products / Decorative / Doors. KENCANA Room Doors and Bathroom Doors proudly crafted with high aesthetics and durability.'
+        : 'Produk / Dekoratif / Pintu. Pintu Ruangan dan Pintu Kamar Mandi KENCANA karya anak bangsa dengan estetika dan durabilitas tinggi.')
     },
-    { property: 'og:title', content: 'Pintu - Kencana Ahlinya Baja Ringan' },
+    {
+      property: 'og:title',
+      content: () => (isEn.value ? 'Doors - Kencana Lightweight Steel Expert' : 'Pintu - Kencana Ahlinya Baja Ringan')
+    },
     {
       property: 'og:description',
-      content:
-        'Pintu Ruangan dan Pintu Kamar Mandi KENCANA karya anak bangsa dengan estetika dan durabilitas tinggi.'
+      content: () => (isEn.value
+        ? 'KENCANA Room Doors and Bathroom Doors proudly crafted with high aesthetics and durability.'
+        : 'Pintu Ruangan dan Pintu Kamar Mandi KENCANA karya anak bangsa dengan estetika dan durabilitas tinggi.')
     },
     { property: 'og:image', content: '/assets/pintu/classic/card-pintu-ruangan-clean.png' },
     { property: 'og:type', content: 'product' }
@@ -50,7 +60,7 @@ useHead({
     <section class="w-full bg-[#C90000] overflow-hidden leading-none block">
       <img
         src="/assets/img/prefoot.png"
-        alt="Membangun Negeri Bersama KENCANA"
+        :alt="isEn ? 'Building the Nation with KENCANA' : 'Membangun Negeri Bersama KENCANA'"
         class="w-full h-auto object-cover block"
         loading="lazy"
       />

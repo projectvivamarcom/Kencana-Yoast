@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { ref, computed } from 'vue'
+import { useI18n } from '~/composables/useI18n'
 import { usePintuRuanganProduct } from '~/composables/usePintuRuanganProduct'
 import ProductHeroBanner from '~/components/product/ProductHeroBanner.vue'
 import PintuIntroSection from '~/components/product/pintu/PintuIntroSection.vue'
@@ -14,6 +15,9 @@ definePageMeta({
   alias: ['/detail-produk-dekoratif-pintu-ruangan/']
 })
 
+const { locale } = useI18n()
+const isEn = computed(() => locale.value === 'en')
+
 const {
   filterCategories,
   navSections,
@@ -23,8 +27,6 @@ const {
   colorSwatches,
   introCards,
   features,
-  accessoriesList,
-  installationSteps,
   isTechnicalDrawingOpen,
   activeNavSection,
   selectedModelId,
@@ -43,25 +45,31 @@ const handleSelectModelFromTypes = (modelId: string) => {
 }
 
 useHead({
-  title: 'Detail Produk Dekoratif / Pintu Ruangan - Kencana Ahlinya Baja Ringan',
+  title: () => isEn.value
+    ? 'Decorative Products / Room Doors - Kencana Lightweight Steel Expert'
+    : 'Detail Produk Dekoratif / Pintu Ruangan - Kencana Ahlinya Baja Ringan',
   meta: [
     {
       name: 'description',
-      content:
-        'Pintu Ruangan KENCANA hadir sebagai solusi inovatif berbahan baja ringan Zinium yang kuat, estetis, dan bebas rayap seumur hidup untuk kamar tidur dan berbagai jenis ruangan.'
+      content: () => isEn.value
+        ? 'KENCANA Room Doors provide innovative lightweight steel Zinium solutions, sturdy, aesthetic, and termite-proof for bedrooms and all types of spaces.'
+        : 'Pintu Ruangan KENCANA hadir sebagai solusi inovatif berbahan baja ringan Zinium yang kuat, estetis, dan bebas rayap seumur hidup untuk kamar tidur dan berbagai jenis ruangan.'
     },
     {
       property: 'og:title',
-      content: 'Detail Produk Dekoratif / Pintu Ruangan - Kencana Ahlinya Baja Ringan'
+      content: () => isEn.value
+        ? 'Decorative Products / Room Doors - Kencana Lightweight Steel Expert'
+        : 'Detail Produk Dekoratif / Pintu Ruangan - Kencana Ahlinya Baja Ringan'
     },
     {
       property: 'og:description',
-      content:
-        'Pintu Ruangan KENCANA hadir sebagai solusi inovatif berbahan baja ringan Zinium, kuat, estetis, dan bebas rayap untuk berbagai desain bangunan.'
+      content: () => isEn.value
+        ? 'KENCANA Room Doors provide innovative lightweight steel Zinium solutions, sturdy, aesthetic, and termite-proof for various building designs.'
+        : 'Pintu Ruangan KENCANA hadir sebagai solusi inovatif berbahan baja ringan Zinium, kuat, estetis, dan bebas rayap untuk berbagai desain bangunan.'
     },
     {
       property: 'og:image',
-      content: productData.heroBgImage
+      content: () => productData.value.heroBgImage
     },
     {
       property: 'og:type',
@@ -84,19 +92,19 @@ useHead({
     <!-- 2. Tagline, Description, Standing Sample & 2-Column Detail Cards matching Ceiling & Louvre -->
     <PintuIntroSection
       :standing-image="productData.illustrationImage"
-      standing-image-alt="Sampel Daun Pintu Ruangan KENCANA"
+      :standing-image-alt="isEn ? 'KENCANA Room Door Leaf Sample' : 'Sampel Daun Pintu Ruangan KENCANA'"
       badge-text="KENCANA Architectural Door Series"
       :tagline="productData.secondaryTagline"
       :description="productData.tagline"
-      section-title="Keunggulan Struktur Pintu Ruangan KENCANA"
+      :section-title="isEn ? 'Structural Excellence of KENCANA Room Doors' : 'Keunggulan Struktur Pintu Ruangan KENCANA'"
       :cards="introCards"
     />
 
     <!-- 3. Technical Banner: Tagline & Gambar Teknis Modal Button -->
     <PintuTechnicalBanner
       :banner-bg="productData.technicalBannerBg"
-      banner-text="Memberikan tampilan yang minimalis dan stylish untuk"
-      highlight-text="berbagai jenis ruangan."
+      :banner-text="isEn ? 'Delivering a minimalist and stylish aesthetic for' : 'Memberikan tampilan yang minimalis dan stylish untuk'"
+      :highlight-text="isEn ? 'all types of spaces.' : 'berbagai jenis ruangan.'"
       @open-technical-drawing="openTechnicalDrawing"
     />
 
@@ -134,8 +142,8 @@ useHead({
       <PintuTypesSection
         :door-models="doorModels"
         :categories="filterCategories"
-        title="Tipe &amp; Model Pintu Ruangan"
-        subtitle="Pilihan varian model pintu ruangan lengkap berbahan baja Zinium G550 dengan presisi dan estetika serat kayu alami."
+        :title="isEn ? 'Room Door Types & Models' : 'Tipe & Model Pintu Ruangan'"
+        :subtitle="isEn ? 'Complete range of room door models made from Zinium G550 steel with precision and natural wood grain aesthetics.' : 'Pilihan varian model pintu ruangan lengkap berbahan baja Zinium G550 dengan presisi dan estetika serat kayu alami.'"
         @select-model="handleSelectModelFromTypes"
         @open-technical-drawing="openTechnicalDrawing"
       />
@@ -145,7 +153,7 @@ useHead({
     <section class="w-full bg-[#C90000] overflow-hidden leading-none block">
       <img
         src="/assets/img/prefoot.png"
-        alt="Membangun Negeri Bersama KENCANA"
+        :alt="isEn ? 'Building the Nation Together with KENCANA' : 'Membangun Negeri Bersama KENCANA'"
         class="w-full h-auto object-cover block"
         loading="lazy"
       />
@@ -155,7 +163,7 @@ useHead({
     <TechnicalDrawingModal
       :is-open="isTechnicalDrawingOpen"
       :image-url="productData.technicalDrawingImage"
-      title="Gambar Teknis Spek Pintu Ruangan — KENCANA"
+      :title="isEn ? 'Technical Drawing & Specs: Room Doors — KENCANA' : 'Gambar Teknis Spek Pintu Ruangan — KENCANA'"
       @close="closeTechnicalDrawing"
     />
   </div>

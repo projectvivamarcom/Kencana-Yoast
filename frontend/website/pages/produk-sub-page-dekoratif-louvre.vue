@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { computed } from 'vue'
 import { useLouvreProduct } from '~/composables/useLouvreProduct'
 import ProductHeroBanner from '~/components/product/ProductHeroBanner.vue'
 import LouvreIntroSection from '~/components/product/LouvreIntroSection.vue'
@@ -8,10 +9,14 @@ import LouvreSpecifications from '~/components/product/LouvreSpecifications.vue'
 import LouvreFeatures from '~/components/product/LouvreFeatures.vue'
 import LouvreInstallationVideo from '~/components/product/LouvreInstallationVideo.vue'
 import TechnicalDrawingModal from '~/components/product/TechnicalDrawingModal.vue'
+import { useI18n } from '~/composables/useI18n'
 
 definePageMeta({
   alias: ['/products/dekoratif-louvre', '/detail-produk-dekoratif-louvre']
 })
+
+const { locale } = useI18n()
+const isEn = computed(() => locale.value === 'en')
 
 const {
   productData,
@@ -28,21 +33,27 @@ const {
 } = useLouvreProduct()
 
 useHead({
-  title: 'Detail Produk Dekoratif / Louvre - Kencana Ahlinya Baja Ringan',
+  title: () => (isEn.value
+    ? 'Decorative Product Details / Louvre - Kencana Lightweight Steel Expert'
+    : 'Detail Produk Dekoratif / Louvre - Kencana Ahlinya Baja Ringan'),
   meta: [
     {
       name: 'description',
-      content:
-        'Produk / Dekoratif / Louvre. Louvre KENCANA hadir sebagai solusi jendela berbahan baja ringan yang dirancang untuk mengatur cahaya alami, suhu, dan sirkulasi udara. Digunakan untuk penyaringan sederhana pada bangunan serta menambah nilai estetika.'
+      content: () => (isEn.value
+        ? 'Products / Decorative / Louvre. KENCANA Louvre provides lightweight steel architectural window grille solutions designed to regulate natural light, temperature, and ventilation.'
+        : 'Produk / Dekoratif / Louvre. Louvre KENCANA hadir sebagai solusi jendela berbahan baja ringan yang dirancang untuk mengatur cahaya alami, suhu, dan sirkulasi udara. Digunakan untuk penyaringan sederhana pada bangunan serta menambah nilai estetika.')
     },
     {
       property: 'og:title',
-      content: 'Detail Produk Dekoratif / Louvre - Kencana Ahlinya Baja Ringan'
+      content: () => (isEn.value
+        ? 'Decorative Product Details / Louvre - Kencana Lightweight Steel Expert'
+        : 'Detail Produk Dekoratif / Louvre - Kencana Ahlinya Baja Ringan')
     },
     {
       property: 'og:description',
-      content:
-        'Louvre KENCANA hadir sebagai solusi jendela berbahan baja ringan yang dirancang untuk mengatur cahaya alami, suhu, dan sirkulasi udara.'
+      content: () => (isEn.value
+        ? 'KENCANA Louvre provides lightweight steel architectural window grille solutions designed to regulate natural light, temperature, and ventilation.'
+        : 'Louvre KENCANA hadir sebagai solusi jendela berbahan baja ringan yang dirancang untuk mengatur cahaya alami, suhu, dan sirkulasi udara.')
     },
     {
       property: 'og:image',
@@ -125,7 +136,7 @@ useHead({
     <section class="w-full bg-[#C90000] overflow-hidden leading-none block">
       <img
         src="/assets/img/prefoot.png"
-        alt="Membangun Negeri Bersama KENCANA"
+        :alt="isEn ? 'Building the Nation with KENCANA' : 'Membangun Negeri Bersama KENCANA'"
         class="w-full h-auto object-cover block"
         loading="lazy"
       />
@@ -135,7 +146,7 @@ useHead({
     <TechnicalDrawingModal
       :is-open="isTechnicalDrawingOpen"
       :image-url="productData.technicalDrawingImage"
-      title="Gambar Teknis Spek Louvre — KENCANA"
+      :title="isEn ? 'Louvre Technical Drawing Blueprint — KENCANA' : 'Gambar Teknis Spek Louvre — KENCANA'"
       @close="closeTechnicalDrawing"
     />
   </div>

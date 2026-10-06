@@ -1,7 +1,11 @@
 <script setup lang="ts">
 import { ref, computed } from 'vue'
-import { Maximize2, ExternalLink, Check, ShieldCheck } from 'lucide-vue-next'
+import { ShieldCheck } from 'lucide-vue-next'
+import { useI18n } from '~/composables/useI18n'
 import type { DoorModel, PintuColorSwatchItem } from '~/types/pintu'
+
+const { locale } = useI18n()
+const isEn = computed(() => locale.value === 'en')
 
 const props = withDefaults(
   defineProps<{
@@ -16,9 +20,14 @@ const props = withDefaults(
   {
     materialTitle: 'Baja Zinium G550',
     sniTitle: '4096:2007',
-    characteristics: 'Pintu baja ringan anti rayap, tidak memuai, presisi & kokoh seumur hidup',
     swatches: () => []
   }
+)
+
+const defaultCharacteristics = computed(() =>
+  isEn.value
+    ? 'Lightweight steel door: termite-proof, zero expansion, precise & sturdy for a lifetime'
+    : 'Pintu baja ringan anti rayap, tidak memuai, presisi & kokoh seumur hidup'
 )
 
 const emit = defineEmits<{
@@ -39,11 +48,6 @@ const hoveredSwatch = ref<PintuColorSwatchItem | null>(null)
 const handleSelectModel = (id: string) => {
   activeModelId.value = id
   emit('selectModel', id)
-}
-
-const handleOpenDrawing = () => {
-  emit('open-technical-drawing', activeModelId.value)
-  emit('openTechnicalDrawing', activeModelId.value)
 }
 
 defineExpose({
@@ -78,8 +82,6 @@ defineExpose({
       <div
         class="relative w-full aspect-[4/5] sm:aspect-[4/3] lg:aspect-auto lg:h-[420px] rounded-2xl bg-gradient-to-b from-slate-50/80 via-white to-slate-50/60 flex flex-col items-center justify-between p-4 sm:p-5 border border-slate-200/90 shadow-xs"
       >
-
-
         <!-- Center: High-Res Transparent Door Visual -->
         <div class="relative w-full flex-1 flex items-center justify-center py-2">
           <!-- Background Ambient Glow -->
@@ -100,7 +102,7 @@ defineExpose({
         <!-- Bottom: Interactive Model Selector Pills -->
         <div class="w-full z-10 pt-2 border-t border-slate-200/70">
           <div class="text-[10px] sm:text-[11px] font-semibold text-slate-500 uppercase tracking-wider text-center mb-1.5">
-            Pilih Varian Model:
+            {{ isEn ? 'Select Model Variant:' : 'Pilih Varian Model:' }}
           </div>
           <div class="flex items-center justify-center gap-1.5 sm:gap-2 flex-wrap">
             <button
@@ -126,7 +128,7 @@ defineExpose({
         <!-- 1. Bahan -->
         <div v-if="materialTitle">
           <span class="text-[11px] sm:text-xs font-semibold text-slate-500 uppercase tracking-wider block mb-0.5">
-            Bahan Material
+            {{ isEn ? 'Material' : 'Bahan Material' }}
           </span>
           <h2 class="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight flex items-center gap-2">
             {{ materialTitle }}
@@ -137,7 +139,7 @@ defineExpose({
         <!-- 2. SNI Bahan -->
         <div v-if="sniTitle">
           <span class="text-[11px] sm:text-xs font-semibold text-slate-500 uppercase tracking-wider block mb-0.5">
-            Standar Mutu SNI
+            {{ isEn ? 'SNI Quality Standard' : 'Standar Mutu SNI' }}
           </span>
           <div class="text-xl sm:text-2xl font-bold font-geist text-slate-900 tracking-tight">
             {{ sniTitle }}
@@ -145,12 +147,12 @@ defineExpose({
         </div>
 
         <!-- 3. Karakteristik / Keunggulan Teknis -->
-        <div v-if="characteristics">
+        <div>
           <span class="text-[11px] sm:text-xs font-semibold text-slate-500 uppercase tracking-wider block mb-0.5">
-            Karakteristik Produk
+            {{ isEn ? 'Product Characteristics' : 'Karakteristik Produk' }}
           </span>
           <p class="text-xs sm:text-sm text-slate-600 leading-relaxed max-w-md">
-            {{ characteristics }}
+            {{ characteristics || defaultCharacteristics }}
           </p>
         </div>
 
@@ -158,7 +160,7 @@ defineExpose({
         <div v-if="swatches && swatches.length > 0" class="pt-1">
           <div class="flex items-center gap-2.5 sm:gap-3 flex-wrap">
             <span class="text-xs font-bold text-slate-700 shrink-0">
-              Varian Finishing
+              {{ isEn ? 'Finishing Variants' : 'Varian Finishing' }}
             </span>
 
             <!-- Rounded Pill Capsule holding circular swatches -->
@@ -179,7 +181,7 @@ defineExpose({
                       ? 'ring-2 ring-red-600 ring-offset-1 scale-110 shadow-sm border border-transparent'
                       : 'hover:scale-110 hover:shadow-xs border border-black/10'
                   ]"
-                  :aria-label="`Pilih finishing ${swatch.name}`"
+                  :aria-label="`${isEn ? 'Select finishing' : 'Pilih finishing'} ${swatch.name}`"
                 >
                   <img
                     :src="swatch.icon"
@@ -213,7 +215,7 @@ defineExpose({
           <!-- Color Footnote -->
           <div class="flex items-center justify-between mt-2 max-w-sm">
             <span class="text-[11px] text-slate-400 italic font-medium">
-              *Warna sesuai pemesanan
+              {{ isEn ? '*Colors by order' : '*Warna sesuai pemesanan' }}
             </span>
             <span class="text-[11px] font-semibold text-slate-700 truncate max-w-[180px]">
               {{ activeSwatch?.name }}
@@ -222,8 +224,6 @@ defineExpose({
         </div>
       </div>
     </div>
-
-    
   </section>
 </template>
 

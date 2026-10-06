@@ -47,7 +47,7 @@ export const useKr12Product = () => {
 
   // Parameter specifications (pure HTML table)
   const specDetails: RoofingSpecDetail[] = [
-    { label: 'Nama Produk', value: 'KR-12 (930)' },
+    { label: 'Nama Produk', value: 'KR 12930' },
     { label: 'Lebar Efektif', value: '930 mm' },
     { label: 'Tinggi Gelombang', value: '25 mm' },
     { label: 'Ketebalan', value: '0.25 - 0.50 mm' },
@@ -125,7 +125,7 @@ export const useKr12Product = () => {
   // Modular types list
   const typesList: RoofingTypeItem[] = [
     {
-      name: 'KR-12 (930)',
+      name: 'KR 12930',
       code: 'KR-12-930',
       lebarEfektif: '930 mm',
       tinggiGelombang: '25 mm',
@@ -207,7 +207,7 @@ export const useKr12Product = () => {
   ]
 
   const productData = {
-    title: 'KR-12 (930)',
+    title: 'KR 12930',
     category: 'Roofing & Walling',
     parentCategory: 'Produk',
     parentCategoryUrl: '/produk',

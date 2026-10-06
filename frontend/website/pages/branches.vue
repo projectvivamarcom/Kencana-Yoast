@@ -16,6 +16,9 @@ import {
   RotateCcw
 } from 'lucide-vue-next'
 import type { Branch } from '~/types'
+import { useI18n } from '~/composables/useI18n'
+
+const { t, locale } = useI18n()
 
 const {
   branches,
@@ -38,6 +41,28 @@ definePageMeta({
 
 const branchMapRef = ref<any>(null)
 const mapSectionRef = ref<HTMLElement | null>(null)
+
+// ========== REGION & TYPE TRANSLATIONS ==========
+const getRegionLabel = (region: string) => {
+  if (locale.value !== 'en') return region
+  switch (region) {
+    case 'Semua': return 'All'
+    case 'Sumatera': return 'Sumatra'
+    case 'Nusa Tenggara Barat': return 'West Nusa Tenggara'
+    default: return region
+  }
+}
+
+const getBranchTypeLabel = (type: string) => {
+  if (locale.value !== 'en') return type
+  switch (type) {
+    case 'Kantor Pusat': return 'Head Office'
+    case 'Cabang': return 'Branch Office'
+    case 'Depo': return 'Depot'
+    case 'Pabrik': return 'Factory'
+    default: return type
+  }
+}
 
 // ========== PAGINATION (MAX 5 ITEMS PER PAGE & MAX 5 PAGE BUTTONS) ==========
 const currentPage = ref(1)
@@ -100,14 +125,17 @@ const goToPage = (page: number) => {
 }
 
 useHead({
-  title: 'Distributor & Cabang Kencana - Jaringan Distribusi Seluruh Indonesia',
+  title: computed(() => t('branches.title')),
   meta: [
     { 
       name: 'description', 
-      content: 'Temukan 65 titik kantor cabang, pabrik, dan jaringan depo resmi PT Kencana Maju Bersama (KMB) di seluruh Indonesia. Hubungi dan kunjungi cabang Kencana terdekat.' 
+      content: computed(() => locale.value === 'en'
+        ? 'Discover official factories, branch offices, and depots of PT Kencana Maju Bersama (KMB) across Indonesia. Contact and visit the nearest Kencana branch.'
+        : 'Temukan kantor cabang, pabrik, dan jaringan depo resmi PT Kencana Maju Bersama (KMB) di seluruh Indonesia. Hubungi dan kunjungi cabang Kencana terdekat.'
+      )
     },
-    { property: 'og:title', content: 'Distributor & Cabang Kencana - Ahlinya Baja Ringan' },
-    { property: 'og:description', content: 'Jangkauan distribusi produk KENCANA di seluruh Indonesia. Cari cabang terdekat.' }
+    { property: 'og:title', content: computed(() => t('branches.title')) },
+    { property: 'og:description', content: computed(() => t('branches.subtitle')) }
   ]
 })
 
@@ -180,14 +208,17 @@ const resetAllFilters = () => {
     <div class="max-w-2xl text-white space-y-3">
       <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-600/90 text-white text-xs font-extrabold uppercase tracking-widest backdrop-blur-xs">
         <Globe2 class="w-3.5 h-3.5" />
-        <span>Jangkauan Distribusi Nasional</span>
+        <span>{{ t('branches.badge') }}</span>
       </div>
       <h1 class="text-3xl xs:text-4xl sm:text-5xl lg:text-[54px] font-normal text-white leading-[1.25] tracking-normal">
-        Distributor &amp; Cabang <br class="hidden sm:inline" />
+        {{ locale === 'en' ? 'Distributors & Branches' : 'Distributor & Cabang' }} <br class="hidden sm:inline" />
         <span class="text-red-500 font-normal">KENCANA</span> Indonesia
       </h1>
       <p class="text-xs xs:text-sm sm:text-base text-slate-200 font-medium leading-relaxed max-w-xl">
-        Temukan jaringan pabrik, kantor cabang, dan depo resmi PT Kencana Maju Bersama (KMB) yang tersebar di {{ branches.length }} titik strategis di seluruh wilayah Nusantara.
+        {{ locale === 'en'
+          ? `Discover our network of factories, branch offices, and official depots of PT Kencana Maju Bersama (KMB) strategically located in ${branches.length} points across Indonesia.`
+          : `Temukan jaringan pabrik, kantor cabang, dan depo resmi PT Kencana Maju Bersama (KMB) yang tersebar di ${branches.length} titik strategis di seluruh wilayah Nusantara.`
+        }}
       </p>
     </div>
   </div>
@@ -218,14 +249,14 @@ const resetAllFilters = () => {
           <input
             v-model="searchQuery"
             type="text"
-            placeholder="Cari cabang terdekat (contoh: Surabaya, Jakarta, Medan, Makassar, Gresik...)"
+            :placeholder="t('branches.search_placeholder')"
             class="w-full pl-11 sm:pl-13 pr-12 py-3.5 sm:py-4 rounded-xl sm:rounded-2xl border border-slate-200 bg-slate-50/70 text-slate-900 text-sm sm:text-base font-medium placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-kencana-red focus:border-transparent transition-all shadow-inner"
           />
           <button
             v-if="searchQuery"
             type="button"
             @click="searchQuery = ''"
-            title="Hapus pencarian"
+            :title="t('branches.clear_search')"
             class="absolute inset-y-0 right-0 pr-4 flex items-center text-slate-400 hover:text-slate-700"
           >
             <X class="w-5 h-5" />
@@ -236,10 +267,10 @@ const resetAllFilters = () => {
         <div class="space-y-2.5">
           <div class="flex items-center justify-between">
             <span class="text-xs font-bold uppercase tracking-wider text-slate-500">
-              Filter Berdasarkan Wilayah Pulau:
+              {{ t('branches.filter_region') }}
             </span>
             <span class="text-xs font-semibold text-slate-400">
-              {{ filteredBranches.length }} dari {{ branches.length }} cabang
+              {{ filteredBranches.length }} {{ t('branches.of_branches') }} {{ branches.length }} {{ locale === 'en' ? 'branches' : 'cabang' }}
             </span>
           </div>
 
@@ -256,7 +287,7 @@ const resetAllFilters = () => {
                   : 'bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 hover:border-slate-300'
               "
             >
-              <span>{{ region }}</span>
+              <span>{{ getRegionLabel(region) }}</span>
               <span 
                 class="px-1.5 py-0.2 rounded-full text-[11px] font-extrabold"
                 :class="selectedRegion === region ? 'bg-white/25 text-white' : 'bg-slate-100 text-slate-600'"
@@ -274,11 +305,11 @@ const resetAllFilters = () => {
           <div class="flex items-center gap-2">
             <div class="w-2.5 h-2.5 rounded-full bg-kencana-red animate-ping"></div>
             <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 tracking-tight">
-              Peta Sebaran Cabang Kencana
+              {{ t('branches.map_title') }}
             </h2>
           </div>
           <span class="text-xs font-medium text-slate-500 hidden sm:inline">
-            Klik pin marker untuk melihat informasi lengkap cabang
+            {{ t('branches.map_hint') }}
           </span>
         </div>
 
@@ -293,7 +324,7 @@ const resetAllFilters = () => {
           <template #fallback>
             <div class="w-full h-[400px] sm:h-[480px] lg:h-[540px] rounded-3xl bg-slate-200 animate-pulse flex flex-col items-center justify-center gap-3 border border-slate-300">
               <div class="w-9 h-9 border-3 border-kencana-red/30 border-t-kencana-red rounded-full animate-spin"></div>
-              <span class="text-xs font-bold text-slate-500">Memuat peta interaktif Leaflet...</span>
+              <span class="text-xs font-bold text-slate-500">{{ t('branches.loading_map') }}</span>
             </div>
           </template>
         </ClientOnly>
@@ -304,13 +335,13 @@ const resetAllFilters = () => {
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200/80 pb-4">
           <div>
             <h3 class="text-lg sm:text-xl font-bold text-slate-900">
-              Daftar Kantor Cabang &amp; Depo
+              {{ t('branches.list_title') }}
             </h3>
             <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
-              Menampilkan <span class="font-bold text-kencana-red">{{ startItem }} - {{ endItem }}</span> dari <span class="font-bold text-slate-900">{{ filteredBranches.length }}</span> cabang di wilayah 
-              <span class="font-bold text-slate-700">"{{ selectedRegion }}"</span>
-              <span v-if="searchQuery"> dengan kata kunci "{{ searchQuery }}"</span>
-              <span v-if="totalPages > 1" class="text-slate-400"> (Halaman {{ currentPage }} dari {{ totalPages }})</span>
+              {{ t('branches.showing_summary') }} <span class="font-bold text-kencana-red">{{ startItem }} - {{ endItem }}</span> {{ t('branches.of_branches') }} <span class="font-bold text-slate-900">{{ filteredBranches.length }}</span> {{ t('branches.in_region') }} 
+              <span class="font-bold text-slate-700">"{{ getRegionLabel(selectedRegion) }}"</span>
+              <span v-if="searchQuery"> {{ t('branches.with_keyword') }} "{{ searchQuery }}"</span>
+              <span v-if="totalPages > 1" class="text-slate-400"> ({{ t('branches.page_of').replace('{current}', String(currentPage)).replace('{total}', String(totalPages)) }})</span>
             </p>
           </div>
 
@@ -322,7 +353,7 @@ const resetAllFilters = () => {
             class="self-start sm:self-auto inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition-colors"
           >
             <RotateCcw class="w-3.5 h-3.5 text-slate-500" />
-            <span>Reset Semua Filter</span>
+            <span>{{ t('branches.reset_filter') }}</span>
           </button>
         </div>
 
@@ -335,9 +366,12 @@ const resetAllFilters = () => {
             <Search class="w-8 h-8" />
           </div>
           <div class="space-y-1">
-            <h4 class="text-base sm:text-lg font-bold text-slate-900">Cabang Tidak Ditemukan</h4>
+            <h4 class="text-base sm:text-lg font-bold text-slate-900">{{ t('branches.no_results') }}</h4>
             <p class="text-xs sm:text-sm text-slate-500 max-w-md mx-auto">
-              Tidak ada kantor cabang atau depo Kencana yang sesuai dengan kata kunci "{{ searchQuery }}". Silakan coba kata kunci kota atau wilayah lainnya.
+              {{ locale === 'en'
+                ? `No Kencana branch offices or depots matched "${searchQuery}". Please try another city or region keyword.`
+                : `Tidak ada kantor cabang atau depo Kencana yang sesuai dengan kata kunci "${searchQuery}". Silakan coba kata kunci kota atau wilayah lainnya.`
+              }}
             </p>
           </div>
           <button
@@ -346,7 +380,7 @@ const resetAllFilters = () => {
             class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-kencana-red text-white text-xs font-bold shadow-md hover:bg-red-700 transition-colors"
           >
             <RotateCcw class="w-4 h-4" />
-            <span>Tampilkan Semua Cabang</span>
+            <span>{{ t('branches.show_all') }}</span>
           </button>
         </div>
 
@@ -374,11 +408,11 @@ const resetAllFilters = () => {
                       : 'bg-slate-100 text-slate-700 border border-slate-200'
                   "
                 >
-                  {{ branch.type }}
+                  {{ getBranchTypeLabel(branch.type) }}
                 </span>
 
                 <span class="text-[11px] font-bold text-slate-400 bg-slate-50 px-2 py-0.5 rounded-md border border-slate-100">
-                  {{ branch.region }}
+                  {{ getRegionLabel(branch.region) }}
                 </span>
               </div>
 
@@ -397,7 +431,7 @@ const resetAllFilters = () => {
                 <div v-if="branch.city" class="flex items-center gap-2">
                   <Building2 class="w-4 h-4 text-slate-400 shrink-0" />
                   <span class="font-semibold text-slate-700">
-                    Kota {{ branch.city }}
+                    {{ t('branches.city_prefix') }} {{ branch.city }}
                     <span v-if="branch.postalCode && branch.postalCode !== '00000'" class="text-slate-400 font-normal">({{ branch.postalCode }})</span>
                   </span>
                 </div>
@@ -407,7 +441,7 @@ const resetAllFilters = () => {
                   <a 
                     :href="`tel:${branch.phone.replace(/[^0-9+]/g, '')}`" 
                     class="font-medium text-slate-700 hover:text-emerald-700 hover:underline"
-                    title="Hubungi nomor telepon ini"
+                    :title="t('branches.call')"
                   >
                     {{ branch.phone }}
                   </a>
@@ -422,10 +456,10 @@ const resetAllFilters = () => {
                 type="button"
                 @click="handleSelectBranchFromCard(branch)"
                 class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold text-slate-700 hover:text-kencana-red hover:bg-red-50 transition-colors"
-                title="Pusatkan peta ke cabang ini"
+                :title="t('branches.view_on_map')"
               >
                 <Navigation class="w-3.5 h-3.5 text-kencana-red" />
-                <span>Lihat di Peta</span>
+                <span>{{ t('branches.view_on_map') }}</span>
               </button>
 
               <!-- External Google Maps Link -->
@@ -435,7 +469,7 @@ const resetAllFilters = () => {
                 rel="noopener noreferrer"
                 class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-slate-900 !text-white text-white hover:bg-kencana-red text-xs font-bold transition-colors shadow-xs"
                 style="color: #ffffff !important;"
-                title="Buka petunjuk arah di Google Maps"
+                :title="t('branches.open_maps')"
               >
                 <span class="!text-white text-white" style="color: #ffffff !important;">Google Maps</span>
                 <ExternalLink class="w-3 h-3 !text-white text-white" style="color: #ffffff !important;" />
@@ -451,7 +485,7 @@ const resetAllFilters = () => {
         >
           <!-- Counter text -->
           <p class="text-xs text-slate-500 font-medium order-2 sm:order-1">
-            Menampilkan <span class="font-bold text-slate-900">{{ startItem }} - {{ endItem }}</span> dari <span class="font-bold text-slate-900">{{ filteredBranches.length }}</span> cabang
+            {{ t('branches.showing_summary') }} <span class="font-bold text-slate-900">{{ startItem }} - {{ endItem }}</span> {{ t('branches.of_branches') }} <span class="font-bold text-slate-900">{{ filteredBranches.length }}</span> {{ locale === 'en' ? 'branches' : 'cabang' }}
           </p>
 
           <!-- Buttons Group -->
@@ -462,7 +496,7 @@ const resetAllFilters = () => {
               type="button"
               @click="goToPage(1)"
               class="w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center rounded-xl bg-white border border-slate-200 text-slate-600 hover:text-kencana-red hover:border-red-300 text-xs font-bold transition-all active:scale-95 shadow-2xs"
-              title="Halaman Pertama"
+              :title="locale === 'en' ? 'First Page' : 'Halaman Pertama'"
             >
               <ChevronsLeft class="w-4 h-4" />
             </button>
@@ -473,7 +507,7 @@ const resetAllFilters = () => {
               @click="goToPage(currentPage - 1)"
               :disabled="currentPage === 1"
               class="w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center rounded-xl bg-white border border-slate-200 text-slate-600 hover:text-kencana-red hover:border-red-300 text-xs font-bold transition-all disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:text-slate-600 disabled:hover:border-slate-200 active:scale-95 shadow-2xs"
-              title="Halaman Sebelumnya"
+              :title="t('branches.page_prev')"
             >
               <ChevronLeft class="w-4 h-4" />
             </button>
@@ -500,7 +534,7 @@ const resetAllFilters = () => {
               @click="goToPage(currentPage + 1)"
               :disabled="currentPage === totalPages"
               class="w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center rounded-xl bg-white border border-slate-200 text-slate-600 hover:text-kencana-red hover:border-red-300 text-xs font-bold transition-all disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:text-slate-600 disabled:hover:border-slate-200 active:scale-95 shadow-2xs"
-              title="Halaman Berikutnya"
+              :title="t('branches.page_next')"
             >
               <ChevronRight class="w-4 h-4" />
             </button>
@@ -511,7 +545,7 @@ const resetAllFilters = () => {
               type="button"
               @click="goToPage(totalPages)"
               class="w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center rounded-xl bg-white border border-slate-200 text-slate-600 hover:text-kencana-red hover:border-red-300 text-xs font-bold transition-all active:scale-95 shadow-2xs"
-              title="Halaman Terakhir"
+              :title="locale === 'en' ? 'Last Page' : 'Halaman Terakhir'"
             >
               <ChevronsRight class="w-4 h-4" />
             </button>

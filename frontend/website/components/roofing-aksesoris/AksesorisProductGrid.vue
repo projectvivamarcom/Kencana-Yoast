@@ -1,24 +1,28 @@
 <script setup lang="ts">
 import { ref, computed } from 'vue'
-import { Search, X, ArrowUpRight } from 'lucide-vue-next'
+import { Search, ArrowUpRight, X } from 'lucide-vue-next'
 import { useRoofingAksesorisProducts, type AksesorisCategory } from '~/composables/useRoofingAksesorisProducts'
+import { useI18n } from '~/composables/useI18n'
 
+const { locale } = useI18n()
 const { filterCategories, aksesorisProducts } = useRoofingAksesorisProducts()
 
 const activeCategory = ref<AksesorisCategory>('all')
 const searchQuery = ref('')
 
 const filteredProducts = computed(() => {
-  return aksesorisProducts.filter((product) => {
-    const matchCategory = activeCategory.value === 'all' || product.category === activeCategory.value
-    const query = searchQuery.value.toLowerCase().trim()
-    const matchSearch =
-      !query ||
+  return aksesorisProducts.value.filter((product) => {
+    const matchesCategory =
+      activeCategory.value === 'all' || product.category === activeCategory.value
+
+    const query = searchQuery.value.trim().toLowerCase()
+    const matchesSearch =
+      query === '' ||
       product.name.toLowerCase().includes(query) ||
       product.description.toLowerCase().includes(query) ||
       product.specs.some(s => s.toLowerCase().includes(query))
 
-    return matchCategory && matchSearch
+    return matchesCategory && matchesSearch
   })
 })
 
@@ -28,23 +32,18 @@ const clearSearch = () => {
 </script>
 
 <template>
-  <section class="w-full max-w-[1300px] mx-auto px-4 sm:px-6 lg:px-8 pb-16 sm:pb-24">
-    <!-- Filter & Search Toolbar Container -->
-    <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/90 shadow-xs mb-8">
-      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-        <!-- Category Filter Tabs -->
-        <div
-          class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto pb-1 md:pb-0 scrollbar-none"
-          style="flex: 1 1 0%; min-width: 0;"
-          role="tablist"
-          aria-label="Filter kategori aksesoris roofing"
-        >
+  <section class="w-full max-w-[1300px] mx-auto px-4 sm:px-6 lg:px-8 pb-16 sm:pb-20">
+    <!-- Filter & Search Bar -->
+    <div class="bg-white rounded-2xl p-4 sm:p-6 shadow-sm border border-slate-200 mb-8 sm:mb-10">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <!-- Filter Tabs -->
+        <div class="flex flex-wrap items-center gap-2" style="flex: 1 1 0%; min-width: 0;" role="tablist">
           <button
             v-for="cat in filterCategories"
             :key="cat.id"
             role="tab"
             :aria-selected="activeCategory === cat.id"
-            class="px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all shrink-0 cursor-pointer"
+            class="px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all duration-200 cursor-pointer"
             :class="[
               activeCategory === cat.id
                 ? 'bg-kencana-red text-white shadow-xs'
@@ -61,15 +60,15 @@ const clearSearch = () => {
           <input
             v-model="searchQuery"
             type="text"
-            placeholder="Cari aksesoris (e.g. Nok, Turbin)..."
+            :placeholder="locale === 'en' ? 'Search accessories (e.g. Ridge, Turbine)...' : 'Cari aksesoris (e.g. Nok, Turbin)...'"
             class="w-full pl-9 pr-8 py-2 text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-full focus:outline-none focus:ring-2 focus:ring-kencana-red focus:bg-white transition-all"
-            aria-label="Cari produk aksesoris"
+            :aria-label="locale === 'en' ? 'Search accessory products' : 'Cari produk aksesoris'"
           />
           <Search class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
           <button
             v-if="searchQuery"
             class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 cursor-pointer"
-            aria-label="Reset pencarian"
+            :aria-label="locale === 'en' ? 'Reset search' : 'Reset pencarian'"
             @click="clearSearch"
           >
             <X class="w-3.5 h-3.5" />
@@ -80,16 +79,16 @@ const clearSearch = () => {
       <!-- Result Counter -->
       <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
         <div>
-          Menampilkan <span class="font-bold text-slate-900">{{ filteredProducts.length }}</span> model aksesoris
-          <span v-if="activeCategory !== 'all'"> pada kategori <span class="font-bold text-kencana-red">{{ filterCategories.find(c => c.id === activeCategory)?.label }}</span></span>
-          <span v-if="searchQuery"> dengan kata kunci "<span class="font-bold text-slate-900">{{ searchQuery }}</span>"</span>
+          {{ locale === 'en' ? 'Showing' : 'Menampilkan' }} <span class="font-bold text-slate-900">{{ filteredProducts.length }}</span> {{ locale === 'en' ? 'accessory models' : 'model aksesoris' }}
+          <span v-if="activeCategory !== 'all'"> {{ locale === 'en' ? 'in category' : 'pada kategori' }} <span class="font-bold text-kencana-red">{{ filterCategories.find(c => c.id === activeCategory)?.label }}</span></span>
+          <span v-if="searchQuery"> {{ locale === 'en' ? 'with keyword' : 'dengan kata kunci' }} "<span class="font-bold text-slate-900">{{ searchQuery }}</span>"</span>
         </div>
         <button
           v-if="activeCategory !== 'all' || searchQuery"
           class="text-kencana-red hover:underline font-semibold cursor-pointer"
           @click="activeCategory = 'all'; clearSearch()"
         >
-          Reset Filter
+          {{ locale === 'en' ? 'Reset Filters' : 'Reset Filter' }}
         </button>
       </div>
     </div>
@@ -102,22 +101,24 @@ const clearSearch = () => {
       <div class="w-12 h-12 rounded-full bg-slate-200 flex items-center justify-center mx-auto mb-3 text-slate-500">
         <Search class="w-6 h-6" />
       </div>
-      <h3 class="text-base font-bold text-slate-900 mb-1">Model Aksesoris Tidak Ditemukan</h3>
+      <h3 class="text-base font-bold text-slate-900 mb-1">
+        {{ locale === 'en' ? 'Accessory Model Not Found' : 'Model Aksesoris Tidak Ditemukan' }}
+      </h3>
       <p class="text-xs sm:text-sm text-slate-500 max-w-sm mx-auto mb-4">
-        Tidak ada produk aksesoris yang sesuai dengan kata kunci atau filter yang Anda pilih. Silakan coba kata kunci lainnya.
+        {{ locale === 'en' ? 'No accessory products match your search keyword or selected filter. Please try another keyword.' : 'Tidak ada produk aksesoris yang sesuai dengan kata kunci atau filter yang Anda pilih. Silakan coba kata kunci lainnya.' }}
       </p>
       <button
         class="px-4 py-2 bg-kencana-red text-white text-xs sm:text-sm font-semibold rounded-full hover:bg-red-700 transition-colors cursor-pointer"
         @click="activeCategory = 'all'; clearSearch()"
       >
-        Tampilkan Semua Aksesoris
+        {{ locale === 'en' ? 'Show All Accessories' : 'Tampilkan Semua Aksesoris' }}
       </button>
     </div>
 
-    <!-- Product Grid: 4 columns on large screens, 2 on tablet, 1 on mobile -->
+    <!-- Product Grid: 4 columns on large screens, 2 columns on tablet, 1 on mobile -->
     <div
       v-else
-      class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"
+      class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"
     >
       <NuxtLink
         v-for="product in filteredProducts"
@@ -134,14 +135,17 @@ const clearSearch = () => {
             loading="lazy"
           />
           <!-- Top Action Icon -->
-          <div class="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/90 backdrop-blur-sm shadow-sm flex items-center justify-center text-slate-600 group-hover:bg-[#E31E24] group-hover:text-white transition-all duration-300">
+          <div class="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/90 backdrop-blur-sm shadow-sm flex items-center justify-center text-slate-600 group-hover:bg-kencana-red group-hover:text-white transition-all duration-300">
             <ArrowUpRight class="w-4 h-4" />
           </div>
         </div>
 
         <!-- Content Details -->
         <div class="p-4 sm:p-5">
-          <h3 class="text-base sm:text-lg font-extrabold text-slate-900 group-hover:text-[#E31E24] transition-colors leading-snug">
+          <span class="inline-block text-[11px] font-bold text-kencana-red uppercase tracking-wider mb-1">
+            {{ product.modelTag }}
+          </span>
+          <h3 class="text-base sm:text-lg font-extrabold text-slate-900 group-hover:text-kencana-red transition-colors leading-snug">
             {{ product.name }}
           </h3>
         </div>
@@ -149,4 +153,3 @@ const clearSearch = () => {
     </div>
   </section>
 </template>
-

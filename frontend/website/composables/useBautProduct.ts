@@ -1,3 +1,6 @@
+import { computed } from 'vue'
+import { useI18n } from '~/composables/useI18n'
+
 export interface BautVariant {
   id: string
   name: string
@@ -26,148 +29,206 @@ export interface SpecItem {
 }
 
 export const useBautProduct = () => {
-  const productInfo = {
-    title: 'Baut',
-    category: 'PENDUKUNG',
-    parentCategory: 'Pendukung',
+  const { locale } = useI18n()
+  const isEn = computed(() => locale.value === 'en')
+
+  const productInfo = computed(() => ({
+    title: isEn.value ? 'Fasteners & Screws' : 'Baut',
+    category: isEn.value ? 'SUPPORTING' : 'PENDUKUNG',
+    parentCategory: isEn.value ? 'Supporting' : 'Pendukung',
     parentCategoryUrl: '/produk-pendukung',
-    subCategory: 'Baut',
+    subCategory: isEn.value ? 'Fasteners' : 'Baut',
     subCategoryUrl: '/products?cat=baut',
-    tagline: 'Self Drilling Screw & Waferhead Berdaya Cengkeram Tinggi',
-    description:
-      'KENCANA juga menyediakan baut SDS dan Waferhead dengan daya cengkeram kuat untuk mengikat material tipis tanpa merusak permukaan.',
+    tagline: isEn.value
+      ? 'High-Grip Self Drilling Screws & Waferhead Fasteners'
+      : 'Self Drilling Screw & Waferhead Berdaya Cengkeram Tinggi',
+    description: isEn.value
+      ? 'KENCANA provides high-grade SDS and Waferhead screws with powerful gripping force to bind thin sheets without damaging surfaces.'
+      : 'KENCANA juga menyediakan baut SDS dan Waferhead dengan daya cengkeram kuat untuk mengikat material tipis tanpa merusak permukaan.',
     heroBgImage: '/assets/pendukung/Group-48096834.jpg',
     horizontalProductImage: '/assets/pendukung/baut_showcase_hd_clean.png',
     productImage: '/assets/pendukung/baut_showcase_hd_clean.png',
     diagramImage: '/assets/pendukung/diagram_baut_hd.png',
     technicalBannerBg: '/assets/pendukung/Group-48096901-scaled.jpg',
-    technicalBannerText:
-      'Dirancang sedemikian rupa dengan lebar tidak sampai setengah meter, membuat atap ini mudah dipasang',
+    technicalBannerText: isEn.value
+      ? 'Precision engineered for maximum locking torque on lightweight steel framing and roofing'
+      : 'Didesain presisi untuk penguncian maksimal pada rangka baja ringan dan atap',
     model3dUrl: '/assets/pendukung/baut.glb',
     materialName: '',
     materialSub: '',
     sni: '',
     panjangMax: '13 – 75 mm',
     lapisanPelindung: 'Ruspert Coating / Class 3 Zinc Electroplate'
-  }
+  }))
 
-  const keyMetrics: KeyMetric[] = [
-    { label: 'Tipe Baut', value: 'SDS & Waferhead' },
-    { label: 'Ukuran Baut SDS', value: '10x16 s/d 12x75, 8x13' },
-    { label: 'Ukuran Baut Waferhead', value: '10x16 | 10x22 | 10x25' },
-    { label: 'Daya Cengkram', value: 'Luas, tanpa merusak permukaan' },
-  ]
+  const keyMetrics = computed<KeyMetric[]>(() => [
+    { label: isEn.value ? 'Fastener Type' : 'Tipe Baut', value: 'SDS & Waferhead' },
+    { label: isEn.value ? 'SDS Screw Sizes' : 'Ukuran Baut SDS', value: '10x16 s/d 12x75, 8x13' },
+    { label: isEn.value ? 'Waferhead Sizes' : 'Ukuran Baut Waferhead', value: '10x16 | 10x22 | 10x25' },
+    { label: isEn.value ? 'Gripping Power' : 'Daya Cengkram', value: isEn.value ? 'Broad grip without damaging surfaces' : 'Luas, tanpa merusak permukaan' },
+  ])
 
-  const coreSpecs: SpecItem[] = [
-    { label: 'Nama Produk', value: 'Baut SDS & Baut Waferhead' },
-    { label: 'Ukuran Baut SDS', value: '10 x 16 | 10 x 19 | 12 x 20 | 12 x 45 | 12 x 50 | 12 x 75 | 8 x 13' },
-    { label: 'Ukuran Baut Waferhead', value: '10 x 16 | 10 x 22 | 10 x 25' },
-    { label: 'Karakteristik', value: 'Berdaya cengkram luas, mengamankan material tipis tanpa merusak permukaan' },
-  ]
+  const coreSpecs = computed<SpecItem[]>(() => [
+    { label: isEn.value ? 'Product Name' : 'Nama Produk', value: isEn.value ? 'SDS & Waferhead Screws' : 'Baut SDS & Baut Waferhead' },
+    { label: isEn.value ? 'SDS Screw Sizes' : 'Ukuran Baut SDS', value: '10 x 16 | 10 x 19 | 12 x 20 | 12 x 45 | 12 x 50 | 12 x 75 | 8 x 13' },
+    { label: isEn.value ? 'Waferhead Sizes' : 'Ukuran Baut Waferhead', value: '10 x 16 | 10 x 22 | 10 x 25' },
+    { label: isEn.value ? 'Characteristics' : 'Karakteristik', value: isEn.value ? 'Broad gripping power, securing thin materials without surface damage' : 'Berdaya cengkram luas, mengamankan material tipis tanpa merusak permukaan' },
+  ])
 
-  const colorSwatches = [
-    { id: 'zinc-plated', name: 'Zinc Silver Plated', color: '#CBD5E1' },
-    { id: 'ruspert-grey', name: 'Ruspert Coating (Grey)', color: '#475569' }
-  ]
+  const colorSwatches = computed(() => [
+    { id: 'zinc-plated', name: isEn.value ? 'Zinc Silver Plated' : 'Zinc Silver Plated', color: '#CBD5E1' },
+    { id: 'ruspert-grey', name: isEn.value ? 'Ruspert Coating (Grey)' : 'Ruspert Coating (Grey)', color: '#475569' }
+  ])
 
-  const variants: BautVariant[] = [
+  const variants = computed<BautVariant[]>(() => [
     {
       id: 'sds-truss-hex',
-      name: 'Baut SDS Truss (Hex Head)',
+      name: isEn.value ? 'SDS Truss Screw (Hex Head)' : 'Baut SDS Truss (Hex Head)',
       type: 'Self Drilling Screw Hex Flange',
-      application: 'Kuda-kuda baja ringan (Truss), web, dan ikatan bracing struktural.',
+      application: isEn.value
+        ? 'Lightweight steel roof trusses, webs, and structural bracing connections.'
+        : 'Kuda-kuda baja ringan (Truss), web, dan ikatan bracing struktural.',
       sizes: ['#10 x 16 mm', '#10 x 19 mm', '#12 x 20 mm'],
       image: '/assets/pendukung/baut_sds_hex_hd.png',
-      description:
-        'Baut berkepala heksagonal dengan flens terintegrasi untuk memberikan torsi pengencangan maksimal menggunakan mesin bor dan magnetic socket adapter.'
+      description: isEn.value
+        ? 'Hexagonal head screw with integrated flange delivering maximal tightening torque via cordless drills and magnetic socket adapters.'
+        : 'Baut berkepala heksagonal dengan flens terintegrasi untuk memberikan torsi pengencangan maksimal menggunakan mesin bor dan magnetic socket adapter.'
     },
     {
       id: 'waferhead',
-      name: 'Baut Waferhead (Drywall & Partisi)',
+      name: isEn.value ? 'Waferhead Screw (Drywall & Partition)' : 'Baut Waferhead (Drywall & Partisi)',
       type: 'Wafer Head Self Drilling Screw',
-      application: 'Rangka partisi gypsum, kalsiboard, plafon hollow, dan lembaran tipis.',
+      application: isEn.value
+        ? 'Gypsum partition framing, calcium silicate boards, hollow ceiling grids, and thin sheets.'
+        : 'Rangka partisi gypsum, kalsiboard, plafon hollow, dan lembaran tipis.',
       sizes: ['#8 x 13 mm', '#8 x 16 mm', '#8 x 19 mm'],
       image: '/assets/pendukung/baut_waferhead_hd.png',
-      description:
-        'Memiliki kepala bulat ceper (low-profile) yang rata dengan permukaan bidang partisi gypsum atau kalsiboard sehingga memudahkan proses plamir dan finishing cat.'
+      description: isEn.value
+        ? 'Low-profile flat round head that sits flush with gypsum or board surfaces for smooth plastering and paint finishing.'
+        : 'Memiliki kepala bulat ceper (low-profile) yang rata dengan permukaan bidang partisi gypsum atau kalsiboard sehingga memudahkan proses plamir dan finishing cat.'
     },
     {
       id: 'sds-roofing-epdm',
-      name: 'Baut Roofing / Spandek + Karet EPDM',
+      name: isEn.value ? 'Roofing / Spandek Screw + EPDM Washer' : 'Baut Roofing / Spandek + Karet EPDM',
       type: 'Roofing Screw with Neoprene Washer',
-      application: 'Pemasangan genteng metal, seng gelombang, atap spandek, dan dinding cladding.',
+      application: isEn.value
+        ? 'Metal tile mounting, corrugated sheets, spandek roofing, and wall cladding.'
+        : 'Pemasangan genteng metal, seng gelombang, atap spandek, dan dinding cladding.',
       sizes: ['#12 x 25 mm', '#12 x 45 mm', '#12 x 50 mm', '#12 x 75 mm'],
       image: '/assets/pendukung/baut_roofing_epdm_hd.png',
-      description:
-        'Dilengkapi ring karet EPDM sintetis tahan panas dan ultraviolet untuk menyegel lubang sekrup secara sempurna, mencegah kebocoran air hujan pada atap gelombang.'
+      description: isEn.value
+        ? 'Equipped with heat- and UV-resistant synthetic EPDM rubber washer that seals screw penetrations against rainwater seepage.'
+        : 'Dilengkapi ring karet EPDM sintetis tahan panas dan ultraviolet untuk menyegel lubang sekrup secara sempurna, mencegah kebocoran air hujan pada atap gelombang.'
     },
     {
       id: 'dynabolt-anchor',
       name: 'Dynabolt / Expansion Anchor',
       type: 'Heavy Duty Concrete Anchor',
-      application: 'Penjangkaran dudukan bracket tiang baja ringan ke balok beton atau ring balk pondasi.',
+      application: isEn.value
+        ? 'Anchoring lightweight steel column brackets to concrete beams or foundation ring balks.'
+        : 'Penjangkaran dudukan bracket tiang baja ringan ke balok beton atau ring balk pondasi.',
       sizes: ['M8 x 65 mm', 'M10 x 75 mm', 'M12 x 100 mm'],
       image: '/assets/pendukung/baut_hub_card_hd.png',
-      description:
-        'Baut jangkar ekspansi beton berkekuatan geser dan tarik ekstrem untuk mengunci kolom struktur dan base plate baja ringan ke fondasi beton bangunan.'
+      description: isEn.value
+        ? 'Concrete expansion anchor bolt with extreme tensile and shear strength to anchor structural columns and baseplates to concrete.'
+        : 'Baut jangkar ekspansi beton berkekuatan geser dan tarik ekstrem untuk mengunci kolom struktur dan base plate baja ringan ke fondasi beton bangunan.'
     }
-  ]
+  ])
 
-  const features: BautFeature[] = [
+  const features = computed<BautFeature[]>(() => [
     {
-      title: 'Mata Bor Cepat & Tajam',
-      description: 'Ujung drill point tajam mampu menembus pelat baja ringan dalam hitungan detik tanpa perlu pembuatan lubang awal (pre-drilling).',
+      title: isEn.value ? 'Fast & Sharp Drill Point' : 'Mata Bor Cepat & Tajam',
+      description: isEn.value
+        ? 'Sharp self-drilling tip pierces steel plates in seconds without needing pre-drilled pilot holes.'
+        : 'Ujung drill point tajam mampu menembus pelat baja ringan dalam hitungan detik tanpa perlu pembuatan lubang awal (pre-drilling).',
       icon: 'Zap'
     },
     {
-      title: 'Ulir Cengkeram Maksimal',
-      description: 'Geometri ulir presisi mengunci erat pelat profil baja ringan tanpa membuat material menjadi longgar, dol, ataupun sobek.',
+      title: isEn.value ? 'Maximum Grip Threading' : 'Ulir Cengkeram Maksimal',
+      description: isEn.value
+        ? 'Precision thread geometry locks steel profiles firmly without stripping, loosening, or tearing the sheet.'
+        : 'Geometri ulir presisi mengunci erat pelat profil baja ringan tanpa membuat material menjadi longgar, dol, ataupun sobek.',
       icon: 'Layers'
     },
     {
-      title: 'Perlindungan Anti Karat Ekstra',
-      description: 'Lapisan pelindung Ruspert / Zinc bermutu tinggi mencegah korosi bimetalik antara baut pengikat dan rangka Zinium.',
+      title: isEn.value ? 'Extra Anti-Corrosion Protection' : 'Perlindungan Anti Karat Ekstra',
+      description: isEn.value
+        ? 'High-grade Ruspert / Zinc protective coating prevents bimetallic galvanic corrosion between fasteners and Zinium frames.'
+        : 'Lapisan pelindung Ruspert / Zinc bermutu tinggi mencegah korosi bimetalik antara baut pengikat dan rangka Zinium.',
       icon: 'ShieldCheck'
     },
     {
-      title: 'Kepala Baut Presisi & Anti Selip',
-      description: 'Dimensi kepala hex dan socket presisi tinggi meminimalkan risiko selip saat dikencangkan menggunakan cordless drill berkecepatan tinggi.',
+      title: isEn.value ? 'Precision Non-Slip Head' : 'Kepala Baut Presisi & Anti Selip',
+      description: isEn.value
+        ? 'Precision hex and socket dimensions minimize slipping when driven with high-speed cordless drills.'
+        : 'Dimensi kepala hex dan socket presisi tinggi meminimalkan risiko selip saat dikencangkan menggunakan cordless drill berkecepatan tinggi.',
       icon: 'Crosshair'
     },
     {
-      title: 'Kekuatan Geser & Tarik Tinggi',
-      description: 'Diproduksi melalui proses heat treatment khusus sehingga memiliki elastisitas dan ketahanan beban gempa maupun angin kencang.',
+      title: isEn.value ? 'High Shear & Tensile Strength' : 'Kekuatan Geser & Tarik Tinggi',
+      description: isEn.value
+        ? 'Manufactured through specialized heat treatment processes ensuring optimal elasticity and seismic/wind resistance.'
+        : 'Diproduksi melalui proses heat treatment khusus sehingga memiliki elastisitas dan ketahanan beban gempa maupun angin kencang.',
       icon: 'Activity'
     },
     {
-      title: 'Aksesori Driver Kompatibel',
-      description: 'Tersedia mata obeng magnetik Hex Nut Setter 8mm yang pas untuk meningkatkan produktivitas pemasangan di lokasi proyek.',
+      title: isEn.value ? 'Compatible Driver Accessories' : 'Aksesori Driver Kompatibel',
+      description: isEn.value
+        ? 'Matching 8mm magnetic hex nut setters are available to accelerate on-site installation speed and accuracy.'
+        : 'Tersedia mata obeng magnetik Hex Nut Setter 8mm yang pas untuk meningkatkan produktivitas pemasangan di lokasi proyek.',
       icon: 'Wrench'
     }
-  ]
+  ])
 
-  const accessories = [
+  const accessories = computed(() => [
     {
       name: 'Hex Magnetic Nut Setter 8mm',
-      subtitle: 'Mata Sok Bor',
-      desc: 'Mata sok magnetik presisi tinggi untuk mesin bor cordless, mencegah baut oleng atau terlepas saat pemasangan di ketinggian.',
+      subtitle: isEn.value ? 'Drill Socket Bit' : 'Mata Sok Bor',
+      desc: isEn.value
+        ? 'High-precision magnetic socket bit for cordless drill drivers, preventing screws from dropping during high-elevation work.'
+        : 'Mata sok magnetik presisi tinggi untuk mesin bor cordless, mencegah baut oleng atau terlepas saat pemasangan di ketinggian.',
       image: '/assets/pendukung/baut_hub_card_hd.png'
     },
     {
-      name: 'Mata Obeng Philips PH2 High Torque',
-      subtitle: 'Mata Obeng Plus',
-      desc: 'Mata obeng plus berstandar industri dengan pengerasan ekstra untuk pemasangan baut waferhead pada rangka partisi.',
+      name: isEn.value ? 'Philips PH2 High Torque Driver Bit' : 'Mata Obeng Philips PH2 High Torque',
+      subtitle: isEn.value ? 'Cross Driver Bit' : 'Mata Obeng Plus',
+      desc: isEn.value
+        ? 'Industrial cross-head driver bit with extra hardening for rapid waferhead screw driving in drywall partitions.'
+        : 'Mata obeng plus berstandar industri dengan pengerasan ekstra untuk pemasangan baut waferhead pada rangka partisi.',
       image: '/assets/pendukung/baut_hub_card_hd.png'
     },
     {
-      name: 'Ring Karet EPDM Weather Seal (Spare)',
-      subtitle: 'Seal Karet Weatherproof',
-      desc: 'Cincin karet sintetis tahan panas dan ozon untuk penggantian seal pada sekrup atap spandek agar kedap air 100%.',
+      name: isEn.value ? 'EPDM Weather Seal Washer (Spare)' : 'Ring Karet EPDM Weather Seal (Spare)',
+      subtitle: isEn.value ? 'Weatherproof Rubber Seal' : 'Seal Karet Weatherproof',
+      desc: isEn.value
+        ? 'Synthetic rubber washer ring resistant to ozone and heat, maintaining 100% waterproof seal under metal roof screws.'
+        : 'Cincin karet sintetis tahan panas dan ozon untuk penggantian seal pada sekrup atap spandek agar kedap air 100%.',
       image: '/assets/pendukung/Group-48096834.jpg'
     }
-  ]
+  ])
 
-  const installationTips = [
+  const installationTips = computed(() => isEn.value ? [
+    {
+      step: '01',
+      title: 'Selecting the Appropriate Fastener',
+      description: 'Use Hex SDS for main roof trusses, Waferhead for partitions/ceilings, and EPDM Roofing screws for corrugated roof sheets.'
+    },
+    {
+      step: '02',
+      title: 'Drill Speed & Torque Calibration',
+      description: 'Use a cordless drill with calibrated torque clutch. Avoid extreme rotational speeds that burn drill tips before sheet penetration.'
+    },
+    {
+      step: '03',
+      title: 'Perpendicular 90° Driving Angle',
+      description: 'Keep the drill bit perpendicular at 90 degrees to the sheet plane to prevent screw slip and avoid scratching the steel coating.'
+    },
+    {
+      step: '04',
+      title: 'EPDM Washer Compression Inspection',
+      description: 'When fastening roofs, verify the EPDM rubber washer is firmly compressed and spreads evenly without bursting.'
+    }
+  ] : [
     {
       step: '01',
       title: 'Pemilihan Tipe Baut yang Sesuai',
@@ -188,22 +249,25 @@ export const useBautProduct = () => {
       title: 'Pengecekan Kerapatan Ring EPDM',
       description: 'Pada pemasangan atap, pastikan ring karet EPDM tertekan pas dan sedikit melebar rata tanpa pecah untuk menyegel celah air secara optimal.'
     }
-  ]
+  ])
 
-  const navSections = [
-    { id: 'Spesifikasi', label: 'Spesifikasi' },
-    { id: 'Fitur&Keunggulan', label: 'Fitur & Keunggulan' },
-    { id: 'Tipe', label: 'Tipe' },
-    { id: 'Aksesori&Penunjang', label: 'Aksesori & Penunjang' },
-    { id: 'Instalasi', label: 'Instalasi' }
-  ]
+  const navSections = computed(() => [
+    { id: 'Spesifikasi', label: isEn.value ? 'Specifications' : 'Spesifikasi' },
+    { id: 'Fitur&Keunggulan', label: isEn.value ? 'Features & Advantages' : 'Fitur & Keunggulan' },
+    { id: 'Tipe', label: isEn.value ? 'Types' : 'Tipe' },
+    { id: 'Aksesori&Penunjang', label: isEn.value ? 'Accessories & Support' : 'Aksesori & Penunjang' },
+    { id: 'Instalasi', label: isEn.value ? 'Installation' : 'Instalasi' }
+  ])
 
-  const seoData = {
-    title: 'Detail Produk Pendukung / Baut - Kencana Ahlinya Baja Ringan',
-    description:
-      'Baut SDS (Self Drilling Screw) dan Waferhead KENCANA: baut pengikat baja ringan, partisi, dan atap bermutu tinggi dengan lapisan anti karat Ruspert berstandar SNI.',
+  const seoData = computed(() => ({
+    title: isEn.value
+      ? 'Supporting Products / Fasteners & Screws - Kencana Lightweight Steel Expert'
+      : 'Detail Produk Pendukung / Baut - Kencana Ahlinya Baja Ringan',
+    description: isEn.value
+      ? 'KENCANA SDS (Self Drilling Screw) and Waferhead fasteners: high-grade screws for steel framing, partitions, and roofing with Ruspert anti-rust coating.'
+      : 'Baut SDS (Self Drilling Screw) dan Waferhead KENCANA: baut pengikat baja ringan, partisi, dan atap bermutu tinggi dengan lapisan anti karat Ruspert berstandar SNI.',
     ogImage: '/assets/pendukung/baut_hub_card_hd.png'
-  }
+  }))
 
   return {
     productInfo,

@@ -1,4 +1,8 @@
 <script setup lang="ts">
+import { useI18n } from '~/composables/useI18n'
+
+const { t, locale } = useI18n()
+
 export interface RoofingShowcaseItem {
   id: string
   badge: string
@@ -54,10 +58,10 @@ defineProps<{
         <!-- Section Header -->
         <div class="text-center max-w-xl mx-auto mb-8 sm:mb-12">
           <span class="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-slate-500 block mb-1">
-            Teknologi &amp; Anatomi Produk
+            {{ t('roofing_shared.tech_anatomy') }}
           </span>
           <h3 class="text-lg sm:text-xl md:text-2xl font-extrabold text-slate-900 tracking-tight">
-            Keunggulan Struktur &amp; Desain {{ heading }}
+            {{ locale === 'en' ? `${heading} Structural & Design Advantages` : `Keunggulan Struktur & Desain ${heading}` }}
           </h3>
         </div>
 

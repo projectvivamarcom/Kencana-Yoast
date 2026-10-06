@@ -22,16 +22,32 @@ import {
 import { useCareerProfile } from '~/composables/useCareerProfile'
 import type { JobApplication } from '~/composables/useCareerProfile'
 import { useMemberAuth } from '~/composables/useMemberAuth'
+import { useI18n } from '~/composables/useI18n'
 
 definePageMeta({ layout: 'default' })
 
-useSeoMeta({
-  title: 'Riwayat Lamaran Saya — PT Kencana Maju Bersama',
-  description: 'Pantau status dan tahapan proses seleksi lamaran kerja Anda di PT Kencana Maju Bersama.',
-})
-
+const { locale } = useI18n()
 const { isLoggedIn, openAuthModal, initAuth } = useMemberAuth()
 const { fetchApplications, fetchApplication } = useCareerProfile()
+
+useHead({
+  title: computed(() => locale.value === 'en' ? 'My Application History — PT Kencana Maju Bersama' : 'Riwayat Lamaran Saya — PT Kencana Maju Bersama'),
+  meta: [
+    {
+      name: 'description',
+      content: computed(() => locale.value === 'en'
+        ? 'Track the status and progress of your job applications at PT Kencana Maju Bersama.'
+        : 'Pantau status dan tahapan proses seleksi lamaran kerja Anda di PT Kencana Maju Bersama.')
+    }
+  ]
+})
+
+useSeoMeta({
+  title: computed(() => locale.value === 'en' ? 'My Application History — PT Kencana Maju Bersama' : 'Riwayat Lamaran Saya — PT Kencana Maju Bersama'),
+  description: computed(() => locale.value === 'en'
+    ? 'Track the status and progress of your job applications at PT Kencana Maju Bersama.'
+    : 'Pantau status dan tahapan proses seleksi lamaran kerja Anda di PT Kencana Maju Bersama.'),
+})
 
 // ── State ──────────────────────────────────────────────────
 const applications = ref<JobApplication[]>([])
@@ -52,52 +68,58 @@ interface StatusConfig {
   accentBorder: string
 }
 
-const statusConfig: Record<string, StatusConfig> = {
-  pending: {
-    label: 'Menunggu Review',
-    dotClass: 'bg-slate-400',
-    badgeClass: 'bg-slate-50 text-slate-700 border-slate-200',
-    accentBorder: 'border-l-slate-400',
-  },
-  reviewed: {
-    label: 'Seleksi Berkas',
-    dotClass: 'bg-blue-600',
-    badgeClass: 'bg-blue-50 text-blue-700 border-blue-200',
-    accentBorder: 'border-l-blue-500',
-  },
-  interview: {
-    label: 'Wawancara (Interview)',
-    dotClass: 'bg-purple-600',
-    badgeClass: 'bg-purple-50 text-purple-700 border-purple-200',
-    accentBorder: 'border-l-purple-500',
-  },
-  offering: {
-    label: 'Penawaran Kerja',
-    dotClass: 'bg-indigo-600',
-    badgeClass: 'bg-indigo-50 text-indigo-700 border-indigo-200',
-    accentBorder: 'border-l-indigo-500',
-  },
-  accepted: {
-    label: 'Diterima (Hired)',
-    dotClass: 'bg-emerald-600',
-    badgeClass: 'bg-emerald-50 text-emerald-700 border-emerald-200',
-    accentBorder: 'border-l-emerald-500',
-  },
-  rejected: {
-    label: 'Tidak Lolos',
-    dotClass: 'bg-rose-500',
-    badgeClass: 'bg-rose-50 text-rose-700 border-rose-200',
-    accentBorder: 'border-l-rose-400',
-  },
-}
+const statusConfig = computed<Record<string, StatusConfig>>(() => {
+  const isEn = locale.value === 'en'
+  return {
+    pending: {
+      label: isEn ? 'Awaiting Review' : 'Menunggu Review',
+      dotClass: 'bg-slate-400',
+      badgeClass: 'bg-slate-50 text-slate-700 border-slate-200',
+      accentBorder: 'border-l-slate-400',
+    },
+    reviewed: {
+      label: isEn ? 'Document Screening' : 'Seleksi Berkas',
+      dotClass: 'bg-blue-600',
+      badgeClass: 'bg-blue-50 text-blue-700 border-blue-200',
+      accentBorder: 'border-l-blue-500',
+    },
+    interview: {
+      label: isEn ? 'Interview Stage' : 'Wawancara (Interview)',
+      dotClass: 'bg-purple-600',
+      badgeClass: 'bg-purple-50 text-purple-700 border-purple-200',
+      accentBorder: 'border-l-purple-500',
+    },
+    offering: {
+      label: isEn ? 'Job Offering' : 'Penawaran Kerja',
+      dotClass: 'bg-indigo-600',
+      badgeClass: 'bg-indigo-50 text-indigo-700 border-indigo-200',
+      accentBorder: 'border-l-indigo-500',
+    },
+    accepted: {
+      label: isEn ? 'Hired / Accepted' : 'Diterima (Hired)',
+      dotClass: 'bg-emerald-600',
+      badgeClass: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+      accentBorder: 'border-l-emerald-500',
+    },
+    rejected: {
+      label: isEn ? 'Not Selected' : 'Tidak Lolos',
+      dotClass: 'bg-rose-500',
+      badgeClass: 'bg-rose-50 text-rose-700 border-rose-200',
+      accentBorder: 'border-l-rose-400',
+    },
+  }
+})
 
-const stepLabels: Record<string, string> = {
-  pending: 'Terkirim',
-  reviewed: 'Seleksi Berkas',
-  interview: 'Wawancara',
-  offering: 'Penawaran',
-  accepted: 'Diterima',
-}
+const stepLabels = computed<Record<string, string>>(() => {
+  const isEn = locale.value === 'en'
+  return {
+    pending: isEn ? 'Submitted' : 'Terkirim',
+    reviewed: isEn ? 'Screening' : 'Seleksi Berkas',
+    interview: isEn ? 'Interview' : 'Wawancara',
+    offering: isEn ? 'Offering' : 'Penawaran',
+    accepted: isEn ? 'Accepted' : 'Diterima',
+  }
+})
 
 const pipelineIndex = (status: string) => {
   if (status === 'rejected') return -1
@@ -121,15 +143,18 @@ const getStepState = (step: string, appStatus: string) => {
 }
 
 // ── Filter tabs definition ─────────────────────────────────
-const filterTabs = computed(() => [
-  { key: 'all', label: 'Semua', count: stats.value.total ?? 0 },
-  { key: 'pending', label: 'Menunggu', count: stats.value.pending ?? 0 },
-  { key: 'reviewed', label: 'Seleksi Berkas', count: stats.value.reviewed ?? 0 },
-  { key: 'interview', label: 'Wawancara', count: stats.value.interview ?? 0 },
-  { key: 'offering', label: 'Penawaran', count: stats.value.offering ?? 0 },
-  { key: 'accepted', label: 'Diterima', count: stats.value.accepted ?? 0 },
-  { key: 'rejected', label: 'Tidak Lolos', count: stats.value.rejected ?? 0 },
-])
+const filterTabs = computed(() => {
+  const isEn = locale.value === 'en'
+  return [
+    { key: 'all', label: isEn ? 'All' : 'Semua', count: stats.value.total ?? 0 },
+    { key: 'pending', label: isEn ? 'Pending' : 'Menunggu', count: stats.value.pending ?? 0 },
+    { key: 'reviewed', label: isEn ? 'Screening' : 'Seleksi Berkas', count: stats.value.reviewed ?? 0 },
+    { key: 'interview', label: isEn ? 'Interview' : 'Wawancara', count: stats.value.interview ?? 0 },
+    { key: 'offering', label: isEn ? 'Offering' : 'Penawaran', count: stats.value.offering ?? 0 },
+    { key: 'accepted', label: isEn ? 'Accepted' : 'Diterima', count: stats.value.accepted ?? 0 },
+    { key: 'rejected', label: isEn ? 'Not Selected' : 'Tidak Lolos', count: stats.value.rejected ?? 0 },
+  ]
+})
 
 // ── Filtered applications ──────────────────────────────────
 const filteredApps = computed(() => {
@@ -173,12 +198,12 @@ const closeDrawer = () => {
 // ── Helpers ────────────────────────────────────────────────
 const formatDate = (d?: string) => {
   if (!d) return '-'
-  return new Date(d).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' })
+  return new Date(d).toLocaleDateString(locale.value === 'en' ? 'en-US' : 'id-ID', { day: 'numeric', month: 'long', year: 'numeric' })
 }
 
 const formatDatetime = (d?: string) => {
   if (!d) return '-'
-  return new Date(d).toLocaleString('id-ID', { 
+  return new Date(d).toLocaleString(locale.value === 'en' ? 'en-US' : 'id-ID', { 
     day: 'numeric', 
     month: 'long', 
     year: 'numeric', 
@@ -190,21 +215,22 @@ const formatDatetime = (d?: string) => {
 
 const formatJobType = (type?: string | null) => {
   if (!type) return ''
+  const isEn = locale.value === 'en'
   switch (type.toLowerCase()) {
     case 'full_time':
     case 'full time':
-      return 'Full Time'
+      return isEn ? 'Full Time' : 'Full Time'
     case 'part_time':
     case 'part time':
-      return 'Part Time'
+      return isEn ? 'Part Time' : 'Part Time'
     case 'contract':
     case 'kontrak':
-      return 'Kontrak'
+      return isEn ? 'Contract' : 'Kontrak'
     case 'internship':
     case 'magang':
-      return 'Magang'
+      return isEn ? 'Internship' : 'Magang'
     case 'freelance':
-      return 'Freelance'
+      return isEn ? 'Freelance' : 'Freelance'
     default:
       return type
   }
@@ -219,49 +245,62 @@ const formatStorageUrl = (path?: string | null) => {
 
 // ── Activity Timeline Generator ────────────────────────────
 const getTimeline = (app: JobApplication) => {
+  const isEn = locale.value === 'en'
   const events = []
   events.push({ 
-    label: 'Lamaran Berhasil Dikirim', 
-    desc: `Anda melamar posisi "${app.job_title}". Data profil telah tersimpan di sistem rekrutmen KMB.`, 
+    label: isEn ? 'Application Submitted' : 'Lamaran Berhasil Dikirim', 
+    desc: isEn 
+      ? `You applied for the position "${app.job_title}". Profile data is recorded in KMB recruitment system.` 
+      : `Anda melamar posisi "${app.job_title}". Data profil telah tersimpan di sistem rekrutmen KMB.`, 
     time: app.created_at,
     status: 'done'
   })
   if (['reviewed', 'interview', 'offering', 'accepted', 'rejected'].includes(app.status)) {
     events.unshift({ 
-      label: 'Tahap Seleksi Berkas', 
-      desc: 'Berkas dan kualifikasi Anda sedang ditinjau secara berkala oleh tim HRD KMB.', 
+      label: isEn ? 'Document Screening Stage' : 'Tahap Seleksi Berkas', 
+      desc: isEn 
+        ? 'Your documents and profile qualifications are being reviewed by the KMB HR team.' 
+        : 'Berkas dan kualifikasi Anda sedang ditinjau secara berkala oleh tim HRD KMB.', 
       time: app.updated_at,
       status: 'done'
     })
   }
   if (['interview', 'offering', 'accepted'].includes(app.status)) {
     events.unshift({ 
-      label: 'Undangan Wawancara Dijadwalkan', 
-      desc: app.interview_at ? `${formatDatetime(app.interview_at)} · ${app.interview_location || 'Kantor KMB'}` : 'Jadwal wawancara telah diagendakan. Periksa email Anda.', 
+      label: isEn ? 'Interview Invitation Scheduled' : 'Undangan Wawancara Dijadwalkan', 
+      desc: app.interview_at 
+        ? `${formatDatetime(app.interview_at)} · ${app.interview_location || (isEn ? 'KMB Office' : 'Kantor KMB')}` 
+        : (isEn ? 'An interview session has been scheduled. Please check your email.' : 'Jadwal wawancara telah diagendakan. Periksa email Anda.'), 
       time: app.updated_at,
       status: 'active'
     })
   }
   if (app.status === 'offering') {
     events.unshift({ 
-      label: 'Penawaran Kerja (Offering Letter)', 
-      desc: 'Penawaran kerja resmi telah dikirimkan ke email Anda. Mohon pelajari rincian kompensasi dan konfirmasi kesediaan Anda.', 
+      label: isEn ? 'Job Offering (Offer Letter)' : 'Penawaran Kerja (Offering Letter)', 
+      desc: isEn 
+        ? 'A formal job offer letter has been sent to your email. Please review compensation details and confirm your response.' 
+        : 'Penawaran kerja resmi telah dikirimkan ke email Anda. Mohon pelajari rincian kompensasi dan konfirmasi kesediaan Anda.', 
       time: app.updated_at,
       status: 'active'
     })
   }
   if (app.status === 'accepted') {
     events.unshift({ 
-      label: 'Selamat! Lamaran Diterima', 
-      desc: 'Anda resmi dinyatakan diterima bergabung bersama PT Kencana Maju Bersama.', 
+      label: isEn ? 'Congratulations! Application Accepted' : 'Selamat! Lamaran Diterima', 
+      desc: isEn 
+        ? 'You have been officially accepted to join PT Kencana Maju Bersama.' 
+        : 'Anda resmi dinyatakan diterima bergabung bersama PT Kencana Maju Bersama.', 
       time: app.updated_at,
       status: 'accepted'
     })
   }
   if (app.status === 'rejected') {
     events.unshift({ 
-      label: 'Proses Lamaran Selesai', 
-      desc: app.rejection_reason || 'Terima kasih atas partisipasi Anda. Saat ini kualifikasi Anda belum sesuai dengan kebutuhan formasi yang dibuka.', 
+      label: isEn ? 'Application Process Concluded' : 'Proses Lamaran Selesai', 
+      desc: app.rejection_reason || (isEn 
+        ? 'Thank you for your participation. At this time, your qualifications do not match our current opening requirements.' 
+        : 'Terima kasih atas partisipasi Anda. Saat ini kualifikasi Anda belum sesuai dengan kebutuhan formasi yang dibuka.'), 
       time: app.updated_at,
       status: 'rejected'
     })
@@ -273,7 +312,7 @@ onMounted(async () => {
   initAuth()
   if (!isLoggedIn.value) {
     openAuthModal({
-      title: 'Masuk untuk Melihat Riwayat Lamaran',
+      title: locale.value === 'en' ? 'Log in to View Application History' : 'Masuk untuk Melihat Riwayat Lamaran',
       onSuccess: async () => {
         await loadApplications()
       },
@@ -298,20 +337,20 @@ watch(isLoggedIn, async (val) => {
       <!-- Breadcrumb Navigation -->
       <nav class="flex items-center gap-2 text-xs sm:text-sm mb-4" aria-label="Breadcrumb">
         <NuxtLink to="/karir" class="text-slate-500 hover:text-red-600 transition-colors font-medium">
-          Karir
+          {{ locale === 'en' ? 'Careers' : 'Karir' }}
         </NuxtLink>
         <span class="text-slate-300">/</span>
-        <span class="text-slate-900 font-semibold">Riwayat Lamaran Saya</span>
+        <span class="text-slate-900 font-semibold">{{ locale === 'en' ? 'My Application History' : 'Riwayat Lamaran Saya' }}</span>
       </nav>
 
       <!-- ─── PAGE HEADER ─── -->
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h1 class="text-2xl sm:text-3xl font-extrabold text-gray-900 tracking-tight">
-            Riwayat Lamaran Saya
+            {{ locale === 'en' ? 'My Application History' : 'Riwayat Lamaran Saya' }}
           </h1>
           <p class="text-xs sm:text-sm text-gray-500 mt-1">
-            Pantau status dan tahapan proses seleksi lamaran kerja Anda di PT Kencana Maju Bersama.
+            {{ locale === 'en' ? 'Track your application status and selection process progress at PT Kencana Maju Bersama.' : 'Pantau status dan tahapan proses seleksi lamaran kerja Anda di PT Kencana Maju Bersama.' }}
           </p>
         </div>
 
@@ -319,7 +358,7 @@ watch(isLoggedIn, async (val) => {
           to="/karir" 
           class="inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-red-600 text-white text-xs sm:text-sm font-bold rounded-xl hover:bg-red-700 transition-all shadow-xs shrink-0 cursor-pointer"
         >
-          <span>Cari Lowongan Kerja</span>
+          <span>{{ locale === 'en' ? 'Browse Job Openings' : 'Cari Lowongan Kerja' }}</span>
           <ArrowRight class="w-4 h-4" />
         </NuxtLink>
       </div>
@@ -327,42 +366,42 @@ watch(isLoggedIn, async (val) => {
       <!-- ─── STATS SUMMARY BAR (CLEAN & MINIMALIST) ─── -->
       <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
         <div class="bg-white p-3.5 rounded-xl border border-gray-200 shadow-2xs">
-          <span class="text-[11px] font-medium text-gray-400 block">Total Lamaran</span>
+          <span class="text-[11px] font-medium text-gray-400 block">{{ locale === 'en' ? 'Total Applications' : 'Total Lamaran' }}</span>
           <span class="text-xl sm:text-2xl font-black text-gray-900 mt-0.5 block">
             {{ stats.total ?? 0 }}
           </span>
         </div>
 
         <div class="bg-white p-3.5 rounded-xl border border-gray-200 shadow-2xs">
-          <span class="text-[11px] font-medium text-gray-400 block">Menunggu Review</span>
+          <span class="text-[11px] font-medium text-gray-400 block">{{ locale === 'en' ? 'Pending Review' : 'Menunggu Review' }}</span>
           <span class="text-xl sm:text-2xl font-black text-slate-700 mt-0.5 block">
             {{ stats.pending ?? 0 }}
           </span>
         </div>
 
         <div class="bg-white p-3.5 rounded-xl border border-gray-200 shadow-2xs">
-          <span class="text-[11px] font-medium text-gray-400 block">Seleksi Berkas</span>
+          <span class="text-[11px] font-medium text-gray-400 block">{{ locale === 'en' ? 'Screening' : 'Seleksi Berkas' }}</span>
           <span class="text-xl sm:text-2xl font-black text-blue-600 mt-0.5 block">
             {{ stats.reviewed ?? 0 }}
           </span>
         </div>
 
         <div class="bg-white p-3.5 rounded-xl border border-gray-200 shadow-2xs">
-          <span class="text-[11px] font-medium text-gray-400 block">Wawancara</span>
+          <span class="text-[11px] font-medium text-gray-400 block">{{ locale === 'en' ? 'Interview' : 'Wawancara' }}</span>
           <span class="text-xl sm:text-2xl font-black text-purple-600 mt-0.5 block">
             {{ stats.interview ?? 0 }}
           </span>
         </div>
 
         <div class="bg-white p-3.5 rounded-xl border border-gray-200 shadow-2xs">
-          <span class="text-[11px] font-medium text-gray-400 block">Diterima</span>
+          <span class="text-[11px] font-medium text-gray-400 block">{{ locale === 'en' ? 'Accepted' : 'Diterima' }}</span>
           <span class="text-xl sm:text-2xl font-black text-emerald-600 mt-0.5 block">
             {{ stats.accepted ?? 0 }}
           </span>
         </div>
 
         <div class="bg-white p-3.5 rounded-xl border border-gray-200 shadow-2xs">
-          <span class="text-[11px] font-medium text-gray-400 block">Tidak Lolos</span>
+          <span class="text-[11px] font-medium text-gray-400 block">{{ locale === 'en' ? 'Not Selected' : 'Tidak Lolos' }}</span>
           <span class="text-xl sm:text-2xl font-black text-rose-600 mt-0.5 block">
             {{ stats.rejected ?? 0 }}
           </span>
@@ -395,8 +434,8 @@ watch(isLoggedIn, async (val) => {
       <div v-if="isLoading" class="bg-white rounded-2xl p-16 text-center border border-gray-200 shadow-2xs space-y-3">
         <div class="w-10 h-10 border-3 border-red-600 border-t-transparent rounded-full animate-spin mx-auto"></div>
         <div class="space-y-0.5">
-          <p class="text-sm font-bold text-gray-800">Memuat Riwayat Lamaran...</p>
-          <p class="text-xs text-gray-400">Sinkronisasi status rekrutmen terkini</p>
+          <p class="text-sm font-bold text-gray-800">{{ locale === 'en' ? 'Loading Application History...' : 'Memuat Riwayat Lamaran...' }}</p>
+          <p class="text-xs text-gray-400">{{ locale === 'en' ? 'Synchronizing latest recruitment status' : 'Sinkronisasi status rekrutmen terkini' }}</p>
         </div>
       </div>
 
@@ -407,10 +446,10 @@ watch(isLoggedIn, async (val) => {
         </div>
         <div class="space-y-1">
           <h3 class="text-base font-bold text-gray-900">
-            {{ activeFilter === 'all' ? 'Belum Ada Lamaran yang Dikirimkan' : 'Tidak Ada Lamaran di Kategori Ini' }}
+            {{ activeFilter === 'all' ? (locale === 'en' ? 'No Applications Submitted Yet' : 'Belum Ada Lamaran yang Dikirimkan') : (locale === 'en' ? 'No Applications in This Category' : 'Tidak Ada Lamaran di Kategori Ini') }}
           </h3>
           <p class="text-xs text-gray-500 max-w-md mx-auto">
-            {{ activeFilter === 'all' ? 'Anda belum pernah mengirim lamaran pekerjaan. Lengkapi profil karir dan temukan posisi yang cocok untuk Anda di PT Kencana Maju Bersama.' : 'Silakan pilih kategori filter status lainnya di atas.' }}
+            {{ activeFilter === 'all' ? (locale === 'en' ? 'You have not submitted any job applications yet. Complete your career profile and discover suitable positions at PT Kencana Maju Bersama.' : 'Anda belum pernah mengirim lamaran pekerjaan. Lengkapi profil karir dan temukan posisi yang cocok untuk Anda di PT Kencana Maju Bersama.') : (locale === 'en' ? 'Please select another status filter above.' : 'Silakan pilih kategori filter status lainnya di atas.') }}
           </p>
         </div>
         <div class="flex items-center justify-center gap-3 pt-2">
@@ -418,13 +457,13 @@ watch(isLoggedIn, async (val) => {
             to="/profil-karir" 
             class="px-4 py-2 border border-gray-300 text-gray-700 hover:bg-gray-50 rounded-xl text-xs font-bold transition-colors"
           >
-            Lengkapi Profil Karir
+            {{ locale === 'en' ? 'Complete Career Profile' : 'Lengkapi Profil Karir' }}
           </NuxtLink>
           <NuxtLink 
             to="/karir" 
             class="px-4 py-2 bg-red-600 text-white hover:bg-red-700 rounded-xl text-xs font-bold transition-colors shadow-xs"
           >
-            Lihat Lowongan Terbuka
+            {{ locale === 'en' ? 'Browse Open Positions' : 'Lihat Lowongan Terbuka' }}
           </NuxtLink>
         </div>
       </div>
@@ -475,14 +514,14 @@ watch(isLoggedIn, async (val) => {
 
                   <span class="text-gray-300">&bull;</span>
                   <span class="text-gray-400 text-[11px]">
-                    Dilamar pada {{ formatDate(app.created_at) }}
+                    {{ locale === 'en' ? 'Applied on' : 'Dilamar pada' }} {{ formatDate(app.created_at) }}
                   </span>
                 </div>
               </div>
 
               <!-- View Details Action -->
               <div class="flex items-center space-x-1 text-xs font-bold text-red-600 hover:text-red-700 shrink-0">
-                <span>Lihat Detail</span>
+                <span>{{ locale === 'en' ? 'View Details' : 'Lihat Detail' }}</span>
                 <ChevronRight class="w-4 h-4" />
               </div>
             </div>
@@ -544,16 +583,16 @@ watch(isLoggedIn, async (val) => {
             >
               <div class="flex items-center gap-1.5 font-bold text-purple-900 text-xs uppercase tracking-wider">
                 <Calendar class="w-4 h-4 text-purple-600" />
-                <span>Jadwal Wawancara Kerja Telah Ditetapkan</span>
+                <span>{{ locale === 'en' ? 'Interview Schedule Confirmed' : 'Jadwal Wawancara Kerja Telah Ditetapkan' }}</span>
               </div>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-purple-950 font-medium pt-1">
                 <div>
-                  <span class="text-purple-600 text-[11px] block">Waktu Pelaksanaan:</span>
+                  <span class="text-purple-600 text-[11px] block">{{ locale === 'en' ? 'Date & Time:' : 'Waktu Pelaksanaan:' }}</span>
                   <span class="font-bold">{{ formatDatetime(app.interview_at) }}</span>
                 </div>
                 <div>
-                  <span class="text-purple-600 text-[11px] block">Lokasi / Tautan Pertemuan:</span>
-                  <span class="font-bold">{{ app.interview_location || 'Kantor Cabang KMB' }}</span>
+                  <span class="text-purple-600 text-[11px] block">{{ locale === 'en' ? 'Location / Meeting Link:' : 'Lokasi / Tautan Pertemuan:' }}</span>
+                  <span class="font-bold">{{ app.interview_location || (locale === 'en' ? 'KMB Branch Office' : 'Kantor Cabang KMB') }}</span>
                 </div>
               </div>
             </div>
@@ -565,9 +604,9 @@ watch(isLoggedIn, async (val) => {
             >
               <CheckCircle2 class="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
               <div class="space-y-0.5">
-                <span class="font-bold text-emerald-900 text-sm block">Selamat! Lamaran Anda Resmi Diterima</span>
+                <span class="font-bold text-emerald-900 text-sm block">{{ locale === 'en' ? 'Congratulations! Application Officially Accepted' : 'Selamat! Lamaran Anda Resmi Diterima' }}</span>
                 <p class="text-emerald-700 leading-relaxed">
-                  Tim HR KMB telah mengirimkan rincian onboarding dan penawaran kerja ke email Anda. Silakan periksa inbox atau folder spam email Anda.
+                  {{ locale === 'en' ? 'The KMB HR team has sent onboarding and job offer details to your email. Please check your inbox or spam folder.' : 'Tim HR KMB telah mengirimkan rincian onboarding dan penawaran kerja ke email Anda. Silakan periksa inbox atau folder spam email Anda.' }}
                 </p>
               </div>
             </div>
@@ -579,9 +618,9 @@ watch(isLoggedIn, async (val) => {
             >
               <AlertCircle class="w-5 h-5 text-rose-600 shrink-0 mt-0.5" />
               <div class="space-y-0.5">
-                <span class="font-bold text-rose-900 text-xs block">Tahapan Seleksi Belum Berhasil</span>
+                <span class="font-bold text-rose-900 text-xs block">{{ locale === 'en' ? 'Selection Stage Not Successful' : 'Tahapan Seleksi Belum Berhasil' }}</span>
                 <p class="text-rose-700 leading-relaxed">
-                  {{ app.rejection_reason || 'Terima kasih telah berpartisipasi dalam proses seleksi KMB. Profil Anda tetap tersimpan dalam sistem kami untuk peluang karir di masa mendatang.' }}
+                  {{ app.rejection_reason || (locale === 'en' ? 'Thank you for participating in the KMB recruitment selection. Your profile remains saved in our talent pool for future opportunities.' : 'Terima kasih telah berpartisipasi dalam proses seleksi KMB. Profil Anda tetap tersimpan dalam sistem kami untuk peluang karir di masa mendatang.') }}
                 </p>
               </div>
             </div>
@@ -634,7 +673,7 @@ watch(isLoggedIn, async (val) => {
           <!-- Loading state in drawer -->
           <div v-if="isDetailLoading" class="py-20 text-center space-y-3">
             <div class="w-8 h-8 border-3 border-red-600 border-t-transparent rounded-full animate-spin mx-auto"></div>
-            <p class="text-xs text-gray-400 font-medium">Memuat detail lamaran...</p>
+            <p class="text-xs text-gray-400 font-medium">{{ locale === 'en' ? 'Loading application details...' : 'Memuat detail lamaran...' }}</p>
           </div>
 
           <template v-else-if="selectedApp">
@@ -642,7 +681,7 @@ watch(isLoggedIn, async (val) => {
             <!-- Status Section -->
             <div class="space-y-2">
               <span class="text-[11px] font-bold text-gray-400 uppercase tracking-wider block">
-                Status Lamaran Saat Ini
+                {{ locale === 'en' ? 'Current Application Status' : 'Status Lamaran Saat Ini' }}
               </span>
               <div class="flex items-center gap-2">
                 <span 
@@ -653,7 +692,7 @@ watch(isLoggedIn, async (val) => {
                   <span>{{ statusConfig[selectedApp.status]?.label }}</span>
                 </span>
                 <span class="text-gray-400 text-[11px]">
-                  Terakhir diperbarui: {{ formatDate(selectedApp.updated_at) }}
+                  {{ locale === 'en' ? 'Last updated:' : 'Terakhir diperbarui:' }} {{ formatDate(selectedApp.updated_at) }}
                 </span>
               </div>
             </div>
@@ -665,20 +704,20 @@ watch(isLoggedIn, async (val) => {
             >
               <div class="flex items-center gap-1.5 font-bold text-purple-900 text-xs uppercase tracking-wider">
                 <Calendar class="w-4 h-4 text-purple-600" />
-                <span>Informasi Jadwal Wawancara</span>
+                <span>{{ locale === 'en' ? 'Interview Schedule Details' : 'Informasi Jadwal Wawancara' }}</span>
               </div>
               <div class="grid grid-cols-2 gap-2 text-xs">
                 <div class="bg-white p-2.5 rounded-lg border border-purple-100">
-                  <span class="text-[10px] text-gray-400 block font-medium">Tanggal &amp; Waktu</span>
+                  <span class="text-[10px] text-gray-400 block font-medium">{{ locale === 'en' ? 'Date & Time' : 'Tanggal & Waktu' }}</span>
                   <span class="font-bold text-gray-900 mt-0.5 block">{{ formatDatetime(selectedApp.interview_at) }}</span>
                 </div>
                 <div class="bg-white p-2.5 rounded-lg border border-purple-100">
-                  <span class="text-[10px] text-gray-400 block font-medium">Tipe Wawancara</span>
-                  <span class="font-bold text-gray-900 mt-0.5 block capitalize">{{ selectedApp.interview_type || 'Tatap Muka (Offline)' }}</span>
+                  <span class="text-[10px] text-gray-400 block font-medium">{{ locale === 'en' ? 'Interview Type' : 'Tipe Wawancara' }}</span>
+                  <span class="font-bold text-gray-900 mt-0.5 block capitalize">{{ selectedApp.interview_type || (locale === 'en' ? 'In-Person (Offline)' : 'Tatap Muka (Offline)') }}</span>
                 </div>
                 <div class="bg-white p-2.5 rounded-lg border border-purple-100 col-span-2">
-                  <span class="text-[10px] text-gray-400 block font-medium">Lokasi / Link Pertemuan</span>
-                  <span class="font-bold text-gray-900 mt-0.5 block">{{ selectedApp.interview_location || 'Kantor Cabang KMB' }}</span>
+                  <span class="text-[10px] text-gray-400 block font-medium">{{ locale === 'en' ? 'Location / Meeting Link' : 'Lokasi / Link Pertemuan' }}</span>
+                  <span class="font-bold text-gray-900 mt-0.5 block">{{ selectedApp.interview_location || (locale === 'en' ? 'KMB Branch Office' : 'Kantor Cabang KMB') }}</span>
                 </div>
               </div>
             </div>
@@ -686,37 +725,37 @@ watch(isLoggedIn, async (val) => {
             <!-- Summary Table of Application -->
             <div class="space-y-3 border-t border-gray-100 pt-5">
               <span class="text-[11px] font-bold text-gray-400 uppercase tracking-wider block">
-                Rincian Informasi Lamaran
+                {{ locale === 'en' ? 'Application Information Details' : 'Rincian Informasi Lamaran' }}
               </span>
               <div class="bg-gray-50/80 rounded-xl p-4 border border-gray-200 space-y-2.5">
                 <div class="flex justify-between items-center text-xs">
-                  <span class="text-gray-500">Posisi</span>
+                  <span class="text-gray-500">{{ locale === 'en' ? 'Position' : 'Posisi' }}</span>
                   <span class="font-bold text-gray-900">{{ selectedApp.job_title }}</span>
                 </div>
                 <div v-if="selectedApp.job_posting?.department" class="flex justify-between items-center text-xs">
-                  <span class="text-gray-500">Departemen</span>
+                  <span class="text-gray-500">{{ locale === 'en' ? 'Department' : 'Departemen' }}</span>
                   <span class="font-medium text-gray-900">{{ selectedApp.job_posting.department }}</span>
                 </div>
                 <div v-if="selectedApp.job_posting?.location" class="flex justify-between items-center text-xs">
-                  <span class="text-gray-500">Lokasi Penempatan</span>
+                  <span class="text-gray-500">{{ locale === 'en' ? 'Placement Location' : 'Lokasi Penempatan' }}</span>
                   <span class="font-medium text-gray-900">{{ selectedApp.job_posting.location }}</span>
                 </div>
                 <div v-if="selectedApp.job_posting?.type" class="flex justify-between items-center text-xs">
-                  <span class="text-gray-500">Tipe Kontrak</span>
+                  <span class="text-gray-500">{{ locale === 'en' ? 'Contract Type' : 'Tipe Kontrak' }}</span>
                   <span class="font-medium text-gray-900">{{ formatJobType(selectedApp.job_posting.type) }}</span>
                 </div>
                 <div class="flex justify-between items-center text-xs">
-                  <span class="text-gray-500">Tanggal Kirim</span>
+                  <span class="text-gray-500">{{ locale === 'en' ? 'Submission Date' : 'Tanggal Kirim' }}</span>
                   <span class="font-medium text-gray-900">{{ formatDate(selectedApp.created_at) }}</span>
                 </div>
                 <div v-if="selectedApp.cv_path" class="flex justify-between items-center text-xs pt-1 border-t border-gray-200">
-                  <span class="text-gray-500">Berkas CV Pelamar</span>
+                  <span class="text-gray-500">{{ locale === 'en' ? 'Applicant CV File' : 'Berkas CV Pelamar' }}</span>
                   <a 
                     :href="formatStorageUrl(selectedApp.cv_path)" 
                     target="_blank"
                     class="font-bold text-red-600 hover:text-red-700 flex items-center gap-1 cursor-pointer"
                   >
-                    <span>{{ selectedApp.cv_filename || 'Lihat Berkas CV' }}</span>
+                    <span>{{ selectedApp.cv_filename || (locale === 'en' ? 'View CV Document' : 'Lihat Berkas CV') }}</span>
                     <ExternalLink class="w-3 h-3" />
                   </a>
                 </div>
@@ -726,7 +765,7 @@ watch(isLoggedIn, async (val) => {
             <!-- Activity Log / Timeline -->
             <div class="space-y-3 border-t border-gray-100 pt-5">
               <span class="text-[11px] font-bold text-gray-400 uppercase tracking-wider block">
-                Riwayat Aktivitas &amp; Log Proses
+                {{ locale === 'en' ? 'Activity History & Progress Log' : 'Riwayat Aktivitas & Log Proses' }}
               </span>
               
               <div class="space-y-4 relative pl-5 border-l-2 border-gray-200">
@@ -755,7 +794,6 @@ watch(isLoggedIn, async (val) => {
                 </div>
               </div>
             </div>
-
 
           </template>
 

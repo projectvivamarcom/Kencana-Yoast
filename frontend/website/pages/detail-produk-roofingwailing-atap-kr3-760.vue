@@ -37,14 +37,14 @@ const {
 } = useKr3Product()
 
 useHead({
-  title: 'Detail Produk Roofing & Walling / KR-3 (760) - Kencana Ahlinya Baja Ringan',
+  title: 'Detail Produk Roofing & Walling / KR 3760 - Kencana Ahlinya Baja Ringan',
   meta: [
     {
       name: 'description',
       content:
-        'Produk / Roofing & Walling / Atap / KR-3 (760). Atap 3 gelombang trapesium dengan tinggi gelombang 30 mm (deep rib), daya tampung air debit besar, dan profil rusuk penguat tengah dari KENCANA.'
+        'Produk / Roofing & Walling / Atap / KR 3760. Atap 3 gelombang trapesium dengan tinggi gelombang 30 mm (deep rib), daya tampung air debit besar, dan profil rusuk penguat tengah dari KENCANA.'
     },
-    { property: 'og:title', content: 'Detail Produk KR-3 (760) - Kencana Ahlinya Baja Ringan' },
+    { property: 'og:title', content: 'Detail Produk KR 3760 - Kencana Ahlinya Baja Ringan' },
     {
       property: 'og:description',
       content:
@@ -146,11 +146,11 @@ useHead({
       />
     </section>
 
-    <!-- 7. Lightbox Modal: Gambar Teknis Spek KR-3 Blueprint -->
+    <!-- 7. Lightbox Modal: Gambar Teknis Spek KR 3760 Blueprint -->
     <TechnicalDrawingModal
       :is-open="isTechnicalDrawingOpen"
       :image-url="productData.technicalDrawingImage"
-      title="Gambar Teknis Spek KR-3 (760) — KENCANA"
+      title="Gambar Teknis Spek KR 3760 — KENCANA"
       @close="closeTechnicalDrawing"
     />
   </div>

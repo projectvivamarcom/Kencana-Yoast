@@ -1,7 +1,10 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { ArrowRight, ShieldCheck, Hammer, Layers, Bookmark } from 'lucide-vue-next'
+import { ArrowRight, Bookmark } from 'lucide-vue-next'
 import type { SubStrukturalExpandingItem } from '~/composables/useSubStrukturalProducts'
+import { useI18n } from '~/composables/useI18n'
+
+const { locale } = useI18n()
 
 const props = defineProps<{
   heading: string
@@ -59,14 +62,12 @@ const onKeydown = (e: KeyboardEvent, id: string) => {
           @keydown="onKeydown($event, item.id)"
           class="relative h-[440px] rounded-[24px] overflow-hidden cursor-pointer select-none transition-all duration-700 ease-[cubic-bezier(0.25,1,0.5,1)] focus:outline-none focus:ring-2 focus:ring-[#E31E24]"
           :class="[
-            items.length === 1
-              ? 'w-full shadow-xl'
-              : activeId === item.id
-                ? 'flex-[5] shadow-2xl'
-                : 'flex-[1] hover:flex-[1.2] shadow-sm'
+            activeId === item.id
+              ? 'flex-[5] shadow-2xl'
+              : 'flex-[1] hover:flex-[1.2] shadow-sm'
           ]"
         >
-          <!-- Background Image with Zoom on Active -->
+          <!-- Background Photo with Zoom on Active -->
           <div
             class="absolute inset-0 w-full h-full bg-cover bg-center transition-transform duration-700 ease-out"
             :class="activeId === item.id ? 'scale-105' : 'scale-100'"
@@ -75,8 +76,8 @@ const onKeydown = (e: KeyboardEvent, id: string) => {
 
           <!-- Gradient Overlays for contrast -->
           <div
-            class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/45 to-black/25 transition-opacity duration-500"
-            :class="activeId === item.id ? 'opacity-100' : 'opacity-80 hover:opacity-90'"
+            class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/40 to-black/20 transition-opacity duration-500"
+            :class="activeId === item.id ? 'opacity-100' : 'opacity-75 hover:opacity-85'"
           />
 
           <!-- ACTIVE STATE CONTENT (Fades in when expanded) -->
@@ -96,7 +97,7 @@ const onKeydown = (e: KeyboardEvent, id: string) => {
                 <span class="inline-block text-[11px] font-bold px-3 py-1 rounded-full bg-[#E31E24] text-white tracking-wider uppercase mb-2">
                   {{ item.tag }}
                 </span>
-                <h3 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white mt-1 drop-shadow-md leading-snug">
+                <h3 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white mt-1 drop-shadow-md leading-tight">
                   {{ item.title }}
                 </h3>
               </div>
@@ -110,7 +111,7 @@ const onKeydown = (e: KeyboardEvent, id: string) => {
                   :to="item.href"
                   class="inline-flex items-center gap-2 bg-white text-slate-900 text-xs sm:text-sm font-bold px-5 py-2.5 rounded-full shadow-md hover:bg-[#E31E24] hover:text-white transition-colors group"
                 >
-                  <span>Pelajari Solusi</span>
+                  <span>{{ locale === 'en' ? 'Learn More' : 'Pelajari Solusi' }}</span>
                   <ArrowRight class="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
                 </NuxtLink>
               </div>
@@ -161,7 +162,7 @@ const onKeydown = (e: KeyboardEvent, id: string) => {
               :to="item.href"
               class="inline-flex items-center gap-1.5 text-xs font-bold text-white hover:text-[#ff6b6b] transition-colors"
             >
-              <span>Lihat Detail</span>
+              <span>{{ locale === 'en' ? 'View Details' : 'Lihat Detail' }}</span>
               <ArrowRight class="w-3.5 h-3.5" />
             </NuxtLink>
           </div>
@@ -178,4 +179,3 @@ const onKeydown = (e: KeyboardEvent, id: string) => {
   transform: rotate(180deg);
 }
 </style>
-

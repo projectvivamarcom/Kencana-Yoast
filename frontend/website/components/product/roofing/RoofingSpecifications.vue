@@ -2,6 +2,9 @@
 import { ref, computed, onMounted, nextTick, watch } from 'vue'
 import { Maximize2, RotateCcw } from 'lucide-vue-next'
 import type { ColorSwatchItem } from '~/types/product'
+import { useI18n } from '~/composables/useI18n'
+
+const { t, locale } = useI18n()
 
 interface MetricItem {
   label: string
@@ -303,8 +306,8 @@ const resetCamera = () => {
               type="button"
               @click="resetCamera"
               class="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-white/95 hover:bg-white text-slate-700 hover:text-red-600 shadow-sm hover:shadow border border-slate-200/90 flex items-center justify-center transition-all cursor-pointer focus:outline-none"
-              title="Reset Tampilan 3D"
-              aria-label="Reset Camera Position"
+              :title="t('roofing_shared.reset_3d')"
+              :aria-label="t('roofing_shared.reset_3d')"
             >
               <RotateCcw :size="15" />
             </button>
@@ -312,8 +315,8 @@ const resetCamera = () => {
               type="button"
               @click="toggleFullscreen"
               class="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-white/95 hover:bg-white text-slate-700 hover:text-red-600 shadow-sm hover:shadow border border-slate-200/90 flex items-center justify-center transition-all cursor-pointer focus:outline-none"
-              title="Layar Penuh"
-              aria-label="Toggle Fullscreen"
+              :title="t('roofing_shared.fullscreen')"
+              :aria-label="t('roofing_shared.fullscreen')"
             >
               <Maximize2 :size="16" />
             </button>
@@ -324,7 +327,7 @@ const resetCamera = () => {
         <div v-else class="relative w-full h-full flex items-center justify-center p-6 select-none group">
           <div class="absolute top-3 left-3 bg-white/90 backdrop-blur-xs text-[10.5px] font-bold px-3 py-1 rounded-full text-slate-700 border border-slate-200/90 shadow-xs flex items-center gap-1.5 z-10">
             <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-            Render Profil 3D Presisi
+            {{ t('roofing_shared.precision_render') }}
           </div>
           <img
             :src="model3dUrl"
@@ -339,7 +342,7 @@ const resetCamera = () => {
         <!-- 1. Material -->
         <div v-if="materialName">
           <span class="text-[11px] sm:text-xs font-semibold text-slate-500 uppercase tracking-wider block mb-0.5">
-            Material
+            {{ t('roofing_shared.material') }}
           </span>
           <h2 class="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
             {{ materialName }}
@@ -376,7 +379,7 @@ const resetCamera = () => {
         <div v-if="swatches && swatches.length > 0" class="pt-1">
           <div class="flex items-center gap-2.5 sm:gap-3 flex-wrap">
             <span class="text-xs font-bold text-slate-700 shrink-0">
-              Warna
+              {{ t('roofing_shared.color') }}
             </span>
 
             <!-- Rounded Pill Capsule holding the circular swatches -->
@@ -428,7 +431,7 @@ const resetCamera = () => {
           <!-- Color Footnote -->
           <div class="flex items-center justify-between mt-2 max-w-sm">
             <span class="text-[11px] text-slate-400 italic font-medium">
-              *Warna sesuai pemesanan
+              {{ t('roofing_shared.colors_on_order') }}
             </span>
             <span class="text-[11px] font-semibold text-slate-600 truncate max-w-[180px]">
               {{ activeSwatch.name }}

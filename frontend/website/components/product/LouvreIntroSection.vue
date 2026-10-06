@@ -1,5 +1,10 @@
 <script setup lang="ts">
+import { computed } from 'vue'
 import type { LouvreShowcaseItem } from '~/composables/useLouvreProduct'
+import { useI18n } from '~/composables/useI18n'
+
+const { locale } = useI18n()
+const isEn = computed(() => locale.value === 'en')
 
 defineProps<{
   badge?: string
@@ -18,7 +23,7 @@ defineProps<{
       <div class="flex justify-center items-center mb-8 sm:mb-10">
         <img
           :src="sideImage"
-          :alt="`Produk ${heading} KENCANA`"
+          :alt="isEn ? `KENCANA ${heading} Product` : `Produk ${heading} KENCANA`"
           class="w-auto h-[260px] sm:h-[360px] md:h-[440px] object-contain transition-transform duration-500 hover:scale-105"
           loading="lazy"
         />
@@ -47,10 +52,10 @@ defineProps<{
         <!-- Section Header -->
         <div class="text-center max-w-xl mx-auto mb-8 sm:mb-12">
           <span class="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-slate-500 block mb-1">
-            Teknologi &amp; Anatomi Produk
+            {{ isEn ? 'Product Anatomy & Technology' : 'Teknologi & Anatomi Produk' }}
           </span>
           <h3 class="text-lg sm:text-xl md:text-2xl font-extrabold text-slate-900 tracking-tight">
-            Keunggulan Struktur &amp; Desain Louvre KENCANA
+            {{ isEn ? 'KENCANA Louvre Structural & Design Advantages' : 'Keunggulan Struktur & Desain Louvre KENCANA' }}
           </h3>
         </div>
 

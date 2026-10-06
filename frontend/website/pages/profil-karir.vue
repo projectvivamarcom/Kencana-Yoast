@@ -13,11 +13,29 @@ import type {
 } from '~/composables/useCareerProfile'
 import { useMemberAuth } from '~/composables/useMemberAuth'
 
+import { useI18n } from '~/composables/useI18n'
+
 definePageMeta({ layout: 'default' })
 
+const { locale } = useI18n()
+
+useHead({
+  title: computed(() => locale.value === 'en' ? 'My Career Profile — PT Kencana Maju Bersama' : 'Profil Karir Saya — PT Kencana Maju Bersama'),
+  meta: [
+    {
+      name: 'description',
+      content: computed(() => locale.value === 'en'
+        ? 'Complete your career profile to apply for job opportunities at PT Kencana Maju Bersama.'
+        : 'Lengkapi profil karir Anda untuk melamar lowongan pekerjaan di PT Kencana Maju Bersama.')
+    }
+  ]
+})
+
 useSeoMeta({
-  title: 'Profil Karir Saya — PT Kencana Maju Bersama',
-  description: 'Lengkapi profil karir Anda untuk melamar lowongan pekerjaan di PT Kencana Maju Bersama.',
+  title: computed(() => locale.value === 'en' ? 'My Career Profile — PT Kencana Maju Bersama' : 'Profil Karir Saya — PT Kencana Maju Bersama'),
+  description: computed(() => locale.value === 'en'
+    ? 'Complete your career profile to apply for job opportunities at PT Kencana Maju Bersama.'
+    : 'Lengkapi profil karir Anda untuk melamar lowongan pekerjaan di PT Kencana Maju Bersama.'),
 })
 
 const { isLoggedIn, user, openAuthModal, initAuth } = useMemberAuth()
@@ -40,18 +58,21 @@ interface SectionItem {
   flag: string
 }
 
-const sectionList: SectionItem[] = [
-  { key: 'personal',    num: '01', label: 'Data Diri',                 shortLabel: 'Data Diri',    flag: 'personal_done' },
-  { key: 'education',   num: '02', label: 'Pendidikan Terakhir',       shortLabel: 'Pendidikan',   flag: 'education_done' },
-  { key: 'experience',  num: '03', label: 'Pengalaman Kerja',          shortLabel: 'Pengalaman',   flag: 'experience_done' },
-  { key: 'competency',  num: '04', label: 'Kompetensi & Sertifikasi',  shortLabel: 'Kompetensi',   flag: 'competency_done' },
-  { key: 'family',      num: '05', label: 'Hubungan Keluarga',        shortLabel: 'Keluarga',     flag: 'family_done' },
-  { key: 'health',      num: '06', label: 'Screening Kesehatan',       shortLabel: 'Kesehatan',    flag: 'health_done' },
-  { key: 'additional',  num: '07', label: 'Informasi Tambahan',        shortLabel: 'Info Tambahan',flag: 'additional_done' },
-]
+const sectionList = computed<SectionItem[]>(() => {
+  const isEn = locale.value === 'en'
+  return [
+    { key: 'personal',    num: '01', label: isEn ? 'Personal Information' : 'Data Diri',                 shortLabel: isEn ? 'Personal' : 'Data Diri',    flag: 'personal_done' },
+    { key: 'education',   num: '02', label: isEn ? 'Education Background' : 'Pendidikan Terakhir',       shortLabel: isEn ? 'Education' : 'Pendidikan',   flag: 'education_done' },
+    { key: 'experience',  num: '03', label: isEn ? 'Work Experience' : 'Pengalaman Kerja',          shortLabel: isEn ? 'Experience' : 'Pengalaman',   flag: 'experience_done' },
+    { key: 'competency',  num: '04', label: isEn ? 'Skills & Certifications' : 'Kompetensi & Sertifikasi',  shortLabel: isEn ? 'Skills' : 'Kompetensi',   flag: 'competency_done' },
+    { key: 'family',      num: '05', label: isEn ? 'Family Relations' : 'Hubungan Keluarga',        shortLabel: isEn ? 'Family' : 'Keluarga',     flag: 'family_done' },
+    { key: 'health',      num: '06', label: isEn ? 'Health Screening' : 'Screening Kesehatan',       shortLabel: isEn ? 'Health' : 'Kesehatan',    flag: 'health_done' },
+    { key: 'additional',  num: '07', label: isEn ? 'Additional Information' : 'Informasi Tambahan',        shortLabel: isEn ? 'Additional' : 'Info Tambahan',flag: 'additional_done' },
+  ]
+})
 
 const activeSection = ref('personal')
-const currentIndex = computed(() => sectionList.findIndex(s => s.key === activeSection.value))
+const currentIndex = computed(() => sectionList.value.findIndex(s => s.key === activeSection.value))
 const sectionDone = (flag: string) => {
   if (flag === 'personal_done') {
     return !!(profile.value?.sections as any)?.personal_done && !!profile.value?.photo_path
@@ -61,7 +82,7 @@ const sectionDone = (flag: string) => {
 
 const completedSectionsCount = computed(() => {
   if (!profile.value?.sections) return 0
-  return sectionList.filter(s => sectionDone(s.flag)).length
+  return sectionList.value.filter(s => sectionDone(s.flag)).length
 })
 
 // ── Incomplete Modal State ────────────────────────────────
@@ -565,7 +586,12 @@ const skillAndSoftwareList = computed(() =>
 const certificationList = computed(() =>
   profile.value?.competencies?.filter(c => c.type === 'certification') ?? []
 )
-const levelLabel = (l?: number) => ['', 'Sangat Dasar', 'Dasar', 'Menengah', 'Mahir', 'Ahli'][l ?? 0] ?? '-'
+const levelLabel = (l?: number) => {
+  const isEn = locale.value === 'en'
+  return (isEn
+    ? ['', 'Beginner', 'Basic', 'Intermediate', 'Advanced', 'Expert']
+    : ['', 'Sangat Dasar', 'Dasar', 'Menengah', 'Mahir', 'Ahli'])[l ?? 0] ?? '-'
+}
 
 // ── SECTION 5: HUBUNGAN KELUARGA ──────────────────────────
 const hasKmbRelative = ref<'ya' | 'tidak'>('tidak')
@@ -683,30 +709,36 @@ const onSaveFamilySection = async (advanceToNext = true) => {
 }
 
 // ── SECTION 6: SCREENING KESEHATAN ────────────────────────
-const healthConditionsCol1 = [
-  { key: 'blood_pressure', label: 'Tekanan darah (hipertensi / hipotensi)' },
-  { key: 'stroke', label: 'Gangguan pembuluh darah otak (stroke)' },
-  { key: 'lung_disease', label: 'Paru-paru, TBC, Asthma, bronkitis, sesak napas' },
-  { key: 'liver_gallbladder', label: 'Hepatitis, batu empedu, infeksi kantung empedu' },
-  { key: 'kidney_disease', label: 'Penyakit ginjal, batu ginjal, saluran kemih' },
-  { key: 'bone_disorder', label: 'Penyakit tulang punggung, otot, sendi' },
-  { key: 'skin_disease', label: 'Gangguan kulit menahun' },
-  { key: 'hemorrhoid_prostate', label: 'Wasir, hernia, prostat, gangguan kelenjar' },
-  { key: 'mental_disorder', label: 'Gangguan mental dan jiwa' },
-  { key: 'substance_abuse', label: 'Ketergantungan obat / alkohol / zat adiktif' },
-]
+const healthConditionsCol1 = computed(() => {
+  const isEn = locale.value === 'en'
+  return [
+    { key: 'blood_pressure', label: isEn ? 'Blood pressure (hypertension / hypotension)' : 'Tekanan darah (hipertensi / hipotensi)' },
+    { key: 'stroke', label: isEn ? 'Cerebrovascular disorder (stroke)' : 'Gangguan pembuluh darah otak (stroke)' },
+    { key: 'lung_disease', label: isEn ? 'Lungs, TB, Asthma, bronchitis, shortness of breath' : 'Paru-paru, TBC, Asthma, bronkitis, sesak napas' },
+    { key: 'liver_gallbladder', label: isEn ? 'Hepatitis, gallstones, gallbladder infection' : 'Hepatitis, batu empedu, infeksi kantung empedu' },
+    { key: 'kidney_disease', label: isEn ? 'Kidney disease, kidney stones, urinary tract' : 'Penyakit ginjal, batu ginjal, saluran kemih' },
+    { key: 'bone_disorder', label: isEn ? 'Spinal, muscular, or joint disorders' : 'Penyakit tulang punggung, otot, sendi' },
+    { key: 'skin_disease', label: isEn ? 'Chronic skin conditions' : 'Gangguan kulit menahun' },
+    { key: 'hemorrhoid_prostate', label: isEn ? 'Hemorrhoids, hernia, prostate, glandular disorders' : 'Wasir, hernia, prostat, gangguan kelenjar' },
+    { key: 'mental_disorder', label: isEn ? 'Mental or psychological disorders' : 'Gangguan mental dan jiwa' },
+    { key: 'substance_abuse', label: isEn ? 'Drug / alcohol / addictive substance dependence' : 'Ketergantungan obat / alkohol / zat adiktif' },
+  ]
+})
 
-const healthConditionsCol2 = [
-  { key: 'blood_disorder', label: 'Kelainan darah (anemia kronis, hemofilia)' },
-  { key: 'vertigo_headache', label: 'Sakit kepala terus-menerus, vertigo akut' },
-  { key: 'heart_disease', label: 'Penyakit jantung, nyeri dada kronis' },
-  { key: 'diabetes', label: 'Kencing manis (diabetes mellitus)' },
-  { key: 'digestive_disorder', label: 'Gangguan pencernaan, tukak lambung kronis' },
-  { key: 'epilepsy_nerve', label: 'Gangguan saraf, kejang / epilepsi' },
-  { key: 'tumor_growth', label: 'Tumor atau pertumbuhan abnormal' },
-  { key: 'severe_injury', label: 'Cedera fisik berat yang membatasi gerak' },
-  { key: 'reproductive_disorder', label: 'Gangguan sistem reproduksi' },
-]
+const healthConditionsCol2 = computed(() => {
+  const isEn = locale.value === 'en'
+  return [
+    { key: 'blood_disorder', label: isEn ? 'Blood disorders (chronic anemia, hemophilia)' : 'Kelainan darah (anemia kronis, hemofilia)' },
+    { key: 'vertigo_headache', label: isEn ? 'Persistent headaches, acute vertigo' : 'Sakit kepala terus-menerus, vertigo akut' },
+    { key: 'heart_disease', label: isEn ? 'Heart disease, chronic chest pain' : 'Penyakit jantung, nyeri dada kronis' },
+    { key: 'diabetes', label: isEn ? 'Diabetes mellitus' : 'Kencing manis (diabetes mellitus)' },
+    { key: 'digestive_disorder', label: isEn ? 'Digestive disorders, chronic peptic ulcer' : 'Gangguan pencernaan, tukak lambung kronis' },
+    { key: 'epilepsy_nerve', label: isEn ? 'Nervous disorders, seizures / epilepsy' : 'Gangguan saraf, kejang / epilepsi' },
+    { key: 'tumor_growth', label: isEn ? 'Tumors or abnormal growths' : 'Tumor atau pertumbuhan abnormal' },
+    { key: 'severe_injury', label: isEn ? 'Severe physical injury restricting mobility' : 'Cedera fisik berat yang membatasi gerak' },
+    { key: 'reproductive_disorder', label: isEn ? 'Reproductive system disorders' : 'Gangguan sistem reproduksi' },
+  ]
+})
 
 const healthForm = ref<Partial<CareerHealthScreening>>({
   blood_pressure: false, stroke: false, lung_disease: false, liver_gallbladder: false,
@@ -729,26 +761,29 @@ const initHealthForm = () => {
 const onSaveHealth = async (advanceToNext = true) => {
   const result = await saveHealthScreening(healthForm.value)
   if (result.success) {
-    showToast('success', 'Screening kesehatan berhasil disimpan.')
+    showToast('success', locale.value === 'en' ? 'Health screening successfully saved.' : 'Screening kesehatan berhasil disimpan.')
     if (advanceToNext) {
       activeSection.value = 'additional'
       window.scrollTo({ top: 0, behavior: 'smooth' })
     }
     return true
   } else {
-    showToast('error', getErrorMessage(result, 'Gagal menyimpan data kesehatan.'))
+    showToast('error', getErrorMessage(result, locale.value === 'en' ? 'Failed to save health data.' : 'Gagal menyimpan data kesehatan.'))
     return false
   }
 }
 
 // ── SECTION 7: INFORMASI TAMBAHAN ─────────────────────────
-const availableInOptions = [
-  { value: 'Secepatnya', label: 'Secepatnya' },
-  { value: '2 Minggu', label: '2 Minggu' },
-  { value: '1 Bulan', label: '1 Bulan' },
-  { value: '2 Bulan', label: '2 Bulan' },
-  { value: '3 Bulan', label: '3 Bulan' },
-]
+const availableInOptions = computed(() => {
+  const isEn = locale.value === 'en'
+  return [
+    { value: 'Secepatnya', label: isEn ? 'Immediately' : 'Secepatnya' },
+    { value: '2 Minggu', label: isEn ? 'In 2 Weeks' : '2 Minggu' },
+    { value: '1 Bulan', label: isEn ? 'In 1 Month' : '1 Bulan' },
+    { value: '2 Bulan', label: isEn ? 'In 2 Months' : '2 Bulan' },
+    { value: '3 Bulan', label: isEn ? 'In 3 Months' : '3 Bulan' },
+  ]
+})
 
 const jobCategoryOptions = [
   'Produksi & Manufaktur',
@@ -761,6 +796,22 @@ const jobCategoryOptions = [
   'Purchasing & Pengadaan',
   'Quality Control (QC)',
 ]
+
+const formatJobCategory = (cat: string) => {
+  if (locale.value !== 'en') return cat
+  const map: Record<string, string> = {
+    'Produksi & Manufaktur': 'Production & Manufacturing',
+    'Logistik & Supply Chain': 'Logistics & Supply Chain',
+    'Sales & Marketing': 'Sales & Marketing',
+    'Keuangan & Akuntansi': 'Finance & Accounting',
+    'Teknik & Maintenance': 'Engineering & Maintenance',
+    'HR & General Affairs': 'HR & General Affairs',
+    'Teknologi Informasi (IT)': 'Information Technology (IT)',
+    'Purchasing & Pengadaan': 'Purchasing & Procurement',
+    'Quality Control (QC)': 'Quality Control (QC)',
+  }
+  return map[cat] || cat
+}
 
 const addlForm = ref<Partial<CareerAdditionalInfo>>({
   willing_shift: false,
@@ -929,8 +980,8 @@ const selectSection = (key: string) => {
 }
 
 const goToNextSection = () => {
-  if (currentIndex.value < sectionList.length - 1) {
-    activeSection.value = sectionList[currentIndex.value + 1].key
+  if (currentIndex.value < sectionList.value.length - 1) {
+    activeSection.value = sectionList.value[currentIndex.value + 1].key
     if (typeof window !== 'undefined') {
       if (!scrollToFormOnMobile()) {
         window.scrollTo({ top: 0, behavior: 'smooth' })
@@ -941,7 +992,7 @@ const goToNextSection = () => {
 
 const goToPrevSection = () => {
   if (currentIndex.value > 0) {
-    activeSection.value = sectionList[currentIndex.value - 1].key
+    activeSection.value = sectionList.value[currentIndex.value - 1].key
     if (typeof window !== 'undefined') {
       if (!scrollToFormOnMobile()) {
         window.scrollTo({ top: 0, behavior: 'smooth' })
@@ -1059,10 +1110,10 @@ const educationLevels = ['SD', 'SMP', 'SMA', 'SMK', 'D1', 'D2', 'D3', 'D4', 'S1'
       <!-- Breadcrumb Navigation -->
       <nav class="flex items-center gap-2 text-xs sm:text-sm mb-4" aria-label="Breadcrumb">
         <NuxtLink to="/karir" class="text-slate-500 hover:text-red-600 transition-colors font-medium">
-          Karir
+          {{ locale === 'en' ? 'Careers' : 'Karir' }}
         </NuxtLink>
         <span class="text-slate-300">/</span>
-        <span class="text-slate-900 font-semibold">Profil Karir Saya</span>
+        <span class="text-slate-900 font-semibold">{{ locale === 'en' ? 'My Career Profile' : 'Profil Karir Saya' }}</span>
       </nav>
 
       <!-- Top Header Card (Modern Candidate Dashboard Hub) -->
@@ -1072,16 +1123,16 @@ const educationLevels = ['SD', 'SMP', 'SMA', 'SMK', 'D1', 'D2', 'D3', 'D4', 'S1'
           <div class="max-w-2xl">
             <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-[11px] font-bold bg-red-50 text-red-700 tracking-wide mb-2.5 border border-red-200/60">
               <span class="w-1.5 h-1.5 rounded-full bg-red-600 animate-pulse" />
-              <span>PORTAL REKRUTMEN PT KENCANA MAJU BERSAMA</span>
+              <span>{{ locale === 'en' ? 'PT KENCANA MAJU BERSAMA RECRUITMENT PORTAL' : 'PORTAL REKRUTMEN PT KENCANA MAJU BERSAMA' }}</span>
             </div>
             <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight flex items-center gap-2 flex-wrap">
-              <span>Formulir Profil Karir</span>
+              <span>{{ locale === 'en' ? 'Career Profile Form' : 'Formulir Profil Karir' }}</span>
               <span v-if="applicantName && applicantName !== 'Pelamar'" class="text-slate-400 font-normal text-base hidden sm:inline">
                 · {{ applicantName }}
               </span>
             </h1>
             <p class="text-xs sm:text-sm text-slate-500 mt-1.5 leading-relaxed">
-              Lengkapi 7 langkah profil karir Anda secara akurat. Data yang valid akan otomatis digunakan oleh tim HRD Kencana saat Anda melamar lowongan.
+              {{ locale === 'en' ? 'Accurately complete your 7-step career profile. Validated data will be automatically used by the Kencana HR team when you apply for positions.' : 'Lengkapi 7 langkah profil karir Anda secara akurat. Data yang valid akan otomatis digunakan oleh tim HRD Kencana saat Anda melamar lowongan.' }}
             </p>
           </div>
 
@@ -1089,7 +1140,7 @@ const educationLevels = ['SD', 'SMP', 'SMA', 'SMK', 'D1', 'D2', 'D3', 'D4', 'S1'
           <div class="bg-slate-50/90 rounded-2xl border border-slate-200/90 p-4 sm:p-5 min-w-[280px] lg:max-w-xs w-full shadow-xs flex flex-col justify-between gap-3 shrink-0">
             <div>
               <div class="flex items-center justify-between mb-1.5">
-                <span class="text-xs font-bold text-slate-800">Status Kelengkapan</span>
+                <span class="text-xs font-bold text-slate-800">{{ locale === 'en' ? 'Completeness Status' : 'Status Kelengkapan' }}</span>
                 <span class="text-xs font-extrabold text-red-600 font-mono">{{ profile?.completion_pct ?? 0 }}%</span>
               </div>
               <div class="h-2.5 bg-slate-200 rounded-full overflow-hidden p-0.5">
@@ -1099,9 +1150,9 @@ const educationLevels = ['SD', 'SMP', 'SMA', 'SMK', 'D1', 'D2', 'D3', 'D4', 'S1'
                 />
               </div>
               <div class="flex items-center justify-between text-[11px] mt-1.5">
-                <span class="text-slate-500 font-medium">{{ completedSectionsCount }} dari 7 bagian terisi</span>
+                <span class="text-slate-500 font-medium">{{ locale === 'en' ? `${completedSectionsCount} of 7 sections completed` : `${completedSectionsCount} dari 7 bagian terisi` }}</span>
                 <span v-if="profile?.is_eligible_to_apply" class="text-emerald-700 font-bold flex items-center gap-1">
-                  <Check class="w-3.5 h-3.5 stroke-[2.5]" /> Siap Melamar
+                  <Check class="w-3.5 h-3.5 stroke-[2.5]" /> {{ locale === 'en' ? 'Ready to Apply' : 'Siap Melamar' }}
                 </span>
                 <button
                   v-else
@@ -1109,7 +1160,7 @@ const educationLevels = ['SD', 'SMP', 'SMA', 'SMK', 'D1', 'D2', 'D3', 'D4', 'S1'
                   class="font-semibold text-red-600 hover:text-red-700 underline cursor-pointer"
                   @click="isIncompleteModalOpen = true"
                 >
-                  Cek Kekurangan
+                  {{ locale === 'en' ? 'Check Missing' : 'Cek Kekurangan' }}
                 </button>
               </div>
             </div>
@@ -1120,7 +1171,7 @@ const educationLevels = ['SD', 'SMP', 'SMA', 'SMK', 'D1', 'D2', 'D3', 'D4', 'S1'
               to="/karir"
               class="w-full py-2.5 px-4 rounded-xl bg-red-600 hover:bg-red-700 active:scale-95 text-white text-xs font-bold transition-all shadow-sm shadow-red-600/30 flex items-center justify-center gap-2"
             >
-              <span>Lamar Pekerjaan Sekarang</span>
+              <span>{{ locale === 'en' ? 'Apply for Jobs Now' : 'Lamar Pekerjaan Sekarang' }}</span>
               <ArrowRight class="w-3.5 h-3.5" />
             </NuxtLink>
             <button
@@ -1129,7 +1180,7 @@ const educationLevels = ['SD', 'SMP', 'SMA', 'SMK', 'D1', 'D2', 'D3', 'D4', 'S1'
               @click="isIncompleteModalOpen = true"
               class="w-full py-2.5 px-4 rounded-xl bg-red-600 hover:bg-red-700 active:scale-95 text-white text-xs font-bold transition-all shadow-sm shadow-red-600/30 flex items-center justify-center gap-2 cursor-pointer"
             >
-              <span>Lengkapi Profil ({{ 7 - completedSectionsCount }} Bagian Lagi)</span>
+              <span>{{ locale === 'en' ? `Complete Profile (${7 - completedSectionsCount} More Sections)` : `Lengkapi Profil (${7 - completedSectionsCount} Bagian Lagi)` }}</span>
               <ArrowRight class="w-3.5 h-3.5" />
             </button>
           </div>
@@ -1139,7 +1190,7 @@ const educationLevels = ['SD', 'SMP', 'SMA', 'SMK', 'D1', 'D2', 'D3', 'D4', 'S1'
         <div class="bg-slate-50/70 border-t border-slate-200/80 px-4 sm:px-6 py-2.5 overflow-x-auto scrollbar-none">
           <div class="flex items-center gap-2 min-w-max">
             <span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider mr-1 hidden sm:inline">
-              Langkah:
+              {{ locale === 'en' ? 'Steps:' : 'Langkah:' }}
             </span>
             <button
               v-for="sec in sectionList"
@@ -1182,7 +1233,7 @@ const educationLevels = ['SD', 'SMP', 'SMA', 'SMK', 'D1', 'D2', 'D3', 'D4', 'S1'
                 <div
                   class="w-16 h-16 rounded-full overflow-hidden border-2 border-slate-200 bg-slate-100 flex items-center justify-center cursor-pointer group shadow-sm relative"
                   @click="currentPhotoUrl ? (photoPreviewModal = true) : photoInputRef?.click()"
-                  title="Klik untuk melihat / mengganti foto profil"
+                  :title="locale === 'en' ? 'Click to view / update profile photo' : 'Klik untuk melihat / mengganti foto profil'"
                 >
                   <img
                     v-if="currentPhotoUrl"
@@ -1208,7 +1259,7 @@ const educationLevels = ['SD', 'SMP', 'SMA', 'SMK', 'D1', 'D2', 'D3', 'D4', 'S1'
                   type="button"
                   @click.stop="photoInputRef?.click()"
                   class="absolute -bottom-1 -right-1 w-6 h-6 bg-red-600 hover:bg-red-700 text-white rounded-full flex items-center justify-center shadow-sm border-2 border-white cursor-pointer transition-colors"
-                  title="Unggah Foto Profil"
+                  :title="locale === 'en' ? 'Upload Profile Photo' : 'Unggah Foto Profil'"
                 >
                   <Camera class="w-3 h-3" />
                 </button>
@@ -1217,7 +1268,7 @@ const educationLevels = ['SD', 'SMP', 'SMA', 'SMK', 'D1', 'D2', 'D3', 'D4', 'S1'
 
               <!-- Name & Email -->
               <div class="min-w-0 flex-1">
-                <div class="text-sm font-bold text-slate-900 truncate">{{ user?.name || 'Pelamar' }}</div>
+                <div class="text-sm font-bold text-slate-900 truncate">{{ user?.name || (locale === 'en' ? 'Applicant' : 'Pelamar') }}</div>
                 <div class="text-xs text-slate-500 truncate mt-0.5">{{ user?.email }}</div>
                 
                 <!-- Micro Action Links -->
@@ -1227,7 +1278,7 @@ const educationLevels = ['SD', 'SMP', 'SMA', 'SMK', 'D1', 'D2', 'D3', 'D4', 'S1'
                     @click="photoInputRef?.click()"
                     class="text-[11px] font-semibold text-red-600 hover:text-red-700 transition-colors cursor-pointer"
                   >
-                    {{ currentPhotoUrl ? 'Ganti Foto' : '+ Unggah Foto' }}
+                    {{ currentPhotoUrl ? (locale === 'en' ? 'Change Photo' : 'Ganti Foto') : (locale === 'en' ? '+ Upload Photo' : '+ Unggah Foto') }}
                   </button>
                   <span v-if="currentPhotoUrl" class="text-slate-300">·</span>
                   <button
@@ -1236,7 +1287,7 @@ const educationLevels = ['SD', 'SMP', 'SMA', 'SMK', 'D1', 'D2', 'D3', 'D4', 'S1'
                     @click="onDeletePhoto"
                     class="text-[11px] font-semibold text-slate-400 hover:text-red-600 transition-colors cursor-pointer"
                   >
-                    Hapus
+                    {{ locale === 'en' ? 'Delete' : 'Hapus' }}
                   </button>
                 </div>
               </div>
@@ -1245,8 +1296,8 @@ const educationLevels = ['SD', 'SMP', 'SMA', 'SMK', 'D1', 'D2', 'D3', 'D4', 'S1'
             <!-- Open To Work Switch -->
             <div class="mt-4 pt-4 border-t border-slate-100 flex items-center justify-between">
               <div>
-                <div class="text-xs font-semibold text-slate-800">Status Ketersediaan</div>
-                <div class="text-[11px] text-slate-500">Siap bergabung dengan KMB</div>
+                <div class="text-xs font-semibold text-slate-800">{{ locale === 'en' ? 'Availability Status' : 'Status Ketersediaan' }}</div>
+                <div class="text-[11px] text-slate-500">{{ locale === 'en' ? 'Ready to join KMB' : 'Siap bergabung dengan KMB' }}</div>
               </div>
               <button
                 type="button"
@@ -1276,17 +1327,17 @@ const educationLevels = ['SD', 'SMP', 'SMA', 'SMK', 'D1', 'D2', 'D3', 'D4', 'S1'
             >
               <div class="flex items-center gap-2">
                 <span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">
-                  Daftar Bagian Formulir
+                  {{ locale === 'en' ? 'Form Sections' : 'Daftar Bagian Formulir' }}
                 </span>
                 <span class="lg:hidden text-[10px] font-bold text-red-600 bg-red-50 px-2 py-0.5 rounded-full border border-red-200/60 font-mono">
-                  Langkah {{ currentIndex + 1 }}/7
+                  {{ locale === 'en' ? 'Step' : 'Langkah' }} {{ currentIndex + 1 }}/7
                 </span>
               </div>
               <button
                 type="button"
                 class="lg:hidden text-[11px] font-bold text-slate-500 hover:text-red-600 flex items-center gap-1 cursor-pointer transition-colors"
               >
-                <span>{{ isMobileSectionMenuOpen ? 'Sembunyikan' : 'Buka Menu' }}</span>
+                <span>{{ isMobileSectionMenuOpen ? (locale === 'en' ? 'Hide' : 'Sembunyikan') : (locale === 'en' ? 'Open Menu' : 'Buka Menu') }}</span>
                 <ChevronDown class="w-3.5 h-3.5 transition-transform duration-200" :class="{ 'rotate-180': isMobileSectionMenuOpen }" />
               </button>
             </div>
@@ -1326,16 +1377,16 @@ const educationLevels = ['SD', 'SMP', 'SMA', 'SMK', 'D1', 'D2', 'D3', 'D4', 'S1'
                   <span
                     v-if="sectionDone(sec.flag)"
                     class="w-5 h-5 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center border border-emerald-200/80"
-                    title="Bagian ini sudah terisi lengkap"
+                    :title="locale === 'en' ? 'This section is completed' : 'Bagian ini sudah terisi lengkap'"
                   >
-                    <Check class="w-3 h-3 stroke-[2.5]" />
+                    <Check class="w-3.5 h-3.5 stroke-[2.5]" />
                   </span>
                   <span
                     v-else
                     class="w-5 h-5 rounded-full bg-amber-50 text-amber-600 flex items-center justify-center border border-amber-200/80"
-                    title="Bagian ini belum lengkap"
+                    :title="locale === 'en' ? 'This section is incomplete' : 'Bagian ini belum lengkap'"
                   >
-                    <AlertCircle class="w-3 h-3 stroke-[2.2]" />
+                    <AlertCircle class="w-3.5 h-3.5 stroke-[2.2]" />
                   </span>
                 </div>
               </button>
@@ -1344,9 +1395,9 @@ const educationLevels = ['SD', 'SMP', 'SMA', 'SMK', 'D1', 'D2', 'D3', 'D4', 'S1'
 
           <!-- Quick Job Vacancies CTA Card (Desktop View Only: Visible on large screens in sidebar) -->
           <div class="hidden lg:block bg-slate-900 text-white rounded-2xl p-5 shadow-sm">
-            <h4 class="text-sm font-bold tracking-tight">Cari Peluang Karir</h4>
+            <h4 class="text-sm font-bold tracking-tight">{{ locale === 'en' ? 'Explore Career Openings' : 'Cari Peluang Karir' }}</h4>
             <p class="text-xs text-slate-300 mt-1 leading-relaxed">
-              Lihat posisi yang sedang dibuka dan lamar secara langsung begitu profil Anda siap.
+              {{ locale === 'en' ? 'Browse active job openings and apply directly once your profile is ready.' : 'Lihat posisi yang sedang dibuka dan lamar secara langsung begitu profil Anda siap.' }}
             </p>
             <div class="mt-4">
               <button
@@ -1355,14 +1406,14 @@ const educationLevels = ['SD', 'SMP', 'SMA', 'SMK', 'D1', 'D2', 'D3', 'D4', 'S1'
                 @click="isIncompleteModalOpen = true"
                 class="w-full text-center py-2.5 px-4 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-bold transition-colors cursor-pointer"
               >
-                Lihat Lowongan Pekerjaan
+                {{ locale === 'en' ? 'View Job Openings' : 'Lihat Lowongan Pekerjaan' }}
               </button>
               <NuxtLink
                 v-else
                 to="/karir"
                 class="block w-full text-center py-2.5 px-4 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-bold transition-colors"
               >
-                Lihat Lowongan Pekerjaan
+                {{ locale === 'en' ? 'View Job Openings' : 'Lihat Lowongan Pekerjaan' }}
               </NuxtLink>
             </div>
           </div>
@@ -1374,7 +1425,7 @@ const educationLevels = ['SD', 'SMP', 'SMA', 'SMK', 'D1', 'D2', 'D3', 'D4', 'S1'
           <!-- Loading State -->
           <div v-if="isLoading" class="bg-white rounded-2xl p-16 text-center border border-slate-200/80 shadow-sm">
             <div class="w-8 h-8 border-3 border-red-600 border-t-transparent rounded-full animate-spin mx-auto mb-3" />
-            <div class="text-xs font-semibold text-slate-500">Memuat data profil karir...</div>
+            <div class="text-xs font-semibold text-slate-500">{{ locale === 'en' ? 'Loading career profile data...' : 'Memuat data profil karir...' }}</div>
           </div>
 
           <template v-else>
@@ -1385,32 +1436,32 @@ const educationLevels = ['SD', 'SMP', 'SMA', 'SMK', 'D1', 'D2', 'D3', 'D4', 'S1'
                 <!-- Section Header -->
                 <div class="border-b border-slate-100 pb-4 mb-6">
                   <div class="flex items-center justify-between mb-1">
-                    <span class="text-[11px] font-bold text-red-600 uppercase tracking-wider">Langkah 01 / 07</span>
+                    <span class="text-[11px] font-bold text-red-600 uppercase tracking-wider">{{ locale === 'en' ? 'Step 01 / 07' : 'Langkah 01 / 07' }}</span>
                     <span
                       v-if="sectionDone('personal_done')"
                       class="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200/80 px-2 py-0.5 rounded-md"
                     >
-                      <Check class="w-3 h-3 stroke-[2.5]" /> Terisi Lengkap
+                      <Check class="w-3 h-3 stroke-[2.5]" /> {{ locale === 'en' ? 'Complete' : 'Terisi Lengkap' }}
                     </span>
                     <span
                       v-else
                       class="inline-flex items-center gap-1 text-[11px] font-semibold text-amber-700 bg-amber-50 border border-amber-200/80 px-2 py-0.5 rounded-md"
                     >
-                      <AlertCircle class="w-3 h-3 stroke-[2]" /> Belum Lengkap
+                      <AlertCircle class="w-3 h-3 stroke-[2]" /> {{ locale === 'en' ? 'Incomplete' : 'Belum Lengkap' }}
                     </span>
                   </div>
-                  <h2 class="text-lg font-bold text-slate-900">Data Diri & Identitas</h2>
-                  <p class="text-xs text-slate-500 mt-0.5">Informasi identitas dasar sesuai KTP resmi yang masih berlaku.</p>
+                  <h2 class="text-lg font-bold text-slate-900">{{ locale === 'en' ? 'Personal Data & Identity' : 'Data Diri & Identitas' }}</h2>
+                  <p class="text-xs text-slate-500 mt-0.5">{{ locale === 'en' ? 'Basic identification info according to valid official National ID (KTP).' : 'Informasi identitas dasar sesuai KTP resmi yang masih berlaku.' }}</p>
                 </div>
 
                 <!-- Upload Foto Profil (Ultra Clean & Modern) -->
                 <div class="mb-5">
                   <div class="flex items-center justify-between mb-1.5 flex-wrap gap-1.5">
                     <label class="form-label mb-0">
-                      Foto Profil <span class="text-red-500">*</span>
+                      {{ locale === 'en' ? 'Profile Photo' : 'Foto Profil' }} <span class="text-red-500">*</span>
                     </label>
                     <span class="inline-flex items-center text-[11px] font-semibold text-amber-700 bg-amber-50 border border-amber-200/80 px-2.5 py-0.5 rounded-md">
-                      Ekstensi: JPG, JPEG, PNG (Maksimal 500 KB)
+                      {{ locale === 'en' ? 'Format: JPG, JPEG, PNG (Max 500 KB)' : 'Ekstensi: JPG, JPEG, PNG (Maksimal 500 KB)' }}
                     </span>
                   </div>
 
@@ -1424,7 +1475,7 @@ const educationLevels = ['SD', 'SMP', 'SMA', 'SMK', 'D1', 'D2', 'D3', 'D4', 'S1'
                     >
                       <div v-if="isUploadingPhoto" class="w-3.5 h-3.5 border-2 border-white border-t-transparent rounded-full animate-spin" />
                       <Upload v-else class="w-3.5 h-3.5" />
-                      <span>{{ isUploadingPhoto ? 'Mengunggah...' : currentPhotoUrl ? 'Ganti File' : 'Pilih File' }}</span>
+                      <span>{{ isUploadingPhoto ? (locale === 'en' ? 'Uploading...' : 'Mengunggah...') : currentPhotoUrl ? (locale === 'en' ? 'Change File' : 'Ganti File') : (locale === 'en' ? 'Choose File' : 'Pilih File') }}</span>
                     </button>
 
                     <!-- File Info & Status -->
@@ -1434,14 +1485,14 @@ const educationLevels = ['SD', 'SMP', 'SMA', 'SMK', 'D1', 'D2', 'D3', 'D4', 'S1'
                         <div
                           class="w-8 h-8 rounded-lg overflow-hidden border border-slate-200 bg-slate-100 shrink-0 cursor-pointer shadow-xs hover:ring-2 hover:ring-red-500/30 transition-all"
                           @click="photoPreviewModal = true"
-                          title="Klik untuk melihat foto original"
+                          :title="locale === 'en' ? 'Click to view original photo' : 'Klik untuk melihat foto original'"
                         >
-                          <img :src="currentPhotoUrl" alt="Thumbnail Foto" class="w-full h-full object-cover" />
+                          <img :src="currentPhotoUrl" :alt="locale === 'en' ? 'Photo Thumbnail' : 'Thumbnail Foto'" class="w-full h-full object-cover" />
                         </div>
                         <div class="min-w-0">
-                          <div class="text-xs font-bold text-slate-800 truncate">Foto profil aktif</div>
+                          <div class="text-xs font-bold text-slate-800 truncate">{{ locale === 'en' ? 'Active profile photo' : 'Foto profil aktif' }}</div>
                           <div class="text-[11px] text-emerald-600 font-semibold flex items-center gap-1">
-                            <Check class="w-3 h-3 stroke-[2.5]" /> Dokumen terunggah
+                            <Check class="w-3 h-3 stroke-[2.5]" /> {{ locale === 'en' ? 'Document uploaded' : 'Dokumen terunggah' }}
                           </div>
                         </div>
                       </div>
@@ -1449,12 +1500,12 @@ const educationLevels = ['SD', 'SMP', 'SMA', 'SMK', 'D1', 'D2', 'D3', 'D4', 'S1'
                       <!-- When Uploading -->
                       <div v-else-if="isUploadingPhoto" class="flex items-center gap-2 text-xs font-semibold text-red-600">
                         <div class="w-3.5 h-3.5 border-2 border-red-600 border-t-transparent rounded-full animate-spin" />
-                        <span>Sedang mengunggah foto profil...</span>
+                        <span>{{ locale === 'en' ? 'Uploading profile photo...' : 'Sedang mengunggah foto profil...' }}</span>
                       </div>
 
                       <!-- When Empty -->
                       <div v-else class="text-xs sm:text-sm text-slate-400 select-none">
-                        Belum ada file dipilih
+                        {{ locale === 'en' ? 'No file selected yet' : 'Belum ada file dipilih' }}
                       </div>
 
                       <!-- Actions when Photo Exists -->
@@ -1463,16 +1514,16 @@ const educationLevels = ['SD', 'SMP', 'SMA', 'SMK', 'D1', 'D2', 'D3', 'D4', 'S1'
                           type="button"
                           @click="photoPreviewModal = true"
                           class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold text-slate-700 hover:text-red-600 bg-slate-50 hover:bg-slate-100 rounded-lg border border-slate-200 transition-all cursor-pointer shadow-2xs"
-                          title="Lihat foto profil original"
+                          :title="locale === 'en' ? 'View original profile photo' : 'Lihat foto profil original'"
                         >
                           <Eye class="w-3.5 h-3.5 text-slate-500" />
-                          <span>Lihat Foto</span>
+                          <span>{{ locale === 'en' ? 'View Photo' : 'Lihat Foto' }}</span>
                         </button>
                         <button
                           type="button"
                           @click="onDeletePhoto"
                           class="p-1.5 text-slate-400 hover:text-red-600 hover:bg-red-50 rounded-lg transition-colors cursor-pointer"
-                          title="Hapus foto profil"
+                          :title="locale === 'en' ? 'Delete profile photo' : 'Hapus foto profil'"
                         >
                           <Trash2 class="w-3.5 h-3.5" />
                         </button>
@@ -1484,44 +1535,44 @@ const educationLevels = ['SD', 'SMP', 'SMA', 'SMK', 'D1', 'D2', 'D3', 'D4', 'S1'
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <!-- Nama Lengkap -->
                   <div class="col-span-1 md:col-span-2">
-                    <label class="form-label">Nama Lengkap <span class="text-red-500">*</span></label>
-                    <input v-model="personalForm.full_name" type="text" class="form-input" placeholder="Sesuai KTP" />
+                    <label class="form-label">{{ locale === 'en' ? 'Full Name' : 'Nama Lengkap' }} <span class="text-red-500">*</span></label>
+                    <input v-model="personalForm.full_name" type="text" class="form-input" :placeholder="locale === 'en' ? 'As stated on ID Card' : 'Sesuai KTP'" />
                   </div>
 
                   <!-- Email (Read-only) -->
                   <div>
-                    <label class="form-label">Email Terdaftar <span class="text-red-500">*</span></label>
+                    <label class="form-label">{{ locale === 'en' ? 'Registered Email' : 'Email Terdaftar' }} <span class="text-red-500">*</span></label>
                     <input :value="user?.email" type="email" class="form-input bg-slate-50 text-slate-400 cursor-not-allowed" disabled readonly />
-                    <div class="text-[10px] text-slate-400 mt-1">Email akun login (tidak dapat diubah)</div>
+                    <div class="text-[10px] text-slate-400 mt-1">{{ locale === 'en' ? 'Login account email (cannot be changed)' : 'Email akun login (tidak dapat diubah)' }}</div>
                   </div>
 
                   <!-- No HP / WhatsApp -->
                   <div>
-                    <label class="form-label">No. HP / WhatsApp <span class="text-red-500">*</span></label>
-                    <input v-model="personalForm.phone" type="tel" class="form-input" placeholder="Contoh: 081234567890" />
+                    <label class="form-label">{{ locale === 'en' ? 'Phone / WhatsApp No.' : 'No. HP / WhatsApp' }} <span class="text-red-500">*</span></label>
+                    <input v-model="personalForm.phone" type="tel" class="form-input" :placeholder="locale === 'en' ? 'e.g. 081234567890' : 'Contoh: 081234567890'" />
                   </div>
 
                   <!-- NIK -->
                   <div>
-                    <label class="form-label">NIK (Nomor Induk Kependudukan) <span class="text-red-500">*</span></label>
-                    <input v-model="personalForm.nik" type="text" class="form-input font-mono" placeholder="16 digit angka" maxlength="16" />
+                    <label class="form-label">{{ locale === 'en' ? 'National ID Number (NIK)' : 'NIK (Nomor Induk Kependudukan)' }} <span class="text-red-500">*</span></label>
+                    <input v-model="personalForm.nik" type="text" class="form-input font-mono" :placeholder="locale === 'en' ? '16 numeric digits' : '16 digit angka'" maxlength="16" />
                   </div>
 
                   <!-- Tempat Lahir -->
                   <div>
-                    <label class="form-label">Tempat Lahir <span class="text-red-500">*</span></label>
-                    <input v-model="personalForm.birth_place" type="text" class="form-input" placeholder="Kota / Kabupaten tempat lahir" />
+                    <label class="form-label">{{ locale === 'en' ? 'Place of Birth' : 'Tempat Lahir' }} <span class="text-red-500">*</span></label>
+                    <input v-model="personalForm.birth_place" type="text" class="form-input" :placeholder="locale === 'en' ? 'City / Regency of birth' : 'Kota / Kabupaten tempat lahir'" />
                   </div>
 
                   <!-- Tanggal Lahir -->
                   <div>
-                    <label class="form-label">Tanggal Lahir <span class="text-red-500">*</span></label>
+                    <label class="form-label">{{ locale === 'en' ? 'Date of Birth' : 'Tanggal Lahir' }} <span class="text-red-500">*</span></label>
                     <input v-model="personalForm.birth_date" type="date" class="form-input" />
                   </div>
 
                   <!-- Jenis Kelamin (Segmented Control) -->
                   <div>
-                    <label class="form-label">Jenis Kelamin <span class="text-red-500">*</span></label>
+                    <label class="form-label">{{ locale === 'en' ? 'Gender' : 'Jenis Kelamin' }} <span class="text-red-500">*</span></label>
                     <div class="inline-flex p-1 bg-slate-100 rounded-xl border border-slate-200/80 w-full mt-0.5">
                       <button
                         type="button"
@@ -1531,7 +1582,7 @@ const educationLevels = ['SD', 'SMP', 'SMA', 'SMK', 'D1', 'D2', 'D3', 'D4', 'S1'
                         ]"
                         @click="personalForm.gender = 'male'"
                       >
-                        Laki-laki
+                        {{ locale === 'en' ? 'Male' : 'Laki-laki' }}
                       </button>
                       <button
                         type="button"
@@ -1541,80 +1592,84 @@ const educationLevels = ['SD', 'SMP', 'SMA', 'SMK', 'D1', 'D2', 'D3', 'D4', 'S1'
                         ]"
                         @click="personalForm.gender = 'female'"
                       >
-                        Perempuan
+                        {{ locale === 'en' ? 'Female' : 'Perempuan' }}
                       </button>
                     </div>
                   </div>
 
                   <!-- Agama -->
                   <div>
-                    <label class="form-label">Agama <span class="text-red-500">*</span></label>
+                    <label class="form-label">{{ locale === 'en' ? 'Religion' : 'Agama' }} <span class="text-red-500">*</span></label>
                     <select v-model="personalForm.religion" class="form-input">
-                      <option value="" disabled selected hidden>Pilih Agama</option>
-                      <option v-for="r in ['Islam','Kristen','Katolik','Hindu','Buddha','Konghucu']" :key="r">{{ r }}</option>
+                      <option value="" disabled selected hidden>{{ locale === 'en' ? 'Select Religion' : 'Pilih Agama' }}</option>
+                      <option v-for="r in ['Islam','Kristen','Katolik','Hindu','Buddha','Konghucu']" :key="r" :value="r">
+                        {{ locale === 'en' ? (r === 'Kristen' ? 'Christianity' : r === 'Katolik' ? 'Catholicism' : r === 'Konghucu' ? 'Confucianism' : r === 'Buddha' ? 'Buddhism' : r === 'Hindu' ? 'Hinduism' : r) : r }}
+                      </option>
                     </select>
                   </div>
 
                   <!-- Status Pernikahan -->
                   <div>
-                    <label class="form-label">Status Pernikahan <span class="text-red-500">*</span></label>
+                    <label class="form-label">{{ locale === 'en' ? 'Marital Status' : 'Status Pernikahan' }} <span class="text-red-500">*</span></label>
                     <select v-model="personalForm.marital_status" class="form-input">
-                      <option value="" disabled selected hidden>Pilih Status Pernikahan</option>
-                      <option v-for="m in ['Belum Menikah','Menikah','Cerai Hidup','Cerai Mati']" :key="m">{{ m }}</option>
+                      <option value="" disabled selected hidden>{{ locale === 'en' ? 'Select Marital Status' : 'Pilih Status Pernikahan' }}</option>
+                      <option v-for="m in ['Belum Menikah','Menikah','Cerai Hidup','Cerai Mati']" :key="m" :value="m">
+                        {{ locale === 'en' ? (m === 'Belum Menikah' ? 'Single' : m === 'Menikah' ? 'Married' : m === 'Cerai Hidup' ? 'Divorced' : 'Widowed') : m }}
+                      </option>
                     </select>
                   </div>
 
                   <!-- Golongan Darah -->
                   <div>
-                    <label class="form-label">Golongan Darah</label>
+                    <label class="form-label">{{ locale === 'en' ? 'Blood Type' : 'Golongan Darah' }}</label>
                     <select v-model="personalForm.blood_type" class="form-input">
-                      <option value="" disabled selected hidden>Pilih Golongan Darah</option>
+                      <option value="" disabled selected hidden>{{ locale === 'en' ? 'Select Blood Type' : 'Pilih Golongan Darah' }}</option>
                       <option v-for="b in ['A+','A-','B+','B-','AB+','AB-','O+','O-']" :key="b">{{ b }}</option>
                     </select>
                   </div>
 
                   <!-- Tinggi Badan -->
                   <div>
-                    <label class="form-label">Tinggi Badan (cm) <span class="text-red-500">*</span></label>
-                    <input v-model.number="personalForm.height_cm" type="number" class="form-input" placeholder="Contoh: 170" />
+                    <label class="form-label">{{ locale === 'en' ? 'Height (cm)' : 'Tinggi Badan (cm)' }} <span class="text-red-500">*</span></label>
+                    <input v-model.number="personalForm.height_cm" type="number" class="form-input" :placeholder="locale === 'en' ? 'e.g. 170' : 'Contoh: 170'" />
                   </div>
 
                   <!-- Berat Badan -->
                   <div>
-                    <label class="form-label">Berat Badan (kg) <span class="text-red-500">*</span></label>
-                    <input v-model.number="personalForm.weight_kg" type="number" class="form-input" placeholder="Contoh: 65" />
+                    <label class="form-label">{{ locale === 'en' ? 'Weight (kg)' : 'Berat Badan (kg)' }} <span class="text-red-500">*</span></label>
+                    <input v-model.number="personalForm.weight_kg" type="number" class="form-input" :placeholder="locale === 'en' ? 'e.g. 65' : 'Contoh: 65'" />
                   </div>
 
                   <!-- Alamat Domisili -->
                   <div class="col-span-1 md:col-span-2">
-                    <label class="form-label">Alamat Domisili Lengkap <span class="text-red-500">*</span></label>
-                    <textarea v-model="personalForm.address" class="form-input" rows="2" placeholder="Nama jalan, nomor rumah, RT/RW, kelurahan/kecamatan saat ini" />
+                    <label class="form-label">{{ locale === 'en' ? 'Current Residential Address' : 'Alamat Domisili Lengkap' }} <span class="text-red-500">*</span></label>
+                    <textarea v-model="personalForm.address" class="form-input" rows="2" :placeholder="locale === 'en' ? 'Street name, house number, neighborhood, subdistrict' : 'Nama jalan, nomor rumah, RT/RW, kelurahan/kecamatan saat ini'" />
                   </div>
 
                   <!-- Kota / Kabupaten -->
                   <div>
-                    <label class="form-label">Kota / Kabupaten <span class="text-red-500">*</span></label>
-                    <input v-model="personalForm.city" type="text" class="form-input" placeholder="Contoh: Surabaya" />
+                    <label class="form-label">{{ locale === 'en' ? 'City / Regency' : 'Kota / Kabupaten' }} <span class="text-red-500">*</span></label>
+                    <input v-model="personalForm.city" type="text" class="form-input" :placeholder="locale === 'en' ? 'e.g. Surabaya' : 'Contoh: Surabaya'" />
                   </div>
 
                   <!-- Provinsi -->
                   <div>
-                    <label class="form-label">Provinsi <span class="text-red-500">*</span></label>
+                    <label class="form-label">{{ locale === 'en' ? 'Province' : 'Provinsi' }} <span class="text-red-500">*</span></label>
                     <select v-model="personalForm.province" class="form-input">
-                      <option value="" disabled selected hidden>Pilih Provinsi</option>
+                      <option value="" disabled selected hidden>{{ locale === 'en' ? 'Select Province' : 'Pilih Provinsi' }}</option>
                       <option v-for="p in provinces" :key="p">{{ p }}</option>
                     </select>
                   </div>
 
                   <!-- Kode Pos -->
                   <div>
-                    <label class="form-label">Kode Pos</label>
-                    <input v-model="personalForm.postal_code" type="text" class="form-input font-mono" placeholder="Contoh: 60111" maxlength="10" />
+                    <label class="form-label">{{ locale === 'en' ? 'Postal Code' : 'Kode Pos' }}</label>
+                    <input v-model="personalForm.postal_code" type="text" class="form-input font-mono" :placeholder="locale === 'en' ? 'e.g. 60111' : 'Contoh: 60111'" maxlength="10" />
                   </div>
 
                   <!-- SIM yang Berlaku -->
                   <div class="col-span-1 md:col-span-2">
-                    <label class="form-label">Surat Izin Mengemudi (SIM) yang Dimiliki</label>
+                    <label class="form-label">{{ locale === 'en' ? 'Driver\'s License (SIM) Held' : 'Surat Izin Mengemudi (SIM) yang Dimiliki' }}</label>
                     <div class="flex flex-wrap gap-2 mt-1">
                       <button
                         type="button"
@@ -1637,7 +1692,7 @@ const educationLevels = ['SD', 'SMP', 'SMA', 'SMK', 'D1', 'D2', 'D3', 'D4', 'S1'
                   <!-- Deskripsi Diri -->
                   <div class="col-span-1 md:col-span-2">
                     <div class="flex items-center justify-between mb-1">
-                      <label class="form-label mb-0">Deskripsi Diri Singkat <span class="text-red-500">*</span></label>
+                      <label class="form-label mb-0">{{ locale === 'en' ? 'Brief Self Description' : 'Deskripsi Diri Singkat' }} <span class="text-red-500">*</span></label>
                       <span class="text-[11px] text-slate-400 font-mono">
                         {{ personalForm.description?.length || 0 }} / 500
                       </span>
@@ -1647,14 +1702,14 @@ const educationLevels = ['SD', 'SMP', 'SMA', 'SMK', 'D1', 'D2', 'D3', 'D4', 'S1'
                       class="form-input"
                       rows="3"
                       maxlength="500"
-                      placeholder="Ceritakan latar belakang profesional, minat karir, serta keunggulan diri Anda secara ringkas..."
+                      :placeholder="locale === 'en' ? 'Briefly describe your professional background, career interests, and key strengths...' : 'Ceritakan latar belakang profesional, minat karir, serta keunggulan diri Anda secara ringkas...'"
                     />
                   </div>
 
                   <!-- Username Sosial Media -->
                   <div class="col-span-1 md:col-span-2 pt-2">
                     <div class="text-xs font-bold text-slate-700 uppercase tracking-wider mb-2.5">
-                      Akun Sosial Media <span class="text-slate-400 font-normal normal-case">(Opsional)</span>
+                      {{ locale === 'en' ? 'Social Media Accounts' : 'Akun Sosial Media' }} <span class="text-slate-400 font-normal normal-case">{{ locale === 'en' ? '(Optional)' : '(Opsional)' }}</span>
                     </div>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                       <!-- Instagram -->
@@ -1717,7 +1772,7 @@ const educationLevels = ['SD', 'SMP', 'SMA', 'SMK', 'D1', 'D2', 'D3', 'D4', 'S1'
                     :disabled="isSaving"
                     @click="onSavePersonal(true)"
                   >
-                    <span>{{ isSaving ? 'Menyimpan...' : 'Simpan & Lanjutkan' }}</span>
+                    <span>{{ isSaving ? (locale === 'en' ? 'Saving...' : 'Menyimpan...') : (locale === 'en' ? 'Save & Continue' : 'Simpan & Lanjutkan') }}</span>
                     <ArrowRight class="w-4 h-4" />
                   </button>
                 </div>
@@ -1731,22 +1786,22 @@ const educationLevels = ['SD', 'SMP', 'SMA', 'SMK', 'D1', 'D2', 'D3', 'D4', 'S1'
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4 mb-6">
                   <div>
                     <div class="flex items-center gap-2 mb-1">
-                      <span class="text-[11px] font-bold text-red-600 uppercase tracking-wider">Langkah 02 / 07</span>
+                      <span class="text-[11px] font-bold text-red-600 uppercase tracking-wider">{{ locale === 'en' ? 'Step 02 / 07' : 'Langkah 02 / 07' }}</span>
                       <span
                         v-if="sectionDone('education_done')"
                         class="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200/80 px-2 py-0.5 rounded-md"
                       >
-                        <Check class="w-3 h-3 stroke-[2.5]" /> Terisi Lengkap
+                        <Check class="w-3 h-3 stroke-[2.5]" /> {{ locale === 'en' ? 'Complete' : 'Terisi Lengkap' }}
                       </span>
                       <span
                         v-else
                         class="inline-flex items-center gap-1 text-[11px] font-semibold text-amber-700 bg-amber-50 border border-amber-200/80 px-2 py-0.5 rounded-md"
                       >
-                        <AlertCircle class="w-3 h-3 stroke-[2]" /> Belum Lengkap
+                        <AlertCircle class="w-3 h-3 stroke-[2]" /> {{ locale === 'en' ? 'Incomplete' : 'Belum Lengkap' }}
                       </span>
                     </div>
-                    <h2 class="text-lg font-bold text-slate-900">Riwayat Pendidikan</h2>
-                    <p class="text-xs text-slate-500 mt-0.5">Cantumkan riwayat pendidikan formal dimulai dari jenjang pendidikan terakhir.</p>
+                    <h2 class="text-lg font-bold text-slate-900">{{ locale === 'en' ? 'Education History' : 'Riwayat Pendidikan' }}</h2>
+                    <p class="text-xs text-slate-500 mt-0.5">{{ locale === 'en' ? 'List your formal education history starting from the highest degree completed.' : 'Cantumkan riwayat pendidikan formal dimulai dari jenjang pendidikan terakhir.' }}</p>
                   </div>
 
                   <button
@@ -1755,7 +1810,7 @@ const educationLevels = ['SD', 'SMP', 'SMA', 'SMK', 'D1', 'D2', 'D3', 'D4', 'S1'
                     @click="openEduModal()"
                   >
                     <Plus class="w-4 h-4" />
-                    <span>Tambah Pendidikan</span>
+                    <span>{{ locale === 'en' ? 'Add Education' : 'Tambah Pendidikan' }}</span>
                   </button>
                 </div>
 
@@ -1763,15 +1818,15 @@ const educationLevels = ['SD', 'SMP', 'SMA', 'SMK', 'D1', 'D2', 'D3', 'D4', 'S1'
                 <div class="bg-amber-50/70 border border-amber-200/70 rounded-xl p-3.5 mb-5 flex items-start gap-2.5">
                   <Info class="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
                   <div class="text-xs text-amber-900 leading-relaxed">
-                    Mohon masukkan minimal 1 riwayat pendidikan formal (terakhir) untuk memenuhi persyaratan berkas lamaran.
+                    {{ locale === 'en' ? 'Please provide at least 1 formal education history (highest degree) to complete your application requirements.' : 'Mohon masukkan minimal 1 riwayat pendidikan formal (terakhir) untuk memenuhi persyaratan berkas lamaran.' }}
                   </div>
                 </div>
 
                 <!-- List of educations -->
                 <div v-if="!profile?.educations?.length" class="text-center py-10 border-2 border-dashed border-slate-200 rounded-2xl bg-slate-50/50">
                   <GraduationCap class="w-10 h-10 text-slate-300 mx-auto mb-2" />
-                  <div class="text-xs font-bold text-slate-800">Belum ada riwayat pendidikan</div>
-                  <div class="text-[11px] text-slate-400 mt-1">Cantumkan minimal 1 riwayat pendidikan formal terakhir Anda melalui tombol di atas.</div>
+                  <div class="text-xs font-bold text-slate-800">{{ locale === 'en' ? 'No education history recorded yet' : 'Belum ada riwayat pendidikan' }}</div>
+                  <div class="text-[11px] text-slate-400 mt-1">{{ locale === 'en' ? 'List at least your highest formal education using the button above.' : 'Cantumkan minimal 1 riwayat pendidikan formal terakhir Anda melalui tombol di atas.' }}</div>
                 </div>
 
                 <div v-else class="space-y-3">
@@ -1789,13 +1844,13 @@ const educationLevels = ['SD', 'SMP', 'SMA', 'SMK', 'D1', 'D2', 'D3', 'D4', 'S1'
                           {{ edu.institution_name }}
                         </span>
                       </div>
-                      <div class="text-xs text-slate-600 mt-1 font-medium">{{ edu.major || 'Semua Jurusan' }}</div>
+                      <div class="text-xs text-slate-600 mt-1 font-medium">{{ edu.major || (locale === 'en' ? 'All Majors' : 'Semua Jurusan') }}</div>
                       <div class="flex items-center gap-2 text-[11px] text-slate-500 mt-2 flex-wrap">
                         <span class="px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-700 font-medium">
-                          {{ edu.start_year }} – {{ edu.is_current ? 'Masih Belajar' : (edu.end_year || '-') }}
+                          {{ edu.start_year }} – {{ edu.is_current ? (locale === 'en' ? 'Currently Studying' : 'Masih Belajar') : (edu.end_year || '-') }}
                         </span>
                         <span v-if="edu.gpa" class="px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-700 font-medium">
-                          Nilai / IPK: <strong class="text-red-600">{{ edu.gpa }}</strong> / {{ edu.gpa_max || '4.00' }}
+                          {{ locale === 'en' ? 'Grade / GPA:' : 'Nilai / IPK:' }} <strong class="text-red-600">{{ edu.gpa }}</strong> / {{ edu.gpa_max || '4.00' }}
                         </span>
                       </div>
                     </div>
@@ -1804,7 +1859,7 @@ const educationLevels = ['SD', 'SMP', 'SMA', 'SMK', 'D1', 'D2', 'D3', 'D4', 'S1'
                       <button
                         type="button"
                         class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 hover:border-red-300 hover:bg-red-50/40 text-slate-700 hover:text-red-700 text-xs font-semibold transition-colors cursor-pointer"
-                        title="Edit Data"
+                        :title="locale === 'en' ? 'Edit Entry' : 'Edit Data'"
                         @click="openEduModal(edu)"
                       >
                         <Pencil class="w-3.5 h-3.5 text-slate-500" />
@@ -1813,11 +1868,11 @@ const educationLevels = ['SD', 'SMP', 'SMA', 'SMK', 'D1', 'D2', 'D3', 'D4', 'S1'
                       <button
                         type="button"
                         class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-red-200 bg-red-50/60 hover:bg-red-100 text-red-600 text-xs font-semibold transition-colors cursor-pointer"
-                        title="Hapus Data"
+                        :title="locale === 'en' ? 'Delete Entry' : 'Hapus Data'"
                         @click="onDeleteEducation(edu.id)"
                       >
                         <Trash2 class="w-3.5 h-3.5" />
-                        <span>Hapus</span>
+                        <span>{{ locale === 'en' ? 'Delete' : 'Hapus' }}</span>
                       </button>
                     </div>
                   </div>
@@ -1831,14 +1886,14 @@ const educationLevels = ['SD', 'SMP', 'SMA', 'SMK', 'D1', 'D2', 'D3', 'D4', 'S1'
                     @click="goToPrevSection"
                   >
                     <ChevronLeft class="w-4 h-4" />
-                    <span>Sebelumnya</span>
+                    <span>{{ locale === 'en' ? 'Previous' : 'Sebelumnya' }}</span>
                   </button>
                   <button
                     type="button"
                     class="btn-primary inline-flex items-center gap-2"
                     @click="goToNextSection"
                   >
-                    <span>Lanjut ke Pengalaman</span>
+                    <span>{{ locale === 'en' ? 'Proceed to Experience' : 'Lanjut ke Pengalaman' }}</span>
                     <ArrowRight class="w-4 h-4" />
                   </button>
                 </div>
@@ -1851,30 +1906,30 @@ const educationLevels = ['SD', 'SMP', 'SMA', 'SMK', 'D1', 'D2', 'D3', 'D4', 'S1'
                 <!-- Header -->
                 <div class="border-b border-slate-100 pb-4 mb-6">
                   <div class="flex items-center justify-between mb-1">
-                    <span class="text-[11px] font-bold text-red-600 uppercase tracking-wider">Langkah 03 / 07</span>
+                    <span class="text-[11px] font-bold text-red-600 uppercase tracking-wider">{{ locale === 'en' ? 'Step 03 / 07' : 'Langkah 03 / 07' }}</span>
                     <span
                       v-if="sectionDone('experience_done')"
                       class="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200/80 px-2 py-0.5 rounded-md"
                     >
-                      <Check class="w-3 h-3 stroke-[2.5]" /> Terisi Lengkap
+                      <Check class="w-3 h-3 stroke-[2.5]" /> {{ locale === 'en' ? 'Complete' : 'Terisi Lengkap' }}
                     </span>
                     <span
                       v-else
                       class="inline-flex items-center gap-1 text-[11px] font-semibold text-amber-700 bg-amber-50 border border-amber-200/80 px-2 py-0.5 rounded-md"
                     >
-                      <AlertCircle class="w-3 h-3 stroke-[2]" /> Belum Lengkap
+                      <AlertCircle class="w-3 h-3 stroke-[2]" /> {{ locale === 'en' ? 'Incomplete' : 'Belum Lengkap' }}
                     </span>
                   </div>
-                  <h2 class="text-lg font-bold text-slate-900">Pengalaman Kerja & Organisasi</h2>
-                  <p class="text-xs text-slate-500 mt-0.5">Cantumkan riwayat pengalaman kerja profesional atau pengalaman berorganisasi.</p>
+                  <h2 class="text-lg font-bold text-slate-900">{{ locale === 'en' ? 'Work & Organization Experience' : 'Pengalaman Kerja & Organisasi' }}</h2>
+                  <p class="text-xs text-slate-500 mt-0.5">{{ locale === 'en' ? 'List your professional work history or organizational experience.' : 'Cantumkan riwayat pengalaman kerja profesional atau pengalaman berorganisasi.' }}</p>
                 </div>
 
                 <!-- Fresh Graduate Switch Card -->
                 <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 flex items-center justify-between gap-4 mb-6">
                   <div>
-                    <div class="text-xs font-bold text-slate-800">Status Fresh Graduate</div>
+                    <div class="text-xs font-bold text-slate-800">{{ locale === 'en' ? 'Fresh Graduate Status' : 'Status Fresh Graduate' }}</div>
                     <div class="text-[11px] text-slate-500 mt-0.5">
-                      Aktifkan opsi ini jika Anda lulusan baru dan belum memiliki pengalaman kerja formal.
+                      {{ locale === 'en' ? 'Enable this option if you are a recent graduate without formal work experience.' : 'Aktifkan opsi ini jika Anda lulusan baru dan belum memiliki pengalaman kerja formal.' }}
                     </div>
                   </div>
 
@@ -1901,7 +1956,7 @@ const educationLevels = ['SD', 'SMP', 'SMA', 'SMK', 'D1', 'D2', 'D3', 'D4', 'S1'
                 <div v-if="profile?.is_fresh_graduate" class="bg-emerald-50/70 border border-emerald-200/70 rounded-xl p-3.5 mb-6 flex items-start gap-2.5">
                   <Check class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
                   <div class="text-xs text-emerald-900 leading-relaxed">
-                    Status <b>Fresh Graduate aktif</b>. Anda tidak diwajibkan mengisi riwayat pekerjaan formal untuk melamar di KMB. Namun, Anda tetap dapat menambahkan pengalaman magang atau organisasi di bawah ini.
+                    {{ locale === 'en' ? 'Fresh Graduate status active. You are not required to provide formal work history to apply at KMB. However, you can still add internships or organizational experience below.' : 'Status Fresh Graduate aktif. Anda tidak diwajibkan mengisi riwayat pekerjaan formal untuk melamar di KMB. Namun, Anda tetap dapat menambahkan pengalaman magang atau organisasi di bawah ini.' }}
                   </div>
                 </div>
 
@@ -1909,8 +1964,8 @@ const educationLevels = ['SD', 'SMP', 'SMA', 'SMK', 'D1', 'D2', 'D3', 'D4', 'S1'
                 <div class="mb-8">
                   <div class="flex items-center justify-between mb-3">
                     <div>
-                      <h3 class="text-sm font-bold text-slate-900">Pengalaman Kerja</h3>
-                      <p class="text-[11px] text-slate-400">Pekerjaan tetap, kontrak, magang, atau paruh waktu</p>
+                      <h3 class="text-sm font-bold text-slate-900">{{ locale === 'en' ? 'Work Experience' : 'Pengalaman Kerja' }}</h3>
+                      <p class="text-[11px] text-slate-400">{{ locale === 'en' ? 'Permanent, contract, internship, or part-time work' : 'Pekerjaan tetap, kontrak, magang, atau paruh waktu' }}</p>
                     </div>
                     <button
                       type="button"
@@ -1918,14 +1973,14 @@ const educationLevels = ['SD', 'SMP', 'SMA', 'SMK', 'D1', 'D2', 'D3', 'D4', 'S1'
                       @click="openExpModal('work')"
                     >
                       <Plus class="w-3.5 h-3.5" />
-                      <span>Tambah Pengalaman Kerja</span>
+                      <span>{{ locale === 'en' ? 'Add Work Experience' : 'Tambah Pengalaman Kerja' }}</span>
                     </button>
                   </div>
 
                   <div v-if="!profile?.experiences?.filter(e => e.type === 'work' && !e.is_fresh_graduate).length" class="text-center py-8 border-2 border-dashed border-slate-200 rounded-2xl bg-slate-50/50">
                     <Briefcase class="w-8 h-8 text-slate-300 mx-auto mb-2" />
-                    <div class="text-xs font-bold text-slate-700">Belum ada data pengalaman kerja</div>
-                    <div class="text-[11px] text-slate-400 mt-1">Fresh graduate dapat mengosongkan jika belum memiliki pengalaman kerja formal.</div>
+                    <div class="text-xs font-bold text-slate-700">{{ locale === 'en' ? 'No work experience records yet' : 'Belum ada data pengalaman kerja' }}</div>
+                    <div class="text-[11px] text-slate-400 mt-1">{{ locale === 'en' ? 'Fresh graduates can leave this empty if they have no formal work experience.' : 'Fresh graduate dapat mengosongkan jika belum memiliki pengalaman kerja formal.' }}</div>
                   </div>
 
                   <div v-else class="space-y-3">
@@ -1937,12 +1992,12 @@ const educationLevels = ['SD', 'SMP', 'SMA', 'SMK', 'D1', 'D2', 'D3', 'D4', 'S1'
                       <div class="min-w-0">
                         <div class="flex items-center gap-2 flex-wrap">
                           <span class="text-sm sm:text-base font-bold text-slate-900 group-hover:text-red-700 transition-colors">{{ exp.position }}</span>
-                          <span v-if="exp.is_current" class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">Masih Aktif</span>
+                          <span v-if="exp.is_current" class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">{{ locale === 'en' ? 'Still Active' : 'Masih Aktif' }}</span>
                           <span v-if="exp.employment_type" class="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-slate-100 text-slate-700">{{ exp.employment_type }}</span>
                         </div>
-                        <div class="text-xs text-slate-600 mt-1 font-medium">{{ exp.company_name }} · {{ exp.industry || 'Industri Umum' }}</div>
+                        <div class="text-xs text-slate-600 mt-1 font-medium">{{ exp.company_name }} · {{ exp.industry || (locale === 'en' ? 'General Industry' : 'Industri Umum') }}</div>
                         <div class="text-[11px] text-slate-400 mt-1.5">
-                          {{ exp.start_date?.slice(0, 10) }} s/d {{ exp.is_current ? 'Sekarang' : (exp.end_date?.slice(0, 10) || '-') }}
+                          {{ exp.start_date?.slice(0, 10) }} {{ locale === 'en' ? 'to' : 's/d' }} {{ exp.is_current ? (locale === 'en' ? 'Present' : 'Sekarang') : (exp.end_date?.slice(0, 10) || '-') }}
                         </div>
                       </div>
 
@@ -1950,7 +2005,7 @@ const educationLevels = ['SD', 'SMP', 'SMA', 'SMK', 'D1', 'D2', 'D3', 'D4', 'S1'
                         <button
                           type="button"
                           class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 hover:border-red-300 hover:bg-red-50/40 text-slate-700 hover:text-red-700 text-xs font-semibold transition-colors cursor-pointer"
-                          title="Edit Data"
+                          :title="locale === 'en' ? 'Edit Entry' : 'Edit Data'"
                           @click="openExpModal('work', exp)"
                         >
                           <Pencil class="w-3.5 h-3.5 text-slate-500" />
@@ -1959,11 +2014,11 @@ const educationLevels = ['SD', 'SMP', 'SMA', 'SMK', 'D1', 'D2', 'D3', 'D4', 'S1'
                         <button
                           type="button"
                           class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-red-200 bg-red-50/60 hover:bg-red-100 text-red-600 text-xs font-semibold transition-colors cursor-pointer"
-                          title="Hapus Data"
+                          :title="locale === 'en' ? 'Delete Entry' : 'Hapus Data'"
                           @click="onDeleteExperience(exp.id)"
                         >
                           <Trash2 class="w-3.5 h-3.5" />
-                          <span>Hapus</span>
+                          <span>{{ locale === 'en' ? 'Delete' : 'Hapus' }}</span>
                         </button>
                       </div>
                     </div>
@@ -1974,8 +2029,8 @@ const educationLevels = ['SD', 'SMP', 'SMA', 'SMK', 'D1', 'D2', 'D3', 'D4', 'S1'
                 <div>
                   <div class="flex items-center justify-between mb-3">
                     <div>
-                      <h3 class="text-sm font-bold text-slate-900">Pengalaman Organisasi</h3>
-                      <p class="text-[11px] text-slate-400">Organisasi kampus, komunitas, atau kepanitiaan</p>
+                      <h3 class="text-sm font-bold text-slate-900">{{ locale === 'en' ? 'Organizational Experience' : 'Pengalaman Organisasi' }}</h3>
+                      <p class="text-[11px] text-slate-400">{{ locale === 'en' ? 'Campus organizations, communities, or committees' : 'Organisasi kampus, komunitas, atau kepanitiaan' }}</p>
                     </div>
                     <button
                       type="button"
@@ -1983,14 +2038,14 @@ const educationLevels = ['SD', 'SMP', 'SMA', 'SMK', 'D1', 'D2', 'D3', 'D4', 'S1'
                       @click="openExpModal('organization')"
                     >
                       <Plus class="w-3.5 h-3.5" />
-                      <span>Tambah Pengalaman Organisasi</span>
+                      <span>{{ locale === 'en' ? 'Add Organizational Experience' : 'Tambah Pengalaman Organisasi' }}</span>
                     </button>
                   </div>
 
                   <div v-if="!profile?.experiences?.filter(e => e.type === 'organization').length" class="text-center py-8 border-2 border-dashed border-slate-200 rounded-2xl bg-slate-50/50">
                     <Users class="w-8 h-8 text-slate-300 mx-auto mb-2" />
-                    <div class="text-xs font-bold text-slate-700">Belum ada data pengalaman organisasi</div>
-                    <div class="text-[11px] text-slate-400 mt-1">Pengalaman kepanitiaan, kampus, atau komunitas kerja dapat ditambahkan melalui tombol di atas.</div>
+                    <div class="text-xs font-bold text-slate-700">{{ locale === 'en' ? 'No organizational experience records yet' : 'Belum ada data pengalaman organisasi' }}</div>
+                    <div class="text-[11px] text-slate-400 mt-1">{{ locale === 'en' ? 'Committee, campus, or community experience can be added using the button above.' : 'Pengalaman kepanitiaan, kampus, atau komunitas kerja dapat ditambahkan melalui tombol di atas.' }}</div>
                   </div>
 
                   <div v-else class="space-y-3">
@@ -2002,11 +2057,11 @@ const educationLevels = ['SD', 'SMP', 'SMA', 'SMK', 'D1', 'D2', 'D3', 'D4', 'S1'
                       <div class="min-w-0">
                         <div class="flex items-center gap-2 flex-wrap">
                           <span class="text-sm sm:text-base font-bold text-slate-900 group-hover:text-red-700 transition-colors">{{ exp.position }}</span>
-                          <span v-if="exp.is_current" class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">Masih Aktif</span>
+                          <span v-if="exp.is_current" class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">{{ locale === 'en' ? 'Still Active' : 'Masih Aktif' }}</span>
                         </div>
                         <div class="text-xs text-slate-600 mt-1 font-medium">{{ exp.company_name }}</div>
                         <div class="text-[11px] text-slate-400 mt-1.5">
-                          {{ exp.start_date?.slice(0, 10) }} s/d {{ exp.is_current ? 'Sekarang' : (exp.end_date?.slice(0, 10) || '-') }}
+                          {{ exp.start_date?.slice(0, 10) }} {{ locale === 'en' ? 'to' : 's/d' }} {{ exp.is_current ? (locale === 'en' ? 'Present' : 'Sekarang') : (exp.end_date?.slice(0, 10) || '-') }}
                         </div>
                       </div>
 
@@ -2014,7 +2069,7 @@ const educationLevels = ['SD', 'SMP', 'SMA', 'SMK', 'D1', 'D2', 'D3', 'D4', 'S1'
                         <button
                           type="button"
                           class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 hover:border-red-300 hover:bg-red-50/40 text-slate-700 hover:text-red-700 text-xs font-semibold transition-colors cursor-pointer"
-                          title="Edit Data"
+                          :title="locale === 'en' ? 'Edit Entry' : 'Edit Data'"
                           @click="openExpModal('organization', exp)"
                         >
                           <Pencil class="w-3.5 h-3.5 text-slate-500" />
@@ -2023,11 +2078,11 @@ const educationLevels = ['SD', 'SMP', 'SMA', 'SMK', 'D1', 'D2', 'D3', 'D4', 'S1'
                         <button
                           type="button"
                           class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-red-200 bg-red-50/60 hover:bg-red-100 text-red-600 text-xs font-semibold transition-colors cursor-pointer"
-                          title="Hapus Data"
+                          :title="locale === 'en' ? 'Delete Entry' : 'Hapus Data'"
                           @click="onDeleteExperience(exp.id)"
                         >
                           <Trash2 class="w-3.5 h-3.5" />
-                          <span>Hapus</span>
+                          <span>{{ locale === 'en' ? 'Delete' : 'Hapus' }}</span>
                         </button>
                       </div>
                     </div>
@@ -2042,14 +2097,14 @@ const educationLevels = ['SD', 'SMP', 'SMA', 'SMK', 'D1', 'D2', 'D3', 'D4', 'S1'
                     @click="goToPrevSection"
                   >
                     <ChevronLeft class="w-4 h-4" />
-                    <span>Sebelumnya</span>
+                    <span>{{ locale === 'en' ? 'Previous' : 'Sebelumnya' }}</span>
                   </button>
                   <button
                     type="button"
                     class="btn-primary inline-flex items-center gap-2"
                     @click="goToNextSection"
                   >
-                    <span>Lanjut ke Kompetensi</span>
+                    <span>{{ locale === 'en' ? 'Proceed to Skills & Certifications' : 'Lanjut ke Kompetensi' }}</span>
                     <ArrowRight class="w-4 h-4" />
                   </button>
                 </div>
@@ -2062,30 +2117,30 @@ const educationLevels = ['SD', 'SMP', 'SMA', 'SMK', 'D1', 'D2', 'D3', 'D4', 'S1'
                 <!-- Header -->
                 <div class="border-b border-slate-100 pb-4 mb-6">
                   <div class="flex items-center justify-between mb-1">
-                    <span class="text-[11px] font-bold text-red-600 uppercase tracking-wider">Langkah 04 / 07</span>
+                    <span class="text-[11px] font-bold text-red-600 uppercase tracking-wider">{{ locale === 'en' ? 'Step 04 / 07' : 'Langkah 04 / 07' }}</span>
                     <span
                       v-if="sectionDone('competency_done')"
                       class="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200/80 px-2 py-0.5 rounded-md"
                     >
-                      <Check class="w-3 h-3 stroke-[2.5]" /> Terisi Lengkap
+                      <Check class="w-3 h-3 stroke-[2.5]" /> {{ locale === 'en' ? 'Complete' : 'Terisi Lengkap' }}
                     </span>
                     <span
                       v-else
                       class="inline-flex items-center gap-1 text-[11px] font-semibold text-amber-700 bg-amber-50 border border-amber-200/80 px-2 py-0.5 rounded-md"
                     >
-                      <AlertCircle class="w-3 h-3 stroke-[2]" /> Belum Lengkap
+                      <AlertCircle class="w-3 h-3 stroke-[2]" /> {{ locale === 'en' ? 'Incomplete' : 'Belum Lengkap' }}
                     </span>
                   </div>
-                  <h2 class="text-lg font-bold text-slate-900">Kompetensi & Sertifikasi</h2>
-                  <p class="text-xs text-slate-500 mt-0.5">Keahlian teknis, penguasaan software/alat kerja, bahasa, dan sertifikasi resmi.</p>
+                  <h2 class="text-lg font-bold text-slate-900">{{ locale === 'en' ? 'Competencies & Certifications' : 'Kompetensi & Sertifikasi' }}</h2>
+                  <p class="text-xs text-slate-500 mt-0.5">{{ locale === 'en' ? 'Technical skills, software/tool proficiency, foreign languages, and official certifications.' : 'Keahlian teknis, penguasaan software/alat kerja, bahasa, dan sertifikasi resmi.' }}</p>
                 </div>
 
                 <!-- Subsection 1: Kompetensi -->
                 <div class="mb-8">
                   <div class="flex items-center justify-between mb-3">
                     <div>
-                      <h3 class="text-sm font-bold text-slate-900">Keahlian & Kemampuan</h3>
-                      <p class="text-[11px] text-slate-400">Keahlian teknis, bahasa asing, atau software pendukung</p>
+                      <h3 class="text-sm font-bold text-slate-900">{{ locale === 'en' ? 'Skills & Abilities' : 'Keahlian & Kemampuan' }}</h3>
+                      <p class="text-[11px] text-slate-400">{{ locale === 'en' ? 'Technical skills, foreign languages, or supporting software' : 'Keahlian teknis, bahasa asing, atau software pendukung' }}</p>
                     </div>
                     <button
                       type="button"
@@ -2093,14 +2148,14 @@ const educationLevels = ['SD', 'SMP', 'SMA', 'SMK', 'D1', 'D2', 'D3', 'D4', 'S1'
                       @click="openCompModal()"
                     >
                       <Plus class="w-3.5 h-3.5" />
-                      <span>Tambah Kompetensi</span>
+                      <span>{{ locale === 'en' ? 'Add Competency' : 'Tambah Kompetensi' }}</span>
                     </button>
                   </div>
 
                   <div v-if="!skillAndSoftwareList.length" class="text-center py-8 border-2 border-dashed border-slate-200 rounded-2xl bg-slate-50/50">
                     <Sparkles class="w-8 h-8 text-slate-300 mx-auto mb-2" />
-                    <div class="text-xs font-bold text-slate-700">Belum ada kompetensi yang ditambahkan</div>
-                    <div class="text-[11px] text-slate-400 mt-1">Tambahkan keahlian teknis atau software kerja yang Anda kuasai melalui tombol di atas.</div>
+                    <div class="text-xs font-bold text-slate-700">{{ locale === 'en' ? 'No competencies added yet' : 'Belum ada kompetensi yang ditambahkan' }}</div>
+                    <div class="text-[11px] text-slate-400 mt-1">{{ locale === 'en' ? 'Add technical skills or workplace software you master via the button above.' : 'Tambahkan keahlian teknis atau software kerja yang Anda kuasai melalui tombol di atas.' }}</div>
                   </div>
 
                   <div v-else class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -2113,7 +2168,7 @@ const educationLevels = ['SD', 'SMP', 'SMA', 'SMK', 'D1', 'D2', 'D3', 'D4', 'S1'
                         <div class="text-xs sm:text-sm font-bold text-slate-900 truncate group-hover:text-red-700 transition-colors">{{ comp.name }}</div>
                         <div class="flex items-center gap-2 mt-1">
                           <span class="text-[10px] font-bold text-slate-600 uppercase tracking-wide px-2 py-0.5 rounded bg-slate-100">
-                            {{ comp.type === 'skill' ? 'Keahlian' : comp.type === 'language' ? 'Bahasa' : 'Software' }}
+                            {{ comp.type === 'skill' ? (locale === 'en' ? 'Skill' : 'Keahlian') : comp.type === 'language' ? (locale === 'en' ? 'Language' : 'Bahasa') : 'Software' }}
                           </span>
                           <span class="text-slate-300">·</span>
                           <span class="text-[11px] font-bold text-amber-600">
@@ -2126,7 +2181,7 @@ const educationLevels = ['SD', 'SMP', 'SMA', 'SMK', 'D1', 'D2', 'D3', 'D4', 'S1'
                         <button
                           type="button"
                           class="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl border border-slate-200 hover:border-red-300 hover:bg-red-50/40 text-slate-700 hover:text-red-700 text-xs font-semibold transition-colors cursor-pointer"
-                          title="Edit"
+                          :title="locale === 'en' ? 'Edit' : 'Edit'"
                           @click="openCompModal(comp)"
                         >
                           <Pencil class="w-3.5 h-3.5 text-slate-500" />
@@ -2135,11 +2190,11 @@ const educationLevels = ['SD', 'SMP', 'SMA', 'SMK', 'D1', 'D2', 'D3', 'D4', 'S1'
                         <button
                           type="button"
                           class="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl border border-red-200 bg-red-50/60 hover:bg-red-100 text-red-600 text-xs font-semibold transition-colors cursor-pointer"
-                          title="Hapus"
+                          :title="locale === 'en' ? 'Delete' : 'Hapus'"
                           @click="onDeleteCompetency(comp.id)"
                         >
                           <Trash2 class="w-3.5 h-3.5" />
-                          <span>Hapus</span>
+                          <span>{{ locale === 'en' ? 'Delete' : 'Hapus' }}</span>
                         </button>
                       </div>
                     </div>
@@ -2150,8 +2205,8 @@ const educationLevels = ['SD', 'SMP', 'SMA', 'SMK', 'D1', 'D2', 'D3', 'D4', 'S1'
                 <div>
                   <div class="flex items-center justify-between mb-3">
                     <div>
-                      <h3 class="text-sm font-bold text-slate-900">Sertifikasi & Pelatihan</h3>
-                      <p class="text-[11px] text-slate-400">Sertifikat profesional, pelatihan kerja, atau lisensi keahlian</p>
+                      <h3 class="text-sm font-bold text-slate-900">{{ locale === 'en' ? 'Certifications & Training' : 'Sertifikasi & Pelatihan' }}</h3>
+                      <p class="text-[11px] text-slate-400">{{ locale === 'en' ? 'Professional certificates, vocational training, or competency licenses' : 'Sertifikat profesional, pelatihan kerja, atau lisensi keahlian' }}</p>
                     </div>
                     <button
                       type="button"
@@ -2159,14 +2214,14 @@ const educationLevels = ['SD', 'SMP', 'SMA', 'SMK', 'D1', 'D2', 'D3', 'D4', 'S1'
                       @click="openCertModal()"
                     >
                       <Plus class="w-3.5 h-3.5" />
-                      <span>Tambah Sertifikasi</span>
+                      <span>{{ locale === 'en' ? 'Add Certification' : 'Tambah Sertifikasi' }}</span>
                     </button>
                   </div>
 
                   <div v-if="!certificationList.length" class="text-center py-8 border-2 border-dashed border-slate-200 rounded-2xl bg-slate-50/50">
                     <Award class="w-8 h-8 text-slate-300 mx-auto mb-2" />
-                    <div class="text-xs font-bold text-slate-700">Belum ada sertifikasi yang ditambahkan</div>
-                    <div class="text-[11px] text-slate-400 mt-1">Sertifikat pelatihan kursus, kompetensi profesi, atau lisensi resmi dapat ditambahkan melalui tombol di atas.</div>
+                    <div class="text-xs font-bold text-slate-700">{{ locale === 'en' ? 'No certifications added yet' : 'Belum ada sertifikasi yang ditambahkan' }}</div>
+                    <div class="text-[11px] text-slate-400 mt-1">{{ locale === 'en' ? 'Course training certificates, professional qualifications, or official licenses can be added via the button above.' : 'Sertifikat pelatihan kursus, kompetensi profesi, atau lisensi resmi dapat ditambahkan melalui tombol di atas.' }}</div>
                   </div>
 
                   <div v-else class="space-y-3">
@@ -2179,7 +2234,7 @@ const educationLevels = ['SD', 'SMP', 'SMA', 'SMK', 'D1', 'D2', 'D3', 'D4', 'S1'
                         <div class="text-sm sm:text-base font-bold text-slate-900 group-hover:text-red-700 transition-colors">{{ cert.name }}</div>
                         <div class="text-xs text-slate-600 mt-0.5 font-medium">{{ cert.issuer }}</div>
                         <div class="text-[11px] text-slate-400 mt-1.5">
-                          Diterbitkan: {{ cert.issued_date?.slice(0, 10) }} · {{ cert.no_expiry ? 'Berlaku Selamanya' : `Berlaku s/d ${cert.expiry_date?.slice(0, 10)}` }}
+                          {{ locale === 'en' ? 'Issued:' : 'Diterbitkan:' }} {{ cert.issued_date?.slice(0, 10) }} · {{ cert.no_expiry ? (locale === 'en' ? 'No Expiry' : 'Berlaku Selamanya') : (locale === 'en' ? `Valid until ${cert.expiry_date?.slice(0, 10)}` : `Berlaku s/d ${cert.expiry_date?.slice(0, 10)}`) }}
                         </div>
                       </div>
 
@@ -2187,7 +2242,7 @@ const educationLevels = ['SD', 'SMP', 'SMA', 'SMK', 'D1', 'D2', 'D3', 'D4', 'S1'
                         <button
                           type="button"
                           class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 hover:border-red-300 hover:bg-red-50/40 text-slate-700 hover:text-red-700 text-xs font-semibold transition-colors cursor-pointer"
-                          title="Edit"
+                          :title="locale === 'en' ? 'Edit' : 'Edit'"
                           @click="openCertModal(cert)"
                         >
                           <Pencil class="w-3.5 h-3.5 text-slate-500" />
@@ -2196,11 +2251,11 @@ const educationLevels = ['SD', 'SMP', 'SMA', 'SMK', 'D1', 'D2', 'D3', 'D4', 'S1'
                         <button
                           type="button"
                           class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-red-200 bg-red-50/60 hover:bg-red-100 text-red-600 text-xs font-semibold transition-colors cursor-pointer"
-                          title="Hapus"
+                          :title="locale === 'en' ? 'Delete' : 'Hapus'"
                           @click="onDeleteCompetency(cert.id)"
                         >
                           <Trash2 class="w-3.5 h-3.5" />
-                          <span>Hapus</span>
+                          <span>{{ locale === 'en' ? 'Delete' : 'Hapus' }}</span>
                         </button>
                       </div>
                     </div>
@@ -2215,14 +2270,14 @@ const educationLevels = ['SD', 'SMP', 'SMA', 'SMK', 'D1', 'D2', 'D3', 'D4', 'S1'
                     @click="goToPrevSection"
                   >
                     <ChevronLeft class="w-4 h-4" />
-                    <span>Sebelumnya</span>
+                    <span>{{ locale === 'en' ? 'Previous' : 'Sebelumnya' }}</span>
                   </button>
                   <button
                     type="button"
                     class="btn-primary inline-flex items-center gap-2"
                     @click="goToNextSection"
                   >
-                    <span>Lanjut ke Keluarga</span>
+                    <span>{{ locale === 'en' ? 'Proceed to Family Relations' : 'Lanjut ke Keluarga' }}</span>
                     <ArrowRight class="w-4 h-4" />
                   </button>
                 </div>
@@ -2235,33 +2290,33 @@ const educationLevels = ['SD', 'SMP', 'SMA', 'SMK', 'D1', 'D2', 'D3', 'D4', 'S1'
                 <!-- Header -->
                 <div class="border-b border-slate-100 pb-4 mb-6">
                   <div class="flex items-center justify-between mb-1">
-                    <span class="text-[11px] font-bold text-red-600 uppercase tracking-wider">Langkah 05 / 07</span>
+                    <span class="text-[11px] font-bold text-red-600 uppercase tracking-wider">{{ locale === 'en' ? 'Step 05 / 07' : 'Langkah 05 / 07' }}</span>
                     <span
                       v-if="sectionDone('family_done')"
                       class="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200/80 px-2 py-0.5 rounded-md"
                     >
-                      <Check class="w-3 h-3 stroke-[2.5]" /> Terisi Lengkap
+                      <Check class="w-3 h-3 stroke-[2.5]" /> {{ locale === 'en' ? 'Complete' : 'Terisi Lengkap' }}
                     </span>
                     <span
                       v-else
                       class="inline-flex items-center gap-1 text-[11px] font-semibold text-amber-700 bg-amber-50 border border-amber-200/80 px-2 py-0.5 rounded-md"
                     >
-                      <AlertCircle class="w-3 h-3 stroke-[2]" /> Belum Lengkap
+                      <AlertCircle class="w-3 h-3 stroke-[2]" /> {{ locale === 'en' ? 'Incomplete' : 'Belum Lengkap' }}
                     </span>
                   </div>
-                  <h2 class="text-lg font-bold text-slate-900">Hubungan Keluarga & Kontak Darurat</h2>
-                  <p class="text-xs text-slate-500 mt-0.5">Informasi hubungan kerabat internal dan kontak yang dapat dihubungi saat darurat.</p>
+                  <h2 class="text-lg font-bold text-slate-900">{{ locale === 'en' ? 'Family Relations & Emergency Contact' : 'Hubungan Keluarga & Kontak Darurat' }}</h2>
+                  <p class="text-xs text-slate-500 mt-0.5">{{ locale === 'en' ? 'Information about internal company relatives and emergency contacts.' : 'Informasi hubungan kerabat internal dan kontak yang dapat dihubungi saat darurat.' }}</p>
                 </div>
 
                 <!-- Subsection 1: Kerabat di Kencana -->
                 <div class="mb-8 pb-8 border-b border-slate-100">
                   <div class="text-xs font-bold text-slate-900 uppercase tracking-wider mb-3">
-                    1. Kerabat di PT Kencana Maju Bersama
+                    {{ locale === 'en' ? '1. Relatives at PT Kencana Maju Bersama' : '1. Kerabat di PT Kencana Maju Bersama' }}
                   </div>
 
                   <div class="space-y-4">
                     <div>
-                      <label class="form-label">Apakah Anda memiliki kerabat atau anggota keluarga yang bekerja di Kencana? <span class="text-red-500">*</span></label>
+                      <label class="form-label">{{ locale === 'en' ? 'Do you have relatives or family members working at Kencana?' : 'Apakah Anda memiliki kerabat atau anggota keluarga yang bekerja di Kencana?' }} <span class="text-red-500">*</span></label>
                       <div class="inline-flex p-1 bg-slate-100 rounded-xl border border-slate-200/80 max-w-xs w-full mt-1">
                         <button
                           type="button"
@@ -2271,7 +2326,7 @@ const educationLevels = ['SD', 'SMP', 'SMA', 'SMK', 'D1', 'D2', 'D3', 'D4', 'S1'
                           ]"
                           @click="hasKmbRelative = 'tidak'"
                         >
-                          Tidak Ada
+                          {{ locale === 'en' ? 'None' : 'Tidak Ada' }}
                         </button>
                         <button
                           type="button"
@@ -2281,7 +2336,7 @@ const educationLevels = ['SD', 'SMP', 'SMA', 'SMK', 'D1', 'D2', 'D3', 'D4', 'S1'
                           ]"
                           @click="hasKmbRelative = 'ya'"
                         >
-                          Ada Kerabat
+                          {{ locale === 'en' ? 'Have Relatives' : 'Ada Kerabat' }}
                         </button>
                       </div>
                     </div>
@@ -2289,18 +2344,20 @@ const educationLevels = ['SD', 'SMP', 'SMA', 'SMK', 'D1', 'D2', 'D3', 'D4', 'S1'
                     <!-- Conditional Kerabat Fields -->
                     <div v-if="hasKmbRelative === 'ya'" class="grid grid-cols-1 md:grid-cols-3 gap-3 p-4 bg-slate-50 rounded-xl border border-slate-200">
                       <div>
-                        <label class="form-label">Nama Kerabat <span class="text-red-500">*</span></label>
-                        <input v-model="kmbRelativeForm.name" class="form-input" placeholder="Nama lengkap kerabat" />
+                        <label class="form-label">{{ locale === 'en' ? 'Relative Name' : 'Nama Kerabat' }} <span class="text-red-500">*</span></label>
+                        <input v-model="kmbRelativeForm.name" class="form-input" :placeholder="locale === 'en' ? 'Full name of relative' : 'Nama lengkap kerabat'" />
                       </div>
                       <div>
-                        <label class="form-label">Jabatan di Kencana <span class="text-red-500">*</span></label>
-                        <input v-model="kmbRelativeForm.kmb_position" class="form-input" placeholder="Posisi / Departemen" />
+                        <label class="form-label">{{ locale === 'en' ? 'Position at Kencana' : 'Jabatan di Kencana' }} <span class="text-red-500">*</span></label>
+                        <input v-model="kmbRelativeForm.kmb_position" class="form-input" :placeholder="locale === 'en' ? 'Position / Department' : 'Posisi / Departemen'" />
                       </div>
                       <div>
-                        <label class="form-label">Hubungan Kerabat <span class="text-red-500">*</span></label>
+                        <label class="form-label">{{ locale === 'en' ? 'Relationship' : 'Hubungan Kerabat' }} <span class="text-red-500">*</span></label>
                         <select v-model="kmbRelativeForm.relation" class="form-input">
-                          <option value="" disabled selected hidden>Pilih Hubungan</option>
-                          <option v-for="r in ['Orang Tua','Pasangan','Saudara Kandung','Paman/Bibi','Sepupu','Kerabat Lainnya']" :key="r">{{ r }}</option>
+                          <option value="" disabled selected hidden>{{ locale === 'en' ? 'Select Relationship' : 'Pilih Hubungan' }}</option>
+                          <option v-for="r in ['Orang Tua','Pasangan','Saudara Kandung','Paman/Bibi','Sepupu','Kerabat Lainnya']" :key="r" :value="r">
+                            {{ locale === 'en' ? (r === 'Orang Tua' ? 'Parent' : r === 'Pasangan' ? 'Spouse' : r === 'Saudara Kandung' ? 'Sibling' : r === 'Paman/Bibi' ? 'Uncle / Aunt' : r === 'Sepupu' ? 'Cousin' : 'Other Relative') : r }}
+                          </option>
                         </select>
                       </div>
                     </div>
@@ -2310,24 +2367,26 @@ const educationLevels = ['SD', 'SMP', 'SMA', 'SMK', 'D1', 'D2', 'D3', 'D4', 'S1'
                 <!-- Subsection 2: Kontak Darurat -->
                 <div>
                   <div class="text-xs font-bold text-slate-900 uppercase tracking-wider mb-3">
-                    2. Kontak Darurat (Emergency Contact)
+                    {{ locale === 'en' ? '2. Emergency Contact' : '2. Kontak Darurat (Emergency Contact)' }}
                   </div>
-                  <p class="text-xs text-slate-500 mb-4">Orang terdekat yang dapat segera dihubungi oleh perusahaan saat kondisi darurat.</p>
+                  <p class="text-xs text-slate-500 mb-4">{{ locale === 'en' ? 'Next of kin who can be reached immediately by the company during an emergency.' : 'Orang terdekat yang dapat segera dihubungi oleh perusahaan saat kondisi darurat.' }}</p>
 
                   <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
                     <div>
-                      <label class="form-label">Nama Lengkap <span class="text-red-500">*</span></label>
-                      <input v-model="emergencyContactForm.name" class="form-input" placeholder="Nama kontak darurat" />
+                      <label class="form-label">{{ locale === 'en' ? 'Full Name' : 'Nama Lengkap' }} <span class="text-red-500">*</span></label>
+                      <input v-model="emergencyContactForm.name" class="form-input" :placeholder="locale === 'en' ? 'Emergency contact full name' : 'Nama kontak darurat'" />
                     </div>
                     <div>
-                      <label class="form-label">Nomor HP / WhatsApp <span class="text-red-500">*</span></label>
-                      <input v-model="emergencyContactForm.phone" class="form-input" placeholder="Contoh: 081234567890" />
+                      <label class="form-label">{{ locale === 'en' ? 'Phone / WhatsApp No.' : 'Nomor HP / WhatsApp' }} <span class="text-red-500">*</span></label>
+                      <input v-model="emergencyContactForm.phone" class="form-input" :placeholder="locale === 'en' ? 'e.g. 081234567890' : 'Contoh: 081234567890'" />
                     </div>
                     <div>
-                      <label class="form-label">Hubungan <span class="text-red-500">*</span></label>
+                      <label class="form-label">{{ locale === 'en' ? 'Relationship' : 'Hubungan' }} <span class="text-red-500">*</span></label>
                       <select v-model="emergencyContactForm.relation" class="form-input">
-                        <option value="" disabled selected hidden>Pilih Hubungan</option>
-                        <option v-for="r in ['Orang Tua','Pasangan','Saudara Kandung','Kerabat Dekat','Lainnya']" :key="r">{{ r }}</option>
+                        <option value="" disabled selected hidden>{{ locale === 'en' ? 'Select Relationship' : 'Pilih Hubungan' }}</option>
+                        <option v-for="r in ['Orang Tua','Pasangan','Saudara Kandung','Kerabat Dekat','Lainnya']" :key="r" :value="r">
+                          {{ locale === 'en' ? (r === 'Orang Tua' ? 'Parent' : r === 'Pasangan' ? 'Spouse' : r === 'Saudara Kandung' ? 'Sibling' : r === 'Kerabat Dekat' ? 'Close Relative' : 'Other') : r }}
+                        </option>
                       </select>
                     </div>
                   </div>
@@ -2341,7 +2400,7 @@ const educationLevels = ['SD', 'SMP', 'SMA', 'SMK', 'D1', 'D2', 'D3', 'D4', 'S1'
                     @click="goToPrevSection"
                   >
                     <ChevronLeft class="w-4 h-4" />
-                    <span>Sebelumnya</span>
+                    <span>{{ locale === 'en' ? 'Previous' : 'Sebelumnya' }}</span>
                   </button>
                   <button
                     type="button"
@@ -2349,7 +2408,7 @@ const educationLevels = ['SD', 'SMP', 'SMA', 'SMK', 'D1', 'D2', 'D3', 'D4', 'S1'
                     :disabled="isSaving"
                     @click="onSaveFamilySection(true)"
                   >
-                    <span>{{ isSaving ? 'Menyimpan...' : 'Simpan & Lanjutkan' }}</span>
+                    <span>{{ isSaving ? (locale === 'en' ? 'Saving...' : 'Menyimpan...') : (locale === 'en' ? 'Save & Continue' : 'Simpan & Lanjutkan') }}</span>
                     <ArrowRight class="w-4 h-4" />
                   </button>
                 </div>
@@ -2362,29 +2421,29 @@ const educationLevels = ['SD', 'SMP', 'SMA', 'SMK', 'D1', 'D2', 'D3', 'D4', 'S1'
                 <!-- Header -->
                 <div class="border-b border-slate-100 pb-4 mb-6">
                   <div class="flex items-center justify-between mb-1">
-                    <span class="text-[11px] font-bold text-red-600 uppercase tracking-wider">Langkah 06 / 07</span>
+                    <span class="text-[11px] font-bold text-red-600 uppercase tracking-wider">{{ locale === 'en' ? 'Step 06 / 07' : 'Langkah 06 / 07' }}</span>
                     <span
                       v-if="sectionDone('health_done')"
                       class="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200/80 px-2 py-0.5 rounded-md"
                     >
-                      <Check class="w-3 h-3 stroke-[2.5]" /> Terisi Lengkap
+                      <Check class="w-3 h-3 stroke-[2.5]" /> {{ locale === 'en' ? 'Complete' : 'Terisi Lengkap' }}
                     </span>
                     <span
                       v-else
                       class="inline-flex items-center gap-1 text-[11px] font-semibold text-amber-700 bg-amber-50 border border-amber-200/80 px-2 py-0.5 rounded-md"
                     >
-                      <AlertCircle class="w-3 h-3 stroke-[2]" /> Belum Lengkap
+                      <AlertCircle class="w-3 h-3 stroke-[2]" /> {{ locale === 'en' ? 'Incomplete' : 'Belum Lengkap' }}
                     </span>
                   </div>
-                  <h2 class="text-lg font-bold text-slate-900">Screening Riwayat Kesehatan</h2>
-                  <p class="text-xs text-slate-500 mt-0.5">Deklarasi riwayat kondisi medis untuk penempatan kerja yang aman dan sesuai.</p>
+                  <h2 class="text-lg font-bold text-slate-900">{{ locale === 'en' ? 'Health History Screening' : 'Screening Riwayat Kesehatan' }}</h2>
+                  <p class="text-xs text-slate-500 mt-0.5">{{ locale === 'en' ? 'Medical history declaration for safe and appropriate job placement.' : 'Deklarasi riwayat kondisi medis untuk penempatan kerja yang aman dan sesuai.' }}</p>
                 </div>
 
                 <!-- Guidance Note -->
                 <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-3.5 mb-6 flex items-start gap-2.5">
                   <Info class="w-4 h-4 text-slate-500 shrink-0 mt-0.5" />
                   <div class="text-xs text-slate-600 leading-relaxed">
-                    Geser sakelar ke kanan (hijau) jika Anda <strong>pernah atau sedang mengalami</strong> kondisi tersebut. Biarkan nonaktif (abu-abu) jika tidak pernah.
+                    {{ locale === 'en' ? 'Toggle switch to the right (green) if you have experienced or are currently experiencing the condition. Keep inactive (gray) if never.' : 'Geser sakelar ke kanan (hijau) jika Anda pernah atau sedang mengalami kondisi tersebut. Biarkan nonaktif (abu-abu) jika tidak pernah.' }}
                   </div>
                 </div>
 
@@ -2450,21 +2509,21 @@ const educationLevels = ['SD', 'SMP', 'SMA', 'SMK', 'D1', 'D2', 'D3', 'D4', 'S1'
                 <!-- Textarea Notes -->
                 <div class="space-y-4 pt-4 border-t border-slate-100">
                   <div>
-                    <label class="form-label">Penyakit / Kondisi Medis Lainnya (Bila Ada)</label>
+                    <label class="form-label">{{ locale === 'en' ? 'Other Medical Conditions / Illnesses (If any)' : 'Penyakit / Kondisi Medis Lainnya (Bila Ada)' }}</label>
                     <textarea
                       v-model="healthForm.additional_notes"
                       class="form-input"
                       rows="2"
-                      placeholder="Sebutkan jika ada penyakit atau riwayat medis lainnya, atau biarkan kosong bila tidak ada"
+                      :placeholder="locale === 'en' ? 'Mention other medical history or diseases if any, or leave blank if none' : 'Sebutkan jika ada penyakit atau riwayat medis lainnya, atau biarkan kosong bila tidak ada'"
                     />
                   </div>
                   <div>
-                    <label class="form-label">Penjelasan Perawatan / Pengobatan yang Dijalani</label>
+                    <label class="form-label">{{ locale === 'en' ? 'Explanation of Treatments / Medications Undergone' : 'Penjelasan Perawatan / Pengobatan yang Dijalani' }}</label>
                     <textarea
                       v-model="healthForm.treatment_notes"
                       class="form-input"
                       rows="2"
-                      placeholder="Jika menjawab 'Ya' pada kondisi di atas, jelaskan tindakan medis atau pengobatan yang pernah/sedang dijalani..."
+                      :placeholder="locale === 'en' ? 'If you marked Yes for any conditions above, explain the medical treatments or procedures undergone...' : 'Jika menjawab \'Ya\' pada kondisi di atas, jelaskan tindakan medis atau pengobatan yang pernah/sedang dijalani...'"
                     />
                   </div>
                 </div>
@@ -2472,51 +2531,51 @@ const educationLevels = ['SD', 'SMP', 'SMA', 'SMK', 'D1', 'D2', 'D3', 'D4', 'S1'
                 <!-- Sensory & Physical Check -->
                 <div class="mt-6 pt-5 border-t border-slate-100">
                   <div class="text-xs font-bold text-slate-800 uppercase tracking-wider mb-3">
-                    Kondisi Fisik & Sensori
+                    {{ locale === 'en' ? 'Physical & Sensory Conditions' : 'Kondisi Fisik & Sensori' }}
                   </div>
 
                   <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-4">
                     <div>
-                      <label class="form-label">Penglihatan Kiri</label>
+                      <label class="form-label">{{ locale === 'en' ? 'Left Eye Vision' : 'Penglihatan Kiri' }}</label>
                       <select v-model="healthForm.vision_left" class="form-input">
-                        <option value="normal">Normal</option>
-                        <option value="minus">Minus</option>
-                        <option value="plus">Plus</option>
-                        <option value="silinder">Silinder</option>
+                        <option value="normal">{{ locale === 'en' ? 'Normal' : 'Normal' }}</option>
+                        <option value="minus">{{ locale === 'en' ? 'Myopia (Minus)' : 'Minus' }}</option>
+                        <option value="plus">{{ locale === 'en' ? 'Hyperopia (Plus)' : 'Plus' }}</option>
+                        <option value="silinder">{{ locale === 'en' ? 'Astigmatism (Cylinder)' : 'Silinder' }}</option>
                       </select>
                     </div>
                     <div>
-                      <label class="form-label">Penglihatan Kanan</label>
+                      <label class="form-label">{{ locale === 'en' ? 'Right Eye Vision' : 'Penglihatan Kanan' }}</label>
                       <select v-model="healthForm.vision_right" class="form-input">
-                        <option value="normal">Normal</option>
-                        <option value="minus">Minus</option>
-                        <option value="plus">Plus</option>
-                        <option value="silinder">Silinder</option>
+                        <option value="normal">{{ locale === 'en' ? 'Normal' : 'Normal' }}</option>
+                        <option value="minus">{{ locale === 'en' ? 'Myopia (Minus)' : 'Minus' }}</option>
+                        <option value="plus">{{ locale === 'en' ? 'Hyperopia (Plus)' : 'Plus' }}</option>
+                        <option value="silinder">{{ locale === 'en' ? 'Astigmatism (Cylinder)' : 'Silinder' }}</option>
                       </select>
                     </div>
                     <div>
-                      <label class="form-label">Pendengaran Kiri</label>
+                      <label class="form-label">{{ locale === 'en' ? 'Left Ear Hearing' : 'Pendengaran Kiri' }}</label>
                       <select v-model="healthForm.hearing_left" class="form-input">
-                        <option value="normal">Normal</option>
-                        <option value="gangguan_ringan">Gangguan Ringan</option>
-                        <option value="gangguan_sedang">Gangguan Sedang</option>
-                        <option value="gangguan_berat">Gangguan Berat</option>
+                        <option value="normal">{{ locale === 'en' ? 'Normal' : 'Normal' }}</option>
+                        <option value="gangguan_ringan">{{ locale === 'en' ? 'Mild Impairment' : 'Gangguan Ringan' }}</option>
+                        <option value="gangguan_sedang">{{ locale === 'en' ? 'Moderate Impairment' : 'Gangguan Sedang' }}</option>
+                        <option value="gangguan_berat">{{ locale === 'en' ? 'Severe Impairment' : 'Gangguan Berat' }}</option>
                       </select>
                     </div>
                     <div>
-                      <label class="form-label">Pendengaran Kanan</label>
+                      <label class="form-label">{{ locale === 'en' ? 'Right Ear Hearing' : 'Pendengaran Kanan' }}</label>
                       <select v-model="healthForm.hearing_right" class="form-input">
-                        <option value="normal">Normal</option>
-                        <option value="gangguan_ringan">Gangguan Ringan</option>
-                        <option value="gangguan_sedang">Gangguan Sedang</option>
-                        <option value="gangguan_berat">Gangguan Berat</option>
+                        <option value="normal">{{ locale === 'en' ? 'Normal' : 'Normal' }}</option>
+                        <option value="gangguan_ringan">{{ locale === 'en' ? 'Mild Impairment' : 'Gangguan Ringan' }}</option>
+                        <option value="gangguan_sedang">{{ locale === 'en' ? 'Moderate Impairment' : 'Gangguan Sedang' }}</option>
+                        <option value="gangguan_berat">{{ locale === 'en' ? 'Severe Impairment' : 'Gangguan Berat' }}</option>
                       </select>
                     </div>
                   </div>
 
                   <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
                     <div class="flex items-center justify-between p-3 rounded-xl border border-slate-100 bg-slate-50">
-                      <span class="text-xs font-medium text-slate-700">Menggunakan Kacamata / Softlens</span>
+                      <span class="text-xs font-medium text-slate-700">{{ locale === 'en' ? 'Wears Eyeglasses / Contact Lenses' : 'Menggunakan Kacamata / Softlens' }}</span>
                       <button
                         type="button"
                         role="switch"
@@ -2536,7 +2595,7 @@ const educationLevels = ['SD', 'SMP', 'SMA', 'SMK', 'D1', 'D2', 'D3', 'D4', 'S1'
                     </div>
 
                     <div class="flex items-center justify-between p-3 rounded-xl border border-slate-100 bg-slate-50">
-                      <span class="text-xs font-medium text-slate-700">Buta Warna (Parsial / Total)</span>
+                      <span class="text-xs font-medium text-slate-700">{{ locale === 'en' ? 'Color Blindness (Partial / Total)' : 'Buta Warna (Parsial / Total)' }}</span>
                       <button
                         type="button"
                         role="switch"
@@ -2565,7 +2624,7 @@ const educationLevels = ['SD', 'SMP', 'SMA', 'SMK', 'D1', 'D2', 'D3', 'D4', 'S1'
                     @click="goToPrevSection"
                   >
                     <ChevronLeft class="w-4 h-4" />
-                    <span>Sebelumnya</span>
+                    <span>{{ locale === 'en' ? 'Previous' : 'Sebelumnya' }}</span>
                   </button>
                   <button
                     type="button"
@@ -2573,7 +2632,7 @@ const educationLevels = ['SD', 'SMP', 'SMA', 'SMK', 'D1', 'D2', 'D3', 'D4', 'S1'
                     :disabled="isSaving"
                     @click="onSaveHealth(true)"
                   >
-                    <span>{{ isSaving ? 'Menyimpan...' : 'Simpan & Lanjutkan' }}</span>
+                    <span>{{ isSaving ? (locale === 'en' ? 'Saving...' : 'Menyimpan...') : (locale === 'en' ? 'Save & Continue' : 'Simpan & Lanjutkan') }}</span>
                     <ArrowRight class="w-4 h-4" />
                   </button>
                 </div>
@@ -2586,28 +2645,28 @@ const educationLevels = ['SD', 'SMP', 'SMA', 'SMK', 'D1', 'D2', 'D3', 'D4', 'S1'
                 <!-- Header -->
                 <div class="border-b border-slate-100 pb-4 mb-6">
                   <div class="flex items-center justify-between mb-1">
-                    <span class="text-[11px] font-bold text-red-600 uppercase tracking-wider">Langkah 07 / 07</span>
+                    <span class="text-[11px] font-bold text-red-600 uppercase tracking-wider">{{ locale === 'en' ? 'Step 07 / 07' : 'Langkah 07 / 07' }}</span>
                     <span
                       v-if="sectionDone('additional_done')"
                       class="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200/80 px-2 py-0.5 rounded-md"
                     >
-                      <Check class="w-3 h-3 stroke-[2.5]" /> Terisi Lengkap
+                      <Check class="w-3 h-3 stroke-[2.5]" /> {{ locale === 'en' ? 'Complete' : 'Terisi Lengkap' }}
                     </span>
                     <span
                       v-else
                       class="inline-flex items-center gap-1 text-[11px] font-semibold text-amber-700 bg-amber-50 border border-amber-200/80 px-2 py-0.5 rounded-md"
                     >
-                      <AlertCircle class="w-3 h-3 stroke-[2]" /> Belum Lengkap
+                      <AlertCircle class="w-3 h-3 stroke-[2]" /> {{ locale === 'en' ? 'Incomplete' : 'Belum Lengkap' }}
                     </span>
                   </div>
-                  <h2 class="text-lg font-bold text-slate-900">Dokumen Berkas & Preferensi Kerja</h2>
-                  <p class="text-xs text-slate-500 mt-0.5">Unggah berkas CV dan ijazah, serta konfirmasi preferensi kerja Anda.</p>
+                  <h2 class="text-lg font-bold text-slate-900">{{ locale === 'en' ? 'File Documents & Job Preferences' : 'Dokumen Berkas & Preferensi Kerja' }}</h2>
+                  <p class="text-xs text-slate-500 mt-0.5">{{ locale === 'en' ? 'Upload your CV and diploma files, and confirm your work preferences.' : 'Unggah berkas CV dan ijazah, serta konfirmasi preferensi kerja Anda.' }}</p>
                 </div>
 
                 <!-- Subsection 1: Dokumen Upload -->
                 <div class="mb-8">
                   <div class="text-xs font-bold text-slate-900 uppercase tracking-wider mb-3">
-                    1. Berkas Wajib (.PDF Maksimal 2MB)
+                    {{ locale === 'en' ? '1. Mandatory Documents (.PDF Max 2MB)' : '1. Berkas Wajib (.PDF Maksimal 2MB)' }}
                   </div>
 
                   <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -2615,7 +2674,7 @@ const educationLevels = ['SD', 'SMP', 'SMA', 'SMK', 'D1', 'D2', 'D3', 'D4', 'S1'
                     <div>
                       <div class="flex items-center justify-between mb-1">
                         <label class="form-label mb-0">Curriculum Vitae (CV) <span class="text-red-500">*</span></label>
-                        <span class="text-[10px] text-slate-400">PDF, maks 2MB</span>
+                        <span class="text-[10px] text-slate-400">{{ locale === 'en' ? 'PDF, max 2MB' : 'PDF, maks 2MB' }}</span>
                       </div>
                       <div
                         class="border-2 border-dashed rounded-xl p-5 text-center cursor-pointer transition-all hover:border-red-400 hover:bg-slate-50"
@@ -2626,10 +2685,10 @@ const educationLevels = ['SD', 'SMP', 'SMA', 'SMK', 'D1', 'D2', 'D3', 'D4', 'S1'
                           <FileText class="w-5 h-5" />
                         </div>
                         <div class="text-xs font-bold text-slate-800 break-words px-2">
-                          {{ cvDisplayFilename || 'Pilih berkas CV (.pdf)' }}
+                          {{ cvDisplayFilename || (locale === 'en' ? 'Select CV file (.pdf)' : 'Pilih berkas CV (.pdf)') }}
                         </div>
                         <div class="text-[11px] text-slate-400 mt-1">
-                          {{ cvDisplayFilename ? 'Klik untuk mengganti berkas' : 'Klik atau tarik file ke sini' }}
+                          {{ cvDisplayFilename ? (locale === 'en' ? 'Click to change file' : 'Klik untuk mengganti berkas') : (locale === 'en' ? 'Click or drag file here' : 'Klik atau tarik file ke sini') }}
                         </div>
                         <input ref="cvInputRef" type="file" accept=".pdf" class="hidden" @change="onCvChange" />
                       </div>
@@ -2638,8 +2697,8 @@ const educationLevels = ['SD', 'SMP', 'SMA', 'SMK', 'D1', 'D2', 'D3', 'D4', 'S1'
                     <!-- Ijazah Box -->
                     <div>
                       <div class="flex items-center justify-between mb-1">
-                        <label class="form-label mb-0">Ijazah & Transkrip Nilai <span class="text-red-500">*</span></label>
-                        <span class="text-[10px] text-slate-400">PDF, maks 2MB</span>
+                        <label class="form-label mb-0">{{ locale === 'en' ? 'Diploma & Academic Transcript' : 'Ijazah & Transkrip Nilai' }} <span class="text-red-500">*</span></label>
+                        <span class="text-[10px] text-slate-400">{{ locale === 'en' ? 'PDF, max 2MB' : 'PDF, maks 2MB' }}</span>
                       </div>
                       <div
                         class="border-2 border-dashed rounded-xl p-5 text-center cursor-pointer transition-all hover:border-red-400 hover:bg-slate-50"
@@ -2650,10 +2709,10 @@ const educationLevels = ['SD', 'SMP', 'SMA', 'SMK', 'D1', 'D2', 'D3', 'D4', 'S1'
                           <GraduationCap class="w-5 h-5" />
                         </div>
                         <div class="text-xs font-bold text-slate-800 break-words px-2">
-                          {{ ijazahDisplayFilename || 'Pilih berkas Ijazah (.pdf)' }}
+                          {{ ijazahDisplayFilename || (locale === 'en' ? 'Select Diploma file (.pdf)' : 'Pilih berkas Ijazah (.pdf)') }}
                         </div>
                         <div class="text-[11px] text-slate-400 mt-1">
-                          {{ ijazahDisplayFilename ? 'Klik untuk mengganti berkas' : 'Klik atau tarik file ke sini' }}
+                          {{ ijazahDisplayFilename ? (locale === 'en' ? 'Click to change file' : 'Klik untuk mengganti berkas') : (locale === 'en' ? 'Click or drag file here' : 'Klik atau tarik file ke sini') }}
                         </div>
                         <input ref="ijazahInputRef" type="file" accept=".pdf" class="hidden" @change="onIjazahChange" />
                       </div>
@@ -2664,32 +2723,32 @@ const educationLevels = ['SD', 'SMP', 'SMA', 'SMK', 'D1', 'D2', 'D3', 'D4', 'S1'
                 <!-- Subsection 2: Pertanyaan Tambahan -->
                 <div class="mb-8">
                   <div class="text-xs font-bold text-slate-900 uppercase tracking-wider mb-3">
-                    2. Kesiapan & Riwayat Rekrutmen
+                    {{ locale === 'en' ? '2. Readiness & Recruitment History' : '2. Kesiapan & Riwayat Rekrutmen' }}
                   </div>
 
                   <div class="space-y-4">
                     <!-- Shift -->
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3 rounded-xl border border-slate-100 bg-slate-50">
-                      <span class="text-xs font-semibold text-slate-700">Bersedia bekerja dalam pola shift? <span class="text-red-500">*</span></span>
+                      <span class="text-xs font-semibold text-slate-700">{{ locale === 'en' ? 'Willing to work shift patterns?' : 'Bersedia bekerja dalam pola shift?' }} <span class="text-red-500">*</span></span>
                       <div class="inline-flex p-1 bg-white rounded-lg border border-slate-200">
                         <button
                           type="button"
                           :class="['px-3 py-1 text-xs font-bold rounded cursor-pointer transition-colors', addlForm.willing_shift ? 'bg-red-600 text-white' : 'text-slate-600 hover:text-slate-900']"
                           @click="addlForm.willing_shift = true"
-                        >Ya</button>
+                        >{{ locale === 'en' ? 'Yes' : 'Ya' }}</button>
                         <button
                           type="button"
                           :class="['px-3 py-1 text-xs font-bold rounded cursor-pointer transition-colors', !addlForm.willing_shift ? 'bg-red-600 text-white' : 'text-slate-600 hover:text-slate-900']"
                           @click="addlForm.willing_shift = false"
-                        >Tidak</button>
+                        >{{ locale === 'en' ? 'No' : 'Tidak' }}</button>
                       </div>
                     </div>
 
                     <!-- Available in -->
                     <div>
-                      <label class="form-label">Kapan Anda siap untuk mulai bergabung? <span class="text-red-500">*</span></label>
+                      <label class="form-label">{{ locale === 'en' ? 'When are you available to join?' : 'Kapan Anda siap untuk mulai bergabung?' }} <span class="text-red-500">*</span></label>
                       <select v-model="addlForm.available_in" class="form-input max-w-sm">
-                        <option value="" disabled selected hidden>Pilih kesiapan waktu bergabung</option>
+                        <option value="" disabled selected hidden>{{ locale === 'en' ? 'Select availability to join' : 'Pilih kesiapan waktu bergabung' }}</option>
                         <option v-for="o in availableInOptions" :key="o.value" :value="o.value">{{ o.label }}</option>
                       </select>
                     </div>
@@ -2697,80 +2756,80 @@ const educationLevels = ['SD', 'SMP', 'SMA', 'SMK', 'D1', 'D2', 'D3', 'D4', 'S1'
                     <!-- Pernah bekerja di Kencana -->
                     <div class="p-3 rounded-xl border border-slate-100 bg-slate-50">
                       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                        <span class="text-xs font-semibold text-slate-700">Pernah bekerja di PT Kencana Maju Bersama sebelumnya? <span class="text-red-500">*</span></span>
+                        <span class="text-xs font-semibold text-slate-700">{{ locale === 'en' ? 'Have you worked at PT Kencana Maju Bersama before?' : 'Pernah bekerja di PT Kencana Maju Bersama sebelumnya?' }} <span class="text-red-500">*</span></span>
                         <div class="inline-flex p-1 bg-white rounded-lg border border-slate-200">
                           <button
                             type="button"
                             :class="['px-3 py-1 text-xs font-bold rounded cursor-pointer transition-colors', addlForm.worked_at_kmb_before ? 'bg-red-600 text-white' : 'text-slate-600 hover:text-slate-900']"
                             @click="addlForm.worked_at_kmb_before = true"
-                          >Ya</button>
+                          >{{ locale === 'en' ? 'Yes' : 'Ya' }}</button>
                           <button
                             type="button"
                             :class="['px-3 py-1 text-xs font-bold rounded cursor-pointer transition-colors', !addlForm.worked_at_kmb_before ? 'bg-red-600 text-white' : 'text-slate-600 hover:text-slate-900']"
                             @click="addlForm.worked_at_kmb_before = false"
-                          >Tidak</button>
+                          >{{ locale === 'en' ? 'No' : 'Tidak' }}</button>
                         </div>
                       </div>
                       <div v-if="addlForm.worked_at_kmb_before" class="mt-3 pt-3 border-t border-slate-200">
-                        <label class="form-label">Jelaskan Riwayat Kerja Sebelumnya di Kencana <span class="text-red-500">*</span></label>
-                        <input v-model="addlForm.kmb_history_detail" class="form-input" placeholder="Tuliskan divisi/posisi dan periode masa kerja sebelumnya" />
+                        <label class="form-label">{{ locale === 'en' ? 'Describe Previous Work History at Kencana' : 'Jelaskan Riwayat Kerja Sebelumnya di Kencana' }} <span class="text-red-500">*</span></label>
+                        <input v-model="addlForm.kmb_history_detail" class="form-input" :placeholder="locale === 'en' ? 'Specify division/position and period of employment' : 'Tuliskan divisi/posisi dan periode masa kerja sebelumnya'" />
                       </div>
                     </div>
 
                     <!-- Willing relocate -->
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3 rounded-xl border border-slate-100 bg-slate-50">
-                      <span class="text-xs font-semibold text-slate-700">Bersedia ditempatkan di seluruh wilayah operasional Kencana? <span class="text-red-500">*</span></span>
+                      <span class="text-xs font-semibold text-slate-700">{{ locale === 'en' ? 'Willing to be placed across all Kencana operational branches?' : 'Bersedia ditempatkan di seluruh wilayah operasional Kencana?' }} <span class="text-red-500">*</span></span>
                       <div class="inline-flex p-1 bg-white rounded-lg border border-slate-200">
                         <button
                           type="button"
                           :class="['px-3 py-1 text-xs font-bold rounded cursor-pointer transition-colors', addlForm.willing_relocate ? 'bg-red-600 text-white' : 'text-slate-600 hover:text-slate-900']"
                           @click="addlForm.willing_relocate = true"
-                        >Ya</button>
+                        >{{ locale === 'en' ? 'Yes' : 'Ya' }}</button>
                         <button
                           type="button"
                           :class="['px-3 py-1 text-xs font-bold rounded cursor-pointer transition-colors', !addlForm.willing_relocate ? 'bg-red-600 text-white' : 'text-slate-600 hover:text-slate-900']"
                           @click="addlForm.willing_relocate = false"
-                        >Tidak</button>
+                        >{{ locale === 'en' ? 'No' : 'Tidak' }}</button>
                       </div>
                     </div>
 
                     <!-- Pernah ikut proses seleksi -->
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3 rounded-xl border border-slate-100 bg-slate-50">
-                      <span class="text-xs font-semibold text-slate-700">Pernah mengikuti proses seleksi di Kencana sebelumnya? <span class="text-red-500">*</span></span>
+                      <span class="text-xs font-semibold text-slate-700">{{ locale === 'en' ? 'Have you participated in Kencana recruitment selection before?' : 'Pernah mengikuti proses seleksi di Kencana sebelumnya?' }} <span class="text-red-500">*</span></span>
                       <div class="inline-flex p-1 bg-white rounded-lg border border-slate-200">
                         <button
                           type="button"
                           :class="['px-3 py-1 text-xs font-bold rounded cursor-pointer transition-colors', addlForm.interviewed_at_kmb_before ? 'bg-red-600 text-white' : 'text-slate-600 hover:text-slate-900']"
                           @click="addlForm.interviewed_at_kmb_before = true"
-                        >Ya</button>
+                        >{{ locale === 'en' ? 'Yes' : 'Ya' }}</button>
                         <button
                           type="button"
                           :class="['px-3 py-1 text-xs font-bold rounded cursor-pointer transition-colors', !addlForm.interviewed_at_kmb_before ? 'bg-red-600 text-white' : 'text-slate-600 hover:text-slate-900']"
                           @click="addlForm.interviewed_at_kmb_before = false"
-                        >Tidak</button>
+                        >{{ locale === 'en' ? 'No' : 'Tidak' }}</button>
                       </div>
                     </div>
 
                     <!-- Referensi Karyawan Kencana -->
                     <div class="p-3 rounded-xl border border-slate-100 bg-slate-50">
                       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                        <span class="text-xs font-semibold text-slate-700">Mendapatkan referensi dari karyawan Kencana? <span class="text-red-500">*</span></span>
+                        <span class="text-xs font-semibold text-slate-700">{{ locale === 'en' ? 'Referred by a current Kencana employee?' : 'Mendapatkan referensi dari karyawan Kencana?' }} <span class="text-red-500">*</span></span>
                         <div class="inline-flex p-1 bg-white rounded-lg border border-slate-200">
                           <button
                             type="button"
                             :class="['px-3 py-1 text-xs font-bold rounded cursor-pointer transition-colors', addlForm.recommended_by_employee ? 'bg-red-600 text-white' : 'text-slate-600 hover:text-slate-900']"
                             @click="addlForm.recommended_by_employee = true"
-                          >Ya</button>
+                          >{{ locale === 'en' ? 'Yes' : 'Ya' }}</button>
                           <button
                             type="button"
                             :class="['px-3 py-1 text-xs font-bold rounded cursor-pointer transition-colors', !addlForm.recommended_by_employee ? 'bg-red-600 text-white' : 'text-slate-600 hover:text-slate-900']"
                             @click="addlForm.recommended_by_employee = false"
-                          >Tidak</button>
+                          >{{ locale === 'en' ? 'No' : 'Tidak' }}</button>
                         </div>
                       </div>
                       <div v-if="addlForm.recommended_by_employee" class="mt-3 pt-3 border-t border-slate-200">
-                        <label class="form-label">Nama Karyawan yang Merekomendasikan <span class="text-red-500">*</span></label>
-                        <input v-model="addlForm.recommender_name" class="form-input" placeholder="Nama lengkap karyawan Kencana" />
+                        <label class="form-label">{{ locale === 'en' ? 'Referring Employee Name' : 'Nama Karyawan yang Merekomendasikan' }} <span class="text-red-500">*</span></label>
+                        <input v-model="addlForm.recommender_name" class="form-input" :placeholder="locale === 'en' ? 'Full name of Kencana employee' : 'Nama lengkap karyawan Kencana'" />
                       </div>
                     </div>
                   </div>
@@ -2779,9 +2838,9 @@ const educationLevels = ['SD', 'SMP', 'SMA', 'SMK', 'D1', 'D2', 'D3', 'D4', 'S1'
                 <!-- Subsection 3: Preferensi Kategori Pekerjaan -->
                 <div class="mb-8">
                   <div class="text-xs font-bold text-slate-900 uppercase tracking-wider mb-1">
-                    3. Kategori Pekerjaan yang Diminati
+                    {{ locale === 'en' ? '3. Preferred Job Categories' : '3. Kategori Pekerjaan yang Diminati' }}
                   </div>
-                  <p class="text-xs text-slate-500 mb-3">Pilih maksimal 3 bidang berurutan sesuai prioritas minat Anda.</p>
+                  <p class="text-xs text-slate-500 mb-3">{{ locale === 'en' ? 'Select up to 3 fields in order of your interest.' : 'Pilih maksimal 3 bidang berurutan sesuai prioritas minat Anda.' }}</p>
 
                   <div class="flex flex-wrap gap-2">
                     <button
@@ -2802,7 +2861,7 @@ const educationLevels = ['SD', 'SMP', 'SMA', 'SMK', 'D1', 'D2', 'D3', 'D4', 'S1'
                       >
                         {{ (addlForm.job_interests || []).indexOf(cat) + 1 }}
                       </span>
-                      <span>{{ cat }}</span>
+                      <span>{{ formatJobCategory(cat) }}</span>
                     </button>
                   </div>
                 </div>
@@ -2816,7 +2875,7 @@ const educationLevels = ['SD', 'SMP', 'SMA', 'SMK', 'D1', 'D2', 'D3', 'D4', 'S1'
                     class="w-4 h-4 text-red-600 rounded border-slate-300 focus:ring-red-500 cursor-pointer"
                   />
                   <label for="subJobAlert" class="text-xs font-medium text-slate-700 cursor-pointer">
-                    Saya ingin menerima informasi lowongan karir dan pembaruan rekrutmen terbaru dari PT Kencana Maju Bersama via email.
+                    {{ locale === 'en' ? 'I would like to receive career opportunity alerts and latest recruitment updates from PT Kencana Maju Bersama via email.' : 'Saya ingin menerima informasi lowongan karir dan pembaruan rekrutmen terbaru dari PT Kencana Maju Bersama via email.' }}
                   </label>
                 </div>
 
@@ -2828,7 +2887,7 @@ const educationLevels = ['SD', 'SMP', 'SMA', 'SMK', 'D1', 'D2', 'D3', 'D4', 'S1'
                     @click="goToPrevSection"
                   >
                     <ChevronLeft class="w-4 h-4" />
-                    <span>Sebelumnya</span>
+                    <span>{{ locale === 'en' ? 'Previous' : 'Sebelumnya' }}</span>
                   </button>
                   <button
                     type="button"
@@ -2836,7 +2895,7 @@ const educationLevels = ['SD', 'SMP', 'SMA', 'SMK', 'D1', 'D2', 'D3', 'D4', 'S1'
                     :disabled="isSaving"
                     @click="onSaveAddl"
                   >
-                    <span>{{ isSaving ? 'Menyimpan...' : 'Simpan Semua Data' }}</span>
+                    <span>{{ isSaving ? (locale === 'en' ? 'Saving...' : 'Menyimpan...') : (locale === 'en' ? 'Save All Data' : 'Simpan Semua Data') }}</span>
                     <Check class="w-4 h-4 stroke-[2.5]" />
                   </button>
                 </div>
@@ -2848,9 +2907,9 @@ const educationLevels = ['SD', 'SMP', 'SMA', 'SMK', 'D1', 'D2', 'D3', 'D4', 'S1'
         <!-- Quick Job Vacancies CTA Card (Mobile View Only: Placed at the very bottom so it doesn't disturb form filling) -->
         <div class="lg:hidden col-span-1 mt-2 mb-4">
           <div class="bg-slate-900 text-white rounded-2xl p-5 shadow-sm">
-            <h4 class="text-sm font-bold tracking-tight">Cari Peluang Karir</h4>
+            <h4 class="text-sm font-bold tracking-tight">{{ locale === 'en' ? 'Explore Career Opportunities' : 'Cari Peluang Karir' }}</h4>
             <p class="text-xs text-slate-300 mt-1 leading-relaxed">
-              Lihat posisi yang sedang dibuka dan lamar secara langsung begitu profil Anda siap.
+              {{ locale === 'en' ? 'Browse open positions and apply directly once your profile is ready.' : 'Lihat posisi yang sedang dibuka dan lamar secara langsung begitu profil Anda siap.' }}
             </p>
             <div class="mt-4">
               <button
@@ -2859,14 +2918,14 @@ const educationLevels = ['SD', 'SMP', 'SMA', 'SMK', 'D1', 'D2', 'D3', 'D4', 'S1'
                 @click="isIncompleteModalOpen = true"
                 class="w-full text-center py-2.5 px-4 rounded-xl bg-red-600 hover:bg-red-700 active:scale-95 text-white text-xs font-bold transition-all shadow-sm shadow-red-600/20 cursor-pointer"
               >
-                Lihat Lowongan Pekerjaan
+                {{ locale === 'en' ? 'View Job Openings' : 'Lihat Lowongan Pekerjaan' }}
               </button>
               <NuxtLink
                 v-else
                 to="/karir"
                 class="block w-full text-center py-2.5 px-4 rounded-xl bg-red-600 hover:bg-red-700 active:scale-95 text-white text-xs font-bold transition-all shadow-sm shadow-red-600/20"
               >
-                Lihat Lowongan Pekerjaan
+                {{ locale === 'en' ? 'View Job Openings' : 'Lihat Lowongan Pekerjaan' }}
               </NuxtLink>
             </div>
           </div>
@@ -2882,7 +2941,7 @@ const educationLevels = ['SD', 'SMP', 'SMA', 'SMK', 'D1', 'D2', 'D3', 'D4', 'S1'
         <div class="modal-card">
           <div class="modal-header">
             <h3 class="text-sm font-bold text-slate-900">
-              {{ editingEducation ? 'Edit Riwayat Pendidikan' : 'Tambah Riwayat Pendidikan' }}
+              {{ editingEducation ? (locale === 'en' ? 'Edit Education History' : 'Edit Riwayat Pendidikan') : (locale === 'en' ? 'Add Education History' : 'Tambah Riwayat Pendidikan') }}
             </h3>
             <button @click="educationModal = false" class="text-slate-400 hover:text-slate-600 p-1 rounded-lg">
               <X class="w-4 h-4" />
@@ -2890,57 +2949,57 @@ const educationLevels = ['SD', 'SMP', 'SMA', 'SMK', 'D1', 'D2', 'D3', 'D4', 'S1'
           </div>
           <div class="p-5 space-y-3.5 max-h-[75vh] overflow-y-auto">
             <div>
-              <label class="form-label">Jenjang Pendidikan <span class="text-red-500">*</span></label>
+              <label class="form-label">{{ locale === 'en' ? 'Education Level' : 'Jenjang Pendidikan' }} <span class="text-red-500">*</span></label>
               <select v-model="eduForm.level" class="form-input">
-                <option value="" disabled selected hidden>Pilih Jenjang</option>
+                <option value="" disabled selected hidden>{{ locale === 'en' ? 'Select Level' : 'Pilih Jenjang' }}</option>
                 <option v-for="l in educationLevels" :key="l">{{ l }}</option>
               </select>
             </div>
             <div>
-              <label class="form-label">Nama Instansi Pendidikan <span class="text-red-500">*</span></label>
-              <input v-model="eduForm.institution_name" class="form-input" placeholder="Nama sekolah / universitas" />
+              <label class="form-label">{{ locale === 'en' ? 'Educational Institution Name' : 'Nama Instansi Pendidikan' }} <span class="text-red-500">*</span></label>
+              <input v-model="eduForm.institution_name" class="form-input" :placeholder="locale === 'en' ? 'School / University name' : 'Nama sekolah / universitas'" />
             </div>
             <div>
-              <label class="form-label">Jurusan / Program Studi <span class="text-red-500">*</span></label>
-              <input v-model="eduForm.major" class="form-input" placeholder="Contoh: Teknik Mesin / IPA" />
+              <label class="form-label">{{ locale === 'en' ? 'Major / Study Program' : 'Jurusan / Program Studi' }} <span class="text-red-500">*</span></label>
+              <input v-model="eduForm.major" class="form-input" :placeholder="locale === 'en' ? 'e.g. Mechanical Engineering / Science' : 'Contoh: Teknik Mesin / IPA'" />
             </div>
             <div class="grid grid-cols-2 gap-3">
               <div>
-                <label class="form-label">Tahun Masuk <span class="text-red-500">*</span></label>
+                <label class="form-label">{{ locale === 'en' ? 'Start Year' : 'Tahun Masuk' }} <span class="text-red-500">*</span></label>
                 <select v-model.number="eduForm.start_year" class="form-input">
-                  <option value="" disabled selected hidden>Pilih Tahun</option>
+                  <option value="" disabled selected hidden>{{ locale === 'en' ? 'Select Year' : 'Pilih Tahun' }}</option>
                   <option v-for="y in yearsList" :key="y" :value="y">{{ y }}</option>
                 </select>
               </div>
               <div>
-                <label class="form-label">Tahun Lulus <span v-if="!eduForm.is_current" class="text-red-500">*</span></label>
+                <label class="form-label">{{ locale === 'en' ? 'Graduation Year' : 'Tahun Lulus' }} <span v-if="!eduForm.is_current" class="text-red-500">*</span></label>
                 <select v-model.number="eduForm.end_year" class="form-input" :disabled="eduForm.is_current">
-                  <option value="" disabled selected hidden>Pilih Tahun</option>
+                  <option value="" disabled selected hidden>{{ locale === 'en' ? 'Select Year' : 'Pilih Tahun' }}</option>
                   <option v-for="y in yearsList" :key="y" :value="y">{{ y }}</option>
                 </select>
               </div>
             </div>
             <div class="flex items-center gap-2 pt-0.5">
               <input id="isCurrentEdu" type="checkbox" v-model="eduForm.is_current" class="w-4 h-4 text-red-600 rounded border-slate-300 focus:ring-red-500 cursor-pointer" />
-              <label for="isCurrentEdu" class="text-xs text-slate-700 cursor-pointer">Saat ini masih menempuh studi (belum lulus)</label>
+              <label for="isCurrentEdu" class="text-xs text-slate-700 cursor-pointer">{{ locale === 'en' ? 'Currently pursuing studies (not yet graduated)' : 'Saat ini masih menempuh studi (belum lulus)' }}</label>
             </div>
             <div class="grid grid-cols-2 gap-3 pt-1">
               <div>
-                <label class="form-label">Nilai / IPK <span class="text-red-500">*</span></label>
-                <input v-model.number="eduForm.gpa" type="number" step="0.01" class="form-input" placeholder="Contoh: 3.50" />
-                <div class="text-[10px] text-slate-400 mt-1">Gunakan tanda titik (.)</div>
+                <label class="form-label">{{ locale === 'en' ? 'Grade / GPA' : 'Nilai / IPK' }} <span class="text-red-500">*</span></label>
+                <input v-model.number="eduForm.gpa" type="number" step="0.01" class="form-input" :placeholder="locale === 'en' ? 'e.g. 3.50' : 'Contoh: 3.50'" />
+                <div class="text-[10px] text-slate-400 mt-1">{{ locale === 'en' ? 'Use decimal point (.)' : 'Gunakan tanda titik (.)' }}</div>
               </div>
               <div>
-                <label class="form-label">Skala Maksimal <span class="text-red-500">*</span></label>
-                <input v-model.number="eduForm.gpa_max" type="number" step="0.01" class="form-input" placeholder="Contoh: 4.00" />
-                <div class="text-[10px] text-slate-400 mt-1">Standar 4.00 atau 100</div>
+                <label class="form-label">{{ locale === 'en' ? 'Maximum Scale' : 'Skala Maksimal' }} <span class="text-red-500">*</span></label>
+                <input v-model.number="eduForm.gpa_max" type="number" step="0.01" class="form-input" :placeholder="locale === 'en' ? 'e.g. 4.00' : 'Contoh: 4.00'" />
+                <div class="text-[10px] text-slate-400 mt-1">{{ locale === 'en' ? 'Standard 4.00 or 100' : 'Standar 4.00 atau 100' }}</div>
               </div>
             </div>
           </div>
           <div class="modal-footer">
-            <button class="btn-secondary" @click="educationModal = false">Batal</button>
+            <button class="btn-secondary" @click="educationModal = false">{{ locale === 'en' ? 'Cancel' : 'Batal' }}</button>
             <button class="btn-primary" :disabled="isSaving" @click="onSaveEducation">
-              {{ isSaving ? 'Menyimpan...' : 'Simpan Data' }}
+              {{ isSaving ? (locale === 'en' ? 'Saving...' : 'Menyimpan...') : (locale === 'en' ? 'Save Data' : 'Simpan Data') }}
             </button>
           </div>
         </div>
@@ -2953,7 +3012,7 @@ const educationLevels = ['SD', 'SMP', 'SMA', 'SMK', 'D1', 'D2', 'D3', 'D4', 'S1'
         <div class="modal-card max-w-lg">
           <div class="modal-header">
             <h3 class="text-sm font-bold text-slate-900">
-              {{ editingExperience ? 'Edit' : 'Tambah' }} {{ expForm.type === 'work' ? 'Pengalaman Kerja' : 'Pengalaman Organisasi' }}
+              {{ editingExperience ? (locale === 'en' ? 'Edit' : 'Edit') : (locale === 'en' ? 'Add' : 'Tambah') }} {{ expForm.type === 'work' ? (locale === 'en' ? 'Work Experience' : 'Pengalaman Kerja') : (locale === 'en' ? 'Organizational Experience' : 'Pengalaman Organisasi') }}
             </h3>
             <button @click="experienceModal = false" class="text-slate-400 hover:text-slate-600 p-1 rounded-lg">
               <X class="w-4 h-4" />
@@ -2963,87 +3022,91 @@ const educationLevels = ['SD', 'SMP', 'SMA', 'SMK', 'D1', 'D2', 'D3', 'D4', 'S1'
           <!-- Body Pengalaman Kerja -->
           <div v-if="expForm.type === 'work'" class="p-5 space-y-3.5 max-h-[75vh] overflow-y-auto">
             <div>
-              <label class="form-label">Status Hubungan Kerja <span class="text-red-500">*</span></label>
+              <label class="form-label">{{ locale === 'en' ? 'Employment Status' : 'Status Hubungan Kerja' }} <span class="text-red-500">*</span></label>
               <select v-model="expForm.employment_type" class="form-input">
-                <option value="" disabled selected hidden>Pilih Status Hubungan Kerja</option>
-                <option v-for="t in ['Tetap','Kontrak','Magang','Paruh Waktu','Freelance']" :key="t" :value="t">{{ t }}</option>
+                <option value="" disabled selected hidden>{{ locale === 'en' ? 'Select Employment Status' : 'Pilih Status Hubungan Kerja' }}</option>
+                <option v-for="t in ['Tetap','Kontrak','Magang','Paruh Waktu','Freelance']" :key="t" :value="t">
+                  {{ locale === 'en' ? (t === 'Tetap' ? 'Permanent' : t === 'Kontrak' ? 'Contract' : t === 'Magang' ? 'Internship' : t === 'Paruh Waktu' ? 'Part-Time' : 'Freelance') : t }}
+                </option>
               </select>
             </div>
 
             <div>
-              <label class="form-label">Nama Perusahaan <span class="text-red-500">*</span></label>
-              <input v-model="expForm.company_name" class="form-input" placeholder="Nama perusahaan atau tempat bekerja" />
+              <label class="form-label">{{ locale === 'en' ? 'Company Name' : 'Nama Perusahaan' }} <span class="text-red-500">*</span></label>
+              <input v-model="expForm.company_name" class="form-input" :placeholder="locale === 'en' ? 'Company name or workplace' : 'Nama perusahaan atau tempat bekerja'" />
             </div>
 
             <div>
-              <label class="form-label">Tipe Industri Perusahaan <span class="text-red-500">*</span></label>
-              <input v-model="expForm.industry" class="form-input" placeholder="Contoh: Manufaktur, Retail, IT, Logistik" />
+              <label class="form-label">{{ locale === 'en' ? 'Company Industry Type' : 'Tipe Industri Perusahaan' }} <span class="text-red-500">*</span></label>
+              <input v-model="expForm.industry" class="form-input" :placeholder="locale === 'en' ? 'e.g. Manufacturing, Retail, IT, Logistics' : 'Contoh: Manufaktur, Retail, IT, Logistik'" />
             </div>
 
             <div>
-              <label class="form-label">Jabatan / Posisi <span class="text-red-500">*</span></label>
-              <input v-model="expForm.position" class="form-input" placeholder="Contoh: Staff Logistik, Sales Supervisor" />
+              <label class="form-label">{{ locale === 'en' ? 'Position / Role' : 'Jabatan / Posisi' }} <span class="text-red-500">*</span></label>
+              <input v-model="expForm.position" class="form-input" :placeholder="locale === 'en' ? 'e.g. Logistics Staff, Sales Supervisor' : 'Contoh: Staff Logistik, Sales Supervisor'" />
             </div>
 
             <div class="grid grid-cols-2 gap-3">
               <div>
-                <label class="form-label">Besaran Gaji Terakhir <span class="text-red-500">*</span></label>
-                <input v-model.number="expForm.last_salary" type="number" class="form-input font-mono" placeholder="Nominal (angka)" />
+                <label class="form-label">{{ locale === 'en' ? 'Last Salary Amount' : 'Besaran Gaji Terakhir' }} <span class="text-red-500">*</span></label>
+                <input v-model.number="expForm.last_salary" type="number" class="form-input font-mono" :placeholder="locale === 'en' ? 'Amount (numeric)' : 'Nominal (angka)'" />
               </div>
               <div>
-                <label class="form-label">Periode Gaji <span class="text-red-500">*</span></label>
+                <label class="form-label">{{ locale === 'en' ? 'Salary Frequency' : 'Periode Gaji' }} <span class="text-red-500">*</span></label>
                 <select v-model="expForm.salary_type" class="form-input">
-                  <option value="Bulanan">Bulanan</option>
-                  <option value="Tahunan">Tahunan</option>
-                  <option value="Harian">Harian</option>
+                  <option value="Bulanan">{{ locale === 'en' ? 'Monthly' : 'Bulanan' }}</option>
+                  <option value="Tahunan">{{ locale === 'en' ? 'Yearly' : 'Tahunan' }}</option>
+                  <option value="Harian">{{ locale === 'en' ? 'Daily' : 'Harian' }}</option>
                 </select>
               </div>
             </div>
 
             <div class="grid grid-cols-2 gap-3">
               <div>
-                <label class="form-label">Tanggal Mulai <span class="text-red-500">*</span></label>
+                <label class="form-label">{{ locale === 'en' ? 'Start Date' : 'Tanggal Mulai' }} <span class="text-red-500">*</span></label>
                 <input v-model="expForm.start_date" type="date" class="form-input" />
               </div>
               <div>
-                <label class="form-label">Tanggal Berakhir <span v-if="!expForm.is_current" class="text-red-500">*</span></label>
+                <label class="form-label">{{ locale === 'en' ? 'End Date' : 'Tanggal Berakhir' }} <span v-if="!expForm.is_current" class="text-red-500">*</span></label>
                 <input v-model="expForm.end_date" type="date" class="form-input" :disabled="expForm.is_current" />
               </div>
             </div>
 
             <div class="flex items-center gap-2">
               <input id="expWorkCurrent" type="checkbox" v-model="expForm.is_current" class="w-4 h-4 text-red-600 rounded border-slate-300 focus:ring-red-500 cursor-pointer" />
-              <label for="expWorkCurrent" class="text-xs text-slate-700 cursor-pointer">Masih aktif bekerja di sini sampai saat ini</label>
+              <label for="expWorkCurrent" class="text-xs text-slate-700 cursor-pointer">{{ locale === 'en' ? 'Still actively working here to present' : 'Masih aktif bekerja di sini sampai saat ini' }}</label>
             </div>
 
             <div>
-              <label class="form-label">Deskripsi Pekerjaan & Tanggung Jawab <span class="text-red-500">*</span></label>
-              <textarea v-model="expForm.description" class="form-input" rows="3" placeholder="Rincian tugas pokok dan pencapaian selama bekerja..." />
+              <label class="form-label">{{ locale === 'en' ? 'Job Description & Responsibilities' : 'Deskripsi Pekerjaan & Tanggung Jawab' }} <span class="text-red-500">*</span></label>
+              <textarea v-model="expForm.description" class="form-input" rows="3" :placeholder="locale === 'en' ? 'Details of key duties and achievements...' : 'Rincian tugas pokok dan pencapaian selama bekerja...'" />
             </div>
 
             <div v-if="!expForm.is_current">
-              <label class="form-label">Alasan Mengundurkan Diri <span class="text-red-500">*</span></label>
-              <textarea v-model="expForm.leave_reason" class="form-input" rows="2" placeholder="Alasan berhenti atau mencari peluang baru..." />
+              <label class="form-label">{{ locale === 'en' ? 'Reason for Leaving' : 'Alasan Mengundurkan Diri' }} <span class="text-red-500">*</span></label>
+              <textarea v-model="expForm.leave_reason" class="form-input" rows="2" :placeholder="locale === 'en' ? 'Reason for resigning or seeking new opportunities...' : 'Alasan berhenti atau mencari peluang baru...'" />
             </div>
 
             <!-- Referensi -->
             <div class="pt-3 border-t border-slate-100">
-              <div class="text-xs font-bold text-slate-800 uppercase tracking-wider mb-2">Kontak Referensi Kerja</div>
+              <div class="text-xs font-bold text-slate-800 uppercase tracking-wider mb-2">{{ locale === 'en' ? 'Work Reference Contact' : 'Kontak Referensi Kerja' }}</div>
               <div class="space-y-3">
                 <div>
-                  <label class="form-label">Nama Lengkap Referensi</label>
-                  <input v-model="expForm.ref_name" class="form-input" placeholder="Nama atasan / rekan kerja" />
+                  <label class="form-label">{{ locale === 'en' ? 'Reference Full Name' : 'Nama Lengkap Referensi' }}</label>
+                  <input v-model="expForm.ref_name" class="form-input" :placeholder="locale === 'en' ? 'Supervisor / colleague name' : 'Nama atasan / rekan kerja'" />
                 </div>
                 <div class="grid grid-cols-2 gap-3">
                   <div>
-                    <label class="form-label">No. Telepon / WhatsApp</label>
+                    <label class="form-label">{{ locale === 'en' ? 'Phone / WhatsApp No.' : 'No. Telepon / WhatsApp' }}</label>
                     <input v-model="expForm.ref_phone" class="form-input" placeholder="081234567890" />
                   </div>
                   <div>
-                    <label class="form-label">Hubungan Profesional</label>
+                    <label class="form-label">{{ locale === 'en' ? 'Professional Relationship' : 'Hubungan Profesional' }}</label>
                     <select v-model="expForm.ref_relation" class="form-input">
-                      <option value="" disabled selected hidden>Pilih</option>
-                      <option v-for="r in ['Atasan Langsung','Rekan Kerja','HRD Perusahaan','Lainnya']" :key="r">{{ r }}</option>
+                      <option value="" disabled selected hidden>{{ locale === 'en' ? 'Select' : 'Pilih' }}</option>
+                      <option v-for="r in ['Atasan Langsung','Rekan Kerja','HRD Perusahaan','Lainnya']" :key="r" :value="r">
+                        {{ locale === 'en' ? (r === 'Atasan Langsung' ? 'Direct Supervisor' : r === 'Rekan Kerja' ? 'Colleague' : r === 'HRD Perusahaan' ? 'Company HR' : 'Other') : r }}
+                      </option>
                     </select>
                   </div>
                 </div>
@@ -3054,41 +3117,41 @@ const educationLevels = ['SD', 'SMP', 'SMA', 'SMK', 'D1', 'D2', 'D3', 'D4', 'S1'
           <!-- Body Pengalaman Organisasi -->
           <div v-else class="p-5 space-y-3.5 max-h-[75vh] overflow-y-auto">
             <div>
-              <label class="form-label">Nama Organisasi / Lembaga <span class="text-red-500">*</span></label>
-              <input v-model="expForm.company_name" class="form-input" placeholder="Contoh: BEM Fakultas, Komunitas Coding" />
+              <label class="form-label">{{ locale === 'en' ? 'Organization / Institution Name' : 'Nama Organisasi / Lembaga' }} <span class="text-red-500">*</span></label>
+              <input v-model="expForm.company_name" class="form-input" :placeholder="locale === 'en' ? 'e.g. Student Council, Coding Community' : 'Contoh: BEM Fakultas, Komunitas Coding'" />
             </div>
 
             <div>
-              <label class="form-label">Jabatan / Peran <span class="text-red-500">*</span></label>
-              <input v-model="expForm.position" class="form-input" placeholder="Contoh: Ketua Departemen, Koordinator Acara" />
+              <label class="form-label">{{ locale === 'en' ? 'Role / Position' : 'Jabatan / Peran' }} <span class="text-red-500">*</span></label>
+              <input v-model="expForm.position" class="form-input" :placeholder="locale === 'en' ? 'e.g. Head of Department, Event Coordinator' : 'Contoh: Ketua Departemen, Koordinator Acara'" />
             </div>
 
             <div class="grid grid-cols-2 gap-3">
               <div>
-                <label class="form-label">Periode Mulai <span class="text-red-500">*</span></label>
+                <label class="form-label">{{ locale === 'en' ? 'Start Period' : 'Periode Mulai' }} <span class="text-red-500">*</span></label>
                 <input v-model="expForm.start_date" type="date" class="form-input" />
               </div>
               <div>
-                <label class="form-label">Periode Selesai <span v-if="!expForm.is_current" class="text-red-500">*</span></label>
+                <label class="form-label">{{ locale === 'en' ? 'End Period' : 'Periode Selesai' }} <span v-if="!expForm.is_current" class="text-red-500">*</span></label>
                 <input v-model="expForm.end_date" type="date" class="form-input" :disabled="expForm.is_current" />
               </div>
             </div>
 
             <div class="flex items-center gap-2">
               <input id="expOrgCurrent" type="checkbox" v-model="expForm.is_current" class="w-4 h-4 text-red-600 rounded border-slate-300 focus:ring-red-500 cursor-pointer" />
-              <label for="expOrgCurrent" class="text-xs text-slate-700 cursor-pointer">Masih aktif dalam organisasi ini</label>
+              <label for="expOrgCurrent" class="text-xs text-slate-700 cursor-pointer">{{ locale === 'en' ? 'Still active in this organization' : 'Masih aktif dalam organisasi ini' }}</label>
             </div>
 
             <div>
-              <label class="form-label">Deskripsi Kegiatan & Kontribusi <span class="text-red-500">*</span></label>
-              <textarea v-model="expForm.description" class="form-input" rows="3" placeholder="Tanggung jawab dan program yang dijalankan..." />
+              <label class="form-label">{{ locale === 'en' ? 'Activity Description & Contributions' : 'Deskripsi Kegiatan & Kontribusi' }} <span class="text-red-500">*</span></label>
+              <textarea v-model="expForm.description" class="form-input" rows="3" :placeholder="locale === 'en' ? 'Responsibilities and implemented programs...' : 'Tanggung jawab dan program yang dijalankan...'" />
             </div>
           </div>
 
           <div class="modal-footer">
-            <button class="btn-secondary" @click="experienceModal = false">Batal</button>
+            <button class="btn-secondary" @click="experienceModal = false">{{ locale === 'en' ? 'Cancel' : 'Batal' }}</button>
             <button class="btn-primary" :disabled="isSaving" @click="onSaveExperience">
-              {{ isSaving ? 'Menyimpan...' : 'Simpan Data' }}
+              {{ isSaving ? (locale === 'en' ? 'Saving...' : 'Menyimpan...') : (locale === 'en' ? 'Save Data' : 'Simpan Data') }}
             </button>
           </div>
         </div>
@@ -3100,26 +3163,26 @@ const educationLevels = ['SD', 'SMP', 'SMA', 'SMK', 'D1', 'D2', 'D3', 'D4', 'S1'
       <div v-if="compModal" class="modal-overlay" @click.self="compModal = false">
         <div class="modal-card">
           <div class="modal-header">
-            <h3 class="text-sm font-bold text-slate-900">{{ editingCompetency ? 'Edit' : 'Tambah' }} Kompetensi</h3>
+            <h3 class="text-sm font-bold text-slate-900">{{ editingCompetency ? (locale === 'en' ? 'Edit Competency' : 'Edit Kompetensi') : (locale === 'en' ? 'Add Competency' : 'Tambah Kompetensi') }}</h3>
             <button @click="compModal = false" class="text-slate-400 hover:text-slate-600 p-1 rounded-lg">
               <X class="w-4 h-4" />
             </button>
           </div>
           <div class="p-5 space-y-3.5">
             <div>
-              <label class="form-label">Kategori Kompetensi <span class="text-red-500">*</span></label>
+              <label class="form-label">{{ locale === 'en' ? 'Competency Category' : 'Kategori Kompetensi' }} <span class="text-red-500">*</span></label>
               <select v-model="compForm.type" class="form-input">
-                <option value="skill">Keahlian Teknis (Hard Skill)</option>
-                <option value="software">Software & Alat Kerja</option>
-                <option value="language">Penguasaan Bahasa Asing</option>
+                <option value="skill">{{ locale === 'en' ? 'Technical Skill (Hard Skill)' : 'Keahlian Teknis (Hard Skill)' }}</option>
+                <option value="software">{{ locale === 'en' ? 'Software & Workplace Tools' : 'Software & Alat Kerja' }}</option>
+                <option value="language">{{ locale === 'en' ? 'Foreign Language Proficiency' : 'Penguasaan Bahasa Asing' }}</option>
               </select>
             </div>
             <div>
-              <label class="form-label">Nama Keahlian / Alat Kerja <span class="text-red-500">*</span></label>
-              <input v-model="compForm.name" class="form-input" placeholder="Contoh: AutoCAD, Microsoft Excel, Bahasa Inggris" />
+              <label class="form-label">{{ locale === 'en' ? 'Skill / Tool Name' : 'Nama Keahlian / Alat Kerja' }} <span class="text-red-500">*</span></label>
+              <input v-model="compForm.name" class="form-input" :placeholder="locale === 'en' ? 'e.g. AutoCAD, Microsoft Excel, English' : 'Contoh: AutoCAD, Microsoft Excel, Bahasa Inggris'" />
             </div>
             <div>
-              <label class="form-label">Tingkat Penguasaan <span class="text-red-500">*</span></label>
+              <label class="form-label">{{ locale === 'en' ? 'Proficiency Level' : 'Tingkat Penguasaan' }} <span class="text-red-500">*</span></label>
               <div class="flex items-center gap-1.5 mt-2">
                 <button
                   type="button"
@@ -3140,9 +3203,9 @@ const educationLevels = ['SD', 'SMP', 'SMA', 'SMK', 'D1', 'D2', 'D3', 'D4', 'S1'
             </div>
           </div>
           <div class="modal-footer">
-            <button class="btn-secondary" @click="compModal = false">Batal</button>
+            <button class="btn-secondary" @click="compModal = false">{{ locale === 'en' ? 'Cancel' : 'Batal' }}</button>
             <button class="btn-primary" :disabled="isSaving" @click="onSaveComp">
-              {{ isSaving ? 'Menyimpan...' : 'Simpan Data' }}
+              {{ isSaving ? (locale === 'en' ? 'Saving...' : 'Menyimpan...') : (locale === 'en' ? 'Save Data' : 'Simpan Data') }}
             </button>
           </div>
         </div>
@@ -3154,39 +3217,39 @@ const educationLevels = ['SD', 'SMP', 'SMA', 'SMK', 'D1', 'D2', 'D3', 'D4', 'S1'
       <div v-if="certModal" class="modal-overlay" @click.self="certModal = false">
         <div class="modal-card">
           <div class="modal-header">
-            <h3 class="text-sm font-bold text-slate-900">{{ editingCompetency ? 'Edit' : 'Tambah' }} Sertifikasi</h3>
+            <h3 class="text-sm font-bold text-slate-900">{{ editingCompetency ? (locale === 'en' ? 'Edit Certification' : 'Edit Sertifikasi') : (locale === 'en' ? 'Add Certification' : 'Tambah Sertifikasi') }}</h3>
             <button @click="certModal = false" class="text-slate-400 hover:text-slate-600 p-1 rounded-lg">
               <X class="w-4 h-4" />
             </button>
           </div>
           <div class="p-5 space-y-3.5">
             <div>
-              <label class="form-label">Nama Sertifikasi / Pelatihan <span class="text-red-500">*</span></label>
-              <input v-model="certForm.name" class="form-input" placeholder="Contoh: Ahli K3 Umum, Sertifikasi TOEFL" />
+              <label class="form-label">{{ locale === 'en' ? 'Certification / Training Name' : 'Nama Sertifikasi / Pelatihan' }} <span class="text-red-500">*</span></label>
+              <input v-model="certForm.name" class="form-input" :placeholder="locale === 'en' ? 'e.g. Occupational Health & Safety Specialist, TOEFL' : 'Contoh: Ahli K3 Umum, Sertifikasi TOEFL'" />
             </div>
             <div>
-              <label class="form-label">Lembaga Penerbit Sertifikasi <span class="text-red-500">*</span></label>
-              <input v-model="certForm.issuer" class="form-input" placeholder="Contoh: Kemnaker RI, BNSP, ETS" />
+              <label class="form-label">{{ locale === 'en' ? 'Issuing Organization' : 'Lembaga Penerbit Sertifikasi' }} <span class="text-red-500">*</span></label>
+              <input v-model="certForm.issuer" class="form-input" :placeholder="locale === 'en' ? 'e.g. Ministry of Manpower, BNSP, ETS' : 'Contoh: Kemnaker RI, BNSP, ETS'" />
             </div>
             <div class="grid grid-cols-2 gap-3">
               <div>
-                <label class="form-label">Tanggal Penerbitan <span class="text-red-500">*</span></label>
+                <label class="form-label">{{ locale === 'en' ? 'Issue Date' : 'Tanggal Penerbitan' }} <span class="text-red-500">*</span></label>
                 <input v-model="certForm.issued_date" type="date" class="form-input" />
               </div>
               <div>
-                <label class="form-label">Berlaku Sampai</label>
+                <label class="form-label">{{ locale === 'en' ? 'Expiry Date' : 'Berlaku Sampai' }}</label>
                 <input v-model="certForm.expiry_date" type="date" class="form-input" :disabled="certForm.no_expiry" />
               </div>
             </div>
             <div class="flex items-center gap-2">
               <input id="certNoExpiry" type="checkbox" v-model="certForm.no_expiry" class="w-4 h-4 text-red-600 rounded border-slate-300 focus:ring-red-500 cursor-pointer" />
-              <label for="certNoExpiry" class="text-xs text-slate-700 cursor-pointer">Sertifikat berlaku seumur hidup / tanpa batas masa berlaku</label>
+              <label for="certNoExpiry" class="text-xs text-slate-700 cursor-pointer">{{ locale === 'en' ? 'Certificate has lifetime validity / no expiration' : 'Sertifikat berlaku seumur hidup / tanpa batas masa berlaku' }}</label>
             </div>
           </div>
           <div class="modal-footer">
-            <button class="btn-secondary" @click="certModal = false">Batal</button>
+            <button class="btn-secondary" @click="certModal = false">{{ locale === 'en' ? 'Cancel' : 'Batal' }}</button>
             <button class="btn-primary" :disabled="isSaving" @click="onSaveCert">
-              {{ isSaving ? 'Menyimpan...' : 'Simpan Data' }}
+              {{ isSaving ? (locale === 'en' ? 'Saving...' : 'Menyimpan...') : (locale === 'en' ? 'Save Data' : 'Simpan Data') }}
             </button>
           </div>
         </div>
@@ -3200,7 +3263,7 @@ const educationLevels = ['SD', 'SMP', 'SMA', 'SMK', 'D1', 'D2', 'D3', 'D4', 'S1'
           <div class="flex items-center justify-between pb-3 border-b border-slate-100 mb-4">
             <div class="flex items-center gap-2">
               <Camera class="w-4 h-4 text-red-600" />
-              <h3 class="text-sm font-bold text-slate-900">Lihat Foto Profil</h3>
+              <h3 class="text-sm font-bold text-slate-900">{{ locale === 'en' ? 'View Profile Photo' : 'Lihat Foto Profil' }}</h3>
             </div>
             <button @click="photoPreviewModal = false" class="text-slate-400 hover:text-slate-600 p-1 rounded-lg hover:bg-slate-100 transition-colors">
               <X class="w-4 h-4" />
@@ -3209,7 +3272,7 @@ const educationLevels = ['SD', 'SMP', 'SMA', 'SMK', 'D1', 'D2', 'D3', 'D4', 'S1'
 
           <!-- Original Photo Container (Full Aspect Ratio) -->
           <div class="max-h-[60vh] rounded-xl overflow-hidden border border-slate-200 bg-slate-950/5 flex items-center justify-center mb-4 p-2 shadow-inner">
-            <img :src="currentPhotoUrl" alt="Foto Profil" class="max-h-[55vh] max-w-full w-auto h-auto rounded-lg object-contain mx-auto shadow-sm" />
+            <img :src="currentPhotoUrl" :alt="locale === 'en' ? 'Profile Photo' : 'Foto Profil'" class="max-h-[55vh] max-w-full w-auto h-auto rounded-lg object-contain mx-auto shadow-sm" />
           </div>
 
           <div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-100">
@@ -3218,7 +3281,7 @@ const educationLevels = ['SD', 'SMP', 'SMA', 'SMK', 'D1', 'D2', 'D3', 'D4', 'S1'
               class="px-3.5 py-2 bg-red-50 text-red-600 hover:bg-red-100 text-xs font-semibold rounded-xl border border-red-200 transition-colors cursor-pointer"
               @click="onDeletePhoto"
             >
-              Hapus Foto
+              {{ locale === 'en' ? 'Delete Photo' : 'Hapus Foto' }}
             </button>
             <div class="flex gap-2">
               <button
@@ -3226,14 +3289,14 @@ const educationLevels = ['SD', 'SMP', 'SMA', 'SMK', 'D1', 'D2', 'D3', 'D4', 'S1'
                 class="btn-secondary text-xs"
                 @click="photoInputRef?.click(); photoPreviewModal = false"
               >
-                Ganti File
+                {{ locale === 'en' ? 'Change File' : 'Ganti File' }}
               </button>
               <button
                 type="button"
                 class="btn-primary text-xs"
                 @click="photoPreviewModal = false"
               >
-                Tutup
+                {{ locale === 'en' ? 'Close' : 'Tutup' }}
               </button>
             </div>
           </div>

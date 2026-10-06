@@ -1,41 +1,12 @@
 <script setup lang="ts">
-import {
-  ShieldCheck,
-  Layers,
-  Lock,
-  Droplets,
-  Truck,
-  Wind,
-  Coins,
-  Zap,
-  EyeOff,
-  Maximize2,
-  Settings2,
-  Scale,
-  Ruler,
-  Building2,
-  Umbrella,
-  CheckCircle2,
-  Sparkles,
-  Award,
-  ShieldAlert,
-  HelpCircle,
-  Monitor,
-  FlaskConical,
-  FileCheck,
-  Crosshair,
-  Activity,
-  Wrench,
-  Sun,
-  VolumeX,
-  Feather
-} from 'lucide-vue-next'
+import { getFeatureIconUrl } from '~/composables/useProductFeatureIcon'
 
 export interface RoofingFeatureItem {
   id: string
   title: string
   description: string
   iconName?: string
+  icon?: string
 }
 
 const props = withDefaults(
@@ -49,43 +20,6 @@ const props = withDefaults(
     subtitle: 'Keunggulan material dan rancangan struktural KENCANA yang memberikan perlindungan maksimal serta efisiensi konstruksi bangunan Anda.'
   }
 )
-
-const iconMap: Record<string, any> = {
-  ShieldCheck,
-  Layers,
-  Lock,
-  Droplets,
-  Truck,
-  Wind,
-  Coins,
-  Zap,
-  EyeOff,
-  Maximize2,
-  Settings2,
-  Scale,
-  Ruler,
-  Building2,
-  Umbrella,
-  CheckCircle2,
-  Sparkles,
-  Award,
-  ShieldAlert,
-  Monitor,
-  FlaskConical,
-  FileCheck,
-  Crosshair,
-  Activity,
-  Wrench,
-  Sun,
-  VolumeX,
-  Feather
-}
-
-const resolveIcon = (name?: string, fallbackIdx = 0) => {
-  if (name && iconMap[name]) return iconMap[name]
-  const defaultList = [ShieldCheck, Layers, Lock, Droplets, Truck, Wind, Coins, Maximize2, Zap]
-  return defaultList[fallbackIdx % defaultList.length]
-}
 </script>
 
 <template>
@@ -101,16 +35,21 @@ const resolveIcon = (name?: string, fallbackIdx = 0) => {
         </p>
       </div>
 
-      <!-- Features Grid: 4 Columns on desktop with minimalist line icons directly on card -->
+      <!-- Features Grid: 4 Columns on desktop with standardized local asset icons -->
       <div class="grid grid-cols-2 md:grid-cols-4 gap-x-6 sm:gap-x-10 lg:gap-x-12 gap-y-8 sm:gap-y-12">
         <div
           v-for="(item, idx) in features"
           :key="item.id"
           class="flex flex-col items-start space-y-2 group transition-all duration-200"
         >
-          <!-- Feature Icon: Clean charcoal line art, no red box -->
-          <div class="text-slate-700 mb-1 group-hover:scale-105 transition-transform duration-200">
-            <component :is="resolveIcon(item.iconName, idx)" :size="36" class="stroke-[1.6]" />
+          <!-- Feature Icon: Clean line art from assets/img/icon, proportional & undistorted -->
+          <div class="w-12 h-12 flex items-center justify-start mb-1 shrink-0">
+            <img
+              :src="getFeatureIconUrl(item, idx)"
+              :alt="item.title"
+              class="w-9 h-9 max-w-9 max-h-9 object-contain group-hover:scale-105 transition-transform duration-200"
+              loading="lazy"
+            />
           </div>
 
           <!-- Feature Title -->
@@ -127,3 +66,4 @@ const resolveIcon = (name?: string, fallbackIdx = 0) => {
     </div>
   </section>
 </template>
+

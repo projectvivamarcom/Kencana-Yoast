@@ -1,7 +1,11 @@
 <script setup lang="ts">
+import { computed } from 'vue'
 import { ArrowRight } from 'lucide-vue-next'
 import { useDekoratifProducts } from '~/composables/useDekoratifProducts'
+import { useI18n } from '~/composables/useI18n'
 
+const { locale } = useI18n()
+const isEn = computed(() => locale.value === 'en')
 const { projectBanner } = useDekoratifProducts()
 </script>
 
@@ -44,7 +48,7 @@ const { projectBanner } = useDekoratifProducts()
           <span
             class="inline-flex items-center gap-2 bg-white text-slate-900 text-sm sm:text-base font-semibold px-5 sm:px-6 py-2.5 sm:py-3 rounded-full transition-all duration-300 group-hover:bg-red-600 group-hover:text-white group-hover:gap-3"
           >
-            Lihat Proyek Kami
+            {{ isEn ? 'View Our Projects' : 'Lihat Proyek Kami' }}
             <ArrowRight class="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5" />
           </span>
         </div>

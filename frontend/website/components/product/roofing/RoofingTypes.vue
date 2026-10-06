@@ -1,5 +1,8 @@
 <script setup lang="ts">
 import { Ruler, Layers, CheckCircle2 } from 'lucide-vue-next'
+import { useI18n } from '~/composables/useI18n'
+
+const { t, locale } = useI18n()
 
 export interface RoofingTypeItem {
   name: string
@@ -9,16 +12,11 @@ export interface RoofingTypeItem {
   aplikasi: string
 }
 
-withDefaults(
-  defineProps<{
-    productTitle: string
-    types: RoofingTypeItem[]
-    heightLabel?: string
-  }>(),
-  {
-    heightLabel: 'Tinggi Gelombang'
-  }
-)
+defineProps<{
+  productTitle: string
+  types: RoofingTypeItem[]
+  heightLabel?: string
+}>()
 </script>
 
 <template>
@@ -27,13 +25,13 @@ withDefaults(
       <!-- Section Header -->
       <div class="text-center max-w-xl mx-auto space-y-2">
         <span class="text-[10px] sm:text-xs font-bold uppercase tracking-[0.15em] text-[#B3000B]">
-          Varian Modular
+          {{ t('roofing_shared.modular_variants') }}
         </span>
         <h2 class="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
-          Pilihan Tipe {{ productTitle }}
+          {{ locale === 'en' ? `${productTitle} Type Options` : `Pilihan Tipe ${productTitle}` }}
         </h2>
         <p class="text-xs sm:text-sm text-slate-500 leading-relaxed">
-          Tersedia dalam varian ukuran lebar efektif untuk menyesuaikan bentang bangunan, kecepatan waktu perakitan, dan efisiensi anggaran proyek Anda.
+          {{ t('roofing_shared.type_options_desc') }}
         </p>
       </div>
 
@@ -53,7 +51,7 @@ withDefaults(
                 {{ item.code }}
               </span>
               <span class="text-xs font-semibold text-slate-500">
-                Standar SNI Zinium
+                {{ t('roofing_shared.sni_standard_label') }}
               </span>
             </div>
 
@@ -66,21 +64,21 @@ withDefaults(
               <div class="flex items-center justify-between text-xs sm:text-sm">
                 <span class="text-slate-500 flex items-center gap-1.5 font-medium">
                   <Ruler class="w-4 h-4 text-slate-400" />
-                  <span>Lebar Efektif:</span>
+                  <span>{{ t('roofing_shared.effective_width') }}:</span>
                 </span>
                 <span class="font-extrabold text-slate-900">{{ item.lebarEfektif }}</span>
               </div>
               <div class="flex items-center justify-between text-xs sm:text-sm pt-2 border-t border-slate-200/60">
                 <span class="text-slate-500 flex items-center gap-1.5 font-medium">
                   <Layers class="w-4 h-4 text-slate-400" />
-                  <span>{{ heightLabel }}:</span>
+                  <span>{{ heightLabel || t('roofing_shared.wave_height') }}:</span>
                 </span>
                 <span class="font-extrabold text-slate-900">{{ item.tinggiGelombang }}</span>
               </div>
             </div>
 
             <div class="text-xs text-slate-600 leading-relaxed mt-4">
-              <strong class="text-slate-900 block mb-1">Aplikasi Rekomendasi:</strong>
+              <strong class="text-slate-900 block mb-1">{{ t('roofing_shared.recommended_app') }}:</strong>
               {{ item.aplikasi }}
             </div>
           </div>
@@ -88,13 +86,13 @@ withDefaults(
           <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between">
             <div class="flex items-center gap-1.5 text-xs font-bold text-emerald-600">
               <CheckCircle2 class="w-4 h-4" />
-              <span>Presisi Teruji SNI</span>
+              <span>{{ t('roofing_shared.tested_sni') }}</span>
             </div>
             <NuxtLink
               to="/contact"
               class="text-xs font-bold text-[#E31E24] hover:text-red-700 transition-colors"
             >
-              Konsultasi Proyek &raquo;
+              {{ t('roofing_shared.project_consultation') }}
             </NuxtLink>
           </div>
         </div>

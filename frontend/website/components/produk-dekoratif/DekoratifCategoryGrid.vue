@@ -1,7 +1,11 @@
 <script setup lang="ts">
+import { computed } from 'vue'
 import { ExternalLink, ArrowUpRight } from 'lucide-vue-next'
 import { useDekoratifProducts } from '~/composables/useDekoratifProducts'
+import { useI18n } from '~/composables/useI18n'
 
+const { locale } = useI18n()
+const isEn = computed(() => locale.value === 'en')
 const { categoryCards } = useDekoratifProducts()
 </script>
 
@@ -9,12 +13,12 @@ const { categoryCards } = useDekoratifProducts()
   <section class="w-full max-w-[1300px] mx-auto px-4 sm:px-6 lg:px-8 pt-24 sm:pt-28 pb-16">
     <!-- Breadcrumb -->
     <div class="mb-4">
-      <nav class="text-sm sm:text-base text-slate-500 font-normal tracking-wide" aria-label="Breadcrumb">
+      <nav class="text-sm sm:text-base text-slate-500 font-normal tracking-wide" :aria-label="isEn ? 'Breadcrumb' : 'Breadcrumb'">
         <NuxtLink to="/produk" class="hover:text-red-600 transition-colors font-medium">
-          Produk
+          {{ isEn ? 'Products' : 'Produk' }}
         </NuxtLink>
         <span class="mx-2 text-slate-400">/</span>
-        <strong class="text-slate-900 font-extrabold">Dekoratif</strong>
+        <strong class="text-slate-900 font-extrabold">{{ isEn ? 'Decorative' : 'Dekoratif' }}</strong>
       </nav>
     </div>
 
@@ -65,7 +69,7 @@ const { categoryCards } = useDekoratifProducts()
           <span
             class="inline-flex items-center gap-1.5 text-sm font-semibold text-white/90 group-hover:text-white transition-colors"
           >
-            Lihat Koleksi
+            {{ isEn ? 'View Collection' : 'Lihat Koleksi' }}
             <ArrowUpRight class="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </span>
         </div>

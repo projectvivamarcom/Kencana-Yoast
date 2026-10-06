@@ -8,15 +8,18 @@ import {
   Feather,
   CheckCircle2,
   Maximize2,
-  RotateCcw,
-  ShieldAlert
+  RotateCcw
 } from 'lucide-vue-next'
+import { useI18n } from '~/composables/useI18n'
 import { useTalangProduct } from '~/composables/useTalangProduct'
 import ProductHeroBanner from '~/components/product/ProductHeroBanner.vue'
 import RoofingTechnicalBanner from '~/components/product/roofing/RoofingTechnicalBanner.vue'
 import ProductStickyNav from '~/components/product/ProductStickyNav.vue'
 import RoofingFeatures from '~/components/product/roofing/RoofingFeatures.vue'
 import TechnicalDrawingModal from '~/components/product/TechnicalDrawingModal.vue'
+
+const { locale } = useI18n()
+const isEn = computed(() => locale.value === 'en')
 
 const {
   productInfo,
@@ -25,14 +28,12 @@ const {
   coreSpecs,
   colorSwatches,
   features,
-  accessories,
-  installationTips,
   navSections,
   seoData
 } = useTalangProduct()
 
 const roofingFormattedFeatures = computed(() =>
-  features.map((f, i) => ({
+  features.value.map((f, i) => ({
     id: `talang-feat-${i}`,
     title: f.title,
     description: f.description,
@@ -44,14 +45,14 @@ const activeSection = ref('Spesifikasi')
 const isTechnicalDrawingOpen = ref(false)
 const modelViewerRef = ref<any>(null)
 const isModelLoaded = ref(false)
-const activeSwatch = ref(colorSwatches[0])
+const activeSwatch = ref(colorSwatches.value[0])
 
 const colorConfig: Record<string, { factor: [number, number, number, number]; roughness: number; metallic: number }> = {
   'natural-zinium': { factor: [0.85, 0.85, 0.85, 1.0], roughness: 0.25, metallic: 0.85 },
   'black-coated': { factor: [0.12, 0.15, 0.18, 1.0], roughness: 0.45, metallic: 0.4 }
 }
 
-const applyColorToModel = (swatch: typeof colorSwatches[0]) => {
+const applyColorToModel = (swatch: typeof colorSwatches.value[0]) => {
   activeSwatch.value = swatch
   const mv = modelViewerRef.value
   if (!mv || !mv.model) return
@@ -78,7 +79,7 @@ const applyColorToModel = (swatch: typeof colorSwatches[0]) => {
   }
 }
 
-const selectSwatch = (swatch: typeof colorSwatches[0]) => {
+const selectSwatch = (swatch: typeof colorSwatches.value[0]) => {
   applyColorToModel(swatch)
 }
 
@@ -123,22 +124,13 @@ const closeTechnicalDrawing = () => {
   isTechnicalDrawingOpen.value = false
 }
 
-const iconMap: Record<string, any> = {
-  ShieldCheck,
-  Zap,
-  Droplets,
-  Ruler,
-  Feather,
-  CheckCircle2
-}
-
 useHead({
-  title: seoData.title,
+  title: () => seoData.value.title,
   meta: [
-    { name: 'description', content: seoData.description },
-    { property: 'og:title', content: seoData.title },
-    { property: 'og:description', content: seoData.description },
-    { property: 'og:image', content: seoData.ogImage },
+    { name: 'description', content: () => seoData.value.description },
+    { property: 'og:title', content: () => seoData.value.title },
+    { property: 'og:description', content: () => seoData.value.description },
+    { property: 'og:image', content: () => seoData.value.ogImage },
     { property: 'og:type', content: 'product' },
     { property: 'og:site_name', content: 'Kencana Ahlinya Baja Ringan' }
   ],
@@ -181,7 +173,7 @@ useHead({
         <div class="max-w-3xl mx-auto space-y-3 px-2">
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider text-red-600 bg-red-50 border border-red-100">
             <span class="w-1.5 h-1.5 rounded-full bg-red-600"></span>
-            KENCANA PENDUKUNG
+            {{ isEn ? 'KENCANA SUPPORTING' : 'KENCANA PENDUKUNG' }}
           </div>
 
           <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight">
@@ -251,12 +243,11 @@ useHead({
         <!-- Section Header -->
         <div class="text-center max-w-xl mx-auto mb-8">
           <span class="text-[10px] sm:text-xs font-bold uppercase tracking-[0.15em] text-[#B3000B] block mb-1">
-            STANDAR TEKNIS
+            {{ isEn ? 'TECHNICAL STANDARDS' : 'STANDAR TEKNIS' }}
           </span>
           <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
-            Spesifikasi Talang System
+            {{ isEn ? 'Talang System Specifications' : 'Spesifikasi Talang System' }}
           </h2>
-          
         </div>
 
         <!-- Key Metrics 4-Column Bar in Pure HTML Code (Replaces raster text images) -->
@@ -307,7 +298,7 @@ useHead({
               <!-- Top-Left 3D Badge -->
               <div class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-white/95 backdrop-blur-xs border border-slate-200 shadow-xs flex items-center gap-1.5 text-[10px] font-bold text-slate-700 uppercase tracking-wider">
                 <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-                <span>3D Model Interaktif</span>
+                <span>{{ isEn ? 'Interactive 3D Model' : '3D Model Interaktif' }}</span>
               </div>
 
               <!-- Bottom-Right Controls: Reset Camera & Fullscreen Button -->
@@ -316,7 +307,7 @@ useHead({
                   type="button"
                   @click="resetCamera"
                   class="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-white/95 hover:bg-white text-slate-700 hover:text-red-600 shadow-sm hover:shadow border border-slate-200/90 flex items-center justify-center transition-all cursor-pointer focus:outline-none"
-                  title="Reset Tampilan 3D"
+                  :title="isEn ? 'Reset 3D View' : 'Reset Tampilan 3D'"
                   aria-label="Reset Camera Position"
                 >
                   <RotateCcw :size="15" />
@@ -325,7 +316,7 @@ useHead({
                   type="button"
                   @click="toggleFullscreen"
                   class="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-white/95 hover:bg-white text-slate-700 hover:text-red-600 shadow-sm hover:shadow border border-slate-200/90 flex items-center justify-center transition-all cursor-pointer focus:outline-none"
-                  title="Layar Penuh"
+                  :title="isEn ? 'Fullscreen' : 'Layar Penuh'"
                   aria-label="Toggle Fullscreen"
                 >
                   <Maximize2 :size="16" />
@@ -338,7 +329,7 @@ useHead({
           <div class="flex flex-col justify-center space-y-5 text-left">
             <div v-if="productInfo.materialName">
               <span class="text-[11px] sm:text-xs font-semibold text-slate-500 uppercase tracking-wider block mb-0.5">
-                Material
+                {{ isEn ? 'Material' : 'Material' }}
               </span>
               <h3 class="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
                 {{ productInfo.materialName }}
@@ -350,7 +341,7 @@ useHead({
 
             <div v-if="productInfo.sni">
               <span class="text-[11px] sm:text-xs font-semibold text-slate-500 uppercase tracking-wider block mb-0.5">
-                SNI Material
+                {{ isEn ? 'SNI Material' : 'SNI Material' }}
               </span>
               <div class="text-xl sm:text-2xl font-bold font-geist text-slate-900 tracking-tight">
                 {{ productInfo.sni }}
@@ -375,7 +366,7 @@ useHead({
             <!-- Color Swatches (Pure CSS & HTML with active state & click handler) -->
             <div class="pt-2">
               <div class="flex items-center gap-3">
-                <span class="text-xs font-bold text-slate-700">Warna:</span>
+                <span class="text-xs font-bold text-slate-700">{{ isEn ? 'Color:' : 'Warna:' }}</span>
                 <div class="inline-flex items-center gap-2 bg-slate-100 border border-slate-200 rounded-full px-3 py-1.5">
                   <button
                     v-for="swatch in colorSwatches"
@@ -397,8 +388,8 @@ useHead({
         <!-- Fitur & Keunggulan: Clean HTML Typography with Modern Lucide Icons -->
         <RoofingFeatures
           :features="roofingFormattedFeatures"
-          title="Fitur &amp; Keunggulan Talang System"
-          subtitle="Perlindungan maksimal dari risiko rembesan air ke dinding dan plafon dengan material Zinium bermutu tinggi dan pengerjaan presisi."
+          :title="isEn ? 'Talang System Features & Advantages' : 'Fitur & Keunggulan Talang System'"
+          :subtitle="isEn ? 'Maximum protection against water seepage into walls and ceilings with high-grade Zinium and precision engineering.' : 'Perlindungan maksimal dari risiko rembesan air ke dinding dan plafon dengan material Zinium bermutu tinggi dan pengerjaan presisi.'"
         />
       </div>
     </main>
@@ -406,7 +397,7 @@ useHead({
     <TechnicalDrawingModal
       :is-open="isTechnicalDrawingOpen"
       :image-url="productInfo.diagramImage"
-      title="Gambar Teknis Spesifikasi Talang System KENCANA"
+      :title="isEn ? 'Technical Drawing & Specs: Talang System KENCANA' : 'Gambar Teknis Spesifikasi Talang System KENCANA'"
       @close="closeTechnicalDrawing"
     />
   </div>

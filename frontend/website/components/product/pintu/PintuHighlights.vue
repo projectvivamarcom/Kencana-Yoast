@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { computed } from 'vue'
 import {
   ShieldCheck,
   Droplets,
@@ -7,7 +8,11 @@ import {
   CheckCircle2,
   Award
 } from 'lucide-vue-next'
+import { useI18n } from '~/composables/useI18n'
 import type { PintuHighlightItem } from '~/composables/usePintuProduct'
+
+const { locale } = useI18n()
+const isEn = computed(() => locale.value === 'en')
 
 defineProps<{
   highlights: PintuHighlightItem[]
@@ -36,15 +41,18 @@ const getIconComponent = (iconName: string) => {
       <div class="max-w-3xl mb-12 sm:mb-16">
         <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider text-red-600 bg-red-50 border border-red-100 mb-3 shadow-2xs">
           <Award :size="14" />
-          Standar Rekayasa &amp; Manufaktur
+          {{ isEn ? 'Engineering & Manufacturing Standards' : 'Standar Rekayasa & Manufaktur' }}
         </div>
 
         <h2 class="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight mb-4">
-          4 Keunggulan Rekayasa Pintu Baja Ringan KENCANA
+          {{ isEn ? '4 Engineering Advantages of KENCANA Lightweight Steel Doors' : '4 Keunggulan Rekayasa Pintu Baja Ringan KENCANA' }}
         </h2>
 
         <p class="text-sm sm:text-base md:text-lg text-slate-600 leading-relaxed">
-          Dirancang memenuhi standar tertinggi arsitektur tropis Indonesia. Menggabungkan ketahanan bahan baja lapis paduan aluminium seng ZINIUM dengan kepresisian manufaktur berstandar SNI 4096:2007.
+          {{ isEn
+            ? 'Engineered to meet the highest standards of Indonesian tropical architecture. Combining the resilience of ZINIUM aluminium-zinc coated steel with SNI 4096:2007 manufacturing precision.'
+            : 'Dirancang memenuhi standar tertinggi arsitektur tropis Indonesia. Menggabungkan ketahanan bahan baja lapis paduan aluminium seng ZINIUM dengan kepresisian manufaktur berstandar SNI 4096:2007.'
+          }}
         </p>
       </div>
 
@@ -87,19 +95,22 @@ const getIconComponent = (iconName: string) => {
       <div class="p-6 sm:p-8 rounded-3xl bg-white border border-slate-200/80 shadow-xs flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
         <div class="space-y-1">
           <span class="text-xs font-bold uppercase tracking-wider text-red-600">
-            Jaminan Mutu Teruji
+            {{ isEn ? 'Certified Quality Guarantee' : 'Jaminan Mutu Teruji' }}
           </span>
           <h4 class="text-base sm:text-lg font-bold text-slate-900">
-            Sertifikasi Standar Nasional Indonesia SNI 4096:2007
+            {{ isEn ? 'National Standard of Indonesia Certification SNI 4096:2007' : 'Sertifikasi Standar Nasional Indonesia SNI 4096:2007' }}
           </h4>
           <p class="text-xs text-slate-500">
-            Seluruh material rangka dan daun pintu diproduksi dengan pengawasan mutu ketat untuk keandalan jangka panjang.
+            {{ isEn
+              ? 'All door frame and leaf materials are manufactured under rigorous quality control for long-term reliability.'
+              : 'Seluruh material rangka dan daun pintu diproduksi dengan pengawasan mutu ketat untuk keandalan jangka panjang.'
+            }}
           </p>
         </div>
 
         <div class="flex items-center gap-3 shrink-0">
           <span class="px-3.5 py-1.5 rounded-xl bg-slate-100 text-slate-800 text-xs font-bold border border-slate-200">
-            SNI Resmi
+            {{ isEn ? 'Official SNI' : 'SNI Resmi' }}
           </span>
           <span class="px-3.5 py-1.5 rounded-xl bg-red-50 text-red-600 text-xs font-bold border border-red-100">
             ZINIUM G550
@@ -109,4 +120,3 @@ const getIconComponent = (iconName: string) => {
     </div>
   </section>
 </template>
-

@@ -1,18 +1,28 @@
 <script setup lang="ts">
+import { computed } from 'vue'
 import HeroSection from '~/components/HeroSection.vue'
 import AboutSection from '~/components/AboutSection.vue'
 import ProductSection from '~/components/ProductSection.vue'
 import ShowcaseSection from '~/components/ShowcaseSection.vue'
 import ArticleSection from '~/components/ArticleSection.vue'
 import FaqSection from '~/components/FaqSection.vue'
+import { useI18n } from '~/composables/useI18n'
+
+const { locale } = useI18n()
 
 // Nuxt SEO Configuration
 useHead({
-  title: 'KENCANA Ahlinya Baja Ringan | Tidak Tipu-Tipu | Distributor',
+  title: computed(() => locale.value === 'en'
+    ? 'KENCANA Lightweight Steel Expert | Honest Quality | Official Distributor'
+    : 'KENCANA Ahlinya Baja Ringan | Tidak Tipu-Tipu | Distributor'
+  ),
   meta: [
     { 
       name: 'description', 
-      content: 'KENCANA adalah baja ringan berkualitas dari PT Kencana Maju Bersama. Terbuat dari bahan baku ber-SNI dan didistribusikan di seluruh Indonesia.' 
+      content: computed(() => locale.value === 'en'
+        ? 'KENCANA is Indonesia\'s trusted lightweight steel by PT Kencana Maju Bersama. Made from SNI certified raw materials and distributed nationwide.'
+        : 'KENCANA adalah baja ringan berkualitas dari PT Kencana Maju Bersama. Terbuat dari bahan baku ber-SNI dan didistribusikan di seluruh Indonesia.'
+      )
     },
     { name: 'keywords', content: 'baja ringan, kencana, atap spandek, genteng metal, truss kencana, reng baja ringan, hollow plafon, sni 8399, tidak tipu tipu' },
     { name: 'author', content: 'PT Kencana Maju Bersama' }
@@ -40,7 +50,7 @@ useHead({
               'telephone': '+62-31-9921-0000',
               'contactType': 'customer service',
               'areaServed': 'ID',
-              'availableLanguage': ['Indonesian']
+              'availableLanguage': ['Indonesian', 'English']
             },
             'address': {
               '@type': 'PostalAddress',
@@ -65,15 +75,30 @@ useHead({
 })
 
 useSeoMeta({
-  title: 'KENCANA Ahlinya Baja Ringan | Tidak Tipu-Tipu | Distributor',
-  ogTitle: 'KENCANA Ahlinya Baja Ringan',
-  ogDescription: 'KENCANA adalah baja ringan berkualitas dari PT Kencana Maju Bersama. Terbuat dari bahan baku ber-SNI dan didistribusikan di seluruh Indonesia.',
+  title: computed(() => locale.value === 'en'
+    ? 'KENCANA Lightweight Steel Expert | Honest Quality | Official Distributor'
+    : 'KENCANA Ahlinya Baja Ringan | Tidak Tipu-Tipu | Distributor'
+  ),
+  ogTitle: computed(() => locale.value === 'en'
+    ? 'KENCANA Lightweight Steel Expert'
+    : 'KENCANA Ahlinya Baja Ringan'
+  ),
+  ogDescription: computed(() => locale.value === 'en'
+    ? 'KENCANA is Indonesia\'s trusted lightweight steel by PT Kencana Maju Bersama. Made from SNI certified raw materials and distributed nationwide.'
+    : 'KENCANA adalah baja ringan berkualitas dari PT Kencana Maju Bersama. Terbuat dari bahan baku ber-SNI dan didistribusikan di seluruh Indonesia.'
+  ),
   ogSiteName: 'Kencana Ahlinya Baja Ringan',
-  ogLocale: 'id_ID',
+  ogLocale: computed(() => locale.value === 'en' ? 'en_US' : 'id_ID'),
   ogImage: '/assets/img/Logo-Kencana-Ahlinya-Baja-Ringan.webp',
   twitterCard: 'summary_large_image',
-  twitterTitle: 'KENCANA Ahlinya Baja Ringan',
-  twitterDescription: 'KENCANA adalah baja ringan berkualitas dari PT Kencana Maju Bersama. Terbuat dari bahan baku ber-SNI dan didistribusikan di seluruh Indonesia.'
+  twitterTitle: computed(() => locale.value === 'en'
+    ? 'KENCANA Lightweight Steel Expert'
+    : 'KENCANA Ahlinya Baja Ringan'
+  ),
+  twitterDescription: computed(() => locale.value === 'en'
+    ? 'KENCANA is Indonesia\'s trusted lightweight steel by PT Kencana Maju Bersama. Made from SNI certified raw materials and distributed nationwide.'
+    : 'KENCANA adalah baja ringan berkualitas dari PT Kencana Maju Bersama. Terbuat dari bahan baku ber-SNI dan didistribusikan di seluruh Indonesia.'
+  )
 })
 </script>
 

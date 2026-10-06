@@ -2,7 +2,9 @@
 import { ref } from 'vue'
 import { MapPin, ArrowRight, ExternalLink } from 'lucide-vue-next'
 import { useRoofingAtapProducts } from '~/composables/useRoofingAtapProducts'
+import { useI18n } from '~/composables/useI18n'
 
+const { locale } = useI18n()
 const { expandingProjectCards } = useRoofingAtapProducts()
 const activeId = ref('kr5')
 
@@ -35,7 +37,7 @@ const onKeydown = (e: KeyboardEvent, id: string) => {
 <template>
   <section id="referensi-proyek" class="w-full bg-white py-14 sm:py-18 lg:py-24 border-t border-slate-100">
     <div class="w-full max-w-[1240px] mx-auto px-4 sm:px-6">
-      <!-- Image 2 Style: Refrensi Proyek Banner -->
+      <!-- Image 2 Style: Referensi Proyek Banner -->
       <div class="relative w-full rounded-2xl sm:rounded-3xl md:rounded-[32px] overflow-hidden min-h-[180px] sm:min-h-[220px] md:min-h-[260px] shadow-sm flex items-center justify-center mb-8 sm:mb-12">
         <div
           class="absolute inset-0 w-full h-full bg-cover bg-center"
@@ -43,7 +45,7 @@ const onKeydown = (e: KeyboardEvent, id: string) => {
         />
         <div class="absolute inset-0 bg-black/45" />
         <h2 class="relative z-10 text-2xl sm:text-3xl md:text-4xl lg:text-[40px] font-bold text-white tracking-tight drop-shadow-md text-center px-4">
-          Refrensi Proyek
+          {{ locale === 'en' ? 'Project References' : 'Referensi Proyek' }}
         </h2>
       </div>
 
@@ -51,7 +53,7 @@ const onKeydown = (e: KeyboardEvent, id: string) => {
       <div
         class="hidden lg:flex flex-row items-center justify-center gap-4 w-full min-h-[460px]"
         role="tablist"
-        aria-label="Referensi proyek aplikasi atap KENCANA"
+        :aria-label="locale === 'en' ? 'KENCANA roof application project references' : 'Referensi proyek aplikasi atap KENCANA'"
       >
         <div
           v-for="item in expandingProjectCards"
@@ -128,7 +130,7 @@ const onKeydown = (e: KeyboardEvent, id: string) => {
               class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/20 hover:bg-[#E31E24] backdrop-blur-md text-white text-xs sm:text-sm font-semibold border border-white/40 hover:border-[#E31E24] transition-all duration-300 shadow-md group/btn"
               @click.stop
             >
-              <span>Pelajari Studi Kasus</span>
+              <span>{{ locale === 'en' ? 'Learn Case Study' : 'Pelajari Studi Kasus' }}</span>
               <ExternalLink class="w-3.5 h-3.5 transition-transform group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" />
             </NuxtLink>
           </div>
@@ -168,7 +170,7 @@ const onKeydown = (e: KeyboardEvent, id: string) => {
               :to="item.link"
               class="inline-flex items-center gap-1.5 text-xs font-semibold text-white hover:text-red-300 transition-colors"
             >
-              <span>Lihat proyek</span>
+              <span>{{ locale === 'en' ? 'View Project' : 'Lihat Proyek' }}</span>
               <ArrowRight class="w-3.5 h-3.5" />
             </NuxtLink>
           </div>

@@ -1,8 +1,10 @@
 <script setup lang="ts">
+import { computed } from 'vue'
 import PendukungCategoryGrid from '~/components/produk-pendukung/PendukungCategoryGrid.vue'
 import PendukungProjectBanner from '~/components/produk-pendukung/PendukungProjectBanner.vue'
 import PendukungExpandingCards from '~/components/produk-pendukung/PendukungExpandingCards.vue'
 import { usePendukungProducts } from '~/composables/usePendukungProducts'
+import { useI18n } from '~/composables/useI18n'
 
 definePageMeta({
   alias: [
@@ -10,18 +12,20 @@ definePageMeta({
   ]
 })
 
+const { locale } = useI18n()
+const isEn = computed(() => locale.value === 'en')
 const { seoData } = usePendukungProducts()
 
 useHead({
-  title: seoData.title,
+  title: () => seoData.value.title,
 })
 
 useSeoMeta({
-  title: seoData.title,
-  description: seoData.description,
-  ogTitle: seoData.title,
-  ogDescription: seoData.description,
-  ogImage: seoData.ogImage,
+  title: () => seoData.value.title,
+  description: () => seoData.value.description,
+  ogTitle: () => seoData.value.title,
+  ogDescription: () => seoData.value.description,
+  ogImage: () => seoData.value.ogImage,
   ogType: 'article',
   ogSiteName: 'Kencana Ahlinya Baja Ringan',
   ogLocale: 'id_ID',
@@ -44,11 +48,10 @@ useSeoMeta({
     <section class="w-full bg-[#C90000] overflow-hidden leading-none block">
       <img
         src="/assets/img/prefoot.png"
-        alt="Membangun Negeri Bersama KENCANA"
+        :alt="isEn ? 'Building the Nation with KENCANA' : 'Membangun Negeri Bersama KENCANA'"
         class="w-full h-auto object-cover block"
         loading="lazy"
       />
     </section>
   </div>
 </template>
-

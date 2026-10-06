@@ -1,7 +1,9 @@
 <script setup lang="ts">
 import { ArrowRight } from 'lucide-vue-next'
 import { useStrukturalProducts } from '~/composables/useStrukturalProducts'
+import { useI18n } from '~/composables/useI18n'
 
+const { locale } = useI18n()
 const { projectBanner } = useStrukturalProducts()
 </script>
 
@@ -44,7 +46,7 @@ const { projectBanner } = useStrukturalProducts()
           <span
             class="inline-flex items-center gap-2 bg-white text-slate-900 text-xs sm:text-sm md:text-base font-bold px-5 sm:px-6 py-2.5 sm:py-3 rounded-full transition-all duration-300 group-hover:bg-[#E31E24] group-hover:text-white group-hover:gap-3 shadow-md"
           >
-            <span>Lihat Semua Proyek</span>
+            <span>{{ locale === 'en' ? 'View All Projects' : 'Lihat Semua Proyek' }}</span>
             <ArrowRight class="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5" />
           </span>
         </div>
@@ -52,4 +54,3 @@ const { projectBanner } = useStrukturalProducts()
     </div>
   </section>
 </template>
-

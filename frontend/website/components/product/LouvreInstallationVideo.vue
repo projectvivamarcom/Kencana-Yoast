@@ -1,6 +1,10 @@
 <script setup lang="ts">
 import { ref, computed } from 'vue'
 import { Play, CheckCircle2 } from 'lucide-vue-next'
+import { useI18n } from '~/composables/useI18n'
+
+const { locale } = useI18n()
+const isEn = computed(() => locale.value === 'en')
 
 const props = defineProps<{
   videoUrl: string
@@ -21,12 +25,17 @@ const thumbnailSrc = computed(
 
 const embedSrc = computed(() => `${props.videoUrl}?autoplay=1&rel=0&modestbranding=1`)
 
-const defaultSteps = [
+const defaultSteps = computed(() => isEn.value ? [
+  'Measure and mark wall or window opening areas accurately',
+  'Install mounting frame according to opening dimensions',
+  'Arrange louver blades sequentially and with precision',
+  'Lock each connection securely for durability'
+] : [
   'Ukur dan tandai area bukaan dinding atau jendela',
   'Pasang rangka dudukan sesuai dimensi bukaan',
   'Susun bilah kisi louvre secara berurutan dan presisi',
   'Kunci setiap sambungan hingga rapi dan kokoh',
-]
+])
 </script>
 
 <template>
@@ -36,13 +45,15 @@ const defaultSteps = [
       <!-- Section Title -->
       <div class="text-center max-w-xl mx-auto space-y-2">
         <span class="text-[10px] sm:text-xs font-bold uppercase tracking-[0.15em] text-[#B3000B]">
-          Panduan Instalasi
+          {{ isEn ? 'Installation Guide' : 'Panduan Instalasi' }}
         </span>
         <h2 class="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
-          Pemasangan yang Presisi &amp; Mudah
+          {{ isEn ? 'Precise & Easy Installation' : 'Pemasangan yang Presisi & Mudah' }}
         </h2>
         <p class="text-xs sm:text-sm text-slate-500 leading-relaxed">
-          Ikuti panduan resmi KENCANA untuk pemasangan bilah kisi Louvre yang rapi, cepat, dan tahan lama.
+          {{ isEn
+            ? 'Follow official KENCANA guidelines for neat, rapid, and durable Louvre blade assembly.'
+            : 'Ikuti panduan resmi KENCANA untuk pemasangan bilah kisi Louvre yang rapi, cepat, dan tahan lama.' }}
         </p>
       </div>
 
@@ -57,11 +68,11 @@ const defaultSteps = [
               type="button"
               @click="isPlaying = true"
               class="group absolute inset-0 w-full h-full focus:outline-none"
-              aria-label="Putar video panduan instalasi Louvre"
+              :aria-label="isEn ? 'Play Louvre installation guide video' : 'Putar video panduan instalasi Louvre'"
             >
               <img
                 :src="thumbnailSrc"
-                alt="Panduan Instalasi Louvre KENCANA"
+                :alt="isEn ? 'KENCANA Louvre Installation Guide' : 'Panduan Instalasi Louvre KENCANA'"
                 class="w-full h-full object-cover"
                 loading="lazy"
               />
@@ -75,7 +86,7 @@ const defaultSteps = [
 
               <div class="absolute bottom-0 left-0 right-0 px-4 py-3 sm:px-5 sm:py-4">
                 <p class="text-white text-xs sm:text-sm font-semibold drop-shadow-sm">
-                  Cara Pasang Louvre KENCANA
+                  {{ isEn ? 'How to Install KENCANA Louvre' : 'Cara Pasang Louvre KENCANA' }}
                 </p>
               </div>
             </button>
@@ -83,7 +94,7 @@ const defaultSteps = [
             <iframe
               v-else
               :src="embedSrc"
-              title="Video Panduan Instalasi Louvre KENCANA"
+              :title="isEn ? 'KENCANA Louvre Installation Guide Video' : 'Video Panduan Instalasi Louvre KENCANA'"
               class="w-full h-full border-0"
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
               allowfullscreen
@@ -94,7 +105,7 @@ const defaultSteps = [
         <!-- Steps summary (2/5 width on desktop) -->
         <div class="lg:col-span-2 space-y-4">
           <h3 class="text-sm sm:text-base font-bold text-slate-800">
-            Tahapan Pemasangan
+            {{ isEn ? 'Installation Steps' : 'Tahapan Pemasangan' }}
           </h3>
           <ul class="space-y-3">
             <li
@@ -109,7 +120,9 @@ const defaultSteps = [
             </li>
           </ul>
           <p class="text-[11px] sm:text-xs text-slate-400 leading-relaxed pt-1">
-            Butuh bantuan teknis? Hubungi tim aplikator resmi KENCANA di area Anda.
+            {{ isEn
+              ? 'Need technical support? Contact official KENCANA applicators in your region.'
+              : 'Butuh bantuan teknis? Hubungi tim aplikator resmi KENCANA di area Anda.' }}
           </p>
         </div>
 

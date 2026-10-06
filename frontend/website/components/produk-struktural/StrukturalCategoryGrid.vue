@@ -1,7 +1,9 @@
 <script setup lang="ts">
 import { ArrowUpRight, ChevronRight } from 'lucide-vue-next'
 import { useStrukturalProducts } from '~/composables/useStrukturalProducts'
+import { useI18n } from '~/composables/useI18n'
 
+const { locale } = useI18n()
 const { categoryCards } = useStrukturalProducts()
 </script>
 
@@ -10,12 +12,12 @@ const { categoryCards } = useStrukturalProducts()
     <!-- Breadcrumb -->
     <div class="mb-8 sm:mb-10">
       <nav class="flex items-center gap-2 text-xs sm:text-sm text-slate-500 font-medium" aria-label="Breadcrumb">
-        <NuxtLink to="/products" class="hover:text-[#E31E24] transition-colors">
-          Produk
+        <NuxtLink to="/produk" class="hover:text-[#E31E24] transition-colors">
+          {{ locale === 'en' ? 'Products' : 'Produk' }}
         </NuxtLink>
         <ChevronRight class="w-3.5 h-3.5 text-slate-400" />
         <span class="text-[#E31E24] font-bold" aria-current="page">
-          Struktural
+          {{ locale === 'en' ? 'Structural' : 'Struktural' }}
         </span>
       </nav>
     </div>
@@ -54,4 +56,3 @@ const { categoryCards } = useStrukturalProducts()
     </div>
   </section>
 </template>
-

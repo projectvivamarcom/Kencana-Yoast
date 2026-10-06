@@ -1,27 +1,13 @@
 <script setup lang="ts">
-import {
-  Link2,
-  Wrench,
-  ShieldCheck,
-  Clock,
-  Sparkles
-} from 'lucide-vue-next'
 import type { GreenhouseFeatureItem } from '~/composables/useGreenhouseProduct'
 import { useI18n } from '~/composables/useI18n'
+import { getFeatureIconUrl } from '~/composables/useProductFeatureIcon'
 
 const { t } = useI18n()
 
 defineProps<{
   features: GreenhouseFeatureItem[]
 }>()
-
-const iconMap = [
-  Link2,        // 1. Penyambungan
-  Wrench,       // 2. Mudah Dipasang
-  ShieldCheck,  // 3. Plastik Tidak Rusak
-  Clock,        // 4. Lebih Praktis & Tahan Lama
-  Sparkles      // 5. Anti Karat & Tahan Cuaca
-]
 </script>
 
 <template>
@@ -41,12 +27,13 @@ const iconMap = [
           :key="item.id"
           class="flex flex-col items-start space-y-2 group"
         >
-          <!-- Feature Icon -->
-          <div class="w-12 h-12 flex items-center justify-start text-slate-700">
-            <component
-              :is="iconMap[idx % iconMap.length]"
-              :size="36"
-              class="stroke-[1.6] group-hover:scale-105 transition-transform duration-200 text-slate-800 group-hover:text-red-600"
+          <!-- Feature Icon: Clean line art from assets/img/icon, proportional & undistorted -->
+          <div class="w-12 h-12 flex items-center justify-start mb-1 shrink-0">
+            <img
+              :src="getFeatureIconUrl(item, idx)"
+              :alt="item.title"
+              class="w-9 h-9 max-w-9 max-h-9 object-contain group-hover:scale-105 transition-transform duration-200"
+              loading="lazy"
             />
           </div>
 
@@ -64,3 +51,4 @@ const iconMap = [
     </div>
   </section>
 </template>
+

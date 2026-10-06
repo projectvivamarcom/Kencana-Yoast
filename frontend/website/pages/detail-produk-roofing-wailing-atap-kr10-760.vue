@@ -37,14 +37,14 @@ const {
 } = useKr10Product()
 
 useHead({
-  title: 'Detail Produk Roofing & Walling / KR-10 (760) - Kencana Ahlinya Baja Ringan',
+  title: 'Detail Produk Roofing & Walling / KR 10760 - Kencana Ahlinya Baja Ringan',
   meta: [
     {
       name: 'description',
       content:
-        'Produk / Roofing & Walling / Atap / KR-10 (760). Atap baja ringan 10 gelombang simetris untuk bangunan bentangan lebar dan sudut kemiringan landai dari KENCANA.'
+        'Produk / Roofing & Walling / Atap / KR 10760. Atap baja ringan 10 gelombang simetris untuk bangunan bentangan lebar dan sudut kemiringan landai dari KENCANA.'
     },
-    { property: 'og:title', content: 'Detail Produk KR-10 (760) - Kencana Ahlinya Baja Ringan' },
+    { property: 'og:title', content: 'Detail Produk KR 10760 - Kencana Ahlinya Baja Ringan' },
     {
       property: 'og:description',
       content:
@@ -146,11 +146,11 @@ useHead({
       />
     </section>
 
-    <!-- 7. Lightbox Modal: Gambar Teknis Spek KR10 Blueprint -->
+    <!-- 7. Lightbox Modal: Gambar Teknis Spek KR 10760 Blueprint -->
     <TechnicalDrawingModal
       :is-open="isTechnicalDrawingOpen"
       :image-url="productData.technicalDrawingImage"
-      title="Gambar Teknis Spek KR-10 (760) — KENCANA"
+      title="Gambar Teknis Spek KR 10760 — KENCANA"
       @close="closeTechnicalDrawing"
     />
   </div>

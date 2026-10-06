@@ -11,15 +11,15 @@ definePageMeta({
 const { seoData } = useDekoratifProducts()
 
 useHead({
-  title: seoData.title,
+  title: () => seoData.value.title,
 })
 
 useSeoMeta({
-  title: seoData.title,
-  description: seoData.description,
-  ogTitle: 'Produk Dekoratif',
-  ogDescription: seoData.description,
-  ogImage: seoData.ogImage,
+  title: () => seoData.value.title,
+  description: () => seoData.value.description,
+  ogTitle: () => seoData.value.title,
+  ogDescription: () => seoData.value.description,
+  ogImage: () => seoData.value.ogImage,
   ogType: 'article',
   ogSiteName: 'Kencana Ahlinya Baja Ringan',
   ogLocale: 'id_ID',

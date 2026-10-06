@@ -1,7 +1,11 @@
 <script setup lang="ts">
-import { ref, onMounted, nextTick, watch } from 'vue'
+import { ref, computed, onMounted, nextTick, watch } from 'vue'
 import { Maximize2, RotateCcw } from 'lucide-vue-next'
 import type { ParaParaMetric, ParaParaMaterialSpec, ParaParaColorSwatch } from '~/composables/useParaParaProduct'
+import { useI18n } from '~/composables/useI18n'
+
+const { locale } = useI18n()
+const isEn = computed(() => locale.value === 'en')
 
 const props = withDefaults(
   defineProps<{
@@ -234,7 +238,7 @@ onMounted(() => {
             class="px-2.5 py-1 text-[11px] font-semibold rounded-md transition-all cursor-pointer focus:outline-none"
             :class="activeView === 'profile3d' ? 'bg-red-600 text-white shadow-xs' : 'text-slate-600 hover:text-slate-900'"
           >
-            3D Kisi-Kisi
+            {{ isEn ? '3D Grille' : '3D Kisi-Kisi' }}
           </button>
           <button
             type="button"
@@ -250,7 +254,7 @@ onMounted(() => {
             class="px-2.5 py-1 text-[11px] font-semibold rounded-md transition-all cursor-pointer focus:outline-none"
             :class="activeView === 'photo' ? 'bg-red-600 text-white shadow-xs' : 'text-slate-600 hover:text-slate-900'"
           >
-            Foto Real
+            {{ isEn ? 'Real Photo' : 'Foto Real' }}
           </button>
         </div>
 
@@ -282,8 +286,8 @@ onMounted(() => {
               type="button"
               @click="resetCamera"
               class="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-white/95 hover:bg-white text-slate-700 hover:text-red-600 shadow-sm hover:shadow border border-slate-200/90 flex items-center justify-center transition-all cursor-pointer focus:outline-none"
-              title="Reset Tampilan 3D"
-              aria-label="Reset Camera Position"
+              :title="isEn ? 'Reset 3D View' : 'Reset Tampilan 3D'"
+              :aria-label="isEn ? 'Reset Camera Position' : 'Reset Posisi Kamera'"
             >
               <RotateCcw :size="15" />
             </button>
@@ -291,8 +295,8 @@ onMounted(() => {
               type="button"
               @click="toggleFullscreen"
               class="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-white/95 hover:bg-white text-slate-700 hover:text-red-600 shadow-sm hover:shadow border border-slate-200/90 flex items-center justify-center transition-all cursor-pointer focus:outline-none"
-              title="Layar Penuh"
-              aria-label="Toggle Fullscreen"
+              :title="isEn ? 'Fullscreen' : 'Layar Penuh'"
+              :aria-label="isEn ? 'Toggle Fullscreen' : 'Layar Penuh'"
             >
               <Maximize2 :size="15" />
             </button>
@@ -325,8 +329,8 @@ onMounted(() => {
               type="button"
               @click="toggleFullscreen"
               class="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-white/95 hover:bg-white text-slate-700 hover:text-red-600 shadow-sm hover:shadow border border-slate-200/90 flex items-center justify-center transition-all cursor-pointer focus:outline-none"
-              title="Layar Penuh"
-              aria-label="Toggle Fullscreen"
+              :title="isEn ? 'Fullscreen' : 'Layar Penuh'"
+              :aria-label="isEn ? 'Toggle Fullscreen' : 'Layar Penuh'"
             >
               <Maximize2 :size="15" />
             </button>
@@ -339,7 +343,7 @@ onMounted(() => {
             <img
               :key="activeColor.id"
               :src="activeColor.renderImage"
-              :alt="`KENCANA Para-Para warna ${activeColor.name}`"
+              :alt="isEn ? `KENCANA Para-Para color ${activeColor.name}` : `KENCANA Para-Para warna ${activeColor.name}`"
               class="w-auto max-h-[85%] max-w-[85%] object-contain drop-shadow-sm transition-transform duration-300 group-hover:scale-105"
             />
           </Transition>
@@ -373,7 +377,7 @@ onMounted(() => {
         <div class="pt-1">
           <div class="flex items-center gap-2.5 sm:gap-3 flex-wrap">
             <span class="text-xs font-bold text-slate-700 shrink-0">
-              Warna
+              {{ isEn ? 'Color' : 'Warna' }}
             </span>
 
             <!-- Rounded Pill Capsule holding the circular swatches -->
@@ -394,7 +398,7 @@ onMounted(() => {
                       ? 'ring-2 ring-red-600 ring-offset-1 scale-110 shadow-sm border border-transparent'
                       : 'hover:scale-110 hover:shadow-xs border border-black/10'
                   ]"
-                  :aria-label="`Pilih warna ${swatch.name}`"
+                  :aria-label="isEn ? `Select color ${swatch.name}` : `Pilih warna ${swatch.name}`"
                 >
                   <img
                     :src="swatch.bgPattern"
@@ -428,7 +432,7 @@ onMounted(() => {
           <!-- Color Footnote -->
           <div class="flex items-center justify-between mt-2 max-w-sm">
             <span class="text-[11px] text-slate-400 italic font-medium">
-              *Warna sesuai pemesanan
+              {{ isEn ? '*Colors upon request' : '*Warna sesuai pemesanan' }}
             </span>
             <span class="text-[11px] font-semibold text-slate-600 truncate max-w-[180px]">
               {{ activeColor.name }}
@@ -447,10 +451,10 @@ onMounted(() => {
         <div>
           <div class="flex items-center justify-between mb-4">
             <span class="text-xs font-bold uppercase tracking-wider text-slate-500">
-              Dimensi Profil Kisi-Kisi
+              {{ isEn ? 'Grille Profile Dimensions' : 'Dimensi Profil Kisi-Kisi' }}
             </span>
             <span class="text-[11px] font-semibold text-red-600 bg-red-50 px-2.5 py-0.5 rounded border border-red-100/80">
-              4 Pilihan Ukuran
+              {{ isEn ? '4 Size Options' : '4 Pilihan Ukuran' }}
             </span>
           </div>
 
@@ -459,7 +463,7 @@ onMounted(() => {
             <div class="w-full grid grid-cols-2 divide-x divide-slate-300 text-center">
               <div class="px-2 sm:px-4 flex flex-col justify-center">
                 <span class="text-[11px] sm:text-xs font-semibold text-slate-500 uppercase tracking-wider block mb-1.5">
-                  Tipe
+                  {{ isEn ? 'Type' : 'Tipe' }}
                 </span>
                 <span class="text-base sm:text-lg lg:text-xl font-extrabold text-[#E31E24] tracking-tight leading-snug">
                   30×54 | 30×79<br class="hidden sm:inline" /> 72×24 | 114×24
@@ -467,7 +471,7 @@ onMounted(() => {
               </div>
               <div class="px-2 sm:px-4 flex flex-col justify-center">
                 <span class="text-[11px] sm:text-xs font-semibold text-slate-500 uppercase tracking-wider block mb-1.5">
-                  Ketebalan
+                  {{ isEn ? 'Thickness' : 'Ketebalan' }}
                 </span>
                 <span class="text-base sm:text-lg lg:text-xl font-extrabold text-[#E31E24] tracking-tight leading-snug">
                   (0.35 – 0.55) mm
@@ -478,7 +482,7 @@ onMounted(() => {
         </div>
 
         <p class="text-xs text-slate-500 mt-3 text-center">
-          Pilihan dimensi profil bilah kisi-kisi standar arsitektural KENCANA
+          {{ isEn ? 'KENCANA architectural standard grille blade profile options' : 'Pilihan dimensi profil bilah kisi-kisi standar arsitektural KENCANA' }}
         </p>
       </div>
 
@@ -489,10 +493,10 @@ onMounted(() => {
         <div>
           <div class="flex items-center justify-between mb-4">
             <span class="text-xs font-bold uppercase tracking-wider text-slate-500">
-              Rangka Hanger Plafon
+              {{ isEn ? 'Ceiling Hanger Frame' : 'Rangka Hanger Plafon' }}
             </span>
             <span class="text-[11px] font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded border border-emerald-100/80">
-              Tebal 0.75 mm
+              {{ isEn ? 'Thickness 0.75 mm' : 'Tebal 0.75 mm' }}
             </span>
           </div>
 
@@ -501,7 +505,7 @@ onMounted(() => {
             <div class="w-full grid grid-cols-3 divide-x divide-slate-300 text-center">
               <div class="px-1.5 sm:px-3 flex flex-col justify-center">
                 <span class="text-[11px] sm:text-xs font-semibold text-slate-500 uppercase tracking-wider block mb-1.5">
-                  Tipe
+                  {{ isEn ? 'Type' : 'Tipe' }}
                 </span>
                 <span class="text-sm sm:text-base lg:text-lg font-extrabold text-[#E31E24] tracking-tight">
                   (31×35) mm
@@ -509,7 +513,7 @@ onMounted(() => {
               </div>
               <div class="px-1.5 sm:px-3 flex flex-col justify-center">
                 <span class="text-[11px] sm:text-xs font-semibold text-slate-500 uppercase tracking-wider block mb-1.5">
-                  Panjang
+                  {{ isEn ? 'Length' : 'Panjang' }}
                 </span>
                 <span class="text-sm sm:text-base lg:text-lg font-extrabold text-[#E31E24] tracking-tight">
                   Custom
@@ -517,7 +521,7 @@ onMounted(() => {
               </div>
               <div class="px-1.5 sm:px-3 flex flex-col justify-center">
                 <span class="text-[11px] sm:text-xs font-semibold text-slate-500 uppercase tracking-wider block mb-1.5">
-                  Ketebalan
+                  {{ isEn ? 'Thickness' : 'Ketebalan' }}
                 </span>
                 <span class="text-sm sm:text-base lg:text-lg font-extrabold text-[#E31E24] tracking-tight">
                   0.75 mm
@@ -528,7 +532,7 @@ onMounted(() => {
         </div>
 
         <p class="text-xs text-slate-500 mt-3 text-center">
-          Profil hanger presisi dengan kuncian interlocking tanpa baut sekrup
+          {{ isEn ? 'Precision hanger profile with interlocking lock without visible screws' : 'Profil hanger presisi dengan kuncian interlocking tanpa baut sekrup' }}
         </p>
       </div>
     </div>
@@ -546,4 +550,3 @@ onMounted(() => {
   opacity: 0;
 }
 </style>
-

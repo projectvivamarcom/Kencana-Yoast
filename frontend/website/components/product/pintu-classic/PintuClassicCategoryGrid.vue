@@ -1,23 +1,32 @@
 <script setup lang="ts">
+import { computed } from 'vue'
 import { ArrowUpRight } from 'lucide-vue-next'
+import { useI18n } from '~/composables/useI18n'
+
+const { locale } = useI18n()
+const isEn = computed(() => locale.value === 'en')
 
 // 2 Main Sub-Category Cards matching live website Group-48096564 assets
-const categories = [
+const categories = computed(() => [
   {
     id: 'ruangan',
-    title: 'Pintu Ruangan',
-    description: 'Estetika dan durabilitas untuk setiap ruang di hunian Anda.',
+    title: isEn.value ? 'Room Doors' : 'Pintu Ruangan',
+    description: isEn.value
+      ? 'Aesthetics and durability for every living space in your home.'
+      : 'Estetika dan durabilitas untuk setiap ruang di hunian Anda.',
     bgImage: '/assets/pintu/classic/card-pintu-ruangan-clean.png',
     link: '/detail-produk-dekoratif-pintu-ruangan/'
   },
   {
     id: 'kamar-mandi',
-    title: 'Pintu Kamar Mandi',
-    description: 'Tahan lembap, kokoh, dan tampil elegan lebih lama.',
+    title: isEn.value ? 'Bathroom Doors' : 'Pintu Kamar Mandi',
+    description: isEn.value
+      ? 'Moisture-resistant, sturdy, and elegantly timeless.'
+      : 'Tahan lembap, kokoh, dan tampil elegan lebih lama.',
     bgImage: '/assets/pintu/classic/card-pintu-kamar-mandi-clean.png',
     link: '/produk-sub-page-dekoratif-pintu-km/'
   }
-]
+])
 </script>
 
 <template>

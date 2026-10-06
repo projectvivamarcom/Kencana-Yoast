@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { ref, computed } from 'vue'
 import { useI18n } from '~/composables/useI18n'
 
 const { t, locale } = useI18n()
@@ -11,52 +11,99 @@ const toggle = (idx: number) => {
   openIndex.value = openIndex.value === idx ? null : idx
 }
 
-const faqs = [
-  {
-    q: 'Apakah saya bisa melihat contoh produk baja ringan KENCANA secara langsung?',
-    a: 'Tentu! Anda dapat melihat contoh produk baja ringan KENCANA secara langsung di Gedung KENCANA Jl. Bubutan 127-135 Surabaya atau dapat berkunjung ke cabang KENCANA di kota terdekat.'
-  },
-  {
-    q: 'Apakah saya dapat membeli produk baja ringan KENCANA secara eceran?',
-    a: 'Ya, Anda dapat membeli produk baja ringan KENCANA melalui Halo KENCANA di 0811-3115-8000 atau langsung berkunjung ke cabang KENCANA terdekat di kota Anda.'
-  },
-  {
-    q: 'Apakah produk baja ringan KENCANA berstandar nasional dan TKDN?',
-    a: 'Ya, produk baja ringan KENCANA memiliki SNI dan TKDN.'
-  },
-  {
-    q: 'Bagaimana saya mendapatkan nomor telepon cabang KENCANA di kota saya berada?',
-    a: 'Anda dapat menghubungi Halo KENCANA di 0811-3115-8000 melalui Whatsapp atau Telepon dan tanyakan nomor telepon cabang/sales di kota anda berada.'
-  },
-  {
-    q: 'Apakah produk baja ringan KENCANA dapat dibeli dengan rikues warna dan ukuran tertentu?',
-    a: 'Bisa, tergantung dari ketersedian stok yang ada.'
-  },
-  {
-    q: 'Dimanakah saya dapat membeli produk baja ringan KENCANA?',
-    a: 'Anda dapat membeli produk KENCANA melalui 50 lebih cabang kami di seluruh Indonesia atau toko material bahan bangunan langganan di kota Anda. Informasi lebih lanjut hubungi Halo KENCANA di 0811-3115-8000 melalui Whatsapp.'
-  },
-  {
-    q: 'Apakah produk baja ringan KENCANA memiliki garansi?',
-    a: 'Ya, produk kami memiliki garansi hingga 10 Tahun* (S&K Berlaku).'
-  },
-  {
-    q: 'Apakah produk baja ringan KENCANA memiliki sertifikasi uji?',
-    a: 'Ya, produk baja ringan KENCANA memiliki sertifikasi uji*'
-  },
-  {
-    q: 'Berapa standar minimal lapisan AZ yang dimiliki oleh produk baja ringan KENCANA?',
-    a: 'Produk baja ringan KENCANA memiliki standar minimal AZ100'
-  },
-  {
-    q: 'Apakah KENCANA menyediakan perhitungan rangka atap?',
-    a: 'Ya, KENCANA menyediakan perhitungan rangka atap dengan software khusus, - Maxicad. Maxicad adalah software analisa struktur kuda-kuda yang diciptakan untuk profil baja ringan KENCANA pada rangka atap. Maxicad, telah direkomendasikan untuk rancang bangun atap yang presisi dan kokoh.'
-  },
-  {
-    q: 'Apa itu Maxicad?',
-    a: 'Maxicad adalah program khusus analisa struktur yang dirancang untuk kuda-kuda Baja Ringan KENCANA guna menjamin keamanan dan efisiensi struktur atap bangunan.'
-  }
-]
+const faqs = computed(() => {
+  const isEn = locale.value === 'en'
+  return [
+    {
+      q: isEn
+        ? 'Can I see physical samples of KENCANA lightweight steel products in person?'
+        : 'Apakah saya bisa melihat contoh produk baja ringan KENCANA secara langsung?',
+      a: isEn
+        ? 'Certainly! You can inspect physical samples of KENCANA lightweight steel products directly at KENCANA Building Jl. Bubutan 127-135 Surabaya or by visiting the nearest KENCANA branch in your city.'
+        : 'Tentu! Anda dapat melihat contoh produk baja ringan KENCANA secara langsung di Gedung KENCANA Jl. Bubutan 127-135 Surabaya atau dapat berkunjung ke cabang KENCANA di kota terdekat.'
+    },
+    {
+      q: isEn
+        ? 'Can I purchase KENCANA lightweight steel products in retail quantities?'
+        : 'Apakah saya dapat membeli produk baja ringan KENCANA secara eceran?',
+      a: isEn
+        ? 'Yes, you can purchase KENCANA lightweight steel products via Halo KENCANA at 0811-3115-8000 or directly visit your local KENCANA branch.'
+        : 'Ya, Anda dapat membeli produk baja ringan KENCANA melalui Halo KENCANA di 0811-3115-8000 atau langsung berkunjung ke cabang KENCANA terdekat di kota Anda.'
+    },
+    {
+      q: isEn
+        ? 'Do KENCANA lightweight steel products meet national SNI standards and TKDN compliance?'
+        : 'Apakah produk baja ringan KENCANA berstandar nasional dan TKDN?',
+      a: isEn
+        ? 'Yes, KENCANA lightweight steel products hold official SNI and TKDN certifications.'
+        : 'Ya, produk baja ringan KENCANA memiliki SNI dan TKDN.'
+    },
+    {
+      q: isEn
+        ? 'How do I find the phone number of the KENCANA branch in my city?'
+        : 'Bagaimana saya mendapatkan nomor telepon cabang KENCANA di kota saya berada?',
+      a: isEn
+        ? 'You can reach Halo KENCANA at 0811-3115-8000 via WhatsApp or phone call and inquire about branch contacts in your area.'
+        : 'Anda dapat menghubungi Halo KENCANA di 0811-3115-8000 melalui Whatsapp atau Telepon dan tanyakan nomor telepon cabang/sales di kota anda berada.'
+    },
+    {
+      q: isEn
+        ? 'Can KENCANA lightweight steel products be ordered with custom colors and dimensions?'
+        : 'Apakah produk baja ringan KENCANA dapat dibeli dengan rikues warna dan ukuran tertentu?',
+      a: isEn
+        ? 'Yes, custom specifications and lengths can be ordered depending on raw material stock availability.'
+        : 'Bisa, tergantung dari ketersedian stok yang ada.'
+    },
+    {
+      q: isEn
+        ? 'Where can I purchase genuine KENCANA lightweight steel products?'
+        : 'Dimanakah saya dapat membeli produk baja ringan KENCANA?',
+      a: isEn
+        ? 'You can purchase KENCANA products through our 65+ nationwide branches across Indonesia or authorized building material stores in your city. For more info, reach Halo KENCANA at 0811-3115-8000.'
+        : 'Anda dapat membeli produk KENCANA melalui 50 lebih cabang kami di seluruh Indonesia atau toko material bahan bangunan langganan di kota Anda. Informasi lebih lanjut hubungi Halo KENCANA di 0811-3115-8000 melalui Whatsapp.'
+    },
+    {
+      q: isEn
+        ? 'Do KENCANA lightweight steel products come with a warranty?'
+        : 'Apakah produk baja ringan KENCANA memiliki garansi?',
+      a: isEn
+        ? 'Yes, our products come with an official warranty up to 10-20 Years* (T&C Apply).'
+        : 'Ya, produk kami memiliki garansi hingga 10 Tahun* (S&K Berlaku).'
+    },
+    {
+      q: isEn
+        ? 'Do KENCANA lightweight steel products have official laboratory test certifications?'
+        : 'Apakah produk baja ringan KENCANA memiliki sertifikasi uji?',
+      a: isEn
+        ? 'Yes, KENCANA lightweight steel products hold accredited laboratory test certifications*.'
+        : 'Ya, produk baja ringan KENCANA memiliki sertifikasi uji*'
+    },
+    {
+      q: isEn
+        ? 'What is the minimum Zinc-Aluminium (AZ) protective coating standard for KENCANA products?'
+        : 'Berapa standar minimal lapisan AZ yang dimiliki oleh produk baja ringan KENCANA?',
+      a: isEn
+        ? 'KENCANA lightweight steel products maintain a minimum standard coating of AZ100.'
+        : 'Produk baja ringan KENCANA memiliki standar minimal AZ100'
+    },
+    {
+      q: isEn
+        ? 'Does KENCANA provide roof truss calculation and engineering analysis services?'
+        : 'Apakah KENCANA menyediakan perhitungan rangka atap?',
+      a: isEn
+        ? 'Yes, KENCANA provides structural truss engineering calculation with dedicated software — MaxiCAD. MaxiCAD is a specialized structural analysis software created for KENCANA profiles to guarantee precise and robust roof construction.'
+        : 'Ya, KENCANA menyediakan perhitungan rangka atap dengan software khusus, - Maxicad. Maxicad adalah software analisa struktur kuda-kuda yang diciptakan untuk profil baja ringan KENCANA pada rangka atap. Maxicad, telah direkomendasikan untuk rancang bangun atap yang presisi dan kokoh.'
+    },
+    {
+      q: isEn
+        ? 'What is MaxiCAD?'
+        : 'Apa itu Maxicad?',
+      a: isEn
+        ? 'MaxiCAD is a dedicated structural engineering software designed for KENCANA lightweight steel trusses to verify structural safety and optimization.'
+        : 'Maxicad adalah program khusus analisa struktur yang dirancang untuk kuda-kuda Baja Ringan KENCANA guna menjamin keamanan dan efisiensi struktur atap bangunan.'
+    }
+  ]
+})
 </script>
 
 <template>

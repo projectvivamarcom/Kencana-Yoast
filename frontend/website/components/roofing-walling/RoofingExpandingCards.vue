@@ -2,7 +2,9 @@
 import { ref } from 'vue'
 import { ArrowRight, Compass, ShieldCheck, Hammer, Layers, Wind } from 'lucide-vue-next'
 import { useRoofingWallingProducts } from '~/composables/useRoofingWallingProducts'
+import { useI18n } from '~/composables/useI18n'
 
+const { locale } = useI18n()
 const { solutionItems } = useRoofingWallingProducts()
 const activeId = ref('limasan')
 
@@ -38,10 +40,13 @@ const onKeydown = (e: KeyboardEvent, id: string) => {
       <!-- Section Header -->
       <div class="mb-8 sm:mb-10 max-w-2xl">
         <span class="inline-block text-[#E31E24] text-xs sm:text-sm font-bold tracking-[0.15em] uppercase mb-2">
+          {{ locale === 'en' ? 'Technical Solutions' : 'Solusi Teknis' }}
         </span>
         <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight mb-3">
+          {{ locale === 'en' ? 'Roofing & Walling Technology' : 'Teknologi Roofing & Walling' }}
         </h2>
         <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+          {{ locale === 'en' ? 'Architectural steel roofing systems designed with superior precision, anti-corrosion protection, and optimal thermal performance.' : 'Sistem konstruksi penutup atap dan dinding berstandar SNI yang dirancang dengan presisi tinggi, tahan korosi, dan performa termal optimal.' }}
         </p>
       </div>
 
@@ -49,7 +54,7 @@ const onKeydown = (e: KeyboardEvent, id: string) => {
       <div
         class="hidden lg:flex flex-row items-center justify-center gap-[16px] w-full min-h-[440px]"
         role="tablist"
-        aria-label="Solusi teknis roofing dan walling"
+        :aria-label="locale === 'en' ? 'Technical roofing and walling solutions' : 'Solusi teknis roofing dan walling'"
       >
         <div
           v-for="item in solutionItems"
@@ -115,7 +120,7 @@ const onKeydown = (e: KeyboardEvent, id: string) => {
                   :to="item.href"
                   class="inline-flex items-center gap-2 bg-white text-slate-900 text-xs sm:text-sm font-bold px-5 py-2.5 rounded-full shadow-md hover:bg-[#E31E24] hover:text-white transition-colors group"
                 >
-                  <span>Pelajari Solusi</span>
+                  <span>{{ locale === 'en' ? 'Learn More' : 'Pelajari Solusi' }}</span>
                   <ArrowRight class="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
                 </NuxtLink>
               </div>
@@ -135,7 +140,7 @@ const onKeydown = (e: KeyboardEvent, id: string) => {
               <Wind v-else class="w-4 h-4" />
             </div>
 
-            <!-- Vertical Title in Indonesian style -->
+            <!-- Vertical Title -->
             <div class="writing-vertical text-center font-bold tracking-wider text-sm text-white/90 drop-shadow-sm pb-6">
               {{ item.title }}
             </div>
@@ -170,7 +175,7 @@ const onKeydown = (e: KeyboardEvent, id: string) => {
               :to="item.href"
               class="inline-flex items-center gap-1.5 text-xs font-bold text-white hover:text-[#ff6b6b] transition-colors"
             >
-              <span>Lihat Detail</span>
+              <span>{{ locale === 'en' ? 'View Details' : 'Lihat Detail' }}</span>
               <ArrowRight class="w-3.5 h-3.5" />
             </NuxtLink>
           </div>
@@ -187,4 +192,3 @@ const onKeydown = (e: KeyboardEvent, id: string) => {
   transform: rotate(180deg);
 }
 </style>
-

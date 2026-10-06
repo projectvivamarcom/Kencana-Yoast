@@ -1,4 +1,8 @@
 <script setup lang="ts">
+import { useI18n } from '~/composables/useI18n'
+
+const { t } = useI18n()
+
 export interface RoofingAccessoryItem {
   name: string
   subtitle: string
@@ -8,17 +12,11 @@ export interface RoofingAccessoryItem {
   specs: { label: string; value: string }[]
 }
 
-withDefaults(
-  defineProps<{
-    title?: string
-    subtitle?: string
-    accessories: RoofingAccessoryItem[]
-  }>(),
-  {
-    title: 'Produk & Aksesoris Penunjang',
-    subtitle: 'Kelengkapan komponen pendukung resmi untuk pemasangan atap yang presisi, kedap air, dan tahan lama.'
-  }
-)
+defineProps<{
+  title?: string
+  subtitle?: string
+  accessories: RoofingAccessoryItem[]
+}>()
 </script>
 
 <template>
@@ -27,13 +25,13 @@ withDefaults(
       <!-- Section Header -->
       <div class="text-center max-w-xl mx-auto space-y-2">
         <span class="text-[10px] sm:text-xs font-bold uppercase tracking-[0.15em] text-[#B3000B]">
-          Komponen Kompatibel
+          {{ t('roofing_shared.compatible_components') }}
         </span>
         <h2 class="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
-          {{ title }}
+          {{ title || t('roofing_shared.accessories_title') }}
         </h2>
-        <p v-if="subtitle" class="text-xs sm:text-sm text-slate-500 leading-relaxed">
-          {{ subtitle }}
+        <p class="text-xs sm:text-sm text-slate-500 leading-relaxed">
+          {{ subtitle || t('roofing_shared.accessories_subtitle') }}
         </p>
       </div>
 

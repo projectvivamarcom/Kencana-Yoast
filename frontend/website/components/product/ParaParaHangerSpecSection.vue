@@ -1,7 +1,11 @@
 <script setup lang="ts">
-import { ref, onMounted, nextTick } from 'vue'
+import { ref, computed, onMounted, nextTick } from 'vue'
 import { Maximize2, RotateCcw, ShieldCheck, BugOff, Feather, Wrench } from 'lucide-vue-next'
 import type { ParaParaColorSwatch } from '~/composables/useParaParaProduct'
+import { useI18n } from '~/composables/useI18n'
+
+const { locale } = useI18n()
+const isEn = computed(() => locale.value === 'en')
 
 const props = defineProps<{
   swatches: ParaParaColorSwatch[]
@@ -169,7 +173,7 @@ const resetCamera = () => {
       <!-- Section Title matching Screenshot 4 -->
       <div class="text-center">
         <h2 class="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
-          Spesifikasi Hanger Plafon
+          {{ isEn ? 'Ceiling Hanger Specifications' : 'Spesifikasi Hanger Plafon' }}
         </h2>
       </div>
 
@@ -177,7 +181,7 @@ const resetCamera = () => {
       <div class="max-w-2xl mx-auto grid grid-cols-3 divide-x divide-slate-300 text-center py-2">
         <div class="px-3">
           <span class="text-[11px] sm:text-xs font-semibold text-slate-500 block mb-1">
-            Tipe
+            {{ isEn ? 'Type' : 'Tipe' }}
           </span>
           <span class="text-base sm:text-xl md:text-2xl font-black text-[#E31E24] tracking-tight">
             (31×35) mm
@@ -185,7 +189,7 @@ const resetCamera = () => {
         </div>
         <div class="px-3">
           <span class="text-[11px] sm:text-xs font-semibold text-slate-500 block mb-1">
-            Panjang
+            {{ isEn ? 'Length' : 'Panjang' }}
           </span>
           <span class="text-base sm:text-xl md:text-2xl font-black text-[#E31E24] tracking-tight">
             Custom
@@ -193,7 +197,7 @@ const resetCamera = () => {
         </div>
         <div class="px-3">
           <span class="text-[11px] sm:text-xs font-semibold text-slate-500 block mb-1">
-            Ketebalan
+            {{ isEn ? 'Thickness' : 'Ketebalan' }}
           </span>
           <span class="text-base sm:text-xl md:text-2xl font-black text-[#E31E24] tracking-tight">
             0.75 mm
@@ -240,8 +244,8 @@ const resetCamera = () => {
                 type="button"
                 @click="resetCamera"
                 class="w-8 h-8 rounded-lg bg-white/95 hover:bg-white text-slate-700 hover:text-red-600 shadow-sm border border-slate-200/90 flex items-center justify-center transition-all cursor-pointer focus:outline-none"
-                title="Reset Posisi Kamera"
-                aria-label="Reset Camera"
+                :title="isEn ? 'Reset Camera Position' : 'Reset Posisi Kamera'"
+                :aria-label="isEn ? 'Reset Camera' : 'Reset Kamera'"
               >
                 <RotateCcw :size="14" />
               </button>
@@ -249,8 +253,8 @@ const resetCamera = () => {
                 type="button"
                 @click="toggleFullscreen"
                 class="w-8 h-8 rounded-lg bg-white/95 hover:bg-white text-slate-700 hover:text-red-600 shadow-sm border border-slate-200/90 flex items-center justify-center transition-all cursor-pointer focus:outline-none"
-                title="Layar Penuh"
-                aria-label="Toggle Fullscreen"
+                :title="isEn ? 'Fullscreen' : 'Layar Penuh'"
+                :aria-label="isEn ? 'Toggle Fullscreen' : 'Layar Penuh'"
               >
                 <Maximize2 :size="14" />
               </button>
@@ -269,7 +273,7 @@ const resetCamera = () => {
               Zinium G550
             </h3>
             <span class="text-xs text-slate-500 font-medium">
-              Tegangan leleh minimum 5500 kg/cm²
+              {{ isEn ? 'Minimum yield strength 5500 kg/cm²' : 'Tegangan leleh minimum 5500 kg/cm²' }}
             </span>
           </div>
 
@@ -286,7 +290,7 @@ const resetCamera = () => {
           <!-- Lapisan Pelindung -->
           <div>
             <span class="text-[11px] sm:text-xs font-semibold text-slate-500 block mb-0.5">
-              Lapisan pelindung
+              {{ isEn ? 'Protective coating' : 'Lapisan pelindung' }}
             </span>
             <div class="text-base sm:text-lg font-bold text-slate-900 leading-tight">
               Zinc – Aluminium
@@ -297,10 +301,10 @@ const resetCamera = () => {
           <div class="pt-2">
             <div class="flex items-center gap-2 mb-2">
               <span class="text-xs font-semibold text-slate-500">
-                Warna:
+                {{ isEn ? 'Color:' : 'Warna:' }}
               </span>
               <span class="text-xs font-bold text-slate-800">
-                {{ activeSwatch?.name || 'Pilih Warna' }}
+                {{ activeSwatch?.name || (isEn ? 'Select Color' : 'Pilih Warna') }}
               </span>
             </div>
 
@@ -322,7 +326,7 @@ const resetCamera = () => {
                       ? 'ring-2 ring-red-600 ring-offset-1 scale-110 shadow-sm border border-transparent'
                       : 'hover:scale-110 hover:shadow-xs border border-black/10'
                   ]"
-                  :aria-label="`Pilih warna ${swatch.name}`"
+                  :aria-label="isEn ? `Select color ${swatch.name}` : `Pilih warna ${swatch.name}`"
                 >
                   <img
                     :src="swatch.bgPattern"
@@ -353,7 +357,7 @@ const resetCamera = () => {
             </div>
 
             <span class="text-[11px] text-slate-400 italic font-medium block mt-2">
-              *Warna sesuai pemesanan
+              {{ isEn ? '*Colors upon request' : '*Warna sesuai pemesanan' }}
             </span>
           </div>
         </div>
@@ -363,10 +367,10 @@ const resetCamera = () => {
       <div class="pt-8 sm:pt-12 text-center space-y-6">
         <div class="space-y-1">
           <span class="text-[10px] sm:text-xs font-bold uppercase tracking-[0.15em] text-[#B3000B]">
-            Keunggulan Struktur
+            {{ isEn ? 'Structural Advantages' : 'Keunggulan Struktur' }}
           </span>
           <h3 class="text-lg sm:text-xl font-bold text-slate-900">
-            Keunggulan Rangka Hanger Plafon
+            {{ isEn ? 'Ceiling Hanger Frame Advantages' : 'Keunggulan Rangka Hanger Plafon' }}
           </h3>
         </div>
 
@@ -376,10 +380,10 @@ const resetCamera = () => {
               <ShieldCheck :size="20" />
             </div>
             <span class="text-xs sm:text-sm font-bold text-slate-900">
-              Tidak Mudah Berkarat
+              {{ isEn ? 'Rust Resistant' : 'Tidak Mudah Berkarat' }}
             </span>
             <span class="text-[11px] text-slate-500 mt-0.5">
-              Bahan ZINIUM SNI
+              {{ isEn ? 'SNI ZINIUM Material' : 'Bahan ZINIUM SNI' }}
             </span>
           </div>
 
@@ -388,10 +392,10 @@ const resetCamera = () => {
               <BugOff :size="20" />
             </div>
             <span class="text-xs sm:text-sm font-bold text-slate-900">
-              Anti Rayap
+              {{ isEn ? 'Termite Resistant' : 'Anti Rayap' }}
             </span>
             <span class="text-[11px] text-slate-500 mt-0.5">
-              Bebas Perawatan
+              {{ isEn ? 'Maintenance Free' : 'Bebas Perawatan' }}
             </span>
           </div>
 
@@ -400,10 +404,10 @@ const resetCamera = () => {
               <Feather :size="20" />
             </div>
             <span class="text-xs sm:text-sm font-bold text-slate-900">
-              Ringan Namun Kuat
+              {{ isEn ? 'Lightweight Yet Strong' : 'Ringan Namun Kuat' }}
             </span>
             <span class="text-[11px] text-slate-500 mt-0.5">
-              Presisi Baja Ringan
+              {{ isEn ? 'Precision Lightweight Steel' : 'Presisi Baja Ringan' }}
             </span>
           </div>
 
@@ -412,10 +416,10 @@ const resetCamera = () => {
               <Wrench :size="20" />
             </div>
             <span class="text-xs sm:text-sm font-bold text-slate-900">
-              Pemasangan Mudah
+              {{ isEn ? 'Easy Installation' : 'Pemasangan Mudah' }}
             </span>
             <span class="text-[11px] text-slate-500 mt-0.5">
-              Sistem Interlocking
+              {{ isEn ? 'Interlocking System' : 'Sistem Interlocking' }}
             </span>
           </div>
         </div>
@@ -423,4 +427,3 @@ const resetCamera = () => {
     </div>
   </section>
 </template>
-

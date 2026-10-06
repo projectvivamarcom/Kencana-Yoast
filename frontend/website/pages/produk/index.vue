@@ -1,22 +1,33 @@
 <script setup lang="ts">
+import { computed } from 'vue'
 import { useProductCatalog } from '~/composables/useProductCatalog'
 import ProductCatalogHero from '~/components/product-catalog/ProductCatalogHero.vue'
 import ProductCategoryCarousel from '~/components/product-catalog/ProductCategoryCarousel.vue'
 import ProductApplicationCarousel from '~/components/product-catalog/ProductApplicationCarousel.vue'
+import { useI18n } from '~/composables/useI18n'
 
+const { locale } = useI18n()
+const isEn = computed(() => locale.value === 'en')
 const { heroData, categories, applicationReferences } = useProductCatalog()
 
 useHead({
-  title: 'Produk - Kencana Ahlinya Baja Ringan',
+  title: () => (isEn.value ? 'Products - Kencana Lightweight Steel Expert' : 'Produk - Kencana Ahlinya Baja Ringan'),
   meta: [
     {
       name: 'description',
-      content: 'Referensi Pengaplikasian Produk KENCANA. Solusi konstruksi baja ringan, genteng metal, hollow plafon, atap & spandek, dan produk dekoratif berstandar SNI di Indonesia.'
+      content: () => (isEn.value
+        ? 'KENCANA Product Application References. Lightweight steel construction, metal roof tiles, ceiling hollow, roofing & spandek, and SNI standard decorative products in Indonesia.'
+        : 'Referensi Pengaplikasian Produk KENCANA. Solusi konstruksi baja ringan, genteng metal, hollow plafon, atap & spandek, dan produk dekoratif berstandar SNI di Indonesia.')
     },
-    { property: 'og:title', content: 'Produk - Kencana Ahlinya Baja Ringan' },
+    {
+      property: 'og:title',
+      content: () => (isEn.value ? 'Products - Kencana Lightweight Steel Expert' : 'Produk - Kencana Ahlinya Baja Ringan')
+    },
     {
       property: 'og:description',
-      content: 'Referensi Pengaplikasian Produk KENCANA - Produsen Baja Ringan Berstandar SNI Terpercaya di Indonesia.'
+      content: () => (isEn.value
+        ? 'KENCANA Product Application References - Trusted SNI Standard Lightweight Steel Manufacturer in Indonesia.'
+        : 'Referensi Pengaplikasian Produk KENCANA - Produsen Baja Ringan Berstandar SNI Terpercaya di Indonesia.')
     },
     { property: 'og:image', content: '/assets/img/produk/hero-banner.webp' },
     { property: 'og:type', content: 'website' }

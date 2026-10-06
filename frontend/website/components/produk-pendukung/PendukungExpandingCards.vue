@@ -1,10 +1,14 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { ref, computed } from 'vue'
 import { ArrowRight, ShieldCheck, CheckCircle2 } from 'lucide-vue-next'
 import { usePendukungProducts } from '~/composables/usePendukungProducts'
+import { useI18n } from '~/composables/useI18n'
+
+const { locale } = useI18n()
+const isEn = computed(() => locale.value === 'en')
 
 const { solutionItems } = usePendukungProducts()
-const activeId = ref(solutionItems[0]?.id || 'biaya-pasang-atap-type-36')
+const activeId = ref(solutionItems.value?.[0]?.id || 'biaya-pasang-atap-type-36')
 
 let hoverTimer: ReturnType<typeof setTimeout> | null = null
 
@@ -49,7 +53,7 @@ const onKeydown = (e: KeyboardEvent, id: string) => {
       <div
         class="hidden lg:flex flex-row items-center justify-center gap-[16px] w-full min-h-[440px]"
         role="tablist"
-        aria-label="Studi kasus produk pendukung Kencana"
+        :aria-label="isEn ? 'Kencana supporting products case studies' : 'Studi kasus produk pendukung Kencana'"
       >
         <div
           v-for="item in solutionItems"
@@ -111,7 +115,7 @@ const onKeydown = (e: KeyboardEvent, id: string) => {
                   :to="item.href"
                   class="inline-flex items-center gap-2 bg-white text-slate-900 text-xs sm:text-sm font-bold px-5 py-2.5 rounded-full hover:bg-[#E31E24] hover:text-white transition-colors duration-300 shadow-md group"
                 >
-                  <span>Lihat Selengkapnya</span>
+                  <span>{{ isEn ? 'Learn More' : 'Lihat Selengkapnya' }}</span>
                   <ArrowRight class="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
                 </NuxtLink>
               </div>
@@ -161,7 +165,7 @@ const onKeydown = (e: KeyboardEvent, id: string) => {
               :to="item.href"
               class="inline-flex items-center gap-2 bg-white text-slate-900 text-xs font-bold px-4 py-2 rounded-full hover:bg-[#E31E24] hover:text-white transition-colors duration-300 self-start"
             >
-              <span>Lihat Selengkapnya</span>
+              <span>{{ isEn ? 'Learn More' : 'Lihat Selengkapnya' }}</span>
               <ArrowRight class="w-3.5 h-3.5" />
             </NuxtLink>
           </div>
@@ -176,4 +180,3 @@ const onKeydown = (e: KeyboardEvent, id: string) => {
   writing-mode: vertical-rl;
 }
 </style>
-

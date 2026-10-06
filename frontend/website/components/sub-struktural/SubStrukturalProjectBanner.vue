@@ -1,4 +1,8 @@
 <script setup lang="ts">
+import { useI18n } from '~/composables/useI18n'
+
+const { locale } = useI18n()
+
 defineProps<{
   banner: {
     title?: string
@@ -22,7 +26,7 @@ defineProps<{
 
         <!-- Centered Title matching Image 2 -->
         <h2 class="relative z-10 text-2xl sm:text-3xl md:text-4xl lg:text-[40px] font-bold text-white tracking-tight drop-shadow-md text-center px-4">
-          Refrensi Proyek
+          {{ locale === 'en' ? 'Project References' : 'Referensi Proyek' }}
         </h2>
       </div>
     </div>

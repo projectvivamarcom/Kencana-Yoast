@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, onMounted, nextTick } from 'vue'
+import { ref, computed, onMounted, nextTick } from 'vue'
 import { Download, FileText } from 'lucide-vue-next'
 import { useI18n } from '~/composables/useI18n'
 
@@ -10,14 +10,20 @@ definePageMeta({
 })
 
 useHead({
-  title: 'Profil Perusahaan | PT Kencana Maju Bersama - Ahlinya Baja Ringan',
+  title: computed(() => locale.value === 'en'
+    ? 'Company Profile | PT Kencana Maju Bersama - Lightweight Steel Expert'
+    : 'Profil Perusahaan | PT Kencana Maju Bersama - Ahlinya Baja Ringan'
+  ),
   meta: [
     {
       name: 'description',
-      content: 'PT Kencana Maju Bersama adalah distributor produk-produk bahan bangunan terutama baja ringan berkualitas merek KENCANA berstandar SNI di Indonesia.'
+      content: computed(() => locale.value === 'en'
+        ? 'PT Kencana Maju Bersama is the distributor of SNI-certified premium lightweight steel building materials under the KENCANA brand in Indonesia.'
+        : 'PT Kencana Maju Bersama adalah distributor produk-produk bahan bangunan terutama baja ringan berkualitas merek KENCANA berstandar SNI di Indonesia.'
+      )
     },
-    { property: 'og:title', content: 'Profil Perusahaan | PT Kencana Maju Bersama' },
-    { property: 'og:description', content: 'Distributor bahan bangunan baja ringan terpercaya di Indonesia dengan jaringan cabang luas.' },
+    { property: 'og:title', content: computed(() => locale.value === 'en' ? 'Company Profile | PT Kencana Maju Bersama' : 'Profil Perusahaan | PT Kencana Maju Bersama') },
+    { property: 'og:description', content: computed(() => locale.value === 'en' ? 'Trusted lightweight steel distributor in Indonesia with an extensive branch network.' : 'Distributor bahan bangunan baja ringan terpercaya di Indonesia dengan jaringan cabang luas.') },
     { property: 'og:image', content: '/assets/img/Group-48096996.png' }
   ],
   script: [
@@ -129,72 +135,81 @@ onMounted(() => {
 })
 
 useSeoMeta({
-  title: 'Profil Perusahaan | PT Kencana Maju Bersama - Ahlinya Baja Ringan',
-  ogTitle: 'PT Kencana Maju Bersama | Profil Perusahaan',
-  ogDescription: 'Perusahaan distributor bahan bangunan baja ringan terpercaya dengan merek KENCANA Ahlinya Baja Ringan, TIDAK TIPU-TIPU.',
+  title: computed(() => locale.value === 'en'
+    ? 'Company Profile | PT Kencana Maju Bersama - Lightweight Steel Expert'
+    : 'Profil Perusahaan | PT Kencana Maju Bersama - Ahlinya Baja Ringan'
+  ),
+  ogTitle: computed(() => locale.value === 'en'
+    ? 'PT Kencana Maju Bersama | Company Profile'
+    : 'PT Kencana Maju Bersama | Profil Perusahaan'
+  ),
+  ogDescription: computed(() => locale.value === 'en'
+    ? 'Trusted building material distributor of genuine KENCANA lightweight steel with verified quality.'
+    : 'Perusahaan distributor bahan bangunan baja ringan terpercaya dengan merek KENCANA Ahlinya Baja Ringan, TIDAK TIPU-TIPU.'
+  ),
   ogImage: '/assets/img/Group-48096996.png'
 })
 
-const misiList = [
+const misiList = computed(() => [
   {
-    text: 'Mendistribusikan produk secara merata di seluruh wilayah Indonesia',
+    text: t('company.mission_1'),
     icon: '/assets/img/misi4.png'
   },
   {
-    text: 'Mendistribusikan produk bahan bangunan berkualitas',
+    text: t('company.mission_2'),
     icon: '/assets/img/misi2.png'
   },
   {
-    text: 'Menjaga kontinuitas pasokan',
+    text: t('company.mission_3'),
     icon: '/assets/img/misi3.png'
   },
   {
-    text: 'Menjaga kepuasan pelanggan',
+    text: t('company.mission_4'),
     icon: '/assets/img/misi1.png'
   }
-]
+])
 
-const nilaiPerusahaan = [
+const nilaiPerusahaan = computed(() => [
   {
-    judul: 'INTEGRITAS',
+    judul: t('company.val_integrity'),
     img: '/assets/img/nilai1.png',
   },
   {
-    judul: 'KUALITAS',
+    judul: t('company.val_quality'),
     img: '/assets/img/nilai2.png',
   },
   {
-    judul: 'HARMONI',
+    judul: t('company.val_harmony'),
     img: '/assets/img/nilai3.png',
   },
   {
-    judul: 'DINAMIS',
+    judul: t('company.val_dynamic'),
     img: '/assets/img/nilai4.png',
   },
   {
-    judul: 'INOVATIF',
+    judul: t('company.val_innovative'),
     img: '/assets/img/nilai5.png',
   }
-]
+])
 
-const keunggulanPillars = [
+const keunggulanPillars = computed(() => [
   {
-    title: 'STANDARISASI SNI',
-    desc: 'Semua produk KENCANA telah lulus uji dan bersertifikasi SNI Profil Rangka Baja Ringan No. 8399:2017 serta SNI BJLAS No. 4096:2007/2019 demi keselamatan bangunan Anda.'
+    title: t('company.pillar_sni_title'),
+    desc: t('company.pillar_sni_desc')
   },
   {
-    title: 'KOMITMEN TKDN',
-    desc: 'Tingkat Komponen Dalam Negeri (TKDN) tinggi membuktikan dedikasi penuh KENCANA dalam memajukan industri manufaktur baja ringan serta perekonomian nasional.'
+    title: t('company.pillar_tkdn_title'),
+    desc: t('company.pillar_tkdn_desc')
   },
   {
-    title: 'SOFTWARE MAXICAD',
-    desc: 'Sistem software MaxiCAD dirancang khusus untuk perhitungan kuda-kuda baja ringan KENCANA secara presisi, akurat, hemat waktu, dan terjamin keamanannya.'
+    title: t('company.pillar_maxicad_title'),
+    desc: t('company.pillar_maxicad_desc')
   },
   {
-    title: 'GARANSI HINGGA 20 TAHUN',
-    desc: 'KENCANA memberikan jaminan perlindungan garansi resmi hingga 20 tahun terhadap ketahanan karat dan integritas struktural produk untuk ketenangan jangka panjang.'
+    title: t('company.pillar_warranty_title'),
+    desc: t('company.pillar_warranty_desc')
   }
-]
+])
 </script>
 <style scoped>
 .fan-blade {
@@ -288,12 +303,10 @@ const keunggulanPillars = [
       <!-- Description + Download & View PDF Buttons -->
       <div class="md:col-span-8 lg:col-span-5 space-y-4 text-sm sm:text-[15px] text-[#1A1A1A]/85 leading-relaxed">
         <p class="text-justify leading-relaxed">
-          <strong class="font-bold text-[#1A1A1A]">KENCANA</strong> tumbuh sebagai brand baja ringan yang menghadirkan solusi material konstruksi berkualitas untuk berbagai kebutuhan pembangunan di Indonesia.
-          Dengan produk berstandar SNI dan ber-TKDN, <strong class="font-bold text-[#1A1A1A]">KENCANA</strong> terus menjaga kualitas melalui proses produksi, dukungan material, hingga jaringan distribusi yang terintegrasi.
+          {{ t('company.history_desc_1') }}
         </p>
         <p class="text-justify leading-relaxed">
-          Sunrise Steel turut menemani perjalanan <strong class="font-bold text-[#1A1A1A]">KENCANA</strong> sebagai penyedia material baja yang menjadi bagian dari rantai pasok untuk mendukung konsistensi kualitas
-          produk. Dukungan ini memperkuat komitmen <strong class="font-bold text-[#1A1A1A]">KENCANA</strong> dalam menghadirkan produk baja ringan yang berkualitas, mudah dijangkau, dan relevan bagi kebutuhan konstruksi masa kini.
+          {{ t('company.history_desc_2') }}
         </p>
       </div>
 
@@ -399,7 +412,7 @@ const keunggulanPillars = [
     <div class="mb-10 sm:mb-12 md:mb-16">
       <span class="block w-10 h-[3px] bg-[#363636] mb-6"></span>
       <h2 class="text-2xl xs:text-3xl sm:text-4xl lg:text-5xl font-extrabold text-black leading-[1.25] sm:leading-[1.3] tracking-normal">
-        Nilai - nilai<br />Perusahaan
+        {{ locale === 'en' ? 'Company' : 'Nilai - nilai' }}<br />{{ locale === 'en' ? 'Core Values' : 'Perusahaan' }}
       </h2>
     </div>
 
@@ -440,14 +453,14 @@ const keunggulanPillars = [
     <div class="mb-6 sm:mb-8">
       <span class="block w-10 h-[3px] bg-[#363636] mb-4"></span>
       <h3 class="text-xl xs:text-2xl sm:text-3xl font-extrabold text-black leading-snug sm:leading-normal tracking-normal">
-        Keunggulan<br />Produk
+        {{ locale === 'en' ? 'Product' : 'Keunggulan' }}<br />{{ locale === 'en' ? 'Advantages' : 'Produk' }}
       </h3>
     </div>
 
     <!-- Center Big Heading with normal letter spacing -->
     <div class="text-center my-8 sm:my-10 md:my-14">
       <h2 class="text-2xl xs:text-3xl sm:text-4xl lg:text-5xl font-black text-black tracking-normal uppercase leading-normal">
-        KEUNGGULAN PRODUK
+        {{ t('company.advantages_title') }}
       </h2>
     </div>
 
@@ -561,10 +574,10 @@ const keunggulanPillars = [
         <div class="flex flex-col items-center text-center space-y-4">
           <div>
             <h3 class="text-xl xs:text-2xl sm:text-3xl font-extrabold text-white tracking-widest uppercase">
-              SERTIFIKAT
+              {{ t('company.cert_title') }}
             </h3>
             <p class="text-xs sm:text-sm font-semibold text-white/90 uppercase tracking-wider mt-1">
-              STANDAR NASIONAL INDONESIA
+              {{ t('company.cert_sni_sub') }}
             </p>
           </div>
 
@@ -572,7 +585,7 @@ const keunggulanPillars = [
           <div class="w-full max-w-[280px] sm:max-w-[340px] transition-transform duration-300 hover:scale-[1.02]">
             <img
               src="/assets/img/sertif1.webp"
-              alt="Sertifikat Standar Nasional Indonesia Kencana"
+              :alt="locale === 'en' ? 'Indonesian National Standard Certificate Kencana' : 'Sertifikat Standar Nasional Indonesia Kencana'"
               class="w-full h-auto object-contain mx-auto drop-shadow-2xl"
               loading="lazy"
             />
@@ -587,12 +600,12 @@ const keunggulanPillars = [
               class="inline-flex items-center justify-center gap-2 bg-[#E32828] hover:bg-white hover:text-[#E32828] text-white border-2 border-white font-extrabold text-xs sm:text-sm px-8 py-3 sm:py-2.5 min-h-[44px] rounded-full transition-all duration-200 shadow-lg active:scale-95 w-full xs:w-auto"
             >
               <Download class="w-4 h-4" />
-              <span>DOWNLOAD</span>
+              <span>{{ t('company.download_btn') }}</span>
             </a>
           </div>
 
           <p class="text-white/90 text-xs sm:text-[13px] max-w-xs leading-relaxed">
-            <strong class="font-bold">KENCANA</strong> telah memperoleh sertifikat SNI dari Badan Sertifikat SNI.
+            {{ t('company.cert_sni_desc') }}
           </p>
         </div>
 
@@ -600,10 +613,10 @@ const keunggulanPillars = [
         <div class="flex flex-col items-center text-center space-y-4">
           <div>
             <h3 class="text-xl xs:text-2xl sm:text-3xl font-extrabold text-white tracking-widest uppercase">
-              SERTIFIKAT
+              {{ t('company.cert_title') }}
             </h3>
             <p class="text-xs sm:text-sm font-semibold text-white/90 uppercase tracking-wider mt-1">
-              STANDAR MUTU ISO
+              {{ t('company.cert_iso_sub') }}
             </p>
           </div>
 
@@ -611,7 +624,7 @@ const keunggulanPillars = [
           <div class="w-full max-w-[280px] sm:max-w-[340px] transition-transform duration-300 hover:scale-[1.02]">
             <img
               src="/assets/img/sertif2.webp"
-              alt="Sertifikat ISO 9001:2015 LRQA Kencana"
+              :alt="locale === 'en' ? 'ISO 9001:2015 LRQA Certificate Kencana' : 'Sertifikat ISO 9001:2015 LRQA Kencana'"
               class="w-full h-auto object-contain mx-auto drop-shadow-2xl"
               loading="lazy"
             />
@@ -626,12 +639,12 @@ const keunggulanPillars = [
               class="inline-flex items-center justify-center gap-2 bg-[#E32828] hover:bg-white hover:text-[#E32828] text-white border-2 border-white font-extrabold text-xs sm:text-sm px-8 py-3 sm:py-2.5 min-h-[44px] rounded-full transition-all duration-200 shadow-lg active:scale-95 w-full xs:w-auto"
             >
               <Download class="w-4 h-4" />
-              <span>DOWNLOAD</span>
+              <span>{{ t('company.download_btn') }}</span>
             </a>
           </div>
 
           <p class="text-white/90 text-xs sm:text-[13px] max-w-xs leading-relaxed">
-            PT Kepuh Kencana Arum memberikan jaminan mutu produk melalui standar mutu internasional ISO.
+            {{ t('company.cert_iso_desc') }}
           </p>
         </div>
 
@@ -644,7 +657,7 @@ const keunggulanPillars = [
     <section class="w-full bg-[#C90000] overflow-hidden leading-none block m-0 p-0">
       <img
         src="/assets/img/prefoot.png"
-        alt="Membangun Negeri Bersama KENCANA"
+        :alt="locale === 'en' ? 'Building the Nation Together with KENCANA' : 'Membangun Negeri Bersama KENCANA'"
         class="w-full h-auto object-cover block m-0 p-0"
         loading="lazy"
       />

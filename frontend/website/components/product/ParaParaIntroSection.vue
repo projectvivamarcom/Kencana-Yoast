@@ -1,4 +1,7 @@
 <script setup lang="ts">
+import { computed } from 'vue'
+import { useI18n } from '~/composables/useI18n'
+
 export interface ParaParaShowcaseItem {
   id: string
   badge: string
@@ -7,6 +10,9 @@ export interface ParaParaShowcaseItem {
   image: string
   imageAlt: string
 }
+
+const { locale } = useI18n()
+const isEn = computed(() => locale.value === 'en')
 
 defineProps<{
   badge?: string
@@ -39,7 +45,7 @@ defineProps<{
         </div>
 
         <h2 class="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-900 tracking-tight leading-snug">
-          {{ heading || 'Inovasi Plafon Kisi-Kisi Baja Ringan untuk Estetika Arsitektur Modern' }}
+          {{ heading || (isEn ? 'Lightweight Steel Louver Ceiling Innovation for Modern Architecture Aesthetics' : 'Inovasi Plafon Kisi-Kisi Baja Ringan untuk Estetika Arsitektur Modern') }}
         </h2>
 
         <p class="text-xs sm:text-sm md:text-base text-slate-600 leading-relaxed font-normal max-w-2xl mx-auto">
@@ -58,11 +64,11 @@ defineProps<{
           </span>
           <span class="inline-flex items-center gap-1.5 bg-slate-50 border border-slate-200/80 px-3 py-1 rounded-lg">
             <span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>
-            100% Anti Rayap &amp; Tahan Karat
+            {{ isEn ? '100% Termite & Rust Proof' : '100% Anti Rayap & Tahan Karat' }}
           </span>
           <span class="inline-flex items-center gap-1.5 bg-slate-50 border border-slate-200/80 px-3 py-1 rounded-lg">
             <span class="w-1.5 h-1.5 rounded-full bg-blue-600"></span>
-            Sistem Kuncian Interlock
+            {{ isEn ? 'Interlock Locking System' : 'Sistem Kuncian Interlock' }}
           </span>
         </div>
       </div>
@@ -74,10 +80,10 @@ defineProps<{
         <!-- Section Header -->
         <div class="text-center max-w-xl mx-auto mb-8 sm:mb-12">
           <span class="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-slate-500 block mb-1">
-            Teknologi &amp; Anatomi Produk
+            {{ isEn ? 'Product Anatomy & Technology' : 'Teknologi & Anatomi Produk' }}
           </span>
           <h3 class="text-lg sm:text-xl md:text-2xl font-extrabold text-slate-900 tracking-tight">
-            Keunggulan Struktur &amp; Desain Para-Para KENCANA
+            {{ isEn ? 'KENCANA Para-Para Structural & Design Advantages' : 'Keunggulan Struktur & Desain Para-Para KENCANA' }}
           </h3>
         </div>
 

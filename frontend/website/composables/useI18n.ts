@@ -34,6 +34,8 @@ function getNestedValue(obj: any, path: string): any {
   return current
 }
 
+let clientSyncDone = false
+
 export const useI18n = () => {
   const cookie = useCookie<Locale>('kencana_locale', {
     default: () => 'id',
@@ -46,8 +48,9 @@ export const useI18n = () => {
     return val === 'en' ? 'en' : 'id'
   })
 
-  // Synchronize with localStorage on client
-  if (import.meta.client) {
+  // Synchronize with localStorage once on client
+  if (import.meta.client && !clientSyncDone) {
+    clientSyncDone = true
     try {
       const stored = localStorage.getItem('kencana_locale') as Locale | null
       if (stored && (stored === 'id' || stored === 'en')) {

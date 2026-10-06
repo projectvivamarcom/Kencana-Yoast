@@ -3,6 +3,7 @@ import StrukturalCategoryGrid from '~/components/produk-struktural/StrukturalCat
 import StrukturalProjectBanner from '~/components/produk-struktural/StrukturalProjectBanner.vue'
 import StrukturalExpandingCards from '~/components/produk-struktural/StrukturalExpandingCards.vue'
 import { useStrukturalProducts } from '~/composables/useStrukturalProducts'
+import { useI18n } from '~/composables/useI18n'
 
 definePageMeta({
   alias: [
@@ -12,21 +13,22 @@ definePageMeta({
   ]
 })
 
+const { locale } = useI18n()
 const { seoData } = useStrukturalProducts()
 
 useHead({
-  title: seoData.title,
+  title: () => seoData.value.title,
 })
 
 useSeoMeta({
-  title: seoData.title,
-  description: seoData.description,
-  ogTitle: 'Produk Struktural - Kencana Ahlinya Baja Ringan',
-  ogDescription: seoData.description,
-  ogImage: seoData.ogImage,
+  title: () => seoData.value.title,
+  description: () => seoData.value.description,
+  ogTitle: () => seoData.value.title,
+  ogDescription: () => seoData.value.description,
+  ogImage: () => seoData.value.ogImage,
   ogType: 'article',
   ogSiteName: 'Kencana Ahlinya Baja Ringan',
-  ogLocale: 'id_ID',
+  ogLocale: () => locale.value === 'en' ? 'en_US' : 'id_ID',
   twitterCard: 'summary_large_image'
 })
 </script>
@@ -46,11 +48,10 @@ useSeoMeta({
     <section class="w-full bg-[#C90000] overflow-hidden leading-none block">
       <img
         src="/assets/img/prefoot.png"
-        alt="Membangun Negeri Bersama KENCANA"
+        :alt="locale === 'en' ? 'Building the Nation Together with KENCANA' : 'Membangun Negeri Bersama KENCANA'"
         class="w-full h-auto object-cover block"
         loading="lazy"
       />
     </section>
   </div>
 </template>
-

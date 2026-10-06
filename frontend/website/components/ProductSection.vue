@@ -25,116 +25,119 @@ const categories = computed(() => [
 
 const selectedCategory = ref('all')
 
-const products: FeaturedProduct[] = [
-  {
-    id: '1',
-    title: 'Pintu',
-    subtitle: 'Ruangan',
-    image: '/assets/img/pintu-ruangan-hd.png',
-    link: '/detail-produk-dekoratif-pintu-ruangan/',
-    category: 'dekoratif',
-    imageClass: 'max-h-[82%] max-w-[65%]'
-  },
-  {
-    id: '2',
-    title: 'Pintu',
-    subtitle: 'Kamar Mandi',
-    image: '/assets/img/pintu-kamar-mandi-hd.png',
-    link: '/produk-sub-page-dekoratif-pintu-km/',
-    category: 'dekoratif',
-    imageClass: 'max-h-[82%] max-w-[65%]'
-  },
-  {
-    id: '3',
-    title: 'Ceiling',
-    subtitle: 'Dekoratif 3D',
-    image: '/assets/img/home/ceiling.png',
-    link: '/produk-sub-page-dekoratif-ceilling',
-    category: 'dekoratif',
-    imageClass: 'max-h-[80%] max-w-[70%]'
-  },
-  {
-    id: '4',
-    title: 'Atap',
-    subtitle: 'uPVC Kencana',
-    image: '/assets/img/home/upvc-clean.png',
-    link: '/detail-produk-roofingwailing-atap-upvc',
-    category: 'roofing-walling',
-    imageClass: 'w-[90%] sm:w-[94%] max-h-[75%]'
-  },
-  {
-    id: '5',
-    title: 'Atap',
-    subtitle: 'Baja Ringan Spandek',
-    image: '/assets/img/home/atap.png',
-    link: '/produk-roofing-wailling-atap',
-    category: 'roofing-walling',
-    imageClass: 'max-h-[84%] max-w-[80%]'
-  },
-  {
-    id: '6',
-    title: 'Genteng',
-    subtitle: 'Metal Pasir & Polos',
-    image: '/assets/img/home/genteng-clean.png',
-    link: '/products?cat=genteng',
-    category: 'roofing-walling',
-    imageClass: 'w-[88%] sm:w-[92%] max-h-[75%]'
-  },
-  {
-    id: '7',
-    title: 'Rangka Atap',
-    subtitle: 'Truss Baja Ringan SNI',
-    image: '/assets/img/home/rangkaatap-clean.png',
-    link: '/produk-struktural-2',
-    category: 'struktural',
-    imageClass: 'max-h-[80%] max-w-[82%]'
-  },
-  {
-    id: '8',
-    title: 'Rangka',
-    subtitle: 'Plafon & Partisi',
-    image: '/assets/img/home/rangka-clean.png',
-    link: '/products?cat=rangka-plafon',
-    category: 'struktural',
-    imageClass: 'max-h-[82%] max-w-[80%]'
-  },
-  {
-    id: '9',
-    title: 'Struktural',
-    subtitle: 'Decking / Floordeck',
-    image: '/assets/img/home/decking-clean.png',
-    link: '/products?cat=struktural-decking',
-    category: 'struktural',
-    imageClass: 'w-[88%] sm:w-[92%] max-h-[75%]'
-  },
-  {
-    id: '10',
-    title: 'Baja Berat',
-    subtitle: 'Kanalum High-Tensile',
-    image: '/assets/img/home/bajaberat-clean.png',
-    link: '/detail-produk-struktural-baja-berat-kanalum',
-    category: 'struktural',
-    imageClass: 'w-[88%] sm:w-[92%] max-h-[75%]'
-  },
-  {
-    id: '11',
-    title: 'Produk',
-    subtitle: 'Pendukung & Insulasi',
-    image: '/assets/img/home/pendukung-clean.png',
-    link: '/products?cat=insulasi',
-    category: 'pendukung',
-    imageClass: 'max-h-[82%] max-w-[80%]'
-  }
-]
+const products = computed<FeaturedProduct[]>(() => {
+  const isEn = locale.value === 'en'
+  return [
+    {
+      id: '1',
+      title: isEn ? 'Door' : 'Pintu',
+      subtitle: isEn ? 'Room Interior' : 'Ruangan',
+      image: '/assets/img/pintu-ruangan-hd.png',
+      link: '/detail-produk-dekoratif-pintu-ruangan/',
+      category: 'dekoratif',
+      imageClass: 'max-h-[82%] max-w-[65%]'
+    },
+    {
+      id: '2',
+      title: isEn ? 'Door' : 'Pintu',
+      subtitle: isEn ? 'Bathroom' : 'Kamar Mandi',
+      image: '/assets/img/pintu-kamar-mandi-hd.png',
+      link: '/produk-sub-page-dekoratif-pintu-km/',
+      category: 'dekoratif',
+      imageClass: 'max-h-[82%] max-w-[65%]'
+    },
+    {
+      id: '3',
+      title: 'Ceiling',
+      subtitle: isEn ? 'Decorative 3D' : 'Dekoratif 3D',
+      image: '/assets/img/home/ceiling.png',
+      link: '/produk-sub-page-dekoratif-ceilling',
+      category: 'dekoratif',
+      imageClass: 'max-h-[80%] max-w-[70%]'
+    },
+    {
+      id: '4',
+      title: isEn ? 'Roofing' : 'Atap',
+      subtitle: isEn ? 'uPVC Kencana' : 'uPVC Kencana',
+      image: '/assets/img/home/upvc-clean.png',
+      link: '/detail-produk-roofingwailing-atap-upvc',
+      category: 'roofing-walling',
+      imageClass: 'w-[90%] sm:w-[94%] max-h-[75%]'
+    },
+    {
+      id: '5',
+      title: isEn ? 'Roofing' : 'Atap',
+      subtitle: isEn ? 'Spandek Steel' : 'Baja Ringan Spandek',
+      image: '/assets/img/home/atap.png',
+      link: '/produk-roofing-wailling-atap',
+      category: 'roofing-walling',
+      imageClass: 'max-h-[84%] max-w-[80%]'
+    },
+    {
+      id: '6',
+      title: isEn ? 'Metal Tile' : 'Genteng',
+      subtitle: isEn ? 'Granule & Color' : 'Metal Pasir & Polos',
+      image: '/assets/img/home/genteng-clean.png',
+      link: '/products?cat=genteng',
+      category: 'roofing-walling',
+      imageClass: 'w-[88%] sm:w-[92%] max-h-[75%]'
+    },
+    {
+      id: '7',
+      title: isEn ? 'Roof Truss' : 'Rangka Atap',
+      subtitle: isEn ? 'SNI Lightweight Steel' : 'Truss Baja Ringan SNI',
+      image: '/assets/img/home/rangkaatap-clean.png',
+      link: '/produk-struktural-2',
+      category: 'struktural',
+      imageClass: 'max-h-[80%] max-w-[82%]'
+    },
+    {
+      id: '8',
+      title: isEn ? 'Frame' : 'Rangka',
+      subtitle: isEn ? 'Ceiling & Partition' : 'Plafon & Partisi',
+      image: '/assets/img/home/rangka-clean.png',
+      link: '/products?cat=rangka-plafon',
+      category: 'struktural',
+      imageClass: 'max-h-[82%] max-w-[80%]'
+    },
+    {
+      id: '9',
+      title: isEn ? 'Structural' : 'Struktural',
+      subtitle: isEn ? 'Decking / Floordeck' : 'Decking / Floordeck',
+      image: '/assets/img/home/decking-clean.png',
+      link: '/products?cat=struktural-decking',
+      category: 'struktural',
+      imageClass: 'w-[88%] sm:w-[92%] max-h-[75%]'
+    },
+    {
+      id: '10',
+      title: isEn ? 'Heavy Steel' : 'Baja Berat',
+      subtitle: isEn ? 'Kanalum High-Tensile' : 'Kanalum High-Tensile',
+      image: '/assets/img/home/bajaberat-clean.png',
+      link: '/detail-produk-struktural-baja-berat-kanalum',
+      category: 'struktural',
+      imageClass: 'w-[88%] sm:w-[92%] max-h-[75%]'
+    },
+    {
+      id: '11',
+      title: isEn ? 'Supporting' : 'Produk',
+      subtitle: isEn ? 'Accessories & Insulation' : 'Pendukung & Insulasi',
+      image: '/assets/img/home/pendukung-clean.png',
+      link: '/products?cat=insulasi',
+      category: 'pendukung',
+      imageClass: 'max-h-[82%] max-w-[80%]'
+    }
+  ]
+})
 
 const filteredProducts = computed(() => {
-  if (selectedCategory.value === 'all') return products
-  return products.filter(p => p.category === selectedCategory.value)
+  if (selectedCategory.value === 'all') return products.value
+  return products.value.filter(p => p.category === selectedCategory.value)
 })
 
 const getCategoryCount = (catId: string) => {
-  if (catId === 'all') return products.length
-  return products.filter(p => p.category === catId).length
+  if (catId === 'all') return products.value.length
+  return products.value.filter(p => p.category === catId).length
 }
 </script>
 

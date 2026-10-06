@@ -1,6 +1,8 @@
 <script setup lang="ts">
+import { computed } from 'vue'
 import SubStrukturalPage from '~/components/sub-struktural/SubStrukturalPage.vue'
 import { useSubStrukturalProducts } from '~/composables/useSubStrukturalProducts'
+import { useI18n } from '~/composables/useI18n'
 
 definePageMeta({
   alias: [
@@ -8,22 +10,23 @@ definePageMeta({
   ]
 })
 
+const { locale } = useI18n()
 const { getCategoryById } = useSubStrukturalProducts()
-const cat = getCategoryById('rangka-partisi')!
+const cat = computed(() => getCategoryById('rangka-partisi')!)
 
 useHead({
-  title: `${cat.title} - Kencana Ahlinya Baja Ringan`,
+  title: () => `${cat.value?.title || 'Rangka Partisi'} - Kencana Ahlinya Baja Ringan`,
 })
 
 useSeoMeta({
-  title: `${cat.title} - Kencana Ahlinya Baja Ringan`,
-  description: cat.description,
-  ogTitle: `${cat.title} - Kencana Ahlinya Baja Ringan`,
-  ogDescription: cat.description,
+  title: () => `${cat.value?.title || 'Rangka Partisi'} - Kencana Ahlinya Baja Ringan`,
+  description: () => cat.value?.description || '',
+  ogTitle: () => `${cat.value?.title || 'Rangka Partisi'} - Kencana Ahlinya Baja Ringan`,
+  ogDescription: () => cat.value?.description || '',
   ogImage: '/assets/struktural/prod-sub-metal-stud.webp',
   ogType: 'article',
   ogSiteName: 'Kencana Ahlinya Baja Ringan',
-  ogLocale: 'id_ID',
+  ogLocale: () => locale.value === 'en' ? 'en_US' : 'id_ID',
   twitterCard: 'summary_large_image'
 })
 </script>
@@ -31,4 +34,3 @@ useSeoMeta({
 <template>
   <SubStrukturalPage category-id="rangka-partisi" />
 </template>
-

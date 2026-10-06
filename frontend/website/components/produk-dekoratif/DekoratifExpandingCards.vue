@@ -1,7 +1,11 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { ref, computed } from 'vue'
 import { Map, Warehouse, DoorClosed, AlignJustify, ArrowRight } from 'lucide-vue-next'
 import { useDekoratifProducts } from '~/composables/useDekoratifProducts'
+import { useI18n } from '~/composables/useI18n'
+
+const { locale } = useI18n()
+const isEn = computed(() => locale.value === 'en')
 
 const { projectItems } = useDekoratifProducts()
 const activeId = ref('ceiling')
@@ -39,7 +43,7 @@ const onKeydown = (e: KeyboardEvent, id: string) => {
       <!-- Section Header -->
       <div class="mb-8 sm:mb-10 max-w-2xl">
         <span class="inline-block text-red-600 text-xs sm:text-sm font-semibold tracking-[0.15em] uppercase mb-2">
-          Area Aplikasi
+          {{ isEn ? 'Application Area' : 'Area Aplikasi' }}
         </span>
         <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight mb-3">
         </h2>
@@ -51,7 +55,7 @@ const onKeydown = (e: KeyboardEvent, id: string) => {
       <div
         class="hidden lg:flex flex-row items-center justify-center gap-[19px] w-full min-h-[441px]"
         role="tablist"
-        aria-label="Area aplikasi produk"
+        :aria-label="isEn ? 'Product application area' : 'Area aplikasi produk'"
       >
         <div
           v-for="item in projectItems"
@@ -106,7 +110,7 @@ const onKeydown = (e: KeyboardEvent, id: string) => {
               :to="item.href"
               class="inline-flex items-center gap-1.5 px-5 py-2 rounded-full bg-[#BC0000] hover:bg-red-700 text-white text-xs font-semibold shadow-lg hover:shadow-red-600/30 transition-all duration-300 transform hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60"
             >
-              <span>Lihat Selengkapnya</span>
+              <span>{{ isEn ? 'Learn More' : 'Lihat Selengkapnya' }}</span>
               <ArrowRight class="w-3.5 h-3.5" />
             </NuxtLink>
           </div>
@@ -173,7 +177,7 @@ const onKeydown = (e: KeyboardEvent, id: string) => {
               </div>
 
               <span class="text-xs text-white/60 font-medium">
-                {{ activeId === item.id ? 'Buka' : 'Detail' }}
+                {{ activeId === item.id ? (isEn ? 'Open' : 'Buka') : (isEn ? 'Detail' : 'Detail') }}
               </span>
             </div>
 
@@ -186,7 +190,7 @@ const onKeydown = (e: KeyboardEvent, id: string) => {
                 :to="item.href"
                 class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#BC0000] text-white text-xs font-semibold shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60"
               >
-                <span>Lihat Selengkapnya</span>
+                <span>{{ isEn ? 'Learn More' : 'Lihat Selengkapnya' }}</span>
                 <ArrowRight class="w-3.5 h-3.5" />
               </NuxtLink>
             </div>
@@ -214,7 +218,6 @@ const onKeydown = (e: KeyboardEvent, id: string) => {
   }
   to {
     opacity: 1;
-    transform: translateY(0);
   }
 }
 

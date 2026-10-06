@@ -28,7 +28,8 @@ import {
 import { useCareers } from '~/composables/useCareers'
 import { useI18n } from '~/composables/useI18n'
 
-const { t } = useI18n()
+const { t, locale } = useI18n()
+const isEn = computed(() => locale.value === 'en')
 const { jobs, fetchLiveJobs } = useCareers()
 
 // Filter and Search State
@@ -172,107 +173,143 @@ const runCounterAnimation = () => {
 }
 
 // Alternating Central Timeline Data (Faithful to Kencana career pipeline with professional enhancements)
-const recruitmentTimeline = [
+const recruitmentTimeline = computed(() => [
   {
     step: 1,
     stepNum: '01',
     side: 'left',
-    phase: 'Fase 01: Pendaftaran & Berkas',
-    title: 'Temukan peran yang cocok untuk Anda',
-    desc: 'Temukan posisi terbuka dan temukan yang Anda inginkan di situs web KENCANA daftar pekerjaan, atau media sosial.',
-    duration: 'Mandiri (10 - 15 Menit)',
-    tip: 'Pilih posisi dan cabang penempatan yang paling sesuai dengan domisili serta keahlian Anda.',
+    phase: isEn.value ? 'Phase 01: Application & Documents' : 'Fase 01: Pendaftaran & Berkas',
+    title: isEn.value ? 'Find the role that suits you' : 'Temukan peran yang cocok untuk Anda',
+    desc: isEn.value 
+      ? 'Explore open positions and find what matches your passion on KENCANA careers list or social media.'
+      : 'Temukan posisi terbuka dan temukan yang Anda inginkan di situs web KENCANA daftar pekerjaan, atau media sosial.',
+    duration: isEn.value ? 'Self-paced (10 - 15 Mins)' : 'Mandiri (10 - 15 Menit)',
+    tip: isEn.value
+      ? 'Choose the position and branch location that best matches your domicile and expertise.'
+      : 'Pilih posisi dan cabang penempatan yang paling sesuai dengan domisili serta keahlian Anda.',
     icon: Search
   },
   {
     step: 2,
     stepNum: '02',
     side: 'right',
-    phase: 'Fase 01: Pendaftaran & Berkas',
-    title: 'Kirim lamaran anda',
-    desc: 'Beberapa pertanyaan sederhana harus dijawab dan informasi kontak Anda diperlukan.',
-    duration: '1 - 2 Hari Verifikasi',
-    tip: 'Pastikan kontak WhatsApp dan email aktif untuk menerima panggilan berkas.',
+    phase: isEn.value ? 'Phase 01: Application & Documents' : 'Fase 01: Pendaftaran & Berkas',
+    title: isEn.value ? 'Submit your application' : 'Kirim lamaran anda',
+    desc: isEn.value
+      ? 'Answer simple screening questions and provide your updated contact information.'
+      : 'Beberapa pertanyaan sederhana harus dijawab dan informasi kontak Anda diperlukan.',
+    duration: isEn.value ? '1 - 2 Days Verification' : '1 - 2 Hari Verifikasi',
+    tip: isEn.value
+      ? 'Ensure WhatsApp and email contacts are active to receive document follow-up calls.'
+      : 'Pastikan kontak WhatsApp dan email aktif untuk menerima panggilan berkas.',
     icon: FileText
   },
   {
     step: 3,
     stepNum: '03',
     side: 'left',
-    phase: 'Fase 01: Pendaftaran & Berkas',
-    title: 'Terima undangan wawancara Anda',
-    desc: 'Kami meninjau semua lamaran dalam 3 hari kerja dan mengirimkan undangan kepada kandidat.',
-    duration: 'Maks. 3 Hari Kerja',
-    tip: 'Periksa folder Inbox dan Spam email secara berkala untuk info undangan resmi.',
+    phase: isEn.value ? 'Phase 01: Application & Documents' : 'Fase 01: Pendaftaran & Berkas',
+    title: isEn.value ? 'Receive interview invitation' : 'Terima undangan wawancara Anda',
+    desc: isEn.value
+      ? 'We review all applications within 3 business days and send invitations to qualified candidates.'
+      : 'Kami meninjau semua lamaran dalam 3 hari kerja dan mengirimkan undangan kepada kandidat.',
+    duration: isEn.value ? 'Max. 3 Business Days' : 'Maks. 3 Hari Kerja',
+    tip: isEn.value
+      ? 'Regularly check your Inbox and Spam folders for official invitation notices.'
+      : 'Periksa folder Inbox dan Spam email secara berkala untuk info undangan resmi.',
     icon: Mail
   },
   {
     step: 4,
     stepNum: '04',
     side: 'right',
-    phase: 'Fase 02: Evaluasi & Wawancara',
-    title: 'Pilih waktu wawancara',
-    desc: 'Anda akan berdiskusi dengan HR dan Supervisor Anda untuk membicarakan pekerjaan, kehidupan, dan lain-lain.',
-    duration: '1 Hari Konfirmasi',
-    tip: 'Konfirmasi jadwal sesegera mungkin paling lambat 1x24 jam setelah notifikasi diterima.',
+    phase: isEn.value ? 'Phase 02: Evaluation & Interview' : 'Fase 02: Evaluasi & Wawancara',
+    title: isEn.value ? 'Select interview schedule' : 'Pilih waktu wawancara',
+    desc: isEn.value
+      ? 'You will meet with HR and your Supervisor to discuss work culture, experience, and aspirations.'
+      : 'Anda akan berdiskusi dengan HR dan Supervisor Anda untuk membicarakan pekerjaan, kehidupan, dan lain-lain.',
+    duration: isEn.value ? '1 Day Confirmation' : '1 Hari Konfirmasi',
+    tip: isEn.value
+      ? 'Confirm your schedule as soon as possible, at most 24 hours after receiving notification.'
+      : 'Konfirmasi jadwal sesegera mungkin paling lambat 1x24 jam setelah notifikasi diterima.',
     icon: CalendarCheck
   },
   {
     step: 5,
     stepNum: '05',
     side: 'left',
-    phase: 'Fase 02: Evaluasi & Wawancara',
-    title: 'Wawancara HRD',
-    desc: 'Terkadang, kami meminta kandidat untuk berpartisipasi dalam beberapa tantangan teknis yang dirancang untuk menunjukkan kemahiran kandidat.',
-    duration: '45 - 60 Menit',
-    tip: 'Ceritakan pencapaian nyata dan bagaimana Anda mengatasi tantangan kerja terdahulu.',
+    phase: isEn.value ? 'Phase 02: Evaluation & Interview' : 'Fase 02: Evaluasi & Wawancara',
+    title: isEn.value ? 'HR Interview' : 'Wawancara HRD',
+    desc: isEn.value
+      ? 'We evaluate cultural fit, teamwork skills, and professional career goals.'
+      : 'Terkadang, kami meminta kandidat untuk berpartisipasi dalam beberapa tantangan teknis yang dirancang untuk menunjukkan kemahiran kandidat.',
+    duration: isEn.value ? '45 - 60 Minutes' : '45 - 60 Menit',
+    tip: isEn.value
+      ? 'Share concrete achievements and how you solved challenges in previous roles.'
+      : 'Ceritakan pencapaian nyata dan bagaimana Anda mengatasi tantangan kerja terdahulu.',
     icon: Users
   },
   {
     step: 6,
     stepNum: '06',
     side: 'right',
-    phase: 'Fase 02: Evaluasi & Wawancara',
-    title: 'Psikotes',
-    desc: 'Psikotes kerja merupakan salah satu tahapan krusial dalam proses rekrutmen untuk mengukur aspek psikologis, kepribadian, dan kemampuan kognitif calon karyawan.',
-    duration: '60 - 90 Menit',
-    tip: 'Istirahat cukup dan pastikan koneksi internet stabil jika tes online.',
+    phase: isEn.value ? 'Phase 02: Evaluation & Interview' : 'Fase 02: Evaluasi & Wawancara',
+    title: isEn.value ? 'Psychological Assessment' : 'Psikotes',
+    desc: isEn.value
+      ? 'Crucial assessment to measure psychological aspects, personality traits, and cognitive abilities.'
+      : 'Psikotes kerja merupakan salah satu tahapan krusial dalam proses rekrutmen untuk mengukur aspek psikologis, kepribadian, dan kemampuan kognitif calon karyawan.',
+    duration: isEn.value ? '60 - 90 Minutes' : '60 - 90 Menit',
+    tip: isEn.value
+      ? 'Get sufficient rest and ensure stable internet connectivity for online testing.'
+      : 'Istirahat cukup dan pastikan koneksi internet stabil jika tes online.',
     icon: BookOpen
   },
   {
     step: 7,
     stepNum: '07',
     side: 'left',
-    phase: 'Fase 02: Evaluasi & Wawancara',
-    title: 'Wawancara dengan user',
-    desc: 'Tahap penentu dalam rekrutmen di mana Anda akan berhadapan langsung dengan calon atasan atau kepala divisi.',
-    duration: '60 Menit',
-    tip: 'Pelajari keunggulan baja ringan SNI Kencana dan bawakan solusi konkret untuk cabang.',
+    phase: isEn.value ? 'Phase 02: Evaluation & Interview' : 'Fase 02: Evaluasi & Wawancara',
+    title: isEn.value ? 'User / Division Head Interview' : 'Wawancara dengan user',
+    desc: isEn.value
+      ? 'Decisive stage where you meet directly with your future manager or department head.'
+      : 'Tahap penentu dalam rekrutmen di mana Anda akan berhadapan langsung dengan calon atasan atau kepala divisi.',
+    duration: isEn.value ? '60 Minutes' : '60 Menit',
+    tip: isEn.value
+      ? 'Learn about KENCANA SNI lightweight steel strengths and present concrete operational solutions.'
+      : 'Pelajari keunggulan baja ringan SNI Kencana dan bawakan solusi konkret untuk cabang.',
     icon: UserCheck
   },
   {
     step: 8,
     stepNum: '08',
     side: 'right',
-    phase: 'Fase 03: Penawaran & Bergabung',
-    title: 'Negosiasi gaji',
-    desc: 'Negosiasi gaji adalah momen kritis yang memerlukan keseimbangan antara rasa percaya diri terhadap nilai profesional Anda dan riset pasar yang objektif.',
-    duration: '2 - 3 Hari Kerja',
-    tip: 'Tinjau butir offering letter, struktur gaji pokok, tunjangan BPJS, dan insentif KPI.',
+    phase: isEn.value ? 'Phase 03: Offering & Onboarding' : 'Fase 03: Penawaran & Bergabung',
+    title: isEn.value ? 'Salary Negotiation & Offering' : 'Negosiasi gaji',
+    desc: isEn.value
+      ? 'Balanced discussion aligning your professional value, market standards, and company benefits.'
+      : 'Negosiasi gaji adalah momen kritis yang memerlukan keseimbangan antara rasa percaya diri terhadap nilai profesional Anda dan riset pasar yang objektif.',
+    duration: isEn.value ? '2 - 3 Business Days' : '2 - 3 Hari Kerja',
+    tip: isEn.value
+      ? 'Review offering letter terms, base salary structure, BPJS healthcare, and KPI incentives.'
+      : 'Tinjau butir offering letter, struktur gaji pokok, tunjangan BPJS, dan insentif KPI.',
     icon: Coins
   },
   {
     step: 9,
     stepNum: '09',
     side: 'left',
-    phase: 'Fase 03: Penawaran & Bergabung',
-    title: 'Mulailah perjalanan',
-    desc: 'Selamat bergabung dan menyambut masa depan karir cemerlang Anda bersama keluarga besar KENCANA!',
-    duration: 'Hari Pertama Kerja',
-    tip: 'Bawa berkas administrasi asli dan ikuti program orientasi Kencana Academy.',
+    phase: isEn.value ? 'Phase 03: Offering & Onboarding' : 'Fase 03: Penawaran & Bergabung',
+    title: isEn.value ? 'Start your journey' : 'Mulailah perjalanan',
+    desc: isEn.value
+      ? 'Welcome to our growing team and congratulations on your bright future with KENCANA!'
+      : 'Selamat bergabung dan menyambut masa depan karir cemerlang Anda bersama keluarga besar KENCANA!',
+    duration: isEn.value ? 'First Day of Work' : 'Hari Pertama Kerja',
+    tip: isEn.value
+      ? 'Bring original administrative documents and attend Kencana Academy orientation.'
+      : 'Bawa berkas administrasi asli dan ikuti program orientasi Kencana Academy.',
     icon: Handshake
   }
-]
+])
 
 // Expandable Tips State
 const expandedTips = ref<number[]>([])
@@ -344,23 +381,23 @@ useSeoMeta({
           <!-- Corporate Badge -->
           <div class="inline-flex items-center space-x-2.5 px-3.5 sm:px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-[10px] sm:text-xs font-semibold tracking-wider text-red-300 uppercase shadow-inner">
             <span class="w-2 h-2 rounded-full bg-red-500 animate-pulse shrink-0"></span>
-            <span class="sm:hidden">Portal Karir KENCANA</span>
-            <span class="hidden sm:inline">Portal Karir & Talenta — PT Kencana Maju Bersama</span>
+            <span class="sm:hidden">{{ isEn ? 'KENCANA Career Portal' : 'Portal Karir KENCANA' }}</span>
+            <span class="hidden sm:inline">{{ isEn ? 'Career & Talent Portal — PT Kencana Maju Bersama' : 'Portal Karir & Talenta — PT Kencana Maju Bersama' }}</span>
           </div>
 
           <!-- Main Corporate Headline -->
           <div class="space-y-3 sm:space-y-2">
             <h1 class="text-[28px] sm:text-5xl lg:text-6xl font-normal text-white tracking-normal leading-[1.25]">
-              Membangun Masa Depan Gemilang Bersama <span class="font-normal text-white">KENCANA</span>
+              {{ isEn ? 'Building a Bright Future Together with' : 'Membangun Masa Depan Gemilang Bersama' }} <span class="font-normal text-white">KENCANA</span>
             </h1>
             <p class="text-base sm:text-xl lg:text-2xl font-light text-slate-200 leading-relaxed">
-              Tumbuh dan berkarya bersama pelopor industri baja ringan berstandar nasional di Indonesia.
+              {{ isEn ? 'Grow and excel with the pioneer of national standard lightweight steel industry in Indonesia.' : 'Tumbuh dan berkarya bersama pelopor industri baja ringan berstandar nasional di Indonesia.' }}
             </p>
           </div>
 
           <!-- Narrative Paragraph -->
           <p class="text-sm sm:text-base text-slate-300 max-w-2xl leading-relaxed">
-            Bergabunglah dengan ribuan insan berintegritas di lebih dari 65 kantor cabang di seluruh nusantara. Kami menyediakan ekosistem kerja profesional yang menantang, dinamis, dan mendukung pertumbuhan karir Anda.
+            {{ isEn ? 'Join thousands of people of integrity across more than 65 branches throughout the archipelago. We provide a challenging, dynamic professional work ecosystem that supports your career growth.' : 'Bergabunglah dengan ribuan insan berintegritas di lebih dari 65 kantor cabang di seluruh nusantara. Kami menyediakan ekosistem kerja profesional yang menantang, dinamis, dan mendukung pertumbuhan karir Anda.' }}
           </p>
 
           <!-- Call to Action Buttons -->
@@ -370,7 +407,7 @@ useSeoMeta({
               class="inline-flex w-full sm:w-auto items-center justify-center space-x-2.5 px-7 py-3.5 rounded-xl font-bold text-sm text-white shadow-xl hover:shadow-red-600/30 transition-all duration-300 hover:scale-[1.02]"
               style="background: linear-gradient(135deg, #FF2E2E 0%, #C60505 100%);"
             >
-              <span>Lihat Lowongan Terbuka</span>
+              <span>{{ isEn ? 'View Open Positions' : 'Lihat Lowongan Terbuka' }}</span>
               <ArrowRight class="w-4 h-4" />
             </a>
 
@@ -378,7 +415,7 @@ useSeoMeta({
               href="#alur-rekrutmen"
               class="inline-flex w-full sm:w-auto items-center justify-center space-x-2 px-6 py-3.5 rounded-xl font-semibold text-sm text-white/90 bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/20 transition-all duration-300 hover:text-white"
             >
-              <span>Lihat Alur Rekrutmen</span>
+              <span>{{ isEn ? 'Recruitment Process' : 'Lihat Alur Rekrutmen' }}</span>
             </a>
           </div>
         </div>
@@ -393,8 +430,8 @@ useSeoMeta({
           <div class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight flex items-baseline">
             <span>{{ countYears }}</span><span class="text-red-600">+</span>
           </div>
-          <p class="text-xs sm:text-sm font-bold text-slate-700 mt-1">Tahun Pengalaman</p>
-          <p class="text-[11px] sm:text-xs text-slate-400 mt-0.5">Dedikasi Membangun Negeri</p>
+          <p class="text-xs sm:text-sm font-bold text-slate-700 mt-1">{{ isEn ? 'Years of Experience' : 'Tahun Pengalaman' }}</p>
+          <p class="text-[11px] sm:text-xs text-slate-400 mt-0.5">{{ isEn ? 'Dedicated to Nation Building' : 'Dedikasi Membangun Negeri' }}</p>
         </div>
 
         <!-- Stat 2: Titik Cabang Distribusi -->
@@ -402,8 +439,8 @@ useSeoMeta({
           <div class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight flex items-baseline">
             <span>{{ countBranches }}</span><span class="text-red-600">+</span>
           </div>
-          <p class="text-xs sm:text-sm font-bold text-slate-700 mt-1">Titik Cabang Distribusi</p>
-          <p class="text-[11px] sm:text-xs text-slate-400 mt-0.5">Tersebar di Seluruh Indonesia</p>
+          <p class="text-xs sm:text-sm font-bold text-slate-700 mt-1">{{ isEn ? 'Distribution Branches' : 'Titik Cabang Distribusi' }}</p>
+          <p class="text-[11px] sm:text-xs text-slate-400 mt-0.5">{{ isEn ? 'Spread Across Indonesia' : 'Tersebar di Seluruh Indonesia' }}</p>
         </div>
 
         <!-- Stat 3: Standar SNI & AZ100 -->
@@ -411,8 +448,8 @@ useSeoMeta({
           <div class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight flex items-baseline">
             <span>{{ countSni }}</span><span class="text-red-600">%</span>
           </div>
-          <p class="text-xs sm:text-sm font-bold text-slate-700 mt-1">Standar SNI & AZ100</p>
-          <p class="text-[11px] sm:text-xs text-slate-400 mt-0.5">Kualitas Baja Teruji & Bersertifikasi</p>
+          <p class="text-xs sm:text-sm font-bold text-slate-700 mt-1">{{ isEn ? 'SNI & AZ100 Standard' : 'Standar SNI & AZ100' }}</p>
+          <p class="text-[11px] sm:text-xs text-slate-400 mt-0.5">{{ isEn ? 'Tested & Certified Steel Quality' : 'Kualitas Baja Teruji & Bersertifikasi' }}</p>
         </div>
 
         <!-- Stat 4: Insan Kencana (1000++) -->
@@ -420,8 +457,8 @@ useSeoMeta({
           <div class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight flex items-baseline">
             <span>{{ countEmployees }}</span><span class="text-red-600">++</span>
           </div>
-          <p class="text-xs sm:text-sm font-bold text-slate-700 mt-1">Insan Kencana</p>
-          <p class="text-[11px] sm:text-xs text-slate-400 mt-0.5">Solid, Inovatif, & Berprestasi</p>
+          <p class="text-xs sm:text-sm font-bold text-slate-700 mt-1">{{ isEn ? 'Kencana People' : 'Insan Kencana' }}</p>
+          <p class="text-[11px] sm:text-xs text-slate-400 mt-0.5">{{ isEn ? 'Solid, Innovative, & High-Achieving' : 'Solid, Inovatif, & Berprestasi' }}</p>
         </div>
       </div>
     </section>
@@ -435,13 +472,13 @@ useSeoMeta({
         <div class="text-center max-w-3xl mx-auto space-y-3">
           <div class="inline-flex items-center space-x-2 text-xs font-bold uppercase tracking-widest text-red-600 bg-red-50 px-4 py-1.5 rounded-full border border-red-200 shadow-xs">
             <span class="w-2 h-2 rounded-full bg-red-600 animate-ping"></span>
-            <span>Alur Rekrutmen Kencana</span>
+            <span>{{ isEn ? 'Kencana Recruitment Process' : 'Alur Rekrutmen Kencana' }}</span>
           </div>
           <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
-            Bagaimana cara menjadi bagian dari kami
+            {{ isEn ? 'How to Become Part of Our Team' : 'Bagaimana cara menjadi bagian dari kami' }}
           </h2>
           <p class="text-sm sm:text-base text-slate-600 leading-relaxed max-w-2xl mx-auto">
-            Bergabung dengan <span class="font-bold text-red-600">KENCANA</span> dan temukan tempat untuk bertumbuh! Lihat proses aplikasi kami di bawah. Jika anda memiliki bakat yang kami butuhkan, kami akan segera menerima Anda!
+            {{ isEn ? 'Join KENCANA and discover a place to thrive! Explore our application process below. If you have the talent we need, we will gladly welcome you aboard!' : 'Bergabung dengan KENCANA dan temukan tempat untuk bertumbuh! Lihat proses aplikasi kami di bawah. Jika anda memiliki bakat yang kami butuhkan, kami akan segera menerima Anda!' }}
           </p>
         </div>
 
@@ -496,7 +533,7 @@ useSeoMeta({
                     <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5">
                       <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
                         <span class="px-2 py-0.5 rounded text-[10px] font-extrabold uppercase tracking-wider bg-red-50 text-red-600 border border-red-200">
-                          Tahap {{ item.stepNum }}
+                          {{ isEn ? 'Stage' : 'Tahap' }} {{ item.stepNum }}
                         </span>
                         <span class="text-[11px] font-medium text-slate-400">
                           {{ item.phase }}
@@ -504,7 +541,7 @@ useSeoMeta({
                       </div>
                       <span v-if="item.step === 9" class="text-xs font-bold text-red-600 flex items-center space-x-1">
                         <Sparkles class="w-3.5 h-3.5 text-amber-500 animate-spin" style="animation-duration: 4s;" />
-                        <span>Resmi Diterima! 🎉</span>
+                        <span>{{ isEn ? 'Officially Hired! 🎉' : 'Resmi Diterima! 🎉' }}</span>
                       </span>
                     </div>
 
@@ -530,7 +567,7 @@ useSeoMeta({
                         @click="toggleTip(item.step)"
                         class="py-1.5 -my-1.5 text-[11px] font-bold text-red-600 hover:text-red-700 flex items-center space-x-1 transition-colors cursor-pointer"
                       >
-                        <span>{{ expandedTips.includes(item.step) ? 'Tutup Panduan' : 'Tips Sukses HR' }}</span>
+                        <span>{{ expandedTips.includes(item.step) ? (isEn ? 'Close Guide' : 'Tutup Panduan') : (isEn ? 'HR Success Tips' : 'Tips Sukses HR') }}</span>
                         <ChevronDown 
                           class="w-3.5 h-3.5 transition-transform duration-200"
                           :class="expandedTips.includes(item.step) ? 'rotate-180' : ''"
@@ -545,7 +582,7 @@ useSeoMeta({
                     >
                       <p class="font-bold flex items-center space-x-1 text-amber-800">
                         <Sparkles class="w-3 h-3 text-amber-600" />
-                        <span>Panduan dari Tim HRD:</span>
+                        <span>{{ isEn ? 'Guidance from HR Team:' : 'Panduan dari Tim HRD:' }}</span>
                       </p>
                       <p class="text-amber-800 leading-relaxed">
                         {{ item.tip }}
@@ -566,7 +603,7 @@ useSeoMeta({
             class="inline-flex w-full sm:w-auto items-center justify-center space-x-2 px-6 sm:px-7 py-3.5 rounded-xl font-bold text-sm text-white shadow-lg hover:shadow-red-600/30 transition-all duration-300 hover:scale-[1.02]"
             style="background: linear-gradient(135deg, #FF2E2E 0%, #C60505 100%);"
           >
-            <span>Mulai Perjalanan Karir Anda Sekarang</span>
+            <span>{{ isEn ? 'Start Your Career Journey Now' : 'Mulai Perjalanan Karir Anda Sekarang' }}</span>
             <ArrowRight class="w-4 h-4 shrink-0" />
           </a>
         </div>
@@ -577,19 +614,19 @@ useSeoMeta({
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6 border-b border-slate-200 pb-5 sm:pb-6">
           <div class="space-y-2">
             <div class="inline-flex items-center space-x-1.5 text-xs font-bold uppercase tracking-widest text-red-600 bg-red-50 px-3 py-1 rounded-full border border-red-100">
-              <span>Kesempatan Karir Aktif</span>
+              <span>{{ isEn ? 'Active Career Opportunities' : 'Kesempatan Karir Aktif' }}</span>
             </div>
             <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
-              Kami Memiliki Posisi Terbuka Sekarang!
+              {{ isEn ? 'We Have Open Positions Right Now!' : 'Kami Memiliki Posisi Terbuka Sekarang!' }}
             </h2>
             <p class="text-sm text-slate-600">
-              Menampilkan lowongan resmi untuk posisi kepemimpinan dan operasional di berbagai cabang Kencana di Indonesia.
+              {{ isEn ? 'Featuring official openings for leadership and operational positions across Kencana branches in Indonesia.' : 'Menampilkan lowongan resmi untuk posisi kepemimpinan dan operasional di berbagai cabang Kencana di Indonesia.' }}
             </p>
           </div>
 
           <!-- Total Count Badge -->
           <div class="text-xs font-bold text-slate-600 bg-white border border-slate-200 px-4 py-2 rounded-xl shadow-sm self-start md:self-auto">
-            <span>{{ filteredJobs.length }} Posisi Tersedia</span>
+            <span>{{ filteredJobs.length }} {{ isEn ? 'Positions Available' : 'Posisi Tersedia' }}</span>
           </div>
         </div>
 
@@ -610,7 +647,7 @@ useSeoMeta({
                 >
                   <option value="All">{{ t('careers.all_locations', {}, 'Semua Lokasi Cabang') }}</option>
                   <option v-for="loc in locations" :key="loc" :value="loc">
-                    Area {{ loc }}
+                    {{ isEn ? 'Branch ' + loc : 'Area ' + loc }}
                   </option>
                 </select>
                 <ChevronDown class="w-4 h-4 text-slate-400 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
@@ -690,7 +727,7 @@ useSeoMeta({
                 <div class="space-y-2 text-xs text-slate-600 pt-1">
                   <div class="flex items-start space-x-2">
                     <MapPin class="w-4 h-4 text-red-500 shrink-0 mt-px" />
-                    <span class="font-medium text-slate-700">Penempatan: {{ job.location }}</span>
+                    <span class="font-medium text-slate-700">{{ isEn ? 'Location' : 'Penempatan' }}: {{ job.location }}</span>
                   </div>
                   <div class="flex items-center space-x-2">
                     <Building2 class="w-4 h-4 text-slate-400 shrink-0" />
@@ -700,7 +737,7 @@ useSeoMeta({
 
                 <!-- Brief Qualification Highlights (Safe rendering) -->
                 <div class="pt-2 border-t border-slate-100">
-                  <p class="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-1.5">Kualifikasi Utama:</p>
+                  <p class="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-1.5">{{ isEn ? 'Key Qualifications:' : 'Kualifikasi Utama:' }}</p>
                   <p class="text-xs text-slate-600 line-clamp-2 leading-relaxed">
                     {{ Array.isArray(job.requirements) ? job.requirements.slice(0, 2).join(' • ') : '' }}
                   </p>
@@ -725,7 +762,7 @@ useSeoMeta({
           >
             <!-- Counter text -->
             <p class="text-xs text-slate-500 font-medium order-2 sm:order-1 text-center sm:text-left">
-              Menampilkan <span class="font-bold text-slate-900">{{ startItem }} - {{ endItem }}</span> dari <span class="font-bold text-slate-900">{{ filteredJobs.length }}</span> posisi lowongan
+              {{ isEn ? `Showing ${startItem} - ${endItem} of ${filteredJobs.length} job openings` : `Menampilkan ${startItem} - ${endItem} dari ${filteredJobs.length} posisi lowongan` }}
             </p>
 
             <!-- Buttons Group (tombol halaman pertama/terakhir disembunyikan di HP agar muat) -->
@@ -736,8 +773,8 @@ useSeoMeta({
                 type="button"
                 @click="goToPage(1)"
                 class="hidden sm:flex w-9 h-9 items-center justify-center rounded-xl bg-white border border-slate-200 text-slate-600 hover:text-red-600 hover:border-red-300 text-xs font-bold transition-all active:scale-95 shadow-sm cursor-pointer"
-                title="Halaman Pertama"
-                aria-label="Halaman pertama"
+                :title="isEn ? 'First Page' : 'Halaman Pertama'"
+                :aria-label="isEn ? 'First page' : 'Halaman pertama'"
               >
                 <ChevronsLeft class="w-4 h-4" />
               </button>
@@ -748,8 +785,8 @@ useSeoMeta({
                 @click="goToPage(currentPage - 1)"
                 :disabled="currentPage === 1"
                 class="w-10 h-10 sm:w-9 sm:h-9 flex items-center justify-center rounded-xl bg-white border border-slate-200 text-slate-600 hover:text-red-600 hover:border-red-300 disabled:opacity-40 disabled:pointer-events-none text-xs font-bold transition-all active:scale-95 shadow-sm cursor-pointer"
-                title="Halaman Sebelumnya"
-                aria-label="Halaman sebelumnya"
+                :title="isEn ? 'Previous Page' : 'Halaman Sebelumnya'"
+                :aria-label="isEn ? 'Previous page' : 'Halaman sebelumnya'"
               >
                 <ChevronLeft class="w-4 h-4" />
               </button>
@@ -776,8 +813,8 @@ useSeoMeta({
                 @click="goToPage(currentPage + 1)"
                 :disabled="currentPage === totalPages"
                 class="w-10 h-10 sm:w-9 sm:h-9 flex items-center justify-center rounded-xl bg-white border border-slate-200 text-slate-600 hover:text-red-600 hover:border-red-300 disabled:opacity-40 disabled:pointer-events-none text-xs font-bold transition-all active:scale-95 shadow-sm cursor-pointer"
-                title="Halaman Berikutnya"
-                aria-label="Halaman berikutnya"
+                :title="isEn ? 'Next Page' : 'Halaman Berikutnya'"
+                :aria-label="isEn ? 'Next page' : 'Halaman berikutnya'"
               >
                 <ChevronRight class="w-4 h-4" />
               </button>
@@ -788,8 +825,8 @@ useSeoMeta({
                 type="button"
                 @click="goToPage(totalPages)"
                 class="hidden sm:flex w-9 h-9 items-center justify-center rounded-xl bg-white border border-slate-200 text-slate-600 hover:text-red-600 hover:border-red-300 text-xs font-bold transition-all active:scale-95 shadow-sm cursor-pointer"
-                title="Halaman Terakhir"
-                aria-label="Halaman terakhir"
+                :title="isEn ? 'Last Page' : 'Halaman Terakhir'"
+                :aria-label="isEn ? 'Last page' : 'Halaman terakhir'"
               >
                 <ChevronsRight class="w-4 h-4" />
               </button>

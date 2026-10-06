@@ -1,6 +1,7 @@
 <script setup lang="ts">
-import { ref, onMounted, onUnmounted } from 'vue'
+import { ref, computed, onMounted, onUnmounted } from 'vue'
 import type { LouvreNavSection } from '~/composables/useLouvreProduct'
+import { useI18n } from '~/composables/useI18n'
 
 const props = defineProps<{
   sections: LouvreNavSection[]
@@ -10,6 +11,9 @@ const props = defineProps<{
 const emit = defineEmits<{
   (e: 'update:activeSection', id: string): void
 }>()
+
+const { locale } = useI18n()
+const isEn = computed(() => locale.value === 'en')
 
 const scrollToSection = (id: string) => {
   emit('update:activeSection', id)
@@ -49,7 +53,7 @@ onUnmounted(() => {
 <template>
   <nav
     class="sticky top-16 sm:top-[72px] lg:top-20 z-40 w-full py-2 sm:py-2.5 bg-white/95 backdrop-blur-md transition-all duration-200"
-    aria-label="Navigasi Sub Produk Louvre"
+    :aria-label="isEn ? 'Louvre Product Navigation' : 'Navigasi Sub Produk Louvre'"
   >
     <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-12">
       <!-- Unified Red Navigation Capsule Bar matching live site -->

@@ -2,9 +2,11 @@
 import { ref } from 'vue'
 import { ArrowRight, ShieldCheck, Hammer, Layers } from 'lucide-vue-next'
 import { useStrukturalProducts } from '~/composables/useStrukturalProducts'
+import { useI18n } from '~/composables/useI18n'
 
+const { locale } = useI18n()
 const { solutionItems } = useStrukturalProducts()
-const activeId = ref(solutionItems[0]?.id || 'atap-genteng-tanah-liat')
+const activeId = ref(solutionItems.value[0]?.id || 'atap-genteng-tanah-liat')
 
 let hoverTimer: ReturnType<typeof setTimeout> | null = null
 
@@ -38,10 +40,13 @@ const onKeydown = (e: KeyboardEvent, id: string) => {
       <!-- Section Header -->
       <div class="mb-8 sm:mb-10 max-w-2xl">
         <span class="inline-block text-[#E31E24] text-xs sm:text-sm font-bold tracking-[0.15em] uppercase mb-2">
+          {{ locale === 'en' ? 'Technical Solutions' : 'Solusi Teknis' }}
         </span>
         <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight mb-3">
+          {{ locale === 'en' ? 'Structural Steel Case Studies' : 'Studi Kasus Baja Struktural' }}
         </h2>
         <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+          {{ locale === 'en' ? 'Engineering calculations and field implementations of KENCANA structural steel systems to guarantee safety and stability.' : 'Perhitungan teknis dan implementasi lapangan sistem baja struktural KENCANA untuk menjamin keselamatan dan kestabilan bangunan.' }}
         </p>
       </div>
 
@@ -49,7 +54,7 @@ const onKeydown = (e: KeyboardEvent, id: string) => {
       <div
         class="hidden lg:flex flex-row items-center justify-center gap-[16px] w-full min-h-[440px]"
         role="tablist"
-        aria-label="Studi kasus baja struktural Kencana"
+        :aria-label="locale === 'en' ? 'Kencana structural steel case studies' : 'Studi kasus baja struktural Kencana'"
       >
         <div
           v-for="item in solutionItems"
@@ -77,8 +82,8 @@ const onKeydown = (e: KeyboardEvent, id: string) => {
 
           <!-- Gradient Overlays for contrast -->
           <div
-            class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/45 to-black/25 transition-opacity duration-500"
-            :class="activeId === item.id ? 'opacity-100' : 'opacity-80 hover:opacity-90'"
+            class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/40 to-black/20 transition-opacity duration-500"
+            :class="activeId === item.id ? 'opacity-100' : 'opacity-75 hover:opacity-85'"
           />
 
           <!-- ACTIVE STATE CONTENT (Fades in when expanded) -->
@@ -101,7 +106,7 @@ const onKeydown = (e: KeyboardEvent, id: string) => {
                 <span class="block text-xs font-semibold text-slate-300 uppercase tracking-widest">
                   {{ item.tagline }}
                 </span>
-                <h3 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white mt-1 drop-shadow-md leading-snug">
+                <h3 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white mt-1 drop-shadow-md">
                   {{ item.title }}
                 </h3>
               </div>
@@ -115,7 +120,7 @@ const onKeydown = (e: KeyboardEvent, id: string) => {
                   :to="item.href"
                   class="inline-flex items-center gap-2 bg-white text-slate-900 text-xs sm:text-sm font-bold px-5 py-2.5 rounded-full shadow-md hover:bg-[#E31E24] hover:text-white transition-colors group"
                 >
-                  <span>Pelajari Solusi</span>
+                  <span>{{ locale === 'en' ? 'Learn More' : 'Pelajari Solusi' }}</span>
                   <ArrowRight class="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
                 </NuxtLink>
               </div>
@@ -133,7 +138,7 @@ const onKeydown = (e: KeyboardEvent, id: string) => {
               <Layers v-else class="w-4 h-4" />
             </div>
 
-            <!-- Vertical Title in Indonesian style -->
+            <!-- Vertical Title -->
             <div class="writing-vertical text-center font-bold tracking-wider text-sm text-white/90 drop-shadow-sm pb-6">
               {{ item.title }}
             </div>
@@ -168,7 +173,7 @@ const onKeydown = (e: KeyboardEvent, id: string) => {
               :to="item.href"
               class="inline-flex items-center gap-1.5 text-xs font-bold text-white hover:text-[#ff6b6b] transition-colors"
             >
-              <span>Lihat Detail</span>
+              <span>{{ locale === 'en' ? 'View Details' : 'Lihat Detail' }}</span>
               <ArrowRight class="w-3.5 h-3.5" />
             </NuxtLink>
           </div>
@@ -185,4 +190,3 @@ const onKeydown = (e: KeyboardEvent, id: string) => {
   transform: rotate(180deg);
 }
 </style>
-

@@ -1,6 +1,11 @@
 <script setup lang="ts">
-import { ArrowDown, ShieldCheck, Sparkles, CheckCircle2, ChevronRight } from 'lucide-vue-next'
+import { computed } from 'vue'
+import { ArrowDown, CheckCircle2, ChevronRight } from 'lucide-vue-next'
+import { useI18n } from '~/composables/useI18n'
 import type { PintuMetric } from '~/composables/usePintuProduct'
+
+const { locale } = useI18n()
+const isEn = computed(() => locale.value === 'en')
 
 defineProps<{
   metrics: PintuMetric[]
@@ -29,18 +34,18 @@ const scrollTo = (id: string) => {
         <ol class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-xs text-slate-300 font-medium">
           <li>
             <NuxtLink to="/products" class="hover:text-white transition-colors">
-              Produk
+              {{ isEn ? 'Products' : 'Produk' }}
             </NuxtLink>
           </li>
           <li class="text-white/40">/</li>
           <li>
             <NuxtLink to="/produk-dekoratif" class="hover:text-white transition-colors">
-              Dekoratif
+              {{ isEn ? 'Decorative' : 'Dekoratif' }}
             </NuxtLink>
           </li>
           <li class="text-white/40">/</li>
           <li class="text-white font-bold" aria-current="page">
-            Pintu
+            {{ isEn ? 'Doors' : 'Pintu' }}
           </li>
         </ol>
       </nav>
@@ -55,14 +60,17 @@ const scrollTo = (id: string) => {
           </div>
 
           <h1 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-normal text-white tracking-normal leading-[1.15]">
-            Pintu Baja Ringan ZINIUM: <br class="hidden sm:inline" />
+            {{ isEn ? 'ZINIUM Lightweight Steel Doors:' : 'Pintu Baja Ringan ZINIUM:' }} <br class="hidden sm:inline" />
             <span class="text-transparent bg-clip-text bg-gradient-to-r from-white via-slate-100 to-slate-400">
-              Presisi, Anti Lapuk &amp; Tahan Air Seumur Hidup.
+              {{ isEn ? 'Precise, Rot-Free & Waterproof for Life.' : 'Presisi, Anti Lapuk & Tahan Air Seumur Hidup.' }}
             </span>
           </h1>
 
           <p class="text-sm sm:text-base md:text-lg text-slate-300 leading-relaxed font-normal max-w-2xl">
-            Inovasi pintu arsitektural modern berbahan dasar Baja Lapis Aluminium Seng (BjLAS) ZINIUM G550 berstandar <b>SNI 4096:2007</b>. Menggabungkan estetika kayu mewah dan minimalis kontemporer dengan kekakuan struktural <b>203 GPa</b>—kebal rayap, anti memuai, dan dilengkapi sistem karet peredam suara untuk hunian masa kini.
+            {{ isEn
+              ? 'Modern architectural door innovation made from Aluminium-Zinc Coated Steel (BjLAS) ZINIUM G550 compliant with SNI 4096:2007. Combining luxury wood aesthetics and contemporary minimalism with structural rigidity of 203 GPa—termite-proof, non-expanding, and equipped with acoustic rubber gaskets for modern living.'
+              : 'Inovasi pintu arsitektural modern berbahan dasar Baja Lapis Aluminium Seng (BjLAS) ZINIUM G550 berstandar SNI 4096:2007. Menggabungkan estetika kayu mewah dan minimalis kontemporer dengan kekakuan struktural 203 GPa—kebal rayap, anti memuai, dan dilengkapi sistem karet peredam suara untuk hunian masa kini.'
+            }}
           </p>
 
           <!-- CTAs -->
@@ -72,7 +80,7 @@ const scrollTo = (id: string) => {
               @click="scrollTo('pintu-ruangan')"
               class="px-6 sm:px-8 py-3.5 rounded-xl bg-red-600 hover:bg-red-700 active:bg-red-800 text-white text-xs sm:text-sm font-bold tracking-tight shadow-lg shadow-red-600/30 transition-all duration-200 cursor-pointer flex items-center gap-2 group"
             >
-              <span>Eksplorasi Varian Pintu</span>
+              <span>{{ isEn ? 'Explore Door Variants' : 'Eksplorasi Varian Pintu' }}</span>
               <ArrowDown :size="16" class="group-hover:translate-y-0.5 transition-transform" />
             </button>
 
@@ -81,7 +89,7 @@ const scrollTo = (id: string) => {
               @click="scrollTo('kontak')"
               class="px-6 sm:px-8 py-3.5 rounded-xl bg-white/10 hover:bg-white/15 active:bg-white/20 text-white border border-white/20 text-xs sm:text-sm font-bold tracking-tight backdrop-blur-md transition-all duration-200 cursor-pointer flex items-center gap-2"
             >
-              <span>Konsultasi Proyek</span>
+              <span>{{ isEn ? 'Project Consultation' : 'Konsultasi Proyek' }}</span>
               <ChevronRight :size="16" />
             </button>
           </div>
@@ -98,7 +106,7 @@ const scrollTo = (id: string) => {
             </span>
             <span class="inline-flex items-center gap-1.5">
               <CheckCircle2 :size="15" class="text-emerald-400 shrink-0" />
-              <span>100% Anti Rayap &amp; Karat</span>
+              <span>{{ isEn ? '100% Termite & Rust Proof' : '100% Anti Rayap & Karat' }}</span>
             </span>
           </div>
         </div>
@@ -115,11 +123,11 @@ const scrollTo = (id: string) => {
               <div class="relative w-36 sm:w-44 h-[92%] overflow-hidden rounded-t-lg transition-transform duration-500 group-hover:-translate-y-2">
                 <img
                   src="/assets/pintu/R-Calisto.webp"
-                  alt="Pintu Ruangan KENCANA Calisto"
+                  :alt="isEn ? 'KENCANA Room Door Calisto' : 'Pintu Ruangan KENCANA Calisto'"
                   class="w-full h-[110%] object-cover object-top drop-shadow-[0_16px_32px_rgba(0,0,0,0.6)]"
                 />
                 <span class="absolute bottom-2 left-2 text-[10px] font-bold px-2 py-0.5 rounded bg-black/80 text-white border border-white/20">
-                  Ruangan
+                  {{ isEn ? 'Room' : 'Ruangan' }}
                 </span>
               </div>
 
@@ -127,18 +135,18 @@ const scrollTo = (id: string) => {
               <div class="relative w-36 sm:w-44 h-full overflow-hidden rounded-t-lg transition-transform duration-500 group-hover:-translate-y-1">
                 <img
                   src="/assets/pintu/KM-Frosta.webp"
-                  alt="Pintu Kamar Mandi KENCANA Frosta"
+                  :alt="isEn ? 'KENCANA Bathroom Door Frosta' : 'Pintu Kamar Mandi KENCANA Frosta'"
                   class="w-full h-[110%] object-cover object-top drop-shadow-[0_20px_40px_rgba(0,0,0,0.7)]"
                 />
                 <span class="absolute bottom-2 left-2 text-[10px] font-bold px-2 py-0.5 rounded bg-red-600 text-white">
-                  Kamar Mandi
+                  {{ isEn ? 'Bathroom' : 'Kamar Mandi' }}
                 </span>
               </div>
             </div>
 
             <!-- Badge Overlays -->
             <div class="absolute top-4 right-4 bg-white/10 backdrop-blur-md px-3 py-1 rounded-full text-[11px] font-semibold text-slate-300 border border-white/15">
-              12 Varian Pilihan
+              {{ isEn ? '12 Selected Variants' : '12 Varian Pilihan' }}
             </div>
           </div>
         </div>
@@ -170,4 +178,3 @@ const scrollTo = (id: string) => {
     </div>
   </header>
 </template>
-

@@ -1,7 +1,11 @@
 <script setup lang="ts">
 import { ref, computed } from 'vue'
 import { ArrowUpRight, CheckCircle2 } from 'lucide-vue-next'
+import { useI18n } from '~/composables/useI18n'
 import type { DoorModel } from '~/types/pintu'
+
+const { locale } = useI18n()
+const isEn = computed(() => locale.value === 'en')
 
 const props = withDefaults(
   defineProps<{
@@ -11,12 +15,18 @@ const props = withDefaults(
     subtitle?: string
   }>(),
   {
-    title: 'Tipe & Model Pintu KENCANA',
-    subtitle: 'Pilihan varian model lengkap berbahan baja ringan Zinium G550 dengan presisi dan estetika tinggi.',
-    categories: () => [
-      { id: 'all', label: 'Semua Model' }
-    ]
+    categories: () => []
   }
+)
+
+const defaultTitle = computed(() =>
+  isEn.value ? 'KENCANA Door Types & Models' : 'Tipe & Model Pintu KENCANA'
+)
+
+const defaultSubtitle = computed(() =>
+  isEn.value
+    ? 'Complete range of models made from Zinium G550 steel with high precision and aesthetics.'
+    : 'Pilihan varian model lengkap berbahan baja ringan Zinium G550 dengan presisi dan estetika tinggi.'
 )
 
 const emit = defineEmits<{
@@ -47,13 +57,13 @@ const handleSelect = (modelId: string) => {
       <!-- Section Header -->
       <div class="text-center max-w-xl mx-auto space-y-2">
         <span class="text-[10px] sm:text-xs font-bold uppercase tracking-[0.15em] text-[#B3000B]">
-          Koleksi Resmi KENCANA
+          {{ isEn ? 'Official KENCANA Collection' : 'Koleksi Resmi KENCANA' }}
         </span>
         <h2 class="text-xl sm:text-2xl md:text-3xl font-bold text-slate-900 tracking-tight">
-          {{ title }}
+          {{ title || defaultTitle }}
         </h2>
         <p class="text-xs sm:text-sm text-slate-500 leading-relaxed">
-          {{ subtitle }}
+          {{ subtitle || defaultSubtitle }}
         </p>
       </div>
 
@@ -129,7 +139,7 @@ const handleSelect = (modelId: string) => {
                 @click="handleSelect(model.id)"
                 class="w-full py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-[#B3000B] text-white text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors cursor-pointer shadow-xs"
               >
-                <span>Lihat di Showcase</span>
+                <span>{{ isEn ? 'View in Showcase' : 'Lihat di Showcase' }}</span>
                 <ArrowUpRight :size="14" />
               </button>
             </div>

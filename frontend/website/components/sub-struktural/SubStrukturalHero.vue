@@ -1,6 +1,9 @@
 <script setup lang="ts">
 import { ChevronRight } from 'lucide-vue-next'
 import type { SubStrukturalCategoryData } from '~/composables/useSubStrukturalProducts'
+import { useI18n } from '~/composables/useI18n'
+
+const { locale } = useI18n()
 
 defineProps<{
   category: SubStrukturalCategoryData
@@ -15,12 +18,12 @@ defineProps<{
         Home
       </NuxtLink>
       <ChevronRight class="w-3.5 h-3.5 text-slate-400 shrink-0" />
-      <NuxtLink to="/products" class="hover:text-[#E31E24] transition-colors">
-        Produk
+      <NuxtLink to="/produk" class="hover:text-[#E31E24] transition-colors">
+        {{ locale === 'en' ? 'Products' : 'Produk' }}
       </NuxtLink>
       <ChevronRight class="w-3.5 h-3.5 text-slate-400 shrink-0" />
       <NuxtLink to="/produk-struktural-2" class="hover:text-[#E31E24] transition-colors">
-        Struktural
+        {{ locale === 'en' ? 'Structural' : 'Struktural' }}
       </NuxtLink>
       <ChevronRight class="w-3.5 h-3.5 text-slate-400 shrink-0" />
       <span class="text-[#E31E24] font-bold" aria-current="page">

@@ -97,11 +97,11 @@ const pillars = computed(() => [
       <div class="absolute inset-0 z-10 flex items-center justify-center px-6 pt-[3%] text-center">
         <div class="flex flex-col items-center">
           <h3 class="text-lg font-normal leading-tight tracking-tight text-slate-800 sm:text-2xl lg:text-[30px]">
-            Ahli dalam Produk
+            {{ locale === 'en' ? 'Expert in Lightweight Steel' : 'Ahli dalam Produk' }}
           </h3>
           <p class="mt-1 text-lg leading-tight tracking-tight text-slate-900 sm:text-2xl lg:text-[30px]">
-            <span class="font-bold">Baja Ringan</span>
-            <span class="font-normal text-slate-800"> Sejak 1991</span>
+            <span class="font-bold">{{ locale === 'en' ? 'Products' : 'Baja Ringan' }}</span>
+            <span class="font-normal text-slate-800"> {{ locale === 'en' ? 'Since 1991' : 'Sejak 1991' }}</span>
           </p>
           <img
             src="/images/general/ttt-1.svg"

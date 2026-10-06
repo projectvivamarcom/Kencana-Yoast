@@ -536,7 +536,7 @@ class ProductSeeder extends Seeder
             // ─── 6. Roofing & Atap Spandek ───
             [
                 'product_category_id' => 6,
-                'name' => 'Atap Spandek KR.3.760',
+                'name' => 'Atap Spandek KR 3760',
                 'slug' => 'kr3-760',
                 'tagline' => 'Atap Kanopi & Pergudangan Modern Praktis Bebas Sambungan',
                 'description' => 'Atap spandek Kencana KR3 memiliki profil gelombang trapesium yang dirancang untuk mengalirkan air hujan dengan debit tinggi tanpa risiko meluap atau rembes.',
@@ -562,7 +562,7 @@ class ProductSeeder extends Seeder
             ],
             [
                 'product_category_id' => 6,
-                'name' => 'Atap Spandek KR.5.750',
+                'name' => 'Atap Spandek KR 5750',
                 'slug' => 'kr5-750',
                 'tagline' => 'Profil Atap 5 Gelombang Kokoh Anti Meluap Pabrik & Pergudangan',
                 'description' => 'Spandek 5 rusuk dengan profil puncak gelombang tinggi dan alur talang lebar untuk daya tampung debit hujan ekstrem bentang panjang.',
@@ -586,7 +586,7 @@ class ProductSeeder extends Seeder
             ],
             [
                 'product_category_id' => 6,
-                'name' => 'Atap Spandek KR.9 / KR.10 / KR.12',
+                'name' => 'Atap Spandek KR 9680 / KR 10760 / KR 12930',
                 'slug' => 'kr9-kr10-kr12',
                 'tagline' => 'Ragam Profil Lebar Gelombang Spandek Efisiensi Penutup Atap Maksimal',
                 'description' => 'Seri spandek Kencana bentang lebar dengan efektivitas penutupan atap hingga 930 mm untuk penghematan maksimal pada proyek pergudangan industri besar.',
@@ -598,7 +598,7 @@ class ProductSeeder extends Seeder
                     'page_url' => '/detail-produk-roofing-wailing-atap-kr9-680-kr10-760-kr12-930',
                     'sni_standard' => 'SNI BjLAS 4096',
                     'specs' => [
-                        ['label' => 'Varian', 'value' => 'KR.9 (680 mm), KR.10 (760 mm), KR.12 (930 mm)'],
+                        ['label' => 'Varian', 'value' => 'KR 9680 (680 mm), KR 10760 (760 mm), KR 12930 (930 mm)'],
                         ['label' => 'Ketebalan', 'value' => '0.30 mm - 0.60 mm']
                     ],
                     'advantages' => [

@@ -1,7 +1,11 @@
 <script setup lang="ts">
+import { computed } from 'vue'
 import { ArrowUpRight, ChevronRight } from 'lucide-vue-next'
 import { usePendukungProducts } from '~/composables/usePendukungProducts'
+import { useI18n } from '~/composables/useI18n'
 
+const { locale } = useI18n()
+const isEn = computed(() => locale.value === 'en')
 const { categoryCards } = usePendukungProducts()
 </script>
 
@@ -9,13 +13,13 @@ const { categoryCards } = usePendukungProducts()
   <section class="w-full max-w-[1300px] mx-auto px-4 sm:px-6 lg:px-8 pt-24 sm:pt-28 pb-16">
     <!-- Breadcrumb -->
     <div class="mb-8 sm:mb-10">
-      <nav class="flex items-center gap-2 text-xs sm:text-sm text-slate-500 font-medium" aria-label="Breadcrumb">
+      <nav class="flex items-center gap-2 text-xs sm:text-sm text-slate-500 font-medium" :aria-label="isEn ? 'Breadcrumb' : 'Breadcrumb'">
         <NuxtLink to="/products" class="hover:text-[#E31E24] transition-colors">
-          Produk
+          {{ isEn ? 'Products' : 'Produk' }}
         </NuxtLink>
         <ChevronRight class="w-3.5 h-3.5 text-slate-400" />
         <span class="text-[#E31E24] font-bold" aria-current="page">
-          Pendukung
+          {{ isEn ? 'Supporting' : 'Pendukung' }}
         </span>
       </nav>
     </div>
@@ -54,4 +58,3 @@ const { categoryCards } = usePendukungProducts()
     </div>
   </section>
 </template>
-

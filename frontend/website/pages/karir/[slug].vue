@@ -29,9 +29,12 @@ import {
 import { useCareers } from '~/composables/useCareers'
 import { useCareerProfile } from '~/composables/useCareerProfile'
 import { useMemberAuth } from '~/composables/useMemberAuth'
+import { useI18n } from '~/composables/useI18n'
 import CareerIncompleteModal from '~/components/career/CareerIncompleteModal.vue'
 
 definePageMeta({ layout: 'default' })
+
+const { t, locale } = useI18n()
 
 const route = useRoute()
 const router = useRouter()
@@ -88,7 +91,7 @@ const formattedDeadline = computed(() => {
   try {
     const d = new Date(job.value.deadline)
     if (isNaN(d.getTime())) return job.value.deadline
-    return d.toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' })
+    return d.toLocaleDateString(locale.value === 'en' ? 'en-US' : 'id-ID', { day: 'numeric', month: 'long', year: 'numeric' })
   } catch {
     return job.value.deadline
   }
@@ -151,7 +154,7 @@ const showToast = (type: 'success' | 'info' | 'error', message: string) => {
 
 // Incomplete Items
 const incompleteItemsList = computed(() => {
-  return profile.value?.incomplete_sections || [
+  const raw = profile.value?.incomplete_sections || [
     'Data Diri',
     'Data Diri -> Foto Profil',
     'Data Pendidikan',
@@ -160,6 +163,19 @@ const incompleteItemsList = computed(() => {
     'Data Kesehatan',
     'Informasi Tambahan & Berkas'
   ]
+  if (locale.value === 'en') {
+    const mapEn: Record<string, string> = {
+      'Data Diri': 'Personal Info',
+      'Data Diri -> Foto Profil': 'Personal Info -> Profile Photo',
+      'Data Pendidikan': 'Education History',
+      'Data Hubungan Keluarga': 'Family Information',
+      'Data Pengalaman': 'Work Experience',
+      'Data Kesehatan': 'Health Data',
+      'Informasi Tambahan & Berkas': 'Additional Info & Documents'
+    }
+    return raw.map(item => mapEn[item] || item)
+  }
+  return raw
 })
 
 // Check if user already applied to this specific job
@@ -205,8 +221,10 @@ const onApply = async () => {
   if (!isLoggedIn.value) {
     openAuthModal({
       mode: 'login',
-      title: 'Masuk untuk Mengajukan Lamaran',
-      subtitle: `Silakan masuk atau daftar akun terlebih dahulu untuk melamar posisi "${job.value?.title}".`,
+      title: locale.value === 'en' ? 'Log in to Apply' : 'Masuk untuk Mengajukan Lamaran',
+      subtitle: locale.value === 'en'
+        ? `Please log in or register an account first to apply for "${job.value?.title}".`
+        : `Silakan masuk atau daftar akun terlebih dahulu untuk melamar posisi "${job.value?.title}".`,
       onSuccess: async () => {
         await fetchProfile()
         await checkAlreadyApplied()
@@ -222,7 +240,7 @@ const onApply = async () => {
   }
 
   if (!agreedDeclaration.value) {
-    showToast('error', 'Silakan centang persetujuan kebenaran data terlebih dahulu.')
+    showToast('error', locale.value === 'en' ? 'Please check the declaration checkbox first.' : 'Silakan centang persetujuan kebenaran data terlebih dahulu.')
     return
   }
 
@@ -233,16 +251,16 @@ const onApply = async () => {
     if (res.success) {
       submitSuccess.value = true
       hasApplied.value = true
-      showToast('success', 'Lamaran Anda berhasil dikirim ke tim HRD!')
+      showToast('success', locale.value === 'en' ? 'Your application has been submitted to the HR team!' : 'Lamaran Anda berhasil dikirim ke tim HRD!')
     } else {
       if (res.incomplete_sections && res.incomplete_sections.length > 0) {
         isIncompleteModalOpen.value = true
       } else {
-        showToast('error', res.message || 'Gagal mengirimkan lamaran.')
+        showToast('error', res.message || (locale.value === 'en' ? 'Failed to submit application.' : 'Gagal mengirimkan lamaran.'))
       }
     }
   } catch (err: any) {
-    showToast('error', err?.message || 'Terjadi kesalahan saat mengirim lamaran.')
+    showToast('error', err?.message || (locale.value === 'en' ? 'An error occurred while submitting application.' : 'Terjadi kesalahan saat mengirim lamaran.'))
   } finally {
     isSubmitting.value = false
   }
@@ -253,14 +271,18 @@ const copyJobLink = () => {
   if (process.client) {
     const url = window.location.href
     navigator.clipboard.writeText(url)
-    showToast('success', 'Tautan lowongan berhasil disalin ke clipboard!')
+    showToast('success', locale.value === 'en' ? 'Job link copied to clipboard!' : 'Tautan lowongan berhasil disalin ke clipboard!')
   }
 }
 
 const shareToWhatsapp = () => {
   if (process.client) {
     const url = encodeURIComponent(window.location.href)
-    const text = encodeURIComponent(`Lowongan Kerja di PT Kencana Maju Bersama: ${job.value?.title}. Informasi selengkapnya: `)
+    const text = encodeURIComponent(
+      locale.value === 'en'
+        ? `Career Opportunity at PT Kencana Maju Bersama: ${job.value?.title}. More information: `
+        : `Lowongan Kerja di PT Kencana Maju Bersama: ${job.value?.title}. Informasi selengkapnya: `
+    )
     window.open(`https://api.whatsapp.com/send?text=${text}${url}`, '_blank')
   }
 }
@@ -278,8 +300,16 @@ const roleResponsibilities = computed(() => {
     return job.value.responsibilities
   }
   const title = job.value?.title?.toLowerCase() || ''
+  const isEn = locale.value === 'en'
   if (title.includes('branch manager')) {
-    return [
+    return isEn ? [
+      'Lead all branch operations, administration, and governance according to PT Kencana Maju Bersama SOP standards.',
+      'Formulate regional sales strategies and lead the sales team to achieve revenue targets and branch business growth.',
+      'Expand distribution network of Kencana lightweight steel products to partner stores, agents, and local contractors.',
+      'Oversee warehouse inventory management, stock availability, and accurate order delivery schedules to clients.',
+      'Maintain strong relationships with key accounts, contractor associations, and relevant stakeholders.',
+      'Prepare periodic monthly branch performance reports (sales, operations, finance) to headquarters management.'
+    ] : [
       'Memimpin seluruh operasional, administrasi, dan tata kelola kantor cabang sesuai standar SOP PT Kencana Maju Bersama.',
       'Menyusun strategi penjualan wilayah dan memimpin tim sales untuk mencapai target omzet dan pertumbuhan bisnis cabang.',
       'Mengembangkan jaringan distribusi produk baja ringan Kencana ke toko rekanan, agen, dan kontraktor lokal.',
@@ -289,7 +319,14 @@ const roleResponsibilities = computed(() => {
     ]
   }
   if (title.includes('sales')) {
-    return [
+    return isEn ? [
+      'Design and execute market penetration and sales expansion strategies across assigned territories.',
+      'Achieve and exceed sales volume and revenue targets set by the company.',
+      'Manage and coach sales executive and account manager teams in the field.',
+      'Build strategic partnerships with major distributors, property developers, and public works agencies.',
+      'Analyze competitor market trends, lightweight steel product demand, and new project opportunities.',
+      'Coordinate fulfillment of large project orders with production and logistics teams.'
+    ] : [
       'Merancang dan mengeksekusi strategi penetrasi pasar dan ekspansi penjualan produk di area yang ditugaskan.',
       'Mencapai dan melampaui target volume penjualan serta target omzet yang telah ditetapkan perusahaan.',
       'Mengelola dan membina performa tim sales executive dan account manager di lapangan.',
@@ -298,7 +335,13 @@ const roleResponsibilities = computed(() => {
       'Mengkoordinasikan pemenuhan pesanan proyek besar bersama tim produksi dan logistik.'
     ]
   }
-  return [
+  return isEn ? [
+    'Perform daily duties and responsibilities in accordance with job descriptions and company standard operating procedures.',
+    'Coordinate proactively with internal team members and cross-functional departments to ensure operational excellence.',
+    'Maintain high standards of work quality, punctuality, and integrity in every assignment.',
+    'Deliver periodic task progress reports and actively propose improvement initiatives.',
+    'Uphold company cultural values and comply with all occupational health, safety, and workplace regulations.'
+  ] : [
     'Menjalankan fungsi dan tugas harian sesuai dengan deskripsi pekerjaan dan standar operasional prosedur perusahaan.',
     'Berkoordinasi aktif dengan rekan tim internal dan lintas departemen untuk memastikan kelancaran operasional.',
     'Menjaga kualitas kerja, ketepatan waktu, dan integritas tinggi dalam setiap penugasan kerja.',
@@ -309,19 +352,27 @@ const roleResponsibilities = computed(() => {
 
 // SEO
 useHead({
-  title: computed(() => job.value ? `${job.value.title} — Karir PT Kencana Maju Bersama` : 'Lowongan Karir — PT Kencana Maju Bersama'),
+  title: computed(() => job.value
+    ? (locale.value === 'en' ? `${job.value.title} — PT Kencana Maju Bersama Careers` : `${job.value.title} — Karir PT Kencana Maju Bersama`)
+    : (locale.value === 'en' ? 'Career Opportunities — PT Kencana Maju Bersama' : 'Lowongan Karir — PT Kencana Maju Bersama')
+  ),
   meta: [
     {
       name: 'description',
-      content: computed(() => job.value ? `Informasi lowongan kerja ${job.value.title} di PT Kencana Maju Bersama penempatan ${job.value.location}. Daftarkan diri Anda sekarang.` : 'Karir di PT Kencana Maju Bersama.')
+      content: computed(() => job.value
+        ? (locale.value === 'en'
+            ? `Career opportunity for ${job.value.title} at PT Kencana Maju Bersama located in ${job.value.location}. Apply now.`
+            : `Informasi lowongan kerja ${job.value.title} di PT Kencana Maju Bersama penempatan ${job.value.location}. Daftarkan diri Anda sekarang.`)
+        : (locale.value === 'en' ? 'Careers at PT Kencana Maju Bersama.' : 'Karir di PT Kencana Maju Bersama.')
+      )
     }
   ]
 })
 
 useSeoMeta({
-  title: computed(() => job.value ? `${job.value.title} — PT Kencana Maju Bersama` : 'Karir — PT Kencana Maju Bersama'),
-  ogTitle: computed(() => job.value ? `Lowongan Kerja: ${job.value.title} di KENCANA` : 'Karir PT Kencana Maju Bersama'),
-  ogDescription: computed(() => job.value ? `Peluang karir ${job.value.title} penempatan ${job.value.location}. Bergabunglah bersama pelopor baja ringan berstandar SNI.` : 'Lowongan kerja resmi KENCANA.'),
+  title: computed(() => job.value ? `${job.value.title} — PT Kencana Maju Bersama` : (locale.value === 'en' ? 'Careers — PT Kencana Maju Bersama' : 'Karir — PT Kencana Maju Bersama')),
+  ogTitle: computed(() => job.value ? (locale.value === 'en' ? `Job Opening: ${job.value.title} at KENCANA` : `Lowongan Kerja: ${job.value.title} di KENCANA`) : (locale.value === 'en' ? 'Careers PT Kencana Maju Bersama' : 'Karir PT Kencana Maju Bersama')),
+  ogDescription: computed(() => job.value ? (locale.value === 'en' ? `Career opportunity for ${job.value.title} in ${job.value.location}. Join Indonesia's lightweight steel leader.` : `Peluang karir ${job.value.title} penempatan ${job.value.location}. Bergabunglah bersama pelopor baja ringan berstandar SNI.`) : 'KENCANA official careers.'),
   ogImage: '/assets/img/Logo-Kencana-Ahlinya-Baja-Ringan.webp'
 })
 </script>
@@ -368,15 +419,15 @@ useSeoMeta({
       <nav class="flex items-center justify-between mb-6 flex-wrap gap-3">
         <ol class="flex items-center gap-2 text-xs text-slate-500 font-medium">
           <li>
-            <NuxtLink to="/" class="hover:text-red-600 transition-colors">Beranda</NuxtLink>
+            <NuxtLink to="/" class="hover:text-red-600 transition-colors">{{ t('breadcrumb.home') }}</NuxtLink>
           </li>
           <li class="text-slate-300">/</li>
           <li>
-            <NuxtLink to="/karir" class="hover:text-red-600 transition-colors">Karir & Lowongan</NuxtLink>
+            <NuxtLink to="/karir" class="hover:text-red-600 transition-colors">{{ locale === 'en' ? 'Careers & Openings' : 'Karir & Lowongan' }}</NuxtLink>
           </li>
           <li class="text-slate-300">/</li>
           <li class="text-slate-900 font-semibold truncate max-w-[200px] sm:max-w-xs">
-            {{ job?.title || 'Detail Lowongan' }}
+            {{ job?.title || (locale === 'en' ? 'Job Details' : 'Detail Lowongan') }}
           </li>
         </ol>
 
@@ -385,7 +436,7 @@ useSeoMeta({
           class="inline-flex items-center gap-1.5 text-xs font-bold text-slate-600 hover:text-red-600 bg-white hover:bg-red-50 border border-slate-200 hover:border-red-200 px-3.5 py-1.5 rounded-xl transition-all shadow-xs"
         >
           <ArrowLeft class="w-3.5 h-3.5" />
-          <span>Kembali ke Semua Lowongan</span>
+          <span>{{ locale === 'en' ? 'Back to All Openings' : 'Kembali ke Semua Lowongan' }}</span>
         </NuxtLink>
       </nav>
 
@@ -396,7 +447,7 @@ useSeoMeta({
         </div>
         <div class="h-5 bg-slate-200 rounded-full w-56 mx-auto"></div>
         <div class="h-3.5 bg-slate-100 rounded-full w-72 mx-auto"></div>
-        <p class="text-xs text-slate-400 pt-2 font-medium">Memuat rincian posisi lowongan...</p>
+        <p class="text-xs text-slate-400 pt-2 font-medium">{{ locale === 'en' ? 'Loading position details...' : 'Memuat rincian posisi lowongan...' }}</p>
       </div>
 
       <!-- ════════ 404 STATE: JOB NOT FOUND ════════ -->
@@ -404,16 +455,16 @@ useSeoMeta({
         <div class="w-16 h-16 bg-red-50 rounded-2xl flex items-center justify-center text-red-600 mx-auto mb-4">
           <Briefcase class="w-8 h-8" />
         </div>
-        <h2 class="text-xl font-bold text-slate-900 mb-2">Lowongan Tidak Ditemukan</h2>
+        <h2 class="text-xl font-bold text-slate-900 mb-2">{{ locale === 'en' ? 'Job Opening Not Found' : 'Lowongan Tidak Ditemukan' }}</h2>
         <p class="text-xs text-slate-500 mb-6 leading-relaxed">
-          Posisi lowongan kerja yang Anda cari mungkin sudah ditutup atau tautan yang Anda masukkan tidak sesuai.
+          {{ locale === 'en' ? 'The job position you are looking for may have been closed or the link is incorrect.' : 'Posisi lowongan kerja yang Anda cari mungkin sudah ditutup atau tautan yang Anda masukkan tidak sesuai.' }}
         </p>
         <NuxtLink
           to="/karir"
           class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-bold transition-colors shadow-sm"
         >
           <ArrowLeft class="w-4 h-4" />
-          <span>Lihat Semua Lowongan yang Terbuka</span>
+          <span>{{ locale === 'en' ? 'View All Open Positions' : 'Lihat Semua Lowongan yang Terbuka' }}</span>
         </NuxtLink>
       </div>
 
@@ -443,7 +494,7 @@ useSeoMeta({
                 </span>
                 <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-full">
                   <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                  Perekrutan Aktif
+                  {{ locale === 'en' ? 'Active Recruitment' : 'Perekrutan Aktif' }}
                 </span>
               </div>
 
@@ -461,25 +512,25 @@ useSeoMeta({
                 <span class="text-slate-300 hidden sm:inline">•</span>
                 <div class="flex items-center gap-1.5">
                   <GraduationCap class="w-4 h-4 text-slate-400" />
-                  <span>{{ job.education_level || 'Pendidikan Minimal S1' }}</span>
+                  <span>{{ job.education_level || (locale === 'en' ? 'Minimum Bachelor Degree' : 'Pendidikan Minimal S1') }}</span>
                 </div>
                 <template v-if="job.salary_range">
                   <span class="text-slate-300 hidden sm:inline">•</span>
                   <div class="flex items-center gap-1.5 font-bold text-emerald-700 bg-emerald-50 border border-emerald-200/60 px-2.5 py-0.5 rounded-md">
-                    <span>Gaji: {{ job.salary_range }}</span>
+                    <span>{{ locale === 'en' ? 'Salary:' : 'Gaji:' }} {{ job.salary_range }}</span>
                   </div>
                 </template>
                 <template v-if="job.deadline">
                   <span class="text-slate-300 hidden sm:inline">•</span>
                   <div class="flex items-center gap-1.5 font-semibold text-rose-600 bg-rose-50 border border-rose-200/60 px-2.5 py-0.5 rounded-md">
                     <Calendar class="w-3.5 h-3.5" />
-                    <span>Batas Waktu: {{ formattedDeadline }}</span>
+                    <span>{{ locale === 'en' ? 'Deadline:' : 'Batas Waktu:' }} {{ formattedDeadline }}</span>
                   </div>
                 </template>
                 <span class="text-slate-300 hidden sm:inline">•</span>
                 <div class="flex items-center gap-1.5 text-emerald-600 font-semibold">
                   <ShieldCheck class="w-4 h-4" />
-                  <span>Bebas Biaya Rekrutmen (Gratis)</span>
+                  <span>{{ locale === 'en' ? '100% Free Recruitment (No Fees)' : 'Bebas Biaya Rekrutmen (Gratis)' }}</span>
                 </div>
               </div>
             </div>
@@ -490,16 +541,16 @@ useSeoMeta({
                 type="button"
                 @click="copyJobLink"
                 class="inline-flex items-center gap-1.5 px-3 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-xl transition-colors cursor-pointer"
-                title="Salin Tautan Lowongan"
+                :title="locale === 'en' ? 'Copy Job Link' : 'Salin Tautan Lowongan'"
               >
                 <Copy class="w-3.5 h-3.5" />
-                <span class="hidden sm:inline">Salin Link</span>
+                <span class="hidden sm:inline">{{ locale === 'en' ? 'Copy Link' : 'Salin Link' }}</span>
               </button>
               <button
                 type="button"
                 @click="shareToWhatsapp"
                 class="inline-flex items-center justify-center w-9 h-9 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 rounded-xl transition-colors cursor-pointer border border-emerald-200"
-                title="Bagikan ke WhatsApp"
+                :title="locale === 'en' ? 'Share to WhatsApp' : 'Bagikan ke WhatsApp'"
               >
                 <Share2 class="w-4 h-4" />
               </button>
@@ -507,7 +558,7 @@ useSeoMeta({
                 type="button"
                 @click="shareToLinkedin"
                 class="inline-flex items-center justify-center w-9 h-9 bg-sky-50 hover:bg-sky-100 text-sky-700 rounded-xl transition-colors cursor-pointer border border-sky-200"
-                title="Bagikan ke LinkedIn"
+                :title="locale === 'en' ? 'Share to LinkedIn' : 'Bagikan ke LinkedIn'"
               >
                 <ExternalLink class="w-4 h-4" />
               </button>
@@ -528,8 +579,8 @@ useSeoMeta({
                   <FileText class="w-5 h-5" />
                 </div>
                 <div>
-                  <h2 class="text-base sm:text-lg font-bold text-slate-900">Deskripsi Pekerjaan</h2>
-                  <p class="text-xs text-slate-500 mt-0.5">Ringkasan peran dan tujuan posisi ini:</p>
+                  <h2 class="text-base sm:text-lg font-bold text-slate-900">{{ locale === 'en' ? 'Job Description' : 'Deskripsi Pekerjaan' }}</h2>
+                  <p class="text-xs text-slate-500 mt-0.5">{{ locale === 'en' ? 'Overview of the role and objective of this position:' : 'Ringkasan peran dan tujuan posisi ini:' }}</p>
                 </div>
               </div>
 
@@ -546,8 +597,8 @@ useSeoMeta({
                   <CheckCircle2 class="w-5 h-5" />
                 </div>
                 <div>
-                  <h2 class="text-base sm:text-lg font-bold text-slate-900">Kualifikasi Tenaga Kerja</h2>
-                  <p class="text-xs text-slate-500 mt-0.5">Kriteria dan persyaratan yang dibutuhkan untuk posisi ini:</p>
+                  <h2 class="text-base sm:text-lg font-bold text-slate-900">{{ locale === 'en' ? 'Job Qualifications' : 'Kualifikasi Tenaga Kerja' }}</h2>
+                  <p class="text-xs text-slate-500 mt-0.5">{{ locale === 'en' ? 'Criteria and requirements for this position:' : 'Kriteria dan persyaratan yang dibutuhkan untuk posisi ini:' }}</p>
                 </div>
               </div>
 
@@ -574,8 +625,8 @@ useSeoMeta({
                   <Briefcase class="w-5 h-5" />
                 </div>
                 <div>
-                  <h2 class="text-base sm:text-lg font-bold text-slate-900">Peran & Tanggung Jawab Utama</h2>
-                  <p class="text-xs text-slate-500 mt-0.5">Gambaran umum lingkup pekerjaan yang akan Anda kelola:</p>
+                  <h2 class="text-base sm:text-lg font-bold text-slate-900">{{ locale === 'en' ? 'Key Roles & Responsibilities' : 'Peran & Tanggung Jawab Utama' }}</h2>
+                  <p class="text-xs text-slate-500 mt-0.5">{{ locale === 'en' ? 'General overview of the scope of work you will manage:' : 'Gambaran umum lingkup pekerjaan yang akan Anda kelola:' }}</p>
                 </div>
               </div>
 
@@ -602,14 +653,14 @@ useSeoMeta({
                   <Award class="w-5 h-5" />
                 </div>
                 <div>
-                  <h2 class="text-base sm:text-lg font-bold text-slate-900">Keuntungan Berkarir di KENCANA</h2>
-                  <p class="text-xs text-slate-500 mt-0.5">Benefit dan fasilitas yang mendukung kesejahteraan karyawan:</p>
+                  <h2 class="text-base sm:text-lg font-bold text-slate-900">{{ locale === 'en' ? 'Career Benefits at KENCANA' : 'Keuntungan Berkarir di KENCANA' }}</h2>
+                  <p class="text-xs text-slate-500 mt-0.5">{{ locale === 'en' ? 'Benefits and facilities supporting employee welfare:' : 'Benefit dan fasilitas yang mendukung kesejahteraan karyawan:' }}</p>
                 </div>
               </div>
 
               <!-- Specific Position Benefits -->
               <div v-if="job.benefits && job.benefits.length > 0" class="mb-5 space-y-2">
-                <h3 class="text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Benefit Spesifik Posisi:</h3>
+                <h3 class="text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">{{ locale === 'en' ? 'Specific Position Benefits:' : 'Benefit Spesifik Posisi:' }}</h3>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                   <div 
                     v-for="(ben, idx) in job.benefits" 
@@ -628,9 +679,9 @@ useSeoMeta({
                     Rp
                   </div>
                   <div>
-                    <h3 class="text-xs font-bold text-slate-900">Kompensasi Kompetitif</h3>
+                    <h3 class="text-xs font-bold text-slate-900">{{ locale === 'en' ? 'Competitive Compensation' : 'Kompensasi Kompetitif' }}</h3>
                     <p class="text-[11px] text-slate-500 mt-0.5 leading-relaxed">
-                      Gaji pokok, tunjangan jabatan, serta insentif reward pencapaian target.
+                      {{ locale === 'en' ? 'Base salary, positional allowances, and performance incentive bonuses.' : 'Gaji pokok, tunjangan jabatan, serta insentif reward pencapaian target.' }}
                     </p>
                   </div>
                 </div>
@@ -640,9 +691,9 @@ useSeoMeta({
                     <ShieldCheck class="w-4 h-4" />
                   </div>
                   <div>
-                    <h3 class="text-xs font-bold text-slate-900">Jaminan BPJS Lengkap</h3>
+                    <h3 class="text-xs font-bold text-slate-900">{{ locale === 'en' ? 'Comprehensive BPJS Coverage' : 'Jaminan BPJS Lengkap' }}</h3>
                     <p class="text-[11px] text-slate-500 mt-0.5 leading-relaxed">
-                      Perlindungan BPJS Kesehatan dan BPJS Ketenagakerjaan (JKK, JKM, JHT, JP).
+                      {{ locale === 'en' ? 'BPJS Healthcare and BPJS Employment protection (JKK, JKM, JHT, JP).' : 'Perlindungan BPJS Kesehatan dan BPJS Ketenagakerjaan (JKK, JKM, JHT, JP).' }}
                     </p>
                   </div>
                 </div>
@@ -652,9 +703,9 @@ useSeoMeta({
                     <Sparkles class="w-4 h-4" />
                   </div>
                   <div>
-                    <h3 class="text-xs font-bold text-slate-900">Pelatihan & Pengembangan</h3>
+                    <h3 class="text-xs font-bold text-slate-900">{{ locale === 'en' ? 'Training & Development' : 'Pelatihan & Pengembangan' }}</h3>
                     <p class="text-[11px] text-slate-500 mt-0.5 leading-relaxed">
-                      Program pengembangan kompetensi dan kepemimpinan berkelanjutan.
+                      {{ locale === 'en' ? 'Continuous competency and leadership development programs.' : 'Program pengembangan kompetensi dan kepemimpinan berkelanjutan.' }}
                     </p>
                   </div>
                 </div>
@@ -664,9 +715,9 @@ useSeoMeta({
                     <Building2 class="w-4 h-4" />
                   </div>
                   <div>
-                    <h3 class="text-xs font-bold text-slate-900">Jaringan 65+ Cabang</h3>
+                    <h3 class="text-xs font-bold text-slate-900">{{ locale === 'en' ? 'Network of 65+ Branches' : 'Jaringan 65+ Cabang' }}</h3>
                     <p class="text-[11px] text-slate-500 mt-0.5 leading-relaxed">
-                      Kesempatan berkarir di perusahaan pelopor baja ringan terbesar nasional.
+                      {{ locale === 'en' ? 'Career opportunities in Indonesia\'s largest lightweight steel pioneer company.' : 'Kesempatan berkarir di perusahaan pelopor baja ringan terbesar nasional.' }}
                     </p>
                   </div>
                 </div>
@@ -680,31 +731,31 @@ useSeoMeta({
                   <Users class="w-5 h-5" />
                 </div>
                 <div>
-                  <h2 class="text-base sm:text-lg font-bold text-slate-900">Tahapan Alur Rekrutmen</h2>
-                  <p class="text-xs text-slate-500 mt-0.5">Rangkaian seleksi penerimaan karyawan di Kencana:</p>
+                  <h2 class="text-base sm:text-lg font-bold text-slate-900">{{ locale === 'en' ? 'Recruitment Process Stages' : 'Tahapan Alur Rekrutmen' }}</h2>
+                  <p class="text-xs text-slate-500 mt-0.5">{{ locale === 'en' ? 'Hiring selection stages at Kencana:' : 'Rangkaian seleksi penerimaan karyawan di Kencana:' }}</p>
                 </div>
               </div>
 
               <div class="grid grid-cols-1 sm:grid-cols-4 gap-3 relative">
                 <div class="p-4 rounded-2xl bg-slate-50 border border-slate-100 text-center space-y-1.5">
                   <span class="inline-flex w-7 h-7 rounded-full bg-red-600 text-white text-xs font-bold items-center justify-center mx-auto shadow-xs">1</span>
-                  <div class="text-xs font-bold text-slate-900">Pendaftaran</div>
-                  <div class="text-[11px] text-slate-500">Kirim profil karir Anda melalui sistem</div>
+                  <div class="text-xs font-bold text-slate-900">{{ locale === 'en' ? 'Application' : 'Pendaftaran' }}</div>
+                  <div class="text-[11px] text-slate-500">{{ locale === 'en' ? 'Submit your career profile via portal' : 'Kirim profil karir Anda melalui sistem' }}</div>
                 </div>
                 <div class="p-4 rounded-2xl bg-slate-50 border border-slate-100 text-center space-y-1.5">
                   <span class="inline-flex w-7 h-7 rounded-full bg-slate-700 text-white text-xs font-bold items-center justify-center mx-auto shadow-xs">2</span>
-                  <div class="text-xs font-bold text-slate-900">Screening</div>
-                  <div class="text-[11px] text-slate-500">Seleksi berkas & kualifikasi profil</div>
+                  <div class="text-xs font-bold text-slate-900">{{ locale === 'en' ? 'Screening' : 'Screening' }}</div>
+                  <div class="text-[11px] text-slate-500">{{ locale === 'en' ? 'Document & profile qualification review' : 'Seleksi berkas & kualifikasi profil' }}</div>
                 </div>
                 <div class="p-4 rounded-2xl bg-slate-50 border border-slate-100 text-center space-y-1.5">
                   <span class="inline-flex w-7 h-7 rounded-full bg-slate-700 text-white text-xs font-bold items-center justify-center mx-auto shadow-xs">3</span>
-                  <div class="text-xs font-bold text-slate-900">Wawancara</div>
-                  <div class="text-[11px] text-slate-500">Interview HR & Pimpinan Divisi</div>
+                  <div class="text-xs font-bold text-slate-900">{{ locale === 'en' ? 'Interview' : 'Wawancara' }}</div>
+                  <div class="text-[11px] text-slate-500">{{ locale === 'en' ? 'HR & Division Head interviews' : 'Interview HR & Pimpinan Divisi' }}</div>
                 </div>
                 <div class="p-4 rounded-2xl bg-slate-50 border border-slate-100 text-center space-y-1.5">
                   <span class="inline-flex w-7 h-7 rounded-full bg-emerald-600 text-white text-xs font-bold items-center justify-center mx-auto shadow-xs">4</span>
-                  <div class="text-xs font-bold text-slate-900">Offering</div>
-                  <div class="text-[11px] text-slate-500">Penawaran kerja & Onboarding resmi</div>
+                  <div class="text-xs font-bold text-slate-900">{{ locale === 'en' ? 'Offering' : 'Offering' }}</div>
+                  <div class="text-[11px] text-slate-500">{{ locale === 'en' ? 'Job offer & formal onboarding' : 'Penawaran kerja & Onboarding resmi' }}</div>
                 </div>
               </div>
             </section>
@@ -715,11 +766,14 @@ useSeoMeta({
                 <ShieldCheck class="w-5 h-5" />
               </div>
               <div class="space-y-1 text-xs text-amber-900 leading-relaxed">
-                <p>
+                <p v-if="locale === 'en'">
+                  All recruitment and candidate selection processes at <strong>PT Kencana Maju Bersama</strong> never charge any fees whatsoever (100% free of charge).
+                </p>
+                <p v-else>
                   Seluruh proses rekrutmen dan seleksi calon karyawan di <strong>PT Kencana Maju Bersama</strong> tidak pernah memungut biaya apapun (bebas biaya 100%).
                 </p>
                 <p class="text-[11px] text-amber-800 pt-1 font-medium">
-                  Harap berhati-hati terhadap segala bentuk penipuan yang mengatasnamakan manajemen Kencana.
+                  {{ locale === 'en' ? 'Please beware of any recruitment fraud or scams impersonating Kencana management.' : 'Harap berhati-hati terhadap segala bentuk penipuan yang mengatasnamakan manajemen Kencana.' }}
                 </p>
               </div>
             </section>
@@ -734,11 +788,11 @@ useSeoMeta({
 
               <div class="border-b border-slate-100 pb-4 mb-5">
                 <div class="flex items-center justify-between mb-1">
-                  <span class="text-[11px] font-bold text-red-600 uppercase tracking-wider">Aplikasi Lamaran</span>
-                  <span class="text-[11px] font-bold text-slate-400">Portal Resmi KMB</span>
+                  <span class="text-[11px] font-bold text-red-600 uppercase tracking-wider">{{ locale === 'en' ? 'Job Application' : 'Aplikasi Lamaran' }}</span>
+                  <span class="text-[11px] font-bold text-slate-400">{{ locale === 'en' ? 'Official Portal' : 'Portal Resmi KMB' }}</span>
                 </div>
-                <h3 class="text-lg font-extrabold text-slate-900">Formulir Pengajuan</h3>
-                <p class="text-xs text-slate-500 mt-0.5">Lamar posisi ini dengan profil karir Anda</p>
+                <h3 class="text-lg font-extrabold text-slate-900">{{ locale === 'en' ? 'Submission Form' : 'Formulir Pengajuan' }}</h3>
+                <p class="text-xs text-slate-500 mt-0.5">{{ locale === 'en' ? 'Apply for this position with your career profile' : 'Lamar posisi ini dengan profil karir Anda' }}</p>
               </div>
 
               <!-- ─── CASE 0: JIKA LOWONGAN TELAH DITUTUP / KEDALUWARSA ─── -->
@@ -747,9 +801,9 @@ useSeoMeta({
                   <Clock class="w-7 h-7" />
                 </div>
                 <div>
-                  <h4 class="text-base font-bold text-slate-900">Pendaftaran Telah Ditutup</h4>
+                  <h4 class="text-base font-bold text-slate-900">{{ locale === 'en' ? 'Application Period Closed' : 'Pendaftaran Telah Ditutup' }}</h4>
                   <p class="text-xs text-slate-500 mt-1 leading-relaxed">
-                    Lowongan untuk posisi <strong>{{ job?.title }}</strong> telah melewati batas waktu pendaftaran (deadline) dan tidak lagi menerima aplikasi baru.
+                    {{ locale === 'en' ? `The opening for ${job?.title} has passed its application deadline and is no longer accepting submissions.` : `Lowongan untuk posisi ${job?.title} telah melewati batas waktu pendaftaran (deadline) dan tidak lagi menerima aplikasi baru.` }}
                   </p>
                 </div>
                 <div class="pt-2">
@@ -757,7 +811,7 @@ useSeoMeta({
                     to="/karir"
                     class="block w-full py-3 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition-colors text-center shadow-xs"
                   >
-                    Lihat Lowongan Lainnya
+                    {{ locale === 'en' ? 'View Other Openings' : 'Lihat Lowongan Lainnya' }}
                   </NuxtLink>
                 </div>
               </div>
@@ -768,9 +822,9 @@ useSeoMeta({
                   <CheckCircle2 class="w-7 h-7" />
                 </div>
                 <div>
-                  <h4 class="text-base font-bold text-slate-900">Lamaran Anda Terkirim</h4>
+                  <h4 class="text-base font-bold text-slate-900">{{ locale === 'en' ? 'Application Submitted' : 'Lamaran Anda Terkirim' }}</h4>
                   <p class="text-xs text-slate-500 mt-1 leading-relaxed">
-                    Anda telah mengirimkan berkas lamaran untuk posisi <strong>{{ job.title }}</strong>. Tim HRD kami akan meninjau kualifikasi Anda.
+                    {{ locale === 'en' ? `You have submitted an application for ${job.title}. Our HR team is reviewing your profile.` : `Anda telah mengirimkan berkas lamaran untuk posisi ${job.title}. Tim HRD kami akan meninjau kualifikasi Anda.` }}
                   </p>
                 </div>
                 <div class="pt-2">
@@ -778,7 +832,7 @@ useSeoMeta({
                     to="/riwayat-lamaran"
                     class="block w-full py-3 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition-colors text-center shadow-xs"
                   >
-                    Pantau di Riwayat Lamaran
+                    {{ locale === 'en' ? 'Track in Application History' : 'Pantau di Riwayat Lamaran' }}
                   </NuxtLink>
                 </div>
               </div>
@@ -788,8 +842,8 @@ useSeoMeta({
                 <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/70 text-xs text-slate-600 leading-relaxed flex items-start gap-3">
                   <User class="w-5 h-5 text-red-600 shrink-0 mt-0.5" />
                   <div>
-                    <span class="font-bold text-slate-800 block mb-0.5">Masuk untuk Melamar</span>
-                    Silakan masuk atau daftarkan akun KENCANA Anda. Data profil karir Anda akan langsung terhubung secara otomatis.
+                    <span class="font-bold text-slate-800 block mb-0.5">{{ locale === 'en' ? 'Log in to Apply' : 'Masuk untuk Melamar' }}</span>
+                    {{ locale === 'en' ? 'Please log in or register your KENCANA account. Your career profile data will be automatically connected.' : 'Silakan masuk atau daftarkan akun KENCANA Anda. Data profil karir Anda akan langsung terhubung secara otomatis.' }}
                   </div>
                 </div>
 
@@ -799,11 +853,11 @@ useSeoMeta({
                   class="w-full py-3.5 px-5 rounded-2xl bg-red-600 hover:bg-red-700 active:scale-98 text-white text-xs font-bold transition-all shadow-md shadow-red-600/20 flex items-center justify-center gap-2 cursor-pointer"
                 >
                   <User class="w-4 h-4" />
-                  <span>Masuk / Daftar Akun untuk Melamar</span>
+                  <span>{{ locale === 'en' ? 'Log In / Register Account to Apply' : 'Masuk / Daftar Akun untuk Melamar' }}</span>
                 </button>
 
                 <div class="text-[11px] text-center text-slate-400">
-                  Sudah punya akun? Masuk langsung tanpa mengisi form ulang.
+                  {{ locale === 'en' ? 'Already have an account? Log in directly without re-entering data.' : 'Sudah punya akun? Masuk langsung tanpa mengisi form ulang.' }}
                 </div>
               </div>
 
@@ -832,7 +886,7 @@ useSeoMeta({
                   <!-- Progress Bar -->
                   <div>
                     <div class="flex items-center justify-between text-[11px] mb-1">
-                      <span class="font-bold text-slate-700">Kelengkapan Profil</span>
+                      <span class="font-bold text-slate-700">{{ locale === 'en' ? 'Profile Completeness' : 'Kelengkapan Profil' }}</span>
                       <span class="font-extrabold text-red-600 font-mono">{{ profile?.completion_pct ?? 0 }}%</span>
                     </div>
                     <div class="h-2 bg-slate-200 rounded-full overflow-hidden">
@@ -848,8 +902,8 @@ useSeoMeta({
                 <div class="p-3.5 rounded-2xl bg-amber-50 border border-amber-200/80 text-[11px] text-amber-800 leading-relaxed flex items-start gap-2.5">
                   <AlertCircle class="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
                   <div>
-                    <span class="font-bold block mb-0.5 text-amber-900">Profil Karir Belum Lengkap</span>
-                    Sesuai ketentuan, data profil karir wajib lengkap (termasuk foto profil, riwayat, dan berkas CV/Ijazah) sebelum mengirimkan lamaran.
+                    <span class="font-bold block mb-0.5 text-amber-900">{{ locale === 'en' ? 'Career Profile Incomplete' : 'Profil Karir Belum Lengkap' }}</span>
+                    {{ locale === 'en' ? 'By requirement, career profile must be complete (including profile photo, history, and CV/diploma files) before applying.' : 'Sesuai ketentuan, data profil karir wajib lengkap (termasuk foto profil, riwayat, dan berkas CV/Ijazah) sebelum mengirimkan lamaran.' }}
                   </div>
                 </div>
 
@@ -859,7 +913,7 @@ useSeoMeta({
                     to="/profil-karir"
                     class="w-full py-3.5 px-5 rounded-2xl bg-red-600 hover:bg-red-700 active:scale-98 text-white text-xs font-bold transition-all shadow-md shadow-red-600/20 flex items-center justify-center gap-2 text-center"
                   >
-                    <span>Lengkapi Profil Karir Sekarang</span>
+                    <span>{{ locale === 'en' ? 'Complete Career Profile Now' : 'Lengkapi Profil Karir Sekarang' }}</span>
                     <ArrowRight class="w-4 h-4" />
                   </NuxtLink>
 
@@ -868,7 +922,7 @@ useSeoMeta({
                     @click="isIncompleteModalOpen = true"
                     class="w-full py-2.5 px-4 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 text-xs font-semibold transition-colors cursor-pointer"
                   >
-                    Lihat Bagian yang Kurang
+                    {{ locale === 'en' ? 'View Missing Sections' : 'Lihat Bagian yang Kurang' }}
                   </button>
                 </div>
               </div>
@@ -898,39 +952,39 @@ useSeoMeta({
                   <div class="flex items-center justify-between pt-1 border-t border-emerald-200/60 text-[11px]">
                     <span class="inline-flex items-center gap-1 font-bold text-emerald-800">
                       <CheckCircle2 class="w-3.5 h-3.5 text-emerald-600" />
-                      Profil Siap Melamar (100%)
+                      {{ locale === 'en' ? 'Profile Ready to Apply (100%)' : 'Profil Siap Melamar (100%)' }}
                     </span>
                     <NuxtLink to="/profil-karir" class="font-semibold text-slate-600 hover:text-red-600 underline">
-                      Ubah Profil
+                      {{ locale === 'en' ? 'Edit Profile' : 'Ubah Profil' }}
                     </NuxtLink>
                   </div>
                 </div>
 
                 <!-- Attached Documents Info -->
                 <div class="space-y-2 text-xs text-slate-600">
-                  <div class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Berkas Terlampir:</div>
+                  <div class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">{{ locale === 'en' ? 'Attached Documents:' : 'Berkas Terlampir:' }}</div>
                   <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 border border-slate-100 text-xs">
                     <div class="flex items-center gap-2 truncate">
                       <FileText class="w-4 h-4 text-red-500 shrink-0" />
                       <span class="truncate font-medium">{{ profile?.additional_info?.cv_filename || 'Curriculum Vitae (.pdf)' }}</span>
                     </div>
-                    <span class="text-[10px] text-emerald-700 font-bold bg-emerald-50 px-2 py-0.5 rounded shrink-0">Tersedia</span>
+                    <span class="text-[10px] text-emerald-700 font-bold bg-emerald-50 px-2 py-0.5 rounded shrink-0">{{ locale === 'en' ? 'Available' : 'Tersedia' }}</span>
                   </div>
                 </div>
 
                 <!-- Optional Cover Note -->
                 <div>
                   <label class="block text-xs font-bold text-slate-700 mb-1.5">
-                    Pesan / Pengantar Singkat <span class="text-slate-400 font-normal">(Opsional)</span>
+                    {{ locale === 'en' ? 'Cover Note / Introduction' : 'Pesan / Pengantar Singkat' }} <span class="text-slate-400 font-normal">({{ locale === 'en' ? 'Optional' : 'Opsional' }})</span>
                   </label>
                   <textarea
                     v-model="userNotes"
                     rows="3"
                     maxlength="300"
-                    placeholder="Tuliskan motivasi singkat atau poin penting yang ingin disampaikan kepada tim HRD..."
+                    :placeholder="locale === 'en' ? 'Write a brief motivation or key points for the HR team...' : 'Tuliskan motivasi singkat atau poin penting yang ingin disampaikan kepada tim HRD...'"
                     class="w-full text-xs rounded-xl border border-slate-200 p-3 focus:outline-none focus:border-red-500 focus:ring-2 focus:ring-red-500/10 placeholder:text-slate-400 resize-none transition-all"
                   />
-                  <div class="text-[10px] text-slate-400 text-right mt-1">{{ userNotes.length }} / 300 karakter</div>
+                  <div class="text-[10px] text-slate-400 text-right mt-1">{{ userNotes.length }} / 300 {{ locale === 'en' ? 'characters' : 'karakter' }}</div>
                 </div>
 
                 <!-- Declaration Checkbox -->
@@ -941,7 +995,7 @@ useSeoMeta({
                     class="mt-0.5 w-4 h-4 text-red-600 rounded border-slate-300 focus:ring-red-500 shrink-0"
                   />
                   <span class="leading-relaxed">
-                    Saya menyatakan seluruh data profil dan berkas yang saya lampirkan adalah benar dan siap mengikuti tahapan seleksi rekrutmen.
+                    {{ locale === 'en' ? 'I hereby declare that all profile information and documents submitted are true and accurate, and I am ready to follow the recruitment selection process.' : 'Saya menyatakan seluruh data profil dan berkas yang saya lampirkan adalah benar dan siap mengikuti tahapan seleksi rekrutmen.' }}
                   </span>
                 </label>
 
@@ -954,7 +1008,7 @@ useSeoMeta({
                 >
                   <div v-if="isSubmitting" class="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
                   <Send v-else class="w-4 h-4" />
-                  <span>{{ isSubmitting ? 'Mengirim Lamaran...' : 'Kirim Lamaran Sekarang' }}</span>
+                  <span>{{ isSubmitting ? (locale === 'en' ? 'Submitting Application...' : 'Mengirim Lamaran...') : (locale === 'en' ? 'Submit Application Now' : 'Kirim Lamaran Sekarang') }}</span>
                 </button>
               </div>
 
@@ -962,7 +1016,7 @@ useSeoMeta({
 
             <!-- ════════ SHARE CARD ════════ -->
             <div class="bg-white rounded-3xl border border-slate-200/90 p-5 shadow-sm space-y-3">
-              <div class="text-xs font-bold text-slate-800">Bagikan Lowongan Ini:</div>
+              <div class="text-xs font-bold text-slate-800">{{ locale === 'en' ? 'Share This Opening:' : 'Bagikan Lowongan Ini:' }}</div>
               <div class="grid grid-cols-2 gap-2">
                 <button
                   type="button"
@@ -987,7 +1041,7 @@ useSeoMeta({
                 class="w-full flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition-colors cursor-pointer"
               >
                 <Copy class="w-3.5 h-3.5" />
-                <span>Salin Tautan Lowongan</span>
+                <span>{{ locale === 'en' ? 'Copy Job Link' : 'Salin Tautan Lowongan' }}</span>
               </button>
             </div>
 
@@ -999,14 +1053,14 @@ useSeoMeta({
         <section v-if="similarJobs.length > 0" class="mt-16 pt-12 border-t border-slate-200">
           <div class="flex items-center justify-between mb-6 flex-wrap gap-3">
             <div>
-              <span class="text-[11px] font-bold text-red-600 uppercase tracking-wider block">Eksplorasi Karir</span>
-              <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mt-0.5">Lowongan Terkait Lainnya</h2>
+              <span class="text-[11px] font-bold text-red-600 uppercase tracking-wider block">{{ locale === 'en' ? 'Career Exploration' : 'Eksplorasi Karir' }}</span>
+              <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mt-0.5">{{ locale === 'en' ? 'Other Related Openings' : 'Lowongan Terkait Lainnya' }}</h2>
             </div>
             <NuxtLink
               to="/karir"
               class="inline-flex items-center gap-1.5 text-xs font-bold text-red-600 hover:text-red-700 transition-colors"
             >
-              <span>Lihat Semua Lowongan</span>
+              <span>{{ locale === 'en' ? 'View All Openings' : 'Lihat Semua Lowongan' }}</span>
               <ArrowRight class="w-3.5 h-3.5" />
             </NuxtLink>
           </div>
@@ -1039,7 +1093,7 @@ useSeoMeta({
               </div>
 
               <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-red-600">
-                <span>Lihat Detail</span>
+                <span>{{ locale === 'en' ? 'View Details' : 'Lihat Detail' }}</span>
                 <span class="group-hover:translate-x-1 transition-transform">→</span>
               </div>
             </NuxtLink>

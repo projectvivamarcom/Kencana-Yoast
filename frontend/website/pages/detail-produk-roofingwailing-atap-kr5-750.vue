@@ -37,14 +37,14 @@ const {
 } = useKr5Product()
 
 useHead({
-  title: 'Detail Produk Roofing & Walling / KR-5 (750) - Kencana Ahlinya Baja Ringan',
+  title: 'Detail Produk Roofing & Walling / KR 5750 - Kencana Ahlinya Baja Ringan',
   meta: [
     {
       name: 'description',
       content:
-        'Produk / Roofing & Walling / Atap / KR-5 (750). Solusi atap 5 gelombang terpopuler dengan alur pengaman anti-bocor, presisi roll-forming SNI Zinium, dan bidang aliran air lebih lebar dari KENCANA.'
+        'Produk / Roofing & Walling / Atap / KR 5750. Solusi atap 5 gelombang terpopuler dengan alur pengaman anti-bocor, presisi roll-forming SNI Zinium, dan bidang aliran air lebih lebar dari KENCANA.'
     },
-    { property: 'og:title', content: 'Detail Produk KR-5 (750) - Kencana Ahlinya Baja Ringan' },
+    { property: 'og:title', content: 'Detail Produk KR 5750 - Kencana Ahlinya Baja Ringan' },
     {
       property: 'og:description',
       content:
@@ -146,11 +146,11 @@ useHead({
       />
     </section>
 
-    <!-- 7. Lightbox Modal: Gambar Teknis Spek KR-5 Blueprint -->
+    <!-- 7. Lightbox Modal: Gambar Teknis Spek KR 5750 Blueprint -->
     <TechnicalDrawingModal
       :is-open="isTechnicalDrawingOpen"
       :image-url="productData.technicalDrawingImage"
-      title="Gambar Teknis Spek KR-5 (750) — KENCANA"
+      title="Gambar Teknis Spek KR 5750 — KENCANA"
       @close="closeTechnicalDrawing"
     />
   </div>

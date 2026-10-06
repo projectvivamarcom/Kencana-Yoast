@@ -1,12 +1,15 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { ref, computed } from 'vue'
 import { MapPin, Phone, Mail, Clock, Send, CheckCircle2 } from 'lucide-vue-next'
+import { useI18n } from '~/composables/useI18n'
+
+const { t, locale } = useI18n()
 
 const form = ref({
   name: '',
   phone: '',
   email: '',
-  subject: 'Konsultasi Baja Ringan / Rangka Atap',
+  subject: '',
   message: ''
 })
 
@@ -14,16 +17,24 @@ const isSubmitted = ref(false)
 
 const handleSubmit = () => {
   if (!form.value.name || !form.value.phone) {
-    alert('Mohon lengkapi nama dan nomor telepon Anda.')
+    alert(t('contact.alert_fill'))
     return
   }
   isSubmitted.value = true
 }
 
 useHead({
-  title: 'Hubungi Kami | PT Kencana Maju Bersama',
+  title: computed(() => t('contact.title')),
   meta: [
-    { name: 'description', content: 'Kontak resmi PT Kencana Maju Bersama. Layanan pelanggan, konsultasi struktur baja ringan, dan pemesanan proyek nasional.' }
+    { 
+      name: 'description', 
+      content: computed(() => locale.value === 'en'
+        ? 'Official contact of PT Kencana Maju Bersama. Customer service, lightweight steel structural consulting, and national project inquiries.'
+        : 'Kontak resmi PT Kencana Maju Bersama. Layanan pelanggan, konsultasi struktur baja ringan, dan pemesanan proyek nasional.'
+      )
+    },
+    { property: 'og:title', content: computed(() => t('contact.title')) },
+    { property: 'og:description', content: computed(() => t('contact.subtitle')) }
   ]
 })
 </script>
@@ -34,19 +45,19 @@ useHead({
     <section class="relative w-full aspect-[1.53] min-h-[480px] sm:min-h-[580px] md:min-h-[680px] lg:min-h-[800px] xl:min-h-[920px] 2xl:min-h-[1100px] max-h-[1259px] bg-neutral-900 overflow-hidden group/hero animate-hero-down flex flex-col justify-center text-white">
       <img 
         src="/assets/img/header-photo2.webp" 
-        alt="Hubungi Kencana" 
+        :alt="locale === 'en' ? 'Contact Kencana' : 'Hubungi Kencana'" 
         class="absolute inset-0 w-full h-full object-cover object-center aspect-[1.53] pointer-events-none select-none transition-transform duration-700 ease-out"
       />
       <!-- Figma Standard Overlay #00000066 -->
       <div class="absolute inset-0 bg-[#00000066]" aria-hidden="true"></div>
 
       <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-4 pt-20 sm:pt-24 animate-hero-content-down">
-        <span class="text-xs uppercase tracking-widest font-extrabold text-red-500">Hubungi <strong class="font-extrabold text-white">KENCANA</strong></span>
+        <span class="text-xs uppercase tracking-widest font-extrabold text-red-500">{{ locale === 'en' ? 'Contact' : 'Hubungi' }} <strong class="font-extrabold text-white">KENCANA</strong></span>
         <h1 class="text-4xl sm:text-6xl lg:text-7xl font-normal tracking-normal leading-[1.2] text-white drop-shadow-sm">
-          Konsultasi &amp; Layanan Pelanggan
+          {{ t('contact.heading') }}
         </h1>
         <p class="text-sm sm:text-base md:text-lg text-slate-200 max-w-2xl mx-auto leading-relaxed drop-shadow">
-          Tim spesialis kami siap membantu perencanaan struktur rangka atap dan penawaran material untuk proyek Anda di seluruh Indonesia.
+          {{ t('contact.subtitle') }}
         </p>
       </div>
     </section>
@@ -57,15 +68,15 @@ useHead({
         <!-- Contact Information (Left) -->
         <div class="lg:col-span-5 space-y-6">
           <div class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-sm space-y-6">
-            <h2 class="text-lg font-bold text-slate-900">Kantor Pusat <strong class="font-bold">KENCANA</strong></h2>
+            <h2 class="text-lg font-bold text-slate-900">{{ locale === 'en' ? 'Head Office' : 'Kantor Pusat' }} <strong class="font-bold">KENCANA</strong></h2>
             
             <div class="space-y-4 text-xs sm:text-sm text-slate-600">
               <div class="flex items-start space-x-3">
                 <MapPin class="w-5 h-5 text-red-600 shrink-0 mt-0.5" />
                 <div>
-                  <div class="font-bold text-slate-800">Alamat Pabrik &amp; Kantor:</div>
+                  <div class="font-bold text-slate-800">{{ t('contact.address_label') }}</div>
                   <p class="mt-0.5 leading-relaxed">
-                    Kawasan Industri Rungkut (SIER), Jl. Rungkut Industri III No. 12, Surabaya, Jawa Timur 60293
+                    {{ t('contact.address_val') }}
                   </p>
                 </div>
               </div>
@@ -73,15 +84,15 @@ useHead({
               <div class="flex items-start space-x-3">
                 <Phone class="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
                 <div>
-                  <div class="font-bold text-slate-800">Hotline Telepon:</div>
-                  <p class="mt-0.5 font-medium">(031) 843-8888 / 0800-100-200 (Bebas Pulsa)</p>
+                  <div class="font-bold text-slate-800">{{ t('contact.hotline_label') }}</div>
+                  <p class="mt-0.5 font-medium">{{ t('contact.hotline_val') }}</p>
                 </div>
               </div>
 
               <div class="flex items-start space-x-3">
                 <Mail class="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
                 <div>
-                  <div class="font-bold text-slate-800">Email Resmi:</div>
+                  <div class="font-bold text-slate-800">{{ t('contact.email_label_card') }}</div>
                   <p class="mt-0.5 font-mono break-all">info@kencana.id / sales@kencana.id</p>
                 </div>
               </div>
@@ -89,8 +100,8 @@ useHead({
               <div class="flex items-start space-x-3">
                 <Clock class="w-5 h-5 text-indigo-600 shrink-0 mt-0.5" />
                 <div>
-                  <div class="font-bold text-slate-800">Jam Operasional:</div>
-                  <p class="mt-0.5">Senin - Jumat: 08:00 - 17:00 WIB<br />Sabtu: 08:00 - 13:00 WIB</p>
+                  <div class="font-bold text-slate-800">{{ t('contact.hours_label') }}</div>
+                  <p class="mt-0.5">{{ t('contact.hours_val_mon_fri') }}<br />{{ t('contact.hours_val_sat') }}</p>
                 </div>
               </div>
             </div>
@@ -100,36 +111,36 @@ useHead({
         <!-- Contact Form (Right) -->
         <div class="lg:col-span-7">
           <div class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-sm space-y-6">
-            <h2 class="text-lg font-bold text-slate-900">Kirim Pesan / Permintaan Penawaran</h2>
+            <h2 class="text-lg font-bold text-slate-900">{{ t('contact.form_heading') }}</h2>
 
             <div v-if="isSubmitted" class="p-6 bg-emerald-50 border border-emerald-200 rounded-xl text-center space-y-2">
               <CheckCircle2 class="w-8 h-8 text-emerald-600 mx-auto" />
-              <h3 class="text-sm font-bold text-emerald-800">Terima Kasih, Pesan Anda Telah Terkirim!</h3>
-              <p class="text-xs text-emerald-700">Tim teknis/sales Kencana akan segera menghubungi nomor telepon Anda.</p>
+              <h3 class="text-sm font-bold text-emerald-800">{{ t('contact.thank_you_title') }}</h3>
+              <p class="text-xs text-emerald-700">{{ t('contact.thank_you_desc') }}</p>
               <button @click="isSubmitted = false" class="text-xs text-red-600 hover:text-red-700 underline font-semibold mt-2 inline-block">
-                Kirim pesan lain
+                {{ t('contact.send_another') }}
               </button>
             </div>
 
             <form v-else @submit.prevent="handleSubmit" class="space-y-4 text-xs sm:text-sm">
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div class="space-y-1">
-                  <label class="font-semibold text-slate-700">Nama Lengkap *</label>
+                  <label class="font-semibold text-slate-700">{{ t('contact.name_label') }} *</label>
                   <input 
                     type="text" 
                     v-model="form.name"
                     required
-                    placeholder="Contoh: Bpk. Hendra" 
+                    :placeholder="t('contact.name_placeholder')" 
                     class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 focus:outline-none focus:border-red-600 focus:ring-1 focus:ring-red-600 text-sm"
                   />
                 </div>
                 <div class="space-y-1">
-                  <label class="font-semibold text-slate-700">Nomor WhatsApp / HP *</label>
+                  <label class="font-semibold text-slate-700">{{ t('contact.phone_label') }} *</label>
                   <input 
                     type="tel" 
                     v-model="form.phone"
                     required
-                    placeholder="0812-xxxx-xxxx" 
+                    :placeholder="t('contact.phone_placeholder')" 
                     class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 focus:outline-none focus:border-red-600 focus:ring-1 focus:ring-red-600 text-sm"
                   />
                 </div>
@@ -137,35 +148,36 @@ useHead({
 
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div class="space-y-1">
-                  <label class="font-semibold text-slate-700">Email</label>
+                  <label class="font-semibold text-slate-700">{{ t('contact.email_label') }}</label>
                   <input 
                     type="email" 
                     v-model="form.email"
-                    placeholder="alamat@email.com" 
+                    :placeholder="t('contact.email_placeholder')" 
                     class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 focus:outline-none focus:border-red-600 focus:ring-1 focus:ring-red-600 text-sm"
                   />
                 </div>
                 <div class="space-y-1">
-                  <label class="font-semibold text-slate-700">Topik Konsultasi</label>
+                  <label class="font-semibold text-slate-700">{{ t('contact.topic_label') }}</label>
                   <select 
                     v-model="form.subject"
                     class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 focus:outline-none focus:border-red-600 focus:ring-1 focus:ring-red-600 bg-white text-sm"
                   >
-                    <option>Konsultasi Baja Ringan / Rangka Atap</option>
-                    <option>Penawaran Proyek Genteng Metal</option>
-                    <option>Pemesanan Hollow &amp; Spandek</option>
-                    <option>Kemitraan Toko / Agen Depo</option>
-                    <option>Lainnya</option>
+                    <option value="">-- {{ t('contact.topic_label') }} --</option>
+                    <option :value="t('contact.topic_1')">{{ t('contact.topic_1') }}</option>
+                    <option :value="t('contact.topic_2')">{{ t('contact.topic_2') }}</option>
+                    <option :value="t('contact.topic_3')">{{ t('contact.topic_3') }}</option>
+                    <option :value="t('contact.topic_4')">{{ t('contact.topic_4') }}</option>
+                    <option :value="t('contact.topic_5')">{{ t('contact.topic_5') }}</option>
                   </select>
                 </div>
               </div>
 
               <div class="space-y-1">
-                <label class="font-semibold text-slate-700">Detail Kebutuhan Proyek / Pesan</label>
+                <label class="font-semibold text-slate-700">{{ t('contact.message_label') }}</label>
                 <textarea 
                   v-model="form.message"
                   rows="4" 
-                  placeholder="Tuliskan estimasi luas atap, lokasi proyek, atau pertanyaan Anda..."
+                  :placeholder="t('contact.message_placeholder')" 
                   class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 focus:outline-none focus:border-red-600 focus:ring-1 focus:ring-red-600 text-sm"
                 ></textarea>
               </div>
@@ -175,7 +187,7 @@ useHead({
                 class="w-full min-h-[44px] py-3 bg-red-600 hover:bg-red-700 active:bg-red-800 text-white font-bold text-sm rounded-xl shadow-sm flex items-center justify-center space-x-2 transition-all"
               >
                 <Send class="w-4 h-4" />
-                <span>Kirim Formulir Konsultasi</span>
+                <span>{{ t('contact.submit_btn') }}</span>
               </button>
             </form>
           </div>

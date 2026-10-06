@@ -3,6 +3,8 @@ import GentengHeroSection from '~/components/roofing-genteng/GentengHeroSection.
 import GentengProductGrid from '~/components/roofing-genteng/GentengProductGrid.vue'
 import GentengExpandingCards from '~/components/roofing-genteng/GentengExpandingCards.vue'
 import GentengProjectBanner from '~/components/roofing-genteng/GentengProjectBanner.vue'
+import { useRoofingGentengProducts } from '~/composables/useRoofingGentengProducts'
+import { useI18n } from '~/composables/useI18n'
 
 definePageMeta({
   alias: [
@@ -12,26 +14,26 @@ definePageMeta({
   ]
 })
 
-const pageTitle = 'Sub Produk Roofing & Walling / Genteng - Kencana Ahlinya Baja Ringan'
-const pageDescription =
-  'Koleksi genteng metal berstandar SNI (Zinium) dari KENCANA. Pilihan genteng metal berpasir alami peredam bising (Genteng Cakra, Genteng Rocky, Genteng Tora-Tora) dan genteng metal klasik (Genteng Klasik).'
+const { locale } = useI18n()
+const { seoData } = useRoofingGentengProducts()
 
 useHead({
-  title: pageTitle,
+  title: () => seoData.value.title,
 })
 
 useSeoMeta({
-  title: pageTitle,
-  description: pageDescription,
-  ogTitle: pageTitle,
-  ogDescription: pageDescription,
+  title: () => seoData.value.title,
+  description: () => seoData.value.description,
+  ogTitle: () => seoData.value.title,
+  ogDescription: () => seoData.value.description,
   ogUrl: '/sub-produk-roofing-wailling-genteng',
-  ogImage: '/assets/roofing-walling/genteng/genteng-cakra.png',
+  ogImage: () => seoData.value.ogImage,
   ogType: 'article',
+  ogLocale: () => locale.value === 'en' ? 'en_US' : 'id_ID',
   twitterCard: 'summary_large_image',
-  twitterTitle: pageTitle,
-  twitterDescription: pageDescription,
-  twitterImage: '/assets/roofing-walling/genteng/genteng-cakra.png'
+  twitterTitle: () => seoData.value.title,
+  twitterDescription: () => seoData.value.description,
+  twitterImage: () => seoData.value.ogImage
 })
 </script>
 
@@ -50,4 +52,3 @@ useSeoMeta({
     <GentengProjectBanner />
   </main>
 </template>
-

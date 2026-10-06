@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { ref, computed } from 'vue'
+import { useI18n } from '~/composables/useI18n'
 import { usePintuKMProduct } from '~/composables/usePintuKMProduct'
 import ProductHeroBanner from '~/components/product/ProductHeroBanner.vue'
 import PintuIntroSection from '~/components/product/pintu/PintuIntroSection.vue'
@@ -14,6 +15,9 @@ definePageMeta({
   alias: ['/produk-sub-page-dekoratif-pintu-km/']
 })
 
+const { locale } = useI18n()
+const isEn = computed(() => locale.value === 'en')
+
 const {
   filterCategories,
   navSections,
@@ -23,8 +27,6 @@ const {
   colorSwatches,
   introCards,
   features,
-  accessoriesList,
-  installationSteps,
   isTechnicalDrawingOpen,
   activeNavSection,
   selectedModelId,
@@ -43,25 +45,31 @@ const handleSelectModelFromTypes = (modelId: string) => {
 }
 
 useHead({
-  title: 'Detail Produk Dekoratif / Pintu Kamar Mandi - Kencana Ahlinya Baja Ringan',
+  title: () => isEn.value
+    ? 'Decorative Products / Bathroom Doors - Kencana Lightweight Steel Expert'
+    : 'Detail Produk Dekoratif / Pintu Kamar Mandi - Kencana Ahlinya Baja Ringan',
   meta: [
     {
       name: 'description',
-      content:
-        'Pintu Kamar Mandi KENCANA hadir sebagai solusi inovatif berbahan baja ringan yang kuat, tahan lama, dan cocok untuk area basah dan lembap.'
+      content: () => isEn.value
+        ? 'KENCANA Bathroom Doors provide innovative lightweight steel solutions that are strong, durable, and ideal for wet and humid areas.'
+        : 'Pintu Kamar Mandi KENCANA hadir sebagai solusi inovatif berbahan baja ringan yang kuat, tahan lama, dan cocok untuk area basah dan lembap.'
     },
     {
       property: 'og:title',
-      content: 'Detail Produk Dekoratif / Pintu Kamar Mandi - Kencana Ahlinya Baja Ringan'
+      content: () => isEn.value
+        ? 'Decorative Products / Bathroom Doors - Kencana Lightweight Steel Expert'
+        : 'Detail Produk Dekoratif / Pintu Kamar Mandi - Kencana Ahlinya Baja Ringan'
     },
     {
       property: 'og:description',
-      content:
-        'Pintu Kamar Mandi KENCANA memiliki daya tahan luar biasa terhadap kelembapan, karat, serta bebas rayap dan pelapukan seumur hidup.'
+      content: () => isEn.value
+        ? 'KENCANA Bathroom Doors offer exceptional resistance to humidity, corrosion, termites, and rotting for life.'
+        : 'Pintu Kamar Mandi KENCANA memiliki daya tahan luar biasa terhadap kelembapan, karat, serta bebas rayap dan pelapukan seumur hidup.'
     },
     {
       property: 'og:image',
-      content: productData.heroBgImage
+      content: () => productData.value.heroBgImage
     },
     {
       property: 'og:type',
@@ -84,19 +92,19 @@ useHead({
     <!-- 2. Tagline, Description, Standing Sample & 2-Column Detail Cards matching Ceiling & Louvre -->
     <PintuIntroSection
       :standing-image="productData.illustrationImage"
-      standing-image-alt="Sampel Daun Pintu Kamar Mandi KENCANA"
+      :standing-image-alt="isEn ? 'KENCANA Bathroom Door Leaf Sample' : 'Sampel Daun Pintu Kamar Mandi KENCANA'"
       badge-text="KENCANA Waterproof Door Series"
       :tagline="productData.secondaryTagline"
       :description="productData.tagline"
-      section-title="Keunggulan Struktur Pintu Kamar Mandi KENCANA"
+      :section-title="isEn ? 'Structural Excellence of KENCANA Bathroom Doors' : 'Keunggulan Struktur Pintu Kamar Mandi KENCANA'"
       :cards="introCards"
     />
 
     <!-- 3. Technical Banner: Tagline & Gambar Teknis Modal Button -->
     <PintuTechnicalBanner
       :banner-bg="productData.technicalBannerBg"
-      banner-text="Pintu Kamar Mandi Baja Ringan Kuat, Tahan Air & Higienis untuk"
-      highlight-text="Area Basah Modern."
+      :banner-text="isEn ? 'Lightweight Steel Bathroom Doors Strong, Waterproof & Hygienic for' : 'Pintu Kamar Mandi Baja Ringan Kuat, Tahan Air & Higienis untuk'"
+      :highlight-text="isEn ? 'Modern Wet Areas.' : 'Area Basah Modern.'"
       @open-technical-drawing="openTechnicalDrawing"
     />
 
@@ -134,8 +142,8 @@ useHead({
       <PintuTypesSection
         :door-models="doorModels"
         :categories="filterCategories"
-        title="Tipe &amp; Model Pintu Kamar Mandi"
-        subtitle="Pilihan varian model pintu kamar mandi lengkap dengan opsi kisi ventilasi louver, panel kaca buram, dan daun solid kedap air."
+        :title="isEn ? 'Bathroom Door Types & Models' : 'Tipe & Model Pintu Kamar Mandi'"
+        :subtitle="isEn ? 'Complete range of bathroom doors with options for airflow louvers, frosted privacy glass, and watertight solid leaves.' : 'Pilihan varian model pintu kamar mandi lengkap dengan opsi kisi ventilasi louver, panel kaca buram, dan daun solid kedap air.'"
         @select-model="handleSelectModelFromTypes"
         @open-technical-drawing="openTechnicalDrawing"
       />
@@ -145,7 +153,7 @@ useHead({
     <section class="w-full bg-[#C90000] overflow-hidden leading-none block">
       <img
         src="/assets/img/prefoot.png"
-        alt="Membangun Negeri Bersama KENCANA"
+        :alt="isEn ? 'Building the Nation Together with KENCANA' : 'Membangun Negeri Bersama KENCANA'"
         class="w-full h-auto object-cover block"
         loading="lazy"
       />
@@ -155,7 +163,7 @@ useHead({
     <TechnicalDrawingModal
       :is-open="isTechnicalDrawingOpen"
       :image-url="productData.technicalDrawingImage"
-      title="Gambar Teknis Spek Pintu Kamar Mandi — KENCANA"
+      :title="isEn ? 'Technical Drawing & Specs: Bathroom Doors — KENCANA' : 'Gambar Teknis Spek Pintu Kamar Mandi — KENCANA'"
       @close="closeTechnicalDrawing"
     />
   </div>

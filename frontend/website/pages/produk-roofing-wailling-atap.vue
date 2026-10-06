@@ -3,6 +3,8 @@ import AtapHeroSection from '~/components/roofing-atap/AtapHeroSection.vue'
 import AtapProductGrid from '~/components/roofing-atap/AtapProductGrid.vue'
 import AtapExpandingCards from '~/components/roofing-atap/AtapExpandingCards.vue'
 import AtapProjectBanner from '~/components/roofing-atap/AtapProjectBanner.vue'
+import { useRoofingAtapProducts } from '~/composables/useRoofingAtapProducts'
+import { useI18n } from '~/composables/useI18n'
 
 definePageMeta({
   alias: [
@@ -12,26 +14,26 @@ definePageMeta({
   ]
 })
 
-const pageTitle = 'Sub Produk Roofing & Walling / Atap - Kencana Ahlinya Baja Ringan'
-const pageDescription =
-  'Koleksi profil atap baja ringan berstandar SNI (Zinium) dari KENCANA. Pilihan sistem klip tanpa baut (Ecoclip, Ecosnap, Trimlock), profil gelombang (KR3, KR5, KR9, KR10, KR12, Ecospan, Ecotrim, Econine, Gelombang Bulat), atap lengkung, serta inovasi uPVC & Airclad.'
+const { locale } = useI18n()
+const { seoData } = useRoofingAtapProducts()
 
 useHead({
-  title: pageTitle,
+  title: () => seoData.value.title,
 })
 
 useSeoMeta({
-  title: pageTitle,
-  description: pageDescription,
-  ogTitle: pageTitle,
-  ogDescription: pageDescription,
+  title: () => seoData.value.title,
+  description: () => seoData.value.description,
+  ogTitle: () => seoData.value.title,
+  ogDescription: () => seoData.value.description,
   ogUrl: 'http://localhost:3000/produk-roofing-wailling-atap',
-  ogImage: '/assets/roofing-walling/atap/ecoclip.png',
+  ogImage: () => seoData.value.ogImage,
   ogType: 'article',
+  ogLocale: () => locale.value === 'en' ? 'en_US' : 'id_ID',
   twitterCard: 'summary_large_image',
-  twitterTitle: pageTitle,
-  twitterDescription: pageDescription,
-  twitterImage: '/assets/roofing-walling/atap/ecoclip.png'
+  twitterTitle: () => seoData.value.title,
+  twitterDescription: () => seoData.value.description,
+  twitterImage: () => seoData.value.ogImage
 })
 </script>
 
@@ -50,4 +52,3 @@ useSeoMeta({
     <AtapProjectBanner />
   </main>
 </template>
-

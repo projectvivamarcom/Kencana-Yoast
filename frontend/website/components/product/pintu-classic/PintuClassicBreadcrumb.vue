@@ -1,5 +1,7 @@
 <script setup lang="ts">
+import { computed } from 'vue'
 import { ChevronRight } from 'lucide-vue-next'
+import { useI18n } from '~/composables/useI18n'
 
 interface BreadcrumbItem {
   label: string
@@ -10,17 +12,23 @@ const props = defineProps<{
   items?: BreadcrumbItem[]
 }>()
 
+const { locale } = useI18n()
+const isEn = computed(() => locale.value === 'en')
+
 // Default breadcrumb trail if no items provided via props
-const breadcrumbs: BreadcrumbItem[] = props.items ?? [
-  { label: 'Produk', href: '/produk' },
-  { label: 'Dekoratif', href: '/produk-dekoratif' },
-  { label: 'Pintu' }
-]
+const breadcrumbs = computed<BreadcrumbItem[]>(() => {
+  if (props.items) return props.items
+  return [
+    { label: isEn.value ? 'Products' : 'Produk', href: '/produk' },
+    { label: isEn.value ? 'Decorative' : 'Dekoratif', href: '/produk-dekoratif' },
+    { label: isEn.value ? 'Door' : 'Pintu' }
+  ]
+})
 </script>
 
 <template>
   <div class="w-full max-w-[1300px] mx-auto px-4 sm:px-6 lg:px-12 pt-28 md:pt-32 pb-4 md:pb-8">
-    <nav aria-label="Breadcrumb" class="font-['Plus_Jakarta_Sans',sans-serif]">
+    <nav :aria-label="isEn ? 'Breadcrumb' : 'Breadcrumb'" class="font-['Plus_Jakarta_Sans',sans-serif]">
       <ol class="flex flex-wrap items-center gap-1.5 text-[14px] sm:text-[15px]">
         <li
           v-for="(item, index) in breadcrumbs"

@@ -1,30 +1,25 @@
 <script setup lang="ts">
 import { ref, computed } from 'vue'
 import { Play, ShieldAlert } from 'lucide-vue-next'
+import { useI18n } from '~/composables/useI18n'
 
-const props = withDefaults(
-  defineProps<{
-    title?: string
-    subtitle?: string
-    videoUrl?: string
-    thumbnail?: string
-    steps: string[]
-    safetyWarning?: string
-    videoCaption?: string
-  }>(),
-  {
-    title: 'Panduan & Petunjuk Instalasi',
-    subtitle: 'Ikuti panduan resmi teknisi KENCANA untuk hasil perakitan atap yang presisi, kedap air 100%, dan tahan lama.',
-    videoUrl: 'https://www.youtube-nocookie.com/embed/N5GcDnf1gok',
-    safetyWarning: 'Peringatan Keselamatan: Jangan menggunakan mesin gerinda potong gesek panas untuk memotong lembaran agar lapisan Zinium tidak hangus dan terkorosi. Gunakan gunting baja ringan manual atau nibbler.',
-    videoCaption: 'Video Tutorial: Petunjuk Pemasangan KENCANA'
-  }
-)
+const { t } = useI18n()
+
+const props = defineProps<{
+  title?: string
+  subtitle?: string
+  videoUrl?: string
+  thumbnail?: string
+  steps: string[]
+  safetyWarning?: string
+  videoCaption?: string
+}>()
 
 const isPlaying = ref(false)
 
 const videoId = computed(() => {
-  const match = props.videoUrl.match(/(?:embed\/|v=|youtu\.be\/)([a-zA-Z0-9_-]+)/)
+  const url = props.videoUrl || 'https://www.youtube-nocookie.com/embed/N5GcDnf1gok'
+  const match = url.match(/(?:embed\/|v=|youtu\.be\/)([a-zA-Z0-9_-]+)/)
   return match ? match[1] : 'N5GcDnf1gok'
 })
 
@@ -41,13 +36,13 @@ const embedSrc = computed(() => `https://www.youtube-nocookie.com/embed/${videoI
       <!-- Section Title -->
       <div class="text-center max-w-xl mx-auto space-y-2">
         <span class="text-[10px] sm:text-xs font-bold uppercase tracking-[0.15em] text-[#B3000B]">
-          Panduan &amp; Video Instalasi
+          {{ t('roofing_shared.video_title') }}
         </span>
         <h2 class="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
-          {{ title }}
+          {{ title || t('roofing_shared.installation_guide_title') }}
         </h2>
-        <p v-if="subtitle" class="text-xs sm:text-sm text-slate-500 leading-relaxed">
-          {{ subtitle }}
+        <p class="text-xs sm:text-sm text-slate-500 leading-relaxed">
+          {{ subtitle || t('roofing_shared.installation_guide_subtitle') }}
         </p>
       </div>
 
@@ -98,7 +93,7 @@ const embedSrc = computed(() => `https://www.youtube-nocookie.com/embed/${videoI
         <!-- Steps summary (2/5 width on desktop) -->
         <div class="lg:col-span-2 space-y-4">
           <h3 class="text-base sm:text-lg font-bold text-slate-900">
-            Tahapan Pemasangan Standar
+            {{ t('roofing_shared.standard_steps') }}
           </h3>
           <ul class="space-y-3">
             <li
@@ -117,7 +112,7 @@ const embedSrc = computed(() => `https://www.youtube-nocookie.com/embed/${videoI
           <div v-if="safetyWarning" class="p-3.5 rounded-xl bg-amber-50 border border-amber-200/80 flex items-start gap-2.5">
             <ShieldAlert class="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
             <p class="text-[11px] sm:text-xs text-amber-800 leading-relaxed">
-              <strong>Peringatan Keselamatan:</strong> {{ safetyWarning }}
+              <strong>{{ t('roofing_shared.safety_alert') }}:</strong> {{ safetyWarning }}
             </p>
           </div>
         </div>

@@ -3,6 +3,7 @@ import RoofingCategoryGrid from '~/components/roofing-walling/RoofingCategoryGri
 import RoofingProjectBanner from '~/components/roofing-walling/RoofingProjectBanner.vue'
 import RoofingExpandingCards from '~/components/roofing-walling/RoofingExpandingCards.vue'
 import { useRoofingWallingProducts } from '~/composables/useRoofingWallingProducts'
+import { useI18n } from '~/composables/useI18n'
 
 definePageMeta({
   alias: [
@@ -12,21 +13,22 @@ definePageMeta({
   ]
 })
 
+const { locale } = useI18n()
 const { seoData } = useRoofingWallingProducts()
 
 useHead({
-  title: seoData.title,
+  title: () => seoData.value.title,
 })
 
 useSeoMeta({
-  title: seoData.title,
-  description: seoData.description,
-  ogTitle: 'Produk Roofing & Walling - Kencana Ahlinya Baja Ringan',
-  ogDescription: seoData.description,
-  ogImage: seoData.ogImage,
+  title: () => seoData.value.title,
+  description: () => seoData.value.description,
+  ogTitle: () => seoData.value.title,
+  ogDescription: () => seoData.value.description,
+  ogImage: () => seoData.value.ogImage,
   ogType: 'article',
   ogSiteName: 'Kencana Ahlinya Baja Ringan',
-  ogLocale: 'id_ID',
+  ogLocale: () => locale.value === 'en' ? 'en_US' : 'id_ID',
   twitterCard: 'summary_large_image'
 })
 </script>
@@ -46,7 +48,7 @@ useSeoMeta({
     <section class="w-full bg-[#C90000] overflow-hidden leading-none block">
       <img
         src="/assets/img/prefoot.png"
-        alt="Membangun Negeri Bersama KENCANA"
+        :alt="locale === 'en' ? 'Building the Nation Together with KENCANA' : 'Membangun Negeri Bersama KENCANA'"
         class="w-full h-auto object-cover block"
         loading="lazy"
       />

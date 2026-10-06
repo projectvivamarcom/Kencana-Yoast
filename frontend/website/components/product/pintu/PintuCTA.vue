@@ -1,12 +1,22 @@
 <script setup lang="ts">
+import { computed } from 'vue'
 import {
   PhoneCall,
   Download,
   ArrowRight,
-  Building2,
-  CheckCircle2,
-  Mail
+  CheckCircle2
 } from 'lucide-vue-next'
+import { useI18n } from '~/composables/useI18n'
+
+const { locale } = useI18n()
+const isEn = computed(() => locale.value === 'en')
+
+const whatsappUrl = computed(() => {
+  const text = isEn.value
+    ? encodeURIComponent('Hello Kencana, I would like to consult regarding Lightweight Steel Door products')
+    : encodeURIComponent('Halo Kencana, saya ingin berkonsultasi mengenai produk Pintu Baja Ringan')
+  return `https://wa.me/6281131158000?text=${text}`
+})
 </script>
 
 <template>
@@ -23,30 +33,33 @@ import {
           <div class="lg:col-span-8 space-y-6">
             <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider text-red-400 bg-red-950/80 border border-red-800/60">
               <span class="w-2 h-2 rounded-full bg-red-500"></span>
-              Konsultasi Teknis &amp; Spesifikasi Proyek
+              {{ isEn ? 'Technical Consultation & Project Specifications' : 'Konsultasi Teknis & Spesifikasi Proyek' }}
             </div>
 
             <h2 class="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-tight">
-              Konsultasikan Kebutuhan Pintu Bangunan Anda Bersama KENCANA
+              {{ isEn ? 'Consult Your Building Door Needs with KENCANA' : 'Konsultasikan Kebutuhan Pintu Bangunan Anda Bersama KENCANA' }}
             </h2>
 
             <p class="text-sm sm:text-base md:text-lg text-slate-300 leading-relaxed max-w-2xl font-normal">
-              Baik untuk hunian pribadi, proyek residensial berskala besar, perhotelan, maupun gedung komersial, tim spesialis KENCANA siap membantu penentuan ukuran, tipe ventilasi, dan distribusi di seluruh Indonesia.
+              {{ isEn
+                ? 'Whether for private residences, large-scale developments, hospitality, or commercial buildings, KENCANA specialists are ready to advise on dimensions, ventilation options, and nationwide distribution.'
+                : 'Baik untuk hunian pribadi, proyek residensial berskala besar, perhotelan, maupun gedung komersial, tim spesialis KENCANA siap membantu penentuan ukuran, tipe ventilasi, dan distribusi di seluruh Indonesia.'
+              }}
             </p>
 
             <!-- 3 Trust Points -->
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 text-xs text-slate-400">
               <div class="flex items-center gap-2">
                 <CheckCircle2 :size="16" class="text-red-500 shrink-0" />
-                <span>Konsultasi Teknis Gratis</span>
+                <span>{{ isEn ? 'Free Technical Consultation' : 'Konsultasi Teknis Gratis' }}</span>
               </div>
               <div class="flex items-center gap-2">
                 <CheckCircle2 :size="16" class="text-red-500 shrink-0" />
-                <span>Jaringan Cabang Nasional</span>
+                <span>{{ isEn ? 'National Branch Network' : 'Jaringan Cabang Nasional' }}</span>
               </div>
               <div class="flex items-center gap-2">
                 <CheckCircle2 :size="16" class="text-emerald-400 shrink-0" />
-                <span>Garansi Resmi Pabrik SNI</span>
+                <span>{{ isEn ? 'Official Factory SNI Warranty' : 'Garansi Resmi Pabrik SNI' }}</span>
               </div>
             </div>
           </div>
@@ -54,13 +67,13 @@ import {
           <!-- Right Action Buttons Column -->
           <div class="lg:col-span-4 flex flex-col gap-3.5">
             <a
-              href="https://wa.me/6281131158000?text=Halo%20Kencana,%20saya%20ingin%20berkonsultasi%20mengenai%20produk%20Pintu%20Baja%20Ringan"
+              :href="whatsappUrl"
               target="_blank"
               rel="noopener noreferrer"
               class="w-full py-4 px-6 rounded-2xl bg-red-600 hover:bg-red-700 active:bg-red-800 text-white font-bold text-xs sm:text-sm tracking-tight shadow-xl shadow-red-600/30 transition-all flex items-center justify-center gap-2.5 group cursor-pointer text-center"
             >
               <PhoneCall :size="18" />
-              <span>Hubungi Halo KENCANA (WhatsApp)</span>
+              <span>{{ isEn ? 'Contact Halo KENCANA (WhatsApp)' : 'Hubungi Halo KENCANA (WhatsApp)' }}</span>
             </a>
 
             <NuxtLink
@@ -68,14 +81,14 @@ import {
               class="w-full py-3.5 px-6 rounded-2xl bg-white/10 hover:bg-white/15 text-white border border-white/20 font-bold text-xs sm:text-sm tracking-tight backdrop-blur-md transition-all flex items-center justify-center gap-2 text-center"
             >
               <Download :size="16" />
-              <span>Unduh Katalog Produk Lengkap</span>
+              <span>{{ isEn ? 'Download Complete Catalog' : 'Unduh Katalog Produk Lengkap' }}</span>
             </NuxtLink>
 
             <NuxtLink
               to="/produk-dekoratif"
               class="w-full py-3.5 px-6 rounded-2xl bg-transparent hover:bg-white/5 text-slate-400 hover:text-white font-semibold text-xs transition-all flex items-center justify-center gap-2 text-center"
             >
-              <span>Eksplorasi Produk Dekoratif Lainnya</span>
+              <span>{{ isEn ? 'Explore Other Decorative Products' : 'Eksplorasi Produk Dekoratif Lainnya' }}</span>
               <ArrowRight :size="14" />
             </NuxtLink>
           </div>
@@ -84,4 +97,3 @@ import {
     </div>
   </section>
 </template>
-

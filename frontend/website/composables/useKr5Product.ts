@@ -47,7 +47,7 @@ export const useKr5Product = () => {
 
   // Parameter specifications (pure HTML table)
   const specDetails: RoofingSpecDetail[] = [
-    { label: 'Nama Produk', value: 'KR-5 (750)' },
+    { label: 'Nama Produk', value: 'KR 5750' },
     { label: 'Lebar Efektif', value: '750 mm' },
     { label: 'Tinggi Gelombang', value: '25 mm' },
     { label: 'Ketebalan', value: '0.25 - 0.50 mm' },
@@ -125,7 +125,7 @@ export const useKr5Product = () => {
   // Modular types list
   const typesList: RoofingTypeItem[] = [
     {
-      name: 'KR-5 (750)',
+      name: 'KR 5750',
       code: 'KR-5-750',
       lebarEfektif: '750 mm',
       tinggiGelombang: '25 mm',
@@ -207,7 +207,7 @@ export const useKr5Product = () => {
   ]
 
   const productData = {
-    title: 'KR-5 (750)',
+    title: 'KR 5750',
     category: 'Roofing & Walling',
     parentCategory: 'Produk',
     parentCategoryUrl: '/produk',
@@ -217,11 +217,11 @@ export const useKr5Product = () => {
     introBadge: 'KENCANA Flagship Series',
     introHeading: 'Solusi Atap 5 Gelombang Terpopuler dengan Alur Pengaman Anti Bocor Teruji',
     introDescription:
-      'Atap KR-5 (750) hadir sebagai solusi atap baja ringan tahan karat dengan profil 5 gelombang trapesium simetris dan bidang antargelombang yang lebar untuk menyalurkan air hujan secara terarah. Dilengkapi sistem alur pengaman overlapping untuk mencegah kebocoran.',
+      'Atap KR 5750 hadir sebagai solusi atap baja ringan tahan karat dengan profil 5 gelombang trapesium simetris dan bidang antargelombang yang lebar untuk menyalurkan air hujan secara terarah. Dilengkapi sistem alur pengaman overlapping untuk mencegah kebocoran.',
     sideImage: '/assets/roofing-walling/atap/kr5.png',
     technicalBannerBg: '/assets/roofing-walling/atap/hero/hero-kr5.png',
     technicalBannerText:
-      'KR5 juga dilengkapi dengan alur pengaman yang fungsinya mencegah kebocoran pada pemakaian atap.',
+      'KR 5750 juga dilengkapi dengan alur pengaman yang fungsinya mencegah kebocoran pada pemakaian atap.',
     technicalDrawingImage: '/assets/roofing-walling/atap/spesifikasi-4-scaled.png',
     model3dUrl: '/assets/roofing-walling/atap/KR5.glb',
     installationVideoUrl: 'https://www.youtube-nocookie.com/embed/N5GcDnf1gok'

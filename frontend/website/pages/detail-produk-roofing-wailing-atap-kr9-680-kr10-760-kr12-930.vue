@@ -41,14 +41,14 @@ const {
 } = useKr9Product()
 
 useHead({
-  title: 'Detail Produk Roofing & Walling / KR-9 (680) - Kencana Ahlinya Baja Ringan',
+  title: 'Detail Produk Roofing & Walling / KR 9680 - Kencana Ahlinya Baja Ringan',
   meta: [
     {
       name: 'description',
       content:
-        'Produk / Roofing & Walling / Atap / KR-9 (680). Atap baja ringan 9 gelombang rapat untuk distribusi aliran air hujan optimal dan bebas bocor dari KENCANA.'
+        'Produk / Roofing & Walling / Atap / KR 9680. Atap baja ringan 9 gelombang rapat untuk distribusi aliran air hujan optimal dan bebas bocor dari KENCANA.'
     },
-    { property: 'og:title', content: 'Detail Produk KR-9 (680) - Kencana Ahlinya Baja Ringan' },
+    { property: 'og:title', content: 'Detail Produk KR 9680 - Kencana Ahlinya Baja Ringan' },
     {
       property: 'og:description',
       content:
@@ -150,11 +150,11 @@ useHead({
       />
     </section>
 
-    <!-- 7. Lightbox Modal: Gambar Teknis Spek KR9-KR10-KR12 Blueprint -->
+    <!-- 7. Lightbox Modal: Gambar Teknis Spek KR 9680 / KR 10760 / KR 12930 Blueprint -->
     <TechnicalDrawingModal
       :is-open="isTechnicalDrawingOpen"
       :image-url="productData.technicalDrawingImage"
-      title="Gambar Teknis Spek KR-9 / KR-10 / KR-12 — KENCANA"
+      title="Gambar Teknis Spek KR 9680 / KR 10760 / KR 12930 — KENCANA"
       @close="closeTechnicalDrawing"
     />
   </div>

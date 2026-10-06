@@ -1,7 +1,9 @@
 <script setup lang="ts">
 import { ArrowUpRight, ChevronRight } from 'lucide-vue-next'
 import { useRoofingWallingProducts } from '~/composables/useRoofingWallingProducts'
+import { useI18n } from '~/composables/useI18n'
 
+const { locale } = useI18n()
 const { categoryCards } = useRoofingWallingProducts()
 </script>
 
@@ -11,7 +13,7 @@ const { categoryCards } = useRoofingWallingProducts()
     <div class="mb-8 sm:mb-10">
       <nav class="flex items-center gap-2 text-xs sm:text-sm text-slate-500 font-medium" aria-label="Breadcrumb">
         <NuxtLink to="/produk" class="hover:text-[#E31E24] transition-colors">
-          Produk
+          {{ locale === 'en' ? 'Products' : 'Produk' }}
         </NuxtLink>
         <ChevronRight class="w-3.5 h-3.5 text-slate-400" />
         <span class="text-[#E31E24] font-bold" aria-current="page">
@@ -54,4 +56,3 @@ const { categoryCards } = useRoofingWallingProducts()
     </div>
   </section>
 </template>
-

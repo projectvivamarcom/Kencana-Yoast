@@ -1,18 +1,18 @@
 <script setup lang="ts">
+import { computed } from 'vue'
 import {
   Bath,
   CheckCircle2,
-  ArrowLeftRight,
-  Maximize2,
   FileText,
-  Droplets,
-  Wind,
-  Sun,
   Home
 } from 'lucide-vue-next'
+import { useI18n } from '~/composables/useI18n'
 import type { PintuModelItem, PintuDoorSwing } from '~/composables/usePintuProduct'
 
-const props = defineProps<{
+const { locale } = useI18n()
+const isEn = computed(() => locale.value === 'en')
+
+defineProps<{
   models: PintuModelItem[]
   activeModel: PintuModelItem
   activeDoorSwing: PintuDoorSwing
@@ -33,15 +33,18 @@ const emit = defineEmits<{
       <div class="max-w-3xl mb-12 sm:mb-16">
         <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider text-red-600 bg-red-50 border border-red-100 mb-3 shadow-2xs">
           <Bath :size="14" />
-          Katalog Resmi Pintu Kamar Mandi
+          {{ isEn ? 'Official Bathroom Door Catalog' : 'Katalog Resmi Pintu Kamar Mandi' }}
         </div>
 
         <h2 class="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight mb-4">
-          Pintu Kamar Mandi KENCANA: 100% Tahan Air, Anti Lapuk &amp; Berventilasi
+          {{ isEn ? 'KENCANA Bathroom Doors: 100% Waterproof, Rot-Free & Ventilated' : 'Pintu Kamar Mandi KENCANA: 100% Tahan Air, Anti Lapuk & Berventilasi' }}
         </h2>
 
         <p class="text-sm sm:text-base md:text-lg text-slate-600 leading-relaxed">
-          Pintu Kamar Mandi KENCANA hadir sebagai solusi inovatif berbahan baja ringan yang kuat, tahan lama, dan cocok untuk area lembap. Memiliki daya tahan luar biasa terhadap <b>kelembaban, karat, serta bebas dari rayap dan pelapukan</b>.
+          {{ isEn
+            ? 'KENCANA Bathroom Doors provide an innovative lightweight steel solution, sturdy, durable, and ideal for humid spaces. Exceptional resistance against humidity, corrosion, termites, and rotting.'
+            : 'Pintu Kamar Mandi KENCANA hadir sebagai solusi inovatif berbahan baja ringan yang kuat, tahan lama, dan cocok untuk area lembap. Memiliki daya tahan luar biasa terhadap kelembaban, karat, serta bebas dari rayap dan pelapukan.'
+          }}
         </p>
       </div>
 
@@ -49,10 +52,10 @@ const emit = defineEmits<{
       <div class="mb-10">
         <div class="flex items-center justify-between mb-3">
           <span class="text-xs font-bold uppercase tracking-wider text-slate-500">
-            Pilih Model Pintu Kamar Mandi:
+            {{ isEn ? 'Select Bathroom Door Model:' : 'Pilih Model Pintu Kamar Mandi:' }}
           </span>
           <span class="text-xs font-semibold text-slate-500">
-            6 Pilihan Tipe Ventilasi &amp; Panel
+            {{ isEn ? '6 Ventilation & Panel Type Options' : '6 Pilihan Tipe Ventilasi & Panel' }}
           </span>
         </div>
 
@@ -109,7 +112,7 @@ const emit = defineEmits<{
                 </span>
 
                 <span class="text-[11px] font-semibold text-slate-500 bg-white px-2.5 py-1 rounded-full border border-slate-200">
-                  {{ activeDoorSwing === 'kanan' ? 'Bukaan Kanan' : 'Bukaan Kiri' }}
+                  {{ activeDoorSwing === 'kanan' ? (isEn ? 'Right Hand Swing' : 'Bukaan Kanan') : (isEn ? 'Left Hand Swing' : 'Bukaan Kiri') }}
                 </span>
               </div>
 
@@ -119,7 +122,6 @@ const emit = defineEmits<{
                   class="relative h-full w-auto transition-transform duration-500 ease-out"
                   :class="activeDoorSwing === 'kiri' ? 'scale-x-[-1]' : ''"
                 >
-                  <!-- We crop 9% bottom to remove baked-in text cleanly and render true HTML below -->
                   <img
                     :src="activeModel.image"
                     :alt="'Pintu Kamar Mandi KENCANA ' + activeModel.name"
@@ -131,8 +133,8 @@ const emit = defineEmits<{
               <!-- Swing Direction Toggle Buttons -->
               <div class="w-full pt-4 border-t border-slate-200/80 mt-2">
                 <div class="flex items-center justify-between text-xs font-semibold text-slate-600 mb-2">
-                  <span>Arah Bukaan Daun:</span>
-                  <span class="text-[11px] text-slate-400">Pilihan Bukaan</span>
+                  <span>{{ isEn ? 'Door Swing Direction:' : 'Arah Bukaan Daun:' }}</span>
+                  <span class="text-[11px] text-slate-400">{{ isEn ? 'Swing Options' : 'Pilihan Bukaan' }}</span>
                 </div>
 
                 <div class="grid grid-cols-2 gap-2">
@@ -144,7 +146,7 @@ const emit = defineEmits<{
                       ? 'bg-red-600 text-white shadow-xs'
                       : 'bg-white text-slate-700 hover:bg-slate-50 border border-slate-200'"
                   >
-                    <span>&larr; Bukaan Kiri</span>
+                    <span>&larr; {{ isEn ? 'Left Hand Swing' : 'Bukaan Kiri' }}</span>
                   </button>
 
                   <button
@@ -155,7 +157,7 @@ const emit = defineEmits<{
                       ? 'bg-red-600 text-white shadow-xs'
                       : 'bg-white text-slate-700 hover:bg-slate-50 border border-slate-200'"
                   >
-                    <span>Bukaan Kanan &rarr;</span>
+                    <span>{{ isEn ? 'Right Hand Swing' : 'Bukaan Kanan' }} &rarr;</span>
                   </button>
                 </div>
               </div>
@@ -170,12 +172,12 @@ const emit = defineEmits<{
                   {{ activeModel.badge }}
                 </span>
                 <span class="px-3 py-1 rounded-full text-xs font-semibold text-blue-600 bg-blue-50 border border-blue-100">
-                  100% Waterproof Area Basah
+                  {{ isEn ? '100% Waterproof Wet Area' : '100% Waterproof Area Basah' }}
                 </span>
               </div>
 
               <h3 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight">
-                Pintu Kamar Mandi Tipe {{ activeModel.name }}
+                {{ isEn ? 'Bathroom Door Type' : 'Pintu Kamar Mandi Tipe' }} {{ activeModel.name }}
               </h3>
 
               <p class="text-xs sm:text-sm md:text-base text-slate-600 leading-relaxed font-normal">
@@ -186,22 +188,22 @@ const emit = defineEmits<{
             <!-- Specs Grid -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
               <div class="p-3.5 rounded-xl bg-white border border-slate-200/70 text-xs">
-                <span class="text-slate-500 font-medium block mb-0.5">Sistem Ventilasi:</span>
+                <span class="text-slate-500 font-medium block mb-0.5">{{ isEn ? 'Ventilation System:' : 'Sistem Ventilasi:' }}</span>
                 <span class="text-slate-900 font-bold">{{ activeModel.finishType }}</span>
               </div>
 
               <div class="p-3.5 rounded-xl bg-white border border-slate-200/70 text-xs">
-                <span class="text-slate-500 font-medium block mb-0.5">Warna Karakter:</span>
+                <span class="text-slate-500 font-medium block mb-0.5">{{ isEn ? 'Character Color:' : 'Warna Karakter:' }}</span>
                 <span class="text-slate-900 font-bold">{{ activeModel.colorName }}</span>
               </div>
 
               <div class="p-3.5 rounded-xl bg-white border border-slate-200/70 text-xs">
-                <span class="text-slate-500 font-medium block mb-0.5">Dimensi Standar (L × T):</span>
+                <span class="text-slate-500 font-medium block mb-0.5">{{ isEn ? 'Standard Dimensions (W × H):' : 'Dimensi Standar (L × T):' }}</span>
                 <span class="text-slate-900 font-bold">{{ activeModel.dimensions }}</span>
               </div>
 
               <div class="p-3.5 rounded-xl bg-white border border-slate-200/70 text-xs">
-                <span class="text-slate-500 font-medium block mb-0.5">Area Rekomendasi:</span>
+                <span class="text-slate-500 font-medium block mb-0.5">{{ isEn ? 'Recommended Area:' : 'Area Rekomendasi:' }}</span>
                 <span class="text-slate-900 font-bold">{{ activeModel.idealFor }}</span>
               </div>
             </div>
@@ -209,7 +211,7 @@ const emit = defineEmits<{
             <!-- Features Bullet Points -->
             <div class="space-y-2.5 pt-2">
               <span class="text-xs font-bold uppercase tracking-wider text-slate-500 block">
-                Keunggulan Spesifik Model {{ activeModel.name }}:
+                {{ isEn ? `Specific Advantages of Model ${activeModel.name}:` : `Keunggulan Spesifik Model ${activeModel.name}:` }}
               </span>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
                 <div
@@ -232,7 +234,7 @@ const emit = defineEmits<{
                   class="inline-flex items-center gap-2 px-5 py-3 rounded-xl text-xs sm:text-sm font-bold text-white bg-blue-600 hover:bg-blue-700 transition-colors shadow-md shadow-blue-600/20 cursor-pointer"
                 >
                   <Home :size="16" class="text-white" />
-                  <span>Lihat di Ruang Nyata</span>
+                  <span>{{ isEn ? 'View in Real Room' : 'Lihat di Ruang Nyata' }}</span>
                 </button>
 
                 <button
@@ -241,12 +243,12 @@ const emit = defineEmits<{
                   class="inline-flex items-center gap-2 px-4 py-3 rounded-xl text-xs sm:text-sm font-bold text-slate-900 bg-white hover:bg-slate-100 transition-colors border border-slate-200 cursor-pointer shadow-2xs"
                 >
                   <FileText :size="16" class="text-red-600" />
-                  <span>Gambar Teknis</span>
+                  <span>{{ isEn ? 'Technical Drawing' : 'Gambar Teknis' }}</span>
                 </button>
               </div>
 
               <span class="text-xs text-slate-500 font-medium">
-                *Tahan semprotan air dan zat kimia pembersih
+                {{ isEn ? '*Resistant to water splashes and cleaning chemicals' : '*Tahan semprotan air dan zat kimia pembersih' }}
               </span>
             </div>
           </div>
@@ -255,4 +257,3 @@ const emit = defineEmits<{
     </div>
   </section>
 </template>
-

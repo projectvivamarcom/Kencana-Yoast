@@ -1,6 +1,7 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { ref, computed } from 'vue'
 import { DoorClosed, ArrowRight } from 'lucide-vue-next'
+import { useI18n } from '~/composables/useI18n'
 
 interface AccordionItem {
   id: number
@@ -10,29 +11,38 @@ interface AccordionItem {
   link: string
 }
 
-const items: AccordionItem[] = [
+const { locale } = useI18n()
+const isEn = computed(() => locale.value === 'en')
+
+const items = computed<AccordionItem[]>(() => [
   {
     id: 1,
-    title: 'Pintu Kamar Mandi',
-    subtitle: 'Trik Agar Pintu Kamar Mandi Bebas dari Jamur. Lihat selengkapnya tentang proyek ini.',
+    title: isEn.value ? 'Bathroom Doors' : 'Pintu Kamar Mandi',
+    subtitle: isEn.value
+      ? 'Tips to keep bathroom doors mold-free. Learn more about this project.'
+      : 'Trik Agar Pintu Kamar Mandi Bebas dari Jamur. Lihat selengkapnya tentang proyek ini.',
     image: '/assets/pintu/classic/accordion-km-1.webp',
     link: '/articles/trik-agar-pintu-kamar-mandi-bebas-dari-jamur'
   },
   {
     id: 2,
-    title: 'Pintu Ruangan',
-    subtitle: 'Pintu Ruangan KENCANA: Estetika dan Durabilitas Karya Anak Bangsa. Lihat selengkapnya tentang proyek ini.',
+    title: isEn.value ? 'Room Doors' : 'Pintu Ruangan',
+    subtitle: isEn.value
+      ? 'KENCANA Room Doors: Aesthetics and durability crafted with pride. Learn more about this project.'
+      : 'Pintu Ruangan KENCANA: Estetika dan Durabilitas Karya Anak Bangsa. Lihat selengkapnya tentang proyek ini.',
     image: '/assets/pintu/classic/accordion-ruangan-2.webp',
     link: '/articles/pintu-ruangan-kencana-baja-ringan'
   },
   {
     id: 3,
-    title: 'Pintu Kamar Mandi',
-    subtitle: 'Pintu Kamar Mandi KENCANA, Jadi Pelengkap Tampilan Rumah Minimalis. Lihat selengkapnya tentang proyek ini.',
+    title: isEn.value ? 'Bathroom Doors' : 'Pintu Kamar Mandi',
+    subtitle: isEn.value
+      ? 'KENCANA Bathroom Doors: Completing the look of minimalist modern homes. Learn more about this project.'
+      : 'Pintu Kamar Mandi KENCANA, Jadi Pelengkap Tampilan Rumah Minimalis. Lihat selengkapnya tentang proyek ini.',
     image: '/assets/pintu/classic/accordion-km-1.webp',
     link: '/articles/pintu-kamar-mandi-kencana-jadi-pelengkap-tampilan-rumah-minimalis'
   }
-]
+])
 
 const activeId = ref(1)
 
@@ -53,7 +63,7 @@ const onKeydown = (e: KeyboardEvent, id: number) => {
     <!-- Section Header -->
     <div class="mb-8 sm:mb-10 max-w-2xl">
       <span class="inline-block text-[#E62129] text-xs sm:text-sm font-semibold tracking-[0.15em] uppercase mb-2">
-        Referensi Proyek
+        {{ isEn ? 'Project References' : 'Referensi Proyek' }}
       </span>
     </div>
 
@@ -61,7 +71,7 @@ const onKeydown = (e: KeyboardEvent, id: number) => {
     <div
       class="hidden md:flex flex-row items-center justify-center gap-[19px] w-full h-[441px]"
       role="tablist"
-      aria-label="Referensi proyek pintu"
+      :aria-label="isEn ? 'Door project references' : 'Referensi proyek pintu'"
     >
       <div
         v-for="item in items"
@@ -106,7 +116,7 @@ const onKeydown = (e: KeyboardEvent, id: number) => {
             rel="noopener noreferrer"
             class="relative z-20 inline-flex items-center gap-1.5 px-5 py-2 rounded-full bg-[#BC0000] hover:bg-red-700 text-white text-xs font-semibold shadow-lg transition-all duration-300 transform hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60"
           >
-            <span>Lihat Proyek</span>
+            <span>{{ isEn ? 'View Project' : 'Lihat Proyek' }}</span>
             <ArrowRight class="w-3.5 h-3.5" />
           </a>
         </div>
@@ -153,7 +163,7 @@ const onKeydown = (e: KeyboardEvent, id: number) => {
             rel="noopener noreferrer"
             class="inline-flex items-center gap-1.5 px-4 py-1.5 font-['Plus_Jakarta_Sans',sans-serif] text-[11px] font-semibold text-white bg-[#BC0000] hover:bg-red-700 rounded-full transition-colors duration-200"
           >
-            Lihat Proyek
+            {{ isEn ? 'View Project' : 'Lihat Proyek' }}
             <ArrowRight class="w-3 h-3" />
           </a>
         </div>
@@ -180,7 +190,6 @@ const onKeydown = (e: KeyboardEvent, id: number) => {
   }
   to {
     opacity: 1;
-    transform: translateY(0);
   }
 }
 
