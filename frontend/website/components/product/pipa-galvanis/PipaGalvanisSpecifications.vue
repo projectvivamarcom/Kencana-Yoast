@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ShieldCheck, CheckCircle2, Award, Ruler, Palette } from 'lucide-vue-next'
+// Local line art icons used
 import { usePipaGalvanisProduct } from '~/composables/usePipaGalvanisProduct'
 
 const { specifications, productInfo } = usePipaGalvanisProduct()
@@ -30,7 +30,7 @@ const { specifications, productInfo } = usePipaGalvanisProduct()
               <span class="px-3 py-1 rounded-full bg-red-50 text-[#E31E24] text-xs font-bold uppercase">
                 Standar SNI
               </span>
-              <ShieldCheck class="w-5 h-5 text-red-600" />
+              <img src="/assets/img/icon/certificate 1.png" alt="Standar SNI" class="w-5 h-5 max-w-5 max-h-5 object-contain" loading="lazy" />
             </div>
             <div class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1">
               Bahan Material
@@ -60,7 +60,7 @@ const { specifications, productInfo } = usePipaGalvanisProduct()
               <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-800 text-xs font-bold uppercase">
                 Rentang Ketebalan
               </span>
-              <Ruler class="w-5 h-5 text-slate-700" />
+              <img src="/assets/img/icon/measure 1 [Vectorized].png" alt="Ukuran" class="w-5 h-5 max-w-5 max-h-5 object-contain" loading="lazy" />
             </div>
             <div class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1">
               Rentang Ketebalan Riil
@@ -92,7 +92,7 @@ const { specifications, productInfo } = usePipaGalvanisProduct()
               <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-800 text-xs font-bold uppercase">
                 Finishing Warna
               </span>
-              <Palette class="w-5 h-5 text-slate-700" />
+              <img src="/assets/img/icon/art 1.png" alt="Warna" class="w-5 h-5 max-w-5 max-h-5 object-contain" loading="lazy" />
             </div>
             <div class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1">
               Pilihan Warna
@@ -139,7 +139,7 @@ const { specifications, productInfo } = usePipaGalvanisProduct()
             :class="idx % 2 === 0 ? 'bg-white' : 'bg-slate-50/40'"
           >
             <div class="sm:col-span-4 text-xs sm:text-sm font-bold text-slate-900 mb-1 sm:mb-0 flex items-center gap-2">
-              <CheckCircle2 class="w-3.5 h-3.5 text-[#E31E24] shrink-0" />
+              <svg class="w-3.5 h-3.5 text-[#E31E24] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
               <span>{{ spec.label }}</span>
             </div>
             <div class="sm:col-span-8 text-xs sm:text-sm text-slate-700 font-semibold flex items-center">

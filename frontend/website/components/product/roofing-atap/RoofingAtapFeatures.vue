@@ -2,24 +2,12 @@
 import { ref } from 'vue'
 import {
   Sparkles,
-  Droplets,
-  ShieldCheck,
-  Minimize2,
-  Maximize2,
-  Zap,
-  Wind,
-  Layers,
-  Anchor,
-  Sun,
-  Hammer,
-  CheckCircle2,
-  Award,
-  Check,
   ZoomIn,
   Image as ImageIcon
 } from 'lucide-vue-next'
 import type { RoofingAtapFeature } from '~/composables/useRoofingAtapDetailProducts'
 import { useI18n } from '~/composables/useI18n'
+import { getFeatureIconUrl } from '~/composables/useProductFeatureIcon'
 
 const { t, locale } = useI18n()
 
@@ -30,23 +18,6 @@ defineProps<{
 }>()
 
 const isModalOpen = ref(false)
-
-const getIconComponent = (iconName: string) => {
-  switch (iconName) {
-    case 'Droplets': return Droplets
-    case 'ShieldCheck': return ShieldCheck
-    case 'Minimize2': return Minimize2
-    case 'Maximize2': return Maximize2
-    case 'Zap': return Zap
-    case 'Wind': return Wind
-    case 'Layers': return Layers
-    case 'Anchor': return Anchor
-    case 'Sun': return Sun
-    case 'Hammer': return Hammer
-    case 'Award': return Award
-    default: return CheckCircle2
-  }
-}
 </script>
 
 <template>
@@ -104,9 +75,14 @@ const getIconComponent = (iconName: string) => {
           class="bg-white rounded-2xl p-6 sm:p-7 border border-slate-200 shadow-2xs hover:shadow-md hover:border-red-200 transition-all duration-300 flex flex-col justify-between group"
         >
           <div>
-            <!-- Icon Box -->
-            <div class="w-12 h-12 rounded-2xl bg-red-50 text-[#E31E24] group-hover:bg-[#E31E24] group-hover:text-white transition-colors duration-300 flex items-center justify-center mb-5 shadow-2xs">
-              <component :is="getIconComponent(feature.icon)" class="w-6 h-6" />
+            <!-- Feature Icon: Clean line art from assets/img/icon, proportional & undistorted -->
+            <div class="w-12 h-12 flex items-center justify-start mb-4 shrink-0">
+              <img
+                :src="getFeatureIconUrl(feature, idx)"
+                :alt="feature.title"
+                class="w-10 h-10 max-w-10 max-h-10 object-contain group-hover:scale-105 transition-transform duration-200"
+                loading="lazy"
+              />
             </div>
 
             <!-- Subtitle Badge -->
@@ -127,7 +103,7 @@ const getIconComponent = (iconName: string) => {
 
           <!-- Bottom check marker -->
           <div class="mt-6 pt-4 border-t border-slate-100 flex items-center gap-2 text-xs font-bold text-emerald-600">
-            <Check class="w-3.5 h-3.5" />
+            <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
             <span>{{ locale === 'en' ? 'KENCANA Proven Quality' : 'Kualitas Teruji KENCANA' }}</span>
           </div>
         </div>
@@ -137,7 +113,7 @@ const getIconComponent = (iconName: string) => {
       <div class="mt-10 bg-gradient-to-r from-slate-900 to-slate-800 text-white rounded-2xl p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6 shadow-md">
         <div class="flex items-center gap-4">
           <div class="w-12 h-12 rounded-xl bg-red-600 text-white flex items-center justify-center shrink-0">
-            <Award class="w-6 h-6" />
+            <img src="/assets/img/icon/certificate 1.png" alt="Garansi SNI" class="w-6 h-6 object-contain" />
           </div>
           <div>
             <h4 class="text-base sm:text-lg font-bold text-white">{{ locale === 'en' ? 'Zinium Steel Material Warranty SNI' : 'Garansi Material Baja Zinium SNI' }}</h4>

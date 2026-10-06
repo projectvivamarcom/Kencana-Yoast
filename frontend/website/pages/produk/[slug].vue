@@ -124,18 +124,18 @@ const waLink = computed(() => {
 
 // SEO Head
 useHead({
-  title: p.value.seo_title || `${p.value.name} - Kencana Ahlinya Baja Ringan`,
+  title: computed(() => p.value.seo_title || `${p.value.name} - ${locale.value === 'en' ? 'Kencana Lightweight Steel Expert' : 'Kencana Ahlinya Baja Ringan'}`),
   meta: [
     {
       name: 'description',
-      content: p.value.meta_description || p.value.tagline || p.value.description || ''
+      content: computed(() => p.value.meta_description || p.value.tagline || p.value.description || '')
     },
-    { property: 'og:title', content: p.value.seo_title || p.value.name },
+    { property: 'og:title', content: computed(() => p.value.seo_title || p.value.name) },
     {
       property: 'og:description',
-      content: p.value.meta_description || p.value.tagline || ''
+      content: computed(() => p.value.meta_description || p.value.tagline || '')
     },
-    { property: 'og:image', content: p.value.og_image || p.value.hero_image || '/assets/img/ceil.png' },
+    { property: 'og:image', content: computed(() => p.value.og_image || p.value.hero_image || '/assets/img/ceil.png') },
     { property: 'og:type', content: 'product' }
   ],
   script: [
@@ -177,7 +177,7 @@ useHead({
       :banner-text="f.banner_text || ''"
       :technical-image="technicalDrawingImage"
       :banner-bg-image="f.banner_bg_image || ''"
-      :cta-text="f.cta_text || 'Konsultasi Sekarang'"
+      :cta-text="f.cta_text || (locale === 'en' ? 'Consult Now' : 'Konsultasi Sekarang')"
       :cta-url="waLink"
       @open-technical-drawing="openTechnicalDrawing"
     />

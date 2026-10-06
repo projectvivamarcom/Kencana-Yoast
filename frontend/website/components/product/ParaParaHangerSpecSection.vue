@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref, computed, onMounted, nextTick } from 'vue'
-import { Maximize2, RotateCcw, ShieldCheck, BugOff, Feather, Wrench } from 'lucide-vue-next'
+import { Maximize2, RotateCcw } from 'lucide-vue-next'
 import type { ParaParaColorSwatch } from '~/composables/useParaParaProduct'
 import { useI18n } from '~/composables/useI18n'
 
@@ -376,8 +376,13 @@ const resetCamera = () => {
 
         <div class="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto">
           <div class="bg-[#F8F9FA] rounded-2xl p-4 sm:p-5 border border-slate-200/80 shadow-2xs hover:shadow-xs transition-all flex flex-col items-center justify-center text-center group">
-            <div class="w-10 h-10 rounded-xl bg-red-50 text-red-600 flex items-center justify-center mb-2.5 group-hover:scale-110 transition-transform">
-              <ShieldCheck :size="20" />
+            <div class="w-10 h-10 flex items-center justify-center mb-2.5 group-hover:scale-110 transition-transform">
+              <img
+                src="/assets/img/icon/benefit 1 [Vectorized].png"
+                alt="Tidak Mudah Berkarat"
+                class="w-7 h-7 max-w-7 max-h-7 object-contain"
+                loading="lazy"
+              />
             </div>
             <span class="text-xs sm:text-sm font-bold text-slate-900">
               {{ isEn ? 'Rust Resistant' : 'Tidak Mudah Berkarat' }}
@@ -388,8 +393,13 @@ const resetCamera = () => {
           </div>
 
           <div class="bg-[#F8F9FA] rounded-2xl p-4 sm:p-5 border border-slate-200/80 shadow-2xs hover:shadow-xs transition-all flex flex-col items-center justify-center text-center group">
-            <div class="w-10 h-10 rounded-xl bg-red-50 text-red-600 flex items-center justify-center mb-2.5 group-hover:scale-110 transition-transform">
-              <BugOff :size="20" />
+            <div class="w-10 h-10 flex items-center justify-center mb-2.5 group-hover:scale-110 transition-transform">
+              <img
+                src="/assets/img/icon/bug_690870 1 [Vectorized].png"
+                alt="Anti Rayap"
+                class="w-7 h-7 max-w-7 max-h-7 object-contain"
+                loading="lazy"
+              />
             </div>
             <span class="text-xs sm:text-sm font-bold text-slate-900">
               {{ isEn ? 'Termite Resistant' : 'Anti Rayap' }}
@@ -400,8 +410,13 @@ const resetCamera = () => {
           </div>
 
           <div class="bg-[#F8F9FA] rounded-2xl p-4 sm:p-5 border border-slate-200/80 shadow-2xs hover:shadow-xs transition-all flex flex-col items-center justify-center text-center group">
-            <div class="w-10 h-10 rounded-xl bg-red-50 text-red-600 flex items-center justify-center mb-2.5 group-hover:scale-110 transition-transform">
-              <Feather :size="20" />
+            <div class="w-10 h-10 flex items-center justify-center mb-2.5 group-hover:scale-110 transition-transform">
+              <img
+                src="/assets/img/icon/fabric 1.png"
+                alt="Ringan Namun Kuat"
+                class="w-7 h-7 max-w-7 max-h-7 object-contain"
+                loading="lazy"
+              />
             </div>
             <span class="text-xs sm:text-sm font-bold text-slate-900">
               {{ isEn ? 'Lightweight Yet Strong' : 'Ringan Namun Kuat' }}
@@ -412,8 +427,13 @@ const resetCamera = () => {
           </div>
 
           <div class="bg-[#F8F9FA] rounded-2xl p-4 sm:p-5 border border-slate-200/80 shadow-2xs hover:shadow-xs transition-all flex flex-col items-center justify-center text-center group">
-            <div class="w-10 h-10 rounded-xl bg-red-50 text-red-600 flex items-center justify-center mb-2.5 group-hover:scale-110 transition-transform">
-              <Wrench :size="20" />
+            <div class="w-10 h-10 flex items-center justify-center mb-2.5 group-hover:scale-110 transition-transform">
+              <img
+                src="/assets/img/icon/setting 1.png"
+                alt="Pemasangan Mudah"
+                class="w-7 h-7 max-w-7 max-h-7 object-contain"
+                loading="lazy"
+              />
             </div>
             <span class="text-xs sm:text-sm font-bold text-slate-900">
               {{ isEn ? 'Easy Installation' : 'Pemasangan Mudah' }}

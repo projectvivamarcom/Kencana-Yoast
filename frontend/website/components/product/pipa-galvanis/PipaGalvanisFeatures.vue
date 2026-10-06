@@ -1,19 +1,8 @@
 <script setup lang="ts">
-import { ShieldCheck, Layers, Ruler, Square, Sparkles } from 'lucide-vue-next'
 import { usePipaGalvanisProduct } from '~/composables/usePipaGalvanisProduct'
+import { getFeatureIconUrl } from '~/composables/useProductFeatureIcon'
 
 const { features } = usePipaGalvanisProduct()
-
-const getIcon = (iconName: string) => {
-  switch (iconName) {
-    case 'ShieldCheck': return ShieldCheck
-    case 'Layers': return Layers
-    case 'Ruler': return Ruler
-    case 'Square': return Square
-    case 'Sparkles': return Sparkles
-    default: return ShieldCheck
-  }
-}
 </script>
 
 <template>
@@ -42,8 +31,13 @@ const getIcon = (iconName: string) => {
         >
           <div>
             <div class="flex items-center justify-between mb-5">
-              <div class="w-12 h-12 rounded-2xl bg-red-50 text-[#E31E24] flex items-center justify-center border border-red-100 group-hover:scale-110 group-hover:bg-[#E31E24] group-hover:text-white transition-all duration-300 shadow-2xs">
-                <component :is="getIcon(feature.icon)" class="w-6 h-6" />
+              <div class="w-12 h-12 flex items-center justify-start shrink-0">
+                <img
+                  :src="getFeatureIconUrl(feature, idx)"
+                  :alt="feature.title"
+                  class="w-10 h-10 max-w-10 max-h-10 object-contain group-hover:scale-105 transition-transform duration-200"
+                  loading="lazy"
+                />
               </div>
               <span class="text-xs font-black text-slate-300 group-hover:text-red-200 transition-colors">
                 #0{{ idx + 1 }}

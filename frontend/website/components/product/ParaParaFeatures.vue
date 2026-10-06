@@ -1,30 +1,10 @@
 <script setup lang="ts">
-import {
-  Sparkles,
-  Wind,
-  SunMedium,
-  Zap,
-  ShieldCheck,
-  EyeOff,
-  Palette,
-  Wrench
-} from 'lucide-vue-next'
+import { getFeatureIconUrl } from '~/composables/useProductFeatureIcon'
 import type { ParaParaFeatureItem } from '~/composables/useParaParaProduct'
 
 defineProps<{
   features: ParaParaFeatureItem[]
 }>()
-
-const iconMap = [
-  Sparkles,    // 1. Estetika Modern & Elegan
-  Wind,        // 2. Sirkulasi Udara Lancar
-  SunMedium,   // 3. Pengaturan Cahaya Alami
-  Zap,         // 4. Efisiensi Energi Bangunan
-  ShieldCheck, // 5. Anti Rayap & Tahan Karat
-  EyeOff,      // 6. Penghalang Visual Elegan
-  Palette,     // 7. Varian Warna Eksklusif
-  Wrench       // 8. Bebas Perawatan & Tahan Lama
-]
 </script>
 
 <template>

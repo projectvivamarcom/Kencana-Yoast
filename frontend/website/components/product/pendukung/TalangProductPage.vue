@@ -1,12 +1,6 @@
 <script setup lang="ts">
 import { ref, computed, onMounted, nextTick } from 'vue'
 import {
-  ShieldCheck,
-  Zap,
-  Droplets,
-  Ruler,
-  Feather,
-  CheckCircle2,
   Maximize2,
   RotateCcw
 } from 'lucide-vue-next'

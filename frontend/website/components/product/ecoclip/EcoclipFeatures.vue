@@ -1,28 +1,10 @@
 <script setup lang="ts">
-import {
-  ShieldCheck,
-  Layers,
-  Lock,
-  Droplets,
-  Truck,
-  Wind,
-  Coins
-} from 'lucide-vue-next'
+import { getFeatureIconUrl } from '~/composables/useProductFeatureIcon'
 import type { EcoclipFeatureItem } from '~/composables/useEcoclipProduct'
 
 defineProps<{
   features: EcoclipFeatureItem[]
 }>()
-
-const iconMap = [
-  ShieldCheck, // 1. Tidak mengalami pelubangan (Boltless)
-  Layers,      // 2. Profil pengunci
-  Lock,        // 3. Pengikat tersembunyi
-  Droplets,    // 4. Tahan bocor
-  Truck,       // 5. Fasilitas Roll On Site (ROS)
-  Wind,        // 6. Menahan beban angin yang cukup kuat
-  Coins        // 7. Mengurangi biaya perawatan atap
-]
 </script>
 
 <template>

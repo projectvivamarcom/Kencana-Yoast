@@ -13,7 +13,7 @@ export const websiteApi = {
     return unref(articles)
   },
   async getProducts() {
-    return useProducts().products
+    return unref(useProducts().products)
   },
   async getBranches() {
     return useBranches().branches

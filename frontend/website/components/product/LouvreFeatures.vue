@@ -1,32 +1,10 @@
 <script setup lang="ts">
-import {
-  Settings2,
-  Scale,
-  Ruler,
-  Building2,
-  Umbrella,
-  Wind,
-  PaintBucket,
-  ShieldCheck,
-  Layers
-} from 'lucide-vue-next'
+import { getFeatureIconUrl } from '~/composables/useProductFeatureIcon'
 import type { LouvreFeatureItem } from '~/composables/useLouvreProduct'
 
 defineProps<{
   features: LouvreFeatureItem[]
 }>()
-
-const iconMap = [
-  Settings2,     // 1. Pemasangan lebih praktis & cepat
-  Scale,         // 2. Biaya pemasangan lebih efisien
-  Ruler,         // 3. Ukuran sesuai permintaan
-  Building2,     // 4. Desain minimalis dan estetik
-  Umbrella,      // 5. Desain meminimalkan tampias air hujan
-  Wind,          // 6. Dirancang untuk sirkulasi udara
-  PaintBucket,   // 7. Tidak perlu dicat
-  ShieldCheck,   // 8. Tahan Karat
-  Layers         // 9. Bahan yang berkualitas
-]
 </script>
 
 

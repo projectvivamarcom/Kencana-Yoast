@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { FileText, ShieldCheck, Ruler, Compass, Layers, CheckCircle2, ZoomIn, Box, Image as ImageIcon } from 'lucide-vue-next'
+import { FileText, ZoomIn, Box, Image as ImageIcon } from 'lucide-vue-next'
 import type { RoofingAtapDetail } from '~/composables/useRoofingAtapDetailProducts'
 import { useI18n } from '~/composables/useI18n'
 
@@ -42,32 +42,32 @@ const openImageModal = (src: string, title: string) => {
       <!-- Quick Metrics Grid -->
       <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-10">
         <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-2xs text-center flex flex-col items-center">
-          <div class="w-10 h-10 rounded-xl bg-red-50 text-[#E31E24] flex items-center justify-center mb-3">
-            <Ruler class="w-5 h-5" />
+          <div class="w-10 h-10 rounded-xl bg-red-50 flex items-center justify-center mb-3">
+            <img src="/assets/img/icon/measure 1 [Vectorized].png" class="w-6 h-6 object-contain" alt="" />
           </div>
           <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">{{ t('product_page.effective_width') }}</span>
           <span class="text-base sm:text-lg font-extrabold text-slate-900 mt-1">{{ product.lebarEfektif }}</span>
         </div>
 
         <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-2xs text-center flex flex-col items-center">
-          <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center mb-3">
-            <Layers class="w-5 h-5" />
+          <div class="w-10 h-10 rounded-xl bg-blue-50 flex items-center justify-center mb-3">
+            <img src="/assets/img/icon/thickness 1 [Vectorized].png" class="w-6 h-6 object-contain" alt="" />
           </div>
           <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">{{ t('product_page.standard_thickness') }}</span>
           <span class="text-base sm:text-lg font-extrabold text-slate-900 mt-1">{{ product.tebalStandar }}</span>
         </div>
 
         <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-2xs text-center flex flex-col items-center">
-          <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center mb-3">
-            <Compass class="w-5 h-5" />
+          <div class="w-10 h-10 rounded-xl bg-emerald-50 flex items-center justify-center mb-3">
+            <img src="/assets/img/icon/corner 1.png" class="w-6 h-6 object-contain" alt="" />
           </div>
           <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">{{ t('product_page.min_slope') }}</span>
           <span class="text-base sm:text-lg font-extrabold text-slate-900 mt-1">{{ product.kemiringanMin }}</span>
         </div>
 
         <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-2xs text-center flex flex-col items-center">
-          <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center mb-3">
-            <ShieldCheck class="w-5 h-5" />
+          <div class="w-10 h-10 rounded-xl bg-amber-50 flex items-center justify-center mb-3">
+            <img src="/assets/img/icon/certificate 1.png" class="w-6 h-6 object-contain" alt="" />
           </div>
           <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">{{ t('product_page.steel_material') }}</span>
           <span class="text-xs sm:text-sm font-extrabold text-slate-900 mt-1">Zinium G550 (55% Al)</span>
@@ -191,7 +191,7 @@ const openImageModal = (src: string, title: string) => {
           </div>
 
           <div class="mt-4 p-3.5 rounded-xl bg-amber-50/80 border border-amber-200/80 text-xs text-amber-900 flex items-start gap-2.5">
-            <CheckCircle2 class="w-4 h-4 text-amber-700 shrink-0 mt-0.5" />
+            <svg class="w-4 h-4 text-amber-700 shrink-0 mt-0.5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
             <div class="leading-relaxed">
               <strong>{{ locale === 'en' ? 'Fabrication Note:' : 'Catatan Pabrikasi:' }}</strong> {{ locale === 'en' ? 'Sheet length is custom produced according to on-site project orders (cut-to-length) to minimize longitudinal laps and prevent leakage risks.' : 'Panjang lembaran diproduksi secara custom sesuai pesanan proyek di lokasi (cut-to-length) guna meminimalisir sambungan memanjang dan mencegah risiko kebocoran.' }}
             </div>

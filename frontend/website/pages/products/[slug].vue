@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useRoute } from 'vue-router'
-import { ArrowLeft, CheckCircle2, PhoneCall, Download } from 'lucide-vue-next'
+import { ArrowLeft, PhoneCall, Download } from 'lucide-vue-next'
 import { useI18n } from '~/composables/useI18n'
 
 const route = useRoute()
@@ -13,7 +13,7 @@ const product = computed(() => {
 })
 
 useHead({
-  title: computed(() => product.value ? `${product.value.name} | Kencana Ahlinya Baja Ringan` : (t('product_page.not_found') || 'Produk Kencana')),
+  title: computed(() => product.value ? `${product.value.name} | ${locale.value === 'en' ? 'Kencana Lightweight Steel Expert' : 'Kencana Ahlinya Baja Ringan'}` : (t('product_page.not_found') || (locale.value === 'en' ? 'Kencana Products' : 'Produk Kencana'))),
   meta: [
     { name: 'description', content: computed(() => product.value ? product.value.description : '') }
   ]
@@ -116,7 +116,7 @@ const handleDownloadBrochure = () => {
               <h3 class="text-xs font-bold uppercase tracking-wider text-slate-900">{{ t('product_page.core_advantages') }}:</h3>
               <ul class="space-y-2 text-xs sm:text-[13px] text-slate-700">
                 <li v-for="(feat, idx) in product.features" :key="idx" class="flex items-start space-x-2">
-                  <CheckCircle2 class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                  <svg class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
                   <span>{{ feat }}</span>
                 </li>
               </ul>

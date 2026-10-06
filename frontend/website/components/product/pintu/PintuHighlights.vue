@@ -1,15 +1,12 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import {
-  ShieldCheck,
-  Droplets,
-  ShieldAlert,
-  VolumeX,
   CheckCircle2,
   Award
 } from 'lucide-vue-next'
 import { useI18n } from '~/composables/useI18n'
 import type { PintuHighlightItem } from '~/composables/usePintuProduct'
+import { getFeatureIconUrl } from '~/composables/useProductFeatureIcon'
 
 const { locale } = useI18n()
 const isEn = computed(() => locale.value === 'en')
@@ -17,21 +14,6 @@ const isEn = computed(() => locale.value === 'en')
 defineProps<{
   highlights: PintuHighlightItem[]
 }>()
-
-const getIconComponent = (iconName: string) => {
-  switch (iconName) {
-    case 'ShieldCheck':
-      return ShieldCheck
-    case 'Droplets':
-      return Droplets
-    case 'ShieldAlert':
-      return ShieldAlert
-    case 'VolumeX':
-      return VolumeX
-    default:
-      return ShieldCheck
-  }
-}
 </script>
 
 <template>
@@ -59,15 +41,20 @@ const getIconComponent = (iconName: string) => {
       <!-- 4 Corporate Highlight Cards (2 Columns) -->
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 mb-12">
         <div
-          v-for="item in highlights"
+          v-for="(item, idx) in highlights"
           :key="item.id"
           class="p-8 sm:p-10 rounded-3xl bg-white border border-slate-200/90 shadow-xs hover:shadow-md hover:border-red-200 transition-all duration-300 flex flex-col justify-between group"
         >
           <div class="space-y-4">
             <!-- Icon & Metric Pill Header -->
             <div class="flex items-center justify-between">
-              <div class="w-12 h-12 rounded-2xl bg-red-50 text-red-600 flex items-center justify-center group-hover:bg-red-600 group-hover:text-white transition-colors duration-200">
-                <component :is="getIconComponent(item.icon)" :size="24" class="stroke-[2.2]" />
+              <div class="w-12 h-12 flex items-center justify-start shrink-0">
+                <img
+                  :src="getFeatureIconUrl(item, idx)"
+                  :alt="item.title"
+                  class="w-10 h-10 max-w-10 max-h-10 object-contain group-hover:scale-105 transition-transform duration-200"
+                  loading="lazy"
+                />
               </div>
 
               <span class="text-xs font-extrabold px-3 py-1 rounded-full bg-slate-100 text-slate-800 border border-slate-200">

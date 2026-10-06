@@ -1,13 +1,6 @@
 <script setup lang="ts">
 import { ref, computed, onMounted, nextTick } from 'vue'
 import {
-  Zap,
-  Layers,
-  ShieldCheck,
-  Crosshair,
-  Activity,
-  Wrench,
-  CheckCircle2,
   Maximize2,
   RotateCcw
 } from 'lucide-vue-next'

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { LayoutGrid, CheckCircle2, ArrowRight, Ruler, Layers } from 'lucide-vue-next'
+import { ArrowRight } from 'lucide-vue-next'
 import type { RoofingAtapTypeItem } from '~/composables/useRoofingAtapDetailProducts'
 import { useI18n } from '~/composables/useI18n'
 
@@ -17,7 +17,7 @@ defineProps<{
       <!-- Section Header -->
       <div class="text-center max-w-3xl mx-auto mb-12">
         <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-100 text-[#E31E24] text-xs font-extrabold uppercase tracking-wider mb-3">
-          <LayoutGrid class="w-3.5 h-3.5" />
+          <img src="/assets/img/icon/pattern-2 1 [Vectorized].png" alt="Varian" class="w-3.5 h-3.5 object-contain" />
           <span>{{ t('product_page.types_size_variants') }}</span>
         </div>
         <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight mb-3">
@@ -55,14 +55,14 @@ defineProps<{
             <div class="space-y-2.5 my-5 bg-white p-4 rounded-2xl border border-slate-200/80 shadow-2xs">
               <div class="flex items-center justify-between text-xs sm:text-sm">
                 <span class="text-slate-500 flex items-center gap-1.5 font-medium">
-                  <Ruler class="w-4 h-4 text-slate-400" />
+                  <img src="/assets/img/icon/measure 1 [Vectorized].png" alt="Lebar" class="w-4 h-4 object-contain" />
                   <span>{{ t('product_page.effective_width') }}:</span>
                 </span>
                 <span class="font-extrabold text-slate-900">{{ item.lebarEfektif }}</span>
               </div>
               <div class="flex items-center justify-between text-xs sm:text-sm pt-2 border-t border-slate-100">
                 <span class="text-slate-500 flex items-center gap-1.5 font-medium">
-                  <Layers class="w-4 h-4 text-slate-400" />
+                  <img src="/assets/img/icon/thickness 1 [Vectorized].png" alt="Tinggi Gelombang" class="w-4 h-4 object-contain" />
                   <span>{{ locale === 'en' ? 'Rib Height:' : 'Tinggi Gelombang:' }}</span>
                 </span>
                 <span class="font-extrabold text-slate-900">{{ item.tinggiGelombang }}</span>
@@ -77,7 +77,7 @@ defineProps<{
 
           <div class="mt-6 pt-4 border-t border-slate-200 flex items-center justify-between">
             <div class="flex items-center gap-1.5 text-xs font-bold text-emerald-600">
-              <CheckCircle2 class="w-4 h-4" />
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
               <span>{{ locale === 'en' ? 'Tested Precision' : 'Presisi Teruji' }}</span>
             </div>
             <NuxtLink

@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { ref, computed } from 'vue'
-import { ShieldCheck } from 'lucide-vue-next'
 import { useI18n } from '~/composables/useI18n'
 import type { DoorModel, PintuColorSwatchItem } from '~/types/pintu'
 
@@ -132,7 +131,12 @@ defineExpose({
           </span>
           <h2 class="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight flex items-center gap-2">
             {{ materialTitle }}
-            <ShieldCheck class="text-red-600 inline-block w-5 h-5 shrink-0" />
+            <img
+              src="/assets/img/icon/certificate 1.png"
+              alt="Standar Mutu"
+              class="w-5 h-5 max-w-5 max-h-5 object-contain inline-block shrink-0"
+              loading="lazy"
+            />
           </h2>
         </div>
 

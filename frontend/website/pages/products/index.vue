@@ -25,7 +25,8 @@ import { useSubStrukturalProducts } from '~/composables/useSubStrukturalProducts
 import { useI18n } from '~/composables/useI18n'
 
 const route = useRoute()
-const { t } = useI18n()
+const { t, locale } = useI18n()
+const isEn = computed(() => locale.value === 'en')
 const { getCategoryById } = useSubStrukturalProducts()
 
 const isAtapCat = computed(() => {
@@ -119,37 +120,37 @@ const getCategoryLabel = (cat: string) => {
 }
 
 const filteredProducts = computed(() => {
-  if (selectedCategory.value === 'Semua') return products
-  return products.filter(p => p.category === selectedCategory.value)
+  if (selectedCategory.value === 'Semua') return products.value
+  return products.value.filter(p => p.category === selectedCategory.value)
 })
 
 useHead({
   title: computed(() => {
-    if (isTalangCat.value) return 'Detail Produk Pendukung / Talang - Kencana Ahlinya Baja Ringan'
-    if (isBautCat.value) return 'Detail Produk Pendukung / Baut - Kencana Ahlinya Baja Ringan'
-    if (isInsulasiCat.value) return 'Detail Produk Pendukung / Bubble Insulation - Kencana Ahlinya Baja Ringan'
-    if (isPipaGalvanisCat.value) return 'Detail Produk Struktural / Pipa Galvanis - Kencana Ahlinya Baja Ringan'
-    if (currentStrukturalCat.value) return `${currentStrukturalCat.value.title} - Kencana Ahlinya Baja Ringan`
-    if (isGreenhouseCat.value) return 'Detail Produk Struktural Green House / Spring Clip - Kencana Ahlinya Baja Ringan'
-    if (isAtapCat.value) return 'Sub Produk Roofing & Walling / Atap - Kencana Ahlinya Baja Ringan'
-    if (isGentengCat.value) return 'Sub Produk Roofing & Walling / Genteng - Kencana Ahlinya Baja Ringan'
-    if (isAksesorisCat.value) return 'Sub Produk Roofing & Walling / Aksesoris - Kencana Ahlinya Baja Ringan'
-    return 'Katalog Produk Baja Ringan & Genteng Metal SNI | Kencana'
+    if (isTalangCat.value) return isEn.value ? 'Supporting Product Details / Gutter System - Kencana Lightweight Steel Expert' : 'Detail Produk Pendukung / Talang - Kencana Ahlinya Baja Ringan'
+    if (isBautCat.value) return isEn.value ? 'Supporting Product Details / Fasteners & Screws - Kencana Lightweight Steel Expert' : 'Detail Produk Pendukung / Baut - Kencana Ahlinya Baja Ringan'
+    if (isInsulasiCat.value) return isEn.value ? 'Supporting Product Details / Bubble Insulation - Kencana Lightweight Steel Expert' : 'Detail Produk Pendukung / Bubble Insulation - Kencana Ahlinya Baja Ringan'
+    if (isPipaGalvanisCat.value) return isEn.value ? 'Structural Product Details / Galvanized Pipe - Kencana Lightweight Steel Expert' : 'Detail Produk Struktural / Pipa Galvanis - Kencana Ahlinya Baja Ringan'
+    if (currentStrukturalCat.value) return `${currentStrukturalCat.value.title} - ${isEn.value ? 'Kencana Lightweight Steel Expert' : 'Kencana Ahlinya Baja Ringan'}`
+    if (isGreenhouseCat.value) return isEn.value ? 'Structural Green House Product Details / Spring Clip - Kencana Lightweight Steel Expert' : 'Detail Produk Struktural Green House / Spring Clip - Kencana Ahlinya Baja Ringan'
+    if (isAtapCat.value) return isEn.value ? 'Roofing & Walling Sub Products / Roof - Kencana Lightweight Steel Expert' : 'Sub Produk Roofing & Walling / Atap - Kencana Ahlinya Baja Ringan'
+    if (isGentengCat.value) return isEn.value ? 'Roofing & Walling Sub Products / Metal Tile - Kencana Lightweight Steel Expert' : 'Sub Produk Roofing & Walling / Genteng - Kencana Ahlinya Baja Ringan'
+    if (isAksesorisCat.value) return isEn.value ? 'Roofing & Walling Sub Products / Accessories - Kencana Lightweight Steel Expert' : 'Sub Produk Roofing & Walling / Aksesoris - Kencana Ahlinya Baja Ringan'
+    return isEn.value ? 'SNI Lightweight Steel & Metal Tile Product Catalog | Kencana' : 'Katalog Produk Baja Ringan & Genteng Metal SNI | Kencana'
   }),
   meta: [
     {
       name: 'description',
       content: computed(() => {
-        if (isTalangCat.value) return 'Talang System KENCANA berbahan Zinium G300 anti karat: saluran pembuangan air hujan atap lengkap dengan pipa downpipe, elbow, support, dan hanger berstandar SNI.'
-        if (isBautCat.value) return 'Baut SDS (Self Drilling Screw) dan Waferhead KENCANA: baut pengikat baja ringan, partisi, dan atap bermutu tinggi dengan lapisan anti karat Ruspert berstandar SNI.'
-        if (isInsulasiCat.value) return 'Bubble Insulation KENCANA: peredam panas dan suara atap berefisiensi tinggi dengan daya pantul 97%, bebas serat kaca fiberglass, menurunkan suhu ruang 5-15°C.'
-        if (isPipaGalvanisCat.value) return 'Pipa Hollow Galvanis KENCANA. Pipa baja kotak dan persegi panjang berstandar SNI 07-2053-2006 berlapis Zinc Z12 tahan korosi untuk konstruksi kanopi, pagar minimalis, dan dekoratif.'
+        if (isTalangCat.value) return isEn.value ? 'KENCANA Gutter System made of corrosion-resistant Zinium G300: comprehensive roof rainwater drainage with downpipes, elbows, supports, and hangers conforming to SNI standards.' : 'Talang System KENCANA berbahan Zinium G300 anti karat: saluran pembuangan air hujan atap lengkap dengan pipa downpipe, elbow, support, dan hanger berstandar SNI.'
+        if (isBautCat.value) return isEn.value ? 'KENCANA SDS (Self Drilling Screw) and Waferhead: premium fasteners for light steel, partition, and roofing with Ruspert anti-corrosion coating conforming to SNI.' : 'Baut SDS (Self Drilling Screw) dan Waferhead KENCANA: baut pengikat baja ringan, partisi, dan atap bermutu tinggi dengan lapisan anti karat Ruspert berstandar SNI.'
+        if (isInsulasiCat.value) return isEn.value ? 'KENCANA Bubble Insulation: high-efficiency roof thermal and acoustic insulation with 97% reflectivity, fiberglass-free, reducing room temperature by 5-15°C.' : 'Bubble Insulation KENCANA: peredam panas dan suara atap berefisiensi tinggi dengan daya pantul 97%, bebas serat kaca fiberglass, menurunkan suhu ruang 5-15°C.'
+        if (isPipaGalvanisCat.value) return isEn.value ? 'KENCANA Galvanized Hollow Pipe. Square and rectangular steel pipes compliant with SNI 07-2053-2006 coated with corrosion-resistant Zinc Z12 for canopy construction, minimalist fences, and decorative uses.' : 'Pipa Hollow Galvanis KENCANA. Pipa baja kotak dan persegi panjang berstandar SNI 07-2053-2006 berlapis Zinc Z12 tahan korosi untuk konstruksi kanopi, pagar minimalis, dan dekoratif.'
         if (currentStrukturalCat.value) return currentStrukturalCat.value.description
-        if (isGreenhouseCat.value) return 'Produk / Struktural Green House / Spring Clip. Spring clip hadir sebagai alat bantu untuk memasang plastik UV atau paranet pada proses pembuatan greenhouse dengan rapi dan kuat dari KENCANA.'
-        if (isAtapCat.value) return 'Koleksi profil atap baja ringan berstandar SNI (Zinium) dari KENCANA. Pilihan sistem klip tanpa baut (Ecoclip, Ecosnap, Trimlock), profil gelombang (KR3, KR5, KR9, KR10, KR12, Ecospan, Ecotrim, Econine, Gelombang Bulat), atap lengkung, serta inovasi uPVC & Airclad.'
-        if (isGentengCat.value) return 'Koleksi genteng metal berstandar SNI (Zinium) dari KENCANA. Pilihan genteng metal berpasir alami peredam bising (Genteng Cakra, Genteng Rocky, Genteng Tora-Tora) dan genteng metal klasik (Genteng Klasik).'
-        if (isAksesorisCat.value) return 'Koleksi aksesoris atap dan dinding baja ringan KENCANA. Ragam pilihan nok penutup bubungan (Nok Cropping, Nok Genteng, Nok Bulat, Nok Standar Segitiga, Nok Lengkung, Nok SPC) serta Turbin Ventilator ramah lingkungan.'
-        return 'Katalog lengkap baja ringan Kencana Truss, genteng metal pasir, hollow gypsum, dan spandek berstandar SNI 8399:2017 & 4096:2007.'
+        if (isGreenhouseCat.value) return isEn.value ? 'Products / Structural Green House / Spring Clip. Spring clips serve as essential tools to secure UV plastic or shade net during greenhouse installation firmly and neatly from KENCANA.' : 'Produk / Struktural Green House / Spring Clip. Spring clip hadir sebagai alat bantu untuk memasang plastik UV atau paranet pada proses pembuatan greenhouse dengan rapi dan kuat dari KENCANA.'
+        if (isAtapCat.value) return isEn.value ? 'SNI standard lightweight steel roofing profile collection (Zinium) from KENCANA. Boltless clip systems (Ecoclip, Ecosnap, Trimlock), corrugated profiles (KR3, KR5, KR9, KR10, KR12, Ecospan, Ecotrim, Econine, Round Wave), curved roofs, plus uPVC & Airclad innovations.' : 'Koleksi profil atap baja ringan berstandar SNI (Zinium) dari KENCANA. Pilihan sistem klip tanpa baut (Ecoclip, Ecosnap, Trimlock), profil gelombang (KR3, KR5, KR9, KR10, KR12, Ecospan, Ecotrim, Econine, Gelombang Bulat), atap lengkung, serta inovasi uPVC & Airclad.'
+        if (isGentengCat.value) return isEn.value ? 'Collection of SNI standard metal roof tiles (Zinium) from KENCANA. Natural stone-coated metal tiles for sound damping (Genteng Cakra, Genteng Rocky, Genteng Tora-Tora) and classic metal tiles (Genteng Klasik).' : 'Koleksi genteng metal berstandar SNI (Zinium) dari KENCANA. Pilihan genteng metal berpasir alami peredam bising (Genteng Cakra, Genteng Rocky, Genteng Tora-Tora) dan genteng metal klasik (Genteng Klasik).'
+        if (isAksesorisCat.value) return isEn.value ? 'Collection of KENCANA lightweight steel roof and wall accessories. Various ridge cap choices (Cropping Cap, Tile Cap, Round Cap, Standard Triangular Cap, Curved Cap, SPC Cap) and eco-friendly Turbine Ventilators.' : 'Koleksi aksesoris atap dan dinding baja ringan KENCANA. Ragam pilihan nok penutup bubungan (Nok Cropping, Nok Genteng, Nok Bulat, Nok Standar Segitiga, Nok Lengkung, Nok SPC) serta Turbin Ventilator ramah lingkungan.'
+        return isEn.value ? 'Complete catalog of Kencana Truss lightweight steel, stone-coated metal tiles, gypsum hollow, and spandek compliant with SNI 8399:2017 & 4096:2007.' : 'Katalog lengkap baja ringan Kencana Truss, genteng metal pasir, hollow gypsum, dan spandek berstandar SNI 8399:2017 & 4096:2007.'
       })
     }
   ]
@@ -206,7 +207,7 @@ useHead({
       <!-- Background Image -->
       <img 
         src="/assets/img/header-photo1-1.webp" 
-        alt="Katalog Produk Kencana" 
+        :alt="isEn ? 'Kencana Product Catalog' : 'Katalog Produk Kencana'" 
         class="absolute inset-0 w-full h-full object-cover object-center aspect-[1.53] pointer-events-none select-none opacity-90"
       />
       <!-- Figma Standard Overlay #00000066 -->

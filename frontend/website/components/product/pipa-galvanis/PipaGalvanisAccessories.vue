@@ -1,13 +1,13 @@
 <script setup lang="ts">
-import { Wrench, Shield, SprayCan, ArrowRight } from 'lucide-vue-next'
+import { ArrowRight } from 'lucide-vue-next'
 import { usePipaGalvanisProduct } from '~/composables/usePipaGalvanisProduct'
 
 const { accessories } = usePipaGalvanisProduct()
 
 const getIcon = (idx: number) => {
-  if (idx === 0) return Wrench
-  if (idx === 1) return Shield
-  return SprayCan
+  if (idx === 0) return '/assets/img/icon/nut-bolt 1 [Vectorized].png'
+  if (idx === 1) return '/assets/img/icon/shield (6) 1.png'
+  return '/assets/img/icon/paint 1.png'
 }
 </script>
 
@@ -33,8 +33,13 @@ const getIcon = (idx: number) => {
           class="p-6 sm:p-8 rounded-3xl bg-white border border-slate-200 shadow-2xs hover:shadow-lg hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between"
         >
           <div>
-            <div class="w-12 h-12 rounded-2xl bg-red-50 text-[#E31E24] flex items-center justify-center mb-5 border border-red-100 shadow-2xs">
-              <component :is="getIcon(idx)" class="w-6 h-6" />
+            <div class="w-12 h-12 flex items-center justify-start mb-5 shrink-0">
+              <img
+                :src="getIcon(idx)"
+                :alt="acc.name"
+                class="w-10 h-10 max-w-10 max-h-10 object-contain"
+                loading="lazy"
+              />
             </div>
             <div class="text-[11px] font-bold text-[#E31E24] uppercase tracking-wide mb-1">
               {{ acc.type }}

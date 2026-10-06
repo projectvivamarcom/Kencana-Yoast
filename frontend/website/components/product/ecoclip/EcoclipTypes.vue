@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { Ruler, Layers, CheckCircle2 } from 'lucide-vue-next'
 import type { EcoclipTypeItem } from '~/composables/useEcoclipProduct'
 
 defineProps<{
@@ -48,14 +47,14 @@ defineProps<{
             <div class="space-y-2.5 my-4 bg-slate-50 p-4 rounded-xl border border-slate-200/80">
               <div class="flex items-center justify-between text-xs sm:text-sm">
                 <span class="text-slate-500 flex items-center gap-1.5 font-medium">
-                  <Ruler class="w-4 h-4 text-slate-400" />
+                  <img src="/assets/img/icon/measure 1 [Vectorized].png" alt="Lebar" class="w-4 h-4 object-contain" />
                   <span>Lebar Efektif:</span>
                 </span>
                 <span class="font-extrabold text-slate-900">{{ item.lebarEfektif || (item as any).lebar_efektif || '-' }}</span>
               </div>
               <div class="flex items-center justify-between text-xs sm:text-sm pt-2 border-t border-slate-200/60">
                 <span class="text-slate-500 flex items-center gap-1.5 font-medium">
-                  <Layers class="w-4 h-4 text-slate-400" />
+                  <img src="/assets/img/icon/thickness 1 [Vectorized].png" alt="Tinggi Gelombang" class="w-4 h-4 object-contain" />
                   <span>Tinggi Gelombang:</span>
                 </span>
                 <span class="font-extrabold text-slate-900">{{ item.tinggiGelombang || (item as any).tinggi_gelombang || '-' }}</span>
@@ -70,7 +69,7 @@ defineProps<{
 
           <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between">
             <div class="flex items-center gap-1.5 text-xs font-bold text-emerald-600">
-              <CheckCircle2 class="w-4 h-4" />
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
               <span>Presisi Teruji Boltless</span>
             </div>
             <NuxtLink

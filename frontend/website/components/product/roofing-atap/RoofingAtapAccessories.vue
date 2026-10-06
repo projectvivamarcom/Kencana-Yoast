@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import { ArrowUpRight, Wrench, Shield, CheckCircle } from 'lucide-vue-next'
+import { ArrowUpRight } from 'lucide-vue-next'
 import type { RoofingAtapAccessoryItem } from '~/composables/useRoofingAtapDetailProducts'
 import { useI18n } from '~/composables/useI18n'
 
@@ -64,7 +64,7 @@ const generalAccessories = computed(() => {
       <!-- Section Header -->
       <div class="text-center max-w-3xl mx-auto mb-12">
         <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-100 text-[#E31E24] text-xs font-extrabold uppercase tracking-wider mb-3">
-          <Wrench class="w-3.5 h-3.5" />
+          <img src="/assets/img/icon/setting 1.png" class="w-3.5 h-3.5 object-contain" alt="" />
           <span>{{ t('product_page.complementary_components') }}</span>
         </div>
         <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight mb-3">
@@ -99,7 +99,7 @@ const generalAccessories = computed(() => {
               </div>
               <div class="mt-4 pt-3 border-t border-slate-200 flex items-center justify-between text-xs font-bold text-emerald-600">
                 <span class="inline-flex items-center gap-1">
-                  <CheckCircle class="w-3.5 h-3.5" /> {{ locale === 'en' ? 'Officially Compatible' : 'Kompatibel Resmi' }}
+                  <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg> {{ locale === 'en' ? 'Officially Compatible' : 'Kompatibel Resmi' }}
                 </span>
               </div>
             </div>
@@ -148,7 +148,7 @@ const generalAccessories = computed(() => {
                   <span>{{ locale === 'en' ? 'View Details' : 'Lihat Detail' }}</span>
                   <ArrowUpRight class="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </NuxtLink>
-                <CheckCircle class="w-4 h-4 text-emerald-600" />
+                <svg class="w-4 h-4 text-emerald-600" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
               </div>
             </div>
           </div>
