@@ -282,38 +282,26 @@ export const useParaParaProduct = () => {
   const showcaseItems = computed(() => [
     {
       id: 'profil-bilah',
-      badge: isEn.value ? 'SNI Precision Blade Profile' : 'Profil Bilah Presisi SNI',
-      title: isEn.value ? 'Para-Para Lightweight Steel Louver Blade Profile' : 'Profil Bilah Kisi-Kisi Baja Ringan Para-Para',
-      description: isEn.value
-        ? 'Precisely dimensioned from 30×54 mm to 114×24 mm using SNI 4096:2007 certified ZINIUM G550 steel. Brings natural wood grain elegance with lightweight structure resistant to tropical climates.'
-        : 'Didesain secara presisi dengan varian dimensi 30×54 mm hingga 114×24 mm berbahan ZINIUM G550 berstandar SNI 4096:2007. Memberikan tampilan tekstur serat kayu alami yang elegan, berbobot ringan, tahan cuaca tropis, serta tidak membebani konstruksi struktur bangunan.',
+      title: isEn.value ? 'Modern & Aesthetic Design' : 'Desain modern & estetik',
       image: '/images/products/para-para/para-para-1-clean.png',
-      imageAlt: isEn.value ? 'KENCANA Para-Para Grille Blade Profile' : 'Profil Bilah Kisi-Kisi Para-Para KENCANA'
+      imageAlt: isEn.value ? 'Modern & Aesthetic Design Para-Para KENCANA' : 'Desain modern & estetik Para-Para KENCANA'
     },
     {
       id: 'hanger-interlocking',
-      badge: isEn.value ? 'Precision Locking System' : 'Sistem Kuncian Presisi',
-      title: isEn.value ? 'Interlocking Ceiling Hanger' : 'Hanger Plafon Interlocking',
-      description: isEn.value
-        ? '0.75 mm thick precision suspension frame with clip-lock system without visible drill screws, ensuring fast, sturdy, and accurate installation.'
-        : 'Rangka penggantung presisi tebal 0.75 mm dengan sistem kuncian klip-lock modular tanpa bor baut atau sekrup tampak, menjamin pemasangan cepat, kokoh, dan presisi.',
+      title: isEn.value ? 'Termite Resistant' : 'Anti rayap',
       image: '/images/products/para-para/para-para-3-clean.png',
-      imageAlt: isEn.value ? 'KENCANA Para-Para Interlocking Ceiling Hanger' : 'Hanger Plafon Interlocking Para-Para KENCANA'
+      imageAlt: isEn.value ? 'Termite Resistant Para-Para KENCANA' : 'Anti rayap Para-Para KENCANA'
     },
     {
       id: 'flashing-trod',
-      badge: isEn.value ? 'Edge Accessories & Suspension' : 'Aksesoris Tepi & Penggantung',
-      title: isEn.value ? 'Flashing Trim & T-ROD Suspension Frame' : 'Flashing List & Struktur Penggantung T-ROD',
-      description: isEn.value
-        ? 'Protects corner and edge joints for neat coverage, reinforced with vibration-damping T-ROD M4 threaded rods for maximum ceiling elevation stability.'
-        : 'Melindungi sambungan sudut dan tepi dinding agar hasil instalasi tampak rapi dan tertutup, diperkuat batang drat ulir presisi T-ROD M4 anti-getar untuk stabilitas elevasi plafon maksimal.',
+      title: isEn.value ? 'Strong & Long-Lasting' : 'Kuat & tahan lama',
       image: '/images/products/para-para/para-para-2-clean.png',
-      imageAlt: isEn.value ? 'KENCANA Para-Para Flashing and Suspension' : 'Flashing dan Gantungan Para-Para KENCANA'
+      imageAlt: isEn.value ? 'Strong & Long-Lasting Para-Para KENCANA' : 'Kuat & tahan lama Para-Para KENCANA'
     }
   ])
 
   const productData = computed(() => ({
-    title: 'Para-Para',
+    title: 'Para-para',
     category: 'Para-Para',
     parentCategory: isEn.value ? 'Decorative' : 'Dekoratif',
     introBadge: 'KENCANA Architectural Decorative Series',
@@ -321,8 +309,8 @@ export const useParaParaProduct = () => {
       ? 'Lightweight Steel Louver Ceiling Innovation for Modern Architecture Aesthetics'
       : 'Inovasi Plafon Kisi-Kisi Baja Ringan untuk Estetika Arsitektur Modern',
     description: isEn.value
-      ? 'KENCANA Para-Para is an SNI-certified innovative metal blade louver ceiling system designed as an aesthetic architectural element for modern building interiors and exteriors. Utilizing high-grade Pre-Painted Zinium G550 aluminium-zinc coated steel, it is fire-resistant, termite-proof, tropical weather corrosion resistant, and maintenance-free.'
-      : 'Para-Para KENCANA merupakan sistem plafon bilah logam kisi-kisi inovatif berstandar SNI yang dirancang sebagai elemen estetika arsitektur interior maupun eksterior bangunan modern. Menggunakan material baja lapis paduan aluminium-seng Zinium G550 Pre-Painted berkualitas tinggi yang tahan api, anti rayap, tahan korosi cuaca tropis, serta bebas perawatan.',
+      ? 'Beautifying rooms and buildings with a lightweight steel blade system that presents a modern look and flexibility for various design needs. Suitable for ceiling, facade, carport, and semi-outdoor applications.'
+      : 'Mempercantik ruang dan bangunan dengan sistem bilah berbahan baja ringan yang menghadirkan tampilan modern serta fleksibel untuk berbagai kebutuhan desain. Cocok diaplikasikan pada plafon, fasad, carport, maupun area semi outdoor.',
     heroBgImage: '/images/products/para-para/Group-48096894-2-Medium.png',
     sideImage: '/images/products/para-para/Group-48096597-2.png',
     technicalBannerBg: '/images/products/para-para/Group-48096602-1-scaled.jpg',

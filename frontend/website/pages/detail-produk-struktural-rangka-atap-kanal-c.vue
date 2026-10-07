@@ -132,62 +132,44 @@ useHead({
               />
             </div>
             <div class="pt-4 text-center">
-              <span class="text-[11px] font-bold uppercase tracking-wider text-blue-700 bg-blue-50 px-2.5 py-1 rounded-md border border-blue-100 inline-block mb-2">
-                SNI Terverifikasi
-              </span>
               <p class="text-base sm:text-lg lg:text-xl font-extrabold text-slate-900 tracking-tight leading-snug">
-                Berstandar Nasional Indonesia (SNI)
-              </p>
-              <p class="text-xs sm:text-sm text-slate-500 mt-1 max-w-md mx-auto">
-                Sertifikasi SNI 4096:2019 (BjLAS) dan SNI 8399:2017 menjamin ketebalan profil dan massa lapisan terukur presisi #TidakTipuTipu.
+                Profil C presisi
               </p>
             </div>
           </div>
 
           <!-- Stacked Cards (Right: 5 cols) -->
           <div class="lg:col-span-5 flex flex-col gap-6 lg:gap-8 justify-between">
-            <!-- Card 2 (Top): Berlapis Aluminium-Zinc (AZ) 100 -->
+            <!-- Card 2 (Top): Lapisan pelindung optimal -->
             <div class="bg-white rounded-2xl sm:rounded-3xl p-5 sm:p-6 border border-slate-200/90 shadow-xs hover:shadow-md transition-all flex flex-col sm:flex-row items-center justify-between gap-4 group flex-1">
               <div class="w-full sm:w-1/2 flex items-center justify-center p-2 h-[130px] sm:h-[150px]">
                 <img
                   src="/assets/struktural/part-kanal-c-az100.png"
-                  alt="Berlapis Aluminium-Zinc (AZ) 100"
+                  alt="Lapisan pelindung optimal"
                   class="max-h-[120px] w-auto object-contain group-hover:scale-105 transition-transform duration-300"
                   loading="lazy"
                 />
               </div>
-              <div class="w-full sm:w-1/2 text-center sm:text-left space-y-1">
-                <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-100 inline-block">
-                  Zinium AZ 100
-                </span>
-                <p class="text-sm sm:text-base font-extrabold text-slate-900 leading-snug">
-                  Berlapis Aluminium-Zinc (AZ) 100
-                </p>
-                <p class="text-xs text-slate-500 leading-relaxed">
-                  Paduan 55% Al, 43.5% Zn, dan 1.5% Si memberikan perlindungan anti-korosi optimal di iklim tropis.
+              <div class="w-full sm:w-1/2 text-center sm:text-left">
+                <p class="text-sm sm:text-base font-extrabold text-slate-900 tracking-tight leading-snug">
+                  Lapisan pelindung optimal
                 </p>
               </div>
             </div>
 
-            <!-- Card 3 (Bottom): Tahan Karat -->
+            <!-- Card 3 (Bottom): Struktur rangka kokoh -->
             <div class="bg-white rounded-2xl sm:rounded-3xl p-5 sm:p-6 border border-slate-200/90 shadow-xs hover:shadow-md transition-all flex flex-col items-center justify-between group flex-1">
               <div class="w-full flex items-center justify-center p-2 h-[120px] sm:h-[140px]">
                 <img
                   src="/assets/struktural/part-kanal-c-tahankarat.png"
-                  alt="Tahan Karat"
+                  alt="Struktur rangka kokoh"
                   class="max-h-[110px] w-auto object-contain group-hover:scale-105 transition-transform duration-300"
                   loading="lazy"
                 />
               </div>
-              <div class="pt-2 text-center space-y-1">
-                <span class="text-[10px] font-bold uppercase tracking-wider text-amber-700 bg-amber-50 px-2 py-0.5 rounded-md border border-amber-100 inline-block">
-                  Performa Maksimal
-                </span>
+              <div class="pt-2 text-center">
                 <p class="text-sm sm:text-base font-extrabold text-slate-900 tracking-tight leading-snug">
-                  Tahan Karat &amp; Rusuk Pengaku
-                </p>
-                <p class="text-xs text-slate-500 leading-relaxed max-w-xs mx-auto">
-                  Rusuk pengaku emboss longitudinal memperkokoh profil dari tekuk puntir dan tahan karat bertahun-tahun.
+                  Struktur rangka kokoh
                 </p>
               </div>
             </div>
@@ -210,7 +192,7 @@ useHead({
     />
 
     <!-- 6. Main Product Content Sections Container -->
-    <main class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-12 sm:space-y-16">
+    <main class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-12 py-6 space-y-12 sm:space-y-16">
       <!-- Unified Specifications & Features Card Box matching standard template -->
       <div
         class="w-full rounded-3xl sm:rounded-[32px] border border-slate-200/70 p-6 sm:p-10 lg:p-14 shadow-xs transition-all"

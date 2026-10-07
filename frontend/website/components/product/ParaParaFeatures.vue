@@ -26,7 +26,12 @@ defineProps<{
         >
           <!-- Feature Icon: Clean charcoal line art -->
           <div class="w-12 h-12 flex items-center justify-start text-slate-700">
-            <component :is="iconMap[idx]" :size="36" class="stroke-[1.6] group-hover:scale-105 transition-transform duration-200" />
+            <img
+              :src="getFeatureIconUrl(item, idx)"
+              :alt="item.title"
+              class="w-9 h-9 max-w-9 max-h-9 object-contain group-hover:scale-105 transition-transform duration-200"
+              loading="lazy"
+            />
           </div>
 
           <!-- Feature Title -->

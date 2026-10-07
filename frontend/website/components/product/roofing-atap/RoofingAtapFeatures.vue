@@ -137,21 +137,21 @@ const isModalOpen = ref(false)
       class="fixed inset-0 z-50 bg-black/85 backdrop-blur-xs flex items-center justify-center p-4"
       @click.self="isModalOpen = false"
     >
-      <div class="bg-white rounded-2xl p-4 sm:p-6 max-w-5xl w-full max-h-[90vh] overflow-auto relative">
-        <div class="flex items-center justify-between pb-3 border-b border-slate-200 mb-4">
-          <h4 class="font-bold text-slate-900 text-sm sm:text-base">{{ locale === 'en' ? 'Infographic ' + productTitle : 'Infografis ' + productTitle }}</h4>
+      <div class="bg-white rounded-2xl p-4 sm:p-5 max-w-xl sm:max-w-2xl w-full max-h-[85vh] overflow-hidden flex flex-col shadow-2xl relative">
+        <div class="flex items-center justify-between pb-2.5 border-b border-slate-200 mb-3">
+          <h4 class="font-bold text-slate-900 text-xs sm:text-sm truncate pr-2">{{ locale === 'en' ? 'Infographic ' + productTitle : 'Infografis ' + productTitle }}</h4>
           <button
             @click="isModalOpen = false"
-            class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center font-bold text-sm cursor-pointer"
+            class="w-7 h-7 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center font-bold text-xs cursor-pointer shrink-0"
           >
             ✕
           </button>
         </div>
-        <div class="flex items-center justify-center bg-slate-50 rounded-xl p-4">
+        <div class="flex items-center justify-center bg-slate-50/70 rounded-xl p-3 sm:p-4 overflow-auto flex-1">
           <img
             :src="infographicImage"
             :alt="productTitle"
-            class="max-h-[75vh] w-auto object-contain"
+            class="max-h-[44vh] sm:max-h-[50vh] w-auto object-contain"
           />
         </div>
       </div>

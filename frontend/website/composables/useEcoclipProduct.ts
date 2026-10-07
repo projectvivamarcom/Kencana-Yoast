@@ -86,7 +86,7 @@ export const useEcoclipProduct = () => {
     introBadge: 'KENCANA Boltless Roofing Series',
     introHeading: 'Solusi Atap & Cladding Boltless Modern Bebas Sekrup Luar',
     introDescription:
-      'Ecoclip hadir sebagai solusi atap baja ringan dan cladding modern dengan tampilan rapi dan estetik tanpa sekrup terbuka (boltless). Sistem pengikatan tersembunyi (concealed fixing) serta penjepitan (fixing strap) memperkuat pemasangan dan meningkatkan ketahanan terhadap kebocoran serta beban angin tinggi.',
+      'Menghadirkan sistem atap dan cladding modern dengan tampilan estetik tanpa sekrup terbuka. Sistem pengikatan tersembunyi memberikan pemasangan yang lebih rapi, kuat, dan tahan terhadap berbagai kondisi cuaca.',
     technicalBannerBg: '/assets/roofing-walling/atap/hero/hero-ecolip.png',
     technicalBannerText:
       'Atap yang dirancang dengan sistem overlapping yang presisi, dimana lembaran atap tidak mengalami pelubangan (Boltless)',
@@ -116,34 +116,25 @@ export const useEcoclipProduct = () => {
     { label: 'Panjang', value: 'Sesuai pesanan, di atas 14 m bisa ROS' },
   ]
 
-  // Intro Showcase Items (Pure HTML Code, like in Louvre/Ceiling)
+  // Intro Showcase Items (Pure HTML Code, matching Excel)
   const showcaseItems: EcoclipShowcaseItem[] = [
     {
       id: 'boltless-overlapping',
-      badge: 'Sistem Overlapping Presisi',
-      title: 'Tidak Mengalami Pelubangan Sekrup Luar (Boltless)',
-      description:
-        'Lembaran atap dipasang tanpa pelubangan sekrup terbuka, mengeliminasi risiko kebocoran dan memberikan tampilan permukaan atap yang bersih, mulus, dan mewah.',
-      image: '/assets/roofing-walling/atap/ecoclip.png',
-      imageAlt: 'Sistem Overlapping Boltless Ecoclip'
+      title: 'Tampungan area atap lebih luas',
+      image: '/assets/roofing-walling/atap/Detail-Produk-Ecoclip-1.png',
+      imageAlt: 'Tampungan area atap lebih luas Ecoclip'
     },
     {
       id: 'fixing-strap-wind',
-      badge: 'Tahan Beban Angin Kuat',
-      title: 'Sistem Penjepitan Fixing Strap Baja High Tensile',
-      description:
-        'Klip pengunci concealed fixing menahan lembaran atap secara menyeluruh dan seragam, teruji kokoh menghadapi gaya hisap angin kencang.',
-      image: '/assets/roofing-walling/atap/ecoclip-fixing-strap-clean.png',
-      imageAlt: 'Fixing Strap Baja High Tensile Ecoclip'
+      title: 'Sambungan rapat antibocor',
+      image: '/assets/roofing-walling/atap/ecoclip.png',
+      imageAlt: 'Sambungan rapat antibocor Ecoclip'
     },
     {
       id: 'low-slope-efficiency',
-      badge: 'Drainase Optimal',
-      title: 'Kapasitas Aliran Air Hujan Tinggi',
-      description:
-        'Ketinggian rusuk 37 mm mengalirkan debit air hujan deras secara cepat dan lancar tanpa resiko luapan, ideal untuk bangunan berbentang panjang.',
-      image: '/assets/roofing-walling/atap/Detail-Produk-Ecoclip-1.png',
-      imageAlt: 'Potongan Profil Rusuk Ecoclip'
+      title: 'Pengikat kuat',
+      image: '/assets/roofing-walling/atap/ecoclip-fixing-strap-clean.png',
+      imageAlt: 'Pengikat kuat Ecoclip'
     }
   ]
 

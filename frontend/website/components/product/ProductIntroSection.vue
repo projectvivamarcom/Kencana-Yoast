@@ -6,9 +6,9 @@ const { t, locale } = useI18n()
 
 export interface ShowcaseItem {
   id?: string
-  badge: string
+  badge?: string
   title: string
-  description: string
+  description?: string
   image: string
   imageAlt?: string
 }
@@ -19,32 +19,32 @@ const defaultShowcaseItems = computed<ShowcaseItem[]>(() => {
     {
       id: 'pu-insulation',
       badge: isEn ? 'Thermal Insulation & Energy Efficiency' : 'Isolasi Termal & Efisiensi Energi',
-      title: isEn ? 'Heat Retention with Polyurethane (PU) Layer' : 'Menahan Panas dengan Lapisan Polyurethane (PU)',
+      title: isEn ? 'Heat Dampening' : 'Meredam panas',
       description: isEn
         ? 'High-density solid Polyurethane (PU) foam layer to optimally dampen solar heat and noise, keeping the room cool and saving air conditioning electricity.'
         : 'Lapisan busa Polyurethane (PU) padat berdensitas tinggi untuk meredam suhu panas matahari dan kebisingan secara optimal, menjaga ruangan tetap sejuk dan hemat konsumsi listrik pendingin ruangan.',
       image: '/assets/img/ceiling-feature-pu-clean.png',
-      imageAlt: isEn ? 'Heat Retention with Polyurethane (PU) Layer' : 'Menahan Panas dengan Lapisan Polyurethane (PU)'
+      imageAlt: isEn ? 'Heat Dampening' : 'Meredam panas'
     },
     {
       id: 'air-pocket',
       badge: isEn ? 'Natural Circulation' : 'Sirkulasi Alami',
-      title: isEn ? 'Air Pocket Reservoir' : 'Menyimpan Udara',
+      title: isEn ? 'Cooler Room' : 'Ruangan lebih sejuk',
       description: isEn
         ? 'Contoured wave geometry creates air cavity cushions that promote natural ventilation, reduce humidity, and stabilize room temperature.'
         : 'Geometri gelombang kontur menciptakan bantalan rongga udara yang melancarkan ventilasi alami, mereduksi kelembapan, dan menstabilkan suhu ruangan.',
       image: '/assets/img/ceiling-feature-air-clean.png',
-      imageAlt: isEn ? '3D Ceiling Air Pocket' : 'Rongga Udara Ceiling 3D'
+      imageAlt: isEn ? 'Cooler Room' : 'Ruangan lebih sejuk'
     },
     {
       id: 'ceiling-3d',
-      badge: isEn ? 'Interlock Joint Precision' : 'Presisi Sambungan Interlock',
-      title: 'Ceiling 3D',
+      badge: isEn ? '100% Termite Proof' : 'Anti Rayap',
+      title: isEn ? 'Termite Resistant' : 'Anti rayap',
       description: isEn
-        ? 'Precision locking profile system with no visible screw joints, creating a smooth, sturdy ceiling with modern aesthetics.'
-        : 'Sistem profil kuncian presisi tanpa celah sambungan sekrup yang tampak, menghasilkan plafon rata, kokoh, dan berdimensi estetis modern.',
+        ? 'High-grade coated steel material is rust-resistant, mold-resistant, and 100% termite proof for a lifetime.'
+        : 'Material baja lapis berkualitas tinggi yang tahan karat, anti jamur, dan kebal dari serangan rayap seumur hidup.',
       image: '/assets/img/ceiling-feature-profile-clean.png',
-      imageAlt: isEn ? 'KENCANA 3D Ceiling Interlocking Profile' : 'Profil Interlocking Ceiling 3D KENCANA'
+      imageAlt: isEn ? 'Termite Resistant' : 'Anti rayap'
     }
   ]
 })
@@ -53,7 +53,6 @@ const props = withDefaults(
   defineProps<{
     tagline?: string
     description?: string
-    categoryTag?: string
     productImage?: string
     showcaseHeading?: string
     showcaseItems?: ShowcaseItem[]
@@ -62,7 +61,6 @@ const props = withDefaults(
   {
     tagline: '',
     description: '',
-    categoryTag: 'KENCANA Architectural Series',
     productImage: '/assets/img/ceiling-standing-trimmed.png',
     showcaseHeading: '',
     showcaseItems: () => [],
@@ -134,16 +132,10 @@ const resolvedShowcase = computed(() => {
                 loading="lazy"
               />
             </div>
-            <div class="space-y-2">
-              <span class="text-[11px] font-bold uppercase tracking-wider text-red-600 bg-red-50 px-2.5 py-1 rounded-md border border-red-100/80 inline-block">
-                {{ resolvedShowcase[0].badge }}
-              </span>
+            <div class="pt-2">
               <h4 class="text-base sm:text-lg lg:text-xl font-extrabold text-slate-900 leading-snug">
                 {{ resolvedShowcase[0].title }}
               </h4>
-              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal">
-                {{ resolvedShowcase[0].description }}
-              </p>
             </div>
           </div>
 
@@ -162,19 +154,10 @@ const resolvedShowcase = computed(() => {
                   loading="lazy"
                 />
               </div>
-              <div class="space-y-1.5">
-                <span
-                  class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-md border inline-block"
-                  :class="idx === 0 ? 'text-emerald-700 bg-emerald-50 border-emerald-100' : 'text-blue-700 bg-blue-50 border-blue-100'"
-                >
-                  {{ item.badge }}
-                </span>
+              <div class="pt-2">
                 <h4 class="text-sm sm:text-base font-extrabold text-slate-900 leading-snug">
                   {{ item.title }}
                 </h4>
-                <p class="text-xs text-slate-600 leading-relaxed font-normal">
-                  {{ item.description }}
-                </p>
               </div>
             </div>
           </div>
@@ -195,16 +178,10 @@ const resolvedShowcase = computed(() => {
                 loading="lazy"
               />
             </div>
-            <div class="space-y-2">
-              <span class="text-[11px] font-bold uppercase tracking-wider text-red-600 bg-red-50 px-2.5 py-1 rounded-md border border-red-100/80 inline-block">
-                {{ item.badge }}
-              </span>
+            <div class="pt-2">
               <h4 class="text-base sm:text-lg font-extrabold text-slate-900 leading-snug">
                 {{ item.title }}
               </h4>
-              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal">
-                {{ item.description }}
-              </p>
             </div>
           </div>
         </div>

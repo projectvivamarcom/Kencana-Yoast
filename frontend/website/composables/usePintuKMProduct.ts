@@ -54,8 +54,8 @@ export function usePintuKMProduct() {
     parentCategory: isEn.value ? 'Doors' : 'Pintu',
     category: isEn.value ? 'Decorative' : 'Dekoratif',
     tagline: isEn.value
-      ? 'KENCANA Bathroom Doors provide innovative lightweight steel solutions that are strong, durable, and ideal for humid spaces.'
-      : 'Pintu Kamar Mandi KENCANA hadir sebagai solusi inovatif berbahan baja ringan yang kuat, tahan lama, dan cocok untuk area lembap.',
+      ? 'Designed for humid areas with strong and durable lightweight steel material. Provides optimal durability and comfortable long-term use.'
+      : 'Dirancang untuk area lembap dengan material baja ringan yang kuat dan tahan lama. Memberikan ketahanan optimal serta kenyamanan penggunaan dalam jangka panjang.',
     secondaryTagline: isEn.value
       ? 'Exceptional resistance against humidity, corrosion, termites, and rotting for life'
       : 'Memiliki daya tahan luar biasa terhadap kelembaban, karat, serta bebas dari rayap dan pelapukan',
@@ -156,39 +156,27 @@ export function usePintuKMProduct() {
   const introCards = computed(() => [
     {
       id: 'tahan-kelembapan',
-      badge: isEn.value ? 'High Moisture Resistance' : 'Tahan Kelembapan Tinggi',
       title: isEn.value
-        ? 'Bathroom Door Solution Immune to Rot & Water Damage'
-        : 'Solusi Pintu Kamar Mandi Kebal Keropos & Air',
-      description: isEn.value
-        ? 'Specially designed for wet and extremely humid areas. Zinium G550 steel will not rust or rot even with daily exposure to soapy water.'
-        : 'Dirancang khusus untuk area basah dan lembap ekstrem. Baja lapis Zinium G550 tidak berkarat dan tidak keropos meskipun terpapar cipratan air sabun setiap hari.',
+        ? 'Resistant to Humidity'
+        : 'Tahan terhadap kelembapan',
       image: '/assets/pintu/km-classic/intro-door-tall.webp',
-      imageAlt: isEn.value ? 'KENCANA Bathroom Door Structural Detail' : 'Detail Struktur Pintu Kamar Mandi KENCANA'
+      imageAlt: isEn.value ? 'Resistant to Humidity Bathroom Door' : 'Tahan terhadap kelembapan Pintu Kamar Mandi KENCANA'
     },
     {
       id: 'anti-rayap',
-      badge: isEn.value ? '100% Termite Proof' : '100% Anti Rayap',
       title: isEn.value
-        ? 'Termite-Free, Rot-Free & Hygienic Without Mold'
-        : 'Bebas Rayap, Lapuk & Higienis Tanpa Jamur',
-      description: isEn.value
-        ? 'Hygienic inorganic Zinium metal repels termites and fungi. Easy to clean and maintains a sanitary, healthy bathroom environment for life.'
-        : 'Material metal Zinium higienis yang tidak disukai rayap dan jamur. Sangat mudah dibersihkan dan menjaga kebersihan serta kesehatan lingkungan kamar mandi Anda seumur hidup.',
+        ? 'Termite Resistant'
+        : 'Anti rayap',
       image: '/assets/pintu/km-classic/intro-door-top.webp',
-      imageAlt: isEn.value ? 'Bathroom Door Frame & Panel Detail' : 'Detail Kusen & Panel Pintu Kamar Mandi'
+      imageAlt: isEn.value ? 'Termite Resistant Bathroom Door' : 'Anti rayap Pintu Kamar Mandi KENCANA'
     },
     {
-      id: 'beragam-model',
-      badge: isEn.value ? 'Various Models & Colors' : 'Beragam Model & Warna',
+      id: 'desain-modern',
       title: isEn.value
-        ? 'Minimalist Models Available with Air Circulation Louvers'
-        : 'Tersedia Beragam Model Minimalis & Sirkulasi Udara',
-      description: isEn.value
-        ? 'Modern design variations from privacy frosted glass panels to louver slats for natural airflow that prevents damp odors.'
-        : 'Pilihan varian model modern mulai dari panel kaca buram privasi hingga kisi jalusi louver untuk sirkulasi udara alami yang segar dan mencegah bau apek.',
+        ? 'Modern Design'
+        : 'Desain modern',
       image: '/assets/pintu/km-classic/intro-door-handle.webp',
-      imageAlt: isEn.value ? 'Bathroom Door Handle & Ventilation Detail' : 'Detail Handle & Ventilasi Pintu Kamar Mandi'
+      imageAlt: isEn.value ? 'Modern Design Bathroom Door' : 'Desain modern Pintu Kamar Mandi KENCANA'
     }
   ])
   const introShowcaseItems = introCards

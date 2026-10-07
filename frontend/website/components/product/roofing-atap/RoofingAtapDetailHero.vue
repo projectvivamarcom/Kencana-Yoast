@@ -155,34 +155,34 @@ const isTechnicalModalOpen = ref(false)
       class="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6"
       @click.self="isTechnicalModalOpen = false"
     >
-      <div class="bg-white text-slate-900 rounded-3xl max-w-4xl w-full max-h-[92vh] overflow-hidden flex flex-col shadow-2xl">
-        <div class="flex items-center justify-between p-4 sm:p-5 border-b border-slate-200">
-          <div class="flex items-center gap-2.5">
-            <div class="w-8 h-8 rounded-lg bg-red-50 text-[#E31E24] flex items-center justify-center">
+      <div class="bg-white text-slate-900 rounded-2xl max-w-xl sm:max-w-2xl w-full max-h-[85vh] overflow-hidden flex flex-col shadow-2xl">
+        <div class="flex items-center justify-between p-3.5 sm:p-4 border-b border-slate-200">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-red-50 text-[#E31E24] flex items-center justify-center shrink-0">
               <FileImage class="w-4 h-4" />
             </div>
-            <div>
-              <h3 class="font-extrabold text-sm sm:text-base text-slate-900">
+            <div class="min-w-0">
+              <h3 class="font-extrabold text-xs sm:text-sm text-slate-900 truncate">
                 {{ locale === 'en' ? 'Technical Drawing & Dimensions ' + product.title : 'Gambar Teknis & Dimensi ' + product.title }}
               </h3>
-              <p class="text-xs text-slate-500">{{ locale === 'en' ? 'Original KENCANA roll-forming fabrication standard' : 'Standar pabrikasi roll-forming orisinal KENCANA' }}</p>
+              <p class="text-[11px] text-slate-500 truncate">{{ locale === 'en' ? 'Original KENCANA roll-forming fabrication standard' : 'Standar pabrikasi roll-forming orisinal KENCANA' }}</p>
             </div>
           </div>
           <button
             @click="isTechnicalModalOpen = false"
             type="button"
-            class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center font-bold text-sm transition-colors cursor-pointer"
+            class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center font-bold text-xs sm:text-sm transition-colors cursor-pointer shrink-0"
             :aria-label="t('product_page.close')"
           >
             <X class="w-4 h-4" />
           </button>
         </div>
 
-        <div class="p-6 bg-slate-50 flex-1 overflow-auto flex items-center justify-center min-h-[350px]">
+        <div class="p-4 sm:p-5 bg-slate-50 flex-1 overflow-auto flex items-center justify-center min-h-[200px]">
           <img
             :src="product.technicalDrawingImage || product.diagramImage"
             :alt="`Gambar Teknis ${product.title}`"
-            class="max-h-[70vh] w-auto object-contain rounded-xl shadow-sm border border-slate-200/80"
+            class="max-h-[44vh] sm:max-h-[50vh] w-auto object-contain rounded-xl shadow-sm border border-slate-200/80"
           />
         </div>
 

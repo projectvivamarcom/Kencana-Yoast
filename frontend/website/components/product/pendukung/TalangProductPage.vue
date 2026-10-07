@@ -11,6 +11,7 @@ import RoofingTechnicalBanner from '~/components/product/roofing/RoofingTechnica
 import ProductStickyNav from '~/components/product/ProductStickyNav.vue'
 import RoofingFeatures from '~/components/product/roofing/RoofingFeatures.vue'
 import TechnicalDrawingModal from '~/components/product/TechnicalDrawingModal.vue'
+import TalangCardsShowcase from '~/components/product/pendukung/TalangCardsShowcase.vue'
 
 const { locale } = useI18n()
 const isEn = computed(() => locale.value === 'en')
@@ -150,67 +151,8 @@ useHead({
       :bg-image="productInfo.heroBgImage"
     />
 
-    <!-- 2. Intro Section: Profile Visual + Description + 6 Component Cards -->
-    <section class="w-full bg-white pt-10 sm:pt-14 pb-12 sm:pb-16 overflow-hidden">
-      <div class="max-w-[1246px] mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-8 sm:space-y-10">
-        <!-- Render of Talang Profile (Proportional Sizing) -->
-        <div class="w-full flex justify-center items-center py-2">
-          <img
-            :src="productInfo.horizontalProductImage"
-            alt="Talang System KENCANA"
-            class="w-full max-w-2xl sm:max-w-3xl lg:max-w-4xl h-auto max-h-[360px] sm:max-h-[420px] object-contain drop-shadow-md transition-transform duration-500 hover:scale-[1.01]"
-            loading="eager"
-          />
-        </div>
-
-        <!-- Centered Badge, Title & Description -->
-        <div class="max-w-3xl mx-auto space-y-3 px-2">
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider text-red-600 bg-red-50 border border-red-100">
-            <span class="w-1.5 h-1.5 rounded-full bg-red-600"></span>
-            {{ isEn ? 'KENCANA SUPPORTING' : 'KENCANA PENDUKUNG' }}
-          </div>
-
-          <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight">
-            {{ productInfo.title }}
-          </h2>
-
-          <p class="text-sm sm:text-base text-slate-600 leading-relaxed font-normal max-w-2xl mx-auto">
-            {{ productInfo.description }}
-          </p>
-        </div>
-
-        <!-- 6 Component Cards Grid (HD Images with zero baked-in text, no fake detail links) -->
-        <div class="pt-4">
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-            <div
-              v-for="comp in components"
-              :key="comp.id"
-              class="group bg-white rounded-2xl sm:rounded-3xl p-6 sm:p-7 border border-slate-200/90 shadow-xs hover:shadow-md hover:border-red-200 transition-all duration-300 flex flex-col justify-between text-left"
-            >
-              <!-- Large HD Component Photo (Clean Cutout, prominent, zero text) -->
-              <div class="w-full h-56 sm:h-64 lg:h-72 bg-slate-50/80 rounded-2xl mb-5 flex items-center justify-center p-4 sm:p-6 overflow-hidden border border-slate-100">
-                <img
-                  :src="comp.image"
-                  :alt="comp.name"
-                  class="w-full h-full object-contain transition-transform duration-500 group-hover:scale-105 drop-shadow-sm"
-                  loading="lazy"
-                />
-              </div>
-
-              <!-- Content Info in Pure HTML Code -->
-              <div class="space-y-2">
-                <h3 class="text-lg sm:text-xl font-bold text-slate-900 group-hover:text-red-600 transition-colors">
-                  {{ comp.name }}
-                </h3>
-                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                  {{ comp.description }}
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
+    <!-- 2. Animated 6-Card Components Section (Exact match to Gambar 2) -->
+    <TalangCardsShowcase />
 
     <!-- 3. Technical Quote Banner (Banner + Tombol Gambar Teknis) -->
     <RoofingTechnicalBanner
@@ -227,7 +169,7 @@ useHead({
     />
 
     <!-- 5. Main Product Content Sections Container -->
-    <main class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-12 sm:space-y-16">
+    <main class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-12 py-6 space-y-12 sm:space-y-16">
       <!-- Spesifikasi Box with radial-gradient matching standard pages -->
       <div
         id="Spesifikasi"
@@ -396,3 +338,7 @@ useHead({
     />
   </div>
 </template>
+
+<style scoped>
+/* Page-level styles if needed */
+</style>

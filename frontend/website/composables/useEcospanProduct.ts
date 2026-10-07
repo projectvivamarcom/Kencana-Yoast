@@ -55,25 +55,25 @@ export const useEcospanProduct = () => {
     { label: 'Panjang', value: 'Sesuai pesanan, di atas 14 m bisa ROS' },
   ]
 
-  // 2-Column Showcase Cards in Pure HTML Code
+  // 3-Column Showcase Cards matching Excel & RoofingIntroSection
   const showcaseItems: RoofingShowcaseItem[] = [
     {
       id: 'showcase-1',
-      badge: 'Alur Kapiler Ganda',
-      title: 'Proteksi Anti Bocor & Overlap Presisi',
-      description:
-        'Rusuk samping dilengkapi alur kapiler khusus yang memecah tegangan permukaan air hujan, mencegah rembesan ke dalam rongga atap akibat hembusan angin kencang.',
+      title: 'Tampungan area atap lebih efisien',
       image: '/assets/roofing-walling/atap/ecospan.png',
-      imageAlt: 'Sistem Overlapping Alur Kapiler Ecospan Kencana'
+      imageAlt: 'Tampungan area atap lebih efisien Ecospan'
     },
     {
       id: 'showcase-2',
-      badge: 'Fleksibilitas Desain',
-      title: 'Kemampuan Crimp Curve (Atap Melengkung)',
-      description:
-        'Profil trapesium Ecospan dapat diproses lekuk lengkung crimping pabrikasi secara presisi, sangat fleksibel untuk atap kubah stadion, kanopi ruko, dan hanggar industri.',
+      title: 'Sambungan rapat antibocor',
       image: '/assets/roofing-walling/atap/spesifikasi-ecospan-scaled.png',
-      imageAlt: 'Penampang Spesifikasi Ecospan Kencana'
+      imageAlt: 'Sambungan rapat antibocor Ecospan'
+    },
+    {
+      id: 'showcase-3',
+      title: 'Pengikat kuat',
+      image: '/assets/roofing-walling/atap/ecospan.png',
+      imageAlt: 'Pengikat kuat Ecospan'
     }
   ]
 
@@ -247,7 +247,7 @@ export const useEcospanProduct = () => {
     introBadge: 'KENCANA Wide Span Rib Series',
     introHeading: 'Solusi Atap Bentang Lebar dengan Alur Pengaman Kapiler Anti-Bocor & Fleksibilitas Lengkung',
     introDescription:
-      'Ecospan hadir sebagai jawaban atap baja ringan trapesium modern untuk bangunan berbidang luas dan sudut kemiringan landai. Didesain dengan pilihan lebar efektif 750 mm dan 1000 mm, Ecospan mempercepat waktu pemasangan dan menghemat rangka gording. Dilengkapi alur pengaman anti bocor kapiler serta kemampuan khusus dibentuk melengkung (crimp curved), menjadikannya pilihan ideal untuk pabrik, gudang logistik, gedung serbaguna, hingga kanopi modern.',
+      'Menghadirkan fleksibilitas desain atap baja ringan untuk bangunan berbentang luas dan kemiringan landai. Dilengkapi alur pengaman yang membantu meningkatkan perlindungan terhadap kebocoran serta dapat dibentuk melengkung sesuai kebutuhan desain.',
     sideImage: '/assets/roofing-walling/atap/ecospan.png',
     technicalBannerBg: '/assets/roofing-walling/atap/hero/hero-ecospan.png',
     technicalBannerText:

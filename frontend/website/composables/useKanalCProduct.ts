@@ -47,33 +47,25 @@ export const useKanalCProduct = () => {
   ]
 
   // Showcase items (replacing anatomy image with text - 3 HTML cards)
+  // Showcase items matching Excel (3 HTML cards)
   const showcaseItems = [
     {
       id: 'showcase-1',
-      badge: 'Berstandar Nasional Indonesia',
-      title: 'SNI Resmi – Ketebalan & Lapisan Terjamin',
-      description:
-        'Kanal C KENCANA diproduksi sesuai SNI 4096:2019 (BjLAS) dan SNI 8399:2017 (Rangka Baja Ringan). Setiap profil diuji kekuatan tarik di laboratorium terakreditasi. Ketebalan presisi #TidakTipuTipu — tidak ditipiskan untuk meraup keuntungan.',
+      title: 'Profil C presisi',
       image: '/assets/struktural/Group-48096767-scaled.png',
-      imageAlt: 'Kanal C KENCANA SNI Berstandar'
+      imageAlt: 'Profil C presisi Kanal C KENCANA'
     },
     {
       id: 'showcase-2',
-      badge: 'Berlapis Zinium AZ 100',
-      title: 'Lapisan Zinium – Anti Karat Optimal',
-      description:
-        'Dilapisi paduan Zinc-Aluminium (55% Al + 43.5% Zn + 1.5% Si) dengan massa AZ 100 / AZ 150. Pola spangle (bunga baja) yang rapat dan mengkilap menandakan kualitas pelapisan prima yang tahan iklim tropis puluhan tahun.',
+      title: 'Lapisan pelindung optimal',
       image: '/assets/struktural/warna-kanal-c.png',
-      imageAlt: 'Lapisan Zinium AZ 100 Kanal C'
+      imageAlt: 'Lapisan pelindung optimal Kanal C'
     },
     {
       id: 'showcase-3',
-      badge: 'Tahan Karat',
-      title: 'Rusuk Pengaku – Lebih Kuat & Kokoh',
-      description:
-        'Profil Kanal C KENCANA dilengkapi rusuk pengaku emboss longitudinal yang mencegah tekuk puntir saat perakitan kuda-kuda. Material G550 dengan tegangan leleh minimum 5500 kg/cm² untuk daya pikul beban atap optimal.',
+      title: 'Struktur rangka kokoh',
       image: '/assets/struktural/detil-produk-kanal-c-1.webp',
-      imageAlt: 'Kanal C Tahan Karat Rusuk Pengaku'
+      imageAlt: 'Struktur rangka kokoh Kanal C'
     }
   ]
 
@@ -274,7 +266,7 @@ export const useKanalCProduct = () => {
     introBadge: 'KENCANA STRUCTURAL SERIES — SNI 4096:2019 & SNI 8399:2017',
     introHeading: 'Kanal C (Truss) KENCANA',
     introDescription:
-      'Kanal C KENCANA hadir sebagai solusi rangka baja ringan bangunan dengan ketebalan pasti dan tahan terhadap karat. Produk ini umum digunakan untuk rangka atap dan kuda-kuda baja ringan.',
+      'Dirancang sebagai komponen utama rangka baja ringan dengan ketebalan pasti dan kualitas terukur untuk memberikan struktur yang kuat dan stabil. Cocok digunakan pada rangka atap dan kuda-kuda baja ringan yang membutuhkan presisi, ketahanan, dan performa jangka panjang.',
     sideImage: '/assets/struktural/prod-kanal-c-raw.png',
     technicalBannerBg: '/assets/struktural/Group-48096767_page-0001-1-scaled.jpg',
     technicalBannerText:

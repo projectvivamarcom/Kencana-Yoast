@@ -50,11 +50,10 @@ const pillars = computed(() => [
     <!-- 1. BANNER DENGAN FLOATING DECORATIVE PRODUCTS -->
     <!-- ===================================================== -->
     <section
-      class="relative z-[45] h-[180px] bg-gradient-to-b from-white to-[#efefef]
-             sm:h-[220px] md:h-auto md:aspect-[1920/400]"
+      class="relative z-[45] min-h-[190px] h-[190px] sm:h-[220px] md:h-auto md:aspect-[1920/400] bg-gradient-to-b from-white to-[#efefef] flex items-center justify-center select-none"
     >
-      <!-- 1.png : siku hitam kiri (naik sedikit anggun ke area hero) -->
-      <div class="pointer-events-none absolute left-0 top-[-33.6px] sm:top-[-42px] z-0 w-[16%] md:top-[-12.88vw] md:w-[14%]" aria-hidden="true">
+      <!-- 1.png : siku hitam kiri (menempel anggun naik ke area hero sesuai kotak penempatan) -->
+      <div class="pointer-events-none absolute left-0 sm:left-[-0.5%] md:left-[-1%] top-[-45px] sm:top-[-65px] md:top-[-12.5vw] lg:top-[-13.5vw] z-0 w-[22%] sm:w-[19%] md:w-[15.5%] lg:w-[14.5%] max-w-[280px]" aria-hidden="true">
         <img
           src="/assets/img/homepage/1.png"
           alt=""
@@ -63,8 +62,8 @@ const pillars = computed(() => [
         />
       </div>
 
-      <!-- 2.png : end cap kiri bawah (utuh di sisi kiri bawah) -->
-      <div class="pointer-events-none absolute left-0 top-[153.6px] sm:top-[192px] z-0 w-[9%] md:left-0 md:top-[20.85vw] md:w-[7%]" aria-hidden="true">
+      <!-- 2.png : end cap kiri bawah (menempel di sisi kiri bawah) -->
+      <div class="pointer-events-none absolute left-[-1.5%] sm:left-[-1%] md:left-[-0.8%] bottom-[-4px] sm:bottom-[-8px] md:bottom-[-1.2vw] lg:bottom-[-1.5vw] z-0 w-[11%] sm:w-[9.5%] md:w-[8%] lg:w-[7%] max-w-[130px]" aria-hidden="true">
         <img
           src="/assets/img/homepage/2.png"
           alt=""
@@ -73,8 +72,8 @@ const pillars = computed(() => [
         />
       </div>
 
-      <!-- 3.png : bracket kecil kanan atas (melayang di kanan atas) -->
-      <div class="pointer-events-none absolute left-[88%] top-[14.4px] sm:top-[18px] z-0 w-[6.5%] md:left-[92%] md:top-[1.53vw] md:w-[4.5%]" aria-hidden="true">
+      <!-- 3.png : bracket kecil kanan atas (melayang anggun di kanan atas, terlindungi dari tepi) -->
+      <div class="pointer-events-none absolute right-[7%] sm:right-[7.5%] md:right-[7%] lg:right-[6.5%] top-[14px] sm:top-[18px] md:top-[1.8vw] lg:top-[2.2vw] z-0 w-[8.5%] sm:w-[7%] md:w-[5.2%] lg:w-[4.4%] min-w-[28px] max-w-[85px]" aria-hidden="true">
         <img
           src="/assets/img/homepage/3.png"
           alt=""
@@ -83,8 +82,8 @@ const pillars = computed(() => [
         />
       </div>
 
-      <!-- 4.png : profil hitam kanan (turun sampai ke sisi kanan) -->
-      <div class="pointer-events-none absolute right-0 top-[57.6px] sm:top-[72px] z-0 w-[15%] md:top-[8.28vw] md:w-[12%]" aria-hidden="true">
+      <!-- 4.png : profil hitam kanan (menempel anggun di sisi kanan dengan bleed halus) -->
+      <div class="pointer-events-none absolute right-[-2%] sm:right-[-1.5%] md:right-[-1.2%] lg:right-[-1%] top-[20px] sm:top-[30px] md:top-[4vw] lg:top-[4.5vw] z-0 w-[19%] sm:w-[16%] md:w-[13%] lg:w-[12%] max-w-[220px]" aria-hidden="true">
         <img
           src="/assets/img/homepage/4.png"
           alt=""
@@ -94,19 +93,19 @@ const pillars = computed(() => [
       </div>
 
       <!-- Teks + maskot di tengah -->
-      <div class="absolute inset-0 z-10 flex items-center justify-center px-6 pt-[3%] text-center">
+      <div class="relative z-10 flex items-center justify-center px-4 sm:px-6 text-center">
         <div class="flex flex-col items-center">
-          <h3 class="text-lg font-normal leading-tight tracking-tight text-slate-800 sm:text-2xl lg:text-[30px]">
+          <h3 class="text-base sm:text-2xl lg:text-[30px] font-normal leading-tight tracking-tight text-slate-800">
             {{ locale === 'en' ? 'Expert in Lightweight Steel' : 'Ahli dalam Produk' }}
           </h3>
-          <p class="mt-1 text-lg leading-tight tracking-tight text-slate-900 sm:text-2xl lg:text-[30px]">
+          <p class="mt-1 text-base sm:text-2xl lg:text-[30px] leading-tight tracking-tight text-slate-900">
             <span class="font-bold">{{ locale === 'en' ? 'Products' : 'Baja Ringan' }}</span>
             <span class="font-normal text-slate-800"> {{ locale === 'en' ? 'Since 1991' : 'Sejak 1991' }}</span>
           </p>
           <img
             src="/images/general/ttt-1.svg"
             alt="#tidak TIPU TIPU"
-            class="mx-auto mt-4 block h-auto w-20 object-contain sm:w-24 lg:mt-5 lg:w-28"
+            class="mx-auto mt-3 sm:mt-4 lg:mt-5 block h-auto w-16 sm:w-24 lg:w-28 object-contain"
           />
         </div>
       </div>
@@ -181,17 +180,17 @@ const pillars = computed(() => [
 
 <style scoped>
 /*
-  Animasi floating talang yang halus, slow, tenang, dan stabil di SEMUA device (Mobile, Tablet, Desktop).
-  - Menggunakan 1 transform tunggal per elemen (mencegah glitch nested transform & beat frequency).
-  - Menggunakan kurva sinusoidal murni (0% -> 50% -> 100%) dengan durasi panjang (6.5s - 8.5s).
-  - Tanpa kalkulasi dinamis calc() yang sering error / getar pada WebKit / Mobile Safari.
+  Animasi floating talang yang nyata, jelas terlihat bergerak, halus, dan elegan di SEMUA device.
+  - Jarak translasi ~24px-30px dengan ritme 3.2s-4.2s agar gerakan mengapung terlihat jelas dan hidup.
+  - Sisi kiri (talang 1 & 2) origin di sisi kiri agar potongan flat di tepi tidak tertarik ke dalam layar.
+  - Sisi kanan (talang 4) origin di sisi kanan agar potongan flat tetap berada di luar layar.
 */
 @keyframes floatA {
   0%, 100% {
     transform: translate3d(0, 0, 0) rotate(0deg);
   }
   50% {
-    transform: translate3d(3px, -12px, 0) rotate(1.5deg);
+    transform: translate3d(-3px, -28px, 0) rotate(1.4deg);
   }
 }
 
@@ -200,7 +199,7 @@ const pillars = computed(() => [
     transform: translate3d(0, 0, 0) rotate(0deg);
   }
   50% {
-    transform: translate3d(-2px, 10px, 0) rotate(-1.5deg);
+    transform: translate3d(-2px, 20px, 0) rotate(-1.2deg);
   }
 }
 
@@ -209,7 +208,7 @@ const pillars = computed(() => [
     transform: translate3d(0, 0, 0) rotate(0deg);
   }
   50% {
-    transform: translate3d(-2px, -8px, 0) rotate(2deg);
+    transform: translate3d(-3px, -24px, 0) rotate(3deg);
   }
 }
 
@@ -218,64 +217,64 @@ const pillars = computed(() => [
     transform: translate3d(0, 0, 0) rotate(0deg);
   }
   50% {
-    transform: translate3d(3px, -14px, 0) rotate(-1.5deg);
+    transform: translate3d(3px, -28px, 0) rotate(-1.2deg);
   }
 }
 
-/* Penerapan animasi pada masing-masing talang */
+/* Penerapan animasi pada masing-masing talang dengan durasi dan delay berbeda */
 .talang-float-1 {
-  animation: floatA 7s ease-in-out infinite;
+  animation: floatA 3.8s ease-in-out infinite;
   will-change: transform;
-  transform-origin: center center;
-  filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.45)) drop-shadow(0 8px 14px rgba(0, 0, 0, 0.10));
+  transform-origin: 0% 40%;
+  filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.45)) drop-shadow(0 10px 18px rgba(0, 0, 0, 0.12));
 }
 
 .talang-float-2 {
-  animation: floatB 8s ease-in-out -2s infinite;
+  animation: floatB 3.5s ease-in-out -1.2s infinite;
   will-change: transform;
-  transform-origin: center center;
+  transform-origin: 0% 100%;
 }
 
 .talang-float-3 {
-  animation: floatC 6.5s ease-in-out -1.2s infinite;
+  animation: floatC 3.2s ease-in-out -0.6s infinite;
   will-change: transform;
   transform-origin: center center;
 }
 
 .talang-float-4 {
-  animation: floatD 8.5s ease-in-out -3.5s infinite;
+  animation: floatD 4.2s ease-in-out -1.8s infinite;
   will-change: transform;
-  transform-origin: center center;
+  transform-origin: 100% 50%;
 }
 
 /* =========================================================
-   Mobile & Tablet (max-width: 767px): Gerakan mikro agar tenang dan tidak bergetar di HP
+   Mobile & Tablet (max-width: 767px): Gerakan terlihat jelas & bersahabat di HP
    ========================================================= */
 @media (max-width: 767px) {
   @keyframes floatA {
     0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
-    50%      { transform: translate3d(1px, -5px, 0) rotate(0.8deg); }
+    50%      { transform: translate3d(-1px, -18px, 0) rotate(1deg); }
   }
 
   @keyframes floatB {
     0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
-    50%      { transform: translate3d(-1px, 4px, 0) rotate(-0.8deg); }
+    50%      { transform: translate3d(-1px, 14px, 0) rotate(-0.8deg); }
   }
 
   @keyframes floatC {
     0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
-    50%      { transform: translate3d(-1px, -4px, 0) rotate(1deg); }
+    50%      { transform: translate3d(0, -15px, 0) rotate(2deg); }
   }
 
   @keyframes floatD {
     0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
-    50%      { transform: translate3d(1px, -6px, 0) rotate(-0.8deg); }
+    50%      { transform: translate3d(1px, -18px, 0) rotate(-1deg); }
   }
 
-  .talang-float-1 { animation-duration: 6s; }
-  .talang-float-2 { animation-duration: 7s; }
-  .talang-float-3 { animation-duration: 5.5s; }
-  .talang-float-4 { animation-duration: 7.5s; }
+  .talang-float-1 { animation-duration: 3.4s; }
+  .talang-float-2 { animation-duration: 3.2s; }
+  .talang-float-3 { animation-duration: 2.8s; }
+  .talang-float-4 { animation-duration: 3.6s; }
 }
 
 /* Accessibility: nonaktifkan jika pengguna memilih reduce motion */

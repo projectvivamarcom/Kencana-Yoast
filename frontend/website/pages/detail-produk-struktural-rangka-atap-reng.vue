@@ -132,62 +132,44 @@ useHead({
               />
             </div>
             <div class="pt-4 text-center">
-              <span class="text-[11px] font-bold uppercase tracking-wider text-blue-700 bg-blue-50 px-2.5 py-1 rounded-md border border-blue-100 inline-block mb-2">
-                Kuncian Asimetris
-              </span>
               <p class="text-base sm:text-lg lg:text-xl font-extrabold text-slate-900 tracking-tight leading-snug">
-                Membuat Genteng Tidak Mudah Merosot
-              </p>
-              <p class="text-xs sm:text-sm text-slate-500 mt-1 max-w-md mx-auto">
-                Inovasi sudut asimetris presisi mengunci dudukan genteng agar tertata rapi, tidak goyang, dan terkunci kokoh bahkan pada kemiringan atap terjal.
+                Dudukan genteng lebih stabil
               </p>
             </div>
           </div>
 
           <!-- Stacked Cards (Right: 5 cols) -->
           <div class="lg:col-span-5 flex flex-col gap-6 lg:gap-8 justify-between">
-            <!-- Card 2 (Top): Berlapis Aluminium-Zinc (AZ) 100 -->
+            <!-- Card 2 (Top): Profil asimetris presisi -->
             <div class="bg-white rounded-2xl sm:rounded-3xl p-5 sm:p-6 border border-slate-200/90 shadow-xs hover:shadow-md transition-all flex flex-col sm:flex-row items-center justify-between gap-4 group flex-1">
               <div class="w-full sm:w-1/2 flex items-center justify-center p-2 h-[130px] sm:h-[150px]">
                 <img
                   src="/assets/struktural/part-reng-az100.png"
-                  alt="Berlapis Aluminium-Zinc (AZ) 100"
+                  alt="Profil asimetris presisi"
                   class="max-h-[120px] w-auto object-contain group-hover:scale-105 transition-transform duration-300"
                   loading="lazy"
                 />
               </div>
-              <div class="w-full sm:w-1/2 text-center sm:text-left space-y-1">
-                <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-100 inline-block">
-                  Zinium AZ 100
-                </span>
+              <div class="w-full sm:w-1/2 text-center sm:text-left">
                 <p class="text-sm sm:text-base font-extrabold text-slate-900 leading-snug">
-                  Berlapis Aluminium-Zinc (AZ) 100
-                </p>
-                <p class="text-xs text-slate-500 leading-relaxed">
-                  Paduan 55% Al, 43.5% Zn, dan 1.5% Si memberikan proteksi anti-korosi optimal terhadap kelembaban udara iklim tropis.
+                  Profil asimetris presisi
                 </p>
               </div>
             </div>
 
-            <!-- Card 3 (Bottom): Tahan Karat & Rusuk Pengaku -->
+            <!-- Card 3 (Bottom): Struktur reng kokoh -->
             <div class="bg-white rounded-2xl sm:rounded-3xl p-5 sm:p-6 border border-slate-200/90 shadow-xs hover:shadow-md transition-all flex flex-col items-center justify-between group flex-1">
               <div class="w-full flex items-center justify-center p-2 h-[120px] sm:h-[140px]">
                 <img
                   src="/assets/struktural/part-reng-tahankarat.png"
-                  alt="Tahan Karat & Rusuk Pengaku"
+                  alt="Struktur reng kokoh"
                   class="max-h-[110px] w-auto object-contain group-hover:scale-105 transition-transform duration-300"
                   loading="lazy"
                 />
               </div>
-              <div class="pt-2 text-center space-y-1">
-                <span class="text-[10px] font-bold uppercase tracking-wider text-amber-700 bg-amber-50 px-2 py-0.5 rounded-md border border-amber-100 inline-block">
-                  Profil Kokoh
-                </span>
+              <div class="pt-2 text-center">
                 <p class="text-sm sm:text-base font-extrabold text-slate-900 tracking-tight leading-snug">
-                  Tahan Karat &amp; Rusuk Pengaku
-                </p>
-                <p class="text-xs text-slate-500 leading-relaxed max-w-xs mx-auto">
-                  Profil memiliki rusuk pengaku emboss longitudinal sehingga produk lebih kuat, kokoh, dan tidak mudah melintir saat disekrup.
+                  Struktur reng kokoh
                 </p>
               </div>
             </div>
@@ -210,7 +192,7 @@ useHead({
     />
 
     <!-- 5. Main Product Content Sections Container -->
-    <main class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-12 sm:space-y-16">
+    <main class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-12 py-6 space-y-12 sm:space-y-16">
       <!-- Unified Specifications & Features Card Box matching live site (radial-gradient) -->
       <div
         class="w-full rounded-3xl sm:rounded-[32px] border border-slate-200/70 p-6 sm:p-10 lg:p-14 shadow-xs transition-all"

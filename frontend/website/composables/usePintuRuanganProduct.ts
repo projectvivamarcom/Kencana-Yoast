@@ -53,8 +53,8 @@ export function usePintuRuanganProduct() {
     parentCategory: isEn.value ? 'Doors' : 'Pintu',
     category: isEn.value ? 'Decorative' : 'Dekoratif',
     tagline: isEn.value
-      ? 'KENCANA Room Doors provide innovative lightweight steel solutions, strong, durable and suitable for various architectural designs.'
-      : 'Pintu Ruangan KENCANA hadir sebagai solusi inovatif berbahan baja ringan, kuat dan cocok untuk berbagai desain bangunan.',
+      ? 'Designed to complement various building concepts with strong lightweight steel material and a modern appearance. Presents a combination of function, durability, and aesthetics in every room.'
+      : 'Dirancang untuk melengkapi berbagai konsep bangunan dengan material baja ringan yang kuat dan tampilan modern. Menghadirkan perpaduan fungsi, ketahanan, dan estetika dalam setiap ruang.',
     secondaryTagline: isEn.value
       ? 'Delivering a minimalist and stylish aesthetic for all types of spaces'
       : 'Memberikan tampilan yang minimalis dan stylish untuk berbagai jenis ruangan',
@@ -159,40 +159,28 @@ export function usePintuRuanganProduct() {
 
   const introCards = computed(() => [
     {
-      id: 'perlindungan-maksimal',
-      badge: isEn.value ? 'Maximum Protection' : 'Perlindungan Maksimal',
+      id: 'tahan-lama',
       title: isEn.value
-        ? 'Lightweight Steel Strength Meets Natural Wood Aesthetics'
-        : 'Kekuatan Baja Ringan Berpadu Estetika Kayu Alami',
-      description: isEn.value
-        ? 'KENCANA Room Doors use high tensile Zinc-Aluminium coated steel G550 compliant with SNI 4096:2007. Rigid, precise, 100% termite-proof, and guaranteed zero warping for life.'
-        : 'Pintu Ruangan KENCANA menggunakan baja lapis Zinc-Aluminium berkekuatan tarik tinggi G550 berstandar SNI 4096:2007. Pintu kokoh, presisi, kebal rayap, dan tidak akan melengkung seumur hidup.',
+        ? 'Durable & Long-Lasting'
+        : 'Tahan lama',
       image: '/assets/pintu/ruangan-classic/intro-door-tall.webp',
-      imageAlt: isEn.value ? 'KENCANA Room Door Structural Detail' : 'Detail Struktur Pintu Ruangan KENCANA'
+      imageAlt: isEn.value ? 'Durable Room Door' : 'Tahan lama Pintu Ruangan KENCANA'
     },
     {
-      id: 'kuat-jangka-panjang',
-      badge: isEn.value ? 'Long-Term Durability' : 'Kuat Jangka Panjang',
+      id: 'anti-rayap',
       title: isEn.value
-        ? 'Precision Frame Joints & Long-Term Durability'
-        : 'Presisi Sambungan Kusen & Ketahanan Jangka Panjang',
-      description: isEn.value
-        ? 'Industrial-standard fabrication ensures tightly fitted door leaves and frames, acoustic sound dampening, high impact resistance, and silent opening-closing swings.'
-        : 'Fabrikasi berstandar industri memastikan daun pintu dan kusen terpasang rapat, kedap suara, tahan benturan harian, serta ayunan buka-tutup sangat senyap.',
+        ? 'Termite Resistant'
+        : 'Anti rayap',
       image: '/assets/pintu/ruangan-classic/intro-door-top.webp',
-      imageAlt: isEn.value ? 'Room Door Frame Joint Detail' : 'Detail Sambungan Kusen Pintu Ruangan'
+      imageAlt: isEn.value ? 'Termite Resistant Room Door' : 'Anti rayap Pintu Ruangan KENCANA'
     },
     {
-      id: 'tampilan-minimalist',
-      badge: isEn.value ? 'Minimalist & Stylish Look' : 'Tampilan Minimalis & Stylish',
+      id: 'desain-modern',
       title: isEn.value
-        ? 'Scratch-Resistant Finish & Modern Ergonomic Design'
-        : 'Finishing Tahan Gores & Desain Minimalis Stylish',
-      description: isEn.value
-        ? 'Modern decorative coating provides authentic scratch-resistant wood grain textures without ever needing varnish, paired with louver accents and ergonomic handles.'
-        : 'Lapisan dekoratif modern menghadirkan tekstur serat kayu alami yang tahan gores dan tidak memerlukan pelitur seumur hidup, berpadu dengan aksen louver dan handle ergonomis.',
+        ? 'Modern Design'
+        : 'Desain modern',
       image: '/assets/pintu/ruangan-classic/intro-door-handle.webp',
-      imageAlt: isEn.value ? 'Room Door Handle and Louver Detail' : 'Detail Handle dan Jalusi Pintu Ruangan'
+      imageAlt: isEn.value ? 'Modern Design Room Door' : 'Desain modern Pintu Ruangan KENCANA'
     }
   ])
   const introShowcaseItems = introCards

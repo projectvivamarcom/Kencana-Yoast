@@ -54,25 +54,25 @@ export const useKr12Product = () => {
     { label: 'Panjang', value: 'Sesuai pesanan, di atas 14 m bisa ROS' },
   ]
 
-  // 2-Column Showcase Cards in Pure HTML Code
+  // 3-Column Showcase Cards matching Excel & RoofingIntroSection
   const showcaseItems: RoofingShowcaseItem[] = [
     {
       id: 'showcase-1',
-      badge: 'Lebar 930 mm',
-      title: 'Efisiensi Luasan Ekstra & Paling Ekonomis',
-      description:
-        'Cakupan modul lebar efektif 930 mm memangkas kebutuhan lembaran atap dan jumlah sambungan overlap samping, memaksimalkan efisiensi anggaran konstruksi.',
+      title: 'Tampungan area atap luas',
       image: '/assets/roofing-walling/atap/kr12.png',
-      imageAlt: 'Atap 12 Gelombang KR-12 930 Kencana'
+      imageAlt: 'Tampungan area atap luas KR-12 930'
     },
     {
       id: 'showcase-2',
-      badge: 'Alur Pengaman',
-      title: 'Penyaluran Air 12 Jalur & Bebas Bocor',
-      description:
-        'Profil 12 gelombang membagi aliran curah hujan secara merata ke seluruh penampang lembaran dengan alur pengaman samping pencegah rembesan.',
+      title: 'Sambungan rapat antibocor',
       image: '/assets/roofing-walling/atap/spek-kr9-kr10-kr12.png',
-      imageAlt: 'Gambar Teknis Profil KR-12 930 Kencana'
+      imageAlt: 'Sambungan rapat antibocor KR-12 930'
+    },
+    {
+      id: 'showcase-3',
+      title: 'Daya alir optimal',
+      image: '/assets/roofing-walling/atap/kr12.png',
+      imageAlt: 'Daya alir optimal KR-12 930'
     }
   ]
 
@@ -217,7 +217,7 @@ export const useKr12Product = () => {
     introBadge: 'KENCANA Multi-Rib Series',
     introHeading: 'Solusi Atap 12 Gelombang Ekstra Lebar 930 mm untuk Efisiensi Maksimal',
     introDescription:
-      'Atap KR-12 (930) hadir sebagai solusi atap baja ringan tahan karat dengan profil 12 gelombang ekstra lebar yang mengoptimalkan penyaluran air hujan melalui lebih banyak jalur aliran. Dilengkapi sistem alur pengaman overlapping untuk mencegah kebocoran.',
+      'Dirancang sebagai solusi atap baja ringan tahan karat dengan profil dua belas gelombang yang membantu mengoptimalkan aliran air hujan melalui jalur yang lebih efektif. Memberikan perlindungan optimal dengan performa atap yang andal.',
     sideImage: '/assets/roofing-walling/atap/kr12.png',
     technicalBannerBg: '/assets/roofing-walling/atap/hero/hero-kr12.png',
     technicalBannerText:

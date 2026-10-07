@@ -2,11 +2,14 @@
 import { ref, computed, onMounted, onUnmounted } from 'vue'
 import type { LouvreNavSection } from '~/composables/useLouvreProduct'
 import { useI18n } from '~/composables/useI18n'
+import { useNavbarState } from '~/composables/useNavbarState'
 
 const props = defineProps<{
   sections: LouvreNavSection[]
   activeSection: string
 }>()
+
+const { isNavbarVisible } = useNavbarState()
 
 const emit = defineEmits<{
   (e: 'update:activeSection', id: string): void
@@ -52,7 +55,8 @@ onUnmounted(() => {
 
 <template>
   <nav
-    class="sticky top-16 sm:top-[72px] lg:top-20 z-40 w-full py-2 sm:py-2.5 bg-white/95 backdrop-blur-md transition-all duration-200"
+    class="sticky z-40 w-full py-2 sm:py-2.5 bg-white/95 backdrop-blur-md transition-all duration-300"
+    :class="isNavbarVisible ? 'top-16 sm:top-[72px] lg:top-20' : 'top-0 shadow-sm'"
     :aria-label="isEn ? 'Louvre Product Navigation' : 'Navigasi Sub Produk Louvre'"
   >
     <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-12">

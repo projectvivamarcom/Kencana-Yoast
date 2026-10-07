@@ -56,25 +56,25 @@ export const useLengkungFloraProduct = () => {
     { label: 'Sisi Vertikal', value: '200 mm' },
   ]
 
-  // 2-Column Showcase Cards in Pure HTML Code
+  // 3-Column Showcase Cards matching Excel & RoofingIntroSection
   const showcaseItems: RoofingShowcaseItem[] = [
     {
       id: 'showcase-1',
-      badge: 'Profil Artistik Flora',
-      title: 'Tampilan Kanopi Lebih Elegan & Menawan',
-      description:
-        'Sentuhan motif bunga timbul yang khas memberikan nuansa arsitektural yang asri dan estetik untuk kanopi carport dan teras hunian modern.',
+      title: 'Aliran air optimal',
       image: '/assets/roofing-walling/atap/lengkung-flora.png',
-      imageAlt: 'Atap Lengkung Flora Kencana'
+      imageAlt: 'Aliran air optimal Atap Lengkung Flora'
     },
     {
       id: 'showcase-2',
-      badge: 'Alur Pengaman',
-      title: 'Perlindungan Anti Bocor & Tempias Hujan',
-      description:
-        'Sistem sambungan overlap yang dirancang rapat menjaga atap tetap aman dari kebocoran saat diterpa hujan angin kencang.',
+      title: 'Tampilan lebih dinamis',
       image: '/assets/roofing-walling/atap/spesifikasi-4-scaled.png',
-      imageAlt: 'Gambar Teknis Profil Lengkung Flora Kencana'
+      imageAlt: 'Tampilan lebih dinamis Atap Lengkung Flora'
+    },
+    {
+      id: 'showcase-3',
+      title: 'Detail flora yang ikonik',
+      image: '/assets/roofing-walling/atap/lengkung-flora.png',
+      imageAlt: 'Detail flora yang ikonik Atap Lengkung Flora'
     }
   ]
 
@@ -219,7 +219,7 @@ export const useLengkungFloraProduct = () => {
     introBadge: 'KENCANA Ornamental Flora Series',
     introHeading: 'Atap Kanopi dengan Bentuk Profil Bunga yang Menjadikan Fasad Lebih Elegan',
     introDescription:
-      'Atap Lengkung Flora hadir sebagai solusi atap baja ringan dengan profil berbentuk motif bunga artistik yang menciptakan tampilan elegan, asri, dan modern. Sangat ideal untuk kanopi carport hunian dan paviliun bernilai estetika tinggi.',
+      'Menggabungkan fungsi perlindungan dan nilai estetika melalui atap baja ringan berbentuk lengkung. Desain kelopak yang khas memberikan karakter visual yang elegan sekaligus memperkaya tampilan arsitektur bangunan.',
     sideImage: '/assets/roofing-walling/atap/lengkung-flora.png',
     technicalBannerBg: '/assets/roofing-walling/atap/hero/hero-lengkung-flora.webp',
     technicalBannerText:

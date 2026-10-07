@@ -79,8 +79,8 @@ export const useLouvreProduct = () => {
       ? 'Modern Lightweight Steel Window Grille System for Natural Airflow & Light'
       : 'Sistem Kisi Jendela Baja Ringan Modern untuk Sirkulasi Udara & Cahaya Alami',
     introDescription: isEn.value
-      ? 'Innovative window grille solution made of SNI-standard Zinium G550 aluminium-zinc coated steel. Engineered with precision to optimize natural cross-ventilation, prevent rain splash intrusion, and elevate contemporary facade aesthetics.'
-      : 'Solusi kisi-kisi jendela inovatif berbahan baja lapis paduan aluminium-seng Zinium G550 berstandar SNI. Dirancang secara presisi untuk mengoptimalkan ventilasi silang alami, mencegah tampias air hujan, dan menyempurnakan estetika fasad arsitektur kontemporer.',
+      ? 'Presents a lightweight steel louver system that helps optimize air circulation and natural lighting to create a more comfortable space. Its functional design blends building durability and aesthetics.'
+      : 'Menghadirkan sistem jalusi berbahan baja ringan yang membantu mengoptimalkan sirkulasi udara dan pencahayaan alami untuk menciptakan ruang yang lebih nyaman. Desain fungsionalnya memadukan ketahanan dan estetika bangunan.',
     sideImage: '/images/products/louvre/louvre-standing-clean.png',
     technicalBannerBg: '/images/products/louvre/Group-48096510-1-scaled.png',
     technicalBannerText: isEn.value
@@ -95,33 +95,21 @@ export const useLouvreProduct = () => {
   const showcaseItems = computed<LouvreShowcaseItem[]>(() => [
     {
       id: 'air-circulation',
-      badge: isEn.value ? 'Optimal Natural Flow' : 'Sirkulasi Alami Optimal',
-      title: isEn.value ? 'Supports Healthy Air Circulation' : 'Mendukung Sirkulasi Udara yang Baik',
-      description: isEn.value
-        ? 'Engineered with aerodynamic angled louvers that maximize constant cross ventilation, keeping rooms cool and fresh while reducing air conditioning electricity consumption.'
-        : 'Dirancang dengan kisi-kisi bersudut aerodinamis presisi yang memaksimalkan aliran udara silang secara konstan, menjaga ruangan tetap sejuk, segar, dan menekan konsumsi listrik pendingin udara.',
+      title: isEn.value ? 'Optimal Air Circulation' : 'Sirkulasi udara lebih optimal',
       image: '/images/products/louvre/louvre-feature-panel-clean.png',
-      imageAlt: isEn.value ? 'Optimal Air Circulation Louvre KENCANA' : 'Sirkulasi Udara Optimal Louvre KENCANA'
+      imageAlt: isEn.value ? 'Optimal Air Circulation Louvre KENCANA' : 'Sirkulasi udara lebih optimal Louvre KENCANA'
     },
     {
       id: 'rain-protection',
-      badge: isEn.value ? 'Tropical Weather Protection' : 'Proteksi Cuaca Tropis',
-      title: isEn.value ? 'Minimizes Rain Splash Intrusion' : 'Meminimalkan Tampias Air Hujan',
-      description: isEn.value
-        ? 'Louver blade geometry is specifically configured to deflect and block wind-driven rain droplets from entering interior spaces.'
-        : 'Geometri bilah kisi dirancang khusus untuk membelokkan dan menahan percikan air hujan agar tidak masuk ke interior ruangan sekalipun saat diterpa angin kencang.',
+      title: isEn.value ? 'Save Electricity & Energy' : 'Hemat listrik & energi',
       image: '/images/products/louvre/louvre-feature-multi-clean.png',
-      imageAlt: isEn.value ? 'Minimizing Rain Splashes Louvre KENCANA' : 'Meminimalkan Tampias Air Hujan Louvre KENCANA'
+      imageAlt: isEn.value ? 'Save Electricity & Energy Louvre KENCANA' : 'Hemat listrik & energi Louvre KENCANA'
     },
     {
       id: 'custom-dimension',
-      badge: isEn.value ? 'Architectural Flexibility' : 'Fleksibilitas Arsitektur',
-      title: isEn.value ? 'Customizable to Project Dimensions' : 'Bisa Custom Sesuai Ukuran',
-      description: isEn.value
-        ? 'Precision modular fabrication allows custom width, height, and column configurations to suit specific building opening requirements.'
-        : 'Sistem fabrikasi modular presisi memungkinkan penyesuaian dimensi lebar, tinggi, serta jumlah kolom sesuai kebutuhan bukaan arsitektural proyek bangunan Anda.',
+      title: isEn.value ? 'Minimal Maintenance' : 'Minim perawatan',
       image: '/images/products/louvre/louvre-feature-closeup-clean.png',
-      imageAlt: isEn.value ? 'Custom Sized Louvre KENCANA' : 'Custom Ukuran Louvre KENCANA'
+      imageAlt: isEn.value ? 'Minimal Maintenance Louvre KENCANA' : 'Minim perawatan Louvre KENCANA'
     }
   ])
 

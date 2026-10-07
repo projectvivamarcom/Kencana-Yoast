@@ -39,7 +39,7 @@ for (const file of files) {
     const target = /(<main class="max-w-\[1280px\] mx-auto px-4 sm:px-6 lg:px-12 py-6">)([\s\S]*?)(<EcoclipSpecifications[\s\S]*?<EcoclipFeatures[\s\S]*?\/>)/;
     if (target.test(content)) {
       content = content.replace(target, (match, p1, p2, p3) => {
-        return `<main class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-12 sm:space-y-16">
+        return `<main class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-12 py-6 space-y-12 sm:space-y-16">
       <!-- Unified Specifications & Features Card Box matching live site (radial-gradient) -->
       <div
         class="w-full rounded-3xl sm:rounded-[32px] border border-slate-200/70 p-6 sm:p-10 lg:p-14 shadow-xs transition-all"
@@ -58,7 +58,7 @@ for (const file of files) {
   const targetRegex = /(<main class="max-w-\[1280px\] mx-auto px-4 sm:px-6 lg:px-12 py-6">)([\s\S]*?)(<RoofingSpecifications[\s\S]*?<RoofingFeatures[\s\S]*?\/>)/;
   if (targetRegex.test(content)) {
     content = content.replace(targetRegex, (match, p1, p2, p3) => {
-      return `<main class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-12 sm:space-y-16">
+      return `<main class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-12 py-6 space-y-12 sm:space-y-16">
       <!-- Unified Specifications & Features Card Box matching live site (radial-gradient) -->
       <div
         class="w-full rounded-3xl sm:rounded-[32px] border border-slate-200/70 p-6 sm:p-10 lg:p-14 shadow-xs transition-all"

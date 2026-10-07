@@ -54,25 +54,25 @@ export const useKr5Product = () => {
     { label: 'Panjang', value: 'Sesuai pesanan, di atas 14 m bisa ROS' },
   ]
 
-  // 2-Column Showcase Cards in Pure HTML Code
+  // 3-Column Showcase Cards matching Excel & RoofingIntroSection
   const showcaseItems: RoofingShowcaseItem[] = [
     {
       id: 'showcase-1',
-      badge: 'Favorit Proyek',
-      title: 'Profil 5 Gelombang Simetris & Proporsional',
-      description:
-        'Pola 5 gelombang trapesium paling populer yang telah terbukti kuat, presisi, dan estetis pada ribuan proyek hunian dan gedung di seluruh Indonesia.',
+      title: 'Tampungan area atap efisien',
       image: '/assets/roofing-walling/atap/kr5.png',
-      imageAlt: 'Atap 5 Gelombang KR-5 750 Kencana'
+      imageAlt: 'Tampungan area atap efisien KR-5 750'
     },
     {
       id: 'showcase-2',
-      badge: 'Alur Pengaman',
-      title: 'Talang Kapiler Anti-Bocor Terintegrasi',
-      description:
-        'Dilengkapi alur pengaman di sayap sambungan samping untuk mencegah rembesan air akibat kapilaritas dan terpaan hujan angin intensitas tinggi.',
+      title: 'Sambungan rapat antibocor',
       image: '/assets/roofing-walling/atap/spesifikasi-4-scaled.png',
-      imageAlt: 'Gambar Teknis Profil KR-5 750 Kencana'
+      imageAlt: 'Sambungan rapat antibocor KR-5 750'
+    },
+    {
+      id: 'showcase-3',
+      title: 'Daya alir optimal',
+      image: '/assets/roofing-walling/atap/kr5.png',
+      imageAlt: 'Daya alir optimal KR-5 750'
     }
   ]
 
@@ -217,7 +217,7 @@ export const useKr5Product = () => {
     introBadge: 'KENCANA Flagship Series',
     introHeading: 'Solusi Atap 5 Gelombang Terpopuler dengan Alur Pengaman Anti Bocor Teruji',
     introDescription:
-      'Atap KR 5750 hadir sebagai solusi atap baja ringan tahan karat dengan profil 5 gelombang trapesium simetris dan bidang antargelombang yang lebar untuk menyalurkan air hujan secara terarah. Dilengkapi sistem alur pengaman overlapping untuk mencegah kebocoran.',
+      'Dirancang sebagai solusi atap baja ringan tahan karat dengan profil lima gelombang yang memberikan tampilan rapi dan aliran air hujan yang lebih optimal. Cocok untuk berbagai kebutuhan hunian dan bangunan modern.',
     sideImage: '/assets/roofing-walling/atap/kr5.png',
     technicalBannerBg: '/assets/roofing-walling/atap/hero/hero-kr5.png',
     technicalBannerText:

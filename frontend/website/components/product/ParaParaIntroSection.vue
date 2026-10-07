@@ -99,16 +99,10 @@ defineProps<{
                 loading="lazy"
               />
             </div>
-            <div class="space-y-2">
-              <span class="text-[11px] font-bold uppercase tracking-wider text-red-600 bg-red-50 px-2.5 py-1 rounded-md border border-red-100/80 inline-block">
-                {{ showcaseItems[0].badge }}
-              </span>
+            <div class="pt-2">
               <h4 class="text-base sm:text-lg lg:text-xl font-extrabold text-slate-900 leading-snug">
                 {{ showcaseItems[0].title }}
               </h4>
-              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal">
-                {{ showcaseItems[0].description }}
-              </p>
             </div>
           </div>
 
@@ -124,16 +118,10 @@ defineProps<{
                   loading="lazy"
                 />
               </div>
-              <div class="space-y-1.5">
-                <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-md border border-emerald-100 inline-block">
-                  {{ showcaseItems[1].badge }}
-                </span>
+              <div class="pt-2">
                 <h4 class="text-sm sm:text-base font-extrabold text-slate-900 leading-snug">
                   {{ showcaseItems[1].title }}
                 </h4>
-                <p class="text-xs text-slate-600 leading-relaxed font-normal">
-                  {{ showcaseItems[1].description }}
-                </p>
               </div>
             </div>
 
@@ -147,16 +135,10 @@ defineProps<{
                   loading="lazy"
                 />
               </div>
-              <div class="space-y-1.5">
-                <span class="text-[11px] font-bold uppercase tracking-wider text-red-600 bg-red-50 px-2.5 py-0.5 rounded-md border border-red-100 inline-block">
-                  {{ showcaseItems[2].badge }}
-                </span>
+              <div class="pt-2">
                 <h4 class="text-sm sm:text-base font-extrabold text-slate-900 leading-snug">
                   {{ showcaseItems[2].title }}
                 </h4>
-                <p class="text-xs text-slate-600 leading-relaxed font-normal">
-                  {{ showcaseItems[2].description }}
-                </p>
               </div>
             </div>
           </div>

@@ -21,6 +21,7 @@ const isEn = computed(() => locale.value === 'en')
 
 const {
   productData,
+  showcaseItems,
   keyMetrics,
   specDetails,
   features,
@@ -80,6 +81,7 @@ useHead({
     <ProductIntroSection
       :tagline="productData.tagline"
       :description="productData.description"
+      :showcase-items="showcaseItems"
     />
 
     <!-- 3. Premium Finishing Callout & Lightbox Button -->
@@ -95,7 +97,7 @@ useHead({
     />
 
     <!-- 5. Main Product Content Sections Container -->
-    <main class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-12 sm:space-y-16">
+    <main class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-12 py-6 space-y-12 sm:space-y-16">
       <!-- Unified Specifications & Features Card Box matching live site (radial-gradient) -->
       <div
         class="w-full rounded-3xl sm:rounded-[32px] border border-slate-200/70 p-6 sm:p-10 lg:p-14 shadow-xs transition-all"

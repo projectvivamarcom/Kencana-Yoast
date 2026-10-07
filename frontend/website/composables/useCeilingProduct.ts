@@ -218,14 +218,14 @@ export const useCeilingProduct = () => {
   const productData = computed<CeilingProductData>(() => ({
     title: 'Ceiling 3D',
     category: 'Ceiling',
-    parentCategory: isEn.value ? 'Decorative' : 'Dekoratif',
+    parentCategory: isEn.value ? 'Decorative' : 'Dekoratif',  
     heroBgImage: '/assets/img/ceil.png',
     tagline: isEn.value
       ? 'Decorative Lightweight Steel Ceiling Innovation for Modern Architecture Aesthetics'
       : 'Inovasi Plafon Baja Ringan Dekoratif untuk Estetika Arsitektur Modern',
     description: isEn.value
-      ? 'SNI-certified innovative ceiling solution combining the durability of aluminium-zinc coated steel with the visual beauty of 3D contours. Engineered with seamless interlocking precision, delivering optimal thermal protection, installation efficiency, and architectural luxury for residential and commercial buildings.'
-      : 'Solusi plafon inovatif berstandar SNI yang menggabungkan durabilitas baja lapis paduan aluminium-seng dengan keindahan visual kontur 3 dimensi. Dirancang dengan presisi interlocking tanpa celah, memberikan perlindungan termal optimal, efisiensi instalasi, dan kemewahan arsitektural untuk bangunan residensial maupun komersial.',
+      ? 'Creating a modern interior look through undulating surfaces that provide a three-dimensional visual effect. The design presents a unique and elegant character to enhance the room atmosphere.'
+      : 'Menciptakan tampilan interior modern melalui permukaan bergelombang yang memberikan efek visual tiga dimensi. Desainnya menghadirkan karakter unik dan elegan untuk memperkuat suasana ruang.',
     technicalBannerText: isEn.value
       ? 'Crafted from high-grade materials with premium finishing, KENCANA Ceiling is the ideal choice for modern interior spaces'
       : 'Dibuat dari material berkualitas tinggi dengan finishing premium, KENCANA Ceiling adalah pilihan ideal bagi Anda yang menginginkan plafon dengan kesan modern',
@@ -240,12 +240,31 @@ export const useCeilingProduct = () => {
     navSections: navSections.value
   }))
 
+  const showcaseItems = computed(() => [
+    {
+      title: isEn.value ? 'Heat Dampening' : 'Meredam panas',
+      image: '/assets/img/ceiling-feature-pu-clean.png',
+      imageAlt: isEn.value ? 'Heat Dampening Ceiling 3D' : 'Meredam panas Ceiling 3D'
+    },
+    {
+      title: isEn.value ? 'Cooler Room' : 'Ruangan lebih sejuk',
+      image: '/assets/img/ceiling-feature-air-clean.png',
+      imageAlt: isEn.value ? 'Cooler Room Ceiling 3D' : 'Ruangan lebih sejuk Ceiling 3D'
+    },
+    {
+      title: isEn.value ? 'Termite Resistant' : 'Anti rayap',
+      image: '/assets/img/ceiling-feature-profile-clean.png',
+      imageAlt: isEn.value ? 'Termite Resistant Ceiling 3D' : 'Anti rayap Ceiling 3D'
+    }
+  ])
+
   if (!selectedColor.value && colorSwatches.value.length > 0) {
     selectedColor.value = colorSwatches.value[0]
   }
 
   return {
     productData,
+    showcaseItems,
     keyMetrics,
     specDetails,
     features,

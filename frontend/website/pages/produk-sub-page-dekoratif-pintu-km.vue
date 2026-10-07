@@ -115,7 +115,7 @@ useHead({
     />
 
     <!-- 5. Main Product Content Sections Container -->
-    <main class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-12 sm:space-y-16">
+    <main class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-12 py-6 space-y-12 sm:space-y-16">
       <!-- Unified Specifications & Features Card Box matching live site (radial-gradient) -->
       <div
         class="w-full rounded-3xl sm:rounded-[32px] border border-slate-200/70 p-6 sm:p-10 lg:p-14 shadow-xs transition-all"
@@ -138,15 +138,6 @@ useHead({
         />
       </div>
 
-      <!-- Section 3: Tipe & Varian Model Pintu Lengkap (Full Catalog Grid) -->
-      <PintuTypesSection
-        :door-models="doorModels"
-        :categories="filterCategories"
-        :title="isEn ? 'Bathroom Door Types & Models' : 'Tipe & Model Pintu Kamar Mandi'"
-        :subtitle="isEn ? 'Complete range of bathroom doors with options for airflow louvers, frosted privacy glass, and watertight solid leaves.' : 'Pilihan varian model pintu kamar mandi lengkap dengan opsi kisi ventilasi louver, panel kaca buram, dan daun solid kedap air.'"
-        @select-model="handleSelectModelFromTypes"
-        @open-technical-drawing="openTechnicalDrawing"
-      />
     </main>
 
     <!-- 6. Pre-Footer Banner: Membangun Negeri Bersama KENCANA (Full-Width Edge-to-Edge) -->

@@ -1,8 +1,10 @@
 <script setup lang="ts">
 import { ref, computed, onMounted, onUnmounted } from 'vue'
 import { useI18n } from '~/composables/useI18n'
+import { useNavbarState } from '~/composables/useNavbarState'
 
 const { locale } = useI18n()
+const { isNavbarVisible } = useNavbarState()
 
 const navItems = computed(() => {
   const isEn = locale.value === 'en'
@@ -43,7 +45,10 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <div class="sticky top-16 sm:top-20 z-30 w-full bg-white/95 backdrop-blur-md border-y border-slate-200 shadow-2xs">
+  <div 
+    class="sticky z-30 w-full bg-white/95 backdrop-blur-md border-y border-slate-200 shadow-2xs transition-all duration-300"
+    :class="isNavbarVisible ? 'top-16 sm:top-20' : 'top-0 shadow-sm'"
+  >
     <div class="max-w-[1300px] mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-start md:justify-center gap-1.5 sm:gap-2 overflow-x-auto py-2.5 no-scrollbar">
         <a

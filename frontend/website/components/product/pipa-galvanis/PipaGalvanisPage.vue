@@ -149,7 +149,7 @@ const showVariantDrawing = (drawingUrl: string) => {
     />
 
     <!-- 5. Main Product Content Sections Container -->
-<main class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-12 sm:pb-16 lg:pb-20 space-y-12 sm:space-y-16">
+<main class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-12 pt-6 pb-12 sm:pb-16 lg:pb-20 space-y-12 sm:space-y-16">
         <!-- Unified Specifications & Features Card Box matching Gambar 2 (radial-gradient) -->
       <div
         class="w-full rounded-3xl sm:rounded-[32px] border border-slate-200/70 p-6 sm:p-10 lg:p-14 shadow-xs transition-all"

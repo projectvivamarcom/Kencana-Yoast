@@ -42,16 +42,10 @@ withDefaults(
               @error="(e: any) => { if (e?.target) e.target.style.display = 'none' }"
             />
           </div>
-          <div class="space-y-2">
-            <span v-if="showcaseItems[0]?.badge" class="text-[11px] font-bold uppercase tracking-wider text-blue-700 bg-blue-50 px-2.5 py-1 rounded-md border border-blue-100/80 inline-block">
-              {{ showcaseItems[0].badge }}
-            </span>
+          <div class="pt-2">
             <h4 class="text-base sm:text-lg lg:text-xl font-extrabold text-slate-900 leading-snug">
               {{ showcaseItems[0]?.title }}
             </h4>
-            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal">
-              {{ showcaseItems[0]?.description }}
-            </p>
           </div>
         </div>
 
@@ -69,16 +63,10 @@ withDefaults(
                 @error="(e: any) => { if (e?.target) e.target.style.display = 'none' }"
               />
             </div>
-            <div class="space-y-1.5">
-              <span v-if="showcaseItems[1]?.badge" class="text-[11px] font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-md border border-emerald-100 inline-block">
-                {{ showcaseItems[1].badge }}
-              </span>
+            <div class="pt-2">
               <h4 class="text-sm sm:text-base font-extrabold text-slate-900 leading-snug">
                 {{ showcaseItems[1]?.title }}
               </h4>
-              <p class="text-xs text-slate-600 leading-relaxed font-normal">
-                {{ showcaseItems[1]?.description }}
-              </p>
             </div>
           </div>
 
@@ -94,16 +82,10 @@ withDefaults(
                 @error="(e: any) => { if (e?.target) e.target.style.display = 'none' }"
               />
             </div>
-            <div class="space-y-1.5">
-              <span v-if="showcaseItems[2]?.badge" class="text-[11px] font-bold uppercase tracking-wider text-amber-700 bg-amber-50 px-2.5 py-0.5 rounded-md border border-amber-100 inline-block">
-                {{ showcaseItems[2].badge }}
-              </span>
+            <div class="pt-2">
               <h4 class="text-sm sm:text-base font-extrabold text-slate-900 leading-snug">
                 {{ showcaseItems[2]?.title }}
               </h4>
-              <p class="text-xs text-slate-600 leading-relaxed font-normal">
-                {{ showcaseItems[2]?.description }}
-              </p>
             </div>
           </div>
         </div>

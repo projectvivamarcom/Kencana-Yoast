@@ -54,25 +54,25 @@ export const useKr9Product = () => {
     { label: 'Panjang', value: 'Sesuai pesanan, di atas 14 m bisa ROS' },
   ]
 
-  // 2-Column Showcase Cards in Pure HTML Code
+  // 3-Column Showcase Cards matching Excel & RoofingIntroSection
   const showcaseItems: RoofingShowcaseItem[] = [
     {
       id: 'showcase-1',
-      badge: '9 Jalur Aliran',
-      title: 'Distribusi Aliran Air Hujan Cepat & Terarah',
-      description:
-        'Profil 9 gelombang rapat membagi limpasan curah hujan ke dalam jalur aliran teratur sehingga mengalir deras ke talang tanpa hambatan.',
+      title: 'Tampungan area atap rapat',
       image: '/assets/roofing-walling/atap/kr9.png',
-      imageAlt: 'Atap 9 Gelombang KR-9 680 Kencana'
+      imageAlt: 'Tampungan area atap rapat KR-9 680'
     },
     {
       id: 'showcase-2',
-      badge: 'Alur Pengaman',
-      title: 'Talang Kapiler Anti-Bocor Overlapping',
-      description:
-        'Sistem sambungan samping dilengkapi alur pengaman kapiler yang menghalangi air merembes akibat tiupan angin kencang.',
+      title: 'Sambungan rapat antibocor',
       image: '/assets/roofing-walling/atap/spek-kr9-kr10-kr12.png',
-      imageAlt: 'Gambar Teknis Profil KR Series Kencana'
+      imageAlt: 'Sambungan rapat antibocor KR-9 680'
+    },
+    {
+      id: 'showcase-3',
+      title: 'Daya alir optimal',
+      image: '/assets/roofing-walling/atap/kr9.png',
+      imageAlt: 'Daya alir optimal KR-9 680'
     }
   ]
 
@@ -233,7 +233,7 @@ export const useKr9Product = () => {
     introBadge: 'KENCANA Multi-Rib Series',
     introHeading: 'Solusi Atap 9 Gelombang Rapat untuk Distribusi Aliran Air Hujan Optimal',
     introDescription:
-      'Atap KR-9 (680) hadir sebagai solusi atap baja ringan tahan karat dengan profil sembilan gelombang yang lebih rapat untuk membagi aliran air hujan ke lebih banyak jalur. Dilengkapi alur pengaman pada sambungan overlapping, menjadikan produk ini aman dari risiko kebocoran.',
+      'Dirancang sebagai solusi atap baja ringan tahan karat dengan profil sembilan gelombang yang lebih rapat untuk membantu mengoptimalkan aliran air hujan. Memberikan perlindungan lebih dengan karakter atap yang kuat dan tegas.',
     sideImage: '/assets/roofing-walling/atap/kr9.png',
     technicalBannerBg: '/assets/roofing-walling/atap/hero/hero-kr9-kr10-kr12.png',
     technicalBannerText:

@@ -56,25 +56,25 @@ export const useRengProduct = () => {
     { label: 'Standar Mutu', value: 'SNI BjLAS 4096:2007/2019, SNI 8399:2017' },
   ]
 
-  // Showcase Cards
+  // Showcase Cards matching Excel (3 HTML cards)
   const showcaseItems: RoofingShowcaseItem[] = [
     {
       id: 'showcase-1',
-      badge: 'Sudut Asimetris',
-      title: 'Inovasi Sudut Asimetris: Genteng Rapi & Tidak Merosot',
-      description:
-        'Desain kemiringan asimetris pada puncak dan sayap reng KENCANA menciptakan kuncian ergonomis bagi dudukan genteng. Genteng terpasang lurus sejajar, tidak goyang, dan terkunci aman bahkan pada sudut kemiringan atap terjal.',
+      title: 'Dudukan genteng lebih stabil',
       image: '/assets/struktural/spek-reng-asimetris.png',
-      imageAlt: 'Diagram Profil Reng Asimetris Kencana'
+      imageAlt: 'Dudukan genteng lebih stabil Reng Asimetris'
     },
     {
       id: 'showcase-2',
-      badge: 'Bahan Zinium G550',
-      title: 'Kuat Menahan Beban Orang & Tumpuan Genteng Berat',
-      description:
-        'Diproduksi dari baja berkekuatan tarik tinggi G550 dengan ketebalan presisi terstandar SNI 8399:2017, reng tidak mudah melengkung atau melintir saat diinjak oleh tukang sewaktu proses pemasangan atap.',
+      title: 'Profil asimetris presisi',
       image: '/assets/struktural/prod-sub-reng-asimetris.webp',
-      imageAlt: 'Reng Asimetris Kencana'
+      imageAlt: 'Profil asimetris presisi Reng Asimetris'
+    },
+    {
+      id: 'showcase-3',
+      title: 'Struktur reng kokoh',
+      image: '/assets/struktural/spek-reng-asimetris.png',
+      imageAlt: 'Struktur reng kokoh Reng Asimetris'
     }
   ]
 
@@ -217,7 +217,7 @@ export const useRengProduct = () => {
     introBadge: 'INOVASI SUDUT ASIMETRIS KUNCI PRESISI & SNI 8399:2017',
     introHeading: 'Reng Asimetris KENCANA',
     introDescription:
-      'Reng Asimetris KENCANA hadir sebagai solusi rangka baja ringan yang mampu menopang genteng dengan kokoh. Didesain secara inovatif dengan profil sudut asimetris yang membuat genteng terpasang dengan rapi, terkunci sempurna, dan tidak mudah merosot saat terpaan angin kencang maupun getaran.',
+      'Dirancang sebagai komponen pendukung rangka atap dengan bentuk asimetris yang memberikan tumpuan lebih stabil untuk pemasangan genteng. Desain presisinya membantu menjaga posisi genteng tetap rapi dan memperkuat struktur atap.',
     sideImage: '/assets/struktural/prod-reng-asimetris-raw.png',
     horizontalProductImage: '/assets/struktural/prod-reng-asimetris-raw.png',
     technicalBannerBg: '/assets/struktural/exp-reng-asimetris-kebanjiran.jpg',

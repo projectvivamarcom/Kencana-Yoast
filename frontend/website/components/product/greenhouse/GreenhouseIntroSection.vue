@@ -82,16 +82,10 @@ withDefaults(
                 loading="lazy"
               />
             </div>
-            <div class="space-y-2">
-              <span class="text-[11px] font-bold uppercase tracking-wider text-red-600 bg-red-50 px-2.5 py-1 rounded-md border border-red-100/80 inline-block">
-                {{ cards[0].badge }}
-              </span>
+            <div class="pt-2">
               <h4 class="text-base sm:text-lg lg:text-xl font-extrabold text-slate-900 leading-snug">
                 {{ cards[0].title }}
               </h4>
-              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal">
-                {{ cards[0].description }}
-              </p>
             </div>
           </div>
 
@@ -107,16 +101,10 @@ withDefaults(
                   loading="lazy"
                 />
               </div>
-              <div class="space-y-1.5">
-                <span class="text-[11px] font-bold uppercase tracking-wider text-blue-700 bg-blue-50 px-2.5 py-0.5 rounded-md border border-blue-100 inline-block">
-                  {{ cards[1].badge }}
-                </span>
+              <div class="pt-2">
                 <h4 class="text-sm sm:text-base font-extrabold text-slate-900 leading-snug">
                   {{ cards[1].title }}
                 </h4>
-                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal">
-                  {{ cards[1].description }}
-                </p>
               </div>
             </div>
 
@@ -130,16 +118,10 @@ withDefaults(
                   loading="lazy"
                 />
               </div>
-              <div class="space-y-1.5">
-                <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-md border border-emerald-100 inline-block">
-                  {{ cards[2].badge }}
-                </span>
+              <div class="pt-2">
                 <h4 class="text-sm sm:text-base font-extrabold text-slate-900 leading-snug">
                   {{ cards[2].title }}
                 </h4>
-                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal">
-                  {{ cards[2].description }}
-                </p>
               </div>
             </div>
           </div>

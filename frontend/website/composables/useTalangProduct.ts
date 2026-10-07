@@ -72,7 +72,7 @@ export const useTalangProduct = () => {
       description: isEn.value
         ? 'Trough channel running along the roof perimeter that collects rainwater runoff.'
         : 'Palung atau saluran yang membentang di sekeliling atap, dan mengumpulkan limpasan air hujan dari atap.',
-      image: '/assets/pendukung/talang_saluran_hd.png'
+      image: '/assets/talang/talang_main.png'
     },
     {
       id: 'downpipe',
@@ -80,7 +80,7 @@ export const useTalangProduct = () => {
       description: isEn.value
         ? 'Creates a conduit for rainwater to flow from the gutter down to ground drainage.'
         : 'Menciptakan jalur bagi air untuk mengalir dari selokan ke tanah.',
-      image: '/assets/pendukung/talang_downpipe_hd.png'
+      image: '/assets/talang/down_pipe.png'
     },
     {
       id: 'support-downpipe',
@@ -88,7 +88,7 @@ export const useTalangProduct = () => {
       description: isEn.value
         ? 'Adapter connector linking the gutter trough and vertical downpipe.'
         : 'Penghubung antara talang dan downpipe.',
-      image: '/assets/pendukung/talang_support_downpipe_hd.png'
+      image: '/assets/talang/down_support.png'
     },
     {
       id: 'elbow',
@@ -96,7 +96,7 @@ export const useTalangProduct = () => {
       description: isEn.value
         ? 'L-shaped elbow fitting directs fluid flow smoothly toward drainage outlets.'
         : 'Menggunakan elbow berbentuk L akan membuat fluida mengalir dengan lancar dan sesuai keinginan.',
-      image: '/assets/pendukung/talang_elbow_hd.png'
+      image: '/assets/talang/talang_elbow.png'
     },
     {
       id: 'hanger',
@@ -104,7 +104,7 @@ export const useTalangProduct = () => {
       description: isEn.value
         ? 'Mounting bracket to firmly secure and lock gutters onto the purlin.'
         : 'Komponen untuk memasang / mengunci talang pada purlin.',
-      image: '/assets/pendukung/talang_hanger_hd.png'
+      image: '/assets/talang/hanger.png'
     },
     {
       id: 'endcap',
@@ -112,7 +112,7 @@ export const useTalangProduct = () => {
       description: isEn.value
         ? 'Channel end-stop capping the right and left edges of the gutter.'
         : 'Penutup talang dibagian ujung kanan dan ujung kiri.',
-      image: '/assets/pendukung/talang_endcap_hd.png'
+      image: '/assets/talang/endcap.png'
     }
   ])
 
@@ -180,7 +180,7 @@ export const useTalangProduct = () => {
       desc: isEn.value
         ? 'Locking bracket securing horizontal gutter channels to roof purlins, preventing sagging under full water loads.'
         : 'Komponen pengunci palung talang horizontal ke rangka purlin/gording atap agar tidak lendut saat terisi volume air penuh.',
-      image: '/assets/pendukung/talang_hanger_hd.png'
+      image: '/assets/talang/hanger.png'
     },
     {
       name: isEn.value ? 'Downpipe Nozzle (Support)' : 'Corong Downpipe (Support)',
@@ -188,7 +188,7 @@ export const useTalangProduct = () => {
       desc: isEn.value
         ? 'Funnel adapter bridging the horizontal gutter trough and vertical downpipe for directed rainwater drainage.'
         : 'Corong penghubung antara palung talang horizontal dan pipa tegak downpipe untuk menyalurkan air secara terarah.',
-      image: '/assets/pendukung/talang_support_downpipe_hd.png'
+      image: '/assets/talang/down_support.png'
     },
     {
       name: isEn.value ? 'Endcap' : 'Penutup Ujung (Endcap)',
@@ -196,7 +196,7 @@ export const useTalangProduct = () => {
       desc: isEn.value
         ? 'Left and right end covers preventing rainwater overflow onto fascia boards and exterior walls.'
         : 'Penutup ujung kiri dan kanan saluran talang untuk mencegah luapan air hujan ke lisplang dan dinding bangunan.',
-      image: '/assets/pendukung/talang_endcap_hd.png'
+      image: '/assets/talang/endcap.png'
     }
   ])
 

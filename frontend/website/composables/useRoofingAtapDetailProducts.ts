@@ -117,7 +117,7 @@ export const useRoofingAtapDetailProducts = () => {
       categoryBadge: 'BOLTLESS SYSTEM / CONCEALED FIXING',
       tagline: 'Sistem Atap Klip Tersembunyi Tanpa Sekrup Luar Bebas Kebocoran',
       description:
-        'Ecoclip hadir sebagai solusi atap baja ringan dan cladding modern dengan tampilan rapi dan estetik tanpa sekrup terbuka (boltless). Sistem pengikatan tersembunyi (concealed fixing) serta penjepitan (fixing strap) memperkuat pemasangan dan meningkatkan ketahanan terhadap kebocoran serta beban angin tinggi.',
+        'Menghadirkan sistem atap dan cladding modern dengan tampilan estetik tanpa sekrup terbuka. Sistem pengikatan tersembunyi memberikan pemasangan yang lebih rapi, kuat, dan tahan terhadap berbagai kondisi cuaca.',
       quoteHighlight:
         'Atap yang dirancang dengan sistem overlapping yang presisi, dimana lembaran atap tidak mengalami pelubangan (Boltless).',
       heroImage: '/assets/roofing-walling/atap/ecoclip.png',
@@ -317,7 +317,7 @@ export const useRoofingAtapDetailProducts = () => {
       categoryBadge: 'WIDE SPAN RIB / MULTI-PURPOSE',
       tagline: 'Profil Atap Trapesium Bentang Lebar dengan Alur Pengaman Kapiler Anti-Bocor',
       description:
-        'Ecospan hadir sebagai solusi atap baja ringan untuk bangunan dengan bidang luas dan kemiringan landai. Profilnya dilengkapi alur pengaman untuk meningkatkan ketahanan terhadap kebocoran serta dapat dibentuk melengkung sesuai kebutuhan desain.',
+        'Menghadirkan fleksibilitas desain atap baja ringan untuk bangunan berbentang luas dan kemiringan landai. Dilengkapi alur pengaman yang membantu meningkatkan perlindungan terhadap kebocoran serta dapat dibentuk melengkung sesuai kebutuhan desain.',
       quoteHighlight:
         'Alur pengaman anti bocor serta sistem pengunci overlapping.',
       heroImage: '/assets/roofing-walling/atap/ecospan.png',
@@ -802,7 +802,7 @@ export const useRoofingAtapDetailProducts = () => {
       categoryBadge: '5 RIBS FLAGSHIP / PROYEK FAVORIT',
       tagline: 'Solusi Atap 5 Gelombang Terpopuler dengan Alur Pengaman Anti Bocor Teruji',
       description:
-        'Atap KR 5750 hadir sebagai solusi atap baja ringan tahan karat dengan profil lima gelombang dan bidang antargelombang yang lebih lebar untuk menyalurkan air hujan secara terarah. Sistem overlapping dirancang untuk mencegah kebocoran.',
+        'Dirancang sebagai solusi atap baja ringan tahan karat dengan profil lima gelombang yang memberikan tampilan rapi dan aliran air hujan yang lebih optimal. Cocok untuk berbagai kebutuhan hunian dan bangunan modern.',
       quoteHighlight:
         'KR 5750 juga dilengkapi dengan alur pengaman yang fungsinya mencegah kebocoran.',
       heroImage: '/assets/roofing-walling/atap/kr5.png',
