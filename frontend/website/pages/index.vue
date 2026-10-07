@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
+import PromoPopup from '~/components/PromoPopup.vue'
 import HeroSection from '~/components/HeroSection.vue'
 import AboutSection from '~/components/AboutSection.vue'
 import ProductSection from '~/components/ProductSection.vue'
@@ -104,6 +105,9 @@ useSeoMeta({
 
 <template>
   <div class="space-y-0 font-sans">
+    <!-- Pop Up Promo -->
+    <PromoPopup />
+
     <!-- 1. Hero Section Slider -->
     <HeroSection />
 
