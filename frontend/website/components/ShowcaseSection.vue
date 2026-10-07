@@ -151,89 +151,91 @@ const testimonial = computed(() => {
   <div class="w-full space-y-0 overflow-hidden font-sans">
 
     <!-- 1. "Proyek Roll On Site" Section with Local Video Background -->
-        <section
+    <section
       id="roll-on-site"
-      class="relative w-full aspect-[16/9] min-h-0 overflow-hidden bg-slate-950 text-white select-none"
+      class="relative w-full min-h-[500px] sm:min-h-[540px] lg:min-h-0 lg:aspect-[16/9] overflow-hidden bg-slate-950 text-white select-none flex items-center lg:items-end"
     >
-        <!-- Background Local Video -->
-        <div class="absolute inset-0 overflow-hidden pointer-events-none z-0">
-          <video
-            class="absolute inset-0 w-full h-full object-cover"
-            autoplay
-            muted
-            loop
-            playsinline
-            disablepictureinpicture
-            preload="auto"
-          >
-            <source
-              src="/assets/img/vid/KOMPILASI ROS KENCANA.mp4"
-              type="video/mp4"
-            />
-          </video>
+      <!-- Background Local Video -->
+      <div class="absolute inset-0 overflow-hidden pointer-events-none z-0">
+        <video
+          class="absolute inset-0 w-full h-full object-cover"
+          autoplay
+          muted
+          loop
+          playsinline
+          disablepictureinpicture
+          preload="auto"
+          poster="/assets/img/home/fotovid.jpeg"
+        >
+          <source
+            src="/assets/img/vid/KOMPILASI ROS KENCANA.mp4"
+            type="video/mp4"
+          />
+        </video>
 
-          <!-- Contrast Overlay -->
-          <div class="absolute inset-0 bg-black/25"></div>
-        </div>
+        <!-- Contrast Overlay -->
+        <div class="absolute inset-0 bg-black/40 sm:bg-black/30 lg:bg-black/25"></div>
+      </div>
 
-        <!-- Content -->
-        <div class="relative z-10 h-full flex items-end px-4 sm:px-6">
-          <div class="w-full max-w-[1480px] mx-auto pb-6">
+      <!-- Content -->
+      <div class="relative z-10 w-full h-full flex items-center lg:items-end px-4 sm:px-6 py-8 sm:py-10 lg:py-0 lg:pb-8">
+        <div class="w-full max-w-[1480px] mx-auto">
           <div
-            class="border-2 border-white rounded-[28px] p-6 lg:p-7
-            bg-black/25 backdrop-blur-[2px]
+            class="border border-white/80 sm:border-2 sm:border-white rounded-2xl sm:rounded-[28px] p-4 sm:p-6 lg:p-7
+            bg-black/40 sm:bg-black/30 backdrop-blur-sm
             flex flex-col lg:flex-row items-center justify-between
-            gap-5 lg:gap-8 shadow-2xl"
+            gap-4 sm:gap-6 lg:gap-8 shadow-2xl"
           >
-              <!-- Text Left -->
-              <div class="space-y-2.5 max-w-lg text-left">
-                <h2
-                  class="text-2xl sm:text-3xl lg:text-[32px]
-                  font-extrabold text-white tracking-tight leading-tight"
-                >
-                  {{ t('home.showcase_roll_on_site') }}
-                </h2>
-
-                <p
-                  class="text-xs sm:text-[13px] text-white/95
-                  leading-relaxed font-normal"
-                >
-                  {{ locale === 'en' 
-                    ? 'Roofing manufactured directly on project sites provides outstanding cost and time efficiency for customers during installation.'
-                    : 'Atap yang digunakan untuk Roll On Site diproduksi secara langsung di lokasi proyek, sehingga memberikan efisiensi bagi customer, baik dari segi biaya maupun waktu dalam pemasangan atap.'
-                  }}
-                </p>
-
-                <div class="pt-1">
-                  <a
-                    href="https://www.youtube.com/@kencanabajaringan"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="inline-block px-6 py-2 rounded-full
-                    bg-white hover:bg-slate-100 text-slate-900
-                    font-bold text-xs shadow-lg transition-all
-                    transform hover:scale-105"
-                  >
-                    {{ t('common.read_more') }}
-                  </a>
-                </div>
-              </div>
-
-              <!-- Machine & Crew Image -->
-              <div
-                class="w-full max-w-[300px] lg:max-w-[640px] lg:w-[45%] lg:h-[170px]
-                rounded-xl overflow-hidden shadow-2xl
-                shrink-0 border border-white/20"
+            <!-- Text Left -->
+            <div class="space-y-2 sm:space-y-2.5 max-w-lg text-left w-full">
+              <h2
+                class="text-xl sm:text-2xl lg:text-[32px]
+                font-extrabold text-white tracking-tight leading-tight"
               >
-                <img
-                  src="/assets/img/home/fotovid.jpeg"
-                  alt="Proyek Roll On Site Kencana"
-                  class="w-full h-auto lg:h-full object-cover rounded-xl"
-                />
+                {{ t('home.showcase_roll_on_site') }}
+              </h2>
+
+              <p
+                class="text-xs sm:text-[13px] text-white/95
+                leading-relaxed font-normal"
+              >
+                {{ locale === 'en' 
+                  ? 'Roofing manufactured directly on project sites provides outstanding cost and time efficiency for customers during installation.'
+                  : 'Atap yang digunakan untuk Roll On Site diproduksi secara langsung di lokasi proyek, sehingga memberikan efisiensi bagi customer, baik dari segi biaya maupun waktu dalam pemasangan atap.'
+                }}
+              </p>
+
+              <div class="pt-1">
+                <a
+                  href="https://www.youtube.com/@kencanabajaringan"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-block px-5 py-2 sm:px-6 sm:py-2.5 rounded-full
+                  bg-white hover:bg-slate-100 text-slate-900
+                  font-bold text-xs shadow-lg transition-all
+                  transform hover:scale-105"
+                >
+                  {{ t('common.read_more') }}
+                </a>
               </div>
+            </div>
+
+            <!-- Machine & Crew Image -->
+            <div
+              class="w-full sm:max-w-[360px] lg:max-w-[640px] lg:w-[45%] h-36 sm:h-44 lg:h-[170px]
+              rounded-xl overflow-hidden shadow-xl
+              shrink-0 border border-white/30"
+            >
+              <img
+                src="/assets/img/home/fotovid.jpeg"
+                alt="Proyek Roll On Site Kencana"
+                class="w-full h-full object-cover rounded-xl"
+                loading="lazy"
+              />
             </div>
           </div>
         </div>
+      </div>
     </section>
 
     <!-- 2. "Penghargaan produk KENCANA" (5 Trophies Grid Display) -->

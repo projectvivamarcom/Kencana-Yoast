@@ -182,18 +182,16 @@ const getCategoryCount = (catId: string) => {
         </button>
       </div>
 
-      <!-- 4 Columns Corporate Product Grid -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 xl:gap-8 items-stretch">
+      <!-- 4 Columns Corporate Product Grid (2 cols mobile, 2 sm, 3 md, 4 lg) -->
+      <div class="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-6 xl:gap-8 items-stretch">
         <NuxtLink 
           v-for="p in filteredProducts" 
           :key="p.id"
           :to="p.link"
-          class="group flex flex-col bg-white border border-slate-200/90 hover:border-red-600 hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 rounded-2xl overflow-hidden relative"
+          class="group flex flex-col bg-white border border-slate-200/90 hover:border-red-600 hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 rounded-xl sm:rounded-2xl overflow-hidden relative"
         >
           <!-- Product Image Box: Non-cutting container with ample breathing room -->
-          <div class="w-full h-64 sm:h-72 flex items-center justify-center p-5 sm:p-6 bg-gradient-to-b from-slate-50/70 to-white relative overflow-hidden group-hover:from-red-50/30 group-hover:to-white transition-colors">
-
-
+          <div class="w-full h-36 sm:h-64 md:h-72 flex items-center justify-center p-3 sm:p-5 md:p-6 bg-gradient-to-b from-slate-50/70 to-white relative overflow-hidden group-hover:from-red-50/30 group-hover:to-white transition-colors">
             <!-- Image: Proportional sizing per product shape -->
             <img 
               :src="p.image" 
@@ -207,17 +205,17 @@ const getCategoryCount = (catId: string) => {
           </div>
 
           <!-- Product Text Container with Interactive Arrow -->
-          <div class="p-5 border-t border-slate-100 flex items-center justify-between text-left mt-auto bg-white group-hover:bg-slate-50/40 transition-colors">
-            <div>
-              <h3 class="text-base sm:text-lg font-bold text-slate-900 group-hover:text-red-600 transition-colors leading-tight">
+          <div class="p-3 sm:p-5 border-t border-slate-100 flex items-center justify-between text-left mt-auto bg-white group-hover:bg-slate-50/40 transition-colors">
+            <div class="min-w-0 pr-1">
+              <h3 class="text-xs sm:text-base lg:text-lg font-bold text-slate-900 group-hover:text-red-600 transition-colors leading-tight line-clamp-1">
                 {{ p.title }}
               </h3>
-              <p v-if="p.subtitle" class="text-xs sm:text-sm text-slate-500 font-medium mt-1 line-clamp-1">
+              <p v-if="p.subtitle" class="text-[10px] sm:text-xs md:text-sm text-slate-500 font-medium mt-0.5 sm:mt-1 line-clamp-1">
                 {{ p.subtitle }}
               </p>
             </div>
-            <div class="w-9 h-9 rounded-full bg-slate-100 text-slate-500 group-hover:bg-red-600 group-hover:text-white flex items-center justify-center transition-all duration-300 group-hover:translate-x-0.5 shrink-0 ml-3 shadow-2xs">
-              <ArrowRight class="w-4 h-4" />
+            <div class="w-7 h-7 sm:w-9 sm:h-9 rounded-full bg-slate-100 text-slate-500 group-hover:bg-red-600 group-hover:text-white flex items-center justify-center transition-all duration-300 group-hover:translate-x-0.5 shrink-0 ml-1 sm:ml-3 shadow-2xs">
+              <ArrowRight class="w-3.5 h-3.5 sm:w-4 sm:h-4" />
             </div>
           </div>
         </NuxtLink>

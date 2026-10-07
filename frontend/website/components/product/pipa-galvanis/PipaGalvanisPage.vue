@@ -101,14 +101,14 @@ const showVariantDrawing = (drawingUrl: string) => {
 
         <!-- 6 Authentic Product Cards Grid (Matching Live Site: 40x60, 20x20, 20x40, 15x35, 35x35, 40x40) -->
         <div class="pt-4">
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+          <div class="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6">
             <div
               v-for="v in variants"
               :key="v.id"
-              class="group bg-white rounded-2xl sm:rounded-3xl p-5 sm:p-6 border border-slate-200/90 shadow-xs hover:shadow-md hover:border-red-200 transition-all duration-300 flex flex-col justify-between text-left"
+              class="group bg-white rounded-xl sm:rounded-3xl p-3 sm:p-6 border border-slate-200/90 shadow-xs hover:shadow-md hover:border-red-200 transition-all duration-300 flex flex-col justify-between text-left"
             >
               <!-- Product Image Cutout -->
-              <div class="w-full flex items-center justify-center p-3 h-44 sm:h-48 bg-slate-50/70 rounded-2xl mb-4 overflow-hidden">
+              <div class="w-full flex items-center justify-center p-2 sm:p-3 h-28 sm:h-48 bg-slate-50/70 rounded-lg sm:rounded-2xl mb-2 sm:mb-4 overflow-hidden">
                 <img
                   :src="v.image"
                   :alt="v.name"
@@ -118,14 +118,14 @@ const showVariantDrawing = (drawingUrl: string) => {
               </div>
 
               <!-- Content Info -->
-              <div class="space-y-1.5 mb-4">
-                <h3 class="text-base sm:text-lg font-bold text-slate-900 group-hover:text-red-600 transition-colors">
+              <div class="space-y-1 sm:space-y-1.5 mb-2 sm:mb-4">
+                <h3 class="text-xs sm:text-lg font-bold text-slate-900 group-hover:text-red-600 transition-colors line-clamp-1">
                   {{ v.name }}
                 </h3>
-                <p class="text-xs text-slate-500 font-medium line-clamp-1">
+                <p class="text-[10px] sm:text-xs text-slate-500 font-medium line-clamp-1">
                   Tebal: <span class="text-slate-800 font-semibold">{{ v.thickness }}</span> &bull; P: 6.000 mm
                 </p>
-                <p class="text-xs text-slate-600 line-clamp-2 leading-relaxed">
+                <p class="text-[10px] sm:text-xs text-slate-600 line-clamp-2 leading-relaxed">
                   {{ v.bestFor }}
                 </p>
               </div>

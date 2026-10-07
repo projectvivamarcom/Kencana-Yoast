@@ -115,19 +115,19 @@ const clearSearch = () => {
       </button>
     </div>
 
-    <!-- Product Grid: 4 columns on large screens, 2 columns on tablet, 1 on mobile -->
+    <!-- Product Grid: 4 columns on large screens, 2 columns on tablet/mobile -->
     <div
       v-else
-      class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"
+      class="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-6"
     >
       <NuxtLink
         v-for="product in filteredProducts"
         :key="product.id"
         :to="product.href"
-        class="group relative bg-[#F7F8FA] rounded-2xl border border-slate-200/90 overflow-hidden shadow-xs hover:shadow-xl hover:border-red-200 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between"
+        class="group relative bg-[#F7F8FA] rounded-xl sm:rounded-2xl border border-slate-200/90 overflow-hidden shadow-xs hover:shadow-xl hover:border-red-200 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between"
       >
         <!-- Image Container with Proportional Centered 3D Render -->
-        <div class="relative w-full aspect-[16/10] bg-gradient-to-b from-white to-slate-50/70 p-3 sm:p-4 flex items-center justify-center overflow-hidden border-b border-slate-100">
+        <div class="relative w-full aspect-[16/10] bg-gradient-to-b from-white to-slate-50/70 p-2.5 sm:p-4 flex items-center justify-center overflow-hidden border-b border-slate-100">
           <img
             :src="product.image"
             :alt="product.name"
@@ -135,17 +135,17 @@ const clearSearch = () => {
             loading="lazy"
           />
           <!-- Top Action Icon -->
-          <div class="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/90 backdrop-blur-sm shadow-sm flex items-center justify-center text-slate-600 group-hover:bg-[#E31E24] group-hover:text-white transition-all duration-300">
-            <ArrowUpRight class="w-4 h-4" />
+          <div class="absolute top-2 right-2 sm:top-3 sm:right-3 w-6 h-6 sm:w-8 sm:h-8 rounded-full bg-white/90 backdrop-blur-sm shadow-sm flex items-center justify-center text-slate-600 group-hover:bg-[#E31E24] group-hover:text-white transition-all duration-300">
+            <ArrowUpRight class="w-3.5 h-3.5 sm:w-4 sm:h-4" />
           </div>
         </div>
 
         <!-- Content Details -->
-        <div class="p-4 sm:p-5">
-          <span class="inline-block text-[11px] font-bold text-red-600 uppercase tracking-wider mb-1">
+        <div class="p-3 sm:p-5">
+          <span class="inline-block text-[9px] sm:text-[11px] font-bold text-red-600 uppercase tracking-wider mb-0.5 sm:mb-1">
             {{ product.modelTag }}
           </span>
-          <h3 class="text-base sm:text-lg font-extrabold text-slate-900 group-hover:text-[#E31E24] transition-colors leading-snug">
+          <h3 class="text-xs sm:text-lg font-extrabold text-slate-900 group-hover:text-[#E31E24] transition-colors leading-snug line-clamp-1">
             {{ product.name }}
           </h3>
         </div>

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref, computed } from 'vue'
-import { ArrowUpRight, CheckCircle2 } from 'lucide-vue-next'
+import { ArrowUpRight } from 'lucide-vue-next'
 import { useI18n } from '~/composables/useI18n'
 import type { DoorModel } from '~/types/pintu'
 
@@ -85,15 +85,15 @@ const handleSelect = (modelId: string) => {
         </button>
       </div>
 
-      <!-- Models Grid: 3 columns desktop, 2 tablet, 1 mobile -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8 items-stretch">
+      <!-- Models Grid: 3 columns desktop, 2 tablet, 2 mobile -->
+      <div class="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6 lg:gap-8 items-stretch">
         <div
           v-for="model in filteredModels"
           :key="model.id"
-          class="bg-white rounded-2xl border border-slate-200/90 overflow-hidden shadow-xs hover:shadow-md transition-all duration-300 flex flex-col justify-between group hover:-translate-y-1"
+          class="bg-white rounded-xl sm:rounded-2xl border border-slate-200/90 overflow-hidden shadow-xs hover:shadow-md transition-all duration-300 flex flex-col justify-between group hover:-translate-y-1"
         >
           <!-- Top: Image Display -->
-          <div class="relative w-full aspect-[3/4] max-h-[340px] bg-gradient-to-b from-slate-50 via-white to-slate-50/50 flex items-center justify-center p-6 border-b border-slate-100 overflow-hidden">
+          <div class="relative w-full aspect-[3/4] max-h-[340px] bg-gradient-to-b from-slate-50 via-white to-slate-50/50 flex items-center justify-center p-3 sm:p-6 border-b border-slate-100 overflow-hidden">
             <!-- Door Image -->
             <img
               :src="model.image"
@@ -104,43 +104,43 @@ const handleSelect = (modelId: string) => {
           </div>
 
           <!-- Bottom: Model Info & Actions -->
-          <div class="p-5 sm:p-6 flex-1 flex flex-col justify-between space-y-4">
-            <div class="space-y-2">
-              <div class="flex items-center justify-between">
-                <h3 class="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">
+          <div class="p-3 sm:p-6 flex-1 flex flex-col justify-between space-y-2.5 sm:space-y-4">
+            <div class="space-y-1.5 sm:space-y-2">
+              <div class="flex items-center justify-between gap-1">
+                <h3 class="text-xs sm:text-xl font-bold text-slate-900 tracking-tight line-clamp-1">
                   Model {{ model.name }}
                 </h3>
-                <span v-if="model.categoryLabel" class="text-[11px] font-medium text-slate-400 bg-slate-50 px-2 py-0.5 rounded border border-slate-200/60">
+                <span v-if="model.categoryLabel" class="text-[9px] sm:text-[11px] font-medium text-slate-400 bg-slate-50 px-1.5 sm:px-2 py-0.5 rounded border border-slate-200/60 shrink-0">
                   {{ model.categoryLabel }}
                 </span>
               </div>
 
-              <p class="text-xs sm:text-sm text-slate-500 leading-relaxed font-normal">
+              <p class="text-[10px] sm:text-sm text-slate-500 leading-relaxed font-normal line-clamp-2">
                 {{ model.description }}
               </p>
 
-              <!-- Specs list -->
-              <ul v-if="model.specs && model.specs.length" class="pt-2 space-y-1.5 border-t border-slate-100">
+              <!-- Specs list (tablet & up) -->
+              <ul v-if="model.specs && model.specs.length" class="hidden sm:block pt-2 space-y-1.5 border-t border-slate-100">
                 <li
                   v-for="(spec, sIdx) in model.specs"
                   :key="sIdx"
                   class="text-[11px] sm:text-xs text-slate-600 flex items-center gap-1.5"
                 >
-                  <CheckCircle2 :size="13" class="text-red-600 shrink-0" />
+                  <svg class="w-3.5 h-3.5 text-red-600 shrink-0" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
                   <span>{{ spec }}</span>
                 </li>
               </ul>
             </div>
 
             <!-- Action Buttons -->
-            <div class="pt-3 border-t border-slate-100">
+            <div class="pt-2 sm:pt-3 border-t border-slate-100">
               <button
                 type="button"
                 @click="handleSelect(model.id)"
-                class="w-full py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-[#B3000B] text-white text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors cursor-pointer shadow-xs"
+                class="w-full py-1.5 sm:py-2.5 px-2 sm:px-4 rounded-lg sm:rounded-xl bg-slate-900 hover:bg-[#B3000B] text-white text-[10px] sm:text-xs font-semibold flex items-center justify-center gap-1 transition-colors cursor-pointer shadow-xs"
               >
                 <span>{{ isEn ? 'View in Showcase' : 'Lihat di Showcase' }}</span>
-                <ArrowUpRight :size="14" />
+                <ArrowUpRight class="w-3 h-3 sm:w-3.5 sm:h-3.5" />
               </button>
             </div>
           </div>

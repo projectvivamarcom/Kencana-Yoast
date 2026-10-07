@@ -204,44 +204,44 @@ const otherProducts = computed(() => {
       </div>
 
       <!-- Related Products Grid -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+      <div class="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6">
         <NuxtLink
           v-for="item in otherProducts"
           :key="item.id"
           :to="`/${item.slug}`"
-          class="group bg-white rounded-2xl border border-slate-200/90 hover:border-red-300 hover:shadow-xl hover:shadow-red-500/5 transition-all duration-300 flex flex-col overflow-hidden"
+          class="group bg-white rounded-xl sm:rounded-2xl border border-slate-200/90 hover:border-red-300 hover:shadow-xl hover:shadow-red-500/5 transition-all duration-300 flex flex-col overflow-hidden justify-between"
         >
           <!-- Thumbnail Image Box -->
-          <div class="relative w-full aspect-16/10 bg-slate-50 overflow-hidden flex items-center justify-center p-3 border-b border-slate-100">
+          <div class="relative w-full aspect-16/10 bg-slate-50 overflow-hidden flex items-center justify-center p-2 sm:p-3 border-b border-slate-100">
             <img
               :src="item.image"
               :alt="item.title"
               class="w-full h-full object-contain transition-transform duration-500 group-hover:scale-105"
               loading="lazy"
             />
-            <span class="absolute top-3 right-3 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-white/90 backdrop-blur-xs text-slate-700 border border-slate-200/80 shadow-xs">
+            <span class="absolute top-2 right-2 sm:top-3 sm:right-3 px-1.5 sm:px-2.5 py-0.5 rounded-full text-[8px] sm:text-[10px] font-bold bg-white/90 backdrop-blur-xs text-slate-700 border border-slate-200/80 shadow-xs">
               {{ item.badge }}
             </span>
           </div>
 
           <!-- Card Content -->
-          <div class="p-5 flex-1 flex flex-col justify-between">
+          <div class="p-3 sm:p-5 flex-1 flex flex-col justify-between">
             <div>
-              <span class="text-[11px] font-bold text-red-600 uppercase tracking-wider block mb-1">
+              <span class="text-[9px] sm:text-[11px] font-bold text-red-600 uppercase tracking-wider block mb-0.5 sm:mb-1">
                 {{ item.category }}
               </span>
-              <h3 class="text-base font-bold text-slate-900 group-hover:text-[#E31E24] transition-colors leading-snug mb-1.5">
+              <h3 class="text-xs sm:text-base font-bold text-slate-900 group-hover:text-[#E31E24] transition-colors leading-snug mb-1 line-clamp-1">
                 {{ item.title }}
               </h3>
-              <p class="text-xs text-slate-500 line-clamp-2 leading-relaxed">
+              <p class="text-[10px] sm:text-xs text-slate-500 line-clamp-2 leading-relaxed">
                 {{ item.subtitle }}
               </p>
             </div>
 
             <!-- Card Action Footer -->
-            <div class="mt-4 pt-3.5 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-[#E31E24]">
-              <span>Lihat Detail Spesifikasi</span>
-              <ArrowRight class="w-4 h-4 transition-transform group-hover:translate-x-1" />
+            <div class="mt-2.5 sm:mt-4 pt-2 sm:pt-3.5 border-t border-slate-100 flex items-center justify-between text-[10px] sm:text-xs font-bold text-[#E31E24]">
+              <span class="line-clamp-1">Spesifikasi</span>
+              <ArrowRight class="w-3.5 h-3.5 transition-transform group-hover:translate-x-1 shrink-0" />
             </div>
           </div>
         </NuxtLink>

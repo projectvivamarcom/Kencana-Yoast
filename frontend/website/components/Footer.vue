@@ -22,23 +22,23 @@ const subscribe = () => {
   <footer class="w-full font-sans">
     <!-- 1. Red Main Footer Container with Official 188deg Gradient -->
     <div 
-      class="text-white py-14 px-6 sm:px-10 lg:px-16"
+      class="text-white py-8 sm:py-12 lg:py-14 px-4 sm:px-8 lg:px-16"
       style="background: linear-gradient(188deg, #FF0909 0%, #7C0000 100%);"
     >
-      <div class="max-w-[1300px] mx-auto space-y-12">
+      <div class="max-w-[1300px] mx-auto space-y-6 sm:space-y-10 lg:space-y-12">
         <!-- Top Row: Logo Kencana + Mascot Left, Newsletter Subscribe Right -->
-        <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8 pb-10 border-b border-white/20">
+        <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 sm:gap-6 pb-5 sm:pb-8 border-b border-white/20">
           <!-- Logo & Mascot Left -->
           <div class="flex items-center space-x-3 sm:space-x-4">
             <img 
               src="/assets/img/tpp.png" 
               alt="#tidak TIPU TIPU" 
-              class="h-10 sm:h-12 w-auto object-contain"
+              class="h-8 sm:h-10 lg:h-12 w-auto object-contain"
             />
           </div>
 
           <!-- Newsletter Form Right -->
-          <div class="w-full lg:w-auto space-y-2 text-left">
+          <div class="w-full sm:w-auto space-y-1.5 text-left">
             <p class="text-xs sm:text-sm font-semibold text-white">
               {{ t('footer.newsletter_title') }}
             </p>
@@ -48,11 +48,11 @@ const subscribe = () => {
                 type="email" 
                 required
                 :placeholder="t('footer.newsletter_placeholder')" 
-                class="flex-1 px-4 py-2 rounded-md text-slate-900 bg-white text-xs sm:text-sm focus:outline-none shadow-sm placeholder:text-slate-400"
+                class="flex-1 px-3 py-1.5 sm:px-4 sm:py-2 rounded-md text-slate-900 bg-white text-xs sm:text-sm focus:outline-none shadow-sm placeholder:text-slate-400"
               />
               <button 
                 type="submit"
-                class="px-5 py-2 rounded-md bg-black hover:bg-slate-900 text-white font-bold text-xs sm:text-sm transition-colors shadow-sm cursor-pointer"
+                class="px-4 py-1.5 sm:px-5 sm:py-2 rounded-md bg-black hover:bg-slate-900 text-white font-bold text-xs sm:text-sm transition-colors shadow-sm cursor-pointer shrink-0"
               >
                 {{ t('footer.newsletter_btn') }}
               </button>
@@ -63,20 +63,21 @@ const subscribe = () => {
           </div>
         </div>
 
-        <!-- 4 Columns Navigation Row (Screenshot 4) -->
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-10 text-xs sm:text-[13px] leading-relaxed">
+        <!-- Main Footer Content Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 lg:gap-10 text-xs sm:text-[13px] leading-relaxed">
           <!-- Col 1: Kantor Pusat & Social Links -->
-          <div class="space-y-3.5">
+          <div class="space-y-3">
             <h3 class="text-sm sm:text-base font-bold text-white tracking-wide">
               {{ t('footer.head_office') }}
             </h3>
-            <div class="space-y-1.5 text-white/95">
+            <div class="space-y-1 text-white/95">
               <p class="font-semibold text-white">PT <strong class="font-bold">KENCANA</strong> Maju Bersama</p>
               <div class="flex items-start space-x-2 pt-0.5">
                 <MapPin class="w-3.5 h-3.5 mt-0.5 shrink-0" />
                 <a href="https://www.google.com/maps/place/Gedung+KENCANA/@-7.2459844,112.7341673,17z/data=!4m15!1m8!3m7!1s0x2dd7f96f81e616a1:0x578107d6bd84db1!2sGedung+KENCANA!8m2!3d-7.2459844!4d112.7367422!10e1!16s%2Fg%2F11pb1rsskq!3m5!1s0x2dd7f96f81e616a1:0x578107d6bd84db1!8m2!3d-7.2459844!4d112.7367422!16s%2Fg%2F11pb1rsskq?entry=ttu&g_ep=EgoyMDI2MDkwMi4wIKXMDSoASAFQAw%3D%3D" target="_blank" class="hover:underline font-medium">
                   Jl.Bubutan No.127-135 Surabaya
-                </a>              </div>
+                </a>
+              </div>
               <div class="flex items-center space-x-2">
                 <Phone class="w-3.5 h-3.5 shrink-0" />
                 <span>031-9921-0000</span>
@@ -86,7 +87,6 @@ const subscribe = () => {
                 <a href="https://wa.me/6281131158000" target="_blank" class="hover:underline font-medium">
                   0811-3115-8000
                 </a>
-                
               </div>
               <div class="flex items-center space-x-2">
                 <Mail class="w-3.5 h-3.5 shrink-0" />
@@ -96,95 +96,115 @@ const subscribe = () => {
               </div>
             </div>
 
-            <!-- Social Links (White Outline Circles: f, camera, in) -->
-            <div class="pt-3 space-y-2">
-              <h4 class="text-xs sm:text-sm font-bold text-white">
-                {{ t('footer.find_us') }}
-              </h4>
-              <div class="flex items-center space-x-3 text-white">
+            <!-- Social Links (Inline) -->
+            <div class="pt-1.5 sm:pt-2 flex items-center gap-3">
+              <span class="text-xs font-bold text-white shrink-0">
+                {{ t('footer.find_us') }}:
+              </span>
+              <div class="flex items-center space-x-2 text-white">
                 <a 
                   href="https://www.facebook.com/ahlinyabajaringan/" 
                   target="_blank" 
-                  class="w-8 h-8 rounded-full border border-white hover:bg-white hover:text-red-600 flex items-center justify-center transition-colors" 
+                  class="w-7 h-7 sm:w-8 sm:h-8 rounded-full border border-white hover:bg-white hover:text-red-600 flex items-center justify-center transition-colors" 
                   aria-label="Facebook"
                 >
-                  <Facebook class="w-4 h-4" />
+                  <Facebook class="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                 </a>
                 <a 
                   href="https://www.instagram.com/kencana.bajaringan/?hl=en" 
                   target="_blank" 
-                  class="w-8 h-8 rounded-full border border-white hover:bg-white hover:text-red-600 flex items-center justify-center transition-colors" 
+                  class="w-7 h-7 sm:w-8 sm:h-8 rounded-full border border-white hover:bg-white hover:text-red-600 flex items-center justify-center transition-colors" 
                   aria-label="Instagram"
                 >
-                  <Instagram class="w-4 h-4" />
+                  <Instagram class="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                 </a>
                 <a 
                   href="https://www.linkedin.com/company/pt-kencana-maju-bersama/" 
                   target="_blank" 
-                  class="w-8 h-8 rounded-full border border-white hover:bg-white hover:text-red-600 flex items-center justify-center transition-colors" 
+                  class="w-7 h-7 sm:w-8 sm:h-8 rounded-full border border-white hover:bg-white hover:text-red-600 flex items-center justify-center transition-colors" 
                   aria-label="LinkedIn"
                 >
-                  <Linkedin class="w-4 h-4" />
+                  <Linkedin class="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                 </a>
               </div>
             </div>
           </div>
 
-          <!-- Col 2: Tentang Kami -->
-          <div class="space-y-3.5">
-            <h3 class="text-sm sm:text-base font-bold text-white tracking-wide">
-              {{ t('footer.about_us') }}
-            </h3>
-            <ul class="space-y-2 text-white/95">
-              <li><NuxtLink to="/about" class="hover:underline">{{ t('footer.our_company') }}</NuxtLink></li>
-              <li><a href="https://wa.me/6281131158000" target="_blank" class="hover:underline">{{ t('footer.contact_halo') }}</a></li>
-              <li><NuxtLink to="/articles" class="hover:underline">{{ t('footer.news_events') }}</NuxtLink></li>
-              <li><NuxtLink to="/branches" class="hover:underline">{{ t('footer.branches_title') }}</NuxtLink></li>
-            </ul>
+          <!-- Navigation Links: 2-column subgrid on mobile (< md), regular 3 columns on lg -->
+          <div class="col-span-1 md:col-span-1 lg:col-span-3 grid grid-cols-2 md:grid-cols-1 lg:grid-cols-3 gap-5 sm:gap-8">
+            <!-- Col 2: Tentang Kami -->
+            <div class="space-y-2 sm:space-y-3.5">
+              <h3 class="text-sm sm:text-base font-bold text-white tracking-wide">
+                {{ t('footer.about_us') }}
+              </h3>
+              <ul class="space-y-1.5 sm:space-y-2 text-white/95">
+                <li><NuxtLink to="/about" class="hover:underline">{{ t('footer.our_company') }}</NuxtLink></li>
+                <li><a href="https://wa.me/6281131158000" target="_blank" class="hover:underline">{{ t('footer.contact_halo') }}</a></li>
+                <li><NuxtLink to="/articles" class="hover:underline">{{ t('footer.news_events') }}</NuxtLink></li>
+                <li><NuxtLink to="/branches" class="hover:underline">{{ t('footer.branches_title') }}</NuxtLink></li>
+              </ul>
+            </div>
 
-            <!-- Certification Logos Strip (SNI, UKAS, KAN, MAXI CAD, GPA) - Transparent PNG -->
-            <div class="pt-4">
-              <img 
-                src="/assets/img/Group-48096872.png" 
-                alt="Sertifikasi SNI, UKAS, KAN, MAXI CAD" 
-                class="h-7 sm:h-8 md:h-9 w-auto object-contain transition-opacity hover:opacity-95"
-              />
+            <!-- Col 3: Produk & Lainnya (in mobile second column) -->
+            <div class="space-y-4 md:space-y-3.5">
+              <div class="space-y-2 sm:space-y-3.5">
+                <h3 class="text-sm sm:text-base font-bold text-white tracking-wide">
+                  {{ t('footer.products_col') }}
+                </h3>
+                <ul class="space-y-1.5 sm:space-y-2 text-white/95">
+                  <li><NuxtLink to="/about#proyek" class="hover:underline">{{ t('footer.project_portfolio') }}</NuxtLink></li>
+                  <li><NuxtLink to="/kalkulator-kencana" class="hover:underline">{{ t('footer.cost_estimation') }}</NuxtLink></li>
+                </ul>
+              </div>
+
+              <!-- In mobile (< md), Lainnya sits under Produk in the 2nd column -->
+              <div class="space-y-2 sm:space-y-3.5 md:hidden">
+                <h3 class="text-sm font-bold text-white tracking-wide pt-2 border-t border-white/15">
+                  {{ t('footer.other') }}
+                </h3>
+                <ul class="space-y-1.5 text-white/95">
+                  <li><NuxtLink to="/#faqs" class="hover:underline">{{ t('footer.faqs') }}</NuxtLink></li>
+                  <li><NuxtLink to="/branches" class="hover:underline">{{ t('footer.depo_network') }}</NuxtLink></li>
+                  <li><NuxtLink to="/contact" class="hover:underline">{{ t('footer.contact_us_link') }}</NuxtLink></li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- Col 4: Lainnya (visible on md & lg) -->
+            <div class="hidden md:block space-y-3.5">
+              <h3 class="text-sm sm:text-base font-bold text-white tracking-wide">
+                {{ t('footer.other') }}
+              </h3>
+              <ul class="space-y-2 text-white/95">
+                <li><NuxtLink to="/#faqs" class="hover:underline">{{ t('footer.faqs') }}</NuxtLink></li>
+                <li><NuxtLink to="/branches" class="hover:underline">{{ t('footer.depo_network') }}</NuxtLink></li>
+                <li><NuxtLink to="/contact" class="hover:underline">{{ t('footer.contact_us_link') }}</NuxtLink></li>
+              </ul>
             </div>
           </div>
+        </div>
 
-          <!-- Col 3: Produk -->
-          <div class="space-y-3.5">
-            <h3 class="text-sm sm:text-base font-bold text-white tracking-wide">
-              {{ t('footer.products_col') }}
-            </h3>
-            <ul class="space-y-2 text-white/95">
-              <li><NuxtLink to="/about#proyek" class="hover:underline">{{ t('footer.project_portfolio') }}</NuxtLink></li>
-              <li><NuxtLink to="/kalkulator-kencana" class="hover:underline">{{ t('footer.cost_estimation') }}</NuxtLink></li>
-            </ul>
+        <!-- Certification Logos Strip: Clean horizontal compact banner -->
+        <div class="pt-3 sm:pt-4 border-t border-white/15 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+          <div class="text-[11px] sm:text-xs text-white/80 font-medium">
+            Sertifikasi Standar Mutu &amp; Kualitas KENCANA
           </div>
-
-          <!-- Col 4: Lainnya -->
-          <div class="space-y-3.5">
-            <h3 class="text-sm sm:text-base font-bold text-white tracking-wide">
-              {{ t('footer.other') }}
-            </h3>
-            <ul class="space-y-2 text-white/95">
-              <li><NuxtLink to="/#faqs" class="hover:underline">{{ t('footer.faqs') }}</NuxtLink></li>
-              <li><NuxtLink to="/branches" class="hover:underline">{{ t('footer.depo_network') }}</NuxtLink></li>
-              <li><NuxtLink to="/contact" class="hover:underline">{{ t('footer.contact_us_link') }}</NuxtLink></li>
-            </ul>
-          </div>
+          <img 
+            src="/assets/img/Group-48096872.png" 
+            alt="Sertifikasi SNI, UKAS, KAN, MAXI CAD" 
+            class="h-6 sm:h-7 md:h-8 w-auto object-contain transition-opacity hover:opacity-100 opacity-90"
+          />
         </div>
       </div>
     </div>
 
     <!-- 2. Solid Black Bottom Copyright Bar (Exact Match to Live Site) -->
-    <div class="bg-black text-white/90 py-4 px-6 sm:px-10 lg:px-16 text-xs select-none">
-      <div class="max-w-[1300px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
+    <div class="bg-black text-white/90 py-3 sm:py-4 px-4 sm:px-10 lg:px-16 text-xs select-none">
+      <div class="max-w-[1300px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-2.5 sm:gap-3 text-center sm:text-left">
         <div>
           Copyright © 2025 <strong class="text-white font-bold">KENCANA</strong>, All rights reserved.
         </div>
-        <div class="flex items-center space-x-4 sm:space-x-6">
+        <div class="flex items-center space-x-3 sm:space-x-6 text-[11px] sm:text-xs">
           <NuxtLink to="/contact" class="hover:text-white transition-colors">Hallo KENCANA</NuxtLink>
           <a href="#" @click.prevent class="hover:text-white transition-colors">Terms &amp; Conditions</a>
           <a href="#" @click.prevent class="hover:text-white transition-colors">Privacy Policy</a>
