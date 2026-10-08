@@ -76,49 +76,55 @@ export const useKr3Product = () => {
     }
   ]
 
-  // Features converted from infographic into pure HTML cards with Lucide icons
+  // Features matching live website graphic (Group-48096691-1-scaled.png)
   const features: RoofingFeatureItem[] = [
     {
       id: 'feat-1',
-      title: 'Tinggi Gelombang 30 mm (Deep Rib)',
-      description:
-        'Ketinggian rusuk 30 mm mampu mengalirkan volume curah hujan lebat tropis tanpa risiko air meluap melompati gelombang samping.',
-      iconName: 'Waves'
+      title: 'Sesuai untuk bentangan lebar',
+      description: 'Sesuai untuk bangunan dengan bentangan lebar dan landai (sudut kecil)',
+      iconName: 'Warehouse'
     },
     {
       id: 'feat-2',
-      title: 'Profil Garis Penguat Tengah',
-      description:
-        'Garis timbul pada bidang bawah gelombang meningkatkan momen inersia penampang lembaran sehingga lebih kokoh dan tidak lendut.',
-      iconName: 'Ruler'
+      title: 'Sistem tumpangan',
+      description: 'Sistem tumpangan (overlapping yang saling mengunci sempurna dengan sudut tertutup',
+      iconName: 'Layers'
     },
     {
       id: 'feat-3',
-      title: 'Alur Pengaman Overlapping',
-      description:
-        'Dilengkapi sistem alur pengaman di sayap overlap untuk menghalangi rembesan air kapiler yang terdorong tiupan angin kencang.',
-      iconName: 'Droplets'
+      title: 'Pengikat tersembunyi',
+      description: 'Sistem pengikat yang tersembunyi di bawah profil dan sistem penjepitan',
+      iconName: 'EyeOff'
     },
     {
       id: 'feat-4',
-      title: 'Optimal untuk Bangunan Industri',
-      description:
-        'Sangat direkomendasikan untuk pabrik, gudang logistik, dan fasilitas manufaktur dengan bentang atap panjang dan sudut landai.',
-      iconName: 'Building2'
+      title: 'Pemasangan Cepat',
+      description: 'Pemasangan cepat dengan hasil akhir rapi dan sejajar',
+      iconName: 'Wrench'
     },
     {
       id: 'feat-5',
-      title: 'Baja High-Tensile G550',
-      description:
-        'Bahan baku cold-rolled steel dengan tegangan tarik leleh minimum 550 MPa berstandar SNI, tangguh terhadap beban hisap angin badai.',
-      iconName: 'ShieldCheck'
+      title: 'Tahan bocor',
+      description: 'Memberikan ketahanan tinggi terhadap kebocoran',
+      iconName: 'Umbrella'
     },
     {
       id: 'feat-6',
-      title: 'Perlindungan Korosi Zinium Tropis',
-      description:
-        'Lapisan 55% Aluminium dan seng berstandar SNI memberikan ketahanan korosi hingga 4x lipat dibanding seng biasa.',
-      iconName: 'Sparkles'
+      title: 'Menahan beban angin yang cukup kuat',
+      description: 'Dirancang kokoh menahan terpaan dan beban angin yang cukup kuat',
+      iconName: 'Shield'
+    },
+    {
+      id: 'feat-7',
+      title: 'Tahan Karat',
+      description: 'Memakai bahan yang berkualitas',
+      iconName: 'ShieldCheck'
+    },
+    {
+      id: 'feat-8',
+      title: 'Fasilitas Roll On Site (ROS)',
+      description: '> 14 M dapat menggunakan ROS',
+      iconName: 'Truck'
     }
   ]
 

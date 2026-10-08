@@ -7,7 +7,7 @@ defineProps<{
 </script>
 
 <template>
-  <section id="Tipe" class="w-full py-10 sm:py-14 scroll-mt-28 border-t border-slate-200/80">
+  <section id="Tipe" class="w-full py-12 sm:py-16 scroll-mt-28 border-t border-slate-200/80">
     <div class="space-y-8 sm:space-y-10">
       <!-- Section Header -->
       <div class="text-center max-w-xl mx-auto space-y-2">

@@ -80,49 +80,56 @@ export const useGentengRockyProduct = () => {
     }
   ]
 
-  // Features list
+  // Features matching live site (Group-48096725-scaled.png)
   const features: RoofingFeatureItem[] = [
     {
       id: 'feat-1',
-      title: 'Peredam Suara Hujan Alami',
+      title: 'Daya tampung air lebih besar',
       description:
-        'Tekstur kasar pasir batu alam memecah energi kinetik tetesan air hujan, meredam suara berisik secara signifikan dibanding genteng metal polos.',
-      iconName: 'Droplets'
+        'Aliran pembuangan limpasan air hujan lebih optimal mencegah genangan dan luapan.',
+      icon: '/assets/img/icon/rain (3) 1.png'
     },
     {
       id: 'feat-2',
-      title: 'Penahan Panas Surya (Thermal Shield)',
+      title: 'Pemasangan lebih praktis & cepat',
       description:
-        'Butiran batu alam menyerap dan membiaskan terik panas sinar matahari sehingga suhu ruang hunian tetap sejuk dan hemat energi pendingin udara.',
-      iconName: 'Sparkles'
+        'Bobot yang lebih ringan memudahkan pemasangan',
+      icon: '/assets/img/icon/practice 1.png'
     },
     {
       id: 'feat-3',
-      title: 'Baja Berkualitas Zinium SNI 4096:2007',
+      title: 'Tahan bocor',
       description:
-        'Didukung basis baja lapis paduan aluminium-seng berstandar SNI 4096:2007 dengan lapisan AZ100 yang kuat dan tahan karat prima.',
-      iconName: 'ShieldCheck'
+        'Memberikan ketahanan tinggi terhadap kebocoran',
+      icon: '/assets/img/icon/rain (1) 1.png'
     },
     {
       id: 'feat-4',
-      title: 'Alur Kapiler Overlap Anti-Bocor',
+      title: 'Jarak dan panjuang sesuai pesanan',
       description:
-        'Memiliki profil alur kapiler pada sayap sambungan yang memutus aliran air balik akibat gaya kapilaritas maupun terpaan angin badai.',
-      iconName: 'ShieldAlert'
+        'Jarak dan panjang dapat disesuaikan dengan kebutuhan rangka atap',
+      icon: '/assets/img/icon/width 1.png'
     },
     {
       id: 'feat-5',
-      title: 'Lapisan Pasir Kuat & Tahan Lumut',
+      title: 'Tahan Karat',
       description:
-        'Diproses dengan sistem pengikatan resin bermutu tinggi, butiran batu alam tidak mudah rontok, tidak pudar, serta tahan terhadap serangan jamur dan lumut.',
-      iconName: 'Layers'
+        'Material galvalum bahan yang dikenal memiliki daya tahan terhadap karat dan korosi',
+      icon: '/assets/img/icon/benefit 1 [Vectorized].png'
     },
     {
       id: 'feat-6',
-      title: 'Tetap Ringan & Beban Struktur Rendah',
+      title: 'Bahan yang ringan',
       description:
-        'Meskipun berlapis pasir batu alam, bobot genteng tetap sangat ringan dibandingkan genteng keramik atau beton, sangat aman bagi rangka baja ringan.',
-      iconName: 'Feather'
+        'Bobot ekstra ringan mengurangi beban mati struktur rangka bangunan.',
+      icon: '/assets/img/icon/fabric 1.png'
+    },
+    {
+      id: 'feat-7',
+      title: 'Beragam pilihan warna',
+      description:
+        'Tersedia beragam pilihan warna elegan yang selaras dengan konsep hunian.',
+      icon: '/assets/img/icon/art 1.png'
     }
   ]
 

@@ -2,6 +2,7 @@
 import { ref, onMounted, onUnmounted, computed } from 'vue'
 import { ChevronLeft, ChevronRight } from 'lucide-vue-next'
 import { useI18n } from '~/composables/useI18n'
+import { useHeroScroll } from '~/composables/useHeroScroll'
 
 const { t, locale } = useI18n()
 const currentSlide = ref(0)
@@ -38,8 +39,6 @@ const slides = computed(() => [
   }
 ])
 
-// BUG FIX: slides adalah ComputedRef → wajib pakai .value.length
-// slides.length = undefined → n % undefined = NaN → semua slide opacity-0 (layar hitam)
 const nextSlide = () => {
   currentSlide.value = (currentSlide.value + 1) % slides.value.length
 }
@@ -52,6 +51,8 @@ const setSlide = (idx: number) => {
   currentSlide.value = idx
 }
 
+useHeroScroll('#about-section')
+
 onMounted(() => {
   timer = setInterval(nextSlide, 5000)
 })
@@ -62,7 +63,7 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <section class="relative w-full h-[380px] sm:h-[440px] md:h-[480px] lg:h-[520px] xl:h-[550px] max-h-[580px] overflow-hidden bg-slate-950 group select-none animate-hero-down">
+  <section class="relative w-full h-[100dvh] min-h-[580px] overflow-hidden bg-slate-950 group select-none animate-hero-down">
     <!-- Slides Container -->
     <div 
       v-for="(slide, idx) in slides" 
@@ -80,18 +81,18 @@ onUnmounted(() => {
       <div class="absolute inset-0 bg-[#00000066]" aria-hidden="true"></div>
 
       <!-- Slide Content Container (Center Aligned as per live site) -->
-      <div class="relative z-10 max-w-[1300px] mx-auto h-full px-6 sm:px-10 lg:px-16 flex flex-col justify-center items-center text-center pt-16 sm:pt-20 animate-hero-content-down">
-        <div class="max-w-3xl space-y-4 sm:space-y-5 flex flex-col items-center">
-          <h1 class="text-2xl sm:text-3xl lg:text-[38px] font-normal text-white tracking-normal leading-[1.3] sm:leading-[1.35] drop-shadow-sm">
+      <div class="relative z-10 max-w-[1300px] mx-auto h-full px-6 sm:px-10 lg:px-16 flex flex-col justify-center items-center text-center pt-20 sm:pt-24 pb-16 animate-hero-content-down">
+        <div class="max-w-4xl space-y-5 sm:space-y-6 flex flex-col items-center">
+          <h1 class="text-3xl sm:text-5xl lg:text-[54px] font-normal text-white tracking-normal leading-[1.25] sm:leading-[1.3] drop-shadow-md">
             {{ slide.title }}
             <br />
             {{ locale === 'en' ? 'Products' : 'Produk' }} <span class="font-normal text-white">{{ slide.highlight }}</span>
           </h1>
 
-          <div class="pt-1 sm:pt-2">
+          <div class="pt-2">
             <NuxtLink 
               :to="slide.buttonLink"
-              class="inline-flex items-center justify-center min-h-[42px] px-7 sm:px-9 py-2.5 sm:py-2.5 rounded-[6px] text-white font-bold text-sm sm:text-base tracking-wide shadow-lg transition-all duration-300 hover:brightness-110 active:scale-95"
+              class="inline-flex items-center justify-center min-h-[46px] px-8 sm:px-10 py-3 rounded-[6px] text-white font-bold text-sm sm:text-base tracking-wide shadow-xl transition-all duration-300 hover:brightness-110 active:scale-95"
               style="background: linear-gradient(180deg, #E62020 0%, #C80808 100%);"
             >
               {{ slide.buttonText }}
@@ -120,7 +121,7 @@ onUnmounted(() => {
     </button>
 
     <!-- Pagination Bullets (4 circular dots as per live site) -->
-    <div class="absolute bottom-4 sm:bottom-6 left-1/2 -translate-x-1/2 z-30 flex items-center space-x-2.5">
+    <div class="absolute bottom-11 sm:bottom-14 left-1/2 -translate-x-1/2 z-30 flex items-center space-x-2.5">
       <button 
         v-for="(_, idx) in slides" 
         :key="idx"

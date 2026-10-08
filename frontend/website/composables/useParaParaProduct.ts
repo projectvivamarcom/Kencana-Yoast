@@ -138,67 +138,59 @@ export const useParaParaProduct = () => {
   const features = computed<ParaParaFeatureItem[]>(() => [
     {
       id: 'feat-1',
-      title: isEn.value ? 'Modern & Elegant Aesthetics' : 'Estetika Modern & Elegan',
+      title: isEn.value ? 'Aesthetics' : 'Estetika',
       description: isEn.value
-        ? 'Delivers a contemporary architectural accent to interior ceilings and building exteriors.'
-        : 'Menghadirkan sentuhan visual arsitektural kontemporer pada langit-langit interior maupun eksterior bangunan.',
-      iconName: 'Sparkles'
+        ? 'Can give an attractive and natural aesthetic touch to a building or room.'
+        : 'Para-para dapat memberikan sentuhan estetika yang menarik dan alami pada bangunan atau ruangan.',
+      iconName: 'star 1.png'
     },
     {
       id: 'feat-2',
-      title: isEn.value ? 'Smooth Air Circulation' : 'Sirkulasi Udara Lancar',
+      title: isEn.value ? 'Air circulation' : 'Sirkulasi udara',
       description: isEn.value
-        ? 'Open grille pattern provides optimal natural cross-ventilation for interior thermal comfort.'
-        : 'Pola kisi-kisi terbuka memberikan ruang ventilasi alami silang yang optimal untuk kenyamanan ruangan.',
-      iconName: 'Wind'
+        ? 'Can help maintain good air circulation, making the room feel more comfortable and healthy.'
+        : 'Para-para dapat membantu menjaga sirkulasi udara yang baik, sehingga ruangan terasa lebih nyaman dan sehat.',
+      iconName: 'air-conditioner 1.png'
     },
     {
       id: 'feat-3',
-      title: isEn.value ? 'Natural Light Regulation' : 'Pengaturan Cahaya Alami',
+      title: isEn.value ? 'Light regulation' : 'Pengaturan cahaya',
       description: isEn.value
-        ? 'Effectively reduces glare and filters harsh sunlight without compromising daylighting.'
-        : 'Efektif mereduksi silau dan menyaring terik matahari tanpa menghilangkan pencahayaan alami.',
-      iconName: 'SunMedium'
+        ? 'Can regulate the amount of light entering the room, so the room is not too hot.'
+        : 'Para-para dapat mengatur jumlah cahaya yang masuk ke dalam ruangan, sehingga ruangan tidak terlalu panas.',
+      iconName: 'brightness-2 1 [Vectorized].png'
     },
     {
       id: 'feat-4',
-      title: isEn.value ? 'Building Energy Efficiency' : 'Efisiensi Energi Bangunan',
+      title: isEn.value ? 'Energy efficiency' : 'Efisiensi energi',
       description: isEn.value
-        ? 'Naturally lowers thermal heat loads, reducing air conditioner (AC) electricity usage.'
-        : 'Meredam beban panas termal secara alami sehingga konsumsi energi pendingin ruangan (AC) lebih efisien.',
-      iconName: 'Zap'
+        ? 'Can help reduce energy bills because it can reduce heating and cooling intensity.'
+        : 'Para-para dapat membantu mengurangi tagihan energi karena dapat mengurangi intensitas pemanasan dan pendinginan.',
+      iconName: 'energy-saving 1.png'
     },
     {
       id: 'feat-5',
-      title: isEn.value ? 'Termite Proof & Rust Resistant' : 'Anti Rayap & Tahan Karat',
+      title: isEn.value ? 'Termite Resistant' : 'Anti Rayap',
       description: isEn.value
-        ? 'Made from ZINIUM aluminium-zinc coated steel, immune to termites, mold, and corrosion.'
-        : 'Bahan dasar baja lapis paduan seng-aluminium ZINIUM kebal dari gigitan rayap, jamur, dan karat.',
-      iconName: 'ShieldCheck'
+        ? 'Also termite resistant because it is made of galvalume material'
+        : 'Para-para juga anti rayap karena terbuat dari bahan galvalume',
+      iconName: 'bug_690870 1 [Vectorized].png'
     },
     {
       id: 'feat-6',
-      title: isEn.value ? 'Elegant Visual Screen' : 'Penghalang Visual Elegan',
+      title: isEn.value ? 'Visual barrier' : 'Penghalang visual',
       description: isEn.value
-        ? 'Can be configured as open space partitions or decorative canopies with aesthetic privacy.'
-        : 'Dapat difungsikan sebagai partisi ruang terbuka atau kanopi dekoratif dengan privasi yang tetap estetik.',
-      iconName: 'EyeOff'
+        ? 'Can function as a visual barrier without completely blocking natural lighting.'
+        : 'Para-para dapat berfungsi sebagai penghalang visual tanpa sepenuhnya menghalangi pencahayaan alami.',
+      iconName: 'witness 1.png'
     },
     {
       id: 'feat-7',
-      title: isEn.value ? 'Exclusive Color Palette' : 'Varian Warna Eksklusif',
+      title: isEn.value ? 'Color Variants Available' : 'Tersedia Varian Warna',
       description: isEn.value
-        ? 'Available in natural wood grain motifs to modern solid colors matching project specifications.'
-        : 'Tersedia pilihan motif serat kayu alami hingga warna solid modern sesuai rancangan desain proyek.',
-      iconName: 'Palette'
-    },
-    {
-      id: 'feat-8',
-      title: isEn.value ? 'Maintenance Free & Long Lasting' : 'Bebas Perawatan & Tahan Lama',
-      description: isEn.value
-        ? 'SNI-certified lightweight steel requires no periodic repainting with long service life.'
-        : 'Material baja ringan berstandar SNI tidak memerlukan pengecatan ulang berkala dan memiliki umur pakai yang panjang.',
-      iconName: 'Wrench'
+        ? 'Can also be produced with color variants'
+        : 'Para-para juga bisa diproduksi dengan varian warna',
+      iconName: 'art 1.png'
     }
   ])
 

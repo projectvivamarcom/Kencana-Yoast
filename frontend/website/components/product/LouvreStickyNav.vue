@@ -1,90 +1,21 @@
 <script setup lang="ts">
-import { ref, computed, onMounted, onUnmounted } from 'vue'
 import type { LouvreNavSection } from '~/composables/useLouvreProduct'
-import { useI18n } from '~/composables/useI18n'
-import { useNavbarState } from '~/composables/useNavbarState'
+import ProductStickyNav from '~/components/product/ProductStickyNav.vue'
 
-const props = defineProps<{
+defineProps<{
   sections: LouvreNavSection[]
   activeSection: string
 }>()
 
-const { isNavbarVisible } = useNavbarState()
-
-const emit = defineEmits<{
+defineEmits<{
   (e: 'update:activeSection', id: string): void
 }>()
-
-const { locale } = useI18n()
-const isEn = computed(() => locale.value === 'en')
-
-const scrollToSection = (id: string) => {
-  emit('update:activeSection', id)
-  const el = document.getElementById(id)
-  if (el) {
-    const yOffset = -150 // Offset for sticky headers
-    const y = el.getBoundingClientRect().top + window.pageYOffset + yOffset
-    window.scrollTo({ top: y, behavior: 'smooth' })
-  }
-}
-
-// Scroll spy to update active tab based on scroll position
-const onScroll = () => {
-  const scrollPosition = window.pageYOffset + 200
-  for (let i = props.sections.length - 1; i >= 0; i--) {
-    const section = props.sections[i]
-    const el = document.getElementById(section.id)
-    if (el) {
-      const top = el.getBoundingClientRect().top + window.pageYOffset
-      if (top <= scrollPosition) {
-        emit('update:activeSection', section.id)
-        break
-      }
-    }
-  }
-}
-
-onMounted(() => {
-  window.addEventListener('scroll', onScroll, { passive: true })
-})
-
-onUnmounted(() => {
-  window.removeEventListener('scroll', onScroll)
-})
 </script>
 
 <template>
-  <nav
-    class="sticky z-40 w-full py-2 sm:py-2.5 bg-white/95 backdrop-blur-md transition-all duration-300"
-    :class="isNavbarVisible ? 'top-16 sm:top-[72px] lg:top-20' : 'top-0 shadow-sm'"
-    :aria-label="isEn ? 'Louvre Product Navigation' : 'Navigasi Sub Produk Louvre'"
-  >
-    <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-12">
-      <!-- Unified Red Navigation Capsule Bar matching live site -->
-      <div class="w-full bg-[#E31E24] text-white rounded-2xl shadow-sm px-1.5 sm:px-4 py-2 sm:py-2.5 flex items-center justify-between overflow-x-auto no-scrollbar gap-1 sm:gap-2">
-        <button
-          v-for="sec in sections"
-          :key="sec.id"
-          type="button"
-          @click="scrollToSection(sec.id)"
-          class="flex-1 shrink-0 px-2 sm:px-4 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm md:text-[14.5px] tracking-tight transition-all duration-200 cursor-pointer focus:outline-none text-center"
-          :class="activeSection === sec.id
-            ? 'text-white font-extrabold scale-[1.02]'
-            : 'text-white/85 hover:text-white hover:bg-white/10 font-semibold'"
-        >
-          {{ sec.label }}
-        </button>
-      </div>
-    </div>
-  </nav>
+  <ProductStickyNav
+    :sections="sections"
+    :active-section="activeSection"
+    @update:active-section="$emit('update:activeSection', $event)"
+  />
 </template>
-
-<style scoped>
-.no-scrollbar::-webkit-scrollbar {
-  display: none;
-}
-.no-scrollbar {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
-}
-</style>

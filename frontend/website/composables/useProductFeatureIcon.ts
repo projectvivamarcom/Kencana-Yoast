@@ -93,7 +93,7 @@ const EXACT_TITLE_MAP: Record<string, string> = {
   'umur pakai lebih lama': 'on-time 1.png',
   'bahan yang berkualitas': 'layer 1.png',
   'tersedia varian warna': 'art 1.png',
-  'tahan karat': 'benefit 1 [Vectorized].png',
+  'tahan karat': 'shield (6) 1.png',
   'estetika': 'star 1.png',
   'penghalang visual': 'witness 1.png',
   'desain minimalis dan estetik': 'house 1.png',
@@ -101,7 +101,46 @@ const EXACT_TITLE_MAP: Record<string, string> = {
   'minim perawatan': 'technical-support 1.png',
   'bebas perawatan': 'healthcare 1.png',
   'sirkulasi udara': 'air-conditioner 1.png',
-  'anti rayap': 'bug_690870 1 [Vectorized].png'
+  'anti rayap': 'bug_690870 1 [Vectorized].png',
+
+  // Live website variations & additional items
+  'sesuai untuk bentangan lebar': 'warehouse 1.png',
+  'pemasangan mudah': 'setting 1.png',
+  'pemasangan cepat': 'practice 1.png',
+  'mudah cepat': 'practice 1.png',
+  'ukuran sesuai permintaan': 'width 1.png',
+  'jarak dan panjuang sesuai pesanan': 'width 1.png',
+  'jarak dan panjang sesuai pesanan': 'width 1.png',
+  'beragam pilihan warna': 'art 1.png',
+  'pilihan warna beragam': 'art 1.png',
+  'sudut siku pipa': 'corner (1) 1.png',
+  'tahan korosi karena dilapisi dengan bahan zinc': 'benefit 1 [Vectorized].png',
+  'anti karat dan tahan lama': 'benefit 1 [Vectorized].png',
+  'tahan korosi': 'benefit 1 [Vectorized].png',
+  'sudah memenuhi standart sii': 'certificate 1.png',
+  'material g.550 (tensile strength)': 'courage 1 [Vectorized].png',
+  'desain atap gelombang': 'water-waves 1 [Vectorized].png',
+  'efisiensi biaya dan waktu': 'money 1.png',
+  'fleksibilitas desain': 'setting 1.png',
+  'ringan namun kuat': 'fabric 1.png',
+  'harga yang terjangkau': 'money 1.png',
+  'desain minimalis dan modern': 'house 1.png',
+  'tanpa pengecatan ulang': 'paint 1.png',
+  'tanpa pengecetan ulang': 'paint 1.png',
+
+  // English variants
+  'strong & durable': 'courage 1 [Vectorized].png',
+  'strong and durable': 'courage 1 [Vectorized].png',
+  'termite resistant': 'bug_690870 1 [Vectorized].png',
+  'custom size upon request': 'width 1.png',
+  'custom sizes upon request': 'width 1.png',
+  'minimalist & modern design': 'house 1.png',
+  'minimalist and modern design': 'house 1.png',
+  'more practical & faster installation': 'practice 1.png',
+  'more practical and faster installation': 'practice 1.png',
+  'low maintenance': 'technical-support 1.png',
+  'no painting required': 'paint 1.png',
+  'rust resistant': 'shield (6) 1.png'
 }
 
 // Old /assets/icons/ paths mapping

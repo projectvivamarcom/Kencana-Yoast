@@ -59,7 +59,7 @@ export function usePintuKMProduct() {
     secondaryTagline: isEn.value
       ? 'Exceptional resistance against humidity, corrosion, termites, and rotting for life'
       : 'Memiliki daya tahan luar biasa terhadap kelembaban, karat, serta bebas dari rayap dan pelapukan',
-    heroBgImage: '/assets/img/produk/hero-banner.webp',
+    heroBgImage: '/assets/pintu/herokm.png',
     technicalBannerBg: '/assets/pintu/km-classic/Group-48096581-1-scaled.jpg',
     technicalBannerText: isEn.value
       ? 'MINIMALIST LIGHTWEIGHT STEEL DOORS WITH MAXIMUM WATERPROOFING'
@@ -184,35 +184,63 @@ export function usePintuKMProduct() {
   const features = computed(() => [
     {
       id: 'f1',
-      icon: '/assets/icons/8.png',
-      title: isEn.value ? '100% Waterproof & Non-Porous' : '100% Tahan Air & Bebas Keropos',
+      icon: '/assets/img/icon/courage 1 [Vectorized].png',
+      title: isEn.value ? 'Strong & Durable' : 'Kuat & tahan lama',
       description: isEn.value
-        ? 'Zinium G550 coated steel resists constant water splashes and high humidity without decomposing.'
-        : 'Material baja lapis Zinium G550 tahan cipratan air konstan dan kelembapan tinggi tanpa keropos.'
+        ? 'Made from high-grade lightweight steel (BjLAS G550) with tensile strength up to 550 MPa'
+        : 'Terbuat dari baja ringan mutu tinggi (BjLAS G550) dengan kekuatan tarik hingga 550 MPa'
     },
     {
       id: 'f2',
-      icon: '/assets/icons/7.png',
-      title: isEn.value ? 'Mold-Free & Easy to Clean' : 'Bebas Jamur & Mudah Dibersihkan',
+      icon: '/assets/img/icon/bug_690870 1 [Vectorized].png',
+      title: isEn.value ? 'Termite Resistant' : 'Anti rayap',
       description: isEn.value
-        ? 'Hygienic surface repels moss and bacteria, easily wiped down with a simple damp cloth.'
-        : 'Permukaan higienis anti lumut dan bakteri, cukup dibersihkan dengan kain basah biasa.'
+        ? 'Free from termite infestation issues, far more durable than wood'
+        : 'Bebas dari masalah serangan rayap, lebih awet dibandingkan kayu'
     },
     {
       id: 'f3',
-      icon: '/assets/icons/9.png',
-      title: isEn.value ? 'Precision Lock & Fresh Airflow' : 'Presisi Kunci & Sirkulasi Higienis',
-      description: isEn.value
-        ? 'Equipped with louver vent options for natural ventilation, preventing stuffy, stagnant bathroom air.'
-        : 'Dilengkapi opsi jalusi louver untuk ventilasi udara segar agar kamar mandi tidak pengap dan bau.'
+      icon: '/assets/img/icon/width 1.png',
+      title: isEn.value ? 'Custom Size Upon Request' : 'Ukuran sesuai permintaan',
+      description: 'Custom'
     },
     {
       id: 'f4',
-      icon: '/assets/icons/4.png',
-      title: isEn.value ? 'Chemical & Detergent Resistant' : 'Tahan Kimia & Sabun Pembersih',
+      icon: '/assets/img/icon/house 1.png',
+      title: isEn.value ? 'Minimalist & Modern Design' : 'Desain minimalis dan modern',
       description: isEn.value
-        ? 'Tough protective coating withstands soap foam splashes and floor cleaning chemicals.'
-        : 'Lapisan coating protektif yang tangguh terhadap percikan busa sabun dan cairan pembersih lantai.'
+        ? 'Can be finished in various colors and textures to match preferences'
+        : 'Bisa difinishing dengan berbagai warna dan tekstur sesuai selera'
+    },
+    {
+      id: 'f5',
+      icon: '/assets/img/icon/practice 1.png',
+      title: isEn.value ? 'More Practical & Faster Installation' : 'Pemasangan lebih praktis & cepat',
+      description: isEn.value
+        ? 'Lighter weight makes installation easier and faster'
+        : 'Bobot yang lebih ringan memudahkan pemasangan'
+    },
+    {
+      id: 'f6',
+      icon: '/assets/img/icon/technical-support 1.png',
+      title: isEn.value ? 'Low Maintenance' : 'Minim perawatan',
+      description: isEn.value
+        ? 'Simply clean periodically to keep it looking brand new'
+        : 'Cukup dibersihkan secara berkala agar tetap terlihat seperti baru'
+    },
+    {
+      id: 'f7',
+      icon: '/assets/img/icon/paint 1.png',
+      title: isEn.value ? 'No Painting Required' : 'Tidak perlu dicat',
+      description: isEn.value ? 'Pre-finished colors do not require repainting' : 'Warna tahan lama tanpa perlu pengecatan ulang'
+    },
+    {
+      id: 'f8',
+      icon: '/assets/img/icon/benefit 1 [Vectorized].png',
+      title: isEn.value ? 'Rust Resistant' : 'Tahan Karat',
+      description: isEn.value
+        ? 'Made from high quality materials'
+        : 'Memakai bahan yang berkualitas'
     }
   ])
 

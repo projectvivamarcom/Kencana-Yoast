@@ -93,7 +93,6 @@ useHead({
     <PintuIntroSection
       :standing-image="productData.illustrationImage"
       :standing-image-alt="isEn ? 'KENCANA Room Door Leaf Sample' : 'Sampel Daun Pintu Ruangan KENCANA'"
-      badge-text="KENCANA Architectural Door Series"
       :tagline="productData.secondaryTagline"
       :description="productData.tagline"
       :section-title="isEn ? 'Structural Excellence of KENCANA Room Doors' : 'Keunggulan Struktur Pintu Ruangan KENCANA'"
@@ -128,6 +127,7 @@ useHead({
           :metrics="keyMetrics"
           :swatches="colorSwatches"
           :initial-model-id="selectedModelId"
+          :characteristics="isEn ? 'Lightweight steel interior doors: natural wood grain aesthetic, termite-proof, zero expansion, precise & sturdy for a lifetime.' : 'Pintu ruangan baja ringan bermotif serat kayu alami: anti rayap, tidak memuai, presisi tinggi & kokoh seumur hidup.'"
           @select-model="selectModel"
           @open-technical-drawing="openTechnicalDrawing"
         />

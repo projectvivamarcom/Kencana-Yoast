@@ -2,8 +2,10 @@
 import { computed } from 'vue'
 import { ArrowDown } from 'lucide-vue-next'
 import { useI18n } from '~/composables/useI18n'
+import { useHeroScroll } from '~/composables/useHeroScroll'
 
 const { t, locale } = useI18n()
+useHeroScroll()
 
 interface Props {
   title?: string
@@ -35,9 +37,8 @@ const resolvedBg = computed(() => props.bgImage || DEFAULT_BG)
 
 <template>
   <header
-    class="relative w-full overflow-hidden flex flex-col justify-between
-           min-h-[260px] sm:min-h-[300px] md:min-h-[340px] lg:min-h-[380px] max-h-[420px]
-           pt-20 sm:pt-24 lg:pt-26 pb-8 sm:pb-10 lg:pb-12 bg-slate-900 animate-hero-down"
+    class="relative w-full h-[100dvh] min-h-[580px] overflow-hidden flex flex-col justify-between
+           pt-24 sm:pt-28 pb-6 sm:pb-8 bg-slate-900 animate-hero-down"
   >
     <!-- Background image, full cover -->
     <img
@@ -49,7 +50,7 @@ const resolvedBg = computed(() => props.bgImage || DEFAULT_BG)
     <!-- Figma overlay: #00000066 (40% black overlay) -->
     <div class="absolute inset-0 bg-[#00000066]" aria-hidden="true"></div>
 
-    <div class="relative z-10 w-full max-w-[1300px] mx-auto px-4 sm:px-8 lg:px-12 flex flex-col h-full justify-between animate-hero-content-down">
+    <div class="relative z-10 w-full max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-12 flex flex-col h-full justify-between animate-hero-content-down">
       <!-- Breadcrumb Pill Badge -->
       <div>
         <nav
@@ -78,14 +79,14 @@ const resolvedBg = computed(() => props.bgImage || DEFAULT_BG)
 
       <!-- Main Product Title (Centered in the hero) -->
       <div class="my-auto py-4 sm:py-6 text-center px-2">
-        <h1 class="text-2xl sm:text-4xl md:text-5xl lg:text-[52px] font-normal text-white tracking-normal leading-tight drop-shadow-sm break-words">
+        <h1 class="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-normal text-white tracking-normal leading-tight drop-shadow-sm break-words">
           {{ title }}
         </h1>
 
         <button
           v-if="showCta"
           type="button"
-          class="mt-4 sm:mt-5 px-5 py-2.5 rounded-full bg-[#D9B77A] text-[#1B1812] text-xs sm:text-sm font-semibold hover:bg-[#E5C68F] transition-colors duration-300 inline-flex items-center gap-2"
+          class="mt-6 px-6 py-3 rounded-full bg-[#D9B77A] text-[#1B1812] text-xs sm:text-sm font-semibold hover:bg-[#E5C68F] transition-colors duration-300 inline-flex items-center gap-2"
         >
           <span>{{ locale === 'en' ? 'View Variants' : 'Lihat Varian' }}</span>
           <ArrowDown :size="14" />

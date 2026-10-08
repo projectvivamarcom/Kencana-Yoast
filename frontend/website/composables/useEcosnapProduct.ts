@@ -77,49 +77,56 @@ export const useEcosnapProduct = () => {
     }
   ]
 
-  // Features converted from infographic images into responsive HTML cards with Lucide icons
+  // Features matching live site (Group-48096594-scaled.png)
   const features: RoofingFeatureItem[] = [
     {
       id: 'feat-1',
-      title: 'Sekrup Tersembunyi (Concealed Fixing)',
+      title: 'Tidak mengalami pelubangan( Boltless )',
       description:
-        'Sistem penguncian klip fixing snap tertutup rapi di balik sayap atap, menghilangkan deretan kepala baut terbuka untuk tampilan fasad dan atap yang mulus.',
-      iconName: 'EyeOff'
+        'Lembaran atap tidak mengalami pelubangan( Boltless ) sehingga memberikan penampilan yang indah dan 100% bebas bocor.',
+      icon: '/assets/img/icon/nut-bolt 1 [Vectorized].png'
     },
     {
       id: 'feat-2',
-      title: 'Mudah & Cepat Dipasang',
+      title: 'Profil pengunci',
       description:
-        'Lebar efektif 445 mm yang ramping dan ergonomis mempermudah mobilitas aplikator di atap, mempercepat pemasangan dan mengurangi risiko deformasi lembaran.',
-      iconName: 'Zap'
+        'Terdapat profil pengunci pada bibir overlapping yang mengunci rapat lembaran atap secara presisi.',
+      icon: '/assets/img/icon/Union.png'
     },
     {
       id: 'feat-3',
-      title: 'Proteksi Anti Bocor Maksimal',
+      title: 'Pengikat tersembunyi',
       description:
-        'Tanpa pelubangan baut pada bidang permukaan dan didukung alur sayap tumpangan interlocking ganda yang rapat menahan rembesan air hujan berkecepatan tinggi.',
-      iconName: 'Droplets'
+        'Sistem pengikat yang tersembunyi di bawah profil dan sistem penjepitan fixing strap yang kokoh.',
+      icon: '/assets/img/icon/no-vision 1.png'
     },
     {
       id: 'feat-4',
-      title: 'Baja High-Tensile G550',
+      title: 'Tahan bocor',
       description:
-        'Dibuat dari baja mutu tinggi bertegangan tarik minimum 550 MPa, memberikan kekakuan profil luar biasa terhadap beban hisap angin badai tropis.',
-      iconName: 'ShieldCheck'
+        'Memberikan ketahanan tinggi terhadap kebocoran air hujan deras dan rembesan tampias angin samping.',
+      icon: '/assets/img/icon/rain (1) 1.png'
     },
     {
       id: 'feat-5',
-      title: 'Estetika Arsitektur Modern',
+      title: 'Fasilitas Roll On Site (ROS)',
       description:
-        'Garis profil standing seam vertikal yang ramping dan tegas memberikan sentuhan modern kontemporer untuk hunian mewah, vila, resor, dan fasad komersial.',
-      iconName: 'Sparkles'
+        '>14 M dapat menggunakan fasilitas Roll On Site (ROS) langsung di lokasi proyek tanpa sambungan memanjang.',
+      icon: '/assets/img/icon/rolling 1.png'
     },
     {
       id: 'feat-6',
-      title: 'Multifungsi Atap & Fasad',
+      title: 'Menahan beban angin yang cukup kuat',
       description:
-        'Selain berfungsi sebagai penutup atap sudut landai yang kedap air, Ecosnap sangat populer diaplikasikan sebagai wall cladding eksterior bangunan modern.',
-      iconName: 'Layers'
+        'Sistem fixing strap menahan lembaran atap secara menyeluruh, teruji aman terhadap beban hisap angin badai.',
+      icon: '/assets/img/icon/shield (6) 1.png'
+    },
+    {
+      id: 'feat-7',
+      title: 'Mengurangi biaya perawatan atap',
+      description:
+        'Bebas dari risiko sekrup luar yang berkarat, menghemat biaya perbaikan dan pemeliharaan atap jangka panjang.',
+      icon: '/assets/img/icon/money 1.png'
     }
   ]
 

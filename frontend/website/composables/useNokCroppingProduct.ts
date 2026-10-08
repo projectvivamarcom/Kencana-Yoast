@@ -80,45 +80,45 @@ export const useNokCroppingProduct = () => {
   const features: RoofingFeatureItem[] = [
     {
       id: 'feat-1',
-      title: 'Pencegah Bocor di Puncak Bubungan',
+      title: 'Material berkualitas tinggi',
       description:
-        'Menutup celah pertemuan kedua bidang atap di titik puncak secara rapat, mencegah masuknya air hujan, rembesan embun, dan debu.',
-      iconName: 'ShieldCheck'
+        'Terbuat dari baja ringan Bj. LAS G550 dengan kekuatan tarik minimal 550 MPa, memberikan daya tahan ekstra terhadap beban dan benturan.',
+      iconName: 'coil (1) 1.png'
     },
     {
       id: 'feat-2',
-      title: 'Desain Profil Cropping Presisi',
+      title: 'Ringan & Mudah Dipasang',
       description:
-        'Lekukan cropping dipotong dan dibentuk dengan mesin roll-forming canggih sehingga rapi dan pas terpasang pada profil atap Kencana.',
-      iconName: 'Layers'
+        'Bobot yang ringan memudahkan pemasangan serta mengurangi beban pada struktur rangka atap.',
+      iconName: 'fabric 1.png'
     },
     {
       id: 'feat-3',
-      title: 'Material Zinium SNI 4096:2007',
+      title: 'Presisi & Hasil Rapi',
       description:
-        'Standar resmi SNI dengan lapisan pelindung paduan aluminium-seng AZ100 memberikan ketahanan karat puluhan tahun.',
-      iconName: 'Sparkles'
+        'Diproduksi dengan teknologi modern untuk hasil yang presisi, rapi',
+      iconName: 'setting 1.png'
     },
     {
       id: 'feat-4',
-      title: 'Panjang Efisien Hingga 6 Meter',
+      title: 'Tahan Cuaca Ekstrem',
       description:
-        'Dengan panjang standar 6 meter, kebutuhan sambungan (overlapping) berkurang drastis sehingga memperkecil risiko kebocoran sambungan.',
-      iconName: 'Droplets'
+        'Dirancang untuk menghadapi panas terik, hujan deras, dan kelembapan tinggi tanpa mengurangi kualitas dan daya tahannya.',
+      iconName: 'weather-warning 1.png'
     },
     {
       id: 'feat-5',
-      title: 'Tahan Terpaan Angin Kencang',
+      title: 'Tampilan Estetik',
       description:
-        'Kekakuan profil dan pengikatan sekrup berkaret EPDM memastikan bubungan nok kokoh menempel pada rangka dan tidak mudah terlepas saat badai.',
-      iconName: 'ShieldAlert'
+        'Menambah kesan elegan pada atap rumah Anda',
+      iconName: 'star 1.png'
     },
     {
       id: 'feat-6',
-      title: 'Pilihan Warna Selaras dengan Atap',
+      title: 'Tahan karat',
       description:
-        'Tersedia dalam spektrum warna Zinium Color Coated yang serasi dengan warna lembaran atap bangunan Anda.',
-      iconName: 'Sparkles'
+        'Dilengkapi dengan pelapis aluminium seng yang melindungi dari korosi.',
+      iconName: 'benefit 1 [Vectorized].png'
     }
   ]
 

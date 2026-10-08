@@ -186,7 +186,7 @@ onMounted(() => {
   <div class="w-full space-y-12 sm:space-y-16">
     <!-- 1. SPESIFIKASI PARA - PARA SECTION (Matching Container ff6a4d3) -->
     <section id="Spesifikasi" class="w-full py-8 sm:py-12 scroll-mt-28">
-      <div class="max-w-[1246px] mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+      <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-12 space-y-8">
         <!-- Section Header matching live site -->
         <div class="text-center">
           <h2 class="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
@@ -330,7 +330,7 @@ onMounted(() => {
 
     <!-- 2. FITUR & KEUNGGULAN SECTION (Matching Container ecd421e) -->
     <section id="Fitur&Keunggulan" class="w-full py-8 sm:py-12 scroll-mt-28 border-t border-slate-100">
-      <div class="max-w-[1246px] mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+      <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-12 space-y-8">
         <div class="text-center">
           <h2 class="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
             Fitur &amp; Keunggulan

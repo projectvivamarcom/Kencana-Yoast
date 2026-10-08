@@ -101,45 +101,38 @@ export const useUpvcProduct = () => {
   const features: RoofingFeatureItem[] = [
     {
       id: 'feat-1',
-      title: 'Meredam Panas Maksimal',
+      title: 'Mudah dipasang',
       description:
-        'Konstruksi dinding ganda berongga menahan konduksi panas matahari sehingga ruangan di bawahnya tetap dingin dan sejuk alami.',
-      iconName: 'ShieldCheck'
+        'Mudah dipasangan dan ramah lingkungan',
+      iconName: 'setting 1.png'
     },
     {
       id: 'feat-2',
-      title: 'Tidak Berisik Saat Hujan',
+      title: 'Sejuk dan tahan terhadap sinar matahari',
       description:
-        'Meredam kebisingan suara hantaman air hujan deras hingga 20 dB, menciptakan suasana hunian atau ruang kerja yang tenang dan nyaman.',
-      iconName: 'VolumeX'
+        'Meredam panas sinar matahari menjaga ruangan tetap sejuk',
+      iconName: 'cool 1.png'
     },
     {
       id: 'feat-3',
-      title: '100% Bebas Karat & Anti Asam',
+      title: 'Tahan terhadap kebocoran',
       description:
-        'Kebal dari zat asam kimia, amonia peternakan, serta udara garam pesisir pantai tanpa risiko pelapukan atau korosi.',
-      iconName: 'Droplets'
+        'Memberikan ketahanan tinggi terhadap kebocoran air hujan',
+      iconName: 'rain (1) 1.png'
     },
     {
       id: 'feat-4',
-      title: 'UV Protection & Stabilizer',
+      title: 'Daya tampung curah hujan tinggi',
       description:
-        'Mengandung formula UV stabilizer premium penangkal radiasi ultraviolet agar lembaran tidak mudah rapuh, pecah, atau berubah warna.',
-      iconName: 'Sun'
+        'Kapasitas aliran air maksimal untuk curah hujan tinggi',
+      iconName: 'rain (3) 1.png'
     },
     {
       id: 'feat-5',
-      title: 'Tahan Api (Self-Extinguishing)',
+      title: 'Tahan Karat',
       description:
-        'Material uPVC tidak menyebarkan nyala api dan akan padam dengan sendirinya saat sumber api dijauhkan.',
-      iconName: 'Flame'
-    },
-    {
-      id: 'feat-6',
-      title: 'Kuat Menahan Beban Lentur',
-      description:
-        'Ketebalan total 10 mm dengan rusuk penguat internal yang padat mampu menahan beban tumpu hingga ratusan kilogram.',
-      iconName: 'Sparkles'
+        'Memakai bahan yang berkualitas',
+      iconName: 'benefit 1 [Vectorized].png'
     }
   ]
 

@@ -125,59 +125,45 @@ export const useFuringProduct = () => {
   const features: RoofingFeatureItem[] = [
     {
       id: 'feat-1',
-      title: 'Panjang Sesuai Pesanan',
-      description:
-        'Dapat dipesan dengan panjang custom sesuai kebutuhan bentang ruangan untuk meminimalkan sisa potongan terbuang.',
-      iconName: 'Ruler'
+      title: 'Panjang sesuai pesanan',
+      description: 'Panjang pesanan untuk furing bisa custom (sesuai kebutuhan dilapangan)',
+      iconName: 'width 1.png'
     },
     {
       id: 'feat-2',
-      title: 'Efisiensi Biaya & Waktu',
-      description:
-        'Sistem suspensi modular memangkas durasi perakitan hingga 40% dan menghemat biaya tenaga kerja di proyek.',
-      iconName: 'Coins'
+      title: 'Efisiensi biaya dan waktu',
+      description: 'Furing plafon metal dapat mengurangi biaya dan waktu pembangunan.',
+      iconName: 'money 1.png'
     },
     {
       id: 'feat-3',
-      title: 'Fleksibilitas Desain',
-      description:
-        'Sangat mudah disesuaikan untuk drop ceiling, up ceiling, plafon bertingkat, maupun bidang plafon miring.',
-      iconName: 'Sparkles'
+      title: 'Fleksibilitas desain',
+      description: 'Furing plafon metal dapat dibongkar pasang dengan sistem knock down.',
+      iconName: 'setting 1.png'
     },
     {
       id: 'feat-4',
-      title: 'Pemasangan Mudah & Cepat',
-      description:
-        'Komponen hanger plafon langsung mengunci batang furing tanpa perlu proses pengelasan atau pembautan rumit.',
-      iconName: 'Wrench'
+      title: 'Pemasangan mudah',
+      description: 'Furing plafon metal memiliki sistem pemasangan yang sederhana dan efisien.',
+      iconName: 'practice 1.png'
     },
     {
       id: 'feat-5',
-      title: 'Ringan Namun Sangat Kuat',
-      description:
-        'Baja mutu tinggi G550 menghasilkan struktur penggantung yang berbobot enteng tetapi berkekuatan tumpu tinggi.',
-      iconName: 'Maximize2'
+      title: 'Ringan namun kuat',
+      description: 'Furing plafon metal memiliki kekuatan dan kekakuan yang dibutuhkan untuk menopang beban berat.',
+      iconName: 'fabric 1.png'
     },
     {
       id: 'feat-6',
-      title: 'Anti Rayap & Karat',
-      description:
-        'Lapisan Zinium mencegah timbulnya karat dan material baja 100% tahan dari serangga perusak kayu.',
-      iconName: 'CheckCircle2'
+      title: 'Anti Rayap',
+      description: 'Furing plafon metal tidak rentan terhadap serangan rayap.',
+      iconName: 'bug_690870 1 [Vectorized].png'
     },
     {
       id: 'feat-7',
-      title: 'Kerapian Bidang Datar',
-      description:
-        'Pengaturan elevasi dengan memutar mur T-Rod memudahkan penyesuaian level sehingga permukaan plafon rata sempurna.',
-      iconName: 'Layers'
-    },
-    {
-      id: 'feat-8',
-      title: 'Presisi Sambungan Modular',
-      description:
-        'Setiap komponen klip diproduksi presisi tinggi untuk cengkeraman kuat yang tidak goyang atau berderik.',
-      iconName: 'Award'
+      title: 'Tahan Karat',
+      description: 'Furing plafon metal terbuat dari galvalume metal yang tahan terhadap korosi dan karat.',
+      iconName: 'benefit 1 [Vectorized].png'
     }
   ]
 

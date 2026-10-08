@@ -77,49 +77,56 @@ export const useGentengCakraProduct = () => {
     }
   ]
 
-  // Features list
+  // Features matching live site (Group-48096725-scaled.png)
   const features: RoofingFeatureItem[] = [
     {
       id: 'feat-1',
-      title: 'Profil Gelombang Rapat & Ekstra Kuat',
+      title: 'Daya tampung air lebih besar',
       description:
-        'Kerapatan gelombang lengkung simetris memberikan daya dukung beban mekanis yang kokoh sekaligus mempercantik mahkota atap hunian modern.',
-      iconName: 'Layers'
+        'Aliran pembuangan limpasan air hujan lebih optimal mencegah genangan dan luapan.',
+      icon: '/assets/img/icon/rain (3) 1.png'
     },
     {
       id: 'feat-2',
-      title: 'Lapisan Pasir Alami Peredam Suara & Panas',
+      title: 'Pemasangan lebih praktis & cepat',
       description:
-        'Varian finishing taburan pasir batu alam efektif mereduksi suara gemuruh rintik air hujan dan meredam pantulan radiasi panas matahari.',
-      iconName: 'Droplets'
+        'Bobot yang lebih ringan memudahkan pemasangan',
+      icon: '/assets/img/icon/practice 1.png'
     },
     {
       id: 'feat-3',
-      title: 'Bobot Ringan 1/10 Genteng Beton',
+      title: 'Tahan bocor',
       description:
-        'Mengurangi beban mati struktur penopang bangunan secara drastis, sangat aman bagi wilayah rawan gempa dan tanah gambut.',
-      iconName: 'Feather'
+        'Memberikan ketahanan tinggi terhadap kebocoran',
+      icon: '/assets/img/icon/rain (1) 1.png'
     },
     {
       id: 'feat-4',
-      title: 'Baja Berkualitas Zinium SNI 4096',
+      title: 'Jarak dan panjuang sesuai pesanan',
       description:
-        'Diproduksi dari baja lapis paduan aluminium-seng berdaya tahan karat puluhan tahun dengan standar jaminan mutu bersertifikasi SNI.',
-      iconName: 'ShieldCheck'
+        'Jarak dan panjang dapat disesuaikan dengan kebutuhan rangka atap',
+      icon: '/assets/img/icon/width 1.png'
     },
     {
       id: 'feat-5',
-      title: 'Sistem Kunci Overlap Anti-Bocor',
+      title: 'Tahan Karat',
       description:
-        'Alur kapiler pada sayap samping memutus gaya hisap air hujan, menjaga loteng rumah selalu kering dan bebas bocor sepanjang musim.',
-      iconName: 'ShieldAlert'
+        'Material galvalum bahan yang dikenal memiliki daya tahan terhadap karat dan korosi',
+      icon: '/assets/img/icon/benefit 1 [Vectorized].png'
     },
     {
       id: 'feat-6',
-      title: 'Pilihan Warna Elegan & Tahan Pudar',
+      title: 'Bahan yang ringan',
       description:
-        'Tersedia dalam spektrum warna atap favorit Indonesia seperti Merah Merapi, Biru Bromo, Hijau Borneo, hingga Hitam Rumbai yang tahan lumut.',
-      iconName: 'Sparkles'
+        'Bobot ekstra ringan mengurangi beban mati struktur rangka bangunan.',
+      icon: '/assets/img/icon/fabric 1.png'
+    },
+    {
+      id: 'feat-7',
+      title: 'Beragam pilihan warna',
+      description:
+        'Tersedia beragam pilihan warna elegan yang selaras dengan konsep hunian.',
+      icon: '/assets/img/icon/art 1.png'
     }
   ]
 

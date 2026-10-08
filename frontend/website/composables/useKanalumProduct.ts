@@ -84,45 +84,51 @@ export const useKanalumProduct = () => {
   const features: RoofingFeatureItem[] = [
     {
       id: 'feat-1',
-      title: 'Siap Pasang Tanpa Pengecatan',
-      description:
-        'Lapisan Aluminium-Seng melindungi profil seutuhnya dari korosi sejak hari pertama tanpa perlu pelapisan primer meni.',
-      iconName: 'Sparkles'
+      title: 'Ketebalan dan AZ Pasti terjamin',
+      description: 'Sesuai UU SNI NO. 8399 2017',
+      iconName: 'thickness 1 [Vectorized].png'
     },
     {
       id: 'feat-2',
-      title: 'Tahan Korosi Ekstrem',
-      description:
-        'Ideal untuk wilayah pergudangan berkelembapan tinggi, kawasan industri, dan iklim tropis terbuka.',
-      iconName: 'ShieldCheck'
+      title: 'Material G.550 (Tensile Strength)',
+      description: 'Sudah memiliki SNI BjLAS 4096:2007/2019',
+      iconName: 'courage 1 [Vectorized].png'
     },
     {
       id: 'feat-3',
-      title: 'Terdapat Lubang Support (Trekstang)',
-      description:
-        'Lubang sag rod siap pakai mempercepat penyetelan kelurusan gording atap bentang lebar.',
-      iconName: 'CheckCircle2'
+      title: 'Profil memiliki rusuk pengaku',
+      description: 'Sehingga kekuatan produk lebih kuat dan kokoh',
+      iconName: 'silhouette 1 [Vectorized].png'
     },
     {
       id: 'feat-4',
-      title: 'Profil Tebal & Kaku (Hingga 2.25 mm)',
-      description:
-        'Mampu menahan momen lentur dan beban atap penutup gelombang bentang panjang secara stabil.',
-      iconName: 'Activity'
+      title: 'Produk sudah mendapatkan rekomendasi HAKI',
+      description: 'Desain profil inovatif yang resmi bersertifikat HAKI',
+      iconName: 'certificate 1.png'
     },
     {
       id: 'feat-5',
-      title: 'Hemat Waktu & Tenaga Kerja',
-      description:
-        'Memangkas durasi fabrikasi di lokasi proyek hingga 30% berkat eliminasi proses pengecatan konvensional.',
-      iconName: 'Layers'
+      title: 'Memiliki software MaxiCAD',
+      description: 'Untuk perhitungan struktur rangka dan beban',
+      iconName: 'software 1.png'
     },
     {
       id: 'feat-6',
-      title: 'Dimensi Akurat Standar Pabrik',
-      description:
-        'Diproduksi dengan mesin roll forming canggih berpresisi tinggi untuk kemudahan sambungan portal baja.',
-      iconName: 'Award'
+      title: 'Memiliki uji kekuatan tarik (Lab)',
+      description: 'Teruji laboratorium independen untuk memastikan kekuatan tarik maksimal',
+      iconName: 'test-tubes 1 [Vectorized].png'
+    },
+    {
+      id: 'feat-7',
+      title: 'Spangle/bunga baja nampak jelas',
+      description: 'Kristalisasi spangle baja nampak jelas menandakan mutu lapisan optimal',
+      iconName: 'pattern-2 1 [Vectorized].png'
+    },
+    {
+      id: 'feat-8',
+      title: 'Tahan Karat',
+      description: 'Material galvalum bahan yang dikenal memiliki daya tahan terhadap karat dan korosi',
+      iconName: 'benefit 1 [Vectorized].png'
     }
   ]
 

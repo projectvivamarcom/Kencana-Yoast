@@ -137,46 +137,39 @@ export const useBautProduct = () => {
 
   const features = computed<BautFeature[]>(() => [
     {
-      title: isEn.value ? 'Fast & Sharp Drill Point' : 'Mata Bor Cepat & Tajam',
+      title: isEn.value ? 'Jointing' : 'Penyambungan',
       description: isEn.value
-        ? 'Sharp self-drilling tip pierces steel plates in seconds without needing pre-drilled pilot holes.'
-        : 'Ujung drill point tajam mampu menembus pelat baja ringan dalam hitungan detik tanpa perlu pembuatan lubang awal (pre-drilling).',
-      icon: 'Zap'
+        ? 'Facilitates fast, secure jointing without pre-drilling'
+        : 'Memudahkan dalam penyambungan',
+      icon: '/assets/img/icon/link 1.png'
     },
     {
-      title: isEn.value ? 'Maximum Grip Threading' : 'Ulir Cengkeram Maksimal',
+      title: isEn.value ? 'Easy to Install' : 'Mudah dipasang',
       description: isEn.value
-        ? 'Precision thread geometry locks steel profiles firmly without stripping, loosening, or tearing the sheet.'
-        : 'Geometri ulir presisi mengunci erat pelat profil baja ringan tanpa membuat material menjadi longgar, dol, ataupun sobek.',
-      icon: 'Layers'
+        ? 'Fast driving with high torque retention and no slippage'
+        : 'Memudahkan dalam proses pemasangan',
+      icon: '/assets/img/icon/setting 1.png'
     },
     {
-      title: isEn.value ? 'Extra Anti-Corrosion Protection' : 'Perlindungan Anti Karat Ekstra',
+      title: isEn.value ? 'Material Protection' : 'Plastik Tidak rusak',
       description: isEn.value
-        ? 'High-grade Ruspert / Zinc protective coating prevents bimetallic galvanic corrosion between fasteners and Zinium frames.'
-        : 'Lapisan pelindung Ruspert / Zinc bermutu tinggi mencegah korosi bimetalik antara baut pengikat dan rangka Zinium.',
-      icon: 'ShieldCheck'
+        ? 'Specialized fastener profile protects substrate and sheets from tearing'
+        : 'Plastik UV tidak berlubang/rusak apabila menggunakan Spring clip-Penjepit Plastik UV',
+      icon: '/assets/img/icon/textile 1.png'
     },
     {
-      title: isEn.value ? 'Precision Non-Slip Head' : 'Kepala Baut Presisi & Anti Selip',
+      title: isEn.value ? 'More Practical & Durable' : 'Lebih praktis dan tahan lama',
       description: isEn.value
-        ? 'Precision hex and socket dimensions minimize slipping when driven with high-speed cordless drills.'
-        : 'Dimensi kepala hex dan socket presisi tinggi meminimalkan risiko selip saat dikencangkan menggunakan cordless drill berkecepatan tinggi.',
-      icon: 'Crosshair'
+        ? 'Long-term tightening power with reusable fastening durability'
+        : 'Lebih praktis dan tahan lama',
+      icon: '/assets/img/icon/practice 1.png'
     },
     {
-      title: isEn.value ? 'High Shear & Tensile Strength' : 'Kekuatan Geser & Tarik Tinggi',
+      title: isEn.value ? 'Rust Resistant & Long-Lasting' : 'Anti karat dan tahan lama',
       description: isEn.value
-        ? 'Manufactured through specialized heat treatment processes ensuring optimal elasticity and seismic/wind resistance.'
-        : 'Diproduksi melalui proses heat treatment khusus sehingga memiliki elastisitas dan ketahanan beban gempa maupun angin kencang.',
-      icon: 'Activity'
-    },
-    {
-      title: isEn.value ? 'Compatible Driver Accessories' : 'Aksesori Driver Kompatibel',
-      description: isEn.value
-        ? 'Matching 8mm magnetic hex nut setters are available to accelerate on-site installation speed and accuracy.'
-        : 'Tersedia mata obeng magnetik Hex Nut Setter 8mm yang pas untuk meningkatkan produktivitas pemasangan di lokasi proyek.',
-      icon: 'Wrench'
+        ? 'High quality coated material for corrosion resistance'
+        : 'Memakai bahan yang berkualitas',
+      icon: '/assets/img/icon/benefit 1 [Vectorized].png'
     }
   ])
 

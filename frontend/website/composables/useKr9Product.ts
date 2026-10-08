@@ -77,48 +77,49 @@ export const useKr9Product = () => {
   ]
 
   // Features converted into pure HTML cards with Lucide icons
+  // Features matching live site (Group-48096688-1-scaled.png)
   const features: RoofingFeatureItem[] = [
     {
       id: 'feat-1',
-      title: '9 Gelombang Rapat Simetris',
+      title: 'Sesuai untuk bentangan lebar',
       description:
-        'Kerapatan 9 gelombang meningkatkan kekakuan struktural lembaran dan menyalurkan air hujan secara terarah ke talang pembuangan.',
-      iconName: 'Layers'
+        'Sesuai untuk bangunan dengan bentangan lebar dan landai (sudut kecil)',
+      icon: '/assets/img/icon/warehouse 1.png'
     },
     {
       id: 'feat-2',
-      title: 'Alur Pengaman Anti-Bocor',
+      title: 'Tahan bocor',
       description:
-        'Dilengkapi alur pengaman ganda pada sayap tumpangan samping untuk mencegah kebocoran akibat rembesan kapilaritas angin.',
-      iconName: 'Droplets'
+        'Memberikan ketahanan tinggi terhadap kebocoran',
+      icon: '/assets/img/icon/rain (1) 1.png'
     },
     {
       id: 'feat-3',
-      title: 'Baja High-Tensile G550',
+      title: 'Tahan Karat',
       description:
-        'Terbuat dari baja mutu tinggi berkekuatan tarik leleh minimum 550 MPa yang kokoh menahan beban hisap angin badai.',
-      iconName: 'ShieldCheck'
+        'Memakai bahan yang berkualitas',
+      icon: '/assets/img/icon/benefit 1 [Vectorized].png'
     },
     {
       id: 'feat-4',
-      title: 'Daya Tahan Angin & Gempa',
+      title: 'Ukuran sesuai permintaan',
       description:
-        'Geometri gelombang yang seimbang memberikan daya cengkeram merata pada sekrup gording serta struktur atap yang ringan.',
-      iconName: 'Wind'
+        'Jarak dan panjang sesuai pesanan',
+      icon: '/assets/img/icon/width 1.png'
     },
     {
       id: 'feat-5',
-      title: 'Ekonomis & Efisien Pemasangan',
+      title: 'Fasilitas Roll On Site (ROS)',
       description:
-        'Dimensi modular yang praktis mempermudah mobilitas aplikator di atap dan mempercepat durasi penyelesaian proyek konstruksi.',
-      iconName: 'Coins'
+        '>14 M dapat menggunakan ROS',
+      icon: '/assets/img/icon/rolling 1.png'
     },
     {
       id: 'feat-6',
-      title: 'Ketahanan Karat Zinium Tropis',
+      title: 'Daya tampung air lebih besar',
       description:
-        'Paduan 55% Aluminium, 43.5% Seng, dan 1.5% Silikon memberikan perlindungan korosi superior terhadap asam air hujan Indonesia.',
-      iconName: 'Sparkles'
+        'Aliran pembuangan limpasan air hujan lebih optimal',
+      icon: '/assets/img/icon/rain (3) 1.png'
     }
   ]
 

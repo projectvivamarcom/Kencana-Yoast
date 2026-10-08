@@ -123,59 +123,40 @@ export const useKf620Product = () => {
   const features: RoofingFeatureItem[] = [
     {
       id: 'feat-1',
-      title: 'Motif Sirip Pengaku Connector',
+      title: 'Motif sirip pengaku sebagai connector',
       description:
-        'Memberikan gigitan mekanis pada beton jauh lebih kuat dibanding produk lain, mencegah slip dan pergeseran pelat cor.',
-      iconName: 'Layers'
+        'Dapat memberikan pegangan (gigitan) pada beton jauh lebih kuat dibandingkan produk lainnya apabila sudah di cor. Dapat mencegah adanya getaran atau pergeseran beton',
+      iconName: 'right 1.png'
     },
     {
       id: 'feat-2',
-      title: 'Menahan Luberan Air Beton Cor',
-      description:
-        'Kerapian lekukan profil menahan semen beton tidak bocor ke bawah sehingga hasil pengeringan beton padat sempurna.',
-      iconName: 'ShieldCheck'
+      title: 'Menahan luberan air beton cor',
+      description: 'menghasilkan beton lebih rapi dan sempurna',
+      iconName: 'concrete 1.png'
     },
     {
       id: 'feat-3',
-      title: 'Hemat Beton hingga 18.31%',
-      description:
-        'Lembah gelombang yang diperhitungkan secara presisi memangkas volume cor beton yang terbuang sia-sia.',
-      iconName: 'Coins'
+      title: 'Hemat beton hingga 18.31%',
+      description: 'Mengurangi kubikasi cor beton secara signifikan',
+      iconName: 'money-2 1 [Vectorized].png'
     },
     {
       id: 'feat-4',
-      title: 'Zero Waste Bekisting & Irit Perancah',
-      description:
-        'Berfungsi sebagai bekisting permanen tanpa perlu banyak tiang penyangga kayu sehingga area bawah tetap bersih.',
-      iconName: 'Building2'
+      title: 'Zero Waste Bekisting dan Irit Perancah',
+      description: 'Mengurangi kebutuhan kayu bekisting dan tiang perancah',
+      iconName: 'house (1) 1.png'
     },
     {
       id: 'feat-5',
-      title: 'Sistem Sambungan Anti Rembes',
-      description:
-        'Interlocking sambungan tepi antar lembar sangat rapat sehingga air semen tidak merembes saat proses pengecoran.',
-      iconName: 'CheckCircle2'
+      title: 'Sistem sambungan anti rembes ketika pengecoran beton',
+      description: 'Mencegah kebocoran pasta semen saat proses pengecoran',
+      iconName: 'leaking 1.png'
     },
     {
       id: 'feat-6',
-      title: 'Tahan Korosi Lapisan Zinium',
-      description:
-        'Perlindungan paduan aluminium-seng menjamin ketahanan karat jangka panjang di bawah lantai yang tertutup.',
-      iconName: 'Award'
-    },
-    {
-      id: 'feat-7',
-      title: 'Profil Kuat Bentang Lebar',
-      description:
-        'Tinggi gelombang 54 mm memberikan momen inersia tinggi yang andal untuk jarak bentang balok yang lebih panjang.',
-      iconName: 'Maximize2'
-    },
-    {
-      id: 'feat-8',
-      title: 'Lulus Uji Pembebanan Struktur SNI',
-      description:
-        'Telah melalui pengujian lentur struktural resmi laboratorium teknik sipil dengan kapasitas beban sesuai standar.',
-      iconName: 'FileCheck'
+      title: 'Tahan korosi karena dilapisi dengan bahan zinc',
+      description: 'Perlindungan maksimal dari lapisan zinc berkualitas',
+      iconName: 'benefit 1 [Vectorized].png'
     }
   ]
 

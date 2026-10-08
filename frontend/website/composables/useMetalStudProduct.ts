@@ -127,59 +127,51 @@ export const useMetalStudProduct = () => {
   const features: RoofingFeatureItem[] = [
     {
       id: 'feat-1',
-      title: 'Ringan dan Praktis',
-      description:
-        'Bobot ringan memudahkan distribusi vertikal material di lokasi proyek bertingkat serta mempercepat kecepatan pemasangan dinding partisi.',
-      iconName: 'CheckCircle2'
+      title: 'Ringan dan praktis',
+      description: 'Bobot ringan mempermudah pemasangan partisi',
+      iconName: 'practice 1.png'
     },
     {
       id: 'feat-2',
-      title: 'Tahan Api',
-      description:
-        'Material baja lapis tahan api (non-combustible) yang tidak merambatkan lidah api, meningkatkan standar keselamatan gedung modern.',
-      iconName: 'ShieldCheck'
+      title: 'Tahan api',
+      description: 'Material baja tahan rambatan api non-combustible',
+      iconName: 'fire-prevention 1.png'
     },
     {
       id: 'feat-3',
-      title: 'Tanpa Pengecatan Ulang',
-      description:
-        'Lapisan Zinium melindungi permukaan baja dari karat secara permanen tanpa perlu biaya pelapisan cat anti-karat tambahan.',
-      iconName: 'Sparkles'
+      title: 'Tanpa pengecetan ulang',
+      description: 'Finishing lapisan galvalum tidak perlu dicat ulang',
+      iconName: 'paint 1.png'
     },
     {
       id: 'feat-4',
-      title: 'Pemasangan Mudah',
-      description:
-        'Sistem perakitan interlocking mudah diselipkan ke dalam track U Runner Kencana dan disekrup dengan cepat menggunakan SDS Wafer.',
-      iconName: 'Wrench'
+      title: 'Pemasangan mudah',
+      description: 'Sistem interlocking presisi mempercepat pengerjaan dinding partisi',
+      iconName: 'setting 1.png'
     },
     {
       id: 'feat-5',
-      title: 'Kaku & Rigid',
-      description:
-        'Dilengkapi rusuk lekukan pengaku struktural emboss longitudinal sehingga dinding sekat kokoh tegak lurus dan tidak meliuk.',
-      iconName: 'Maximize2'
+      title: 'Kaku & rigid',
+      description: 'Profil berpenampang kaku menjaga dinding partisi tetap tegak lurus',
+      iconName: 'collapse 1.png'
     },
     {
       id: 'feat-6',
-      title: 'Anti Rayap',
-      description:
-        'Bahan baja 100% kebal terhadap ancaman rayap, jamur, serta pembusukan akibat kelembaban interior ruangan ber-AC.',
-      iconName: 'Shield'
+      title: 'Anti rayap',
+      description: 'Tahan serangan hama rayap seumur hidup',
+      iconName: 'bug_690870 1 [Vectorized].png'
     },
     {
       id: 'feat-7',
-      title: 'Spangle/Bunga Baja Nampak Jelas',
-      description:
-        'Kristal spangle Zinium yang berkilau rapat menandakan ketebalan lapisan aluminium seng merata sempurna di seluruh permukaan.',
-      iconName: 'Award'
+      title: 'Spangle/bunga baja nampak jelas',
+      description: 'Kristalisasi spangle baja nampak jelas menandakan mutu lapisan optimal',
+      iconName: 'pattern-2 1 [Vectorized].png'
     },
     {
       id: 'feat-8',
-      title: 'Tahan Karat',
-      description:
-        'Formula paduan 55% Aluminium dan 43.5% Seng memberikan ketahanan korosi hingga berkali-kali lipat dibanding galvanis biasa.',
-      iconName: 'Scale'
+      title: 'Tahan karat',
+      description: 'Lapisan Zinc-Aluminium memberikan proteksi maksimal dari karat',
+      iconName: 'benefit 1 [Vectorized].png'
     }
   ]
 

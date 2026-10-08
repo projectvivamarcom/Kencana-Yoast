@@ -76,49 +76,42 @@ export const useGelombangBulatProduct = () => {
     }
   ]
 
-  // Features converted from infographic into pure HTML cards with Lucide icons
+  // Features matching live site (Group-48096719-scaled.png)
   const features: RoofingFeatureItem[] = [
     {
       id: 'feat-1',
-      title: 'Bentuk Bulat Timeless & Luwes',
+      title: 'Desain atap gelombang',
       description:
-        'Garis lengkung halus memberikan kesan arsitektural dinamis, tidak kaku, dan serasi untuk beragam gaya bangunan klasik maupun modern.',
-      iconName: 'Waves'
+        'Memiliki design gelombang yang elegan dan terkesan halus',
+      icon: '/assets/img/icon/water-waves 1 [Vectorized].png'
     },
     {
       id: 'feat-2',
-      title: 'Pembuangan Air Efisien',
+      title: 'Sistem tumpangan',
       description:
-        'Radius dasar gelombang bulat mempercepat laju curahan air hujan ke talang tanpa ada sudut tajam penahan endapan lumut dan debu.',
-      iconName: 'Droplets'
+        'Sistem tumpangan (overlapping yang saling mengunci sempurna dengan sudut tertutup',
+      icon: '/assets/img/icon/Union-1.png'
     },
     {
       id: 'feat-3',
-      title: 'Distribusi Beban Seimbang',
+      title: 'Pemasangan mudah',
       description:
-        'Geometri kurva melingkar menyerap tegangan mekanis dan beban lentur secara merata di seluruh penampang atap.',
-      iconName: 'Shield'
+        'Pemasangan cepat, mudah dan efisien',
+      icon: '/assets/img/icon/setting 1.png'
     },
     {
       id: 'feat-4',
-      title: 'Self-Cleaning Saat Hujan',
+      title: 'Tahan karat',
       description:
-        'Permukaan melengkung mulus memungkinkan kotoran dan debu tersapu bersih secara alami setiap kali air hujan turun.',
-      iconName: 'Sparkles'
+        'Memakai bahan yang berkualitas yang tidak mudah berkarat',
+      icon: '/assets/img/icon/benefit 1 [Vectorized].png'
     },
     {
       id: 'feat-5',
-      title: 'Baja High-Tensile Zinium',
+      title: 'Menahan beban angin yang cukup kuat',
       description:
-        'Paduan 55% Aluminium dan seng berstandar SNI memberikan perlindungan korosi jangka panjang pada iklim tropis lembap.',
-      iconName: 'ShieldCheck'
-    },
-    {
-      id: 'feat-6',
-      title: 'Overlapping Samping Fleksibel',
-      description:
-        'Dapat ditumpuk 1.5 hingga 2 gelombang untuk menjamin kekedapan air pada berbagai sudut kemiringan atap.',
-      iconName: 'Settings2'
+        'Teruji aman terhadap beban hisap angin badai dan kondisi cuaca ekstrem.',
+      icon: '/assets/img/icon/shield (6) 1.png'
     }
   ]
 

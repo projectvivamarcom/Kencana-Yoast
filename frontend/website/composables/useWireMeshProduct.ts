@@ -135,58 +135,32 @@ export const useWireMeshProduct = () => {
     {
       id: 'feat-1',
       title: 'Penyambungan',
-      description:
-        'Memudahkan dalam proses penyambungan dan penataan tulangan antar lembaran pada pelat lantai beton.',
-      iconName: 'Link2'
+      description: 'Memudahkan dalam penyambungan',
+      iconName: 'link 1.png'
     },
     {
       id: 'feat-2',
-      title: 'Mudah Dipasang',
-      description:
-        'Praktis dan cepat digelar di atas floordeck atau bekisting tanpa perlu merangkai tulangan secara manual.',
-      iconName: 'CheckCircle2'
+      title: 'Mudah dipasang',
+      description: 'Memudahkan dalam proses pemasangan',
+      iconName: 'setting 1.png'
     },
     {
       id: 'feat-3',
-      title: 'Lebih Praktis dan Tahan Lama',
-      description:
-        'Menghemat waktu pengerjaan proyek dan memberikan daya tahan struktural jangka panjang yang andal.',
-      iconName: 'Clock'
+      title: 'Plastik Tidak rusak',
+      description: 'Plastik UV tidak berlubang/rusak apabila menggunakan Spring clip-Penjepit Plastik UV',
+      iconName: 'textile 1.png'
     },
     {
       id: 'feat-4',
-      title: 'Anti Karat dan Tahan Lama',
-      description:
-        'Memakai bahan baku berkualitas tinggi standar SNI yang tahan terhadap korosi dan oksidasi lingkungan.',
-      iconName: 'ShieldCheck'
+      title: 'Lebih praktis dan tahan lama',
+      description: 'Lebih praktis dipasang dan awet jangka panjang',
+      iconName: 'practice 1.png'
     },
     {
       id: 'feat-5',
-      title: 'Kawat Baja Las Listrik',
-      description:
-        'Kawat baja yang dilas listrik presisi membentuk jaring (Wire Mesh) dengan ikatan geser kuat di setiap persilangan.',
-      iconName: 'Maximize2'
-    },
-    {
-      id: 'feat-6',
-      title: 'Tulangan Beton / Cor',
-      description:
-        'Wiremesh berfungsi sebagai tulangan utama untuk Beton atau yang sering dikenal dengan istilah Cor (Concrete).',
-      iconName: 'Layers'
-    },
-    {
-      id: 'feat-7',
-      title: 'Pilihan Diameter 4 - 12 mm',
-      description:
-        'Tersedia pilihan diameter kawat lengkap (4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12) sesuai perhitungan struktur.',
-      iconName: 'Settings2'
-    },
-    {
-      id: 'feat-8',
-      title: 'Mencegah Retak Susut Beton',
-      description:
-        'Menyerap tegangan susut beton basah saat hidrasi semen untuk mencegah timbulnya retak rambut pada permukaan lantai.',
-      iconName: 'Award'
+      title: 'Anti karat dan tahan lama',
+      description: 'Memakai bahan yang berkualitas',
+      iconName: 'benefit 1 [Vectorized].png'
     }
   ]
 

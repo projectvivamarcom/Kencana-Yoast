@@ -197,78 +197,31 @@ export const usePipaGalvanisProduct = () => {
   ]
 
   // 8 pure-code Features matching Gambar 2 & WordPress live infographic
-  const features: (RoofingFeatureItem & { icon: string; subtitle: string })[] = [
+  const features: PipaGalvanisFeature[] = [
     {
-      id: 'feat-1',
-      title: 'Tahan Korosi Bahan Zinc',
-      subtitle: 'Proteksi Maksimal',
-      description:
-        'Tahan korosi karena dilapisi dengan bahan zinc murni yang melindungi seluruh permukaan luar dan dalam dari kelembapan ekstrem cuaca tropis.',
-      iconName: 'ShieldCheck',
-      icon: 'ShieldCheck'
+      title: 'Tahan korosi karena dilapisi dengan bahan zinc',
+      description: 'Perlindungan maksimal dari lapisan zinc berkualitas tinggi',
+      icon: '/assets/img/icon/benefit 1 [Vectorized].png'
     },
     {
-      id: 'feat-2',
-      title: 'Aplikasi Konstruksi & Dekoratif',
-      subtitle: 'Multifungsi',
-      description:
-        'Dapat diaplikasikan untuk berbagai kebutuhan konstruksi struktural (kanopi carport, tiang, gording) maupun kebutuhan dekoratif (pagar, railing, kisi-kisi).',
-      iconName: 'Layers',
-      icon: 'Layers'
+      title: 'Dapat diaplikasikan untuk berbagai kebutuhan konstruksi dan dekoratif',
+      description: 'Fleksibel untuk berbagai rangka konstruksi maupun aplikasi interior/eksterior dekoratif',
+      icon: '/assets/img/icon/building 1.png'
     },
     {
-      id: 'feat-3',
-      title: 'Dimensi & Ketebalan Sesuai',
-      subtitle: 'Presisi Akurat',
-      description:
-        'Dimensi ukuran dan ketebalan yang sesuai dengan spesifikasi tertera. Jaminan ketebalan riil presisi tanpa toleransi negatif tersembunyi.',
-      iconName: 'Ruler',
-      icon: 'Ruler'
+      title: 'Dimensi dan ketebalan yang sesuai',
+      description: 'Presisi ukuran dan ketebalan sesuai standar industri #TidakTipuTipu',
+      icon: '/assets/img/icon/3d-printer (2) 1.png'
     },
     {
-      id: 'feat-4',
-      title: 'Sudut Siku Pipa Presisi',
-      subtitle: 'Radius 1 mm (90°)',
-      description:
-        'Memiliki dimensi radius sudut 1 mm sehingga pipa benar-benar siku 90° sempurna, menjamin sambungan las rapat dan perakitan rangka yang sangat rapi.',
-      iconName: 'Square',
-      icon: 'Square'
+      title: 'Sudut siku pipa',
+      description: 'Memiliki dimensi radius sudut 1mm sehingga pipa benar-benar siku.',
+      icon: '/assets/img/icon/corner (1) 1.png'
     },
     {
-      id: 'feat-5',
-      title: 'Dilapisi Zinc Sambungan Las',
-      subtitle: 'Perlindungan Menyeluruh',
-      description:
-        'Hasil pengelasan sambungan ditutup dengan lapisan zinc yang setara sehingga memberikan perlindungan korosi yang sama merata di semua sisi.',
-      iconName: 'Sparkles',
-      icon: 'Sparkles'
-    },
-    {
-      id: 'feat-6',
-      title: 'Standar Nasional SNI',
-      subtitle: 'Sertifikasi Resmi',
-      description:
-        'Memenuhi ketentuan standar SNI 07-2053-2006 untuk jaminan kekuatan mekanis dan ketahanan korosi pada struktur konstruksi.',
-      iconName: 'Award',
-      icon: 'Award'
-    },
-    {
-      id: 'feat-7',
-      title: 'Panjang Standar Pabrik 6 Meter',
-      subtitle: 'Modul Efisien',
-      description:
-        'Panjang standar pabrik 6 meter per batang memudahkan perhitungan modul bentang kanopi dan menghemat sisa potongan material.',
-      iconName: 'CheckCircle2',
-      icon: 'CheckCircle2'
-    },
-    {
-      id: 'feat-8',
-      title: 'Kuat Tahan Banting & Awet',
-      subtitle: 'Daya Tahan Tinggi',
-      description:
-        'Konstruksi baja struktural yang kuat membuat pipa galvanis tahan benturan, kokoh, dan tahan lama bertahun-tahun.',
-      iconName: 'Maximize2',
-      icon: 'Maximize2'
+      title: 'Dilapisi oleh zinc',
+      description: 'Hasil pengelasan sambungan ditutup dengan lapisan zinc yang setara sehingga memberikan perlindungan yang sama di semua sisi',
+      icon: '/assets/img/icon/overlay (1) 1.png'
     }
   ]
 

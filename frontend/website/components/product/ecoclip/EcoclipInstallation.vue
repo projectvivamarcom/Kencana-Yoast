@@ -41,7 +41,7 @@ const stepsList = computed(() => props.steps || defaultSteps)
 
 <template>
   <section id="Instalasi" class="w-full py-12 sm:py-16 scroll-mt-28 border-t border-slate-200/80">
-    <div class="max-w-[1246px] mx-auto px-4 sm:px-6 lg:px-8 space-y-8 sm:space-y-10">
+    <div class="space-y-8 sm:space-y-10">
       <!-- Section Title -->
       <div class="text-center max-w-xl mx-auto space-y-2">
         <span class="text-[10px] sm:text-xs font-bold uppercase tracking-[0.15em] text-[#B3000B]">

@@ -80,45 +80,38 @@ export const useAircladProduct = () => {
   const features: RoofingFeatureItem[] = [
     {
       id: 'feat-1',
-      title: 'Proteksi Dinding dari Cuaca Ekstrem',
+      title: 'Ketahanan Super',
       description:
-        'Melindungi dinding bata atau beton dari penetrasi air hujan, paparan panas terik matahari langsung, dan polusi udara perkotaan.',
-      iconName: 'ShieldCheck'
+        'Terbuat dari baja ringan berkualitas premium dengan lapisan anti korosi yang mampu bertahan dari panas, hujan, dan kelembaban tinggi.',
+      iconName: 'courage 1 [Vectorized].png'
     },
     {
       id: 'feat-2',
-      title: 'Sirkulasi Udara & Ventilasi Alami',
+      title: 'Sistem Tali Air Pengaman',
       description:
-        'Mekanisme louvered airflow menjaga rongga dinding tetap bersirkulasi lancar, mencegah kondensasi dan pelepasan panas dinding lebih cepat.',
-      iconName: 'Wind'
+        'Desain inovatif yang mencegah kebocoran dan memastikan air tidak masuk melalui celah atap',
+      iconName: 'stack 1.png'
     },
     {
       id: 'feat-3',
-      title: 'Estetika Fasad Modern Kontemporer',
+      title: 'Pilihan Warna Beragam',
       description:
-        'Menghadirkan tampilan fasad arsitektural vertikal/horizontal yang tegas, rapi, dan berkelas tinggi untuk bangunan modern.',
-      iconName: 'Sparkles'
+        'Hadir dalam berbagai warna elegan yang bisa disesuaikan dengan desain bangunan Anda',
+      iconName: 'art 1.png'
     },
     {
       id: 'feat-4',
-      title: 'Mengurangi Biaya Perawatan Rutin',
+      title: 'Tahan karat',
       description:
-        'Permukaan logam anti karat Zinium mengeliminasi kebutuhan pengecatan ulang dinding plesteran secara berkala.',
-      iconName: 'Coins'
+        'Memakai bahan yang berkualitas yang tidak mudah berkarat',
+      iconName: 'benefit 1 [Vectorized].png'
     },
     {
       id: 'feat-5',
-      title: 'Sistem Interlocking Sekrup Tersembunyi',
+      title: 'Bisa dilengkung dengan sudut sesuai pesanan',
       description:
-        'Sambungan antar modul saling mengunci dengan sekrup pengikat tertutup di balik lidah sambungan panel.',
-      iconName: 'Layers'
-    },
-    {
-      id: 'feat-6',
-      title: 'Tahan Karat Zinium SNI',
-      description:
-        'Paduan 55% Aluminium dan seng berstandar SNI memberikan ketahanan jangka panjang terhadap cuaca tropis Indonesia.',
-      iconName: 'Sun'
+        'Fleksibilitas radius dan sudut lengkungan presisi sesuai kebutuhan arsitektural proyek',
+      iconName: 'corner 1.png'
     }
   ]
 

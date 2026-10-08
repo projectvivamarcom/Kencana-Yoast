@@ -94,6 +94,7 @@ useHead({
 
     <!-- 2. Sticky Section Navigation Capsule Bar -->
     <ProductStickyNav
+      id="pintu-content"
       :sections="navSections"
       v-model:active-section="activeNavSection"
     />

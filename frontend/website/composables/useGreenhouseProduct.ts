@@ -173,40 +173,40 @@ export function useGreenhouseProduct() {
         title: isEn ? 'Jointing' : 'Penyambungan',
         description: isEn
           ? 'Facilitates seamless UV plastic jointing without wind gaps, keeping the greenhouse microclimate optimal.'
-          : 'Memudahkan dalam penyambungan plastik UV tanpa celah angin, menjaga iklim mikro greenhouse tetap optimal.',
-        iconName: 'link'
+          : 'Memudahkan dalam penyambungan plastik UV',
+        iconName: 'link 1.png'
       },
       {
         id: 'feat-2',
-        title: isEn ? 'Easy to Install' : 'Mudah Dipasang',
+        title: isEn ? 'Easy to Install' : 'Mudah dipasang',
         description: isEn
           ? 'Facilitates assembly and installation on curved roof purlins as well as greenhouse side walls.'
-          : 'Memudahkan dalam pemasangan dan perakitan pada gording rangka atap lengkung maupun dinding samping greenhouse.',
-        iconName: 'wrench'
+          : 'Memudahkan dalam penyambungan plastik UV',
+        iconName: 'setting 1.png'
       },
       {
         id: 'feat-3',
-        title: isEn ? 'Plastic Undamaged' : 'Plastik Tidak Rusak',
+        title: isEn ? 'Plastic Undamaged' : 'Plastik Tidak rusak',
         description: isEn
-          ? 'UV plastic is not punctured or damaged when using the Spring Clip UV Plastic Fastener compared to conventional nail systems.'
-          : 'Plastik UV tidak berlubang/rusak apabila menggunakan Spring clip-Penjepit Plastik UV dibanding sistem paku konvensional.',
-        iconName: 'shield-check'
+          ? 'UV plastic is not punctured or damaged when using the Spring Clip UV Plastic Fastener.'
+          : 'Plastik UV tidak berlubang/rusak apabila menggunakan Spring clip-Penjepit Plastik UV',
+        iconName: 'textile 1.png'
       },
       {
         id: 'feat-4',
-        title: isEn ? 'More Practical & Durable' : 'Lebih Praktis & Tahan Lama',
+        title: isEn ? 'More Practical & Durable' : 'Lebih praktis dan tahan lama',
         description: isEn
-          ? 'Spring wire and rail system can be disassembled and reassembled during periodic maintenance or UV plastic replacement.'
-          : 'Sistem pegas kawat dan rel dapat dibongkar pasang kembali saat perawatan berkala atau penggantian plastik UV.',
-        iconName: 'clock'
+          ? 'Spring wire and rail system can be disassembled and reassembled during periodic maintenance.'
+          : 'Lebih praktis dan tahan lama',
+        iconName: 'practice 1.png'
       },
       {
         id: 'feat-5',
-        title: isEn ? 'Rust Resistant & Weatherproof' : 'Anti Karat & Tahan Cuaca',
+        title: isEn ? 'Rust Resistant & Long-Lasting' : 'Anti karat dan tahan lama',
         description: isEn
-          ? 'Made from quality Zinium Zinc-Aluminium coated steel that is durable against wet tropical weather.'
-          : 'Memakai bahan yang berkualitas baja lapis paduan Zinc-Aluminium Zinium yang tahan lama terhadap cuaca tropis basah.',
-        iconName: 'sparkles'
+          ? 'Made from quality coated steel that is durable against wet tropical weather.'
+          : 'Memakai bahan yang berkualitas',
+        iconName: 'benefit 1 [Vectorized].png'
       }
     ]
   })

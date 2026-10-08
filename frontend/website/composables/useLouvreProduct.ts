@@ -37,9 +37,9 @@ export interface LouvreNavSection {
 
 export interface LouvreShowcaseItem {
   id: string
-  badge: string
+  badge?: string
   title: string
-  description: string
+  description?: string
   image: string
   imageAlt: string
 }
@@ -74,7 +74,6 @@ export const useLouvreProduct = () => {
     category: isEn.value ? 'Decorative' : 'Dekoratif',
     parentCategory: isEn.value ? 'Decorative' : 'Dekoratif',
     heroBgImage: '/images/products/louvre/Group-48096522-2-1-scaled.png',
-    introBadge: 'KENCANA Architectural Louvre Series',
     introHeading: isEn.value
       ? 'Modern Lightweight Steel Window Grille System for Natural Airflow & Light'
       : 'Sistem Kisi Jendela Baja Ringan Modern untuk Sirkulasi Udara & Cahaya Alami',

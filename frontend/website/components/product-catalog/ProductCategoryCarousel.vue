@@ -24,7 +24,7 @@ const scroll = (direction: 'left' | 'right') => {
 
 <template>
   <section class="w-full bg-white py-6 sm:py-10">
-    <div class="max-w-[1246px] mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-12">
       
       <!-- Relative Slider Wrapper -->
       <div class="relative group/slider">

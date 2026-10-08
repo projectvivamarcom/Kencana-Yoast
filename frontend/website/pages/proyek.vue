@@ -2,8 +2,10 @@
 import { ref, computed, onMounted, onUnmounted } from 'vue'
 import { Search, X, ChevronLeft, ChevronRight } from 'lucide-vue-next'
 import { useI18n } from '~/composables/useI18n'
+import { useHeroScroll } from '~/composables/useHeroScroll'
 
 const { locale, t } = useI18n()
+useHeroScroll('#proyek-content')
 
 useHead({
   title: computed(() => `${t('projects.title', {}, 'Proyek')} - Kencana Ahlinya Baja Ringan`),
@@ -222,7 +224,7 @@ onUnmounted(() => {
   <div class="font-sans bg-white min-h-screen text-slate-800 antialiased selection:bg-red-600 selection:text-white">
 
 <!-- ========== HERO SECTION ========== -->
-<section class="relative w-full min-h-[320px] sm:min-h-[360px] md:min-h-[390px] lg:min-h-[420px] max-h-[460px] bg-neutral-900 overflow-hidden group/hero animate-hero-down flex flex-col justify-between">
+<section class="relative w-full h-[100dvh] min-h-[580px] bg-neutral-900 overflow-hidden group/hero animate-hero-down flex flex-col justify-center">
   <img
     src="/assets/img/berita.jpg"
     alt="Proyek PT Kencana Maju Bersama"
@@ -255,7 +257,7 @@ onUnmounted(() => {
 </section>
 
     <!-- ========== BREADCRUMB & MAIN GALLERY SECTION ========== -->
-    <section class="max-w-[1246px] mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-12 pb-20">
+    <section id="proyek-content" class="max-w-[1246px] mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-12 pb-20">
 
       <!-- Breadcrumb -->
       <nav aria-label="Breadcrumb" class="flex items-center gap-1.5 text-xs sm:text-sm text-slate-500 mb-6 sm:mb-8">

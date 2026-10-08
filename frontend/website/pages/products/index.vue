@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref, computed } from 'vue'
 import { ChevronRight, ShieldCheck } from 'lucide-vue-next'
+import { useHeroScroll } from '~/composables/useHeroScroll'
 import GentengHeroSection from '~/components/roofing-genteng/GentengHeroSection.vue'
 import GentengProductGrid from '~/components/roofing-genteng/GentengProductGrid.vue'
 import GentengExpandingCards from '~/components/roofing-genteng/GentengExpandingCards.vue'
@@ -26,6 +27,7 @@ import { useI18n } from '~/composables/useI18n'
 
 const route = useRoute()
 const { t, locale } = useI18n()
+useHeroScroll('#products-content')
 const isEn = computed(() => locale.value === 'en')
 const { getCategoryById } = useSubStrukturalProducts()
 
@@ -203,7 +205,7 @@ useHead({
   <!-- Standard Products Catalog -->
   <div v-else class="space-y-12 pb-24 font-sans">
     <!-- Header Banner -->
-    <section class="relative w-full min-h-[300px] sm:min-h-[340px] md:min-h-[380px] lg:min-h-[400px] max-h-[440px] bg-slate-950 text-white flex items-center justify-center overflow-hidden animate-hero-down">
+    <section class="relative w-full h-[100dvh] min-h-[580px] bg-slate-950 text-white flex items-center justify-center overflow-hidden animate-hero-down">
       <!-- Background Image -->
       <img 
         src="/assets/img/header-photo1-1.webp" 
@@ -226,7 +228,7 @@ useHead({
     </section>
 
     <!-- Filter Buttons & Catalog Grid -->
-    <section class="max-w-[1300px] mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+    <section id="products-content" class="max-w-[1300px] mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
       <!-- Category Tabs (Touch-friendly & wrap) -->
       <div class="flex items-center justify-center flex-wrap gap-2 sm:gap-2.5">
         <button

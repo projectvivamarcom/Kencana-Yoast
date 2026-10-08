@@ -2,7 +2,8 @@
 import { ref, computed, onMounted, nextTick } from 'vue'
 import {
   Maximize2,
-  RotateCcw
+  RotateCcw,
+  ShieldAlert
 } from 'lucide-vue-next'
 import { useI18n } from '~/composables/useI18n'
 import { useTalangProduct } from '~/composables/useTalangProduct'
@@ -23,6 +24,8 @@ const {
   coreSpecs,
   colorSwatches,
   features,
+  accessories,
+  installationTips,
   navSections,
   seoData
 } = useTalangProduct()
@@ -208,7 +211,7 @@ useHead({
         <!-- 2-Column: Left (Interactive 3D Model Viewer) + Right (Pure Code Specs & Swatches) -->
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
           <!-- Left: Interactive 3D Model Viewer -->
-          <div class="relative w-full aspect-square sm:aspect-[4/3] lg:aspect-auto lg:h-[380px] rounded-2xl bg-gradient-to-b from-slate-50/60 to-white flex items-center justify-center overflow-hidden border border-slate-200/80 shadow-xs group">
+          <div class="relative w-full aspect-square sm:aspect-[4/3] lg:aspect-auto lg:h-[360px] rounded-2xl bg-gradient-to-b from-slate-50/60 to-white flex items-center justify-center overflow-hidden border border-slate-200/80 shadow-xs group">
             <model-viewer
               ref="modelViewerRef"
               :src="productInfo.model3dUrl"
@@ -321,15 +324,28 @@ useHead({
           </div>
         </div>
 
-        <!-- Fitur & Keunggulan: Clean HTML Typography with Modern Lucide Icons -->
+        <!-- Fitur & Keunggulan: Unified with Spesifikasi matching standard pages -->
         <RoofingFeatures
           :features="roofingFormattedFeatures"
-          :title="isEn ? 'Talang System Features & Advantages' : 'Fitur & Keunggulan Talang System'"
-          :subtitle="isEn ? 'Maximum protection against water seepage into walls and ceilings with high-grade Zinium and precision engineering.' : 'Perlindungan maksimal dari risiko rembesan air ke dinding dan plafon dengan material Zinium bermutu tinggi dan pengerjaan presisi.'"
+          :title="isEn ? 'Features & Advantages' : 'Fitur & Keunggulan'"
         />
       </div>
+
     </main>
-    <!-- 11. Technical Drawing Modal Lightbox -->
+
+  
+
+    <!-- Pre-Footer Banner: Membangun Negeri Bersama KENCANA (Full-Width Edge-to-Edge) -->
+    <section class="w-full bg-[#C90000] overflow-hidden leading-none block">
+      <img
+        src="/assets/img/prefoot.png"
+        :alt="isEn ? 'Building the Nation with KENCANA' : 'Membangun Negeri Bersama KENCANA'"
+        class="w-full h-auto object-cover block"
+        loading="lazy"
+      />
+    </section>
+
+    <!-- 7. Technical Drawing Modal Lightbox -->
     <TechnicalDrawingModal
       :is-open="isTechnicalDrawingOpen"
       :image-url="productInfo.diagramImage"

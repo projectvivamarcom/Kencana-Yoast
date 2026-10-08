@@ -2,8 +2,10 @@
 import { ref, computed, unref } from 'vue'
 import { ArrowLeft, ArrowRight, Calendar, ArrowUpDown } from 'lucide-vue-next'
 import { useI18n } from '~/composables/useI18n'
+import { useHeroScroll } from '~/composables/useHeroScroll'
 
 const { t } = useI18n()
+useHeroScroll('#articles-content')
 const { articles } = await useArticles()
 
 useHead({
@@ -127,7 +129,7 @@ const toggleSortOrder = () => {
   <div class="font-sans bg-white min-h-screen">
 
    <!-- ========== HERO SECTION ========== -->
-<section class="relative w-full min-h-[280px] sm:min-h-[320px] md:min-h-[360px] lg:min-h-[380px] max-h-[420px] bg-neutral-900 overflow-hidden group/hero animate-hero-down flex flex-col justify-between">
+<section class="relative w-full h-[100dvh] min-h-[580px] bg-neutral-900 overflow-hidden group/hero animate-hero-down flex flex-col justify-center">
   <img
     src="/assets/img/berita.jpg"
     alt="Berita PT Kencana Maju Bersama"
@@ -166,7 +168,7 @@ const toggleSortOrder = () => {
 </section>
 
     <!-- ========== BREADCRUMB ========== -->
-    <div class="max-w-[1300px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-16 pt-6 sm:pt-8 pb-2">
+    <div id="articles-content" class="max-w-[1300px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-16 pt-6 sm:pt-8 pb-2">
       <div class="flex items-center gap-1.5 text-xs sm:text-sm text-gray-500 flex-wrap">
         <NuxtLink to="/" class="hover:text-[#E3000F] transition-colors font-medium">{{ t('nav.home', {}, 'Home Page') }}</NuxtLink>
         <span class="text-gray-400">/</span>

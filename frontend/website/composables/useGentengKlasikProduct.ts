@@ -77,49 +77,56 @@ export const useGentengKlasikProduct = () => {
     }
   ]
 
-  // Features list
+  // Features matching live site (Group-48096725-scaled.png)
   const features: RoofingFeatureItem[] = [
     {
       id: 'feat-1',
-      title: 'Bobot Ekstra Ringan 1/10 Genteng Beton',
+      title: 'Daya tampung air lebih besar',
       description:
-        'Sangat bersahabat untuk rangka atap baja ringan, meminimalkan resiko runtuh saat terjadi gempa bumi dan ideal untuk konstruksi di atas lahan gambut.',
-      iconName: 'Feather'
+        'Aliran pembuangan limpasan air hujan lebih optimal mencegah genangan dan luapan.',
+      icon: '/assets/img/icon/rain (3) 1.png'
     },
     {
       id: 'feat-2',
-      title: 'Estetika Klasik Timeless & Mewah',
+      title: 'Pemasangan lebih praktis & cepat',
       description:
-        'Pola gelombang klasik teratur memberi tampilan atap yang anggun, harmonis dengan berbagai gaya arsitektur rumah tropis modern maupun tradisional.',
-      iconName: 'Sparkles'
+        'Bobot yang lebih ringan memudahkan pemasangan',
+      icon: '/assets/img/icon/practice 1.png'
     },
     {
       id: 'feat-3',
-      title: 'Baja Berkualitas Zinium SNI 4096:2007',
+      title: 'Tahan bocor',
       description:
-        'Dibuat dari baja lapis paduan aluminium-seng berstandar SNI 4096:2007 dengan lapisan AZ100 yang terbukti tahan karat puluhan tahun.',
-      iconName: 'ShieldCheck'
+        'Memberikan ketahanan tinggi terhadap kebocoran',
+      icon: '/assets/img/icon/rain (1) 1.png'
     },
     {
       id: 'feat-4',
-      title: 'Alur Kapiler Anti-Bocor',
+      title: 'Jarak dan panjuang sesuai pesanan',
       description:
-        'Dilengkapi alur kapiler pada sambungan samping untuk mencegah air hujan merembes masuk ke bawah atap saat hujan lebat disertai angin.',
-      iconName: 'Droplets'
+        'Jarak dan panjang dapat disesuaikan dengan kebutuhan rangka atap',
+      icon: '/assets/img/icon/width 1.png'
     },
     {
       id: 'feat-5',
-      title: 'Tahan Rayap, Lumut & Jamur',
+      title: 'Tahan Karat',
       description:
-        'Material anorganik tidak menyerap air, tidak dapat dimakan rayap, dan tidak mudah ditumbuhi lumut maupun kerak jamur seiring waktu.',
-      iconName: 'ShieldAlert'
+        'Material galvalum bahan yang dikenal memiliki daya tahan terhadap karat dan korosi',
+      icon: '/assets/img/icon/benefit 1 [Vectorized].png'
     },
     {
       id: 'feat-6',
-      title: 'Pemasangan Cepat & Hemat Struktur',
+      title: 'Bahan yang ringan',
       description:
-        'Lembaran luas dengan modul reng 385 mm memudahkan pemasangan para aplikator serta menghemat kebutuhan kayu atau baja profil rangka atap.',
-      iconName: 'Layers'
+        'Bobot ekstra ringan mengurangi beban mati struktur rangka bangunan.',
+      icon: '/assets/img/icon/fabric 1.png'
+    },
+    {
+      id: 'feat-7',
+      title: 'Beragam pilihan warna',
+      description:
+        'Tersedia beragam pilihan warna elegan yang selaras dengan konsep hunian.',
+      icon: '/assets/img/icon/art 1.png'
     }
   ]
 

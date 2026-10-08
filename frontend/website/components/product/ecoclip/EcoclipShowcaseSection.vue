@@ -17,7 +17,7 @@ withDefaults(
 
 <template>
   <section class="w-full bg-[#F8F9FA] py-10 sm:py-14 lg:py-16 border-y border-slate-200/70">
-    <div class="max-w-[1246px] mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-12">
       <!-- Section Header -->
       <div class="text-center max-w-xl mx-auto mb-8 sm:mb-12">
         <span class="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-slate-500 block mb-1">

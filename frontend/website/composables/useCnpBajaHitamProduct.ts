@@ -79,45 +79,45 @@ export const useCnpBajaHitamProduct = () => {
   const features: RoofingFeatureItem[] = [
     {
       id: 'feat-1',
-      title: 'Tersedia Lubang Support',
-      description:
-        'Lubang trekstang presisi mempermudah pemasangan tie rod bracing dan baut sambungan secara rapi.',
-      iconName: 'CheckCircle2'
+      title: 'Pemasangan lebih praktis & cepat',
+      description: 'Pemasangan mudah dan mempercepat waktu pengerjaan',
+      iconName: 'practice 1.png'
     },
     {
       id: 'feat-2',
-      title: 'Kekuatan Struktural Tinggi',
-      description:
-        'Material baja karbon kokoh sanggup menopang bentang atap lebar gedung olahraga, pabrik, dan gudang logistik.',
-      iconName: 'Activity'
+      title: 'Ekonomis',
+      description: 'Karena minim perawatan',
+      iconName: 'benefit 1 [Vectorized].png'
     },
     {
       id: 'feat-3',
-      title: 'Fleksibilitas Desain Konstruksi',
-      description:
-        'Dapat dirangkai ganda (box profile) untuk kolom tiang kanopi dan balok lintang bentang panjang.',
-      iconName: 'Layers'
+      title: 'Tidak perlu dicat',
+      description: 'karena sudah dilapisi oleh Aluminium-Seng 100 gram/M2',
+      iconName: 'paint 1.png'
     },
     {
       id: 'feat-4',
-      title: 'Mudah Dipotong & Dilas',
-      description:
-        'Material mild steel memiliki weldability tinggi yang memudahkan penyambungan las di workshop maupun di lapangan.',
-      iconName: 'Flame'
+      title: 'Tahan Karat',
+      description: 'Memakai bahan yang berkualitas',
+      iconName: 'benefit 1 [Vectorized].png'
     },
     {
       id: 'feat-5',
-      title: 'Standar SNI Resmi',
-      description:
-        'Toleransi dimensi, kelurusan sudut, dan ketebalan material memenuhi spesifikasi standar konstruksi baja nasional.',
-      iconName: 'Award'
+      title: 'Terdapat lubang support',
+      description: 'Untuk pemasangan baut dan trestang (by request)',
+      iconName: 'hole 1.png'
     },
     {
       id: 'feat-6',
-      title: 'Pilihan Dimensi Lengkap',
-      description:
-        'Tersedia mulai dari ukuran profil C100 hingga C200 dengan berbagai ketebalan untuk optimasi budget struktur.',
-      iconName: 'ShieldCheck'
+      title: 'Dapat dilas seperti CNP Konvensional',
+      description: 'Memudahkan fabrikasi di lapangan sesuai metode konvensional',
+      iconName: 'welding-mask 1 [Vectorized].png'
+    },
+    {
+      id: 'feat-7',
+      title: 'Sudah memenuhi standart SII',
+      description: 'Untuk ukuran C150 dan C120',
+      iconName: 'certificate 1.png'
     }
   ]
 

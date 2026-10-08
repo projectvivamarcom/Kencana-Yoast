@@ -27,14 +27,14 @@ withDefaults(
 <template>
   <section class="w-full overflow-hidden bg-white">
     <!-- 1. Intro Section: Centered Product Visual & Professional Company Profile Typography -->
-    <div class="max-w-[1246px] mx-auto px-4 sm:px-6 lg:px-8 pt-10 sm:pt-14 pb-12 sm:pb-16 text-center">
+    <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-12 pt-10 sm:pt-14 pb-12 sm:pb-16 text-center">
       <!-- Centered Standing / Horizontal Product Visual -->
       <div v-if="standingImage" class="flex justify-center items-center mb-8 sm:mb-10">
         <div class="max-w-xl w-full px-4">
           <img
             :src="standingImage"
             :alt="standingImageAlt"
-            class="w-full h-auto max-h-[260px] sm:max-h-[320px] object-contain mx-auto transition-transform duration-500 hover:scale-105 drop-shadow-md"
+            class="w-full h-auto max-h-[260px] sm:max-h-[340px] md:max-h-[400px] lg:max-h-[440px] object-contain mx-auto transition-transform duration-500 hover:scale-105 drop-shadow-md"
             loading="lazy"
           />
         </div>
@@ -42,11 +42,6 @@ withDefaults(
 
       <!-- Professional Company Profile Heading & Description -->
       <div class="max-w-3xl mx-auto space-y-3 px-2">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider text-red-600 bg-red-50 border border-red-100">
-          <span class="w-1.5 h-1.5 rounded-full bg-red-600"></span>
-          {{ badgeText }}
-        </div>
-
         <h2 class="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-900 tracking-tight leading-snug">
           {{ tagline }}
         </h2>
@@ -59,7 +54,7 @@ withDefaults(
 
     <!-- 2. Detail Showcase Section: 2-Column Anatomical Cards with Pure Text Code (100% Matching Template) -->
     <div v-if="cards && cards.length >= 3" class="w-full bg-[#F8F9FA] py-10 sm:py-14 lg:py-16 border-y border-slate-200/70">
-      <div class="max-w-[1246px] mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-12">
         <!-- Section Header -->
         <div class="text-center max-w-xl mx-auto mb-8 sm:mb-12">
           <span class="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-slate-500 block mb-1">

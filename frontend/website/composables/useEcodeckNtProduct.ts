@@ -81,45 +81,40 @@ export const useEcodeckNtProduct = () => {
   const features: RoofingFeatureItem[] = [
     {
       id: 'feat-1',
-      title: 'Profil Lebih Kaku & Rigid',
+      title: 'Motif sirip pengaku sebagai connector',
       description:
-        'Geometri penampang dirancang untuk meminimalkan defleksi lendutan saat pengecoran beton berlangsung.',
-      iconName: 'ShieldCheck'
+        'Dapat memberikan pegangan (gigitan) pada beton jauh lebih kuat dibandingkan produk lainnya apabila sudah di cor. Dapat mencegah adanya getaran atau pergeseran beton',
+      iconName: 'right 1.png'
     },
     {
       id: 'feat-2',
-      title: 'Pengganti Bekisting Kayu Permanen',
-      description:
-        'Tidak perlu lagi membeli kayu kasau, triplek, dan membongkar bekisting setelah beton mengering.',
-      iconName: 'CheckCircle2'
+      title: 'Menahan luberan air beton cor',
+      description: 'menghasilkan beton lebih rapi dan sempurna',
+      iconName: 'concrete 1.png'
     },
     {
       id: 'feat-3',
-      title: 'Lebar Efektif Pas 1000 mm',
-      description:
-        'Modul 1 meter memudahkan perhitungan kebutuhan material dan mempercepat kecepatan pemasangan.',
-      iconName: 'Activity'
+      title: 'Hemat beton hingga 18.31%',
+      description: 'Mengurangi kubikasi cor beton secara signifikan',
+      iconName: 'money-2 1 [Vectorized].png'
     },
     {
       id: 'feat-4',
-      title: 'Interlocking Rapat Bebas Bocor',
-      description:
-        'Sambungan bibir tumpang tindih mengunci presisi, mencegah air semen bocor menetes ke lantai bawah.',
-      iconName: 'Layers'
+      title: 'Zero Waste Bekisting dan Irit Perancah',
+      description: 'Mengurangi kebutuhan kayu bekisting dan tiang perancah',
+      iconName: 'house (1) 1.png'
     },
     {
       id: 'feat-5',
-      title: 'Tahan Korosi & Tahan Api',
-      description:
-        'Bahan baja lapis seng melindungi struktur lantai dari karat dan tidak merambatkan kobaran api.',
-      iconName: 'Flame'
+      title: 'Sistem sambungan anti rembes ketika pengecoran beton',
+      description: 'Mencegah kebocoran pasta semen saat proses pengecoran',
+      iconName: 'leaking 1.png'
     },
     {
       id: 'feat-6',
-      title: 'Kualitas Teruji SNI',
-      description:
-        'Ketebalan dan mutu baja berstandar nasional memberikan jaminan keamanan investasi bangunan Anda.',
-      iconName: 'Award'
+      title: 'Tahan korosi karena dilapisi dengan bahan zinc',
+      description: 'Perlindungan maksimal dari lapisan zinc berkualitas',
+      iconName: 'benefit 1 [Vectorized].png'
     }
   ]
 

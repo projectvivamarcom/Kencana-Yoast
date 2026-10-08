@@ -55,17 +55,11 @@ const { categoryCards } = useDekoratifProducts()
           </div>
         </div>
 
-        <!-- Content: Title + Description + CTA -->
+        <!-- Content: Title + CTA -->
         <div class="absolute inset-x-0 bottom-0 p-5 sm:p-6 z-10">
-          <h3 class="text-white text-lg sm:text-xl font-bold tracking-tight mb-1.5 drop-shadow-sm">
+          <h3 class="text-white text-lg sm:text-xl font-bold tracking-tight mb-2 drop-shadow-sm">
             {{ card.title }}
           </h3>
-          <p
-            v-if="card.description"
-            class="text-white/80 text-sm leading-relaxed line-clamp-2 mb-3"
-          >
-            {{ card.description }}
-          </p>
           <span
             class="inline-flex items-center gap-1.5 text-sm font-semibold text-white/90 group-hover:text-white transition-colors"
           >

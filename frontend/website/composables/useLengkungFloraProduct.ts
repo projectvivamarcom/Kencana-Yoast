@@ -82,45 +82,38 @@ export const useLengkungFloraProduct = () => {
   const features: RoofingFeatureItem[] = [
     {
       id: 'feat-1',
-      title: 'Bentuk Profil Bunga Elegan',
+      title: 'Ketahanan Super',
       description:
-        'Ornamen bentuk bunga yang timbul menjadikan atap kanopi hunian terasa lebih estetik, elegan, dan berbeda dari kanopi biasa.',
-      iconName: 'Sparkles'
+        'Terbuat dari baja ringan berkualitas premium dengan lapisan anti korosi yang mampu bertahan dari panas, hujan, dan kelembaban tinggi.',
+      iconName: 'courage 1 [Vectorized].png'
     },
     {
       id: 'feat-2',
-      title: 'Sistem Sambungan Kedap Air',
+      title: 'Sistem Tali Air Pengaman',
       description:
-        'Dilengkapi sistem overlapping presisi yang menghalangi air hujan merembes ke celah samping saat badai hujan lebat.',
-      iconName: 'Droplets'
+        'Desain inovatif yang mencegah kebocoran dan memastikan air tidak masuk melalui celah atap',
+      iconName: 'stack 1.png'
     },
     {
       id: 'feat-3',
-      title: 'Cocok Kanopi Lengkung & Datar',
+      title: 'Pilihan Warna Beragam',
       description:
-        'Dapat dipasang pada kanopi bertingkat, kanopi setengah lingkaran, maupun bidang atap teras kemiringan standar.',
-      iconName: 'Layers'
+        'Hadir dalam berbagai warna elegan yang bisa disesuaikan dengan desain bangunan Anda',
+      iconName: 'art 1.png'
     },
     {
       id: 'feat-4',
-      title: 'Baja High-Tensile G550',
+      title: 'Tahan karat',
       description:
-        'Bahan baku baja mutu tinggi bertegangan leleh 550 MPa standar SNI yang memiliki kekuatan struktural prima terhadap beban lentur.',
-      iconName: 'ShieldCheck'
+        'Memakai bahan yang berkualitas yang tidak mudah berkarat',
+      iconName: 'benefit 1 [Vectorized].png'
     },
     {
       id: 'feat-5',
-      title: 'Praktis & Ringan Pemasangan',
+      title: 'Bisa dilengkung dengan sudut sesuai pesanan',
       description:
-        'Bobot lembaran yang ringan mempermudah pemasangan di ketinggian dan meringankan beban struktur rangka kanopi.',
-      iconName: 'Coins'
-    },
-    {
-      id: 'feat-6',
-      title: 'Tahan Karat Zinium Tropis',
-      description:
-        'Paduan 55% Aluminium dan seng berstandar SNI memberikan proteksi terhadap karat akibat cuaca ekstrem panas dan hujan tropis.',
-      iconName: 'Sun'
+        'Fleksibilitas radius dan sudut lengkungan presisi sesuai kebutuhan arsitektural proyek',
+      iconName: 'corner 1.png'
     }
   ]
 

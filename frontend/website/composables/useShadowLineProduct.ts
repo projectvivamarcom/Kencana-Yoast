@@ -121,59 +121,37 @@ export const useShadowLineProduct = () => {
   const features: RoofingFeatureItem[] = [
     {
       id: 'feat-1',
-      title: 'Celah Tali Air Presisi',
+      title: 'Kualitas Premium',
       description:
-        'Menciptakan celah bayangan 10×10 mm yang seragam dan lurus tanpa perlu pengerjaan manual acian yang rumit.',
-      iconName: 'Settings2'
+        'Terbuat dari material berkualitas tinggi yang kuat, kokoh, dan presisi untuk hasil pemasangan yang sempurna.',
+      iconName: 'premium-quality 1 [Vectorized].png'
     },
     {
       id: 'feat-2',
-      title: 'Mencegah Retak Sudut',
+      title: 'Presisi tinggi',
       description:
-        'Memisahkan bidang plafon dari pergerakan dinding struktural sehingga mencegah retak rambut di sepanjang sudutan.',
-      iconName: 'ShieldCheck'
+        'Ukuran yang akurat dan konsisten memastikan pemasangan lebih mudah dan rapi tanpa celah.',
+      iconName: 'measure 1 [Vectorized].png'
     },
     {
       id: 'feat-3',
-      title: 'Tahan Karat & Korosi',
+      title: 'Mudah dipasang',
       description:
-        'Lapisan Zinium Galvalum memberikan perlindungan maksimal dari kelembaban dinding dan tetesan air atap.',
-      iconName: 'Layers'
+        'Dirancang untuk mempermudah proses instalasi plafon, cocok untuk berbagai jenis proyek konstruksi.',
+      iconName: 'setting 1.png'
     },
     {
       id: 'feat-4',
-      title: 'Kuat & Kokoh (G550)',
+      title: 'Tampilan profesional',
       description:
-        'Menggunakan baja berkekuatan tarik tinggi G550 sehingga profil tetap kaku, lurus, dan tidak mudah bengkok.',
-      iconName: 'Maximize2'
+        'Finishing halus dan rapi memberikan kesan lebih estetik dan premium pada hasil akhir pemasangan.',
+      iconName: 'premium-quality 1 [Vectorized].png'
     },
     {
       id: 'feat-5',
-      title: 'Instalasi Mudah & Cepat',
-      description:
-        'Pemasangan cukup dibaut dynabolt / sekrup ke dinding, menghemat waktu tukang dan mempermudah leveling.',
-      iconName: 'Wrench'
-    },
-    {
-      id: 'feat-6',
-      title: 'Anti Rayap & Jamur',
-      description:
-        'Material 100% baja yang kebal dari serbuan rayap, kutu kayu, dan tidak lapuk oleh rembesan jamur air.',
-      iconName: 'CheckCircle2'
-    },
-    {
-      id: 'feat-7',
-      title: 'Tampilan Minimalis Modern',
-      description:
-        'Menghilangkan kebutuhan lis profil konvensional gips yang tebal, memberikan nuansa arsitektur modern.',
-      iconName: 'Sparkles'
-    },
-    {
-      id: 'feat-8',
-      title: 'Presisi Sudut Roll-Forming',
-      description:
-        'Diproduksi dengan mesin roll-forming berakurasi tinggi dengan toleransi tekukan sangat ketat.',
-      iconName: 'Award'
+      title: 'Anti karat dan tahan lama',
+      description: 'Memakai bahan yang berkualitas',
+      iconName: 'benefit 1 [Vectorized].png'
     }
   ]
 

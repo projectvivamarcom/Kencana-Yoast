@@ -89,7 +89,6 @@ useHead({
     <GreenhouseIntroSection
       :standing-image="productData.sideImage"
       :standing-image-alt="locale === 'en' ? `KENCANA ${productData.title} Product Sample` : `Sampel Produk ${productData.title} KENCANA`"
-      :badge-text="productData.introBadge"
       :tagline="productData.introHeading"
       :description="productData.introDescription"
       :section-title="locale === 'en' ? 'Structural Superiority & KENCANA Spring Clip Details' : 'Keunggulan Struktur & Detail Spring Clip KENCANA'"

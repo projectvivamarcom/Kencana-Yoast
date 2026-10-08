@@ -76,49 +76,49 @@ export const useEconineProduct = () => {
     }
   ]
 
-  // Features converted from infographic into pure HTML cards with Lucide icons
+  // Features matching live site (Group-48096731-scaled.png)
   const features: RoofingFeatureItem[] = [
     {
       id: 'feat-1',
-      title: '9 Gelombang Rapat Dinamis',
+      title: 'Desain 9 Gelombang',
       description:
-        'Kerapatan sembilan gelombang meningkatkan kekakuan lembaran, mencegah lendutan dan lenturan di antara tumpuan rangka gording.',
-      iconName: 'Layers'
+        'Menyediakan daya cengkram lebih kuat serta tampilan rapi dan modern',
+      icon: '/assets/img/icon/water-waves 1 [Vectorized].png'
     },
     {
       id: 'feat-2',
-      title: 'Tahan Cuaca Ekstrem Tropis',
+      title: 'Ketahanan Super',
       description:
-        'Baja lapis Zinium memberikan ketahanan superior terhadap panas terik matahari dan asam air hujan Indonesia tanpa korosi.',
-      iconName: 'ShieldCheck'
+        'Terbuat dari baja ringan berkualitas premium dengan lapisan anti korosi yang mampu bertahan dari panas, hujan, dan kelembaban tinggi.',
+      icon: '/assets/img/icon/courage 1 [Vectorized].png'
     },
     {
       id: 'feat-3',
-      title: 'Estetika Rapi & Simetris',
+      title: 'Sistem Tali Air Pengaman',
       description:
-        'Profil bergaris ritmis modern yang anggun, sangat ideal diaplikasikan pada kanopi carport, teras rumah, dan fasilitas publik.',
-      iconName: 'Sparkles'
+        'Desain inovatif yang mencegah kebocoran dan memastikan air tidak masuk melalui celah atap',
+      icon: '/assets/img/icon/stack 1.png'
     },
     {
       id: 'feat-4',
-      title: 'Ekonomis & Ringan Struktur',
+      title: 'Pilihan Warna Beragam',
       description:
-        'Bobot lembaran yang ringan meringankan beban konstruksi rangka baja ringan, menghemat total biaya pembangunan.',
-      iconName: 'Coins'
+        'Hadir dalam berbagai warna elegan yang bisa disesuaikan dengan desain bangunan Anda',
+      icon: '/assets/img/icon/art 1.png'
     },
     {
       id: 'feat-5',
-      title: 'Aliran Air Terarah',
+      title: 'Ringan & Mudah Dipasang',
       description:
-        'Sembilan jalur lembah gelombang membagi debit air hujan secara merata sehingga limpasan mengalir lancar menuju talang.',
-      iconName: 'Droplets'
+        'Memudahkan instalasi dan menghemat waktu serta biaya tenaga kerja',
+      icon: '/assets/img/icon/fabric 1.png'
     },
     {
       id: 'feat-6',
-      title: 'Material Tahan Api (Incombustible)',
+      title: 'Fasilitas Roll On Site (ROS)',
       description:
-        'Material baja tidak menyebarkan kobaran api dan secara aktif memantulkan radiasi panas matahari untuk kenyamanan ruangan.',
-      iconName: 'Flame'
+        '>14 M dapat menggunakan ROS',
+      icon: '/assets/img/icon/rolling 1.png'
     }
   ]
 

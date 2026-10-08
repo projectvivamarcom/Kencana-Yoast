@@ -10,7 +10,7 @@ defineProps<{
 
 <template>
   <section class="w-full bg-white pt-8 pb-12 sm:pt-12 sm:pb-16 text-center border-b border-slate-100">
-    <div class="max-w-[1246px] mx-auto px-4 sm:px-6 lg:px-8 flex flex-col items-center">
+    <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-12 flex flex-col items-center">
       <!-- Top Product Visual matching Screenshot 2 (Group-48096597-2.png) -->
       <div class="w-full max-w-4xl h-[240px] sm:h-[340px] md:h-[400px] flex items-center justify-center mb-6 sm:mb-8">
         <img

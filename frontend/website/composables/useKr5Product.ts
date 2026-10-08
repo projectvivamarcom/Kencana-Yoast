@@ -76,49 +76,55 @@ export const useKr5Product = () => {
     }
   ]
 
-  // Features converted from infographic into pure HTML cards with Lucide icons
+  // Features matching live website graphic (Group-48096691-1-scaled.png)
   const features: RoofingFeatureItem[] = [
     {
       id: 'feat-1',
-      title: 'Produk Terfavorit Arsitek & Kontraktor',
-      description:
-        'Profil atap 5 gelombang standar industri yang paling banyak diaplikasikan di proyek perumahan, pergudangan, ruko, dan fasilitas umum nasional.',
-      iconName: 'Award'
+      title: 'Sesuai untuk bentangan lebar',
+      description: 'Sesuai untuk bangunan dengan bentangan lebar dan landai (sudut kecil)',
+      iconName: 'Warehouse'
     },
     {
       id: 'feat-2',
-      title: 'Alur Pengaman Anti-Bocor',
-      description:
-        'Talang kapiler terintegrasi pada sayap sambungan menahan rembesan air hujan saat terjadi angin kencang bertekanan tinggi.',
-      iconName: 'Droplets'
+      title: 'Sistem tumpangan',
+      description: 'Sistem tumpangan (overlapping yang saling mengunci sempurna dengan sudut tertutup',
+      iconName: 'Layers'
     },
     {
       id: 'feat-3',
-      title: 'Bidang Aliran Air Lebih Lebar',
-      description:
-        'Bidang antargelombang yang lapang mempercepat laju air hujan mengalir tanpa hambatan menuju talang pembuangan.',
-      iconName: 'Maximize2'
+      title: 'Pengikat tersembunyi',
+      description: 'Sistem pengikat yang tersembunyi di bawah profil dan sistem penjepitan',
+      iconName: 'EyeOff'
     },
     {
       id: 'feat-4',
-      title: 'Presisi Roll-Forming SNI',
-      description:
-        'Diproduksi dengan mesin roll-forming presisi berkecepatan tinggi yang menjamin kelurusan dan kerapatan sambungan antar lembar.',
-      iconName: 'ShieldCheck'
+      title: 'Pemasangan Cepat',
+      description: 'Pemasangan cepat dengan hasil akhir rapi dan sejajar',
+      iconName: 'Wrench'
     },
     {
       id: 'feat-5',
-      title: 'Daya Tahan Beban Angin & Gempa',
-      description:
-        'Distribusi beban gelombang yang seimbang memberikan ketahanan tinggi terhadap gaya hisap angin badai serta bobot yang ringan aman gempa.',
-      iconName: 'Wind'
+      title: 'Tahan bocor',
+      description: 'Memberikan ketahanan tinggi terhadap kebocoran',
+      iconName: 'Umbrella'
     },
     {
       id: 'feat-6',
-      title: '7 Pilihan Warna Zinium Color',
-      description:
-        'Tersedia dalam 7 pilihan warna cat UV-resistant bermutu tinggi yang cerah, elegan, dan tahan pudar bertahun-tahun.',
-      iconName: 'Sparkles'
+      title: 'Menahan beban angin yang cukup kuat',
+      description: 'Dirancang kokoh menahan terpaan dan beban angin yang cukup kuat',
+      iconName: 'Shield'
+    },
+    {
+      id: 'feat-7',
+      title: 'Tahan Karat',
+      description: 'Memakai bahan yang berkualitas',
+      iconName: 'ShieldCheck'
+    },
+    {
+      id: 'feat-8',
+      title: 'Fasilitas Roll On Site (ROS)',
+      description: '> 14 M dapat menggunakan ROS',
+      iconName: 'Truck'
     }
   ]
 

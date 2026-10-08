@@ -27,8 +27,10 @@ import {
 } from 'lucide-vue-next'
 import { useCareers } from '~/composables/useCareers'
 import { useI18n } from '~/composables/useI18n'
+import { useHeroScroll } from '~/composables/useHeroScroll'
 
 const { t, locale } = useI18n()
+useHeroScroll('#karir-content')
 const isEn = computed(() => locale.value === 'en')
 const { jobs, fetchLiveJobs } = useCareers()
 
@@ -364,7 +366,7 @@ useSeoMeta({
 <template>
   <div class="min-h-dvh overflow-x-clip bg-slate-50 font-sans text-slate-800 antialiased selection:bg-red-500 selection:text-white">
     <!-- 1. HERO BANNER SECTION (Corporate Profile Polish) -->
-    <section class="relative w-full min-h-[440px] sm:min-h-[480px] md:min-h-[520px] lg:min-h-[540px] max-h-[600px] bg-neutral-900 overflow-hidden group/hero animate-hero-down flex flex-col justify-center">
+    <section class="relative w-full h-[100dvh] min-h-[580px] bg-neutral-900 overflow-hidden group/hero animate-hero-down flex flex-col justify-center">
       <!-- High-res Corporate Graphic Background -->
       <img 
         src="/assets/img/karir-hero-bg.png" 
@@ -422,7 +424,7 @@ useSeoMeta({
     </section>
 
     <!-- 2. QUICK CORPORATE STATS STRIP (With Animated Counters) -->
-    <section ref="statsSectionRef" class="relative z-20 -mt-10 sm:-mt-14 max-w-[1246px] mx-auto px-4 sm:px-8 lg:px-10">
+    <section id="karir-content" ref="statsSectionRef" class="relative z-20 pt-8 sm:pt-12 max-w-[1246px] mx-auto px-4 sm:px-8 lg:px-10">
       <div class="bg-white rounded-2xl shadow-xl border border-slate-200/80 p-5 sm:p-8 grid grid-cols-2 md:grid-cols-4 gap-x-4 gap-y-6 sm:gap-8">
         <!-- Stat 1: Tahun Pengalaman -->
         <div class="flex flex-col items-center text-center px-1 sm:px-3">

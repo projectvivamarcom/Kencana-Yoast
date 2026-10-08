@@ -80,45 +80,45 @@ export const useNokSpcProduct = () => {
   const features: RoofingFeatureItem[] = [
     {
       id: 'feat-1',
-      title: 'Tutup Rapat Celah Bubungan Puncak',
+      title: 'Material berkualitas tinggi',
       description:
-        'Mencegah air hujan, rembesan embun, dan partikel debu masuk ke dalam ruangan melalui celah antar-atap di puncak.',
-      iconName: 'ShieldCheck'
+        'Terbuat dari baja ringan Bj. LAS G550 dengan kekuatan tarik minimal 550 MPa, memberikan daya tahan ekstra terhadap beban dan benturan.',
+      iconName: 'coil (1) 1.png'
     },
     {
       id: 'feat-2',
-      title: 'Profil Trapesium Kokoh & Modern',
+      title: 'Ringan & Mudah Dipasang',
       description:
-        'Tekukan bertingkat khusus menambah kekakuan mekanis lembaran nok terhadap beban angin dan injakan saat proses instalasi.',
-      iconName: 'Layers'
+        'Bobot yang ringan memudahkan pemasangan serta mengurangi beban pada struktur rangka atap.',
+      iconName: 'fabric 1.png'
     },
     {
       id: 'feat-3',
-      title: 'Baja Lapis Zinium SNI 4096:2007',
+      title: 'Presisi & Hasil Rapi',
       description:
-        'Bahan baku berkualitas tinggi dengan lapisan AZ100 yang memberikan perlindungan karat jangka panjang.',
-      iconName: 'ShieldAlert'
+        'Diproduksi dengan teknologi modern untuk hasil yang presisi, rapi',
+      iconName: 'setting 1.png'
     },
     {
       id: 'feat-4',
-      title: 'Ukuran Sayap Lebar 385 mm',
+      title: 'Tahan Cuaca Ekstrem',
       description:
-        'Memberikan area penutupan yang luas pada gelombang atap industri bentang lebar sehingga tempias air angin tidak dapat masuk.',
-      iconName: 'Droplets'
+        'Dirancang untuk menghadapi panas terik, hujan deras, dan kelembapan tinggi tanpa mengurangi kualitas dan daya tahannya.',
+      iconName: 'weather-warning 1.png'
     },
     {
       id: 'feat-5',
-      title: 'Bobot Ringan & Aman Terhadap Gempa',
+      title: 'Tampilan Estetik',
       description:
-        'Beban mati sangat ringan sehingga tidak membebani kuda-kuda maupun gording atap baja ringan.',
-      iconName: 'Feather'
+        'Menambah kesan elegan pada atap rumah Anda',
+      iconName: 'star 1.png'
     },
     {
       id: 'feat-6',
-      title: 'Pilihan Warna Selaras dengan Atap',
+      title: 'Tahan karat',
       description:
-        'Dapat dipesan dengan variasi warna Color Coated Zinium yang serasi dengan warna atap utama bangunan.',
-      iconName: 'Sparkles'
+        'Dilengkapi dengan pelapis aluminium seng yang melindungi dari korosi.',
+      iconName: 'benefit 1 [Vectorized].png'
     }
   ]
 

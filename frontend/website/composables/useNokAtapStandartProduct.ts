@@ -80,45 +80,45 @@ export const useNokAtapStandartProduct = () => {
   const features: RoofingFeatureItem[] = [
     {
       id: 'feat-1',
-      title: 'Pencegah Bocor Paling Andal',
+      title: 'Material berkualitas tinggi',
       description:
-        'Sayap nok yang lebar 350 mm menjamin air hujan tidak akan merembes melewati celah sambungan kedua lereng atap.',
-      iconName: 'ShieldCheck'
+        'Terbuat dari baja ringan Bj. LAS G550 dengan kekuatan tarik minimal 550 MPa, memberikan daya tahan ekstra terhadap beban dan benturan.',
+      iconName: 'coil (1) 1.png'
     },
     {
       id: 'feat-2',
-      title: 'Baja Berkualitas Zinium SNI 4096',
+      title: 'Ringan & Mudah Dipasang',
       description:
-        'Diproduksi dari baja lapis paduan aluminium-seng berdaya tahan karat puluhan tahun dengan standar jaminan mutu nasional.',
-      iconName: 'ShieldAlert'
+        'Bobot yang ringan memudahkan pemasangan serta mengurangi beban pada struktur rangka atap.',
+      iconName: 'fabric 1.png'
     },
     {
       id: 'feat-3',
-      title: 'Panjang Efisien 4 Meter',
+      title: 'Presisi & Hasil Rapi',
       description:
-        'Panjang lembaran 4 meter mempercepat proses perakitan di lapangan serta meminimalkan jumlah sambungan tumpangan.',
-      iconName: 'Layers'
+        'Diproduksi dengan teknologi modern untuk hasil yang presisi, rapi',
+      iconName: 'setting 1.png'
     },
     {
       id: 'feat-4',
-      title: 'Universal untuk Semua Atap Spandek',
+      title: 'Tahan Cuaca Ekstrem',
       description:
-        'Sangat fleksibel diaplikasikan pada atap industri Ecospan, Ecotrim, maupun atap gelombang perumahan KR-series.',
-      iconName: 'Sparkles'
+        'Dirancang untuk menghadapi panas terik, hujan deras, dan kelembapan tinggi tanpa mengurangi kualitas dan daya tahannya.',
+      iconName: 'weather-warning 1.png'
     },
     {
       id: 'feat-5',
-      title: 'Pemasangan Mudah & Ringan',
+      title: 'Tampilan Estetik',
       description:
-        'Mudah dibentuk dan dipotong di lokasi kerja serta memiliki bobot ringan yang ramah bagi rangka atap baja ringan.',
-      iconName: 'Feather'
+        'Menambah kesan elegan pada atap rumah Anda',
+      iconName: 'star 1.png'
     },
     {
       id: 'feat-6',
-      title: 'Warna Selaras & Tahan Cuaca Tropis',
+      title: 'Tahan karat',
       description:
-        'Tersedia dalam beragam warna color coated cat oven bermutu tinggi yang tahan pudar di bawah terik matahari tropis.',
-      iconName: 'Droplets'
+        'Dilengkapi dengan pelapis aluminium seng yang melindungi dari korosi.',
+      iconName: 'benefit 1 [Vectorized].png'
     }
   ]
 

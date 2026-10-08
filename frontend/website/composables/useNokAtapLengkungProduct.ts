@@ -80,45 +80,45 @@ export const useNokAtapLengkungProduct = () => {
   const features: RoofingFeatureItem[] = [
     {
       id: 'feat-1',
-      title: 'Khusus Konstruksi Atap Lengkung',
+      title: 'Material berkualitas tinggi',
       description:
-        'Satu-satunya solusi penutup nok yang secara geometris pas dengan profil atap lengkung dan kanopi curved Kencana.',
-      iconName: 'Layers'
+        'Terbuat dari baja ringan Bj. LAS G550 dengan kekuatan tarik minimal 550 MPa, memberikan daya tahan ekstra terhadap beban dan benturan.',
+      iconName: 'coil (1) 1.png'
     },
     {
       id: 'feat-2',
-      title: 'Baja Lapis Zinium SNI 4096:2007',
+      title: 'Ringan & Mudah Dipasang',
       description:
-        'Material paduan aluminium-seng AZ100 yang kuat, tidak rapuh saat diproses crimping, dan tahan karat puluhan tahun.',
-      iconName: 'ShieldCheck'
+        'Bobot yang ringan memudahkan pemasangan serta mengurangi beban pada struktur rangka atap.',
+      iconName: 'fabric 1.png'
     },
     {
       id: 'feat-3',
-      title: 'Cegah Kebocoran pada Sudut Busur',
+      title: 'Presisi & Hasil Rapi',
       description:
-        'Sayap selebar 175 mm pada kedua sisi menutupi gelombang atap dengan rapat, memutus resiko rembesan air tempias.',
-      iconName: 'Droplets'
+        'Diproduksi dengan teknologi modern untuk hasil yang presisi, rapi',
+      iconName: 'setting 1.png'
     },
     {
       id: 'feat-4',
-      title: 'Tahan Terpaan Angin Kencang',
+      title: 'Tahan Cuaca Ekstrem',
       description:
-        'Bentuk aerodinamis mengikuti kelengkungan kubah sehingga tidak menahan tekanan angin angkat (uplift wind).',
-      iconName: 'ShieldAlert'
+        'Dirancang untuk menghadapi panas terik, hujan deras, dan kelembapan tinggi tanpa mengurangi kualitas dan daya tahannya.',
+      iconName: 'weather-warning 1.png'
     },
     {
       id: 'feat-5',
-      title: 'Modul Praktis & Presisi',
+      title: 'Tampilan Estetik',
       description:
-        'Panjang 0.55 meter memudahkan aplikator dalam menyusun tumpangan overlap yang rapi dan seragam di atas busur atap.',
-      iconName: 'Feather'
+        'Menambah kesan elegan pada atap rumah Anda',
+      iconName: 'star 1.png'
     },
     {
       id: 'feat-6',
-      title: 'Pilihan Warna Selaras',
+      title: 'Tahan karat',
       description:
-        'Tersedia dalam varian warna color coated Zinium yang serasi dengan warna lembaran atap lengkung Anda.',
-      iconName: 'Sparkles'
+        'Dilengkapi dengan pelapis aluminium seng yang melindungi dari korosi.',
+      iconName: 'benefit 1 [Vectorized].png'
     }
   ]
 

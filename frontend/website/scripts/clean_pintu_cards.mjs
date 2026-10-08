@@ -51,7 +51,10 @@ async function cleanCards() {
         if (info.channels === 4) data[idx + 3] = 255;
       }
     }
-    await sharp(data, { raw: info }).png().toFile(kmCleanPath);
+    await sharp(data, { raw: info })
+      .extract({ left: 0, top: 0, width: 1304, height: 876 })
+      .png()
+      .toFile(kmCleanPath);
     console.log('Saved clean card-pintu-kamar-mandi-clean.png');
   }
 

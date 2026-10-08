@@ -76,49 +76,56 @@ export const useTrimlockProduct = () => {
     }
   ]
 
-  // Features converted into pure HTML cards with Lucide icons
+  // Features matching live site (Group-48096728-scaled.png)
   const features: RoofingFeatureItem[] = [
     {
       id: 'feat-1',
-      title: 'Bebas Lubang Sekrup Luar',
+      title: 'Sesuai untuk bentangan lebar',
       description:
-        'Sistem penguncian tersembunyi (concealed fixing) tanpa pelubangan sekrup tembus pada lembaran, menjaga permukaan atap mulus dan terproteksi maksimal.',
-      iconName: 'EyeOff'
+        'Sesuai untuk bangunan dengan bentangan lebar dan landai (sudut kecil)',
+      icon: '/assets/img/icon/warehouse 1.png'
     },
     {
       id: 'feat-2',
-      title: 'Proteksi Anti Bocor 100%',
+      title: 'Tahan bocor',
       description:
-        'Tanpa titik penetrasi sekrup pada permukaan atas, mengeliminasi potensi rembesan air hujan dan korosi kepala baut secara total.',
-      iconName: 'Droplets'
+        'Memberikan ketahanan tinggi terhadap kebocoran',
+      icon: '/assets/img/icon/rain (1) 1.png'
     },
     {
       id: 'feat-3',
-      title: 'Profil Rusuk 30 mm',
+      title: 'Pemasangan mudah',
       description:
-        'Desain alur rusuk tinggi 30 mm dengan lebar efektif 760 mm mampu mengalirkan limpasan air secara optimal.',
-      iconName: 'SlidersHorizontal'
+        'Pemasangan cepat, mudah dan efisien',
+      icon: '/assets/img/icon/setting 1.png'
     },
     {
       id: 'feat-4',
-      title: 'Ketahanan Daya Hisap Angin Tinggi',
+      title: 'Sistem tumpangan',
       description:
-        'Klip pengunci baja galvanis mutu tinggi mencengkeram rusuk lembaran secara kokoh dan seragam terhadap terpaan angin badai tropis.',
-      iconName: 'Wind'
+        'Sistem tumpangan (overlapping yang saling mengunci sempurna dengan sudut tertutup',
+      icon: '/assets/img/icon/Union-1.png'
     },
     {
       id: 'feat-5',
-      title: 'Baja High-Tensile G550',
+      title: 'Fasilitas Roll On Site (ROS)',
       description:
-        'Dibuat dari baja mutu tinggi bertegangan leleh minimum 550 MPa standar SNI, menjamin kekuatan struktural bentang panjang tanpa lendut.',
-      iconName: 'ShieldCheck'
+        '>14 M dapat menggunakan ROS',
+      icon: '/assets/img/icon/rolling 1.png'
     },
     {
       id: 'feat-6',
-      title: 'Lapisan Zinium Anti Karat',
+      title: 'Tahan karat',
       description:
-        'Paduan 55% Aluminium, 43.5% Seng, dan 1.5% Silikon memberikan perlindungan korosi hingga 4x lebih tahan lama dibandingkan seng biasa.',
-      iconName: 'Sparkles'
+        'Memakai bahan yang berkualitas yang tidak mudah berkarat',
+      icon: '/assets/img/icon/benefit 1 [Vectorized].png'
+    },
+    {
+      id: 'feat-7',
+      title: 'Menahan beban angin yang cukup kuat',
+      description:
+        'Sistem fixing strap menahan lembaran atap secara menyeluruh, teruji aman terhadap beban hisap angin badai.',
+      icon: '/assets/img/icon/shield (6) 1.png'
     }
   ]
 

@@ -77,48 +77,49 @@ export const useKr12Product = () => {
   ]
 
   // Features converted into pure HTML cards with Lucide icons
+  // Features matching live site (Group-48096688-1-scaled.png)
   const features: RoofingFeatureItem[] = [
     {
       id: 'feat-1',
-      title: '12 Gelombang Ekstra Lebar',
+      title: 'Sesuai untuk bentangan lebar',
       description:
-        'Mengoptimalkan penyaluran air hujan melalui 12 jalur aliran teratur, mencegah genangan lokal pada bidang atap luas.',
-      iconName: 'Layers'
+        'Sesuai untuk bangunan dengan bentangan lebar dan landai (sudut kecil)',
+      icon: '/assets/img/icon/warehouse 1.png'
     },
     {
       id: 'feat-2',
-      title: 'Alur Pengaman Anti-Bocor',
+      title: 'Tahan bocor',
       description:
-        'Alur pengaman kapiler terintegrasi pada sayap sambungan menahan rembesan air hujan saat terjadi angin kencang bertekanan tinggi.',
-      iconName: 'Droplets'
+        'Memberikan ketahanan tinggi terhadap kebocoran',
+      icon: '/assets/img/icon/rain (1) 1.png'
     },
     {
       id: 'feat-3',
-      title: 'Efisiensi Luasan Maksimal',
+      title: 'Tahan Karat',
       description:
-        'Lebar efektif 930 mm menghasilkan jumlah lembaran yang lebih sedikit per meter persegi dan mempercepat penyelesaian proyek.',
-      iconName: 'Maximize2'
+        'Memakai bahan yang berkualitas',
+      icon: '/assets/img/icon/benefit 1 [Vectorized].png'
     },
     {
       id: 'feat-4',
-      title: 'Baja High-Tensile G550',
+      title: 'Ukuran sesuai permintaan',
       description:
-        'Dibuat dari baja mutu tinggi bertegangan leleh minimum 550 MPa standar SNI yang kokoh menahan beban hisap angin badai.',
-      iconName: 'ShieldCheck'
+        'Jarak dan panjang sesuai pesanan',
+      icon: '/assets/img/icon/width 1.png'
     },
     {
       id: 'feat-5',
-      title: 'Daya Tahan Angin & Gempa',
+      title: 'Fasilitas Roll On Site (ROS)',
       description:
-        'Distribusi beban gelombang yang seimbang memberikan ketahanan tinggi terhadap gaya hisap angin badai serta bobot yang ringan aman gempa.',
-      iconName: 'Wind'
+        '>14 M dapat menggunakan ROS',
+      icon: '/assets/img/icon/rolling 1.png'
     },
     {
       id: 'feat-6',
-      title: 'Ketahanan Karat Zinium Tropis',
+      title: 'Daya tampung air lebih besar',
       description:
-        'Lapisan paduan 55% Aluminium dan seng memberikan ketahanan karat prima terhadap cuaca panas dan curah hujan tropis Indonesia.',
-      iconName: 'Sparkles'
+        'Aliran pembuangan limpasan air hujan lebih optimal',
+      icon: '/assets/img/icon/rain (3) 1.png'
     }
   ]
 

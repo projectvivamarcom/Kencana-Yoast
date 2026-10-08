@@ -80,45 +80,45 @@ export const useNokBulatProduct = () => {
   const features: RoofingFeatureItem[] = [
     {
       id: 'feat-1',
-      title: 'Estetika Setengah Lingkaran Elegan',
+      title: 'Material berkualitas tinggi',
       description:
-        'Memberikan aksen lengkung yang anggun dan mewah pada garis bubungan atap, cocok untuk gaya rumah mediterania maupun tropis modern.',
-      iconName: 'Sparkles'
+        'Terbuat dari baja ringan Bj. LAS G550 dengan kekuatan tarik minimal 550 MPa, memberikan daya tahan ekstra terhadap beban dan benturan.',
+      iconName: 'coil (1) 1.png'
     },
     {
       id: 'feat-2',
-      title: 'Tahan Terpaan Angin Aerodinamis',
+      title: 'Ringan & Mudah Dipasang',
       description:
-        'Kontur lengkung menyalurkan hembusan angin badai secara merata ke samping tanpa menumpuk tekanan angkat pada paku sekrup.',
-      iconName: 'ShieldAlert'
+        'Bobot yang ringan memudahkan pemasangan serta mengurangi beban pada struktur rangka atap.',
+      iconName: 'fabric 1.png'
     },
     {
       id: 'feat-3',
-      title: 'Baja Lapis Zinium SNI 4096:2007',
+      title: 'Presisi & Hasil Rapi',
       description:
-        'Ketahanan korosi superior dari paduan aluminium-seng AZ100 yang teruji tahan karat dalam berbagai cuaca ekstrem.',
-      iconName: 'ShieldCheck'
+        'Diproduksi dengan teknologi modern untuk hasil yang presisi, rapi',
+      iconName: 'setting 1.png'
     },
     {
       id: 'feat-4',
-      title: 'Menutup Celah Puncak Sempurna',
+      title: 'Tahan Cuaca Ekstrem',
       description:
-        'Melindungi loteng dari penetrasi tempias air hujan, debu, dan masuknya binatang liar seperti burung dan tikus.',
-      iconName: 'Droplets'
+        'Dirancang untuk menghadapi panas terik, hujan deras, dan kelembapan tinggi tanpa mengurangi kualitas dan daya tahannya.',
+      iconName: 'weather-warning 1.png'
     },
     {
       id: 'feat-5',
-      title: 'Bobot Ringan & Aman Terhadap Gempa',
+      title: 'Tampilan Estetik',
       description:
-        'Hanya sebagian kecil dari berat nok tanah liat atau beton, sangat aman menopang di atas struktur rangka baja ringan.',
-      iconName: 'Feather'
+        'Menambah kesan elegan pada atap rumah Anda',
+      iconName: 'star 1.png'
     },
     {
       id: 'feat-6',
-      title: 'Pemasangan Praktis Modul 0.90 M',
+      title: 'Tahan karat',
       description:
-        'Panjang 90 cm fleksibel dipasang pada garis bubungan atap lurus maupun jurai luar yang bersudut rumit.',
-      iconName: 'Layers'
+        'Dilengkapi dengan pelapis aluminium seng yang melindungi dari korosi.',
+      iconName: 'benefit 1 [Vectorized].png'
     }
   ]
 

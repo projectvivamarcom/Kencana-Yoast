@@ -2,6 +2,7 @@
 import type { CeilingFeatureItem } from '~/composables/useCeilingProduct'
 import { Sparkles } from 'lucide-vue-next'
 import { useI18n } from '~/composables/useI18n'
+import { getFeatureIconUrl } from '~/composables/useProductFeatureIcon'
 
 const { t } = useI18n()
 
@@ -23,14 +24,14 @@ defineProps<{
       <!-- Features Grid: 4 Columns matching original graphic layout -->
       <div class="grid grid-cols-2 md:grid-cols-4 gap-y-8 sm:gap-y-12 gap-x-6 sm:gap-x-10 lg:gap-x-12">
         <div
-          v-for="item in features"
+          v-for="(item, idx) in features"
           :key="item.id"
           class="flex flex-col items-start space-y-2 group"
         >
           <!-- Feature Icon -->
           <div class="w-12 h-12 flex items-center justify-start">
             <img
-              :src="item.icon"
+              :src="getFeatureIconUrl(item, idx)"
               :alt="item.title"
               class="w-auto h-10 object-contain group-hover:scale-105 transition-transform duration-200"
             />

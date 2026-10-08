@@ -41,6 +41,14 @@ const handleMouseLeave = () => {
   }, 200)
 }
 
+const handleDropdownEnter = () => {
+  if (dropdownTimer) clearTimeout(dropdownTimer)
+}
+
+const isDesktopDropdownOpen = computed(() => {
+  return activeDropdown.value === 'produk' || activeDropdown.value === 'perusahaan'
+})
+
 const { user, isLoggedIn, openAuthModal, openHistoryDrawer, logout } = useMemberAuth()
 
 const handleScroll = () => {
@@ -485,14 +493,15 @@ const searchResults = computed(() => {
       leave-to-class="opacity-0 -translate-y-2"
     >
       <div 
-        v-show="activeDropdown === 'produk'"
+        v-show="isDesktopDropdownOpen"
         class="hidden lg:block w-full pt-1.5 pb-4 pointer-events-auto"
-        @mouseenter="handleMouseEnter('produk')"
+        @mouseenter="handleDropdownEnter"
         @mouseleave="handleMouseLeave"
       >
         <div class="w-full max-w-[1080px] xl:max-w-[1140px] mx-auto px-4 sm:px-6">
           <div class="bg-white text-slate-800 rounded-2xl shadow-2xl border border-slate-100/90 py-5 sm:py-6 px-6 sm:px-8">
-            <div class="grid grid-cols-5 gap-5 xl:gap-6">
+            <!-- Produk Mega Menu Content -->
+            <div v-if="activeDropdown === 'produk'" class="grid grid-cols-5 gap-5 xl:gap-6">
               <div v-for="cat in produkCategories" :key="cat.title" class="space-y-2.5">
                 <!-- Category Header with solid dark underline -->
                 <div>
@@ -526,29 +535,9 @@ const searchResults = computed(() => {
                 </ul>
               </div>
             </div>
-          </div>
-        </div>
-      </div>
-    </transition>
 
-    <!-- Desktop Perusahaan Dropdown (Consistent Bounded Panel) -->
-    <transition
-      enter-active-class="transition duration-200 ease-out"
-      enter-from-class="opacity-0 -translate-y-2"
-      enter-to-class="opacity-100 translate-y-0"
-      leave-active-class="transition duration-150 ease-in"
-      leave-from-class="opacity-100 translate-y-0"
-      leave-to-class="opacity-0 -translate-y-2"
-    >
-      <div 
-        v-show="activeDropdown === 'perusahaan'"
-        class="hidden lg:block w-full pt-1.5 pb-4 pointer-events-auto"
-        @mouseenter="handleMouseEnter('perusahaan')"
-        @mouseleave="handleMouseLeave"
-      >
-        <div class="w-full max-w-[1080px] xl:max-w-[1140px] mx-auto px-4 sm:px-6">
-          <div class="bg-white text-slate-800 rounded-2xl shadow-2xl border border-slate-100/90 py-5 sm:py-6 px-6 sm:px-8">
-            <div class="grid grid-cols-5 gap-5 xl:gap-6">
+            <!-- Perusahaan Dropdown Content -->
+            <div v-else-if="activeDropdown === 'perusahaan'" class="grid grid-cols-5 gap-5 xl:gap-6">
               <!-- Profil Perusahaan spanning Column 1 and Column 2 matching Produk columns layout -->
               <div class="col-span-2 space-y-2.5">
                 <!-- Category Header with solid dark underline spanning Col 1 and Col 2 -->

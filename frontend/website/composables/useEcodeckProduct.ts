@@ -81,45 +81,40 @@ export const useEcodeckProduct = () => {
   const features: RoofingFeatureItem[] = [
     {
       id: 'feat-1',
-      title: 'Motif Sirip Pengaku Connector',
+      title: 'Motif sirip pengaku sebagai connector',
       description:
-        'Cengkeraman mekanis antara baja dan beton jauh lebih kuat sehingga pelat lantai menjadi satu kesatuan komposit yang kaku.',
-      iconName: 'Layers'
+        'Dapat memberikan pegangan (gigitan) pada beton jauh lebih kuat dibandingkan produk lainnya apabila sudah di cor. Dapat mencegah adanya getaran atau pergeseran beton',
+      iconName: 'right 1.png'
     },
     {
       id: 'feat-2',
-      title: 'Hemat Biaya & Waktu Pengecoran',
-      description:
-        'Mengurangi volume beton cor hingga ±0.0235 m³/m² serta mengeliminasi proses bongkar-pasang bekisting kayu tradisional.',
-      iconName: 'Activity'
+      title: 'Menahan luberan air beton cor',
+      description: 'menghasilkan beton lebih rapi dan sempurna',
+      iconName: 'concrete 1.png'
     },
     {
       id: 'feat-3',
-      title: 'Lebar Efektif Luas 1000 mm',
-      description:
-        'Lebar 1 meter utuh mempercepat proses pemasangan lembaran di lapangan dan mengurangi jumlah sambungan antar lembar.',
-      iconName: 'ShieldCheck'
+      title: 'Hemat beton hingga 18.31%',
+      description: 'Mengurangi kubikasi cor beton secara signifikan',
+      iconName: 'money-2 1 [Vectorized].png'
     },
     {
       id: 'feat-4',
-      title: 'Tulangan Bawah Permanen',
-      description:
-        'Menggantikan besi tulangan lentur bawah pelat lantai, sehingga hanya memerlukan tulangan atas (wire mesh) susut.',
-      iconName: 'CheckCircle2'
+      title: 'Zero Waste Bekisting dan Irit Perancah',
+      description: 'Mengurangi kebutuhan kayu bekisting dan tiang perancah',
+      iconName: 'house (1) 1.png'
     },
     {
       id: 'feat-5',
-      title: 'Tahan Karat & Api',
-      description:
-        'Lapisan pelindung galvanis berkualitas mencegah korosi di bawah plat lantai dan meningkatkan ketahanan terhadap bahaya kebakaran.',
-      iconName: 'Flame'
+      title: 'Sistem sambungan anti rembes ketika pengecoran beton',
+      description: 'Mencegah kebocoran pasta semen saat proses pengecoran',
+      iconName: 'leaking 1.png'
     },
     {
       id: 'feat-6',
-      title: 'Permukaan Bawah Rapi',
-      description:
-        'Bagian bawah dak lantai tampak rapi dan bersih dengan pola industrial modern yang dapat langsung diekspos tanpa perlu plesteran.',
-      iconName: 'Sparkles'
+      title: 'Tahan korosi karena dilapisi dengan bahan zinc',
+      description: 'Perlindungan maksimal dari lapisan zinc berkualitas',
+      iconName: 'benefit 1 [Vectorized].png'
     }
   ]
 

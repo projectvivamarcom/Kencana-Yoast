@@ -77,70 +77,70 @@ export const useEcospanProduct = () => {
     }
   ]
 
-  // 9 Features converted from Group-48096686-scaled.png infographic into pure HTML code cards with Lucide icons
+  // 9 Features matching live site (Group-48096686-scaled.png)
   const features: RoofingFeatureItem[] = [
     {
       id: 'feat-1',
-      title: 'Alur Kapiler Anti Bocor',
+      title: 'Sesuai untuk bentangan lebar',
       description:
-        'Alur kapiler ganda pada sambungan tumpangan samping mencegah rembesan air akibat daya kapilaritas dan terpaan badai hujan tropis.',
-      iconName: 'Droplets'
+        'Sesuai untuk bangunan dengan bentangan lebar dan landai (sudut kecil)',
+      icon: '/assets/img/icon/warehouse 1.png'
     },
     {
       id: 'feat-2',
-      title: 'Efisiensi Bentang Lebar',
+      title: 'Sistem tumpangan',
       description:
-        'Pilihan lebar efektif 750 mm dan 1000 mm (1 meter penuh) memangkas jumlah sambungan overlapping, menghemat pemakaian material dan waktu perakitan.',
-      iconName: 'Maximize2'
+        'Sistem tumpangan (overlapping yang saling mengunci sempurna dengan sudut tertutup',
+      icon: '/assets/img/icon/Union-1.png'
     },
     {
       id: 'feat-3',
-      title: 'Hemat Biaya Rangka Gording',
+      title: 'Pengikat tersembunyi',
       description:
-        'Kekakuan profil rusuk trapesium memungkinkan jarak bentang antar gording lebih renggang tanpa mengorbankan lendutan struktural bangunan.',
-      iconName: 'Coins'
+        'Sistem pengikat yang tersembunyi di bawah profil dan sistem penjepitan',
+      icon: '/assets/img/icon/no-vision 1.png'
     },
     {
       id: 'feat-4',
-      title: 'Bisa Dibentuk Melengkung',
+      title: 'Tahan bocor',
       description:
-        'Dapat melalui proses crimping pabrikasi untuk atap melengkung tanpa risiko patah, ideal untuk kanopi modern, fasilitas olahraga, dan hanggar bandara.',
-      iconName: 'Layers'
+        'Memberikan ketahanan tinggi terhadap kebocoran',
+      icon: '/assets/img/icon/rain (1) 1.png'
     },
     {
       id: 'feat-5',
-      title: 'Baja Mutu Tinggi G550',
+      title: 'Pemasangan Cepat',
       description:
-        'Bahan dasar baja mutu tinggi berkekuatan tarik leleh minimum 550 MPa, terbukti tangguh menghadapi beban dinamis dan terpaan angin badai.',
-      iconName: 'ShieldCheck'
+        'Pemasangan cepat dengan hasil akhir rapi dan sejajar',
+      icon: '/assets/img/icon/practice 1.png'
     },
     {
       id: 'feat-6',
-      title: 'Tahan Terpaan Angin & Gempa',
+      title: 'Menahan beban angin yang cukup kuat',
       description:
-        'Distribusi beban seimbang pada profil trapesium memberikan daya tahan cengkeram merata pada sekrup gording serta struktur yang sangat ringan.',
-      iconName: 'Wind'
+        'Sistem fixing strap menahan lembaran atap secara menyeluruh, teruji aman terhadap beban hisap angin badai.',
+      icon: '/assets/img/icon/shield (6) 1.png'
     },
     {
       id: 'feat-7',
-      title: 'Ketahanan Korosi Zinium',
+      title: 'Dapat Melengkung',
       description:
-        'Paduan 55% Aluminium, 43.5% Seng, dan 1.5% Silikon memberikan ketahanan karat superior hingga 4x lebih tahan lama dibandingkan pelat seng galvanis biasa.',
-      iconName: 'Sparkles'
+        'Produk dapat melengkung (tanpa proses crimping) dengan minimal panjang 10 meter',
+      icon: '/assets/img/icon/asbestos 1 [Vectorized].png'
     },
     {
       id: 'feat-8',
-      title: 'Sistem Overlap Presisi',
+      title: 'Fasilitas Roll On Site (ROS)',
       description:
-        'Pencetakan roll-forming presisi tinggi menjamin interlock pertemuan lembaran atap saling mengunci rapat, kokoh, dan rapi secara estetika.',
-      iconName: 'Settings2'
+        '>14 M dapat menggunakan ROS',
+      icon: '/assets/img/icon/rolling 1.png'
     },
     {
       id: 'feat-9',
-      title: '7 Pilihan Warna Tropis Tahan Pudar',
+      title: 'Tahan Karat',
       description:
-        'Tersedia dalam 7 pilihan warna Zinium Color berteknologi pigmen UV-resistant premium yang cerah, tahan cuaca tropis, dan tidak mudah pudar.',
-      iconName: 'Award'
+        'Memakai bahan yang berkualitas',
+      icon: '/assets/img/icon/benefit 1 [Vectorized].png'
     }
   ]
 

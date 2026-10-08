@@ -82,45 +82,51 @@ export const useRengProduct = () => {
   const features: RoofingFeatureItem[] = [
     {
       id: 'feat-1',
-      title: 'Kuncian Asimetris Presisi',
-      description:
-        'Sudut lekukan asimetris mempermudah penataan genteng agar lurus sejajar dan mencegah genteng merosot ke bawah.',
-      iconName: 'ShieldCheck'
+      title: 'Ketebalan dan AZ Pasti terjamin',
+      description: 'Sesuai UU SNI NO. 8399 2017',
+      iconName: 'thickness 1 [Vectorized].png'
     },
     {
       id: 'feat-2',
-      title: 'Tidak Mudah Melintir Saat Disekrup',
-      description:
-        'Sayap samping (flange) dilengkapi rusuk penahan putaran baut, membuat sekrup SDS reng menancap kencang tanpa profil terpelintir.',
-      iconName: 'CheckCircle2'
+      title: 'Material G.550 (Tensile Strength)',
+      description: 'Sudah memiliki SNI BjLAS 4096:2007/2019',
+      iconName: 'courage 1 [Vectorized].png'
     },
     {
       id: 'feat-3',
-      title: 'Baja High Tensile G550',
-      description:
-        'Material bermutu tinggi sanggup menahan beban tumpuan genteng keramik, genteng beton, dan beban dinamis angin badai.',
-      iconName: 'Activity'
+      title: 'Profil memiliki rusuk pengaku',
+      description: 'Sehingga kekuatan produk lebih kuat dan kokoh',
+      iconName: 'silhouette 1 [Vectorized].png'
     },
     {
       id: 'feat-4',
-      title: 'Tahan Korosi & Rayap Tropis',
-      description:
-        'Dilapisi paduan Aluminium-Zinc Zinium tahan kelembapan udara tropis, tidak lapuk oleh serangan serangga pemakan kayu.',
-      iconName: 'Flame'
+      title: 'Produk sudah mendapatkan rekomendasi HAKI',
+      description: 'Desain profil inovatif yang resmi bersertifikat HAKI',
+      iconName: 'certificate 1.png'
     },
     {
       id: 'feat-5',
-      title: 'Tersedia Varian TH 25, 30 & 45',
-      description:
-        'Memberikan fleksibilitas teknis bagi arsitek dan kontraktor untuk memilih profil reng sesuai bobot penutup atap yang dipakai.',
-      iconName: 'Layers'
+      title: 'Memiliki software MaxiCAD',
+      description: 'Untuk perhitungan struktur rangka dan beban',
+      iconName: 'software 1.png'
     },
     {
       id: 'feat-6',
-      title: 'Jaminan SNI 8399:2017',
-      description:
-        'Produk resmi bersertifikasi Standar Nasional Indonesia dengan ketebalan dan mutu baja terjamin #TidakTipuTipu.',
-      iconName: 'Award'
+      title: 'Memiliki uji kekuatan tarik (Lab)',
+      description: 'Teruji laboratorium independen untuk memastikan kekuatan tarik maksimal',
+      iconName: 'test-tubes 1 [Vectorized].png'
+    },
+    {
+      id: 'feat-7',
+      title: 'Spangle/bunga baja nampak jelas',
+      description: 'Kristalisasi spangle baja nampak jelas menandakan mutu lapisan optimal',
+      iconName: 'pattern-2 1 [Vectorized].png'
+    },
+    {
+      id: 'feat-8',
+      title: 'Tahan Karat',
+      description: 'Material galvalum bahan yang dikenal memiliki daya tahan terhadap karat dan korosi',
+      iconName: 'benefit 1 [Vectorized].png'
     }
   ]
 

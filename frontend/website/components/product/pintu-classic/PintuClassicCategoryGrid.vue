@@ -37,21 +37,16 @@ const categories = computed(() => [
         :key="cat.id"
         :to="cat.link"
         :aria-label="cat.title"
-        class="category-card group relative block rounded-[20px] overflow-hidden bg-no-repeat bg-center transition-all duration-500 hover:shadow-[0_8px_30px_rgba(0,0,0,0.35)] hover:-translate-y-1"
-        :style="{
-          backgroundImage: `url(${cat.bgImage})`,
-          backgroundSize: '100% 100%'
-        }"
+        class="category-card group relative block rounded-[20px] overflow-hidden bg-[#F6F6F6] transition-all duration-500 hover:shadow-[0_8px_30px_rgba(0,0,0,0.35)] hover:-translate-y-1"
       >
-        <!-- Gradient overlay for readability, darkens slightly on hover -->
-        <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-transparent transition-colors duration-500 group-hover:from-black/80" />
-
         <!-- Subtle zoom on background via a scaled inner layer -->
         <div
           class="absolute inset-0 bg-no-repeat bg-center transition-transform duration-700 ease-out group-hover:scale-105"
           :style="{ backgroundImage: `url(${cat.bgImage})`, backgroundSize: '100% 100%' }"
         />
-        <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-transparent" />
+
+        <!-- Gradient overlay for readability, darkens slightly on hover -->
+        <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-transparent transition-colors duration-500 group-hover:from-black/80 pointer-events-none" />
 
         <!-- Card content -->
         <div class="relative z-10 w-full min-h-[203px] sm:min-h-[260px] md:min-h-[320px] lg:min-h-[350px] p-5 sm:p-6 flex flex-col justify-between">

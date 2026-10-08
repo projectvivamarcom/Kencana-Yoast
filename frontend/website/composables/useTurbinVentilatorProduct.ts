@@ -84,45 +84,37 @@ export const useTurbinVentilatorProduct = () => {
   const features: RoofingFeatureItem[] = [
     {
       id: 'feat-1',
-      title: 'Hemat Energi 100% (Tanpa Listrik)',
+      title: 'Kualitas Premium',
       description:
-        'Berputar secara alami dengan tenaga dorong angin dan konveksi udara panas, menghemat biaya tagihan listrik pabrik selamanya.',
-      iconName: 'Sparkles'
+        'Terbuat dari material berkualitas tinggi yang kuat, kokoh, dan presisi untuk hasil pemasangan yang sempurna.',
+      iconName: 'premium-quality 1 [Vectorized].png'
     },
     {
       id: 'feat-2',
-      title: 'Bebas Perawatan (Maintenance-Free)',
+      title: 'Presisi tinggi',
       description:
-        'Dilengkapi bantalan bearing presisi ganda yang tertutup rapat dari debu dan air sehingga berputar hening tanpa perlu pelumasan rutin.',
-      iconName: 'ShieldCheck'
+        'Ukuran yang akurat dan konsisten memastikan pemasangan lebih mudah dan rapi tanpa celah.',
+      iconName: 'measure 1 [Vectorized].png'
     },
     {
       id: 'feat-3',
-      title: 'Material Tahan Karat & Ringan',
+      title: 'Mudah dipasang',
       description:
-        'Dibuat dari paduan aluminium dan Zinium yang tahan terhadap uap kimia ringan dan hujan asam tropis tanpa risiko berkarat.',
-      iconName: 'ShieldAlert'
+        'Dirancang untuk mempermudah proses instalasi plafon, cocok untuk berbagai jenis proyek konstruksi.',
+      iconName: 'setting 1.png'
     },
     {
       id: 'feat-4',
-      title: 'Desain Anti Bocor & Anti Tampias',
+      title: 'Tampilan profesional',
       description:
-        'Geometri sirip melengkung saling mengunci saat berputar cepat, mencegah tetesan air hujan menerobos masuk ke dalam ruangan.',
-      iconName: 'Droplets'
+        'Finishing halus dan rapi memberikan kesan lebih estetik dan premium pada hasil akhir pemasangan.',
+      iconName: 'premium-quality 1 [Vectorized].png'
     },
     {
       id: 'feat-5',
-      title: 'Kapasitas Hisap Udara Besar',
-      description:
-        'Diameter kincir 61.5 cm mampu menghisap ribuan meter kubik udara panas per jam, menjaga sirkulasi udara gedung tetap segar.',
-      iconName: 'Layers'
-    },
-    {
-      id: 'feat-6',
-      title: 'Pangkon Dudukan Kokoh & Presisi',
-      description:
-        'Dudukan pangkon bawah selebar 74 x 64 cm memudahkan penyesuaian sudut kemiringan pada berbagai profil atap bergelombang.',
-      iconName: 'Feather'
+      title: 'Anti karat dan tahan lama',
+      description: 'Memakai bahan yang berkualitas',
+      iconName: 'benefit 1 [Vectorized].png'
     }
   ]
 

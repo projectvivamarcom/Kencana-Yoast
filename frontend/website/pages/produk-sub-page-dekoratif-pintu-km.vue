@@ -93,7 +93,6 @@ useHead({
     <PintuIntroSection
       :standing-image="productData.illustrationImage"
       :standing-image-alt="isEn ? 'KENCANA Bathroom Door Leaf Sample' : 'Sampel Daun Pintu Kamar Mandi KENCANA'"
-      badge-text="KENCANA Waterproof Door Series"
       :tagline="productData.secondaryTagline"
       :description="productData.tagline"
       :section-title="isEn ? 'Structural Excellence of KENCANA Bathroom Doors' : 'Keunggulan Struktur Pintu Kamar Mandi KENCANA'"
@@ -128,6 +127,8 @@ useHead({
           :metrics="keyMetrics"
           :swatches="colorSwatches"
           :initial-model-id="selectedModelId"
+          :material-title="isEn ? 'Zinium Steel G550' : 'Baja Zinium G550'"
+          :characteristics="isEn ? 'Lightweight steel bathroom doors: highly waterproof, anti-corrosion, termite-proof & warp-resistant for wet areas.' : 'Pintu baja ringan area basah: tahan air & kelembapan tinggi, anti karat, bebas rayap, tidak memuai & higienis seumur hidup.'"
           @select-model="selectModel"
           @open-technical-drawing="openTechnicalDrawing"
         />

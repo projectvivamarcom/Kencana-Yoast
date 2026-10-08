@@ -2,8 +2,10 @@
 import { computed, onMounted, watch, nextTick, unref } from 'vue'
 import { useRoute } from 'vue-router'
 import { useI18n } from '~/composables/useI18n'
+import { useHeroScroll } from '~/composables/useHeroScroll'
 
 const { t, locale } = useI18n()
+useHeroScroll('#article-detail-content')
 
 const route = useRoute()
 const { getArticleBySlug, articles } = await useArticles()
@@ -223,7 +225,7 @@ useHead({
 <template>
   <div class="bg-[#FBFBFB] antialiased text-gray-800">
     <!-- HERO SECTION -->
-    <section class="relative w-full min-h-[300px] sm:min-h-[340px] md:min-h-[380px] lg:min-h-[400px] max-h-[440px] bg-neutral-900 overflow-hidden group/hero animate-hero-down flex flex-col justify-center">
+    <section class="relative w-full h-[100dvh] min-h-[580px] bg-neutral-900 overflow-hidden group/hero animate-hero-down flex flex-col justify-center">
       <img 
         v-if="currentArticle.image"
         :src="currentArticle.image" 
@@ -254,7 +256,7 @@ useHead({
     </section>
 
     <!-- MAIN EDITORIAL CONTENT CONTAINER (2 COLUMNS) -->
-    <main class="max-w-[1440px] mx-auto px-6 lg:px-12 py-12">
+    <main id="article-detail-content" class="max-w-[1440px] mx-auto px-6 lg:px-12 py-12">
       <!-- Breadcrumb -->
       <nav class="flex items-center gap-2 text-xs sm:text-sm text-gray-500 mb-8 pb-4 border-b border-gray-200">
         <NuxtLink to="/" class="hover:text-[#E3000F] transition">{{ t('breadcrumb.home') }}</NuxtLink>

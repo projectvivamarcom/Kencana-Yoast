@@ -164,7 +164,6 @@ useHead({
       v-if="hasIntro"
       :tagline="p.tagline || ''"
       :description="p.description || ''"
-      :category-tag="f.category_tag || (category?.name ? `KENCANA ${category.name.toUpperCase()} SERIES` : '')"
       :product-image="p.thumbnail || f.product_image || '/assets/img/ceiling-standing-trimmed.png'"
       :showcase-heading="f.showcase_heading || `Keunggulan Desain & Struktur ${p.name}`"
       :showcase-items="f.showcase_items || []"

@@ -12,7 +12,7 @@ defineProps<{
 <template>
   <div id="Tipe" class="scroll-mt-28"></div>
   <section id="Aksesoris&Penunjang" class="w-full py-12 sm:py-16 scroll-mt-28 border-t border-slate-200/80">
-    <div class="max-w-[1246px] mx-auto px-4 sm:px-6 lg:px-8 space-y-8 sm:space-y-10">
+    <div class="space-y-8 sm:space-y-10">
 
       <!-- Section Header -->
       <div class="text-center max-w-xl mx-auto space-y-2">
@@ -46,7 +46,6 @@ defineProps<{
 
           <!-- Content -->
           <div class="p-5 sm:p-6">
-            <h3 class="text-base sm:text-lg font-bold text-slate-900 tracking-tight mb-1.5"> </h3>
             <h3 class="text-base sm:text-lg font-bold text-slate-900 tracking-tight mb-4">
               {{ item.name }}
             </h3>

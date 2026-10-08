@@ -4,11 +4,11 @@ import { useI18n } from '~/composables/useI18n'
 
 export interface ParaParaShowcaseItem {
   id: string
-  badge: string
+  badge?: string
   title: string
-  description: string
+  description?: string
   image: string
-  imageAlt: string
+  imageAlt?: string
 }
 
 const { locale } = useI18n()
@@ -26,24 +26,19 @@ defineProps<{
 <template>
   <section class="w-full overflow-hidden bg-white">
     <!-- 1. Intro Section: Centered Product Visual & Professional Company Profile Typography -->
-    <div class="max-w-[1246px] mx-auto px-4 sm:px-6 lg:px-8 pt-10 sm:pt-14 pb-12 sm:pb-16 text-center">
+    <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-12 pt-10 sm:pt-14 pb-12 sm:pb-16 text-center">
       <!-- Centered Product Visual (Clean, Seamless, No Box/Shadow) -->
       <div class="flex justify-center items-center mb-8 sm:mb-10">
         <img
           :src="sideImage"
           alt="Para-Para KENCANA"
-          class="w-auto h-[220px] sm:h-[300px] md:h-[360px] max-w-full object-contain transition-transform duration-500 hover:scale-105"
+          class="w-auto h-[260px] sm:h-[340px] md:h-[400px] lg:h-[440px] max-w-full object-contain transition-transform duration-500 hover:scale-105"
           loading="lazy"
         />
       </div>
 
       <!-- Professional Company Profile Heading & Description -->
       <div class="max-w-3xl mx-auto space-y-3 px-2">
-        <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider text-red-600 bg-red-50 border border-red-100">
-          <span class="w-1.5 h-1.5 rounded-full bg-red-600"></span>
-          {{ badge || 'KENCANA Architectural Decorative Series' }}
-        </div>
-
         <h2 class="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-900 tracking-tight leading-snug">
           {{ heading || (isEn ? 'Lightweight Steel Louver Ceiling Innovation for Modern Architecture Aesthetics' : 'Inovasi Plafon Kisi-Kisi Baja Ringan untuk Estetika Arsitektur Modern') }}
         </h2>
@@ -76,7 +71,7 @@ defineProps<{
 
     <!-- 2. Interactive Feature Showcase Section: 2-Column Grid matching Ceiling & Louvre -->
     <div class="w-full bg-[#F8F9FA] py-10 sm:py-14 lg:py-16 border-y border-slate-200/70">
-      <div class="max-w-[1246px] mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-12">
         <!-- Section Header -->
         <div class="text-center max-w-xl mx-auto mb-8 sm:mb-12">
           <span class="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-slate-500 block mb-1">

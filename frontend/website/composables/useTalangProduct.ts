@@ -51,24 +51,29 @@ export const useTalangProduct = () => {
       ? 'Featuring lightweight construction, aluminium guttering facilitates effortless installation'
       : 'Memiliki berat yang ringan, talang air bahan aluminium memudahkan pemasangan',
     model3dUrl: '/assets/pendukung/talang.glb',
-    materialName: '',
-    materialSub: '',
-    sni: '',
+    materialName: 'Zinium G300',
+    materialSub: isEn.value ? '55% Aluminium, 43.5% Zinc, 1.5% Silicon' : '55% Aluminium, 43.5% Seng, 1.5% Silikon',
+    sni: 'SNI 4096:2007',
     panjangMax: isEn.value ? '4 Meters' : '4 Meter',
-    lapisanPelindung: 'Zinc – Aluminium'
+    lapisanPelindung: 'Zinc – Aluminium (AZ 100)',
+    youtubeUrl: 'https://www.youtube.com/embed/FpJ1VMfHloM'
   }))
 
   const keyMetrics = computed<KeyMetric[]>(() => [
     { label: isEn.value ? 'Effective Width' : 'Lebar Efektif', value: '90 mm' },
     { label: isEn.value ? 'Profile Height' : 'Tinggi Profil', value: '83 mm' },
-    { label: isEn.value ? 'Length' : 'Panjang', value: '4 m' },
-    { label: isEn.value ? 'Thickness' : 'Ketebalan', value: '0.30 | 0.35 | 0.40 | 0.45 | 0.50 mm' },
+    { label: isEn.value ? 'Standard Length' : 'Panjang Standar', value: '4 m' },
+    { label: isEn.value ? 'Thickness Options' : 'Pilihan Ketebalan', value: '0.30 | 0.35 | 0.40 | 0.45 | 0.50 mm' },
   ])
 
-  const components = computed<TalangComponent[]>(() => [
+  const components = computed(() => [
     {
       id: 'talang',
-      name: isEn.value ? 'Gutter' : 'Talang',
+      name: isEn.value ? 'Gutter (Talang)' : 'Talang (Gutter)',
+      subType: isEn.value ? 'Main Roof Gutter Trough' : 'Palung Saluran Utama Atap',
+      dimension: '90 mm x 83 mm x 4 m',
+      thickness: '0.30 - 0.50 mm',
+      role: isEn.value ? 'Collects rainwater runoff smoothly from the roof slopes.' : 'Menampung limpasan air hujan dari bidang atap secara merata.',
       description: isEn.value
         ? 'Trough channel running along the roof perimeter that collects rainwater runoff.'
         : 'Palung atau saluran yang membentang di sekeliling atap, dan mengumpulkan limpasan air hujan dari atap.',
@@ -77,6 +82,10 @@ export const useTalangProduct = () => {
     {
       id: 'downpipe',
       name: 'Downpipe',
+      subType: isEn.value ? 'Vertical Drainage Pipe' : 'Pipa Tegak Saluran Pembuangan',
+      dimension: 'Dia. 75 mm / 3" x 4 m',
+      thickness: '0.30 - 0.50 mm',
+      role: isEn.value ? 'Channels water vertically down from roof gutter to ground drainage.' : 'Menyalurkan air tegak lurus dari talang atas menuju drainase tanah.',
       description: isEn.value
         ? 'Creates a conduit for rainwater to flow from the gutter down to ground drainage.'
         : 'Menciptakan jalur bagi air untuk mengalir dari selokan ke tanah.',
@@ -85,6 +94,10 @@ export const useTalangProduct = () => {
     {
       id: 'support-downpipe',
       name: 'Support Downpipe',
+      subType: isEn.value ? 'Outlet Funnel Adapter' : 'Corong Adaptor Sambungan',
+      dimension: 'Adaptor 90 mm ke 75 mm',
+      thickness: '0.30 - 0.50 mm',
+      role: isEn.value ? 'Connector adapter bridging gutter trough and vertical downpipe.' : 'Penghubung presisi antara dasar saluran talang dan pipa downpipe.',
       description: isEn.value
         ? 'Adapter connector linking the gutter trough and vertical downpipe.'
         : 'Penghubung antara talang dan downpipe.',
@@ -93,6 +106,10 @@ export const useTalangProduct = () => {
     {
       id: 'elbow',
       name: 'Elbow',
+      subType: isEn.value ? 'L-Shaped Pipe Bend' : 'Siku Belokan Pipa 90°',
+      dimension: 'Sudut 90° / 45°',
+      thickness: '0.30 - 0.50 mm',
+      role: isEn.value ? 'Directs water flow smoothly around building corners and walls.' : 'Membelokkan arah aliran air agar merapat rapi ke dinding struktur.',
       description: isEn.value
         ? 'L-shaped elbow fitting directs fluid flow smoothly toward drainage outlets.'
         : 'Menggunakan elbow berbentuk L akan membuat fluida mengalir dengan lancar dan sesuai keinginan.',
@@ -101,6 +118,10 @@ export const useTalangProduct = () => {
     {
       id: 'hanger',
       name: 'Hanger',
+      subType: isEn.value ? 'Gutter Locking Clamp' : 'Klem Gantungan Pengunci Rangka',
+      dimension: 'Interval 60–80 cm',
+      thickness: 'Baja Kokoh Presisi',
+      role: isEn.value ? 'Mounts and locks gutter trough firmly to purlins or fascia.' : 'Mengunci palung talang kokoh ke purlin/gording tanpa melendut.',
       description: isEn.value
         ? 'Mounting bracket to firmly secure and lock gutters onto the purlin.'
         : 'Komponen untuk memasang / mengunci talang pada purlin.',
@@ -109,6 +130,10 @@ export const useTalangProduct = () => {
     {
       id: 'endcap',
       name: 'Endcap',
+      subType: isEn.value ? 'Side End Closure' : 'Penutup Ujung Saluran',
+      dimension: 'Kiri & Kanan (Sepasang)',
+      thickness: '0.30 - 0.50 mm',
+      role: isEn.value ? 'Caps the left and right gutter ends to prevent leaks and overflows.' : 'Menutup ujung saluran agar air tidak meluap ke lisplang bangunan.',
       description: isEn.value
         ? 'Channel end-stop capping the right and left edges of the gutter.'
         : 'Penutup talang dibagian ujung kanan dan ujung kiri.',
@@ -119,8 +144,11 @@ export const useTalangProduct = () => {
   const coreSpecs = computed<SpecItem[]>(() => [
     { label: isEn.value ? 'Effective Width' : 'Lebar Efektif', value: '90 mm' },
     { label: isEn.value ? 'Profile Height' : 'Tinggi Profil', value: '83 mm' },
-    { label: isEn.value ? 'Length' : 'Panjang', value: '4 m' },
-    { label: isEn.value ? 'Thickness' : 'Ketebalan', value: '0.30 | 0.35 | 0.40 | 0.45 | 0.50 mm' },
+    { label: isEn.value ? 'Standard Length' : 'Panjang Standar', value: '4 m' },
+    { label: isEn.value ? 'Thickness Options' : 'Pilihan Ketebalan', value: '0.30 | 0.35 | 0.40 | 0.45 | 0.50 mm', highlight: true },
+    { label: isEn.value ? 'Protective Coating' : 'Lapisan Pelindung', value: 'Zinc – Aluminium (AZ 100)' },
+    { label: isEn.value ? 'Base Material' : 'Bahan Dasar', value: 'Baja Lapis Paduan Aluminium - Seng (BJLAS)' },
+    { label: isEn.value ? 'Application' : 'Aplikasi', value: isEn.value ? 'Roof Rainwater Drainage System' : 'Sistem Saluran Air Hujan Bangunan' }
   ])
 
   const colorSwatches = computed(() => [
@@ -130,46 +158,37 @@ export const useTalangProduct = () => {
 
   const features = computed<TalangFeature[]>(() => [
     {
-      title: isEn.value ? 'Rust & Corrosion Resistant' : 'Tahan Karat & Korosi',
+      title: isEn.value ? 'Rust Resistant' : 'Tahan Karat',
       description: isEn.value
-        ? 'Crafted from Zinium G300 Zinc-Aluminium coated steel SNI 4096:2007, resisting acidic rainwater puddles and extreme weather.'
-        : 'Berbahan dasar Zinium G300 lapis Zinc-Aluminium berstandar SNI 4096:2007 yang tahan terhadap genangan air hujan asam dan cuaca ekstrem.',
-      icon: 'ShieldCheck'
+        ? 'Galvalume material known for high resistance to rust and corrosion'
+        : 'Material galvalum bahan yang dikenal memiliki daya tahan terhadap karat dan korosi',
+      icon: '/assets/img/icon/benefit 1 [Vectorized].png'
     },
     {
-      title: isEn.value ? 'Smooth Water Flow & Leak-Free' : 'Aliran Air Lancar & Anti Rembes',
+      title: isEn.value ? 'More Practical & Faster Installation' : 'Pemasangan lebih praktis & cepat',
       description: isEn.value
-        ? 'Precision trough geometry and slope prevent water stagnation and eliminate leakage risks to fascia, ceilings, and foundations.'
-        : 'Profil palung dan kemiringan presisi mencegah genangan air dan risiko rembesan ke lisplang, plafon, maupun dinding pondasi.',
-      icon: 'Droplets'
+        ? 'Lighter weight makes installation easier and faster'
+        : 'Bobot yang lebih ringan memudahkan pemasangan',
+      icon: '/assets/img/icon/practice 1.png'
     },
     {
-      title: isEn.value ? 'Lightweight & Sturdy' : 'Bobot Ringan & Kuat',
+      title: isEn.value ? 'Affordable Price' : 'Harga yang terjangkau',
       description: isEn.value
-        ? 'High-grade lightweight steel minimizes additional structural loads on roof rafters and purlins.'
-        : 'Material baja ringan berkualitas tinggi meminimalkan beban tambahan pada struktur atap dan purlin bangunan.',
-      icon: 'Feather'
+        ? 'Cost-effective and high-value long-term building investment'
+        : 'Ekonomis dan efisien untuk investasi bangunan jangka panjang',
+      icon: '/assets/img/icon/money 1.png'
     },
     {
-      title: isEn.value ? 'Neat Locking System' : 'Sistem Penguncian Rapi',
-      description: isEn.value
-        ? 'Equipped with precision hangers and support downpipes that fit securely and maintain clean architectural aesthetics.'
-        : 'Dilengkapi gantungan hanger dan corong support downpipe yang pas, kokoh, dan rapi secara estetika arsitektur.',
-      icon: 'Zap'
+      title: isEn.value ? 'Custom Size Upon Request' : 'Ukuran sesuai permintaan',
+      description: 'Custom',
+      icon: '/assets/img/icon/width 1.png'
     },
     {
-      title: isEn.value ? 'Quick & Easy Installation' : 'Pemasangan Mudah & Cepat',
+      title: isEn.value ? 'Lightweight Material' : 'Bahan yang ringan',
       description: isEn.value
-        ? 'Modular components (elbow, endcap, downpipe) can be assembled and connected efficiently on site.'
-        : 'Komponen modular (elbow, endcap, downpipe) dapat dipasang dan disambung dengan cepat dan efisien di lapangan.',
-      icon: 'Ruler'
-    },
-    {
-      title: isEn.value ? 'Eco-Friendly & Hygienic' : 'Ramah Lingkungan & Higienis',
-      description: isEn.value
-        ? 'Safe, non-toxic surface coating that does not contaminate domestic or industrial rainwater harvesting systems.'
-        : 'Lapisan permukaan aman, higienis, dan tidak mencemari sistem penampungan air hujan rumah tangga maupun industri.',
-      icon: 'CheckCircle2'
+        ? 'Lightweight material eases installation without overloading structural fascia'
+        : 'Bahan yang ringan memudahkan pemasangan dan tidak membebani struktur lisplang',
+      icon: '/assets/img/icon/fabric 1.png'
     }
   ])
 
@@ -246,10 +265,7 @@ export const useTalangProduct = () => {
 
   const navSections = computed(() => [
     { id: 'Spesifikasi', label: isEn.value ? 'Specifications' : 'Spesifikasi' },
-    { id: 'Fitur&Keunggulan', label: isEn.value ? 'Features & Advantages' : 'Fitur & Keunggulan' },
-    { id: 'Tipe', label: isEn.value ? 'Types' : 'Tipe' },
-    { id: 'Aksesori&Penunjang', label: isEn.value ? 'Accessories & Support' : 'Aksesori & Penunjang' },
-    { id: 'Instalasi', label: isEn.value ? 'Installation' : 'Instalasi' }
+    { id: 'Fitur&Keunggulan', label: isEn.value ? 'Features & Advantages' : 'Fitur & Keunggulan' }
   ])
 
   const seoData = computed(() => ({

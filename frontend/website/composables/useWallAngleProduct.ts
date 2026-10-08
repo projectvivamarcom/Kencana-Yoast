@@ -124,57 +124,35 @@ export const useWallAngleProduct = () => {
       id: 'feat-1',
       title: 'Kualitas Premium',
       description:
-        'Terbuat dari material Zinium berkualitas tinggi yang kuat, kokoh, dan presisi untuk hasil pemasangan yang sempurna.',
-      iconName: 'Award'
+        'Terbuat dari material berkualitas tinggi yang kuat, kokoh, dan presisi untuk hasil pemasangan yang sempurna.',
+      iconName: 'premium-quality 1 [Vectorized].png'
     },
     {
       id: 'feat-2',
-      title: 'Presisi Tinggi',
+      title: 'Presisi tinggi',
       description:
-        'Ukuran yang akurat dan konsisten memastikan pemasangan lebih mudah dan rapi tanpa celah di sepanjang dinding.',
-      iconName: 'Maximize2'
+        'Ukuran yang akurat dan konsisten memastikan pemasangan lebih mudah dan rapi tanpa celah.',
+      iconName: 'measure 1 [Vectorized].png'
     },
     {
       id: 'feat-3',
-      title: 'Mudah Dipasang',
+      title: 'Mudah dipasang',
       description:
-        'Dirancang untuk mempermudah proses instalasi plafon, cocok untuk berbagai jenis proyek konstruksi residensial dan komersial.',
-      iconName: 'CheckCircle2'
+        'Dirancang untuk mempermudah proses instalasi plafon, cocok untuk berbagai jenis proyek konstruksi.',
+      iconName: 'setting 1.png'
     },
     {
       id: 'feat-4',
-      title: 'Tampilan Profesional',
+      title: 'Tampilan profesional',
       description:
-        'Finishing halus dan rapi memberikan kesan lebih estetik dan premium pada hasil akhir pertemuan plafon dan dinding.',
-      iconName: 'Sparkles'
+        'Finishing halus dan rapi memberikan kesan lebih estetik dan premium pada hasil akhir pemasangan.',
+      iconName: 'premium-quality 1 [Vectorized].png'
     },
     {
       id: 'feat-5',
-      title: 'Anti Karat dan Tahan Lama',
-      description:
-        'Memakai bahan Zinium berpaduan aluminium-seng yang tahan korosi meskipun dipasang pada dinding semen yang lembap.',
-      iconName: 'ShieldCheck'
-    },
-    {
-      id: 'feat-6',
-      title: 'Siku L Presisi 90°',
-      description:
-        'Sudut tekukan tepat siku menjaga kerataan level rangka hollow dan papan plafon di seluruh sudut perimeter ruangan.',
-      iconName: 'Ruler'
-    },
-    {
-      id: 'feat-7',
-      title: 'Anti Rayap & Jamur',
-      description:
-        'Bahan baja lapis tidak dapat dirusak oleh rayap dan kebal jamur, memberikan daya tahan struktural seumur bangunan.',
-      iconName: 'Shield'
-    },
-    {
-      id: 'feat-8',
-      title: 'Efisiensi Konstruksi',
-      description:
-        'Menjadi acuan garis level keliling yang mempercepat kerja tukang dan mengurangi risiko salah potong rangka.',
-      iconName: 'Coins'
+      title: 'Anti karat dan tahan lama',
+      description: 'Memakai bahan yang berkualitas',
+      iconName: 'benefit 1 [Vectorized].png'
     }
   ]
 

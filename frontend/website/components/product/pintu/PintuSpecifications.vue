@@ -57,7 +57,7 @@ defineExpose({
 <template>
   <section id="Spesifikasi" class="w-full py-4 sm:py-8 scroll-mt-28">
     <!-- Key Metrics 4-Column Bar: Moved to Top (Directly below Red Sticky Navbar) -->
-    <div class="mb-6 sm:mb-8 bg-slate-50/70 rounded-xl border border-slate-200/80 p-3.5 sm:p-4">
+    <div class="mb-6 sm:mb-8 bg-slate-50/80 rounded-xl border border-slate-200/80 p-3.5 sm:p-4 shadow-xs">
       <div class="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-0 divide-y md:divide-y-0 md:divide-x divide-slate-200/80">
         <div
           v-for="(metric, idx) in metrics"
@@ -79,41 +79,50 @@ defineExpose({
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-10 items-center">
       <!-- LEFT COLUMN: Interactive Varian Pintu Showcase (Replacing 3D viewer) -->
       <div
-        class="relative w-full aspect-[4/5] sm:aspect-[4/3] lg:aspect-auto lg:h-[420px] rounded-2xl bg-gradient-to-b from-slate-50/80 via-white to-slate-50/60 flex flex-col items-center justify-between p-4 sm:p-5 border border-slate-200/90 shadow-xs"
+        class="relative w-full rounded-2xl sm:rounded-3xl bg-white border border-slate-200/90 shadow-xs flex flex-col justify-between overflow-hidden min-h-[460px] lg:min-h-[480px]"
       >
         <!-- Center: High-Res Transparent Door Visual -->
-        <div class="relative w-full flex-1 flex items-center justify-center py-2">
+        <div class="relative w-full flex-1 flex flex-col items-center justify-center p-4 sm:p-6 bg-gradient-to-b from-slate-50/70 via-white to-slate-50/30">
           <!-- Background Ambient Glow -->
-          <div class="absolute w-48 h-48 rounded-full bg-red-50/60 blur-2xl -z-10 pointer-events-none"></div>
+          <div class="absolute w-52 h-52 rounded-full bg-red-100/40 blur-3xl -z-0 pointer-events-none"></div>
 
           <transition name="fade-model" mode="out-in">
-            <div :key="activeModel?.id" class="h-full flex items-center justify-center">
+            <div :key="activeModel?.id" class="relative z-10 flex flex-col items-center justify-center">
               <img
                 :src="activeModel?.image"
                 :alt="activeModel?.name"
-                class="max-h-[250px] sm:max-h-[280px] lg:max-h-[300px] w-auto object-contain drop-shadow-md"
+                class="h-[250px] sm:h-[270px] lg:h-[290px] w-auto object-contain drop-shadow-md select-none"
                 loading="eager"
               />
+              <!-- Realistic Floor Ground Shadow -->
+              <div class="w-28 sm:w-36 h-2 bg-slate-900/10 blur-[3px] rounded-full mx-auto -mt-1 pointer-events-none"></div>
             </div>
           </transition>
         </div>
 
-        <!-- Bottom: Interactive Model Selector Pills -->
-        <div class="w-full z-10 pt-2 border-t border-slate-200/70">
-          <div class="text-[10px] sm:text-[11px] font-semibold text-slate-500 uppercase tracking-wider text-center mb-1.5">
-            {{ isEn ? 'Select Model Variant:' : 'Pilih Varian Model:' }}
+        <!-- Bottom: Interactive Model Selector Tray -->
+        <div class="w-full bg-slate-50/90 border-t border-slate-200/80 p-3.5 sm:p-4">
+          <div class="flex items-center justify-between mb-2.5 px-0.5">
+            <span class="text-[11px] font-bold text-slate-500 uppercase tracking-wider">
+              {{ isEn ? 'Select Model Variant:' : 'Pilih Varian Model:' }}
+            </span>
+            <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-red-50 border border-red-200/70 text-[#B3000B] text-xs font-bold">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#B3000B]"></span>
+              {{ activeModel?.name }}
+            </div>
           </div>
-          <div class="flex items-center justify-center gap-1.5 sm:gap-2 flex-wrap">
+
+          <div class="grid grid-cols-3 sm:grid-cols-6 lg:grid-cols-3 xl:grid-cols-6 gap-1.5 sm:gap-2">
             <button
               v-for="model in doorModels"
               :key="model.id"
               type="button"
               @click="handleSelectModel(model.id)"
-              class="px-2.5 sm:px-3 py-1 rounded-lg text-xs font-medium transition-all duration-200 cursor-pointer focus:outline-none"
+              class="px-2 sm:px-2.5 py-1.5 rounded-xl text-xs font-semibold transition-all duration-200 cursor-pointer focus:outline-none text-center truncate"
               :class="[
                 activeModelId === model.id
-                  ? 'bg-red-600 text-white font-bold shadow-xs'
-                  : 'bg-white/90 text-slate-700 hover:bg-slate-100 hover:text-slate-900 border border-slate-200/90'
+                  ? 'bg-[#B3000B] text-white font-bold shadow-xs scale-[1.02]'
+                  : 'bg-white text-slate-700 hover:bg-slate-100 hover:text-slate-900 border border-slate-200/90 shadow-2xs'
               ]"
             >
               {{ model.name }}

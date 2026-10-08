@@ -76,49 +76,42 @@ export const useEcotrimProduct = () => {
     }
   ]
 
-  // Features converted from Group-48096647-scaled.png into pure HTML cards with Lucide icons
+  // Features matching live site (Group-48096647-scaled.png)
   const features: RoofingFeatureItem[] = [
     {
       id: 'feat-1',
-      title: 'Inovasi Profil Anti-Penyok',
+      title: 'Mudah Cepat',
       description:
-        'Rusuk mikro pada setiap lembah gelombang meningkatkan momen inersia penampang, membuat atap tidak mudah penyok saat diinjak aplikator di proyek.',
-      iconName: 'ShieldAlert'
+        'Pemasangan cepat dengan hasil akhir rapi dan sejajar',
+      icon: '/assets/img/icon/practice 1.png'
     },
     {
       id: 'feat-2',
-      title: 'Lebar Ekstra 1.060 mm',
+      title: 'Profil pengunci',
       description:
-        'Salah satu profil terlebar di kelasnya, memberikan efisiensi luasan maksimum dan biaya pemasangan per meter persegi yang sangat ekonomis.',
-      iconName: 'Maximize2'
+        'Terdapat profil pengunci pada bibir overlapping',
+      icon: '/assets/img/icon/Union.png'
     },
     {
       id: 'feat-3',
-      title: 'Overlapping Saling Mengunci',
+      title: 'Tahan Karat',
       description:
-        'Desain lipatan overlap yang saling mengait rapat menjamin sambungan lembaran kokoh dan kedap air dari terpaan tempias angin hujan lebat.',
-      iconName: 'Droplets'
+        'Memakai bahan yang berkualitas',
+      icon: '/assets/img/icon/benefit 1 [Vectorized].png'
     },
     {
       id: 'feat-4',
-      title: 'Multifungsi: Atap & Cladding',
+      title: 'Tahan bocor',
       description:
-        'Profil 5 gelombang simetris yang proporsional sangat elegan digunakan baik untuk penutup atap maupun pelapis dinding eksterior pabrik dan gudang.',
-      iconName: 'Building2'
+        'Memberikan ketahanan tinggi terhadap kebocoran',
+      icon: '/assets/img/icon/rain (1) 1.png'
     },
     {
       id: 'feat-5',
-      title: 'Baja High-Tensile G550',
+      title: 'Fasilitas Roll On Site (ROS)',
       description:
-        'Terbuat dari baja mutu tinggi bertegangan tarik leleh ≥ 550 MPa standar SNI, tangguh menahan beban lendut dan hembusan angin badai.',
-      iconName: 'ShieldCheck'
-    },
-    {
-      id: 'feat-6',
-      title: 'Perlindungan Zinium Tropis',
-      description:
-        'Ketahanan karat prima berkat paduan 55% Aluminium, 43.5% Seng, dan 1.5% Silikon yang aktif melindungi dari cuaca ekstrem iklim Indonesia.',
-      iconName: 'Sparkles'
+        '>14 M dapat menggunakan ROS',
+      icon: '/assets/img/icon/rolling 1.png'
     }
   ]
 

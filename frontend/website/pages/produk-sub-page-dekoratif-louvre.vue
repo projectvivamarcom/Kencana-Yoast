@@ -1,4 +1,4 @@
-<script setup lang="ts">
+﻿<script setup lang="ts">
 import { computed } from 'vue'
 import { useLouvreProduct } from '~/composables/useLouvreProduct'
 import ProductHeroBanner from '~/components/product/ProductHeroBanner.vue'
@@ -85,7 +85,6 @@ useHead({
 
     <!-- 2. Intro Section: Heading, Description, Standing Sample & Clean HTML Feature Showcase -->
     <LouvreIntroSection
-      :badge="productData.introBadge"
       :heading="productData.introHeading"
       :description="productData.introDescription"
       :side-image="productData.sideImage"
@@ -126,10 +125,6 @@ useHead({
         />
       </div>
 
-      <!-- Video Panduan Instalasi -->
-      <LouvreInstallationVideo
-        :video-url="productData.installationVideoUrl"
-      />
     </main>
 
     <!-- 6. Prefooter Banner: Membangun Negeri Bersama KENCANA (Full-Width Edge-to-Edge) -->

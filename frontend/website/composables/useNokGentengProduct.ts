@@ -80,45 +80,45 @@ export const useNokGentengProduct = () => {
   const features: RoofingFeatureItem[] = [
     {
       id: 'feat-1',
-      title: 'Tutup Rapat Bubungan Genteng',
+      title: 'Material berkualitas tinggi',
       description:
-        'Menutup celah di puncak atap genteng secara kokoh dan rapat sehingga terbebas dari tempias air, kebocoran, serta gangguan hewan pengerat.',
-      iconName: 'ShieldCheck'
+        'Terbuat dari baja ringan Bj. LAS G550 dengan kekuatan tarik minimal 550 MPa, memberikan daya tahan ekstra terhadap beban dan benturan.',
+      iconName: 'coil (1) 1.png'
     },
     {
       id: 'feat-2',
-      title: 'Tersedia Varian Berpasir & Warna Halus',
+      title: 'Ringan & Mudah Dipasang',
       description:
-        'Hadir dalam pilihan warna cat Zinium dan finishing taburan pasir batu alam (rocky) yang selaras dengan jenis genteng yang dipasang.',
-      iconName: 'Sparkles'
+        'Bobot yang ringan memudahkan pemasangan serta mengurangi beban pada struktur rangka atap.',
+      iconName: 'fabric 1.png'
     },
     {
       id: 'feat-3',
-      title: 'Baja Lapis Zinium SNI 4096:2007',
+      title: 'Presisi & Hasil Rapi',
       description:
-        'Material bermutu tinggi dengan lapisan AZ100 yang terbukti tahan karat puluhan tahun di bawah iklim tropis Indonesia.',
-      iconName: 'ShieldAlert'
+        'Diproduksi dengan teknologi modern untuk hasil yang presisi, rapi',
+      iconName: 'setting 1.png'
     },
     {
       id: 'feat-4',
-      title: 'Bobot Ringan & Aman Terhadap Gempa',
+      title: 'Tahan Cuaca Ekstrem',
       description:
-        'Memiliki bobot yang sangat ringan dibanding nok keramik atau beton konvensional, mengurangi beban mati konstruksi atap.',
-      iconName: 'Feather'
+        'Dirancang untuk menghadapi panas terik, hujan deras, dan kelembapan tinggi tanpa mengurangi kualitas dan daya tahannya.',
+      iconName: 'weather-warning 1.png'
     },
     {
       id: 'feat-5',
-      title: 'Pemasangan Cepat & Presisi',
+      title: 'Tampilan Estetik',
       description:
-        'Panjang modul 3 meter memudahkan penanganan para tukang di atas rangka atap dan meminimalkan sambungan lembaran.',
-      iconName: 'Layers'
+        'Menambah kesan elegan pada atap rumah Anda',
+      iconName: 'star 1.png'
     },
     {
       id: 'feat-6',
-      title: 'Anti Jamur, Lumut & Rayap',
+      title: 'Tahan karat',
       description:
-        'Material anorganik tidak lapuk, tidak mudah ditumbuhi kerak jamur, serta aman dari risiko rayap.',
-      iconName: 'Droplets'
+        'Dilengkapi dengan pelapis aluminium seng yang melindungi dari korosi.',
+      iconName: 'benefit 1 [Vectorized].png'
     }
   ]
 

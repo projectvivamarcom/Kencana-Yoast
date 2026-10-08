@@ -111,58 +111,50 @@ export const useKanalCProduct = () => {
     {
       id: 'feat-1',
       title: 'Ketebalan dan AZ Pasti terjamin',
-      description:
-        'Sesuai UU SNI NO. 8399 2017. Menjamin toleransi ketebalan profil baja dan massa lapisan pelindung paduan Zinc-Aluminium terukur presisi #TidakTipuTipu.',
-      iconName: 'CheckCircle2'
+      description: 'Sesuai UU SNI NO. 8399 2017',
+      iconName: 'thickness 1 [Vectorized].png'
     },
     {
       id: 'feat-2',
       title: 'Material G.550 (Tensile Strength)',
-      description:
-        'Sudah memiliki SNI BjLAS 4096:2007/2019. Baja bermutu tinggi dengan tegangan leleh minimum 5500 kg/cm² untuk kapasitas pikul beban atap optimal.',
-      iconName: 'Scale'
+      description: 'Sudah memiliki SNI BjLAS 4096:2007/2019',
+      iconName: 'courage 1 [Vectorized].png'
     },
     {
       id: 'feat-3',
       title: 'Profil memiliki rusuk pengaku',
-      description:
-        'Sehingga kekuatan produk lebih kuat dan kokoh. Rusuk pengaku longitudinal timbul (emboss) mencegah terjadinya tekuk puntir saat perakitan kuda-kuda.',
-      iconName: 'Maximize2'
+      description: 'Sehingga kekuatan produk lebih kuat dan kokoh',
+      iconName: 'silhouette 1 [Vectorized].png'
     },
     {
       id: 'feat-4',
       title: 'Produk sudah mendapatkan rekomendasi HAKI',
-      description:
-        'Resmi memperoleh rekomendasi teknis dari Himpunan Ahli Konstruksi Indonesia (HAKI) sebagai profil rangka baja ringan yang terbukti handal.',
-      iconName: 'Award'
+      description: 'Desain profil inovatif yang resmi bersertifikat HAKI',
+      iconName: 'certificate 1.png'
     },
     {
       id: 'feat-5',
       title: 'Memiliki software MaxiCAD',
-      description:
-        'Untuk perhitungan struktur rangka dan beban. Didukung software khusus MaxiCAD Kencana untuk mendesain geometri kuda-kuda dan beban angin secara presisi.',
-      iconName: 'Monitor'
+      description: 'Untuk perhitungan struktur rangka dan beban',
+      iconName: 'software 1.png'
     },
     {
       id: 'feat-6',
       title: 'Memiliki uji kekuatan tarik (Lab)',
-      description:
-        'Telah melewati rangkaian uji mekanikal kekuatan tarik di laboratorium independen terakreditasi untuk menjamin kepastian batas elastisitas produk.',
-      iconName: 'FlaskConical'
+      description: 'Teruji laboratorium independen untuk memastikan kekuatan tarik maksimal',
+      iconName: 'test-tubes 1 [Vectorized].png'
     },
     {
       id: 'feat-7',
       title: 'Spangle/bunga baja nampak jelas',
-      description:
-        'Pola kristal spangle (bunga baja) nampak jelas, rapat, dan mengkilap cerah pada permukaan, menandakan kualitas pelapisan baja Zinium yang prima.',
-      iconName: 'Sparkles'
+      description: 'Kristalisasi spangle baja nampak jelas menandakan mutu lapisan optimal',
+      iconName: 'pattern-2 1 [Vectorized].png'
     },
     {
       id: 'feat-8',
       title: 'Tahan Karat',
-      description:
-        'Material galvalum bahan yang dikenal memiliki daya tahan terhadap karat dan korosi. Paduan 55% Aluminium dan 43.5% Seng awet bertahun-tahun di iklim tropis.',
-      iconName: 'ShieldCheck'
+      description: 'Material galvalum bahan yang dikenal memiliki daya tahan terhadap karat dan korosi',
+      iconName: 'benefit 1 [Vectorized].png'
     }
   ]
 

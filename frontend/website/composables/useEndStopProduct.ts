@@ -123,59 +123,33 @@ export const useEndStopProduct = () => {
   const features: RoofingFeatureItem[] = [
     {
       id: 'feat-1',
-      title: 'Penutup Ujung Gelombang Presisi',
-      description:
-        'Ditekuk dengan profil yang pas menutup celah gelombang floordeck secara sempurna tanpa celah longgar.',
-      iconName: 'Settings2'
+      title: 'Penyambungan',
+      description: 'Memudahkan dalam penyambungan',
+      iconName: 'link 1.png'
     },
     {
       id: 'feat-2',
-      title: 'Mencegah Semen Cor Tumpah / Bocor',
-      description:
-        'Menahan adukan semen beton basah agar tidak merembes atau tumpah ke celah balok saat pemadatan vibrator.',
-      iconName: 'ShieldCheck'
+      title: 'Mudah dipasang',
+      description: 'Memudahkan dalam proses pemasangan',
+      iconName: 'setting 1.png'
     },
     {
       id: 'feat-3',
-      title: 'Hemat Beton & Minimalkan Ceceran',
-      description:
-        'Memastikan seluruh volume semen cor tetap berada di atas pelat floordeck sesuai takaran rencana struktural.',
-      iconName: 'Coins'
+      title: 'Plastik Tidak rusak',
+      description: 'Plastik UV tidak berlubang/rusak apabila menggunakan Spring clip-Penjepit Plastik UV',
+      iconName: 'textile 1.png'
     },
     {
       id: 'feat-4',
-      title: 'Pemasangan Sangat Cepat & Mudah',
-      description:
-        'Cukup diselipkan dan disekrup menggunakan SDS ke ujung lembar floordeck, hanya butuh hitungan menit.',
-      iconName: 'Wrench'
+      title: 'Lebih praktis dan tahan lama',
+      description: 'Lebih praktis dipasang dan awet jangka panjang',
+      iconName: 'practice 1.png'
     },
     {
       id: 'feat-5',
-      title: 'Hilangkan Bekisting Kayu Tepi',
-      description:
-        'Menghilangkan kebutuhan papan bekisting kayu tepi yang memakan waktu pembuatan dan pembongkaran.',
-      iconName: 'Layers'
-    },
-    {
-      id: 'feat-6',
-      title: 'Tahan Karat Lapisan Zinium',
-      description:
-        'Lapisan aluminium seng Zinium melindungi pelat dari oksidasi dan kelembaban adukan beton cor basah.',
-      iconName: 'Award'
-    },
-    {
-      id: 'feat-7',
-      title: 'Presisi Siku Tekukan Roll-Forming',
-      description:
-        'Diproduksi mesin roll-forming presisi tinggi menghasilkan ketegaklurusan siku 90° yang lurus sempurna.',
-      iconName: 'Maximize2'
-    },
-    {
-      id: 'feat-8',
-      title: 'Kuat Menahan Beban Tekan Beton',
-      description:
-        'Material baja keras G550 tidak melembung atau bengkok saat menahan dorongan tekanan beton basah.',
-      iconName: 'FileCheck'
+      title: 'Anti karat dan tahan lama',
+      description: 'Memakai bahan yang berkualitas',
+      iconName: 'benefit 1 [Vectorized].png'
     }
   ]
 

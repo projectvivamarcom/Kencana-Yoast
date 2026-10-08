@@ -82,45 +82,38 @@ export const useAtapLengkungProduct = () => {
   const features: RoofingFeatureItem[] = [
     {
       id: 'feat-1',
-      title: 'Fleksibilitas Desain Lengkung Arsitektural',
+      title: 'Ketahanan Super',
       description:
-        'Sangat ideal untuk atap kubah stadion, kanopi melengkung, hanggar pesawat, jembatan penyeberangan, dan fasilitas publik modern.',
-      iconName: 'Layers'
+        'Terbuat dari baja ringan berkualitas premium dengan lapisan anti korosi yang mampu bertahan dari panas, hujan, dan kelembaban tinggi.',
+      iconName: 'courage 1 [Vectorized].png'
     },
     {
       id: 'feat-2',
-      title: 'Alur Pengaman Anti-Bocor Teruji',
+      title: 'Sistem Tali Air Pengaman',
       description:
-        'Memiliki alur pengaman khusus pada overlapping sehingga aman dari kebocoran saat dipasang walaupun produk telah melalui proses crimping.',
-      iconName: 'Droplets'
+        'Desain inovatif yang mencegah kebocoran dan memastikan air tidak masuk melalui celah atap',
+      iconName: 'stack 1.png'
     },
     {
       id: 'feat-3',
-      title: 'Mengurangi Sambungan Bubungan Puncak',
+      title: 'Pilihan Warna Beragam',
       description:
-        'Profil lengkung utuh dari pangkal ke ujung meminimalisir penggunaan nok sambungan di puncak atap, mempercepat kerja dan mengurangi celah bocor.',
-      iconName: 'Maximize2'
+        'Hadir dalam berbagai warna elegan yang bisa disesuaikan dengan desain bangunan Anda',
+      iconName: 'art 1.png'
     },
     {
       id: 'feat-4',
-      title: 'Baja High-Tensile G550',
+      title: 'Tahan karat',
       description:
-        'Bahan baku baja mutu tinggi bertegangan leleh 550 MPa standar SNI yang memiliki kekuatan struktural prima terhadap beban lendut.',
-      iconName: 'ShieldCheck'
+        'Memakai bahan yang berkualitas yang tidak mudah berkarat',
+      iconName: 'benefit 1 [Vectorized].png'
     },
     {
       id: 'feat-5',
-      title: 'Efisiensi Rangka Struktur',
+      title: 'Bisa dilengkung dengan sudut sesuai pesanan',
       description:
-        'Bentuk lengkungan busur alami menyalurkan beban kompresi secara merata, memungkinkan penghematan ukuran profil baja rangka.',
-      iconName: 'Coins'
-    },
-    {
-      id: 'feat-6',
-      title: 'Perlindungan Korosi Zinium SNI',
-      description:
-        'Paduan 55% Aluminium dan seng berstandar SNI memberikan proteksi terhadap karat akibat cuaca ekstrem panas dan hujan asam tropis.',
-      iconName: 'Sparkles'
+        'Fleksibilitas radius dan sudut lengkungan presisi sesuai kebutuhan arsitektural proyek',
+      iconName: 'corner 1.png'
     }
   ]
 

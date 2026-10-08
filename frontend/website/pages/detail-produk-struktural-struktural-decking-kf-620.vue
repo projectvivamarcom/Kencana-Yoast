@@ -81,7 +81,7 @@ useHead({
 
     <!-- 2. Intro Section: Clean Profile Visual + Badge + Centered Typography -->
     <section class="w-full bg-white pt-10 sm:pt-14 pb-12 sm:pb-16 overflow-hidden">
-      <div class="max-w-[1246px] mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-6 sm:space-y-8">
+      <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-12 text-center space-y-6 sm:space-y-8">
         <!-- Render of KF-620 Profile -->
         <div class="w-full flex justify-center items-center py-2 sm:py-4">
           <img
@@ -94,11 +94,6 @@ useHead({
 
         <!-- Centered Badge, Title & Description -->
         <div class="max-w-3xl mx-auto space-y-3 px-2">
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider text-red-600 bg-red-50 border border-red-100">
-            <span class="w-1.5 h-1.5 rounded-full bg-red-600"></span>
-            KENCANA COMPOSITE FLOOR DECK SYSTEMS
-          </div>
-
           <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
             {{ productData.introHeading }}
           </h2>
@@ -112,7 +107,7 @@ useHead({
 
     <!-- 3. Teknologi & Anatomi Produk: 3 Pure HTML Cards with Real Code Typography -->
     <section class="w-full bg-[#F8F9FA] py-10 sm:py-14 lg:py-16 border-y border-slate-200/70">
-      <div class="max-w-[1246px] mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-12">
         <!-- Section Header -->
         <div class="text-center max-w-xl mx-auto mb-8 sm:mb-12">
           <span class="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-slate-500 block mb-1">

@@ -72,7 +72,7 @@ const showVariantDrawing = (drawingUrl: string) => {
 
     <!-- 2. Intro Section: Clean Profile Visual + Description + 6 Variant Cards (Matching Live Site) -->
     <section class="w-full bg-white pt-10 sm:pt-14 pb-12 sm:pb-16 overflow-hidden">
-      <div class="max-w-[1246px] mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-8 sm:space-y-10">
+      <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-12 text-center space-y-8 sm:space-y-10">
         <!-- Render of Pipa Hollow Profile -->
         <div class="w-full flex justify-center items-center py-2">
           <img
@@ -85,11 +85,6 @@ const showVariantDrawing = (drawingUrl: string) => {
 
         <!-- Centered Badge, Title & Description -->
         <div class="max-w-3xl mx-auto space-y-3 px-2">
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider text-red-600 bg-red-50 border border-red-100">
-            <span class="w-1.5 h-1.5 rounded-full bg-red-600"></span>
-            KENCANA STRUKTURAL
-          </div>
-
           <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight">
             {{ productData.title }}
           </h2>
@@ -149,8 +144,8 @@ const showVariantDrawing = (drawingUrl: string) => {
     />
 
     <!-- 5. Main Product Content Sections Container -->
-<main class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-12 pt-6 pb-12 sm:pb-16 lg:pb-20 space-y-12 sm:space-y-16">
-        <!-- Unified Specifications & Features Card Box matching Gambar 2 (radial-gradient) -->
+    <main class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-12 py-6 space-y-12 sm:space-y-16">
+      <!-- Unified Specifications & Features Card Box matching Gambar 2 (radial-gradient) -->
       <div
         class="w-full rounded-3xl sm:rounded-[32px] border border-slate-200/70 p-6 sm:p-10 lg:p-14 shadow-xs transition-all"
         style="background: radial-gradient(ellipse at center, #FFFFFF 40%, #F0F0F0 100%);"
@@ -171,12 +166,12 @@ const showVariantDrawing = (drawingUrl: string) => {
       </div>
     </main>
 
-    <!-- 6. Pre-Footer Banner: Membangun Negeri Bersama KENCANA (full-width) -->
-    <section class="w-full overflow-hidden leading-none">
+    <!-- 6. Pre-Footer Banner: Membangun Negeri Bersama KENCANA (Full-Width Edge-to-Edge) -->
+    <section class="w-full bg-[#C90000] overflow-hidden leading-none block">
       <img
         src="/assets/img/prefoot.png"
         alt="Membangun Negeri Bersama KENCANA"
-        class="w-full h-auto block"
+        class="w-full h-auto object-cover block"
         loading="lazy"
       />
     </section>

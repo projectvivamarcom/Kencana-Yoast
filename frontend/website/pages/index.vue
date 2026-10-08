@@ -112,7 +112,7 @@ useSeoMeta({
     <HeroSection />
 
     <!-- 2. "Ahli dalam Produk Baja Ringan Sejak 1991" & "Kelebihan produk" -->
-    <AboutSection />
+    <AboutSection id="about-section" />
 
     <!-- 3. "Produk unggulan kami" (11 Flagship Products) -->
     <ProductSection />

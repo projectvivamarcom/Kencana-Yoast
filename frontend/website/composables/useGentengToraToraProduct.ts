@@ -77,49 +77,56 @@ export const useGentengToraToraProduct = () => {
     }
   ]
 
-  // Features list
+  // Features matching live site (Group-48096725-scaled.png)
   const features: RoofingFeatureItem[] = [
     {
       id: 'feat-1',
-      title: 'Cekungan Gelombang Ekstra Besar 25 mm',
+      title: 'Daya tampung air lebih besar',
       description:
-        'Tinggi gelombang 25 mm memaksimalkan laju pembuangan air hujan lebat secara cepat tanpa resiko genangan atau rembesan pada puncak sambungan.',
-      iconName: 'Droplets'
+        'Aliran pembuangan limpasan air hujan lebih optimal mencegah genangan dan luapan.',
+      icon: '/assets/img/icon/rain (3) 1.png'
     },
     {
       id: 'feat-2',
-      title: 'Kuncian Interlock Anti-Bocor',
+      title: 'Pemasangan lebih praktis & cepat',
       description:
-        'Sistem sambungan overlap berteknologi alur kapiler memutus rambatan air kapilaritas dan memberikan ikatan mekanis antar-lembar yang kokoh.',
-      iconName: 'ShieldAlert'
+        'Bobot yang lebih ringan memudahkan pemasangan',
+      icon: '/assets/img/icon/practice 1.png'
     },
     {
       id: 'feat-3',
-      title: 'Baja Berkualitas Zinium SNI 4096:2007',
+      title: 'Tahan bocor',
       description:
-        'Diproduksi dari baja lapis paduan aluminium-seng berstandar SNI 4096:2007 AZ100 dengan ketahanan korosi bertahun-tahun di iklim lembap Indonesia.',
-      iconName: 'ShieldCheck'
+        'Memberikan ketahanan tinggi terhadap kebocoran',
+      icon: '/assets/img/icon/rain (1) 1.png'
     },
     {
       id: 'feat-4',
-      title: 'Bobot Ringan 1/10 Genteng Konvensional',
+      title: 'Jarak dan panjuang sesuai pesanan',
       description:
-        'Mengurangi beban konstruksi atap secara drastis, menjadikannya pilihan sangat aman bagi wilayah rawan gempa bumi dan tanah berkontur labil.',
-      iconName: 'Feather'
+        'Jarak dan panjang dapat disesuaikan dengan kebutuhan rangka atap',
+      icon: '/assets/img/icon/width 1.png'
     },
     {
       id: 'feat-5',
-      title: 'Tahan Cuaca Ekstrem & Tahan Rayap',
+      title: 'Tahan Karat',
       description:
-        'Material baja lapis tidak lapuk dimakan rayap, tahan hembusan angin kencang, dan tidak memicu penjalaran api (non-combustible).',
-      iconName: 'Sparkles'
+        'Material galvalum bahan yang dikenal memiliki daya tahan terhadap karat dan korosi',
+      icon: '/assets/img/icon/benefit 1 [Vectorized].png'
     },
     {
       id: 'feat-6',
-      title: 'Pilihan Warna Elegan & Tahan Pudar',
+      title: 'Bahan yang ringan',
       description:
-        'Dilapisi cat bermutu tinggi berdaya rekat kuat yang tahan paparan sinar UV tropis, menjaga kilau warna atap selalu cerah dan bersih.',
-      iconName: 'Layers'
+        'Bobot ekstra ringan mengurangi beban mati struktur rangka bangunan.',
+      icon: '/assets/img/icon/fabric 1.png'
+    },
+    {
+      id: 'feat-7',
+      title: 'Beragam pilihan warna',
+      description:
+        'Tersedia beragam pilihan warna elegan yang selaras dengan konsep hunian.',
+      icon: '/assets/img/icon/art 1.png'
     }
   ]
 

@@ -58,7 +58,7 @@ export function usePintuRuanganProduct() {
     secondaryTagline: isEn.value
       ? 'Delivering a minimalist and stylish aesthetic for all types of spaces'
       : 'Memberikan tampilan yang minimalis dan stylish untuk berbagai jenis ruangan',
-    heroBgImage: '/assets/img/produk/hero-banner.webp',
+    heroBgImage: '/assets/pintu/pintuhero.png',
     technicalBannerBg: '/assets/pintu/ruangan-classic/Group-48096569-1-scaled.jpg',
     technicalBannerText: isEn.value
       ? 'QUALITY FINISHING WITH PREMIUM MATERIALS'
@@ -188,35 +188,63 @@ export function usePintuRuanganProduct() {
   const features = computed(() => [
     {
       id: 'f1',
-      icon: '/assets/icons/7.png',
-      title: isEn.value ? 'Anti Termite & Anti Rust' : 'Anti Rayap & Anti Karat',
+      icon: '/assets/img/icon/courage 1 [Vectorized].png',
+      title: isEn.value ? 'Strong & Durable' : 'Kuat & tahan lama',
       description: isEn.value
-        ? 'Made from SNI-certified Zinc-Aluminium coated steel that is immune to termites and corrosion for a lifetime.'
-        : 'Terbuat dari baja lapis Zinc-Aluminium berstandar SNI yang kebal terhadap rayap dan karat seumur hidup.'
+        ? 'Made from high-grade lightweight steel (BjLAS G550) with tensile strength up to 550 MPa'
+        : 'Terbuat dari baja ringan mutu tinggi (BjLAS G550) dengan kekuatan tarik hingga 550 MPa'
     },
     {
       id: 'f2',
-      icon: '/assets/icons/9.png',
-      title: isEn.value ? 'Weather Resistant & Zero Expansion' : 'Tahan Cuaca & Bebas Muai',
+      icon: '/assets/img/icon/bug_690870 1 [Vectorized].png',
+      title: isEn.value ? 'Termite Resistant' : 'Anti rayap',
       description: isEn.value
-        ? 'Precise dimensions do not shrink or warp despite extreme room temperature changes.'
-        : 'Dimensi presisi tidak menyusut atau melengkung meskipun suhu ruangan berubah ekstrem.'
+        ? 'Free from termite infestation issues, far more durable than wood'
+        : 'Bebas dari masalah serangan rayap, lebih awet dibandingkan kayu'
     },
     {
       id: 'f3',
-      icon: '/assets/icons/4.png',
-      title: isEn.value ? 'Lightweight & Sturdy Structure' : 'Beban Ringan & Struktur Kokoh',
-      description: isEn.value
-        ? 'Optimal weight relieves stress on hinges and building walls while providing superior mechanical strength.'
-        : 'Bobot optimal meringankan beban engsel dan dinding bangunan dengan kekuatan mekanis tinggi.'
+      icon: '/assets/img/icon/width 1.png',
+      title: isEn.value ? 'Custom Size Upon Request' : 'Ukuran sesuai permintaan',
+      description: 'Custom'
     },
     {
       id: 'f4',
-      icon: '/assets/icons/6.png',
-      title: isEn.value ? 'Natural Wood Grain Finish' : 'Finishing Serat Kayu Natural',
+      icon: '/assets/img/icon/house 1.png',
+      title: isEn.value ? 'Minimalist & Modern Design' : 'Desain minimalis dan modern',
       description: isEn.value
-        ? 'Aesthetic appearance as beautiful as real wood with easy maintenance and no periodic repainting needed.'
-        : 'Tampilan estetis seindah kayu asli dengan perawatan mudah tanpa perlu pengecatan ulang berkala.'
+        ? 'Can be finished in various colors and textures to match preferences'
+        : 'Bisa difinishing dengan berbagai warna dan tekstur sesuai selera'
+    },
+    {
+      id: 'f5',
+      icon: '/assets/img/icon/practice 1.png',
+      title: isEn.value ? 'More Practical & Faster Installation' : 'Pemasangan lebih praktis & cepat',
+      description: isEn.value
+        ? 'Lighter weight makes installation easier and faster'
+        : 'Bobot yang lebih ringan memudahkan pemasangan'
+    },
+    {
+      id: 'f6',
+      icon: '/assets/img/icon/technical-support 1.png',
+      title: isEn.value ? 'Low Maintenance' : 'Minim perawatan',
+      description: isEn.value
+        ? 'Simply clean periodically to keep it looking brand new'
+        : 'Cukup dibersihkan secara berkala agar tetap terlihat seperti baru'
+    },
+    {
+      id: 'f7',
+      icon: '/assets/img/icon/paint 1.png',
+      title: isEn.value ? 'No Painting Required' : 'Tidak perlu dicat',
+      description: isEn.value ? 'Pre-finished colors do not require repainting' : 'Warna tahan lama tanpa perlu pengecatan ulang'
+    },
+    {
+      id: 'f8',
+      icon: '/assets/img/icon/benefit 1 [Vectorized].png',
+      title: isEn.value ? 'Rust Resistant' : 'Tahan Karat',
+      description: isEn.value
+        ? 'Made from high quality materials'
+        : 'Memakai bahan yang berkualitas'
     }
   ])
 

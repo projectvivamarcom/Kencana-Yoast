@@ -161,7 +161,7 @@ useHead({
 
     <!-- 2. Intro Section: Product Visual + Description + 3 Variant Cards -->
     <section class="w-full bg-white pt-10 sm:pt-14 pb-12 sm:pb-16 overflow-hidden">
-      <div class="max-w-[1246px] mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-8 sm:space-y-10">
+      <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-12 text-center space-y-8 sm:space-y-10">
         <!-- Render of Bubble Insulation Roll -->
         <div class="w-full flex justify-center items-center py-2">
           <img
@@ -174,11 +174,6 @@ useHead({
 
         <!-- Centered Badge, Title & Description -->
         <div class="max-w-3xl mx-auto space-y-3 px-2">
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider text-red-600 bg-red-50 border border-red-100">
-            <span class="w-1.5 h-1.5 rounded-full bg-red-600"></span>
-            {{ isEn ? 'KENCANA SUPPORTING' : 'KENCANA PENDUKUNG' }}
-          </div>
-
           <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight">
             {{ productInfo.title }}
           </h2>
@@ -278,7 +273,7 @@ useHead({
         <!-- 2-Column: Left (Interactive 3D Model Viewer) + Right (Pure Code Specs & Swatches) -->
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
           <!-- Left: Interactive 3D Model Viewer -->
-          <div class="relative w-full aspect-square sm:aspect-[4/3] lg:aspect-auto lg:h-[380px] rounded-2xl bg-gradient-to-b from-slate-50/60 to-white flex items-center justify-center overflow-hidden border border-slate-200/80 shadow-xs group">
+          <div class="relative w-full aspect-square sm:aspect-[4/3] lg:aspect-auto lg:h-[360px] rounded-2xl bg-gradient-to-b from-slate-50/60 to-white flex items-center justify-center overflow-hidden border border-slate-200/80 shadow-xs group">
             <model-viewer
               ref="modelViewerRef"
               :src="productInfo.model3dUrl"
@@ -554,7 +549,7 @@ useHead({
     <!-- 10. Konsultasi CTA Section -->
     <section class="py-14 sm:py-20 bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 text-white relative overflow-hidden mt-16">
       <div class="absolute inset-0 opacity-10 bg-[radial-gradient(#e2e8f0_1px,transparent_1px)] [background-size:16px_16px]"></div>
-      <div class="max-w-[1246px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center space-y-6">
+      <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-12 relative z-10 text-center space-y-6">
         <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider text-red-400 bg-red-950/60 border border-red-800/60">
           {{ isEn ? 'TECHNICAL CONSULTATION & ORDERS' : 'KONSULTASI TEKNIS & PEMESANAN' }}
         </span>
@@ -582,6 +577,16 @@ useHead({
           </NuxtLink>
         </div>
       </div>
+    </section>
+
+    <!-- Pre-Footer Banner: Membangun Negeri Bersama KENCANA (Full-Width Edge-to-Edge) -->
+    <section class="w-full bg-[#C90000] overflow-hidden leading-none block">
+      <img
+        src="/assets/img/prefoot.png"
+        :alt="isEn ? 'Building the Nation with KENCANA' : 'Membangun Negeri Bersama KENCANA'"
+        class="w-full h-auto object-cover block"
+        loading="lazy"
+      />
     </section>
 
     <!-- 11. Technical Drawing Modal Lightbox -->

@@ -17,8 +17,10 @@ import {
 } from 'lucide-vue-next'
 import type { Branch } from '~/types'
 import { useI18n } from '~/composables/useI18n'
+import { useHeroScroll } from '~/composables/useHeroScroll'
 
 const { t, locale } = useI18n()
+useHeroScroll('#branches-content')
 
 const {
   branches,
@@ -216,7 +218,7 @@ const resetAllFilters = () => {
 <template>
   <div class="space-y-10 sm:space-y-14 pb-24 bg-white">
   <!-- ========== HERO SECTION ========== -->
-<section class="relative w-full min-h-[340px] sm:min-h-[380px] md:min-h-[420px] lg:min-h-[440px] max-h-[480px] bg-neutral-900 overflow-hidden group/hero animate-hero-down flex flex-col justify-center">
+<section class="relative w-full h-[100dvh] min-h-[580px] bg-neutral-900 overflow-hidden group/hero animate-hero-down flex flex-col justify-center">
   <!-- Hero Background Image -->
   <img
     src="/assets/img/Group-48096996.png"
@@ -228,17 +230,17 @@ const resetAllFilters = () => {
   <div class="absolute inset-0 bg-[#00000066]" aria-hidden="true"></div>
 
   <!-- Hero Content Overlay -->
-  <div class="relative z-10 w-full max-w-[1340px] mx-auto px-5 sm:px-8 md:px-10 lg:px-16 pt-16 sm:pt-20 pb-10 sm:pb-12 animate-hero-content-down">
-    <div class="max-w-2xl text-white space-y-2 sm:space-y-3">
-      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-600/90 text-white text-[11px] sm:text-xs font-extrabold uppercase tracking-widest backdrop-blur-xs">
+  <div class="relative z-10 w-full max-w-[1340px] mx-auto px-5 sm:px-8 md:px-10 lg:px-16 pt-20 sm:pt-24 pb-16 animate-hero-content-down">
+    <div class="max-w-2xl text-white space-y-3 sm:space-y-4">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-red-600/90 text-white text-xs font-extrabold uppercase tracking-widest backdrop-blur-xs">
         <Globe2 class="w-3.5 h-3.5" />
         <span>{{ t('branches.badge') }}</span>
       </div>
-      <h1 class="text-2xl xs:text-3xl sm:text-4xl lg:text-[44px] font-normal text-white leading-[1.2] tracking-normal">
+      <h1 class="text-3xl xs:text-4xl sm:text-5xl lg:text-6xl font-normal text-white leading-[1.25] tracking-normal">
         {{ locale === 'en' ? 'Distributors & Branches' : 'Distributor & Cabang' }} <br class="hidden sm:inline" />
         <span class="text-red-500 font-normal">KENCANA</span> Indonesia
       </h1>
-      <p class="text-xs sm:text-sm text-slate-200 font-medium leading-relaxed max-w-xl">
+      <p class="text-xs sm:text-sm md:text-base text-slate-200 font-medium leading-relaxed max-w-xl">
         {{ locale === 'en'
           ? `Discover our network of factories, branch offices, and official depots of PT Kencana Maju Bersama (KMB) strategically located in ${branches.length} points across Indonesia.`
           : `Temukan jaringan pabrik, kantor cabang, dan depo resmi PT Kencana Maju Bersama (KMB) yang tersebar di ${branches.length} titik strategis di seluruh wilayah Nusantara.`
@@ -249,7 +251,7 @@ const resetAllFilters = () => {
 
   <!-- ========== FAN / KIPAS BOTTOM SHAPE ========== -->
   <svg
-    class="absolute bottom-[-1px] left-0 w-full h-[45px] sm:h-[65px] md:h-[80px] lg:h-[95px] xl:h-[105px] z-20 pointer-events-none"
+    class="absolute bottom-[-1px] left-0 w-full h-[60px] sm:h-[80px] lg:h-[110px] z-20 pointer-events-none"
     viewBox="0 0 1440 150"
     preserveAspectRatio="none"
     aria-hidden="true"
@@ -260,7 +262,7 @@ const resetAllFilters = () => {
   </svg>
 </section>
     <!-- ========== MAIN INTERACTIVE SECTION ========== -->
-    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+    <main id="branches-content" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
       
       <!-- Filter & Search Controls Card -->
       <div class="bg-white rounded-2xl sm:rounded-3xl border border-slate-200/80 p-5 sm:p-7 shadow-sm space-y-6">
