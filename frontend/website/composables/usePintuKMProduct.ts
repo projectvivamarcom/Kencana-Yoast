@@ -9,7 +9,7 @@ import type {
 
 const isTechnicalDrawingOpen = ref(false)
 const activeNavSection = ref('Spesifikasi')
-const selectedModelId = ref('frosta')
+const selectedModelId = ref('brisa')
 const activeSwatchId = ref<string | null>(null)
 
 export function usePintuKMProduct() {
@@ -77,19 +77,64 @@ export function usePintuKMProduct() {
 
   const doorModels = computed<DoorModel[]>(() => [
     {
-      id: 'velva',
-      name: 'Velva',
-      image: '/assets/pintu/km-classic/KM-Velva.webp',
+      id: 'brisa',
+      name: 'Brisa',
+      image: '/assets/pintu/km-classic/KM-Brisa.webp',
       category: 'glass',
+      categoryLabel: isEn.value ? 'Side Glass & Louver' : 'Kaca Samping & Louver',
+      specs: isEn.value ? [
+        'Zinium G550 Steel 0.35 mm',
+        'Left side frosted glass panel',
+        'Upper & lower louver airflow',
+        '100% Waterproof & rust-proof'
+      ] : [
+        'Baja Zinium G550 0.35 mm',
+        'Panel strip kaca buram samping',
+        'Ventilasi kisi jalusi louver ganda',
+        '100% Tahan air & anti karat'
+      ],
       description: isEn.value
-        ? 'Dual-section vertical groove panels with a central crossbar, offering a solid and aesthetic look.'
-        : 'Dua bidang panel alur vertikal berpalang tengah memberikan kesan kokoh, rapi, dan estetis.'
+        ? 'Optimal air circulation via dual louvers combined with private vertical frosted glass strips.'
+        : 'Sirkulasi udara optimal melalui kisi jalusi louver ganda dipadu privasi strip kaca buram vertikal.'
+    },
+    {
+      id: 'frosta',
+      name: 'Frosta',
+      image: '/assets/pintu/km-classic/KM-Frosta.webp',
+      category: 'glass',
+      categoryLabel: isEn.value ? 'Top Glass & Louver' : 'Kaca Atas & Louver',
+      specs: isEn.value ? [
+        'Zinium G550 Steel 0.35 mm',
+        'Upper frosted daylight glass',
+        'Bottom airflow louver slats',
+        'Easy to clean & anti-mildew'
+      ] : [
+        'Baja Zinium G550 0.35 mm',
+        'Kaca buram atas pencahayaan alami',
+        'Kisi ventilasi louver bawah',
+        'Mudah dibersihkan & anti lumut'
+      ],
+      description: isEn.value
+        ? 'Maximum natural lighting from top frosted glass paired with bottom louvers for fresh wet areas.'
+        : 'Penerangan alami maksimal dari panel kaca buram atas dipadu kisi ventilasi bawah untuk area basah segar.'
     },
     {
       id: 'serra',
       name: 'Serra',
       image: '/assets/pintu/km-classic/KM-Serra.webp',
       category: 'louver',
+      categoryLabel: isEn.value ? 'Dual Louver' : 'Jalusi Ganda',
+      specs: isEn.value ? [
+        'Zinium G550 Steel 0.35 mm',
+        'Upper & lower independent louvers',
+        'Rapid steam and odor release',
+        'Long-term durability'
+      ] : [
+        'Baja Zinium G550 0.35 mm',
+        'Louver independen atas & bawah',
+        'Pelepas uap air panas cepat',
+        'Tahan banting jangka panjang'
+      ],
       description: isEn.value
         ? 'Dual independent upper and lower louver zones accelerate steam dissipation after showers.'
         : 'Dua zona ventilasi independen atas dan bawah mempercepat sirkulasi uap air panas setelah mandi.'
@@ -98,7 +143,19 @@ export function usePintuKMProduct() {
       id: 'fuerte',
       name: 'Fuerte',
       image: '/assets/pintu/km-classic/KM-Fuerte.webp',
-      category: 'solid',
+      category: 'louver',
+      categoryLabel: isEn.value ? 'Full Louver' : 'Louver Penuh',
+      specs: isEn.value ? [
+        'Zinium G550 Steel 0.35 mm',
+        'Full top-to-bottom louvers',
+        'Continuous natural airflow',
+        'Zero moisture retention'
+      ] : [
+        'Baja Zinium G550 0.35 mm',
+        'Kisi jalusi penuh atas ke bawah',
+        'Sirkulasi udara alami kontinu',
+        'Bebas hawa pengap & lembap'
+      ],
       description: isEn.value
         ? 'Full louver ventilation keeps bathrooms continuously dry, cool, mold-free, and odorless.'
         : 'Ventilasi jalusi louver penuh menjaga kamar mandi selalu kering, sejuk, bebas jamur dan bau lembap.'
@@ -108,27 +165,42 @@ export function usePintuKMProduct() {
       name: 'Fuerte 2',
       image: '/assets/pintu/km-classic/KM-Fuerte-2.webp',
       category: 'solid',
+      categoryLabel: isEn.value ? 'Solid Minimalist' : 'Solid Minimalis',
+      specs: isEn.value ? [
+        'Zinium G550 Steel 0.35 mm',
+        'Solid vertical emboss grooves',
+        '100% Visual and sound privacy',
+        'Corrosion immune steel'
+      ] : [
+        'Baja Zinium G550 0.35 mm',
+        'Alur vertikal solid rapi',
+        'Privasi visual & suara maksimal',
+        'Baja kebal korosi & karat'
+      ],
       description: isEn.value
         ? 'Solid vertical groove panel gives total privacy without line of sight and absolute rust immunity.'
         : 'Panel solid alur vertikal memberi privasi total tanpa celah pandang dengan ketahanan karat absolut.'
     },
     {
-      id: 'frosta',
-      name: 'Frosta',
-      image: '/assets/pintu/km-classic/KM-Frosta.webp',
-      category: 'glass',
+      id: 'velva',
+      name: 'Velva',
+      image: '/assets/pintu/km-classic/KM-Velva.webp',
+      category: 'solid',
+      categoryLabel: isEn.value ? 'Crossbar Solid' : 'Solid Palang Tengah',
+      specs: isEn.value ? [
+        'Zinium G550 Steel 0.35 mm',
+        'Dual vertical embossed fields',
+        'Reinforced central crossbar',
+        'Rigid & durable structure'
+      ] : [
+        'Baja Zinium G550 0.35 mm',
+        'Dua bidang alur vertikal simetris',
+        'Palang penguat di bagian tengah',
+        'Struktur kokoh & presisi'
+      ],
       description: isEn.value
-        ? 'Maximum natural lighting from top frosted glass paired with bottom louvers for fresh wet areas.'
-        : 'Penerangan alami maksimal dari panel kaca buram atas dipadu kisi ventilasi bawah untuk area basah segar.'
-    },
-    {
-      id: 'brisa',
-      name: 'Brisa',
-      image: '/assets/pintu/km-classic/KM-Brisa.webp',
-      category: 'louver',
-      description: isEn.value
-        ? 'Optimal air circulation via dual louvers combined with private vertical frosted glass strips.'
-        : 'Sirkulasi udara optimal melalui kisi jalusi louver ganda dipadu privasi strip kaca buram vertikal.'
+        ? 'Dual-section vertical groove panels with a central crossbar, offering a solid and aesthetic look.'
+        : 'Dua bidang panel alur vertikal berpalang tengah memberikan kesan kokoh, rapi, dan estetis.'
     }
   ])
 
@@ -137,7 +209,7 @@ export function usePintuKMProduct() {
       id: 'coklat-ranayapu',
       name: isEn.value ? 'Ranayapu Brown' : 'Coklat Ranayapu',
       icon: '/assets/pintu/km-classic/Group-48096289-1-1.png',
-      previewImage: '/assets/pintu/km-classic/Mask-group-3-2.png'
+      previewImage: '/assets/pintu/km-classic/Mask-group-6-300x216.png'
     },
     {
       id: 'kayu-oak-km',

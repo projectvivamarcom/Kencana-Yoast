@@ -98,7 +98,7 @@ export const useParaParaProduct = () => {
       name: isEn.value ? 'Black' : 'Hitam',
       bgPattern: '/assets/img/color/Group-48096290-1.png',
       maskImage: '/assets/img/color/hitam.png',
-      renderImage: '/images/products/para-para/para-para-hitam.png',
+      renderImage: '/images/products/para-para/para-para-hitam.png?v=2',
       description: isEn.value ? 'Elegant modern charcoal finish' : 'Finishing arang modern nan elegan'
     },
     {
@@ -202,7 +202,7 @@ export const useParaParaProduct = () => {
     { label: isEn.value ? 'Rapid Installation' : 'Pemasangan Cepat', icon: 'Wrench', detail: isEn.value ? 'Interlocking Hanger System' : 'Sistem Hanger Interlocking' }
   ])
 
-  // 5 Authentic Accessories matching the official catalog
+  // Authentic Accessories matching the official catalog
   const accessories = computed<ParaParaAccessoryItem[]>(() => [
     {
       name: 'Drilling Screw',
@@ -241,32 +241,6 @@ export const useParaParaProduct = () => {
         { label: isEn.value ? 'Diameter' : 'Diameter', value: 'M4 (4 mm)' },
         { label: isEn.value ? 'Length' : 'Panjang', value: isEn.value ? 'Custom to Order' : 'Sesuai Kebutuhan (Custom)' },
         { label: 'Material', value: isEn.value ? 'Galvanized Threaded Steel' : 'Baja Ulir Lapis Galvanis' }
-      ]
-    },
-    {
-      name: isEn.value ? 'Concrete Nails' : 'Paku Beton',
-      subtitle: isEn.value ? 'Structural Anchor Fixation' : 'Fiksasi Angkur Struktural',
-      image: '/images/products/para-para/acc-paku-clean.png',
-      description: isEn.value
-        ? 'High-tensile nails designed specifically for corner and frame edge anchoring into concrete walls or slabs.'
-        : 'Paku berkekuatan tinggi khusus untuk penjangkaran sudut dan tepi rangka ke struktur dinding atau dak beton.',
-      specs: [
-        { label: 'Material', value: isEn.value ? 'High-Grade Tested Carbon Steel' : 'Baja Karbon Tinggi Teruji' },
-        { label: isEn.value ? 'Adhesion' : 'Daya Rekat', value: isEn.value ? 'Strong on Concrete & Stone' : 'Kuat pada Media Beton & Batu' },
-        { label: isEn.value ? 'Application' : 'Aplikasi', value: isEn.value ? 'Frame Corner Anchoring' : 'Penjangkaran Sudut Rangka' }
-      ]
-    },
-    {
-      name: 'Flashing',
-      subtitle: isEn.value ? 'Cover Profile & Edge Trims' : 'Profil Penutup & List Tepian',
-      image: '/images/products/para-para/acc-flashing-clean.png',
-      description: isEn.value
-        ? 'Protective edge trim profile to deliver neat, sealed, and protected louver finish.'
-        : 'Profil pelindung list tepi dinding untuk memberikan hasil akhir instalasi kisi-kisi yang rapi, rapat, dan terlindungi.',
-      specs: [
-        { label: isEn.value ? 'Thickness' : 'Ketebalan', value: '0.75 – 1.00 mm' },
-        { label: 'Material', value: 'ZINIUM G550' },
-        { label: isEn.value ? 'Application' : 'Aplikasi', value: isEn.value ? 'T-ROD Suspension & Edge Trim' : 'Gantungan T-ROD & List Tepi' }
       ]
     }
   ])

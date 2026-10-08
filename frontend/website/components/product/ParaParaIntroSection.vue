@@ -46,26 +46,6 @@ defineProps<{
         <p class="text-xs sm:text-sm md:text-base text-slate-600 leading-relaxed font-normal max-w-2xl mx-auto">
           {{ description }}
         </p>
-
-        <!-- Company Profile Spec Highlights / Trust Credentials -->
-        <div class="pt-3 flex items-center justify-center gap-2 sm:gap-3 flex-wrap text-xs text-slate-500 font-medium">
-          <span class="inline-flex items-center gap-1.5 bg-slate-50 border border-slate-200/80 px-3 py-1 rounded-lg">
-            <span class="w-1.5 h-1.5 rounded-full bg-red-600"></span>
-            Baja Ringan ZINIUM G550
-          </span>
-          <span class="inline-flex items-center gap-1.5 bg-slate-50 border border-slate-200/80 px-3 py-1 rounded-lg">
-            <span class="w-1.5 h-1.5 rounded-full bg-red-600"></span>
-            SNI 4096:2007
-          </span>
-          <span class="inline-flex items-center gap-1.5 bg-slate-50 border border-slate-200/80 px-3 py-1 rounded-lg">
-            <span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>
-            {{ isEn ? '100% Termite & Rust Proof' : '100% Anti Rayap & Tahan Karat' }}
-          </span>
-          <span class="inline-flex items-center gap-1.5 bg-slate-50 border border-slate-200/80 px-3 py-1 rounded-lg">
-            <span class="w-1.5 h-1.5 rounded-full bg-blue-600"></span>
-            {{ isEn ? 'Interlock Locking System' : 'Sistem Kuncian Interlock' }}
-          </span>
-        </div>
       </div>
     </div>
 

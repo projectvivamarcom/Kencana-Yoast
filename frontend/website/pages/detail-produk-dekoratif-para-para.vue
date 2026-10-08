@@ -151,15 +151,15 @@ useHead({
         <ParaParaFeatures
           :features="features"
         />
-      </div>
 
-      <!-- Section C: Spesifikasi Hanger Plafon (3D Model #2 with Hanger-Plafon.glb) -->
-      <ParaParaHangerSpecSection
-        :swatches="colorSwatches"
-        :hanger-model-url="productData.hangerModel3dUrl"
-        :technical-hanger-image="productData.technicalHangerImage"
-        @open-technical-drawing="openTechnicalDrawing"
-      />
+        <!-- Section C: Spesifikasi Hanger Plafon (3D Model #2 with Hanger-Plafon.glb) -->
+        <ParaParaHangerSpecSection
+          :swatches="colorSwatches"
+          :hanger-model-url="productData.hangerModel3dUrl"
+          :technical-hanger-image="productData.technicalHangerImage"
+          @open-technical-drawing="openTechnicalDrawing"
+        />
+      </div>
 
       <!-- Section D: Aksesori & Penunjang (Real HTML Typography & Clean Product Photos) -->
       <ParaParaAccessoriesSection

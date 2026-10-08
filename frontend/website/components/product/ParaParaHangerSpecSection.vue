@@ -168,7 +168,7 @@ const resetCamera = () => {
 </script>
 
 <template>
-  <section id="Tipe" class="w-full py-8 sm:py-12 md:py-16 scroll-mt-28 border-t border-slate-100">
+  <section id="Tipe" class="w-full pt-10 sm:pt-14 pb-2 sm:pb-4 scroll-mt-28 border-t border-slate-200/70">
     <div class="space-y-8 sm:space-y-10">
       <!-- Section Title matching Screenshot 4 -->
       <div class="text-center">

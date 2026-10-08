@@ -139,6 +139,15 @@ useHead({
         />
       </div>
 
+      <!-- Section 3: Tipe & Varian Model Pintu Lengkap (Full Catalog Grid) -->
+      <PintuTypesSection
+        :door-models="doorModels"
+        :categories="filterCategories"
+        :title="isEn ? 'Bathroom Door Types & Models' : 'Tipe & Model Pintu Kamar Mandi'"
+        :subtitle="isEn ? 'Complete range of bathroom door models with louver ventilation options, frosted glass panels, and watertight solid leaves.' : 'Pilihan varian model pintu kamar mandi lengkap dengan opsi kisi ventilasi louver, panel kaca buram, dan daun solid kedap air.'"
+        @select-model="handleSelectModelFromTypes"
+        @open-technical-drawing="openTechnicalDrawing"
+      />
     </main>
 
     <!-- 6. Pre-Footer Banner: Membangun Negeri Bersama KENCANA (Full-Width Edge-to-Edge) -->
