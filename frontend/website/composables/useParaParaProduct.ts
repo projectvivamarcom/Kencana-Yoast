@@ -90,7 +90,7 @@ export const useParaParaProduct = () => {
       name: 'Acacia Wood Cherry',
       bgPattern: '/assets/img/color/Group-48096289-2.png',
       maskImage: '/assets/img/color/acacia.png',
-      renderImage: '/images/products/para-para/para-para-acacia.png',
+      renderImage: '/images/products/para-para/para-para-acacia.png?v=2',
       description: isEn.value ? 'Warm exotic acacia wood grain finish' : 'Finishing serat kayu akasia eksotis nan hangat'
     },
     {
@@ -106,7 +106,7 @@ export const useParaParaProduct = () => {
       name: isEn.value ? 'Grey' : 'Abu-abu',
       bgPattern: '/assets/img/color/Group-48096292-1.png',
       maskImage: '/assets/img/color/abuabu.png',
-      renderImage: '/images/products/para-para/para-para-abuabu.png',
+      renderImage: '/images/products/para-para/para-para-abuabu.png?v=2',
       description: isEn.value ? 'Neutral contemporary minimalist grey finish' : 'Finishing abu-abu netral minimalis kontemporer'
     },
     {
@@ -114,7 +114,7 @@ export const useParaParaProduct = () => {
       name: isEn.value ? 'White' : 'Putih',
       bgPattern: '/assets/img/color/Group-48096293-7.png',
       maskImage: '/assets/img/color/white.png',
-      renderImage: '/images/products/para-para/para-para-putih.png',
+      renderImage: '/images/products/para-para/para-para-putih.png?v=2',
       description: isEn.value ? 'Architectural clean white finish' : 'Finishing putih bersih berkelas arsitektural'
     },
     {
@@ -122,7 +122,7 @@ export const useParaParaProduct = () => {
       name: 'Cherry Wood',
       bgPattern: '/assets/img/color/Group-48096295-1-1.png',
       maskImage: '/assets/img/color/cherry.png',
-      renderImage: '/images/products/para-para/para-para-cherrywood.png',
+      renderImage: '/images/products/para-para/para-para-cherrywood.png?v=2',
       description: isEn.value ? 'Natural warm cherry wood finish' : 'Finishing serat kayu cherry bernuansa alami'
     }
   ])
