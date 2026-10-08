@@ -36,8 +36,8 @@ const resolvedBg = computed(() => props.bgImage || DEFAULT_BG)
 <template>
   <header
     class="relative w-full overflow-hidden flex flex-col justify-between
-           aspect-[1.53] min-h-[380px] sm:min-h-[480px] md:min-h-[580px] lg:min-h-[700px] xl:min-h-[850px] 2xl:min-h-[1050px] max-h-[1259px]
-           pt-24 sm:pt-32 lg:pt-40 pb-16 sm:pb-24 lg:pb-32 bg-slate-900 animate-hero-down"
+           min-h-[260px] sm:min-h-[300px] md:min-h-[340px] lg:min-h-[380px] max-h-[420px]
+           pt-20 sm:pt-24 lg:pt-26 pb-8 sm:pb-10 lg:pb-12 bg-slate-900 animate-hero-down"
   >
     <!-- Background image, full cover -->
     <img
@@ -77,15 +77,15 @@ const resolvedBg = computed(() => props.bgImage || DEFAULT_BG)
       </div>
 
       <!-- Main Product Title (Centered in the hero) -->
-      <div class="my-auto py-8 sm:py-14 lg:py-20 text-center px-2">
-        <h1 class="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-normal text-white tracking-normal leading-tight drop-shadow-sm break-words">
+      <div class="my-auto py-4 sm:py-6 text-center px-2">
+        <h1 class="text-2xl sm:text-4xl md:text-5xl lg:text-[52px] font-normal text-white tracking-normal leading-tight drop-shadow-sm break-words">
           {{ title }}
         </h1>
 
         <button
           v-if="showCta"
           type="button"
-          class="mt-6 px-6 py-3 rounded-full bg-[#D9B77A] text-[#1B1812] text-sm font-semibold hover:bg-[#E5C68F] transition-colors duration-300 inline-flex items-center gap-2"
+          class="mt-4 sm:mt-5 px-5 py-2.5 rounded-full bg-[#D9B77A] text-[#1B1812] text-xs sm:text-sm font-semibold hover:bg-[#E5C68F] transition-colors duration-300 inline-flex items-center gap-2"
         >
           <span>{{ locale === 'en' ? 'View Variants' : 'Lihat Varian' }}</span>
           <ArrowDown :size="14" />

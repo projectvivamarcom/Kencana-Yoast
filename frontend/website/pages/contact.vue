@@ -42,21 +42,21 @@ useHead({
 <template>
   <div class="space-y-12 pb-20">
     <!-- Header Banner -->
-    <section class="relative w-full aspect-[1.53] min-h-[480px] sm:min-h-[580px] md:min-h-[680px] lg:min-h-[800px] xl:min-h-[920px] 2xl:min-h-[1100px] max-h-[1259px] bg-neutral-900 overflow-hidden group/hero animate-hero-down flex flex-col justify-center text-white">
+    <section class="relative w-full min-h-[300px] sm:min-h-[340px] md:min-h-[380px] lg:min-h-[400px] max-h-[440px] bg-neutral-900 overflow-hidden group/hero animate-hero-down flex flex-col justify-center text-white">
       <img 
         src="/assets/img/header-photo2.webp" 
         :alt="locale === 'en' ? 'Contact Kencana' : 'Hubungi Kencana'" 
-        class="absolute inset-0 w-full h-full object-cover object-center aspect-[1.53] pointer-events-none select-none transition-transform duration-700 ease-out"
+        class="absolute inset-0 w-full h-full object-cover object-center pointer-events-none select-none transition-transform duration-700 ease-out"
       />
       <!-- Figma Standard Overlay #00000066 -->
       <div class="absolute inset-0 bg-[#00000066]" aria-hidden="true"></div>
 
-      <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-4 pt-20 sm:pt-24 animate-hero-content-down">
+      <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-3 pt-16 sm:pt-20 pb-8 sm:pb-10 animate-hero-content-down">
         <span class="text-xs uppercase tracking-widest font-extrabold text-red-500">{{ locale === 'en' ? 'Contact' : 'Hubungi' }} <strong class="font-extrabold text-white">KENCANA</strong></span>
-        <h1 class="text-4xl sm:text-6xl lg:text-7xl font-normal tracking-normal leading-[1.2] text-white drop-shadow-sm">
+        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-normal tracking-normal leading-[1.2] text-white drop-shadow-sm">
           {{ t('contact.heading') }}
         </h1>
-        <p class="text-sm sm:text-base md:text-lg text-slate-200 max-w-2xl mx-auto leading-relaxed drop-shadow">
+        <p class="text-xs sm:text-sm md:text-base text-slate-200 max-w-2xl mx-auto leading-relaxed drop-shadow">
           {{ t('contact.subtitle') }}
         </p>
       </div>

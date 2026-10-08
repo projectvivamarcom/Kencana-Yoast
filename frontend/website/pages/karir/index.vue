@@ -364,8 +364,7 @@ useSeoMeta({
 <template>
   <div class="min-h-dvh overflow-x-clip bg-slate-50 font-sans text-slate-800 antialiased selection:bg-red-500 selection:text-white">
     <!-- 1. HERO BANNER SECTION (Corporate Profile Polish) -->
-    <!-- Mobile: tinggi mengikuti isi (aspect-auto). Rasio 1.53 hanya dipakai mulai sm ke atas. -->
-    <section class="relative w-full aspect-auto min-h-[560px] sm:aspect-[1.53] sm:min-h-[580px] md:min-h-[680px] lg:min-h-[800px] xl:min-h-[920px] 2xl:min-h-[1100px] max-h-[1259px] bg-neutral-900 overflow-hidden group/hero animate-hero-down flex flex-col justify-center">
+    <section class="relative w-full min-h-[440px] sm:min-h-[480px] md:min-h-[520px] lg:min-h-[540px] max-h-[600px] bg-neutral-900 overflow-hidden group/hero animate-hero-down flex flex-col justify-center">
       <!-- High-res Corporate Graphic Background -->
       <img 
         src="/assets/img/karir-hero-bg.png" 
@@ -376,8 +375,8 @@ useSeoMeta({
       <div class="absolute inset-0 bg-[#00000066]" aria-hidden="true"></div>
 
       <!-- Hero Content Container -->
-      <div class="relative z-10 max-w-[1280px] w-full mx-auto px-5 sm:px-10 lg:px-16 pt-24 pb-20 sm:pt-24 sm:pb-16 animate-hero-content-down">
-        <div class="max-w-3xl space-y-5 sm:space-y-6">
+      <div class="relative z-10 max-w-[1280px] w-full mx-auto px-5 sm:px-10 lg:px-16 pt-20 pb-12 sm:pt-22 sm:pb-14 animate-hero-content-down">
+        <div class="max-w-3xl space-y-3.5 sm:space-y-4">
           <!-- Corporate Badge -->
           <div class="inline-flex items-center space-x-2.5 px-3.5 sm:px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-[10px] sm:text-xs font-semibold tracking-wider text-red-300 uppercase shadow-inner">
             <span class="w-2 h-2 rounded-full bg-red-500 animate-pulse shrink-0"></span>
@@ -386,25 +385,25 @@ useSeoMeta({
           </div>
 
           <!-- Main Corporate Headline -->
-          <div class="space-y-3 sm:space-y-2">
-            <h1 class="text-[28px] sm:text-5xl lg:text-6xl font-normal text-white tracking-normal leading-[1.25]">
+          <div class="space-y-2">
+            <h1 class="text-[24px] sm:text-4xl lg:text-[44px] font-normal text-white tracking-normal leading-[1.25]">
               {{ isEn ? 'Building a Bright Future Together with' : 'Membangun Masa Depan Gemilang Bersama' }} <span class="font-normal text-white">KENCANA</span>
             </h1>
-            <p class="text-base sm:text-xl lg:text-2xl font-light text-slate-200 leading-relaxed">
+            <p class="text-sm sm:text-base lg:text-lg font-light text-slate-200 leading-relaxed">
               {{ isEn ? 'Grow and excel with the pioneer of national standard lightweight steel industry in Indonesia.' : 'Tumbuh dan berkarya bersama pelopor industri baja ringan berstandar nasional di Indonesia.' }}
             </p>
           </div>
 
           <!-- Narrative Paragraph -->
-          <p class="text-sm sm:text-base text-slate-300 max-w-2xl leading-relaxed">
+          <p class="text-xs sm:text-sm text-slate-300 max-w-2xl leading-relaxed">
             {{ isEn ? 'Join thousands of people of integrity across more than 65 branches throughout the archipelago. We provide a challenging, dynamic professional work ecosystem that supports your career growth.' : 'Bergabunglah dengan ribuan insan berintegritas di lebih dari 65 kantor cabang di seluruh nusantara. Kami menyediakan ekosistem kerja profesional yang menantang, dinamis, dan mendukung pertumbuhan karir Anda.' }}
           </p>
 
           <!-- Call to Action Buttons -->
-          <div class="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-3 sm:gap-4 pt-2">
+          <div class="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-3 sm:gap-4 pt-1 sm:pt-2">
             <a 
               href="#posisi-terbuka"
-              class="inline-flex w-full sm:w-auto items-center justify-center space-x-2.5 px-7 py-3.5 rounded-xl font-bold text-sm text-white shadow-xl hover:shadow-red-600/30 transition-all duration-300 hover:scale-[1.02]"
+              class="inline-flex w-full sm:w-auto items-center justify-center space-x-2 px-6 py-2.5 sm:py-3 rounded-xl font-bold text-xs sm:text-sm text-white shadow-xl hover:shadow-red-600/30 transition-all duration-300 hover:scale-[1.02]"
               style="background: linear-gradient(135deg, #FF2E2E 0%, #C60505 100%);"
             >
               <span>{{ isEn ? 'View Open Positions' : 'Lihat Lowongan Terbuka' }}</span>
@@ -413,7 +412,7 @@ useSeoMeta({
 
             <a 
               href="#alur-rekrutmen"
-              class="inline-flex w-full sm:w-auto items-center justify-center space-x-2 px-6 py-3.5 rounded-xl font-semibold text-sm text-white/90 bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/20 transition-all duration-300 hover:text-white"
+              class="inline-flex w-full sm:w-auto items-center justify-center space-x-2 px-5 py-2.5 sm:py-3 rounded-xl font-semibold text-xs sm:text-sm text-white/90 bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/20 transition-all duration-300 hover:text-white"
             >
               <span>{{ isEn ? 'Recruitment Process' : 'Lihat Alur Rekrutmen' }}</span>
             </a>

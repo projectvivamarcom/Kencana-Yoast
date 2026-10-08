@@ -22,7 +22,7 @@ const scrollTo = (id: string) => {
 </script>
 
 <template>
-  <header class="relative w-full overflow-hidden bg-slate-950 text-white pt-24 sm:pt-32 lg:pt-36 pb-16 sm:pb-24 border-b border-slate-800">
+  <header class="relative w-full overflow-hidden bg-slate-950 text-white pt-20 sm:pt-24 lg:pt-28 pb-12 sm:pb-16 border-b border-slate-800">
     <!-- Subtle architectural grid background & ambient lighting -->
     <div class="absolute inset-0 opacity-10 bg-[linear-gradient(to_right,#ffffff15_1px,transparent_1px),linear-gradient(to_bottom,#ffffff15_1px,transparent_1px)] bg-[size:4rem_4rem] pointer-events-none"></div>
     <div class="absolute -top-40 -right-40 w-96 h-96 bg-red-600/15 rounded-full blur-3xl pointer-events-none"></div>
@@ -30,7 +30,7 @@ const scrollTo = (id: string) => {
 
     <div class="relative z-10 max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-12">
       <!-- Breadcrumb Navigation -->
-      <nav aria-label="Breadcrumb" class="mb-8 sm:mb-10">
+      <nav aria-label="Breadcrumb" class="mb-6 sm:mb-8">
         <ol class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-xs text-slate-300 font-medium">
           <li>
             <NuxtLink to="/products" class="hover:text-white transition-colors">

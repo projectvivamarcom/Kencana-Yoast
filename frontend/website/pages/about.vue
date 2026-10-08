@@ -233,20 +233,20 @@ const keunggulanPillars = computed(() => [
   <div class="font-sans bg-white overflow-x-hidden w-full">
 
 <!-- ========== HERO SECTION ========== -->
-<section class="relative w-full aspect-[1.53] min-h-[480px] sm:min-h-[580px] md:min-h-[680px] lg:min-h-[800px] xl:min-h-[920px] 2xl:min-h-[1100px] max-h-[1259px] bg-neutral-900 overflow-hidden group/hero animate-hero-down flex flex-col justify-center">
+<section class="relative w-full min-h-[340px] sm:min-h-[380px] md:min-h-[420px] lg:min-h-[440px] max-h-[480px] bg-neutral-900 overflow-hidden group/hero animate-hero-down flex flex-col justify-center">
   <!-- Hero Background Image -->
   <img
     src="/assets/img/Group-48096996.png"
     alt="Profil Perusahaan PT Kencana Maju Bersama"
-    class="absolute inset-0 w-full h-full object-cover object-center aspect-[1.53] pointer-events-none select-none transition-transform duration-700 ease-out"
+    class="absolute inset-0 w-full h-full object-cover object-center pointer-events-none select-none transition-transform duration-700 ease-out"
     loading="eager"
   />
   <div class="absolute inset-0 bg-[#00000066]" aria-hidden="true"></div>
 
-  <!-- Hero Content Overlay (tidak berubah) -->
-  <div class="relative z-10 w-full max-w-[1340px] mx-auto px-5 sm:px-8 md:px-10 lg:px-16 pt-20 sm:pt-24 pb-12 sm:pb-16 animate-hero-content-down">
+  <!-- Hero Content Overlay -->
+  <div class="relative z-10 w-full max-w-[1340px] mx-auto px-5 sm:px-8 md:px-10 lg:px-16 pt-16 sm:pt-20 pb-10 sm:pb-12 animate-hero-content-down">
     <div class="max-w-full sm:max-w-md md:max-w-xl text-white">
-      <h1 class="hero-anim hero-anim-1 text-4xl xs:text-5xl sm:text-6xl lg:text-[64px] font-normal text-white leading-[1.25] tracking-normal mb-6 drop-shadow-sm">
+      <h1 class="hero-anim hero-anim-1 text-3xl xs:text-4xl sm:text-5xl lg:text-[52px] font-normal text-white leading-[1.2] tracking-normal mb-3 sm:mb-4 drop-shadow-sm">
         {{ locale === 'en' ? 'Company' : 'Profil' }}<br />{{ locale === 'en' ? 'Profile' : 'Perusahaan' }}
       </h1>
       <p class="hero-anim hero-anim-2 text-xs xs:text-sm sm:text-base font-bold text-white uppercase tracking-[0.2em] sm:tracking-[0.25em] drop-shadow">
@@ -256,7 +256,7 @@ const keunggulanPillars = computed(() => [
   </div>
 
   <svg
-    class="absolute bottom-[-1px] left-0 w-full h-[60px] sm:h-[90px] lg:h-[130px] xl:h-[150px] z-20 pointer-events-none"
+    class="absolute bottom-[-1px] left-0 w-full h-[45px] sm:h-[65px] md:h-[80px] lg:h-[95px] xl:h-[105px] z-20 pointer-events-none"
     viewBox="0 0 1440 150"
     preserveAspectRatio="none"
     aria-hidden="true"

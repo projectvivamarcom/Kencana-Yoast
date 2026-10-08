@@ -222,32 +222,32 @@ useHead({
 
 <template>
   <div class="bg-[#FBFBFB] antialiased text-gray-800">
-    <!-- HERO SECTION (Ukuran sama persis sesuai standar Figma) -->
-    <section class="relative w-full aspect-[1.53] min-h-[480px] sm:min-h-[580px] md:min-h-[680px] lg:min-h-[800px] xl:min-h-[920px] 2xl:min-h-[1100px] max-h-[1259px] bg-neutral-900 overflow-hidden group/hero animate-hero-down flex flex-col justify-between">
+    <!-- HERO SECTION -->
+    <section class="relative w-full min-h-[300px] sm:min-h-[340px] md:min-h-[380px] lg:min-h-[400px] max-h-[440px] bg-neutral-900 overflow-hidden group/hero animate-hero-down flex flex-col justify-center">
       <img 
         v-if="currentArticle.image"
         :src="currentArticle.image" 
         :alt="currentArticle.title" 
-        class="absolute inset-0 w-full h-full object-cover object-center aspect-[1.53] pointer-events-none select-none transition-transform duration-700 ease-out"
+        class="absolute inset-0 w-full h-full object-cover object-center pointer-events-none select-none transition-transform duration-700 ease-out"
       />
       <!-- Figma Standard Overlay #00000066 -->
       <div v-if="currentArticle.image" class="absolute inset-0 bg-[#00000066]" aria-hidden="true"></div>
       <div v-else class="absolute inset-0 bg-gradient-to-b from-neutral-950 via-neutral-900 to-neutral-950"></div>
 
-      <div class="relative z-10 flex flex-col items-center justify-center text-center max-w-5xl mx-auto my-auto px-4 pt-20 sm:pt-24 animate-hero-content-down">
+      <div class="relative z-10 flex flex-col items-center justify-center text-center max-w-5xl mx-auto my-auto px-4 pt-16 sm:pt-20 pb-8 sm:pb-10 animate-hero-content-down">
         <!-- Badge Kategori Rapi -->
-        <div class="mb-4 inline-flex items-center gap-2 px-4 py-1 rounded-full bg-[#E3000F] text-white text-xs font-bold tracking-wider uppercase shadow-md">
+        <div class="mb-3 inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#E3000F] text-white text-[11px] sm:text-xs font-bold tracking-wider uppercase shadow-md">
           <span class="w-1.5 h-1.5 rounded-full bg-white animate-pulse"></span>
           {{ currentArticle.category }}
         </div>
 
         <!-- Judul di tengah (Rapi & Seimbang) -->
-        <h1 class="text-3xl xs:text-4xl sm:text-5xl lg:text-6xl font-normal text-white tracking-normal drop-shadow-sm text-center px-4 leading-[1.25]">
+        <h1 class="text-2xl xs:text-3xl sm:text-4xl lg:text-[42px] font-normal text-white tracking-normal drop-shadow-sm text-center px-4 leading-[1.25]">
           {{ currentArticle.title }}
         </h1>
 
         <!-- Meta Info Pill Rapi (Hanya Tanggal Publikasi) -->
-        <div class="mt-6 inline-flex items-center gap-2 text-xs sm:text-sm text-white/90 bg-black/40 backdrop-blur-md px-5 py-2 rounded-full border border-white/15 shadow-sm">
+        <div class="mt-4 inline-flex items-center gap-2 text-xs sm:text-sm text-white/90 bg-black/40 backdrop-blur-md px-4 py-1.5 rounded-full border border-white/15 shadow-sm">
           <span>{{ locale === 'en' ? 'Published:' : 'Dipublikasikan:' }} <strong class="text-white">{{ currentArticle.date }}</strong></span>
         </div>
       </div>

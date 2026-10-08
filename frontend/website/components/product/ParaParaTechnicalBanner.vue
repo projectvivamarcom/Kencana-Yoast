@@ -13,13 +13,13 @@ defineEmits<{
 
 <template>
   <section
-    class="relative w-full min-h-[320px] sm:min-h-[420px] md:min-h-[520px] lg:min-h-[640px] xl:min-h-[720px] bg-cover bg-center flex items-center overflow-hidden border-y border-slate-200"
+    class="relative w-full min-h-[220px] sm:min-h-[260px] md:min-h-[300px] lg:min-h-[340px] max-h-[380px] bg-cover bg-center flex items-center overflow-hidden border-y border-slate-200"
     :style="{ backgroundImage: `url('${bannerBg}')`, backgroundColor: '#1e293b' }"
   >
     <!-- Subtle gradient overlay for readability -->
     <div class="absolute inset-0 bg-black/40 sm:bg-black/30 backdrop-blur-[0.5px]"></div>
 
-    <div class="relative z-10 w-full max-w-[1246px] mx-auto px-4 sm:px-6 lg:px-12 py-12 flex flex-col items-start justify-center gap-6">
+    <div class="relative z-10 w-full max-w-[1246px] mx-auto px-4 sm:px-6 lg:px-12 py-8 sm:py-10 flex flex-col items-start justify-center gap-4 sm:gap-6">
       <!-- Tagline / Banner Text -->
       <div class="max-w-2xl text-left space-y-3">
         <h2 class="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-medium text-white leading-snug tracking-tight drop-shadow-md">

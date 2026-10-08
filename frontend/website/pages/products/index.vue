@@ -202,24 +202,24 @@ useHead({
 
   <!-- Standard Products Catalog -->
   <div v-else class="space-y-12 pb-24 font-sans">
-    <!-- Header Banner matching Figma standard -->
-    <section class="relative w-full aspect-[1.53] min-h-[480px] sm:min-h-[580px] md:min-h-[680px] lg:min-h-[800px] xl:min-h-[920px] 2xl:min-h-[1100px] max-h-[1259px] bg-slate-950 text-white flex items-center justify-center overflow-hidden animate-hero-down">
+    <!-- Header Banner -->
+    <section class="relative w-full min-h-[300px] sm:min-h-[340px] md:min-h-[380px] lg:min-h-[400px] max-h-[440px] bg-slate-950 text-white flex items-center justify-center overflow-hidden animate-hero-down">
       <!-- Background Image -->
       <img 
         src="/assets/img/header-photo1-1.webp" 
         :alt="isEn ? 'Kencana Product Catalog' : 'Katalog Produk Kencana'" 
-        class="absolute inset-0 w-full h-full object-cover object-center aspect-[1.53] pointer-events-none select-none opacity-90"
+        class="absolute inset-0 w-full h-full object-cover object-center pointer-events-none select-none opacity-90"
       />
       <!-- Figma Standard Overlay #00000066 -->
       <div class="absolute inset-0 bg-[#00000066]" aria-hidden="true"></div>
 
       <!-- Content -->
-      <div class="relative z-10 max-w-[1300px] mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-4 pt-20 sm:pt-24 animate-hero-content-down">
+      <div class="relative z-10 max-w-[1300px] mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-3 pt-16 sm:pt-20 pb-8 sm:pb-10 animate-hero-content-down">
         <span class="text-xs uppercase tracking-widest font-extrabold text-red-500">{{ t('catalog.construction_solutions') }}</span>
-        <h1 class="text-4xl sm:text-6xl lg:text-7xl font-normal tracking-normal leading-[1.2] drop-shadow-sm">
+        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-normal tracking-normal leading-[1.2] drop-shadow-sm">
           {{ t('catalog.product_catalog') }} <span class="text-red-500 font-normal">KENCANA</span>
         </h1>
-        <p class="text-sm sm:text-base md:text-lg text-slate-200 max-w-2xl mx-auto leading-relaxed drop-shadow">
+        <p class="text-xs sm:text-sm md:text-base text-slate-200 max-w-2xl mx-auto leading-relaxed drop-shadow">
           {{ t('catalog.catalog_hero_desc') }}
         </p>
       </div>
