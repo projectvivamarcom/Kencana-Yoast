@@ -225,7 +225,7 @@ export const useKr3Product = () => {
     introDescription:
       'Memiliki tinggi gelombang 30 mm dengan 3 rusuk utama membuat KR-3 memiliki daya tampung air limpasan yang sangat lega. Dilengkapi profil garis penguat pada bagian tengah bidang bawah gelombang sehingga struktur atap jauh lebih kaku dan tahan lendut. Alur pengaman pada bagian overlapping mencegah kebocoran air secara optimal.',
     sideImage: '/assets/roofing-walling/atap/kr3.png',
-    technicalBannerBg: '/assets/roofing-walling/atap/hero/hero-kr3.webp',
+    technicalBannerBg: '/assets/roofing-walling/atap/kr3-760-banner.webp',
     technicalBannerText:
       'Memiliki profil garis pada bagian tengah sehingga membuat profil atap ini lebih kuat dan aman dari limpasan debit air hujan deras.',
     technicalDrawingImage: '/assets/roofing-walling/atap/spesifikasi-2-2-scaled.png',

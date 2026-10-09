@@ -310,6 +310,20 @@ const keunggulanPillars = computed(() => [
         <p class="text-justify leading-relaxed">
           {{ t('company.history_desc_2') }}
         </p>
+
+        <!-- Button Download Company Profile -->
+        <div class="pt-2 sm:pt-4">
+          <a
+            href="/docs/Company-Profile.pdf"
+            download="Company-Profile-Kencana.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-center gap-2.5 bg-[#E32828] hover:bg-[#c41e1e] text-white font-bold text-xs sm:text-sm px-6 py-3 rounded-full shadow-md hover:shadow-lg transition-all duration-200 active:scale-95 group w-full xs:w-auto"
+          >
+            <Download class="w-4 h-4 shrink-0 transition-transform duration-200 group-hover:-translate-y-0.5" />
+            <span>{{ t('company.download_compro', 'Download Company Profile') }}</span>
+          </a>
+        </div>
       </div>
 
       <!-- Video Player Embed -->

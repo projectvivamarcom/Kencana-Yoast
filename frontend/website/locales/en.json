@@ -360,7 +360,8 @@
     "cert_sni_desc": "KENCANA has obtained SNI certifications from the accredited National Certification Body.",
     "cert_iso_sub": "ISO QUALITY STANDARD",
     "cert_iso_desc": "PT Kepuh Kencana Arum guarantees product excellence in compliance with international ISO quality standards.",
-    "download_btn": "DOWNLOAD"
+    "download_btn": "DOWNLOAD",
+    "download_compro": "Download Company Profile"
   },
   "branches": {
     "title": "Distributors & Kencana Branches - Nationwide Distribution Network",

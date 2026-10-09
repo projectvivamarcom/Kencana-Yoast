@@ -360,7 +360,8 @@
     "cert_sni_desc": "KENCANA telah memperoleh sertifikat SNI dari Badan Sertifikat SNI.",
     "cert_iso_sub": "STANDAR MUTU ISO",
     "cert_iso_desc": "PT Kepuh Kencana Arum memberikan jaminan mutu produk melalui standar mutu internasional ISO.",
-    "download_btn": "DOWNLOAD"
+    "download_btn": "DOWNLOAD",
+    "download_compro": "Download Company Profile"
   },
   "branches": {
     "title": "Distributor & Cabang Kencana - Jaringan Distribusi Seluruh Indonesia",
