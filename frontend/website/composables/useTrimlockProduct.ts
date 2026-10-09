@@ -58,21 +58,21 @@ export const useTrimlockProduct = () => {
   const showcaseItems: RoofingShowcaseItem[] = [
     {
       id: 'showcase-1',
-      badge: 'Concealed Fixing',
       title: 'Sistem Klip Pengunci Tersembunyi (Boltless)',
-      description:
-        'Pemasangan atap menggunakan klip penahan khusus tanpa pelubangan baut tembus pada permukaan lembaran, mengeliminasi risiko karat sekrup dan rembesan air.',
-      image: '/assets/roofing-walling/atap/trimlock.png',
+      image: '/assets/roofing-walling/atap/trimlock-card-tampungan-clean.webp',
       imageAlt: 'Atap Boltless Trimlock Kencana'
     },
     {
       id: 'showcase-2',
-      badge: 'Rusuk Tinggi 30 mm',
-      title: 'Kapasitas Drainase & Profil Presisi',
-      description:
-        'Ketinggian rusuk 30 mm dengan sistem baut tersembunyi mampu mengalirkan volume air hujan secara optimal untuk bangunan bentang lebar.',
-      image: '/assets/roofing-walling/atap/spek-trimlock.png',
-      imageAlt: 'Gambar Teknis Profil Trimlock Kencana'
+      title: 'Sambungan Interlock Presisi Tanpa Sekrup Luar',
+      image: '/assets/roofing-walling/atap/trimlock-card-sambungan-clean.webp',
+      imageAlt: 'Sambungan Interlock Trimlock Kencana'
+    },
+    {
+      id: 'showcase-3',
+      title: 'Ideal untuk Kemiringan Atap Sangat Landai',
+      image: '/assets/roofing-walling/atap/trimlock-card-dayaalir-clean.webp',
+      imageAlt: 'Ketahanan Sudut Landai Trimlock Kencana'
     }
   ]
 
@@ -238,7 +238,7 @@ export const useTrimlockProduct = () => {
     introDescription:
       'Trimlock 760 hadir sebagai solusi atap baja ringan modern dengan sistem penguncian tersembunyi (concealed fixing) tanpa pelubangan sekrup tembus pada lembaran. Dilengkapi rusuk gelombang tinggi 30 mm dan lebar efektif 760 mm, Trimlock memberikan kapasitas drainase air hujan optimal untuk bangunan bentang lebar.',
     sideImage: '/assets/roofing-walling/atap/trimlock.png',
-    technicalBannerBg: '/assets/roofing-walling/atap/hero/hero-trimlock.webp',
+    technicalBannerBg: '/assets/roofing-walling/atap/trimlock-banner.webp',
     technicalBannerText:
       'Atap dengan sistem penguncian tersembunyi (concealed fixing) tanpa pelubangan sekrup tembus untuk perlindungan maksimal dari kebocoran.',
     technicalDrawingImage: '/assets/roofing-walling/atap/spek-trimlock.png',

@@ -72,6 +72,15 @@ export const useCnpBajaHitamProduct = () => {
         'Kekakuan penampang dan ketebalan baja mild steel hingga 3.20 mm memastikan keamanan gording atap dalam menahan beban atap industri, angin badai, serta beban instalasi mekanikal.',
       image: '/assets/struktural/card-clean-cnp-baja.png',
       imageAlt: 'CNP Baja Hitam Kencana'
+    },
+    {
+      id: 'showcase-3',
+      badge: 'Profil C Presisi',
+      title: 'Profil Gording C-Channel Kokoh & Tahan Tekan',
+      description:
+        'Baja profil C cold-formed berkualitas tinggi untuk aplikasi gording atap dan balok dinding pergudangan.',
+      image: '/assets/struktural/prod-sub-cnp-baja.webp',
+      imageAlt: 'Profil CNP Baja Hitam Kencana'
     }
   ]
 

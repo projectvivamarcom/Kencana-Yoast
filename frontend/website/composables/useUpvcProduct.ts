@@ -79,21 +79,21 @@ export const useUpvcProduct = () => {
   const showcaseItems: RoofingShowcaseItem[] = [
     {
       id: 'showcase-1',
-      badge: 'Twin-Wall 10 mm',
       title: 'Struktur Dinding Ganda Berongga Meredam Panas & Suara',
-      description:
-        'Rongga udara di antara dua lapisan dinding uPVC berfungsi sebagai insulator alami penahan rambatan radiasi matahari serta meredam suara tetesan hujan deras.',
-      image: '/assets/roofing-walling/atap/upvc.png',
+      image: '/assets/roofing-walling/atap/upvc-card-tampungan-clean.webp',
       imageAlt: 'Atap uPVC Twin Wall Kencana'
     },
     {
       id: 'showcase-2',
-      badge: '100% Bebas Karat',
+      title: 'Sambungan Anti-Bocor & Sambungan Presisi',
+      image: '/assets/roofing-walling/atap/upvc-card-sambungan-clean.webp',
+      imageAlt: 'Sistem Interlocking uPVC Kencana'
+    },
+    {
+      id: 'showcase-3',
       title: 'Ketahanan Kimia Ekstrem & Udara Pesisir',
-      description:
-        'Bahan polimer uPVC tahan terhadap uap asam industri kimia, polusi pabrik, dan kadar garam tinggi kawasan pantai tanpa pernah berkarat seumur hidup.',
-      image: '/assets/roofing-walling/atap/spek-upvc.png',
-      imageAlt: 'Gambar Teknis Profil uPVC Kencana'
+      image: '/assets/roofing-walling/atap/upvc-card-dayaalir-clean.webp',
+      imageAlt: 'Ketahanan Kimia uPVC Kencana'
     }
   ]
 
@@ -221,7 +221,8 @@ export const useUpvcProduct = () => {
     introDescription:
       'KENCANA uPVC adalah atap premium yang terbuat dari bahan material unplasticized polyvinyl chloride (uPVC) berkualitas tinggi berbentuk dinding ganda berongga (twin-wall). Dilengkapi formula UV protection and stabilizer yang efektif mereduksi radiasi panas dan kebisingan suara air hujan deras.',
     sideImage: '/assets/roofing-walling/atap/upvc.png',
-    technicalBannerBg: '/assets/roofing-walling/atap/hero/hero-upvc.png',
+    technicalBannerBg: '/assets/roofing-walling/atap/atap-upvc-banner.webp',
+    technicalBannerBgPosition: 'center right',
     technicalBannerText:
       'Produk ini mampu mereduksi panas dan kebisingan sehingga membuat ruangan tetap sejuk dan nyaman seumur hidup.',
     technicalDrawingImage: '/assets/roofing-walling/atap/spek-upvc.png',

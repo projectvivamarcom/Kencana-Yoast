@@ -271,10 +271,35 @@ export const useInsulasiProduct = () => {
     ogImage: '/assets/pendukung/insulasi_hub_card_hd.png'
   }))
 
+  const showcaseItems = computed(() => [
+    {
+      id: 'showcase-1',
+      badge: 'Thermal Barrier 97%',
+      title: isEn.value ? 'Double-Sided Pure Aluminium Foil Thermal Barrier' : 'Insulasi Peredam Panas Aluminium Foil Ganda R-Value Tinggi',
+      image: '/assets/pendukung/insulasi_showcase_hd_clean.png',
+      imageAlt: 'Bubble Insulation Kencana'
+    },
+    {
+      id: 'showcase-2',
+      badge: 'Air Bubble Cells',
+      title: isEn.value ? 'Durable Sealed Air Bubbles Trapping Heat Radiation' : 'Ribuan Kantong Udara Terjebak Menahan Laju Radiasi Termal',
+      image: '/assets/pendukung/insulasi_roll_horizontal_hd.png',
+      imageAlt: 'Air Bubble Cell Kencana'
+    },
+    {
+      id: 'showcase-3',
+      badge: 'Roll Format',
+      title: isEn.value ? 'Flexible Roll Format for Rapid Roof & Ceiling Installation' : 'Format Gulungan Fleksibel Mempercepat Pemasangan di Bawah Reng',
+      image: '/assets/pendukung/insulasi_roll_upright_hd.png',
+      imageAlt: 'Roll Bubble Insulation Kencana'
+    }
+  ])
+
   return {
     productInfo,
     keyMetrics,
     variants,
+    showcaseItems,
     coreSpecs,
     colorSwatches,
     features,

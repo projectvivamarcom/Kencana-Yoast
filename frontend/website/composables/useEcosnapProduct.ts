@@ -55,25 +55,25 @@ export const useEcosnapProduct = () => {
     { label: 'Panjang', value: 'Sesuai pesanan, di atas 14 m bisa ROS' },
   ]
 
-  // 2-Column Showcase Cards in Pure HTML Code
+  // 2-Column Showcase Cards in Pure HTML Code (Matching 3-Card Anatomy Graphic)
   const showcaseItems: RoofingShowcaseItem[] = [
     {
       id: 'showcase-1',
-      badge: 'Bebas Sekrup Terbuka',
-      title: 'Sistem Kancing Snap-Lock Tersembunyi',
-      description:
-        'Sistem fixing snap tersembunyi mengunci lembaran tanpa pelubangan sekrup tembus pada permukaan atap, mengeliminasi titik rembesan dan korosi kepala baut.',
-      image: '/assets/roofing-walling/atap/ecosnap.png',
-      imageAlt: 'Sistem Snap-Lock Interlocking Ecosnap Kencana'
+      title: 'Profil Lembaran Ecosnap 445 mm',
+      image: '/assets/roofing-walling/atap/Group-48096625-1-scaled.png',
+      imageAlt: 'Profil Lembaran Atap Ecosnap 445 mm Kencana'
     },
     {
       id: 'showcase-2',
-      badge: 'Lebar Kompak 445 mm',
-      title: 'Kemudahan Instalasi & Desain Arsitektural',
-      description:
-        'Dengan lebar efektif di bawah setengah meter, lembaran sangat ringan bermanuver di atas rangka dan memberikan garis bayangan arsitektur standing seam yang elegan.',
-      image: '/assets/roofing-walling/atap/spek-ecosnap1.png',
-      imageAlt: 'Spesifikasi Profil Ecosnap Kencana'
+      title: 'Sambungan Rapat Interlocking Bebas Bocor',
+      image: '/assets/roofing-walling/atap/Group-48096627-scaled.jpg',
+      imageAlt: 'Detail Sambungan Rapat Interlocking Ecosnap Kencana'
+    },
+    {
+      id: 'showcase-3',
+      title: 'Klip Pengikat Fixing Snap Tanpa Sekrup Luar',
+      image: '/assets/roofing-walling/atap/Group-48096629-1-scaled.png',
+      imageAlt: 'Klip Pengikat Fixing Snap Ecosnap Kencana'
     }
   ]
 
@@ -203,12 +203,12 @@ export const useEcosnapProduct = () => {
     introDescription:
       'Ecosnap dirancang dengan profil gelombang sayap inovatif yang berfungsi sebagai pengait presisi ke fixing snap dan lembaran atap berikutnya. Dengan lebar kompak tidak sampai setengah meter (445 mm), atap ini sangat praktis dan cepat dipasang. Sistem fixing snap tersembunyi memastikan permukaan luar bebas dari lubang sekrup, menghasilkan tampilan garis vertikal modern yang rapi sekaligus perlindungan 100% anti-bocor.',
     sideImage: '/assets/roofing-walling/atap/ecosnap.png',
-    technicalBannerBg: '/assets/roofing-walling/atap/bann-ecosnap.jpg',
+    technicalBannerBg: '/assets/roofing-walling/atap/banner-ecosnap.webp',
     technicalBannerText:
       'Dirancang sedemikian rupa dengan lebar tidak sampai setengah meter, membuat atap ini mudah dipasang dan bebas sekrup terbuka.',
     technicalDrawingImage: '/assets/roofing-walling/atap/spek-ecosnap1.png',
     model3dUrl: '/assets/roofing-walling/atap/Ecosnap.glb',
-    installationVideoUrl: 'https://youtu.be/62fx3A0DuEo?si=oWf5iyaGFTpLfYe7'
+    installationVideoUrl: 'https://youtu.be/ZFsiq30lcuk?si=dzxv0_M5Ep2CJPQf'
   }
 
   return {

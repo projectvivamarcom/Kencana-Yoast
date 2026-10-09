@@ -25,6 +25,7 @@ const {
   colorSwatches,
   keyMetrics,
   specDetails,
+  visualCards,
   showcaseItems,
   features,
   typesList,

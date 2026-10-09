@@ -60,21 +60,21 @@ export const useAtapLengkungProduct = () => {
   const showcaseItems: RoofingShowcaseItem[] = [
     {
       id: 'showcase-1',
-      badge: 'Crimp Curve Pabrikasi',
       title: 'Teknologi Lekukan Presisi Tanpa Merusak Lapisan',
-      description:
-        'Diproses dengan mesin crimping berteknologi tinggi yang membentuk kurva mulus tanpa retak pada baja ataupun pengelupasan lapisan anti karat Zinium.',
       image: '/assets/roofing-walling/atap/atap-lengkung.png',
       imageAlt: 'Atap Lengkung Crimp Curve Kencana'
     },
     {
       id: 'showcase-2',
-      badge: 'Alur Pengaman',
       title: 'Tetap Kedap Air Walau Sudah Dilengkungkan',
-      description:
-        'Sistem alur pengaman pada rusuk sambungan tetap terjaga akurasinya, menjamin sambungan atap lengkung 100% aman dari rembesan air hujan.',
-      image: '/assets/roofing-walling/atap/spesifikasi-ecospan-scaled.png',
-      imageAlt: 'Gambar Teknis Profil Atap Lengkung Kencana'
+      image: '/assets/roofing-walling/atap/Atap-Lengkung.webp',
+      imageAlt: 'Detail Tekukan Lengkung Kencana'
+    },
+    {
+      id: 'showcase-3',
+      title: 'Arsitektur Kubah & Kanopi Mulus Estetis',
+      image: '/assets/img/atap-lengkung (1).webp',
+      imageAlt: 'Arsitektur Kubah Atap Lengkung Kencana'
     }
   ]
 
@@ -222,7 +222,7 @@ export const useAtapLengkungProduct = () => {
     introDescription:
       'Model atap yang bisa dilengkung, menyesuaikan dengan bentuk atap atau kanopi melengkung. Dilengkapi alur pengaman sehingga aman dari kebocoran saat dipasang walaupun produk sudah dilengkungkan secara crimping di pabrik.',
     sideImage: '/assets/roofing-walling/atap/atap-lengkung.png',
-    technicalBannerBg: '/assets/roofing-walling/atap/hero/hero-atap-lengkung.webp',
+    technicalBannerBg: '/assets/roofing-walling/atap/atap-lengkung-banner.webp',
     technicalBannerText:
       'Memiliki alur pengaman sehingga aman dari kebocoran saat dipasang walaupun produk sudah dilengkung.',
     technicalDrawingImage: '/assets/roofing-walling/atap/spesifikasi-ecospan-scaled.png',

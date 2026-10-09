@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ref, computed, nextTick, onMounted, watch } from 'vue'
+import { useI18n, type Locale } from '~/composables/useI18n'
 import {
   MessageCircle,
   X,
@@ -38,6 +39,15 @@ interface ChatMessage {
   copied?: boolean
 }
 
+// Language State
+const { locale, setLocale, t } = useI18n()
+const isEn = computed(() => locale.value === 'en')
+
+const toggleLocale = () => {
+  const next: Locale = locale.value === 'en' ? 'id' : 'en'
+  setLocale(next)
+}
+
 // State
 const isOpen = ref(false)
 const isMinimized = ref(false)
@@ -71,7 +81,14 @@ const aiStatus = ref<{
 // Messages List
 const messages = ref<ChatMessage[]>([])
 
-// Quick Suggestion Chips (Dynamic based on context)
+// Default Suggestion Chips per language
+const defaultChips = computed(() => {
+  return isEn.value
+    ? ['View product catalog', 'How much does it cost?', 'Installation guide']
+    : ['Tampilkan katalog', 'Berapa harganya?', 'Cara pemasangan']
+})
+
+// Quick Suggestion Chips (Dynamic based on context & language)
 const suggestionChips = ref<string[]>([
   'Tampilkan katalog',
   'Berapa harganya?',
@@ -79,71 +96,144 @@ const suggestionChips = ref<string[]>([
 ])
 
 // Popular Questions (Tampilan ringkas di Welcome Screen)
-const popularQuestions = [
-  'Apa keunggulan baja ringan KENCANA?',
-  'Berapa harga baja ringan?',
-  'Bagaimana cara menghitung kebutuhan baja ringan?'
-]
+const popularQuestions = computed(() => {
+  if (isEn.value) {
+    return [
+      'What are the advantages of KENCANA lightweight steel?',
+      'How much does lightweight steel cost?',
+      'How to calculate lightweight steel requirements?'
+    ]
+  }
+  return [
+    'Apa keunggulan baja ringan KENCANA?',
+    'Berapa harga baja ringan?',
+    'Bagaimana cara menghitung kebutuhan baja ringan?'
+  ]
+})
 
 // Kategori & Daftar Pertanyaan Lengkap untuk Pop-up "Lihat Semua"
-const allPopularCategories = [
-  {
-    category: 'Produk & Spesifikasi',
-    questions: [
-      'Apa keunggulan baja ringan KENCANA?',
-      'Berapa tebal atap spandek Kencana?',
-      'Apa perbedaan Reng Kencana dengan Kanal C?',
-      'Apa bedanya Reng dengan Hollow plafon?',
-      'Apa saja varian atap gelombang Kencana (KR-3, KR-5)?',
-      'Berapa ukuran dan ketebalan Floordeck Bondek Kencana?'
-    ]
-  },
-  {
-    category: 'Harga & Perhitungan',
-    questions: [
-      'Berapa perkiraan harga baja ringan Kencana?',
-      'Bagaimana cara menghitung kebutuhan baja ringan dengan kalkulator?',
-      'Bagaimana cara belanja di KENCANA Store secara online?',
-      'Berapa harga genteng metal pasir Kencana?'
-    ]
-  },
-  {
-    category: 'Distributor & Proyek',
-    questions: [
-      'Bagaimana cara mencari lokasi distributor/cabang resmi terdekat?',
-      'Apa itu aplikator baja ringan dan bagaimana cara kerjanya?',
-      'Bagaimana cara menghubungi tim Customer Service resmi Kencana?'
+const allPopularCategories = computed(() => {
+  if (isEn.value) {
+    return [
+      {
+        category: 'Products & Specifications',
+        questions: [
+          'What are the advantages of KENCANA lightweight steel?',
+          'What is the thickness of Kencana spandek roof?',
+          'What is the difference between Kencana Reng and C-Channel?',
+          'What is the difference between Reng and Ceiling Hollow?',
+          'What are the variants of Kencana corrugated roofing (KR-3, KR-5)?',
+          'What are the dimensions and thickness of Kencana Floordeck Bondek?'
+        ]
+      },
+      {
+        category: 'Pricing & Estimation',
+        questions: [
+          'What is the estimated price of Kencana lightweight steel?',
+          'How to calculate lightweight steel needs using the calculator?',
+          'How to shop online at KENCANA Store?',
+          'What is the price of Kencana stone-coated metal roof tiles?'
+        ]
+      },
+      {
+        category: 'Distributors & Projects',
+        questions: [
+          'How to find the nearest official distributor or branch?',
+          'What is a lightweight steel applicator and how does it work?',
+          'How to contact official Kencana Customer Service?'
+        ]
+      }
     ]
   }
-]
+  return [
+    {
+      category: 'Produk & Spesifikasi',
+      questions: [
+        'Apa keunggulan baja ringan KENCANA?',
+        'Berapa tebal atap spandek Kencana?',
+        'Apa perbedaan Reng Kencana dengan Kanal C?',
+        'Apa bedanya Reng dengan Hollow plafon?',
+        'Apa saja varian atap gelombang Kencana (KR-3, KR-5)?',
+        'Berapa ukuran dan ketebalan Floordeck Bondek Kencana?'
+      ]
+    },
+    {
+      category: 'Harga & Perhitungan',
+      questions: [
+        'Berapa perkiraan harga baja ringan Kencana?',
+        'Bagaimana cara menghitung kebutuhan baja ringan dengan kalkulator?',
+        'Bagaimana cara belanja di KENCANA Store secara online?',
+        'Berapa harga genteng metal pasir Kencana?'
+      ]
+    },
+    {
+      category: 'Distributor & Proyek',
+      questions: [
+        'Bagaimana cara mencari lokasi distributor/cabang resmi terdekat?',
+        'Apa itu aplikator baja ringan dan bagaimana cara kerjanya?',
+        'Bagaimana cara menghubungi tim Customer Service resmi Kencana?'
+      ]
+    }
+  ]
+})
 
 // Quick Action Cards
-const quickActions = [
-  {
-    title: 'KENCANA Store',
-    desc: 'Belanja produk resmi online',
-    icon: ShoppingBag,
-    action: () => sendQuickQuery('Bagaimana cara belanja di KENCANA Store?')
-  },
-  {
-    title: 'Kalkulator Baja Ringan',
-    desc: 'Hitung kebutuhan material',
-    icon: Calculator,
-    action: () => sendQuickQuery('Bagaimana cara menghitung kebutuhan material dengan Kalkulator Baja Ringan Kencana?')
-  },
-  {
-    title: 'Katalog Produk',
-    desc: 'Lihat katalog terbaru',
-    icon: FileText,
-    action: () => sendQuickQuery('Tampilkan informasi katalog produk terbaru KENCANA.')
-  },
-  {
-    title: 'Hubungi Customer Service',
-    desc: 'Tim kami siap membantu',
-    icon: Headphones,
-    action: () => sendQuickQuery('Bagaimana cara menghubungi tim Customer Service resmi KENCANA?')
+const quickActions = computed(() => {
+  if (isEn.value) {
+    return [
+      {
+        title: 'KENCANA Store',
+        desc: 'Shop official products online',
+        icon: ShoppingBag,
+        action: () => sendQuickQuery('How to shop online at KENCANA Store?')
+      },
+      {
+        title: 'Lightweight Steel Calculator',
+        desc: 'Calculate material requirements',
+        icon: Calculator,
+        action: () => sendQuickQuery('How to calculate material requirements with Kencana Lightweight Steel Calculator?')
+      },
+      {
+        title: 'Product Catalog',
+        desc: 'Explore the latest catalog',
+        icon: FileText,
+        action: () => sendQuickQuery('Show the latest KENCANA product catalog information.')
+      },
+      {
+        title: 'Customer Service',
+        desc: 'Our team is ready to assist',
+        icon: Headphones,
+        action: () => sendQuickQuery('How to contact official KENCANA Customer Service?')
+      }
+    ]
   }
-]
+  return [
+    {
+      title: 'KENCANA Store',
+      desc: 'Belanja produk resmi online',
+      icon: ShoppingBag,
+      action: () => sendQuickQuery('Bagaimana cara belanja di KENCANA Store?')
+    },
+    {
+      title: 'Kalkulator Baja Ringan',
+      desc: 'Hitung kebutuhan material',
+      icon: Calculator,
+      action: () => sendQuickQuery('Bagaimana cara menghitung kebutuhan material dengan Kalkulator Baja Ringan Kencana?')
+    },
+    {
+      title: 'Katalog Produk',
+      desc: 'Lihat katalog terbaru',
+      icon: FileText,
+      action: () => sendQuickQuery('Tampilkan informasi katalog produk terbaru KENCANA.')
+    },
+    {
+      title: 'Hubungi Customer Service',
+      desc: 'Tim kami siap membantu',
+      icon: Headphones,
+      action: () => sendQuickQuery('Bagaimana cara menghubungi tim Customer Service resmi KENCANA?')
+    }
+  ]
+})
 
 // Waktu saat ini (HH:MM)
 const getCurrentTime = () => {
@@ -245,18 +335,39 @@ const loadChatState = () => {
   }
 }
 
+// Teks Pesan Awal (Bilingual)
+const getInitialGreetingText = (loc: Locale = locale.value) => {
+  if (loc === 'en') {
+    return 'Hello! I am MiCan, the official virtual assistant of KENCANA Indonesia (PT Kencana Maju Bersama) 👋\n\nHow can I help you with product specifications, project needs, or lightweight steel information today?'
+  }
+  return 'Halo! Saya MiCan, asisten virtual resmi KENCANA Indonesia (PT Kencana Maju Bersama) 👋\n\nAda spesifikasi produk, kebutuhan proyek, atau informasi yang bisa saya bantu hari ini?'
+}
+
 // Inisialisasi Pesan Awal jika riwayat kosong
 const initInitialGreeting = () => {
   if (messages.value.length === 0) {
     messages.value.push({
       id: 'msg-welcome-1',
       role: 'assistant',
-      content: 'Halo! Saya MiCan, asisten virtual resmi KENCANA Indonesia (PT Kencana Maju Bersama) 👋\n\nAda spesifikasi produk, kebutuhan proyek, atau informasi yang bisa saya bantu hari ini?',
+      content: getInitialGreetingText(),
       time: getCurrentTime()
     })
     saveChatState()
   }
 }
+
+// Watch perubahan bahasa (locale)
+watch(locale, (newLoc) => {
+  // Jika hanya ada pesan sambutan awal, update teksnya secara dinamis
+  if (messages.value.length === 1 && messages.value[0].id === 'msg-welcome-1') {
+    messages.value[0].content = getInitialGreetingText(newLoc)
+    saveChatState()
+  }
+  // Reset chip saran ke default bahasa terpilih jika belum ada obrolan mendalam
+  if (messages.value.length <= 1) {
+    suggestionChips.value = defaultChips.value
+  }
+})
 
 // Watch perubahan messages, viewMode, dan open state untuk disimpan secara real-time
 watch(
@@ -274,6 +385,7 @@ watch([viewMode, isOpen, isExpanded, isMinimized], () => {
 // Periksa status server AI saat mounted & muat chat tersimpan
 onMounted(async () => {
   loadChatState()
+  suggestionChips.value = defaultChips.value
 
   try {
     const res = await fetch('/api/ai-status')
@@ -442,12 +554,12 @@ const downloadConversation = (format: 'txt' | 'md' = 'txt') => {
   if (messages.value.length === 0) return
 
   const now = new Date()
-  const dateStr = now.toLocaleDateString('id-ID', {
+  const dateStr = now.toLocaleDateString(isEn.value ? 'en-US' : 'id-ID', {
     day: '2-digit',
     month: 'long',
     year: 'numeric'
   })
-  const timeStr = now.toLocaleTimeString('id-ID', {
+  const timeStr = now.toLocaleTimeString(isEn.value ? 'en-US' : 'id-ID', {
     hour: '2-digit',
     minute: '2-digit'
   })
@@ -455,13 +567,13 @@ const downloadConversation = (format: 'txt' | 'md' = 'txt') => {
 
   let content = ''
   let mimeType = 'text/plain;charset=utf-8'
-  let fileName = `Percakapan_MiCan_Kencana_${fileDate}`
+  let fileName = isEn.value ? `MiCan_Conversation_Kencana_${fileDate}` : `Percakapan_MiCan_Kencana_${fileDate}`
   const currentOrigin = typeof window !== 'undefined' ? window.location.origin : ''
 
   if (format === 'txt') {
     content += `====================================================\n`
-    content += `   RIWAYAT PERCAKAPAN CHATBOT MICAN - KENCANA\n`
-    content += `   Tanggal : ${dateStr} ${timeStr} WIB\n`
+    content += `   ${isEn.value ? 'MICAN CHATBOT CONVERSATION HISTORY - KENCANA' : 'RIWAYAT PERCAKAPAN CHATBOT MICAN - KENCANA'}\n`
+    content += `   ${isEn.value ? 'Date   ' : 'Tanggal'} : ${dateStr} ${timeStr}\n`
     if (currentOrigin) {
       content += `   Website : ${currentOrigin}\n`
     }
@@ -469,17 +581,17 @@ const downloadConversation = (format: 'txt' | 'md' = 'txt') => {
     content += `====================================================\n\n`
 
     messages.value.forEach((msg) => {
-      const sender = msg.role === 'assistant' ? 'MiCan (Kencana)' : 'Anda'
+      const sender = msg.role === 'assistant' ? 'MiCan (Kencana)' : (isEn.value ? 'You' : 'Anda')
       content += `[${msg.time}] ${sender}:\n${msg.content}\n\n`
     })
 
     content += `====================================================\n`
-    content += `Dihasilkan oleh Asisten Virtual MiCan - PT Kencana Maju Bersama\n`
+    content += `${isEn.value ? 'Generated by MiCan Virtual Assistant - PT Kencana Maju Bersama' : 'Dihasilkan oleh Asisten Virtual MiCan - PT Kencana Maju Bersama'}\n`
     fileName += '.txt'
     mimeType = 'text/plain;charset=utf-8'
   } else {
-    content += `# Riwayat Percakapan Chatbot MiCan - KENCANA\n\n`
-    content += `- **Tanggal**: ${dateStr} ${timeStr} WIB\n`
+    content += `# ${isEn.value ? 'MiCan Chatbot Conversation History - KENCANA' : 'Riwayat Percakapan Chatbot MiCan - KENCANA'}\n\n`
+    content += `- **${isEn.value ? 'Date' : 'Tanggal'}**: ${dateStr} ${timeStr}\n`
     if (currentOrigin) {
       content += `- **Website**: ${currentOrigin}\n`
     }
@@ -487,11 +599,11 @@ const downloadConversation = (format: 'txt' | 'md' = 'txt') => {
     content += `---\n\n`
 
     messages.value.forEach((msg) => {
-      const sender = msg.role === 'assistant' ? '🤖 **MiCan (Kencana)**' : '👤 **Anda**'
+      const sender = msg.role === 'assistant' ? '🤖 **MiCan (Kencana)**' : (isEn.value ? '👤 **You**' : '👤 **Anda**')
       content += `### ${sender} *(${msg.time})*\n\n${msg.content}\n\n`
     })
 
-    content += `---\n\n*Dokumen ini diunduh dari Chatbot Resmi Kencana (PT Kencana Maju Bersama).*`
+    content += `---\n\n*${isEn.value ? 'This document was downloaded from the Official Kencana Chatbot (PT Kencana Maju Bersama).' : 'Dokumen ini diunduh dari Chatbot Resmi Kencana (PT Kencana Maju Bersama).'}*`
     fileName += '.md'
     mimeType = 'text/markdown;charset=utf-8'
   }
@@ -530,7 +642,7 @@ const sendMessage = async () => {
   viewMode.value = 'chat'
   initInitialGreeting()
 
-  const userText = text || 'Mohon analisa produk Kencana pada foto yang saya unggah ini.'
+  const userText = text || (isEn.value ? 'Please analyze the Kencana product in this photo.' : 'Mohon analisa produk Kencana pada foto yang saya unggah ini.')
 
   // Tambahkan pesan user dengan lampiran gambar jika ada
   const userMsg: ChatMessage = {
@@ -565,7 +677,8 @@ const sendMessage = async () => {
       body: JSON.stringify({
         messages: payloadMessages,
         message: userMsg.content,
-        image: image || undefined
+        image: image || undefined,
+        locale: locale.value
       })
     })
 
@@ -574,7 +687,7 @@ const sendMessage = async () => {
     }
 
     const data = await response.json()
-    const replyContent = data.reply || 'Maaf, terjadi kendala saat memproses jawaban. Silakan coba lagi.'
+    const replyContent = data.reply || (isEn.value ? 'Sorry, there was an issue processing the answer. Please try again.' : 'Maaf, terjadi kendala saat memproses jawaban. Silakan coba lagi.')
 
     messages.value.push({
       id: 'bot-' + Date.now(),
@@ -588,10 +701,13 @@ const sendMessage = async () => {
     }
   } catch (err: any) {
     console.error('Error sending message:', err)
+    const errText = isEn.value
+      ? 'Connection to the AI assistant is currently unavailable. Please contact Hallo KENCANA directly via WhatsApp at [Contact Hallo KENCANA via WhatsApp](https://wa.me/6281131158000).'
+      : 'Koneksi ke asisten AI sedang terhambat. Silakan hubungi langsung Hallo KENCANA via WhatsApp di [Hubungi Hallo KENCANA via WhatsApp](https://wa.me/6281131158000).'
     messages.value.push({
       id: 'bot-err-' + Date.now(),
       role: 'assistant',
-      content: 'Koneksi ke asisten AI sedang terhambat. Silakan hubungi langsung Hallo KENCANA via WhatsApp di [Hubungi Hallo KENCANA via WhatsApp](https://wa.me/6281131158000).',
+      content: errText,
       time: getCurrentTime()
     })
   } finally {
@@ -603,25 +719,25 @@ const sendMessage = async () => {
 // Helper untuk membuat HTML button action link (Direct ke link, target="_blank" untuk eksternal atau buka halaman)
 const createActionButtonHtml = (url: string, customLabel?: string): string => {
   const cleanUrl = url.replace(/[\.,;\)]+$/, '').trim()
-  let label = customLabel || 'Buka Link'
+  let label = customLabel || (isEn.value ? 'Open Link' : 'Buka Link')
   let bgClass = 'bg-red-600 hover:bg-red-700 text-white'
   let iconSvg = `<svg class="w-3.5 h-3.5 inline-block shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>`
 
   if (cleanUrl.includes('wa.me') || cleanUrl.includes('whatsapp')) {
-    if (!customLabel) label = 'Hubungi Hallo KENCANA via WhatsApp'
+    if (!customLabel) label = isEn.value ? 'Contact Hallo KENCANA via WhatsApp' : 'Hubungi Hallo KENCANA via WhatsApp'
     bgClass = 'bg-emerald-600 hover:bg-emerald-700 text-white'
     iconSvg = `<svg class="w-3.5 h-3.5 inline-block shrink-0 fill-current" viewBox="0 0 24 24"><path d="M12.031 2c-5.514 0-9.999 4.486-9.999 10 0 1.763.459 3.481 1.332 4.996l-1.364 4.986 5.105-1.338c1.458.796 3.102 1.215 4.767 1.215 5.515 0 10-4.486 10-10s-4.485-10-9.999-10zm5.828 14.218c-.244.688-1.428 1.314-1.975 1.371-.502.052-1.156.082-3.351-.828-2.802-1.162-4.593-4.01-4.735-4.198-.139-.188-1.137-1.514-1.137-2.888 0-1.374.72-2.05.975-2.332.254-.282.553-.353.738-.353.184 0 .367.002.528.01.171.008.401-.065.627.478.236.567.804 1.961.875 2.104.07.142.117.309.023.497-.094.187-.141.304-.283.472-.141.169-.297.377-.424.506-.142.143-.29.298-.125.58.165.283.735 1.214 1.577 1.965 1.084.966 1.998 1.266 2.28 1.408.283.141.448.118.614-.071.165-.188.707-.824.895-1.106.188-.283.376-.235.635-.141.259.094 1.646.776 1.928.918.283.141.471.212.542.33.07.118.07.683-.174 1.371z"/></svg>`
   } else if (cleanUrl.includes('kencanastore.co.id')) {
-    if (!customLabel) label = 'Kunjungi KENCANA Store'
+    if (!customLabel) label = isEn.value ? 'Visit KENCANA Store' : 'Kunjungi KENCANA Store'
     bgClass = 'bg-red-600 hover:bg-red-700 text-white'
   } else if (cleanUrl.includes('kalkulator-kencana') || cleanUrl.includes('kalkulator')) {
-    if (!customLabel) label = 'Buka Kalkulator Baja Ringan'
+    if (!customLabel) label = isEn.value ? 'Open Lightweight Steel Calculator' : 'Buka Kalkulator Baja Ringan'
     bgClass = 'bg-amber-600 hover:bg-amber-700 text-white'
   } else if (cleanUrl.includes('distributor-kencana') || cleanUrl === '/branches' || cleanUrl.includes('/branches') || cleanUrl === '/cabang') {
-    if (!customLabel) label = 'Cek Lokasi Cabang & Distributor'
+    if (!customLabel) label = isEn.value ? 'Find Branches & Distributors' : 'Cek Lokasi Cabang & Distributor'
     bgClass = 'bg-red-600 hover:bg-red-700 text-white'
   } else if (cleanUrl.includes('katalog-kencana') || cleanUrl === '/katalog' || cleanUrl.includes('/katalog')) {
-    if (!customLabel) label = 'Lihat Katalog Produk'
+    if (!customLabel) label = isEn.value ? 'View Product Catalog' : 'Lihat Katalog Produk'
     bgClass = 'bg-slate-800 hover:bg-slate-900 text-white'
   }
   // Aturan tab baru (target="_blank"):
@@ -792,10 +908,10 @@ const copyToClipboard = async (msg: ChatMessage) => {
           <!-- Teks: Tanya MiCan! & Siap membantu Anda -->
           <div class="flex flex-col text-left pr-1">
             <span class="font-extrabold text-slate-900 text-sm sm:text-base leading-tight tracking-tight group-hover:text-red-600 transition-colors">
-              Tanya MiCan!
+              {{ isEn ? 'Ask MiCan!' : 'Tanya MiCan!' }}
             </span>
             <span class="text-xs text-slate-500 font-medium leading-tight mt-0.5">
-              Siap membantu Anda
+              {{ isEn ? 'Ready to help you' : 'Siap membantu Anda' }}
             </span>
           </div>
         </div>
@@ -814,8 +930,8 @@ const copyToClipboard = async (msg: ChatMessage) => {
           v-if="!isBannerVisible"
           @click.stop="isBannerVisible = true"
           class="relative z-0 bg-white hover:bg-red-50 text-slate-400 hover:text-red-600 shadow-lg border border-slate-100 rounded-l-2xl py-2 pl-2 pr-6 -mr-5 transition-all flex items-center justify-center group"
-          title="Tampilkan 'Tanya MiCan!' (Slide ke kiri)"
-          aria-label="Buka banner"
+          :title="isEn ? 'Show \'Ask MiCan!\' (Slide left)' : 'Tampilkan \'Tanya MiCan!\' (Slide ke kiri)'"
+          :aria-label="isEn ? 'Open banner' : 'Buka banner'"
         >
           <ChevronLeft class="w-4 h-4 group-hover:-translate-x-0.5 transition-transform" />
         </button>
@@ -907,18 +1023,33 @@ const copyToClipboard = async (msg: ChatMessage) => {
             </div>
             <div class="flex items-center gap-1.5 text-xs text-slate-500">
               <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 inline-block"></span>
-              <span class="text-[11px]">Online · Siap membantu Anda</span>
+              <span class="text-[11px]">{{ isEn ? 'Online · Ready to help you' : 'Online · Siap membantu Anda' }}</span>
             </div>
           </div>
         </div>
 
         <!-- Window Control Buttons -->
-        <div class="flex items-center gap-1 text-slate-400">
+        <div class="flex items-center gap-1.5 text-slate-400">
+          <!-- Language Toggle Switcher (ID | EN) -->
+          <button
+            type="button"
+            @click="toggleLocale"
+            :title="isEn ? 'Ganti ke Bahasa Indonesia' : 'Switch to English'"
+            class="flex items-center gap-1 px-2 py-1 rounded-lg text-[10px] font-bold border transition cursor-pointer select-none"
+            :class="isEn
+              ? 'bg-red-50 text-red-600 border-red-200 hover:bg-red-100'
+              : 'bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100'"
+          >
+            <span :class="{ 'text-red-600 font-black': !isEn, 'text-slate-400 font-medium': isEn }">ID</span>
+            <span class="text-slate-300 font-normal">|</span>
+            <span :class="{ 'text-red-600 font-black': isEn, 'text-slate-400 font-medium': !isEn }">EN</span>
+          </button>
+
           <!-- Download Conversation Menu -->
           <div v-if="viewMode === 'chat' && messages.length > 0" class="relative">
             <button
               @click.stop="isDownloadMenuOpen = !isDownloadMenuOpen"
-              title="Download Percakapan"
+              :title="isEn ? 'Download Conversation' : 'Download Percakapan'"
               class="p-1.5 hover:text-red-600 hover:bg-slate-100 rounded-lg transition relative"
               :class="{ 'text-red-600 bg-red-50': isDownloadMenuOpen }"
             >
@@ -946,7 +1077,7 @@ const copyToClipboard = async (msg: ChatMessage) => {
                 class="absolute right-0 top-full mt-1.5 w-48 bg-white rounded-xl shadow-xl border border-slate-100 py-1 z-50 text-xs font-medium text-slate-700 select-none"
               >
                 <div class="px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-400 border-b border-slate-100 flex items-center justify-between">
-                  <span>Download Chat</span>
+                  <span>{{ isEn ? 'Download Chat' : 'Download Chat' }}</span>
                   <Download class="w-3 h-3 text-slate-400" />
                 </div>
                 <button
@@ -954,14 +1085,14 @@ const copyToClipboard = async (msg: ChatMessage) => {
                   class="w-full px-3 py-2 text-left hover:bg-red-50 hover:text-red-600 flex items-center gap-2 transition"
                 >
                   <FileText class="w-3.5 h-3.5 text-slate-400" />
-                  <span>Format Teks (.txt)</span>
+                  <span>{{ isEn ? 'Text Format (.txt)' : 'Format Teks (.txt)' }}</span>
                 </button>
                 <button
                   @click="downloadConversation('md')"
                   class="w-full px-3 py-2 text-left hover:bg-red-50 hover:text-red-600 flex items-center gap-2 transition"
                 >
                   <FileDown class="w-3.5 h-3.5 text-slate-400" />
-                  <span>Format Markdown (.md)</span>
+                  <span>{{ isEn ? 'Markdown Format (.md)' : 'Format Markdown (.md)' }}</span>
                 </button>
               </div>
             </Transition>
@@ -971,7 +1102,7 @@ const copyToClipboard = async (msg: ChatMessage) => {
           <button
             v-if="viewMode === 'chat'"
             @click="showResetConfirm = true"
-            title="Mulai Obrolan Baru"
+            :title="isEn ? 'Start New Chat' : 'Mulai Obrolan Baru'"
             class="p-1.5 hover:text-red-600 hover:bg-slate-100 rounded-lg transition cursor-pointer"
           >
             <RotateCcw class="w-4 h-4" />
@@ -980,7 +1111,7 @@ const copyToClipboard = async (msg: ChatMessage) => {
           <!-- Maximize / Restore -->
           <button
             @click="toggleExpand"
-            :title="isExpanded ? 'Kecilkan Window' : 'Perbesar Window'"
+            :title="isExpanded ? (isEn ? 'Minimize Window' : 'Kecilkan Window') : (isEn ? 'Maximize Window' : 'Perbesar Window')"
             class="p-1.5 hover:text-slate-700 hover:bg-slate-100 rounded-lg transition hidden sm:block"
           >
             <Minimize2 v-if="isExpanded" class="w-4 h-4" />
@@ -990,7 +1121,7 @@ const copyToClipboard = async (msg: ChatMessage) => {
           <!-- Minimize to Tray -->
           <button
             @click="toggleMinimize"
-            title="Minimize"
+            :title="isEn ? 'Minimize' : 'Minimize'"
             class="p-1.5 hover:text-slate-700 hover:bg-slate-100 rounded-lg transition"
           >
             <Minus class="w-4 h-4" />
@@ -999,7 +1130,7 @@ const copyToClipboard = async (msg: ChatMessage) => {
           <!-- Close -->
           <button
             @click="closeChat"
-            title="Tutup"
+            :title="isEn ? 'Close' : 'Tutup'"
             class="p-1.5 hover:text-red-600 hover:bg-red-50 rounded-lg transition"
           >
             <X class="w-4 h-4" />
@@ -1021,7 +1152,7 @@ const copyToClipboard = async (msg: ChatMessage) => {
           class="absolute top-16 left-1/2 -translate-x-1/2 z-50 bg-slate-900/90 backdrop-blur-sm text-white px-3.5 py-1.5 rounded-full text-xs shadow-lg flex items-center gap-2 pointer-events-none"
         >
           <Check class="w-3.5 h-3.5 text-emerald-400" />
-          <span>Percakapan berhasil diunduh</span>
+          <span>{{ isEn ? 'Conversation downloaded successfully' : 'Percakapan berhasil diunduh' }}</span>
         </div>
       </Transition>
 
@@ -1043,9 +1174,9 @@ const copyToClipboard = async (msg: ChatMessage) => {
             <div class="w-10 h-10 rounded-full bg-red-50 text-red-600 flex items-center justify-center mx-auto mb-3">
               <RotateCcw class="w-5 h-5" />
             </div>
-            <h4 class="font-bold text-slate-800 text-sm mb-1">Mulai Obrolan Baru?</h4>
+            <h4 class="font-bold text-slate-800 text-sm mb-1">{{ isEn ? 'Start New Chat?' : 'Mulai Obrolan Baru?' }}</h4>
             <p class="text-xs text-slate-500 mb-4 leading-relaxed">
-              Riwayat percakapan saat ini akan dibersihkan dan Anda akan kembali ke menu awal.
+              {{ isEn ? 'The current conversation history will be cleared and you will return to the welcome screen.' : 'Riwayat percakapan saat ini akan dibersihkan dan Anda akan kembali ke menu awal.' }}
             </p>
             <div class="flex items-center gap-2">
               <button
@@ -1053,14 +1184,14 @@ const copyToClipboard = async (msg: ChatMessage) => {
                 @click="showResetConfirm = false"
                 class="flex-1 py-2 px-3 text-xs font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-xl transition cursor-pointer"
               >
-                Batal
+                {{ isEn ? 'Cancel' : 'Batal' }}
               </button>
               <button
                 type="button"
                 @click="confirmResetChat"
                 class="flex-1 py-2 px-3 text-xs font-semibold text-white bg-red-600 hover:bg-red-700 rounded-xl transition cursor-pointer shadow-sm"
               >
-                Mulai Baru
+                {{ isEn ? 'Start New' : 'Mulai Baru' }}
               </button>
             </div>
           </div>
@@ -1096,7 +1227,7 @@ const copyToClipboard = async (msg: ChatMessage) => {
                 type="button"
                 @click="showQuestionsModal = false"
                 class="p-1 text-slate-400 hover:text-slate-600 hover:bg-slate-100 rounded-lg transition"
-                title="Tutup"
+                :title="isEn ? 'Close' : 'Tutup'"
               >
                 <X class="w-4 h-4" />
               </button>
@@ -1133,7 +1264,7 @@ const copyToClipboard = async (msg: ChatMessage) => {
                 @click="showQuestionsModal = false"
                 class="px-3.5 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs rounded-xl transition cursor-pointer"
               >
-                Tutup
+                {{ isEn ? 'Close' : 'Tutup' }}
               </button>
             </div>
           </div>
@@ -1154,11 +1285,14 @@ const copyToClipboard = async (msg: ChatMessage) => {
             <div class="flex items-start justify-between relative z-10 gap-2">
               <div class="flex-1 pr-2">
                 <div class="font-extrabold text-slate-900 text-xl leading-tight">
-                  Halo! 👋<br />
-                  Saya <span class="text-red-600 font-black tracking-tight">MiCan</span>
+                  {{ isEn ? 'Hello! 👋' : 'Halo! 👋' }}<br />
+                  {{ isEn ? "I'm " : "Saya " }}<span class="text-red-600 font-black tracking-tight">MiCan</span>
                 </div>
                 <p class="text-xs text-slate-600 mt-2.5 leading-relaxed">
-                  Asisten virtual resmi KENCANA Indonesia (PT Kencana Maju Bersama) untuk membantu kebutuhan spesifikasi produk, katalog, proyek, dan baja ringan SNI.
+                  {{ isEn
+                    ? 'Official virtual assistant of KENCANA Indonesia (PT Kencana Maju Bersama) to help you with product specifications, catalog, projects, and SNI lightweight steel.'
+                    : 'Asisten virtual resmi KENCANA Indonesia (PT Kencana Maju Bersama) untuk membantu kebutuhan spesifikasi produk, katalog, proyek, dan baja ringan SNI.'
+                  }}
                 </p>
               </div>
 
@@ -1174,7 +1308,9 @@ const copyToClipboard = async (msg: ChatMessage) => {
                 </div>
                 <div class="mt-1 text-center">
                   <span class="font-extrabold text-red-600 text-xs tracking-wider block">KENCANA</span>
-                  <span class="text-[8px] text-slate-500 font-bold uppercase tracking-tight block">AHLINYA BAJA RINGAN</span>
+                  <span class="text-[8px] text-slate-500 font-bold uppercase tracking-tight block">
+                    {{ isEn ? 'LIGHTWEIGHT STEEL EXPERT' : 'AHLINYA BAJA RINGAN' }}
+                  </span>
                 </div>
               </div>
             </div>
@@ -1211,7 +1347,7 @@ const copyToClipboard = async (msg: ChatMessage) => {
                 @click="showQuestionsModal = true"
                 class="text-xs text-red-600 hover:text-red-700 font-semibold transition hover:underline cursor-pointer flex items-center gap-1"
               >
-                <span>Lihat semua</span>
+                <span>{{ isEn ? 'View all' : 'Lihat semua' }}</span>
                 <ChevronRight class="w-3.5 h-3.5 inline" />
               </button>
             </div>
@@ -1292,7 +1428,7 @@ const copyToClipboard = async (msg: ChatMessage) => {
                   <button
                     @click="setFeedback(msg, 'like')"
                     :class="msg.feedback === 'like' ? 'text-red-600 font-bold' : 'hover:text-slate-600'"
-                    title="Membantu"
+                    :title="isEn ? 'Helpful' : 'Membantu'"
                     class="p-1 transition"
                   >
                     <ThumbsUp class="w-3.5 h-3.5" />
@@ -1302,7 +1438,7 @@ const copyToClipboard = async (msg: ChatMessage) => {
                   <button
                     @click="setFeedback(msg, 'dislike')"
                     :class="msg.feedback === 'dislike' ? 'text-slate-700 font-bold' : 'hover:text-slate-600'"
-                    title="Kurang membantu"
+                    :title="isEn ? 'Not helpful' : 'Kurang membantu'"
                     class="p-1 transition"
                   >
                     <ThumbsDown class="w-3.5 h-3.5" />
@@ -1311,12 +1447,14 @@ const copyToClipboard = async (msg: ChatMessage) => {
                   <!-- Copy Button -->
                   <button
                     @click="copyToClipboard(msg)"
-                    title="Salin jawaban"
+                    :title="isEn ? 'Copy reply' : 'Salin jawaban'"
                     class="p-1 hover:text-slate-600 transition relative flex items-center gap-1"
                   >
                     <Check v-if="msg.copied" class="w-3.5 h-3.5 text-emerald-600" />
                     <Copy v-else class="w-3.5 h-3.5" />
-                    <span v-if="msg.copied" class="text-[9px] text-emerald-600 font-semibold">Tersalin</span>
+                    <span v-if="msg.copied" class="text-[9px] text-emerald-600 font-semibold">
+                      {{ isEn ? 'Copied' : 'Tersalin' }}
+                    </span>
                   </button>
                 </div>
               </div>
@@ -1360,7 +1498,9 @@ const copyToClipboard = async (msg: ChatMessage) => {
                 <span class="w-1.5 h-1.5 rounded-full bg-red-600 animate-bounce" style="animation-delay: 150ms;"></span>
                 <span class="w-1.5 h-1.5 rounded-full bg-red-600 animate-bounce" style="animation-delay: 300ms;"></span>
               </div>
-              <span class="text-[11px] text-slate-400">MiCan sedang menganalisa...</span>
+              <span class="text-[11px] text-slate-400">
+                {{ isEn ? 'MiCan is analyzing...' : 'MiCan sedang menganalisa...' }}
+              </span>
             </div>
           </div>
         </div>
@@ -1391,14 +1531,18 @@ const copyToClipboard = async (msg: ChatMessage) => {
             type="button"
             @click="removeSelectedImage"
             class="absolute -top-1.5 -right-1.5 bg-red-600 hover:bg-red-700 text-white rounded-full p-0.5 shadow transition"
-            title="Hapus foto"
+            :title="isEn ? 'Remove photo' : 'Hapus foto'"
           >
             <X class="w-3 h-3" />
           </button>
         </div>
         <div class="text-xs text-slate-600">
-          <span class="font-bold text-slate-800 block text-xs">Foto siap dianalisa AI</span>
-          <span class="text-[11px] text-slate-500">Tekan tombol kirim atau tulis pertanyaan tambahan</span>
+          <span class="font-bold text-slate-800 block text-xs">
+            {{ isEn ? 'Photo ready for AI analysis' : 'Foto siap dianalisa AI' }}
+          </span>
+          <span class="text-[11px] text-slate-500">
+            {{ isEn ? 'Press send or add your question' : 'Tekan tombol kirim atau tulis pertanyaan tambahan' }}
+          </span>
         </div>
       </div>
 
@@ -1420,7 +1564,7 @@ const copyToClipboard = async (msg: ChatMessage) => {
             v-if="showImageUpload"
             type="button"
             @click="triggerFileInput"
-            title="Unggah foto profil baja ringan"
+            :title="isEn ? 'Upload lightweight steel photo' : 'Unggah foto profil baja ringan'"
             class="p-2 text-slate-400 hover:text-red-600 hover:bg-red-50 rounded-xl transition shrink-0 flex items-center justify-center cursor-pointer"
             :class="{ 'text-red-600 bg-red-50 ring-1 ring-red-200': selectedImage }"
           >
@@ -1431,7 +1575,7 @@ const copyToClipboard = async (msg: ChatMessage) => {
           <input
             v-model="inputMessage"
             type="text"
-            :placeholder="showImageUpload ? 'Tulis pertanyaan atau unggah foto...' : 'Tulis pertanyaan Anda...'"
+            :placeholder="showImageUpload ? (isEn ? 'Type your question or upload a photo...' : 'Tulis pertanyaan atau unggah foto...') : (isEn ? 'Type your question...' : 'Tulis pertanyaan Anda...')"
             class="flex-1 bg-transparent text-xs sm:text-sm text-slate-800 placeholder-slate-400 outline-none px-3 py-1 min-w-0"
           />
 
@@ -1440,7 +1584,7 @@ const copyToClipboard = async (msg: ChatMessage) => {
             type="submit"
             :disabled="(!inputMessage.trim() && (!showImageUpload || !selectedImage)) || isLoading"
             class="p-2.5 rounded-xl bg-red-600 hover:bg-red-700 disabled:opacity-40 disabled:hover:bg-red-600 text-white transition shadow-sm flex items-center justify-center shrink-0 cursor-pointer"
-            aria-label="Kirim Pertanyaan"
+            :aria-label="isEn ? 'Send Question' : 'Kirim Pertanyaan'"
           >
             <Send class="w-4 h-4 fill-white" />
           </button>
@@ -1452,7 +1596,7 @@ const copyToClipboard = async (msg: ChatMessage) => {
         <span class="font-medium text-slate-500">By <strong class="font-bold text-slate-700">KENCANA</strong></span>
         <div class="flex items-center gap-1.5 text-slate-500">
           <ShieldCheck class="w-3.5 h-3.5 text-slate-400" />
-          <span>Data Anda aman bersama kami</span>
+          <span>{{ isEn ? 'Your data is secure with us' : 'Data Anda aman bersama kami' }}</span>
         </div>
       </div>
     </div>

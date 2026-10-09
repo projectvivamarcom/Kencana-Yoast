@@ -89,6 +89,11 @@ useHead({
     <RoofingTechnicalBanner
       :banner-bg="productData.technicalBannerBg"
       :banner-text="productData.technicalBannerText"
+      bg-position="center right"
+      bg-size="cover"
+      min-height-class="min-h-[340px] sm:min-h-[420px] md:min-h-[500px] lg:min-h-[560px] xl:min-h-[620px]"
+      overlay-class="bg-gradient-to-r from-slate-950/75 via-slate-900/35 to-transparent"
+      button-class="bg-white text-slate-800 hover:bg-slate-100 hover:text-slate-950 border border-white/80 shadow-md"
       @open-technical-drawing="openTechnicalDrawing"
     />
 
@@ -127,12 +132,6 @@ useHead({
       <!-- Aksesoris & Penunjang: Pure HTML Cards with Clean Cropped Photos (Replacing image text) -->
       <RoofingAccessories
         :accessories="accessories"
-      />
-
-      <!-- Video Panduan & Checklist Instalasi -->
-      <RoofingInstallation
-        :video-url="productData.installationVideoUrl"
-        :steps="installationSteps"
       />
     </main>
 

@@ -73,6 +73,15 @@ export const useNokGentengProduct = () => {
         'Mencegah air hujan angin menerobos ke bagian bawah rangka atap sekaligus mempercantik garis estetika arsitektur mahkota atap bangunan Anda.',
       image: '/assets/roofing-walling/aksesoris/nok-genteng.png',
       imageAlt: 'Nok Genteng Metal Kencana'
+    },
+    {
+      id: 'showcase-3',
+      badge: 'Metal Tile Fit',
+      title: 'Harmoni Sempurna dengan Genteng Metal Kencana',
+      description:
+        'Menyatu rapi dengan garis lekuk genteng metal menghadirkan mahkota atap hunian yang kokoh, elegan, dan tahan bocor seumur bangunan.',
+      image: '/assets/roofing-walling/aksesoris/hero/hero-nok-genteng.jpg',
+      imageAlt: 'Aplikasi Nok Genteng Kencana'
     }
   ]
 

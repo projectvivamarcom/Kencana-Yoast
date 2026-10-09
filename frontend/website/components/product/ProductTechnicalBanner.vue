@@ -23,6 +23,10 @@ interface Props {
   buttonLabel?: string
   showButton?: boolean
   bgPosition?: string
+  bgSize?: string
+  minHeightClass?: string
+  overlayClass?: string
+  buttonClass?: string
 }
 
 const props = withDefaults(defineProps<Props>(), {
@@ -37,7 +41,11 @@ const props = withDefaults(defineProps<Props>(), {
   ctaUrl: '',
   buttonLabel: '',
   showButton: true,
-  bgPosition: 'center'
+  bgPosition: 'center',
+  bgSize: 'cover',
+  minHeightClass: 'min-h-[360px] sm:min-h-[420px] md:min-h-[460px] lg:min-h-[500px]',
+  overlayClass: '',
+  buttonClass: ''
 })
 
 const emit = defineEmits<{
@@ -53,7 +61,9 @@ const resolvedTechnicalImage = computed(() => props.technicalImage || defaultTec
 const bannerStyle = computed(() => ({
   backgroundImage: `url('${resolvedBg.value}')`,
   backgroundColor: '#1e293b',
-  backgroundPosition: props.bgPosition || 'center'
+  backgroundPosition: props.bgPosition || 'center',
+  backgroundSize: props.bgSize || 'cover',
+  backgroundRepeat: 'no-repeat'
 }))
 
 const defaultBannerText = computed(() => {
@@ -73,11 +83,16 @@ function handleTechnicalDrawingClick() {
 
 <template>
   <section
-    class="relative w-full min-h-[360px] sm:min-h-[420px] md:min-h-[460px] lg:min-h-[500px] bg-cover bg-center flex items-center overflow-hidden border-y border-slate-200/80"
+    class="relative w-full flex items-center overflow-hidden border-y border-slate-200/80"
+    :class="minHeightClass"
     :style="bannerStyle"
   >
-    <!-- Directional gradient: strong left for text contrast, clear on the right to show the product -->
-    <div class="absolute inset-0 bg-gradient-to-r from-black/80 via-black/50 to-black/20 backdrop-blur-[0.5px]"></div>
+    <!-- Directional gradient: strong on text side for contrast, clear on product side -->
+    <div
+      v-if="overlayClass !== 'none'"
+      class="absolute inset-0 backdrop-blur-[0.5px]"
+      :class="overlayClass || (align === 'right' ? 'bg-gradient-to-l from-black/80 via-black/50 to-black/20' : align === 'center' ? 'bg-black/50' : 'bg-gradient-to-r from-black/80 via-black/50 to-black/20')"
+    ></div>
 
     <div
       class="relative z-10 w-full max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-12 py-10 sm:py-14 lg:py-16 flex flex-col justify-center gap-5 sm:gap-6"
@@ -124,7 +139,8 @@ function handleTechnicalDrawingClick() {
           v-if="showButton"
           type="button"
           @click="handleTechnicalDrawingClick"
-          class="inline-flex items-center gap-2 px-6 py-3 rounded-full text-xs sm:text-sm font-bold text-white bg-white/20 hover:bg-white/30 border border-white/40 shadow-lg backdrop-blur-xs transition-all duration-200 cursor-pointer focus:outline-none focus:ring-4 focus:ring-white/30"
+          class="inline-flex items-center gap-2 px-6 py-3 rounded-full text-xs sm:text-sm font-bold shadow-lg transition-all duration-200 cursor-pointer focus:outline-none focus:ring-4"
+          :class="buttonClass || 'text-white bg-white/20 hover:bg-white/30 border border-white/40 backdrop-blur-xs focus:ring-white/30'"
           :aria-label="buttonLabel || t('product_page.view_technical_drawing')"
         >
           <span>{{ buttonLabel || t('product_page.view_technical_drawing') }}</span>

@@ -74,6 +74,15 @@ export const useEcodeckNtProduct = () => {
         'Sistem interlocking antar sambungan lembaran saling mengunci rapat, mencegah kebocoran air semen (bleeding) dan menghasilkan permukaan bawah plat dak lantai beton yang rapi, mulus, dan kokoh.',
       image: '/assets/struktural/prod-sub-decking-ecodeck-nt.webp',
       imageAlt: 'Ecodeck NT Floordeck Kencana'
+    },
+    {
+      id: 'showcase-3',
+      badge: 'Interlocking Presisi',
+      title: 'Sambungan Overlap Rapat Mencegah Kebocoran Air Semen',
+      description:
+        'Profil geometri presisi memastikan penguncian antar lembaran tanpa celah sehingga adukan beton tidak merembes ke bawah.',
+      image: '/assets/struktural/card-clean-ecodeck-nt.png',
+      imageAlt: 'Profil Bersih Ecodeck NT Kencana'
     }
   ]
 

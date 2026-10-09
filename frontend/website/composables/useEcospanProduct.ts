@@ -55,25 +55,28 @@ export const useEcospanProduct = () => {
     { label: 'Panjang', value: 'Sesuai pesanan, di atas 14 m bisa ROS' },
   ]
 
-  // 3-Column Showcase Cards matching Excel & RoofingIntroSection
+  // 3-Card Showcase Cards matching live site (editable code typography & transparent images)
   const showcaseItems: RoofingShowcaseItem[] = [
     {
       id: 'showcase-1',
-      title: 'Tampungan area atap lebih efisien',
-      image: '/assets/roofing-walling/atap/ecospan.png',
-      imageAlt: 'Tampungan area atap lebih efisien Ecospan'
+      title: 'Tampungan area atap efisien',
+      image: '/assets/roofing-walling/atap/ecospan-tampungan-area.png',
+      imageAlt: 'Tampungan area atap efisien Ecospan',
+      align: 'center'
     },
     {
       id: 'showcase-2',
       title: 'Sambungan rapat antibocor',
-      image: '/assets/roofing-walling/atap/spesifikasi-ecospan-scaled.png',
-      imageAlt: 'Sambungan rapat antibocor Ecospan'
+      image: '/assets/roofing-walling/atap/ecospan-sambungan-rapat.png',
+      imageAlt: 'Sambungan rapat antibocor Ecospan',
+      align: 'left'
     },
     {
       id: 'showcase-3',
-      title: 'Pengikat kuat',
-      image: '/assets/roofing-walling/atap/ecospan.png',
-      imageAlt: 'Pengikat kuat Ecospan'
+      title: 'Pengikat kuat dan ketahanan tinggi',
+      image: '/assets/roofing-walling/atap/ecospan-pengikat-kuat.png',
+      imageAlt: 'Pengikat kuat dan ketahanan tinggi Ecospan',
+      align: 'right'
     }
   ]
 
@@ -179,7 +182,7 @@ export const useEcospanProduct = () => {
       ]
     },
     {
-      name: 'Baut Waferhead SDS Kencana',
+      name: 'Baut Waferhead',
       subtitle: 'Baut Jahit Sisi Overlap',
       image: '/assets/roofing-walling/atap/ecoclip-baut-waferhead-clean.png',
       badge: 'Overlap Stitching',
@@ -188,30 +191,6 @@ export const useEcospanProduct = () => {
       specs: [
         { label: 'Ukuran', value: '10-16 x 16 mm' },
         { label: 'Fungsi', value: 'Jahit Overlap Sambungan Rusuk' }
-      ]
-    },
-    {
-      name: 'Nok C-Ridge Zinium',
-      subtitle: 'Bubungan Atap Presisi',
-      image: '/assets/roofing-walling/atap/nok-c-ridge-clean.png',
-      badge: 'Weatherproof Ridge',
-      description:
-        'Penutup bubungan atap trapesium presisi yang menutup pertemuan puncak atap secara rapat dari terpaan air hujan deras.',
-      specs: [
-        { label: 'Material', value: 'Zinium AZ100 SNI' },
-        { label: 'Panjang', value: 'Standar 2.000 mm / Custom' }
-      ]
-    },
-    {
-      name: 'Flashing Penutup Zinium',
-      subtitle: 'Lisplang & Wall Flashing',
-      image: '/assets/roofing-walling/atap/flashing-penutup-clean.png',
-      badge: 'Proteksi Tampias',
-      description:
-        'Pelindung perbatasan tepi atap, lisplang samping, dan dinding sopi-sopi pencegah tempias air hujan dengan warna serasi.',
-      specs: [
-        { label: 'Material', value: 'Baja Lapis Zinium' },
-        { label: 'Finishing', value: 'Matching Profil Warna' }
       ]
     },
     {
@@ -245,10 +224,10 @@ export const useEcospanProduct = () => {
     subCategoryUrl: '/produk-roofing-wailling-atap',
     heroBgImage: '/assets/roofing-walling/atap/hero/hero-ecospan.png',
     introBadge: 'KENCANA Wide Span Rib Series',
-    introHeading: 'Solusi Atap Bentang Lebar dengan Alur Pengaman Kapiler Anti-Bocor & Fleksibilitas Lengkung',
+    introHeading: 'Ecospan (750 & 1000)',
     introDescription:
-      'Menghadirkan fleksibilitas desain atap baja ringan untuk bangunan berbentang luas dan kemiringan landai. Dilengkapi alur pengaman yang membantu meningkatkan perlindungan terhadap kebocoran serta dapat dibentuk melengkung sesuai kebutuhan desain.',
-    sideImage: '/assets/roofing-walling/atap/ecospan.png',
+      'Ecospan hadir sebagai solusi atap baja ringan untuk bangunan dengan bidang luas dan kemiringan landai. Profilnya dilengkapi alur pengaman untuk meningkatkan ketahanan terhadap kebocoran serta dapat dibentuk melengkung sesuai kebutuhan desain.',
+    sideImage: '',
     technicalBannerBg: '/assets/roofing-walling/atap/hero/hero-ecospan.png',
     technicalBannerText:
       'Alur pengaman anti bocor serta sistem pengunci overlapping yang presisi untuk perlindungan maksimal bangunan bentang luas.',

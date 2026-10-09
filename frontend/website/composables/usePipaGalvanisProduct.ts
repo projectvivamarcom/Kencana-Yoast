@@ -5,7 +5,8 @@ import type {
   RoofingSpecDetail,
   RoofingFeatureItem,
   RoofingTypeItem,
-  RoofingAccessoryItem
+  RoofingAccessoryItem,
+  RoofingShowcaseItem
 } from '~/types/roofing'
 
 export interface PipaVariant {
@@ -384,6 +385,37 @@ export const usePipaGalvanisProduct = () => {
     ogImage: '/assets/struktural/10-pipa-galvanis.webp'
   }
 
+  // 3 Showcase Cards matching standard
+  const showcaseItems: RoofingShowcaseItem[] = [
+    {
+      id: 'showcase-1',
+      badge: 'Lapisan Pelindung Zinc',
+      title: 'Proteksi Lapisan Zinc Anti Korosi Kuat',
+      description:
+        'Dilapisi Zinc berkualitas tinggi yang melindungi seluruh permukaan baja dari karat dan korosi, memberikan umur pakai lebih panjang.',
+      image: '/assets/struktural/pipa-galvanis-2.png',
+      imageAlt: 'Pipa Galvanis Lapisan Zinc'
+    },
+    {
+      id: 'showcase-2',
+      badge: 'Presisi Dimensi',
+      title: 'Dimensi Kotak & Persegi Presisi SNI',
+      description:
+        'Tersedia dalam varian profil kotak dan persegi berakurasi tinggi untuk kemudahan pemotongan dan penyambungan konstruksi.',
+      image: '/assets/struktural/pipa-clean-40x60.png',
+      imageAlt: 'Dimensi Pipa Hollow Galvanis Kencana'
+    },
+    {
+      id: 'showcase-3',
+      badge: 'Struktur Kokoh',
+      title: 'Struktur Rangka Kokoh & Tahan Tekan',
+      description:
+        'Konstruksi baja yang kuat menjadikan pipa galvanis tahan benturan, ideal untuk kanopi, pagar minimalis, dan kerangka struktural.',
+      image: '/assets/struktural/pipa-galvanis-instalasi-app.png',
+      imageAlt: 'Aplikasi Pipa Galvanis Kencana'
+    }
+  ]
+
   return {
     isTechnicalDrawingOpen,
     activeNavSection,
@@ -398,6 +430,7 @@ export const usePipaGalvanisProduct = () => {
     coreSpecs,
     specDetails,
     specifications: specDetails,
+    showcaseItems,
     features,
     typesList,
     accessories,
@@ -409,3 +442,4 @@ export const usePipaGalvanisProduct = () => {
     selectColor
   }
 }
+

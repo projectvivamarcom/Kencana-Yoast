@@ -73,6 +73,15 @@ export const useNokCroppingProduct = () => {
         'Terbuat dari material baja paduan seng-aluminium Zinium berkualitas tinggi yang tahan terhadap paparan cuaca tropis ekstrem, panas matahari, dan asam air hujan.',
       image: '/assets/roofing-walling/aksesoris/nok-cropping.png',
       imageAlt: 'Nok Cropping Kencana'
+    },
+    {
+      id: 'showcase-3',
+      badge: 'Contour Interlock',
+      title: 'Kerapatan Maksimal Menyesuaikan Gelombang Atap',
+      description:
+        'Menutup sempurna celah gelombang atap seng/baja ringan sehingga bebas dari tempias angin kencang dan rembesan air.',
+      image: '/assets/roofing-walling/aksesoris/hero/hero-nok-cropping.webp',
+      imageAlt: 'Aplikasi Nok Cropping Kencana'
     }
   ]
 

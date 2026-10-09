@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { useCnpBajaHitamProduct } from '~/composables/useCnpBajaHitamProduct'
 import ProductHeroBanner from '~/components/product/ProductHeroBanner.vue'
+import RoofingIntroSection from '~/components/product/roofing/RoofingIntroSection.vue'
 import RoofingTechnicalBanner from '~/components/product/roofing/RoofingTechnicalBanner.vue'
 import ProductStickyNav from '~/components/product/ProductStickyNav.vue'
 import RoofingSpecifications from '~/components/product/roofing/RoofingSpecifications.vue'
@@ -23,6 +24,7 @@ const {
   colorSwatches,
   keyMetrics,
   specDetails,
+  showcaseItems,
   features,
   typesList,
   accessories,
@@ -73,33 +75,14 @@ useHead({
       :bg-image="productData.heroBgImage"
     />
 
-    <!-- 2. Intro Section: Wide Horizontal Profile Visual + Badge + Centered Typography -->
-    <section class="w-full bg-white pt-10 sm:pt-14 pb-12 sm:pb-16 overflow-hidden">
-      <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-12 text-center space-y-6 sm:space-y-8">
-        <!-- Render of CNP Baja Profile -->
-        <div class="w-full flex justify-center items-center mb-8 sm:mb-10">
-          <div class="w-full max-w-4xl h-[260px] sm:h-[320px] md:h-[360px] lg:h-[400px] flex items-center justify-center">
-            <img
-              :src="productData.horizontalProductImage"
-              alt="CNP Baja Hitam KENCANA Profil Baja Berat Struktural"
-              class="max-w-full max-h-full w-auto h-auto object-contain transition-transform duration-500 hover:scale-105"
-              loading="lazy"
-            />
-          </div>
-        </div>
-
-        <!-- Centered Badge, Title & Description -->
-        <div class="max-w-3xl mx-auto space-y-3 px-2">
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
-            {{ productData.introHeading }}
-          </h2>
-
-          <p class="text-sm sm:text-base text-slate-600 leading-relaxed font-normal max-w-2xl mx-auto">
-            {{ productData.introDescription }}
-          </p>
-        </div>
-      </div>
-    </section>
+    <!-- 2. Intro Section: Heading, Description, Standing Sample & Clean HTML Feature Showcase -->
+    <RoofingIntroSection
+      :badge="productData.introBadge"
+      :heading="productData.introHeading"
+      :description="productData.introDescription"
+      :side-image="productData.sideImage || productData.horizontalProductImage"
+      :showcase-items="showcaseItems"
+    />
 
     <!-- 3. Technical Banner: Tagline & Gambar Teknis Modal Button -->
     <RoofingTechnicalBanner

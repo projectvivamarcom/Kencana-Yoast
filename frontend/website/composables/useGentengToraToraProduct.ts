@@ -74,6 +74,15 @@ export const useGentengToraToraProduct = () => {
         'Desain alur kapiler interlocking presisi tinggi pada sambungan samping menahan tekanan angin kencang sekaligus menghentikan penetrasi air kapiler, menjadikan atap hunian terlindungi sempurna.',
       image: '/assets/roofing-walling/genteng/genteng-toratora.png',
       imageAlt: 'Genteng Metal Tora-Tora Kencana'
+    },
+    {
+      id: 'showcase-3',
+      badge: 'Extra Rigid Profile',
+      title: 'Profil Gelombang Mantap & Baja Ringan Zinium Prima',
+      description:
+        'Kombinasi lekuk gelombang dalam yang kokoh dengan baja paduan Zinium memberikan kekuatan mekanis tinggi sekaligus perlindungan terhadap karat.',
+      image: '/assets/roofing-walling/genteng/raw-toratora.png',
+      imageAlt: 'Profil Lembaran Genteng Tora-Tora Kencana'
     }
   ]
 

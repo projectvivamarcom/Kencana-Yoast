@@ -74,6 +74,15 @@ export const useGentengCakraProduct = () => {
         'Dilengkapi alur kapiler interlocking presisi tinggi pada bagian sambungan samping, memastikan tidak ada celah air merembes bahkan saat diterpa angin kencang.',
       image: '/assets/roofing-walling/genteng/genteng-cakra.png',
       imageAlt: 'Genteng Metal Pasir Cakra Kencana'
+    },
+    {
+      id: 'showcase-3',
+      badge: 'Zinium Steel Core',
+      title: 'Material Baja Zinium Kuat, Ringan & Bebas Karat',
+      description:
+        'Dibuat dengan bahan dasar baja lapis Zinium berkekuatan tinggi yang tahan terhadap cuaca ekstrem serta tidak membebani struktur konstruksi atap bangunan.',
+      image: '/assets/roofing-walling/genteng/raw-cakra.png',
+      imageAlt: 'Profil Lembaran Genteng Cakra Kencana'
     }
   ]
 

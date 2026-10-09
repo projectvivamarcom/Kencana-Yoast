@@ -74,6 +74,15 @@ export const useGentengKlasikProduct = () => {
         'Menggabungkan keindahan lekuk atap tradisional Nusantara dengan keandalan teknologi pelipatan baja modern dan alur kapiler samping yang memutus rembesan air hujan akibat daya hisap kapilaritas.',
       image: '/assets/roofing-walling/genteng/genteng-klasik.png',
       imageAlt: 'Genteng Metal Klasik Kencana'
+    },
+    {
+      id: 'showcase-3',
+      badge: 'Durability & Aesthetics',
+      title: 'Estetika Tradisional Elegan & Perlindungan Tahan Karat',
+      description:
+        'Hadir dengan lekukan khas genteng tradisional nusantara berpadu baja lapis seng-aluminium kualitas prima yang anti bocor dan tahan korosi puluhan tahun.',
+      image: '/assets/roofing-walling/genteng/raw-klasik.png',
+      imageAlt: 'Profil Lembaran Genteng Klasik Kencana'
     }
   ]
 

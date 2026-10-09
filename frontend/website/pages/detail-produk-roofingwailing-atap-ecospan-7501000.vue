@@ -83,6 +83,7 @@ useHead({
       :description="productData.introDescription"
       :side-image="productData.sideImage"
       :showcase-items="showcaseItems"
+      showcase-layout="visual-cards"
     />
 
     <!-- 3. Technical Banner: Tagline & Gambar Teknis Modal Button -->
@@ -127,12 +128,6 @@ useHead({
       <!-- Aksesoris & Penunjang: Pure HTML Cards with Clean Cropped Photos (Replacing image text) -->
       <RoofingAccessories
         :accessories="accessories"
-      />
-
-      <!-- Video Panduan & Checklist Instalasi -->
-      <RoofingInstallation
-        :video-url="productData.installationVideoUrl"
-        :steps="installationSteps"
       />
     </main>
 

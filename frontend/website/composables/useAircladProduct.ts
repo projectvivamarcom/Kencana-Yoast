@@ -58,21 +58,21 @@ export const useAircladProduct = () => {
   const showcaseItems: RoofingShowcaseItem[] = [
     {
       id: 'showcase-1',
-      badge: 'Proteksi Eksterior',
       title: 'Melindungi Dinding dari Kerusakan Cuaca & Polusi',
-      description:
-        'Airclad menjadi lapisan perisai tangguh untuk dinding bangunan dari hujan lebat, radiasi matahari terik, dan benturan fisik, mengurangi biaya perawatan rutin.',
       image: '/assets/roofing-walling/atap/airclad.png',
       imageAlt: 'Dinding Metal Ventilasi Airclad Kencana'
     },
     {
       id: 'showcase-2',
-      badge: 'Sirkulasi Alami',
       title: 'Fasad Bernapas dengan Ventilasi Udara Terarah',
-      description:
-        'Kisi ventilasi terintegrasi mengalirkan udara segar di balik panel dinding, mencegah akumulasi panas dan kelembapan yang memicu jamur atau lumut.',
       image: '/assets/roofing-walling/atap/spek-airclad.png',
       imageAlt: 'Gambar Teknis Profil Airclad Kencana'
+    },
+    {
+      id: 'showcase-3',
+      title: 'Aplikasi Dinding Cladding Industri Tahan Cuaca',
+      image: '/assets/img/AIRCLADE.webp',
+      imageAlt: 'Proyek Fasad Airclad Kencana'
     }
   ]
 
@@ -200,7 +200,7 @@ export const useAircladProduct = () => {
     introDescription:
       'Airclad berfungsi sebagai lapisan pelindung dinding bangunan dari berbagai elemen eksternal seperti cuaca buruk (hujan, panas, angin), polusi, dan kerusakan fisik. Mampu mengubah tampilan bangunan secara keseluruhan dan memberikan nilai estetika yang tinggi pada fasad modern.',
     sideImage: '/assets/roofing-walling/atap/airclad.png',
-    technicalBannerBg: '/assets/roofing-walling/atap/hero/hero-airclad.webp',
+    technicalBannerBg: '/assets/roofing-walling/atap/airclad-banner.webp',
     technicalBannerText:
       'Melindungi dinding dari kerusakan, Airclad dapat mengurangi kebutuhan perbaikan dan perawatan rutin pada eksterior bangunan.',
     technicalDrawingImage: '/assets/roofing-walling/atap/spek-airclad.png',

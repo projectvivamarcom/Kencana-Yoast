@@ -77,6 +77,15 @@ export const useKanalumProduct = () => {
         'Kanalum dilengkapi lubang presisi untuk pemasangan baut trekstang (sag rod) sehingga teknisi di lapangan tidak perlu repot mengebor satu per satu di ketinggian atap.',
       image: '/assets/struktural/prod-sub-kanalum.webp',
       imageAlt: 'Kanalum C Berat Kencana'
+    },
+    {
+      id: 'showcase-3',
+      badge: 'Lapisan Anti Karat Hot-Dip',
+      title: 'Perlindungan Seng-Aluminium Hot-Dip Tahan Korosi',
+      description:
+        'Lapisan pelindung paduan Aluminium-Seng 100 g/m² memberikan ketahanan korosi jangka panjang bahkan di lingkungan industri yang korosif.',
+      image: '/assets/struktural/prod-kanalum-clean.png',
+      imageAlt: 'Profil Kanalum Kencana Bersih'
     }
   ]
 

@@ -262,10 +262,35 @@ export const useBautProduct = () => {
     ogImage: '/assets/pendukung/baut_hub_card_hd.png'
   }))
 
+  const showcaseItems = computed(() => [
+    {
+      id: 'showcase-1',
+      badge: 'Baut SDS Hex Flange',
+      title: isEn.value ? 'High-Grip Precision SDS Fastener with Hex Head Flange' : 'Baut SDS Hex Flange Berdaya Cengkeram Kuat untuk Kuda-Kuda Baja Ringan',
+      image: '/assets/pendukung/baut_showcase_hd_clean.png',
+      imageAlt: 'Baut SDS Kencana'
+    },
+    {
+      id: 'showcase-2',
+      badge: 'Roofing EPDM Washer',
+      title: isEn.value ? 'Weatherproof EPDM Rubber Washer Roofing Fastener' : 'Baut Roofing Hex Flange Dilengkapi Ring Karet EPDM Kedap Air',
+      image: '/assets/pendukung/baut_roofing_epdm_hd.png',
+      imageAlt: 'Baut Roofing EPDM Kencana'
+    },
+    {
+      id: 'showcase-3',
+      badge: 'Waferhead Drywall',
+      title: isEn.value ? 'Flush Low-Profile Waferhead Screw for Drywall Framing' : 'Baut Waferhead Kepala Pipih Rata untuk Rangka Partisi & Plafon',
+      image: '/assets/pendukung/baut_waferhead_hd.png',
+      imageAlt: 'Baut Waferhead Kencana'
+    }
+  ])
+
   return {
     productInfo,
     keyMetrics,
     variants,
+    showcaseItems,
     coreSpecs,
     colorSwatches,
     features,

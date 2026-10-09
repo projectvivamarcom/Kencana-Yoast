@@ -73,6 +73,15 @@ export const useNokSpcProduct = () => {
         'Menutup celah di puncak atap secara rapat dan kuat, menjaga area bawah atap tetap kering, bersih, dan bebas bocor.',
       image: '/assets/roofing-walling/aksesoris/nok-spc.png',
       imageAlt: 'Nok SPC Kencana'
+    },
+    {
+      id: 'showcase-3',
+      badge: 'High Rigidity Cap',
+      title: 'Kekuatan Struktural Puncak Bebas Karat',
+      description:
+        'Profil tekukan khusus SPC meningkatkan daya tahan terhadap benturan dan getaran angin tanpa risiko berkarat.',
+      image: '/assets/roofing-walling/aksesoris/hero/hero-nok-spc.webp',
+      imageAlt: 'Aplikasi Nok SPC Kencana'
     }
   ]
 

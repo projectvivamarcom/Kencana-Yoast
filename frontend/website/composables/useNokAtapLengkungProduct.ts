@@ -73,6 +73,15 @@ export const useNokAtapLengkungProduct = () => {
         'Memberikan perlindungan optimal pada puncak kubah dan kanopi lengkung dari terpaan angin badai dan tempias air hujan deras.',
       image: '/assets/roofing-walling/aksesoris/nok-lengkung.png',
       imageAlt: 'Nok Atap Lengkung Kencana'
+    },
+    {
+      id: 'showcase-3',
+      badge: 'Precision Curved Fit',
+      title: 'Aplikasi Puncak Kubah Rapi & Bebas Karat',
+      description:
+        'Terpasang sempurna mengikuti lengkungan atap kanopi dan gedung tanpa celah, memberikan perlindungan cuaca maksimal serta estetika modern.',
+      image: '/assets/roofing-walling/aksesoris/hero/hero-nok-atap-lengkung.webp',
+      imageAlt: 'Aplikasi Nok Atap Lengkung Kencana'
     }
   ]
 

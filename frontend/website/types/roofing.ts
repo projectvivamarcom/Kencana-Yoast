@@ -35,11 +35,12 @@ export interface RoofingAccessoryItem {
 }
 
 export interface RoofingShowcaseItem {
-  id: string
-  badge: string
+  id?: string
+  badge?: string
   title: string
-  description: string
+  description?: string
   image: string
-  imageAlt: string
+  imageAlt?: string
+  align?: 'left' | 'center' | 'right'
 }
 

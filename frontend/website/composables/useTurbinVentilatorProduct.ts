@@ -77,6 +77,15 @@ export const useTurbinVentilatorProduct = () => {
         'Membantu meningkatkan produktivitas kerja dengan menciptakan lingkungan kerja pabrik atau gudang yang sejuk, kering, dan bebas dari pengap.',
       image: '/assets/roofing-walling/aksesoris/turbin-ventilator.png',
       imageAlt: 'Turbin Ventilator Kencana'
+    },
+    {
+      id: 'showcase-3',
+      badge: 'All-Weather Bearing',
+      title: 'Konstruksi Aluminium Tahan Karat & Bearing Halus',
+      description:
+        'Material aluminium tahan cuaca dengan sistem putaran bearing kedap debu dan air, berputar hening tanpa suara bising.',
+      image: '/assets/roofing-walling/aksesoris/hero/hero-turbin-ventilator.webp',
+      imageAlt: 'Aplikasi Turbin Ventilator Kencana'
     }
   ]
 

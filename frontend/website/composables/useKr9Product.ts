@@ -59,19 +59,19 @@ export const useKr9Product = () => {
     {
       id: 'showcase-1',
       title: 'Tampungan area atap rapat',
-      image: '/assets/roofing-walling/atap/kr9.png',
+      image: '/assets/roofing-walling/atap/kr9-card-tampungan-clean.webp',
       imageAlt: 'Tampungan area atap rapat KR-9 680'
     },
     {
       id: 'showcase-2',
       title: 'Sambungan rapat antibocor',
-      image: '/assets/roofing-walling/atap/spek-kr9-kr10-kr12.png',
+      image: '/assets/roofing-walling/atap/kr9-card-sambungan-clean.webp',
       imageAlt: 'Sambungan rapat antibocor KR-9 680'
     },
     {
       id: 'showcase-3',
       title: 'Daya alir optimal',
-      image: '/assets/roofing-walling/atap/kr9.png',
+      image: '/assets/roofing-walling/atap/kr9-card-dayaalir-clean.webp',
       imageAlt: 'Daya alir optimal KR-9 680'
     }
   ]
@@ -236,7 +236,7 @@ export const useKr9Product = () => {
     introDescription:
       'Dirancang sebagai solusi atap baja ringan tahan karat dengan profil sembilan gelombang yang lebih rapat untuk membantu mengoptimalkan aliran air hujan. Memberikan perlindungan lebih dengan karakter atap yang kuat dan tegas.',
     sideImage: '/assets/roofing-walling/atap/kr9.png',
-    technicalBannerBg: '/assets/roofing-walling/atap/hero/hero-kr9-kr10-kr12.png',
+    technicalBannerBg: '/assets/roofing-walling/atap/kr9-680-kr10-760-kr12-930-banner.webp',
     technicalBannerText:
       'Dilengkapi pula dengan alur pengaman, menjadikan produk ini aman dari kebocoran.',
     technicalDrawingImage: '/assets/roofing-walling/atap/spek-kr9-kr10-kr12.png',

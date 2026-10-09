@@ -58,21 +58,21 @@ export const useKr12Product = () => {
   const showcaseItems: RoofingShowcaseItem[] = [
     {
       id: 'showcase-1',
-      title: 'Tampungan area atap luas',
-      image: '/assets/roofing-walling/atap/kr12.png',
+      title: 'Bidang tutup ekstra lebar 930 mm',
+      image: '/assets/roofing-walling/atap/kr12-card-tampungan-clean.webp',
       imageAlt: 'Tampungan area atap luas KR-12 930'
     },
     {
       id: 'showcase-2',
       title: 'Sambungan rapat antibocor',
-      image: '/assets/roofing-walling/atap/spek-kr9-kr10-kr12.png',
+      image: '/assets/roofing-walling/atap/kr12-card-sambungan-clean.webp',
       imageAlt: 'Sambungan rapat antibocor KR-12 930'
     },
     {
       id: 'showcase-3',
-      title: 'Daya alir optimal',
-      image: '/assets/roofing-walling/atap/kr12.png',
-      imageAlt: 'Daya alir optimal KR-12 930'
+      title: 'Efisiensi pemasangan maksimal',
+      image: '/assets/roofing-walling/atap/kr12-card-dayaalir-clean.webp',
+      imageAlt: 'Efisiensi pemasangan KR-12 930'
     }
   ]
 
@@ -220,7 +220,7 @@ export const useKr12Product = () => {
     introDescription:
       'Dirancang sebagai solusi atap baja ringan tahan karat dengan profil dua belas gelombang yang membantu mengoptimalkan aliran air hujan melalui jalur yang lebih efektif. Memberikan perlindungan optimal dengan performa atap yang andal.',
     sideImage: '/assets/roofing-walling/atap/kr12.png',
-    technicalBannerBg: '/assets/roofing-walling/atap/hero/hero-kr12.png',
+    technicalBannerBg: '/assets/roofing-walling/atap/kr12-930-banner.webp',
     technicalBannerText:
       'Dilengkapi pula dengan alur pengaman, menjadikan produk ini aman dari kebocoran.',
     technicalDrawingImage: '/assets/roofing-walling/atap/spek-kr9-kr10-kr12.png',

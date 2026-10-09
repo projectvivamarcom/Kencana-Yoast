@@ -73,7 +73,7 @@ export const useRengProduct = () => {
     {
       id: 'showcase-3',
       title: 'Struktur reng kokoh',
-      image: '/assets/struktural/spek-reng-asimetris.png',
+      image: '/assets/struktural/prod-reng-asimetris-raw.png',
       imageAlt: 'Struktur reng kokoh Reng Asimetris'
     }
   ]

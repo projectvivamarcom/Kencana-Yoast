@@ -60,20 +60,20 @@ export const useLengkungFloraProduct = () => {
   const showcaseItems: RoofingShowcaseItem[] = [
     {
       id: 'showcase-1',
-      title: 'Aliran air optimal',
-      image: '/assets/roofing-walling/atap/lengkung-flora.png',
+      title: 'Detail Ornamen Lengkung Flora Ikonik',
+      image: '/assets/roofing-walling/atap/lengkung-flora-card-tampungan-clean.webp',
       imageAlt: 'Aliran air optimal Atap Lengkung Flora'
     },
     {
       id: 'showcase-2',
-      title: 'Tampilan lebih dinamis',
-      image: '/assets/roofing-walling/atap/spesifikasi-4-scaled.png',
-      imageAlt: 'Tampilan lebih dinamis Atap Lengkung Flora'
+      title: 'Sistem Tali Air Pengaman Anti-Tampias',
+      image: '/assets/roofing-walling/atap/lengkung-flora-card-sambungan-clean.webp',
+      imageAlt: 'Sistem tali air Atap Lengkung Flora'
     },
     {
       id: 'showcase-3',
-      title: 'Detail flora yang ikonik',
-      image: '/assets/roofing-walling/atap/lengkung-flora.png',
+      title: 'Aliran Limpasan Air Optimal & Estetis',
+      image: '/assets/roofing-walling/atap/lengkung-flora-card-dayaalir-clean.webp',
       imageAlt: 'Detail flora yang ikonik Atap Lengkung Flora'
     }
   ]
@@ -214,7 +214,7 @@ export const useLengkungFloraProduct = () => {
     introDescription:
       'Menggabungkan fungsi perlindungan dan nilai estetika melalui atap baja ringan berbentuk lengkung. Desain kelopak yang khas memberikan karakter visual yang elegan sekaligus memperkaya tampilan arsitektur bangunan.',
     sideImage: '/assets/roofing-walling/atap/lengkung-flora.png',
-    technicalBannerBg: '/assets/roofing-walling/atap/hero/hero-lengkung-flora.webp',
+    technicalBannerBg: '/assets/roofing-walling/atap/atap-lengkung-flora-banner.webp',
     technicalBannerText:
       'Atap kanopi dengan bentuk profil bunga yang menjadikan atap kanopi lebih elegan dan modern.',
     technicalDrawingImage: '/assets/roofing-walling/atap/spesifikasi-4-scaled.png',

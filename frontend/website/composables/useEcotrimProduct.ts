@@ -54,25 +54,56 @@ export const useEcotrimProduct = () => {
     { label: 'Panjang', value: 'Sesuai pesanan, di atas 14 m bisa ROS' },
   ]
 
+  // 3 Visual Feature Cards (Matching live site detil-produk-ecotrim without raster text)
+  const visualCards = [
+    {
+      id: 'tampungan',
+      title: 'Tampungan area atap lebih luas',
+      image: '/assets/roofing-walling/atap/ecotrim-card-tampungan-clean.webp',
+      alt: 'Tampungan area atap lebih luas - Ecotrim 1060'
+    },
+    {
+      id: 'sambungan',
+      title: 'Sambungan\nrapat\nantibocor',
+      image: '/assets/roofing-walling/atap/ecotrim-card-sambungan-clean.webp',
+      alt: 'Sambungan rapat antibocor - Ecotrim 1060'
+    },
+    {
+      id: 'daya-alir',
+      title: 'Daya Alir\nOptimal',
+      image: '/assets/roofing-walling/atap/ecotrim-card-dayaalir-clean.webp',
+      alt: 'Daya Alir Optimal - Ecotrim 1060'
+    }
+  ]
+
   // 2-Column Showcase Cards in Pure HTML Code
   const showcaseItems: RoofingShowcaseItem[] = [
     {
       id: 'showcase-1',
-      badge: 'Inovasi Rusuk Kaku',
-      title: 'Profil Kaku Tidak Mudah Penyok',
+      badge: 'Tampungan Luas',
+      title: 'Tampungan Area Atap Lebih Luas',
       description:
-        'Dilengkapi rusuk pengaku mikro pada lembah gelombangnya yang meningkatkan momen inersia penampang, aman saat diinjak saat pemasangan atau pemeliharaan berkala.',
-      image: '/assets/roofing-walling/atap/ecotrim.png',
-      imageAlt: 'Inovasi Profil Anti-Penyok Ecotrim Kencana'
+        'Cakupan modul lebar ekstra 1.060 mm dengan rusuk pengaku mikro memberikan kapasitas tampungan air hujan yang optimal untuk bangunan komersial.',
+      image: '/assets/roofing-walling/atap/ecotrim-card-tampungan-clean.webp',
+      imageAlt: 'Tampungan area atap lebih luas - Ecotrim 1060'
     },
     {
       id: 'showcase-2',
-      badge: 'Lebar Ekstra 1.060 mm',
-      title: 'Efisiensi Biaya & Kecepatan Kerja',
+      badge: 'Sambungan Rapat',
+      title: 'Sambungan Rapat Anti-Bocor',
       description:
-        'Cakupan modul lebar ekstra 1.060 mm memangkas kebutuhan lembaran atap dan jumlah sambungan overlap samping, memaksimalkan efisiensi anggaran konstruksi.',
-      image: '/assets/roofing-walling/atap/spek-ecotrim.png',
-      imageAlt: 'Spesifikasi Gambar Teknis Ecotrim Kencana'
+        'Sistem overlap presisi mencegah rembesan air hujan dan tempias angin kencang.',
+      image: '/assets/roofing-walling/atap/ecotrim-card-sambungan-clean.webp',
+      imageAlt: 'Sambungan rapat antibocor - Ecotrim 1060'
+    },
+    {
+      id: 'showcase-3',
+      badge: 'Aliran Maksimal',
+      title: 'Daya Alir Optimal',
+      description:
+        'Profil lembah gelombang yang dirancang untuk mengalirkan debit curah hujan deras secara cepat dan lancar.',
+      image: '/assets/roofing-walling/atap/ecotrim-card-dayaalir-clean.webp',
+      imageAlt: 'Daya Alir Optimal - Ecotrim 1060'
     }
   ]
 
@@ -212,7 +243,7 @@ export const useEcotrimProduct = () => {
     introDescription:
       'Atap dengan 5 gelombang ini tidak hanya dilengkapi dengan overlapping yang saling mengunci dan alur pengaman, sehingga aman dari kebocoran. Inovasi profil pada Ecotrim pun membuat produk ini tidak mudah penyok. Dilengkapi pula dengan berbagai pilihan warna, menjadikan Ecotrim siap untuk mempercantik tampilan bangunan.',
     sideImage: '/assets/roofing-walling/atap/ecotrim.png',
-    technicalBannerBg: '/assets/roofing-walling/atap/hero/hero-ecotrim.jpg',
+    technicalBannerBg: '/assets/roofing-walling/atap/banner-ecotrim.jpg',
     technicalBannerText:
       'Inovasi profil pada Ecotrim pun membuat produk ini tidak mudah penyok dan aman dari kebocoran berkat sistem overlapping yang saling mengunci.',
     technicalDrawingImage: '/assets/roofing-walling/atap/spek-ecotrim.png',
@@ -226,6 +257,7 @@ export const useEcotrimProduct = () => {
     colorSwatches,
     keyMetrics,
     specDetails,
+    visualCards,
     showcaseItems,
     features,
     typesList,

@@ -74,6 +74,15 @@ export const useEcodeckProduct = () => {
         'Bentuk lembah gelombang Ecodeck dirancang khusus untuk mengurangi volume semen cor yang terbuang tanpa mengurangi kekuatan kapasitas beban lantai. Pemasangan langsung di atas balok meniadakan kebutuhan tiang bekisting kayu yang banyak.',
       image: '/assets/struktural/prod-sub-decking-ecodeck.webp',
       imageAlt: 'Ecodeck 1000 Kencana'
+    },
+    {
+      id: 'showcase-3',
+      badge: 'Baja High Tensile Zinium',
+      title: 'Plat Bondek Baja Zinium Berdaya Topang Beban Tinggi',
+      description:
+        'Diproduksi dari baja lapis Zinium berkekuatan tarik tinggi untuk menjamin daya topang beban plat lantai beton bentang optimal.',
+      image: '/assets/struktural/card-clean-ecodeck.png',
+      imageAlt: 'Profil Bersih Ecodeck 1000 Kencana'
     }
   ]
 

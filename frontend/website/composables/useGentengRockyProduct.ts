@@ -77,6 +77,15 @@ export const useGentengRockyProduct = () => {
         'Kombinasi lekukan gelombang yang mampu menampung debit air hujan berkapasitas tinggi serta sistem overlap dengan alur kapiler ganda menjamin atap bebas rembesan dan tidak bocor dalam kondisi cuaca paling ekstrem sekalipun.',
       image: '/assets/roofing-walling/genteng/genteng-rocky.png',
       imageAlt: 'Genteng Metal Pasir Rocky Kencana'
+    },
+    {
+      id: 'showcase-3',
+      badge: 'Solid Wave Profile',
+      title: 'Bentuk Gelombang Kokoh Tahan Beban & Anti Karat',
+      description:
+        'Struktur profil berkarakter kuat memberikan ketahanan terhadap beban lentur dan benturan, dilapisi Zinium berkualitas tinggi yang anti karat.',
+      image: '/assets/roofing-walling/genteng/raw-rocky.png',
+      imageAlt: 'Profil Lembaran Genteng Rocky Kencana'
     }
   ]
 

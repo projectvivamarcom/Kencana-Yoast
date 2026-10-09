@@ -6,7 +6,8 @@ import type {
   RoofingSpecDetail,
   RoofingFeatureItem,
   RoofingTypeItem,
-  RoofingAccessoryItem
+  RoofingAccessoryItem,
+  RoofingShowcaseItem
 } from '~/types/roofing'
 
 export interface WfDimensionRow {
@@ -231,6 +232,37 @@ export const useWideFlangeProduct = () => {
     installationVideoUrl: 'https://www.youtube-nocookie.com/embed/g2D2qUe173E'
   }
 
+  // 3 Showcase Cards matching standard
+  const showcaseItems: RoofingShowcaseItem[] = [
+    {
+      id: 'showcase-1',
+      badge: 'Bentang Panjang',
+      title: 'Daya Dukung Beban Bentang Panjang Maksimal',
+      description:
+        'Kekuatan lentur dan momen inersia tinggi sangat efektif untuk menopang beban berat di bentang panjang tanpa tiang tengah.',
+      image: '/assets/struktural/prod-sub-wide-flange.webp',
+      imageAlt: 'Besi Wide Flange Kencana Bentang Panjang'
+    },
+    {
+      id: 'showcase-2',
+      badge: 'Presisi H-Beam',
+      title: 'Geometri Penampang H & I Presisi Tinggi',
+      description:
+        'Profil berpenampang simetris mereduksi defleksi lentur dan getaran pada gedung bertingkat, gudang, dan jembatan.',
+      image: '/assets/struktural/prod-wide-flange-raw.webp',
+      imageAlt: 'Geometri Besi Wide Flange Kencana'
+    },
+    {
+      id: 'showcase-3',
+      badge: 'Mutu SNI',
+      title: 'Material Baja Konstruksi Mutu Standard SNI',
+      description:
+        'Diproduksi dengan toleransi presisi dan komposisi kimia terstandar nasional untuk menjamin keamanan struktural bangunan bertingkat.',
+      image: '/assets/struktural/prod-wf-raw.png',
+      imageAlt: 'Profil Besi Wide Flange Kencana'
+    }
+  ]
+
   return {
     productData,
     navSections,
@@ -239,6 +271,7 @@ export const useWideFlangeProduct = () => {
     keyMetrics,
     wfTable,
     specDetails,
+    showcaseItems,
     features,
     typesList,
     accessories,
@@ -250,4 +283,5 @@ export const useWideFlangeProduct = () => {
     selectColor
   }
 }
+
 

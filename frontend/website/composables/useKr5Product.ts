@@ -59,19 +59,19 @@ export const useKr5Product = () => {
     {
       id: 'showcase-1',
       title: 'Tampungan area atap efisien',
-      image: '/assets/roofing-walling/atap/kr5.png',
+      image: '/assets/roofing-walling/atap/kr5-card-tampungan-clean.webp',
       imageAlt: 'Tampungan area atap efisien KR-5 750'
     },
     {
       id: 'showcase-2',
       title: 'Sambungan rapat antibocor',
-      image: '/assets/roofing-walling/atap/spesifikasi-4-scaled.png',
+      image: '/assets/roofing-walling/atap/kr5-card-sambungan-clean.webp',
       imageAlt: 'Sambungan rapat antibocor KR-5 750'
     },
     {
       id: 'showcase-3',
       title: 'Daya alir optimal',
-      image: '/assets/roofing-walling/atap/kr5.png',
+      image: '/assets/roofing-walling/atap/kr5-card-dayaalir-clean.webp',
       imageAlt: 'Daya alir optimal KR-5 750'
     }
   ]
@@ -225,7 +225,7 @@ export const useKr5Product = () => {
     introDescription:
       'Dirancang sebagai solusi atap baja ringan tahan karat dengan profil lima gelombang yang memberikan tampilan rapi dan aliran air hujan yang lebih optimal. Cocok untuk berbagai kebutuhan hunian dan bangunan modern.',
     sideImage: '/assets/roofing-walling/atap/kr5.png',
-    technicalBannerBg: '/assets/roofing-walling/atap/hero/hero-kr5.png',
+    technicalBannerBg: '/assets/roofing-walling/atap/kr5-750-banner.webp',
     technicalBannerText:
       'KR 5750 juga dilengkapi dengan alur pengaman yang fungsinya mencegah kebocoran pada pemakaian atap.',
     technicalDrawingImage: '/assets/roofing-walling/atap/spesifikasi-4-scaled.png',

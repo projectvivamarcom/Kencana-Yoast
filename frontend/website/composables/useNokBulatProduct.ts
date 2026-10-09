@@ -73,6 +73,15 @@ export const useNokBulatProduct = () => {
         'Sistem tumpangan presisi antar-lembaran nok bulat memastikan tidak ada celah air merembes masuk ke bagian loteng atau plafon bangunan.',
       image: '/assets/roofing-walling/aksesoris/nok-bulat.png',
       imageAlt: 'Nok Bulat Kencana'
+    },
+    {
+      id: 'showcase-3',
+      badge: 'Aerodynamic Finish',
+      title: 'Estetika Lengkung Modern & Bebas Karat',
+      description:
+        'Memberikan sentuhan arsitektur mewah pada puncak atap dengan ketahanan anti korosi unggul dari baja Zinium.',
+      image: '/assets/roofing-walling/aksesoris/hero/hero-nok-bulat.webp',
+      imageAlt: 'Aplikasi Nok Bulat Kencana'
     }
   ]
 

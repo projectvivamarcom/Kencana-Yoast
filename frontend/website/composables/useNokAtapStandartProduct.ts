@@ -73,6 +73,15 @@ export const useNokAtapStandartProduct = () => {
         'Melindungi loteng dan plafon bangunan dari rembesan air hujan lebat disertai angin, sekaligus mencegah serangga dan hewan kecil bersarang di puncak atap.',
       image: '/assets/roofing-walling/aksesoris/nok-standar-segitiga.png',
       imageAlt: 'Nok Standar Segitiga Kencana'
+    },
+    {
+      id: 'showcase-3',
+      badge: 'Zinium Protection',
+      title: 'Material Tahan Cuaca Tropis Ekstrem & Tahan Karat',
+      description:
+        'Lapisan Zinium memberikan perlindungan jangka panjang terhadap karat dan korosi asam hujan di wilayah tropis Indonesia.',
+      image: '/assets/roofing-walling/aksesoris/hero/hero-nok-standart.webp',
+      imageAlt: 'Aplikasi Nok Atap Standart Kencana'
     }
   ]
 

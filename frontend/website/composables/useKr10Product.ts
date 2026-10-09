@@ -58,21 +58,21 @@ export const useKr10Product = () => {
   const showcaseItems: RoofingShowcaseItem[] = [
     {
       id: 'showcase-1',
-      badge: '10 Rusuk Trapesium',
       title: 'Ideal untuk Bangunan Bentang Lebar & Landai',
-      description:
-        'Profil 10 gelombang trapesium dirancang untuk struktur bentangan lebar dengan distribusi kekuatan merata dan perakitan cepat di proyek.',
-      image: '/assets/roofing-walling/atap/kr10.png',
+      image: '/assets/roofing-walling/atap/kr10-card-tampungan-clean.webp',
       imageAlt: 'Atap 10 Gelombang KR-10 760 Kencana'
     },
     {
       id: 'showcase-2',
-      badge: 'Alur Pengaman',
       title: 'Proteksi Anti Bocor Sambungan Samping',
-      description:
-        'Dilengkapi alur pengaman kapiler terintegrasi pada sayap sambungan overlapping untuk menjamin bebas rembesan dari angin kencang.',
-      image: '/assets/roofing-walling/atap/spek-kr9-kr10-kr12.png',
-      imageAlt: 'Gambar Teknis Profil KR-10 760 Kencana'
+      image: '/assets/roofing-walling/atap/kr10-card-sambungan-clean.webp',
+      imageAlt: 'Sambungan Overlapping KR-10 760 Kencana'
+    },
+    {
+      id: 'showcase-3',
+      title: 'Solusi Serbaguna Atap & Dinding Cladding',
+      image: '/assets/roofing-walling/atap/kr10-card-dayaalir-clean.webp',
+      imageAlt: 'Aplikasi Dinding & Atap KR-10 760 Kencana'
     }
   ]
 

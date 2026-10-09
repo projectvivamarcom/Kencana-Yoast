@@ -58,21 +58,21 @@ export const useKr3Product = () => {
   const showcaseItems: RoofingShowcaseItem[] = [
     {
       id: 'showcase-1',
-      badge: 'Tinggi Rusuk 30 mm',
       title: 'Kapasitas Debit Limpasan Air Ekstra Besar',
-      description:
-        'Ketinggian gelombang 30 mm memberikan ruang aliran air yang sangat lega, mencegah air hujan meluap melompati rusuk atap saat badai ekstrem.',
-      image: '/assets/roofing-walling/atap/kr3.png',
+      image: '/assets/roofing-walling/atap/kr3-card-tampungan-clean.webp',
       imageAlt: 'Atap KR-3 760 Kencana'
     },
     {
       id: 'showcase-2',
-      badge: 'Garis Rusuk Tengah',
+      title: 'Sambungan Overlap Rapat & Anti-Bocor',
+      image: '/assets/roofing-walling/atap/kr3-card-sambungan-clean.webp',
+      imageAlt: 'Sistem Overlap KR-3 760 Kencana'
+    },
+    {
+      id: 'showcase-3',
       title: 'Kekakuan Struktur & Momen Inersia Tinggi',
-      description:
-        'Profil garis penguat pada lembah gelombang meningkatkan momen inersia penampang sehingga lembaran tidak mudah lentur pada bentang gording panjang.',
-      image: '/assets/roofing-walling/atap/spesifikasi-2-2-scaled.png',
-      imageAlt: 'Gambar Teknis Profil KR-3 760 Kencana'
+      image: '/assets/roofing-walling/atap/kr3-card-dayaalir-clean.webp',
+      imageAlt: 'Kekakuan Struktur KR-3 760 Kencana'
     }
   ]
 

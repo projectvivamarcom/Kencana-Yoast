@@ -58,21 +58,21 @@ export const useGelombangBulatProduct = () => {
   const showcaseItems: RoofingShowcaseItem[] = [
     {
       id: 'showcase-1',
-      badge: 'Desain Sinusoidal',
       title: 'Estetika Lengkung Timeless & Dinamis',
-      description:
-        'Profil kurva bulat memberikan sentuhan arsitektur yang luwes dan tidak kaku, sangat serasi untuk hunian klasik tropis, fasilitas publik, dan dinding pelapis.',
-      image: '/assets/roofing-walling/atap/gelombang-bulat.png',
+      image: '/assets/roofing-walling/atap/gelombang-bulat-card-tampungan-clean.webp',
       imageAlt: 'Atap Gelombang Bulat Kencana'
     },
     {
       id: 'showcase-2',
-      badge: 'Aliran Efisien',
+      title: 'Sambungan Overlap Fleksibel & Kedap Air',
+      image: '/assets/roofing-walling/atap/gelombang-bulat-card-sambungan-clean.webp',
+      imageAlt: 'Sistem Tumpangan Gelombang Bulat Kencana'
+    },
+    {
+      id: 'showcase-3',
       title: 'Pembuangan Air Cepat Tanpa Endapan',
-      description:
-        'Radius lengkung dasar yang mulus mempercepat pembuangan debit air hujan tanpa ada sudut mati yang berpotensi menampung debu dan lumut.',
-      image: '/assets/roofing-walling/atap/spesifikasi-4-2-scaled.png',
-      imageAlt: 'Gambar Teknis Profil Gelombang Bulat Kencana'
+      image: '/assets/roofing-walling/atap/gelombang-bulat-card-dayaalir-clean.webp',
+      imageAlt: 'Pembuangan Air Gelombang Bulat Kencana'
     }
   ]
 

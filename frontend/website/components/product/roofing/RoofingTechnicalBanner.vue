@@ -6,6 +6,11 @@ defineProps<{
   bannerText: string
   align?: 'left' | 'right' | 'center'
   eyebrow?: string
+  bgPosition?: string
+  bgSize?: string
+  minHeightClass?: string
+  overlayClass?: string
+  buttonClass?: string
 }>()
 
 defineEmits<{
@@ -15,10 +20,15 @@ defineEmits<{
 
 <template>
   <ProductTechnicalBanner
-    :banner-bg="bannerBg || '/assets/img/produk/hero-banner.webp'"
+    :banner-bg="bannerBg || '/assets/roofing-walling/atap/econine-banner.webp'"
     :banner-text="bannerText"
     :align="align"
     :eyebrow="eyebrow"
+    :bg-position="bgPosition"
+    :bg-size="bgSize"
+    :min-height-class="minHeightClass"
+    :overlay-class="overlayClass"
+    :button-class="buttonClass"
     @open-technical-drawing="$emit('open-technical-drawing')"
   />
 </template>

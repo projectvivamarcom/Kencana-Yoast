@@ -58,21 +58,21 @@ export const useEconineProduct = () => {
   const showcaseItems: RoofingShowcaseItem[] = [
     {
       id: 'showcase-1',
-      badge: '9 Rusuk Simetris',
-      title: 'Distribusi Beban Merata & Kokoh',
-      description:
-        'Kerapatan 9 gelombang menyebarkan beban secara seimbang di seluruh bentang rangka, mencegah lendutan dan memberikan kekakuan tinggi.',
-      image: '/assets/roofing-walling/atap/econine.png',
+      title: 'Distribusi Beban Merata & 9 Gelombang Kokoh',
+      image: '/assets/roofing-walling/atap/econine-card-tampungan-clean.webp',
       imageAlt: 'Atap 9 Gelombang Rapat Econine Kencana'
     },
     {
       id: 'showcase-2',
-      badge: 'Zinium Anti-Karat',
+      title: 'Sambungan Overlap Rapat Anti-Bocor',
+      image: '/assets/roofing-walling/atap/econine-card-sambungan-clean.webp',
+      imageAlt: 'Sambungan Overlap Rapat Econine Kencana'
+    },
+    {
+      id: 'showcase-3',
       title: 'Perlindungan Maksimal Cuaca Ekstrem',
-      description:
-        'Dilapisi paduan 55% Aluminium dan 43.5% Seng berstandar SNI yang terbukti tahan terhadap asam hujan tropis dan panas menyengat.',
-      image: '/assets/roofing-walling/atap/spesifikasi-5-scaled.png',
-      imageAlt: 'Gambar Teknis Profil Econine Kencana'
+      image: '/assets/roofing-walling/atap/econine-card-dayaalir-clean.webp',
+      imageAlt: 'Perlindungan Cuaca Econine Kencana'
     }
   ]
 
@@ -219,7 +219,7 @@ export const useEconineProduct = () => {
     introDescription:
       'Atap Econine merupakan produk atap baja ringan KENCANA dengan profil 9 gelombang rapat. Dibuat dari material baja mutu tinggi dengan lapisan pelindung Zinium anti karat, Econine memastikan bangunan Anda tetap aman, sejuk, dan tahan lama dalam berbagai kondisi cuaca ekstrem tropis.',
     sideImage: '/assets/roofing-walling/atap/econine.png',
-    technicalBannerBg: '/assets/roofing-walling/atap/hero/hero-econine.webp',
+    technicalBannerBg: '/assets/roofing-walling/atap/econine-banner.webp',
     technicalBannerText:
       'Dirancang untuk memberikan perlindungan maksimal, daya tahan tinggi, dan tampilan yang menawan.',
     technicalDrawingImage: '/assets/roofing-walling/atap/spesifikasi-5-scaled.png',

@@ -278,10 +278,35 @@ export const useTalangProduct = () => {
     ogImage: '/assets/pendukung/talang-3.png'
   }))
 
+  const showcaseItems = computed(() => [
+    {
+      id: 'showcase-1',
+      badge: 'Palung Saluran Utama',
+      title: isEn.value ? 'Main Roof Gutter Trough for High Flow Rainwater Runoff' : 'Palung Saluran Talang Utama Penampung Limpasan Air Hujan Deras',
+      image: '/assets/talang/talang_main.png',
+      imageAlt: 'Talang Air Kencana'
+    },
+    {
+      id: 'showcase-2',
+      badge: 'Downpipe Tegak',
+      title: isEn.value ? 'Vertical Downpipe Conduit to Ground Drainage' : 'Downpipe Pipa Tegak Penyalur Limpasan Air Menuju Saluran Tanah',
+      image: '/assets/talang/down_pipe.png',
+      imageAlt: 'Downpipe Talang Kencana'
+    },
+    {
+      id: 'showcase-3',
+      badge: 'Elbow & Fitting',
+      title: isEn.value ? 'Precision L-Shaped Elbow & Gutter Fitting System' : 'Siku Elbow Presisi & Sistem Pengunci Sambungan Anti Bocor',
+      image: '/assets/talang/talang_elbow.png',
+      imageAlt: 'Elbow Talang Kencana'
+    }
+  ])
+
   return {
     productInfo,
     keyMetrics,
     components,
+    showcaseItems,
     coreSpecs,
     colorSwatches,
     features,
