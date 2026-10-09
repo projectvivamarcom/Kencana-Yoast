@@ -1,0 +1,1368 @@
+<!--
+==========================================================
+  KENCANA - Halaman About (Konten untuk Elementor HTML Widget)
+  Pixel-perfect: font, margin, padding, warna sama persis
+  dengan halaman asli about.vue
+
+  CARA PAKAI:
+  1. Buka cPanel → File Manager → public_html
+  2. Buat folder: kencana-assets
+  3. Upload isi folder frontend/website/public/ ke kencana-assets/
+     (assets/, models/, docs/, fonts/)
+  4. Copy-paste seluruh kode ini ke Elementor HTML Widget
+==========================================================
+-->
+
+<!-- Google Fonts: Raleway + Geist (sama dengan website asli) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+
+<!-- model-viewer untuk 3D interaktif -->
+<script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
+
+<style>
+/* ===================================================
+   FONT & BASE
+   font-sans = GeistDigits, Raleway, system-ui
+   =================================================== */
+#kmb-about {
+  font-family: 'Raleway', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  color: #1A1A1A;
+  background: white;
+  overflow-x: hidden;
+  width: 100%;
+  line-height: 1.5;
+}
+#kmb-about *, #kmb-about *::before, #kmb-about *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+#kmb-about img { max-width: 100%; height: auto; display: block; }
+#kmb-about a { text-decoration: none; color: inherit; }
+#kmb-about ul, #kmb-about ol { list-style: none; }
+
+/* ===================================================
+   HERO
+   class="relative w-full h-[100dvh] min-h-[580px]
+          bg-neutral-900 overflow-hidden group/hero
+          animate-hero-down flex flex-col justify-center"
+   =================================================== */
+#kmb-about .kmb-hero {
+  position: relative;
+  width: 100%;
+  height: 100dvh;
+  min-height: 580px;
+  background-color: #171717; /* neutral-900 */
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+/* hero img: absolute inset-0 w-full h-full object-cover object-center */
+#kmb-about .kmb-hero__bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  pointer-events: none;
+  user-select: none;
+}
+/* overlay: absolute inset-0 bg-[#00000066] */
+#kmb-about .kmb-hero__overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.4);
+}
+/* content: relative z-10 w-full max-w-[1340px] mx-auto
+            px-5 sm:px-8 md:px-10 lg:px-16
+            pt-20 sm:pt-24 pb-16 */
+#kmb-about .kmb-hero__content {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  max-width: 1340px;
+  margin: 0 auto;
+  padding: 80px 20px 64px; /* pt-20 pb-16 px-5 */
+}
+@media (min-width: 640px) {
+  #kmb-about .kmb-hero__content { padding: 96px 32px 64px; } /* sm:pt-24 sm:px-8 */
+}
+@media (min-width: 768px) {
+  #kmb-about .kmb-hero__content { padding: 96px 40px 64px; } /* md:px-10 */
+}
+@media (min-width: 1024px) {
+  #kmb-about .kmb-hero__content { padding: 96px 64px 64px; } /* lg:px-16 */
+}
+/* inner: max-w-full sm:max-w-md md:max-w-xl text-white */
+#kmb-about .kmb-hero__inner { max-width: 100%; }
+@media (min-width: 640px) { #kmb-about .kmb-hero__inner { max-width: 448px; } }
+@media (min-width: 768px) { #kmb-about .kmb-hero__inner { max-width: 576px; } }
+
+/* h1: text-4xl xs:text-5xl sm:text-6xl lg:text-[64px]
+        font-normal text-white leading-[1.25] mb-5 drop-shadow-sm */
+#kmb-about .kmb-hero__title {
+  font-size: 2.25rem;   /* text-4xl = 36px */
+  font-weight: 400;
+  color: white;
+  line-height: 1.25;
+  letter-spacing: normal;
+  margin-bottom: 20px; /* mb-5 */
+  filter: drop-shadow(0 1px 1px rgba(0,0,0,0.05));
+}
+@media (min-width: 480px)  { #kmb-about .kmb-hero__title { font-size: 3rem; } }     /* xs: text-5xl = 48px */
+@media (min-width: 640px)  { #kmb-about .kmb-hero__title { font-size: 3.75rem; } }  /* sm: text-6xl = 60px */
+@media (min-width: 1024px) { #kmb-about .kmb-hero__title { font-size: 4rem; } }     /* lg: text-[64px] */
+
+/* p: text-xs xs:text-sm sm:text-base font-bold text-white
+       uppercase tracking-[0.2em] sm:tracking-[0.25em] drop-shadow */
+#kmb-about .kmb-hero__sub {
+  font-size: 0.75rem; /* text-xs */
+  font-weight: 700;
+  color: white;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  filter: drop-shadow(0 1px 2px rgba(0,0,0,0.1));
+}
+@media (min-width: 480px) { #kmb-about .kmb-hero__sub { font-size: 0.875rem; } } /* xs: text-sm */
+@media (min-width: 640px) {
+  #kmb-about .kmb-hero__sub { font-size: 1rem; letter-spacing: 0.25em; } /* sm: text-base */
+}
+/* wave svg: absolute bottom-[-1px] left-0 w-full z-20 */
+#kmb-about .kmb-hero__wave {
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 100%;
+  z-index: 20;
+  pointer-events: none;
+}
+#kmb-about .kmb-hero__wave svg { width: 100%; display: block; }
+/* fan animation */
+@keyframes kmb-fan-wave {
+  0%, 100% { transform: scaleY(1) skewX(0deg); }
+  50%       { transform: scaleY(1.12) skewX(-1.5deg); }
+}
+#kmb-about .fan-blade {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: kmb-fan-wave 4s ease-in-out infinite;
+}
+#kmb-about .fan-blade-2 { animation-delay: .25s; }
+
+/* ===================================================
+   BREADCRUMB
+   bg-white px-5 sm:px-8 md:px-10 lg:px-16 pt-3 pb-3
+   =================================================== */
+#kmb-about .kmb-bread {
+  background: white;
+  padding: 12px 20px; /* pt-3 pb-3 px-5 */
+}
+@media (min-width: 640px)  { #kmb-about .kmb-bread { padding: 12px 32px; } }
+@media (min-width: 768px)  { #kmb-about .kmb-bread { padding: 12px 40px; } }
+@media (min-width: 1024px) { #kmb-about .kmb-bread { padding: 12px 64px; } }
+#kmb-about .kmb-bread__inner {
+  max-width: 1340px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px; /* gap-2 */
+  font-size: 0.75rem; /* text-xs */
+  color: #64748b; /* text-slate-500 */
+}
+@media (min-width: 640px) { #kmb-about .kmb-bread__inner { font-size: 0.875rem; } } /* sm:text-sm */
+#kmb-about .kmb-bread a { color: #64748b; font-weight: 500; transition: color .2s; }
+#kmb-about .kmb-bread a:hover { color: #dc2626; }
+#kmb-about .kmb-bread__sep { color: #cbd5e1; } /* text-slate-300 */
+#kmb-about .kmb-bread__cur { color: #0f172a; font-weight: 700; } /* text-slate-900 font-bold */
+
+/* ===================================================
+   SHARED: max-width container
+   =================================================== */
+#kmb-about .kmb-container {
+  max-width: 1340px;
+  margin: 0 auto;
+  padding: 0 20px; /* px-5 */
+}
+@media (min-width: 640px)  { #kmb-about .kmb-container { padding: 0 32px; } } /* sm:px-8 */
+@media (min-width: 768px)  { #kmb-about .kmb-container { padding: 0 40px; } } /* md:px-10 */
+@media (min-width: 1024px) { #kmb-about .kmb-container { padding: 0 64px; } } /* lg:px-16 */
+
+/* accent line: block w-10 h-[3px] bg-[#dc0404] mb-4 sm:mb-6 */
+#kmb-about .kmb-accent {
+  display: block;
+  width: 40px; /* w-10 */
+  height: 3px;
+  background: #dc0404;
+  margin-bottom: 16px; /* mb-4 */
+}
+@media (min-width: 640px) { #kmb-about .kmb-accent { margin-bottom: 24px; } } /* sm:mb-6 */
+
+#kmb-about .kmb-accent--dark { background: #363636; margin-bottom: 24px; }
+
+/* ===================================================
+   SEJARAH SINGKAT
+   pt-4 sm:pt-6 pb-12 sm:pb-16 md:pb-20 bg-white
+   =================================================== */
+#kmb-about .kmb-sejarah {
+  background: white;
+  color: #1A1A1A;
+  padding-top: 16px; /* pt-4 */
+  padding-bottom: 48px; /* pb-12 */
+}
+@media (min-width: 640px) {
+  #kmb-about .kmb-sejarah { padding-top: 24px; padding-bottom: 64px; } /* sm:pt-6 sm:pb-16 */
+}
+@media (min-width: 768px) {
+  #kmb-about .kmb-sejarah { padding-bottom: 80px; } /* md:pb-20 */
+}
+/* grid: grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 lg:gap-12 items-start */
+#kmb-about .kmb-sejarah__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px; /* gap-6 */
+}
+@media (min-width: 768px) {
+  #kmb-about .kmb-sejarah__grid {
+    grid-template-columns: 3fr 5fr 4fr; /* md:grid-cols-12 -> col-span 3,5,4 */
+    gap: 32px; /* md:gap-8 */
+    align-items: start;
+  }
+}
+@media (min-width: 1024px) {
+  #kmb-about .kmb-sejarah__grid { gap: 48px; } /* lg:gap-12 */
+}
+/* h2: text-2xl sm:text-3xl md:text-3xl lg:text-[2.6rem]
+        font-extrabold leading-[1.25] sm:leading-[1.3] mb-4 */
+#kmb-about .kmb-sejarah__h2 {
+  font-size: 1.5rem;   /* text-2xl */
+  font-weight: 800;
+  color: #1A1A1A;
+  line-height: 1.25;
+  letter-spacing: normal;
+  margin-bottom: 16px; /* mb-4 */
+}
+@media (min-width: 640px)  { #kmb-about .kmb-sejarah__h2 { font-size: 1.875rem; line-height: 1.3; } } /* sm:text-3xl */
+@media (min-width: 1024px) { #kmb-about .kmb-sejarah__h2 { font-size: 2.6rem; } }
+
+/* p: text-justify leading-relaxed (text-sm sm:text-[15px]) color rgba(26,26,26,0.85) */
+#kmb-about .kmb-sejarah__text { space-y: 16px; }
+#kmb-about .kmb-sejarah__text p {
+  font-size: 0.875rem; /* text-sm = 14px */
+  color: rgba(26,26,26,0.85);
+  line-height: 1.625; /* leading-relaxed */
+  text-align: justify;
+  margin-bottom: 16px;
+}
+@media (min-width: 640px) { #kmb-about .kmb-sejarah__text p { font-size: 0.9375rem; } } /* sm:text-[15px] */
+#kmb-about .kmb-sejarah__text p:last-child { margin-bottom: 0; }
+
+/* Button Download Company Profile */
+#kmb-about .kmb-compro-wrap {
+  padding-top: 8px;
+}
+@media (min-width: 640px) {
+  #kmb-about .kmb-compro-wrap {
+    padding-top: 16px;
+  }
+}
+#kmb-about .kmb-compro-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background-color: #E32828;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.75rem;
+  padding: 12px 24px;
+  border-radius: 9999px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+  border: none;
+  outline: none;
+  appearance: none;
+  -webkit-appearance: none;
+  font-family: 'Raleway', sans-serif;
+  width: 100%;
+}
+@media (min-width: 480px) {
+  #kmb-about .kmb-compro-btn {
+    width: auto;
+  }
+}
+@media (min-width: 640px) {
+  #kmb-about .kmb-compro-btn {
+    font-size: 0.875rem;
+  }
+}
+#kmb-about .kmb-compro-btn:hover {
+  background-color: #c41e1e;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+}
+#kmb-about .kmb-compro-btn svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+#kmb-about .kmb-compro-btn:hover svg {
+  transform: translateY(-2px);
+}
+#kmb-about .kmb-compro-btn:active {
+  transform: scale(0.95);
+}
+
+/* video: relative w-full overflow-hidden rounded-2xl shadow-2xl
+          border-2 border-black/10 bg-slate-900 aspect-video */
+#kmb-about .kmb-video {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 1rem; /* rounded-2xl */
+  box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25); /* shadow-2xl */
+  border: 2px solid rgba(0,0,0,0.1);
+  background: #0f172a;
+  aspect-ratio: 16/9;
+}
+#kmb-about .kmb-video iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* ===================================================
+   VISI & MISI
+   pt-2 sm:pt-4 pb-8 sm:pb-12 md:pb-16 bg-white
+   =================================================== */
+#kmb-about .kmb-vm {
+  background: white;
+  padding-top: 8px;  /* pt-2 */
+  padding-bottom: 32px; /* pb-8 */
+}
+@media (min-width: 640px) { #kmb-about .kmb-vm { padding-top: 16px; padding-bottom: 48px; } }
+@media (min-width: 768px) { #kmb-about .kmb-vm { padding-bottom: 64px; } }
+
+/* grid: grid grid-cols-1 md:grid-cols-12 gap-5 sm:gap-6 md:gap-8 items-stretch */
+#kmb-about .kmb-vm__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px; /* gap-5 */
+}
+@media (min-width: 640px) { #kmb-about .kmb-vm__grid { gap: 24px; } }
+@media (min-width: 768px) {
+  #kmb-about .kmb-vm__grid {
+    grid-template-columns: 5fr 7fr; /* md:col-span-5 + md:col-span-7 */
+    gap: 32px;
+    align-items: stretch;
+  }
+}
+
+/* VISI card: md:col-span-5 relative rounded-2xl overflow-hidden shadow-lg group
+              min-h-[240px] xs:min-h-[280px] sm:min-h-[320px] md:min-h-[340px] lg:min-h-[360px] */
+#kmb-about .kmb-visi {
+  position: relative;
+  border-radius: 1rem;
+  overflow: hidden;
+  box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -4px rgba(0,0,0,0.1);
+  min-height: 240px;
+  display: flex;
+  flex-direction: column;
+}
+@media (min-width: 480px) { #kmb-about .kmb-visi { min-height: 280px; } }
+@media (min-width: 640px) { #kmb-about .kmb-visi { min-height: 320px; } }
+@media (min-width: 768px) { #kmb-about .kmb-visi { min-height: 340px; } }
+@media (min-width: 1024px) { #kmb-about .kmb-visi { min-height: 360px; } }
+
+#kmb-about .kmb-visi img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform .7s ease;
+}
+#kmb-about .kmb-visi:hover img { transform: scale(1.05); }
+
+/* overlay: bg-gradient-to-t from-black/85 via-black/20 to-black/35 */
+#kmb-about .kmb-visi__ov {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top,
+    rgba(0,0,0,0.85) 0%,
+    rgba(0,0,0,0.2) 50%,
+    rgba(0,0,0,0.35) 100%);
+}
+/* inner: relative z-10 h-full flex flex-col justify-between
+          p-5 xs:p-6 sm:p-8 lg:p-10 */
+#kmb-about .kmb-visi__in {
+  position: relative;
+  z-index: 10;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 20px; /* p-5 */
+}
+@media (min-width: 480px) { #kmb-about .kmb-visi__in { padding: 24px; } }
+@media (min-width: 640px) { #kmb-about .kmb-visi__in { padding: 32px; } }
+@media (min-width: 1024px) { #kmb-about .kmb-visi__in { padding: 40px; } }
+
+/* badge: inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm border border-white/20
+          rounded-full px-3 py-1.5 text-white text-[11px] sm:text-xs font-bold
+          uppercase tracking-[0.14em] w-fit */
+#kmb-about .kmb-visi__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255,255,255,0.1);
+  backdrop-filter: blur(4px);
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 999px;
+  padding: 6px 12px;
+  color: white;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  width: fit-content;
+}
+@media (min-width: 640px) { #kmb-about .kmb-visi__badge { font-size: 0.75rem; } }
+#kmb-about .kmb-badge-line { width: 16px; height: 2px; background: #E4231C; flex-shrink: 0; }
+
+/* h3: text-base xs:text-lg sm:text-xl lg:text-[22px]
+        font-semibold text-white leading-[1.45] tracking-[-0.005em] max-w-[260px] */
+#kmb-about .kmb-visi h3 {
+  font-size: 1rem; /* text-base */
+  font-weight: 600;
+  color: white;
+  line-height: 1.45;
+  letter-spacing: -0.005em;
+  max-width: 260px;
+}
+@media (min-width: 480px) { #kmb-about .kmb-visi h3 { font-size: 1.125rem; } }
+@media (min-width: 640px) { #kmb-about .kmb-visi h3 { font-size: 1.25rem; } }
+@media (min-width: 1024px) { #kmb-about .kmb-visi h3 { font-size: 1.375rem; } }
+
+/* MISI panel: md:col-span-7 rounded-2xl bg-[#F7F5F2]
+               border border-black/5 p-5 xs:p-6 sm:p-8 lg:p-10
+               flex flex-col justify-center */
+#kmb-about .kmb-misi {
+  background: #F7F5F2;
+  border: 1px solid rgba(0,0,0,0.05);
+  border-radius: 1rem;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+@media (min-width: 480px) { #kmb-about .kmb-misi { padding: 24px; } }
+@media (min-width: 640px) { #kmb-about .kmb-misi { padding: 32px; } }
+@media (min-width: 1024px) { #kmb-about .kmb-misi { padding: 40px; } }
+
+/* label: inline-flex items-center gap-2 text-[#1A1A1A]/60 text-[11px] sm:text-xs
+           font-semibold uppercase tracking-[0.14em] mb-5 sm:mb-6 */
+#kmb-about .kmb-misi__lbl {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: rgba(26,26,26,0.6);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  margin-bottom: 20px;
+}
+@media (min-width: 640px) { #kmb-about .kmb-misi__lbl { font-size: 0.75rem; margin-bottom: 24px; } }
+#kmb-about .kmb-misi__lbl span { width: 20px; height: 2px; background: #E4231C; }
+
+/* ol: divide-y divide-black/10 */
+#kmb-about .kmb-misi__list { }
+/* li: flex items-start gap-3 sm:gap-4 py-3.5 sm:py-4 first:pt-0 last:pb-0 */
+#kmb-about .kmb-misi__list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 0;
+  border-bottom: 1px solid rgba(0,0,0,0.1);
+}
+@media (min-width: 640px) { #kmb-about .kmb-misi__list li { gap: 16px; padding: 16px 0; } }
+#kmb-about .kmb-misi__list li:first-child { padding-top: 0; }
+#kmb-about .kmb-misi__list li:last-child { padding-bottom: 0; border-bottom: none; }
+/* img: shrink-0 w-7 h-7 sm:w-8 sm:h-8 object-contain */
+#kmb-about .kmb-misi__list img {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+}
+@media (min-width: 640px) { #kmb-about .kmb-misi__list img { width: 32px; height: 32px; } }
+/* p: text-[#1A1A1A] text-sm lg:text-[15px] font-medium leading-relaxed pt-1 */
+#kmb-about .kmb-misi__list p {
+  color: #1A1A1A;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.625;
+  padding-top: 4px;
+}
+@media (min-width: 1024px) { #kmb-about .kmb-misi__list p { font-size: 0.9375rem; } }
+
+/* ===================================================
+   DIVIDER (V-shape)
+   =================================================== */
+#kmb-about .kmb-divider {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  line-height: 0;
+  margin-bottom: -1px;
+}
+#kmb-about .kmb-divider svg {
+  width: 100%;
+  height: 40px;
+  display: block;
+}
+@media (min-width: 640px) { #kmb-about .kmb-divider svg { height: 56px; } }
+@media (min-width: 768px) { #kmb-about .kmb-divider svg { height: 80px; } }
+@media (min-width: 1024px) { #kmb-about .kmb-divider svg { height: 112px; } }
+
+/* ===================================================
+   NILAI-NILAI PERUSAHAAN
+   bg-[#EEEEEE] text-[#363636]
+   pt-10 sm:pt-14 md:pt-16 pb-14 sm:pb-20
+   =================================================== */
+#kmb-about .kmb-nilai {
+  background: #EEEEEE;
+  color: #363636;
+  padding-top: 40px;  /* pt-10 */
+  padding-bottom: 56px; /* pb-14 */
+}
+@media (min-width: 640px) { #kmb-about .kmb-nilai { padding-top: 56px; padding-bottom: 80px; } }
+@media (min-width: 768px) { #kmb-about .kmb-nilai { padding-top: 64px; } }
+
+/* heading: mb-10 sm:mb-12 md:mb-16 */
+#kmb-about .kmb-nilai__head { margin-bottom: 40px; }
+@media (min-width: 640px) { #kmb-about .kmb-nilai__head { margin-bottom: 48px; } }
+@media (min-width: 768px) { #kmb-about .kmb-nilai__head { margin-bottom: 64px; } }
+
+/* accent: block w-10 h-[3px] bg-[#363636] mb-6 */
+#kmb-about .kmb-nilai__accent {
+  display: block;
+  width: 40px;
+  height: 3px;
+  background: #363636;
+  margin-bottom: 24px;
+}
+/* h2: text-2xl xs:text-3xl sm:text-4xl lg:text-5xl
+        font-extrabold text-black leading-[1.25] sm:leading-[1.3] */
+#kmb-about .kmb-nilai h2 {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: black;
+  line-height: 1.25;
+}
+@media (min-width: 480px) { #kmb-about .kmb-nilai h2 { font-size: 1.875rem; } }
+@media (min-width: 640px) { #kmb-about .kmb-nilai h2 { font-size: 2.25rem; line-height: 1.3; } }
+@media (min-width: 1024px) { #kmb-about .kmb-nilai h2 { font-size: 3rem; } }
+
+/* ul: grid grid-cols-1 lg:grid-cols-5 */
+#kmb-about .kmb-nilai__list {
+  display: grid;
+  grid-template-columns: 1fr;
+}
+@media (min-width: 1024px) { #kmb-about .kmb-nilai__list { grid-template-columns: repeat(5, 1fr); } }
+
+/* li: group relative flex items-center lg:flex-col lg:justify-center
+        gap-4 lg:gap-6 px-2 lg:px-6 py-5 lg:py-14
+        transition-colors duration-300 hover:bg-black/[0.04] */
+#kmb-about .kmb-nilai__item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px 8px;
+  transition: background-color .3s;
+  cursor: default;
+}
+@media (min-width: 1024px) {
+  #kmb-about .kmb-nilai__item {
+    flex-direction: column;
+    justify-content: center;
+    gap: 24px;
+    padding: 56px 24px;
+  }
+  #kmb-about .kmb-nilai__item::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0;
+    height: 3px; width: 0;
+    background: #363636;
+    transition: width .5s;
+  }
+  #kmb-about .kmb-nilai__item:hover::after { width: 100%; }
+}
+#kmb-about .kmb-nilai__item:hover { background: rgba(0,0,0,0.04); }
+/* img: w-14 h-14 lg:w-24 lg:h-24 object-contain shrink-0 group-hover:scale-105 */
+#kmb-about .kmb-nilai__item img {
+  width: 56px;
+  height: 56px;
+  object-fit: contain;
+  flex-shrink: 0;
+  transition: transform .3s;
+}
+@media (min-width: 1024px) { #kmb-about .kmb-nilai__item img { width: 96px; height: 96px; } }
+#kmb-about .kmb-nilai__item:hover img { transform: scale(1.05); }
+/* h3: text-sm lg:text-[15px] font-bold text-black uppercase tracking-[0.18em] lg:text-center */
+#kmb-about .kmb-nilai__item h3 {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: black;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+}
+@media (min-width: 1024px) {
+  #kmb-about .kmb-nilai__item h3 { font-size: 0.9375rem; text-align: center; }
+}
+
+/* ===================================================
+   KEUNGGULAN PRODUK
+   bg-[#EEEEEE] text-[#363636]
+   pt-12 sm:pt-16 md:pt-20 pb-10 sm:pb-12
+   =================================================== */
+#kmb-about .kmb-keu {
+  background: #EEEEEE;
+  color: #363636;
+  padding-top: 48px;  /* pt-12 */
+  padding-bottom: 40px; /* pb-10 */
+}
+@media (min-width: 640px) { #kmb-about .kmb-keu { padding-top: 64px; padding-bottom: 48px; } }
+@media (min-width: 768px) { #kmb-about .kmb-keu { padding-top: 80px; } }
+
+/* sub heading: mb-6 sm:mb-8 */
+#kmb-about .kmb-keu__sub { margin-bottom: 24px; }
+@media (min-width: 640px) { #kmb-about .kmb-keu__sub { margin-bottom: 32px; } }
+
+/* h3: text-xl xs:text-2xl sm:text-3xl font-extrabold text-black leading-snug sm:leading-normal */
+#kmb-about .kmb-keu__sub h3 {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: black;
+  line-height: 1.375;
+}
+@media (min-width: 480px) { #kmb-about .kmb-keu__sub h3 { font-size: 1.5rem; } }
+@media (min-width: 640px) { #kmb-about .kmb-keu__sub h3 { font-size: 1.875rem; line-height: 1.5; } }
+
+/* center heading: text-center my-8 sm:my-10 md:my-14 */
+#kmb-about .kmb-keu__center {
+  text-align: center;
+  margin: 32px 0; /* my-8 */
+}
+@media (min-width: 640px) { #kmb-about .kmb-keu__center { margin: 40px 0; } }
+@media (min-width: 768px) { #kmb-about .kmb-keu__center { margin: 56px 0; } }
+
+/* h2: text-2xl xs:text-3xl sm:text-4xl lg:text-5xl
+        font-black text-black tracking-normal uppercase leading-normal */
+#kmb-about .kmb-keu__center h2 {
+  font-size: 1.5rem;
+  font-weight: 900;
+  color: black;
+  text-transform: uppercase;
+  line-height: 1.5;
+  letter-spacing: normal;
+}
+@media (min-width: 480px) { #kmb-about .kmb-keu__center h2 { font-size: 1.875rem; } }
+@media (min-width: 640px) { #kmb-about .kmb-keu__center h2 { font-size: 2.25rem; } }
+@media (min-width: 1024px) { #kmb-about .kmb-keu__center h2 { font-size: 3rem; } }
+
+/* 3D model grid: grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 my-6 sm:my-8 md:my-12 items-center */
+#kmb-about .kmb-3d-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  margin: 24px 0;
+  align-items: center;
+}
+@media (min-width: 640px) { #kmb-about .kmb-3d-grid { margin: 32px 0; } }
+@media (min-width: 768px) {
+  #kmb-about .kmb-3d-grid { grid-template-columns: repeat(3, 1fr); margin: 48px 0; }
+}
+@media (min-width: 1024px) { #kmb-about .kmb-3d-grid { gap: 32px; } }
+
+/* 3D wrap: w-full h-[300px] sm:h-[350px] md:h-[400px] flex items-center justify-center */
+#kmb-about .kmb-3d-wrap {
+  width: 100%;
+  height: 300px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+@media (min-width: 640px) { #kmb-about .kmb-3d-wrap { height: 350px; } }
+@media (min-width: 768px) { #kmb-about .kmb-3d-wrap { height: 400px; } }
+
+/* 4 Pillars: grid grid-cols-1 xs:grid-cols-2 lg:grid-cols-4
+              gap-5 sm:gap-6 md:gap-8 pt-6 sm:pt-8 md:pt-12 */
+#kmb-about .kmb-pillars {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  padding-top: 24px;
+}
+@media (min-width: 480px) { #kmb-about .kmb-pillars { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 640px) { #kmb-about .kmb-pillars { gap: 24px; padding-top: 32px; } }
+@media (min-width: 768px) { #kmb-about .kmb-pillars { gap: 32px; padding-top: 48px; } }
+@media (min-width: 1024px) { #kmb-about .kmb-pillars { grid-template-columns: repeat(4, 1fr); } }
+
+/* pillar item: space-y-2 border-t border-black/15 pt-4 */
+#kmb-about .kmb-pillar {
+  border-top: 1px solid rgba(0,0,0,0.15);
+  padding-top: 16px;
+}
+#kmb-about .kmb-pillar h4 {
+  font-size: 0.875rem; /* text-sm */
+  font-weight: 800;
+  color: black;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+@media (min-width: 640px) { #kmb-about .kmb-pillar h4 { font-size: 1rem; } } /* sm:text-base */
+#kmb-about .kmb-pillar p {
+  color: rgba(54,54,54,0.9);
+  font-size: 0.75rem; /* text-xs */
+  line-height: 1.625;
+}
+@media (min-width: 640px) { #kmb-about .kmb-pillar p { font-size: 0.8125rem; } } /* sm:text-[13px] */
+
+/* ===================================================
+   SERTIFIKAT
+   bg-[#C90000] text-white py-12 sm:py-16 md:py-24
+   =================================================== */
+#kmb-about .kmb-sert {
+  background: #C90000;
+  color: white;
+  padding: 48px 0; /* py-12 */
+}
+@media (min-width: 640px) { #kmb-about .kmb-sert { padding: 64px 0; } } /* sm:py-16 */
+@media (min-width: 768px) { #kmb-about .kmb-sert { padding: 96px 0; } } /* md:py-24 */
+
+/* inner max-w-[1100px] mx-auto px-5 sm:px-8 md:px-10 lg:px-16 */
+#kmb-about .kmb-sert__inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+@media (min-width: 640px)  { #kmb-about .kmb-sert__inner { padding: 0 32px; } }
+@media (min-width: 768px)  { #kmb-about .kmb-sert__inner { padding: 0 40px; } }
+@media (min-width: 1024px) { #kmb-about .kmb-sert__inner { padding: 0 64px; } }
+
+/* grid: grid grid-cols-1 md:grid-cols-2 gap-10 sm:gap-12 md:gap-16 items-start */
+#kmb-about .kmb-sert__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 40px; /* gap-10 */
+}
+@media (min-width: 640px) { #kmb-about .kmb-sert__grid { gap: 48px; } }
+@media (min-width: 768px) { #kmb-about .kmb-sert__grid { grid-template-columns: repeat(2,1fr); gap: 64px; align-items: start; } }
+
+/* card: flex flex-col items-center text-center space-y-4 */
+#kmb-about .kmb-sert__card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 16px;
+}
+/* h3: text-xl xs:text-2xl sm:text-3xl font-extrabold text-white tracking-widest uppercase */
+#kmb-about .kmb-sert__card h3 {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: white;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+@media (min-width: 480px) { #kmb-about .kmb-sert__card h3 { font-size: 1.5rem; } }
+@media (min-width: 640px) { #kmb-about .kmb-sert__card h3 { font-size: 1.875rem; } }
+
+/* p.sub: text-xs sm:text-sm font-semibold text-white/90 uppercase tracking-wider mt-1 */
+#kmb-about .kmb-sert__sub {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: rgba(255,255,255,0.9);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-top: 4px;
+}
+@media (min-width: 640px) { #kmb-about .kmb-sert__sub { font-size: 0.875rem; } }
+
+/* img wrap: w-full max-w-[280px] sm:max-w-[340px] hover:scale-[1.02] */
+#kmb-about .kmb-sert__imgwrap {
+  width: 100%;
+  max-width: 280px;
+  transition: transform .3s;
+}
+@media (min-width: 640px) { #kmb-about .kmb-sert__imgwrap { max-width: 340px; } }
+#kmb-about .kmb-sert__imgwrap:hover { transform: scale(1.02); }
+/* img: w-full h-auto object-contain mx-auto drop-shadow-2xl */
+#kmb-about .kmb-sert__imgwrap img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 25px 25px rgba(0,0,0,0.15));
+}
+
+/* download btn wrap: pt-2 w-full flex justify-center */
+#kmb-about .kmb-sert__btnwrap {
+  padding-top: 8px;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+/* a: inline-flex items-center justify-center gap-2
+       bg-[#E32828] hover:bg-white hover:text-[#E32828]
+       text-white border-2 border-white font-extrabold
+       text-xs sm:text-sm px-8 py-3 sm:py-2.5 min-h-[44px]
+       rounded-full transition-all duration-200 shadow-lg
+       active:scale-95 w-full xs:w-auto */
+#kmb-about .kmb-dl-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: #E32828;
+  color: white;
+  border: 2px solid white;
+  font-weight: 800;
+  font-size: 0.75rem;
+  padding: 12px 32px;
+  min-height: 44px;
+  border-radius: 999px;
+  transition: all .2s;
+  box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1);
+  cursor: pointer;
+  width: 100%;
+  font-family: 'Raleway', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  appearance: none;
+  -webkit-appearance: none;
+  outline: none;
+}
+@media (min-width: 480px) { #kmb-about .kmb-dl-btn { width: auto; } }
+@media (min-width: 640px) { #kmb-about .kmb-dl-btn { font-size: 0.875rem; padding: 10px 32px; } }
+#kmb-about .kmb-dl-btn:hover { background: white; color: #E32828; }
+#kmb-about .kmb-dl-btn:active { transform: scale(0.95); }
+
+/* desc p: text-white/90 text-xs sm:text-[13px] max-w-xs leading-relaxed */
+#kmb-about .kmb-sert__desc {
+  color: rgba(255,255,255,0.9);
+  font-size: 0.75rem;
+  max-width: 320px;
+  line-height: 1.625;
+}
+@media (min-width: 640px) { #kmb-about .kmb-sert__desc { font-size: 0.8125rem; } }
+
+/* ===================================================
+   PRE-FOOTER BANNER
+   w-full bg-[#C90000] overflow-hidden leading-none block m-0 p-0
+   =================================================== */
+#kmb-about .kmb-prefooter {
+  width: 100%;
+  background: #C90000;
+  overflow: hidden;
+  line-height: 0;
+  display: block;
+  margin: 0;
+  padding: 0;
+}
+#kmb-about .kmb-prefooter img {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  display: block;
+  margin: 0;
+  padding: 0;
+}
+</style>
+
+<div id="kmb-about">
+
+<!-- ========== HERO ========== -->
+<section class="kmb-hero">
+  <img class="kmb-hero__bg" id="kmb-hero-img" alt="Profil Perusahaan PT Kencana Maju Bersama" loading="eager"/>
+  <div class="kmb-hero__overlay" aria-hidden="true"></div>
+  <div class="kmb-hero__content">
+    <div class="kmb-hero__inner">
+      <h1 class="kmb-hero__title">Profil<br/>Perusahaan</h1>
+      <p class="kmb-hero__sub">PT <strong>KENCANA</strong> MAJU BERSAMA</p>
+    </div>
+  </div>
+  <div class="kmb-hero__wave">
+    <svg viewBox="0 0 1440 150" preserveAspectRatio="none" aria-hidden="true">
+      <path class="fan-blade fan-blade-1" d="M0,0 Q480,95 720,150 Q960,95 1440,0 V150 H0 Z" fill="#ffffff" fill-opacity="0.35"/>
+      <path class="fan-blade fan-blade-2" d="M0,35 Q480,110 720,150 Q960,110 1440,35 V150 H0 Z" fill="#e9e9e9" fill-opacity="0.9"/>
+      <path d="M0,70 Q480,125 720,150 Q960,125 1440,70 V150 H0 Z" fill="#ffffff"/>
+    </svg>
+  </div>
+</section>
+
+<!-- ========== BREADCRUMB ========== -->
+<div class="kmb-bread">
+  <div class="kmb-bread__inner">
+    <a href="/">Beranda</a>
+    <span class="kmb-bread__sep">/</span>
+    <span class="kmb-bread__cur">Profil Perusahaan</span>
+  </div>
+</div>
+
+<!-- ========== SEJARAH SINGKAT ========== -->
+<section class="kmb-sejarah">
+  <div class="kmb-container">
+    <div class="kmb-sejarah__grid">
+      <!-- Title col -->
+      <div>
+        <span class="kmb-accent"></span>
+        <h2 class="kmb-sejarah__h2">Sejarah<br class="hidden-sm"/> Singkat</h2>
+      </div>
+      <!-- Text col -->
+      <div class="kmb-sejarah__text">
+        <p>KENCANA tumbuh sebagai brand baja ringan yang menghadirkan solusi material konstruksi berkualitas untuk berbagai kebutuhan pembangunan di Indonesia. Dengan produk berstandar SNI dan ber-TKDN, KENCANA terus menjaga kualitas melalui proses produksi, dukungan material, hingga jaringan distribusi yang terintegrasi.</p>
+        <p>Sunrise Steel turut menemani perjalanan KENCANA sebagai penyedia material baja yang menjadi bagian dari rantai pasok untuk mendukung konsistensi kualitas produk. Dukungan ini memperkuat komitmen KENCANA dalam menghadirkan produk baja ringan yang berkualitas, mudah dijangkau, dan relevan bagi kebutuhan konstruksi masa kini.</p>
+        <!-- Button Download Company Profile -->
+        <div class="kmb-compro-wrap">
+          <button
+            type="button"
+            id="kmb-dl-compro"
+            class="kmb-compro-btn"
+            onclick="kmbDownload('compro')"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/>
+              <polyline points="7 10 12 15 17 10"/>
+              <line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            <span>Download Company Profile</span>
+          </button>
+        </div>
+      </div>
+      <!-- Video col -->
+      <div>
+        <div class="kmb-video">
+          <iframe
+            src="https://www.youtube.com/embed/DxtZaGCl2yY"
+            title="KENCANA Ahlinya Baja Ringan, TIDAK TIPU-TIPU!"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen
+            loading="lazy">
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== VISI & MISI ========== -->
+<section class="kmb-vm">
+  <div class="kmb-container">
+    <div class="kmb-vm__grid">
+      <!-- VISI -->
+      <div class="kmb-visi">
+        <img id="kmb-visi-img" alt="Visi PT Kencana Maju Bersama" loading="lazy"/>
+        <div class="kmb-visi__ov"></div>
+        <div class="kmb-visi__in">
+          <span class="kmb-visi__badge">
+            <span class="kmb-badge-line"></span>
+            Visi Perusahaan
+          </span>
+          <h3>Menjadi perusahaan distribusi bahan bangunan terbesar di Indonesia</h3>
+        </div>
+      </div>
+      <!-- MISI -->
+      <div class="kmb-misi">
+        <div class="kmb-misi__lbl">
+          <span></span>
+          Misi Perusahaan
+        </div>
+        <ol class="kmb-misi__list">
+          <li>
+            <img id="kmb-misi4-img" alt="Ikon misi 1" loading="lazy"/>
+            <p>Mendistribusikan produk secara merata di seluruh wilayah Indonesia</p>
+          </li>
+          <li>
+            <img id="kmb-misi2-img" alt="Ikon misi 2" loading="lazy"/>
+            <p>Mendistribusikan produk bahan bangunan berkualitas</p>
+          </li>
+          <li>
+            <img id="kmb-misi3-img" alt="Ikon misi 3" loading="lazy"/>
+            <p>Menjaga kontinuitas pasokan</p>
+          </li>
+          <li>
+            <img id="kmb-misi1-img" alt="Ikon misi 4" loading="lazy"/>
+            <p>Menjaga kepuasan pelanggan</p>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== TRANSITION DIVIDER ========== -->
+<div class="kmb-divider">
+  <svg viewBox="0 0 1440 120" fill="none" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0,0 L720,120 L1440,0 L1440,120 L0,120 Z" fill="#EEEEEE"/>
+    <path d="M0,0 L720,120 L0,25 Z" fill="rgba(0,0,0,0.06)"/>
+    <path d="M1440,0 L720,120 L1440,25 Z" fill="rgba(0,0,0,0.06)"/>
+  </svg>
+</div>
+
+<!-- ========== NILAI-NILAI PERUSAHAAN ========== -->
+<section class="kmb-nilai">
+  <div class="kmb-container">
+    <div class="kmb-nilai__head">
+      <span class="kmb-nilai__accent"></span>
+      <h2>Nilai - nilai<br/>Perusahaan</h2>
+    </div>
+    <ul class="kmb-nilai__list">
+      <li class="kmb-nilai__item">
+        <img id="kmb-nil1-img" alt="INTEGRITAS" loading="lazy"/>
+        <h3>INTEGRITAS</h3>
+      </li>
+      <li class="kmb-nilai__item">
+        <img id="kmb-nil2-img" alt="KUALITAS" loading="lazy"/>
+        <h3>KUALITAS</h3>
+      </li>
+      <li class="kmb-nilai__item">
+        <img id="kmb-nil3-img" alt="HARMONI" loading="lazy"/>
+        <h3>HARMONI</h3>
+      </li>
+      <li class="kmb-nilai__item">
+        <img id="kmb-nil4-img" alt="DINAMIS" loading="lazy"/>
+        <h3>DINAMIS</h3>
+      </li>
+      <li class="kmb-nilai__item">
+        <img id="kmb-nil5-img" alt="INOVATIF" loading="lazy"/>
+        <h3>INOVATIF</h3>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- ========== KEUNGGULAN PRODUK ========== -->
+<section class="kmb-keu">
+  <div class="kmb-container">
+    <div class="kmb-keu__sub">
+      <span class="kmb-accent kmb-accent--dark"></span>
+      <h3>Keunggulan<br/>Produk</h3>
+    </div>
+    <div class="kmb-keu__center">
+      <h2>KEUNGGULAN PRODUK</h2>
+    </div>
+    <!-- 3D Models -->
+    <div class="kmb-3d-grid">
+      <!-- Ceiling 3D (Cherry Wood) -->
+      <div class="kmb-3d-wrap">
+        <model-viewer
+          id="kmb-mv-ceiling"
+          data-model-id="ceiling"
+          alt="3D Model Keunggulan Produk Ceiling 3D KENCANA Cherry Wood"
+          loading="eager"
+          camera-controls
+          auto-rotate
+          auto-rotate-delay="0"
+          rotation-per-second="18deg"
+          shadow-intensity="1.2"
+          shadow-softness="0.8"
+          exposure="1.15"
+          camera-orbit="40deg 65deg auto"
+          min-camera-orbit="auto auto auto"
+          max-camera-orbit="auto auto auto"
+          touch-action="pan-y"
+          interaction-prompt="none"
+          style="width:100%;height:100%;background:transparent;--poster-color:transparent;cursor:grab;focus:outline:none;"
+        ></model-viewer>
+      </div>
+      <!-- Atap Econine (Merah Merapi) -->
+      <div class="kmb-3d-wrap">
+        <model-viewer
+          id="kmb-mv-atap"
+          data-model-id="atap"
+          alt="3D Model Keunggulan Produk Atap Baja Ringan KENCANA Econine"
+          loading="eager"
+          camera-controls
+          auto-rotate
+          auto-rotate-delay="0"
+          rotation-per-second="18deg"
+          shadow-intensity="1.2"
+          shadow-softness="0.8"
+          exposure="1.15"
+          camera-orbit="40deg 60deg auto"
+          min-camera-orbit="auto auto auto"
+          max-camera-orbit="auto auto auto"
+          touch-action="pan-y"
+          interaction-prompt="none"
+          style="width:100%;height:100%;background:transparent;--poster-color:transparent;cursor:grab;"
+        ></model-viewer>
+      </div>
+      <!-- Airclad (Coklat Bengkalis) -->
+      <div class="kmb-3d-wrap">
+        <model-viewer
+          id="kmb-mv-airclad"
+          data-model-id="airclad"
+          alt="3D Model Keunggulan Produk Dinding Ventilasi KENCANA Airclad Coklat Bengkalis"
+          loading="eager"
+          camera-controls
+          auto-rotate
+          auto-rotate-delay="0"
+          rotation-per-second="18deg"
+          shadow-intensity="1.2"
+          shadow-softness="0.8"
+          exposure="1.15"
+          camera-orbit="40deg 60deg auto"
+          min-camera-orbit="auto auto auto"
+          max-camera-orbit="auto auto auto"
+          touch-action="pan-y"
+          interaction-prompt="none"
+          style="width:100%;height:100%;background:transparent;--poster-color:transparent;cursor:grab;"
+        ></model-viewer>
+      </div>
+    </div>
+    <!-- 4 Pillar Features -->
+    <div class="kmb-pillars">
+      <div class="kmb-pillar">
+        <h4>STANDARISASI SNI</h4>
+        <p>Semua produk KENCANA telah lulus uji dan bersertifikasi SNI Profil Rangka Baja Ringan No. 8399:2017 serta SNI BJLAS No. 4096:2007/2019 demi keselamatan bangunan Anda.</p>
+      </div>
+      <div class="kmb-pillar">
+        <h4>KOMITMEN TKDN</h4>
+        <p>Tingkat Komponen Dalam Negeri (TKDN) tinggi membuktikan dedikasi penuh KENCANA dalam memajukan industri manufaktur baja ringan serta perekonomian nasional.</p>
+      </div>
+      <div class="kmb-pillar">
+        <h4>SOFTWARE MAXICAD</h4>
+        <p>Sistem software MaxiCAD dirancang khusus untuk perhitungan kuda-kuda baja ringan KENCANA secara presisi, akurat, hemat waktu, dan terjamin keamanannya.</p>
+      </div>
+      <div class="kmb-pillar">
+        <h4>GARANSI HINGGA 20 TAHUN</h4>
+        <p>KENCANA memberikan jaminan perlindungan garansi resmi hingga 20 tahun terhadap ketahanan karat dan integritas struktural produk untuk ketenangan jangka panjang.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== SERTIFIKAT ========== -->
+<section class="kmb-sert">
+  <div class="kmb-sert__inner">
+    <div class="kmb-sert__grid">
+      <!-- SNI -->
+      <div class="kmb-sert__card">
+        <div>
+          <h3>SERTIFIKAT</h3>
+          <p class="kmb-sert__sub">STANDAR NASIONAL INDONESIA</p>
+        </div>
+        <div class="kmb-sert__imgwrap">
+          <img id="kmb-sni-img" alt="Sertifikat Standar Nasional Indonesia Kencana" loading="lazy"/>
+        </div>
+        <div class="kmb-sert__btnwrap">
+          <button id="kmb-dl-sni" type="button" class="kmb-dl-btn" onclick="kmbDownload('sni')">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/>
+              <polyline points="7 10 12 15 17 10"/>
+              <line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            <span>DOWNLOAD</span>
+          </button>
+        </div>
+        <p class="kmb-sert__desc">KENCANA telah memperoleh sertifikat SNI dari Badan Sertifikat SNI.</p>
+      </div>
+      <!-- ISO -->
+      <div class="kmb-sert__card">
+        <div>
+          <h3>SERTIFIKAT</h3>
+          <p class="kmb-sert__sub">STANDAR MUTU ISO</p>
+        </div>
+        <div class="kmb-sert__imgwrap">
+          <img id="kmb-iso-img" alt="Sertifikat ISO 9001:2015 LRQA Kencana" loading="lazy"/>
+        </div>
+        <div class="kmb-sert__btnwrap">
+          <button id="kmb-dl-iso" type="button" class="kmb-dl-btn" onclick="kmbDownload('iso')">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/>
+              <polyline points="7 10 12 15 17 10"/>
+              <line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            <span>DOWNLOAD</span>
+          </button>
+        </div>
+        <p class="kmb-sert__desc">PT Kepuh Kencana Arum memberikan jaminan mutu produk melalui standar mutu internasional ISO.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== PRE-FOOTER BANNER ========== -->
+<section class="kmb-prefooter">
+  <img id="kmb-prefoot-img" alt="Membangun Negeri Bersama KENCANA" loading="lazy"/>
+</section>
+
+</div><!-- #kmb-about -->
+
+<!-- ========== JAVASCRIPT ========== -->
+<script>
+(function() {
+  /* ============================================================
+     BASE URL — folder kencana-assets di domain WordPress Anda
+     Upload isi folder frontend/website/public/ ke sini:
+     public_html/kencana-assets/
+  ============================================================ */
+  var B = 'https://kencanaindonesia.co.id/kencana-assets';
+
+  /* --- Gambar statis --- */
+  var imgMap = {
+    'kmb-hero-img':   B+'/assets/img/Group-48096996.png',
+    'kmb-visi-img':   B+'/assets/img/visi.jpeg',
+    'kmb-misi1-img':  B+'/assets/img/misi1.png',
+    'kmb-misi2-img':  B+'/assets/img/misi2.png',
+    'kmb-misi3-img':  B+'/assets/img/misi3.png',
+    'kmb-misi4-img':  B+'/assets/img/misi4.png',
+    'kmb-nil1-img':   B+'/assets/img/nilai1.png',
+    'kmb-nil2-img':   B+'/assets/img/nilai2.png',
+    'kmb-nil3-img':   B+'/assets/img/nilai3.png',
+    'kmb-nil4-img':   B+'/assets/img/nilai4.png',
+    'kmb-nil5-img':   B+'/assets/img/nilai5.png',
+    'kmb-sni-img':    B+'/assets/img/sertif1.webp',
+    'kmb-iso-img':    B+'/assets/img/sertif2.webp',
+    'kmb-prefoot-img':B+'/assets/img/prefoot.png'
+  };
+  for (var id in imgMap) {
+    var el = document.getElementById(id);
+    if (el) el.src = imgMap[id];
+  }
+
+  /* --- Handler Download PDF (mencegah plugin PDF viewer WordPress mengubah tombol jadi preview) --- */
+  window.kmbDownload = function(key) {
+    var urls = {
+      'sni': B + '/docs/SERTIFIKAT-SNI-1.pdf',
+      'iso': B + '/docs/SERTIFIKAT-ISO.pdf',
+      'compro': B + '/docs/Company-Profile.pdf'
+    };
+    var names = {
+      'sni': 'Sertifikat-SNI-Kencana.pdf',
+      'iso': 'Sertifikat-ISO-Kencana.pdf',
+      'compro': 'Company-Profile-Kencana.pdf'
+    };
+    var url = urls[key];
+    if (!url) return;
+
+    fetch(url)
+      .then(function(res) {
+        if (!res.ok) throw new Error('Network error');
+        return res.blob();
+      })
+      .then(function(blob) {
+        var blobUrl = window.URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.style.display = 'none';
+        a.href = blobUrl;
+        a.download = names[key] || 'Sertifikat-Kencana.pdf';
+        document.body.appendChild(a);
+        a.click();
+        setTimeout(function() {
+          window.URL.revokeObjectURL(blobUrl);
+          if (a.parentNode) a.parentNode.removeChild(a);
+        }, 300);
+      })
+      .catch(function() {
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = names[key] || 'Sertifikat-Kencana.pdf';
+        a.target = '_blank';
+        document.body.appendChild(a);
+        a.click();
+        setTimeout(function() {
+          if (a.parentNode) a.parentNode.removeChild(a);
+        }, 200);
+      });
+  };
+
+  /* --- Konfigurasi 3D Model (persis seperti about.vue asli) --- */
+  var modelCfg = {
+    'ceiling': {
+      src:      B+'/models/Ceiling-3D-Embos.glb',
+      factor:   [1.0, 1.0, 1.0, 1.0],
+      roughness: 0.45,
+      metallic:  0.05
+    },
+    'atap': {
+      src:      B+'/assets/roofing-walling/atap/Econine.glb',
+      factor:   [0.85, 0.08, 0.08, 1.0],
+      roughness: 0.35,
+      metallic:  0.15
+    },
+    'airclad': {
+      src:      B+'/assets/roofing-walling/atap/Airclad.glb',
+      factor:   [0.55, 0.30, 0.16, 1.0],
+      roughness: 0.42,
+      metallic:  0.18
+    }
+  };
+
+  function applyMaterial(mv, cfg) {
+    if (!mv || !mv.model) return false;
+    var mats = mv.model.materials || [];
+    if (!mats.length) return false;
+    try {
+      for (var i = 0; i < mats.length; i++) {
+        var pbr = mats[i].pbrMetallicRoughness;
+        if (!pbr) continue;
+        if (cfg.factor && typeof pbr.setBaseColorFactor === 'function')
+          pbr.setBaseColorFactor(cfg.factor);
+        if (typeof pbr.setRoughnessFactor === 'function')
+          pbr.setRoughnessFactor(cfg.roughness);
+        if (typeof pbr.setMetallicFactor === 'function')
+          pbr.setMetallicFactor(cfg.metallic);
+      }
+      return true;
+    } catch(e) { return false; }
+  }
+
+  var mvMap = {
+    'kmb-mv-ceiling': 'ceiling',
+    'kmb-mv-atap':    'atap',
+    'kmb-mv-airclad': 'airclad'
+  };
+
+  function initModels() {
+    for (var mvId in mvMap) {
+      (function(id, key) {
+        var mv = document.getElementById(id);
+        var cfg = modelCfg[key];
+        if (!mv || !cfg) return;
+        mv.setAttribute('src', cfg.src);
+        mv.addEventListener('load', function() { applyMaterial(mv, cfg); });
+      })(mvId, mvMap[mvId]);
+    }
+
+    /* Retry setiap 350ms selama 8 detik (persis seperti about.vue asli) */
+    var t = setInterval(function() {
+      for (var id in mvMap) {
+        var mv = document.getElementById(id);
+        if (mv && mv.model) applyMaterial(mv, modelCfg[mvMap[id]]);
+      }
+    }, 350);
+    setTimeout(function() { clearInterval(t); }, 8000);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initModels);
+  } else {
+    initModels();
+  }
+})();
+</script>
