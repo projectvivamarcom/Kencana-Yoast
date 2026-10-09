@@ -78,14 +78,16 @@ useHead({
     <!-- 2. Intro Section: Wide Horizontal Profile Visual + Badge + Centered Typography -->
     <section class="w-full bg-white pt-10 sm:pt-14 pb-12 sm:pb-16 overflow-hidden">
       <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-12 text-center space-y-6 sm:space-y-8">
-        <!-- Giant Horizontal Render of Kanal C Profile (Clean transparent asset, no box) -->
-        <div class="w-full flex justify-center items-center py-2 sm:py-4">
-          <img
-            :src="productData.horizontalProductImage"
-            alt="Kanal C KENCANA Profil Rangka Baja Ringan"
-            class="w-full max-w-4xl h-auto object-contain transition-transform duration-500 hover:scale-[1.02]"
-            loading="eager"
-          />
+        <!-- Render of Kanal C Profile -->
+        <div class="w-full flex justify-center items-center mb-8 sm:mb-10">
+          <div class="w-full max-w-4xl h-[260px] sm:h-[320px] md:h-[360px] lg:h-[400px] flex items-center justify-center">
+            <img
+              :src="productData.horizontalProductImage"
+              alt="Kanal C KENCANA Profil Rangka Baja Ringan"
+              class="max-w-full max-h-full w-auto h-auto object-contain transition-transform duration-500 hover:scale-105"
+              loading="lazy"
+            />
+          </div>
         </div>
 
         <!-- Centered Badge, Title & Description -->
@@ -97,78 +99,6 @@ useHead({
           <p class="text-sm sm:text-base text-slate-600 leading-relaxed font-normal max-w-2xl mx-auto">
             {{ productData.introDescription }}
           </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- 3. Teknologi & Anatomi Produk: 3 Pure HTML Cards with Real Code Typography (Replacing Image Text) -->
-    <section class="w-full bg-[#F8F9FA] py-10 sm:py-14 lg:py-16 border-y border-slate-200/70">
-      <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-12">
-        <!-- Section Header -->
-        <div class="text-center max-w-xl mx-auto mb-8 sm:mb-12">
-          <span class="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-slate-500 block mb-1">
-            Teknologi &amp; Anatomi Produk
-          </span>
-          <h3 class="text-lg sm:text-xl md:text-2xl font-extrabold text-slate-900 tracking-tight">
-            Keunggulan Struktur &amp; Material Kanal C KENCANA
-          </h3>
-        </div>
-
-        <!-- 3-Card Grid: Left Large Card (7 cols) + Right 2 Stacked Cards (5 cols) -->
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
-          <!-- Card 1 (Left: 7 cols) - SNI Emboss Profile -->
-          <div class="lg:col-span-7 bg-white rounded-2xl sm:rounded-3xl p-6 sm:p-8 border border-slate-200/90 shadow-xs hover:shadow-md transition-all flex flex-col justify-between items-center group">
-            <div class="w-full flex-1 flex items-center justify-center p-2 sm:p-4 min-h-[220px] sm:min-h-[280px]">
-              <img
-                src="/assets/struktural/part-kanal-c-sni.png"
-                alt="Kanal C Berstandar Nasional Indonesia (SNI)"
-                class="max-h-[260px] w-auto object-contain group-hover:scale-105 transition-transform duration-300"
-                loading="lazy"
-              />
-            </div>
-            <div class="pt-4 text-center">
-              <p class="text-base sm:text-lg lg:text-xl font-extrabold text-slate-900 tracking-tight leading-snug">
-                Profil C presisi
-              </p>
-            </div>
-          </div>
-
-          <!-- Stacked Cards (Right: 5 cols) -->
-          <div class="lg:col-span-5 flex flex-col gap-6 lg:gap-8 justify-between">
-            <!-- Card 2 (Top): Lapisan pelindung optimal -->
-            <div class="bg-white rounded-2xl sm:rounded-3xl p-5 sm:p-6 border border-slate-200/90 shadow-xs hover:shadow-md transition-all flex flex-col sm:flex-row items-center justify-between gap-4 group flex-1">
-              <div class="w-full sm:w-1/2 flex items-center justify-center p-2 h-[130px] sm:h-[150px]">
-                <img
-                  src="/assets/struktural/part-kanal-c-az100.png"
-                  alt="Lapisan pelindung optimal"
-                  class="max-h-[120px] w-auto object-contain group-hover:scale-105 transition-transform duration-300"
-                  loading="lazy"
-                />
-              </div>
-              <div class="w-full sm:w-1/2 text-center sm:text-left">
-                <p class="text-sm sm:text-base font-extrabold text-slate-900 tracking-tight leading-snug">
-                  Lapisan pelindung optimal
-                </p>
-              </div>
-            </div>
-
-            <!-- Card 3 (Bottom): Struktur rangka kokoh -->
-            <div class="bg-white rounded-2xl sm:rounded-3xl p-5 sm:p-6 border border-slate-200/90 shadow-xs hover:shadow-md transition-all flex flex-col items-center justify-between group flex-1">
-              <div class="w-full flex items-center justify-center p-2 h-[120px] sm:h-[140px]">
-                <img
-                  src="/assets/struktural/part-kanal-c-tahankarat.png"
-                  alt="Struktur rangka kokoh"
-                  class="max-h-[110px] w-auto object-contain group-hover:scale-105 transition-transform duration-300"
-                  loading="lazy"
-                />
-              </div>
-              <div class="pt-2 text-center">
-                <p class="text-sm sm:text-base font-extrabold text-slate-900 tracking-tight leading-snug">
-                  Struktur rangka kokoh
-                </p>
-              </div>
-            </div>
-          </div>
         </div>
       </div>
     </section>

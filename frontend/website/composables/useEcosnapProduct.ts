@@ -179,42 +179,6 @@ export const useEcosnapProduct = () => {
         { label: 'Tipe Kepala', value: 'Wafer Head Pipih Rata' },
         { label: 'Kelebihan', value: 'Rata Sempurna & Kuat Cengkeram' }
       ]
-    },
-    {
-      name: 'Nok C-Ridge Zinium',
-      subtitle: 'Bubungan Atap Presisi',
-      image: '/assets/roofing-walling/atap/nok-c-ridge-clean.png',
-      badge: 'Weatherproof Ridge',
-      description:
-        'Penutup bubungan atap presisi berdaya tahan korosi tinggi yang menjamin kekedapan air di pertemuan puncak atap sudut landai.',
-      specs: [
-        { label: 'Material', value: 'Zinium AZ100 SNI' },
-        { label: 'Panjang', value: 'Standar 2.000 mm / Custom' }
-      ]
-    },
-    {
-      name: 'Flashing Penutup Zinium',
-      subtitle: 'Lisplang & Wall Flashing',
-      image: '/assets/roofing-walling/atap/flashing-penutup-clean.png',
-      badge: 'Proteksi Tampias',
-      description:
-        'Pelindung perbatasan tepi atap, dinding sopi-sopi, dan lisplang samping pencegah tempias air hujan dengan warna serasi.',
-      specs: [
-        { label: 'Material', value: 'Baja Lapis Zinium' },
-        { label: 'Finishing', value: 'Matching Profil Warna' }
-      ]
-    },
-    {
-      name: 'Insulasi Peredam Panas & Suara',
-      subtitle: 'Thermal & Acoustic Shield',
-      image: '/assets/roofing-walling/atap/atap-insulasi-clean.png',
-      badge: 'Thermal Barrier',
-      description:
-        'Peredam panas bubble foil aluminium double side untuk menjaga kesejukan suhu ruangan serta meredam suara tetesan air hujan deras.',
-      specs: [
-        { label: 'Tipe', value: 'Aluminium Double Foil Foam' },
-        { label: 'Efisiensi', value: 'Meredam Suhu s/d 8°C' }
-      ]
     }
   ]
 
@@ -239,12 +203,12 @@ export const useEcosnapProduct = () => {
     introDescription:
       'Ecosnap dirancang dengan profil gelombang sayap inovatif yang berfungsi sebagai pengait presisi ke fixing snap dan lembaran atap berikutnya. Dengan lebar kompak tidak sampai setengah meter (445 mm), atap ini sangat praktis dan cepat dipasang. Sistem fixing snap tersembunyi memastikan permukaan luar bebas dari lubang sekrup, menghasilkan tampilan garis vertikal modern yang rapi sekaligus perlindungan 100% anti-bocor.',
     sideImage: '/assets/roofing-walling/atap/ecosnap.png',
-    technicalBannerBg: '/assets/roofing-walling/atap/hero/hero-ecosnap.png',
+    technicalBannerBg: '/assets/roofing-walling/atap/bann-ecosnap.jpg',
     technicalBannerText:
       'Dirancang sedemikian rupa dengan lebar tidak sampai setengah meter, membuat atap ini mudah dipasang dan bebas sekrup terbuka.',
     technicalDrawingImage: '/assets/roofing-walling/atap/spek-ecosnap1.png',
     model3dUrl: '/assets/roofing-walling/atap/Ecosnap.glb',
-    installationVideoUrl: 'https://www.youtube-nocookie.com/embed/N5GcDnf1gok'
+    installationVideoUrl: 'https://youtu.be/62fx3A0DuEo?si=oWf5iyaGFTpLfYe7'
   }
 
   return {

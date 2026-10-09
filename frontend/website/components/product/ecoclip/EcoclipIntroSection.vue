@@ -7,6 +7,7 @@ withDefaults(
     heading: string
     description: string
     sideImage: string
+    showcaseImage?: string
     showcaseItems?: EcoclipShowcaseItem[]
     showcaseHeading?: string
   }>(),
@@ -15,6 +16,7 @@ withDefaults(
     heading: '',
     description: '',
     sideImage: '',
+    showcaseImage: '/assets/roofing-walling/atap/detil-produk-ecoclip.webp',
     showcaseItems: () => [],
     showcaseHeading: ''
   }
@@ -48,77 +50,62 @@ withDefaults(
       </div>
     </div>
 
-    <!-- 2. Interactive Feature Showcase Section (Pure HTML Code - 100% Editable) -->
-    <div v-if="showcaseItems && showcaseItems.length >= 3" class="w-full bg-[#F8F9FA] py-10 sm:py-14 lg:py-16 border-y border-slate-200/70">
+    <!-- 2. Feature Showcase Section (Official KENCANA 3-Card Anatomy Graphic matching live site) -->
+    <div class="w-full bg-[#F4F4F4] py-8 sm:py-12 lg:py-14 border-y border-slate-200/70">
       <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-12">
-        <!-- Section Header -->
-        <div class="text-center max-w-xl mx-auto mb-8 sm:mb-12">
+        <!-- Section Header (Only shown if showcaseHeading is explicitly passed) -->
+        <div v-if="showcaseHeading" class="text-center max-w-xl mx-auto mb-6 sm:mb-10">
           <span class="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-slate-500 block mb-1">
             Teknologi &amp; Anatomi Produk
           </span>
           <h3 class="text-lg sm:text-xl md:text-2xl font-extrabold text-slate-900 tracking-tight">
-            {{ showcaseHeading || `Keunggulan Struktur &amp; Desain ${heading || 'KENCANA'}` }}
+            {{ showcaseHeading }}
           </h3>
         </div>
 
-        <!-- 2-Column Grid: Featured Large Card (Left) + 2 Stacked Cards (Right) -->
-        <div v-if="showcaseItems && showcaseItems.length >= 3" class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
-          <!-- Featured Card: Overlapping Boltless (Left: 7 cols) -->
-          <div class="lg:col-span-7 bg-white rounded-2xl sm:rounded-3xl p-6 sm:p-8 border border-slate-200/90 shadow-xs hover:shadow-md transition-all flex flex-col justify-between group">
-            <div class="relative w-full aspect-[16/10] sm:aspect-[16/9] flex items-center justify-center overflow-hidden mb-6 bg-transparent rounded-xl p-2">
-              <img
-                :src="showcaseItems[0].image"
-                :alt="showcaseItems[0].imageAlt"
-                class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300"
-                loading="lazy"
-              />
-            </div>
-            <div class="pt-2">
-              <h4 class="text-base sm:text-lg lg:text-xl font-extrabold text-slate-900 leading-snug">
-                {{ showcaseItems[0].title }}
-              </h4>
-            </div>
+        <!-- Desktop & Tablet (md+): Exact High-Resolution Master Graphic from Live Site (clean without text) -->
+        <div class="hidden md:flex justify-center items-center">
+          <img
+            :src="showcaseImage || '/assets/roofing-walling/atap/detil-produk-ecoclip.webp'"
+            alt="Detail Anatomi Produk Ecoclip KENCANA"
+            class="w-full max-w-[1240px] h-auto object-contain transition-transform duration-500 hover:scale-[1.01]"
+            loading="lazy"
+          />
+        </div>
+
+        <!-- Mobile (< md): Responsive Stacked Cards (clean without text) -->
+        <div class="md:hidden space-y-4 max-w-md mx-auto">
+          <!-- Card 1: Profil Lembaran Atap -->
+          <div class="bg-white rounded-2xl p-4 shadow-xs border border-slate-200/80 overflow-hidden">
+            <img
+              src="/assets/roofing-walling/atap/ecoclip-showcase-tampungan-luas.png"
+              alt="Ecoclip Profil Lembaran Atap"
+              class="w-full h-auto object-contain"
+              loading="lazy"
+            />
           </div>
 
-          <!-- Stacked Cards: Fixing Strap & Low Slope (Right: 5 cols) -->
-          <div class="lg:col-span-5 flex flex-col gap-6 lg:gap-8 justify-between">
-            <!-- Card 2: Fixing Strap -->
-            <div class="bg-white rounded-2xl sm:rounded-3xl p-5 sm:p-6 border border-slate-200/90 shadow-xs hover:shadow-md transition-all flex flex-col justify-between group flex-1">
-              <div class="relative w-full h-[140px] sm:h-[160px] flex items-center justify-center overflow-hidden mb-4 bg-transparent rounded-xl p-2">
-                <img
-                  :src="showcaseItems[1].image"
-                  :alt="showcaseItems[1].imageAlt"
-                  class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300"
-                  loading="lazy"
-                />
-              </div>
-              <div class="pt-2">
-                <h4 class="text-sm sm:text-base font-extrabold text-slate-900 leading-snug">
-                  {{ showcaseItems[1].title }}
-                </h4>
-              </div>
-            </div>
+          <!-- Card 2: Sambungan Overlapping -->
+          <div class="bg-white rounded-2xl p-4 shadow-xs border border-slate-200/80 overflow-hidden">
+            <img
+              src="/assets/roofing-walling/atap/ecoclip-showcase-sambungan-rapat.png"
+              alt="Ecoclip Sambungan Overlapping"
+              class="w-full h-auto object-contain"
+              loading="lazy"
+            />
+          </div>
 
-            <!-- Card 3: Kemiringan Sangat Landai -->
-            <div class="bg-white rounded-2xl sm:rounded-3xl p-5 sm:p-6 border border-slate-200/90 shadow-xs hover:shadow-md transition-all flex flex-col justify-between group flex-1">
-              <div class="relative w-full h-[140px] sm:h-[160px] flex items-center justify-center overflow-hidden mb-4 bg-transparent rounded-xl p-2">
-                <img
-                  :src="showcaseItems[2].image"
-                  :alt="showcaseItems[2].imageAlt"
-                  class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300"
-                  loading="lazy"
-                />
-              </div>
-              <div class="pt-2">
-                <h4 class="text-sm sm:text-base font-extrabold text-slate-900 leading-snug">
-                  {{ showcaseItems[2].title }}
-                </h4>
-              </div>
-            </div>
+          <!-- Card 3: Klip Pengikat Fixing Strap -->
+          <div class="bg-white rounded-2xl p-4 shadow-xs border border-slate-200/80 overflow-hidden">
+            <img
+              src="/assets/roofing-walling/atap/ecoclip-showcase-pengikat-kuat.png"
+              alt="Ecoclip Klip Pengikat Fixing Strap"
+              class="w-full h-auto object-contain"
+              loading="lazy"
+            />
           </div>
         </div>
       </div>
     </div>
   </section>
 </template>
-

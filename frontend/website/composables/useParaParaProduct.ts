@@ -278,7 +278,7 @@ export const useParaParaProduct = () => {
       ? 'Beautifying rooms and buildings with a lightweight steel blade system that presents a modern look and flexibility for various design needs. Suitable for ceiling, facade, carport, and semi-outdoor applications.'
       : 'Mempercantik ruang dan bangunan dengan sistem bilah berbahan baja ringan yang menghadirkan tampilan modern serta fleksibel untuk berbagai kebutuhan desain. Cocok diaplikasikan pada plafon, fasad, carport, maupun area semi outdoor.',
     heroBgImage: '/images/products/para-para/Group-48096894-2-Medium.png',
-    sideImage: '/images/products/para-para/Group-48096597-2.png',
+    sideImage: '/images/products/para-para/para-para-standing-clean.png',
     technicalBannerBg: '/images/products/para-para/Group-48096602-1-scaled.jpg',
     technicalBannerText: isEn.value
       ? 'Easier and faster installation with clip-lock system without visible screws.'

@@ -40,9 +40,9 @@ export interface EcoclipAccessoryItem {
 
 export interface EcoclipShowcaseItem {
   id: string
-  badge: string
+  badge?: string
   title: string
-  description: string
+  description?: string
   image: string
   imageAlt: string
 }
@@ -83,11 +83,12 @@ export const useEcoclipProduct = () => {
     subCategoryUrl: '/produk-roofing-wailling-atap',
     heroBgImage: '/assets/roofing-walling/atap/hero/hero-ecolip.png',
     sideImage: '/assets/roofing-walling/atap/ecoclip.png',
+    showcaseImage: '/assets/roofing-walling/atap/detil-produk-ecoclip.webp',
     introBadge: 'KENCANA Boltless Roofing Series',
     introHeading: 'Solusi Atap & Cladding Boltless Modern Bebas Sekrup Luar',
     introDescription:
       'Menghadirkan sistem atap dan cladding modern dengan tampilan estetik tanpa sekrup terbuka. Sistem pengikatan tersembunyi memberikan pemasangan yang lebih rapi, kuat, dan tahan terhadap berbagai kondisi cuaca.',
-    technicalBannerBg: '/assets/roofing-walling/atap/hero/hero-ecolip.png',
+    technicalBannerBg: '/assets/roofing-walling/atap/banner-ecoclip.jpg',
     technicalBannerText:
       'Atap yang dirancang dengan sistem overlapping yang presisi, dimana lembaran atap tidak mengalami pelubangan (Boltless)',
     technicalDrawingImage: '/assets/roofing-walling/atap/Detail-Produk-Ecoclip-1.png',
@@ -116,25 +117,25 @@ export const useEcoclipProduct = () => {
     { label: 'Panjang', value: 'Sesuai pesanan, di atas 14 m bisa ROS' },
   ]
 
-  // Intro Showcase Items (Pure HTML Code, matching Excel)
+  // Intro Showcase Items (matching live site graphics & structure)
   const showcaseItems: EcoclipShowcaseItem[] = [
     {
-      id: 'boltless-overlapping',
+      id: 'tampungan-luas',
       title: 'Tampungan area atap lebih luas',
-      image: '/assets/roofing-walling/atap/Detail-Produk-Ecoclip-1.png',
+      image: '/assets/roofing-walling/atap/ecoclip-showcase-tampungan-luas.png',
       imageAlt: 'Tampungan area atap lebih luas Ecoclip'
     },
     {
-      id: 'fixing-strap-wind',
+      id: 'sambungan-rapat',
       title: 'Sambungan rapat antibocor',
-      image: '/assets/roofing-walling/atap/ecoclip.png',
+      image: '/assets/roofing-walling/atap/ecoclip-showcase-sambungan-rapat.png',
       imageAlt: 'Sambungan rapat antibocor Ecoclip'
     },
     {
-      id: 'low-slope-efficiency',
-      title: 'Pengikat kuat',
-      image: '/assets/roofing-walling/atap/ecoclip-fixing-strap-clean.png',
-      imageAlt: 'Pengikat kuat Ecoclip'
+      id: 'pengikat-kuat',
+      title: 'Pengikat kuat dan ketahanan tinggi',
+      image: '/assets/roofing-walling/atap/ecoclip-showcase-pengikat-kuat.png',
+      imageAlt: 'Pengikat kuat dan ketahanan tinggi Ecoclip'
     }
   ]
 
@@ -243,19 +244,6 @@ export const useEcoclipProduct = () => {
         { label: 'Aplikasi', value: 'Pengikatan klip strap ke gording' }
       ]
     },
-    {
-      name: 'Nok Standar C-Ridge & Flashing Zinium',
-      subtitle: 'Bubungan & Flashing Tepi Zinium',
-      image: '/assets/roofing-walling/atap/Group-48096589.png',
-      badge: 'Zinium Steel Ridge',
-      description:
-        'Penutup nok bubungan puncak dan penutup sudut tepi dinding yang presisi serta menjamin kerapatan terhadap tempias hujan angin badai.',
-      specs: [
-        { label: 'Bahan', value: 'Baja Lapis Zinium SNI 4096:2007' },
-        { label: 'Profil', value: 'C-Ridge / Flashing Sudut Tepi' },
-        { label: 'Panjang', value: 'Custom Sesuai Kebutuhan Proyek' }
-      ]
-    }
   ]
 
   const installationSteps = [

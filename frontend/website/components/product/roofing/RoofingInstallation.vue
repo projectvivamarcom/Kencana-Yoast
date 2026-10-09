@@ -18,9 +18,9 @@ const props = defineProps<{
 const isPlaying = ref(false)
 
 const videoId = computed(() => {
-  const url = props.videoUrl || 'https://www.youtube-nocookie.com/embed/N5GcDnf1gok'
+  const url = props.videoUrl || 'https://youtu.be/62fx3A0DuEo?si=oWf5iyaGFTpLfYe7'
   const match = url.match(/(?:embed\/|v=|youtu\.be\/)([a-zA-Z0-9_-]+)/)
-  return match ? match[1] : 'N5GcDnf1gok'
+  return match ? match[1] : '62fx3A0DuEo'
 })
 
 const thumbnailSrc = computed(

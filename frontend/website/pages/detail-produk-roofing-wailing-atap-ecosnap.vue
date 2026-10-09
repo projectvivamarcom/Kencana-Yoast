@@ -118,12 +118,6 @@ useHead({
       />
       </div>
 
-      <!-- Tipe: Ecosnap 445 in Pure HTML Cards -->
-      <RoofingTypes
-        :product-title="productData.title"
-        :types="typesList"
-      />
-
       <!-- Aksesoris & Penunjang: Pure HTML Cards with Clean Cropped Photos (Replacing image text) -->
       <RoofingAccessories
         :accessories="accessories"

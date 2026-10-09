@@ -65,7 +65,7 @@ export function useGreenhouseProduct() {
       category: isEn ? 'Greenhouse Frames' : 'Kerangka Green House',
       parentCategory: isEn ? 'Structural' : 'Struktural',
       heroBgImage: '/assets/greenhouse/greenhouse-hero-clean.jpg',
-      sideImage: '/assets/greenhouse/Group-48096603-1-scaled.png',
+      sideImage: '/assets/greenhouse/spring-clip-standing-clean.png',
       introBadge: isEn ? 'KENCANA Greenhouse Frame Series' : 'KENCANA Kerangka Green House Series',
       introHeading: isEn
         ? 'Spring Clip UV Plastic & Greenhouse Shading Net Fastener'

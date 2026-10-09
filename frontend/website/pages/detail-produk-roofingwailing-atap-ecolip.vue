@@ -82,6 +82,7 @@ useHead({
       :heading="productData.introHeading"
       :description="productData.introDescription"
       :side-image="productData.sideImage"
+      :showcase-image="productData.showcaseImage"
       :showcase-items="showcaseItems"
     />
 

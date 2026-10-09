@@ -74,13 +74,15 @@ const showVariantDrawing = (drawingUrl: string) => {
     <section class="w-full bg-white pt-10 sm:pt-14 pb-12 sm:pb-16 overflow-hidden">
       <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-12 text-center space-y-8 sm:space-y-10">
         <!-- Render of Pipa Hollow Profile -->
-        <div class="w-full flex justify-center items-center py-2">
-          <img
-            :src="productData.horizontalProductImage"
-            alt="Pipa Hollow Galvanis KENCANA"
-            class="w-full max-w-xl h-auto object-contain transition-transform duration-500 hover:scale-[1.02]"
-            loading="eager"
-          />
+        <div class="w-full flex justify-center items-center mb-8 sm:mb-10">
+          <div class="w-full max-w-4xl h-[260px] sm:h-[320px] md:h-[360px] lg:h-[400px] flex items-center justify-center">
+            <img
+              :src="productData.horizontalProductImage"
+              alt="Pipa Hollow Galvanis KENCANA"
+              class="max-w-full max-h-full w-auto h-auto object-contain transition-transform duration-500 hover:scale-105"
+              loading="lazy"
+            />
+          </div>
         </div>
 
         <!-- Centered Badge, Title & Description -->
