@@ -51,6 +51,26 @@ const isDesktopDropdownOpen = computed(() => {
 
 const { user, isLoggedIn, openAuthModal, openHistoryDrawer, logout } = useMemberAuth()
 
+const userInitial = computed(() => {
+  if (user.value?.name && user.value.name.trim().length > 0) {
+    return user.value.name.trim().charAt(0).toUpperCase()
+  }
+  if (user.value?.username && user.value.username.trim().length > 0) {
+    return user.value.username.trim().charAt(0).toUpperCase()
+  }
+  return 'M'
+})
+
+const userFirstName = computed(() => {
+  if (user.value?.name && user.value.name.trim().length > 0) {
+    return user.value.name.trim().split(' ')[0]
+  }
+  if (user.value?.username && user.value.username.trim().length > 0) {
+    return user.value.username.trim()
+  }
+  return 'Member'
+})
+
 const handleScroll = () => {
   if (typeof window === 'undefined') return
   const currentScrollY = Math.max(0, window.scrollY || window.pageYOffset)
@@ -425,17 +445,50 @@ const searchResults = computed(() => {
               <CircleUser class="w-5 h-5 sm:w-[22px] sm:h-[22px]" />
             </button>
 
-            <!-- Logged In: Member Profile Avatar & Dropdown -->
+            <!-- Logged In: Member Profile Capsule Pill & Dropdown -->
             <button 
               v-else
               type="button"
               @click="isUserMenuOpen = !isUserMenuOpen"
-              class="p-2 rounded-full transition-colors duration-300 cursor-pointer relative"
-              :class="isTransparent ? 'text-white hover:text-[#E3000F] hover:bg-white/10' : 'text-slate-800 hover:text-[#E3000F] hover:bg-slate-100'"
+              class="group relative inline-flex items-center gap-2 pl-1 pr-1 sm:pr-2.5 py-1 rounded-full transition-all duration-300 cursor-pointer select-none focus:outline-none"
+              :class="[
+                isTransparent 
+                  ? 'bg-white/10 hover:bg-white/20 text-white backdrop-blur-md border border-white/20 shadow-sm' 
+                  : 'bg-slate-100 hover:bg-slate-200/90 text-slate-800 border border-slate-200/70 shadow-sm',
+                isUserMenuOpen 
+                  ? (isTransparent ? 'ring-2 ring-white/40 bg-white/25' : 'ring-2 ring-[#E3000F]/20 bg-slate-200/90 border-[#E3000F]/30') 
+                  : ''
+              ]"
               :aria-label="t('nav.account_member_aria')"
             >
-              <CircleUser class="w-5 h-5 sm:w-[22px] sm:h-[22px] text-red-600" />
-              <span class="absolute top-1.5 right-1.5 w-2 h-2 bg-emerald-500 rounded-full ring-2 ring-white"></span>
+              <!-- Avatar Circle with Initial -->
+              <div class="relative shrink-0">
+                <div 
+                  class="w-7 h-7 sm:w-[29px] sm:h-[29px] rounded-full bg-gradient-to-br from-[#E3000F] to-[#B8000C] text-white font-black flex items-center justify-center text-xs shadow-sm ring-1.5 transition-transform duration-200 group-hover:scale-105"
+                  :class="isTransparent ? 'ring-white/80' : 'ring-white'"
+                >
+                  {{ userInitial }}
+                </div>
+                <!-- Online Status Dot -->
+                <span class="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 bg-emerald-500 rounded-full ring-2 ring-white"></span>
+              </div>
+
+              <!-- Member Name (First Name) -->
+              <span 
+                class="hidden sm:inline-block text-xs sm:text-[13px] font-bold tracking-tight truncate max-w-[85px] md:max-w-[110px] transition-colors"
+                :class="isTransparent ? 'text-white' : 'text-slate-800 group-hover:text-[#E3000F]'"
+              >
+                {{ userFirstName }}
+              </span>
+
+              <!-- Chevron Down Caret -->
+              <ChevronDown 
+                class="hidden sm:inline-block w-3.5 h-3.5 transition-transform duration-300 shrink-0"
+                :class="[
+                  isUserMenuOpen ? 'rotate-180' : '',
+                  isTransparent ? 'text-white/70 group-hover:text-white' : 'text-slate-400 group-hover:text-[#E3000F]'
+                ]"
+              />
             </button>
 
             <!-- Dropdown Menu -->
@@ -445,10 +498,15 @@ const searchResults = computed(() => {
               @mouseleave="isUserMenuOpen = false"
             >
               <!-- User Info Header -->
-              <div class="px-4 py-2.5 bg-slate-50/70">
-                <p class="text-xs font-bold text-slate-900 truncate">{{ user?.name }}</p>
-                <p class="text-[11px] text-slate-500 truncate">{{ user?.email }}</p>
-                <p v-if="user?.phone" class="text-[10px] text-red-600 font-semibold">{{ user?.phone }}</p>
+              <div class="px-4 py-3 bg-slate-50/80 flex items-center gap-3">
+                <div class="w-9 h-9 rounded-full bg-[#E3000F] text-white font-bold flex items-center justify-center text-sm shadow-sm shrink-0">
+                  {{ userInitial }}
+                </div>
+                <div class="flex-1 min-w-0">
+                  <p class="text-xs font-bold text-slate-900 truncate">{{ user?.name || user?.username }}</p>
+                  <p class="text-[11px] text-slate-500 truncate">{{ user?.email }}</p>
+                  <p v-if="user?.phone" class="text-[10px] text-[#E3000F] font-semibold truncate">{{ user?.phone }}</p>
+                </div>
               </div>
 
               <!-- Menu Links -->
@@ -622,11 +680,11 @@ const searchResults = computed(() => {
       <div class="p-4 rounded-2xl bg-slate-50 border border-slate-100 mb-2">
         <div v-if="isLoggedIn" class="space-y-3">
           <div class="flex items-center gap-3">
-            <div class="w-10 h-10 rounded-full bg-red-600 text-white font-bold flex items-center justify-center text-sm shadow-md">
-              {{ user?.name ? user.name.charAt(0).toUpperCase() : 'M' }}
+            <div class="w-10 h-10 rounded-full bg-[#E3000F] text-white font-bold flex items-center justify-center text-sm shadow-md shrink-0">
+              {{ userInitial }}
             </div>
             <div class="flex-1 min-w-0">
-              <p class="text-xs font-bold text-slate-900 truncate">{{ user?.name }}</p>
+              <p class="text-xs font-bold text-slate-900 truncate">{{ user?.name || user?.username }}</p>
               <p class="text-[11px] text-slate-500 truncate">{{ user?.email }}</p>
             </div>
           </div>

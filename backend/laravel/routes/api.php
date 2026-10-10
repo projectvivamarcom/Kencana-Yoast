@@ -291,6 +291,8 @@ Route::prefix('v1')->group(function () {
         // Public member routes
         Route::post('/register', [\App\Http\Controllers\Api\MemberAuthController::class, 'register']);
         Route::post('/login', [\App\Http\Controllers\Api\MemberAuthController::class, 'login']);
+        Route::post('/forgot-password', [\App\Http\Controllers\Api\MemberAuthController::class, 'forgotPassword']);
+        Route::post('/reset-password', [\App\Http\Controllers\Api\MemberAuthController::class, 'resetPassword']);
 
         // Authenticated member routes
         Route::middleware('auth:sanctum')->group(function () {

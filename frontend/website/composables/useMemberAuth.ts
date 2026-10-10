@@ -49,7 +49,7 @@ const isInitialized = ref(false)
 
 // Auth Modal state
 const isAuthModalOpen = ref(false)
-const authModalMode = ref<'login' | 'register'>('login')
+const authModalMode = ref<'login' | 'register' | 'forgot-password'>('login')
 const authModalTitle = ref('Masuk ke Akun KENCANA')
 const authModalSubtitle = ref('')
 const authSuccessCallback = ref<((user: MemberUser) => void) | null>(null)
@@ -80,13 +80,17 @@ export const useMemberAuth = () => {
    * Open the authentication modal with customized context
    */
   const openAuthModal = (options?: {
-    mode?: 'login' | 'register'
+    mode?: 'login' | 'register' | 'forgot-password'
     title?: string
     subtitle?: string
     onSuccess?: (user: MemberUser) => void
   }) => {
     authModalMode.value = options?.mode || 'login'
-    authModalTitle.value = options?.title || (options?.mode === 'register' ? 'Daftar Akun KENCANA' : 'Masuk ke Akun KENCANA')
+    authModalTitle.value = options?.title || (
+      options?.mode === 'register' 
+        ? 'Daftar Akun KENCANA' 
+        : (options?.mode === 'forgot-password' ? 'Lupa Kata Sandi' : 'Masuk ke Akun KENCANA')
+    )
     authModalSubtitle.value = options?.subtitle || ''
     authSuccessCallback.value = options?.onSuccess || null
     isAuthModalOpen.value = true
@@ -208,6 +212,55 @@ export const useMemberAuth = () => {
       localStorage.removeItem('kencana_member_user')
     }
     closeHistoryDrawer()
+  }
+
+  /**
+   * Request Password Reset link to email
+   */
+  const forgotPassword = async (emailInput: string) => {
+    try {
+      const res = await $fetch<{
+        status: string
+        message: string
+      }>(`${apiBase}/api/v1/member/forgot-password`, {
+        method: 'POST',
+        headers: {
+          'Accept': 'application/json',
+        },
+        body: { email: emailInput },
+      })
+      return { success: true, message: res.message }
+    } catch (err: any) {
+      const message = err.data?.message || err.message || 'Gagal mengirim email reset kata sandi.'
+      return { success: false, message }
+    }
+  }
+
+  /**
+   * Reset Password with token
+   */
+  const resetPassword = async (payload: {
+    email: string
+    token: string
+    password: string
+    password_confirmation: string
+  }) => {
+    try {
+      const res = await $fetch<{
+        status: string
+        message: string
+      }>(`${apiBase}/api/v1/member/reset-password`, {
+        method: 'POST',
+        headers: {
+          'Accept': 'application/json',
+        },
+        body: payload,
+      })
+      return { success: true, message: res.message }
+    } catch (err: any) {
+      const message = err.data?.message || err.message || 'Gagal mengatur ulang kata sandi.'
+      return { success: false, message, errors: err.data?.errors }
+    }
   }
 
   /**
@@ -481,6 +534,8 @@ export const useMemberAuth = () => {
     closeHistoryDrawer,
     login,
     register,
+    forgotPassword,
+    resetPassword,
     logout,
     fetchProfile,
     updateProfile,

@@ -3,12 +3,18 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Mail\PasswordResetMail;
 use App\Models\Role;
 use App\Models\User;
+use Carbon\Carbon;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Validator;
+use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 
 class MemberAuthController extends Controller
@@ -281,6 +287,139 @@ class MemberAuthController extends Controller
         return response()->json([
             'status' => 'success',
             'message' => 'Logout berhasil. Sesi telah diakhiri.',
+        ]);
+    }
+
+    /**
+     * Send password reset link to user's registered email.
+     */
+    public function forgotPassword(Request $request): JsonResponse
+    {
+        $validator = Validator::make($request->all(), [
+            'email' => ['required', 'string', 'email'],
+        ], [
+            'email.required' => 'Alamat email wajib diisi.',
+            'email.email' => 'Format email tidak valid.',
+        ]);
+
+        if ($validator->fails()) {
+            return response()->json([
+                'status' => 'error',
+                'message' => $validator->errors()->first(),
+                'errors' => $validator->errors(),
+            ], 422);
+        }
+
+        $email = strtolower(trim($request->input('email')));
+        $user = User::whereRaw('LOWER(email) = ?', [$email])->first();
+
+        if (!$user) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Alamat email tidak terdaftar di sistem KENCANA. Silakan periksa kembali email Anda.',
+            ], 404);
+        }
+
+        // Generate a cryptographically secure reset token
+        $plainToken = Str::random(64);
+
+        // Store hashed token in password_reset_tokens
+        DB::table('password_reset_tokens')->updateOrInsert(
+            ['email' => $user->email],
+            [
+                'token' => Hash::make($plainToken),
+                'created_at' => now(),
+            ]
+        );
+
+        // Build reset link pointing to Nuxt frontend
+        $frontendUrl = env('FRONTEND_URL', 'http://localhost:3000');
+        $resetUrl = rtrim($frontendUrl, '/') . '/reset-password?token=' . $plainToken . '&email=' . urlencode($user->email);
+
+        try {
+            Mail::to($user->email)->send(new PasswordResetMail($user->name, $resetUrl, 60));
+        } catch (\Throwable $e) {
+            Log::error('Failed to send password reset email: ' . $e->getMessage());
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Terjadi kendala saat mengirim email. Silakan coba beberapa saat lagi atau hubungi layanan pelanggan KENCANA.',
+            ], 500);
+        }
+
+        return response()->json([
+            'status' => 'success',
+            'message' => 'Tautan untuk mengatur ulang kata sandi telah dikirim ke ' . $user->email . '. Silakan periksa kotak masuk (inbox) atau folder spam Anda.',
+        ]);
+    }
+
+    /**
+     * Reset user password using token from email.
+     */
+    public function resetPassword(Request $request): JsonResponse
+    {
+        $validator = Validator::make($request->all(), [
+            'email' => ['required', 'string', 'email'],
+            'token' => ['required', 'string'],
+            'password' => ['required', 'string', 'min:6', 'confirmed'],
+        ], [
+            'email.required' => 'Email wajib diisi.',
+            'email.email' => 'Format email tidak valid.',
+            'token.required' => 'Token reset tidak valid atau tidak ditemukan.',
+            'password.required' => 'Kata sandi baru wajib diisi.',
+            'password.min' => 'Kata sandi baru minimal 6 karakter.',
+            'password.confirmed' => 'Konfirmasi kata sandi tidak cocok.',
+        ]);
+
+        if ($validator->fails()) {
+            return response()->json([
+                'status' => 'error',
+                'message' => $validator->errors()->first(),
+                'errors' => $validator->errors(),
+            ], 422);
+        }
+
+        $email = strtolower(trim($request->input('email')));
+        $token = $request->input('token');
+
+        $record = DB::table('password_reset_tokens')
+            ->whereRaw('LOWER(email) = ?', [$email])
+            ->first();
+
+        if (!$record || !Hash::check($token, $record->token)) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Tautan atau token reset kata sandi tidak valid atau telah kadaluarsa.',
+            ], 400);
+        }
+
+        // Check expiration (60 minutes)
+        if (Carbon::parse($record->created_at)->addMinutes(60)->isPast()) {
+            DB::table('password_reset_tokens')->where('email', $record->email)->delete();
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Tautan reset kata sandi telah kadaluarsa (lebih dari 60 menit). Silakan minta tautan baru.',
+            ], 400);
+        }
+
+        $user = User::whereRaw('LOWER(email) = ?', [$email])->first();
+
+        if (!$user) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Pengguna tidak ditemukan.',
+            ], 404);
+        }
+
+        // Update password with Laravel bcrypt
+        $user->password = Hash::make($request->input('password'));
+        $user->save();
+
+        // Delete used token
+        DB::table('password_reset_tokens')->where('email', $record->email)->delete();
+
+        return response()->json([
+            'status' => 'success',
+            'message' => 'Kata sandi akun Anda berhasil diubah! Silakan masuk dengan kata sandi baru Anda.',
         ]);
     }
 
