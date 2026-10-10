@@ -58,21 +58,30 @@ export const useKr5Product = () => {
   const showcaseItems: RoofingShowcaseItem[] = [
     {
       id: 'showcase-1',
-      title: 'Tampungan area atap efisien',
-      image: '/assets/roofing-walling/atap/kr5-card-tampungan-clean.webp',
-      imageAlt: 'Tampungan area atap efisien KR-5 750'
+      badge: 'Tampungan Luas',
+      title: 'Tampungan Area Atap Lebih Luas & Kokoh',
+      description:
+        'Profil 5 gelombang trapesium efisien yang memberikan keseimbangan optimal antara kapasitas tampung air dan kekuatan struktural.',
+      image: '/assets/roofing-walling/atap/kr5-card-tampungan-clean.png',
+      imageAlt: 'Atap KR-5 750 Kencana'
     },
     {
       id: 'showcase-2',
-      title: 'Sambungan rapat antibocor',
-      image: '/assets/roofing-walling/atap/kr5-card-sambungan-clean.webp',
-      imageAlt: 'Sambungan rapat antibocor KR-5 750'
+      badge: 'Sambungan Rapat',
+      title: 'Sambungan Rapat Anti-Bocor',
+      description:
+        'Pertautan overlap presisi tinggi menjamin perlindungan menyeluruh dari risiko kebocoran di segala kondisi cuaca.',
+      image: '/assets/roofing-walling/atap/kr5-card-sambungan-clean.png',
+      imageAlt: 'Sambungan Rapat KR-5 750 Kencana'
     },
     {
       id: 'showcase-3',
-      title: 'Daya alir optimal',
-      image: '/assets/roofing-walling/atap/kr5-card-dayaalir-clean.webp',
-      imageAlt: 'Daya alir optimal KR-5 750'
+      badge: 'Daya Alir',
+      title: 'Daya Alir Optimal Tanpa Genangan',
+      description:
+        'Desain profil lembah mengalirkan debit curah hujan deras secara cepat dan lancar menuju talang.',
+      image: '/assets/roofing-walling/atap/kr5-card-dayaalir-clean.png',
+      imageAlt: 'Daya Alir Optimal KR-5 750 Kencana'
     }
   ]
 

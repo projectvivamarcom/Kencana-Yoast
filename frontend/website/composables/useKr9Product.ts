@@ -58,21 +58,30 @@ export const useKr9Product = () => {
   const showcaseItems: RoofingShowcaseItem[] = [
     {
       id: 'showcase-1',
-      title: 'Tampungan area atap rapat',
-      image: '/assets/roofing-walling/atap/kr9-card-tampungan-clean.webp',
-      imageAlt: 'Tampungan area atap rapat KR-9 680'
+      badge: 'Bentang Lebar',
+      title: 'Ideal untuk Bangunan Bentang Lebar & Landai',
+      description:
+        'Konfigurasi 9 gelombang rapat presisi mendistribusikan beban merata untuk efisiensi rangka konstruksi.',
+      image: '/assets/roofing-walling/atap/kr9-card-tampungan-clean.png',
+      imageAlt: 'Atap KR-9 680 Kencana'
     },
     {
       id: 'showcase-2',
-      title: 'Sambungan rapat antibocor',
-      image: '/assets/roofing-walling/atap/kr9-card-sambungan-clean.webp',
-      imageAlt: 'Sambungan rapat antibocor KR-9 680'
+      badge: 'Proteksi Bocor',
+      title: 'Proteksi Anti Bocor Sambungan Samping',
+      description:
+        'Overlap presisi mencegah rembesan kapiler air hujan dan tempias angin badai tropis.',
+      image: '/assets/roofing-walling/atap/kr9-card-sambungan-clean.png',
+      imageAlt: 'Sambungan Overlapping KR-9 680 Kencana'
     },
     {
       id: 'showcase-3',
-      title: 'Daya alir optimal',
-      image: '/assets/roofing-walling/atap/kr9-card-dayaalir-clean.webp',
-      imageAlt: 'Daya alir optimal KR-9 680'
+      badge: 'Serbaguna',
+      title: 'Solusi Serbaguna Atap & Dinding Cladding',
+      description:
+        'Tampilan profil rapi simetris menjadikannya pilihan populer baik sebagai atap maupun dinding penutup industri.',
+      image: '/assets/roofing-walling/atap/kr9-card-dayaalir-clean.png',
+      imageAlt: 'Aplikasi KR-9 680 Kencana'
     }
   ]
 

@@ -71,16 +71,22 @@ withDefaults(
         <div v-if="showcaseItems.length >= 3" class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
           <!-- Featured Card: Left 7 cols -->
           <div class="lg:col-span-7 bg-white rounded-2xl sm:rounded-3xl p-6 sm:p-8 border border-slate-200/90 shadow-xs hover:shadow-md hover:border-slate-300 transition-all duration-300 flex flex-col justify-between group">
-            <div class="relative w-full h-[220px] sm:h-[260px] lg:h-[280px] flex items-center justify-center overflow-hidden mb-4 bg-transparent rounded-2xl p-4">
+            <div class="relative w-full flex-1 min-h-[200px] sm:min-h-[240px] lg:min-h-[260px] flex items-center justify-center overflow-hidden mb-4 bg-transparent rounded-2xl p-2 sm:p-4">
               <img
                 :src="showcaseItems[0].image"
                 :alt="showcaseItems[0].imageAlt || showcaseItems[0].title"
-                class="max-w-full max-h-full w-auto h-auto object-contain filter drop-shadow-[0_6px_16px_rgba(0,0,0,0.06)] group-hover:scale-105 transition-transform duration-500"
+                class="max-w-full max-h-full w-auto h-auto object-contain filter drop-shadow-[0_8px_20px_rgba(0,0,0,0.07)] group-hover:scale-105 transition-transform duration-500"
                 loading="lazy"
                 @error="(e: any) => { if (e?.target) e.target.style.display = 'none' }"
               />
             </div>
             <div class="pt-2">
+              <span
+                v-if="showcaseItems[0].badge"
+                class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold tracking-wide uppercase bg-red-50 text-red-600 mb-2 border border-red-100"
+              >
+                {{ showcaseItems[0].badge }}
+              </span>
               <h4 class="text-base sm:text-lg lg:text-xl font-extrabold text-slate-900 leading-snug group-hover:text-red-600 transition-colors">
                 {{ showcaseItems[0].title }}
               </h4>
@@ -94,16 +100,22 @@ withDefaults(
           <div class="lg:col-span-5 flex flex-col gap-6 justify-between">
             <!-- Card 2 -->
             <div class="bg-white rounded-2xl sm:rounded-3xl p-5 sm:p-6 border border-slate-200/90 shadow-xs hover:shadow-md hover:border-slate-300 transition-all duration-300 flex flex-col justify-between group flex-1">
-              <div class="relative w-full h-[120px] sm:h-[135px] lg:h-[140px] flex items-center justify-center overflow-hidden mb-3 bg-transparent rounded-xl p-3">
+              <div class="relative w-full h-[125px] sm:h-[135px] lg:h-[145px] flex items-center justify-center overflow-hidden mb-3 bg-transparent rounded-xl p-2 sm:p-3">
                 <img
                   :src="showcaseItems[1].image"
                   :alt="showcaseItems[1].imageAlt || showcaseItems[1].title"
-                  class="max-w-full max-h-full w-auto h-auto object-contain filter drop-shadow-[0_4px_12px_rgba(0,0,0,0.06)] group-hover:scale-105 transition-transform duration-500"
+                  class="max-w-full max-h-full w-auto h-auto object-contain filter drop-shadow-[0_6px_16px_rgba(0,0,0,0.06)] group-hover:scale-105 transition-transform duration-500"
                   loading="lazy"
                   @error="(e: any) => { if (e?.target) e.target.style.display = 'none' }"
                 />
               </div>
               <div class="pt-1">
+                <span
+                  v-if="showcaseItems[1].badge"
+                  class="inline-block px-2 py-0.5 rounded-full text-[10px] font-bold tracking-wide uppercase bg-red-50 text-red-600 mb-1.5 border border-red-100"
+                >
+                  {{ showcaseItems[1].badge }}
+                </span>
                 <h4 class="text-sm sm:text-base font-extrabold text-slate-900 leading-snug group-hover:text-red-600 transition-colors">
                   {{ showcaseItems[1].title }}
                 </h4>
@@ -115,16 +127,22 @@ withDefaults(
 
             <!-- Card 3 -->
             <div class="bg-white rounded-2xl sm:rounded-3xl p-5 sm:p-6 border border-slate-200/90 shadow-xs hover:shadow-md hover:border-slate-300 transition-all duration-300 flex flex-col justify-between group flex-1">
-              <div class="relative w-full h-[120px] sm:h-[135px] lg:h-[140px] flex items-center justify-center overflow-hidden mb-3 bg-transparent rounded-xl p-3">
+              <div class="relative w-full h-[125px] sm:h-[135px] lg:h-[145px] flex items-center justify-center overflow-hidden mb-3 bg-transparent rounded-xl p-2 sm:p-3">
                 <img
                   :src="showcaseItems[2].image"
                   :alt="showcaseItems[2].imageAlt || showcaseItems[2].title"
-                  class="max-w-full max-h-full w-auto h-auto object-contain filter drop-shadow-[0_4px_12px_rgba(0,0,0,0.06)] group-hover:scale-105 transition-transform duration-500"
+                  class="max-w-full max-h-full w-auto h-auto object-contain filter drop-shadow-[0_6px_16px_rgba(0,0,0,0.06)] group-hover:scale-105 transition-transform duration-500"
                   loading="lazy"
                   @error="(e: any) => { if (e?.target) e.target.style.display = 'none' }"
                 />
               </div>
               <div class="pt-1">
+                <span
+                  v-if="showcaseItems[2].badge"
+                  class="inline-block px-2 py-0.5 rounded-full text-[10px] font-bold tracking-wide uppercase bg-red-50 text-red-600 mb-1.5 border border-red-100"
+                >
+                  {{ showcaseItems[2].badge }}
+                </span>
                 <h4 class="text-sm sm:text-base font-extrabold text-slate-900 leading-snug group-hover:text-red-600 transition-colors">
                   {{ showcaseItems[2].title }}
                 </h4>
@@ -147,12 +165,18 @@ withDefaults(
               <img
                 :src="item.image"
                 :alt="item.imageAlt || item.title"
-                class="max-w-full max-h-full w-auto h-auto object-contain filter drop-shadow-[0_6px_16px_rgba(0,0,0,0.06)] group-hover:scale-105 transition-transform duration-500"
+                class="max-w-full max-h-full w-auto h-auto object-contain filter drop-shadow-[0_8px_20px_rgba(0,0,0,0.07)] group-hover:scale-105 transition-transform duration-500"
                 loading="lazy"
                 @error="(e: any) => { if (e?.target) e.target.style.display = 'none' }"
               />
             </div>
             <div class="pt-2">
+              <span
+                v-if="item.badge"
+                class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold tracking-wide uppercase bg-red-50 text-red-600 mb-2 border border-red-100"
+              >
+                {{ item.badge }}
+              </span>
               <h4 class="text-base sm:text-lg font-extrabold text-slate-900 leading-snug group-hover:text-red-600 transition-colors">
                 {{ item.title }}
               </h4>

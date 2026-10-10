@@ -58,20 +58,29 @@ export const useKr3Product = () => {
   const showcaseItems: RoofingShowcaseItem[] = [
     {
       id: 'showcase-1',
+      badge: 'Debit Ekstra',
       title: 'Kapasitas Debit Limpasan Air Ekstra Besar',
-      image: '/assets/roofing-walling/atap/kr3-card-tampungan-clean.webp',
+      description:
+        'Profil 3 gelombang tinggi kokoh dengan lembah tampungan luas, ideal untuk mengalirkan curah hujan deras pada bentangan atap luas.',
+      image: '/assets/roofing-walling/atap/kr3-card-tampungan-clean.png',
       imageAlt: 'Atap KR-3 760 Kencana'
     },
     {
       id: 'showcase-2',
+      badge: 'Overlap Rapat',
       title: 'Sambungan Overlap Rapat & Anti-Bocor',
-      image: '/assets/roofing-walling/atap/kr3-card-sambungan-clean.webp',
+      description:
+        'Sistem sambungan presisi dengan alur interlocking rapat mencegah tempias angin kencang dan rembesan air hujan.',
+      image: '/assets/roofing-walling/atap/kr3-card-sambungan-clean.png',
       imageAlt: 'Sistem Overlap KR-3 760 Kencana'
     },
     {
       id: 'showcase-3',
+      badge: 'Kekakuan Tinggi',
       title: 'Kekakuan Struktur & Momen Inersia Tinggi',
-      image: '/assets/roofing-walling/atap/kr3-card-dayaalir-clean.webp',
+      description:
+        'Ketahanan lentur superior yang memungkinkan jarak gording lebih lebar tanpa risiko melendut.',
+      image: '/assets/roofing-walling/atap/kr3-card-dayaalir-clean.png',
       imageAlt: 'Kekakuan Struktur KR-3 760 Kencana'
     }
   ]

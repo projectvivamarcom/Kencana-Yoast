@@ -58,20 +58,29 @@ export const useKr10Product = () => {
   const showcaseItems: RoofingShowcaseItem[] = [
     {
       id: 'showcase-1',
+      badge: 'Bentang Lebar',
       title: 'Ideal untuk Bangunan Bentang Lebar & Landai',
-      image: '/assets/roofing-walling/atap/kr10-card-tampungan-clean.webp',
+      description:
+        'Cakupan modul lebar 760 mm dengan profil kaku kokoh untuk bangunan pergudangan dan komersial.',
+      image: '/assets/roofing-walling/atap/kr10-card-tampungan-clean.png',
       imageAlt: 'Atap 10 Gelombang KR-10 760 Kencana'
     },
     {
       id: 'showcase-2',
+      badge: 'Proteksi Bocor',
       title: 'Proteksi Anti Bocor Sambungan Samping',
-      image: '/assets/roofing-walling/atap/kr10-card-sambungan-clean.webp',
+      description:
+        'Overlap presisi tinggi mengunci rapat untuk perlindungan maksimal dari kebocoran.',
+      image: '/assets/roofing-walling/atap/kr10-card-sambungan-clean.png',
       imageAlt: 'Sambungan Overlapping KR-10 760 Kencana'
     },
     {
       id: 'showcase-3',
+      badge: 'Serbaguna',
       title: 'Solusi Serbaguna Atap & Dinding Cladding',
-      image: '/assets/roofing-walling/atap/kr10-card-dayaalir-clean.webp',
+      description:
+        'Desain profil simetris modern yang multifungsi untuk aplikasi atap kanopi maupun dinding cladding.',
+      image: '/assets/roofing-walling/atap/kr10-card-dayaalir-clean.png',
       imageAlt: 'Aplikasi Dinding & Atap KR-10 760 Kencana'
     }
   ]
