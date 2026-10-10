@@ -71,7 +71,7 @@ const selectLocale = (code: Locale) => {
 
     <!-- Hairline Divider -->
     <span 
-      class="w-px h-3.5 transition-colors select-none"
+      class="w-px h-3.5 transition-colors duration-300 select-none"
       :class="isTransparent ? 'bg-white/20' : 'bg-slate-300/80'"
       aria-hidden="true"
     />
