@@ -55,7 +55,7 @@ useHead({
         ? 'Innovative ceiling solution with a corrugated profile creating a modern and elegant 3D visual effect from KENCANA.'
         : 'Solusi plafon inovatif dengan permukaan bergelombang yang menciptakan efek visual 3D yang modern dan elegan dari KENCANA.')
     },
-    { property: 'og:image', content: '/assets/img/ceil.png' },
+    { property: 'og:image', content: '/assets/img/homepage/heroceiling.jpeg' },
     { property: 'og:type', content: 'product' }
   ],
   script: [
@@ -74,7 +74,7 @@ useHead({
       :title="productData.title"
       :category="productData.category"
       :parent-category="productData.parentCategory"
-      :bg-image="productData.heroBgImage || '/assets/img/ceil.png'"
+      :bg-image="productData.heroBgImage || '/assets/img/homepage/heroceiling.jpeg'"
     />
 
     <!-- 2. Tagline, Description & High-Res Product Visual -->

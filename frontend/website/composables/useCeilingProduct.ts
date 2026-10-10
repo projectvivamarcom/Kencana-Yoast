@@ -219,7 +219,7 @@ export const useCeilingProduct = () => {
     title: 'Ceiling 3D',
     category: 'Ceiling',
     parentCategory: isEn.value ? 'Decorative' : 'Dekoratif',  
-    heroBgImage: '/assets/img/ceil.png',
+    heroBgImage: '/assets/img/homepage/heroceiling.jpeg',
     tagline: isEn.value
       ? 'Decorative Lightweight Steel Ceiling Innovation for Modern Architecture Aesthetics'
       : 'Inovasi Plafon Baja Ringan Dekoratif untuk Estetika Arsitektur Modern',

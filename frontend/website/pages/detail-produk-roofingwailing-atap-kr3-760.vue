@@ -89,6 +89,9 @@ useHead({
     <RoofingTechnicalBanner
       :banner-bg="productData.technicalBannerBg"
       :banner-text="productData.technicalBannerText"
+      bg-position="center right"
+      overlay-class="bg-gradient-to-r from-black/70 via-black/30 to-transparent"
+      min-height-class="min-h-[380px] sm:min-h-[440px] md:min-h-[500px] lg:min-h-[540px]"
       @open-technical-drawing="openTechnicalDrawing"
     />
 
