@@ -227,7 +227,7 @@ export const useEcospanProduct = () => {
     introHeading: 'Ecospan (750 & 1000)',
     introDescription:
       'Ecospan hadir sebagai solusi atap baja ringan untuk bangunan dengan bidang luas dan kemiringan landai. Profilnya dilengkapi alur pengaman untuk meningkatkan ketahanan terhadap kebocoran serta dapat dibentuk melengkung sesuai kebutuhan desain.',
-    sideImage: '',
+    sideImage: '/assets/img/ecospann.png',
     technicalBannerBg: '/assets/roofing-walling/atap/hero/hero-ecospan.png',
     technicalBannerText:
       'Alur pengaman anti bocor serta sistem pengunci overlapping yang presisi untuk perlindungan maksimal bangunan bentang luas.',
