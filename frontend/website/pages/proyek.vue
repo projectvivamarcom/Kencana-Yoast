@@ -245,14 +245,14 @@ onUnmounted(() => {
 
   <!-- ========== FAN / KIPAS BOTTOM SHAPE ========== -->
   <svg
-    class="absolute bottom-[-1px] left-0 w-full h-[45px] sm:h-[65px] md:h-[80px] lg:h-[95px] xl:h-[105px] z-20 pointer-events-none"
+    class="absolute bottom-[-1px] left-0 w-full h-[45px] sm:h-[65px] md:h-[80px] lg:h-[95px] xl:h-[105px] z-20 pointer-events-none overflow-visible"
     viewBox="0 0 1440 150"
     preserveAspectRatio="none"
     aria-hidden="true"
   >
-    <path class="fan-blade fan-blade-1" d="M0,0 Q480,95 720,150 Q960,95 1440,0 V150 H0 Z" fill="#ffffff" fill-opacity="0.35" />
-    <path class="fan-blade fan-blade-2" d="M0,35 Q480,110 720,150 Q960,110 1440,35 V150 H0 Z" fill="#e9e9e9" fill-opacity="0.9" />
-    <path d="M0,70 Q480,125 720,150 Q960,125 1440,70 V150 H0 Z" fill="#ffffff" />
+    <path class="fan-blade fan-blade-1" d="M-120,-15 Q480,95 720,150 Q960,95 1560,-15 V160 H-120 Z" fill="#ffffff" fill-opacity="0.35" />
+    <path class="fan-blade fan-blade-2" d="M-120,20 Q480,110 720,150 Q960,110 1560,20 V160 H-120 Z" fill="#e9e9e9" fill-opacity="0.9" />
+    <path d="M-120,55 Q480,125 720,150 Q960,125 1560,55 V160 H-120 Z" fill="#ffffff" />
   </svg>
 </section>
 

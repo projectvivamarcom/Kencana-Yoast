@@ -23,63 +23,8 @@ export function useHeroScroll(targetIdOrSelector?: string) {
     }
   }
 
-  const handleWheel = (e: WheelEvent) => {
-    if (typeof window === 'undefined') return
-    // Scroll down saat sedang di hero (paling atas layar)
-    if (window.scrollY < 60 && e.deltaY > 15) {
-      if (isScrolling) return
-      e.preventDefault()
-      isScrolling = true
-      scrollToNextSection()
-      setTimeout(() => {
-        isScrolling = false
-      }, 850)
-    }
-    // Scroll up saat sedang di bagian atas section berikutnya (kembali ke hero)
-    else if (window.scrollY > 0 && window.scrollY < window.innerHeight * 0.75 && e.deltaY < -15) {
-      if (isScrolling) return
-      e.preventDefault()
-      isScrolling = true
-      window.scrollTo({ top: 0, behavior: 'smooth' })
-      setTimeout(() => {
-        isScrolling = false
-      }, 850)
-    }
-  }
-
-  let touchStartY = 0
-  const handleTouchStart = (e: TouchEvent) => {
-    touchStartY = e.touches[0].clientY
-  }
-
-  const handleTouchEnd = (e: TouchEvent) => {
-    if (typeof window === 'undefined') return
-    const touchEndY = e.changedTouches[0].clientY
-    const diffY = touchStartY - touchEndY
-    // Swipe up (scroll down) saat berada di hero
-    if (window.scrollY < 40 && diffY > 50) {
-      if (isScrolling) return
-      isScrolling = true
-      scrollToNextSection()
-      setTimeout(() => {
-        isScrolling = false
-      }, 850)
-    }
-  }
-
-  onMounted(() => {
-    window.addEventListener('wheel', handleWheel, { passive: false })
-    window.addEventListener('touchstart', handleTouchStart, { passive: true })
-    window.addEventListener('touchend', handleTouchEnd, { passive: true })
-  })
-
-  onUnmounted(() => {
-    if (typeof window !== 'undefined') {
-      window.removeEventListener('wheel', handleWheel)
-      window.removeEventListener('touchstart', handleTouchStart)
-      window.removeEventListener('touchend', handleTouchEnd)
-    }
-  })
+  // Event listener wheel dan touch dihilangkan untuk menghentikan pembajakan scroll (scroll hijacking)
+  // yang menyebabkan halaman loncat-loncat sendiri dan macet saat digulir.
 
   return {
     scrollToNextSection

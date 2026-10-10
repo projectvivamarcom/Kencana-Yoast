@@ -11,6 +11,8 @@ definePageMeta({
   alias: ['/perusahaan']
 })
 
+const isVideoLoaded = ref(false)
+
 useHead({
   title: computed(() => locale.value === 'en'
     ? 'Company Profile | PT Kencana Maju Bersama - Lightweight Steel Expert'
@@ -27,6 +29,9 @@ useHead({
     { property: 'og:title', content: computed(() => locale.value === 'en' ? 'Company Profile | PT Kencana Maju Bersama' : 'Profil Perusahaan | PT Kencana Maju Bersama') },
     { property: 'og:description', content: computed(() => locale.value === 'en' ? 'Trusted lightweight steel distributor in Indonesia with an extensive branch network.' : 'Distributor bahan bangunan baja ringan terpercaya di Indonesia dengan jaringan cabang luas.') },
     { property: 'og:image', content: '/assets/img/Group-48096996.png' }
+  ],
+  link: [
+    { rel: 'preload', as: 'image', href: '/assets/img/visi.webp' }
   ],
   script: [
     {
@@ -217,13 +222,14 @@ const keunggulanPillars = computed(() => [
 .fan-blade {
   transform-box: fill-box;
   transform-origin: 50% 100%;   /* poros di titik V bawah tengah */
-  animation: fan-wave 4s ease-in-out infinite;
+  animation: fan-wave 4.5s ease-in-out infinite;
+  will-change: transform;
 }
-.fan-blade-2 { animation-delay: .25s; }
+.fan-blade-2 { animation-delay: .3s; }
 
 @keyframes fan-wave {
   0%, 100% { transform: scaleY(1) skewX(0deg); }
-  50%      { transform: scaleY(1.12) skewX(-1.5deg); }
+  50%      { transform: scaleY(1.08) skewX(-1.2deg); }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -258,22 +264,22 @@ const keunggulanPillars = computed(() => [
   </div>
 
   <svg
-    class="absolute bottom-[-1px] left-0 w-full h-[60px] sm:h-[80px] lg:h-[110px] z-20 pointer-events-none"
+    class="absolute bottom-[-1px] left-0 w-full h-[60px] sm:h-[80px] lg:h-[110px] z-20 pointer-events-none overflow-visible"
     viewBox="0 0 1440 150"
     preserveAspectRatio="none"
     aria-hidden="true"
   >
-    <!-- Bilah 1: paling belakang, abu-abu transparan -->
+    <!-- Bilah 1: paling belakang, abu-abu transparan (melebar melampaui tepi agar tidak kepotong) -->
     <path class="fan-blade fan-blade-1"
-      d="M0,0 Q480,95 720,150 Q960,95 1440,0 V150 H0 Z"
+      d="M-120,-15 Q480,95 720,150 Q960,95 1560,-15 V160 H-120 Z"
       fill="#ffffff" fill-opacity="0.35" />
     <!-- Bilah 2: abu-abu muda -->
     <path class="fan-blade fan-blade-2"
-      d="M0,35 Q480,110 720,150 Q960,110 1440,35 V150 H0 Z"
+      d="M-120,20 Q480,110 720,150 Q960,110 1560,20 V160 H-120 Z"
       fill="#e9e9e9" fill-opacity="0.9" />
     <!-- Bilah 3: putih (menyatu dengan section berikutnya) -->
     <path
-      d="M0,70 Q480,125 720,150 Q960,125 1440,70 V150 H0 Z"
+      d="M-120,55 Q480,125 720,150 Q960,125 1560,55 V160 H-120 Z"
       fill="#ffffff" />
   </svg>
 </section>
@@ -326,18 +332,42 @@ const keunggulanPillars = computed(() => [
         </div>
       </div>
 
-      <!-- Video Player Embed -->
+      <!-- Video Player Embed (Lite Facade untuk performa scroll maksimal) -->
       <div class="md:col-span-12 lg:col-span-4 w-full">
-        <div class="relative w-full overflow-hidden rounded-2xl shadow-2xl border-2 border-black/10 bg-slate-900 aspect-video max-w-full">
+        <div class="relative w-full overflow-hidden rounded-2xl shadow-2xl border-2 border-black/10 bg-slate-900 aspect-video max-w-full group/video">
           <iframe
-            src="https://www.youtube.com/embed/DxtZaGCl2yY"
+            v-if="isVideoLoaded"
+            src="https://www.youtube.com/embed/DxtZaGCl2yY?autoplay=1"
             title="KENCANA Ahlinya Baja Ringan, TIDAK TIPU-TIPU!"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
             referrerpolicy="strict-origin-when-cross-origin"
             allowfullscreen
-            loading="lazy"
             class="absolute inset-0 w-full h-full border-0"
           ></iframe>
+          <div
+            v-else
+            @click="isVideoLoaded = true"
+            class="absolute inset-0 w-full h-full cursor-pointer flex items-center justify-center bg-black/40 group-hover/video:bg-black/20 transition-colors"
+          >
+            <img
+              src="https://i.ytimg.com/vi/DxtZaGCl2yY/hqdefault.jpg"
+              alt="Video KENCANA Ahlinya Baja Ringan"
+              class="absolute inset-0 w-full h-full object-cover"
+              loading="eager"
+              decoding="async"
+            />
+            <div class="absolute inset-0 bg-black/25 group-hover/video:bg-black/10 transition-colors"></div>
+            <!-- Play Button Red -->
+            <button
+              type="button"
+              aria-label="Putar Video YouTube"
+              class="relative z-10 w-14 h-14 sm:w-16 sm:h-16 bg-[#E3000F] hover:bg-red-700 text-white rounded-full flex items-center justify-center shadow-2xl transition-transform duration-200 group-hover/video:scale-110 active:scale-95"
+            >
+              <svg class="w-6 h-6 sm:w-7 sm:h-7 translate-x-0.5 fill-current" viewBox="0 0 24 24">
+                <path d="M8 5v14l11-7z"/>
+              </svg>
+            </button>
+          </div>
         </div>
       </div>
 
@@ -352,12 +382,13 @@ const keunggulanPillars = computed(() => [
     <div class="grid grid-cols-1 md:grid-cols-12 gap-5 sm:gap-6 md:gap-8 items-stretch">
 
       <!-- VISI: kartu foto, compact -->
-      <div class="md:col-span-5 relative rounded-2xl overflow-hidden shadow-lg group min-h-[240px] xs:min-h-[280px] sm:min-h-[320px] md:min-h-[340px] lg:min-h-[360px]">
+      <div class="md:col-span-5 relative rounded-2xl overflow-hidden shadow-lg group min-h-[240px] xs:min-h-[280px] sm:min-h-[320px] md:min-h-[340px] lg:min-h-[360px] bg-neutral-900">
         <img
-          src="/assets/img/visi.jpeg"
+          src="/assets/img/visi.webp"
           alt="Visi PT Kencana Maju Bersama"
           class="absolute inset-0 w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700"
-          loading="lazy"
+          loading="eager"
+          decoding="async"
         />
         <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-black/35"></div>
 

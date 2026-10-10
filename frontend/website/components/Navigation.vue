@@ -102,15 +102,26 @@ watch(() => route.fullPath, () => {
   }
 })
 
+let isScrollingFrame = false
+const onWindowScroll = () => {
+  if (!isScrollingFrame) {
+    isScrollingFrame = true
+    window.requestAnimationFrame(() => {
+      handleScroll()
+      isScrollingFrame = false
+    })
+  }
+}
+
 onMounted(() => {
   lastScrollY = typeof window !== 'undefined' ? Math.max(0, window.scrollY || 0) : 0
   handleScroll()
-  window.addEventListener('scroll', handleScroll, { passive: true })
+  window.addEventListener('scroll', onWindowScroll, { passive: true })
 })
 
 onUnmounted(() => {
   if (dropdownTimer) clearTimeout(dropdownTimer)
-  window.removeEventListener('scroll', handleScroll)
+  window.removeEventListener('scroll', onWindowScroll)
 })
 
 const toggleDropdown = (name: string) => {
@@ -252,31 +263,45 @@ const searchResults = computed(() => {
 
 <template>
   <header 
-    class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 ease-in-out font-sans"
+    class="fixed top-0 left-0 right-0 z-50 font-sans transition-transform duration-300 ease-in-out transform-gpu will-change-transform"
     :class="[
-      isNavbarVisible ? 'translate-y-0' : '-translate-y-full shadow-none pointer-events-none',
-      isTransparent 
-        ? 'bg-gradient-to-b from-black/80 via-black/40 to-transparent text-white' 
-        : 'bg-white/95 backdrop-blur-md shadow-md text-slate-900 border-b border-slate-100'
+      isNavbarVisible ? 'translate-y-0' : '-translate-y-full pointer-events-none'
     ]"
   >
-    <div class="w-full max-w-[1240px] xl:max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex items-center justify-between h-16 lg:h-[72px] transition-all duration-300">
-        <!-- Brand Logo (White Logo when at top, Red Logo when scrolled) -->
-        <NuxtLink to="/" class="flex items-center transition-transform hover:opacity-95 shrink-0">
-          <img 
-            v-if="isTransparent"
-            src="/assets/img/Logo-Kencana-Ahlinya-Baja-Ringan-putih.webp" 
-            alt="Kencana Ahlinya Baja Ringan" 
-            class="h-7 sm:h-8 lg:h-9 w-auto max-w-[130px] sm:max-w-[145px] lg:max-w-[155px] object-contain transition-all duration-300"
-          />
-          <img 
-            v-else
-            src="/assets/img/Logo-Kencana-Ahlinya-Baja-Ringan.webp" 
-            alt="Kencana Ahlinya Baja Ringan" 
-            class="h-7 sm:h-8 lg:h-9 w-auto max-w-[130px] sm:max-w-[145px] lg:max-w-[155px] object-contain transition-all duration-300"
-          />
-        </NuxtLink>
+    <!-- Navbar Bar Surface (Header Backgrounds & Unified Bottom Border) -->
+    <div class="relative w-full">
+      <!-- 1. Top Hero Transparent Dark Gradient (Fades out when scrolled) -->
+      <div 
+        class="absolute inset-0 pointer-events-none transition-opacity duration-300 ease-in-out bg-gradient-to-b from-black/80 via-black/40 to-transparent"
+        :class="isTransparent ? 'opacity-100' : 'opacity-0'"
+        aria-hidden="true"
+      />
+
+      <!-- 2. Scrolled Solid White Surface with Unified Bottom Border & Shadow (Fades in when scrolled) -->
+      <div 
+        class="absolute inset-0 pointer-events-none transition-opacity duration-300 ease-in-out bg-white/95 backdrop-blur-md border-b border-slate-100 shadow-xs"
+        :class="!isTransparent ? 'opacity-100' : 'opacity-0'"
+        aria-hidden="true"
+      />
+
+      <!-- 3. Header Interactive Content -->
+      <div class="relative z-10 w-full max-w-[1240px] xl:max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between h-16 lg:h-[72px]">
+          <!-- Brand Logo (Smooth Crossfade without pop/delay) -->
+          <NuxtLink to="/" class="relative flex items-center transition-transform hover:opacity-95 shrink-0 h-7 sm:h-8 lg:h-9 w-[130px] sm:w-[145px] lg:w-[155px]">
+            <img 
+              src="/assets/img/Logo-Kencana-Ahlinya-Baja-Ringan-putih.webp" 
+              alt="Kencana Ahlinya Baja Ringan" 
+              class="absolute inset-0 h-full w-auto max-w-[130px] sm:max-w-[145px] lg:max-w-[155px] object-contain transition-opacity duration-300 pointer-events-none"
+              :class="isTransparent ? 'opacity-100' : 'opacity-0'"
+            />
+            <img 
+              src="/assets/img/Logo-Kencana-Ahlinya-Baja-Ringan.webp" 
+              alt="Kencana Ahlinya Baja Ringan" 
+              class="absolute inset-0 h-full w-auto max-w-[130px] sm:max-w-[145px] lg:max-w-[155px] object-contain transition-opacity duration-300 pointer-events-none"
+              :class="!isTransparent ? 'opacity-100' : 'opacity-0'"
+            />
+          </NuxtLink>
 
         <!-- Desktop Menu Links -->
         <nav class="hidden lg:flex items-center space-x-3.5 xl:space-x-5 2xl:space-x-6 text-[13px] xl:text-[14px] font-medium tracking-normal h-full">
@@ -288,7 +313,7 @@ const searchResults = computed(() => {
           >
             <NuxtLink 
               to="/produk"
-              class="py-2 transition-colors cursor-pointer"
+              class="py-2 transition-colors duration-300 cursor-pointer"
               :class="[
                 activeDropdown === 'produk' || route.path.startsWith('/produk') || route.path.startsWith('/products')
                   ? 'text-[#E3000F] font-bold'
@@ -307,7 +332,7 @@ const searchResults = computed(() => {
           >
             <NuxtLink 
               to="/about"
-              class="py-2 transition-colors font-medium cursor-pointer"
+              class="py-2 transition-colors duration-300 font-medium cursor-pointer"
               :class="[
                 (activeDropdown === 'perusahaan' || route.path === '/about' || route.path.startsWith('/perusahaan'))
                   ? 'text-[#E3000F] font-bold'
@@ -321,7 +346,7 @@ const searchResults = computed(() => {
           <!-- Katalog Link (Internal Interactive Flipbook Reader) -->
           <NuxtLink 
             to="/katalog" 
-            class="py-2 transition-colors"
+            class="py-2 transition-colors duration-300"
             :class="isTransparent ? 'text-white hover:text-[#E3000F]' : 'text-slate-900 hover:text-[#E3000F]'"
             active-class="!text-[#E3000F] font-bold"
           >
@@ -331,7 +356,7 @@ const searchResults = computed(() => {
           <!-- Berita Link -->
           <NuxtLink 
             to="/articles" 
-            class="py-2 transition-colors"
+            class="py-2 transition-colors duration-300"
             :class="isTransparent ? 'text-white hover:text-[#E3000F]' : 'text-slate-900 hover:text-[#E3000F]'"
             active-class="!text-[#E3000F]"
           >
@@ -341,7 +366,7 @@ const searchResults = computed(() => {
           <!-- Proyek Link -->
           <NuxtLink 
             to="/proyek" 
-            class="py-2 transition-colors"
+            class="py-2 transition-colors duration-300"
             :class="isTransparent ? 'text-white hover:text-[#E3000F]' : 'text-slate-900 hover:text-[#E3000F]'"
             active-class="!text-[#E3000F]"
           >
@@ -351,7 +376,7 @@ const searchResults = computed(() => {
           <!-- Kalkulator Link -->
           <NuxtLink 
             to="/kalkulator-kencana" 
-            class="py-2 transition-colors"
+            class="py-2 transition-colors duration-300"
             :class="isTransparent ? 'text-white hover:text-[#E3000F]' : 'text-slate-900 hover:text-[#E3000F]'"
             active-class="!text-[#E3000F]"
           >
@@ -361,7 +386,7 @@ const searchResults = computed(() => {
           <!-- Karir Link -->
           <NuxtLink 
             to="/karir" 
-            class="py-2 transition-colors"
+            class="py-2 transition-colors duration-300"
             :class="isTransparent ? 'text-white hover:text-[#E3000F]' : 'text-slate-900 hover:text-[#E3000F]'"
             active-class="!text-[#E3000F]"
           >
@@ -378,7 +403,7 @@ const searchResults = computed(() => {
           <button 
             type="button"
             @click="isSearchOpen = true"
-            class="p-2 rounded-full transition-colors cursor-pointer"
+            class="p-2 rounded-full transition-colors duration-300 cursor-pointer"
             :class="isTransparent ? 'text-white hover:text-[#E3000F] hover:bg-white/10' : 'text-slate-800 hover:text-[#E3000F] hover:bg-slate-100'"
             :aria-label="t('nav.search_aria')"
           >
@@ -392,7 +417,7 @@ const searchResults = computed(() => {
               v-if="!isLoggedIn"
               type="button"
               @click="openAuthModal({ mode: 'login' })"
-              class="p-2 rounded-full transition-colors cursor-pointer"
+              class="p-2 rounded-full transition-colors duration-300 cursor-pointer"
               :class="isTransparent ? 'text-white hover:text-[#E3000F] hover:bg-white/10' : 'text-slate-800 hover:text-[#E3000F] hover:bg-slate-100'"
               :title="t('nav.account_guest_title')"
               :aria-label="t('nav.account_member_aria')"
@@ -405,7 +430,7 @@ const searchResults = computed(() => {
               v-else
               type="button"
               @click="isUserMenuOpen = !isUserMenuOpen"
-              class="p-2 rounded-full transition-colors cursor-pointer relative"
+              class="p-2 rounded-full transition-colors duration-300 cursor-pointer relative"
               :class="isTransparent ? 'text-white hover:text-[#E3000F] hover:bg-white/10' : 'text-slate-800 hover:text-[#E3000F] hover:bg-slate-100'"
               :aria-label="t('nav.account_member_aria')"
             >
@@ -472,7 +497,7 @@ const searchResults = computed(() => {
           <button 
             type="button"
             @click="isMobileMenuOpen = !isMobileMenuOpen"
-            class="p-2 lg:hidden focus:outline-none transition-colors"
+            class="p-2 lg:hidden focus:outline-none transition-colors duration-300"
             :class="isTransparent ? 'text-white hover:text-red-400' : 'text-slate-900 hover:text-kencana-red'"
             aria-label="Buka Menu"
           >
@@ -482,6 +507,7 @@ const searchResults = computed(() => {
         </div>
       </div>
     </div>
+  </div>
 
     <!-- Desktop Mega Menu Dropdown (Compact Bounded Panel) -->
     <transition
