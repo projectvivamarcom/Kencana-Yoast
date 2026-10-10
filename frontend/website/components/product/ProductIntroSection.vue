@@ -110,15 +110,6 @@ const resolvedShowcase = computed(() => {
       class="w-full bg-[#F8F9FA] border-y border-slate-200/70 py-10 sm:py-12 lg:py-14"
     >
       <div class="max-w-[1280px] w-full mx-auto px-4 sm:px-6 lg:px-12">
-        <!-- Section Header -->
-        <div class="text-center max-w-xl mx-auto mb-8 sm:mb-10">
-          <span class="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-slate-500 block mb-1">
-            {{ t('product_page.tech_anatomy') || (locale === 'en' ? 'Product Anatomy & Technology' : 'Teknologi & Anatomi Produk') }}
-          </span>
-          <h3 class="text-lg sm:text-xl md:text-2xl font-extrabold text-slate-900 tracking-tight">
-            {{ showcaseHeading || (locale === 'en' ? 'Structural & Design Advantages' : 'Keunggulan Struktur & Desain') }}
-          </h3>
-        </div>
 
         <!-- 3-Item Layout: Featured Large Card (Left: 7 cols) + 2 Stacked Cards (Right: 5 cols) -->
         <div v-if="resolvedShowcase.length >= 3" class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">

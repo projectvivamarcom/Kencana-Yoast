@@ -18,15 +18,6 @@ withDefaults(
 <template>
   <section class="w-full bg-[#F8F9FA] py-10 sm:py-14 lg:py-16 border-y border-slate-200/70">
     <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-12">
-      <!-- Section Header -->
-      <div class="text-center max-w-xl mx-auto mb-8 sm:mb-12">
-        <span class="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-slate-500 block mb-1">
-          Teknologi &amp; Anatomi Produk
-        </span>
-        <h3 class="text-lg sm:text-xl md:text-2xl font-extrabold text-slate-900 tracking-tight">
-          {{ showcaseHeading || `Keunggulan Struktur &amp; Desain ${heading || 'KENCANA'}` }}
-        </h3>
-      </div>
 
       <!-- 2-Column Grid: Featured Large Card (Left) + 2 Stacked Cards (Right) -->
       <div v-if="showcaseItems && showcaseItems.length >= 3" class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
