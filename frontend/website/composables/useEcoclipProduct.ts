@@ -122,18 +122,21 @@ export const useEcoclipProduct = () => {
     {
       id: 'tampungan-luas',
       title: 'Tampungan area atap lebih luas',
+      description: 'Profil gelombang tinggi memberikan kapasitas tampung dan aliran debit air hujan deras secara maksimal.',
       image: '/assets/roofing-walling/atap/ecoclip-showcase-tampungan-luas.png',
       imageAlt: 'Tampungan area atap lebih luas Ecoclip'
     },
     {
       id: 'sambungan-rapat',
       title: 'Sambungan rapat antibocor',
+      description: 'Sistem overlapping interlocking presisi tanpa lubang sekrup luar (boltless) untuk proteksi 100% bebas bocor.',
       image: '/assets/roofing-walling/atap/ecoclip-showcase-sambungan-rapat.png',
       imageAlt: 'Sambungan rapat antibocor Ecoclip'
     },
     {
       id: 'pengikat-kuat',
       title: 'Pengikat kuat dan ketahanan tinggi',
+      description: 'Sistem fixing strap baja High Tensile tersembunyi menjepit kokoh dan tahan terhadap hisapan angin kencang.',
       image: '/assets/roofing-walling/atap/ecoclip-showcase-pengikat-kuat.png',
       imageAlt: 'Pengikat kuat dan ketahanan tinggi Ecoclip'
     }

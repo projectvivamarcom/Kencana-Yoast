@@ -59,20 +59,23 @@ export const useEcosnapProduct = () => {
   const showcaseItems: RoofingShowcaseItem[] = [
     {
       id: 'showcase-1',
-      title: 'Profil Lembaran Ecosnap 445 mm',
-      image: '/assets/roofing-walling/atap/Group-48096625-1-scaled.png',
-      imageAlt: 'Profil Lembaran Atap Ecosnap 445 mm Kencana'
+      title: 'Tampungan area atap efisien',
+      description: 'Profil lebar ringkas 445 mm mengalirkan volume air hujan secara cepat dan efektif.',
+      image: '/assets/roofing-walling/atap/ecosnap-showcase-tampungan-efisien.png',
+      imageAlt: 'Tampungan area atap efisien Ecosnap 445 mm Kencana'
     },
     {
       id: 'showcase-2',
-      title: 'Sambungan Rapat Interlocking Bebas Bocor',
-      image: '/assets/roofing-walling/atap/Group-48096627-scaled.jpg',
+      title: 'Sambungan rapat antibocor',
+      description: 'Sistem kancing snap-lock interlocking rapat presisi tanpa pelubangan sekrup luar (boltless).',
+      image: '/assets/roofing-walling/atap/ecosnap-showcase-sambungan-rapat.png',
       imageAlt: 'Detail Sambungan Rapat Interlocking Ecosnap Kencana'
     },
     {
       id: 'showcase-3',
-      title: 'Klip Pengikat Fixing Snap Tanpa Sekrup Luar',
-      image: '/assets/roofing-walling/atap/Group-48096629-1-scaled.png',
+      title: 'Pengikat kuat dan ketahanan tinggi',
+      description: 'Klip fixing snap baja Zinium tersembunyi menjepit kokoh dan tahan terhadap hisapan angin kencang.',
+      image: '/assets/roofing-walling/atap/ecosnap-showcase-pengikat-kuat.png',
       imageAlt: 'Klip Pengikat Fixing Snap Ecosnap Kencana'
     }
   ]
