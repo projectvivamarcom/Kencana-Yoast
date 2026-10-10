@@ -67,8 +67,8 @@ export const useAtapLengkungProduct = () => {
     {
       id: 'showcase-2',
       title: 'Tetap Kedap Air Walau Sudah Dilengkungkan',
-      image: '/assets/roofing-walling/atap/Atap-Lengkung.webp',
-      imageAlt: 'Detail Tekukan Lengkung Kencana'
+      image: '/assets/roofing-walling/atap/atap-lengkung-crimp.png',
+      imageAlt: 'Detail Tekukan Crimp Atap Lengkung Kencana'
     },
     {
       id: 'showcase-3',

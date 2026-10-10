@@ -58,28 +58,19 @@ export const useKr12Product = () => {
   const showcaseItems: RoofingShowcaseItem[] = [
     {
       id: 'showcase-1',
-      badge: 'Lebar Maksimal',
       title: 'Cakupan Efektif Ekstra Lebar 930 mm',
-      description:
-        'Modul bentang ekstra luas menghemat jumlah lembaran dan mempercepat pemasangan pada bangunan besar.',
       image: '/assets/roofing-walling/atap/kr12-card-tampungan-clean.png',
       imageAlt: 'Atap KR-12 930 Kencana'
     },
     {
       id: 'showcase-2',
-      badge: 'Sambungan Rapat',
       title: 'Sambungan Overlap Rapat & Kedap Air',
-      description:
-        'Profil pertemuan saling mengunci rapat menjamin tidak ada rembesan air di sepanjang sambungan lembaran.',
       image: '/assets/roofing-walling/atap/kr12-card-sambungan-clean.png',
       imageAlt: 'Sambungan Overlap KR-12 930 Kencana'
     },
     {
       id: 'showcase-3',
-      badge: 'Daya Alir',
       title: 'Daya Alir Optimal Bebas Genangan',
-      description:
-        'Lembah gelombang trapesium memperlancar laju aliran air hujan lebat secara langsung tanpa hambatan.',
       image: '/assets/roofing-walling/atap/kr12-card-dayaalir-clean.png',
       imageAlt: 'Daya Alir KR-12 930 Kencana'
     }

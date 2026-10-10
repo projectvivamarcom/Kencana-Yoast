@@ -79,28 +79,19 @@ export const useUpvcProduct = () => {
   const showcaseItems: RoofingShowcaseItem[] = [
     {
       id: 'showcase-1',
-      badge: 'Insulasi Suhu',
       title: 'Peredam Panas & Suara Alami',
-      description:
-        'Material uPVC berkualitas tinggi menjaga suhu ruangan tetap sejuk dan meredam suara hujan deras secara signifikan.',
       image: '/assets/roofing-walling/atap/upvc-card-tampungan-clean.png',
       imageAlt: 'Atap uPVC Kencana'
     },
     {
       id: 'showcase-2',
-      badge: 'Anti Karat',
       title: 'Sambungan Anti-Bocor & Anti-Karat',
-      description:
-        'Tahan asam, basa, uap kimia, dan korosi udara laut, cocok untuk industri maupun pabrik kimia.',
       image: '/assets/roofing-walling/atap/upvc-card-sambungan-clean.png',
       imageAlt: 'Sambungan Kedap uPVC Kencana'
     },
     {
       id: 'showcase-3',
-      badge: 'Daya Alir',
       title: 'Daya Alir Efisien & Tahan Kimia',
-      description:
-        'Permukaan licin anti-lumut mempercepat aliran air hujan dan memudahkan pembersihan alami.',
       image: '/assets/roofing-walling/atap/upvc-card-dayaalir-clean.png',
       imageAlt: 'Daya Alir uPVC Kencana'
     }

@@ -15,6 +15,7 @@ export interface RoofingFeatureItem {
   title: string
   description: string
   iconName?: string
+  icon?: string
 }
 
 export interface RoofingTypeItem {

@@ -58,28 +58,19 @@ export const useTrimlockProduct = () => {
   const showcaseItems: RoofingShowcaseItem[] = [
     {
       id: 'showcase-1',
-      badge: 'Boltless System',
       title: 'Profil Kunci Tanpa Baut Luar',
-      description:
-        'Sistem pengikat tersembunyi tanpa sekrup yang melubangi atap, eliminasi risiko kebocoran hingga 100%.',
       image: '/assets/roofing-walling/atap/trimlock-card-tampungan-clean.png',
       imageAlt: 'Atap Trimlock Kencana'
     },
     {
       id: 'showcase-2',
-      badge: 'Interlocking',
       title: 'Sambungan Interlocking Rapat Maksimal',
-      description:
-        'Profil rusuk saling mengunci kuat menahan terpaan angin badai dan mencegah pergeseran atap.',
       image: '/assets/roofing-walling/atap/trimlock-card-sambungan-clean.png',
       imageAlt: 'Sambungan Interlocking Trimlock Kencana'
     },
     {
       id: 'showcase-3',
-      badge: 'Daya Alir',
       title: 'Daya Alir Optimal Bebas Genangan',
-      description:
-        'Lembah gelombang lebar dan dalam mempercepat pembuangan air hujan pada kemiringan atap landai.',
       image: '/assets/roofing-walling/atap/trimlock-card-dayaalir-clean.png',
       imageAlt: 'Daya Alir Trimlock Kencana'
     }

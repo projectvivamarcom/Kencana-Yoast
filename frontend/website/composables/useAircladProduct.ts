@@ -65,8 +65,8 @@ export const useAircladProduct = () => {
     {
       id: 'showcase-2',
       title: 'Fasad Bernapas dengan Ventilasi Udara Terarah',
-      image: '/assets/roofing-walling/atap/spek-airclad.png',
-      imageAlt: 'Gambar Teknis Profil Airclad Kencana'
+      image: '/assets/roofing-walling/atap/airclad-ventilasi.png',
+      imageAlt: 'Ventilasi Udara Terarah Airclad Kencana'
     },
     {
       id: 'showcase-3',

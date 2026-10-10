@@ -58,28 +58,19 @@ export const useEconineProduct = () => {
   const showcaseItems: RoofingShowcaseItem[] = [
     {
       id: 'showcase-1',
-      badge: 'Beban Merata',
       title: 'Distribusi Beban Merata & 9 Gelombang Kokoh',
-      description:
-        'Profil 9 gelombang rapat presisi mendistribusikan beban secara merata, kokoh menahan beban bentang dan tidak mudah lentur.',
       image: '/assets/roofing-walling/atap/econine-card-tampungan-clean.png',
       imageAlt: 'Atap 9 Gelombang Rapat Econine Kencana'
     },
     {
       id: 'showcase-2',
-      badge: 'Overlap Rapat',
       title: 'Sambungan Overlap Rapat Anti-Bocor',
-      description:
-        'Sistem pertautan sambungan presisi mengunci rapat untuk perlindungan optimal terhadap rembesan air dan tempias angin kencang.',
       image: '/assets/roofing-walling/atap/econine-card-sambungan-clean.png',
       imageAlt: 'Sambungan Overlap Rapat Econine Kencana'
     },
     {
       id: 'showcase-3',
-      badge: 'Aliran Optimal',
       title: 'Daya Alir Optimal & Tahan Cuaca Ekstrem',
-      description:
-        'Lembah gelombang yang dirancang untuk mempercepat debit pembuangan air hujan lebat secara lancar tanpa endapan.',
       image: '/assets/roofing-walling/atap/econine-card-dayaalir-clean.png',
       imageAlt: 'Daya Alir Optimal Econine Kencana'
     }

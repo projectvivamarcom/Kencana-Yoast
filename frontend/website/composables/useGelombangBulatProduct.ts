@@ -58,28 +58,19 @@ export const useGelombangBulatProduct = () => {
   const showcaseItems: RoofingShowcaseItem[] = [
     {
       id: 'showcase-1',
-      badge: 'Estetika Lengkung',
       title: 'Estetika Lengkung Timeless & Dinamis',
-      description:
-        'Desain profil gelombang bulat klasik yang elegan, fleksibel untuk berbagai gaya arsitektur hunian maupun komersial.',
       image: '/assets/roofing-walling/atap/gelombang-bulat-card-tampungan-clean.png',
       imageAlt: 'Atap Gelombang Bulat Kencana'
     },
     {
       id: 'showcase-2',
-      badge: 'Overlap Rapat',
       title: 'Sambungan Overlap Fleksibel & Kedap Air',
-      description:
-        'Sistem tumpangan presisi yang saling mengunci rapat, memberikan perlindungan kedap air dari tempias hujan deras.',
       image: '/assets/roofing-walling/atap/gelombang-bulat-card-sambungan-clean.png',
       imageAlt: 'Sistem Tumpangan Gelombang Bulat Kencana'
     },
     {
       id: 'showcase-3',
-      badge: 'Pembuangan Air',
       title: 'Pembuangan Air Cepat Tanpa Endapan',
-      description:
-        'Lekukan gelombang melengkung mulus mempercepat aliran debit air hujan dan mencegah penumpukan kotoran serta lumut.',
       image: '/assets/roofing-walling/atap/gelombang-bulat-card-dayaalir-clean.png',
       imageAlt: 'Pembuangan Air Gelombang Bulat Kencana'
     }

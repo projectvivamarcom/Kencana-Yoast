@@ -80,28 +80,19 @@ export const useEcotrimProduct = () => {
   const showcaseItems: RoofingShowcaseItem[] = [
     {
       id: 'showcase-1',
-      badge: 'Tampungan Luas',
       title: 'Tampungan Area Atap Lebih Luas',
-      description:
-        'Cakupan modul lebar ekstra 1.060 mm dengan rusuk pengaku mikro memberikan kapasitas tampungan air hujan yang optimal untuk bangunan komersial.',
       image: '/assets/roofing-walling/atap/ecotrim-card-tampungan-clean.png',
       imageAlt: 'Tampungan area atap lebih luas - Ecotrim 1060'
     },
     {
       id: 'showcase-2',
-      badge: 'Sambungan Rapat',
       title: 'Sambungan Rapat Anti-Bocor',
-      description:
-        'Sistem overlap presisi mencegah rembesan air hujan dan tempias angin kencang.',
       image: '/assets/roofing-walling/atap/ecotrim-card-sambungan-clean.png',
       imageAlt: 'Sambungan rapat antibocor - Ecotrim 1060'
     },
     {
       id: 'showcase-3',
-      badge: 'Aliran Maksimal',
       title: 'Daya Alir Optimal',
-      description:
-        'Profil lembah gelombang yang dirancang untuk mengalirkan debit curah hujan deras secara cepat dan lancar.',
       image: '/assets/roofing-walling/atap/ecotrim-card-dayaalir-clean.png',
       imageAlt: 'Daya Alir Optimal - Ecotrim 1060'
     }

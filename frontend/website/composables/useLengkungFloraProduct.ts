@@ -60,28 +60,19 @@ export const useLengkungFloraProduct = () => {
   const showcaseItems: RoofingShowcaseItem[] = [
     {
       id: 'showcase-1',
-      badge: 'Lengkung Elegan',
       title: 'Arsitektur Lengkung Elegan & Presisi',
-      description:
-        'Desain profil lengkung dinamis memberikan nilai estetika tinggi pada kanopi, carport, dan fasad kubah modern.',
       image: '/assets/roofing-walling/atap/lengkung-flora-card-tampungan-clean.png',
       imageAlt: 'Atap Lengkung Flora Kencana'
     },
     {
       id: 'showcase-2',
-      badge: 'Overlap Presisi',
       title: 'Sambungan Overlap Rapat & Kedap Air',
-      description:
-        'Pertautan gelombang tetap rapat sempurna dan kedap air meskipun atap berada pada kontur lengkung.',
       image: '/assets/roofing-walling/atap/lengkung-flora-card-sambungan-clean.png',
       imageAlt: 'Sambungan Overlap Lengkung Flora Kencana'
     },
     {
       id: 'showcase-3',
-      badge: 'Daya Alir',
       title: 'Daya Alir Optimal Bebas Genangan',
-      description:
-        'Gravitasi kontur kurva mempercepat pembuangan air hujan langsung ke talang tanpa hambatan.',
       image: '/assets/roofing-walling/atap/lengkung-flora-card-dayaalir-clean.png',
       imageAlt: 'Daya Alir Lengkung Flora Kencana'
     }

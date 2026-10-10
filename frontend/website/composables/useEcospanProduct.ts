@@ -60,22 +60,22 @@ export const useEcospanProduct = () => {
     {
       id: 'showcase-1',
       title: 'Tampungan area atap efisien',
-      image: '/assets/roofing-walling/atap/ecospan-tampungan-area.png',
+      image: '/assets/roofing-walling/atap/ecospan-card-tampungan-clean.png',
       imageAlt: 'Tampungan area atap efisien Ecospan',
       align: 'center'
     },
     {
       id: 'showcase-2',
       title: 'Sambungan rapat antibocor',
-      image: '/assets/roofing-walling/atap/ecospan-sambungan-rapat.png',
+      image: '/assets/roofing-walling/atap/ecospan-card-sambungan-clean.png',
       imageAlt: 'Sambungan rapat antibocor Ecospan',
       align: 'left'
     },
     {
       id: 'showcase-3',
-      title: 'Pengikat kuat dan ketahanan tinggi',
-      image: '/assets/roofing-walling/atap/ecospan-pengikat-kuat.png',
-      imageAlt: 'Pengikat kuat dan ketahanan tinggi Ecospan',
+      title: 'Daya alir optimal',
+      image: '/assets/roofing-walling/atap/ecospan-card-dayaalir-clean.png',
+      imageAlt: 'Daya alir optimal Ecospan',
       align: 'right'
     }
   ]

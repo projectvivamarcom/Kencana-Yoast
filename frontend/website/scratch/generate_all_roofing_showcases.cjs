@@ -225,6 +225,13 @@ const productConfigs = [
     c1: { left: 150, top: 130, width: 750, height: 440 },
     c2: { left: 1100, top: 50, width: 770, height: 350, feather: 25 },
     c3: { left: 1060, top: 400, width: 800, height: 370 }
+  },
+  {
+    name: 'ecospan',
+    master: 'public/assets/img/detil-produk-ecospan.webp',
+    c1: { left: 40, top: 300, width: 950, height: 230 },
+    c2: { left: 1060, top: 80, width: 800, height: 310, feather: 25 },
+    c3: { left: 1060, top: 410, width: 800, height: 350 }
   }
 ];
 
@@ -300,6 +307,37 @@ async function processAll() {
       }
     }
   }
+
+  // Copy Ecospan legacy aliases so old paths also get clean images:
+  console.log('Syncing Ecospan legacy aliases...');
+  fs.copyFileSync(path.join(targetDir, 'ecospan-card-tampungan-clean.png'), path.join(targetDir, 'ecospan-tampungan-area.png'));
+  fs.copyFileSync(path.join(targetDir, 'ecospan-card-sambungan-clean.png'), path.join(targetDir, 'ecospan-sambungan-rapat.png'));
+  fs.copyFileSync(path.join(targetDir, 'ecospan-card-dayaalir-clean.png'), path.join(targetDir, 'ecospan-pengikat-kuat.png'));
+  const outDir = path.join('.output', targetDir);
+  if (fs.existsSync(outDir)) {
+    fs.copyFileSync(path.join(targetDir, 'ecospan-card-tampungan-clean.png'), path.join(outDir, 'ecospan-tampungan-area.png'));
+    fs.copyFileSync(path.join(targetDir, 'ecospan-card-sambungan-clean.png'), path.join(outDir, 'ecospan-sambungan-rapat.png'));
+    fs.copyFileSync(path.join(targetDir, 'ecospan-card-dayaalir-clean.png'), path.join(outDir, 'ecospan-pengikat-kuat.png'));
+  }
+
+  // Generate Airclad ventilation profile
+  console.log('Generating Airclad ventilation profile...');
+  const aircladVent = await sharp('public/assets/roofing-walling/atap/airclad-banner.webp')
+    .extract({ left: 750, top: 150, width: 1150, height: 850 })
+    .resize({ width: 800 })
+    .png({ quality: 95 })
+    .toBuffer();
+  fs.writeFileSync(path.join(targetDir, 'airclad-ventilasi.png'), aircladVent);
+  if (fs.existsSync(outDir)) fs.writeFileSync(path.join(outDir, 'airclad-ventilasi.png'), aircladVent);
+
+  // Generate Atap Lengkung crimp curve profile
+  console.log('Generating Atap Lengkung crimp curve profile...');
+  const atapLengkungCrimp = await sharp('public/assets/roofing-walling/atap/atap-lengkung-banner.webp')
+    .extract({ left: 520, top: 100, width: 520, height: 480 })
+    .png({ quality: 95 })
+    .toBuffer();
+  fs.writeFileSync(path.join(targetDir, 'atap-lengkung-crimp.png'), atapLengkungCrimp);
+  if (fs.existsSync(outDir)) fs.writeFileSync(path.join(outDir, 'atap-lengkung-crimp.png'), atapLengkungCrimp);
 
   console.log('All roofing showcase assets generated successfully!');
 }

@@ -60,21 +60,18 @@ export const useEcosnapProduct = () => {
     {
       id: 'showcase-1',
       title: 'Tampungan area atap efisien',
-      description: 'Profil lebar ringkas 445 mm mengalirkan volume air hujan secara cepat dan efektif.',
       image: '/assets/roofing-walling/atap/ecosnap-showcase-tampungan-efisien.png',
       imageAlt: 'Tampungan area atap efisien Ecosnap 445 mm Kencana'
     },
     {
       id: 'showcase-2',
       title: 'Sambungan rapat antibocor',
-      description: 'Sistem kancing snap-lock interlocking rapat presisi tanpa pelubangan sekrup luar (boltless).',
       image: '/assets/roofing-walling/atap/ecosnap-showcase-sambungan-rapat.png',
       imageAlt: 'Detail Sambungan Rapat Interlocking Ecosnap Kencana'
     },
     {
       id: 'showcase-3',
       title: 'Pengikat kuat dan ketahanan tinggi',
-      description: 'Klip fixing snap baja Zinium tersembunyi menjepit kokoh dan tahan terhadap hisapan angin kencang.',
       image: '/assets/roofing-walling/atap/ecosnap-showcase-pengikat-kuat.png',
       imageAlt: 'Klip Pengikat Fixing Snap Ecosnap Kencana'
     }
