@@ -138,15 +138,6 @@ useHead({
         />
       </div>
 
-      <!-- Section 3: Tipe & Varian Model Pintu Lengkap (Full Catalog Grid) -->
-      <PintuTypesSection
-        :door-models="doorModels"
-        :categories="filterCategories"
-        :title="isEn ? 'Room Door Types & Models' : 'Tipe & Model Pintu Ruangan'"
-        :subtitle="isEn ? 'Complete collection of premium interior room door models with wood grain finishes, solid panels, and architectural glass.' : 'Pilihan koleksi model pintu ruangan lengkap dengan finishing serat kayu, panel solid kokoh, dan kaca arsitektural.'"
-        @select-model="handleSelectModelFromTypes"
-        @open-technical-drawing="openTechnicalDrawing"
-      />
     </main>
 
     <!-- 6. Pre-Footer Banner: Membangun Negeri Bersama KENCANA (Full-Width Edge-to-Edge) -->
