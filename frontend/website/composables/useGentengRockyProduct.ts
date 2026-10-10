@@ -66,8 +66,8 @@ export const useGentengRockyProduct = () => {
       title: 'Finishing Pasir Batu Alam Peredam Suara & Penahan Panas',
       description:
         'Lapisan butiran batu alam alami yang terikat kuat pada permukaan baja Zinium secara efektif mereduksi kebisingan rintik hujan lebat tropis serta menahan radiasi panas matahari, membuat ruangan di bawahnya jauh lebih sejuk dan hening.',
-      image: '/assets/img/spesifikasi-genteng-rocky-2.png',
-      imageAlt: 'Spesifikasi Profil Genteng Rocky Kencana'
+      image: '/assets/roofing-walling/genteng/genteng-rocky-card-tampungan-clean.png',
+      imageAlt: 'Genteng Metal Pasir Rocky Kencana'
     },
     {
       id: 'showcase-2',
@@ -75,8 +75,8 @@ export const useGentengRockyProduct = () => {
       title: 'Profil Cekungan Besar dengan Sambungan Kedap Air',
       description:
         'Kombinasi lekukan gelombang yang mampu menampung debit air hujan berkapasitas tinggi serta sistem overlap dengan alur kapiler ganda menjamin atap bebas rembesan dan tidak bocor dalam kondisi cuaca paling ekstrem sekalipun.',
-      image: '/assets/roofing-walling/genteng/genteng-rocky.png',
-      imageAlt: 'Genteng Metal Pasir Rocky Kencana'
+      image: '/assets/roofing-walling/genteng/genteng-rocky-card-sambungan-clean.png',
+      imageAlt: 'Sambungan Kedap Air Genteng Rocky Kencana'
     },
     {
       id: 'showcase-3',
@@ -84,8 +84,8 @@ export const useGentengRockyProduct = () => {
       title: 'Bentuk Gelombang Kokoh Tahan Beban & Anti Karat',
       description:
         'Struktur profil berkarakter kuat memberikan ketahanan terhadap beban lentur dan benturan, dilapisi Zinium berkualitas tinggi yang anti karat.',
-      image: '/assets/roofing-walling/genteng/raw-rocky.png',
-      imageAlt: 'Profil Lembaran Genteng Rocky Kencana'
+      image: '/assets/roofing-walling/genteng/genteng-rocky-card-dayaalir-clean.png',
+      imageAlt: 'Daya Alir dan Bentuk Gelombang Genteng Rocky Kencana'
     }
   ]
 
