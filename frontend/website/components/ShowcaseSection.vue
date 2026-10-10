@@ -153,7 +153,7 @@ const testimonial = computed(() => {
     <!-- 1. "Proyek Roll On Site" Section with Local Video Background -->
     <section
       id="roll-on-site"
-      class="relative w-full min-h-[500px] sm:min-h-[540px] lg:min-h-0 lg:aspect-[16/9] overflow-hidden bg-slate-950 text-white select-none flex items-center lg:items-end"
+      class="relative w-full min-h-[500px] sm:min-h-[540px] lg:min-h-0 lg:h-screen lg:h-[100dvh] overflow-hidden bg-slate-950 text-white select-none flex items-center lg:items-end"
     >
       <!-- Background Local Video -->
       <div class="absolute inset-0 overflow-hidden pointer-events-none z-0">
