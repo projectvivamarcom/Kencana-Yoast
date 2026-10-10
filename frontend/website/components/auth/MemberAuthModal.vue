@@ -13,7 +13,9 @@ import {
   AlertCircle, 
   CheckCircle2, 
   ArrowRight,
-  ShieldCheck
+  ArrowLeft,
+  ShieldCheck,
+  KeyRound
 } from 'lucide-vue-next'
 import { useMemberAuth } from '~/composables/useMemberAuth'
 
@@ -25,10 +27,11 @@ const {
   closeAuthModal,
   login,
   register,
+  forgotPassword,
 } = useMemberAuth()
 
 // Active Tab
-const activeTab = ref<'login' | 'register'>('login')
+const activeTab = ref<'login' | 'register' | 'forgot-password'>('login')
 
 // Sync tab with modal mode
 watch(authModalMode, (mode) => {
@@ -40,6 +43,7 @@ watch(isAuthModalOpen, (isOpen) => {
     activeTab.value = authModalMode.value
     errorMessage.value = ''
     successMessage.value = ''
+    isForgotSubmitted.value = false
     if (process.client) {
       document.body.style.overflow = 'hidden'
     }
@@ -58,6 +62,7 @@ const showConfirmPassword = ref(false)
 const isLoading = ref(false)
 const errorMessage = ref('')
 const successMessage = ref('')
+const isForgotSubmitted = ref(false)
 
 // Form States
 const loginForm = reactive({
@@ -75,6 +80,10 @@ const registerForm = reactive({
   password_confirmation: '',
 })
 
+const forgotPasswordForm = reactive({
+  email: '',
+})
+
 // Reset Forms
 const resetForms = () => {
   loginForm.login = ''
@@ -85,8 +94,32 @@ const resetForms = () => {
   registerForm.phone = ''
   registerForm.password = ''
   registerForm.password_confirmation = ''
+  forgotPasswordForm.email = ''
+  isForgotSubmitted.value = false
   errorMessage.value = ''
   successMessage.value = ''
+}
+
+// Handle Forgot Password Submit
+const handleForgotPasswordSubmit = async () => {
+  errorMessage.value = ''
+  successMessage.value = ''
+
+  if (!forgotPasswordForm.email.trim()) {
+    errorMessage.value = 'Silakan masukkan alamat email akun KENCANA Anda.'
+    return
+  }
+
+  isLoading.value = true
+  const res = await forgotPassword(forgotPasswordForm.email.trim())
+  isLoading.value = false
+
+  if (res.success) {
+    isForgotSubmitted.value = true
+    successMessage.value = res.message || 'Tautan reset kata sandi telah dikirim ke email Anda.'
+  } else {
+    errorMessage.value = res.message || 'Gagal mengirim email reset kata sandi. Silakan periksa kembali email Anda.'
+  }
 }
 
 // Handle Login Submit
@@ -230,9 +263,16 @@ onUnmounted(() => {
             </div>
 
             <h3 class="text-xl sm:text-2xl font-black tracking-tight leading-tight">
-              {{ (authModalTitle || (activeTab === 'login' ? 'Masuk ke Akun KENCANA' : 'Daftar Akun KENCANA')).replace(/kencana/gi, 'KENCANA') }}
+              {{ 
+                activeTab === 'forgot-password'
+                  ? 'Lupa Kata Sandi?'
+                  : (authModalTitle || (activeTab === 'login' ? 'Masuk ke Akun KENCANA' : 'Daftar Akun KENCANA')).replace(/kencana/gi, 'KENCANA') 
+              }}
             </h3>
-            <p v-if="authModalSubtitle" class="text-xs sm:text-sm text-red-100/90 mt-1 max-w-md leading-relaxed">
+            <p v-if="activeTab === 'forgot-password'" class="text-xs sm:text-sm text-red-100/90 mt-1 max-w-md leading-relaxed">
+              Masukkan alamat email terdaftar untuk menerima tautan pengaturan ulang kata sandi.
+            </p>
+            <p v-else-if="authModalSubtitle" class="text-xs sm:text-sm text-red-100/90 mt-1 max-w-md leading-relaxed">
               {{ authModalSubtitle.replace(/kencana/gi, 'KENCANA') }}
             </p>
             <p v-else class="text-xs sm:text-sm text-red-100/80 mt-1">
@@ -240,8 +280,8 @@ onUnmounted(() => {
             </p>
           </div>
 
-          <!-- Tab Switcher -->
-          <div class="flex border-b border-slate-100 bg-slate-50/80 p-1.5">
+          <!-- Tab Switcher (Login & Register) -->
+          <div v-if="activeTab !== 'forgot-password'" class="flex border-b border-slate-100 bg-slate-50/80 p-1.5">
             <button 
               type="button"
               @click="activeTab = 'login'; errorMessage = ''; successMessage = ''"
@@ -264,6 +304,22 @@ onUnmounted(() => {
               <UserPlus class="w-4 h-4" />
               <span>Daftar Akun Baru</span>
             </button>
+          </div>
+
+          <!-- Breadcrumb Back Tab (Forgot Password Mode) -->
+          <div v-else class="flex items-center justify-between border-b border-slate-100 bg-slate-50/80 px-5 py-2.5">
+            <button 
+              type="button"
+              @click="activeTab = 'login'; errorMessage = ''; successMessage = ''; isForgotSubmitted = false"
+              class="inline-flex items-center gap-1.5 text-xs font-bold text-slate-700 hover:text-red-600 transition-colors cursor-pointer"
+            >
+              <ArrowLeft class="w-3.5 h-3.5" />
+              <span>Kembali ke Halaman Masuk</span>
+            </button>
+            <span class="inline-flex items-center gap-1 text-[11px] font-bold text-red-600 uppercase tracking-wider bg-red-50 px-2 py-0.5 rounded-full border border-red-100">
+              <KeyRound class="w-3 h-3" />
+              Pemulihan Akun
+            </span>
           </div>
 
           <!-- Modal Body -->
@@ -339,7 +395,7 @@ onUnmounted(() => {
                 </div>
               </div>
 
-              <!-- Remember me & Tip -->
+              <!-- Remember me & Forgot Password -->
               <div class="flex items-center justify-between pt-1 text-xs text-slate-600">
                 <label class="flex items-center gap-2 cursor-pointer select-none">
                   <input 
@@ -349,9 +405,13 @@ onUnmounted(() => {
                   />
                   <span class="font-medium text-slate-700">Ingat saya</span>
                 </label>
-                <span class="text-[11px] text-slate-400">
-                  Akun WordPress lama aktif otomatis
-                </span>
+                <button 
+                  type="button"
+                  @click="activeTab = 'forgot-password'; errorMessage = ''; successMessage = ''; isForgotSubmitted = false"
+                  class="font-bold text-red-600 hover:text-red-700 hover:underline cursor-pointer transition-colors"
+                >
+                  Lupa kata sandi?
+                </button>
               </div>
 
               <!-- Submit Button -->
@@ -385,7 +445,7 @@ onUnmounted(() => {
             <!-- ============================================== -->
             <!-- 2. REGISTER FORM -->
             <!-- ============================================== -->
-            <form v-else @submit.prevent="handleRegisterSubmit" class="space-y-3.5">
+            <form v-else-if="activeTab === 'register'" @submit.prevent="handleRegisterSubmit" class="space-y-3.5">
               <!-- Nama Lengkap -->
               <div>
                 <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
@@ -540,6 +600,82 @@ onUnmounted(() => {
                 <button 
                   type="button" 
                   @click="activeTab = 'login'; errorMessage = ''; successMessage = ''"
+                  class="font-bold text-red-600 hover:text-red-700 underline underline-offset-2 ml-1 cursor-pointer"
+                >
+                  Masuk di sini
+                </button>
+              </div>
+            </form>
+
+            <!-- ============================================== -->
+            <!-- 3. FORGOT PASSWORD FORM -->
+            <!-- ============================================== -->
+            <form v-else-if="activeTab === 'forgot-password'" @submit.prevent="handleForgotPasswordSubmit" class="space-y-4">
+              <div v-if="!isForgotSubmitted">
+                <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
+                  Email Akun Terdaftar <span class="text-red-500">*</span>
+                </label>
+                <div class="relative">
+                  <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+                    <Mail class="w-4 h-4" />
+                  </div>
+                  <input 
+                    v-model="forgotPasswordForm.email"
+                    type="email"
+                    required
+                    autofocus
+                    placeholder="nama@email.com"
+                    class="w-full pl-10 pr-3.5 py-3 bg-slate-50 border border-slate-200 rounded-2xl text-xs sm:text-sm text-slate-900 focus:outline-none focus:border-red-500 focus:bg-white transition-colors placeholder:text-slate-400 font-medium"
+                  />
+                </div>
+                <p class="text-[11.5px] text-slate-500 mt-2 leading-relaxed">
+                  Kami akan mengirimkan instruksi dan tautan aman ke email Anda untuk membuat kata sandi baru. Tautan hanya berlaku selama 60 menit demi keamanan akun Anda.
+                </p>
+              </div>
+
+              <!-- Submit Button -->
+              <div v-if="!isForgotSubmitted" class="pt-2">
+                <button 
+                  type="submit"
+                  :disabled="isLoading"
+                  class="w-full py-3.5 px-6 rounded-2xl bg-red-600 hover:bg-red-700 text-white font-bold text-xs sm:text-sm shadow-lg shadow-red-600/25 transition-all flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer active:scale-[0.99]"
+                >
+                  <span v-if="isLoading" class="inline-block w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></span>
+                  <span v-else class="flex items-center gap-2">
+                    Kirim Tautan Reset ke Email
+                    <ArrowRight class="w-4 h-4" />
+                  </span>
+                </button>
+              </div>
+
+              <!-- Success Guidance Card -->
+              <div v-else class="text-center py-3 space-y-4 animate-fadeIn">
+                <div class="w-16 h-16 rounded-full bg-emerald-50 text-emerald-600 mx-auto flex items-center justify-center border border-emerald-200 shadow-xs">
+                  <Mail class="w-8 h-8" />
+                </div>
+                <div>
+                  <h4 class="text-base font-bold text-slate-900">Periksa Kotak Masuk Email Anda</h4>
+                  <p class="text-xs text-slate-600 mt-1.5 max-w-sm mx-auto leading-relaxed">
+                    Tautan reset kata sandi telah berhasil dikirimkan ke <strong class="text-slate-900">{{ forgotPasswordForm.email }}</strong>. Silakan periksa inbox atau folder spam email Anda.
+                  </p>
+                </div>
+                <div class="pt-2">
+                  <button 
+                    type="button" 
+                    @click="isForgotSubmitted = false; forgotPasswordForm.email = ''; successMessage = ''"
+                    class="text-xs text-slate-500 hover:text-slate-800 underline underline-offset-2 cursor-pointer"
+                  >
+                    Kirim ulang dengan alamat email lain
+                  </button>
+                </div>
+              </div>
+
+              <!-- Footer Switch -->
+              <div class="text-center pt-3 text-xs text-slate-500 border-t border-slate-100">
+                Sudah ingat kata sandi Anda? 
+                <button 
+                  type="button" 
+                  @click="activeTab = 'login'; errorMessage = ''; successMessage = ''; isForgotSubmitted = false"
                   class="font-bold text-red-600 hover:text-red-700 underline underline-offset-2 ml-1 cursor-pointer"
                 >
                   Masuk di sini
