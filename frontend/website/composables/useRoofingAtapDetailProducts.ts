@@ -673,18 +673,6 @@ export const useRoofingAtapDetailProducts = () => {
       ],
       specificAccessories: [
         {
-          name: 'Nok Bulat Zinium',
-          image: '/assets/roofing-walling/atap/Group-48096589.png',
-          badge: 'Sinusoidal Ridge Cap',
-          desc: 'Penutup nok bubungan berprofil lengkung bulat serasi dengan lembaran atap sinusoidal.'
-        },
-        {
-          name: 'Flashing Penutup Zinium',
-          image: '/assets/roofing-walling/atap/Group-48096567-4.png',
-          badge: 'Weatherproof Flashing',
-          desc: 'Pelindung pertemuan jurai luar dan tepi samping atap berprofil rapi.'
-        },
-        {
           name: 'Self Drilling Screw (SDS) Kencana',
           image: '/assets/roofing-walling/atap/Group-48096630.png',
           badge: 'Baut Pengikat Ber-EPDM',

@@ -62,7 +62,7 @@ defineProps<{
               </span>
             </div>
 
-            <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 leading-snug group-hover:text-red-600 transition-colors">
+            <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 leading-snug">
               {{ item.title }}
             </h3>
 

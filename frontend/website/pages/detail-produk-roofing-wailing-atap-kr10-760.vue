@@ -118,11 +118,6 @@ useHead({
       />
       </div>
 
-      <!-- Tipe: Pure HTML Cards -->
-      <RoofingTypes
-        :product-title="productData.title"
-        :types="typesList"
-      />
 
       <!-- Aksesoris & Penunjang: Pure HTML Cards with Clean Photos -->
       <RoofingAccessories

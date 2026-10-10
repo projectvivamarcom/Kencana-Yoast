@@ -140,42 +140,6 @@ export const useAircladProduct = () => {
         { label: 'Ukuran', value: '10-16 x 20 mm' },
         { label: 'Kepala Baut', value: 'Waferhead Low Profile' }
       ]
-    },
-    {
-      name: 'Sub-Girt Rangka Hollow Kencana',
-      subtitle: 'Rangka Penopang Cladding',
-      image: '/assets/roofing-walling/atap/ecoclip-baut-waferhead-clean.png',
-      badge: 'Sub-Girt Frame',
-      description:
-        'Besi hollow galvalum Kencana sebagai rangka perataan dinding untuk menopang panel Airclad secara presisi.',
-      specs: [
-        { label: 'Bahan', value: 'Zinium G550 Hollow' },
-        { label: 'Ukuran', value: '20x40 mm / 40x40 mm' }
-      ]
-    },
-    {
-      name: 'Corner Trim & Flashing Airclad',
-      subtitle: 'Penutup Sudut & Lisplang',
-      image: '/assets/roofing-walling/atap/flashing-penutup-clean.png',
-      badge: 'Weatherproof Trim',
-      description:
-        'Profil penutup sudut luar, sudut dalam, dan perimeter tepi dinding Airclad untuk hasil akhir yang rapi dan serasi.',
-      specs: [
-        { label: 'Material', value: 'Baja Lapis Zinium' },
-        { label: 'Finishing', value: 'Matching Profil Warna' }
-      ]
-    },
-    {
-      name: 'Insulasi Peredam Panas & Suara',
-      subtitle: 'Thermal Barrier Tambahan',
-      image: '/assets/roofing-walling/atap/atap-insulasi-clean.png',
-      badge: 'Thermal Shield',
-      description:
-        'Insulasi bubble foil penolak panas di balik dinding Airclad untuk efisiensi pendingin ruangan gedung bertingkat.',
-      specs: [
-        { label: 'Tipe', value: 'Aluminium Double Foil Foam' },
-        { label: 'Efisiensi', value: 'Meredam Suhu Dinding' }
-      ]
     }
   ]
 

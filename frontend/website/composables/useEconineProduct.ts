@@ -147,54 +147,6 @@ export const useEconineProduct = () => {
         { label: 'Ukuran', value: '12-14 x 50 mm' },
         { label: 'Seal Ring', value: 'EPDM Weather-Resistant' }
       ]
-    },
-    {
-      name: 'Baut Waferhead SDS Kencana',
-      subtitle: 'Baut Jahit Sisi Overlap',
-      image: '/assets/roofing-walling/atap/ecoclip-baut-waferhead-clean.png',
-      badge: 'Overlap Stitching',
-      description:
-        'Baut jahit pengunci sambungan overlap lembaran Econine agar tumpangan saling mengait rapat tanpa renggang.',
-      specs: [
-        { label: 'Ukuran', value: '10-16 x 16 mm' },
-        { label: 'Fungsi', value: 'Jahit Overlap Sambungan' }
-      ]
-    },
-    {
-      name: 'Nok C-Ridge Zinium',
-      subtitle: 'Bubungan Atap Presisi',
-      image: '/assets/roofing-walling/atap/nok-c-ridge-clean.png',
-      badge: 'Weatherproof Ridge',
-      description:
-        'Penutup nok puncak atap Zinium tahan cuaca ekstrem dan anti karat pelindung pertemuan bidang atap.',
-      specs: [
-        { label: 'Material', value: 'Zinium AZ100 SNI' },
-        { label: 'Panjang', value: 'Standar 2.000 mm / Custom' }
-      ]
-    },
-    {
-      name: 'Flashing Penutup Zinium',
-      subtitle: 'Lisplang & Wall Flashing',
-      image: '/assets/roofing-walling/atap/flashing-penutup-clean.png',
-      badge: 'Proteksi Tampias',
-      description:
-        'Flashing tepi kanopi dan pertemuan dinding pelindung cipratan tempias air hujan dengan estetika seragam.',
-      specs: [
-        { label: 'Material', value: 'Baja Lapis Zinium' },
-        { label: 'Finishing', value: 'Matching Profil Warna' }
-      ]
-    },
-    {
-      name: 'Insulasi Peredam Panas & Suara',
-      subtitle: 'Thermal & Acoustic Shield',
-      image: '/assets/roofing-walling/atap/atap-insulasi-clean.png',
-      badge: 'Thermal Barrier',
-      description:
-        'Peredam panas bubble foil aluminium double side untuk menjaga kesejukan suhu ruangan serta meredam suara tetesan air hujan.',
-      specs: [
-        { label: 'Tipe', value: 'Aluminium Double Foil Foam' },
-        { label: 'Efisiensi', value: 'Meredam Suhu s/d 8°C' }
-      ]
     }
   ]
 
@@ -224,7 +176,7 @@ export const useEconineProduct = () => {
       'Dirancang untuk memberikan perlindungan maksimal, daya tahan tinggi, dan tampilan yang menawan.',
     technicalDrawingImage: '/assets/roofing-walling/atap/spesifikasi-5-scaled.png',
     model3dUrl: '/assets/roofing-walling/atap/Econine.glb',
-    installationVideoUrl: 'https://www.youtube-nocookie.com/embed/N5GcDnf1gok'
+    installationVideoUrl: 'https://youtu.be/0YtaGG3Z2cY?si=pDzJwMmQg1yFlcxS'
   }
 
   return {

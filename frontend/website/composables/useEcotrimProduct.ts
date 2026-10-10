@@ -152,7 +152,7 @@ export const useEcotrimProduct = () => {
   // Compatible accessories with clean cropped product images (no raster text)
   const accessories: RoofingAccessoryItem[] = [
     {
-      name: 'Self Drilling Screw (SDS) Kencana',
+      name: 'Self Drilling Screw',
       subtitle: 'Baut Pengikat Ber-Ring EPDM',
       image: '/assets/roofing-walling/atap/ecoclip-drilling-screw-clean.png',
       badge: 'Ruspert Anti-Corrosion',
@@ -161,42 +161,6 @@ export const useEcotrimProduct = () => {
       specs: [
         { label: 'Ukuran', value: '12-14 x 50 mm' },
         { label: 'Seal Ring', value: 'EPDM Weather-Resistant' }
-      ]
-    },
-    {
-      name: 'Baut Waferhead SDS Kencana',
-      subtitle: 'Baut Jahit Sisi Overlap',
-      image: '/assets/roofing-walling/atap/ecoclip-baut-waferhead-clean.png',
-      badge: 'Overlap Stitching',
-      description:
-        'Baut jahit pengunci sayap sambungan overlapping lembaran Ecotrim agar saling mengait rapat tanpa renggang.',
-      specs: [
-        { label: 'Ukuran', value: '10-16 x 16 mm' },
-        { label: 'Fungsi', value: 'Jahit Overlap Sambungan Rusuk' }
-      ]
-    },
-    {
-      name: 'Nok C-Ridge Zinium',
-      subtitle: 'Bubungan Atap Presisi',
-      image: '/assets/roofing-walling/atap/nok-c-ridge-clean.png',
-      badge: 'Weatherproof Ridge',
-      description:
-        'Penutup bubungan atap trapesium presisi yang menutup pertemuan puncak atap secara kedap dari curah hujan deras.',
-      specs: [
-        { label: 'Material', value: 'Zinium AZ100 SNI' },
-        { label: 'Panjang', value: 'Standar 2.000 mm / Custom' }
-      ]
-    },
-    {
-      name: 'Flashing Penutup Zinium',
-      subtitle: 'Lisplang & Wall Flashing',
-      image: '/assets/roofing-walling/atap/flashing-penutup-clean.png',
-      badge: 'Proteksi Tampias',
-      description:
-        'Pelindung perbatasan tepi atap, lisplang samping, dan dinding sopi-sopi pencegah tempias air hujan dengan estetika seragam.',
-      specs: [
-        { label: 'Material', value: 'Baja Lapis Zinium' },
-        { label: 'Finishing', value: 'Matching Profil Warna' }
       ]
     },
     {
@@ -239,7 +203,7 @@ export const useEcotrimProduct = () => {
       'Inovasi profil pada Ecotrim pun membuat produk ini tidak mudah penyok dan aman dari kebocoran berkat sistem overlapping yang saling mengunci.',
     technicalDrawingImage: '/assets/roofing-walling/atap/spek-ecotrim.png',
     model3dUrl: '/assets/roofing-walling/atap/Ecotrim.glb',
-    installationVideoUrl: 'https://www.youtube-nocookie.com/embed/N5GcDnf1gok'
+    installationVideoUrl: 'https://youtu.be/ZFsiq30lcuk?si=UgGiVr4mFdfkmOZ_'
   }
 
   return {

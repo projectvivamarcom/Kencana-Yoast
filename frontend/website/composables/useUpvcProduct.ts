@@ -161,42 +161,6 @@ export const useUpvcProduct = () => {
         { label: 'Ukuran', value: '12-14 x 75 mm' },
         { label: 'Seal Cap', value: 'uPVC Matching Color Cap' }
       ]
-    },
-    {
-      name: 'Nok Bubungan uPVC',
-      subtitle: 'Penutup Puncak Atap uPVC',
-      image: '/assets/roofing-walling/atap/nok-c-ridge-clean.png',
-      badge: 'uPVC Ridge Cap',
-      description:
-        'Penutup bubungan berbahan uPVC yang matching profil untuk menutup pertemuan puncak atap sudut landai.',
-      specs: [
-        { label: 'Material', value: 'uPVC Twin-Wall Matching' },
-        { label: 'Warna', value: 'Putih Doff / Biru Doff' }
-      ]
-    },
-    {
-      name: 'Flashing Penutup uPVC',
-      subtitle: 'Lisplang & Wall Flashing',
-      image: '/assets/roofing-walling/atap/flashing-penutup-clean.png',
-      badge: 'Proteksi Tempias',
-      description:
-        'Pelindung perbatasan dinding dan tepi kanopi pencegah cipratan air hujan dari bahan uPVC serasi.',
-      specs: [
-        { label: 'Material', value: 'uPVC Anti Karat' },
-        { label: 'Finishing', value: 'Matching Color' }
-      ]
-    },
-    {
-      name: 'Insulasi Peredam Panas & Suara',
-      subtitle: 'Thermal Barrier Tambahan',
-      image: '/assets/roofing-walling/atap/atap-insulasi-clean.png',
-      badge: 'Thermal Shield',
-      description:
-        'Insulasi bubble foil aluminium tambahan untuk ruangan dingin ber-AC dengan kebutuhan efisiensi suhu tinggi.',
-      specs: [
-        { label: 'Tipe', value: 'Aluminium Double Foil Foam' },
-        { label: 'Efisiensi', value: 'Meredam Suhu Ekstra' }
-      ]
     }
   ]
 

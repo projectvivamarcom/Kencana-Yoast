@@ -34,7 +34,7 @@ withDefaults(
             />
           </div>
           <div class="pt-2">
-            <h4 class="text-base sm:text-lg lg:text-xl font-extrabold text-slate-900 leading-snug group-hover:text-red-600 transition-colors">
+            <h4 class="text-base sm:text-lg lg:text-xl font-extrabold text-slate-900 leading-snug">
               {{ showcaseItems[0]?.title }}
             </h4>
             <p v-if="showcaseItems[0]?.description" class="text-xs sm:text-sm text-slate-500 mt-1.5 leading-relaxed font-normal">
@@ -58,7 +58,7 @@ withDefaults(
               />
             </div>
             <div class="pt-1">
-              <h4 class="text-sm sm:text-base font-extrabold text-slate-900 leading-snug group-hover:text-red-600 transition-colors">
+              <h4 class="text-sm sm:text-base font-extrabold text-slate-900 leading-snug">
                 {{ showcaseItems[1]?.title }}
               </h4>
               <p v-if="showcaseItems[1]?.description" class="text-xs text-slate-500 mt-1 leading-relaxed font-normal">
@@ -80,7 +80,7 @@ withDefaults(
               />
             </div>
             <div class="pt-1">
-              <h4 class="text-sm sm:text-base font-extrabold text-slate-900 leading-snug group-hover:text-red-600 transition-colors">
+              <h4 class="text-sm sm:text-base font-extrabold text-slate-900 leading-snug">
                 {{ showcaseItems[2]?.title }}
               </h4>
               <p v-if="showcaseItems[2]?.description" class="text-xs text-slate-500 mt-1 leading-relaxed font-normal">

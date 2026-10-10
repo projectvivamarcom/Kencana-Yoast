@@ -81,7 +81,7 @@ withDefaults(
               />
             </div>
             <div class="pt-2">
-              <h4 class="text-base sm:text-lg lg:text-xl font-extrabold text-slate-900 leading-snug group-hover:text-red-600 transition-colors">
+              <h4 class="text-base sm:text-lg lg:text-xl font-extrabold text-slate-900 leading-snug">
                 {{ showcaseItems[0].title }}
               </h4>
             </div>
@@ -89,39 +89,39 @@ withDefaults(
 
           <!-- Stacked Cards: Right 5 cols -->
           <div class="lg:col-span-5 flex flex-col gap-4 sm:gap-5 justify-between">
-            <!-- Card 2 -->
-            <div class="bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-5 border border-slate-200/90 shadow-xs hover:shadow-md hover:border-slate-300 transition-all duration-300 flex flex-col justify-between group flex-1">
-              <div class="relative w-full h-[120px] sm:h-[130px] lg:h-[140px] flex items-center justify-center overflow-hidden mb-2 bg-transparent rounded-xl p-2 sm:p-3">
+            <!-- Card 2: Image Left, Title Right (matching Figma) -->
+            <div class="bg-white rounded-2xl sm:rounded-3xl p-5 sm:p-6 border border-slate-200/90 shadow-xs hover:shadow-md hover:border-slate-300 transition-all duration-300 flex flex-col sm:flex-row items-center justify-between group flex-1 gap-3 sm:gap-4">
+              <div class="relative w-full sm:w-[54%] h-[120px] sm:h-[135px] lg:h-[145px] flex items-center justify-center sm:justify-start overflow-hidden bg-transparent rounded-xl">
                 <img
                   :src="showcaseItems[1].image"
                   :alt="showcaseItems[1].imageAlt || showcaseItems[1].title"
-                  class="max-w-full max-h-full w-auto h-auto object-contain filter drop-shadow-[0_6px_16px_rgba(0,0,0,0.06)] group-hover:scale-105 transition-transform duration-500"
+                  class="max-w-full max-h-full w-auto h-auto object-contain sm:object-left filter drop-shadow-[0_6px_16px_rgba(0,0,0,0.06)] group-hover:scale-105 transition-transform duration-500"
                   loading="lazy"
                   @error="(e: any) => { if (e?.target) e.target.style.display = 'none' }"
                 />
               </div>
-              <div class="pt-1">
-                <h4 class="text-sm sm:text-base font-extrabold text-slate-900 leading-snug group-hover:text-red-600 transition-colors">
+              <div class="w-full sm:w-[46%] pt-1 sm:pt-0">
+                <h4 class="text-sm sm:text-base font-extrabold text-slate-900 leading-snug">
                   {{ showcaseItems[1].title }}
                 </h4>
               </div>
             </div>
 
-            <!-- Card 3 -->
-            <div class="bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-5 border border-slate-200/90 shadow-xs hover:shadow-md hover:border-slate-300 transition-all duration-300 flex flex-col justify-between group flex-1">
-              <div class="relative w-full h-[120px] sm:h-[130px] lg:h-[140px] flex items-center justify-center overflow-hidden mb-2 bg-transparent rounded-xl p-2 sm:p-3">
+            <!-- Card 3: Title Left, Image Right (matching Figma & proportional) -->
+            <div class="bg-white rounded-2xl sm:rounded-3xl p-5 sm:p-6 border border-slate-200/90 shadow-xs hover:shadow-md hover:border-slate-300 transition-all duration-300 flex flex-col sm:flex-row items-center justify-between group flex-1 gap-3 sm:gap-4">
+              <div class="w-full sm:w-[46%] order-2 sm:order-1 pt-1 sm:pt-0">
+                <h4 class="text-sm sm:text-base font-extrabold text-slate-900 leading-snug">
+                  {{ showcaseItems[2].title }}
+                </h4>
+              </div>
+              <div class="relative w-full sm:w-[54%] order-1 sm:order-2 h-[120px] sm:h-[135px] lg:h-[145px] flex items-center justify-center sm:justify-end overflow-hidden bg-transparent rounded-xl">
                 <img
                   :src="showcaseItems[2].image"
                   :alt="showcaseItems[2].imageAlt || showcaseItems[2].title"
-                  class="max-w-full max-h-full w-auto h-auto object-contain filter drop-shadow-[0_6px_16px_rgba(0,0,0,0.06)] group-hover:scale-105 transition-transform duration-500"
+                  class="max-w-full max-h-full w-auto h-auto object-contain sm:object-right filter drop-shadow-[0_6px_16px_rgba(0,0,0,0.06)] group-hover:scale-105 transition-transform duration-500"
                   loading="lazy"
                   @error="(e: any) => { if (e?.target) e.target.style.display = 'none' }"
                 />
-              </div>
-              <div class="pt-1">
-                <h4 class="text-sm sm:text-base font-extrabold text-slate-900 leading-snug group-hover:text-red-600 transition-colors">
-                  {{ showcaseItems[2].title }}
-                </h4>
               </div>
             </div>
           </div>
@@ -144,7 +144,7 @@ withDefaults(
               />
             </div>
             <div class="pt-2">
-              <h4 class="text-base sm:text-lg font-extrabold text-slate-900 leading-snug group-hover:text-red-600 transition-colors">
+              <h4 class="text-base sm:text-lg font-extrabold text-slate-900 leading-snug">
                 {{ item.title }}
               </h4>
             </div>

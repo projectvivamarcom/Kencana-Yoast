@@ -18,9 +18,9 @@ const props = defineProps<{
 const isPlaying = ref(false)
 
 const videoId = computed(() => {
-  const url = props.videoUrl || 'https://youtu.be/iQbOzCHR7A4?si=yWRloy_3m0ZhX9io'
+  const url = props.videoUrl || 'https://youtu.be/ZFsiq30lcuk?si=UgGiVr4mFdfkmOZ_'
   const match = url.match(/(?:embed\/|v=|youtu\.be\/)([a-zA-Z0-9_-]+)/)
-  return match ? match[1] : 'iQbOzCHR7A4'
+  return match ? match[1] : 'ZFsiq30lcuk'
 })
 
 const thumbnailSrc = computed(

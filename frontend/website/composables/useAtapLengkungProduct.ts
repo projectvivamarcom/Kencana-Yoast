@@ -150,54 +150,6 @@ export const useAtapLengkungProduct = () => {
         { label: 'Ukuran', value: '12-14 x 50 mm' },
         { label: 'Seal Ring', value: 'EPDM Weather-Resistant' }
       ]
-    },
-    {
-      name: 'Baut Waferhead SDS Kencana',
-      subtitle: 'Baut Jahit Sisi Overlap',
-      image: '/assets/roofing-walling/atap/ecoclip-baut-waferhead-clean.png',
-      badge: 'Overlap Stitching',
-      description:
-        'Baut jahit pengunci sayap sambungan overlap lengkungan agar saling mengait rapat tanpa celah renggang.',
-      specs: [
-        { label: 'Ukuran', value: '10-16 x 16 mm' },
-        { label: 'Fungsi', value: 'Jahit Overlap Sambungan' }
-      ]
-    },
-    {
-      name: 'Nok Lengkung Zinium',
-      subtitle: 'Bubungan Lengkung Presisi',
-      image: '/assets/roofing-walling/atap/nok-c-ridge-clean.png',
-      badge: 'Curved Ridge Cap',
-      description:
-        'Penutup bubungan atap lengkung presisi berdaya tahan korosi tinggi menjamin kerapatan pertemuan bidang atap.',
-      specs: [
-        { label: 'Material', value: 'Zinium AZ100 SNI' },
-        { label: 'Bentuk', value: 'Radius Lengkung Matching' }
-      ]
-    },
-    {
-      name: 'Flashing Penutup Zinium',
-      subtitle: 'Lisplang & Wall Flashing',
-      image: '/assets/roofing-walling/atap/flashing-penutup-clean.png',
-      badge: 'Proteksi Tampias',
-      description:
-        'Pelindung sudut tepi dan dinding sopi-sopi untuk estetika rapi dan proteksi tempias air hujan.',
-      specs: [
-        { label: 'Material', value: 'Baja Lapis Zinium' },
-        { label: 'Finishing', value: 'Matching Profil Warna' }
-      ]
-    },
-    {
-      name: 'Insulasi Peredam Panas & Suara',
-      subtitle: 'Thermal & Acoustic Shield',
-      image: '/assets/roofing-walling/atap/atap-insulasi-clean.png',
-      badge: 'Thermal Barrier',
-      description:
-        'Peredam panas bubble foil aluminium double side untuk menjaga kenyamanan suhu ruangan serta meredam suara hujan.',
-      specs: [
-        { label: 'Tipe', value: 'Aluminium Double Foil Foam' },
-        { label: 'Efisiensi', value: 'Meredam Suhu s/d 8°C' }
-      ]
     }
   ]
 

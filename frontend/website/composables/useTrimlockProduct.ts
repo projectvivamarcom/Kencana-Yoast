@@ -144,18 +144,6 @@ export const useTrimlockProduct = () => {
   // Compatible accessories with clean cropped product images (no raster text)
   const accessories: RoofingAccessoryItem[] = [
     {
-      name: 'Klip Pengunci Trimlock Zinium',
-      subtitle: 'Klip Penjepit Tersembunyi',
-      image: '/assets/roofing-walling/atap/ecoclip-fixing-strap-clean.png',
-      badge: 'Concealed Clip',
-      description:
-        'Klip penahan baja mutu tinggi yang mengunci rusuk lembaran secara kokoh ke gording rangka tanpa melubangi atap luar.',
-      specs: [
-        { label: 'Material', value: 'Baja Lapis Zinium G550' },
-        { label: 'Fungsi', value: 'Klip Pengunci Tersembunyi' }
-      ]
-    },
-    {
       name: 'Self Drilling Screw (SDS) Kencana',
       subtitle: 'Sekrup Pengikat Klip ke Gording',
       image: '/assets/roofing-walling/atap/ecoclip-drilling-screw-clean.png',
@@ -165,42 +153,6 @@ export const useTrimlockProduct = () => {
       specs: [
         { label: 'Ukuran', value: '12-14 x 20 mm / 50 mm' },
         { label: 'Lapisan', value: 'Ruspert Anti Karat Tropis' }
-      ]
-    },
-    {
-      name: 'Baut Waferhead SDS Kencana',
-      subtitle: 'Baut Kepala Pipih Rata',
-      image: '/assets/roofing-walling/atap/ecoclip-baut-waferhead-clean.png',
-      badge: 'Low-Profile Head',
-      description:
-        'Baut berprofil kepala tipis rata yang menjamin tidak timbul tonjolan ganjalan di balik sambungan lembaran atap.',
-      specs: [
-        { label: 'Tipe Kepala', value: 'Wafer Head Pipih Rata' },
-        { label: 'Kelebihan', value: 'Rata Sempurna & Kuat Cengkeram' }
-      ]
-    },
-    {
-      name: 'Nok C-Ridge Zinium',
-      subtitle: 'Bubungan Atap Presisi',
-      image: '/assets/roofing-walling/atap/nok-c-ridge-clean.png',
-      badge: 'Weatherproof Ridge',
-      description:
-        'Penutup bubungan atap presisi berdaya tahan korosi tinggi yang menjamin kekedapan air di pertemuan puncak atap.',
-      specs: [
-        { label: 'Material', value: 'Zinium AZ100 SNI' },
-        { label: 'Panjang', value: 'Standar 2.000 mm / Custom' }
-      ]
-    },
-    {
-      name: 'Flashing Penutup Zinium',
-      subtitle: 'Lisplang & Wall Flashing',
-      image: '/assets/roofing-walling/atap/flashing-penutup-clean.png',
-      badge: 'Proteksi Tampias',
-      description:
-        'Pelindung perbatasan tepi atap, dinding sopi-sopi, dan lisplang samping pencegah tempias air hujan dengan estetika seragam.',
-      specs: [
-        { label: 'Material', value: 'Baja Lapis Zinium' },
-        { label: 'Finishing', value: 'Matching Profil Warna' }
       ]
     },
     {
@@ -243,7 +195,7 @@ export const useTrimlockProduct = () => {
       'Atap dengan sistem penguncian tersembunyi (concealed fixing) tanpa pelubangan sekrup tembus untuk perlindungan maksimal dari kebocoran.',
     technicalDrawingImage: '/assets/roofing-walling/atap/spek-trimlock.png',
     model3dUrl: '/assets/roofing-walling/atap/Trimlock.glb',
-    installationVideoUrl: 'https://www.youtube-nocookie.com/embed/N5GcDnf1gok'
+    installationVideoUrl: 'https://youtu.be/iQbOzCHR7A4?si=9u2US4n_euqGNc49'
   }
 
   return {
