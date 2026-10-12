@@ -122,13 +122,6 @@ useHead({
         />
       </div>
 
-      <!-- 10. Panduan Instalasi Section -->
-      <RoofingInstallation
-        :steps="installationSteps"
-        title="Panduan &amp; Petunjuk Instalasi"
-        subtitle="Ikuti panduan resmi teknisi KENCANA untuk hasil perakitan rangka perimeter dinding yang presisi, kokoh, dan rapi sempurna."
-        safety-warning="Peringatan Teknis: Gunakan paku beton atau sekrup fischer dengan jarak interval maksimum 50 cm untuk memastikan Wall Angle tertambat kuat ke dinding pasangan bata."
-      />
     </main>
 
               <!-- 6. Prefooter Banner: Membangun Negeri Bersama KENCANA (Full-Width Edge-to-Edge) -->

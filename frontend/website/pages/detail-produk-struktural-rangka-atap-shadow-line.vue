@@ -126,6 +126,7 @@ useHead({
 
       <!-- 10. Panduan Instalasi Section -->
       <RoofingInstallation
+        :video-url="productData.installationVideoUrl"
         :steps="installationSteps"
         title="Panduan &amp; Petunjuk Instalasi"
         subtitle="Ikuti panduan resmi teknisi KENCANA untuk hasil perakitan aksen celah tali air perimeter yang presisi dan rapi sempurna."

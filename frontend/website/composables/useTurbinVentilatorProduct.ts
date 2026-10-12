@@ -35,8 +35,8 @@ export const useTurbinVentilatorProduct = () => {
     { id: 'Instalasi', label: 'Instalasi' }
   ]
 
-  // Natural Aluminum & Silver finish
-  const colorSwatches: ColorSwatchItem[] = getZiniumColorSwatches()
+  // Natural Aluminum & Silver finish only (Netral Zinium)
+  const colorSwatches: ColorSwatchItem[] = getZiniumColorSwatches().filter(s => s.id === 'netral-zinium')
 
   // Key metrics 4-column bar
   const keyMetrics: RoofingMetric[] = [
@@ -199,7 +199,7 @@ export const useTurbinVentilatorProduct = () => {
     technicalBannerText:
       'Solusi ventilasi yang efisien dan ekonomis untuk meningkatkan sirkulasi udara pada bangunan tanpa energi listrik.',
     technicalDrawingImage: '/assets/roofing-walling/aksesoris/spek-turbin-ventilator.png',
-    model3dUrl: '/assets/roofing-walling/aksesoris/turbin-ventilator.png',
+    model3dUrl: '/assets/roofing-walling/aksesoris/Turbin-Ventilator.glb',
     installationVideoUrl: 'https://www.youtube-nocookie.com/embed/N5GcDnf1gok'
   }
 

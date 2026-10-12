@@ -124,6 +124,7 @@ useHead({
 
       <!-- 10. Panduan Instalasi Section -->
       <RoofingInstallation
+        :video-url="productData.installationVideoUrl"
         :steps="installationSteps"
         title="Panduan &amp; Petunjuk Instalasi"
         subtitle="Ikuti panduan resmi teknisi KENCANA untuk perakitan rangka furing plafon gantung yang presisi, rata sempurna, dan kokoh."

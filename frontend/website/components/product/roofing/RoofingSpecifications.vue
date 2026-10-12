@@ -284,6 +284,7 @@ const resetCamera = () => {
           :src="model3dUrl"
           loading="eager"
           alt="3D Model KENCANA Atap"
+          autoplay
           camera-controls
           auto-rotate
           auto-rotate-delay="1500"

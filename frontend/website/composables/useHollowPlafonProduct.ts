@@ -6,7 +6,8 @@ import type {
   RoofingSpecDetail,
   RoofingFeatureItem,
   RoofingTypeItem,
-  RoofingAccessoryItem
+  RoofingAccessoryItem,
+  RoofingShowcaseItem
 } from '~/types/roofing'
 
 export const useHollowPlafonProduct = () => {
@@ -43,46 +44,48 @@ export const useHollowPlafonProduct = () => {
     parentCategoryUrl: '/products',
     subCategory: 'Rangka Plafon',
     subCategoryUrl: '/produk-sub-struktural-rangka-plafon',
-    heroBgImage: '/assets/struktural/proyek-hollow-plafon.jpg',
-    horizontalProductImage: '/assets/struktural/card-clean-hollow.png',
+    heroBgImage: '/assets/struktural/hero-hollow-plafon.webp',
+    horizontalProductImage: '/assets/struktural/prod-clean-plafon-hollow.png',
     model3dUrl: '/assets/struktural/Hollow-40x40-1.glb',
     introHeading: 'Hollow Plafon KENCANA Rangka Batang Utama Penggantung Presisi',
     introDescription:
       'Hollow KENCANA hadir sebagai solusi rangka plafon baja ringan yang tahan terhadap karat, memiliki ketebalan presisi, serta sambungan yang kuat dan stabil. Memiliki profil yang kaku, ketebalan dan ukuran presisi, serta sambungan kuat bebas lendut.',
-    technicalDrawingImage: '/assets/img/spesifikasi-rangka-plafon.png',
-    technicalBannerBg: '/assets/struktural/exp-plafon-sambungan.jpg',
+    technicalDrawingImage: '/assets/struktural/spek-hollow-teknis.png',
+    technicalBannerBg: '/assets/struktural/banner-hollow-tech.jpg',
     technicalBannerText:
       'Hollow baja ringan tahan karat KENCANA dengan motif rusuk emboss gelombang paten, memberikan kekakuan ekstra agar bidang plafon tetap rata sempurna tanpa melendut.'
   }
 
-  // 3 HTML Anatomy cards
-  const showcaseItems = [
+  // 3 HTML Anatomy cards matching Figma
+  const showcaseItems: RoofingShowcaseItem[] = [
     {
       id: 'showcase-1',
       badge: 'Emboss Pengaku',
-      title: 'Rusuk Gelombang Paten',
+      title: 'Menopang Beban dengan Stabil',
       description:
         'Dilengkapi motif emboss rusuk gelombang longitudinal paten Kencana yang meningkatkan daya dukung beban lentur plafon hingga 30% dibanding hollow polos.',
-      image: '/assets/struktural/card-clean-hollow.png',
-      imageAlt: 'Hollow Plafon Kencana Rusuk Gelombang'
+      image: '/assets/struktural/showcase-hollow-menopang-beban.png',
+      imageAlt: 'Menopang Beban dengan Stabil',
+      align: 'left'
     },
     {
       id: 'showcase-2',
       badge: 'Ketahanan Korosi',
-      title: 'Tahan Karat & Anti Rayap',
+      title: 'Berlapis Aluminium-Zinc (AZ) 100',
       description:
         'Lapisan Zinium Galvalum melindungi baja dari karat akibat kelembaban atap dan semen bocor, serta 100% kebal dari serangan rayap seumur bangunan.',
-      image: '/assets/struktural/exp-plafon-sambungan.jpg',
-      imageAlt: 'Hollow Plafon Tahan Karat'
+      image: '/assets/struktural/showcase-hollow-az100.png',
+      imageAlt: 'Berlapis Aluminium-Zinc (AZ) 100',
+      layout: 'image-left'
     },
     {
       id: 'showcase-3',
       badge: 'Presisi Struktur',
-      title: 'Lurus, Kaku & Bebas Lendut',
+      title: 'Tahan Karat',
       description:
         'Diproduksi dengan mesin cold-forming berakurasi tinggi menghasilkan profil kotak siku 90° yang lurus sempurna, menjamin bidang plafon tidak bergelombang.',
-      image: '/assets/struktural/proyek-hollow-plafon.jpg',
-      imageAlt: 'Hollow Plafon Presisi Rata'
+      image: '/assets/struktural/showcase-hollow-tahan-karat.png',
+      imageAlt: 'Tahan Karat'
     }
   ]
 

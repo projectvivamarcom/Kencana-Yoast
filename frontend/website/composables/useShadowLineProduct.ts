@@ -43,7 +43,7 @@ export const useShadowLineProduct = () => {
     parentCategoryUrl: '/products',
     subCategory: 'Rangka Plafon',
     subCategoryUrl: '/produk-sub-struktural-rangka-plafon',
-    heroBgImage: '/assets/struktural/proyek-hollow-plafon.jpg',
+    heroBgImage: '/assets/struktural/hero-shadow-line.webp',
     horizontalProductImage: '/assets/struktural/card-clean-shadow-line.png',
     model3dUrl: '/assets/struktural/Shadow-Line.glb',
     introHeading: 'Shadow Line KENCANA Solusi Rangka Plafon Celah Tali Air Presisi',
@@ -52,7 +52,8 @@ export const useShadowLineProduct = () => {
     technicalDrawingImage: '/assets/img/spesifikasi-rangka-plafon.png',
     technicalBannerBg: '/assets/struktural/exp-plafon-shadow.jpg',
     technicalBannerText:
-      'Profil Z presisi tinggi KENCANA memberikan aksen bayangan arsitektural yang konsisten, tahan korosi, dan mempercantik interior tanpa risiko retak perimeter.'
+      'Profil Z presisi tinggi KENCANA memberikan aksen bayangan arsitektural yang konsisten, tahan korosi, dan mempercantik interior tanpa risiko retak perimeter.',
+    installationVideoUrl: 'https://youtu.be/IYDWEcEQcGw?si=XL1eSRwnmNrGWT50'
   }
 
   // 3 HTML Anatomy cards

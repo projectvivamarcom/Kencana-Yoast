@@ -43,7 +43,7 @@ export const useFuringProduct = () => {
     parentCategoryUrl: '/products',
     subCategory: 'Rangka Plafon',
     subCategoryUrl: '/produk-sub-struktural-rangka-plafon',
-    heroBgImage: '/assets/struktural/proyek-furing-system.jpg',
+    heroBgImage: '/assets/struktural/hero-furing.webp',
     horizontalProductImage: '/assets/struktural/card-clean-furing.png',
     model3dUrl: '/assets/struktural/Furing-35x15-1.glb',
     introHeading: 'Furing System KENCANA Rangka Plafon Modular Suspensi Presisi',
@@ -52,7 +52,8 @@ export const useFuringProduct = () => {
     technicalDrawingImage: '/assets/img/spesifikasi-rangka-plafon.png',
     technicalBannerBg: '/assets/struktural/exp-plafon-furing-modern.jpg',
     technicalBannerText:
-      'Sistem rangka plafon furing KENCANA dengan komponen hanger modular dan batang furing Zinium G550, menghadirkan struktur gantung plafon yang kokoh, lurus, dan tahan karat.'
+      'Sistem rangka plafon furing KENCANA dengan komponen hanger modular dan batang furing Zinium G550, menghadirkan struktur gantung plafon yang kokoh, lurus, dan tahan karat.',
+    installationVideoUrl: 'https://youtu.be/0yAiYbOEU84?si=YWsGeqw7ahtbBmjO'
   }
 
   // 3 HTML Anatomy cards

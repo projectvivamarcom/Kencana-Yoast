@@ -52,7 +52,7 @@ useHead({
       content:
         'Hollow Plafon KENCANA berprofil kaku dengan rusuk gelombang paten, tahan karat Zinium G550, dan bebas lendut.'
     },
-    { property: 'og:image', content: '/assets/struktural/card-clean-hollow.png' },
+    { property: 'og:image', content: '/assets/struktural/prod-clean-plafon-hollow.png' },
     { property: 'og:type', content: 'product' },
     { property: 'og:site_name', content: 'Kencana Ahlinya Baja Ringan' }
   ],
@@ -91,6 +91,7 @@ useHead({
     <RoofingTechnicalBanner
       :banner-bg="productData.technicalBannerBg"
       :banner-text="productData.technicalBannerText"
+      :technical-image="productData.technicalDrawingImage"
       @open-technical-drawing="openTechnicalDrawing"
     />
 
@@ -122,13 +123,6 @@ useHead({
         />
       </div>
 
-      <!-- 10. Panduan Instalasi Section -->
-      <RoofingInstallation
-        :steps="installationSteps"
-        title="Panduan &amp; Petunjuk Instalasi"
-        subtitle="Ikuti panduan resmi teknisi KENCANA untuk hasil perakitan rangka plafon yang presisi, kokoh, dan rapi sempurna."
-        safety-warning="Peringatan Teknis: Pasang kawat gantungan atau rod drat dengan jarak interval maksimal 120 cm untuk mencegah lendutan pada bentang plafon."
-      />
     </main>
 
            <!-- 6. Prefooter Banner: Membangun Negeri Bersama KENCANA (Full-Width Edge-to-Edge) -->
