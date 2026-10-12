@@ -62,8 +62,8 @@ export const useNokAtapLengkungProduct = () => {
       title: 'Solusi Penutup Puncak Sempurna untuk Atap Melengkung',
       description:
         'Dibuat dengan teknologi crimping presisi tinggi, Nok Atap Lengkung dirancang khusus untuk mengikuti lekukan bidang atap busur tanpa perlu dipaksa atau ditekuk manual di lapangan, menjamin hasil rapi dan kedap air.',
-      image: '/assets/roofing-walling/aksesoris/spek-nok-atap-lengkung.png',
-      imageAlt: 'Diagram Spesifikasi Nok Atap Lengkung Kencana'
+      image: '/assets/roofing-walling/aksesoris/atap-lengkung-showcase-card1.webp',
+      imageAlt: 'Nok Atap Lengkung Kencana Profil Busur Lengkung'
     },
     {
       id: 'showcase-2',
@@ -71,8 +71,8 @@ export const useNokAtapLengkungProduct = () => {
       title: 'Melindungi Celah Kubah dari Air Hujan & Debu Ekstrem',
       description:
         'Memberikan perlindungan optimal pada puncak kubah dan kanopi lengkung dari terpaan angin badai dan tempias air hujan deras.',
-      image: '/assets/roofing-walling/aksesoris/nok-lengkung.png',
-      imageAlt: 'Nok Atap Lengkung Kencana'
+      image: '/assets/roofing-walling/aksesoris/atap-lengkung-showcase-card2.webp',
+      imageAlt: 'Perspektif 3D Lembaran Lengkung Kencana'
     },
     {
       id: 'showcase-3',
@@ -80,8 +80,8 @@ export const useNokAtapLengkungProduct = () => {
       title: 'Aplikasi Puncak Kubah Rapi & Bebas Karat',
       description:
         'Terpasang sempurna mengikuti lengkungan atap kanopi dan gedung tanpa celah, memberikan perlindungan cuaca maksimal serta estetika modern.',
-      image: '/assets/roofing-walling/aksesoris/hero/hero-nok-atap-lengkung.webp',
-      imageAlt: 'Aplikasi Nok Atap Lengkung Kencana'
+      image: '/assets/roofing-walling/aksesoris/atap-lengkung-showcase-card3.webp',
+      imageAlt: 'Detail Gelombang Crimping Nok Atap Lengkung Kencana'
     }
   ]
 
@@ -199,7 +199,7 @@ export const useNokAtapLengkungProduct = () => {
     introDescription:
       'Nok Atap Lengkung KENCANA adalah aksesori utama pada sistem penutup atap yang berfungsi menutup celah di puncak atap melengkung. Diproduksi dengan mesin crimping berteknologi tinggi, nok ini dirancang khusus untuk mengikuti profil busur atap atau kanopi lengkung, melindungi bangunan dari debu, tempias air hujan, dan hewan kecil. Terbuat dari baja lapis Zinium bersertifikasi SNI 4096:2007 yang tahan korosi puluhan tahun.',
     sideImage: '/assets/roofing-walling/aksesoris/nok-lengkung.png',
-    technicalBannerBg: '/assets/roofing-walling/aksesoris/hero/hero-nok-atap-lengkung.webp',
+    technicalBannerBg: '/assets/roofing-walling/aksesoris/banner-nok-atap-lengkung.webp',
     technicalBannerText:
       'Menutup celah di puncak atap melengkung, melindungi bangunan dari debu, air hujan, dan hewan kecil.',
     technicalDrawingImage: '/assets/roofing-walling/aksesoris/spek-nok-atap-lengkung.png',

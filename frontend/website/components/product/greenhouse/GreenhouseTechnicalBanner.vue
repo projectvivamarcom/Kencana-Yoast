@@ -12,12 +12,14 @@ const props = withDefaults(
     bannerText?: string
     bgPosition?: string
     eyebrow?: string
+    technicalImage?: string
   }>(),
   {
     bannerBg: undefined,
     bannerText: undefined,
-    bgPosition: 'center top',
-    eyebrow: undefined
+    bgPosition: 'center',
+    eyebrow: undefined,
+    technicalImage: undefined
   }
 )
 
@@ -39,6 +41,7 @@ const fallbackText = computed(() => locale.value === 'en'
     :banner-text="bannerText || fallbackText"
     :bg-position="bgPosition"
     :eyebrow="eyebrow"
+    :technical-image="technicalImage"
     @open-technical-drawing="$emit('open-technical-drawing')"
   />
 </template>

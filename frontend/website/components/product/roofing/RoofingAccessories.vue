@@ -77,7 +77,7 @@ defineProps<{
                 <span class="w-20 sm:w-24 shrink-0 font-bold text-slate-500">
                   {{ spec.label }}:
                 </span>
-                <span class="font-semibold text-slate-800">
+                <span class="font-semibold text-slate-800 whitespace-pre-line leading-relaxed">
                   {{ spec.value }}
                 </span>
               </div>

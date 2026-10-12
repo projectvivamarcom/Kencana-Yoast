@@ -62,8 +62,8 @@ export const useNokBulatProduct = () => {
       title: 'Desain Melengkung Aerodinamis Memecah Angin Kencang',
       description:
         'Bentuk setengah lingkaran yang halus tidak hanya menambah keindahan atap tetapi juga meminimalkan hambatan angin badai, menjadikannya pilihan sangat aman bagi wilayah pesisir dan dataran tinggi.',
-      image: '/assets/roofing-walling/aksesoris/spek-nok-bulat.png',
-      imageAlt: 'Diagram Spesifikasi Nok Bulat Kencana'
+      image: '/assets/roofing-walling/aksesoris/nok-bulat-showcase-card1.webp',
+      imageAlt: 'Nok Bulat Kencana Tampak Lengkung Busur'
     },
     {
       id: 'showcase-2',
@@ -71,8 +71,8 @@ export const useNokBulatProduct = () => {
       title: 'Sambungan Overlap Rapat Anti Bocor & Anti Tempias',
       description:
         'Sistem tumpangan presisi antar-lembaran nok bulat memastikan tidak ada celah air merembes masuk ke bagian loteng atau plafon bangunan.',
-      image: '/assets/roofing-walling/aksesoris/nok-bulat.png',
-      imageAlt: 'Nok Bulat Kencana'
+      image: '/assets/roofing-walling/aksesoris/nok-bulat-showcase-card2.webp',
+      imageAlt: 'Profil Memanjang Bertingkat Nok Bulat Kencana'
     },
     {
       id: 'showcase-3',
@@ -80,8 +80,8 @@ export const useNokBulatProduct = () => {
       title: 'Estetika Lengkung Modern & Bebas Karat',
       description:
         'Memberikan sentuhan arsitektur mewah pada puncak atap dengan ketahanan anti korosi unggul dari baja Zinium.',
-      image: '/assets/roofing-walling/aksesoris/hero/hero-nok-bulat.webp',
-      imageAlt: 'Aplikasi Nok Bulat Kencana'
+      image: '/assets/roofing-walling/aksesoris/nok-bulat-showcase-card3.webp',
+      imageAlt: 'Nok Bulat Kencana Sudut Perspektif 3D'
     }
   ]
 
@@ -211,7 +211,7 @@ export const useNokBulatProduct = () => {
     introDescription:
       'Nok Bulat KENCANA adalah aksesori utama pada sistem penutup atap yang berfungsi menutup celah di puncak atap dan jurai luar bangunan. Menghadirkan profil lengkung setengah lingkaran yang elegan dan aerodinamis, nok ini memecah terpaan angin badai serta melindungi bangunan dari debu, air hujan, dan hewan kecil. Diproduksi dari baja lapis Zinium bersertifikasi SNI 4096:2007 yang tahan karat puluhan tahun.',
     sideImage: '/assets/roofing-walling/aksesoris/nok-bulat.png',
-    technicalBannerBg: '/assets/roofing-walling/aksesoris/hero/hero-nok-bulat.webp',
+    technicalBannerBg: '/assets/roofing-walling/aksesoris/banner-nok-bulat.webp',
     technicalBannerText:
       'Menutup celah di puncak atap, melindungi bangunan dari debu, air hujan, dan hewan kecil.',
     technicalDrawingImage: '/assets/roofing-walling/aksesoris/spek-nok-bulat.png',

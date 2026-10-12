@@ -56,27 +56,8 @@ export const useAtapLengkungProduct = () => {
     { label: 'Sisi Vertikal', value: '200 mm' },
   ]
 
-  // 2-Column Showcase Cards in Pure HTML Code
-  const showcaseItems: RoofingShowcaseItem[] = [
-    {
-      id: 'showcase-1',
-      title: 'Teknologi Lekukan Presisi Tanpa Merusak Lapisan',
-      image: '/assets/roofing-walling/atap/atap-lengkung.png',
-      imageAlt: 'Atap Lengkung Crimp Curve Kencana'
-    },
-    {
-      id: 'showcase-2',
-      title: 'Tetap Kedap Air Walau Sudah Dilengkungkan',
-      image: '/assets/roofing-walling/atap/atap-lengkung-crimp.png',
-      imageAlt: 'Detail Tekukan Crimp Atap Lengkung Kencana'
-    },
-    {
-      id: 'showcase-3',
-      title: 'Arsitektur Kubah & Kanopi Mulus Estetis',
-      image: '/assets/img/atap-lengkung (1).webp',
-      imageAlt: 'Arsitektur Kubah Atap Lengkung Kencana'
-    }
-  ]
+  // 2-Column Showcase Cards in Pure HTML Code (Empty when using showcaseImage matching live website)
+  const showcaseItems: RoofingShowcaseItem[] = []
 
   // Features converted into pure HTML cards with Lucide icons
   const features: RoofingFeatureItem[] = [
@@ -174,6 +155,7 @@ export const useAtapLengkungProduct = () => {
     introDescription:
       'Model atap yang bisa dilengkung, menyesuaikan dengan bentuk atap atau kanopi melengkung. Dilengkapi alur pengaman sehingga aman dari kebocoran saat dipasang walaupun produk sudah dilengkungkan secara crimping di pabrik.',
     sideImage: '/assets/roofing-walling/atap/atap-lengkung.png',
+    showcaseImage: '/assets/roofing-walling/atap/detil-produk-atap-lengkung.webp',
     technicalBannerBg: '/assets/roofing-walling/atap/atap-lengkung-banner.webp',
     technicalBannerText:
       'Memiliki alur pengaman sehingga aman dari kebocoran saat dipasang walaupun produk sudah dilengkung.',

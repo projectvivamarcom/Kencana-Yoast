@@ -184,27 +184,14 @@ export const useGentengCakraProduct = () => {
       ]
     },
     {
-      name: 'Self Drilling Screw (SDS) Kencana',
-      subtitle: 'Baut Khusus Genteng Metal Ber-Ring EPDM',
-      image: '/assets/roofing-walling/atap/ecoclip-drilling-screw-clean.png',
-      badge: 'Weatherproof Seal',
+      name: 'Drywall Screw',
+      subtitle: 'Sekrup Pengikat Drywall / Gypsum',
+      image: '/assets/roofing-walling/aksesoris/drywall-screw.png',
+      badge: 'Phosphate Coated',
       description:
-        'Sekrup pengikat kuat pada reng baja ringan dengan karet washer EPDM tahan panas anti-getas.',
+        'Sekrup ini biasanya memiliki ulir yang lebih dalam dan titik yang tajam, serta seringkali dilapis fosfat untuk mencegah korosi.',
       specs: [
-        { label: 'Ukuran', value: '10-16 x 20 mm' },
-        { label: 'Coating', value: 'Ruspert Anti-Corrosion' }
-      ]
-    },
-    {
-      name: 'Reng Baja Ringan Kencana (R30 / R32)',
-      subtitle: 'Tumpuan Reng Presisi Genteng Metal',
-      image: '/assets/roofing-walling/atap/flashing-penutup-clean.png',
-      badge: 'G550 High-Tensile',
-      description:
-        'Profil reng baja ringan Zinium berkekuatan tinggi dengan jarak presisi 385 mm untuk dudukan genteng Cakra.',
-      specs: [
-        { label: 'Material', value: 'Baja Ringan G550 SNI' },
-        { label: 'Tinggi', value: '30 mm / 32 mm' }
+        { label: 'Ukuran', value: '8 x 3 | 6 x 1 1/2”\n6 x 2 | 6 x 1 1/4”' }
       ]
     }
   ]
@@ -231,10 +218,10 @@ export const useGentengCakraProduct = () => {
     introDescription:
       'Genteng Cakra KENCANA merupakan genteng metal inovatif dengan profil multi-gelombang lengkung simetris yang kokoh. Dirancang khusus untuk iklim tropis dengan curah hujan tinggi, gelombang genteng Cakra mampu mengalirkan volume air besar dengan lancar tanpa risiko tampias. Tersedia dalam pilihan finishing berpasir alami (rocky) peredam bising serta pilihan warna color coated berkualitas prima.',
     sideImage: '/assets/roofing-walling/genteng/genteng-cakra.png',
-    technicalBannerBg: '/assets/roofing-walling/genteng/hero/hero-cakra.webp',
+    technicalBannerBg: '/assets/roofing-walling/genteng/banner-genteng-cakra.jpg',
     technicalBannerText:
       'Memiliki banyak gelombang simetris, membuat Genteng Cakra KENCANA kokoh menampung debit air hujan deras dan aman dari kebocoran.',
-    technicalDrawingImage: '/assets/img/detil-produk-genteng-cakra.webp',
+    technicalDrawingImage: '/assets/roofing-walling/genteng/spek-genteng-cakra.png',
     model3dUrl: '/assets/roofing-walling/genteng/Genteng-Cakra.glb',
     installationVideoUrl: 'https://www.youtube-nocookie.com/embed/N5GcDnf1gok'
   }

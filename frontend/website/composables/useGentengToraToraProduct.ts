@@ -161,14 +161,14 @@ export const useGentengToraToraProduct = () => {
   const accessories: RoofingAccessoryItem[] = [
     {
       name: 'Nok Genteng Metal Kencana',
-      subtitle: 'Bubungan Nok Genteng Matching Profile',
+      subtitle: 'Bubungan Nok Atap Berpasir / Polos',
       image: '/assets/roofing-walling/aksesoris/nok-genteng.png',
       badge: 'Matching Profile',
       description:
-        'Penutup bubungan genteng metal dengan profil lekukan pas menutup rapat pertemuan puncak genteng Tora-Tora dari tempias air.',
+        'Penutup bubungan genteng metal dengan lekukan pas menutup rapat pertemuan puncak genteng Tora-Tora dari tempias air.',
       specs: [
         { label: 'Material', value: 'Zinium AZ100 SNI' },
-        { label: 'Tipe', value: 'Nok Tora-Tora Matching Color' }
+        { label: 'Tipe', value: 'Nok Tora-Tora Berpasir / Color' }
       ]
     },
     {
@@ -177,34 +177,21 @@ export const useGentengToraToraProduct = () => {
       image: '/assets/roofing-walling/aksesoris/nok-bulat.png',
       badge: 'Classic Ridge',
       description:
-        'Bubungan melengkung aerodinamis memberikan garis puncak atap yang manis dan rapi pada profil genteng bergelombang.',
+        'Pilihan nok melengkung aerodinamis memberikan kesan atap klasik tradisional yang rapi dan elegan.',
       specs: [
         { label: 'Lebar Profil', value: '230 mm' },
         { label: 'Finishing', value: 'Matching Warna Atap' }
       ]
     },
     {
-      name: 'Self Drilling Screw (SDS) Kencana',
-      subtitle: 'Baut Khusus Genteng Metal Ber-Ring EPDM',
-      image: '/assets/roofing-walling/atap/ecoclip-drilling-screw-clean.png',
-      badge: 'Weatherproof Seal',
+      name: 'Drywall Screw',
+      subtitle: 'Sekrup Pengikat Drywall / Gypsum',
+      image: '/assets/roofing-walling/aksesoris/drywall-screw.png',
+      badge: 'Phosphate Coated',
       description:
-        'Baut pengikat baja ringan dengan cincin karet washer EPDM tahan sinar matahari untuk menjamin sambungan kedap air.',
+        'Sekrup ini biasanya memiliki ulir yang lebih dalam dan titik yang tajam, serta seringkali dilapis fosfat untuk mencegah korosi.',
       specs: [
-        { label: 'Ukuran', value: '10-16 x 20 mm' },
-        { label: 'Coating', value: 'Ruspert Anti-Corrosion' }
-      ]
-    },
-    {
-      name: 'Reng Baja Ringan Kencana (R30 / R32)',
-      subtitle: 'Tumpuan Reng Presisi Genteng Metal',
-      image: '/assets/roofing-walling/atap/flashing-penutup-clean.png',
-      badge: 'G550 High-Tensile',
-      description:
-        'Profil reng Zinium kuat tarik tinggi G550 dengan jarak presisi 385 mm sebagai tumpuan kokoh Genteng Tora-Tora.',
-      specs: [
-        { label: 'Material', value: 'Baja Ringan G550 SNI' },
-        { label: 'Tinggi', value: '30 mm / 32 mm' }
+        { label: 'Ukuran', value: '8 x 3 | 6 x 1 1/2”\n6 x 2 | 6 x 1 1/4”' }
       ]
     }
   ]
@@ -231,10 +218,10 @@ export const useGentengToraToraProduct = () => {
     introDescription:
       'Genteng Tora-tora KENCANA dirancang khusus dengan profil cekungan gelombang ekstra besar setinggi 25 mm yang memberikan kapasitas debit aliran air hujan tertinggi di kelasnya. Desain lekukan yang kokoh dan aerodinamis dipadu dengan sistem kuncian overlap mekanis rapat mencegah kebocoran akibat daya kapiler dan terpaan angin badai tropis. Dibuat dari baja lapis Zinium bersertifikasi SNI 4096:2007 yang tahan korosi dan tahan lama.',
     sideImage: '/assets/roofing-walling/genteng/genteng-toratora.png',
-    technicalBannerBg: '/assets/roofing-walling/genteng/hero/hero-tora-tora.webp',
+    technicalBannerBg: '/assets/roofing-walling/genteng/banner-genteng-tora-tora.webp',
     technicalBannerText:
       'Memiliki profil dengan cekungan lebih besar membuatnya mampu menampung lebih banyak air dengan alur kapiler overlapping yang aman dari kebocoran.',
-    technicalDrawingImage: '/assets/img/detil-produk-genteng-tora-tora.webp',
+    technicalDrawingImage: '/assets/roofing-walling/genteng/spek-genteng-tora-tora.png',
     model3dUrl: '/assets/roofing-walling/genteng/Genteng-Tora.glb',
     installationVideoUrl: 'https://www.youtube-nocookie.com/embed/N5GcDnf1gok'
   }

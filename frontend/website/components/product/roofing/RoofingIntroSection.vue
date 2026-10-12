@@ -21,11 +21,13 @@ withDefaults(
     heading: string
     description: string
     sideImage?: string
+    showcaseImage?: string
     showcaseItems?: RoofingShowcaseItem[]
     showcaseHeading?: string
   }>(),
   {
     sideImage: '',
+    showcaseImage: '',
     showcaseItems: () => [],
     showcaseHeading: ''
   }
@@ -150,6 +152,21 @@ withDefaults(
             </div>
           </div>
         </div>
+      </div>
+    </div>
+
+    <!-- Fallback Graphic if showcaseImage provided (matching live site raster banner like Ecoclip) -->
+    <div
+      v-else-if="showcaseImage"
+      class="w-full bg-[#F8F9FA] border-y border-slate-200/70 py-10 sm:py-12 lg:py-14"
+    >
+      <div class="max-w-[1280px] w-full mx-auto px-4 sm:px-6 lg:px-12 flex justify-center items-center">
+        <img
+          :src="showcaseImage"
+          :alt="`Detail Produk ${heading} KENCANA`"
+          class="w-full max-w-[1080px] h-auto object-contain transition-transform duration-500 hover:scale-[1.01]"
+          loading="lazy"
+        />
       </div>
     </div>
   </section>

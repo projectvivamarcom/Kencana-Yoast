@@ -161,50 +161,37 @@ export const useGentengKlasikProduct = () => {
   const accessories: RoofingAccessoryItem[] = [
     {
       name: 'Nok Genteng Metal Kencana',
-      subtitle: 'Bubungan Nok Genteng Matching Profile',
+      subtitle: 'Bubungan Nok Atap Berpasir / Polos',
       image: '/assets/roofing-walling/aksesoris/nok-genteng.png',
       badge: 'Matching Profile',
       description:
-        'Penutup bubungan genteng metal dengan lekukan presisi menutup pertemuan puncak bidang genteng Klasik dari tempias air.',
+        'Penutup bubungan genteng metal dengan lekukan pas menutup rapat pertemuan puncak genteng Klasik dari tempias air.',
       specs: [
         { label: 'Material', value: 'Zinium AZ100 SNI' },
-        { label: 'Tipe', value: 'Nok Klasik Color Coated' }
+        { label: 'Tipe', value: 'Nok Klasik Berpasir / Color' }
       ]
     },
     {
       name: 'Nok Bulat Kencana (Round Ridge)',
-      subtitle: 'Bubungan Nok Bentuk Setengah Lingkaran',
+      subtitle: 'Bubungan Nok Setengah Lingkaran',
       image: '/assets/roofing-walling/aksesoris/nok-bulat.png',
       badge: 'Classic Ridge',
       description:
-        'Pilihan bubungan setengah lingkaran aerodinamis yang memberikan aksen klasik tradisional pada atap genteng.',
+        'Pilihan nok melengkung aerodinamis memberikan kesan atap klasik tradisional yang rapi dan elegan.',
       specs: [
         { label: 'Lebar Profil', value: '230 mm' },
         { label: 'Finishing', value: 'Matching Warna Atap' }
       ]
     },
     {
-      name: 'Self Drilling Screw (SDS) Kencana',
-      subtitle: 'Baut Khusus Genteng Metal Ber-Ring EPDM',
-      image: '/assets/roofing-walling/atap/ecoclip-drilling-screw-clean.png',
-      badge: 'Weatherproof Seal',
+      name: 'Drywall Screw',
+      subtitle: 'Sekrup Pengikat Drywall / Gypsum',
+      image: '/assets/roofing-walling/aksesoris/drywall-screw.png',
+      badge: 'Phosphate Coated',
       description:
-        'Sekrup khusus dengan seal washer EPDM elastis anti bocor dan lapisan anti karat Ruspert.',
+        'Sekrup ini biasanya memiliki ulir yang lebih dalam dan titik yang tajam, serta seringkali dilapis fosfat untuk mencegah korosi.',
       specs: [
-        { label: 'Ukuran', value: '10-16 x 20 mm' },
-        { label: 'Coating', value: 'Ruspert Anti-Corrosion' }
-      ]
-    },
-    {
-      name: 'Reng Baja Ringan Kencana (R30 / R32)',
-      subtitle: 'Tumpuan Reng Presisi Genteng Metal',
-      image: '/assets/roofing-walling/atap/flashing-penutup-clean.png',
-      badge: 'G550 High-Tensile',
-      description:
-        'Profil reng baja ringan Zinium berkekuatan tinggi G550 dengan jarak presisi 385 mm dudukan genteng Klasik.',
-      specs: [
-        { label: 'Material', value: 'Baja Ringan G550 SNI' },
-        { label: 'Tinggi', value: '30 mm / 32 mm' }
+        { label: 'Ukuran', value: '8 x 3 | 6 x 1 1/2”\n6 x 2 | 6 x 1 1/4”' }
       ]
     }
   ]
@@ -231,10 +218,10 @@ export const useGentengKlasikProduct = () => {
     introDescription:
       'Genteng Klasik KENCANA adalah genteng metal berkualitas tinggi dengan profil gelombang tradisional yang elegan dan tak lekang oleh waktu. Dibuat dari baja lapis Zinium bersertifikasi SNI 4096:2007, genteng ini memiliki bobot hanya 1/10 dari genteng beton konvensional, menjadikannya pilihan paling aman untuk wilayah rawan gempa dan kawasan bertanah gambut. Dilengkapi alur kapiler anti-bocor serta daya tahan terhadap karat, rayap, dan cuaca ekstrem.',
     sideImage: '/assets/roofing-walling/genteng/genteng-klasik.png',
-    technicalBannerBg: '/assets/roofing-walling/genteng/hero/hero-klasik.webp',
+    technicalBannerBg: '/assets/roofing-walling/genteng/banner-genteng-klasik.png',
     technicalBannerText:
       'Genteng metal klasik ini sangat cocok digunakan di daerah rawan gempa atau tanah gambut dengan bobot ringan hanya 1/10 genteng beton.',
-    technicalDrawingImage: '/assets/img/detil-produk-genteng-klasik.webp',
+    technicalDrawingImage: '/assets/roofing-walling/genteng/spesifikasi-genteng-klasik.png',
     model3dUrl: '/assets/roofing-walling/genteng/Genteng-Klasik.glb',
     installationVideoUrl: 'https://www.youtube-nocookie.com/embed/N5GcDnf1gok'
   }

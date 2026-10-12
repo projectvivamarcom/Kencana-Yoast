@@ -73,11 +73,11 @@ export function useGreenhouseProduct() {
       introDescription: isEn
         ? 'Spring clip serves as an auxiliary tool for installing UV plastic or shading net during greenhouse frame construction. With spring clips, you can install UV plastic neatly and firmly, using the precision clamping method.'
         : 'Spring clip hadir sebagai alat bantu untuk memasang plastik UV atau paranet pada proses pembuatan greenhouse (pembangunan rangkanya). Dengan spring clip, Anda bisa memasang plastik UV dengan rapi dan kuat, dengan metode penjepitan yang dihasilkan oleh bantuan spring clip.',
-      technicalBannerBg: '/assets/img/banner-tek.png',
+      technicalBannerBg: '/assets/greenhouse/spring-clip-technical-banner.jpg',
       technicalBannerText: isEn
         ? 'With spring clips, you can install UV plastic neatly and firmly with precision clamping methods.'
         : 'Dengan spring clip, Anda bisa memasang plastik UV dengan rapi dan kuat, dengan metode penjepitan yang dihasilkan oleh bantuan spring clip.',
-      technicalDrawingImage: '/assets/greenhouse/Group-48096794-3.png',
+      technicalDrawingImage: '/assets/greenhouse/spring-clip-technical-drawing.png',
       model3dUrl: '/assets/greenhouse/Spring-Clip.glb',
       installationVideoUrl: 'https://www.youtube.com/watch?v=FpJ1VMfHloM'
     }

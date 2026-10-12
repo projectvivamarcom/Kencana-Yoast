@@ -62,8 +62,8 @@ export const useNokSpcProduct = () => {
       title: 'Geometri Trapesium Tegas Menambah Kekakuan Struktur Nok',
       description:
         'Profil tekukan SPC (Special Profile Cap) memberikan momen inersia yang tinggi sehingga lembaran nok tidak mudah melengkung atau bergetar saat diterpa angin kencang.',
-      image: '/assets/roofing-walling/aksesoris/spek-nok-spc.png',
-      imageAlt: 'Diagram Spesifikasi Nok SPC Kencana'
+      image: '/assets/roofing-walling/aksesoris/nok-spc-showcase-card1.webp',
+      imageAlt: 'Nok SPC Kencana Profil Trapesium 3D'
     },
     {
       id: 'showcase-2',
@@ -71,8 +71,8 @@ export const useNokSpcProduct = () => {
       title: 'Perlindungan Maksimal dari Air Hujan & Debu Lingkungan',
       description:
         'Menutup celah di puncak atap secara rapat dan kuat, menjaga area bawah atap tetap kering, bersih, dan bebas bocor.',
-      image: '/assets/roofing-walling/aksesoris/nok-spc.png',
-      imageAlt: 'Nok SPC Kencana'
+      image: '/assets/roofing-walling/aksesoris/nok-spc-showcase-card2.webp',
+      imageAlt: 'Perspektif Penutup Puncak Nok SPC Kencana'
     },
     {
       id: 'showcase-3',
@@ -80,8 +80,8 @@ export const useNokSpcProduct = () => {
       title: 'Kekuatan Struktural Puncak Bebas Karat',
       description:
         'Profil tekukan khusus SPC meningkatkan daya tahan terhadap benturan dan getaran angin tanpa risiko berkarat.',
-      image: '/assets/roofing-walling/aksesoris/hero/hero-nok-spc.webp',
-      imageAlt: 'Aplikasi Nok SPC Kencana'
+      image: '/assets/roofing-walling/aksesoris/nok-spc-showcase-card3.webp',
+      imageAlt: 'Tampak Muka Bubungan Nok SPC Kencana'
     }
   ]
 
@@ -199,7 +199,7 @@ export const useNokSpcProduct = () => {
     introDescription:
       'Nok SPC KENCANA adalah aksesori utama pada sistem penutup atap yang berfungsi menutup celah di puncak atap, melindungi bangunan dari debu, air hujan, dan hewan kecil. Memiliki profil tekukan trapesium khusus (Special Profile Cap) dengan lebar 385 mm dan tinggi 105 mm, nok ini memberikan kekakuan mekanis tinggi serta tampilan atap modern dan kokoh. Diproduksi dari baja lapis Zinium bersertifikasi SNI 4096:2007 yang tahan korosi puluhan tahun.',
     sideImage: '/assets/roofing-walling/aksesoris/nok-spc.png',
-    technicalBannerBg: '/assets/roofing-walling/aksesoris/hero/hero-nok-spc.webp',
+    technicalBannerBg: '/assets/roofing-walling/aksesoris/banner-nok-spc.webp',
     technicalBannerText:
       'Menutup celah di puncak atap, melindungi bangunan dari debu, air hujan, dan hewan kecil.',
     technicalDrawingImage: '/assets/roofing-walling/aksesoris/spek-nok-spc.png',

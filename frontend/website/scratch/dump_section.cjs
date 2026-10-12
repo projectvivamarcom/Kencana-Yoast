@@ -1,9 +1,12 @@
 const fs = require('fs');
+const https = require('https');
 
-const html = fs.readFileSync('frontend/website/scratch/page_nok-genteng.html', 'utf8');
-
-const start = html.indexOf('data-id="8ce3916"');
-const end = html.indexOf('data-id="a5f4eff"');
-
-console.log('HTML from 8ce3916 to a5f4eff:\n');
-console.log(html.slice(start, end));
+https.get('https://kencanaindonesia.co.id/detail-produk-roofing-wailing-genteng-genteng-cakra/', { headers: { 'User-Agent': 'Mozilla/5.0' } }, res => {
+  let data = '';
+  res.on('data', chunk => data += chunk);
+  res.on('end', () => {
+    const idx = data.indexOf('id="Aksesoris');
+    fs.writeFileSync('frontend/website/scratch/cakra_aksesoris.html', data.substring(idx, idx + 10000));
+    console.log('Saved', fs.statSync('frontend/website/scratch/cakra_aksesoris.html').size, 'bytes');
+  });
+});

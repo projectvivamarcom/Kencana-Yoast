@@ -99,6 +99,7 @@ useHead({
     <GreenhouseTechnicalBanner
       :banner-bg="productData.technicalBannerBg"
       :banner-text="productData.technicalBannerText"
+      :technical-image="productData.technicalDrawingImage"
       @open-technical-drawing="openTechnicalDrawing"
     />
 

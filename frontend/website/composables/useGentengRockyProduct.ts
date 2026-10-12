@@ -50,6 +50,8 @@ export const useGentengRockyProduct = () => {
     { label: 'Nama Produk', value: 'Genteng Rocky (Klasik, Tora-Tora, Cakra)' },
     { label: 'Finishing', value: 'Taburan pasir dari batu alam' },
     { label: 'Lebar Efektif', value: '800 mm' },
+    { label: 'Lebar Total', value: '890 mm' },
+    { label: 'Jarak Gelombang', value: '200 mm' },
     { label: 'Ukuran 1 Susun', value: '385 x 800 mm' },
     { label: 'Ukuran 2 Susun', value: '770 x 800 mm' },
     { label: 'Ketebalan', value: '0.25 - 0.40 mm' },
@@ -163,51 +165,38 @@ export const useGentengRockyProduct = () => {
   // Compatible accessories
   const accessories: RoofingAccessoryItem[] = [
     {
-      name: 'Nok Genteng Rocky Berpasir Kencana',
-      subtitle: 'Bubungan Nok Genteng Finishing Pasir',
+      name: 'Nok Genteng Metal Kencana',
+      subtitle: 'Bubungan Nok Atap Berpasir / Polos',
       image: '/assets/roofing-walling/aksesoris/nok-genteng.png',
-      badge: 'Matching Granule',
+      badge: 'Matching Profile',
       description:
         'Penutup bubungan genteng metal dengan taburan pasir batu alam yang serasi dan menutup rapat titik temu atap dari tempias air.',
       specs: [
         { label: 'Material', value: 'Zinium AZ100 SNI' },
-        { label: 'Finishing', value: 'Natural Stone Granules' }
+        { label: 'Tipe', value: 'Nok Rocky Berpasir / Color' }
       ]
     },
     {
-      name: 'Nok Bulat Kencana Berpasir',
-      subtitle: 'Bubungan Nok Setengah Lingkaran Berpasir',
+      name: 'Nok Bulat Kencana (Round Ridge)',
+      subtitle: 'Bubungan Nok Setengah Lingkaran',
       image: '/assets/roofing-walling/aksesoris/nok-bulat.png',
-      badge: 'Classic Rocky Ridge',
+      badge: 'Classic Ridge',
       description:
-        'Bubungan melengkung aerodinamis dengan tekstur taburan pasir alami memberikan sentuhan mewah dan elegan pada atap hunian.',
+        'Pilihan nok melengkung aerodinamis memberikan kesan atap klasik tradisional yang rapi dan elegan.',
       specs: [
         { label: 'Lebar Profil', value: '230 mm' },
         { label: 'Finishing', value: 'Matching Warna Pasir' }
       ]
     },
     {
-      name: 'Self Drilling Screw (SDS) Kencana',
-      subtitle: 'Baut Khusus Genteng Metal Ber-Ring EPDM',
-      image: '/assets/roofing-walling/atap/ecoclip-drilling-screw-clean.png',
-      badge: 'Weatherproof Seal',
+      name: 'Drywall Screw',
+      subtitle: 'Sekrup Pengikat Drywall / Gypsum',
+      image: '/assets/roofing-walling/aksesoris/drywall-screw.png',
+      badge: 'Phosphate Coated',
       description:
-        'Baut pengikat berulir tajam dengan ring karet EPDM fleksibel kedap air dan anti-korosi Ruspert.',
+        'Sekrup ini biasanya memiliki ulir yang lebih dalam dan titik yang tajam, serta seringkali dilapis fosfat untuk mencegah korosi.',
       specs: [
-        { label: 'Ukuran', value: '10-16 x 20 mm' },
-        { label: 'Coating', value: 'Ruspert Anti-Corrosion' }
-      ]
-    },
-    {
-      name: 'Reng Baja Ringan Kencana (R30 / R32)',
-      subtitle: 'Tumpuan Reng Presisi Genteng Metal',
-      image: '/assets/roofing-walling/atap/flashing-penutup-clean.png',
-      badge: 'G550 High-Tensile',
-      description:
-        'Profil reng Zinium kuat tarik tinggi G550 dengan jarak presisi 385 mm sebagai tumpuan kokoh Genteng Rocky.',
-      specs: [
-        { label: 'Material', value: 'Baja Ringan G550 SNI' },
-        { label: 'Tinggi', value: '30 mm / 32 mm' }
+        { label: 'Ukuran', value: '8 x 3 | 6 x 1 1/2”\n6 x 2 | 6 x 1 1/4”' }
       ]
     }
   ]
@@ -234,10 +223,10 @@ export const useGentengRockyProduct = () => {
     introDescription:
       'Genteng Rocky KENCANA merupakan perpaduan antara genteng metal berbahan dasar baja lapis Zinium berkualitas tinggi dengan finishing taburan pasir batu alam alami. Lapisan pasir ini secara aktif meredam suara gemuruh hujan deras tropis dan memantulkan radiasi panas matahari, menciptakan ruangan yang lebih sejuk dan hening. Dilengkapi alur kapiler ganda pada overlapping untuk menjamin atap bebas rembesan dan tidak bocor.',
     sideImage: '/assets/roofing-walling/genteng/genteng-rocky.png',
-    technicalBannerBg: '/assets/roofing-walling/genteng/hero/hero-rocky.webp',
+    technicalBannerBg: '/assets/roofing-walling/genteng/genteng-rocky-banner.jpg',
     technicalBannerText:
       'Perpaduan genteng metal dan taburan pasir batu alam BjLAS berkualitas dengan alur kapiler overlapping menjadikan Genteng Rocky aman dari kebocoran.',
-    technicalDrawingImage: '/assets/img/spesifikasi-genteng-rocky-2.png',
+    technicalDrawingImage: '/assets/roofing-walling/genteng/spesifikasi-genteng-rocky.png',
     model3dUrl: '/assets/roofing-walling/genteng/Genteng-Rocky.glb',
     installationVideoUrl: 'https://www.youtube-nocookie.com/embed/N5GcDnf1gok'
   }

@@ -40,7 +40,7 @@ export const useNokGentengProduct = () => {
   // Key metrics 4-column bar
   const keyMetrics: RoofingMetric[] = [
     { label: 'Lebar Profil', value: '230 mm' },
-    { label: 'Tinggi Profil', value: '- mm' },
+    { label: 'Tinggi Profil', value: '30 mm' },
     { label: 'Panjang', value: '3 m' },
     { label: 'Ketebalan', value: '0.25 - 0.40 mm' },
   ]
@@ -49,7 +49,7 @@ export const useNokGentengProduct = () => {
   const specDetails: RoofingSpecDetail[] = [
     { label: 'Nama Produk', value: 'Nok Genteng' },
     { label: 'Lebar Profil', value: '230 mm' },
-    { label: 'Tinggi Profil', value: '- mm' },
+    { label: 'Tinggi Profil', value: '30 mm' },
     { label: 'Panjang', value: '3 m' },
     { label: 'Ketebalan', value: '0.25 - 0.40 mm' },
   ]
@@ -62,8 +62,8 @@ export const useNokGentengProduct = () => {
       title: 'Dirancang Khusus Menutup Puncak Atap Genteng Metal',
       description:
         'Bentuk sudut dan sayap nok yang disesuaikan secara akurat dengan kemiringan atap genteng metal, memberikan kerapatan sempurna pada pertemuan puncak serta jurai luar bangunan hunian.',
-      image: '/assets/roofing-walling/aksesoris/spek-nok-genteng.png',
-      imageAlt: 'Diagram Spesifikasi Nok Genteng Kencana'
+      image: '/assets/roofing-walling/aksesoris/nok-genteng-showcase-card1.webp',
+      imageAlt: 'Nok Genteng Kencana Profil Memanjang 3D'
     },
     {
       id: 'showcase-2',
@@ -71,8 +71,8 @@ export const useNokGentengProduct = () => {
       title: 'Perlindungan Total dari Tempias Air Hujan & Debu',
       description:
         'Mencegah air hujan angin menerobos ke bagian bawah rangka atap sekaligus mempercantik garis estetika arsitektur mahkota atap bangunan Anda.',
-      image: '/assets/roofing-walling/aksesoris/nok-genteng.png',
-      imageAlt: 'Nok Genteng Metal Kencana'
+      image: '/assets/roofing-walling/aksesoris/nok-genteng-showcase-card2.webp',
+      imageAlt: 'Elevasi Puncak Nok Genteng Kencana'
     },
     {
       id: 'showcase-3',
@@ -80,8 +80,8 @@ export const useNokGentengProduct = () => {
       title: 'Harmoni Sempurna dengan Genteng Metal Kencana',
       description:
         'Menyatu rapi dengan garis lekuk genteng metal menghadirkan mahkota atap hunian yang kokoh, elegan, dan tahan bocor seumur bangunan.',
-      image: '/assets/roofing-walling/aksesoris/hero/hero-nok-genteng.jpg',
-      imageAlt: 'Aplikasi Nok Genteng Kencana'
+      image: '/assets/roofing-walling/aksesoris/nok-genteng-showcase-card3.webp',
+      imageAlt: 'Detail Flange Lekukan Nok Genteng Kencana'
     }
   ]
 
@@ -211,7 +211,7 @@ export const useNokGentengProduct = () => {
     introDescription:
       'Nok Genteng KENCANA adalah aksesori utama pada sistem penutup atap yang berfungsi menutup celah di puncak atap dan jurai luar genteng metal. Didesain secara presisi mengikuti geometri atap genteng metal Kencana, nok ini melindungi bangunan dari tempias air hujan, debu, dan hewan kecil. Terbuat dari baja lapis Zinium bersertifikasi SNI 4096:2007 yang tahan karat puluhan tahun.',
     sideImage: '/assets/roofing-walling/aksesoris/nok-genteng.png',
-    technicalBannerBg: '/assets/roofing-walling/aksesoris/hero/hero-nok-genteng.jpg',
+    technicalBannerBg: '/assets/roofing-walling/aksesoris/banner-nok-genteng.webp',
     technicalBannerText:
       'Menutup celah di puncak atap, melindungi bangunan dari debu, air hujan, dan hewan kecil.',
     technicalDrawingImage: '/assets/roofing-walling/aksesoris/spek-nok-genteng.png',

@@ -11,6 +11,7 @@ defineProps<{
   minHeightClass?: string
   overlayClass?: string
   buttonClass?: string
+  technicalImage?: string
 }>()
 
 defineEmits<{
@@ -22,6 +23,7 @@ defineEmits<{
   <ProductTechnicalBanner
     :banner-bg="bannerBg || '/assets/roofing-walling/atap/econine-banner.webp'"
     :banner-text="bannerText"
+    :technical-image="technicalImage"
     :align="align"
     :eyebrow="eyebrow"
     :bg-position="bgPosition"

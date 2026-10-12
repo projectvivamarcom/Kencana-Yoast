@@ -66,8 +66,8 @@ export const useTurbinVentilatorProduct = () => {
       title: 'Sirkulasi Udara Alami 24 Jam Tanpa Biaya Listrik',
       description:
         'Bekerja secara otomatis memanfaatkan perbedaan tekanan termal (thermosiphon) dan hembusan angin luar untuk memutar sirip turbin, mengeluarkan hawa panas dan polutan udara secara terus menerus.',
-      image: '/assets/roofing-walling/aksesoris/spek-turbin-ventilator.png',
-      imageAlt: 'Diagram Spesifikasi Dimensi Turbin Ventilator Kencana'
+      image: '/assets/roofing-walling/aksesoris/turbin-ventilator-showcase-card1.webp',
+      imageAlt: 'Turbin Ventilator Kencana Unit Lengkap'
     },
     {
       id: 'showcase-2',
@@ -75,8 +75,8 @@ export const useTurbinVentilatorProduct = () => {
       title: 'Menurunkan Suhu Ruangan & Menghilangkan Kelembapan',
       description:
         'Membantu meningkatkan produktivitas kerja dengan menciptakan lingkungan kerja pabrik atau gudang yang sejuk, kering, dan bebas dari pengap.',
-      image: '/assets/roofing-walling/aksesoris/turbin-ventilator.png',
-      imageAlt: 'Turbin Ventilator Kencana'
+      image: '/assets/roofing-walling/aksesoris/turbin-ventilator-showcase-card2.webp',
+      imageAlt: 'Sirip Lengkung Kincir Turbin Ventilator Kencana'
     },
     {
       id: 'showcase-3',
@@ -84,8 +84,8 @@ export const useTurbinVentilatorProduct = () => {
       title: 'Konstruksi Aluminium Tahan Karat & Bearing Halus',
       description:
         'Material aluminium tahan cuaca dengan sistem putaran bearing kedap debu dan air, berputar hening tanpa suara bising.',
-      image: '/assets/roofing-walling/aksesoris/hero/hero-turbin-ventilator.webp',
-      imageAlt: 'Aplikasi Turbin Ventilator Kencana'
+      image: '/assets/roofing-walling/aksesoris/turbin-ventilator-showcase-card3.webp',
+      imageAlt: 'Turbin Ventilator Aluminium Kencana 3D'
     }
   ]
 
@@ -195,7 +195,7 @@ export const useTurbinVentilatorProduct = () => {
     introDescription:
       'Turbin Ventilator KENCANA hadir sebagai solusi ventilasi alami yang efisien dan ekonomis untuk meningkatkan sirkulasi udara pada bangunan seperti pabrik, gudang, dan ruang produksi. Dirancang khusus untuk mengeluarkan udara panas dan pengap tanpa memerlukan energi listrik, produk ini menawarkan kinerja hemat energi yang sekaligus ramah lingkungan. Bebas perawatan dan tahan karat sepanjang masa.',
     sideImage: '/assets/roofing-walling/aksesoris/turbin-ventilator.png',
-    technicalBannerBg: '/assets/roofing-walling/aksesoris/hero/hero-turbin-ventilator.webp',
+    technicalBannerBg: '/assets/roofing-walling/aksesoris/banner-turbin-ventilator.webp',
     technicalBannerText:
       'Solusi ventilasi yang efisien dan ekonomis untuk meningkatkan sirkulasi udara pada bangunan tanpa energi listrik.',
     technicalDrawingImage: '/assets/roofing-walling/aksesoris/spek-turbin-ventilator.png',
