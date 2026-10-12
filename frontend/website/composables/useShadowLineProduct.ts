@@ -49,8 +49,8 @@ export const useShadowLineProduct = () => {
     introHeading: 'Shadow Line KENCANA Solusi Rangka Plafon Celah Tali Air Presisi',
     introDescription:
       'Shadow Line KENCANA adalah profil baja ringan berbentuk Z yang dirancang khusus untuk menciptakan efek celah tali air (shadow line) rapi dan modern di sekeliling dinding tepi plafon. Membantu mencegah retak rambut akibat muai susut dinding dan memberikan kesan plafon melayang (floating ceiling) yang mewah.',
-    technicalDrawingImage: '/assets/img/spesifikasi-rangka-plafon.png',
-    technicalBannerBg: '/assets/struktural/exp-plafon-shadow.jpg',
+    technicalDrawingImage: '/assets/struktural/spek-shadow-line.png',
+    technicalBannerBg: '/assets/struktural/banner-shadow-line.jpg',
     technicalBannerText:
       'Profil Z presisi tinggi KENCANA memberikan aksen bayangan arsitektural yang konsisten, tahan korosi, dan mempercantik interior tanpa risiko retak perimeter.',
     installationVideoUrl: 'https://youtu.be/IYDWEcEQcGw?si=XL1eSRwnmNrGWT50'

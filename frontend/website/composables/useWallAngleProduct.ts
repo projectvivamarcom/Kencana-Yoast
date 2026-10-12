@@ -6,7 +6,8 @@ import type {
   RoofingSpecDetail,
   RoofingFeatureItem,
   RoofingTypeItem,
-  RoofingAccessoryItem
+  RoofingAccessoryItem,
+  RoofingShowcaseItem
 } from '~/types/roofing'
 
 export const useWallAngleProduct = () => {
@@ -50,21 +51,23 @@ export const useWallAngleProduct = () => {
     introDescription:
       'Optimalkan desain plafon Anda dengan Wall Angle, solusi rangka pendukung plafon yang dirancang untuk memberikan ketahanan, presisi, dan tampilan akhir yang sempurna. Sebagai elemen penting dalam sistem plafon, Wall Angle berfungsi sebagai sudutan yang menopang dan menyelaraskan pemasangan plafon, memastikan hasil yang kuat dan rapi.',
     technicalDrawingImage: '/assets/img/spesifikasi-rangka-plafon.png',
-    technicalBannerBg: '/assets/struktural/exp-plafon-wall-angle.png',
+    technicalBannerBg: '/assets/struktural/banner-wall-angle-tech.webp',
+    technicalBannerAlign: 'right',
     technicalBannerText:
       'Didesain dengan lapisan anti karat untuk ketahanan maksimal, tidak mudah korosi meskipun dalam lingkungan lembap.'
   }
 
   // 3 HTML Anatomy cards
-  const showcaseItems = [
+  const showcaseItems: RoofingShowcaseItem[] = [
     {
       id: 'showcase-1',
       badge: 'Presisi Sudut',
       title: 'Siku L Presisi 90°',
       description:
         'Ditekuk dengan mesin roll-forming modern menghasilkan sudut siku 90° konsisten yang menopang rangka keliling plafon secara rata tanpa gelombang.',
-      image: '/assets/struktural/card-clean-wall-angle.png',
-      imageAlt: 'Wall Angle Siku L Presisi'
+      image: '/assets/struktural/showcase-wall-angle-presisi.png',
+      imageAlt: 'Wall Angle Siku L Presisi',
+      align: 'left'
     },
     {
       id: 'showcase-2',
@@ -72,8 +75,9 @@ export const useWallAngleProduct = () => {
       title: 'Tahan Korosi & Lembab',
       description:
         'Lapisan Zinium Galvalum melindungi baja dari rembesan air dinding dan semen basah, menjaga perimeter plafon bebas bercak karat.',
-      image: '/assets/struktural/exp-plafon-wall-angle.png',
-      imageAlt: 'Wall Angle Tahan Korosi'
+      image: '/assets/struktural/showcase-wall-angle-tahan-korosi.png',
+      imageAlt: 'Wall Angle Tahan Korosi & Lembab',
+      layout: 'image-left'
     },
     {
       id: 'showcase-3',
@@ -81,8 +85,8 @@ export const useWallAngleProduct = () => {
       title: 'Pertemuan Dinding Rapi',
       description:
         'Memberikan garis batas perimeter plafon yang lurus dan rata, mempermudah pemasangan lis tepi maupun perapian compound gypsum.',
-      image: '/assets/struktural/proyek-hollow-plafon.jpg',
-      imageAlt: 'Wall Angle Finishing Rapi'
+      image: '/assets/struktural/showcase-wall-angle-rapi.png',
+      imageAlt: 'Wall Angle Pertemuan Dinding Rapi'
     }
   ]
 

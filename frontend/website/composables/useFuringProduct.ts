@@ -50,7 +50,7 @@ export const useFuringProduct = () => {
     introDescription:
       'Sistem Rangka Furing Kencana adalah solusi rangka plafon modular berbahan baja ringan Zinium yang dirancang untuk kepraktisan, kecepatan pemasangan, dan kekuatan optimal. Menggunakan sistem suspensi klip (Hanger Plafon & T-Rod) yang fleksibel dan presisi, sistem furing Kencana menghasilkan bidang plafon gantung yang rata sempurna dan kokoh.',
     technicalDrawingImage: '/assets/img/spesifikasi-rangka-plafon.png',
-    technicalBannerBg: '/assets/struktural/exp-plafon-furing-modern.jpg',
+    technicalBannerBg: '/assets/struktural/banner-furing-tech.webp',
     technicalBannerText:
       'Sistem rangka plafon furing KENCANA dengan komponen hanger modular dan batang furing Zinium G550, menghadirkan struktur gantung plafon yang kokoh, lurus, dan tahan karat.',
     installationVideoUrl: 'https://youtu.be/0yAiYbOEU84?si=YWsGeqw7ahtbBmjO'
