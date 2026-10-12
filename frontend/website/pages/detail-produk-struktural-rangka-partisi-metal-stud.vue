@@ -91,6 +91,7 @@ useHead({
     <RoofingTechnicalBanner
       :banner-bg="productData.technicalBannerBg"
       :banner-text="productData.technicalBannerText"
+      :technical-image="productData.technicalDrawingImage"
       @open-technical-drawing="openTechnicalDrawing"
     />
 
@@ -122,13 +123,6 @@ useHead({
         />
       </div>
 
-      <!-- 10. Panduan Instalasi Section -->
-      <RoofingInstallation
-        :steps="installationSteps"
-        title="Panduan &amp; Petunjuk Instalasi"
-        subtitle="Ikuti panduan resmi teknisi KENCANA untuk hasil perakitan rangka partisi yang presisi, kokoh, dan rapi sempurna."
-        safety-warning="Peringatan Teknis: Gunakan sekrup khusus drywall bugle head dengan jarak maksimum 30 cm untuk memastikan papan gipsum terpasang kokoh pada rusuk knurling Metal Stud."
-      />
     </main>
        <!-- 6. Prefooter Banner: Membangun Negeri Bersama KENCANA (Full-Width Edge-to-Edge) -->
     <section class="w-full bg-[#C90000] overflow-hidden leading-none block">

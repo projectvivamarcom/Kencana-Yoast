@@ -22,7 +22,7 @@ const categoryData = computed(() => getCategoryById(props.categoryId) || getCate
     <SubStrukturalHero :category="categoryData" />
 
     <!-- Section 2: Product Cards Grid -->
-    <SubStrukturalProductGrid :products="categoryData.products" />
+    <SubStrukturalProductGrid :products="categoryData.products" :category-id="categoryData.id" />
 
     <!-- Section 3: Referensi Proyek Banner -->
     <SubStrukturalProjectBanner :banner="categoryData.projectBanner" />

@@ -1,12 +1,12 @@
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
-$Host.UI.RawUI.WindowTitle = "Kencana Indonesia - Official Share Review System"
+$Host.UI.RawUI.WindowTitle = "Kencana Indonesia - Share Review System"
 Clear-Host
 
 $baseDir = $PSScriptRoot
-if (!$baseDir) { $baseDir = "d:\Website\KMB\Project-kencana-new" }
+if (!$baseDir) { $baseDir = "c:\Kencana-Yoast" }
 
 Write-Host "==========================================================================" -ForegroundColor Red
-Write-Host "         KENCANA INDONESIA - SISTEM SHARE REVIEW RESMI                    " -ForegroundColor Yellow
+Write-Host "         KENCANA INDONESIA - ALL-IN-ONE SHARE REVIEW SYSTEM               " -ForegroundColor Yellow
 Write-Host "==========================================================================" -ForegroundColor Red
 Write-Host ""
 
@@ -40,41 +40,78 @@ if (!$adminRunning) {
     Write-Host "  -> Admin Panel (Port 5173): AKTIF" -ForegroundColor Green
 }
 
-# 2. Membersihkan proses tunnel lama & menghubungkan Cloudflare Tunnel Resmi
+# 2. Membersihkan proses tunnel lama & menghubungkan ke internet
 Write-Host ""
-Write-Host "[2/3] Menghubungkan Cloudflare Tunnel kencana-review..." -ForegroundColor Cyan
+Write-Host "[2/3] Menghubungkan Cloudflare Tunnel ke internet..." -ForegroundColor Cyan
 
 Stop-Process -Name cloudflared -Force -ErrorAction SilentlyContinue
 Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -like "*localtunnel*" } | ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }
 
+$cfWebLog = [System.IO.Path]::GetTempFileName()
+$cfAdminLog = [System.IO.Path]::GetTempFileName()
+
 $cfExe = "C:\Program Files (x86)\cloudflared\cloudflared.exe"
-$cfJob = Start-Process -FilePath $cfExe -ArgumentList "tunnel run kencana-review" -WindowStyle Hidden -PassThru
+if (!(Test-Path $cfExe)) {
+    $cfExe = (Get-Command cloudflared -ErrorAction SilentlyContinue | Select-Object -ExpandProperty Source)
+}
 
-# Tunggu 3 detik untuk koneksi stabil
-Start-Sleep -Seconds 3
+$cfWebJob = $null
+$cfAdminJob = $null
+$cfWebUrl = ""
+$cfAdminUrl = ""
 
-$webReviewUrl = "https://review.kencanaindonesia.co.id"
-$adminReviewUrl = "https://admin-review.kencanaindonesia.co.id"
+if ($cfExe -and (Test-Path $cfExe)) {
+    $cfWebJob = Start-Process -FilePath $cfExe -ArgumentList "tunnel --url http://localhost:3000 --http-host-header localhost:3000" -RedirectStandardError $cfWebLog -WindowStyle Hidden -PassThru
+    $cfAdminJob = Start-Process -FilePath $cfExe -ArgumentList "tunnel --url http://localhost:5173 --http-host-header localhost:5173" -RedirectStandardError $cfAdminLog -WindowStyle Hidden -PassThru
+}
 
-# Salin otomatis link website ke Clipboard Windows
-Set-Clipboard -Value $webReviewUrl -ErrorAction SilentlyContinue
+Write-Host "  -> Mengambil link publik Cloudflare..." -ForegroundColor Yellow -NoNewline
 
-Write-Host "[3/3] Sistem review resmi telah aktif!" -ForegroundColor Green
+for ($i = 0; $i -lt 30; $i++) {
+    Start-Sleep -Milliseconds 500
+    Write-Host -NoNewline "."
+
+    if (!$cfWebUrl -and (Test-Path $cfWebLog)) {
+        $m = Select-String -Path $cfWebLog -Pattern 'https://[a-zA-Z0-9-]+\.trycloudflare\.com'
+        if ($m) { $cfWebUrl = $m.Matches[0].Value }
+    }
+    if (!$cfAdminUrl -and (Test-Path $cfAdminLog)) {
+        $m = Select-String -Path $cfAdminLog -Pattern 'https://[a-zA-Z0-9-]+\.trycloudflare\.com'
+        if ($m) { $cfAdminUrl = $m.Matches[0].Value }
+    }
+    if ($cfWebUrl -and $cfAdminUrl) { break }
+}
+Write-Host " SIAP!" -ForegroundColor Green
+
+# Salin link website utama ke clipboard otomatis
+if ($cfWebUrl) {
+    Set-Clipboard -Value $cfWebUrl -ErrorAction SilentlyContinue
+}
+
+Write-Host "[3/3] Sistem review siap digunakan!" -ForegroundColor Green
 
 # 3. Tampilkan Dashboard Bersih & Profesional
 Clear-Host
 Write-Host "==========================================================================" -ForegroundColor Red
-Write-Host "         KENCANA INDONESIA - LINK REVIEW RESMI TELAH AKTIF                " -ForegroundColor Green
+Write-Host "         KENCANA INDONESIA - LINK REVIEW TELAH AKTIF                      " -ForegroundColor Green
 Write-Host "==========================================================================" -ForegroundColor Red
 Write-Host ""
-Write-Host "  LINK RESMI PERMANEN (TANPA PASSWORD & TIDAK AKAN BERUBAH):" -ForegroundColor Yellow
-Write-Host "      >> Website    : $webReviewUrl" -ForegroundColor Cyan
-Write-Host "      >> Admin Panel: $adminReviewUrl" -ForegroundColor Cyan
-Write-Host ""
-Write-Host "  INFO:" -ForegroundColor White
-Write-Host "  * 100% Bebas Password (siapapun yang klik langsung masuk)." -ForegroundColor Gray
-Write-Host "  * Link Website SUDAH OTOMATIS TERSALIN ke Clipboard Anda!" -ForegroundColor Magenta
-Write-Host "    (Cukup buka WhatsApp / Chat tim lalu tekan Ctrl + V)." -ForegroundColor Magenta
+if ($cfWebUrl -or $cfAdminUrl) {
+    Write-Host "  LINK RESMI REVIEW (BEBAS PASSWORD & LANGSUNG BISA DIAKSES):" -ForegroundColor Yellow
+    if ($cfWebUrl) {
+        Write-Host "      >> Website    : $cfWebUrl" -ForegroundColor Cyan
+    }
+    if ($cfAdminUrl) {
+        Write-Host "      >> Admin Panel: $cfAdminUrl" -ForegroundColor Cyan
+    }
+    Write-Host ""
+    Write-Host "  INFO:" -ForegroundColor White
+    Write-Host "  * 100% Bebas Password (siapapun yang klik langsung masuk)." -ForegroundColor Gray
+    Write-Host "  * Link Website SUDAH OTOMATIS TERSALIN ke Clipboard Anda!" -ForegroundColor Magenta
+    Write-Host "    (Cukup buka WhatsApp / Chat tim lalu tekan Ctrl + V)." -ForegroundColor Magenta
+} else {
+    Write-Host "  Gagal mendapatkan link tunnel. Pastikan koneksi internet stabil." -ForegroundColor Red
+}
 Write-Host ""
 Write-Host "==========================================================================" -ForegroundColor Red
 Write-Host "  STATUS: SEMUA SISTEM (WEBSITE, ADMIN, DATABASE API) ONLINE              " -ForegroundColor Green
@@ -93,9 +130,11 @@ try {
 } finally {
     Write-Host ""
     Write-Host "Menghentikan Cloudflare Tunnel..." -ForegroundColor Yellow
-    if ($cfJob -and !$cfJob.HasExited) { Stop-Process -Id $cfJob.Id -Force -ErrorAction SilentlyContinue }
+    if ($cfWebJob -and !$cfWebJob.HasExited) { Stop-Process -Id $cfWebJob.Id -Force -ErrorAction SilentlyContinue }
+    if ($cfAdminJob -and !$cfAdminJob.HasExited) { Stop-Process -Id $cfAdminJob.Id -Force -ErrorAction SilentlyContinue }
     Stop-Process -Name cloudflared -Force -ErrorAction SilentlyContinue
+    if ($cfWebLog -and (Test-Path $cfWebLog)) { Remove-Item $cfWebLog -ErrorAction SilentlyContinue }
+    if ($cfAdminLog -and (Test-Path $cfAdminLog)) { Remove-Item $cfAdminLog -ErrorAction SilentlyContinue }
     Write-Host "Semua akses review telah dimatikan dengan aman. Komputer Anda tertutup kembali." -ForegroundColor Green
     Start-Sleep -Seconds 1
 }
-

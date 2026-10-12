@@ -1,19 +1,14 @@
 import urllib.request
 import re
 
-try:
-    with urllib.request.urlopen('http://localhost:3000', timeout=5) as res:
-        html = res.read().decode('utf-8', errors='ignore')
-        print('HTTP status:', res.status)
-        if 'bajaberat-clean' in html:
-            print('Found bajaberat-clean in HTML!')
-        if 'prod-kanalum-clean' in html:
-            print('Found OLD prod-kanalum-clean in HTML!')
-        
-        imgs = re.findall(r'/assets/[^\s\"\'<>]+\.png', html)
-        print('Matching assets in HTML:')
-        for img in set(imgs):
-            if any(k in img for k in ['baja', 'kanalum', 'clean', 'home']):
-                print(' ', img)
-except Exception as e:
-    print('Error:', e)
+url = "http://localhost:3000/detail-produk-struktural-baja-berat-kanalum"
+req = urllib.request.urlopen(url)
+html = req.read().decode('utf-8')
+
+# Search for banner background
+print("Matches for banner-kanalum or exp-kanalum:")
+for m in re.finditer(r'background-image:[^;]+', html):
+    print("Found background-image:", m.group(0))
+
+for m in re.finditer(r'/assets/struktural/[^"\'\s]+', html):
+    print("Found asset:", m.group(0))

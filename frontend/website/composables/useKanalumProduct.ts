@@ -58,34 +58,25 @@ export const useKanalumProduct = () => {
     { label: 'Lapisan', value: 'Aluminium - Seng (Hot-Dip) 100 gram/m²' },
   ]
 
-  // Showcase Cards
+  // Showcase Cards matching Figma design
   const showcaseItems: RoofingShowcaseItem[] = [
     {
       id: 'showcase-1',
-      badge: 'Lebih Praktis Tanpa Cat',
-      title: 'Hemat Biaya Proyek & Bebas Repot Pengecatan Meni',
-      description:
-        'Kanalum KENCANA telah dilapisi Aluminium-Seng Hot-Dip 100 g/m² langsung dari pabrik. Kontraktor dapat menghemat puluhan juta rupiah biaya bahan cat, upah tukang labur meni, dan mempercepat serah terima proyek pergudangan.',
-      image: '/assets/struktural/spek-kanalum.png',
-      imageAlt: 'Diagram Spesifikasi Kanalum Kencana'
+      title: 'Struktur lebih kokoh',
+      image: '/assets/struktural/showcase-kanalum-kokoh.webp',
+      imageAlt: 'Struktur lebih kokoh Kanalum KENCANA'
     },
     {
       id: 'showcase-2',
-      badge: 'Terdapat Lubang Support',
-      title: 'Lubang Trekstang Pabrikasi Mempercepat Erection Rangka',
-      description:
-        'Kanalum dilengkapi lubang presisi untuk pemasangan baut trekstang (sag rod) sehingga teknisi di lapangan tidak perlu repot mengebor satu per satu di ketinggian atap.',
-      image: '/assets/struktural/prod-sub-kanalum.webp',
-      imageAlt: 'Kanalum C Berat Kencana'
+      title: 'Berlapis Aluminium-Zinc (AZ) 100',
+      image: '/assets/struktural/showcase-kanalum-az100.webp',
+      imageAlt: 'Berlapis Aluminium-Zinc (AZ) 100'
     },
     {
       id: 'showcase-3',
-      badge: 'Lapisan Anti Karat Hot-Dip',
-      title: 'Perlindungan Seng-Aluminium Hot-Dip Tahan Korosi',
-      description:
-        'Lapisan pelindung paduan Aluminium-Seng 100 g/m² memberikan ketahanan korosi jangka panjang bahkan di lingkungan industri yang korosif.',
-      image: '/assets/struktural/prod-kanalum-clean.png',
-      imageAlt: 'Profil Kanalum Kencana Bersih'
+      title: 'Tahan karat',
+      image: '/assets/struktural/showcase-kanalum-tahan-karat.webp',
+      imageAlt: 'Tahan karat'
     }
   ]
 
@@ -230,17 +221,17 @@ export const useKanalumProduct = () => {
     parentCategoryUrl: '/produk-struktural-2',
     subCategory: 'Rangka Baja Berat',
     subCategoryUrl: '/produk-sub-struktural-rangka-baja-berat',
-    heroBgImage: '/assets/struktural/exp-kanalum-praktis.jpg',
+    heroBgImage: '/assets/struktural/hero-kanalum.webp',
     introBadge: 'PENGGANTI CNP BAJA KONVENSIONAL LAPIS ZINIUM AZ 100',
     introHeading: 'Kanalum',
     introDescription:
       'Kanalum adalah salah satu pengganti CNP baja konvensional yang sudah dilapisi Aluminium - Seng (Hot-Dip) 100 gram / M2, sehingga tahan karat dan tidak perlu pengecatan lagi.',
     sideImage: '/assets/struktural/prod-kanalum-clean.png',
     horizontalProductImage: '/assets/struktural/prod-kanalum-clean.png',
-    technicalBannerBg: '/assets/struktural/exp-kanalum-praktis.jpg',
+    technicalBannerBg: '/assets/struktural/banner-kanalum-tech.webp',
     technicalBannerText:
       'Pengganti CNP baja konvensional yang sudah dilapisi Aluminium - Seng (Hot-Dip) 100 gram / M2',
-    technicalDrawingImage: '/assets/struktural/spek-kanalum.png',
+    technicalDrawingImage: '/assets/struktural/spek-kanalum-teknis.png',
     model3dUrl: '/assets/struktural/Kanalum-C150.glb',
     installationVideoUrl: 'https://www.youtube-nocookie.com/embed/g2D2qUe173E'
   }

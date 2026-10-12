@@ -51,7 +51,7 @@ useHead({
       content:
         'Kanal C KENCANA hadir sebagai solusi rangka baja ringan bangunan dengan ketebalan pasti dan tahan terhadap karat. Produk ini umum digunakan untuk rangka atap dan kuda-kuda baja ringan.'
     },
-    { property: 'og:image', content: '/assets/struktural/Group-48096767-scaled.png' },
+    { property: 'og:image', content: '/assets/struktural/hero-kanal-c-konstruksi.webp' },
     { property: 'og:type', content: 'product' },
     { property: 'og:site_name', content: 'Kencana Ahlinya Baja Ringan' }
   ],
@@ -90,6 +90,7 @@ useHead({
     <RoofingTechnicalBanner
       :banner-bg="productData.technicalBannerBg"
       :banner-text="productData.technicalBannerText"
+      :technical-image="productData.technicalDrawingImage"
       @open-technical-drawing="openTechnicalDrawing"
     />
 
@@ -119,11 +120,9 @@ useHead({
         />
       </div>
 
-      <!-- Video Panduan & Checklist Instalasi -->
-      <RoofingInstallation
-        :video-url="productData.installationVideoUrl"
-        :steps="installationSteps"
-        video-caption="Cara Pasang Rangka Atap Baja Ringan Kanal C KENCANA"
+      <!-- Aksesoris & Penunjang: Drilling Screw -->
+      <RoofingAccessories
+        :accessories="accessories"
       />
     </main>
 

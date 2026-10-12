@@ -51,7 +51,7 @@ useHead({
       content:
         'Reng Asimetris KENCANA berdesain sudut asimetris presisi untuk dudukan genteng metal, keramik, dan beton tanpa mudah melintir.'
     },
-    { property: 'og:image', content: '/assets/struktural/prod-reng-asimetris-raw.png' },
+    { property: 'og:image', content: '/assets/struktural/hero-reng-asimetris.webp' },
     { property: 'og:type', content: 'product' },
     { property: 'og:site_name', content: 'Kencana Ahlinya Baja Ringan' }
   ],
@@ -119,10 +119,9 @@ useHead({
         />
       </div>
 
-      <!-- Video Panduan & Checklist Instalasi -->
-      <RoofingInstallation
-        :video-url="productData.installationVideoUrl"
-        :steps="installationSteps"
+      <!-- Aksesoris & Penunjang: Drilling Screw -->
+      <RoofingAccessories
+        :accessories="accessories"
       />
     </main>
 

@@ -330,18 +330,34 @@ export const useSubStrukturalProducts = (categoryId?: string) => {
           {
             id: 'hollow-plafon',
             name: 'Hollow Plafon',
-            title: 'Hollow Plafon',
+            title: 'Hollow',
             subtitle: isEn ? 'Main Suspension Furring for Ceiling' : 'Rangka Batang Utama Penggantung Plafon',
             description: isEn
               ? 'Rust-resistant light steel hollow with KENCANA wave stiffener emboss for a flat, ripple-free ceiling grid.'
               : 'Hollow baja ringan tahan karat dengan motif emboss pengaku gelombang KENCANA untuk bidang plafon yang rata dan bebas gelombang melendut.',
-            image: '/assets/struktural/card-clean-hollow.png',
+            image: '/assets/struktural/card-plafon-hollow.png',
             alt: isEn ? 'Kencana Ceiling Hollow' : 'Hollow Plafon Kencana',
             badge: 'ZINIUM SNI',
             specs: isEn
               ? ['Length: 4 m', 'Thickness: 0.25 - 0.60 mm', 'Sizes: 13x33 to 40x40 mm']
               : ['Panjang: 4 m', 'Ketebalan: 0.25 - 0.60 mm', 'Ukuran: 13x33 s/d 40x40 mm'],
             href: '/detail-produk-struktural-rangka-plafon-hollow'
+          },
+          {
+            id: 'furing-system',
+            name: 'Furing System',
+            title: 'Furing',
+            subtitle: isEn ? 'Modular Fast-Track Ceiling Framing System' : 'Sistem Rangka Plafon Modular Cepat Pasang',
+            description: isEn
+              ? 'Modular suspended ceiling system utilizing interlocking suspension clips for maximum assembly speed in commercial high-rises.'
+              : 'Sistem rangka gantung plafon modular menggunakan klip suspensi interlock untuk efisiensi kecepatan pasang maksimal pada proyek gedung bertingkat.',
+            image: '/assets/struktural/card-plafon-furing.png',
+            alt: isEn ? 'Kencana Furring System' : 'Furing System Kencana',
+            badge: 'MODULAR SYSTEM',
+            specs: isEn
+              ? ['Profile Height: 33 | 35 mm', 'Flange Height: 15 mm', 'Thickness: 0.35 - 0.60 mm', 'Length: Custom']
+              : ['Tinggi Profil: 33 | 35 mm', 'Tinggi Sayap: 15 mm', 'Ketebalan: 0.35 - 0.60 mm', 'Panjang: Custom'],
+            href: '/detail-produk-struktural-rangka-plafon-furing'
           },
           {
             id: 'wall-angle',
@@ -351,7 +367,7 @@ export const useSubStrukturalProducts = (categoryId?: string) => {
             description: isEn
               ? 'Precision L-shaped angle profile serving as perimeter seating for ceiling hollow along masonry/drywall boundaries.'
               : 'Profil siku L berdimensi presisi sebagai penumpu keliling hollow plafon pada tepi dinding bata/gypsum untuk kerapian sambungan perimeter.',
-            image: '/assets/struktural/card-clean-wall-angle.png',
+            image: '/assets/struktural/card-plafon-wall-angle.png',
             alt: isEn ? 'Kencana Wall Angle' : 'Wall Angle Kencana',
             badge: 'PERIMETER SIKU',
             specs: isEn
@@ -367,29 +383,13 @@ export const useSubStrukturalProducts = (categoryId?: string) => {
             description: isEn
               ? 'Special Z-profile creating an elegant architectural shadow gap where ceiling meets walls without hairline cracks.'
               : 'Profil Z khusus untuk menciptakan efek tali air (shadow gap) elegan dan modern pada batas pertemuan plafon dengan dinding tanpa retak rambut.',
-            image: '/assets/struktural/card-clean-shadow-line.png',
+            image: '/assets/struktural/card-plafon-shadow-line.png',
             alt: isEn ? 'Kencana Shadow Line' : 'Shadow Line Kencana',
             badge: 'ARSITEKTURAL',
             specs: isEn
               ? ['Width: 25 mm + 10 mm', 'Gap Depth: 10 mm', 'Length: 3 m', 'Thickness: 0.35 - 0.50 mm']
               : ['Lebar: 25 mm + 10 mm', 'Tinggi Lekukan: 10 mm', 'Panjang: 3 m', 'Ketebalan: 0.35 - 0.50 mm'],
             href: '/detail-produk-struktural-rangka-atap-shadow-line'
-          },
-          {
-            id: 'furing-system',
-            name: 'Furing System',
-            title: 'Furing System',
-            subtitle: isEn ? 'Modular Fast-Track Ceiling Framing System' : 'Sistem Rangka Plafon Modular Cepat Pasang',
-            description: isEn
-              ? 'Modular suspended ceiling system utilizing interlocking suspension clips for maximum assembly speed in commercial high-rises.'
-              : 'Sistem rangka gantung plafon modular menggunakan klip suspensi interlock untuk efisiensi kecepatan pasang maksimal pada proyek gedung bertingkat.',
-            image: '/assets/struktural/card-clean-furing.png',
-            alt: isEn ? 'Kencana Furring System' : 'Furing System Kencana',
-            badge: 'MODULAR SYSTEM',
-            specs: isEn
-              ? ['Profile Height: 33 | 35 mm', 'Flange Height: 15 mm', 'Thickness: 0.35 - 0.60 mm', 'Length: Custom']
-              : ['Tinggi Profil: 33 | 35 mm', 'Tinggi Sayap: 15 mm', 'Ketebalan: 0.35 - 0.60 mm', 'Panjang: Custom'],
-            href: '/detail-produk-struktural-rangka-plafon-furing'
           }
         ],
         projectBanner: {

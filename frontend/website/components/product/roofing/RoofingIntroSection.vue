@@ -72,18 +72,18 @@ withDefaults(
         <!-- 2-Column Grid: Featured Large Card (Left: 7 cols) + 2 Stacked Cards (Right: 5 cols) -->
         <div v-if="showcaseItems.length >= 3" class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
           <!-- Featured Card: Left 7 cols -->
-          <div class="lg:col-span-7 bg-white rounded-2xl sm:rounded-3xl p-5 sm:p-7 border border-slate-200/90 shadow-xs hover:shadow-md hover:border-slate-300 transition-all duration-300 flex flex-col justify-between group">
+          <div class="lg:col-span-7 bg-white rounded-2xl sm:rounded-3xl p-6 sm:p-8 border border-slate-200/90 shadow-xs hover:shadow-md hover:border-slate-300 transition-all duration-300 flex flex-col justify-between group">
             <div class="relative w-full flex-1 min-h-[220px] sm:min-h-[260px] lg:min-h-[290px] flex items-center justify-center overflow-hidden mb-3 bg-transparent rounded-2xl p-2 sm:p-4">
               <img
                 :src="showcaseItems[0].image"
                 :alt="showcaseItems[0].imageAlt || showcaseItems[0].title"
-                class="max-w-full max-h-full w-auto h-auto object-contain filter drop-shadow-[0_8px_20px_rgba(0,0,0,0.07)] group-hover:scale-105 transition-transform duration-500"
+                class="max-w-full max-h-[330px] w-auto h-auto object-contain filter drop-shadow-[0_8px_20px_rgba(0,0,0,0.07)] group-hover:scale-105 transition-transform duration-500"
                 loading="lazy"
                 @error="(e: any) => { if (e?.target) e.target.style.display = 'none' }"
               />
             </div>
-            <div class="pt-2">
-              <h4 class="text-base sm:text-lg lg:text-xl font-extrabold text-slate-900 leading-snug">
+            <div class="pt-2 text-center">
+              <h4 class="text-base sm:text-lg lg:text-xl font-bold text-slate-800 leading-snug">
                 {{ showcaseItems[0].title }}
               </h4>
             </div>
@@ -91,32 +91,32 @@ withDefaults(
 
           <!-- Stacked Cards: Right 5 cols -->
           <div class="lg:col-span-5 flex flex-col gap-4 sm:gap-5 justify-between">
-            <!-- Card 2: Image Left, Title Right (matching Figma) -->
-            <div class="bg-white rounded-2xl sm:rounded-3xl p-5 sm:p-6 border border-slate-200/90 shadow-xs hover:shadow-md hover:border-slate-300 transition-all duration-300 flex flex-col sm:flex-row items-center justify-between group flex-1 gap-3 sm:gap-4">
-              <div class="relative w-full sm:w-[54%] h-[120px] sm:h-[135px] lg:h-[145px] flex items-center justify-center sm:justify-start overflow-hidden bg-transparent rounded-xl">
+            <!-- Card 2: Title Top, Image Center/Bottom (matching Figma Image 4) -->
+            <div class="bg-white rounded-2xl sm:rounded-3xl p-5 sm:p-6 border border-slate-200/90 shadow-xs hover:shadow-md hover:border-slate-300 transition-all duration-300 flex flex-col items-center justify-between group flex-1 gap-2">
+              <div class="w-full text-center pt-1">
+                <h4 class="text-sm sm:text-base font-bold text-slate-800 leading-snug">
+                  {{ showcaseItems[1].title }}
+                </h4>
+              </div>
+              <div class="relative w-full h-[120px] sm:h-[135px] lg:h-[145px] flex items-center justify-center overflow-hidden bg-transparent rounded-xl">
                 <img
                   :src="showcaseItems[1].image"
                   :alt="showcaseItems[1].imageAlt || showcaseItems[1].title"
-                  class="max-w-full max-h-full w-auto h-auto object-contain sm:object-left filter drop-shadow-[0_6px_16px_rgba(0,0,0,0.06)] group-hover:scale-105 transition-transform duration-500"
+                  class="max-w-full max-h-full w-auto h-auto object-contain filter drop-shadow-[0_6px_16px_rgba(0,0,0,0.06)] group-hover:scale-105 transition-transform duration-500"
                   loading="lazy"
                   @error="(e: any) => { if (e?.target) e.target.style.display = 'none' }"
                 />
               </div>
-              <div class="w-full sm:w-[46%] pt-1 sm:pt-0">
-                <h4 class="text-sm sm:text-base font-extrabold text-slate-900 leading-snug">
-                  {{ showcaseItems[1].title }}
-                </h4>
-              </div>
             </div>
 
-            <!-- Card 3: Title Left, Image Right (matching Figma & proportional) -->
-            <div class="bg-white rounded-2xl sm:rounded-3xl p-5 sm:p-6 border border-slate-200/90 shadow-xs hover:shadow-md hover:border-slate-300 transition-all duration-300 flex flex-col sm:flex-row items-center justify-between group flex-1 gap-3 sm:gap-4">
-              <div class="w-full sm:w-[46%] order-2 sm:order-1 pt-1 sm:pt-0">
-                <h4 class="text-sm sm:text-base font-extrabold text-slate-900 leading-snug">
+            <!-- Card 3: Title Left, Image Right (matching Figma Image 4) -->
+            <div class="bg-white rounded-2xl sm:rounded-3xl p-5 sm:p-6 border border-slate-200/90 shadow-xs hover:shadow-md hover:border-slate-300 transition-all duration-300 flex flex-col sm:flex-row items-center justify-between group flex-1 gap-4">
+              <div class="w-full sm:w-[38%] pt-1 sm:pt-0">
+                <h4 class="text-sm sm:text-base font-bold text-slate-800 leading-snug">
                   {{ showcaseItems[2].title }}
                 </h4>
               </div>
-              <div class="relative w-full sm:w-[54%] order-1 sm:order-2 h-[120px] sm:h-[135px] lg:h-[145px] flex items-center justify-center sm:justify-end overflow-hidden bg-transparent rounded-xl">
+              <div class="relative w-full sm:w-[62%] h-[120px] sm:h-[135px] lg:h-[145px] flex items-center justify-center sm:justify-end overflow-hidden bg-transparent rounded-xl">
                 <img
                   :src="showcaseItems[2].image"
                   :alt="showcaseItems[2].imageAlt || showcaseItems[2].title"

@@ -30,10 +30,7 @@ export const useRengProduct = () => {
   const navSections: NavSectionItem[] = [
     { id: 'Spesifikasi', label: 'Spesifikasi' },
     { id: 'Fitur&Keunggulan', label: 'Fitur & Keunggulan' },
-    { id: 'Tipe', label: 'Tipe & Varian' },
-    { id: 'Aksesoris&Penunjang', label: 'Aksesori & Penunjang' },
-    { id: 'ProdukTerkait', label: 'Produk Terkait' },
-    { id: 'Instalasi', label: 'Instalasi' }
+    { id: 'Aksesoris&Penunjang', label: 'Aksesori & Penunjang' }
   ]
 
   const colorSwatches: ColorSwatchItem[] = getZiniumColorSwatches()
@@ -56,25 +53,25 @@ export const useRengProduct = () => {
     { label: 'Standar Mutu', value: 'SNI BjLAS 4096:2007/2019, SNI 8399:2017' },
   ]
 
-  // Showcase Cards matching Excel (3 HTML cards)
+  // Showcase Cards matching Figma Image 4 (3 HTML cards)
   const showcaseItems: RoofingShowcaseItem[] = [
     {
       id: 'showcase-1',
-      title: 'Dudukan genteng lebih stabil',
-      image: '/assets/struktural/spek-reng-asimetris.png',
-      imageAlt: 'Dudukan genteng lebih stabil Reng Asimetris'
+      title: 'Membuat genteng tidak mudah merosot',
+      image: '/assets/struktural/showcase-reng-tak-merosot.webp',
+      imageAlt: 'Membuat genteng tidak mudah merosot'
     },
     {
       id: 'showcase-2',
-      title: 'Profil asimetris presisi',
-      image: '/assets/struktural/prod-sub-reng-asimetris.webp',
-      imageAlt: 'Profil asimetris presisi Reng Asimetris'
+      title: 'Berlapis Aluminium-Zinc (AZ) 100',
+      image: '/assets/struktural/showcase-reng-az100.webp',
+      imageAlt: 'Berlapis Aluminium-Zinc (AZ) 100'
     },
     {
       id: 'showcase-3',
-      title: 'Struktur reng kokoh',
-      image: '/assets/struktural/prod-reng-asimetris-raw.png',
-      imageAlt: 'Struktur reng kokoh Reng Asimetris'
+      title: 'Tahan karat',
+      image: '/assets/struktural/showcase-reng-tahan-karat.webp',
+      imageAlt: 'Tahan karat'
     }
   ]
 
@@ -155,50 +152,17 @@ export const useRengProduct = () => {
     }
   ]
 
-  // Compatible accessories
+  // Compatible accessories matching user request & original catalog
   const accessories: RoofingAccessoryItem[] = [
     {
-      name: 'Kanal C (Truss) KENCANA',
-      subtitle: 'Profil Kasau Kuda-Kuda Baja Ringan Zinium G550',
-      image: '/assets/struktural/prod-sub-kanal-c.webp',
-      badge: 'Kasau Match',
-      description: 'Kasau utama rangka kuda-kuda tempat reng bertumpu dan disekrup dengan kuat.',
+      name: 'Drilling Screw',
+      titleColor: 'text-[#C90000]',
+      image: '/assets/struktural/acc-drilling-screw.png',
+      badge: 'Fastener Resmi',
+      description:
+        'Self Drilling Screw (SDS),juga disebut sekrup TEK, mirip dengan sekrup lembaran logam, tetapi dengan ujung ‘model mata bor’ yang mengebor sendiri lubang pilotnya.',
       specs: [
-        { label: 'Panjang', value: '6.00 Meter' },
-        { label: 'Standar', value: 'SNI 8399:2017' }
-      ]
-    },
-    {
-      name: 'Self Drilling Screw (SDS) Reng Hex Head',
-      subtitle: 'Sekrup Khusus Sayap Reng Baja Ringan',
-      image: '/assets/pendukung/baut.webp',
-      badge: 'Fastener',
-      description: 'Sekrup pengikat sayap reng ke kasau kanal C dengan ulir halus berdaya cengkeram tinggi.',
-      specs: [
-        { label: 'Ukuran', value: '10-16 x 16 mm' },
-        { label: 'Tipe Kepala', value: 'Hex Washer Head' }
-      ]
-    },
-    {
-      name: 'Genteng Metal KENCANA',
-      subtitle: 'Genteng Zinium Cakra, Klasik & Rocky Berpasir',
-      image: '/assets/roofing-walling/genteng/genteng-cakra.png',
-      badge: 'Roof Tile Match',
-      description: 'Penutup atap genteng metal Zinium varian Cakra, Klasik, Rocky, dan Tora-Tora.',
-      specs: [
-        { label: 'Lebar Efektif', value: '800 mm' },
-        { label: 'Bahan', value: 'Zinium AZ100' }
-      ]
-    },
-    {
-      name: 'Nok Genteng & Nok Bulat Kencana',
-      subtitle: 'Aksesoris Penutup Bubungan Puncak Atap',
-      image: '/assets/roofing-walling/aksesoris/nok-genteng.png',
-      badge: 'Ridge Cap',
-      description: 'Aksesoris penutup bubungan puncak atap yang presisi dengan dudukan reng paling atas.',
-      specs: [
-        { label: 'Panjang', value: '3.00 Meter' },
-        { label: 'Koneksi', value: 'Presisi Anti Tempias' }
+        { label: 'Ukuran', value: '8 x 13 | 12 x 20\n12 x 45 | 12 x 50' }
       ]
     }
   ]
@@ -219,14 +183,14 @@ export const useRengProduct = () => {
     parentCategoryUrl: '/produk-struktural-2',
     subCategory: 'Rangka Baja Ringan',
     subCategoryUrl: '/produk-struktural-rangkaatap',
-    heroBgImage: '/assets/struktural/exp-reng-asimetris-kebanjiran.jpg',
+    heroBgImage: '/assets/struktural/hero-reng-asimetris.webp',
     introBadge: 'INOVASI SUDUT ASIMETRIS KUNCI PRESISI & SNI 8399:2017',
     introHeading: 'Reng Asimetris KENCANA',
     introDescription:
       'Dirancang sebagai komponen pendukung rangka atap dengan bentuk asimetris yang memberikan tumpuan lebih stabil untuk pemasangan genteng. Desain presisinya membantu menjaga posisi genteng tetap rapi dan memperkuat struktur atap.',
-    sideImage: '/assets/struktural/prod-reng-asimetris-raw.png',
-    horizontalProductImage: '/assets/struktural/prod-reng-asimetris-raw.png',
-    technicalBannerBg: '/assets/struktural/exp-reng-asimetris-kebanjiran.jpg',
+    sideImage: '/assets/struktural/prod-reng-asimetris-clean.png',
+    horizontalProductImage: '/assets/struktural/prod-reng-asimetris-clean.png',
+    technicalBannerBg: '/assets/struktural/hero-reng-asimetris.webp',
     technicalBannerText:
       'Profil memiliki rusuk pengaku, sehingga kekuatan produk lebih kuat dan kokoh',
     technicalDrawingImage: '/assets/struktural/spek-reng-asimetris.png',

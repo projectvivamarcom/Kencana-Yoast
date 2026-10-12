@@ -217,14 +217,14 @@ export const useWideFlangeProduct = () => {
     parentCategoryUrl: '/produk-struktural-2',
     subCategory: 'Rangka Baja Berat',
     subCategoryUrl: '/produk-sub-struktural-rangka-baja-berat',
-    heroBgImage: '/assets/struktural/exp-kanalum-praktis.jpg',
+    heroBgImage: '/assets/struktural/besi-wide-flange-hero.webp',
     introBadge: 'STRUKTUR BAJA BERAT BENTANG PANJANG & SNI 07-7178-2006',
     introHeading: 'Besi Wide Flange (WF)',
     introDescription:
       'Fungsi utamanya meliputi penggunaan sebagai balok penopang horizontal atau kolom vertikal pada berbagai bangunan, jembatan, dan struktur lainnya. WF sangat efektif untuk menopang beban berat di bentang panjang, menjadikannya pilihan ideal untuk konstruksi industri, gudang, gedung bertingkat, dan infrastruktur.',
-    sideImage: '/assets/struktural/prod-wf-raw.png',
-    horizontalProductImage: '/assets/struktural/prod-wf-raw.png',
-    technicalBannerBg: '/assets/struktural/exp-wf-banner.jpg',
+    sideImage: '/assets/struktural/showcase-wide-flange.webp',
+    horizontalProductImage: '/assets/struktural/showcase-wide-flange.webp',
+    technicalBannerBg: '/assets/struktural/besi-wide-flange-banner.webp',
     technicalBannerText:
       'WF sangat efektif untuk menopang beban berat di bentang panjang',
     technicalDrawingImage: '/assets/struktural/spek-kanalum.png',
@@ -240,7 +240,7 @@ export const useWideFlangeProduct = () => {
       title: 'Daya Dukung Beban Bentang Panjang Maksimal',
       description:
         'Kekuatan lentur dan momen inersia tinggi sangat efektif untuk menopang beban berat di bentang panjang tanpa tiang tengah.',
-      image: '/assets/struktural/prod-sub-wide-flange.webp',
+      image: '/assets/struktural/showcase-wide-flange.webp',
       imageAlt: 'Besi Wide Flange Kencana Bentang Panjang'
     },
     {
@@ -249,7 +249,7 @@ export const useWideFlangeProduct = () => {
       title: 'Geometri Penampang H & I Presisi Tinggi',
       description:
         'Profil berpenampang simetris mereduksi defleksi lentur dan getaran pada gedung bertingkat, gudang, dan jembatan.',
-      image: '/assets/struktural/prod-wide-flange-raw.webp',
+      image: '/assets/struktural/showcase-wide-flange.webp',
       imageAlt: 'Geometri Besi Wide Flange Kencana'
     },
     {
@@ -258,7 +258,7 @@ export const useWideFlangeProduct = () => {
       title: 'Material Baja Konstruksi Mutu Standard SNI',
       description:
         'Diproduksi dengan toleransi presisi dan komposisi kimia terstandar nasional untuk menjamin keamanan struktural bangunan bertingkat.',
-      image: '/assets/struktural/prod-wf-raw.png',
+      image: '/assets/struktural/showcase-wide-flange.webp',
       imageAlt: 'Profil Besi Wide Flange Kencana'
     }
   ]

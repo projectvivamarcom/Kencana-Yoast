@@ -28,10 +28,11 @@ export interface RoofingTypeItem {
 
 export interface RoofingAccessoryItem {
   name: string
-  subtitle: string
+  subtitle?: string
   image: string
-  description: string
-  badge: string
+  description?: string
+  badge?: string
+  titleColor?: string
   specs: { label: string; value: string }[]
 }
 

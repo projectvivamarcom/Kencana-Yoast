@@ -61,8 +61,8 @@ export const useCnpBajaHitamProduct = () => {
       title: 'Dilengkapi Lubang Trekstang Pabrikasi Presisi',
       description:
         'CNP Baja Hitam KENCANA diproduksi dengan opsi lubang trekstang bawaan pabrik, meniadakan pekerjaan bor manual di ketinggian yang berisiko dan memakan waktu lama.',
-      image: '/assets/struktural/spek-kanalum.png',
-      imageAlt: 'Diagram Dimensi CNP Baja Hitam Kencana'
+      image: '/assets/struktural/showcase-cnp-baja-lubang-trekstang.webp',
+      imageAlt: 'Dilengkapi Lubang Trekstang Pabrikasi Presisi CNP Baja Hitam KENCANA'
     },
     {
       id: 'showcase-2',
@@ -70,8 +70,8 @@ export const useCnpBajaHitamProduct = () => {
       title: 'Daya Dukung Beban Berat Konstruksi Pergudangan',
       description:
         'Kekakuan penampang dan ketebalan baja mild steel hingga 3.20 mm memastikan keamanan gording atap dalam menahan beban atap industri, angin badai, serta beban instalasi mekanikal.',
-      image: '/assets/struktural/card-clean-cnp-baja.png',
-      imageAlt: 'CNP Baja Hitam Kencana'
+      image: '/assets/struktural/showcase-cnp-baja-beban-berat.webp',
+      imageAlt: 'Daya Dukung Beban Berat Konstruksi Pergudangan CNP Baja Hitam KENCANA'
     },
     {
       id: 'showcase-3',
@@ -79,8 +79,8 @@ export const useCnpBajaHitamProduct = () => {
       title: 'Profil Gording C-Channel Kokoh & Tahan Tekan',
       description:
         'Baja profil C cold-formed berkualitas tinggi untuk aplikasi gording atap dan balok dinding pergudangan.',
-      image: '/assets/struktural/prod-sub-cnp-baja.webp',
-      imageAlt: 'Profil CNP Baja Hitam Kencana'
+      image: '/assets/struktural/showcase-cnp-baja-profil-c.webp',
+      imageAlt: 'Profil Gording C-Channel Kokoh & Tahan Tekan CNP Baja Hitam KENCANA'
     }
   ]
 
@@ -219,7 +219,7 @@ export const useCnpBajaHitamProduct = () => {
     parentCategoryUrl: '/produk-struktural-2',
     subCategory: 'Rangka Baja Berat',
     subCategoryUrl: '/produk-sub-struktural-rangka-baja-berat',
-    heroBgImage: '/assets/struktural/exp-kanalum-praktis.jpg',
+    heroBgImage: '/assets/struktural/hero-cnp-baja-hitam.webp',
     introBadge: 'PROFIL C STRUKTURAL DENGAN LUBANG TREKSTANG PRESISI',
     introHeading: 'CNP Baja',
     introDescription:
@@ -229,7 +229,7 @@ export const useCnpBajaHitamProduct = () => {
     technicalBannerBg: '/assets/struktural/exp-kanalum-praktis.jpg',
     technicalBannerText:
       'Dapat dibentuk menjadi berbagai bentuk konstruksi atap',
-    technicalDrawingImage: '/assets/struktural/spek-kanalum.png',
+    technicalDrawingImage: '/assets/struktural/spek-cnp-baja-hitam.png',
     model3dUrl: '/assets/struktural/Kanal-C.glb',
     installationVideoUrl: 'https://www.youtube-nocookie.com/embed/g2D2qUe173E'
   }

@@ -27,13 +27,10 @@ export const useKanalCProduct = () => {
     selectedColor.value = swatch
   }
 
-  // Exact 5 navigation tabs matching live website
   const navSections: NavSectionItem[] = [
     { id: 'Spesifikasi', label: 'Spesifikasi' },
     { id: 'Fitur&Keunggulan', label: 'Fitur & Keunggulan' },
-    { id: 'Tipe', label: 'Tipe' },
-    { id: 'Aksesoris&Penunjang', label: 'Aksesori & Penunjang' },
-    { id: 'Instalasi', label: 'Instalasi' }
+    { id: 'Aksesoris&Penunjang', label: 'Aksesori & Penunjang' }
   ]
 
   const colorSwatches: ColorSwatchItem[] = [
@@ -51,21 +48,21 @@ export const useKanalCProduct = () => {
   const showcaseItems = [
     {
       id: 'showcase-1',
-      title: 'Profil C presisi',
-      image: '/assets/struktural/Group-48096767-scaled.png',
-      imageAlt: 'Profil C presisi Kanal C KENCANA'
+      title: 'Struktur lebih kokoh',
+      image: '/assets/struktural/showcase-kanal-c-kokoh.webp',
+      imageAlt: 'Struktur lebih kokoh Kanal C KENCANA'
     },
     {
       id: 'showcase-2',
-      title: 'Lapisan pelindung optimal',
-      image: '/assets/struktural/warna-kanal-c.png',
-      imageAlt: 'Lapisan pelindung optimal Kanal C'
+      title: 'Berlapis Aluminium-Zinc (AZ) 100',
+      image: '/assets/struktural/showcase-kanal-c-az100.webp',
+      imageAlt: 'Berlapis Aluminium-Zinc (AZ) 100'
     },
     {
       id: 'showcase-3',
-      title: 'Struktur rangka kokoh',
-      image: '/assets/struktural/detil-produk-kanal-c-1.webp',
-      imageAlt: 'Struktur rangka kokoh Kanal C'
+      title: 'Tahan karat',
+      image: '/assets/struktural/showcase-kanal-c-tahan-karat.webp',
+      imageAlt: 'Tahan karat'
     }
   ]
 
@@ -183,55 +180,17 @@ export const useKanalCProduct = () => {
     }
   ]
 
-  // Compatible accessories matching original Group-48096589.png
+  // Compatible accessories matching user request & original catalog
   const accessories: RoofingAccessoryItem[] = [
     {
-      name: 'Drilling Screw (Self Drilling Screw)',
-      subtitle: 'Sekrup TEK Kepala Hex / Wafer Khusus Baja Ringan',
+      name: 'Drilling Screw',
+      titleColor: 'text-[#C90000]',
       image: '/assets/struktural/acc-drilling-screw.png',
       badge: 'Fastener Resmi',
       description:
-        'Self Drilling Screw (SDS), juga disebut sekrup TEK, mirip dengan sekrup lembaran logam, tetapi dengan ujung \'model mata bor\' yang mengebor sendiri lubang pilotnya.',
+        'Self Drilling Screw (SDS),juga disebut sekrup TEK, mirip dengan sekrup lembaran logam, tetapi dengan ujung ‘model mata bor’ yang mengebor sendiri lubang pilotnya.',
       specs: [
-        { label: 'Pilihan Ukuran', value: '8 x 13 | 12 x 20 | 12 x 45 | 12 x 50' },
-        { label: 'Mata Bor', value: 'Self-Drilling Point Presisi' },
-        { label: 'Fitur', value: 'Ulir Tajam Ruspert Coated Anti Seleb' }
-      ]
-    },
-    {
-      name: 'Reng Asimetris KENCANA',
-      subtitle: 'Profil Dudukan Genteng Sudut Kunci Presisi',
-      image: '/assets/struktural/prod-sub-reng-asimetris.webp',
-      badge: 'Reng Match',
-      description:
-        'Profil tumpuan genteng asimetris penahan geser agar genteng terpasang rapi, rapat, dan tidak merosot di atas kasau Kanal C.',
-      specs: [
-        { label: 'Panjang', value: '6.00 Meter' },
-        { label: 'Varian Tipe', value: 'TH 25, TH 30, TH 45' }
-      ]
-    },
-    {
-      name: 'Bracket L & Dynabolt Kencana',
-      subtitle: 'Plat Siku Pengikat Kaki Kuda-kuda ke Ring Balk',
-      image: '/assets/roofing-walling/atap/ecoclip-baut-waferhead-clean.png',
-      badge: 'Anchor Base',
-      description:
-        'Plat siku pengikat sambungan kaki kuda-kuda Kanal C ke balok cincin beton (ring balk) dengan dynabolt kuat angkur anti geser.',
-      specs: [
-        { label: 'Material', value: 'Baja Galvanis Tebal Mutu Tinggi' },
-        { label: 'Aplikasi', value: 'Angkur Balok Beton Ring Balk' }
-      ]
-    },
-    {
-      name: 'Bubble Thermal Insulation',
-      subtitle: 'Peredam Panas & Suara Hujan Tropis',
-      image: '/assets/struktural/acc-bubble-insulation.png',
-      badge: 'Insulasi Termal',
-      description:
-        'Aluminium foil penolak radiasi matahari hingga 97% yang dipasang membentang di atas kasau Kanal C sebelum penutup atap dipasang.',
-      specs: [
-        { label: 'Tipe', value: 'Double Side Foil + Bubble' },
-        { label: 'Reflektansi', value: 'Hingga 97% Panas Radiasi' }
+        { label: 'Ukuran', value: '8 x 13 | 12 x 20\n12 x 45 | 12 x 50' }
       ]
     }
   ]
@@ -253,17 +212,17 @@ export const useKanalCProduct = () => {
     parentCategoryUrl: '/produk-struktural-2',
     subCategory: 'Rangka Baja Ringan',
     subCategoryUrl: '/produk-struktural-rangkaatap',
-    heroBgImage: '/assets/struktural/Group-48096922.png',
-    horizontalProductImage: '/assets/struktural/Group-48096767-scaled.png',
+    heroBgImage: '/assets/struktural/hero-kanal-c-konstruksi.webp',
+    horizontalProductImage: '/assets/struktural/prod-kanal-c-clean.png',
     introBadge: 'KENCANA STRUCTURAL SERIES — SNI 4096:2019 & SNI 8399:2017',
     introHeading: 'Kanal C (Truss) KENCANA',
     introDescription:
       'Dirancang sebagai komponen utama rangka baja ringan dengan ketebalan pasti dan kualitas terukur untuk memberikan struktur yang kuat dan stabil. Cocok digunakan pada rangka atap dan kuda-kuda baja ringan yang membutuhkan presisi, ketahanan, dan performa jangka panjang.',
-    sideImage: '/assets/struktural/prod-kanal-c-raw.png',
-    technicalBannerBg: '/assets/struktural/Group-48096767_page-0001-1-scaled.jpg',
+    sideImage: '/assets/struktural/prod-kanal-c-clean.png',
+    technicalBannerBg: '/assets/struktural/hero-kanal-c-render.webp',
     technicalBannerText:
       'Profil memiliki rusuk pengaku, sehingga kekuatan produk lebih kuat dan kokoh',
-    technicalDrawingImage: '/assets/struktural/Group-48096758-1.png',
+    technicalDrawingImage: '/assets/struktural/spek-kanal-c-teknis.png',
     model3dUrl: '/assets/struktural/Kanal-C.glb',
     installationVideoUrl: 'https://www.youtube-nocookie.com/embed/g2D2qUe173E'
   }

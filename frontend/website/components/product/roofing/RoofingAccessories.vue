@@ -5,10 +5,11 @@ const { t } = useI18n()
 
 export interface RoofingAccessoryItem {
   name: string
-  subtitle: string
+  subtitle?: string
   image: string
-  description: string
-  badge: string
+  description?: string
+  badge?: string
+  titleColor?: string
   specs: { label: string; value: string }[]
 }
 
@@ -61,11 +62,20 @@ defineProps<{
             />
           </div>
 
-          <!-- Content: Clean Product Name and Specs -->
+          <!-- Content: Clean Product Name, Description, and Specs -->
           <div class="p-5 sm:p-6 flex-1 flex flex-col justify-between">
-            <h3 class="text-base sm:text-lg font-bold text-slate-900 tracking-tight mb-4">
-              {{ item.name }}
-            </h3>
+            <div class="mb-4">
+              <h3
+                class="text-base sm:text-lg font-bold tracking-tight mb-2.5 transition-colors"
+                :class="item.titleColor || 'text-slate-900 group-hover:text-red-600'"
+              >
+                {{ item.name }}
+              </h3>
+
+              <p v-if="item.description" class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                {{ item.description }}
+              </p>
+            </div>
 
             <!-- Specs Table in Pure HTML Code -->
             <div class="pt-4 border-t border-slate-100 space-y-2 bg-slate-50/50 -mx-5 -mb-5 sm:-mx-6 sm:-mb-6 p-4 rounded-b-2xl">

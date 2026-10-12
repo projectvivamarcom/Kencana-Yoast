@@ -46,7 +46,7 @@ export const useURunnerProduct = () => {
     parentCategoryUrl: '/products',
     subCategory: 'Rangka Partisi',
     subCategoryUrl: '/produk-sub-struktural-rangka-partisi',
-    heroBgImage: '/assets/struktural/hero-u-runner.png',
+    heroBgImage: '/assets/struktural/hero-u-runner.webp',
     horizontalProductImage: '/assets/struktural/part-u-runner-dudukan.png',
     model3dUrl: '/assets/struktural/U-Runner-1.glb',
     introHeading: 'U Runner KENCANA Solusi Bantalan Rangka Dinding Fleksibel',

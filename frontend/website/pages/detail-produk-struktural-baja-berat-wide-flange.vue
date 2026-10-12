@@ -51,7 +51,7 @@ useHead({
       content:
         'Besi Wide Flange (WF) KENCANA berstandar SNI untuk struktur kolom utama, balok lantai, dan rangka portal bentang panjang konstruksi industri dan komersial.'
     },
-    { property: 'og:image', content: '/assets/struktural/prod-wf-raw.png' },
+    { property: 'og:image', content: '/assets/struktural/besi-wide-flange-hero.webp' },
     { property: 'og:type', content: 'product' },
     { property: 'og:site_name', content: 'Kencana Ahlinya Baja Ringan' }
   ],
@@ -113,13 +113,6 @@ useHead({
         />
       </div>
 
-   
-
-      <!-- Video Panduan & Checklist Instalasi -->
-      <RoofingInstallation
-        :video-url="productData.installationVideoUrl"
-        :steps="installationSteps"
-      />
     </main>
 
     <!-- 7. Prefooter Banner: Membangun Negeri Bersama KENCANA (Full-Width Edge-to-Edge) -->

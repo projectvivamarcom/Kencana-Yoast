@@ -46,8 +46,9 @@ export const useMetalStudProduct = () => {
     parentCategoryUrl: '/products',
     subCategory: 'Rangka Partisi',
     subCategoryUrl: '/produk-sub-struktural-rangka-partisi',
-    heroBgImage: '/assets/struktural/hero-metal-stud.jpg',
-    horizontalProductImage: '/assets/struktural/part-metal-stud-tahanapi.png',
+    heroBgImage: '/assets/struktural/hero-metal-stud.webp',
+    sideImage: '/assets/struktural/prod-metal-stud-clean.png',
+    horizontalProductImage: '/assets/struktural/prod-metal-stud-clean.png',
     model3dUrl: '/assets/struktural/Metal-Stud.glb',
     introHeading: 'Metal Stud KENCANA Rangka Tiang Dinding Partisi Presisi',
     introDescription:
@@ -84,7 +85,7 @@ export const useMetalStudProduct = () => {
       title: 'Jalur Kabel & Rusuk Knurling',
       description:
         'Dilengkapi punch hole utilitas terintegrasi untuk instalasi jalur kabel listrik dan pipa air tanpa perlu melubangi profil manual di lapangan. Rusuk knurling mencegah sekrup meleset.',
-      image: '/assets/struktural/anatomy-metal-stud-ringan.jpg',
+      image: '/assets/struktural/part-metal-stud-jalurkabel.png',
       imageAlt: 'Metal Stud Lubang Utilitas Terintegrasi'
     }
   ]

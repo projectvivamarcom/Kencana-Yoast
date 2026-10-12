@@ -124,14 +124,6 @@ useHead({
         />
       </div>
 
-
-      <!-- 10. Panduan Instalasi Section -->
-      <RoofingInstallation
-        :steps="installationSteps"
-        title="Panduan &amp; Petunjuk Instalasi"
-        subtitle="Ikuti panduan resmi teknisi KENCANA untuk hasil perakitan rangka partisi yang presisi, kokoh, dan rapi sempurna."
-        safety-warning="Peringatan Teknis: Gunakan sekrup wafer head SDS untuk pertemuan sayap Metal Stud dan U Runner agar tidak membentuk gundukan saat ditutup papan gypsum."
-      />
     </main>
 
          <!-- 6. Prefooter Banner: Membangun Negeri Bersama KENCANA (Full-Width Edge-to-Edge) -->
