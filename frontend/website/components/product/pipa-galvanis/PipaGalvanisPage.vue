@@ -22,7 +22,6 @@ const {
   specDetails,
   compactSpecs,
   features,
-  showcaseItems,
   accessories,
   installationSteps,
   seoData,
@@ -51,9 +50,17 @@ useHead({
 })
 
 const selectedDrawingImage = ref('/assets/struktural/Group-48096809-2.png')
+const selectedDrawingTitle = ref('Gambar Teknis Pipa Hollow Galvanis KENCANA')
 
-const showVariantDrawing = (drawingUrl: string) => {
-  selectedDrawingImage.value = drawingUrl
+const openDefaultTechnicalDrawing = () => {
+  selectedDrawingImage.value = productData.technicalDrawingImage || '/assets/struktural/Group-48096809-2.png'
+  selectedDrawingTitle.value = 'Gambar Teknis Pipa Hollow Galvanis KENCANA'
+  isTechnicalDrawingOpen.value = true
+}
+
+const showVariantDrawing = (v: PipaVariant) => {
+  selectedDrawingImage.value = v.drawingImage
+  selectedDrawingTitle.value = `Gambar Teknis ${v.name} KENCANA`
   isTechnicalDrawingOpen.value = true
 }
 </script>
@@ -99,115 +106,71 @@ const showVariantDrawing = (drawingUrl: string) => {
       </div>
     </section>
 
-    <!-- 2b. Interactive Feature Showcase Section: 2-Column Grid matching Ceiling & Louvre -->
-    <div
-      v-if="showcaseItems && showcaseItems.length >= 3"
-      class="w-full bg-[#F8F9FA] border-y border-slate-200/70 py-10 sm:py-12 lg:py-14"
-    >
-      <div class="max-w-[1280px] w-full mx-auto px-4 sm:px-6 lg:px-12">
 
-        <!-- 2-Column Grid: Featured Large Card (Left: 7 cols) + 2 Stacked Cards (Right: 5 cols) -->
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
-          <!-- Featured Card: Left 7 cols -->
-          <div class="lg:col-span-7 bg-white rounded-2xl sm:rounded-3xl p-6 sm:p-7 border border-slate-200/90 shadow-xs hover:shadow-md transition-all flex flex-col justify-between group">
-            <div class="relative w-full aspect-[16/10] sm:aspect-[16/9] max-h-[300px] flex items-center justify-center overflow-hidden mb-5 bg-transparent rounded-xl p-2">
+    <!-- 2c. Variant Cards Section (Matches Gambar 1 & Gambar 3 Layout with Technical Drawing Detail) -->
+    <section class="w-full bg-[#F6F7F9] py-10 sm:py-14 lg:py-16 overflow-hidden">
+      <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-12">
+        <!-- 6 Variant Cards Grid (Matching Image 1 & Image 3) -->
+        <div class="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-6 lg:gap-8">
+          <div
+            v-for="v in variants"
+            :key="v.id"
+            @click="showVariantDrawing(v)"
+            class="group relative bg-white rounded-2xl sm:rounded-3xl lg:rounded-[28px] border border-slate-200/80 shadow-[0_2px_14px_rgba(0,0,0,0.03)] hover:shadow-xl hover:border-slate-300 transition-all duration-300 overflow-hidden cursor-pointer flex flex-col justify-between aspect-[4/3.2] min-h-[220px] sm:min-h-[270px] lg:min-h-[295px]"
+          >
+            <!-- Full-card Cutout Image (Flushed to bottom edge) -->
+            <div class="absolute inset-0 w-full h-full flex items-end justify-center pointer-events-none overflow-hidden transition-transform duration-500 ease-out group-hover:scale-[1.03]">
               <img
-                :src="showcaseItems[0].image"
-                :alt="showcaseItems[0].imageAlt || showcaseItems[0].title"
-                class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300"
+                :src="v.cutoutImage || v.image"
+                :alt="v.alt || v.name"
+                class="w-full h-full object-contain pointer-events-none select-none"
+                :class="v.imageScaleClass"
                 loading="lazy"
               />
             </div>
-            <div class="pt-2">
-              <h4 class="text-base sm:text-lg lg:text-xl font-extrabold text-slate-900 leading-snug">
-                {{ showcaseItems[0].title }}
-              </h4>
-            </div>
-          </div>
 
-          <!-- Stacked Cards: Right 5 cols -->
-          <div class="lg:col-span-5 flex flex-col gap-5 lg:gap-6 justify-between">
-            <div class="bg-white rounded-2xl sm:rounded-3xl p-5 sm:p-6 border border-slate-200/90 shadow-xs hover:shadow-md transition-all flex flex-col justify-between group flex-1">
-              <div class="relative w-full h-[120px] sm:h-[135px] flex items-center justify-center overflow-hidden mb-3 bg-transparent rounded-xl p-2">
-                <img
-                  :src="showcaseItems[1].image"
-                  :alt="showcaseItems[1].imageAlt || showcaseItems[1].title"
-                  class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300"
-                  loading="lazy"
-                />
-              </div>
-              <div class="pt-1">
-                <h4 class="text-sm sm:text-base font-extrabold text-slate-900 leading-snug">
-                  {{ showcaseItems[1].title }}
-                </h4>
-              </div>
-            </div>
-
-            <div class="bg-white rounded-2xl sm:rounded-3xl p-5 sm:p-6 border border-slate-200/90 shadow-xs hover:shadow-md transition-all flex flex-col justify-between group flex-1">
-              <div class="relative w-full h-[120px] sm:h-[135px] flex items-center justify-center overflow-hidden mb-3 bg-transparent rounded-xl p-2">
-                <img
-                  :src="showcaseItems[2].image"
-                  :alt="showcaseItems[2].imageAlt || showcaseItems[2].title"
-                  class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300"
-                  loading="lazy"
-                />
-              </div>
-              <div class="pt-1">
-                <h4 class="text-sm sm:text-base font-extrabold text-slate-900 leading-snug">
-                  {{ showcaseItems[2].title }}
-                </h4>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- 2c. Variant Cards Section -->
-    <section class="w-full bg-white pb-12 sm:pb-16 overflow-hidden">
-      <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-12 text-center">
-
-        <!-- 6 Authentic Product Cards Grid (Matching Live Site: 40x60, 20x20, 20x40, 15x35, 35x35, 40x40) -->
-        <div class="pt-4">
-          <div class="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6">
+            <!-- Floating Label & Detail Pill Button (Clean Corporate typography) -->
             <div
-              v-for="v in variants"
-              :key="v.id"
-              class="group bg-white rounded-xl sm:rounded-3xl p-3 sm:p-6 border border-slate-200/90 shadow-xs hover:shadow-md hover:border-red-200 transition-all duration-300 flex flex-col justify-between text-left"
+              class="relative z-10 p-3.5 sm:p-5 lg:p-6 flex flex-col pointer-events-auto select-none"
+              :class="[
+                v.labelPosition === 'bottom-left' ? 'mt-auto mr-auto items-start text-left' :
+                v.labelPosition === 'top-right' ? 'mb-auto ml-auto items-end text-right' :
+                v.labelPosition === 'top-left' ? 'mb-auto mr-auto items-start text-left' :
+                'mt-auto ml-auto items-end text-right'
+              ]"
             >
-              <!-- Product Image Cutout -->
-              <div class="w-full flex items-center justify-center p-2 sm:p-3 h-28 sm:h-48 bg-slate-50/70 rounded-lg sm:rounded-2xl mb-2 sm:mb-4 overflow-hidden">
-                <img
-                  :src="v.image"
-                  :alt="v.name"
-                  class="w-full h-full object-contain transition-transform duration-500 group-hover:scale-105 drop-shadow-sm"
-                  loading="lazy"
-                />
+              <div
+                class="flex flex-col mb-1 sm:mb-1.5"
+                :class="v.labelPosition === 'bottom-left' || v.labelPosition === 'top-left' ? 'items-start text-left' : 'items-end text-right'"
+              >
+                <span class="text-[11px] sm:text-xs lg:text-sm font-medium text-slate-500 transition-colors">
+                  Pipa Galvanis
+                </span>
+                <span class="text-sm sm:text-base lg:text-xl font-bold text-slate-900 tracking-tight leading-tight">
+                  {{ v.dimension.replace(/\s+/g, '').replace('mm', '') }}
+                </span>
               </div>
-
-              <!-- Content Info -->
-              <div class="space-y-1 sm:space-y-1.5 mb-2 sm:mb-4">
-                <h3 class="text-xs sm:text-lg font-bold text-slate-900 group-hover:text-red-600 transition-colors line-clamp-1">
-                  {{ v.name }}
-                </h3>
-                <p class="text-[10px] sm:text-xs text-slate-500 font-medium line-clamp-1">
-                  Tebal: <span class="text-slate-800 font-semibold">{{ v.thickness }}</span> &bull; P: 6.000 mm
-                </p>
-                <p class="text-[10px] sm:text-xs text-slate-600 line-clamp-2 leading-relaxed">
-                  {{ v.bestFor }}
-                </p>
-              </div>
+              <button
+                type="button"
+                @click.stop="showVariantDrawing(v)"
+                class="px-3.5 sm:px-4 py-0.5 sm:py-1 rounded-full bg-[#D1D5DB] group-hover:bg-[#E31E24] text-white text-[10px] sm:text-xs font-semibold tracking-wide shadow-2xs hover:shadow-xs transition-colors duration-300 flex items-center gap-1 cursor-pointer active:scale-95"
+                :title="`Klik untuk melihat gambar teknis ${v.name}`"
+              >
+                <span>Detail</span>
+              </button>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 3. Technical Quote Banner (Banner + Tombol Gambar Teknis) -->
+    <!-- 3. Technical Quote Banner -->
     <RoofingTechnicalBanner
       :banner-bg="productData.technicalBannerBg"
       :banner-text="productData.technicalBannerText"
-      @open-technical-drawing="openTechnicalDrawing"
+      bg-position="center bottom"
+      :show-button="false"
+      @open-technical-drawing="openDefaultTechnicalDrawing"
     />
 
     <!-- 4. Sticky Red Navigation Pill Bar -->
@@ -253,7 +216,7 @@ const showVariantDrawing = (drawingUrl: string) => {
     <TechnicalDrawingModal
       :is-open="isTechnicalDrawingOpen"
       :image-url="selectedDrawingImage"
-      title="Gambar Teknis Pipa Hollow Galvanis KENCANA"
+      :title="selectedDrawingTitle"
       @close="closeTechnicalDrawing"
     />
   </div>

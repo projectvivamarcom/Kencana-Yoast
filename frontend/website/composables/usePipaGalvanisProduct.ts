@@ -16,11 +16,14 @@ export interface PipaVariant {
   thickness: string
   length: string
   image: string
+  cutoutImage?: string
   drawingImage: string
   alt: string
   description: string
   bestFor: string
   popular?: boolean
+  labelPosition?: 'bottom-right' | 'bottom-left' | 'top-right' | 'top-left'
+  imageScaleClass?: string
 }
 
 export const usePipaGalvanisProduct = () => {
@@ -76,7 +79,7 @@ export const usePipaGalvanisProduct = () => {
   quoteHighlight:
     'Pipa kotak (persegi) yang terbuat dari baja dan dilapisi oleh pelindung yang terbuat dari bahan Zinc',
   technicalDrawingImage: '/assets/struktural/Group-48096809-2.png',
-  technicalBannerBg: '/assets/struktural/exp-decking-floordeck-kekuatan.jpg',
+  technicalBannerBg: '/assets/struktural/tech-banner-pipa-galvanis.png',
   technicalBannerText:
     'Pipa kotak (persegi) yang terbuat dari baja dan dilapisi oleh pelindung yang terbuat dari bahan Zinc'
 }
@@ -89,12 +92,15 @@ export const usePipaGalvanisProduct = () => {
       thickness: '0.80 - 2.30 mm',
       length: '6.000 mm (6 Meter)',
       image: '/assets/struktural/pipa-clean-40x60.png',
+      cutoutImage: '/assets/struktural/pipa-cutout-40x60.webp',
       drawingImage: '/assets/struktural/Group-48096809-2.png',
       alt: 'Pipa Hollow Galvanis 40x60 Kencana',
       description:
         'Dimensi persegi panjang heavy-duty untuk tiang utama kanopi, balok bentang lebar, dan kerangka struktural pemikul beban.',
       bestFor: 'Tiang Kanopi & Balok Utama Konstruksi',
-      popular: true
+      popular: true,
+      labelPosition: 'bottom-right',
+      imageScaleClass: 'object-bottom scale-[1.14] sm:scale-[1.18] translate-y-3 sm:translate-y-4 -translate-x-2 origin-bottom'
     },
     {
       id: 'pipa-20x20',
@@ -103,11 +109,14 @@ export const usePipaGalvanisProduct = () => {
       thickness: '0.60 - 1.60 mm',
       length: '6.000 mm (6 Meter)',
       image: '/assets/struktural/pipa-clean-20x20.png',
+      cutoutImage: '/assets/struktural/pipa-large-20x20.png',
       drawingImage: '/assets/struktural/Group-48096810.png',
       alt: 'Pipa Hollow Galvanis 20x20 Kencana',
       description:
         'Dimensi kotak kompak untuk pengisi jeruji pagar, rak etalase toko, kandang ternak, dan kreasi kerajinan interior minimalis.',
-      bestFor: 'Jeruji Pengisi & Kerajinan Interior'
+      bestFor: 'Jeruji Pengisi & Kerajinan Interior',
+      labelPosition: 'bottom-left',
+      imageScaleClass: 'object-right-bottom scale-[1.08] sm:scale-[1.12] translate-y-2 origin-bottom-right'
     },
     {
       id: 'pipa-20x40',
@@ -116,12 +125,15 @@ export const usePipaGalvanisProduct = () => {
       thickness: '0.70 - 1.80 mm',
       length: '6.000 mm (6 Meter)',
       image: '/assets/struktural/pipa-clean-20x40.png',
+      cutoutImage: '/assets/struktural/pipa-large-20x40.png',
       drawingImage: '/assets/struktural/Group-48096811.png',
       alt: 'Pipa Hollow Galvanis 20x40 Kencana',
       description:
         'Dimensi pipih persegi paling populer untuk jari-jari pagar minimalis, kisi kanopi, teralis pelindung, dan pengisi railing tangga.',
       bestFor: 'Jari-Jari Pagar Minimalis & Teralis',
-      popular: true
+      popular: true,
+      labelPosition: 'bottom-left',
+      imageScaleClass: 'object-right-bottom scale-[1.12] sm:scale-[1.16] translate-y-2 translate-x-1 origin-bottom-right'
     },
     {
       id: 'pipa-15x35',
@@ -130,11 +142,14 @@ export const usePipaGalvanisProduct = () => {
       thickness: '0.60 - 1.40 mm',
       length: '6.000 mm (6 Meter)',
       image: '/assets/struktural/pipa-clean-15x35.png',
+      cutoutImage: '/assets/struktural/pipa-cutout-15x35.webp',
       drawingImage: '/assets/struktural/Group-48096812.png',
       alt: 'Pipa Hollow Galvanis 15x35 Kencana',
       description:
         'Profil ramping estetis untuk kisi-kisi ventilasi udara, list dekoratif fasad, penutup celah, dan aksen arsitektural minimalis.',
-      bestFor: 'Kisi Ventilasi & List Fasad Minimalis'
+      bestFor: 'Kisi Ventilasi & List Fasad Minimalis',
+      labelPosition: 'top-right',
+      imageScaleClass: 'object-left-bottom scale-[1.20] sm:scale-[1.26] translate-y-3 sm:translate-y-4 -translate-x-3 origin-bottom-left'
     },
     {
       id: 'pipa-35x35',
@@ -143,11 +158,14 @@ export const usePipaGalvanisProduct = () => {
       thickness: '0.65 - 1.80 mm',
       length: '6.000 mm (6 Meter)',
       image: '/assets/struktural/pipa-clean-35x35.png',
+      cutoutImage: '/assets/struktural/pipa-cutout-35x35.webp',
       drawingImage: '/assets/struktural/Group-48096813.png',
       alt: 'Pipa Hollow Galvanis 35x35 Kencana',
       description:
         'Dimensi medium serbaguna untuk tiang railing tangga, kisi-kisi fasad arsitektur modern, dan kerangka partisi interior.',
-      bestFor: 'Tiang Railing Tangga & Kisi Fasad'
+      bestFor: 'Tiang Railing Tangga & Kisi Fasad',
+      labelPosition: 'top-right',
+      imageScaleClass: 'object-left-bottom scale-[1.25] sm:scale-[1.32] translate-y-3 sm:translate-y-4 -translate-x-3 origin-bottom-left'
     },
     {
       id: 'pipa-40x40',
@@ -156,12 +174,15 @@ export const usePipaGalvanisProduct = () => {
       thickness: '0.80 - 2.30 mm',
       length: '6.000 mm (6 Meter)',
       image: '/assets/struktural/pipa-clean-40x40.png',
+      cutoutImage: '/assets/struktural/pipa-cutout-40x40.webp',
       drawingImage: '/assets/struktural/Group-48096814-40x40.png',
       alt: 'Pipa Hollow Galvanis 40x40 Kencana',
       description:
         'Dimensi kotak simetris kokoh untuk tiang pagar dorong, rangka kanopi sekunder, dan struktur utama pintu gerbang perumahan.',
       bestFor: 'Bingkai Pagar & Rangka Kanopi',
-      popular: true
+      popular: true,
+      labelPosition: 'bottom-right',
+      imageScaleClass: 'object-left-bottom scale-[1.25] sm:scale-[1.32] translate-y-3 sm:translate-y-4 -translate-x-3 origin-bottom-left'
     }
   ]
 
