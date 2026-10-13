@@ -1,4 +1,3 @@
-import { getZiniumColorSwatches } from '~/composables/useRoofingColors'
 import { ref } from 'vue'
 import type { NavSectionItem, ColorSwatchItem } from '~/types/product'
 import type {
@@ -33,7 +32,15 @@ export const useRengProduct = () => {
     { id: 'Aksesoris&Penunjang', label: 'Aksesori & Penunjang' }
   ]
 
-  const colorSwatches: ColorSwatchItem[] = getZiniumColorSwatches()
+  const colorSwatches: ColorSwatchItem[] = [
+    {
+      id: 'netral-zinium',
+      name: 'Netral',
+      description: 'Warna Netral Alami Zinium KENCANA',
+      bgPattern: '/assets/roofing-walling/atap/swatch-clean-netral-zinium.png',
+      maskImage: '/assets/struktural/swatch-netral.png'
+    }
+  ]
 
   // Key metrics 4-column bar matching live site
   const keyMetrics: RoofingMetric[] = [

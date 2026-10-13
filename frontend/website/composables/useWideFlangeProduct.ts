@@ -1,4 +1,3 @@
-import { getZiniumColorSwatches } from '~/composables/useRoofingColors'
 import { ref } from 'vue'
 import type { NavSectionItem, ColorSwatchItem } from '~/types/product'
 import type {
@@ -16,6 +15,18 @@ export interface WfDimensionRow {
   t1: string
   t2: string
   berat: string
+}
+
+export interface WfDimensionItem {
+  hxb: string
+  t1: string
+  t2: string
+  berat: string
+}
+
+export interface WfDimensionGroup {
+  dimensi: string
+  items: WfDimensionItem[]
 }
 
 export const useWideFlangeProduct = () => {
@@ -44,7 +55,15 @@ export const useWideFlangeProduct = () => {
     { id: 'Instalasi', label: 'Instalasi' }
   ]
 
-  const colorSwatches: ColorSwatchItem[] = getZiniumColorSwatches()
+  const colorSwatches: ColorSwatchItem[] = [
+    {
+      id: 'netral-zinium',
+      name: 'Netral',
+      description: 'Warna Netral Alami Baja Struktural',
+      bgPattern: '/assets/roofing-walling/atap/swatch-clean-netral-zinium.png',
+      maskImage: '/assets/struktural/swatch-netral.png'
+    }
+  ]
 
   // Key metrics 4-column bar matching live site
   const keyMetrics: RoofingMetric[] = [
@@ -73,6 +92,75 @@ export const useWideFlangeProduct = () => {
     { dimensi: '600 x 300', hxb: '588 x 300', t1: '12', t2: '20', berat: '151.00' }
   ]
 
+  // Dimension matrix table grouped for clean rendering and maintenance
+  const wfDimensionGroups: WfDimensionGroup[] = [
+    {
+      dimensi: '150 x 75',
+      items: [
+        { hxb: '150 x 75', t1: '5', t2: '7', berat: '14.00' }
+      ]
+    },
+    {
+      dimensi: '200 x 100',
+      items: [
+        { hxb: '198 x 99', t1: '4.5', t2: '7', berat: '18.17' },
+        { hxb: '200 x 100', t1: '5.5', t2: '8', berat: '21.33' }
+      ]
+    },
+    {
+      dimensi: '250 x 125',
+      items: [
+        { hxb: '248 x 124', t1: '5', t2: '8', berat: '25.67' },
+        { hxb: '250 x 125', t1: '6', t2: '9', berat: '29.58' }
+      ]
+    },
+    {
+      dimensi: '300 x 150',
+      items: [
+        { hxb: '298 x 149', t1: '5.5', t2: '8', berat: '32.00' },
+        { hxb: '300 x 150', t1: '6.5', t2: '9', berat: '36.67' }
+      ]
+    },
+    {
+      dimensi: '350 x 175',
+      items: [
+        { hxb: '346 x 174', t1: '6', t2: '9', berat: '41.42' },
+        { hxb: '350 x 175', t1: '7', t2: '11', berat: '49.58' }
+      ]
+    },
+    {
+      dimensi: '400 x 200',
+      items: [
+        { hxb: '396 x 199', t1: '7', t2: '11', berat: '56.58' },
+        { hxb: '400 x 200', t1: '8', t2: '13', berat: '66.00' }
+      ]
+    },
+    {
+      dimensi: '450 x 200',
+      items: [
+        { hxb: '450 x 200', t1: '9', t2: '14', berat: '76.00' }
+      ]
+    },
+    {
+      dimensi: '500 x 200',
+      items: [
+        { hxb: '500 x 200', t1: '10', t2: '16', berat: '89.58' }
+      ]
+    },
+    {
+      dimensi: '600 x 200',
+      items: [
+        { hxb: '600 x 200', t1: '11', t2: '17', berat: '106.00' }
+      ]
+    },
+    {
+      dimensi: '600 x 300',
+      items: [
+        { hxb: '588 x 300', t1: '12', t2: '20', berat: '151.00' }
+      ]
+    }
+  ]
+
   // Parameter specifications table
   const specDetails: RoofingSpecDetail[] = [
     { label: 'Nama Produk', value: 'Besi Wide Flange (WF)' },
@@ -82,49 +170,35 @@ export const useWideFlangeProduct = () => {
     { label: 'Rentang Berat', value: '14.00 – 151.00 kg/m' },
   ]
 
-  // Features list
+  // Features list (4 features matching design screenshot)
   const features: RoofingFeatureItem[] = [
     {
       id: 'feat-1',
       title: 'Daya Dukung Beban Ekstrem',
       description:
         'Kekuatan lentur dan momen inersia tinggi sangat efektif untuk menopang beban berat di bentang panjang tanpa tiang tengah.',
-      iconName: 'ShieldCheck'
+      iconName: 'courage 1 [Vectorized].png'
     },
     {
       id: 'feat-2',
       title: 'Stabilitas Struktur Superior',
       description:
         'Profil berpenampang simetris mereduksi defleksi lentur dan getaran pada gedung bertingkat dan jembatan.',
-      iconName: 'Activity'
+      iconName: 'courage 1 [Vectorized].png'
     },
     {
       id: 'feat-3',
       title: 'Pilihan Dimensi Lengkap',
       description:
         'Tersedia mulai ukuran 150x75 mm hingga 600x300 mm memberikan fleksibilitas optimal bagi perencana struktur.',
-      iconName: 'Layers'
+      iconName: 'measure 1 [Vectorized].png'
     },
     {
       id: 'feat-4',
       title: 'Standar Mutu SNI 07-7178-2006',
       description:
         'Diproduksi dengan toleransi presisi dan komposisi kimia terstandar nasional #TidakTipuTipu.',
-      iconName: 'Award'
-    },
-    {
-      id: 'feat-5',
-      title: 'Kemudahan Fabrikasi & Sambungan',
-      description:
-        'Sangat mudah dipotong, dilas, dan disambung menggunakan baut mutu tinggi (HTB) di workshop maupun lapangan.',
-      iconName: 'CheckCircle2'
-    },
-    {
-      id: 'feat-6',
-      title: 'Ketahanan Seismik & Angin',
-      description:
-        'Tingkat daktilitas baja yang sangat baik mampu menyerap beban dinamis gempa bumi dan terpaan angin kencang.',
-      iconName: 'Flame'
+      iconName: 'certificate 1.png'
     }
   ]
 
@@ -228,7 +302,7 @@ export const useWideFlangeProduct = () => {
     technicalBannerText:
       'WF sangat efektif untuk menopang beban berat di bentang panjang',
     technicalDrawingImage: '/assets/struktural/spek-kanalum.png',
-    model3dUrl: '/assets/struktural/Kanal-C.glb',
+    model3dUrl: '/assets/struktural/Wide-Flange.glb',
     installationVideoUrl: 'https://www.youtube-nocookie.com/embed/g2D2qUe173E'
   }
 
@@ -270,6 +344,7 @@ export const useWideFlangeProduct = () => {
     selectedColor,
     keyMetrics,
     wfTable,
+    wfDimensionGroups,
     specDetails,
     showcaseItems,
     features,

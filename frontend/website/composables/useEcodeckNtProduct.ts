@@ -1,4 +1,3 @@
-import { getZiniumColorSwatches } from '~/composables/useRoofingColors'
 import { ref } from 'vue'
 import type { NavSectionItem, ColorSwatchItem } from '~/types/product'
 import type {
@@ -36,7 +35,15 @@ export const useEcodeckNtProduct = () => {
     { id: 'Instalasi', label: 'Instalasi' }
   ]
 
-  const colorSwatches: ColorSwatchItem[] = getZiniumColorSwatches()
+  const colorSwatches: ColorSwatchItem[] = [
+    {
+      id: 'netral-zinium',
+      name: 'Netral',
+      description: 'Warna Netral Alami Zinium KENCANA',
+      bgPattern: '/assets/roofing-walling/atap/swatch-clean-netral-zinium.png',
+      maskImage: '/assets/struktural/swatch-netral.png'
+    }
+  ]
 
   // Key metrics 4-column bar
   const keyMetrics: RoofingMetric[] = [
@@ -63,8 +70,8 @@ export const useEcodeckNtProduct = () => {
       title: 'Teknologi Terkini Lebih Rigid Menggantikan Bekisting Kayu',
       description:
         'Ecodeck NT dirancang dengan geometri profil gelombang baru yang lebih kaku (rigid), mampu menahan beban adukan semen basah dan aktivitas pekerja saat pengecoran tanpa memerlukan tiang penopang scaffolding kayu yang rapat.',
-      image: '/assets/struktural/spek-ecodeck-nt.png',
-      imageAlt: 'Diagram Profil Ecodeck NT Kencana'
+      image: '/assets/struktural/showcase-ecodeck-nt-rigid.png',
+      imageAlt: 'Teknologi Rigid Ecodeck NT Kencana'
     },
     {
       id: 'showcase-2',
@@ -72,8 +79,8 @@ export const useEcodeckNtProduct = () => {
       title: 'Pemasangan Praktis Mempercepat Proyek Lantai Bertingkat',
       description:
         'Sistem interlocking antar sambungan lembaran saling mengunci rapat, mencegah kebocoran air semen (bleeding) dan menghasilkan permukaan bawah plat dak lantai beton yang rapi, mulus, dan kokoh.',
-      image: '/assets/struktural/prod-sub-decking-ecodeck-nt.webp',
-      imageAlt: 'Ecodeck NT Floordeck Kencana'
+      image: '/assets/struktural/showcase-ecodeck-nt-praktis.png',
+      imageAlt: 'Pemasangan Praktis Ecodeck NT Floordeck Kencana'
     },
     {
       id: 'showcase-3',
@@ -81,8 +88,8 @@ export const useEcodeckNtProduct = () => {
       title: 'Sambungan Overlap Rapat Mencegah Kebocoran Air Semen',
       description:
         'Profil geometri presisi memastikan penguncian antar lembaran tanpa celah sehingga adukan beton tidak merembes ke bawah.',
-      image: '/assets/struktural/card-clean-ecodeck-nt.png',
-      imageAlt: 'Profil Bersih Ecodeck NT Kencana'
+      image: '/assets/struktural/showcase-ecodeck-nt-sambungan-overlap.png',
+      imageAlt: 'Sambungan Overlap Ecodeck NT Kencana'
     }
   ]
 
@@ -148,47 +155,25 @@ export const useEcodeckNtProduct = () => {
   // Compatible accessories
   const accessories: RoofingAccessoryItem[] = [
     {
-      name: 'End Stop Ecodeck NT',
-      subtitle: 'Pelat Penutup Ujung Lembaran Cor',
+      name: 'End Stop Ecodeck',
+      subtitle: 'Pelat Penutup Tepi Cor Floordeck',
       image: '/assets/struktural/card-clean-endstop.png',
       badge: 'Stop Edge',
-      description: 'Pelat penutup tepi floordeck untuk menahan cairan semen beton basah saat proses pengecoran lantai.',
+      description: 'Pelat penutup tepi floordeck untuk menahan adukan cor semen agar tidak tumpah dan menghasilkan sisi cor rapi.',
       specs: [
         { label: 'Ukuran', value: '80x100 s/d 80x200 mm' },
-        { label: 'Finishing', value: 'Galvanis Presisi' }
+        { label: 'Panjang', value: 'Maksimum 4.00 Meter' }
       ]
     },
     {
-      name: 'Wire Mesh KENCANA U-50',
-      subtitle: 'Tulangan Pelat Lantai Las Listrik SNI',
-      image: '/assets/struktural/card-clean-wiremesh.png',
-      badge: 'Reinforcement',
-      description: 'Jaring kawat baja las mutu tinggi U-50 untuk tulangan susut dan penyebar beban retak pada lantai cor.',
+      name: 'Drilling Screw',
+      titleColor: 'text-[#C90000]',
+      image: '/assets/struktural/acc-drilling-screw.png',
+      badge: 'Fastener Resmi',
+      description:
+        "Self Drilling Screw (SDS),juga disebut sekrup TEK, mirip dengan sekrup lembaran logam, tetapi dengan ujung 'model mata bor' yang mengebor sendiri lubang pilotnya.",
       specs: [
-        { label: 'Tegangan Batas', value: '5000 kg/cm² (U-50)' },
-        { label: 'Standar', value: 'SNI 07-0663' }
-      ]
-    },
-    {
-      name: 'Paku Ramset / SDS Floordeck',
-      subtitle: 'Pengencang Penetrasi Cepat ke Balok',
-      image: '/assets/pendukung/baut.webp',
-      badge: 'Fastener',
-      description: 'Pengencang mekanis untuk mengunci lembaran Ecodeck NT ke balok baja WF atau balok beton tumpuan.',
-      specs: [
-        { label: 'Aplikasi', value: 'Fixing ke Balok Tumpuan' },
-        { label: 'Daya Ikat', value: 'Tinggi & Anti Geser' }
-      ]
-    },
-    {
-      name: 'Balok Tumpuan Baja WF',
-      subtitle: 'Balok Rangka Portal Pemikul Lantai',
-      image: '/assets/struktural/prod-sub-wide-flange.webp',
-      badge: 'Structure Beam',
-      description: 'Struktur balok pemikul utama lantai bertingkat tempat lembaran floordeck dibentangkan.',
-      specs: [
-        { label: 'Standar', value: 'SNI Baja Struktural' },
-        { label: 'Kualitas', value: 'High Strength Steel' }
+        { label: 'Ukuran', value: '8 x 13 | 12 x 20\n12 x 45 | 12 x 50' }
       ]
     }
   ]
@@ -215,7 +200,8 @@ export const useEcodeckNtProduct = () => {
     introDescription:
       'KENCANA menghadirkan sistem floordeck dengan teknologi terbaru yang lebih rigid, dirancang untuk menggantikan fungsi bekisting tradisional secara permanen. Dirancang sedemikian rupa dengan lebar efektif 1000 mm, membuat plat lantai ini mudah dipasang, hemat waktu kerja, dan memiliki kekuatan penopang yang andal.',
     sideImage: '/assets/struktural/prod-decking-ecodeck-nt-raw.png',
-    technicalBannerBg: '/assets/struktural/tech-banner-ecodeck_nt.jpg',
+    technicalBannerBg: '/assets/struktural/tech-banner-ecodeck_nt.png',
+    technicalBannerBgPosition: 'center right',
     technicalBannerText:
       'Dirancang sedemikian rupa dengan lebar tidak sampai setengah meter, membuat atap ini mudah dipasang',
     technicalDrawingImage: '/assets/struktural/spek-ecodeck-nt.png',

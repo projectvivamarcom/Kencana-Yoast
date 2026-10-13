@@ -1,4 +1,3 @@
-import { getZiniumColorSwatches } from '~/composables/useRoofingColors'
 import { ref } from 'vue'
 import type { NavSectionItem, ColorSwatchItem } from '~/types/product'
 import type {
@@ -36,7 +35,15 @@ export const useEcodeckProduct = () => {
     { id: 'Instalasi', label: 'Instalasi' }
   ]
 
-  const colorSwatches: ColorSwatchItem[] = getZiniumColorSwatches()
+  const colorSwatches: ColorSwatchItem[] = [
+    {
+      id: 'netral-zinium',
+      name: 'Netral',
+      description: 'Warna Netral Alami Zinium KENCANA',
+      bgPattern: '/assets/roofing-walling/atap/swatch-clean-netral-zinium.png',
+      maskImage: '/assets/struktural/swatch-netral.png'
+    }
+  ]
 
   // Key metrics 4-column bar
   const keyMetrics: RoofingMetric[] = [
@@ -63,8 +70,8 @@ export const useEcodeckProduct = () => {
       title: 'Emboss Sirip Pengaku Mengunci Adukan Beton Cor Lebih Rigid',
       description:
         'Motif sirip timbul di sepanjang rusuk gelombang Ecodeck memberikan daya lekat (grip) mekanis yang luar biasa kuat antara plat baja dan beton padat, mencegah terjadinya slip atau lendutan akibat getaran dinamis.',
-      image: '/assets/struktural/spek-ecodeck.png',
-      imageAlt: 'Diagram Profil Ecodeck 1000 Kencana'
+      image: '/assets/struktural/showcase-ecodeck-sirip-pengaku.png',
+      imageAlt: 'Emboss Sirip Pengaku Ecodeck 1000 Kencana'
     },
     {
       id: 'showcase-2',
@@ -72,17 +79,17 @@ export const useEcodeckProduct = () => {
       title: 'Hemat Cor Beton ±0.0235 m³/m² & Tanpa Perancah Kayu Rumit',
       description:
         'Bentuk lembah gelombang Ecodeck dirancang khusus untuk mengurangi volume semen cor yang terbuang tanpa mengurangi kekuatan kapasitas beban lantai. Pemasangan langsung di atas balok meniadakan kebutuhan tiang bekisting kayu yang banyak.',
-      image: '/assets/struktural/prod-sub-decking-ecodeck.webp',
-      imageAlt: 'Ecodeck 1000 Kencana'
+      image: '/assets/struktural/showcase-ecodeck-plat-zinium.png',
+      imageAlt: 'Profil Lembar Ecodeck 1000 Kencana'
     },
     {
       id: 'showcase-3',
-      badge: 'Baja High Tensile Zinium',
-      title: 'Plat Bondek Baja Zinium Berdaya Topang Beban Tinggi',
+      badge: 'Interlocking Presisi',
+      title: 'Sambungan Overlap Rapat Mencegah Kebocoran Air Semen',
       description:
-        'Diproduksi dari baja lapis Zinium berkekuatan tarik tinggi untuk menjamin daya topang beban plat lantai beton bentang optimal.',
-      image: '/assets/struktural/card-clean-ecodeck.png',
-      imageAlt: 'Profil Bersih Ecodeck 1000 Kencana'
+        'Profil geometri presisi memastikan penguncian antar lembaran tanpa celah sehingga adukan beton tidak merembes ke bawah.',
+      image: '/assets/struktural/showcase-ecodeck-sambungan-overlap.png',
+      imageAlt: 'Sambungan Overlap Interlocking Ecodeck 1000 Kencana'
     }
   ]
 
@@ -159,36 +166,14 @@ export const useEcodeckProduct = () => {
       ]
     },
     {
-      name: 'Wire Mesh KENCANA U-50',
-      subtitle: 'Jaring Baja Las Tulangan Cor SNI',
-      image: '/assets/struktural/card-clean-wiremesh.png',
-      badge: 'Reinforcement',
-      description: 'Jaring kawat baja ulir bermutu tinggi U-50 untuk tulangan susut dan penyebar beban lentur pelat lantai cor.',
+      name: 'Drilling Screw',
+      titleColor: 'text-[#C90000]',
+      image: '/assets/struktural/acc-drilling-screw.png',
+      badge: 'Fastener Resmi',
+      description:
+        "Self Drilling Screw (SDS),juga disebut sekrup TEK, mirip dengan sekrup lembaran logam, tetapi dengan ujung 'model mata bor' yang mengebor sendiri lubang pilotnya.",
       specs: [
-        { label: 'Kualitas', value: 'Baja Mutu U-50' },
-        { label: 'Diameter', value: 'M4 s/d M12' }
-      ]
-    },
-    {
-      name: 'Shear Connector (Stud Bolt)',
-      subtitle: 'Baut Stud Angkur Geser Komposit',
-      image: '/assets/pendukung/baut.webp',
-      badge: 'Stud Bolt',
-      description: 'Baut stud berkepala bundar yang dilas menembus floordeck ke sayap atas balok baja WF.',
-      specs: [
-        { label: 'Fungsi', value: 'Pengunci Komposit Baja-Beton' },
-        { label: 'Metode', value: 'Stud Welding' }
-      ]
-    },
-    {
-      name: 'Balok Baja Wide Flange (WF)',
-      subtitle: 'Balok Tumpuan Rangka Lantai Utama',
-      image: '/assets/struktural/prod-sub-wide-flange.webp',
-      badge: 'Floor Beam',
-      description: 'Balok tumpuan utama struktur tempat lembaran Ecodeck dibentangkan dan dipaku/dilas.',
-      specs: [
-        { label: 'Standar', value: 'SNI Struktural' },
-        { label: 'Daya Dukung', value: 'Momen Lentur Tinggi' }
+        { label: 'Ukuran', value: '8 x 13 | 12 x 20\n12 x 45 | 12 x 50' }
       ]
     }
   ]
@@ -215,11 +200,11 @@ export const useEcodeckProduct = () => {
     introDescription:
       'Ecodeck KENCANA memiliki motif sirip pengaku sebagai connector yang dapat memberikan pegangan (gigitan) pada beton jauh lebih kuat dibandingkan produk lainnya apabila sudah dicor. Produk ini dapat mencegah adanya getaran atau pergeseran beton, serta menghemat penggunaan adukan cor beton secara signifikan.',
     sideImage: '/assets/struktural/prod-decking-ecodeck-raw.png',
-    technicalBannerBg: '/assets/struktural/tech-banner-ecodeck.jpg',
+    technicalBannerBg: '/assets/struktural/tech-banner-ecodeck.png',
     technicalBannerText:
       'Dirancang sedemikian rupa dengan lebar tidak sampai setengah meter, membuat atap ini mudah dipasang',
-    technicalDrawingImage: '/assets/struktural/spek-ecodeck.png',
-    model3dUrl: '/assets/struktural/Floordeck.glb',
+    technicalDrawingImage: '/assets/struktural/spek-ecodeck-teknis.png',
+    model3dUrl: '/assets/struktural/Ecodeck-Reborn.glb',
     installationVideoUrl: 'https://www.youtube-nocookie.com/embed/g2D2qUe173E'
   }
 

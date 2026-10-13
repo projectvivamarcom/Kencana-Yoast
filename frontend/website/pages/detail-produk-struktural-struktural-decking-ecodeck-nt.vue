@@ -90,6 +90,8 @@ useHead({
     <RoofingTechnicalBanner
       :banner-bg="productData.technicalBannerBg"
       :banner-text="productData.technicalBannerText"
+      :technical-image="productData.technicalDrawingImage"
+      :bg-position="productData.technicalBannerBgPosition || 'center right'"
       @open-technical-drawing="openTechnicalDrawing"
     />
 
@@ -109,7 +111,7 @@ useHead({
         <RoofingSpecifications
           :metrics="keyMetrics"
           :spec-details="specDetails"
-          :model3d-url="productData.model3dUrl"
+          :model3d-url="productData.model3dUrl || productData.sideImage"
           :swatches="colorSwatches"
         />
 
@@ -118,6 +120,7 @@ useHead({
           :features="features"
         />
       </div>
+
 
       <!-- Aksesoris & Penunjang: Pure HTML Cards with Clean Photos -->
       <RoofingAccessories

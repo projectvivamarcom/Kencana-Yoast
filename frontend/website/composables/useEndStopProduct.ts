@@ -1,5 +1,4 @@
 import { ref } from 'vue'
-import { getZiniumColorSwatches } from '~/composables/useRoofingColors'
 import type { NavSectionItem, ColorSwatchItem } from '~/types/product'
 import type {
   RoofingMetric,
@@ -34,7 +33,15 @@ export const useEndStopProduct = () => {
     { id: 'Instalasi', label: 'Instalasi' }
   ]
 
-  const colorSwatches: ColorSwatchItem[] = getZiniumColorSwatches()
+  const colorSwatches: ColorSwatchItem[] = [
+    {
+      id: 'netral-zinium',
+      name: 'Netral',
+      description: 'Warna Netral Alami Zinium KENCANA',
+      bgPattern: '/assets/roofing-walling/atap/swatch-clean-netral-zinium.png',
+      maskImage: '/assets/struktural/swatch-netral.png'
+    }
+  ]
 
   const productData = {
     title: 'End Stop',
@@ -45,8 +52,8 @@ export const useEndStopProduct = () => {
     subCategoryUrl: '/products?cat=struktural-decking',
     heroBgImage: '/assets/struktural/hero-decking-end_stop.webp',
     horizontalProductImage: '/assets/struktural/card-clean-endstop.png',
-    model3dUrl: '',
-    has3dModel: false,
+    model3dUrl: '/assets/struktural/End-Stop.glb',
+    has3dModel: true,
     productImage: '/assets/struktural/card-clean-endstop.png',
     introHeading: 'End Stop KENCANA Pelat Penutup Ujung Cor Floordeck Presisi',
     introDescription:
@@ -65,7 +72,7 @@ export const useEndStopProduct = () => {
       title: 'Mencegah Luberan Semen Cor',
       description:
         'Menutup rapat celah ujung gelombang floordeck pada perbatasan balok, mencegah cairan semen beton basah merembes atau tumpah ke lantai bawah.',
-      image: '/assets/struktural/card-clean-endstop.png',
+      image: '/assets/struktural/showcase-endstop-mencegah-luberan.png',
       imageAlt: 'End Stop Kencana Penutup Ujung'
     },
     {
@@ -74,7 +81,7 @@ export const useEndStopProduct = () => {
       title: 'Hasil Pengecoran Rapi & Presisi',
       description:
         'Memberikan batas tepi cor beton yang rata, lurus, dan padat sempurna tanpa perlu pembongkaran bekisting papan kayu tepi yang rumit.',
-      image: '/assets/struktural/endstop-detail-instalasi-tepi.png',
+      image: '/assets/struktural/showcase-endstop-hasil-pengecoran.png',
       imageAlt: 'Instalasi End Stop Kencana Penahan Tepi Pengecoran'
     },
     {
@@ -83,7 +90,7 @@ export const useEndStopProduct = () => {
       title: 'Material Baja Zinium G550',
       description:
         'Dibuat dari baja lapis seng-aluminium mutu tinggi yang tahan korosi dan memiliki kekakuan prima menahan tekanan beton basah.',
-      image: '/assets/struktural/endstop-detail-zinium-g550.jpg',
+      image: '/assets/struktural/showcase-endstop-material-zinium.png',
       imageAlt: 'Profil End Stop Baja Zinium G550 Kencana'
     }
   ]

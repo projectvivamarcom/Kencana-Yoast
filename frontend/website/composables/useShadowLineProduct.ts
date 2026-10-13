@@ -1,5 +1,4 @@
 import { ref } from 'vue'
-import { getZiniumColorSwatches } from '~/composables/useRoofingColors'
 import type { NavSectionItem, ColorSwatchItem } from '~/types/product'
 import type {
   RoofingMetric,
@@ -34,7 +33,15 @@ export const useShadowLineProduct = () => {
     { id: 'Instalasi', label: 'Instalasi' }
   ]
 
-  const colorSwatches: ColorSwatchItem[] = getZiniumColorSwatches()
+  const colorSwatches: ColorSwatchItem[] = [
+    {
+      id: 'netral-zinium',
+      name: 'Netral',
+      description: 'Warna Netral Alami Zinium KENCANA',
+      bgPattern: '/assets/roofing-walling/atap/swatch-clean-netral-zinium.png',
+      maskImage: '/assets/struktural/swatch-netral.png'
+    }
+  ]
 
   const productData = {
     title: 'Shadow Line',
@@ -64,7 +71,7 @@ export const useShadowLineProduct = () => {
       title: 'Efek Shadow Line 10x10 mm',
       description:
         'Menghasilkan celah estetis 1 cm seragam di sekeliling ruangan, menciptakan kesan plafon melayang yang modern dan minimalis.',
-      image: '/assets/struktural/card-clean-shadow-line.png',
+      image: '/assets/struktural/part-shadow-line-efek.png',
       imageAlt: 'Shadow Line Kencana Celah Tali Air'
     },
     {
@@ -73,7 +80,7 @@ export const useShadowLineProduct = () => {
       title: 'Mencegah Retak Rambut',
       description:
         'Mengeliminir pertemuan langsung antara papan gypsum dengan dinding acian, mencegah retak rambut pada sambungan perimeter akibat getaran atau pergerakan struktur.',
-      image: '/assets/struktural/exp-plafon-shadow.jpg',
+      image: '/assets/struktural/part-shadow-line-anti-retak.png',
       imageAlt: 'Shadow Line Anti Retak Sudut'
     },
     {
@@ -82,7 +89,7 @@ export const useShadowLineProduct = () => {
       title: 'Lapisan Baja Zinium G550',
       description:
         'Terbuat dari baja lapis aluminium-zinc berdaya tahan tinggi yang tidak memuai, anti lapuk, dan tahan korosi dalam kelembaban tinggi.',
-      image: '/assets/struktural/proyek-hollow-plafon.jpg',
+      image: '/assets/struktural/part-shadow-line-zinium.png',
       imageAlt: 'Shadow Line Tahan Karat'
     }
   ]

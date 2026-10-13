@@ -1,12 +1,12 @@
 import { ref } from 'vue'
-import { getZiniumColorSwatches } from '~/composables/useRoofingColors'
 import type { NavSectionItem, ColorSwatchItem } from '~/types/product'
 import type {
   RoofingMetric,
   RoofingSpecDetail,
   RoofingFeatureItem,
   RoofingTypeItem,
-  RoofingAccessoryItem
+  RoofingAccessoryItem,
+  RoofingShowcaseItem
 } from '~/types/roofing'
 
 export const useFuringProduct = () => {
@@ -34,7 +34,15 @@ export const useFuringProduct = () => {
     { id: 'Instalasi', label: 'Instalasi' }
   ]
 
-  const colorSwatches: ColorSwatchItem[] = getZiniumColorSwatches()
+  const colorSwatches: ColorSwatchItem[] = [
+    {
+      id: 'netral-zinium',
+      name: 'Netral',
+      description: 'Warna Netral Alami Zinium KENCANA',
+      bgPattern: '/assets/roofing-walling/atap/swatch-clean-netral-zinium.png',
+      maskImage: '/assets/struktural/swatch-netral.png'
+    }
+  ]
 
   const productData = {
     title: 'Furing System',
@@ -57,15 +65,16 @@ export const useFuringProduct = () => {
   }
 
   // 3 HTML Anatomy cards
-  const showcaseItems = [
+  const showcaseItems: RoofingShowcaseItem[] = [
     {
       id: 'showcase-1',
       badge: 'Sistem Modular',
       title: 'Suspensi Klip Cepat & Presisi',
       description:
         'Sistem furing dikunci dengan hanger plafon dan batang T-Rod berulir, mempermudah leveling kerataan bidang plafon gantung secara akurat.',
-      image: '/assets/struktural/card-clean-furing.png',
-      imageAlt: 'Furing System Kencana Modular Klip'
+      image: '/assets/struktural/showcase-furing-suspensi-klip.png',
+      imageAlt: 'Furing System Kencana Modular Klip',
+      align: 'left'
     },
     {
       id: 'showcase-2',
@@ -73,8 +82,9 @@ export const useFuringProduct = () => {
       title: 'Baja Zinium G550 Berkekuatan Tinggi',
       description:
         'Dibuat dari baja mutu tinggi G550 yang ringan namun memiliki ketahanan lendut luar biasa, tidak rapuh dan tahan beban gantung plafon.',
-      image: '/assets/struktural/exp-plafon-furing-modern.jpg',
-      imageAlt: 'Furing System Zinium G550'
+      image: '/assets/struktural/showcase-furing-profil.png',
+      imageAlt: 'Furing System Zinium G550 Profil Embos',
+      layout: 'image-left'
     },
     {
       id: 'showcase-3',
@@ -82,8 +92,8 @@ export const useFuringProduct = () => {
       title: 'Perlindungan Seng-Aluminium',
       description:
         'Lapisan pelindung Zinium menjamin rangka bebas karat dan 100% bebas dari risiko keropos akibat serangan rayap tanah seumur bangunan.',
-      image: '/assets/struktural/proyek-furing-system.jpg',
-      imageAlt: 'Furing System Tahan Karat Rayap'
+      image: '/assets/struktural/showcase-furing-bracket.png',
+      imageAlt: 'Furing Bracket Penggantung Zinium'
     }
   ]
 

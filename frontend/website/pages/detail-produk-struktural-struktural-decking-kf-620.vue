@@ -54,7 +54,7 @@ useHead({
       content:
         'KF-620 KENCANA floordeck bentang lebar beban berat dengan rusuk kuncian dalam, hemat cor beton hingga 18.31%, dan bersertifikasi SNI.'
     },
-    { property: 'og:image', content: '/assets/struktural/prod-sub-decking-kf620.webp' },
+    { property: 'og:image', content: '/assets/struktural/prod-sub-decking-kf620.png' },
     { property: 'og:type', content: 'product' },
     { property: 'og:site_name', content: 'Kencana Ahlinya Baja Ringan' }
   ],
@@ -93,6 +93,8 @@ useHead({
     <RoofingTechnicalBanner
       :banner-bg="productData.technicalBannerBg"
       :banner-text="productData.technicalBannerText"
+      :technical-image="productData.technicalDrawingImage"
+      :bg-position="productData.technicalBannerBgPosition || 'center right'"
       @open-technical-drawing="openTechnicalDrawing"
     />
 
@@ -124,21 +126,6 @@ useHead({
         />
       </div>
 
-
-      <!-- 8. Aksesori & Penunjang Section -->
-      <RoofingAccessories
-        :accessories="accessories"
-        title="Aksesori &amp; Penunjang Floordeck"
-        subtitle="Kelengkapan komponen pendukung resmi untuk pengecoran pelat lantai komposit yang presisi, kokoh, dan tahan lama."
-      />
-
-      <!-- 10. Panduan Instalasi Section -->
-      <RoofingInstallation
-        :steps="installationSteps"
-        title="Panduan &amp; Petunjuk Instalasi"
-        subtitle="Ikuti panduan resmi teknisi KENCANA untuk hasil pemasangan floordeck dan pengecoran pelat lantai yang kokoh dan aman."
-        safety-warning="Peringatan Teknis: Pastikan seluruh sambungan antar lembar floordeck disekrup rapat dan pasang End Stop di batas tepi balok untuk mencegah luberan semen cor basah."
-      />
     </main>
 
    

@@ -6,7 +6,7 @@ import RoofingTechnicalBanner from '~/components/product/roofing/RoofingTechnica
 import ProductStickyNav from '~/components/product/ProductStickyNav.vue'
 import RoofingSpecifications from '~/components/product/roofing/RoofingSpecifications.vue'
 import RoofingFeatures from '~/components/product/roofing/RoofingFeatures.vue'
-import RoofingTypes from '~/components/product/roofing/RoofingTypes.vue'
+import WideFlangeDimensionTable from '~/components/product/struktural/WideFlangeDimensionTable.vue'
 import RoofingAccessories from '~/components/product/roofing/RoofingAccessories.vue'
 import StrukturalRelatedProducts from '~/components/product/struktural/StrukturalRelatedProducts.vue'
 import RoofingInstallation from '~/components/product/roofing/RoofingInstallation.vue'
@@ -24,7 +24,7 @@ const {
   navSections,
   keyMetrics,
   colorSwatches,
-  wfTable,
+  wfDimensionGroups,
   specDetails,
   showcaseItems,
   features,
@@ -36,6 +36,8 @@ const {
   openTechnicalDrawing,
   closeTechnicalDrawing
 } = useWideFlangeProduct()
+
+const isTableStickyActive = ref(false)
 
 useHead({
   title: 'Detail Produk Besi Wide Flange (WF) - Kencana Ahlinya Baja Ringan',
@@ -55,6 +57,12 @@ useHead({
     { property: 'og:type', content: 'product' },
     { property: 'og:site_name', content: 'Kencana Ahlinya Baja Ringan' }
   ],
+  script: [
+    {
+      type: 'module',
+      src: 'https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js'
+    }
+  ]
 })
 </script>
 
@@ -91,6 +99,7 @@ useHead({
     <ProductStickyNav
       :sections="navSections"
       v-model:active-section="activeNavSection"
+      :hidden="isTableStickyActive"
     />
 
     <!-- 6. Main Product Content Sections Container -->
@@ -112,6 +121,12 @@ useHead({
           :features="features"
         />
       </div>
+
+      <!-- Tipe & Dimensi: Dimension Matrix Table (Pure HTML / Text Code, no images) -->
+      <WideFlangeDimensionTable
+        :groups="wfDimensionGroups"
+        @update:is-sticky="isTableStickyActive = $event"
+      />
 
     </main>
 

@@ -90,6 +90,7 @@ useHead({
     <RoofingTechnicalBanner
       :banner-bg="productData.technicalBannerBg"
       :banner-text="productData.technicalBannerText"
+      :technical-image="productData.technicalDrawingImage"
       @open-technical-drawing="openTechnicalDrawing"
     />
 
@@ -109,7 +110,7 @@ useHead({
         <RoofingSpecifications
           :metrics="keyMetrics"
           :spec-details="specDetails"
-          :model3d-url="productData.model3dUrl"
+          :model3d-url="productData.model3dUrl || productData.sideImage"
           :swatches="colorSwatches"
         />
 
@@ -124,11 +125,6 @@ useHead({
         :accessories="accessories"
       />
 
-      <!-- Video Panduan & Checklist Instalasi -->
-      <RoofingInstallation
-        :video-url="productData.installationVideoUrl"
-        :steps="installationSteps"
-      />
     </main>
 
     <!-- 6. Prefooter Banner: Membangun Negeri Bersama KENCANA (Full-Width Edge-to-Edge) -->

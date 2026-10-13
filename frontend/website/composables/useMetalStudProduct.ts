@@ -1,5 +1,4 @@
 import { ref } from 'vue'
-import { getZiniumColorSwatches } from '~/composables/useRoofingColors'
 import type { NavSectionItem, ColorSwatchItem } from '~/types/product'
 import type {
   RoofingMetric,
@@ -35,8 +34,15 @@ export const useMetalStudProduct = () => {
     { id: 'Instalasi', label: 'Instalasi' }
   ]
 
-  // Official Zinium Color Swatches (defaulting to Netral Zinium)
-  const colorSwatches: ColorSwatchItem[] = getZiniumColorSwatches()
+  const colorSwatches: ColorSwatchItem[] = [
+    {
+      id: 'netral-zinium',
+      name: 'Netral',
+      description: 'Warna Netral Alami Zinium KENCANA',
+      bgPattern: '/assets/roofing-walling/atap/swatch-clean-netral-zinium.png',
+      maskImage: '/assets/struktural/swatch-netral.png'
+    }
+  ]
 
   // Product metadata
   const productData = {
@@ -50,6 +56,8 @@ export const useMetalStudProduct = () => {
     sideImage: '/assets/struktural/prod-metal-stud-clean.png',
     horizontalProductImage: '/assets/struktural/prod-metal-stud-clean.png',
     model3dUrl: '/assets/struktural/Metal-Stud.glb',
+    has3dModel: true,
+    productImage: '/assets/struktural/prod-metal-stud-clean.png',
     introHeading: 'Metal Stud KENCANA Rangka Tiang Dinding Partisi Presisi',
     introDescription:
       'Metal Stud KENCANA hadir sebagai solusi rangka dinding baja ringan yang presisi, dilengkapi lubang jalur kabel untuk pemasangan yang lebih praktis dan efisien waktu.',

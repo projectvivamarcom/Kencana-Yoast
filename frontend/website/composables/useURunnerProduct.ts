@@ -1,5 +1,4 @@
 import { ref } from 'vue'
-import { getZiniumColorSwatches } from '~/composables/useRoofingColors'
 import type { NavSectionItem, ColorSwatchItem } from '~/types/product'
 import type {
   RoofingMetric,
@@ -35,8 +34,15 @@ export const useURunnerProduct = () => {
     { id: 'Instalasi', label: 'Instalasi' }
   ]
 
-  // Official Zinium Color Swatches (defaulting to Netral Zinium)
-  const colorSwatches: ColorSwatchItem[] = getZiniumColorSwatches()
+  const colorSwatches: ColorSwatchItem[] = [
+    {
+      id: 'netral-zinium',
+      name: 'Netral',
+      description: 'Warna Netral Alami Zinium KENCANA',
+      bgPattern: '/assets/roofing-walling/atap/swatch-clean-netral-zinium.png',
+      maskImage: '/assets/struktural/swatch-netral.png'
+    }
+  ]
 
   // Product metadata
   const productData = {
@@ -49,6 +55,8 @@ export const useURunnerProduct = () => {
     heroBgImage: '/assets/struktural/hero-u-runner.webp',
     horizontalProductImage: '/assets/struktural/part-u-runner-dudukan.png',
     model3dUrl: '/assets/struktural/U-Runner-1.glb',
+    has3dModel: true,
+    productImage: '/assets/struktural/part-u-runner-dudukan.png',
     introHeading: 'U Runner KENCANA Solusi Bantalan Rangka Dinding Fleksibel',
     introDescription:
       'U Runner merupakan solusi rangka dinding baja ringan yang fleksibel untuk dipadukan dengan berbagai produk cladding KENCANA, termasuk Ceiling, maupun material penutup lain seperti papan gypsum, papan semen, dan triplek.',

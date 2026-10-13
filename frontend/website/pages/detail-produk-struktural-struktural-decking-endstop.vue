@@ -124,20 +124,6 @@ useHead({
         />
       </div>
 
-      <!-- 8. Aksesori & Penunjang Section -->
-      <RoofingAccessories
-        :accessories="accessories"
-        title="Aksesori &amp; Penunjang Decking"
-        subtitle="Kelengkapan komponen pendukung resmi untuk perakitan floordeck dan pengecoran pelat lantai yang kokoh dan rapi."
-      />
-
-      <!-- 10. Panduan Instalasi Section -->
-      <RoofingInstallation
-        :steps="installationSteps"
-        title="Panduan &amp; Petunjuk Instalasi"
-        subtitle="Ikuti panduan resmi teknisi KENCANA untuk pemasangan pelat End Stop penutup gelombang floordeck yang rapat dan presisi."
-        safety-warning="Peringatan Teknis: Pastikan seluruh lekukan End Stop terpasang pas pada gelombang floordeck dan disekrup kuat sebelum beton basah dituangkan."
-      />
     </main>
 
      <!-- 6. Prefooter Banner: Membangun Negeri Bersama KENCANA (Full-Width Edge-to-Edge) -->

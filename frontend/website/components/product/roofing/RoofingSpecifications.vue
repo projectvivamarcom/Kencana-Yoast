@@ -432,7 +432,7 @@ const resetCamera = () => {
           <!-- Color Footnote -->
           <div class="flex items-center justify-between mt-2 max-w-sm">
             <span class="text-[11px] text-slate-400 italic font-medium">
-              {{ t('roofing_shared.colors_on_order') }}
+              {{ swatches.length > 1 ? t('roofing_shared.colors_on_order') : '*Warna standar netral' }}
             </span>
             <span class="text-[11px] font-semibold text-slate-600 truncate max-w-[180px]">
               {{ activeSwatch.name }}

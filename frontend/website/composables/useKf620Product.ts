@@ -1,5 +1,4 @@
 import { ref } from 'vue'
-import { getZiniumColorSwatches } from '~/composables/useRoofingColors'
 import type { NavSectionItem, ColorSwatchItem } from '~/types/product'
 import type {
   RoofingMetric,
@@ -34,7 +33,15 @@ export const useKf620Product = () => {
     { id: 'Instalasi', label: 'Instalasi' }
   ]
 
-  const colorSwatches: ColorSwatchItem[] = getZiniumColorSwatches()
+  const colorSwatches: ColorSwatchItem[] = [
+    {
+      id: 'netral-zinium',
+      name: 'Netral',
+      description: 'Warna Netral Alami Zinium KENCANA',
+      bgPattern: '/assets/roofing-walling/atap/swatch-clean-netral-zinium.png',
+      maskImage: '/assets/struktural/swatch-netral.png'
+    }
+  ]
 
   const productData = {
     title: 'KF-620',
@@ -44,15 +51,17 @@ export const useKf620Product = () => {
     subCategory: 'Struktural Decking',
     subCategoryUrl: '/products?cat=struktural-decking',
     heroBgImage: '/assets/struktural/hero-decking-kf_620.webp',
-    horizontalProductImage: '/assets/struktural/prod-sub-decking-kf620.webp',
-    model3dUrl: '/assets/struktural/Ecodeck-Reborn.glb',
+    sideImage: '/assets/struktural/prod-sub-decking-kf620.png',
+    horizontalProductImage: '/assets/struktural/prod-sub-decking-kf620.png',
+    model3dUrl: '/assets/struktural/Floordeck.glb',
     has3dModel: true,
-    productImage: '/assets/struktural/prod-sub-decking-kf620.webp',
+    productImage: '/assets/struktural/prod-sub-decking-kf620.png',
     introHeading: 'KF-620 KENCANA Floordeck Bentang Lebar Beban Berat',
     introDescription:
       'Dek Lantai Kencana memiliki motif sirip pengaku sebagai connnector yang dapat memberikan pegangan (gigitan) pada beton jauh lebih kuat dibandingkan produk lainnya apabila sudah dicor. Dapat mencegah adanya getaran atau pergeseran beton. Dirancang sedemikian rupa dengan lebar tidak sampai setengah meter, membuat atap ini mudah dipasang.',
     technicalDrawingImage: '/assets/struktural/spek-kf-620.png',
-    technicalBannerBg: '/assets/struktural/tech-banner-kf_620.jpg',
+    technicalBannerBg: '/assets/struktural/tech-banner-kf_620.png',
+    technicalBannerBgPosition: 'center right',
     technicalBannerText:
       'Dirancang sedemikian rupa dengan lebar tidak sampai setengah meter, membuat atap ini mudah dipasang'
   }
@@ -65,7 +74,7 @@ export const useKf620Product = () => {
       title: 'Emboss Sirip Pengaku Antigeser',
       description:
         'Motif sirip timbul di sepanjang rusuk gelombang KF 620 memberikan daya gigit mekanis kuat antara plat baja dan beton padat, mencegah slip dan lendutan getaran.',
-      image: '/assets/struktural/prod-sub-decking-kf620.webp',
+      image: '/assets/struktural/showcase-kf620-sirip-pengaku.webp',
       imageAlt: 'KF 620 Kencana Sirip Pengaku'
     },
     {
@@ -74,7 +83,7 @@ export const useKf620Product = () => {
       title: 'Hemat Cor Beton hingga 18.31%',
       description:
         'Desain profil gelombang yang presisi mereduksi kubikasi semen cor tanpa mengurangi kapasitas daya dukung beban pelat lantai.',
-      image: '/assets/struktural/exp-decking-floordeck-kekuatan.jpg',
+      image: '/assets/struktural/showcase-kf620-hemat-beton.webp',
       imageAlt: 'KF 620 Hemat Cor Beton'
     },
     {
@@ -82,9 +91,9 @@ export const useKf620Product = () => {
       badge: 'Zero Waste Bekisting',
       title: 'Tanpa Perancah Kayu Rumit',
       description:
-        'KF 620 berfungsi ganda sebagai bekisting permanen sekaligus tulangan positif bawah pelat lantai, menghemat ratusan tiang perancah proyek.',
-      image: '/assets/struktural/exp-decking-lantai-dua.jpg',
-      imageAlt: 'KF 620 Tanpa Perancah Kayu'
+        'Sistem kuncian overlap antar lembaran KF 620 saling mengunci rapat dan presisi, berfungsi ganda sebagai bekisting permanen sekaligus tulangan positif yang menghemat perancah proyek.',
+      image: '/assets/struktural/showcase-kf620-sambungan-overlap.webp',
+      imageAlt: 'KF 620 Sambungan Overlap Interlocking Tanpa Perancah'
     }
   ]
 

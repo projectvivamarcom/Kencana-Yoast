@@ -124,21 +124,6 @@ useHead({
         />
       </div>
 
-
-      <!-- 8. Aksesori & Penunjang Section -->
-      <RoofingAccessories
-        :accessories="accessories"
-        title="Aksesori &amp; Penunjang Decking"
-        subtitle="Kelengkapan komponen pendukung resmi untuk perakitan floordeck dan pengecoran pelat lantai yang kokoh dan rapi."
-      />
-
-      <!-- 10. Panduan Instalasi Section -->
-      <RoofingInstallation
-        :steps="installationSteps"
-        title="Panduan &amp; Petunjuk Instalasi"
-        subtitle="Ikuti panduan resmi teknisi KENCANA untuk pemasangan jaring kawat baja Wire Mesh pada pelat lantai komposit yang kokoh dan aman."
-        safety-warning="Peringatan Teknis: Gunakan beton tahu (spacer) setinggi 2-3 cm untuk menjaga elevasi wire mesh agar berada tepat di posisi selimut beton dan tidak terinjak menempel ke dasar plat."
-      />
     </main>
 
     <!-- 6. Prefooter Banner: Membangun Negeri Bersama KENCANA (Full-Width Edge-to-Edge) -->
