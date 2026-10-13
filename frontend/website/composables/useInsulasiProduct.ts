@@ -4,6 +4,8 @@ import { useI18n } from '~/composables/useI18n'
 export interface InsulasiVariant {
   id: string
   name: string
+  code?: string
+  badge?: string
   subType: string
   spec: string
   size: string
@@ -47,7 +49,7 @@ export const useInsulasiProduct = () => {
       : 'Insulasi Termal & Akustik Berefisiensi Tinggi',
     description: isEn.value
       ? 'KENCANA Bubble Insulation is engineered with advanced technology, comprising thousands of sealed air bubbles enclosed between two layers of high-grade reflective foil to effectively block heat transfer. Featuring R-Value up to 15.4 and heat reduction of 20°C–30°C, it is an optimal choice to enhance cooling efficiency and room comfort.'
-      : 'Bubble Insulation KENCANA dirancang dengan teknologi canggih, terdiri dari ribuan kantong udara yang terperangkap di antara dua lapisan reflective foil berkualitas tinggi, sehingga efektif menghalangi perpindahan panas.. Dengan R-Value hingga 15.4 dan kemampuan mengurangi suhu hingga 20°C-30°C, insulasi ini menjadi pilihan ideal untuk meningkatkan efisiensi pendinginan dan kenyamanan ruangan.',
+      : 'Bubble Insulation KENCANA dirancang dengan teknologi canggih, terdiri dari ribuan kantong udara yang terperangkap di antara dua lapisan reflective foil berkualitas tinggi, sehingga efektif menghalangi perpindahan panas. Dengan R-Value hingga 15.4 dan kemampuan mengurangi suhu hingga 20°C-30°C, insulasi ini menjadi pilihan ideal untuk meningkatkan efisiensi pendinginan dan kenyamanan ruangan.',
     heroBgImage: '/assets/pendukung/Group-48096834-1.png',
     horizontalProductImage: '/assets/pendukung/insulasi_showcase_hd_clean.png',
     productImage: '/assets/pendukung/insulasi_showcase_hd_clean.png',
@@ -57,10 +59,9 @@ export const useInsulasiProduct = () => {
     technicalBannerText: isEn.value
       ? 'Boost your building thermal efficiency with KENCANA Bubble Insulation – The smart choice for maximum comfort!'
       : 'Tingkatkan efisiensi termal bangunan Anda dengan Bubble Insulation KENCANA – Pilihan cerdas untuk kenyamanan maksimal!',
-    model3dUrl: '/assets/pendukung/bubble-insulation.glb',
-    materialName: '',
-    materialSub: '',
-    sni: '',
+    materialName: 'Bubble Insulation',
+    materialSub: 'Double-Sided Reflective Foil & Sealed Air Pockets',
+    sni: 'Standar Mutu Termal KENCANA®',
     panjangMax: isEn.value ? 'Roll 25 M / 30 M' : 'Roll 25 M / 30 M',
     lapisanPelindung: 'Double Sided Reflective Aluminium Foil'
   }))
@@ -94,8 +95,10 @@ export const useInsulasiProduct = () => {
 
   const variants = computed<InsulasiVariant[]>(() => [
     {
-      id: 'efisiensi-termal-maksimal',
-      name: isEn.value ? 'Maximal Thermal Efficiency' : 'Efisiensi Termal Maksimal',
+      id: 'ki-01-bm',
+      code: 'KI-01 BM',
+      badge: isEn.value ? 'Residential & Shophouses' : 'Hunian & Ruko',
+      name: isEn.value ? 'KI-01 BM (Double Metalizing)' : 'KI-01 BM (Double Metalizing)',
       subType: 'Foil Laminated Air Bubble (FLAB) Bubble Metalizing Double Side',
       spec: 'MPET + Air Bubble + MPET',
       size: '+/- (25 m x 1,2 m)',
@@ -109,7 +112,9 @@ export const useInsulasiProduct = () => {
     },
     {
       id: 'ki-01-bac',
-      name: 'KI-01 BAC (Glossy / Doff)',
+      code: 'KI-01 BAC',
+      badge: isEn.value ? 'Commercial & Halls' : 'Komersial & Gedung Olahraga',
+      name: 'KI-01 BAC (Heavy Duty)',
       subType: 'Foil Laminated Air Bubble (FLAB) Heavy Duty Double Side',
       spec: 'Alu Co. + Air Bubble + Alu Co.',
       size: '+/- (25 m x 1,2 m)',
@@ -123,7 +128,9 @@ export const useInsulasiProduct = () => {
     },
     {
       id: 'kia-1000-lite',
-      name: 'KIA-1000 (Lite FR)',
+      code: 'KIA-1000 Lite',
+      badge: isEn.value ? 'Industrial & Warehouses' : 'Industri & Pergudangan FR',
+      name: 'KIA-1000 Lite (Fire Retardant)',
       subType: 'Bubble Aluminium Insulation FR (Fire Retardant)',
       spec: 'Pure AL Foil (7 mic) + Thick Bubble + Pure AL Foil (7 mic)',
       size: '+/- (30 m x 1,2 m)',
@@ -257,7 +264,7 @@ export const useInsulasiProduct = () => {
     { id: 'Spesifikasi', label: isEn.value ? 'Specifications' : 'Spesifikasi' },
     { id: 'Fitur&Keunggulan', label: isEn.value ? 'Features & Advantages' : 'Fitur & Keunggulan' },
     { id: 'Tipe', label: isEn.value ? 'Types' : 'Tipe' },
-    { id: 'Aksesori&Penunjang', label: isEn.value ? 'Accessories & Support' : 'Aksesori & Penunjang' },
+    { id: 'Aksesoris&Penunjang', label: isEn.value ? 'Accessories & Support' : 'Aksesori & Penunjang' },
     { id: 'Instalasi', label: isEn.value ? 'Installation' : 'Instalasi' }
   ])
 

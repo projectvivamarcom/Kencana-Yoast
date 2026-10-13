@@ -1,15 +1,12 @@
 <script setup lang="ts">
-import { ref, computed, onMounted, nextTick } from 'vue'
+import { ref, computed } from 'vue'
 import {
-  Sun,
-  VolumeX,
+  Maximize2,
+  CheckCircle2,
+  Layers,
   ShieldCheck,
   Zap,
-  CheckCircle2,
-  Ruler,
-  Maximize2,
-  RotateCcw,
-  ShieldAlert
+  RotateCcw
 } from 'lucide-vue-next'
 import { useI18n } from '~/composables/useI18n'
 import { useInsulasiProduct } from '~/composables/useInsulasiProduct'
@@ -17,6 +14,8 @@ import ProductHeroBanner from '~/components/product/ProductHeroBanner.vue'
 import RoofingTechnicalBanner from '~/components/product/roofing/RoofingTechnicalBanner.vue'
 import ProductStickyNav from '~/components/product/ProductStickyNav.vue'
 import RoofingFeatures from '~/components/product/roofing/RoofingFeatures.vue'
+import RoofingAccessories from '~/components/product/roofing/RoofingAccessories.vue'
+import RoofingInstallation from '~/components/product/roofing/RoofingInstallation.vue'
 import TechnicalDrawingModal from '~/components/product/TechnicalDrawingModal.vue'
 
 const { locale } = useI18n()
@@ -47,78 +46,30 @@ const roofingFormattedFeatures = computed(() =>
 
 const activeSection = ref('Spesifikasi')
 const isTechnicalDrawingOpen = ref(false)
-const modelViewerRef = ref<any>(null)
-const isModelLoaded = ref(false)
-const activeSwatch = ref(colorSwatches.value[0])
 
-const colorConfig: Record<string, { factor: [number, number, number, number]; roughness: number; metallic: number }> = {
-  'silver-reflective': { factor: [0.92, 0.94, 0.96, 1.0], roughness: 0.18, metallic: 0.92 },
-  'metalizing-glossy': { factor: [0.65, 0.7, 0.75, 1.0], roughness: 0.3, metallic: 0.8 }
-}
+// Interactive Variant Selector & Visual State
+const selectedVariantIndex = ref(0)
+const selectedVariant = computed(() => variants.value[selectedVariantIndex.value] || variants.value[0])
+const activeVisualTab = ref<'product' | 'diagram'>('product')
 
-const applyColorToModel = (swatch: typeof colorSwatches.value[0]) => {
-  activeSwatch.value = swatch
-  const mv = modelViewerRef.value
-  if (!mv || !mv.model) return
+// Accessories formatted for RoofingAccessories component
+const formattedAccessories = computed(() =>
+  accessories.value.map(a => ({
+    name: a.name,
+    subtitle: a.subtitle,
+    image: a.image,
+    description: a.desc,
+    specs: [
+      { label: isEn.value ? 'Category' : 'Kategori', value: a.subtitle || 'Komponen Penunjang' },
+      { label: isEn.value ? 'Function' : 'Fungsi', value: a.desc }
+    ]
+  }))
+)
 
-  const cfg = colorConfig[swatch.id] || { factor: [0.92, 0.94, 0.96, 1.0], roughness: 0.18, metallic: 0.92 }
-
-  try {
-    const materials = mv.model.materials || []
-    for (const m of materials) {
-      if (m.name === 'Aluminium_Foil' && m.pbrMetallicRoughness) {
-        if (typeof m.pbrMetallicRoughness.setBaseColorFactor === 'function') {
-          m.pbrMetallicRoughness.setBaseColorFactor(cfg.factor)
-        }
-        if (typeof m.pbrMetallicRoughness.setRoughnessFactor === 'function') {
-          m.pbrMetallicRoughness.setRoughnessFactor(cfg.roughness)
-        }
-        if (typeof m.pbrMetallicRoughness.setMetallicFactor === 'function') {
-          m.pbrMetallicRoughness.setMetallicFactor(cfg.metallic)
-        }
-      }
-    }
-  } catch (e) {
-    console.error('Error applying 3D model color to Insulasi:', e)
-  }
-}
-
-const selectSwatch = (swatch: typeof colorSwatches.value[0]) => {
-  applyColorToModel(swatch)
-}
-
-onMounted(() => {
-  nextTick(() => {
-    const mv = modelViewerRef.value
-    if (mv) {
-      mv.addEventListener('load', () => {
-        isModelLoaded.value = true
-        if (activeSwatch.value) {
-          applyColorToModel(activeSwatch.value)
-        }
-      })
-    }
-  })
-})
-
-const toggleFullscreen = () => {
-  const mv = modelViewerRef.value
-  if (!mv) return
-
-  if (document.fullscreenElement) {
-    document.exitFullscreen().catch(() => {})
-  } else if (mv.requestFullscreen) {
-    mv.requestFullscreen().catch(() => {})
-  }
-}
-
-const resetCamera = () => {
-  const mv = modelViewerRef.value
-  if (mv) {
-    mv.cameraOrbit = '40deg 60deg auto'
-    mv.jumpCameraToGoal?.()
-  }
-}
+// Installation steps for RoofingInstallation component
+const installationSteps = computed(() =>
+  installationTips.value.map(s => `${s.title}: ${s.description}`)
+)
 
 const openTechnicalDrawing = () => {
   isTechnicalDrawingOpen.value = true
@@ -137,12 +88,6 @@ useHead({
     { property: 'og:image', content: () => seoData.value.ogImage },
     { property: 'og:type', content: 'product' },
     { property: 'og:site_name', content: 'Kencana Ahlinya Baja Ringan' }
-  ],
-  script: [
-    {
-      type: 'module',
-      src: 'https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js'
-    }
   ]
 })
 </script>
@@ -304,110 +249,262 @@ useHead({
           </div>
         </div>
 
-        <!-- 2-Column: Left (Interactive 3D Model Viewer) + Right (Pure Code Specs & Swatches) -->
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
-          <!-- Left: Interactive 3D Model Viewer -->
-          <div class="relative w-full aspect-square sm:aspect-[4/3] lg:aspect-auto lg:h-[360px] rounded-2xl bg-gradient-to-b from-slate-50/60 to-white flex items-center justify-center overflow-hidden border border-slate-200/80 shadow-xs group">
-            <model-viewer
-              ref="modelViewerRef"
-              :src="productInfo.model3dUrl"
-              loading="eager"
-              :alt="`3D Model ${productInfo.title} KENCANA`"
-              camera-controls
-              auto-rotate
-              auto-rotate-delay="1500"
-              rotation-per-second="18deg"
-              shadow-intensity="1"
-              shadow-softness="0.75"
-              exposure="1.15"
-              camera-orbit="40deg 60deg auto"
-              min-camera-orbit="auto auto auto"
-              max-camera-orbit="auto auto auto"
-              touch-action="pan-y"
-              ar
-              interaction-prompt="none"
-              class="w-full h-full bg-transparent focus:outline-none cursor-grab active:cursor-grabbing"
-              style="--poster-color: transparent;"
-              @load="isModelLoaded = true"
+        <!-- Interactive Type Selector Pills -->
+        <div class="flex items-center justify-center gap-2 sm:gap-3 mb-8 flex-wrap">
+          <button
+            v-for="(v, idx) in variants"
+            :key="v.id"
+            type="button"
+            @click="selectedVariantIndex = idx"
+            class="px-4 py-2 sm:px-5 sm:py-2.5 rounded-full text-xs sm:text-sm font-bold transition-all duration-200 flex items-center gap-2 cursor-pointer border shadow-2xs"
+            :class="selectedVariantIndex === idx
+              ? 'bg-[#E3000F] text-white border-[#E3000F] shadow-sm scale-[1.02]'
+              : 'bg-white text-slate-700 hover:text-slate-900 hover:bg-slate-50 border-slate-200/90'"
+          >
+            <span>{{ v.code || v.name }}</span>
+            <span
+              class="text-[10px] font-semibold px-2 py-0.5 rounded-full"
+              :class="selectedVariantIndex === idx ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-500'"
             >
-              <!-- Top-Left 3D Badge -->
-              <div class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-white/95 backdrop-blur-xs border border-slate-200 shadow-xs flex items-center gap-1.5 text-[10px] font-bold text-slate-700 uppercase tracking-wider">
-                <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-                <span>{{ isEn ? 'Interactive 3D Model' : '3D Model Interaktif' }}</span>
-              </div>
+              {{ v.badge || (idx === 2 ? '10 mm FR' : '4 mm') }}
+            </span>
+          </button>
+        </div>
 
-              <!-- Bottom-Right Controls: Reset Camera & Fullscreen Button -->
-              <div class="absolute bottom-2.5 right-2.5 sm:bottom-3 sm:right-3 z-10 flex items-center gap-1.5">
+        <!-- 2-Column: Left (Visual Showcase & Diagram) + Right (Structured Specs) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch mb-10">
+          
+          <!-- LEFT: 6 Cols - High Resolution Visual & Diagram View -->
+          <div class="lg:col-span-6 bg-white rounded-2xl sm:rounded-3xl p-5 sm:p-6 border border-slate-200/90 shadow-xs flex flex-col justify-between group">
+            <!-- Top Card Action Header: Switch between Real Product Photo & Structural Diagram -->
+            <div class="flex items-center justify-between gap-2 mb-4 pb-3 border-b border-slate-100">
+              <div class="inline-flex items-center p-1 bg-slate-100 rounded-xl border border-slate-200/70 text-xs">
                 <button
                   type="button"
-                  @click="resetCamera"
-                  class="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-white/95 hover:bg-white text-slate-700 hover:text-red-600 shadow-sm hover:shadow border border-slate-200/90 flex items-center justify-center transition-all cursor-pointer focus:outline-none"
-                  :title="isEn ? 'Reset 3D View' : 'Reset Tampilan 3D'"
-                  aria-label="Reset Camera Position"
+                  @click="activeVisualTab = 'product'"
+                  class="px-3 py-1.5 rounded-lg transition-all cursor-pointer font-semibold"
+                  :class="activeVisualTab === 'product' ? 'bg-white text-slate-900 font-bold shadow-2xs' : 'text-slate-600 hover:text-slate-900'"
                 >
-                  <RotateCcw :size="15" />
+                  {{ isEn ? 'Product Visual' : 'Foto Produk HD' }}
                 </button>
                 <button
                   type="button"
-                  @click="toggleFullscreen"
-                  class="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-white/95 hover:bg-white text-slate-700 hover:text-red-600 shadow-sm hover:shadow border border-slate-200/90 flex items-center justify-center transition-all cursor-pointer focus:outline-none"
-                  :title="isEn ? 'Fullscreen' : 'Layar Penuh'"
-                  aria-label="Toggle Fullscreen"
+                  @click="activeVisualTab = 'diagram'"
+                  class="px-3 py-1.5 rounded-lg transition-all cursor-pointer font-semibold"
+                  :class="activeVisualTab === 'diagram' ? 'bg-white text-[#B3000B] font-bold shadow-2xs' : 'text-slate-600 hover:text-slate-900'"
                 >
-                  <Maximize2 :size="16" />
+                  {{ isEn ? 'Structure Diagram' : 'Diagram Struktur' }}
                 </button>
               </div>
-            </model-viewer>
-          </div>
 
-          <!-- Right: Pure Code Specs -->
-          <div class="flex flex-col justify-center space-y-5 text-left">
-            <div v-if="productInfo.materialName">
-              <span class="text-[11px] sm:text-xs font-semibold text-slate-500 uppercase tracking-wider block mb-0.5">
-                {{ isEn ? 'Material' : 'Material' }}
-              </span>
-              <h3 class="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
-                {{ productInfo.materialName }}
-              </h3>
-              <p v-if="productInfo.materialSub" class="text-xs text-slate-500 font-medium">
-                {{ productInfo.materialSub }}
-              </p>
+              <!-- Zoom / Modal Button -->
+              <button
+                type="button"
+                @click="openTechnicalDrawing"
+                class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-50 hover:bg-red-50 text-slate-700 hover:text-red-600 border border-slate-200 text-xs font-semibold transition-all cursor-pointer shadow-2xs"
+                :title="isEn ? 'View Technical Drawing' : 'Buka Gambar Teknis Lengkap'"
+              >
+                <Maximize2 :size="13" />
+                <span class="text-xs">{{ isEn ? 'Enlarge' : 'Perbesar' }}</span>
+              </button>
             </div>
 
-            <!-- Parameters in Compact Clean Box -->
-            <div class="space-y-2 bg-white p-4 rounded-xl border border-slate-200/80 shadow-2xs">
-              <div
-                v-for="(spec, idx) in coreSpecs"
-                :key="spec.label"
-                class="flex items-center justify-between text-xs sm:text-sm"
-                :class="idx > 0 ? 'pt-1.5 border-t border-slate-100' : ''"
-              >
-                <span class="text-slate-500 font-medium">{{ spec.label }}:</span>
-                <span :class="spec.highlight ? 'font-bold text-red-600' : 'font-bold text-slate-800'">
-                  {{ spec.value }}
+            <!-- Visual Display Area -->
+            <div class="relative w-full h-[260px] sm:h-[300px] lg:h-[320px] flex items-center justify-center p-3 bg-gradient-to-b from-slate-50/60 to-white rounded-xl overflow-hidden border border-slate-100">
+              <!-- Mode 1: Product Photo -->
+              <div v-if="activeVisualTab === 'product'" class="relative w-full h-full flex items-center justify-center">
+                <img
+                  :src="selectedVariant.image || productInfo.productImage"
+                  :alt="selectedVariant.name"
+                  class="max-w-[92%] max-h-[88%] object-contain drop-shadow-md transition-transform duration-500 hover:scale-105"
+                  loading="lazy"
+                />
+
+                <!-- Floating Badges over Product Photo -->
+                <div class="absolute top-2 left-2 flex flex-col gap-1.5">
+                  <span class="px-2.5 py-1 rounded-md bg-white/95 backdrop-blur-xs border border-slate-200/90 shadow-2xs text-[10.5px] font-bold text-slate-800 flex items-center gap-1.5">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                    <span>{{ isEn ? '97% Heat Reflective' : '97% Pantul Panas' }}</span>
+                  </span>
+                  <span class="px-2.5 py-1 rounded-md bg-white/95 backdrop-blur-xs border border-slate-200/90 shadow-2xs text-[10.5px] font-bold text-slate-800 flex items-center gap-1.5">
+                    <span class="w-2 h-2 rounded-full bg-blue-500"></span>
+                    <span>{{ isEn ? 'Acoustic Buffer' : 'Peredam Hujan' }}</span>
+                  </span>
+                </div>
+              </div>
+
+              <!-- Mode 2: Structural Diagram -->
+              <div v-else class="relative w-full h-full flex items-center justify-center cursor-zoom-in" @click="openTechnicalDrawing">
+                <img
+                  :src="productInfo.diagramImage"
+                  :alt="isEn ? 'Bubble Insulation Structure Diagram' : 'Diagram Struktur Penampang Bubble Insulation'"
+                  class="max-w-full max-h-full object-contain rounded-lg drop-shadow-sm transition-transform duration-300 hover:scale-[1.02]"
+                  loading="lazy"
+                />
+                <div class="absolute bottom-2 right-2 px-2.5 py-1 rounded-md bg-slate-900/80 text-white text-[10px] font-semibold flex items-center gap-1">
+                  <Maximize2 :size="11" />
+                  <span>{{ isEn ? 'Click to Enlarge' : 'Klik untuk Memperbesar' }}</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Bottom Information Bar: Material layer description -->
+            <div class="pt-3 mt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-600">
+              <div class="flex items-center gap-2">
+                <span class="font-bold text-slate-800">{{ isEn ? 'Core Structure:' : 'Struktur:' }}</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-slate-100 font-semibold text-slate-700 text-[11px]">
+                  {{ selectedVariant.spec }}
                 </span>
               </div>
-            </div>
-
-            <!-- Color Swatches (Pure CSS & HTML with active state & click handler) -->
-            <div class="pt-2">
-              <div class="flex items-center gap-3">
-                <span class="text-xs font-bold text-slate-700">{{ isEn ? 'Appearance / Type:' : 'Tampilan / Tipe:' }}</span>
-                <div class="inline-flex items-center gap-2 bg-slate-100 border border-slate-200 rounded-full px-3 py-1.5">
-                  <button
-                    v-for="swatch in colorSwatches"
-                    :key="swatch.id"
-                    type="button"
-                    @click="selectSwatch(swatch)"
-                    class="w-6 h-6 rounded-full border shadow-inner cursor-pointer transition-transform hover:scale-110 focus:outline-none"
-                    :class="activeSwatch.id === swatch.id ? 'ring-2 ring-red-600 ring-offset-2 scale-110 border-white' : 'border-slate-300'"
-                    :style="{ backgroundColor: swatch.color }"
-                    :title="swatch.name"
-                  ></button>
-                </div>
-                <span class="text-xs text-slate-600 font-medium">{{ activeSwatch.name }}</span>
+              <div class="flex items-center gap-1.5 text-emerald-600 font-bold text-[11px]">
+                <CheckCircle2 :size="13" />
+                <span>{{ isEn ? 'Fiberglass-Free' : 'Bebas Serat Kaca' }}</span>
               </div>
             </div>
+          </div>
+
+          <!-- RIGHT: 6 Cols - Clean Structured Technical Specification -->
+          <div class="lg:col-span-6 bg-white rounded-2xl sm:rounded-3xl p-6 sm:p-7 border border-slate-200/90 shadow-xs flex flex-col justify-between">
+            <div>
+              <!-- Header info of selected variant -->
+              <div class="mb-4 pb-3 border-b border-slate-100">
+                <div class="flex items-center gap-2 mb-1">
+                  <span class="text-[10px] font-bold uppercase tracking-wider text-[#E3000F] px-2 py-0.5 rounded-md bg-red-50 border border-red-100">
+                    {{ selectedVariant.badge || (isEn ? 'Selected Variant' : 'Varian Terpilih') }}
+                  </span>
+                  <span class="text-xs text-slate-400 font-medium">
+                    {{ selectedVariant.code }}
+                  </span>
+                </div>
+                <h3 class="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
+                  {{ selectedVariant.name }}
+                </h3>
+                <p class="text-xs text-slate-500 font-normal mt-0.5">
+                  {{ selectedVariant.subType }}
+                </p>
+              </div>
+
+              <!-- Structured Spec Rows in Clean Box -->
+              <div class="space-y-2 text-xs sm:text-sm">
+                <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50/70 border border-slate-100">
+                  <span class="text-slate-500 font-medium">{{ isEn ? 'Layer Structure:' : 'Struktur Lapisan:' }}</span>
+                  <span class="font-bold text-slate-900 text-right">{{ selectedVariant.spec }}</span>
+                </div>
+
+                <div class="flex items-center justify-between p-2.5 rounded-xl bg-white border border-slate-100">
+                  <span class="text-slate-500 font-medium">{{ isEn ? 'Roll Dimensions (LxW):' : 'Ukuran Roll (PxL):' }}</span>
+                  <span class="font-bold text-slate-900">{{ selectedVariant.size }}</span>
+                </div>
+
+                <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50/70 border border-slate-100">
+                  <span class="text-slate-500 font-medium">{{ isEn ? 'Coverage Area:' : 'Luas Area per Roll:' }}</span>
+                  <span class="font-bold text-[#E3000F]">{{ selectedVariant.area }}</span>
+                </div>
+
+                <div class="flex items-center justify-between p-2.5 rounded-xl bg-white border border-slate-100">
+                  <span class="text-slate-500 font-medium">{{ isEn ? 'Roll Diameter:' : 'Diameter Roll:' }}</span>
+                  <span class="font-bold text-slate-900">{{ selectedVariant.diameter }}</span>
+                </div>
+
+                <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50/70 border border-slate-100">
+                  <span class="text-slate-500 font-medium">{{ isEn ? 'Thickness & Weight:' : 'Tebal & Berat:' }}</span>
+                  <span class="font-bold text-slate-900">{{ selectedVariant.thicknessWeight }}</span>
+                </div>
+
+                <!-- Recommended Application Box -->
+                <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80 text-xs">
+                  <span class="font-bold text-slate-800 block mb-0.5">
+                    {{ isEn ? 'Recommended Application:' : 'Rekomendasi Aplikasi:' }}
+                  </span>
+                  <p class="text-slate-600 leading-relaxed font-normal">
+                    {{ selectedVariant.application }}
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Bottom Actions -->
+            <div class="pt-4 mt-3 border-t border-slate-100 flex items-center justify-between gap-3">
+              <button
+                type="button"
+                @click="openTechnicalDrawing"
+                class="flex-1 py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold transition-all text-center cursor-pointer flex items-center justify-center gap-1.5"
+              >
+                <Maximize2 :size="13" />
+                <span>{{ isEn ? 'View Layer Diagram' : 'Lihat Gambar Teknis' }}</span>
+              </button>
+
+              <a
+                href="#Tipe"
+                class="flex-1 py-2.5 px-4 rounded-xl bg-[#E3000F] hover:bg-[#C90000] text-white text-xs font-bold transition-all text-center cursor-pointer flex items-center justify-center gap-1.5 shadow-2xs"
+              >
+                <span>{{ isEn ? 'Compare All Types' : 'Bandingkan Semua Tipe' }}</span>
+              </a>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- 3-Type Side-by-Side Comparison Mini Table (Ringkasan Komparasi Cepat) -->
+        <div class="bg-white rounded-2xl p-4 sm:p-6 border border-slate-200/90 shadow-2xs mb-10 overflow-hidden">
+          <div class="flex items-center justify-between mb-3 pb-2 border-b border-slate-100">
+            <h4 class="text-xs sm:text-sm font-bold text-slate-900 tracking-tight">
+              {{ isEn ? 'Quick Comparison: 3 Bubble Insulation Types' : 'Ringkasan Komparasi: 3 Pilihan Tipe Bubble Insulation' }}
+            </h4>
+            <span class="text-[11px] text-slate-400 font-medium hidden sm:inline">
+              {{ isEn ? 'Official KENCANA® Technical Standards' : 'Standar Teknis Resmi KENCANA®' }}
+            </span>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs border-collapse">
+              <thead>
+                <tr class="border-b border-slate-200 bg-slate-50/70">
+                  <th class="py-2.5 px-3 font-bold text-slate-600">{{ isEn ? 'Parameter' : 'Parameter' }}</th>
+                  <th class="py-2.5 px-3 font-bold text-slate-900 text-center" :class="selectedVariantIndex === 0 ? 'bg-red-50 text-[#E3000F]' : ''">
+                    KI-01 BM (Standard)
+                  </th>
+                  <th class="py-2.5 px-3 font-bold text-slate-900 text-center" :class="selectedVariantIndex === 1 ? 'bg-red-50 text-[#E3000F]' : ''">
+                    KI-01 BAC (Heavy Duty)
+                  </th>
+                  <th class="py-2.5 px-3 font-bold text-slate-900 text-center" :class="selectedVariantIndex === 2 ? 'bg-red-50 text-[#E3000F]' : ''">
+                    KIA-1000 Lite (FR 10mm)
+                  </th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 text-slate-700">
+                <tr class="hover:bg-slate-50/50">
+                  <td class="py-2 px-3 font-medium text-slate-500">{{ isEn ? 'Structure' : 'Struktur Lapisan' }}</td>
+                  <td class="py-2 px-3 text-center" :class="selectedVariantIndex === 0 ? 'bg-red-50/40 font-bold' : ''">MPET + Bubble + MPET</td>
+                  <td class="py-2 px-3 text-center" :class="selectedVariantIndex === 1 ? 'bg-red-50/40 font-bold' : ''">Alu Co. + Bubble + Alu Co.</td>
+                  <td class="py-2 px-3 text-center font-semibold text-emerald-700" :class="selectedVariantIndex === 2 ? 'bg-red-50/40 font-bold text-[#E3000F]' : ''">Pure AL (7 mic) + Bubble + Pure AL</td>
+                </tr>
+                <tr class="hover:bg-slate-50/50">
+                  <td class="py-2 px-3 font-medium text-slate-500">{{ isEn ? 'Thickness' : 'Tebal' }}</td>
+                  <td class="py-2 px-3 text-center" :class="selectedVariantIndex === 0 ? 'bg-red-50/40 font-bold' : ''">4 mm</td>
+                  <td class="py-2 px-3 text-center" :class="selectedVariantIndex === 1 ? 'bg-red-50/40 font-bold' : ''">4 mm</td>
+                  <td class="py-2 px-3 text-center font-bold text-[#E3000F]" :class="selectedVariantIndex === 2 ? 'bg-red-50/40' : ''">10 mm</td>
+                </tr>
+                <tr class="hover:bg-slate-50/50">
+                  <td class="py-2 px-3 font-medium text-slate-500">{{ isEn ? 'Weight' : 'Berat' }}</td>
+                  <td class="py-2 px-3 text-center" :class="selectedVariantIndex === 0 ? 'bg-red-50/40 font-bold' : ''">+/- 5 kg / roll</td>
+                  <td class="py-2 px-3 text-center" :class="selectedVariantIndex === 1 ? 'bg-red-50/40 font-bold' : ''">+/- 9 kg / roll</td>
+                  <td class="py-2 px-3 text-center font-medium" :class="selectedVariantIndex === 2 ? 'bg-red-50/40 font-bold' : ''">+/- 350 gsm</td>
+                </tr>
+                <tr class="hover:bg-slate-50/50">
+                  <td class="py-2 px-3 font-medium text-slate-500">{{ isEn ? 'Roll Size' : 'Dimensi Roll' }}</td>
+                  <td class="py-2 px-3 text-center" :class="selectedVariantIndex === 0 ? 'bg-red-50/40 font-bold' : ''">25 m x 1,2 m (30 m²)</td>
+                  <td class="py-2 px-3 text-center" :class="selectedVariantIndex === 1 ? 'bg-red-50/40 font-bold' : ''">25 m x 1,2 m (30 m²)</td>
+                  <td class="py-2 px-3 text-center font-semibold" :class="selectedVariantIndex === 2 ? 'bg-red-50/40 font-bold' : ''">30 m x 1,2 m (36 m²)</td>
+                </tr>
+                <tr class="hover:bg-slate-50/50">
+                  <td class="py-2 px-3 font-medium text-slate-500">{{ isEn ? 'Fire Retardant' : 'Tahan Api (FR)' }}</td>
+                  <td class="py-2 px-3 text-center text-slate-400" :class="selectedVariantIndex === 0 ? 'bg-red-50/40' : ''">Standar</td>
+                  <td class="py-2 px-3 text-center text-slate-400" :class="selectedVariantIndex === 1 ? 'bg-red-50/40' : ''">Standar</td>
+                  <td class="py-2 px-3 text-center font-bold text-emerald-600" :class="selectedVariantIndex === 2 ? 'bg-red-50/40 text-emerald-700' : ''">Ya (Fire Retardant)</td>
+                </tr>
+              </tbody>
+            </table>
           </div>
         </div>
 
@@ -485,6 +582,27 @@ useHead({
           </div>
         </div>
       </section>
+
+      <!-- 8. Aksesori & Penunjang Section -->
+      <RoofingAccessories
+        :accessories="formattedAccessories"
+        :title="isEn ? 'Insulation Supporting Components' : 'Aksesori & Penunjang Pemasangan Insulasi'"
+        :subtitle="isEn
+          ? 'Recommended installation accessories engineered to ensure airtight and sagging-free insulation performance.'
+          : 'Komponen penunjang resmi KENCANA untuk memastikan pemasangan insulasi kencang, kedap udara, dan tahan lama.'"
+      />
+
+      <!-- 9. Panduan Instalasi Section -->
+      <RoofingInstallation
+        :title="isEn ? 'Insulation Installation Guide' : 'Panduan Langkah Pemasangan Insulasi'"
+        :subtitle="isEn
+          ? 'Step-by-step standard procedure for mounting Bubble Insulation over roof purlins.'
+          : 'Tahapan baku pemasangan Bubble Insulation KENCANA pada konstruksi atap bentang lebar maupun hunian.'"
+        :steps="installationSteps"
+        :safety-warning="isEn
+          ? 'Always seal overlapping seams (minimum 5-10 cm) tightly with KENCANA Aluminium Foil Tape to prevent air gaps and heat leakage.'
+          : 'Pastikan overlap antar lembaran minimal 5-10 cm dan sambungan direkatkan rapat menggunakan Aluminium Foil Tape KENCANA untuk mencegah kebocoran termal.'"
+      />
 
     </main>
 
