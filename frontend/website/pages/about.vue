@@ -217,11 +217,60 @@ const keunggulanPillars = computed(() => [
     desc: t('company.pillar_warranty_desc')
   }
 ])
+const heroFan = ref<HTMLElement | null>(null)
+
+onMounted(() => {
+  const el = heroFan.value
+  if (!el) return
+
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  if (reduce) {
+    el.style.clipPath = 'none'
+    return
+  }
+
+  const DELAY = 200       // ms sebelum mulai
+  const DURATION = 1800   // ms lama kipas terbuka
+  const MAX_ANGLE = 92    // derajat ke kiri & kanan dari arah lurus ke atas
+  const STEPS = 40        // makin banyak makin halus lengkungannya
+
+  const ease = (t: number) =>
+    t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2
+
+  const draw = (deg: number) => {
+  const w = el.offsetWidth
+  const h = el.offsetHeight
+  const R = Math.hypot(w, h) * 1.2
+  const cx = w / 2
+  const pts = [`${cx}px ${h}px`] // titik putar: bawah tengah
+  for (let i = 0; i <= STEPS; i++) {
+    const a = ((-deg + (2 * deg * i) / STEPS) * Math.PI) / 180
+    pts.push(`${cx + R * Math.sin(a)}px ${h - R * Math.cos(a)}px`)
+  }
+  el.style.clipPath = `polygon(${pts.join(',')})`
+}
+
+  draw(0)
+  setTimeout(() => {
+    const start = performance.now()
+    const tick = (now: number) => {
+      const p = Math.min((now - start) / DURATION, 1)
+      if (p < 1) {
+        draw(MAX_ANGLE * ease(p))
+        requestAnimationFrame(tick)
+      } else {
+        el.style.clipPath = 'none'
+      }
+    }
+    requestAnimationFrame(tick)
+  }, DELAY)
+})
 </script>
 <style scoped>
+/* ===== GELOMBANG BAWAH (tetap bergerak terus) ===== */
 .fan-blade {
   transform-box: fill-box;
-  transform-origin: 50% 100%;   /* poros di titik V bawah tengah */
+  transform-origin: 50% 100%;
   animation: fan-wave 4.5s ease-in-out infinite;
   will-change: transform;
 }
@@ -232,52 +281,105 @@ const keunggulanPillars = computed(() => [
   50%      { transform: scaleY(1.08) skewX(-1.2deg); }
 }
 
+/* ===== KIPAS TERBUKA: kondisi awal tertutup (titik atas tengah), dianimasikan lewat JS ===== */
+.hero-fan {
+  clip-path: polygon(50% 100%, 50% 100%, 50% 100%);
+}
+
+
+/* garis-garis lipatan kipas, memudar setelah terbuka */
+.hero-fan-ribs {
+  background: repeating-conic-gradient(
+    from -90deg at 50% 100%,
+    rgba(0, 0, 0, 0.28) 0deg 1deg,
+    rgba(255, 255, 255, 0.08) 1deg 8deg
+  );
+  animation: ribs-fade 1.8s ease-out 0.2s both;
+}
+
+@keyframes ribs-fade {
+  0%   { opacity: 1; }
+  70%  { opacity: 0.6; }
+  100% { opacity: 0; }
+}
+
+/* teks muncul setelah kipas hampir terbuka */
+.hero-text {
+  opacity: 0;
+  transform: translateY(24px);
+  animation: hero-text-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) 1.1s forwards;
+}
+.hero-text-2 { animation-delay: 1.3s; }
+
+@keyframes hero-text-in {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* gelombang putih naik setelah kipas terbuka */
+.hero-wave {
+  animation: wave-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) 1.5s both;
+}
+
+@keyframes wave-in {
+  from { transform: translateY(100%); opacity: 0; }
+  to   { transform: translateY(0); opacity: 1; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .fan-blade { animation: none; }
+  .hero-fan { clip-path: none; }
+  .hero-fan-ribs { animation: none; opacity: 0; }
+  .hero-text { animation: none; opacity: 1; transform: none; }
+  .hero-wave { animation: none; }
 }
 </style>
-
 <template>
   <div class="font-sans bg-white overflow-x-hidden w-full">
 
 <!-- ========== HERO SECTION ========== -->
-<section class="relative w-full h-[100dvh] min-h-[580px] bg-neutral-900 overflow-hidden group/hero animate-hero-down flex flex-col justify-center">
-  <!-- Hero Background Image -->
-  <img
-    src="/assets/img/Group-48096996.png"
-    alt="Profil Perusahaan PT Kencana Maju Bersama"
-    class="absolute inset-0 w-full h-full object-cover object-center pointer-events-none select-none transition-transform duration-700 ease-out"
-    loading="eager"
-  />
-  <div class="absolute inset-0 bg-[#00000066]" aria-hidden="true"></div>
+<section class="relative w-full h-[75svh] min-h-[480px] md:h-[100dvh] md:min-h-[580px] bg-white overflow-hidden group/hero">
 
-  <!-- Hero Content Overlay -->
-  <div class="relative z-10 w-full max-w-[1340px] mx-auto px-5 sm:px-8 md:px-10 lg:px-16 pt-20 sm:pt-24 pb-16 animate-hero-content-down">
-    <div class="max-w-full sm:max-w-md md:max-w-xl text-white">
-      <h1 class="hero-anim hero-anim-1 text-4xl xs:text-5xl sm:text-6xl lg:text-[64px] font-normal text-white leading-[1.25] tracking-normal mb-5 drop-shadow-sm">
-        {{ locale === 'en' ? 'Company' : 'Profil' }}<br />{{ locale === 'en' ? 'Profile' : 'Perusahaan' }}
-      </h1>
-      <p class="hero-anim hero-anim-2 text-xs xs:text-sm sm:text-base font-bold text-white uppercase tracking-[0.2em] sm:tracking-[0.25em] drop-shadow">
-        PT <strong class="font-bold">KENCANA</strong> MAJU BERSAMA
-      </p>
+  <!-- Wrapper kipas -->
+  <div ref="heroFan" class="hero-fan absolute inset-0 bg-neutral-900">
+    <img
+      src="/assets/img/Group-48096996.png"
+      alt="Profil Perusahaan PT Kencana Maju Bersama"
+      class="absolute inset-0 w-full h-full object-cover object-[70%_center] md:object-center pointer-events-none select-none"
+      loading="eager"
+    />
+    <div class="absolute inset-0 bg-[#00000066]" aria-hidden="true"></div>
+
+    <!-- Garis lipatan kipas -->
+    <div class="hero-fan-ribs absolute inset-0 pointer-events-none" aria-hidden="true"></div>
+
+    <!-- Hero Content Overlay -->
+    <div class="absolute inset-0 z-10 flex flex-col justify-center">
+      <div class="w-full max-w-[1340px] mx-auto px-5 sm:px-8 md:px-10 lg:px-16 pt-28 sm:pt-24 pb-16">
+        <div class="max-w-full sm:max-w-md md:max-w-xl text-white">
+          <h1 class="hero-text text-4xl xs:text-5xl sm:text-6xl lg:text-[64px] font-normal text-white leading-[1.25] tracking-normal mb-4 sm:mb-5 drop-shadow-sm">
+            {{ locale === 'en' ? 'Company' : 'Profil' }}<br />{{ locale === 'en' ? 'Profile' : 'Perusahaan' }}
+          </h1>
+          <p class="hero-text hero-text-2 text-xs xs:text-sm sm:text-base font-bold text-white uppercase tracking-[0.2em] sm:tracking-[0.25em] drop-shadow">
+            PT <strong class="font-bold">KENCANA</strong> MAJU BERSAMA
+          </p>
+        </div>
+      </div>
     </div>
   </div>
 
+  <!-- Gelombang bawah -->
   <svg
-    class="absolute bottom-[-1px] left-0 w-full h-[60px] sm:h-[80px] lg:h-[110px] z-20 pointer-events-none overflow-visible"
+    class="hero-wave absolute bottom-[-1px] left-0 w-full h-[40px] sm:h-[80px] lg:h-[110px] z-20 pointer-events-none overflow-visible"
     viewBox="0 0 1440 150"
     preserveAspectRatio="none"
     aria-hidden="true"
   >
-    <!-- Bilah 1: paling belakang, abu-abu transparan (melebar melampaui tepi agar tidak kepotong) -->
     <path class="fan-blade fan-blade-1"
       d="M-120,-15 Q480,95 720,150 Q960,95 1560,-15 V160 H-120 Z"
       fill="#ffffff" fill-opacity="0.35" />
-    <!-- Bilah 2: abu-abu muda -->
     <path class="fan-blade fan-blade-2"
       d="M-120,20 Q480,110 720,150 Q960,110 1560,20 V160 H-120 Z"
       fill="#e9e9e9" fill-opacity="0.9" />
-    <!-- Bilah 3: putih (menyatu dengan section berikutnya) -->
     <path
       d="M-120,55 Q480,125 720,150 Q960,125 1560,55 V160 H-120 Z"
       fill="#ffffff" />
