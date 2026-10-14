@@ -70,7 +70,7 @@ const talangCards: TalangCard[] = [
 </script>
 
 <template>
-  <section class="talang-cards-showcase relative w-full bg-gradient-to-b from-[#FAFAFA] via-[#F4F5F7] to-[#EDEDED] py-8 sm:py-10 lg:py-12 overflow-hidden border-b border-slate-200/80 select-none">
+  <section class="talang-cards-showcase relative w-full bg-white pt-2 sm:pt-4 pb-10 sm:pb-14 overflow-hidden border-b border-slate-200/80 select-none">
     
     <div class="relative z-20 max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-12">
 

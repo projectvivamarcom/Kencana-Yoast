@@ -30,18 +30,18 @@ export const useTalangProduct = () => {
   const isEn = computed(() => locale.value === 'en')
 
   const productInfo = computed(() => ({
-    title: 'Talang System',
+    title: isEn.value ? 'Talang System' : 'Talang Sistem',
     category: isEn.value ? 'SUPPORTING' : 'PENDUKUNG',
     parentCategory: isEn.value ? 'Supporting' : 'Pendukung',
     parentCategoryUrl: '/produk-pendukung',
-    subCategory: 'Talang System',
+    subCategory: isEn.value ? 'Talang System' : 'Talang Sistem',
     subCategoryUrl: '/products?cat=talang',
     tagline: isEn.value
       ? 'Precision Roof Rainwater Drainage System & Seepage-Free'
       : 'Sistem Pembuangan Air Hujan Atap Presisi & Bebas Rembesan',
     description: isEn.value
-      ? 'Gutters are a vital element of any building drainage system. This product consists of a precision trough running around the perimeter of the roof, designed to collect rainwater runoff from roof slopes and channel it smoothly via downpipes to the ground drainage system, preventing seepage into walls and foundations.'
-      : 'Talang merupakan bagian vital dari sistem pembuangan air suatu bangunan. Produk ini berupa palung atau saluran presisi yang membentang di sekeliling atap, berfungsi mengumpulkan limpasan air hujan dari bidang atap lalu menyalurkannya secara lancar melalui pipa bawah (downpipe) ke sistem drainase tanah, mencegah rembesan air ke dinding dan pondasi bangunan.',
+      ? 'Gutters are a vital part of a building drainage system. This product consists of a trough or channel extending around the roof perimeter. Its function is to collect rainwater runoff from the roof and channel it to the downpipes directed to the drainage system.'
+      : 'Talang merupakan bagian dari sistem pembuangan air suatu bangunan. Produk ini berupa palung atau saluran yang membentang di sekeliling atap. Fungsinya mengumpulkan limpasan air hujan dari atap kemudian menyalurkannya ke pipa bawah air hujan yang dialirkan ke sistem drainase.',
     heroBgImage: '/assets/pendukung/Group-48096458-2-1.png',
     horizontalProductImage: '/assets/pendukung/talang_showcase_hd_clean.png',
     productImage: '/assets/pendukung/talang_showcase_hd_clean.png',
