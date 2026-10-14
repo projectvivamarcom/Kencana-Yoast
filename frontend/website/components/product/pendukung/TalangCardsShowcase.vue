@@ -73,20 +73,6 @@ const talangCards: TalangCard[] = [
   <section class="talang-cards-showcase relative w-full bg-gradient-to-b from-[#FAFAFA] via-[#F4F5F7] to-[#EDEDED] py-8 sm:py-10 lg:py-12 overflow-hidden border-b border-slate-200/80 select-none">
     
     <div class="relative z-20 max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-12">
-      
-      <!-- Section Header (Sesuai container 787c32c di link live site resmi tanpa badge) -->
-      <div class="text-center max-w-2xl mx-auto mb-6 sm:mb-8 lg:mb-10 space-y-2 sm:space-y-3">
-        <h2 class="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-900 tracking-tight">
-          {{ isEn ? 'Talang System' : 'Talang System' }}
-        </h2>
-
-        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal max-w-xl mx-auto">
-          {{ isEn
-            ? 'Gutters are a vital element of any building drainage system. This product consists of a precision trough running around the perimeter of the roof, designed to collect rainwater runoff from roof slopes and channel it smoothly via downpipes to the ground drainage system, preventing seepage into walls and foundations.'
-            : 'Talang merupakan bagian dari sistem pembuangan air suatu bangunan. Produk ini berupa palung atau saluran yang membentang di sekeliling atap. Fungsinya mengumpulkan limpasan air hujan dari atap kemudian menyalurkannya ke pipa bawah air hujan yang dialirkan ke sistem drainase.'
-          }}
-        </p>
-      </div>
 
       <!-- 6 Cards Grid (Statik, Tanpa Animasi & Efek Merah) -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-4 lg:gap-5">
