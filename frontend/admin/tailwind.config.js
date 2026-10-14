@@ -7,6 +7,13 @@ export default {
   theme: {
     extend: {
       colors: {
+        kencana: {
+          red: '#E30613',
+          darkred: '#C90510',
+          lightred: '#FEF2F2',
+          charcoal: '#17212B',
+          navy: '#0E1726',
+        },
         wp: {
           dark: '#1d2327',
           sidebar: '#1d2327',

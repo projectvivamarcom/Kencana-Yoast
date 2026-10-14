@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ArrowRight } from 'lucide-vue-next'
+import { ArrowRight, Package } from 'lucide-vue-next'
 
 defineProps<{
   sampleProducts: Array<{
@@ -13,13 +13,18 @@ defineProps<{
 </script>
 
 <template>
-  <div class="bg-white border border-gray-200 rounded-xl shadow-xs p-5">
-    <div class="flex items-center justify-between pb-3 border-b border-gray-100 mb-4">
-      <div>
-        <h3 class="font-bold text-sm text-gray-900">Katalog Produk Unggulan Kencana</h3>
-        <p class="text-xs text-gray-500">Daftar produk SNI yang tampil di katalog website publik.</p>
+  <div class="bg-white border border-slate-200/80 rounded-2xl shadow-xs p-6">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-slate-100 mb-4 gap-2">
+      <div class="flex items-center space-x-3">
+        <div class="w-9 h-9 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center">
+          <Package class="w-5 h-5" />
+        </div>
+        <div>
+          <h3 class="font-bold text-sm text-slate-900">Katalog Produk Unggulan Kencana</h3>
+          <p class="text-xs text-slate-500">Daftar produk SNI yang tampil di katalog website publik.</p>
+        </div>
       </div>
-      <router-link to="/products" class="text-xs text-blue-600 hover:underline font-semibold flex items-center gap-1">
+      <router-link to="/products" class="text-xs text-[#E30613] hover:text-[#C90510] font-semibold flex items-center gap-1.5 transition-colors">
         <span>Kelola Semua Produk</span>
         <ArrowRight class="w-3.5 h-3.5" />
       </router-link>
@@ -27,21 +32,21 @@ defineProps<{
 
     <div class="overflow-x-auto">
       <table class="w-full text-xs text-left">
-        <thead class="bg-gray-50 text-gray-600 uppercase text-[10.5px]">
+        <thead class="bg-slate-50/70 text-slate-500 uppercase text-[10.5px] font-semibold tracking-wider">
           <tr>
-            <th class="px-3 py-2">Nama Produk</th>
-            <th class="px-3 py-2">Kategori</th>
-            <th class="px-3 py-2">Standar</th>
-            <th class="px-3 py-2">Status</th>
+            <th class="px-3.5 py-2.5 rounded-l-lg">Nama Produk</th>
+            <th class="px-3.5 py-2.5">Kategori</th>
+            <th class="px-3.5 py-2.5">Standar</th>
+            <th class="px-3.5 py-2.5 rounded-r-lg">Status</th>
           </tr>
         </thead>
-        <tbody class="divide-y divide-gray-100">
-          <tr v-for="prod in sampleProducts" :key="prod.id" class="hover:bg-gray-50">
-            <td class="px-3 py-2.5 font-semibold text-gray-900">{{ prod.name }}</td>
-            <td class="px-3 py-2.5 text-gray-600">{{ prod.category }}</td>
-            <td class="px-3 py-2.5 text-emerald-700 font-mono">{{ prod.standard }}</td>
-            <td class="px-3 py-2.5">
-              <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+        <tbody class="divide-y divide-slate-100">
+          <tr v-for="prod in sampleProducts" :key="prod.id" class="hover:bg-slate-50/80 transition-colors">
+            <td class="px-3.5 py-3 font-semibold text-slate-900">{{ prod.name }}</td>
+            <td class="px-3.5 py-3 text-slate-600">{{ prod.category }}</td>
+            <td class="px-3.5 py-3 text-emerald-700 font-mono font-medium">{{ prod.standard }}</td>
+            <td class="px-3.5 py-3">
+              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
                 {{ prod.status }}
               </span>
             </td>

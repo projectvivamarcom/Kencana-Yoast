@@ -10,137 +10,228 @@ import {
   CheckCircle2, 
   Users, 
   Layers, 
-  Sparkles 
+  Sparkles,
+  Calculator,
+  ArrowUpRight,
+  UserCheck
 } from 'lucide-vue-next'
 
 defineProps<{
   hasPermission: (perm: string) => boolean
   isSuperAdmin: boolean
-  postsCount: number
+  counts: {
+    products: number
+    articles: number
+    articles_published: number
+    articles_draft: number
+    jobs: number
+    jobs_active: number
+    applications: number
+    applications_recent: number
+    branches: number
+    estimations: number
+    users: number
+    media: number
+    seo_avg: number
+  }
   seoStats: { averageScore: number }
 }>()
 </script>
 
 <template>
-  <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
-    <!-- 1. Products Metric (Super Admin & Admin) -->
-    <div 
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+    <!-- 1. Products Metric (Clickable to /products) -->
+    <router-link 
       v-if="hasPermission('products.view')" 
-      class="bg-white border border-gray-200 rounded-xl p-4 shadow-xs hover:border-blue-300 transition-colors"
+      to="/products"
+      class="bg-white border border-slate-200/80 rounded-2xl p-5 shadow-xs hover:shadow-md hover:border-blue-300 transition-all duration-200 group block relative cursor-pointer"
     >
-      <div class="flex items-center justify-between text-gray-500 mb-2">
-        <span class="text-xs font-medium">Produk SNI</span>
-        <div class="w-8 h-8 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center">
-          <Package class="w-4 h-4" />
+      <div class="flex items-center justify-between text-slate-500 mb-3">
+        <span class="text-xs font-semibold uppercase tracking-wider text-slate-400 group-hover:text-blue-600 transition-colors">
+          Produk SNI
+        </span>
+        <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center group-hover:scale-105 transition-transform">
+          <Package class="w-5 h-5" />
         </div>
       </div>
-      <div class="text-2xl font-bold text-gray-900">24</div>
-      <div class="text-[11px] text-emerald-600 font-medium mt-1 flex items-center space-x-1">
-        <CheckCircle2 class="w-3 h-3" />
-        <span>Katalog Siap Website</span>
+      <div class="flex items-baseline justify-between">
+        <div class="text-3xl font-extrabold text-slate-900 tracking-tight">{{ counts.products }}</div>
+        <ArrowUpRight class="w-4 h-4 text-slate-300 group-hover:text-blue-500 transition-colors" />
       </div>
-    </div>
+      <div class="text-xs text-blue-600 font-medium mt-2 flex items-center space-x-1.5">
+        <CheckCircle2 class="w-3.5 h-3.5" />
+        <span>Katalog Siap Website &bull; Kelola</span>
+      </div>
+    </router-link>
 
-    <!-- 2. Articles Metric (Super Admin & Content Writer) -->
-    <div 
+    <!-- 2. Articles Metric (Clickable to /posts) -->
+    <router-link 
       v-if="hasPermission('articles.view')" 
-      class="bg-white border border-gray-200 rounded-xl p-4 shadow-xs hover:border-emerald-300 transition-colors"
+      to="/posts"
+      class="bg-white border border-slate-200/80 rounded-2xl p-5 shadow-xs hover:shadow-md hover:border-emerald-300 transition-all duration-200 group block relative cursor-pointer"
     >
-      <div class="flex items-center justify-between text-gray-500 mb-2">
-        <span class="text-xs font-medium">Artikel Edukasi</span>
-        <div class="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center">
-          <FileText class="w-4 h-4" />
+      <div class="flex items-center justify-between text-slate-500 mb-3">
+        <span class="text-xs font-semibold uppercase tracking-wider text-slate-400 group-hover:text-emerald-600 transition-colors">
+          Artikel Edukasi
+        </span>
+        <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center group-hover:scale-105 transition-transform">
+          <FileText class="w-5 h-5" />
         </div>
       </div>
-      <div class="text-2xl font-bold text-gray-900">{{ postsCount }}</div>
-      <div class="text-[11px] text-emerald-600 font-medium mt-1 flex items-center space-x-1">
-        <CheckCircle2 class="w-3 h-3" />
-        <span>Yoast SEO Integrated</span>
+      <div class="flex items-baseline justify-between">
+        <div class="text-3xl font-extrabold text-slate-900 tracking-tight">{{ counts.articles }}</div>
+        <ArrowUpRight class="w-4 h-4 text-slate-300 group-hover:text-emerald-500 transition-colors" />
       </div>
-    </div>
+      <div class="text-xs text-emerald-600 font-medium mt-2 flex items-center space-x-1.5">
+        <CheckCircle2 class="w-3.5 h-3.5" />
+        <span>{{ counts.articles_published }} Live &bull; {{ counts.articles_draft }} Draft</span>
+      </div>
+    </router-link>
 
-    <!-- 3. Careers Metric (Super Admin & HR) -->
-    <div 
+    <!-- 3. Careers Metric (Clickable to /careers) -->
+    <router-link 
       v-if="hasPermission('careers.view')" 
-      class="bg-white border border-gray-200 rounded-xl p-4 shadow-xs hover:border-amber-300 transition-colors"
+      to="/careers"
+      class="bg-white border border-slate-200/80 rounded-2xl p-5 shadow-xs hover:shadow-md hover:border-amber-300 transition-all duration-200 group block relative cursor-pointer"
     >
-      <div class="flex items-center justify-between text-gray-500 mb-2">
-        <span class="text-xs font-medium">Lowongan Aktif</span>
-        <div class="w-8 h-8 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center">
-          <Briefcase class="w-4 h-4" />
+      <div class="flex items-center justify-between text-slate-500 mb-3">
+        <span class="text-xs font-semibold uppercase tracking-wider text-slate-400 group-hover:text-amber-600 transition-colors">
+          Lowongan Karir
+        </span>
+        <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center group-hover:scale-105 transition-transform">
+          <Briefcase class="w-5 h-5" />
         </div>
       </div>
-      <div class="text-2xl font-bold text-gray-900">6</div>
-      <div class="text-[11px] text-amber-600 font-medium mt-1 flex items-center space-x-1">
-        <Users class="w-3 h-3" />
-        <span>12 Pelamar Baru</span>
+      <div class="flex items-baseline justify-between">
+        <div class="text-3xl font-extrabold text-slate-900 tracking-tight">{{ counts.jobs }}</div>
+        <ArrowUpRight class="w-4 h-4 text-slate-300 group-hover:text-amber-500 transition-colors" />
       </div>
-    </div>
+      <div class="text-xs text-amber-600 font-medium mt-2 flex items-center space-x-1.5">
+        <Users class="w-3.5 h-3.5" />
+        <span>{{ counts.applications }} Total Pelamar &bull; Kelola</span>
+      </div>
+    </router-link>
 
-    <!-- 4. Depo & Cabang Metric (Super Admin & Admin) -->
-    <div 
-      v-if="hasPermission('branches.view')" 
-      class="bg-white border border-gray-200 rounded-xl p-4 shadow-xs hover:border-purple-300 transition-colors"
+    <!-- 4. Depo & Cabang Metric (Clickable to /branches) -->
+    <router-link 
+      v-if="hasPermission('branches.view') || isSuperAdmin" 
+      to="/branches"
+      class="bg-white border border-slate-200/80 rounded-2xl p-5 shadow-xs hover:shadow-md hover:border-purple-300 transition-all duration-200 group block relative cursor-pointer"
     >
-      <div class="flex items-center justify-between text-gray-500 mb-2">
-        <span class="text-xs font-medium">Depo &amp; Cabang</span>
-        <div class="w-8 h-8 rounded-lg bg-purple-50 text-purple-600 flex items-center justify-center">
-          <MapPin class="w-4 h-4" />
+      <div class="flex items-center justify-between text-slate-500 mb-3">
+        <span class="text-xs font-semibold uppercase tracking-wider text-slate-400 group-hover:text-purple-600 transition-colors">
+          Depo &amp; Cabang
+        </span>
+        <div class="w-10 h-10 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center group-hover:scale-105 transition-transform">
+          <MapPin class="w-5 h-5" />
         </div>
       </div>
-      <div class="text-2xl font-bold text-gray-900">15</div>
-      <div class="text-[11px] text-purple-600 font-medium mt-1 flex items-center space-x-1">
-        <Layers class="w-3 h-3" />
-        <span>Jawa, Bali, Sumatera</span>
+      <div class="flex items-baseline justify-between">
+        <div class="text-3xl font-extrabold text-slate-900 tracking-tight">{{ counts.branches }}</div>
+        <ArrowUpRight class="w-4 h-4 text-slate-300 group-hover:text-purple-500 transition-colors" />
       </div>
-    </div>
+      <div class="text-xs text-purple-600 font-medium mt-2 flex items-center space-x-1.5">
+        <Layers class="w-3.5 h-3.5" />
+        <span>Jaringan Distribusi Nasional</span>
+      </div>
+    </router-link>
 
-    <!-- 5. Kencana SEO Avg Score (Content Writer & Super Admin) -->
-    <div 
+    <!-- 5. Kencana SEO Avg Score (Clickable to /seo-audit) -->
+    <router-link 
       v-if="hasPermission('seo.analyze')" 
-      class="bg-white border border-gray-200 rounded-xl p-4 shadow-xs hover:border-blue-300 transition-colors"
+      to="/seo-audit"
+      class="bg-white border border-slate-200/80 rounded-2xl p-5 shadow-xs hover:shadow-md hover:border-red-300 transition-all duration-200 group block relative cursor-pointer"
     >
-      <div class="flex items-center justify-between text-gray-500 mb-2">
-        <span class="text-xs font-medium">Rata-rata SEO Score</span>
-        <div class="w-8 h-8 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center">
-          <BarChart2 class="w-4 h-4" />
+      <div class="flex items-center justify-between text-slate-500 mb-3">
+        <span class="text-xs font-semibold uppercase tracking-wider text-slate-400 group-hover:text-[#E30613] transition-colors">
+          Rata-rata SEO
+        </span>
+        <div class="w-10 h-10 rounded-xl bg-red-50 text-[#E30613] flex items-center justify-center group-hover:scale-105 transition-transform">
+          <BarChart2 class="w-5 h-5" />
         </div>
       </div>
-      <div class="text-2xl font-bold text-gray-900">{{ seoStats.averageScore }} <span class="text-xs text-gray-400">/ 100</span></div>
-      <div class="text-[11px] text-blue-600 font-medium mt-1 flex items-center space-x-1">
-        <Sparkles class="w-3 h-3" />
-        <span>FastAPI Engine Online</span>
+      <div class="flex items-baseline justify-between">
+        <div class="text-3xl font-extrabold text-slate-900 tracking-tight">
+          {{ counts.seo_avg }} <span class="text-sm font-normal text-slate-400">/ 100</span>
+        </div>
+        <ArrowUpRight class="w-4 h-4 text-slate-300 group-hover:text-[#E30613] transition-colors" />
       </div>
-    </div>
+      <div class="text-xs text-[#E30613] font-medium mt-2 flex items-center space-x-1.5">
+        <Sparkles class="w-3.5 h-3.5" />
+        <span>FastAPI Engine Online &bull; Audit</span>
+      </div>
+    </router-link>
 
-    <!-- 6. Total FAQ (Admin) -->
-    <div 
-      v-if="hasPermission('faq.view') && !isSuperAdmin" 
-      class="bg-white border border-gray-200 rounded-xl p-4 shadow-xs hover:border-cyan-300 transition-colors"
+    <!-- 6. Estimasi & Leads Metric (Clickable to /estimations) -->
+    <router-link 
+      v-if="isSuperAdmin || hasPermission('estimations.view')" 
+      to="/estimations"
+      class="bg-white border border-slate-200/80 rounded-2xl p-5 shadow-xs hover:shadow-md hover:border-cyan-300 transition-all duration-200 group block relative cursor-pointer"
     >
-      <div class="flex items-center justify-between text-gray-500 mb-2">
-        <span class="text-xs font-medium">Daftar FAQ</span>
-        <div class="w-8 h-8 rounded-lg bg-cyan-50 text-cyan-600 flex items-center justify-center">
-          <HelpCircle class="w-4 h-4" />
+      <div class="flex items-center justify-between text-slate-500 mb-3">
+        <span class="text-xs font-semibold uppercase tracking-wider text-slate-400 group-hover:text-cyan-600 transition-colors">
+          Estimasi &amp; Leads
+        </span>
+        <div class="w-10 h-10 rounded-xl bg-cyan-50 text-cyan-600 flex items-center justify-center group-hover:scale-105 transition-transform">
+          <Calculator class="w-5 h-5" />
         </div>
       </div>
-      <div class="text-2xl font-bold text-gray-900">12</div>
-      <div class="text-[11px] text-cyan-600 font-medium mt-1">4 Kategori Bantuan</div>
-    </div>
+      <div class="flex items-baseline justify-between">
+        <div class="text-3xl font-extrabold text-slate-900 tracking-tight">{{ counts.estimations }}</div>
+        <ArrowUpRight class="w-4 h-4 text-slate-300 group-hover:text-cyan-500 transition-colors" />
+      </div>
+      <div class="text-xs text-cyan-600 font-medium mt-2 flex items-center space-x-1.5">
+        <CheckCircle2 class="w-3.5 h-3.5" />
+        <span>Kalkulasi Proyek &bull; Cek Leads</span>
+      </div>
+    </router-link>
 
-    <!-- 7. E-Katalog Brosur (Admin) -->
-    <div 
-      v-if="hasPermission('catalog.view') && !isSuperAdmin" 
-      class="bg-white border border-gray-200 rounded-xl p-4 shadow-xs hover:border-amber-300 transition-colors"
+    <!-- 7. Pelamar Masuk Metric (Clickable to /careers) -->
+    <router-link 
+      v-if="isSuperAdmin || hasPermission('careers.view')" 
+      to="/careers"
+      class="bg-white border border-slate-200/80 rounded-2xl p-5 shadow-xs hover:shadow-md hover:border-emerald-300 transition-all duration-200 group block relative cursor-pointer"
     >
-      <div class="flex items-center justify-between text-gray-500 mb-2">
-        <span class="text-xs font-medium">Katalog Brosur</span>
-        <div class="w-8 h-8 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center">
-          <FolderDown class="w-4 h-4" />
+      <div class="flex items-center justify-between text-slate-500 mb-3">
+        <span class="text-xs font-semibold uppercase tracking-wider text-slate-400 group-hover:text-emerald-600 transition-colors">
+          Berkas Pelamar
+        </span>
+        <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center group-hover:scale-105 transition-transform">
+          <UserCheck class="w-5 h-5" />
         </div>
       </div>
-      <div class="text-2xl font-bold text-gray-900">8</div>
-      <div class="text-[11px] text-amber-600 font-medium mt-1">PDF Siap Unduh</div>
-    </div>
+      <div class="flex items-baseline justify-between">
+        <div class="text-3xl font-extrabold text-slate-900 tracking-tight">{{ counts.applications }}</div>
+        <ArrowUpRight class="w-4 h-4 text-slate-300 group-hover:text-emerald-500 transition-colors" />
+      </div>
+      <div class="text-xs text-emerald-600 font-medium mt-2 flex items-center space-x-1.5">
+        <CheckCircle2 class="w-3.5 h-3.5" />
+        <span>{{ counts.applications_recent }} Pelamar Baru Bulan Ini</span>
+      </div>
+    </router-link>
+
+    <!-- 8. Pengguna & Member Metric (Clickable to /users) -->
+    <router-link 
+      v-if="isSuperAdmin || hasPermission('settings.view')" 
+      to="/users"
+      class="bg-white border border-slate-200/80 rounded-2xl p-5 shadow-xs hover:shadow-md hover:border-purple-300 transition-all duration-200 group block relative cursor-pointer"
+    >
+      <div class="flex items-center justify-between text-slate-500 mb-3">
+        <span class="text-xs font-semibold uppercase tracking-wider text-slate-400 group-hover:text-purple-600 transition-colors">
+          Pengguna &amp; Member
+        </span>
+        <div class="w-10 h-10 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center group-hover:scale-105 transition-transform">
+          <Users class="w-5 h-5" />
+        </div>
+      </div>
+      <div class="flex items-baseline justify-between">
+        <div class="text-3xl font-extrabold text-slate-900 tracking-tight">{{ counts.users }}</div>
+        <ArrowUpRight class="w-4 h-4 text-slate-300 group-hover:text-purple-500 transition-colors" />
+      </div>
+      <div class="text-xs text-purple-600 font-medium mt-2 flex items-center space-x-1.5">
+        <CheckCircle2 class="w-3.5 h-3.5" />
+        <span>Member &amp; Staf RBAC Terdaftar</span>
+      </div>
+    </router-link>
   </div>
 </template>
