@@ -18,7 +18,8 @@ import {
   ShieldCheck,
   UserCheck,
   Feather,
-  Users
+  Users,
+  Sparkles
 } from 'lucide-vue-next'
 import { usePostStore } from '../../stores/postStore'
 import { useAuthStore } from '../../stores/authStore'
@@ -45,305 +46,369 @@ const isPostsActive = computed(() => {
 
 const roleBadgeColor = computed(() => {
   switch (authStore.role) {
-    case 'super_admin': return 'bg-purple-500/20 text-purple-300 border-purple-500/40'
-    case 'admin': return 'bg-blue-500/20 text-blue-300 border-blue-500/40'
-    case 'content_writer': return 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40'
-    case 'hr': return 'bg-amber-500/20 text-amber-300 border-amber-500/40'
-    default: return 'bg-gray-700/40 text-gray-300 border-gray-600'
+    case 'super_admin': return 'bg-purple-50 text-purple-700 border-purple-200'
+    case 'admin': return 'bg-blue-50 text-blue-700 border-blue-200'
+    case 'content_writer': return 'bg-emerald-50 text-emerald-700 border-emerald-200'
+    case 'hr': return 'bg-amber-50 text-amber-700 border-amber-200'
+    default: return 'bg-slate-100 text-slate-700 border-slate-200'
   }
 })
 </script>
 
 <template>
   <aside
-    class="w-48 bg-wp-dark text-gray-300 select-none fixed top-8 bottom-0 left-0 z-40 transition-transform duration-200 ease-in-out border-r border-[#131619] flex flex-col justify-between"
+    class="w-64 bg-white text-slate-700 select-none fixed top-16 bottom-0 left-0 z-40 transition-transform duration-200 ease-in-out border-r border-slate-200/80 flex flex-col justify-between shadow-[2px_0_8px_rgba(0,0,0,0.02)]"
     :class="isOpen ? 'translate-x-0' : '-translate-x-full md:translate-x-0'"
   >
     <!-- Navigation List -->
-    <nav class="py-2 overflow-y-auto flex-1">
-      <ul class="space-y-0.5 text-[13px]">
-        <!-- 1. Dashboard (All Roles) -->
-        <li v-if="authStore.hasPermission('dashboard.view')">
-          <router-link
-            to="/dashboard"
-            @click="emit('close')"
-            class="flex items-center space-x-2.5 px-3 py-2 text-gray-300 hover:bg-wp-sidebarHover hover:text-[#72aee6] transition-colors relative"
-            :class="{ 'bg-wp-blue text-white font-medium': route.path === '/dashboard' }"
-          >
-            <LayoutDashboard class="w-4 h-4 opacity-90" />
-            <span>Dashboard</span>
-            <span
-              v-if="route.path === '/dashboard'"
-              class="absolute right-0 top-0 bottom-0 w-1 bg-white"
-            ></span>
-          </router-link>
-        </li>
-
-        <!-- Divider -->
-        <li class="h-[1px] bg-[#2c3338] my-1 mx-2"></li>
-
-        <!-- 2. Posts (Parent with Submenu - Content Writer & Super Admin) -->
-        <li v-if="authStore.hasPermission('articles.view')">
-          <div
-            @click="postsSubmenuOpen = !postsSubmenuOpen"
-            class="flex items-center justify-between px-3 py-2 text-gray-300 hover:bg-wp-sidebarHover hover:text-[#72aee6] transition-colors cursor-pointer relative"
-            :class="{ 'bg-[#131619] text-white': isPostsActive }"
-          >
-            <div class="flex items-center space-x-2.5">
-              <Pin class="w-4 h-4 opacity-90 rotate-45" />
-              <span>Posts</span>
-            </div>
-            <div class="flex items-center space-x-1">
-              <span class="bg-[#2c3338] text-[10px] px-1.5 py-0.2 rounded-full text-gray-300">
-                {{ postStore.posts.length }}
-              </span>
-              <ChevronDown v-if="postsSubmenuOpen" class="w-3 h-3 text-gray-400" />
-              <ChevronRight v-else class="w-3 h-3 text-gray-400" />
-            </div>
-          </div>
-
-          <!-- Submenu -->
-          <ul v-show="postsSubmenuOpen" class="bg-[#131619] py-1 text-xs border-l-2 border-[#2271b1] ml-2 pl-1 space-y-0.5">
-            <li>
-              <router-link
-                to="/posts"
-                @click="emit('close')"
-                class="block px-3 py-1.5 text-gray-300 hover:text-[#72aee6] transition-colors"
-                :class="{ 'text-white font-semibold bg-[#2271b1]/40 rounded-sm': route.path === '/posts' }"
-              >
-                All Posts
-              </router-link>
-            </li>
-            <li v-if="authStore.hasPermission('articles.create')">
-              <router-link
-                to="/posts/new"
-                @click="emit('close')"
-                class="block px-3 py-1.5 text-gray-300 hover:text-[#72aee6] transition-colors"
-                :class="{ 'text-white font-semibold bg-[#2271b1]/40 rounded-sm': route.path === '/posts/new' }"
-              >
-                Add New Post
-              </router-link>
-            </li>
-            <li v-if="authStore.hasPermission('articles.view')">
-              <router-link
-                to="/categories"
-                @click="emit('close')"
-                class="block px-3 py-1.5 text-gray-300 hover:text-[#72aee6] transition-colors"
-                :class="{ 'text-white font-semibold bg-[#2271b1]/40 rounded-sm': route.path === '/categories' || route.path === '/posts/categories' }"
-              >
-                Categories
-              </router-link>
-            </li>
-            <li v-if="authStore.hasPermission('articles.view')">
-              <router-link
-                to="/tags"
-                @click="emit('close')"
-                class="block px-3 py-1.5 text-gray-300 hover:text-[#72aee6] transition-colors"
-                :class="{ 'text-white font-semibold bg-[#2271b1]/40 rounded-sm': route.path === '/tags' || route.path === '/posts/tags' }"
-              >
-                Tags
-              </router-link>
-            </li>
-          </ul>
-        </li>
-
-        <!-- 3. Products (Admin & Super Admin) -->
-        <li v-if="authStore.hasPermission('products.view')">
-          <!-- Parent: Products -->
-          <div
-            class="flex items-center justify-between px-3 py-2 text-gray-300 hover:bg-wp-sidebarHover hover:text-[#72aee6] transition-colors cursor-pointer"
-            :class="{ 'bg-wp-blue text-white font-medium': route.path.startsWith('/products') }"
-            @click="productsOpen = !productsOpen"
-          >
-            <div class="flex items-center space-x-2.5">
-              <Package class="w-4 h-4 opacity-90" />
-              <span>Produk</span>
-            </div>
-            <svg
-              class="w-3 h-3 transition-transform"
-              :class="{ 'rotate-90': productsOpen }"
-              fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"
+    <nav class="p-3 overflow-y-auto flex-1 space-y-4">
+      <!-- Section: Utama -->
+      <div>
+        <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400 px-3 mb-1">
+          Menu Utama
+        </p>
+        <ul class="space-y-1">
+          <!-- 1. Dashboard (All Roles) -->
+          <li v-if="authStore.hasPermission('dashboard.view')">
+            <router-link
+              to="/dashboard"
+              @click="emit('close')"
+              class="flex items-center space-x-2.5 px-3 py-2 rounded-xl text-xs font-medium transition-all group relative"
+              :class="route.path === '/dashboard' 
+                ? 'bg-red-50 text-[#E30613] font-semibold' 
+                : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'"
             >
-              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
-            </svg>
-          </div>
-          <!-- Submenu -->
-          <ul v-if="productsOpen" class="bg-black/20 border-l border-wp-blue/30 ml-4">
-            <li>
-              <router-link
-                to="/products"
-                @click="emit('close')"
-                class="flex items-center px-4 py-1.5 text-xs text-gray-400 hover:text-[#72aee6] transition-colors"
-                :class="{ 'text-white font-medium': route.path === '/products' }"
-              >
-                Semua Produk
-              </router-link>
-            </li>
-            <li>
-              <router-link
-                to="/products/categories"
-                @click="emit('close')"
-                class="flex items-center px-4 py-1.5 text-xs text-gray-400 hover:text-[#72aee6] transition-colors"
-                :class="{ 'text-white font-medium': route.path === '/products/categories' }"
-              >
-                Kategori Produk
-              </router-link>
-            </li>
-          </ul>
-        </li>
+              <LayoutDashboard 
+                class="w-4 h-4 transition-colors" 
+                :class="route.path === '/dashboard' ? 'text-[#E30613]' : 'text-slate-400 group-hover:text-slate-600'" 
+              />
+              <span>Dashboard</span>
+              <span
+                v-if="route.path === '/dashboard'"
+                class="absolute right-2 w-1.5 h-1.5 rounded-full bg-[#E30613]"
+              ></span>
+            </router-link>
+          </li>
+        </ul>
+      </div>
 
-
-        <!-- 4. Careers (HR & Super Admin) -->
-        <li v-if="authStore.hasPermission('careers.view')">
-          <router-link
-            to="/careers"
-            @click="emit('close')"
-            class="flex items-center justify-between px-3 py-2 text-gray-300 hover:bg-wp-sidebarHover hover:text-[#72aee6] transition-colors relative"
-            :class="{ 'bg-wp-blue text-white font-medium': route.path === '/careers' }"
-          >
-            <div class="flex items-center space-x-2.5">
-              <Briefcase class="w-4 h-4 opacity-90" />
-              <span>Careers</span>
+      <!-- Section: Konten & Katalog -->
+      <div v-if="authStore.hasPermission('articles.view') || authStore.hasPermission('products.view') || authStore.hasPermission('media.view')">
+        <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400 px-3 mb-1">
+          Konten &amp; Katalog
+        </p>
+        <ul class="space-y-1">
+          <!-- 2. Posts (Parent with Submenu - Content Writer & Super Admin) -->
+          <li v-if="authStore.hasPermission('articles.view')">
+            <div
+              @click="postsSubmenuOpen = !postsSubmenuOpen"
+              class="flex items-center justify-between px-3 py-2 rounded-xl text-xs font-medium transition-all cursor-pointer group"
+              :class="isPostsActive 
+                ? 'bg-red-50/60 text-[#E30613] font-semibold' 
+                : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'"
+            >
+              <div class="flex items-center space-x-2.5">
+                <Pin 
+                  class="w-4 h-4 rotate-45 transition-colors" 
+                  :class="isPostsActive ? 'text-[#E30613]' : 'text-slate-400 group-hover:text-slate-600'"
+                />
+                <span>Artikel Edukasi</span>
+              </div>
+              <div class="flex items-center space-x-1.5">
+                <span class="bg-slate-100 group-hover:bg-slate-200 text-[10px] px-1.5 py-0.5 rounded-full text-slate-600 font-semibold transition-colors">
+                  {{ postStore.posts.length }}
+                </span>
+                <ChevronDown v-if="postsSubmenuOpen" class="w-3.5 h-3.5 text-slate-400" />
+                <ChevronRight v-else class="w-3.5 h-3.5 text-slate-400" />
+              </div>
             </div>
-            <span
-              v-if="route.path === '/careers'"
-              class="absolute right-0 top-0 bottom-0 w-1 bg-white"
-            ></span>
-          </router-link>
-        </li>
 
-        <!-- 5. Cabang & Depo (Admin & Super Admin) -->
-        <li v-if="authStore.hasRole(['super_admin', 'admin']) || authStore.hasPermission('branches.view')">
-          <router-link
-            to="/branches"
-            @click="emit('close')"
-            class="flex items-center justify-between px-3 py-2 text-gray-300 hover:bg-wp-sidebarHover hover:text-[#72aee6] transition-colors relative"
-            :class="{ 'bg-wp-blue text-white font-medium': route.path === '/branches' }"
-          >
-            <div class="flex items-center space-x-2.5">
-              <MapPin class="w-4 h-4 opacity-90 text-red-400" />
+            <!-- Submenu -->
+            <ul v-show="postsSubmenuOpen" class="border-l-2 border-red-100 ml-4 pl-2 space-y-0.5 mt-1">
+              <li>
+                <router-link
+                  to="/posts"
+                  @click="emit('close')"
+                  class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors"
+                  :class="route.path === '/posts' 
+                    ? 'text-[#E30613] font-semibold bg-red-50/80' 
+                    : 'text-slate-500 hover:text-slate-900 hover:bg-slate-50'"
+                >
+                  Semua Artikel
+                </router-link>
+              </li>
+              <li v-if="authStore.hasPermission('articles.create')">
+                <router-link
+                  to="/posts/new"
+                  @click="emit('close')"
+                  class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors"
+                  :class="route.path === '/posts/new' 
+                    ? 'text-[#E30613] font-semibold bg-red-50/80' 
+                    : 'text-slate-500 hover:text-slate-900 hover:bg-slate-50'"
+                >
+                  + Tulis Artikel Baru
+                </router-link>
+              </li>
+              <li v-if="authStore.hasPermission('articles.view')">
+                <router-link
+                  to="/categories"
+                  @click="emit('close')"
+                  class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors"
+                  :class="(route.path === '/categories' || route.path === '/posts/categories') 
+                    ? 'text-[#E30613] font-semibold bg-red-50/80' 
+                    : 'text-slate-500 hover:text-slate-900 hover:bg-slate-50'"
+                >
+                  Kategori
+                </router-link>
+              </li>
+              <li v-if="authStore.hasPermission('articles.view')">
+                <router-link
+                  to="/tags"
+                  @click="emit('close')"
+                  class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors"
+                  :class="(route.path === '/tags' || route.path === '/posts/tags') 
+                    ? 'text-[#E30613] font-semibold bg-red-50/80' 
+                    : 'text-slate-500 hover:text-slate-900 hover:bg-slate-50'"
+                >
+                  Tag
+                </router-link>
+              </li>
+            </ul>
+          </li>
+
+          <!-- 3. Products (Admin & Super Admin) -->
+          <li v-if="authStore.hasPermission('products.view')">
+            <div
+              class="flex items-center justify-between px-3 py-2 rounded-xl text-xs font-medium transition-all cursor-pointer group"
+              :class="route.path.startsWith('/products') 
+                ? 'bg-red-50/60 text-[#E30613] font-semibold' 
+                : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'"
+              @click="productsOpen = !productsOpen"
+            >
+              <div class="flex items-center space-x-2.5">
+                <Package 
+                  class="w-4 h-4 transition-colors" 
+                  :class="route.path.startsWith('/products') ? 'text-[#E30613]' : 'text-slate-400 group-hover:text-slate-600'"
+                />
+                <span>Produk SNI</span>
+              </div>
+              <ChevronDown v-if="productsOpen" class="w-3.5 h-3.5 text-slate-400" />
+              <ChevronRight v-else class="w-3.5 h-3.5 text-slate-400" />
+            </div>
+
+            <!-- Submenu -->
+            <ul v-show="productsOpen" class="border-l-2 border-red-100 ml-4 pl-2 space-y-0.5 mt-1">
+              <li>
+                <router-link
+                  to="/products"
+                  @click="emit('close')"
+                  class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors"
+                  :class="route.path === '/products' 
+                    ? 'text-[#E30613] font-semibold bg-red-50/80' 
+                    : 'text-slate-500 hover:text-slate-900 hover:bg-slate-50'"
+                >
+                  Semua Produk
+                </router-link>
+              </li>
+              <li>
+                <router-link
+                  to="/products/categories"
+                  @click="emit('close')"
+                  class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors"
+                  :class="route.path === '/products/categories' 
+                    ? 'text-[#E30613] font-semibold bg-red-50/80' 
+                    : 'text-slate-500 hover:text-slate-900 hover:bg-slate-50'"
+                >
+                  Kategori Produk
+                </router-link>
+              </li>
+            </ul>
+          </li>
+
+          <!-- 6. Media (Admin, Super Admin) -->
+          <li v-if="authStore.hasPermission('media.view')">
+            <router-link
+              to="/media"
+              @click="emit('close')"
+              class="flex items-center space-x-2.5 px-3 py-2 rounded-xl text-xs font-medium transition-all group relative"
+              :class="route.path === '/media' 
+                ? 'bg-red-50 text-[#E30613] font-semibold' 
+                : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'"
+            >
+              <ImageIcon 
+                class="w-4 h-4 transition-colors" 
+                :class="route.path === '/media' ? 'text-[#E30613]' : 'text-slate-400 group-hover:text-slate-600'"
+              />
+              <span>Pustaka Media</span>
+              <span
+                v-if="route.path === '/media'"
+                class="absolute right-2 w-1.5 h-1.5 rounded-full bg-[#E30613]"
+              ></span>
+            </router-link>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Section: Operasional -->
+      <div v-if="authStore.hasPermission('careers.view') || authStore.hasRole(['super_admin', 'admin'])">
+        <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400 px-3 mb-1">
+          Operasional
+        </p>
+        <ul class="space-y-1">
+          <!-- 4. Careers (HR & Super Admin) -->
+          <li v-if="authStore.hasPermission('careers.view')">
+            <router-link
+              to="/careers"
+              @click="emit('close')"
+              class="flex items-center space-x-2.5 px-3 py-2 rounded-xl text-xs font-medium transition-all group relative"
+              :class="route.path === '/careers' 
+                ? 'bg-red-50 text-[#E30613] font-semibold' 
+                : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'"
+            >
+              <Briefcase 
+                class="w-4 h-4 transition-colors" 
+                :class="route.path === '/careers' ? 'text-[#E30613]' : 'text-slate-400 group-hover:text-slate-600'"
+              />
+              <span>Lowongan Karir</span>
+              <span
+                v-if="route.path === '/careers'"
+                class="absolute right-2 w-1.5 h-1.5 rounded-full bg-[#E30613]"
+              ></span>
+            </router-link>
+          </li>
+
+          <!-- 5. Cabang & Depo (Admin & Super Admin) -->
+          <li v-if="authStore.hasRole(['super_admin', 'admin']) || authStore.hasPermission('branches.view')">
+            <router-link
+              to="/branches"
+              @click="emit('close')"
+              class="flex items-center space-x-2.5 px-3 py-2 rounded-xl text-xs font-medium transition-all group relative"
+              :class="route.path === '/branches' 
+                ? 'bg-red-50 text-[#E30613] font-semibold' 
+                : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'"
+            >
+              <MapPin 
+                class="w-4 h-4 transition-colors" 
+                :class="route.path === '/branches' ? 'text-[#E30613]' : 'text-slate-400 group-hover:text-slate-600'"
+              />
               <span>Cabang &amp; Depo</span>
-            </div>
-            <span
-              v-if="route.path === '/branches'"
-              class="absolute right-0 top-0 bottom-0 w-1 bg-white"
-            ></span>
-          </router-link>
-        </li>
+              <span
+                v-if="route.path === '/branches'"
+                class="absolute right-2 w-1.5 h-1.5 rounded-full bg-[#E30613]"
+              ></span>
+            </router-link>
+          </li>
 
-        <!-- 5. Estimasi & Leads (Admin & Super Admin) -->
-        <li v-if="authStore.hasRole(['super_admin', 'admin'])">
-          <router-link
-            to="/estimations"
-            @click="emit('close')"
-            class="flex items-center justify-between px-3 py-2 text-gray-300 hover:bg-wp-sidebarHover hover:text-[#72aee6] transition-colors relative"
-            :class="{ 'bg-wp-blue text-white font-medium': route.path === '/estimations' }"
-          >
-            <div class="flex items-center space-x-2.5">
-              <Calculator class="w-4 h-4 opacity-90 text-amber-400" />
+          <!-- Estimasi & Leads (Admin & Super Admin) -->
+          <li v-if="authStore.hasRole(['super_admin', 'admin'])">
+            <router-link
+              to="/estimations"
+              @click="emit('close')"
+              class="flex items-center space-x-2.5 px-3 py-2 rounded-xl text-xs font-medium transition-all group relative"
+              :class="route.path === '/estimations' 
+                ? 'bg-red-50 text-[#E30613] font-semibold' 
+                : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'"
+            >
+              <Calculator 
+                class="w-4 h-4 transition-colors" 
+                :class="route.path === '/estimations' ? 'text-[#E30613]' : 'text-slate-400 group-hover:text-slate-600'"
+              />
               <span>Estimasi &amp; Leads</span>
-            </div>
-            <span
-              v-if="route.path === '/estimations'"
-              class="absolute right-0 top-0 bottom-0 w-1 bg-white"
-            ></span>
-          </router-link>
-        </li>
+              <span
+                v-if="route.path === '/estimations'"
+                class="absolute right-2 w-1.5 h-1.5 rounded-full bg-[#E30613]"
+              ></span>
+            </router-link>
+          </li>
+        </ul>
+      </div>
 
-        <!-- 6. Media (Admin, Super Admin) -->
-        <li v-if="authStore.hasPermission('media.view')">
-          <router-link
-            to="/media"
-            @click="emit('close')"
-            class="flex items-center justify-between px-3 py-2 text-gray-300 hover:bg-wp-sidebarHover hover:text-[#72aee6] transition-colors relative"
-            :class="{ 'bg-wp-blue text-white font-medium': route.path === '/media' }"
-          >
-            <div class="flex items-center space-x-2.5">
-              <ImageIcon class="w-4 h-4 opacity-90" />
-              <span>Media</span>
-            </div>
-            <span
-              v-if="route.path === '/media'"
-              class="absolute right-0 top-0 bottom-0 w-1 bg-white"
-            ></span>
-          </router-link>
-        </li>
+      <!-- Section: Optimasi & Sistem -->
+      <div>
+        <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400 px-3 mb-1">
+          Optimasi &amp; Sistem
+        </p>
+        <ul class="space-y-1">
+          <!-- 9. Kencana SEO (Content Writer & Super Admin) -->
+          <li v-if="authStore.hasPermission('seo.analyze')">
+            <router-link
+              to="/seo-audit"
+              @click="emit('close')"
+              class="flex items-center space-x-2.5 px-3 py-2 rounded-xl text-xs font-medium transition-all group relative"
+              :class="route.path === '/seo-audit' 
+                ? 'bg-red-50 text-[#E30613] font-semibold' 
+                : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'"
+            >
+              <BarChart2 
+                class="w-4 h-4 transition-colors" 
+                :class="route.path === '/seo-audit' ? 'text-[#E30613]' : 'text-slate-400 group-hover:text-slate-600'"
+              />
+              <span>Kencana SEO</span>
+              <span
+                v-if="route.path === '/seo-audit'"
+                class="absolute right-2 w-1.5 h-1.5 rounded-full bg-[#E30613]"
+              ></span>
+            </router-link>
+          </li>
 
-
-        <!-- Divider -->
-        <li v-if="authStore.hasPermission('seo.analyze') || authStore.hasPermission('settings.view')" class="h-[1px] bg-[#2c3338] my-1.5 mx-2"></li>
-
-        <!-- 9. Kencana SEO (Content Writer & Super Admin) -->
-        <li v-if="authStore.hasPermission('seo.analyze')">
-          <router-link
-            to="/seo-audit"
-            @click="emit('close')"
-            class="flex items-center justify-between px-3 py-2 text-gray-300 hover:bg-wp-sidebarHover hover:text-[#72aee6] transition-colors relative"
-            :class="{ 'bg-wp-blue text-white font-medium': route.path === '/seo-audit' }"
-          >
-            <div class="flex items-center space-x-2.5">
-              <BarChart2 class="w-4 h-4 opacity-90 text-blue-400" />
-              <span class="font-medium text-white">Kencana SEO</span>
-            </div>
-            <span
-              v-if="route.path === '/seo-audit'"
-              class="absolute right-0 top-0 bottom-0 w-1 bg-white"
-            ></span>
-          </router-link>
-        </li>
-
-        <!-- 10. Pengguna & Role (Admin & Super Admin) -->
-        <li v-if="authStore.hasRole(['super_admin', 'admin']) || authStore.hasPermission('settings.view')">
-          <router-link
-            to="/users"
-            @click="emit('close')"
-            class="flex items-center justify-between px-3 py-2 text-gray-300 hover:bg-wp-sidebarHover hover:text-[#72aee6] transition-colors relative"
-            :class="{ 'bg-wp-blue text-white font-medium': route.path === '/users' }"
-          >
-            <div class="flex items-center space-x-2.5">
-              <Users class="w-4 h-4 opacity-90 text-red-400" />
+          <!-- 10. Pengguna & Role (Admin & Super Admin) -->
+          <li v-if="authStore.hasRole(['super_admin', 'admin']) || authStore.hasPermission('settings.view')">
+            <router-link
+              to="/users"
+              @click="emit('close')"
+              class="flex items-center space-x-2.5 px-3 py-2 rounded-xl text-xs font-medium transition-all group relative"
+              :class="route.path === '/users' 
+                ? 'bg-red-50 text-[#E30613] font-semibold' 
+                : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'"
+            >
+              <Users 
+                class="w-4 h-4 transition-colors" 
+                :class="route.path === '/users' ? 'text-[#E30613]' : 'text-slate-400 group-hover:text-slate-600'"
+              />
               <span>Pengguna &amp; Role</span>
-            </div>
-            <span
-              v-if="route.path === '/users'"
-              class="absolute right-0 top-0 bottom-0 w-1 bg-white"
-            ></span>
-          </router-link>
-        </li>
+              <span
+                v-if="route.path === '/users'"
+                class="absolute right-2 w-1.5 h-1.5 rounded-full bg-[#E30613]"
+              ></span>
+            </router-link>
+          </li>
 
-        <!-- 11. Settings (Admin & Super Admin) -->
-        <li v-if="authStore.hasPermission('settings.view')">
-          <router-link
-            to="/settings"
-            @click="emit('close')"
-            class="flex items-center justify-between px-3 py-2 text-gray-300 hover:bg-wp-sidebarHover hover:text-[#72aee6] transition-colors relative"
-            :class="{ 'bg-wp-blue text-white font-medium': route.path === '/settings' }"
-          >
-            <div class="flex items-center space-x-2.5">
-              <SettingsIcon class="w-4 h-4 opacity-90" />
-              <span>Settings</span>
-            </div>
-            <span
-              v-if="route.path === '/settings'"
-              class="absolute right-0 top-0 bottom-0 w-1 bg-white"
-            ></span>
-          </router-link>
-        </li>
-      </ul>
+          <!-- 11. Settings (Admin & Super Admin) -->
+          <li v-if="authStore.hasPermission('settings.view')">
+            <router-link
+              to="/settings"
+              @click="emit('close')"
+              class="flex items-center space-x-2.5 px-3 py-2 rounded-xl text-xs font-medium transition-all group relative"
+              :class="route.path === '/settings' 
+                ? 'bg-red-50 text-[#E30613] font-semibold' 
+                : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'"
+            >
+              <SettingsIcon 
+                class="w-4 h-4 transition-colors" 
+                :class="route.path === '/settings' ? 'text-[#E30613]' : 'text-slate-400 group-hover:text-slate-600'"
+              />
+              <span>Pengaturan</span>
+              <span
+                v-if="route.path === '/settings'"
+                class="absolute right-2 w-1.5 h-1.5 rounded-full bg-[#E30613]"
+              ></span>
+            </router-link>
+          </li>
+        </ul>
+      </div>
     </nav>
 
     <!-- Sidebar Footer / Role Information -->
-    <div class="p-3 bg-[#131619] border-t border-[#2c3338] text-[11px] text-gray-400">
-      <div class="flex items-center justify-between mb-1.5">
-        <span class="text-[10px] text-gray-500 uppercase tracking-wider font-semibold">Active Role</span>
-        <span class="text-[10.5px] font-bold px-1.5 py-0.5 rounded border" :class="roleBadgeColor">
+    <div class="p-3 m-3 bg-slate-50 rounded-2xl border border-slate-100 text-xs">
+      <div class="flex items-center justify-between mb-1">
+        <span class="text-[10px] text-slate-400 uppercase tracking-wider font-bold">Role Aktif</span>
+        <span class="text-[10px] font-bold px-2 py-0.5 rounded-full border shadow-2xs" :class="roleBadgeColor">
           {{ authStore.user?.role_label || authStore.role || 'Super Admin' }}
         </span>
       </div>
-      <div class="text-[10px] text-gray-400 flex items-center space-x-1.5">
-        <span class="inline-block w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
-        <span>Sanctum RBAC</span>
-        <span class="text-emerald-400 font-medium">● Enforced</span>
+      <div class="text-[10.5px] text-slate-500 flex items-center space-x-1.5 mt-1.5">
+        <span class="inline-block w-2 h-2 rounded-full bg-emerald-500"></span>
+        <span class="font-medium text-slate-600">Sistem RBAC Aktif</span>
       </div>
     </div>
   </aside>

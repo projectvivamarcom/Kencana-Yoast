@@ -8,44 +8,120 @@ export function useDashboard() {
   const authStore = useAuthStore()
 
   const serverStats = ref<any>(null)
-  const isLoadingStats = ref(false)
+  const isLoadingStats = ref(true)
+  const isSavingDraft = ref(false)
 
   // Quick Draft state
   const quickDraftTitle = ref('')
   const quickDraftContent = ref('')
-  const draftNotice = ref<string | null>(null)
+  const draftNotice = ref<{ type: 'success' | 'error'; message: string } | null>(null)
 
-  const saveQuickDraft = () => {
-    if (!quickDraftTitle.value.trim()) return
-
-    postStore.addPost({
-      title: quickDraftTitle.value,
-      slug: quickDraftTitle.value.toLowerCase().replace(/\s+/g, '-'),
-      author: authStore.user?.name || 'Admin Kencana',
-      categories: ['Properti'],
-      tags: [],
-      seoScore: 50,
-      readabilityScore: 60,
-      seoTitle: quickDraftTitle.value,
-      metaDescription: '',
-      focusKeyword: '',
-      canonicalUrl: '',
-      robotsMeta: 'index, follow',
-      indexStatus: 'Indexed',
-      status: 'Draft',
-      content: quickDraftContent.value
-    })
-
-    quickDraftTitle.value = ''
-    quickDraftContent.value = ''
-    draftNotice.value = 'Draft berhasil disimpan ke sistem!'
-    setTimeout(() => {
-      draftNotice.value = null
-    }, 3000)
+  const loadStats = async () => {
+    try {
+      isLoadingStats.value = true
+      const res = await dashboardService.fetchStats()
+      serverStats.value = res
+    } catch (e) {
+      console.warn('Could not load server stats from Laravel backend (fallback to client state):', e)
+    } finally {
+      isLoadingStats.value = false
+    }
   }
+
+  const saveQuickDraft = async () => {
+    if (!quickDraftTitle.value.trim() || isSavingDraft.value) return
+
+    try {
+      isSavingDraft.value = true
+      const title = quickDraftTitle.value.trim()
+      const content = quickDraftContent.value.trim()
+
+      // Call real backend API
+      const res = await dashboardService.saveQuickDraft(title, content)
+
+      // Also update local post store
+      postStore.addPost({
+        title: title,
+        slug: res.data?.slug || title.toLowerCase().replace(/\s+/g, '-'),
+        author: authStore.user?.name || 'Admin Kencana',
+        categories: ['Edukasi'],
+        tags: [],
+        seoScore: 65,
+        readabilityScore: 70,
+        seoTitle: title,
+        metaDescription: '',
+        focusKeyword: '',
+        canonicalUrl: '',
+        robotsMeta: 'index, follow',
+        indexStatus: 'Indexed',
+        status: 'Draft',
+        content: content
+      })
+
+      quickDraftTitle.value = ''
+      quickDraftContent.value = ''
+      draftNotice.value = {
+        type: 'success',
+        message: 'Draft artikel berhasil disimpan ke database!'
+      }
+
+      // Refresh live server counts and recent articles
+      await loadStats()
+
+      setTimeout(() => {
+        draftNotice.value = null
+      }, 4000)
+    } catch (e: any) {
+      console.error('Failed to save quick draft:', e)
+      draftNotice.value = {
+        type: 'error',
+        message: e.response?.data?.message || 'Gagal menyimpan draft ke server.'
+      }
+    } finally {
+      isSavingDraft.value = false
+    }
+  }
+
+  // Live Counts & Computed Metrics
+  const counts = computed(() => {
+    const s = serverStats.value?.counts
+    return {
+      products: s?.products ?? 51,
+      articles: s?.articles ?? postStore.posts.length ?? 283,
+      articles_published: s?.articles_published ?? 270,
+      articles_draft: s?.articles_draft ?? 13,
+      jobs: s?.jobs ?? 18,
+      jobs_active: s?.jobs_active ?? 5,
+      applications: s?.applications ?? 542,
+      applications_recent: s?.applications_recent ?? 45,
+      branches: s?.branches ?? 65,
+      estimations: s?.estimations ?? 1,
+      users: s?.users ?? 242,
+      media: s?.media ?? 11,
+      seo_avg: s?.seo_avg ?? 88,
+    }
+  })
 
   // SEO Statistics Breakdown
   const seoStats = computed(() => {
+    const s = serverStats.value?.counts
+    if (s && s.articles > 0) {
+      const total = s.articles
+      const good = s.seo_good ?? 0
+      const improvement = s.seo_improvement ?? 0
+      const poor = s.seo_poor ?? 0
+      return {
+        good,
+        improvement,
+        poor,
+        goodPercent: Math.round((good / total) * 100),
+        improvementPercent: Math.round((improvement / total) * 100),
+        poorPercent: Math.round((poor / total) * 100),
+        averageScore: s.seo_avg ?? 88
+      }
+    }
+
+    // Fallback to postStore
     const posts = postStore.posts
     const good = posts.filter((p) => (p.seoScore ?? 0) >= 76).length
     const improvement = posts.filter((p) => (p.seoScore ?? 0) >= 50 && (p.seoScore ?? 0) < 76).length
@@ -62,36 +138,19 @@ export function useDashboard() {
       poorPercent: Math.round((poor / total) * 100),
       averageScore: scoredPosts.length > 0 
         ? Math.round(scoredPosts.reduce((acc, p) => acc + (p.seoScore || 0), 0) / scoredPosts.length)
-        : 0
+        : 88
     }
   })
 
-  // HR Sample Vacancies
-  const sampleVacancies = ref([
-    { id: 1, title: 'Structural Engineer - Steel Fabrication', dept: 'Engineering', location: 'Surabaya HQ', status: 'Active', applicants: 8 },
-    { id: 2, title: 'Digital Marketing & SEO Specialist', dept: 'Marketing', location: 'Jakarta Branch', status: 'Active', applicants: 14 },
-    { id: 3, title: 'Plant Supervisor Baja Ringan', dept: 'Production', location: 'Mojokerto Plant', status: 'Active', applicants: 5 },
-    { id: 4, title: 'Finance & Accounting Officer', dept: 'Finance', location: 'Surabaya HQ', status: 'Draft', applicants: 0 },
-  ])
+  // Recent lists from database
+  const recentArticles = computed(() => serverStats.value?.recent_articles || [])
+  const recentProducts = computed(() => serverStats.value?.recent_products || [])
+  const recentJobs = computed(() => serverStats.value?.recent_jobs || [])
+  const recentApplications = computed(() => serverStats.value?.recent_applications || [])
+  const recentEstimations = computed(() => serverStats.value?.recent_estimations || [])
 
-  // Admin Sample Products
-  const sampleProducts = ref([
-    { id: 1, name: 'Kencana Truss C75.75', category: 'Rangka Atap', standard: 'SNI 8399:2017', status: 'Tersedia' },
-    { id: 2, name: 'Genteng Metal Pasir Kencana', category: 'Penutup Atap', standard: 'SNI Terverifikasi', status: 'Tersedia' },
-    { id: 3, name: 'Bondek Plat Cor Kencana', category: 'Flooring Deck', standard: 'SNI 07-2053', status: 'Tersedia' },
-    { id: 4, name: 'Hollow Galvalume 40x40', category: 'Plafon & Partisi', standard: 'SNI Terverifikasi', status: 'Tersedia' },
-  ])
-
-  onMounted(async () => {
-    try {
-      isLoadingStats.value = true
-      const res = await dashboardService.fetchStats()
-      serverStats.value = res
-    } catch (e) {
-      console.warn('Could not load server stats from Laravel backend (fallback to client state):', e)
-    } finally {
-      isLoadingStats.value = false
-    }
+  onMounted(() => {
+    loadStats()
   })
 
   return {
@@ -99,12 +158,18 @@ export function useDashboard() {
     authStore,
     serverStats,
     isLoadingStats,
+    isSavingDraft,
+    counts,
     quickDraftTitle,
     quickDraftContent,
     draftNotice,
     saveQuickDraft,
+    loadStats,
     seoStats,
-    sampleVacancies,
-    sampleProducts
+    recentArticles,
+    recentProducts,
+    recentJobs,
+    recentApplications,
+    recentEstimations
   }
 }

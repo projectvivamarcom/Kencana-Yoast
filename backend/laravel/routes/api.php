@@ -143,6 +143,8 @@ Route::prefix('v1')->group(function () {
         // Dashboard (requires dashboard.view)
         Route::get('/dashboard/stats', [DashboardController::class, 'stats'])
             ->middleware('permission:dashboard.view');
+        Route::post('/dashboard/quick-draft', [DashboardController::class, 'quickDraft'])
+            ->middleware('permission:articles.create');
 
         // Products Endpoints
         Route::get('/products', [VerificationController::class, 'getProducts'])

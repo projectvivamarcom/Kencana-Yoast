@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Plus, Package, Briefcase } from 'lucide-vue-next'
+import { Plus, Package, Briefcase, Sparkles } from 'lucide-vue-next'
 import type { User } from '../../../types/auth'
 
 defineProps<{
@@ -13,58 +13,67 @@ defineProps<{
 </script>
 
 <template>
-  <div class="bg-gradient-to-r from-gray-900 via-[#171b22] to-gray-900 text-white rounded-xl p-5 border border-gray-800 shadow-md">
-    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+  <div class="relative bg-white border border-slate-200/80 rounded-2xl p-6 shadow-xs overflow-hidden">
+    <!-- Subtle architectural brand accent line on the left or top -->
+    <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#E30613] via-[#ff4d58] to-slate-200"></div>
+
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-5">
       <div>
-        <div class="flex items-center space-x-2 mb-1">
-          <span class="text-xs font-bold px-2 py-0.5 rounded bg-blue-500/20 text-blue-400 border border-blue-500/30">
-            {{ user?.role_label }}
+        <div class="flex items-center space-x-2.5 mb-1.5">
+          <span class="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-red-50 text-[#E30613] border border-red-100">
+            <Sparkles class="w-3 h-3" />
+            {{ user?.role_label || 'Administrator' }}
           </span>
-          <span class="text-xs text-gray-400">&bull; {{ user?.email }}</span>
+          <span class="text-xs text-slate-400">&bull;</span>
+          <span class="text-xs text-slate-500 font-medium">{{ user?.email }}</span>
         </div>
-        <h2 class="text-lg font-bold text-white">Selamat Datang, {{ user?.name }}!</h2>
-        <p class="text-xs text-gray-300 mt-1 max-w-2xl leading-relaxed">
+
+        <h2 class="text-xl font-bold text-slate-900 tracking-tight">
+          Selamat Datang, {{ user?.name }}! 👋
+        </h2>
+
+        <p class="text-xs sm:text-sm text-slate-600 mt-1.5 max-w-2xl leading-relaxed">
           <template v-if="isSuperAdmin">
-            Anda memiliki hak akses penuh ke seluruh modul sistem (Katalog Produk, Artikel Edukasi, Lowongan Karir, Kencana SEO Engine, Media, dan Pengaturan Sistem).
+            Anda memiliki hak akses penuh ke seluruh modul sistem (Katalog Produk SNI, Artikel Edukasi, Lowongan Karir, Kencana SEO Engine, Media, dan Pengaturan Sistem).
           </template>
           <template v-else-if="isAdmin">
-            Anda mengelola modul Homepage, Katalog Produk SNI, Depo Cabang, FAQ, Brosur Katalog, dan Media. (Akses Artikel &amp; Karir dibatasi).
+            Anda mengelola modul Homepage, Katalog Produk SNI, Depo Cabang, FAQ, Brosur Katalog, dan Media.
           </template>
           <template v-else-if="isContentWriter">
-            Anda mengelola modul Artikel Edukasi &amp; Analisis Kencana SEO Engine. (Akses modul lain dibatasi).
+            Anda mengelola modul Artikel Edukasi &amp; Analisis Kencana SEO Engine.
           </template>
           <template v-else-if="isHR">
-            Anda mengelola modul Lowongan Karir &amp; Perekrutan Tenaga Kerja Kencana. (Akses modul lain dibatasi).
+            Anda mengelola modul Lowongan Karir &amp; Perekrutan Tenaga Kerja Kencana.
           </template>
         </p>
       </div>
 
       <!-- Role Action Button -->
-      <div class="shrink-0 flex items-center space-x-2">
+      <div class="shrink-0 flex items-center space-x-2.5">
         <router-link
           v-if="hasPermission('articles.create')"
           to="/posts/new"
-          class="px-3.5 py-2 bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold rounded-lg shadow transition-colors flex items-center space-x-1.5"
+          class="px-4 py-2.5 bg-[#E30613] hover:bg-[#C90510] text-white text-xs font-semibold rounded-xl shadow-xs shadow-red-500/20 transition-all flex items-center space-x-2 hover:scale-[1.02]"
         >
-          <Plus class="w-3.5 h-3.5" />
+          <Plus class="w-4 h-4" />
           <span>Tulis Artikel Baru</span>
         </router-link>
 
         <router-link
           v-if="hasPermission('products.view') && !hasPermission('articles.create')"
           to="/products"
-          class="px-3.5 py-2 bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold rounded-lg shadow transition-colors flex items-center space-x-1.5"
+          class="px-4 py-2.5 bg-[#E30613] hover:bg-[#C90510] text-white text-xs font-semibold rounded-xl shadow-xs shadow-red-500/20 transition-all flex items-center space-x-2 hover:scale-[1.02]"
         >
-          <Package class="w-3.5 h-3.5" />
+          <Package class="w-4 h-4" />
           <span>Lihat Produk SNI</span>
         </router-link>
 
         <router-link
           v-if="isHR"
           to="/careers"
-          class="px-3.5 py-2 bg-amber-600 hover:bg-amber-500 text-white text-xs font-semibold rounded-lg shadow transition-colors flex items-center space-x-1.5"
+          class="px-4 py-2.5 bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold rounded-xl shadow-xs transition-all flex items-center space-x-2 hover:scale-[1.02]"
         >
-          <Briefcase class="w-3.5 h-3.5" />
+          <Briefcase class="w-4 h-4" />
           <span>Kelola Lowongan Karir</span>
         </router-link>
       </div>
