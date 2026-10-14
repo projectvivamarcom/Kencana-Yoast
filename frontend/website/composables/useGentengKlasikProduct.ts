@@ -45,14 +45,30 @@ export const useGentengKlasikProduct = () => {
     { label: 'Ketebalan', value: '0.25 - 0.40 mm' },
   ]
 
-  // Parameter specifications table
+  // Parameter specifications
   const specDetails: RoofingSpecDetail[] = [
-    { label: 'Nama Produk', value: 'Genteng Klasik' },
-    { label: 'Lebar Efektif', value: '800 mm' },
-    { label: 'Tinggi Gelombang', value: '25 mm' },
-    { label: 'Ukuran 1 Susun', value: '385 x 800 mm' },
-    { label: 'Ukuran 2 Susun', value: '770 x 800 mm' },
-    { label: 'Ketebalan', value: '0.25 - 0.40 mm' },
+    {
+      label: 'Material',
+      value: 'Zinium® G300',
+      sublabel: 'Tegangan leleh minimum 5500 kg/cm2'
+    },
+    {
+      label: 'SNI Material',
+      value: '4096:2017'
+    },
+    {
+      label: 'Jumlah Daun',
+      value: '2 Daun',
+      sublabel: '*sesuai pemesanan'
+    },
+    {
+      label: 'Sudut Kemiringan',
+      value: '5° Maksimal 60°'
+    },
+    {
+      label: 'Lapisan pelindung',
+      value: 'Zinc – Aluminium'
+    }
   ]
 
   // Showcase Cards

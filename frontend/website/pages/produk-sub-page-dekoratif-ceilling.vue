@@ -24,6 +24,7 @@ const {
   showcaseItems,
   keyMetrics,
   specDetails,
+  materialDescription,
   features,
   accessories,
   isTechnicalDrawingOpen,
@@ -107,6 +108,7 @@ useHead({
         <ProductSpecifications
           :metrics="keyMetrics"
           :spec-details="specDetails"
+          :description="materialDescription"
           :swatches="productData.colorSwatches"
         />
 

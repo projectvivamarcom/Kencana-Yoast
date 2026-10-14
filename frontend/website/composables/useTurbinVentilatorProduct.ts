@@ -35,8 +35,30 @@ export const useTurbinVentilatorProduct = () => {
     { id: 'Instalasi', label: 'Instalasi' }
   ]
 
-  // Natural Aluminum & Silver finish only (Netral Zinium)
-  const colorSwatches: ColorSwatchItem[] = getZiniumColorSwatches().filter(s => s.id === 'netral-zinium')
+  // Natural Aluminum & Silver finish, Charcoal, White matching live mockup
+  const colorSwatches: ColorSwatchItem[] = [
+    {
+      id: 'netral-zinium',
+      name: 'Netral',
+      bgPattern: '/assets/roofing-walling/atap/swatch-clean-netral-zinium.png',
+      maskImage: '/assets/roofing-walling/atap/Mask-group-1-5-300x216.png',
+      description: 'Zinium Natural Spangle'
+    },
+    {
+      id: 'hitam-rumbai',
+      name: 'Hitam',
+      bgPattern: '/assets/roofing-walling/atap/swatch-clean-hitam-rumbai.png',
+      maskImage: '/assets/roofing-walling/atap/Mask-group-7-300x216.png',
+      description: 'Charcoal Black'
+    },
+    {
+      id: 'putih-doff',
+      name: 'Putih',
+      bgPattern: '/assets/roofing-walling/atap/swatch-clean-putih-doff.png',
+      maskImage: '/assets/roofing-walling/atap/Mask-group-1-5-300x216.png',
+      description: 'Solid White'
+    }
+  ]
 
   // Key metrics 4-column bar
   const keyMetrics: RoofingMetric[] = [
@@ -46,16 +68,21 @@ export const useTurbinVentilatorProduct = () => {
     { label: 'Pangkon Atas', value: 'Diameter 55 cm' },
   ]
 
-  // Parameter specifications table
+  // Parameter specifications (right side beside 3D viewer)
   const specDetails: RoofingSpecDetail[] = [
-    { label: 'Nama Produk', value: 'Turbin Ventilator' },
-    { label: 'Tinggi Total', value: '80 cm' },
-    { label: 'Kincir Tinggi', value: '42 cm' },
-    { label: 'Kincir Diameter', value: '61.5 cm' },
-    { label: 'Kincir Ketebalan', value: '0.25 - 0.30 mm' },
-    { label: 'Pangkon Atas Diameter', value: '55 cm' },
-    { label: 'Pangkon Bawah Dimensi', value: 'Panjang 74 cm x Lebar 64 cm x Tinggi 43 cm' },
-    { label: 'Pangkon Ketebalan', value: '0.40 - 0.45 mm' },
+    {
+      label: 'Material',
+      value: 'Zinium® G550',
+      sublabel: 'Tegangan leleh minimum 5500 kg/cm2'
+    },
+    {
+      label: 'SNI Material',
+      value: '4096:2017'
+    },
+    {
+      label: 'Lapisan pelindung',
+      value: 'Zinc – Aluminium'
+    }
   ]
 
   // Showcase Cards

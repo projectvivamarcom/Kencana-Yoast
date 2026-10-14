@@ -191,17 +191,19 @@ const resetCamera = () => {
       </div>
 
       <!-- RIGHT COLUMN: Real Typography Specifications & Color Selector -->
-      <div class="flex flex-col justify-center space-y-4 sm:space-y-5">
-        <!-- Parameter Specifications (Text Code) -->
-        <div v-if="materialSpecs && materialSpecs.length" class="space-y-1.5 bg-slate-50/80 p-3.5 rounded-xl border border-slate-200/70">
+      <div class="flex flex-col justify-center space-y-5 sm:space-y-6">
+        <!-- Parameter Specifications (Clean Typography) -->
+        <div v-if="materialSpecs && materialSpecs.length" class="space-y-4 sm:space-y-5">
           <div
-            v-for="(item, idx) in materialSpecs"
+            v-for="item in materialSpecs"
             :key="item.label"
-            class="flex items-center justify-between text-xs sm:text-sm"
-            :class="idx > 0 ? 'pt-1.5 border-t border-slate-200/60' : ''"
           >
-            <span class="text-slate-500 font-medium">{{ item.label }}:</span>
-            <span class="font-bold text-slate-800">{{ item.value }}</span>
+            <div class="text-sm sm:text-base font-normal text-slate-700 mb-0.5">
+              {{ item.label }}
+            </div>
+            <div class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight leading-snug">
+              {{ item.value }}
+            </div>
           </div>
         </div>
 

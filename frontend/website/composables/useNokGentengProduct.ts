@@ -45,13 +45,24 @@ export const useNokGentengProduct = () => {
     { label: 'Ketebalan', value: '0.25 - 0.40 mm' },
   ]
 
-  // Parameter specifications table
+  // Parameter specifications (right side beside 3D viewer)
   const specDetails: RoofingSpecDetail[] = [
-    { label: 'Nama Produk', value: 'Nok Genteng' },
-    { label: 'Lebar Profil', value: '230 mm' },
-    { label: 'Tinggi Profil', value: '30 mm' },
-    { label: 'Panjang', value: '3 m' },
-    { label: 'Ketebalan', value: '0.25 - 0.40 mm' },
+    {
+      label: 'Material',
+      value: 'Zinium® G550',
+      entries: [
+        { value: 'Zinium® G550', sublabel: 'Tegangan leleh minimum 5500 kg/cm2' },
+        { value: 'Zinium® G300', sublabel: 'untuk produk Nok berwarna' }
+      ]
+    },
+    {
+      label: 'SNI Material',
+      value: '4096:2017'
+    },
+    {
+      label: 'Lapisan pelindung',
+      value: 'Zinc – Aluminium'
+    }
   ]
 
   // Showcase Cards

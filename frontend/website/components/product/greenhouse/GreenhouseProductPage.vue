@@ -122,6 +122,7 @@ useHead({
           :material-specs="materialSpecs"
           :model3d-url="productData.model3dUrl"
           :swatches="colorSwatches"
+          :clean-typography="true"
         />
 
         <!-- Fitur & Keunggulan: 5 Cards with Modern Lucide Icons -->

@@ -11,21 +11,34 @@ interface MetricItem {
   value: string
 }
 
-interface SpecItem {
-  label: string
+interface SpecEntry {
   value: string
-  highlight?: boolean
+  sublabel?: string
 }
 
-const props = defineProps<{
-  materialName?: string
-  materialSub?: string
-  sni?: string
-  specDetails: SpecItem[]
-  model3dUrl: string
-  swatches: ColorSwatchItem[]
-  metrics: MetricItem[]
-}>()
+interface SpecItem {
+  label: string
+  value?: string
+  sublabel?: string
+  highlight?: boolean
+  entries?: SpecEntry[]
+}
+
+const props = withDefaults(
+  defineProps<{
+    materialName?: string
+    materialSub?: string
+    sni?: string
+    cleanTypography?: boolean
+    specDetails: SpecItem[]
+    model3dUrl: string
+    swatches: ColorSwatchItem[]
+    metrics: MetricItem[]
+  }>(),
+  {
+    cleanTypography: false
+  }
+)
 
 const modelViewerRef = ref<any>(null)
 const isModelLoaded = ref(false)
@@ -33,9 +46,10 @@ const isModelLoaded = ref(false)
 // Select default swatch: prefer 'netral-zinium' or 'putih-doff', otherwise first available
 const defaultSwatch = computed<ColorSwatchItem>(() => {
   return (
-    props.swatches.find(s => s.id === 'netral-zinium') ||
-    props.swatches.find(s => s.id === 'putih-doff') ||
-    props.swatches[0]
+    props.swatches?.find(s => s.id === 'netral-zinium') ||
+    props.swatches?.find(s => s.id === 'putih-doff') ||
+    props.swatches?.[0] ||
+    ({ id: 'netral', name: 'Netral', bgPattern: '', maskImage: '', description: '' } as ColorSwatchItem)
   )
 })
 
@@ -339,45 +353,94 @@ const resetCamera = () => {
       </div>
 
       <!-- RIGHT COLUMN: Real Typography Specifications & Color Selector (Text Code) -->
-      <div class="flex flex-col justify-center space-y-4 sm:space-y-5">
-        <!-- 1. Material -->
-        <div v-if="materialName">
-          <span class="text-[11px] sm:text-xs font-semibold text-slate-500 uppercase tracking-wider block mb-0.5">
-            {{ t('roofing_shared.material') }}
-          </span>
-          <h2 class="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
-            {{ materialName }}
-          </h2>
-          <p v-if="materialSub" class="text-xs text-slate-500 font-medium">
-            {{ materialSub }}
-          </p>
-        </div>
-
-        <!-- 2. SNI Material -->
-        <div v-if="sni">
-          <span class="text-[11px] sm:text-xs font-semibold text-slate-500 uppercase tracking-wider block mb-0.5">
-            SNI Material
-          </span>
-          <div class="text-xl sm:text-2xl font-bold font-geist text-slate-900 tracking-tight">
-            {{ sni }}
-          </div>
-        </div>
-
-        <!-- 3. Parameter Specifications (Text Code, replacing images) -->
-        <div class="space-y-1.5 bg-slate-50/80 p-3.5 rounded-xl border border-slate-200/70">
+      <div class="flex flex-col justify-center space-y-5 sm:space-y-6">
+        <!-- Clean Typography Mode matching user reference -->
+        <div v-if="cleanTypography" class="space-y-4 sm:space-y-5">
           <div
             v-for="(item, idx) in specDetails"
-            :key="item.label"
-            class="flex items-center justify-between text-xs sm:text-sm"
-            :class="idx > 0 ? 'pt-1.5 border-t border-slate-200/60' : ''"
+            :key="idx"
           >
-            <span class="text-slate-500 font-medium">{{ item.label }}:</span>
-            <span class="font-bold text-slate-800">{{ item.value }}</span>
+            <div v-if="item.label" class="text-sm sm:text-base font-normal text-slate-700 mb-0.5">
+              {{ item.label }}
+            </div>
+
+            <!-- Multiple entries under same label (e.g. Nok: G550 + G300) -->
+            <div v-if="item.entries && item.entries.length" class="space-y-2 sm:space-y-2.5">
+              <div v-for="(entry, eIdx) in item.entries" :key="eIdx">
+                <div class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight leading-snug">
+                  {{ entry.value }}
+                </div>
+                <div v-if="entry.sublabel" class="text-xs text-slate-500 font-normal mt-0.5">
+                  {{ entry.sublabel }}
+                </div>
+              </div>
+            </div>
+
+            <!-- Single entry -->
+            <template v-else>
+              <div class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight leading-snug">
+                {{ item.value }}
+              </div>
+              <div v-if="item.sublabel" class="text-xs text-slate-500 font-normal mt-0.5">
+                {{ item.sublabel }}
+              </div>
+            </template>
           </div>
         </div>
+
+        <!-- Classic Boxed Mode (for backward compatibility) -->
+        <template v-else>
+          <!-- 1. Material -->
+          <div v-if="materialName">
+            <span class="text-[11px] sm:text-xs font-semibold text-slate-500 uppercase tracking-wider block mb-0.5">
+              {{ t('roofing_shared.material') }}
+            </span>
+            <h2 class="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
+              {{ materialName }}
+            </h2>
+            <p v-if="materialSub" class="text-xs text-slate-500 font-medium">
+              {{ materialSub }}
+            </p>
+          </div>
+
+          <!-- 2. SNI Material -->
+          <div v-if="sni">
+            <span class="text-[11px] sm:text-xs font-semibold text-slate-500 uppercase tracking-wider block mb-0.5">
+              SNI Material
+            </span>
+            <div class="text-xl sm:text-2xl font-bold font-geist text-slate-900 tracking-tight">
+              {{ sni }}
+            </div>
+          </div>
+
+          <!-- 3. Parameter Specifications (Text Code, replacing images) -->
+          <div class="space-y-1.5 bg-slate-50/80 p-3.5 rounded-xl border border-slate-200/70">
+            <div
+              v-for="(item, idx) in specDetails"
+              :key="idx"
+              class="flex items-center justify-between text-xs sm:text-sm"
+              :class="idx > 0 ? 'pt-1.5 border-t border-slate-200/60' : ''"
+            >
+              <span class="text-slate-500 font-medium">{{ item.label }}:</span>
+              <span class="font-bold text-slate-800">
+                <template v-if="item.entries">
+                  {{ item.entries.map(e => e.value).join(', ') }}
+                </template>
+                <template v-else>
+                  {{ item.value }}
+                </template>
+              </span>
+            </div>
+          </div>
+        </template>
 
         <!-- 4. Interactive Color Swatches Row -->
         <div v-if="swatches && swatches.length > 0" class="pt-1">
+          <!-- In clean typography mode, display active color name as clean headline above the pill -->
+          <div v-if="cleanTypography" class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight leading-snug mb-2">
+            {{ activeSwatch.name }}
+          </div>
+
           <div class="flex items-center gap-2.5 sm:gap-3 flex-wrap">
             <span class="text-xs font-bold text-slate-700 shrink-0">
               {{ t('roofing_shared.color') }}
@@ -432,9 +495,9 @@ const resetCamera = () => {
           <!-- Color Footnote -->
           <div class="flex items-center justify-between mt-2 max-w-sm">
             <span class="text-[11px] text-slate-400 italic font-medium">
-              {{ swatches.length > 1 ? t('roofing_shared.colors_on_order') : '*Warna standar netral' }}
+              {{ cleanTypography ? '*Warna sesuai pemesanan' : (swatches.length > 1 ? t('roofing_shared.colors_on_order') : '*Warna standar netral') }}
             </span>
-            <span class="text-[11px] font-semibold text-slate-600 truncate max-w-[180px]">
+            <span v-if="!cleanTypography" class="text-[11px] font-semibold text-slate-600 truncate max-w-[180px]">
               {{ activeSwatch.name }}
             </span>
           </div>

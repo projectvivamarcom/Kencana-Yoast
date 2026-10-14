@@ -109,6 +109,7 @@ useHead({
         <RoofingSpecifications
           :metrics="keyMetrics"
           :spec-details="specDetails"
+          :clean-typography="true"
           :model3d-url="productData.model3dUrl"
           :swatches="colorSwatches"
         />

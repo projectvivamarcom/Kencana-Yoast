@@ -6,7 +6,7 @@ defineProps<{
 </script>
 
 <template>
-  <section class="w-full bg-white pt-4 sm:pt-6 pb-4 sm:pb-6">
+  <section class="w-full bg-white pt-6 sm:pt-8 pb-6 sm:pb-8">
     <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-12">
       <div class="relative w-full rounded-2xl sm:rounded-3xl overflow-hidden shadow-sm bg-slate-100 flex items-center justify-center">
         <img

@@ -127,8 +127,9 @@ useHead({
           :metrics="keyMetrics"
           :swatches="colorSwatches"
           :initial-model-id="selectedModelId"
-          :material-title="isEn ? 'Zinium Steel G550' : 'Baja Zinium G550'"
-          :characteristics="isEn ? 'Lightweight steel bathroom doors: highly waterproof, anti-corrosion, termite-proof & warp-resistant for wet areas.' : 'Pintu baja ringan area basah: tahan air & kelembapan tinggi, anti karat, bebas rayap, tidak memuai & higienis seumur hidup.'"
+          :material-title="'Zinium® G550'"
+          :sni-title="'4096:2017'"
+          :protective-coating="'Zinc – Aluminium'"
           @select-model="selectModel"
           @open-technical-drawing="openTechnicalDrawing"
         />

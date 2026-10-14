@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, computed, reactive, watch, onMounted } from 'vue'
+import { ref, computed, onMounted, onUnmounted, reactive, watch } from 'vue'
 import type { JobOpening } from '~/types'
 import { 
   Briefcase, 
@@ -138,45 +138,6 @@ const goToPage = (page: number) => {
 watch([searchQuery, selectedLocation, selectedDepartment], () => {
   currentPage.value = 1
 })
-
-// Counting Animation for Quick Corporate Stats
-const statsSectionRef = ref<HTMLElement | null>(null)
-const countYears = ref(0)
-const countBranches = ref(0)
-const countSni = ref(0)
-const countEmployees = ref(0)
-const hasAnimated = ref(false)
-
-const runCounterAnimation = () => {
-  if (hasAnimated.value) return
-  hasAnimated.value = true
-
-  const duration = 1800 // 1.8 seconds animation
-  const start = performance.now()
-
-  const step = (now: number) => {
-    const elapsed = now - start
-    const progress = Math.min(elapsed / duration, 1)
-    // ease-out expo curve for smooth, premium counting feel
-    const ease = progress === 1 ? 1 : 1 - Math.pow(2, -10 * progress)
-
-    countYears.value = Math.round(ease * 30)
-    countBranches.value = Math.round(ease * 65)
-    countSni.value = Math.round(ease * 100)
-    countEmployees.value = Math.round(ease * 1000)
-
-    if (progress < 1) {
-      requestAnimationFrame(step)
-    } else {
-      countYears.value = 30
-      countBranches.value = 65
-      countSni.value = 100
-      countEmployees.value = 1000
-    }
-  }
-
-  requestAnimationFrame(step)
-}
 
 // Alternating Central Timeline Data (Faithful to Kencana career pipeline with professional enhancements)
 const recruitmentTimeline = computed(() => [
@@ -330,21 +291,6 @@ const toggleTip = (stepNum: number) => {
 
 onMounted(() => {
   fetchLiveJobs()
-  if (process.client) {
-    if ('IntersectionObserver' in window && statsSectionRef.value) {
-      const observer = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            runCounterAnimation()
-            observer.disconnect()
-          }
-        })
-      }, { threshold: 0.15 })
-      observer.observe(statsSectionRef.value)
-    } else {
-      runCounterAnimation()
-    }
-  }
 })
 
 // SEO Configurations (Internal Routes)
@@ -365,113 +311,173 @@ useSeoMeta({
   ogUrl: '/karir',
   ogImage: '/assets/img/Logo-Kencana-Ahlinya-Baja-Ringan.webp'
 })
+const heroFan = ref<HTMLElement | null>(null)
+let fanTimer: ReturnType<typeof setTimeout> | null = null
+let fanRaf = 0
+
+onMounted(() => {
+  const el = heroFan.value
+  if (!el) return
+
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  if (reduce) {
+    el.style.clipPath = 'none'
+    return
+  }
+
+  const DELAY = 200       // ms sebelum mulai
+  const DURATION = 1800   // ms lama kipas terbuka
+  const MAX_ANGLE = 92    // derajat ke kiri & kanan dari arah lurus ke atas
+  const STEPS = 40        // makin banyak makin halus lengkungannya
+
+  const ease = (t: number) =>
+    t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2
+
+  const draw = (deg: number) => {
+    const w = el.offsetWidth
+    const h = el.offsetHeight
+    const R = Math.hypot(w, h) * 1.2
+    const cx = w / 2
+    const pts = [`${cx}px ${h}px`] // titik putar: bawah tengah
+    for (let i = 0; i <= STEPS; i++) {
+      const a = ((-deg + (2 * deg * i) / STEPS) * Math.PI) / 180
+      pts.push(`${cx + R * Math.sin(a)}px ${h - R * Math.cos(a)}px`)
+    }
+    el.style.clipPath = `polygon(${pts.join(',')})`
+  }
+
+  draw(0)
+  fanTimer = setTimeout(() => {
+    const start = performance.now()
+    const tick = (now: number) => {
+      const p = Math.min((now - start) / DURATION, 1)
+      if (p < 1) {
+        draw(MAX_ANGLE * ease(p))
+        fanRaf = requestAnimationFrame(tick)
+      } else {
+        el.style.clipPath = 'none'
+      }
+    }
+    fanRaf = requestAnimationFrame(tick)
+  }, DELAY)
+})
+
+onUnmounted(() => {
+  if (fanTimer) clearTimeout(fanTimer)
+  if (fanRaf) cancelAnimationFrame(fanRaf)
+})
 </script>
+<style scoped>
+/* ===== KIPAS TERBUKA: kondisi awal tertutup (titik bawah tengah), dianimasikan lewat JS ===== */
+.hero-fan {
+  clip-path: polygon(50% 100%, 50% 100%, 50% 100%);
+}
+
+/* garis-garis lipatan kipas, memudar setelah terbuka */
+.hero-fan-ribs {
+  background: repeating-conic-gradient(
+    from -90deg at 50% 100%,
+    rgba(0, 0, 0, 0.28) 0deg 1deg,
+    rgba(255, 255, 255, 0.08) 1deg 8deg
+  );
+  animation: ribs-fade 1.8s ease-out 0.2s both;
+}
+
+@keyframes ribs-fade {
+  0%   { opacity: 1; }
+  70%  { opacity: 0.6; }
+  100% { opacity: 0; }
+}
+
+/* konten muncul setelah kipas hampir terbuka */
+.hero-text {
+  opacity: 0;
+  transform: translateY(24px);
+  animation: hero-text-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) 1.1s forwards;
+}
+
+@keyframes hero-text-in {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-fan { clip-path: none; }
+  .hero-fan-ribs { animation: none; opacity: 0; }
+  .hero-text { animation: none; opacity: 1; transform: none; }
+}
+</style>
 
 <template>
   <div class="min-h-dvh overflow-x-clip bg-slate-50 font-sans text-slate-800 antialiased selection:bg-red-500 selection:text-white">
-    <!-- 1. HERO BANNER SECTION (Corporate Profile Polish) -->
-    <section class="relative w-full h-[100dvh] min-h-[580px] bg-neutral-900 overflow-hidden group/hero animate-hero-down flex flex-col justify-center">
-      <!-- High-res Corporate Graphic Background -->
-      <img 
-        src="/assets/img/karir-hero-bg.png" 
-        alt="Kencana Karir Hero" 
-        class="absolute inset-0 w-full h-full object-cover object-center pointer-events-none select-none transition-transform duration-700 ease-out"
-      />
-      <!-- Figma Standard Overlay #00000066 -->
-      <div class="absolute inset-0 bg-[#00000066]" aria-hidden="true"></div>
+<!-- 1. HERO BANNER SECTION -->
+<section class="relative w-full h-[100dvh] min-h-[580px] bg-slate-50 overflow-hidden group/hero">
 
-      <!-- Hero Content Container -->
-      <div class="relative z-10 max-w-[1280px] w-full mx-auto px-5 sm:px-10 lg:px-16 pt-20 pb-12 sm:pt-22 sm:pb-14 animate-hero-content-down">
-        <div class="max-w-3xl space-y-3.5 sm:space-y-4">
-          <!-- Corporate Badge -->
-          <div class="inline-flex items-center space-x-2.5 px-3.5 sm:px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-[10px] sm:text-xs font-semibold tracking-wider text-red-300 uppercase shadow-inner">
-            <span class="w-2 h-2 rounded-full bg-red-500 animate-pulse shrink-0"></span>
-            <span class="sm:hidden">{{ isEn ? 'KENCANA Career Portal' : 'Portal Karir KENCANA' }}</span>
-            <span class="hidden sm:inline">{{ isEn ? 'Career & Talent Portal — PT Kencana Maju Bersama' : 'Portal Karir & Talenta — PT Kencana Maju Bersama' }}</span>
-          </div>
+  <!-- Wrapper kipas -->
+  <div ref="heroFan" class="hero-fan absolute inset-0 bg-neutral-900 flex flex-col justify-center">
+    <img
+      src="/assets/img/karir-hero-bg.png"
+      alt="Kencana Karir Hero"
+      class="absolute inset-0 w-full h-full object-cover object-center pointer-events-none select-none"
+      loading="eager"
+    />
+    <!-- Figma Standard Overlay #00000066 -->
+    <div class="absolute inset-0 bg-[#00000066]" aria-hidden="true"></div>
 
-          <!-- Main Corporate Headline -->
-          <div class="space-y-2">
-            <h1 class="text-[24px] sm:text-4xl lg:text-[44px] font-normal text-white tracking-normal leading-[1.25]">
-              {{ isEn ? 'Building a Bright Future Together with' : 'Membangun Masa Depan Gemilang Bersama' }} <span class="font-normal text-white">KENCANA</span>
-            </h1>
-            <p class="text-sm sm:text-base lg:text-lg font-light text-slate-200 leading-relaxed">
-              {{ isEn ? 'Grow and excel with the pioneer of national standard lightweight steel industry in Indonesia.' : 'Tumbuh dan berkarya bersama pelopor industri baja ringan berstandar nasional di Indonesia.' }}
-            </p>
-          </div>
+    <!-- Garis lipatan kipas -->
+    <div class="hero-fan-ribs absolute inset-0 pointer-events-none" aria-hidden="true"></div>
 
-          <!-- Narrative Paragraph -->
-          <p class="text-xs sm:text-sm text-slate-300 max-w-2xl leading-relaxed">
-            {{ isEn ? 'Join thousands of people of integrity across more than 65 branches throughout the archipelago. We provide a challenging, dynamic professional work ecosystem that supports your career growth.' : 'Bergabunglah dengan ribuan insan berintegritas di lebih dari 65 kantor cabang di seluruh nusantara. Kami menyediakan ekosistem kerja profesional yang menantang, dinamis, dan mendukung pertumbuhan karir Anda.' }}
+    <!-- Hero Content Container -->
+    <div class="relative z-10 max-w-[1280px] w-full mx-auto px-5 sm:px-10 lg:px-16 pt-20 pb-12 sm:pt-22 sm:pb-14">
+      <div class="hero-text max-w-3xl space-y-3.5 sm:space-y-4">
+        <!-- Corporate Badge -->
+        <div class="inline-flex items-center space-x-2.5 px-3.5 sm:px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-[10px] sm:text-xs font-semibold tracking-wider text-red-300 uppercase shadow-inner">
+          <span class="w-2 h-2 rounded-full bg-red-500 animate-pulse shrink-0"></span>
+          <span class="sm:hidden">{{ isEn ? 'KENCANA Career Portal' : 'Portal Karir KENCANA' }}</span>
+          <span class="hidden sm:inline">{{ isEn ? 'Career & Talent Portal — PT Kencana Maju Bersama' : 'Portal Karir & Talenta — PT Kencana Maju Bersama' }}</span>
+        </div>
+
+        <!-- Main Corporate Headline -->
+        <div class="space-y-2">
+          <h1 class="text-[24px] sm:text-4xl lg:text-[44px] font-normal text-white tracking-normal leading-[1.25]">
+            {{ isEn ? 'Building a Bright Future Together with' : 'Membangun Masa Depan Gemilang Bersama' }} <span class="font-normal text-white">KENCANA</span>
+          </h1>
+          <p class="text-sm sm:text-base lg:text-lg font-light text-slate-200 leading-relaxed">
+            {{ isEn ? 'Grow and excel with the pioneer of national standard lightweight steel industry in Indonesia.' : 'Tumbuh dan berkarya bersama pelopor industri baja ringan berstandar nasional di Indonesia.' }}
           </p>
+        </div>
 
-          <!-- Call to Action Buttons -->
-          <div class="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-3 sm:gap-4 pt-1 sm:pt-2">
-            <a 
-              href="#posisi-terbuka"
-              class="inline-flex w-full sm:w-auto items-center justify-center space-x-2 px-6 py-2.5 sm:py-3 rounded-xl font-bold text-xs sm:text-sm text-white shadow-xl hover:shadow-red-600/30 transition-all duration-300 hover:scale-[1.02]"
-              style="background: linear-gradient(135deg, #FF2E2E 0%, #C60505 100%);"
-            >
-              <span>{{ isEn ? 'View Open Positions' : 'Lihat Lowongan Terbuka' }}</span>
-              <ArrowRight class="w-4 h-4" />
-            </a>
+        <!-- Narrative Paragraph -->
+        <p class="text-xs sm:text-sm text-slate-300 max-w-2xl leading-relaxed">
+          {{ isEn ? 'Join thousands of people of integrity across more than 65 branches throughout the archipelago. We provide a challenging, dynamic professional work ecosystem that supports your career growth.' : 'Bergabunglah dengan ribuan insan berintegritas di lebih dari 65 kantor cabang di seluruh nusantara. Kami menyediakan ekosistem kerja profesional yang menantang, dinamis, dan mendukung pertumbuhan karir Anda.' }}
+        </p>
 
-            <a 
-              href="#alur-rekrutmen"
-              class="inline-flex w-full sm:w-auto items-center justify-center space-x-2 px-5 py-2.5 sm:py-3 rounded-xl font-semibold text-xs sm:text-sm text-white/90 bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/20 transition-all duration-300 hover:text-white"
-            >
-              <span>{{ isEn ? 'Recruitment Process' : 'Lihat Alur Rekrutmen' }}</span>
-            </a>
-          </div>
+        <!-- Call to Action Buttons -->
+        <div class="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-3 sm:gap-4 pt-1 sm:pt-2">
+          <a
+            href="#posisi-terbuka"
+            class="inline-flex w-full sm:w-auto items-center justify-center space-x-2 px-6 py-2.5 sm:py-3 rounded-xl font-bold text-xs sm:text-sm text-white shadow-xl hover:shadow-red-600/30 transition-all duration-300 hover:scale-[1.02]"
+            style="background: linear-gradient(135deg, #FF2E2E 0%, #C60505 100%);"
+          >
+            <span>{{ isEn ? 'View Open Positions' : 'Lihat Lowongan Terbuka' }}</span>
+            <ArrowRight class="w-4 h-4" />
+          </a>
+
+          <a
+            href="#alur-rekrutmen"
+            class="inline-flex w-full sm:w-auto items-center justify-center space-x-2 px-5 py-2.5 sm:py-3 rounded-xl font-semibold text-xs sm:text-sm text-white/90 bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/20 transition-all duration-300 hover:text-white"
+          >
+            <span>{{ isEn ? 'Recruitment Process' : 'Lihat Alur Rekrutmen' }}</span>
+          </a>
         </div>
       </div>
-    </section>
-
-    <!-- 2. QUICK CORPORATE STATS STRIP (With Animated Counters) -->
-    <section id="karir-content" ref="statsSectionRef" class="relative z-20 pt-8 sm:pt-12 max-w-[1246px] mx-auto px-4 sm:px-8 lg:px-10">
-      <div class="bg-white rounded-2xl shadow-xl border border-slate-200/80 p-5 sm:p-8 grid grid-cols-2 md:grid-cols-4 gap-x-4 gap-y-6 sm:gap-8">
-        <!-- Stat 1: Tahun Pengalaman -->
-        <div class="flex flex-col items-center text-center px-1 sm:px-3">
-          <div class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight flex items-baseline">
-            <span>{{ countYears }}</span><span class="text-red-600">+</span>
-          </div>
-          <p class="text-xs sm:text-sm font-bold text-slate-700 mt-1">{{ isEn ? 'Years of Experience' : 'Tahun Pengalaman' }}</p>
-          <p class="text-[11px] sm:text-xs text-slate-400 mt-0.5">{{ isEn ? 'Dedicated to Nation Building' : 'Dedikasi Membangun Negeri' }}</p>
-        </div>
-
-        <!-- Stat 2: Titik Cabang Distribusi -->
-        <div class="flex flex-col items-center text-center px-1 sm:px-3 md:border-l md:border-slate-100">
-          <div class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight flex items-baseline">
-            <span>{{ countBranches }}</span><span class="text-red-600">+</span>
-          </div>
-          <p class="text-xs sm:text-sm font-bold text-slate-700 mt-1">{{ isEn ? 'Distribution Branches' : 'Titik Cabang Distribusi' }}</p>
-          <p class="text-[11px] sm:text-xs text-slate-400 mt-0.5">{{ isEn ? 'Spread Across Indonesia' : 'Tersebar di Seluruh Indonesia' }}</p>
-        </div>
-
-        <!-- Stat 3: Standar SNI & AZ100 -->
-        <div class="flex flex-col items-center text-center px-1 sm:px-3 pt-5 border-t border-slate-100 md:pt-0 md:border-t-0 md:border-l">
-          <div class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight flex items-baseline">
-            <span>{{ countSni }}</span><span class="text-red-600">%</span>
-          </div>
-          <p class="text-xs sm:text-sm font-bold text-slate-700 mt-1">{{ isEn ? 'SNI & AZ100 Standard' : 'Standar SNI & AZ100' }}</p>
-          <p class="text-[11px] sm:text-xs text-slate-400 mt-0.5">{{ isEn ? 'Tested & Certified Steel Quality' : 'Kualitas Baja Teruji & Bersertifikasi' }}</p>
-        </div>
-
-        <!-- Stat 4: Insan Kencana (1000++) -->
-        <div class="flex flex-col items-center text-center px-1 sm:px-3 pt-5 border-t border-slate-100 md:pt-0 md:border-t-0 md:border-l">
-          <div class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight flex items-baseline">
-            <span>{{ countEmployees }}</span><span class="text-red-600">++</span>
-          </div>
-          <p class="text-xs sm:text-sm font-bold text-slate-700 mt-1">{{ isEn ? 'Kencana People' : 'Insan Kencana' }}</p>
-          <p class="text-[11px] sm:text-xs text-slate-400 mt-0.5">{{ isEn ? 'Solid, Innovative, & High-Achieving' : 'Solid, Inovatif, & Berprestasi' }}</p>
-        </div>
-      </div>
-    </section>
+    </div>
+  </div>
+</section>
 
     <!-- MAIN CONTENT WRAPPER -->
-    <div class="max-w-[1280px] mx-auto px-5 sm:px-10 lg:px-16 py-12 sm:py-24 space-y-14 sm:space-y-28">
+    <div id="karir-content" class="max-w-[1280px] mx-auto px-5 sm:px-10 lg:px-16 py-12 sm:py-24 space-y-14 sm:space-y-28">
 
-      <!-- 3. SECTION: ALUR REKRUTMEN (Alternating Central Timeline) -->
+      <!-- 2. SECTION: ALUR REKRUTMEN (Alternating Central Timeline) -->
       <section id="alur-rekrutmen" class="space-y-10 sm:space-y-12 scroll-mt-24">
         <!-- Section Header -->
         <div class="text-center max-w-3xl mx-auto space-y-3">

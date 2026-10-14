@@ -12,13 +12,15 @@ const props = withDefaults(
     metrics: { label: string; value: string }[]
     materialTitle?: string
     sniTitle?: string
+    protectiveCoating?: string
     characteristics?: string
     swatches?: PintuColorSwatchItem[]
     initialModelId?: string
   }>(),
   {
-    materialTitle: 'Baja Zinium G550',
-    sniTitle: '4096:2007',
+    materialTitle: 'Zinium® G550',
+    sniTitle: '4096:2017',
+    protectiveCoating: 'Zinc – Aluminium',
     swatches: () => []
   }
 )
@@ -132,42 +134,41 @@ defineExpose({
       </div>
 
       <!-- RIGHT COLUMN: Real Typography Specifications & Dynamic Color Selector -->
-      <div class="flex flex-col justify-center space-y-4 sm:space-y-5">
-        <!-- 1. Bahan -->
+      <div class="flex flex-col justify-center space-y-5 sm:space-y-6">
+        <!-- 1. Material -->
         <div v-if="materialTitle">
-          <span class="text-[11px] sm:text-xs font-semibold text-slate-500 uppercase tracking-wider block mb-0.5">
-            {{ isEn ? 'Material' : 'Bahan Material' }}
-          </span>
-          <h2 class="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight flex items-center gap-2">
+          <div class="text-sm sm:text-base font-normal text-slate-700 mb-0.5">
+            {{ isEn ? 'Material' : 'Material' }}
+          </div>
+          <div class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight leading-snug">
             {{ materialTitle }}
-            <img
-              src="/assets/img/icon/certificate 1.png"
-              alt="Standar Mutu"
-              class="w-5 h-5 max-w-5 max-h-5 object-contain inline-block shrink-0"
-              loading="lazy"
-            />
-          </h2>
+          </div>
         </div>
 
-        <!-- 2. SNI Bahan -->
+        <!-- 2. SNI Material -->
         <div v-if="sniTitle">
-          <span class="text-[11px] sm:text-xs font-semibold text-slate-500 uppercase tracking-wider block mb-0.5">
-            {{ isEn ? 'SNI Quality Standard' : 'Standar Mutu SNI' }}
-          </span>
-          <div class="text-xl sm:text-2xl font-bold font-geist text-slate-900 tracking-tight">
+          <div class="text-sm sm:text-base font-normal text-slate-700 mb-0.5">
+            {{ isEn ? 'Material Standard' : 'SNI Material' }}
+          </div>
+          <div class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight leading-snug">
             {{ sniTitle }}
           </div>
         </div>
 
-        <!-- 3. Karakteristik / Keunggulan Teknis -->
-        <div>
-          <span class="text-[11px] sm:text-xs font-semibold text-slate-500 uppercase tracking-wider block mb-0.5">
-            {{ isEn ? 'Product Characteristics' : 'Karakteristik Produk' }}
-          </span>
-          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed max-w-md">
-            {{ characteristics || defaultCharacteristics }}
-          </p>
+        <!-- 3. Lapisan pelindung -->
+        <div v-if="protectiveCoating">
+          <div class="text-sm sm:text-base font-normal text-slate-700 mb-0.5">
+            {{ isEn ? 'Protective Coating' : 'Lapisan pelindung' }}
+          </div>
+          <div class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight leading-snug">
+            {{ protectiveCoating }}
+          </div>
         </div>
+
+        <!-- 4. Karakteristik / Keunggulan Teknis -->
+        <p v-if="characteristics" class="text-sm sm:text-base text-slate-700 leading-relaxed pt-1">
+          {{ characteristics }}
+        </p>
 
         <!-- 4. Interactive Color Swatches Row -->
         <div v-if="swatches && swatches.length > 0" class="pt-1">

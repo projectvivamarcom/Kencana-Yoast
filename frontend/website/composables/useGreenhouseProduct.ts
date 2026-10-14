@@ -11,6 +11,7 @@ export interface GreenhouseMetric {
 export interface GreenhouseMaterialSpec {
   label: string
   value: string
+  sublabel?: string
   description?: string
   tag?: string
 }
@@ -104,30 +105,28 @@ export function useGreenhouseProduct() {
   })
 
   const materialSpecs = computed<GreenhouseMaterialSpec[]>(() => {
-    const isEn = locale.value === 'en'
-    return [
-      { label: isEn ? 'Product Name' : 'Nama Produk', value: 'Spring Clip' },
-      { label: isEn ? 'Width' : 'Lebar', value: '30 mm' },
-      { label: isEn ? 'Height' : 'Tinggi', value: '11 mm' },
-      { label: isEn ? 'Length' : 'Panjang', value: isEn ? 'Custom' : 'Custom' },
-      { label: isEn ? 'Thickness' : 'Ketebalan', value: '0.35 - 0.50 mm' },
-    ]
-  })
-
-  const colorSwatches = computed<GreenhouseColorSwatch[]>(() => {
-    const isEn = locale.value === 'en'
     return [
       {
-        id: 'silver-zinium',
-        name: 'Silver Zinium',
-        code: 'SILVER-ZINIUM',
-        image: '/assets/roofing-walling/atap/swatch-clean-netral-zinium.png',
-        description: isEn
-          ? 'Characteristic Zinium spangle shine surface with anti-corrosion passivation layer'
-          : 'Permukaan kilau spangle khas Zinium dengan lapisan pasivasi anti karat'
+        label: 'Material',
+        value: 'Zinium® G300 / G550',
+        sublabel: 'Tegangan leleh minimum 5500 kg/cm2'
+      },
+      {
+        label: 'SNI Material',
+        value: '4096:2017'
+      },
+      {
+        label: 'Panjang Max',
+        value: 'Custom'
+      },
+      {
+        label: 'Lapisan pelindung',
+        value: 'Zinc – Aluminium'
       }
     ]
   })
+
+  const colorSwatches = computed<GreenhouseColorSwatch[]>(() => [])
 
   const introCards = computed<GreenhouseShowcaseItem[]>(() => {
     const isEn = locale.value === 'en'

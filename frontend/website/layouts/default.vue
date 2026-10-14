@@ -18,7 +18,6 @@ const overlayPages = [
   '/', 
   '/perusahaan', 
   '/about', 
-  '/produk',
   '/products', 
   '/proyek-kencana', 
   '/proyek', 
@@ -29,9 +28,6 @@ const overlayPages = [
   '/cabang',
   '/karir', 
   '/careers', 
-  '/kalkulator-baja-ringan-kencana',
-  '/kalkulator-kencana', 
-  '/kalkulator', 
   '/contact',
   '/produk-sub-page-dekoratif-louvre',
   '/products/dekoratif-louvre',
@@ -52,6 +48,7 @@ const overlayPages = [
 ]
 const isOverlayPage = computed(() => {
   const p = route.path
+  if (p === '/produk' || p === '/produk/') return false
   return (
     overlayPages.includes(p) ||
     p.startsWith('/berita/') ||

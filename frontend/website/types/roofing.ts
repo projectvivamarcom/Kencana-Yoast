@@ -4,10 +4,17 @@ export interface RoofingMetric {
   unit?: string
 }
 
+export interface RoofingSpecEntry {
+  value: string
+  sublabel?: string
+}
+
 export interface RoofingSpecDetail {
   label: string
-  value: string
+  value?: string
+  sublabel?: string
   highlight?: boolean
+  entries?: RoofingSpecEntry[]
 }
 
 export interface RoofingFeatureItem {

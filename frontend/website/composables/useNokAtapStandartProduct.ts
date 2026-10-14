@@ -45,13 +45,24 @@ export const useNokAtapStandartProduct = () => {
     { label: 'Ketebalan', value: '0.25 - 0.35 mm' },
   ]
 
-  // Parameter specifications table
+  // Parameter specifications (right side beside 3D viewer)
   const specDetails: RoofingSpecDetail[] = [
-    { label: 'Nama Produk', value: 'Nok Standar (Segitiga)' },
-    { label: 'Lebar Profil', value: '350 mm' },
-    { label: 'Tinggi Profil', value: '120 mm' },
-    { label: 'Panjang', value: '4 m' },
-    { label: 'Ketebalan', value: '0.25 - 0.35 mm' },
+    {
+      label: 'Material',
+      value: 'Zinium® G550',
+      entries: [
+        { value: 'Zinium® G550', sublabel: 'Tegangan leleh minimum 5500 kg/cm2' },
+        { value: 'Zinium® G300', sublabel: 'untuk produk Nok berwarna' }
+      ]
+    },
+    {
+      label: 'SNI Material',
+      value: '4096:2017'
+    },
+    {
+      label: 'Lapisan pelindung',
+      value: 'Zinc – Aluminium'
+    }
   ]
 
   // Showcase Cards

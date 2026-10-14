@@ -124,15 +124,22 @@ export const useLouvreProduct = () => {
     { label: isEn.value ? 'Width' : 'Lebar', value: '150 cm' },
     { label: isEn.value ? 'Height' : 'Tinggi', value: '250 cm' },
     { label: isEn.value ? 'Dimension' : 'Dimensi', value: 'Custom' },
-    { label: isEn.value ? 'Thickness' : 'Ketebalan', value: '0.35 - 0.50 mm' },
+    { label: isEn.value ? 'Thickness' : 'Ketebalan', value: '0.35 | 0.50 mm' },
   ])
 
   const materialSpecs = computed<LouvreMaterialSpec[]>(() => [
-    { label: isEn.value ? 'Product Name' : 'Nama Produk', value: 'Louvre' },
-    { label: isEn.value ? 'Width' : 'Lebar', value: '150 cm' },
-    { label: isEn.value ? 'Height' : 'Tinggi', value: '250 cm' },
-    { label: isEn.value ? 'Dimension' : 'Dimensi', value: 'Custom' },
-    { label: isEn.value ? 'Thickness' : 'Ketebalan', value: '0.35 - 0.50 mm' },
+    {
+      label: isEn.value ? 'Material' : 'Material',
+      value: 'Zinium® G550'
+    },
+    {
+      label: isEn.value ? 'Material Standard' : 'SNI Material',
+      value: '4096:2017'
+    },
+    {
+      label: isEn.value ? 'Protective Coating' : 'Lapisan pelindung',
+      value: 'Zinc – Aluminium'
+    }
   ])
 
   const colorSwatches = computed<LouvreColorSwatch[]>(() => [

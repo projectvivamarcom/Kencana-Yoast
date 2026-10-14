@@ -112,6 +112,7 @@ useHead({
           :spec-details="specDetails"
           :model3d-url="productData.model3dUrl"
           :swatches="colorSwatches"
+          :clean-typography="true"
         />
 
         <!-- Fitur & Keunggulan: Clean HTML Typography with Modern Lucide Icons -->

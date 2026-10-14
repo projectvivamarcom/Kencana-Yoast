@@ -36,7 +36,7 @@ export const useCnpBajaHitamProduct = () => {
     { id: 'Instalasi', label: 'Instalasi' }
   ]
 
-  const colorSwatches: ColorSwatchItem[] = getZiniumColorSwatches()
+  const colorSwatches: ColorSwatchItem[] = []
 
   // Key metrics 4-column bar matching live site
   const keyMetrics: RoofingMetric[] = [
@@ -46,11 +46,26 @@ export const useCnpBajaHitamProduct = () => {
     { label: 'Aplikasi', value: 'Gording atap, dinding cladding, tiang' },
   ]
 
-  // Parameter specifications table
+  // Parameter specifications (right side beside 3D viewer)
   const specDetails: RoofingSpecDetail[] = [
-    { label: 'Nama Produk', value: 'CNP Baja Hitam' },
-    { label: 'Dimensi', value: 'C 100 x 50 | C 125 x 50 | C 150 x 50 mm' },
-    { label: 'Ketebalan', value: '1.75 | 1.80 | 2.00 | 2.20 | 2.25 | 2.30 | 2.50 mm' },
+    {
+      label: 'Material',
+      value: 'Zinium® G300'
+    },
+    {
+      label: 'SNI Material',
+      value: '4096:2017'
+    },
+    {
+      label: 'Panjang Max',
+      value: '6 Meter',
+      sublabel: '*atau custom'
+    },
+    {
+      label: 'Lapisan pelindung',
+      value: 'Zinc – Aluminium',
+      sublabel: '100gr/M2 (AZ100)'
+    }
   ]
 
   // Showcase Cards

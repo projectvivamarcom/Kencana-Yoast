@@ -239,18 +239,20 @@ const testimonial = computed(() => {
     </section>
 
     <!-- 2. "Penghargaan produk KENCANA" (5 Trophies Grid Display) -->
-    <section class="py-16 sm:py-24 bg-white border-b border-slate-100">
-      <div class="max-w-[1300px] mx-auto px-6 sm:px-10 lg:px-16 space-y-10 sm:space-y-12">
+    <section class="py-10 sm:py-12 lg:py-14 bg-white border-b border-slate-100">
+      <div class="max-w-[1300px] mx-auto px-6 sm:px-10 lg:px-16">
         <!-- Title: "Penghargaan produk" + Logo KENCANA (gambar) -->
-        <div class="space-y-2">
-          <h3 class="text-xl sm:text-2xl font-bold text-red-600">
+        <div class="mb-6 sm:mb-7 lg:mb-8">
+          <h3 class="text-xl font-bold leading-tight text-red-600 sm:text-2xl">
             {{ t('home.showcase_awards') }}
           </h3>
-          <img
-            src="/assets/img/logokmb.png"
-            alt="KENCANA Ahlinya Baja Ringan"
-            class="h-10 sm:h-12 lg:h-14 w-auto object-contain"
-          />
+          <div class="mt-2 w-[190px] sm:w-[220px] lg:w-[250px]">
+            <img
+              src="/assets/img/logokmb.png"
+              alt="KENCANA"
+              class="block h-auto w-full object-contain object-left"
+            />
+          </div>
         </div>
 
         <!-- 5 Trophies Grid (Static caption text + hover animation on trophy, no modal) -->

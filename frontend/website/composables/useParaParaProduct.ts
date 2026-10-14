@@ -10,6 +10,7 @@ export interface ParaParaMetric {
 export interface ParaParaMaterialSpec {
   label: string
   value: string
+  sublabel?: string
   description?: string
   tag?: string
 }
@@ -74,13 +75,23 @@ export const useParaParaProduct = () => {
   ])
 
   const materialSpecs = computed<ParaParaMaterialSpec[]>(() => [
-    { label: isEn.value ? 'Product Name' : 'Nama Produk', value: 'Para-Para' },
-    { label: isEn.value ? 'Flange Height' : 'Tinggi Sayap', value: '54 mm | 79 mm' },
-    { label: isEn.value ? 'Thickness' : 'Ketebalan', value: '0.35 - 0.55 mm' },
-    { label: isEn.value ? 'Lip Width' : 'Lebar Bibir', value: '7 mm' },
-    { label: isEn.value ? 'Profile Height' : 'Tinggi Profil', value: '30 mm' },
-    { label: isEn.value ? 'Length' : 'Panjang', value: 'Custom' },
-    { label: isEn.value ? 'Accessories' : 'Aksesori', value: 'Bracket, Tie Rod M4 + Mur, Hanger' },
+    {
+      label: isEn.value ? 'Material' : 'Material',
+      value: 'Zinium® G550',
+      sublabel: isEn.value ? 'Minimum yield strength 5500 kg/cm²' : 'Tegangan leleh minimum 5500 kg/cm2'
+    },
+    {
+      label: isEn.value ? 'Material Standard' : 'SNI Material',
+      value: '4096:2017'
+    },
+    {
+      label: isEn.value ? 'Max Length' : 'Panjang Max',
+      value: isEn.value ? 'Custom' : 'Custom'
+    },
+    {
+      label: isEn.value ? 'Protective Coating' : 'Lapisan pelindung',
+      value: 'Zinc – Aluminium'
+    }
   ])
 
   // 5 Official Colors inspected from the live website

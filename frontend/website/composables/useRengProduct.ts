@@ -32,15 +32,7 @@ export const useRengProduct = () => {
     { id: 'Aksesoris&Penunjang', label: 'Aksesori & Penunjang' }
   ]
 
-  const colorSwatches: ColorSwatchItem[] = [
-    {
-      id: 'netral-zinium',
-      name: 'Netral',
-      description: 'Warna Netral Alami Zinium KENCANA',
-      bgPattern: '/assets/roofing-walling/atap/swatch-clean-netral-zinium.png',
-      maskImage: '/assets/struktural/swatch-netral.png'
-    }
-  ]
+  const colorSwatches: ColorSwatchItem[] = []
 
   // Key metrics 4-column bar matching live site
   const keyMetrics: RoofingMetric[] = [
@@ -50,14 +42,25 @@ export const useRengProduct = () => {
     { label: 'Material', value: 'G 550 (SNI)' },
   ]
 
-  // Parameter specifications table
+  // Parameter specifications (right side beside 3D viewer)
   const specDetails: RoofingSpecDetail[] = [
-    { label: 'Nama Produk', value: 'Reng Asimetris' },
-    { label: 'Panjang', value: '6 m' },
-    { label: 'Ketebalan', value: '0.35 - 0.50 mm' },
-    { label: 'Varian Profil', value: 'TH 25 (T:25 mm), TH 30 (T:30 mm), TH 45 (T:45 mm)' },
-    { label: 'Material', value: 'G 550' },
-    { label: 'Standar Mutu', value: 'SNI BjLAS 4096:2007/2019, SNI 8399:2017' },
+    {
+      label: 'Material',
+      value: 'Zinium® G550',
+      sublabel: 'Tegangan leleh minimum 5500 kg/cm2'
+    },
+    {
+      label: 'SNI Material',
+      value: '4096:2019'
+    },
+    {
+      label: 'Panjang Max',
+      value: '6 Meter'
+    },
+    {
+      label: 'Lapisan pelindung',
+      value: 'Zinc – Aluminium'
+    }
   ]
 
   // Showcase Cards matching Figma Image 4 (3 HTML cards)

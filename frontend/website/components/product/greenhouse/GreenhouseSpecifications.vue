@@ -10,12 +10,19 @@ import { useI18n } from '~/composables/useI18n'
 
 const { t } = useI18n()
 
-defineProps<{
-  metrics: GreenhouseMetric[]
-  materialSpecs: GreenhouseMaterialSpec[]
-  model3dUrl: string
-  swatches: GreenhouseColorSwatch[]
-}>()
+withDefaults(
+  defineProps<{
+    metrics: GreenhouseMetric[]
+    materialSpecs: GreenhouseMaterialSpec[]
+    model3dUrl: string
+    swatches?: GreenhouseColorSwatch[]
+    cleanTypography?: boolean
+  }>(),
+  {
+    cleanTypography: false,
+    swatches: () => []
+  }
+)
 
 const modelViewerRef = ref<any>(null)
 const isModelLoaded = ref(false)
@@ -122,9 +129,28 @@ const resetCamera = () => {
       </div>
 
       <!-- KANAN: Tabel spesifikasi & finishing -->
-      <div class="flex flex-col justify-center gap-5">
+      <div class="flex flex-col justify-center space-y-5 sm:space-y-6">
+        <!-- Clean Typography Mode matching user reference -->
+        <div v-if="cleanTypography" class="space-y-4 sm:space-y-5">
+          <div
+            v-for="(item, idx) in materialSpecs"
+            :key="idx"
+          >
+            <div v-if="item.label" class="text-sm sm:text-base font-normal text-slate-700 mb-0.5">
+              {{ item.label }}
+            </div>
+            <div class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight leading-snug">
+              {{ item.value }}
+            </div>
+            <div v-if="item.sublabel" class="text-xs text-slate-500 font-normal mt-0.5">
+              {{ item.sublabel }}
+            </div>
+          </div>
+        </div>
+
+        <!-- Classic Boxed Mode -->
         <div
-          v-if="materialSpecs && materialSpecs.length"
+          v-else-if="materialSpecs && materialSpecs.length"
           class="bg-slate-50/80 px-4 py-3 rounded-xl border border-slate-200/70"
         >
           <div

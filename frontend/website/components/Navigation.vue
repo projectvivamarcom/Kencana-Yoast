@@ -219,7 +219,6 @@ const overlayPaths = [
   '/', 
   '/perusahaan', 
   '/about', 
-  '/produk',
   '/products', 
   '/proyek-kencana', 
   '/proyek', 
@@ -230,9 +229,6 @@ const overlayPaths = [
   '/cabang',
   '/karir', 
   '/careers', 
-  '/kalkulator-baja-ringan-kencana',
-  '/kalkulator-kencana', 
-  '/kalkulator', 
   '/contact',
   '/produk-sub-page-dekoratif-louvre',
   '/products/dekoratif-louvre',
@@ -253,6 +249,7 @@ const overlayPaths = [
 ]
 const isOverlayHero = computed(() => {
   const p = route.path
+  if (p === '/produk' || p === '/produk/') return false
   return (
     overlayPaths.includes(p) ||
     p.startsWith('/berita/') ||

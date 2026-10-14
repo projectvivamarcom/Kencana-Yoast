@@ -1,19 +1,25 @@
 <script setup lang="ts">
 import ProductTechnicalBanner from '~/components/product/ProductTechnicalBanner.vue'
 
-defineProps<{
-  bannerBg?: string
-  bannerText: string
-  align?: 'left' | 'right' | 'center'
-  eyebrow?: string
-  bgPosition?: string
-  bgSize?: string
-  minHeightClass?: string
-  overlayClass?: string
-  buttonClass?: string
-  technicalImage?: string
-  showButton?: boolean
-}>()
+withDefaults(
+  defineProps<{
+    bannerBg?: string
+    bannerText: string
+    align?: 'left' | 'right' | 'center'
+    eyebrow?: string
+    bgPosition?: string
+    bgSize?: string
+    minHeightClass?: string
+    overlayClass?: string
+    buttonClass?: string
+    buttonLabel?: string
+    technicalImage?: string
+    showButton?: boolean
+  }>(),
+  {
+    showButton: true
+  }
+)
 
 defineEmits<{
   (e: 'open-technical-drawing'): void
@@ -32,6 +38,7 @@ defineEmits<{
     :min-height-class="minHeightClass"
     :overlay-class="overlayClass"
     :button-class="buttonClass"
+    :button-label="buttonLabel"
     :show-button="showButton"
     @open-technical-drawing="$emit('open-technical-drawing')"
   />

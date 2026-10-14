@@ -45,19 +45,21 @@ export const useGentengRockyProduct = () => {
     { label: 'Ketebalan', value: '0.25 - 0.40 mm' },
   ]
 
-  // Parameter specifications table
+  // Parameter specifications
   const specDetails: RoofingSpecDetail[] = [
-    { label: 'Nama Produk', value: 'Genteng Rocky (Klasik, Tora-Tora, Cakra)' },
-    { label: 'Finishing', value: 'Taburan pasir dari batu alam' },
-    { label: 'Lebar Efektif', value: '800 mm' },
-    { label: 'Lebar Total', value: '890 mm' },
-    { label: 'Jarak Gelombang', value: '200 mm' },
-    { label: 'Ukuran 1 Susun', value: '385 x 800 mm' },
-    { label: 'Ukuran 2 Susun', value: '770 x 800 mm' },
-    { label: 'Ketebalan', value: '0.25 - 0.40 mm' },
-    { label: 'Tinggi Gelombang Klasik', value: '25 mm' },
-    { label: 'Tinggi Gelombang Tora-Tora', value: '15 mm' },
-    { label: 'Tinggi Gelombang Cakra', value: '20 mm' },
+    {
+      label: 'Material',
+      value: 'Zinium® G300',
+      sublabel: 'Tegangan leleh minimum 5500 kg/cm2'
+    },
+    {
+      label: 'SNI Bahan',
+      value: '4096:2017'
+    },
+    {
+      label: 'Sudut Kemiringan',
+      value: '5° Maksimal 60°'
+    }
   ]
 
   // Showcase Cards

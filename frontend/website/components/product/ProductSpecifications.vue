@@ -43,9 +43,11 @@ const props = withDefaults(
   defineProps<{
     metrics: CeilingMetric[]
     specDetails: CeilingSpecDetail[]
+    description?: string
     swatches?: ColorSwatchItem[]
   }>(),
   {
+    description: '',
     swatches: () => []
   }
 )
@@ -428,19 +430,26 @@ onMounted(() => {
       </div>
 
       <!-- RIGHT COLUMN: Real Typography Specifications & Dynamic Color Selector -->
-      <div class="flex flex-col justify-center space-y-4 sm:space-y-5">
-        <!-- Parameter Specifications (Text Code, replacing images) -->
-        <div v-if="specDetails && specDetails.length" class="space-y-1.5 bg-slate-50/80 p-3.5 rounded-xl border border-slate-200/70">
+      <div class="flex flex-col justify-center space-y-5 sm:space-y-6">
+        <!-- Parameter Specifications (Clean Typography) -->
+        <div v-if="specDetails && specDetails.length" class="space-y-4 sm:space-y-5">
           <div
-            v-for="(item, idx) in specDetails"
+            v-for="item in specDetails"
             :key="item.label"
-            class="flex items-center justify-between text-xs sm:text-sm"
-            :class="idx > 0 ? 'pt-1.5 border-t border-slate-200/60' : ''"
           >
-            <span class="text-slate-500 font-medium">{{ formatSpecLabel(item.label) }}:</span>
-            <span class="font-bold text-slate-800">{{ item.value }}</span>
+            <div class="text-sm sm:text-base font-normal text-slate-700 mb-0.5">
+              {{ formatSpecLabel(item.label) }}
+            </div>
+            <div class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight leading-snug">
+              {{ item.value }}
+            </div>
           </div>
         </div>
+
+        <!-- Material Feature / Benefit Description -->
+        <p v-if="description" class="text-sm sm:text-base text-slate-700 leading-relaxed pt-1">
+          {{ description }}
+        </p>
 
         <!-- 4. Interactive Color Swatches Row -->
         <div class="pt-1">

@@ -127,7 +127,9 @@ useHead({
           :metrics="keyMetrics"
           :swatches="colorSwatches"
           :initial-model-id="selectedModelId"
-          :characteristics="isEn ? 'Lightweight steel interior doors: natural wood grain aesthetic, termite-proof, zero expansion, precise & sturdy for a lifetime.' : 'Pintu ruangan baja ringan bermotif serat kayu alami: anti rayap, tidak memuai, presisi tinggi & kokoh seumur hidup.'"
+          :material-title="'Zinium® G550'"
+          :sni-title="'4096:2017'"
+          :protective-coating="'Zinc – Aluminium'"
           @select-model="selectModel"
           @open-technical-drawing="openTechnicalDrawing"
         />

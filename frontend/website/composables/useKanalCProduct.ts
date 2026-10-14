@@ -33,15 +33,7 @@ export const useKanalCProduct = () => {
     { id: 'Aksesoris&Penunjang', label: 'Aksesori & Penunjang' }
   ]
 
-  const colorSwatches: ColorSwatchItem[] = [
-    {
-      id: 'netral-zinium',
-      name: 'Netral (Natural Zinium)',
-      bgPattern: '/assets/roofing-walling/atap/swatch-clean-netral-zinium.png',
-      maskImage: '/assets/struktural/warna-kanal-c.png',
-      description: 'Warna standar Zinium Galvalum KENCANA (55% Al, 43.5% Zn, 1.5% Si)'
-    }
-  ]
+  const colorSwatches: ColorSwatchItem[] = []
 
   // Showcase items (replacing anatomy image with text - 3 HTML cards)
   // Showcase items matching Excel (3 HTML cards)
@@ -90,17 +82,25 @@ export const useKanalCProduct = () => {
     { label: 'Standar Mutu', value: 'SNI BjLAS 4096:2007/2019 & SNI 8399:2017' },
   ]
 
-  // Complete Parameter specifications table
+  // Parameter specifications (right side beside 3D viewer)
   const specDetails: RoofingSpecDetail[] = [
-    { label: 'Nama Produk', value: 'Kanal C' },
-    { label: 'Panjang', value: '6 m' },
-    { label: 'Ketebalan', value: '0.45 - 1.00 mm' },
-    { label: 'Profil C80', value: '80 x 30 x 9 x 8 mm' },
-    { label: 'Profil C75', value: '75 x 35 x 9 x 8 mm' },
-    { label: 'Profil C75 Klasik', value: '75 x 33 x 8 x 8 mm' },
-    { label: 'Material', value: 'G 550' },
-    { label: 'Standar Mutu', value: 'SNI BjLAS 4096:2007/2019, SNI 8399:2017' },
-    { label: 'Rekomendasi', value: 'HAKI (Himpunan Ahli Konstruksi Indonesia)' },
+    {
+      label: 'Material',
+      value: 'Zinium® G550',
+      sublabel: 'Tegangan leleh minimum 5500 kg/cm2'
+    },
+    {
+      label: 'SNI Material',
+      value: '4096:2019'
+    },
+    {
+      label: 'Panjang Max',
+      value: '6 Meter'
+    },
+    {
+      label: 'Lapisan pelindung',
+      value: 'Zinc – Aluminium'
+    }
   ]
 
   // The 8 EXACT Features from original infographic Group-48096761-scaled.png

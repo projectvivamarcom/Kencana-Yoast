@@ -35,15 +35,7 @@ export const useKanalumProduct = () => {
     { id: 'Instalasi', label: 'Instalasi' }
   ]
 
-  const colorSwatches: ColorSwatchItem[] = [
-    {
-      id: 'netral-zinium',
-      name: 'Netral',
-      description: 'Warna Netral Alami Zinium KENCANA',
-      bgPattern: '/assets/roofing-walling/atap/swatch-clean-netral-zinium.png',
-      maskImage: '/assets/struktural/swatch-netral.png'
-    }
-  ]
+  const colorSwatches: ColorSwatchItem[] = []
 
   // Key metrics 4-column bar matching live site
   const keyMetrics: RoofingMetric[] = [
@@ -53,16 +45,26 @@ export const useKanalumProduct = () => {
     { label: 'Dimensi', value: 'C 100 s/d C 150' },
   ]
 
-  // Parameter specifications table
+  // Parameter specifications (right side beside 3D viewer)
   const specDetails: RoofingSpecDetail[] = [
-    { label: 'Nama Produk', value: 'Kanalum' },
-    { label: 'Panjang', value: '6 m' },
-    { label: 'Dimensi 1', value: 'C 100 x 30 x 15 mm' },
-    { label: 'Dimensi 2', value: 'C 100 x 50 x 20 mm' },
-    { label: 'Dimensi 3', value: 'C 125 x 50 x 20 mm' },
-    { label: 'Dimensi 4', value: 'C 150 x 50 x 20 mm' },
-    { label: 'Ketebalan', value: '1.00 | 1.80 | 2.00 | 2.20 | 2.25 mm' },
-    { label: 'Lapisan', value: 'Aluminium - Seng (Hot-Dip) 100 gram/m²' },
+    {
+      label: 'Material',
+      value: 'Zinium® G300'
+    },
+    {
+      label: 'SNI Material',
+      value: '4096:2017'
+    },
+    {
+      label: 'Panjang Max',
+      value: '6 Meter',
+      sublabel: '*atau custom'
+    },
+    {
+      label: 'Lapisan pelindung',
+      value: 'Zinc – Aluminium',
+      sublabel: '100gr/M2 (AZ100)'
+    }
   ]
 
   // Showcase Cards matching Figma design
