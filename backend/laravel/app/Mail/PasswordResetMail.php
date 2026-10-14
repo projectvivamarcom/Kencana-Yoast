@@ -16,15 +16,18 @@ class PasswordResetMail extends Mailable
     public string $userName;
     public string $resetUrl;
     public int $expiresInMinutes;
+    public string $portalName;
 
     public function __construct(
         string $userName,
         string $resetUrl,
-        int $expiresInMinutes = 60
+        int $expiresInMinutes = 60,
+        string $portalName = 'KENCANA Portal'
     ) {
         $this->userName = $userName;
         $this->resetUrl = $resetUrl;
         $this->expiresInMinutes = $expiresInMinutes;
+        $this->portalName = $portalName;
     }
 
     public function envelope(): Envelope
@@ -46,6 +49,7 @@ class PasswordResetMail extends Mailable
                 'userName' => $this->userName,
                 'resetUrl' => $this->resetUrl,
                 'expiresInMinutes' => $this->expiresInMinutes,
+                'portalName' => $this->portalName,
             ]
         );
     }

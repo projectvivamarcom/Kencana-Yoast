@@ -16,6 +16,7 @@ const emit = defineEmits<{
   (e: 'update:showPassword', value: boolean): void
   (e: 'update:rememberMe', value: boolean): void
   (e: 'submit'): void
+  (e: 'forgotPassword'): void
 }>()
 </script>
 
@@ -114,9 +115,13 @@ const emit = defineEmits<{
             Ingat saya
           </span>
         </label>
-        <a class="text-xs sm:text-sm font-semibold text-[#E30613] hover:text-[#C90510] transition-colors focus:outline-none focus:underline shrink-0" href="#">
+        <button 
+          type="button" 
+          @click="emit('forgotPassword')"
+          class="text-xs sm:text-sm font-semibold text-[#E30613] hover:text-[#C90510] transition-colors focus:outline-none focus:underline shrink-0 cursor-pointer"
+        >
           Lupa password?
-        </a>
+        </button>
       </div>
 
       <!-- Submit Action Button -->

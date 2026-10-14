@@ -6,7 +6,12 @@ import AdminLayout from './components/layout/AdminLayout.vue'
 const route = useRoute()
 
 const isAuthOrErrorPage = computed(() => {
-  return route.path === '/login' || route.path === '/unauthorized'
+  return (
+    Boolean(route.meta?.guestOnly) ||
+    route.path === '/login' ||
+    route.path === '/reset-password' ||
+    route.path === '/unauthorized'
+  )
 })
 </script>
 

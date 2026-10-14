@@ -23,7 +23,7 @@
                 <tr>
                   <td>
                     <span style="display: inline-block; background-color: rgba(255,255,255,0.2); color: #ffffff; font-size: 10px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; padding: 4px 10px; border-radius: 9999px; margin-bottom: 8px;">
-                      KENCANA Member Area
+                      {{ $portalName ?? 'KENCANA Member Area' }}
                     </span>
                     <h1 style="color: #ffffff; margin: 0; font-size: 20px; font-weight: 800; letter-spacing: -0.5px;">
                       Atur Ulang Kata Sandi

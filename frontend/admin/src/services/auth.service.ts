@@ -14,6 +14,27 @@ export const authService = {
   async fetchCurrentUser(): Promise<User> {
     const response = await laravelClient.get<User>('/auth/me')
     return response.data
+  },
+
+  async forgotPassword(email: string): Promise<{ status: string; message: string; reset_url?: string }> {
+    const response = await laravelClient.post<{ status: string; message: string; reset_url?: string }>(
+      '/auth/forgot-password',
+      { email }
+    )
+    return response.data
+  },
+
+  async resetPassword(payload: {
+    email: string
+    token: string
+    password: string
+    password_confirmation: string
+  }): Promise<{ status: string; message: string }> {
+    const response = await laravelClient.post<{ status: string; message: string }>(
+      '/auth/reset-password',
+      payload
+    )
+    return response.data
   }
 }
 

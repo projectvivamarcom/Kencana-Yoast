@@ -1,7 +1,11 @@
 <script setup lang="ts">
+import { ref } from 'vue'
 import { useLogin } from './composables/useLogin'
 import LoginForm from './components/LoginForm.vue'
+import ForgotPasswordForm from './components/ForgotPasswordForm.vue'
 import DemoAccountsList from './components/DemoAccountsList.vue'
+
+const authMode = ref<'login' | 'forgot-password'>('login')
 
 const {
   email,
@@ -73,10 +77,10 @@ const {
       </section>
       <!-- END: LeftSection -->
 
-      <!-- BEGIN: RightSection (Login Card) -->
+      <!-- BEGIN: RightSection (Login / Forgot Password Card) -->
       <section aria-label="Login Form Section" class="w-full lg:w-[45%] xl:w-[42%] flex flex-col items-center lg:items-end justify-center pb-8 lg:pb-0">
         
-        <!-- Login Card Container -->
+        <!-- Card Container -->
         <div class="relative w-full max-w-[480px] bg-white rounded-2xl sm:rounded-3xl shadow-[0_20px_50px_-12px_rgba(0,0,0,0.08),0_0_1px_rgba(0,0,0,0.06)] border border-slate-100/90 overflow-hidden p-7 sm:p-10 transition-all duration-300" data-purpose="login-card-container">
           
           <!-- Top-Right Geometric Red Accent Shape -->
@@ -97,33 +101,44 @@ const {
             </div>
 
             <!-- Section Heading -->
-            <h2 class="text-2xl sm:text-[26px] font-bold text-[#17212B] tracking-tight">
-              Login Admin
+            <h2 class="text-2xl sm:text-[26px] font-bold text-[#17212B] tracking-tight transition-all duration-200">
+              {{ authMode === 'login' ? 'Login Admin' : 'Lupa Kata Sandi' }}
             </h2>
-            <p class="text-xs sm:text-sm text-gray-400 mt-1.5 font-medium">
-              Masuk ke dashboard Kencana Indonesia
+            <p class="text-xs sm:text-sm text-gray-400 mt-1.5 font-medium transition-all duration-200">
+              {{ authMode === 'login' ? 'Masuk ke dashboard Kencana Indonesia' : 'Atur ulang akses kata sandi akun admin Anda' }}
             </p>
           </header>
           <!-- END: BrandHeader -->
 
-          <!-- BEGIN: LoginForm -->
-          <LoginForm 
-            v-model:email="email"
-            v-model:password="password"
-            v-model:show-password="showPassword"
-            v-model:remember-me="rememberMe"
-            :error-message="errorMessage"
-            :is-submitting="isSubmitting"
-            @submit="handleLogin"
-          />
-          <!-- END: LoginForm -->
+          <!-- Form Views with Smooth Transition -->
+          <Transition name="auth-fade" mode="out-in">
+            <LoginForm 
+              v-if="authMode === 'login'"
+              key="login"
+              v-model:email="email"
+              v-model:password="password"
+              v-model:show-password="showPassword"
+              v-model:remember-me="rememberMe"
+              :error-message="errorMessage"
+              :is-submitting="isSubmitting"
+              @submit="handleLogin"
+              @forgot-password="authMode = 'forgot-password'"
+            />
+            <ForgotPasswordForm
+              v-else
+              key="forgot"
+              :initial-email="email"
+              @back-to-login="authMode = 'login'"
+            />
+          </Transition>
 
         </div>
 
         <!-- Footer Elements (Outside the card, keeping it 100% clean) -->
         <div class="mt-5 flex flex-col items-center gap-3 w-full max-w-[480px] text-center min-w-0 px-2">
-          <!-- Quick Demo Account Popover -->
+          <!-- Quick Demo Account Popover (Only displayed in login mode) -->
           <DemoAccountsList 
+            v-if="authMode === 'login'"
             :active-email="email"
             @select="selectAccount"
           />
@@ -144,6 +159,19 @@ const {
 </template>
 
 <style scoped>
+/* Auth mode switch smooth transition */
+.auth-fade-enter-active,
+.auth-fade-leave-active {
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.auth-fade-enter-from {
+  opacity: 0;
+  transform: translateY(6px);
+}
+.auth-fade-leave-to {
+  opacity: 0;
+  transform: translateY(-6px);
+}
 /* Bottom-left architectural red dynamic graphic ribbon */
 .red-polygon-layer-1 {
   clip-path: polygon(0% 28%, 56% 100%, 0% 100%);

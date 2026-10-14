@@ -292,7 +292,26 @@ const roleBadgeColor = computed(() => {
           </router-link>
         </li>
 
-        <!-- 10. Settings (Admin & Super Admin) -->
+        <!-- 10. Pengguna & Role (Admin & Super Admin) -->
+        <li v-if="authStore.hasRole(['super_admin', 'admin']) || authStore.hasPermission('settings.view')">
+          <router-link
+            to="/users"
+            @click="emit('close')"
+            class="flex items-center justify-between px-3 py-2 text-gray-300 hover:bg-wp-sidebarHover hover:text-[#72aee6] transition-colors relative"
+            :class="{ 'bg-wp-blue text-white font-medium': route.path === '/users' }"
+          >
+            <div class="flex items-center space-x-2.5">
+              <Users class="w-4 h-4 opacity-90 text-red-400" />
+              <span>Pengguna &amp; Role</span>
+            </div>
+            <span
+              v-if="route.path === '/users'"
+              class="absolute right-0 top-0 bottom-0 w-1 bg-white"
+            ></span>
+          </router-link>
+        </li>
+
+        <!-- 11. Settings (Admin & Super Admin) -->
         <li v-if="authStore.hasPermission('settings.view')">
           <router-link
             to="/settings"

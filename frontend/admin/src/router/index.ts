@@ -18,6 +18,8 @@ import SeoAudit from '../pages/SEO/SeoAudit.vue'
 import Settings from '../pages/Settings/Settings.vue'
 import Estimations from '../pages/Estimations/Index.vue'
 import Branches from '../pages/Branches/Branches.vue'
+import ResetPassword from '../pages/Auth/ResetPassword.vue'
+import Users from '../pages/Users/Users.vue'
 
 const routes = [
   {
@@ -25,6 +27,12 @@ const routes = [
     name: 'Login',
     component: Login,
     meta: { guestOnly: true, title: 'Masuk ‹ Kencana Admin' }
+  },
+  {
+    path: '/reset-password',
+    name: 'ResetPassword',
+    component: ResetPassword,
+    meta: { guestOnly: true, title: 'Atur Ulang Kata Sandi ‹ Kencana Admin' }
   },
   {
     path: '/unauthorized',
@@ -121,6 +129,12 @@ const routes = [
     name: 'SeoAudit',
     component: SeoAudit,
     meta: { requiresAuth: true, permission: 'seo.analyze', title: 'Kencana SEO Analyzer ‹ Kencana Admin' }
+  },
+  {
+    path: '/users',
+    name: 'Users',
+    component: Users,
+    meta: { requiresAuth: true, title: 'Manajemen Pengguna & Role ‹ Kencana Admin' }
   },
   {
     path: '/settings',

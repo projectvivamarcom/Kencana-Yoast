@@ -1,0 +1,408 @@
+<script setup lang="ts">
+import { ref, watch, computed } from 'vue'
+import { X, User, Mail, AtSign, Phone, Shield, Lock, Eye, EyeOff, Loader2, AlertCircle } from 'lucide-vue-next'
+import userService, { type UserItem, type RoleItem } from '../../../services/user.service'
+
+const props = defineProps<{
+  isOpen: boolean
+  userToEdit: UserItem | null
+  roles: RoleItem[]
+}>()
+
+const emit = defineEmits<{
+  (e: 'close'): void
+  (e: 'saved'): void
+}>()
+
+const isEdit = computed(() => !!props.userToEdit)
+const isSubmitting = ref(false)
+const errorMessage = ref<string | null>(null)
+
+// Form fields
+const name = ref('')
+const email = ref('')
+const username = ref('')
+const phone = ref('')
+const role = ref('admin')
+const password = ref('')
+const passwordConfirmation = ref('')
+const showPassword = ref(false)
+const showPasswordConfirm = ref(false)
+
+// Filter out 'member' role for Staff creation modal unless explicitly needed
+const staffRoles = computed(() => {
+  return props.roles.filter(r => r.name !== 'member')
+})
+
+watch(() => props.isOpen, (val) => {
+  if (val) {
+    errorMessage.value = null
+    showPassword.value = false
+    showPasswordConfirm.value = false
+
+    if (props.userToEdit) {
+      name.value = props.userToEdit.name || ''
+      email.value = props.userToEdit.email || ''
+      username.value = props.userToEdit.username || ''
+      phone.value = props.userToEdit.phone || ''
+      const primaryRole = props.userToEdit.roles?.[0]?.name || 'admin'
+      role.value = primaryRole
+      password.value = ''
+      passwordConfirmation.value = ''
+    } else {
+      name.value = ''
+      email.value = ''
+      username.value = ''
+      phone.value = ''
+      role.value = 'admin'
+      password.value = ''
+      passwordConfirmation.value = ''
+    }
+  }
+})
+
+function getRoleBadgeColor(roleName: string) {
+  switch (roleName) {
+    case 'super_admin':
+      return 'bg-purple-50 text-purple-700 border-purple-200'
+    case 'admin':
+      return 'bg-blue-50 text-blue-700 border-blue-200'
+    case 'content_writer':
+      return 'bg-emerald-50 text-emerald-700 border-emerald-200'
+    case 'hr':
+      return 'bg-amber-50 text-amber-700 border-amber-200'
+    default:
+      return 'bg-slate-50 text-slate-700 border-slate-200'
+  }
+}
+
+async function handleSubmit() {
+  errorMessage.value = null
+
+  if (!name.value.trim()) {
+    errorMessage.value = 'Nama lengkap wajib diisi.'
+    return
+  }
+
+  if (!email.value.trim()) {
+    errorMessage.value = 'Alamat email wajib diisi.'
+    return
+  }
+
+  if (!isEdit.value) {
+    if (!password.value) {
+      errorMessage.value = 'Kata sandi wajib diisi untuk pengguna baru.'
+      return
+    }
+    if (password.value.length < 6) {
+      errorMessage.value = 'Kata sandi minimal 6 karakter.'
+      return
+    }
+    if (password.value !== passwordConfirmation.value) {
+      errorMessage.value = 'Konfirmasi kata sandi tidak cocok.'
+      return
+    }
+  } else {
+    if (password.value && password.value.length < 6) {
+      errorMessage.value = 'Kata sandi baru minimal 6 karakter.'
+      return
+    }
+    if (password.value && password.value !== passwordConfirmation.value) {
+      errorMessage.value = 'Konfirmasi kata sandi baru tidak cocok.'
+      return
+    }
+  }
+
+  isSubmitting.value = true
+
+  try {
+    if (isEdit.value && props.userToEdit) {
+      await userService.updateUser(props.userToEdit.id, {
+        name: name.value.trim(),
+        email: email.value.trim(),
+        username: username.value.trim() || undefined,
+        phone: phone.value.trim() || undefined,
+        role: role.value,
+        password: password.value || undefined,
+        password_confirmation: passwordConfirmation.value || undefined
+      })
+    } else {
+      await userService.createUser({
+        name: name.value.trim(),
+        email: email.value.trim(),
+        username: username.value.trim() || undefined,
+        phone: phone.value.trim() || undefined,
+        role: role.value,
+        password: password.value,
+        password_confirmation: passwordConfirmation.value
+      })
+    }
+
+    emit('saved')
+    emit('close')
+  } catch (err: any) {
+    errorMessage.value = err.response?.data?.message || 'Terjadi kendala saat menyimpan data pengguna.'
+  } finally {
+    isSubmitting.value = false
+  }
+}
+</script>
+
+<template>
+  <div 
+    v-if="isOpen" 
+    class="fixed inset-0 z-50 overflow-y-auto bg-black/60 backdrop-blur-xs flex items-center justify-center p-4 sm:p-6"
+    @click.self="emit('close')"
+  >
+    <div 
+      class="relative w-full max-w-xl bg-white rounded-2xl shadow-2xl border border-slate-100 overflow-hidden transform transition-all animate-scale-in"
+      role="dialog"
+      aria-modal="true"
+    >
+      <!-- Modal Header -->
+      <div class="px-6 py-4.5 bg-slate-50/80 border-b border-slate-100 flex items-center justify-between">
+        <div>
+          <h3 class="text-base sm:text-lg font-bold text-slate-800">
+            {{ isEdit ? 'Edit Pengguna CMS' : 'Tambah Pengguna Baru' }}
+          </h3>
+          <p class="text-xs text-slate-500 mt-0.5">
+            {{ isEdit ? 'Perbarui informasi profil dan hak akses pengguna ini' : 'Buat akun staf/admin baru dengan peran dan hak akses tertentu' }}
+          </p>
+        </div>
+        <button 
+          @click="emit('close')"
+          class="w-8 h-8 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-200/60 flex items-center justify-center transition-colors cursor-pointer"
+        >
+          <X class="w-4 h-4" />
+        </button>
+      </div>
+
+      <!-- Modal Body -->
+      <form @submit.prevent="handleSubmit" class="p-6 space-y-4 max-h-[calc(85vh-130px)] overflow-y-auto">
+        
+        <!-- Error Alert -->
+        <div 
+          v-if="errorMessage" 
+          class="p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs flex items-start gap-2.5 animate-shake"
+        >
+          <AlertCircle class="w-4 h-4 text-[#E30613] shrink-0 mt-0.5" />
+          <span class="font-medium leading-relaxed">{{ errorMessage }}</span>
+        </div>
+
+        <!-- Nama Lengkap -->
+        <div class="space-y-1.5">
+          <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider" for="user-name">
+            Nama Lengkap <span class="text-red-500">*</span>
+          </label>
+          <div class="relative rounded-xl shadow-xs">
+            <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+              <User class="w-4 h-4" />
+            </div>
+            <input 
+              v-model="name"
+              id="user-name"
+              type="text" 
+              required
+              placeholder="Contoh: Ahmad Fauzi"
+              class="block w-full h-11 pl-10 pr-3 bg-white text-slate-800 placeholder-slate-400 text-sm rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-[#E30613]/25 focus:border-[#E30613] transition-all"
+            />
+          </div>
+        </div>
+
+        <!-- Grid: Email & Username -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <!-- Email -->
+          <div class="space-y-1.5">
+            <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider" for="user-email">
+              Alamat Email <span class="text-red-500">*</span>
+            </label>
+            <div class="relative rounded-xl shadow-xs">
+              <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+                <Mail class="w-4 h-4" />
+              </div>
+              <input 
+                v-model="email"
+                id="user-email"
+                type="email" 
+                required
+                placeholder="nama@kencana.co.id"
+                class="block w-full h-11 pl-10 pr-3 bg-white text-slate-800 placeholder-slate-400 text-sm rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-[#E30613]/25 focus:border-[#E30613] transition-all"
+              />
+            </div>
+          </div>
+
+          <!-- Username -->
+          <div class="space-y-1.5">
+            <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider" for="user-username">
+              Username
+            </label>
+            <div class="relative rounded-xl shadow-xs">
+              <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+                <AtSign class="w-4 h-4" />
+              </div>
+              <input 
+                v-model="username"
+                id="user-username"
+                type="text" 
+                placeholder="ahmad_fauzi (opsional)"
+                class="block w-full h-11 pl-10 pr-3 bg-white text-slate-800 placeholder-slate-400 text-sm rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-[#E30613]/25 focus:border-[#E30613] transition-all"
+              />
+            </div>
+          </div>
+        </div>
+
+        <!-- Nomor Telepon -->
+        <div class="space-y-1.5">
+          <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider" for="user-phone">
+            Nomor Telepon / WhatsApp
+          </label>
+          <div class="relative rounded-xl shadow-xs">
+            <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+              <Phone class="w-4 h-4" />
+            </div>
+            <input 
+              v-model="phone"
+              id="user-phone"
+              type="tel" 
+              placeholder="081234567890"
+              class="block w-full h-11 pl-10 pr-3 bg-white text-slate-800 placeholder-slate-400 text-sm rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-[#E30613]/25 focus:border-[#E30613] transition-all"
+            />
+          </div>
+        </div>
+
+        <!-- Role Selection -->
+        <div class="space-y-2">
+          <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider">
+            Peran &amp; Hak Akses (Role) <span class="text-red-500">*</span>
+          </label>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <label 
+              v-for="r in staffRoles" 
+              :key="r.name"
+              class="relative flex items-start p-3 rounded-xl border cursor-pointer select-none transition-all"
+              :class="role === r.name 
+                ? 'border-[#E30613] bg-red-50/40 ring-1 ring-[#E30613]' 
+                : 'border-slate-200 hover:border-slate-300 hover:bg-slate-50'"
+            >
+              <input 
+                type="radio" 
+                name="user-role" 
+                :value="r.name" 
+                v-model="role" 
+                class="sr-only"
+              />
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center justify-between mb-1">
+                  <span class="text-xs font-bold text-slate-800">{{ r.label }}</span>
+                  <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full border" :class="getRoleBadgeColor(r.name)">
+                    {{ r.name }}
+                  </span>
+                </div>
+                <p class="text-[11px] text-slate-500 line-clamp-2 leading-relaxed">
+                  {{ r.description }}
+                </p>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <!-- Passwords -->
+        <div class="pt-2 border-t border-slate-100">
+          <div class="mb-2">
+            <span class="text-xs font-bold text-slate-700 uppercase tracking-wider">
+              {{ isEdit ? 'Ubah Kata Sandi (Opsional)' : 'Atur Kata Sandi' }}
+            </span>
+            <p v-if="isEdit" class="text-[11px] text-slate-400">
+              Biarkan kosong jika tidak ingin mengubah kata sandi saat ini.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <!-- Password Field -->
+            <div class="space-y-1.5">
+              <label class="sr-only" for="user-password">Kata Sandi</label>
+              <div class="relative rounded-xl shadow-xs">
+                <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+                  <Lock class="w-4 h-4" />
+                </div>
+                <input 
+                  v-model="password"
+                  id="user-password"
+                  :type="showPassword ? 'text' : 'password'"
+                  placeholder="Kata Sandi (Min. 6 Karakter)"
+                  class="block w-full h-11 pl-10 pr-10 bg-white text-slate-800 placeholder-slate-400 text-sm rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-[#E30613]/25 focus:border-[#E30613] transition-all"
+                />
+                <button 
+                  type="button"
+                  @click="showPassword = !showPassword"
+                  class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-400 hover:text-slate-600 cursor-pointer"
+                >
+                  <Eye v-if="!showPassword" class="w-4 h-4" />
+                  <EyeOff v-else class="w-4 h-4" />
+                </button>
+              </div>
+            </div>
+
+            <!-- Password Confirm Field -->
+            <div class="space-y-1.5">
+              <label class="sr-only" for="user-password-confirm">Konfirmasi Kata Sandi</label>
+              <div class="relative rounded-xl shadow-xs">
+                <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+                  <Lock class="w-4 h-4" />
+                </div>
+                <input 
+                  v-model="passwordConfirmation"
+                  id="user-password-confirm"
+                  :type="showPasswordConfirm ? 'text' : 'password'"
+                  placeholder="Ulangi Kata Sandi"
+                  class="block w-full h-11 pl-10 pr-10 bg-white text-slate-800 placeholder-slate-400 text-sm rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-[#E30613]/25 focus:border-[#E30613] transition-all"
+                />
+                <button 
+                  type="button"
+                  @click="showPasswordConfirm = !showPasswordConfirm"
+                  class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-400 hover:text-slate-600 cursor-pointer"
+                >
+                  <Eye v-if="!showPasswordConfirm" class="w-4 h-4" />
+                  <EyeOff v-else class="w-4 h-4" />
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Modal Footer Actions -->
+        <div class="pt-4 border-t border-slate-100 flex items-center justify-end gap-3">
+          <button 
+            type="button"
+            @click="emit('close')"
+            class="px-4 py-2.5 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-50 text-xs font-semibold transition-colors cursor-pointer"
+          >
+            Batal
+          </button>
+
+          <button 
+            type="submit"
+            :disabled="isSubmitting"
+            class="px-5 py-2.5 rounded-xl bg-[#E30613] hover:bg-[#C90510] text-white text-xs font-semibold flex items-center gap-2 shadow-sm transition-all cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
+          >
+            <Loader2 v-if="isSubmitting" class="w-4 h-4 animate-spin" />
+            <span>{{ isEdit ? 'Simpan Perubahan' : 'Tambahkan Pengguna' }}</span>
+          </button>
+        </div>
+
+      </form>
+    </div>
+  </div>
+</template>
+
+<style scoped>
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.96); }
+  to { opacity: 1; transform: scale(1); }
+}
+.animate-scale-in {
+  animation: scaleIn 0.15s ease-out;
+}
+</style>
+

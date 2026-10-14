@@ -17,6 +17,8 @@ Route::prefix('v1')->group(function () {
     // 1. Authentication Routes (Public)
     Route::prefix('auth')->group(function () {
         Route::post('/login', [AuthController::class, 'login'])->name('login');
+        Route::post('/forgot-password', [AuthController::class, 'forgotPassword'])->name('auth.forgot-password');
+        Route::post('/reset-password', [AuthController::class, 'resetPassword'])->name('auth.reset-password');
 
         // Authenticated Auth Routes
         Route::middleware('auth:sanctum')->group(function () {
@@ -427,6 +429,19 @@ Route::prefix('v1')->group(function () {
         Route::put('/{id}', [\App\Http\Controllers\Api\AdminProductController::class, 'update']);
         Route::delete('/{id}', [\App\Http\Controllers\Api\AdminProductController::class, 'destroy']);
         Route::patch('/{id}/toggle-status', [\App\Http\Controllers\Api\AdminProductController::class, 'toggleStatus']);
+    });
+
+    // ==========================================
+    // Admin User & Role Management Endpoints
+    // ==========================================
+    Route::middleware('auth:sanctum')->prefix('admin/users')->group(function () {
+        Route::get('/stats', [\App\Http\Controllers\Api\AdminUserController::class, 'stats']);
+        Route::get('/roles', [\App\Http\Controllers\Api\AdminUserController::class, 'roles']);
+        Route::get('/', [\App\Http\Controllers\Api\AdminUserController::class, 'index']);
+        Route::post('/', [\App\Http\Controllers\Api\AdminUserController::class, 'store']);
+        Route::get('/{id}', [\App\Http\Controllers\Api\AdminUserController::class, 'show']);
+        Route::put('/{id}', [\App\Http\Controllers\Api\AdminUserController::class, 'update']);
+        Route::delete('/{id}', [\App\Http\Controllers\Api\AdminUserController::class, 'destroy']);
     });
 
     // Public Product Endpoints (Nuxt website)
