@@ -6,6 +6,10 @@ import { useHeroScroll } from '~/composables/useHeroScroll'
 
 const { t } = useI18n()
 useHeroScroll('#articles-content')
+
+definePageMeta({
+  alias: ['/articles']
+})
 const { articles } = await useArticles()
 
 useHead({
@@ -375,7 +379,7 @@ onUnmounted(() => {
               {{ article.excerpt }}
             </p>
             <NuxtLink
-              :to="`/articles/${article.slug}`"
+              :to="`/berita/${article.slug}`"
               class="text-[11px] sm:text-xs font-semibold text-[#E3000F] hover:underline mt-1 inline-block py-1"
             >
               {{ t('common.read_more', {}, 'Selengkapnya') }}

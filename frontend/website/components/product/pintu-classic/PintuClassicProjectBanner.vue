@@ -10,7 +10,7 @@ const isEn = computed(() => locale.value === 'en')
 <template>
   <div class="w-full flex justify-center pt-12 pb-6 px-4 sm:px-6">
     <NuxtLink
-      to="/proyek"
+      to="/proyek-kencana"
       :aria-label="isEn ? 'View Project References' : 'Lihat Referensi Proyek'"
       class="project-banner group relative w-full lg:w-[75%] max-w-[1080px] overflow-hidden block transition-all duration-500 hover:shadow-[0_10px_30px_rgba(0,0,0,0.4)]"
     >

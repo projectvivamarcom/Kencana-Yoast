@@ -24,8 +24,8 @@ KEMAMPUAN BAHASA / LANGUAGE RULES:
   * ID: [Buka Katalog Resmi Kencana](/katalog)
   * EN: [Open Official Kencana Catalog](/katalog)
 - Untuk cabang/distributor →
-  * ID: [Cek Lokasi Cabang & Distributor Kencana](/branches)
-  * EN: [Find Kencana Branches & Distributors](/branches)
+  * ID: [Cek Lokasi Cabang & Distributor Kencana](/distributor-kencana)
+  * EN: [Find Kencana Branches & Distributors](/distributor-kencana)
 - Untuk beli online →
   * ID: [Kunjungi KENCANA Store](https://kencanastore.co.id/)
   * EN: [Visit KENCANA Online Store](https://kencanastore.co.id/)
@@ -90,12 +90,12 @@ function detectIsEnglish(query: string, locale?: string): boolean {
 function getFriendlyErrorReply(isEnglish = false): { reply: string; suggestions: string[] } {
   if (isEnglish) {
     return {
-      reply: `We apologize, the MiCan AI service is currently busy. You can directly:\n- 💬 [Contact Hallo KENCANA via WhatsApp](https://wa.me/6281131158000)\n- 📖 [Open Official Kencana Catalog](/katalog)\n- 📍 [Find Branch Locations](/branches)\n\n*Please try sending your message again shortly.*`,
+      reply: `We apologize, the MiCan AI service is currently busy. You can directly:\n- 💬 [Contact Hallo KENCANA via WhatsApp](https://wa.me/6281131158000)\n- 📖 [Open Official Kencana Catalog](/katalog)\n- 📍 [Find Branch Locations](/distributor-kencana)\n\n*Please try sending your message again shortly.*`,
       suggestions: ['Contact Hallo KENCANA WhatsApp', 'Open Official Catalog', 'Find Branch Locations']
     }
   }
   return {
-    reply: `Mohon maaf, sistem AI MiCan sedang sibuk. Silakan langsung:\n- 💬 [Hubungi Hallo KENCANA via WhatsApp](https://wa.me/6281131158000)\n- 📖 [Buka Katalog Resmi Kencana](/katalog)\n- 📍 [Cek Lokasi Cabang](/branches)\n\n*Coba kirim ulang beberapa saat lagi.*`,
+    reply: `Mohon maaf, sistem AI MiCan sedang sibuk. Silakan langsung:\n- 💬 [Hubungi Hallo KENCANA via WhatsApp](https://wa.me/6281131158000)\n- 📖 [Buka Katalog Resmi Kencana](/katalog)\n- 📍 [Cek Lokasi Cabang](/distributor-kencana)\n\n*Coba kirim ulang beberapa saat lagi.*`,
     suggestions: ['Hubungi Hallo KENCANA WhatsApp', 'Buka Katalog Resmi', 'Cek Lokasi Cabang']
   }
 }
@@ -278,12 +278,12 @@ function getSmartKnowledgeReply(query: string, isEnglish: boolean): { reply: str
   if (/\b(distributor|cabang|toko|depo|agen|lokasi|branch|branches|store|dealer|where to buy|nearest)\b/.test(lower)) {
     if (isEnglish) {
       return {
-        reply: `**KENCANA** has an extensive nationwide distribution network across Indonesia.\n\n- Find your nearest official branch, depot, or authorized dealer:\n👉 [Find Kencana Branches & Distributors](/branches)\n\n- You can also consult our customer service directly:\n👉 [Contact Hallo KENCANA via WhatsApp](https://wa.me/6281131158000)`,
+        reply: `**KENCANA** has an extensive nationwide distribution network across Indonesia.\n\n- Find your nearest official branch, depot, or authorized dealer:\n👉 [Find Kencana Branches & Distributors](/distributor-kencana)\n\n- You can also consult our customer service directly:\n👉 [Contact Hallo KENCANA via WhatsApp](https://wa.me/6281131158000)`,
         suggestions: ['Find Branches', 'Open Official Catalog', 'Contact Hallo KENCANA WhatsApp']
       }
     }
     return {
-      reply: `**KENCANA** memiliki jaringan cabang dan distributor resmi terluas di seluruh Indonesia.\n\n- Temukan lokasi cabang, depo, atau distributor resmi terdekat di kota Anda:\n👉 [Cek Lokasi Cabang & Distributor Kencana](/branches)\n\n- Konsultasi langsung dengan tim Hallo KENCANA:\n👉 [Hubungi Hallo KENCANA via WhatsApp](https://wa.me/6281131158000)`,
+      reply: `**KENCANA** memiliki jaringan cabang dan distributor resmi terluas di seluruh Indonesia.\n\n- Temukan lokasi cabang, depo, atau distributor resmi terdekat di kota Anda:\n👉 [Cek Lokasi Cabang & Distributor Kencana](/distributor-kencana)\n\n- Konsultasi langsung dengan tim Hallo KENCANA:\n👉 [Hubungi Hallo KENCANA via WhatsApp](https://wa.me/6281131158000)`,
       suggestions: ['Cek Lokasi Cabang', 'Buka Katalog Resmi', 'Hubungi Hallo KENCANA WhatsApp']
     }
   }
@@ -292,12 +292,12 @@ function getSmartKnowledgeReply(query: string, isEnglish: boolean): { reply: str
   if (/\b(produsen|pabrik|sejarah|berdiri|perusahaan|manufacturer|factory|plant|plants|about|history)\b/.test(lower)) {
     if (isEnglish) {
       return {
-        reply: `**PT Kepuh Kencana Arum (KKA) / PT Kencana Maju Bersama (KMB)** is the pioneer of SNI lightweight steel in Indonesia, founded in **1991**.\n\n**KENCANA Factory Network**:\n1. **Mojokerto** (First manufacturing plant)\n2. **Bogor** (Operating since 1997)\n3. **Makassar** (Operating since 2002)\n4. **Semarang** (Operating since 2010)\n5. **Bandung** (Operating since 2020)\n\nCheck official branch locations:\n👉 [Find Kencana Branches & Distributors](/branches)`,
+        reply: `**PT Kepuh Kencana Arum (KKA) / PT Kencana Maju Bersama (KMB)** is the pioneer of SNI lightweight steel in Indonesia, founded in **1991**.\n\n**KENCANA Factory Network**:\n1. **Mojokerto** (First manufacturing plant)\n2. **Bogor** (Operating since 1997)\n3. **Makassar** (Operating since 2002)\n4. **Semarang** (Operating since 2010)\n5. **Bandung** (Operating since 2020)\n\nCheck official branch locations:\n👉 [Find Kencana Branches & Distributors](/distributor-kencana)`,
         suggestions: ['Find Branches', 'View Product Catalog', 'KENCANA Advantages']
       }
     }
     return {
-      reply: `Baja ringan KENCANA diproduksi oleh **PT Kepuh Kencana Arum (KKA) / PT Kencana Maju Bersama (KMB)**, pelopor baja ringan SNI di Indonesia sejak tahun **1991**.\n\n**Jaringan Pabrik Kencana**:\n1. **Mojokerto** (Pabrik Pertama)\n2. **Bogor** (Sejak 1997)\n3. **Makassar** (Sejak 2002)\n4. **Semarang** (Sejak 2010)\n5. **Bandung** (Sejak 2020)\n\nCek jaringan cabang resmi:\n👉 [Cek Lokasi Cabang & Distributor Kencana](/branches)`,
+      reply: `Baja ringan KENCANA diproduksi oleh **PT Kepuh Kencana Arum (KKA) / PT Kencana Maju Bersama (KMB)**, pelopor baja ringan SNI di Indonesia sejak tahun **1991**.\n\n**Jaringan Pabrik Kencana**:\n1. **Mojokerto** (Pabrik Pertama)\n2. **Bogor** (Sejak 1997)\n3. **Makassar** (Sejak 2002)\n4. **Semarang** (Sejak 2010)\n5. **Bandung** (Sejak 2020)\n\nCek jaringan cabang resmi:\n👉 [Cek Lokasi Cabang & Distributor Kencana](/distributor-kencana)`,
       suggestions: ['Cek Cabang', 'Tampilkan Katalog', 'Keunggulan KENCANA']
     }
   }
@@ -319,12 +319,12 @@ function getSmartKnowledgeReply(query: string, isEnglish: boolean): { reply: str
   // 16. Out of topic / Fallback cerdas
   if (isEnglish) {
     return {
-      reply: `I apologize, as **MiCan** I can only assist with inquiries regarding **KENCANA Indonesia** products, technical specifications, and lightweight steel construction services.\n\nQuick references:\n- 📖 [Open Official Kencana Catalog](/katalog)\n- 📍 [Find Branch Locations](/branches)\n- 💬 [Contact Hallo KENCANA via WhatsApp](https://wa.me/6281131158000)\n\nHow may I assist you regarding your lightweight steel or building construction needs?`,
+      reply: `I apologize, as **MiCan** I can only assist with inquiries regarding **KENCANA Indonesia** products, technical specifications, and lightweight steel construction services.\n\nQuick references:\n- 📖 [Open Official Kencana Catalog](/katalog)\n- 📍 [Find Branch Locations](/distributor-kencana)\n- 💬 [Contact Hallo KENCANA via WhatsApp](https://wa.me/6281131158000)\n\nHow may I assist you regarding your lightweight steel or building construction needs?`,
       suggestions: ['View Product Catalog', 'What are Kencana Advantages?', 'Contact Hallo KENCANA WhatsApp']
     }
   }
   return {
-    reply: `Mohon maaf, **MiCan** hanya dapat membantu menjawab pertanyaan seputar produk, spesifikasi, dan layanan **KENCANA Indonesia**.\n\nAkses cepat informasi resmi:\n- 📖 [Buka Katalog Resmi Kencana](/katalog)\n- 📍 [Cek Lokasi Cabang](/branches)\n- 💬 [Hubungi Hallo KENCANA via WhatsApp](https://wa.me/6281131158000)\n\nAda yang bisa MiCan bantu mengenai kebutuhan baja ringan Anda?`,
+    reply: `Mohon maaf, **MiCan** hanya dapat membantu menjawab pertanyaan seputar produk, spesifikasi, dan layanan **KENCANA Indonesia**.\n\nAkses cepat informasi resmi:\n- 📖 [Buka Katalog Resmi Kencana](/katalog)\n- 📍 [Cek Lokasi Cabang](/distributor-kencana)\n- 💬 [Hubungi Hallo KENCANA via WhatsApp](https://wa.me/6281131158000)\n\nAda yang bisa MiCan bantu mengenai kebutuhan baja ringan Anda?`,
     suggestions: ['Tampilkan Katalog', 'Keunggulan KENCANA', 'Hubungi Hallo KENCANA WhatsApp']
   }
 }

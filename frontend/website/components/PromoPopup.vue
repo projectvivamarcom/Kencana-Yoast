@@ -12,7 +12,7 @@ interface Props {
 const props = withDefaults(defineProps<Props>(), {
   imageSrc: '/images/promo/promo-banner.webp',
   altText: 'Promo KENCANA Ahlinya Baja Ringan #tidakTIPUTIPU',
-  targetUrl: '/about',
+  targetUrl: '/perusahaan',
   delay: 400
 })
 

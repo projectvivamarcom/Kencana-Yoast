@@ -48,7 +48,7 @@ export const useHollowPlafonProduct = () => {
     title: 'Hollow Plafon',
     category: 'Hollow Plafon',
     parentCategory: 'Produk',
-    parentCategoryUrl: '/products',
+    parentCategoryUrl: '/produk-struktural-2',
     subCategory: 'Rangka Plafon',
     subCategoryUrl: '/produk-sub-struktural-rangka-plafon',
     heroBgImage: '/assets/struktural/hero-hollow-plafon.webp',

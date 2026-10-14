@@ -31,6 +31,10 @@ import { useHeroScroll } from '~/composables/useHeroScroll'
 
 const { t, locale } = useI18n()
 useHeroScroll('#karir-content')
+
+definePageMeta({
+  alias: ['/jobs', '/job-openings', '/careers']
+})
 const isEn = computed(() => locale.value === 'en')
 const { jobs, fetchLiveJobs } = useCareers()
 

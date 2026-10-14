@@ -47,7 +47,7 @@ export const useShadowLineProduct = () => {
     title: 'Shadow Line',
     category: 'Shadow Line',
     parentCategory: 'Produk',
-    parentCategoryUrl: '/products',
+    parentCategoryUrl: '/produk-struktural-2',
     subCategory: 'Rangka Plafon',
     subCategoryUrl: '/produk-sub-struktural-rangka-plafon',
     heroBgImage: '/assets/struktural/hero-shadow-line.webp',

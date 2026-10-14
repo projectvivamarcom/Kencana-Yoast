@@ -48,7 +48,7 @@ export const useWallAngleProduct = () => {
     title: 'Wall Angle',
     category: 'Wall Angle',
     parentCategory: 'Produk',
-    parentCategoryUrl: '/products',
+    parentCategoryUrl: '/produk-struktural-2',
     subCategory: 'Rangka Plafon',
     subCategoryUrl: '/produk-sub-struktural-rangka-plafon',
     heroBgImage: '/assets/struktural/hero-wall-angle.webp',

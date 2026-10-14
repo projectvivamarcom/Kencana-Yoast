@@ -10,25 +10,25 @@ const cards = [
     id: 0,
     title: 'CSR',
     image: '/assets/img/csr-2026.jpg',
-    link: '/articles/kencana-peduli-ypac-surabaya'
+    link: '/berita/kencana-peduli-ypac-surabaya'
   },
   {
     id: 1,
     title: 'Arch.ID',
     image: '/assets/img/section2.jpg',
-    link: '/articles/kencana-arch-id-inovasi-konstruksi'
+    link: '/berita/kencana-arch-id-inovasi-konstruksi'
   },
   {
     id: 2,
     title: 'Surabaya Vaganza',
     image: '/assets/img/vaganza.jpeg',
-    link: '/articles/kencana-surabaya-vaganza'
+    link: '/berita/kencana-surabaya-vaganza'
   },
   {
     id: 3,
     title: 'IMPACT+',
     image: '/assets/img/section3.jpg',
-    link: '/articles/kencana-impact-yogyakarta'
+    link: '/berita/kencana-impact-yogyakarta'
   }
 ]
 </script>

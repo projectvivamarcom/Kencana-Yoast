@@ -313,7 +313,7 @@ export const useRoofingAtapProducts = () => {
           ? 'Unlike zinc sheets, KENCANA light steel roofing delivers optimal durability and cool comfort. View full project details.'
           : 'Beda dengan Seng, Atap Baja Ringan KENCANA Tawarkan Ketahanan dan Kenyamanan Lebih Optimal. Lihat selengkapnya tentang proyek ini.',
         image: '/assets/roofing-walling/atap/proyek/kr5-zoom-out.jpg',
-        link: '/proyek'
+        link: '/proyek-kencana'
       },
       {
         id: 'kr9-680',
@@ -322,7 +322,7 @@ export const useRoofingAtapProducts = () => {
           ? 'Pyramid vs Hip Roof: Which one should you choose? View full project details.'
           : 'Atap Perisai dan Limas Itu Berbeda, Mending Pilih Mana? Lihat selengkapnya tentang proyek ini.',
         image: '/assets/roofing-walling/atap/proyek/kr9-limasan.jpg',
-        link: '/proyek'
+        link: '/proyek-kencana'
       },
       {
         id: 'kr5-rocky',
@@ -331,7 +331,7 @@ export const useRoofingAtapProducts = () => {
           ? 'Robust anti-leak roof for safe residential living while elevating home exterior aesthetics. View full project details.'
           : 'Atap Tangguh Anti Jebol, Solusi Hunian Aman Sekaligus Percantik Fasad Rumah. Lihat selengkapnya tentang proyek ini.',
         image: '/assets/roofing-walling/atap/proyek/kr5-rocky.jpg',
-        link: '/proyek'
+        link: '/proyek-kencana'
       },
       {
         id: 'gelombang-bulat',
@@ -340,7 +340,7 @@ export const useRoofingAtapProducts = () => {
           ? 'Asbestos roofing hazard? Here is the safe alternative to avoid health risks. View full project details.'
           : 'Atap Asbes Bahaya? Ini Penggantinya Supaya Terhindar dari Asbestosis. Lihat selengkapnya tentang proyek ini.',
         image: '/assets/roofing-walling/atap/proyek/gelombang-bulat.jpg',
-        link: '/proyek'
+        link: '/proyek-kencana'
       },
       {
         id: 'ecosnap-ecoclip',
@@ -349,7 +349,7 @@ export const useRoofingAtapProducts = () => {
           ? 'Both are boltless steel roofs, what are the key differences between Ecosnap and Ecoclip? View full project details.'
           : 'Sama-sama Atap Baja Ringan Boltless, Apa Bedanya Ecosnap dan Ecoclip? Lihat selengkapnya tentang proyek ini.',
         image: '/assets/roofing-walling/atap/proyek/ecosnap-ecoclip.jpg',
-        link: '/proyek'
+        link: '/proyek-kencana'
       }
     ]
   })
@@ -363,7 +363,7 @@ export const useRoofingAtapProducts = () => {
         ? 'Explore various implementations of KENCANA lightweight steel roof profiles across residential areas, warehousing complexes, and national industrial projects.'
         : 'Eksplorasi ragam implementasi profil penutup atap baja ringan KENCANA pada berbagai kawasan residensial, kompleks pergudangan, hingga infrastruktur industri berskala nasional.',
       image: '/assets/roofing-walling/atap/Mask-group-1.png',
-      href: '/proyek'
+      href: '/proyek-kencana'
     }
   })
 

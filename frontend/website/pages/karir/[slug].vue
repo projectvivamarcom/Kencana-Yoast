@@ -32,7 +32,10 @@ import { useMemberAuth } from '~/composables/useMemberAuth'
 import { useI18n } from '~/composables/useI18n'
 import CareerIncompleteModal from '~/components/career/CareerIncompleteModal.vue'
 
-definePageMeta({ layout: 'default' })
+definePageMeta({ 
+  layout: 'default',
+  alias: ['/jobs/:slug']
+})
 
 const { t, locale } = useI18n()
 

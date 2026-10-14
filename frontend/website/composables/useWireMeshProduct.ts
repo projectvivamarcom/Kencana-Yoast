@@ -47,7 +47,7 @@ export const useWireMeshProduct = () => {
     title: 'Wire Mesh',
     category: 'Wire Mesh',
     parentCategory: 'Produk',
-    parentCategoryUrl: '/products',
+    parentCategoryUrl: '/produk-struktural-2',
     subCategory: 'Struktural Decking',
     subCategoryUrl: '/products?cat=struktural-decking',
     heroBgImage: '/assets/struktural/hero-decking-wire_mesh.png',

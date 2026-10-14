@@ -7,20 +7,20 @@ const isPerusahaanOpen = ref(false)
 
 const navLinks = [
   { name: 'Beranda', path: '/' },
-  { name: 'Produk SNI', path: '/products' },
-  { name: 'Artikel & Edukasi', path: '/articles' },
+  { name: 'Produk SNI', path: '/produk' },
+  { name: 'Artikel & Edukasi', path: '/berita' },
   { name: 'Kontak', path: '/contact' },
 ]
 
 // Dropdown "Perusahaan"
-const perusahaanLink = { name: 'Perusahaan', path: '/about' }
+const perusahaanLink = { name: 'Perusahaan', path: '/perusahaan' }
 const perusahaanSubmenu = [
-  { name: 'Profil Perusahaan', path: '/about' },
-  { name: 'Sejarah Singkat', path: '/about#sejarah' },
-  { name: 'Visi & Misi', path: '/about#visi-misi' },
-  { name: 'Keunggulan Produk', path: '/about#keunggulan' },
-  { name: 'CABANG Kencana', path: '/branches' },
-  { name: 'Karir', path: '/careers' },
+  { name: 'Profil Perusahaan', path: '/perusahaan' },
+  { name: 'Sejarah Singkat', path: '/perusahaan#sejarah' },
+  { name: 'Visi & Misi', path: '/perusahaan#visi-misi' },
+  { name: 'Keunggulan Produk', path: '/perusahaan#keunggulan' },
+  { name: 'CABANG Kencana', path: '/distributor-kencana' },
+  { name: 'Karir', path: '/karir' },
 ]
 </script>
 
@@ -151,7 +151,7 @@ const perusahaanSubmenu = [
       <!-- Perusahaan + submenu (mobile, always expanded) -->
       <div class="border-t border-slate-100 pt-2">
         <NuxtLink 
-          to="/about"
+          to="/perusahaan"
           @click="isMobileOpen = false"
           class="block px-3 py-2 rounded-md text-sm font-bold text-slate-900"
         >

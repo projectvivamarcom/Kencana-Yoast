@@ -38,7 +38,7 @@ export const useStrukturalProducts = () => {
       {
         id: 'rangka-baja-ringan',
         title: isEn ? 'Lightweight Steel Truss' : 'Rangka Baja Ringan',
-        href: '/products?cat=rangka-baja-ringan',
+        href: '/produk-struktural-rangkaatap',
         image: '/assets/struktural/prod-rangka-atap.webp',
         alt: isEn ? 'Kencana Light Steel Truss' : 'Rangka Baja Ringan Kencana',
         description: isEn
@@ -48,7 +48,7 @@ export const useStrukturalProducts = () => {
       {
         id: 'rangka-baja-berat',
         title: isEn ? 'Heavy Structural Steel' : 'Rangka Baja Berat',
-        href: '/products?cat=rangka-baja-berat',
+        href: '/produk-sub-struktural-rangka-baja-berat',
         image: '/assets/struktural/prod-rangka-berat.webp',
         alt: isEn ? 'Kencana Heavy Structural Steel' : 'Rangka Baja Berat Kencana',
         description: isEn
@@ -58,7 +58,7 @@ export const useStrukturalProducts = () => {
       {
         id: 'rangka-partisi',
         title: isEn ? 'Partition Framing' : 'Rangka Partisi',
-        href: '/products?cat=rangka-partisi',
+        href: '/produk-sub-struktural-rangka-partisi',
         image: '/assets/struktural/prod-rangka-partisi.webp',
         alt: isEn ? 'Kencana Partition Framing' : 'Rangka Partisi Kencana',
         description: isEn
@@ -68,7 +68,7 @@ export const useStrukturalProducts = () => {
       {
         id: 'rangka-plafon',
         title: isEn ? 'Ceiling Framing' : 'Rangka Plafon',
-        href: '/products?cat=rangka-plafon',
+        href: '/produk-sub-struktural-rangka-plafon',
         image: '/assets/struktural/prod-rangka-plafon.webp',
         alt: isEn ? 'Kencana Ceiling Framing' : 'Rangka Plafon Kencana',
         description: isEn
@@ -78,7 +78,7 @@ export const useStrukturalProducts = () => {
       {
         id: 'struktural-decking',
         title: isEn ? 'Structural Floor Decking' : 'Struktural Decking',
-        href: '/products?cat=struktural-decking',
+        href: '/produk-sub-struktural-struktural-decking',
         image: '/assets/struktural/prod-struktural-decking.webp',
         alt: isEn ? 'Kencana Structural Decking' : 'Struktural Decking Kencana',
         description: isEn
@@ -88,7 +88,7 @@ export const useStrukturalProducts = () => {
       {
         id: 'pipa-galvanis',
         title: isEn ? 'Galvanized Pipes' : 'Pipa Galvanis',
-        href: '/products?cat=pipa-galvanis',
+        href: '/detail-produk-struktural-pipa-galvanis',
         image: '/assets/struktural/prod-pipa-galvanis.webp',
         alt: isEn ? 'Kencana Galvanized Pipes' : 'Pipa Galvanis Kencana',
         description: isEn
@@ -106,7 +106,7 @@ export const useStrukturalProducts = () => {
       description: isEn
         ? 'Explore various implementations of KENCANA structural steel systems across modern residential estates, commercial facilities, office buildings, and industrial warehouses in Indonesia.'
         : 'Eksplorasi ragam implementasi sistem baja struktural KENCANA pada berbagai kawasan perumahan modern, fasilitas komersial, gedung perkantoran, hingga pergudangan industri di seluruh Indonesia.',
-      href: '/proyek',
+      href: '/proyek-kencana',
       image: '/assets/struktural/banner-ref-proyek.png',
       alt: isEn ? 'Kencana Structural Project References' : 'Referensi Proyek Struktural Kencana'
     }
@@ -124,7 +124,7 @@ export const useStrukturalProducts = () => {
         description: isEn
           ? 'Technical analysis of load-bearing capacities and Zinium truss spans to support heavy clay roof tiles stably, precisely, and safely for years.'
           : 'Analisis teknis daya dukung beban dan bentang kuda-kuda truss Zinium untuk menopang genteng tanah liat berbobot berat secara stabil, presisi, dan aman bertahun-tahun.',
-        href: '/proyek',
+        href: '/proyek-kencana',
         image: '/assets/struktural/proyek-atap-smkn.jpg',
         badge: isEn ? 'Light Steel Roof Truss' : 'Rangka Atap Baja Ringan'
       },
@@ -137,7 +137,7 @@ export const useStrukturalProducts = () => {
         description: isEn
           ? 'Installation tips for cross-joints and wall angles on light steel ceiling hollow framing to keep ceiling surfaces flat, rigid, and ripple-free.'
           : 'Tips pemasangan sambungan cross joint dan wall angle pada hollow plafon baja ringan agar bidang plafon tetap rata, kokoh, dan tidak bergelombang.',
-        href: '/proyek',
+        href: '/proyek-kencana',
         image: '/assets/struktural/proyek-hollow-plafon.jpg',
         badge: isEn ? 'Ceiling Framing' : 'Rangka Plafon'
       },
@@ -150,7 +150,7 @@ export const useStrukturalProducts = () => {
         description: isEn
           ? 'Maximum time efficiency and strength of KENCANA modular furring systems for residential interiors, offices, and commercial high-rises.'
           : 'Efisiensi waktu dan kekuatan maksimal sistem rangka furing modular KENCANA untuk interior residensial, perkantoran, dan gedung komersial modern.',
-        href: '/proyek',
+        href: '/proyek-kencana',
         image: '/assets/struktural/proyek-furing-system.jpg',
         badge: isEn ? 'Ceiling Framing' : 'Rangka Plafon'
       }

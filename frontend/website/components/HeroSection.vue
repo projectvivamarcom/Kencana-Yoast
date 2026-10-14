@@ -14,28 +14,28 @@ const slides = computed(() => [
     title: t('home.hero_slide1_title'),
     highlight: 'KENCANA',
     buttonText: t('common.our_projects'),
-    buttonLink: '/about#proyek'
+    buttonLink: '/proyek-kencana'
   },
   {
     image: '/assets/img/header-photo1-1.webp',
     title: t('home.hero_slide2_title'),
     highlight: 'KENCANA',
     buttonText: t('common.our_projects'),
-    buttonLink: '/about#proyek'
+    buttonLink: '/proyek-kencana'
   },
   {
     image: '/assets/img/header-photo2.webp',
     title: t('home.hero_slide3_title'),
     highlight: 'KENCANA',
     buttonText: t('common.our_projects'),
-    buttonLink: '/about#proyek'
+    buttonLink: '/proyek-kencana'
   },
   {
     image: '/assets/img/proyek-kanalum.webp',
     title: t('home.hero_slide4_title'),
     highlight: 'KENCANA',
     buttonText: t('common.our_projects'),
-    buttonLink: '/about#proyek'
+    buttonLink: '/proyek-kencana'
   }
 ])
 

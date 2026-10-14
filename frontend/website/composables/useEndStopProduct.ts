@@ -47,7 +47,7 @@ export const useEndStopProduct = () => {
     title: 'End Stop',
     category: 'End Stop',
     parentCategory: 'Produk',
-    parentCategoryUrl: '/products',
+    parentCategoryUrl: '/produk-struktural-2',
     subCategory: 'Struktural Decking',
     subCategoryUrl: '/products?cat=struktural-decking',
     heroBgImage: '/assets/struktural/hero-decking-end_stop.webp',

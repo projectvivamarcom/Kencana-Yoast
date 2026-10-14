@@ -101,7 +101,7 @@ export const useSubStrukturalProducts = (categoryId?: string) => {
             ? 'See implementations of KENCANA light steel roof trusses across national residential estates, schools, places of worship, and public facilities.'
             : 'Lihat implementasi struktur kuda-kuda baja ringan KENCANA pada kawasan perumahan nasional, sekolah, rumah ibadah, dan fasilitas umum di seluruh Nusantara.',
           image: '/assets/struktural/banner-ref-proyek.png',
-          href: '/proyek'
+          href: '/proyek-kencana'
         },
         solutionHeading: isEn ? 'Reliability of KENCANA Roof Trusses' : 'Keandalan Kuda-Kuda Rangka Atap KENCANA',
         solutionDescription: isEn
@@ -116,7 +116,7 @@ export const useSubStrukturalProducts = (categoryId?: string) => {
               ? 'Explore creative light steel C-channel applications for flower racks, minimalist porch canopies, and workshop furniture.'
               : 'Eksplorasi ragam aplikasi kreatif kanal C baja ringan untuk rak bunga, kanopi teras minimalis, dan furnitur workshop fungsional berdaya jual tinggi.',
             image: '/assets/struktural/exp-kanal-c-rak.jpg',
-            href: '/proyek'
+            href: '/proyek-kencana'
           },
           {
             id: 'sol-atap-2',
@@ -126,7 +126,7 @@ export const useSubStrukturalProducts = (categoryId?: string) => {
               ? 'Technical review of why cutting with specialized steel snips preserves the Zinium anti-corrosion coating compared to abrasive heat grinders.'
               : 'Ulasan teknis mengapa memotong baja ringan dengan gunting khusus lebih aman menjaga lapisan pelindung anti karat Zinium dibandingkan gerinda panas.',
             image: '/assets/struktural/exp-kanal-c-potong.jpg',
-            href: '/proyek'
+            href: '/proyek-kencana'
           },
           {
             id: 'sol-atap-3',
@@ -136,7 +136,7 @@ export const useSubStrukturalProducts = (categoryId?: string) => {
               ? 'Guide for selecting the right asymmetrical batten thickness based on truss spacing and roof tile weight.'
               : 'Panduan memilih ketebalan reng asimetris yang sesuai dengan bentang kuda-kuda dan berat beban jenis genteng penutup yang digunakan.',
             image: '/assets/struktural/exp-reng-asimetris-th.png',
-            href: '/proyek'
+            href: '/proyek-kencana'
           },
           {
             id: 'sol-atap-4',
@@ -146,7 +146,7 @@ export const useSubStrukturalProducts = (categoryId?: string) => {
               ? 'The importance of precise roof pitch elevation and batten stability to prevent heavy rain from seeping under tile overlaps.'
               : 'Pentingnya presisi elevasi kemiringan atap dan kestabilan reng untuk mencegah air hujan meluap ke bawah celah genteng saat hujan deras.',
             image: '/assets/struktural/exp-reng-asimetris-kebanjiran.jpg',
-            href: '/proyek'
+            href: '/proyek-kencana'
           }
         ]
       },
@@ -217,7 +217,7 @@ export const useSubStrukturalProducts = (categoryId?: string) => {
             ? 'Portfolio of KENCANA heavy steel structures across logistics warehouses, manufacturing plants, and commercial facilities in Indonesia.'
             : 'Portofolio pemasangan konstruksi baja berat KENCANA pada gedung pergudangan logistik, pabrik manufaktur, dan sarana komersial di seluruh Indonesia.',
           image: '/assets/struktural/banner-ref-proyek.png',
-          href: '/proyek'
+          href: '/proyek-kencana'
         },
         solutionHeading: isEn ? 'Advantages of KENCANA Heavy Steel & Kanalum' : 'Keunggulan Baja Berat & Kanalum KENCANA',
         solutionDescription: isEn
@@ -232,7 +232,7 @@ export const useSubStrukturalProducts = (categoryId?: string) => {
               ? 'Project cost savings analysis thanks to factory-applied anti-corrosion coating eliminating primer paint.'
               : 'Analisis efisiensi biaya proyek hingga puluhan juta rupiah berkat lapisan anti korosi terpasang dari pabrik tanpa perlu cat meni primer.',
             image: '/assets/struktural/exp-kanalum-praktis.jpg',
-            href: '/proyek'
+            href: '/proyek-kencana'
           }
         ]
       },
@@ -287,7 +287,7 @@ export const useSubStrukturalProducts = (categoryId?: string) => {
             ? 'Implementation of KENCANA partition framing in multinational office buildings, hospitals, hotels, and apartments.'
             : 'Implementasi sistem rangka partisi KENCANA pada gedung perkantoran multinasional, rumah sakit, perhotelan, dan apartemen bertingkat.',
           image: '/assets/struktural/banner-ref-proyek.png',
-          href: '/proyek'
+          href: '/proyek-kencana'
         },
         solutionHeading: isEn ? 'KENCANA Partition Wall Innovations' : 'Inovasi Dinding Partisi KENCANA',
         solutionDescription: isEn
@@ -302,7 +302,7 @@ export const useSubStrukturalProducts = (categoryId?: string) => {
               ? 'Tips for selecting drywall framing thickness and vertical stud spacing for vibration-free partitions.'
               : 'Tips memilih ketebalan rangka partisi drywall dan susunan jarak stud vertikal untuk menghasilkan dinding partisi yang kokoh dan tidak bergetar.',
             image: '/assets/struktural/exp-partisi-sekat.jpg',
-            href: '/proyek'
+            href: '/proyek-kencana'
           },
           {
             id: 'sol-partisi-2',
@@ -312,7 +312,7 @@ export const useSubStrukturalProducts = (categoryId?: string) => {
               ? 'Lab verification of Kencana embossing ribs boosting moment of inertia and structural framing stiffness.'
               : 'Pembuktian laboratorium mengenai fungsi rusuk pengaku embossing Kencana dalam mendongkrak momen inersia dan kekakuan struktural rangka.',
             image: '/assets/struktural/exp-partisi-rusuk.jpg',
-            href: '/proyek'
+            href: '/proyek-kencana'
           }
         ]
       },
@@ -399,7 +399,7 @@ export const useSubStrukturalProducts = (categoryId?: string) => {
             ? 'Applications of KENCANA ceiling hollow and furring systems in hotel ballrooms, shopping centers, hospitals, and modern residences.'
             : 'Ragam aplikasi hollow plafon dan furing system KENCANA pada ballroom hotel, pusat perbelanjaan, rumah sakit, dan perumahan modern.',
           image: '/assets/struktural/banner-ref-proyek.png',
-          href: '/proyek'
+          href: '/proyek-kencana'
         },
         solutionHeading: isEn ? 'Neat, Level, and Anti-Sagging Ceiling Solutions' : 'Solusi Plafon Rapi, Rata, & Anti Letoy',
         solutionDescription: isEn
@@ -414,7 +414,7 @@ export const useSubStrukturalProducts = (categoryId?: string) => {
               ? 'Kencana architectural shadow line innovations blending minimalist aesthetics with easy contractor installation.'
               : 'Inovasi profil arsitektural shadow line Kencana yang memadukan estetika modern minimalis dengan kemudahan pemasangan kontraktor interior.',
             image: '/assets/struktural/exp-plafon-shadow.jpg',
-            href: '/proyek'
+            href: '/proyek-kencana'
           },
           {
             id: 'sol-plafon-2',
@@ -424,7 +424,7 @@ export const useSubStrukturalProducts = (categoryId?: string) => {
               ? 'Guide to calculating 60x60 cm vs 60x120 cm hanger grid spacing corresponding to 9mm or 12mm gypsum board weight.'
               : 'Panduan menghitung modul jarak gantungan hollow 60x60 cm vs 60x120 cm sesuai ketebalan papan gypsum 9mm atau 12mm.',
             image: '/assets/struktural/exp-plafon-wall-angle.png',
-            href: '/proyek'
+            href: '/proyek-kencana'
           },
           {
             id: 'sol-plafon-3',
@@ -434,7 +434,7 @@ export const useSubStrukturalProducts = (categoryId?: string) => {
               ? 'Importance of cross-joint techniques and quality SDS screws to prevent loose joints during temperature changes.'
               : 'Pentingnya teknik sambungan cross joint dan sekrup SDS berkualitas agar sambungan tidak longgar saat terjadi pemuaian suhu.',
             image: '/assets/struktural/exp-plafon-sambungan.jpg',
-            href: '/proyek'
+            href: '/proyek-kencana'
           },
           {
             id: 'sol-plafon-4',
@@ -444,7 +444,7 @@ export const useSubStrukturalProducts = (categoryId?: string) => {
               ? 'How wire hanger suspension and furring clips cut interior execution time by up to 40% in multi-story towers.'
               : 'Bagaimana sistem suspensi batang kawat rod dan klip furing memangkas durasi pengerjaan interior hingga 40% pada gedung bertingkat.',
             image: '/assets/struktural/exp-plafon-furing-modern.jpg',
-            href: '/proyek'
+            href: '/proyek-kencana'
           }
         ]
       },
@@ -547,7 +547,7 @@ export const useSubStrukturalProducts = (categoryId?: string) => {
             ? 'Implementation of KENCANA floor decking on apartments, hospitals, shopping centers, and thousands of 2-story residences.'
             : 'Penerapan floor decking KENCANA pada proyek apartemen, rumah sakit, pusat perbelanjaan, dan ribuan rumah tinggal 2 lantai di Nusantara.',
           image: '/assets/struktural/banner-ref-proyek.png',
-          href: '/proyek'
+          href: '/proyek-kencana'
         },
         solutionHeading: isEn ? 'Fast & Economical Floor Slab Casting Innovations' : 'Inovasi Pengecoran Lantai Cepat & Hemat',
         solutionDescription: isEn
@@ -562,7 +562,7 @@ export const useSubStrukturalProducts = (categoryId?: string) => {
               ? 'Save structural costs by up to 30% by combining steel beams with Ecodeck floor decking.'
               : 'Strategi menghemat biaya struktur hingga 30% pada rumah bertumbuh dengan mengombinasikan balok baja dan floordeck Ecodeck.',
             image: '/assets/struktural/exp-decking-rumah-tumbuh.jpg',
-            href: '/proyek'
+            href: '/proyek-kencana'
           },
           {
             id: 'sol-deck-2',
@@ -572,7 +572,7 @@ export const useSubStrukturalProducts = (categoryId?: string) => {
               ? 'Advantages of floor decking acting as permanent formwork and bottom reinforcement for concrete slabs.'
               : 'Kelebihan floordeck yang berfungsi ganda sebagai bekisting tetap sekaligus tulangan bawah pelat lantai beton bertingkat.',
             image: '/assets/struktural/exp-decking-lantai-dua.jpg',
-            href: '/proyek'
+            href: '/proyek-kencana'
           },
           {
             id: 'sol-deck-3',
@@ -582,7 +582,7 @@ export const useSubStrukturalProducts = (categoryId?: string) => {
               ? 'How corrugated ribs and mechanical locking embossments increase live and dead load carrying capacities.'
               : 'Bagaimana rusuk gelombang dan embos kuncian mekanik meningkatkan kapasitas dukung beban hidup dan beban mati lantai beton.',
             image: '/assets/struktural/exp-decking-floordeck-kekuatan.jpg',
-            href: '/proyek'
+            href: '/proyek-kencana'
           }
         ]
       }

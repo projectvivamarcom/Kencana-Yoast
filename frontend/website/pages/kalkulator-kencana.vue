@@ -28,6 +28,10 @@ import { useI18n } from '~/composables/useI18n'
 
 const { t, locale } = useI18n()
 
+definePageMeta({
+  alias: ['/kalkulator-baja-ringan-kencana', '/kalkulator']
+})
+
 import type {
   RoofInputs,
   MaterialCostConfig,

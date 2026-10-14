@@ -40,7 +40,7 @@ export const usePendukungProducts = () => {
       {
         id: 'talang',
         title: isEn ? 'Gutter System' : 'Talang System',
-        href: '/products?cat=talang',
+        href: '/detail-produk-pendukung-talang',
         image: '/assets/pendukung/talang_hub_card.webp',
         alt: isEn ? 'Kencana Gutter System' : 'Talang System Kencana',
         badge: 'ZINIUM DRAINAGE',
@@ -51,7 +51,7 @@ export const usePendukungProducts = () => {
       {
         id: 'baut',
         title: isEn ? 'Screws & Fasteners' : 'Baut & Fasteners',
-        href: '/products?cat=baut',
+        href: '/detail-produk-pendukung-baut',
         image: '/assets/pendukung/baut_hub_card.webp',
         alt: isEn ? 'Kencana Screws and Fasteners' : 'Baut dan Fasteners Kencana',
         badge: 'HIGH TENSILE FASTENERS',
@@ -62,7 +62,7 @@ export const usePendukungProducts = () => {
       {
         id: 'insulasi',
         title: isEn ? 'Bubble Insulation' : 'Bubble Insulation',
-        href: '/products?cat=insulasi',
+        href: '/detail-produk-pendukung-bubble-insulation',
         image: '/assets/pendukung/insulasi_hub_card.webp',
         alt: isEn ? 'Kencana Bubble Insulation' : 'Bubble Insulation Kencana',
         badge: 'THERMAL & ACOUSTIC',
