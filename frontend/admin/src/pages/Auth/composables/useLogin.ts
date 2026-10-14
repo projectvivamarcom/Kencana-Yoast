@@ -7,10 +7,10 @@ export function useLogin() {
   const route = useRoute()
   const authStore = useAuthStore()
 
-  const email = ref('superadmin@example.com')
-  const password = ref('password123')
+  const email = ref('')
+  const password = ref('')
   const showPassword = ref(false)
-  const rememberMe = ref(true)
+  const rememberMe = ref(false)
   const errorMessage = ref<string | null>(null)
   const isSubmitting = ref(false)
 
