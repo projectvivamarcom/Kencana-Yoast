@@ -49,7 +49,7 @@ export const useURunnerProduct = () => {
     title: 'U Runner',
     category: 'U Runner',
     parentCategory: 'Produk',
-    parentCategoryUrl: '/products',
+    parentCategoryUrl: '/produk-struktural-2',
     subCategory: 'Rangka Partisi',
     subCategoryUrl: '/produk-sub-struktural-rangka-partisi',
     heroBgImage: '/assets/struktural/hero-u-runner.webp',

@@ -18,6 +18,10 @@ const route = useRoute()
 const router = useRouter()
 const { resetPassword, openAuthModal } = useMemberAuth()
 
+definePageMeta({
+  alias: ['/reset-password']
+})
+
 // Page Meta & SEO Head
 useHead({
   title: 'Atur Ulang Kata Sandi - KENCANA Member Area',

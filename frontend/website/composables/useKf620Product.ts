@@ -47,7 +47,7 @@ export const useKf620Product = () => {
     title: 'KF-620',
     category: 'KF-620',
     parentCategory: 'Produk',
-    parentCategoryUrl: '/products',
+    parentCategoryUrl: '/produk-struktural-2',
     subCategory: 'Struktural Decking',
     subCategoryUrl: '/products?cat=struktural-decking',
     heroBgImage: '/assets/struktural/hero-decking-kf_620.webp',

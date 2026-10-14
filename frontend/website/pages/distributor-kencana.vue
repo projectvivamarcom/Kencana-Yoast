@@ -38,7 +38,7 @@ onMounted(() => {
 })
 
 definePageMeta({
-  alias: ['/distributor-kencana', '/cabang']
+  alias: ['/branches', '/cabang']
 })
 
 const branchMapRef = ref<any>(null)

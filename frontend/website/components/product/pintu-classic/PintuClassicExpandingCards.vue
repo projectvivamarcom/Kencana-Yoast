@@ -22,7 +22,7 @@ const items = computed<AccordionItem[]>(() => [
       ? 'Tips to keep bathroom doors mold-free. Learn more about this project.'
       : 'Trik Agar Pintu Kamar Mandi Bebas dari Jamur. Lihat selengkapnya tentang proyek ini.',
     image: '/assets/pintu/classic/accordion-km-1.webp',
-    link: '/articles/trik-agar-pintu-kamar-mandi-bebas-dari-jamur'
+    link: '/berita/trik-agar-pintu-kamar-mandi-bebas-dari-jamur'
   },
   {
     id: 2,
@@ -31,7 +31,7 @@ const items = computed<AccordionItem[]>(() => [
       ? 'KENCANA Room Doors: Aesthetics and durability crafted with pride. Learn more about this project.'
       : 'Pintu Ruangan KENCANA: Estetika dan Durabilitas Karya Anak Bangsa. Lihat selengkapnya tentang proyek ini.',
     image: '/assets/pintu/classic/accordion-ruangan-2.webp',
-    link: '/articles/pintu-ruangan-kencana-baja-ringan'
+    link: '/berita/pintu-ruangan-kencana-baja-ringan'
   },
   {
     id: 3,
@@ -40,7 +40,7 @@ const items = computed<AccordionItem[]>(() => [
       ? 'KENCANA Bathroom Doors: Completing the look of minimalist modern homes. Learn more about this project.'
       : 'Pintu Kamar Mandi KENCANA, Jadi Pelengkap Tampilan Rumah Minimalis. Lihat selengkapnya tentang proyek ini.',
     image: '/assets/pintu/classic/accordion-km-1.webp',
-    link: '/articles/pintu-kamar-mandi-kencana-jadi-pelengkap-tampilan-rumah-minimalis'
+    link: '/berita/pintu-kamar-mandi-kencana-jadi-pelengkap-tampilan-rumah-minimalis'
   }
 ])
 

@@ -195,7 +195,7 @@ const otherProducts = computed(() => {
         </div>
 
         <NuxtLink
-          to="/products?cat=rangka-baja-ringan"
+          to="/produk-struktural-rangkaatap"
           class="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-[#E31E24] hover:text-red-700 transition-colors shrink-0"
         >
           <span>Lihat Semua Produk Rangka</span>

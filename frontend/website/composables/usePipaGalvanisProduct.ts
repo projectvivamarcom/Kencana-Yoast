@@ -65,7 +65,7 @@ export const usePipaGalvanisProduct = () => {
   title: 'Pipa Hollow Galvanis',
   category: 'Pipa Galvanis',
   parentCategory: 'Produk',
-  parentCategoryUrl: '/products',
+  parentCategoryUrl: '/produk-struktural-2',
   subCategory: 'Struktural',
   subCategoryUrl: '/products?cat=pipa-galvanis',
   heroBgImage: '/assets/img/pipa/pipagalv.jpg',

@@ -48,7 +48,7 @@ export const useFuringProduct = () => {
     title: 'Furing System',
     category: 'Furing System',
     parentCategory: 'Produk',
-    parentCategoryUrl: '/products',
+    parentCategoryUrl: '/produk-struktural-2',
     subCategory: 'Rangka Plafon',
     subCategoryUrl: '/produk-sub-struktural-rangka-plafon',
     heroBgImage: '/assets/struktural/hero-furing.webp',

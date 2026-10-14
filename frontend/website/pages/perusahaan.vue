@@ -8,7 +8,7 @@ const { t, locale } = useI18n()
 useHeroScroll('#about-content')
 
 definePageMeta({
-  alias: ['/perusahaan']
+  alias: ['/about']
 })
 
 const isVideoLoaded = ref(false)

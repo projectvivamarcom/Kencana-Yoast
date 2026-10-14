@@ -19,7 +19,16 @@ export default defineNuxtConfig({
   routeRules: {
     '/api/v1/**': { proxy: 'http://127.0.0.1:8080/api/v1/**' },
     '/uploads/**': { proxy: 'http://127.0.0.1:8080/uploads/**' },
-    '/storage/**': { proxy: 'http://127.0.0.1:8080/storage/**' }
+    '/storage/**': { proxy: 'http://127.0.0.1:8080/storage/**' },
+    '/about': { redirect: { to: '/perusahaan', statusCode: 301 } },
+    '/branches': { redirect: { to: '/distributor-kencana', statusCode: 301 } },
+    '/cabang': { redirect: { to: '/distributor-kencana', statusCode: 301 } },
+    '/articles': { redirect: { to: '/berita', statusCode: 301 } },
+    '/articles/**': { redirect: { to: '/berita/**', statusCode: 301 } },
+    '/proyek': { redirect: { to: '/proyek-kencana', statusCode: 301 } },
+    '/reset-password': { redirect: { to: '/password-reset', statusCode: 301 } },
+    '/products': { redirect: { to: '/produk', statusCode: 301 } },
+    '/products/**': { redirect: { to: '/produk/**', statusCode: 301 } }
   },
 
   runtimeConfig: {

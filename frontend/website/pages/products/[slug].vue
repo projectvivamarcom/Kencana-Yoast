@@ -77,7 +77,7 @@ const handleDownloadBrochure = () => {
     <div class="max-w-[1300px] mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
       <!-- Breadcrumb / Back Link -->
       <div>
-        <NuxtLink to="/products" class="inline-flex items-center space-x-1.5 text-xs font-bold text-red-600 hover:text-red-700 hover:underline">
+        <NuxtLink to="/produk" class="inline-flex items-center space-x-1.5 text-xs font-bold text-red-600 hover:text-red-700 hover:underline">
           <ArrowLeft class="w-3.5 h-3.5" />
           <span>{{ t('product_page.back_to_catalog') }}</span>
         </NuxtLink>
@@ -165,7 +165,7 @@ const handleDownloadBrochure = () => {
 
       <div v-else class="text-center py-20">
         <h2 class="text-xl font-bold text-slate-800">{{ t('product_page.not_found') }}</h2>
-        <NuxtLink to="/products" class="text-red-600 underline text-sm mt-2 inline-block">
+        <NuxtLink to="/produk" class="text-red-600 underline text-sm mt-2 inline-block">
           {{ t('product_page.back_to_catalog') }}
         </NuxtLink>
       </div>

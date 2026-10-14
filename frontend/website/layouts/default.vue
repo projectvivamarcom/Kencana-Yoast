@@ -16,19 +16,22 @@ onMounted(() => {
 
 const overlayPages = [
   '/', 
-  '/about', 
   '/perusahaan', 
+  '/about', 
+  '/produk',
   '/products', 
-  '/proyek', 
   '/proyek-kencana', 
+  '/proyek', 
+  '/berita', 
   '/articles', 
-  '/branches', 
   '/distributor-kencana',
+  '/branches', 
   '/cabang',
   '/karir', 
   '/careers', 
-  '/kalkulator', 
+  '/kalkulator-baja-ringan-kencana',
   '/kalkulator-kencana', 
+  '/kalkulator', 
   '/contact',
   '/produk-sub-page-dekoratif-louvre',
   '/products/dekoratif-louvre',
@@ -40,6 +43,7 @@ const overlayPages = [
   '/products/dekoratif-para-para',
   '/produk/dekoratif-para-para',
   '/detail-produk-dekoratif-para-para',
+  '/produk-sub-dekoratif-pintu',
   '/produk-sub-page-dekoratif-pintu',
   '/produk-sub-dekoratif-pintu-classic',
   '/produk-sub-page-dekoratif-pintu-km',
@@ -50,6 +54,7 @@ const isOverlayPage = computed(() => {
   const p = route.path
   return (
     overlayPages.includes(p) ||
+    p.startsWith('/berita/') ||
     p.startsWith('/articles/') ||
     p.startsWith('/produk-sub-') ||
     p.startsWith('/detail-produk-') ||

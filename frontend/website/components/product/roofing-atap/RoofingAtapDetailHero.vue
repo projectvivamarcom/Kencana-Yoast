@@ -22,7 +22,7 @@ const isTechnicalModalOpen = ref(false)
     <div class="w-full max-w-[1300px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
       <!-- Breadcrumb Nav -->
       <nav class="flex items-center gap-2 text-xs sm:text-sm text-slate-400 font-medium mb-6" aria-label="Breadcrumb">
-        <NuxtLink to="/products" class="hover:text-white transition-colors">
+        <NuxtLink to="/produk" class="hover:text-white transition-colors">
           {{ t('breadcrumb.products') }}
         </NuxtLink>
         <ChevronRight class="w-3.5 h-3.5 text-slate-500" />

@@ -14,7 +14,7 @@ const { categoryCards } = usePendukungProducts()
     <!-- Breadcrumb -->
     <div class="mb-8 sm:mb-10">
       <nav class="flex items-center gap-2 text-xs sm:text-sm text-slate-500 font-medium" :aria-label="isEn ? 'Breadcrumb' : 'Breadcrumb'">
-        <NuxtLink to="/products" class="hover:text-[#E31E24] transition-colors">
+        <NuxtLink to="/produk" class="hover:text-[#E31E24] transition-colors">
           {{ isEn ? 'Products' : 'Produk' }}
         </NuxtLink>
         <ChevronRight class="w-3.5 h-3.5 text-slate-400" />

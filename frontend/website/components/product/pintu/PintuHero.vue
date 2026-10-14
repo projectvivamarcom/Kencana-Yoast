@@ -35,7 +35,7 @@ const scrollTo = (id: string) => {
       <nav aria-label="Breadcrumb" class="mb-6 sm:mb-8">
         <ol class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-xs text-slate-300 font-medium">
           <li>
-            <NuxtLink to="/products" class="hover:text-white transition-colors">
+            <NuxtLink to="/produk" class="hover:text-white transition-colors">
               {{ isEn ? 'Products' : 'Produk' }}
             </NuxtLink>
           </li>

@@ -38,7 +38,7 @@ export const useProductCatalog = () => {
       id: 'roofing-walling',
       title: 'Roofing & Walling',
       subTitle: locale.value === 'en' ? 'Products' : 'Produk',
-      href: '/products?cat=roofing',
+      href: '/produk-roofing-wailling-2',
       image: '/assets/img/produk/cat-roofing.png',
       alt: 'Produk Roofing and Walling Kencana'
     },
@@ -46,7 +46,7 @@ export const useProductCatalog = () => {
       id: 'struktural',
       title: locale.value === 'en' ? 'Structural' : 'Struktural',
       subTitle: locale.value === 'en' ? 'Products' : 'Produk',
-      href: '/products?cat=struktural',
+      href: '/produk-struktural-2',
       image: '/assets/img/produk/cat-struktural.png',
       alt: 'Produk Baja Struktural Kencana'
     },
@@ -54,7 +54,7 @@ export const useProductCatalog = () => {
       id: 'greenhouse',
       title: locale.value === 'en' ? 'Greenhouse Frame' : 'Kerangka Green House',
       subTitle: locale.value === 'en' ? 'Products' : 'Produk',
-      href: '/products?cat=greenhouse',
+      href: '/detail-produk-struktural-green-house-spring-clip',
       image: '/assets/img/produk/cat-greenhouse.png',
       alt: 'Produk Kerangka Green House Kencana'
     },
@@ -70,7 +70,7 @@ export const useProductCatalog = () => {
       id: 'pendukung',
       title: locale.value === 'en' ? 'Supporting' : 'Pendukung',
       subTitle: locale.value === 'en' ? 'Products' : 'Produk',
-      href: '/products?cat=pendukung',
+      href: '/produk-pendukung',
       image: '/assets/img/produk/cat-pendukung.png',
       alt: 'Produk Komponen Pendukung Kencana'
     }

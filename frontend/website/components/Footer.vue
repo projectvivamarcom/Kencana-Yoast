@@ -138,10 +138,10 @@ const subscribe = () => {
                 {{ t('footer.about_us') }}
               </h3>
               <ul class="space-y-1.5 sm:space-y-2 text-white/95">
-                <li><NuxtLink to="/about" class="hover:underline">{{ t('footer.our_company') }}</NuxtLink></li>
+                <li><NuxtLink to="/perusahaan" class="hover:underline">{{ t('footer.our_company') }}</NuxtLink></li>
                 <li><a href="https://wa.me/6281131158000" target="_blank" class="hover:underline">{{ t('footer.contact_halo') }}</a></li>
-                <li><NuxtLink to="/articles" class="hover:underline">{{ t('footer.news_events') }}</NuxtLink></li>
-                <li><NuxtLink to="/branches" class="hover:underline">{{ t('footer.branches_title') }}</NuxtLink></li>
+                <li><NuxtLink to="/berita" class="hover:underline">{{ t('footer.news_events') }}</NuxtLink></li>
+                <li><NuxtLink to="/distributor-kencana" class="hover:underline">{{ t('footer.branches_title') }}</NuxtLink></li>
               </ul>
             </div>
 
@@ -152,7 +152,7 @@ const subscribe = () => {
                   {{ t('footer.products_col') }}
                 </h3>
                 <ul class="space-y-1.5 sm:space-y-2 text-white/95">
-                  <li><NuxtLink to="/about#proyek" class="hover:underline">{{ t('footer.project_portfolio') }}</NuxtLink></li>
+                  <li><NuxtLink to="/proyek-kencana" class="hover:underline">{{ t('footer.project_portfolio') }}</NuxtLink></li>
                   <li><NuxtLink to="/kalkulator-kencana" class="hover:underline">{{ t('footer.cost_estimation') }}</NuxtLink></li>
                 </ul>
               </div>
@@ -164,7 +164,7 @@ const subscribe = () => {
                 </h3>
                 <ul class="space-y-1.5 text-white/95">
                   <li><NuxtLink to="/#faqs" class="hover:underline">{{ t('footer.faqs') }}</NuxtLink></li>
-                  <li><NuxtLink to="/branches" class="hover:underline">{{ t('footer.depo_network') }}</NuxtLink></li>
+                  <li><NuxtLink to="/distributor-kencana" class="hover:underline">{{ t('footer.depo_network') }}</NuxtLink></li>
                   <li><NuxtLink to="/contact" class="hover:underline">{{ t('footer.contact_us_link') }}</NuxtLink></li>
                 </ul>
               </div>
@@ -177,7 +177,7 @@ const subscribe = () => {
               </h3>
               <ul class="space-y-2 text-white/95">
                 <li><NuxtLink to="/#faqs" class="hover:underline">{{ t('footer.faqs') }}</NuxtLink></li>
-                <li><NuxtLink to="/branches" class="hover:underline">{{ t('footer.depo_network') }}</NuxtLink></li>
+                <li><NuxtLink to="/distributor-kencana" class="hover:underline">{{ t('footer.depo_network') }}</NuxtLink></li>
                 <li><NuxtLink to="/contact" class="hover:underline">{{ t('footer.contact_us_link') }}</NuxtLink></li>
               </ul>
             </div>

@@ -184,7 +184,7 @@ export const useRoofingAksesorisProducts = () => {
           ? 'Technical guide for preventing early corrosion on ridge caps and light steel roof frames.'
           : 'Panduan teknis pencegahan korosi dini pada nok dan rangka atap baja ringan.',
         image: '/assets/roofing-walling/aksesoris/proyek/pantang-karat.jpg',
-        link: '/proyek'
+        link: '/proyek-kencana'
       },
       {
         id: 'turbin-berisik',
@@ -194,7 +194,7 @@ export const useRoofingAksesorisProducts = () => {
           ? 'Solutions for noise issues and tips for choosing quality silent turbine ventilators.'
           : 'Solusi mengatasi suara bising dan tips memilih turbin ventilator berkualitas tanpa gangguan bunyi.',
         image: '/assets/roofing-walling/aksesoris/proyek/turbin-berisik.jpg',
-        link: '/proyek'
+        link: '/proyek-kencana'
       },
       {
         id: 'rangka-kayu-vs-baja',
@@ -206,7 +206,7 @@ export const useRoofingAksesorisProducts = () => {
           ? 'Real cost analysis of roof, ridge cap, and light steel framing installation versus wood.'
           : 'Analisis perbandingan biaya riil pemasangan atap, nok, dan rangka baja ringan versus kayu.',
         image: '/assets/roofing-walling/aksesoris/proyek/rangka-kayu-vs-baja.webp',
-        link: '/proyek'
+        link: '/proyek-kencana'
       },
       {
         id: 'kesalahan-baja-berkarat',
@@ -218,7 +218,7 @@ export const useRoofingAksesorisProducts = () => {
           ? 'Understand critical storage, cutting, and ridge cap installation factors frequently overlooked in the field.'
           : 'Ketahui faktor kritis penyimpanan, pemotongan, dan pemasangan nok yang sering diabaikan di lapangan.',
         image: '/assets/roofing-walling/aksesoris/proyek/kesalahan-baja-berkarat.webp',
-        link: '/proyek'
+        link: '/proyek-kencana'
       }
     ]
   })
@@ -234,7 +234,7 @@ export const useRoofingAksesorisProducts = () => {
         ? 'Explore various implementations of KENCANA ridge caps and turbine ventilators across modern residential, warehousing, and commercial buildings in Indonesia.'
         : 'Eksplorasi ragam implementasi nok dan turbin ventilator KENCANA pada berbagai kompleks perumahan modern, pergudangan, hingga gedung komersial di penjuru Indonesia.',
       image: '/assets/roofing-walling/atap/Mask-group-1.png',
-      href: '/proyek'
+      href: '/proyek-kencana'
     }
   })
 

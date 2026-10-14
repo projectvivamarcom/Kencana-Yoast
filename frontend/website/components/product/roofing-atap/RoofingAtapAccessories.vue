@@ -21,7 +21,7 @@ const generalAccessories = computed(() => {
         ? 'Standard C-Ridge and custom flashings made from high-precision Zinium to seal roof intersections 100% waterproof.'
         : 'Nok standar (C-Ridge) dan flashing kustom berbahan Zinium presisi tinggi untuk menutup pertemuan atap agar 100% kedap air.',
       image: '/assets/roofing-walling/atap/Group-48096589.png',
-      link: '/products',
+      link: '/sub-produk-roofing-wailling-aksesoris',
       badge: 'Zinium Steel'
     },
     {
@@ -31,7 +31,7 @@ const generalAccessories = computed(() => {
         ? 'Self-drilling screws with Ruspert coating corrosion-resistant up to 1000 hours salt spray test, with flexible EPDM waterproof washers.'
         : 'Sekrup self-drilling dengan coating Ruspert tahan korosi hingga 1000 jam salt spray test, dilengkapi washer EPDM fleksibel kedap air.',
       image: '/assets/pendukung/baut_hub_card.webp',
-      link: '/products?cat=baut',
+      link: '/detail-produk-pendukung-baut',
       badge: 'Ruspert Coating'
     },
     {
@@ -41,7 +41,7 @@ const generalAccessories = computed(() => {
         ? 'Solar heat radiation barrier with reflective double foil and air bubbles to keep room temperatures cool and muffle rain noise.'
         : 'Peredam radiasi panas matahari dengan reflective double foil dan gelembung udara untuk menjaga suhu ruangan sejuk serta meredam suara hujan.',
       image: '/assets/pendukung/insulasi_hub_card.webp',
-      link: '/products?cat=insulasi',
+      link: '/detail-produk-pendukung-bubble-insulation',
       badge: 'Thermal Barrier'
     },
     {
@@ -51,7 +51,7 @@ const generalAccessories = computed(() => {
         ? 'Precision square gutter system with drop outlets, elbow joints, and sturdy hangers for efficient heavy rain flow.'
         : 'Saluran talang kotak presisi dengan corong, sambungan elbow, dan gantungan kokoh untuk mengalirkan air hujan deras secara efisien.',
       image: '/assets/pendukung/talang_hub_card.webp',
-      link: '/products?cat=talang',
+      link: '/detail-produk-pendukung-talang',
       badge: 'Heavy Rain Flow'
     }
   ]

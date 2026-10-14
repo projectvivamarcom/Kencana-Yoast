@@ -150,20 +150,20 @@ const toggleDropdown = (name: string) => {
 
 const perusahaanColumns = computed(() => [
   [
-    { name: t('nav.history_brief'), href: '/about#sejarah' },
-    { name: t('nav.vision_mission'), href: '/about#visi-misi' },
-    { name: t('nav.product_advantages'), href: '/about#keunggulan' }
+    { name: t('nav.history_brief'), href: '/perusahaan#sejarah' },
+    { name: t('nav.vision_mission'), href: '/perusahaan#visi-misi' },
+    { name: t('nav.product_advantages'), href: '/perusahaan#keunggulan' }
   ],
   [
-    { name: t('nav.kencana_branches'), href: '/branches' }
+    { name: t('nav.kencana_branches'), href: '/distributor-kencana' }
   ]
 ])
 
 const perusahaanItems = computed(() => [
-  { name: t('nav.history_brief'), href: '/about#sejarah' },
-  { name: t('nav.vision_mission'), href: '/about#visi-misi' },
-  { name: t('nav.product_advantages'), href: '/about#keunggulan' },
-  { name: t('nav.kencana_branches'), href: '/branches' }
+  { name: t('nav.history_brief'), href: '/perusahaan#sejarah' },
+  { name: t('nav.vision_mission'), href: '/perusahaan#visi-misi' },
+  { name: t('nav.product_advantages'), href: '/perusahaan#keunggulan' },
+  { name: t('nav.kencana_branches'), href: '/distributor-kencana' }
 ])
 
 const produkCategories = computed(() => [
@@ -173,8 +173,8 @@ const produkCategories = computed(() => [
     items: [
       { name: t('nav.sub_ceiling'), href: '/produk-sub-page-dekoratif-ceilling' },
       { name: t('nav.sub_louvre'), href: '/produk-sub-page-dekoratif-louvre' },
-      { name: t('nav.sub_doors'), href: '/produk-sub-dekoratif-pintu-classic' },
-      { name: t('nav.sub_parapara'), href: '/produk-sub-page-dekoratif-para-para' }
+      { name: t('nav.sub_doors'), href: '/produk-sub-dekoratif-pintu' },
+      { name: t('nav.sub_parapara'), href: '/detail-produk-dekoratif-para-para' }
     ]
   },
   {
@@ -182,36 +182,36 @@ const produkCategories = computed(() => [
     href: '/produk-roofing-wailling-2',
     items: [
       { name: t('nav.sub_roof'), href: '/produk-roofing-wailling-atap' },
-      { name: t('nav.sub_tiles'), href: '/products?cat=genteng' },
-      { name: t('nav.sub_accessories'), href: '/products?cat=aksesoris' },
+      { name: t('nav.sub_tiles'), href: '/sub-produk-roofing-wailling-genteng' },
+      { name: t('nav.sub_accessories'), href: '/sub-produk-roofing-wailling-aksesoris' },
     ]
   },
   {
     title: t('nav.cat_greenhouse'),
-    href: '/products?cat=greenhouse',
+    href: '/detail-produk-struktural-green-house-spring-clip',
     items: [
-      { name: t('nav.sub_springclip'), href: '/products?cat=greenhouse' },
+      { name: t('nav.sub_springclip'), href: '/detail-produk-struktural-green-house-spring-clip' },
     ]
   },
   {
     title: t('nav.cat_structural'),
     href: '/produk-struktural-2',
     items: [
-      { name: t('nav.sub_truss'), href: '/products?cat=rangka-baja-ringan' },
-      { name: t('nav.sub_heavy_steel'), href: '/products?cat=rangka-baja-berat' },
-      { name: t('nav.sub_partition'), href: '/products?cat=rangka-partisi' },
-      { name: t('nav.sub_ceiling_frame'), href: '/products?cat=rangka-plafon' },
-      { name: t('nav.sub_decking'), href: '/products?cat=struktural-decking' },
-      { name: t('nav.sub_galvanized_pipe'), href: '/products?cat=pipa-galvanis' }
+      { name: t('nav.sub_truss'), href: '/produk-struktural-rangkaatap' },
+      { name: t('nav.sub_heavy_steel'), href: '/produk-sub-struktural-rangka-baja-berat' },
+      { name: t('nav.sub_partition'), href: '/produk-sub-struktural-rangka-partisi' },
+      { name: t('nav.sub_ceiling_frame'), href: '/produk-sub-struktural-rangka-plafon' },
+      { name: t('nav.sub_decking'), href: '/produk-sub-struktural-struktural-decking' },
+      { name: t('nav.sub_galvanized_pipe'), href: '/detail-produk-struktural-pipa-galvanis' }
     ]
   },
   {
     title: t('nav.cat_supporting'),
     href: '/produk-pendukung',
     items: [
-      { name: t('nav.sub_gutters'), href: '/products?cat=talang' },
-      { name: t('nav.sub_screws'), href: '/products?cat=baut' },
-      { name: t('nav.sub_insulation'), href: '/products?cat=insulasi' }
+      { name: t('nav.sub_gutters'), href: '/detail-produk-pendukung-talang' },
+      { name: t('nav.sub_screws'), href: '/detail-produk-pendukung-baut' },
+      { name: t('nav.sub_insulation'), href: '/detail-produk-pendukung-bubble-insulation' }
     ]
   }
 ])
@@ -219,17 +219,20 @@ const overlayPaths = [
   '/', 
   '/perusahaan', 
   '/about', 
+  '/produk',
   '/products', 
-  '/proyek', 
   '/proyek-kencana', 
+  '/proyek', 
+  '/berita',
   '/articles', 
+  '/distributor-kencana', 
   '/branches', 
-  '/distributor-kencana',
   '/cabang',
   '/karir', 
   '/careers', 
-  '/kalkulator', 
+  '/kalkulator-baja-ringan-kencana',
   '/kalkulator-kencana', 
+  '/kalkulator', 
   '/contact',
   '/produk-sub-page-dekoratif-louvre',
   '/products/dekoratif-louvre',
@@ -242,7 +245,7 @@ const overlayPaths = [
   '/products/dekoratif-para-para',
   '/produk/dekoratif-para-para',
   '/detail-produk-dekoratif-para-para',
-  '/produk-sub-page-dekoratif-pintu',
+  '/produk-sub-dekoratif-pintu',
   '/produk-sub-dekoratif-pintu-classic',
   '/produk-sub-page-dekoratif-pintu-km',
   '/detail-produk-dekoratif-pintu-ruangan',
@@ -252,6 +255,7 @@ const isOverlayHero = computed(() => {
   const p = route.path
   return (
     overlayPaths.includes(p) ||
+    p.startsWith('/berita/') ||
     p.startsWith('/articles/') ||
     p.startsWith('/produk-sub-') ||
     p.startsWith('/detail-produk-') ||
@@ -263,15 +267,15 @@ const isTransparent = computed(() => isOverlayHero.value && !isScrolled.value &&
 
 // Search Results Quick Data
 const searchableItems = computed(() => [
-  { name: 'Portofolio Proyek Kencana Baja Ringan', type: t('nav.projects'), link: '/proyek' },
-  { name: 'Atap Baja Ringan Spandek', type: t('nav.products'), link: '/products?cat=atap' },
-  { name: 'Genteng Metal Pasir & Polos', type: t('nav.products'), link: '/products?cat=genteng' },
-  { name: 'Truss & Reng Baja Ringan SNI', type: t('nav.products'), link: '/products?cat=rangka-baja-ringan' },
-  { name: 'Hollow Plafon & Furing', type: t('nav.products'), link: '/products?cat=rangka-plafon' },
+  { name: 'Portofolio Proyek Kencana Baja Ringan', type: t('nav.projects'), link: '/proyek-kencana' },
+  { name: 'Atap Baja Ringan Spandek', type: t('nav.products'), link: '/produk-roofing-wailling-atap' },
+  { name: 'Genteng Metal Pasir & Polos', type: t('nav.products'), link: '/sub-produk-roofing-wailling-genteng' },
+  { name: 'Truss & Reng Baja Ringan SNI', type: t('nav.products'), link: '/produk-struktural-rangkaatap' },
+  { name: 'Hollow Plafon & Furing', type: t('nav.products'), link: '/produk-sub-struktural-rangka-plafon' },
   { name: 'Kalkulator Baja Ringan Kencana', type: t('nav.calculator'), link: '/kalkulator-kencana' },
   { name: 'Lowongan Kerja PT Kencana Maju Bersama', type: t('nav.careers'), link: '/karir' },
-  { name: 'Daftar 50+ Cabang Kencana di Indonesia', type: t('nav.branches'), link: '/branches' },
-  { name: 'Profil PT Kencana Maju Bersama', type: t('nav.company'), link: '/about' }
+  { name: 'Daftar 50+ Cabang Kencana di Indonesia', type: t('nav.branches'), link: '/distributor-kencana' },
+  { name: 'Profil PT Kencana Maju Bersama', type: t('nav.company'), link: '/perusahaan' }
 ])
 
 const searchResults = computed(() => {
@@ -351,10 +355,10 @@ const searchResults = computed(() => {
             @mouseleave="handleMouseLeave"
           >
             <NuxtLink 
-              to="/about"
+              to="/perusahaan"
               class="py-2 transition-colors duration-300 font-medium cursor-pointer"
               :class="[
-                (activeDropdown === 'perusahaan' || route.path === '/about' || route.path.startsWith('/perusahaan'))
+                (activeDropdown === 'perusahaan' || route.path === '/perusahaan' || route.path.startsWith('/perusahaan') || route.path === '/about')
                   ? 'text-[#E3000F] font-bold'
                   : (isTransparent ? 'text-white hover:text-[#E3000F]' : 'text-slate-900 hover:text-[#E3000F]')
               ]"
@@ -375,7 +379,7 @@ const searchResults = computed(() => {
 
           <!-- Berita Link -->
           <NuxtLink 
-            to="/articles" 
+            to="/berita" 
             class="py-2 transition-colors duration-300"
             :class="isTransparent ? 'text-white hover:text-[#E3000F]' : 'text-slate-900 hover:text-[#E3000F]'"
             active-class="!text-[#E3000F]"
@@ -385,7 +389,7 @@ const searchResults = computed(() => {
 
           <!-- Proyek Link -->
           <NuxtLink 
-            to="/proyek" 
+            to="/proyek-kencana" 
             class="py-2 transition-colors duration-300"
             :class="isTransparent ? 'text-white hover:text-[#E3000F]' : 'text-slate-900 hover:text-[#E3000F]'"
             active-class="!text-[#E3000F]"
@@ -627,7 +631,7 @@ const searchResults = computed(() => {
                 <!-- Category Header with solid dark underline spanning Col 1 and Col 2 -->
                 <div>
                   <NuxtLink 
-                    to="/about" 
+                    to="/perusahaan" 
                     @click="activeDropdown = null"
                     class="text-[12.5px] sm:text-[13px] font-bold text-slate-900 hover:text-[#E3000F] border-b border-slate-900 pb-1 block w-full transition-colors"
                   >
@@ -772,7 +776,7 @@ const searchResults = computed(() => {
       <div class="py-1 border-b border-slate-50">
         <div class="flex items-center justify-between w-full min-h-[44px]">
           <NuxtLink 
-            to="/about" 
+            to="/perusahaan" 
             @click="isMobileMenuOpen = false" 
             class="flex-1 py-2.5 text-sm font-bold text-slate-900 hover:text-kencana-red"
           >
@@ -803,10 +807,10 @@ const searchResults = computed(() => {
       <NuxtLink to="/katalog" @click="isMobileMenuOpen = false" class="block py-2.5 text-sm font-bold text-slate-900 border-b border-slate-50 min-h-[44px] flex items-center">
         {{ t('nav.catalog') }}
       </NuxtLink>
-      <NuxtLink to="/articles" @click="isMobileMenuOpen = false" class="block py-2.5 text-sm font-bold text-slate-900 border-b border-slate-50 min-h-[44px] flex items-center">
+      <NuxtLink to="/berita" @click="isMobileMenuOpen = false" class="block py-2.5 text-sm font-bold text-slate-900 border-b border-slate-50 min-h-[44px] flex items-center">
         {{ t('nav.news') }}
       </NuxtLink>
-      <NuxtLink to="/proyek" @click="isMobileMenuOpen = false" class="block py-2.5 text-sm font-bold text-slate-900 border-b border-slate-50 min-h-[44px] flex items-center">
+      <NuxtLink to="/proyek-kencana" @click="isMobileMenuOpen = false" class="block py-2.5 text-sm font-bold text-slate-900 border-b border-slate-50 min-h-[44px] flex items-center">
         {{ t('nav.projects') }}
       </NuxtLink>
       <NuxtLink to="/kalkulator-kencana" @click="isMobileMenuOpen = false" class="block py-2.5 text-sm font-bold text-slate-900 border-b border-slate-50 min-h-[44px] flex items-center">
@@ -815,7 +819,7 @@ const searchResults = computed(() => {
       <NuxtLink to="/karir" @click="isMobileMenuOpen = false" class="block py-2.5 text-sm font-bold text-slate-900 border-b border-slate-50 min-h-[44px] flex items-center">
         {{ t('nav.careers') }}
       </NuxtLink>
-      <NuxtLink to="/branches" @click="isMobileMenuOpen = false" class="block py-2.5 text-sm font-bold text-slate-900 border-b border-slate-50 min-h-[44px] flex items-center">
+      <NuxtLink to="/distributor-kencana" @click="isMobileMenuOpen = false" class="block py-2.5 text-sm font-bold text-slate-900 border-b border-slate-50 min-h-[44px] flex items-center">
         {{ t('nav.branches') }}
       </NuxtLink>
       <NuxtLink to="/contact" @click="isMobileMenuOpen = false" class="block py-2.5 text-sm font-bold text-slate-900 min-h-[44px] flex items-center">
@@ -879,11 +883,11 @@ const searchResults = computed(() => {
               <NuxtLink 
                 v-for="tag in [
                   { label: t('nav.search_tag_calculator'), link: '/kalkulator-kencana' },
-                  { label: t('nav.search_tag_spandek'), link: '/products?cat=atap' },
-                  { label: t('nav.search_tag_genteng'), link: '/products?cat=genteng' },
+                  { label: t('nav.search_tag_spandek'), link: '/produk-roofing-wailling-atap' },
+                  { label: t('nav.search_tag_genteng'), link: '/sub-produk-roofing-wailling-genteng' },
                   { label: t('nav.search_tag_careers'), link: '/karir' },
-                  { label: t('nav.search_tag_branches'), link: '/branches' },
-                  { label: t('nav.search_tag_maxicad'), link: '/products' }
+                  { label: t('nav.search_tag_branches'), link: '/distributor-kencana' },
+                  { label: t('nav.search_tag_maxicad'), link: '/produk' }
                 ]"
                 :key="tag.label"
                 :to="tag.link"

@@ -55,7 +55,7 @@ const getIcon = (idx: number) => {
           <div class="mt-6 pt-4 border-t border-slate-100">
             <NuxtLink
               v-if="idx === 0"
-              to="/products?cat=baut"
+              to="/detail-produk-pendukung-baut"
               class="inline-flex items-center gap-1.5 text-xs font-bold text-[#E31E24] hover:text-red-700 transition-colors"
             >
               <span>Lihat Katalog Baut SDS Kencana</span>
