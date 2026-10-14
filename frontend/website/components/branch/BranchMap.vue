@@ -51,7 +51,7 @@ const createPinIcon = (isSelected: boolean, isPusat: boolean) => {
 
 const buildPopupHtml = (branch: Branch) => {
   return `
-    <div class="p-1 max-w-[280px] font-sans">
+    <div class="p-1 max-w-[300px] sm:max-w-[320px] font-sans">
       <div class="flex items-center gap-1.5 mb-1.5">
         <span class="inline-block px-2 py-0.5 text-[10px] font-bold rounded-full uppercase tracking-wider ${
           branch.type === 'Kantor Pusat' 
@@ -62,14 +62,14 @@ const buildPopupHtml = (branch: Branch) => {
         </span>
         <span class="text-[10px] font-medium text-slate-400">• ${branch.region}</span>
       </div>
-      <h4 class="text-sm font-bold text-slate-900 leading-snug mb-1.5">
+      <h4 class="text-sm font-bold text-slate-900 leading-snug mb-1">
         ${branch.name}
       </h4>
-      <p class="text-xs text-slate-600 mb-2 leading-relaxed">
+      <p class="text-xs text-slate-600 mb-1.5 leading-relaxed">
         ${branch.address}
       </p>
       ${branch.city ? `<p class="text-[11px] font-semibold text-slate-500 mb-1 flex items-center gap-1"><span class="text-kencana-red font-bold">Kota:</span> ${branch.city}</p>` : ''}
-      ${branch.phone ? `<p class="text-[11px] font-medium text-slate-700 mb-2.5 flex items-center gap-1"><span class="text-emerald-700 font-bold">Telp:</span> <a href="tel:${branch.phone.replace(/[^0-9+]/g, '')}" class="text-emerald-700 hover:underline">${branch.phone}</a></p>` : ''}
+      ${branch.phone ? `<p class="text-[11px] font-medium text-slate-700 mb-2 flex items-center gap-1"><span class="text-emerald-700 font-bold">Telp:</span> <a href="tel:${branch.phone.replace(/[^0-9+]/g, '')}" class="text-emerald-700 hover:underline">${branch.phone}</a></p>` : ''}
       <div class="pt-2 border-t border-slate-100 flex items-center justify-between gap-2">
         <a 
           href="${branch.googleMapsUrl}" 
@@ -84,6 +84,19 @@ const buildPopupHtml = (branch: Branch) => {
       </div>
     </div>
   `
+}
+
+// Calculate center with upward latitude offset so the popup above the pin has full headroom and never gets cut off
+const getOffsetCenter = (lat: number, lng: number, zoom = 15): [number, number] => {
+  if (!mapInstance || !L) return [lat, lng]
+  const height = mapContainer.value?.clientHeight || 480
+  // Place marker at ~68% of map height so the popup above has plenty of clearance from the top border
+  const offsetY = Math.max(90, Math.round(height * 0.22))
+  
+  const point = mapInstance.project([lat, lng], zoom)
+  const targetPoint = L.point(point.x, point.y - offsetY)
+  const targetLatLng = mapInstance.unproject(targetPoint, zoom)
+  return [targetLatLng.lat, targetLatLng.lng]
 }
 
 const renderMarkers = () => {
@@ -104,14 +117,33 @@ const renderMarkers = () => {
 
     const marker = leaflet.marker([branch.lat, branch.lng], { icon: icon || undefined })
     
-    // Popup binding
+    // Popup binding with generous top autoPan padding
     marker.bindPopup(buildPopupHtml(branch), {
-      maxWidth: 320,
-      className: 'kencana-leaflet-popup'
+      maxWidth: 340,
+      className: 'kencana-leaflet-popup',
+      autoPan: true,
+      autoPanPaddingTopLeft: leaflet.point(20, 50),
+      autoPanPaddingBottomRight: leaflet.point(20, 20)
     })
 
     // Click event
     marker.on('click', () => {
+      // 1. Highlight clicked marker icon and reset others
+      markerMap.forEach((m, id) => {
+        const b = props.branches.find(item => item.id === id)
+        if (b) {
+          const isTargetPusat = b.type === 'Kantor Pusat' || b.name.toLowerCase().includes('kantor pusat')
+          m.setIcon(createPinIcon(id === branch.id, isTargetPusat))
+        }
+      })
+
+      // 2. Zoom to the clicked branch with vertical offset so popup has room
+      const targetCenter = getOffsetCenter(branch.lat, branch.lng, 15)
+      mapInstance.flyTo(targetCenter, 15, {
+        duration: 1.0
+      })
+
+      // 3. Emit select event to sync state with parent
       emit('select', branch)
     })
 
@@ -143,13 +175,14 @@ const highlightSelectedBranch = (branchId: number | null) => {
     }
   })
 
-  // If a branch is selected, fly to it and open popup
+  // If a branch is selected, fly to it with vertical offset and open popup
   if (branchId) {
     const selectedBranch = props.branches.find(b => b.id === branchId)
     const marker = markerMap.get(branchId)
 
     if (selectedBranch && marker) {
-      mapInstance.flyTo([selectedBranch.lat, selectedBranch.lng], 15, {
+      const targetCenter = getOffsetCenter(selectedBranch.lat, selectedBranch.lng, 15)
+      mapInstance.flyTo(targetCenter, 15, {
         duration: 1.2
       })
       setTimeout(() => {
@@ -161,6 +194,15 @@ const highlightSelectedBranch = (branchId: number | null) => {
 
 const resetView = () => {
   if (!mapInstance) return
+  mapInstance.closePopup()
+  // Reset all marker icons to default
+  markerMap.forEach((marker, id) => {
+    const branch = props.branches.find(b => b.id === id)
+    if (branch) {
+      const isPusat = branch.type === 'Kantor Pusat' || branch.name.toLowerCase().includes('kantor pusat')
+      marker.setIcon(createPinIcon(false, isPusat))
+    }
+  })
   if (props.branches.length > 0) {
     const bounds: [number, number][] = props.branches
       .filter(b => !isNaN(b.lat) && !isNaN(b.lng))
@@ -220,17 +262,21 @@ watch(
   { deep: true }
 )
 
-// NOTE: selectedBranchId watch disabled — fly is now controlled by parent
-// via flyToBranch() with explicit timing to avoid double-fly conflicts.
-// The icon highlight still happens via flyToBranch in defineExpose.
-// watch(
-//   () => props.selectedBranchId,
-//   (newId) => {
-//     nextTick(() => {
-//       highlightSelectedBranch(newId)
-//     })
-//   }
-// )
+// Watch selectedBranchId: if cleared (null), reset marker pin icons to default
+watch(
+  () => props.selectedBranchId,
+  (newId) => {
+    if (!newId) {
+      markerMap.forEach((marker, id) => {
+        const branch = props.branches.find(b => b.id === id)
+        if (branch) {
+          const isPusat = branch.type === 'Kantor Pusat' || branch.name.toLowerCase().includes('kantor pusat')
+          marker.setIcon(createPinIcon(false, isPusat))
+        }
+      })
+    }
+  }
+)
 
 
 onUnmounted(() => {
@@ -253,8 +299,9 @@ defineExpose({
         marker.setIcon(createPinIcon(id === branch.id, isPusat))
       }
     })
-    // Fly to location
-    mapInstance.flyTo([branch.lat, branch.lng], 15, { duration: 1.2 })
+    // Fly to location with vertical offset so popup has room
+    const targetCenter = getOffsetCenter(branch.lat, branch.lng, 15)
+    mapInstance.flyTo(targetCenter, 15, { duration: 1.2 })
     // Open popup after fly
     setTimeout(() => {
       const marker = markerMap.get(branch.id)
@@ -314,14 +361,14 @@ defineExpose({
 <style>
 /* Custom Leaflet popup styling matching Kencana Theme */
 .kencana-leaflet-popup .leaflet-popup-content-wrapper {
-  padding: 8px 12px;
+  padding: 6px 10px;
   border-radius: 16px;
   box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.15), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
   border: 1px solid rgba(226, 232, 240, 0.8);
 }
 .kencana-leaflet-popup .leaflet-popup-content {
-  margin: 8px 6px;
-  line-height: 1.4;
+  margin: 6px 4px;
+  line-height: 1.35;
 }
 .kencana-leaflet-popup .leaflet-popup-tip {
   background: #ffffff;

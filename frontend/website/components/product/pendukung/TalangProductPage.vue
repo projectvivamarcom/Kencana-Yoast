@@ -154,31 +154,42 @@ useHead({
       :bg-image="productInfo.heroBgImage"
     />
 
-    <!-- 2. Intro Section: Centered Product Visual & Proportional Typography -->
-    <section class="w-full overflow-hidden bg-white">
-      <div class="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-10 pb-8 sm:pb-10 text-center">
-        <!-- Render of Talang Lineup (Proportional Sizing) -->
-        <div class="w-full flex justify-center items-center mb-6 sm:mb-8">
-          <div class="w-full max-w-2xl h-[180px] sm:h-[220px] md:h-[250px] lg:h-[280px] flex items-center justify-center">
-            <img
-              :src="productInfo.horizontalProductImage"
-              alt="Talang System KENCANA"
-              class="max-w-full max-h-full w-auto h-auto object-contain transition-transform duration-500 hover:scale-105"
-              loading="lazy"
-            />
+    <!-- 2. Intro Section: Talang System Layout (Full Bleed matching Figma design) -->
+    <section class="w-full overflow-hidden bg-white relative">
+      <div class="relative w-full select-none">
+        <!-- 6-Product Showcase Image (Full Bleed Edge-to-Edge with Gentle Floating Animation) -->
+        <img
+          :src="productInfo.horizontalProductImage"
+          :alt="productInfo.title"
+          class="talang-floating-products w-full h-auto block pointer-events-none select-none"
+          loading="eager"
+        />
+
+        <!-- Overlay Title & Description in Center-Bottom Pocket (Desktop & Tablet: md and up) -->
+        <div
+          class="hidden md:flex absolute inset-x-0 bottom-2 md:bottom-4 lg:bottom-6 xl:bottom-10 top-[64%] flex-col items-center justify-center text-center pointer-events-auto px-4 z-10"
+        >
+          <div class="max-w-md md:max-w-lg lg:max-w-xl xl:max-w-2xl mx-auto space-y-1 sm:space-y-1.5 lg:space-y-2.5">
+            <h2 class="text-base sm:text-lg md:text-xl lg:text-2xl xl:text-3xl font-extrabold text-slate-900 tracking-tight leading-snug">
+              {{ productInfo.title }}
+            </h2>
+
+            <p class="text-[10px] sm:text-[11px] md:text-xs lg:text-sm xl:text-[15px] text-slate-600 leading-relaxed font-normal max-w-sm sm:max-w-md md:max-w-lg lg:max-w-xl mx-auto">
+              {{ productInfo.description }}
+            </p>
           </div>
         </div>
+      </div>
 
-        <!-- Centered Badge, Title & Description -->
-        <div class="max-w-3xl mx-auto space-y-2.5 px-2">
-          <h2 class="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-900 tracking-tight leading-snug">
-            {{ productInfo.title }}
-          </h2>
+      <!-- Mobile Fallback Typography (< md screens) -->
+      <div class="md:hidden text-center space-y-2 px-4 py-4 bg-white">
+        <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight leading-snug">
+          {{ productInfo.title }}
+        </h2>
 
-          <p class="text-xs sm:text-sm md:text-base text-slate-600 leading-relaxed font-normal max-w-2xl mx-auto">
-            {{ productInfo.description }}
-          </p>
-        </div>
+        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal max-w-md mx-auto">
+          {{ productInfo.description }}
+        </p>
       </div>
     </section>
 
@@ -384,5 +395,40 @@ useHead({
 </template>
 
 <style scoped>
-/* Page-level styles if needed */
+/*
+  Animasi floating produk talang: melayang tipis, halus, dan elegan seperti di halaman utama.
+  - translate3d vertikal ~12-14px dengan rotasi mikro 0.25deg agar gerakan terasa alami dan hidup.
+  - Menggunakan will-change untuk hardware acceleration (GPU) tanpa lag.
+*/
+@keyframes talangFloatSubtle {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(0, -14px, 0) rotate(0.25deg);
+  }
+}
+
+.talang-floating-products {
+  animation: talangFloatSubtle 4.2s ease-in-out infinite;
+  will-change: transform;
+  transform-origin: 50% 50%;
+}
+
+@media (max-width: 767px) {
+  @keyframes talangFloatSubtle {
+    0%, 100% {
+      transform: translate3d(0, 0, 0) rotate(0deg);
+    }
+    50% {
+      transform: translate3d(0, -8px, 0) rotate(0.15deg);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .talang-floating-products {
+    animation: none;
+  }
+}
 </style>

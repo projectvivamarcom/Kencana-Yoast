@@ -9,6 +9,10 @@ export interface BautVariant {
   sizes: string[]
   image: string
   description: string
+  badge?: string
+  headType?: string
+  driveType?: string
+  coating?: string
 }
 
 export interface BautFeature {
@@ -83,8 +87,12 @@ export const useBautProduct = () => {
   const variants = computed<BautVariant[]>(() => [
     {
       id: 'sds-truss-hex',
+      badge: 'SDS Truss',
       name: isEn.value ? 'SDS Truss Screw (Hex Head)' : 'Baut SDS Truss (Hex Head)',
       type: 'Self Drilling Screw Hex Flange',
+      headType: isEn.value ? 'Hex Flange Head' : 'Kepala Heksagonal Berflens (Hex Flange)',
+      driveType: isEn.value ? '8 mm Magnetic Hex Socket' : 'Mata Sok Heksagonal 8 mm',
+      coating: isEn.value ? 'Ruspert Coating / Class 3 Zinc Electroplate' : 'Ruspert Coating / Class 3 Zinc Electroplate',
       application: isEn.value
         ? 'Lightweight steel roof trusses, webs, and structural bracing connections.'
         : 'Kuda-kuda baja ringan (Truss), web, dan ikatan bracing struktural.',
@@ -96,8 +104,12 @@ export const useBautProduct = () => {
     },
     {
       id: 'waferhead',
+      badge: 'Waferhead Drywall',
       name: isEn.value ? 'Waferhead Screw (Drywall & Partition)' : 'Baut Waferhead (Drywall & Partisi)',
       type: 'Wafer Head Self Drilling Screw',
+      headType: isEn.value ? 'Low-Profile Flat Wafer Head' : 'Kepala Ceper Rata Bidang (Flat Wafer Head)',
+      driveType: isEn.value ? 'Philips PH2 Cross Driver Bit' : 'Mata Obeng Kembang Philips PH2',
+      coating: isEn.value ? 'Zinc Silver Plated' : 'Zinc Silver Plated',
       application: isEn.value
         ? 'Gypsum partition framing, calcium silicate boards, hollow ceiling grids, and thin sheets.'
         : 'Rangka partisi gypsum, kalsiboard, plafon hollow, dan lembaran tipis.',
@@ -109,8 +121,12 @@ export const useBautProduct = () => {
     },
     {
       id: 'sds-roofing-epdm',
+      badge: 'Roofing + EPDM',
       name: isEn.value ? 'Roofing / Spandek Screw + EPDM Washer' : 'Baut Roofing / Spandek + Karet EPDM',
       type: 'Roofing Screw with Neoprene Washer',
+      headType: isEn.value ? 'Hex Flange + UV-Resistant EPDM Washer' : 'Hex Flange + Ring Karet EPDM Kedap Air',
+      driveType: isEn.value ? '8 mm / 10 mm Magnetic Hex Socket' : 'Mata Sok Heksagonal 8 mm / 10 mm',
+      coating: isEn.value ? 'Class 3 Ruspert Anti-Corrosion Coating' : 'Ruspert Coating Kelas 3 Tahan Cuaca Ekstrem',
       application: isEn.value
         ? 'Metal tile mounting, corrugated sheets, spandek roofing, and wall cladding.'
         : 'Pemasangan genteng metal, seng gelombang, atap spandek, dan dinding cladding.',
@@ -122,8 +138,12 @@ export const useBautProduct = () => {
     },
     {
       id: 'dynabolt-anchor',
+      badge: 'Concrete Anchor',
       name: 'Dynabolt / Expansion Anchor',
       type: 'Heavy Duty Concrete Anchor',
+      headType: isEn.value ? 'Expansion Sleeve + Hex Nut & Washer' : 'Selongsong Ekspansi + Mur Flens & Ring',
+      driveType: isEn.value ? 'Wrench / Spanner 10 - 17 mm' : 'Kunci Pas / Ring 10 - 17 mm',
+      coating: isEn.value ? 'Yellow / White Zinc Plated' : 'Yellow Zinc Plated / White Zinc',
       application: isEn.value
         ? 'Anchoring lightweight steel column brackets to concrete beams or foundation ring balks.'
         : 'Penjangkaran dudukan bracket tiang baja ringan ke balok beton atau ring balk pondasi.',
@@ -248,7 +268,7 @@ export const useBautProduct = () => {
     { id: 'Spesifikasi', label: isEn.value ? 'Specifications' : 'Spesifikasi' },
     { id: 'Fitur&Keunggulan', label: isEn.value ? 'Features & Advantages' : 'Fitur & Keunggulan' },
     { id: 'Tipe', label: isEn.value ? 'Types' : 'Tipe' },
-    { id: 'Aksesori&Penunjang', label: isEn.value ? 'Accessories & Support' : 'Aksesori & Penunjang' },
+    { id: 'Aksesoris&Penunjang', label: isEn.value ? 'Accessories & Support' : 'Aksesori & Penunjang' },
     { id: 'Instalasi', label: isEn.value ? 'Installation' : 'Instalasi' }
   ])
 

@@ -12,6 +12,7 @@ defineProps<{
   overlayClass?: string
   buttonClass?: string
   technicalImage?: string
+  showButton?: boolean
 }>()
 
 defineEmits<{
@@ -31,6 +32,7 @@ defineEmits<{
     :min-height-class="minHeightClass"
     :overlay-class="overlayClass"
     :button-class="buttonClass"
+    :show-button="showButton"
     @open-technical-drawing="$emit('open-technical-drawing')"
   />
 </template>

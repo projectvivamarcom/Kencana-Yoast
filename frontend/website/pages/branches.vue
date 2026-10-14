@@ -175,17 +175,11 @@ const handleSelectBranchFromCard = (branch: Branch) => {
 
 const handleSelectBranchFromMap = (branch: Branch) => {
   selectedBranchId.value = branch.id
-  // Auto-switch to the page containing this branch if needed
+  // Auto-switch to the page containing this branch if needed (without scrolling away from map)
   const index = filteredBranches.value.findIndex(b => b.id === branch.id)
   if (index !== -1) {
     currentPage.value = Math.floor(index / perPage.value) + 1
   }
-  nextTick(() => {
-    const cardElement = document.getElementById(`branch-card-${branch.id}`)
-    if (cardElement) {
-      cardElement.scrollIntoView({ behavior: 'smooth', block: 'nearest' })
-    }
-  })
 }
 
 const resetAllFilters = () => {
