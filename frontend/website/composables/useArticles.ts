@@ -2,6 +2,7 @@ import { watch, computed } from 'vue'
 import type { Article } from '~/types'
 import wpArticles from '../server/data/wordpress_articles.json'
 import articlesEn from '~/locales/articles_en.json'
+import articlesContentEn from '~/locales/articles_content_en.json'
 import { useI18n } from '~/composables/useI18n'
 
 export const useArticles = async () => {
@@ -87,13 +88,17 @@ export const useArticles = async () => {
       : (a.read_time || a.readTime || '3 menit')
     const date = formatArticleDate(a.published_at || a.raw_date || a.date, a.date_published || a.date, enMode)
 
+    const content = enMode && (articlesContentEn as Record<string, string>)[a.slug]
+      ? (articlesContentEn as Record<string, string>)[a.slug]
+      : (a.content || '')
+
     return {
       id: a.id,
       slug: a.slug,
       title,
       category,
       excerpt,
-      content: a.content || '',
+      content,
       author,
       date,
       rawDate: a.published_at || a.date || a.created_at || '',

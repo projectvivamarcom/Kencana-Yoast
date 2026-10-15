@@ -3,6 +3,7 @@ import { computed, onMounted, watch, nextTick, unref } from 'vue'
 import { useRoute } from 'vue-router'
 import { useI18n } from '~/composables/useI18n'
 import { useHeroScroll } from '~/composables/useHeroScroll'
+import articlesContentEn from '~/locales/articles_content_en.json'
 
 const { t, locale } = useI18n()
 useHeroScroll('#article-detail-content')
@@ -207,9 +208,34 @@ const bestSellers = computed(() => [
   { code: 'ED', name: 'Ecodeck Decking', desc: locale.value === 'en' ? 'Permanent Concrete Formwork Deck' : 'Bondek Pengganti Bekisting Cor', isRed: false, link: '/produk-sub-struktural-struktural-decking' }
 ])
 
+const { data: dynamicEnglishContent } = await useAsyncData(
+  () => `article-en-body-${route.params.slug}-${locale.value}`,
+  async () => {
+    if (locale.value !== 'en') return null
+    const slug = (route.params.slug as string) || ''
+    if (featuredArticles[slug]?.en?.content) return featuredArticles[slug].en.content
+    if ((articlesContentEn as Record<string, string>)[slug]) {
+      return (articlesContentEn as Record<string, string>)[slug]
+    }
+    try {
+      const res = await $fetch<{ content: string }>(`/api/v1/article-content?slug=${slug}&locale=en`)
+      return res?.content || null
+    } catch {
+      return null
+    }
+  },
+  { watch: [locale, () => route.params.slug] }
+)
+
 // Mengubah konten artikel agar tag HTML dari WordPress dirender sempurna
 const formattedContent = computed(() => {
-  let raw = currentArticle.value?.content || ''
+  let raw = ''
+  if (locale.value === 'en') {
+    const slug = (route.params.slug as string) || ''
+    raw = dynamicEnglishContent.value || (articlesContentEn as Record<string, string>)[slug] || currentArticle.value?.content || ''
+  } else {
+    raw = currentArticle.value?.content || ''
+  }
   if (!raw) return ''
 
   // Bersihkan tag script inline bawaan WordPress yang tidak dieksekusi agar tidak menyisakan ruang kosong
@@ -452,20 +478,6 @@ useHead({
           <h2 class="text-2xl sm:text-3xl lg:text-4xl font-bold text-gray-900 leading-tight mb-8">
             {{ currentArticle.title }}
           </h2>
-
-          <!-- Executive Summary Callout for Non-Featured Articles in English -->
-          <div v-if="locale === 'en' && !isFeaturedSlug && currentArticle.excerpt" class="mb-8 p-5 sm:p-6 rounded-xl bg-gradient-to-r from-red-50/80 via-white to-amber-50/60 border-l-4 border-[#E3000F] shadow-xs">
-            <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#E3000F] mb-2">
-              <span class="w-2 h-2 rounded-full bg-[#E3000F]"></span>
-              Executive Summary
-            </div>
-            <p class="text-sm sm:text-base font-medium leading-relaxed text-slate-800">
-              {{ currentArticle.excerpt }}
-            </p>
-            <p class="mt-3 text-xs text-slate-500 italic">
-              Original full article text below is preserved in Indonesian as published.
-            </p>
-          </div>
 
           <!-- Article Body Content (WordPress Rich HTML) -->
           <div 
