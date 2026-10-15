@@ -34,23 +34,8 @@ export const useUpvcProduct = () => {
     { id: 'Instalasi', label: 'Instalasi' }
   ]
 
-  // uPVC specific color palette (Putih Doff, Biru Doff, Netral)
-  const colorSwatches: ColorSwatchItem[] = [
-    {
-      id: 'putih-doff',
-      name: 'Putih Doff (Solid White)',
-      bgPattern: '/assets/roofing-walling/atap/swatch-clean-putih-doff.png',
-      maskImage: '/assets/roofing-walling/atap/Mask-group-1-5-300x216.png',
-      description: 'Putih Doff Penolak Panas Maksimal'
-    },
-    {
-      id: 'biru-doff',
-      name: 'Biru Doff (Solid Blue)',
-      bgPattern: '/assets/roofing-walling/atap/swatch-clean-biru-bromo.png',
-      maskImage: '/assets/roofing-walling/atap/Mask-group-5-1-300x216.png',
-      description: 'Biru Doff Sejuk Estetik'
-    }
-  ]
+  // uPVC color swatches
+  const colorSwatches: ColorSwatchItem[] = []
 
   // Key metrics 4-column bar (pure HTML code)
   const keyMetrics: RoofingMetric[] = [
@@ -60,19 +45,16 @@ export const useUpvcProduct = () => {
     { label: 'Sistem', value: 'Interlocking System' },
   ]
 
-  // Parameter specifications (pure HTML table)
+  // Parameter specifications (clean typography matching mockup)
   const specDetails: RoofingSpecDetail[] = [
-    { label: 'Nama Produk', value: 'Atap uPVC KENCANA' },
-    { label: 'Bahan Material', value: 'Unplasticized Polyvinyl Chloride (uPVC)' },
-    { label: 'Sistem', value: 'Interlocking System' },
-    { label: 'Single Layer Lebar Efektif', value: '765 mm' },
-    { label: 'Single Layer Tinggi Profil', value: '28 mm' },
-    { label: 'Single Layer Panjang Maksimum', value: '12 m' },
-    { label: 'Single Layer Tebal', value: '1.20 | 1.50 mm' },
-    { label: 'Double Layer Lebar Efektif', value: '860 | 750 mm' },
-    { label: 'Double Layer Tinggi Profil', value: '45 | 40 mm' },
-    { label: 'Double Layer Panjang Maksimum', value: '12 m' },
-    { label: 'Double Layer Ketebalan', value: '10 | 11 mm' },
+    {
+      label: 'Material',
+      value: 'Unplasticized Polyvinyl Chloride'
+    },
+    {
+      label: 'Sudut Kemiringan',
+      value: '5° Maksimal 60°'
+    }
   ]
 
   // 2-Column Showcase Cards in Pure HTML Code

@@ -33,15 +33,7 @@ export const useShadowLineProduct = () => {
     { id: 'Instalasi', label: 'Instalasi' }
   ]
 
-  const colorSwatches: ColorSwatchItem[] = [
-    {
-      id: 'netral-zinium',
-      name: 'Netral',
-      description: 'Warna Netral Alami Zinium KENCANA',
-      bgPattern: '/assets/roofing-walling/atap/swatch-clean-netral-zinium.png',
-      maskImage: '/assets/struktural/swatch-netral.png'
-    }
-  ]
+  const colorSwatches: ColorSwatchItem[] = []
 
   const productData = {
     title: 'Shadow Line',
@@ -117,12 +109,20 @@ export const useShadowLineProduct = () => {
     { label: 'Ketebalan', value: '0.35 - 0.50 mm' },
   ]
 
+  // Parameter specifications (right side beside 3D viewer)
   const specDetails: RoofingSpecDetail[] = [
-    { label: 'Nama Produk', value: 'Shadow Line' },
-    { label: 'Lebar', value: '25 mm + 10 mm (Lekukan ke atas)' },
-    { label: 'Tinggi Lekukan', value: '10 mm' },
-    { label: 'Panjang', value: '3 m' },
-    { label: 'Ketebalan', value: '0.35 - 0.50 mm' },
+    {
+      label: 'Material',
+      value: 'Zinium® G550'
+    },
+    {
+      label: 'SNI Material',
+      value: '4096:2017'
+    },
+    {
+      label: 'Lapisan Pelindung',
+      value: 'Zinc – Aluminium'
+    }
   ]
 
   // 8 pure-code Features matching Gambar 2

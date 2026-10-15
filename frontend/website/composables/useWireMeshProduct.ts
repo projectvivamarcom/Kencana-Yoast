@@ -33,15 +33,7 @@ export const useWireMeshProduct = () => {
     { id: 'Instalasi', label: 'Instalasi' }
   ]
 
-  const colorSwatches: ColorSwatchItem[] = [
-    {
-      id: 'netral-zinium',
-      name: 'Netral',
-      description: 'Warna Netral Alami Zinium KENCANA',
-      bgPattern: '/assets/roofing-walling/atap/swatch-clean-netral-zinium.png',
-      maskImage: '/assets/struktural/swatch-netral.png'
-    }
-  ]
+  const colorSwatches: ColorSwatchItem[] = []
 
   const productData = {
     title: 'Wire Mesh',
@@ -119,14 +111,8 @@ export const useWireMeshProduct = () => {
   ]
 
   const specDetails: RoofingSpecDetail[] = [
-    { label: 'Nama Produk', value: 'Wire Mesh' },
-    { label: 'Diameter', value: '4 | 5 | 6 | 7 | 9 | 11 mm' },
-    { label: 'Kualitas', value: 'U-50' },
-    { label: 'Standar Mutu', value: 'SNI' },
-    { label: 'Tegangan Batas', value: '5.000 kg/cm²' },
-    { label: 'Tegangan Geser Las', value: 'min 2.500 kg/cm²' },
-    { label: 'Toleransi', value: '0,1 mm' },
-    { label: 'Bentuk Pasokan', value: 'Lembar maupun roll, ukuran khusus sesuai permintaan' },
+    { label: 'Material', value: 'Zinium® G550' },
+    { label: 'SNI Material', value: '4096:2017' }
   ]
 
   // 8 pure-code Features matching WordPress live content & Gambar 2

@@ -35,7 +35,7 @@ export const useAtapLengkungProduct = () => {
     { id: 'Instalasi', label: 'Instalasi' }
   ]
 
-  const colorSwatches: ColorSwatchItem[] = getZiniumColorSwatches()
+  const colorSwatches: ColorSwatchItem[] = []
 
   // Key metrics 4-column bar (pure HTML code)
   const keyMetrics: RoofingMetric[] = [
@@ -45,15 +45,21 @@ export const useAtapLengkungProduct = () => {
     { label: 'Dimensi Standar', value: '500 x 300 x 200 mm' },
   ]
 
-  // Parameter specifications (pure HTML table)
+  // Parameter specifications (clean typography matching mockup)
   const specDetails: RoofingSpecDetail[] = [
-    { label: 'Nama Produk', value: 'Atap Lengkung (Lengkung Flora)' },
-    { label: 'Lebar', value: '750 mm' },
-    { label: 'Ketebalan', value: '0.25 - 0.35 mm' },
-    { label: 'Panjang', value: '1 m' },
-    { label: 'Sisi Horizontal', value: '500 mm' },
-    { label: 'Sisi Lengkung', value: '300 mm (15 crimp)' },
-    { label: 'Sisi Vertikal', value: '200 mm' },
+    {
+      label: 'Material',
+      value: 'Zinium® G550',
+      sublabel: 'Tegangan leleh minimum 5500 kg/cm2'
+    },
+    {
+      label: 'SNI Material',
+      value: '4096:2017'
+    },
+    {
+      label: 'Lapisan pelindung',
+      value: 'Zinc – Aluminium'
+    }
   ]
 
   // 2-Column Showcase Cards in Pure HTML Code (Empty when using showcaseImage matching live website)

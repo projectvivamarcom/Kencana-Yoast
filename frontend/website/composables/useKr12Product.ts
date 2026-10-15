@@ -35,7 +35,7 @@ export const useKr12Product = () => {
     { id: 'Instalasi', label: 'Instalasi' }
   ]
 
-  const colorSwatches: ColorSwatchItem[] = getZiniumColorSwatches()
+  const colorSwatches: ColorSwatchItem[] = []
 
   // Key metrics 4-column bar (pure HTML code)
   const keyMetrics: RoofingMetric[] = [
@@ -47,11 +47,28 @@ export const useKr12Product = () => {
 
   // Parameter specifications (pure HTML table)
   const specDetails: RoofingSpecDetail[] = [
-    { label: 'Nama Produk', value: 'KR 12930' },
-    { label: 'Lebar Efektif', value: '930 mm' },
-    { label: 'Tinggi Gelombang', value: '25 mm' },
-    { label: 'Ketebalan', value: '0.25 - 0.50 mm' },
-    { label: 'Panjang', value: 'Sesuai pesanan, di atas 14 m bisa ROS' },
+    {
+      label: 'Material',
+      value: 'Zinium® G550',
+      sublabel: 'Tegangan leleh minimum 5500 kg/cm2'
+    },
+    {
+      label: 'SNI Material',
+      value: '4096:2017'
+    },
+    {
+      label: 'Panjang Max',
+      value: '14 Meter',
+      sublabel: '*>14 M dapat menggunakan ROS'
+    },
+    {
+      label: 'Sudut Kemiringan',
+      value: '5° Maksimal 60°'
+    },
+    {
+      label: 'Lapisan pelindung',
+      value: 'Zinc – Aluminium'
+    }
   ]
 
   // 3-Column Showcase Cards matching Excel & RoofingIntroSection

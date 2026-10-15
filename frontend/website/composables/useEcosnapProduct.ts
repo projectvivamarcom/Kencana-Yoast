@@ -35,7 +35,7 @@ export const useEcosnapProduct = () => {
     { id: 'Instalasi', label: 'Instalasi' }
   ]
 
-  const colorSwatches: ColorSwatchItem[] = getZiniumColorSwatches()
+  const colorSwatches: ColorSwatchItem[] = []
 
   // Key metrics 4-column bar (replacing baked-in metric images with clean HTML code)
   const keyMetrics: RoofingMetric[] = [
@@ -47,12 +47,28 @@ export const useEcosnapProduct = () => {
 
   // Parameter specifications (pure HTML table)
   const specDetails: RoofingSpecDetail[] = [
-    { label: 'Nama Produk', value: 'Ecosnap 450' },
-    { label: 'Lebar Efektif', value: '445 mm' },
-    { label: 'Tinggi Gelombang', value: '40 mm' },
-    { label: 'Ketebalan', value: '0.35 - 0.50 mm' },
-    { label: 'Tipe', value: 'Boltless' },
-    { label: 'Panjang', value: 'Sesuai pesanan, di atas 14 m bisa ROS' },
+    {
+      label: 'Material',
+      value: 'Zinium® G550',
+      sublabel: 'Tegangan leleh minimum 5500 kg/cm2'
+    },
+    {
+      label: 'SNI Material',
+      value: '4096:2017'
+    },
+    {
+      label: 'Panjang Max',
+      value: '14 Meter',
+      sublabel: '*>14 M dapat menggunakan ROS'
+    },
+    {
+      label: 'Sudut Kemiringan',
+      value: '5° Maksimal 60°'
+    },
+    {
+      label: 'Lapisan pelindung',
+      value: 'Zinc – Aluminium'
+    }
   ]
 
   // 2-Column Showcase Cards in Pure HTML Code (Matching 3-Card Anatomy Graphic)

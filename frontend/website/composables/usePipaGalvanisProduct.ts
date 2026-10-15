@@ -51,15 +51,7 @@ export const usePipaGalvanisProduct = () => {
     { id: 'Instalasi', label: 'Instalasi' }
   ]
 
-  const colorSwatches: ColorSwatchItem[] = [
-    {
-      id: 'netral-galvanis',
-      name: 'Netral',
-      description: 'Warna Alami Silver Metallic Zinc Galvanis',
-      bgPattern: '/assets/roofing-walling/atap/swatch-clean-netral-zinium.png',
-      maskImage: '/assets/struktural/swatch-netral.png'
-    }
-  ]
+  const colorSwatches: ColorSwatchItem[] = []
 
  const productData = {
   title: 'Pipa Hollow Galvanis',
@@ -210,12 +202,8 @@ export const usePipaGalvanisProduct = () => {
   ]
 
   const specDetails: RoofingSpecDetail[] = [
-    { label: 'Nama Produk', value: 'Pipa Hollow Galvanis' },
-    { label: 'Bahan Material', value: 'Baja dilapisi bahan Zinc' },
-    { label: 'Ketebalan', value: '0.60 - 2.30 mm' },
-    { label: 'Panjang', value: '6 m' },
-    { label: 'Ukuran Persegi Panjang', value: '15x35 | 20x40 | 40x60 mm' },
-    { label: 'Ukuran Kotak', value: '20x20 | 35x35 | 40x40 mm' },
+    { label: 'Bahan', value: 'Galvanis (Z12)' },
+    { label: 'SNI Bahan', value: 'SNI 07-2053-2006' }
   ]
 
   // 8 pure-code Features matching Gambar 2 & WordPress live infographic

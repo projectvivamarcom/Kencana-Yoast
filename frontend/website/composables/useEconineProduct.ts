@@ -35,7 +35,7 @@ export const useEconineProduct = () => {
     { id: 'Instalasi', label: 'Instalasi' }
   ]
 
-  const colorSwatches: ColorSwatchItem[] = getZiniumColorSwatches()
+  const colorSwatches: ColorSwatchItem[] = []
 
   // Key metrics 4-column bar (pure HTML code)
   const keyMetrics: RoofingMetric[] = [
@@ -47,11 +47,28 @@ export const useEconineProduct = () => {
 
   // Parameter specifications (pure HTML table)
   const specDetails: RoofingSpecDetail[] = [
-    { label: 'Nama Produk', value: 'Econine 765' },
-    { label: 'Lebar Efektif', value: '765 mm' },
-    { label: 'Tinggi Gelombang', value: '15 mm' },
-    { label: 'Ketebalan', value: '0.25 - 0.50 mm' },
-    { label: 'Panjang', value: 'Sesuai pesanan, di atas 14 m bisa ROS' },
+    {
+      label: 'Material',
+      value: 'Zinium® G550',
+      sublabel: 'Tegangan leleh minimum 5500 kg/cm2'
+    },
+    {
+      label: 'SNI Material',
+      value: '4096:2017'
+    },
+    {
+      label: 'Panjang Max',
+      value: '14 Meter',
+      sublabel: '*>14 M dapat menggunakan ROS'
+    },
+    {
+      label: 'Sudut Kemiringan',
+      value: '5° Maksimal 60°'
+    },
+    {
+      label: 'Lapisan pelindung',
+      value: 'Zinc – Aluminium'
+    }
   ]
 
   // 2-Column Showcase Cards in Pure HTML Code

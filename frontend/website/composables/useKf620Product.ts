@@ -33,15 +33,7 @@ export const useKf620Product = () => {
     { id: 'Instalasi', label: 'Instalasi' }
   ]
 
-  const colorSwatches: ColorSwatchItem[] = [
-    {
-      id: 'netral-zinium',
-      name: 'Netral',
-      description: 'Warna Netral Alami Zinium KENCANA',
-      bgPattern: '/assets/roofing-walling/atap/swatch-clean-netral-zinium.png',
-      maskImage: '/assets/struktural/swatch-netral.png'
-    }
-  ]
+  const colorSwatches: ColorSwatchItem[] = []
 
   const productData = {
     title: 'KF-620',
@@ -121,11 +113,8 @@ export const useKf620Product = () => {
   ]
 
   const specDetails: RoofingSpecDetail[] = [
-    { label: 'Nama Produk', value: 'KF 620' },
-    { label: 'Lebar Efektif', value: '620 mm' },
-    { label: 'Tinggi', value: '55 mm' },
-    { label: 'Panjang', value: 'Custom' },
-    { label: 'Ketebalan', value: '0.75 mm' },
+    { label: 'Material', value: 'Zinium® G550' },
+    { label: 'SNI Material', value: '4096:2017' }
   ]
 
   // 8 pure-code Features matching Gambar 2

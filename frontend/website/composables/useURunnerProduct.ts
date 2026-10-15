@@ -34,15 +34,7 @@ export const useURunnerProduct = () => {
     { id: 'Instalasi', label: 'Instalasi' }
   ]
 
-  const colorSwatches: ColorSwatchItem[] = [
-    {
-      id: 'netral-zinium',
-      name: 'Netral',
-      description: 'Warna Netral Alami Zinium KENCANA',
-      bgPattern: '/assets/roofing-walling/atap/swatch-clean-netral-zinium.png',
-      maskImage: '/assets/struktural/swatch-netral.png'
-    }
-  ]
+  const colorSwatches: ColorSwatchItem[] = []
 
   // Product metadata
   const productData = {
@@ -121,13 +113,16 @@ export const useURunnerProduct = () => {
     { label: 'Ketebalan', value: '0.35 - 0.50 mm' },
   ]
 
-  // Complete Parameter specifications table
+  // Parameter specifications (right side beside 3D viewer)
   const specDetails: RoofingSpecDetail[] = [
-    { label: 'Nama Produk', value: 'U Runner' },
-    { label: 'Tinggi Profil', value: '75 mm' },
-    { label: 'Lebar', value: '31 mm' },
-    { label: 'Panjang', value: '3 m' },
-    { label: 'Ketebalan', value: '0.35 - 0.50 mm' },
+    {
+      label: 'Material',
+      value: 'Zinium® G550'
+    },
+    {
+      label: 'SNI Material',
+      value: '4096:2017'
+    }
   ]
 
   // The 8 EXACT Features from live site

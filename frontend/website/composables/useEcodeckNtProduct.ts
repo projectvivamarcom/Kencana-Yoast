@@ -35,15 +35,7 @@ export const useEcodeckNtProduct = () => {
     { id: 'Instalasi', label: 'Instalasi' }
   ]
 
-  const colorSwatches: ColorSwatchItem[] = [
-    {
-      id: 'netral-zinium',
-      name: 'Netral',
-      description: 'Warna Netral Alami Zinium KENCANA',
-      bgPattern: '/assets/roofing-walling/atap/swatch-clean-netral-zinium.png',
-      maskImage: '/assets/struktural/swatch-netral.png'
-    }
-  ]
+  const colorSwatches: ColorSwatchItem[] = []
 
   // Key metrics 4-column bar
   const keyMetrics: RoofingMetric[] = [
@@ -55,11 +47,8 @@ export const useEcodeckNtProduct = () => {
 
   // Parameter specifications table
   const specDetails: RoofingSpecDetail[] = [
-    { label: 'Nama Produk', value: 'Ecodeck NT 1000' },
-    { label: 'Lebar Efektif', value: '1000 mm' },
-    { label: 'Tinggi', value: '45 mm' },
-    { label: 'Panjang', value: 'Custom' },
-    { label: 'Ketebalan', value: '0.75 - 1.00 mm' },
+    { label: 'Material', value: 'Zinium® G550' },
+    { label: 'SNI Material', value: '4096:2017' }
   ]
 
   // Showcase Cards

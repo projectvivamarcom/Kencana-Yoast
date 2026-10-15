@@ -33,10 +33,11 @@ const props = withDefaults(
     specDetails: SpecItem[]
     model3dUrl: string
     swatches: ColorSwatchItem[]
-    metrics: MetricItem[]
+    metrics?: MetricItem[]
   }>(),
   {
-    cleanTypography: false
+    cleanTypography: false,
+    metrics: () => []
   }
 )
 
@@ -269,7 +270,10 @@ const resetCamera = () => {
 <template>
   <section id="Spesifikasi" class="w-full py-2 sm:py-4 scroll-mt-28 lg:scroll-mt-36">
     <!-- 1. Key Metrics 4-Column Bar (Directly below the Red Sticky Navbar) -->
-    <div class="mb-6 sm:mb-8 bg-slate-50/80 rounded-xl border border-slate-200/80 p-3.5 sm:p-4 shadow-xs">
+    <div
+      v-if="metrics && metrics.length > 0"
+      class="mb-6 sm:mb-8 bg-slate-50/80 rounded-xl border border-slate-200/80 p-3.5 sm:p-4 shadow-xs"
+    >
       <div class="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-0 divide-y md:divide-y-0 md:divide-x divide-slate-200/80">
         <div
           v-for="(metric, idx) in metrics"
@@ -378,10 +382,10 @@ const resetCamera = () => {
 
             <!-- Single entry -->
             <template v-else>
-              <div class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight leading-snug">
+              <div v-if="item.value" class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight leading-snug">
                 {{ item.value }}
               </div>
-              <div v-if="item.sublabel" class="text-xs text-slate-500 font-normal mt-0.5">
+              <div v-if="item.sublabel" class="text-xs text-slate-500 font-normal mt-0.5" :class="item.sublabelClass">
                 {{ item.sublabel }}
               </div>
             </template>

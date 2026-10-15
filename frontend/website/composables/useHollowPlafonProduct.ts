@@ -34,15 +34,7 @@ export const useHollowPlafonProduct = () => {
     { id: 'Instalasi', label: 'Instalasi' }
   ]
 
-  const colorSwatches: ColorSwatchItem[] = [
-    {
-      id: 'netral-zinium',
-      name: 'Netral',
-      description: 'Warna Netral Alami Zinium KENCANA',
-      bgPattern: '/assets/roofing-walling/atap/swatch-clean-netral-zinium.png',
-      maskImage: '/assets/struktural/swatch-netral.png'
-    }
-  ]
+  const colorSwatches: ColorSwatchItem[] = []
 
   const productData = {
     title: 'Hollow Plafon',
@@ -119,12 +111,20 @@ export const useHollowPlafonProduct = () => {
     { label: 'Ukuran 2', value: '30x30 | 33x33 | 36x36 | 40x40' },
   ]
 
+  // Parameter specifications (right side beside 3D viewer)
   const specDetails: RoofingSpecDetail[] = [
-    { label: 'Nama Produk', value: 'Hollow Plafon' },
-    { label: 'Panjang', value: '4 m' },
-    { label: 'Ketebalan', value: '0.25 - 0.60 mm (Khusus 20x40 & 40x40: 0.25 - 0.60 mm)' },
-    { label: 'Pilihan Ukuran 1', value: '13x33 | 14x36 | 15x30 | 20x40' },
-    { label: 'Pilihan Ukuran 2', value: '30x30 | 33x33 | 36x36 | 40x40' },
+    {
+      label: 'Material',
+      value: 'Zinium® G550'
+    },
+    {
+      label: 'SNI Material',
+      value: '4096:2017'
+    },
+    {
+      label: 'Lapisan Pelindung',
+      value: 'Zinc – Aluminium'
+    }
   ]
 
   // The 8 EXACT Features from live site

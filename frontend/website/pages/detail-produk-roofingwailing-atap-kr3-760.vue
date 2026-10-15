@@ -109,11 +109,12 @@ useHead({
         style="background: radial-gradient(ellipse at center, #FFFFFF 40%, #F0F0F0 100%);"
       >
         <RoofingSpecifications
-        :metrics="keyMetrics"
-        :spec-details="specDetails"
-        :model3d-url="productData.model3dUrl"
-        :swatches="colorSwatches"
-      />
+          :metrics="keyMetrics"
+          :spec-details="specDetails"
+          :model3d-url="productData.model3dUrl || productData.sideImage"
+          :swatches="colorSwatches"
+          :clean-typography="true"
+        />
 
       <!-- Fitur & Keunggulan: Clean HTML Typography with Modern Lucide Icons (Replacing image text) -->
       <RoofingFeatures

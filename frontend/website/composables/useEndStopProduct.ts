@@ -33,15 +33,7 @@ export const useEndStopProduct = () => {
     { id: 'Instalasi', label: 'Instalasi' }
   ]
 
-  const colorSwatches: ColorSwatchItem[] = [
-    {
-      id: 'netral-zinium',
-      name: 'Netral',
-      description: 'Warna Netral Alami Zinium KENCANA',
-      bgPattern: '/assets/roofing-walling/atap/swatch-clean-netral-zinium.png',
-      maskImage: '/assets/struktural/swatch-netral.png'
-    }
-  ]
+  const colorSwatches: ColorSwatchItem[] = []
 
   const productData = {
     title: 'End Stop',
@@ -119,11 +111,8 @@ export const useEndStopProduct = () => {
   ]
 
   const specDetails: RoofingSpecDetail[] = [
-    { label: 'Nama Produk', value: 'End Stop' },
-    { label: 'Ketebalan', value: '0.40 - 0.60 mm' },
-    { label: 'Panjang', value: '4 m' },
-    { label: 'Penghematan Beton', value: '+/- 0.0235 m³ / 1 m²' },
-    { label: 'Fungsi', value: 'Menahan luberan air beton cor dan menghasilkan beton yang lebih rapi' },
+    { label: 'Material', value: 'Zinium® G550' },
+    { label: 'SNI Material', value: '4096:2017' }
   ]
 
   // 8 pure-code Features matching Gambar 2

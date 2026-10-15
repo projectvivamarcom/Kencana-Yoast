@@ -173,7 +173,7 @@ const produkCategories = computed(() => [
     items: [
       { name: t('nav.sub_ceiling'), href: '/produk-sub-page-dekoratif-ceilling' },
       { name: t('nav.sub_louvre'), href: '/produk-sub-page-dekoratif-louvre' },
-      { name: t('nav.sub_doors'), href: '/produk-sub-dekoratif-pintu' },
+      { name: t('nav.sub_doors'), href: '/produk-sub-dekoratif-pintu-classic' },
       { name: t('nav.sub_parapara'), href: '/detail-produk-dekoratif-para-para' }
     ]
   },
@@ -242,22 +242,18 @@ const overlayPaths = [
   '/produk/dekoratif-para-para',
   '/detail-produk-dekoratif-para-para',
   '/produk-sub-dekoratif-pintu',
-  '/produk-sub-dekoratif-pintu-classic',
   '/produk-sub-page-dekoratif-pintu-km',
-  '/detail-produk-dekoratif-pintu-ruangan',
-  '/produk-dekoratif'
+  '/detail-produk-dekoratif-pintu-ruangan'
 ]
 const isOverlayHero = computed(() => {
   const p = route.path
-  if (p === '/produk' || p === '/produk/') return false
+  if (p === '/produk' || p === '/produk/' || p === '/produk-dekoratif' || p.startsWith('/produk-sub-struktural')) return false
   return (
     overlayPaths.includes(p) ||
     p.startsWith('/berita/') ||
     p.startsWith('/articles/') ||
-    p.startsWith('/produk-sub-') ||
     p.startsWith('/detail-produk-') ||
-    p.startsWith('/products/') ||
-    p.startsWith('/produk/')
+    (p.startsWith('/produk/') && p !== '/produk' && p !== '/produk/')
   )
 })
 const isTransparent = computed(() => isOverlayHero.value && !isScrolled.value && !isMobileMenuOpen.value)
@@ -291,12 +287,6 @@ const searchResults = computed(() => {
   >
     <!-- Navbar Bar Surface (Header Backgrounds & Unified Bottom Border) -->
     <div class="relative w-full">
-      <!-- 1. Top Hero Transparent Dark Gradient (Fades out when scrolled) -->
-      <div 
-        class="absolute inset-0 pointer-events-none transition-opacity duration-300 ease-in-out bg-gradient-to-b from-black/80 via-black/40 to-transparent"
-        :class="isTransparent ? 'opacity-100' : 'opacity-0'"
-        aria-hidden="true"
-      />
 
       <!-- 2. Scrolled Solid White Surface with Unified Bottom Border & Shadow (Fades in when scrolled) -->
       <div 

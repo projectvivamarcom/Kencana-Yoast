@@ -10,7 +10,7 @@ const { categoryCards } = useDekoratifProducts()
 </script>
 
 <template>
-  <section class="w-full max-w-[1300px] mx-auto px-4 sm:px-6 lg:px-8 pt-24 sm:pt-28 pb-16">
+  <section class="w-full max-w-[1300px] mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8 pb-16">
     <!-- Breadcrumb -->
     <div class="mb-4">
       <nav class="text-sm sm:text-base text-slate-500 font-normal tracking-wide" :aria-label="isEn ? 'Breadcrumb' : 'Breadcrumb'">

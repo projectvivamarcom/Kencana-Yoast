@@ -1,5 +1,6 @@
 import { computed } from 'vue'
 import { useI18n } from '~/composables/useI18n'
+import type { RoofingSpecDetail, RoofingMetric } from '~/types/roofing'
 
 export interface TalangComponent {
   id: string
@@ -51,19 +52,19 @@ export const useTalangProduct = () => {
       ? 'Featuring lightweight construction, aluminium guttering facilitates effortless installation'
       : 'Memiliki berat yang ringan, talang air bahan aluminium memudahkan pemasangan',
     model3dUrl: '/assets/pendukung/talang.glb',
-    materialName: 'Zinium G300',
+    materialName: 'Zinium® G300',
     materialSub: isEn.value ? '55% Aluminium, 43.5% Zinc, 1.5% Silicon' : '55% Aluminium, 43.5% Seng, 1.5% Silikon',
-    sni: 'SNI 4096:2007',
+    sni: '4096:2017',
     panjangMax: isEn.value ? '4 Meters' : '4 Meter',
-    lapisanPelindung: 'Zinc – Aluminium (AZ 100)',
+    lapisanPelindung: 'Zinc – Aluminium',
     youtubeUrl: 'https://www.youtube.com/embed/FpJ1VMfHloM'
   }))
 
-  const keyMetrics = computed<KeyMetric[]>(() => [
+  const keyMetrics = computed<RoofingMetric[]>(() => [
     { label: isEn.value ? 'Effective Width' : 'Lebar Efektif', value: '90 mm' },
     { label: isEn.value ? 'Profile Height' : 'Tinggi Profil', value: '83 mm' },
     { label: isEn.value ? 'Standard Length' : 'Panjang Standar', value: '4 m' },
-    { label: isEn.value ? 'Thickness Options' : 'Pilihan Ketebalan', value: '0.30 | 0.35 | 0.40 | 0.45 | 0.50 mm' },
+    { label: isEn.value ? 'Thickness Options' : 'Pilihan Ketebalan', value: '0.45 | 0.50 mm' },
   ])
 
   const components = computed(() => [
@@ -141,12 +142,31 @@ export const useTalangProduct = () => {
     }
   ])
 
+  const specDetails = computed<RoofingSpecDetail[]>(() => [
+    {
+      label: 'Material',
+      value: 'Zinium® G300'
+    },
+    {
+      label: 'SNI Material',
+      value: '4096:2017'
+    },
+    {
+      label: 'Panjang Max',
+      value: '4 Meter'
+    },
+    {
+      label: 'Lapisan pelindung',
+      value: 'Zinc – Aluminium'
+    }
+  ])
+
   const coreSpecs = computed<SpecItem[]>(() => [
     { label: isEn.value ? 'Effective Width' : 'Lebar Efektif', value: '90 mm' },
     { label: isEn.value ? 'Profile Height' : 'Tinggi Profil', value: '83 mm' },
     { label: isEn.value ? 'Standard Length' : 'Panjang Standar', value: '4 m' },
-    { label: isEn.value ? 'Thickness Options' : 'Pilihan Ketebalan', value: '0.30 | 0.35 | 0.40 | 0.45 | 0.50 mm', highlight: true },
-    { label: isEn.value ? 'Protective Coating' : 'Lapisan Pelindung', value: 'Zinc – Aluminium (AZ 100)' },
+    { label: isEn.value ? 'Thickness Options' : 'Pilihan Ketebalan', value: '0.45 | 0.50 mm', highlight: true },
+    { label: isEn.value ? 'Protective Coating' : 'Lapisan Pelindung', value: 'Zinc – Aluminium' },
     { label: isEn.value ? 'Base Material' : 'Bahan Dasar', value: 'Baja Lapis Paduan Aluminium - Seng (BJLAS)' },
     { label: isEn.value ? 'Application' : 'Aplikasi', value: isEn.value ? 'Roof Rainwater Drainage System' : 'Sistem Saluran Air Hujan Bangunan' }
   ])
@@ -305,6 +325,7 @@ export const useTalangProduct = () => {
   return {
     productInfo,
     keyMetrics,
+    specDetails,
     components,
     showcaseItems,
     coreSpecs,

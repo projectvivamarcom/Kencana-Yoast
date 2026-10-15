@@ -11,6 +11,7 @@ export interface EcoclipMetric {
 export interface EcoclipSpecDetail {
   label: string
   value: string
+  sublabel?: string
   highlight?: boolean
 }
 
@@ -72,7 +73,7 @@ export const useEcoclipProduct = () => {
     { id: 'Instalasi', label: 'Instalasi' }
   ]
 
-  const colorSwatches: ColorSwatchItem[] = getZiniumColorSwatches()
+  const colorSwatches: ColorSwatchItem[] = []
 
   const productData = {
     title: 'Ecoclip (690 & 1000)',
@@ -106,15 +107,29 @@ export const useEcoclipProduct = () => {
     { label: 'Panjang', value: 'Sesuai pesanan, di atas 14 m bisa ROS' },
   ]
 
-  // Detailed Specifications (converting Spek-atap1-.png into pure HTML code)
   const specDetails: EcoclipSpecDetail[] = [
-    { label: 'Nama Produk', value: 'Ecoclip (1000 & 690)' },
-    { label: 'Lebar Efektif Ecoclip 1000', value: '1000 mm' },
-    { label: 'Lebar Efektif Ecoclip 690', value: '690 mm' },
-    { label: 'Tinggi Gelombang', value: '37 mm' },
-    { label: 'Ketebalan', value: '0.30 - 0.50 mm' },
-    { label: 'Tipe', value: 'Boltless' },
-    { label: 'Panjang', value: 'Sesuai pesanan, di atas 14 m bisa ROS' },
+    {
+      label: 'Material',
+      value: 'Zinium® G550',
+      sublabel: 'Tegangan leleh minimum 5500 kg/cm2'
+    },
+    {
+      label: 'SNI Material',
+      value: '4096:2017'
+    },
+    {
+      label: 'Panjang Max',
+      value: '14 Meter',
+      sublabel: '*>14 M dapat menggunakan ROS'
+    },
+    {
+      label: 'Sudut Kemiringan',
+      value: '5° Maksimal 60°'
+    },
+    {
+      label: 'Lapisan pelindung',
+      value: 'Zinc – Aluminium'
+    }
   ]
 
   // Intro Showcase Items (matching live site graphics & structure)

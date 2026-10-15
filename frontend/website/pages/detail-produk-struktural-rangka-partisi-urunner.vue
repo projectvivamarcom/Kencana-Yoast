@@ -114,6 +114,7 @@ useHead({
           :spec-details="specDetails"
           :model3d-url="productData.model3dUrl || productData.horizontalProductImage"
           :swatches="colorSwatches"
+          :clean-typography="true"
         />
 
         <!-- Fitur & Keunggulan: 8 feature cards with modern Lucide icons -->

@@ -41,22 +41,18 @@ const overlayPages = [
   '/detail-produk-dekoratif-para-para',
   '/produk-sub-dekoratif-pintu',
   '/produk-sub-page-dekoratif-pintu',
-  '/produk-sub-dekoratif-pintu-classic',
   '/produk-sub-page-dekoratif-pintu-km',
-  '/detail-produk-dekoratif-pintu-ruangan',
-  '/produk-dekoratif'
+  '/detail-produk-dekoratif-pintu-ruangan'
 ]
 const isOverlayPage = computed(() => {
   const p = route.path
-  if (p === '/produk' || p === '/produk/') return false
+  if (p === '/produk' || p === '/produk/' || p === '/produk-dekoratif' || p.startsWith('/produk-sub-struktural')) return false
   return (
     overlayPages.includes(p) ||
     p.startsWith('/berita/') ||
     p.startsWith('/articles/') ||
-    p.startsWith('/produk-sub-') ||
     p.startsWith('/detail-produk-') ||
-    p.startsWith('/products/') ||
-    p.startsWith('/produk/')
+    (p.startsWith('/produk/') && p !== '/produk' && p !== '/produk/')
   )
 })
 </script>

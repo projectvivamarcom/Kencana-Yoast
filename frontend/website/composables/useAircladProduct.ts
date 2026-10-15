@@ -35,7 +35,7 @@ export const useAircladProduct = () => {
     { id: 'Instalasi', label: 'Instalasi' }
   ]
 
-  const colorSwatches: ColorSwatchItem[] = getZiniumColorSwatches()
+  const colorSwatches: ColorSwatchItem[] = []
 
   // Key metrics 4-column bar (pure HTML code)
   const keyMetrics: RoofingMetric[] = [
@@ -45,13 +45,30 @@ export const useAircladProduct = () => {
     { label: 'Panjang', value: 'Sesuai pesanan' },
   ]
 
-  // Parameter specifications (pure HTML table)
+  // Parameter specifications (clean typography matching mockup)
   const specDetails: RoofingSpecDetail[] = [
-    { label: 'Nama Produk', value: 'AirClad (Dinding Metal Ventilasi)' },
-    { label: 'Lebar Efektif', value: '905 mm' },
-    { label: 'Tinggi Gelombang', value: '40 mm' },
-    { label: 'Panjang', value: 'Sesuai pesanan' },
-    { label: 'Ketebalan', value: '0.30 - 0.60 mm' },
+    {
+      label: 'Material',
+      value: 'Zinium® G300/G550',
+      sublabel: 'Tegangan leleh minimum 5500 kg/cm2'
+    },
+    {
+      label: 'SNI Material',
+      value: '4096:2017'
+    },
+    {
+      label: 'Panjang Standar',
+      value: '6 M',
+      sublabel: '*bisa custom'
+    },
+    {
+      label: 'Sudut Kemiringan',
+      value: '-'
+    },
+    {
+      label: 'Lapisan pelindung',
+      value: 'Zinc – Aluminium'
+    }
   ]
 
   // 2-Column Showcase Cards in Pure HTML Code

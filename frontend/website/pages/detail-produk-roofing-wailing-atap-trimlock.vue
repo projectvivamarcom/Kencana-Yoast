@@ -105,12 +105,12 @@ useHead({
         class="w-full rounded-3xl sm:rounded-[32px] border border-slate-200/70 p-6 sm:p-10 lg:p-14 shadow-xs transition-all"
         style="background: radial-gradient(ellipse at center, #FFFFFF 40%, #F0F0F0 100%);"
       >
-        <!-- Spesifikasi: 4-Column Metric Bar (HTML) + 3D Interactive Model + Zinium G550 Specs (HTML) + Integrated Color Swatches -->
         <RoofingSpecifications
           :metrics="keyMetrics"
           :spec-details="specDetails"
-          :model3d-url="productData.model3dUrl"
+          :model3d-url="productData.model3dUrl || productData.sideImage"
           :swatches="colorSwatches"
+          :clean-typography="true"
         />
 
         <!-- Fitur & Keunggulan: Clean HTML Typography with Modern Lucide Icons -->

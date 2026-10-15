@@ -34,15 +34,7 @@ export const useWallAngleProduct = () => {
     { id: 'Instalasi', label: 'Instalasi' }
   ]
 
-  const colorSwatches: ColorSwatchItem[] = [
-    {
-      id: 'netral-zinium',
-      name: 'Netral',
-      description: 'Warna Netral Alami Zinium KENCANA',
-      bgPattern: '/assets/roofing-walling/atap/swatch-clean-netral-zinium.png',
-      maskImage: '/assets/struktural/swatch-netral.png'
-    }
-  ]
+  const colorSwatches: ColorSwatchItem[] = []
 
   const productData = {
     title: 'Wall Angle',
@@ -120,13 +112,20 @@ export const useWallAngleProduct = () => {
     { label: 'Ketebalan', value: '0.30 - 0.55 mm' },
   ]
 
+  // Parameter specifications (right side beside 3D viewer)
   const specDetails: RoofingSpecDetail[] = [
-    { label: 'Nama Produk', value: 'Wall Angle' },
-    { label: 'Lebar', value: '20 mm' },
-    { label: 'Tinggi', value: '20 mm' },
-    { label: 'Panjang', value: '3 m' },
-    { label: 'Ketebalan', value: '0.30 - 0.55 mm' },
-    { label: 'Varian', value: 'Tanpa Lipat & Lipat' },
+    {
+      label: 'Material',
+      value: 'Zinium® G550'
+    },
+    {
+      label: 'SNI Material',
+      value: '4096:2017'
+    },
+    {
+      label: 'Lapisan Pelindung',
+      value: 'Zinc – Aluminium'
+    }
   ]
 
   // The 8 EXACT Features from live site

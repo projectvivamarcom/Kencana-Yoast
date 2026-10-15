@@ -11,7 +11,7 @@ defineProps<{
 </script>
 
 <template>
-  <header class="w-full max-w-[1300px] mx-auto px-4 sm:px-6 lg:px-8 pt-24 sm:pt-28 pb-4">
+  <header class="w-full max-w-[1300px] mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8 pb-4">
     <!-- Breadcrumb Nav -->
     <nav class="flex items-center flex-wrap gap-2 text-xs sm:text-sm text-slate-500 font-medium" aria-label="Breadcrumb">
       <NuxtLink to="/" class="hover:text-[#E31E24] transition-colors">

@@ -13,6 +13,7 @@ export interface RoofingSpecDetail {
   label: string
   value?: string
   sublabel?: string
+  sublabelClass?: string
   highlight?: boolean
   entries?: RoofingSpecEntry[]
 }

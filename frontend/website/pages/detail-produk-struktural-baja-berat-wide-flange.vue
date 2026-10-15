@@ -22,7 +22,6 @@ definePageMeta({
 const {
   productData,
   navSections,
-  keyMetrics,
   colorSwatches,
   wfDimensionGroups,
   specDetails,
@@ -110,7 +109,6 @@ useHead({
         style="background: radial-gradient(ellipse at center, #FFFFFF 40%, #F0F0F0 100%);"
       >
         <RoofingSpecifications
-          :metrics="keyMetrics"
           :spec-details="specDetails"
           :model3d-url="productData.model3dUrl"
           :swatches="colorSwatches"
