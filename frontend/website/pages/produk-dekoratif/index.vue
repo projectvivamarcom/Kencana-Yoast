@@ -3,11 +3,13 @@ import DekoratifCategoryGrid from '~/components/produk-dekoratif/DekoratifCatego
 import DekoratifProjectBanner from '~/components/produk-dekoratif/DekoratifProjectBanner.vue'
 import DekoratifExpandingCards from '~/components/produk-dekoratif/DekoratifExpandingCards.vue'
 import { useDekoratifProducts } from '~/composables/useDekoratifProducts'
+import { useI18n } from '~/composables/useI18n'
 
 definePageMeta({
   alias: ['/produk-dekoratif']
 })
 
+const { locale } = useI18n()
 const { seoData } = useDekoratifProducts()
 
 useHead({
@@ -22,7 +24,7 @@ useSeoMeta({
   ogImage: () => seoData.value.ogImage,
   ogType: 'article',
   ogSiteName: 'Kencana Ahlinya Baja Ringan',
-  ogLocale: 'id_ID',
+  ogLocale: () => locale.value === 'en' ? 'en_US' : 'id_ID',
   twitterCard: 'summary_large_image'
 })
 </script>

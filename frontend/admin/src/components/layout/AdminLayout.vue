@@ -15,7 +15,7 @@ const closeSidebar = () => {
 </script>
 
 <template>
-  <div class="min-h-screen bg-slate-50/70 text-slate-800 flex flex-col antialiased font-sans">
+  <div class="min-h-screen bg-slate-50/70 dark:bg-slate-950 text-slate-800 dark:text-slate-100 flex flex-col antialiased font-sans transition-colors duration-200">
     <!-- Fixed Top Admin Bar -->
     <TopNavbar 
       :sidebar-open="sidebarOpen" 

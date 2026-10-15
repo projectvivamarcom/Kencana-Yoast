@@ -34,49 +34,49 @@ function formatDate(dateStr: string) {
 </script>
 
 <template>
-  <div class="bg-white border border-slate-200/80 rounded-2xl shadow-xs overflow-hidden">
+  <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl shadow-xs overflow-hidden">
     <!-- Header with Tabs -->
-    <div class="px-5 py-3.5 bg-slate-50/60 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+    <div class="px-5 py-3.5 bg-slate-50/60 dark:bg-slate-800/50 border-b border-slate-100 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
       <div>
-        <h3 class="font-bold text-sm text-slate-900">Aktivitas &amp; Konten Terkini</h3>
-        <p class="text-xs text-slate-500">Pantau data terbaru yang masuk dan aktif di ekosistem Kencana.</p>
+        <h3 class="font-bold text-sm text-slate-900 dark:text-white">Aktivitas &amp; Konten Terkini</h3>
+        <p class="text-xs text-slate-500 dark:text-slate-400">Pantau data terbaru yang masuk dan aktif di ekosistem Kencana.</p>
       </div>
 
       <!-- Navigation Tabs -->
-      <div class="flex items-center space-x-1 bg-slate-200/60 p-1 rounded-xl text-xs font-semibold">
+      <div class="flex items-center space-x-1 bg-slate-200/60 dark:bg-slate-800 p-1 rounded-xl text-xs font-semibold">
         <button
           @click="activeTab = 'articles'"
           class="px-3 py-1.5 rounded-lg transition-all cursor-pointer flex items-center space-x-1.5"
-          :class="activeTab === 'articles' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-600 hover:text-slate-900'"
+          :class="activeTab === 'articles' ? 'bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-xs' : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'"
         >
-          <FileText class="w-3.5 h-3.5" :class="activeTab === 'articles' ? 'text-[#E30613]' : 'text-slate-400'" />
+          <FileText class="w-3.5 h-3.5" :class="activeTab === 'articles' ? 'text-[#E30613] dark:text-red-400' : 'text-slate-400 dark:text-slate-500'" />
           <span>Artikel ({{ recentArticles.length }})</span>
         </button>
 
         <button
           @click="activeTab = 'products'"
           class="px-3 py-1.5 rounded-lg transition-all cursor-pointer flex items-center space-x-1.5"
-          :class="activeTab === 'products' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-600 hover:text-slate-900'"
+          :class="activeTab === 'products' ? 'bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-xs' : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'"
         >
-          <Package class="w-3.5 h-3.5" :class="activeTab === 'products' ? 'text-blue-600' : 'text-slate-400'" />
+          <Package class="w-3.5 h-3.5" :class="activeTab === 'products' ? 'text-blue-600 dark:text-blue-400' : 'text-slate-400 dark:text-slate-500'" />
           <span>Produk ({{ recentProducts.length }})</span>
         </button>
 
         <button
           @click="activeTab = 'applications'"
           class="px-3 py-1.5 rounded-lg transition-all cursor-pointer flex items-center space-x-1.5"
-          :class="activeTab === 'applications' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-600 hover:text-slate-900'"
+          :class="activeTab === 'applications' ? 'bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-xs' : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'"
         >
-          <UserCheck class="w-3.5 h-3.5" :class="activeTab === 'applications' ? 'text-emerald-600' : 'text-slate-400'" />
+          <UserCheck class="w-3.5 h-3.5" :class="activeTab === 'applications' ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-400 dark:text-slate-500'" />
           <span>Pelamar ({{ recentApplications.length }})</span>
         </button>
 
         <button
           @click="activeTab = 'estimations'"
           class="px-3 py-1.5 rounded-lg transition-all cursor-pointer flex items-center space-x-1.5"
-          :class="activeTab === 'estimations' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-600 hover:text-slate-900'"
+          :class="activeTab === 'estimations' ? 'bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-xs' : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'"
         >
-          <Calculator class="w-3.5 h-3.5" :class="activeTab === 'estimations' ? 'text-amber-600' : 'text-slate-400'" />
+          <Calculator class="w-3.5 h-3.5" :class="activeTab === 'estimations' ? 'text-amber-600 dark:text-amber-400' : 'text-slate-400 dark:text-slate-500'" />
           <span>Estimasi ({{ recentEstimations.length }})</span>
         </button>
       </div>
@@ -85,7 +85,7 @@ function formatDate(dateStr: string) {
     <!-- Tab 1: Articles Content -->
     <div v-if="activeTab === 'articles'" class="overflow-x-auto">
       <table class="w-full text-xs text-left">
-        <thead class="bg-slate-50/50 text-slate-500 uppercase text-[10px] font-bold tracking-wider border-b border-slate-100">
+        <thead class="bg-slate-50/50 dark:bg-slate-800/60 text-slate-500 dark:text-slate-400 uppercase text-[10px] font-bold tracking-wider border-b border-slate-100 dark:border-slate-800">
           <tr>
             <th class="px-5 py-3">Judul Artikel</th>
             <th class="px-4 py-3">Kategori</th>
@@ -95,9 +95,9 @@ function formatDate(dateStr: string) {
             <th class="px-5 py-3 text-right">Aksi</th>
           </tr>
         </thead>
-        <tbody class="divide-y divide-slate-100">
-          <tr v-for="article in recentArticles" :key="article.id" class="hover:bg-slate-50/80 transition-colors">
-            <td class="px-5 py-3.5 font-semibold text-slate-900 max-w-xs truncate">
+        <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+          <tr v-for="article in recentArticles" :key="article.id" class="hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition-colors">
+            <td class="px-5 py-3.5 font-semibold text-slate-900 dark:text-slate-100 max-w-xs truncate">
               {{ article.title }}
             </td>
             <td class="px-4 py-3.5 text-slate-600">
@@ -140,7 +140,7 @@ function formatDate(dateStr: string) {
           </tr>
         </tbody>
       </table>
-      <div class="p-3 bg-slate-50/60 border-t border-slate-100 flex items-center justify-between text-xs px-5">
+      <div class="p-3 bg-slate-50/60 dark:bg-slate-800/50 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs px-5">
         <span class="text-slate-500">Menampilkan 6 artikel edukasi terbaru</span>
         <router-link to="/posts" class="text-[#E30613] font-semibold hover:underline flex items-center gap-1">
           <span>Lihat Semua Artikel</span>
@@ -152,7 +152,7 @@ function formatDate(dateStr: string) {
     <!-- Tab 2: Products Content -->
     <div v-else-if="activeTab === 'products'" class="overflow-x-auto">
       <table class="w-full text-xs text-left">
-        <thead class="bg-slate-50/50 text-slate-500 uppercase text-[10px] font-bold tracking-wider border-b border-slate-100">
+        <thead class="bg-slate-50/50 dark:bg-slate-800/60 text-slate-500 dark:text-slate-400 uppercase text-[10px] font-bold tracking-wider border-b border-slate-100 dark:border-slate-800">
           <tr>
             <th class="px-5 py-3">Nama Produk SNI</th>
             <th class="px-4 py-3">Kategori</th>
@@ -162,9 +162,9 @@ function formatDate(dateStr: string) {
             <th class="px-5 py-3 text-right">Aksi</th>
           </tr>
         </thead>
-        <tbody class="divide-y divide-slate-100">
-          <tr v-for="prod in recentProducts" :key="prod.id" class="hover:bg-slate-50/80 transition-colors">
-            <td class="px-5 py-3.5 font-semibold text-slate-900">
+        <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+          <tr v-for="prod in recentProducts" :key="prod.id" class="hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition-colors">
+            <td class="px-5 py-3.5 font-semibold text-slate-900 dark:text-slate-100">
               {{ prod.name }}
             </td>
             <td class="px-4 py-3.5 text-slate-600">
@@ -193,7 +193,7 @@ function formatDate(dateStr: string) {
           </tr>
         </tbody>
       </table>
-      <div class="p-3 bg-slate-50/60 border-t border-slate-100 flex items-center justify-between text-xs px-5">
+      <div class="p-3 bg-slate-50/60 dark:bg-slate-800/50 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs px-5">
         <span class="text-slate-500">Menampilkan produk katalog pilihan Kencana</span>
         <router-link to="/products" class="text-blue-600 font-semibold hover:underline flex items-center gap-1">
           <span>Kelola Semua Produk SNI</span>
@@ -205,7 +205,7 @@ function formatDate(dateStr: string) {
     <!-- Tab 3: Applications Content -->
     <div v-else-if="activeTab === 'applications'" class="overflow-x-auto">
       <table class="w-full text-xs text-left">
-        <thead class="bg-slate-50/50 text-slate-500 uppercase text-[10px] font-bold tracking-wider border-b border-slate-100">
+        <thead class="bg-slate-50/50 dark:bg-slate-800/60 text-slate-500 dark:text-slate-400 uppercase text-[10px] font-bold tracking-wider border-b border-slate-100 dark:border-slate-800">
           <tr>
             <th class="px-5 py-3">Nama Pelamar</th>
             <th class="px-4 py-3">Posisi Lowongan</th>
@@ -215,9 +215,9 @@ function formatDate(dateStr: string) {
             <th class="px-5 py-3 text-right">Aksi</th>
           </tr>
         </thead>
-        <tbody class="divide-y divide-slate-100">
-          <tr v-for="app in recentApplications" :key="app.id" class="hover:bg-slate-50/80 transition-colors">
-            <td class="px-5 py-3.5 font-semibold text-slate-900">
+        <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+          <tr v-for="app in recentApplications" :key="app.id" class="hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition-colors">
+            <td class="px-5 py-3.5 font-semibold text-slate-900 dark:text-slate-100">
               {{ app.full_name }}
             </td>
             <td class="px-4 py-3.5 text-slate-700 font-medium">
@@ -254,7 +254,7 @@ function formatDate(dateStr: string) {
           </tr>
         </tbody>
       </table>
-      <div class="p-3 bg-slate-50/60 border-t border-slate-100 flex items-center justify-between text-xs px-5">
+      <div class="p-3 bg-slate-50/60 dark:bg-slate-800/50 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs px-5">
         <span class="text-slate-500">Total 542 berkas lamaran karir tersimpan</span>
         <router-link to="/careers" class="text-amber-600 font-semibold hover:underline flex items-center gap-1">
           <span>Kelola Semua Lowongan &amp; Pelamar</span>
@@ -266,7 +266,7 @@ function formatDate(dateStr: string) {
     <!-- Tab 4: Estimations Content -->
     <div v-else-if="activeTab === 'estimations'" class="overflow-x-auto">
       <table class="w-full text-xs text-left">
-        <thead class="bg-slate-50/50 text-slate-500 uppercase text-[10px] font-bold tracking-wider border-b border-slate-100">
+        <thead class="bg-slate-50/50 dark:bg-slate-800/60 text-slate-500 dark:text-slate-400 uppercase text-[10px] font-bold tracking-wider border-b border-slate-100 dark:border-slate-800">
           <tr>
             <th class="px-5 py-3">No. Tiket</th>
             <th class="px-4 py-3">Judul Proyek Estimasi</th>
@@ -276,8 +276,8 @@ function formatDate(dateStr: string) {
             <th class="px-5 py-3 text-right">Aksi</th>
           </tr>
         </thead>
-        <tbody class="divide-y divide-slate-100">
-          <tr v-for="est in recentEstimations" :key="est.id" class="hover:bg-slate-50/80 transition-colors">
+        <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+          <tr v-for="est in recentEstimations" :key="est.id" class="hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition-colors">
             <td class="px-5 py-3.5 font-mono font-bold text-slate-900">
               {{ est.ticket_code || ('EST-000' + est.id) }}
             </td>
@@ -308,7 +308,7 @@ function formatDate(dateStr: string) {
           </tr>
         </tbody>
       </table>
-      <div class="p-3 bg-slate-50/60 border-t border-slate-100 flex items-center justify-between text-xs px-5">
+      <div class="p-3 bg-slate-50/60 dark:bg-slate-800/50 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs px-5">
         <span class="text-slate-500">Estimasi kalkulator atap baja ringan dari website publik</span>
         <router-link to="/estimations" class="text-cyan-600 font-semibold hover:underline flex items-center gap-1">
           <span>Kelola Semua Estimasi</span>

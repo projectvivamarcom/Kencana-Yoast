@@ -13,26 +13,26 @@ defineProps<{
 </script>
 
 <template>
-  <div class="relative bg-white border border-slate-200/80 rounded-2xl p-6 shadow-xs overflow-hidden">
+  <div class="relative bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-6 shadow-xs overflow-hidden">
     <!-- Subtle architectural brand accent line on the left or top -->
-    <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#E30613] via-[#ff4d58] to-slate-200"></div>
+    <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#E30613] via-[#ff4d58] to-slate-200 dark:to-slate-800"></div>
 
     <div class="flex flex-col md:flex-row md:items-center justify-between gap-5">
       <div>
         <div class="flex items-center space-x-2.5 mb-1.5">
-          <span class="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-red-50 text-[#E30613] border border-red-100">
+          <span class="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-red-50 dark:bg-red-950/40 text-[#E30613] dark:text-red-400 border border-red-100 dark:border-red-900/60">
             <Sparkles class="w-3 h-3" />
             {{ user?.role_label || 'Administrator' }}
           </span>
-          <span class="text-xs text-slate-400">&bull;</span>
-          <span class="text-xs text-slate-500 font-medium">{{ user?.email }}</span>
+          <span class="text-xs text-slate-400 dark:text-slate-500">&bull;</span>
+          <span class="text-xs text-slate-500 dark:text-slate-400 font-medium">{{ user?.email }}</span>
         </div>
 
-        <h2 class="text-xl font-bold text-slate-900 tracking-tight">
+        <h2 class="text-xl font-bold text-slate-900 dark:text-white tracking-tight">
           Selamat Datang, {{ user?.name }}! 👋
         </h2>
 
-        <p class="text-xs sm:text-sm text-slate-600 mt-1.5 max-w-2xl leading-relaxed">
+        <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1.5 max-w-2xl leading-relaxed">
           <template v-if="isSuperAdmin">
             Anda memiliki hak akses penuh ke seluruh modul sistem (Katalog Produk SNI, Artikel Edukasi, Lowongan Karir, Kencana SEO Engine, Media, dan Pengaturan Sistem).
           </template>

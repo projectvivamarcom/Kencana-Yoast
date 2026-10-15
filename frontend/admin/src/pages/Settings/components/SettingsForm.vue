@@ -1,5 +1,8 @@
 <script setup lang="ts">
-import { Save } from 'lucide-vue-next'
+import { Save, Sun, Moon, Monitor } from 'lucide-vue-next'
+import { useTheme } from '@/composables/useTheme'
+
+const { theme, setTheme } = useTheme()
 
 defineProps<{
   siteTitle: string
@@ -22,10 +25,55 @@ const emit = defineEmits<{
 </script>
 
 <template>
-  <div class="bg-white border border-wp-border rounded shadow-xs p-6 space-y-5 max-w-3xl text-xs text-gray-700">
+  <div class="bg-white dark:bg-slate-900 border border-wp-border dark:border-slate-800 rounded shadow-xs p-6 space-y-5 max-w-3xl text-xs text-gray-700 dark:text-slate-300">
+    <!-- Theme Appearance -->
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 items-center pb-5 border-b border-gray-100 dark:border-slate-800">
+      <label class="font-semibold text-gray-800 dark:text-slate-100">Tema Antarmuka</label>
+      <div class="sm:col-span-2">
+        <div class="flex items-center gap-3">
+          <button
+            type="button"
+            @click="setTheme('light')"
+            class="flex items-center gap-2 px-3.5 py-2 rounded-xl border text-xs font-medium transition-all cursor-pointer"
+            :class="theme === 'light'
+              ? 'border-[#E30613] bg-red-50 dark:bg-red-950/40 text-[#E30613] dark:text-red-400 font-semibold shadow-xs'
+              : 'border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300'"
+          >
+            <Sun class="w-3.5 h-3.5 text-amber-500" />
+            <span>Terang</span>
+          </button>
+
+          <button
+            type="button"
+            @click="setTheme('dark')"
+            class="flex items-center gap-2 px-3.5 py-2 rounded-xl border text-xs font-medium transition-all cursor-pointer"
+            :class="theme === 'dark'
+              ? 'border-[#E30613] bg-red-50 dark:bg-red-950/40 text-[#E30613] dark:text-red-400 font-semibold shadow-xs'
+              : 'border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300'"
+          >
+            <Moon class="w-3.5 h-3.5 text-indigo-400" />
+            <span>Gelap</span>
+          </button>
+
+          <button
+            type="button"
+            @click="setTheme('system')"
+            class="flex items-center gap-2 px-3.5 py-2 rounded-xl border text-xs font-medium transition-all cursor-pointer"
+            :class="theme === 'system'
+              ? 'border-[#E30613] bg-red-50 dark:bg-red-950/40 text-[#E30613] dark:text-red-400 font-semibold shadow-xs'
+              : 'border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300'"
+          >
+            <Monitor class="w-3.5 h-3.5 text-slate-400" />
+            <span>Sistem</span>
+          </button>
+        </div>
+        <p class="text-[11px] text-gray-400 dark:text-slate-500 mt-2">Pilih mode tampilan dashboard yang paling nyaman bagi Anda.</p>
+      </div>
+    </div>
+
     <!-- Site Title -->
     <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 items-center">
-      <label class="font-semibold text-gray-800">Site Title</label>
+      <label class="font-semibold text-gray-800 dark:text-slate-100">Site Title</label>
       <div class="sm:col-span-2">
         <input 
           type="text" 
@@ -38,7 +86,7 @@ const emit = defineEmits<{
 
     <!-- Tagline -->
     <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 items-center">
-      <label class="font-semibold text-gray-800">Tagline</label>
+      <label class="font-semibold text-gray-800 dark:text-slate-100">Tagline</label>
       <div class="sm:col-span-2">
         <input 
           type="text" 
@@ -46,13 +94,13 @@ const emit = defineEmits<{
           @input="emit('update:tagline', ($event.target as HTMLInputElement).value)"
           class="wp-input text-xs" 
         />
-        <p class="text-[11px] text-gray-400 mt-1">In a few words, explain what this site is about.</p>
+        <p class="text-[11px] text-gray-400 dark:text-slate-500 mt-1">In a few words, explain what this site is about.</p>
       </div>
     </div>
 
     <!-- Administration Email -->
     <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 items-center">
-      <label class="font-semibold text-gray-800">Administration Email</label>
+      <label class="font-semibold text-gray-800 dark:text-slate-100">Administration Email</label>
       <div class="sm:col-span-2">
         <input 
           type="email" 
@@ -64,13 +112,13 @@ const emit = defineEmits<{
     </div>
 
     <!-- Divider -->
-    <div class="border-t border-gray-200 my-4"></div>
+    <div class="border-t border-gray-200 dark:border-slate-800 my-4"></div>
 
-    <h3 class="font-bold text-sm text-gray-900">Kencana SEO Engine Integration</h3>
+    <h3 class="font-bold text-sm text-gray-900 dark:text-slate-100">Kencana SEO Engine Integration</h3>
 
     <!-- API Base URL -->
     <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 items-center">
-      <label class="font-semibold text-gray-800">FastAPI Base URL</label>
+      <label class="font-semibold text-gray-800 dark:text-slate-100">FastAPI Base URL</label>
       <div class="sm:col-span-2">
         <input 
           type="text" 
@@ -78,13 +126,13 @@ const emit = defineEmits<{
           @input="emit('update:apiBaseUrl', ($event.target as HTMLInputElement).value)"
           class="wp-input text-xs font-mono" 
         />
-        <p class="text-[11px] text-gray-400 mt-1">Default: <code>http://127.0.0.1:8000</code></p>
+        <p class="text-[11px] text-gray-400 dark:text-slate-500 mt-1">Default: <code>http://127.0.0.1:8000</code></p>
       </div>
     </div>
 
     <!-- Default Robots Meta -->
     <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 items-center">
-      <label class="font-semibold text-gray-800">Default Robots Meta</label>
+      <label class="font-semibold text-gray-800 dark:text-slate-100">Default Robots Meta</label>
       <div class="sm:col-span-2">
         <select 
           :value="defaultRobotsMeta"
@@ -100,7 +148,7 @@ const emit = defineEmits<{
 
     <!-- Auto Analysis Checkbox -->
     <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 items-center">
-      <label class="font-semibold text-gray-800">Auto SEO Analysis</label>
+      <label class="font-semibold text-gray-800 dark:text-slate-100">Auto SEO Analysis</label>
       <div class="sm:col-span-2 flex items-center space-x-2">
         <input 
           type="checkbox" 
@@ -109,13 +157,13 @@ const emit = defineEmits<{
           @change="emit('update:enableAutoAnalysis', ($event.target as HTMLInputElement).checked)"
           class="rounded border-gray-300 text-wp-blue" 
         />
-        <label for="auto-analyze" class="cursor-pointer select-none">
+        <label for="auto-analyze" class="cursor-pointer select-none text-gray-700 dark:text-slate-300">
           Run background real-time debounced analysis as authors write in the editor
         </label>
       </div>
     </div>
 
-    <div class="pt-4 border-t border-gray-200 flex justify-start">
+    <div class="pt-4 border-t border-gray-200 dark:border-slate-800 flex justify-start">
       <button 
         type="button" 
         @click="emit('save')" 

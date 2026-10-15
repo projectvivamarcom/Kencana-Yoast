@@ -18,6 +18,9 @@ import {
   KeyRound
 } from 'lucide-vue-next'
 import { useMemberAuth } from '~/composables/useMemberAuth'
+import { useI18n } from '~/composables/useI18n'
+
+const { t, locale } = useI18n()
 
 const {
   isAuthModalOpen,
@@ -106,7 +109,9 @@ const handleForgotPasswordSubmit = async () => {
   successMessage.value = ''
 
   if (!forgotPasswordForm.email.trim()) {
-    errorMessage.value = 'Silakan masukkan alamat email akun KENCANA Anda.'
+    errorMessage.value = locale.value === 'en'
+      ? 'Please enter your KENCANA account email address.'
+      : 'Silakan masukkan alamat email akun KENCANA Anda.'
     return
   }
 
@@ -116,9 +121,13 @@ const handleForgotPasswordSubmit = async () => {
 
   if (res.success) {
     isForgotSubmitted.value = true
-    successMessage.value = res.message || 'Tautan reset kata sandi telah dikirim ke email Anda.'
+    successMessage.value = res.message || (locale.value === 'en'
+      ? 'Password reset link has been sent to your email.'
+      : 'Tautan reset kata sandi telah dikirim ke email Anda.')
   } else {
-    errorMessage.value = res.message || 'Gagal mengirim email reset kata sandi. Silakan periksa kembali email Anda.'
+    errorMessage.value = res.message || (locale.value === 'en'
+      ? 'Failed to send reset link. Please check your email address.'
+      : 'Gagal mengirim email reset kata sandi. Silakan periksa kembali email Anda.')
   }
 }
 
@@ -128,7 +137,9 @@ const handleLoginSubmit = async () => {
   successMessage.value = ''
 
   if (!loginForm.login.trim() || !loginForm.password) {
-    errorMessage.value = 'Silakan isi Email/Username dan Kata Sandi Anda.'
+    errorMessage.value = locale.value === 'en'
+      ? 'Please enter your Email/Username and Password.'
+      : 'Silakan isi Email/Username dan Kata Sandi Anda.'
     return
   }
 
@@ -137,12 +148,12 @@ const handleLoginSubmit = async () => {
   isLoading.value = false
 
   if (res.success) {
-    successMessage.value = res.message || 'Login berhasil!'
+    successMessage.value = res.message || (locale.value === 'en' ? 'Login successful!' : 'Login berhasil!')
     setTimeout(() => {
       resetForms()
     }, 600)
   } else {
-    errorMessage.value = res.message || 'Login gagal. Silakan periksa kembali data Anda.'
+    errorMessage.value = res.message || (locale.value === 'en' ? 'Login failed. Please check your credentials.' : 'Login gagal. Silakan periksa kembali data Anda.')
   }
 }
 
@@ -152,35 +163,35 @@ const handleRegisterSubmit = async () => {
   successMessage.value = ''
 
   if (!registerForm.name.trim()) {
-    errorMessage.value = 'Nama lengkap wajib diisi.'
+    errorMessage.value = locale.value === 'en' ? 'Full name is required.' : 'Nama lengkap wajib diisi.'
     return
   }
   if (registerForm.name.trim().length < 2) {
-    errorMessage.value = 'Nama lengkap minimal 2 karakter.'
+    errorMessage.value = locale.value === 'en' ? 'Full name must be at least 2 characters.' : 'Nama lengkap minimal 2 karakter.'
     return
   }
   if (!registerForm.username.trim()) {
-    errorMessage.value = 'Username wajib diisi.'
+    errorMessage.value = locale.value === 'en' ? 'Username is required.' : 'Username wajib diisi.'
     return
   }
   if (!registerForm.email.trim()) {
-    errorMessage.value = 'Alamat email wajib diisi.'
+    errorMessage.value = locale.value === 'en' ? 'Email address is required.' : 'Alamat email wajib diisi.'
     return
   }
   if (!registerForm.phone.trim()) {
-    errorMessage.value = 'Nomor telepon / WhatsApp wajib diisi.'
+    errorMessage.value = locale.value === 'en' ? 'Phone / WhatsApp number is required.' : 'Nomor telepon / WhatsApp wajib diisi.'
     return
   }
   if (!registerForm.password) {
-    errorMessage.value = 'Kata sandi wajib diisi.'
+    errorMessage.value = locale.value === 'en' ? 'Password is required.' : 'Kata sandi wajib diisi.'
     return
   }
   if (registerForm.password.length < 6) {
-    errorMessage.value = 'Kata sandi minimal 6 karakter.'
+    errorMessage.value = locale.value === 'en' ? 'Password must be at least 6 characters.' : 'Kata sandi minimal 6 karakter.'
     return
   }
   if (registerForm.password !== registerForm.password_confirmation) {
-    errorMessage.value = 'Konfirmasi kata sandi tidak cocok dengan kata sandi.'
+    errorMessage.value = locale.value === 'en' ? 'Password confirmation does not match.' : 'Konfirmasi kata sandi tidak cocok dengan kata sandi.'
     return
   }
 
@@ -196,12 +207,12 @@ const handleRegisterSubmit = async () => {
   isLoading.value = false
 
   if (res.success) {
-    successMessage.value = res.message || 'Pendaftaran berhasil!'
+    successMessage.value = res.message || (locale.value === 'en' ? 'Registration successful!' : 'Pendaftaran berhasil!')
     setTimeout(() => {
       resetForms()
     }, 600)
   } else {
-    errorMessage.value = res.message || 'Pendaftaran gagal. Silakan periksa formulir.'
+    errorMessage.value = res.message || (locale.value === 'en' ? 'Registration failed. Please check the form.' : 'Pendaftaran gagal. Silakan periksa formulir.')
   }
 }
 
@@ -251,7 +262,7 @@ onUnmounted(() => {
               type="button"
               @click="closeAuthModal"
               class="absolute top-4 right-4 p-2 rounded-full text-white/80 hover:text-white hover:bg-white/15 transition-colors focus:outline-none"
-              aria-label="Tutup"
+              :aria-label="t('auth.close')"
             >
               <X class="w-5 h-5" />
             </button>
@@ -259,24 +270,24 @@ onUnmounted(() => {
             <!-- Brand Badge -->
             <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 backdrop-blur-md text-[11px] font-bold uppercase tracking-wider mb-2">
               <ShieldCheck class="w-3.5 h-3.5 text-red-200" />
-              <span>KENCANA Member Area</span>
+              <span>{{ t('auth.member_area') }}</span>
             </div>
 
             <h3 class="text-xl sm:text-2xl font-black tracking-tight leading-tight">
               {{ 
                 activeTab === 'forgot-password'
-                  ? 'Lupa Kata Sandi?'
-                  : (authModalTitle || (activeTab === 'login' ? 'Masuk ke Akun KENCANA' : 'Daftar Akun KENCANA')).replace(/kencana/gi, 'KENCANA') 
+                  ? t('auth.forgot_tab')
+                  : (authModalTitle ? authModalTitle.replace(/kencana/gi, 'KENCANA') : (activeTab === 'login' ? t('auth.login_title') : t('auth.register_title')))
               }}
             </h3>
             <p v-if="activeTab === 'forgot-password'" class="text-xs sm:text-sm text-red-100/90 mt-1 max-w-md leading-relaxed">
-              Masukkan alamat email terdaftar untuk menerima tautan pengaturan ulang kata sandi.
+              {{ t('auth.forgot_subtitle') }}
             </p>
             <p v-else-if="authModalSubtitle" class="text-xs sm:text-sm text-red-100/90 mt-1 max-w-md leading-relaxed">
               {{ authModalSubtitle.replace(/kencana/gi, 'KENCANA') }}
             </p>
             <p v-else class="text-xs sm:text-sm text-red-100/80 mt-1">
-              Akses estimasi perhitungan atap, riwayat proyek, dan lamaran karir Anda.
+              {{ t('auth.login_subtitle') }}
             </p>
           </div>
 
@@ -291,7 +302,7 @@ onUnmounted(() => {
                 : 'text-slate-600 hover:text-slate-900 hover:bg-white/50'"
             >
               <LogIn class="w-4 h-4" />
-              <span>Masuk Akun</span>
+              <span>{{ t('auth.login_tab') }}</span>
             </button>
             <button 
               type="button"
@@ -302,7 +313,7 @@ onUnmounted(() => {
                 : 'text-slate-600 hover:text-slate-900 hover:bg-white/50'"
             >
               <UserPlus class="w-4 h-4" />
-              <span>Daftar Akun Baru</span>
+              <span>{{ t('auth.register_tab') }}</span>
             </button>
           </div>
 
@@ -314,11 +325,11 @@ onUnmounted(() => {
               class="inline-flex items-center gap-1.5 text-xs font-bold text-slate-700 hover:text-red-600 transition-colors cursor-pointer"
             >
               <ArrowLeft class="w-3.5 h-3.5" />
-              <span>Kembali ke Halaman Masuk</span>
+              <span>{{ t('auth.back_to_login') }}</span>
             </button>
             <span class="inline-flex items-center gap-1 text-[11px] font-bold text-red-600 uppercase tracking-wider bg-red-50 px-2 py-0.5 rounded-full border border-red-100">
               <KeyRound class="w-3 h-3" />
-              Pemulihan Akun
+              {{ t('auth.account_recovery') }}
             </span>
           </div>
 
@@ -349,7 +360,7 @@ onUnmounted(() => {
               <!-- Username or Email -->
               <div>
                 <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
-                  Email atau Username <span class="text-red-500">*</span>
+                  {{ t('auth.email_or_username') }} <span class="text-red-500">*</span>
                 </label>
                 <div class="relative">
                   <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
@@ -359,7 +370,7 @@ onUnmounted(() => {
                     v-model="loginForm.login"
                     type="text"
                     required
-                    placeholder="nama@email.com atau username"
+                    :placeholder="t('auth.email_or_username_placeholder')"
                     class="w-full pl-10 pr-3.5 py-3 bg-slate-50 border border-slate-200 rounded-2xl text-xs sm:text-sm text-slate-900 focus:outline-none focus:border-red-500 focus:bg-white transition-colors placeholder:text-slate-400 font-medium"
                   />
                 </div>
@@ -369,7 +380,7 @@ onUnmounted(() => {
               <div>
                 <div class="flex items-center justify-between mb-1.5">
                   <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider">
-                    Kata Sandi <span class="text-red-500">*</span>
+                    {{ t('auth.password') }} <span class="text-red-500">*</span>
                   </label>
                 </div>
                 <div class="relative">
@@ -380,14 +391,14 @@ onUnmounted(() => {
                     v-model="loginForm.password"
                     :type="showPassword ? 'text' : 'password'"
                     required
-                    placeholder="Masukkan kata sandi Anda"
+                    :placeholder="t('auth.password_placeholder')"
                     class="w-full pl-10 pr-10 py-3 bg-slate-50 border border-slate-200 rounded-2xl text-xs sm:text-sm text-slate-900 focus:outline-none focus:border-red-500 focus:bg-white transition-colors placeholder:text-slate-400 font-medium"
                   />
                   <button 
                     type="button"
                     @click="showPassword = !showPassword"
                     class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-400 hover:text-slate-700 focus:outline-none cursor-pointer"
-                    aria-label="Tampilkan kata sandi"
+                    :aria-label="showPassword ? (locale === 'en' ? 'Hide password' : 'Sembunyikan kata sandi') : (locale === 'en' ? 'Show password' : 'Tampilkan kata sandi')"
                   >
                     <Eye v-if="!showPassword" class="w-4 h-4" />
                     <EyeOff v-else class="w-4 h-4" />
@@ -403,14 +414,14 @@ onUnmounted(() => {
                     type="checkbox" 
                     class="rounded border-slate-300 text-red-600 focus:ring-red-500 w-4 h-4 cursor-pointer"
                   />
-                  <span class="font-medium text-slate-700">Ingat saya</span>
+                  <span class="font-medium text-slate-700">{{ locale === 'en' ? 'Remember me' : 'Ingat saya' }}</span>
                 </label>
                 <button 
                   type="button"
                   @click="activeTab = 'forgot-password'; errorMessage = ''; successMessage = ''; isForgotSubmitted = false"
                   class="font-bold text-red-600 hover:text-red-700 hover:underline cursor-pointer transition-colors"
                 >
-                  Lupa kata sandi?
+                  {{ t('auth.forgot_password_link') }}
                 </button>
               </div>
 
@@ -423,7 +434,7 @@ onUnmounted(() => {
                 >
                   <span v-if="isLoading" class="inline-block w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></span>
                   <span v-else class="flex items-center gap-2">
-                    Masuk Sekarang
+                    {{ t('auth.login_btn') }}
                     <ArrowRight class="w-4 h-4" />
                   </span>
                 </button>
@@ -431,13 +442,13 @@ onUnmounted(() => {
 
               <!-- Footer Switch -->
               <div class="text-center pt-3 text-xs text-slate-500">
-                Belum memiliki akun KENCANA? 
+                {{ t('auth.dont_have_account') }} 
                 <button 
                   type="button" 
                   @click="activeTab = 'register'; errorMessage = ''; successMessage = ''"
                   class="font-bold text-red-600 hover:text-red-700 underline underline-offset-2 ml-1 cursor-pointer"
                 >
-                  Daftar di sini
+                  {{ t('auth.register_now') }}
                 </button>
               </div>
             </form>
@@ -449,7 +460,7 @@ onUnmounted(() => {
               <!-- Nama Lengkap -->
               <div>
                 <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
-                  Nama Lengkap <span class="text-red-500">*</span>
+                  {{ t('auth.full_name') }} <span class="text-red-500">*</span>
                 </label>
                 <div class="relative">
                   <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
@@ -459,7 +470,7 @@ onUnmounted(() => {
                     v-model="registerForm.name"
                     type="text"
                     required
-                    placeholder="Contoh: Budi Santoso"
+                    :placeholder="t('auth.full_name_placeholder')"
                     class="w-full pl-10 pr-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-2xl text-xs sm:text-sm text-slate-900 focus:outline-none focus:border-red-500 focus:bg-white transition-colors placeholder:text-slate-400 font-medium"
                   />
                 </div>
@@ -468,7 +479,7 @@ onUnmounted(() => {
               <!-- Username -->
               <div>
                 <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
-                  Username <span class="text-red-500">*</span>
+                  {{ t('auth.username') }} <span class="text-red-500">*</span>
                 </label>
                 <div class="relative">
                   <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
@@ -478,7 +489,7 @@ onUnmounted(() => {
                     v-model="registerForm.username"
                     type="text"
                     required
-                    placeholder="Contoh: kencana_user"
+                    :placeholder="t('auth.username_placeholder')"
                     class="w-full pl-10 pr-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-2xl text-xs sm:text-sm text-slate-900 focus:outline-none focus:border-red-500 focus:bg-white transition-colors placeholder:text-slate-400 font-medium"
                   />
                 </div>
@@ -487,7 +498,7 @@ onUnmounted(() => {
               <!-- Email -->
               <div>
                 <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
-                  Email <span class="text-red-500">*</span>
+                  {{ t('auth.email') }} <span class="text-red-500">*</span>
                 </label>
                 <div class="relative">
                   <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
@@ -497,7 +508,7 @@ onUnmounted(() => {
                     v-model="registerForm.email"
                     type="email"
                     required
-                    placeholder="nama@email.com"
+                    :placeholder="t('auth.email_placeholder')"
                     class="w-full pl-10 pr-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-2xl text-xs sm:text-sm text-slate-900 focus:outline-none focus:border-red-500 focus:bg-white transition-colors placeholder:text-slate-400 font-medium"
                   />
                 </div>
@@ -506,7 +517,7 @@ onUnmounted(() => {
               <!-- No. Telepon -->
               <div>
                 <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
-                  No. Telepon / WhatsApp <span class="text-red-500">*</span>
+                  {{ t('auth.phone') }} <span class="text-red-500">*</span>
                 </label>
                 <div class="relative">
                   <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
@@ -516,7 +527,7 @@ onUnmounted(() => {
                     v-model="registerForm.phone"
                     type="tel"
                     required
-                    placeholder="Contoh: 081234567890"
+                    :placeholder="t('auth.phone_placeholder')"
                     class="w-full pl-10 pr-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-2xl text-xs sm:text-sm text-slate-900 focus:outline-none focus:border-red-500 focus:bg-white transition-colors placeholder:text-slate-400 font-medium"
                   />
                 </div>
@@ -527,7 +538,7 @@ onUnmounted(() => {
                 <!-- Password -->
                 <div>
                   <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
-                    Password <span class="text-red-500">*</span>
+                    {{ t('auth.password') }} <span class="text-red-500">*</span>
                   </label>
                   <div class="relative">
                     <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
@@ -537,7 +548,7 @@ onUnmounted(() => {
                       v-model="registerForm.password"
                       :type="showPassword ? 'text' : 'password'"
                       required
-                      placeholder="Min. 6 karakter"
+                      :placeholder="t('auth.password_placeholder')"
                       class="w-full pl-10 pr-9 py-2.5 bg-slate-50 border border-slate-200 rounded-2xl text-xs text-slate-900 focus:outline-none focus:border-red-500 focus:bg-white transition-colors placeholder:text-slate-400 font-medium"
                     />
                     <button 
@@ -554,7 +565,7 @@ onUnmounted(() => {
                 <!-- Confirm Password -->
                 <div>
                   <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
-                    Konfirmasi Password <span class="text-red-500">*</span>
+                    {{ t('auth.password_confirmation') }} <span class="text-red-500">*</span>
                   </label>
                   <div class="relative">
                     <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
@@ -564,7 +575,7 @@ onUnmounted(() => {
                       v-model="registerForm.password_confirmation"
                       :type="showConfirmPassword ? 'text' : 'password'"
                       required
-                      placeholder="Ulangi password"
+                      :placeholder="t('auth.password_confirmation_placeholder')"
                       class="w-full pl-10 pr-9 py-2.5 bg-slate-50 border border-slate-200 rounded-2xl text-xs text-slate-900 focus:outline-none focus:border-red-500 focus:bg-white transition-colors placeholder:text-slate-400 font-medium"
                     />
                     <button 
@@ -588,7 +599,7 @@ onUnmounted(() => {
                 >
                   <span v-if="isLoading" class="inline-block w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></span>
                   <span v-else class="flex items-center gap-2">
-                    Daftar Akun KENCANA
+                    {{ t('auth.register_btn') }}
                     <ArrowRight class="w-4 h-4" />
                   </span>
                 </button>
@@ -596,13 +607,13 @@ onUnmounted(() => {
 
               <!-- Footer Switch -->
               <div class="text-center pt-2 text-xs text-slate-500">
-                Sudah memiliki akun KENCANA? 
+                {{ t('auth.already_have_account') }} 
                 <button 
                   type="button" 
                   @click="activeTab = 'login'; errorMessage = ''; successMessage = ''"
                   class="font-bold text-red-600 hover:text-red-700 underline underline-offset-2 ml-1 cursor-pointer"
                 >
-                  Masuk di sini
+                  {{ t('auth.login_now') }}
                 </button>
               </div>
             </form>
@@ -613,7 +624,7 @@ onUnmounted(() => {
             <form v-else-if="activeTab === 'forgot-password'" @submit.prevent="handleForgotPasswordSubmit" class="space-y-4">
               <div v-if="!isForgotSubmitted">
                 <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
-                  Email Akun Terdaftar <span class="text-red-500">*</span>
+                  {{ locale === 'en' ? 'Registered Account Email' : 'Email Akun Terdaftar' }} <span class="text-red-500">*</span>
                 </label>
                 <div class="relative">
                   <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
@@ -624,12 +635,12 @@ onUnmounted(() => {
                     type="email"
                     required
                     autofocus
-                    placeholder="nama@email.com"
+                    :placeholder="t('auth.email_placeholder')"
                     class="w-full pl-10 pr-3.5 py-3 bg-slate-50 border border-slate-200 rounded-2xl text-xs sm:text-sm text-slate-900 focus:outline-none focus:border-red-500 focus:bg-white transition-colors placeholder:text-slate-400 font-medium"
                   />
                 </div>
                 <p class="text-[11.5px] text-slate-500 mt-2 leading-relaxed">
-                  Kami akan mengirimkan instruksi dan tautan aman ke email Anda untuk membuat kata sandi baru. Tautan hanya berlaku selama 60 menit demi keamanan akun Anda.
+                  {{ locale === 'en' ? 'We will send a secure link to your email to reset your password. The link is valid for 60 minutes for security purposes.' : 'Kami akan mengirimkan instruksi dan tautan aman ke email Anda untuk membuat kata sandi baru. Tautan hanya berlaku selama 60 menit demi keamanan akun Anda.' }}
                 </p>
               </div>
 
@@ -642,7 +653,7 @@ onUnmounted(() => {
                 >
                   <span v-if="isLoading" class="inline-block w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></span>
                   <span v-else class="flex items-center gap-2">
-                    Kirim Tautan Reset ke Email
+                    {{ t('auth.send_reset_link') }}
                     <ArrowRight class="w-4 h-4" />
                   </span>
                 </button>
@@ -654,9 +665,9 @@ onUnmounted(() => {
                   <Mail class="w-8 h-8" />
                 </div>
                 <div>
-                  <h4 class="text-base font-bold text-slate-900">Periksa Kotak Masuk Email Anda</h4>
+                  <h4 class="text-base font-bold text-slate-900">{{ locale === 'en' ? 'Check Your Email Inbox' : 'Periksa Kotak Masuk Email Anda' }}</h4>
                   <p class="text-xs text-slate-600 mt-1.5 max-w-sm mx-auto leading-relaxed">
-                    Tautan reset kata sandi telah berhasil dikirimkan ke <strong class="text-slate-900">{{ forgotPasswordForm.email }}</strong>. Silakan periksa inbox atau folder spam email Anda.
+                    {{ locale === 'en' ? 'Password reset link has been sent to' : 'Tautan reset kata sandi telah berhasil dikirimkan ke' }} <strong class="text-slate-900">{{ forgotPasswordForm.email }}</strong>. {{ locale === 'en' ? 'Please check your inbox or spam folder.' : 'Silakan periksa inbox atau folder spam email Anda.' }}
                   </p>
                 </div>
                 <div class="pt-2">
@@ -665,20 +676,20 @@ onUnmounted(() => {
                     @click="isForgotSubmitted = false; forgotPasswordForm.email = ''; successMessage = ''"
                     class="text-xs text-slate-500 hover:text-slate-800 underline underline-offset-2 cursor-pointer"
                   >
-                    Kirim ulang dengan alamat email lain
+                    {{ locale === 'en' ? 'Resend using another email address' : 'Kirim ulang dengan alamat email lain' }}
                   </button>
                 </div>
               </div>
 
               <!-- Footer Switch -->
               <div class="text-center pt-3 text-xs text-slate-500 border-t border-slate-100">
-                Sudah ingat kata sandi Anda? 
+                {{ locale === 'en' ? 'Remember your password?' : 'Sudah ingat kata sandi Anda?' }} 
                 <button 
                   type="button" 
                   @click="activeTab = 'login'; errorMessage = ''; successMessage = ''; isForgotSubmitted = false"
                   class="font-bold text-red-600 hover:text-red-700 underline underline-offset-2 ml-1 cursor-pointer"
                 >
-                  Masuk di sini
+                  {{ t('auth.login_now') }}
                 </button>
               </div>
             </form>

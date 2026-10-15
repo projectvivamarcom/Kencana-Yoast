@@ -35,19 +35,34 @@ const {
   closeTechnicalDrawing
 } = useCnpBajaHitamProduct()
 
+const { locale } = useI18n()
+
 useHead({
-  title: 'Detail Produk Struktural / Baja Berat / CNP Baja Hitam - Kencana Ahlinya Baja Ringan',
+  title: computed(() => locale.value === 'en'
+    ? `Product Detail ${productData.title} - Kencana Lightweight Steel Expert`
+    : `Detail Produk ${productData.title} - Kencana Ahlinya Baja Ringan`
+  ),
   meta: [
     {
       name: 'description',
-      content:
-        'Produk / Struktural / Rangka Baja Berat / CNP Baja Hitam. CNP Baja Hitam KENCANA hadir sebagai solusi baja berat berprofil C dengan lubang trekstang praktis untuk gording atap dan konstruksi industri.'
+      content: computed(() => locale.value === 'en'
+        ? `${productData.title} official product specification, modern aesthetics, and structural advantages by KENCANA Indonesia.`
+        : `${productData.introDescription || (productData.title + ' solusi baja ringan berkualitas berstandar SNI dari KENCANA.')}`
+      )
     },
-    { property: 'og:title', content: 'Detail Produk CNP Baja Hitam - Kencana Ahlinya Baja Ringan' },
+    {
+      property: 'og:title',
+      content: computed(() => locale.value === 'en'
+        ? `Product Detail ${productData.title} - Kencana Lightweight Steel Expert`
+        : `Detail Produk ${productData.title} - Kencana Ahlinya Baja Ringan`
+      )
+    },
     {
       property: 'og:description',
-      content:
-        'CNP Baja Hitam KENCANA berstandar SNI untuk struktur gording atap, tiang rangka, dan balok sekunder konstruksi bentang lebar.'
+      content: computed(() => locale.value === 'en'
+        ? `${productData.title} official product specification and structural advantages by KENCANA Indonesia.`
+        : (productData.introDescription || '')
+      )
     },
     { property: 'og:image', content: '/assets/struktural/prod-cnp-baja-raw.webp' },
     { property: 'og:type', content: 'product' },

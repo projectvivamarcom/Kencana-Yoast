@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, reactive, onMounted } from 'vue'
+import { ref, reactive, computed, onMounted } from 'vue'
 import { 
   Lock, 
   Eye, 
@@ -13,10 +13,12 @@ import {
   Home
 } from 'lucide-vue-next'
 import { useMemberAuth } from '~/composables/useMemberAuth'
+import { useI18n } from '~/composables/useI18n'
 
 const route = useRoute()
 const router = useRouter()
 const { resetPassword, openAuthModal } = useMemberAuth()
+const { t, locale } = useI18n()
 
 definePageMeta({
   alias: ['/reset-password']
@@ -24,9 +26,12 @@ definePageMeta({
 
 // Page Meta & SEO Head
 useHead({
-  title: 'Atur Ulang Kata Sandi - KENCANA Member Area',
+  title: computed(() => locale.value === 'en' ? 'Reset Password - KENCANA Member Area' : 'Atur Ulang Kata Sandi - KENCANA Member Area'),
   meta: [
-    { name: 'description', content: 'Halaman pengaturan ulang kata sandi akun KENCANA Member Area.' },
+    { 
+      name: 'description', 
+      content: computed(() => locale.value === 'en' ? 'Reset password page for KENCANA Member Area account.' : 'Halaman pengaturan ulang kata sandi akun KENCANA Member Area.') 
+    },
     { name: 'robots', content: 'noindex, nofollow' }
   ]
 })
@@ -54,7 +59,9 @@ onMounted(() => {
 
   if (!queryToken || !queryEmail) {
     isTokenMissing.value = true
-    errorMessage.value = 'Tautan reset kata sandi tidak valid atau tidak lengkap. Pastikan Anda membuka tautan resmi dari email Anda.'
+    errorMessage.value = locale.value === 'en'
+      ? 'The password reset link is invalid or incomplete. Please ensure you open the official link from your email.'
+      : 'Tautan reset kata sandi tidak valid atau tidak lengkap. Pastikan Anda membuka tautan resmi dari email Anda.'
   } else {
     token.value = queryToken
     email.value = queryEmail
@@ -65,15 +72,15 @@ const handleSubmit = async () => {
   errorMessage.value = ''
 
   if (!form.password) {
-    errorMessage.value = 'Kata sandi baru wajib diisi.'
+    errorMessage.value = locale.value === 'en' ? 'New password is required.' : 'Kata sandi baru wajib diisi.'
     return
   }
   if (form.password.length < 6) {
-    errorMessage.value = 'Kata sandi baru minimal 6 karakter.'
+    errorMessage.value = locale.value === 'en' ? 'New password must be at least 6 characters.' : 'Kata sandi baru minimal 6 karakter.'
     return
   }
   if (form.password !== form.password_confirmation) {
-    errorMessage.value = 'Konfirmasi kata sandi tidak cocok dengan kata sandi baru.'
+    errorMessage.value = locale.value === 'en' ? 'Password confirmation does not match the new password.' : 'Konfirmasi kata sandi tidak cocok dengan kata sandi baru.'
     return
   }
 
@@ -88,9 +95,9 @@ const handleSubmit = async () => {
 
   if (res.success) {
     isSuccess.value = true
-    successMessage.value = res.message || 'Kata sandi Anda berhasil diubah!'
+    successMessage.value = res.message || (locale.value === 'en' ? 'Your password has been changed successfully!' : 'Kata sandi Anda berhasil diubah!')
   } else {
-    errorMessage.value = res.message || 'Gagal mengatur ulang kata sandi. Tautan mungkin telah kadaluarsa.'
+    errorMessage.value = res.message || (locale.value === 'en' ? 'Failed to reset password. The link may have expired.' : 'Gagal mengatur ulang kata sandi. Tautan mungkin telah kadaluarsa.')
   }
 }
 
@@ -123,14 +130,14 @@ const handleOpenLogin = () => {
 
           <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 backdrop-blur-md text-[11px] font-bold uppercase tracking-wider mb-2">
             <KeyRound class="w-3.5 h-3.5 text-red-200" />
-            <span>KENCANA Member Area</span>
+            <span>{{ t('auth.member_area') }}</span>
           </div>
 
           <h2 class="text-xl sm:text-2xl font-black tracking-tight leading-tight">
-            Atur Ulang Kata Sandi
+            {{ t('auth.reset_title') }}
           </h2>
           <p class="text-xs sm:text-sm text-red-100/90 mt-1 max-w-sm mx-auto leading-relaxed">
-            Buat kata sandi baru yang aman untuk akun KENCANA Anda.
+            {{ t('auth.reset_subtitle') }}
           </p>
         </div>
 
@@ -152,7 +159,7 @@ const handleOpenLogin = () => {
             </div>
 
             <div>
-              <h3 class="text-lg font-bold text-slate-900">Kata Sandi Berhasil Diperbarui!</h3>
+              <h3 class="text-lg font-bold text-slate-900">{{ t('auth.reset_success_title') }}</h3>
               <p class="text-xs sm:text-sm text-slate-600 mt-1 max-w-sm mx-auto leading-relaxed">
                 {{ successMessage }}
               </p>
@@ -164,7 +171,7 @@ const handleOpenLogin = () => {
                 @click="handleOpenLogin"
                 class="w-full py-3.5 px-6 rounded-2xl bg-red-600 hover:bg-red-700 text-white font-bold text-xs sm:text-sm shadow-lg shadow-red-600/25 transition-all flex items-center justify-center gap-2 cursor-pointer active:scale-[0.99]"
               >
-                <span>Masuk Sekarang</span>
+                <span>{{ locale === 'en' ? 'Log In Now' : 'Masuk Sekarang' }}</span>
                 <ArrowRight class="w-4 h-4" />
               </button>
 
@@ -173,7 +180,7 @@ const handleOpenLogin = () => {
                 class="w-full py-3 px-6 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs sm:text-sm transition-colors text-center inline-flex items-center justify-center gap-2"
               >
                 <Home class="w-4 h-4" />
-                <span>Kembali ke Beranda</span>
+                <span>{{ t('auth.back_to_home') }}</span>
               </NuxtLink>
             </div>
           </div>
@@ -181,7 +188,7 @@ const handleOpenLogin = () => {
           <!-- INVALID / MISSING TOKEN STATE -->
           <div v-else-if="isTokenMissing" class="text-center py-4 space-y-4">
             <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-              Jika Anda memerlukan tautan baru untuk mengatur ulang kata sandi, silakan gunakan fitur <strong>Lupa Kata Sandi</strong> pada formulir masuk.
+              {{ t('auth.invalid_token_help') }}
             </p>
 
             <div class="pt-3 flex flex-col gap-2.5">
@@ -190,7 +197,7 @@ const handleOpenLogin = () => {
                 @click="openAuthModal({ mode: 'forgot-password' })"
                 class="w-full py-3.5 px-6 rounded-2xl bg-red-600 hover:bg-red-700 text-white font-bold text-xs sm:text-sm shadow-lg shadow-red-600/25 transition-all flex items-center justify-center gap-2 cursor-pointer"
               >
-                <span>Minta Tautan Reset Baru</span>
+                <span>{{ t('auth.request_new_link') }}</span>
                 <ArrowRight class="w-4 h-4" />
               </button>
 
@@ -199,7 +206,7 @@ const handleOpenLogin = () => {
                 class="w-full py-3 px-6 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs sm:text-sm transition-colors text-center inline-flex items-center justify-center gap-2"
               >
                 <Home class="w-4 h-4" />
-                <span>Kembali ke Beranda</span>
+                <span>{{ t('auth.back_to_home') }}</span>
               </NuxtLink>
             </div>
           </div>
@@ -209,7 +216,7 @@ const handleOpenLogin = () => {
             <!-- Email (Read-only) -->
             <div>
               <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
-                Alamat Email Akun
+                {{ locale === 'en' ? 'Account Email Address' : 'Alamat Email Akun' }}
               </label>
               <div class="relative">
                 <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
@@ -228,7 +235,7 @@ const handleOpenLogin = () => {
             <!-- Kata Sandi Baru -->
             <div>
               <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
-                Kata Sandi Baru <span class="text-red-500">*</span>
+                {{ t('auth.new_password') }} <span class="text-red-500">*</span>
               </label>
               <div class="relative">
                 <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
@@ -239,14 +246,14 @@ const handleOpenLogin = () => {
                   :type="showPassword ? 'text' : 'password'"
                   required
                   autofocus
-                  placeholder="Minimal 6 karakter"
+                  :placeholder="t('auth.password_placeholder')"
                   class="w-full pl-10 pr-10 py-3 bg-slate-50 border border-slate-200 rounded-2xl text-xs sm:text-sm text-slate-900 focus:outline-none focus:border-red-500 focus:bg-white transition-colors placeholder:text-slate-400 font-medium"
                 />
                 <button 
                   type="button"
                   @click="showPassword = !showPassword"
                   class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-400 hover:text-slate-700 focus:outline-none cursor-pointer"
-                  aria-label="Tampilkan kata sandi"
+                  :aria-label="showPassword ? (locale === 'en' ? 'Hide password' : 'Sembunyikan kata sandi') : (locale === 'en' ? 'Show password' : 'Tampilkan kata sandi')"
                 >
                   <Eye v-if="!showPassword" class="w-4 h-4" />
                   <EyeOff v-else class="w-4 h-4" />
@@ -257,7 +264,7 @@ const handleOpenLogin = () => {
             <!-- Konfirmasi Kata Sandi Baru -->
             <div>
               <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
-                Konfirmasi Kata Sandi Baru <span class="text-red-500">*</span>
+                {{ t('auth.confirm_new_password') }} <span class="text-red-500">*</span>
               </label>
               <div class="relative">
                 <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
@@ -267,14 +274,14 @@ const handleOpenLogin = () => {
                   v-model="form.password_confirmation"
                   :type="showConfirmPassword ? 'text' : 'password'"
                   required
-                  placeholder="Ketik ulang kata sandi baru"
+                  :placeholder="t('auth.password_confirmation_placeholder')"
                   class="w-full pl-10 pr-10 py-3 bg-slate-50 border border-slate-200 rounded-2xl text-xs sm:text-sm text-slate-900 focus:outline-none focus:border-red-500 focus:bg-white transition-colors placeholder:text-slate-400 font-medium"
                 />
                 <button 
                   type="button"
                   @click="showConfirmPassword = !showConfirmPassword"
                   class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-400 hover:text-slate-700 focus:outline-none cursor-pointer"
-                  aria-label="Tampilkan konfirmasi kata sandi"
+                  :aria-label="showConfirmPassword ? (locale === 'en' ? 'Hide password' : 'Sembunyikan kata sandi') : (locale === 'en' ? 'Show password' : 'Tampilkan kata sandi')"
                 >
                   <Eye v-if="!showConfirmPassword" class="w-4 h-4" />
                   <EyeOff v-else class="w-4 h-4" />
@@ -291,7 +298,7 @@ const handleOpenLogin = () => {
               >
                 <span v-if="isLoading" class="inline-block w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></span>
                 <span v-else class="flex items-center gap-2">
-                  Simpan Kata Sandi Baru
+                  {{ t('auth.save_new_password') }}
                   <ArrowRight class="w-4 h-4" />
                 </span>
               </button>
@@ -302,9 +309,8 @@ const handleOpenLogin = () => {
 
       <!-- Security Trust Footer -->
       <div class="text-center mt-6 text-xs text-slate-400">
-        &copy; {{ new Date().getFullYear() }} PT Kencana Maju Bersama. Seluruh hak cipta dilindungi.
+        &copy; {{ new Date().getFullYear() }} PT Kencana Maju Bersama. {{ t('auth.all_rights_reserved') }}
       </div>
     </div>
   </div>
 </template>
-

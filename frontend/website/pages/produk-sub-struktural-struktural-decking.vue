@@ -13,19 +13,20 @@ definePageMeta({
 const { locale } = useI18n()
 const { getCategoryById } = useSubStrukturalProducts()
 const cat = computed(() => getCategoryById('struktural-decking')!)
+const siteTitle = computed(() => locale.value === 'en' ? 'Kencana Lightweight Steel Expert' : 'Kencana Ahlinya Baja Ringan')
 
 useHead({
-  title: () => `${cat.value?.title || 'Struktural Decking'} - Kencana Ahlinya Baja Ringan`,
+  title: () => `${cat.value?.title || 'Struktural Decking'} - ${siteTitle.value}`,
 })
 
 useSeoMeta({
-  title: () => `${cat.value?.title || 'Struktural Decking'} - Kencana Ahlinya Baja Ringan`,
+  title: () => `${cat.value?.title || 'Struktural Decking'} - ${siteTitle.value}`,
   description: () => cat.value?.description || '',
-  ogTitle: () => `${cat.value?.title || 'Struktural Decking'} - Kencana Ahlinya Baja Ringan`,
+  ogTitle: () => `${cat.value?.title || 'Struktural Decking'} - ${siteTitle.value}`,
   ogDescription: () => cat.value?.description || '',
   ogImage: '/assets/struktural/prod-sub-decking-ecodeck.webp',
   ogType: 'article',
-  ogSiteName: 'Kencana Ahlinya Baja Ringan',
+  ogSiteName: () => siteTitle.value,
   ogLocale: () => locale.value === 'en' ? 'en_US' : 'id_ID',
   twitterCard: 'summary_large_image'
 })

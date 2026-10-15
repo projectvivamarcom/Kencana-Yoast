@@ -38,19 +38,34 @@ const {
   closeTechnicalDrawing
 } = useMetalStudProduct()
 
+const { locale } = useI18n()
+
 useHead({
-  title: 'Detail Produk Struktural / Rangka Partisi / Metal Stud - Kencana Ahlinya Baja Ringan',
+  title: computed(() => locale.value === 'en'
+    ? `Product Detail ${productData.title} - Kencana Lightweight Steel Expert`
+    : `Detail Produk ${productData.title} - Kencana Ahlinya Baja Ringan`
+  ),
   meta: [
     {
       name: 'description',
-      content:
-        'Produk / Struktural / Rangka Partisi / Metal Stud. Metal Stud KENCANA hadir sebagai solusi rangka dinding baja ringan yang presisi, dilengkapi lubang jalur kabel untuk pemasangan yang lebih praktis dan efisien.'
+      content: computed(() => locale.value === 'en'
+        ? `${productData.title} official product specification, modern aesthetics, and structural advantages by KENCANA Indonesia.`
+        : `${productData.introDescription || (productData.title + ' solusi baja ringan berkualitas berstandar SNI dari KENCANA.')}`
+      )
     },
-    { property: 'og:title', content: 'Detail Produk Struktural / Rangka Partisi / Metal Stud - Kencana Ahlinya Baja Ringan' },
+    {
+      property: 'og:title',
+      content: computed(() => locale.value === 'en'
+        ? `Product Detail ${productData.title} - Kencana Lightweight Steel Expert`
+        : `Detail Produk ${productData.title} - Kencana Ahlinya Baja Ringan`
+      )
+    },
     {
       property: 'og:description',
-      content:
-        'Metal Stud KENCANA berbobot ringan dengan lubang utilitas kabel/pipa terintegrasi dan rusuk knurling cengkeraman sekrup gypsum kuat.'
+      content: computed(() => locale.value === 'en'
+        ? `${productData.title} official product specification and structural advantages by KENCANA Indonesia.`
+        : (productData.introDescription || '')
+      )
     },
     { property: 'og:image', content: '/assets/struktural/prod-sub-metal-stud.webp' },
     { property: 'og:type', content: 'product' },

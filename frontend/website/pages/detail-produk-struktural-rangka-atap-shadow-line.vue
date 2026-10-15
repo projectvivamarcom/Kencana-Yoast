@@ -40,19 +40,34 @@ const {
   closeTechnicalDrawing
 } = useShadowLineProduct()
 
+const { locale } = useI18n()
+
 useHead({
-  title: 'Detail Produk Struktural / Rangka Plafon / Shadow Line - Kencana Ahlinya Baja Ringan',
+  title: computed(() => locale.value === 'en'
+    ? `Product Detail ${productData.title} - Kencana Lightweight Steel Expert`
+    : `Detail Produk ${productData.title} - Kencana Ahlinya Baja Ringan`
+  ),
   meta: [
     {
       name: 'description',
-      content:
-        'Shadow Line KENCANA profil Z celah tali air perimeter plafon modern 10x10 mm, mencegah retak rambut sudutan dinding dan menghasilkan efek floating ceiling mewah.'
+      content: computed(() => locale.value === 'en'
+        ? `${productData.title} official product specification, modern aesthetics, and structural advantages by KENCANA Indonesia.`
+        : `${productData.introDescription || (productData.title + ' solusi baja ringan berkualitas berstandar SNI dari KENCANA.')}`
+      )
     },
-    { property: 'og:title', content: 'Detail Produk Struktural / Rangka Plafon / Shadow Line - Kencana Ahlinya Baja Ringan' },
+    {
+      property: 'og:title',
+      content: computed(() => locale.value === 'en'
+        ? `Product Detail ${productData.title} - Kencana Lightweight Steel Expert`
+        : `Detail Produk ${productData.title} - Kencana Ahlinya Baja Ringan`
+      )
+    },
     {
       property: 'og:description',
-      content:
-        'Shadow Line KENCANA profil celah bayangan arsitektural 10x10 mm, baja Zinium G550 anti karat, kokoh, dan rapi presisi.'
+      content: computed(() => locale.value === 'en'
+        ? `${productData.title} official product specification and structural advantages by KENCANA Indonesia.`
+        : (productData.introDescription || '')
+      )
     },
     { property: 'og:image', content: '/assets/struktural/card-clean-shadow-line.png' },
     { property: 'og:type', content: 'product' },

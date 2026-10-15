@@ -44,7 +44,7 @@ defineProps<{
     <router-link 
       v-if="hasPermission('products.view')" 
       to="/products"
-      class="bg-white border border-slate-200/80 rounded-2xl p-5 shadow-xs hover:shadow-md hover:border-blue-300 transition-all duration-200 group block relative cursor-pointer"
+      class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-5 shadow-xs hover:shadow-md hover:border-blue-300 transition-all duration-200 group block relative cursor-pointer"
     >
       <div class="flex items-center justify-between text-slate-500 mb-3">
         <span class="text-xs font-semibold uppercase tracking-wider text-slate-400 group-hover:text-blue-600 transition-colors">
@@ -55,7 +55,7 @@ defineProps<{
         </div>
       </div>
       <div class="flex items-baseline justify-between">
-        <div class="text-3xl font-extrabold text-slate-900 tracking-tight">{{ counts.products }}</div>
+        <div class="text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">{{ counts.products }}</div>
         <ArrowUpRight class="w-4 h-4 text-slate-300 group-hover:text-blue-500 transition-colors" />
       </div>
       <div class="text-xs text-blue-600 font-medium mt-2 flex items-center space-x-1.5">
@@ -68,7 +68,7 @@ defineProps<{
     <router-link 
       v-if="hasPermission('articles.view')" 
       to="/posts"
-      class="bg-white border border-slate-200/80 rounded-2xl p-5 shadow-xs hover:shadow-md hover:border-emerald-300 transition-all duration-200 group block relative cursor-pointer"
+      class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-5 shadow-xs hover:shadow-md hover:border-emerald-300 transition-all duration-200 group block relative cursor-pointer"
     >
       <div class="flex items-center justify-between text-slate-500 mb-3">
         <span class="text-xs font-semibold uppercase tracking-wider text-slate-400 group-hover:text-emerald-600 transition-colors">
@@ -79,7 +79,7 @@ defineProps<{
         </div>
       </div>
       <div class="flex items-baseline justify-between">
-        <div class="text-3xl font-extrabold text-slate-900 tracking-tight">{{ counts.articles }}</div>
+        <div class="text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">{{ counts.articles }}</div>
         <ArrowUpRight class="w-4 h-4 text-slate-300 group-hover:text-emerald-500 transition-colors" />
       </div>
       <div class="text-xs text-emerald-600 font-medium mt-2 flex items-center space-x-1.5">
@@ -92,7 +92,7 @@ defineProps<{
     <router-link 
       v-if="hasPermission('careers.view')" 
       to="/careers"
-      class="bg-white border border-slate-200/80 rounded-2xl p-5 shadow-xs hover:shadow-md hover:border-amber-300 transition-all duration-200 group block relative cursor-pointer"
+      class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-5 shadow-xs hover:shadow-md hover:border-amber-300 transition-all duration-200 group block relative cursor-pointer"
     >
       <div class="flex items-center justify-between text-slate-500 mb-3">
         <span class="text-xs font-semibold uppercase tracking-wider text-slate-400 group-hover:text-amber-600 transition-colors">
@@ -103,7 +103,7 @@ defineProps<{
         </div>
       </div>
       <div class="flex items-baseline justify-between">
-        <div class="text-3xl font-extrabold text-slate-900 tracking-tight">{{ counts.jobs }}</div>
+        <div class="text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">{{ counts.jobs }}</div>
         <ArrowUpRight class="w-4 h-4 text-slate-300 group-hover:text-amber-500 transition-colors" />
       </div>
       <div class="text-xs text-amber-600 font-medium mt-2 flex items-center space-x-1.5">
@@ -116,7 +116,7 @@ defineProps<{
     <router-link 
       v-if="hasPermission('branches.view') || isSuperAdmin" 
       to="/branches"
-      class="bg-white border border-slate-200/80 rounded-2xl p-5 shadow-xs hover:shadow-md hover:border-purple-300 transition-all duration-200 group block relative cursor-pointer"
+      class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-5 shadow-xs hover:shadow-md hover:border-purple-300 transition-all duration-200 group block relative cursor-pointer"
     >
       <div class="flex items-center justify-between text-slate-500 mb-3">
         <span class="text-xs font-semibold uppercase tracking-wider text-slate-400 group-hover:text-purple-600 transition-colors">
@@ -127,7 +127,7 @@ defineProps<{
         </div>
       </div>
       <div class="flex items-baseline justify-between">
-        <div class="text-3xl font-extrabold text-slate-900 tracking-tight">{{ counts.branches }}</div>
+        <div class="text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">{{ counts.branches }}</div>
         <ArrowUpRight class="w-4 h-4 text-slate-300 group-hover:text-purple-500 transition-colors" />
       </div>
       <div class="text-xs text-purple-600 font-medium mt-2 flex items-center space-x-1.5">
@@ -140,7 +140,7 @@ defineProps<{
     <router-link 
       v-if="hasPermission('seo.analyze')" 
       to="/seo-audit"
-      class="bg-white border border-slate-200/80 rounded-2xl p-5 shadow-xs hover:shadow-md hover:border-red-300 transition-all duration-200 group block relative cursor-pointer"
+      class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-5 shadow-xs hover:shadow-md hover:border-red-300 transition-all duration-200 group block relative cursor-pointer"
     >
       <div class="flex items-center justify-between text-slate-500 mb-3">
         <span class="text-xs font-semibold uppercase tracking-wider text-slate-400 group-hover:text-[#E30613] transition-colors">
@@ -151,7 +151,7 @@ defineProps<{
         </div>
       </div>
       <div class="flex items-baseline justify-between">
-        <div class="text-3xl font-extrabold text-slate-900 tracking-tight">
+        <div class="text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
           {{ counts.seo_avg }} <span class="text-sm font-normal text-slate-400">/ 100</span>
         </div>
         <ArrowUpRight class="w-4 h-4 text-slate-300 group-hover:text-[#E30613] transition-colors" />
@@ -166,7 +166,7 @@ defineProps<{
     <router-link 
       v-if="isSuperAdmin || hasPermission('estimations.view')" 
       to="/estimations"
-      class="bg-white border border-slate-200/80 rounded-2xl p-5 shadow-xs hover:shadow-md hover:border-cyan-300 transition-all duration-200 group block relative cursor-pointer"
+      class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-5 shadow-xs hover:shadow-md hover:border-cyan-300 transition-all duration-200 group block relative cursor-pointer"
     >
       <div class="flex items-center justify-between text-slate-500 mb-3">
         <span class="text-xs font-semibold uppercase tracking-wider text-slate-400 group-hover:text-cyan-600 transition-colors">
@@ -177,7 +177,7 @@ defineProps<{
         </div>
       </div>
       <div class="flex items-baseline justify-between">
-        <div class="text-3xl font-extrabold text-slate-900 tracking-tight">{{ counts.estimations }}</div>
+        <div class="text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">{{ counts.estimations }}</div>
         <ArrowUpRight class="w-4 h-4 text-slate-300 group-hover:text-cyan-500 transition-colors" />
       </div>
       <div class="text-xs text-cyan-600 font-medium mt-2 flex items-center space-x-1.5">
@@ -190,7 +190,7 @@ defineProps<{
     <router-link 
       v-if="isSuperAdmin || hasPermission('careers.view')" 
       to="/careers"
-      class="bg-white border border-slate-200/80 rounded-2xl p-5 shadow-xs hover:shadow-md hover:border-emerald-300 transition-all duration-200 group block relative cursor-pointer"
+      class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-5 shadow-xs hover:shadow-md hover:border-emerald-300 transition-all duration-200 group block relative cursor-pointer"
     >
       <div class="flex items-center justify-between text-slate-500 mb-3">
         <span class="text-xs font-semibold uppercase tracking-wider text-slate-400 group-hover:text-emerald-600 transition-colors">
@@ -201,7 +201,7 @@ defineProps<{
         </div>
       </div>
       <div class="flex items-baseline justify-between">
-        <div class="text-3xl font-extrabold text-slate-900 tracking-tight">{{ counts.applications }}</div>
+        <div class="text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">{{ counts.applications }}</div>
         <ArrowUpRight class="w-4 h-4 text-slate-300 group-hover:text-emerald-500 transition-colors" />
       </div>
       <div class="text-xs text-emerald-600 font-medium mt-2 flex items-center space-x-1.5">
@@ -214,7 +214,7 @@ defineProps<{
     <router-link 
       v-if="isSuperAdmin || hasPermission('settings.view')" 
       to="/users"
-      class="bg-white border border-slate-200/80 rounded-2xl p-5 shadow-xs hover:shadow-md hover:border-purple-300 transition-all duration-200 group block relative cursor-pointer"
+      class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-5 shadow-xs hover:shadow-md hover:border-purple-300 transition-all duration-200 group block relative cursor-pointer"
     >
       <div class="flex items-center justify-between text-slate-500 mb-3">
         <span class="text-xs font-semibold uppercase tracking-wider text-slate-400 group-hover:text-purple-600 transition-colors">
@@ -225,7 +225,7 @@ defineProps<{
         </div>
       </div>
       <div class="flex items-baseline justify-between">
-        <div class="text-3xl font-extrabold text-slate-900 tracking-tight">{{ counts.users }}</div>
+        <div class="text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">{{ counts.users }}</div>
         <ArrowUpRight class="w-4 h-4 text-slate-300 group-hover:text-purple-500 transition-colors" />
       </div>
       <div class="text-xs text-purple-600 font-medium mt-2 flex items-center space-x-1.5">

@@ -37,19 +37,34 @@ const {
   closeTechnicalDrawing
 } = useRengProduct()
 
+const { locale } = useI18n()
+
 useHead({
-  title: 'Detail Produk Struktural / Rangka Atap / Reng - Kencana Ahlinya Baja Ringan',
+  title: computed(() => locale.value === 'en'
+    ? `Product Detail ${productData.title} - Kencana Lightweight Steel Expert`
+    : `Detail Produk ${productData.title} - Kencana Ahlinya Baja Ringan`
+  ),
   meta: [
     {
       name: 'description',
-      content:
-        'Produk / Struktural / Rangka Baja Ringan / Reng Asimetris. Reng Asimetris KENCANA hadir sebagai solusi rangka baja ringan yang mampu menopang genteng dengan kokoh dan rapi.'
+      content: computed(() => locale.value === 'en'
+        ? `${productData.title} official product specification, modern aesthetics, and structural advantages by KENCANA Indonesia.`
+        : `${productData.introDescription || (productData.title + ' solusi baja ringan berkualitas berstandar SNI dari KENCANA.')}`
+      )
     },
-    { property: 'og:title', content: 'Detail Produk Reng Asimetris - Kencana Ahlinya Baja Ringan' },
+    {
+      property: 'og:title',
+      content: computed(() => locale.value === 'en'
+        ? `Product Detail ${productData.title} - Kencana Lightweight Steel Expert`
+        : `Detail Produk ${productData.title} - Kencana Ahlinya Baja Ringan`
+      )
+    },
     {
       property: 'og:description',
-      content:
-        'Reng Asimetris KENCANA berdesain sudut asimetris presisi untuk dudukan genteng metal, keramik, dan beton tanpa mudah melintir.'
+      content: computed(() => locale.value === 'en'
+        ? `${productData.title} official product specification and structural advantages by KENCANA Indonesia.`
+        : (productData.introDescription || '')
+      )
     },
     { property: 'og:image', content: '/assets/struktural/hero-reng-asimetris.webp' },
     { property: 'og:type', content: 'product' },

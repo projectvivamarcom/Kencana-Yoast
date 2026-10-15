@@ -16,16 +16,16 @@ const emit = defineEmits<{
 </script>
 
 <template>
-  <div class="bg-white border border-slate-200/80 rounded-2xl shadow-xs overflow-hidden flex flex-col justify-between">
+  <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl shadow-xs overflow-hidden flex flex-col justify-between">
     <div>
-      <div class="px-5 py-4 bg-slate-50/60 border-b border-slate-100 flex items-center justify-between">
-        <div class="flex items-center space-x-2 font-bold text-xs text-slate-800">
-          <div class="w-7 h-7 rounded-lg bg-red-50 text-[#E30613] flex items-center justify-center">
+      <div class="px-5 py-4 bg-slate-50/60 dark:bg-slate-800/50 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
+        <div class="flex items-center space-x-2 font-bold text-xs text-slate-800 dark:text-white">
+          <div class="w-7 h-7 rounded-lg bg-red-50 dark:bg-red-950/40 text-[#E30613] dark:text-red-400 flex items-center justify-center">
             <Feather class="w-4 h-4" />
           </div>
           <span>Quick Draft Artikel Edukasi</span>
         </div>
-        <router-link to="/posts" class="text-[11px] font-semibold text-[#E30613] hover:underline flex items-center gap-1">
+        <router-link to="/posts" class="text-[11px] font-semibold text-[#E30613] dark:text-red-400 hover:underline flex items-center gap-1">
           <span>Semua Draft</span>
           <ArrowRight class="w-3 h-3" />
         </router-link>
@@ -37,11 +37,11 @@ const emit = defineEmits<{
           v-if="draftNotice" 
           class="p-3 rounded-xl font-medium flex items-start space-x-2 transition-all"
           :class="typeof draftNotice === 'object' && draftNotice.type === 'error'
-            ? 'bg-rose-50 text-rose-800 border border-rose-200' 
-            : 'bg-emerald-50 text-emerald-800 border border-emerald-200'"
+            ? 'bg-rose-50 dark:bg-rose-950/40 text-rose-800 dark:text-rose-300 border border-rose-200 dark:border-rose-900/60' 
+            : 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-900/60'"
         >
-          <CheckCircle2 v-if="typeof draftNotice !== 'object' || draftNotice.type !== 'error'" class="w-4 h-4 shrink-0 mt-0.5 text-emerald-600" />
-          <AlertCircle v-else class="w-4 h-4 shrink-0 mt-0.5 text-rose-600" />
+          <CheckCircle2 v-if="typeof draftNotice !== 'object' || draftNotice.type !== 'error'" class="w-4 h-4 shrink-0 mt-0.5 text-emerald-600 dark:text-emerald-400" />
+          <AlertCircle v-else class="w-4 h-4 shrink-0 mt-0.5 text-rose-600 dark:text-rose-400" />
           <div class="flex-1">
             <span>{{ typeof draftNotice === 'string' ? draftNotice : draftNotice.message }}</span>
             <router-link to="/posts" class="block font-bold underline mt-0.5 text-[11px]">
@@ -51,31 +51,31 @@ const emit = defineEmits<{
         </div>
 
         <div class="space-y-1.5">
-          <label class="font-semibold text-slate-700">Judul Artikel</label>
+          <label class="font-semibold text-slate-700 dark:text-slate-300">Judul Artikel</label>
           <input 
             type="text" 
             :value="quickDraftTitle"
             @input="emit('update:quickDraftTitle', ($event.target as HTMLInputElement).value)"
             placeholder="Contoh: Keunggulan Genteng Metal Pasir Kencana..."
-            class="w-full px-3.5 py-2.5 bg-slate-50/50 border border-slate-200 rounded-xl text-xs text-slate-800 placeholder-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-red-100 focus:border-[#E30613] transition-all"
+            class="w-full px-3.5 py-2.5 bg-slate-50/50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 rounded-xl text-xs text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:bg-white dark:focus:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-red-100 dark:focus:ring-red-900/40 focus:border-[#E30613] transition-all"
           />
         </div>
 
         <div class="space-y-1.5">
-          <label class="font-semibold text-slate-700">Gagasan &amp; Isi Ringkas</label>
+          <label class="font-semibold text-slate-700 dark:text-slate-300">Gagasan &amp; Isi Ringkas</label>
           <textarea 
             :value="quickDraftContent"
             @input="emit('update:quickDraftContent', ($event.target as HTMLTextAreaElement).value)"
             rows="3"
             placeholder="Tuliskan poin-poin gagasan artikel Anda..."
-            class="w-full px-3.5 py-2.5 bg-slate-50/50 border border-slate-200 rounded-xl text-xs text-slate-800 placeholder-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-red-100 focus:border-[#E30613] transition-all resize-none"
+            class="w-full px-3.5 py-2.5 bg-slate-50/50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 rounded-xl text-xs text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:bg-white dark:focus:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-red-100 dark:focus:ring-red-900/40 focus:border-[#E30613] transition-all resize-none"
           ></textarea>
         </div>
       </div>
     </div>
 
     <div class="p-5 pt-0 flex items-center justify-between">
-      <span class="text-[11px] text-slate-400">
+      <span class="text-[11px] text-slate-400 dark:text-slate-500">
         Disimpan langsung ke database MySQL
       </span>
       <button 

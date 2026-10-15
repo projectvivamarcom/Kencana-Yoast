@@ -36,19 +36,34 @@ const {
   closeTechnicalDrawing
 } = useGentengKlasikProduct()
 
+const { locale } = useI18n()
+
 useHead({
-  title: 'Detail Produk Roofing & Walling / Genteng Klasik - Kencana Ahlinya Baja Ringan',
+  title: computed(() => locale.value === 'en'
+    ? `Product Detail ${productData.title} - Kencana Lightweight Steel Expert`
+    : `Detail Produk ${productData.title} - Kencana Ahlinya Baja Ringan`
+  ),
   meta: [
     {
       name: 'description',
-      content:
-        'Produk / Roofing & Walling / Genteng / Genteng Klasik. Genteng metal profil klasik elegan super ringan 1/10 genteng beton, anti karat dan aman gempa dari KENCANA.'
+      content: computed(() => locale.value === 'en'
+        ? `${productData.title} official product specification, modern aesthetics, and structural advantages by KENCANA Indonesia.`
+        : `${productData.introDescription || (productData.title + ' solusi baja ringan berkualitas berstandar SNI dari KENCANA.')}`
+      )
     },
-    { property: 'og:title', content: 'Detail Produk Genteng Klasik - Kencana Ahlinya Baja Ringan' },
+    {
+      property: 'og:title',
+      content: computed(() => locale.value === 'en'
+        ? `Product Detail ${productData.title} - Kencana Lightweight Steel Expert`
+        : `Detail Produk ${productData.title} - Kencana Ahlinya Baja Ringan`
+      )
+    },
     {
       property: 'og:description',
-      content:
-        'Genteng metal klasik berbobot ringan 1/10 genteng beton berdaya tahan puluhan tahun dari KENCANA.'
+      content: computed(() => locale.value === 'en'
+        ? `${productData.title} official product specification and structural advantages by KENCANA Indonesia.`
+        : (productData.introDescription || '')
+      )
     },
     { property: 'og:image', content: '/assets/roofing-walling/genteng/genteng-klasik.png' },
     { property: 'og:type', content: 'product' },

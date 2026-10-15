@@ -6,6 +6,53 @@ import { useI18n } from '~/composables/useI18n'
 
 const { t, locale } = useI18n()
 
+const translateLabel = (text?: string): string => {
+  if (!text || locale.value !== 'en') return text || ''
+  const dict: Record<string, string> = {
+    'Lebar Efektif': 'Effective Width',
+    'Tinggi Gelombang': 'Wave Height',
+    'Ketebalan': 'Thickness',
+    'Panjang': 'Length',
+    'Tinggi Kaki': 'Leg Height',
+    'Sudut Kemiringan Min': 'Min Slope Angle',
+    'Panjang Standar': 'Standard Length',
+    'Jarak Reng': 'Batten Spacing',
+    'Kebutuhan / m2': 'Requirement / m²',
+    'Kebutuhan / m²': 'Requirement / m²',
+    'Kemiringan Atap': 'Roof Pitch',
+    'Lebar Flange': 'Flange Width',
+    'Tinggi Web': 'Web Height',
+    'Berat Standar': 'Standard Weight',
+    'Tegangan Leleh': 'Yield Strength',
+    'Bahan Baku': 'Raw Material',
+    'Lapisan': 'Coating',
+    'Lapisan Lindung': 'Protective Coating',
+    'Material': 'Material',
+    'SNI Material': 'Material SNI',
+    'Toleransi': 'Tolerance',
+    'Aplikasi Rekomendasi': 'Recommended Application',
+    'Standar SNI': 'SNI Standard',
+    'Kebutuhan': 'Requirement',
+    'Bahan': 'Material',
+    'SNI Bahan': 'Material SNI',
+    'Ukuran Kotak': 'Square Sizes',
+    'Ukuran Persegi Panjang': 'Rectangular Sizes'
+  }
+  return dict[text] || text
+}
+
+const translateValue = (text?: string): string => {
+  if (!text || locale.value !== 'en') return text || ''
+  const dict: Record<string, string> = {
+    'Sesuai pesanan': 'Made to order',
+    'Sesuai Pesanan': 'Made to order',
+    'Sesuai kebutuhan': 'As required',
+    'Sesuai Kebutuhan': 'As required',
+    'Tergantung Pesanan': 'Made to order'
+  }
+  return dict[text] || text
+}
+
 interface MetricItem {
   label: string
   value: string
@@ -282,10 +329,10 @@ const resetCamera = () => {
           :class="idx > 0 ? 'pt-2 md:pt-0' : ''"
         >
           <span class="text-[11px] sm:text-xs font-medium text-slate-500 mb-0.5">
-            {{ metric.label }}
+            {{ translateLabel(metric.label) }}
           </span>
           <span class="text-sm sm:text-base lg:text-lg font-bold font-geist text-[#B3000B] tracking-tight">
-            {{ metric.value }}
+            {{ translateValue(metric.value) }}
           </span>
         </div>
       </div>
@@ -365,14 +412,14 @@ const resetCamera = () => {
             :key="idx"
           >
             <div v-if="item.label" class="text-sm sm:text-base font-normal text-slate-700 mb-0.5">
-              {{ item.label }}
+              {{ translateLabel(item.label) }}
             </div>
 
             <!-- Multiple entries under same label (e.g. Nok: G550 + G300) -->
             <div v-if="item.entries && item.entries.length" class="space-y-2 sm:space-y-2.5">
               <div v-for="(entry, eIdx) in item.entries" :key="eIdx">
                 <div class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight leading-snug">
-                  {{ entry.value }}
+                  {{ translateValue(entry.value) }}
                 </div>
                 <div v-if="entry.sublabel" class="text-xs text-slate-500 font-normal mt-0.5">
                   {{ entry.sublabel }}
@@ -383,7 +430,7 @@ const resetCamera = () => {
             <!-- Single entry -->
             <template v-else>
               <div v-if="item.value" class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight leading-snug">
-                {{ item.value }}
+                {{ translateValue(item.value) }}
               </div>
               <div v-if="item.sublabel" class="text-xs text-slate-500 font-normal mt-0.5" :class="item.sublabelClass">
                 {{ item.sublabel }}
@@ -425,13 +472,13 @@ const resetCamera = () => {
               class="flex items-center justify-between text-xs sm:text-sm"
               :class="idx > 0 ? 'pt-1.5 border-t border-slate-200/60' : ''"
             >
-              <span class="text-slate-500 font-medium">{{ item.label }}:</span>
+              <span class="text-slate-500 font-medium">{{ translateLabel(item.label) }}:</span>
               <span class="font-bold text-slate-800">
                 <template v-if="item.entries">
-                  {{ item.entries.map(e => e.value).join(', ') }}
+                  {{ item.entries.map(e => translateValue(e.value)).join(', ') }}
                 </template>
                 <template v-else>
-                  {{ item.value }}
+                  {{ translateValue(item.value) }}
                 </template>
               </span>
             </div>
@@ -468,7 +515,7 @@ const resetCamera = () => {
                       ? 'ring-2 ring-red-600 ring-offset-1 scale-110 shadow-sm border border-transparent'
                       : 'hover:scale-110 hover:shadow-xs border border-black/10'
                   ]"
-                  :aria-label="`Pilih warna ${swatch.name}`"
+                  :aria-label="locale === 'en' ? `Select color ${swatch.name}` : `Pilih warna ${swatch.name}`"
                 >
                   <img
                     :src="swatch.bgPattern"
@@ -499,7 +546,7 @@ const resetCamera = () => {
           <!-- Color Footnote -->
           <div class="flex items-center justify-between mt-2 max-w-sm">
             <span class="text-[11px] text-slate-400 italic font-medium">
-              {{ cleanTypography ? '*Warna sesuai pemesanan' : (swatches.length > 1 ? t('roofing_shared.colors_on_order') : '*Warna standar netral') }}
+              {{ cleanTypography ? t('roofing_shared.colors_on_order') : (swatches.length > 1 ? t('roofing_shared.colors_on_order') : (locale === 'en' ? '*Standard neutral color' : '*Warna standar netral')) }}
             </span>
             <span v-if="!cleanTypography" class="text-[11px] font-semibold text-slate-600 truncate max-w-[180px]">
               {{ activeSwatch.name }}

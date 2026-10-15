@@ -40,19 +40,34 @@ const {
   closeTechnicalDrawing
 } = useURunnerProduct()
 
+const { locale } = useI18n()
+
 useHead({
-  title: 'Detail Produk Struktural / Rangka Partisi / U Runner - Kencana Ahlinya Baja Ringan',
+  title: computed(() => locale.value === 'en'
+    ? `Product Detail ${productData.title} - Kencana Lightweight Steel Expert`
+    : `Detail Produk ${productData.title} - Kencana Ahlinya Baja Ringan`
+  ),
   meta: [
     {
       name: 'description',
-      content:
-        'Produk / Struktural / Rangka Partisi / U Runner. U Runner KENCANA merupakan solusi rangka dinding baja ringan yang fleksibel untuk dipadukan dengan berbagai produk cladding KENCANA, termasuk Ceiling, maupun material penutup lain seperti papan gypsum, papan semen, dan triplek.'
+      content: computed(() => locale.value === 'en'
+        ? `${productData.title} official product specification, modern aesthetics, and structural advantages by KENCANA Indonesia.`
+        : `${productData.introDescription || (productData.title + ' solusi baja ringan berkualitas berstandar SNI dari KENCANA.')}`
+      )
     },
-    { property: 'og:title', content: 'Detail Produk Struktural / Rangka Partisi / U Runner - Kencana Ahlinya Baja Ringan' },
+    {
+      property: 'og:title',
+      content: computed(() => locale.value === 'en'
+        ? `Product Detail ${productData.title} - Kencana Lightweight Steel Expert`
+        : `Detail Produk ${productData.title} - Kencana Ahlinya Baja Ringan`
+      )
+    },
     {
       property: 'og:description',
-      content:
-        'U Runner KENCANA profil penuntun berbentuk U presisi sebagai dudukan atas dan bawah tiang metal stud agar dinding sekat kokoh, rata, dan lurus sempurna.'
+      content: computed(() => locale.value === 'en'
+        ? `${productData.title} official product specification and structural advantages by KENCANA Indonesia.`
+        : (productData.introDescription || '')
+      )
     },
     { property: 'og:image', content: '/assets/struktural/prod-sub-u-runner.webp' },
     { property: 'og:type', content: 'product' },

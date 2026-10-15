@@ -19,6 +19,9 @@ import {
   ShieldCheck
 } from 'lucide-vue-next'
 import { useMemberAuth, type EstimationRecord, type CareerApplicationRecord } from '~/composables/useMemberAuth'
+import { useI18n } from '~/composables/useI18n'
+
+const { t, locale } = useI18n()
 
 const {
   user,
@@ -93,7 +96,7 @@ const loadData = async () => {
 }
 
 const handleDeleteEstimation = async (id: number) => {
-  if (confirm('Apakah Anda yakin ingin menghapus catatan estimasi ini?')) {
+  if (confirm(t('member.delete_estimation_confirm'))) {
     const success = await deleteEstimation(id)
     if (success) {
       estimations.value = estimations.value.filter(e => e.id !== id)
@@ -124,7 +127,7 @@ const formatDate = (dateStr: string) => {
   if (!dateStr) return '-'
   try {
     const d = new Date(dateStr)
-    return d.toLocaleDateString('id-ID', {
+    return d.toLocaleDateString(locale.value === 'en' ? 'en-US' : 'id-ID', {
       day: 'numeric',
       month: 'short',
       year: 'numeric',
@@ -150,10 +153,10 @@ const completeError = ref<string | null>(null)
 
 const formatCalculationType = (type?: string) => {
   switch (type) {
-    case 'rangkaAtap': return 'RANGKA ATAP'
-    case 'kebutuhanAtap': return 'PENUTUP ATAP'
-    case 'paraPara': return 'PLAFON PARA-PARA'
-    case 'furing': return 'RANGKA FURING'
+    case 'rangkaAtap': return locale.value === 'en' ? 'ROOF TRUSS' : 'RANGKA ATAP'
+    case 'kebutuhanAtap': return locale.value === 'en' ? 'ROOF COVER' : 'PENUTUP ATAP'
+    case 'paraPara': return locale.value === 'en' ? 'PARA-PARA CEILING' : 'PLAFON PARA-PARA'
+    case 'furing': return locale.value === 'en' ? 'FURING FRAME' : 'RANGKA FURING'
     default: return (type || '').replace(/([A-Z])/g, ' $1').toUpperCase().trim()
   }
 }
@@ -167,26 +170,26 @@ const getStatusInfo = (status?: string) => {
   switch (status) {
     case 'completed':
       return {
-        label: 'Selesai Dikonsultasikan',
+        label: t('member.status_completed'),
         badgeClass: 'bg-emerald-50 text-emerald-700 border-emerald-200',
         dotClass: 'bg-emerald-500'
       }
     case 'escalated':
       return {
-        label: 'Sedang Ditangani Sales/Cabang',
+        label: t('member.status_handled'),
         badgeClass: 'bg-orange-50 text-orange-700 border-orange-200',
         dotClass: 'bg-orange-500'
       }
     case 'follow_up':
       return {
-        label: 'Follow-up Admin Website',
+        label: t('member.status_followup'),
         badgeClass: 'bg-purple-50 text-purple-700 border-purple-200',
         dotClass: 'bg-purple-500'
       }
     case 'inbound_cs':
     default:
       return {
-        label: 'Terhubung ke CS WhatsApp',
+        label: t('member.status_cs'),
         badgeClass: 'bg-blue-50 text-blue-700 border-blue-200',
         dotClass: 'bg-blue-500'
       }
@@ -216,10 +219,10 @@ const handleMarkCompleted = async () => {
       }
       completingItemId.value = null
     } else {
-      completeError.value = res.message || 'Gagal memperbarui status konsultasi.'
+      completeError.value = res.message || (locale.value === 'en' ? 'Failed to update consultation status.' : 'Gagal memperbarui status konsultasi.')
     }
   } catch (err: any) {
-    completeError.value = err.message || 'Terjadi kesalahan sistem.'
+    completeError.value = err.message || (locale.value === 'en' ? 'System error occurred.' : 'Terjadi kesalahan sistem.')
   } finally {
     isCompleting.value = false
   }
@@ -229,7 +232,9 @@ const continueWhatsAppChat = (item: EstimationRecord) => {
   const ticket = getTicketCode(item)
   const phone = '6281131158000'
   const text = encodeURIComponent(
-    `Halo CS Halo KENCANA, saya ingin melanjutkan konsultasi terkait estimasi material [No. Tiket: #${ticket}]:\nJudul: ${item.title}\nApakah ada info ketersediaan stok? Terima kasih.`
+    locale.value === 'en'
+      ? `Hello Halo KENCANA CS, I would like to continue consulting regarding material estimation [Ticket No.: #${ticket}]:\nTitle: ${item.title}\nIs there any info on stock availability? Thank you.`
+      : `Halo CS Halo KENCANA, saya ingin melanjutkan konsultasi terkait estimasi material [No. Tiket: #${ticket}]:\nJudul: ${item.title}\nApakah ada info ketersediaan stok? Terima kasih.`
   )
   window.open(`https://wa.me/${phone}?text=${text}`, '_blank')
 }
@@ -263,7 +268,7 @@ const continueWhatsAppChat = (item: EstimationRecord) => {
               type="button"
               @click="closeHistoryDrawer"
               class="p-2 rounded-full text-slate-400 hover:text-white hover:bg-slate-800 transition-colors"
-              aria-label="Tutup"
+              :aria-label="t('auth.close')"
             >
               <X class="w-5 h-5" />
             </button>
@@ -278,7 +283,7 @@ const continueWhatsAppChat = (item: EstimationRecord) => {
               :class="activeTab === 'estimations' ? 'border-red-600 text-red-600 bg-white' : 'border-transparent text-slate-600 hover:text-slate-900'"
             >
               <Calculator class="w-3.5 h-3.5" />
-              <span>Riwayat Estimasi ({{ estimations.length }})</span>
+              <span>{{ t('member.tab_estimations') }} ({{ estimations.length }})</span>
             </button>
             <button 
               type="button"
@@ -287,7 +292,7 @@ const continueWhatsAppChat = (item: EstimationRecord) => {
               :class="activeTab === 'applications' ? 'border-red-600 text-red-600 bg-white' : 'border-transparent text-slate-600 hover:text-slate-900'"
             >
               <Briefcase class="w-3.5 h-3.5" />
-              <span>Lamaran Karir ({{ applications.length }})</span>
+              <span>{{ t('member.tab_applications') }} ({{ applications.length }})</span>
             </button>
             <button 
               type="button"
@@ -296,7 +301,7 @@ const continueWhatsAppChat = (item: EstimationRecord) => {
               :class="activeTab === 'profile' ? 'border-red-600 text-red-600 bg-white' : 'border-transparent text-slate-600 hover:text-slate-900'"
             >
               <User class="w-3.5 h-3.5" />
-              <span>Profil Saya</span>
+              <span>{{ t('member.tab_profile') }}</span>
             </button>
           </div>
 
@@ -305,7 +310,7 @@ const continueWhatsAppChat = (item: EstimationRecord) => {
             <!-- Loading -->
             <div v-if="isLoading" class="text-center py-12 text-slate-400 space-y-2">
               <div class="w-6 h-6 border-2 border-red-600 border-t-transparent rounded-full animate-spin mx-auto"></div>
-              <p class="text-xs">Memuat data akun Anda...</p>
+              <p class="text-xs">{{ locale === 'en' ? 'Loading your account data...' : 'Memuat data akun Anda...' }}</p>
             </div>
 
             <!-- ============================================== -->
@@ -314,16 +319,16 @@ const continueWhatsAppChat = (item: EstimationRecord) => {
             <div v-else-if="activeTab === 'estimations'" class="space-y-3">
               <div v-if="estimations.length === 0" class="text-center py-16 bg-slate-50 rounded-2xl border border-dashed border-slate-200 p-6 space-y-3">
                 <Calculator class="w-10 h-10 text-slate-300 mx-auto" />
-                <h4 class="text-sm font-bold text-slate-700">Belum ada riwayat estimasi</h4>
+                <h4 class="text-sm font-bold text-slate-700">{{ t('member.empty_estimations') }}</h4>
                 <p class="text-xs text-slate-500 max-w-xs mx-auto">
-                  Gunakan Kalkulator Kencana untuk menghitung kebutuhan baja ringan, atap, atau plafon Anda. Rincian hasil akan otomatis tersimpan di sini.
+                  {{ locale === 'en' ? 'Use the Kencana Calculator to calculate your lightweight steel, roofing, or ceiling needs. Results will be saved here automatically.' : 'Gunakan Kalkulator Kencana untuk menghitung kebutuhan baja ringan, atap, atau plafon Anda. Rincian hasil akan otomatis tersimpan di sini.' }}
                 </p>
                 <NuxtLink 
                   to="/kalkulator-kencana" 
                   @click="closeHistoryDrawer"
                   class="inline-flex items-center gap-1.5 px-4 py-2 bg-red-600 text-white rounded-xl text-xs font-bold hover:bg-red-700 transition-colors shadow-sm"
                 >
-                  Buka Kalkulator Kencana
+                  {{ t('member.calc_now_btn') }}
                   <ChevronRight class="w-3.5 h-3.5" />
                 </NuxtLink>
               </div>
@@ -365,46 +370,46 @@ const continueWhatsAppChat = (item: EstimationRecord) => {
                     <span class="font-bold text-[11px]">{{ getStatusInfo(item.contact_status).label }}</span>
                   </div>
                   <span v-if="item.contact_status === 'completed'" class="text-[11px] font-bold text-emerald-700 flex items-center gap-1">
-                    <CheckCircle class="w-3.5 h-3.5 text-emerald-600" /> Selesai
+                    <CheckCircle class="w-3.5 h-3.5 text-emerald-600" /> {{ locale === 'en' ? 'Completed' : 'Selesai' }}
                   </span>
                   <span v-else class="text-[11px] text-slate-500 font-medium">
-                    {{ item.contact_status === 'escalated' ? 'Tim Sales Kencana' : 'CS Halo KENCANA' }}
+                    {{ item.contact_status === 'escalated' ? (locale === 'en' ? 'Kencana Sales Team' : 'Tim Sales Kencana') : 'CS Halo KENCANA' }}
                   </span>
                 </div>
 
                 <!-- Estimation Summary Badges -->
                 <div v-if="item.results" class="bg-slate-50/80 rounded-xl p-3.5 text-xs space-y-1.5 border border-slate-200/60">
                   <div v-if="item.results.totalBiayaMaterial" class="flex justify-between items-center font-bold text-red-600 pb-1.5 border-b border-slate-200/60">
-                    <span class="text-slate-600 font-medium">Estimasi Biaya:</span>
+                    <span class="text-slate-600 font-medium">{{ locale === 'en' ? 'Estimated Cost:' : 'Estimasi Biaya:' }}</span>
                     <span class="text-sm font-extrabold text-red-600 font-mono">{{ formatCurrency(item.results.totalBiayaMaterial) }}</span>
                   </div>
                   <!-- Rangka Atap -->
                   <div v-if="item.results.volumeAtap" class="flex justify-between items-center text-slate-600 py-0.5">
-                    <span class="text-slate-500 font-medium">Volume Luas Atap:</span>
+                    <span class="text-slate-500 font-medium">{{ locale === 'en' ? 'Roof Area Volume:' : 'Volume Luas Atap:' }}</span>
                     <span class="font-bold text-slate-900 font-mono">{{ item.results.volumeAtap }} m²</span>
                   </div>
                   <div v-if="item.results.jumlahKanalCRounded || item.results.totalKanalC" class="flex justify-between items-center text-slate-600 py-0.5">
-                    <span class="text-slate-500 font-medium">Kanal C Kencana:</span>
-                    <span class="font-bold text-slate-900 font-mono">{{ item.results.jumlahKanalCRounded || item.results.totalKanalC }} Batang</span>
+                    <span class="text-slate-500 font-medium">{{ locale === 'en' ? 'Kencana C-Channel:' : 'Kanal C Kencana:' }}</span>
+                    <span class="font-bold text-slate-900 font-mono">{{ item.results.jumlahKanalCRounded || item.results.totalKanalC }} {{ locale === 'en' ? 'Bars' : 'Batang' }}</span>
                   </div>
                   <div v-if="item.results.jumlahRengRounded || item.results.totalReng" class="flex justify-between items-center text-slate-600 py-0.5">
-                    <span class="text-slate-500 font-medium">Reng Kencana:</span>
-                    <span class="font-bold text-slate-900 font-mono">{{ item.results.jumlahRengRounded || item.results.totalReng }} Batang</span>
+                    <span class="text-slate-500 font-medium">{{ locale === 'en' ? 'Kencana Batten:' : 'Reng Kencana:' }}</span>
+                    <span class="font-bold text-slate-900 font-mono">{{ item.results.jumlahRengRounded || item.results.totalReng }} {{ locale === 'en' ? 'Bars' : 'Batang' }}</span>
                   </div>
                   <!-- Penutup Atap -->
                   <div v-if="item.results.totalLembarOrder || item.results.totalLembar" class="flex justify-between items-center text-slate-600 py-0.5">
-                    <span class="text-slate-500 font-medium">Total Penutup Atap:</span>
-                    <span class="font-bold text-slate-900 font-mono">{{ item.results.totalLembarOrder || item.results.totalLembar }} Lembar ({{ item.results.totalMeterOrder }} m')</span>
+                    <span class="text-slate-500 font-medium">{{ locale === 'en' ? 'Total Roof Covering:' : 'Total Penutup Atap:' }}</span>
+                    <span class="font-bold text-slate-900 font-mono">{{ item.results.totalLembarOrder || item.results.totalLembar }} {{ locale === 'en' ? 'Sheets' : 'Lembar' }} ({{ item.results.totalMeterOrder }} m')</span>
                   </div>
                   <!-- Para-Para -->
                   <div v-if="item.results.jumlahParaPara || item.results.totalHollow" class="flex justify-between items-center text-slate-600 py-0.5">
-                    <span class="text-slate-500 font-medium">Batang Hollow:</span>
-                    <span class="font-bold text-slate-900 font-mono">{{ item.results.jumlahParaPara || item.results.totalHollow }} Batang ({{ item.results.totalPanjangParaPara }} m)</span>
+                    <span class="text-slate-500 font-medium">{{ locale === 'en' ? 'Hollow Pipes:' : 'Batang Hollow:' }}</span>
+                    <span class="font-bold text-slate-900 font-mono">{{ item.results.jumlahParaPara || item.results.totalHollow }} {{ locale === 'en' ? 'Bars' : 'Batang' }} ({{ item.results.totalPanjangParaPara }} m)</span>
                   </div>
                   <!-- Furing -->
                   <div v-if="item.results.jumlahBatangFuring" class="flex justify-between items-center text-slate-600 py-0.5">
-                    <span class="text-slate-500 font-medium">Batang Furing Plafon:</span>
-                    <span class="font-bold text-slate-900 font-mono">{{ item.results.jumlahBatangFuring }} Batang</span>
+                    <span class="text-slate-500 font-medium">{{ locale === 'en' ? 'Ceiling Furing Bars:' : 'Batang Furing Plafon:' }}</span>
+                    <span class="font-bold text-slate-900 font-mono">{{ item.results.jumlahBatangFuring }} {{ locale === 'en' ? 'Bars' : 'Batang' }}</span>
                   </div>
                   <!-- Notes / Sumber Info / Kontak -->
                   <div v-if="item.notes" class="pt-2 border-t border-slate-200/70 text-[11px] text-slate-500 leading-relaxed italic">
@@ -419,20 +424,20 @@ const continueWhatsAppChat = (item: EstimationRecord) => {
                       type="button"
                       @click="openConfirmComplete(item.id)"
                       class="flex-1 min-w-[130px] inline-flex items-center justify-center gap-1.5 px-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold transition-all shadow-xs cursor-pointer active:scale-[0.98]"
-                      title="Klik jika penawaran Anda sudah selesai dikonsultasikan"
+                      :title="locale === 'en' ? 'Click if your consultation has been completed' : 'Klik jika penawaran Anda sudah selesai dikonsultasikan'"
                     >
                       <CheckCircle class="w-3.5 h-3.5" />
-                      <span>Tandai Selesai</span>
+                      <span>{{ t('member.btn_mark_complete') }}</span>
                     </button>
 
                     <button
                       type="button"
                       @click="continueWhatsAppChat(item)"
                       class="flex-1 min-w-[130px] inline-flex items-center justify-center gap-1.5 px-4 py-2.5 bg-red-600 hover:bg-red-700 text-white rounded-xl text-xs font-bold transition-all shadow-xs shadow-red-600/20 cursor-pointer active:scale-[0.98]"
-                      title="Lanjutkan chat via WhatsApp CS Halo KENCANA"
+                      :title="locale === 'en' ? 'Continue chat via WhatsApp CS Halo KENCANA' : 'Lanjutkan chat via WhatsApp CS Halo KENCANA'"
                     >
                       <MessageSquare class="w-3.5 h-3.5" />
-                      <span>Chat CS</span>
+                      <span>{{ locale === 'en' ? 'Chat CS' : 'Chat CS' }}</span>
                     </button>
                   </template>
 
@@ -440,7 +445,7 @@ const continueWhatsAppChat = (item: EstimationRecord) => {
                     <div class="w-full flex items-center text-xs text-slate-500 bg-emerald-50/80 border border-emerald-200/60 rounded-xl px-3.5 py-2.5">
                       <span class="text-[11px] text-emerald-800 font-semibold flex items-center gap-2">
                         <CheckCircle class="w-4 h-4 text-emerald-600 shrink-0" />
-                        <span>Konsultasi telah selesai ditangani.</span>
+                        <span>{{ locale === 'en' ? 'Consultation has been completed.' : 'Konsultasi telah selesai ditangani.' }}</span>
                       </span>
                     </div>
                   </template>
@@ -459,28 +464,28 @@ const continueWhatsAppChat = (item: EstimationRecord) => {
                   @click="closeHistoryDrawer"
                   class="flex items-center gap-2 px-3 py-2.5 bg-slate-900 text-white rounded-xl text-xs font-bold hover:bg-slate-700 transition-colors"
                 >
-                  <span>📝</span><span>Profil Karir Saya</span>
+                  <span>📝</span><span>{{ locale === 'en' ? 'My Career Profile' : 'Profil Karir Saya' }}</span>
                 </NuxtLink>
                 <NuxtLink
                   to="/riwayat-lamaran"
                   @click="closeHistoryDrawer"
                   class="flex items-center gap-2 px-3 py-2.5 bg-red-600 text-white rounded-xl text-xs font-bold hover:bg-red-700 transition-colors"
                 >
-                  <span>📋</span><span>Riwayat Lengkap</span>
+                  <span>📋</span><span>{{ locale === 'en' ? 'Application History' : 'Riwayat Lengkap' }}</span>
                 </NuxtLink>
               </div>
               <div v-if="applications.length === 0" class="text-center py-16 bg-slate-50 rounded-2xl border border-dashed border-slate-200 p-6 space-y-3">
                 <Briefcase class="w-10 h-10 text-slate-300 mx-auto" />
-                <h4 class="text-sm font-bold text-slate-700">Belum ada lamaran karir</h4>
+                <h4 class="text-sm font-bold text-slate-700">{{ t('member.empty_applications') }}</h4>
                 <p class="text-xs text-slate-500 max-w-xs mx-auto">
-                  Anda belum pernah mengajukan lamaran ke posisi lowongan PT Kencana Maju Bersama.
+                  {{ locale === 'en' ? 'You have not submitted any job applications to PT Kencana Maju Bersama yet.' : 'Anda belum pernah mengajukan lamaran ke posisi lowongan PT Kencana Maju Bersama.' }}
                 </p>
                 <NuxtLink 
                   to="/karir" 
                   @click="closeHistoryDrawer"
                   class="inline-flex items-center gap-1.5 px-4 py-2 bg-red-600 text-white rounded-xl text-xs font-bold hover:bg-red-700 transition-colors shadow-sm"
                 >
-                  Lihat Lowongan Karir
+                  {{ t('member.view_vacancies_btn') }}
                   <ChevronRight class="w-3.5 h-3.5" />
                 </NuxtLink>
               </div>
@@ -495,7 +500,7 @@ const continueWhatsAppChat = (item: EstimationRecord) => {
                     <h5 class="text-sm font-bold text-slate-900">{{ app.job_title }}</h5>
                     <p class="text-[11px] text-slate-400 flex items-center gap-1 mt-0.5">
                       <Calendar class="w-3 h-3" />
-                      Diajukan pada {{ formatDate(app.created_at) }}
+                      {{ locale === 'en' ? 'Submitted on' : 'Diajukan pada' }} {{ formatDate(app.created_at) }}
                     </p>
                   </div>
                   <span 
@@ -514,15 +519,15 @@ const continueWhatsAppChat = (item: EstimationRecord) => {
 
                 <div class="text-xs text-slate-600 bg-slate-50 rounded-xl p-3 space-y-1">
                   <div class="flex justify-between">
-                    <span class="text-slate-400">Pelamar:</span>
+                    <span class="text-slate-400">{{ locale === 'en' ? 'Applicant:' : 'Pelamar:' }}</span>
                     <span class="font-semibold text-slate-800">{{ app.full_name }}</span>
                   </div>
                   <div class="flex justify-between">
-                    <span class="text-slate-400">Kontak:</span>
+                    <span class="text-slate-400">{{ locale === 'en' ? 'Contact:' : 'Kontak:' }}</span>
                     <span class="font-semibold text-slate-800">{{ app.email }} · {{ app.phone }}</span>
                   </div>
                   <div v-if="app.cv_filename" class="flex justify-between items-center pt-1">
-                    <span class="text-slate-400">Berkas CV:</span>
+                    <span class="text-slate-400">{{ locale === 'en' ? 'CV File:' : 'Berkas CV:' }}</span>
                     <span class="font-medium text-slate-700 flex items-center gap-1 truncate max-w-[200px]">
                       <FileText class="w-3 h-3 text-red-500" />
                       {{ app.cv_filename }}
@@ -537,7 +542,7 @@ const continueWhatsAppChat = (item: EstimationRecord) => {
             <!-- ============================================== -->
             <div v-else-if="activeTab === 'profile'" class="space-y-4">
               <form @submit.prevent="handleProfileSubmit" class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-4">
-                <h4 class="text-sm font-bold text-slate-900 border-b border-slate-100 pb-2">Informasi Akun Member</h4>
+                <h4 class="text-sm font-bold text-slate-900 border-b border-slate-100 pb-2">{{ t('member.profile_title') }}</h4>
 
                 <div v-if="profileStatus.message" class="p-3 rounded-xl text-xs font-medium" :class="profileStatus.success ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-red-50 text-red-700 border border-red-200'">
                   {{ profileStatus.message }}
@@ -545,7 +550,7 @@ const continueWhatsAppChat = (item: EstimationRecord) => {
 
                 <!-- Name -->
                 <div>
-                  <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">Nama Lengkap</label>
+                  <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">{{ t('auth.full_name') }}</label>
                   <input 
                     v-model="profileForm.name" 
                     type="text" 
@@ -556,7 +561,7 @@ const continueWhatsAppChat = (item: EstimationRecord) => {
 
                 <!-- Username (read only) -->
                 <div>
-                  <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">Username</label>
+                  <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">{{ t('auth.username') }}</label>
                   <input 
                     :value="user?.username" 
                     type="text" 
@@ -567,7 +572,7 @@ const continueWhatsAppChat = (item: EstimationRecord) => {
 
                 <!-- Email (read only) -->
                 <div>
-                  <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">Email</label>
+                  <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">{{ t('auth.email') }}</label>
                   <input 
                     :value="user?.email" 
                     type="email" 
@@ -578,7 +583,7 @@ const continueWhatsAppChat = (item: EstimationRecord) => {
 
                 <!-- Phone -->
                 <div>
-                  <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">Nomor Telepon / WhatsApp</label>
+                  <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">{{ t('auth.phone') }}</label>
                   <input 
                     v-model="profileForm.phone" 
                     type="tel" 
@@ -588,31 +593,31 @@ const continueWhatsAppChat = (item: EstimationRecord) => {
                 </div>
 
                 <div class="pt-3 border-t border-slate-100 space-y-3">
-                  <h5 class="text-xs font-bold text-slate-700">Ubah Kata Sandi (Opsional)</h5>
+                  <h5 class="text-xs font-bold text-slate-700">{{ t('member.change_password_title') }}</h5>
                   <div>
-                    <label class="block text-[11px] text-slate-500 mb-1">Kata Sandi Saat Ini</label>
+                    <label class="block text-[11px] text-slate-500 mb-1">{{ t('member.current_password') }}</label>
                     <input 
                       v-model="profileForm.current_password" 
                       type="password" 
-                      placeholder="Masukkan kata sandi lama jika ingin ubah" 
+                      :placeholder="locale === 'en' ? 'Enter current password if changing' : 'Masukkan kata sandi lama jika ingin ubah'" 
                       class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:outline-none focus:border-red-500 focus:bg-white"
                     />
                   </div>
                   <div>
-                    <label class="block text-[11px] text-slate-500 mb-1">Kata Sandi Baru</label>
+                    <label class="block text-[11px] text-slate-500 mb-1">{{ t('member.new_password') }}</label>
                     <input 
                       v-model="profileForm.new_password" 
                       type="password" 
-                      placeholder="Minimal 6 karakter" 
+                      :placeholder="t('auth.password_placeholder')" 
                       class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:outline-none focus:border-red-500 focus:bg-white"
                     />
                   </div>
                   <div>
-                    <label class="block text-[11px] text-slate-500 mb-1">Konfirmasi Kata Sandi Baru</label>
+                    <label class="block text-[11px] text-slate-500 mb-1">{{ t('member.confirm_new_password') }}</label>
                     <input 
                       v-model="profileForm.new_password_confirmation" 
                       type="password" 
-                      placeholder="Ulangi kata sandi baru" 
+                      :placeholder="t('auth.password_confirmation_placeholder')" 
                       class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:outline-none focus:border-red-500 focus:bg-white"
                     />
                   </div>
@@ -624,8 +629,8 @@ const continueWhatsAppChat = (item: EstimationRecord) => {
                     :disabled="isUpdatingProfile"
                     class="w-full py-2.5 px-4 bg-red-600 hover:bg-red-700 text-white rounded-xl text-xs font-bold transition-colors disabled:opacity-50 cursor-pointer shadow-sm"
                   >
-                    <span v-if="isUpdatingProfile">Menyimpan Perubahan...</span>
-                    <span v-else>Simpan Perubahan Profil</span>
+                    <span v-if="isUpdatingProfile">{{ t('member.saving') }}</span>
+                    <span v-else>{{ t('member.save_changes') }}</span>
                   </button>
                 </div>
               </form>
@@ -640,21 +645,21 @@ const continueWhatsAppChat = (item: EstimationRecord) => {
               class="flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold text-red-600 hover:bg-red-50 transition-colors cursor-pointer"
             >
               <LogOut class="w-4 h-4" />
-              <span>Keluar dari Akun</span>
+              <span>{{ t('member.logout') }}</span>
             </button>
             <button 
               type="button"
               @click="closeHistoryDrawer"
               class="px-4 py-2 rounded-xl text-xs font-bold text-slate-600 hover:bg-slate-200 transition-colors cursor-pointer"
             >
-              Tutup
+              {{ t('auth.close') }}
             </button>
           </div>
         </div>
       </div>
     </Transition>
 
-    <!-- Confirmation Modal for "Tandai Selesai" (Simpel & Bersih) -->
+    <!-- Confirmation Modal for "Tandai Selesai" -->
     <Transition name="drawer-fade">
       <div 
         v-if="completingItemId !== null" 
@@ -670,10 +675,10 @@ const continueWhatsAppChat = (item: EstimationRecord) => {
           <!-- Teks Ringkas & Jelas -->
           <div class="space-y-1">
             <h4 class="text-base font-bold text-slate-900">
-              Tandai Selesai?
+              {{ locale === 'en' ? 'Mark as Completed?' : 'Tandai Selesai?' }}
             </h4>
             <p class="text-xs text-slate-500 leading-relaxed">
-              Apakah konsultasi estimasi ini sudah selesai?
+              {{ locale === 'en' ? 'Has this estimation consultation been completed?' : 'Apakah konsultasi estimasi ini sudah selesai?' }}
             </p>
           </div>
 
@@ -689,7 +694,7 @@ const continueWhatsAppChat = (item: EstimationRecord) => {
               :disabled="isCompleting"
               class="py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition-colors cursor-pointer disabled:opacity-50"
             >
-              Batal
+              {{ locale === 'en' ? 'Cancel' : 'Batal' }}
             </button>
             <button
               type="button"
@@ -697,8 +702,8 @@ const continueWhatsAppChat = (item: EstimationRecord) => {
               :disabled="isCompleting"
               class="py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition-colors shadow-xs cursor-pointer disabled:opacity-50 flex items-center justify-center gap-1.5"
             >
-              <span v-if="isCompleting">Memproses...</span>
-              <span v-else>Ya, Selesai</span>
+              <span v-if="isCompleting">{{ locale === 'en' ? 'Processing...' : 'Memproses...' }}</span>
+              <span v-else>{{ locale === 'en' ? 'Yes, Complete' : 'Ya, Selesai' }}</span>
             </button>
           </div>
         </div>

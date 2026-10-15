@@ -4,6 +4,7 @@ import { useLogin } from './composables/useLogin'
 import LoginForm from './components/LoginForm.vue'
 import ForgotPasswordForm from './components/ForgotPasswordForm.vue'
 import DemoAccountsList from './components/DemoAccountsList.vue'
+import ThemeToggle from '@/components/common/ThemeToggle.vue'
 
 const authMode = ref<'login' | 'forgot-password'>('login')
 
@@ -21,6 +22,11 @@ const {
 
 <template>
   <div class="bg-slate-100 text-slate-800 antialiased min-h-screen min-h-[100dvh] w-full max-w-full overflow-hidden relative select-none font-sans flex flex-col justify-center">
+
+    <!-- Theme Toggle at top right -->
+    <div class="fixed top-4 right-4 z-50">
+      <ThemeToggle />
+    </div>
 
     <!-- ============================================================ -->
     <!-- BEGIN: PageBackground                                        -->

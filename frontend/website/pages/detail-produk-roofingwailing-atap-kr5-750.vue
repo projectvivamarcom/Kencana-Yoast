@@ -36,19 +36,34 @@ const {
   closeTechnicalDrawing
 } = useKr5Product()
 
+const { locale } = useI18n()
+
 useHead({
-  title: 'Detail Produk Roofing & Walling / KR 5750 - Kencana Ahlinya Baja Ringan',
+  title: computed(() => locale.value === 'en'
+    ? `Product Detail ${productData.title} - Kencana Lightweight Steel Expert`
+    : `Detail Produk ${productData.title} - Kencana Ahlinya Baja Ringan`
+  ),
   meta: [
     {
       name: 'description',
-      content:
-        'Produk / Roofing & Walling / Atap / KR 5750. Solusi atap 5 gelombang terpopuler dengan alur pengaman anti-bocor, presisi roll-forming SNI Zinium, dan bidang aliran air lebih lebar dari KENCANA.'
+      content: computed(() => locale.value === 'en'
+        ? `${productData.title} official product specification, modern aesthetics, and structural advantages by KENCANA Indonesia.`
+        : `${productData.introDescription || (productData.title + ' solusi baja ringan berkualitas berstandar SNI dari KENCANA.')}`
+      )
     },
-    { property: 'og:title', content: 'Detail Produk KR 5750 - Kencana Ahlinya Baja Ringan' },
+    {
+      property: 'og:title',
+      content: computed(() => locale.value === 'en'
+        ? `Product Detail ${productData.title} - Kencana Lightweight Steel Expert`
+        : `Detail Produk ${productData.title} - Kencana Ahlinya Baja Ringan`
+      )
+    },
     {
       property: 'og:description',
-      content:
-        'Profil atap 5 gelombang trapesium simetris dengan alur pengaman anti bocor teruji dari KENCANA.'
+      content: computed(() => locale.value === 'en'
+        ? `${productData.title} official product specification and structural advantages by KENCANA Indonesia.`
+        : (productData.introDescription || '')
+      )
     },
     { property: 'og:image', content: '/assets/roofing-walling/atap/kr5.png' },
     { property: 'og:type', content: 'product' },

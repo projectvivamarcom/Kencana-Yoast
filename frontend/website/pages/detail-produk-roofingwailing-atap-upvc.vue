@@ -36,19 +36,34 @@ const {
   closeTechnicalDrawing
 } = useUpvcProduct()
 
+const { locale } = useI18n()
+
 useHead({
-  title: 'Detail Produk Roofing & Walling / KENCANA uPVC - Kencana Ahlinya Baja Ringan',
+  title: computed(() => locale.value === 'en'
+    ? `Product Detail ${productData.title} - Kencana Lightweight Steel Expert`
+    : `Detail Produk ${productData.title} - Kencana Ahlinya Baja Ringan`
+  ),
   meta: [
     {
       name: 'description',
-      content:
-        'Produk / Roofing & Walling / Atap / KENCANA uPVC. Atap uPVC dinding ganda berongga (twin-wall) anti karat, meredam panas dan kebisingan suara air hujan dari KENCANA.'
+      content: computed(() => locale.value === 'en'
+        ? `${productData.title} official product specification, modern aesthetics, and structural advantages by KENCANA Indonesia.`
+        : `${productData.introDescription || (productData.title + ' solusi baja ringan berkualitas berstandar SNI dari KENCANA.')}`
+      )
     },
-    { property: 'og:title', content: 'Detail Produk KENCANA uPVC - Kencana Ahlinya Baja Ringan' },
+    {
+      property: 'og:title',
+      content: computed(() => locale.value === 'en'
+        ? `Product Detail ${productData.title} - Kencana Lightweight Steel Expert`
+        : `Detail Produk ${productData.title} - Kencana Ahlinya Baja Ringan`
+      )
+    },
     {
       property: 'og:description',
-      content:
-        'Atap uPVC twin-wall premium peredam panas dan suara dengan formula UV protection and stabilizer dari KENCANA.'
+      content: computed(() => locale.value === 'en'
+        ? `${productData.title} official product specification and structural advantages by KENCANA Indonesia.`
+        : (productData.introDescription || '')
+      )
     },
     { property: 'og:image', content: '/assets/roofing-walling/atap/upvc.png' },
     { property: 'og:type', content: 'product' },

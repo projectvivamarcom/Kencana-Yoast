@@ -33,6 +33,33 @@ const props = withDefaults(defineProps<Props>(), {
 
 // Fallback juga untuk string kosong ('') yang tidak ditangani oleh default props
 const resolvedBg = computed(() => props.bgImage || DEFAULT_BG)
+
+const formatCategoryText = (text?: string) => {
+  if (!text) return ''
+  if (locale.value !== 'en') return text
+  const dict: Record<string, string> = {
+    'Struktural': 'Structural',
+    'STRUKTURAL': 'STRUCTURAL',
+    'Pendukung': 'Supporting',
+    'PENDUKUNG': 'SUPPORTING',
+    'Dekoratif': 'Decorative',
+    'DEKORATIF': 'DECORATIVE',
+    'Roofing & Walling': 'Roofing & Walling',
+    'ROOFING & WALLING': 'ROOFING & WALLING',
+    'Atap': 'Roofing',
+    'Genteng': 'Roof Tiles',
+    'Aksesoris': 'Accessories',
+    'Baut': 'Fasteners',
+    'Insulasi': 'Insulation',
+    'Talang': 'Gutters',
+    'Baja Berat': 'Heavy Steel',
+    'Rangka Atap': 'Roof Truss',
+    'Rangka Plafon': 'Ceiling Framing',
+    'Rangka Partisi': 'Partition Framing',
+    'Struktural Decking': 'Structural Decking'
+  }
+  return dict[text] || text
+}
 </script>
 
 <template>
@@ -62,12 +89,12 @@ const resolvedBg = computed(() => props.bgImage || DEFAULT_BG)
           </NuxtLink>
           <span class="mx-1.5 sm:mx-2 text-white/60">/</span>
           <NuxtLink :to="parentCategoryUrl || '/produk-dekoratif'" class="hover:text-white/80 transition-colors">
-            {{ parentCategory }}
+            {{ formatCategoryText(parentCategory) }}
           </NuxtLink>
           <template v-if="subCategory">
             <span class="mx-1.5 sm:mx-2 text-white/60">/</span>
             <NuxtLink :to="subCategoryUrl || '#'" class="hover:text-white/80 transition-colors">
-              {{ subCategory }}
+              {{ formatCategoryText(subCategory) }}
             </NuxtLink>
           </template>
           <span class="mx-1.5 sm:mx-2 text-white/60">/</span>

@@ -13,19 +13,20 @@ definePageMeta({
 const { locale } = useI18n()
 const { getCategoryById } = useSubStrukturalProducts()
 const cat = computed(() => getCategoryById('rangka-plafon')!)
+const siteTitle = computed(() => locale.value === 'en' ? 'Kencana Lightweight Steel Expert' : 'Kencana Ahlinya Baja Ringan')
 
 useHead({
-  title: () => `${cat.value?.title || 'Rangka Plafon'} - Kencana Ahlinya Baja Ringan`,
+  title: () => `${cat.value?.title || 'Rangka Plafon'} - ${siteTitle.value}`,
 })
 
 useSeoMeta({
-  title: () => `${cat.value?.title || 'Rangka Plafon'} - Kencana Ahlinya Baja Ringan`,
+  title: () => `${cat.value?.title || 'Rangka Plafon'} - ${siteTitle.value}`,
   description: () => cat.value?.description || '',
-  ogTitle: () => `${cat.value?.title || 'Rangka Plafon'} - Kencana Ahlinya Baja Ringan`,
+  ogTitle: () => `${cat.value?.title || 'Rangka Plafon'} - ${siteTitle.value}`,
   ogDescription: () => cat.value?.description || '',
   ogImage: '/assets/struktural/card-clean-hollow.png',
   ogType: 'article',
-  ogSiteName: 'Kencana Ahlinya Baja Ringan',
+  ogSiteName: () => siteTitle.value,
   ogLocale: () => locale.value === 'en' ? 'en_US' : 'id_ID',
   twitterCard: 'summary_large_image'
 })

@@ -1,10 +1,11 @@
 <script setup lang="ts">
-import { ref, computed,onMounted, unref } from 'vue'
+import { ref, computed, onMounted, onUnmounted, unref, watch } from 'vue'
 import { ArrowLeft, ArrowRight, Calendar, ArrowUpDown } from 'lucide-vue-next'
 import { useI18n } from '~/composables/useI18n'
 import { useHeroScroll } from '~/composables/useHeroScroll'
 
-const { t } = useI18n()
+const { t, locale } = useI18n()
+const isEn = computed(() => locale.value === 'en')
 useHeroScroll('#articles-content')
 
 definePageMeta({
@@ -13,7 +14,7 @@ definePageMeta({
 const { articles } = await useArticles()
 
 useHead({
-  title: computed(() => `${t('articles.title', {}, 'Berita')} - Kencana Ahlinya Baja Ringan`),
+  title: computed(() => `${t('articles.title', {}, 'Berita')} - ${isEn.value ? 'Kencana Lightweight Steel Expert' : 'Kencana Ahlinya Baja Ringan'}`),
   meta: [
     { name: 'description', content: computed(() => t('articles.subtitle', {}, 'Temukan berita terbaru dari kami. Artikel edukatif, tips konstruksi, dan kabar terkini dari PT Kencana Maju Bersama.')) }
   ],
@@ -33,6 +34,12 @@ const sortField = ref<'date' | 'name'>('date')
 const sortOrder = ref<'desc' | 'asc'>('desc')
 const currentPage = ref(1)
 const perPage = 12 // 3 baris x 4 kolom = 12 artikel per halaman
+
+// Reset category & page when locale changes
+watch(locale, () => {
+  activeCategory.value = 'all'
+  currentPage.value = 1
+})
 
 const filteredArticles = computed(() => {
   let list = [...(unref(articles) || [])] as any[]
@@ -243,7 +250,7 @@ onUnmounted(() => {
   <div ref="heroFan" class="hero-fan absolute inset-0 bg-neutral-900">
     <img
       src="/assets/img/berita.jpg"
-      alt="Berita PT Kencana Maju Bersama"
+      :alt="isEn ? 'PT Kencana Maju Bersama News' : 'Berita PT Kencana Maju Bersama'"
       class="absolute inset-0 w-full h-full object-cover object-center pointer-events-none select-none"
       loading="eager"
     />
@@ -279,7 +286,7 @@ onUnmounted(() => {
     <!-- ========== BREADCRUMB ========== -->
     <div id="articles-content" class="max-w-[1300px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-16 pt-6 sm:pt-8 pb-2">
       <div class="flex items-center gap-1.5 text-xs sm:text-sm text-gray-500 flex-wrap">
-        <NuxtLink to="/" class="hover:text-[#E3000F] transition-colors font-medium">{{ t('nav.home', {}, 'Home Page') }}</NuxtLink>
+        <NuxtLink to="/" class="hover:text-[#E3000F] transition-colors font-medium">{{ t('breadcrumb.home', {}, 'Home') }}</NuxtLink>
         <span class="text-gray-400">/</span>
         <span class="text-gray-900 font-semibold">{{ t('articles.title', {}, 'Berita') }}</span>
       </div>
@@ -382,7 +389,7 @@ onUnmounted(() => {
               :to="`/berita/${article.slug}`"
               class="text-[11px] sm:text-xs font-semibold text-[#E3000F] hover:underline mt-1 inline-block py-1"
             >
-              {{ t('common.read_more', {}, 'Selengkapnya') }}
+              {{ t('articles.read_more', {}, 'Selengkapnya') }}
             </NuxtLink>
           </div>
         </article>
@@ -402,8 +409,8 @@ onUnmounted(() => {
           type="button"
           @click="goToPage(currentPage - 1)"
           class="text-slate-400 hover:text-slate-700 transition-colors p-1.5 -m-1"
-          aria-label="Halaman sebelumnya"
-          title="Halaman sebelumnya"
+          :aria-label="isEn ? 'Previous page' : 'Halaman sebelumnya'"
+          :title="isEn ? 'Previous page' : 'Halaman sebelumnya'"
         >
           <ArrowLeft class="w-4 h-4 sm:w-5 sm:h-5" />
         </button>
@@ -435,8 +442,8 @@ onUnmounted(() => {
           type="button"
           @click="goToPage(currentPage + 1)"
           class="text-slate-400 hover:text-slate-700 transition-colors p-1.5 -m-1 ml-1"
-          aria-label="Halaman berikutnya"
-          title="Halaman berikutnya"
+          :aria-label="isEn ? 'Next page' : 'Halaman berikutnya'"
+          :title="isEn ? 'Next page' : 'Halaman berikutnya'"
         >
           <ArrowRight class="w-4 h-4 sm:w-5 sm:h-5" />
         </button>
@@ -446,7 +453,7 @@ onUnmounted(() => {
     <section class="w-full bg-[#C90000] overflow-hidden leading-none block">
       <img
         src="/assets/img/prefoot.png"
-        alt="Membangun Negeri Bersama KENCANA"
+        :alt="isEn ? 'Building the Nation with KENCANA' : 'Membangun Negeri Bersama KENCANA'"
         class="w-full h-auto object-cover block"
         loading="lazy"
       />

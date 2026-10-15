@@ -36,19 +36,34 @@ const {
   closeTechnicalDrawing
 } = useKr12Product()
 
+const { locale } = useI18n()
+
 useHead({
-  title: 'Detail Produk Roofing & Walling / KR 12930 - Kencana Ahlinya Baja Ringan',
+  title: computed(() => locale.value === 'en'
+    ? `Product Detail ${productData.title} - Kencana Lightweight Steel Expert`
+    : `Detail Produk ${productData.title} - Kencana Ahlinya Baja Ringan`
+  ),
   meta: [
     {
       name: 'description',
-      content:
-        'Produk / Roofing & Walling / Atap / KR 12930. Atap baja ringan 12 gelombang ekstra lebar 930 mm untuk efisiensi pemasangan dan kapasitas aliran air optimal dari KENCANA.'
+      content: computed(() => locale.value === 'en'
+        ? `${productData.title} official product specification, modern aesthetics, and structural advantages by KENCANA Indonesia.`
+        : `${productData.introDescription || (productData.title + ' solusi baja ringan berkualitas berstandar SNI dari KENCANA.')}`
+      )
     },
-    { property: 'og:title', content: 'Detail Produk KR 12930 - Kencana Ahlinya Baja Ringan' },
+    {
+      property: 'og:title',
+      content: computed(() => locale.value === 'en'
+        ? `Product Detail ${productData.title} - Kencana Lightweight Steel Expert`
+        : `Detail Produk ${productData.title} - Kencana Ahlinya Baja Ringan`
+      )
+    },
     {
       property: 'og:description',
-      content:
-        'Profil 12 gelombang lebar efektif 930 mm dengan sistem alur pengaman overlapping anti kebocoran dari KENCANA.'
+      content: computed(() => locale.value === 'en'
+        ? `${productData.title} official product specification and structural advantages by KENCANA Indonesia.`
+        : (productData.introDescription || '')
+      )
     },
     { property: 'og:image', content: '/assets/roofing-walling/atap/kr12.png' },
     { property: 'og:type', content: 'product' },

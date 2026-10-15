@@ -46,25 +46,25 @@ const isPostsActive = computed(() => {
 
 const roleBadgeColor = computed(() => {
   switch (authStore.role) {
-    case 'super_admin': return 'bg-purple-50 text-purple-700 border-purple-200'
-    case 'admin': return 'bg-blue-50 text-blue-700 border-blue-200'
-    case 'content_writer': return 'bg-emerald-50 text-emerald-700 border-emerald-200'
-    case 'hr': return 'bg-amber-50 text-amber-700 border-amber-200'
-    default: return 'bg-slate-100 text-slate-700 border-slate-200'
+    case 'super_admin': return 'bg-purple-50 dark:bg-purple-950/40 text-purple-700 dark:text-purple-300 border-purple-200 dark:border-purple-800/60'
+    case 'admin': return 'bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300 border-blue-200 dark:border-blue-800/60'
+    case 'content_writer': return 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800/60'
+    case 'hr': return 'bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300 border-amber-200 dark:border-amber-800/60'
+    default: return 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700'
   }
 })
 </script>
 
 <template>
   <aside
-    class="w-64 bg-white text-slate-700 select-none fixed top-16 bottom-0 left-0 z-40 transition-transform duration-200 ease-in-out border-r border-slate-200/80 flex flex-col justify-between shadow-[2px_0_8px_rgba(0,0,0,0.02)]"
+    class="w-64 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 select-none fixed top-16 bottom-0 left-0 z-40 transition-transform duration-200 ease-in-out border-r border-slate-200/80 dark:border-slate-800 flex flex-col justify-between shadow-[2px_0_8px_rgba(0,0,0,0.02)] dark:shadow-none"
     :class="isOpen ? 'translate-x-0' : '-translate-x-full md:translate-x-0'"
   >
     <!-- Navigation List -->
     <nav class="p-3 overflow-y-auto flex-1 space-y-4">
       <!-- Section: Utama -->
       <div>
-        <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400 px-3 mb-1">
+        <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 px-3 mb-1">
           Menu Utama
         </p>
         <ul class="space-y-1">
@@ -75,12 +75,12 @@ const roleBadgeColor = computed(() => {
               @click="emit('close')"
               class="flex items-center space-x-2.5 px-3 py-2 rounded-xl text-xs font-medium transition-all group relative"
               :class="route.path === '/dashboard' 
-                ? 'bg-red-50 text-[#E30613] font-semibold' 
-                : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'"
+                ? 'bg-red-50 dark:bg-red-950/40 text-[#E30613] dark:text-red-400 font-semibold' 
+                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800/70'"
             >
               <LayoutDashboard 
                 class="w-4 h-4 transition-colors" 
-                :class="route.path === '/dashboard' ? 'text-[#E30613]' : 'text-slate-400 group-hover:text-slate-600'" 
+                :class="route.path === '/dashboard' ? 'text-[#E30613] dark:text-red-400' : 'text-slate-400 dark:text-slate-500 group-hover:text-slate-600 dark:group-hover:text-slate-300'" 
               />
               <span>Dashboard</span>
               <span
@@ -94,7 +94,7 @@ const roleBadgeColor = computed(() => {
 
       <!-- Section: Konten & Katalog -->
       <div v-if="authStore.hasPermission('articles.view') || authStore.hasPermission('products.view') || authStore.hasPermission('media.view')">
-        <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400 px-3 mb-1">
+        <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 px-3 mb-1">
           Konten &amp; Katalog
         </p>
         <ul class="space-y-1">
@@ -104,35 +104,35 @@ const roleBadgeColor = computed(() => {
               @click="postsSubmenuOpen = !postsSubmenuOpen"
               class="flex items-center justify-between px-3 py-2 rounded-xl text-xs font-medium transition-all cursor-pointer group"
               :class="isPostsActive 
-                ? 'bg-red-50/60 text-[#E30613] font-semibold' 
-                : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'"
+                ? 'bg-red-50/60 dark:bg-red-950/30 text-[#E30613] dark:text-red-400 font-semibold' 
+                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800/70'"
             >
               <div class="flex items-center space-x-2.5">
                 <Pin 
                   class="w-4 h-4 rotate-45 transition-colors" 
-                  :class="isPostsActive ? 'text-[#E30613]' : 'text-slate-400 group-hover:text-slate-600'"
+                  :class="isPostsActive ? 'text-[#E30613] dark:text-red-400' : 'text-slate-400 dark:text-slate-500 group-hover:text-slate-600 dark:group-hover:text-slate-300'"
                 />
                 <span>Artikel Edukasi</span>
               </div>
               <div class="flex items-center space-x-1.5">
-                <span class="bg-slate-100 group-hover:bg-slate-200 text-[10px] px-1.5 py-0.5 rounded-full text-slate-600 font-semibold transition-colors">
+                <span class="bg-slate-100 dark:bg-slate-800 group-hover:bg-slate-200 dark:group-hover:bg-slate-700 text-[10px] px-1.5 py-0.5 rounded-full text-slate-600 dark:text-slate-300 font-semibold transition-colors">
                   {{ postStore.posts.length }}
                 </span>
-                <ChevronDown v-if="postsSubmenuOpen" class="w-3.5 h-3.5 text-slate-400" />
-                <ChevronRight v-else class="w-3.5 h-3.5 text-slate-400" />
+                <ChevronDown v-if="postsSubmenuOpen" class="w-3.5 h-3.5 text-slate-400 dark:text-slate-500" />
+                <ChevronRight v-else class="w-3.5 h-3.5 text-slate-400 dark:text-slate-500" />
               </div>
             </div>
 
             <!-- Submenu -->
-            <ul v-show="postsSubmenuOpen" class="border-l-2 border-red-100 ml-4 pl-2 space-y-0.5 mt-1">
+            <ul v-show="postsSubmenuOpen" class="border-l-2 border-red-100 dark:border-red-950/60 ml-4 pl-2 space-y-0.5 mt-1">
               <li>
                 <router-link
                   to="/posts"
                   @click="emit('close')"
                   class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors"
                   :class="route.path === '/posts' 
-                    ? 'text-[#E30613] font-semibold bg-red-50/80' 
-                    : 'text-slate-500 hover:text-slate-900 hover:bg-slate-50'"
+                    ? 'text-[#E30613] dark:text-red-400 font-semibold bg-red-50/80 dark:bg-red-950/40' 
+                    : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800/70'"
                 >
                   Semua Artikel
                 </router-link>
@@ -143,8 +143,8 @@ const roleBadgeColor = computed(() => {
                   @click="emit('close')"
                   class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors"
                   :class="route.path === '/posts/new' 
-                    ? 'text-[#E30613] font-semibold bg-red-50/80' 
-                    : 'text-slate-500 hover:text-slate-900 hover:bg-slate-50'"
+                    ? 'text-[#E30613] dark:text-red-400 font-semibold bg-red-50/80 dark:bg-red-950/40' 
+                    : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800/70'"
                 >
                   + Tulis Artikel Baru
                 </router-link>
@@ -155,8 +155,8 @@ const roleBadgeColor = computed(() => {
                   @click="emit('close')"
                   class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors"
                   :class="(route.path === '/categories' || route.path === '/posts/categories') 
-                    ? 'text-[#E30613] font-semibold bg-red-50/80' 
-                    : 'text-slate-500 hover:text-slate-900 hover:bg-slate-50'"
+                    ? 'text-[#E30613] dark:text-red-400 font-semibold bg-red-50/80 dark:bg-red-950/40' 
+                    : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800/70'"
                 >
                   Kategori
                 </router-link>
@@ -167,8 +167,8 @@ const roleBadgeColor = computed(() => {
                   @click="emit('close')"
                   class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors"
                   :class="(route.path === '/tags' || route.path === '/posts/tags') 
-                    ? 'text-[#E30613] font-semibold bg-red-50/80' 
-                    : 'text-slate-500 hover:text-slate-900 hover:bg-slate-50'"
+                    ? 'text-[#E30613] dark:text-red-400 font-semibold bg-red-50/80 dark:bg-red-950/40' 
+                    : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800/70'"
                 >
                   Tag
                 </router-link>
@@ -181,31 +181,31 @@ const roleBadgeColor = computed(() => {
             <div
               class="flex items-center justify-between px-3 py-2 rounded-xl text-xs font-medium transition-all cursor-pointer group"
               :class="route.path.startsWith('/products') 
-                ? 'bg-red-50/60 text-[#E30613] font-semibold' 
-                : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'"
+                ? 'bg-red-50/60 dark:bg-red-950/30 text-[#E30613] dark:text-red-400 font-semibold' 
+                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800/70'"
               @click="productsOpen = !productsOpen"
             >
               <div class="flex items-center space-x-2.5">
                 <Package 
                   class="w-4 h-4 transition-colors" 
-                  :class="route.path.startsWith('/products') ? 'text-[#E30613]' : 'text-slate-400 group-hover:text-slate-600'"
+                  :class="route.path.startsWith('/products') ? 'text-[#E30613] dark:text-red-400' : 'text-slate-400 dark:text-slate-500 group-hover:text-slate-600 dark:group-hover:text-slate-300'"
                 />
                 <span>Produk SNI</span>
               </div>
-              <ChevronDown v-if="productsOpen" class="w-3.5 h-3.5 text-slate-400" />
-              <ChevronRight v-else class="w-3.5 h-3.5 text-slate-400" />
+              <ChevronDown v-if="productsOpen" class="w-3.5 h-3.5 text-slate-400 dark:text-slate-500" />
+              <ChevronRight v-else class="w-3.5 h-3.5 text-slate-400 dark:text-slate-500" />
             </div>
 
             <!-- Submenu -->
-            <ul v-show="productsOpen" class="border-l-2 border-red-100 ml-4 pl-2 space-y-0.5 mt-1">
+            <ul v-show="productsOpen" class="border-l-2 border-red-100 dark:border-red-950/60 ml-4 pl-2 space-y-0.5 mt-1">
               <li>
                 <router-link
                   to="/products"
                   @click="emit('close')"
                   class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors"
                   :class="route.path === '/products' 
-                    ? 'text-[#E30613] font-semibold bg-red-50/80' 
-                    : 'text-slate-500 hover:text-slate-900 hover:bg-slate-50'"
+                    ? 'text-[#E30613] dark:text-red-400 font-semibold bg-red-50/80 dark:bg-red-950/40' 
+                    : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800/70'"
                 >
                   Semua Produk
                 </router-link>
@@ -216,8 +216,8 @@ const roleBadgeColor = computed(() => {
                   @click="emit('close')"
                   class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors"
                   :class="route.path === '/products/categories' 
-                    ? 'text-[#E30613] font-semibold bg-red-50/80' 
-                    : 'text-slate-500 hover:text-slate-900 hover:bg-slate-50'"
+                    ? 'text-[#E30613] dark:text-red-400 font-semibold bg-red-50/80 dark:bg-red-950/40' 
+                    : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800/70'"
                 >
                   Kategori Produk
                 </router-link>
@@ -232,12 +232,12 @@ const roleBadgeColor = computed(() => {
               @click="emit('close')"
               class="flex items-center space-x-2.5 px-3 py-2 rounded-xl text-xs font-medium transition-all group relative"
               :class="route.path === '/media' 
-                ? 'bg-red-50 text-[#E30613] font-semibold' 
-                : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'"
+                ? 'bg-red-50 dark:bg-red-950/40 text-[#E30613] dark:text-red-400 font-semibold' 
+                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800/70'"
             >
               <ImageIcon 
                 class="w-4 h-4 transition-colors" 
-                :class="route.path === '/media' ? 'text-[#E30613]' : 'text-slate-400 group-hover:text-slate-600'"
+                :class="route.path === '/media' ? 'text-[#E30613] dark:text-red-400' : 'text-slate-400 dark:text-slate-500 group-hover:text-slate-600 dark:group-hover:text-slate-300'"
               />
               <span>Pustaka Media</span>
               <span
@@ -251,7 +251,7 @@ const roleBadgeColor = computed(() => {
 
       <!-- Section: Operasional -->
       <div v-if="authStore.hasPermission('careers.view') || authStore.hasRole(['super_admin', 'admin'])">
-        <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400 px-3 mb-1">
+        <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 px-3 mb-1">
           Operasional
         </p>
         <ul class="space-y-1">
@@ -262,12 +262,12 @@ const roleBadgeColor = computed(() => {
               @click="emit('close')"
               class="flex items-center space-x-2.5 px-3 py-2 rounded-xl text-xs font-medium transition-all group relative"
               :class="route.path === '/careers' 
-                ? 'bg-red-50 text-[#E30613] font-semibold' 
-                : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'"
+                ? 'bg-red-50 dark:bg-red-950/40 text-[#E30613] dark:text-red-400 font-semibold' 
+                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800/70'"
             >
               <Briefcase 
                 class="w-4 h-4 transition-colors" 
-                :class="route.path === '/careers' ? 'text-[#E30613]' : 'text-slate-400 group-hover:text-slate-600'"
+                :class="route.path === '/careers' ? 'text-[#E30613] dark:text-red-400' : 'text-slate-400 dark:text-slate-500 group-hover:text-slate-600 dark:group-hover:text-slate-300'"
               />
               <span>Lowongan Karir</span>
               <span
@@ -284,12 +284,12 @@ const roleBadgeColor = computed(() => {
               @click="emit('close')"
               class="flex items-center space-x-2.5 px-3 py-2 rounded-xl text-xs font-medium transition-all group relative"
               :class="route.path === '/branches' 
-                ? 'bg-red-50 text-[#E30613] font-semibold' 
-                : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'"
+                ? 'bg-red-50 dark:bg-red-950/40 text-[#E30613] dark:text-red-400 font-semibold' 
+                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800/70'"
             >
               <MapPin 
                 class="w-4 h-4 transition-colors" 
-                :class="route.path === '/branches' ? 'text-[#E30613]' : 'text-slate-400 group-hover:text-slate-600'"
+                :class="route.path === '/branches' ? 'text-[#E30613] dark:text-red-400' : 'text-slate-400 dark:text-slate-500 group-hover:text-slate-600 dark:group-hover:text-slate-300'"
               />
               <span>Cabang &amp; Depo</span>
               <span
@@ -306,12 +306,12 @@ const roleBadgeColor = computed(() => {
               @click="emit('close')"
               class="flex items-center space-x-2.5 px-3 py-2 rounded-xl text-xs font-medium transition-all group relative"
               :class="route.path === '/estimations' 
-                ? 'bg-red-50 text-[#E30613] font-semibold' 
-                : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'"
+                ? 'bg-red-50 dark:bg-red-950/40 text-[#E30613] dark:text-red-400 font-semibold' 
+                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800/70'"
             >
               <Calculator 
                 class="w-4 h-4 transition-colors" 
-                :class="route.path === '/estimations' ? 'text-[#E30613]' : 'text-slate-400 group-hover:text-slate-600'"
+                :class="route.path === '/estimations' ? 'text-[#E30613] dark:text-red-400' : 'text-slate-400 dark:text-slate-500 group-hover:text-slate-600 dark:group-hover:text-slate-300'"
               />
               <span>Estimasi &amp; Leads</span>
               <span
@@ -325,7 +325,7 @@ const roleBadgeColor = computed(() => {
 
       <!-- Section: Optimasi & Sistem -->
       <div>
-        <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400 px-3 mb-1">
+        <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 px-3 mb-1">
           Optimasi &amp; Sistem
         </p>
         <ul class="space-y-1">
@@ -336,12 +336,12 @@ const roleBadgeColor = computed(() => {
               @click="emit('close')"
               class="flex items-center space-x-2.5 px-3 py-2 rounded-xl text-xs font-medium transition-all group relative"
               :class="route.path === '/seo-audit' 
-                ? 'bg-red-50 text-[#E30613] font-semibold' 
-                : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'"
+                ? 'bg-red-50 dark:bg-red-950/40 text-[#E30613] dark:text-red-400 font-semibold' 
+                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800/70'"
             >
               <BarChart2 
                 class="w-4 h-4 transition-colors" 
-                :class="route.path === '/seo-audit' ? 'text-[#E30613]' : 'text-slate-400 group-hover:text-slate-600'"
+                :class="route.path === '/seo-audit' ? 'text-[#E30613] dark:text-red-400' : 'text-slate-400 dark:text-slate-500 group-hover:text-slate-600 dark:group-hover:text-slate-300'"
               />
               <span>Kencana SEO</span>
               <span
@@ -358,12 +358,12 @@ const roleBadgeColor = computed(() => {
               @click="emit('close')"
               class="flex items-center space-x-2.5 px-3 py-2 rounded-xl text-xs font-medium transition-all group relative"
               :class="route.path === '/users' 
-                ? 'bg-red-50 text-[#E30613] font-semibold' 
-                : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'"
+                ? 'bg-red-50 dark:bg-red-950/40 text-[#E30613] dark:text-red-400 font-semibold' 
+                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800/70'"
             >
               <Users 
                 class="w-4 h-4 transition-colors" 
-                :class="route.path === '/users' ? 'text-[#E30613]' : 'text-slate-400 group-hover:text-slate-600'"
+                :class="route.path === '/users' ? 'text-[#E30613] dark:text-red-400' : 'text-slate-400 dark:text-slate-500 group-hover:text-slate-600 dark:group-hover:text-slate-300'"
               />
               <span>Pengguna &amp; Role</span>
               <span
@@ -380,12 +380,12 @@ const roleBadgeColor = computed(() => {
               @click="emit('close')"
               class="flex items-center space-x-2.5 px-3 py-2 rounded-xl text-xs font-medium transition-all group relative"
               :class="route.path === '/settings' 
-                ? 'bg-red-50 text-[#E30613] font-semibold' 
-                : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'"
+                ? 'bg-red-50 dark:bg-red-950/40 text-[#E30613] dark:text-red-400 font-semibold' 
+                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800/70'"
             >
               <SettingsIcon 
                 class="w-4 h-4 transition-colors" 
-                :class="route.path === '/settings' ? 'text-[#E30613]' : 'text-slate-400 group-hover:text-slate-600'"
+                :class="route.path === '/settings' ? 'text-[#E30613] dark:text-red-400' : 'text-slate-400 dark:text-slate-500 group-hover:text-slate-600 dark:group-hover:text-slate-300'"
               />
               <span>Pengaturan</span>
               <span
@@ -399,16 +399,16 @@ const roleBadgeColor = computed(() => {
     </nav>
 
     <!-- Sidebar Footer / Role Information -->
-    <div class="p-3 m-3 bg-slate-50 rounded-2xl border border-slate-100 text-xs">
+    <div class="p-3 m-3 bg-slate-50 dark:bg-slate-800/60 rounded-2xl border border-slate-100 dark:border-slate-800 text-xs">
       <div class="flex items-center justify-between mb-1">
-        <span class="text-[10px] text-slate-400 uppercase tracking-wider font-bold">Role Aktif</span>
+        <span class="text-[10px] text-slate-400 dark:text-slate-500 uppercase tracking-wider font-bold">Role Aktif</span>
         <span class="text-[10px] font-bold px-2 py-0.5 rounded-full border shadow-2xs" :class="roleBadgeColor">
           {{ authStore.user?.role_label || authStore.role || 'Super Admin' }}
         </span>
       </div>
-      <div class="text-[10.5px] text-slate-500 flex items-center space-x-1.5 mt-1.5">
+      <div class="text-[10.5px] text-slate-500 dark:text-slate-400 flex items-center space-x-1.5 mt-1.5">
         <span class="inline-block w-2 h-2 rounded-full bg-emerald-500"></span>
-        <span class="font-medium text-slate-600">Sistem RBAC Aktif</span>
+        <span class="font-medium text-slate-600 dark:text-slate-300">Sistem RBAC Aktif</span>
       </div>
     </div>
   </aside>

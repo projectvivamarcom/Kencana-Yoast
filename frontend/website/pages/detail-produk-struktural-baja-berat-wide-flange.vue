@@ -38,19 +38,34 @@ const {
 
 const isTableStickyActive = ref(false)
 
+const { locale } = useI18n()
+
 useHead({
-  title: 'Detail Produk Besi Wide Flange (WF) - Kencana Ahlinya Baja Ringan',
+  title: computed(() => locale.value === 'en'
+    ? `Product Detail ${productData.title} - Kencana Lightweight Steel Expert`
+    : `Detail Produk ${productData.title} - Kencana Ahlinya Baja Ringan`
+  ),
   meta: [
     {
       name: 'description',
-      content:
-        'Produk / Struktural / Rangka Baja Berat / Besi Wide Flange (WF). Fungsi utamanya meliputi penggunaan sebagai balok penopang horizontal atau kolom vertikal pada bangunan dan jembatan.'
+      content: computed(() => locale.value === 'en'
+        ? `${productData.title} official product specification, modern aesthetics, and structural advantages by KENCANA Indonesia.`
+        : `${productData.introDescription || (productData.title + ' solusi baja ringan berkualitas berstandar SNI dari KENCANA.')}`
+      )
     },
-    { property: 'og:title', content: 'Detail Produk Besi Wide Flange (WF) - Kencana Ahlinya Baja Ringan' },
+    {
+      property: 'og:title',
+      content: computed(() => locale.value === 'en'
+        ? `Product Detail ${productData.title} - Kencana Lightweight Steel Expert`
+        : `Detail Produk ${productData.title} - Kencana Ahlinya Baja Ringan`
+      )
+    },
     {
       property: 'og:description',
-      content:
-        'Besi Wide Flange (WF) KENCANA berstandar SNI untuk struktur kolom utama, balok lantai, dan rangka portal bentang panjang konstruksi industri dan komersial.'
+      content: computed(() => locale.value === 'en'
+        ? `${productData.title} official product specification and structural advantages by KENCANA Indonesia.`
+        : (productData.introDescription || '')
+      )
     },
     { property: 'og:image', content: '/assets/struktural/besi-wide-flange-hero.webp' },
     { property: 'og:type', content: 'product' },

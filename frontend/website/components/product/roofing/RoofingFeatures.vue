@@ -1,5 +1,10 @@
 <script setup lang="ts">
+import { computed } from 'vue'
 import { getFeatureIconUrl } from '~/composables/useProductFeatureIcon'
+import { useI18n } from '~/composables/useI18n'
+
+const { locale } = useI18n()
+const isEn = computed(() => locale.value === 'en')
 
 export interface RoofingFeatureItem {
   id: string
@@ -16,10 +21,26 @@ const props = withDefaults(
     features: RoofingFeatureItem[]
   }>(),
   {
-    title: 'Fitur & Keunggulan',
-    subtitle: 'Keunggulan material dan rancangan struktural KENCANA yang memberikan perlindungan maksimal serta efisiensi konstruksi bangunan Anda.'
+    title: '',
+    subtitle: ''
   }
 )
+
+const resolvedTitle = computed(() => {
+  if (props.title && props.title !== 'Fitur & Keunggulan' && props.title !== 'Fitur &amp; Keunggulan') {
+    return props.title
+  }
+  return isEn.value ? 'Features & Advantages' : 'Fitur & Keunggulan'
+})
+
+const resolvedSubtitle = computed(() => {
+  if (props.subtitle && !props.subtitle.includes('Keunggulan material dan rancangan struktural')) {
+    return props.subtitle
+  }
+  return isEn.value
+    ? 'KENCANA material advantages and structural design providing maximum protection and construction efficiency.'
+    : 'Keunggulan material dan rancangan struktural KENCANA yang memberikan perlindungan maksimal serta efisiensi konstruksi bangunan Anda.'
+})
 </script>
 
 <template>
@@ -28,10 +49,10 @@ const props = withDefaults(
       <!-- Section Header: Centered Dark Bold Typography matching screenshot -->
       <div class="text-center">
         <h2 class="text-xl sm:text-2xl lg:text-[26px] font-bold text-slate-800 tracking-tight">
-          {{ title }}
+          {{ resolvedTitle }}
         </h2>
-        <p v-if="subtitle" class="text-xs sm:text-sm text-slate-500 mt-1 max-w-xl mx-auto leading-relaxed">
-          {{ subtitle }}
+        <p v-if="resolvedSubtitle" class="text-xs sm:text-sm text-slate-500 mt-1 max-w-xl mx-auto leading-relaxed">
+          {{ resolvedSubtitle }}
         </p>
       </div>
 
@@ -66,4 +87,3 @@ const props = withDefaults(
     </div>
   </section>
 </template>
-

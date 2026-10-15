@@ -1,7 +1,8 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { ref, computed } from 'vue'
 import { ArrowRight, Ruler, Layers, ShieldCheck, Maximize2 } from 'lucide-vue-next'
 import { usePipaGalvanisProduct, type PipaVariant } from '~/composables/usePipaGalvanisProduct'
+import { useI18n } from '~/composables/useI18n'
 import ProductHeroBanner from '~/components/product/ProductHeroBanner.vue'
 import RoofingTechnicalBanner from '~/components/product/roofing/RoofingTechnicalBanner.vue'
 import ProductStickyNav from '~/components/product/ProductStickyNav.vue'
@@ -12,6 +13,9 @@ import RoofingAccessories from '~/components/product/roofing/RoofingAccessories.
 import StrukturalRelatedProducts from '~/components/product/struktural/StrukturalRelatedProducts.vue'
 import RoofingInstallation from '~/components/product/roofing/RoofingInstallation.vue'
 import TechnicalDrawingModal from '~/components/product/TechnicalDrawingModal.vue'
+
+const { t, locale } = useI18n()
+const isEn = computed(() => locale.value === 'en')
 
 const {
   productData,
@@ -32,12 +36,12 @@ const {
 } = usePipaGalvanisProduct()
 
 useHead({
-  title: seoData.title,
+  title: computed(() => seoData.value.title),
   meta: [
-    { name: 'description', content: seoData.description },
-    { property: 'og:title', content: seoData.title },
-    { property: 'og:description', content: seoData.description },
-    { property: 'og:image', content: seoData.ogImage },
+    { name: 'description', content: computed(() => seoData.value.description) },
+    { property: 'og:title', content: computed(() => seoData.value.title) },
+    { property: 'og:description', content: computed(() => seoData.value.description) },
+    { property: 'og:image', content: seoData.value.ogImage },
     { property: 'og:type', content: 'product' },
     { property: 'og:site_name', content: 'Kencana Ahlinya Baja Ringan' }
   ],
@@ -53,14 +57,14 @@ const selectedDrawingImage = ref('/assets/struktural/Group-48096809-2.png')
 const selectedDrawingTitle = ref('Gambar Teknis Pipa Hollow Galvanis KENCANA')
 
 const openDefaultTechnicalDrawing = () => {
-  selectedDrawingImage.value = productData.technicalDrawingImage || '/assets/struktural/Group-48096809-2.png'
-  selectedDrawingTitle.value = 'Gambar Teknis Pipa Hollow Galvanis KENCANA'
+  selectedDrawingImage.value = productData.value.technicalDrawingImage || '/assets/struktural/Group-48096809-2.png'
+  selectedDrawingTitle.value = isEn.value ? 'KENCANA Galvanized Hollow Pipe Technical Drawing' : 'Gambar Teknis Pipa Hollow Galvanis KENCANA'
   isTechnicalDrawingOpen.value = true
 }
 
 const showVariantDrawing = (v: PipaVariant) => {
   selectedDrawingImage.value = v.drawingImage
-  selectedDrawingTitle.value = `Gambar Teknis ${v.name} KENCANA`
+  selectedDrawingTitle.value = isEn.value ? `KENCANA ${v.name} Technical Drawing` : `Gambar Teknis ${v.name} KENCANA`
   isTechnicalDrawingOpen.value = true
 }
 </script>
@@ -106,7 +110,6 @@ const showVariantDrawing = (v: PipaVariant) => {
       </div>
     </section>
 
-
     <!-- 2c. Variant Cards Section (Matches Gambar 1 & Gambar 3 Layout with Technical Drawing Detail) -->
     <section class="w-full bg-[#F6F7F9] py-10 sm:py-14 lg:py-16 overflow-hidden">
       <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-12">
@@ -129,7 +132,7 @@ const showVariantDrawing = (v: PipaVariant) => {
               />
             </div>
 
-            <!-- Floating Label & Detail Pill Button (Clean Corporate typography) -->
+            <!-- Floating Label & Detail Pill Button -->
             <div
               class="relative z-10 p-3.5 sm:p-5 lg:p-6 flex flex-col pointer-events-auto select-none"
               :class="[
@@ -144,7 +147,7 @@ const showVariantDrawing = (v: PipaVariant) => {
                 :class="v.labelPosition === 'bottom-left' || v.labelPosition === 'top-left' ? 'items-start text-left' : 'items-end text-right'"
               >
                 <span class="text-[11px] sm:text-xs lg:text-sm font-medium text-slate-500 transition-colors">
-                  Pipa Galvanis
+                  {{ isEn ? 'Galvanized Pipe' : 'Pipa Galvanis' }}
                 </span>
                 <span class="text-sm sm:text-base lg:text-xl font-bold text-slate-900 tracking-tight leading-tight">
                   {{ v.dimension.replace(/\s+/g, '').replace('mm', '') }}
@@ -154,9 +157,9 @@ const showVariantDrawing = (v: PipaVariant) => {
                 type="button"
                 @click.stop="showVariantDrawing(v)"
                 class="px-3.5 sm:px-4 py-0.5 sm:py-1 rounded-full bg-[#D1D5DB] group-hover:bg-[#E31E24] text-white text-[10px] sm:text-xs font-semibold tracking-wide shadow-2xs hover:shadow-xs transition-colors duration-300 flex items-center gap-1 cursor-pointer active:scale-95"
-                :title="`Klik untuk melihat gambar teknis ${v.name}`"
+                :title="isEn ? `Click to view technical drawing for ${v.name}` : `Klik untuk melihat gambar teknis ${v.name}`"
               >
-                <span>Detail</span>
+                <span>{{ isEn ? 'Details' : 'Detail' }}</span>
               </button>
             </div>
           </div>
@@ -194,11 +197,11 @@ const showVariantDrawing = (v: PipaVariant) => {
           :clean-typography="true"
         />
 
-        <!-- Fitur & Keunggulan: 8 feature cards with modern Lucide icons -->
+        <!-- Fitur & Keunggulan: 5 feature cards with modern Lucide icons -->
         <RoofingFeatures
           :features="features"
-          title="Fitur &amp; Keunggulan"
-          subtitle="Pipa Hollow Galvanis KENCANA diproduksi dengan presisi tinggi dan lapisan zinc Z12 untuk ketahanan korosi optimal dan estetika struktur modern."
+          :title="isEn ? 'Features & Advantages' : 'Fitur & Keunggulan'"
+          :subtitle="isEn ? 'KENCANA Galvanized Hollow Pipe is produced with high precision and Z12 zinc coating for optimal corrosion resistance and modern structural aesthetics.' : 'Pipa Hollow Galvanis KENCANA diproduksi dengan presisi tinggi dan lapisan zinc Z12 untuk ketahanan korosi optimal dan estetika struktur modern.'"
         />
       </div>
     </main>
@@ -207,7 +210,7 @@ const showVariantDrawing = (v: PipaVariant) => {
     <section class="w-full bg-[#C90000] overflow-hidden leading-none block">
       <img
         src="/assets/img/prefoot.png"
-        alt="Membangun Negeri Bersama KENCANA"
+        :alt="isEn ? 'Building the Nation Together with KENCANA' : 'Membangun Negeri Bersama KENCANA'"
         class="w-full h-auto object-cover block"
         loading="lazy"
       />

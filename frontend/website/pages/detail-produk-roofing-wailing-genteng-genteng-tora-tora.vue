@@ -36,19 +36,34 @@ const {
   closeTechnicalDrawing
 } = useGentengToraToraProduct()
 
+const { locale } = useI18n()
+
 useHead({
-  title: 'Detail Produk Roofing & Walling / Genteng Tora - Tora - Kencana Ahlinya Baja Ringan',
+  title: computed(() => locale.value === 'en'
+    ? `Product Detail ${productData.title} - Kencana Lightweight Steel Expert`
+    : `Detail Produk ${productData.title} - Kencana Ahlinya Baja Ringan`
+  ),
   meta: [
     {
       name: 'description',
-      content:
-        'Produk / Roofing & Walling / Genteng / Genteng Tora - Tora. Genteng metal inovatif profil cekungan ekstra besar 25 mm daya alir air maksimal dari KENCANA.'
+      content: computed(() => locale.value === 'en'
+        ? `${productData.title} official product specification, modern aesthetics, and structural advantages by KENCANA Indonesia.`
+        : `${productData.introDescription || (productData.title + ' solusi baja ringan berkualitas berstandar SNI dari KENCANA.')}`
+      )
     },
-    { property: 'og:title', content: 'Detail Produk Genteng Tora - Tora - Kencana Ahlinya Baja Ringan' },
+    {
+      property: 'og:title',
+      content: computed(() => locale.value === 'en'
+        ? `Product Detail ${productData.title} - Kencana Lightweight Steel Expert`
+        : `Detail Produk ${productData.title} - Kencana Ahlinya Baja Ringan`
+      )
+    },
     {
       property: 'og:description',
-      content:
-        'Genteng metal cekungan ekstra dalam 25 mm dengan kuncian interlocking tahan angin badai dari KENCANA.'
+      content: computed(() => locale.value === 'en'
+        ? `${productData.title} official product specification and structural advantages by KENCANA Indonesia.`
+        : (productData.introDescription || '')
+      )
     },
     { property: 'og:image', content: '/assets/roofing-walling/genteng/genteng-toratora.png' },
     { property: 'og:type', content: 'product' },

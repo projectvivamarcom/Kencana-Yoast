@@ -1,10 +1,14 @@
-import { watch } from 'vue'
+import { watch, computed } from 'vue'
 import type { Article } from '~/types'
 import wpArticles from '../server/data/wordpress_articles.json'
+import articlesEn from '~/locales/articles_en.json'
+import { useI18n } from '~/composables/useI18n'
 
 export const useArticles = async () => {
   const config = useRuntimeConfig()
   const apiBase = config.public?.apiBase || ''
+  const { locale } = useI18n()
+  const isEn = computed(() => locale.value === 'en')
 
   const stripHtml = (html: string) => {
     if (!html) return ''
@@ -25,38 +29,96 @@ export const useArticles = async () => {
     return ''
   }
 
-  const mapArticle = (a: any): Article & { seo?: any; rawDate?: string } => ({
-    id: a.id,
-    slug: a.slug,
-    title: (a.title || '').replace(/KENCANA®|Kencana®/gi, 'KENCANA'),
-    category: a.category || 'Berita',
-    excerpt: getExcerpt(a).replace(/KENCANA®|Kencana®/gi, 'KENCANA'),
-    content: a.content || '',
-    author: a.author || 'Redaksi Kencana',
-    date: a.date_published || a.date || (a.published_at ? new Date(a.published_at).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' }) : '20 September 2026'),
-    rawDate: a.published_at || a.date || a.created_at || '',
-    readTime: a.read_time || a.readTime || '3 menit',
-    image: a.image || a.og_image || '',
-    seo: a.seo || {
-      title: a.seo_title || a.title,
-      description: a.meta_description || a.excerpt,
-      focus_keyword: a.focus_keyword,
-      robots_index: a.robots_index || 'index',
-      robots_follow: a.robots_follow || 'follow',
-      schema_article_type: a.schema_article_type || 'Article',
-      schema_page_type: a.schema_page_type || 'WebPage',
-      og_title: a.og_title || a.title,
-      og_description: a.og_description || a.excerpt,
-      og_image: a.og_image || a.image || '',
-      twitter_title: a.twitter_title || a.title,
-      twitter_description: a.twitter_description || a.excerpt,
-      twitter_image: a.twitter_image || a.image || '',
+  const formatArticleDate = (rawDate: string | undefined, dateStr: string | undefined, enMode: boolean) => {
+    if (rawDate) {
+      const d = new Date(rawDate)
+      if (!isNaN(d.getTime())) {
+        return d.toLocaleDateString(enMode ? 'en-US' : 'id-ID', { day: 'numeric', month: 'long', year: 'numeric' })
+      }
     }
-  })
+    if (!enMode || !dateStr) return dateStr || '20 September 2026'
+    const months: Record<string, string> = {
+      'Januari': 'January', 'Februari': 'February', 'Maret': 'March',
+      'April': 'April', 'Mei': 'May', 'Juni': 'June',
+      'Juli': 'July', 'Agustus': 'August', 'September': 'September',
+      'Oktober': 'October', 'November': 'November', 'Desember': 'December'
+    }
+    let res = dateStr
+    for (const [idM, enM] of Object.entries(months)) {
+      res = res.replace(idM, enM)
+    }
+    return res
+  }
 
-  // Global shared state across SSR and client navigation
-  const fallbackList = (wpArticles as any[]).map(mapArticle)
-  const articlesState = useState<(Article & { seo?: any })[]>('kencana-articles-state', () => [...fallbackList])
+  const formatCategory = (cat: string | undefined, enMode: boolean) => {
+    if (!cat) return enMode ? 'News' : 'Berita'
+    if (!enMode) return cat.replace(/&amp;/g, '&')
+    const map: Record<string, string> = {
+      'Berita': 'News',
+      'Event & Arsitektur': 'Events & Architecture',
+      'Architecture': 'Architecture',
+      'Branding': 'Branding',
+      'Company': 'Company',
+      'Events': 'Events',
+      'Industry': 'Industry',
+      'News': 'News',
+      'Other': 'Other',
+      'Product': 'Product',
+      'Produk': 'Product',
+      'Testimoni': 'Testimonials',
+      'Tips': 'Tips',
+      'Tips & Tricks': 'Tips & Tricks',
+      'Tips &amp; Tricks': 'Tips & Tricks',
+      'Uncategorized': 'General',
+      'Edukasi': 'Education',
+      'CSR': 'CSR'
+    }
+    return map[cat] || cat.replace(/&amp;/g, '&')
+  }
+
+  const mapArticle = (a: any, enMode: boolean = false): Article & { seo?: any; rawDate?: string } => {
+    const en = (articlesEn as Record<string, any>)[a.slug]
+    const title = enMode && en?.title ? en.title : (a.title || '').replace(/KENCANA®|Kencana®/gi, 'KENCANA')
+    const excerpt = enMode && en?.excerpt ? en.excerpt : getExcerpt(a).replace(/KENCANA®|Kencana®/gi, 'KENCANA')
+    const category = formatCategory(enMode && en?.category ? en.category : a.category, enMode)
+    const author = enMode ? 'Kencana Editorial Team' : (a.author || 'Redaksi Kencana')
+    const readTime = enMode
+      ? (a.read_time || a.readTime || '3 menit').replace(/menit/gi, 'min read')
+      : (a.read_time || a.readTime || '3 menit')
+    const date = formatArticleDate(a.published_at || a.raw_date || a.date, a.date_published || a.date, enMode)
+
+    return {
+      id: a.id,
+      slug: a.slug,
+      title,
+      category,
+      excerpt,
+      content: a.content || '',
+      author,
+      date,
+      rawDate: a.published_at || a.date || a.created_at || '',
+      readTime,
+      image: a.image || a.og_image || '',
+      seo: a.seo || {
+        title: enMode ? `${title} | KENCANA Indonesia` : (a.seo_title || title),
+        description: a.meta_description || excerpt,
+        focus_keyword: a.focus_keyword,
+        robots_index: a.robots_index || 'index',
+        robots_follow: a.robots_follow || 'follow',
+        schema_article_type: a.schema_article_type || 'Article',
+        schema_page_type: a.schema_page_type || 'WebPage',
+        og_title: a.og_title || title,
+        og_description: a.og_description || excerpt,
+        og_image: a.og_image || a.image || '',
+        twitter_title: a.twitter_title || title,
+        twitter_description: a.twitter_description || excerpt,
+        twitter_image: a.twitter_image || a.image || '',
+      }
+    }
+  }
+
+  // Global shared raw state across SSR and client navigation
+  const rawArticlesState = useState<any[]>('kencana-raw-articles-state', () => [...(wpArticles as any[])])
 
   // Fetch dynamically from Laravel public articles API with SSR wait
   const { data: apiData } = await useAsyncData('kencana-public-articles', async () => {
@@ -65,34 +127,41 @@ export const useArticles = async () => {
         timeout: 4000
       })
       if (res?.data && Array.isArray(res.data) && res.data.length > 0) {
-        return res.data.map(mapArticle)
+        return res.data
       }
     } catch {
       // Backend offline during SSR or dev: fallback safely
     }
-    return fallbackList
+    return wpArticles as any[]
   }, {
-    default: () => fallbackList
+    default: () => wpArticles as any[]
   })
 
-  // Keep articlesState in sync reactively
+  // Keep rawArticlesState in sync reactively
   if (apiData.value && apiData.value.length > 0) {
-    articlesState.value = [...apiData.value]
+    rawArticlesState.value = [...apiData.value]
   }
 
   watch(apiData, (newVal) => {
     if (newVal && newVal.length > 0) {
-      articlesState.value = [...newVal]
+      rawArticlesState.value = [...newVal]
     }
   })
 
+  const localizedArticles = computed<(Article & { seo?: any; rawDate?: string })[]>(() => {
+    const list = rawArticlesState.value?.length ? rawArticlesState.value : (wpArticles as any[])
+    const enMode = isEn.value
+    return list.map(a => mapArticle(a, enMode))
+  })
+
   const getArticleBySlug = (slug: string) => {
-    const list = articlesState.value?.length ? articlesState.value : fallbackList
-    return list.find(a => a.slug === slug)
+    const list = rawArticlesState.value?.length ? rawArticlesState.value : (wpArticles as any[])
+    const found = list.find(a => a.slug === slug)
+    return found ? mapArticle(found, isEn.value) : undefined
   }
 
   return {
-    articles: articlesState,
+    articles: localizedArticles,
     getArticleBySlug
   }
 }

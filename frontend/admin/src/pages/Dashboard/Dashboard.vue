@@ -42,15 +42,15 @@ const {
 <template>
   <div class="space-y-6">
     <!-- Page Header with Live Refresh Button -->
-    <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-slate-200/80 gap-3">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-slate-200/80 dark:border-slate-800 gap-3">
       <div>
-        <div class="flex items-center space-x-2 text-xs text-slate-400 mb-1">
+        <div class="flex items-center space-x-2 text-xs text-slate-400 dark:text-slate-500 mb-1">
           <span>Kencana</span>
           <span>/</span>
-          <span class="text-slate-600 font-medium">Dashboard Overview</span>
+          <span class="text-slate-600 dark:text-slate-300 font-medium">Dashboard Overview</span>
         </div>
-        <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Dashboard Admin</h1>
-        <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
+        <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">Dashboard Admin</h1>
+        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">
           Pusat kendali operasional, katalog produk SNI, artikel edukasi, karir, dan estimasi Kencana.
         </p>
       </div>
@@ -61,7 +61,7 @@ const {
         <button
           @click="loadStats"
           :disabled="isLoadingStats"
-          class="inline-flex items-center space-x-1.5 px-3 py-1.5 bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 text-xs font-semibold rounded-xl shadow-2xs transition-all disabled:opacity-50 cursor-pointer"
+          class="inline-flex items-center space-x-1.5 px-3 py-1.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-semibold rounded-xl shadow-2xs transition-all disabled:opacity-50 cursor-pointer"
           title="Sinkronisasi data database terbaru"
         >
           <RefreshCw class="w-3.5 h-3.5" :class="{ 'animate-spin text-[#E30613]': isLoadingStats }" />
@@ -71,10 +71,10 @@ const {
         <!-- Role Badge -->
         <div 
           class="flex items-center space-x-1.5 px-3 py-1.5 rounded-full text-xs font-semibold border shadow-2xs"
-          :class="authStore.role === 'super_admin' ? 'bg-purple-50 text-purple-700 border-purple-200' :
-                  authStore.role === 'admin' ? 'bg-blue-50 text-blue-700 border-blue-200' :
-                  authStore.role === 'content_writer' ? 'bg-emerald-50 text-emerald-700 border-emerald-200' :
-                  'bg-amber-50 text-amber-700 border-amber-200'"
+          :class="authStore.role === 'super_admin' ? 'bg-purple-50 dark:bg-purple-950/40 text-purple-700 dark:text-purple-300 border-purple-200 dark:border-purple-800/60' :
+                  authStore.role === 'admin' ? 'bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300 border-blue-200 dark:border-blue-800/60' :
+                  authStore.role === 'content_writer' ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800/60' :
+                  'bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300 border-amber-200 dark:border-amber-800/60'"
         >
           <Shield class="w-3.5 h-3.5" />
           <span>{{ authStore.user?.role_label || authStore.role }}</span>
@@ -93,18 +93,18 @@ const {
     />
 
     <!-- Quick Workflow Action Buttons -->
-    <div class="bg-white border border-slate-200/80 rounded-2xl p-4 shadow-xs">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4 shadow-xs">
       <div class="flex items-center justify-between mb-3 text-xs">
-        <span class="font-bold text-slate-800">Pintasan Aksi Cepat (Quick Actions)</span>
-        <span class="text-slate-400 text-[11px]">Akses langsung modul kerja</span>
+        <span class="font-bold text-slate-800 dark:text-slate-100">Pintasan Aksi Cepat (Quick Actions)</span>
+        <span class="text-slate-400 dark:text-slate-500 text-[11px]">Akses langsung modul kerja</span>
       </div>
       <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-2.5">
         <router-link
           v-if="authStore.hasPermission('articles.create')"
           to="/posts/new"
-          class="flex items-center space-x-2 p-2.5 rounded-xl border border-slate-200 hover:border-red-300 hover:bg-red-50/50 text-slate-700 hover:text-[#E30613] transition-all text-xs font-semibold group"
+          class="flex items-center space-x-2 p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-red-300 dark:hover:border-red-900/60 hover:bg-red-50/50 dark:hover:bg-red-950/30 text-slate-700 dark:text-slate-200 hover:text-[#E30613] dark:hover:text-red-400 transition-all text-xs font-semibold group"
         >
-          <div class="w-6 h-6 rounded-lg bg-red-100/60 text-[#E30613] flex items-center justify-center shrink-0">
+          <div class="w-6 h-6 rounded-lg bg-red-100/60 dark:bg-red-950/50 text-[#E30613] dark:text-red-400 flex items-center justify-center shrink-0">
             <Plus class="w-3.5 h-3.5" />
           </div>
           <span class="truncate">Tulis Artikel</span>
@@ -113,9 +113,9 @@ const {
         <router-link
           v-if="authStore.hasPermission('products.create') || authStore.hasPermission('products.view')"
           to="/products"
-          class="flex items-center space-x-2 p-2.5 rounded-xl border border-slate-200 hover:border-blue-300 hover:bg-blue-50/50 text-slate-700 hover:text-blue-600 transition-all text-xs font-semibold group"
+          class="flex items-center space-x-2 p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-blue-300 dark:hover:border-blue-900/60 hover:bg-blue-50/50 dark:hover:bg-blue-950/30 text-slate-700 dark:text-slate-200 hover:text-blue-600 dark:hover:text-blue-400 transition-all text-xs font-semibold group"
         >
-          <div class="w-6 h-6 rounded-lg bg-blue-100/60 text-blue-600 flex items-center justify-center shrink-0">
+          <div class="w-6 h-6 rounded-lg bg-blue-100/60 dark:bg-blue-950/50 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0">
             <Package class="w-3.5 h-3.5" />
           </div>
           <span class="truncate">Katalog Produk</span>
@@ -124,9 +124,9 @@ const {
         <router-link
           v-if="authStore.hasPermission('careers.view')"
           to="/careers"
-          class="flex items-center space-x-2 p-2.5 rounded-xl border border-slate-200 hover:border-amber-300 hover:bg-amber-50/50 text-slate-700 hover:text-amber-600 transition-all text-xs font-semibold group"
+          class="flex items-center space-x-2 p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-amber-300 dark:hover:border-amber-900/60 hover:bg-amber-50/50 dark:hover:bg-amber-950/30 text-slate-700 dark:text-slate-200 hover:text-amber-600 dark:hover:text-amber-400 transition-all text-xs font-semibold group"
         >
-          <div class="w-6 h-6 rounded-lg bg-amber-100/60 text-amber-600 flex items-center justify-center shrink-0">
+          <div class="w-6 h-6 rounded-lg bg-amber-100/60 dark:bg-amber-950/50 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
             <Briefcase class="w-3.5 h-3.5" />
           </div>
           <span class="truncate">Kelola Karir</span>
@@ -135,9 +135,9 @@ const {
         <router-link
           v-if="authStore.hasRole(['super_admin', 'admin'])"
           to="/estimations"
-          class="flex items-center space-x-2 p-2.5 rounded-xl border border-slate-200 hover:border-cyan-300 hover:bg-cyan-50/50 text-slate-700 hover:text-cyan-600 transition-all text-xs font-semibold group"
+          class="flex items-center space-x-2 p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-cyan-300 dark:hover:border-cyan-900/60 hover:bg-cyan-50/50 dark:hover:bg-cyan-950/30 text-slate-700 dark:text-slate-200 hover:text-cyan-600 dark:hover:text-cyan-400 transition-all text-xs font-semibold group"
         >
-          <div class="w-6 h-6 rounded-lg bg-cyan-100/60 text-cyan-600 flex items-center justify-center shrink-0">
+          <div class="w-6 h-6 rounded-lg bg-cyan-100/60 dark:bg-cyan-950/50 text-cyan-600 dark:text-cyan-400 flex items-center justify-center shrink-0">
             <Calculator class="w-3.5 h-3.5" />
           </div>
           <span class="truncate">Estimasi &amp; Leads</span>
@@ -146,9 +146,9 @@ const {
         <router-link
           v-if="authStore.hasRole(['super_admin', 'admin']) || authStore.hasPermission('settings.view')"
           to="/users"
-          class="flex items-center space-x-2 p-2.5 rounded-xl border border-slate-200 hover:border-purple-300 hover:bg-purple-50/50 text-slate-700 hover:text-purple-600 transition-all text-xs font-semibold group"
+          class="flex items-center space-x-2 p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-purple-300 dark:hover:border-purple-900/60 hover:bg-purple-50/50 dark:hover:bg-purple-950/30 text-slate-700 dark:text-slate-200 hover:text-purple-600 dark:hover:text-purple-400 transition-all text-xs font-semibold group"
         >
-          <div class="w-6 h-6 rounded-lg bg-purple-100/60 text-purple-600 flex items-center justify-center shrink-0">
+          <div class="w-6 h-6 rounded-lg bg-purple-100/60 dark:bg-purple-950/50 text-purple-600 dark:text-purple-400 flex items-center justify-center shrink-0">
             <Users class="w-3.5 h-3.5" />
           </div>
           <span class="truncate">Pengguna &amp; Role</span>
@@ -157,9 +157,9 @@ const {
         <router-link
           v-if="authStore.hasPermission('seo.analyze')"
           to="/seo-audit"
-          class="flex items-center space-x-2 p-2.5 rounded-xl border border-slate-200 hover:border-emerald-300 hover:bg-emerald-50/50 text-slate-700 hover:text-emerald-600 transition-all text-xs font-semibold group"
+          class="flex items-center space-x-2 p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-emerald-300 dark:hover:border-emerald-900/60 hover:bg-emerald-50/50 dark:hover:bg-emerald-950/30 text-slate-700 dark:text-slate-200 hover:text-emerald-600 dark:hover:text-emerald-400 transition-all text-xs font-semibold group"
         >
-          <div class="w-6 h-6 rounded-lg bg-emerald-100/60 text-emerald-600 flex items-center justify-center shrink-0">
+          <div class="w-6 h-6 rounded-lg bg-emerald-100/60 dark:bg-emerald-950/50 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
             <BarChart2 class="w-3.5 h-3.5" />
           </div>
           <span class="truncate">Audit SEO</span>

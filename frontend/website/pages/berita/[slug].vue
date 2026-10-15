@@ -14,29 +14,163 @@ definePageMeta({
 const route = useRoute()
 const { getArticleBySlug, articles } = await useArticles()
 
-// Default fallback data jika artikel tertentu tidak ditemukan di data statis
-const defaultArchifest = {
-  id: 0,
-  slug: 'archifest-2023',
-  title: 'Archifest 2023 - Ciputra World Surabaya, Indonesia',
-  category: 'Event & Arsitektur',
-  date: '15 Mei 2023',
-  author: 'Tim Rekayasa Desain PT Kencana Maju Bersama',
-  excerpt: 'Ciputra World Surabaya, Indonesia — Eksplorasi material baja ringan KENCANA dalam karya inovasi arsitektur masa depan.',
-  image: 'https://lh3.googleusercontent.com/aida/AEtjO1Vq72oAZwhvAuwk7KHVx_UaeOBDSIz_659zsGOWURtZaO6hJhmu2sUQcVkuXcXQmC8v5t2c55pMVSzRyz_StVUFx4Ixnj7DZKjBB9LR3Zn9Mf9v1JdmPZ3DrxrXseMCHE_5tgk9OJ2m_xKKjQhO2Ey9lxz2CBReJcaWSUhyhlg5QA4U4eHkqzXIn7BpzQ0uAh_45jpEWDt79ykn-Fbua7yf-lOvqKribKIwKHe3_S4SoN1jEUteNQ2wlZxl',
-  content: `Partisipasi PT Kencana Maju Bersama dalam ajang bergengsi Archifest 2023 yang diselenggarakan di Ciputra World Surabaya menjadi momentum penting dalam memperlihatkan fleksibilitas serta kekuatan profil baja ringan untuk aplikasi arsitektural kontemporer. Melalui pameran karya instalasi ini, KENCANA menghadirkan pembuktian bahwa baja ringan tidak hanya berfungsi sebagai elemen struktural atap tersembunyi, melainkan mampu diolah menjadi fasad, partisi modular, serta elemen estetika arsitektur berdaya saing tinggi.
-
-Dalam gelaran Archifest tahun ini, para arsitek ternama, akademisi, dan praktisi konstruksi berkumpul untuk mendiskusikan paradigma material masa depan yang ramah lingkungan, efisien dalam pemasangan, dan memiliki durabilitas prima. Profil baja lapis aluminium seng (AZ) berstandar SNI produksi Kencana berhasil menarik antusiasme ratusan pengunjung yang tertarik pada konsep modularitas bangunan cepat bangun serta presisi sambungan mekanisnya.
-
-Keterangan tentang proyek yang ditampilkan mencakup eksplorasi kisi-kisi louvre baja ringan, plafon akustik struktural, serta purlin berkekuatan tarik tinggi yang dirancang adaptif terhadap bentang lebar. Pameran ini sekaligus mengedukasi publik mengenai pentingnya memilih baja ringan bergaransi resmi yang tahan terhadap iklim tropis Indonesia, kelembaban tinggi, dan risiko korosi.
-
-Keberhasilan penyelenggaraan Archifest di Surabaya ini menegaskan komitmen berkelanjutan KENCANA untuk terus berkolaborasi bersama asosiasi arsitek (IAI), perguruan tinggi teknik terkemuka, dan para pengembang properti guna menciptakan standar hunian yang lebih aman, kokoh, dan berestetika modern.`
+// Bilingual data untuk artikel featured (CSR, Arch.ID, Surabaya Vaganza, IMPACT+, dan Archifest 2023)
+const featuredArticles: Record<string, { id: { title: string; category: string; date: string; author: string; excerpt: string; image: string; content: string }; en: { title: string; category: string; date: string; author: string; excerpt: string; image: string; content: string } }> = {
+  'kencana-peduli-ypac-surabaya': {
+    id: {
+      title: 'Kencana Peduli YPAC Surabaya: Aksi Nyata Berbagi untuk Sesama',
+      category: 'CSR',
+      date: '24 Februari 2026',
+      author: 'Tim CSR PT Kencana Maju Bersama',
+      excerpt: 'Sebagai wujud kepedulian sosial kemasyarakatan, PT Kencana Maju Bersama menyalurkan bantuan sosial dan dukungan fasilitas bagi anak-anak di YPAC Surabaya.',
+      image: '/assets/img/csr-2026.jpg',
+      content: `<p>Sebagai wujud kepedulian sosial kemasyarakatan yang berkelanjutan, PT Kencana Maju Bersama menggelar aksi sosial bertajuk "Kencana Peduli" bersama Yayasan Pembinaan Anak Cacat (YPAC) Surabaya. Program ini merupakan komitmen nyata perusahaan dalam mendukung pemberdayaan dan kesejahteraan anak-anak berkebutuhan khusus agar dapat terus berkarya dan memiliki sarana fasilitas yang memadai.</p><p>Dalam kegiatan ini, manajemen dan tim relawan KENCANA menyerahkan bantuan renovasi sarana fisik bangunan menggunakan profil baja ringan ramah lingkungan, serta perlengkapan edukasi dan terapi. Kehadiran tim KENCANA disambut hangat oleh segenap pengurus yayasan, dewan guru, dan para siswa YPAC Surabaya.</p><p>"Kami meyakini bahwa kemajuan industri konstruksi nasional harus selalu berjalan beriringan dengan kontribusi positif bagi masyarakat. Dukungan bagi YPAC Surabaya ini adalah langkah nyata kami untuk menghadirkan ruang tumbuh yang lebih aman, nyaman, dan ramah bagi anak-anak berprestasi," ungkap perwakilan manajemen PT Kencana Maju Bersama.</p><p>KENCANA terus berkomitmen menjalankan berbagai pilar program CSR di bidang pendidikan, sosial, dan kepedulian lingkungan di berbagai pelosok Indonesia sebagai perwujudan visi Membangun Negeri Bersama KENCANA.</p>`
+    },
+    en: {
+      title: 'Kencana Cares for YPAC Surabaya: Tangible Action of Compassion and Community Support',
+      category: 'CSR',
+      date: 'February 24, 2026',
+      author: 'PT Kencana Maju Bersama CSR Team',
+      excerpt: 'Demonstrating sustainable corporate social responsibility, PT Kencana Maju Bersama distributed essential social aid and facility support to empower children at YPAC Surabaya.',
+      image: '/assets/img/csr-2026.jpg',
+      content: `<p>Demonstrating sustainable corporate social responsibility, PT Kencana Maju Bersama held a dedicated community outreach titled "Kencana Cares" alongside the Foundation for Children with Disabilities (YPAC) Surabaya. This initiative reflects the company's firm commitment to bolstering the empowerment and daily well-being of children with special needs so they can realize their full potential with high-quality facilities.</p><p>During this initiative, KENCANA management and volunteers delivered facility renovation assistance utilizing certified eco-friendly lightweight steel profiles, along with developmental educational kits and therapy equipment. The KENCANA delegation was warmly received by the foundation board, teachers, and bright students of YPAC Surabaya.</p><p>"We firmly believe that advancements across the construction industry must go hand in hand with uplifting our surrounding communities. Our support for YPAC Surabaya represents a tangible step toward creating safer, more resilient, and welcoming educational spaces for talented youth," stated a representative of PT Kencana Maju Bersama management.</p><p>KENCANA remains steadfast in executing its corporate social responsibility pillars spanning education, community empowerment, and environmental sustainability throughout Indonesia as part of its vision of Building the Nation with KENCANA.</p>`
+    }
+  },
+  'kencana-arch-id-inovasi-konstruksi': {
+    id: {
+      title: 'Kencana di Arch:ID: Eksplorasi Inovasi Rangka Baja Ringan Masa Depan',
+      category: 'Event & Arsitektur',
+      date: '16 Maret 2026',
+      author: 'Tim Rekayasa Desain Kencana',
+      excerpt: 'KENCANA hadir dalam pameran arsitektur bergengsi Arch:ID di ICE BSD City, menampilkan instalasi struktur baja ringan presisi tinggi.',
+      image: '/assets/img/section2.jpg',
+      content: `<p>PT Kencana Maju Bersama kembali berpartisipasi dalam pameran arsitektur bergengsi terbesar di Indonesia, Arch:ID, yang berlangsung di Indonesia Convention Exhibition (ICE) BSD City. Dalam perhelatan arsitektur ini, KENCANA memamerkan serangkaian inovasi profil baja lapis seng aluminium berstandar SNI dan bergaransi resmi yang dikembangkan khusus untuk menjawab tantangan desain bangunan modern.</p><p>Stan instalasi KENCANA menyajikan sinergi harmonis antara efisiensi struktural dan nilai estetika arsitektur. Ratusan arsitek profesional, konsultan konstruksi, dan akademisi berkunjung untuk menyaksikan secara langsung performa rangka atap truss, reng asimetris presisi tinggi, profil kisi-kisi fasad arsitektural, hingga bondek lantai cepat bangun.</p><p>"Sinergi erat dengan para arsitek menjadi kunci penting dalam mewujudkan bangunan ramah lingkungan yang aman dari risiko gempa, tahan rayap, dan berdurabilitas tinggi. KENCANA bangga dapat menyajikan produk berstandar SNI dan sertifikasi TKDN yang teruji untuk proyek-proyek prestisius di seluruh Indonesia," jelas perwakilan rekayasa teknis KENCANA.</p>`
+    },
+    en: {
+      title: 'Kencana at Arch:ID: Showcasing Future Lightweight Steel Structural Innovations',
+      category: 'Events & Architecture',
+      date: 'March 16, 2026',
+      author: 'Kencana Design Engineering Team',
+      excerpt: 'KENCANA showcased high-precision lightweight steel structural innovations at the prestigious Arch:ID architecture exhibition at ICE BSD City.',
+      image: '/assets/img/section2.jpg',
+      content: `<p>PT Kencana Maju Bersama proudly took part in Indonesia's premier architecture festival, Arch:ID, hosted at the Indonesia Convention Exhibition (ICE) BSD City. In this architectural showcase, KENCANA presented an array of SNI-certified, officially warrantied aluminum-zinc coated steel profiles engineered specifically to solve contemporary design challenges.</p><p>The KENCANA exhibit seamlessly harmonized structural efficiency with aesthetic sophistication. Hundreds of practicing architects, consulting engineers, and academics visited to observe first-hand the capabilities of truss roof frameworks, high-precision asymmetric battens, modern facade louvers, and rapid-curing floor decking solutions.</p><p>"Close collaboration with the architectural community is essential to creating sustainable buildings that resist seismic activity, remain termite-proof, and offer exceptional longevity. KENCANA is proud to supply certified SNI and TKDN materials that power landmark projects nationwide," remarked a representative of the KENCANA engineering department.</p>`
+    }
+  },
+  'kencana-surabaya-vaganza': {
+    id: {
+      title: 'Semarak Surabaya Vaganza: Partisipasi Kencana Memeriahkan HUT Kota Surabaya',
+      category: 'Event & Arsitektur',
+      date: '28 Mei 2025',
+      author: 'Redaksi Kencana',
+      excerpt: 'Kemeriahan pawai budaya dan parade bunga Surabaya Vaganza didukung oleh kehadiran kendaraan hias bertema karya baja ringan KENCANA.',
+      image: '/assets/img/vaganza.jpeg',
+      content: `<p>Menyemarakkan peringatan Hari Jadi Kota Surabaya (HJKS), PT Kencana Maju Bersama turut ambil bagian dalam kemeriahan parade budaya tahunan Surabaya Vaganza. Karnaval bunga dan pawai budaya yang menempuh rute jalan protokol pusat kota Surabaya ini menyedot antusiasme puluhan ribu penonton dari berbagai kalangan.</p><p>Mobil hias KENCANA mengusung kreasi arsitektural yang memanfaatkan profil kanal C, reng, dan plat baja ringan yang dibentuk menjadi ornamen instalasi bunga artistik berdaya pikat tinggi. Kehadiran instalasi ini memperlihatkan kepada masyarakat luas bahwa material baja ringan modern tidak hanya andal untuk konstruksi struktural, tetapi juga sangat fleksibel untuk karya kreatif inovatif.</p><p>Keikutsertaan ini mempertegas dedikasi PT Kencana Maju Bersama sebagai entitas industri nasional yang lahir di Jawa Timur dan senantiasa bangga bertumbuh bersama masyarakat Indonesia.</p>`
+    },
+    en: {
+      title: 'Vibrant Surabaya Vaganza: Kencana Celebrates Surabaya City Anniversary',
+      category: 'Events & Architecture',
+      date: 'May 28, 2025',
+      author: 'Kencana Editorial Team',
+      excerpt: 'The festive cultural parade and floral floats of Surabaya Vaganza were celebrated with KENCANA lightweight steel artistic float installations.',
+      image: '/assets/img/vaganza.jpeg',
+      content: `<p>Celebrating the grand anniversary of Surabaya City, PT Kencana Maju Bersama proudly joined the annual Surabaya Vaganza cultural parade. The vibrant floral procession navigating the historic boulevards of Surabaya drew enthusiastic cheers from tens of thousands of spectators and visitors.</p><p>KENCANA's festival float featured an inventive architectural installation utilizing channel C profiles, precision battens, and coated steel plates crafted into intricate floral motifs. This captivating float vividly demonstrated to the public that modern lightweight steel is not merely a dependable structural material, but an adaptable medium for expressive architectural art.</p><p>This participation underscores PT Kencana Maju Bersama's deep roots and pride as a homegrown East Java manufacturing leader devoted to building communities across the archipelago.</p>`
+    }
+  },
+  'kencana-impact-yogyakarta': {
+    id: {
+      title: 'IMPACT+ Yogyakarta: Simposium Konstruksi dan Rekayasa Baja Ringan Kencana',
+      category: 'Event & Arsitektur',
+      date: '10 November 2025',
+      author: 'Tim Teknis Kencana',
+      excerpt: 'Simposium teknis IMPACT+ Kencana di Yogyakarta menghadirkan para kontraktor, aplikator, dan konsultan konstruksi se-Jawa Bagian Tengah.',
+      image: '/assets/img/section3.jpg',
+      content: `<p>PT Kencana Maju Bersama sukses menyelenggarakan simposium teknis dan temu aplikator bertajuk IMPACT+ di Yogyakarta. Forum edukasi konstruksi ini dihadiri oleh ratusan kontraktor umum, aplikator baja ringan bersertifikasi, serta konsultan sipil se-wilayah DI Yogyakarta dan Jawa Tengah.</p><p>Rangkaian simposium berfokus pada pelatihan teknis perhitungan beban angin dan gempa, standarisasi kekuatan sambungan sekrup baja ringan, metode perakitan kuda-kuda bentang lebar, serta pengujian mutu lapisan AZ anti-karat berstandar SNI.</p><p>Melalui inisiatif berkelanjutan IMPACT+, KENCANA berkomitmen terus meningkatkan kompetensi dan profesionalisme para tukang dan aplikator di garis depan konstruksi nasional demi keselamatan jangka panjang para pemilik bangunan.</p>`
+    },
+    en: {
+      title: 'IMPACT+ Yogyakarta: Kencana Construction and Lightweight Steel Engineering Symposium',
+      category: 'Events & Architecture',
+      date: 'November 10, 2025',
+      author: 'Kencana Technical Team',
+      excerpt: 'Kencana IMPACT+ technical symposium in Yogyakarta convened contractors, applicators, and civil consultants across Central Java.',
+      image: '/assets/img/section3.jpg',
+      content: `<p>PT Kencana Maju Bersama successfully convened its signature IMPACT+ technical symposium and contractor gathering in Yogyakarta. This construction education forum was attended by hundreds of general contractors, certified lightweight steel applicators, and civil engineering consultants across DI Yogyakarta and Central Java.</p><p>The symposium sessions focused on precise wind and seismic load computation techniques, standardized screw fastener testing, wide-span roof truss prefabrication methodologies, and laboratory verification of SNI-compliant AZ anti-corrosion zinc-aluminum coatings.</p><p>Through the continuous IMPACT+ series, KENCANA remains dedicated to sharpening the technical competence and safety standards of construction craftspeople nationwide, safeguarding homeowners and commercial builders alike.</p>`
+    }
+  },
+  'archifest-2023': {
+    id: {
+      title: 'Archifest 2023 - Ciputra World Surabaya, Indonesia',
+      category: 'Event & Arsitektur',
+      date: '15 Mei 2023',
+      author: 'Tim Rekayasa Desain PT Kencana Maju Bersama',
+      excerpt: 'Ciputra World Surabaya, Indonesia — Eksplorasi material baja ringan KENCANA dalam karya inovasi arsitektur masa depan.',
+      image: 'https://lh3.googleusercontent.com/aida/AEtjO1Vq72oAZwhvAuwk7KHVx_UaeOBDSIz_659zsGOWURtZaO6hJhmu2sUQcVkuXcXQmC8v5t2c55pMVSzRyz_StVUFx4Ixnj7DZKjBB9LR3Zn9Mf9v1JdmPZ3DrxrXseMCHE_5tgk9OJ2m_xKKjQhO2Ey9lxz2CBReJcaWSUhyhlg5QA4U4eHkqzXIn7BpzQ0uAh_45jpEWDt79ykn-Fbua7yf-lOvqKribKIwKHe3_S4SoN1jEUteNQ2wlZxl',
+      content: `<p>Partisipasi PT Kencana Maju Bersama dalam ajang bergengsi Archifest 2023 yang diselenggarakan di Ciputra World Surabaya menjadi momentum penting dalam memperlihatkan fleksibilitas serta kekuatan profil baja ringan untuk aplikasi arsitektural kontemporer. Melalui pameran karya instalasi ini, KENCANA menghadirkan pembuktian bahwa baja ringan tidak hanya berfungsi sebagai elemen struktural atap tersembunyi, melainkan mampu diolah menjadi fasad, partisi modular, serta elemen estetika arsitektur berdaya saing tinggi.</p><p>Dalam gelaran Archifest tahun ini, para arsitek ternama, akademisi, dan praktisi konstruksi berkumpul untuk mendiskusikan paradigma material masa depan yang ramah lingkungan, efisien dalam pemasangan, dan memiliki durabilitas prima. Profil baja lapis aluminium seng (AZ) berstandar SNI produksi Kencana berhasil menarik antusiasme ratusan pengunjung yang tertarik pada konsep modularitas bangunan cepat bangun serta presisi sambungan mekanisnya.</p><p>Keterangan tentang proyek yang ditampilkan mencakup eksplorasi kisi-kisi louvre baja ringan, plafon akustik struktural, serta purlin berkekuatan tarik tinggi yang dirancang adaptif terhadap bentang lebar. Pameran ini sekaligus mengedukasi publik mengenai pentingnya memilih baja ringan bergaransi resmi yang tahan terhadap iklim tropis Indonesia, kelembaban tinggi, dan risiko korosi.</p><p>Keberhasilan penyelenggaraan Archifest di Surabaya ini menegaskan komitmen berkelanjutan KENCANA untuk terus berkolaborasi bersama asosiasi arsitek (IAI), perguruan tinggi teknik terkemuka, dan para pengembang properti guna menciptakan standar hunian yang lebih aman, kokoh, dan berestetika modern.</p>`
+    },
+    en: {
+      title: 'Archifest 2023 - Ciputra World Surabaya, Indonesia',
+      category: 'Events & Architecture',
+      date: 'May 15, 2023',
+      author: 'PT Kencana Maju Bersama Design Engineering Team',
+      excerpt: 'Ciputra World Surabaya, Indonesia — Exploring KENCANA lightweight steel materials in future architectural innovation.',
+      image: 'https://lh3.googleusercontent.com/aida/AEtjO1Vq72oAZwhvAuwk7KHVx_UaeOBDSIz_659zsGOWURtZaO6hJhmu2sUQcVkuXcXQmC8v5t2c55pMVSzRyz_StVUFx4Ixnj7DZKjBB9LR3Zn9Mf9v1JdmPZ3DrxrXseMCHE_5tgk9OJ2m_xKKjQhO2Ey9lxz2CBReJcaWSUhyhlg5QA4U4eHkqzXIn7BpzQ0uAh_45jpEWDt79ykn-Fbua7yf-lOvqKribKIwKHe3_S4SoN1jEUteNQ2wlZxl',
+      content: `<p>PT Kencana Maju Bersama's participation in the prestigious Archifest 2023 exhibition at Ciputra World Surabaya marked a pivotal milestone in demonstrating the structural versatility and aesthetic refinement of lightweight steel profiles in contemporary architecture. Through this pavilion installation, KENCANA demonstrated that lightweight steel transcends hidden roof trusses to become expressive exterior facades, modular acoustic ceilings, and refined architectural elements.</p><p>During this edition of Archifest, eminent architects, university professors, and construction practitioners convened to deliberate sustainable material paradigms prioritizing rapid assembly, eco-friendly recyclability, and lifelong structural durability. Kencana's SNI-certified aluminum-zinc (AZ) coated steel profiles drew broad acclaim for their modular construction speed and precise mechanical jointing.</p><p>The installation featured architectural sun louvers, modular acoustic framing, and high-tensile purlins engineered for expansive architectural spans. The showcase simultaneously educated the public on the importance of selecting genuine warrantied lightweight steel resilient to Indonesia's humid tropical climate and salt-air corrosion.</p><p>The successful showing at Archifest Surabaya highlights KENCANA's continuing partnership with the Indonesian Institute of Architects (IAI), leading engineering faculties, and real estate developers to elevate national building quality to new heights.</p>`
+    }
+  }
 }
 
-// Mengambil data artikel berdasarkan slug dari URL, fallback ke defaultArchifest
+const isFeaturedSlug = computed(() => {
+  const slug = (route.params.slug as string) || ''
+  return Boolean(featuredArticles[slug])
+})
+
+// Mengambil data artikel berdasarkan slug dari URL, fallback ke featuredArticles
 const currentArticle = computed(() => {
-  const found = getArticleBySlug(route.params.slug as string)
-  return found || defaultArchifest
+  const slug = (route.params.slug as string) || ''
+  const isEn = locale.value === 'en'
+
+  // 1. Cek apakah ada di daftar artikel featured
+  if (featuredArticles[slug]) {
+    const feat = featuredArticles[slug][isEn ? 'en' : 'id']
+    return {
+      id: 0,
+      slug,
+      ...feat,
+      readTime: isEn ? '3 min read' : '3 menit',
+      seo: {
+        title: isEn ? `${feat.title} | KENCANA Indonesia` : `${feat.title} | KENCANA Indonesia`,
+        description: feat.excerpt,
+        og_title: feat.title,
+        og_description: feat.excerpt,
+        og_image: feat.image,
+        twitter_title: feat.title,
+        twitter_description: feat.excerpt,
+        twitter_image: feat.image
+      }
+    }
+  }
+
+  // 2. Cari dari database / composable artikel dinamis
+  const found = getArticleBySlug(slug)
+  if (found) return found
+
+  // 3. Fallback ke Archifest 2023 jika tidak ditemukan sama sekali
+  const fallback = featuredArticles['archifest-2023'][isEn ? 'en' : 'id']
+  return {
+    id: 0,
+    slug: 'archifest-2023',
+    ...fallback,
+    readTime: isEn ? '3 min read' : '3 menit',
+    seo: {
+      title: isEn ? `${fallback.title} | KENCANA Indonesia` : `${fallback.title} | KENCANA Indonesia`,
+      description: fallback.excerpt,
+      og_title: fallback.title,
+      og_description: fallback.excerpt,
+      og_image: fallback.image,
+      twitter_title: fallback.title,
+      twitter_description: fallback.excerpt,
+      twitter_image: fallback.image
+    }
+  }
 })
 
 // Artikel terkait (mengambil 6 artikel dari composable atau data mockup)
@@ -51,11 +185,18 @@ const recentArticles = computed(() => {
   return (unref(articles) || []).slice(0, 7)
 })
 
-// Kategori populer
-const categories = [
-  'Architecture', 'Branding', 'Company', 'Events', 'Industry', 
-  'News', 'Other', 'Product', 'Testimoni', 'Tips', 'Tips & Tricks', 'Uncategorized'
-]
+// Kategori populer terjemahan
+const popularCategories = computed(() => [
+  { id: 'Architecture', label: 'Architecture' },
+  { id: 'Branding', label: 'Branding' },
+  { id: 'Company', label: 'Company' },
+  { id: 'Events', label: locale.value === 'en' ? 'Events' : 'Event' },
+  { id: 'Industry', label: locale.value === 'en' ? 'Industry' : 'Industri' },
+  { id: 'News', label: locale.value === 'en' ? 'News' : 'Berita' },
+  { id: 'Product', label: locale.value === 'en' ? 'Product' : 'Produk' },
+  { id: 'Testimonials', label: locale.value === 'en' ? 'Testimonials' : 'Testimoni' },
+  { id: 'Tips & Tricks', label: 'Tips & Tricks' }
+])
 
 // Produk best seller
 const bestSellers = computed(() => [
@@ -157,7 +298,12 @@ watch(() => route.params.slug, () => {
 })
 
 useHead({
-  title: computed(() => (currentArticle.value as any)?.seo?.title || `${currentArticle.value.title} | KENCANA Indonesia`),
+  title: computed(() => {
+    const art = currentArticle.value as any
+    const base = art?.title || (locale.value === 'en' ? 'News & Articles' : 'Berita & Artikel')
+    const suffix = locale.value === 'en' ? 'Kencana Lightweight Steel Expert' : 'Kencana Ahlinya Baja Ringan'
+    return `${base} - ${suffix}`
+  }),
   meta: [
     { name: 'description', content: computed(() => (currentArticle.value as any)?.seo?.description || currentArticle.value.excerpt) },
     { property: 'og:title', content: computed(() => (currentArticle.value as any)?.seo?.og_title || currentArticle.value.title) },
@@ -270,10 +416,10 @@ useHead({
     <!-- MAIN EDITORIAL CONTENT CONTAINER (2 COLUMNS) -->
     <main id="article-detail-content" class="max-w-[1440px] mx-auto px-6 lg:px-12 py-12">
       <!-- Breadcrumb -->
-      <nav class="flex items-center gap-2 text-xs sm:text-sm text-gray-500 mb-8 pb-4 border-b border-gray-200">
-        <NuxtLink to="/" class="hover:text-[#E3000F] transition">{{ t('breadcrumb.home') }}</NuxtLink>
+      <nav class="flex items-center gap-2 text-xs sm:text-sm text-gray-500 mb-8 pb-4 border-b border-gray-200 flex-wrap">
+        <NuxtLink to="/" class="hover:text-[#E3000F] transition">{{ t('breadcrumb.home', {}, 'Home') }}</NuxtLink>
         <span class="text-gray-400">/</span>
-        <NuxtLink to="/berita" class="hover:text-[#E3000F] transition">{{ t('breadcrumb.news') }}</NuxtLink>
+        <NuxtLink to="/berita" class="hover:text-[#E3000F] transition">{{ t('breadcrumb.news', {}, 'News') }}</NuxtLink>
         <span class="text-gray-400">/</span>
         <span class="text-gray-900 font-semibold line-clamp-1">{{ currentArticle.title }}</span>
       </nav>
@@ -307,6 +453,20 @@ useHead({
             {{ currentArticle.title }}
           </h2>
 
+          <!-- Executive Summary Callout for Non-Featured Articles in English -->
+          <div v-if="locale === 'en' && !isFeaturedSlug && currentArticle.excerpt" class="mb-8 p-5 sm:p-6 rounded-xl bg-gradient-to-r from-red-50/80 via-white to-amber-50/60 border-l-4 border-[#E3000F] shadow-xs">
+            <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#E3000F] mb-2">
+              <span class="w-2 h-2 rounded-full bg-[#E3000F]"></span>
+              Executive Summary
+            </div>
+            <p class="text-sm sm:text-base font-medium leading-relaxed text-slate-800">
+              {{ currentArticle.excerpt }}
+            </p>
+            <p class="mt-3 text-xs text-slate-500 italic">
+              Original full article text below is preserved in Indonesian as published.
+            </p>
+          </div>
+
           <!-- Article Body Content (WordPress Rich HTML) -->
           <div 
             class="article-content text-base sm:text-lg text-gray-700 leading-relaxed font-normal" 
@@ -321,12 +481,12 @@ useHead({
             <h3 class="text-2xl font-bold text-gray-900 mb-4 font-sans">{{ locale === 'en' ? 'Popular Categories' : 'Kategori Populer' }}</h3>
             <div class="flex flex-wrap gap-3">
               <NuxtLink 
-                v-for="cat in categories" 
-                :key="cat" 
+                v-for="cat in popularCategories" 
+                :key="cat.id" 
                 to="/berita" 
                 class="px-4 py-2 rounded border border-gray-300 bg-white hover:border-[#E3000F] hover:text-[#E3000F] transition font-medium text-sm text-gray-700 shadow-sm"
               >
-                {{ cat }}
+                {{ cat.label }}
               </NuxtLink>
             </div>
           </div>
