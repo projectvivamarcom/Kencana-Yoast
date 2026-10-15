@@ -20,7 +20,6 @@ import GreenhouseProductPage from '~/components/product/greenhouse/GreenhousePro
 import SubStrukturalPage from '~/components/sub-struktural/SubStrukturalPage.vue'
 import PipaGalvanisPage from '~/components/product/pipa-galvanis/PipaGalvanisPage.vue'
 import TalangProductPage from '~/components/product/pendukung/TalangProductPage.vue'
-import BautProductPage from '~/components/product/pendukung/BautProductPage.vue'
 import InsulasiProductPage from '~/components/product/pendukung/InsulasiProductPage.vue'
 import { useSubStrukturalProducts } from '~/composables/useSubStrukturalProducts'
 import { useI18n } from '~/composables/useI18n'
@@ -71,11 +70,6 @@ const isPipaGalvanisCat = computed(() => {
 const isTalangCat = computed(() => {
   const cat = (route.query.cat as string || '').toLowerCase()
   return cat === 'talang' || cat === 'talang-system' || cat === 'talang-air'
-})
-
-const isBautCat = computed(() => {
-  const cat = (route.query.cat as string || '').toLowerCase()
-  return cat === 'baut' || cat === 'fastener' || cat === 'fasteners' || cat === 'sds'
 })
 
 const isInsulasiCat = computed(() => {
@@ -129,7 +123,6 @@ const filteredProducts = computed(() => {
 useHead({
   title: computed(() => {
     if (isTalangCat.value) return isEn.value ? 'Supporting Product Details / Gutter System - Kencana Lightweight Steel Expert' : 'Detail Produk Pendukung / Talang - Kencana Ahlinya Baja Ringan'
-    if (isBautCat.value) return isEn.value ? 'Supporting Product Details / Fasteners & Screws - Kencana Lightweight Steel Expert' : 'Detail Produk Pendukung / Baut - Kencana Ahlinya Baja Ringan'
     if (isInsulasiCat.value) return isEn.value ? 'Supporting Product Details / Bubble Insulation - Kencana Lightweight Steel Expert' : 'Detail Produk Pendukung / Bubble Insulation - Kencana Ahlinya Baja Ringan'
     if (isPipaGalvanisCat.value) return isEn.value ? 'Structural Product Details / Galvanized Pipe - Kencana Lightweight Steel Expert' : 'Detail Produk Struktural / Pipa Galvanis - Kencana Ahlinya Baja Ringan'
     if (currentStrukturalCat.value) return `${currentStrukturalCat.value.title} - ${isEn.value ? 'Kencana Lightweight Steel Expert' : 'Kencana Ahlinya Baja Ringan'}`
@@ -144,7 +137,6 @@ useHead({
       name: 'description',
       content: computed(() => {
         if (isTalangCat.value) return isEn.value ? 'KENCANA Gutter System made of corrosion-resistant Zinium G300: comprehensive roof rainwater drainage with downpipes, elbows, supports, and hangers conforming to SNI standards.' : 'Talang System KENCANA berbahan Zinium G300 anti karat: saluran pembuangan air hujan atap lengkap dengan pipa downpipe, elbow, support, dan hanger berstandar SNI.'
-        if (isBautCat.value) return isEn.value ? 'KENCANA SDS (Self Drilling Screw) and Waferhead: premium fasteners for light steel, partition, and roofing with Ruspert anti-corrosion coating conforming to SNI.' : 'Baut SDS (Self Drilling Screw) dan Waferhead KENCANA: baut pengikat baja ringan, partisi, dan atap bermutu tinggi dengan lapisan anti karat Ruspert berstandar SNI.'
         if (isInsulasiCat.value) return isEn.value ? 'KENCANA Bubble Insulation: high-efficiency roof thermal and acoustic insulation with 97% reflectivity, fiberglass-free, reducing room temperature by 5-15°C.' : 'Bubble Insulation KENCANA: peredam panas dan suara atap berefisiensi tinggi dengan daya pantul 97%, bebas serat kaca fiberglass, menurunkan suhu ruang 5-15°C.'
         if (isPipaGalvanisCat.value) return isEn.value ? 'KENCANA Galvanized Hollow Pipe. Square and rectangular steel pipes compliant with SNI 07-2053-2006 coated with corrosion-resistant Zinc Z12 for canopy construction, minimalist fences, and decorative uses.' : 'Pipa Hollow Galvanis KENCANA. Pipa baja kotak dan persegi panjang berstandar SNI 07-2053-2006 berlapis Zinc Z12 tahan korosi untuk konstruksi kanopi, pagar minimalis, dan dekoratif.'
         if (currentStrukturalCat.value) return currentStrukturalCat.value.description
@@ -162,9 +154,6 @@ useHead({
 <template>
   <!-- Render Talang System when query cat=talang is visited -->
   <TalangProductPage v-if="isTalangCat" />
-
-  <!-- Render Baut & Fasteners when query cat=baut is visited -->
-  <BautProductPage v-else-if="isBautCat" />
 
   <!-- Render Bubble Insulation when query cat=insulasi is visited -->
   <InsulasiProductPage v-else-if="isInsulasiCat" />

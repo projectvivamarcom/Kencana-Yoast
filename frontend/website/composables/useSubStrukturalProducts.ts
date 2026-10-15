@@ -192,22 +192,6 @@ export const useSubStrukturalProducts = (categoryId?: string) => {
               ? ['Dimensions: C 100x50 | C 125x50 | C 150x50 mm', 'Thickness: 1.75 - 2.50 mm']
               : ['Dimensi: C 100x50 | C 125x50 | C 150x50 mm', 'Ketebalan: 1.75 - 2.50 mm'],
             href: '/detail-produk-struktural-baja-berat-cnp-baja-hitam'
-          },
-          {
-            id: 'wide-flange',
-            name: 'Wide Flange (WF)',
-            title: 'Wide Flange (WF)',
-            subtitle: isEn ? 'Primary Structural Beam for Multi-Story Construction' : 'Balok Struktural Utama Konstruksi Bertingkat',
-            description: isEn
-              ? 'Wide Flange (WF / I-Beam) steel profile with high flexural strength for main columns, transfer girders, and wide-span portal frames.'
-              : 'Profil baja Wide Flange (WF / I-Beam) berdaya dukung lentur tinggi untuk kolom utama, balok transfer, dan struktur portal bentang lebar.',
-            image: '/assets/struktural/card-clean-wide-flange.png',
-            alt: isEn ? 'Kencana Wide Flange' : 'Wide Flange Kencana',
-            badge: 'HEAVY DUTY',
-            specs: isEn
-              ? ['Dimensions: 150x75 to 600x300 mm', 'Thickness: t1: 4.5-12 mm | t2: 7-20 mm', 'Weight: 14.00 - 151.00 kg/m']
-              : ['Dimensi: 150x75 s/d 600x300 mm', 'Tebal: t1: 4.5-12 mm | t2: 7-20 mm', 'Berat: 14.00 - 151.00 kg/m'],
-            href: '/detail-produk-struktural-baja-berat-wide-flange'
           }
         ],
         projectBanner: {

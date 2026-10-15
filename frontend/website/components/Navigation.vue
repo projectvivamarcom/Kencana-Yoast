@@ -210,7 +210,6 @@ const produkCategories = computed(() => [
     href: '/produk-pendukung',
     items: [
       { name: t('nav.sub_gutters'), href: '/detail-produk-pendukung-talang' },
-      { name: t('nav.sub_screws'), href: '/detail-produk-pendukung-baut' },
       { name: t('nav.sub_insulation'), href: '/detail-produk-pendukung-bubble-insulation' }
     ]
   }

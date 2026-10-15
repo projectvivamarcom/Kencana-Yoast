@@ -98,15 +98,6 @@ const allRelatedProducts: RelatedProduct[] = [
     badge: 'PRESISI TINGGI'
   },
   {
-    id: 'wide-flange',
-    title: 'Besi Wide Flange (WF)',
-    subtitle: 'Profil Baja Struktural H-Beam & I-Beam Standar Konstruksi Berat',
-    category: 'Rangka Baja Berat',
-    slug: 'detail-produk-struktural-baja-berat-wide-flange',
-    image: '/assets/struktural/card-clean-wide-flange.png',
-    badge: 'SNI BJ 37 / SS400'
-  },
-  {
     id: 'hollow-plafon',
     title: 'Hollow Plafon',
     subtitle: 'Rangka Batang Utama Penggantung Plafon Bebas Lendut',

@@ -31,7 +31,7 @@ const generalAccessories = computed(() => {
         ? 'Self-drilling screws with Ruspert coating corrosion-resistant up to 1000 hours salt spray test, with flexible EPDM waterproof washers.'
         : 'Sekrup self-drilling dengan coating Ruspert tahan korosi hingga 1000 jam salt spray test, dilengkapi washer EPDM fleksibel kedap air.',
       image: '/assets/pendukung/baut_hub_card.webp',
-      link: '/detail-produk-pendukung-baut',
+      link: '/produk-pendukung',
       badge: 'Ruspert Coating'
     },
     {

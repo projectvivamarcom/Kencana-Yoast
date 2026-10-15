@@ -49,17 +49,6 @@ export const usePendukungProducts = () => {
           : 'Sistem pembuangan dan saluran drainase air hujan atap bangunan berbahan Zinium anti karat, lengkap dengan palung saluran, pipa tegak downpipe, elbow belokan, support klem, dan bracket hanger.'
       },
       {
-        id: 'baut',
-        title: isEn ? 'Screws & Fasteners' : 'Baut & Fasteners',
-        href: '/detail-produk-pendukung-baut',
-        image: '/assets/pendukung/baut_hub_card.webp',
-        alt: isEn ? 'Kencana Screws and Fasteners' : 'Baut dan Fasteners Kencana',
-        badge: 'HIGH TENSILE FASTENERS',
-        description: isEn
-          ? 'High-tensile Self Drilling Screws (SDS) and Waferhead fasteners with precision threads and rust-resistant coating to secure lightweight steel, battens, gypsum partitions, and roofing without surface damage.'
-          : 'Baut Self Drilling Screw (SDS) dan Waferhead berkekuatan tarik tinggi dengan ulir presisi dan lapisan tahan karat untuk mengikat material baja ringan, reng, partisi gypsum, dan atap tanpa merusak permukaan.'
-      },
-      {
         id: 'insulasi',
         title: isEn ? 'Bubble Insulation' : 'Bubble Insulation',
         href: '/detail-produk-pendukung-bubble-insulation',

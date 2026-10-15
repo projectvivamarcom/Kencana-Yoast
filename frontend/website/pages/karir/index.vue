@@ -368,6 +368,20 @@ onUnmounted(() => {
 })
 </script>
 <style scoped>
+/* ===== GELOMBANG BAWAH (tetap bergerak terus) ===== */
+.fan-blade {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: fan-wave 4s ease-in-out infinite;
+  will-change: transform;
+}
+.fan-blade-2 { animation-delay: .25s; }
+
+@keyframes fan-wave {
+  0%, 100% { transform: scaleY(1) skewX(0deg); }
+  50%      { transform: scaleY(1.12) skewX(-1.5deg); }
+}
+
 /* ===== KIPAS TERBUKA: kondisi awal tertutup (titik bawah tengah), dianimasikan lewat JS ===== */
 .hero-fan {
   clip-path: polygon(50% 100%, 50% 100%, 50% 100%);
@@ -400,17 +414,29 @@ onUnmounted(() => {
   to { opacity: 1; transform: translateY(0); }
 }
 
+/* gelombang putih naik setelah kipas terbuka */
+.hero-wave {
+  animation: wave-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) 1.5s both;
+}
+
+@keyframes wave-in {
+  from { transform: translateY(100%); opacity: 0; }
+  to   { transform: translateY(0); opacity: 1; }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .fan-blade { animation: none; }
   .hero-fan { clip-path: none; }
   .hero-fan-ribs { animation: none; opacity: 0; }
   .hero-text { animation: none; opacity: 1; transform: none; }
+  .hero-wave { animation: none; }
 }
 </style>
 
 <template>
-  <div class="min-h-dvh overflow-x-clip bg-slate-50 font-sans text-slate-800 antialiased selection:bg-red-500 selection:text-white">
+  <div class="min-h-dvh overflow-x-clip bg-white font-sans text-slate-800 antialiased selection:bg-red-500 selection:text-white">
 <!-- 1. HERO BANNER SECTION -->
-<section class="relative w-full h-[100dvh] min-h-[580px] bg-slate-50 overflow-hidden group/hero">
+<section class="relative w-full h-[75svh] min-h-[480px] md:h-[100dvh] md:min-h-[580px] bg-white overflow-hidden group/hero">
 
   <!-- Wrapper kipas -->
   <div ref="heroFan" class="hero-fan absolute inset-0 bg-neutral-900 flex flex-col justify-center">
@@ -472,6 +498,18 @@ onUnmounted(() => {
       </div>
     </div>
   </div>
+
+  <!-- Gelombang bawah -->
+  <svg
+    class="hero-wave absolute bottom-[-1px] left-0 w-full h-[45px] sm:h-[65px] md:h-[80px] lg:h-[95px] xl:h-[105px] z-20 pointer-events-none overflow-visible"
+    viewBox="0 0 1440 150"
+    preserveAspectRatio="none"
+    aria-hidden="true"
+  >
+    <path class="fan-blade fan-blade-1" d="M-120,-15 Q480,95 720,150 Q960,95 1560,-15 V160 H-120 Z" fill="#ffffff" fill-opacity="0.35" />
+    <path class="fan-blade fan-blade-2" d="M-120,20 Q480,110 720,150 Q960,110 1560,20 V160 H-120 Z" fill="#e9e9e9" fill-opacity="0.9" />
+    <path d="M-120,55 Q480,125 720,150 Q960,125 1560,55 V160 H-120 Z" fill="#ffffff" />
+  </svg>
 </section>
 
     <!-- MAIN CONTENT WRAPPER -->
