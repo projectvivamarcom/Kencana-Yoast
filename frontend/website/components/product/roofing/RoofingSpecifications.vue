@@ -406,22 +406,22 @@ const resetCamera = () => {
       <!-- RIGHT COLUMN: Real Typography Specifications & Color Selector (Text Code) -->
       <div class="flex flex-col justify-center space-y-5 sm:space-y-6">
         <!-- Clean Typography Mode matching user reference -->
-        <div v-if="cleanTypography" class="space-y-4 sm:space-y-5">
+        <div v-if="cleanTypography" class="space-y-3.5 sm:space-y-4">
           <div
             v-for="(item, idx) in specDetails"
             :key="idx"
           >
-            <div v-if="item.label" class="text-sm sm:text-base font-normal text-slate-700 mb-0.5">
+            <div v-if="item.label" class="text-xs sm:text-sm font-normal text-slate-500 mb-0.5">
               {{ translateLabel(item.label) }}
             </div>
 
             <!-- Multiple entries under same label (e.g. Nok: G550 + G300) -->
-            <div v-if="item.entries && item.entries.length" class="space-y-2 sm:space-y-2.5">
+            <div v-if="item.entries && item.entries.length" class="space-y-1.5 sm:space-y-2">
               <div v-for="(entry, eIdx) in item.entries" :key="eIdx">
-                <div class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight leading-snug">
+                <div class="text-lg sm:text-xl font-bold text-slate-900 tracking-tight leading-snug">
                   {{ translateValue(entry.value) }}
                 </div>
-                <div v-if="entry.sublabel" class="text-xs text-slate-500 font-normal mt-0.5">
+                <div v-if="entry.sublabel" class="text-[11px] sm:text-xs text-slate-500 font-normal mt-0.5">
                   {{ entry.sublabel }}
                 </div>
               </div>
@@ -429,10 +429,10 @@ const resetCamera = () => {
 
             <!-- Single entry -->
             <template v-else>
-              <div v-if="item.value" class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight leading-snug">
+              <div v-if="item.value" class="text-lg sm:text-xl font-bold text-slate-900 tracking-tight leading-snug">
                 {{ translateValue(item.value) }}
               </div>
-              <div v-if="item.sublabel" class="text-xs text-slate-500 font-normal mt-0.5" :class="item.sublabelClass">
+              <div v-if="item.sublabel" class="text-[11px] sm:text-xs text-slate-500 font-normal mt-0.5" :class="item.sublabelClass">
                 {{ item.sublabel }}
               </div>
             </template>
@@ -488,7 +488,7 @@ const resetCamera = () => {
         <!-- 4. Interactive Color Swatches Row -->
         <div v-if="swatches && swatches.length > 0" class="pt-1">
           <!-- In clean typography mode, display active color name as clean headline above the pill -->
-          <div v-if="cleanTypography" class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight leading-snug mb-2">
+          <div v-if="cleanTypography" class="text-lg sm:text-xl font-bold text-slate-900 tracking-tight leading-snug mb-2">
             {{ activeSwatch.name }}
           </div>
 

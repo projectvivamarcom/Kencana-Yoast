@@ -432,22 +432,22 @@ onMounted(() => {
       <!-- RIGHT COLUMN: Real Typography Specifications & Dynamic Color Selector -->
       <div class="flex flex-col justify-center space-y-5 sm:space-y-6">
         <!-- Parameter Specifications (Clean Typography) -->
-        <div v-if="specDetails && specDetails.length" class="space-y-4 sm:space-y-5">
+        <div v-if="specDetails && specDetails.length" class="space-y-3.5 sm:space-y-4">
           <div
             v-for="item in specDetails"
             :key="item.label"
           >
-            <div class="text-sm sm:text-base font-normal text-slate-700 mb-0.5">
+            <div class="text-xs sm:text-sm font-normal text-slate-500 mb-0.5">
               {{ formatSpecLabel(item.label) }}
             </div>
-            <div class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight leading-snug">
+            <div class="text-lg sm:text-xl font-bold text-slate-900 tracking-tight leading-snug">
               {{ item.value }}
             </div>
           </div>
         </div>
 
         <!-- Material Feature / Benefit Description -->
-        <p v-if="description" class="text-sm sm:text-base text-slate-700 leading-relaxed pt-1">
+        <p v-if="description" class="text-xs sm:text-sm text-slate-600 leading-relaxed pt-0.5">
           {{ description }}
         </p>
 
