@@ -49,7 +49,7 @@ const allRelatedProducts: RelatedProduct[] = [
     subtitle: 'Profil Kanal C Konstruksi Industri dengan Lubang Trekstang',
     category: 'Rangka Baja Berat',
     slug: 'detail-produk-struktural-baja-berat-cnp-baja-hitam',
-    image: '/assets/struktural/card-clean-cnp-baja.png',
+    image: '/assets/struktural/card-clean-cnp-baja-hitam.png',
     badge: 'SNI INDUSTRI'
   },
   {

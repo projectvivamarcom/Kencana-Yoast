@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref, computed, getCurrentInstance } from 'vue'
-import { ChevronRight } from 'lucide-vue-next'
+import { ChevronRight, ChevronsRight } from 'lucide-vue-next'
 import { useI18n } from '~/composables/useI18n'
 import TechnicalDrawingModal from '~/components/product/TechnicalDrawingModal.vue'
 
@@ -18,6 +18,7 @@ interface Props {
   bannerBgImage?: string
   eyebrow?: string
   align?: 'left' | 'right' | 'center'
+  verticalPosition?: 'center' | 'bottom'
   ctaText?: string
   ctaUrl?: string
   buttonLabel?: string
@@ -36,14 +37,15 @@ const props = withDefaults(defineProps<Props>(), {
   bannerBg: '',
   bannerBgImage: '',
   eyebrow: '',
-  align: 'left',
+  align: 'center',
+  verticalPosition: 'bottom',
   ctaText: '',
   ctaUrl: '',
   buttonLabel: '',
   showButton: true,
   bgPosition: 'center',
   bgSize: 'cover',
-  minHeightClass: 'min-h-[360px] sm:min-h-[420px] md:min-h-[460px] lg:min-h-[500px]',
+  minHeightClass: 'min-h-[380px] sm:min-h-[440px] md:min-h-[480px] lg:min-h-[520px]',
   overlayClass: '',
   buttonClass: ''
 })
@@ -72,6 +74,10 @@ const defaultBannerText = computed(() => {
     : 'Dibuat dari material berkualitas tinggi dengan finishing premium, KENCANA Ceiling adalah pilihan ideal bagi Anda yang menginginkan plafon dengan kesan modern.'
 })
 
+const defaultButtonLabel = computed(() => {
+  return locale.value === 'en' ? 'Technical Drawing' : 'Gambar Teknis'
+})
+
 function handleTechnicalDrawingClick() {
   if (instance?.vnode.props?.onOpenTechnicalDrawing) {
     emit('open-technical-drawing')
@@ -83,47 +89,57 @@ function handleTechnicalDrawingClick() {
 
 <template>
   <section
-    class="relative w-full flex items-center overflow-hidden border-y border-slate-200/80"
-    :class="minHeightClass"
+    class="relative w-full flex overflow-hidden border-y border-slate-200/80"
+    :class="[
+      minHeightClass,
+      verticalPosition === 'center' ? 'items-center' : 'items-end'
+    ]"
     :style="bannerStyle"
   >
-    <!-- Directional gradient: strong on text side for contrast, clear on product side -->
+    <!-- Directional gradient or subtle dark overlay for text readability -->
     <div
       v-if="overlayClass !== 'none'"
       class="absolute inset-0 backdrop-blur-[0.5px]"
-      :class="overlayClass || (align === 'right' ? 'bg-gradient-to-l from-black/80 via-black/50 to-black/20' : align === 'center' ? 'bg-black/50' : 'bg-gradient-to-r from-black/80 via-black/50 to-black/20')"
+      :class="overlayClass || (align === 'right' ? 'bg-gradient-to-l from-black/80 via-black/50 to-black/20' : align === 'left' ? 'bg-gradient-to-r from-black/80 via-black/50 to-black/20' : 'bg-gradient-to-t from-black/60 via-black/30 to-black/10')"
     ></div>
 
     <div
-      class="relative z-10 w-full max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-12 py-10 sm:py-14 lg:py-16 flex flex-col justify-center gap-5 sm:gap-6"
-      :class="align === 'right' ? 'items-end text-right' : align === 'center' ? 'items-center text-center' : 'items-start text-left'"
+      class="relative z-10 w-full max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-12 flex flex-col justify-end gap-4 sm:gap-5"
+      :class="[
+        align === 'right' ? 'items-end text-right' : align === 'left' ? 'items-start text-left' : 'items-center text-center',
+        verticalPosition === 'center' ? 'py-10 sm:py-14 lg:py-16' : 'pt-24 sm:pt-32 md:pt-40 pb-8 sm:pb-12 md:pb-14'
+      ]"
     >
       <div
-        class="max-w-2xl space-y-3 sm:space-y-4"
-        :class="align === 'right' ? 'text-right' : align === 'center' ? 'text-center' : 'text-left'"
+        class="max-w-2xl sm:max-w-3xl space-y-3 sm:space-y-4"
+        :class="align === 'right' ? 'text-right ml-auto mr-0' : align === 'left' ? 'text-left mr-auto ml-0' : 'text-center mx-auto'"
       >
-        <!-- Eyebrow Label -->
+        <!-- Eyebrow Label (only shown when explicitly provided) -->
         <div
+          v-if="eyebrow"
           class="flex items-center gap-2"
-          :class="align === 'right' ? 'justify-end' : align === 'center' ? 'justify-center' : 'justify-start'"
+          :class="align === 'right' ? 'justify-end' : align === 'left' ? 'justify-start' : 'justify-center'"
         >
           <span class="w-6 h-px bg-white/60"></span>
           <span class="text-[10px] sm:text-xs font-bold uppercase tracking-[0.2em] text-white/90">
-            {{ eyebrow || t('product_page.quality_precision') }}
+            {{ eyebrow }}
           </span>
         </div>
 
-        <!-- Tagline / Statement -->
-        <h2 class="text-2xl sm:text-3xl lg:text-4xl font-bold text-white leading-[1.3] tracking-tight drop-shadow-md">
+        <!-- Tagline / Statement: Centered or aligned strictly to the side, small, unbolded matching Gambar 1 -->
+        <h2
+          class="text-sm sm:text-base md:text-[15px] font-normal sm:font-medium text-white leading-relaxed tracking-normal drop-shadow-sm"
+          :class="align === 'right' ? 'text-right' : align === 'left' ? 'text-left' : 'text-center'"
+        >
           {{ bannerText || defaultBannerText }}
-          <span v-if="highlightText" class="font-extrabold text-white"> {{ highlightText }}</span>
+          <span v-if="highlightText" class="font-semibold text-white"> {{ highlightText }}</span>
         </h2>
       </div>
 
       <!-- Action Buttons -->
       <div
-        class="flex flex-wrap items-center gap-3 pt-1"
-        :class="align === 'right' ? 'justify-end' : align === 'center' ? 'justify-center' : 'justify-start'"
+        class="w-full flex flex-wrap items-center gap-3 pt-1"
+        :class="align === 'right' ? 'justify-end' : align === 'left' ? 'justify-start' : 'justify-center'"
       >
         <a
           v-if="ctaUrl"
@@ -139,12 +155,12 @@ function handleTechnicalDrawingClick() {
           v-if="showButton"
           type="button"
           @click="handleTechnicalDrawingClick"
-          class="btn-figma focus:outline-none focus:ring-4 focus:ring-white/30"
-          :class="buttonClass || 'btn-figma-white'"
-          :aria-label="buttonLabel || (locale === 'en' ? 'Click here' : 'Di sini')"
+          class="focus:outline-none focus:ring-4 focus:ring-white/40 transition-all duration-200 cursor-pointer"
+          :class="buttonClass || 'inline-flex items-center justify-center gap-2 px-6 py-2.5 sm:py-3 rounded-full text-xs sm:text-[13px] font-semibold text-slate-700 bg-white hover:bg-slate-100 shadow-md hover:shadow-lg'"
+          :aria-label="buttonLabel || defaultButtonLabel"
         >
-          <span>{{ buttonLabel || (locale === 'en' ? 'Click here' : 'Di sini') }}</span>
-          <ChevronRight :size="18" class="stroke-[2.5]" />
+          <span>{{ buttonLabel || defaultButtonLabel }}</span>
+          <ChevronsRight :size="16" class="text-slate-500 stroke-[2.5]" />
         </button>
       </div>
     </div>

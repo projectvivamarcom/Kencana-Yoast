@@ -230,19 +230,31 @@ useHead({
           </h2>
         </div>
 
-        <!-- Key Metrics 4-Column Bar in Pure HTML Code (Replaces raster text images) -->
-        <div class="bg-white/90 rounded-2xl border border-slate-200/80 p-4 sm:p-6 mb-10 shadow-xs">
-          <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-0 divide-y md:divide-y-0 md:divide-x divide-slate-200/80">
+        <!-- Key Metrics 4-Column Bar: Figma Design (Clean, Borderless, Vertical Dividers) -->
+        <div class="mb-10 sm:mb-14 w-full">
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-y-6 md:gap-y-0 items-center">
             <div
               v-for="(metric, idx) in keyMetrics"
               :key="metric.label"
-              class="flex flex-col justify-center text-center px-4"
-              :class="idx > 0 ? 'pt-3 md:pt-0' : ''"
+              class="relative flex flex-col items-center justify-center px-3 sm:px-6 text-center"
             >
-              <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1">
+              <!-- Desktop vertical divider (between all 4 items) -->
+              <div
+                v-if="idx > 0"
+                class="hidden md:block absolute left-0 top-1/2 -translate-y-1/2 w-[1px] h-9 sm:h-10 bg-slate-300"
+                aria-hidden="true"
+              />
+              <!-- Mobile vertical divider (between column 1 & 2) -->
+              <div
+                v-if="idx % 2 === 1"
+                class="md:hidden absolute left-0 top-1/2 -translate-y-1/2 w-[1px] h-8 bg-slate-300"
+                aria-hidden="true"
+              />
+
+              <span class="text-xs sm:text-sm font-normal sm:font-medium text-slate-700 mb-1">
                 {{ metric.label }}
               </span>
-              <span class="text-base sm:text-lg lg:text-xl font-extrabold text-[#E3000F] font-geist tracking-tight">
+              <span class="text-xl sm:text-2xl lg:text-[28px] font-bold text-[#b91c1c] tracking-tight leading-tight">
                 {{ metric.value }}
               </span>
             </div>

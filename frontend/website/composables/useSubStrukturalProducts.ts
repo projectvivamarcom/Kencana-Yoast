@@ -185,7 +185,7 @@ export const useSubStrukturalProducts = (categoryId?: string) => {
             description: isEn
               ? 'SNI-certified black steel C-channel for roof purlins, framing columns, and secondary beams in wide-span warehouse construction.'
               : 'Profil baja kanal C hitam struktural berstandar SNI untuk gording atap, tiang rangka, dan balok sekunder konstruksi pergudangan bentang lebar.',
-            image: '/assets/struktural/card-clean-cnp-baja.png',
+            image: '/assets/struktural/card-clean-cnp-baja-hitam.png',
             alt: isEn ? 'Kencana Black Steel CNP' : 'CNP Baja Hitam Kencana',
             badge: 'SNI INDUSTRI',
             specs: isEn

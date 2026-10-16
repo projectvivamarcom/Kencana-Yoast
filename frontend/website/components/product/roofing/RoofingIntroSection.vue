@@ -25,12 +25,14 @@ withDefaults(
     showcaseImage?: string
     showcaseItems?: RoofingShowcaseItem[]
     showcaseHeading?: string
+    showcaseBgClass?: string
   }>(),
   {
     sideImage: '',
     showcaseImage: '',
     showcaseItems: () => [],
-    showcaseHeading: ''
+    showcaseHeading: '',
+    showcaseBgClass: ''
   }
 )
 </script>
@@ -66,7 +68,8 @@ withDefaults(
     <!-- 2. Interactive Feature Showcase Section: 2-Column Grid matching Ceiling & Louvre -->
     <div
       v-if="showcaseItems && showcaseItems.length >= 2"
-      class="w-full bg-[#F8F9FA] border-y border-slate-200/70 py-10 sm:py-12 lg:py-14"
+      class="w-full border-y py-10 sm:py-12 lg:py-14 transition-colors duration-300"
+      :class="showcaseBgClass || 'bg-[#F8F9FA] border-slate-200/70'"
     >
       <div class="max-w-[1280px] w-full mx-auto px-4 sm:px-6 lg:px-12">
 

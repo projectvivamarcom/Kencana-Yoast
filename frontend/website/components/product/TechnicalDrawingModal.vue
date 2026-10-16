@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { ref, watch, onMounted, onUnmounted } from 'vue'
-import { X, ZoomIn, ZoomOut, Download } from 'lucide-vue-next'
+import { X, ZoomIn, ZoomOut, Maximize2, Minimize2, Download } from 'lucide-vue-next'
 import { useI18n } from '~/composables/useI18n'
 
-const { t, locale } = useI18n()
+const { locale } = useI18n()
 
 const props = defineProps<{
   isOpen: boolean
@@ -16,15 +16,37 @@ const emit = defineEmits<{
 }>()
 
 const isZoomed = ref(false)
+const isFullscreen = ref(false)
 
 const toggleZoom = () => {
   isZoomed.value = !isZoomed.value
 }
 
-// Reset zoom when modal opens/closes or when image URL changes
+const toggleFullscreen = () => {
+  if (typeof document === 'undefined') return
+  if (!document.fullscreenElement) {
+    document.documentElement.requestFullscreen().then(() => {
+      isFullscreen.value = true
+    }).catch(() => {})
+  } else {
+    document.exitFullscreen().then(() => {
+      isFullscreen.value = false
+    }).catch(() => {})
+  }
+}
+
+const onFullscreenChange = () => {
+  if (typeof document === 'undefined') return
+  isFullscreen.value = !!document.fullscreenElement
+}
+
+// Reset zoom & exit fullscreen when modal closes or when image URL changes
 watch(() => props.isOpen, (open) => {
   if (!open) {
     isZoomed.value = false
+    if (typeof document !== 'undefined' && document.fullscreenElement) {
+      document.exitFullscreen().catch(() => {})
+    }
   }
 })
 
@@ -40,10 +62,12 @@ const onKeyDown = (e: KeyboardEvent) => {
 
 onMounted(() => {
   window.addEventListener('keydown', onKeyDown)
+  document.addEventListener('fullscreenchange', onFullscreenChange)
 })
 
 onUnmounted(() => {
   window.removeEventListener('keydown', onKeyDown)
+  document.removeEventListener('fullscreenchange', onFullscreenChange)
 })
 </script>
 
@@ -59,83 +83,71 @@ onUnmounted(() => {
     >
       <div
         v-if="isOpen"
-        class="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-5 md:p-6 bg-slate-950/80 backdrop-blur-xs"
+        class="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-6 md:p-8 bg-black/80 backdrop-blur-xs overflow-auto select-none"
         @click.self="$emit('close')"
       >
-        <!-- Modal Container (Sleek, compact & precisely proportioned) -->
-        <div
-          class="relative w-full max-w-xl sm:max-w-2xl max-h-[85vh] bg-white rounded-2xl shadow-2xl overflow-hidden flex flex-col border border-slate-700/30 animate-in fade-in zoom-in-95 duration-200"
-          @click.stop
-        >
-          <!-- Header Bar -->
-          <div class="px-4 py-2.5 sm:px-5 sm:py-3 bg-slate-900 text-white flex items-center justify-between border-b border-slate-800 gap-3">
-            <div class="flex items-center space-x-2.5 min-w-0">
-              <span class="w-2.5 h-2.5 rounded-full bg-red-600 shrink-0"></span>
-              <h3 class="text-xs sm:text-sm font-semibold tracking-tight truncate text-slate-100" :title="title">
-                {{ title || (locale === 'en' ? 'Technical Drawing Specifications' : 'Gambar Teknis Spesifikasi') }}
-              </h3>
-            </div>
-
-            <!-- Controls -->
-            <div class="flex items-center space-x-1.5 shrink-0">
-              <button
-                type="button"
-                @click.stop="toggleZoom"
-                class="p-1.5 sm:p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white transition-colors cursor-pointer focus:outline-none"
-                :title="isZoomed ? (locale === 'en' ? 'Zoom Out' : 'Perkecil') : (locale === 'en' ? 'Zoom In' : 'Perbesar')"
-                :aria-label="isZoomed ? 'Zoom Out' : 'Zoom In'"
-              >
-                <ZoomOut v-if="isZoomed" :size="16" />
-                <ZoomIn v-else :size="16" />
-              </button>
-
-              <a
-                v-if="imageUrl"
-                :href="imageUrl"
-                :download="imageUrl.split('/').pop() || 'spesifikasi-teknis.png'"
-                class="p-1.5 sm:p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white transition-colors cursor-pointer focus:outline-none"
-                :title="locale === 'en' ? 'Download Image' : 'Unduh Gambar'"
-                :aria-label="locale === 'en' ? 'Download Image' : 'Unduh Gambar'"
-                @click.stop
-              >
-                <Download :size="16" />
-              </a>
-
-              <button
-                type="button"
-                @click.stop="$emit('close')"
-                class="p-1.5 sm:p-2 rounded-lg bg-red-600/90 hover:bg-red-600 text-white transition-colors cursor-pointer focus:outline-none"
-                :title="locale === 'en' ? 'Close' : 'Tutup'"
-                :aria-label="locale === 'en' ? 'Close' : 'Tutup'"
-              >
-                <X :size="16" />
-              </button>
-            </div>
-          </div>
-
-          <!-- Image Viewer Content -->
-          <div
-            class="flex-1 overflow-auto p-4 sm:p-6 bg-slate-50/70 flex items-center justify-center select-none"
-            :class="isZoomed ? 'cursor-zoom-out' : 'cursor-zoom-in'"
-            @click="toggleZoom"
+        <!-- Top Right Clean Lightbox Controls -->
+        <div class="fixed top-3 right-3 sm:top-5 sm:right-6 z-[110] flex items-center space-x-1 sm:space-x-2">
+          <!-- Fullscreen Toggle -->
+          <button
+            type="button"
+            @click.stop="toggleFullscreen"
+            class="p-2 sm:p-2.5 rounded-full text-white/80 hover:text-white hover:bg-white/15 active:bg-white/25 transition-all cursor-pointer focus:outline-none"
+            :title="isFullscreen ? (locale === 'en' ? 'Exit Fullscreen' : 'Keluar Layar Penuh') : (locale === 'en' ? 'Fullscreen' : 'Layar Penuh')"
+            :aria-label="isFullscreen ? 'Exit Fullscreen' : 'Fullscreen'"
           >
-            <img
-              v-if="imageUrl"
-              :src="imageUrl"
-              :alt="title || (locale === 'en' ? 'Technical Drawing Specification' : 'Gambar Teknis Spesifikasi')"
-              class="transition-all duration-300 select-none m-auto"
-              :class="isZoomed ? 'max-w-none w-[160%] sm:w-[180%]' : 'max-w-full max-h-[44vh] sm:max-h-[50vh] object-contain'"
-            />
-          </div>
+            <Minimize2 v-if="isFullscreen" class="w-5 h-5 sm:w-6 sm:h-6" />
+            <Maximize2 v-else class="w-5 h-5 sm:w-6 sm:h-6" />
+          </button>
 
-          <!-- Footer Caption -->
-          <div class="px-4 py-2 sm:px-5 sm:py-2.5 bg-slate-900 border-t border-slate-800 text-slate-400 text-[10px] sm:text-xs flex items-center justify-between">
-            <span class="truncate pr-2">PT Kencana Maju Bersama &mdash; {{ locale === 'en' ? 'Official Technical Document' : 'Dokumen Teknis Resmi' }}</span>
-            <span class="text-slate-400 shrink-0 font-medium">
-              {{ isZoomed ? (locale === 'en' ? 'Click image to reset' : 'Klik gambar untuk reset') : (locale === 'en' ? 'Click image to zoom' : 'Klik gambar untuk zoom') }}
-            </span>
-          </div>
+          <!-- Zoom Toggle -->
+          <button
+            type="button"
+            @click.stop="toggleZoom"
+            class="p-2 sm:p-2.5 rounded-full text-white/80 hover:text-white hover:bg-white/15 active:bg-white/25 transition-all cursor-pointer focus:outline-none"
+            :title="isZoomed ? (locale === 'en' ? 'Zoom Out' : 'Perkecil') : (locale === 'en' ? 'Zoom In' : 'Perbesar')"
+            :aria-label="isZoomed ? 'Zoom Out' : 'Zoom In'"
+          >
+            <ZoomOut v-if="isZoomed" class="w-5 h-5 sm:w-6 sm:h-6" />
+            <ZoomIn v-else class="w-5 h-5 sm:w-6 sm:h-6" />
+          </button>
+
+          <!-- Download -->
+          <a
+            v-if="imageUrl"
+            :href="imageUrl"
+            :download="imageUrl.split('/').pop() || 'spesifikasi-teknis.png'"
+            class="p-2 sm:p-2.5 rounded-full text-white/80 hover:text-white hover:bg-white/15 active:bg-white/25 transition-all cursor-pointer focus:outline-none"
+            :title="locale === 'en' ? 'Download Image' : 'Unduh Gambar'"
+            :aria-label="locale === 'en' ? 'Download Image' : 'Unduh Gambar'"
+            @click.stop
+          >
+            <Download class="w-5 h-5 sm:w-6 sm:h-6" />
+          </a>
+
+          <!-- Close Button -->
+          <button
+            type="button"
+            @click.stop="$emit('close')"
+            class="p-2 sm:p-2.5 rounded-full text-white/80 hover:text-white hover:bg-white/15 active:bg-white/25 transition-all cursor-pointer focus:outline-none"
+            :title="locale === 'en' ? 'Close' : 'Tutup'"
+            :aria-label="locale === 'en' ? 'Close' : 'Tutup'"
+          >
+            <X class="w-5 h-5 sm:w-6 sm:h-6" />
+          </button>
         </div>
+
+        <!-- Technical Drawing Image Only (Centered, proportional sizing like Image 2) -->
+        <img
+          v-if="imageUrl"
+          :src="imageUrl"
+          :alt="title || (locale === 'en' ? 'Technical Drawing Specification' : 'Gambar Teknis Spesifikasi')"
+          class="transition-all duration-300 select-none drop-shadow-2xl animate-in fade-in zoom-in-95 pointer-events-auto"
+          :class="isZoomed
+            ? 'max-w-none max-h-none w-auto sm:min-w-[1100px] cursor-zoom-out my-auto'
+            : 'max-w-[85vw] sm:max-w-xl md:max-w-2xl max-h-[58vh] sm:max-h-[62vh] w-auto h-auto object-contain cursor-zoom-in'"
+          @click.stop="toggleZoom"
+        />
       </div>
     </Transition>
   </Teleport>

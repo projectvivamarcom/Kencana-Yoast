@@ -57,20 +57,37 @@ defineExpose({
 </script>
 
 <template>
-  <section id="Spesifikasi" class="w-full py-4 sm:py-8 scroll-mt-28">
-    <!-- Key Metrics 4-Column Bar: Moved to Top (Directly below Red Sticky Navbar) -->
-    <div class="mb-6 sm:mb-8 bg-slate-50/80 rounded-xl border border-slate-200/80 p-3.5 sm:p-4 shadow-xs">
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-0 divide-y md:divide-y-0 md:divide-x divide-slate-200/80">
+  <section id="Spesifikasi" class="w-full py-2 sm:py-4 scroll-mt-28">
+    <!-- Judul Section Spesifikasi (Figma) -->
+    <h2 class="text-center text-xl sm:text-2xl font-bold text-slate-800 mb-8 sm:mb-10 tracking-tight">
+      {{ isEn ? 'Specifications' : 'Spesifikasi' }}
+    </h2>
+
+    <!-- Key Metrics 4-Column Bar: Figma Design (Clean, Borderless, Vertical Dividers) -->
+    <div v-if="metrics && metrics.length > 0" class="mb-10 sm:mb-14 w-full">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-y-6 md:gap-y-0 items-center">
         <div
           v-for="(metric, idx) in metrics"
           :key="metric.label"
-          class="flex flex-col justify-center text-center px-3"
-          :class="idx > 0 ? 'pt-2 md:pt-0' : ''"
+          class="relative flex flex-col items-center justify-center px-3 sm:px-6 text-center"
         >
-          <span class="text-[11px] sm:text-xs font-medium text-slate-500 mb-0.5">
+          <!-- Desktop vertical divider (between all 4 items) -->
+          <div
+            v-if="idx > 0"
+            class="hidden md:block absolute left-0 top-1/2 -translate-y-1/2 w-[1px] h-9 sm:h-10 bg-slate-300"
+            aria-hidden="true"
+          />
+          <!-- Mobile vertical divider (between column 1 & 2) -->
+          <div
+            v-if="idx % 2 === 1"
+            class="md:hidden absolute left-0 top-1/2 -translate-y-1/2 w-[1px] h-8 bg-slate-300"
+            aria-hidden="true"
+          />
+
+          <span class="text-xs sm:text-sm font-normal sm:font-medium text-slate-700 mb-1">
             {{ metric.label }}
           </span>
-          <span class="text-sm sm:text-base lg:text-lg font-bold font-geist text-[#B3000B] tracking-tight">
+          <span class="text-xl sm:text-2xl lg:text-[28px] font-bold text-[#b91c1c] tracking-tight leading-tight">
             {{ metric.value }}
           </span>
         </div>
