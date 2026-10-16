@@ -570,13 +570,13 @@ useHead({
             </div>
           </div>
 
-          <!-- WIDGET 3: 60+ CABANG DEPO INFO -->
+          <!-- WIDGET 3: 60+ CABANG INFO -->
           <div class="bg-gradient-to-br from-red-600 to-red-800 text-white p-6 rounded-2xl shadow-md">
             <span class="inline-block px-2.5 py-1 bg-white/20 text-white rounded text-[11px] font-bold uppercase tracking-wider mb-3">{{ locale === 'en' ? 'National Distribution' : 'Distribusi Nasional' }}</span>
             <h4 class="text-lg font-bold mb-2">{{ locale === 'en' ? 'Available in 60+ Branches' : 'Hadir dengan 60+ Cabang' }}</h4>
-            <p class="text-xs text-red-100 leading-relaxed mb-4">{{ locale === 'en' ? 'Find the nearest KENCANA lightweight steel depot store across Java, Bali, Sumatra, Kalimantan, and Sulawesi.' : 'Temukan depo toko baja ringan KENCANA terdekat di Jawa, Bali, Sumatera, Kalimantan, hingga Sulawesi.' }}</p>
+            <p class="text-xs text-red-100 leading-relaxed mb-4">{{ locale === 'en' ? 'Find the nearest KENCANA lightweight steel branch store across Java, Bali, Sumatra, Kalimantan, and Sulawesi.' : 'Temukan cabang toko baja ringan KENCANA terdekat di Jawa, Bali, Sumatera, Kalimantan, hingga Sulawesi.' }}</p>
             <NuxtLink to="/distributor-kencana" class="inline-flex items-center justify-center w-full py-2.5 px-4 bg-white text-[#E3000F] rounded-lg font-bold text-xs uppercase tracking-wider hover:bg-gray-100 transition shadow">
-              {{ locale === 'en' ? 'Find Nearest Depot' : 'Cari Depo Terdekat' }}
+              {{ locale === 'en' ? 'Find Nearest Branch' : 'Cari Cabang Terdekat' }}
             </NuxtLink>
           </div>
 

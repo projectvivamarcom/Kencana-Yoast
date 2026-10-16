@@ -112,7 +112,7 @@ defineProps<{
       </div>
     </router-link>
 
-    <!-- 4. Depo & Cabang Metric (Clickable to /branches) -->
+    <!-- 4. Cabang Metric (Clickable to /branches) -->
     <router-link 
       v-if="hasPermission('branches.view') || isSuperAdmin" 
       to="/branches"
@@ -120,7 +120,7 @@ defineProps<{
     >
       <div class="flex items-center justify-between text-slate-500 mb-3">
         <span class="text-xs font-semibold uppercase tracking-wider text-slate-400 group-hover:text-purple-600 transition-colors">
-          Depo &amp; Cabang
+          Jaringan Cabang
         </span>
         <div class="w-10 h-10 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center group-hover:scale-105 transition-transform">
           <MapPin class="w-5 h-5" />

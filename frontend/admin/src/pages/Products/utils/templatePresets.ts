@@ -649,7 +649,7 @@ export const TEMPLATE_PRESETS: Record<TemplateType, TemplatePresetContent> = {
           id: 'national-network',
           badge: '50+ Cabang',
           title: 'Distribusi Cepat ke Seluruh Indonesia',
-          description: 'Didukung puluhan pabrik dan depo resmi untuk memastikan suplai material lancar tepat waktu.',
+          description: 'Didukung puluhan pabrik dan cabang resmi untuk memastikan suplai material lancar tepat waktu.',
           image: '/assets/struktural/proyek-atap-smkn.jpg'
         },
         {

@@ -36,7 +36,7 @@ export const useDekoratifProducts = () => {
     return [
       {
         id: 'ceiling',
-        title: isEn ? 'Ceiling' : 'Ceiling',
+        title: isEn ? 'Ceiling 3D' : 'Ceiling 3D',
         href: '/produk-sub-page-dekoratif-ceilling',
         image: '/images/produk-dekoratif/ceiling-3d.webp',
         alt: isEn ? 'Kencana Decorative Ceiling Products' : 'Produk Ceiling Dekoratif Kencana',
@@ -57,7 +57,7 @@ export const useDekoratifProducts = () => {
       {
         id: 'pintu',
         title: isEn ? 'Door' : 'Pintu',
-        href: '/produk-sub-dekoratif-pintu-classic',
+        href: '/produk-sub-dekoratif-pintu',
         image: '/images/produk-dekoratif/pintu-card.png',
         alt: isEn ? 'Kencana Decorative Door Products' : 'Produk Pintu Dekoratif Kencana',
         description: isEn

@@ -80,7 +80,7 @@ const REGION_OPTIONS = [
 
 const TYPE_OPTIONS = [
   'Cabang KMB',
-  'Depo Distribusi',
+  'Cabang Distribusi',
   'Pabrik / Manufaktur',
   'Kantor Pusat'
 ]
@@ -385,7 +385,7 @@ const handleSave = () => {
             </div>
             <div>
               <h2 class="text-base font-bold text-slate-900 leading-tight">
-                {{ isEditing ? 'Edit Kantor Cabang / Depo' : 'Tambah Titik Cabang Baru' }}
+                {{ isEditing ? 'Edit Kantor Cabang' : 'Tambah Titik Cabang Baru' }}
               </h2>
               <p class="text-xs text-slate-500 mt-0.5">
                 Konfigurasi profil titik jaringan distribusi, koordinat GPS, dan operasional Kencana.

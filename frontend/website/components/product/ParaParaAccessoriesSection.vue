@@ -16,18 +16,10 @@ defineProps<{
     <div class="space-y-8 sm:space-y-10">
 
       <!-- Section Header matching Ceiling & Louvre -->
-      <div class="text-center max-w-xl mx-auto space-y-2">
-        <span class="text-[10px] sm:text-xs font-bold uppercase tracking-[0.15em] text-[#B3000B]">
-          {{ isEn ? 'Compatible Components' : 'Komponen Kompatibel' }}
-        </span>
+      <div class="text-center max-w-xl mx-auto">
         <h2 class="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
           {{ isEn ? 'Accessories & Support' : 'Aksesori & Penunjang' }}
         </h2>
-        <p class="text-xs sm:text-sm text-slate-500 leading-relaxed">
-          {{ isEn
-            ? 'Supporting components for precise, sturdy, and durable KENCANA Para-Para installation.'
-            : 'Kelengkapan pendukung untuk pemasangan Para-Para KENCANA yang presisi, kokoh, dan tahan lama.' }}
-        </p>
       </div>
 
       <!-- Cards Grid: items-start so height follows content, company profile styling -->

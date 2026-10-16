@@ -393,7 +393,7 @@ Route::prefix('v1')->group(function () {
     Route::get('/public/job-specifications', [\App\Http\Controllers\Api\AdminCareerController::class, 'getSpecifications']);
 
     // ==========================================
-    // Admin Branch & Depo Network Endpoints
+    // Admin Branch Network Endpoints
     // ==========================================
     Route::middleware('auth:sanctum')->prefix('admin/branches')->group(function () {
         Route::get('/stats', [\App\Http\Controllers\Api\AdminBranchController::class, 'stats']);

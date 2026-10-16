@@ -96,7 +96,7 @@ const routes = [
     path: '/branches',
     name: 'Branches',
     component: Branches,
-    meta: { requiresAuth: true, permission: 'branches.view', title: 'Jaringan Cabang & Depo ‹ Kencana Admin' }
+    meta: { requiresAuth: true, permission: 'branches.view', title: 'Jaringan Cabang ‹ Kencana Admin' }
   },
   {
     path: '/estimations',

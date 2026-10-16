@@ -131,15 +131,15 @@ useHead({
         />
       </div>
 
-      <!-- Aksesoris & Penunjang: Baut Waferhead, Kawat Las, Drilling Screw -->
+      <!-- Aksesoris & Penunjang: Baut Waferhead, Drilling Screw -->
       <GreenhouseAccessories
         :accessories="accessories"
       />
 
-      <!-- Video Panduan Instalasi: YouTube Player + Tahapan Pemasangan -->
+      <!-- Video Panduan Instalasi (Centered) -->
       <ProductInstallationVideo
         :video-url="productData.installationVideoUrl"
-        :steps="installationSteps"
+        :video-title="locale === 'en' ? `How to Install KENCANA ${productData.title}` : `Cara Pasang ${productData.title} KENCANA`"
       />
     </main>
 

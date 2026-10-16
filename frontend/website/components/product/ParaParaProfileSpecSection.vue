@@ -41,10 +41,10 @@ const colorPbrMap: Record<string, PbrConfig> = {
     metallic: 0.05
   },
   'swatch-black': {
-    factor: [0.15, 0.15, 0.15, 1.0],
-    useTexture: true,
-    roughness: 0.55,
-    metallic: 0.1
+    factor: [0.02, 0.02, 0.02, 1.0],
+    useTexture: false,
+    roughness: 0.5,
+    metallic: 0.08
   },
   'swatch-grey': {
     factor: [0.55, 0.56, 0.58, 1.0],

@@ -15,16 +15,10 @@ defineProps<{
     <div class="space-y-8 sm:space-y-10">
 
       <!-- Section Header -->
-      <div class="text-center max-w-xl mx-auto space-y-2">
-        <span class="text-[10px] sm:text-xs font-bold uppercase tracking-[0.15em] text-[#B3000B]">
-          {{ t('product_page.compatible_components') }}
-        </span>
+      <div class="text-center max-w-xl mx-auto">
         <h2 class="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
           {{ t('product_page.accessories_support') }}
         </h2>
-        <p class="text-xs sm:text-sm text-slate-500 leading-relaxed">
-          {{ t('product_page.accessories_desc') }}
-        </p>
       </div>
 
       <!-- Cards: items-start so height follows content, no forced stretch -->

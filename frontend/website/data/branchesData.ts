@@ -445,8 +445,8 @@ export const KENCANA_BRANCHES: BranchLocation[] = [
   },
   {
     "id": 34,
-    "name": "KMB Mojokerto Depo",
-    "city": "Mojokerto Depo",
+    "name": "KMB Mojokerto Cabang",
+    "city": "Mojokerto Cabang",
     "address": "Jl. Gajah Mada No.74, Mergelo, Magersari, Kec. Magersari, Kota Mojokerto, Jawa Timur 61311",
     "phone": "0822 3428 0118 / 0321 321250 / 0321 321991",
     "type": "Distribution Center (DC)",

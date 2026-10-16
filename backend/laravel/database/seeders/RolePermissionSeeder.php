@@ -47,7 +47,7 @@ class RolePermissionSeeder extends Seeder
             ['name' => 'careers.delete', 'group' => 'careers', 'description' => 'Menghapus lowongan karir'],
 
             // Branches
-            ['name' => 'branches.view', 'group' => 'branches', 'description' => 'Melihat daftar cabang & depo'],
+            ['name' => 'branches.view', 'group' => 'branches', 'description' => 'Melihat daftar cabang'],
             ['name' => 'branches.create', 'group' => 'branches', 'description' => 'Menambahkan cabang baru'],
             ['name' => 'branches.update', 'group' => 'branches', 'description' => 'Mengedit cabang'],
             ['name' => 'branches.delete', 'group' => 'branches', 'description' => 'Menghapus cabang'],

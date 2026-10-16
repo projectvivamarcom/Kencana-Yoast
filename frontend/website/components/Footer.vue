@@ -164,7 +164,7 @@ const subscribe = () => {
                 </h3>
                 <ul class="space-y-1.5 text-white/95">
                   <li><NuxtLink to="/#faqs" class="hover:underline">{{ t('footer.faqs') }}</NuxtLink></li>
-                  <li><NuxtLink to="/distributor-kencana" class="hover:underline">{{ t('footer.depo_network') }}</NuxtLink></li>
+                  <li><NuxtLink to="/distributor-kencana" class="hover:underline">{{ t('footer.branch_network') }}</NuxtLink></li>
                   <li><NuxtLink to="/contact" class="hover:underline">{{ t('footer.contact_us_link') }}</NuxtLink></li>
                 </ul>
               </div>
@@ -177,7 +177,7 @@ const subscribe = () => {
               </h3>
               <ul class="space-y-2 text-white/95">
                 <li><NuxtLink to="/#faqs" class="hover:underline">{{ t('footer.faqs') }}</NuxtLink></li>
-                <li><NuxtLink to="/distributor-kencana" class="hover:underline">{{ t('footer.depo_network') }}</NuxtLink></li>
+                <li><NuxtLink to="/distributor-kencana" class="hover:underline">{{ t('footer.branch_network') }}</NuxtLink></li>
                 <li><NuxtLink to="/contact" class="hover:underline">{{ t('footer.contact_us_link') }}</NuxtLink></li>
               </ul>
             </div>

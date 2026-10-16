@@ -60,13 +60,13 @@ export const useCeilingProduct = () => {
   const keyMetrics = computed<CeilingMetric[]>(() => [
     { label: isEn.value ? 'Effective Width' : 'Lebar Efektif', value: '210 mm' },
     { label: isEn.value ? 'Profile Height' : 'Tinggi Gelombang', value: '10 mm' },
-    { label: isEn.value ? 'Thickness' : 'Ketebalan', value: '0.30 - 0.55 mm' },
-    { label: isEn.value ? 'Max Length' : 'Panjang Maksimal', value: '3 m' },
+    { label: isEn.value ? 'Maximum Length' : 'Panjang Maximum', value: '3 M' },
+    { label: isEn.value ? 'Thickness' : 'Ketebalan', value: '(0.30 – 0.60) mm' },
   ])
 
   const specDetails = computed<CeilingSpecDetail[]>(() => [
     { label: isEn.value ? 'Material' : 'Bahan', value: 'Pre-Painted Galvalum' },
-    { label: isEn.value ? 'Material Standard' : 'SNI Bahan', value: '4096:2017' }
+    { label: isEn.value ? 'Material Standard' : 'SNI Bahan', value: '4096:2007' }
   ])
 
   const materialDescription = computed(() =>
@@ -165,6 +165,7 @@ export const useCeilingProduct = () => {
       name: 'Black',
       bgPattern: '/assets/img/color/Group-48096290-1.png',
       maskImage: '/assets/img/color/hitam.png',
+      hex: '#111111',
       description: isEn.value ? 'Classy & modern charcoal black finish' : 'Finishing hitam arang berkelas & modern'
     },
     {

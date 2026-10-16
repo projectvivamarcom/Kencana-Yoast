@@ -277,7 +277,7 @@ const roleBadgeColor = computed(() => {
             </router-link>
           </li>
 
-          <!-- 5. Cabang & Depo (Admin & Super Admin) -->
+          <!-- 5. Jaringan Cabang (Admin & Super Admin) -->
           <li v-if="authStore.hasRole(['super_admin', 'admin']) || authStore.hasPermission('branches.view')">
             <router-link
               to="/branches"
@@ -291,7 +291,7 @@ const roleBadgeColor = computed(() => {
                 class="w-4 h-4 transition-colors" 
                 :class="route.path === '/branches' ? 'text-[#E30613] dark:text-red-400' : 'text-slate-400 dark:text-slate-500 group-hover:text-slate-600 dark:group-hover:text-slate-300'"
               />
-              <span>Cabang &amp; Depo</span>
+              <span>Jaringan Cabang</span>
               <span
                 v-if="route.path === '/branches'"
                 class="absolute right-2 w-1.5 h-1.5 rounded-full bg-[#E30613]"

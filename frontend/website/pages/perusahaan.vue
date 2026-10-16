@@ -742,17 +742,17 @@ onMounted(() => {
     <!-- ========== SERTIFIKAT ========== -->
     <!-- FIX: bg dipasang langsung di section ini (bukan cuma di div pembungkus luar),
          supaya sama persis polanya dengan section banner di halaman Berita yang sudah terbukti tidak ada gap -->
-    <section id="sertifikat" class="bg-[#C90000] text-white py-12 sm:py-16 md:py-24">
+    <section id="sertifikat" class="bg-[#D6D6D6] text-[#363636] py-12 sm:py-16 md:py-24">
       <div class="max-w-[1100px] mx-auto px-5 sm:px-8 md:px-10 lg:px-16">
       <div class="grid grid-cols-1 md:grid-cols-2 gap-10 sm:gap-12 md:gap-16 items-start">
 
         <!-- Certificate 1: SNI -->
         <div class="flex flex-col items-center text-center space-y-4">
           <div>
-            <h3 class="text-xl xs:text-2xl sm:text-3xl font-extrabold text-white tracking-widest uppercase">
+            <h3 class="text-xl xs:text-2xl sm:text-3xl font-extrabold text-black tracking-widest uppercase">
               {{ t('company.cert_title') }}
             </h3>
-            <p class="text-xs sm:text-sm font-semibold text-white/90 uppercase tracking-wider mt-1">
+            <p class="text-xs sm:text-sm font-semibold text-black/80 uppercase tracking-wider mt-1">
               {{ t('company.cert_sni_sub') }}
             </p>
           </div>
@@ -773,14 +773,14 @@ onMounted(() => {
               href="/docs/SERTIFIKAT-SNI-1.pdf"
               download="Sertifikat-SNI-Kencana.pdf"
               target="_blank"
-              class="btn-figma btn-figma-white w-full xs:w-auto"
+              class="btn-figma btn-figma-black w-full xs:w-auto"
             >
               <Download class="w-4 h-4" />
               <span>{{ t('company.download_btn') }}</span>
             </a>
           </div>
 
-          <p class="text-white/90 text-xs sm:text-[13px] max-w-xs leading-relaxed">
+          <p class="text-[#363636] text-xs sm:text-[13px] max-w-xs leading-relaxed">
             {{ t('company.cert_sni_desc') }}
           </p>
         </div>
@@ -788,10 +788,10 @@ onMounted(() => {
         <!-- Certificate 2: ISO 9001:2015 -->
         <div class="flex flex-col items-center text-center space-y-4">
           <div>
-            <h3 class="text-xl xs:text-2xl sm:text-3xl font-extrabold text-white tracking-widest uppercase">
+            <h3 class="text-xl xs:text-2xl sm:text-3xl font-extrabold text-black tracking-widest uppercase">
               {{ t('company.cert_title') }}
             </h3>
-            <p class="text-xs sm:text-sm font-semibold text-white/90 uppercase tracking-wider mt-1">
+            <p class="text-xs sm:text-sm font-semibold text-black/80 uppercase tracking-wider mt-1">
               {{ t('company.cert_iso_sub') }}
             </p>
           </div>
@@ -812,14 +812,14 @@ onMounted(() => {
               href="/docs/SERTIFIKAT-ISO.pdf"
               download="Sertifikat-ISO-Kencana.pdf"
               target="_blank"
-              class="btn-figma btn-figma-white w-full xs:w-auto"
+              class="btn-figma btn-figma-black w-full xs:w-auto"
             >
               <Download class="w-4 h-4" />
               <span>{{ t('company.download_btn') }}</span>
             </a>
           </div>
 
-          <p class="text-white/90 text-xs sm:text-[13px] max-w-xs leading-relaxed">
+          <p class="text-[#363636] text-xs sm:text-[13px] max-w-xs leading-relaxed">
             {{ t('company.cert_iso_desc') }}
           </p>
         </div>
@@ -830,7 +830,7 @@ onMounted(() => {
 
 
     <!-- ========== PRE-FOOTER BANNER: MEMBANGUN NEGERI BERSAMA KENCANA ========== -->
-    <section class="w-full bg-[#C90000] overflow-hidden leading-none block m-0 p-0">
+    <section class="w-full overflow-hidden leading-none block m-0 p-0">
       <img
         src="/assets/img/prefoot.png"
         :alt="locale === 'en' ? 'Building the Nation Together with KENCANA' : 'Membangun Negeri Bersama KENCANA'"

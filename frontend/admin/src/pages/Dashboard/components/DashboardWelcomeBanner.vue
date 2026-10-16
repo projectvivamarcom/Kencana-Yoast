@@ -37,7 +37,7 @@ defineProps<{
             Anda memiliki hak akses penuh ke seluruh modul sistem (Katalog Produk SNI, Artikel Edukasi, Lowongan Karir, Kencana SEO Engine, Media, dan Pengaturan Sistem).
           </template>
           <template v-else-if="isAdmin">
-            Anda mengelola modul Homepage, Katalog Produk SNI, Depo Cabang, FAQ, Brosur Katalog, dan Media.
+            Anda mengelola modul Homepage, Katalog Produk SNI, Kantor Cabang, FAQ, Brosur Katalog, dan Media.
           </template>
           <template v-else-if="isContentWriter">
             Anda mengelola modul Artikel Edukasi &amp; Analisis Kencana SEO Engine.

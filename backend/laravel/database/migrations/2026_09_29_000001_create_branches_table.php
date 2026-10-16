@@ -13,9 +13,9 @@ return new class extends Migration
     {
         Schema::create('branches', function (Blueprint $table) {
             $table->id();
-            $table->string('code', 50)->nullable()->index()->comment('Kode cabang/depo untuk ERP atau internal');
-            $table->string('name')->index()->comment('Nama kantor cabang / depo / pabrik');
-            $table->string('type', 100)->default('Cabang KMB')->comment('Cabang KMB, Depo Distribusi, Pabrik, Kantor Pusat');
+            $table->string('code', 50)->nullable()->index()->comment('Kode cabang untuk ERP atau internal');
+            $table->string('name')->index()->comment('Nama kantor cabang / pabrik');
+            $table->string('type', 100)->default('Cabang KMB')->comment('Cabang KMB, Cabang Distribusi, Pabrik, Kantor Pusat');
             $table->string('region', 100)->index()->comment('Wilayah pulau: Jawa, Sumatera, Kalimantan, Sulawesi, Bali, Nusa Tenggara Barat, dll');
             $table->string('province', 100)->nullable()->index()->comment('Provinsi');
             $table->string('city', 100)->index()->comment('Kota / Kabupaten');

@@ -15,15 +15,9 @@ const getIcon = (idx: number) => {
   <section id="aksesori-penunjang" class="w-full bg-[#F8F9FA] py-16 lg:py-20 border-b border-slate-200/80">
     <div class="w-full max-w-[1300px] mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center max-w-2xl mx-auto mb-12">
-        <span class="inline-block text-[#E31E24] text-xs sm:text-sm font-bold tracking-[0.15em] uppercase mb-2">
-          Komponen Penunjang Kompatibel
-        </span>
-        <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight mb-3">
+        <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight">
           Aksesori &amp; Penunjang Instalasi
         </h2>
-        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal">
-          Kelengkapan pendukung untuk memastikan instalasi pipa hollow galvanis terpasang kokoh, rapi, kedap air, dan memiliki proteksi korosi menyeluruh.
-        </p>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">

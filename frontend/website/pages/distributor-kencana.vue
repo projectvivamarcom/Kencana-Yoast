@@ -56,11 +56,12 @@ const getRegionLabel = (region: string) => {
 }
 
 const getBranchTypeLabel = (type: string) => {
+  if (type === 'Depo') return locale.value === 'en' ? 'Branch Office' : 'Cabang'
   if (locale.value !== 'en') return type
   switch (type) {
     case 'Kantor Pusat': return 'Head Office'
     case 'Cabang': return 'Branch Office'
-    case 'Depo': return 'Depot'
+    case 'Cabang KMB': return 'KMB Branch'
     case 'Pabrik': return 'Factory'
     default: return type
   }
@@ -149,8 +150,8 @@ useHead({
     { 
       name: 'description', 
       content: computed(() => locale.value === 'en'
-        ? 'Discover official factories, branch offices, and depots of PT Kencana Maju Bersama (KMB) across Indonesia. Contact and visit the nearest Kencana branch.'
-        : 'Temukan kantor cabang, pabrik, dan jaringan depo resmi PT Kencana Maju Bersama (KMB) di seluruh Indonesia. Hubungi dan kunjungi cabang Kencana terdekat.'
+        ? 'Discover official factories and branch offices of PT Kencana Maju Bersama (KMB) across Indonesia. Contact and visit the nearest Kencana branch.'
+        : 'Temukan kantor cabang dan pabrik resmi PT Kencana Maju Bersama (KMB) di seluruh Indonesia. Hubungi dan kunjungi cabang Kencana terdekat.'
       )
     },
     { property: 'og:title', content: computed(() => t('branches.title')) },
@@ -236,8 +237,8 @@ const resetAllFilters = () => {
       </h1>
       <p class="text-xs sm:text-sm md:text-base text-slate-200 font-medium leading-relaxed max-w-xl">
         {{ locale === 'en'
-          ? `Discover our network of factories, branch offices, and official depots of PT Kencana Maju Bersama (KMB) strategically located in ${branches.length} points across Indonesia.`
-          : `Temukan jaringan pabrik, kantor cabang, dan depo resmi PT Kencana Maju Bersama (KMB) yang tersebar di ${branches.length} titik strategis di seluruh wilayah Nusantara.`
+          ? `Discover our network of factories and official branch offices of PT Kencana Maju Bersama (KMB) strategically located in ${branches.length} points across Indonesia.`
+          : `Temukan jaringan pabrik dan kantor cabang resmi PT Kencana Maju Bersama (KMB) yang tersebar di ${branches.length} titik strategis di seluruh wilayah Nusantara.`
         }}
       </p>
     </div>
@@ -389,8 +390,8 @@ const resetAllFilters = () => {
             <h4 class="text-base sm:text-lg font-bold text-slate-900">{{ t('branches.no_results') }}</h4>
             <p class="text-xs sm:text-sm text-slate-500 max-w-md mx-auto">
               {{ locale === 'en'
-                ? `No Kencana branch offices or depots matched "${searchQuery}". Please try another city or region keyword.`
-                : `Tidak ada kantor cabang atau depo Kencana yang sesuai dengan kata kunci "${searchQuery}". Silakan coba kata kunci kota atau wilayah lainnya.`
+                ? `No Kencana branch offices matched "${searchQuery}". Please try another city or region keyword.`
+                : `Tidak ada kantor cabang Kencana yang sesuai dengan kata kunci "${searchQuery}". Silakan coba kata kunci kota atau wilayah lainnya.`
               }}
             </p>
           </div>

@@ -10,16 +10,10 @@ defineProps<{
   <section id="Aksesoris&Penunjang" class="w-full py-12 sm:py-16 scroll-mt-28 border-t border-slate-200/80">
     <div class="space-y-8 sm:space-y-10">
       <!-- Section Header -->
-      <div class="text-center max-w-xl mx-auto space-y-2">
-        <span class="text-[10px] sm:text-xs font-bold uppercase tracking-[0.15em] text-[#B3000B]">
-          Komponen Kompatibel
-        </span>
+      <div class="text-center max-w-xl mx-auto">
         <h2 class="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
           Produk &amp; Aksesoris Penunjang
         </h2>
-        <p class="text-xs sm:text-sm text-slate-500 leading-relaxed">
-          Kelengkapan komponen pendukung resmi untuk pemasangan atap Ecoclip yang presisi, kedap air, dan tahan lama.
-        </p>
       </div>
 
       <!-- Cards Grid: Pure HTML Code with Clean Cropped Product Photos -->

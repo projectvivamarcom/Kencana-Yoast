@@ -224,16 +224,6 @@ export function useGreenhouseProduct() {
         image: '/assets/greenhouse/acc-baut-waferhead.webp'
       },
       {
-        id: 'acc-kawat-las',
-        name: isEn ? 'Welding Wire RD-260 2mm' : 'Kawat Las RD-260 2mm',
-        badge: 'Welding Material',
-        description: isEn
-          ? 'Welding wire is a metal material used in welding processes to join two or more metal parts by melting and adding filler metal.'
-          : 'Kawat las adalah material logam yang digunakan dalam proses pengelasan untuk menyatukan dua atau lebih bagian logam dengan cara melelehkan dan menambahkan material logam tambahan.',
-        specs: isEn ? 'Note: Used if greenhouse frame is made of galvanized hollow' : 'NB: Digunakan jika rangka greenhouse terbuat dari hollow galvanis',
-        image: '/assets/greenhouse/acc-kawat-las.webp'
-      },
-      {
         id: 'acc-drilling-screw',
         name: 'Drilling Screw',
         badge: 'Self-Drilling Screw',

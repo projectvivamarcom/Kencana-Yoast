@@ -121,7 +121,7 @@ npm run dev
   - `/products` & `/products/[slug]` (Katalog Produk SNI)
   - `/articles` & `/articles/[slug]` (Artikel & Edukasi)
   - `/careers` (Karir)
-  - `/branches` (Cabang & Depo)
+  - `/branches` (Jaringan Cabang)
   - `/contact` (Kontak & Konsultasi)
 
 ---

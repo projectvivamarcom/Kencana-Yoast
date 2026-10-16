@@ -19,7 +19,10 @@ const formatMetricLabel = (label: string) => {
     'Sudut Kemiringan Min': t('product_page.min_slope'),
     'Bahan Material': t('product_page.steel_material'),
     'Nama Produk': t('product_page.product_name'),
-    'Standar SNI': t('product_page.sni_standard')
+    'Standar SNI': t('product_page.sni_standard'),
+    'Tinggi Gelombang': locale.value === 'en' ? 'Profile Height' : 'Tinggi Gelombang',
+    'Panjang Maximum': locale.value === 'en' ? 'Maximum Length' : 'Panjang Maximum',
+    'Panjang Maksimal': locale.value === 'en' ? 'Maximum Length' : 'Panjang Maksimal'
   }
   return map[label] || label
 }
@@ -67,10 +70,16 @@ interface PbrConfig {
 // 8 Official Catalog Colors mapped to GLB PBR parameters
 const colorPbrMap: Record<string, PbrConfig> = {
   'color-black': {
-    factor: [0.12, 0.12, 0.12, 1.0],
-    useTexture: true,
-    roughness: 0.6,
-    metallic: 0.05
+    factor: [0.02, 0.02, 0.02, 1.0],
+    useTexture: false,
+    roughness: 0.5,
+    metallic: 0.08
+  },
+  'black': {
+    factor: [0.02, 0.02, 0.02, 1.0],
+    useTexture: false,
+    roughness: 0.5,
+    metallic: 0.08
   },
   'color-cherry-wood': {
     factor: [1.0, 1.0, 1.0, 1.0],
@@ -123,6 +132,7 @@ const defaultSwatches: ColorSwatchItem[] = [
     name: 'Black',
     bgPattern: '/assets/img/color/Group-48096290-1.png',
     maskImage: '/assets/img/color/hitam.png',
+    hex: '#111111',
     description: 'Finishing hitam arang berkelas & modern'
   },
   {
@@ -257,12 +267,14 @@ const applyColorToModel = (swatch: ColorSwatchItem) => {
   const mv = modelViewerRef.value
   if (!mv || !mv.model) return
 
-  const cfg = colorPbrMap[swatch.id] || {
-    factor: [1, 1, 1, 1],
-    useTexture: true,
-    roughness: 0.5,
-    metallic: 0.1
-  }
+  const cfg = colorPbrMap[swatch.id] ||
+    colorPbrMap[normalizeSlug(swatch.name)] ||
+    colorPbrMap[`color-${normalizeSlug(swatch.name)}`] || {
+      factor: [1, 1, 1, 1],
+      useTexture: true,
+      roughness: 0.5,
+      metallic: 0.1
+    }
 
   try {
     const materials = mv.model.materials || []
@@ -362,19 +374,36 @@ onMounted(() => {
 
 <template>
   <section id="Spesifikasi" class="w-full py-2 sm:py-4 scroll-mt-28">
-    <!-- Key Metrics 4-Column Bar: Moved to Top (Directly below Red Sticky Navbar) -->
-    <div class="mb-6 sm:mb-8 bg-slate-50/80 rounded-xl border border-slate-200/80 p-3.5 sm:p-4 shadow-xs">
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-0 divide-y md:divide-y-0 md:divide-x divide-slate-200/80">
+    <!-- Judul Section Spesifikasi (Figma) -->
+    <h2 class="text-center text-xl sm:text-2xl font-bold text-slate-800 mb-8 sm:mb-10 tracking-tight">
+      {{ t('product_page.specs') || 'Spesifikasi' }}
+    </h2>
+
+    <!-- Key Metrics 4-Column Bar: Figma Design (Clean, Borderless, Vertical Dividers) -->
+    <div class="mb-10 sm:mb-14 w-full">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-y-6 md:gap-y-0 items-center">
         <div
           v-for="(metric, idx) in metrics"
           :key="metric.label"
-          class="flex flex-col justify-center text-center px-3"
-          :class="idx > 0 ? 'pt-2 md:pt-0' : ''"
+          class="relative flex flex-col items-center justify-center px-3 sm:px-6 text-center"
         >
-          <span class="text-[11px] sm:text-xs font-medium text-slate-500 mb-0.5">
+          <!-- Desktop vertical divider (between all 4 items) -->
+          <div
+            v-if="idx > 0"
+            class="hidden md:block absolute left-0 top-1/2 -translate-y-1/2 w-[1px] h-9 sm:h-10 bg-slate-300"
+            aria-hidden="true"
+          />
+          <!-- Mobile vertical divider (between column 1 & 2) -->
+          <div
+            v-if="idx % 2 === 1"
+            class="md:hidden absolute left-0 top-1/2 -translate-y-1/2 w-[1px] h-8 bg-slate-300"
+            aria-hidden="true"
+          />
+
+          <span class="text-xs sm:text-sm font-normal sm:font-medium text-slate-700 mb-1">
             {{ formatMetricLabel(metric.label) }}
           </span>
-          <span class="text-sm sm:text-base lg:text-lg font-bold font-geist text-[#B3000B] tracking-tight">
+          <span class="text-xl sm:text-2xl lg:text-[28px] font-bold text-[#b91c1c] tracking-tight leading-tight">
             {{ metric.value }}
           </span>
         </div>

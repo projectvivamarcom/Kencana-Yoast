@@ -539,7 +539,7 @@ const exportToCsv = () => {
   const encodedUri = encodeURI(csvContent)
   const link = document.createElement('a')
   link.setAttribute('href', encodedUri)
-  link.setAttribute('download', `Kencana_Cabang_Depo_${new Date().toISOString().slice(0, 10)}.csv`)
+  link.setAttribute('download', `Kencana_Cabang_${new Date().toISOString().slice(0, 10)}.csv`)
   document.body.appendChild(link)
   link.click()
   document.body.removeChild(link)
@@ -592,8 +592,8 @@ onUnmounted(() => {
 
     <!-- Top Page Header -->
     <PageHeader
-      title="Jaringan Cabang & Depo"
-      subtitle="Manajemen persebaran kantor cabang, pabrik, depo logistik, dan titik koordinat GPS se-Indonesia"
+      title="Jaringan Cabang"
+      subtitle="Manajemen persebaran kantor cabang, pabrik, dan titik koordinat GPS se-Indonesia"
       :totalCount="stats.total"
       totalLabel="Titik Jaringan"
     >
@@ -651,7 +651,7 @@ onUnmounted(() => {
           <CheckCircle2 class="w-6 h-6" />
         </div>
         <div>
-          <div class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Cabang &amp; Depo Aktif</div>
+          <div class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Cabang Aktif</div>
           <div class="text-2xl font-extrabold text-slate-900 mt-0.5">{{ stats.active }} <span class="text-xs font-normal text-emerald-600 font-bold">Aktif</span></div>
           <div class="text-[11px] text-slate-500 mt-1">
             <span v-if="stats.inactive > 0" class="text-amber-600 font-semibold">{{ stats.inactive }} nonaktif</span>
@@ -660,13 +660,13 @@ onUnmounted(() => {
         </div>
       </div>
 
-      <!-- Depo & Fasilitas Distribusi -->
+      <!-- Kantor Pusat & Fasilitas Distribusi -->
       <div class="p-5 bg-white rounded-2xl border border-slate-200/90 shadow-xs flex items-center space-x-4">
         <div class="w-12 h-12 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
           <Building2 class="w-6 h-6" />
         </div>
         <div>
-          <div class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Kantor Pusat &amp; Depo</div>
+          <div class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Kantor Pusat &amp; Cabang</div>
           <div class="text-2xl font-extrabold text-slate-900 mt-0.5">
             {{ stats.headquarters }} <span class="text-xs font-normal text-slate-400">Head Office</span>
           </div>
@@ -780,7 +780,7 @@ onUnmounted(() => {
               </span>
             </div>
             <div class="text-[11px] text-slate-500">
-              Visualisasi geografis seluruh kantor cabang, pabrik, dan depo logistik se-Indonesia
+              Visualisasi geografis seluruh kantor cabang, pabrik, dan titik distribusi se-Indonesia
             </div>
           </div>
         </div>
@@ -824,7 +824,7 @@ onUnmounted(() => {
         <div class="flex items-center gap-4">
           <div class="flex items-center gap-1.5 font-medium">
             <span class="w-3 h-3 rounded-full bg-[#E3000F] inline-block shadow-xs"></span>
-            <span>Kantor Cabang &amp; Depo</span>
+            <span>Kantor Cabang</span>
           </div>
           <div class="flex items-center gap-1.5 font-medium">
             <span class="w-3 h-3 rounded-full bg-[#990000] inline-block shadow-xs"></span>
@@ -846,7 +846,7 @@ onUnmounted(() => {
       <div class="px-5 py-3.5 border-b border-slate-200 bg-slate-50/80 flex items-center justify-between">
         <div class="flex items-center space-x-2">
           <Layers class="w-4 h-4 text-slate-500" />
-          <h3 class="text-xs font-bold text-slate-900">Daftar Rinci Cabang &amp; Depo</h3>
+          <h3 class="text-xs font-bold text-slate-900">Daftar Rinci Cabang</h3>
           <span class="text-[11px] text-slate-500 font-mono">({{ totalBranches }} Cabang)</span>
         </div>
         <div class="text-xs text-slate-500">

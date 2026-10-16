@@ -412,7 +412,7 @@ onUnmounted(() => {
         <div
           v-for="item in displayedProjects"
           :key="item.id"
-          class="group relative bg-white rounded-none overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 cursor-pointer flex flex-col"
+          class="group relative bg-white rounded-lg overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 cursor-pointer flex flex-col isolate"
           @click="openLightbox(item)"
         >
           <!-- Image with Hover Overlay -->

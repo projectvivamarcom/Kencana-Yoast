@@ -8,7 +8,7 @@ import type {
 } from '~/composables/useGreenhouseProduct'
 import { useI18n } from '~/composables/useI18n'
 
-const { t } = useI18n()
+const { t, locale } = useI18n()
 
 withDefaults(
   defineProps<{
@@ -48,24 +48,41 @@ const resetCamera = () => {
 </script>
 
 <template>
-  <section id="spesifikasi" class="w-full py-4 sm:py-8 scroll-mt-40">
-    <!-- KEY METRICS: satu bar tipis dengan pemisah (gaya sama seperti halaman Ceiling/Pintu) -->
-    <div class="mb-6 sm:mb-8 w-full rounded-xl sm:rounded-2xl border border-slate-200/80 bg-white/90">
-      <div class="grid grid-cols-2 lg:grid-cols-4 gap-y-4 py-4 sm:py-5">
+  <section id="spesifikasi" class="w-full py-2 sm:py-4 scroll-mt-40">
+    <!-- Judul Section Spesifikasi (Figma) -->
+    <h2 class="text-center text-xl sm:text-2xl font-bold text-slate-800 mb-8 sm:mb-10 tracking-tight">
+      {{ t('product_page.specs') || (locale === 'en' ? 'Specifications' : 'Spesifikasi') }}
+    </h2>
+
+    <!-- KEY METRICS: Bar bersih tanpa box dengan pemisah vertikal (Figma) -->
+    <div class="mb-10 sm:mb-14 w-full">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-y-6 lg:gap-y-0 items-center">
         <div
           v-for="(metric, idx) in metrics"
           :key="idx"
-          class="min-w-0 px-3 sm:px-4 text-center flex flex-col items-center justify-center"
-          :class="idx > 0 ? 'lg:border-l lg:border-slate-200/80' : ''"
+          class="relative flex flex-col items-center justify-center px-3 sm:px-6 text-center"
         >
-          <span class="text-[11px] sm:text-xs font-normal text-slate-500">
+          <!-- Desktop vertical divider (between all 4 items) -->
+          <div
+            v-if="idx > 0"
+            class="hidden lg:block absolute left-0 top-1/2 -translate-y-1/2 w-[1px] h-9 sm:h-10 bg-slate-300"
+            aria-hidden="true"
+          />
+          <!-- Mobile vertical divider (between column 1 & 2) -->
+          <div
+            v-if="idx % 2 === 1"
+            class="lg:hidden absolute left-0 top-1/2 -translate-y-1/2 w-[1px] h-8 bg-slate-300"
+            aria-hidden="true"
+          />
+
+          <span class="text-xs sm:text-sm font-normal sm:font-medium text-slate-700 mb-1">
             {{ metric.label }}
           </span>
           <div class="mt-0.5 flex items-baseline justify-center gap-1 whitespace-nowrap">
-            <span class="text-base sm:text-lg font-bold leading-tight text-red-600 tracking-tight">
+            <span class="text-xl sm:text-2xl lg:text-[28px] font-bold text-[#b91c1c] tracking-tight leading-tight">
               {{ metric.value }}
             </span>
-            <span v-if="metric.unit" class="text-xs font-bold text-red-600">
+            <span v-if="metric.unit" class="text-xs sm:text-sm font-bold text-[#b91c1c]">
               {{ metric.unit }}
             </span>
           </div>

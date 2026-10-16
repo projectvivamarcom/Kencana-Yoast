@@ -86,8 +86,8 @@ onUnmounted(() => {
           @click="scrollToSection(sec.id)"
           class="flex-1 shrink-0 px-2 sm:px-4 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm md:text-[14px] tracking-tight transition-all duration-200 cursor-pointer focus:outline-none text-center"
           :class="activeSection === sec.id
-            ? 'btn-figma-white !text-xs sm:!text-sm font-extrabold shadow-sm scale-[1.02]'
-            : 'text-white/90 hover:text-white hover:bg-white/10 font-semibold'"
+            ? 'text-white font-extrabold scale-[1.02]'
+            : 'text-white/85 hover:text-white hover:bg-white/10 font-semibold'"
         >
           {{ formatLabel(sec.label) }}
         </button>

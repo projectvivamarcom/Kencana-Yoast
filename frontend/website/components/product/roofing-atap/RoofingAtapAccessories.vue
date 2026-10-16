@@ -63,16 +63,9 @@ const generalAccessories = computed(() => {
     <div class="max-w-[1300px] mx-auto px-4 sm:px-6 lg:px-8">
       <!-- Section Header -->
       <div class="text-center max-w-3xl mx-auto mb-12">
-        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-100 text-[#E31E24] text-xs font-extrabold uppercase tracking-wider mb-3">
-          <img src="/assets/img/icon/setting 1.png" class="w-3.5 h-3.5 object-contain" alt="" />
-          <span>{{ t('product_page.complementary_components') }}</span>
-        </div>
-        <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight mb-3">
+        <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight">
           {{ t('product_page.accessories_support') }}
         </h2>
-        <p class="text-sm sm:text-base text-slate-600">
-          {{ locale === 'en' ? 'Complete your ' + productTitle + ' installation with genuine KENCANA components to ensure overall waterproofing, aesthetics, and roof durability.' : 'Lengkapi pemasangan ' + productTitle + ' dengan komponen orisinal KENCANA untuk menjamin kekedapan, estetika, dan ketahanan atap secara menyeluruh.' }}
-        </p>
       </div>
 
       <!-- Specific Product Accessories from Live Site if available -->

@@ -16,20 +16,21 @@ defineProps<{
   >
     <div class="space-y-8 sm:space-y-10">
       <!-- Section Header -->
-      <div class="text-center max-w-xl mx-auto space-y-2">
-        <span class="text-[10px] sm:text-xs font-bold uppercase tracking-[0.15em] text-[#B3000B]">
-          {{ t('product_page.compatible_components') }}
-        </span>
+      <div class="text-center max-w-xl mx-auto">
         <h2 class="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
           {{ t('product_page.accessories_support') }}
         </h2>
-        <p class="text-xs sm:text-sm text-slate-500 leading-relaxed">
-          {{ t('product_page.greenhouse_accessories_desc') }}
-        </p>
       </div>
 
-      <!-- 3-Column Grid for Accessories -->
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 items-start">
+      <!-- Accessories Grid -->
+      <div
+        class="grid gap-6 lg:gap-8 items-start"
+        :class="accessories.length === 2
+          ? 'grid-cols-1 md:grid-cols-2 max-w-4xl mx-auto'
+          : accessories.length === 1
+            ? 'grid-cols-1 max-w-md mx-auto'
+            : 'grid-cols-1 md:grid-cols-3'"
+      >
         <div
           v-for="item in accessories"
           :key="item.id"

@@ -87,6 +87,6 @@ CREATE TABLE branches (
     address TEXT NOT NULL,
     phone VARCHAR(100),
     email VARCHAR(255),
-    type VARCHAR(100) DEFAULT 'Depo Distribusi',
+    type VARCHAR(100) DEFAULT 'Cabang KMB',
     created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
 );

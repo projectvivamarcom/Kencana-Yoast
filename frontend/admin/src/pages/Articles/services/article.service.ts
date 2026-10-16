@@ -24,7 +24,7 @@ const initialArticles: Article[] = [
   },
   {
     id: 3,
-    title: 'Kencana Buka Depo Distribusi Baru di Kawasan Industri Makassar',
+    title: 'Kencana Buka Cabang Distribusi Baru di Kawasan Industri Makassar',
     category: 'Berita Perusahaan',
     author: 'Humas Kencana',
     views: 650,

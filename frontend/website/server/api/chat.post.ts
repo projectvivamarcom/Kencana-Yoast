@@ -278,12 +278,12 @@ function getSmartKnowledgeReply(query: string, isEnglish: boolean): { reply: str
   if (/\b(distributor|cabang|toko|depo|agen|lokasi|branch|branches|store|dealer|where to buy|nearest)\b/.test(lower)) {
     if (isEnglish) {
       return {
-        reply: `**KENCANA** has an extensive nationwide distribution network across Indonesia.\n\n- Find your nearest official branch, depot, or authorized dealer:\n👉 [Find Kencana Branches & Distributors](/distributor-kencana)\n\n- You can also consult our customer service directly:\n👉 [Contact Halo KENCANA via WhatsApp](https://wa.me/6281131158000)`,
+        reply: `**KENCANA** has an extensive nationwide distribution network across Indonesia.\n\n- Find your nearest official branch or authorized dealer:\n👉 [Find Kencana Branches & Distributors](/distributor-kencana)\n\n- You can also consult our customer service directly:\n👉 [Contact Halo KENCANA via WhatsApp](https://wa.me/6281131158000)`,
         suggestions: ['Find Branches', 'Open Official Catalog', 'Contact Halo KENCANA WhatsApp']
       }
     }
     return {
-      reply: `**KENCANA** memiliki jaringan cabang dan distributor resmi terluas di seluruh Indonesia.\n\n- Temukan lokasi cabang, depo, atau distributor resmi terdekat di kota Anda:\n👉 [Cek Lokasi Cabang & Distributor Kencana](/distributor-kencana)\n\n- Konsultasi langsung dengan tim Halo KENCANA:\n👉 [Hubungi Halo KENCANA via WhatsApp](https://wa.me/6281131158000)`,
+      reply: `**KENCANA** memiliki jaringan cabang dan distributor resmi terluas di seluruh Indonesia.\n\n- Temukan lokasi cabang atau distributor resmi terdekat di kota Anda:\n👉 [Cek Lokasi Cabang & Distributor Kencana](/distributor-kencana)\n\n- Konsultasi langsung dengan tim Halo KENCANA:\n👉 [Hubungi Halo KENCANA via WhatsApp](https://wa.me/6281131158000)`,
       suggestions: ['Cek Lokasi Cabang', 'Buka Katalog Resmi', 'Hubungi Halo KENCANA WhatsApp']
     }
   }
