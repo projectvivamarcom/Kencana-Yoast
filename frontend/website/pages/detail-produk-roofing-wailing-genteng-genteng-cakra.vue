@@ -98,7 +98,7 @@ useHead({
       :description="productData.introDescription"
       :side-image="productData.sideImage"
       :showcase-items="showcaseItems"
-      showcase-bg-class="bg-gradient-to-b from-blue-50/70 via-slate-50/50 to-blue-50/30 border-blue-100/80"
+      showcase-bg-class="bg-[#F0F5FA] border-blue-200/70"
     />
 
     <!-- 3. Technical Banner: Tagline & Gambar Teknis Modal Button -->
