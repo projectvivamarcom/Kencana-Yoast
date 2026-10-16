@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref, computed, onMounted, nextTick } from 'vue'
-import { Download, FileText } from 'lucide-vue-next'
+import { Download, FileText, Volume2, VolumeX, Play, Pause } from 'lucide-vue-next'
 import { useI18n } from '~/composables/useI18n'
 import { useHeroScroll } from '~/composables/useHeroScroll'
 
@@ -11,7 +11,26 @@ definePageMeta({
   alias: ['/about']
 })
 
-const isVideoLoaded = ref(false)
+const historyVideoRef = ref<HTMLVideoElement | null>(null)
+const isVideoMuted = ref(true)
+const isVideoPlaying = ref(true)
+
+const toggleVideoMute = () => {
+  if (!historyVideoRef.value) return
+  historyVideoRef.value.muted = !historyVideoRef.value.muted
+  isVideoMuted.value = historyVideoRef.value.muted
+}
+
+const toggleVideoPlay = () => {
+  if (!historyVideoRef.value) return
+  if (historyVideoRef.value.paused) {
+    historyVideoRef.value.play().catch(() => {})
+    isVideoPlaying.value = true
+  } else {
+    historyVideoRef.value.pause()
+    isVideoPlaying.value = false
+  }
+}
 
 useHead({
   title: computed(() => locale.value === 'en'
@@ -131,6 +150,10 @@ const applyAllModelColors = () => {
 }
 
 onMounted(() => {
+  if (historyVideoRef.value) {
+    historyVideoRef.value.play().catch(() => {})
+  }
+
   nextTick(() => {
     applyAllModelColors()
   })
@@ -434,40 +457,50 @@ onMounted(() => {
         </div>
       </div>
 
-      <!-- Video Player Embed (Lite Facade untuk performa scroll maksimal) -->
+      <!-- Video Profil / Sejarah Singkat (Autoplay, Loop, Muted dengan Kontrol Audio) -->
       <div class="md:col-span-12 lg:col-span-4 w-full">
         <div class="relative w-full overflow-hidden rounded-2xl shadow-2xl border-2 border-black/10 bg-slate-900 aspect-video max-w-full group/video">
-          <iframe
-            v-if="isVideoLoaded"
-            src="https://www.youtube.com/embed/DxtZaGCl2yY?autoplay=1"
-            title="KENCANA Ahlinya Baja Ringan, TIDAK TIPU-TIPU!"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-            referrerpolicy="strict-origin-when-cross-origin"
-            allowfullscreen
-            class="absolute inset-0 w-full h-full border-0"
-          ></iframe>
-          <div
-            v-else
-            @click="isVideoLoaded = true"
-            class="absolute inset-0 w-full h-full cursor-pointer flex items-center justify-center bg-black/40 group-hover/video:bg-black/20 transition-colors"
+          <video
+            ref="historyVideoRef"
+            autoplay
+            muted
+            loop
+            playsinline
+            preload="auto"
+            poster="/assets/img/vid/sejarah-kencana-poster.webp"
+            class="w-full h-full object-cover cursor-pointer select-none"
+            @click="toggleVideoPlay"
           >
-            <img
-              src="https://i.ytimg.com/vi/DxtZaGCl2yY/hqdefault.jpg"
-              alt="Video KENCANA Ahlinya Baja Ringan"
-              class="absolute inset-0 w-full h-full object-cover"
-              loading="eager"
-              decoding="async"
-            />
-            <div class="absolute inset-0 bg-black/25 group-hover/video:bg-black/10 transition-colors"></div>
-            <!-- Play Button Red -->
+            <source src="/assets/img/vid/sejarah-kencana.mp4" type="video/mp4" />
+          </video>
+
+          <!-- Subtle bottom gradient for controls readability -->
+          <div class="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-black/60 to-transparent pointer-events-none opacity-0 group-hover/video:opacity-100 transition-opacity duration-300"></div>
+
+          <!-- Video Controls Overlay -->
+          <div class="absolute bottom-3 right-3 flex items-center gap-2 z-10 opacity-90 group-hover/video:opacity-100 transition-opacity">
+            <!-- Mute / Unmute Button -->
             <button
               type="button"
-              aria-label="Putar Video YouTube"
-              class="relative z-10 w-14 h-14 sm:w-16 sm:h-16 bg-[#E3000F] hover:bg-red-700 text-white rounded-full flex items-center justify-center shadow-2xl transition-transform duration-200 group-hover/video:scale-110 active:scale-95"
+              @click.stop="toggleVideoMute"
+              :aria-label="isVideoMuted ? 'Nyalakan Suara' : 'Matikan Suara'"
+              class="w-9 h-9 rounded-full bg-black/60 hover:bg-black/80 backdrop-blur-md text-white flex items-center justify-center transition-transform hover:scale-105 active:scale-95 shadow-md border border-white/20"
+              :title="isVideoMuted ? 'Nyalakan suara' : 'Bisukan suara'"
             >
-              <svg class="w-6 h-6 sm:w-7 sm:h-7 translate-x-0.5 fill-current" viewBox="0 0 24 24">
-                <path d="M8 5v14l11-7z"/>
-              </svg>
+              <VolumeX v-if="isVideoMuted" class="w-4 h-4 text-white" />
+              <Volume2 v-else class="w-4 h-4 text-white" />
+            </button>
+
+            <!-- Play / Pause Button -->
+            <button
+              type="button"
+              @click.stop="toggleVideoPlay"
+              :aria-label="isVideoPlaying ? 'Jeda Video' : 'Putar Video'"
+              class="w-9 h-9 rounded-full bg-black/60 hover:bg-black/80 backdrop-blur-md text-white flex items-center justify-center transition-transform hover:scale-105 active:scale-95 shadow-md border border-white/20"
+              :title="isVideoPlaying ? 'Jeda video' : 'Putar video'"
+            >
+              <Pause v-if="isVideoPlaying" class="w-4 h-4 text-white" />
+              <Play v-else class="w-4 h-4 text-white fill-current translate-x-0.5" />
             </button>
           </div>
         </div>

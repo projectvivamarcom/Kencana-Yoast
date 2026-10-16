@@ -35,3 +35,6 @@ backend/laravel/public/uploads/*
 database/wpaj_*.sql
 database/migrate_wordpress_careers.js
 frontend/admin/public/assets
+
+# Video master raw files (exceeds GitHub limits)
+*.mov
