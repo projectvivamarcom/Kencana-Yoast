@@ -12,8 +12,7 @@ defineProps<{
 <template>
   <section
     id="aksesoris"
-    class="w-full py-12 sm:py-16 scroll-mt-40 border-t border-slate-200/80"
-    style="font-family: 'Raleway', ui-sans-serif, system-ui, sans-serif;"
+    class="w-full py-12 sm:py-16 scroll-mt-40 border-t border-slate-200/80 font-sans"
   >
     <div class="space-y-8 sm:space-y-10">
       <!-- Section Header -->

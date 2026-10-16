@@ -51,7 +51,7 @@ export const useTalangProduct = () => {
     technicalBannerText: isEn.value
       ? 'Featuring lightweight construction, aluminium guttering facilitates effortless installation'
       : 'Memiliki berat yang ringan, talang air bahan aluminium memudahkan pemasangan',
-    model3dUrl: '/assets/pendukung/talang.glb',
+    model3dUrl: '/assets/talang/glb/Talang.glb',
     materialName: 'Zinium® G300',
     materialSub: isEn.value ? '55% Aluminium, 43.5% Zinc, 1.5% Silicon' : '55% Aluminium, 43.5% Seng, 1.5% Silikon',
     sni: '4096:2017',
@@ -322,10 +322,126 @@ export const useTalangProduct = () => {
     }
   ])
 
+  const talang3dModels = computed(() => [
+    {
+      id: 'talang',
+      name: isEn.value ? 'Talang (Gutter)' : 'Talang (Gutter)',
+      nameEn: 'Gutter (Talang)',
+      sublabel: isEn.value ? 'Main Roof Gutter Trough' : 'Palung Saluran Utama Atap',
+      sublabelEn: 'Main Roof Gutter Trough',
+      url: '/assets/talang/glb/Talang.glb',
+      specDetails: [
+        { label: 'Material', value: 'Zinium® G300' },
+        { label: 'SNI Material', value: '4096:2017' },
+        { label: 'Panjang Max', value: isEn.value ? '4 Meters' : '4 Meter' },
+        { label: 'Lapisan pelindung', value: 'Zinc – Aluminium' }
+      ]
+    },
+    {
+      id: 'downpipe',
+      name: 'Downpipe',
+      nameEn: 'Downpipe',
+      sublabel: isEn.value ? 'Vertical Drainage Pipe' : 'Pipa Tegak Saluran Pembuangan',
+      sublabelEn: 'Vertical Drainage Pipe',
+      url: '/assets/talang/glb/Downpipe.glb',
+      specDetails: [
+        { label: 'Material', value: 'Zinium® G300' },
+        { label: 'SNI Material', value: '4096:2017' },
+        { label: 'Panjang Max', value: isEn.value ? '4 Meters' : '4 Meter' },
+        { label: 'Lapisan pelindung', value: 'Zinc – Aluminium' }
+      ]
+    },
+    {
+      id: 'support-downpipe',
+      name: 'Support Downpipe',
+      nameEn: 'Support Downpipe',
+      sublabel: isEn.value ? 'Outlet Funnel Adapter' : 'Corong Adaptor Sambungan',
+      sublabelEn: 'Outlet Funnel Adapter',
+      url: '/assets/talang/glb/Support%20Downpipe.glb',
+      specDetails: [
+        { label: 'Material', value: 'Zinium® G300' },
+        { label: 'SNI Material', value: '4096:2017' },
+        { label: 'Tipe Koneksi', value: 'Adaptor 90 mm ke 75 mm' },
+        { label: 'Lapisan pelindung', value: 'Zinc – Aluminium' }
+      ]
+    },
+    {
+      id: 'elbow',
+      name: 'Elbow',
+      nameEn: 'Elbow',
+      sublabel: isEn.value ? 'L-Shaped Pipe Bend' : 'Siku Belokan Pipa 90°',
+      sublabelEn: 'L-Shaped Pipe Bend',
+      url: '/assets/talang/glb/Elbow.glb',
+      specDetails: [
+        { label: 'Material', value: 'Zinium® G300' },
+        { label: 'SNI Material', value: '4096:2017' },
+        { label: 'Sudut Belokan', value: '90°' },
+        { label: 'Lapisan pelindung', value: 'Zinc – Aluminium' }
+      ]
+    },
+    {
+      id: 'klem',
+      name: isEn.value ? 'Pipe Clamp (Klem)' : 'Klem Pipa (Clamp)',
+      nameEn: 'Pipe Clamp (Klem)',
+      sublabel: isEn.value ? 'Downpipe Wall Bracket' : 'Pengunci Dinding Pipa Downpipe',
+      sublabelEn: 'Downpipe Wall Bracket',
+      url: '/assets/talang/glb/Klem.glb',
+      specDetails: [
+        { label: 'Material', value: 'Zinium® G300' },
+        { label: 'SNI Material', value: '4096:2017' },
+        { label: 'Fungsi', value: isEn.value ? 'Downpipe Wall Bracket' : 'Klem Pengunci Dinding Pipa' },
+        { label: 'Lapisan pelindung', value: 'Zinc – Aluminium' }
+      ]
+    },
+    {
+      id: 'fixing-talang',
+      name: isEn.value ? 'Fixing Talang (Hanger)' : 'Fixing Talang (Hanger)',
+      nameEn: 'Fixing Talang (Hanger)',
+      sublabel: isEn.value ? 'Gutter Purlin Hanger' : 'Klem Gantungan Rangka Talang',
+      sublabelEn: 'Gutter Purlin Hanger',
+      url: '/assets/talang/glb/Fixing%20Talang.glb',
+      specDetails: [
+        { label: 'Material', value: 'Zinium® G300' },
+        { label: 'SNI Material', value: '4096:2017' },
+        { label: 'Fungsi', value: isEn.value ? 'Purlin Mounting Clamp' : 'Gantungan Rangka Purlin' },
+        { label: 'Lapisan pelindung', value: 'Zinc – Aluminium' }
+      ]
+    },
+    {
+      id: 'cap-kanan',
+      name: isEn.value ? 'Right Endcap (Cap Kanan)' : 'Cap Kanan (Endcap)',
+      nameEn: 'Right Endcap (Cap Kanan)',
+      sublabel: isEn.value ? 'Right Channel End Stop' : 'Penutup Talang Ujung Kanan',
+      sublabelEn: 'Right Channel End Stop',
+      url: '/assets/talang/glb/Cap%20Kanan.glb',
+      specDetails: [
+        { label: 'Material', value: 'Zinium® G300' },
+        { label: 'SNI Material', value: '4096:2017' },
+        { label: 'Posisi', value: isEn.value ? 'Right End Closure' : 'Penutup Ujung Kanan' },
+        { label: 'Lapisan pelindung', value: 'Zinc – Aluminium' }
+      ]
+    },
+    {
+      id: 'cap-kiri',
+      name: isEn.value ? 'Left Endcap (Cap Kiri)' : 'Cap Kiri (Endcap)',
+      nameEn: 'Left Endcap (Cap Kiri)',
+      sublabel: isEn.value ? 'Left Channel End Stop' : 'Penutup Talang Ujung Kiri',
+      sublabelEn: 'Left Channel End Stop',
+      url: '/assets/talang/glb/Cap%20Kiri.glb',
+      specDetails: [
+        { label: 'Material', value: 'Zinium® G300' },
+        { label: 'SNI Material', value: '4096:2017' },
+        { label: 'Posisi', value: isEn.value ? 'Left End Closure' : 'Penutup Ujung Kiri' },
+        { label: 'Lapisan pelindung', value: 'Zinc – Aluminium' }
+      ]
+    }
+  ])
+
   return {
     productInfo,
     keyMetrics,
     specDetails,
+    talang3dModels,
     components,
     showcaseItems,
     coreSpecs,

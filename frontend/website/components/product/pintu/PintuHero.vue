@@ -80,7 +80,7 @@ const scrollTo = (id: string) => {
             <button
               type="button"
               @click="scrollTo('pintu-ruangan')"
-              class="px-6 sm:px-8 py-3.5 rounded-xl bg-red-600 hover:bg-red-700 active:bg-red-800 text-white text-xs sm:text-sm font-bold tracking-tight shadow-lg shadow-red-600/30 transition-all duration-200 cursor-pointer flex items-center gap-2 group"
+              class="btn-figma btn-figma-red min-h-[50px] group"
             >
               <span>{{ isEn ? 'Explore Door Variants' : 'Eksplorasi Varian Pintu' }}</span>
               <ArrowDown :size="16" class="group-hover:translate-y-0.5 transition-transform" />
@@ -89,7 +89,7 @@ const scrollTo = (id: string) => {
             <button
               type="button"
               @click="scrollTo('kontak')"
-              class="px-6 sm:px-8 py-3.5 rounded-xl bg-white/10 hover:bg-white/15 active:bg-white/20 text-white border border-white/20 text-xs sm:text-sm font-bold tracking-tight backdrop-blur-md transition-all duration-200 cursor-pointer flex items-center gap-2"
+              class="btn-figma btn-figma-white min-h-[50px]"
             >
               <span>{{ isEn ? 'Project Consultation' : 'Konsultasi Proyek' }}</span>
               <ChevronRight :size="16" />

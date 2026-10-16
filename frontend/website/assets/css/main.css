@@ -1,68 +1,55 @@
 /* ==========================================================================
    TYPOGRAPHY CONFIGURATION:
-   - Raleway: Body text & letters
-   - Geist: Numbers & digits
+   - Figtree: Primary font across all pages
    ========================================================================== */
 
-/* Import via Google Fonts (letakkan di <head>, bukan di CSS, kalau pakai link tag):
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:ital,wght@0,100..900;1,100..900&family=Raleway:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
-*/
-
-/* 1. Geist khusus untuk angka & digit */
+/* 1. Local & Google Fonts Figtree Variable Font */
 @font-face {
-  font-family: 'GeistDigits';
+  font-family: 'Figtree';
   font-style: normal;
-  font-weight: 100 900;
+  font-weight: 300 900;
   font-display: swap;
-  src: local('Geist'),
-       url('/fonts/Geist-Variable.woff2') format('woff2'),
-       url('https://fonts.gstatic.com/s/geist/v5/gyByhwUxId8gMEwcGFU.woff2') format('woff2');
-  unicode-range: U+0030-0039, U+0025, U+002B, U+00B1, U+00D7, U+00F7, U+00B0, U+00B2, U+00B3, U+00B9, U+00BC-00BE, U+2070-2079, U+2080-2089, U+2212;
+  src: local('Figtree'),
+       url('/fonts/Figtree-Variable.woff2') format('woff2'),
+       url('https://fonts.gstatic.com/s/figtree/v9/_Xms-HUzqDCFdgfMm4S9DQ.woff2') format('woff2');
 }
 
 @font-face {
-  font-family: 'GeistDigits';
+  font-family: 'Figtree';
   font-style: italic;
-  font-weight: 100 900;
+  font-weight: 300 900;
   font-display: swap;
-  src: local('Geist'),
-       url('/fonts/Geist-Variable.woff2') format('woff2'),
-       url('https://fonts.gstatic.com/s/geist/v5/gyByhwUxId8gMEwcGFU.woff2') format('woff2');
-  unicode-range: U+0030-0039, U+0025, U+002B, U+00B1, U+00D7, U+00F7, U+00B0, U+00B2, U+00B3, U+00B9, U+00BC-00BE, U+2070-2079, U+2080-2089, U+2212;
+  src: local('Figtree Italic'),
+       url('/fonts/Figtree-Italic-Variable.woff2') format('woff2'),
+       url('https://fonts.gstatic.com/s/figtree/v9/_Xmu-HUzqDCFdgfMm4GND65o.woff2') format('woff2');
 }
 
-/* 2. Raleway untuk teks & huruf */
+/* Fallback compatibility aliases for any legacy GeistDigits / Raleway / Geist references */
 @font-face {
-  font-family: 'Raleway';
+  font-family: 'GeistDigits';
   font-style: normal;
-  font-weight: 100 900;
+  font-weight: 300 900;
   font-display: swap;
-  src: local('Raleway'),
-       url('/fonts/Raleway-Variable.woff2') format('woff2'),
-       url('https://fonts.gstatic.com/s/raleway/v37/1Ptug8zYS_SKggPNyC0ITw.woff2') format('woff2');
+  src: local('Figtree'),
+       url('/fonts/Figtree-Variable.woff2') format('woff2');
 }
 
 @font-face {
   font-family: 'Raleway';
-  font-style: italic;
-  font-weight: 100 900;
+  font-style: normal;
+  font-weight: 300 900;
   font-display: swap;
-  src: local('Raleway Italic'),
-       url('/fonts/Raleway-Italic-Variable.woff2') format('woff2'),
-       url('https://fonts.gstatic.com/s/raleway/v37/1Ptsg8zYS_SKggPNyCg4TYFq.woff2') format('woff2');
+  src: local('Figtree'),
+       url('/fonts/Figtree-Variable.woff2') format('woff2');
 }
 
-/* 3. Full Geist untuk styling angka standalone / eksplisit */
 @font-face {
   font-family: 'Geist';
   font-style: normal;
-  font-weight: 100 900;
+  font-weight: 300 900;
   font-display: swap;
-  src: local('Geist'),
-       url('/fonts/Geist-Variable.woff2') format('woff2'),
-       url('https://fonts.gstatic.com/s/geist/v5/gyByhwUxId8gMEwcGFU.woff2') format('woff2');
+  src: local('Figtree'),
+       url('/fonts/Figtree-Variable.woff2') format('woff2');
 }
 
 @tailwind base;
@@ -71,11 +58,23 @@
 
 @layer base {
   html, body, button, input, select, textarea, h1, h2, h3, h4, h5, h6, p, a, span, label {
-    font-family: 'GeistDigits', 'Raleway', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    font-family: 'Figtree', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    font-optical-sizing: auto;
+  }
+
+  p {
+    letter-spacing: 0em;
+  }
+
+  /* Spasi antar paragraf sesuai standar resmi Figma: 20px */
+  p + p {
+    margin-top: 20px;
   }
 
   html, body {
     @apply bg-white text-slate-800 antialiased;
+    font-family: 'Figtree', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    font-optical-sizing: auto;
     overflow-x: clip;
     width: 100%;
     max-width: 100vw;
@@ -104,17 +103,45 @@
 
 @layer utilities {
   .font-sans {
-    font-family: 'GeistDigits', 'Raleway', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif !important;
+    font-family: 'Figtree', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif !important;
+  }
+
+  .font-figtree, .figtree, [class*="figtree-"] {
+    font-family: 'Figtree', sans-serif !important;
+    font-optical-sizing: auto;
   }
 
   .font-mono {
-    font-family: 'GeistDigits', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace !important;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace !important;
   }
 
-  /* Ensure numbers use Geist with crisp tabular figures */
+  /* Ensure numbers use crisp tabular figures */
   .font-numbers, .tabular-nums {
-    font-family: 'GeistDigits', 'Geist', sans-serif !important;
+    font-family: 'Figtree', sans-serif !important;
     font-feature-settings: "tnum" 1;
+  }
+
+  /* Standar Tipografi Kencana sesuai Figma:
+     Font: Figtree 400 Regular | Size: 10px | Line-height: 100% | Paragraph spacing: 20px | Letter-spacing: 0% | Align: Justified
+  */
+  .typography-standard,
+  .figma-typography {
+    font-family: 'Figtree', sans-serif !important;
+    font-weight: 400 !important;
+    font-style: normal !important;
+    font-size: 10px !important;
+    line-height: 100% !important;
+    letter-spacing: 0em !important;
+    text-align: justify !important;
+  }
+
+  .typography-standard + .typography-standard,
+  .typography-standard p + p,
+  .figma-typography p + p,
+  .paragraph-spacing-20 p + p,
+  .paragraph-spacing-20 > p + p,
+  .space-y-20-p > p + p {
+    margin-top: 20px !important;
   }
 }
 
@@ -177,3 +204,60 @@
 .animate-hero-content-down {
   animation: heroContentDown 1.1s cubic-bezier(0.16, 1, 0.3, 1) 0.12s both;
 }
+
+/* ==========================================================================
+   FIGMA BUTTON SYSTEM (Components: Di sini, Selengkapnya, Proyek kami, Download Profile)
+   ========================================================================== */
+
+.btn-figma {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-family: 'Figtree', sans-serif;
+  font-weight: 700;
+  font-size: 0.9375rem;
+  line-height: 1.25;
+  padding: 0.75rem 1.85rem;
+  border-radius: 9999px;
+  cursor: pointer;
+  user-select: none;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-figma-white {
+  background: linear-gradient(90deg, #E2E2E2 0%, #FFFFFF 100%) !important;
+  color: #E60000 !important;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15), 0 1px 3px rgba(0, 0, 0, 0.08) !important;
+  border: none !important;
+}
+
+.btn-figma-white:hover {
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.22) !important;
+  transform: translateY(-1px) scale(1.02);
+  color: #CC0000 !important;
+}
+
+.btn-figma-white:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.btn-figma-red {
+  background: linear-gradient(90deg, #C8161D 0%, #FF1A1A 100%) !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 4px 15px rgba(200, 20, 20, 0.35), 0 2px 6px rgba(0, 0, 0, 0.12) !important;
+  border: none !important;
+}
+
+.btn-figma-red:hover {
+  filter: brightness(1.06);
+  box-shadow: 0 6px 24px rgba(200, 20, 20, 0.5) !important;
+  transform: translateY(-1px) scale(1.02);
+  color: #FFFFFF !important;
+}
+
+.btn-figma-red:active {
+  transform: translateY(0) scale(0.98);
+}

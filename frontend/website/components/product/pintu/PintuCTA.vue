@@ -70,7 +70,7 @@ const whatsappUrl = computed(() => {
               :href="whatsappUrl"
               target="_blank"
               rel="noopener noreferrer"
-              class="w-full py-4 px-6 rounded-2xl bg-red-600 hover:bg-red-700 active:bg-red-800 text-white font-bold text-xs sm:text-sm tracking-tight shadow-xl shadow-red-600/30 transition-all flex items-center justify-center gap-2.5 group cursor-pointer text-center"
+              class="btn-figma btn-figma-red w-full min-h-[50px] group cursor-pointer text-center"
             >
               <PhoneCall :size="18" />
               <span>{{ isEn ? 'Contact Halo KENCANA (WhatsApp)' : 'Hubungi Halo KENCANA (WhatsApp)' }}</span>
@@ -78,9 +78,9 @@ const whatsappUrl = computed(() => {
 
             <NuxtLink
               to="/katalog"
-              class="w-full py-3.5 px-6 rounded-2xl bg-white/10 hover:bg-white/15 text-white border border-white/20 font-bold text-xs sm:text-sm tracking-tight backdrop-blur-md transition-all flex items-center justify-center gap-2 text-center"
+              class="btn-figma btn-figma-white w-full min-h-[50px] text-center"
             >
-              <Download :size="16" />
+              <Download :size="18" />
               <span>{{ isEn ? 'Download Complete Catalog' : 'Unduh Katalog Produk Lengkap' }}</span>
             </NuxtLink>
 

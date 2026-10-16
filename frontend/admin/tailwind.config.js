@@ -35,6 +35,10 @@ export default {
           poor: '#d63638',
           poorBg: '#fcf0f1'
         }
+      },
+      fontFamily: {
+        sans: ['Figtree', 'Inter', 'ui-sans-serif', 'system-ui', '-apple-system', 'sans-serif'],
+        figtree: ['Figtree', 'sans-serif']
       }
     },
   },

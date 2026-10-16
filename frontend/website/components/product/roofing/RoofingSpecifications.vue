@@ -1,10 +1,20 @@
 <script setup lang="ts">
 import { ref, computed, onMounted, nextTick, watch } from 'vue'
-import { Maximize2, RotateCcw } from 'lucide-vue-next'
+import { Maximize2, RotateCcw, ChevronLeft, ChevronRight } from 'lucide-vue-next'
 import type { ColorSwatchItem } from '~/types/product'
 import { useI18n } from '~/composables/useI18n'
 
 const { t, locale } = useI18n()
+
+export interface Model3dItem {
+  id?: string
+  name: string
+  nameEn?: string
+  sublabel?: string
+  sublabelEn?: string
+  url: string
+  specDetails?: SpecItem[]
+}
 
 const translateLabel = (text?: string): string => {
   if (!text || locale.value !== 'en') return text || ''
@@ -36,7 +46,11 @@ const translateLabel = (text?: string): string => {
     'Bahan': 'Material',
     'SNI Bahan': 'Material SNI',
     'Ukuran Kotak': 'Square Sizes',
-    'Ukuran Persegi Panjang': 'Rectangular Sizes'
+    'Ukuran Persegi Panjang': 'Rectangular Sizes',
+    'Tipe Koneksi': 'Connection Type',
+    'Sudut Belokan': 'Bend Angle',
+    'Fungsi': 'Function',
+    'Posisi': 'Position'
   }
   return dict[text] || text
 }
@@ -63,7 +77,7 @@ interface SpecEntry {
   sublabel?: string
 }
 
-interface SpecItem {
+export interface SpecItem {
   label: string
   value?: string
   sublabel?: string
@@ -79,14 +93,86 @@ const props = withDefaults(
     cleanTypography?: boolean
     specDetails: SpecItem[]
     model3dUrl: string
+    models3d?: Model3dItem[]
+    activeModelIndex?: number
     swatches: ColorSwatchItem[]
     metrics?: MetricItem[]
   }>(),
   {
     cleanTypography: false,
-    metrics: () => []
+    metrics: () => [],
+    models3d: () => []
   }
 )
+
+const emit = defineEmits<{
+  (e: 'update:activeModelIndex', index: number): void
+}>()
+
+const internalModelIndex = ref(props.activeModelIndex ?? 0)
+
+watch(
+  () => props.activeModelIndex,
+  (newVal) => {
+    if (newVal !== undefined && newVal !== internalModelIndex.value) {
+      internalModelIndex.value = newVal
+    }
+  }
+)
+
+const activeModelIndex = computed({
+  get: () => internalModelIndex.value,
+  set: (val: number) => {
+    internalModelIndex.value = val
+    emit('update:activeModelIndex', val)
+  }
+})
+
+const hasMultipleModels = computed(() => {
+  return Array.isArray(props.models3d) && props.models3d.length > 1
+})
+
+const currentModelItem = computed<Model3dItem | null>(() => {
+  if (props.models3d && props.models3d.length > 0) {
+    const idx = Math.min(Math.max(0, activeModelIndex.value), props.models3d.length - 1)
+    return props.models3d[idx]
+  }
+  return null
+})
+
+const activeModel3dUrl = computed(() => {
+  return currentModelItem.value?.url || props.model3dUrl
+})
+
+const effectiveSpecDetails = computed(() => {
+  if (currentModelItem.value?.specDetails && currentModelItem.value.specDetails.length > 0) {
+    return currentModelItem.value.specDetails
+  }
+  return props.specDetails
+})
+
+const prevModel = () => {
+  if (!props.models3d || props.models3d.length <= 1) return
+  if (activeModelIndex.value > 0) {
+    activeModelIndex.value--
+  } else {
+    activeModelIndex.value = props.models3d.length - 1
+  }
+}
+
+const nextModel = () => {
+  if (!props.models3d || props.models3d.length <= 1) return
+  if (activeModelIndex.value < props.models3d.length - 1) {
+    activeModelIndex.value++
+  } else {
+    activeModelIndex.value = 0
+  }
+}
+
+const selectModel = (idx: number) => {
+  if (!props.models3d || idx < 0 || idx >= props.models3d.length) return
+  activeModelIndex.value = idx
+}
 
 const modelViewerRef = ref<any>(null)
 const isModelLoaded = ref(false)
@@ -200,7 +286,8 @@ const colorConfig: Record<string, ColorVariantData> = {
 const originalMaterials = new Map<number, { factor: number[]; roughness: number; metallic: number }>()
 
 const isGlbModel = computed(() => {
-  return typeof props.model3dUrl === 'string' && props.model3dUrl.toLowerCase().endsWith('.glb')
+  const url = activeModel3dUrl.value
+  return typeof url === 'string' && url.toLowerCase().endsWith('.glb')
 })
 
 const applyColorToModel = (swatch: ColorSwatchItem) => {
@@ -312,6 +399,13 @@ const resetCamera = () => {
     mv.jumpCameraToGoal?.()
   }
 }
+
+watch(activeModelIndex, () => {
+  isModelLoaded.value = false
+  nextTick(() => {
+    resetCamera()
+  })
+})
 </script>
 
 <template>
@@ -341,74 +435,171 @@ const resetCamera = () => {
     <!-- 2. Main 2-Column Section: 3D Model Viewer (Left) + Specifications & Swatches (Right) -->
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-10 items-center">
       <!-- LEFT COLUMN: Interactive 3D Model Viewer or 3D Render Image -->
-      <div class="relative w-full aspect-square sm:aspect-[4/3] lg:aspect-auto lg:h-[360px] rounded-2xl bg-gradient-to-b from-slate-50/50 to-white flex items-center justify-center overflow-hidden border border-slate-100 shadow-xs">
-        <!-- If GLB 3D model is provided -->
-        <model-viewer
-          v-if="isGlbModel"
-          ref="modelViewerRef"
-          :src="model3dUrl"
-          loading="eager"
-          alt="3D Model KENCANA Atap"
-          autoplay
-          camera-controls
-          auto-rotate
-          auto-rotate-delay="1500"
-          rotation-per-second="18deg"
-          shadow-intensity="1"
-          shadow-softness="0.75"
-          exposure="1.15"
-          camera-orbit="40deg 60deg auto"
-          min-camera-orbit="auto auto auto"
-          max-camera-orbit="auto auto auto"
-          touch-action="pan-y"
-          ar
-          interaction-prompt="none"
-          class="w-full h-full bg-transparent focus:outline-none cursor-grab active:cursor-grabbing"
-          style="--poster-color: transparent;"
-        >
-          <!-- Bottom-Right Controls: Reset Camera & Fullscreen Button -->
-          <div class="absolute bottom-2.5 right-2.5 sm:bottom-3 sm:right-3 z-10 flex items-center gap-1.5">
-            <button
-              type="button"
-              @click="resetCamera"
-              class="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-white/95 hover:bg-white text-slate-700 hover:text-red-600 shadow-sm hover:shadow border border-slate-200/90 flex items-center justify-center transition-all cursor-pointer focus:outline-none"
-              :title="t('roofing_shared.reset_3d')"
-              :aria-label="t('roofing_shared.reset_3d')"
-            >
-              <RotateCcw :size="15" />
-            </button>
-            <button
-              type="button"
-              @click="toggleFullscreen"
-              class="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-white/95 hover:bg-white text-slate-700 hover:text-red-600 shadow-sm hover:shadow border border-slate-200/90 flex items-center justify-center transition-all cursor-pointer focus:outline-none"
-              :title="t('roofing_shared.fullscreen')"
-              :aria-label="t('roofing_shared.fullscreen')"
-            >
-              <Maximize2 :size="16" />
-            </button>
+      <div class="flex flex-col gap-2.5 w-full">
+        <div class="relative w-full aspect-square sm:aspect-[4/3] lg:aspect-auto lg:h-[360px] rounded-2xl bg-gradient-to-b from-slate-50/50 to-white flex items-center justify-center overflow-hidden border border-slate-200/80 shadow-xs group/viewer">
+          
+          <!-- Top Left Active Component Badge -->
+          <div class="absolute top-3 left-3 z-10 flex items-center gap-2 pointer-events-none">
+            <div class="bg-white/95 backdrop-blur-xs text-[11px] sm:text-xs font-semibold px-3 py-1.5 rounded-full text-slate-800 border border-slate-200/90 shadow-xs flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+              <span class="font-bold tracking-tight text-slate-800">
+                {{ currentModelItem ? (locale === 'en' ? currentModelItem.nameEn || currentModelItem.name : currentModelItem.name) : (materialName || '3D Model') }}
+              </span>
+              <span v-if="hasMultipleModels" class="text-slate-400 font-normal pl-0.5">
+                ({{ activeModelIndex + 1 }}/{{ models3d.length }})
+              </span>
+            </div>
           </div>
-        </model-viewer>
 
-        <!-- Fallback 3D Isometric Render Display (for products without GLB) -->
-        <div v-else class="relative w-full h-full flex items-center justify-center p-6 select-none group">
-          <div class="absolute top-3 left-3 bg-white/90 backdrop-blur-xs text-[10.5px] font-bold px-3 py-1 rounded-full text-slate-700 border border-slate-200/90 shadow-xs flex items-center gap-1.5 z-10">
-            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-            {{ t('roofing_shared.precision_render') }}
+          <!-- Slide Navigation: Prev Button (Left) -->
+          <button
+            v-if="hasMultipleModels"
+            type="button"
+            @click="prevModel"
+            class="absolute left-2.5 sm:left-3 top-1/2 -translate-y-1/2 z-20 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white/95 hover:bg-[#C90000] text-slate-700 hover:text-white shadow-md hover:shadow-lg border border-slate-200/90 flex items-center justify-center transition-all duration-200 cursor-pointer focus:outline-none group active:scale-90 hover:scale-105"
+            :title="locale === 'en' ? 'Previous 3D Model' : 'Model 3D Sebelumnya'"
+            :aria-label="locale === 'en' ? 'Previous 3D Model' : 'Model 3D Sebelumnya'"
+          >
+            <ChevronLeft class="w-5 h-5 transition-transform group-hover:-translate-x-0.5" />
+          </button>
+
+          <!-- Slide Navigation: Next Button (Right) -->
+          <button
+            v-if="hasMultipleModels"
+            type="button"
+            @click="nextModel"
+            class="absolute right-2.5 sm:right-3 top-1/2 -translate-y-1/2 z-20 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white/95 hover:bg-[#C90000] text-slate-700 hover:text-white shadow-md hover:shadow-lg border border-slate-200/90 flex items-center justify-center transition-all duration-200 cursor-pointer focus:outline-none group active:scale-90 hover:scale-105"
+            :title="locale === 'en' ? 'Next 3D Model' : 'Model 3D Berikutnya'"
+            :aria-label="locale === 'en' ? 'Next 3D Model' : 'Model 3D Berikutnya'"
+          >
+            <ChevronRight class="w-5 h-5 transition-transform group-hover:translate-x-0.5" />
+          </button>
+
+          <!-- Loading overlay when model is downloading / rendering -->
+          <div
+            v-if="!isModelLoaded && isGlbModel"
+            class="absolute inset-0 z-10 flex flex-col items-center justify-center bg-white/80 backdrop-blur-[2px] transition-opacity duration-300 pointer-events-none"
+          >
+            <div class="w-8 h-8 rounded-full border-2 border-[#C90000] border-t-transparent animate-spin mb-2"></div>
+            <span class="text-xs text-slate-600 font-medium tracking-wide">
+              {{ locale === 'en' ? 'Loading 3D Model...' : 'Memuat Model 3D...' }}
+            </span>
           </div>
-          <img
-            :src="model3dUrl"
-            :alt="materialName || 'Model KENCANA'"
-            class="max-w-[90%] max-h-[85%] object-contain drop-shadow-xl transition-all duration-300 hover:scale-105 cursor-zoom-in"
-          />
+
+          <!-- Bottom Center Pagination Dots -->
+          <div
+            v-if="hasMultipleModels"
+            class="absolute bottom-2.5 sm:bottom-3 left-1/2 -translate-x-1/2 z-10 flex items-center gap-1.5 bg-white/90 backdrop-blur-xs px-2.5 py-1.5 rounded-full border border-slate-200/80 shadow-xs"
+          >
+            <button
+              v-for="(model, idx) in models3d"
+              :key="idx"
+              type="button"
+              @click="selectModel(idx)"
+              class="h-1.5 rounded-full transition-all duration-300 focus:outline-none cursor-pointer"
+              :class="idx === activeModelIndex ? 'w-5 bg-[#C90000]' : 'w-1.5 bg-slate-300 hover:bg-slate-400'"
+              :title="locale === 'en' ? (model.nameEn || model.name) : model.name"
+            />
+          </div>
+
+          <!-- If GLB 3D model is provided -->
+          <model-viewer
+            v-if="isGlbModel"
+            ref="modelViewerRef"
+            :src="activeModel3dUrl"
+            loading="eager"
+            :alt="currentModelItem?.name || materialName || '3D Model KENCANA'"
+            autoplay
+            camera-controls
+            auto-rotate
+            auto-rotate-delay="1500"
+            rotation-per-second="18deg"
+            shadow-intensity="1"
+            shadow-softness="0.75"
+            exposure="1.15"
+            camera-orbit="40deg 60deg auto"
+            min-camera-orbit="auto auto auto"
+            max-camera-orbit="auto auto auto"
+            touch-action="pan-y"
+            ar
+            interaction-prompt="none"
+            class="w-full h-full bg-transparent focus:outline-none cursor-grab active:cursor-grabbing"
+            style="--poster-color: transparent;"
+          >
+            <!-- Bottom-Right Controls: Reset Camera & Fullscreen Button -->
+            <div class="absolute bottom-2.5 right-2.5 sm:bottom-3 sm:right-3 z-10 flex items-center gap-1.5">
+              <button
+                type="button"
+                @click="resetCamera"
+                class="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-white/95 hover:bg-white text-slate-700 hover:text-red-600 shadow-sm hover:shadow border border-slate-200/90 flex items-center justify-center transition-all cursor-pointer focus:outline-none"
+                :title="t('roofing_shared.reset_3d')"
+                :aria-label="t('roofing_shared.reset_3d')"
+              >
+                <RotateCcw :size="15" />
+              </button>
+              <button
+                type="button"
+                @click="toggleFullscreen"
+                class="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-white/95 hover:bg-white text-slate-700 hover:text-red-600 shadow-sm hover:shadow border border-slate-200/90 flex items-center justify-center transition-all cursor-pointer focus:outline-none"
+                :title="t('roofing_shared.fullscreen')"
+                :aria-label="t('roofing_shared.fullscreen')"
+              >
+                <Maximize2 :size="16" />
+              </button>
+            </div>
+          </model-viewer>
+
+          <!-- Fallback 3D Isometric Render Display (for products without GLB) -->
+          <div v-else class="relative w-full h-full flex items-center justify-center p-6 select-none group">
+            <div class="absolute top-3 left-3 bg-white/90 backdrop-blur-xs text-[10.5px] font-bold px-3 py-1 rounded-full text-slate-700 border border-slate-200/90 shadow-xs flex items-center gap-1.5 z-10">
+              <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+              {{ t('roofing_shared.precision_render') }}
+            </div>
+            <img
+              :src="activeModel3dUrl"
+              :alt="materialName || 'Model KENCANA'"
+              class="max-w-[90%] max-h-[85%] object-contain drop-shadow-xl transition-all duration-300 hover:scale-105 cursor-zoom-in"
+            />
+          </div>
+        </div>
+
+        <!-- Component Selector Chips under 3D viewer (Quick Click) -->
+        <div v-if="hasMultipleModels" class="flex items-center gap-1.5 overflow-x-auto py-1 px-0.5 no-scrollbar">
+          <button
+            v-for="(model, idx) in models3d"
+            :key="idx"
+            type="button"
+            @click="selectModel(idx)"
+            class="px-2.5 py-1 rounded-lg text-xs whitespace-nowrap transition-all duration-200 cursor-pointer border shrink-0"
+            :class="idx === activeModelIndex
+              ? 'bg-[#C90000] text-white border-[#C90000] shadow-xs font-semibold'
+              : 'bg-white hover:bg-slate-100 text-slate-600 hover:text-slate-900 border-slate-200/90 font-medium'"
+          >
+            {{ locale === 'en' ? model.nameEn || model.name : model.name }}
+          </button>
         </div>
       </div>
 
       <!-- RIGHT COLUMN: Real Typography Specifications & Color Selector (Text Code) -->
-      <div class="flex flex-col justify-center space-y-5 sm:space-y-6">
+      <div class="flex flex-col justify-center space-y-4 sm:space-y-5">
+        <!-- Active 3D Component Header (When multiple models present) -->
+        <div v-if="hasMultipleModels && currentModelItem" class="pb-3 border-b border-slate-200/80">
+          <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-red-50 text-[#C90000] text-[11px] font-semibold tracking-wide mb-1.5">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#C90000]"></span>
+            <span>{{ locale === 'en' ? '3D Component Model' : 'Model Komponen 3D' }} ({{ activeModelIndex + 1 }}/{{ models3d.length }})</span>
+          </div>
+          <h3 class="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
+            {{ locale === 'en' ? currentModelItem.nameEn || currentModelItem.name : currentModelItem.name }}
+          </h3>
+          <p v-if="currentModelItem.sublabel" class="text-xs sm:text-sm text-slate-500 mt-0.5">
+            {{ locale === 'en' ? currentModelItem.sublabelEn || currentModelItem.sublabel : currentModelItem.sublabel }}
+          </p>
+        </div>
+
         <!-- Clean Typography Mode matching user reference -->
         <div v-if="cleanTypography" class="space-y-3.5 sm:space-y-4">
           <div
-            v-for="(item, idx) in specDetails"
+            v-for="(item, idx) in effectiveSpecDetails"
             :key="idx"
           >
             <div v-if="item.label" class="text-xs sm:text-sm font-normal text-slate-500 mb-0.5">

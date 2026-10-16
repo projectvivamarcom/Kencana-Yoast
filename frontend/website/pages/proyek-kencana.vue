@@ -451,7 +451,7 @@ onUnmounted(() => {
         <button
           type="button"
           @click="loadMore"
-          class="bg-[#D90000] hover:bg-[#B30000] text-white text-xs font-semibold px-8 py-3 rounded-full transition-all duration-200 shadow-md hover:shadow-lg active:scale-95"
+          class="btn-figma btn-figma-red min-h-[50px] px-10 text-sm"
         >
           {{ t('common.load_more', {}, 'Selanjutnya') }}
         </button>

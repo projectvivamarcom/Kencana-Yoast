@@ -52,7 +52,8 @@ export default defineNuxtConfig({
   },
 
   css: [
-    'leaflet/dist/leaflet.css'
+    'leaflet/dist/leaflet.css',
+    '~/assets/css/main.css'
   ],
 
   vite: {
@@ -80,13 +81,12 @@ export default defineNuxtConfig({
       ],
       link: [
         { rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' },
-        { rel: 'preload', as: 'font', type: 'font/woff2', href: '/fonts/Raleway-Variable.woff2', crossorigin: '' },
-        { rel: 'preload', as: 'font', type: 'font/woff2', href: '/fonts/Geist-Variable.woff2', crossorigin: '' },
+        { rel: 'preload', as: 'font', type: 'font/woff2', href: '/fonts/Figtree-Variable.woff2', crossorigin: '' },
         { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
         { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' },
         { 
           rel: 'stylesheet', 
-          href: 'https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Raleway:ital,wght@0,100..900;1,100..900&display=swap' 
+          href: 'https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&display=swap' 
         }
       ]
     }

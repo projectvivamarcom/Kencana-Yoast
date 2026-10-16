@@ -106,10 +106,10 @@ const setActive = (id: string) => {
             <!-- Action Button -->
             <NuxtLink
               :to="item.link"
-              class="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-white/20 hover:bg-white text-white hover:text-slate-900 border border-white/40 text-xs sm:text-sm font-bold backdrop-blur-md transition-all duration-300 shadow-lg hover:shadow-xl hover:scale-105"
+              class="btn-figma btn-figma-white group"
             >
-              <span>{{ locale === 'en' ? 'Learn Case Study' : 'Pelajari Studi Kasus' }}</span>
-              <ExternalLink class="w-4 h-4" />
+              <span>{{ locale === 'en' ? 'Learn More' : 'Selengkapnya' }}</span>
+              <ExternalLink class="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5" />
             </NuxtLink>
           </div>
         </div>

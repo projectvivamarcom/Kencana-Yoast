@@ -113,10 +113,10 @@ const formatCategoryText = (text?: string) => {
         <button
           v-if="showCta"
           type="button"
-          class="mt-6 px-6 py-3 rounded-full bg-[#D9B77A] text-[#1B1812] text-xs sm:text-sm font-semibold hover:bg-[#E5C68F] transition-colors duration-300 inline-flex items-center gap-2"
+          class="mt-6 btn-figma btn-figma-red inline-flex items-center gap-2"
         >
           <span>{{ locale === 'en' ? 'View Variants' : 'Lihat Varian' }}</span>
-          <ArrowDown :size="14" />
+          <ArrowDown :size="16" />
         </button>
       </div>
     </div>

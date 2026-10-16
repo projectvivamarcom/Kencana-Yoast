@@ -198,7 +198,7 @@
         <a 
           :href="pdfUrl" 
           download="KATALOG KENCANA 2026_compressed.pdf"
-          class="flex items-center space-x-1.5 px-2.5 sm:px-3 py-2 sm:py-1.5 rounded-xl text-xs font-bold text-white bg-red-600 hover:bg-red-700 shadow-md transition-all hover:scale-105 active:scale-95"
+          class="btn-figma btn-figma-red !py-1.5 !px-3.5 !text-xs !shadow-sm"
           :title="locale === 'en' ? 'Download Full PDF File (75.2 MB)' : 'Unduh Berkas PDF Lengkap (75.2 MB)'"
           aria-label="Unduh PDF"
         >

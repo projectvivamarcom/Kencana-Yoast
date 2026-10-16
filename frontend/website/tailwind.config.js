@@ -26,11 +26,12 @@ export default {
         }
       },
       fontFamily: {
-        sans: ['GeistDigits', 'Raleway', 'ui-sans-serif', 'system-ui', '-apple-system', 'sans-serif'],
-        raleway: ['Raleway', 'sans-serif'],
-        geist: ['Geist', 'sans-serif'],
-        numbers: ['GeistDigits', 'Geist', 'sans-serif'],
-        mono: ['GeistDigits', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace']
+        sans: ['Figtree', 'ui-sans-serif', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+        figtree: ['Figtree', 'sans-serif'],
+        raleway: ['Figtree', 'sans-serif'],
+        geist: ['Figtree', 'sans-serif'],
+        numbers: ['Figtree', 'sans-serif'],
+        mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace']
       }
     },
   },

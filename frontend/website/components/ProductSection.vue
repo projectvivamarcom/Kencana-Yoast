@@ -98,7 +98,7 @@ const products = computed<FeaturedProduct[]>(() => {
       image: '/assets/img/home/rangka-clean.png',
       link: '/products?cat=rangka-plafon',
       category: 'struktural',
-      imageClass: 'max-h-[82%] max-w-[80%]'
+      imageClass: 'w-[88%] sm:w-[92%] max-h-[75%]'
     },
     {
       id: '9',
@@ -134,11 +134,6 @@ const filteredProducts = computed(() => {
   if (selectedCategory.value === 'all') return products.value
   return products.value.filter(p => p.category === selectedCategory.value)
 })
-
-const getCategoryCount = (catId: string) => {
-  if (catId === 'all') return products.value.length
-  return products.value.filter(p => p.category === catId).length
-}
 </script>
 
 <template>
@@ -165,7 +160,7 @@ const getCategoryCount = (catId: string) => {
           :key="cat.id"
           type="button"
           @click="selectedCategory = cat.id"
-          class="inline-flex items-center gap-2 px-4 sm:px-5 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all duration-200 cursor-pointer shadow-2xs"
+          class="inline-flex items-center px-4 sm:px-5 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all duration-200 cursor-pointer shadow-2xs"
           :class="[
             selectedCategory === cat.id
               ? 'bg-red-600 text-white shadow-md shadow-red-600/25 ring-2 ring-red-600 scale-102 font-bold'
@@ -173,12 +168,6 @@ const getCategoryCount = (catId: string) => {
           ]"
         >
           <span>{{ cat.label }}</span>
-          <span
-            class="px-1.5 py-0.2 rounded-full text-[11px] font-bold"
-            :class="selectedCategory === cat.id ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-500'"
-          >
-            {{ getCategoryCount(cat.id) }}
-          </span>
         </button>
       </div>
 
@@ -225,11 +214,11 @@ const getCategoryCount = (catId: string) => {
       <div class="mt-14 sm:mt-16 text-center">
         <NuxtLink
           to="/produk"
-          class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-white hover:bg-red-600 text-slate-800 hover:text-white font-bold text-sm border-2 border-slate-200 hover:border-red-600 shadow-sm hover:shadow-lg hover:shadow-red-600/20 transition-all duration-300 group"
+          class="btn-figma btn-figma-white group"
         >
-          <Layers class="w-4 h-4 text-red-600 group-hover:text-white transition-colors" />
+          <Layers class="w-4 h-4 text-[#E60000] transition-colors" />
           <span>{{ locale === 'en' ? 'View Entire Kencana Product Catalog' : 'Lihat Seluruh Katalog Produk Kencana' }}</span>
-          <ArrowRight class="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+          <ArrowRight class="w-4 h-4 transition-transform group-hover:translate-x-1" />
         </NuxtLink>
       </div>
     </div>

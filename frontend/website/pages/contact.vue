@@ -186,7 +186,7 @@ useHead({
 
               <button 
                 type="submit" 
-                class="w-full min-h-[44px] py-3 bg-red-600 hover:bg-red-700 active:bg-red-800 text-white font-bold text-sm rounded-xl shadow-sm flex items-center justify-center space-x-2 transition-all"
+                class="btn-figma btn-figma-red w-full min-h-[48px]"
               >
                 <Send class="w-4 h-4" />
                 <span>{{ t('contact.submit_btn') }}</span>

@@ -46,9 +46,9 @@ const { projectBanner } = useDekoratifProducts()
           </p>
 
           <span
-            class="inline-flex items-center gap-2 bg-white text-slate-900 text-sm sm:text-base font-semibold px-5 sm:px-6 py-2.5 sm:py-3 rounded-full transition-all duration-300 group-hover:bg-red-600 group-hover:text-white group-hover:gap-3"
+            class="btn-figma btn-figma-white group-hover:btn-figma-red group-hover:gap-3"
           >
-            {{ isEn ? 'View Our Projects' : 'Lihat Proyek Kami' }}
+            <span>{{ isEn ? 'Our Projects' : 'Proyek Kami' }}</span>
             <ArrowRight class="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5" />
           </span>
         </div>

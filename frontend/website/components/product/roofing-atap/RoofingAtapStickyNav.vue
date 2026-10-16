@@ -58,7 +58,7 @@ onUnmounted(() => {
           class="px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition-all duration-200 cursor-pointer"
           :class="[
             activeSection === item.id
-              ? 'bg-[#E31E24] text-white shadow-xs'
+              ? 'btn-figma-red !text-xs !py-1.5 !px-4 shadow-sm'
               : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
           ]"
         >

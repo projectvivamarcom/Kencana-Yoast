@@ -92,8 +92,7 @@ onUnmounted(() => {
           <div class="pt-2">
             <NuxtLink 
               :to="slide.buttonLink"
-              class="inline-flex items-center justify-center min-h-[46px] px-8 sm:px-10 py-3 rounded-[6px] text-white font-bold text-sm sm:text-base tracking-wide shadow-xl transition-all duration-300 hover:brightness-110 active:scale-95"
-              style="background: linear-gradient(180deg, #E62020 0%, #C80808 100%);"
+              class="btn-figma btn-figma-red min-h-[50px] text-base tracking-wide"
             >
               {{ slide.buttonText }}
             </NuxtLink>

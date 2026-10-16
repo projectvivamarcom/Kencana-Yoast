@@ -109,9 +109,9 @@ const onKeydown = (e: KeyboardEvent, id: string) => {
               <div>
                 <NuxtLink
                   :to="item.href"
-                  class="inline-flex items-center gap-2 bg-white text-slate-900 text-xs sm:text-sm font-bold px-5 py-2.5 rounded-full shadow-md hover:bg-[#E31E24] hover:text-white transition-colors group"
+                  class="btn-figma btn-figma-white group"
                 >
-                  <span>{{ locale === 'en' ? 'Learn More' : 'Pelajari Solusi' }}</span>
+                  <span>{{ locale === 'en' ? 'Learn More' : 'Selengkapnya' }}</span>
                   <ArrowRight class="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
                 </NuxtLink>
               </div>
@@ -160,9 +160,9 @@ const onKeydown = (e: KeyboardEvent, id: string) => {
             </p>
             <NuxtLink
               :to="item.href"
-              class="inline-flex items-center gap-1.5 text-xs font-bold text-white hover:text-[#ff6b6b] transition-colors"
+              class="btn-figma btn-figma-white !text-xs !py-2 !px-5 self-start group"
             >
-              <span>{{ locale === 'en' ? 'View Details' : 'Lihat Detail' }}</span>
+              <span>{{ locale === 'en' ? 'Learn More' : 'Selengkapnya' }}</span>
               <ArrowRight class="w-3.5 h-3.5" />
             </NuxtLink>
           </div>

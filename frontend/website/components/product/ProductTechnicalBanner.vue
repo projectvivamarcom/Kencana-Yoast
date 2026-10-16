@@ -129,22 +129,22 @@ function handleTechnicalDrawingClick() {
           v-if="ctaUrl"
           :href="ctaUrl"
           target="_blank"
-          class="inline-flex items-center gap-2 px-6 py-3 rounded-full text-xs sm:text-sm font-bold text-slate-900 bg-white hover:bg-slate-50 shadow-md hover:shadow-xl transition-all duration-200 focus:outline-none focus:ring-4 focus:ring-white/40"
+          class="btn-figma btn-figma-red focus:outline-none focus:ring-4 focus:ring-red-400/40"
         >
           <span>{{ ctaText || t('product_page.consult_now') }}</span>
-          <ChevronRight :size="16" class="stroke-[2.5]" />
+          <ChevronRight :size="18" class="stroke-[2.5]" />
         </a>
 
         <button
           v-if="showButton"
           type="button"
           @click="handleTechnicalDrawingClick"
-          class="inline-flex items-center gap-2 px-6 py-3 rounded-full text-xs sm:text-sm font-bold shadow-lg transition-all duration-200 cursor-pointer focus:outline-none focus:ring-4"
-          :class="buttonClass || 'text-white bg-white/20 hover:bg-white/30 border border-white/40 backdrop-blur-xs focus:ring-white/30'"
-          :aria-label="buttonLabel || t('product_page.view_technical_drawing')"
+          class="btn-figma focus:outline-none focus:ring-4 focus:ring-white/30"
+          :class="buttonClass || 'btn-figma-white'"
+          :aria-label="buttonLabel || (locale === 'en' ? 'Click here' : 'Di sini')"
         >
-          <span>{{ buttonLabel || t('product_page.view_technical_drawing') }}</span>
-          <ChevronRight :size="16" class="stroke-[2.5]" />
+          <span>{{ buttonLabel || (locale === 'en' ? 'Click here' : 'Di sini') }}</span>
+          <ChevronRight :size="18" class="stroke-[2.5]" />
         </button>
       </div>
     </div>

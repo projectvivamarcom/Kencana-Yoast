@@ -75,7 +75,7 @@ const subscribe = () => {
               <div class="flex items-start space-x-2 pt-0.5">
                 <MapPin class="w-3.5 h-3.5 mt-0.5 shrink-0" />
                 <a href="https://www.google.com/maps/place/Gedung+KENCANA/@-7.2459844,112.7341673,17z/data=!4m15!1m8!3m7!1s0x2dd7f96f81e616a1:0x578107d6bd84db1!2sGedung+KENCANA!8m2!3d-7.2459844!4d112.7367422!10e1!16s%2Fg%2F11pb1rsskq!3m5!1s0x2dd7f96f81e616a1:0x578107d6bd84db1!8m2!3d-7.2459844!4d112.7367422!16s%2Fg%2F11pb1rsskq?entry=ttu&g_ep=EgoyMDI2MDkwMi4wIKXMDSoASAFQAw%3D%3D" target="_blank" class="hover:underline font-medium">
-                  Jl.Bubutan No.127-135 Surabaya
+                  Jl. Bubutan No. 127-135 Surabaya
                 </a>
               </div>
               <div class="flex items-center space-x-2">
@@ -205,7 +205,7 @@ const subscribe = () => {
           Copyright © 2025 <strong class="text-white font-bold">KENCANA</strong>, All rights reserved.
         </div>
         <div class="flex items-center space-x-3 sm:space-x-6 text-[11px] sm:text-xs">
-          <NuxtLink to="/contact" class="hover:text-white transition-colors">Hallo KENCANA</NuxtLink>
+          <NuxtLink to="/contact" class="hover:text-white transition-colors">Halo KENCANA</NuxtLink>
           <a href="#" @click.prevent class="hover:text-white transition-colors">Terms &amp; Conditions</a>
           <a href="#" @click.prevent class="hover:text-white transition-colors">Privacy Policy</a>
         </div>

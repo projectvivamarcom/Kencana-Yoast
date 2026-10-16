@@ -273,11 +273,11 @@ const testimonial = computed(() => {
             </div>
 
             <!-- Static Caption Text -->
-            <div class="mt-3 px-1">
-              <p class="text-sm font-semibold text-gray-500 leading-snug transition-colors duration-300 group-hover:text-red-600">
+            <div class="mt-3 px-1 flex flex-col items-center">
+              <p class="m-0 text-sm font-semibold text-gray-500 leading-snug transition-colors duration-300 group-hover:text-red-600">
                 {{ trophy.title }}
               </p>
-              <p v-if="trophy.subtitle" class="text-sm font-semibold text-gray-500 leading-snug transition-colors duration-300 group-hover:text-red-600">
+              <p v-if="trophy.subtitle" class="!mt-1 m-0 text-sm font-semibold text-gray-500 leading-snug transition-colors duration-300 group-hover:text-red-600">
                 {{ trophy.subtitle }}
               </p>
             </div>

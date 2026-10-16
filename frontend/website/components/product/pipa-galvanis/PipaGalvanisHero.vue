@@ -76,14 +76,14 @@ const { productInfo } = usePipaGalvanisProduct()
           <div class="flex flex-wrap items-center gap-3.5">
             <a
               href="#tipe-varian"
-              class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#E31E24] hover:bg-red-700 text-white font-bold text-xs sm:text-sm transition-all duration-300 shadow-lg shadow-red-900/30 hover:shadow-red-900/50 hover:scale-105"
+              class="btn-figma btn-figma-red group"
             >
               <span>Jelajahi 6 Ukuran Varian</span>
-              <ArrowRight class="w-4 h-4" />
+              <ArrowRight class="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
             </a>
             <a
               href="#spesifikasi"
-              class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-200 hover:text-white font-semibold text-xs sm:text-sm transition-colors border border-slate-700"
+              class="btn-figma btn-figma-white"
             >
               <span>Data Spesifikasi</span>
             </a>

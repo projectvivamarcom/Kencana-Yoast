@@ -127,11 +127,11 @@ const onKeydown = (e: KeyboardEvent, id: string) => {
             <!-- Action Link Button -->
             <NuxtLink
               :to="item.link"
-              class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/20 hover:bg-[#E31E24] backdrop-blur-md text-white text-xs sm:text-sm font-semibold border border-white/40 hover:border-[#E31E24] transition-all duration-300 shadow-md group/btn"
+              class="btn-figma btn-figma-white group/btn"
               @click.stop
             >
-              <span>{{ locale === 'en' ? 'Learn Case Study' : 'Pelajari Studi Kasus' }}</span>
-              <ExternalLink class="w-3.5 h-3.5 transition-transform group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" />
+              <span>{{ locale === 'en' ? 'Learn More' : 'Selengkapnya' }}</span>
+              <ExternalLink class="w-4 h-4 transition-transform group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" />
             </NuxtLink>
           </div>
         </div>

@@ -114,10 +114,10 @@ const onKeydown = (e: KeyboardEvent, id: number) => {
             :href="item.link"
             target="_blank"
             rel="noopener noreferrer"
-            class="relative z-20 inline-flex items-center gap-1.5 px-5 py-2 rounded-full bg-[#BC0000] hover:bg-red-700 text-white text-xs font-semibold shadow-lg transition-all duration-300 transform hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60"
+            class="relative z-20 btn-figma btn-figma-white group"
           >
-            <span>{{ isEn ? 'View Project' : 'Lihat Proyek' }}</span>
-            <ArrowRight class="w-3.5 h-3.5" />
+            <span>{{ isEn ? 'Learn More' : 'Selengkapnya' }}</span>
+            <ArrowRight class="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
           </a>
         </div>
 
@@ -161,10 +161,10 @@ const onKeydown = (e: KeyboardEvent, id: number) => {
             :href="item.link"
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center gap-1.5 px-4 py-1.5 font-['Plus_Jakarta_Sans',sans-serif] text-[11px] font-semibold text-white bg-[#BC0000] hover:bg-red-700 rounded-full transition-colors duration-200"
+            class="btn-figma btn-figma-white !text-xs !py-2 !px-5 group"
           >
-            {{ isEn ? 'View Project' : 'Lihat Proyek' }}
-            <ArrowRight class="w-3 h-3" />
+            <span>{{ isEn ? 'Learn More' : 'Selengkapnya' }}</span>
+            <ArrowRight class="w-3.5 h-3.5" />
           </a>
         </div>
       </div>

@@ -100,7 +100,7 @@ const pillars = computed(() => [
           </h3>
           <p class="mt-1 text-base sm:text-2xl lg:text-[30px] leading-tight tracking-tight text-slate-900">
             <span class="font-bold">{{ locale === 'en' ? 'Products' : 'Baja Ringan' }}</span>
-            <span class="font-normal text-slate-800"> {{ locale === 'en' ? 'Since 1991' : 'Sejak 1991' }}</span>
+            <span class="font-normal text-slate-800">&nbsp;{{ locale === 'en' ? 'Since 1991' : 'Sejak 1991' }}</span>
           </p>
           <img
             src="/images/general/ttt-1.svg"

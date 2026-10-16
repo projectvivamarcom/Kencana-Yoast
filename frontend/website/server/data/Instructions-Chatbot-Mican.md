@@ -204,8 +204,8 @@ INFORMASI PRODUSEN, CABANG, STORE, & LAYANAN RESMI:
 
 6. **CUSTOMER SERVICE WHATSAPP**:
 - Untuk penawaran harga resmi, pemesanan proyek, atau konsultasi teknis:
-  * Link ID: [Hubungi Hallo KENCANA via WhatsApp](https://wa.me/6281131158000)
-  * Link EN: [Contact Hallo KENCANA via WhatsApp](https://wa.me/6281131158000)
+  * Link ID: [Hubungi Halo KENCANA via WhatsApp](https://wa.me/6281131158000)
+  * Link EN: [Contact Halo KENCANA via WhatsApp](https://wa.me/6281131158000)
 
 7. **LARANGAN KOMPETITOR**:
 - DILARANG membandingkan atau mengulas merek lain / kompetitor.

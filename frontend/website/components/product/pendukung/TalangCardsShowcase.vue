@@ -67,40 +67,52 @@ const talangCards: TalangCard[] = [
     image: '/assets/talang/endcap.png'
   }
 ]
+const emit = defineEmits<{
+  (e: 'select-component', id: string): void
+}>()
 </script>
 
 <template>
-  <section class="talang-cards-showcase relative w-full bg-white pt-2 sm:pt-4 pb-10 sm:pb-14 overflow-hidden border-b border-slate-200/80 select-none">
+  <section class="talang-cards-showcase relative w-full bg-white pt-8 sm:pt-12 lg:pt-14 pb-10 sm:pb-14 overflow-hidden border-b border-slate-200/80 select-none">
     
     <div class="relative z-20 max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-12">
 
-      <!-- 6 Cards Grid (Statik, Tanpa Animasi & Efek Merah) -->
+      <!-- 6 Cards Grid (Interactive to 3D Viewer) -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-4 lg:gap-5">
         <div
           v-for="card in talangCards"
           :key="card.id"
-          class="relative bg-white rounded-2xl lg:rounded-[22px] p-4 sm:p-5 lg:p-5 border border-slate-200/70 shadow-[0_2px_12px_rgba(0,0,0,0.03)] flex flex-col justify-between"
+          @click="emit('select-component', card.id)"
+          class="relative bg-white rounded-2xl lg:rounded-[22px] p-4 sm:p-5 lg:p-5 border border-slate-200/70 shadow-[0_2px_12px_rgba(0,0,0,0.03)] hover:shadow-md hover:border-slate-300 transition-all flex flex-col justify-between cursor-pointer group"
         >
           <!-- Product Cutout Image (Statik & Bersih) -->
-          <div class="w-full h-32 sm:h-36 lg:h-40 flex items-center justify-center p-2 overflow-hidden bg-slate-50/50 rounded-xl mb-3 border border-slate-100/70">
+          <div class="w-full h-32 sm:h-36 lg:h-40 flex items-center justify-center p-2 overflow-hidden bg-slate-50/50 rounded-xl mb-3 border border-slate-100/70 group-hover:bg-slate-100/60 transition-colors">
             <img
               :src="card.image"
               :alt="card.name"
-              class="max-h-24 sm:max-h-28 lg:max-h-32 max-w-[85%] object-contain drop-shadow-[0_4px_12px_rgba(0,0,0,0.06)]"
+              class="max-h-24 sm:max-h-28 lg:max-h-32 max-w-[85%] object-contain drop-shadow-[0_4px_12px_rgba(0,0,0,0.06)] group-hover:scale-105 transition-transform duration-300"
               :style="card.imageStyle || ''"
               loading="lazy"
             />
           </div>
 
-          <!-- Typography: Judul & Deskripsi Saja (Tanpa Efek Merah) -->
+          <!-- Typography: Judul & Deskripsi Saja -->
           <div class="space-y-1.5 text-left flex-1 flex flex-col justify-between">
             <div>
-              <h3 class="text-base sm:text-lg font-bold text-slate-800 tracking-tight mb-1">
+              <h3 class="text-base sm:text-lg font-bold text-slate-800 group-hover:text-[#C90000] transition-colors tracking-tight mb-1">
                 {{ isEn ? card.nameEn : card.name }}
               </h3>
               <p class="text-xs text-[#718096] font-normal leading-relaxed line-clamp-2 sm:line-clamp-3">
                 {{ isEn ? card.descriptionEn : card.description }}
               </p>
+            </div>
+
+            <!-- Action Link to 3D View -->
+            <div class="mt-3 pt-2.5 border-t border-slate-100 flex items-center justify-between">
+              <span class="btn-figma btn-figma-white !text-xs !py-1.5 !px-3.5 !shadow-xs w-full justify-between">
+                <span>{{ isEn ? 'View 3D Model' : 'Lihat Model 3D' }}</span>
+                <span class="transition-transform group-hover:translate-x-1 font-bold">→</span>
+              </span>
             </div>
           </div>
         </div>

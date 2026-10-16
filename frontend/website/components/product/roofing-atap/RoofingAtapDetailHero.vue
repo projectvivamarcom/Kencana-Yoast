@@ -67,7 +67,7 @@ const isTechnicalModalOpen = ref(false)
             <button
               @click="isTechnicalModalOpen = true"
               type="button"
-              class="shrink-0 inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#E31E24] hover:bg-red-700 text-white font-bold text-xs transition-all shadow-sm hover:scale-105 cursor-pointer"
+              class="shrink-0 btn-figma btn-figma-white !text-xs !py-2 !px-4"
             >
               <FileImage class="w-3.5 h-3.5" />
               <span>{{ t('product_page.technical_drawing') }}</span>
@@ -99,14 +99,14 @@ const isTechnicalModalOpen = ref(false)
           <div class="flex flex-wrap items-center gap-3.5">
             <NuxtLink
               to="/contact"
-              class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#E31E24] hover:bg-red-700 text-white font-bold text-xs sm:text-sm transition-all duration-300 shadow-lg shadow-red-900/30 hover:shadow-red-900/50 hover:scale-105"
+              class="btn-figma btn-figma-red group"
             >
               <span>{{ t('product_page.consult_quotation') }}</span>
-              <ArrowRight class="w-4 h-4" />
+              <ArrowRight class="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
             </NuxtLink>
             <a
               href="#spesifikasi"
-              class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-200 hover:text-white font-semibold text-xs sm:text-sm transition-colors border border-slate-700"
+              class="btn-figma btn-figma-white"
             >
               <span>{{ locale === 'en' ? 'Specifications & 3D' : 'Spesifikasi & 3D' }}</span>
             </a>

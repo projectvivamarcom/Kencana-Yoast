@@ -426,10 +426,10 @@ onMounted(() => {
             download="Company-Profile-Kencana.pdf"
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center justify-center gap-2.5 bg-[#E32828] hover:bg-[#c41e1e] text-white font-bold text-xs sm:text-sm px-6 py-3 rounded-full shadow-md hover:shadow-lg transition-all duration-200 active:scale-95 group w-full xs:w-auto"
+            class="btn-figma btn-figma-red min-h-[50px] group w-full xs:w-auto"
           >
             <Download class="w-4 h-4 shrink-0 transition-transform duration-200 group-hover:-translate-y-0.5" />
-            <span>{{ t('company.download_compro', 'Download Company Profile') }}</span>
+            <span>{{ t('company.download_compro', 'Download Profile') }}</span>
           </a>
         </div>
       </div>
@@ -606,12 +606,6 @@ onMounted(() => {
       </h3>
     </div>
 
-    <!-- Center Big Heading with normal letter spacing -->
-    <div class="text-center my-8 sm:my-10 md:my-14">
-      <h2 class="text-2xl xs:text-3xl sm:text-4xl lg:text-5xl font-black text-black tracking-normal uppercase leading-normal">
-        {{ t('company.advantages_title') }}
-      </h2>
-    </div>
 
     <!-- Center Product 3D Interactive Models: HANYA 3D SAJA TANPA ELEMEN LAIN, TANPA TOMBOL RESET ATAU PERBESAR -->
     <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 my-6 sm:my-8 md:my-12 items-center">
@@ -746,7 +740,7 @@ onMounted(() => {
               href="/docs/SERTIFIKAT-SNI-1.pdf"
               download="Sertifikat-SNI-Kencana.pdf"
               target="_blank"
-              class="inline-flex items-center justify-center gap-2 bg-[#E32828] hover:bg-white hover:text-[#E32828] text-white border-2 border-white font-extrabold text-xs sm:text-sm px-8 py-3 sm:py-2.5 min-h-[44px] rounded-full transition-all duration-200 shadow-lg active:scale-95 w-full xs:w-auto"
+              class="btn-figma btn-figma-white w-full xs:w-auto"
             >
               <Download class="w-4 h-4" />
               <span>{{ t('company.download_btn') }}</span>
@@ -785,7 +779,7 @@ onMounted(() => {
               href="/docs/SERTIFIKAT-ISO.pdf"
               download="Sertifikat-ISO-Kencana.pdf"
               target="_blank"
-              class="inline-flex items-center justify-center gap-2 bg-[#E32828] hover:bg-white hover:text-[#E32828] text-white border-2 border-white font-extrabold text-xs sm:text-sm px-8 py-3 sm:py-2.5 min-h-[44px] rounded-full transition-all duration-200 shadow-lg active:scale-95 w-full xs:w-auto"
+              class="btn-figma btn-figma-white w-full xs:w-auto"
             >
               <Download class="w-4 h-4" />
               <span>{{ t('company.download_btn') }}</span>
