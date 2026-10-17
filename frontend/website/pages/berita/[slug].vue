@@ -201,11 +201,46 @@ const popularCategories = computed(() => [
 
 // Produk best seller
 const bestSellers = computed(() => [
-  { code: 'GT', name: 'Genteng Tora-Tora', desc: locale.value === 'en' ? 'Leak-Proof & Elegant Metal Tile' : 'Genteng Metal Anti Bocor & Elegan', isRed: true, link: '/sub-produk-roofing-wailling-genteng' },
-  { code: 'KC', name: 'Kanal C Truss SNI', desc: locale.value === 'en' ? 'Kencana Roof Truss Profile' : 'Profil Rangka Atap Kencana', isRed: false, link: '/produk-struktural-rangkaatap' },
-  { code: 'RG', name: 'Reng Asimetris Presisi', desc: locale.value === 'en' ? 'Precision Asymmetric Batten Lock' : 'Kuncian Reng Kokoh Anti Melintir', isRed: false, link: '/detail-produk-struktural-rangka-atap-reng' },
-  { code: 'KR', name: 'Atap KR 5 - 750 Spandek', desc: locale.value === 'en' ? '5-Rib Industrial & Warehouse Profile' : 'Profil 5 Gelombang Industri & Gudang', isRed: false, link: '/detail-produk-roofingwailing-atap-kr5-750' },
-  { code: 'ED', name: 'Ecodeck Decking', desc: locale.value === 'en' ? 'Permanent Concrete Formwork Deck' : 'Bondek Pengganti Bekisting Cor', isRed: false, link: '/produk-sub-struktural-struktural-decking' }
+  { 
+    code: 'GT', 
+    name: 'Genteng Tora-Tora', 
+    desc: locale.value === 'en' ? 'Leak-Proof & Elegant Metal Tile' : 'Genteng Metal Anti Bocor & Elegan', 
+    image: '/assets/roofing-walling/genteng/genteng-toratora.png',
+    isRed: true, 
+    link: '/sub-produk-roofing-wailling-genteng' 
+  },
+  { 
+    code: 'KC', 
+    name: 'Kanal C Truss SNI', 
+    desc: locale.value === 'en' ? 'Kencana Roof Truss Profile' : 'Profil Rangka Atap Kencana', 
+    image: '/assets/struktural/card-clean-kanal-c.png',
+    isRed: false, 
+    link: '/produk-struktural-rangkaatap' 
+  },
+  { 
+    code: 'RG', 
+    name: 'Reng Asimetris Presisi', 
+    desc: locale.value === 'en' ? 'Precision Asymmetric Batten Lock' : 'Kuncian Reng Kokoh Anti Melintir', 
+    image: '/assets/struktural/card-clean-reng-asimetris.png',
+    isRed: false, 
+    link: '/detail-produk-struktural-rangka-atap-reng' 
+  },
+  { 
+    code: 'KR', 
+    name: 'Atap KR 5 - 750 Spandek', 
+    desc: locale.value === 'en' ? '5-Rib Industrial & Warehouse Profile' : 'Profil 5 Gelombang Industri & Gudang', 
+    image: '/assets/roofing-walling/atap/kr5.png',
+    isRed: false, 
+    link: '/detail-produk-roofingwailing-atap-kr5-750' 
+  },
+  { 
+    code: 'ED', 
+    name: 'Ecodeck Decking', 
+    desc: locale.value === 'en' ? 'Permanent Concrete Formwork Deck' : 'Bondek Pengganti Bekisting Cor', 
+    image: '/assets/struktural/card-clean-ecodeck.png',
+    isRed: false, 
+    link: '/produk-sub-struktural-struktural-decking' 
+  }
 ])
 
 const { data: dynamicEnglishContent } = await useAsyncData(
@@ -475,7 +510,7 @@ useHead({
           </div>
 
           <!-- Article Headline (H2) -->
-          <h2 class="text-2xl sm:text-3xl lg:text-4xl font-bold text-gray-900 leading-tight mb-8">
+          <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-gray-900 tracking-tight leading-tight mb-6">
             {{ currentArticle.title }}
           </h2>
 
@@ -553,19 +588,29 @@ useHead({
                 :to="prod.link"
                 class="flex items-center justify-between p-3.5 rounded-xl bg-gray-50 border border-gray-200/80 hover:border-[#E3000F]/50 hover:bg-red-50/20 transition group"
               >
-                <div class="flex items-center gap-3">
-                  <div 
-                    class="w-10 h-10 rounded-lg flex items-center justify-center font-black text-sm"
-                    :class="prod.isRed ? 'bg-red-100 text-[#E3000F]' : 'bg-gray-200 text-gray-700'"
-                  >
-                    {{ prod.code }}
+                <div class="flex items-center gap-3 min-w-0">
+                  <div class="w-12 h-12 rounded-xl bg-white border border-gray-200/80 p-1 flex items-center justify-center shrink-0 shadow-xs group-hover:border-[#E3000F]/40 group-hover:shadow-sm transition duration-300">
+                    <img 
+                      v-if="prod.image" 
+                      :src="prod.image" 
+                      :alt="prod.name" 
+                      class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300"
+                      loading="lazy"
+                    />
+                    <div 
+                      v-else 
+                      class="w-full h-full rounded-lg flex items-center justify-center font-black text-xs"
+                      :class="prod.isRed ? 'bg-red-100 text-[#E3000F]' : 'bg-gray-200 text-gray-700'"
+                    >
+                      {{ prod.code }}
+                    </div>
                   </div>
-                  <div>
-                    <h4 class="text-sm font-bold text-gray-900 group-hover:text-[#E3000F]">{{ prod.name }}</h4>
-                    <p class="text-xs text-gray-500">{{ prod.desc }}</p>
+                  <div class="min-w-0">
+                    <h4 class="text-sm font-bold text-gray-900 group-hover:text-[#E3000F] transition-colors leading-snug line-clamp-1">{{ prod.name }}</h4>
+                    <p class="text-xs text-gray-500 leading-snug line-clamp-1">{{ prod.desc }}</p>
                   </div>
                 </div>
-                <span class="text-gray-400 group-hover:text-[#E3000F] text-sm font-bold">→</span>
+                <span class="text-gray-400 group-hover:text-[#E3000F] group-hover:translate-x-0.5 transition-all text-sm font-bold shrink-0 ml-2">→</span>
               </NuxtLink>
             </div>
           </div>
@@ -651,24 +696,26 @@ useHead({
 
 /* Styling Khusus Konten Artikel WordPress (v-html) */
 .article-content :deep(p) {
-  margin-bottom: 1.5rem;
-  line-height: 1.85;
+  margin-bottom: 1.25rem;
+  line-height: 1.8;
   color: #374151;
+  text-align: left;
 }
 
 .article-content :deep(h2) {
-  font-size: 1.65rem;
-  line-height: 1.35;
+  font-size: 1.5rem;
+  line-height: 1.3;
   font-weight: 700;
   color: #111827;
-  margin-top: 2.25rem;
-  margin-bottom: 1rem;
+  margin-top: 2rem;
+  margin-bottom: 0.875rem;
+  letter-spacing: -0.01em;
 }
 
 .article-content :deep(h3) {
-  font-size: 1.35rem;
-  line-height: 1.4;
-  font-weight: 700;
+  font-size: 1.25rem;
+  line-height: 1.35;
+  font-weight: 600;
   color: #1f2937;
   margin-top: 1.75rem;
   margin-bottom: 0.75rem;

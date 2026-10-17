@@ -73,7 +73,7 @@ export const useEcoclipProduct = () => {
     { id: 'Instalasi', label: 'Instalasi' }
   ]
 
-  const colorSwatches: ColorSwatchItem[] = []
+  const colorSwatches: ColorSwatchItem[] = getZiniumColorSwatches()
 
   const productData = {
     title: 'Ecoclip (690 & 1000)',

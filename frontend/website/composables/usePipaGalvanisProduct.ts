@@ -123,8 +123,8 @@ export const usePipaGalvanisProduct = () => {
         ? 'Compact square dimensions for fence infills, retail display racks, livestock cages, and minimalist interior crafts.'
         : 'Dimensi kotak kompak untuk pengisi jeruji pagar, rak etalase toko, kandang ternak, dan kreasi kerajinan interior minimalis.',
       bestFor: isEn.value ? 'Fence Infill Bars & Interior Crafts' : 'Jeruji Pengisi & Kerajinan Interior',
-      labelPosition: 'bottom-left',
-      imageScaleClass: 'object-right-bottom scale-[1.08] sm:scale-[1.12] translate-y-2 origin-bottom-right'
+      labelPosition: 'bottom-right',
+      imageScaleClass: 'object-left-bottom scale-[1.12] sm:scale-[1.16] translate-y-2 sm:translate-y-3 -translate-x-1 origin-bottom-left'
     },
     {
       id: 'pipa-20x40',
@@ -141,8 +141,8 @@ export const usePipaGalvanisProduct = () => {
         : 'Dimensi pipih persegi paling populer untuk jari-jari pagar minimalis, kisi kanopi, teralis pelindung, dan pengisi railing tangga.',
       bestFor: isEn.value ? 'Minimalist Fence Bars & Grilles' : 'Jari-Jari Pagar Minimalis & Teralis',
       popular: true,
-      labelPosition: 'bottom-left',
-      imageScaleClass: 'object-right-bottom scale-[1.12] sm:scale-[1.16] translate-y-2 translate-x-1 origin-bottom-right'
+      labelPosition: 'bottom-right',
+      imageScaleClass: 'object-left-bottom scale-[1.14] sm:scale-[1.18] translate-y-2 sm:translate-y-3 -translate-x-1 origin-bottom-left'
     },
     {
       id: 'pipa-15x35',

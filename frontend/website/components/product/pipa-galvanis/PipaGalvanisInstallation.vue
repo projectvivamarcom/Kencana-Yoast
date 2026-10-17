@@ -31,7 +31,7 @@ const tips = [
         <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight mb-3">
           Instalasi &amp; Ragam Aplikasi Lapangan
         </h2>
-        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal">
+        <p class="text-center text-xs sm:text-sm text-slate-600 leading-relaxed font-normal">
           Pipa hollow galvanis KENCANA sangat fleksibel difabrikasi untuk berbagai kebutuhan arsitektur hunian modern, komersial, maupun fasilitas publik.
         </p>
       </div>

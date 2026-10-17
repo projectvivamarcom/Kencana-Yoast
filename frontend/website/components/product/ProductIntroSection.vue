@@ -98,7 +98,7 @@ const resolvedShowcase = computed(() => {
           {{ tagline }}
         </h2>
 
-        <p v-if="description" class="text-xs sm:text-sm md:text-base text-slate-600 leading-relaxed font-normal max-w-2xl mx-auto">
+        <p v-if="description" class="text-center text-xs sm:text-sm md:text-base text-slate-600 leading-relaxed font-normal max-w-2xl mx-auto">
           {{ description }}
         </p>
       </div>

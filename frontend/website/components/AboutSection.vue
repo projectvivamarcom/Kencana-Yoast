@@ -125,7 +125,7 @@ const pillars = computed(() => [
           </h3>
 
           <!-- LOGO KENCANA -->
-          <div class="mt-2 w-[190px] sm:w-[220px] lg:w-[250px]">
+          <div class="mt-2 w-[190px] sm:w-[220px] lg:w-[250px] -ml-[7px] sm:-ml-[8px] lg:-ml-[9px]">
             <img
               src="/assets/img/logokmb.png"
               alt="KENCANA"

@@ -5,7 +5,9 @@ withDefaults(
   defineProps<{
     bannerBg?: string
     bannerText: string
+    highlightText?: string
     align?: 'left' | 'right' | 'center'
+    verticalPosition?: 'center' | 'bottom'
     eyebrow?: string
     bgPosition?: string
     bgSize?: string
@@ -17,6 +19,8 @@ withDefaults(
     showButton?: boolean
   }>(),
   {
+    align: 'left',
+    verticalPosition: 'center',
     showButton: true
   }
 )
@@ -30,8 +34,10 @@ defineEmits<{
   <ProductTechnicalBanner
     :banner-bg="bannerBg || '/assets/roofing-walling/atap/econine-banner.webp'"
     :banner-text="bannerText"
+    :highlight-text="highlightText"
     :technical-image="technicalImage"
     :align="align"
+    :vertical-position="verticalPosition"
     :eyebrow="eyebrow"
     :bg-position="bgPosition"
     :bg-size="bgSize"

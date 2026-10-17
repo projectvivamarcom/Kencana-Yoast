@@ -29,7 +29,7 @@ defineProps<{
         <h2 class="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
           {{ locale === 'en' ? `${productTitle} Type Options` : `Pilihan Tipe ${productTitle}` }}
         </h2>
-        <p class="text-xs sm:text-sm text-slate-500 leading-relaxed">
+        <p class="text-center text-xs sm:text-sm text-slate-500 leading-relaxed">
           {{ t('roofing_shared.type_options_desc') }}
         </p>
       </div>

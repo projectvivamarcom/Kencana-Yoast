@@ -23,7 +23,7 @@ defineProps<{
         <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight mb-3">
           {{ t('product_page.type_choices') }} {{ productTitle }}
         </h2>
-        <p class="text-sm sm:text-base text-slate-600">
+        <p class="text-center text-sm sm:text-base text-slate-600">
           {{ locale === 'en' ? 'Available in modular width options to suit building spans, assembly speed, and your project budget efficiency.' : 'Tersedia dalam varian ukuran lebar modular untuk menyesuaikan bentang bangunan, kecepatan waktu perakitan, dan efisiensi anggaran proyek Anda.' }}
         </p>
       </div>

@@ -35,7 +35,7 @@ const selectColor = (color: RoofingAtapColorItem) => {
         <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight mb-3">
           {{ t('product_page.color_choices') }} {{ productTitle }}
         </h2>
-        <p class="text-sm sm:text-base text-slate-600">
+        <p class="text-center text-sm sm:text-base text-slate-600">
           {{ locale === 'en' ? 'Available in 7 elegant oven-baked color coated choices as well as Neutral Zinium variants with corrosion-resistant glittering spangles.' : 'Tersedia dalam 7 pilihan warna elegan berbasis cat oven berkualitas tinggi (color coated) serta varian Netral Zinium dengan spangle berkilau tahan korosi.' }}
         </p>
       </div>

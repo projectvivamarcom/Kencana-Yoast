@@ -71,7 +71,7 @@ const subscribe = () => {
               {{ t('footer.head_office') }}
             </h3>
             <div class="space-y-1 text-white/95">
-              <p class="font-semibold text-white">PT <strong class="font-bold">KENCANA</strong> Maju Bersama</p>
+              <p class="font-bold text-white">PT Kencana Maju Bersama</p>
               <div class="flex items-start space-x-2 pt-0.5">
                 <MapPin class="w-3.5 h-3.5 mt-0.5 shrink-0" />
                 <a href="https://www.google.com/maps/place/Gedung+KENCANA/@-7.2459844,112.7341673,17z/data=!4m15!1m8!3m7!1s0x2dd7f96f81e616a1:0x578107d6bd84db1!2sGedung+KENCANA!8m2!3d-7.2459844!4d112.7367422!10e1!16s%2Fg%2F11pb1rsskq!3m5!1s0x2dd7f96f81e616a1:0x578107d6bd84db1!8m2!3d-7.2459844!4d112.7367422!16s%2Fg%2F11pb1rsskq?entry=ttu&g_ep=EgoyMDI2MDkwMi4wIKXMDSoASAFQAw%3D%3D" target="_blank" class="hover:underline font-medium">

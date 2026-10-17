@@ -51,7 +51,7 @@ const thumbnailSrc = computed(
       <!-- Section Title -->
       <div class="text-center max-w-xl mx-auto">
         <h2 class="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
-          {{ title || 'Petunjuk Pemasangan Ecoclip' }}
+          {{ title || (isEn ? `${productName || 'Ecoclip'} Installation Guide` : `Petunjuk Pemasangan ${productName || 'Ecoclip'}`) }}
         </h2>
       </div>
 

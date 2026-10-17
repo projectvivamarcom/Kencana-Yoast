@@ -16,7 +16,7 @@ const { specifications, productInfo } = usePipaGalvanisProduct()
         <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight mb-3">
           Spesifikasi Teknis Pipa Hollow Galvanis
         </h2>
-        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal">
+        <p class="text-center text-xs sm:text-sm text-slate-600 leading-relaxed font-normal">
           Diproduksi dengan bahan baku berkualitas dan teknologi roll-forming presisi tinggi sesuai sertifikasi standar nasional Indonesia.
         </p>
       </div>

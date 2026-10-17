@@ -12,6 +12,7 @@ const props = defineProps<{
   thumbnail?: string
   steps?: string[]
   title?: string
+  productName?: string
   videoTitle?: string
   previewSeconds?: number
 }>()
@@ -35,8 +36,17 @@ const thumbnailSrc = computed(
   () => props.thumbnail || `https://img.youtube.com/vi/${videoId.value}/maxresdefault.jpg`
 )
 
+const displayTitle = computed(() => {
+  if (props.title) return props.title
+  if (props.productName) {
+    return isEn.value ? `${props.productName} Installation Guide` : `Petunjuk Pemasangan ${props.productName}`
+  }
+  return isEn.value ? 'Louvre Installation Guide' : 'Petunjuk Pemasangan Louvre'
+})
+
 const computedVideoTitle = computed(() => {
-  return props.videoTitle || (isEn.value ? 'How to Install KENCANA Louvre' : 'Cara Pasang Louvre KENCANA')
+  if (props.videoTitle) return props.videoTitle
+  return isEn.value ? 'How to Install KENCANA Louvre' : 'Petunjuk Pemasangan Louvre KENCANA'
 })
 </script>
 
@@ -48,7 +58,7 @@ const computedVideoTitle = computed(() => {
       <!-- Section Title -->
       <div class="text-center max-w-xl mx-auto">
         <h2 class="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
-          {{ title || (isEn ? 'Precise & Easy Installation' : 'Pemasangan yang Presisi & Mudah') }}
+          {{ displayTitle }}
         </h2>
       </div>
 
@@ -62,7 +72,7 @@ const computedVideoTitle = computed(() => {
           <iframe
             v-if="isFullMode"
             :src="fullSrc"
-            :title="title || (isEn ? 'KENCANA Louvre Installation Guide Video' : 'Video Panduan Instalasi Louvre KENCANA')"
+            :title="displayTitle || (isEn ? 'KENCANA Louvre Installation Guide Video' : 'Video Petunjuk Pemasangan Louvre KENCANA')"
             class="w-full h-full border-0"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
             allowfullscreen

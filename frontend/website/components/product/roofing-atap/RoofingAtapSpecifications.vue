@@ -34,7 +34,7 @@ const openImageModal = (src: string, title: string) => {
         <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight mb-3">
           {{ t('product_page.tech_specs') }} {{ product.title }}
         </h2>
-        <p class="text-sm sm:text-base text-slate-600">
+        <p class="text-center text-sm sm:text-base text-slate-600">
           {{ locale === 'en' ? 'High precision standards certified to SNI 4096:2007 with proven quality Zinium aluminium-zinc coated steel.' : 'Standar ukuran presisi tinggi berstandar SNI 4096:2007 dengan bahan baku baja lapis aluminium seng Zinium berkualitas teruji.' }}
         </p>
       </div>

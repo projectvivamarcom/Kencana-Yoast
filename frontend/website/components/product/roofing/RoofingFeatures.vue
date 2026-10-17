@@ -51,7 +51,7 @@ const resolvedSubtitle = computed(() => {
         <h2 class="text-xl sm:text-2xl lg:text-[26px] font-bold text-slate-800 tracking-tight">
           {{ resolvedTitle }}
         </h2>
-        <p v-if="resolvedSubtitle" class="text-xs sm:text-sm text-slate-500 mt-1 max-w-xl mx-auto leading-relaxed">
+        <p v-if="resolvedSubtitle" class="text-center text-xs sm:text-sm text-slate-500 mt-1 max-w-xl mx-auto leading-relaxed">
           {{ resolvedSubtitle }}
         </p>
       </div>

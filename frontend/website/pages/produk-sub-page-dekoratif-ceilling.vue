@@ -126,6 +126,9 @@ useHead({
       <!-- Video Panduan Instalasi -->
       <ProductInstallationVideo
         :video-url="productData.installationVideoUrl"
+        :product-name="isEn ? 'Ceiling' : 'Ceiling'"
+        :title="isEn ? 'Ceiling Installation Guide' : 'Petunjuk Pemasangan Ceiling'"
+        :video-title="isEn ? 'How to Install KENCANA 3D Ceiling' : 'Petunjuk Pemasangan Ceiling 3D KENCANA'"
       />
     </main>
 

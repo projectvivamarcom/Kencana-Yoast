@@ -139,7 +139,9 @@ useHead({
       <!-- Video Panduan Instalasi (Centered) -->
       <ProductInstallationVideo
         :video-url="productData.installationVideoUrl"
-        :video-title="locale === 'en' ? `How to Install KENCANA ${productData.title}` : `Cara Pasang ${productData.title} KENCANA`"
+        :product-name="productData.title"
+        :title="locale === 'en' ? `${productData.title} Installation Guide` : `Petunjuk Pemasangan ${productData.title}`"
+        :video-title="locale === 'en' ? `How to Install KENCANA ${productData.title}` : `Petunjuk Pemasangan ${productData.title} KENCANA`"
       />
     </main>
 
