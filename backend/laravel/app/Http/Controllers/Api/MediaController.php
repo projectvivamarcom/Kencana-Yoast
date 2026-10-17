@@ -92,6 +92,9 @@ class MediaController extends Controller
             File::makeDirectory($targetDir, 0755, true, true);
         }
 
+        $allowedExtensions = ['jpg', 'jpeg', 'png', 'webp', 'gif', 'svg', 'pdf', 'mp4', 'webm', 'ogg', 'mp3', 'doc', 'docx', 'xls', 'xlsx'];
+        $dangerousExtensions = ['php', 'phtml', 'php3', 'php4', 'php5', 'php7', 'phps', 'phar', 'sh', 'bash', 'exe', 'bat', 'cmd', 'cgi', 'pl', 'py', 'asp', 'aspx', 'jsp', 'htm', 'html', 'js', 'vbs', 'htaccess'];
+
         foreach ($files as $file) {
             if (!$file->isValid()) {
                 continue;
@@ -99,8 +102,25 @@ class MediaController extends Controller
 
             $originalName = $file->getClientOriginalName();
             $ext = strtolower($file->getClientOriginalExtension());
+
+            // Keamanan: Validasi ekstensi ketat & tolak file berbahaya / executable
+            if (in_array($ext, $dangerousExtensions, true) || !in_array($ext, $allowedExtensions, true)) {
+                return response()->json([
+                    'status' => 'error',
+                    'message' => "Tipe file .{$ext} tidak diizinkan demi alasan keamanan sistem.",
+                ], 422);
+            }
+
+            // Batasi ukuran file max 25MB
+            if ($file->getSize() > 26214400) {
+                return response()->json([
+                    'status' => 'error',
+                    'message' => 'Ukuran file melebihi batas maksimal 25MB.',
+                ], 422);
+            }
+
             $nameWithoutExt = pathinfo($originalName, PATHINFO_FILENAME);
-            $cleanBaseName = Str::slug($nameWithoutExt);
+            $cleanBaseName = Str::slug($nameWithoutExt) ?: 'media';
             $uniqueFilename = $cleanBaseName . '-' . time() . '-' . Str::random(4) . '.' . $ext;
 
             // Move file to public/uploads/media/YYYY/MM/
@@ -279,15 +299,26 @@ class MediaController extends Controller
         $imageData = null;
         $ext = 'webp';
 
+        $allowedImageExts = ['webp', 'jpg', 'jpeg', 'png'];
+
         if ($request->hasFile('file')) {
             $file = $request->file('file');
-            $imageData = file_get_contents($file->getRealPath());
             $ext = strtolower($file->getClientOriginalExtension()) ?: 'webp';
+            if (!in_array($ext, $allowedImageExts, true)) {
+                return response()->json([
+                    'status' => 'error',
+                    'message' => 'Format file gambar yang diedit harus berupa webp, jpg, jpeg, atau png.',
+                ], 422);
+            }
+            $imageData = file_get_contents($file->getRealPath());
         } elseif ($request->has('image_data')) {
             $raw = $request->input('image_data');
             if (preg_match('/^data:image\/(\w+);base64,/', $raw, $type)) {
                 $ext = strtolower($type[1]);
                 $raw = substr($raw, strpos($raw, ',') + 1);
+            }
+            if (!in_array($ext, $allowedImageExts, true)) {
+                $ext = 'webp';
             }
             $imageData = base64_decode($raw);
         }

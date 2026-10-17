@@ -28,7 +28,6 @@ export default defineEventHandler(async () => {
         return {
           status: 'online',
           provider: 'ollama',
-          url: ollamaBaseUrl,
           activeModel: ollamaModel,
           availableModels: models,
           isOnline: true
@@ -41,7 +40,6 @@ export default defineEventHandler(async () => {
     return {
       status: 'fallback_ready',
       provider: 'ollama',
-      url: ollamaBaseUrl,
       activeModel: ollamaModel,
       isOnline: false,
       message: 'Ollama server offline. Smart Knowledge Engine Kencana aktif sebagai cadangan.'

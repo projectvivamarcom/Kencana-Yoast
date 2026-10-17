@@ -54,22 +54,13 @@ Route::prefix('v1')->group(function () {
         ]);
     });
 
-    // Media Library API Endpoints
-    Route::get('/media', [\App\Http\Controllers\Api\MediaController::class, 'index']);
-    Route::get('/media/{id}', [\App\Http\Controllers\Api\MediaController::class, 'show']);
-    Route::post('/media', [\App\Http\Controllers\Api\MediaController::class, 'store']);
-    Route::put('/media/{id}', [\App\Http\Controllers\Api\MediaController::class, 'update']);
-    Route::post('/media/{id}/edit', [\App\Http\Controllers\Api\MediaController::class, 'editImage']);
-    Route::delete('/media/{id}', [\App\Http\Controllers\Api\MediaController::class, 'destroy']);
-    Route::post('/media/bulk-delete', [\App\Http\Controllers\Api\MediaController::class, 'bulkDestroy']);
-
     // Career Profile Photo Proxy (CORS Enabled for canvas cropper)
     Route::get('/career-profile/photo-proxy', function (Request $request) {
         $path = $request->query('path');
-        if (!$path) {
-            return response()->json(['error' => 'Missing path parameter'], 400);
+        if (!$path || str_contains($path, '..')) {
+            return response()->json(['error' => 'Invalid path parameter'], 400);
         }
-        $cleaned = str_replace(['..', '/storage/'], ['', ''], $path);
+        $cleaned = str_replace('/storage/', '', $path);
         $disk = \Illuminate\Support\Facades\Storage::disk('public');
         if (!$disk->exists($cleaned)) {
             return response()->json(['error' => 'Photo not found'], 404);
@@ -83,54 +74,6 @@ Route::prefix('v1')->group(function () {
             'Access-Control-Allow-Origin' => '*',
             'Access-Control-Allow-Methods' => 'GET, OPTIONS',
             'Access-Control-Allow-Headers' => '*',
-        ]);
-    });
-
-    // Admin & CMS Articles API
-    Route::get('/articles', function (Request $request) {
-        $query = \App\Models\Article::query();
-
-        if ($request->has('status') && $request->status !== 'all') {
-            $query->where('status', strtolower($request->status));
-        }
-
-        if ($request->has('category') && $request->category !== 'all') {
-            $query->where('category', $request->category);
-        }
-
-        if ($request->has('search') && !empty($request->search)) {
-            $q = $request->search;
-            $query->where(function ($sq) use ($q) {
-                $sq->where('title', 'like', "%{$q}%")
-                   ->orWhere('author', 'like', "%{$q}%")
-                   ->orWhere('slug', 'like', "%{$q}%");
-            });
-        }
-
-        $articles = $query->latest('published_at')->get();
-
-        return response()->json([
-            'status' => 'success',
-            'total' => $articles->count(),
-            'data' => $articles
-        ]);
-    });
-
-    Route::get('/articles/{id}', function ($id) {
-        $article = \App\Models\Article::findOrFail($id);
-        return response()->json([
-            'status' => 'success',
-            'data' => $article
-        ]);
-    });
-
-    Route::put('/articles/{id}', function (Request $request, $id) {
-        $article = \App\Models\Article::findOrFail($id);
-        $article->update($request->all());
-        return response()->json([
-            'status' => 'success',
-            'message' => 'Artikel berhasil diperbarui',
-            'data' => $article
         ]);
     });
 
@@ -152,7 +95,44 @@ Route::prefix('v1')->group(function () {
         Route::post('/products', [VerificationController::class, 'createProduct'])
             ->middleware('permission:products.create');
 
-        // Articles Endpoints
+        // Articles Endpoints (Protected with RBAC)
+        Route::get('/articles', function (Request $request) {
+            $query = \App\Models\Article::query();
+
+            if ($request->has('status') && $request->status !== 'all') {
+                $query->where('status', strtolower($request->status));
+            }
+
+            if ($request->has('category') && $request->category !== 'all') {
+                $query->where('category', $request->category);
+            }
+
+            if ($request->has('search') && !empty($request->search)) {
+                $q = $request->search;
+                $query->where(function ($sq) use ($q) {
+                    $sq->where('title', 'like', "%{$q}%")
+                       ->orWhere('author', 'like', "%{$q}%")
+                       ->orWhere('slug', 'like', "%{$q}%");
+                });
+            }
+
+            $articles = $query->latest('published_at')->get();
+
+            return response()->json([
+                'status' => 'success',
+                'total' => $articles->count(),
+                'data' => $articles
+            ]);
+        })->middleware('permission:articles.view');
+
+        Route::get('/articles/{id}', function ($id) {
+            $article = \App\Models\Article::findOrFail($id);
+            return response()->json([
+                'status' => 'success',
+                'data' => $article
+            ]);
+        })->middleware('permission:articles.view');
+
         Route::post('/articles', [VerificationController::class, 'createArticle'])
             ->middleware('permission:articles.create');
         Route::put('/articles/{id}', function (Request $request, $id) {
@@ -163,7 +143,7 @@ Route::prefix('v1')->group(function () {
                 'message' => 'Artikel berhasil diperbarui',
                 'data' => $article
             ]);
-        });
+        })->middleware('permission:articles.update');
         Route::delete('/articles/{id}', function ($id) {
             $article = \App\Models\Article::findOrFail($id);
             $article->delete();
@@ -171,7 +151,23 @@ Route::prefix('v1')->group(function () {
                 'status' => 'success',
                 'message' => 'Artikel berhasil dihapus'
             ]);
-        });
+        })->middleware('permission:articles.delete');
+
+        // Media Library API Endpoints (Protected with RBAC)
+        Route::get('/media', [\App\Http\Controllers\Api\MediaController::class, 'index'])
+            ->middleware('permission:media.view');
+        Route::get('/media/{id}', [\App\Http\Controllers\Api\MediaController::class, 'show'])
+            ->middleware('permission:media.view');
+        Route::post('/media', [\App\Http\Controllers\Api\MediaController::class, 'store'])
+            ->middleware('permission:media.create');
+        Route::put('/media/{id}', [\App\Http\Controllers\Api\MediaController::class, 'update'])
+            ->middleware('permission:media.update');
+        Route::post('/media/{id}/edit', [\App\Http\Controllers\Api\MediaController::class, 'editImage'])
+            ->middleware('permission:media.update');
+        Route::delete('/media/{id}', [\App\Http\Controllers\Api\MediaController::class, 'destroy'])
+            ->middleware('permission:media.delete');
+        Route::post('/media/bulk-delete', [\App\Http\Controllers\Api\MediaController::class, 'bulkDestroy'])
+            ->middleware('permission:media.delete');
 
         // Careers Endpoints (Forbidden for Admin and Content Writer)
         Route::get('/careers', [VerificationController::class, 'getCareers'])

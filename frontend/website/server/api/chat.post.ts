@@ -1,4 +1,4 @@
-import { defineEventHandler, readBody, createError } from 'h3'
+import { defineEventHandler, readBody, createError, getRequestIP } from 'h3'
 import fs from 'node:fs'
 import path from 'node:path'
 
@@ -397,28 +397,86 @@ async function fetchQdrantKnowledge(query: string, config: any): Promise<string>
 }
 
 // ─────────────────────────────────────────────
+// RATE LIMITER & INPUT VALIDATION (DoS & Cost Exhaustion Protection)
+// ─────────────────────────────────────────────
+const RATE_LIMIT_WINDOW_MS = 60 * 1000 // 1 menit
+const MAX_REQUESTS_PER_WINDOW = 20     // max 20 request per IP per menit
+const ipRateLimitMap = new Map<string, { count: number; resetTime: number }>()
+
+function isRateLimited(ip: string): boolean {
+  const now = Date.now()
+
+  // Bersihkan cache jika ukuran map terlalu besar
+  if (ipRateLimitMap.size > 5000) {
+    for (const [key, val] of ipRateLimitMap.entries()) {
+      if (now > val.resetTime) ipRateLimitMap.delete(key)
+    }
+  }
+
+  const record = ipRateLimitMap.get(ip)
+  if (!record || now > record.resetTime) {
+    ipRateLimitMap.set(ip, { count: 1, resetTime: now + RATE_LIMIT_WINDOW_MS })
+    return false
+  }
+
+  if (record.count >= MAX_REQUESTS_PER_WINDOW) {
+    return true
+  }
+
+  record.count++
+  return false
+}
+
+// ─────────────────────────────────────────────
 // MAIN HANDLER
 // ─────────────────────────────────────────────
 export default defineEventHandler(async (event) => {
+  // 1. Rate Limiting Check
+  const clientIp = getRequestIP(event, { xForwardedFor: true }) || '127.0.0.1'
+  if (isRateLimited(clientIp)) {
+    throw createError({
+      statusCode: 429,
+      statusMessage: 'Terlalu banyak permintaan. Silakan tunggu 1 menit sebelum mengirim pesan kembali.'
+    })
+  }
+
   const config = useRuntimeConfig()
   const body = await readBody(event).catch(() => ({}))
 
   const messages: ChatMessage[] = body.messages || []
-  let latestMessage = body.message || ''
+  let latestMessage = typeof body.message === 'string' ? body.message.trim() : ''
 
   if (!latestMessage && messages.length > 0) {
     const lastUserMsg = [...messages].reverse().find(m => m.role === 'user')
-    if (lastUserMsg) latestMessage = lastUserMsg.content
+    if (lastUserMsg && typeof lastUserMsg.content === 'string') {
+      latestMessage = lastUserMsg.content.trim()
+    }
   }
 
   if (!latestMessage) {
     throw createError({ statusCode: 400, statusMessage: 'Pesan tidak boleh kosong.' })
   }
 
+  // 2. Batasan Panjang Karakter Teks (Maksimal 1.500 karakter)
+  if (latestMessage.length > 1500) {
+    throw createError({
+      statusCode: 400,
+      statusMessage: 'Pesan terlalu panjang. Maksimal 1.500 karakter per pesan.'
+    })
+  }
+
+  const userImage = typeof body.image === 'string' ? body.image : ''
+
+  // 3. Batasan Ukuran Gambar Base64 (Maksimal ~5MB)
+  if (userImage && userImage.length > 7000000) {
+    throw createError({
+      statusCode: 400,
+      statusMessage: 'Ukuran file gambar terlalu besar. Maksimal 5MB.'
+    })
+  }
+
   const userLocale = (body.locale || '').toLowerCase()
   const isEnglish = detectIsEnglish(latestMessage, userLocale)
-
-  const userImage = body.image || ''
 
   // ── RAG Qdrant (skip jika gambar generik)
   const isGenericImageQ = userImage && (latestMessage.length < 25 ||

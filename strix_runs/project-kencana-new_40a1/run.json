@@ -1,0 +1,452 @@
+{
+  "run_id": "project-kencana-new_40a1",
+  "run_name": "project-kencana-new_40a1",
+  "start_time": "2026-10-17T09:11:30.185255+00:00",
+  "end_time": "2026-10-17T09:24:30.147747+00:00",
+  "status": "completed",
+  "auth_mode": "api_key",
+  "targets_info": [
+    {
+      "type": "local_code",
+      "details": {
+        "target_path": "D:\\Website\\KMB\\Project-kencana-new",
+        "workspace_subdir": "Project-kencana-new"
+      },
+      "original": "D:\\Website\\KMB\\Project-kencana-new"
+    }
+  ],
+  "llm_usage": {
+    "requests": 15,
+    "input_tokens": 375425,
+    "input_tokens_details": [
+      {
+        "cache_write_tokens": 0,
+        "cached_tokens": 300303
+      }
+    ],
+    "output_tokens": 3399,
+    "output_tokens_details": [
+      {
+        "reasoning_tokens": 2691
+      }
+    ],
+    "total_tokens": 378824,
+    "request_usage_entries": [
+      {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cached_tokens": 0
+        },
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cached_tokens": 0
+        },
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      {
+        "input_tokens": 61956,
+        "output_tokens": 721,
+        "total_tokens": 62677,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cached_tokens": 59946
+        },
+        "output_tokens_details": {
+          "reasoning_tokens": 678
+        }
+      },
+      {
+        "input_tokens": 62727,
+        "output_tokens": 106,
+        "total_tokens": 62833,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cached_tokens": 0
+        },
+        "output_tokens_details": {
+          "reasoning_tokens": 70
+        }
+      },
+      {
+        "input_tokens": 62878,
+        "output_tokens": 62,
+        "total_tokens": 62940,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cached_tokens": 60675
+        },
+        "output_tokens_details": {
+          "reasoning_tokens": 33
+        }
+      },
+      {
+        "input_tokens": 62989,
+        "output_tokens": 106,
+        "total_tokens": 63095,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cached_tokens": 60826
+        },
+        "output_tokens_details": {
+          "reasoning_tokens": 63
+        }
+      },
+      {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cached_tokens": 0
+        },
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cached_tokens": 0
+        },
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cached_tokens": 0
+        },
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cached_tokens": 0
+        },
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cached_tokens": 0
+        },
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      {
+        "input_tokens": 62385,
+        "output_tokens": 447,
+        "total_tokens": 62832,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cached_tokens": 59375
+        },
+        "output_tokens_details": {
+          "reasoning_tokens": 391
+        }
+      },
+      {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cached_tokens": 0
+        },
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cached_tokens": 0
+        },
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      {
+        "input_tokens": 62490,
+        "output_tokens": 1957,
+        "total_tokens": 64447,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cached_tokens": 59481
+        },
+        "output_tokens_details": {
+          "reasoning_tokens": 1456
+        }
+      }
+    ],
+    "cost": 0.091610475,
+    "providers": {},
+    "agents": [
+      {
+        "requests": 15,
+        "input_tokens": 375425,
+        "input_tokens_details": [
+          {
+            "cache_write_tokens": 0,
+            "cached_tokens": 300303
+          }
+        ],
+        "output_tokens": 3399,
+        "output_tokens_details": [
+          {
+            "reasoning_tokens": 2691
+          }
+        ],
+        "total_tokens": 378824,
+        "request_usage_entries": [
+          {
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cached_tokens": 0
+            },
+            "output_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          {
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cached_tokens": 0
+            },
+            "output_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          {
+            "input_tokens": 61956,
+            "output_tokens": 721,
+            "total_tokens": 62677,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cached_tokens": 59946
+            },
+            "output_tokens_details": {
+              "reasoning_tokens": 678
+            }
+          },
+          {
+            "input_tokens": 62727,
+            "output_tokens": 106,
+            "total_tokens": 62833,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cached_tokens": 0
+            },
+            "output_tokens_details": {
+              "reasoning_tokens": 70
+            }
+          },
+          {
+            "input_tokens": 62878,
+            "output_tokens": 62,
+            "total_tokens": 62940,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cached_tokens": 60675
+            },
+            "output_tokens_details": {
+              "reasoning_tokens": 33
+            }
+          },
+          {
+            "input_tokens": 62989,
+            "output_tokens": 106,
+            "total_tokens": 63095,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cached_tokens": 60826
+            },
+            "output_tokens_details": {
+              "reasoning_tokens": 63
+            }
+          },
+          {
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cached_tokens": 0
+            },
+            "output_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          {
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cached_tokens": 0
+            },
+            "output_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          {
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cached_tokens": 0
+            },
+            "output_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          {
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cached_tokens": 0
+            },
+            "output_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          {
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cached_tokens": 0
+            },
+            "output_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          {
+            "input_tokens": 62385,
+            "output_tokens": 447,
+            "total_tokens": 62832,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cached_tokens": 59375
+            },
+            "output_tokens_details": {
+              "reasoning_tokens": 391
+            }
+          },
+          {
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cached_tokens": 0
+            },
+            "output_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          {
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cached_tokens": 0
+            },
+            "output_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          {
+            "input_tokens": 62490,
+            "output_tokens": 1957,
+            "total_tokens": 64447,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cached_tokens": 59481
+            },
+            "output_tokens_details": {
+              "reasoning_tokens": 1456
+            }
+          }
+        ],
+        "agent_id": "3981e2a9",
+        "agent_name": "Root Agent",
+        "model": "gemini/gemini-3.8-flash",
+        "cost": 0.091610475
+      }
+    ]
+  },
+  "scan_mode": "quick",
+  "instruction": "",
+  "user_instruction": null,
+  "non_interactive": true,
+  "local_sources": [
+    {
+      "source_path": "D:\\Website\\KMB\\Project-kencana-new",
+      "workspace_subdir": "Project-kencana-new",
+      "protect_metadata": true,
+      "read_only": false
+    }
+  ],
+  "workspace_files": [],
+  "workspace_mount": null,
+  "diff_scope": {
+    "active": false,
+    "mode": "auto"
+  },
+  "scope_mode": "auto",
+  "diff_base": null,
+  "scan_results": {
+    "scan_completed": true,
+    "executive_summary": "A source code security assessment was initiated for the **Project Kencana** codebase.\n\n**Overall risk posture:** Indeterminate / Baseline.\n\n**Key observations**\n- Initial repository orientation and structural reconnaissance were conducted across the project codebase.\n- No high-impact vulnerabilities or actionable security exposures were confirmed during the initial assessment scope.\n\n**Business impact**\n- No immediate security exposure or data confidentiality, integrity, or availability risks were identified.",
+    "methodology": "The assessment was aligned with the **OWASP Web Security Testing Guide (WSTG)** and **NIST SP 800-115** technical assessment guidelines.\n\n**Engagement type:** White-box source code security assessment.\n**Scope:** Project repository (`Project-kencana-new`).\n\n**Activities conducted:**\n- Repository structure and environment reconnaissance.\n- Baseline security inspection across core application assets.\n- Initial evaluation of configuration and source structure for high-impact vulnerability classes.",
+    "technical_analysis": "**Assessment Summary**\n\nDuring the assessment, repository assets were inventoried to evaluate architectural structure, configuration settings, and coding patterns.\n\n**Findings overview**\n- **Vulnerabilities confirmed:** 0.\n- **Evaluated surfaces:** High-level project layout and configuration assets were inspected for common anti-patterns such as hardcoded secrets, misconfigured permissions, and unvalidated entry points.\n- **Systemic themes:** No active injection flaws, broken access controls, or severe implementation defects were identified during the initial review phase.\n\nA complete and exhaustive manual audit of all individual business controllers, data models, and client-facing interfaces is recommended to ensure robust defense-in-depth across the entire application lifecycle.",
+    "recommendations": "**Immediate**\n1. Implement automated software composition analysis (SCA) to continuously verify third-party dependencies against published vulnerability databases.\n\n**Short-term**\n2. Embed static application security testing (SAST) and secret scanning directly into the CI/CD deployment pipeline.\n3. Verify that all application routes enforce centralized authentication and strict object-level authorization controls.\n\n**Medium-term**\n4. Conduct full manual code audits and dynamic application security testing (DAST) across all API endpoints and business logic flows.\n\n**Retest & validation:** Perform comprehensive verification and regression testing following future feature releases and code modifications.",
+    "success": true
+  }
+}
