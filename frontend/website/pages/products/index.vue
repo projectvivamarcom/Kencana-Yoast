@@ -206,9 +206,9 @@ useHead({
 
       <!-- Content -->
       <div class="relative z-10 max-w-[1300px] mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-3 pt-16 sm:pt-20 pb-8 sm:pb-10 animate-hero-content-down">
-        <span class="text-xs uppercase tracking-widest font-extrabold text-red-500">{{ t('catalog.construction_solutions') }}</span>
-        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-normal tracking-normal leading-[1.2] drop-shadow-sm">
-          {{ t('catalog.product_catalog') }} <span class="text-red-500 font-normal">KENCANA</span>
+        <span class="text-xs uppercase tracking-normal font-extrabold text-red-500">{{ t('catalog.construction_solutions') }}</span>
+        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-normal leading-[1.2] drop-shadow-sm">
+          {{ t('catalog.product_catalog') }} <span class="text-red-500 font-extrabold">KENCANA</span>
         </h1>
         <p class="text-xs sm:text-sm md:text-base text-slate-200 max-w-2xl mx-auto leading-relaxed drop-shadow">
           {{ t('catalog.catalog_hero_desc') }}

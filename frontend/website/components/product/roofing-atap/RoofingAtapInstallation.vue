@@ -59,7 +59,7 @@ const generalSteps = computed(() => {
         <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight mb-3">
           {{ t('product_page.installation_guide') }} {{ productTitle }}
         </h2>
-        <p class="text-sm sm:text-base text-slate-600">
+        <p class="text-center text-sm sm:text-base text-slate-600">
           {{ locale === 'en' ? 'Follow official installation standards from KENCANA to ensure sturdy, neat, and long-term leak-proof roof structures.' : 'Ikuti standar prosedur instalasi resmi dari KENCANA untuk menjamin struktur atap kokoh, rapi, dan tahan bocor dalam jangka panjang.' }}
         </p>
       </div>

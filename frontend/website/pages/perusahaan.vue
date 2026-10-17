@@ -435,10 +435,10 @@ onMounted(() => {
 
       <!-- Description + Download & View PDF Buttons -->
       <div class="md:col-span-8 lg:col-span-5 space-y-4 text-sm sm:text-[15px] text-[#1A1A1A]/85 leading-relaxed">
-        <p class="text-justify leading-relaxed">
+        <p class="text-left leading-relaxed">
           {{ t('company.history_desc_1') }}
         </p>
-        <p class="text-justify leading-relaxed">
+        <p class="text-left leading-relaxed">
           {{ t('company.history_desc_2') }}
         </p>
 

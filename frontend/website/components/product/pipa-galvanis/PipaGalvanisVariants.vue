@@ -23,7 +23,7 @@ const selectVariant = (v: PipaVariant) => {
         <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight mb-3">
           6 Varian Dimensi Pipa Hollow Galvanis
         </h2>
-        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal">
+        <p class="text-center text-xs sm:text-sm text-slate-600 leading-relaxed font-normal">
           Pilihan ukuran penampang kotak dan persegi panjang berstandar SNI 07-2053-2006 dengan panjang standar pabrik 6 meter untuk berbagai kebutuhan arsitektural dan struktural.
         </p>
       </div>

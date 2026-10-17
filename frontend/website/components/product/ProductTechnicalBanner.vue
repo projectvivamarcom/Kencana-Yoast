@@ -37,8 +37,8 @@ const props = withDefaults(defineProps<Props>(), {
   bannerBg: '',
   bannerBgImage: '',
   eyebrow: '',
-  align: 'center',
-  verticalPosition: 'bottom',
+  align: 'left',
+  verticalPosition: 'center',
   ctaText: '',
   ctaUrl: '',
   buttonLabel: '',
@@ -99,19 +99,19 @@ function handleTechnicalDrawingClick() {
     <!-- Directional gradient or subtle dark overlay for text readability -->
     <div
       v-if="overlayClass !== 'none'"
-      class="absolute inset-0 backdrop-blur-[0.5px]"
-      :class="overlayClass || (align === 'right' ? 'bg-gradient-to-l from-black/80 via-black/50 to-black/20' : align === 'left' ? 'bg-gradient-to-r from-black/80 via-black/50 to-black/20' : 'bg-gradient-to-t from-black/60 via-black/30 to-black/10')"
+      class="absolute inset-0"
+      :class="overlayClass || (align === 'right' ? 'bg-gradient-to-l from-black/50 via-black/20 to-transparent' : align === 'left' ? 'bg-gradient-to-r from-black/35 via-black/10 to-transparent' : 'bg-gradient-to-t from-black/60 via-black/30 to-black/10')"
     ></div>
 
     <div
-      class="relative z-10 w-full max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-12 flex flex-col justify-end gap-4 sm:gap-5"
+      class="relative z-10 w-full max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-12 flex flex-col gap-4 sm:gap-5"
       :class="[
         align === 'right' ? 'items-end text-right' : align === 'left' ? 'items-start text-left' : 'items-center text-center',
-        verticalPosition === 'center' ? 'py-10 sm:py-14 lg:py-16' : 'pt-24 sm:pt-32 md:pt-40 pb-8 sm:pb-12 md:pb-14'
+        verticalPosition === 'center' ? 'justify-center py-12 sm:py-16 lg:py-20' : 'justify-end pt-24 sm:pt-32 md:pt-40 pb-8 sm:pb-12 md:pb-14'
       ]"
     >
       <div
-        class="max-w-2xl sm:max-w-3xl space-y-3 sm:space-y-4"
+        class="max-w-md sm:max-w-lg lg:max-w-xl space-y-3 sm:space-y-4"
         :class="align === 'right' ? 'text-right ml-auto mr-0' : align === 'left' ? 'text-left mr-auto ml-0' : 'text-center mx-auto'"
       >
         <!-- Eyebrow Label (only shown when explicitly provided) -->

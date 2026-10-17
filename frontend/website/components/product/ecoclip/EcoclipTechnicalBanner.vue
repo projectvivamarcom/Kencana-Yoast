@@ -5,13 +5,18 @@ withDefaults(
   defineProps<{
     bannerBg?: string
     bannerText?: string
+    highlightText?: string
     buttonText?: string
+    align?: 'left' | 'right' | 'center'
+    verticalPosition?: 'center' | 'bottom'
   }>(),
   {
     bannerBg: '/assets/roofing-walling/atap/banner-ecoclip.jpg',
     bannerText:
       'Atap yang dirancang dengan sistem overlapping yang presisi, dimana lembaran atap tidak mengalami pelubangan (Boltless)',
-    buttonText: 'Gambar Teknis'
+    buttonText: 'Gambar Teknis',
+    align: 'left',
+    verticalPosition: 'center'
   }
 )
 
@@ -24,8 +29,10 @@ defineEmits<{
   <ProductTechnicalBanner
     :banner-bg="bannerBg"
     :banner-text="bannerText"
+    :highlight-text="highlightText"
     :button-label="buttonText"
-    align="center"
+    :align="align"
+    :vertical-position="verticalPosition"
     @open-technical-drawing="$emit('open-technical-drawing')"
   />
 </template>

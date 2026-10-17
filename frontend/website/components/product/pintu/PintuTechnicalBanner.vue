@@ -7,10 +7,14 @@ withDefaults(
     bannerText?: string
     highlightText?: string
     eyebrow?: string
+    align?: 'left' | 'right' | 'center'
+    verticalPosition?: 'center' | 'bottom'
   }>(),
   {
     bannerText: 'Pintu Baja Ringan Kuat, Presisi dan Tahan Rayap untuk',
-    highlightText: 'Estetika Bangunan Modern.'
+    highlightText: 'Estetika Bangunan Modern.',
+    align: 'left',
+    verticalPosition: 'center'
   }
 )
 
@@ -25,6 +29,8 @@ defineEmits<{
     :banner-text="bannerText"
     :highlight-text="highlightText"
     :eyebrow="eyebrow"
+    :align="align"
+    :vertical-position="verticalPosition"
     @open-technical-drawing="$emit('open-technical-drawing')"
   />
 </template>

@@ -506,11 +506,11 @@ const continueWhatsAppChat = (item: EstimationRecord) => {
                   <span 
                     class="px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider"
                     :class="{
-                      'bg-amber-100 text-amber-700': app.status === 'pending',
-                      'bg-blue-100 text-blue-700': app.status === 'reviewed',
-                      'bg-purple-100 text-purple-700': app.status === 'interview',
-                      'bg-emerald-100 text-emerald-700': app.status === 'accepted',
-                      'bg-slate-100 text-slate-600': app.status === 'rejected'
+                      'bg-gray-100 text-gray-700': app.status === 'pending',
+                      'bg-gray-100 text-gray-800': app.status === 'reviewed',
+                      'bg-gray-900 text-white': app.status === 'interview',
+                      'bg-red-600 text-white': app.status === 'accepted',
+                      'bg-red-50 text-red-700': app.status === 'rejected'
                     }"
                   >
                     {{ app.status }}

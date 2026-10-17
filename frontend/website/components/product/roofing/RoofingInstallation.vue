@@ -15,6 +15,7 @@ const props = defineProps<{
   steps?: string[]
   safetyWarning?: string
   videoCaption?: string
+  productName?: string
   previewSeconds?: number
 }>()
 
@@ -38,8 +39,20 @@ const thumbnailSrc = computed(
   () => props.thumbnail || `https://img.youtube.com/vi/${videoId.value}/maxresdefault.jpg`
 )
 
+const displayTitle = computed(() => {
+  if (props.title) return props.title
+  if (props.productName) {
+    return isEn.value ? `${props.productName} Installation Guide` : `Petunjuk Pemasangan ${props.productName}`
+  }
+  return t('roofing_shared.installation_guide_title') || (isEn.value ? 'Installation Guide' : 'Panduan & Petunjuk Instalasi')
+})
+
 const computedVideoTitle = computed(() => {
-  return props.videoCaption || t('roofing_shared.installation_guide_title') || (isEn.value ? 'KENCANA Installation Guide' : 'Petunjuk Pemasangan KENCANA')
+  if (props.videoCaption) return props.videoCaption
+  if (props.productName) {
+    return isEn.value ? `How to Install KENCANA ${props.productName}` : `Petunjuk Pemasangan ${props.productName} KENCANA`
+  }
+  return t('roofing_shared.installation_guide_title') || (isEn.value ? 'KENCANA Installation Guide' : 'Petunjuk Pemasangan KENCANA')
 })
 </script>
 
@@ -50,7 +63,7 @@ const computedVideoTitle = computed(() => {
       <!-- Section Title -->
       <div class="text-center max-w-xl mx-auto">
         <h2 class="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
-          {{ title || t('roofing_shared.installation_guide_title') }}
+          {{ displayTitle }}
         </h2>
       </div>
 
@@ -64,7 +77,7 @@ const computedVideoTitle = computed(() => {
           <iframe
             v-if="isFullMode"
             :src="fullSrc"
-            :title="title || t('roofing_shared.installation_guide_title')"
+            :title="displayTitle"
             class="w-full h-full border-0"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
             allowfullscreen

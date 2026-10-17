@@ -35,7 +35,7 @@ export const useEcosnapProduct = () => {
     { id: 'Instalasi', label: 'Instalasi' }
   ]
 
-  const colorSwatches: ColorSwatchItem[] = []
+  const colorSwatches: ColorSwatchItem[] = getZiniumColorSwatches()
 
   // Key metrics 4-column bar (replacing baked-in metric images with clean HTML code)
   const keyMetrics: RoofingMetric[] = [

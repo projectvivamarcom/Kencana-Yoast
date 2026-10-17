@@ -137,8 +137,8 @@ const testimonial = computed(() => {
   const isEn = locale.value === 'en'
   return {
     quote: isEn
-      ? 'I am very satisfied with the quality of Kencana lightweight steel. The material is strong, precise, and durable.'
-      : 'Saya sangat puas dengan kualitas baja ringan Kencana. Bahannya kuat, presisi, dan tahan lama.',
+      ? 'I am very satisfied with the quality of Kencana lightweight steel. The material is strong, precise, and durable, making the construction process easier and resulting in a sturdy structure. Kencana lightweight steel is truly the best choice for safe and reliable construction.'
+      : 'Saya sangat puas dengan kualitas baja ringan Kencana. Bahannya kuat, presisi, dan tahan lama, sehingga proses pembangunan menjadi lebih mudah dan hasilnya kokoh. Baja ringan Kencana benar-benar pilihan terbaik untuk konstruksi yang aman dan terpercaya.',
     author: 'Arie Dwi Andhika',
     role: isEn ? 'Indonesian Actor / Public Figure' : 'Artis Indonesia',
     image: '/images/general/arie-side.png',
@@ -239,14 +239,14 @@ const testimonial = computed(() => {
     </section>
 
     <!-- 2. "Penghargaan produk KENCANA" (5 Trophies Grid Display) -->
-    <section class="py-10 sm:py-12 lg:py-14 bg-white border-b border-slate-100">
+    <section class="pt-10 sm:pt-12 lg:pt-14 pb-10 sm:pb-12 lg:pb-14 bg-white border-b border-slate-100">
       <div class="max-w-[1300px] mx-auto px-6 sm:px-10 lg:px-16">
         <!-- Title: "Penghargaan produk" + Logo KENCANA (gambar) -->
         <div class="mb-6 sm:mb-7 lg:mb-8">
           <h3 class="text-xl font-bold leading-tight text-red-600 sm:text-2xl">
             {{ t('home.showcase_awards') }}
           </h3>
-          <div class="mt-2 w-[190px] sm:w-[220px] lg:w-[250px]">
+          <div class="mt-2 w-[190px] sm:w-[220px] lg:w-[250px] -ml-[7px] sm:-ml-[8px] lg:-ml-[9px]">
             <img
               src="/assets/img/logokmb.png"
               alt="KENCANA"
@@ -256,14 +256,14 @@ const testimonial = computed(() => {
         </div>
 
         <!-- 5 Trophies Grid (Static caption text + hover animation on trophy, no modal) -->
-        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-6 sm:gap-8 items-start">
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 sm:gap-6 lg:gap-6 items-start">
           <div
             v-for="trophy in trophies"
             :key="trophy.id"
             class="relative flex flex-col items-center text-center group"
           >
-            <!-- Trophy Image Container with Hover Float (no background box) -->
-            <div class="relative w-full h-52 sm:h-60 lg:h-72 flex items-center justify-center p-3 transition-all duration-300 group-hover:-translate-y-2">
+            <!-- Trophy Image Container with Hover Float - aligned to bottom so bases match -->
+            <div class="relative w-full h-44 sm:h-52 lg:h-60 flex items-end justify-center p-2 sm:p-3 transition-all duration-300 group-hover:-translate-y-2">
               <img
                 :src="trophy.image"
                 :alt="trophy.title"
@@ -273,11 +273,11 @@ const testimonial = computed(() => {
             </div>
 
             <!-- Static Caption Text -->
-            <div class="mt-3 px-1 flex flex-col items-center">
-              <p class="m-0 text-sm font-semibold text-gray-500 leading-snug transition-colors duration-300 group-hover:text-red-600">
+            <div class="mt-3 px-1 flex flex-col items-center text-center w-full">
+              <p class="m-0 text-xs sm:text-[13px] lg:text-sm font-bold text-gray-700 leading-snug transition-colors duration-300 group-hover:text-red-600 text-center w-full">
                 {{ trophy.title }}
               </p>
-              <p v-if="trophy.subtitle" class="!mt-1 m-0 text-sm font-semibold text-gray-500 leading-snug transition-colors duration-300 group-hover:text-red-600">
+              <p v-if="trophy.subtitle" class="mt-1 sm:mt-1.5 m-0 text-xs sm:text-[13px] lg:text-sm font-medium text-gray-500 leading-snug transition-colors duration-300 group-hover:text-red-600 text-center w-full">
                 {{ trophy.subtitle }}
               </p>
             </div>
@@ -287,7 +287,7 @@ const testimonial = computed(() => {
     </section>
 
     <!-- 3. "Apa Kata #SobatKENCANA" (Exact Match to Official Website) -->
-    <section class="relative pt-12 sm:pt-16 lg:pt-14 pb-12 sm:pb-16 lg:pb-0 bg-white border-t border-slate-100 overflow-hidden select-none">
+    <section class="relative pt-10 sm:pt-12 lg:pt-14 pb-12 sm:pb-16 lg:pb-0 bg-white overflow-hidden select-none">
       <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-12">
         <div class="grid grid-cols-1 lg:grid-cols-12 items-end gap-8 lg:gap-4 min-h-[480px] lg:min-h-[580px]">
           
@@ -304,10 +304,9 @@ const testimonial = computed(() => {
           <!-- Right: Testimonial Text Content (Clean & Exact Match) -->
           <div class="lg:col-span-7 flex flex-col items-center justify-center text-center px-4 sm:px-8 lg:px-12 order-1 lg:order-2 py-4 lg:py-16 self-center">
             <!-- Gray Heading Above Quote -->
-            <h2 class="text-3xl sm:text-4xl lg:text-[44px] font-bold text-slate-400 tracking-tight leading-tight">
-              {{ locale === 'en' ? 'What' : 'Apa Kata' }}
-              <br />
-              <span class="font-extrabold text-slate-500">#SobatKENCANA {{ locale === 'en' ? 'Say' : '' }}</span>
+            <h2 class="text-3xl sm:text-4xl lg:text-[44px] font-bold text-slate-400 tracking-tight leading-snug">
+              <span class="block">{{ locale === 'en' ? 'What' : 'Apa Kata' }}</span>
+              <span class="block mt-1 sm:mt-1.5 lg:mt-2 font-extrabold text-slate-500">#SobatKENCANA {{ locale === 'en' ? 'Say' : '' }}</span>
             </h2>
 
             <!-- Red Quote Mark Icon -->
@@ -320,17 +319,17 @@ const testimonial = computed(() => {
               />
             </div>
 
-            <!-- Testimonial Quote Text (Natural 2-line break on desktop) -->
-            <p class="text-sm sm:text-base lg:text-[15px] text-slate-600 font-normal leading-relaxed max-w-sm sm:max-w-md lg:max-w-[480px] mx-auto">
+            <!-- Testimonial Quote Text -->
+            <p class="text-center !text-center text-sm sm:text-base lg:text-[15px] text-slate-600 font-normal leading-relaxed max-w-sm sm:max-w-md lg:max-w-xl mx-auto">
               {{ testimonial.quote }}
             </p>
 
             <!-- Author Info -->
-            <div class="mt-6 sm:mt-8 space-y-0.5">
-              <h3 class="text-sm sm:text-base font-bold text-slate-800">
+            <div class="mt-6 sm:mt-8 space-y-0.5 text-center">
+              <h3 class="text-sm sm:text-base font-bold text-slate-800 text-center">
                 {{ testimonial.author }}
               </h3>
-              <p class="text-xs sm:text-[13px] text-slate-500 font-normal">
+              <p class="text-xs sm:text-[13px] text-slate-500 font-normal text-center !text-center">
                 {{ testimonial.role }}
               </p>
             </div>
@@ -411,7 +410,7 @@ const testimonial = computed(() => {
               </h3>
 
               <!-- Subtitle -->
-              <p v-if="activeTrophy.subtitle" class="text-red-400 text-sm sm:text-base font-semibold mt-1">
+              <p v-if="activeTrophy.subtitle" class="text-red-400 text-sm sm:text-base font-semibold mt-1 text-center">
                 {{ activeTrophy.subtitle }}
               </p>
 

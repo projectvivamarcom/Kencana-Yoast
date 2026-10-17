@@ -1,4 +1,4 @@
-﻿<script setup lang="ts">
+<script setup lang="ts">
 import { computed } from 'vue'
 import { useLouvreProduct } from '~/composables/useLouvreProduct'
 import ProductHeroBanner from '~/components/product/ProductHeroBanner.vue'
@@ -95,6 +95,7 @@ useHead({
     <LouvreTechnicalBanner
       :banner-bg="productData.technicalBannerBg"
       :banner-text="productData.technicalBannerText"
+      :highlight-text="productData.technicalBannerHighlight"
       @open-technical-drawing="openTechnicalDrawing"
     />
 
@@ -125,6 +126,13 @@ useHead({
         />
       </div>
 
+      <!-- Video Panduan Instalasi -->
+      <LouvreInstallationVideo
+        :video-url="productData.installationVideoUrl"
+        :product-name="isEn ? 'Louvre' : 'Louvre'"
+        :title="isEn ? 'Louvre Installation Guide' : 'Petunjuk Pemasangan Louvre'"
+        :video-title="isEn ? 'How to Install KENCANA Louvre' : 'Petunjuk Pemasangan Louvre KENCANA'"
+      />
     </main>
 
     <!-- 6. Prefooter Banner: Membangun Negeri Bersama KENCANA (Full-Width Edge-to-Edge) -->

@@ -126,71 +126,61 @@ useHead({
             {{ productInfo.title }}
           </h2>
 
-          <p class="text-xs sm:text-sm md:text-base text-slate-600 leading-relaxed font-normal max-w-2xl mx-auto">
+          <p class="text-center text-xs sm:text-sm md:text-base text-slate-600 leading-relaxed font-normal max-w-2xl mx-auto">
             {{ productInfo.description }}
           </p>
         </div>
       </div>
 
-      <!-- 2b. Interactive Feature Showcase Section: 2-Column Grid matching Ceiling & Louvre -->
-      <div
-        v-if="showcaseItems && showcaseItems.length >= 3"
-        class="w-full bg-[#F8F9FA] border-y border-slate-200/70 py-10 sm:py-12 lg:py-14"
-      >
-        <div class="max-w-[1280px] w-full mx-auto px-4 sm:px-6 lg:px-12">
+      <!-- 2b. Mengapa Memilih Bubble Insulation? (Matching Official Catalog Layout) -->
+      <div class="w-full bg-[#F8F9FA] border-y border-slate-200/70 py-10 sm:py-14">
+        <div class="max-w-[1240px] w-full mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+            <!-- Left Text Content (7 cols) -->
+            <div class="lg:col-span-7 space-y-4 text-left">
+              <span class="text-[10px] sm:text-xs font-bold uppercase tracking-[0.15em] text-[#B3000B] block">
+                {{ isEn ? 'OFFICIAL SPECIFICATIONS & ADVANTAGES' : 'KEUNGGULAN & SPESIFIKASI RESMI' }}
+              </span>
+              <h3 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 leading-tight">
+                {{ isEn ? 'Why Choose' : 'Mengapa Memilih' }}
+                <span class="text-[#E3000F] block">{{ isEn ? 'Bubble Insulation?' : 'Bubble Insulation?' }}</span>
+              </h3>
+              <p class="text-xs sm:text-sm md:text-base text-slate-600 leading-relaxed font-normal">
+                {{ productInfo.whyChooseDescription }}
+              </p>
 
-          <!-- 2-Column Grid: Featured Large Card (Left: 7 cols) + 2 Stacked Cards (Right: 5 cols) -->
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
-            <!-- Featured Card: Left 7 cols -->
-            <div class="lg:col-span-7 bg-white rounded-2xl sm:rounded-3xl p-6 sm:p-7 border border-slate-200/90 shadow-xs hover:shadow-md transition-all flex flex-col justify-between group">
-              <div class="relative w-full aspect-[16/10] sm:aspect-[16/9] max-h-[300px] flex items-center justify-center overflow-hidden mb-5 bg-transparent rounded-xl p-2">
-                <img
-                  :src="showcaseItems[0].image"
-                  :alt="showcaseItems[0].imageAlt || showcaseItems[0].title"
-                  class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300"
-                  loading="lazy"
-                />
-              </div>
-              <div class="pt-2">
-                <h4 class="text-base sm:text-lg lg:text-xl font-extrabold text-slate-900 leading-snug">
-                  {{ showcaseItems[0].title }}
-                </h4>
+              <!-- Highlight metrics from catalog text -->
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-3">
+                <div class="p-4 rounded-2xl bg-white border border-slate-200/80 shadow-2xs">
+                  <span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider block mb-1">{{ isEn ? 'Thermal R-Value' : 'R-Value Termal' }}</span>
+                  <span class="text-lg sm:text-xl font-black text-[#E3000F] block leading-tight">{{ isEn ? 'Up to 15.4' : 'Hingga 15.4' }}</span>
+                  <span class="text-[11px] text-slate-500 block mt-1 font-medium">{{ isEn ? 'Blocks heat transfer' : 'Blokir perpindahan panas' }}</span>
+                </div>
+                <div class="p-4 rounded-2xl bg-white border border-slate-200/80 shadow-2xs">
+                  <span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider block mb-1">{{ isEn ? 'Temp Reduction' : 'Penurunan Suhu' }}</span>
+                  <span class="text-lg sm:text-xl font-black text-blue-600 block leading-tight">20°C - 30°C</span>
+                  <span class="text-[11px] text-slate-500 block mt-1 font-medium">{{ isEn ? 'Cooler indoor space' : 'Ruangan tetap sejuk' }}</span>
+                </div>
+                <div class="p-4 rounded-2xl bg-white border border-slate-200/80 shadow-2xs">
+                  <span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider block mb-1">{{ isEn ? 'Eco Standard' : 'Standar Ramah Lingkungan' }}</span>
+                  <span class="text-lg sm:text-xl font-black text-emerald-600 block leading-tight">Green-Earth</span>
+                  <span class="text-[11px] text-slate-500 block mt-1 font-medium">{{ isEn ? 'Glass Wool Free' : 'Bebas Glass Wool' }}</span>
+                </div>
               </div>
             </div>
 
-            <!-- Stacked Cards: Right 5 cols -->
-            <div class="lg:col-span-5 flex flex-col gap-5 lg:gap-6 justify-between">
-              <!-- Card 2 -->
-              <div class="bg-white rounded-2xl sm:rounded-3xl p-5 sm:p-6 border border-slate-200/90 shadow-xs hover:shadow-md transition-all flex flex-col justify-between group flex-1">
-                <div class="relative w-full h-[120px] sm:h-[135px] flex items-center justify-center overflow-hidden mb-3 bg-transparent rounded-xl p-2">
-                  <img
-                    :src="showcaseItems[1].image"
-                    :alt="showcaseItems[1].imageAlt || showcaseItems[1].title"
-                    class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300"
-                    loading="lazy"
-                  />
-                </div>
-                <div class="pt-1">
-                  <h4 class="text-sm sm:text-base font-extrabold text-slate-900 leading-snug">
-                    {{ showcaseItems[1].title }}
-                  </h4>
-                </div>
-              </div>
-
-              <!-- Card 3 -->
-              <div class="bg-white rounded-2xl sm:rounded-3xl p-5 sm:p-6 border border-slate-200/90 shadow-xs hover:shadow-md transition-all flex flex-col justify-between group flex-1">
-                <div class="relative w-full h-[120px] sm:h-[135px] flex items-center justify-center overflow-hidden mb-3 bg-transparent rounded-xl p-2">
-                  <img
-                    :src="showcaseItems[2].image"
-                    :alt="showcaseItems[2].imageAlt || showcaseItems[2].title"
-                    class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300"
-                    loading="lazy"
-                  />
-                </div>
-                <div class="pt-1">
-                  <h4 class="text-sm sm:text-base font-extrabold text-slate-900 leading-snug">
-                    {{ showcaseItems[2].title }}
-                  </h4>
+            <!-- Right Image: Roll of Bubble Insulation (5 cols) -->
+            <div class="lg:col-span-5 flex items-center justify-center">
+              <div class="relative w-full max-w-[440px] aspect-[16/11] flex items-center justify-center p-6 bg-white rounded-2xl sm:rounded-3xl border border-slate-200/90 shadow-sm hover:shadow-md transition-all group">
+                <img
+                  :src="productInfo.whyChooseImage"
+                  alt="KENCANA Bubble Insulation Roll"
+                  class="max-w-full max-h-full object-contain group-hover:scale-105 transition-transform duration-500"
+                  loading="lazy"
+                />
+                <div class="absolute bottom-3 right-3 px-3 py-1.5 rounded-lg bg-white/95 backdrop-blur-xs border border-slate-200/90 shadow-2xs text-[11px] font-bold text-slate-800 flex items-center gap-1.5">
+                  <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                  <span>Standar Resmi KENCANA®</span>
                 </div>
               </div>
             </div>
@@ -261,26 +251,129 @@ useHead({
           </div>
         </div>
 
-        <!-- Interactive Type Selector Pills -->
-        <div class="flex items-center justify-center gap-2 sm:gap-3 mb-8 flex-wrap">
-          <button
-            v-for="(v, idx) in variants"
-            :key="v.id"
-            type="button"
-            @click="selectedVariantIndex = idx"
-            class="px-4 py-2 sm:px-5 sm:py-2.5 rounded-full text-xs sm:text-sm font-bold transition-all duration-200 flex items-center gap-2 cursor-pointer border shadow-2xs"
-            :class="selectedVariantIndex === idx
-              ? 'bg-[#E3000F] text-white border-[#E3000F] shadow-sm scale-[1.02]'
-              : 'bg-white text-slate-700 hover:text-slate-900 hover:bg-slate-50 border-slate-200/90'"
-          >
-            <span>{{ v.code || v.name }}</span>
-            <span
-              class="text-[10px] font-semibold px-2 py-0.5 rounded-full"
-              :class="selectedVariantIndex === idx ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-500'"
-            >
-              {{ v.badge || (idx === 2 ? '10 mm FR' : '4 mm') }}
+        <!-- 3-Column Catalog Specifications Card Grid (Identik Brosur/Halaman Katalog 2026) -->
+        <div class="mb-10 sm:mb-12">
+          <div class="flex items-center justify-between mb-4 flex-wrap gap-2">
+            <div>
+              <h3 class="text-base sm:text-lg font-bold text-slate-900 tracking-tight">
+                {{ isEn ? 'Official 3-Type Specification Matrix' : 'Tabel Spesifikasi 3 Tipe Bubble Insulation' }}
+              </h3>
+              <p class="text-xs text-slate-500">
+                {{ isEn ? 'Select any card below to inspect interactive visual details and layer diagram' : 'Klik kartu di bawah untuk inspeksi visual dan diagram struktur detail' }}
+              </p>
+            </div>
+            <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-red-50 text-[#E3000F] border border-red-100">
+              Katalog Resmi KENCANA® 2026
             </span>
-          </button>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-5 lg:gap-6">
+            <div
+              v-for="(v, idx) in variants"
+              :key="v.id"
+              @click="selectedVariantIndex = idx"
+              class="rounded-2xl sm:rounded-3xl p-5 sm:p-6 border transition-all duration-300 flex flex-col justify-between cursor-pointer group text-left relative"
+              :class="selectedVariantIndex === idx
+                ? 'bg-white border-[#E3000F] ring-2 ring-[#E3000F]/20 shadow-md scale-[1.01]'
+                : 'bg-[#F9FAFB] border-slate-200/90 hover:bg-white hover:border-slate-300 shadow-2xs hover:shadow-sm'"
+            >
+              <div>
+                <!-- Header: Red Product Code / Name & Subtitles -->
+                <div class="mb-4 pb-3 border-b border-slate-200/80">
+                  <div class="flex items-center justify-between gap-2 mb-1">
+                    <span
+                      class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md"
+                      :class="selectedVariantIndex === idx ? 'bg-red-50 text-[#E3000F]' : 'bg-slate-200/70 text-slate-600'"
+                    >
+                      {{ v.badge }}
+                    </span>
+                    <span v-if="selectedVariantIndex === idx" class="text-[11px] font-bold text-[#E3000F] flex items-center gap-1">
+                      <CheckCircle2 :size="12" />
+                      {{ isEn ? 'Active' : 'Aktif' }}
+                    </span>
+                  </div>
+                  <h4 class="text-xl sm:text-2xl font-black text-[#E3000F] tracking-tight leading-tight mb-1">
+                    {{ v.code }}
+                  </h4>
+                  <div class="text-xs text-slate-700 font-medium space-y-0.5 leading-snug">
+                    <p class="font-bold text-slate-900">{{ v.subType }}</p>
+                    <p v-if="v.subTypeDetail" class="text-slate-500">{{ v.subTypeDetail }}</p>
+                  </div>
+                </div>
+
+                <!-- Spec Fields matching Catalog -->
+                <div class="space-y-3.5 text-xs sm:text-sm">
+                  <!-- Spec -->
+                  <div class="pb-2.5 border-b border-slate-100">
+                    <span class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400 block mb-1">
+                      Spec
+                    </span>
+                    <p class="font-bold text-slate-900 leading-snug">
+                      {{ v.spec }}
+                    </p>
+                    <p v-if="v.specDetail" class="text-[11px] text-slate-500 font-mono mt-0.5">
+                      {{ v.specDetail }}
+                    </p>
+                  </div>
+
+                  <!-- Size (PxL) -->
+                  <div class="pb-2.5 border-b border-slate-100">
+                    <span class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400 block mb-1">
+                      Size (PxL)
+                    </span>
+                    <p class="font-bold text-slate-900">
+                      {{ v.size }}
+                    </p>
+                    <p class="font-extrabold text-[#E3000F] text-xs">
+                      {{ v.area }}
+                    </p>
+                  </div>
+
+                  <!-- Diameter -->
+                  <div class="pb-2.5 border-b border-slate-100">
+                    <span class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400 block mb-1">
+                      Diameter
+                    </span>
+                    <p class="font-bold text-slate-900">
+                      {{ v.diameter }}
+                    </p>
+                  </div>
+
+                  <!-- Thck | Wgt -->
+                  <div>
+                    <span class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400 block mb-1">
+                      Thck | Wgt
+                    </span>
+                    <p class="font-bold text-slate-900">
+                      {{ v.thicknessWeight }}
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Card Action Button -->
+              <div class="pt-4 mt-4 border-t border-slate-100">
+                <div
+                  class="w-full py-2 px-3 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-1.5"
+                  :class="selectedVariantIndex === idx
+                    ? 'bg-[#E3000F] text-white shadow-2xs'
+                    : 'bg-slate-100 text-slate-700 group-hover:bg-slate-200'"
+                >
+                  <span>{{ selectedVariantIndex === idx ? (isEn ? 'Viewing Specification' : 'Spesifikasi Aktif') : (isEn ? 'Inspect Variant' : 'Pilih Varian Ini') }}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Visual Inspector Subheading -->
+        <div class="text-center max-w-xl mx-auto mb-6">
+          <span class="text-[10px] sm:text-xs font-bold uppercase tracking-[0.15em] text-[#B3000B] block mb-1">
+            {{ isEn ? 'INTERACTIVE VISUAL & STRUCTURE' : 'INSPEKSI VISUAL & DIAGRAM STRUKTUR' }}
+          </span>
+          <h3 class="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
+            {{ selectedVariant.name }}
+          </h3>
         </div>
 
         <!-- 2-Column: Left (Visual Showcase & Diagram) + Right (Structured Specs) -->
@@ -474,22 +567,22 @@ useHead({
                 <tr class="border-b border-slate-200 bg-slate-50/70">
                   <th class="py-2.5 px-3 font-bold text-slate-600">{{ isEn ? 'Parameter' : 'Parameter' }}</th>
                   <th class="py-2.5 px-3 font-bold text-slate-900 text-center" :class="selectedVariantIndex === 0 ? 'bg-red-50 text-[#E3000F]' : ''">
-                    KI-01 BM (Standard)
+                    KI-01 BM
                   </th>
                   <th class="py-2.5 px-3 font-bold text-slate-900 text-center" :class="selectedVariantIndex === 1 ? 'bg-red-50 text-[#E3000F]' : ''">
-                    KI-01 BAC (Heavy Duty)
+                    KI-01 BAC (Glossy/Doff)
                   </th>
                   <th class="py-2.5 px-3 font-bold text-slate-900 text-center" :class="selectedVariantIndex === 2 ? 'bg-red-50 text-[#E3000F]' : ''">
-                    KIA-1000 Lite (FR 10mm)
+                    KIA-1000 (Lite)
                   </th>
                 </tr>
               </thead>
               <tbody class="divide-y divide-slate-100 text-slate-700">
                 <tr class="hover:bg-slate-50/50">
-                  <td class="py-2 px-3 font-medium text-slate-500">{{ isEn ? 'Structure' : 'Struktur Lapisan' }}</td>
+                  <td class="py-2 px-3 font-medium text-slate-500">{{ isEn ? 'Structure' : 'Spec (Struktur Lapisan)' }}</td>
                   <td class="py-2 px-3 text-center" :class="selectedVariantIndex === 0 ? 'bg-red-50/40 font-bold' : ''">MPET + Bubble + MPET</td>
                   <td class="py-2 px-3 text-center" :class="selectedVariantIndex === 1 ? 'bg-red-50/40 font-bold' : ''">Alu Co. + Bubble + Alu Co.</td>
-                  <td class="py-2 px-3 text-center font-semibold text-emerald-700" :class="selectedVariantIndex === 2 ? 'bg-red-50/40 font-bold text-[#E3000F]' : ''">Pure AL (7 mic) + Bubble + Pure AL</td>
+                  <td class="py-2 px-3 text-center font-bold text-emerald-700" :class="selectedVariantIndex === 2 ? 'bg-red-50/40 font-bold text-[#E3000F]' : ''">AL Foil - Bubble - AL Foil (7 mic)</td>
                 </tr>
                 <tr class="hover:bg-slate-50/50">
                   <td class="py-2 px-3 font-medium text-slate-500">{{ isEn ? 'Thickness' : 'Tebal' }}</td>
@@ -499,21 +592,33 @@ useHead({
                 </tr>
                 <tr class="hover:bg-slate-50/50">
                   <td class="py-2 px-3 font-medium text-slate-500">{{ isEn ? 'Weight' : 'Berat' }}</td>
-                  <td class="py-2 px-3 text-center" :class="selectedVariantIndex === 0 ? 'bg-red-50/40 font-bold' : ''">+/- 5 kg / roll</td>
-                  <td class="py-2 px-3 text-center" :class="selectedVariantIndex === 1 ? 'bg-red-50/40 font-bold' : ''">+/- 9 kg / roll</td>
-                  <td class="py-2 px-3 text-center font-medium" :class="selectedVariantIndex === 2 ? 'bg-red-50/40 font-bold' : ''">+/- 350 gsm</td>
+                  <td class="py-2 px-3 text-center" :class="selectedVariantIndex === 0 ? 'bg-red-50/40 font-bold' : ''">+/- 5 kg (per roll)</td>
+                  <td class="py-2 px-3 text-center" :class="selectedVariantIndex === 1 ? 'bg-red-50/40 font-bold' : ''">+/- 9 kg (per roll)</td>
+                  <td class="py-2 px-3 text-center font-bold" :class="selectedVariantIndex === 2 ? 'bg-red-50/40 text-[#E3000F]' : ''">+/- 350 gsm</td>
                 </tr>
                 <tr class="hover:bg-slate-50/50">
-                  <td class="py-2 px-3 font-medium text-slate-500">{{ isEn ? 'Roll Size' : 'Dimensi Roll' }}</td>
-                  <td class="py-2 px-3 text-center" :class="selectedVariantIndex === 0 ? 'bg-red-50/40 font-bold' : ''">25 m x 1,2 m (30 m²)</td>
-                  <td class="py-2 px-3 text-center" :class="selectedVariantIndex === 1 ? 'bg-red-50/40 font-bold' : ''">25 m x 1,2 m (30 m²)</td>
-                  <td class="py-2 px-3 text-center font-semibold" :class="selectedVariantIndex === 2 ? 'bg-red-50/40 font-bold' : ''">30 m x 1,2 m (36 m²)</td>
+                  <td class="py-2 px-3 font-medium text-slate-500">{{ isEn ? 'Roll Size' : 'Dimensi Roll (PxL)' }}</td>
+                  <td class="py-2 px-3 text-center" :class="selectedVariantIndex === 0 ? 'bg-red-50/40 font-bold' : ''">+/- (25 m x 1,2 m)</td>
+                  <td class="py-2 px-3 text-center" :class="selectedVariantIndex === 1 ? 'bg-red-50/40 font-bold' : ''">+/- (25 m x 1,2 m)</td>
+                  <td class="py-2 px-3 text-center font-bold" :class="selectedVariantIndex === 2 ? 'bg-red-50/40 font-bold text-[#E3000F]' : ''">+/- (30 m x 1,2 m)</td>
                 </tr>
                 <tr class="hover:bg-slate-50/50">
-                  <td class="py-2 px-3 font-medium text-slate-500">{{ isEn ? 'Fire Retardant' : 'Tahan Api (FR)' }}</td>
-                  <td class="py-2 px-3 text-center text-slate-400" :class="selectedVariantIndex === 0 ? 'bg-red-50/40' : ''">Standar</td>
-                  <td class="py-2 px-3 text-center text-slate-400" :class="selectedVariantIndex === 1 ? 'bg-red-50/40' : ''">Standar</td>
-                  <td class="py-2 px-3 text-center font-bold text-emerald-600" :class="selectedVariantIndex === 2 ? 'bg-red-50/40 text-emerald-700' : ''">Ya (Fire Retardant)</td>
+                  <td class="py-2 px-3 font-medium text-slate-500">{{ isEn ? 'Coverage Area' : 'Luas Area' }}</td>
+                  <td class="py-2 px-3 text-center" :class="selectedVariantIndex === 0 ? 'bg-red-50/40 font-bold text-[#E3000F]' : ''">+/- 30 m²</td>
+                  <td class="py-2 px-3 text-center" :class="selectedVariantIndex === 1 ? 'bg-red-50/40 font-bold text-[#E3000F]' : ''">+/- 30 m²</td>
+                  <td class="py-2 px-3 text-center font-bold text-[#E3000F]" :class="selectedVariantIndex === 2 ? 'bg-red-50/40' : ''">+/- 36 m²</td>
+                </tr>
+                <tr class="hover:bg-slate-50/50">
+                  <td class="py-2 px-3 font-medium text-slate-500">{{ isEn ? 'Diameter' : 'Diameter Roll' }}</td>
+                  <td class="py-2 px-3 text-center" :class="selectedVariantIndex === 0 ? 'bg-red-50/40 font-bold' : ''">+/- 34 cm</td>
+                  <td class="py-2 px-3 text-center" :class="selectedVariantIndex === 1 ? 'bg-red-50/40 font-bold' : ''">+/- 34 cm</td>
+                  <td class="py-2 px-3 text-center font-bold" :class="selectedVariantIndex === 2 ? 'bg-red-50/40 font-bold text-[#E3000F]' : ''">+/- 3,5 cm</td>
+                </tr>
+                <tr class="hover:bg-slate-50/50">
+                  <td class="py-2 px-3 font-medium text-slate-500">{{ isEn ? 'Classification' : 'Klasifikasi / Standar' }}</td>
+                  <td class="py-2 px-3 text-center text-slate-600" :class="selectedVariantIndex === 0 ? 'bg-red-50/40' : ''">Foil Laminated Air Bubble (FLAB)</td>
+                  <td class="py-2 px-3 text-center text-slate-600" :class="selectedVariantIndex === 1 ? 'bg-red-50/40' : ''">Foil Laminated Air Bubble (FLAB)</td>
+                  <td class="py-2 px-3 text-center font-bold text-emerald-600" :class="selectedVariantIndex === 2 ? 'bg-red-50/40 text-emerald-700' : ''">Bubble Aluminium Insulation FR (Tahan Api)</td>
                 </tr>
               </tbody>
             </table>
@@ -537,7 +642,7 @@ useHead({
           <h2 class="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
             {{ isEn ? 'KENCANA Bubble Insulation Type Selection' : 'Pilihan Tipe Bubble Insulation KENCANA' }}
           </h2>
-          <p class="text-xs sm:text-sm text-slate-500 leading-relaxed">
+          <p class="text-center text-xs sm:text-sm text-slate-500 leading-relaxed">
             {{ isEn ? 'Comparison of laminated structural specifications, roll sizes, and project applications.' : 'Perbandingan spesifikasi struktur laminasi, ukuran roll, dan aplikasi kebutuhan proyek Anda.' }}
           </p>
         </div>
@@ -560,29 +665,36 @@ useHead({
               </div>
 
               <!-- Title & Subtitle -->
-              <h3 class="text-lg font-bold text-slate-900 mb-1">
-                {{ v.name }}
+              <h3 class="text-xl font-black text-[#E3000F] mb-1">
+                {{ v.code }}
               </h3>
-              <p class="text-xs text-slate-500 mb-4 leading-relaxed font-normal">
-                {{ v.subType }}
-              </p>
+              <div class="text-xs text-slate-500 mb-4 leading-relaxed font-normal">
+                <p class="font-bold text-slate-800">{{ v.subType }}</p>
+                <p v-if="v.subTypeDetail" class="text-slate-500">{{ v.subTypeDetail }}</p>
+              </div>
 
               <!-- Detailed Spec Table/List -->
               <div class="space-y-2.5 text-xs bg-slate-50/60 p-4 rounded-xl border border-slate-100">
                 <div class="flex justify-between py-1 border-b border-slate-200/60">
-                  <span class="text-slate-500 font-medium">{{ isEn ? 'Structure:' : 'Struktur:' }}</span>
-                  <span class="font-bold text-slate-800 text-right max-w-[60%]">{{ v.spec }}</span>
+                  <span class="text-slate-500 font-medium">Spec:</span>
+                  <div class="text-right max-w-[65%]">
+                    <span class="font-bold text-slate-800 block">{{ v.spec }}</span>
+                    <span v-if="v.specDetail" class="text-[11px] text-slate-500 font-mono">{{ v.specDetail }}</span>
+                  </div>
                 </div>
                 <div class="flex justify-between py-1 border-b border-slate-200/60">
-                  <span class="text-slate-500 font-medium">{{ isEn ? 'Coverage Area:' : 'Luas Area:' }}</span>
-                  <span class="font-bold text-slate-800">{{ v.area }}</span>
+                  <span class="text-slate-500 font-medium">Size (PxL):</span>
+                  <div class="text-right">
+                    <span class="font-bold text-slate-800 block">{{ v.size }}</span>
+                    <span class="font-extrabold text-[#E3000F] text-[11px]">{{ v.area }}</span>
+                  </div>
                 </div>
                 <div class="flex justify-between py-1 border-b border-slate-200/60">
-                  <span class="text-slate-500 font-medium">{{ isEn ? 'Roll Diameter:' : 'Diameter Roll:' }}</span>
+                  <span class="text-slate-500 font-medium">Diameter:</span>
                   <span class="font-bold text-slate-800">{{ v.diameter }}</span>
                 </div>
                 <div class="flex justify-between py-1 border-b border-slate-200/60">
-                  <span class="text-slate-500 font-medium">{{ isEn ? 'Thickness & Weight:' : 'Tebal & Berat:' }}</span>
+                  <span class="text-slate-500 font-medium">Thck | Wgt:</span>
                   <span class="font-bold text-slate-800">{{ v.thicknessWeight }}</span>
                 </div>
                 <div class="pt-1">

@@ -261,7 +261,7 @@ function handlePrint() {
       color: #0f172a !important;
       margin: 0 !important;
       padding: 0 !important;
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important;
+      font-family: 'Figtree', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important;
       width: 100% !important;
       height: auto !important;
       overflow: visible !important;

@@ -26,9 +26,9 @@ const scroll = (direction: 'left' | 'right') => {
   <section class="w-full bg-white pt-8 sm:pt-14 pb-16 sm:pb-24">
     <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-12">
       
-      <!-- Section Title: Red Raleway Heading (Matching Screenshot & Elementor Heading) -->
+      <!-- Section Title: Red Figtree Heading -->
       <div class="text-center mb-8 sm:mb-12">
-        <h2 class="text-2xl sm:text-3xl lg:text-4xl font-normal text-[#E3000F] tracking-tight leading-snug">
+        <h2 class="text-2xl sm:text-3xl lg:text-4xl font-normal text-[#E3000F] tracking-normal leading-snug">
           {{ locale === 'en' ? 'Product Application Reference' : 'Referensi Pengaplikasian Produk' }} <br />
           <b class="font-extrabold text-[#E3000F]">KENCANA</b>
         </h2>

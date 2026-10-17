@@ -10,14 +10,20 @@ const props = withDefaults(
   defineProps<{
     bannerBg?: string
     bannerText?: string
+    highlightText?: string
     bgPosition?: string
+    align?: 'left' | 'right' | 'center'
+    verticalPosition?: 'center' | 'bottom'
     eyebrow?: string
     technicalImage?: string
   }>(),
   {
     bannerBg: undefined,
     bannerText: undefined,
+    highlightText: undefined,
     bgPosition: 'center',
+    align: 'left',
+    verticalPosition: 'center',
     eyebrow: undefined,
     technicalImage: undefined
   }
@@ -39,7 +45,10 @@ const fallbackText = computed(() => locale.value === 'en'
   <ProductTechnicalBanner
     :banner-bg="bgSrc"
     :banner-text="bannerText || fallbackText"
+    :highlight-text="highlightText"
     :bg-position="bgPosition"
+    :align="align"
+    :vertical-position="verticalPosition"
     :eyebrow="eyebrow"
     :technical-image="technicalImage"
     @open-technical-drawing="$emit('open-technical-drawing')"

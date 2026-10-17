@@ -73,8 +73,17 @@
     letter-spacing: 0em;
   }
 
+  /* Spasi antar paragraf naratif resmi Figma CI Manual: 20px */
   p + p {
     margin-top: 20px;
+  }
+
+  .flex-row > p + p,
+  .inline-flex > p + p,
+  table p + p,
+  button p + p,
+  .wp-notice p + p {
+    margin-top: 0;
   }
 
   body {

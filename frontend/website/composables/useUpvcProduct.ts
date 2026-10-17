@@ -34,8 +34,23 @@ export const useUpvcProduct = () => {
     { id: 'Instalasi', label: 'Instalasi' }
   ]
 
-  // uPVC color swatches
-  const colorSwatches: ColorSwatchItem[] = []
+  // uPVC specific color palette (Putih Doff, Biru Doff)
+  const colorSwatches: ColorSwatchItem[] = [
+    {
+      id: 'putih-doff',
+      name: 'Putih Doff (Solid White)',
+      bgPattern: '/assets/roofing-walling/atap/swatch-clean-putih-doff.png',
+      maskImage: '/assets/roofing-walling/atap/Mask-group-1-5-300x216.png',
+      description: 'Putih Doff Penolak Panas Maksimal'
+    },
+    {
+      id: 'biru-doff',
+      name: 'Biru Doff (Solid Blue)',
+      bgPattern: '/assets/roofing-walling/atap/swatch-clean-biru-bromo.png',
+      maskImage: '/assets/roofing-walling/atap/Mask-group-5-1-300x216.png',
+      description: 'Biru Doff Sejuk Estetik'
+    }
+  ]
 
   // Key metrics 4-column bar (pure HTML code)
   const keyMetrics: RoofingMetric[] = [

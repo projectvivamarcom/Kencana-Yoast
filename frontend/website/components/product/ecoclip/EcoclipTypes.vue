@@ -17,7 +17,7 @@ defineProps<{
         <h2 class="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
           Pilihan Tipe Ecoclip
         </h2>
-        <p class="text-xs sm:text-sm text-slate-500 leading-relaxed">
+        <p class="text-center text-xs sm:text-sm text-slate-500 leading-relaxed">
           Tersedia dalam varian ukuran lebar efektif untuk menyesuaikan bentang bangunan, kecepatan waktu perakitan, dan efisiensi anggaran proyek Anda.
         </p>
       </div>

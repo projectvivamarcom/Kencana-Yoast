@@ -222,6 +222,9 @@ useHead({
         v-if="hasVideo"
         :video-url="videoUrl"
         :steps="installationSteps"
+        :product-name="p.title"
+        :title="locale === 'en' ? `${p.title} Installation Guide` : `Petunjuk Pemasangan ${p.title}`"
+        :video-title="locale === 'en' ? `How to Install KENCANA ${p.title}` : `Petunjuk Pemasangan ${p.title} KENCANA`"
       />
     </main>
 

@@ -34,7 +34,7 @@ defineProps<{
           {{ heading }}
         </h2>
 
-        <p class="text-xs sm:text-sm md:text-base text-slate-600 leading-relaxed font-normal max-w-2xl mx-auto">
+        <p class="text-center text-xs sm:text-sm md:text-base text-slate-600 leading-relaxed font-normal max-w-2xl mx-auto">
           {{ description }}
         </p>
       </div>

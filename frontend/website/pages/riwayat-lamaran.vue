@@ -73,39 +73,39 @@ const statusConfig = computed<Record<string, StatusConfig>>(() => {
   return {
     pending: {
       label: isEn ? 'Awaiting Review' : 'Menunggu Review',
-      dotClass: 'bg-slate-400',
-      badgeClass: 'bg-slate-50 text-slate-700 border-slate-200',
-      accentBorder: 'border-l-slate-400',
+      dotClass: 'bg-gray-400',
+      badgeClass: 'bg-gray-100 text-gray-700 border-gray-200',
+      accentBorder: 'border-l-gray-400',
     },
     reviewed: {
       label: isEn ? 'Document Screening' : 'Seleksi Berkas',
-      dotClass: 'bg-blue-600',
-      badgeClass: 'bg-blue-50 text-blue-700 border-blue-200',
-      accentBorder: 'border-l-blue-500',
+      dotClass: 'bg-gray-600',
+      badgeClass: 'bg-gray-100 text-gray-800 border-gray-300',
+      accentBorder: 'border-l-gray-500',
     },
     interview: {
       label: isEn ? 'Interview Stage' : 'Wawancara (Interview)',
-      dotClass: 'bg-purple-600',
-      badgeClass: 'bg-purple-50 text-purple-700 border-purple-200',
-      accentBorder: 'border-l-purple-500',
+      dotClass: 'bg-gray-900',
+      badgeClass: 'bg-gray-100 text-gray-900 border-gray-300 font-semibold',
+      accentBorder: 'border-l-gray-900',
     },
     offering: {
       label: isEn ? 'Job Offering' : 'Penawaran Kerja',
-      dotClass: 'bg-indigo-600',
-      badgeClass: 'bg-indigo-50 text-indigo-700 border-indigo-200',
-      accentBorder: 'border-l-indigo-500',
+      dotClass: 'bg-red-600',
+      badgeClass: 'bg-gray-900 text-white border-gray-900',
+      accentBorder: 'border-l-gray-900',
     },
     accepted: {
       label: isEn ? 'Hired / Accepted' : 'Diterima (Hired)',
-      dotClass: 'bg-emerald-600',
-      badgeClass: 'bg-emerald-50 text-emerald-700 border-emerald-200',
-      accentBorder: 'border-l-emerald-500',
+      dotClass: 'bg-white',
+      badgeClass: 'bg-red-600 text-white border-red-600',
+      accentBorder: 'border-l-red-600',
     },
     rejected: {
       label: isEn ? 'Not Selected' : 'Tidak Lolos',
-      dotClass: 'bg-rose-500',
-      badgeClass: 'bg-rose-50 text-rose-700 border-rose-200',
-      accentBorder: 'border-l-rose-400',
+      dotClass: 'bg-red-600',
+      badgeClass: 'bg-red-50 text-red-700 border-red-200',
+      accentBorder: 'border-l-red-400',
     },
   }
 })
@@ -374,35 +374,35 @@ watch(isLoggedIn, async (val) => {
 
         <div class="bg-white p-3.5 rounded-xl border border-gray-200 shadow-2xs">
           <span class="text-[11px] font-medium text-gray-400 block">{{ locale === 'en' ? 'Pending Review' : 'Menunggu Review' }}</span>
-          <span class="text-xl sm:text-2xl font-black text-slate-700 mt-0.5 block">
+          <span class="text-xl sm:text-2xl font-black text-gray-700 mt-0.5 block">
             {{ stats.pending ?? 0 }}
           </span>
         </div>
 
         <div class="bg-white p-3.5 rounded-xl border border-gray-200 shadow-2xs">
           <span class="text-[11px] font-medium text-gray-400 block">{{ locale === 'en' ? 'Screening' : 'Seleksi Berkas' }}</span>
-          <span class="text-xl sm:text-2xl font-black text-blue-600 mt-0.5 block">
+          <span class="text-xl sm:text-2xl font-black text-gray-700 mt-0.5 block">
             {{ stats.reviewed ?? 0 }}
           </span>
         </div>
 
         <div class="bg-white p-3.5 rounded-xl border border-gray-200 shadow-2xs">
           <span class="text-[11px] font-medium text-gray-400 block">{{ locale === 'en' ? 'Interview' : 'Wawancara' }}</span>
-          <span class="text-xl sm:text-2xl font-black text-purple-600 mt-0.5 block">
+          <span class="text-xl sm:text-2xl font-black text-gray-900 mt-0.5 block">
             {{ stats.interview ?? 0 }}
           </span>
         </div>
 
         <div class="bg-white p-3.5 rounded-xl border border-gray-200 shadow-2xs">
           <span class="text-[11px] font-medium text-gray-400 block">{{ locale === 'en' ? 'Accepted' : 'Diterima' }}</span>
-          <span class="text-xl sm:text-2xl font-black text-emerald-600 mt-0.5 block">
+          <span class="text-xl sm:text-2xl font-black text-red-600 mt-0.5 block">
             {{ stats.accepted ?? 0 }}
           </span>
         </div>
 
         <div class="bg-white p-3.5 rounded-xl border border-gray-200 shadow-2xs">
           <span class="text-[11px] font-medium text-gray-400 block">{{ locale === 'en' ? 'Not Selected' : 'Tidak Lolos' }}</span>
-          <span class="text-xl sm:text-2xl font-black text-rose-600 mt-0.5 block">
+          <span class="text-xl sm:text-2xl font-black text-gray-500 mt-0.5 block">
             {{ stats.rejected ?? 0 }}
           </span>
         </div>
@@ -533,7 +533,7 @@ watch(isLoggedIn, async (val) => {
                 <!-- Track Line -->
                 <div class="absolute left-6 right-6 top-3.5 h-0.5 bg-gray-200 -z-0">
                   <div 
-                    class="h-full bg-emerald-500 transition-all duration-300"
+                    class="h-full bg-gray-900 transition-all duration-300"
                     :style="{ width: app.status === 'rejected' ? '30%' : (pipelineIndex(app.status) <= 0 ? '0%' : `${(pipelineIndex(app.status) / (pipelineSteps.length - 1)) * 100}%`) }"
                   ></div>
                 </div>
@@ -546,9 +546,10 @@ watch(isLoggedIn, async (val) => {
                     <div 
                       class="w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold transition-all shadow-2xs"
                       :class="[
-                        getStepState(step, app.status) === 'done' || getStepState(step, app.status) === 'accepted' ? 'bg-emerald-600 text-white' :
+                        getStepState(step, app.status) === 'done' ? 'bg-gray-900 text-white' :
+                        getStepState(step, app.status) === 'accepted' ? 'bg-red-600 text-white ring-4 ring-red-100' :
                         getStepState(step, app.status) === 'active' ? 'bg-red-600 text-white ring-4 ring-red-100' :
-                        getStepState(step, app.status) === 'rejected' ? 'bg-rose-500 text-white' :
+                        getStepState(step, app.status) === 'rejected' ? 'bg-red-600 text-white' :
                         'bg-white text-gray-400 border-2 border-gray-300'
                       ]"
                     >
@@ -563,8 +564,8 @@ watch(isLoggedIn, async (val) => {
                       :class="[
                         getStepState(step, app.status) === 'done' ? 'text-gray-900 font-semibold' :
                         getStepState(step, app.status) === 'active' ? 'text-red-600 font-bold' :
-                        getStepState(step, app.status) === 'accepted' ? 'text-emerald-700 font-bold' :
-                        getStepState(step, app.status) === 'rejected' ? 'text-rose-600 font-bold' :
+                        getStepState(step, app.status) === 'accepted' ? 'text-red-600 font-bold' :
+                        getStepState(step, app.status) === 'rejected' ? 'text-red-600 font-bold' :
                         'text-gray-400 font-medium'
                       ]"
                     >
@@ -579,20 +580,20 @@ watch(isLoggedIn, async (val) => {
             <!-- Contextual Banner: Interview Info -->
             <div 
               v-if="app.status === 'interview' && app.interview_at" 
-              class="bg-purple-50/70 border border-purple-200 rounded-xl p-3.5 sm:p-4 text-xs space-y-2"
+              class="bg-gray-50 border border-gray-200 rounded-xl p-3.5 sm:p-4 text-xs space-y-2"
             >
-              <div class="flex items-center gap-1.5 font-bold text-purple-900 text-xs uppercase tracking-wider">
-                <Calendar class="w-4 h-4 text-purple-600" />
+              <div class="flex items-center gap-1.5 font-bold text-gray-900 text-xs uppercase tracking-wider">
+                <Calendar class="w-4 h-4 text-red-600" />
                 <span>{{ locale === 'en' ? 'Interview Schedule Confirmed' : 'Jadwal Wawancara Kerja Telah Ditetapkan' }}</span>
               </div>
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-purple-950 font-medium pt-1">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-gray-900 font-medium pt-1">
                 <div>
-                  <span class="text-purple-600 text-[11px] block">{{ locale === 'en' ? 'Date & Time:' : 'Waktu Pelaksanaan:' }}</span>
-                  <span class="font-bold">{{ formatDatetime(app.interview_at) }}</span>
+                  <span class="text-gray-500 text-[11px] block">{{ locale === 'en' ? 'Date & Time:' : 'Waktu Pelaksanaan:' }}</span>
+                  <span class="font-bold text-gray-900">{{ formatDatetime(app.interview_at) }}</span>
                 </div>
                 <div>
-                  <span class="text-purple-600 text-[11px] block">{{ locale === 'en' ? 'Location / Meeting Link:' : 'Lokasi / Tautan Pertemuan:' }}</span>
-                  <span class="font-bold">{{ app.interview_location || (locale === 'en' ? 'KMB Branch Office' : 'Kantor Cabang KMB') }}</span>
+                  <span class="text-gray-500 text-[11px] block">{{ locale === 'en' ? 'Location / Meeting Link:' : 'Lokasi / Tautan Pertemuan:' }}</span>
+                  <span class="font-bold text-gray-900">{{ app.interview_location || (locale === 'en' ? 'KMB Branch Office' : 'Kantor Cabang KMB') }}</span>
                 </div>
               </div>
             </div>
@@ -600,12 +601,12 @@ watch(isLoggedIn, async (val) => {
             <!-- Contextual Banner: Accepted -->
             <div 
               v-else-if="app.status === 'accepted'" 
-              class="bg-emerald-50 border border-emerald-200 rounded-xl p-3.5 sm:p-4 flex items-start gap-3 text-xs"
+              class="bg-gray-900 border border-gray-900 text-white rounded-xl p-3.5 sm:p-4 flex items-start gap-3 text-xs shadow-xs"
             >
-              <CheckCircle2 class="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
+              <CheckCircle2 class="w-5 h-5 text-red-500 shrink-0 mt-0.5" />
               <div class="space-y-0.5">
-                <span class="font-bold text-emerald-900 text-sm block">{{ locale === 'en' ? 'Congratulations! Application Officially Accepted' : 'Selamat! Lamaran Anda Resmi Diterima' }}</span>
-                <p class="text-emerald-700 leading-relaxed">
+                <span class="font-bold text-white text-sm block">{{ locale === 'en' ? 'Congratulations! Application Officially Accepted' : 'Selamat! Lamaran Anda Resmi Diterima' }}</span>
+                <p class="text-gray-300 leading-relaxed">
                   {{ locale === 'en' ? 'The KMB HR team has sent onboarding and job offer details to your email. Please check your inbox or spam folder.' : 'Tim HR KMB telah mengirimkan rincian onboarding dan penawaran kerja ke email Anda. Silakan periksa inbox atau folder spam email Anda.' }}
                 </p>
               </div>
@@ -614,12 +615,12 @@ watch(isLoggedIn, async (val) => {
             <!-- Contextual Banner: Rejected -->
             <div 
               v-else-if="app.status === 'rejected'" 
-              class="bg-rose-50/80 border border-rose-200 rounded-xl p-3.5 sm:p-4 flex items-start gap-3 text-xs"
+              class="bg-red-50/80 border border-red-200 rounded-xl p-3.5 sm:p-4 flex items-start gap-3 text-xs"
             >
-              <AlertCircle class="w-5 h-5 text-rose-600 shrink-0 mt-0.5" />
+              <AlertCircle class="w-5 h-5 text-red-600 shrink-0 mt-0.5" />
               <div class="space-y-0.5">
-                <span class="font-bold text-rose-900 text-xs block">{{ locale === 'en' ? 'Selection Stage Not Successful' : 'Tahapan Seleksi Belum Berhasil' }}</span>
-                <p class="text-rose-700 leading-relaxed">
+                <span class="font-bold text-red-900 text-xs block">{{ locale === 'en' ? 'Selection Stage Not Successful' : 'Tahapan Seleksi Belum Berhasil' }}</span>
+                <p class="text-red-700 leading-relaxed">
                   {{ app.rejection_reason || (locale === 'en' ? 'Thank you for participating in the KMB recruitment selection. Your profile remains saved in our talent pool for future opportunities.' : 'Terima kasih telah berpartisipasi dalam proses seleksi KMB. Profil Anda tetap tersimpan dalam sistem kami untuk peluang karir di masa mendatang.') }}
                 </p>
               </div>
@@ -700,22 +701,22 @@ watch(isLoggedIn, async (val) => {
             <!-- Interview Details if active -->
             <div 
               v-if="selectedApp.status === 'interview' && selectedApp.interview_at"
-              class="p-4 bg-purple-50/70 border border-purple-200 rounded-xl space-y-3"
+              class="p-4 bg-gray-50 border border-gray-200 rounded-xl space-y-3"
             >
-              <div class="flex items-center gap-1.5 font-bold text-purple-900 text-xs uppercase tracking-wider">
-                <Calendar class="w-4 h-4 text-purple-600" />
+              <div class="flex items-center gap-1.5 font-bold text-gray-900 text-xs uppercase tracking-wider">
+                <Calendar class="w-4 h-4 text-red-600" />
                 <span>{{ locale === 'en' ? 'Interview Schedule Details' : 'Informasi Jadwal Wawancara' }}</span>
               </div>
               <div class="grid grid-cols-2 gap-2 text-xs">
-                <div class="bg-white p-2.5 rounded-lg border border-purple-100">
+                <div class="bg-white p-2.5 rounded-lg border border-gray-200">
                   <span class="text-[10px] text-gray-400 block font-medium">{{ locale === 'en' ? 'Date & Time' : 'Tanggal & Waktu' }}</span>
                   <span class="font-bold text-gray-900 mt-0.5 block">{{ formatDatetime(selectedApp.interview_at) }}</span>
                 </div>
-                <div class="bg-white p-2.5 rounded-lg border border-purple-100">
+                <div class="bg-white p-2.5 rounded-lg border border-gray-200">
                   <span class="text-[10px] text-gray-400 block font-medium">{{ locale === 'en' ? 'Interview Type' : 'Tipe Wawancara' }}</span>
                   <span class="font-bold text-gray-900 mt-0.5 block capitalize">{{ selectedApp.interview_type || (locale === 'en' ? 'In-Person (Offline)' : 'Tatap Muka (Offline)') }}</span>
                 </div>
-                <div class="bg-white p-2.5 rounded-lg border border-purple-100 col-span-2">
+                <div class="bg-white p-2.5 rounded-lg border border-gray-200 col-span-2">
                   <span class="text-[10px] text-gray-400 block font-medium">{{ locale === 'en' ? 'Location / Meeting Link' : 'Lokasi / Link Pertemuan' }}</span>
                   <span class="font-bold text-gray-900 mt-0.5 block">{{ selectedApp.interview_location || (locale === 'en' ? 'KMB Branch Office' : 'Kantor Cabang KMB') }}</span>
                 </div>
@@ -778,10 +779,10 @@ watch(isLoggedIn, async (val) => {
                   <div 
                     class="absolute -left-[27px] top-0.5 w-3.5 h-3.5 rounded-full bg-white border-2"
                     :class="[
-                      ev.status === 'done' ? 'border-emerald-600 bg-emerald-600' :
+                      ev.status === 'done' ? 'border-gray-900 bg-gray-900' :
                       ev.status === 'active' ? 'border-red-600 bg-red-600' :
-                      ev.status === 'accepted' ? 'border-emerald-600 bg-emerald-600' :
-                      ev.status === 'rejected' ? 'border-rose-500 bg-rose-500' :
+                      ev.status === 'accepted' ? 'border-red-600 bg-red-600' :
+                      ev.status === 'rejected' ? 'border-red-600 bg-red-600' :
                       'border-gray-300 bg-white'
                     ]"
                   ></div>

@@ -7,7 +7,9 @@ export interface InsulasiVariant {
   code?: string
   badge?: string
   subType: string
+  subTypeDetail?: string
   spec: string
+  specDetail?: string
   size: string
   area: string
   diameter: string
@@ -48,11 +50,16 @@ export const useInsulasiProduct = () => {
       ? 'High-Efficiency Thermal & Acoustic Insulation'
       : 'Insulasi Termal & Akustik Berefisiensi Tinggi',
     description: isEn.value
-      ? 'KENCANA Bubble Insulation is engineered with advanced technology, comprising thousands of sealed air bubbles enclosed between two layers of high-grade reflective foil to effectively block heat transfer. Featuring R-Value up to 15.4 and heat reduction of 20°C–30°C, it is an optimal choice to enhance cooling efficiency and room comfort.'
-      : 'Bubble Insulation KENCANA dirancang dengan teknologi canggih, terdiri dari ribuan kantong udara yang terperangkap di antara dua lapisan reflective foil berkualitas tinggi, sehingga efektif menghalangi perpindahan panas. Dengan R-Value hingga 15.4 dan kemampuan mengurangi suhu hingga 20°C-30°C, insulasi ini menjadi pilihan ideal untuk meningkatkan efisiensi pendinginan dan kenyamanan ruangan.',
+      ? 'Functions to prevent heat transfer from high-temperature areas to lower-temperature areas, keeping room temperature stable and comfortable all day long. Compared to glass wool which is increasingly phased out, KENCANA Bubble Insulation is a Green-Earth solution that is safer, durable, and environmentally friendly.'
+      : 'Berfungsi mencegah perpindahan panas dari area bersuhu tinggi ke area bersuhu lebih rendah, menjaga suhu ruangan tetap stabil dan nyaman sepanjang hari. Dibandingkan dengan Glass Wool yang mulai ditinggalkan, Bubble Insulation KENCANA adalah solusi Green-Earth yang lebih aman, tahan lama, dan ramah lingkungan.',
+    whyChooseTitle: isEn.value ? 'Why Choose Bubble Insulation?' : 'Mengapa Memilih Bubble Insulation?',
+    whyChooseDescription: isEn.value
+      ? 'KENCANA Bubble Insulation is engineered with advanced technology, comprising thousands of sealed air bubbles enclosed between two layers of high-grade reflective foil to effectively block heat transfer. Featuring an R-Value of up to 15.4 and heat reduction capability of 20°C–30°C, it is an optimal choice to enhance cooling efficiency and room comfort.'
+      : 'Bubble Insulation KENCANA dirancang dengan teknologi canggih, terdiri dari ribuan kantong udara yang terperangkap di antara dua lapisan reflective foil berkualitas tinggi, sehingga efektif menghalangi perpindahan panas. Dengan R-Value hingga 15.4 dan kemampuan mengurangi suhu hingga 20°C - 30°C, insulasi ini menjadi pilihan ideal untuk meningkatkan efisiensi pendinginan dan kenyamanan ruangan.',
+    whyChooseImage: '/assets/pendukung/bubble_insulation_catalog.png',
     heroBgImage: '/assets/pendukung/Group-48096834-1.png',
-    horizontalProductImage: '/assets/pendukung/insulasi_showcase_hd_clean.png',
-    productImage: '/assets/pendukung/insulasi_showcase_hd_clean.png',
+    horizontalProductImage: '/assets/pendukung/bubble_insulation_catalog.png',
+    productImage: '/assets/pendukung/bubble_insulation_catalog.png',
     projectImage: '/assets/pendukung/Group-48096834-1.png',
     diagramImage: '/assets/pendukung/diagram_bubble_insulation_hd.png',
     technicalBannerBg: '/assets/pendukung/Group-48096863-1-scaled.jpg',
@@ -67,10 +74,10 @@ export const useInsulasiProduct = () => {
   }))
 
   const keyMetrics = computed<KeyMetric[]>(() => [
-    { label: isEn.value ? 'KI-01 BM Thk | Wgt' : 'KI-01 BM Tebal | Berat', value: '4 mm | +/- 5 kg/roll' },
-    { label: isEn.value ? 'KI-01 BAC Thk | Wgt' : 'KI-01 BAC Tebal | Berat', value: '4 mm | +/- 9 kg/roll' },
-    { label: isEn.value ? 'KIA-1000 Lite Thk | Wgt' : 'KIA-1000 Lite Tebal | Berat', value: '10 mm | +/- 350 gsm' },
-    { label: isEn.value ? 'Roll Dimensions' : 'Ukuran Roll', value: '(25 m x 1,2 m) | (30 m x 1,2 m)' },
+    { label: isEn.value ? 'Thermal R-Value' : 'Nilai Insulasi R-Value', value: 'Hingga 15.4' },
+    { label: isEn.value ? 'Heat Reduction' : 'Penurunan Suhu', value: '20°C - 30°C' },
+    { label: isEn.value ? 'Eco Standard' : 'Standar Mutu', value: 'Green-Earth' },
+    { label: isEn.value ? 'Thickness Options' : 'Pilihan Ketebalan', value: '4 mm & 10 mm' },
   ])
 
   const coreSpecs = computed<SpecItem[]>(() => [
@@ -78,14 +85,14 @@ export const useInsulasiProduct = () => {
     { label: isEn.value ? 'KI-01 BM Size (LxW)' : 'KI-01 BM Size (PxL)', value: '+/- (25 m x 1,2 m) +/- 30 m²' },
     { label: 'KI-01 BM Diameter', value: '+/- 34 cm' },
     { label: isEn.value ? 'KI-01 BM Thk | Wgt' : 'KI-01 BM Thck | Wgt', value: '4 mm | +/- 5 kg (per roll)' },
-    { label: 'KI-01 BAC Spec', value: 'Alu Co. + Bubble + Alu Co.' },
-    { label: isEn.value ? 'KI-01 BAC Size (LxW)' : 'KI-01 BAC Size (PxL)', value: '+/- (25 m x 1,2 m) +/- 30 m²' },
-    { label: 'KI-01 BAC Diameter', value: '+/- 34 cm' },
-    { label: isEn.value ? 'KI-01 BAC Thk | Wgt' : 'KI-01 BAC Thck | Wgt', value: '4 mm | +/- 9 kg (per roll)' },
-    { label: 'KIA-1000 Lite Spec', value: 'AL Foil - Bubble - AL Foil (7 mic)' },
-    { label: isEn.value ? 'KIA-1000 Lite Size (LxW)' : 'KIA-1000 Lite Size (PxL)', value: '+/- (30 m x 1,2 m) +/- 36 m²' },
-    { label: 'KIA-1000 Lite Diameter', value: '+/- 3,5 cm' },
-    { label: isEn.value ? 'KIA-1000 Lite Thk | Wgt' : 'KIA-1000 Lite Thck | Wgt', value: '10 mm | +/- 350 gsm' },
+    { label: 'KI-01 BAC (Glossy/Doff) Spec', value: 'Alu Co. + Bubble + Alu Co.' },
+    { label: isEn.value ? 'KI-01 BAC (Glossy/Doff) Size (LxW)' : 'KI-01 BAC (Glossy/Doff) Size (PxL)', value: '+/- (25 m x 1,2 m) +/- 30 m²' },
+    { label: 'KI-01 BAC (Glossy/Doff) Diameter', value: '+/- 34 cm' },
+    { label: isEn.value ? 'KI-01 BAC (Glossy/Doff) Thk | Wgt' : 'KI-01 BAC (Glossy/Doff) Thck | Wgt', value: '4 mm | +/- 9 kg (per roll)' },
+    { label: 'KIA-1000 (Lite) Spec', value: 'AL Foil - Bubble - AL Foil (7 mic)' },
+    { label: isEn.value ? 'KIA-1000 (Lite) Size (LxW)' : 'KIA-1000 (Lite) Size (PxL)', value: '+/- (30 m x 1,2 m) +/- 36 m²' },
+    { label: 'KIA-1000 (Lite) Diameter', value: '+/- 3,5 cm' },
+    { label: isEn.value ? 'KIA-1000 (Lite) Thk | Wgt' : 'KIA-1000 (Lite) Thck | Wgt', value: '10 mm | +/- 350 gsm' },
   ])
 
   const colorSwatches = computed(() => [
@@ -97,28 +104,30 @@ export const useInsulasiProduct = () => {
     {
       id: 'ki-01-bm',
       code: 'KI-01 BM',
-      badge: isEn.value ? 'Residential & Shophouses' : 'Hunian & Ruko',
-      name: isEn.value ? 'KI-01 BM (Double Metalizing)' : 'KI-01 BM (Double Metalizing)',
-      subType: 'Foil Laminated Air Bubble (FLAB) Bubble Metalizing Double Side',
-      spec: 'MPET + Air Bubble + MPET',
+      badge: 'FLAB Metalizing',
+      name: 'KI-01 BM',
+      subType: 'Foil Laminated Air Bubble (FLAB)',
+      subTypeDetail: 'Bubble Metalizing Double Side',
+      spec: 'MPET + Bubble + MPET',
       size: '+/- (25 m x 1,2 m)',
-      area: '+/- 30 m² / roll',
+      area: '+/- 30 m²',
       diameter: '+/- 34 cm',
       thicknessWeight: '4 mm | +/- 5 kg (per roll)',
       application: isEn.value
         ? 'Ideal for residential housing, terrace canopies, shophouses, and multi-story buildings.'
         : 'Sangat cocok untuk rumah tinggal, kanopi teras, ruko, dan bangunan bertingkat.',
-      image: '/assets/pendukung/insulasi_showcase_hd_clean.png'
+      image: '/assets/pendukung/bubble_insulation_catalog.png'
     },
     {
       id: 'ki-01-bac',
-      code: 'KI-01 BAC',
-      badge: isEn.value ? 'Commercial & Halls' : 'Komersial & Gedung Olahraga',
-      name: 'KI-01 BAC (Heavy Duty)',
-      subType: 'Foil Laminated Air Bubble (FLAB) Heavy Duty Double Side',
-      spec: 'Alu Co. + Air Bubble + Alu Co.',
+      code: 'KI-01 BAC (Glossy/Doff)',
+      badge: 'FLAB Alu Coating',
+      name: 'KI-01 BAC (Glossy/Doff)',
+      subType: 'Foil Laminated Air Bubble (FLAB)',
+      subTypeDetail: 'Bubble Aluminium Coating Double Side',
+      spec: 'Alu Co. + Bubble + Alu Co.',
       size: '+/- (25 m x 1,2 m)',
-      area: '+/- 30 m² / roll',
+      area: '+/- 30 m²',
       diameter: '+/- 34 cm',
       thicknessWeight: '4 mm | +/- 9 kg (per roll)',
       application: isEn.value
@@ -128,18 +137,20 @@ export const useInsulasiProduct = () => {
     },
     {
       id: 'kia-1000-lite',
-      code: 'KIA-1000 Lite',
-      badge: isEn.value ? 'Industrial & Warehouses' : 'Industri & Pergudangan FR',
-      name: 'KIA-1000 Lite (Fire Retardant)',
-      subType: 'Bubble Aluminium Insulation FR (Fire Retardant)',
-      spec: 'Pure AL Foil (7 mic) + Thick Bubble + Pure AL Foil (7 mic)',
+      code: 'KIA-1000 (Lite)',
+      badge: 'Fire Retardant (FR)',
+      name: 'KIA-1000 (Lite)',
+      subType: 'Bubble Aluminium Insulation FR',
+      subTypeDetail: 'Bubble Aluminium Insulation FR (7 mic)',
+      spec: 'AL Foil - Bubble - AL Foil',
+      specDetail: '(7 mic)               (7 mic)',
       size: '+/- (30 m x 1,2 m)',
-      area: '+/- 36 m² / roll',
-      diameter: '+/- 35 cm',
+      area: '+/- 36 m²',
+      diameter: '+/- 3,5 cm',
       thicknessWeight: '10 mm | +/- 350 gsm',
       application: isEn.value
-        ? 'Recommended for industrial complexes, wide-span warehouses, and large-scale manufacturing plants.'
-        : 'Direkomendasikan untuk kawasan industri, pergudangan bentang lebar, dan manufaktur berskala besar.',
+        ? 'Recommended for industrial complexes, wide-span warehouses, and large-scale manufacturing plants requiring fire resistance.'
+        : 'Direkomendasikan untuk kawasan industri, pergudangan bentang lebar, dan manufaktur berskala besar yang mensyaratkan standar tahan api.',
       image: '/assets/pendukung/insulasi_roll_horizontal_hd.png'
     }
   ])

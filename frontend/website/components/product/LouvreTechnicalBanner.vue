@@ -6,11 +6,20 @@ import ProductTechnicalBanner from '~/components/product/ProductTechnicalBanner.
 const { locale } = useI18n()
 const isEn = computed(() => locale.value === 'en')
 
-const props = defineProps<{
-  bannerBg: string
-  bannerText?: string
-  eyebrow?: string
-}>()
+const props = withDefaults(
+  defineProps<{
+    bannerBg: string
+    bannerText?: string
+    highlightText?: string
+    eyebrow?: string
+    align?: 'left' | 'right' | 'center'
+    verticalPosition?: 'center' | 'bottom'
+  }>(),
+  {
+    align: 'left',
+    verticalPosition: 'center'
+  }
+)
 
 defineEmits<{
   (e: 'open-technical-drawing'): void
@@ -26,7 +35,10 @@ const fallbackText = computed(() => isEn.value
   <ProductTechnicalBanner
     :banner-bg="bannerBg"
     :banner-text="bannerText || fallbackText"
+    :highlight-text="highlightText"
     :eyebrow="eyebrow"
+    :align="align"
+    :vertical-position="verticalPosition"
     @open-technical-drawing="$emit('open-technical-drawing')"
   />
 </template>

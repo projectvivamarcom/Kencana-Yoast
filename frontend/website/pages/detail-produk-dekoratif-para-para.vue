@@ -9,7 +9,7 @@ import ParaParaSpecifications from '~/components/product/ParaParaSpecifications.
 import ParaParaFeatures from '~/components/product/ParaParaFeatures.vue'
 import ParaParaHangerSpecSection from '~/components/product/ParaParaHangerSpecSection.vue'
 import ParaParaAccessoriesSection from '~/components/product/ParaParaAccessoriesSection.vue'
-import ProductInstallationVideo from '~/components/product/ProductInstallationVideo.vue'
+import ParaParaInstallation from '~/components/product/ParaParaInstallation.vue'
 import TechnicalDrawingModal from '~/components/product/TechnicalDrawingModal.vue'
 import { useI18n } from '~/composables/useI18n'
 
@@ -167,9 +167,12 @@ useHead({
       />
 
       <!-- Section E: Video Panduan Instalasi -->
-      <ProductInstallationVideo
+      <ParaParaInstallation
         :video-url="productData.installationVideoUrl"
         :steps="paraParaSteps"
+        :product-name="isEn ? 'Para-Para' : 'Para-Para'"
+        :title="isEn ? 'Para-Para Installation Guide' : 'Petunjuk Pemasangan Para-Para'"
+        :video-title="isEn ? 'How to Install KENCANA Para-Para' : 'Petunjuk Pemasangan Para-Para KENCANA'"
       />
     </main>
 

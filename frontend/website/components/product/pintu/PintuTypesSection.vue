@@ -62,7 +62,7 @@ const handleSelect = (modelId: string) => {
         <h2 class="text-xl sm:text-2xl md:text-3xl font-bold text-slate-900 tracking-tight">
           {{ title || defaultTitle }}
         </h2>
-        <p class="text-xs sm:text-sm text-slate-500 leading-relaxed">
+        <p class="text-center text-xs sm:text-sm text-slate-500 leading-relaxed">
           {{ subtitle || defaultSubtitle }}
         </p>
       </div>

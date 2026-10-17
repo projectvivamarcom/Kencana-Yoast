@@ -15,7 +15,7 @@ defineProps<{
         <h2 class="text-xl sm:text-2xl lg:text-[26px] font-bold text-slate-800 tracking-tight">
           Fitur &amp; Keunggulan
         </h2>
-        <p class="text-xs sm:text-sm text-slate-500 mt-1 max-w-xl mx-auto">
+        <p class="text-center text-xs sm:text-sm text-slate-500 mt-1 max-w-xl mx-auto">
           Inovasi teknologi profil pengunci boltless KENCANA memberikan perlindungan maksimal bebas bocor dan keindahan arsitektural.
         </p>
       </div>
