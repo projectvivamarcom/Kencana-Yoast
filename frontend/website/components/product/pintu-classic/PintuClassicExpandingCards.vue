@@ -102,11 +102,11 @@ const onKeydown = (e: KeyboardEvent, id: number) => {
             <DoorClosed class="w-3.5 h-3.5" />
           </div>
 
-          <h3 class="font-['Plus_Jakarta_Sans',sans-serif] text-[18px] sm:text-[20px] font-bold text-white mb-1.5 drop-shadow-[0_1px_3px_rgba(0,0,0,0.8)]">
+          <h3 class="font-figtree text-[18px] sm:text-[20px] font-extrabold text-white mb-1.5 drop-shadow-[0_1px_3px_rgba(0,0,0,0.8)]">
             {{ item.title }}
           </h3>
 
-          <p class="font-['Plus_Jakarta_Sans',sans-serif] text-[12px] leading-[1.4em] text-white/90 max-w-[340px] mb-4 drop-shadow-[0_1px_2px_rgba(0,0,0,0.8)]">
+          <p class="font-figtree text-[12px] leading-[1.4em] text-white/90 max-w-[340px] mb-4 drop-shadow-[0_1px_2px_rgba(0,0,0,0.8)]">
             {{ item.subtitle }}
           </p>
 
@@ -126,7 +126,7 @@ const onKeydown = (e: KeyboardEvent, id: number) => {
           v-else
           class="relative z-10 w-full h-full flex flex-col items-center justify-end pb-5 px-2 select-none"
         >
-          <div class="vertical-title font-['Plus_Jakarta_Sans',sans-serif] text-[14px] font-bold text-white tracking-wide mb-3 drop-shadow-[0_1px_3px_rgba(0,0,0,0.9)]">
+          <div class="vertical-title font-figtree text-[14px] font-bold text-white tracking-wide mb-3 drop-shadow-[0_1px_3px_rgba(0,0,0,0.9)]">
             {{ item.title }}
           </div>
 
@@ -151,10 +151,10 @@ const onKeydown = (e: KeyboardEvent, id: number) => {
           <div class="w-[26px] h-[26px] rounded-full bg-[#DF0808] text-white flex items-center justify-center mb-2 shadow-md">
             <DoorClosed class="w-3.5 h-3.5" />
           </div>
-          <h3 class="font-['Plus_Jakarta_Sans',sans-serif] text-[17px] font-bold text-white mb-1.5 drop-shadow">
+          <h3 class="font-figtree text-[17px] font-extrabold text-white mb-1.5 drop-shadow">
             {{ item.title }}
           </h3>
-          <p class="font-['Plus_Jakarta_Sans',sans-serif] text-[12px] leading-[1.4em] text-white/95 max-w-[300px] mb-3 drop-shadow">
+          <p class="font-figtree text-[12px] leading-[1.4em] text-white/95 max-w-[300px] mb-3 drop-shadow">
             {{ item.subtitle }}
           </p>
           <a

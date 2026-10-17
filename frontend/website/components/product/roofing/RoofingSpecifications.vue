@@ -177,7 +177,7 @@ const selectModel = (idx: number) => {
 const modelViewerRef = ref<any>(null)
 const isModelLoaded = ref(false)
 
-// Select default swatch: prefer 'netral-zinium' or 'putih-doff', otherwise first available
+// Select default swatch: prefer 'netral-zinium' (Silver) or 'putih-doff', otherwise first available
 const defaultSwatch = computed<ColorSwatchItem>(() => {
   return (
     props.swatches?.find(s => s.id === 'netral-zinium') ||
@@ -209,6 +209,12 @@ const colorConfig: Record<string, ColorVariantData> = {
   // Biru Bromo: Vivid Royal Blue
   'biru-bromo': {
     factor: [0.06, 0.42, 0.95, 1.0],
+    roughness: 0.35,
+    metallic: 0.15
+  },
+  // Biru Laut: Fresh Cerulean / Sky Blue (#489cc9)
+  'biru-laut': {
+    factor: [0.28, 0.61, 0.85, 1.0],
     roughness: 0.35,
     metallic: 0.15
   },
@@ -303,9 +309,10 @@ const applyColorToModel = (swatch: ColorSwatchItem) => {
     for (let i = 0; i < materials.length; i++) {
       const m = materials[i]
       const orig = originalMaterials.get(i)
+      const isStoneCoated = (orig?.roughness ?? 0.5) >= 0.8
       if (orig && m.pbrMetallicRoughness) {
         if (typeof m.pbrMetallicRoughness.setBaseColorFactor === 'function') {
-          m.pbrMetallicRoughness.setBaseColorFactor(orig.factor)
+          m.pbrMetallicRoughness.setBaseColorFactor(isStoneCoated ? [0.82, 0.82, 0.84, 1.0] : orig.factor)
         }
         if (typeof m.pbrMetallicRoughness.setRoughnessFactor === 'function') {
           m.pbrMetallicRoughness.setRoughnessFactor(orig.roughness)
@@ -323,16 +330,20 @@ const applyColorToModel = (swatch: ColorSwatchItem) => {
   if (!cfg) return
 
   try {
-    for (const m of materials) {
+    for (let i = 0; i < materials.length; i++) {
+      const m = materials[i]
+      const orig = originalMaterials.get(i)
+      const isStoneCoated = (orig?.roughness ?? 0.5) >= 0.8
+
       if (m.pbrMetallicRoughness) {
         if (typeof m.pbrMetallicRoughness.setBaseColorFactor === 'function') {
           m.pbrMetallicRoughness.setBaseColorFactor(cfg.factor)
         }
         if (typeof m.pbrMetallicRoughness.setRoughnessFactor === 'function') {
-          m.pbrMetallicRoughness.setRoughnessFactor(cfg.roughness)
+          m.pbrMetallicRoughness.setRoughnessFactor(isStoneCoated ? (orig?.roughness ?? 0.90) : cfg.roughness)
         }
         if (typeof m.pbrMetallicRoughness.setMetallicFactor === 'function') {
-          m.pbrMetallicRoughness.setMetallicFactor(cfg.metallic)
+          m.pbrMetallicRoughness.setMetallicFactor(isStoneCoated ? (orig?.metallic ?? 0.05) : cfg.metallic)
         }
       }
     }
@@ -376,7 +387,11 @@ onMounted(() => {
   nextTick(() => {
     const mv = modelViewerRef.value
     if (mv) {
-      mv.addEventListener('load', handleModelLoad)
+      if (mv.loaded) {
+        handleModelLoad()
+      } else {
+        mv.addEventListener('load', handleModelLoad)
+      }
     }
   })
 })
@@ -525,6 +540,7 @@ watch(activeModelIndex, () => {
             ref="modelViewerRef"
             :src="activeModel3dUrl"
             loading="eager"
+            @load="handleModelLoad"
             :alt="currentModelItem?.name || materialName || '3D Model KENCANA'"
             autoplay
             camera-controls
@@ -667,7 +683,7 @@ watch(activeModelIndex, () => {
             <span class="text-[11px] sm:text-xs font-semibold text-slate-500 uppercase tracking-wider block mb-0.5">
               SNI Material
             </span>
-            <div class="text-xl sm:text-2xl font-bold font-geist text-slate-900 tracking-tight">
+            <div class="text-xl sm:text-2xl font-bold font-figtree text-slate-900 tracking-tight">
               {{ sni }}
             </div>
           </div>
@@ -720,8 +736,8 @@ watch(activeModelIndex, () => {
                   class="w-5 h-5 sm:w-6 sm:h-6 rounded-full overflow-hidden transition-all duration-200 cursor-pointer relative shrink-0 focus:outline-none"
                   :class="[
                     activeSwatch.id === swatch.id
-                      ? 'ring-2 ring-red-600 ring-offset-1 scale-110 shadow-sm border border-transparent'
-                      : 'hover:scale-110 hover:shadow-xs border border-black/10'
+                      ? 'ring-2 ring-slate-700 ring-offset-2 ring-offset-slate-100 scale-105 shadow-sm border border-transparent'
+                      : 'hover:scale-105 hover:shadow-xs border border-black/10'
                   ]"
                   :aria-label="locale === 'en' ? `Select color ${swatch.name}` : `Pilih warna ${swatch.name}`"
                 >

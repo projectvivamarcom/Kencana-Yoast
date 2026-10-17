@@ -63,3 +63,59 @@ export const getZiniumColorSwatches = (): ColorSwatchItem[] => [
   }
 ]
 
+/**
+ * Official Stone-Coated (Taburan Pasir Batu Alam) swatches for Genteng Rocky.
+ * Defaults to the signature Merah Merapi red granule.
+ */
+export const getGentengRockyColorSwatches = (): ColorSwatchItem[] => [
+  {
+    id: 'merah-merapi',
+    name: 'Merah Merapi',
+    bgPattern: '/assets/roofing-walling/atap/swatch-clean-merah-merapi.png',
+    maskImage: '/assets/roofing-walling/atap/Mask-group-2-5-300x216.png',
+    description: 'Crimson Red / Merah Marun'
+  },
+  {
+    id: 'merah-carita',
+    name: 'Merah Carita',
+    bgPattern: '/assets/roofing-walling/atap/swatch-clean-merah-carita.png',
+    maskImage: '/assets/roofing-walling/atap/Mask-group-1-7-300x216.png',
+    description: 'Bright Scarlet Red'
+  },
+  {
+    id: 'hijau-borneo',
+    name: 'Hijau Borneo',
+    bgPattern: '/assets/roofing-walling/atap/swatch-clean-hijau-borneo.png',
+    maskImage: '/assets/roofing-walling/atap/Mask-group-4-3-300x216.png',
+    description: 'Emerald Green'
+  },
+  {
+    id: 'biru-bromo',
+    name: 'Biru Bromo',
+    bgPattern: '/assets/roofing-walling/atap/swatch-clean-biru-bromo.png',
+    maskImage: '/assets/roofing-walling/atap/Mask-group-5-1-300x216.png',
+    description: 'Royal Blue'
+  },
+  {
+    id: 'coklat-bengkalis',
+    name: 'Coklat Bengkalis',
+    bgPattern: '/assets/roofing-walling/atap/swatch-clean-coklat-bengkalis.png',
+    maskImage: '/assets/roofing-walling/atap/Mask-group-1-8-300x216.png',
+    description: 'Warm Chocolate Brown'
+  },
+  {
+    id: 'biru-laut',
+    name: 'Biru Laut',
+    bgPattern: '/assets/roofing-walling/atap/swatch-clean-biru-laut.png',
+    maskImage: '/assets/roofing-walling/atap/Mask-group-5-1-300x216.png',
+    description: 'Cerulean / Sky Blue'
+  },
+  {
+    id: 'netral-zinium',
+    name: 'Netral Zinium',
+    bgPattern: '/assets/roofing-walling/atap/swatch-clean-netral-zinium.png',
+    maskImage: '/assets/roofing-walling/atap/Mask-group-1-5-300x216.png',
+    description: 'Silver Galvanized / Abu-Abu'
+  }
+]
+

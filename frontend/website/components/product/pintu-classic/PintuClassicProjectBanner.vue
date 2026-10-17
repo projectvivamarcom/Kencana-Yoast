@@ -26,7 +26,7 @@ const isEn = computed(() => locale.value === 'en')
           {{ isEn ? 'Our Portfolio' : 'Portofolio Kami' }}
         </span>
 
-        <h2 class="font-['Plus_Jakarta_Sans',sans-serif] text-[28px] sm:text-[34px] md:text-[40px] font-bold text-white drop-shadow-[0_2px_4px_rgba(0,0,0,0.7)] mb-4">
+        <h2 class="font-figtree text-[28px] sm:text-[34px] md:text-[40px] font-extrabold text-white drop-shadow-[0_2px_4px_rgba(0,0,0,0.7)] mb-4">
           {{ isEn ? 'Project References' : 'Referensi Proyek' }}
         </h2>
 

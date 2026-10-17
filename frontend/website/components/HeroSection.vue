@@ -83,7 +83,7 @@ onUnmounted(() => {
       <!-- Slide Content Container (Center Aligned as per live site) -->
       <div class="relative z-10 max-w-[1300px] mx-auto h-full px-6 sm:px-10 lg:px-16 flex flex-col justify-center items-center text-center pt-20 sm:pt-24 pb-16 animate-hero-content-down">
         <div class="max-w-4xl space-y-5 sm:space-y-6 flex flex-col items-center">
-          <h1 class="text-3xl sm:text-5xl lg:text-[54px] font-normal text-white tracking-normal leading-[1.25] sm:leading-[1.3] drop-shadow-md">
+          <h1 class="text-3xl sm:text-5xl lg:text-[54px] font-normal text-white tracking-normal leading-[1.3] sm:leading-[1.38] drop-shadow-md">
             {{ slide.title }}
             <br />
             {{ locale === 'en' ? 'Products' : 'Produk' }} <span class="font-normal text-white">{{ slide.highlight }}</span>

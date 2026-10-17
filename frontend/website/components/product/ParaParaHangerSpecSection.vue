@@ -282,7 +282,7 @@ const resetCamera = () => {
             <span class="text-[11px] sm:text-xs font-semibold text-slate-500 block mb-0.5">
               SNI Material
             </span>
-            <div class="text-lg sm:text-xl font-bold font-geist text-slate-900 leading-tight">
+            <div class="text-lg sm:text-xl font-bold font-figtree text-slate-900 leading-tight">
               4096:2007
             </div>
           </div>

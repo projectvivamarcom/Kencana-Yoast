@@ -28,7 +28,7 @@ const breadcrumbs = computed<BreadcrumbItem[]>(() => {
 
 <template>
   <div class="w-full max-w-[1300px] mx-auto px-4 sm:px-6 lg:px-12 pt-6 sm:pt-8 md:pt-10 pb-4 md:pb-8">
-    <nav :aria-label="isEn ? 'Breadcrumb' : 'Breadcrumb'" class="font-['Plus_Jakarta_Sans',sans-serif]">
+    <nav :aria-label="isEn ? 'Breadcrumb' : 'Breadcrumb'" class="font-figtree">
       <ol class="flex flex-wrap items-center gap-1.5 text-[14px] sm:text-[15px]">
         <li
           v-for="(item, index) in breadcrumbs"

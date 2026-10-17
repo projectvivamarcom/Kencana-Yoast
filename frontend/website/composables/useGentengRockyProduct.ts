@@ -1,4 +1,4 @@
-import { getZiniumColorSwatches } from '~/composables/useRoofingColors'
+import { getGentengRockyColorSwatches } from '~/composables/useRoofingColors'
 import { ref } from 'vue'
 import type { NavSectionItem, ColorSwatchItem } from '~/types/product'
 import type {
@@ -35,7 +35,7 @@ export const useGentengRockyProduct = () => {
     { id: 'Instalasi', label: 'Instalasi' }
   ]
 
-  const colorSwatches: ColorSwatchItem[] = getZiniumColorSwatches()
+  const colorSwatches: ColorSwatchItem[] = getGentengRockyColorSwatches()
 
   // Key metrics 4-column bar
   const keyMetrics: RoofingMetric[] = [

@@ -37,8 +37,21 @@ export default {
         }
       },
       fontFamily: {
-        sans: ['Figtree', 'Inter', 'ui-sans-serif', 'system-ui', '-apple-system', 'sans-serif'],
-        figtree: ['Figtree', 'sans-serif']
+        sans: ['Figtree', 'ui-sans-serif', 'system-ui', '-apple-system', 'sans-serif'],
+        figtree: ['Figtree', 'sans-serif'],
+        raleway: ['Figtree', 'sans-serif'],
+        geist: ['Figtree', 'sans-serif'],
+        jakarta: ['Figtree', 'sans-serif'],
+        'plus-jakarta': ['Figtree', 'sans-serif'],
+        numbers: ['Figtree', 'sans-serif']
+      },
+      fontWeight: {
+        normal: '400',
+        regular: '400',
+        medium: '500',
+        semibold: '600',
+        bold: '700',
+        extrabold: '800'
       }
     },
   },

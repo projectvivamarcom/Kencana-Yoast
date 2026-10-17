@@ -30,8 +30,19 @@ export default {
         figtree: ['Figtree', 'sans-serif'],
         raleway: ['Figtree', 'sans-serif'],
         geist: ['Figtree', 'sans-serif'],
+        jakarta: ['Figtree', 'sans-serif'],
+        'plus-jakarta': ['Figtree', 'sans-serif'],
+        'plus-jakarta-sans': ['Figtree', 'sans-serif'],
         numbers: ['Figtree', 'sans-serif'],
         mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace']
+      },
+      fontWeight: {
+        normal: '400',
+        regular: '400',
+        medium: '500',
+        semibold: '600',
+        bold: '700',
+        extrabold: '800'
       }
     },
   },

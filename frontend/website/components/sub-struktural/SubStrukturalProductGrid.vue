@@ -28,7 +28,7 @@ defineProps<{
 
         <!-- Card Title at Top Center -->
         <div class="relative z-10 pt-7 sm:pt-11 px-3 sm:px-4 text-center pointer-events-none">
-          <h3 class="font-geist text-base sm:text-xl font-normal text-slate-900 group-hover:text-[#E31E24] transition-colors leading-snug">
+          <h3 class="font-figtree text-base sm:text-xl font-normal text-slate-900 group-hover:text-[#E31E24] transition-colors leading-snug">
             {{ product.title }}
           </h3>
         </div>

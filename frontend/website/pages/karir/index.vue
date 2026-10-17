@@ -463,8 +463,8 @@ onUnmounted(() => {
         </div>
 
         <!-- Main Corporate Headline -->
-        <div class="space-y-2">
-          <h1 class="text-[24px] sm:text-4xl lg:text-[44px] font-normal text-white tracking-normal leading-[1.25]">
+        <div class="space-y-3.5 sm:space-y-4">
+          <h1 class="text-[24px] sm:text-4xl lg:text-[44px] font-normal text-white tracking-normal leading-[1.38] sm:leading-[1.4]">
             {{ isEn ? 'Building a Bright Future Together with' : 'Membangun Masa Depan Gemilang Bersama' }} <span class="font-normal text-white">KENCANA</span>
           </h1>
           <p class="text-sm sm:text-base lg:text-lg font-light text-slate-200 leading-relaxed">
