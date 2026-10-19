@@ -1,16 +1,38 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { ref, computed } from 'vue'
 import { useI18n } from '~/composables/useI18n'
 import { useInsulasiProduct } from '~/composables/useInsulasiProduct'
+import ProductHeroBanner from '~/components/product/ProductHeroBanner.vue'
+import RoofingIntroSection from '~/components/product/roofing/RoofingIntroSection.vue'
+import RoofingTechnicalBanner from '~/components/product/roofing/RoofingTechnicalBanner.vue'
+import ProductStickyNav from '~/components/product/ProductStickyNav.vue'
+import RoofingSpecifications from '~/components/product/roofing/RoofingSpecifications.vue'
+import TechnicalDrawingModal from '~/components/product/TechnicalDrawingModal.vue'
 
 const { locale } = useI18n()
 const isEn = computed(() => locale.value === 'en')
 
 const {
   productInfo,
+  keyMetrics,
   variants,
+  models3d,
+  defaultSpecDetails,
+  navSections,
   seoData
 } = useInsulasiProduct()
+
+const activeSection = ref('Spesifikasi')
+const activeModelIndex = ref(0)
+const isTechnicalDrawingOpen = ref(false)
+
+const openTechnicalDrawing = () => {
+  isTechnicalDrawingOpen.value = true
+}
+
+const closeTechnicalDrawing = () => {
+  isTechnicalDrawingOpen.value = false
+}
 
 useHead({
   title: () => seoData.value.title,
@@ -26,259 +48,283 @@ useHead({
 </script>
 
 <template>
-  <div class="insulasi-catalog-page bg-white min-h-screen text-slate-800 font-sans antialiased selection:bg-[#E3000F] selection:text-white">
-    <!-- ======================================================== -->
-    <!-- SECTION 1: HERO / BANNER (100% Sesuai Halaman Katalog)    -->
-    <!-- ======================================================== -->
-    <header class="relative w-full overflow-hidden bg-slate-900 min-h-[380px] sm:min-h-[440px] md:min-h-[480px] flex flex-col justify-between pt-24 sm:pt-28 pb-12 sm:pb-16 text-center text-white">
-      <!-- Background Texture Bubble Wrap Asli -->
-      <img
-        :src="productInfo.heroBgImage"
-        alt="Bubble Insulation KENCANA"
-        class="absolute inset-0 w-full h-full object-cover object-center pointer-events-none select-none"
-      />
-      <!-- Subtle Overlay agar teks putih terbaca sangat kontras & jernih -->
-      <div class="absolute inset-0 bg-black/40 backdrop-blur-[0.5px]" aria-hidden="true" />
+  <div class="insulasi-product-page bg-white min-h-screen text-slate-800 font-sans antialiased selection:bg-[#E3000F] selection:text-white">
+    <!-- 1. Hero Banner with Standard Breadcrumbs & Centered Title -->
+    <ProductHeroBanner
+      :title="productInfo.title"
+      :category="productInfo.category"
+      :parent-category="productInfo.parentCategory"
+      :parent-category-url="productInfo.parentCategoryUrl"
+      :sub-category="productInfo.subCategory"
+      :sub-category-url="productInfo.subCategoryUrl"
+      :bg-image="productInfo.heroBgImage"
+    />
 
-      <!-- Breadcrumbs Navigasi Website -->
-      <div class="relative z-10 w-full max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 mb-6 sm:mb-8 text-left">
-        <nav
-          aria-label="Breadcrumb"
-          class="inline-flex flex-wrap items-center px-4 py-1.5 sm:px-5 sm:py-2 rounded-full border border-white/40 bg-white/15 backdrop-blur-md text-white text-[11px] sm:text-xs font-medium shadow-sm transition-all hover:bg-white/25 max-w-full"
-        >
-          <NuxtLink to="/produk" class="hover:text-white/80 transition-colors">
-            {{ isEn ? 'Products' : 'Produk' }}
-          </NuxtLink>
-          <span class="mx-1.5 sm:mx-2 text-white/60">/</span>
-          <NuxtLink :to="productInfo.parentCategoryUrl" class="hover:text-white/80 transition-colors">
-            {{ isEn ? 'Supporting' : 'Pendukung' }}
-          </NuxtLink>
-          <span class="mx-1.5 sm:mx-2 text-white/60">/</span>
-          <span class="text-white font-semibold">
-            Bubble Insulation
-          </span>
-        </nav>
-      </div>
+    <!-- 2. Intro Section: Heading, Description, and Standing Sample -->
+    <RoofingIntroSection
+      :badge="isEn ? 'GREEN-EARTH SOLUTION' : 'SOLUSI GREEN-EARTH'"
+      :heading="productInfo.title"
+      :description="productInfo.heroDescription"
+      :side-image="productInfo.sideImage"
+    />
 
-      <!-- Teks Utama Header: Judul & Deskripsi Sesuai Brosur -->
-      <div class="relative z-10 w-full max-w-4xl mx-auto px-4 sm:px-6 my-auto text-center space-y-4 sm:space-y-5">
-        <h1 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight text-white drop-shadow-md">
-          {{ productInfo.heroTitle }}
-        </h1>
-        <p class="text-xs sm:text-sm md:text-base lg:text-[17px] text-white/95 leading-relaxed font-normal max-w-3xl mx-auto drop-shadow-sm px-2">
-          {{ productInfo.heroDescription }}
-        </p>
-      </div>
-    </header>
-
-    <!-- ======================================================== -->
-    <!-- SECTION 2: MENGAPA MEMILIH BUBBLE INSULATION?            -->
-    <!-- ======================================================== -->
-    <section class="w-full bg-white py-12 sm:py-16 lg:py-20 overflow-hidden">
-      <div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
+    <!-- 2b. Section: Mengapa Memilih Bubble Insulation? (Material Resmi dari Katalog) -->
+    <section id="Keunggulan" class="w-full bg-[#F8F9FA] border-y border-slate-200/70 py-10 sm:py-14 scroll-mt-28">
+      <div class="max-w-[1240px] w-full mx-auto px-4 sm:px-6 lg:px-8">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-          <!-- Kolom Kiri: Teks -->
-          <div class="lg:col-span-6 space-y-4 sm:space-y-6 text-left">
-            <h2 class="text-2xl sm:text-3xl md:text-4xl lg:text-[40px] font-extrabold tracking-tight leading-tight">
-              <span class="text-slate-900 block">{{ productInfo.whyChooseHeading1 }}</span>
+          <!-- Kolom Kiri: Teks & Metrik Unggulan -->
+          <div class="lg:col-span-7 space-y-4 text-left">
+            <span class="text-[10px] sm:text-xs font-bold uppercase tracking-[0.15em] text-[#B3000B] block">
+              {{ isEn ? 'OFFICIAL TECHNOLOGY & PERFORMANCE' : 'KEUNGGULAN & TEKNOLOGI RESMI' }}
+            </span>
+            <h3 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 leading-tight">
+              {{ productInfo.whyChooseHeading1 }}
               <span class="text-[#E3000F] block">{{ productInfo.whyChooseHeading2 }}</span>
-            </h2>
-            <p class="text-xs sm:text-sm md:text-base text-slate-700 leading-relaxed font-normal text-justify sm:text-left">
+            </h3>
+            <p class="text-xs sm:text-sm md:text-base text-slate-600 leading-relaxed font-normal">
               {{ productInfo.whyChooseDescription }}
             </p>
+
+            <!-- Metrik dari Teks Katalog -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-3">
+              <div class="p-4 rounded-2xl bg-white border border-slate-200/80 shadow-2xs">
+                <span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider block mb-1">
+                  {{ isEn ? 'Thermal R-Value' : 'Nilai Insulasi R-Value' }}
+                </span>
+                <span class="text-xl sm:text-2xl font-black text-[#E3000F] block leading-tight">
+                  Hingga 15.4
+                </span>
+                <span class="text-[11px] text-slate-500 block mt-1 font-medium">
+                  {{ isEn ? 'Blocks heat transfer' : 'Efektif menghalangi perpindahan panas' }}
+                </span>
+              </div>
+              <div class="p-4 rounded-2xl bg-white border border-slate-200/80 shadow-2xs">
+                <span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider block mb-1">
+                  {{ isEn ? 'Temp Reduction' : 'Penurunan Suhu Ruangan' }}
+                </span>
+                <span class="text-xl sm:text-2xl font-black text-blue-600 block leading-tight">
+                  20°C - 30°C
+                </span>
+                <span class="text-[11px] text-slate-500 block mt-1 font-medium">
+                  {{ isEn ? 'Optimal indoor comfort' : 'Efisiensi pendinginan & kenyamanan ruangan' }}
+                </span>
+              </div>
+            </div>
           </div>
 
-          <!-- Kolom Kanan: Visual Roll Terbuka -->
-          <div class="lg:col-span-6 flex items-center justify-center lg:justify-end">
-            <div class="w-full max-w-[540px] flex items-center justify-center">
+          <!-- Kolom Kanan: Gambar Roll Terbuka -->
+          <div class="lg:col-span-5 flex items-center justify-center">
+            <div class="relative w-full max-w-[460px] aspect-[16/11] flex items-center justify-center p-6 bg-white rounded-2xl sm:rounded-3xl border border-slate-200/90 shadow-sm hover:shadow-md transition-all group">
               <img
                 :src="productInfo.rollImage"
-                alt="Roll Bubble Insulation KENCANA"
-                class="w-full h-auto object-contain transition-transform duration-500 hover:scale-105"
+                alt="Bubble Insulation KENCANA Roll"
+                class="max-w-full max-h-full object-contain group-hover:scale-105 transition-transform duration-500"
                 loading="lazy"
               />
+              <div class="absolute bottom-3 right-3 px-3 py-1.5 rounded-lg bg-white/95 backdrop-blur-xs border border-slate-200/90 shadow-2xs text-[11px] font-bold text-slate-800 flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                <span>Standar Resmi KENCANA®</span>
+              </div>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ======================================================== -->
-    <!-- SECTION 3: TABEL SPESIFIKASI 3 TIPE (100% PERSIS KATALOG) -->
-    <!-- ======================================================== -->
-    <section class="w-full bg-[#EAEAEA] py-12 sm:py-16">
-      <div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid grid-cols-1 md:grid-cols-3 shadow-xs rounded-xl overflow-hidden border border-slate-300/40">
-          <!-- Kolom 1: KI-01 BM -->
-          <div class="bg-[#ECECEC] p-6 sm:p-8 lg:p-10 flex flex-col justify-between border-b md:border-b-0 md:border-r border-slate-300/60">
-            <div>
-              <!-- Kode Produk -->
-              <h3 class="text-xl sm:text-2xl font-bold text-[#E3000F] tracking-tight mb-1">
-                KI-01 BM
-              </h3>
-              <!-- Subtipe -->
-              <div class="text-xs sm:text-sm text-slate-800 leading-snug mb-8 min-h-[38px]">
-                <p>Foil Laminated Air Bubble (FLAB)</p>
-                <p>Bubble Metalizing Double Side</p>
-              </div>
+    <!-- 3. Technical Quote Banner (Banner + Tombol Gambar Teknis) -->
+    <RoofingTechnicalBanner
+      :banner-bg="productInfo.technicalBannerBg"
+      :banner-text="productInfo.technicalBannerText"
+      @open-technical-drawing="openTechnicalDrawing"
+    />
 
-              <!-- Data Spesifikasi -->
-              <div class="space-y-6 text-xs sm:text-sm">
-                <!-- Spec -->
-                <div>
-                  <h4 class="font-bold text-slate-900 mb-0.5">Spec</h4>
-                  <p class="text-slate-700">MPET + Bubble + MPET</p>
-                </div>
+    <!-- 4. Sticky Red Navigation Pill Bar -->
+    <ProductStickyNav
+      :sections="navSections"
+      v-model:active-section="activeSection"
+    />
 
-                <!-- Size (PxL) -->
-                <div>
-                  <h4 class="font-bold text-slate-900 mb-0.5">{{ isEn ? 'Size (LxW)' : 'Size (PxL)' }}</h4>
-                  <p class="text-slate-700">+/- (25 m x 1,2 m)</p>
-                  <p class="text-slate-700">+/- 30 m²</p>
-                </div>
+    <!-- 5. Main Product Content Sections Container -->
+    <main class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-12 py-6 space-y-12 sm:space-y-16">
+      <!-- Unified Specifications Box with radial-gradient matching standard pages -->
+      <div
+        id="Spesifikasi"
+        class="w-full rounded-3xl sm:rounded-[32px] border border-slate-200/70 p-6 sm:p-10 lg:p-14 shadow-xs transition-all scroll-mt-28"
+        style="background: radial-gradient(ellipse at center, #FFFFFF 40%, #F0F0F0 100%);"
+      >
+        <!-- Standard RoofingSpecifications Component (Interactive Tabs & Clean Typography) -->
+        <RoofingSpecifications
+          :metrics="keyMetrics"
+          :spec-details="defaultSpecDetails"
+          :model3d-url="productInfo.rollImage"
+          :models3d="models3d"
+          v-model:active-model-index="activeModelIndex"
+          :swatches="[]"
+          :clean-typography="true"
+        />
 
-                <!-- Diameter -->
-                <div>
-                  <h4 class="font-bold text-slate-900 mb-0.5">Diameter</h4>
-                  <p class="text-slate-700">+/- 34 cm</p>
-                </div>
-
-                <!-- Thck | Wgt -->
-                <div>
-                  <h4 class="font-bold text-slate-900 mb-0.5">Thck | Wgt</h4>
-                  <p class="text-slate-700">4 mm | +/- 5 kg (per roll)</p>
-                </div>
-              </div>
-            </div>
+        <!-- Tabel Komparasi 3 Tipe Brosur Resmi (Side-by-Side Comparison Matrix) -->
+        <div class="mt-12 pt-10 border-t border-slate-200/80">
+          <div class="text-center max-w-xl mx-auto mb-8 space-y-1">
+            <span class="text-[10px] sm:text-xs font-bold uppercase tracking-[0.15em] text-[#B3000B]">
+              {{ isEn ? 'OFFICIAL SPECIFICATION MATRIX' : 'TABEL SPESIFIKASI 3 TIPE' }}
+            </span>
+            <h3 class="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
+              {{ isEn ? 'KENCANA Bubble Insulation Specification Matrix' : 'Matriks Spesifikasi 3 Tipe Bubble Insulation' }}
+            </h3>
           </div>
 
-          <!-- Kolom 2: KI-01 BAC (Glossy/Doff) - Background Abu Sedikit Lebih Gelap Seperti Katalog -->
-          <div class="bg-[#DFE1E5] p-6 sm:p-8 lg:p-10 flex flex-col justify-between border-b md:border-b-0 md:border-r border-slate-300/60">
-            <div>
-              <!-- Kode Produk -->
-              <h3 class="text-xl sm:text-2xl font-bold text-[#E3000F] tracking-tight mb-1">
-                KI-01 BAC (Glossy/Doff)
-              </h3>
-              <!-- Subtipe -->
-              <div class="text-xs sm:text-sm text-slate-800 leading-snug mb-8 min-h-[38px]">
-                <p>Foil Laminated Air Bubble (FLAB)</p>
-                <p>Bubble Aluminium Coating Double Side</p>
-              </div>
-
-              <!-- Data Spesifikasi -->
-              <div class="space-y-6 text-xs sm:text-sm">
-                <!-- Spec -->
-                <div>
-                  <h4 class="font-bold text-slate-900 mb-0.5">Spec</h4>
-                  <p class="text-slate-700">Alu Co. + Bubble + Alu Co.</p>
-                </div>
-
-                <!-- Size (PxL) -->
-                <div>
-                  <h4 class="font-bold text-slate-900 mb-0.5">{{ isEn ? 'Size (LxW)' : 'Size (PxL)' }}</h4>
-                  <p class="text-slate-700">+/- (25 m x 1,2 m)</p>
-                  <p class="text-slate-700">+/- 30 m²</p>
-                </div>
-
-                <!-- Diameter -->
-                <div>
-                  <h4 class="font-bold text-slate-900 mb-0.5">Diameter</h4>
-                  <p class="text-slate-700">+/- 34 cm</p>
-                </div>
-
-                <!-- Thck | Wgt -->
-                <div>
-                  <h4 class="font-bold text-slate-900 mb-0.5">Thck | Wgt</h4>
-                  <p class="text-slate-700">4 mm | +/- 9 kg (per roll)</p>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Kolom 3: KIA-1000 (Lite) -->
-          <div class="bg-[#ECECEC] p-6 sm:p-8 lg:p-10 flex flex-col justify-between">
-            <div>
-              <!-- Kode Produk -->
-              <h3 class="text-xl sm:text-2xl font-bold text-[#E3000F] tracking-tight mb-1">
-                KIA-1000 (Lite)
-              </h3>
-              <!-- Subtipe -->
-              <div class="text-xs sm:text-sm text-slate-800 leading-snug mb-8 min-h-[38px]">
-                <p>Bubble Aluminium Insulation FR</p>
-              </div>
-
-              <!-- Data Spesifikasi -->
-              <div class="space-y-6 text-xs sm:text-sm">
-                <!-- Spec -->
-                <div>
-                  <h4 class="font-bold text-slate-900 mb-0.5">Spec</h4>
-                  <p class="text-slate-700">AL Foil - Bubble - AL Foil</p>
-                  <div class="text-slate-600 text-xs flex justify-between max-w-[210px] mt-0.5">
-                    <span>(7 mic)</span>
-                    <span>(7 mic)</span>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-5 lg:gap-6">
+            <div
+              v-for="(v, idx) in variants"
+              :key="v.id"
+              @click="activeModelIndex = idx"
+              class="rounded-2xl sm:rounded-3xl p-6 border transition-all duration-300 flex flex-col justify-between cursor-pointer group text-left relative"
+              :class="activeModelIndex === idx
+                ? 'bg-white border-[#E3000F] ring-2 ring-[#E3000F]/20 shadow-md scale-[1.01]'
+                : (idx === 1 ? 'bg-[#DFE1E5]/70 border-slate-300/80 hover:bg-white shadow-2xs' : 'bg-[#F9FAFB] border-slate-200/90 hover:bg-white shadow-2xs')"
+            >
+              <div>
+                <div class="mb-4 pb-3 border-b border-slate-200/70">
+                  <div class="flex items-center justify-between mb-1">
+                    <span
+                      class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md"
+                      :class="activeModelIndex === idx ? 'bg-red-50 text-[#E3000F]' : 'bg-slate-200/70 text-slate-600'"
+                    >
+                      Tipe {{ idx + 1 }}
+                    </span>
+                    <span v-if="activeModelIndex === idx" class="text-[11px] font-bold text-[#E3000F]">
+                      Aktif
+                    </span>
+                  </div>
+                  <h4 class="text-xl font-black text-[#E3000F] tracking-tight mb-1">
+                    {{ v.code }}
+                  </h4>
+                  <div class="text-xs text-slate-700 leading-snug space-y-0.5 min-h-[34px]">
+                    <p v-for="line in v.subTypeLines" :key="line">{{ line }}</p>
                   </div>
                 </div>
 
-                <!-- Size (PxL) -->
-                <div>
-                  <h4 class="font-bold text-slate-900 mb-0.5">{{ isEn ? 'Size (LxW)' : 'Size (PxL)' }}</h4>
-                  <p class="text-slate-700">+/- (30 m x 1,2 m)</p>
-                  <p class="text-slate-700">+/- 36 m²</p>
-                </div>
+                <div class="space-y-3.5 text-xs sm:text-sm">
+                  <!-- Spec -->
+                  <div class="pb-2.5 border-b border-slate-100">
+                    <span class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400 block mb-0.5">Spec</span>
+                    <p class="font-bold text-slate-900 leading-snug">{{ v.spec }}</p>
+                    <p v-if="v.specSub" class="text-[11px] text-slate-500 font-mono mt-0.5">{{ v.specSub }}</p>
+                  </div>
 
-                <!-- Diameter -->
-                <div>
-                  <h4 class="font-bold text-slate-900 mb-0.5">Diameter</h4>
-                  <p class="text-slate-700">+/- 3,5 cm</p>
-                </div>
+                  <!-- Size (PxL) -->
+                  <div class="pb-2.5 border-b border-slate-100">
+                    <span class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400 block mb-0.5">{{ isEn ? 'Size (LxW)' : 'Size (PxL)' }}</span>
+                    <p class="font-bold text-slate-900">{{ v.size }}</p>
+                    <p class="font-bold text-[#E3000F] text-xs">{{ v.area }}</p>
+                  </div>
 
-                <!-- Thck | Wgt -->
-                <div>
-                  <h4 class="font-bold text-slate-900 mb-0.5">Thck | Wgt</h4>
-                  <p class="text-slate-700">10 mm | +/- 350 gsm</p>
+                  <!-- Diameter -->
+                  <div class="pb-2.5 border-b border-slate-100">
+                    <span class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400 block mb-0.5">Diameter</span>
+                    <p class="font-bold text-slate-900">{{ v.diameter }}</p>
+                  </div>
+
+                  <!-- Thck | Wgt -->
+                  <div>
+                    <span class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400 block mb-0.5">Thck | Wgt</span>
+                    <p class="font-bold text-slate-900">{{ v.thicknessWeight }}</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Button Switcher -->
+              <div class="pt-4 mt-4 border-t border-slate-100">
+                <div
+                  class="w-full py-2 px-3 rounded-xl text-xs font-bold transition-all text-center"
+                  :class="activeModelIndex === idx ? 'bg-[#E3000F] text-white shadow-2xs' : 'bg-slate-100 text-slate-700 group-hover:bg-slate-200'"
+                >
+                  {{ activeModelIndex === idx ? 'Inspeksi Aktif' : 'Pilih Varian Ini' }}
                 </div>
               </div>
             </div>
           </div>
         </div>
       </div>
-    </section>
 
-    <!-- ======================================================== -->
-    <!-- SECTION 4: SCAN QR & FOTO APLIKASI ATAP KENCANA          -->
-    <!-- ======================================================== -->
-    <section class="w-full bg-white pt-10 sm:pt-14 pb-12 sm:pb-16 overflow-hidden">
-      <div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
-          <!-- Kolom Kiri: QR Code & Teks Brosur -->
-          <div class="md:col-span-5 flex items-center gap-4 sm:gap-6">
-            <div class="w-24 sm:w-28 md:w-32 flex-shrink-0">
-              <img
-                :src="productInfo.qrImage"
-                alt="QR Code Bubble Insulation KENCANA"
-                class="w-full h-auto object-contain border border-slate-200 rounded-lg p-1.5 bg-white shadow-2xs"
-                loading="lazy"
-              />
+      <!-- 6. Aplikasi Lapangan & Scan QR Code Brosur (Standard Site Section) -->
+      <section id="Aplikasi" class="w-full scroll-mt-28 pt-6">
+        <div class="text-center max-w-xl mx-auto mb-10 space-y-1">
+          <span class="text-[10px] sm:text-xs font-bold uppercase tracking-[0.15em] text-[#B3000B]">
+            {{ isEn ? 'APPLICATION & INFORMATION' : 'APLIKASI & INFORMASI LENGKAP' }}
+          </span>
+          <h2 class="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
+            {{ isEn ? 'Installation Application & Official Information' : 'Aplikasi Pemasangan & Informasi Brosur' }}
+          </h2>
+          <p class="text-center text-xs sm:text-sm text-slate-500 leading-relaxed">
+            {{ isEn ? 'Field application of KENCANA Bubble Insulation on roofing structures and instant QR access.' : 'Aplikasi riil Bubble Insulation KENCANA pada konstruksi atap serta akses cepat brosur digital via QR code.' }}
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-6 lg:gap-8 items-stretch">
+          <!-- Left: QR Code Card (5 cols) -->
+          <div class="md:col-span-5 bg-white rounded-2xl sm:rounded-3xl p-6 sm:p-8 border border-slate-200/90 shadow-xs flex flex-col justify-between">
+            <div>
+              <span class="text-[10px] font-bold uppercase tracking-wider text-[#E3000F] px-2.5 py-1 rounded-md bg-red-50 border border-red-100 inline-block mb-4">
+                QR Brosur Digital
+              </span>
+              <h3 class="text-lg sm:text-xl font-bold text-slate-900 mb-2">
+                Informasi Lebih Lengkap
+              </h3>
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-6">
+                {{ productInfo.qrText }}
+              </p>
+              <div class="flex items-center justify-center p-4 bg-slate-50 rounded-2xl border border-slate-200/80 mb-6">
+                <img
+                  :src="productInfo.qrImage"
+                  alt="QR Code Bubble Insulation KENCANA"
+                  class="w-36 h-36 object-contain"
+                  loading="lazy"
+                />
+              </div>
             </div>
-            <p class="text-xs sm:text-sm md:text-base font-semibold text-slate-800 leading-snug">
-              {{ isEn ? 'Scan QR to get more detailed information' : 'Scan QR untuk dapatkan informasi lebih lengkap' }}
-            </p>
+
+            <a
+              href="https://wa.me/6281131158000"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="w-full py-3 px-4 rounded-xl bg-[#E3000F] hover:bg-[#C90000] text-white text-xs font-bold transition-all text-center shadow-2xs block"
+            >
+              Hubungi Tim Sales KENCANA
+            </a>
           </div>
 
-          <!-- Kolom Kanan: Foto Pemasangan Atap Nyata Sesuai Brosur -->
-          <div class="md:col-span-7 flex justify-center md:justify-end">
-            <div class="w-full max-w-[560px] rounded-2xl overflow-hidden border border-slate-200 shadow-sm">
-              <img
-                :src="productInfo.roofImage"
-                alt="Aplikasi Bubble Insulation KENCANA pada Atap"
-                class="w-full h-auto object-cover transition-transform duration-500 hover:scale-105"
-                loading="lazy"
-              />
+          <!-- Right: Building Roof Canopy Photo Card (7 cols) -->
+          <div class="md:col-span-7 bg-white rounded-2xl sm:rounded-3xl p-6 sm:p-8 border border-slate-200/90 shadow-xs flex flex-col justify-between group">
+            <div>
+              <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-700 px-2.5 py-1 rounded-md bg-emerald-50 border border-emerald-100 inline-block mb-4">
+                Dokumentasi Proyek
+              </span>
+              <h3 class="text-lg sm:text-xl font-bold text-slate-900 mb-2">
+                Aplikasi Pemasangan pada Atap Bangunan
+              </h3>
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
+                Pemasangan Bubble Insulation KENCANA di bawah gording dan penutup atap seng gelombang untuk meredam suhu panas ekstrem dan suara benturan hujan.
+              </p>
+              <div class="w-full h-[240px] sm:h-[280px] lg:h-[300px] rounded-2xl overflow-hidden border border-slate-200/80 bg-slate-100">
+                <img
+                  :src="productInfo.roofImage"
+                  alt="Aplikasi Bubble Insulation KENCANA pada Atap Bangunan"
+                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  loading="lazy"
+                />
+              </div>
+            </div>
+
+            <div class="pt-4 mt-4 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+              <span class="font-medium">Konstruksi Atap KENCANA®</span>
+              <span class="font-bold text-emerald-600">Teruji Efektif & Tahan Lama</span>
             </div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </main>
 
     <!-- Pre-Footer Banner: Membangun Negeri Bersama KENCANA (Full-Width Edge-to-Edge) -->
     <section class="w-full bg-[#C90000] overflow-hidden leading-none block">
@@ -289,5 +335,13 @@ useHead({
         loading="lazy"
       />
     </section>
+
+    <!-- 7. Lightbox Modal: Gambar Teknis Spek Blueprint -->
+    <TechnicalDrawingModal
+      :is-open="isTechnicalDrawingOpen"
+      :image-url="productInfo.diagramImage"
+      title="Gambar Teknis Struktur Bubble Insulation — KENCANA"
+      @close="closeTechnicalDrawing"
+    />
   </div>
 </template>
