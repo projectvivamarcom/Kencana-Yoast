@@ -2,6 +2,7 @@
 import { ref, onMounted, onUnmounted } from 'vue'
 import { useI18n } from '~/composables/useI18n'
 import { useNavbarState } from '~/composables/useNavbarState'
+import { translateProductText } from '~/utils/productTranslations'
 import type { NavSectionItem } from '~/types/product'
 
 const props = defineProps<{
@@ -35,7 +36,7 @@ const formatLabel = (label: string) => {
     'Varian': 'Variants',
     'Brosur': 'Brochure'
   }
-  return map[label] || label
+  return map[label] || translateProductText(label, 'en') || label
 }
 
 const scrollToSection = (id: string) => {

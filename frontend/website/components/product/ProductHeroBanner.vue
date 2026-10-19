@@ -102,7 +102,7 @@ const formatCategoryText = (text?: string) => {
           </template>
           <span class="mx-1.5 sm:mx-2 text-white/60">/</span>
           <span class="text-white font-bold truncate" aria-current="page">
-            {{ title }}
+            {{ translateProductText(title, locale) }}
           </span>
         </nav>
       </div>
@@ -110,7 +110,7 @@ const formatCategoryText = (text?: string) => {
       <!-- Main Product Title (Centered in the hero) -->
       <div class="my-auto py-2 sm:py-6 text-center px-2">
         <h1 class="text-2xl xs:text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-normal text-white tracking-normal leading-[1.2] sm:leading-tight drop-shadow-sm break-words">
-          {{ title }}
+          {{ translateProductText(title, locale) }}
         </h1>
 
         <button
