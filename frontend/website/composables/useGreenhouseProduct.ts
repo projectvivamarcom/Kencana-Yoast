@@ -105,22 +105,23 @@ export function useGreenhouseProduct() {
   })
 
   const materialSpecs = computed<GreenhouseMaterialSpec[]>(() => {
+    const isEn = locale.value === 'en'
     return [
       {
         label: 'Material',
         value: 'Zinium® G300 / G550',
-        sublabel: 'Tegangan leleh minimum 5500 kg/cm2'
+        sublabel: isEn ? 'Minimum yield strength 5500 kg/cm2' : 'Tegangan leleh minimum 5500 kg/cm2'
       },
       {
-        label: 'SNI Material',
+        label: isEn ? 'Material SNI' : 'SNI Material',
         value: '4096:2017'
       },
       {
-        label: 'Panjang Max',
+        label: isEn ? 'Max Length' : 'Panjang Max',
         value: 'Custom'
       },
       {
-        label: 'Lapisan pelindung',
+        label: isEn ? 'Protective Coating' : 'Lapisan pelindung',
         value: 'Zinc – Aluminium'
       }
     ]

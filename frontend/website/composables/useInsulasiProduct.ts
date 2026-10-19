@@ -62,7 +62,7 @@ export const useInsulasiProduct = () => {
   }))
 
   const keyMetrics = computed<KeyMetric[]>(() => [
-    { label: isEn.value ? 'Thermal R-Value' : 'Nilai Insulasi R-Value', value: 'Hingga 15.4' },
+    { label: isEn.value ? 'Thermal R-Value' : 'Nilai Insulasi R-Value', value: isEn.value ? 'Up to 15.4' : 'Hingga 15.4' },
     { label: isEn.value ? 'Temp Reduction' : 'Penurunan Suhu', value: '20°C - 30°C' },
     { label: isEn.value ? 'Eco Standard' : 'Standar Mutu', value: 'Green-Earth' },
     { label: isEn.value ? 'Thickness Options' : 'Pilihan Ketebalan', value: '4 mm & 10 mm' },

@@ -478,19 +478,19 @@ onUnmounted(() => {
         </p>
 
         <!-- Call to Action Buttons -->
-        <div class="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-3 sm:gap-4 pt-1 sm:pt-2">
+        <div class="flex flex-wrap items-center gap-2.5 sm:gap-4 pt-1 sm:pt-2">
           <a
             href="#posisi-terbuka"
-            class="inline-flex w-full sm:w-auto items-center justify-center space-x-2 px-6 py-2.5 sm:py-3 rounded-xl font-bold text-xs sm:text-sm text-white shadow-xl hover:shadow-red-600/30 transition-all duration-300 hover:scale-[1.02]"
+            class="inline-flex items-center justify-center space-x-2 px-4 sm:px-6 py-2.5 sm:py-3 rounded-xl font-bold text-xs sm:text-sm text-white shadow-xl hover:shadow-red-600/30 transition-all duration-300 hover:scale-[1.02]"
             style="background: linear-gradient(135deg, #FF2E2E 0%, #C60505 100%);"
           >
             <span>{{ isEn ? 'View Open Positions' : 'Lihat Lowongan Terbuka' }}</span>
-            <ArrowRight class="w-4 h-4" />
+            <ArrowRight class="w-4 h-4 shrink-0" />
           </a>
 
           <a
             href="#alur-rekrutmen"
-            class="inline-flex w-full sm:w-auto items-center justify-center space-x-2 px-5 py-2.5 sm:py-3 rounded-xl font-semibold text-xs sm:text-sm text-white/90 bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/20 transition-all duration-300 hover:text-white"
+            class="inline-flex items-center justify-center space-x-2 px-4 sm:px-5 py-2.5 sm:py-3 rounded-xl font-semibold text-xs sm:text-sm text-white/90 bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/20 transition-all duration-300 hover:text-white"
           >
             <span>{{ isEn ? 'Recruitment Process' : 'Lihat Alur Rekrutmen' }}</span>
           </a>

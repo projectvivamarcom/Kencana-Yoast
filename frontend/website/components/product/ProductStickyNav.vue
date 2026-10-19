@@ -16,18 +16,24 @@ const emit = defineEmits<{
   (e: 'update:activeSection', id: string): void
 }>()
 
-const { t } = useI18n()
+const { t, locale } = useI18n()
 
 const formatLabel = (label: string) => {
+  if (locale.value !== 'en') return label
   const map: Record<string, string> = {
-    'Spesifikasi': t('product_page.specs') || 'Spesifikasi',
-    'Fitur & Keunggulan': t('product_page.features_advantages') || 'Fitur & Keunggulan',
-    'Aksesori & Penunjang': t('product_page.accessories_support') || 'Aksesori & Penunjang',
-    'Komponen Pelengkap': t('product_page.complementary_components') || 'Komponen Pelengkap',
-    'Pilihan Warna': t('product_page.color_choices') || 'Pilihan Warna',
-    'Pilihan Tipe': t('product_page.type_choices') || 'Pilihan Tipe',
-    'Tipe': t('product_page.type_choices') || 'Tipe',
-    'Instalasi': t('product_page.installation') || 'Instalasi'
+    'Spesifikasi': t('product_page.specs') || 'Specifications',
+    'Fitur & Keunggulan': t('product_page.features_advantages') || 'Features & Advantages',
+    'Aksesori & Penunjang': t('product_page.accessories_support') || 'Accessories & Support',
+    'Komponen Pelengkap': t('product_page.complementary_components') || 'Complementary Components',
+    'Pilihan Warna': t('product_page.color_choices') || 'Color Choices',
+    'Pilihan Tipe': t('product_page.type_choices') || 'Type Options',
+    'Tipe': t('product_page.type_choices') || 'Types',
+    'Instalasi': t('product_page.installation') || 'Installation',
+    'Keunggulan': 'Why Choose',
+    'Aplikasi': 'Application & QR',
+    'Aplikasi & QR': 'Application & QR',
+    'Varian': 'Variants',
+    'Brosur': 'Brochure'
   }
   return map[label] || label
 }

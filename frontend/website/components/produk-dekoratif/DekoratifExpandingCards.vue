@@ -72,17 +72,22 @@ const scrollMobile = (direction: 'left' | 'right') => {
 </script>
 
 <template>
-  <section class="w-full bg-[#F9F9F9] py-12 sm:py-16 lg:py-20">
+  <section class="w-full bg-[#F9F9F9] py-8 sm:py-12 lg:py-20">
     <div class="w-full max-w-[1240px] mx-auto px-4 sm:px-6">
 
       <!-- Section Header -->
-      <div class="mb-8 sm:mb-10 max-w-2xl">
-        <span class="inline-block text-red-600 text-xs sm:text-sm font-semibold tracking-[0.15em] uppercase mb-2">
+      <div class="mb-6 sm:mb-8 lg:mb-10 max-w-2xl">
+        <span class="inline-block text-[#E31E24] text-xs sm:text-sm font-bold tracking-[0.15em] uppercase mb-1.5 sm:mb-2">
           {{ isEn ? 'Application Area' : 'Area Aplikasi' }}
         </span>
-        <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight mb-3">
+        <h2 class="text-xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight mb-2 sm:mb-3">
+          {{ isEn ? 'Decorative Product Applications' : 'Aplikasi Produk Dekoratif' }}
         </h2>
-        <p class="text-sm sm:text-base text-slate-500 leading-relaxed">
+        <p class="text-xs sm:text-base text-slate-600 leading-relaxed">
+          {{ isEn
+            ? 'Inspiration and modern interior-exterior solutions with KENCANA decorative steel.'
+            : 'Inspirasi dan ragam aplikasi interior maupun eksterior modern dengan baja dekoratif KENCANA.'
+          }}
         </p>
       </div>
 
@@ -176,58 +181,94 @@ const scrollMobile = (direction: 'left' | 'right') => {
         </div>
       </div>
 
-      <!-- Mobile / Tablet Interactive Stack (Visible on < lg) -->
-      <div class="lg:hidden flex flex-col space-y-4 w-full">
+      <!-- Mobile / Tablet Swipeable Carousel (Visible on < lg) -->
+      <div class="lg:hidden">
+        <!-- Horizontal Scrollable Track -->
         <div
-          v-for="item in projectItems"
-          :key="item.id"
-          role="button"
-          tabindex="0"
-          :aria-expanded="activeId === item.id"
-          @click="selectCard(item.id)"
-          @keydown="onKeydown($event, item.id)"
-          class="relative rounded-[24px] overflow-hidden bg-cover bg-center transition-all duration-500 shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500/40"
-          :class="activeId === item.id ? 'min-h-[280px] ring-2 ring-red-500' : 'min-h-[120px]'"
-          :style="{ backgroundImage: `url(${item.image})` }"
+          ref="mobileScrollContainer"
+          @scroll.passive="onMobileScroll"
+          class="flex gap-3.5 sm:gap-4 overflow-x-auto scrollbar-none scroll-smooth pb-2 pt-1 -mx-4 px-4 sm:-mx-6 sm:px-6 snap-x snap-mandatory"
+          style="scrollbar-width: none; -ms-overflow-style: none;"
         >
-          <!-- Gradient Overlay -->
           <div
-            class="absolute inset-0 transition-opacity duration-300"
-            :class="activeId === item.id ? 'bg-gradient-to-t from-black/95 via-black/60 to-black/30' : 'bg-gradient-to-r from-black/85 via-black/60 to-black/30'"
-          />
+            v-for="item in projectItems"
+            :key="item.id"
+            class="group relative flex-shrink-0 w-[84vw] max-w-[340px] sm:w-[320px] h-[280px] sm:h-[300px] rounded-[20px] overflow-hidden shadow-md snap-center flex flex-col justify-end p-5 select-none"
+          >
+            <!-- Background Image -->
+            <div
+              class="absolute inset-0 w-full h-full bg-cover bg-center transition-transform duration-700 ease-out group-hover:scale-105"
+              :style="{ backgroundImage: `url(${item.image})` }"
+            />
+            <!-- Gradient Overlay for readability -->
+            <div class="absolute inset-0 bg-gradient-to-t from-black/95 via-black/55 to-black/20" />
 
-          <!-- Mobile Content -->
-          <div class="relative z-10 p-5 flex flex-col justify-between h-full">
-            <div class="flex items-center justify-between">
-              <div class="flex items-center gap-3">
-                <div class="w-8 h-8 rounded-full bg-[#DF0808] text-white flex items-center justify-center shadow-sm shrink-0">
-                  <Map v-if="item.icon === 'map'" class="w-4 h-4" />
-                  <Warehouse v-else-if="item.icon === 'warehouse'" class="w-4 h-4" />
-                  <DoorClosed v-else-if="item.icon === 'door'" class="w-4 h-4" />
-                  <AlignJustify v-else-if="item.icon === 'bars'" class="w-4 h-4" />
+            <!-- Content -->
+            <div class="relative z-10 text-white">
+              <div class="flex items-center gap-2 mb-2">
+                <div class="w-7 h-7 rounded-full bg-[#DF0808] text-white flex items-center justify-center shadow-xs shrink-0">
+                  <Map v-if="item.icon === 'map'" class="w-3.5 h-3.5" />
+                  <Warehouse v-else-if="item.icon === 'warehouse'" class="w-3.5 h-3.5" />
+                  <DoorClosed v-else-if="item.icon === 'door'" class="w-3.5 h-3.5" />
+                  <AlignJustify v-else-if="item.icon === 'bars'" class="w-3.5 h-3.5" />
                 </div>
-                <h3 class="text-white font-bold text-lg tracking-tight">
+                <h3 class="text-base sm:text-lg font-bold leading-snug text-white line-clamp-1">
                   {{ item.title }}
                 </h3>
               </div>
-
-              <span class="text-xs text-white/60 font-medium">
-                {{ activeId === item.id ? (isEn ? 'Open' : 'Buka') : (isEn ? 'Detail' : 'Detail') }}
-              </span>
-            </div>
-
-            <!-- Expanded Section on Mobile -->
-            <div v-if="activeId === item.id" class="mt-4 pt-3 border-t border-white/10 animate-fadeIn">
-              <p class="text-white/90 text-xs sm:text-sm leading-relaxed mb-4">
+              <p class="text-white/85 text-xs leading-relaxed mb-3.5 line-clamp-2">
                 {{ item.description }}
               </p>
               <NuxtLink
                 :to="item.href"
-                class="btn-figma btn-figma-white !text-xs !py-2 !px-5 group"
+                class="btn-figma btn-figma-white !text-xs !py-1.5 !px-4 self-start inline-flex items-center gap-1.5 group/btn"
               >
                 <span>{{ isEn ? 'Learn More' : 'Selengkapnya' }}</span>
-                <ArrowRight class="w-3.5 h-3.5" />
+                <ArrowRight class="w-3.5 h-3.5 transition-transform duration-300 group-hover/btn:translate-x-0.5" />
               </NuxtLink>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pagination & Controls (Dots + Counter + Arrows) -->
+        <div class="flex items-center justify-between mt-4 px-1">
+          <!-- Dot Indicators -->
+          <div class="flex items-center gap-1.5" role="tablist" aria-label="Slide indicators">
+            <button
+              v-for="(item, idx) in projectItems"
+              :key="`dot-${item.id}`"
+              type="button"
+              @click="scrollToCard(idx)"
+              class="h-2 rounded-full transition-all duration-300 cursor-pointer"
+              :class="currentMobileIndex === idx ? 'w-6 bg-[#E31E24]' : 'w-2 bg-slate-300 hover:bg-slate-400'"
+              :aria-label="`Slide ${idx + 1}`"
+            />
+          </div>
+
+          <!-- Counter and Arrow Controls -->
+          <div class="flex items-center gap-2.5">
+            <span class="text-xs font-semibold text-slate-500 tabular-nums">
+              {{ currentMobileIndex + 1 }} / {{ projectItems.length }}
+            </span>
+            <div class="flex items-center gap-1">
+              <button
+                type="button"
+                @click="scrollMobile('left')"
+                :disabled="currentMobileIndex === 0"
+                class="w-8 h-8 rounded-full bg-white border border-slate-200 text-slate-700 disabled:opacity-30 disabled:cursor-not-allowed hover:bg-slate-50 hover:text-[#E31E24] active:scale-95 flex items-center justify-center shadow-xs transition-all cursor-pointer"
+                :aria-label="isEn ? 'Previous card' : 'Kartu sebelumnya'"
+              >
+                <ChevronLeft class="w-4 h-4" />
+              </button>
+              <button
+                type="button"
+                @click="scrollMobile('right')"
+                :disabled="currentMobileIndex === projectItems.length - 1"
+                class="w-8 h-8 rounded-full bg-white border border-slate-200 text-slate-700 disabled:opacity-30 disabled:cursor-not-allowed hover:bg-slate-50 hover:text-[#E31E24] active:scale-95 flex items-center justify-center shadow-xs transition-all cursor-pointer"
+                :aria-label="isEn ? 'Next card' : 'Kartu berikutnya'"
+              >
+                <ChevronRight class="w-4 h-4" />
+              </button>
             </div>
           </div>
         </div>

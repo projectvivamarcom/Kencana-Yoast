@@ -2,6 +2,7 @@
 import { ref, computed, getCurrentInstance } from 'vue'
 import { ChevronRight, ChevronsRight } from 'lucide-vue-next'
 import { useI18n } from '~/composables/useI18n'
+import { translateProductText } from '~/utils/productTranslations'
 import TechnicalDrawingModal from '~/components/product/TechnicalDrawingModal.vue'
 
 const { t, locale } = useI18n()
@@ -131,7 +132,7 @@ function handleTechnicalDrawingClick() {
           class="text-sm sm:text-base md:text-[15px] font-normal sm:font-medium text-white leading-relaxed tracking-normal drop-shadow-sm"
           :class="align === 'right' ? 'text-right' : align === 'left' ? 'text-left' : 'text-center'"
         >
-          {{ bannerText || defaultBannerText }}
+          {{ translateProductText(bannerText, locale) || defaultBannerText }}
           <span v-if="highlightText" class="font-semibold text-white"> {{ highlightText }}</span>
         </h2>
       </div>

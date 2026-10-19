@@ -16,55 +16,16 @@ export interface Model3dItem {
   specDetails?: SpecItem[]
 }
 
+import { translateProductText } from '~/utils/productTranslations'
+
 const translateLabel = (text?: string): string => {
   if (!text || locale.value !== 'en') return text || ''
-  const dict: Record<string, string> = {
-    'Lebar Efektif': 'Effective Width',
-    'Tinggi Gelombang': 'Wave Height',
-    'Ketebalan': 'Thickness',
-    'Panjang': 'Length',
-    'Tinggi Kaki': 'Leg Height',
-    'Sudut Kemiringan Min': 'Min Slope Angle',
-    'Panjang Standar': 'Standard Length',
-    'Jarak Reng': 'Batten Spacing',
-    'Kebutuhan / m2': 'Requirement / m²',
-    'Kebutuhan / m²': 'Requirement / m²',
-    'Kemiringan Atap': 'Roof Pitch',
-    'Lebar Flange': 'Flange Width',
-    'Tinggi Web': 'Web Height',
-    'Berat Standar': 'Standard Weight',
-    'Tegangan Leleh': 'Yield Strength',
-    'Bahan Baku': 'Raw Material',
-    'Lapisan': 'Coating',
-    'Lapisan Lindung': 'Protective Coating',
-    'Material': 'Material',
-    'SNI Material': 'Material SNI',
-    'Toleransi': 'Tolerance',
-    'Aplikasi Rekomendasi': 'Recommended Application',
-    'Standar SNI': 'SNI Standard',
-    'Kebutuhan': 'Requirement',
-    'Bahan': 'Material',
-    'SNI Bahan': 'Material SNI',
-    'Ukuran Kotak': 'Square Sizes',
-    'Ukuran Persegi Panjang': 'Rectangular Sizes',
-    'Tipe Koneksi': 'Connection Type',
-    'Sudut Belokan': 'Bend Angle',
-    'Fungsi': 'Function',
-    'Posisi': 'Position'
-  }
-  return dict[text] || text
+  return translateProductText(text, locale.value)
 }
 
 const translateValue = (text?: string): string => {
   if (!text || locale.value !== 'en') return text || ''
-  const dict: Record<string, string> = {
-    'Sesuai pesanan': 'Made to order',
-    'Sesuai Pesanan': 'Made to order',
-    'Sesuai kebutuhan': 'As required',
-    'Sesuai Kebutuhan': 'As required',
-    'Tergantung Pesanan': 'Made to order'
-  }
-  return dict[text] || text
+  return translateProductText(text, locale.value)
 }
 
 interface MetricItem {
@@ -646,7 +607,7 @@ watch(activeModelIndex, () => {
                   {{ translateValue(entry.value) }}
                 </div>
                 <div v-if="entry.sublabel" class="text-[11px] sm:text-xs text-slate-500 font-normal mt-0.5">
-                  {{ entry.sublabel }}
+                  {{ translateValue(entry.sublabel) }}
                 </div>
               </div>
             </div>
@@ -657,7 +618,7 @@ watch(activeModelIndex, () => {
                 {{ translateValue(item.value) }}
               </div>
               <div v-if="item.sublabel" class="text-[11px] sm:text-xs text-slate-500 font-normal mt-0.5" :class="item.sublabelClass">
-                {{ item.sublabel }}
+                {{ translateValue(item.sublabel) }}
               </div>
             </template>
           </div>
@@ -713,7 +674,7 @@ watch(activeModelIndex, () => {
         <div v-if="swatches && swatches.length > 0" class="pt-1">
           <!-- In clean typography mode, display active color name as clean headline above the pill -->
           <div v-if="cleanTypography" class="text-lg sm:text-xl font-bold text-slate-900 tracking-tight leading-snug mb-2">
-            {{ activeSwatch.name }}
+            {{ translateProductText(activeSwatch.name, locale) }}
           </div>
 
           <div class="flex items-center gap-2.5 sm:gap-3 flex-wrap">

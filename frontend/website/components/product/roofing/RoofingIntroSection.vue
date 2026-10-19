@@ -145,7 +145,7 @@ withDefaults(
             <div class="bg-white rounded-xl sm:rounded-2xl lg:rounded-3xl p-3 sm:p-5 lg:p-6 border border-slate-200/90 shadow-xs hover:shadow-md hover:border-slate-300 transition-all duration-300 flex flex-col sm:flex-row items-center justify-between group flex-1 gap-2 sm:gap-4">
               <div class="w-full sm:w-[48%] pt-1 sm:pt-0 text-center sm:text-left order-2 sm:order-1">
                 <h4 class="text-xs sm:text-sm lg:text-base font-normal text-slate-800 leading-snug line-clamp-2">
-                  {{ showcaseItems[2].title }}
+                  {{ translateProductText(showcaseItems[2].title, locale) }}
                 </h4>
               </div>
               <div class="relative w-full sm:w-[52%] h-[80px] sm:h-[120px] lg:h-[145px] flex items-center justify-center sm:justify-end overflow-hidden bg-transparent rounded-xl order-1 sm:order-2">
@@ -179,7 +179,7 @@ withDefaults(
             </div>
             <div class="pt-1 sm:pt-2">
               <h4 class="text-xs sm:text-base lg:text-lg font-normal text-slate-800 leading-snug text-center line-clamp-2">
-                {{ item.title }}
+                {{ translateProductText(item.title, locale) }}
               </h4>
             </div>
           </div>

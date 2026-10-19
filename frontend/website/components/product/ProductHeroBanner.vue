@@ -38,6 +38,8 @@ const formatCategoryText = (text?: string) => {
   if (!text) return ''
   if (locale.value !== 'en') return text
   const dict: Record<string, string> = {
+    'Produk': 'Products',
+    'PRODUK': 'PRODUCTS',
     'Struktural': 'Structural',
     'STRUKTURAL': 'STRUCTURAL',
     'Pendukung': 'Supporting',

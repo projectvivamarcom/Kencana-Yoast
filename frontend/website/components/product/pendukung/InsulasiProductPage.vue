@@ -143,7 +143,7 @@ useHead({
                     class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md inline-block mb-1.5"
                     :class="idx === 1 ? 'bg-slate-300/70 text-slate-800' : 'bg-red-50 text-[#E3000F]'"
                   >
-                    Tipe {{ idx + 1 }}
+                    {{ isEn ? 'Type' : 'Tipe' }} {{ idx + 1 }}
                   </span>
                   <h4 class="text-xl sm:text-2xl font-black text-[#E3000F] tracking-tight mb-1">
                     {{ v.code }}
