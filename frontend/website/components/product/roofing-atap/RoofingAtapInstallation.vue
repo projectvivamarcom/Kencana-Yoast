@@ -2,6 +2,7 @@
 import { computed } from 'vue'
 import { Hammer, AlertTriangle, CheckCircle2, ArrowRight, ShieldAlert, Sparkles, Play } from 'lucide-vue-next'
 import { useI18n } from '~/composables/useI18n'
+import { translateProductText } from '~/utils/productTranslations'
 
 const { t, locale } = useI18n()
 
@@ -132,7 +133,7 @@ const generalSteps = computed(() => {
                   {{ index + 1 }}
                 </div>
                 <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
-                  {{ tip }}
+                  {{ translateProductText(tip, locale) }}
                 </p>
               </div>
             </div>

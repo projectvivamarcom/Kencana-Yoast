@@ -1,5 +1,3 @@
-import { laravelClient } from '~/services/api'
-
 // ─── Types ──────────────────────────────────────
 export interface ProductCategory {
   id: number

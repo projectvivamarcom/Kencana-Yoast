@@ -63,7 +63,7 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <section class="relative w-full h-[100dvh] min-h-[580px] overflow-hidden bg-slate-950 group select-none animate-hero-down">
+  <section class="relative w-full h-[70dvh] min-h-[440px] sm:h-[75dvh] sm:min-h-[500px] md:h-[100dvh] md:min-h-[580px] overflow-hidden bg-slate-950 group select-none animate-hero-down">
     <!-- Slides Container -->
     <div 
       v-for="(slide, idx) in slides" 
@@ -81,18 +81,18 @@ onUnmounted(() => {
       <div class="absolute inset-0 bg-[#00000066]" aria-hidden="true"></div>
 
       <!-- Slide Content Container (Center Aligned as per live site) -->
-      <div class="relative z-10 max-w-[1300px] mx-auto h-full px-6 sm:px-10 lg:px-16 flex flex-col justify-center items-center text-center pt-20 sm:pt-24 pb-16 animate-hero-content-down">
-        <div class="max-w-4xl space-y-5 sm:space-y-6 flex flex-col items-center">
-          <h1 class="text-3xl sm:text-5xl lg:text-[54px] font-normal text-white tracking-normal leading-[1.3] sm:leading-[1.38] drop-shadow-md">
+      <div class="relative z-10 max-w-[1300px] mx-auto h-full px-6 sm:px-10 lg:px-16 flex flex-col justify-center items-center text-center pt-16 sm:pt-24 pb-12 sm:pb-16 animate-hero-content-down">
+        <div class="max-w-4xl space-y-4 sm:space-y-6 flex flex-col items-center">
+          <h1 class="text-2xl xs:text-3xl sm:text-5xl lg:text-[54px] font-normal text-white tracking-normal leading-[1.28] sm:leading-[1.38] drop-shadow-md">
             {{ slide.title }}
             <br />
             {{ locale === 'en' ? 'Products' : 'Produk' }} <span class="font-normal text-white">{{ slide.highlight }}</span>
           </h1>
 
-          <div class="pt-2">
+          <div class="pt-1 sm:pt-2">
             <NuxtLink 
               :to="slide.buttonLink"
-              class="btn-figma btn-figma-red min-h-[50px] text-base tracking-wide"
+              class="btn-figma btn-figma-red min-h-[44px] sm:min-h-[50px] text-sm sm:text-base tracking-wide"
             >
               {{ slide.buttonText }}
             </NuxtLink>
@@ -105,22 +105,22 @@ onUnmounted(() => {
     <button 
       type="button"
       @click="prevSlide"
-      class="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 z-30 p-2 text-white/70 hover:text-white transition-colors"
+      class="absolute left-2 sm:left-6 top-1/2 -translate-y-1/2 z-30 p-2 text-white/70 hover:text-white transition-colors"
       aria-label="Previous Slide"
     >
-      <ChevronLeft class="w-8 h-8 sm:w-10 sm:h-10 drop-shadow-md" />
+      <ChevronLeft class="w-7 h-7 sm:w-10 sm:h-10 drop-shadow-md" />
     </button>
     <button 
       type="button"
       @click="nextSlide"
-      class="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 z-30 p-2 text-white/70 hover:text-white transition-colors"
+      class="absolute right-2 sm:right-6 top-1/2 -translate-y-1/2 z-30 p-2 text-white/70 hover:text-white transition-colors"
       aria-label="Next Slide"
     >
-      <ChevronRight class="w-8 h-8 sm:w-10 sm:h-10 drop-shadow-md" />
+      <ChevronRight class="w-7 h-7 sm:w-10 sm:h-10 drop-shadow-md" />
     </button>
 
     <!-- Pagination Bullets (4 circular dots as per live site) -->
-    <div class="absolute bottom-11 sm:bottom-14 left-1/2 -translate-x-1/2 z-30 flex items-center space-x-2.5">
+    <div class="absolute bottom-4 sm:bottom-11 md:bottom-14 left-1/2 -translate-x-1/2 z-30 flex items-center space-x-2.5">
       <button 
         v-for="(_, idx) in slides" 
         :key="idx"

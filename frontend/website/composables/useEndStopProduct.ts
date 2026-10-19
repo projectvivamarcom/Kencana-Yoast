@@ -47,6 +47,8 @@ export const useEndStopProduct = () => {
     model3dUrl: '/assets/struktural/End-Stop.glb',
     has3dModel: true,
     productImage: '/assets/struktural/card-clean-endstop.png',
+    introBadge: 'KENCANA Floordeck System',
+    sideImage: '/assets/struktural/card-clean-endstop.png',
     introHeading: 'End Stop KENCANA Pelat Penutup Ujung Cor Floordeck Presisi',
     introDescription:
       'End Stop KENCANA hadir sebagai komponen pendukung dek lantai dengan sirip pengaku yang membantu memperkuat ikatan dengan beton setelah pengecoran serta mengurangi risiko getaran dan pergeseran. Dirancang sedemikian rupa dengan lebar tidak sampai setengah meter, membuat atap ini mudah dipasang.',

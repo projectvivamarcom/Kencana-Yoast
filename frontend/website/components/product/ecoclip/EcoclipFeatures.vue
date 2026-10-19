@@ -1,6 +1,10 @@
 <script setup lang="ts">
 import { getFeatureIconUrl } from '~/composables/useProductFeatureIcon'
 import type { EcoclipFeatureItem } from '~/composables/useEcoclipProduct'
+import { useI18n } from '~/composables/useI18n'
+import { translateProductText } from '~/utils/productTranslations'
+
+const { locale } = useI18n()
 
 defineProps<{
   features: EcoclipFeatureItem[]
@@ -13,10 +17,10 @@ defineProps<{
       <!-- Section Header: Centered Dark Bold Typography matching screenshot -->
       <div class="text-center">
         <h2 class="text-xl sm:text-2xl lg:text-[26px] font-bold text-slate-800 tracking-tight">
-          Fitur &amp; Keunggulan
+          {{ locale === 'en' ? 'Features & Advantages' : 'Fitur & Keunggulan' }}
         </h2>
         <p class="text-center text-xs sm:text-sm text-slate-500 mt-1 max-w-xl mx-auto">
-          Inovasi teknologi profil pengunci boltless KENCANA memberikan perlindungan maksimal bebas bocor dan keindahan arsitektural.
+          {{ locale === 'en' ? 'KENCANA boltless locking profile technology innovation provides maximum leak-free protection and architectural aesthetics.' : 'Inovasi teknologi profil pengunci boltless KENCANA memberikan perlindungan maksimal bebas bocor dan keindahan arsitektural.' }}
         </p>
       </div>
 
@@ -39,12 +43,12 @@ defineProps<{
 
           <!-- Feature Title -->
           <h3 class="text-xs sm:text-sm md:text-[14.5px] font-semibold text-slate-800 leading-snug">
-            {{ item.title }}
+            {{ translateProductText(item.title, locale) }}
           </h3>
 
           <!-- Feature Description -->
           <p class="text-[11px] sm:text-xs text-slate-500 leading-relaxed font-normal">
-            {{ item.description }}
+            {{ translateProductText(item.description, locale) }}
           </p>
         </div>
       </div>

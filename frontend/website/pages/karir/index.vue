@@ -436,7 +436,7 @@ onUnmounted(() => {
 <template>
   <div class="min-h-dvh overflow-x-clip bg-white font-sans text-slate-800 antialiased selection:bg-red-500 selection:text-white">
 <!-- 1. HERO BANNER SECTION -->
-<section class="relative w-full h-[75svh] min-h-[480px] md:h-[100dvh] md:min-h-[580px] bg-white overflow-hidden group/hero">
+<section class="relative w-full h-[70dvh] min-h-[440px] sm:h-[75dvh] sm:min-h-[500px] md:h-[100dvh] md:min-h-[580px] bg-white overflow-hidden group/hero">
 
   <!-- Wrapper kipas -->
   <div ref="heroFan" class="hero-fan absolute inset-0 bg-neutral-900 flex flex-col justify-center">

@@ -734,7 +734,7 @@ watch(activeModelIndex, () => {
               {{ cleanTypography ? t('roofing_shared.colors_on_order') : (swatches.length > 1 ? t('roofing_shared.colors_on_order') : (locale === 'en' ? '*Standard neutral color' : '*Warna standar netral')) }}
             </span>
             <span v-if="!cleanTypography" class="text-[11px] font-semibold text-slate-600 truncate max-w-[180px]">
-              {{ activeSwatch.name }}
+              {{ translateProductText(activeSwatch.name, locale) }}
             </span>
           </div>
         </div>

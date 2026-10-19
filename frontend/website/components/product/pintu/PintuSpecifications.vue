@@ -2,6 +2,7 @@
 import { ref, computed } from 'vue'
 import { useI18n } from '~/composables/useI18n'
 import type { DoorModel, PintuColorSwatchItem } from '~/types/pintu'
+import { translateProductText } from '~/utils/productTranslations'
 
 const { locale } = useI18n()
 const isEn = computed(() => locale.value === 'en')
@@ -85,10 +86,10 @@ defineExpose({
           />
 
           <span class="text-xs sm:text-sm font-normal sm:font-medium text-slate-700 mb-1">
-            {{ metric.label }}
+            {{ translateProductText(metric.label, locale) }}
           </span>
           <span class="text-xl sm:text-2xl lg:text-[28px] font-bold text-[#b91c1c] tracking-tight leading-tight">
-            {{ metric.value }}
+            {{ translateProductText(metric.value, locale) }}
           </span>
         </div>
       </div>

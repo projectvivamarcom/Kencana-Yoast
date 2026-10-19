@@ -3,6 +3,7 @@ import { ref } from 'vue'
 import { Palette, Check, Sparkles, Info } from 'lucide-vue-next'
 import type { RoofingAtapColorItem } from '~/composables/useRoofingAtapDetailProducts'
 import { useI18n } from '~/composables/useI18n'
+import { translateProductText } from '~/utils/productTranslations'
 
 const { t, locale } = useI18n()
 
@@ -58,7 +59,7 @@ const selectColor = (color: RoofingAtapColorItem) => {
 
           <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">{{ t('product_page.selected_color') }}</span>
           <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-0.5">
-            {{ selectedColor.name }}
+            {{ translateProductText(selectedColor.name, locale) }}
           </h3>
           <p class="text-xs font-semibold text-red-600 mt-1">
             {{ selectedColor.code }}
@@ -115,7 +116,7 @@ const selectColor = (color: RoofingAtapColorItem) => {
 
               <!-- Color Name -->
               <span class="text-xs font-bold text-slate-900 group-hover:text-[#E31E24] transition-colors truncate">
-                {{ color.name }}
+                {{ translateProductText(color.name, locale) }}
               </span>
               <span class="text-[10px] text-slate-500 truncate">
                 {{ color.code }}

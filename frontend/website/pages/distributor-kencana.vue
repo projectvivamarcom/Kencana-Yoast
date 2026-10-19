@@ -213,7 +213,7 @@ const resetAllFilters = () => {
 <template>
   <div class="space-y-10 sm:space-y-14 pb-24 bg-white">
   <!-- ========== HERO SECTION ========== -->
-<section class="relative w-full h-[300px] xs:h-[340px] sm:h-[420px] md:h-[100dvh] md:min-h-[580px] bg-neutral-900 overflow-hidden group/hero animate-hero-down flex flex-col justify-center">
+<section class="relative w-full h-[70dvh] min-h-[440px] sm:h-[75dvh] sm:min-h-[500px] md:h-[100dvh] md:min-h-[580px] bg-neutral-900 overflow-hidden group/hero animate-hero-down flex flex-col justify-center">
   <!-- Hero Background Image -->
   <img
     src="/assets/img/Group-48096996.png"

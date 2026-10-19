@@ -48,6 +48,7 @@ export const useKf620Product = () => {
     model3dUrl: '/assets/struktural/Floordeck.glb',
     has3dModel: true,
     productImage: '/assets/struktural/prod-sub-decking-kf620.png',
+    introBadge: 'KENCANA Floordeck System',
     introHeading: 'KF-620 KENCANA Floordeck Bentang Lebar Beban Berat',
     introDescription:
       'Dek Lantai Kencana memiliki motif sirip pengaku sebagai connnector yang dapat memberikan pegangan (gigitan) pada beton jauh lebih kuat dibandingkan produk lainnya apabila sudah dicor. Dapat mencegah adanya getaran atau pergeseran beton. Dirancang sedemikian rupa dengan lebar tidak sampai setengah meter, membuat atap ini mudah dipasang.',

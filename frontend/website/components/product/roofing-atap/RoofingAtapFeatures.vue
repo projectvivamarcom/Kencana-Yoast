@@ -8,6 +8,7 @@ import {
 import type { RoofingAtapFeature } from '~/composables/useRoofingAtapDetailProducts'
 import { useI18n } from '~/composables/useI18n'
 import { getFeatureIconUrl } from '~/composables/useProductFeatureIcon'
+import { translateProductText } from '~/utils/productTranslations'
 
 const { t, locale } = useI18n()
 
@@ -87,17 +88,17 @@ const isModalOpen = ref(false)
 
             <!-- Subtitle Badge -->
             <span v-if="feature.subtitle" class="text-[11px] font-bold text-red-600 uppercase tracking-wider block mb-1.5">
-              {{ feature.subtitle }}
+              {{ translateProductText(feature.subtitle, locale) }}
             </span>
 
             <!-- Title -->
             <h3 class="text-base sm:text-lg font-semibold text-slate-900 group-hover:text-[#E31E24] transition-colors mb-2.5 leading-snug">
-              {{ feature.title }}
+              {{ translateProductText(feature.title, locale) }}
             </h3>
 
             <!-- Description -->
             <p class="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal">
-              {{ feature.description }}
+              {{ translateProductText(feature.description, locale) }}
             </p>
           </div>
 

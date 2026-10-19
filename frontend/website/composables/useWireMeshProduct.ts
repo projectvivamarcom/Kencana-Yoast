@@ -47,6 +47,8 @@ export const useWireMeshProduct = () => {
     model3dUrl: '/assets/struktural/wiremesh.glb',
     has3dModel: true,
     productImage: '/assets/struktural/wiremesh-3d.png',
+    introBadge: 'KENCANA Reinforcement System',
+    sideImage: '/assets/struktural/card-clean-wiremesh.png',
     introHeading: 'Wire Mesh',
     introDescription:
       'Kawat baja yang dilas listrik membentuk jaring (Wire Mesh) Wiremesh berfungsi sebagai tulangan untuk Beton atau yang sering dikenal dengan istilah "Cor" (Concrete). Sebagai tulangan untuk Beton atau yang sering dikenal dengan istilah "Cor" (Concrete).',

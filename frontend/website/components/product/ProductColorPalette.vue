@@ -1,6 +1,10 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import type { ColorSwatchItem } from '~/types/product'
+import { useI18n } from '~/composables/useI18n'
+import { translateProductText } from '~/utils/productTranslations'
+
+const { locale } = useI18n()
 
 const props = defineProps<{
   swatches: ColorSwatchItem[]
@@ -19,10 +23,10 @@ const setActive = (swatch: ColorSwatchItem) => {
       <!-- Section Title -->
       <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
         <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
-          Warna
+          {{ locale === 'en' ? 'Color' : 'Warna' }}
         </h2>
         <p class="text-xs sm:text-sm font-semibold text-red-600 italic">
-          *Warna sesuai pemesanan
+          {{ locale === 'en' ? '*Colors available upon request' : '*Warna sesuai pemesanan' }}
         </p>
       </div>
 
@@ -38,7 +42,7 @@ const setActive = (swatch: ColorSwatchItem) => {
           :class="activeSwatch?.id === swatch.id
             ? 'border-2 border-red-600 shadow-md ring-2 ring-red-500/20 scale-105'
             : 'border-slate-200 hover:border-red-400 hover:shadow-xs hover:scale-102'"
-          :aria-label="`Pilih warna ${swatch.name}`"
+          :aria-label="`${locale === 'en' ? 'Select color' : 'Pilih warna'} ${swatch.name}`"
         >
           <!-- Color Pattern Thumbnail Container -->
           <div
@@ -62,7 +66,7 @@ const setActive = (swatch: ColorSwatchItem) => {
 
           <!-- Color Label -->
           <span class="mt-2 text-[11px] sm:text-xs font-bold text-slate-800 line-clamp-1 group-hover:text-red-600 transition-colors">
-            {{ swatch.name }}
+            {{ translateProductText(swatch.name, locale) }}
           </span>
         </button>
       </div>
@@ -77,15 +81,21 @@ const setActive = (swatch: ColorSwatchItem) => {
             <img :src="activeSwatch.maskImage" :alt="activeSwatch.name" class="w-full h-full object-contain p-1" />
           </div>
           <div>
-            <div class="text-xs font-bold uppercase tracking-wider text-red-600">Varian Terpilih</div>
-            <h3 class="text-base sm:text-lg font-extrabold text-slate-900">{{ activeSwatch.name }}</h3>
-            <p class="text-xs text-slate-600">{{ activeSwatch.description || 'Pilihan finishing dekoratif bernilai estetika tinggi' }}</p>
+            <div class="text-xs font-bold uppercase tracking-wider text-red-600">
+              {{ locale === 'en' ? 'Selected Variant' : 'Varian Terpilih' }}
+            </div>
+            <h3 class="text-base sm:text-lg font-extrabold text-slate-900">
+              {{ translateProductText(activeSwatch.name, locale) }}
+            </h3>
+            <p class="text-xs text-slate-600">
+              {{ translateProductText(activeSwatch.description || 'Pilihan finishing dekoratif bernilai estetika tinggi', locale) }}
+            </p>
           </div>
         </div>
 
         <div class="hidden sm:block text-right">
           <span class="inline-flex items-center text-xs font-extrabold text-slate-700 bg-white px-3 py-1.5 rounded-xl border border-slate-200/80 shadow-xs">
-            Indikator Presisi KENCANA
+            {{ locale === 'en' ? 'KENCANA Precision Indicator' : 'Indikator Presisi KENCANA' }}
           </span>
         </div>
       </div>

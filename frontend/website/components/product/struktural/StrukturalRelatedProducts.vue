@@ -1,5 +1,10 @@
 <script setup lang="ts">
+import { computed } from 'vue'
 import { ArrowRight } from 'lucide-vue-next'
+import { useI18n } from '~/composables/useI18n'
+import { translateProductText } from '~/utils/productTranslations'
+
+const { locale } = useI18n()
 
 const props = defineProps<{
   currentProductId: string
@@ -175,13 +180,13 @@ const otherProducts = computed(() => {
         <div>
           <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-50 border border-red-200 text-[#E31E24] text-xs font-bold uppercase tracking-wider mb-2.5">
             <img src="/assets/img/icon/overlay (1) 1.png" class="w-3.5 h-3.5 object-contain" alt="" />
-            <span>PRODUK TERKAIT STRUKTURAL KENCANA</span>
+            <span>{{ locale === 'en' ? 'RELATED KENCANA STRUCTURAL PRODUCTS' : 'PRODUK TERKAIT STRUKTURAL KENCANA' }}</span>
           </div>
           <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
-            Produk Terkait &amp; Solusi Rangka Lainnya
+            {{ locale === 'en' ? 'Related Products & Framing Solutions' : 'Produk Terkait & Solusi Rangka Lainnya' }}
           </h2>
           <p class="text-xs sm:text-sm text-slate-600 mt-1 max-w-2xl">
-            Lengkapi kebutuhan konstruksi struktural bangunan Anda dengan sistem rangka baja ringan, baja berat, dan floor deck berstandar SNI resmi.
+            {{ locale === 'en' ? 'Complete your structural construction needs with lightweight steel, heavy steel, and floor deck framing systems certified to official SNI standards.' : 'Lengkapi kebutuhan konstruksi struktural bangunan Anda dengan sistem rangka baja ringan, baja berat, dan floor deck berstandar SNI resmi.' }}
           </p>
         </div>
 
@@ -189,7 +194,7 @@ const otherProducts = computed(() => {
           to="/produk-struktural-rangkaatap"
           class="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-[#E31E24] hover:text-red-700 transition-colors shrink-0"
         >
-          <span>Lihat Semua Produk Rangka</span>
+          <span>{{ locale === 'en' ? 'View All Framing Products' : 'Lihat Semua Produk Rangka' }}</span>
           <ArrowRight class="w-4 h-4" />
         </NuxtLink>
       </div>
@@ -219,19 +224,19 @@ const otherProducts = computed(() => {
           <div class="p-3 sm:p-5 flex-1 flex flex-col justify-between">
             <div>
               <span class="text-[9px] sm:text-[11px] font-bold text-red-600 uppercase tracking-wider block mb-0.5 sm:mb-1">
-                {{ item.category }}
+                {{ translateProductText(item.category, locale) }}
               </span>
               <h3 class="text-xs sm:text-base font-bold text-slate-900 group-hover:text-[#E31E24] transition-colors leading-snug mb-1 line-clamp-1">
-                {{ item.title }}
+                {{ translateProductText(item.title, locale) }}
               </h3>
               <p class="text-[10px] sm:text-xs text-slate-500 line-clamp-2 leading-relaxed">
-                {{ item.subtitle }}
+                {{ translateProductText(item.subtitle, locale) }}
               </p>
             </div>
 
             <!-- Card Action Footer -->
             <div class="mt-2.5 sm:mt-4 pt-2 sm:pt-3.5 border-t border-slate-100 flex items-center justify-between text-[10px] sm:text-xs font-bold text-[#E31E24]">
-              <span class="line-clamp-1">Spesifikasi</span>
+              <span class="line-clamp-1">{{ locale === 'en' ? 'Specifications' : 'Spesifikasi' }}</span>
               <ArrowRight class="w-3.5 h-3.5 transition-transform group-hover:translate-x-1 shrink-0" />
             </div>
           </div>

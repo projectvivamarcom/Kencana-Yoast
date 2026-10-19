@@ -361,7 +361,7 @@ onMounted(() => {
   <div class="font-sans bg-white overflow-x-hidden w-full">
 
 <!-- ========== HERO SECTION ========== -->
-<section class="relative w-full h-[300px] xs:h-[340px] sm:h-[420px] md:h-[100dvh] md:min-h-[580px] bg-white overflow-hidden group/hero">
+<section class="relative w-full h-[70dvh] min-h-[440px] sm:h-[75dvh] sm:min-h-[500px] md:h-[100dvh] md:min-h-[580px] bg-white overflow-hidden group/hero">
 
   <!-- Wrapper kipas -->
   <div ref="heroFan" class="hero-fan absolute inset-0 bg-neutral-900">

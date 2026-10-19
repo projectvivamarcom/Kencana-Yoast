@@ -3,6 +3,7 @@ import { computed } from 'vue'
 import { ArrowRight, Layers } from 'lucide-vue-next'
 import { useRoofingAtapDetailProducts } from '~/composables/useRoofingAtapDetailProducts'
 import { useI18n } from '~/composables/useI18n'
+import { translateProductText } from '~/utils/productTranslations'
 
 const { t, locale } = useI18n()
 
@@ -68,7 +69,7 @@ const otherProducts = computed(() => {
               {{ item.title }}
             </h3>
             <p class="text-[11px] text-slate-500 line-clamp-2 leading-relaxed">
-              {{ item.tagline }}
+              {{ translateProductText(item.tagline, locale) }}
             </p>
           </div>
 

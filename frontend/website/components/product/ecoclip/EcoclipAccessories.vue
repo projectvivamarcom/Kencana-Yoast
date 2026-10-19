@@ -1,5 +1,9 @@
 <script setup lang="ts">
 import type { EcoclipAccessoryItem } from '~/composables/useEcoclipProduct'
+import { useI18n } from '~/composables/useI18n'
+import { translateProductText } from '~/utils/productTranslations'
+
+const { locale } = useI18n()
 
 defineProps<{
   accessories: EcoclipAccessoryItem[]
@@ -12,7 +16,7 @@ defineProps<{
       <!-- Section Header -->
       <div class="text-center max-w-xl mx-auto">
         <h2 class="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
-          Produk &amp; Aksesoris Penunjang
+          {{ locale === 'en' ? 'Accessories & Support Products' : 'Produk & Aksesoris Penunjang' }}
         </h2>
       </div>
 
@@ -43,7 +47,7 @@ defineProps<{
           <!-- Content (Real Typography) -->
           <div class="p-3 sm:p-6 flex-1 flex flex-col justify-between">
             <h3 class="text-xs sm:text-lg font-bold text-slate-900 tracking-tight mb-2 sm:mb-4 leading-snug">
-              {{ item.name }}
+              {{ translateProductText(item.name, locale) }}
             </h3>
 
             <!-- Specs Table in Pure HTML Code -->
@@ -54,10 +58,10 @@ defineProps<{
                 class="flex flex-col sm:flex-row text-[10px] sm:text-xs gap-0.5 sm:gap-3 leading-tight"
               >
                 <span class="sm:w-24 shrink-0 font-bold text-slate-500 text-[10px] sm:text-xs">
-                  {{ spec.label }}:
+                  {{ translateProductText(spec.label, locale) }}:
                 </span>
                 <span class="font-semibold text-slate-800 text-[10px] sm:text-xs">
-                  {{ spec.value }}
+                  {{ translateProductText(spec.value, locale) }}
                 </span>
               </div>
             </div>

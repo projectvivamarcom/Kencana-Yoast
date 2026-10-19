@@ -140,7 +140,10 @@ useHead({
         :types="typesList"
       />
 
-
+      <!-- Aksesoris & Penunjang: Pure HTML Cards with Clean Photos -->
+      <RoofingAccessories
+        :accessories="accessories"
+      />
     </main>
 
     <!-- 6. Prefooter Banner: Membangun Negeri Bersama KENCANA (Full-Width Edge-to-Edge) -->

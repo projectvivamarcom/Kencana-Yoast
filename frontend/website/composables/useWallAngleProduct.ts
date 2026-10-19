@@ -45,6 +45,8 @@ export const useWallAngleProduct = () => {
     subCategoryUrl: '/produk-sub-struktural-rangka-plafon',
     heroBgImage: '/assets/struktural/hero-wall-angle.webp',
     horizontalProductImage: '/assets/struktural/card-clean-wall-angle.png',
+    sideImage: '/assets/struktural/card-clean-wall-angle.png',
+    introBadge: 'KENCANA Plafond System',
     model3dUrl: '/assets/struktural/Wall-Angle-Lipat-Dengan-Embos.glb',
     introHeading: 'Wall Angle KENCANA Siku Penumpu Tepi Dinding Plafon Presisi',
     introDescription:

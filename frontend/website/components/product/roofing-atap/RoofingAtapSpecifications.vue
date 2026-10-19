@@ -3,6 +3,7 @@ import { ref } from 'vue'
 import { FileText, ZoomIn, Box, Image as ImageIcon } from 'lucide-vue-next'
 import type { RoofingAtapDetail } from '~/composables/useRoofingAtapDetailProducts'
 import { useI18n } from '~/composables/useI18n'
+import { translateProductText } from '~/utils/productTranslations'
 
 const { t, locale } = useI18n()
 
@@ -46,7 +47,7 @@ const openImageModal = (src: string, title: string) => {
             <img src="/assets/img/icon/measure 1 [Vectorized].png" class="w-6 h-6 object-contain" alt="" />
           </div>
           <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">{{ t('product_page.effective_width') }}</span>
-          <span class="text-base sm:text-lg font-extrabold text-slate-900 mt-1">{{ product.lebarEfektif }}</span>
+          <span class="text-base sm:text-lg font-extrabold text-slate-900 mt-1">{{ translateProductText(product.lebarEfektif, locale) }}</span>
         </div>
 
         <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-2xs text-center flex flex-col items-center">
@@ -54,7 +55,7 @@ const openImageModal = (src: string, title: string) => {
             <img src="/assets/img/icon/thickness 1 [Vectorized].png" class="w-6 h-6 object-contain" alt="" />
           </div>
           <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">{{ t('product_page.standard_thickness') }}</span>
-          <span class="text-base sm:text-lg font-extrabold text-slate-900 mt-1">{{ product.tebalStandar }}</span>
+          <span class="text-base sm:text-lg font-extrabold text-slate-900 mt-1">{{ translateProductText(product.tebalStandar, locale) }}</span>
         </div>
 
         <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-2xs text-center flex flex-col items-center">
@@ -62,7 +63,7 @@ const openImageModal = (src: string, title: string) => {
             <img src="/assets/img/icon/corner 1.png" class="w-6 h-6 object-contain" alt="" />
           </div>
           <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">{{ t('product_page.min_slope') }}</span>
-          <span class="text-base sm:text-lg font-extrabold text-slate-900 mt-1">{{ product.kemiringanMin }}</span>
+          <span class="text-base sm:text-lg font-extrabold text-slate-900 mt-1">{{ translateProductText(product.kemiringanMin, locale) }}</span>
         </div>
 
         <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-2xs text-center flex flex-col items-center">
@@ -216,8 +217,8 @@ const openImageModal = (src: string, title: string) => {
               :key="index"
               class="py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-1 sm:gap-4 hover:bg-slate-50/80 px-2 rounded-lg transition-colors"
             >
-              <span class="text-xs font-semibold text-slate-600 sm:w-2/5">{{ spec.label }}</span>
-              <span class="text-xs sm:text-sm font-bold text-slate-900 sm:w-3/5 text-left sm:text-right">{{ spec.value }}</span>
+              <span class="text-xs font-semibold text-slate-600 sm:w-2/5">{{ translateProductText(spec.label, locale) }}</span>
+              <span class="text-xs sm:text-sm font-bold text-slate-900 sm:w-3/5 text-left sm:text-right">{{ translateProductText(spec.value, locale) }}</span>
             </div>
           </div>
 

@@ -3,6 +3,7 @@ import { ref } from 'vue'
 import { ChevronRight, ArrowRight, ChevronsRight, ZoomIn, X, FileImage } from 'lucide-vue-next'
 import type { RoofingAtapDetail } from '~/composables/useRoofingAtapDetailProducts'
 import { useI18n } from '~/composables/useI18n'
+import { translateProductText } from '~/utils/productTranslations'
 
 const { t, locale } = useI18n()
 
@@ -44,7 +45,7 @@ const isTechnicalModalOpen = ref(false)
         <div class="lg:col-span-7">
           <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-red-950/80 text-red-400 text-xs font-bold tracking-wider uppercase mb-4 border border-red-800/60">
             <span class="w-2 h-2 rounded-full bg-[#E31E24] animate-pulse"></span>
-            {{ product.categoryBadge }}
+            {{ translateProductText(product.categoryBadge, locale) }}
           </div>
 
           <h1 class="text-3xl sm:text-4xl lg:text-5xl font-normal tracking-normal text-white mb-3 leading-tight">
@@ -52,17 +53,17 @@ const isTechnicalModalOpen = ref(false)
           </h1>
 
           <p class="text-base sm:text-lg font-semibold text-red-300 mb-4">
-            {{ product.tagline }}
+            {{ translateProductText(product.tagline, locale) }}
           </p>
 
           <p class="text-xs sm:text-sm text-slate-300 leading-relaxed font-normal mb-5 max-w-2xl">
-            {{ product.description }}
+            {{ translateProductText(product.description, locale) }}
           </p>
 
           <!-- Authentic Live Quote Callout Highlight with 'Gambar Teknis' Button -->
           <div class="p-4 sm:p-5 rounded-xl bg-slate-800/90 border-l-4 border-[#E31E24] mb-6 shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div class="text-xs sm:text-sm text-slate-200 leading-relaxed italic">
-              {{ product.quoteHighlight }}
+              {{ translateProductText(product.quoteHighlight, locale) }}
             </div>
             <button
               @click="isTechnicalModalOpen = true"
@@ -87,11 +88,11 @@ const isTechnicalModalOpen = ref(false)
             </div>
             <div class="bg-slate-800/80 rounded-xl p-3 border border-slate-700/60">
               <div class="text-[10px] text-slate-400 uppercase font-semibold">{{ t('product_page.effective_width') }}</div>
-              <div class="text-xs sm:text-sm font-bold text-white mt-0.5">{{ product.lebarEfektif }}</div>
+              <div class="text-xs sm:text-sm font-bold text-white mt-0.5">{{ translateProductText(product.lebarEfektif, locale) }}</div>
             </div>
             <div class="bg-slate-800/80 rounded-xl p-3 border border-slate-700/60">
               <div class="text-[10px] text-slate-400 uppercase font-semibold">{{ t('product_page.min_slope') }}</div>
-              <div class="text-xs sm:text-sm font-bold text-white mt-0.5">{{ product.kemiringanMin }}</div>
+              <div class="text-xs sm:text-sm font-bold text-white mt-0.5">{{ translateProductText(product.kemiringanMin, locale) }}</div>
             </div>
           </div>
 

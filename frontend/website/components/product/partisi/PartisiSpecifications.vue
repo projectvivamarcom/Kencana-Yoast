@@ -3,6 +3,7 @@ import { ref, onMounted, nextTick } from 'vue'
 import { Maximize2, RotateCcw } from 'lucide-vue-next'
 import type { ColorSwatchItem } from '~/types/product'
 import { useI18n } from '~/composables/useI18n'
+import { translateProductText } from '~/utils/productTranslations'
 
 const { t, locale } = useI18n()
 
@@ -196,10 +197,10 @@ const resetCamera = () => {
           />
 
           <span class="text-xs sm:text-sm font-normal sm:font-medium text-slate-700 mb-1">
-            {{ metric.label }}
+            {{ translateProductText(metric.label, locale) }}
           </span>
           <span class="text-xl sm:text-2xl lg:text-[28px] font-bold text-[#b91c1c] tracking-tight leading-tight">
-            {{ metric.value }}
+            {{ translateProductText(metric.value, locale) }}
           </span>
         </div>
       </div>
@@ -238,8 +239,8 @@ const resetCamera = () => {
               type="button"
               @click="resetCamera"
               class="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-white/95 hover:bg-white text-slate-700 hover:text-red-600 shadow-sm hover:shadow border border-slate-200/90 flex items-center justify-center transition-all cursor-pointer focus:outline-none"
-              title="Reset Tampilan 3D"
-              aria-label="Reset Camera Position"
+              :title="locale === 'en' ? 'Reset 3D View' : 'Reset Tampilan 3D'"
+              :aria-label="locale === 'en' ? 'Reset Camera Position' : 'Reset Tampilan Kamera'"
             >
               <RotateCcw :size="15" />
             </button>
@@ -247,8 +248,8 @@ const resetCamera = () => {
               type="button"
               @click="toggleFullscreen"
               class="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-white/95 hover:bg-white text-slate-700 hover:text-red-600 shadow-sm hover:shadow border border-slate-200/90 flex items-center justify-center transition-all cursor-pointer focus:outline-none"
-              title="Layar Penuh"
-              aria-label="Toggle Fullscreen"
+              :title="locale === 'en' ? 'Fullscreen' : 'Layar Penuh'"
+              :aria-label="locale === 'en' ? 'Toggle Fullscreen' : 'Layar Penuh'"
             >
               <Maximize2 :size="16" />
             </button>
@@ -267,7 +268,7 @@ const resetCamera = () => {
             loading="eager"
           />
           <div class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-white/90 backdrop-blur-xs border border-slate-200/80 shadow-xs text-[10px] font-bold text-slate-600 uppercase tracking-wider">
-            {{ visualBadgeText || 'Visual Produk Resmi' }}
+            {{ visualBadgeText || (locale === 'en' ? 'Official Product Visual' : 'Visual Produk Resmi') }}
           </div>
         </div>
       </div>
@@ -283,14 +284,14 @@ const resetCamera = () => {
             {{ materialName }}
           </h2>
           <p class="text-xs text-slate-500 font-medium">
-            {{ materialSub }}
+            {{ translateProductText(materialSub || '', locale) }}
           </p>
         </div>
 
         <!-- 2. SNI Material -->
         <div v-if="sni">
           <span class="text-[11px] sm:text-xs font-semibold text-slate-500 uppercase tracking-wider block mb-0.5">
-            SNI Material
+            {{ locale === 'en' ? 'Material Standard' : 'SNI Material' }}
           </span>
           <div class="text-xl sm:text-2xl font-bold font-figtree text-slate-900 tracking-tight">
             {{ sni }}
@@ -305,9 +306,9 @@ const resetCamera = () => {
             class="flex items-center justify-between text-xs sm:text-sm"
             :class="idx > 0 ? 'pt-1 border-t border-slate-200/60' : ''"
           >
-            <span class="text-slate-500 font-medium">{{ spec.label }}:</span>
+            <span class="text-slate-500 font-medium">{{ translateProductText(spec.label, locale) }}:</span>
             <span :class="spec.isHighlight ? 'font-bold text-emerald-700' : 'font-bold text-slate-800'">
-              {{ spec.value }}
+              {{ translateProductText(spec.value, locale) }}
             </span>
           </div>
         </div>
@@ -316,7 +317,7 @@ const resetCamera = () => {
         <div v-if="swatches && swatches.length > 0" class="pt-1">
           <div class="flex items-center gap-2.5 sm:gap-3 flex-wrap">
             <span class="text-xs font-bold text-slate-700 shrink-0">
-              Warna
+              {{ locale === 'en' ? 'Color' : 'Warna' }}
             </span>
 
             <!-- Rounded Pill Capsule holding the circular swatches -->
@@ -337,7 +338,7 @@ const resetCamera = () => {
                       ? 'ring-2 ring-red-600 ring-offset-1 scale-110 shadow-sm border border-transparent'
                       : 'hover:scale-110 hover:shadow-xs border border-black/10'
                   ]"
-                  :aria-label="`Pilih warna ${swatch.name}`"
+                  :aria-label="`${locale === 'en' ? 'Select color' : 'Pilih warna'} ${swatch.name}`"
                 >
                   <img
                     :src="swatch.bgPattern"
@@ -368,10 +369,10 @@ const resetCamera = () => {
           <!-- Color Footnote -->
           <div class="flex items-center justify-between mt-2 max-w-sm">
             <span class="text-[11px] text-slate-400 italic font-medium">
-              *Warna sesuai pemesanan
+              {{ locale === 'en' ? '*Colors available upon request' : '*Warna sesuai pemesanan' }}
             </span>
             <span class="text-[11px] font-semibold text-slate-600 truncate max-w-[180px]">
-              {{ activeSwatch?.name || 'Netral Zinium' }}
+              {{ translateProductText(activeSwatch?.name || 'Netral Zinium', locale) }}
             </span>
           </div>
         </div>

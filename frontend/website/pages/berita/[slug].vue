@@ -444,7 +444,7 @@ useHead({
 <template>
   <div class="bg-[#FBFBFB] antialiased text-gray-800">
     <!-- HERO SECTION -->
-    <section class="relative w-full h-[300px] xs:h-[340px] sm:h-[420px] md:h-[100dvh] md:min-h-[580px] bg-neutral-900 overflow-hidden group/hero animate-hero-down flex flex-col justify-center">
+    <section class="relative w-full h-[70dvh] min-h-[440px] sm:h-[75dvh] sm:min-h-[500px] md:h-[100dvh] md:min-h-[580px] bg-neutral-900 overflow-hidden group/hero animate-hero-down flex flex-col justify-center">
       <img 
         v-if="currentArticle.image"
         :src="currentArticle.image" 

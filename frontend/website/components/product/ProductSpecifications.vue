@@ -5,41 +5,16 @@ import type { ColorSwatchItem } from '~/types/product'
 import { getZiniumColorSwatches } from '~/composables/useRoofingColors'
 import { Maximize2, RotateCcw } from 'lucide-vue-next'
 import { useI18n } from '~/composables/useI18n'
+import { translateProductText } from '~/utils/productTranslations'
 
 const { t, locale } = useI18n()
 
 const formatMetricLabel = (label: string) => {
-  const map: Record<string, string> = {
-    'Lebar': t('product_page.width'),
-    'Tinggi': t('product_page.height'),
-    'Panjang': t('product_page.length'),
-    'Ketebalan': t('product_page.thickness'),
-    'Lebar Efektif': t('product_page.effective_width'),
-    'Tebal Standar': t('product_page.standard_thickness'),
-    'Sudut Kemiringan Min': t('product_page.min_slope'),
-    'Bahan Material': t('product_page.steel_material'),
-    'Nama Produk': t('product_page.product_name'),
-    'Standar SNI': t('product_page.sni_standard'),
-    'Tinggi Gelombang': locale.value === 'en' ? 'Profile Height' : 'Tinggi Gelombang',
-    'Panjang Maximum': locale.value === 'en' ? 'Maximum Length' : 'Panjang Maximum',
-    'Panjang Maksimal': locale.value === 'en' ? 'Maximum Length' : 'Panjang Maksimal'
-  }
-  return map[label] || label
+  return translateProductText(label, locale.value)
 }
 
 const formatSpecLabel = (label: string) => {
-  const map: Record<string, string> = {
-    'Lebar': t('product_page.width'),
-    'Tinggi': t('product_page.height'),
-    'Panjang': t('product_page.length'),
-    'Ketebalan': t('product_page.thickness'),
-    'Lebar Efektif': t('product_page.effective_width'),
-    'Tebal Standar': t('product_page.standard_thickness'),
-    'Bahan Material': t('product_page.steel_material'),
-    'Nama Produk': t('product_page.product_name'),
-    'Standar SNI': t('product_page.sni_standard')
-  }
-  return map[label] || label
+  return translateProductText(label, locale.value)
 }
 
 const props = withDefaults(
@@ -470,7 +445,7 @@ onMounted(() => {
               {{ formatSpecLabel(item.label) }}
             </div>
             <div class="text-lg sm:text-xl font-bold text-slate-900 tracking-tight leading-snug">
-              {{ item.value }}
+              {{ translateProductText(item.value, locale) }}
             </div>
           </div>
         </div>
@@ -554,7 +529,7 @@ onMounted(() => {
               {{ t('product_page.color_custom_note') }}
             </span>
             <span class="text-[11px] font-semibold text-slate-600 truncate max-w-[180px]">
-              {{ activeSwatch?.name || '' }}
+              {{ translateProductText(activeSwatch?.name || '', locale) }}
             </span>
           </div>
         </div>

@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useI18n } from '~/composables/useI18n'
+import { translateProductText } from '~/utils/productTranslations'
 
 const { t, locale } = useI18n()
 
@@ -95,11 +96,11 @@ const resolvedShowcase = computed(() => {
       <!-- Professional Company Profile Heading & Description -->
       <div class="max-w-3xl mx-auto space-y-2.5 px-2">
         <h2 v-if="tagline" class="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-900 tracking-tight leading-snug">
-          {{ tagline }}
+          {{ translateProductText(tagline, locale) }}
         </h2>
 
         <p v-if="description" class="text-center text-xs sm:text-sm md:text-base text-slate-600 leading-relaxed font-normal max-w-2xl mx-auto">
-          {{ description }}
+          {{ translateProductText(description, locale) }}
         </p>
       </div>
     </div>
@@ -125,7 +126,7 @@ const resolvedShowcase = computed(() => {
             </div>
             <div class="pt-1 sm:pt-2">
               <h4 class="text-sm sm:text-lg lg:text-xl font-normal text-slate-800 leading-snug text-center sm:text-left">
-                {{ resolvedShowcase[0].title }}
+                {{ translateProductText(resolvedShowcase[0].title, locale) }}
               </h4>
             </div>
           </div>
@@ -147,7 +148,7 @@ const resolvedShowcase = computed(() => {
               </div>
               <div class="pt-1">
                 <h4 class="text-xs sm:text-sm lg:text-base font-normal text-slate-800 leading-snug text-center sm:text-left line-clamp-2">
-                  {{ item.title }}
+                  {{ translateProductText(item.title, locale) }}
                 </h4>
               </div>
             </div>

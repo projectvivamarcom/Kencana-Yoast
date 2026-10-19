@@ -3,6 +3,7 @@ import { computed } from 'vue'
 import { ArrowDown } from 'lucide-vue-next'
 import { useI18n } from '~/composables/useI18n'
 import { useHeroScroll } from '~/composables/useHeroScroll'
+import { translateProductText } from '~/utils/productTranslations'
 
 const { t, locale } = useI18n()
 useHeroScroll()
@@ -60,14 +61,14 @@ const formatCategoryText = (text?: string) => {
     'Rangka Partisi': 'Partition Framing',
     'Struktural Decking': 'Structural Decking'
   }
-  return dict[text] || text
+  return dict[text] || translateProductText(text, 'en') || text
 }
 </script>
 
 <template>
   <header
-    class="relative w-full h-[300px] xs:h-[340px] sm:h-[420px] md:h-[100dvh] md:min-h-[580px] overflow-hidden flex flex-col justify-between
-           pt-20 sm:pt-24 md:pt-28 pb-4 sm:pb-6 md:pb-8 bg-slate-900 animate-hero-down"
+    class="relative w-full h-[70dvh] min-h-[440px] sm:h-[75dvh] sm:min-h-[500px] md:h-[100dvh] md:min-h-[580px] overflow-hidden flex flex-col justify-between
+           pt-20 sm:pt-24 md:pt-28 pb-6 sm:pb-8 md:pb-12 bg-slate-900 animate-hero-down"
   >
     <!-- Background image, full cover -->
     <img
