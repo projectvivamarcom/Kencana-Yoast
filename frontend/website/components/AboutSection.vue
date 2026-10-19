@@ -119,8 +119,8 @@ const pillars = computed(() => [
       <div class="mx-auto max-w-[1300px] px-6 sm:px-10 lg:px-16">
 
         <!-- SECTION TITLE -->
-        <div class="mb-6 sm:mb-7 lg:mb-8">
-          <h3 class="text-xl font-bold leading-tight text-red-600 sm:text-2xl">
+        <div class="mb-6 sm:mb-7 lg:mb-8 select-none">
+          <h3 class="text-xl font-bold leading-tight text-red-600 sm:text-2xl select-none cursor-default [caret-color:transparent]">
             {{ t('home.about_advantages') }}
           </h3>
 
@@ -136,8 +136,8 @@ const pillars = computed(() => [
 
         <!-- PRODUCT ADVANTAGES -->
         <div
-          class="grid grid-cols-1 gap-8
-                 sm:grid-cols-2 sm:gap-x-8 sm:gap-y-10
+          class="grid grid-cols-2 gap-x-4 gap-y-6 sm:gap-x-8 sm:gap-y-10
+                 sm:grid-cols-2
                  lg:grid-cols-4 lg:gap-x-10 lg:gap-y-0"
         >
           <div
@@ -147,7 +147,7 @@ const pillars = computed(() => [
           >
             <!-- ICON -->
             <div
-              class="mb-3 flex h-[72px] w-[72px] items-center justify-start
+              class="mb-2 sm:mb-3 flex h-[58px] w-[58px] items-center justify-start
                      sm:h-[82px] sm:w-[82px]
                      lg:h-[92px] lg:w-[92px]"
             >
@@ -159,12 +159,12 @@ const pillars = computed(() => [
             </div>
 
             <!-- TITLE -->
-            <h3 class="mb-1.5 text-base font-bold leading-tight tracking-wide text-slate-900 sm:text-lg">
+            <h3 class="mb-1 sm:mb-1.5 text-sm sm:text-lg font-bold leading-tight tracking-wide text-slate-900">
               {{ p.title }}
             </h3>
 
             <!-- DESCRIPTION -->
-            <div class="max-w-[260px] space-y-1.5 text-xs leading-[1.55] text-slate-600 sm:text-[13px]">
+            <div class="w-full space-y-1 sm:space-y-1.5 text-[11px] sm:text-[13px] leading-[1.45] sm:leading-[1.55] text-slate-600 sm:max-w-[260px]">
               <p v-for="(desc, dIdx) in p.descriptions" :key="dIdx">
                 {{ desc }}
               </p>

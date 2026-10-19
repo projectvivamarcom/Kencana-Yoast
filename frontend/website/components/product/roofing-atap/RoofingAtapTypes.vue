@@ -80,13 +80,15 @@ defineProps<{
               <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
               <span>{{ locale === 'en' ? 'Tested Precision' : 'Presisi Teruji' }}</span>
             </div>
-            <NuxtLink
-              to="/contact"
+            <a
+              href="https://wa.me/6281131158000"
+              target="_blank"
+              rel="noopener noreferrer"
               class="inline-flex items-center gap-1 text-xs font-bold text-[#E31E24] hover:text-red-700 transition-colors"
             >
               <span>{{ locale === 'en' ? 'Request Sample & Brochure' : 'Minta Sampel & Brosur' }}</span>
               <ArrowRight class="w-3.5 h-3.5" />
-            </NuxtLink>
+            </a>
           </div>
         </div>
       </div>
@@ -102,13 +104,15 @@ defineProps<{
         <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
           {{ locale === 'en' ? 'Products are manufactured with high precision on a custom (cut-to-length) basis according to your project construction span, ensuring easy installation without excessive joints.' : 'Produk diproduksi presisi tinggi secara custom (cut-to-length) sesuai ukuran bentang konstruksi proyek Anda, menjamin kemudahan pemasangan tanpa sambungan berlebih.' }}
         </p>
-        <NuxtLink
-          to="/contact"
+        <a
+          href="https://wa.me/6281131158000"
+          target="_blank"
+          rel="noopener noreferrer"
           class="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#E31E24] text-white text-xs font-bold hover:bg-red-700 transition-colors"
         >
           <span>{{ locale === 'en' ? 'Consult Custom Dimensions' : 'Konsultasi Ukuran Custom' }}</span>
           <ArrowRight class="w-4 h-4" />
-        </NuxtLink>
+        </a>
       </div>
     </div>
   </section>

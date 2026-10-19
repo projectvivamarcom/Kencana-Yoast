@@ -165,7 +165,7 @@ const subscribe = () => {
                 <ul class="space-y-1.5 text-white/95">
                   <li><NuxtLink to="/#faqs" class="hover:underline">{{ t('footer.faqs') }}</NuxtLink></li>
                   <li><NuxtLink to="/distributor-kencana" class="hover:underline">{{ t('footer.branch_network') }}</NuxtLink></li>
-                  <li><NuxtLink to="/contact" class="hover:underline">{{ t('footer.contact_us_link') }}</NuxtLink></li>
+                  <li><a href="https://wa.me/6281131158000" target="_blank" rel="noopener noreferrer" class="hover:underline">{{ t('footer.contact_us_link') }}</a></li>
                 </ul>
               </div>
             </div>
@@ -178,7 +178,7 @@ const subscribe = () => {
               <ul class="space-y-2 text-white/95">
                 <li><NuxtLink to="/#faqs" class="hover:underline">{{ t('footer.faqs') }}</NuxtLink></li>
                 <li><NuxtLink to="/distributor-kencana" class="hover:underline">{{ t('footer.branch_network') }}</NuxtLink></li>
-                <li><NuxtLink to="/contact" class="hover:underline">{{ t('footer.contact_us_link') }}</NuxtLink></li>
+                <li><a href="https://wa.me/6281131158000" target="_blank" rel="noopener noreferrer" class="hover:underline">{{ t('footer.contact_us_link') }}</a></li>
               </ul>
             </div>
           </div>
@@ -205,7 +205,7 @@ const subscribe = () => {
           Copyright © 2025 <strong class="text-white font-bold">KENCANA</strong>, All rights reserved.
         </div>
         <div class="flex items-center space-x-3 sm:space-x-6 text-[11px] sm:text-xs">
-          <NuxtLink to="/contact" class="hover:text-white transition-colors">Halo KENCANA</NuxtLink>
+          <a href="https://wa.me/6281131158000" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">Halo KENCANA</a>
           <a href="#" @click.prevent class="hover:text-white transition-colors">Terms &amp; Conditions</a>
           <a href="#" @click.prevent class="hover:text-white transition-colors">Privacy Policy</a>
         </div>

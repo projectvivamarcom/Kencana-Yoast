@@ -48,7 +48,7 @@ const { features } = usePipaGalvanisProduct()
               {{ feature.subtitle }}
             </div>
 
-            <h3 class="text-lg sm:text-xl font-bold text-slate-900 tracking-tight mb-3">
+            <h3 class="text-lg sm:text-xl font-semibold text-slate-900 tracking-tight mb-3">
               {{ feature.title }}
             </h3>
 

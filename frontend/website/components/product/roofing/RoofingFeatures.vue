@@ -74,7 +74,7 @@ const resolvedSubtitle = computed(() => {
           </div>
 
           <!-- Feature Title -->
-          <h3 class="text-xs sm:text-sm md:text-[14.5px] font-bold text-slate-800 leading-snug">
+          <h3 class="text-xs sm:text-sm md:text-[14.5px] font-semibold text-slate-800 leading-snug">
             {{ item.title }}
           </h3>
 

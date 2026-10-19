@@ -36,7 +36,7 @@ defineProps<{
           </div>
 
           <!-- Feature Title -->
-          <h3 class="text-sm sm:text-base font-bold text-slate-900 leading-snug">
+          <h3 class="text-sm sm:text-base font-semibold text-slate-900 leading-snug">
             {{ item.title }}
           </h3>
 

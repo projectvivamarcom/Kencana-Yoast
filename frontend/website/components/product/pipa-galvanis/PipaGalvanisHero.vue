@@ -87,12 +87,14 @@ const { productInfo } = usePipaGalvanisProduct()
             >
               <span>Data Spesifikasi</span>
             </a>
-            <NuxtLink
-              to="/contact"
+            <a
+              href="https://wa.me/6281131158000"
+              target="_blank"
+              rel="noopener noreferrer"
               class="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-transparent hover:bg-white/10 text-slate-300 hover:text-white text-xs sm:text-sm font-medium transition-colors"
             >
               <span>Hubungi Sales</span>
-            </NuxtLink>
+            </a>
           </div>
         </div>
 

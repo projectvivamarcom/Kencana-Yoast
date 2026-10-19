@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref, computed } from 'vue'
-import { ArrowRight, Layers, Sparkles } from 'lucide-vue-next'
+import { ArrowRight, Layers } from 'lucide-vue-next'
 import { useI18n } from '~/composables/useI18n'
 
 const { t, locale } = useI18n()
@@ -139,18 +139,11 @@ const filteredProducts = computed(() => {
 <template>
   <section class="py-16 sm:py-24 bg-gradient-to-b from-white via-slate-50/40 to-white" id="produk">
     <div class="max-w-[1300px] mx-auto px-4 sm:px-8 lg:px-12">
-      <!-- Centered Section Title with Badge -->
+      <!-- Centered Section Title -->
       <div class="text-center mb-10 sm:mb-12">
-        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider text-red-600 bg-red-50 border border-red-100 mb-3">
-          <Sparkles class="w-3.5 h-3.5" />
-          Kualitas #TidakTipuTipu
-        </span>
-        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight">
+        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-normal text-slate-900 tracking-tight">
           {{ t('home.featured_products') }}
         </h2>
-        <p class="text-sm sm:text-base text-slate-500 max-w-2xl mx-auto mt-3">
-          {{ locale === 'en' ? 'A selection of SNI-standard lightweight steel products with official warranty for residential, commercial, and industrial construction needs.' : 'Ragam pilihan produk baja ringan berstandar SNI dan bergaransi resmi untuk kebutuhan konstruksi residensial, komersial, maupun industri.' }}
-        </p>
       </div>
 
       <!-- Interactive Category Filter Tabs -->

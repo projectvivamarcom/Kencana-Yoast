@@ -14,6 +14,7 @@ definePageMeta({
 const historyVideoRef = ref<HTMLVideoElement | null>(null)
 const isVideoMuted = ref(true)
 const isVideoPlaying = ref(true)
+const activeVisiMisiTab = ref<'visi' | 'misi'>('visi')
 
 const toggleVideoMute = () => {
   if (!historyVideoRef.value) return
@@ -360,14 +361,14 @@ onMounted(() => {
   <div class="font-sans bg-white overflow-x-hidden w-full">
 
 <!-- ========== HERO SECTION ========== -->
-<section class="relative w-full h-[75svh] min-h-[480px] md:h-[100dvh] md:min-h-[580px] bg-white overflow-hidden group/hero">
+<section class="relative w-full h-[300px] xs:h-[340px] sm:h-[420px] md:h-[100dvh] md:min-h-[580px] bg-white overflow-hidden group/hero">
 
   <!-- Wrapper kipas -->
   <div ref="heroFan" class="hero-fan absolute inset-0 bg-neutral-900">
     <img
       src="/assets/img/Group-48096996.png"
       alt="Profil Perusahaan PT Kencana Maju Bersama"
-      class="absolute inset-0 w-full h-full object-cover object-[70%_center] md:object-center pointer-events-none select-none"
+      class="absolute inset-0 w-full h-full object-cover object-[center_15%] sm:object-[center_20%] md:object-center pointer-events-none select-none"
       loading="eager"
     />
     <div class="absolute inset-0 bg-[#00000066]" aria-hidden="true"></div>
@@ -377,12 +378,12 @@ onMounted(() => {
 
     <!-- Hero Content Overlay -->
     <div class="absolute inset-0 z-10 flex flex-col justify-center">
-      <div class="w-full max-w-[1340px] mx-auto px-5 sm:px-8 md:px-10 lg:px-16 pt-28 sm:pt-24 pb-16">
+      <div class="w-full max-w-[1340px] mx-auto px-5 sm:px-8 md:px-10 lg:px-16 pt-20 sm:pt-24 pb-4 sm:pb-16">
         <div class="max-w-full sm:max-w-md md:max-w-xl text-white">
-          <h1 class="hero-text text-4xl xs:text-5xl sm:text-6xl lg:text-[64px] font-normal text-white leading-[1.25] tracking-normal mb-4 sm:mb-5 drop-shadow-sm">
+          <h1 class="hero-text text-2xl xs:text-3xl sm:text-5xl lg:text-[64px] font-normal text-white leading-[1.2] sm:leading-[1.25] tracking-normal mb-2 sm:mb-5 drop-shadow-sm">
             {{ locale === 'en' ? 'Company' : 'Profil' }}<br />{{ locale === 'en' ? 'Profile' : 'Perusahaan' }}
           </h1>
-          <p class="hero-text hero-text-2 text-xs xs:text-sm sm:text-base font-bold text-white uppercase tracking-[0.2em] sm:tracking-[0.25em] drop-shadow">
+          <p class="hero-text hero-text-2 text-[10px] xs:text-xs sm:text-base font-bold text-white uppercase tracking-[0.18em] sm:tracking-[0.25em] drop-shadow">
             PT <strong class="font-bold">KENCANA</strong> MAJU BERSAMA
           </p>
         </div>
@@ -392,7 +393,7 @@ onMounted(() => {
 
   <!-- Gelombang bawah -->
   <svg
-    class="hero-wave absolute bottom-[-1px] left-0 w-full h-[40px] sm:h-[80px] lg:h-[110px] z-20 pointer-events-none overflow-visible"
+    class="hero-wave absolute bottom-[-1px] left-0 w-full h-[28px] xs:h-[36px] sm:h-[80px] lg:h-[110px] z-20 pointer-events-none overflow-visible"
     viewBox="0 0 1440 150"
     preserveAspectRatio="none"
     aria-hidden="true"
@@ -421,45 +422,21 @@ onMounted(() => {
 
 
   <!-- ========== SEJARAH SINGKAT ========== -->
-<section id="sejarah" class="pt-4 sm:pt-6 pb-12 sm:pb-16 md:pb-20 bg-white text-[#1A1A1A]">
+<section id="sejarah" class="pt-3 sm:pt-6 pb-8 sm:pb-16 md:pb-20 bg-white text-[#1A1A1A]">
   <div class="max-w-[1340px] mx-auto px-5 sm:px-8 md:px-10 lg:px-16">
-    <div class="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 lg:gap-12 items-start">
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-5 md:gap-8 lg:gap-12 items-start">
 
       <!-- Title -->
-      <div class="md:col-span-4 lg:col-span-3">
-        <span class="block w-10 h-[3px] bg-[#dc0404] mb-4 sm:mb-6"></span>
-        <h2 class="text-2xl sm:text-3xl md:text-3xl lg:text-[2.6rem] font-extrabold text-[#1A1A1A] leading-[1.25] sm:leading-[1.3] tracking-normal mb-4">
+      <div class="md:col-span-4 lg:col-span-3 order-1 md:order-1">
+        <span class="block w-10 h-[3px] bg-[#dc0404] mb-3 sm:mb-6"></span>
+        <h2 class="text-2xl sm:text-3xl md:text-3xl lg:text-[2.6rem] font-normal text-[#1A1A1A] leading-[1.25] sm:leading-[1.3] tracking-normal mb-1 sm:mb-4">
           {{ locale === 'en' ? 'Brief' : 'Sejarah' }}<br class="hidden sm:block" /> {{ locale === 'en' ? 'History' : 'Singkat' }}
         </h2>
       </div>
 
-      <!-- Description + Download & View PDF Buttons -->
-      <div class="md:col-span-8 lg:col-span-5 space-y-4 text-sm sm:text-[15px] text-[#1A1A1A]/85 leading-relaxed">
-        <p class="text-left leading-relaxed">
-          {{ t('company.history_desc_1') }}
-        </p>
-        <p class="text-left leading-relaxed">
-          {{ t('company.history_desc_2') }}
-        </p>
-
-        <!-- Button Download Company Profile -->
-        <div class="pt-2 sm:pt-4">
-          <a
-            href="/docs/Company-Profile.pdf"
-            download="Company-Profile-Kencana.pdf"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn-figma btn-figma-red min-h-[50px] group w-full xs:w-auto"
-          >
-            <Download class="w-4 h-4 shrink-0 transition-transform duration-200 group-hover:-translate-y-0.5" />
-            <span>{{ t('company.download_compro', 'Download Profile') }}</span>
-          </a>
-        </div>
-      </div>
-
-      <!-- Video Profil / Sejarah Singkat (Autoplay, Loop, Muted dengan Kontrol Audio) -->
-      <div class="md:col-span-12 lg:col-span-4 w-full">
-        <div class="relative w-full overflow-hidden rounded-2xl shadow-2xl border-2 border-black/10 bg-slate-900 aspect-video max-w-full group/video">
+      <!-- Video Profil / Sejarah Singkat (Di mobile tampil langsung di bawah Judul agar lebih visual & hemat scroll) -->
+      <div class="md:col-span-12 lg:col-span-4 w-full order-2 md:order-3">
+        <div class="relative w-full overflow-hidden rounded-xl sm:rounded-2xl shadow-xl sm:shadow-2xl border border-black/10 bg-slate-900 aspect-video max-w-full group/video">
           <video
             ref="historyVideoRef"
             autoplay
@@ -478,17 +455,17 @@ onMounted(() => {
           <div class="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-black/60 to-transparent pointer-events-none opacity-0 group-hover/video:opacity-100 transition-opacity duration-300"></div>
 
           <!-- Video Controls Overlay -->
-          <div class="absolute bottom-3 right-3 flex items-center gap-2 z-10 opacity-90 group-hover/video:opacity-100 transition-opacity">
+          <div class="absolute bottom-2.5 right-2.5 sm:bottom-3 sm:right-3 flex items-center gap-1.5 sm:gap-2 z-10 opacity-90 group-hover/video:opacity-100 transition-opacity">
             <!-- Mute / Unmute Button -->
             <button
               type="button"
               @click.stop="toggleVideoMute"
               :aria-label="isVideoMuted ? 'Nyalakan Suara' : 'Matikan Suara'"
-              class="w-9 h-9 rounded-full bg-black/60 hover:bg-black/80 backdrop-blur-md text-white flex items-center justify-center transition-transform hover:scale-105 active:scale-95 shadow-md border border-white/20"
+              class="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-black/60 hover:bg-black/80 backdrop-blur-md text-white flex items-center justify-center transition-transform hover:scale-105 active:scale-95 shadow-md border border-white/20"
               :title="isVideoMuted ? 'Nyalakan suara' : 'Bisukan suara'"
             >
-              <VolumeX v-if="isVideoMuted" class="w-4 h-4 text-white" />
-              <Volume2 v-else class="w-4 h-4 text-white" />
+              <VolumeX v-if="isVideoMuted" class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-white" />
+              <Volume2 v-else class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-white" />
             </button>
 
             <!-- Play / Pause Button -->
@@ -496,13 +473,37 @@ onMounted(() => {
               type="button"
               @click.stop="toggleVideoPlay"
               :aria-label="isVideoPlaying ? 'Jeda Video' : 'Putar Video'"
-              class="w-9 h-9 rounded-full bg-black/60 hover:bg-black/80 backdrop-blur-md text-white flex items-center justify-center transition-transform hover:scale-105 active:scale-95 shadow-md border border-white/20"
+              class="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-black/60 hover:bg-black/80 backdrop-blur-md text-white flex items-center justify-center transition-transform hover:scale-105 active:scale-95 shadow-md border border-white/20"
               :title="isVideoPlaying ? 'Jeda video' : 'Putar video'"
             >
-              <Pause v-if="isVideoPlaying" class="w-4 h-4 text-white" />
-              <Play v-else class="w-4 h-4 text-white fill-current translate-x-0.5" />
+              <Pause v-if="isVideoPlaying" class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-white" />
+              <Play v-else class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-white fill-current translate-x-0.5" />
             </button>
           </div>
+        </div>
+      </div>
+
+      <!-- Description + Download & View PDF Buttons -->
+      <div class="md:col-span-8 lg:col-span-5 space-y-3 sm:space-y-4 text-xs xs:text-sm sm:text-[15px] text-[#1A1A1A]/85 leading-relaxed order-3 md:order-2">
+        <p class="text-left leading-relaxed">
+          {{ t('company.history_desc_1') }}
+        </p>
+        <p class="text-left leading-relaxed">
+          {{ t('company.history_desc_2') }}
+        </p>
+
+        <!-- Button Download Company Profile -->
+        <div class="pt-1.5 sm:pt-4">
+          <a
+            href="/docs/Company-Profile.pdf"
+            download="Company-Profile-Kencana.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-figma btn-figma-red min-h-[44px] sm:min-h-[50px] !py-2.5 sm:!py-3 !px-5 sm:!px-7 !text-xs xs:!text-sm sm:!text-[0.9375rem] group w-full xs:w-auto"
+          >
+            <Download class="w-4 h-4 shrink-0 transition-transform duration-200 group-hover:-translate-y-0.5" />
+            <span>{{ t('company.download_compro', 'Download Profile') }}</span>
+          </a>
         </div>
       </div>
 
@@ -511,13 +512,37 @@ onMounted(() => {
 </section>
 
 
-<!-- ========== VISI & MISI (COMPACT, DIVIDED-LIST STYLE) ========== -->
-<section id="visi-misi" class="pt-2 sm:pt-4 pb-8 sm:pb-12 md:pb-16 bg-white">
+<!-- ========== VISI & MISI (MOBILE-FRIENDLY TAB + COMPACT STYLE) ========== -->
+<section id="visi-misi" class="pt-1 sm:pt-4 pb-8 sm:pb-12 md:pb-16 bg-white">
   <div class="max-w-[1340px] mx-auto px-5 sm:px-8 md:px-10 lg:px-16">
+
+    <!-- Mobile Segmented Tab Switcher (Mengurangi scroll panjang di mobile) -->
+    <div class="flex md:hidden items-center justify-center p-1 bg-[#F0EDE8] rounded-full mb-5 w-full max-w-[320px] mx-auto border border-black/5">
+      <button
+        type="button"
+        @click="activeVisiMisiTab = 'visi'"
+        class="flex-1 py-2 px-3 rounded-full text-xs font-bold transition-all duration-300 text-center"
+        :class="activeVisiMisiTab === 'visi' ? 'bg-[#E4231C] text-white shadow-md' : 'text-[#1A1A1A]/70 hover:text-black'"
+      >
+        {{ locale === 'en' ? 'Vision' : 'Visi Perusahaan' }}
+      </button>
+      <button
+        type="button"
+        @click="activeVisiMisiTab = 'misi'"
+        class="flex-1 py-2 px-3 rounded-full text-xs font-bold transition-all duration-300 text-center"
+        :class="activeVisiMisiTab === 'misi' ? 'bg-[#E4231C] text-white shadow-md' : 'text-[#1A1A1A]/70 hover:text-black'"
+      >
+        {{ locale === 'en' ? 'Company Mission' : 'Misi Perusahaan' }}
+      </button>
+    </div>
+
     <div class="grid grid-cols-1 md:grid-cols-12 gap-5 sm:gap-6 md:gap-8 items-stretch">
 
       <!-- VISI: kartu foto, compact -->
-      <div class="md:col-span-5 relative rounded-2xl overflow-hidden shadow-lg group min-h-[240px] xs:min-h-[280px] sm:min-h-[320px] md:min-h-[340px] lg:min-h-[360px] bg-neutral-900">
+      <div
+        class="md:col-span-5 relative rounded-2xl overflow-hidden shadow-lg group min-h-[190px] xs:min-h-[220px] sm:min-h-[300px] md:min-h-[340px] lg:min-h-[360px] bg-neutral-900 transition-all duration-300"
+        :class="activeVisiMisiTab === 'visi' ? 'block' : 'hidden md:block'"
+      >
         <img
           src="/assets/img/visi.webp"
           alt="Visi PT Kencana Maju Bersama"
@@ -527,43 +552,46 @@ onMounted(() => {
         />
         <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-black/35"></div>
 
-        <div class="relative z-10 h-full flex flex-col justify-between p-5 xs:p-6 sm:p-8 lg:p-10">
-        <span class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm border border-white/20 rounded-full px-3 py-1.5 text-white text-[11px] sm:text-xs font-bold uppercase tracking-[0.14em] w-fit">
-          <span class="w-4 h-[2px] bg-[#E4231C]"></span>
-          {{ locale === 'en' ? 'Company Vision' : 'Visi Perusahaan' }}
-        </span>
+        <div class="relative z-10 h-full flex flex-col justify-between p-4 xs:p-6 sm:p-8 lg:p-10">
+          <span class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm border border-white/20 rounded-full px-3 py-1 text-white text-[10px] xs:text-[11px] sm:text-xs font-bold uppercase tracking-[0.14em] w-fit">
+            <span class="w-4 h-[2px] bg-[#E4231C]"></span>
+            {{ locale === 'en' ? 'Company Vision' : 'Visi Perusahaan' }}
+          </span>
 
-         <h3 class="text-base xs:text-lg sm:text-xl lg:text-[22px] font-semibold text-white leading-[1.45] tracking-[-0.005em] max-w-[260px] drop-shadow-sm">
-          {{ locale === 'en' ? 'To be the largest building material distribution company in Indonesia' : 'Menjadi perusahaan distribusi bahan bangunan terbesar di Indonesia' }}
-        </h3>
+          <h3 class="text-sm xs:text-base sm:text-xl lg:text-[22px] font-semibold text-white leading-[1.45] tracking-[-0.005em] max-w-[280px] drop-shadow-sm mt-6 sm:mt-0">
+            {{ locale === 'en' ? 'To be the largest building material distribution company in Indonesia' : 'Menjadi perusahaan distribusi bahan bangunan terbesar di Indonesia' }}
+          </h3>
         </div>
       </div>
 
-        <!-- MISI: panel terang, divided list -->
-    <div class="md:col-span-7 rounded-2xl bg-[#F7F5F2] border border-black/5 p-5 xs:p-6 sm:p-8 lg:p-10 flex flex-col justify-center">
-      <span class="inline-flex items-center gap-2 text-[#1A1A1A]/60 text-[11px] sm:text-xs font-semibold uppercase tracking-[0.14em] mb-5 sm:mb-6">
-        <span class="w-5 h-[2px] bg-[#E4231C]"></span>
-        {{ locale === 'en' ? 'Company Mission' : 'Misi Perusahaan' }}
-      </span>
-
-      <ol class="divide-y divide-black/10">
-      <li
-        v-for="(misi, i) in misiList"
-        :key="i"
-        class="flex items-start gap-3 sm:gap-4 py-3.5 sm:py-4 first:pt-0 last:pb-0"
+      <!-- MISI: panel terang, divided list -->
+      <div
+        class="md:col-span-7 rounded-2xl bg-[#F7F5F2] border border-black/5 p-4 xs:p-6 sm:p-8 lg:p-10 flex flex-col justify-center transition-all duration-300"
+        :class="activeVisiMisiTab === 'misi' ? 'block' : 'hidden md:block'"
       >
-        <img
-          :src="misi.icon"
-          :alt="`Ikon misi ${i + 1}`"
-          class="shrink-0 w-7 h-7 sm:w-8 sm:h-8 object-contain"
-          loading="lazy"
-        />
-        <p class="text-[#1A1A1A] text-sm lg:text-[15px] font-medium leading-relaxed pt-1">
-          {{ misi.text }}
-        </p>
-      </li>
-    </ol>
-    </div>
+        <span class="hidden md:inline-flex items-center gap-2 text-[#1A1A1A]/60 text-[11px] sm:text-xs font-semibold uppercase tracking-[0.14em] mb-5 sm:mb-6">
+          <span class="w-5 h-[2px] bg-[#E4231C]"></span>
+          {{ locale === 'en' ? 'Company Mission' : 'Misi Perusahaan' }}
+        </span>
+
+        <ol class="divide-y divide-black/10">
+          <li
+            v-for="(misi, i) in misiList"
+            :key="i"
+            class="flex items-start gap-3 sm:gap-4 py-2.5 sm:py-4 first:pt-0 last:pb-0"
+          >
+            <img
+              :src="misi.icon"
+              :alt="`Ikon misi ${i + 1}`"
+              class="shrink-0 w-6 h-6 sm:w-8 sm:h-8 object-contain"
+              loading="lazy"
+            />
+            <p class="text-[#1A1A1A] text-xs xs:text-sm lg:text-[15px] font-medium leading-relaxed pt-0.5 sm:pt-1">
+              {{ misi.text }}
+            </p>
+          </li>
+        </ol>
+      </div>
 
     </div>
   </div>
@@ -593,28 +621,28 @@ onMounted(() => {
     <!-- Heading -->
     <div class="mb-10 sm:mb-12 md:mb-16">
       <span class="block w-10 h-[3px] bg-[#363636] mb-6"></span>
-      <h2 class="text-2xl xs:text-3xl sm:text-4xl lg:text-5xl font-extrabold text-black leading-[1.25] sm:leading-[1.3] tracking-normal">
+      <h2 class="text-2xl xs:text-3xl sm:text-4xl lg:text-5xl font-normal text-black leading-[1.25] sm:leading-[1.3] tracking-normal">
         {{ locale === 'en' ? 'Company' : 'Nilai - nilai' }}<br />{{ locale === 'en' ? 'Core Values' : 'Perusahaan' }}
       </h2>
     </div>
 
-    <!-- Daftar nilai: list di mobile, 5 kolom di desktop -->
-    <ul class="grid grid-cols-1 lg:grid-cols-5">
+    <!-- Daftar nilai: 2 kolom di mobile, 5 kolom di desktop -->
+    <ul class="grid grid-cols-2 lg:grid-cols-5 gap-x-4 xs:gap-x-6 gap-y-4 sm:gap-y-6 lg:gap-0">
       <li
         v-for="(nilai, i) in nilaiPerusahaan"
         :key="nilai.judul"
-        class="group relative flex items-center lg:flex-col lg:justify-center gap-4 lg:gap-6 px-2 lg:px-6 py-5 lg:py-14 transition-colors duration-300 hover:bg-black/[0.04]"
+        class="group relative flex items-center lg:flex-col lg:justify-center gap-2.5 xs:gap-3 lg:gap-6 px-1 xs:px-2 lg:px-6 py-2.5 sm:py-3 lg:py-14 transition-colors duration-300 hover:bg-black/[0.04]"
       >
         <!-- Ikon -->
         <img
           :src="nilai.img"
           :alt="nilai.judul"
-          class="w-14 h-14 lg:w-24 lg:h-24 object-contain shrink-0 transition-transform duration-300 group-hover:scale-105"
+          class="w-11 h-11 xs:w-12 xs:h-12 sm:w-14 sm:h-14 lg:w-24 lg:h-24 object-contain shrink-0 transition-transform duration-300 group-hover:scale-105"
           loading="lazy"
         />
 
         <!-- Judul -->
-        <h3 class="text-sm lg:text-[15px] font-bold text-black uppercase tracking-[0.18em] lg:text-center">
+        <h3 class="text-xs xs:text-sm lg:text-[15px] font-bold text-black uppercase tracking-wider lg:tracking-[0.18em] lg:text-center">
           {{ nilai.judul }}
         </h3>
 
@@ -634,17 +662,17 @@ onMounted(() => {
     <!-- Left Subtitle -->
     <div class="mb-6 sm:mb-8">
       <span class="block w-10 h-[3px] bg-[#363636] mb-4"></span>
-      <h3 class="text-xl xs:text-2xl sm:text-3xl font-extrabold text-black leading-snug sm:leading-normal tracking-normal">
+      <h3 class="text-xl xs:text-2xl sm:text-3xl font-normal text-black leading-snug sm:leading-normal tracking-normal">
         {{ locale === 'en' ? 'Product' : 'Keunggulan' }}<br />{{ locale === 'en' ? 'Advantages' : 'Produk' }}
       </h3>
     </div>
 
 
-    <!-- Center Product 3D Interactive Models: HANYA 3D SAJA TANPA ELEMEN LAIN, TANPA TOMBOL RESET ATAU PERBESAR -->
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 my-6 sm:my-8 md:my-12 items-center">
+    <!-- Center Product 3D Interactive Models: HANYA 3D SAJA TANPA ELEMEN LAIN, TETAP DIJEJER 3 DI MOBILE -->
+    <div class="grid grid-cols-3 gap-2 sm:gap-6 lg:gap-8 my-4 sm:my-8 md:my-12 items-center">
       <!-- 1. Atap Econine (Merah Merapi) -->
       <!-- 2. Ceiling 3D (Cherry Wood) -->
-      <div class="w-full h-[300px] sm:h-[350px] md:h-[400px] flex items-center justify-center">
+      <div class="w-full h-[150px] xs:h-[180px] sm:h-[280px] md:h-[350px] lg:h-[400px] flex items-center justify-center">
         <model-viewer
           data-model-id="ceiling"
           src="/models/Ceiling-3D-Embos.glb"
@@ -668,7 +696,7 @@ onMounted(() => {
         >
         </model-viewer>
       </div>
- <div class="w-full h-[300px] sm:h-[350px] md:h-[400px] flex items-center justify-center">
+      <div class="w-full h-[150px] xs:h-[180px] sm:h-[280px] md:h-[350px] lg:h-[400px] flex items-center justify-center">
         <model-viewer
           data-model-id="atap"
           src="/assets/roofing-walling/atap/Econine.glb"
@@ -693,7 +721,7 @@ onMounted(() => {
         </model-viewer>
       </div>
       <!-- 3. Airclad (Coklat Bengkalis) -->
-      <div class="w-full h-[300px] sm:h-[350px] md:h-[400px] flex items-center justify-center">
+      <div class="w-full h-[150px] xs:h-[180px] sm:h-[280px] md:h-[350px] lg:h-[400px] flex items-center justify-center">
         <model-viewer
           data-model-id="airclad"
           src="/assets/roofing-walling/atap/Airclad.glb"
@@ -726,7 +754,7 @@ onMounted(() => {
         :key="idx"
         class="space-y-2 border-t border-black/15 pt-4"
       >
-        <h4 class="text-sm sm:text-base font-extrabold text-black tracking-wide uppercase">
+        <h4 class="text-sm sm:text-base font-normal text-black tracking-wide uppercase">
           {{ item.title }}
         </h4>
         <p class="text-[#363636]/90 text-xs sm:text-[13px] leading-relaxed">
@@ -742,23 +770,23 @@ onMounted(() => {
     <!-- ========== SERTIFIKAT ========== -->
     <!-- FIX: bg dipasang langsung di section ini (bukan cuma di div pembungkus luar),
          supaya sama persis polanya dengan section banner di halaman Berita yang sudah terbukti tidak ada gap -->
-    <section id="sertifikat" class="bg-[#D6D6D6] text-[#363636] py-12 sm:py-16 md:py-24">
-      <div class="max-w-[1100px] mx-auto px-5 sm:px-8 md:px-10 lg:px-16">
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-10 sm:gap-12 md:gap-16 items-start">
+    <section id="sertifikat" class="bg-[#D6D6D6] text-[#363636] py-10 sm:py-16 md:py-24">
+      <div class="max-w-[1100px] mx-auto px-4 xs:px-5 sm:px-8 md:px-10 lg:px-16">
+      <div class="grid grid-cols-2 gap-3 xs:gap-6 sm:gap-12 md:gap-16 items-start">
 
         <!-- Certificate 1: SNI -->
-        <div class="flex flex-col items-center text-center space-y-4">
+        <div class="flex flex-col items-center text-center space-y-2.5 sm:space-y-4">
           <div>
-            <h3 class="text-xl xs:text-2xl sm:text-3xl font-extrabold text-black tracking-widest uppercase">
+            <h3 class="text-sm xs:text-base sm:text-2xl md:text-3xl font-normal text-black tracking-wider sm:tracking-widest uppercase">
               {{ t('company.cert_title') }}
             </h3>
-            <p class="text-xs sm:text-sm font-semibold text-black/80 uppercase tracking-wider mt-1">
+            <p class="text-[10px] xs:text-xs sm:text-sm font-semibold text-black/80 uppercase tracking-normal sm:tracking-wider mt-0.5 sm:mt-1">
               {{ t('company.cert_sni_sub') }}
             </p>
           </div>
 
           <!-- Framed Certificate Image -->
-          <div class="w-full max-w-[280px] sm:max-w-[340px] transition-transform duration-300 hover:scale-[1.02]">
+          <div class="w-full max-w-[140px] xs:max-w-[190px] sm:max-w-[280px] md:max-w-[340px] transition-transform duration-300 hover:scale-[1.02]">
             <img
               src="/assets/img/sertif1.webp"
               :alt="locale === 'en' ? 'Indonesian National Standard Certificate Kencana' : 'Sertifikat Standar Nasional Indonesia Kencana'"
@@ -768,36 +796,36 @@ onMounted(() => {
           </div>
 
           <!-- Download Button -->
-          <div class="pt-2 w-full flex justify-center">
+          <div class="pt-1 sm:pt-2 w-full flex justify-center">
             <a
               href="/docs/SERTIFIKAT-SNI-1.pdf"
               download="Sertifikat-SNI-Kencana.pdf"
               target="_blank"
-              class="btn-figma btn-figma-black w-full xs:w-auto"
+              class="btn-figma btn-figma-black w-full max-w-[160px] sm:max-w-none !px-2.5 xs:!px-4 sm:!px-7 !py-2 sm:!py-3 !text-[11px] xs:!text-xs sm:!text-[0.9375rem] gap-1.5 sm:gap-2"
             >
-              <Download class="w-4 h-4" />
+              <Download class="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
               <span>{{ t('company.download_btn') }}</span>
             </a>
           </div>
 
-          <p class="text-[#363636] text-xs sm:text-[13px] max-w-xs leading-relaxed">
+          <p class="text-[#363636] text-[10px] xs:text-xs sm:text-[13px] max-w-xs leading-relaxed">
             {{ t('company.cert_sni_desc') }}
           </p>
         </div>
 
         <!-- Certificate 2: ISO 9001:2015 -->
-        <div class="flex flex-col items-center text-center space-y-4">
+        <div class="flex flex-col items-center text-center space-y-2.5 sm:space-y-4">
           <div>
-            <h3 class="text-xl xs:text-2xl sm:text-3xl font-extrabold text-black tracking-widest uppercase">
+            <h3 class="text-sm xs:text-base sm:text-2xl md:text-3xl font-extrabold text-black tracking-wider sm:tracking-widest uppercase">
               {{ t('company.cert_title') }}
             </h3>
-            <p class="text-xs sm:text-sm font-semibold text-black/80 uppercase tracking-wider mt-1">
+            <p class="text-[10px] xs:text-xs sm:text-sm font-semibold text-black/80 uppercase tracking-normal sm:tracking-wider mt-0.5 sm:mt-1">
               {{ t('company.cert_iso_sub') }}
             </p>
           </div>
 
           <!-- Framed Certificate Image -->
-          <div class="w-full max-w-[280px] sm:max-w-[340px] transition-transform duration-300 hover:scale-[1.02]">
+          <div class="w-full max-w-[140px] xs:max-w-[190px] sm:max-w-[280px] md:max-w-[340px] transition-transform duration-300 hover:scale-[1.02]">
             <img
               src="/assets/img/sertif2.webp"
               :alt="locale === 'en' ? 'ISO 9001:2015 LRQA Certificate Kencana' : 'Sertifikat ISO 9001:2015 LRQA Kencana'"
@@ -807,19 +835,19 @@ onMounted(() => {
           </div>
 
           <!-- Download Button -->
-          <div class="pt-2 w-full flex justify-center">
+          <div class="pt-1 sm:pt-2 w-full flex justify-center">
             <a
               href="/docs/SERTIFIKAT-ISO.pdf"
               download="Sertifikat-ISO-Kencana.pdf"
               target="_blank"
-              class="btn-figma btn-figma-black w-full xs:w-auto"
+              class="btn-figma btn-figma-black w-full max-w-[160px] sm:max-w-none !px-2.5 xs:!px-4 sm:!px-7 !py-2 sm:!py-3 !text-[11px] xs:!text-xs sm:!text-[0.9375rem] gap-1.5 sm:gap-2"
             >
-              <Download class="w-4 h-4" />
+              <Download class="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
               <span>{{ t('company.download_btn') }}</span>
             </a>
           </div>
 
-          <p class="text-[#363636] text-xs sm:text-[13px] max-w-xs leading-relaxed">
+          <p class="text-[#363636] text-[10px] xs:text-xs sm:text-[13px] max-w-xs leading-relaxed">
             {{ t('company.cert_iso_desc') }}
           </p>
         </div>

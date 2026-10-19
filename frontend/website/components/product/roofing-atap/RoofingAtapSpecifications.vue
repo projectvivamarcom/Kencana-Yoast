@@ -226,12 +226,14 @@ const openImageModal = (src: string, title: string) => {
             <div class="text-xs text-slate-500">
               {{ t('product_page.need_custom_coating') }}
             </div>
-            <NuxtLink
-              to="/contact"
+            <a
+              href="https://wa.me/6281131158000"
+              target="_blank"
+              rel="noopener noreferrer"
               class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg bg-slate-900 hover:bg-[#E31E24] text-white text-xs font-bold transition-colors"
             >
               <span>{{ t('product_page.contact_tech_team') }}</span>
-            </NuxtLink>
+            </a>
           </div>
         </div>
       </div>

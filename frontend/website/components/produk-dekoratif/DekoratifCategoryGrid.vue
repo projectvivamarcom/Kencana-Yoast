@@ -22,13 +22,13 @@ const { categoryCards } = useDekoratifProducts()
       </nav>
     </div>
 
-    <!-- 4 Category Cards Grid -->
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 lg:gap-6">
+    <!-- 4 Category Cards Grid (2 Columns on Mobile, 4 Columns on Desktop) -->
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5 lg:gap-6">
       <NuxtLink
         v-for="card in categoryCards"
         :key="card.id"
         :to="card.href"
-        class="group relative block w-full rounded-[20px] overflow-hidden bg-[#f7f8f9] shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1"
+        class="group relative block w-full rounded-2xl sm:rounded-[20px] overflow-hidden bg-[#f7f8f9] shadow-xs hover:shadow-xl transition-all duration-300 hover:-translate-y-1"
       >
         <!-- Card Graphic Image -->
         <img
@@ -39,8 +39,8 @@ const { categoryCards } = useDekoratifProducts()
         />
 
         <!-- Top Right External Link Icon -->
-        <div class="absolute top-4 right-4 z-10 text-slate-500 group-hover:text-red-600 transition-colors p-1">
-          <ExternalLink class="w-4 h-4 sm:w-5 sm:h-5" />
+        <div class="absolute top-2.5 right-2.5 sm:top-4 sm:right-4 z-10 text-slate-500 group-hover:text-red-600 transition-colors p-1">
+          <ExternalLink class="w-3.5 h-3.5 sm:w-5 sm:h-5" />
         </div>
 
         <span class="sr-only">{{ card.title }}</span>

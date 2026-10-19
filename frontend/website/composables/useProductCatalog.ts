@@ -59,14 +59,6 @@ export const useProductCatalog = () => {
       alt: 'Produk Kerangka Green House Kencana'
     },
     {
-      id: 'peb',
-      title: 'PEB Kencana',
-      subTitle: locale.value === 'en' ? 'Products' : 'Produk',
-      href: '/products?cat=peb',
-      image: '/assets/img/produk/cat-peb.png',
-      alt: 'Produk Pre-Engineered Building Kencana'
-    },
-    {
       id: 'pendukung',
       title: locale.value === 'en' ? 'Supporting' : 'Pendukung',
       subTitle: locale.value === 'en' ? 'Products' : 'Produk',

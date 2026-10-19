@@ -28,7 +28,6 @@ const overlayPages = [
   '/cabang',
   '/karir', 
   '/careers', 
-  '/contact',
   '/produk-sub-page-dekoratif-louvre',
   '/products/dekoratif-louvre',
   '/detail-produk-dekoratif-louvre',

@@ -82,14 +82,14 @@ export const useAircladProduct = () => {
     {
       id: 'showcase-2',
       title: 'Fasad Bernapas dengan Ventilasi Udara Terarah',
-      image: '/assets/roofing-walling/atap/airclad-ventilasi.png',
+      image: '/assets/roofing-walling/atap/airclad-card-ventilasi-clean.png',
       imageAlt: 'Ventilasi Udara Terarah Airclad Kencana'
     },
     {
       id: 'showcase-3',
       title: 'Aplikasi Dinding Cladding Industri Tahan Cuaca',
-      image: '/assets/img/AIRCLADE.webp',
-      imageAlt: 'Proyek Fasad Airclad Kencana'
+      image: '/assets/roofing-walling/atap/airclad-card-cladding-clean.png',
+      imageAlt: 'Profil Dinding Cladding Airclad Kencana'
     }
   ]
 

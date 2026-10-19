@@ -354,7 +354,7 @@ onMounted(() => {
             :key="feat.id"
             class="bg-white rounded-xl p-5 border border-slate-200/80 shadow-2xs hover:shadow-xs transition-shadow"
           >
-            <h4 class="text-sm font-bold text-slate-900 mb-1.5">
+            <h4 class="text-sm font-semibold text-slate-900 mb-1.5">
               {{ feat.title }}
             </h4>
             <p v-if="feat.description" class="text-xs text-slate-500 leading-relaxed">

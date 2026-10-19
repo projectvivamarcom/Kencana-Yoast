@@ -1,74 +1,86 @@
 [
   {
     "id": 1,
-    "name": "Sekolah",
+    "name": "Perumahan Grand City Balikpapan",
+    "nameEn": "Grand City Balikpapan Housing",
+    "category": "Residensial",
+    "image": "/images/proyek/DJI_0680.JPG.webp"
+  },
+  {
+    "id": 2,
+    "name": "Sekolah Citra Berkat Citraland",
+    "nameEn": "Citra Berkat School Citraland",
     "category": "Institusi",
     "image": "/images/proyek/Sekolah-Citra-Berkat-Citraland.png"
   },
   {
-    "id": 2,
-    "name": "Stadion",
+    "id": 3,
+    "name": "Stadion Segiri Samarinda",
+    "nameEn": "Segiri Stadium Samarinda",
     "category": "Proyek Komersial",
     "image": "/images/proyek/Stadion-Segiri-Samarinda-1.png"
   },
   {
-    "id": 3,
-    "name": "Ballroom Hotel",
+    "id": 4,
+    "name": "Ballroom Hotel Grand Whiz Trawas",
+    "nameEn": "Grand Whiz Hotel Ballroom Trawas",
     "category": "Proyek Komersial",
     "image": "/images/proyek/Ballroom-Hotel-Grand-Whiz-Trawas-1.png"
   },
   {
-    "id": 4,
-    "name": "Pos Paspampres",
+    "id": 5,
+    "name": "Pos Paspampres Hambalang",
+    "nameEn": "Paspampres Post Hambalang",
     "category": "Proyek Komersial",
     "image": "/images/proyek/Pos-Paspampres-Hambalang-1.png"
   },
   {
-    "id": 5,
-    "name": "Pergudangan",
+    "id": 6,
+    "name": "Pergudangan Purwokerto",
+    "nameEn": "Purwokerto Warehousing",
     "category": "Industri",
     "image": "/images/proyek/Pergudangan-Purwokerto-1.png"
   },
   {
-    "id": 6,
-    "name": "Hangar Bandara",
+    "id": 7,
+    "name": "Hangar Bandara Doho Kediri",
+    "nameEn": "Doho Airport Hangar Kediri",
     "category": "Industri",
     "image": "/images/proyek/Hangar-Bandara-Doho-Kediri-1-1.png"
   },
   {
-    "id": 7,
-    "name": "Pabrik Makanan",
+    "id": 8,
+    "name": "Pabrik Garuda Food Bandung",
+    "nameEn": "Garuda Food Factory Bandung",
     "category": "Industri",
     "image": "/images/proyek/Pabrik-Garuda-Food-Bandung-1.png"
   },
   {
-    "id": 8,
-    "name": "GM Alat Berat / Traktor",
+    "id": 9,
+    "name": "GM Traktor Balikpapan",
+    "nameEn": "GM Tractor Balikpapan",
     "category": "Industri",
     "image": "/images/proyek/GM-Traktor-Balikpapan-1.png"
   },
   {
-    "id": 9,
-    "name": "Pergudangan Pabrik",
+    "id": 10,
+    "name": "Pergudangan Manyar Win Gresik",
+    "nameEn": "Manyar Win Warehousing Gresik",
     "category": "Industri",
     "image": "/images/proyek/Pergudangan-Manyar-Win-Gresik-1.png"
   },
   {
-    "id": 10,
-    "name": "Pabrik Kue",
+    "id": 11,
+    "name": "Pabrik Bakpia Kukus Semarang",
+    "nameEn": "Bakpia Kukus Factory Semarang",
     "category": "Industri",
     "image": "/images/proyek/Pabrik-Bakpia-Kukus-Semarang-1.png"
   },
   {
-    "id": 11,
-    "name": "Kandang Ayam",
+    "id": 12,
+    "name": "Kandang Ayam Sukabumi",
+    "nameEn": "Sukabumi Poultry Farm",
     "category": "Industri",
     "image": "/images/proyek/Kandang-Ayam-Sukabumi-1.png"
-  },
-  {
-    "id": 12,
-    "name": "Perumahan",
-    "category": "Residensial",
-    "image": "/images/proyek/DJI_0680.JPG.webp"
   }
 ]

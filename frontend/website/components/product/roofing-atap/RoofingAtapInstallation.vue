@@ -140,13 +140,15 @@ const generalSteps = computed(() => {
 
           <div class="mt-6 pt-5 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
             <span>{{ locale === 'en' ? 'Need technical guidance from a KENCANA certified installer?' : 'Perlu panduan teknik oleh aplikator tersertifikasi KENCANA?' }}</span>
-            <NuxtLink
-              to="/contact"
+            <a
+              href="https://wa.me/6281131158000"
+              target="_blank"
+              rel="noopener noreferrer"
               class="inline-flex items-center gap-1.5 font-bold text-[#E31E24] hover:text-red-700 transition-colors"
             >
               <span>{{ locale === 'en' ? 'Installer Consultation' : 'Konsultasi Aplikator' }}</span>
               <ArrowRight class="w-3.5 h-3.5" />
-            </NuxtLink>
+            </a>
           </div>
         </div>
 

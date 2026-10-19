@@ -91,7 +91,7 @@ const isModalOpen = ref(false)
             </span>
 
             <!-- Title -->
-            <h3 class="text-base sm:text-lg font-extrabold text-slate-900 group-hover:text-[#E31E24] transition-colors mb-2.5 leading-snug">
+            <h3 class="text-base sm:text-lg font-semibold text-slate-900 group-hover:text-[#E31E24] transition-colors mb-2.5 leading-snug">
               {{ feature.title }}
             </h3>
 
@@ -122,12 +122,14 @@ const isModalOpen = ref(false)
             </p>
           </div>
         </div>
-        <NuxtLink
-          to="/contact"
+        <a
+          href="https://wa.me/6281131158000"
+          target="_blank"
+          rel="noopener noreferrer"
           class="shrink-0 px-6 py-3 rounded-xl bg-[#E31E24] hover:bg-red-700 text-white font-bold text-xs sm:text-sm transition-colors shadow-xs"
         >
           {{ locale === 'en' ? 'Consult Project Needs' : 'Konsultasi Kebutuhan Proyek' }}
-        </NuxtLink>
+        </a>
       </div>
     </div>
 

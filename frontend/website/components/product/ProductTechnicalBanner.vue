@@ -155,8 +155,8 @@ function handleTechnicalDrawingClick() {
           v-if="showButton"
           type="button"
           @click="handleTechnicalDrawingClick"
-          class="focus:outline-none focus:ring-4 focus:ring-white/40 transition-all duration-200 cursor-pointer"
-          :class="buttonClass || 'inline-flex items-center justify-center gap-2 px-6 py-2.5 sm:py-3 rounded-full text-xs sm:text-[13px] font-semibold text-slate-700 bg-white hover:bg-slate-100 shadow-md hover:shadow-lg'"
+          class="inline-flex items-center justify-center gap-2 px-6 py-2.5 sm:py-3 rounded-full text-xs sm:text-[13px] font-semibold whitespace-nowrap focus:outline-none focus:ring-4 focus:ring-white/40 transition-all duration-200 cursor-pointer shadow-md hover:shadow-lg"
+          :class="buttonClass || 'text-slate-700 bg-white hover:bg-slate-100'"
           :aria-label="buttonLabel || defaultButtonLabel"
         >
           <span>{{ buttonLabel || defaultButtonLabel }}</span>

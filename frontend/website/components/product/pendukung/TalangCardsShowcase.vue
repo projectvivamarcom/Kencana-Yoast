@@ -78,31 +78,31 @@ const emit = defineEmits<{
     <div class="relative z-20 max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-12">
 
       <!-- 6 Cards Grid (Interactive to 3D Viewer) -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-4 lg:gap-5">
+      <div class="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4 lg:gap-5">
         <div
           v-for="card in talangCards"
           :key="card.id"
           @click="emit('select-component', card.id)"
-          class="relative bg-white rounded-2xl lg:rounded-[22px] p-4 sm:p-5 lg:p-5 border border-slate-200/70 shadow-[0_2px_12px_rgba(0,0,0,0.03)] hover:shadow-md hover:border-slate-300 transition-all flex flex-col justify-between cursor-pointer group"
+          class="relative bg-white rounded-xl sm:rounded-2xl lg:rounded-[22px] p-3 sm:p-5 lg:p-5 border border-slate-200/70 shadow-[0_2px_12px_rgba(0,0,0,0.03)] hover:shadow-md hover:border-slate-300 transition-all flex flex-col justify-between cursor-pointer group"
         >
           <!-- Product Cutout Image (Statik & Bersih) -->
-          <div class="w-full h-32 sm:h-36 lg:h-40 flex items-center justify-center p-2 overflow-hidden bg-slate-50/50 rounded-xl mb-3 border border-slate-100/70 group-hover:bg-slate-100/60 transition-colors">
+          <div class="w-full h-24 sm:h-36 lg:h-40 flex items-center justify-center p-1.5 sm:p-2 overflow-hidden bg-slate-50/50 rounded-lg sm:rounded-xl mb-2 sm:mb-3 border border-slate-100/70 group-hover:bg-slate-100/60 transition-colors">
             <img
               :src="card.image"
               :alt="card.name"
-              class="max-h-24 sm:max-h-28 lg:max-h-32 max-w-[85%] object-contain drop-shadow-[0_4px_12px_rgba(0,0,0,0.06)] group-hover:scale-105 transition-transform duration-300"
+              class="max-h-20 sm:max-h-28 lg:max-h-32 max-w-[85%] object-contain drop-shadow-[0_4px_12px_rgba(0,0,0,0.06)] group-hover:scale-105 transition-transform duration-300"
               :style="card.imageStyle || ''"
               loading="lazy"
             />
           </div>
 
           <!-- Typography: Judul & Deskripsi Saja -->
-          <div class="space-y-1.5 text-left flex-1 flex flex-col justify-between">
+          <div class="space-y-1 text-left flex-1 flex flex-col justify-between">
             <div>
-              <h3 class="text-base sm:text-lg font-bold text-slate-800 group-hover:text-[#C90000] transition-colors tracking-tight mb-1">
+              <h3 class="text-xs sm:text-base lg:text-lg font-bold text-slate-800 group-hover:text-[#C90000] transition-colors tracking-tight mb-0.5 sm:mb-1 line-clamp-2">
                 {{ isEn ? card.nameEn : card.name }}
               </h3>
-              <p class="text-xs text-[#718096] font-normal leading-relaxed line-clamp-2 sm:line-clamp-3">
+              <p class="text-[11px] sm:text-xs text-[#718096] font-normal leading-relaxed line-clamp-2 sm:line-clamp-3">
                 {{ isEn ? card.descriptionEn : card.description }}
               </p>
             </div>

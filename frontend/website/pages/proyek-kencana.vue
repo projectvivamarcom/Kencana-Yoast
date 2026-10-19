@@ -33,87 +33,87 @@ interface Project {
 const projects: Project[] = [
   {
     id: 1,
-    name: 'Sekolah',
-    nameEn: 'School',
+    name: 'Perumahan Grand City Balikpapan',
+    nameEn: 'Grand City Balikpapan Housing',
+    category: 'Residensial',
+    image: '/images/proyek/DJI_0680.JPG.webp'
+  },
+  {
+    id: 2,
+    name: 'Sekolah Citra Berkat Citraland',
+    nameEn: 'Citra Berkat School Citraland',
     category: 'Institusi',
     image: '/images/proyek/Sekolah-Citra-Berkat-Citraland.png'
   },
   {
-    id: 2,
-    name: 'Stadion',
-    nameEn: 'Stadium',
+    id: 3,
+    name: 'Stadion Segiri Samarinda',
+    nameEn: 'Segiri Stadium Samarinda',
     category: 'Proyek Komersial',
     image: '/images/proyek/Stadion-Segiri-Samarinda-1.png'
   },
   {
-    id: 3,
-    name: 'Ballroom Hotel',
-    nameEn: 'Hotel Ballroom',
+    id: 4,
+    name: 'Ballroom Hotel Grand Whiz Trawas',
+    nameEn: 'Grand Whiz Hotel Ballroom Trawas',
     category: 'Proyek Komersial',
     image: '/images/proyek/Ballroom-Hotel-Grand-Whiz-Trawas-1.png'
   },
   {
-    id: 4,
-    name: 'Pos Paspampres',
-    nameEn: 'Presidential Security Post',
+    id: 5,
+    name: 'Pos Paspampres Hambalang',
+    nameEn: 'Paspampres Post Hambalang',
     category: 'Proyek Komersial',
     image: '/images/proyek/Pos-Paspampres-Hambalang-1.png'
   },
   {
-    id: 5,
-    name: 'Pergudangan',
-    nameEn: 'Warehousing',
+    id: 6,
+    name: 'Pergudangan Purwokerto',
+    nameEn: 'Purwokerto Warehousing',
     category: 'Industri',
     image: '/images/proyek/Pergudangan-Purwokerto-1.png'
   },
   {
-    id: 6,
-    name: 'Hangar Bandara',
-    nameEn: 'Airport Hangar',
+    id: 7,
+    name: 'Hangar Bandara Doho Kediri',
+    nameEn: 'Doho Airport Hangar Kediri',
     category: 'Industri',
     image: '/images/proyek/Hangar-Bandara-Doho-Kediri-1-1.png'
   },
   {
-    id: 7,
-    name: 'Pabrik Makanan',
-    nameEn: 'Food Factory',
+    id: 8,
+    name: 'Pabrik Garuda Food Bandung',
+    nameEn: 'Garuda Food Factory Bandung',
     category: 'Industri',
     image: '/images/proyek/Pabrik-Garuda-Food-Bandung-1.png'
   },
   {
-    id: 8,
-    name: 'GM Alat Berat / Traktor',
-    nameEn: 'Heavy Equipment Facility',
+    id: 9,
+    name: 'GM Traktor Balikpapan',
+    nameEn: 'GM Tractor Balikpapan',
     category: 'Industri',
     image: '/images/proyek/GM-Traktor-Balikpapan-1.png'
   },
   {
-    id: 9,
-    name: 'Pergudangan Pabrik',
-    nameEn: 'Factory Warehousing',
+    id: 10,
+    name: 'Pergudangan Manyar Win Gresik',
+    nameEn: 'Manyar Win Warehousing Gresik',
     category: 'Industri',
     image: '/images/proyek/Pergudangan-Manyar-Win-Gresik-1.png'
   },
   {
-    id: 10,
-    name: 'Pabrik Kue',
-    nameEn: 'Bakery Factory',
+    id: 11,
+    name: 'Pabrik Bakpia Kukus Semarang',
+    nameEn: 'Bakpia Kukus Factory Semarang',
     category: 'Industri',
     image: '/images/proyek/Pabrik-Bakpia-Kukus-Semarang-1.png'
   },
   {
-    id: 11,
-    name: 'Kandang Ayam',
-    nameEn: 'Poultry Farm Building',
+    id: 12,
+    name: 'Kandang Ayam Sukabumi',
+    nameEn: 'Sukabumi Poultry Farm',
     category: 'Industri',
     image: '/images/proyek/Kandang-Ayam-Sukabumi-1.png'
-  },
-  {
-    id: 12,
-    name: 'Perumahan',
-    nameEn: 'Residential Housing',
-    category: 'Residensial',
-    image: '/images/proyek/DJI_0680.JPG.webp'
   }
 ]
 
@@ -404,10 +404,10 @@ onUnmounted(() => {
         </button>
       </div>
 
-      <!-- Project Cards Grid (3 Columns on Desktop, like live site) -->
+      <!-- Project Cards Grid (2 Columns on Mobile/Tablet, 3 Columns on Desktop) -->
       <div
         v-if="displayedProjects.length > 0"
-        class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7"
+        class="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-6 lg:gap-7"
       >
         <div
           v-for="item in displayedProjects"
@@ -426,15 +426,15 @@ onUnmounted(() => {
 
             <!-- Hover White Mask & Zoom Icon -->
             <div class="absolute inset-0 bg-white/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-              <div class="w-10 h-10 rounded-full bg-[#D90000] text-white flex items-center justify-center shadow-lg transform translate-y-2 group-hover:translate-y-0 transition-transform duration-300">
-                <Search class="w-5 h-5" />
+              <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-[#D90000] text-white flex items-center justify-center shadow-lg transform translate-y-2 group-hover:translate-y-0 transition-transform duration-300">
+                <Search class="w-4 h-4 sm:w-5 sm:h-5" />
               </div>
             </div>
           </div>
 
-          <!-- Bottom Red Caption Bar (100% Matches Elementor .premium-gallery-caption) -->
-          <div class="bg-[#D90000] text-center py-2.5 px-4 shadow-[0_0_10px_0_rgba(0,0,0,0.5)]">
-            <span class="text-white text-xs font-bold uppercase tracking-wider block truncate">
+          <!-- Bottom Red Caption Bar (Matches Elementor .premium-gallery-caption) -->
+          <div class="bg-[#D90000] text-center py-2.5 sm:py-3 px-2 sm:px-4 shadow-[0_0_10px_0_rgba(0,0,0,0.5)] flex items-center justify-center min-h-[44px] sm:min-h-[48px]">
+            <span class="text-white text-xs sm:text-sm font-semibold tracking-normal block truncate" :title="locale === 'en' ? item.nameEn : item.name">
               {{ locale === 'en' ? item.nameEn : item.name }}
             </span>
           </div>

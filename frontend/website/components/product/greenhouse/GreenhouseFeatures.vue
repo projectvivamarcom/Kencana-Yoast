@@ -20,30 +20,30 @@ defineProps<{
         </h2>
       </div>
 
-      <!-- Features Grid: Responsive Layout matching standard product template -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-y-8 sm:gap-y-10 gap-x-6 lg:gap-x-8">
+      <!-- Features Grid: Responsive Layout matching standard product template (2 Columns on Mobile) -->
+      <div class="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-5 gap-y-6 sm:gap-y-10 gap-x-4 sm:gap-x-6 lg:gap-x-8">
         <div
           v-for="(item, idx) in features"
           :key="item.id"
           class="flex flex-col items-start space-y-2 group"
         >
           <!-- Feature Icon: Clean line art from assets/img/icon, proportional & undistorted -->
-          <div class="w-12 h-12 flex items-center justify-start mb-1 shrink-0">
+          <div class="w-10 sm:w-12 h-10 sm:h-12 flex items-center justify-start mb-1 shrink-0">
             <img
               :src="getFeatureIconUrl(item, idx)"
               :alt="item.title"
-              class="w-9 h-9 max-w-9 max-h-9 object-contain group-hover:scale-105 transition-transform duration-200"
+              class="w-8 h-8 sm:w-9 sm:h-9 max-w-9 max-h-9 object-contain group-hover:scale-105 transition-transform duration-200"
               loading="lazy"
             />
           </div>
 
           <!-- Feature Title -->
-          <h3 class="text-sm sm:text-base font-bold text-slate-900 leading-snug">
+          <h3 class="text-xs sm:text-base font-semibold text-slate-900 leading-snug">
             {{ item.title }}
           </h3>
 
           <!-- Feature Description -->
-          <p v-if="item.description" class="text-xs text-slate-500 leading-relaxed">
+          <p v-if="item.description" class="text-[11px] sm:text-xs text-slate-500 leading-relaxed">
             {{ item.description }}
           </p>
         </div>

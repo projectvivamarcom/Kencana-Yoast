@@ -108,23 +108,23 @@
   <div class="font-sans bg-white overflow-x-hidden w-full">
 
     <!-- ========== 1. HERO SECTION ========== -->
-    <section class="relative w-full h-[100dvh] min-h-[580px] bg-neutral-900 overflow-hidden group/hero animate-hero-down flex flex-col justify-center">
+    <section class="relative w-full h-[300px] xs:h-[340px] sm:h-[420px] md:h-[100dvh] md:min-h-[580px] bg-neutral-900 overflow-hidden group/hero animate-hero-down flex flex-col justify-center">
       <!-- Hero Background Image -->
       <img
         src="/assets/img/Group-48096996.png"
         alt="Profil Perusahaan PT Kencana Maju Bersama"
-        class="absolute inset-0 w-full h-full object-cover object-center pointer-events-none select-none transition-transform duration-700 ease-out"
+        class="absolute inset-0 w-full h-full object-cover object-[center_15%] sm:object-[center_20%] md:object-center pointer-events-none select-none transition-transform duration-700 ease-out"
         loading="eager"
       />
       <div class="absolute inset-0 bg-[#00000066]" aria-hidden="true"></div>
 
       <!-- Hero Content Overlay -->
-      <div class="relative z-10 w-full max-w-[1340px] mx-auto px-5 sm:px-8 md:px-10 lg:px-16 pt-20 sm:pt-24 pb-16 animate-hero-content-down">
+      <div class="relative z-10 w-full max-w-[1340px] mx-auto px-5 sm:px-8 md:px-10 lg:px-16 pt-20 sm:pt-24 pb-4 sm:pb-16 animate-hero-content-down">
         <div class="max-w-full sm:max-w-md md:max-w-xl text-white">
-          <h1 class="hero-anim hero-anim-1 text-4xl xs:text-5xl sm:text-6xl lg:text-[64px] font-normal text-white leading-[1.25] tracking-normal mb-5 drop-shadow-sm">
+          <h1 class="hero-anim hero-anim-1 text-2xl xs:text-3xl sm:text-5xl lg:text-[64px] font-normal text-white leading-[1.2] sm:leading-[1.25] tracking-normal mb-2 sm:mb-5 drop-shadow-sm">
             Profil<br />Perusahaan
           </h1>
-          <p class="hero-anim hero-anim-2 text-xs xs:text-sm sm:text-base font-bold text-white uppercase tracking-[0.2em] sm:tracking-[0.25em] drop-shadow">
+          <p class="hero-anim hero-anim-2 text-[10px] xs:text-xs sm:text-base font-bold text-white uppercase tracking-[0.18em] sm:tracking-[0.25em] drop-shadow">
             PT <strong class="font-bold">KENCANA</strong> MAJU BERSAMA
           </p>
         </div>
@@ -132,7 +132,7 @@
 
       <!-- Animated Wave Fan Blade SVG -->
       <svg
-        class="absolute bottom-[-1px] left-0 w-full h-[60px] sm:h-[80px] lg:h-[110px] z-20 pointer-events-none"
+        class="absolute bottom-[-1px] left-0 w-full h-[28px] xs:h-[36px] sm:h-[80px] lg:h-[110px] z-20 pointer-events-none"
         viewBox="0 0 1440 150"
         preserveAspectRatio="none"
         aria-hidden="true"
@@ -317,73 +317,73 @@
           </h2>
         </div>
 
-        <!-- Daftar nilai: list di mobile, 5 kolom di desktop -->
-        <ul class="grid grid-cols-1 lg:grid-cols-5">
+        <!-- Daftar nilai: 2 kolom di mobile, 5 kolom di desktop -->
+        <ul class="grid grid-cols-2 lg:grid-cols-5 gap-x-4 xs:gap-x-6 gap-y-4 sm:gap-y-6 lg:gap-0">
           <!-- 1. Integritas -->
-          <li class="group relative flex items-center lg:flex-col lg:justify-center gap-4 lg:gap-6 px-2 lg:px-6 py-5 lg:py-14 transition-colors duration-300 hover:bg-black/[0.04]">
+          <li class="group relative flex items-center lg:flex-col lg:justify-center gap-2.5 xs:gap-3 lg:gap-6 px-1 xs:px-2 lg:px-6 py-2.5 sm:py-3 lg:py-14 transition-colors duration-300 hover:bg-black/[0.04]">
             <img
               src="/assets/img/nilai1.png"
               alt="INTEGRITAS"
-              class="w-14 h-14 lg:w-24 lg:h-24 object-contain shrink-0 transition-transform duration-300 group-hover:scale-105"
+              class="w-11 h-11 xs:w-12 xs:h-12 sm:w-14 sm:h-14 lg:w-24 lg:h-24 object-contain shrink-0 transition-transform duration-300 group-hover:scale-105"
               loading="lazy"
             />
-            <h3 class="text-sm lg:text-[15px] font-bold text-black uppercase tracking-[0.18em] lg:text-center">
+            <h3 class="text-xs xs:text-sm lg:text-[15px] font-bold text-black uppercase tracking-wider lg:tracking-[0.18em] lg:text-center">
               INTEGRITAS
             </h3>
             <span class="hidden lg:block absolute bottom-0 left-0 h-[3px] w-0 bg-[#363636] transition-all duration-500 group-hover:w-full"></span>
           </li>
 
           <!-- 2. Kualitas -->
-          <li class="group relative flex items-center lg:flex-col lg:justify-center gap-4 lg:gap-6 px-2 lg:px-6 py-5 lg:py-14 transition-colors duration-300 hover:bg-black/[0.04]">
+          <li class="group relative flex items-center lg:flex-col lg:justify-center gap-2.5 xs:gap-3 lg:gap-6 px-1 xs:px-2 lg:px-6 py-2.5 sm:py-3 lg:py-14 transition-colors duration-300 hover:bg-black/[0.04]">
             <img
               src="/assets/img/nilai2.png"
               alt="KUALITAS"
-              class="w-14 h-14 lg:w-24 lg:h-24 object-contain shrink-0 transition-transform duration-300 group-hover:scale-105"
+              class="w-11 h-11 xs:w-12 xs:h-12 sm:w-14 sm:h-14 lg:w-24 lg:h-24 object-contain shrink-0 transition-transform duration-300 group-hover:scale-105"
               loading="lazy"
             />
-            <h3 class="text-sm lg:text-[15px] font-bold text-black uppercase tracking-[0.18em] lg:text-center">
+            <h3 class="text-xs xs:text-sm lg:text-[15px] font-bold text-black uppercase tracking-wider lg:tracking-[0.18em] lg:text-center">
               KUALITAS
             </h3>
             <span class="hidden lg:block absolute bottom-0 left-0 h-[3px] w-0 bg-[#363636] transition-all duration-500 group-hover:w-full"></span>
           </li>
 
           <!-- 3. Harmoni -->
-          <li class="group relative flex items-center lg:flex-col lg:justify-center gap-4 lg:gap-6 px-2 lg:px-6 py-5 lg:py-14 transition-colors duration-300 hover:bg-black/[0.04]">
+          <li class="group relative flex items-center lg:flex-col lg:justify-center gap-2.5 xs:gap-3 lg:gap-6 px-1 xs:px-2 lg:px-6 py-2.5 sm:py-3 lg:py-14 transition-colors duration-300 hover:bg-black/[0.04]">
             <img
               src="/assets/img/nilai3.png"
               alt="HARMONI"
-              class="w-14 h-14 lg:w-24 lg:h-24 object-contain shrink-0 transition-transform duration-300 group-hover:scale-105"
+              class="w-11 h-11 xs:w-12 xs:h-12 sm:w-14 sm:h-14 lg:w-24 lg:h-24 object-contain shrink-0 transition-transform duration-300 group-hover:scale-105"
               loading="lazy"
             />
-            <h3 class="text-sm lg:text-[15px] font-bold text-black uppercase tracking-[0.18em] lg:text-center">
+            <h3 class="text-xs xs:text-sm lg:text-[15px] font-bold text-black uppercase tracking-wider lg:tracking-[0.18em] lg:text-center">
               HARMONI
             </h3>
             <span class="hidden lg:block absolute bottom-0 left-0 h-[3px] w-0 bg-[#363636] transition-all duration-500 group-hover:w-full"></span>
           </li>
 
           <!-- 4. Dinamis -->
-          <li class="group relative flex items-center lg:flex-col lg:justify-center gap-4 lg:gap-6 px-2 lg:px-6 py-5 lg:py-14 transition-colors duration-300 hover:bg-black/[0.04]">
+          <li class="group relative flex items-center lg:flex-col lg:justify-center gap-2.5 xs:gap-3 lg:gap-6 px-1 xs:px-2 lg:px-6 py-2.5 sm:py-3 lg:py-14 transition-colors duration-300 hover:bg-black/[0.04]">
             <img
               src="/assets/img/nilai4.png"
               alt="DINAMIS"
-              class="w-14 h-14 lg:w-24 lg:h-24 object-contain shrink-0 transition-transform duration-300 group-hover:scale-105"
+              class="w-11 h-11 xs:w-12 xs:h-12 sm:w-14 sm:h-14 lg:w-24 lg:h-24 object-contain shrink-0 transition-transform duration-300 group-hover:scale-105"
               loading="lazy"
             />
-            <h3 class="text-sm lg:text-[15px] font-bold text-black uppercase tracking-[0.18em] lg:text-center">
+            <h3 class="text-xs xs:text-sm lg:text-[15px] font-bold text-black uppercase tracking-wider lg:tracking-[0.18em] lg:text-center">
               DINAMIS
             </h3>
             <span class="hidden lg:block absolute bottom-0 left-0 h-[3px] w-0 bg-[#363636] transition-all duration-500 group-hover:w-full"></span>
           </li>
 
           <!-- 5. Inovatif -->
-          <li class="group relative flex items-center lg:flex-col lg:justify-center gap-4 lg:gap-6 px-2 lg:px-6 py-5 lg:py-14 transition-colors duration-300 hover:bg-black/[0.04]">
+          <li class="group relative flex items-center lg:flex-col lg:justify-center gap-2.5 xs:gap-3 lg:gap-6 px-1 xs:px-2 lg:px-6 py-2.5 sm:py-3 lg:py-14 transition-colors duration-300 hover:bg-black/[0.04]">
             <img
               src="/assets/img/nilai5.png"
               alt="INOVATIF"
-              class="w-14 h-14 lg:w-24 lg:h-24 object-contain shrink-0 transition-transform duration-300 group-hover:scale-105"
+              class="w-11 h-11 xs:w-12 xs:h-12 sm:w-14 sm:h-14 lg:w-24 lg:h-24 object-contain shrink-0 transition-transform duration-300 group-hover:scale-105"
               loading="lazy"
             />
-            <h3 class="text-sm lg:text-[15px] font-bold text-black uppercase tracking-[0.18em] lg:text-center">
+            <h3 class="text-xs xs:text-sm lg:text-[15px] font-bold text-black uppercase tracking-wider lg:tracking-[0.18em] lg:text-center">
               INOVATIF
             </h3>
             <span class="hidden lg:block absolute bottom-0 left-0 h-[3px] w-0 bg-[#363636] transition-all duration-500 group-hover:w-full"></span>

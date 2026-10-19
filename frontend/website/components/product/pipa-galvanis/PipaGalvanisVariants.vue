@@ -175,13 +175,15 @@ const selectVariant = (v: PipaVariant) => {
 
             <!-- Call to Action -->
             <div class="flex flex-wrap items-center gap-3">
-              <NuxtLink
-                to="/contact"
+              <a
+                href="https://wa.me/6281131158000"
+                target="_blank"
+                rel="noopener noreferrer"
                 class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#E31E24] hover:bg-red-700 text-white text-xs sm:text-sm font-bold transition-all shadow-md shadow-red-600/20 hover:scale-105"
               >
                 <span>Minta Penawaran Ukuran Ini</span>
                 <ArrowRight class="w-4 h-4" />
-              </NuxtLink>
+              </a>
               <a
                 href="#spesifikasi"
                 class="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-white hover:bg-slate-50 text-slate-700 text-xs sm:text-sm font-semibold border border-slate-200 transition-colors"

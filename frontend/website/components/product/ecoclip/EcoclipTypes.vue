@@ -72,12 +72,14 @@ defineProps<{
               <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
               <span>Presisi Teruji Boltless</span>
             </div>
-            <NuxtLink
-              to="/contact"
+            <a
+              href="https://wa.me/6281131158000"
+              target="_blank"
+              rel="noopener noreferrer"
               class="text-xs font-bold text-[#E31E24] hover:text-red-700 transition-colors"
             >
               Konsultasi Proyek &raquo;
-            </NuxtLink>
+            </a>
           </div>
         </div>
       </div>

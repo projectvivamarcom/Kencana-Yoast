@@ -22,22 +22,22 @@ defineProps<{
         </h2>
       </div>
 
-      <!-- Accessories Grid -->
+      <!-- Accessories Grid (2 Columns on Mobile) -->
       <div
-        class="grid gap-6 lg:gap-8 items-start"
+        class="grid gap-3 sm:gap-6 lg:gap-8 items-start"
         :class="accessories.length === 2
-          ? 'grid-cols-1 md:grid-cols-2 max-w-4xl mx-auto'
+          ? 'grid-cols-2 max-w-4xl mx-auto'
           : accessories.length === 1
             ? 'grid-cols-1 max-w-md mx-auto'
-            : 'grid-cols-1 md:grid-cols-3'"
+            : 'grid-cols-2 md:grid-cols-3'"
       >
         <div
           v-for="item in accessories"
           :key="item.id"
-          class="bg-white rounded-2xl border border-slate-200/90 overflow-hidden shadow-2xs hover:shadow-md transition-all flex flex-col group"
+          class="bg-white rounded-xl sm:rounded-2xl border border-slate-200/90 overflow-hidden shadow-2xs hover:shadow-md transition-all flex flex-col group"
         >
           <!-- Product Photo -->
-          <div class="w-full h-40 sm:h-44 bg-slate-50/60 flex items-center justify-center border-b border-slate-100 p-4">
+          <div class="w-full h-28 sm:h-44 bg-slate-50/60 flex items-center justify-center border-b border-slate-100 p-2.5 sm:p-4">
             <img
               :src="item.image"
               :alt="item.name"
@@ -47,14 +47,14 @@ defineProps<{
           </div>
 
           <!-- Content: nama + spesifikasi menempel (tanpa celah kosong di tengah) -->
-          <div class="p-5 sm:p-6 flex flex-col gap-3">
-            <h3 class="text-base sm:text-lg font-bold text-slate-900 tracking-tight leading-snug">
+          <div class="p-3 sm:p-6 flex flex-col gap-2 sm:gap-3">
+            <h3 class="text-xs sm:text-lg font-bold text-slate-900 tracking-tight leading-snug">
               {{ item.name }}
             </h3>
 
-            <div class="pt-3 border-t border-slate-100">
-              <span class="text-xs font-semibold text-slate-700 block mb-1.5">{{ t('product_page.specs') }}:</span>
-              <p class="text-xs sm:text-[13px] font-medium text-slate-600 leading-relaxed bg-slate-50 px-3 py-2 rounded-lg border border-slate-200/60">
+            <div class="pt-2 sm:pt-3 border-t border-slate-100">
+              <span class="text-[10px] sm:text-xs font-semibold text-slate-700 block mb-1 sm:mb-1.5">{{ t('product_page.specs') }}:</span>
+              <p class="text-[11px] sm:text-[13px] font-medium text-slate-600 leading-relaxed bg-slate-50 px-2 py-1.5 sm:px-3 sm:py-2 rounded-lg border border-slate-200/60">
                 {{ item.specs }}
               </p>
             </div>

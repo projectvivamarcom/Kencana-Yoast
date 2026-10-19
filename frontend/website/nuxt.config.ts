@@ -28,7 +28,8 @@ export default defineNuxtConfig({
     '/proyek': { redirect: { to: '/proyek-kencana', statusCode: 301 } },
     '/reset-password': { redirect: { to: '/password-reset', statusCode: 301 } },
     '/products': { redirect: { to: '/produk', statusCode: 301 } },
-    '/products/**': { redirect: { to: '/produk/**', statusCode: 301 } }
+    '/products/**': { redirect: { to: '/produk/**', statusCode: 301 } },
+    '/contact': { redirect: { to: '/', statusCode: 301 } }
   },
 
   runtimeConfig: {

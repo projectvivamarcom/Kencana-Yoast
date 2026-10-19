@@ -384,7 +384,7 @@ const resetCamera = () => {
                 loading="lazy"
               />
             </div>
-            <span class="text-xs sm:text-sm font-bold text-slate-900">
+            <span class="text-xs sm:text-sm font-semibold text-slate-900">
               {{ isEn ? 'Rust Resistant' : 'Tidak Mudah Berkarat' }}
             </span>
             <span class="text-[11px] text-slate-500 mt-0.5">
@@ -401,7 +401,7 @@ const resetCamera = () => {
                 loading="lazy"
               />
             </div>
-            <span class="text-xs sm:text-sm font-bold text-slate-900">
+            <span class="text-xs sm:text-sm font-semibold text-slate-900">
               {{ isEn ? 'Termite Resistant' : 'Anti Rayap' }}
             </span>
             <span class="text-[11px] text-slate-500 mt-0.5">
@@ -418,7 +418,7 @@ const resetCamera = () => {
                 loading="lazy"
               />
             </div>
-            <span class="text-xs sm:text-sm font-bold text-slate-900">
+            <span class="text-xs sm:text-sm font-semibold text-slate-900">
               {{ isEn ? 'Lightweight Yet Strong' : 'Ringan Namun Kuat' }}
             </span>
             <span class="text-[11px] text-slate-500 mt-0.5">
@@ -435,7 +435,7 @@ const resetCamera = () => {
                 loading="lazy"
               />
             </div>
-            <span class="text-xs sm:text-sm font-bold text-slate-900">
+            <span class="text-xs sm:text-sm font-semibold text-slate-900">
               {{ isEn ? 'Easy Installation' : 'Pemasangan Mudah' }}
             </span>
             <span class="text-[11px] text-slate-500 mt-0.5">

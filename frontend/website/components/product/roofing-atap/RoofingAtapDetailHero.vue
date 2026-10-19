@@ -97,13 +97,15 @@ const isTechnicalModalOpen = ref(false)
 
           <!-- CTA Buttons -->
           <div class="flex flex-wrap items-center gap-3.5">
-            <NuxtLink
-              to="/contact"
+            <a
+              href="https://wa.me/6281131158000"
+              target="_blank"
+              rel="noopener noreferrer"
               class="btn-figma btn-figma-red group"
             >
               <span>{{ t('product_page.consult_quotation') }}</span>
               <ArrowRight class="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
-            </NuxtLink>
+            </a>
             <a
               href="#spesifikasi"
               class="btn-figma btn-figma-white"
@@ -188,12 +190,14 @@ const isTechnicalModalOpen = ref(false)
 
         <div class="p-4 bg-white border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-600">
           <span>{{ locale === 'en' ? 'Custom lengths (cut-to-length) available according to your project construction span.' : 'Tersedia panjang custom (cut-to-length) sesuai ukuran bentang konstruksi proyek Anda.' }}</span>
-          <NuxtLink
-            to="/contact"
+          <a
+            href="https://wa.me/6281131158000"
+            target="_blank"
+            rel="noopener noreferrer"
             class="px-5 py-2 rounded-xl bg-[#E31E24] hover:bg-red-700 text-white font-bold transition-colors"
           >
             {{ locale === 'en' ? 'Request Project Quote' : 'Minta Penawaran Proyek' }}
-          </NuxtLink>
+          </a>
         </div>
       </div>
     </div>

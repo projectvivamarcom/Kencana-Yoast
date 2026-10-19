@@ -190,7 +190,7 @@ const testimonial = computed(() => {
             <div class="space-y-2 sm:space-y-2.5 max-w-lg text-left w-full">
               <h2
                 class="text-xl sm:text-2xl lg:text-[32px]
-                font-extrabold text-white tracking-tight leading-tight"
+                font-normal text-white tracking-tight leading-tight"
               >
                 {{ t('home.showcase_roll_on_site') }}
               </h2>
@@ -239,14 +239,14 @@ const testimonial = computed(() => {
     </section>
 
     <!-- 2. "Penghargaan produk KENCANA" (5 Trophies Grid Display) -->
-    <section class="pt-10 sm:pt-12 lg:pt-14 pb-10 sm:pb-12 lg:pb-14 bg-white border-b border-slate-100">
+    <section class="py-6 sm:py-8 lg:py-8 bg-white border-b border-slate-100">
       <div class="max-w-[1300px] mx-auto px-6 sm:px-10 lg:px-16">
         <!-- Title: "Penghargaan produk" + Logo KENCANA (gambar) -->
-        <div class="mb-6 sm:mb-7 lg:mb-8">
-          <h3 class="text-xl font-bold leading-tight text-red-600 sm:text-2xl">
+        <div class="mb-3 sm:mb-4 lg:mb-4">
+          <h3 class="text-xl font-normal leading-tight text-red-600 sm:text-2xl">
             {{ t('home.showcase_awards') }}
           </h3>
-          <div class="mt-2 w-[190px] sm:w-[220px] lg:w-[250px] -ml-[7px] sm:-ml-[8px] lg:-ml-[9px]">
+          <div class="mt-1 sm:mt-1.5 w-[190px] sm:w-[220px] lg:w-[250px] -ml-[7px] sm:-ml-[8px] lg:-ml-[9px]">
             <img
               src="/assets/img/logokmb.png"
               alt="KENCANA"
@@ -256,14 +256,14 @@ const testimonial = computed(() => {
         </div>
 
         <!-- 5 Trophies Grid (Static caption text + hover animation on trophy, no modal) -->
-        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 sm:gap-6 lg:gap-6 items-start">
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4 lg:gap-5 items-start">
           <div
             v-for="trophy in trophies"
             :key="trophy.id"
             class="relative flex flex-col items-center text-center group"
           >
             <!-- Trophy Image Container with Hover Float - aligned to bottom so bases match -->
-            <div class="relative w-full h-44 sm:h-52 lg:h-60 flex items-end justify-center p-2 sm:p-3 transition-all duration-300 group-hover:-translate-y-2">
+            <div class="relative w-full h-36 sm:h-40 lg:h-44 flex items-end justify-center p-1 sm:p-2 transition-all duration-300 group-hover:-translate-y-2">
               <img
                 :src="trophy.image"
                 :alt="trophy.title"
@@ -273,11 +273,11 @@ const testimonial = computed(() => {
             </div>
 
             <!-- Static Caption Text -->
-            <div class="mt-3 px-1 flex flex-col items-center text-center w-full">
-              <p class="m-0 text-xs sm:text-[13px] lg:text-sm font-bold text-gray-700 leading-snug transition-colors duration-300 group-hover:text-red-600 text-center w-full">
+            <div class="mt-2 px-1 flex flex-col items-center text-center w-full">
+              <p class="m-0 text-xs sm:text-[13px] lg:text-sm font-normal text-gray-700 leading-snug transition-colors duration-300 group-hover:text-red-600 text-center w-full">
                 {{ trophy.title }}
               </p>
-              <p v-if="trophy.subtitle" class="mt-1 sm:mt-1.5 m-0 text-xs sm:text-[13px] lg:text-sm font-medium text-gray-500 leading-snug transition-colors duration-300 group-hover:text-red-600 text-center w-full">
+              <p v-if="trophy.subtitle" class="mt-0.5 m-0 text-xs sm:text-[13px] lg:text-sm font-normal text-gray-700 leading-snug transition-colors duration-300 group-hover:text-red-600 text-center w-full">
                 {{ trophy.subtitle }}
               </p>
             </div>

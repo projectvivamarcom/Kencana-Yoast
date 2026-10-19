@@ -137,12 +137,6 @@ useHead({
       />
       </div>
 
-      <!-- Tipe: KR-3 (760) in Pure HTML Cards -->
-      <RoofingTypes
-        :product-title="productData.title"
-        :types="typesList"
-      />
-
       <!-- Aksesoris & Penunjang: Pure HTML Cards with Clean Cropped Photos (Replacing image text) -->
       <RoofingAccessories
         :accessories="accessories"

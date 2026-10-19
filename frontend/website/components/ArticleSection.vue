@@ -40,7 +40,7 @@ const cards = [
       <!-- Section Heading -->
       <div class="mb-7 sm:mb-9 lg:mb-10">
         <h2
-          class="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl lg:text-[34px]"
+          class="text-2xl font-normal tracking-tight text-slate-900 sm:text-3xl lg:text-[34px]"
         >
           {{ t('home.news_title') }}
         </h2>

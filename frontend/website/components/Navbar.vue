@@ -9,7 +9,6 @@ const navLinks = [
   { name: 'Beranda', path: '/' },
   { name: 'Produk SNI', path: '/produk' },
   { name: 'Artikel & Edukasi', path: '/berita' },
-  { name: 'Kontak', path: '/contact' },
 ]
 
 // Dropdown "Perusahaan"
@@ -114,12 +113,14 @@ const perusahaanSubmenu = [
 
       <!-- Action Button -->
       <div class="hidden sm:flex items-center space-x-3">
-        <NuxtLink 
-          to="/contact" 
+        <a 
+          href="https://wa.me/6281131158000" 
+          target="_blank" 
+          rel="noopener noreferrer"
           class="px-4 py-2 text-xs font-semibold text-white bg-blue-700 hover:bg-blue-800 rounded-lg shadow-sm hover:shadow transition-all"
         >
           Konsultasi Gratis
-        </NuxtLink>
+        </a>
       </div>
 
       <!-- Mobile Menu Button -->
@@ -183,13 +184,15 @@ const perusahaanSubmenu = [
       </NuxtLink>
 
       <div class="pt-4 border-t border-slate-100 flex flex-col space-y-2">
-        <NuxtLink 
-          to="/contact"
+        <a 
+          href="https://wa.me/6281131158000"
+          target="_blank"
+          rel="noopener noreferrer"
           @click="isMobileOpen = false"
           class="w-full text-center px-4 py-2.5 text-xs font-semibold text-white bg-blue-700 rounded-lg"
         >
           Hubungi Tim Sales
-        </NuxtLink>
+        </a>
       </div>
     </div>
   </header>

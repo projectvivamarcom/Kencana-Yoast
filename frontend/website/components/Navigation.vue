@@ -228,7 +228,6 @@ const overlayPaths = [
   '/cabang',
   '/karir', 
   '/careers', 
-  '/contact',
   '/produk-sub-page-dekoratif-louvre',
   '/products/dekoratif-louvre',
   '/detail-produk-dekoratif-louvre',
@@ -805,11 +804,8 @@ const searchResults = computed(() => {
       <NuxtLink to="/karir" @click="isMobileMenuOpen = false" class="block py-2.5 text-sm font-bold text-slate-900 border-b border-slate-50 min-h-[44px] flex items-center">
         {{ t('nav.careers') }}
       </NuxtLink>
-      <NuxtLink to="/distributor-kencana" @click="isMobileMenuOpen = false" class="block py-2.5 text-sm font-bold text-slate-900 border-b border-slate-50 min-h-[44px] flex items-center">
+      <NuxtLink to="/distributor-kencana" @click="isMobileMenuOpen = false" class="block py-2.5 text-sm font-bold text-slate-900 min-h-[44px] flex items-center">
         {{ t('nav.branches') }}
-      </NuxtLink>
-      <NuxtLink to="/contact" @click="isMobileMenuOpen = false" class="block py-2.5 text-sm font-bold text-slate-900 min-h-[44px] flex items-center">
-        {{ t('nav.contact') }}
       </NuxtLink>
 
     </div>
