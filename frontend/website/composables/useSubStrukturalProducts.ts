@@ -95,8 +95,8 @@ export const useSubStrukturalProducts = (categoryId?: string) => {
           }
         ],
         projectBanner: {
-          title: isEn ? 'Roof Truss Project References' : 'Referensi Proyek Rangka Atap',
-          tagline: isEn ? 'Truss Strength Across Hundreds of Thousands of Homes' : 'Kekuatan Kuda-Kuda di Ratusan Ribu Hunian',
+          title: isEn ? 'Project References' : 'Referensi Proyek',
+          tagline: isEn ? 'PORTFOLIO & ARCHITECTURAL INSPIRATION' : 'PORTOFOLIO & INSPIRASI ARSITEKTUR',
           description: isEn
             ? 'See implementations of KENCANA light steel roof trusses across national residential estates, schools, places of worship, and public facilities.'
             : 'Lihat implementasi struktur kuda-kuda baja ringan KENCANA pada kawasan perumahan nasional, sekolah, rumah ibadah, dan fasilitas umum di seluruh Nusantara.',
@@ -195,8 +195,8 @@ export const useSubStrukturalProducts = (categoryId?: string) => {
           }
         ],
         projectBanner: {
-          title: isEn ? 'Heavy Steel Structure Project References' : 'Referensi Proyek Struktur Baja Berat',
-          tagline: isEn ? 'Industrial & Commercial Construction Strength' : 'Kekuatan Konstruksi Industri & Komersial',
+          title: isEn ? 'Project References' : 'Referensi Proyek',
+          tagline: isEn ? 'PORTFOLIO & ARCHITECTURAL INSPIRATION' : 'PORTOFOLIO & INSPIRASI ARSITEKTUR',
           description: isEn
             ? 'Portfolio of KENCANA heavy steel structures across logistics warehouses, manufacturing plants, and commercial facilities in Indonesia.'
             : 'Portofolio pemasangan konstruksi baja berat KENCANA pada gedung pergudangan logistik, pabrik manufaktur, dan sarana komersial di seluruh Indonesia.',
@@ -265,8 +265,8 @@ export const useSubStrukturalProducts = (categoryId?: string) => {
           }
         ],
         projectBanner: {
-          title: isEn ? 'Room Partition Project References' : 'Referensi Proyek Partisi Ruangan',
-          tagline: isEn ? 'Modern & Flexible Interior Wall Solutions' : 'Solusi Dinding Interior Modern & Fleksibel',
+          title: isEn ? 'Project References' : 'Referensi Proyek',
+          tagline: isEn ? 'PORTFOLIO & ARCHITECTURAL INSPIRATION' : 'PORTOFOLIO & INSPIRASI ARSITEKTUR',
           description: isEn
             ? 'Implementation of KENCANA partition framing in multinational office buildings, hospitals, hotels, and apartments.'
             : 'Implementasi sistem rangka partisi KENCANA pada gedung perkantoran multinasional, rumah sakit, perhotelan, dan apartemen bertingkat.',
@@ -377,8 +377,8 @@ export const useSubStrukturalProducts = (categoryId?: string) => {
           }
         ],
         projectBanner: {
-          title: isEn ? 'Ceiling Framing Project References' : 'Referensi Proyek Rangka Plafon',
-          tagline: isEn ? 'Interior Precision Across Thousands of Indonesian Projects' : 'Kerapian Interior di Ribuan Proyek Indonesia',
+          title: isEn ? 'Project References' : 'Referensi Proyek',
+          tagline: isEn ? 'PORTFOLIO & ARCHITECTURAL INSPIRATION' : 'PORTOFOLIO & INSPIRASI ARSITEKTUR',
           description: isEn
             ? 'Applications of KENCANA ceiling hollow and furring systems in hotel ballrooms, shopping centers, hospitals, and modern residences.'
             : 'Ragam aplikasi hollow plafon dan furing system KENCANA pada ballroom hotel, pusat perbelanjaan, rumah sakit, dan perumahan modern.',
@@ -525,8 +525,8 @@ export const useSubStrukturalProducts = (categoryId?: string) => {
           }
         ],
         projectBanner: {
-          title: isEn ? 'Structural Decking Project References' : 'Referensi Proyek Struktural Decking',
-          tagline: isEn ? 'Slab Casting Efficiency Without Timber Formwork' : 'Efisiensi Cor Lantai Bertingkat Tanpa Bekisting',
+          title: isEn ? 'Project References' : 'Referensi Proyek',
+          tagline: isEn ? 'PORTFOLIO & ARCHITECTURAL INSPIRATION' : 'PORTOFOLIO & INSPIRASI ARSITEKTUR',
           description: isEn
             ? 'Implementation of KENCANA floor decking on apartments, hospitals, shopping centers, and thousands of 2-story residences.'
             : 'Penerapan floor decking KENCANA pada proyek apartemen, rumah sakit, pusat perbelanjaan, dan ribuan rumah tinggal 2 lantai di Nusantara.',

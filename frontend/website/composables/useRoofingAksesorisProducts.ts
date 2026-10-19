@@ -226,9 +226,7 @@ export const useRoofingAksesorisProducts = () => {
   const projectBanner = computed(() => {
     const isEn = locale.value === 'en'
     return {
-      title: isEn
-        ? 'KENCANA Accessories Project References & Applications'
-        : 'Referensi Proyek & Aplikasi Aksesoris KENCANA',
+      title: isEn ? 'Project References' : 'Referensi Proyek',
       tagline: isEn ? 'PORTFOLIO & ARCHITECTURAL INSPIRATION' : 'PORTOFOLIO & INSPIRASI ARSITEKTUR',
       description: isEn
         ? 'Explore various implementations of KENCANA ridge caps and turbine ventilators across modern residential, warehousing, and commercial buildings in Indonesia.'

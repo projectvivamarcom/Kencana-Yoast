@@ -1,11 +1,12 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { MapPin, ArrowRight, ExternalLink } from 'lucide-vue-next'
+import { MapPin, ArrowRight, ExternalLink, ChevronLeft, ChevronRight } from 'lucide-vue-next'
+import ProjectBannerCard from '~/components/common/ProjectBannerCard.vue'
 import { useRoofingGentengProducts } from '~/composables/useRoofingGentengProducts'
 import { useI18n } from '~/composables/useI18n'
 
 const { locale } = useI18n()
-const { expandingProjectCards } = useRoofingGentengProducts()
+const { expandingProjectCards, projectBanner } = useRoofingGentengProducts()
 const activeId = ref('tanda-ganti')
 
 let hoverTimer: ReturnType<typeof setTimeout> | null = null
@@ -32,21 +33,55 @@ const onKeydown = (e: KeyboardEvent, id: string) => {
     selectCard(id)
   }
 }
+
+// Mobile carousel state and navigation
+const mobileScrollContainer = ref<HTMLElement | null>(null)
+const currentMobileIndex = ref(0)
+
+const onMobileScroll = () => {
+  if (!mobileScrollContainer.value) return
+  const container = mobileScrollContainer.value
+  const scrollLeft = container.scrollLeft
+  const firstChild = container.firstElementChild as HTMLElement | null
+  const cardWidth = firstChild ? firstChild.offsetWidth + 14 : 300
+  const index = Math.round(scrollLeft / cardWidth)
+  currentMobileIndex.value = Math.max(0, Math.min(expandingProjectCards.value.length - 1, index))
+}
+
+const scrollToCard = (index: number) => {
+  if (!mobileScrollContainer.value) return
+  const container = mobileScrollContainer.value
+  const cards = container.children
+  if (cards[index]) {
+    (cards[index] as HTMLElement).scrollIntoView({
+      behavior: 'smooth',
+      block: 'nearest',
+      inline: 'center'
+    })
+    currentMobileIndex.value = index
+  }
+}
+
+const scrollMobile = (direction: 'left' | 'right') => {
+  const newIndex = direction === 'left'
+    ? Math.max(0, currentMobileIndex.value - 1)
+    : Math.min(expandingProjectCards.value.length - 1, currentMobileIndex.value + 1)
+  scrollToCard(newIndex)
+}
 </script>
 
 <template>
-  <section id="referensi-proyek-genteng" class="w-full bg-white py-14 sm:py-18 lg:py-24 border-t border-slate-100">
+  <section id="referensi-proyek-genteng" class="w-full bg-white py-8 sm:py-14 lg:py-20 border-t border-slate-100">
     <div class="w-full max-w-[1240px] mx-auto px-4 sm:px-6">
-      <!-- Image 2 Style: Referensi Proyek Banner -->
-      <div class="relative w-full rounded-2xl sm:rounded-3xl md:rounded-[32px] overflow-hidden min-h-[180px] sm:min-h-[220px] md:min-h-[260px] shadow-sm flex items-center justify-center mb-8 sm:mb-12">
-        <div
-          class="absolute inset-0 w-full h-full bg-cover bg-center"
-          style="background-image: url('/assets/roofing-walling/atap/proyek/kr5-zoom-out.jpg')"
+      <!-- Standardized Referensi Proyek Banner -->
+      <div class="mb-8 sm:mb-12">
+        <ProjectBannerCard
+          :title="projectBanner.title"
+          :tagline="projectBanner.tagline"
+          :description="projectBanner.description"
+          :image="projectBanner.image || '/assets/roofing-walling/atap/Mask-group-1.png'"
+          :href="projectBanner.href"
         />
-        <div class="absolute inset-0 bg-black/45" />
-        <h2 class="relative z-10 text-2xl sm:text-3xl md:text-4xl lg:text-[40px] font-bold text-white tracking-tight drop-shadow-md text-center px-4">
-          {{ locale === 'en' ? 'Project References' : 'Referensi Proyek' }}
-        </h2>
       </div>
 
       <!-- Desktop Expanding Cards Accordion (Visible on lg and above) -->
@@ -137,42 +172,90 @@ const onKeydown = (e: KeyboardEvent, id: string) => {
         </div>
       </div>
 
-      <!-- Mobile/Tablet Stacked Grid Cards (Visible below lg) -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 lg:hidden">
+      <!-- Mobile / Tablet Swipeable Carousel (Visible below lg) -->
+      <div class="lg:hidden">
+        <!-- Horizontal Scrollable Track -->
         <div
-          v-for="item in expandingProjectCards"
-          :key="item.id"
-          class="relative h-[280px] rounded-2xl overflow-hidden shadow-md group"
+          ref="mobileScrollContainer"
+          @scroll.passive="onMobileScroll"
+          class="flex gap-3.5 sm:gap-4 overflow-x-auto scrollbar-none scroll-smooth pb-2 pt-1 -mx-4 px-4 sm:-mx-6 sm:px-6 snap-x snap-mandatory"
+          style="scrollbar-width: none; -ms-overflow-style: none;"
         >
-          <!-- Background Photo -->
           <div
-            class="absolute inset-0 w-full h-full bg-cover bg-center transition-transform duration-500 group-hover:scale-105"
-            :style="{ backgroundImage: `url(${item.image})` }"
-          />
+            v-for="item in expandingProjectCards"
+            :key="item.id"
+            class="group relative flex-shrink-0 w-[84vw] max-w-[340px] sm:w-[320px] h-[280px] sm:h-[300px] rounded-[20px] overflow-hidden shadow-md snap-center flex flex-col justify-end p-5 select-none"
+          >
+            <!-- Background Image -->
+            <div
+              class="absolute inset-0 w-full h-full bg-cover bg-center transition-transform duration-700 ease-out group-hover:scale-105"
+              :style="{ backgroundImage: `url(${item.image})` }"
+            />
+            <!-- Gradient Overlay for readability -->
+            <div class="absolute inset-0 bg-gradient-to-t from-black/95 via-black/55 to-black/20" />
 
-          <!-- Gradient Overlay -->
-          <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent" />
-
-          <!-- Card Content -->
-          <div class="absolute inset-0 p-5 flex flex-col justify-end text-white z-10">
-            <div class="flex items-center gap-2 mb-1.5">
-              <span class="w-2 h-2 rounded-full bg-[#E31E24]" />
-              <span class="text-xs font-bold uppercase tracking-wider text-red-400">
-                {{ item.title }}
-              </span>
+            <!-- Content -->
+            <div class="relative z-10 text-white">
+              <div class="flex items-center gap-2 mb-1.5">
+                <span class="w-2 h-2 rounded-full bg-[#E31E24]" />
+                <span class="text-[11px] font-bold uppercase tracking-wider text-red-400">
+                  {{ item.title }}
+                </span>
+              </div>
+              <p class="text-white/85 text-xs leading-relaxed mb-3.5 line-clamp-2">
+                {{ item.subtitle }}
+              </p>
+              <NuxtLink
+                :to="item.link"
+                class="btn-figma btn-figma-white !text-xs !py-1.5 !px-4 self-start inline-flex items-center gap-1.5 group/btn"
+              >
+                <span>{{ locale === 'en' ? 'View Project' : 'Lihat Proyek' }}</span>
+                <ArrowRight class="w-3.5 h-3.5 transition-transform duration-300 group-hover/btn:translate-x-0.5" />
+              </NuxtLink>
             </div>
+          </div>
+        </div>
 
-            <p class="text-xs text-slate-200 line-clamp-3 leading-relaxed mb-3">
-              {{ item.subtitle }}
-            </p>
+        <!-- Pagination & Controls (Dots + Counter + Arrows) -->
+        <div class="flex items-center justify-between mt-4 px-1">
+          <!-- Dot Indicators -->
+          <div class="flex items-center gap-1.5" role="tablist" aria-label="Slide indicators">
+            <button
+              v-for="(item, idx) in expandingProjectCards"
+              :key="`dot-${item.id}`"
+              type="button"
+              @click="scrollToCard(idx)"
+              class="h-2 rounded-full transition-all duration-300 cursor-pointer"
+              :class="currentMobileIndex === idx ? 'w-6 bg-[#E31E24]' : 'w-2 bg-slate-300 hover:bg-slate-400'"
+              :aria-label="`Slide ${idx + 1}`"
+            />
+          </div>
 
-            <NuxtLink
-              :to="item.link"
-              class="inline-flex items-center gap-1.5 text-xs font-semibold text-white hover:text-red-300 transition-colors"
-            >
-              <span>{{ locale === 'en' ? 'View Project' : 'Lihat Proyek' }}</span>
-              <ArrowRight class="w-3.5 h-3.5" />
-            </NuxtLink>
+          <!-- Counter and Arrow Controls -->
+          <div class="flex items-center gap-2.5">
+            <span class="text-xs font-semibold text-slate-500 tabular-nums">
+              {{ currentMobileIndex + 1 }} / {{ expandingProjectCards.length }}
+            </span>
+            <div class="flex items-center gap-1">
+              <button
+                type="button"
+                @click="scrollMobile('left')"
+                :disabled="currentMobileIndex === 0"
+                class="w-8 h-8 rounded-full bg-white border border-slate-200 text-slate-700 disabled:opacity-30 disabled:cursor-not-allowed hover:bg-slate-50 hover:text-[#E31E24] active:scale-95 flex items-center justify-center shadow-xs transition-all cursor-pointer"
+                :aria-label="locale === 'en' ? 'Previous card' : 'Kartu sebelumnya'"
+              >
+                <ChevronLeft class="w-4 h-4" />
+              </button>
+              <button
+                type="button"
+                @click="scrollMobile('right')"
+                :disabled="currentMobileIndex === expandingProjectCards.length - 1"
+                class="w-8 h-8 rounded-full bg-white border border-slate-200 text-slate-700 disabled:opacity-30 disabled:cursor-not-allowed hover:bg-slate-50 hover:text-[#E31E24] active:scale-95 flex items-center justify-center shadow-xs transition-all cursor-pointer"
+                :aria-label="locale === 'en' ? 'Next card' : 'Kartu berikutnya'"
+              >
+                <ChevronRight class="w-4 h-4" />
+              </button>
+            </div>
           </div>
         </div>
       </div>

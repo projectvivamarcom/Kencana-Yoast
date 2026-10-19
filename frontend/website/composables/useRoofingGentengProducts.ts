@@ -163,7 +163,7 @@ export const useRoofingGentengProducts = () => {
   const projectBanner = computed(() => {
     const isEn = locale.value === 'en'
     return {
-      title: isEn ? 'KENCANA Metal Tile Project References' : 'Referensi Proyek Genteng KENCANA',
+      title: isEn ? 'Project References' : 'Referensi Proyek',
       tagline: isEn ? 'PORTFOLIO & ARCHITECTURAL INSPIRATION' : 'PORTOFOLIO & INSPIRASI ARSITEKTUR',
       description: isEn
         ? 'Explore various implementations of KENCANA metal tiles across modern residential clusters, resort villas, and public buildings throughout Indonesia.'

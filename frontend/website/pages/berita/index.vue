@@ -16,7 +16,8 @@ const { articles } = await useArticles()
 useHead({
   title: computed(() => `${t('articles.title', {}, 'Berita')} - ${isEn.value ? 'Kencana Lightweight Steel Expert' : 'Kencana Ahlinya Baja Ringan'}`),
   meta: [
-    { name: 'description', content: computed(() => t('articles.subtitle', {}, 'Temukan berita terbaru dari kami. Artikel edukatif, tips konstruksi, dan kabar terkini dari PT Kencana Maju Bersama.')) }
+    { name: 'description', content: computed(() => t('articles.subtitle', {}, 'Temukan berita terbaru dari kami. Artikel edukatif, tips konstruksi, dan kabar terkini dari PT Kencana Maju Bersama.')) },
+    { property: 'og:image', content: '/assets/img/hero-berita.jpg' }
   ],
 })
 
@@ -244,12 +245,12 @@ onUnmounted(() => {
   <div class="font-sans bg-white min-h-screen">
 
 <!-- ========== HERO SECTION ========== -->
-<section class="relative w-full h-[75svh] min-h-[480px] md:h-[100dvh] md:min-h-[580px] bg-white overflow-hidden group/hero">
+<section class="relative w-full h-[300px] xs:h-[340px] sm:h-[420px] md:h-[100dvh] md:min-h-[580px] bg-white overflow-hidden group/hero">
 
   <!-- Wrapper kipas -->
   <div ref="heroFan" class="hero-fan absolute inset-0 bg-neutral-900">
     <img
-      src="/assets/img/berita.jpg"
+      src="/assets/img/hero-berita.webp"
       :alt="isEn ? 'PT Kencana Maju Bersama News' : 'Berita PT Kencana Maju Bersama'"
       class="absolute inset-0 w-full h-full object-cover object-center pointer-events-none select-none"
       loading="eager"
@@ -262,8 +263,8 @@ onUnmounted(() => {
 
     <!-- Hero Content Overlay -->
     <div class="absolute inset-0 z-10 flex flex-col items-center justify-center text-center">
-      <div class="max-w-xl mx-auto px-4 pt-20 pb-10">
-        <h1 class="hero-text text-3xl xs:text-4xl sm:text-5xl lg:text-5xl font-normal text-white tracking-normal leading-[1.2] drop-shadow-sm text-center">
+      <div class="max-w-xl mx-auto px-4 pt-20 sm:pt-24 pb-4 sm:pb-10">
+        <h1 class="hero-text text-2xl xs:text-3xl sm:text-5xl lg:text-5xl font-normal text-white tracking-normal leading-[1.2] drop-shadow-sm text-center">
           {{ t('articles.title', {}, 'Berita') }}
         </h1>
       </div>
@@ -272,7 +273,7 @@ onUnmounted(() => {
 
   <!-- Gelombang bawah -->
   <svg
-    class="hero-wave absolute bottom-[-1px] left-0 w-full h-[45px] sm:h-[65px] md:h-[80px] lg:h-[95px] xl:h-[105px] z-20 pointer-events-none overflow-visible"
+    class="hero-wave absolute bottom-[-1px] left-0 w-full h-[28px] xs:h-[36px] sm:h-[80px] lg:h-[110px] z-20 pointer-events-none overflow-visible"
     viewBox="0 0 1440 150"
     preserveAspectRatio="none"
     aria-hidden="true"

@@ -16,15 +16,22 @@ defineProps<{
         </h2>
       </div>
 
-      <!-- Cards Grid: Pure HTML Code with Clean Cropped Product Photos -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8 max-w-6xl mx-auto items-stretch">
+      <!-- Cards Grid (2 Columns on Mobile) -->
+      <div
+        class="grid gap-3 sm:gap-6 lg:gap-8 max-w-6xl mx-auto items-stretch"
+        :class="accessories.length === 2
+          ? 'grid-cols-2 max-w-4xl'
+          : accessories.length === 1
+            ? 'grid-cols-1 max-w-md'
+            : 'grid-cols-2 lg:grid-cols-3'"
+      >
         <div
           v-for="item in accessories"
           :key="item.name"
-          class="bg-white rounded-2xl border border-slate-200 overflow-hidden transition-all duration-300 hover:shadow-lg hover:border-red-200 flex flex-col justify-between group"
+          class="bg-white rounded-xl sm:rounded-2xl border border-slate-200 overflow-hidden transition-all duration-300 hover:shadow-lg hover:border-red-200 flex flex-col justify-between group"
         >
           <!-- Product Photo (Clean, cropped, no raster text) -->
-          <div class="w-full h-44 sm:h-48 bg-slate-50/70 flex items-center justify-center border-b border-slate-100 p-4 relative overflow-hidden">
+          <div class="w-full h-24 sm:h-48 bg-slate-50/70 flex items-center justify-center border-b border-slate-100 p-2 sm:p-4 relative overflow-hidden">
             <img
               :src="item.image"
               :alt="item.name"
@@ -34,22 +41,22 @@ defineProps<{
           </div>
 
           <!-- Content (Real Typography) -->
-          <div class="p-5 sm:p-6 flex-1 flex flex-col justify-between">
-            <h3 class="text-base sm:text-lg font-bold text-slate-900 tracking-tight mb-4">
+          <div class="p-3 sm:p-6 flex-1 flex flex-col justify-between">
+            <h3 class="text-xs sm:text-lg font-bold text-slate-900 tracking-tight mb-2 sm:mb-4 leading-snug">
               {{ item.name }}
             </h3>
 
             <!-- Specs Table in Pure HTML Code -->
-            <div class="pt-4 border-t border-slate-100 space-y-2 bg-slate-50/50 -mx-5 -mb-5 sm:-mx-6 sm:-mb-6 p-4 rounded-b-2xl">
+            <div class="pt-2 sm:pt-4 border-t border-slate-100 space-y-1 sm:space-y-2 bg-slate-50/50 -mx-3 -mb-3 sm:-mx-6 sm:-mb-6 p-2.5 sm:p-4 rounded-b-xl sm:rounded-b-2xl">
               <div
                 v-for="spec in item.specs"
                 :key="spec.label"
-                class="flex text-xs gap-3"
+                class="flex flex-col sm:flex-row text-[10px] sm:text-xs gap-0.5 sm:gap-3 leading-tight"
               >
-                <span class="w-20 sm:w-24 shrink-0 font-bold text-slate-500">
+                <span class="sm:w-24 shrink-0 font-bold text-slate-500 text-[10px] sm:text-xs">
                   {{ spec.label }}:
                 </span>
-                <span class="font-semibold text-slate-800">
+                <span class="font-semibold text-slate-800 text-[10px] sm:text-xs">
                   {{ spec.value }}
                 </span>
               </div>

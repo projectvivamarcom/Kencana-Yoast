@@ -2,6 +2,7 @@
 import { computed } from 'vue'
 import { getFeatureIconUrl } from '~/composables/useProductFeatureIcon'
 import { useI18n } from '~/composables/useI18n'
+import { translateProductText } from '~/utils/productTranslations'
 
 const { locale } = useI18n()
 const isEn = computed(() => locale.value === 'en')
@@ -75,12 +76,12 @@ const resolvedSubtitle = computed(() => {
 
           <!-- Feature Title -->
           <h3 class="text-xs sm:text-sm md:text-[14.5px] font-semibold text-slate-800 leading-snug">
-            {{ item.title }}
+            {{ translateProductText(item.title, locale) }}
           </h3>
 
           <!-- Feature Description -->
           <p class="text-[11px] sm:text-xs text-slate-500 leading-relaxed font-normal">
-            {{ item.description }}
+            {{ translateProductText(item.description, locale) }}
           </p>
         </div>
       </div>

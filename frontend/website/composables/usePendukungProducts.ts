@@ -65,8 +65,8 @@ export const usePendukungProducts = () => {
   const projectBanner = computed<PendukungProjectBannerData>(() => {
     const isEn = locale.value === 'en'
     return {
-      title: isEn ? 'KENCANA Project References' : 'Referensi Proyek KENCANA',
-      tagline: isEn ? 'Accessories & Supporting Product Applications' : 'Aplikasi Aksesori & Produk Pendukung',
+      title: isEn ? 'Project References' : 'Referensi Proyek',
+      tagline: isEn ? 'PORTFOLIO & ARCHITECTURAL INSPIRATION' : 'PORTOFOLIO & INSPIRASI ARSITEKTUR',
       description: isEn
         ? 'Discover how KENCANA precision gutter systems, thermal bubble insulation, and SDS fasteners are applied across thousands of modern residences, commercial shophouses, office buildings, and industrial facilities throughout Indonesia.'
         : 'Lihat bagaimana sistem talang presisi, insulasi peredam panas, dan baut SDS KENCANA diaplikasikan pada ribuan hunian modern, ruko, gedung perkantoran, dan fasilitas industri di seluruh Indonesia.',

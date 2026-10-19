@@ -3,8 +3,9 @@ import type { CeilingFeatureItem } from '~/composables/useCeilingProduct'
 import { Sparkles } from 'lucide-vue-next'
 import { useI18n } from '~/composables/useI18n'
 import { getFeatureIconUrl } from '~/composables/useProductFeatureIcon'
+import { translateProductText } from '~/utils/productTranslations'
 
-const { t } = useI18n()
+const { t, locale } = useI18n()
 
 defineProps<{
   features: CeilingFeatureItem[]
@@ -39,12 +40,12 @@ defineProps<{
 
           <!-- Feature Title (Raleway Semibold) -->
           <h3 class="text-sm sm:text-base font-semibold text-slate-900 leading-snug">
-            {{ item.title }}
+            {{ translateProductText(item.title, locale) }}
           </h3>
 
           <!-- Feature Description / Subtitle -->
           <p v-if="item.description" class="text-xs text-slate-500 leading-relaxed">
-            {{ item.description }}
+            {{ translateProductText(item.description, locale) }}
           </p>
         </div>
       </div>

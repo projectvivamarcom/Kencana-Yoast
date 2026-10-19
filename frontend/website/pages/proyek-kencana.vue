@@ -333,12 +333,12 @@ onUnmounted(() => {
   <div class="font-sans bg-white min-h-screen text-slate-800 antialiased selection:bg-red-600 selection:text-white">
 
 <!-- ========== HERO SECTION ========== -->
-<section class="relative w-full h-[75svh] min-h-[480px] md:h-[100dvh] md:min-h-[580px] bg-white overflow-hidden group/hero">
+<section class="relative w-full h-[300px] xs:h-[340px] sm:h-[420px] md:h-[100dvh] md:min-h-[580px] bg-white overflow-hidden group/hero">
 
   <!-- Wrapper kipas -->
   <div ref="heroFan" class="hero-fan absolute inset-0 bg-neutral-900">
     <img
-      src="/assets/img/berita.jpg"
+      src="/assets/img/proyek-hero.jpg"
       alt="Proyek PT Kencana Maju Bersama"
       class="absolute inset-0 w-full h-full object-cover object-center pointer-events-none select-none"
       loading="eager"
@@ -351,12 +351,12 @@ onUnmounted(() => {
 
     <!-- Hero Content Overlay -->
     <div class="absolute inset-0 z-10 flex flex-col items-center justify-center text-center">
-      <div class="max-w-xl mx-auto px-4 pt-20 sm:pt-20 pb-10 sm:pb-12">
-        <h1 class="hero-text text-3xl xs:text-4xl sm:text-5xl lg:text-5xl font-normal text-white tracking-normal leading-[1.2] drop-shadow-sm text-center">
+      <div class="max-w-xl mx-auto px-4 pt-20 sm:pt-24 pb-4 sm:pb-12">
+        <h1 class="hero-text text-2xl xs:text-3xl sm:text-5xl lg:text-5xl font-normal text-white tracking-normal leading-[1.2] drop-shadow-sm text-center">
           {{ t('projects.title', {}, 'Proyek') }}
         </h1>
 
-        <p class="hero-text hero-text-2 mt-2.5 sm:mt-3 text-xs sm:text-sm md:text-base text-white/90 leading-relaxed text-center drop-shadow-md">
+        <p class="hero-text hero-text-2 mt-2 sm:mt-3 text-[11px] xs:text-xs sm:text-sm md:text-base text-white/90 leading-relaxed text-center drop-shadow-md line-clamp-2 sm:line-clamp-none">
           {{ t('projects.subtitle', {}, 'Portofolio dan mahakarya konstruksi baja ringan KENCANA di seluruh Nusantara') }}
         </p>
       </div>
@@ -365,7 +365,7 @@ onUnmounted(() => {
 
   <!-- Gelombang bawah -->
   <svg
-    class="hero-wave absolute bottom-[-1px] left-0 w-full h-[45px] sm:h-[65px] md:h-[80px] lg:h-[95px] xl:h-[105px] z-20 pointer-events-none overflow-visible"
+    class="hero-wave absolute bottom-[-1px] left-0 w-full h-[28px] xs:h-[36px] sm:h-[80px] lg:h-[110px] z-20 pointer-events-none overflow-visible"
     viewBox="0 0 1440 150"
     preserveAspectRatio="none"
     aria-hidden="true"

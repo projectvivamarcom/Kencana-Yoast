@@ -3,6 +3,7 @@ import { computed } from 'vue'
 import { ArrowUpRight } from 'lucide-vue-next'
 import type { RoofingAtapAccessoryItem } from '~/composables/useRoofingAtapDetailProducts'
 import { useI18n } from '~/composables/useI18n'
+import { translateProductText } from '~/utils/productTranslations'
 
 const { t, locale } = useI18n()
 
@@ -69,14 +70,14 @@ const generalAccessories = computed(() => {
       </div>
 
       <!-- Specific Product Accessories from Live Site if available -->
-      <div v-if="specificAccessories && specificAccessories.length" class="mb-12">
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div v-if="specificAccessories && specificAccessories.length" class="mb-8 sm:mb-12">
+        <div class="grid grid-cols-2 md:grid-cols-3 gap-3 sm:gap-6">
           <div
             v-for="(item, idx) in specificAccessories"
             :key="idx"
-            class="bg-slate-50 rounded-2xl border border-slate-200 overflow-hidden flex flex-col justify-between hover:shadow-lg hover:border-red-300 transition-all duration-300 group"
+            class="bg-slate-50 rounded-xl sm:rounded-2xl border border-slate-200 overflow-hidden flex flex-col justify-between hover:shadow-lg hover:border-red-300 transition-all duration-300 group"
           >
-            <div class="w-full aspect-[4/3] bg-white p-4 flex items-center justify-center border-b border-slate-200/80 relative overflow-hidden">
+            <div class="w-full aspect-[4/3] bg-white p-2.5 sm:p-4 flex items-center justify-center border-b border-slate-200/80 relative overflow-hidden">
               <img
                 :src="item.image"
                 :alt="item.name"
@@ -84,13 +85,13 @@ const generalAccessories = computed(() => {
                 loading="lazy"
               />
             </div>
-            <div class="p-5 flex-1 flex flex-col justify-between">
+            <div class="p-3 sm:p-5 flex-1 flex flex-col justify-between">
               <div>
-                <h3 class="text-base font-extrabold text-slate-900 group-hover:text-[#E31E24] transition-colors mb-2">
-                  {{ item.name }}
+                <h3 class="text-xs sm:text-base font-extrabold text-slate-900 group-hover:text-[#E31E24] transition-colors mb-1 sm:mb-2 leading-snug">
+                  {{ translateProductText(item.name, locale) }}
                 </h3>
               </div>
-              <div class="mt-4 pt-3 border-t border-slate-200 flex items-center justify-between text-xs font-bold text-emerald-600">
+              <div class="mt-2.5 sm:mt-4 pt-2 sm:pt-3 border-t border-slate-200 flex items-center justify-between text-[10px] sm:text-xs font-bold text-emerald-600">
                 <span class="inline-flex items-center gap-1">
                   <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg> {{ locale === 'en' ? 'Officially Compatible' : 'Kompatibel Resmi' }}
                 </span>
@@ -102,17 +103,17 @@ const generalAccessories = computed(() => {
 
       <!-- General Supporting Accessories Grid -->
       <div>
-        <h3 v-if="specificAccessories && specificAccessories.length" class="text-base font-bold text-slate-900 mb-5">
+        <h3 v-if="specificAccessories && specificAccessories.length" class="text-sm sm:text-base font-bold text-slate-900 mb-4 sm:mb-5">
           {{ locale === 'en' ? 'Additional Insulation, Fastener & Drainage Systems:' : 'Sistem Insulasi, Fastener & Drainase Tambahan:' }}
         </h3>
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
           <div
             v-for="(item, idx) in generalAccessories"
             :key="idx"
-            class="bg-slate-50 rounded-2xl border border-slate-200 overflow-hidden flex flex-col justify-between hover:shadow-lg hover:border-red-300 transition-all duration-300 group"
+            class="bg-slate-50 rounded-xl sm:rounded-2xl border border-slate-200 overflow-hidden flex flex-col justify-between hover:shadow-lg hover:border-red-300 transition-all duration-300 group"
           >
             <!-- Image Box -->
-            <div class="relative w-full aspect-4/3 bg-white p-4 flex items-center justify-center border-b border-slate-200/80 overflow-hidden">
+            <div class="relative w-full aspect-4/3 bg-white p-2.5 sm:p-4 flex items-center justify-center border-b border-slate-200/80 overflow-hidden">
               <img
                 :src="item.image"
                 :alt="item.name"
@@ -122,26 +123,26 @@ const generalAccessories = computed(() => {
             </div>
 
             <!-- Content -->
-            <div class="p-5 flex-1 flex flex-col justify-between">
+            <div class="p-3 sm:p-5 flex-1 flex flex-col justify-between">
               <div>
-                <span class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider block mb-1">
+                <span class="text-[9px] sm:text-[11px] font-semibold text-slate-500 uppercase tracking-wider block mb-0.5 sm:mb-1 truncate">
                   {{ item.category }}
                 </span>
-                <h3 class="text-base font-extrabold text-slate-900 group-hover:text-[#E31E24] transition-colors mb-2">
+                <h3 class="text-xs sm:text-base font-extrabold text-slate-900 group-hover:text-[#E31E24] transition-colors mb-1.5 sm:mb-2 leading-snug line-clamp-2">
                   {{ item.name }}
                 </h3>
               </div>
 
               <!-- Action Link -->
-              <div class="mt-5 pt-3 border-t border-slate-200 flex items-center justify-between">
+              <div class="mt-3 sm:mt-5 pt-2 sm:pt-3 border-t border-slate-200 flex items-center justify-between text-[10px] sm:text-xs">
                 <NuxtLink
                   :to="item.link"
-                  class="inline-flex items-center gap-1.5 text-xs font-bold text-[#E31E24] hover:text-red-700 transition-colors"
+                  class="inline-flex items-center gap-1 font-bold text-[#E31E24] hover:text-red-700 transition-colors"
                 >
                   <span>{{ locale === 'en' ? 'View Details' : 'Lihat Detail' }}</span>
                   <ArrowUpRight class="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </NuxtLink>
-                <svg class="w-4 h-4 text-emerald-600" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-emerald-600 shrink-0" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
               </div>
             </div>
           </div>

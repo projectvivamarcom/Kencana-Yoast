@@ -20,42 +20,43 @@ const getIcon = (idx: number) => {
         </h2>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+      <!-- Accessories Grid (2 Columns on Mobile) -->
+      <div class="grid grid-cols-2 md:grid-cols-3 gap-3 sm:gap-6 lg:gap-8">
         <div
           v-for="(acc, idx) in accessories"
           :key="idx"
-          class="p-6 sm:p-8 rounded-3xl bg-white border border-slate-200 shadow-2xs hover:shadow-lg hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between"
+          class="p-3 sm:p-8 rounded-xl sm:rounded-3xl bg-white border border-slate-200 shadow-2xs hover:shadow-lg hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between"
         >
           <div>
-            <div class="w-12 h-12 flex items-center justify-start mb-5 shrink-0">
+            <div class="w-8 h-8 sm:w-12 sm:h-12 flex items-center justify-start mb-2.5 sm:mb-5 shrink-0">
               <img
                 :src="getIcon(idx)"
                 :alt="acc.name"
-                class="w-10 h-10 max-w-10 max-h-10 object-contain"
+                class="w-6 h-6 sm:w-10 sm:h-10 max-w-10 max-h-10 object-contain"
                 loading="lazy"
               />
             </div>
-            <div class="text-[11px] font-bold text-[#E31E24] uppercase tracking-wide mb-1">
+            <div class="text-[9px] sm:text-[11px] font-bold text-[#E31E24] uppercase tracking-wide mb-0.5 sm:mb-1">
               {{ acc.type }}
             </div>
-            <h3 class="text-lg font-bold text-slate-900 mb-2.5">
+            <h3 class="text-xs sm:text-lg font-bold text-slate-900 mb-1 sm:mb-2.5 leading-snug">
               {{ acc.name }}
             </h3>
-            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal">
+            <p class="text-[11px] sm:text-sm text-slate-600 leading-relaxed font-normal">
               {{ acc.description }}
             </p>
           </div>
 
-          <div class="mt-6 pt-4 border-t border-slate-100">
+          <div class="mt-3 sm:mt-6 pt-2 sm:pt-4 border-t border-slate-100">
             <NuxtLink
               v-if="idx === 0"
               to="/produk-pendukung"
-              class="inline-flex items-center gap-1.5 text-xs font-bold text-[#E31E24] hover:text-red-700 transition-colors"
+              class="inline-flex items-center gap-1 sm:gap-1.5 text-[10px] sm:text-xs font-bold text-[#E31E24] hover:text-red-700 transition-colors"
             >
               <span>Lihat Produk Pendukung Kencana</span>
-              <ArrowRight class="w-3.5 h-3.5" />
+              <ArrowRight class="w-3 h-3 sm:w-3.5 sm:h-3.5" />
             </NuxtLink>
-            <span v-else class="text-[11px] font-semibold text-slate-400">
+            <span v-else class="text-[9px] sm:text-[11px] font-semibold text-slate-400">
               Rekomendasi Aplikator Profesional
             </span>
           </div>

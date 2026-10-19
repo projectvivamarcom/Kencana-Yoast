@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref, computed } from 'vue'
-import { Map, Warehouse, DoorClosed, AlignJustify, ArrowRight } from 'lucide-vue-next'
+import { Map, Warehouse, DoorClosed, AlignJustify, ArrowRight, ChevronLeft, ChevronRight } from 'lucide-vue-next'
 import { useDekoratifProducts } from '~/composables/useDekoratifProducts'
 import { useI18n } from '~/composables/useI18n'
 
@@ -33,6 +33,41 @@ const onKeydown = (e: KeyboardEvent, id: string) => {
     e.preventDefault()
     selectCard(id)
   }
+}
+
+// Mobile carousel state and navigation
+const mobileScrollContainer = ref<HTMLElement | null>(null)
+const currentMobileIndex = ref(0)
+
+const onMobileScroll = () => {
+  if (!mobileScrollContainer.value) return
+  const container = mobileScrollContainer.value
+  const scrollLeft = container.scrollLeft
+  const firstChild = container.firstElementChild as HTMLElement | null
+  const cardWidth = firstChild ? firstChild.offsetWidth + 14 : 300
+  const index = Math.round(scrollLeft / cardWidth)
+  currentMobileIndex.value = Math.max(0, Math.min(projectItems.value.length - 1, index))
+}
+
+const scrollToCard = (index: number) => {
+  if (!mobileScrollContainer.value) return
+  const container = mobileScrollContainer.value
+  const cards = container.children
+  if (cards[index]) {
+    (cards[index] as HTMLElement).scrollIntoView({
+      behavior: 'smooth',
+      block: 'nearest',
+      inline: 'center'
+    })
+    currentMobileIndex.value = index
+  }
+}
+
+const scrollMobile = (direction: 'left' | 'right') => {
+  const newIndex = direction === 'left'
+    ? Math.max(0, currentMobileIndex.value - 1)
+    : Math.min(projectItems.value.length - 1, currentMobileIndex.value + 1)
+  scrollToCard(newIndex)
 }
 </script>
 

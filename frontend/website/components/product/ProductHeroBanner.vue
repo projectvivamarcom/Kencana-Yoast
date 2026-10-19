@@ -64,14 +64,14 @@ const formatCategoryText = (text?: string) => {
 
 <template>
   <header
-    class="relative w-full h-[100dvh] min-h-[580px] overflow-hidden flex flex-col justify-between
-           pt-24 sm:pt-28 pb-6 sm:pb-8 bg-slate-900 animate-hero-down"
+    class="relative w-full h-[300px] xs:h-[340px] sm:h-[420px] md:h-[100dvh] md:min-h-[580px] overflow-hidden flex flex-col justify-between
+           pt-20 sm:pt-24 md:pt-28 pb-4 sm:pb-6 md:pb-8 bg-slate-900 animate-hero-down"
   >
     <!-- Background image, full cover -->
     <img
       :src="resolvedBg"
       alt=""
-      class="absolute inset-0 w-full h-full object-cover object-center pointer-events-none select-none"
+      class="absolute inset-0 w-full h-full object-cover object-[center_35%] md:object-center pointer-events-none select-none"
     />
 
     <!-- Figma overlay: #00000066 (40% black overlay) -->
@@ -82,7 +82,7 @@ const formatCategoryText = (text?: string) => {
       <div>
         <nav
           aria-label="Breadcrumb"
-          class="inline-flex flex-wrap items-center px-4 py-2 sm:px-6 sm:py-2.5 rounded-full border border-white/80 bg-white/20 backdrop-blur-md text-white text-[11px] sm:text-sm font-medium shadow-sm transition-all hover:bg-white/25 max-w-full"
+          class="inline-flex flex-wrap items-center px-3.5 py-1.5 sm:px-6 sm:py-2.5 rounded-full border border-white/80 bg-white/20 backdrop-blur-md text-white text-[10px] xs:text-[11px] sm:text-sm font-medium shadow-sm transition-all hover:bg-white/25 max-w-full"
         >
           <NuxtLink to="/produk" class="hover:text-white/80 transition-colors">
             {{ t('breadcrumb.products') }}
@@ -105,15 +105,15 @@ const formatCategoryText = (text?: string) => {
       </div>
 
       <!-- Main Product Title (Centered in the hero) -->
-      <div class="my-auto py-4 sm:py-6 text-center px-2">
-        <h1 class="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-normal text-white tracking-normal leading-tight drop-shadow-sm break-words">
+      <div class="my-auto py-2 sm:py-6 text-center px-2">
+        <h1 class="text-2xl xs:text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-normal text-white tracking-normal leading-[1.2] sm:leading-tight drop-shadow-sm break-words">
           {{ title }}
         </h1>
 
         <button
           v-if="showCta"
           type="button"
-          class="mt-6 btn-figma btn-figma-red inline-flex items-center gap-2"
+          class="mt-3 sm:mt-6 btn-figma btn-figma-red inline-flex items-center gap-2"
         >
           <span>{{ locale === 'en' ? 'View Variants' : 'Lihat Varian' }}</span>
           <ArrowDown :size="16" />

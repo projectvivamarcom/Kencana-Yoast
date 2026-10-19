@@ -357,7 +357,7 @@ export const useRoofingAtapProducts = () => {
   const projectBanner = computed(() => {
     const isEn = locale.value === 'en'
     return {
-      title: isEn ? 'KENCANA Roofing Project References' : 'Referensi Proyek Atap KENCANA',
+      title: isEn ? 'Project References' : 'Referensi Proyek',
       tagline: isEn ? 'PORTFOLIO & ARCHITECTURAL INSPIRATION' : 'PORTOFOLIO & INSPIRASI ARSITEKTUR',
       description: isEn
         ? 'Explore various implementations of KENCANA lightweight steel roof profiles across residential areas, warehousing complexes, and national industrial projects.'

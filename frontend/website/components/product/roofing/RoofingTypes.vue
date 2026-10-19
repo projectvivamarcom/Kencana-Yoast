@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { useI18n } from '~/composables/useI18n'
+import { translateProductText } from '~/utils/productTranslations'
 
 const { t, locale } = useI18n()
 
@@ -78,7 +79,7 @@ defineProps<{
 
             <div class="text-xs text-slate-600 leading-relaxed mt-4">
               <strong class="text-slate-900 block mb-1">{{ t('roofing_shared.recommended_app') }}:</strong>
-              {{ item.aplikasi }}
+              {{ translateProductText(item.aplikasi, locale) }}
             </div>
           </div>
 

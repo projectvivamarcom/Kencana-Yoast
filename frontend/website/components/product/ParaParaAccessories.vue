@@ -16,15 +16,22 @@ defineProps<{
         </h2>
       </div>
 
-      <!-- Accessories Grid -->
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-start">
+      <!-- Accessories Grid (2 Columns on Mobile) -->
+      <div
+        class="grid gap-3 sm:gap-6 lg:gap-8 items-start"
+        :class="accessories.length === 2
+          ? 'grid-cols-2 max-w-4xl mx-auto'
+          : accessories.length === 1
+            ? 'grid-cols-1 max-w-md mx-auto'
+            : 'grid-cols-2 md:grid-cols-3'"
+      >
         <div
           v-for="item in accessories"
           :key="item.name"
-          class="bg-white rounded-xl border border-slate-200 overflow-hidden transition-shadow duration-300 hover:shadow-md flex flex-col h-full"
+          class="bg-white rounded-xl sm:rounded-2xl border border-slate-200 overflow-hidden transition-shadow duration-300 hover:shadow-md flex flex-col h-full"
         >
           <!-- Product Photo -->
-          <div class="w-full h-36 bg-[#F8F9FA] flex items-center justify-center border-b border-slate-200 p-4">
+          <div class="w-full h-24 sm:h-36 bg-[#F8F9FA] flex items-center justify-center border-b border-slate-200 p-2 sm:p-4">
             <img
               :src="item.image"
               :alt="item.name"
@@ -34,30 +41,30 @@ defineProps<{
           </div>
 
           <!-- Content -->
-          <div class="p-5 flex-1 flex flex-col justify-between">
-            <div>
-              <span class="text-[10.5px] font-semibold uppercase tracking-wider text-red-600 block mb-0.5">
+          <div class="p-3 sm:p-5 flex-1 flex flex-col justify-between">
+            <div class="mb-2 sm:mb-4">
+              <span class="text-[9px] sm:text-[10.5px] font-semibold uppercase tracking-wider text-red-600 block mb-0.5">
                 {{ item.subtitle }}
               </span>
-              <h3 class="text-base font-bold text-slate-900 tracking-tight mb-1.5">
+              <h3 class="text-xs sm:text-base font-bold text-slate-900 tracking-tight mb-1 sm:mb-1.5 leading-snug">
                 {{ item.name }}
               </h3>
-              <p class="text-xs text-slate-500 leading-relaxed mb-4">
+              <p class="text-[11px] sm:text-xs text-slate-500 leading-relaxed font-normal">
                 {{ item.description }}
               </p>
             </div>
 
             <!-- Specs -->
-            <div class="pt-3 border-t border-slate-100 space-y-1.5">
+            <div class="pt-2 sm:pt-3 border-t border-slate-100 space-y-1 sm:space-y-1.5">
               <div
                 v-for="spec in item.specs"
                 :key="spec.label"
-                class="flex text-xs gap-2"
+                class="flex flex-col sm:flex-row text-[10px] sm:text-xs gap-0.5 sm:gap-2 leading-tight"
               >
-                <span class="w-20 shrink-0 font-semibold text-slate-400">
+                <span class="sm:w-20 shrink-0 font-semibold text-slate-400 text-[10px] sm:text-xs">
                   {{ spec.label }}
                 </span>
-                <span class="text-slate-700 font-medium">
+                <span class="text-slate-700 font-medium text-[10px] sm:text-xs">
                   {{ spec.value }}
                 </span>
               </div>

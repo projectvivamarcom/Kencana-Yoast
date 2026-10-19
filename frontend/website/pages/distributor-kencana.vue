@@ -213,29 +213,29 @@ const resetAllFilters = () => {
 <template>
   <div class="space-y-10 sm:space-y-14 pb-24 bg-white">
   <!-- ========== HERO SECTION ========== -->
-<section class="relative w-full h-[100dvh] min-h-[580px] bg-neutral-900 overflow-hidden group/hero animate-hero-down flex flex-col justify-center">
+<section class="relative w-full h-[300px] xs:h-[340px] sm:h-[420px] md:h-[100dvh] md:min-h-[580px] bg-neutral-900 overflow-hidden group/hero animate-hero-down flex flex-col justify-center">
   <!-- Hero Background Image -->
   <img
     src="/assets/img/Group-48096996.png"
     alt="Jaringan Distribusi dan Cabang Kencana Indonesia"
-    class="absolute inset-0 w-full h-full object-cover object-center pointer-events-none select-none transition-transform duration-700 ease-out"
+    class="absolute inset-0 w-full h-full object-cover object-[center_15%] sm:object-[center_20%] md:object-center pointer-events-none select-none transition-transform duration-700 ease-out"
     loading="eager"
   />
   <!-- Figma Standard Overlay #00000066 -->
   <div class="absolute inset-0 bg-[#00000066]" aria-hidden="true"></div>
 
   <!-- Hero Content Overlay -->
-  <div class="relative z-10 w-full max-w-[1340px] mx-auto px-5 sm:px-8 md:px-10 lg:px-16 pt-20 sm:pt-24 pb-16 animate-hero-content-down">
-    <div class="max-w-2xl text-white space-y-3 sm:space-y-4">
-      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-red-600/90 text-white text-xs font-extrabold uppercase tracking-widest backdrop-blur-xs">
-        <Globe2 class="w-3.5 h-3.5" />
+  <div class="relative z-10 w-full max-w-[1340px] mx-auto px-5 sm:px-8 md:px-10 lg:px-16 pt-20 sm:pt-24 pb-4 sm:pb-16 animate-hero-content-down">
+    <div class="max-w-2xl text-white space-y-2 sm:space-y-4">
+      <div class="inline-flex items-center gap-2 px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-full bg-red-600/90 text-white text-[10px] sm:text-xs font-extrabold uppercase tracking-widest backdrop-blur-xs">
+        <Globe2 class="w-3 h-3 sm:w-3.5 sm:h-3.5" />
         <span>{{ t('branches.badge') }}</span>
       </div>
-      <h1 class="text-3xl xs:text-4xl sm:text-5xl lg:text-6xl font-normal text-white leading-[1.25] tracking-normal">
+      <h1 class="text-2xl xs:text-3xl sm:text-5xl lg:text-6xl font-normal text-white leading-[1.2] sm:leading-[1.25] tracking-normal">
         {{ locale === 'en' ? 'Distributors & Branches' : 'Distributor & Cabang' }} <br class="hidden sm:inline" />
         <span class="text-red-500 font-normal">KENCANA</span> Indonesia
       </h1>
-      <p class="text-xs sm:text-sm md:text-base text-slate-200 font-medium leading-relaxed max-w-xl">
+      <p class="text-xs sm:text-sm md:text-base text-slate-200 font-medium leading-relaxed max-w-xl line-clamp-2 sm:line-clamp-none">
         {{ locale === 'en'
           ? `Discover our network of factories and official branch offices of PT Kencana Maju Bersama (KMB) strategically located in ${branches.length} points across Indonesia.`
           : `Temukan jaringan pabrik dan kantor cabang resmi PT Kencana Maju Bersama (KMB) yang tersebar di ${branches.length} titik strategis di seluruh wilayah Nusantara.`
@@ -246,7 +246,7 @@ const resetAllFilters = () => {
 
   <!-- ========== FAN / KIPAS BOTTOM SHAPE ========== -->
   <svg
-    class="absolute bottom-[-1px] left-0 w-full h-[60px] sm:h-[80px] lg:h-[110px] z-20 pointer-events-none overflow-visible"
+    class="hero-wave absolute bottom-[-1px] left-0 w-full h-[28px] xs:h-[36px] sm:h-[80px] lg:h-[110px] z-20 pointer-events-none overflow-visible"
     viewBox="0 0 1440 150"
     preserveAspectRatio="none"
     aria-hidden="true"

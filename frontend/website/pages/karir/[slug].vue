@@ -1068,34 +1068,34 @@ useSeoMeta({
             </NuxtLink>
           </div>
 
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="grid grid-cols-2 md:grid-cols-3 gap-3 sm:gap-6">
             <NuxtLink
               v-for="sim in similarJobs"
               :key="sim.id"
               :to="`/karir/${sim.id}`"
-              class="bg-white rounded-2xl border border-slate-200/90 p-5 sm:p-6 shadow-sm hover:shadow-xl hover:border-red-300 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between group block text-left"
+              class="bg-white rounded-xl sm:rounded-2xl border border-slate-200/90 p-3 sm:p-6 shadow-sm hover:shadow-xl hover:border-red-300 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between group block text-left"
             >
-              <div class="space-y-3">
-                <div class="flex items-center justify-between">
-                  <span class="text-[10px] font-bold text-red-600 bg-red-50 border border-red-100 px-2.5 py-0.5 rounded-full">
+              <div class="space-y-2.5 sm:space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-1">
+                  <span class="text-[9px] sm:text-[10px] font-bold text-red-600 bg-red-50 border border-red-100 px-2 py-0.5 rounded-full line-clamp-1">
                     {{ sim.department }}
                   </span>
-                  <span class="text-[10px] font-semibold text-slate-500 bg-slate-100 px-2 py-0.5 rounded-full">
+                  <span class="text-[9px] sm:text-[10px] font-semibold text-slate-500 bg-slate-100 px-1.5 sm:px-2 py-0.5 rounded-full shrink-0">
                     {{ sim.type }}
                   </span>
                 </div>
 
-                <h3 class="text-sm font-bold text-slate-900 group-hover:text-red-600 transition-colors line-clamp-2 uppercase">
+                <h3 class="text-xs sm:text-sm font-bold text-slate-900 group-hover:text-red-600 transition-colors line-clamp-2 uppercase">
                   {{ sim.title }}
                 </h3>
 
-                <div class="flex items-center gap-1.5 text-xs text-slate-500">
+                <div class="flex items-center gap-1.5 text-[10px] sm:text-xs text-slate-500">
                   <MapPin class="w-3.5 h-3.5 text-red-500 shrink-0" />
-                  <span>{{ sim.location }}</span>
+                  <span class="truncate">{{ sim.location }}</span>
                 </div>
               </div>
 
-              <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-red-600">
+              <div class="mt-3 sm:mt-4 pt-2.5 sm:pt-3 border-t border-slate-100 flex items-center justify-between text-[10px] sm:text-xs font-bold text-red-600">
                 <span>{{ locale === 'en' ? 'View Details' : 'Lihat Detail' }}</span>
                 <span class="group-hover:translate-x-1 transition-transform">→</span>
               </div>

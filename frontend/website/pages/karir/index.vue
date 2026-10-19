@@ -532,93 +532,93 @@ onUnmounted(() => {
         </div>
 
         <!-- TIMELINE CONTAINER -->
-        <!-- Tanpa padding horizontal: garis & node memakai acuan kiri yang sama (left-5 di mobile) -->
-        <div class="relative max-w-4xl mx-auto">
-          <!-- Central Vertical Line (Desktop: exact center; Mobile: left-aligned at 20px) -->
-          <div class="absolute left-5 md:left-1/2 top-6 bottom-10 w-0.5 -translate-x-1/2 bg-slate-200 -z-0">
+        <div class="relative max-w-4xl mx-auto -mx-2 sm:mx-auto px-1 sm:px-4 md:px-6">
+          <!-- Central Vertical Line (Exact center on mobile and desktop) -->
+          <div class="absolute left-1/2 top-3 bottom-6 w-0.5 -translate-x-1/2 bg-slate-200 z-0">
             <!-- Animated Flowing Gradient Light Bar on the Track -->
-            <div class="sticky top-1/2 -translate-y-1/2 w-1.5 h-28 -ml-0.5 bg-gradient-to-b from-transparent via-red-500 to-transparent rounded-full blur-[1px] animate-pulse"></div>
+            <div class="sticky top-1/2 -translate-y-1/2 w-1.5 h-24 sm:h-28 -ml-0.5 bg-gradient-to-b from-transparent via-red-500 to-transparent rounded-full blur-[1px] animate-pulse"></div>
           </div>
 
           <!-- 9 Alternating Timeline Items -->
-          <div class="space-y-6 md:space-y-14 relative z-10">
+          <div class="space-y-4 sm:space-y-8 md:space-y-12 relative z-10">
             <div 
               v-for="item in recruitmentTimeline" 
               :key="item.step"
-              class="relative flex flex-col md:flex-row items-start md:items-center group"
-              :class="item.side === 'left' ? 'md:flex-row-reverse' : ''"
+              class="relative flex flex-row items-center group"
+              :class="item.side === 'left' ? 'flex-row-reverse' : ''"
             >
-              <!-- 1. EMPTY OPPOSITE HALF (Desktop only for alternating balance) -->
-              <div class="hidden md:block md:w-1/2"></div>
+              <!-- 1. EMPTY OPPOSITE HALF (for alternating balance) -->
+              <div class="w-1/2"></div>
 
               <!-- 2. CENTER ICON NODE ON THE VERTICAL LINE -->
-              <div class="absolute left-5 md:left-1/2 top-4 md:top-auto -translate-x-1/2 z-20 flex items-center justify-center">
+              <div class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-20 flex items-center justify-center">
                 <div class="relative flex items-center justify-center">
                   <!-- Subtle Ambient Ping Ring on Hover -->
-                  <span class="absolute w-12 h-12 rounded-full bg-red-500/0 group-hover:bg-red-500/15 group-hover:animate-ping transition-all duration-300 pointer-events-none"></span>
+                  <span class="absolute w-8 h-8 sm:w-11 sm:h-11 md:w-12 md:h-12 rounded-full bg-red-500/0 group-hover:bg-red-500/15 group-hover:animate-ping transition-all duration-300 pointer-events-none"></span>
                   
                   <!-- Circle Icon Node -->
-                  <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-white border-2 border-red-500 text-red-600 shadow-md flex items-center justify-center group-hover:scale-115 group-hover:bg-red-600 group-hover:text-white group-hover:border-red-600 group-hover:shadow-lg group-hover:shadow-red-500/25 transition-all duration-300">
-                    <component :is="item.icon" class="w-4 h-4 sm:w-5 sm:h-5 transition-transform duration-300 group-hover:rotate-6" />
+                  <div class="w-7 h-7 sm:w-10 sm:h-10 md:w-12 md:h-12 rounded-full bg-white border-2 border-red-500 text-red-600 shadow-sm sm:shadow-md flex items-center justify-center group-hover:scale-115 group-hover:bg-red-600 group-hover:text-white group-hover:border-red-600 group-hover:shadow-lg group-hover:shadow-red-500/25 transition-all duration-300">
+                    <component :is="item.icon" class="w-3 h-3 sm:w-4 sm:h-4 md:w-5 md:h-5 transition-transform duration-300 group-hover:rotate-6" />
                   </div>
                 </div>
               </div>
 
               <!-- 3. TIMELINE CARD CONTAINER (Alternating Left / Right) -->
               <div 
-                class="w-full pl-14 md:pl-0 md:w-1/2"
-                :class="item.side === 'left' ? 'md:pr-10' : 'md:pl-10'"
+                class="w-1/2"
+                :class="item.side === 'left' ? 'pr-2.5 sm:pr-7 md:pr-10' : 'pl-2.5 sm:pl-7 md:pl-10'"
               >
                 <!-- Card Component -->
                 <div 
-                  class="relative bg-white rounded-2xl border border-slate-200/90 shadow-sm p-4 sm:p-6 transition-all duration-300 group-hover:-translate-y-1.5 group-hover:shadow-xl group-hover:border-red-400 overflow-hidden"
+                  class="relative bg-white rounded-xl sm:rounded-2xl border border-slate-200/90 shadow-sm p-2.5 sm:p-5 md:p-6 transition-all duration-300 group-hover:-translate-y-1.5 group-hover:shadow-xl group-hover:border-red-400 overflow-hidden"
                   :class="item.step === 9 ? 'border-red-300 bg-gradient-to-br from-white via-red-50/20 to-white' : ''"
                 >
                   <!-- Top Hover Accent Line -->
                   <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-red-600 to-rose-600 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
 
-                  <div class="space-y-3">
+                  <div class="space-y-1.5 sm:space-y-2.5 md:space-y-3">
                     <!-- Top Info Pill -->
-                    <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5">
-                      <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
-                        <span class="px-2 py-0.5 rounded text-[10px] font-extrabold uppercase tracking-wider bg-red-50 text-red-600 border border-red-200">
+                    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 sm:gap-2">
+                      <div class="flex flex-wrap items-center gap-1 sm:gap-1.5">
+                        <span class="px-1.5 py-0.5 rounded text-[8.5px] sm:text-[10px] font-extrabold uppercase tracking-wider bg-red-50 text-red-600 border border-red-200 shrink-0">
                           {{ isEn ? 'Stage' : 'Tahap' }} {{ item.stepNum }}
                         </span>
-                        <span class="text-[11px] font-medium text-slate-400">
+                        <span class="text-[8.5px] sm:text-[11px] font-medium text-slate-400 leading-tight">
                           {{ item.phase }}
                         </span>
                       </div>
-                      <span v-if="item.step === 9" class="text-xs font-bold text-red-600 flex items-center space-x-1">
-                        <Sparkles class="w-3.5 h-3.5 text-amber-500 animate-spin" style="animation-duration: 4s;" />
-                        <span>{{ isEn ? 'Officially Hired! 🎉' : 'Resmi Diterima! 🎉' }}</span>
+                      <span v-if="item.step === 9" class="text-[9px] sm:text-xs font-bold text-red-600 flex items-center space-x-1 shrink-0">
+                        <Sparkles class="w-3 h-3 text-amber-500 animate-spin" style="animation-duration: 4s;" />
+                        <span class="hidden sm:inline">{{ isEn ? 'Officially Hired! 🎉' : 'Resmi Diterima! 🎉' }}</span>
+                        <span class="sm:hidden">{{ isEn ? 'Hired! 🎉' : 'Diterima! 🎉' }}</span>
                       </span>
                     </div>
 
                     <!-- Step Title -->
-                    <h3 class="text-base sm:text-lg font-extrabold text-slate-900 group-hover:text-red-600 transition-colors leading-snug">
+                    <h3 class="text-[11.5px] sm:text-base md:text-lg font-bold sm:font-extrabold text-slate-900 group-hover:text-red-600 transition-colors leading-tight sm:leading-snug">
                       {{ item.title }}
                     </h3>
 
                     <!-- Step Description -->
-                    <p class="text-[13px] sm:text-sm text-slate-600 leading-relaxed">
+                    <p class="text-[10px] sm:text-xs md:text-sm text-slate-600 leading-relaxed">
                       {{ item.desc }}
                     </p>
 
                     <!-- Meta Strip: Duration & Expandable HR Tip -->
-                    <div class="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs">
-                      <div class="flex items-center space-x-1.5 text-slate-500">
-                        <Clock class="w-3.5 h-3.5 text-red-500 shrink-0" />
-                        <span class="font-medium text-[11px]">{{ item.duration }}</span>
+                    <div class="pt-1.5 sm:pt-3 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 sm:gap-2 text-xs">
+                      <div class="flex items-center space-x-1 text-slate-500">
+                        <Clock class="w-3 h-3 sm:w-3.5 sm:h-3.5 text-red-500 shrink-0" />
+                        <span class="font-medium text-[9.5px] sm:text-[11px]">{{ item.duration }}</span>
                       </div>
 
                       <button
                         type="button"
                         @click="toggleTip(item.step)"
-                        class="py-1.5 -my-1.5 text-[11px] font-bold text-red-600 hover:text-red-700 flex items-center space-x-1 transition-colors cursor-pointer"
+                        class="py-0.5 text-[9.5px] sm:text-[11px] font-bold text-red-600 hover:text-red-700 flex items-center space-x-0.5 sm:space-x-1 transition-colors cursor-pointer self-start sm:self-auto"
                       >
-                        <span>{{ expandedTips.includes(item.step) ? (isEn ? 'Close Guide' : 'Tutup Panduan') : (isEn ? 'HR Success Tips' : 'Tips Sukses HR') }}</span>
+                        <span>{{ expandedTips.includes(item.step) ? (isEn ? 'Close Guide' : 'Tutup Panduan') : (isEn ? 'HR Tips' : 'Tips HR') }}</span>
                         <ChevronDown 
-                          class="w-3.5 h-3.5 transition-transform duration-200"
+                          class="w-3 h-3 sm:w-3.5 sm:h-3.5 transition-transform duration-200 shrink-0"
                           :class="expandedTips.includes(item.step) ? 'rotate-180' : ''"
                         />
                       </button>
@@ -627,11 +627,11 @@ onUnmounted(() => {
                     <!-- Expandable Tip Accordion -->
                     <div 
                       v-if="expandedTips.includes(item.step)"
-                      class="mt-2 p-3 rounded-xl bg-amber-50/80 border border-amber-200/80 text-[11px] text-amber-900 space-y-1 animate-in fade-in duration-200"
+                      class="mt-1.5 p-2 sm:p-3 rounded-lg sm:rounded-xl bg-amber-50/90 border border-amber-200/90 text-[9.5px] sm:text-[11px] text-amber-900 space-y-0.5 sm:space-y-1 animate-in fade-in duration-200"
                     >
                       <p class="font-bold flex items-center space-x-1 text-amber-800">
-                        <Sparkles class="w-3 h-3 text-amber-600" />
-                        <span>{{ isEn ? 'Guidance from HR Team:' : 'Panduan dari Tim HRD:' }}</span>
+                        <Sparkles class="w-2.5 h-2.5 text-amber-600 shrink-0" />
+                        <span>{{ isEn ? 'HR Guidance:' : 'Panduan Tim HRD:' }}</span>
                       </p>
                       <p class="text-amber-800 leading-relaxed">
                         {{ item.tip }}

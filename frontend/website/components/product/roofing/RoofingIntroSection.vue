@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useI18n } from '~/composables/useI18n'
+import { translateProductText } from '~/utils/productTranslations'
 
 const { locale } = useI18n()
 const isEn = computed(() => locale.value === 'en')
@@ -56,11 +57,11 @@ withDefaults(
       <!-- Professional Company Profile Heading & Description -->
       <div class="max-w-3xl mx-auto space-y-2.5 px-2">
         <h2 class="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-900 tracking-tight leading-snug">
-          {{ heading }}
+          {{ translateProductText(heading, locale) }}
         </h2>
 
         <p class="text-center text-xs sm:text-sm md:text-base text-slate-600 leading-relaxed font-normal max-w-2xl mx-auto">
-          {{ description }}
+          {{ translateProductText(description, locale) }}
         </p>
       </div>
     </div>
@@ -91,7 +92,7 @@ withDefaults(
               :class="showcaseItems[0].align === 'left' ? 'text-left' : showcaseItems[0].align === 'right' ? 'text-right' : 'text-center sm:text-left'"
             >
               <h4 class="text-sm sm:text-lg lg:text-xl font-normal text-slate-800 leading-snug">
-                {{ showcaseItems[0].title }}
+                {{ translateProductText(showcaseItems[0].title, locale) }}
               </h4>
             </div>
           </div>
@@ -114,7 +115,7 @@ withDefaults(
               </div>
               <div class="w-full sm:w-[50%] pt-1 sm:pt-0 text-center sm:text-left">
                 <h4 class="text-xs sm:text-sm lg:text-base font-normal text-slate-800 leading-snug line-clamp-2">
-                  {{ showcaseItems[1].title }}
+                  {{ translateProductText(showcaseItems[1].title, locale) }}
                 </h4>
               </div>
             </div>
@@ -126,7 +127,7 @@ withDefaults(
             >
               <div class="w-full text-center pt-0.5 sm:pt-1">
                 <h4 class="text-xs sm:text-sm lg:text-base font-normal text-slate-800 leading-snug line-clamp-2">
-                  {{ showcaseItems[1].title }}
+                  {{ translateProductText(showcaseItems[1].title, locale) }}
                 </h4>
               </div>
               <div class="relative w-full h-[80px] sm:h-[120px] lg:h-[145px] flex items-center justify-center overflow-hidden bg-transparent rounded-xl">

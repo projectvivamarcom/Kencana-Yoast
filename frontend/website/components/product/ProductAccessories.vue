@@ -1,8 +1,9 @@
 <script setup lang="ts">
 import type { AccessoryItem } from '~/composables/useCeilingProduct'
 import { useI18n } from '~/composables/useI18n'
+import { translateProductText } from '~/utils/productTranslations'
 
-const { t } = useI18n()
+const { t, locale } = useI18n()
 
 defineProps<{
   accessories: AccessoryItem[]
@@ -21,45 +22,54 @@ defineProps<{
         </h2>
       </div>
 
-      <!-- Cards: items-start so height follows content, no forced stretch -->
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 max-w-4xl mx-auto items-start">
+      <!-- Cards Grid (2 Columns on Mobile) -->
+      <div
+        class="grid gap-3 sm:gap-6 lg:gap-8 items-start"
+        :class="accessories.length === 2
+          ? 'grid-cols-2 max-w-4xl mx-auto'
+          : accessories.length === 1
+            ? 'grid-cols-1 max-w-md mx-auto'
+            : 'grid-cols-2 md:grid-cols-3 max-w-5xl mx-auto'"
+      >
         <div
           v-for="item in accessories"
           :key="item.name"
-          class="bg-white rounded-xl border border-slate-200 overflow-hidden transition-shadow duration-300 hover:shadow-md"
+          class="bg-white rounded-xl sm:rounded-2xl border border-slate-200 overflow-hidden transition-shadow duration-300 hover:shadow-md flex flex-col h-full"
         >
           <!-- Product Photo -->
-          <div class="w-full h-32 sm:h-36 bg-white flex items-center justify-center border-b border-slate-100 p-2">
+          <div class="w-full h-24 sm:h-36 bg-white flex items-center justify-center border-b border-slate-100 p-2 sm:p-3">
             <img
               :src="item.image"
               :alt="item.name"
-              class="max-h-[75%] max-w-[75%] object-contain hover:scale-105 transition-transform duration-300"
+              class="max-h-[85%] max-w-[85%] object-contain hover:scale-105 transition-transform duration-300"
               loading="lazy"
             />
           </div>
 
           <!-- Content -->
-          <div class="p-5 sm:p-6">
-            <h3 class="text-base sm:text-lg font-bold text-slate-900 tracking-tight mb-4">
-              {{ item.name }}
-            </h3>
+          <div class="p-3 sm:p-6 flex-1 flex flex-col justify-between">
+            <div class="mb-2 sm:mb-4">
+              <h3 class="text-xs sm:text-lg font-bold text-slate-900 tracking-tight mb-1 sm:mb-2 leading-snug">
+                {{ translateProductText(item.name, locale) }}
+              </h3>
 
-            <p class="text-xs sm:text-sm text-slate-500 leading-relaxed mb-4">
-              {{ item.description }}
-            </p>
+              <p class="text-[11px] sm:text-sm text-slate-500 leading-relaxed font-normal">
+                {{ translateProductText(item.description, locale) }}
+              </p>
+            </div>
 
             <!-- Specs -->
-            <div class="pt-4 border-t border-slate-100 space-y-2">
+            <div class="pt-2 sm:pt-4 border-t border-slate-100 space-y-1.5 sm:space-y-2 bg-slate-50/50 -mx-3 -mb-3 sm:-mx-6 sm:-mb-6 p-2.5 sm:p-4 rounded-b-xl sm:rounded-b-2xl">
               <div
                 v-for="spec in item.specs"
                 :key="spec.label"
-                class="flex text-xs sm:text-sm gap-3"
+                class="flex flex-col sm:flex-row text-[10px] sm:text-xs gap-0.5 sm:gap-3 leading-tight"
               >
-                <span class="w-20 sm:w-24 shrink-0 font-semibold text-slate-500">
-                  {{ spec.label }}
+                <span class="sm:w-24 shrink-0 font-bold text-slate-500 text-[10px] sm:text-xs">
+                  {{ translateProductText(spec.label, locale) }}
                 </span>
-                <span class="text-slate-700">
-                  {{ spec.value }}
+                <span class="text-slate-700 font-medium text-[10px] sm:text-sm mt-0.5 sm:mt-0">
+                  {{ translateProductText(spec.value, locale) }}
                 </span>
               </div>
             </div>
