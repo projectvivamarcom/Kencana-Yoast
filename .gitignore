@@ -40,3 +40,7 @@ frontend/admin/public/assets
 
 # Video master raw files (exceeds GitHub limits)
 *.mov
+
+# Archive deployment files
+*.zip
+*.tar.gz

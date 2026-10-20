@@ -1,0 +1,170 @@
+name: 🚀 Deploy Kencana ke Niagahoster
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  # ─────────────────────────────────────────
+  # JOB 1: Build Nuxt 3 Website
+  # ─────────────────────────────────────────
+  build-nuxt:
+    name: Build Nuxt 3 Website
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout kode
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install dependencies Nuxt
+        working-directory: frontend/website
+        run: npm ci
+
+      - name: Build Nuxt untuk production
+        working-directory: frontend/website
+        env:
+          AI_PROVIDER: gemini
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: gemini-3.5-flash-lite
+          QDRANT_URL: ${{ secrets.QDRANT_URL }}
+          QDRANT_API_KEY: ${{ secrets.QDRANT_API_KEY }}
+          QDRANT_COLLECTION: Chatbot-Mican-Kencana
+          NUXT_PUBLIC_API_BASE: ''
+        run: npm run build
+
+      - name: Upload artifact Nuxt Server
+        uses: actions/upload-artifact@v4
+        with:
+          name: nuxt-server
+          path: frontend/website/.output/server
+          retention-days: 1
+
+      - name: Upload artifact Nuxt Assets
+        uses: actions/upload-artifact@v4
+        with:
+          name: nuxt-assets
+          path: frontend/website/.output/public/_nuxt
+          retention-days: 1
+
+  # ─────────────────────────────────────────
+  # JOB 2: Build Vue 3 Admin Portal
+  # ─────────────────────────────────────────
+  build-admin:
+    name: Build Admin Portal Vue 3
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout kode
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install dependencies Admin
+        working-directory: frontend/admin
+        run: npm ci
+
+      - name: Build Admin untuk production
+        working-directory: frontend/admin
+        env:
+          VITE_API_BASE_URL: https://kencanaindonesia.co.id/api/v1
+        run: npm run build
+
+      - name: Upload artifact Admin
+        uses: actions/upload-artifact@v4
+        with:
+          name: admin-dist
+          path: frontend/admin/dist
+          retention-days: 1
+
+  # ─────────────────────────────────────────
+  # JOB 3: Deploy ke Niagahoster via SSH
+  # ─────────────────────────────────────────
+  deploy:
+    name: Deploy ke Hosting
+    runs-on: ubuntu-latest
+    needs: [build-nuxt, build-admin]
+
+    steps:
+      - name: Download Nuxt Server
+        uses: actions/download-artifact@v4
+        with:
+          name: nuxt-server
+          path: ./deploy/server
+
+      - name: Download Nuxt Assets
+        uses: actions/download-artifact@v4
+        with:
+          name: nuxt-assets
+          path: ./deploy/assets
+
+      - name: Download Admin Portal
+        uses: actions/download-artifact@v4
+        with:
+          name: admin-dist
+          path: ./deploy/admin
+
+      - name: Setup SSH
+        run: |
+          mkdir -p ~/.ssh
+          echo "${{ secrets.SSH_PRIVATE_KEY }}" > ~/.ssh/id_rsa
+          chmod 600 ~/.ssh/id_rsa
+          ssh-keyscan -p ${{ secrets.SSH_PORT }} -H ${{ secrets.SSH_HOST }} >> ~/.ssh/known_hosts
+
+      - name: Siapkan folder tujuan di hosting
+        run: |
+          ssh -p ${{ secrets.SSH_PORT }} -i ~/.ssh/id_rsa ${{ secrets.SSH_USERNAME }}@${{ secrets.SSH_HOST }} \
+            "mkdir -p /home/${{ secrets.SSH_USERNAME }}/nuxt-web/.output/server \
+                      /home/${{ secrets.SSH_USERNAME }}/nuxt-web/.output/public/_nuxt \
+                      /home/${{ secrets.SSH_USERNAME }}/nuxt-web/tmp \
+                      /home/${{ secrets.SSH_USERNAME }}/public_html/_nuxt \
+                      /home/${{ secrets.SSH_USERNAME }}/public_html/admin"
+
+      - name: Deploy Nuxt Server (.output/server)
+        run: |
+          rsync -avz --delete \
+            -e "ssh -p ${{ secrets.SSH_PORT }} -i ~/.ssh/id_rsa" \
+            ./deploy/server/ \
+            ${{ secrets.SSH_USERNAME }}@${{ secrets.SSH_HOST }}:/home/${{ secrets.SSH_USERNAME }}/nuxt-web/.output/server/
+
+      - name: Deploy Nuxt Assets ke nuxt-web dan public_html
+        run: |
+          rsync -avz --delete \
+            -e "ssh -p ${{ secrets.SSH_PORT }} -i ~/.ssh/id_rsa" \
+            ./deploy/assets/ \
+            ${{ secrets.SSH_USERNAME }}@${{ secrets.SSH_HOST }}:/home/${{ secrets.SSH_USERNAME }}/nuxt-web/.output/public/_nuxt/
+
+          rsync -avz --delete \
+            -e "ssh -p ${{ secrets.SSH_PORT }} -i ~/.ssh/id_rsa" \
+            ./deploy/assets/ \
+            ${{ secrets.SSH_USERNAME }}@${{ secrets.SSH_HOST }}:/home/${{ secrets.SSH_USERNAME }}/public_html/_nuxt/
+
+      - name: Deploy Admin Portal ke public_html/admin
+        run: |
+          rsync -avz --delete \
+            -e "ssh -p ${{ secrets.SSH_PORT }} -i ~/.ssh/id_rsa" \
+            ./deploy/admin/ \
+            ${{ secrets.SSH_USERNAME }}@${{ secrets.SSH_HOST }}:/home/${{ secrets.SSH_USERNAME }}/public_html/admin/
+
+      - name: Fix Permissions & Restart Node.js
+        run: |
+          ssh -p ${{ secrets.SSH_PORT }} -i ~/.ssh/id_rsa ${{ secrets.SSH_USERNAME }}@${{ secrets.SSH_HOST }} \
+            "find /home/${{ secrets.SSH_USERNAME }}/nuxt-web/.output -type d -exec chmod 755 {} + 2>/dev/null || true; \
+             find /home/${{ secrets.SSH_USERNAME }}/nuxt-web/.output -type f -exec chmod 644 {} + 2>/dev/null || true; \
+             find /home/${{ secrets.SSH_USERNAME }}/public_html/_nuxt -type d -exec chmod 755 {} + 2>/dev/null || true; \
+             find /home/${{ secrets.SSH_USERNAME }}/public_html/_nuxt -type f -exec chmod 644 {} + 2>/dev/null || true; \
+             find /home/${{ secrets.SSH_USERNAME }}/public_html/admin -type d -exec chmod 755 {} + 2>/dev/null || true; \
+             find /home/${{ secrets.SSH_USERNAME }}/public_html/admin -type f -exec chmod 644 {} + 2>/dev/null || true; \
+             touch /home/${{ secrets.SSH_USERNAME }}/nuxt-web/tmp/restart.txt 2>/dev/null || true; \
+             echo '✅ All files deployed and permissions fixed!'"
+
+      - name: Notifikasi Selesai
+        run: echo "🚀 Deploy Kencana Indonesia berhasil dipublikasikan!"

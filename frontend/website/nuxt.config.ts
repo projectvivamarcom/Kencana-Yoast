@@ -75,9 +75,9 @@ export default defineNuxtConfig({
       meta: [
         { charset: 'utf-8' },
         { name: 'viewport', content: 'width=device-width, initial-scale=1, viewport-fit=cover' },
-        { 
-          name: 'description', 
-          content: 'Kencana adalah produsen terkemuka baja ringan, genteng metal, hollow plafon, dan spandek berstandar SNI di Indonesia. Kokoh, presisi, dan terpercaya.' 
+        {
+          name: 'description',
+          content: 'Kencana adalah produsen terkemuka baja ringan, genteng metal, hollow plafon, dan spandek berstandar SNI di Indonesia. Kokoh, presisi, dan terpercaya.'
         }
       ],
       link: [
@@ -85,9 +85,9 @@ export default defineNuxtConfig({
         { rel: 'preload', as: 'font', type: 'font/woff2', href: '/fonts/Figtree-Variable.woff2', crossorigin: '' },
         { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
         { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' },
-        { 
-          rel: 'stylesheet', 
-          href: 'https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&display=swap' 
+        {
+          rel: 'stylesheet',
+          href: 'https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&display=swap'
         }
       ]
     }
@@ -96,5 +96,15 @@ export default defineNuxtConfig({
   tailwindcss: {
     cssPath: '~/assets/css/main.css',
     configPath: 'tailwind.config.js'
+  },
+
+  // Fix cPanel: Hindari folder '_' yang sering gagal saat di-extract di cPanel File Manager
+  nitro: {
+    rollupConfig: {
+      output: {
+        chunkFileNames: 'chunks/nitro/[name].mjs',
+        entryFileNames: 'index.mjs'
+      }
+    }
   }
 })
