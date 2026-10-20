@@ -357,15 +357,50 @@ const initInitialGreeting = () => {
 }
 
 // Watch perubahan bahasa (locale)
-watch(locale, (newLoc) => {
-  // Jika hanya ada pesan sambutan awal, update teksnya secara dinamis
-  if (messages.value.length === 1 && messages.value[0].id === 'msg-welcome-1') {
-    messages.value[0].content = getInitialGreetingText(newLoc)
-    saveChatState()
+watch(locale, async (newLoc) => {
+  // 1. Selalu perbarui pesan sambutan awal ke bahasa terpilih
+  const welcomeMsg = messages.value.find(m => m.id === 'msg-welcome-1')
+  if (welcomeMsg) {
+    welcomeMsg.content = getInitialGreetingText(newLoc)
   }
-  // Reset chip saran ke default bahasa terpilih jika belum ada obrolan mendalam
-  if (messages.value.length <= 1) {
-    suggestionChips.value = defaultChips.value
+
+  // 2. Selalu perbarui chip saran ke bahasa yang baru dipilih
+  suggestionChips.value = defaultChips.value
+
+  // 3. Terjemahkan balasan bot terakhir secara otomatis jika ada percakapan aktif
+  const botMsgs = messages.value.filter(m => m.role === 'assistant' && m.id !== 'msg-welcome-1')
+  const lastBotMsg = botMsgs[botMsgs.length - 1]
+
+  if (lastBotMsg && !isLoading.value) {
+    const targetLang = newLoc === 'en' ? 'English' : 'Bahasa Indonesia'
+    isLoading.value = true
+    try {
+      const response = await fetch('/api/chat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          message: `Please translate the following response completely and naturally into ${targetLang}. Preserve all bullet points, numbers, and links:\n\n${lastBotMsg.content}`,
+          locale: newLoc
+        })
+      })
+
+      if (response.ok) {
+        const data = await response.json()
+        if (data && data.reply) {
+          lastBotMsg.content = data.reply
+          if (data.suggestions && Array.isArray(data.suggestions) && data.suggestions.length > 0) {
+            suggestionChips.value = data.suggestions
+          }
+        }
+      }
+    } catch (err) {
+      console.warn('Gagal menerjemahkan respons chatbot secara otomatis:', err)
+    } finally {
+      isLoading.value = false
+      saveChatState()
+    }
+  } else {
+    saveChatState()
   }
 })
 

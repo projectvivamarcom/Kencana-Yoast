@@ -549,18 +549,26 @@ export default defineEventHandler(async (event) => {
 
   // ── Bangun System Prompt
   const basePrompt = await getSystemInstructions()
-  let activeSystemPrompt = basePrompt
+  
+  // Perintah bahasa wajib di paling atas agar selalu dipatuhi model AI
+  let languageDirective = ''
+  if (isEnglish) {
+    languageDirective = `[SUPER CRITICAL - MANDATORY LANGUAGE: ENGLISH]
+The user or website interface has explicitly set the active language to ENGLISH.
+YOU MUST RESPOND 100% IN FLUENT, PROFESSIONAL ENGLISH.
+Even if the user's input/question is written in Indonesian, slang, or mixed terms (e.g., "kalua bangun rumah", "butuh berapa batang", "harga berapa"), you MUST understand their intent and write your entire response, recommendations, calculations, bullet points, and link descriptions exclusively in ENGLISH.
+DO NOT use any Indonesian words in your answer.`
+  } else {
+    languageDirective = `[SUPER CRITICAL - MANDATORY LANGUAGE: BAHASA INDONESIA]
+Bahasa aktif adalah BAHASA INDONESIA. Jawab ramah, santun, jelas, dan profesional 100% dalam Bahasa Indonesia.`
+  }
+
+  let activeSystemPrompt = `${languageDirective}\n\n${basePrompt}`
   if (retrievedContext) {
     activeSystemPrompt += `\n\nInfo Kencana relevan dari database:\n${retrievedContext}`
   }
   if (userImage) {
     activeSystemPrompt += `\n\nAnalisis foto: Bedakan Reng (topi ceper, sayap ke luar) vs Kanal C (C tegak, bibir ke dalam). Jawab sinkron dengan pertanyaan user.`
-  }
-
-  if (isEnglish) {
-    activeSystemPrompt += `\n\n[CRITICAL LANGUAGE INSTRUCTION]: The user is speaking in ENGLISH (or current site locale is English). You MUST reply fluently, politely, and professionally in ENGLISH. Use English technical terminology and link labels.`
-  } else {
-    activeSystemPrompt += `\n\n[PANDUAN BAHASA]: Pengguna menggunakan Bahasa Indonesia. Jawab ramah, santun, dan profesional dalam Bahasa Indonesia. Pastikan jawaban sinkron dan menjawab langsung apa yang ditanyakan.`
   }
 
   let aiReply = ''
