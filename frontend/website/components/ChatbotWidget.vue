@@ -878,7 +878,7 @@ const copyToClipboard = async (msg: ChatMessage) => {
     <!-- 1. Floating Launcher (SELALU Tetap di Pojok Kanan Bawah) -->
     <div
       v-if="!isOpen || isMinimized"
-      class="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 flex items-center select-none font-sans pointer-events-auto"
+      class="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-[1000000] flex items-center select-none font-sans pointer-events-auto"
     >
       <!-- White Pill Popup (Tanya MiCan! Siap membantu Anda) -->
       <Transition
@@ -939,7 +939,7 @@ const copyToClipboard = async (msg: ChatMessage) => {
 
       <!-- Avatar MiCan Bulat Merah (Sesuai Gambar Mockup) -->
       <button
-        @click="isOpen ? toggleMinimize() : openChat('welcome')"
+        @click="openChat('welcome')"
         @mouseenter="!isBannerVisible ? (isBannerVisible = true) : null"
         class="relative z-10 w-16 h-16 sm:w-18 sm:h-18 rounded-full p-0.5 bg-gradient-to-tr from-red-600 via-[#E3000F] to-rose-500 ring-[3px] ring-white shadow-[0_6px_25px_rgba(227,0,15,0.45)] hover:shadow-[0_8px_30px_rgba(227,0,15,0.6)] hover:scale-105 active:scale-95 transition-all duration-300 group shrink-0 focus:outline-none flex items-center justify-center cursor-pointer"
         aria-label="Buka Chatbot MiCan"
@@ -972,7 +972,7 @@ const copyToClipboard = async (msg: ChatMessage) => {
     >
       <div
         v-if="isOpen && !isMinimized"
-        class="fixed z-50 font-sans pointer-events-auto"
+        class="fixed z-[1000000] font-sans pointer-events-auto"
         :class="isExpanded
           ? 'inset-0 flex items-center justify-center p-3 sm:p-6'
           : 'bottom-4 right-4 sm:bottom-6 sm:right-6 origin-bottom-right'"

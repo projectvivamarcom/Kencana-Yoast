@@ -19,6 +19,8 @@ const props = withDefaults(defineProps<Props>(), {
 const isOpen = ref(false)
 let timer: ReturnType<typeof setTimeout> | null = null
 
+const PROMO_SESSION_KEY = 'kencana_promo_dismissed_session'
+
 const openPopup = () => {
   isOpen.value = true
   if (typeof document !== 'undefined') {
@@ -28,6 +30,9 @@ const openPopup = () => {
 
 const closePopup = () => {
   isOpen.value = false
+  if (typeof window !== 'undefined') {
+    sessionStorage.setItem(PROMO_SESSION_KEY, 'true')
+  }
   if (typeof document !== 'undefined') {
     document.body.style.overflow = ''
   }
@@ -49,6 +54,7 @@ onMounted(() => {
   }
 
   // Tampilkan popup dengan delay halus setelah halaman termuat
+  if (typeof window !== 'undefined' && sessionStorage.getItem(PROMO_SESSION_KEY)) return
   timer = setTimeout(() => {
     openPopup()
   }, props.delay)
