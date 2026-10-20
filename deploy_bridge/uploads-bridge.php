@@ -16,7 +16,15 @@ $candidates = [
     '/home/u1319885/public_html/images/articles/content/' . $filename,
     '/home/u1319885/public_html/assets/img/' . $filename,
     '/home/u1319885/public_html/images/products/' . $filename,
+    '/home/u1319885/public_html/images/' . $filename,
 ];
+
+// Cek versi tanpa akhiran resolusi (-1024x576 dll)
+$cleanName = preg_replace('/-\d+x\d+(\.[a-zA-Z0-9]+)$/', '$1', $filename);
+if ($cleanName && $cleanName !== $filename) {
+    $candidates[] = '/home/u1319885/public_html/images/articles/' . $cleanName;
+    $candidates[] = '/home/u1319885/public_html/images/articles/content/' . $cleanName;
+}
 
 $found = null;
 foreach ($candidates as $cand) {
@@ -33,8 +41,19 @@ if (!$found) {
     }
 }
 
+if (!$found && $cleanName !== $filename) {
+    $glob = glob('/home/u1319885/public_html/images/articles/content/*_' . $cleanName);
+    if (!empty($glob) && file_exists($glob[0])) {
+        $found = $glob[0];
+    }
+}
+
+// Jika gambar tidak ditemukan, kembalikan 404 (JANGAN fallback ke logo perusahaan agar artikel tidak aneh)
 if (!$found) {
-    $found = '/home/u1319885/public_html/assets/img/Logo-Kencana-Ahlinya-Baja-Ringan.webp';
+    http_response_code(404);
+    header('Content-Type: text/plain');
+    echo 'Image not found';
+    exit;
 }
 
 $ext = strtolower(pathinfo($found, PATHINFO_EXTENSION));

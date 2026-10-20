@@ -280,8 +280,12 @@ const formattedContent = computed(() => {
   raw = raw.replace(/\[caption[^\]]*\]([\s\S]*?)\[\/caption\]/gi, (_match, inner) => {
     const imgMatch = inner.match(/(<a[^>]*>)?\s*(<img[^>]+>)\s*(<\/a>)?/i)
     if (imgMatch) {
-      const fullImgHtml = imgMatch[0]
-      const capText = inner.replace(fullImgHtml, '').trim()
+      let fullImgHtml = imgMatch[0]
+      // Tambahkan onerror fallback agar jika gambar tidak tersedia, figure otomatis disembunyikan rapi
+      if (!fullImgHtml.includes('onerror=')) {
+        fullImgHtml = fullImgHtml.replace(/<img\s+/i, '<img onerror="this.onerror=null; var f=this.closest(\'figure\'); if(f) f.style.display=\'none\'; else this.style.display=\'none\';" loading="lazy" ')
+      }
+      const capText = inner.replace(imgMatch[0], '').trim()
       const capHtml = capText
         ? `<figcaption class="wp-caption-text text-sm text-slate-500 mt-2.5 italic text-center font-medium">${capText}</figcaption>`
         : ''
