@@ -44,3 +44,6 @@ frontend/admin/public/assets
 # Archive deployment files
 *.zip
 *.tar.gz
+
+# SSH keys
+deploy_key*
