@@ -9,8 +9,9 @@ PassengerStartupFile app.js
 <IfModule mod_rewrite.c>
     RewriteEngine On
 
-    # Do not let Node.js intercept API, Admin, or static folders
-    RewriteRule ^api(/.*)?$ - [L]
+    # Laravel API pass-through (direct to PHP front controller)
+    RewriteRule ^api/v1(/.*)?$ /laravel-api/index.php [L,QSA]
+    RewriteRule ^laravel-api(/.*)?$ - [L]
     RewriteRule ^admin(/.*)?$ - [L]
     RewriteRule ^_nuxt(/.*)?$ - [L]
     RewriteRule ^assets(/.*)?$ - [L]

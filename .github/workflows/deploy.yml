@@ -131,7 +131,7 @@ jobs:
                       /home/${{ secrets.SSH_USERNAME }}/nuxt-web/tmp \
                       /home/${{ secrets.SSH_USERNAME }}/public_html/_nuxt \
                       /home/${{ secrets.SSH_USERNAME }}/public_html/admin \
-                      /home/${{ secrets.SSH_USERNAME }}/public_html/api \
+                      /home/${{ secrets.SSH_USERNAME }}/public_html/laravel-api \
                       /home/${{ secrets.SSH_USERNAME }}/public_html/assets \
                       /home/${{ secrets.SSH_USERNAME }}/public_html/images \
                       /home/${{ secrets.SSH_USERNAME }}/public_html/fonts"
@@ -166,8 +166,8 @@ jobs:
         run: |
           rsync -avz \
             -e "ssh -o StrictHostKeyChecking=no -p ${{ secrets.SSH_PORT }}" \
-            ./deploy_bridge/api/ \
-            ${{ secrets.SSH_USERNAME }}@${{ secrets.SSH_HOST }}:/home/${{ secrets.SSH_USERNAME }}/public_html/api/
+            ./deploy_bridge/laravel-api/ \
+            ${{ secrets.SSH_USERNAME }}@${{ secrets.SSH_HOST }}:/home/${{ secrets.SSH_USERNAME }}/public_html/laravel-api/
 
           rsync -avz \
             -e "ssh -o StrictHostKeyChecking=no -p ${{ secrets.SSH_PORT }}" \
@@ -217,8 +217,8 @@ jobs:
              find /home/${{ secrets.SSH_USERNAME }}/public_html/_nuxt -type f -exec chmod 644 {} + 2>/dev/null || true; \
              find /home/${{ secrets.SSH_USERNAME }}/public_html/admin -type d -exec chmod 755 {} + 2>/dev/null || true; \
              find /home/${{ secrets.SSH_USERNAME }}/public_html/admin -type f -exec chmod 644 {} + 2>/dev/null || true; \
-             find /home/${{ secrets.SSH_USERNAME }}/public_html/api -type d -exec chmod 755 {} + 2>/dev/null || true; \
-             find /home/${{ secrets.SSH_USERNAME }}/public_html/api -type f -exec chmod 644 {} + 2>/dev/null || true; \
+             find /home/${{ secrets.SSH_USERNAME }}/public_html/laravel-api -type d -exec chmod 755 {} + 2>/dev/null || true; \
+             find /home/${{ secrets.SSH_USERNAME }}/public_html/laravel-api -type f -exec chmod 644 {} + 2>/dev/null || true; \
              find /home/${{ secrets.SSH_USERNAME }}/public_html/assets -type d -exec chmod 755 {} + 2>/dev/null || true; \
              find /home/${{ secrets.SSH_USERNAME }}/public_html/assets -type f -exec chmod 644 {} + 2>/dev/null || true; \
              find /home/${{ secrets.SSH_USERNAME }}/public_html/images -type d -exec chmod 755 {} + 2>/dev/null || true; \

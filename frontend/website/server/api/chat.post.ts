@@ -247,7 +247,7 @@ function getSmartKnowledgeReply(query: string, isEnglish: boolean): { reply: str
   }
 
   // 11. Harga / Price / Quotation
-  if (/\b(harga|biaya|pricelist|price|cost|how much|quote|quotation|pesan|beli|order)\b/.test(lower)) {
+  if (/\b(harga\w*|biaya\w*|pricelist|price|cost|how much|quote|quotation|pesan|beli|order)\b/.test(lower)) {
     if (isEnglish) {
       return {
         reply: `Official pricing for **KENCANA** lightweight steel depends on product profile (Truss C75, Batten/Reng, Corrugated Roofing, Floordeck), certified thickness (BMT/TCT), and order volume.\n\nKENCANA guarantees certified SNI thickness without compromise ("Kualitas Pasti, Tidak Tipu-Tipu").\n\n- For official project quotations & direct pricing:\n👉 [Contact Halo KENCANA via WhatsApp](https://wa.me/6281131158000)\n- For online purchases:\n👉 [Visit KENCANA Online Store](https://kencanastore.co.id/)\n- Browse catalog:\n👉 [Open Official Kencana Catalog](/katalog)`,
@@ -261,7 +261,7 @@ function getSmartKnowledgeReply(query: string, isEnglish: boolean): { reply: str
   }
 
   // 12. Kalkulator / Calculator / Estimasi
-  if (/\b(hitung|kalkulator|estimasi|kebutuhan|calculate|calculator|estimate)\b/.test(lower)) {
+  if (/\b(hitung\w*|kalkulator|estimasi|kebutuhan|calculate|calculator|estimate)\b/.test(lower)) {
     if (isEnglish) {
       return {
         reply: `You can easily calculate your roof material requirements using our interactive **KENCANA Lightweight Steel Calculator**:\n\n👉 [Open Lightweight Steel Calculator](/kalkulator-kencana)\n\nEnter your roof span, length, slope angle, and desired roof tile type to get instant estimation of Kanal C, Reng, screws, and roof sheets needed.`,
@@ -275,7 +275,7 @@ function getSmartKnowledgeReply(query: string, isEnglish: boolean): { reply: str
   }
 
   // 13. Distributor / Cabang / Store / Lokasi
-  if (/\b(distributor|cabang|toko|depo|agen|lokasi|branch|branches|store|dealer|where to buy|nearest)\b/.test(lower)) {
+  if (/\b(distributor|cabang\w*|toko|depo|agen|lokasi\w*|alamat\w*|branch|branches|store|dealer|where to buy|nearest)\b/.test(lower)) {
     if (isEnglish) {
       return {
         reply: `**KENCANA** has an extensive nationwide distribution network across Indonesia.\n\n- Find your nearest official branch or authorized dealer:\n👉 [Find Kencana Branches & Distributors](/distributor-kencana)\n\n- You can also consult our customer service directly:\n👉 [Contact Halo KENCANA via WhatsApp](https://wa.me/6281131158000)`,
@@ -524,9 +524,7 @@ export default defineEventHandler(async (event) => {
   // ─────────────────────────────────────────────
   if (!aiReply && config.geminiApiKey) {
     const geminiCandidates = [
-      config.geminiModel || 'gemini-3.5-flash-lite',
-      'gemini-3.5-flash',
-      'gemini-3.6-flash'
+      config.geminiModel || 'gemini-3.5-flash-lite'
     ]
 
     for (const geminiModel of geminiCandidates) {
@@ -598,6 +596,7 @@ export default defineEventHandler(async (event) => {
         const geminiRes = await fetch(geminiEndpoint, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
+          signal: AbortSignal.timeout(6000),
           body: JSON.stringify({
             system_instruction: { parts: [{ text: activeSystemPrompt }] },
             contents: geminiContents,
