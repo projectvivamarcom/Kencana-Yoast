@@ -472,20 +472,23 @@ onUnmounted(() => {
           class="bg-white rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-shadow duration-300 flex flex-col group"
         >
           <!-- Thumbnail (tampil gambar jika ada, atau placeholder default jika kosong) -->
-          <div class="aspect-[4/3] overflow-hidden bg-slate-100 flex items-center justify-center">
-            <img
-              v-if="article.image"
-              :src="article.image"
-              :alt="article.title"
-              loading="lazy"
-              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-              @error="(e) => { if (e && e.target) e.target.src = '/assets/img/Logo-Kencana-Ahlinya-Baja-Ringan.webp' }"
-            />
-            <div v-else class="w-full h-full flex flex-col items-center justify-center p-4 bg-slate-50 text-slate-300 select-none">
-              <svg class="w-10 h-10 stroke-[1.2] text-slate-300 mb-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="m2.25 15.75 5.159-5.159a2.25 2.25 0 0 1 3.182 0l5.159 5.159m-1.5-1.5 1.409-1.409a2.25 2.25 0 0 1 3.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 0 0 1.5-1.5V6a1.5 1.5 0 0 0-1.5-1.5H3.75A1.5 1.5 0 0 0 2.25 6v12a1.5 1.5 0 0 0 1.5 1.5Zm10.5-11.25h.008v.008h-.008V8.25Zm.375 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Z" />
-              </svg>
-              <span class="text-[10px] tracking-wider uppercase font-medium text-slate-400">{{ t('articles.no_image', {}, 'Tidak ada gambar') }}</span>
+          <div class="aspect-[4/3] overflow-hidden bg-slate-100 flex items-center justify-center relative">
+            <template v-if="article.image && !article.image.toLowerCase().includes('logo') && !article.image.toLowerCase().includes('default')">
+              <img
+                :src="article.image"
+                :alt="article.title"
+                loading="lazy"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                @error="(e) => { if (e && e.target) { e.target.style.display = 'none'; e.target.nextElementSibling && (e.target.nextElementSibling.style.display = 'flex'); } }"
+              />
+              <div class="hidden absolute inset-0 flex flex-col items-center justify-center p-6 bg-gradient-to-br from-slate-50 to-slate-200">
+                <img src="/assets/img/logokmb.png" alt="KENCANA" class="h-12 w-auto object-contain" />
+                <span class="mt-2 text-[10px] tracking-widest uppercase font-semibold text-slate-500">Kencana Indonesia</span>
+              </div>
+            </template>
+            <div v-else class="w-full h-full flex flex-col items-center justify-center p-6 bg-gradient-to-br from-slate-50 to-slate-200 group-hover:scale-105 transition-transform duration-500">
+              <img src="/assets/img/logokmb.png" alt="KENCANA" class="h-12 w-auto object-contain drop-shadow-sm" />
+              <span class="mt-2 text-[10px] tracking-widest uppercase font-semibold text-slate-500">Kencana Indonesia</span>
             </div>
           </div>
 

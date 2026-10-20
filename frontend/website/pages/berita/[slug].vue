@@ -495,8 +495,8 @@ useHead({
             <img 
               :src="currentArticle.image" 
               :alt="currentArticle.title" 
-              class="w-full h-[420px] object-cover group-hover:scale-105 transition duration-500"
-              @error="(e) => { if (e && e.target) e.target.src = '/assets/img/Logo-Kencana-Ahlinya-Baja-Ringan.webp' }"
+              :class="currentArticle.image && currentArticle.image.toLowerCase().includes('logo') ? 'w-full h-[420px] object-contain p-8 bg-slate-100' : 'w-full h-[420px] object-cover group-hover:scale-105 transition duration-500'"
+              @error="(e) => { if (e && e.target) e.target.src = '/assets/img/hero-berita.webp' }"
             >
             <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent p-4 text-xs text-gray-200 flex justify-between items-center">
               <span>{{ currentArticle.title }}</span>
