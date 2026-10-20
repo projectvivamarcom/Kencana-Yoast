@@ -40,7 +40,7 @@ export default defineNuxtConfig({
     groqModel: process.env.GROQ_MODEL || 'openai/gpt-oss-120b',
     groqVisionModel: process.env.GROQ_VISION_MODEL || 'qwen/qwen3.8-27b',
     geminiApiKey: process.env.GEMINI_API_KEY || '',
-    geminiModel: process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite',
+    geminiModel: process.env.GEMINI_MODEL || 'gemini-2.0-flash-lite',
     ollamaBaseUrl: process.env.OLLAMA_BASE_URL || 'http://127.0.0.1:11434',
     ollamaModel: process.env.OLLAMA_MODEL || 'llama3.2',
     ollamaApiKey: process.env.OLLAMA_API_KEY || '',

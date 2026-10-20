@@ -528,9 +528,9 @@ export default defineEventHandler(async (event) => {
   // ─────────────────────────────────────────────
   if (!aiReply && config.geminiApiKey) {
     const geminiCandidates = [
-      config.geminiModel || 'gemini-3.5-flash-lite',
-      'gemini-3.5-flash',
-      'gemini-flash-latest'
+      config.geminiModel || 'gemini-2.0-flash-lite',
+      'gemini-2.0-flash',
+      'gemini-1.5-flash'
     ]
 
     for (const geminiModel of geminiCandidates) {
