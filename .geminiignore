@@ -64,6 +64,33 @@ logs/
 # ─── Database Dumps (besar, bukan kode) ──────────────────────────
 database/*.sql
 database/migrate_wordpress_careers.js
+database/wpaj_*.sql
+
+# ─── Video Files (binary, besar) ─────────────────────────────────
+*.mp4
+*.mov
+*.webm
+*.avi
+*.mkv
+frontend/website/assets/img/vid/
+frontend/website/assets/docs/
+
+# ─── PDF & Dokumen Besar ──────────────────────────────────────────
+*.pdf
+
+# ─── 3D Model Files ───────────────────────────────────────────────
+*.skb
+*.skp
+*.glb
+*.gltf
+frontend/website/assets/talang/
+
+# ─── Gambar besar di assets (AI tidak bisa baca binary) ──────────
+frontend/website/assets/img/
+frontend/website/assets/
+
+# ─── Scratch / Temporary Files ────────────────────────────────────
+frontend/website/scratch/
 
 # ─── TypeScript Build Artifacts ───────────────────────────────────
 tsconfig.tsbuildinfo
