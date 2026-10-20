@@ -81,7 +81,7 @@ onUnmounted(() => {
       <div class="absolute inset-0 bg-[#00000066]" aria-hidden="true"></div>
 
       <!-- Slide Content Container (Center Aligned as per live site) -->
-      <div class="relative z-10 max-w-[1300px] mx-auto h-full px-6 sm:px-10 lg:px-16 flex flex-col justify-center items-center text-center pt-16 sm:pt-24 pb-12 sm:pb-16 animate-hero-content-down">
+      <div class="relative z-10 max-w-[1200px] mx-auto h-full px-4 sm:px-6 lg:px-8 flex flex-col justify-center items-center text-center pt-16 sm:pt-24 pb-12 sm:pb-16 animate-hero-content-down">
         <div class="max-w-4xl space-y-4 sm:space-y-6 flex flex-col items-center">
           <h1 class="text-2xl xs:text-3xl sm:text-5xl lg:text-[54px] font-normal text-white tracking-normal leading-[1.28] sm:leading-[1.38] drop-shadow-md">
             {{ slide.title }}

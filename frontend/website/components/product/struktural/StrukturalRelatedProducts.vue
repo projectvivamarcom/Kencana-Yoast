@@ -174,7 +174,7 @@ const otherProducts = computed(() => {
 
 <template>
   <section id="ProdukTerkait" class="py-12 sm:py-16 bg-white border-t border-slate-200 scroll-mt-28">
-    <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-12">
+    <div class="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8">
       <!-- Section Header -->
       <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 sm:mb-10 gap-4">
         <div>

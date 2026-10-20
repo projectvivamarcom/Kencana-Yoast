@@ -350,7 +350,7 @@ onUnmounted(() => {
 </section>
 
     <!-- ========== BREADCRUMB ========== -->
-    <div id="articles-content" class="max-w-[1300px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-16 pt-6 sm:pt-8 pb-2">
+    <div id="articles-content" class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8 pb-2">
       <div class="flex items-center gap-1.5 text-xs sm:text-sm text-gray-500 flex-wrap">
         <NuxtLink to="/" class="hover:text-[#E3000F] transition-colors font-medium">{{ t('breadcrumb.home', {}, 'Home') }}</NuxtLink>
         <span class="text-gray-400">/</span>
@@ -359,7 +359,7 @@ onUnmounted(() => {
     </div>
 
     <!-- ========== FILTER & SORT BAR ========== -->
-    <div class="max-w-[1300px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-16 pt-6 sm:pt-8 pb-5 sm:pb-6">
+    <div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8 pb-5 sm:pb-6">
       <div class="flex flex-col items-center gap-4">
 
         <!-- Category text tabs: scrollable horizontal on mobile, wraps on wider screens -->
@@ -461,7 +461,7 @@ onUnmounted(() => {
     </div>
 
     <!-- ========== ARTICLES GRID (flat card style, responsif penuh) ========== -->
-    <section class="max-w-[1300px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-16 pt-4 sm:pt-6">
+    <section class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 pt-4 sm:pt-6">
       <div
         v-if="paginatedArticles.length"
         class="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-5 lg:gap-6"
@@ -548,7 +548,7 @@ onUnmounted(() => {
     </section>
 
     <!-- ========== PAGINATION ========== -->
-    <section v-if="totalPages > 1" class="max-w-[1300px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-16 pt-8 sm:pt-10 pb-10 sm:pb-16">
+    <section v-if="totalPages > 1" class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-10 pb-10 sm:pb-16">
       <div class="flex items-center justify-center gap-x-3 sm:gap-x-4">
         <!-- Tombol Halaman Sebelumnya -->
         <button

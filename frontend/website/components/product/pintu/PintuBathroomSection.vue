@@ -27,7 +27,7 @@ const emit = defineEmits<{
 
 <template>
   <section id="pintu-kamar-mandi" class="w-full py-16 sm:py-24 bg-white border-b border-slate-200 scroll-mt-24">
-    <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-12">
+    <div class="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8">
       <!-- Section Header -->
       <div class="max-w-3xl mb-12 sm:mb-16">
         <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider text-red-600 bg-red-50 border border-red-100 mb-3 shadow-2xs">

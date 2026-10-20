@@ -453,7 +453,7 @@ onUnmounted(() => {
     <div class="hero-fan-ribs absolute inset-0 pointer-events-none" aria-hidden="true"></div>
 
     <!-- Hero Content Container -->
-    <div class="relative z-10 max-w-[1280px] w-full mx-auto px-5 sm:px-10 lg:px-16 pt-20 pb-12 sm:pt-22 sm:pb-14">
+    <div class="relative z-10 max-w-[1200px] w-full mx-auto px-4 sm:px-6 lg:px-8 pt-20 pb-12 sm:pt-22 sm:pb-14">
       <div class="hero-text max-w-3xl space-y-3.5 sm:space-y-4">
         <!-- Corporate Badge -->
         <div class="inline-flex items-center space-x-2.5 px-3.5 sm:px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-[10px] sm:text-xs font-semibold tracking-wider text-red-300 uppercase shadow-inner">
@@ -513,7 +513,7 @@ onUnmounted(() => {
 </section>
 
     <!-- MAIN CONTENT WRAPPER -->
-    <div id="karir-content" class="max-w-[1280px] mx-auto px-5 sm:px-10 lg:px-16 py-12 sm:py-24 space-y-14 sm:space-y-28">
+    <div id="karir-content" class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-24 space-y-14 sm:space-y-28">
 
       <!-- 2. SECTION: ALUR REKRUTMEN (Alternating Central Timeline) -->
       <section id="alur-rekrutmen" class="space-y-10 sm:space-y-12 scroll-mt-24">

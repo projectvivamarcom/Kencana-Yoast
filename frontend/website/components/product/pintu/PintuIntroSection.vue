@@ -37,7 +37,7 @@ withDefaults(
 <template>
   <section class="w-full overflow-hidden bg-white">
     <!-- 1. Intro Section: Centered Standing Product Visual & Professional Typography (Matches Ceiling & Louvre) -->
-    <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-12 pt-10 sm:pt-14 pb-12 sm:pb-16 text-center">
+    <div class="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8 pt-10 sm:pt-14 pb-12 sm:pb-16 text-center">
       <!-- Centered Standing Product Visual -->
       <div v-if="standingImage" class="w-full flex justify-center items-center mb-8 sm:mb-10">
         <div class="w-full max-w-4xl h-[260px] sm:h-[320px] md:h-[360px] lg:h-[400px] flex items-center justify-center">
@@ -67,7 +67,7 @@ withDefaults(
       v-if="cards && cards.length >= 3"
       class="w-full bg-[#F8F9FA] border-y border-slate-200/70 py-6 sm:py-10 lg:py-14"
     >
-      <div class="max-w-[1280px] w-full mx-auto px-4 sm:px-6 lg:px-12">
+      <div class="max-w-[1140px] w-full mx-auto px-4 sm:px-6 lg:px-8">
 
         <!-- 2-Column Grid: Featured Large Card (Left: 7 cols) + 2 Stacked Cards (Right: 5 cols / 2 cols on mobile) -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 sm:gap-6 lg:gap-8 items-stretch">

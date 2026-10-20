@@ -107,8 +107,8 @@ const faqs = computed(() => {
 </script>
 
 <template>
-  <section class="py-16 sm:py-24 bg-white" id="faqs">
-    <div class="max-w-[1300px] mx-auto px-6 sm:px-10 lg:px-16 space-y-12">
+  <section class="py-12 sm:py-20 bg-white" id="faqs">
+    <div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 space-y-10 sm:space-y-12">
       <!-- Section Title (Screenshot 3) -->
       <div class="space-y-1.5 text-left max-w-4xl mx-auto">
         <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-500 tracking-tight">

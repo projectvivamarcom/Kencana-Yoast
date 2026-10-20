@@ -55,7 +55,7 @@ onUnmounted(() => {
     :class="isNavbarVisible ? 'top-16 sm:top-[72px] lg:top-20' : 'top-0 shadow-sm'"
     aria-label="Navigasi Sub Produk Para-Para"
   >
-    <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-12">
+    <div class="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8">
       <!-- Unified Red Navigation Capsule Bar matching official style -->
       <div class="w-full bg-[#E31E24] text-white rounded-2xl shadow-sm px-1.5 sm:px-4 py-2 sm:py-2.5 flex items-center justify-between overflow-x-auto no-scrollbar gap-1 sm:gap-2">
         <button

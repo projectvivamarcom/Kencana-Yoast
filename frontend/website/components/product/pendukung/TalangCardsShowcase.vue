@@ -75,7 +75,7 @@ const emit = defineEmits<{
 <template>
   <section class="talang-cards-showcase relative w-full bg-white pt-8 sm:pt-12 lg:pt-14 pb-10 sm:pb-14 overflow-hidden border-b border-slate-200/80 select-none">
     
-    <div class="relative z-20 max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-12">
+    <div class="relative z-20 max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8">
 
       <!-- 6 Cards Grid (Interactive to 3D Viewer) -->
       <div class="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4 lg:gap-5">

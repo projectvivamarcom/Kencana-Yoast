@@ -17,7 +17,7 @@ withDefaults(
 
 <template>
   <section class="w-full bg-[#F8F9FA] py-6 sm:py-10 lg:py-16 border-y border-slate-200/70">
-    <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-12">
+    <div class="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8">
 
       <!-- 2-Column Grid: Featured Large Card (Left: 7 cols) + 2 Stacked Cards (Right: 5 cols / 2 cols on mobile) -->
       <div v-if="showcaseItems && showcaseItems.length >= 3" class="grid grid-cols-1 lg:grid-cols-12 gap-3 sm:gap-6 lg:gap-8 items-stretch">

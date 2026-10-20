@@ -137,8 +137,8 @@ const filteredProducts = computed(() => {
 </script>
 
 <template>
-  <section class="py-16 sm:py-24 bg-gradient-to-b from-white via-slate-50/40 to-white" id="produk">
-    <div class="max-w-[1300px] mx-auto px-4 sm:px-8 lg:px-12">
+  <section class="py-12 sm:py-20 bg-gradient-to-b from-white via-slate-50/40 to-white" id="produk">
+    <div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
       <!-- Centered Section Title -->
       <div class="text-center mb-10 sm:mb-12">
         <h2 class="text-3xl sm:text-4xl lg:text-5xl font-normal text-slate-900 tracking-tight">
@@ -210,7 +210,7 @@ const filteredProducts = computed(() => {
           class="btn-figma btn-figma-white group"
         >
           <Layers class="w-4 h-4 text-[#E60000] transition-colors" />
-          <span>{{ locale === 'en' ? 'View Entire Kencana Product Catalog' : 'Lihat Seluruh Katalog Produk Kencana' }}</span>
+          <span>{{ locale === 'en' ? 'View Entire Kencana Product Catalog' : 'Lihat Seluruh Katalog Produk KENCANA' }}</span>
           <ArrowRight class="w-4 h-4 transition-transform group-hover:translate-x-1" />
         </NuxtLink>
       </div>

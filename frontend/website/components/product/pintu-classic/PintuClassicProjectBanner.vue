@@ -9,7 +9,7 @@ const isEn = computed(() => locale.value === 'en')
 
 <template>
   <section class="w-full bg-[#F9F9F9] pt-12 sm:pt-16 pb-8 sm:pb-12">
-    <div class="w-full max-w-[1240px] mx-auto px-4 sm:px-6">
+    <div class="w-full max-w-[1140px] mx-auto px-4 sm:px-6">
       <ProjectBannerCard
         :title="isEn ? 'Project References' : 'Referensi Proyek'"
         :tagline="isEn ? 'PORTFOLIO & ARCHITECTURAL INSPIRATION' : 'PORTOFOLIO & INSPIRASI ARSITEKTUR'"

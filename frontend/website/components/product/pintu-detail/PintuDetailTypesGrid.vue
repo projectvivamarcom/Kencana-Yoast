@@ -14,7 +14,7 @@ const emit = defineEmits<{
 
 <template>
   <section id="Tipe" class="w-full py-12 md:py-16 scroll-mt-24 border-t border-slate-100">
-    <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-12">
+    <div class="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8">
       <!-- Section Header -->
       <div class="flex items-center gap-3 mb-6">
         <span class="w-2.5 h-8 rounded-full bg-[#E31E24]" />

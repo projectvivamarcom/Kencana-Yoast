@@ -57,7 +57,7 @@ export const useDekoratifProducts = () => {
       {
         id: 'pintu',
         title: isEn ? 'Door' : 'Pintu',
-        href: '/produk-sub-dekoratif-pintu',
+        href: '/produk-sub-dekoratif-pintu-classic',
         image: '/images/produk-dekoratif/card-pintu.png',
         alt: isEn ? 'Kencana Decorative Door Products' : 'Produk Pintu Dekoratif Kencana',
         description: isEn

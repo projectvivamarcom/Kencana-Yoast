@@ -22,7 +22,7 @@ const scrollTo = (id: string) => {
 
 <template>
   <section id="overview" class="w-full py-16 sm:py-24 bg-white border-b border-slate-200 scroll-mt-24">
-    <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-12">
+    <div class="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8">
       <!-- Section Header: Editorial Corporate Styling -->
       <div class="max-w-3xl mb-14 sm:mb-20">
         <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider text-red-600 bg-red-50 border border-red-100 mb-3">

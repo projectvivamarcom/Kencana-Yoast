@@ -66,3 +66,4 @@ async function run() {
   await captureByText('http://localhost:3000', 'Kelebihan produk', 1366, 768, 'test_kelebihan_1366.png');
 }
 run();
+

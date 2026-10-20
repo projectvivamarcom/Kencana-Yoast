@@ -53,7 +53,7 @@ const nextModel = () => {
     />
     <div class="absolute inset-0 bg-gradient-to-r from-black/85 via-black/70 to-black/80" />
 
-    <div class="relative z-10 max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-12">
+    <div class="relative z-10 max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8">
       <!-- 1. Breadcrumbs Matching Live Site -->
       <nav aria-label="Breadcrumb" class="mb-6">
         <ol class="flex items-center flex-wrap gap-2 text-xs sm:text-sm text-slate-300 font-medium">

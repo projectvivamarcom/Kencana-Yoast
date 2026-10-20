@@ -305,29 +305,23 @@ onMounted(() => {
   50%      { transform: scaleY(1.08) skewX(-1.2deg); }
 }
 
-/* ===== KIPAS TERBUKA: kondisi awal tertutup (titik atas tengah), dianimasikan lewat JS ===== */
+/* ===== KIPAS TERBUKA: kondisi awal tertutup (titik bawah tengah), dianimasikan lewat JS ===== */
 .hero-fan {
   clip-path: polygon(50% 100%, 50% 100%, 50% 100%);
 }
 
-
-/* garis-garis lipatan kipas, memudar setelah terbuka */
-.hero-fan-ribs {
-  background: repeating-conic-gradient(
-    from -90deg at 50% 100%,
-    rgba(0, 0, 0, 0.28) 0deg 1deg,
-    rgba(255, 255, 255, 0.08) 1deg 8deg
-  );
-  animation: ribs-fade 1.8s ease-out 0.2s both;
+/* ===== FADE GELAP -> TERANG ===== */
+.hero-dim {
+  background: #000;
+  animation: dim-out 2.8s ease-in-out 0.2s both;
 }
 
-@keyframes ribs-fade {
+@keyframes dim-out {
   0%   { opacity: 1; }
-  70%  { opacity: 0.6; }
   100% { opacity: 0; }
 }
 
-/* teks muncul setelah kipas hampir terbuka */
+/* ===== TEKS MUNCUL SETELAH KIPAS HAMPIR TERBUKA ===== */
 .hero-text {
   opacity: 0;
   transform: translateY(24px);
@@ -339,7 +333,7 @@ onMounted(() => {
   to { opacity: 1; transform: translateY(0); }
 }
 
-/* gelombang putih naik setelah kipas terbuka */
+/* ===== GELOMBANG PUTIH NAIK SETELAH KIPAS TERBUKA ===== */
 .hero-wave {
   animation: wave-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) 1.5s both;
 }
@@ -349,14 +343,16 @@ onMounted(() => {
   to   { transform: translateY(0); opacity: 1; }
 }
 
+/* ===== REDUCED MOTION ===== */
 @media (prefers-reduced-motion: reduce) {
   .fan-blade { animation: none; }
   .hero-fan { clip-path: none; }
-  .hero-fan-ribs { animation: none; opacity: 0; }
+  .hero-dim { animation: none; opacity: 0; }
   .hero-text { animation: none; opacity: 1; transform: none; }
   .hero-wave { animation: none; }
 }
 </style>
+
 <template>
   <div class="font-sans bg-white overflow-x-hidden w-full">
 
@@ -373,12 +369,12 @@ onMounted(() => {
     />
     <div class="absolute inset-0 bg-[#00000066]" aria-hidden="true"></div>
 
-    <!-- Garis lipatan kipas -->
-    <div class="hero-fan-ribs absolute inset-0 pointer-events-none" aria-hidden="true"></div>
+<!-- Efek cahaya: gelap ke terang -->
+<div class="hero-glow absolute inset-0 pointer-events-none" aria-hidden="true"></div>
 
     <!-- Hero Content Overlay -->
     <div class="absolute inset-0 z-10 flex flex-col justify-center">
-      <div class="w-full max-w-[1340px] mx-auto px-5 sm:px-8 md:px-10 lg:px-16 pt-20 sm:pt-24 pb-4 sm:pb-16">
+      <div class="w-full max-w-[1200px] mx-auto px-4 sm:px-6 md:px-8 lg:px-8 pt-20 sm:pt-24 pb-4 sm:pb-16">
         <div class="max-w-full sm:max-w-md md:max-w-xl text-white">
           <h1 class="hero-text text-2xl xs:text-3xl sm:text-5xl lg:text-[64px] font-normal text-white leading-[1.2] sm:leading-[1.25] tracking-normal mb-2 sm:mb-5 drop-shadow-sm">
             {{ locale === 'en' ? 'Company' : 'Profil' }}<br />{{ locale === 'en' ? 'Profile' : 'Perusahaan' }}
@@ -413,7 +409,7 @@ onMounted(() => {
 
     <!-- ========== BREADCRUMB ========== -->
 <div id="about-content" class="bg-white px-5 sm:px-8 md:px-10 lg:px-16 pt-3 pb-3">
-        <div class="max-w-[1340px] mx-auto flex flex-wrap items-center gap-2 text-xs sm:text-sm text-slate-500">
+        <div class="max-w-[1200px] mx-auto flex flex-wrap items-center gap-2 text-xs sm:text-sm text-slate-500">
         <NuxtLink to="/" class="hover:text-red-600 transition-colors font-medium">{{ t('breadcrumb.home') }}</NuxtLink>
         <span class="text-slate-300">/</span>
         <span class="text-slate-900 font-bold">{{ t('breadcrumb.company') }}</span>
@@ -423,7 +419,7 @@ onMounted(() => {
 
   <!-- ========== SEJARAH SINGKAT ========== -->
 <section id="sejarah" class="pt-3 sm:pt-6 pb-8 sm:pb-16 md:pb-20 bg-white text-[#1A1A1A]">
-  <div class="max-w-[1340px] mx-auto px-5 sm:px-8 md:px-10 lg:px-16">
+  <div class="max-w-[1200px] mx-auto px-4 sm:px-6 md:px-8 lg:px-8">
     <div class="grid grid-cols-1 md:grid-cols-12 gap-5 md:gap-8 lg:gap-12 items-start">
 
       <!-- Title -->
@@ -514,7 +510,7 @@ onMounted(() => {
 
 <!-- ========== VISI & MISI (MOBILE-FRIENDLY TAB + COMPACT STYLE) ========== -->
 <section id="visi-misi" class="pt-1 sm:pt-4 pb-8 sm:pb-12 md:pb-16 bg-white">
-  <div class="max-w-[1340px] mx-auto px-5 sm:px-8 md:px-10 lg:px-16">
+  <div class="max-w-[1200px] mx-auto px-4 sm:px-6 md:px-8 lg:px-8">
 
     <!-- Mobile Segmented Tab Switcher (Mengurangi scroll panjang di mobile) -->
     <div class="flex md:hidden items-center justify-center p-1 bg-[#F0EDE8] rounded-full mb-5 w-full max-w-[320px] mx-auto border border-black/5">
@@ -616,7 +612,7 @@ onMounted(() => {
 
 <!-- ========== NILAI-NILAI PERUSAHAAN ========== -->
 <section id="nilai" class="bg-[#EEEEEE] text-[#363636] pt-10 sm:pt-14 md:pt-16 pb-14 sm:pb-20">
-  <div class="max-w-[1340px] mx-auto px-5 sm:px-8 md:px-10 lg:px-16">
+  <div class="max-w-[1200px] mx-auto px-4 sm:px-6 md:px-8 lg:px-8">
 
     <!-- Heading -->
     <div class="mb-10 sm:mb-12 md:mb-16">
@@ -657,7 +653,7 @@ onMounted(() => {
 
 <!-- ========== KEUNGGULAN PRODUK (GRAY BACKGROUND: #EEEEEE) ========== -->
 <section id="keunggulan" class="bg-[#EEEEEE] text-[#363636] pt-12 sm:pt-16 md:pt-20 pb-10 sm:pb-12">
-  <div class="max-w-[1340px] mx-auto px-5 sm:px-8 md:px-10 lg:px-16">
+  <div class="max-w-[1200px] mx-auto px-4 sm:px-6 md:px-8 lg:px-8">
 
     <!-- Left Subtitle -->
     <div class="mb-6 sm:mb-8">
@@ -770,7 +766,7 @@ onMounted(() => {
     <!-- ========== SERTIFIKAT ========== -->
     <!-- FIX: bg dipasang langsung di section ini (bukan cuma di div pembungkus luar),
          supaya sama persis polanya dengan section banner di halaman Berita yang sudah terbukti tidak ada gap -->
-    <section id="sertifikat" class="bg-[#D6D6D6] text-[#363636] py-10 sm:py-16 md:py-24">
+    <section id="sertifikat" class="bg-[#e5e5e5] text-[#363636] py-10 sm:py-16 md:py-24">
       <div class="max-w-[1100px] mx-auto px-4 xs:px-5 sm:px-8 md:px-10 lg:px-16">
       <div class="grid grid-cols-2 gap-3 xs:gap-6 sm:gap-12 md:gap-16 items-start">
 

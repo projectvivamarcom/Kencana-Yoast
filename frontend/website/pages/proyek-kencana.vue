@@ -377,7 +377,7 @@ onUnmounted(() => {
 </section>
 
     <!-- ========== BREADCRUMB & MAIN GALLERY SECTION ========== -->
-    <section id="proyek-content" class="max-w-[1246px] mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-12 pb-20">
+    <section id="proyek-content" class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-12 pb-20">
 
       <!-- Breadcrumb -->
       <nav aria-label="Breadcrumb" class="flex items-center gap-1.5 text-xs sm:text-sm text-slate-500 mb-6 sm:mb-8">

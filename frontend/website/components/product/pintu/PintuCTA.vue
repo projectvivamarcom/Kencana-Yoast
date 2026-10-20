@@ -21,7 +21,7 @@ const whatsappUrl = computed(() => {
 
 <template>
   <section id="kontak" class="w-full py-16 sm:py-24 bg-slate-950 text-white scroll-mt-24">
-    <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-12">
+    <div class="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8">
       <!-- Main Corporate Callout Container -->
       <div class="relative rounded-3xl bg-gradient-to-br from-slate-900 via-slate-900 to-slate-950 border border-slate-800 p-8 sm:p-12 lg:p-16 overflow-hidden shadow-2xl">
         <!-- Ambient decorative blurs -->

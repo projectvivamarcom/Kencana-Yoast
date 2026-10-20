@@ -225,7 +225,7 @@ const resetAllFilters = () => {
   <div class="absolute inset-0 bg-[#00000066]" aria-hidden="true"></div>
 
   <!-- Hero Content Overlay -->
-  <div class="relative z-10 w-full max-w-[1340px] mx-auto px-5 sm:px-8 md:px-10 lg:px-16 pt-20 sm:pt-24 pb-4 sm:pb-16 animate-hero-content-down">
+  <div class="relative z-10 w-full max-w-[1200px] mx-auto px-5 sm:px-8 md:px-10 lg:px-16 pt-20 sm:pt-24 pb-4 sm:pb-16 animate-hero-content-down">
     <div class="max-w-2xl text-white space-y-2 sm:space-y-4">
       <div class="inline-flex items-center gap-2 px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-full bg-red-600/90 text-white text-[10px] sm:text-xs font-extrabold uppercase tracking-widest backdrop-blur-xs">
         <Globe2 class="w-3 h-3 sm:w-3.5 sm:h-3.5" />
@@ -257,7 +257,7 @@ const resetAllFilters = () => {
   </svg>
 </section>
     <!-- ========== MAIN INTERACTIVE SECTION ========== -->
-    <main id="branches-content" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+    <main id="branches-content" class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
       
       <!-- Filter & Search Controls Card -->
       <div class="bg-white rounded-2xl sm:rounded-3xl border border-slate-200/80 p-5 sm:p-7 shadow-sm space-y-6">

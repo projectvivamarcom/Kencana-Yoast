@@ -9,3 +9,4 @@ for p in pages:
     for m in mains:
         if '1280px' in m:
             print(f"{p}: {m}")
+

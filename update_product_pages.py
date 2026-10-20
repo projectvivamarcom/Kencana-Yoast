@@ -32,3 +32,4 @@ for p in pages:
 print(f"Successfully updated {len(updated_files)} product pages.")
 for u in updated_files[:10]:
     print(" -", u)
+

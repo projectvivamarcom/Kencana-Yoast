@@ -85,16 +85,16 @@ onUnmounted(() => {
   >
     <div class="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8">
       <!-- Unified Red Navigation Capsule Bar: proportional, sleek, and centered -->
-      <div class="w-full max-w-[1020px] mx-auto bg-[#E31E24] text-white rounded-xl sm:rounded-2xl shadow-sm px-1.5 sm:px-3 py-1.5 sm:py-2 flex items-center justify-between overflow-x-auto no-scrollbar gap-1 sm:gap-2">
+      <div class="w-full bg-[#E31E24] text-white rounded-xl sm:rounded-2xl shadow-sm px-1.5 sm:px-3 py-1.5 sm:py-2 flex items-center justify-between overflow-x-auto no-scrollbar gap-1 sm:gap-2">
         <button
           v-for="sec in sections"
           :key="sec.id"
           type="button"
           @click="scrollToSection(sec.id)"
-          class="flex-1 shrink-0 px-2 sm:px-3.5 py-1.5 sm:py-2 rounded-full text-xs sm:text-[13px] md:text-sm tracking-tight transition-all duration-200 cursor-pointer focus:outline-none text-center"
+          class="flex-1 shrink-0 px-2 sm:px-3.5 py-1.5 sm:py-2 rounded-full text-xs sm:text-[13px] md:text-sm tracking-tight transition-all duration-200 cursor-pointer focus:outline-none focus:ring-0 select-none text-center"
           :class="activeSection === sec.id
-            ? 'text-white font-extrabold bg-white/20 shadow-xs'
-            : 'text-white/85 hover:text-white hover:bg-white/10 font-semibold'"
+            ? 'text-white font-bold'
+            : 'text-white/85 hover:text-white font-medium'"
         >
           {{ formatLabel(sec.label) }}
         </button>

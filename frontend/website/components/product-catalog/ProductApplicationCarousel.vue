@@ -24,7 +24,7 @@ const scroll = (direction: 'left' | 'right') => {
 
 <template>
   <section class="w-full bg-white pt-8 sm:pt-14 pb-16 sm:pb-24">
-    <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-12">
+    <div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
       
       <!-- Section Title: Red Figtree Heading -->
       <div class="text-center mb-8 sm:mb-12">

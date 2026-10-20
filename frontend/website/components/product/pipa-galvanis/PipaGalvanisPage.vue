@@ -84,7 +84,7 @@ const showVariantDrawing = (v: PipaVariant) => {
 
     <!-- 2. Intro Section: Clean Profile Visual + Description + 6 Variant Cards (Matching Live Site) -->
     <section class="w-full bg-white pt-10 sm:pt-14 pb-12 sm:pb-16 overflow-hidden">
-      <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-12 text-center space-y-8 sm:space-y-10">
+      <div class="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-8 sm:space-y-10">
         <!-- Render of Pipa Hollow Profile -->
         <div class="w-full flex justify-center items-center mb-8 sm:mb-10">
           <div class="w-full max-w-4xl h-[260px] sm:h-[320px] md:h-[360px] lg:h-[400px] flex items-center justify-center">
@@ -112,7 +112,7 @@ const showVariantDrawing = (v: PipaVariant) => {
 
     <!-- 2c. Variant Cards Section (Matches Gambar 1 & Gambar 3 Layout with Technical Drawing Detail) -->
     <section class="w-full bg-[#F6F7F9] py-10 sm:py-14 lg:py-16 overflow-hidden">
-      <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-12">
+      <div class="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8">
         <!-- 6 Variant Cards Grid (Matching Image 1 & Image 3) -->
         <div class="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-6 lg:gap-8">
           <div
@@ -183,7 +183,7 @@ const showVariantDrawing = (v: PipaVariant) => {
     />
 
     <!-- 5. Main Product Content Sections Container -->
-    <main class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-12 py-6 space-y-12 sm:space-y-16">
+    <main class="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-12 sm:space-y-16">
       <!-- Unified Specifications & Features Card Box matching Gambar 2 (radial-gradient) -->
       <div
         class="w-full rounded-3xl sm:rounded-[32px] border border-slate-200/70 p-6 sm:p-10 lg:p-14 shadow-xs transition-all"

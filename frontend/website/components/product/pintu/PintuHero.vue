@@ -30,7 +30,7 @@ const scrollTo = (id: string) => {
     <div class="absolute -top-40 -right-40 w-96 h-96 bg-red-600/15 rounded-full blur-3xl pointer-events-none"></div>
     <div class="absolute top-1/2 -left-40 w-96 h-96 bg-blue-600/10 rounded-full blur-3xl pointer-events-none"></div>
 
-    <div class="relative z-10 max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-12">
+    <div class="relative z-10 max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8">
       <!-- Breadcrumb Navigation -->
       <nav aria-label="Breadcrumb" class="mb-6 sm:mb-8">
         <ol class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-xs text-slate-300 font-medium">

@@ -586,7 +586,7 @@ Mohon informasi ketersediaan material terdekat, harga distributor resmi KENCANA,
   
 
     <!-- ========== MAIN CALCULATOR CONTAINER ========== -->
-    <div class="max-w-[1300px] mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8 lg:pt-10">
+    <div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8 lg:pt-10">
       <div class="bg-white rounded-2xl sm:rounded-3xl shadow-xl border border-slate-200/80 p-5 sm:p-8 space-y-8">
 
         <!-- Info & Disclaimer Bar -->

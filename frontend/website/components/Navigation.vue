@@ -294,7 +294,7 @@ const searchResults = computed(() => {
       />
 
       <!-- 3. Header Interactive Content -->
-      <div class="relative z-10 w-full max-w-[1240px] xl:max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="relative z-10 w-full max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex items-center justify-between h-16 lg:h-[72px]">
           <!-- Brand Logo (Smooth Crossfade without pop/delay) -->
           <NuxtLink to="/" class="relative flex items-center transition-transform hover:opacity-95 shrink-0 h-7 sm:h-8 lg:h-9 w-[130px] sm:w-[145px] lg:w-[155px]">

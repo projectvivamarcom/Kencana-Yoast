@@ -67,3 +67,4 @@ async function run() {
   await captureTarget('http://localhost:3000/detail-produk-roofing-wailing-genteng-genteng-cakra', '.grid.grid-cols-1.lg\\:grid-cols-12, [class*="showcase"]', 1366, 768, 'baseline_cakra_showcase_1366.png');
 }
 run();
+

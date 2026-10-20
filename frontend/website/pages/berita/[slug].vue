@@ -475,7 +475,7 @@ useHead({
     </section>
 
     <!-- MAIN EDITORIAL CONTENT CONTAINER (2 COLUMNS) -->
-    <main id="article-detail-content" class="max-w-[1440px] mx-auto px-6 lg:px-12 py-12">
+    <main id="article-detail-content" class="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
       <!-- Breadcrumb -->
       <nav class="flex items-center gap-2 text-xs sm:text-sm text-gray-500 mb-8 pb-4 border-b border-gray-200 flex-wrap">
         <NuxtLink to="/" class="hover:text-[#E3000F] transition">{{ t('breadcrumb.home', {}, 'Home') }}</NuxtLink>

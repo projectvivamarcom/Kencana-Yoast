@@ -77,3 +77,4 @@ async function run() {
   await captureByText('http://localhost:3000/detail-produk-roofing-wailing-genteng-genteng-cakra', 'Daya Tampung', 1366, 768, 'test_cakra_showcase_1366.png');
 }
 run();
+

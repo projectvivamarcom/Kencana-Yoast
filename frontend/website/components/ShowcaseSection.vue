@@ -178,8 +178,8 @@ const testimonial = computed(() => {
       </div>
 
       <!-- Content -->
-      <div class="relative z-10 w-full h-full flex items-center lg:items-end px-4 sm:px-6 py-8 sm:py-10 lg:py-0 lg:pb-8">
-        <div class="w-full max-w-[1480px] mx-auto">
+      <div class="relative z-10 w-full h-full flex items-center lg:items-end px-4 sm:px-6 lg:px-8 py-8 sm:py-10 lg:py-0 lg:pb-8">
+        <div class="w-full max-w-[1200px] mx-auto">
           <div
             class="border border-white/80 sm:border-2 sm:border-white rounded-2xl sm:rounded-[28px] p-4 sm:p-6 lg:p-7
             bg-black/40 sm:bg-black/30 backdrop-blur-sm
@@ -240,13 +240,13 @@ const testimonial = computed(() => {
 
     <!-- 2. "Penghargaan produk KENCANA" (5 Trophies Grid Display) -->
     <section class="py-6 sm:py-8 lg:py-8 bg-white border-b border-slate-100">
-      <div class="max-w-[1300px] mx-auto px-6 sm:px-10 lg:px-16">
+      <div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
         <!-- Title: "Penghargaan produk" + Logo KENCANA (gambar) -->
         <div class="mb-3 sm:mb-4 lg:mb-4">
           <h3 class="text-xl font-normal leading-tight text-red-600 sm:text-2xl">
             {{ t('home.showcase_awards') }}
           </h3>
-          <div class="mt-1 sm:mt-1.5 w-[190px] sm:w-[220px] lg:w-[250px] -ml-[7px] sm:-ml-[8px] lg:-ml-[9px]">
+          <div class="mt-1 sm:mt-1.5 w-[180px] sm:w-[210px] lg:w-[230px] -ml-[5px] sm:-ml-[6px]">
             <img
               src="/assets/img/logokmb.png"
               alt="KENCANA"
@@ -287,8 +287,8 @@ const testimonial = computed(() => {
     </section>
 
     <!-- 3. "Apa Kata #SobatKENCANA" (Exact Match to Official Website) -->
-    <section class="relative pt-10 sm:pt-12 lg:pt-14 pb-12 sm:pb-16 lg:pb-0 bg-white overflow-hidden select-none">
-      <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-12">
+    <section class="relative pt-8 sm:pt-10 lg:pt-12 pb-12 sm:pb-16 lg:pb-0 bg-white overflow-hidden select-none">
+      <div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
         <div class="grid grid-cols-1 lg:grid-cols-12 items-end gap-8 lg:gap-4 min-h-[480px] lg:min-h-[580px]">
           
           <!-- Left: Arie Dwi Andhika Image (Flush to Bottom) -->
