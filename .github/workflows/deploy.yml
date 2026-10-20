@@ -112,16 +112,14 @@ jobs:
           name: admin-dist
           path: ./deploy/admin
 
-      - name: Setup SSH
-        run: |
-          mkdir -p ~/.ssh
-          echo "${{ secrets.SSH_PRIVATE_KEY }}" > ~/.ssh/id_rsa
-          chmod 600 ~/.ssh/id_rsa
-          ssh-keyscan -p ${{ secrets.SSH_PORT }} -H ${{ secrets.SSH_HOST }} >> ~/.ssh/known_hosts
+      - name: Setup SSH Agent
+        uses: webfactory/ssh-agent@v0.9.0
+        with:
+          ssh-private-key: ${{ secrets.SSH_PRIVATE_KEY }}
 
       - name: Siapkan folder tujuan di hosting
         run: |
-          ssh -p ${{ secrets.SSH_PORT }} -i ~/.ssh/id_rsa ${{ secrets.SSH_USERNAME }}@${{ secrets.SSH_HOST }} \
+          ssh -o StrictHostKeyChecking=no -p ${{ secrets.SSH_PORT }} ${{ secrets.SSH_USERNAME }}@${{ secrets.SSH_HOST }} \
             "mkdir -p /home/${{ secrets.SSH_USERNAME }}/nuxt-web/.output/server \
                       /home/${{ secrets.SSH_USERNAME }}/nuxt-web/.output/public/_nuxt \
                       /home/${{ secrets.SSH_USERNAME }}/nuxt-web/tmp \
@@ -131,32 +129,32 @@ jobs:
       - name: Deploy Nuxt Server (.output/server)
         run: |
           rsync -avz --delete \
-            -e "ssh -p ${{ secrets.SSH_PORT }} -i ~/.ssh/id_rsa" \
+            -e "ssh -o StrictHostKeyChecking=no -p ${{ secrets.SSH_PORT }}" \
             ./deploy/server/ \
             ${{ secrets.SSH_USERNAME }}@${{ secrets.SSH_HOST }}:/home/${{ secrets.SSH_USERNAME }}/nuxt-web/.output/server/
 
       - name: Deploy Nuxt Assets ke nuxt-web dan public_html
         run: |
           rsync -avz --delete \
-            -e "ssh -p ${{ secrets.SSH_PORT }} -i ~/.ssh/id_rsa" \
+            -e "ssh -o StrictHostKeyChecking=no -p ${{ secrets.SSH_PORT }}" \
             ./deploy/assets/ \
             ${{ secrets.SSH_USERNAME }}@${{ secrets.SSH_HOST }}:/home/${{ secrets.SSH_USERNAME }}/nuxt-web/.output/public/_nuxt/
 
           rsync -avz --delete \
-            -e "ssh -p ${{ secrets.SSH_PORT }} -i ~/.ssh/id_rsa" \
+            -e "ssh -o StrictHostKeyChecking=no -p ${{ secrets.SSH_PORT }}" \
             ./deploy/assets/ \
             ${{ secrets.SSH_USERNAME }}@${{ secrets.SSH_HOST }}:/home/${{ secrets.SSH_USERNAME }}/public_html/_nuxt/
 
       - name: Deploy Admin Portal ke public_html/admin
         run: |
           rsync -avz --delete \
-            -e "ssh -p ${{ secrets.SSH_PORT }} -i ~/.ssh/id_rsa" \
+            -e "ssh -o StrictHostKeyChecking=no -p ${{ secrets.SSH_PORT }}" \
             ./deploy/admin/ \
             ${{ secrets.SSH_USERNAME }}@${{ secrets.SSH_HOST }}:/home/${{ secrets.SSH_USERNAME }}/public_html/admin/
 
       - name: Fix Permissions & Restart Node.js
         run: |
-          ssh -p ${{ secrets.SSH_PORT }} -i ~/.ssh/id_rsa ${{ secrets.SSH_USERNAME }}@${{ secrets.SSH_HOST }} \
+          ssh -o StrictHostKeyChecking=no -p ${{ secrets.SSH_PORT }} ${{ secrets.SSH_USERNAME }}@${{ secrets.SSH_HOST }} \
             "find /home/${{ secrets.SSH_USERNAME }}/nuxt-web/.output -type d -exec chmod 755 {} + 2>/dev/null || true; \
              find /home/${{ secrets.SSH_USERNAME }}/nuxt-web/.output -type f -exec chmod 644 {} + 2>/dev/null || true; \
              find /home/${{ secrets.SSH_USERNAME }}/public_html/_nuxt -type d -exec chmod 755 {} + 2>/dev/null || true; \
