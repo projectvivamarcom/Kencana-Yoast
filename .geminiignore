@@ -1,0 +1,83 @@
+# Antigravity / Gemini AI - File Ignore List
+# File ini membatasi file yang dibaca AI agar fokus pada kode yang relevan
+# Format sama dengan .gitignore
+
+# ─── Build Outputs ───────────────────────────────────────────────
+frontend/website/.nuxt/
+frontend/website/.output/
+frontend/website/.nitro/
+frontend/admin/dist/
+frontend/admin/public/assets/
+services/seo-engine/.output/
+
+# ─── Dependencies ─────────────────────────────────────────────────
+node_modules/
+frontend/website/node_modules/
+frontend/admin/node_modules/
+services/seo-engine/node_modules/
+backend/laravel/vendor/
+
+# ─── Gambar & Media (biner, AI tidak bisa baca) ──────────────────
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.gif
+*.svg
+*.ico
+*.mp4
+*.mov
+*.webm
+temp_images/
+frontend/website/public/images/
+frontend/website/public/assets/
+frontend/website/public/fonts/
+backend/laravel/public/uploads/
+
+# ─── Lock Files & Build Cache ─────────────────────────────────────
+package-lock.json
+*.lock
+*.tsbuildinfo
+vite.config.js.timestamp-*.mjs
+*.cache
+
+# ─── Screenshot & Testing Scripts (utilitas satu-kali) ────────────
+capture_*.cjs
+capture_*.js
+test_*.cjs
+test_*.py
+check_*.py
+take_*.py
+scratch_*.py
+baseline_*.png
+live_*.png
+ecosnap_*.png
+fullpage.png
+page.html
+found_images.txt
+
+# ─── Log & Run Artifacts ──────────────────────────────────────────
+strix_runs/
+*.log
+logs/
+
+# ─── Database Dumps (besar, bukan kode) ──────────────────────────
+database/*.sql
+database/migrate_wordpress_careers.js
+
+# ─── TypeScript Build Artifacts ───────────────────────────────────
+tsconfig.tsbuildinfo
+tsconfig.node.tsbuildinfo
+vite.config.d.ts
+
+# ─── OS & IDE ─────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc
+
+# ─── Archive & Deploy artifacts ───────────────────────────────────
+*.zip
+*.tar.gz
+deploy_key*
+releases/

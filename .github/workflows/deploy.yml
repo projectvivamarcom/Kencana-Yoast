@@ -123,11 +123,13 @@ jobs:
         with:
           ssh-private-key: ${{ secrets.SSH_PRIVATE_KEY }}
 
-      - name: Siapkan folder tujuan di hosting
+      - name: 🔵 Siapkan folder staging release (zero-downtime)
         run: |
+          TIMESTAMP=$(date +%Y%m%d%H%M%S)
+          echo "TIMESTAMP=$TIMESTAMP" >> $GITHUB_ENV
           ssh -o StrictHostKeyChecking=no -p ${{ secrets.SSH_PORT }} ${{ secrets.SSH_USERNAME }}@${{ secrets.SSH_HOST }} \
-            "mkdir -p /home/${{ secrets.SSH_USERNAME }}/nuxt-web/.output/server \
-                      /home/${{ secrets.SSH_USERNAME }}/nuxt-web/.output/public/_nuxt \
+            "mkdir -p /home/${{ secrets.SSH_USERNAME }}/releases/$TIMESTAMP/server \
+                      /home/${{ secrets.SSH_USERNAME }}/releases/$TIMESTAMP/public/_nuxt \
                       /home/${{ secrets.SSH_USERNAME }}/nuxt-web/tmp \
                       /home/${{ secrets.SSH_USERNAME }}/public_html/_nuxt \
                       /home/${{ secrets.SSH_USERNAME }}/public_html/admin \
@@ -136,20 +138,22 @@ jobs:
                       /home/${{ secrets.SSH_USERNAME }}/public_html/images \
                       /home/${{ secrets.SSH_USERNAME }}/public_html/fonts"
 
-      - name: Deploy Nuxt Server (.output/server)
+      - name: 🚀 Upload Nuxt Server ke folder staging (tidak ganggu pengunjung)
         run: |
-          rsync -avz --delete \
+          rsync -avz \
             -e "ssh -o StrictHostKeyChecking=no -p ${{ secrets.SSH_PORT }}" \
             ./deploy/server/ \
-            ${{ secrets.SSH_USERNAME }}@${{ secrets.SSH_HOST }}:/home/${{ secrets.SSH_USERNAME }}/nuxt-web/.output/server/
+            ${{ secrets.SSH_USERNAME }}@${{ secrets.SSH_HOST }}:/home/${{ secrets.SSH_USERNAME }}/releases/${{ env.TIMESTAMP }}/server/
 
-      - name: Deploy Nuxt Assets ke nuxt-web dan public_html
+      - name: 🚀 Upload Nuxt Assets ke folder staging + public_html
         run: |
-          rsync -avz --delete \
+          # Upload ke staging release (akan diaktifkan atomically nanti)
+          rsync -avz \
             -e "ssh -o StrictHostKeyChecking=no -p ${{ secrets.SSH_PORT }}" \
             ./deploy/assets/ \
-            ${{ secrets.SSH_USERNAME }}@${{ secrets.SSH_HOST }}:/home/${{ secrets.SSH_USERNAME }}/nuxt-web/.output/public/_nuxt/
+            ${{ secrets.SSH_USERNAME }}@${{ secrets.SSH_HOST }}:/home/${{ secrets.SSH_USERNAME }}/releases/${{ env.TIMESTAMP }}/public/_nuxt/
 
+          # Static assets ke public_html/_nuxt (aman, tidak butuh restart)
           rsync -avz --delete \
             -e "ssh -o StrictHostKeyChecking=no -p ${{ secrets.SSH_PORT }}" \
             ./deploy/assets/ \
@@ -208,11 +212,19 @@ jobs:
             ./frontend/website/public/fonts/ \
             ${{ secrets.SSH_USERNAME }}@${{ secrets.SSH_HOST }}:/home/${{ secrets.SSH_USERNAME }}/public_html/fonts/
 
-      - name: Fix Permissions & Restart Node.js
+      - name: ⚡ Atomic Switch & Fix Permissions (zero-downtime restart)
         run: |
           ssh -o StrictHostKeyChecking=no -p ${{ secrets.SSH_PORT }} ${{ secrets.SSH_USERNAME }}@${{ secrets.SSH_HOST }} \
-            "find /home/${{ secrets.SSH_USERNAME }}/nuxt-web/.output -type d -exec chmod 755 {} + 2>/dev/null || true; \
-             find /home/${{ secrets.SSH_USERNAME }}/nuxt-web/.output -type f -exec chmod 644 {} + 2>/dev/null || true; \
+            "RELEASE_DIR=/home/${{ secrets.SSH_USERNAME }}/releases/${{ env.TIMESTAMP }}; \
+             OUTPUT_LINK=/home/${{ secrets.SSH_USERNAME }}/nuxt-web/.output; \
+             \
+             find \$RELEASE_DIR -type d -exec chmod 755 {} + 2>/dev/null || true; \
+             find \$RELEASE_DIR -type f -exec chmod 644 {} + 2>/dev/null || true; \
+             \
+             ln -sfn \$RELEASE_DIR \$OUTPUT_LINK && \
+             echo '🔄 Symlink switched atomically → website tidak pernah down' && \
+             touch /home/${{ secrets.SSH_USERNAME }}/nuxt-web/tmp/restart.txt 2>/dev/null || true; \
+             \
              find /home/${{ secrets.SSH_USERNAME }}/public_html/_nuxt -type d -exec chmod 755 {} + 2>/dev/null || true; \
              find /home/${{ secrets.SSH_USERNAME }}/public_html/_nuxt -type f -exec chmod 644 {} + 2>/dev/null || true; \
              find /home/${{ secrets.SSH_USERNAME }}/public_html/admin -type d -exec chmod 755 {} + 2>/dev/null || true; \
@@ -225,8 +237,8 @@ jobs:
              find /home/${{ secrets.SSH_USERNAME }}/public_html/images -type f -exec chmod 644 {} + 2>/dev/null || true; \
              find /home/${{ secrets.SSH_USERNAME }}/public_html/fonts -type d -exec chmod 755 {} + 2>/dev/null || true; \
              find /home/${{ secrets.SSH_USERNAME }}/public_html/fonts -type f -exec chmod 644 {} + 2>/dev/null || true; \
-             touch /home/${{ secrets.SSH_USERNAME }}/nuxt-web/tmp/restart.txt 2>/dev/null || true; \
-             echo '✅ All files deployed, API bridge active, media assets synced, and permissions fixed!'"
+             ls -dt /home/${{ secrets.SSH_USERNAME }}/releases/* | tail -n +6 | xargs rm -rf 2>/dev/null || true; \
+             echo '✅ All files deployed, symlink swapped atomically, 5 releases kept for rollback!'"
 
       - name: Notifikasi Selesai
         run: echo "🚀 Deploy Kencana Indonesia berhasil dipublikasikan!"
