@@ -47,3 +47,5 @@ frontend/admin/public/assets
 
 # SSH keys
 deploy_key*
+
+laravel-production.env

@@ -1,0 +1,28 @@
+# --- 1. CloudLinux / LiteSpeed Node.js (Phusion Passenger) ---
+PassengerAppRoot "/home/u1319885/nuxt-web"
+PassengerBaseURI "/"
+PassengerNodejs "/home/u1319885/nodevenv/nuxt-web/20/bin/node"
+PassengerAppType node
+PassengerStartupFile app.js
+
+# --- 2. Rewrite Engine & Pass-Through for Static/PHP ---
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Do not let Node.js intercept API, Admin, or static folders
+    RewriteRule ^api(/.*)?$ - [L]
+    RewriteRule ^admin(/.*)?$ - [L]
+    RewriteRule ^_nuxt(/.*)?$ - [L]
+    RewriteRule ^assets(/.*)?$ - [L]
+    RewriteRule ^images(/.*)?$ - [L]
+    RewriteRule ^fonts(/.*)?$ - [L]
+    RewriteRule ^uploads(/.*)?$ - [L]
+    RewriteRule ^storage(/.*)?$ - [L]
+
+    # Admin SPA routing (Vue 3)
+    RewriteCond %{REQUEST_URI} ^/admin
+    RewriteCond %{DOCUMENT_ROOT}%{REQUEST_URI} !-f
+    RewriteCond %{DOCUMENT_ROOT}%{REQUEST_URI} !-d
+    RewriteRule ^admin(/.*)?$ /admin/index.html [L]
+</IfModule>
+

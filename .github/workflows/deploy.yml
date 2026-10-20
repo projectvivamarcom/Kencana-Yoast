@@ -29,6 +29,7 @@ jobs:
       - name: Build Nuxt untuk production
         working-directory: frontend/website
         env:
+          NODE_ENV: production
           AI_PROVIDER: gemini
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: gemini-3.5-flash-lite
@@ -75,7 +76,9 @@ jobs:
       - name: Build Admin untuk production
         working-directory: frontend/admin
         env:
+          NODE_ENV: production
           VITE_API_BASE_URL: https://kencanaindonesia.co.id/api/v1
+          VITE_LARAVEL_API_BASE_URL: ''
         run: npm run build
 
       - name: Upload artifact Admin
@@ -94,6 +97,9 @@ jobs:
     needs: [build-nuxt, build-admin]
 
     steps:
+      - name: Checkout repository (untuk bridge, media & config)
+        uses: actions/checkout@v4
+
       - name: Download Nuxt Server
         uses: actions/download-artifact@v4
         with:
@@ -124,7 +130,11 @@ jobs:
                       /home/${{ secrets.SSH_USERNAME }}/nuxt-web/.output/public/_nuxt \
                       /home/${{ secrets.SSH_USERNAME }}/nuxt-web/tmp \
                       /home/${{ secrets.SSH_USERNAME }}/public_html/_nuxt \
-                      /home/${{ secrets.SSH_USERNAME }}/public_html/admin"
+                      /home/${{ secrets.SSH_USERNAME }}/public_html/admin \
+                      /home/${{ secrets.SSH_USERNAME }}/public_html/api \
+                      /home/${{ secrets.SSH_USERNAME }}/public_html/assets \
+                      /home/${{ secrets.SSH_USERNAME }}/public_html/images \
+                      /home/${{ secrets.SSH_USERNAME }}/public_html/fonts"
 
       - name: Deploy Nuxt Server (.output/server)
         run: |
@@ -152,6 +162,40 @@ jobs:
             ./deploy/admin/ \
             ${{ secrets.SSH_USERNAME }}@${{ secrets.SSH_HOST }}:/home/${{ secrets.SSH_USERNAME }}/public_html/admin/
 
+      - name: Deploy Bridges dan .htaccess
+        run: |
+          rsync -avz \
+            -e "ssh -o StrictHostKeyChecking=no -p ${{ secrets.SSH_PORT }}" \
+            ./deploy_bridge/api/ \
+            ${{ secrets.SSH_USERNAME }}@${{ secrets.SSH_HOST }}:/home/${{ secrets.SSH_USERNAME }}/public_html/api/
+
+          rsync -avz \
+            -e "ssh -o StrictHostKeyChecking=no -p ${{ secrets.SSH_PORT }}" \
+            ./deploy_bridge/admin/ \
+            ${{ secrets.SSH_USERNAME }}@${{ secrets.SSH_HOST }}:/home/${{ secrets.SSH_USERNAME }}/public_html/admin/
+
+          rsync -avz \
+            -e "ssh -o StrictHostKeyChecking=no -p ${{ secrets.SSH_PORT }}" \
+            ./deploy_bridge/.htaccess \
+            ${{ secrets.SSH_USERNAME }}@${{ secrets.SSH_HOST }}:/home/${{ secrets.SSH_USERNAME }}/public_html/.htaccess
+
+      - name: Deploy Static Media Assets (Assets, Images, Fonts)
+        run: |
+          rsync -avz \
+            -e "ssh -o StrictHostKeyChecking=no -p ${{ secrets.SSH_PORT }}" \
+            ./frontend/website/public/assets/ \
+            ${{ secrets.SSH_USERNAME }}@${{ secrets.SSH_HOST }}:/home/${{ secrets.SSH_USERNAME }}/public_html/assets/
+
+          rsync -avz \
+            -e "ssh -o StrictHostKeyChecking=no -p ${{ secrets.SSH_PORT }}" \
+            ./frontend/website/public/images/ \
+            ${{ secrets.SSH_USERNAME }}@${{ secrets.SSH_HOST }}:/home/${{ secrets.SSH_USERNAME }}/public_html/images/
+
+          rsync -avz \
+            -e "ssh -o StrictHostKeyChecking=no -p ${{ secrets.SSH_PORT }}" \
+            ./frontend/website/public/fonts/ \
+            ${{ secrets.SSH_USERNAME }}@${{ secrets.SSH_HOST }}:/home/${{ secrets.SSH_USERNAME }}/public_html/fonts/
+
       - name: Fix Permissions & Restart Node.js
         run: |
           ssh -o StrictHostKeyChecking=no -p ${{ secrets.SSH_PORT }} ${{ secrets.SSH_USERNAME }}@${{ secrets.SSH_HOST }} \
@@ -161,8 +205,16 @@ jobs:
              find /home/${{ secrets.SSH_USERNAME }}/public_html/_nuxt -type f -exec chmod 644 {} + 2>/dev/null || true; \
              find /home/${{ secrets.SSH_USERNAME }}/public_html/admin -type d -exec chmod 755 {} + 2>/dev/null || true; \
              find /home/${{ secrets.SSH_USERNAME }}/public_html/admin -type f -exec chmod 644 {} + 2>/dev/null || true; \
+             find /home/${{ secrets.SSH_USERNAME }}/public_html/api -type d -exec chmod 755 {} + 2>/dev/null || true; \
+             find /home/${{ secrets.SSH_USERNAME }}/public_html/api -type f -exec chmod 644 {} + 2>/dev/null || true; \
+             find /home/${{ secrets.SSH_USERNAME }}/public_html/assets -type d -exec chmod 755 {} + 2>/dev/null || true; \
+             find /home/${{ secrets.SSH_USERNAME }}/public_html/assets -type f -exec chmod 644 {} + 2>/dev/null || true; \
+             find /home/${{ secrets.SSH_USERNAME }}/public_html/images -type d -exec chmod 755 {} + 2>/dev/null || true; \
+             find /home/${{ secrets.SSH_USERNAME }}/public_html/images -type f -exec chmod 644 {} + 2>/dev/null || true; \
+             find /home/${{ secrets.SSH_USERNAME }}/public_html/fonts -type d -exec chmod 755 {} + 2>/dev/null || true; \
+             find /home/${{ secrets.SSH_USERNAME }}/public_html/fonts -type f -exec chmod 644 {} + 2>/dev/null || true; \
              touch /home/${{ secrets.SSH_USERNAME }}/nuxt-web/tmp/restart.txt 2>/dev/null || true; \
-             echo '✅ All files deployed and permissions fixed!'"
+             echo '✅ All files deployed, API bridge active, media assets synced, and permissions fixed!'"
 
       - name: Notifikasi Selesai
         run: echo "🚀 Deploy Kencana Indonesia berhasil dipublikasikan!"

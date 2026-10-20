@@ -17,9 +17,11 @@ export default defineNuxtConfig({
   ],
 
   routeRules: {
-    '/api/v1/**': { proxy: 'http://127.0.0.1:8080/api/v1/**' },
-    '/uploads/**': { proxy: 'http://127.0.0.1:8080/uploads/**' },
-    '/storage/**': { proxy: 'http://127.0.0.1:8080/storage/**' },
+    ...(process.env.NODE_ENV === 'production' ? {} : {
+      '/api/v1/**': { proxy: 'http://127.0.0.1:8080/api/v1/**' },
+      '/uploads/**': { proxy: 'http://127.0.0.1:8080/uploads/**' },
+      '/storage/**': { proxy: 'http://127.0.0.1:8080/storage/**' }
+    }),
     '/about': { redirect: { to: '/perusahaan', statusCode: 301 } },
     '/branches': { redirect: { to: '/distributor-kencana', statusCode: 301 } },
     '/cabang': { redirect: { to: '/distributor-kencana', statusCode: 301 } },

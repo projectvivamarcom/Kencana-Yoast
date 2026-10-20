@@ -1,6 +1,8 @@
 import axios from 'axios'
 
-const LARAVEL_API_BASE_URL = import.meta.env.VITE_LARAVEL_API_BASE_URL || '/api-laravel'
+const LARAVEL_API_BASE_URL = import.meta.env.VITE_LARAVEL_API_BASE_URL !== undefined 
+  ? import.meta.env.VITE_LARAVEL_API_BASE_URL 
+  : (import.meta.env.PROD ? '' : '/api-laravel')
 
 export const laravelClient = axios.create({
   baseURL: `${LARAVEL_API_BASE_URL}/api/v1`,
@@ -27,8 +29,10 @@ laravelClient.interceptors.response.use(
     if (error.response?.status === 401) {
       localStorage.removeItem('kencana_auth_token')
       localStorage.removeItem('kencana_auth_user')
-      if (window.location.pathname !== '/login') {
-        window.location.href = '/login'
+      const base = import.meta.env.BASE_URL || '/admin/'
+      const loginUrl = `${base.replace(/\/$/, '')}/login`
+      if (!window.location.pathname.includes('/login')) {
+        window.location.href = loginUrl
       }
     }
     return Promise.reject(error)
