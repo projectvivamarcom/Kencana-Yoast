@@ -8,3 +8,4 @@ PassengerEnabled off
     RewriteCond %{REQUEST_FILENAME} !-d
     RewriteRule . /admin/index.html [L]
 </IfModule>
+
