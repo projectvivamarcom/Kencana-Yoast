@@ -273,14 +273,34 @@ const formattedContent = computed(() => {
   }
   if (!raw) return ''
 
-  // Bersihkan tag script inline bawaan WordPress yang tidak dieksekusi agar tidak menyisakan ruang kosong
+  // 1. Bersihkan escaping slashes bawaan database/JSON (seperti \" atau \')
+  raw = raw.replace(/\\"/g, '"').replace(/\\'/g, "'")
+
+  // 2. Parse shortcode WordPress [caption ...]<img ... /> Caption Text[/caption]
+  raw = raw.replace(/\[caption[^\]]*\]([\s\S]*?)\[\/caption\]/gi, (_match, inner) => {
+    const imgMatch = inner.match(/(<a[^>]*>)?\s*(<img[^>]+>)\s*(<\/a>)?/i)
+    if (imgMatch) {
+      const fullImgHtml = imgMatch[0]
+      const capText = inner.replace(fullImgHtml, '').trim()
+      const capHtml = capText
+        ? `<figcaption class="wp-caption-text text-sm text-slate-500 mt-2.5 italic text-center font-medium">${capText}</figcaption>`
+        : ''
+      return `<figure class="wp-caption aligncenter my-6 max-w-full mx-auto text-center">${fullImgHtml}${capHtml}</figure>`
+    }
+    return inner
+  })
+
+  // 3. Bersihkan shortcode WordPress lainnya yang mungkin tersisa
+  raw = raw.replace(/\[\/?(?:caption|gallery|audio|video)[^\]]*\]/gi, '')
+
+  // 4. Bersihkan tag script inline bawaan WordPress yang tidak dieksekusi agar tidak menyisakan ruang kosong
   raw = raw.replace(/<p>\s*<script[^>]*instagram\.com\/embed\.js[^>]*><\/script>\s*<\/p>/gi, '')
   raw = raw.replace(/<script[^>]*instagram\.com\/embed\.js[^>]*><\/script>/gi, '')
 
-  // Standarisasi penulisan KENCANA: tanpa simbol ® dan dibuat bold
+  // 5. Standarisasi penulisan KENCANA: tanpa simbol ® dan dibuat bold
   raw = raw.replace(/KENCANA®|Kencana®/gi, '<strong>KENCANA</strong>')
 
-  // Sesuaikan link internal artikel lama ke slug resmi
+  // 6. Sesuaikan link internal artikel lama ke slug resmi
   raw = raw.replace(/\/articles\//g, '/berita/')
   raw = raw.replace(/\/branches\b/g, '/distributor-kencana')
   raw = raw.replace(/\/about\b/g, '/perusahaan')
@@ -288,7 +308,7 @@ const formattedContent = computed(() => {
   raw = raw.replace(/\/kalkulator-kencana\b/g, '/kalkulator-baja-ringan-kencana')
   raw = raw.replace(/\/products\b/g, '/produk')
 
-  // Jika sudah berformat HTML dari WordPress (mengandung <p>, <div>, <h2>, dll)
+  // 7. Jika sudah berformat HTML dari WordPress (mengandung <p>, <div>, <h2>, dll)
   if (/<[a-z][\s\S]*>/i.test(raw)) {
     return raw
   }
