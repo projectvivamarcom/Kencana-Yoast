@@ -1,19 +1,60 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { MapPin, Phone, Mail, Instagram, Facebook, Linkedin } from 'lucide-vue-next'
+import { MapPin, Phone, Mail, Instagram, Facebook, Linkedin, Loader2, CheckCircle, AlertCircle } from 'lucide-vue-next'
 import { useI18n } from '~/composables/useI18n'
 
 const { t } = useI18n()
-const email = ref('')
-const isSubscribed = ref(false)
+const route = useRoute()
+const config = useRuntimeConfig()
+const apiBase = (config.public?.apiBase || 'http://localhost:8080').replace(/\/$/, '')
 
-const subscribe = () => {
-  if (email.value) {
-    isSubscribed.value = true
-    email.value = ''
+const email = ref('')
+const isLoading = ref(false)
+const feedbackMessage = ref('')
+const feedbackType = ref<'success' | 'warning' | 'error' | null>(null)
+
+const subscribe = async () => {
+  const trimmed = email.value.trim()
+  if (!trimmed) return
+
+  isLoading.value = true
+  feedbackMessage.value = ''
+  feedbackType.value = null
+
+  try {
+    const res = await $fetch<{
+      status: 'success' | 'already_subscribed' | 'error'
+      message: string
+      data?: any
+    }>(`${apiBase}/api/v1/public/newsletter/subscribe`, {
+      method: 'POST',
+      body: {
+        email: trimmed,
+        source_url: typeof window !== 'undefined' ? window.location.href : route.fullPath,
+      },
+    })
+
+    if (res.status === 'success') {
+      feedbackType.value = 'success'
+      feedbackMessage.value = res.message || t('footer.newsletter_thanks')
+      email.value = ''
+    } else if (res.status === 'already_subscribed') {
+      feedbackType.value = 'warning'
+      feedbackMessage.value = res.message
+    } else {
+      feedbackType.value = 'error'
+      feedbackMessage.value = res.message || 'Terjadi kesalahan saat berlangganan.'
+    }
+  } catch (err: any) {
+    feedbackType.value = 'error'
+    const errorMsg = err?.data?.message || err?.data?.errors?.email?.[0] || 'Gagal mengirim. Pastikan email Anda valid dan coba lagi.'
+    feedbackMessage.value = errorMsg
+  } finally {
+    isLoading.value = false
     setTimeout(() => {
-      isSubscribed.value = false
-    }, 4000)
+      feedbackMessage.value = ''
+      feedbackType.value = null
+    }, 6000)
   }
 }
 </script>
@@ -47,19 +88,31 @@ const subscribe = () => {
                 v-model="email"
                 type="email" 
                 required
+                :disabled="isLoading"
                 :placeholder="t('footer.newsletter_placeholder')" 
-                class="flex-1 px-3 py-1.5 sm:px-4 sm:py-2 rounded-md text-slate-900 bg-white text-xs sm:text-sm focus:outline-none shadow-sm placeholder:text-slate-400"
+                class="flex-1 px-3 py-1.5 sm:px-4 sm:py-2 rounded-md text-slate-900 bg-white text-xs sm:text-sm focus:outline-none shadow-sm placeholder:text-slate-400 disabled:opacity-75"
               />
               <button 
                 type="submit"
-                class="px-4 py-1.5 sm:px-5 sm:py-2 rounded-md bg-black hover:bg-slate-900 text-white font-bold text-xs sm:text-sm transition-colors shadow-sm cursor-pointer shrink-0"
+                :disabled="isLoading"
+                class="px-4 py-1.5 sm:px-5 sm:py-2 rounded-md bg-black hover:bg-slate-900 text-white font-bold text-xs sm:text-sm transition-colors shadow-sm cursor-pointer shrink-0 disabled:opacity-60 flex items-center gap-1.5"
               >
-                {{ t('footer.newsletter_btn') }}
+                <Loader2 v-if="isLoading" class="w-3.5 h-3.5 animate-spin" />
+                <span>{{ isLoading ? 'Mengirim...' : t('footer.newsletter_btn') }}</span>
               </button>
             </form>
-            <p v-if="isSubscribed" class="text-xs text-white font-medium">
-              {{ t('footer.newsletter_thanks') }}
-            </p>
+            <div v-if="feedbackMessage" class="flex items-center gap-1.5 text-xs transition-all pt-0.5">
+              <CheckCircle v-if="feedbackType === 'success'" class="w-3.5 h-3.5 text-emerald-300 shrink-0" />
+              <AlertCircle v-else-if="feedbackType === 'warning'" class="w-3.5 h-3.5 text-amber-300 shrink-0" />
+              <AlertCircle v-else class="w-3.5 h-3.5 text-red-200 shrink-0" />
+              <span :class="{
+                'text-emerald-200 font-medium': feedbackType === 'success',
+                'text-amber-200 font-medium': feedbackType === 'warning',
+                'text-red-200 font-medium': feedbackType === 'error'
+              }">
+                {{ feedbackMessage }}
+              </span>
+            </div>
           </div>
         </div>
 

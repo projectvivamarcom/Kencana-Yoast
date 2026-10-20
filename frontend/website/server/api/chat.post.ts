@@ -520,7 +520,7 @@ export default defineEventHandler(async (event) => {
 
   // ─────────────────────────────────────────────
   // PROVIDER 1: GOOGLE GEMINI
-  // Multi-turn conversation + limit output 400 token
+  // Multi-turn conversation + limit output 700 token
   // ─────────────────────────────────────────────
   if (!aiReply && config.geminiApiKey) {
     const geminiCandidates = [
@@ -643,7 +643,7 @@ export default defineEventHandler(async (event) => {
               model: groqModel,
               messages: groqMessages,
               temperature: 0.2,
-              max_tokens: 350   // ← Batasi output token
+              max_tokens: 700   // ← Batasi output token (700 token)
             })
           })
 

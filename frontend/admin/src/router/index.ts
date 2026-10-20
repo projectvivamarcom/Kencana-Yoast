@@ -20,6 +20,7 @@ import Estimations from '../pages/Estimations/Index.vue'
 import Branches from '../pages/Branches/Branches.vue'
 import ResetPassword from '../pages/Auth/ResetPassword.vue'
 import Users from '../pages/Users/Users.vue'
+import Subscribers from '../pages/Subscribers/Subscribers.vue'
 
 const routes = [
   {
@@ -103,6 +104,12 @@ const routes = [
     name: 'Estimations',
     component: Estimations,
     meta: { requiresAuth: true, title: 'Estimasi & Penawaran ‹ Kencana Admin' }
+  },
+  {
+    path: '/subscribers',
+    name: 'Subscribers',
+    component: Subscribers,
+    meta: { requiresAuth: true, permission: 'subscribers.view', title: 'Pelanggan Newsletter - Kencana Admin' }
   },
   {
     path: '/categories',

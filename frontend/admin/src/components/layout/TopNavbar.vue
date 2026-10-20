@@ -67,15 +67,26 @@ async function handleLogout() {
         </button>
 
         <!-- Brand / Logo -->
-        <router-link to="/dashboard" class="flex items-center space-x-3 group py-1">
-          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#E30613] to-[#C90510] text-white flex items-center justify-center font-black text-lg shadow-sm shadow-red-500/20 group-hover:scale-105 transition-transform">
-            K
+        <router-link to="/dashboard" class="flex items-center space-x-2.5 sm:space-x-3 group py-1">
+          <!-- Official Kencana Logo (Light & Dark Mode) -->
+          <div class="h-8 sm:h-9 flex items-center">
+            <img 
+              src="/assets/img/Logo-Kencana-Ahlinya-Baja-Ringan.webp" 
+              alt="Kencana" 
+              class="h-7 sm:h-8 w-auto object-contain dark:hidden transition-transform group-hover:scale-[1.02]"
+            />
+            <img 
+              src="/assets/img/Logo-Kencana-Ahlinya-Baja-Ringan-putih.webp" 
+              alt="Kencana" 
+              class="h-7 sm:h-8 w-auto object-contain hidden dark:block transition-transform group-hover:scale-[1.02]"
+            />
           </div>
+
+          <!-- Sub Judul "Admin Portal" -->
+          <div class="h-5 w-px bg-slate-200 dark:bg-slate-700 hidden sm:block"></div>
+
           <div class="hidden sm:flex flex-col">
-            <span class="font-extrabold text-sm tracking-tight text-slate-900 dark:text-white leading-none">
-              KENCANA<span class="text-[#E30613]">®</span>
-            </span>
-            <span class="text-[10px] uppercase font-semibold tracking-wider text-slate-400 dark:text-slate-500 mt-0.5">
+            <span class="inline-flex items-center text-[10px] font-bold tracking-wider uppercase px-2 py-0.5 rounded-md bg-red-50 dark:bg-red-950/60 text-[#E30613] dark:text-red-400 border border-red-200/60 dark:border-red-900/60">
               Admin Portal
             </span>
           </div>

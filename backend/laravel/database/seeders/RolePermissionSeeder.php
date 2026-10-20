@@ -77,6 +77,12 @@ class RolePermissionSeeder extends Seeder
             // Analytics & SEO
             ['name' => 'analytics.view', 'group' => 'analytics', 'description' => 'Melihat analitik kunjungan'],
             ['name' => 'seo.analyze', 'group' => 'seo', 'description' => 'Menggunakan Kencana SEO Engine Analyzer'],
+
+            // Subscribers / Newsletter
+            ['name' => 'subscribers.view', 'group' => 'subscribers', 'description' => 'Melihat daftar pelanggan newsletter'],
+            ['name' => 'subscribers.export', 'group' => 'subscribers', 'description' => 'Mengekspor daftar pelanggan newsletter ke CSV'],
+            ['name' => 'subscribers.update', 'group' => 'subscribers', 'description' => 'Mengubah status langganan newsletter'],
+            ['name' => 'subscribers.delete', 'group' => 'subscribers', 'description' => 'Menghapus data pelanggan newsletter'],
         ];
 
         // Create or update permissions

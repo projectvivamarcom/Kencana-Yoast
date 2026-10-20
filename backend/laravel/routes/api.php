@@ -197,11 +197,23 @@ Route::prefix('v1')->group(function () {
         Route::put('/seo-settings', function (Request $request) {
             $updates = $request->input('settings', []);
             foreach ($updates as $key => $value) {
-                \App\Models\SeoSetting::where('key', $key)->update(['value' => $value]);
+                \App\Models\SeoSetting::updateOrCreate(
+                    ['key' => $key],
+                    [
+                        'value' => is_bool($value) ? ($value ? '1' : '0') : (string) ($value ?? ''),
+                        'group' => match (true) {
+                            in_array($key, ['site_name', 'site_tagline', 'admin_email', 'title_separator', 'default_og_image', 'robots_global']) => 'general',
+                            in_array($key, ['twitter_card_default', 'og_locale', 'facebook_app_id']) => 'social',
+                            in_array($key, ['schema_org_type', 'schema_org_name', 'schema_org_url', 'schema_org_logo', 'schema_org_description', 'schema_org_phone', 'schema_org_address']) => 'schema',
+                            in_array($key, ['google_analytics_id', 'google_tag_manager_id', 'google_site_verification']) => 'google',
+                            default => 'advanced'
+                        }
+                    ]
+                );
             }
             return response()->json([
                 'status'  => 'success',
-                'message' => 'SEO settings berhasil disimpan',
+                'message' => 'Pengaturan website berhasil disimpan.',
                 'data'    => \App\Models\SeoSetting::getAllAsMap(),
             ]);
         });
@@ -441,6 +453,21 @@ Route::prefix('v1')->group(function () {
         Route::put('/{id}', [\App\Http\Controllers\Api\AdminUserController::class, 'update']);
         Route::delete('/{id}', [\App\Http\Controllers\Api\AdminUserController::class, 'destroy']);
     });
+
+    // ==========================================
+    // Admin Newsletter Subscribers Endpoints
+    // ==========================================
+    Route::middleware('auth:sanctum')->prefix('admin/subscribers')->group(function () {
+        Route::get('/export', [\App\Http\Controllers\Api\SubscriberController::class, 'export']);
+        Route::get('/', [\App\Http\Controllers\Api\SubscriberController::class, 'index']);
+        Route::delete('/{id}', [\App\Http\Controllers\Api\SubscriberController::class, 'destroy']);
+        Route::post('/bulk-delete', [\App\Http\Controllers\Api\SubscriberController::class, 'bulkDestroy']);
+        Route::patch('/{id}/toggle-status', [\App\Http\Controllers\Api\SubscriberController::class, 'toggleStatus']);
+    });
+
+    // Public Newsletter Subscription Endpoint (Rate limited: 10 per min)
+    Route::post('/public/newsletter/subscribe', [\App\Http\Controllers\Api\SubscriberController::class, 'subscribe'])
+        ->middleware('throttle:10,1');
 
     // Public Product Endpoints (Nuxt website)
     Route::get('/public/product-categories', [\App\Http\Controllers\Api\AdminProductController::class, 'publicCategories']);
