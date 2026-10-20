@@ -63,4 +63,29 @@ class Article extends Model
             }
         });
     }
+
+    public function getImageAttribute($value)
+    {
+        if (empty($value)) {
+            return '/assets/img/Logo-Kencana-Ahlinya-Baja-Ringan.webp';
+        }
+        if (str_contains($value, 'wp-content/uploads')) {
+            $filename = basename(parse_url($value, PHP_URL_PATH));
+            if ($filename === 'logo-kencana-1.jpg' || empty($filename)) {
+                return '/assets/img/Logo-Kencana-Ahlinya-Baja-Ringan.webp';
+            }
+            return '/images/articles/' . $filename;
+        }
+        return $value;
+    }
+
+    public function getOgImageAttribute($value)
+    {
+        return $this->getImageAttribute($value ?? $this->attributes['image'] ?? null);
+    }
+
+    public function getTwitterImageAttribute($value)
+    {
+        return $this->getImageAttribute($value ?? $this->attributes['image'] ?? null);
+    }
 }

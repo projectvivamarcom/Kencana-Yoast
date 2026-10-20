@@ -479,6 +479,7 @@ onUnmounted(() => {
               :alt="article.title"
               loading="lazy"
               class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              @error="(e) => { if (e && e.target) e.target.src = '/assets/img/Logo-Kencana-Ahlinya-Baja-Ringan.webp' }"
             />
             <div v-else class="w-full h-full flex flex-col items-center justify-center p-4 bg-slate-50 text-slate-300 select-none">
               <svg class="w-10 h-10 stroke-[1.2] text-slate-300 mb-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">

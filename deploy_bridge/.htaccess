@@ -18,6 +18,20 @@ PassengerStartupFile app.js
     RewriteRule ^fonts(/.*)?$ - [L]
     RewriteRule ^uploads(/.*)?$ - [L]
     RewriteRule ^storage(/.*)?$ - [L]
+    RewriteRule ^uploads-bridge\.php$ - [L]
+
+    # Legacy WordPress media routing (fast-path direct static files)
+    RewriteCond %{DOCUMENT_ROOT}/images/articles/$1 -f
+    RewriteRule ^wp-content/uploads/.*/([^/]+)$ /images/articles/$1 [L]
+
+    RewriteCond %{DOCUMENT_ROOT}/images/articles/content/$1 -f
+    RewriteRule ^wp-content/uploads/.*/([^/]+)$ /images/articles/content/$1 [L]
+
+    RewriteCond %{DOCUMENT_ROOT}/assets/img/$1 -f
+    RewriteRule ^wp-content/uploads/.*/([^/]+)$ /assets/img/$1 [L]
+
+    # Fallback bridge for missing images or hash-prefixed WordPress uploads
+    RewriteRule ^wp-content/uploads/(.*)$ /uploads-bridge.php [L]
 
     # Admin SPA routing (Vue 3)
     RewriteCond %{REQUEST_URI} ^/admin
@@ -25,4 +39,3 @@ PassengerStartupFile app.js
     RewriteCond %{DOCUMENT_ROOT}%{REQUEST_URI} !-d
     RewriteRule ^admin(/.*)?$ /admin/index.html [L]
 </IfModule>
-
