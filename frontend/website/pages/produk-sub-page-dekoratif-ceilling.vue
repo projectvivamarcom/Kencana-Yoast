@@ -13,7 +13,7 @@ import TechnicalDrawingModal from '~/components/product/TechnicalDrawingModal.vu
 import { useI18n } from '~/composables/useI18n'
 
 definePageMeta({
-  alias: ['/products/dekoratif-ceiling', '/detail-produk-dekoratif-ceilling']
+  alias: ['/products/dekoratif-ceiling', '/products/dekoratif-ceilling', '/detail-produk-dekoratif-ceilling', '/detail-produk-dekoratif-ceiling', '/produk-sub-page-dekoratif-ceiling']
 })
 
 const { locale } = useI18n()

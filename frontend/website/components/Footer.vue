@@ -6,7 +6,7 @@ import { useI18n } from '~/composables/useI18n'
 const { t, locale } = useI18n()
 const route = useRoute()
 const config = useRuntimeConfig()
-const apiBase = (config.public?.apiBase || 'http://localhost:8080').replace(//$/, '')
+const apiBase = (config.public?.apiBase || 'http://localhost:8080').replace(/\/$/, '')
 
 const email = ref('')
 const isLoading = ref(false)
