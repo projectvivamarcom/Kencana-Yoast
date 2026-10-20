@@ -614,7 +614,7 @@ export default defineEventHandler(async (event) => {
         body: JSON.stringify({
           model: groqModel,
           messages: groqMessages,
-          max_tokens: 800,
+          max_tokens: 1200,
           temperature: 0.4,
           top_p: 0.85
         })
@@ -732,7 +732,7 @@ export default defineEventHandler(async (event) => {
             system_instruction: { parts: [{ text: activeSystemPrompt }] },
             contents: geminiContents,
             generationConfig: {
-              maxOutputTokens: 700,   // lebih kecil = generate lebih cepat
+              maxOutputTokens: 1200,
               temperature: 0.45,
               topP: 0.85
             }
@@ -773,7 +773,7 @@ export default defineEventHandler(async (event) => {
                 body: JSON.stringify({
                   system_instruction: { parts: [{ text: activeSystemPrompt }] },
                   contents: geminiContents,
-                  generationConfig: { maxOutputTokens: 700, temperature: 0.45, topP: 0.85 }
+                  generationConfig: { maxOutputTokens: 1200, temperature: 0.45, topP: 0.85 }
                 })
               })
               if (retryRes.ok) {
@@ -806,7 +806,7 @@ export default defineEventHandler(async (event) => {
                 body: JSON.stringify({
                   system_instruction: { parts: [{ text: activeSystemPrompt }] },
                   contents: geminiContents,
-                  generationConfig: { maxOutputTokens: 700, temperature: 0.45, topP: 0.85 }
+                  generationConfig: { maxOutputTokens: 1200, temperature: 0.45, topP: 0.85 }
                 })
               })
               if (retryRes.ok) {
