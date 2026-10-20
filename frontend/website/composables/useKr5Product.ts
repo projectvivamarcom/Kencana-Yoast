@@ -209,7 +209,7 @@ export const useKr5Product = () => {
     technicalBannerBg: '/assets/roofing-walling/atap/kr5-750-banner.webp',
     technicalBannerText:
       'KR 5750 juga dilengkapi dengan alur pengaman yang fungsinya mencegah kebocoran pada pemakaian atap.',
-    technicalDrawingImage: '/assets/roofing-walling/atap/spesifikasi-4-scaled.png',
+    technicalDrawingImage: '/assets/roofing-walling/atap/Detail-Produk-KR5-750.png',
     model3dUrl: '/assets/roofing-walling/atap/KR5.glb',
     installationVideoUrl: 'https://www.youtube-nocookie.com/embed/N5GcDnf1gok'
   }

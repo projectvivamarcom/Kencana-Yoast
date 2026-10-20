@@ -218,7 +218,7 @@ export const useEcotrimProduct = () => {
     technicalBannerBg: '/assets/roofing-walling/atap/banner-ecotrim.jpg',
     technicalBannerText:
       'Inovasi profil pada Ecotrim pun membuat produk ini tidak mudah penyok dan aman dari kebocoran berkat sistem overlapping yang saling mengunci.',
-    technicalDrawingImage: '/assets/roofing-walling/atap/spek-ecotrim.png',
+    technicalDrawingImage: '/assets/roofing-walling/atap/Detail-Produk-Ecotrim-1060.png',
     model3dUrl: '/assets/roofing-walling/atap/Ecotrim.glb',
     installationVideoUrl: 'https://youtu.be/ZFsiq30lcuk?si=UgGiVr4mFdfkmOZ_'
   }

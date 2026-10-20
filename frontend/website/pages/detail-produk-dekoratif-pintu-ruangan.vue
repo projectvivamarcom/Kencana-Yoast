@@ -99,12 +99,12 @@ useHead({
       :cards="introCards"
     />
 
-    <!-- 3. Technical Banner: Tagline & Gambar Teknis Modal Button -->
+    <!-- 3. Technical Banner: Tagline (Tombol Gambar Teknis dinonaktifkan karena belum tersedia gambar) -->
     <PintuTechnicalBanner
       :banner-bg="productData.technicalBannerBg"
       :banner-text="isEn ? 'Delivering a minimalist and stylish aesthetic for' : 'Memberikan tampilan yang minimalis dan stylish untuk'"
       :highlight-text="isEn ? 'all types of spaces.' : 'berbagai jenis ruangan.'"
-      @open-technical-drawing="openTechnicalDrawing"
+      :show-button="false"
     />
 
     <!-- 4. Sticky Red Navigation Pill Bar -->
@@ -114,10 +114,10 @@ useHead({
     />
 
     <!-- 5. Main Product Content Sections Container -->
-    <main class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-12 py-6 space-y-12 sm:space-y-16">
+    <main class="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-10 sm:space-y-12">
       <!-- Unified Specifications & Features Card Box matching live site (radial-gradient) -->
       <div
-        class="w-full rounded-3xl sm:rounded-[32px] border border-slate-200/70 p-6 sm:p-10 lg:p-14 shadow-xs transition-all"
+        class="w-full rounded-2xl sm:rounded-3xl border border-slate-200/80 p-5 sm:p-7 lg:p-9 shadow-xs transition-all"
         style="background: radial-gradient(ellipse at center, #FFFFFF 40%, #F0F0F0 100%);"
       >
         <!-- Section 1: Spesifikasi & Varian Pintu (Replacing 3D Model Viewer) -->
@@ -131,7 +131,6 @@ useHead({
           :sni-title="'4096:2017'"
           :protective-coating="'Zinc – Aluminium'"
           @select-model="selectModel"
-          @open-technical-drawing="openTechnicalDrawing"
         />
 
         <!-- Section 2: Fitur & Keunggulan (Pure HTML Typography & Authentic Icons) -->
@@ -151,13 +150,5 @@ useHead({
         loading="lazy"
       />
     </section>
-
-    <!-- 7. Lightbox Modal: Gambar Teknis Spek Pintu Ruangan -->
-    <TechnicalDrawingModal
-      :is-open="isTechnicalDrawingOpen"
-      :image-url="productData.technicalDrawingImage"
-      :title="isEn ? 'Technical Drawing & Specs: Room Doors — KENCANA' : 'Gambar Teknis Spek Pintu Ruangan — KENCANA'"
-      @close="closeTechnicalDrawing"
-    />
   </div>
 </template>

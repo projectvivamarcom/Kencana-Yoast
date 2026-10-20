@@ -3,7 +3,6 @@ import { computed } from 'vue'
 import {
   DoorClosed,
   CheckCircle2,
-  FileText,
   Home
 } from 'lucide-vue-next'
 import { useI18n } from '~/composables/useI18n'
@@ -235,15 +234,6 @@ const emit = defineEmits<{
                 >
                   <Home :size="16" class="text-white" />
                   <span>{{ isEn ? 'View in Real Room' : 'Lihat di Ruang Nyata' }}</span>
-                </button>
-
-                <button
-                  type="button"
-                  @click="emit('open-technical-drawing')"
-                  class="inline-flex items-center gap-2 px-4 py-3 rounded-xl text-xs sm:text-sm font-bold text-slate-800 bg-slate-100 hover:bg-slate-200 transition-colors cursor-pointer"
-                >
-                  <FileText :size="16" class="text-red-600" />
-                  <span>{{ isEn ? 'Technical Drawing' : 'Gambar Teknis' }}</span>
                 </button>
               </div>
 

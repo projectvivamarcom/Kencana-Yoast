@@ -16,7 +16,7 @@ const { categoryCards } = useRoofingWallingProducts()
           {{ locale === 'en' ? 'Products' : 'Produk' }}
         </NuxtLink>
         <ChevronRight class="w-3.5 h-3.5 text-slate-400" />
-        <span class="text-[#E31E24] font-bold" aria-current="page">
+        <span class="text-[#E31E24] font-medium" aria-current="page">
           Roofing &amp; Walling
         </span>
       </nav>
@@ -31,7 +31,7 @@ const { categoryCards } = useRoofingWallingProducts()
         class="group relative flex flex-col rounded-2xl sm:rounded-[24px] overflow-hidden bg-white border border-slate-200/90 shadow-xs hover:shadow-2xl transition-all duration-500 hover:-translate-y-1.5"
       >
         <!-- Product Graphic Visual Header -->
-        <div class="relative w-full aspect-[4/3] bg-[#F7F8FA] overflow-hidden flex items-center justify-center p-3 sm:p-4">
+        <div class="relative w-full aspect-[4/3] bg-[#F7F8FA] overflow-hidden flex items-center justify-center p-3 sm:p-6 lg:p-8">
           <img
             :src="card.image"
             :alt="card.alt"
@@ -47,8 +47,8 @@ const { categoryCards } = useRoofingWallingProducts()
         </div>
 
         <!-- Card Content: Title Only -->
-        <div class="p-3.5 sm:p-5 md:p-6 bg-white">
-          <h2 class="text-sm sm:text-xl lg:text-2xl font-bold text-slate-900 tracking-tight group-hover:text-[#E31E24] transition-colors leading-snug">
+        <div class="p-3.5 sm:p-5 bg-white">
+          <h2 class="text-xs sm:text-lg md:text-xl font-normal text-slate-900 tracking-tight group-hover:text-[#E31E24] transition-colors leading-snug line-clamp-2">
             {{ card.title }}
           </h2>
         </div>

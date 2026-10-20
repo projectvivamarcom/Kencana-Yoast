@@ -204,7 +204,7 @@ export const useKr12Product = () => {
     technicalBannerBg: '/assets/roofing-walling/atap/kr12-930-banner.webp',
     technicalBannerText:
       'Dilengkapi pula dengan alur pengaman, menjadikan produk ini aman dari kebocoran.',
-    technicalDrawingImage: '/assets/roofing-walling/atap/spek-kr9-kr10-kr12.png',
+    technicalDrawingImage: '/assets/roofing-walling/atap/Detail-Produk-KR12-930.png',
     model3dUrl: '/assets/roofing-walling/atap/KR12.glb',
     installationVideoUrl: 'https://www.youtube-nocookie.com/embed/N5GcDnf1gok'
   }

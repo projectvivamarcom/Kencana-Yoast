@@ -387,38 +387,38 @@ watch(activeModelIndex, () => {
 <template>
   <section id="Spesifikasi" class="w-full py-2 sm:py-4 scroll-mt-28 lg:scroll-mt-36">
     <!-- Judul Section Spesifikasi (Figma) -->
-    <h2 class="text-center text-xl sm:text-2xl font-bold text-slate-800 mb-8 sm:mb-10 tracking-tight">
+    <h2 class="text-center text-xl sm:text-2xl font-bold text-slate-800 mb-6 sm:mb-8 tracking-tight">
       {{ t('product_page.specs') || (locale === 'en' ? 'Specifications' : 'Spesifikasi') }}
     </h2>
 
-    <!-- 1. Key Metrics 4-Column Bar: Figma Design (Clean, Borderless, Vertical Dividers) -->
+    <!-- 1. Key Metrics 4-Column Bar: Figma Design (Clean, Borderless, Vertical Dividers, Centered & Balanced) -->
     <div
       v-if="metrics && metrics.length > 0"
-      class="mb-10 sm:mb-14 w-full"
+      class="mb-8 sm:mb-10 w-full max-w-4xl mx-auto"
     >
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-y-6 md:gap-y-0 items-center">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-y-5 md:gap-y-0 items-center">
         <div
           v-for="(metric, idx) in metrics"
           :key="metric.label"
-          class="relative flex flex-col items-center justify-center px-3 sm:px-6 text-center"
+          class="relative flex flex-col items-center justify-center px-3 sm:px-5 text-center"
         >
           <!-- Desktop vertical divider (between all 4 items) -->
           <div
             v-if="idx > 0"
-            class="hidden md:block absolute left-0 top-1/2 -translate-y-1/2 w-[1px] h-9 sm:h-10 bg-slate-300"
+            class="hidden md:block absolute left-0 top-1/2 -translate-y-1/2 w-[1px] h-8 sm:h-9 bg-slate-200"
             aria-hidden="true"
           />
           <!-- Mobile vertical divider (between column 1 & 2) -->
           <div
             v-if="idx % 2 === 1"
-            class="md:hidden absolute left-0 top-1/2 -translate-y-1/2 w-[1px] h-8 bg-slate-300"
+            class="md:hidden absolute left-0 top-1/2 -translate-y-1/2 w-[1px] h-7 bg-slate-200"
             aria-hidden="true"
           />
 
-          <span class="text-xs sm:text-sm font-normal sm:font-medium text-slate-700 mb-1">
+          <span class="text-xs sm:text-[13px] font-normal sm:font-medium text-slate-600 mb-1">
             {{ translateLabel(metric.label) }}
           </span>
-          <span class="text-xl sm:text-2xl lg:text-[28px] font-bold text-[#b91c1c] tracking-tight leading-tight">
+          <span class="text-lg sm:text-xl lg:text-2xl font-bold text-[#C90000] tracking-tight leading-tight">
             {{ translateValue(metric.value) }}
           </span>
         </div>

@@ -1,9 +1,12 @@
 <script setup lang="ts">
 import { ref, computed, onMounted, onUnmounted, unref, watch } from 'vue'
-import { ArrowLeft, ArrowRight, Calendar, ArrowUpDown } from 'lucide-vue-next'
+import { ArrowLeft, ArrowRight, Calendar, ArrowUpDown, Search, X } from 'lucide-vue-next'
+import { useRoute, useRouter } from 'vue-router'
 import { useI18n } from '~/composables/useI18n'
 import { useHeroScroll } from '~/composables/useHeroScroll'
 
+const route = useRoute()
+const router = useRouter()
 const { t, locale } = useI18n()
 const isEn = computed(() => locale.value === 'en')
 useHeroScroll('#articles-content')
@@ -31,22 +34,65 @@ const categories = computed(() => {
 })
 
 const activeCategory = ref('all')
+const searchQuery = ref((route.query.q as string) || (route.query.search as string) || '')
 const sortField = ref<'date' | 'name'>('date')
 const sortOrder = ref<'desc' | 'asc'>('desc')
 const currentPage = ref(1)
 const perPage = 12 // 3 baris x 4 kolom = 12 artikel per halaman
 
-// Reset category & page when locale changes
+// Reset category, search & page when locale changes
 watch(locale, () => {
   activeCategory.value = 'all'
+  searchQuery.value = ''
   currentPage.value = 1
 })
+
+// Sync search query with URL query params
+watch(searchQuery, (newVal) => {
+  currentPage.value = 1
+  if (import.meta.client) {
+    const query = { ...route.query }
+    const trimmed = (newVal || '').trim()
+    if (trimmed) {
+      query.q = trimmed
+    } else {
+      delete query.q
+      delete query.search
+    }
+    router.replace({ query }).catch(() => {})
+  }
+})
+
+watch(() => route.query.q, (newQ) => {
+  const val = typeof newQ === 'string' ? newQ : ''
+  if (val !== searchQuery.value) {
+    searchQuery.value = val
+  }
+})
+
+const clearSearch = () => {
+  searchQuery.value = ''
+  currentPage.value = 1
+}
 
 const filteredArticles = computed(() => {
   let list = [...(unref(articles) || [])] as any[]
 
   if (activeCategory.value !== 'all') {
     list = list.filter((a: any) => a.category === activeCategory.value)
+  }
+
+  const q = searchQuery.value.trim().toLowerCase()
+  if (q) {
+    const terms = q.split(/\s+/).filter(Boolean)
+    list = list.filter((a: any) => {
+      const title = (a.title || '').toLowerCase()
+      const excerpt = (a.excerpt || '').toLowerCase()
+      const category = (a.category || '').toLowerCase()
+      const content = (a.content || '').toLowerCase()
+      const combined = `${title} ${excerpt} ${category} ${content}`
+      return terms.every(term => combined.includes(term))
+    })
   }
 
   list.sort((a: any, b: any) => {
@@ -104,12 +150,22 @@ const goToPage = (page: number) => {
 }
 
 const setSortByDate = () => {
-  sortField.value = 'date'
+  if (sortField.value === 'date') {
+    sortOrder.value = sortOrder.value === 'desc' ? 'asc' : 'desc'
+  } else {
+    sortField.value = 'date'
+    sortOrder.value = 'desc'
+  }
   currentPage.value = 1
 }
 
 const setSortByName = () => {
-  sortField.value = 'name'
+  if (sortField.value === 'name') {
+    sortOrder.value = sortOrder.value === 'asc' ? 'desc' : 'asc'
+  } else {
+    sortField.value = 'name'
+    sortOrder.value = 'asc'
+  }
   currentPage.value = 1
 }
 
@@ -117,6 +173,15 @@ const toggleSortOrder = () => {
   sortOrder.value = sortOrder.value === 'desc' ? 'asc' : 'desc'
   currentPage.value = 1
 }
+
+const sortLabel = computed(() => {
+  if (sortField.value === 'date') {
+    return sortOrder.value === 'desc'
+      ? t('articles.sort_newest', {}, 'Terbaru ke terlama')
+      : t('articles.sort_oldest', {}, 'Terlama ke terbaru')
+  }
+  return sortOrder.value === 'asc' ? 'A \u2192 Z' : 'Z \u2192 A'
+})
 const heroFan = ref<HTMLElement | null>(null)
 let fanTimer: ReturnType<typeof setTimeout> | null = null
 let fanRaf = 0
@@ -295,7 +360,7 @@ onUnmounted(() => {
 
     <!-- ========== FILTER & SORT BAR ========== -->
     <div class="max-w-[1300px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-16 pt-6 sm:pt-8 pb-5 sm:pb-6">
-      <div class="flex flex-col items-center gap-3">
+      <div class="flex flex-col items-center gap-4">
 
         <!-- Category text tabs: scrollable horizontal on mobile, wraps on wider screens -->
         <div class="w-full flex items-center gap-x-4 sm:gap-x-5 gap-y-2 overflow-x-auto sm:overflow-visible sm:flex-wrap sm:justify-center no-scrollbar px-1 sm:px-0">
@@ -304,7 +369,7 @@ onUnmounted(() => {
             :key="cat.id"
             type="button"
             @click="setCategory(cat.id)"
-            class="shrink-0 text-xs sm:text-[13px] font-medium py-2 sm:py-0 sm:pb-0.5 border-b-2 transition-colors whitespace-nowrap"
+            class="shrink-0 text-xs sm:text-[13px] font-medium py-2 sm:py-0 sm:pb-0.5 border-b-2 transition-colors whitespace-nowrap cursor-pointer"
             :class="activeCategory === cat.id
               ? 'text-slate-900 border-[#E3000F]'
               : 'text-slate-500 border-transparent hover:text-slate-800'"
@@ -313,38 +378,83 @@ onUnmounted(() => {
           </button>
         </div>
 
-        <!-- Icon-only sort controls -->
-        <div class="flex items-center gap-4 sm:gap-3 pt-1">
-          <button
-            type="button"
-            @click="setSortByDate"
-            :aria-pressed="sortField === 'date'"
-            :class="sortField === 'date' ? 'text-[#E3000F]' : 'text-slate-400 hover:text-slate-600'"
-            class="p-1.5 -m-1.5"
-            :title="t('articles.sort_date', {}, 'Urutkan berdasarkan tanggal')"
-          >
-            <Calendar class="w-4 h-4" />
-          </button>
+        <!-- Search Bar & Sort Controls Bar -->
+        <div class="w-full flex flex-col sm:flex-row items-center justify-between gap-3 pt-1 max-w-4xl mx-auto">
+          <!-- Search Input -->
+          <div class="relative w-full sm:w-80 md:w-96">
+            <input
+              v-model="searchQuery"
+              type="text"
+              :placeholder="t('articles.search_placeholder', {}, 'Cari artikel...')"
+              class="w-full pl-9 pr-8 py-2 text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-full focus:outline-none focus:ring-2 focus:ring-[#E3000F] focus:border-transparent focus:bg-white transition-all placeholder:text-slate-400 shadow-xs"
+              :aria-label="t('articles.search_placeholder', {}, 'Cari artikel...')"
+            />
+            <Search class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <button
+              v-if="searchQuery"
+              type="button"
+              @click="clearSearch"
+              class="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 transition-colors p-0.5 cursor-pointer"
+              :title="t('articles.clear_search', {}, 'Hapus pencarian')"
+            >
+              <X class="w-3.5 h-3.5" />
+            </button>
+          </div>
 
-          <button
-            type="button"
-            @click="toggleSortOrder"
-            :title="sortOrder === 'desc' ? t('articles.sort_newest', {}, 'Terbaru ke terlama') : t('articles.sort_oldest', {}, 'Terlama ke terbaru')"
-            class="flex items-center gap-0.5 text-slate-400 hover:text-slate-600 transition-colors p-1.5 -m-1.5"
-          >
-            <span class="w-2 h-2 rounded-full" :class="sortOrder === 'desc' ? 'bg-[#E3000F]' : 'bg-slate-300'"></span>
-            <ArrowUpDown class="w-3.5 h-3.5" />
-            <span class="w-2 h-2 rounded-full" :class="sortOrder === 'asc' ? 'bg-[#E3000F]' : 'bg-slate-300'"></span>
-          </button>
+          <!-- Sort controls -->
+          <div class="flex items-center gap-2 self-end sm:self-auto shrink-0">
+            <!-- Sort by Date button -->
+            <button
+              type="button"
+              @click="setSortByDate"
+              :aria-pressed="sortField === 'date'"
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium transition-all cursor-pointer"
+              :class="sortField === 'date'
+                ? 'bg-[#E3000F] text-white shadow-sm'
+                : 'bg-slate-100 text-slate-600 hover:bg-slate-200'"
+              :title="t('articles.sort_date', {}, 'Urutkan berdasarkan tanggal')"
+            >
+              <Calendar class="w-3.5 h-3.5" />
+              <span class="hidden xs:inline">{{ isEn ? 'Date' : 'Tanggal' }}</span>
+              <svg v-if="sortField === 'date'" class="w-3 h-3 transition-transform" :class="sortOrder === 'asc' ? 'rotate-180' : ''" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2v8m0 0L3 7m3 3l3-3"/></svg>
+            </button>
 
+            <!-- Sort by Name button -->
+            <button
+              type="button"
+              @click="setSortByName"
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium transition-all cursor-pointer"
+              :class="sortField === 'name'
+                ? 'bg-[#E3000F] text-white shadow-sm'
+                : 'bg-slate-100 text-slate-600 hover:bg-slate-200'"
+              :title="t('articles.sort_name', {}, 'Urutkan berdasarkan nama')"
+            >
+              <span>Az</span>
+              <svg v-if="sortField === 'name'" class="w-3 h-3 transition-transform" :class="sortOrder === 'desc' ? 'rotate-180' : ''" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2v8m0 0L3 7m3 3l3-3"/></svg>
+            </button>
+
+            <!-- Current sort label -->
+            <span class="text-[11px] text-slate-400 hidden sm:inline ml-1">{{ sortLabel }}</span>
+          </div>
+        </div>
+
+        <!-- Search Status / Results Count if search active -->
+        <div v-if="searchQuery.trim()" class="w-full max-w-4xl flex items-center justify-between text-xs text-slate-500 pt-2 border-t border-slate-100">
+          <span>
+            {{ isEn 
+              ? `Showing ${filteredArticles.length} result${filteredArticles.length === 1 ? '' : 's'} for "${searchQuery}"`
+              : `Menampilkan ${filteredArticles.length} hasil untuk "${searchQuery}"`
+            }}
+            <span v-if="activeCategory !== 'all'" class="text-slate-400">
+              ({{ isEn ? `category: ${activeCategory}` : `kategori: ${activeCategory}` }})
+            </span>
+          </span>
           <button
             type="button"
-            @click="setSortByName"
-            :class="sortField === 'name' ? 'text-[#E3000F] font-bold' : 'text-slate-400 hover:text-slate-600 font-semibold'"
-            class="text-xs transition-colors p-1.5 -m-1.5"
-            :title="t('articles.sort_name', {}, 'Urutkan berdasarkan nama')"
+            @click="clearSearch"
+            class="text-[#E3000F] hover:underline font-medium cursor-pointer"
           >
-            Az
+            {{ t('articles.clear_search', {}, 'Hapus pencarian') }}
           </button>
         </div>
       </div>
@@ -397,7 +507,43 @@ onUnmounted(() => {
       </div>
 
       <div v-else class="text-center py-16 sm:py-24 text-slate-400 text-sm px-4">
-        {{ t('articles.empty', {}, 'Belum ada artikel untuk kategori ini.') }}
+        <template v-if="searchQuery.trim()">
+          <div class="max-w-md mx-auto space-y-3">
+            <div class="w-12 h-12 mx-auto rounded-full bg-slate-100 flex items-center justify-center text-slate-400 mb-2">
+              <Search class="w-6 h-6 stroke-[1.5]" />
+            </div>
+            <p class="text-base font-semibold text-slate-700">
+              {{ t('articles.search_no_results', {}, isEn ? 'No articles found' : 'Tidak ada artikel yang cocok') }}
+            </p>
+            <p class="text-xs sm:text-sm text-slate-500">
+              {{ isEn
+                ? `We couldn't find any articles matching "${searchQuery}".`
+                : `Tidak ditemukan artikel yang cocok dengan kata kunci "${searchQuery}".`
+              }}
+            </p>
+            <div class="pt-2 flex items-center justify-center gap-2 flex-wrap">
+              <button
+                v-if="activeCategory !== 'all'"
+                type="button"
+                @click="setCategory('all')"
+                class="inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-slate-100 text-slate-700 text-xs sm:text-sm font-medium rounded-full hover:bg-slate-200 transition-colors cursor-pointer"
+              >
+                {{ t('articles.search_in_all', {}, isEn ? 'Search in All News' : 'Cari di Semua Berita') }}
+              </button>
+              <button
+                type="button"
+                @click="clearSearch"
+                class="inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-[#E3000F] text-white text-xs sm:text-sm font-medium rounded-full hover:bg-[#c90000] transition-colors shadow-xs cursor-pointer"
+              >
+                <X class="w-3.5 h-3.5" />
+                {{ t('articles.clear_search', {}, isEn ? 'Clear Search' : 'Hapus Pencarian') }}
+              </button>
+            </div>
+          </div>
+        </template>
+        <template v-else>
+          {{ t('articles.empty', {}, 'Belum ada artikel untuk kategori ini.') }}
+        </template>
       </div>
     </section>
 

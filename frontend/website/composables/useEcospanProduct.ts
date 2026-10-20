@@ -247,7 +247,7 @@ export const useEcospanProduct = () => {
     technicalBannerBg: '/assets/roofing-walling/atap/hero/hero-ecospan.png',
     technicalBannerText:
       'Alur pengaman anti bocor serta sistem pengunci overlapping yang presisi untuk perlindungan maksimal bangunan bentang luas.',
-    technicalDrawingImage: '/assets/roofing-walling/atap/spesifikasi-ecospan-scaled.png',
+    technicalDrawingImage: '/assets/roofing-walling/atap/spek-2D-ecospan.png',
     model3dUrl: '/assets/roofing-walling/atap/Ecospan.glb',
     installationVideoUrl: 'https://www.youtube-nocookie.com/embed/N5GcDnf1gok'
   }

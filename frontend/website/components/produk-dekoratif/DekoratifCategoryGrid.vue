@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import { ExternalLink } from 'lucide-vue-next'
+import { ArrowUpRight, ChevronRight } from 'lucide-vue-next'
 import { useDekoratifProducts } from '~/composables/useDekoratifProducts'
 import { useI18n } from '~/composables/useI18n'
 
@@ -10,40 +10,50 @@ const { categoryCards } = useDekoratifProducts()
 </script>
 
 <template>
-  <section class="w-full max-w-[1300px] mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8 pb-16">
+  <section class="w-full max-w-[1300px] mx-auto px-4 sm:px-6 lg:px-8 pt-24 sm:pt-28 pb-16">
     <!-- Breadcrumb -->
-    <div class="mb-6 sm:mb-8">
-      <nav class="text-sm sm:text-base font-normal tracking-wide" :aria-label="isEn ? 'Breadcrumb' : 'Breadcrumb'">
-        <NuxtLink to="/produk" class="text-red-600 hover:text-red-700 transition-colors font-semibold">
+    <div class="mb-8 sm:mb-10">
+      <nav class="flex items-center gap-2 text-xs sm:text-sm text-slate-500 font-medium" :aria-label="isEn ? 'Breadcrumb' : 'Breadcrumb'">
+        <NuxtLink to="/produk" class="hover:text-[#E31E24] transition-colors">
           {{ isEn ? 'Products' : 'Produk' }}
         </NuxtLink>
-        <span class="mx-2 text-slate-400">/</span>
-        <strong class="text-slate-900 font-extrabold">{{ isEn ? 'Decorative' : 'Dekoratif' }}</strong>
+        <ChevronRight class="w-3.5 h-3.5 text-slate-400" />
+        <span class="text-[#E31E24] font-medium" aria-current="page">
+          {{ isEn ? 'Decorative' : 'Dekoratif' }}
+        </span>
       </nav>
     </div>
 
     <!-- 4 Category Cards Grid (2 Columns on Mobile, 4 Columns on Desktop) -->
-    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5 lg:gap-6">
+    <div class="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6 lg:gap-8">
       <NuxtLink
         v-for="card in categoryCards"
         :key="card.id"
         :to="card.href"
-        class="group relative block w-full rounded-2xl sm:rounded-[20px] overflow-hidden bg-[#f7f8f9] shadow-xs hover:shadow-xl transition-all duration-300 hover:-translate-y-1"
+        class="group relative flex flex-col rounded-2xl sm:rounded-[24px] overflow-hidden bg-white border border-slate-200/90 shadow-xs hover:shadow-2xl transition-all duration-500 hover:-translate-y-1.5"
       >
-        <!-- Card Graphic Image -->
-        <img
-          :src="card.image"
-          :alt="card.alt"
-          class="w-full h-auto aspect-[3/4] object-contain block transition-transform duration-500 ease-out group-hover:scale-[1.02]"
-          loading="lazy"
-        />
-
-        <!-- Top Right External Link Icon -->
-        <div class="absolute top-2.5 right-2.5 sm:top-4 sm:right-4 z-10 text-slate-500 group-hover:text-red-600 transition-colors p-1">
-          <ExternalLink class="w-3.5 h-3.5 sm:w-5 sm:h-5" />
+        <!-- Product Graphic Visual Header -->
+        <div class="relative w-full aspect-[4/3] bg-[#F7F8FA] overflow-hidden flex items-center justify-center p-3 sm:p-6 lg:p-8">
+          <img
+            :src="card.image"
+            :alt="card.alt"
+            class="w-full h-full object-contain transition-transform duration-700 ease-out group-hover:scale-105 drop-shadow-xs"
+            loading="lazy"
+          />
+          <!-- Top Right External Link Arrow Badge -->
+          <div class="absolute top-2.5 right-2.5 sm:top-4 sm:right-4 z-10">
+            <div class="w-7 h-7 sm:w-10 sm:h-10 rounded-full bg-white/95 backdrop-blur-xs flex items-center justify-center text-slate-700 shadow-sm transition-all duration-300 group-hover:bg-[#E31E24] group-hover:text-white group-hover:scale-110">
+              <ArrowUpRight class="w-3.5 h-3.5 sm:w-5 sm:h-5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </div>
+          </div>
         </div>
 
-        <span class="sr-only">{{ card.title }}</span>
+        <!-- Card Content: Title Only -->
+        <div class="p-3.5 sm:p-5 bg-white">
+          <h2 class="text-xs sm:text-lg md:text-xl font-normal text-slate-900 tracking-tight group-hover:text-[#E31E24] transition-colors leading-snug line-clamp-2">
+            {{ card.title }}
+          </h2>
+        </div>
       </NuxtLink>
     </div>
   </section>

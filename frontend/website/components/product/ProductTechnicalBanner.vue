@@ -105,7 +105,7 @@ function handleTechnicalDrawingClick() {
     ></div>
 
     <div
-      class="relative z-10 w-full max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-12 flex flex-col gap-4 sm:gap-5"
+      class="relative z-10 w-full max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-4 sm:gap-5"
       :class="[
         align === 'right' ? 'items-end text-right' : align === 'left' ? 'items-start text-left' : 'items-center text-center',
         verticalPosition === 'center' ? 'justify-center py-12 sm:py-16 lg:py-20' : 'justify-end pt-24 sm:pt-32 md:pt-40 pb-8 sm:pb-12 md:pb-14'

@@ -191,7 +191,7 @@ export const useEconineProduct = () => {
     technicalBannerBg: '/assets/roofing-walling/atap/econine-banner.webp',
     technicalBannerText:
       'Dirancang untuk memberikan perlindungan maksimal, daya tahan tinggi, dan tampilan yang menawan.',
-    technicalDrawingImage: '/assets/roofing-walling/atap/spesifikasi-5-scaled.png',
+    technicalDrawingImage: '/assets/roofing-walling/atap/Detail-Produk-Econine.png',
     model3dUrl: '/assets/roofing-walling/atap/Econine.glb',
     installationVideoUrl: 'https://youtu.be/0YtaGG3Z2cY?si=pDzJwMmQg1yFlcxS'
   }

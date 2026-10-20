@@ -262,7 +262,11 @@
     "sort_newest": "Terbaru ke terlama",
     "sort_oldest": "Terlama ke terbaru",
     "no_image": "Tidak ada gambar",
-    "empty": "Belum ada artikel untuk kategori ini."
+    "empty": "Belum ada artikel untuk kategori ini.",
+    "search_no_results": "Tidak ada artikel yang cocok",
+    "clear_search": "Hapus Pencarian",
+    "search_in_all": "Cari di Semua Berita",
+    "search_results_count": "Menampilkan {count} hasil pencarian untuk \"{query}\""
   },
   "careers": {
     "title": "Karir di Kencana",

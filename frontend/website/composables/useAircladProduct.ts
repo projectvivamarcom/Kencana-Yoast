@@ -184,7 +184,7 @@ export const useAircladProduct = () => {
     technicalBannerBg: '/assets/roofing-walling/atap/airclad-banner.webp',
     technicalBannerText:
       'Melindungi dinding dari kerusakan, Airclad dapat mengurangi kebutuhan perbaikan dan perawatan rutin pada eksterior bangunan.',
-    technicalDrawingImage: '/assets/roofing-walling/atap/spek-airclad.png',
+    technicalDrawingImage: '/assets/roofing-walling/atap/Detail-Produk-Airclad.png',
     model3dUrl: '/assets/roofing-walling/atap/Airclad.glb',
     installationVideoUrl: 'https://www.youtube-nocookie.com/embed/N5GcDnf1gok'
   }

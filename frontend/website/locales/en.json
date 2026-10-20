@@ -262,7 +262,11 @@
     "sort_newest": "Newest to oldest",
     "sort_oldest": "Oldest to newest",
     "no_image": "No image",
-    "empty": "No articles available in this category."
+    "empty": "No articles available in this category.",
+    "search_no_results": "No articles found",
+    "clear_search": "Clear Search",
+    "search_in_all": "Search in All News",
+    "search_results_count": "Showing {count} results for \"{query}\""
   },
   "careers": {
     "title": "Careers at Kencana",

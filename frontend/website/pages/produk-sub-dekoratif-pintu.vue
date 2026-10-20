@@ -111,7 +111,6 @@ useHead({
         :active-door-swing="activeDoorSwing"
         @select-model="selectRoomModel"
         @set-door-swing="setDoorSwing"
-        @open-technical-drawing="openTechnicalDrawing('ruangan')"
         @view-in-room="(model) => jumpToTour('ruangan', model.id)"
       />
 
@@ -122,7 +121,6 @@ useHead({
         :active-door-swing="activeDoorSwing"
         @select-model="selectBathroomModel"
         @set-door-swing="setDoorSwing"
-        @open-technical-drawing="openTechnicalDrawing('kamar-mandi')"
         @view-in-room="(model) => jumpToTour('kamar-mandi', model.id)"
       />
 
@@ -135,7 +133,6 @@ useHead({
         :hotspots="activeTourHotspots"
         @select-category="selectTourCategory"
         @select-model="selectTourModel"
-        @open-technical-drawing="(cat) => openTechnicalDrawing(cat)"
       />
 
       <!-- Section E: 4 Engineering Highlights & Jaminan Mutu SNI -->
@@ -156,13 +153,5 @@ useHead({
         loading="lazy"
       />
     </section>
-
-    <!-- 5. Lightbox Modal: Gambar Teknis & Blueprint Potongan Kusen -->
-    <TechnicalDrawingModal
-      :is-open="isTechnicalDrawingOpen"
-      :image-url="currentModalImage"
-      :title="currentModalTitle"
-      @close="closeTechnicalDrawing"
-    />
   </div>
 </template>

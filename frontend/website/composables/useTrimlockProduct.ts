@@ -215,7 +215,7 @@ export const useTrimlockProduct = () => {
     technicalBannerBg: '/assets/roofing-walling/atap/trimlock-banner.webp',
     technicalBannerText:
       'Atap dengan sistem penguncian tersembunyi (concealed fixing) tanpa pelubangan sekrup tembus untuk perlindungan maksimal dari kebocoran.',
-    technicalDrawingImage: '/assets/roofing-walling/atap/spek-trimlock.png',
+    technicalDrawingImage: '/assets/roofing-walling/atap/Detail-Produk-Trimlock.png',
     model3dUrl: '/assets/roofing-walling/atap/Trimlock.glb',
     installationVideoUrl: 'https://youtu.be/iQbOzCHR7A4?si=9u2US4n_euqGNc49'
   }

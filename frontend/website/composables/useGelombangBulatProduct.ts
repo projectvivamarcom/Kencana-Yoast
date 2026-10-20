@@ -189,7 +189,7 @@ export const useGelombangBulatProduct = () => {
     technicalBannerBg: '/assets/roofing-walling/atap/hero/hero-gelombang-bulat.webp',
     technicalBannerText:
       'Design gelombang bulat memiliki tambahan kekuatan dan pembuangan air yang lebih efisien.',
-    technicalDrawingImage: '/assets/roofing-walling/atap/spesifikasi-4-2-scaled.png',
+    technicalDrawingImage: '/assets/roofing-walling/atap/Detail-Produk-Gelombang-Bulat.png',
     model3dUrl: '/assets/roofing-walling/atap/Gelombang-Bulat.glb',
     installationVideoUrl: 'https://www.youtube-nocookie.com/embed/N5GcDnf1gok'
   }

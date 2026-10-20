@@ -30,7 +30,7 @@ useSeoMeta({
 </script>
 
 <template>
-  <div class="produk-dekoratif-page bg-white min-h-screen">
+  <div class="produk-dekoratif-page bg-white min-h-screen text-slate-800 font-sans antialiased selection:bg-[#E31E24] selection:text-white">
     <!-- Section 1: Breadcrumbs & 4 Category Cards -->
     <DekoratifCategoryGrid />
 
@@ -39,5 +39,15 @@ useSeoMeta({
 
     <!-- Section 3: Interactive Expanding Content Cards Accordion -->
     <DekoratifExpandingCards />
+
+    <!-- Section 4: Pre-Footer Banner Matching Live Site -->
+    <section class="w-full bg-[#C90000] overflow-hidden leading-none block">
+      <img
+        src="/assets/img/prefoot.png"
+        :alt="locale === 'en' ? 'Building the Nation Together with KENCANA' : 'Membangun Negeri Bersama KENCANA'"
+        class="w-full h-auto object-cover block"
+        loading="lazy"
+      />
+    </section>
   </div>
 </template>

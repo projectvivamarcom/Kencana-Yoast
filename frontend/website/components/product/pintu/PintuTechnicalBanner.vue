@@ -9,12 +9,14 @@ withDefaults(
     eyebrow?: string
     align?: 'left' | 'right' | 'center'
     verticalPosition?: 'center' | 'bottom'
+    showButton?: boolean
   }>(),
   {
     bannerText: 'Pintu Baja Ringan Kuat, Presisi dan Tahan Rayap untuk',
     highlightText: 'Estetika Bangunan Modern.',
     align: 'left',
-    verticalPosition: 'center'
+    verticalPosition: 'center',
+    showButton: false
   }
 )
 
@@ -31,6 +33,7 @@ defineEmits<{
     :eyebrow="eyebrow"
     :align="align"
     :vertical-position="verticalPosition"
+    :show-button="showButton"
     @open-technical-drawing="$emit('open-technical-drawing')"
   />
 </template>

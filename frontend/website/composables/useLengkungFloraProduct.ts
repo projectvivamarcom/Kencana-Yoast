@@ -184,7 +184,7 @@ export const useLengkungFloraProduct = () => {
     technicalBannerBg: '/assets/roofing-walling/atap/atap-lengkung-flora-banner.webp',
     technicalBannerText:
       'Atap kanopi dengan bentuk profil bunga yang menjadikan atap kanopi lebih elegan dan modern.',
-    technicalDrawingImage: '/assets/roofing-walling/atap/spesifikasi-4-scaled.png',
+    technicalDrawingImage: '/assets/roofing-walling/atap/spek-atap-lengkung-flora.png',
     model3dUrl: '/assets/roofing-walling/atap/Flora.glb',
     installationVideoUrl: 'https://www.youtube-nocookie.com/embed/N5GcDnf1gok'
   }

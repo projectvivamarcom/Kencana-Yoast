@@ -115,17 +115,17 @@ const pillars = computed(() => [
     <!-- ===================================================== -->
     <!-- 2. KELEBIHAN PRODUK -->
     <!-- ===================================================== -->
-    <section class="bg-white py-10 sm:py-12 lg:py-14">
-      <div class="mx-auto max-w-[1300px] px-6 sm:px-10 lg:px-16">
+    <section class="bg-white py-8 sm:py-10 lg:py-12 border-b border-slate-100">
+      <div class="mx-auto max-w-[1160px] px-5 sm:px-8 lg:px-10">
 
         <!-- SECTION TITLE -->
-        <div class="mb-6 sm:mb-7 lg:mb-8 select-none">
-          <h3 class="text-xl font-bold leading-tight text-red-600 sm:text-2xl select-none cursor-default [caret-color:transparent]">
+        <div class="mb-6 sm:mb-8 select-none">
+          <h3 class="text-xl sm:text-2xl font-bold leading-tight text-[#E3000F] select-none cursor-default [caret-color:transparent] tracking-tight">
             {{ t('home.about_advantages') }}
           </h3>
 
           <!-- LOGO KENCANA -->
-          <div class="mt-2 w-[190px] sm:w-[220px] lg:w-[250px] -ml-[7px] sm:-ml-[8px] lg:-ml-[9px]">
+          <div class="mt-2 w-[180px] sm:w-[210px] lg:w-[230px] -ml-[5px] sm:-ml-[6px]">
             <img
               src="/assets/img/logokmb.png"
               alt="KENCANA"
@@ -136,9 +136,7 @@ const pillars = computed(() => [
 
         <!-- PRODUCT ADVANTAGES -->
         <div
-          class="grid grid-cols-2 gap-x-4 gap-y-6 sm:gap-x-8 sm:gap-y-10
-                 sm:grid-cols-2
-                 lg:grid-cols-4 lg:gap-x-10 lg:gap-y-0"
+          class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-6 sm:gap-x-8 lg:gap-x-8 xl:gap-10 gap-y-7 sm:gap-y-8"
         >
           <div
             v-for="p in pillars"
@@ -147,24 +145,23 @@ const pillars = computed(() => [
           >
             <!-- ICON -->
             <div
-              class="mb-2 sm:mb-3 flex h-[58px] w-[58px] items-center justify-start
-                     sm:h-[82px] sm:w-[82px]
-                     lg:h-[92px] lg:w-[92px]"
+              class="mb-3 flex h-[52px] w-[52px] sm:h-[64px] sm:w-[64px] lg:h-[70px] lg:w-[70px] items-center justify-start shrink-0"
             >
               <img
                 :src="p.icon"
                 :alt="p.title"
-                class="block h-full w-full object-contain object-left"
+                class="block h-full w-full object-contain object-left transition-transform duration-300 hover:scale-105"
+                loading="lazy"
               />
             </div>
 
             <!-- TITLE -->
-            <h3 class="mb-1 sm:mb-1.5 text-sm sm:text-lg font-bold leading-tight tracking-wide text-slate-900">
+            <h4 class="mb-1.5 text-sm sm:text-base lg:text-lg font-bold leading-snug tracking-wide text-slate-900">
               {{ p.title }}
-            </h3>
+            </h4>
 
             <!-- DESCRIPTION -->
-            <div class="w-full space-y-1 sm:space-y-1.5 text-[11px] sm:text-[13px] leading-[1.45] sm:leading-[1.55] text-slate-600 sm:max-w-[260px]">
+            <div class="w-full space-y-1.5 text-xs sm:text-[13px] leading-relaxed text-slate-600 max-w-[240px]">
               <p v-for="(desc, dIdx) in p.descriptions" :key="dIdx">
                 {{ desc }}
               </p>

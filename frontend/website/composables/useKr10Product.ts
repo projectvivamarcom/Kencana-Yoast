@@ -187,7 +187,7 @@ export const useKr10Product = () => {
     technicalBannerBg: '/assets/roofing-walling/atap/kr10-760-banner.webp',
     technicalBannerText:
       'Atap 10 gelombang (KR10) ini sesuai untuk bangunan dengan bentangan lebar dan landai, dilengkapi alur pengaman anti kebocoran.',
-    technicalDrawingImage: '/assets/roofing-walling/atap/spek-kr9-kr10-kr12.png',
+    technicalDrawingImage: '/assets/roofing-walling/atap/Detail-Produk-KR10-760.png',
     model3dUrl: '/assets/roofing-walling/atap/KR10.glb',
     installationVideoUrl: 'https://www.youtube-nocookie.com/embed/N5GcDnf1gok'
   }

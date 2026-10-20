@@ -80,12 +80,12 @@ const formatCategoryText = (text?: string) => {
     <!-- Figma overlay: #00000066 (40% black overlay) -->
     <div class="absolute inset-0 bg-[#00000066]" aria-hidden="true"></div>
 
-    <div class="relative z-10 w-full max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-12 flex flex-col h-full justify-between animate-hero-content-down">
+    <div class="relative z-10 w-full max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 flex flex-col h-full justify-between animate-hero-content-down">
       <!-- Breadcrumb Pill Badge -->
       <div>
         <nav
           aria-label="Breadcrumb"
-          class="inline-flex flex-wrap items-center px-3.5 py-1.5 sm:px-6 sm:py-2.5 rounded-full border border-white/80 bg-white/20 backdrop-blur-md text-white text-[10px] xs:text-[11px] sm:text-sm font-medium shadow-sm transition-all hover:bg-white/25 max-w-full"
+          class="inline-flex flex-wrap items-center px-3.5 py-1.5 sm:px-5 sm:py-2 rounded-full border border-white/80 bg-white/20 backdrop-blur-md text-white text-[10px] xs:text-[11px] sm:text-xs md:text-sm font-medium shadow-sm transition-all hover:bg-white/25 max-w-full"
         >
           <NuxtLink to="/produk" class="hover:text-white/80 transition-colors">
             {{ t('breadcrumb.products') }}
@@ -107,9 +107,9 @@ const formatCategoryText = (text?: string) => {
         </nav>
       </div>
 
-      <!-- Main Product Title (Centered in the hero) -->
-      <div class="my-auto py-2 sm:py-6 text-center px-2">
-        <h1 class="text-2xl xs:text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-normal text-white tracking-normal leading-[1.2] sm:leading-tight drop-shadow-sm break-words">
+      <!-- Main Product Title (Centered in the hero, proportional on laptop screens) -->
+      <div class="my-auto py-2 sm:py-5 text-center px-2">
+        <h1 class="text-2xl xs:text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-normal text-white tracking-normal leading-[1.2] sm:leading-tight drop-shadow-sm break-words">
           {{ translateProductText(title, locale) }}
         </h1>
 

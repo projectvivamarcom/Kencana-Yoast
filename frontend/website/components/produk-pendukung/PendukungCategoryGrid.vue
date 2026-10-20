@@ -18,7 +18,7 @@ const { categoryCards } = usePendukungProducts()
           {{ isEn ? 'Products' : 'Produk' }}
         </NuxtLink>
         <ChevronRight class="w-3.5 h-3.5 text-slate-400" />
-        <span class="text-[#E31E24] font-bold" aria-current="page">
+        <span class="text-[#E31E24] font-medium" aria-current="page">
           {{ isEn ? 'Supporting' : 'Pendukung' }}
         </span>
       </nav>
@@ -50,7 +50,7 @@ const { categoryCards } = usePendukungProducts()
 
         <!-- Card Content: Title Only -->
         <div class="p-3.5 sm:p-5 bg-white">
-          <h2 class="text-xs sm:text-lg md:text-xl font-bold text-slate-900 tracking-tight group-hover:text-[#E31E24] transition-colors leading-snug line-clamp-2">
+          <h2 class="text-xs sm:text-lg md:text-xl font-normal text-slate-900 tracking-tight group-hover:text-[#E31E24] transition-colors leading-snug line-clamp-2">
             {{ card.title }}
           </h2>
         </div>
