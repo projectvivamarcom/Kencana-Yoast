@@ -65,7 +65,7 @@ const otherProducts = computed(() => {
             <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider block mb-1">
               {{ item.codeName }}
             </span>
-            <h3 class="text-sm sm:text-base font-extrabold text-slate-900 group-hover:text-[#E31E24] transition-colors leading-snug mb-1">
+            <h3 class="text-sm sm:text-base font-normal text-slate-900 group-hover:text-[#E31E24] transition-colors leading-snug mb-1">
               {{ item.title }}
             </h3>
             <p class="text-[11px] text-slate-500 line-clamp-2 leading-relaxed">

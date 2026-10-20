@@ -3,7 +3,7 @@ import { ref } from 'vue'
 import { MapPin, Phone, Mail, Instagram, Facebook, Linkedin } from 'lucide-vue-next'
 import { useI18n } from '~/composables/useI18n'
 
-const { t } = useI18n()
+const { t, locale } = useI18n()
 const email = ref('')
 const isSubscribed = ref(false)
 
@@ -187,7 +187,7 @@ const subscribe = () => {
         <!-- Certification Logos Strip: Clean horizontal compact banner -->
         <div class="pt-3 sm:pt-4 border-t border-white/15 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
           <div class="text-[11px] sm:text-xs text-white/80 font-medium">
-            Sertifikasi Standar Mutu &amp; Kualitas KENCANA
+            {{ locale === 'en' ? 'KENCANA Certified Quality & Standards' : 'Sertifikasi Standar Mutu & Kualitas KENCANA' }}
           </div>
           <img 
             src="/assets/img/Group-48096872.png" 
