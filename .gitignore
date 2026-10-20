@@ -33,6 +33,8 @@ backend/laravel/public/uploads/*
 
 # WordPress SQL Dumps
 database/wpaj_*.sql
+database/u1319885_*.sql
+database/kencana_db_production_ready.sql
 database/migrate_wordpress_careers.js
 frontend/admin/public/assets
 

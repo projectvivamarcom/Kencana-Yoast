@@ -534,24 +534,54 @@ export default defineEventHandler(async (event) => {
       try {
         const geminiEndpoint = `https://generativelanguage.googleapis.com/v1beta/models/${geminiModel}:generateContent?key=${config.geminiApiKey}`
 
-        // Bangun multi-turn contents dari history (max 4 pesan terakhir, skip gambar lama)
+        // Bangun multi-turn contents dari riwayat obrolan yang bersih, lengkap, & alternating
         const geminiContents: any[] = []
 
         if (!userImage && messages.length > 1) {
-          // Ambil 4 pesan sebelum pesan user terakhir, skip pesan bertipe gambar
-          const prevMsgs = messages.slice(0, -1).slice(-4)
-          for (const h of prevMsgs) {
+          // Ambil riwayat percakapan sebelumnya (hingga 10 pesan terakhir)
+          const rawHistory = messages.slice(0, -1).slice(-10)
+
+          let started = false
+          const cleanedHistory: { role: 'user' | 'model'; text: string }[] = []
+
+          for (const h of rawHistory) {
             if (!h.content || typeof h.content !== 'string') continue
-            // Gemini pakai role 'user' dan 'model'
-            const geminiRole = h.role === 'assistant' ? 'model' : 'user'
+            const trimmed = h.content.trim()
+            if (!trimmed) continue
+
+            const role = h.role === 'assistant' ? 'model' : 'user'
+            if (!started) {
+              // Awali riwayat hanya saat pesan user pertama ditemukan (lewati sambutan awal bot)
+              if (role === 'user') {
+                started = true
+                cleanedHistory.push({ role, text: trimmed.slice(0, 1500) })
+              }
+              continue
+            }
+
+            // Pastikan giliran selang-seling (strictly alternating user -> model -> user -> model)
+            const last = cleanedHistory[cleanedHistory.length - 1]
+            if (last && last.role === role) {
+              last.text += '\n' + trimmed.slice(0, 1500)
+            } else {
+              cleanedHistory.push({ role, text: trimmed.slice(0, 1500) })
+            }
+          }
+
+          // Masukkan ke geminiContents, pastikan jika elemen terakhir adalah 'user',
+          // kita tidak membuat dua user berurutan dengan promptText terbaru
+          for (let i = 0; i < cleanedHistory.length; i++) {
+            if (i === cleanedHistory.length - 1 && cleanedHistory[i].role === 'user') {
+              continue
+            }
             geminiContents.push({
-              role: geminiRole,
-              parts: [{ text: h.content.slice(0, 300) }] // potong tiap history agar hemat
+              role: cleanedHistory[i].role,
+              parts: [{ text: cleanedHistory[i].text }]
             })
           }
         }
 
-        // Tambahkan pesan user terbaru (bisa teks saja atau teks+gambar)
+        // Tambahkan pesan user terbaru
         const userParts: any[] = []
         if (userImage) {
           const match = userImage.match(/^data:(image\/[a-zA-Z+]+);base64,(.+)$/)
@@ -572,9 +602,9 @@ export default defineEventHandler(async (event) => {
             system_instruction: { parts: [{ text: activeSystemPrompt }] },
             contents: geminiContents,
             generationConfig: {
-              maxOutputTokens: 700,
-              temperature: 0.2,
-              topP: 0.85
+              maxOutputTokens: 1600,
+              temperature: 0.45,
+              topP: 0.9
             }
           })
         })
