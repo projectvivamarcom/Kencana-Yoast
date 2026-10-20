@@ -14,15 +14,9 @@ export function useLogin() {
   const errorMessage = ref<string | null>(null)
   const isSubmitting = ref(false)
 
-  function selectAccount(accEmail: string) {
-    email.value = accEmail
-    password.value = 'password123'
-    errorMessage.value = null
-  }
-
   async function handleLogin() {
     if (!email.value || !password.value) {
-      errorMessage.value = 'Mohon isi email dan kata sandi Anda.'
+      errorMessage.value = 'Mohon isi username/email dan kata sandi Anda.'
       return
     }
 
@@ -31,14 +25,14 @@ export function useLogin() {
 
     try {
       await authStore.login({
-        email: email.value,
+        email: email.value.trim(),
         password: password.value,
       })
 
       const redirectPath = (route.query.redirect as string) || '/dashboard'
       router.push(redirectPath)
     } catch (err: any) {
-      errorMessage.value = err.message || 'Email atau password salah.'
+      errorMessage.value = err.message || 'Username/email atau password salah.'
     } finally {
       isSubmitting.value = false
     }
@@ -51,7 +45,6 @@ export function useLogin() {
     rememberMe,
     errorMessage,
     isSubmitting,
-    selectAccount,
     handleLogin
   }
 }

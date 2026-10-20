@@ -163,51 +163,15 @@ class RolePermissionSeeder extends Seeder
             ->toArray();
         $hrRole->permissions()->sync($hrPermissions);
 
-        // 4. Create Test Users
-        $defaultPassword = Hash::make('password123');
+        // 4. Assign Production Roles to Official Users
+        $adminKmb = User::where('email', 'vivakencana.marcom@gmail.com')->first();
+        if ($adminKmb) {
+            $adminKmb->roles()->syncWithoutDetaching([$superAdminRole->id]);
+        }
 
-        // Super Admin User
-        $superAdmin = User::updateOrCreate(
-            ['email' => 'superadmin@example.com'],
-            [
-                'name' => 'Devita Melya (Super Admin)',
-                'password' => $defaultPassword,
-                'email_verified_at' => now(),
-            ]
-        );
-        $superAdmin->roles()->sync([$superAdminRole->id]);
-
-        // Admin User
-        $admin = User::updateOrCreate(
-            ['email' => 'admin@example.com'],
-            [
-                'name' => 'Budi Santoso (Admin Web)',
-                'password' => $defaultPassword,
-                'email_verified_at' => now(),
-            ]
-        );
-        $admin->roles()->sync([$adminRole->id]);
-
-        // Content Writer User
-        $writer = User::updateOrCreate(
-            ['email' => 'writer@example.com'],
-            [
-                'name' => 'Siti Nurhaliza (Content Writer)',
-                'password' => $defaultPassword,
-                'email_verified_at' => now(),
-            ]
-        );
-        $writer->roles()->sync([$contentWriterRole->id]);
-
-        // HR User
-        $hr = User::updateOrCreate(
-            ['email' => 'hr@example.com'],
-            [
-                'name' => 'Hendro Pratama (HR Officer)',
-                'password' => $defaultPassword,
-                'email_verified_at' => now(),
-            ]
-        );
-        $hr->roles()->sync([$hrRole->id]);
+        $adminHrga = User::where('email', 'kmbrekrutmen@gmail.com')->first();
+        if ($adminHrga) {
+            $adminHrga->roles()->syncWithoutDetaching([$hrRole->id]);
+        }
     }
 }

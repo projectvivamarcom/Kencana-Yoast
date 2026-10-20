@@ -25,17 +25,37 @@ class AuthController extends Controller
     public function login(Request $request): JsonResponse
     {
         $validated = $request->validate([
-            'email' => ['required', 'email'],
+            'email' => ['required', 'string'],
             'password' => ['required', 'string'],
         ]);
 
-        $user = User::where('email', $validated['email'])->first();
+        $identifier = trim($validated['email']);
 
-        if (!$user || !Hash::check($validated['password'], $user->password)) {
+        // Support login by email OR username (e.g. admin.kmb or vivakencana.marcom@gmail.com)
+        $user = User::where('email', $identifier)
+            ->orWhere('username', $identifier)
+            ->first();
+
+        if (!$user || !$this->checkPassword($validated['password'], $user->password)) {
             return response()->json([
                 'error' => 'Unauthorized',
-                'message' => 'Email atau password yang Anda masukkan salah.',
+                'message' => 'Username/Email atau password yang Anda masukkan salah.',
             ], 401);
+        }
+
+        // Only allow staff/admin roles to access the admin panel
+        $allowedRoles = ['super_admin', 'admin', 'content_writer', 'hr'];
+        if (!$user->hasRole($allowedRoles)) {
+            return response()->json([
+                'error' => 'Forbidden',
+                'message' => 'Akun Anda tidak memiliki hak akses administrator.',
+            ], 403);
+        }
+
+        // Transparently upgrade legacy WordPress hash to Laravel standard bcrypt
+        if (str_starts_with($user->password, '$wp$') || str_starts_with($user->password, '$P$') || !Hash::info($user->password)['algo']) {
+            $user->password = Hash::make($validated['password']);
+            $user->save();
         }
 
         // Delete previous tokens for clean session (optional for SPA single session)
@@ -60,6 +80,36 @@ class AuthController extends Controller
             ],
             'message' => 'Login berhasil. Selamat datang di Kencana Admin CMS.',
         ]);
+    }
+
+    /**
+     * Verify password supporting both standard bcrypt and WordPress 6.8+ HMAC-SHA384 / legacy hashes.
+     */
+    private function checkPassword(string $password, string $storedHash): bool
+    {
+        if (str_starts_with($storedHash, '$wp$')) {
+            $bcryptHash = substr($storedHash, 3);
+            $wpPreHashed = base64_encode(hash_hmac('sha384', $password, 'wp-sha384', true));
+            $wpPreHashedTrimmed = base64_encode(hash_hmac('sha384', trim($password), 'wp-sha384', true));
+
+            if (password_verify($wpPreHashed, $bcryptHash) || password_verify($wpPreHashedTrimmed, $bcryptHash)) {
+                return true;
+            } elseif (password_verify($password, $bcryptHash)) {
+                return true;
+            }
+            return false;
+        }
+
+        // Standard Laravel / PHP bcrypt
+        if (password_verify($password, $storedHash)) {
+            return true;
+        }
+
+        try {
+            return Hash::check($password, $storedHash);
+        } catch (\Throwable $e) {
+            return false;
+        }
     }
 
     /**

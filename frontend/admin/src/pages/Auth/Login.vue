@@ -3,7 +3,6 @@ import { ref } from 'vue'
 import { useLogin } from './composables/useLogin'
 import LoginForm from './components/LoginForm.vue'
 import ForgotPasswordForm from './components/ForgotPasswordForm.vue'
-import DemoAccountsList from './components/DemoAccountsList.vue'
 import ThemeToggle from '@/components/common/ThemeToggle.vue'
 
 const authMode = ref<'login' | 'forgot-password'>('login')
@@ -15,7 +14,6 @@ const {
   rememberMe,
   errorMessage,
   isSubmitting,
-  selectAccount,
   handleLogin
 } = useLogin()
 </script>
@@ -142,12 +140,6 @@ const {
 
         <!-- Footer Elements (Outside the card, keeping it 100% clean) -->
         <div class="mt-5 flex flex-col items-center gap-3 w-full max-w-[480px] text-center min-w-0 px-2">
-          <!-- Quick Demo Account Popover (Only displayed in login mode) -->
-          <DemoAccountsList 
-            v-if="authMode === 'login'"
-            :active-email="email"
-            @select="selectAccount"
-          />
 
           <!-- Security Note -->
           <p class="text-[11px] text-slate-400 leading-relaxed text-center break-words max-w-full">
