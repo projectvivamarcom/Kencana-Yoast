@@ -826,8 +826,23 @@ const parseBotResponse = (content: string) => {
 const formatMarkdown = (text: string) => {
   if (!text) return ''
 
+  // ── Strip LaTeX notation (jaga-jaga jika AI tetap mengirim LaTeX) ──
+  let result = text
+    .replace(/\\\[[\s\S]*?\\\]/g, '')                         // \[...\] block math → hapus
+    .replace(/\$\$[\s\S]*?\$\$/g, '')                         // $$...$$ display math → hapus
+    .replace(/\\\(([\s\S]*?)\\\)/g, '$1')                     // \(...\) inline math → ambil isi
+    .replace(/\$([^$\n]{1,80})\$/g, '$1')                     // $...$ inline math → ambil isi
+    .replace(/\\approx\s*/g, '≈ ')
+    .replace(/\\leq\s*/g, '≤ ')
+    .replace(/\\geq\s*/g, '≥ ')
+    .replace(/\\times\s*/g, '× ')
+    .replace(/\\cdot\s*/g, '× ')
+    .replace(/\\text\{([^}]+)\}/g, '$1')
+    .replace(/\\frac\{([^}]+)\}\{([^}]+)\}/g, '$1/$2')
+    .replace(/\\sqrt\{([^}]+)\}/g, '√($1)')
+
   // Clean stray quote bugs like ''** or ''
-  let result = text.replace(/''\*\*/g, '**').replace(/\*\*''/g, '**')
+  result = result.replace(/''\*\*/g, '**').replace(/\*\*''/g, '**')
 
   // Convert markdown links [Text](URL) into Action Buttons (supports https://, http://, or relative paths like /katalog)
   result = result.replace(/\[([^\]]+)\]\(((?:https?:\/\/|\/)[^\s\)]+)\)/g, (_match, title, url) => {

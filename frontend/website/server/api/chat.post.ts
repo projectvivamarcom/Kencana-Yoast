@@ -426,6 +426,44 @@ async function fetchQdrantKnowledge(query: string, config: any): Promise<string>
 }
 
 // ─────────────────────────────────────────────
+// STRIP LATEX: Bersihkan notasi LaTeX mentah dari jawaban AI
+// Dipanggil sebelum response dikirim ke frontend
+// ─────────────────────────────────────────────
+function stripLatex(text: string): string {
+  return text
+    // Display math blocks → hapus sepenuhnya (terlalu rumit untuk dikonversi)
+    .replace(/\\\[[\s\S]*?\\\]/g, '')
+    .replace(/\$\$[\s\S]*?\$\$/g, '')
+    // Inline math \(...\) → ambil isinya
+    .replace(/\\\(([\s\S]*?)\\\)/g, '$1')
+    // $...$ inline math → ambil isinya (hindari match harga seperti $100)
+    .replace(/\$([^$\n]{1,80})\$/g, '$1')
+    // LaTeX commands umum → konversi ke teks biasa
+    .replace(/\\approx\s*/g, '≈ ')
+    .replace(/\\leq\s*/g, '≤ ')
+    .replace(/\\geq\s*/g, '≥ ')
+    .replace(/\\neq\s*/g, '≠ ')
+    .replace(/\\times\s*/g, '× ')
+    .replace(/\\cdot\s*/g, '× ')
+    .replace(/\\div\s*/g, '÷ ')
+    .replace(/\\pm\s*/g, '± ')
+    .replace(/\\text\{([^}]+)\}/g, '$1')
+    .replace(/\\mathrm\{([^}]+)\}/g, '$1')
+    .replace(/\\mathbf\{([^}]+)\}/g, '$1')
+    .replace(/\\frac\{([^}]+)\}\{([^}]+)\}/g, '$1/$2')
+    .replace(/\\sqrt\{([^}]+)\}/g, '√($1)')
+    .replace(/\\left[\(\[]/g, '(')
+    .replace(/\\right[\)\]]/g, ')')
+    // Backslash newline LaTeX → baris baru biasa
+    .replace(/\\\\/g, '\n')
+    // Sisa \command yang tidak dikenali → hapus backslash-nya
+    .replace(/\\([a-zA-Z]+)\s*/g, '$1 ')
+    // Bersihkan spasi berlebih
+    .replace(/  +/g, ' ')
+    .trim()
+}
+
+// ─────────────────────────────────────────────
 // RATE LIMITER & INPUT VALIDATION
 // ─────────────────────────────────────────────
 const RATE_LIMIT_WINDOW_MS = 60 * 1000  // 1 menit
@@ -534,7 +572,7 @@ export default defineEventHandler(async (event) => {
   // Gunakan Groq untuk semua percakapan teks
   // ─────────────────────────────────────────────
   if (!aiReply && config.groqApiKey && !userImage) {
-    const groqModel = config.groqModel || 'llama3-70b-8192'
+    const groqModel = config.groqModel || 'qwen/qwen3.8-27b'
     try {
       const groqMessages: { role: string; content: string }[] = [
         { role: 'system', content: activeSystemPrompt }
@@ -586,7 +624,7 @@ export default defineEventHandler(async (event) => {
         const groqData = await groqRes.json()
         const groqText = groqData.choices?.[0]?.message?.content || ''
         if (groqText) {
-          aiReply = groqText.trim()
+          aiReply = stripLatex(groqText.trim())
           usedProvider = 'groq'
           usedModel = groqModel
         }
@@ -705,7 +743,7 @@ export default defineEventHandler(async (event) => {
           const gData = await geminiRes.json()
           const text = gData.candidates?.[0]?.content?.parts?.[0]?.text || ''
           if (text) {
-            aiReply = text.trim()
+            aiReply = stripLatex(text.trim())
             usedProvider = 'gemini'
             usedModel = geminiModel
             break
@@ -742,7 +780,7 @@ export default defineEventHandler(async (event) => {
                 const retryData = await retryRes.json()
                 const retryText = retryData.candidates?.[0]?.content?.parts?.[0]?.text || ''
                 if (retryText) {
-                  aiReply = retryText.trim()
+                  aiReply = stripLatex(retryText.trim())
                   usedProvider = 'gemini'
                   usedModel = geminiModel + '-retry'
                   break
@@ -775,7 +813,7 @@ export default defineEventHandler(async (event) => {
                 const retryData = await retryRes.json()
                 const retryText = retryData.candidates?.[0]?.content?.parts?.[0]?.text || ''
                 if (retryText) {
-                  aiReply = retryText.trim()
+                  aiReply = stripLatex(retryText.trim())
                   usedProvider = 'gemini'
                   usedModel = geminiModel + '-503retry'
                   break
