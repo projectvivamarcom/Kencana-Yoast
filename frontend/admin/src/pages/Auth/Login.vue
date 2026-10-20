@@ -3,7 +3,6 @@ import { ref } from 'vue'
 import { useLogin } from './composables/useLogin'
 import LoginForm from './components/LoginForm.vue'
 import ForgotPasswordForm from './components/ForgotPasswordForm.vue'
-import ThemeToggle from '@/components/common/ThemeToggle.vue'
 
 const authMode = ref<'login' | 'forgot-password'>('login')
 
@@ -19,12 +18,7 @@ const {
 </script>
 
 <template>
-  <div class="bg-slate-100 text-slate-800 antialiased min-h-screen min-h-[100dvh] w-full max-w-full overflow-hidden relative select-none font-sans flex flex-col justify-center">
-
-    <!-- Theme Toggle at top right -->
-    <div class="fixed top-4 right-4 z-50">
-      <ThemeToggle />
-    </div>
+  <div data-theme-ignore class="bg-slate-100 text-slate-800 antialiased min-h-screen min-h-[100dvh] w-full max-w-full overflow-hidden relative select-none font-sans flex flex-col justify-center">
 
     <!-- ============================================================ -->
     <!-- BEGIN: PageBackground                                        -->
@@ -137,16 +131,6 @@ const {
           </Transition>
 
         </div>
-
-        <!-- Footer Elements (Outside the card, keeping it 100% clean) -->
-        <div class="mt-5 flex flex-col items-center gap-3 w-full max-w-[480px] text-center min-w-0 px-2">
-
-          <!-- Security Note -->
-          <p class="text-[11px] text-slate-400 leading-relaxed text-center break-words max-w-full">
-            Protected with HMAC-SHA256 Token &bull; Kencana IT Security 2026
-          </p>
-        </div>
-
       </section>
       <!-- END: RightSection -->
 
