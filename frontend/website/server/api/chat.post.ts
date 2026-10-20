@@ -358,11 +358,18 @@ function getSmartKnowledgeReply(
 }
 
 // ─────────────────────────────────────────────
-// RAG: Qdrant — Cepat & Terukur (Timeout 3s)
+// RAG: Qdrant — Semantic Search (Timeout 2s, skip pertanyaan umum)
 // ─────────────────────────────────────────────
+
+// Pola pertanyaan umum yang tidak perlu RAG — langsung pakai Smart Knowledge Engine
+const SKIP_RAG_PATTERNS = /^(halo|hai|hello|hi|hey|pagi|siang|sore|malam|tes|test|harga|price|wa|whatsapp|kontak|contact|katalog|catalog|distributor|cabang|branch|kalkulator|calculator|terima kasih|thank you|thanks|ok|oke|baik|siap)\b/i
+
 async function fetchQdrantKnowledge(query: string, config: any): Promise<string> {
   const qdrantUrl = (config.qdrantUrl || '').replace(/\/$/, '')
   if (!qdrantUrl) return ''
+
+  // Skip RAG untuk pertanyaan umum — hemat waktu & token
+  if (SKIP_RAG_PATTERNS.test(query.trim()) || query.trim().length < 15) return ''
 
   const collection = config.qdrantCollection || 'Chatbot-Mican-Kencana'
   const apiKey = config.qdrantApiKey || ''
@@ -372,13 +379,13 @@ async function fetchQdrantKnowledge(query: string, config: any): Promise<string>
     if (apiKey) headers['api-key'] = apiKey
 
     const controller = new AbortController()
-    const timeoutId = setTimeout(() => controller.abort(), 2500)
+    const timeoutId = setTimeout(() => controller.abort(), 2000) // dipercepat: 2s
 
     const response = await fetch(`${qdrantUrl}/collections/${collection}/points/scroll`, {
       method: 'POST',
       headers,
       body: JSON.stringify({
-        limit: 10,
+        limit: 8,
         with_payload: true,
         with_vector: false
       }),
@@ -389,7 +396,7 @@ async function fetchQdrantKnowledge(query: string, config: any): Promise<string>
 
     const data = await response.json()
     const points = data.result?.points || []
-    const queryWords = query.toLowerCase().split(/\s+/).filter(w => w.length > 2)
+    const queryWords = query.toLowerCase().split(/\s+/).filter(w => w.length > 3)
 
     const scored = points.map((p: any) => {
       const payload = p.payload || {}
@@ -403,14 +410,14 @@ async function fetchQdrantKnowledge(query: string, config: any): Promise<string>
     })
 
     scored.sort((a: any, b: any) => b.score - a.score)
-    const topPoints = scored.filter((s: any) => s.score > 0).slice(0, 1).map((s: any) => s.p)
+    const topPoints = scored.filter((s: any) => s.score > 1).slice(0, 1).map((s: any) => s.p)
 
     if (topPoints.length === 0) return ''
 
     const payload = topPoints[0].payload || {}
     let text = payload.original_content || payload.content || payload.text || payload.post_content || payload.title || ''
-    if (typeof text === 'string' && text.length > 250) {
-      text = text.slice(0, 250) + '...'
+    if (typeof text === 'string' && text.length > 200) {
+      text = text.slice(0, 200) + '...'
     }
     return `[${payload.title || 'Kencana'}]: ${text}`
   } catch (err: any) {
@@ -421,8 +428,8 @@ async function fetchQdrantKnowledge(query: string, config: any): Promise<string>
 // ─────────────────────────────────────────────
 // RATE LIMITER & INPUT VALIDATION
 // ─────────────────────────────────────────────
-const RATE_LIMIT_WINDOW_MS = 60 * 1000 // 1 menit
-const MAX_REQUESTS_PER_WINDOW = 30     // max 30 request per IP per menit
+const RATE_LIMIT_WINDOW_MS = 60 * 1000  // 1 menit
+const MAX_REQUESTS_PER_WINDOW = 60      // max 60 request per IP per menit (1/detik)
 const ipRateLimitMap = new Map<string, { count: number; resetTime: number }>()
 
 function isRateLimited(ip: string): boolean {
@@ -523,14 +530,85 @@ export default defineEventHandler(async (event) => {
   let usedModel = ''
 
   // ─────────────────────────────────────────────
-  // PROVIDER 1: GOOGLE GEMINI (Multi-turn Conversation)
-  // Timeout 25s untuk mengakomodasi jaringan server & LLM generation
+  // PROVIDER 1: GROQ (Primary — ultra-fast 150-300ms, sangat stabil)
+  // Gunakan Groq untuk semua percakapan teks
+  // ─────────────────────────────────────────────
+  if (!aiReply && config.groqApiKey && !userImage) {
+    const groqModel = config.groqModel || 'llama3-70b-8192'
+    try {
+      const groqMessages: { role: string; content: string }[] = [
+        { role: 'system', content: activeSystemPrompt }
+      ]
+
+      if (messages.length > 1) {
+        const recentHistory = messages.slice(-8)
+        for (const h of recentHistory) {
+          if (!h.content?.trim()) continue
+          groqMessages.push({
+            role: h.role === 'assistant' ? 'assistant' : 'user',
+            content: h.content.trim().slice(0, 1000)
+          })
+        }
+      } else {
+        groqMessages.push({ role: 'user', content: latestMessage })
+      }
+
+      if (groqMessages[groqMessages.length - 1]?.role !== 'user') {
+        groqMessages.push({ role: 'user', content: latestMessage })
+      }
+
+      const groqRes = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${config.groqApiKey}`
+        },
+        signal: AbortSignal.timeout(8000),
+        body: JSON.stringify({
+          model: groqModel,
+          messages: groqMessages,
+          max_tokens: 700,
+          temperature: 0.45
+        })
+      })
+
+      if (groqRes.ok) {
+        const groqData = await groqRes.json()
+        const groqText = groqData.choices?.[0]?.message?.content || ''
+        if (groqText) {
+          aiReply = groqText.trim()
+          usedProvider = 'groq'
+          usedModel = groqModel
+        }
+      } else {
+        const errText = await groqRes.text()
+        console.warn(`[MiCan] Groq ${groqRes.status}:`, errText.slice(0, 200))
+      }
+    } catch (e: any) {
+      console.warn('[MiCan] Groq error:', e?.message)
+    }
+  }
+
+  // ── Sukses Groq
+  if (aiReply) {
+    return {
+      success: true,
+      provider: usedProvider,
+      model: usedModel,
+      reply: aiReply,
+      suggestions: generateSuggestions(aiReply, latestMessage, isEnglish)
+    }
+  }
+
+  // ─────────────────────────────────────────────
+  // PROVIDER 2: GOOGLE GEMINI (Backup + Vision)
+  // Dipakai jika: ada foto (vision), atau Groq gagal
+  // Timeout 10s — retry otomatis untuk 429/503
   // ─────────────────────────────────────────────
   if (!aiReply && config.geminiApiKey) {
     const geminiCandidates = [
-      config.geminiModel || 'gemini-2.0-flash-lite',
-      'gemini-2.0-flash',
-      'gemini-1.5-flash'
+      config.geminiModel || 'gemini-3.5-flash-lite',
+      'gemini-3.5-flash'
     ]
 
     for (const geminiModel of geminiCandidates) {
@@ -542,7 +620,7 @@ export default defineEventHandler(async (event) => {
         const geminiContents: any[] = []
 
         if (!userImage && messages.length > 1) {
-          const rawHistory = messages.slice(0, -1).slice(-10)
+          const rawHistory = messages.slice(0, -1).slice(-8) // max 8 pesan history
           let started = false
           const cleanedHistory: { role: 'user' | 'model'; text: string }[] = []
 
@@ -555,16 +633,16 @@ export default defineEventHandler(async (event) => {
             if (!started) {
               if (role === 'user') {
                 started = true
-                cleanedHistory.push({ role, text: trimmed.slice(0, 1500) })
+                cleanedHistory.push({ role, text: trimmed.slice(0, 800) }) // potong lebih pendek
               }
               continue
             }
 
             const last = cleanedHistory[cleanedHistory.length - 1]
             if (last && last.role === role) {
-              last.text += '\n' + trimmed.slice(0, 1500)
+              last.text += '\n' + trimmed.slice(0, 800)
             } else {
-              cleanedHistory.push({ role, text: trimmed.slice(0, 1500) })
+              cleanedHistory.push({ role, text: trimmed.slice(0, 800) })
             }
           }
 
@@ -595,14 +673,14 @@ export default defineEventHandler(async (event) => {
         const geminiRes = await fetch(geminiEndpoint, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          signal: AbortSignal.timeout(25000), // 25s timeout
+          signal: AbortSignal.timeout(10000), // ⚡ dipercepat: 10s (dari 25s)
           body: JSON.stringify({
             system_instruction: { parts: [{ text: activeSystemPrompt }] },
             contents: geminiContents,
             generationConfig: {
-              maxOutputTokens: 900,
-              temperature: 0.5,
-              topP: 0.9
+              maxOutputTokens: 700,   // lebih kecil = generate lebih cepat
+              temperature: 0.45,
+              topP: 0.85
             }
           })
         })
@@ -617,16 +695,94 @@ export default defineEventHandler(async (event) => {
             break
           }
         } else {
+          const status = geminiRes.status
           const errText = await geminiRes.text()
-          console.warn(`[MiCan] Gemini (${geminiModel}) ${geminiRes.status}:`, errText.slice(0, 200))
+          console.warn(`[MiCan] Gemini (${geminiModel}) HTTP ${status}:`, errText.slice(0, 300))
+
+          // 401/403 = API key salah → STOP, tidak perlu coba model lain (key sama)
+          if (status === 401 || status === 403) {
+            console.error('[MiCan] GEMINI API KEY INVALID atau tidak punya akses. Cek GEMINI_API_KEY.')
+            break
+          }
+
+          // 429 = Rate limit → tunggu lalu RETRY
+          // 503 = Google server sibuk → tunggu lalu RETRY (bukan error permanen!)
+          if (status === 429 || status === 503) {
+            const waitMs = status === 503 ? 1200 : 800
+            console.warn(`[MiCan] HTTP ${status} on ${geminiModel}, retrying after ${waitMs}ms...`)
+            await new Promise(r => setTimeout(r, waitMs))
+            try {
+              const retryRes = await fetch(geminiEndpoint, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                signal: AbortSignal.timeout(12000),
+                body: JSON.stringify({
+                  system_instruction: { parts: [{ text: activeSystemPrompt }] },
+                  contents: geminiContents,
+                  generationConfig: { maxOutputTokens: 700, temperature: 0.45, topP: 0.85 }
+                })
+              })
+              if (retryRes.ok) {
+                const retryData = await retryRes.json()
+                const retryText = retryData.candidates?.[0]?.content?.parts?.[0]?.text || ''
+                if (retryText) {
+                  aiReply = retryText.trim()
+                  usedProvider = 'gemini'
+                  usedModel = geminiModel + '-retry'
+                  break
+                }
+              } else {
+                console.warn(`[MiCan] Retry HTTP ${retryRes.status} on ${geminiModel}`)
+              }
+            } catch (retryErr: any) {
+              console.warn(`[MiCan] Retry juga gagal:`, retryErr?.message)
+            }
+          }
+
+          // 404 = Model tidak ditemukan → coba model berikutnya
+          // 500/503 = Server Google sibuk → retry 1x sebelum lanjut ke model berikutnya
+          if (status === 503 || status === 500) {
+            console.warn(`[MiCan] HTTP ${status} (server sibuk), retrying after 1200ms...`)
+            await new Promise(r => setTimeout(r, 1200))
+            try {
+              const retryRes = await fetch(geminiEndpoint, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                signal: AbortSignal.timeout(12000),
+                body: JSON.stringify({
+                  system_instruction: { parts: [{ text: activeSystemPrompt }] },
+                  contents: geminiContents,
+                  generationConfig: { maxOutputTokens: 700, temperature: 0.45, topP: 0.85 }
+                })
+              })
+              if (retryRes.ok) {
+                const retryData = await retryRes.json()
+                const retryText = retryData.candidates?.[0]?.content?.parts?.[0]?.text || ''
+                if (retryText) {
+                  aiReply = retryText.trim()
+                  usedProvider = 'gemini'
+                  usedModel = geminiModel + '-503retry'
+                  break
+                }
+              }
+            } catch (retryErr: any) {
+              console.warn(`[MiCan] 503-retry gagal:`, retryErr?.message)
+            }
+          }
         }
       } catch (e: any) {
-        console.warn(`[MiCan] Gemini (${geminiModel}) failed:`, e?.message)
+        const msg = e?.message || ''
+        // Timeout → coba model berikutnya yang lebih ringan
+        if (msg.includes('timeout') || msg.includes('abort')) {
+          console.warn(`[MiCan] Gemini (${geminiModel}) timeout, trying next model...`)
+        } else {
+          console.warn(`[MiCan] Gemini (${geminiModel}) error:`, msg)
+        }
       }
     }
   }
 
-  // ── Sukses AI Generatif
+  // ── Sukses Gemini (backup/vision)
   if (aiReply) {
     return {
       success: true,
