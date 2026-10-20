@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, computed } from 'vue'
+import { ref, computed, onMounted, onUnmounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { 
   Globe, 
@@ -15,6 +15,7 @@ import {
   Package,
   FileText,
   Image as ImageIcon,
+  MapPin,
   Settings as SettingsIcon
 } from 'lucide-vue-next'
 import { usePostStore } from '../../stores/postStore'
@@ -50,6 +51,57 @@ async function handleLogout() {
   showUserDropdown.value = false
   await authStore.logout()
 }
+
+function handleGlobalClick(e: MouseEvent) {
+  const target = e.target as HTMLElement
+  if (!target.closest('[data-dropdown="quick-new"]')) {
+    showNewDropdown.value = false
+  }
+  if (!target.closest('[data-dropdown="user-menu"]')) {
+    showUserDropdown.value = false
+  }
+}
+
+onMounted(() => {
+  window.addEventListener('click', handleGlobalClick)
+})
+
+onUnmounted(() => {
+  window.removeEventListener('click', handleGlobalClick)
+})
+
+function triggerQuickAction(action: 'article' | 'product' | 'career' | 'branch' | 'media') {
+  showNewDropdown.value = false
+  
+  if (action === 'article') {
+    router.push('/posts/new')
+  } else if (action === 'career') {
+    if (router.currentRoute.value.path === '/careers') {
+      window.dispatchEvent(new CustomEvent('kencana:open-create-career'))
+    } else {
+      router.push({ path: '/careers', query: { action: 'new' } })
+    }
+  } else if (action === 'product') {
+    if (router.currentRoute.value.path === '/products') {
+      window.dispatchEvent(new CustomEvent('kencana:open-create-product'))
+    } else {
+      router.push({ path: '/products', query: { action: 'new' } })
+    }
+  } else if (action === 'branch') {
+    if (router.currentRoute.value.path === '/branches') {
+      window.dispatchEvent(new CustomEvent('kencana:open-create-branch'))
+    } else {
+      router.push({ path: '/branches', query: { action: 'new' } })
+    }
+  } else if (action === 'media') {
+    if (router.currentRoute.value.path === '/media') {
+      window.dispatchEvent(new CustomEvent('kencana:open-upload-media'))
+    } else {
+      router.push({ path: '/media', query: { action: 'upload' } })
+    }
+  }
+}
+
 </script>
 
 <template>
@@ -109,11 +161,13 @@ async function handleLogout() {
 
         <!-- Quick "+ New" Dropdown (Permission-Aware) -->
         <div 
-          v-if="authStore.hasPermission('articles.create') || authStore.hasPermission('products.create') || authStore.hasPermission('careers.create') || authStore.hasPermission('media.create')"
+          v-if="authStore.hasPermission('articles.create') || authStore.hasPermission('products.create') || authStore.hasPermission('careers.create') || authStore.hasPermission('branches.create') || authStore.hasPermission('media.create')"
           class="relative hidden md:block"
+          data-dropdown="quick-new"
         >
           <button 
-            @click="showNewDropdown = !showNewDropdown"
+            type="button"
+            @click.stop="showNewDropdown = !showNewDropdown"
             class="inline-flex items-center gap-1.5 bg-[#E30613] hover:bg-[#C90510] text-white text-xs font-semibold px-3 py-1.5 rounded-lg shadow-xs shadow-red-500/20 transition-all cursor-pointer"
           >
             <Plus class="w-3.5 h-3.5" />
@@ -124,65 +178,88 @@ async function handleLogout() {
           <!-- Dropdown Menu -->
           <div 
             v-if="showNewDropdown"
-            @click="showNewDropdown = false"
-            class="absolute top-full left-0 mt-2 w-48 bg-white dark:bg-slate-900 rounded-xl shadow-lg border border-slate-100 dark:border-slate-800 py-1.5 text-xs z-50 divide-y divide-slate-100 dark:divide-slate-800 animate-in fade-in slide-in-from-top-1 duration-150"
+            class="absolute top-full left-0 mt-2 w-52 bg-white dark:bg-slate-900 rounded-xl shadow-xl border border-slate-100 dark:border-slate-800 py-1.5 text-xs z-50 divide-y divide-slate-100 dark:divide-slate-800 animate-in fade-in slide-in-from-top-1 duration-150"
           >
             <div class="py-1">
-              <router-link 
+              <!-- Artikel -->
+              <button 
                 v-if="authStore.hasPermission('articles.create')" 
-                to="/posts/new" 
-                class="flex items-center space-x-2.5 px-3.5 py-2 text-slate-700 dark:text-slate-200 hover:bg-red-50 dark:hover:bg-red-950/30 hover:text-[#E30613] dark:hover:text-red-400 transition-colors"
+                type="button"
+                @click="triggerQuickAction('article')" 
+                class="w-full text-left flex items-center space-x-2.5 px-3.5 py-2 text-slate-700 dark:text-slate-200 hover:bg-red-50 dark:hover:bg-red-950/30 hover:text-[#E30613] dark:hover:text-red-400 transition-colors cursor-pointer"
               >
-                <div class="w-6 h-6 rounded-md bg-red-100/60 dark:bg-red-950/50 text-[#E30613] dark:text-red-400 flex items-center justify-center">
+                <div class="w-6 h-6 rounded-md bg-red-100/60 dark:bg-red-950/50 text-[#E30613] dark:text-red-400 flex items-center justify-center shrink-0">
                   <FileText class="w-3.5 h-3.5" />
                 </div>
                 <div>
                   <div class="font-medium">Artikel Edukasi</div>
                   <div class="text-[10px] text-slate-400 dark:text-slate-500 font-normal">Tulis postingan baru</div>
                 </div>
-              </router-link>
+              </button>
 
-              <router-link 
+              <!-- Produk -->
+              <button 
                 v-if="authStore.hasPermission('products.create')" 
-                to="/products" 
-                class="flex items-center space-x-2.5 px-3.5 py-2 text-slate-700 dark:text-slate-200 hover:bg-red-50 dark:hover:bg-red-950/30 hover:text-[#E30613] dark:hover:text-red-400 transition-colors"
+                type="button"
+                @click="triggerQuickAction('product')" 
+                class="w-full text-left flex items-center space-x-2.5 px-3.5 py-2 text-slate-700 dark:text-slate-200 hover:bg-blue-50 dark:hover:bg-blue-950/30 hover:text-blue-600 dark:hover:text-blue-400 transition-colors cursor-pointer"
               >
-                <div class="w-6 h-6 rounded-md bg-blue-100/60 dark:bg-blue-950/50 text-blue-600 dark:text-blue-400 flex items-center justify-center">
+                <div class="w-6 h-6 rounded-md bg-blue-100/60 dark:bg-blue-950/50 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0">
                   <Package class="w-3.5 h-3.5" />
                 </div>
                 <div>
                   <div class="font-medium">Produk SNI</div>
-                  <div class="text-[10px] text-slate-400 dark:text-slate-500 font-normal">Katalog produk baru</div>
+                  <div class="text-[10px] text-slate-400 dark:text-slate-500 font-normal">Tambah katalog produk</div>
                 </div>
-              </router-link>
+              </button>
 
-              <router-link 
+              <!-- Karir -->
+              <button 
                 v-if="authStore.hasPermission('careers.create')" 
-                to="/careers" 
-                class="flex items-center space-x-2.5 px-3.5 py-2 text-slate-700 dark:text-slate-200 hover:bg-red-50 dark:hover:bg-red-950/30 hover:text-[#E30613] dark:hover:text-red-400 transition-colors"
+                type="button"
+                @click="triggerQuickAction('career')" 
+                class="w-full text-left flex items-center space-x-2.5 px-3.5 py-2 text-slate-700 dark:text-slate-200 hover:bg-amber-50 dark:hover:bg-amber-950/30 hover:text-amber-600 dark:hover:text-amber-400 transition-colors cursor-pointer"
               >
-                <div class="w-6 h-6 rounded-md bg-amber-100/60 dark:bg-amber-950/50 text-amber-600 dark:text-amber-400 flex items-center justify-center">
+                <div class="w-6 h-6 rounded-md bg-amber-100/60 dark:bg-amber-950/50 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
                   <Briefcase class="w-3.5 h-3.5" />
                 </div>
                 <div>
                   <div class="font-medium">Lowongan Karir</div>
-                  <div class="text-[10px] text-slate-400 dark:text-slate-500 font-normal">Rekrutmen tenaga kerja</div>
+                  <div class="text-[10px] text-slate-400 dark:text-slate-500 font-normal">Buka lowongan kerja baru</div>
                 </div>
-              </router-link>
+              </button>
 
-              <router-link 
-                v-if="authStore.hasPermission('media.create')" 
-                to="/media" 
-                class="flex items-center space-x-2.5 px-3.5 py-2 text-slate-700 dark:text-slate-200 hover:bg-red-50 dark:hover:bg-red-950/30 hover:text-[#E30613] dark:hover:text-red-400 transition-colors"
+              <!-- Cabang -->
+              <button 
+                v-if="authStore.hasPermission('branches.create')" 
+                type="button"
+                @click="triggerQuickAction('branch')" 
+                class="w-full text-left flex items-center space-x-2.5 px-3.5 py-2 text-slate-700 dark:text-slate-200 hover:bg-emerald-50 dark:hover:bg-emerald-950/30 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors cursor-pointer"
               >
-                <div class="w-6 h-6 rounded-md bg-purple-100/60 dark:bg-purple-950/50 text-purple-600 dark:text-purple-400 flex items-center justify-center">
+                <div class="w-6 h-6 rounded-md bg-emerald-100/60 dark:bg-emerald-950/50 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
+                  <MapPin class="w-3.5 h-3.5" />
+                </div>
+                <div>
+                  <div class="font-medium">Cabang Baru</div>
+                  <div class="text-[10px] text-slate-400 dark:text-slate-500 font-normal">Tambah titik cabang</div>
+                </div>
+              </button>
+
+              <!-- Media -->
+              <button 
+                v-if="authStore.hasPermission('media.create')" 
+                type="button"
+                @click="triggerQuickAction('media')" 
+                class="w-full text-left flex items-center space-x-2.5 px-3.5 py-2 text-slate-700 dark:text-slate-200 hover:bg-purple-50 dark:hover:bg-purple-950/30 hover:text-purple-600 dark:hover:text-purple-400 transition-colors cursor-pointer"
+              >
+                <div class="w-6 h-6 rounded-md bg-purple-100/60 dark:bg-purple-950/50 text-purple-600 dark:text-purple-400 flex items-center justify-center shrink-0">
                   <ImageIcon class="w-3.5 h-3.5" />
                 </div>
                 <div>
                   <div class="font-medium">Berkas Media</div>
                   <div class="text-[10px] text-slate-400 dark:text-slate-500 font-normal">Unggah gambar/dokumen</div>
                 </div>
-              </router-link>
+              </button>
             </div>
           </div>
         </div>
@@ -216,7 +293,7 @@ async function handleLogout() {
         <div class="h-6 w-px bg-slate-200 dark:bg-slate-800 hidden sm:block"></div>
 
         <!-- User Profile Dropdown -->
-        <div class="relative">
+        <div class="relative" data-dropdown="user-menu">
           <button 
             @click="showUserDropdown = !showUserDropdown"
             class="flex items-center space-x-2.5 p-1 sm:px-2 sm:py-1 rounded-xl text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer focus:outline-none"

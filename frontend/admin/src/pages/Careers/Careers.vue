@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { ref, computed } from 'vue'
+import { ref, computed, onMounted, onUnmounted, watch } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
 import { Plus, Search } from 'lucide-vue-next'
 import { useCareers } from './composables/useCareers'
 import AdminNotice from '../../components/common/AdminNotice.vue'
@@ -76,6 +77,34 @@ const availableDepartments = computed(() => {
     }
   })
   return Array.from(depts).sort()
+})
+
+
+const route = useRoute()
+const router = useRouter()
+
+function handleOpenNewJob() {
+  activeTab.value = 'jobs'
+  openNewJobModal()
+}
+
+onMounted(() => {
+  if (route.query.action === 'new') {
+    handleOpenNewJob()
+    router.replace({ query: { ...route.query, action: undefined } })
+  }
+  window.addEventListener('kencana:open-create-career', handleOpenNewJob)
+})
+
+onUnmounted(() => {
+  window.removeEventListener('kencana:open-create-career', handleOpenNewJob)
+})
+
+watch(() => route.query.action, (action: any) => {
+  if (action === 'new') {
+    handleOpenNewJob()
+    router.replace({ query: { ...route.query, action: undefined } })
+  }
 })
 
 // Quick stage filter click helper

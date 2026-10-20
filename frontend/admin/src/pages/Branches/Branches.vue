@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ref, onMounted, onUnmounted, computed, watch, nextTick } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
 import {
   MapPin,
   Building2,
@@ -421,6 +422,29 @@ const openEditModal = (branch: BranchItem) => {
   selectedBranch.value = { ...branch }
   isModalOpen.value = true
 }
+
+
+const route = useRoute()
+const router = useRouter()
+
+onMounted(() => {
+  if (route.query.action === 'new') {
+    openCreateModal()
+    router.replace({ query: { ...route.query, action: undefined } })
+  }
+  window.addEventListener('kencana:open-create-branch', openCreateModal)
+})
+
+onUnmounted(() => {
+  window.removeEventListener('kencana:open-create-branch', openCreateModal)
+})
+
+watch(() => route.query.action, (action: any) => {
+  if (action === 'new') {
+    openCreateModal()
+    router.replace({ query: { ...route.query, action: undefined } })
+  }
+})
 
 // Handle Save
 const handleSaveBranch = async (payload: Partial<BranchItem>) => {

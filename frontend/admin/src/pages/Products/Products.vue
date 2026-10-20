@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, onMounted, onUnmounted, watch } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
 import {
   Plus, RefreshCw, Search, RotateCcw, ExternalLink,
   Edit2, Trash2, Package, Layers, CheckCircle2,
@@ -43,6 +44,29 @@ const {
   cancelDelete,
   fetchAll
 } = useProducts()
+
+
+const route = useRoute()
+const router = useRouter()
+
+onMounted(() => {
+  if (route.query.action === 'new') {
+    openCreate()
+    router.replace({ query: { ...route.query, action: undefined } })
+  }
+  window.addEventListener('kencana:open-create-product', openCreate)
+})
+
+onUnmounted(() => {
+  window.removeEventListener('kencana:open-create-product', openCreate)
+})
+
+watch(() => route.query.action, (action: any) => {
+  if (action === 'new') {
+    openCreate()
+    router.replace({ query: { ...route.query, action: undefined } })
+  }
+})
 
 const isFilterActive = computed(() => !!search.value || selectedCategoryId.value !== null || !!selectedStatus.value)
 

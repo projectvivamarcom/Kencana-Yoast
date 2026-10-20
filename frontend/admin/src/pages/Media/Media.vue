@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { ref, computed, onMounted } from 'vue'
-import { useRoute } from 'vue-router'
+import { ref, computed, onMounted, onUnmounted, watch } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
 import { Plus, CheckCircle2, AlertCircle } from 'lucide-vue-next'
 import { useMedia } from './composables/useMedia'
 import type { MediaItem } from './types/media.types'
@@ -12,6 +12,7 @@ import MediaUploadDropzone from './components/MediaUploadDropzone.vue'
 import MediaDetailsModal from './components/MediaDetailsModal.vue'
 
 const route = useRoute()
+const router = useRouter()
 const {
   mediaItems,
   isLoading,
@@ -52,10 +53,26 @@ const showNotification = (message: string, type: 'success' | 'error' = 'success'
   }, 4000)
 }
 
-// Auto open upload dropzone if query param action=upload
+function openUpload() {
+  showUploadDropzone.value = true
+}
+
 onMounted(() => {
   if (route.query.action === 'upload') {
-    showUploadDropzone.value = true
+    openUpload()
+    router.replace({ query: { ...route.query, action: undefined } })
+  }
+  window.addEventListener('kencana:open-upload-media', openUpload)
+})
+
+onUnmounted(() => {
+  window.removeEventListener('kencana:open-upload-media', openUpload)
+})
+
+watch(() => route.query.action, (action: any) => {
+  if (action === 'upload') {
+    openUpload()
+    router.replace({ query: { ...route.query, action: undefined } })
   }
 })
 
