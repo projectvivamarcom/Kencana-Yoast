@@ -540,22 +540,31 @@ export default defineEventHandler(async (event) => {
         { role: 'system', content: activeSystemPrompt }
       ]
 
-      if (messages.length > 1) {
-        const recentHistory = messages.slice(-8)
-        for (const h of recentHistory) {
-          if (!h.content?.trim()) continue
-          groqMessages.push({
-            role: h.role === 'assistant' ? 'assistant' : 'user',
-            content: h.content.trim().slice(0, 1000)
-          })
+      // Bangun history yang bersih: pisahkan history lama vs pesan terbaru
+      // messages dari frontend = seluruh riwayat TERMASUK pesan user terbaru
+      const historyMessages = messages.slice(0, -1) // semua KECUALI pesan terakhir (user saat ini)
+      const recentHistory = historyMessages.slice(-10) // ambil max 10 pesan terakhir dari history
+
+      for (const h of recentHistory) {
+        if (!h.content?.trim()) continue
+        const role = h.role === 'assistant' ? 'assistant' : 'user'
+
+        // Potong jawaban AI yang panjang agar tidak buang token context
+        // Simpan hanya inti jawaban (tanpa link markdown panjang)
+        let content = h.content.trim()
+        if (role === 'assistant' && content.length > 400) {
+          // Ambil teks sebelum link markdown pertama — itu inti jawaban AI
+          const linkIdx = content.indexOf('\n👉')
+          content = linkIdx > 50 ? content.slice(0, linkIdx).trim() : content.slice(0, 400)
+        } else if (role === 'user' && content.length > 600) {
+          content = content.slice(0, 600)
         }
-      } else {
-        groqMessages.push({ role: 'user', content: latestMessage })
+
+        groqMessages.push({ role, content })
       }
 
-      if (groqMessages[groqMessages.length - 1]?.role !== 'user') {
-        groqMessages.push({ role: 'user', content: latestMessage })
-      }
+      // Tambahkan pesan user terbaru (HANYA SEKALI — tidak duplikat)
+      groqMessages.push({ role: 'user', content: latestMessage })
 
       const groqRes = await fetch('https://api.groq.com/openai/v1/chat/completions', {
         method: 'POST',
@@ -567,8 +576,9 @@ export default defineEventHandler(async (event) => {
         body: JSON.stringify({
           model: groqModel,
           messages: groqMessages,
-          max_tokens: 700,
-          temperature: 0.45
+          max_tokens: 800,
+          temperature: 0.4,
+          top_p: 0.85
         })
       })
 
@@ -620,7 +630,7 @@ export default defineEventHandler(async (event) => {
         const geminiContents: any[] = []
 
         if (!userImage && messages.length > 1) {
-          const rawHistory = messages.slice(0, -1).slice(-8) // max 8 pesan history
+          const rawHistory = messages.slice(0, -1).slice(-8) // history TANPA pesan terbaru
           let started = false
           const cleanedHistory: { role: 'user' | 'model'; text: string }[] = []
 
@@ -633,23 +643,29 @@ export default defineEventHandler(async (event) => {
             if (!started) {
               if (role === 'user') {
                 started = true
-                cleanedHistory.push({ role, text: trimmed.slice(0, 800) }) // potong lebih pendek
+                cleanedHistory.push({ role, text: trimmed.slice(0, 600) })
               }
               continue
             }
 
+            // Potong jawaban AI yang panjang untuk hemat token Gemini
+            let text = trimmed
+            if (role === 'model' && text.length > 400) {
+              const linkIdx = text.indexOf('\n👉')
+              text = linkIdx > 50 ? text.slice(0, linkIdx).trim() : text.slice(0, 400)
+            } else {
+              text = text.slice(0, 600)
+            }
+
             const last = cleanedHistory[cleanedHistory.length - 1]
             if (last && last.role === role) {
-              last.text += '\n' + trimmed.slice(0, 800)
+              last.text += '\n' + text
             } else {
-              cleanedHistory.push({ role, text: trimmed.slice(0, 800) })
+              cleanedHistory.push({ role, text })
             }
           }
 
           for (let i = 0; i < cleanedHistory.length; i++) {
-            if (i === cleanedHistory.length - 1 && cleanedHistory[i].role === 'user') {
-              continue
-            }
             geminiContents.push({
               role: cleanedHistory[i].role,
               parts: [{ text: cleanedHistory[i].text }]
