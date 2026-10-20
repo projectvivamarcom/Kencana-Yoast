@@ -87,7 +87,7 @@ const generalAccessories = computed(() => {
             </div>
             <div class="p-3 sm:p-5 flex-1 flex flex-col justify-between">
               <div>
-                <h3 class="text-xs sm:text-base font-extrabold text-slate-900 group-hover:text-[#E31E24] transition-colors mb-1 sm:mb-2 leading-snug">
+                <h3 class="text-xs sm:text-base font-normal text-slate-900 group-hover:text-[#E31E24] transition-colors mb-1 sm:mb-2 leading-snug">
                   {{ translateProductText(item.name, locale) }}
                 </h3>
               </div>
@@ -128,7 +128,7 @@ const generalAccessories = computed(() => {
                 <span class="text-[9px] sm:text-[11px] font-semibold text-slate-500 uppercase tracking-wider block mb-0.5 sm:mb-1 truncate">
                   {{ item.category }}
                 </span>
-                <h3 class="text-xs sm:text-base font-extrabold text-slate-900 group-hover:text-[#E31E24] transition-colors mb-1.5 sm:mb-2 leading-snug line-clamp-2">
+                <h3 class="text-xs sm:text-base font-normal text-slate-900 group-hover:text-[#E31E24] transition-colors mb-1.5 sm:mb-2 leading-snug line-clamp-2">
                   {{ item.name }}
                 </h3>
               </div>

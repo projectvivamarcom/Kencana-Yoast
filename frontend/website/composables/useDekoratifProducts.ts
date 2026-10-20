@@ -38,7 +38,7 @@ export const useDekoratifProducts = () => {
         id: 'ceiling',
         title: isEn ? 'Ceiling 3D' : 'Ceiling 3D',
         href: '/produk-sub-page-dekoratif-ceilling',
-        image: '/images/produk-dekoratif/ceiling-3d.webp',
+        image: '/images/produk-dekoratif/card-ceiling-3d.png',
         alt: isEn ? 'Kencana Decorative Ceiling Products' : 'Produk Ceiling Dekoratif Kencana',
         description: isEn
           ? 'Modern 3D corrugated ceiling innovation with high durability and precise installation.'
@@ -48,7 +48,7 @@ export const useDekoratifProducts = () => {
         id: 'louvre',
         title: isEn ? 'Louvre' : 'Louvre',
         href: '/produk-sub-page-dekoratif-louvre',
-        image: '/images/produk-dekoratif/louvre-card.png',
+        image: '/images/produk-dekoratif/card-louvre.png',
         alt: isEn ? 'Kencana Decorative Louvre Products' : 'Produk Louvre Dekoratif Kencana',
         description: isEn
           ? 'Elegant ventilation grille & facade system for natural airflow and residential aesthetics.'
@@ -58,7 +58,7 @@ export const useDekoratifProducts = () => {
         id: 'pintu',
         title: isEn ? 'Door' : 'Pintu',
         href: '/produk-sub-dekoratif-pintu',
-        image: '/images/produk-dekoratif/pintu-card.png',
+        image: '/images/produk-dekoratif/card-pintu.png',
         alt: isEn ? 'Kencana Decorative Door Products' : 'Produk Pintu Dekoratif Kencana',
         description: isEn
           ? 'Innovative lightweight steel room & bathroom doors, termite-proof, and moisture-resistant.'
@@ -66,9 +66,9 @@ export const useDekoratifProducts = () => {
       },
       {
         id: 'para-para',
-        title: isEn ? 'Para - para' : 'Para - para',
+        title: isEn ? 'Para - Para' : 'Para - Para',
         href: '/detail-produk-dekoratif-para-para',
-        image: '/images/produk-dekoratif/produk-para-para.png',
+        image: '/images/produk-dekoratif/card-para-para.png',
         alt: isEn ? 'Kencana Decorative Para-Para Products' : 'Produk Para-Para Dekoratif Kencana',
         description: isEn
           ? 'Architectural grille profile creating dynamic linear accent effects on ceilings & interiors.'

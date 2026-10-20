@@ -82,7 +82,7 @@ defineProps<{
 
         <!-- Card Content Body -->
         <div class="p-3 sm:p-5">
-          <h3 class="text-xs sm:text-lg font-extrabold text-slate-900 group-hover:text-[#E31E24] transition-colors leading-snug line-clamp-1">
+          <h3 class="text-xs sm:text-lg font-normal text-slate-900 group-hover:text-[#E31E24] transition-colors leading-snug line-clamp-1">
             {{ product.title }}
           </h3>
         </div>
