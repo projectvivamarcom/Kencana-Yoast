@@ -6,6 +6,9 @@ export default defineConfig({
     plugins: [
         vue({
             template: {
+                transformAssetUrls: {
+                    includeAbsolute: false
+                },
                 compilerOptions: {
                     isCustomElement: function (tag) { return tag.startsWith('model-'); }
                 }
