@@ -17,9 +17,14 @@ return [
         'http://127.0.0.1:5173',
         'http://localhost:3000',
         'http://127.0.0.1:3000',
+        'https://kencanaindonesia.co.id',
+        'https://www.kencanaindonesia.co.id',
     ],
 
-    'allowed_origins_patterns' => ['#^https?://(localhost|127\.0\.0\.1)(:\d+)?$#'],
+    'allowed_origins_patterns' => [
+        '#^https?://(localhost|127\.0\.0\.1)(:\d+)?$#',
+        '#^https?://([a-zA-Z0-9\-]+\.)?kencanaindonesia\.co\.id$#',
+    ],
 
     'allowed_headers' => ['*'],
 

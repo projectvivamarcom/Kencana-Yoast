@@ -186,7 +186,7 @@ class AuthController extends Controller
         );
 
         // Build reset link pointing to Admin frontend
-        $adminFrontendUrl = env('ADMIN_FRONTEND_URL', config('app.admin_url', 'http://localhost:5173'));
+        $adminFrontendUrl = env('ADMIN_FRONTEND_URL', rtrim(config('app.url', 'https://kencanaindonesia.co.id'), '/') . '/admin');
         $resetUrl = rtrim($adminFrontendUrl, '/') . '/reset-password?token=' . $plainToken . '&email=' . urlencode($user->email);
 
         try {

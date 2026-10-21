@@ -333,8 +333,8 @@ class MemberAuthController extends Controller
         );
 
         // Build reset link pointing to Nuxt frontend
-        $frontendUrl = env('FRONTEND_URL', 'http://localhost:3000');
-        $resetUrl = rtrim($frontendUrl, '/') . '/reset-password?token=' . $plainToken . '&email=' . urlencode($user->email);
+        $frontendUrl = env('FRONTEND_URL', config('app.url', 'https://kencanaindonesia.co.id'));
+        $resetUrl = rtrim($frontendUrl, '/') . '/password-reset?token=' . $plainToken . '&email=' . urlencode($user->email);
 
         try {
             Mail::to($user->email)->send(new PasswordResetMail($user->name, $resetUrl, 60));
