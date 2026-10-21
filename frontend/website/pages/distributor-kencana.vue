@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, computed, watch, nextTick, onMounted } from 'vue'
+import { ref, computed, watch, nextTick, onMounted, onUnmounted } from 'vue'
 import { 
   MapPin, 
   Phone, 
@@ -67,9 +67,9 @@ const getBranchTypeLabel = (type: string) => {
   }
 }
 
-// ========== PAGINATION (MAX 5 ITEMS PER PAGE & MAX 5 PAGE BUTTONS) ==========
+// ========== PAGINATION (6 ITEMS PER PAGE & MAX 5 PAGE BUTTONS) ==========
 const currentPage = ref(1)
-const perPage = ref(5)
+const perPage = ref(6)
 
 const totalPages = computed(() => {
   return Math.max(1, Math.ceil(filteredBranches.value.length / perPage.value))
@@ -192,75 +192,189 @@ const resetAllFilters = () => {
     branchMapRef.value.resetView()
   }
 }
+
+const heroFan = ref<HTMLElement | null>(null)
+let fanTimer: ReturnType<typeof setTimeout> | null = null
+let fanRaf = 0
+
+onMounted(() => {
+  const el = heroFan.value
+  if (!el) return
+
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  if (reduce) {
+    el.style.clipPath = 'none'
+    return
+  }
+
+  const DELAY = 200       // ms sebelum mulai
+  const DURATION = 1800   // ms lama kipas terbuka
+  const MAX_ANGLE = 92    // derajat ke kiri & kanan dari arah lurus ke atas
+  const STEPS = 40        // makin banyak makin halus lengkungannya
+
+  const ease = (t: number) =>
+    t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2
+
+  const draw = (deg: number) => {
+    const w = el.offsetWidth
+    const h = el.offsetHeight
+    const R = Math.hypot(w, h) * 1.2
+    const cx = w / 2
+    const pts = [`${cx}px ${h}px`] // titik putar: bawah tengah
+    for (let i = 0; i <= STEPS; i++) {
+      const a = ((-deg + (2 * deg * i) / STEPS) * Math.PI) / 180
+      pts.push(`${cx + R * Math.sin(a)}px ${h - R * Math.cos(a)}px`)
+    }
+    el.style.clipPath = `polygon(${pts.join(',')})`
+  }
+
+  draw(0)
+  fanTimer = setTimeout(() => {
+    const start = performance.now()
+    const tick = (now: number) => {
+      const p = Math.min((now - start) / DURATION, 1)
+      if (p < 1) {
+        draw(MAX_ANGLE * ease(p))
+        fanRaf = requestAnimationFrame(tick)
+      } else {
+        el.style.clipPath = 'none'
+      }
+    }
+    fanRaf = requestAnimationFrame(tick)
+  }, DELAY)
+})
+
+onUnmounted(() => {
+  if (fanTimer) clearTimeout(fanTimer)
+  if (fanRaf) cancelAnimationFrame(fanRaf)
+})
 </script>
 <style scoped>
+/* ===== GELOMBANG BAWAH (tetap bergerak terus) ===== */
 .fan-blade {
   transform-box: fill-box;
   transform-origin: 50% 100%;
-  animation: fan-wave 4s ease-in-out infinite;
+  animation: fan-wave 4.5s ease-in-out infinite;
+  will-change: transform;
 }
-.fan-blade-2 { animation-delay: .25s; }
+.fan-blade-2 { animation-delay: .3s; }
 
 @keyframes fan-wave {
   0%, 100% { transform: scaleY(1) skewX(0deg); }
-  50%      { transform: scaleY(1.12) skewX(-1.5deg); }
+  50%      { transform: scaleY(1.08) skewX(-1.2deg); }
 }
 
+/* ===== KIPAS TERBUKA: kondisi awal tertutup (titik bawah tengah), dianimasikan lewat JS ===== */
+.hero-fan {
+  clip-path: polygon(50% 100%, 50% 100%, 50% 100%);
+}
+
+/* ===== FADE GELAP -> TERANG ===== */
+.hero-dim {
+  background: #000;
+  animation: dim-out 2.8s ease-in-out 0.2s both;
+}
+
+@keyframes dim-out {
+  0%   { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+/* ===== TEKS MUNCUL SETELAH KIPAS HAMPIR TERBUKA ===== */
+.hero-text {
+  opacity: 0;
+  transform: translateY(24px);
+  animation: hero-text-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) 1.1s forwards;
+}
+.hero-text-2 { animation-delay: 1.3s; }
+
+@keyframes hero-text-in {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== GELOMBANG PUTIH NAIK SETELAH KIPAS TERBUKA ===== */
+.hero-wave {
+  animation: wave-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) 1.5s both;
+}
+
+@keyframes wave-in {
+  from { transform: translateY(100%); opacity: 0; }
+  to   { transform: translateY(0); opacity: 1; }
+}
+
+/* ===== REDUCED MOTION ===== */
 @media (prefers-reduced-motion: reduce) {
   .fan-blade { animation: none; }
+  .hero-fan { clip-path: none; }
+  .hero-dim { animation: none; opacity: 0; }
+  .hero-text { animation: none; opacity: 1; transform: none; }
+  .hero-wave { animation: none; }
 }
 </style>
 <template>
   <div class="space-y-10 sm:space-y-14 pb-24 bg-white">
   <!-- ========== HERO SECTION ========== -->
-<section class="relative w-full h-[70dvh] min-h-[440px] sm:h-[75dvh] sm:min-h-[500px] md:h-[100dvh] md:min-h-[580px] bg-neutral-900 overflow-hidden group/hero animate-hero-down flex flex-col justify-center">
-  <!-- Hero Background Image -->
-  <img
-    src="/assets/img/Group-48096996.png"
-    alt="Jaringan Distribusi dan Cabang Kencana Indonesia"
-    class="absolute inset-0 w-full h-full object-cover object-[center_15%] sm:object-[center_20%] md:object-center pointer-events-none select-none transition-transform duration-700 ease-out"
-    loading="eager"
-  />
-  <!-- Figma Standard Overlay #00000066 -->
-  <div class="absolute inset-0 bg-[#00000066]" aria-hidden="true"></div>
+<section class="relative w-full h-[70dvh] min-h-[440px] sm:h-[75dvh] sm:min-h-[500px] md:h-[100dvh] md:min-h-[580px] bg-white overflow-hidden group/hero">
 
-  <!-- Hero Content Overlay -->
-  <div class="relative z-10 w-full max-w-[1200px] mx-auto px-5 sm:px-8 md:px-10 lg:px-16 pt-20 sm:pt-24 pb-4 sm:pb-16 animate-hero-content-down">
-    <div class="max-w-2xl text-white space-y-2 sm:space-y-4">
-      <div class="inline-flex items-center gap-2 px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-full bg-red-600/90 text-white text-[10px] sm:text-xs font-extrabold uppercase tracking-widest backdrop-blur-xs">
-        <Globe2 class="w-3 h-3 sm:w-3.5 sm:h-3.5" />
-        <span>{{ t('branches.badge') }}</span>
+  <!-- Wrapper kipas -->
+  <div ref="heroFan" class="hero-fan absolute inset-0 bg-neutral-900 flex flex-col justify-center">
+    <!-- Hero Background Image -->
+    <img
+      src="/assets/img/Group-48096996.png"
+      alt="Jaringan Distribusi dan Cabang Kencana Indonesia"
+      class="absolute inset-0 w-full h-full object-cover object-[center_15%] sm:object-[center_20%] md:object-center pointer-events-none select-none transition-transform duration-700 ease-out"
+      loading="eager"
+    />
+    <!-- Figma Standard Overlay #00000066 -->
+    <div class="absolute inset-0 bg-[#00000066]" aria-hidden="true"></div>
+
+<!-- Efek cahaya: gelap ke terang -->
+<div class="hero-glow absolute inset-0 pointer-events-none" aria-hidden="true"></div>
+
+    <!-- Hero Content Overlay (Rata Kiri) -->
+    <div class="relative z-10 w-full max-w-[1200px] mx-auto px-4 sm:px-6 md:px-8 lg:px-8 pt-20 sm:pt-24 pb-6 sm:pb-16 text-left">
+      <div class="max-w-2xl text-white space-y-2 sm:space-y-4">
+        <div class="hero-text inline-flex items-center gap-2 px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-full bg-red-600/90 text-white text-[10px] sm:text-xs font-extrabold uppercase tracking-widest backdrop-blur-xs shadow-sm">
+          <Globe2 class="w-3 h-3 sm:w-3.5 sm:h-3.5" />
+          <span>{{ t('branches.badge') }}</span>
+        </div>
+        <h1 class="hero-text text-2xl xs:text-3xl sm:text-5xl lg:text-5xl font-normal text-white leading-[1.2] sm:leading-[1.25] tracking-normal drop-shadow-sm">
+          {{ locale === 'en' ? 'Distributors & Branches' : 'Distributor & Cabang' }} <br class="hidden sm:inline" />
+          <span class="text-red-500 font-normal">KENCANA</span> Indonesia
+        </h1>
+        <p class="hero-text hero-text-2 text-xs sm:text-sm md:text-base text-slate-200 font-normal leading-relaxed max-w-xl drop-shadow-md">
+          {{ locale === 'en'
+            ? `Discover our network of factories and official branch offices of PT Kencana Maju Bersama (KMB) strategically located in ${branches.length} points across Indonesia.`
+            : `Temukan jaringan pabrik dan kantor cabang resmi PT Kencana Maju Bersama (KMB) yang tersebar di ${branches.length} titik strategis di seluruh wilayah Nusantara.`
+          }}
+        </p>
       </div>
-      <h1 class="text-2xl xs:text-3xl sm:text-5xl lg:text-6xl font-normal text-white leading-[1.2] sm:leading-[1.25] tracking-normal">
-        {{ locale === 'en' ? 'Distributors & Branches' : 'Distributor & Cabang' }} <br class="hidden sm:inline" />
-        <span class="text-red-500 font-normal">KENCANA</span> Indonesia
-      </h1>
-      <p class="text-xs sm:text-sm md:text-base text-slate-200 font-medium leading-relaxed max-w-xl line-clamp-2 sm:line-clamp-none">
-        {{ locale === 'en'
-          ? `Discover our network of factories and official branch offices of PT Kencana Maju Bersama (KMB) strategically located in ${branches.length} points across Indonesia.`
-          : `Temukan jaringan pabrik dan kantor cabang resmi PT Kencana Maju Bersama (KMB) yang tersebar di ${branches.length} titik strategis di seluruh wilayah Nusantara.`
-        }}
-      </p>
     </div>
   </div>
 
-  <!-- ========== FAN / KIPAS BOTTOM SHAPE ========== -->
+  <!-- Gelombang bawah -->
   <svg
     class="hero-wave absolute bottom-[-1px] left-0 w-full h-[28px] xs:h-[36px] sm:h-[80px] lg:h-[110px] z-20 pointer-events-none overflow-visible"
     viewBox="0 0 1440 150"
     preserveAspectRatio="none"
     aria-hidden="true"
   >
-    <path class="fan-blade fan-blade-1" d="M-120,-15 Q480,95 720,150 Q960,95 1560,-15 V160 H-120 Z" fill="#ffffff" fill-opacity="0.35" />
-    <path class="fan-blade fan-blade-2" d="M-120,20 Q480,110 720,150 Q960,110 1560,20 V160 H-120 Z" fill="#e9e9e9" fill-opacity="0.9" />
-    <path d="M-120,55 Q480,125 720,150 Q960,125 1560,55 V160 H-120 Z" fill="#ffffff" />
+    <path class="fan-blade fan-blade-1"
+      d="M-120,-15 Q480,95 720,150 Q960,95 1560,-15 V160 H-120 Z"
+      fill="#ffffff" fill-opacity="0.35" />
+    <path class="fan-blade fan-blade-2"
+      d="M-120,20 Q480,110 720,150 Q960,110 1560,20 V160 H-120 Z"
+      fill="#e9e9e9" fill-opacity="0.9" />
+    <path
+      d="M-120,55 Q480,125 720,150 Q960,125 1560,55 V160 H-120 Z"
+      fill="#ffffff" />
   </svg>
 </section>
     <!-- ========== MAIN INTERACTIVE SECTION ========== -->
     <main id="branches-content" class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
       
       <!-- Filter & Search Controls Card -->
-      <div class="bg-white rounded-2xl sm:rounded-3xl border border-slate-200/80 p-5 sm:p-7 shadow-sm space-y-6">
+      <div data-reveal="fade-up" class="bg-white rounded-2xl sm:rounded-3xl border border-slate-200/80 p-5 sm:p-7 shadow-sm space-y-6">
         
         <!-- Search Input Bar -->
         <div class="relative w-full">
@@ -321,7 +435,7 @@ const resetAllFilters = () => {
       </div>
 
       <!-- Interactive Map Container -->
-      <section ref="mapSectionRef" class="space-y-3 scroll-mt-28">
+      <section data-reveal="fade-up" data-reveal-delay="100" ref="mapSectionRef" class="space-y-3 scroll-mt-28">
         <div class="flex items-center justify-between">
           <div class="flex items-center gap-2">
             <div class="w-2.5 h-2.5 rounded-full bg-kencana-red animate-ping"></div>
@@ -352,7 +466,7 @@ const resetAllFilters = () => {
       </section>
 
       <!-- Branch Cards List Section -->
-      <section id="branch-cards-section" class="space-y-6 pt-4 scroll-mt-28">
+      <section data-reveal="fade-up" id="branch-cards-section" class="space-y-6 pt-4 scroll-mt-28">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200/80 pb-4">
           <div>
             <h3 class="text-lg sm:text-xl font-bold text-slate-900">
@@ -405,24 +519,24 @@ const resetAllFilters = () => {
           </button>
         </div>
 
-        <!-- Cards Grid (Max 5 Cards per Page) -->
-        <div v-else class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+        <!-- Cards Grid (2 Kolom di Mobile, 2 Kolom di Tablet, 3 Kolom di Desktop) -->
+        <div v-else data-reveal-group="fade-up" data-reveal-stagger="70" class="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6">
           <div
             v-for="branch in paginatedBranches"
             :key="branch.id"
             :id="`branch-card-${branch.id}`"
-            class="bg-white rounded-2xl sm:rounded-3xl border p-5 sm:p-6 shadow-xs hover:shadow-lg transition-all duration-200 flex flex-col justify-between space-y-4 group"
+            class="bg-white rounded-xl sm:rounded-3xl border p-3 xs:p-3.5 sm:p-6 shadow-xs hover:shadow-lg transition-all duration-200 flex flex-col justify-between space-y-3 sm:space-y-4 group"
             :class="
               selectedBranchId === branch.id
                 ? 'border-red-400 ring-2 ring-kencana-red/20 bg-red-50/15'
                 : 'border-slate-200 hover:border-red-200'
             "
           >
-            <div class="space-y-3">
+            <div class="space-y-2 sm:space-y-3">
               <!-- Card Header Badges -->
-              <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center justify-between gap-1 sm:gap-2 flex-wrap">
                 <span 
-                  class="text-[10px] uppercase tracking-wider font-extrabold px-2.5 py-0.5 rounded-full"
+                  class="text-[9px] xs:text-[10px] uppercase tracking-wider font-extrabold px-2 py-0.5 rounded-full"
                   :class="
                     branch.type === 'Kantor Pusat'
                       ? 'bg-red-100 text-red-800 border border-red-200'
@@ -432,36 +546,36 @@ const resetAllFilters = () => {
                   {{ getBranchTypeLabel(branch.type) }}
                 </span>
 
-                <span class="text-[11px] font-bold text-slate-400 bg-slate-50 px-2 py-0.5 rounded-md border border-slate-100">
+                <span class="text-[10px] xs:text-[11px] font-bold text-slate-400 bg-slate-50 px-1.5 xs:px-2 py-0.5 rounded-md border border-slate-100">
                   {{ getRegionLabel(branch.region) }}
                 </span>
               </div>
 
               <!-- Branch Name -->
-              <h4 class="text-base font-extrabold text-slate-900 group-hover:text-kencana-red transition-colors leading-snug">
+              <h4 class="text-xs xs:text-sm sm:text-base font-extrabold text-slate-900 group-hover:text-kencana-red transition-colors leading-snug line-clamp-2">
                 {{ branch.name }}
               </h4>
 
               <!-- Location & Address Info -->
-              <div class="space-y-2 text-xs text-slate-600 pt-1">
-                <div class="flex items-start gap-2">
-                  <MapPin class="w-4 h-4 text-kencana-red shrink-0 mt-0.5" />
-                  <span class="leading-relaxed">{{ branch.address }}</span>
+              <div class="space-y-1.5 sm:space-y-2 text-[11px] sm:text-xs text-slate-600 pt-0.5 sm:pt-1">
+                <div class="flex items-start gap-1.5 sm:gap-2">
+                  <MapPin class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-kencana-red shrink-0 mt-0.5" />
+                  <span class="leading-relaxed line-clamp-3 sm:line-clamp-none">{{ branch.address }}</span>
                 </div>
 
-                <div v-if="branch.city" class="flex items-center gap-2">
-                  <Building2 class="w-4 h-4 text-slate-400 shrink-0" />
-                  <span class="font-semibold text-slate-700">
+                <div v-if="branch.city" class="flex items-center gap-1.5 sm:gap-2">
+                  <Building2 class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-slate-400 shrink-0" />
+                  <span class="font-semibold text-slate-700 truncate">
                     {{ t('branches.city_prefix') }} {{ branch.city }}
                     <span v-if="branch.postalCode && branch.postalCode !== '00000'" class="text-slate-400 font-normal">({{ branch.postalCode }})</span>
                   </span>
                 </div>
 
-                <div v-if="branch.phone" class="flex items-center gap-2">
-                  <Phone class="w-4 h-4 text-emerald-600 shrink-0" />
+                <div v-if="branch.phone" class="flex items-center gap-1.5 sm:gap-2">
+                  <Phone class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-emerald-600 shrink-0" />
                   <a 
                     :href="`tel:${branch.phone.replace(/[^0-9+]/g, '')}`" 
-                    class="font-medium text-slate-700 hover:text-emerald-700 hover:underline"
+                    class="font-medium text-slate-700 hover:text-emerald-700 hover:underline truncate"
                     :title="t('branches.call')"
                   >
                     {{ branch.phone }}
@@ -471,16 +585,16 @@ const resetAllFilters = () => {
             </div>
 
             <!-- Card Bottom Actions -->
-            <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+            <div class="pt-2.5 sm:pt-3 border-t border-slate-100 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-1.5 sm:gap-2">
               <!-- Focus on Map Button -->
               <button
                 type="button"
                 @click="handleSelectBranchFromCard(branch)"
-                class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold text-slate-700 hover:text-kencana-red hover:bg-red-50 transition-colors"
+                class="w-full sm:w-auto inline-flex items-center justify-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-1.5 rounded-lg text-[10px] sm:text-xs font-bold text-slate-700 hover:text-kencana-red hover:bg-red-50 transition-colors"
                 :title="t('branches.view_on_map')"
               >
-                <Navigation class="w-3.5 h-3.5 text-kencana-red" />
-                <span>{{ t('branches.view_on_map') }}</span>
+                <Navigation class="w-3 h-3 sm:w-3.5 sm:h-3.5 text-kencana-red shrink-0" />
+                <span class="truncate">{{ t('branches.view_on_map') }}</span>
               </button>
 
               <!-- External Google Maps Link -->
@@ -488,12 +602,12 @@ const resetAllFilters = () => {
                 :href="branch.googleMapsUrl"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-slate-900 !text-white text-white hover:bg-kencana-red text-xs font-bold transition-colors shadow-xs"
+                class="w-full sm:w-auto inline-flex items-center justify-center gap-1 px-2 sm:px-3 py-1.5 rounded-lg bg-slate-900 !text-white text-white hover:bg-kencana-red text-[10px] sm:text-xs font-bold transition-colors shadow-xs"
                 style="color: #ffffff !important;"
                 :title="t('branches.open_maps')"
               >
-                <span class="!text-white text-white" style="color: #ffffff !important;">Google Maps</span>
-                <ExternalLink class="w-3 h-3 !text-white text-white" style="color: #ffffff !important;" />
+                <span class="!text-white text-white truncate" style="color: #ffffff !important;">Google Maps</span>
+                <ExternalLink class="w-2.5 h-2.5 sm:w-3 sm:h-3 !text-white text-white shrink-0" style="color: #ffffff !important;" />
               </a>
             </div>
           </div>

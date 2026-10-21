@@ -117,7 +117,7 @@ const subscribe = async () => {
         </div>
 
         <!-- Main Footer Content Grid -->
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 lg:gap-10 text-xs sm:text-[13px] leading-relaxed">
+        <div data-reveal-group="fade-up" data-reveal-stagger="70" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 lg:gap-10 text-xs sm:text-[13px] leading-relaxed">
           <!-- Col 1: Kantor Pusat & Social Links -->
           <div class="space-y-3">
             <h3 class="text-sm sm:text-base font-bold text-white tracking-wide">

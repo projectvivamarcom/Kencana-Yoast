@@ -25,7 +25,7 @@ const handleSubscribe = () => {
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
         <!-- Left: Quick Direct Contact Info -->
-        <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+        <div data-reveal="fade-right" class="lg:col-span-7 space-y-6 text-center lg:text-left">
           <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-white/10 text-red-400 border border-white/10">
             <span>Layanan Pelanggan Resmi <strong class="font-bold text-white">KENCANA</strong></span>
           </div>
@@ -62,7 +62,7 @@ const handleSubscribe = () => {
         </div>
 
         <!-- Right: Newsletter Subscribe Box -->
-        <div class="lg:col-span-5">
+        <div data-reveal="fade-left" data-reveal-delay="120" class="lg:col-span-5">
           <div class="bg-white/10 backdrop-blur-xl p-8 rounded-3xl border border-white/15 shadow-2xl space-y-6 text-center lg:text-left">
             <div class="space-y-2">
               <div class="w-12 h-12 rounded-2xl bg-kencana-red/30 border border-kencana-red/40 flex items-center justify-center mx-auto lg:mx-0">

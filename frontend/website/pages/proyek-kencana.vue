@@ -266,14 +266,14 @@ onUnmounted(() => {
 .fan-blade {
   transform-box: fill-box;
   transform-origin: 50% 100%;
-  animation: fan-wave 4s ease-in-out infinite;
+  animation: fan-wave 4.5s ease-in-out infinite;
   will-change: transform;
 }
-.fan-blade-2 { animation-delay: .25s; }
+.fan-blade-2 { animation-delay: .3s; }
 
 @keyframes fan-wave {
   0%, 100% { transform: scaleY(1) skewX(0deg); }
-  50%      { transform: scaleY(1.12) skewX(-1.5deg); }
+  50%      { transform: scaleY(1.08) skewX(-1.2deg); }
 }
 
 /* ===== KIPAS TERBUKA: kondisi awal tertutup (titik bawah tengah), dianimasikan lewat JS ===== */
@@ -281,23 +281,18 @@ onUnmounted(() => {
   clip-path: polygon(50% 100%, 50% 100%, 50% 100%);
 }
 
-/* garis-garis lipatan kipas, memudar setelah terbuka */
-.hero-fan-ribs {
-  background: repeating-conic-gradient(
-    from -90deg at 50% 100%,
-    rgba(0, 0, 0, 0.28) 0deg 1deg,
-    rgba(255, 255, 255, 0.08) 1deg 8deg
-  );
-  animation: ribs-fade 1.8s ease-out 0.2s both;
+/* ===== FADE GELAP -> TERANG ===== */
+.hero-dim {
+  background: #000;
+  animation: dim-out 2.8s ease-in-out 0.2s both;
 }
 
-@keyframes ribs-fade {
+@keyframes dim-out {
   0%   { opacity: 1; }
-  70%  { opacity: 0.6; }
   100% { opacity: 0; }
 }
 
-/* teks muncul setelah kipas hampir terbuka */
+/* ===== TEKS MUNCUL SETELAH KIPAS HAMPIR TERBUKA ===== */
 .hero-text {
   opacity: 0;
   transform: translateY(24px);
@@ -309,7 +304,7 @@ onUnmounted(() => {
   to { opacity: 1; transform: translateY(0); }
 }
 
-/* gelombang putih naik setelah kipas terbuka */
+/* ===== GELOMBANG PUTIH NAIK SETELAH KIPAS TERBUKA ===== */
 .hero-wave {
   animation: wave-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) 1.5s both;
 }
@@ -319,10 +314,11 @@ onUnmounted(() => {
   to   { transform: translateY(0); opacity: 1; }
 }
 
+/* ===== REDUCED MOTION ===== */
 @media (prefers-reduced-motion: reduce) {
   .fan-blade { animation: none; }
   .hero-fan { clip-path: none; }
-  .hero-fan-ribs { animation: none; opacity: 0; }
+  .hero-dim { animation: none; opacity: 0; }
   .hero-text { animation: none; opacity: 1; transform: none; }
   .hero-wave { animation: none; }
 }
@@ -340,14 +336,14 @@ onUnmounted(() => {
     <img
       src="/assets/img/proyek-hero.jpg"
       alt="Proyek PT Kencana Maju Bersama"
-      class="absolute inset-0 w-full h-full object-cover object-center pointer-events-none select-none"
+      class="absolute inset-0 w-full h-full object-cover object-[center_15%] sm:object-[center_20%] md:object-center pointer-events-none select-none"
       loading="eager"
     />
     <!-- Figma Standard Overlay #00000066 -->
     <div class="absolute inset-0 bg-[#00000066]" aria-hidden="true"></div>
 
-    <!-- Garis lipatan kipas -->
-    <div class="hero-fan-ribs absolute inset-0 pointer-events-none" aria-hidden="true"></div>
+<!-- Efek cahaya: gelap ke terang -->
+<div class="hero-glow absolute inset-0 pointer-events-none" aria-hidden="true"></div>
 
     <!-- Hero Content Overlay -->
     <div class="absolute inset-0 z-10 flex flex-col items-center justify-center text-center">
@@ -370,9 +366,15 @@ onUnmounted(() => {
     preserveAspectRatio="none"
     aria-hidden="true"
   >
-    <path class="fan-blade fan-blade-1" d="M-120,-15 Q480,95 720,150 Q960,95 1560,-15 V160 H-120 Z" fill="#ffffff" fill-opacity="0.35" />
-    <path class="fan-blade fan-blade-2" d="M-120,20 Q480,110 720,150 Q960,110 1560,20 V160 H-120 Z" fill="#e9e9e9" fill-opacity="0.9" />
-    <path d="M-120,55 Q480,125 720,150 Q960,125 1560,55 V160 H-120 Z" fill="#ffffff" />
+    <path class="fan-blade fan-blade-1"
+      d="M-120,-15 Q480,95 720,150 Q960,95 1560,-15 V160 H-120 Z"
+      fill="#ffffff" fill-opacity="0.35" />
+    <path class="fan-blade fan-blade-2"
+      d="M-120,20 Q480,110 720,150 Q960,110 1560,20 V160 H-120 Z"
+      fill="#e9e9e9" fill-opacity="0.9" />
+    <path
+      d="M-120,55 Q480,125 720,150 Q960,125 1560,55 V160 H-120 Z"
+      fill="#ffffff" />
   </svg>
 </section>
 
@@ -389,7 +391,7 @@ onUnmounted(() => {
       </nav>
 
       <!-- Category Filter Pills (Matches Elementor .premium-img-gallery-filter) -->
-      <div class="flex items-center gap-2 overflow-x-auto pb-2 mb-8 sm:mb-10 no-scrollbar">
+      <div data-reveal="fade-up" class="flex items-center gap-2 overflow-x-auto pb-2 mb-8 sm:mb-10 no-scrollbar">
         <button
           v-for="cat in categoryFilters"
           :key="cat.key"
@@ -407,6 +409,8 @@ onUnmounted(() => {
       <!-- Project Cards Grid (2 Columns on Mobile/Tablet, 3 Columns on Desktop) -->
       <div
         v-if="displayedProjects.length > 0"
+        data-reveal-group="fade-up"
+        data-reveal-stagger="70"
         class="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-6 lg:gap-7"
       >
         <div
@@ -447,7 +451,7 @@ onUnmounted(() => {
       </div>
 
       <!-- Load More Button -->
-      <div v-if="hasMore" class="flex justify-center mt-12 sm:mt-14">
+      <div v-if="hasMore" data-reveal="fade-up" class="flex justify-center mt-12 sm:mt-14">
         <button
           type="button"
           @click="loadMore"
@@ -459,7 +463,7 @@ onUnmounted(() => {
     </section>
 
     <!-- ========== PRE-FOOTER BANNER: MEMBANGUN NEGERI BERSAMA KENCANA ========== -->
-    <section class="w-full overflow-hidden leading-none block m-0 p-0">
+    <section data-reveal="fade-up" class="w-full overflow-hidden leading-none block m-0 p-0">
       <img
         src="/assets/img/prefoot.png"
         alt="Membangun Negeri Bersama KENCANA"

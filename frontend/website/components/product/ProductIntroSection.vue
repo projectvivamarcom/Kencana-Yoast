@@ -80,7 +80,7 @@ const resolvedShowcase = computed(() => {
 <template>
   <section class="w-full overflow-hidden bg-white">
     <!-- 1. Intro Section: Centered Product Visual & Proportional Typography -->
-    <div class="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-10 pb-8 sm:pb-10 text-center">
+    <div data-reveal="fade-up" class="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-10 pb-8 sm:pb-10 text-center">
       <!-- Centered Standing Product Visual -->
       <div v-if="productImage" class="w-full flex justify-center items-center mb-6 sm:mb-8">
         <div class="w-full max-w-xl h-[160px] sm:h-[200px] md:h-[230px] lg:h-[250px] flex items-center justify-center">
@@ -108,6 +108,8 @@ const resolvedShowcase = computed(() => {
     <!-- 2. Interactive Feature Showcase Section: 2-Column Grid matching Ceiling & Louvre -->
     <div
       v-if="!hideShowcase && resolvedShowcase.length > 0"
+      data-reveal="fade-up"
+      data-reveal-delay="100"
       class="w-full bg-[#F8F9FA] border-y border-slate-200/70 py-6 sm:py-8 lg:py-10"
     >
       <div class="max-w-[1140px] w-full mx-auto px-4 sm:px-6 lg:px-8">

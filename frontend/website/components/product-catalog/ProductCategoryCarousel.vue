@@ -27,7 +27,7 @@ const scroll = (direction: 'left' | 'right') => {
     <div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
       
       <!-- Relative Slider Wrapper -->
-      <div class="relative group/slider">
+      <div data-reveal="fade-up" class="relative group/slider">
         
         <!-- Navigation Buttons -->
         <button

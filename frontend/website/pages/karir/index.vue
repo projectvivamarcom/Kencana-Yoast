@@ -372,14 +372,14 @@ onUnmounted(() => {
 .fan-blade {
   transform-box: fill-box;
   transform-origin: 50% 100%;
-  animation: fan-wave 4s ease-in-out infinite;
+  animation: fan-wave 4.5s ease-in-out infinite;
   will-change: transform;
 }
-.fan-blade-2 { animation-delay: .25s; }
+.fan-blade-2 { animation-delay: .3s; }
 
 @keyframes fan-wave {
   0%, 100% { transform: scaleY(1) skewX(0deg); }
-  50%      { transform: scaleY(1.12) skewX(-1.5deg); }
+  50%      { transform: scaleY(1.08) skewX(-1.2deg); }
 }
 
 /* ===== KIPAS TERBUKA: kondisi awal tertutup (titik bawah tengah), dianimasikan lewat JS ===== */
@@ -387,34 +387,30 @@ onUnmounted(() => {
   clip-path: polygon(50% 100%, 50% 100%, 50% 100%);
 }
 
-/* garis-garis lipatan kipas, memudar setelah terbuka */
-.hero-fan-ribs {
-  background: repeating-conic-gradient(
-    from -90deg at 50% 100%,
-    rgba(0, 0, 0, 0.28) 0deg 1deg,
-    rgba(255, 255, 255, 0.08) 1deg 8deg
-  );
-  animation: ribs-fade 1.8s ease-out 0.2s both;
+/* ===== FADE GELAP -> TERANG ===== */
+.hero-dim {
+  background: #000;
+  animation: dim-out 2.8s ease-in-out 0.2s both;
 }
 
-@keyframes ribs-fade {
+@keyframes dim-out {
   0%   { opacity: 1; }
-  70%  { opacity: 0.6; }
   100% { opacity: 0; }
 }
 
-/* konten muncul setelah kipas hampir terbuka */
+/* ===== TEKS MUNCUL SETELAH KIPAS HAMPIR TERBUKA ===== */
 .hero-text {
   opacity: 0;
   transform: translateY(24px);
   animation: hero-text-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) 1.1s forwards;
 }
+.hero-text-2 { animation-delay: 1.3s; }
 
 @keyframes hero-text-in {
   to { opacity: 1; transform: translateY(0); }
 }
 
-/* gelombang putih naik setelah kipas terbuka */
+/* ===== GELOMBANG PUTIH NAIK SETELAH KIPAS TERBUKA ===== */
 .hero-wave {
   animation: wave-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) 1.5s both;
 }
@@ -424,10 +420,11 @@ onUnmounted(() => {
   to   { transform: translateY(0); opacity: 1; }
 }
 
+/* ===== REDUCED MOTION ===== */
 @media (prefers-reduced-motion: reduce) {
   .fan-blade { animation: none; }
   .hero-fan { clip-path: none; }
-  .hero-fan-ribs { animation: none; opacity: 0; }
+  .hero-dim { animation: none; opacity: 0; }
   .hero-text { animation: none; opacity: 1; transform: none; }
   .hero-wave { animation: none; }
 }
@@ -443,56 +440,54 @@ onUnmounted(() => {
     <img
       src="/assets/img/karir-hero-bg.png"
       alt="Kencana Karir Hero"
-      class="absolute inset-0 w-full h-full object-cover object-center pointer-events-none select-none"
+      class="absolute inset-0 w-full h-full object-cover object-[center_15%] sm:object-[center_20%] md:object-center pointer-events-none select-none"
       loading="eager"
     />
     <!-- Figma Standard Overlay #00000066 -->
     <div class="absolute inset-0 bg-[#00000066]" aria-hidden="true"></div>
 
-    <!-- Garis lipatan kipas -->
-    <div class="hero-fan-ribs absolute inset-0 pointer-events-none" aria-hidden="true"></div>
+<!-- Efek cahaya: gelap ke terang -->
+<div class="hero-glow absolute inset-0 pointer-events-none" aria-hidden="true"></div>
 
     <!-- Hero Content Container -->
-    <div class="relative z-10 max-w-[1200px] w-full mx-auto px-4 sm:px-6 lg:px-8 pt-20 pb-12 sm:pt-22 sm:pb-14">
-      <div class="hero-text max-w-3xl space-y-3.5 sm:space-y-4">
+    <div class="relative z-10 w-full max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 pt-20 pb-8 sm:pt-24 sm:pb-16 text-left">
+      <div class="max-w-2xl text-white space-y-2.5 sm:space-y-4">
         <!-- Corporate Badge -->
-        <div class="inline-flex items-center space-x-2.5 px-3.5 sm:px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-[10px] sm:text-xs font-semibold tracking-wider text-red-300 uppercase shadow-inner">
-          <span class="w-2 h-2 rounded-full bg-red-500 animate-pulse shrink-0"></span>
-          <span class="sm:hidden">{{ isEn ? 'KENCANA Career Portal' : 'Portal Karir KENCANA' }}</span>
-          <span class="hidden sm:inline">{{ isEn ? 'Career & Talent Portal — PT Kencana Maju Bersama' : 'Portal Karir & Talenta — PT Kencana Maju Bersama' }}</span>
+        <div class="hero-text inline-flex items-center gap-2 px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-full bg-red-600/90 text-white text-[10px] sm:text-xs font-extrabold uppercase tracking-widest backdrop-blur-xs shadow-sm">
+          <span class="w-2 h-2 rounded-full bg-white animate-pulse shrink-0"></span>
+          <span>{{ isEn ? 'KENCANA Careers' : 'Karir KENCANA' }}</span>
         </div>
 
-        <!-- Main Corporate Headline -->
-        <div class="space-y-3.5 sm:space-y-4">
-          <h1 class="text-[24px] sm:text-4xl lg:text-[44px] font-normal text-white tracking-normal leading-[1.38] sm:leading-[1.4]">
-            {{ isEn ? 'Building a Bright Future Together with' : 'Membangun Masa Depan Gemilang Bersama' }} <span class="font-normal text-white">KENCANA</span>
-          </h1>
-          <p class="text-sm sm:text-base lg:text-lg font-light text-slate-200 leading-relaxed">
-            {{ isEn ? 'Grow and excel with the pioneer of national standard lightweight steel industry in Indonesia.' : 'Tumbuh dan berkarya bersama pelopor industri baja ringan berstandar nasional di Indonesia.' }}
-          </p>
-        </div>
+        <!-- Headline -->
+        <h1 class="hero-text text-2xl xs:text-3xl sm:text-5xl lg:text-5xl font-normal text-white leading-[1.2] sm:leading-[1.25] tracking-normal drop-shadow-sm">
+          {{ isEn ? 'Build Your Future Together with' : 'Bangun Masa Depan Bersama' }} <br class="hidden sm:inline" />
+          <span class="text-red-500 font-normal">KENCANA</span> Indonesia
+        </h1>
 
-        <!-- Narrative Paragraph -->
-        <p class="text-xs sm:text-sm text-slate-300 max-w-2xl leading-relaxed">
-          {{ isEn ? 'Join thousands of people of integrity across more than 65 branches throughout the archipelago. We provide a challenging, dynamic professional work ecosystem that supports your career growth.' : 'Bergabunglah dengan ribuan insan berintegritas di lebih dari 65 kantor cabang di seluruh nusantara. Kami menyediakan ekosistem kerja profesional yang menantang, dinamis, dan mendukung pertumbuhan karir Anda.' }}
+        <!-- Subheadline -->
+        <p class="hero-text hero-text-2 text-xs sm:text-sm md:text-base text-slate-200 font-normal leading-relaxed max-w-xl drop-shadow-md">
+          {{ isEn
+            ? 'Join our growing team and explore career opportunities across 65+ branches nationwide.'
+            : 'Temukan peluang karir dan bertumbuh bersama keluarga besar KENCANA di lebih dari 65 cabang di Indonesia.'
+          }}
         </p>
 
         <!-- Call to Action Buttons -->
-        <div class="flex flex-wrap items-center gap-2.5 sm:gap-4 pt-1 sm:pt-2">
+        <div class="hero-text hero-text-2 flex flex-wrap items-center gap-2.5 sm:gap-3.5 pt-1 sm:pt-2">
           <a
             href="#posisi-terbuka"
-            class="inline-flex items-center justify-center space-x-2 px-4 sm:px-6 py-2.5 sm:py-3 rounded-xl font-bold text-xs sm:text-sm text-white shadow-xl hover:shadow-red-600/30 transition-all duration-300 hover:scale-[1.02]"
+            class="inline-flex items-center justify-center space-x-2 px-4 sm:px-5 py-2 sm:py-2.5 rounded-xl font-bold text-xs sm:text-sm text-white shadow-lg hover:shadow-red-600/30 transition-all duration-300 hover:scale-[1.02]"
             style="background: linear-gradient(135deg, #FF2E2E 0%, #C60505 100%);"
           >
-            <span>{{ isEn ? 'View Open Positions' : 'Lihat Lowongan Terbuka' }}</span>
+            <span>{{ isEn ? 'View Open Positions' : 'Lihat Lowongan' }}</span>
             <ArrowRight class="w-4 h-4 shrink-0" />
           </a>
 
           <a
             href="#alur-rekrutmen"
-            class="inline-flex items-center justify-center space-x-2 px-4 sm:px-5 py-2.5 sm:py-3 rounded-xl font-semibold text-xs sm:text-sm text-white/90 bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/20 transition-all duration-300 hover:text-white"
+            class="inline-flex items-center justify-center space-x-2 px-4 sm:px-5 py-2 sm:py-2.5 rounded-xl font-semibold text-xs sm:text-sm text-white/90 bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/20 transition-all duration-300 hover:text-white"
           >
-            <span>{{ isEn ? 'Recruitment Process' : 'Lihat Alur Rekrutmen' }}</span>
+            <span>{{ isEn ? 'Recruitment Process' : 'Alur Rekrutmen' }}</span>
           </a>
         </div>
       </div>
@@ -501,7 +496,7 @@ onUnmounted(() => {
 
   <!-- Gelombang bawah -->
   <svg
-    class="hero-wave absolute bottom-[-1px] left-0 w-full h-[45px] sm:h-[65px] md:h-[80px] lg:h-[95px] xl:h-[105px] z-20 pointer-events-none overflow-visible"
+    class="hero-wave absolute bottom-[-1px] left-0 w-full h-[28px] xs:h-[36px] sm:h-[80px] lg:h-[110px] z-20 pointer-events-none overflow-visible"
     viewBox="0 0 1440 150"
     preserveAspectRatio="none"
     aria-hidden="true"
@@ -512,13 +507,22 @@ onUnmounted(() => {
   </svg>
 </section>
 
+    <!-- ========== BREADCRUMB ========== -->
+    <div id="karir-content" class="bg-white px-5 sm:px-8 md:px-10 lg:px-16 pt-3 pb-3">
+      <div class="max-w-[1200px] mx-auto flex flex-wrap items-center gap-2 text-xs sm:text-sm text-slate-500">
+        <NuxtLink to="/" class="hover:text-red-600 transition-colors font-medium">{{ t('breadcrumb.home', {}, 'Beranda') }}</NuxtLink>
+        <span class="text-slate-300">/</span>
+        <span class="text-slate-900 font-bold">{{ isEn ? 'Careers' : 'Karir' }}</span>
+      </div>
+    </div>
+
     <!-- MAIN CONTENT WRAPPER -->
-    <div id="karir-content" class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-24 space-y-14 sm:space-y-28">
+    <div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-24 space-y-14 sm:space-y-28">
 
       <!-- 2. SECTION: ALUR REKRUTMEN (Alternating Central Timeline) -->
       <section id="alur-rekrutmen" class="space-y-10 sm:space-y-12 scroll-mt-24">
         <!-- Section Header -->
-        <div class="text-center max-w-3xl mx-auto space-y-3">
+        <div data-reveal="fade-up" class="text-center max-w-3xl mx-auto space-y-3">
           <div class="inline-flex items-center space-x-2 text-xs font-bold uppercase tracking-widest text-red-600 bg-red-50 px-4 py-1.5 rounded-full border border-red-200 shadow-xs">
             <span class="w-2 h-2 rounded-full bg-red-600 animate-ping"></span>
             <span>{{ isEn ? 'Kencana Recruitment Process' : 'Alur Rekrutmen Kencana' }}</span>
@@ -532,7 +536,7 @@ onUnmounted(() => {
         </div>
 
         <!-- TIMELINE CONTAINER -->
-        <div class="relative max-w-4xl mx-auto -mx-2 sm:mx-auto px-1 sm:px-4 md:px-6">
+        <div data-reveal="fade-up" data-reveal-delay="100" class="relative max-w-4xl mx-auto -mx-2 sm:mx-auto px-1 sm:px-4 md:px-6">
           <!-- Central Vertical Line (Exact center on mobile and desktop) -->
           <div class="absolute left-1/2 top-3 bottom-6 w-0.5 -translate-x-1/2 bg-slate-200 z-0">
             <!-- Animated Flowing Gradient Light Bar on the Track -->
@@ -660,7 +664,7 @@ onUnmounted(() => {
 
       <!-- 4. SECTION: LOWONGAN PEKERJAAN TERBUKA (#posisi-terbuka) -->
       <section id="posisi-terbuka" class="space-y-8 sm:space-y-10 scroll-mt-28">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6 border-b border-slate-200 pb-5 sm:pb-6">
+        <div data-reveal="fade-up" class="flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6 border-b border-slate-200 pb-5 sm:pb-6">
           <div class="space-y-2">
             <div class="inline-flex items-center space-x-1.5 text-xs font-bold uppercase tracking-widest text-red-600 bg-red-50 px-3 py-1 rounded-full border border-red-100">
               <span>{{ isEn ? 'Active Career Opportunities' : 'Kesempatan Karir Aktif' }}</span>
@@ -681,7 +685,7 @@ onUnmounted(() => {
 
         <!-- Search & Filter Controls Bar -->
         <!-- Font input/select 16px di mobile agar iOS Safari tidak auto-zoom saat fokus -->
-        <div class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 shadow-sm space-y-4">
+        <div data-reveal="fade-up" data-reveal-delay="80" class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 shadow-sm space-y-4">
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-4">
             <!-- Location Filter -->
             <div class="lg:col-span-4">
@@ -742,64 +746,65 @@ onUnmounted(() => {
           </div>
         </div>
 
-        <!-- 3-COLUMN JOB CARDS GRID (MAX 6 PER HALAMAN) -->
+        <!-- 3-COLUMN JOB CARDS GRID (MAX 6 PER HALAMAN, 2 KOLOM DI MOBILE) -->
         <div v-if="filteredJobs.length > 0" id="daftar-lowongan" class="space-y-8 scroll-mt-24">
-          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+          <div data-reveal-group="fade-up" data-reveal-stagger="70" class="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6">
             <NuxtLink 
               v-for="job in paginatedJobs" 
               :key="job.id"
               :to="`/karir/${job.slug || job.id}`"
-              class="bg-white rounded-2xl border border-slate-200/90 p-5 sm:p-7 shadow-sm hover:shadow-2xl hover:border-red-300 hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between group cursor-pointer relative overflow-hidden"
+              class="bg-white rounded-xl sm:rounded-2xl border border-slate-200/90 p-3 sm:p-6 lg:p-7 shadow-sm hover:shadow-2xl hover:border-red-300 hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between group cursor-pointer relative overflow-hidden"
             >
               <!-- Glowing Top Accent Line on Hover -->
               <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-red-600 via-rose-500 to-red-600 rounded-t-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
 
-              <div class="space-y-4">
+              <div class="space-y-2.5 sm:space-y-4">
                 <!-- Department Tag & Contract Type -->
-                <div class="flex flex-wrap items-center justify-between gap-2">
-                  <span class="text-[11px] font-bold text-red-600 bg-red-50 border border-red-100 px-2.5 py-1 rounded-full">
+                <div class="flex flex-wrap items-center justify-between gap-1 sm:gap-2">
+                  <span class="text-[9px] sm:text-[11px] font-bold text-red-600 bg-red-50 border border-red-100 px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full line-clamp-1">
                     {{ job.department }}
                   </span>
-                  <span class="text-[11px] font-semibold text-slate-500 bg-slate-100 px-2.5 py-1 rounded-full">
+                  <span class="text-[9px] sm:text-[11px] font-semibold text-slate-500 bg-slate-100 px-1.5 py-0.5 sm:px-2.5 sm:py-1 rounded-full shrink-0">
                     {{ job.type }}
                   </span>
                 </div>
 
                 <!-- Title -->
                 <div>
-                  <h3 class="text-base sm:text-[18px] font-extrabold text-slate-900 group-hover:text-red-600 transition-colors uppercase tracking-tight leading-snug break-words">
+                  <h3 class="text-xs sm:text-base lg:text-[18px] font-extrabold text-slate-900 group-hover:text-red-600 transition-colors uppercase tracking-tight leading-snug break-words line-clamp-2 min-h-[2rem] sm:min-h-0">
                     {{ job.title }}
                   </h3>
                 </div>
 
                 <!-- Location & Info Specs -->
-                <div class="space-y-2 text-xs text-slate-600 pt-1">
-                  <div class="flex items-start space-x-2">
-                    <MapPin class="w-4 h-4 text-red-500 shrink-0 mt-px" />
-                    <span class="font-medium text-slate-700">{{ isEn ? 'Location' : 'Penempatan' }}: {{ job.location }}</span>
+                <div class="space-y-1 sm:space-y-2 text-[10px] sm:text-xs text-slate-600 pt-0.5 sm:pt-1">
+                  <div class="flex items-start space-x-1.5 sm:space-x-2">
+                    <MapPin class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-red-500 shrink-0 mt-0.5 sm:mt-px" />
+                    <span class="font-medium text-slate-700 line-clamp-1">{{ isEn ? 'Location' : 'Penempatan' }}: {{ job.location }}</span>
                   </div>
-                  <div class="flex items-center space-x-2">
-                    <Building2 class="w-4 h-4 text-slate-400 shrink-0" />
-                    <span>PT Kencana Maju Bersama</span>
+                  <div class="flex items-center space-x-1.5 sm:space-x-2">
+                    <Building2 class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-slate-400 shrink-0" />
+                    <span class="truncate">PT Kencana Maju Bersama</span>
                   </div>
                 </div>
 
                 <!-- Brief Qualification Highlights (Safe rendering) -->
                 <div class="pt-2 border-t border-slate-100">
-                  <p class="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-1.5">{{ isEn ? 'Key Qualifications:' : 'Kualifikasi Utama:' }}</p>
-                  <p class="text-xs text-slate-600 line-clamp-2 leading-relaxed">
+                  <p class="text-[9px] sm:text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-1 sm:mb-1.5">{{ isEn ? 'Key Qualifications:' : 'Kualifikasi Utama:' }}</p>
+                  <p class="text-[10px] sm:text-xs text-slate-600 line-clamp-2 leading-relaxed">
                     {{ Array.isArray(job.requirements) ? job.requirements.slice(0, 2).join(' • ') : '' }}
                   </p>
                 </div>
               </div>
 
               <!-- Card Bottom Action -->
-              <div class="mt-5 sm:mt-6 pt-4 border-t border-slate-100 flex items-center justify-between">
-                <span class="inline-flex items-center space-x-1.5 text-xs font-bold text-red-600 group-hover:text-red-700 transition-colors">
-                  <span>{{ t('careers.apply_now', {}, 'Lihat Detail & Lamar') }}</span>
+              <div class="mt-3.5 sm:mt-6 pt-2.5 sm:pt-4 border-t border-slate-100 flex items-center justify-between">
+                <span class="inline-flex items-center space-x-1 sm:space-x-1.5 text-[10px] sm:text-xs font-bold text-red-600 group-hover:text-red-700 transition-colors">
+                  <span class="sm:hidden">{{ isEn ? 'Details & Apply' : 'Lihat & Lamar' }}</span>
+                  <span class="hidden sm:inline">{{ t('careers.apply_now', {}, 'Lihat Detail & Lamar') }}</span>
                   <span class="group-hover:translate-x-1.5 transition-transform duration-300">→</span>
                 </span>
-                <span class="text-[11px] text-slate-400 font-medium hidden min-[400px]:inline">{{ t('common.view_detail', {}, 'Buka Halaman') }}</span>
+                <span class="text-[11px] text-slate-400 font-medium hidden lg:inline">{{ t('common.view_detail', {}, 'Buka Halaman') }}</span>
               </div>
             </NuxtLink>
           </div>

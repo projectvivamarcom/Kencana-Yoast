@@ -105,6 +105,7 @@ function handleTechnicalDrawingClick() {
     ></div>
 
     <div
+      data-reveal="fade-up"
       class="relative z-10 w-full max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-4 sm:gap-5"
       :class="[
         align === 'right' ? 'items-end text-right' : align === 'left' ? 'items-start text-left' : 'items-center text-center',

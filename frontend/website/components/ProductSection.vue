@@ -1,9 +1,74 @@
 <script setup lang="ts">
-import { ref, computed } from 'vue'
+import { ref, computed, onMounted, onUnmounted } from 'vue'
 import { ArrowRight, Layers } from 'lucide-vue-next'
 import { useI18n } from '~/composables/useI18n'
 
 const { t, locale } = useI18n()
+
+// ─── Scroll Reveal ───────────────────────────────────────────────────────────
+const titleRef = ref<HTMLElement | null>(null)
+const filterRef = ref<HTMLElement | null>(null)
+const gridRef = ref<HTMLElement | null>(null)
+const ctaRef = ref<HTMLElement | null>(null)
+let revealObserver: IntersectionObserver | null = null
+
+onMounted(() => {
+  if (typeof window === 'undefined') return
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  if (prefersReducedMotion) return
+
+  const observerOptions: IntersectionObserverInit = {
+    threshold: 0.1,
+    rootMargin: '0px 0px -40px 0px',
+  }
+
+  const singleTargets: { el: HTMLElement; delay: number; direction: string }[] = []
+
+  if (titleRef.value) singleTargets.push({ el: titleRef.value, delay: 0, direction: 'fade-up' })
+  if (filterRef.value) singleTargets.push({ el: filterRef.value, delay: 100, direction: 'fade-up' })
+  if (ctaRef.value) singleTargets.push({ el: ctaRef.value, delay: 0, direction: 'fade-up' })
+
+  singleTargets.forEach(({ el, delay, direction }) => {
+    el.dataset.reveal = direction
+    el.dataset.revealDelay = String(delay)
+    el.classList.add('js-reveal-ready')
+  })
+
+  // Stagger product cards in grid (initial page load only)
+  if (gridRef.value) {
+    const children = Array.from(gridRef.value.children) as HTMLElement[]
+    children.forEach((child, idx) => {
+      child.dataset.reveal = 'fade-up'
+      child.dataset.revealDelay = String(idx * 80)
+      child.classList.add('js-reveal-ready')
+    })
+  }
+
+  revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        const el = entry.target as HTMLElement
+        const delay = parseInt(el.dataset.revealDelay || '0')
+        setTimeout(() => el.classList.add('is-revealed'), delay)
+        revealObserver?.unobserve(el)
+      }
+    })
+  }, observerOptions)
+
+  // Observe single elements
+  singleTargets.forEach(({ el }) => revealObserver?.observe(el))
+
+  // Observe grid cards
+  if (gridRef.value) {
+    Array.from(gridRef.value.children).forEach((child) => {
+      revealObserver?.observe(child)
+    })
+  }
+})
+
+onUnmounted(() => {
+  revealObserver?.disconnect()
+})
 
 export interface FeaturedProduct {
   id: string
@@ -140,14 +205,14 @@ const filteredProducts = computed(() => {
   <section class="py-12 sm:py-20 bg-gradient-to-b from-white via-slate-50/40 to-white" id="produk">
     <div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
       <!-- Centered Section Title -->
-      <div class="text-center mb-10 sm:mb-12">
+      <div ref="titleRef" class="text-center mb-10 sm:mb-12">
         <h2 class="text-3xl sm:text-4xl lg:text-5xl font-normal text-slate-900 tracking-tight">
           {{ t('home.featured_products') }}
         </h2>
       </div>
 
       <!-- Interactive Category Filter Tabs -->
-      <div class="flex items-center justify-center flex-wrap gap-2 sm:gap-3 mb-10 sm:mb-12">
+      <div ref="filterRef" class="flex items-center justify-center flex-wrap gap-2 sm:gap-3 mb-10 sm:mb-12">
         <button
           v-for="cat in categories"
           :key="cat.id"
@@ -165,7 +230,7 @@ const filteredProducts = computed(() => {
       </div>
 
       <!-- 4 Columns Corporate Product Grid (2 cols mobile, 2 sm, 3 md, 4 lg) -->
-      <div class="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-6 xl:gap-8 items-stretch">
+      <div ref="gridRef" class="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-6 xl:gap-8 items-stretch">
         <NuxtLink 
           v-for="p in filteredProducts" 
           :key="p.id"
@@ -204,7 +269,7 @@ const filteredProducts = computed(() => {
       </div>
 
       <!-- Bottom View All CTA -->
-      <div class="mt-14 sm:mt-16 text-center">
+      <div ref="ctaRef" class="mt-14 sm:mt-16 text-center">
         <NuxtLink
           to="/produk"
           class="btn-figma btn-figma-white group"

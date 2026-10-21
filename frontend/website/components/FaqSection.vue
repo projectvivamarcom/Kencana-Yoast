@@ -1,11 +1,62 @@
-<script setup lang="ts">
-import { ref, computed } from 'vue'
+﻿<script setup lang="ts">
+import { ref, computed, onMounted, onUnmounted } from 'vue'
 import { useI18n } from '~/composables/useI18n'
 
 const { t, locale } = useI18n()
 
 // Default open index is 0 as seen in live site Screenshot 3
 const openIndex = ref<number | null>(0)
+
+// Scroll Reveal
+const faqTitleRef = ref<HTMLElement | null>(null)
+const faqListRef = ref<HTMLElement | null>(null)
+let revealObserver: IntersectionObserver | null = null
+
+onMounted(() => {
+  if (typeof window === 'undefined') return
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  if (prefersReducedMotion) return
+
+  const observerOptions: IntersectionObserverInit = {
+    threshold: 0.08,
+    rootMargin: '0px 0px -40px 0px',
+  }
+
+  revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        const el = entry.target as HTMLElement
+        const delay = parseInt(el.dataset.revealDelay || '0')
+        setTimeout(() => el.classList.add('is-revealed'), delay)
+        revealObserver?.unobserve(el)
+      }
+    })
+  }, observerOptions)
+
+  // Section title fade-up
+  if (faqTitleRef.value) {
+    const el = faqTitleRef.value
+    el.dataset.reveal = 'fade-up'
+    el.dataset.revealDelay = '0'
+    el.classList.add('js-reveal-ready')
+    revealObserver.observe(el)
+  }
+
+  // FAQ accordion items stagger — 60ms per item
+  if (faqListRef.value) {
+    const children = Array.from(faqListRef.value.children) as HTMLElement[]
+    children.forEach((child, idx) => {
+      child.dataset.reveal = 'fade-up'
+      child.dataset.revealDelay = String(idx * 60)
+      child.classList.add('js-reveal-ready')
+      revealObserver?.observe(child)
+    })
+  }
+})
+
+onUnmounted(() => {
+  revealObserver?.disconnect()
+})
 
 const toggle = (idx: number) => {
   openIndex.value = openIndex.value === idx ? null : idx
@@ -110,7 +161,7 @@ const faqs = computed(() => {
   <section class="py-12 sm:py-20 bg-white" id="faqs">
     <div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 space-y-10 sm:space-y-12">
       <!-- Section Title (Screenshot 3) -->
-      <div class="space-y-1.5 text-left max-w-4xl mx-auto">
+      <div ref="faqTitleRef" class="space-y-1.5 text-left max-w-4xl mx-auto">
         <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-500 tracking-tight">
           FAQs
         </h2>
@@ -120,7 +171,7 @@ const faqs = computed(() => {
       </div>
 
       <!-- Accordion List: Individual Rounded Boxes (Screenshot 3) -->
-      <div class="max-w-4xl mx-auto space-y-3">
+      <div ref="faqListRef" class="max-w-4xl mx-auto space-y-3">
         <div 
           v-for="(faq, idx) in faqs" 
           :key="idx"

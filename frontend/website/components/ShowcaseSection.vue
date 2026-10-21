@@ -18,6 +18,13 @@ const { t, locale } = useI18n()
 
 // ShowcaseSection: Proyek Roll On Site (Video YT), Penghargaan Produk (5 Piala), & Apa Kata #SobatKENCANA
 
+// ─── Scroll Reveal ───────────────────────────────────────────────────────────
+const trophyGroupRef = ref<HTMLElement | null>(null)
+const testimonialImageRef = ref<HTMLElement | null>(null)
+const testimonialTextRef = ref<HTMLElement | null>(null)
+let trophyObserver: IntersectionObserver | null = null
+let testimonialObserver: IntersectionObserver | null = null
+
 interface TrophyItem {
   id: number
   image: string
@@ -126,10 +133,71 @@ const handleKeydown = (e: KeyboardEvent) => {
 
 onMounted(() => {
   window.addEventListener('keydown', handleKeydown)
+
+  // ─── Scroll Reveal Setup ──────────────────────────────────────────────────
+  if (typeof window === 'undefined') return
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  if (prefersReducedMotion) return
+
+  const observerOptions: IntersectionObserverInit = {
+    threshold: 0.12,
+    rootMargin: '0px 0px -40px 0px',
+  }
+
+  // Trophy cards stagger — 100ms per card
+  if (trophyGroupRef.value) {
+    const children = Array.from(trophyGroupRef.value.children) as HTMLElement[]
+    trophyObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          const el = entry.target as HTMLElement
+          const delay = parseInt(el.dataset.revealDelay || '0')
+          setTimeout(() => el.classList.add('is-revealed'), delay)
+          trophyObserver?.unobserve(el)
+        }
+      })
+    }, observerOptions)
+    children.forEach((child, idx) => {
+      child.dataset.reveal = 'fade-up'
+      child.dataset.revealDelay = String(idx * 100)
+      child.classList.add('js-reveal-ready')
+      trophyObserver?.observe(child)
+    })
+  }
+
+  // Testimonial image: fade-right (slide from left)
+  if (testimonialImageRef.value) {
+    const el = testimonialImageRef.value
+    el.dataset.reveal = 'fade-right'
+    el.dataset.revealDelay = '0'
+    el.classList.add('js-reveal-ready')
+    testimonialObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          const target = entry.target as HTMLElement
+          const delay = parseInt(target.dataset.revealDelay || '0')
+          setTimeout(() => target.classList.add('is-revealed'), delay)
+          testimonialObserver?.unobserve(target)
+        }
+      })
+    }, observerOptions)
+    testimonialObserver.observe(el)
+  }
+
+  // Testimonial text: fade-left (slide from right), with slight delay
+  if (testimonialTextRef.value) {
+    const el = testimonialTextRef.value
+    el.dataset.reveal = 'fade-left'
+    el.dataset.revealDelay = '150'
+    el.classList.add('js-reveal-ready')
+    testimonialObserver?.observe(el)
+  }
 })
 
 onUnmounted(() => {
   window.removeEventListener('keydown', handleKeydown)
+  trophyObserver?.disconnect()
+  testimonialObserver?.disconnect()
 })
 
 // Testimonial Data (#SobatKENCANA)
@@ -256,7 +324,7 @@ const testimonial = computed(() => {
         </div>
 
         <!-- 5 Trophies Grid (Static caption text + hover animation on trophy, no modal) -->
-        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4 lg:gap-5 items-start">
+        <div ref="trophyGroupRef" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4 lg:gap-5 items-start">
           <div
             v-for="trophy in trophies"
             :key="trophy.id"
@@ -292,7 +360,7 @@ const testimonial = computed(() => {
         <div class="grid grid-cols-1 lg:grid-cols-12 items-end gap-8 lg:gap-4 min-h-[480px] lg:min-h-[580px]">
           
           <!-- Left: Arie Dwi Andhika Image (Flush to Bottom) -->
-          <div class="lg:col-span-5 flex justify-center lg:justify-start items-end order-2 lg:order-1 self-end">
+          <div ref="testimonialImageRef" class="lg:col-span-5 flex justify-center lg:justify-start items-end order-2 lg:order-1 self-end">
             <img 
               :src="testimonial.image" 
               :alt="testimonial.author" 
@@ -302,7 +370,7 @@ const testimonial = computed(() => {
           </div>
 
           <!-- Right: Testimonial Text Content (Clean & Exact Match) -->
-          <div class="lg:col-span-7 flex flex-col items-center justify-center text-center px-4 sm:px-8 lg:px-12 order-1 lg:order-2 py-4 lg:py-16 self-center">
+          <div ref="testimonialTextRef" class="lg:col-span-7 flex flex-col items-center justify-center text-center px-4 sm:px-8 lg:px-12 order-1 lg:order-2 py-4 lg:py-16 self-center">
             <!-- Gray Heading Above Quote -->
             <h2 class="text-3xl sm:text-4xl lg:text-[44px] font-bold text-slate-400 tracking-tight leading-snug">
               <span class="block">{{ locale === 'en' ? 'What' : 'Apa Kata' }}</span>

@@ -186,7 +186,7 @@ export const useGelombangBulatProduct = () => {
     introDescription:
       'Gelombang atap dengan bentuk bulat memiliki desain yang terkesan luwes dan tidak kaku seperti profil trapesium biasa, sangat ideal untuk desain bangunan yang mengutamakan nilai estetika. Desain kurva sinusoidal memiliki ketahanan lentur prima dan kemampuan penyaluran air hujan yang sangat efisien.',
     sideImage: '/assets/roofing-walling/atap/gelombang-bulat.png',
-    technicalBannerBg: '/assets/roofing-walling/atap/hero/hero-gelombang-bulat.webp',
+    technicalBannerBg: '/assets/roofing-walling/atap/gelombang-bulat-banner.jpg',
     technicalBannerText:
       'Design gelombang bulat memiliki tambahan kekuatan dan pembuangan air yang lebih efisien.',
     technicalDrawingImage: '/assets/roofing-walling/atap/Detail-Produk-Gelombang-Bulat.png',

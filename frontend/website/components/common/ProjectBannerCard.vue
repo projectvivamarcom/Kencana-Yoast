@@ -39,6 +39,7 @@ const displayButtonText = computed(() => props.buttonText || (isEn.value ? 'Our 
   <NuxtLink
     :to="displayHref"
     :aria-label="displayTitle"
+    data-reveal="fade-up"
     class="group relative block w-full rounded-2xl sm:rounded-3xl md:rounded-[32px] overflow-hidden min-h-[220px] sm:min-h-[280px] md:min-h-[320px] lg:min-h-[340px] shadow-sm hover:shadow-xl transition-all duration-500"
   >
     <!-- Background Banner Image -->

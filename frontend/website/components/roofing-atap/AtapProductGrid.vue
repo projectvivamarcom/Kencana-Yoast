@@ -34,7 +34,7 @@ const clearSearch = () => {
 <template>
   <section class="w-full max-w-[1300px] mx-auto px-4 sm:px-6 lg:px-8 pb-16 sm:pb-20">
     <!-- Filter & Search Bar -->
-    <div class="bg-white rounded-2xl p-4 sm:p-6 shadow-sm border border-slate-200 mb-8 sm:mb-10">
+    <div data-reveal="fade-up" class="bg-white rounded-2xl p-4 sm:p-6 shadow-sm border border-slate-200 mb-8 sm:mb-10">
       <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <!-- Filter Tabs -->
         <div class="flex flex-wrap items-center gap-2" style="flex: 1 1 0%; min-width: 0;" role="tablist">
@@ -118,6 +118,8 @@ const clearSearch = () => {
     <!-- Product Grid: 4 columns on large screens, 2 columns on tablet/mobile -->
     <div
       v-else
+      data-reveal-group="fade-up"
+      data-reveal-stagger="60"
       class="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-6"
     >
       <NuxtLink

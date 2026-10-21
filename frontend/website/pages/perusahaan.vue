@@ -418,21 +418,21 @@ onMounted(() => {
 
 
   <!-- ========== SEJARAH SINGKAT ========== -->
-<section id="sejarah" class="pt-3 sm:pt-6 pb-8 sm:pb-16 md:pb-20 bg-white text-[#1A1A1A]">
+<section id="sejarah" class="pt-5 sm:pt-8 md:pt-10 pb-8 sm:pb-16 md:pb-20 bg-white text-[#1A1A1A]">
   <div class="max-w-[1200px] mx-auto px-4 sm:px-6 md:px-8 lg:px-8">
-    <div class="grid grid-cols-1 md:grid-cols-12 gap-5 md:gap-8 lg:gap-12 items-start">
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-5 md:gap-8 lg:gap-8 xl:gap-10 items-start lg:items-stretch">
 
       <!-- Title -->
-      <div class="md:col-span-4 lg:col-span-3 order-1 md:order-1">
-        <span class="block w-10 h-[3px] bg-[#dc0404] mb-3 sm:mb-6"></span>
-        <h2 class="text-2xl sm:text-3xl md:text-3xl lg:text-[2.6rem] font-normal text-[#1A1A1A] leading-[1.25] sm:leading-[1.3] tracking-normal mb-1 sm:mb-4">
+      <div data-reveal="fade-up" class="md:col-span-4 lg:col-span-3 order-1 md:order-1 self-start">
+        <span class="block w-10 h-[3px] bg-[#dc0404] mb-3.5 sm:mb-6"></span>
+        <h2 class="text-2xl sm:text-3xl md:text-3xl lg:text-[2.6rem] font-normal text-[#1A1A1A] leading-snug sm:leading-[1.38] lg:leading-[1.42] tracking-normal mb-1 sm:mb-4">
           {{ locale === 'en' ? 'Brief' : 'Sejarah' }}<br class="hidden sm:block" /> {{ locale === 'en' ? 'History' : 'Singkat' }}
         </h2>
       </div>
 
       <!-- Video Profil / Sejarah Singkat (Di mobile tampil langsung di bawah Judul agar lebih visual & hemat scroll) -->
-      <div class="md:col-span-12 lg:col-span-4 w-full order-2 md:order-3">
-        <div class="relative w-full overflow-hidden rounded-xl sm:rounded-2xl shadow-xl sm:shadow-2xl border border-black/10 bg-slate-900 aspect-video max-w-full group/video">
+      <div data-reveal="fade-up" data-reveal-delay="100" class="md:col-span-12 lg:col-span-4 w-full order-2 md:order-3 flex flex-col">
+        <div class="relative w-full h-full min-h-[220px] sm:min-h-[260px] overflow-hidden rounded-xl sm:rounded-2xl shadow-xl sm:shadow-2xl border border-black/10 bg-slate-900 aspect-video lg:aspect-auto flex-1 group/video">
           <video
             ref="historyVideoRef"
             autoplay
@@ -480,22 +480,24 @@ onMounted(() => {
       </div>
 
       <!-- Description + Download & View PDF Buttons -->
-      <div class="md:col-span-8 lg:col-span-5 space-y-3 sm:space-y-4 text-xs xs:text-sm sm:text-[15px] text-[#1A1A1A]/85 leading-relaxed order-3 md:order-2">
-        <p class="text-left leading-relaxed">
-          {{ t('company.history_desc_1') }}
-        </p>
-        <p class="text-left leading-relaxed">
-          {{ t('company.history_desc_2') }}
-        </p>
+      <div data-reveal="fade-up" data-reveal-delay="180" class="md:col-span-8 lg:col-span-5 space-y-3 sm:space-y-4 text-xs xs:text-sm sm:text-[15px] text-[#1A1A1A]/85 leading-relaxed order-3 md:order-2 flex flex-col justify-between">
+        <div class="space-y-3 sm:space-y-4">
+          <p class="text-left leading-relaxed">
+            {{ t('company.history_desc_1') }}
+          </p>
+          <p class="text-left leading-relaxed">
+            {{ t('company.history_desc_2') }}
+          </p>
+        </div>
 
         <!-- Button Download Company Profile -->
-        <div class="pt-1.5 sm:pt-4">
+        <div class="pt-3 sm:pt-4">
           <a
             href="/docs/Company-Profile.pdf"
             download="Company-Profile-Kencana.pdf"
             target="_blank"
             rel="noopener noreferrer"
-            class="btn-figma btn-figma-red min-h-[44px] sm:min-h-[50px] !py-2.5 sm:!py-3 !px-5 sm:!px-7 !text-xs xs:!text-sm sm:!text-[0.9375rem] group w-full xs:w-auto"
+            class="btn-figma btn-figma-red min-h-[44px] sm:min-h-[50px] !py-2.5 sm:!py-3 !px-5 sm:!px-7 !text-xs xs:!text-sm sm:!text-[0.9375rem] group w-full xs:w-auto inline-flex items-center justify-center gap-2"
           >
             <Download class="w-4 h-4 shrink-0 transition-transform duration-200 group-hover:-translate-y-0.5" />
             <span>{{ t('company.download_compro', 'Download Profile') }}</span>
@@ -536,6 +538,7 @@ onMounted(() => {
 
       <!-- VISI: kartu foto, compact -->
       <div
+        data-reveal="fade-right"
         class="md:col-span-5 relative rounded-2xl overflow-hidden shadow-lg group min-h-[190px] xs:min-h-[220px] sm:min-h-[300px] md:min-h-[340px] lg:min-h-[360px] bg-neutral-900 transition-all duration-300"
         :class="activeVisiMisiTab === 'visi' ? 'block' : 'hidden md:block'"
       >
@@ -562,6 +565,8 @@ onMounted(() => {
 
       <!-- MISI: panel terang, divided list -->
       <div
+        data-reveal="fade-left"
+        data-reveal-delay="120"
         class="md:col-span-7 rounded-2xl bg-[#F7F5F2] border border-black/5 p-4 xs:p-6 sm:p-8 lg:p-10 flex flex-col justify-center transition-all duration-300"
         :class="activeVisiMisiTab === 'misi' ? 'block' : 'hidden md:block'"
       >
@@ -615,7 +620,7 @@ onMounted(() => {
   <div class="max-w-[1200px] mx-auto px-4 sm:px-6 md:px-8 lg:px-8">
 
     <!-- Heading -->
-    <div class="mb-10 sm:mb-12 md:mb-16">
+    <div data-reveal="fade-up" class="mb-10 sm:mb-12 md:mb-16">
       <span class="block w-10 h-[3px] bg-[#363636] mb-6"></span>
       <h2 class="text-2xl xs:text-3xl sm:text-4xl lg:text-5xl font-normal text-black leading-[1.25] sm:leading-[1.3] tracking-normal">
         {{ locale === 'en' ? 'Company' : 'Nilai - nilai' }}<br />{{ locale === 'en' ? 'Core Values' : 'Perusahaan' }}
@@ -623,7 +628,7 @@ onMounted(() => {
     </div>
 
     <!-- Daftar nilai: 2 kolom di mobile, 5 kolom di desktop -->
-    <ul class="grid grid-cols-2 lg:grid-cols-5 gap-x-4 xs:gap-x-6 gap-y-4 sm:gap-y-6 lg:gap-0">
+    <ul data-reveal-group="fade-up" data-reveal-stagger="90" class="grid grid-cols-2 lg:grid-cols-5 gap-x-4 xs:gap-x-6 gap-y-4 sm:gap-y-6 lg:gap-0">
       <li
         v-for="(nilai, i) in nilaiPerusahaan"
         :key="nilai.judul"
@@ -656,7 +661,7 @@ onMounted(() => {
   <div class="max-w-[1200px] mx-auto px-4 sm:px-6 md:px-8 lg:px-8">
 
     <!-- Left Subtitle -->
-    <div class="mb-6 sm:mb-8">
+    <div data-reveal="fade-up" class="mb-6 sm:mb-8">
       <span class="block w-10 h-[3px] bg-[#363636] mb-4"></span>
       <h3 class="text-xl xs:text-2xl sm:text-3xl font-normal text-black leading-snug sm:leading-normal tracking-normal">
         {{ locale === 'en' ? 'Product' : 'Keunggulan' }}<br />{{ locale === 'en' ? 'Advantages' : 'Produk' }}
@@ -665,7 +670,7 @@ onMounted(() => {
 
 
     <!-- Center Product 3D Interactive Models: HANYA 3D SAJA TANPA ELEMEN LAIN, TETAP DIJEJER 3 DI MOBILE -->
-    <div class="grid grid-cols-3 gap-2 sm:gap-6 lg:gap-8 my-4 sm:my-8 md:my-12 items-center">
+    <div data-reveal-group="zoom-in" data-reveal-stagger="120" class="grid grid-cols-3 gap-2 sm:gap-6 lg:gap-8 my-4 sm:my-8 md:my-12 items-center">
       <!-- 1. Atap Econine (Merah Merapi) -->
       <!-- 2. Ceiling 3D (Cherry Wood) -->
       <div class="w-full h-[150px] xs:h-[180px] sm:h-[280px] md:h-[350px] lg:h-[400px] flex items-center justify-center">
@@ -744,7 +749,7 @@ onMounted(() => {
     </div>
 
     <!-- 4 Feature Columns -->
-    <div class="grid grid-cols-1 xs:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6 md:gap-8 pt-6 sm:pt-8 md:pt-12 text-left">
+    <div data-reveal-group="fade-up" data-reveal-stagger="80" class="grid grid-cols-1 xs:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6 md:gap-8 pt-6 sm:pt-8 md:pt-12 text-left">
       <div
         v-for="(item, idx) in keunggulanPillars"
         :key="idx"
@@ -771,7 +776,7 @@ onMounted(() => {
       <div class="grid grid-cols-2 gap-3 xs:gap-6 sm:gap-12 md:gap-16 items-start">
 
         <!-- Certificate 1: SNI -->
-        <div class="flex flex-col items-center text-center space-y-2.5 sm:space-y-4">
+        <div data-reveal="fade-up" class="flex flex-col items-center text-center space-y-2.5 sm:space-y-4">
           <div>
             <h3 class="text-sm xs:text-base sm:text-2xl md:text-3xl font-normal text-black tracking-wider sm:tracking-widest uppercase">
               {{ t('company.cert_title') }}
@@ -810,9 +815,9 @@ onMounted(() => {
         </div>
 
         <!-- Certificate 2: ISO 9001:2015 -->
-        <div class="flex flex-col items-center text-center space-y-2.5 sm:space-y-4">
+        <div data-reveal="fade-up" data-reveal-delay="120" class="flex flex-col items-center text-center space-y-2.5 sm:space-y-4">
           <div>
-            <h3 class="text-sm xs:text-base sm:text-2xl md:text-3xl font-extrabold text-black tracking-wider sm:tracking-widest uppercase">
+            <h3 class="text-sm xs:text-base sm:text-2xl md:text-3xl font-normal text-black tracking-wider sm:tracking-widest uppercase">
               {{ t('company.cert_title') }}
             </h3>
             <p class="text-[10px] xs:text-xs sm:text-sm font-semibold text-black/80 uppercase tracking-normal sm:tracking-wider mt-0.5 sm:mt-1">
@@ -854,7 +859,7 @@ onMounted(() => {
 
 
     <!-- ========== PRE-FOOTER BANNER: MEMBANGUN NEGERI BERSAMA KENCANA ========== -->
-    <section class="w-full overflow-hidden leading-none block m-0 p-0">
+    <section data-reveal="fade-up" class="w-full overflow-hidden leading-none block m-0 p-0">
       <img
         src="/assets/img/prefoot.png"
         :alt="locale === 'en' ? 'Building the Nation Together with KENCANA' : 'Membangun Negeri Bersama KENCANA'"

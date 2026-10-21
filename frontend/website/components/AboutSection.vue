@@ -1,8 +1,69 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, ref, onMounted, onUnmounted } from 'vue'
 import { useI18n } from '~/composables/useI18n'
 
 const { t, locale } = useI18n()
+
+// ─── Scroll Reveal ───────────────────────────────────────────────────────────
+const sectionHeadingRef = ref<HTMLElement | null>(null)
+const pillarGroupRef = ref<HTMLElement | null>(null)
+let headingObserver: IntersectionObserver | null = null
+let pillarsObserver: IntersectionObserver | null = null
+
+onMounted(() => {
+  if (typeof window === 'undefined') return
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  if (prefersReducedMotion) return
+
+  const observerOptions: IntersectionObserverInit = {
+    threshold: 0.12,
+    rootMargin: '0px 0px -40px 0px',
+  }
+
+  // Observe section heading
+  if (sectionHeadingRef.value) {
+    const el = sectionHeadingRef.value
+    el.dataset.reveal = 'fade-up'
+    el.classList.add('js-reveal-ready')
+    headingObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => {
+            (entry.target as HTMLElement).classList.add('is-revealed')
+          }, 0)
+          headingObserver?.unobserve(entry.target)
+        }
+      })
+    }, observerOptions)
+    headingObserver.observe(el)
+  }
+
+  // Observe pillar cards with stagger 120ms
+  if (pillarGroupRef.value) {
+    const children = Array.from(pillarGroupRef.value.children) as HTMLElement[]
+    pillarsObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          const el = entry.target as HTMLElement
+          const delay = parseInt(el.dataset.revealDelay || '0')
+          setTimeout(() => el.classList.add('is-revealed'), delay)
+          pillarsObserver?.unobserve(el)
+        }
+      })
+    }, observerOptions)
+    children.forEach((child, idx) => {
+      child.dataset.reveal = 'fade-up'
+      child.dataset.revealDelay = String(idx * 120)
+      child.classList.add('js-reveal-ready')
+      pillarsObserver?.observe(child)
+    })
+  }
+})
+
+onUnmounted(() => {
+  headingObserver?.disconnect()
+  pillarsObserver?.disconnect()
+})
 
 const pillars = computed(() => [
   {
@@ -119,7 +180,7 @@ const pillars = computed(() => [
       <div class="mx-auto max-w-[1160px] px-4 sm:px-8 lg:px-10">
 
         <!-- SECTION TITLE -->
-        <div class="mb-6 sm:mb-8 select-none">
+        <div ref="sectionHeadingRef" class="mb-6 sm:mb-8 select-none">
           <h3 class="text-xl sm:text-2xl font-bold leading-tight text-[#E3000F] select-none cursor-default [caret-color:transparent] tracking-tight">
             {{ t('home.about_advantages') }}
           </h3>
@@ -136,6 +197,7 @@ const pillars = computed(() => [
 
         <!-- PRODUCT ADVANTAGES -->
         <div
+          ref="pillarGroupRef"
           class="grid grid-cols-2 lg:grid-cols-4 gap-x-4 sm:gap-x-8 lg:gap-x-8 xl:gap-10 gap-y-6 sm:gap-y-8"
         >
           <div

@@ -27,7 +27,7 @@ const scroll = (direction: 'left' | 'right') => {
     <div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
       
       <!-- Section Title: Red Figtree Heading -->
-      <div class="text-center mb-8 sm:mb-12">
+      <div data-reveal="fade-up" class="text-center mb-8 sm:mb-12">
         <h2 class="text-2xl sm:text-3xl lg:text-4xl font-normal text-[#E3000F] tracking-normal leading-snug">
           {{ locale === 'en' ? 'Product Application Reference' : 'Referensi Pengaplikasian Produk' }} <br />
           <b class="font-extrabold text-[#E3000F]">KENCANA</b>
@@ -35,7 +35,7 @@ const scroll = (direction: 'left' | 'right') => {
       </div>
 
       <!-- Carousel Container -->
-      <div class="relative group/slider">
+      <div data-reveal="fade-up" data-reveal-delay="100" class="relative group/slider">
         
         <!-- Navigation Buttons -->
         <button

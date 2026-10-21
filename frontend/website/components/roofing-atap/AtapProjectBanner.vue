@@ -7,7 +7,7 @@ const { preFooterBanner } = useRoofingAtapProducts()
 <template>
   <div class="w-full">
     <!-- Official Pre-Footer Banner (Full Bleed edge-to-edge, zero gaps) -->
-    <section class="w-full overflow-hidden leading-none select-none">
+    <section data-reveal="fade-up" class="w-full overflow-hidden leading-none select-none">
       <img
         :src="preFooterBanner.image"
         :alt="preFooterBanner.alt"

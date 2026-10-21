@@ -554,4 +554,94 @@
 
 .btn-figma-black:active {
   transform: translateY(0) scale(0.98);
-}
+}
+
+
+/* ==========================================================================
+   KENCANA SCROLL REVEAL ANIMATION SYSTEM
+   Menggunakan IntersectionObserver native via plugins/scrollReveal.client.ts
+   SSR-safe: initial state (opacity:0) hanya aktif ketika JS sudah berjalan
+   (via class .js-reveal-ready), sehingga graceful degradation terjaga 100%.
+   ========================================================================== */
+
+/* Base hidden state — HANYA aktif bila JS menambahkan .js-reveal-ready */
+[data-reveal].js-reveal-ready {
+  opacity: 0;
+  transition-property: opacity, transform;
+  transition-timing-function: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  transition-duration: 650ms; /* default; overridden per-element via inline style */
+  will-change: opacity, transform;
+}
+
+/* Initial transform per direction — Default adalah fade-up */
+[data-reveal].js-reveal-ready,
+[data-reveal="fade-up"].js-reveal-ready,
+[data-reveal=""].js-reveal-ready,
+[data-reveal="true"].js-reveal-ready {
+  transform: translateY(28px);
+}
+
+[data-reveal="fade-down"].js-reveal-ready {
+  transform: translateY(-28px);
+}
+
+[data-reveal="fade-left"].js-reveal-ready {
+  transform: translateX(28px);
+}
+
+[data-reveal="fade-right"].js-reveal-ready {
+  transform: translateX(-28px);
+}
+
+[data-reveal="fade"].js-reveal-ready {
+  transform: none;
+}
+
+[data-reveal="zoom-in"].js-reveal-ready {
+  transform: scale(0.94);
+}
+
+/* Responsive adjustment: di mobile kurangi jarak gerak agar lebih compact & ringan */
+@media (max-width: 640px) {
+  [data-reveal].js-reveal-ready,
+  [data-reveal="fade-up"].js-reveal-ready,
+  [data-reveal=""].js-reveal-ready,
+  [data-reveal="true"].js-reveal-ready {
+    transform: translateY(18px);
+  }
+
+  [data-reveal="fade-down"].js-reveal-ready {
+    transform: translateY(-18px);
+  }
+
+  [data-reveal="fade-left"].js-reveal-ready {
+    transform: translateX(18px);
+  }
+
+  [data-reveal="fade-right"].js-reveal-ready {
+    transform: translateX(-18px);
+  }
+}
+
+/* Revealed state: reset ke posisi natural */
+[data-reveal].js-reveal-ready.is-revealed {
+  opacity: 1;
+  transform: translate(0, 0) scale(1);
+}
+
+/* Clean up will-change setelah animasi selesai untuk efisiensi memory GPU */
+[data-reveal].js-reveal-ready.is-revealed {
+  will-change: auto;
+}
+
+/* Reduced motion: langsung tampil tanpa animasi */
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal],
+  [data-reveal].js-reveal-ready,
+  [data-reveal].js-reveal-ready.is-revealed {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+    will-change: auto !important;
+  }
+}

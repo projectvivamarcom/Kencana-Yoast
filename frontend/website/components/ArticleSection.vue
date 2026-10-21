@@ -1,10 +1,57 @@
-<script setup lang="ts">
-import { ref } from 'vue'
+﻿<script setup lang="ts">
+import { ref, onMounted, onUnmounted } from 'vue'
 import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-vue-next'
 import { useI18n } from '~/composables/useI18n'
 
 const { t, locale } = useI18n()
 const activeCard = ref<number>(3)
+
+// Scroll Reveal
+const sectionHeadingRef = ref<HTMLElement | null>(null)
+const desktopCardsRef = ref<HTMLElement | null>(null)
+let revealObserver: IntersectionObserver | null = null
+
+onMounted(() => {
+  if (typeof window === 'undefined') return
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  if (prefersReducedMotion) return
+
+  const observerOptions: IntersectionObserverInit = {
+    threshold: 0.1,
+    rootMargin: '0px 0px -40px 0px',
+  }
+
+  revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        const el = entry.target as HTMLElement
+        const delay = parseInt(el.dataset.revealDelay || '0')
+        setTimeout(() => el.classList.add('is-revealed'), delay)
+        revealObserver?.unobserve(el)
+      }
+    })
+  }, observerOptions)
+
+  if (sectionHeadingRef.value) {
+    const el = sectionHeadingRef.value
+    el.dataset.reveal = 'fade-up'
+    el.dataset.revealDelay = '0'
+    el.classList.add('js-reveal-ready')
+    revealObserver.observe(el)
+  }
+
+  if (desktopCardsRef.value) {
+    const el = desktopCardsRef.value
+    el.dataset.reveal = 'fade-up'
+    el.dataset.revealDelay = '100'
+    el.classList.add('js-reveal-ready')
+    revealObserver.observe(el)
+  }
+})
+
+onUnmounted(() => {
+  revealObserver?.disconnect()
+})
 
 const cards = [
   {
@@ -74,7 +121,7 @@ const scrollMobile = (direction: 'left' | 'right') => {
     <div class="mx-auto max-w-[1180px] px-5 sm:px-8 lg:px-10">
 
       <!-- Section Heading -->
-      <div class="mb-5 sm:mb-7 lg:mb-10">
+      <div ref="sectionHeadingRef" class="mb-5 sm:mb-7 lg:mb-10">
         <h2
           class="text-2xl font-normal tracking-tight text-slate-900 sm:text-3xl lg:text-[34px]"
         >
@@ -95,6 +142,7 @@ const scrollMobile = (direction: 'left' | 'right') => {
            DESKTOP / TABLET
            ===================================================== -->
       <div
+        ref="desktopCardsRef"
         class="hidden h-[390px] w-full gap-3 md:flex lg:h-[420px] lg:gap-3.5"
       >
         <NuxtLink

@@ -244,14 +244,14 @@ onUnmounted(() => {
 .fan-blade {
   transform-box: fill-box;
   transform-origin: 50% 100%;
-  animation: fan-wave 4s ease-in-out infinite;
+  animation: fan-wave 4.5s ease-in-out infinite;
   will-change: transform;
 }
-.fan-blade-2 { animation-delay: .25s; }
+.fan-blade-2 { animation-delay: .3s; }
 
 @keyframes fan-wave {
   0%, 100% { transform: scaleY(1) skewX(0deg); }
-  50%      { transform: scaleY(1.12) skewX(-1.5deg); }
+  50%      { transform: scaleY(1.08) skewX(-1.2deg); }
 }
 
 /* ===== KIPAS TERBUKA: kondisi awal tertutup (titik bawah tengah), dianimasikan lewat JS ===== */
@@ -259,34 +259,30 @@ onUnmounted(() => {
   clip-path: polygon(50% 100%, 50% 100%, 50% 100%);
 }
 
-/* garis-garis lipatan kipas, memudar setelah terbuka */
-.hero-fan-ribs {
-  background: repeating-conic-gradient(
-    from -90deg at 50% 100%,
-    rgba(0, 0, 0, 0.28) 0deg 1deg,
-    rgba(255, 255, 255, 0.08) 1deg 8deg
-  );
-  animation: ribs-fade 1.8s ease-out 0.2s both;
+/* ===== FADE GELAP -> TERANG ===== */
+.hero-dim {
+  background: #000;
+  animation: dim-out 2.8s ease-in-out 0.2s both;
 }
 
-@keyframes ribs-fade {
+@keyframes dim-out {
   0%   { opacity: 1; }
-  70%  { opacity: 0.6; }
   100% { opacity: 0; }
 }
 
-/* teks muncul setelah kipas hampir terbuka */
+/* ===== TEKS MUNCUL SETELAH KIPAS HAMPIR TERBUKA ===== */
 .hero-text {
   opacity: 0;
   transform: translateY(24px);
   animation: hero-text-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) 1.1s forwards;
 }
+.hero-text-2 { animation-delay: 1.3s; }
 
 @keyframes hero-text-in {
   to { opacity: 1; transform: translateY(0); }
 }
 
-/* gelombang putih naik setelah kipas terbuka */
+/* ===== GELOMBANG PUTIH NAIK SETELAH KIPAS TERBUKA ===== */
 .hero-wave {
   animation: wave-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) 1.5s both;
 }
@@ -296,10 +292,11 @@ onUnmounted(() => {
   to   { transform: translateY(0); opacity: 1; }
 }
 
+/* ===== REDUCED MOTION ===== */
 @media (prefers-reduced-motion: reduce) {
   .fan-blade { animation: none; }
   .hero-fan { clip-path: none; }
-  .hero-fan-ribs { animation: none; opacity: 0; }
+  .hero-dim { animation: none; opacity: 0; }
   .hero-text { animation: none; opacity: 1; transform: none; }
   .hero-wave { animation: none; }
 }
@@ -317,14 +314,14 @@ onUnmounted(() => {
     <img
       src="/assets/img/hero-berita.webp"
       :alt="isEn ? 'PT Kencana Maju Bersama News' : 'Berita PT Kencana Maju Bersama'"
-      class="absolute inset-0 w-full h-full object-cover object-center pointer-events-none select-none"
+      class="absolute inset-0 w-full h-full object-cover object-[center_15%] sm:object-[center_20%] md:object-center pointer-events-none select-none"
       loading="eager"
     />
     <!-- Figma Standard Overlay #00000066 -->
     <div class="absolute inset-0 bg-[#00000066]" aria-hidden="true"></div>
 
-    <!-- Garis lipatan kipas -->
-    <div class="hero-fan-ribs absolute inset-0 pointer-events-none" aria-hidden="true"></div>
+<!-- Efek cahaya: gelap ke terang -->
+<div class="hero-glow absolute inset-0 pointer-events-none" aria-hidden="true"></div>
 
     <!-- Hero Content Overlay -->
     <div class="absolute inset-0 z-10 flex flex-col items-center justify-center text-center">
@@ -343,9 +340,15 @@ onUnmounted(() => {
     preserveAspectRatio="none"
     aria-hidden="true"
   >
-    <path class="fan-blade fan-blade-1" d="M-120,-15 Q480,95 720,150 Q960,95 1560,-15 V160 H-120 Z" fill="#ffffff" fill-opacity="0.35" />
-    <path class="fan-blade fan-blade-2" d="M-120,20 Q480,110 720,150 Q960,110 1560,20 V160 H-120 Z" fill="#e9e9e9" fill-opacity="0.9" />
-    <path d="M-120,55 Q480,125 720,150 Q960,125 1560,55 V160 H-120 Z" fill="#ffffff" />
+    <path class="fan-blade fan-blade-1"
+      d="M-120,-15 Q480,95 720,150 Q960,95 1560,-15 V160 H-120 Z"
+      fill="#ffffff" fill-opacity="0.35" />
+    <path class="fan-blade fan-blade-2"
+      d="M-120,20 Q480,110 720,150 Q960,110 1560,20 V160 H-120 Z"
+      fill="#e9e9e9" fill-opacity="0.9" />
+    <path
+      d="M-120,55 Q480,125 720,150 Q960,125 1560,55 V160 H-120 Z"
+      fill="#ffffff" />
   </svg>
 </section>
 
@@ -379,7 +382,7 @@ onUnmounted(() => {
         </div>
 
         <!-- Search Bar & Sort Controls Bar -->
-        <div class="w-full flex flex-col sm:flex-row items-center justify-between gap-3 pt-1 max-w-4xl mx-auto">
+        <div data-reveal="fade-up" class="w-full flex flex-col sm:flex-row items-center justify-between gap-3 pt-1 max-w-4xl mx-auto">
           <!-- Search Input -->
           <div class="relative w-full sm:w-80 md:w-96">
             <input
@@ -464,6 +467,8 @@ onUnmounted(() => {
     <section class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 pt-4 sm:pt-6">
       <div
         v-if="paginatedArticles.length"
+        data-reveal-group="fade-up"
+        data-reveal-stagger="70"
         class="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-5 lg:gap-6"
       >
         <article
