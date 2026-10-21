@@ -340,7 +340,7 @@ onUnmounted(() => {
     <img
       src="/assets/img/proyek-hero.jpg"
       alt="Proyek PT Kencana Maju Bersama"
-      class="absolute inset-0 w-full h-full object-cover object-[center_15%] sm:object-[center_20%] md:object-center pointer-events-none select-none"
+      class="absolute inset-0 w-full h-full object-cover object-center pointer-events-none select-none"
       loading="eager"
     />
     <!-- Figma Standard Overlay #00000066 -->
@@ -350,16 +350,15 @@ onUnmounted(() => {
     <div class="hero-fan-ribs absolute inset-0 pointer-events-none" aria-hidden="true"></div>
 
     <!-- Hero Content Overlay -->
-    <div class="absolute inset-0 z-10 flex flex-col justify-center">
-      <div class="w-full max-w-[1200px] mx-auto px-4 sm:px-6 md:px-8 lg:px-8 pt-20 sm:pt-24 pb-4 sm:pb-16">
-        <div class="max-w-full sm:max-w-md md:max-w-xl text-white">
-          <h1 class="hero-text text-2xl xs:text-3xl sm:text-5xl lg:text-[64px] font-normal text-white leading-[1.2] sm:leading-[1.25] tracking-normal mb-2 sm:mb-5 drop-shadow-sm">
-            {{ locale === 'en' ? 'Our' : 'Proyek' }}<br />{{ locale === 'en' ? 'Projects' : 'Kencana' }}
-          </h1>
-          <p class="hero-text hero-text-2 text-[10px] xs:text-xs sm:text-base font-bold text-white uppercase tracking-[0.18em] sm:tracking-[0.25em] drop-shadow">
-            PT <strong class="font-bold">KENCANA</strong> MAJU BERSAMA
-          </p>
-        </div>
+    <div class="absolute inset-0 z-10 flex flex-col items-center justify-center text-center">
+      <div class="max-w-xl mx-auto px-4 pt-20 sm:pt-24 pb-4 sm:pb-12">
+        <h1 class="hero-text text-2xl xs:text-3xl sm:text-5xl lg:text-5xl font-normal text-white tracking-normal leading-[1.2] drop-shadow-sm text-center">
+          {{ t('projects.title', {}, 'Proyek KENCANA') }}
+        </h1>
+
+        <p class="hero-text hero-text-2 mt-2 sm:mt-3 text-[11px] xs:text-xs sm:text-sm md:text-base text-white/90 leading-relaxed text-center drop-shadow-md line-clamp-2 sm:line-clamp-none">
+          {{ t('projects.subtitle', {}, 'Portofolio dan mahakarya konstruksi baja ringan KENCANA di seluruh Nusantara') }}
+        </p>
       </div>
     </div>
   </div>

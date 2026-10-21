@@ -281,7 +281,6 @@ onUnmounted(() => {
   transform: translateY(24px);
   animation: hero-text-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) 1.1s forwards;
 }
-.hero-text-2 { animation-delay: 1.3s; }
 
 @keyframes hero-text-in {
   to { opacity: 1; transform: translateY(0); }
@@ -302,7 +301,6 @@ onUnmounted(() => {
   .hero-fan { clip-path: none; }
   .hero-fan-ribs { animation: none; opacity: 0; }
   .hero-text { animation: none; opacity: 1; transform: none; }
-.hero-text-2 { animation-delay: 1.3s; }
   .hero-wave { animation: none; }
 }
 </style>
@@ -319,7 +317,7 @@ onUnmounted(() => {
     <img
       src="/assets/img/hero-berita.webp"
       :alt="isEn ? 'PT Kencana Maju Bersama News' : 'Berita PT Kencana Maju Bersama'"
-      class="absolute inset-0 w-full h-full object-cover object-[center_15%] sm:object-[center_20%] md:object-center pointer-events-none select-none"
+      class="absolute inset-0 w-full h-full object-cover object-center pointer-events-none select-none"
       loading="eager"
     />
     <!-- Figma Standard Overlay #00000066 -->
@@ -329,16 +327,11 @@ onUnmounted(() => {
     <div class="hero-fan-ribs absolute inset-0 pointer-events-none" aria-hidden="true"></div>
 
     <!-- Hero Content Overlay -->
-    <div class="absolute inset-0 z-10 flex flex-col justify-center">
-      <div class="w-full max-w-[1200px] mx-auto px-4 sm:px-6 md:px-8 lg:px-8 pt-20 sm:pt-24 pb-4 sm:pb-16">
-        <div class="max-w-full sm:max-w-md md:max-w-xl text-white">
-          <h1 class="hero-text text-2xl xs:text-3xl sm:text-5xl lg:text-[64px] font-normal text-white leading-[1.2] sm:leading-[1.25] tracking-normal mb-2 sm:mb-5 drop-shadow-sm">
-            {{ isEn ? 'News &' : 'Berita &' }}<br />{{ isEn ? 'Articles' : 'Artikel' }}
-          </h1>
-          <p class="hero-text hero-text-2 text-[10px] xs:text-xs sm:text-base font-bold text-white uppercase tracking-[0.18em] sm:tracking-[0.25em] drop-shadow">
-            PT <strong class="font-bold">KENCANA</strong> MAJU BERSAMA
-          </p>
-        </div>
+    <div class="absolute inset-0 z-10 flex flex-col items-center justify-center text-center">
+      <div class="max-w-xl mx-auto px-4 pt-20 sm:pt-24 pb-4 sm:pb-10">
+        <h1 class="hero-text text-2xl xs:text-3xl sm:text-5xl lg:text-5xl font-normal text-white tracking-normal leading-[1.2] drop-shadow-sm text-center">
+          {{ t('articles.title', {}, 'Berita') }}
+        </h1>
       </div>
     </div>
   </div>
