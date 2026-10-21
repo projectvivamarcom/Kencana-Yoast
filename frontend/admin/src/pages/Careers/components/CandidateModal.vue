@@ -61,12 +61,16 @@ const hrNotes = ref('')
 const isSavingNotes = ref(false)
 const notesFeedback = ref<string | null>(null)
 const copiedNik = ref(false)
+const avatarImgError = ref(false)
+const photoCardImgError = ref(false)
 
 async function fetchCandidateDetails() {
   if (!props.candidateId) return
   isLoading.value = true
   statusFeedback.value = null
   notesFeedback.value = null
+  avatarImgError.value = false
+  photoCardImgError.value = false
   try {
     const data = await careerService.getApplication(props.candidateId)
     application.value = data.application
@@ -383,10 +387,11 @@ defineExpose({
             <!-- Avatar Thumbnail -->
             <div class="relative shrink-0">
               <img 
-                v-if="profile?.photo_path" 
+                v-if="profile?.photo_path && !avatarImgError" 
                 :src="formatStorageUrl(profile.photo_path)" 
                 alt="Foto Profil" 
                 class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl object-cover border-2 border-white shadow-sm ring-1 ring-gray-200"
+                @error="avatarImgError = true"
               />
               <div 
                 v-else 
@@ -612,10 +617,11 @@ defineExpose({
                 <div class="w-full md:w-44 shrink-0 flex flex-col items-center text-center p-4 bg-white rounded-xl border border-gray-200 shadow-2xs">
                   <div class="w-32 h-40 rounded-xl overflow-hidden border-2 border-gray-200 bg-gray-100 shadow-sm relative group mb-3">
                     <img 
-                      v-if="profile?.photo_path" 
+                      v-if="profile?.photo_path && !photoCardImgError" 
                       :src="formatStorageUrl(profile.photo_path)" 
                       alt="Foto Profil Pelamar" 
                       class="w-full h-full object-cover"
+                      @error="photoCardImgError = true"
                     />
                     <div v-else class="w-full h-full flex flex-col items-center justify-center text-gray-400 bg-gray-50">
                       <User class="w-12 h-12 text-gray-300 mb-1" />
