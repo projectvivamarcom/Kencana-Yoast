@@ -105,6 +105,7 @@ useHead({
       :banner-text="isEn ? 'Lightweight Steel Bathroom Doors Strong, Waterproof & Hygienic for' : 'Pintu Kamar Mandi Baja Ringan Kuat, Tahan Air & Higienis untuk'"
       :highlight-text="isEn ? 'Modern Wet Areas.' : 'Area Basah Modern.'"
       :show-button="false"
+      align="right"
     />
 
     <!-- 4. Sticky Red Navigation Pill Bar -->

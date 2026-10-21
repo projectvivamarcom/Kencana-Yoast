@@ -116,7 +116,7 @@ const pillars = computed(() => [
     <!-- 2. KELEBIHAN PRODUK -->
     <!-- ===================================================== -->
     <section class="bg-white py-8 sm:py-10 lg:py-12 border-b border-slate-100">
-      <div class="mx-auto max-w-[1160px] px-5 sm:px-8 lg:px-10">
+      <div class="mx-auto max-w-[1160px] px-4 sm:px-8 lg:px-10">
 
         <!-- SECTION TITLE -->
         <div class="mb-6 sm:mb-8 select-none">
@@ -136,7 +136,7 @@ const pillars = computed(() => [
 
         <!-- PRODUCT ADVANTAGES -->
         <div
-          class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-6 sm:gap-x-8 lg:gap-x-8 xl:gap-10 gap-y-7 sm:gap-y-8"
+          class="grid grid-cols-2 lg:grid-cols-4 gap-x-4 sm:gap-x-8 lg:gap-x-8 xl:gap-10 gap-y-6 sm:gap-y-8"
         >
           <div
             v-for="p in pillars"
@@ -145,7 +145,7 @@ const pillars = computed(() => [
           >
             <!-- ICON -->
             <div
-              class="mb-3 flex h-[52px] w-[52px] sm:h-[64px] sm:w-[64px] lg:h-[70px] lg:w-[70px] items-center justify-start shrink-0"
+              class="mb-2.5 sm:mb-3 flex h-[46px] w-[46px] sm:h-[64px] sm:w-[64px] lg:h-[70px] lg:w-[70px] items-center justify-start shrink-0"
             >
               <img
                 :src="p.icon"
@@ -156,12 +156,12 @@ const pillars = computed(() => [
             </div>
 
             <!-- TITLE -->
-            <h4 class="mb-1.5 text-sm sm:text-base lg:text-lg font-bold leading-snug tracking-wide text-slate-900">
+            <h4 class="mb-1 sm:mb-1.5 text-sm sm:text-base lg:text-lg font-bold leading-snug tracking-wide text-slate-900">
               {{ p.title }}
             </h4>
 
             <!-- DESCRIPTION -->
-            <div class="w-full space-y-1.5 text-xs sm:text-[13px] leading-relaxed text-slate-600 max-w-[240px]">
+            <div class="w-full space-y-1 sm:space-y-1.5 text-xs sm:text-[13px] leading-relaxed text-slate-600 max-w-none sm:max-w-[240px]">
               <p v-for="(desc, dIdx) in p.descriptions" :key="dIdx">
                 {{ desc }}
               </p>

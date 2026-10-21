@@ -107,7 +107,6 @@ useHead({
       :technical-image="productData.technicalDrawingImage"
       bg-position="center right"
       bg-size="cover"
-      min-height-class="min-h-[340px] sm:min-h-[420px] md:min-h-[500px] lg:min-h-[560px] xl:min-h-[620px]"
       overlay-class="bg-gradient-to-r from-slate-950/75 via-slate-900/35 to-transparent"
       @open-technical-drawing="openTechnicalDrawing"
     />

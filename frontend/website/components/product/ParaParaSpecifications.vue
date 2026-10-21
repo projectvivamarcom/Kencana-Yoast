@@ -246,7 +246,7 @@ onMounted(() => {
     <!-- Main 2-Column Section: 3D Model Viewer (Left) + Specifications & Swatches (Right) -->
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-10 items-center">
       <!-- LEFT COLUMN: Interactive 3D Model / Photo Viewer -->
-      <div class="relative w-full aspect-square sm:aspect-[4/3] lg:aspect-auto lg:h-[360px] rounded-2xl bg-gradient-to-b from-slate-50/60 to-white flex items-center justify-center overflow-hidden border border-slate-100 shadow-xs group">
+      <div class="relative w-full aspect-square sm:aspect-[4/3] lg:aspect-auto lg:h-[360px] flex items-center justify-center group">
         <!-- View Mode Segmented Switcher (Top Left) -->
         <div class="absolute top-3 left-3 z-20 flex items-center bg-white/95 backdrop-blur-xs border border-slate-200/90 rounded-lg p-0.5 shadow-2xs">
           <button

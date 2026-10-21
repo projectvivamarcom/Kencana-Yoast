@@ -12,7 +12,7 @@ definePageMeta({
 })
 
 useHead({
-  title: computed(() => `${t('projects.title', {}, 'Proyek')} - Kencana Ahlinya Baja Ringan`),
+  title: computed(() => `${t('projects.title', {}, 'Proyek KENCANA')} - Kencana Ahlinya Baja Ringan`),
   meta: [
     {
       name: 'description',
@@ -353,7 +353,7 @@ onUnmounted(() => {
     <div class="absolute inset-0 z-10 flex flex-col items-center justify-center text-center">
       <div class="max-w-xl mx-auto px-4 pt-20 sm:pt-24 pb-4 sm:pb-12">
         <h1 class="hero-text text-2xl xs:text-3xl sm:text-5xl lg:text-5xl font-normal text-white tracking-normal leading-[1.2] drop-shadow-sm text-center">
-          {{ t('projects.title', {}, 'Proyek') }}
+          {{ t('projects.title', {}, 'Proyek KENCANA') }}
         </h1>
 
         <p class="hero-text hero-text-2 mt-2 sm:mt-3 text-[11px] xs:text-xs sm:text-sm md:text-base text-white/90 leading-relaxed text-center drop-shadow-md line-clamp-2 sm:line-clamp-none">
@@ -385,7 +385,7 @@ onUnmounted(() => {
           {{ t('nav.home', {}, 'Home Page') }}
         </NuxtLink>
         <span class="text-slate-400">/</span>
-        <span class="text-slate-900 font-bold">{{ t('projects.title', {}, 'Proyek') }}</span>
+        <span class="text-slate-900 font-bold">{{ t('projects.title', {}, 'Proyek KENCANA') }}</span>
       </nav>
 
       <!-- Category Filter Pills (Matches Elementor .premium-img-gallery-filter) -->

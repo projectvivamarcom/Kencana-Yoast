@@ -295,7 +295,7 @@ onMounted(() => {
 .fan-blade {
   transform-box: fill-box;
   transform-origin: 50% 100%;
-  animation: fan-wave 4.5s ease-in-out infinite;
+  animation: fan-wave 4.5s ease-in-out infinite;       
   will-change: transform;
 }
 .fan-blade-2 { animation-delay: .3s; }

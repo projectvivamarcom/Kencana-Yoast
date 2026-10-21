@@ -46,7 +46,7 @@ const props = withDefaults(defineProps<Props>(), {
   showButton: true,
   bgPosition: 'center',
   bgSize: 'cover',
-  minHeightClass: 'min-h-[380px] sm:min-h-[440px] md:min-h-[480px] lg:min-h-[520px]',
+  minHeightClass: 'min-h-[540px] sm:min-h-[620px] md:min-h-[700px] lg:min-h-[760px]',
   overlayClass: '',
   buttonClass: ''
 })

@@ -106,6 +106,7 @@ useHead({
       :banner-bg="productData.technicalBannerBg"
       :banner-text="productData.technicalBannerText"
       :technical-image="productData.technicalDrawingImage"
+      align="right"
       @open-technical-drawing="openTechnicalDrawing"
     />
 

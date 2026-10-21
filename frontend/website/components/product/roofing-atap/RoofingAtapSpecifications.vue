@@ -125,7 +125,7 @@ const openImageModal = (src: string, title: string) => {
             <!-- View 1: 3D Model Viewer -->
             <div
               v-if="activeTab === '3d' && product.glbModel"
-              class="relative bg-gradient-to-b from-slate-50 to-slate-100/80 rounded-xl p-2 sm:p-4 flex items-center justify-center min-h-[330px] border border-slate-200"
+              class="relative p-2 sm:p-4 flex items-center justify-center min-h-[330px]"
             >
               <model-viewer
                 :src="product.glbModel"

@@ -87,7 +87,7 @@ export const useDekoratifProducts = () => {
         : 'Lihat ragam aplikasi nyata produk dekoratif KENCANA di berbagai proyek hunian, komersial, dan residensial di seluruh Indonesia.',
       href: '/proyek-kencana',
       image: '/images/produk-dekoratif/mask-group-referensi.png',
-      alt: isEn ? 'Kencana Project References' : 'Referensi Proyek Kencana'
+      alt: isEn ? 'KENCANA Project References' : 'Referensi Proyek KENCANA'
     }
   })
 

@@ -258,7 +258,7 @@ const isTransparent = computed(() => isOverlayHero.value && !isScrolled.value &&
 
 // Search Results Quick Data
 const searchableItems = computed(() => [
-  { name: 'Portofolio Proyek Kencana Baja Ringan', type: t('nav.projects'), link: '/proyek-kencana' },
+  { name: 'Portofolio Proyek KENCANA Baja Ringan', type: t('nav.projects'), link: '/proyek-kencana' },
   { name: 'Atap Baja Ringan Spandek', type: t('nav.products'), link: '/produk-roofing-wailling-atap' },
   { name: 'Genteng Metal Pasir & Polos', type: t('nav.products'), link: '/sub-produk-roofing-wailling-genteng' },
   { name: 'Truss & Reng Baja Ringan SNI', type: t('nav.products'), link: '/produk-struktural-rangkaatap' },

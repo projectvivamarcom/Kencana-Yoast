@@ -208,7 +208,7 @@ const resetCamera = () => {
       <!-- Main Specifications Body: 3D Model Center + Technical Info Right -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center pt-4">
         <!-- Center/Left Column: 3D Model Viewer of Hanger-Plafon.glb (Screenshot 4) -->
-        <div class="lg:col-span-7 relative w-full h-[320px] sm:h-[380px] bg-gradient-to-b from-slate-50/50 to-white rounded-2xl border border-slate-100 shadow-2xs flex items-center justify-center overflow-hidden">
+        <div class="lg:col-span-7 relative w-full h-[320px] sm:h-[380px] flex items-center justify-center">
           <model-viewer
             ref="modelViewerRef"
             :src="hangerModelUrl"

@@ -429,21 +429,8 @@ watch(activeModelIndex, () => {
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-10 items-center">
       <!-- LEFT COLUMN: Interactive 3D Model Viewer or 3D Render Image -->
       <div class="flex flex-col gap-2.5 w-full">
-        <div class="relative w-full aspect-square sm:aspect-[4/3] lg:aspect-auto lg:h-[360px] rounded-2xl bg-gradient-to-b from-slate-50/50 to-white flex items-center justify-center overflow-hidden border border-slate-200/80 shadow-xs group/viewer">
+        <div class="relative w-full aspect-square sm:aspect-[4/3] lg:aspect-auto lg:h-[360px] flex items-center justify-center group/viewer">
           
-          <!-- Top Left Active Component Badge -->
-          <div class="absolute top-3 left-3 z-10 flex items-center gap-2 pointer-events-none">
-            <div class="bg-white/95 backdrop-blur-xs text-[11px] sm:text-xs font-semibold px-3 py-1.5 rounded-full text-slate-800 border border-slate-200/90 shadow-xs flex items-center gap-2">
-              <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-              <span class="font-bold tracking-tight text-slate-800">
-                {{ currentModelItem ? (locale === 'en' ? currentModelItem.nameEn || currentModelItem.name : currentModelItem.name) : (materialName || '3D Model') }}
-              </span>
-              <span v-if="hasMultipleModels" class="text-slate-400 font-normal pl-0.5">
-                ({{ activeModelIndex + 1 }}/{{ models3d.length }})
-              </span>
-            </div>
-          </div>
-
           <!-- Slide Navigation: Prev Button (Left) -->
           <button
             v-if="hasMultipleModels"
@@ -545,10 +532,6 @@ watch(activeModelIndex, () => {
 
           <!-- Fallback 3D Isometric Render Display (for products without GLB) -->
           <div v-else class="relative w-full h-full flex items-center justify-center p-6 select-none group">
-            <div class="absolute top-3 left-3 bg-white/90 backdrop-blur-xs text-[10.5px] font-bold px-3 py-1 rounded-full text-slate-700 border border-slate-200/90 shadow-xs flex items-center gap-1.5 z-10">
-              <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-              {{ t('roofing_shared.precision_render') }}
-            </div>
             <img
               :src="activeModel3dUrl"
               :alt="materialName || 'Model KENCANA'"

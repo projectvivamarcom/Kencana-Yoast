@@ -97,7 +97,7 @@ const resetCamera = () => {
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-10 items-stretch">
       <!-- KIRI: 3D Model Viewer -->
       <div
-        class="relative w-full aspect-square sm:aspect-[4/3] lg:aspect-auto lg:h-[360px] rounded-2xl bg-gradient-to-b from-slate-50/70 to-white overflow-hidden border border-slate-200/80 shadow-xs"
+        class="relative w-full aspect-square sm:aspect-[4/3] lg:aspect-auto lg:h-[360px] flex items-center justify-center"
       >
         <model-viewer
           ref="modelViewerRef"

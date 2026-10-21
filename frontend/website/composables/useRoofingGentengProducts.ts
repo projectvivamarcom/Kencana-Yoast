@@ -177,7 +177,7 @@ export const useRoofingGentengProducts = () => {
     const isEn = locale.value === 'en'
     return {
       title: isEn ? 'Building the Nation Together with KENCANA' : 'Membangun Negeri Bersama KENCANA',
-      image: '/assets/roofing-walling/atap/Group-48096489.png',
+      image: '/assets/img/prefoot.png',
       alt: isEn ? 'Building the Nation Together with KENCANA' : 'Membangun Negeri Bersama KENCANA'
     }
   })

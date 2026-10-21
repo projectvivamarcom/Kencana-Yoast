@@ -317,7 +317,7 @@ const resetCamera = () => {
     <!-- Main 2-Column Section: 3D Model Viewer or 2D Product Visual (Left) + Specifications & Swatches (Right) -->
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-10 items-center">
       <!-- LEFT COLUMN: Interactive 3D Model Viewer OR 2D Product Visual -->
-      <div class="relative w-full aspect-square sm:aspect-[4/3] lg:aspect-auto lg:h-[380px] rounded-2xl bg-gradient-to-b from-slate-50/50 to-white flex items-center justify-center overflow-hidden border border-slate-100 shadow-xs p-4">
+      <div class="relative w-full aspect-square sm:aspect-[4/3] lg:aspect-auto lg:h-[380px] flex items-center justify-center p-4">
         <model-viewer
           v-if="model3dUrl"
           ref="modelViewerRef"

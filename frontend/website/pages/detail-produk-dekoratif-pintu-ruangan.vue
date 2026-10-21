@@ -105,6 +105,7 @@ useHead({
       :banner-text="isEn ? 'Delivering a minimalist and stylish aesthetic for' : 'Memberikan tampilan yang minimalis dan stylish untuk'"
       :highlight-text="isEn ? 'all types of spaces.' : 'berbagai jenis ruangan.'"
       :show-button="false"
+      align="right"
     />
 
     <!-- 4. Sticky Red Navigation Pill Bar -->
