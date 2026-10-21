@@ -593,14 +593,14 @@ export const useCareerProfile = () => {
 
   // ── APPLICATIONS ─────────────────────────────────────────
 
-  const submitApplication = async (jobPostingId: number | null, jobTitle: string) => {
+  const submitApplication = async (jobPostingId: number | null, jobTitle: string, notes?: string) => {
     try {
       const res = await $fetch<{ status: string; message: string; data: JobApplication }>(
         `${apiBase}/api/v1/member/applications`,
         {
           method: 'POST',
           headers: authHeaders(),
-          body: { job_posting_id: jobPostingId, job_title: jobTitle },
+          body: { job_posting_id: jobPostingId, job_title: jobTitle, notes: notes || '' },
         }
       )
       return { success: true, message: res.message, data: res.data }

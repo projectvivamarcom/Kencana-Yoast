@@ -250,7 +250,7 @@ const onApply = async () => {
   isSubmitting.value = true
   try {
     const rawId = (job.value as any)?.raw_id || (typeof job.value?.id === 'number' ? job.value.id : null)
-    const res = await submitApplication(rawId, job.value?.title || 'Posisi Karir Kencana')
+    const res = await submitApplication(rawId, job.value?.title || 'Posisi Karir Kencana', userNotes.value)
     if (res.success) {
       submitSuccess.value = true
       hasApplied.value = true
