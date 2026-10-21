@@ -25,7 +25,7 @@ const { categoryCards } = usePendukungProducts()
     </div>
 
     <!-- Category Cards Grid (2 Columns on Mobile, 2-3 Columns on Tablet/Desktop) -->
-    <div class="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6 lg:gap-8">
+    <div data-reveal-group="fade-up" data-reveal-stagger="90" class="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6 lg:gap-8">
       <NuxtLink
         v-for="card in categoryCards"
         :key="card.id"

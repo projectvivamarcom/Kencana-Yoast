@@ -77,19 +77,19 @@ export const useKr12Product = () => {
       id: 'showcase-1',
       title: 'Cakupan Efektif Ekstra Lebar 930 mm',
       image: '/assets/roofing-walling/atap/kr12-card-tampungan-clean.png',
-      imageAlt: 'Atap KR-12 930 Kencana'
+      imageAlt: 'Atap KR12 930 Kencana'
     },
     {
       id: 'showcase-2',
       title: 'Sambungan Overlap Rapat & Kedap Air',
       image: '/assets/roofing-walling/atap/kr12-card-sambungan-clean.png',
-      imageAlt: 'Sambungan Overlap KR-12 930 Kencana'
+      imageAlt: 'Sambungan Overlap KR12 930 Kencana'
     },
     {
       id: 'showcase-3',
       title: 'Daya Alir Optimal Bebas Genangan',
       image: '/assets/roofing-walling/atap/kr12-card-dayaalir-clean.png',
-      imageAlt: 'Daya Alir KR-12 930 Kencana'
+      imageAlt: 'Daya Alir KR12 930 Kencana'
     }
   ]
 
@@ -143,7 +143,7 @@ export const useKr12Product = () => {
   // Modular types list
   const typesList: RoofingTypeItem[] = [
     {
-      name: 'KR 12930',
+      name: 'KR12 930',
       code: 'KR-12-930',
       lebarEfektif: '930 mm',
       tinggiGelombang: '25 mm',
@@ -189,7 +189,7 @@ export const useKr12Product = () => {
   ]
 
   const productData = {
-    title: 'KR 12930',
+    title: 'KR12 930',
     category: 'Roofing & Walling',
     parentCategory: 'Produk',
     parentCategoryUrl: '/produk',

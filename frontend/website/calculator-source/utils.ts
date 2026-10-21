@@ -112,12 +112,12 @@ export const ATAP_PROFILES = [
   { value: 'ECOTRIM', label: 'ECOTRIM (Lebar Efektif: 1060 mm)' },
   { value: 'ECONINE', label: 'ECONINE (Lebar Efektif: 765 mm)' },
   { value: 'ECOSPAN', label: 'ECOSPAN (Lebar Efektif: 1000 mm)' },
-  { value: 'KR3760', label: 'KR-3 (760)' },
+  { value: 'KR3760', label: 'KR3 760' },
   { value: 'KR3 800', label: 'KR-3 (800)' },
-  { value: 'KR5', label: 'KR-5 (750)' },
-  { value: 'KR9', label: 'KR-9 (680)' },
-  { value: 'KR10', label: 'KR-10 (760)' },
-  { value: 'KR12', label: 'KR-12 (930)' },
+  { value: 'KR5', label: 'KR5 750' },
+  { value: 'KR9', label: 'KR9 680' },
+  { value: 'KR10', label: 'KR10 760' },
+  { value: 'KR12', label: 'KR12 930' },
   { value: 'GELBUL', label: 'Gelombang Bulat (Lebar Efektif: 750 mm)' },
   { value: 'TRIMLOCK', label: 'TRIMLOCK (Lebar Efektif: 760 mm)' },
   { value: 'ECOSNAP', label: 'ECOSNAP (Lebar Efektif: 445 mm)' },
@@ -127,7 +127,7 @@ export const ATAP_PROFILES = [
 ];
 
 export function getAtapProfileLabel(value?: string): string {
-  if (!value) return 'KR-5 (750)';
+  if (!value) return 'KR5 750';
   const found = ATAP_PROFILES.find(
     (item) => item.value === value || item.label === value || item.value.toLowerCase() === value.toLowerCase()
   );

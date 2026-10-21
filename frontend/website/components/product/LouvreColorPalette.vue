@@ -26,7 +26,7 @@ const selectSwatch = (swatch: LouvreColorSwatch) => {
   <section id="Warna" class="w-full py-6 sm:py-8">
     <div class="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8">
       
-      <div class="flex flex-col md:flex-row items-center justify-between gap-6 py-4">
+      <div data-reveal="fade-up" class="flex flex-col md:flex-row items-center justify-between gap-6 py-4">
         
         <!-- Left: Heading & Disclaimer -->
         <div class="text-center md:text-left space-y-1">

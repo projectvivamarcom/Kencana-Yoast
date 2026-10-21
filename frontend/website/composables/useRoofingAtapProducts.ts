@@ -142,7 +142,7 @@ export const useRoofingAtapProducts = () => {
       },
       {
         id: 'kr3-760',
-        name: 'KR 3760',
+        name: 'KR3 760',
         category: 'bolt',
         categoryLabel: isEn ? 'Screw-Fix / Standard Rib' : 'Baut / Rib Standard',
         image: '/assets/roofing-walling/atap/kr3.png',
@@ -158,7 +158,7 @@ export const useRoofingAtapProducts = () => {
       },
       {
         id: 'kr5-750',
-        name: 'KR 5750',
+        name: 'KR5 750',
         category: 'bolt',
         categoryLabel: isEn ? 'Screw-Fix / Standard Rib' : 'Baut / Rib Standard',
         image: '/assets/roofing-walling/atap/kr5.png',
@@ -190,7 +190,7 @@ export const useRoofingAtapProducts = () => {
       },
       {
         id: 'kr9-680',
-        name: 'KR 9680',
+        name: 'KR9 680',
         category: 'bolt',
         categoryLabel: isEn ? 'Screw-Fix / Standard Rib' : 'Baut / Rib Standard',
         image: '/assets/roofing-walling/atap/kr9.png',
@@ -206,7 +206,7 @@ export const useRoofingAtapProducts = () => {
       },
       {
         id: 'kr10-760',
-        name: 'KR 10760',
+        name: 'KR10 760',
         category: 'bolt',
         categoryLabel: isEn ? 'Screw-Fix / Standard Rib' : 'Baut / Rib Standard',
         image: '/assets/roofing-walling/atap/kr10.png',
@@ -222,7 +222,7 @@ export const useRoofingAtapProducts = () => {
       },
       {
         id: 'kr12-930',
-        name: 'KR 12930',
+        name: 'KR12 930',
         category: 'bolt',
         categoryLabel: isEn ? 'Screw-Fix / Standard Rib' : 'Baut / Rib Standard',
         image: '/assets/roofing-walling/atap/kr12.png',

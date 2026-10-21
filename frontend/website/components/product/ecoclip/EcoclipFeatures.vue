@@ -15,7 +15,7 @@ defineProps<{
   <section id="Fitur&Keunggulan" class="w-full py-8 sm:py-12 scroll-mt-28">
     <div class="space-y-8 sm:space-y-12">
       <!-- Section Header: Centered Dark Bold Typography matching screenshot -->
-      <div class="text-center">
+      <div data-reveal="fade-up" class="text-center">
         <h2 class="text-xl sm:text-2xl lg:text-[26px] font-bold text-slate-800 tracking-tight">
           {{ locale === 'en' ? 'Features & Advantages' : 'Fitur & Keunggulan' }}
         </h2>
@@ -25,7 +25,7 @@ defineProps<{
       </div>
 
       <!-- Features Grid: 4 Columns on desktop with minimalist line icons directly on card -->
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-x-6 sm:gap-x-10 lg:gap-x-12 gap-y-8 sm:gap-y-12">
+      <div data-reveal-group="fade-up" data-reveal-stagger="70" class="grid grid-cols-2 md:grid-cols-4 gap-x-6 sm:gap-x-10 lg:gap-x-12 gap-y-8 sm:gap-y-12">
         <div
           v-for="(item, idx) in features"
           :key="item.id"

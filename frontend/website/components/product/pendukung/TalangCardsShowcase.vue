@@ -78,7 +78,7 @@ const emit = defineEmits<{
     <div class="relative z-20 max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8">
 
       <!-- 6 Cards Grid (Interactive to 3D Viewer) -->
-      <div class="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4 lg:gap-5">
+      <div data-reveal-group="fade-up" data-reveal-stagger="70" class="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4 lg:gap-5">
         <div
           v-for="card in talangCards"
           :key="card.id"

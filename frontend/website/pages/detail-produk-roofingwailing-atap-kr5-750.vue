@@ -154,11 +154,11 @@ useHead({
       />
     </section>
 
-    <!-- 7. Lightbox Modal: Gambar Teknis Spek KR 5750 Blueprint -->
+    <!-- 7. Lightbox Modal: Gambar Teknis Spek KR5 750 Blueprint -->
     <TechnicalDrawingModal
       :is-open="isTechnicalDrawingOpen"
       :image-url="productData.technicalDrawingImage"
-      title="Gambar Teknis Spek KR 5750 — KENCANA"
+      title="Gambar Teknis Spek KR5 750 — KENCANA"
       @close="closeTechnicalDrawing"
     />
   </div>

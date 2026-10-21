@@ -77,7 +77,7 @@ useHead({
         style="background: radial-gradient(ellipse at center, #FFFFFF 40%, #F0F0F0 100%);"
       >
         <!-- Section Header -->
-        <div class="text-center max-w-xl mx-auto mb-8 sm:mb-10 space-y-1">
+        <div data-reveal="fade-up" class="text-center max-w-xl mx-auto mb-8 sm:mb-10 space-y-1">
           <span class="text-[10px] sm:text-xs font-bold uppercase tracking-[0.15em] text-[#B3000B]">
             {{ isEn ? 'OFFICIAL TECHNICAL SPECIFICATIONS' : 'STANDAR TEKNIS RESMI' }}
           </span>
@@ -87,7 +87,7 @@ useHead({
         </div>
 
         <!-- Key Metrics 4-Column Bar: Figma Design (Clean, Borderless, Vertical Dividers) -->
-        <div class="mb-10 sm:mb-12 w-full">
+        <div data-reveal-group="fade-up" data-reveal-stagger="70" class="mb-10 sm:mb-12 w-full">
           <div class="grid grid-cols-2 md:grid-cols-4 gap-y-6 md:gap-y-0 items-center">
             <div
               v-for="(metric, idx) in keyMetrics"
@@ -119,7 +119,7 @@ useHead({
 
         <!-- Tabel Spesifikasi 3 Tipe Brosur Resmi (Side-by-Side 3-Column Matrix) -->
         <div class="pt-6 border-t border-slate-200/80">
-          <div class="text-center max-w-xl mx-auto mb-8 space-y-1">
+          <div data-reveal="fade-up" class="text-center max-w-xl mx-auto mb-8 space-y-1">
             <span class="text-[10px] sm:text-xs font-bold uppercase tracking-[0.15em] text-[#B3000B]">
               {{ isEn ? 'OFFICIAL SPECIFICATION MATRIX' : 'TABEL SPESIFIKASI 3 TIPE' }}
             </span>
@@ -128,7 +128,7 @@ useHead({
             </h3>
           </div>
 
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-5 lg:gap-6">
+          <div data-reveal-group="fade-up" data-reveal-stagger="90" class="grid grid-cols-1 md:grid-cols-3 gap-5 lg:gap-6">
             <div
               v-for="(v, idx) in variants"
               :key="v.id"

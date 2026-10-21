@@ -65,6 +65,8 @@ const scrollMobile = (direction: 'left' | 'right') => {
 
       <!-- Desktop Expanding Cards Accordion (Visible on lg and above) -->
       <div
+        data-reveal="fade-up"
+        data-reveal-delay="100"
         class="hidden lg:flex flex-row items-center justify-center gap-4 w-full min-h-[460px]"
         role="tablist"
         :aria-label="locale === 'en' ? 'KENCANA accessory application references' : 'Referensi aplikasi aksesoris KENCANA'"

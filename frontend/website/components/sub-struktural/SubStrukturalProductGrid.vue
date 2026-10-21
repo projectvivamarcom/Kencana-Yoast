@@ -13,6 +13,8 @@ defineProps<{
     <!-- Rangka Plafon Minimalist Card Layout (Matches Figma Design) -->
     <div
       v-if="categoryId === 'rangka-plafon'"
+      data-reveal-group="fade-up"
+      data-reveal-stagger="70"
       class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-4 gap-3 sm:gap-6 lg:gap-8"
     >
       <NuxtLink
@@ -48,6 +50,8 @@ defineProps<{
     <!-- Default Sub-Struktural Grid Layout for Other Categories -->
     <div
       v-else
+      data-reveal-group="fade-up"
+      data-reveal-stagger="70"
       class="grid gap-3 sm:gap-6 lg:gap-8"
       :class="[
         products.length === 2

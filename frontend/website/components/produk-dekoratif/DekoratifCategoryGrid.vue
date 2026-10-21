@@ -25,7 +25,7 @@ const { categoryCards } = useDekoratifProducts()
     </div>
 
     <!-- 4 Category Cards Grid (2 Columns on Mobile, 4 Columns on Desktop) -->
-    <div class="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6 lg:gap-8">
+    <div data-reveal-group="fade-up" data-reveal-stagger="70" class="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6 lg:gap-8">
       <NuxtLink
         v-for="card in categoryCards"
         :key="card.id"

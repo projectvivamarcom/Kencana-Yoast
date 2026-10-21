@@ -175,7 +175,7 @@ export const useNokAtapStandartProduct = () => {
       ]
     },
     {
-      name: 'Atap KR-5 Kencana',
+      name: 'Atap KR5 750 Kencana',
       subtitle: 'Atap 5 Gelombang Kokoh',
       image: '/assets/roofing-walling/atap/kr5.png',
       badge: 'Popular Choice',

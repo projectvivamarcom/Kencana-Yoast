@@ -1,4 +1,4 @@
-ï»¿<script setup lang="ts">
+<script setup lang="ts">
 import { ref, computed, onMounted, onUnmounted } from 'vue'
 import { useI18n } from '~/composables/useI18n'
 
@@ -42,7 +42,7 @@ onMounted(() => {
     revealObserver.observe(el)
   }
 
-  // FAQ accordion items stagger â€” 60ms per item
+  // FAQ accordion items stagger — 60ms per item
   if (faqListRef.value) {
     const children = Array.from(faqListRef.value.children) as HTMLElement[]
     children.forEach((child, idx) => {
@@ -142,7 +142,7 @@ const faqs = computed(() => {
         ? 'Does KENCANA provide roof truss calculation and engineering analysis services?'
         : 'Apakah KENCANA menyediakan perhitungan rangka atap?',
       a: isEn
-        ? 'Yes, KENCANA provides structural truss engineering calculation with dedicated software â€” MaxiCAD. MaxiCAD is a specialized structural analysis software created for KENCANA profiles to guarantee precise and robust roof construction.'
+        ? 'Yes, KENCANA provides structural truss engineering calculation with dedicated software — MaxiCAD. MaxiCAD is a specialized structural analysis software created for KENCANA profiles to guarantee precise and robust roof construction.'
         : 'Ya, KENCANA menyediakan perhitungan rangka atap dengan software khusus, - Maxicad. Maxicad adalah software analisa struktur kuda-kuda yang diciptakan untuk profil baja ringan KENCANA pada rangka atap. Maxicad, telah direkomendasikan untuk rancang bangun atap yang presisi dan kokoh.'
     },
     {

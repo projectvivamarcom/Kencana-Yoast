@@ -24,7 +24,7 @@ const scrollTo = (id: string) => {
   <section id="overview" class="w-full py-16 sm:py-24 bg-white border-b border-slate-200 scroll-mt-24">
     <div class="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8">
       <!-- Section Header: Editorial Corporate Styling -->
-      <div class="max-w-3xl mb-14 sm:mb-20">
+      <div data-reveal="fade-up" class="max-w-3xl mb-14 sm:mb-20">
         <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider text-red-600 bg-red-50 border border-red-100 mb-3">
           <span class="w-2 h-2 rounded-full bg-red-600"></span>
           {{ isEn ? 'Decorative Product Category' : 'Kategori Produk Dekoratif' }}
@@ -41,7 +41,7 @@ const scrollTo = (id: string) => {
       </div>
 
       <!-- 2 Major Category Cards with Editorial Layout -->
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10 mb-16">
+      <div data-reveal-group="fade-up" data-reveal-stagger="90" class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10 mb-16">
         <!-- Card 1: Pintu Ruangan -->
         <div class="group relative rounded-3xl bg-[#FBFBFC] border border-slate-200/90 p-8 sm:p-10 flex flex-col justify-between hover:shadow-xl hover:border-slate-300 transition-all duration-300 overflow-hidden">
           <div class="space-y-6">

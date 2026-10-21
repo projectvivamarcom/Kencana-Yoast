@@ -73,7 +73,7 @@ const scrollMobile = (direction: 'left' | 'right') => {
   <section class="w-full bg-[#F9F9F9] py-8 sm:py-12 lg:py-20">
     <div class="w-full max-w-[1240px] mx-auto px-4 sm:px-6">
       <!-- Section Header -->
-      <div class="mb-6 sm:mb-8 lg:mb-10 max-w-2xl">
+      <div data-reveal="fade-up" class="mb-6 sm:mb-8 lg:mb-10 max-w-2xl">
         <span class="inline-block text-[#E31E24] text-xs sm:text-sm font-bold tracking-[0.15em] uppercase mb-1.5 sm:mb-2">
           {{ locale === 'en' ? 'Technical Solutions' : 'Solusi Teknis' }}
         </span>
@@ -87,6 +87,8 @@ const scrollMobile = (direction: 'left' | 'right') => {
 
       <!-- Desktop Expanding Cards Accordion (Visible on lg and above) -->
       <div
+        data-reveal="fade-up"
+        data-reveal-delay="100"
         class="hidden lg:flex flex-row items-center justify-center gap-[16px] w-full min-h-[440px]"
         role="tablist"
         :aria-label="locale === 'en' ? 'Technical roofing and walling solutions' : 'Solusi teknis roofing dan walling'"

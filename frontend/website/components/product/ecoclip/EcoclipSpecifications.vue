@@ -279,12 +279,17 @@ const resetCamera = () => {
 <template>
   <section id="Spesifikasi" class="w-full py-2 sm:py-4 scroll-mt-28">
     <!-- Judul Section Spesifikasi (Figma) -->
-    <h2 class="text-center text-xl sm:text-2xl font-bold text-slate-800 mb-8 sm:mb-10 tracking-tight">
+    <h2 data-reveal="fade-up" class="text-center text-xl sm:text-2xl font-bold text-slate-800 mb-8 sm:mb-10 tracking-tight">
       {{ t('product_page.specs') || (locale === 'en' ? 'Specifications' : 'Spesifikasi') }}
     </h2>
 
     <!-- Key Metrics 4-Column Bar: Figma Design (Clean, Borderless, Vertical Dividers) -->
-    <div v-if="metrics && metrics.length > 0" class="mb-10 sm:mb-14 w-full">
+    <div
+      v-if="metrics && metrics.length > 0"
+      data-reveal-group="fade-up"
+      data-reveal-stagger="70"
+      class="mb-10 sm:mb-14 w-full"
+    >
       <div class="grid grid-cols-2 md:grid-cols-4 gap-y-6 md:gap-y-0 items-center">
         <div
           v-for="(metric, idx) in metrics"
@@ -317,7 +322,7 @@ const resetCamera = () => {
     <!-- Main 2-Column Section: 3D Model Viewer or 2D Product Visual (Left) + Specifications & Swatches (Right) -->
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-10 items-center">
       <!-- LEFT COLUMN: Interactive 3D Model Viewer OR 2D Product Visual -->
-      <div class="relative w-full aspect-square sm:aspect-[4/3] lg:aspect-auto lg:h-[380px] flex items-center justify-center p-4">
+      <div data-reveal="fade-right" class="relative w-full aspect-square sm:aspect-[4/3] lg:aspect-auto lg:h-[380px] flex items-center justify-center p-4">
         <model-viewer
           v-if="model3dUrl"
           ref="modelViewerRef"
@@ -376,7 +381,7 @@ const resetCamera = () => {
       </div>
 
       <!-- RIGHT COLUMN: Real Typography Specifications & Color Selector (Text Code) -->
-      <div class="flex flex-col justify-center space-y-4 sm:space-y-5">
+      <div data-reveal="fade-left" data-reveal-delay="100" class="flex flex-col justify-center space-y-4 sm:space-y-5">
         <!-- Parameter Specifications (Text Code) -->
         <div v-if="specDetails && specDetails.length" class="space-y-1.5 bg-slate-50/80 p-3.5 rounded-xl border border-slate-200/70">
           <div

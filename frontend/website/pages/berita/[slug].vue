@@ -227,7 +227,7 @@ const bestSellers = computed(() => [
   },
   { 
     code: 'KR', 
-    name: 'Atap KR 5 - 750 Spandek', 
+    name: 'Atap KR5 750 Spandek', 
     desc: locale.value === 'en' ? '5-Rib Industrial & Warehouse Profile' : 'Profil 5 Gelombang Industri & Gudang', 
     image: '/assets/roofing-walling/atap/kr5.png',
     isRed: false, 

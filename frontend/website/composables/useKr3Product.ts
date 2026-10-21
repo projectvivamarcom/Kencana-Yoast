@@ -82,19 +82,19 @@ export const useKr3Product = () => {
       id: 'showcase-1',
       title: 'Kapasitas Debit Limpasan Air Ekstra Besar',
       image: '/assets/roofing-walling/atap/kr3-card-tampungan-clean.png',
-      imageAlt: 'Atap KR-3 760 Kencana'
+      imageAlt: 'Atap KR3 760 Kencana'
     },
     {
       id: 'showcase-2',
       title: 'Sambungan Overlap Rapat & Anti-Bocor',
       image: '/assets/roofing-walling/atap/kr3-card-sambungan-clean.png',
-      imageAlt: 'Sistem Overlap KR-3 760 Kencana'
+      imageAlt: 'Sistem Overlap KR3 760 Kencana'
     },
     {
       id: 'showcase-3',
       title: 'Kekakuan Struktur & Momen Inersia Tinggi',
       image: '/assets/roofing-walling/atap/kr3-card-dayaalir-clean.png',
-      imageAlt: 'Kekakuan Struktur KR-3 760 Kencana'
+      imageAlt: 'Kekakuan Struktur KR3 760 Kencana'
     }
   ]
 
@@ -153,7 +153,7 @@ export const useKr3Product = () => {
   // Modular types list
   const typesList: RoofingTypeItem[] = [
     {
-      name: 'KR 3760',
+      name: 'KR3 760',
       code: 'KR-3-760',
       lebarEfektif: '760 mm',
       tinggiGelombang: '30 mm (Deep Rib)',
@@ -199,7 +199,7 @@ export const useKr3Product = () => {
   ]
 
   const productData = {
-    title: 'KR 3760',
+    title: 'KR3 760',
     category: 'Roofing & Walling',
     parentCategory: 'Produk',
     parentCategoryUrl: '/produk',

@@ -14,7 +14,7 @@ defineProps<{
 
 <template>
   <section class="w-full bg-[#F4F5F7] py-8 sm:py-12 lg:py-14 border-y border-slate-200/60">
-    <div class="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8">
+    <div data-reveal="fade-up" class="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8">
       <!-- 1. Desktop & Tablet Layout (>= md): Pixel-perfect unified layout matching original source with clean code text -->
       <div class="hidden md:block relative w-full max-w-[1140px] mx-auto select-none">
         <img

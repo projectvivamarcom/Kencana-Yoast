@@ -86,7 +86,7 @@ const showVariantDrawing = (v: PipaVariant) => {
     <section class="w-full bg-white pt-10 sm:pt-14 pb-12 sm:pb-16 overflow-hidden">
       <div class="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-8 sm:space-y-10">
         <!-- Render of Pipa Hollow Profile -->
-        <div class="w-full flex justify-center items-center mb-8 sm:mb-10">
+        <div data-reveal="fade-up" class="w-full flex justify-center items-center mb-8 sm:mb-10">
           <div class="w-full max-w-4xl h-[260px] sm:h-[320px] md:h-[360px] lg:h-[400px] flex items-center justify-center">
             <img
               :src="productData.horizontalProductImage"
@@ -98,7 +98,7 @@ const showVariantDrawing = (v: PipaVariant) => {
         </div>
 
         <!-- Centered Badge, Title & Description -->
-        <div class="max-w-3xl mx-auto space-y-3 px-2">
+        <div data-reveal="fade-up" data-reveal-delay="90" class="max-w-3xl mx-auto space-y-3 px-2">
           <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight">
             {{ productData.title }}
           </h2>
@@ -114,7 +114,7 @@ const showVariantDrawing = (v: PipaVariant) => {
     <section class="w-full bg-[#F6F7F9] py-10 sm:py-14 lg:py-16 overflow-hidden">
       <div class="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8">
         <!-- 6 Variant Cards Grid (Matching Image 1 & Image 3) -->
-        <div class="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-6 lg:gap-8">
+        <div data-reveal-group="fade-up" data-reveal-stagger="70" class="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-6 lg:gap-8">
           <div
             v-for="v in variants"
             :key="v.id"

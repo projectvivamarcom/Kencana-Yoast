@@ -50,12 +50,12 @@ const resetCamera = () => {
 <template>
   <section id="spesifikasi" class="w-full py-2 sm:py-4 scroll-mt-40">
     <!-- Judul Section Spesifikasi (Figma) -->
-    <h2 class="text-center text-xl sm:text-2xl font-bold text-slate-800 mb-8 sm:mb-10 tracking-tight">
+    <h2 data-reveal="fade-up" class="text-center text-xl sm:text-2xl font-bold text-slate-800 mb-8 sm:mb-10 tracking-tight">
       {{ t('product_page.specs') || (locale === 'en' ? 'Specifications' : 'Spesifikasi') }}
     </h2>
 
     <!-- KEY METRICS: Bar bersih tanpa box dengan pemisah vertikal (Figma) -->
-    <div class="mb-10 sm:mb-14 w-full">
+    <div data-reveal-group="fade-up" data-reveal-stagger="70" class="mb-10 sm:mb-14 w-full">
       <div class="grid grid-cols-2 lg:grid-cols-4 gap-y-6 lg:gap-y-0 items-center">
         <div
           v-for="(metric, idx) in metrics"
@@ -97,6 +97,7 @@ const resetCamera = () => {
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-10 items-stretch">
       <!-- KIRI: 3D Model Viewer -->
       <div
+        data-reveal="fade-right"
         class="relative w-full aspect-square sm:aspect-[4/3] lg:aspect-auto lg:h-[360px] flex items-center justify-center"
       >
         <model-viewer
@@ -146,7 +147,7 @@ const resetCamera = () => {
       </div>
 
       <!-- KANAN: Tabel spesifikasi & finishing -->
-      <div class="flex flex-col justify-center space-y-5 sm:space-y-6">
+      <div data-reveal="fade-left" data-reveal-delay="100" class="flex flex-col justify-center space-y-5 sm:space-y-6">
         <!-- Clean Typography Mode matching user reference -->
         <div v-if="cleanTypography" class="space-y-4 sm:space-y-5">
           <div

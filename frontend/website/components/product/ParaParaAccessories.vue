@@ -10,7 +10,7 @@ defineProps<{
   <section id="Aksesoris&Penunjang" class="w-full py-12 sm:py-16 scroll-mt-28 border-t border-slate-200/80">
     <div class="space-y-8 sm:space-y-10">
       <!-- Section Header -->
-      <div class="text-center max-w-xl mx-auto">
+      <div data-reveal="fade-up" class="text-center max-w-xl mx-auto">
         <h2 class="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
           Aksesori &amp; Penunjang
         </h2>
@@ -18,6 +18,8 @@ defineProps<{
 
       <!-- Accessories Grid (2 Columns on Mobile) -->
       <div
+        data-reveal-group="fade-up"
+        data-reveal-stagger="70"
         class="grid gap-3 sm:gap-6 lg:gap-8 items-start"
         :class="accessories.length === 2
           ? 'grid-cols-2 max-w-4xl mx-auto'

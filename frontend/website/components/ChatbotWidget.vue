@@ -122,7 +122,7 @@ const allPopularCategories = computed(() => {
           'What is the thickness of Kencana spandek roof?',
           'What is the difference between Kencana Reng and C-Channel?',
           'What is the difference between Reng and Ceiling Hollow?',
-          'What are the variants of Kencana corrugated roofing (KR-3, KR-5)?',
+          'What are the variants of Kencana corrugated roofing (KR3 760, KR5 750)?',
           'What are the dimensions and thickness of Kencana Floordeck Bondek?'
         ]
       },
@@ -153,7 +153,7 @@ const allPopularCategories = computed(() => {
         'Berapa tebal atap spandek Kencana?',
         'Apa perbedaan Reng Kencana dengan Kanal C?',
         'Apa bedanya Reng dengan Hollow plafon?',
-        'Apa saja varian atap gelombang Kencana (KR-3, KR-5)?',
+        'Apa saja varian atap gelombang Kencana (KR3 760, KR5 750)?',
         'Berapa ukuran dan ketebalan Floordeck Bondek Kencana?'
       ]
     },

@@ -55,7 +55,7 @@ const handleSelect = (modelId: string) => {
   <section id="Tipe" class="w-full py-12 sm:py-16 scroll-mt-28 border-t border-slate-200/80">
     <div class="space-y-8 sm:space-y-10">
       <!-- Section Header -->
-      <div class="text-center max-w-xl mx-auto space-y-2">
+      <div data-reveal="fade-up" class="text-center max-w-xl mx-auto space-y-2">
         <span class="text-[10px] sm:text-xs font-bold uppercase tracking-[0.15em] text-[#B3000B]">
           {{ isEn ? 'Official KENCANA Collection' : 'Koleksi Resmi KENCANA' }}
         </span>
@@ -86,7 +86,7 @@ const handleSelect = (modelId: string) => {
       </div>
 
       <!-- Models Grid: 3 columns desktop, 2 tablet, 2 mobile -->
-      <div class="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6 lg:gap-8 items-stretch">
+      <div data-reveal-group="fade-up" data-reveal-stagger="70" class="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6 lg:gap-8 items-stretch">
         <div
           v-for="model in filteredModels"
           :key="model.id"

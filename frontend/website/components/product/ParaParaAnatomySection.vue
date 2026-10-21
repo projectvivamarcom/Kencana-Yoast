@@ -6,7 +6,7 @@
   <section id="Anatomi" class="w-full bg-[#F4F4F4] py-8 sm:py-12 md:py-16">
     <div class="max-w-[1100px] mx-auto px-4 sm:px-6 lg:px-8">
       <!-- Grid matching official site Container f6bc21a & dad7ee8 -->
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
+      <div data-reveal-group="fade-up" data-reveal-stagger="90" class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
         <!-- 1. Left Card: Para-Para Profile Slat -->
         <div class="bg-white rounded-2xl p-6 sm:p-10 flex items-center justify-center min-h-[260px] sm:min-h-[380px] shadow-2xs hover:shadow-xs transition-shadow">
           <img

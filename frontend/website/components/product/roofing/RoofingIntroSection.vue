@@ -43,7 +43,7 @@ withDefaults(
     <!-- 1. Intro Section: Centered Product Visual & Proportional Typography -->
     <div class="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-10 pb-8 sm:pb-10 text-center">
       <!-- Centered Standing Product Visual (Proportional & Compact) -->
-      <div v-if="sideImage" class="w-full flex justify-center items-center mb-6 sm:mb-8">
+      <div v-if="sideImage" data-reveal="fade-up" class="w-full flex justify-center items-center mb-6 sm:mb-8">
         <div class="w-full max-w-xl h-[160px] sm:h-[200px] md:h-[230px] lg:h-[250px] flex items-center justify-center">
           <img
             :src="sideImage"
@@ -55,7 +55,7 @@ withDefaults(
       </div>
 
       <!-- Professional Company Profile Heading & Description -->
-      <div class="max-w-2xl mx-auto space-y-2.5 px-2">
+      <div data-reveal="fade-up" data-reveal-delay="90" class="max-w-2xl mx-auto space-y-2.5 px-2">
         <h2 class="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-900 tracking-tight leading-snug">
           {{ translateProductText(heading, locale) }}
         </h2>
@@ -69,6 +69,8 @@ withDefaults(
     <!-- 2. Interactive Feature Showcase Section: 2-Column Grid matching Ceiling & Louvre -->
     <div
       v-if="showcaseItems && showcaseItems.length >= 2"
+      data-reveal="fade-up"
+      data-reveal-delay="100"
       class="w-full border-y py-6 sm:py-8 lg:py-10 transition-colors duration-300"
       :class="showcaseBgClass || 'bg-[#F8F9FA] border-slate-200/70'"
     >
@@ -77,7 +79,7 @@ withDefaults(
         <!-- 2-Column Grid: Featured Card (Left: 7 cols) + 2 Stacked Cards (Right: 5 cols / 2 cols on mobile) -->
         <div v-if="showcaseItems.length >= 3" class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5 lg:gap-6 items-stretch">
           <!-- Featured Card: Left 7 cols -->
-          <div class="lg:col-span-7 bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-6 border border-slate-200/90 shadow-xs hover:shadow-md hover:border-slate-300 transition-all duration-300 flex flex-col justify-between group">
+          <div data-reveal="fade-up" class="lg:col-span-7 bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-6 border border-slate-200/90 shadow-xs hover:shadow-md hover:border-slate-300 transition-all duration-300 flex flex-col justify-between group">
             <div class="relative w-full flex-1 min-h-[140px] sm:min-h-[190px] lg:min-h-[230px] flex items-center justify-center overflow-hidden mb-2 sm:mb-3 bg-slate-50/50 rounded-xl sm:rounded-2xl p-2 sm:p-4">
               <img
                 :src="showcaseItems[0].image"
@@ -98,7 +100,7 @@ withDefaults(
           </div>
 
           <!-- Stacked Cards: Right 5 cols (2 Columns on Mobile, Stacked on Desktop) -->
-          <div class="lg:col-span-5 grid grid-cols-2 lg:flex lg:flex-col gap-3 sm:gap-4 lg:gap-5 justify-between">
+          <div data-reveal="fade-up" data-reveal-delay="120" class="lg:col-span-5 grid grid-cols-2 lg:flex lg:flex-col gap-3 sm:gap-4 lg:gap-5 justify-between">
             <!-- Card 2: Image Left, Title Right (when layout === 'image-left') -->
             <div
               v-if="showcaseItems[1].layout === 'image-left'"
@@ -162,7 +164,7 @@ withDefaults(
         </div>
 
         <!-- 2 Equal Cards Grid for 2 items -->
-        <div v-else-if="showcaseItems.length === 2" class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5 lg:gap-6 items-stretch">
+        <div v-else-if="showcaseItems.length === 2" data-reveal-group="fade-up" data-reveal-stagger="90" class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5 lg:gap-6 items-stretch">
           <div
             v-for="item in showcaseItems"
             :key="item.id || item.title"
@@ -190,6 +192,7 @@ withDefaults(
     <!-- Fallback Graphic if showcaseImage provided (matching live site raster banner like Ecoclip) -->
     <div
       v-else-if="showcaseImage"
+      data-reveal="fade-up"
       class="w-full bg-[#F8F9FA] border-y border-slate-200/70 py-8 sm:py-10 lg:py-12"
     >
       <div class="max-w-[1140px] w-full mx-auto px-4 sm:px-6 lg:px-8 flex justify-center items-center">

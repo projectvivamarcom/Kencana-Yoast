@@ -28,7 +28,7 @@ defineProps<{
     <!-- 1. Intro Section: Centered Product Visual & Proportional Typography -->
     <div class="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-10 pb-8 sm:pb-10 text-center">
       <!-- Centered Product Visual -->
-      <div v-if="sideImage" class="w-full flex justify-center items-center mb-6 sm:mb-8">
+      <div v-if="sideImage" data-reveal="fade-up" class="w-full flex justify-center items-center mb-6 sm:mb-8">
         <div class="w-full max-w-2xl h-[180px] sm:h-[220px] md:h-[250px] lg:h-[280px] flex items-center justify-center">
           <img
             :src="sideImage"
@@ -40,7 +40,7 @@ defineProps<{
       </div>
 
       <!-- Professional Company Profile Heading & Description -->
-      <div class="max-w-3xl mx-auto space-y-2.5 px-2">
+      <div data-reveal="fade-up" data-reveal-delay="90" class="max-w-3xl mx-auto space-y-2.5 px-2">
         <h2 class="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-900 tracking-tight leading-snug">
           {{ heading || (isEn ? 'Lightweight Steel Louver Ceiling Innovation for Modern Architecture Aesthetics' : 'Inovasi Plafon Kisi-Kisi Baja Ringan untuk Estetika Arsitektur Modern') }}
         </h2>
@@ -54,6 +54,8 @@ defineProps<{
     <!-- 2. Interactive Feature Showcase Section: 2-Column Grid matching Ceiling & Louvre -->
     <div
       v-if="showcaseItems && showcaseItems.length >= 3"
+      data-reveal="fade-up"
+      data-reveal-delay="100"
       class="w-full bg-[#F8F9FA] border-y border-slate-200/70 py-6 sm:py-10 lg:py-14"
     >
       <div class="max-w-[1140px] w-full mx-auto px-4 sm:px-6 lg:px-8">
@@ -61,7 +63,7 @@ defineProps<{
         <!-- 2-Column Grid: Featured Large Card (Left: 7 cols) + 2 Stacked Cards (Right: 5 cols / 2 cols on mobile) -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 sm:gap-6 lg:gap-8 items-stretch">
           <!-- Featured Card: Left 7 cols -->
-          <div class="lg:col-span-7 bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-6 lg:p-7 border border-slate-200/90 shadow-xs hover:shadow-md transition-all flex flex-col justify-between group">
+          <div data-reveal="fade-up" class="lg:col-span-7 bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-6 lg:p-7 border border-slate-200/90 shadow-xs hover:shadow-md transition-all flex flex-col justify-between group">
             <div class="relative w-full aspect-[16/9] max-h-[160px] sm:max-h-[220px] lg:max-h-[300px] flex items-center justify-center overflow-hidden mb-2 sm:mb-4 bg-transparent rounded-xl p-1 sm:p-2">
               <img
                 :src="showcaseItems[0].image"
@@ -78,7 +80,7 @@ defineProps<{
           </div>
 
           <!-- Stacked Cards: Right 5 cols (2 Columns on Mobile, Stacked on Desktop) -->
-          <div class="lg:col-span-5 grid grid-cols-2 lg:flex lg:flex-col gap-3 sm:gap-4 lg:gap-6 justify-between">
+          <div data-reveal="fade-up" data-reveal-delay="120" class="lg:col-span-5 grid grid-cols-2 lg:flex lg:flex-col gap-3 sm:gap-4 lg:gap-6 justify-between">
             <!-- Card 2 -->
             <div class="bg-white rounded-xl sm:rounded-2xl lg:rounded-3xl p-3 sm:p-5 lg:p-6 border border-slate-200/90 shadow-xs hover:shadow-md transition-all flex flex-col justify-between group flex-1">
               <div class="relative w-full h-[80px] sm:h-[110px] lg:h-[135px] flex items-center justify-center overflow-hidden mb-2 sm:mb-3 bg-transparent rounded-xl p-1 sm:p-2">

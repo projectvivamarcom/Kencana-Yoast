@@ -23,7 +23,7 @@ const { categoryCards } = useStrukturalProducts()
     </div>
 
     <!-- 6 Category Cards Grid (3 Columns on Desktop, 2 on Tablet & Mobile) -->
-    <div class="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6 lg:gap-8">
+    <div data-reveal-group="fade-up" data-reveal-stagger="70" class="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6 lg:gap-8">
       <NuxtLink
         v-for="card in categoryCards"
         :key="card.id"

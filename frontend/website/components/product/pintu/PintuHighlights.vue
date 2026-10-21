@@ -20,7 +20,7 @@ defineProps<{
   <section id="keunggulan" class="w-full py-16 sm:py-24 bg-[#FAFAFC] border-b border-slate-200 scroll-mt-24">
     <div class="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8">
       <!-- Section Header -->
-      <div class="max-w-3xl mb-12 sm:mb-16">
+      <div data-reveal="fade-up" class="max-w-3xl mb-12 sm:mb-16">
         <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider text-red-600 bg-red-50 border border-red-100 mb-3 shadow-2xs">
           <Award :size="14" />
           {{ isEn ? 'Engineering & Manufacturing Standards' : 'Standar Rekayasa & Manufaktur' }}
@@ -39,7 +39,7 @@ defineProps<{
       </div>
 
       <!-- 4 Corporate Highlight Cards (2 Columns) -->
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 mb-12">
+      <div data-reveal-group="fade-up" data-reveal-stagger="90" class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 mb-12">
         <div
           v-for="(item, idx) in highlights"
           :key="item.id"

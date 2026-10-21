@@ -211,12 +211,15 @@ export const FEATURE_TITLES_EN: ProductTextMap = {
   'ukuran sesuai permintaan': 'Custom Dimensions Upon Request',
   'daya tampung air lebih besar': 'Higher Rainwater Drainage Capacity',
   'thermal & acoustic shield': 'Thermal & Acoustic Shield',
-  'kr 10760': 'KR 10760',
+  'kr 10760': 'KR10 760',
+  'kr10 760': 'KR10 760',
   'cakupan efektif ekstra lebar 930 mm': 'Extra-Wide 930 mm Effective Coverage',
   'sambungan overlap rapat & kedap air': 'Tight Watertight Overlap Seam',
   'daya alir optimal bebas genangan': 'Optimal Water Flow Without Puddles',
-  'kr 12930': 'KR 12930',
-  'kr 9680': 'KR 9680',
+  'kr 12930': 'KR12 930',
+  'kr12 930': 'KR12 930',
+  'kr 9680': 'KR9 680',
+  'kr9 680': 'KR9 680',
   'arsitektur lengkung elegan & presisi': 'Elegant & Precision Curved Architecture',
   'lengkung flora': 'Lengkung Flora',
   'profil kunci tanpa baut luar': 'Boltless Concealed Interlocking Profile',
@@ -248,8 +251,10 @@ export const FEATURE_TITLES_EN: ProductTextMap = {
   'gelombang bulat': 'Round Wave (Sinusoidal)',
   'kapasitas debit limpasan air ekstra besar': 'Extra-Large Water Runoff Discharge Capacity',
   'kekakuan struktur & momen inersia tinggi': 'High Structural Rigidity & Moment of Inertia',
-  'kr 3760': 'KR 3760',
-  'kr 5750': 'KR 5750',
+  'kr 3760': 'KR3 760',
+  'kr3 760': 'KR3 760',
+  'kr 5750': 'KR5 750',
+  'kr5 750': 'KR5 750',
   'peredam panas & suara alami': 'Natural Heat & Acoustic Insulation',
   'sambungan anti-bocor & anti-karat': 'Leak-Proof & Rust-Proof Joint',
   'daya alir efisien & tahan kimia': 'Efficient Water Drainage & Chemical Resistance',
@@ -1154,16 +1159,16 @@ export const TECHNICAL_BANNERS_EN: ProductTextMap = {
   'alur pengaman anti bocor serta sistem pengunci overlapping.': 'Anti-leak security capillary groove with interlocking overlap seam.',
   'inovasi profil pada ecotrim pun membuat produk ini tidak mudah penyok.': 'Profile stiffener rib innovations protect Ecotrim from denting during handling.',
   'memiliki profil garis pada bagian tengah sehingga membuat profil atap ini lebih kuat.': 'Center stiffening rib lines significantly reinforce profile rigidity.',
-  'kr 5750 juga dilengkapi dengan alur pengaman yang fungsinya mencegah kebocoran.': 'KR5-750 is equipped with anti-leak capillary safety grooves to prevent water ingress.',
+  'kr 5750 juga dilengkapi dengan alur pengaman yang fungsinya mencegah kebocoran.': 'KR5 750 is equipped with anti-leak capillary safety grooves to prevent water ingress.',
   'memiliki berat yang ringan, talang air bahan aluminium memudahkan pemasangan': 'Lightweight aluminium gutter facilitates effortless and safe high-elevation installation',
   'u runner presisi tinggi sebagai bantalan atas dan bawah tiang metal stud, menjaga dinding sekat tetap tegak siku 90°, kokoh, dan lurus sempurna.': 'High-precision U-Runner acts as floor and ceiling perimeter track, ensuring partitions stay 90° plumb, sturdy, and true.',
   'didesain dengan lapisan anti karat untuk ketahanan maksimal, tidak mudah korosi meskipun dalam lingkungan lembap.': 'Engineered with anti-corrosion coating for maximum longevity, resilient against damp and humid environments.',
   'sebagai tulangan untuk beton atau yang sering dikenal dengan istilah': 'High-tensile welded wire mesh reinforcement for concrete structural floor slabs',
 
   'kr 5750 juga dilengkapi dengan alur pengaman yang fungsinya mencegah kebocoran pada pemakaian atap.':
-    'KR 5750 is equipped with a precision anti-capillary safety groove that effectively prevents water seepage and leakage in roof applications.',
+    'KR5 750 is equipped with a precision anti-capillary safety groove that effectively prevents water seepage and leakage in roof applications.',
   'kr 3760 memiliki daya alir air optimal yang cocok untuk bentang atap panjang bangunan komersial.':
-    'KR 3760 features optimal water discharge volume, engineered for wide-span commercial and warehouse roofs.',
+    'KR3 760 features optimal water discharge volume, engineered for wide-span commercial and warehouse roofs.',
   'trimlock memiliki keunggulan sistem tumpangan pengikat tersembunyi yang memastikan ketahanan maksimal terhadap kebocoran.':
     'Trimlock features a concealed fastener overlap system providing superior watertight reliability and modern architectural lines.',
   'ecoclip mengusung sistem klip tanpa melubangi atap untuk perlindungan bebas bocor 100% pada sudut kemiringan rendah.':
@@ -1375,11 +1380,11 @@ export const INTRO_DESCRIPTIONS_EN: ProductTextMap = {
   'ecosnap hadir sebagai atap snap-lock modern dengan sistem pengikatan tersembunyi yang mengunci kuat tanpa menggunakan sekrup luar. desain standing seam yang ramping dan minimalis memberikan sentuhan visual arsitektur kontemporer yang elegan, cocok untuk hunian premium, villa, dan bangunan komersial yang mengutamakan kerapian fasad dan atap bebas bocor.':
     'Ecosnap is a modern snap-lock standing seam roof with concealed fastening that locks securely without external piercing screws. Its sleek minimalist standing seam profile provides elegant contemporary aesthetics, ideal for premium residences, villas, and commercial buildings demanding clean facades and zero leaks.',
   'kr 10760 merupakan atap baja ringan berprofil 10 gelombang simetris yang dirancang khusus untuk bangunan industri dan komersial dengan bentangan lebar serta sudut kemiringan landai. dilengkapi alur pengaman anti kebocoran pada overlapping yang menjamin perlindungan optimal dari tampias hujan deras dan angin kencang.':
-    'KR 10760 is a 10-wave symmetrical lightweight steel roof profile specifically engineered for commercial and industrial structures with wide spans and gentle slopes. Equipped with capillary anti-leak grooves at overlaps ensuring maximum protection against driving rain and heavy winds.',
+    'KR10 760 is a 10-wave symmetrical lightweight steel roof profile specifically engineered for commercial and industrial structures with wide spans and gentle slopes. Equipped with capillary anti-leak grooves at overlaps ensuring maximum protection against driving rain and heavy winds.',
   'kr 12930 menghadirkan efisiensi pemasangan terbaik dengan lebar efektif ekstra lebar 930 mm dan 12 gelombang kokoh. mengurangi jumlah sambungan lateral lembaran atap pada bangunan bentang luas, mempercepat waktu pengerjaan proyek, dan menghemat total biaya konstruksi atap pabrik, gudang, dan ruko.':
-    'KR 12930 delivers peak assembly efficiency with an extra-wide 930 mm effective coverage and 12 sturdy waves. Minimizes lateral overlap joints across wide spans, accelerates construction speed, and reduces total framing costs for factories, warehouses, and commercial buildings.',
+    'KR12 930 delivers peak assembly efficiency with an extra-wide 930 mm effective coverage and 12 sturdy waves. Minimizes lateral overlap joints across wide spans, accelerates construction speed, and reduces total framing costs for factories, warehouses, and commercial buildings.',
   'kr 9680 hadir dengan profil 9 gelombang rapat yang memberikan kekuatan lentur tinggi dan distribusi aliran pembuangan air hujan yang sangat merata. dilengkapi alur pengaman samping yang rapat untuk memastikan atap bebas dari rembesan air dan tampias pada iklim tropis bercurah hujan tinggi.':
-    'KR 9680 features a dense 9-wave profile that provides high bending stiffness and exceptionally uniform rainwater runoff distribution. Equipped with snug side capillary grooves ensuring zero water seepage and wind splash in heavy tropical rains.',
+    'KR9 680 features a dense 9-wave profile that provides high bending stiffness and exceptionally uniform rainwater runoff distribution. Equipped with snug side capillary grooves ensuring zero water seepage and wind splash in heavy tropical rains.',
   'lengkung flora kencana adalah atap kanopi dekoratif dengan bentuk profil bermotif bunga yang elegan dan artistik. memberikan nilai estetika tinggi pada fasad bangunan kanopi teras, carport, dan walkway tanpa mengurangi kekuatan struktural dan perlindungan dari panas matahari serta hujan.':
     'KENCANA Lengkung Flora is a decorative canopy roof with an artistic floral profile motif. Imparts high architectural aesthetic value to terrace canopies, carports, and walkways while ensuring dependable structural strength and weather protection.',
   'trimlock 760 hadir sebagai solusi atap baja ringan modern dengan sistem penguncian tersembunyi (concealed fixing) tanpa pelubangan sekrup tembus pada lembaran. dilengkapi rusuk gelombang tinggi 30 mm dan lebar efektif 760 mm, trimlock memberikan kapasitas drainase air hujan optimal untuk bangunan bentang lebar.':

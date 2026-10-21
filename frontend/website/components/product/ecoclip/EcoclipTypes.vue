@@ -14,7 +14,7 @@ defineProps<{
   <section id="Tipe" class="w-full py-12 sm:py-16 scroll-mt-28 border-t border-slate-200/80">
     <div class="space-y-8 sm:space-y-10">
       <!-- Section Header -->
-      <div class="text-center max-w-xl mx-auto space-y-2">
+      <div data-reveal="fade-up" class="text-center max-w-xl mx-auto space-y-2">
         <span class="text-[10px] sm:text-xs font-bold uppercase tracking-[0.15em] text-[#B3000B]">
           {{ locale === 'en' ? 'Modular Variants' : 'Varian Modular' }}
         </span>
@@ -27,7 +27,7 @@ defineProps<{
       </div>
 
       <!-- Types Cards Grid (Pure HTML Code) -->
-      <div class="grid grid-cols-2 gap-3 sm:gap-6 lg:gap-8 max-w-4xl mx-auto items-stretch">
+      <div data-reveal-group="fade-up" data-reveal-stagger="70" class="grid grid-cols-2 gap-3 sm:gap-6 lg:gap-8 max-w-4xl mx-auto items-stretch">
         <div
           v-for="item in types"
           :key="item.code"

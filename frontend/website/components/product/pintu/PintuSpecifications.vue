@@ -60,12 +60,17 @@ defineExpose({
 <template>
   <section id="Spesifikasi" class="w-full py-2 sm:py-4 scroll-mt-28">
     <!-- Judul Section Spesifikasi (Figma) -->
-    <h2 class="text-center text-xl sm:text-2xl font-bold text-slate-800 mb-8 sm:mb-10 tracking-tight">
+    <h2 data-reveal="fade-up" class="text-center text-xl sm:text-2xl font-bold text-slate-800 mb-8 sm:mb-10 tracking-tight">
       {{ isEn ? 'Specifications' : 'Spesifikasi' }}
     </h2>
 
     <!-- Key Metrics 4-Column Bar: Figma Design (Clean, Borderless, Vertical Dividers) -->
-    <div v-if="metrics && metrics.length > 0" class="mb-10 sm:mb-14 w-full">
+    <div
+      v-if="metrics && metrics.length > 0"
+      data-reveal-group="fade-up"
+      data-reveal-stagger="70"
+      class="mb-10 sm:mb-14 w-full"
+    >
       <div class="grid grid-cols-2 md:grid-cols-4 gap-y-6 md:gap-y-0 items-center">
         <div
           v-for="(metric, idx) in metrics"
@@ -99,6 +104,7 @@ defineExpose({
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-10 items-center">
       <!-- LEFT COLUMN: Interactive Varian Pintu Showcase (Replacing 3D viewer) -->
       <div
+        data-reveal="fade-right"
         class="relative w-full rounded-2xl sm:rounded-3xl bg-white border border-slate-200/90 shadow-xs flex flex-col justify-between overflow-hidden min-h-[460px] lg:min-h-[480px]"
       >
         <!-- Center: High-Res Transparent Door Visual -->
@@ -152,7 +158,7 @@ defineExpose({
       </div>
 
       <!-- RIGHT COLUMN: Real Typography Specifications & Dynamic Color Selector -->
-      <div class="flex flex-col justify-center space-y-3.5 sm:space-y-4">
+      <div data-reveal="fade-left" data-reveal-delay="100" class="flex flex-col justify-center space-y-3.5 sm:space-y-4">
         <!-- 1. Material -->
         <div v-if="materialTitle">
           <div class="text-xs sm:text-sm font-normal text-slate-500 mb-0.5">

@@ -49,14 +49,14 @@ const thumbnailSrc = computed(
     <span id="Instalasi" class="sr-only"></span>
     <div class="space-y-8 sm:space-y-10">
       <!-- Section Title -->
-      <div class="text-center max-w-xl mx-auto">
+      <div data-reveal="fade-up" class="text-center max-w-xl mx-auto">
         <h2 class="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
           {{ title || (isEn ? `${productName || 'Ecoclip'} Installation Guide` : `Petunjuk Pemasangan ${productName || 'Ecoclip'}`) }}
         </h2>
       </div>
 
       <!-- Centered Video Layout -->
-      <div class="max-w-4xl mx-auto w-full">
+      <div data-reveal="fade-up" data-reveal-delay="100" class="max-w-4xl mx-auto w-full">
         <div
           ref="containerRef"
           class="relative w-full aspect-video rounded-2xl overflow-hidden shadow-md ring-1 ring-slate-200 bg-slate-900 group"

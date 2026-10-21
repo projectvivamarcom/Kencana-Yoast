@@ -29,7 +29,7 @@ withDefaults(
     <!-- 1. Intro Section: Centered Product Visual & Professional Company Profile Typography -->
     <div class="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8 pt-10 sm:pt-14 pb-12 sm:pb-16 text-center">
       <!-- Centered Standing / Horizontal Product Visual -->
-      <div v-if="standingImage" class="w-full flex justify-center items-center mb-8 sm:mb-10">
+      <div v-if="standingImage" data-reveal="fade-up" class="w-full flex justify-center items-center mb-8 sm:mb-10">
         <div class="w-full max-w-4xl h-[260px] sm:h-[320px] md:h-[360px] lg:h-[400px] flex items-center justify-center">
           <img
             :src="standingImage"
@@ -41,7 +41,7 @@ withDefaults(
       </div>
 
       <!-- Professional Company Profile Heading & Description -->
-      <div class="max-w-3xl mx-auto space-y-3 px-2">
+      <div data-reveal="fade-up" data-reveal-delay="90" class="max-w-3xl mx-auto space-y-3 px-2">
         <h2 class="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-900 tracking-tight leading-snug">
           {{ tagline }}
         </h2>
@@ -55,6 +55,8 @@ withDefaults(
     <!-- 2. Interactive Feature Showcase Section: 2-Column Grid matching Ceiling & Louvre -->
     <div
       v-if="cards && cards.length >= 2"
+      data-reveal="fade-up"
+      data-reveal-delay="100"
       class="w-full bg-[#F8F9FA] border-y border-slate-200/70 py-6 sm:py-10 lg:py-14"
     >
       <div class="max-w-[1140px] w-full mx-auto px-4 sm:px-6 lg:px-8">

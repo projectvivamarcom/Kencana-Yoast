@@ -31,7 +31,7 @@ const categories = computed(() => [
 
 <template>
   <section class="w-full max-w-[1360px] mx-auto px-4 sm:px-8 lg:px-16 pb-14 md:pb-20">
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-[75px] justify-center items-center">
+    <div data-reveal-group="fade-up" data-reveal-stagger="90" class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-[75px] justify-center items-center">
       <NuxtLink
         v-for="cat in categories"
         :key="cat.id"

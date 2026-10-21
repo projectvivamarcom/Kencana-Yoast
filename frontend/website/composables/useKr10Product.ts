@@ -47,7 +47,7 @@ export const useKr10Product = () => {
 
   // Parameter specifications (pure HTML table)
   const specDetails: RoofingSpecDetail[] = [
-    { label: 'Nama Produk', value: 'KR 10760' },
+    { label: 'Nama Produk', value: 'KR10 760' },
     { label: 'Lebar Efektif', value: '760 mm' },
     { label: 'Tinggi Gelombang', value: '20 mm' },
     { label: 'Ketebalan', value: '0.25 - 0.50 mm' },
@@ -60,19 +60,19 @@ export const useKr10Product = () => {
       id: 'showcase-1',
       title: 'Ideal untuk Bangunan Bentang Lebar & Landai',
       image: '/assets/roofing-walling/atap/kr10-card-tampungan-clean.png',
-      imageAlt: 'Atap 10 Gelombang KR-10 760 Kencana'
+      imageAlt: 'Atap 10 Gelombang KR10 760 Kencana'
     },
     {
       id: 'showcase-2',
       title: 'Proteksi Anti Bocor Sambungan Samping',
       image: '/assets/roofing-walling/atap/kr10-card-sambungan-clean.png',
-      imageAlt: 'Sambungan Overlapping KR-10 760 Kencana'
+      imageAlt: 'Sambungan Overlapping KR10 760 Kencana'
     },
     {
       id: 'showcase-3',
       title: 'Solusi Serbaguna Atap & Dinding Cladding',
       image: '/assets/roofing-walling/atap/kr10-card-dayaalir-clean.png',
-      imageAlt: 'Aplikasi Dinding & Atap KR-10 760 Kencana'
+      imageAlt: 'Aplikasi Dinding & Atap KR10 760 Kencana'
     }
   ]
 
@@ -126,7 +126,7 @@ export const useKr10Product = () => {
   // Modular types list
   const typesList: RoofingTypeItem[] = [
     {
-      name: 'KR 10760',
+      name: 'KR10 760',
       code: 'KR-10-760',
       lebarEfektif: '760 mm',
       tinggiGelombang: '20 mm',
@@ -172,7 +172,7 @@ export const useKr10Product = () => {
   ]
 
   const productData = {
-    title: 'KR 10760',
+    title: 'KR10 760',
     category: 'Roofing & Walling',
     parentCategory: 'Produk',
     parentCategoryUrl: '/produk',

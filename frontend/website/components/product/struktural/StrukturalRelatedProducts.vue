@@ -176,7 +176,7 @@ const otherProducts = computed(() => {
   <section id="ProdukTerkait" class="py-12 sm:py-16 bg-white border-t border-slate-200 scroll-mt-28">
     <div class="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8">
       <!-- Section Header -->
-      <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 sm:mb-10 gap-4">
+      <div data-reveal="fade-up" class="flex flex-col md:flex-row md:items-end justify-between mb-8 sm:mb-10 gap-4">
         <div>
           <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-50 border border-red-200 text-[#E31E24] text-xs font-bold uppercase tracking-wider mb-2.5">
             <img src="/assets/img/icon/overlay (1) 1.png" class="w-3.5 h-3.5 object-contain" alt="" />
@@ -200,7 +200,7 @@ const otherProducts = computed(() => {
       </div>
 
       <!-- Related Products Grid -->
-      <div class="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6">
+      <div data-reveal-group="fade-up" data-reveal-stagger="70" class="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6">
         <NuxtLink
           v-for="item in otherProducts"
           :key="item.id"

@@ -689,8 +689,8 @@ export const useRoofingAtapDetailProducts = () => {
     kr3: {
       id: 'kr3',
       slug: 'detail-produk-roofingwailing-atap-kr3-760',
-      title: 'KR 3760',
-      codeName: 'KR 3760',
+      title: 'KR3 760',
+      codeName: 'KR3 760',
       categoryBadge: '3 HEAVY RIBS / DEEP TROUGH',
       tagline: 'Tinggi Gelombang 30 mm dengan Kapasitas Debit Air Sangat Besar & Rusuk Penguat Tengah',
       description:
@@ -709,7 +709,7 @@ export const useRoofingAtapDetailProducts = () => {
       bahanMaterial: 'Zinium (55% Al, 43.5% Zn, 1.5% Si)',
       panjangStandar: 'Sesuai Pesanan (Cut-to-Length)',
       spesifikasi: [
-        { label: 'Nama Produk', value: 'KR 3760 KENCANA' },
+        { label: 'Nama Produk', value: 'KR3 760 KENCANA' },
         { label: 'Bahan Material', value: 'Baja Lapis Seng Aluminium Zinium SNI 4096:2007' },
         { label: 'Tinggi Rusuk Gelombang', value: '30 mm (Ekstra Tinggi / Deep Rib)' },
         { label: 'Lebar Efektif', value: '760 mm' },
@@ -748,7 +748,7 @@ export const useRoofingAtapDetailProducts = () => {
       colors: commonColors,
       typesList: [
         {
-          name: 'KR 3760',
+          name: 'KR3 760',
           code: 'KR-3-760',
           lebarEfektif: '760 mm',
           tinggiGelombang: '30 mm (Deep Rib)',
@@ -785,14 +785,14 @@ export const useRoofingAtapDetailProducts = () => {
     kr5: {
       id: 'kr5',
       slug: 'detail-produk-roofingwailing-atap-kr5-750',
-      title: 'KR 5750',
-      codeName: 'KR 5750',
+      title: 'KR5 750',
+      codeName: 'KR5 750',
       categoryBadge: '5 RIBS FLAGSHIP / PROYEK FAVORIT',
       tagline: 'Solusi Atap 5 Gelombang Terpopuler dengan Alur Pengaman Anti Bocor Teruji',
       description:
         'Dirancang sebagai solusi atap baja ringan tahan karat dengan profil lima gelombang yang memberikan tampilan rapi dan aliran air hujan yang lebih optimal. Cocok untuk berbagai kebutuhan hunian dan bangunan modern.',
       quoteHighlight:
-        'KR 5750 juga dilengkapi dengan alur pengaman yang fungsinya mencegah kebocoran.',
+        'KR5 750 juga dilengkapi dengan alur pengaman yang fungsinya mencegah kebocoran.',
       heroImage: '/assets/roofing-walling/atap/kr5.png',
       diagramImage: '/assets/roofing-walling/atap/Detail-Produk-KR5-750.png',
       infographicImage: '/assets/roofing-walling/atap/Group-48096691-1-scaled.png',
@@ -805,7 +805,7 @@ export const useRoofingAtapDetailProducts = () => {
       bahanMaterial: 'Zinium (55% Al, 43.5% Zn, 1.5% Si)',
       panjangStandar: 'Sesuai Pesanan (Cut-to-Length)',
       spesifikasi: [
-        { label: 'Nama Produk', value: 'KR 5750 KENCANA' },
+        { label: 'Nama Produk', value: 'KR5 750 KENCANA' },
         { label: 'Bahan Material', value: 'Baja Lapis Seng Aluminium Zinium SNI 4096:2007' },
         { label: 'Bentuk Profil', value: '5 Gelombang Trapesium Simetris dengan Alur Pengaman' },
         { label: 'Lebar Efektif', value: '750 mm' },
@@ -844,7 +844,7 @@ export const useRoofingAtapDetailProducts = () => {
       colors: commonColors,
       typesList: [
         {
-          name: 'KR 5750',
+          name: 'KR5 750',
           code: 'KR-5-750',
           lebarEfektif: '750 mm',
           tinggiGelombang: '25 mm',

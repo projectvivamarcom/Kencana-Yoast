@@ -17,7 +17,7 @@ const selectSwatch = (item: PintuColorSwatchItem) => {
 
 <template>
   <div class="mt-8 pt-6 border-t border-slate-200">
-    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-4">
+    <div data-reveal="fade-up" class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-4">
       <div>
         <h3 class="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
           Warna
@@ -35,7 +35,7 @@ const selectSwatch = (item: PintuColorSwatchItem) => {
     </div>
 
     <!-- Swatch Button Badges & Preview Popover -->
-    <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6 mt-4">
+    <div data-reveal-group="fade-up" data-reveal-stagger="60" class="grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6 mt-4">
       <div
         v-for="swatch in swatches"
         :key="swatch.id"

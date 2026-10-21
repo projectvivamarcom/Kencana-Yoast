@@ -16,7 +16,7 @@ const emit = defineEmits<{
   <section id="Tipe" class="w-full py-12 md:py-16 scroll-mt-24 border-t border-slate-100">
     <div class="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8">
       <!-- Section Header -->
-      <div class="flex items-center gap-3 mb-6">
+      <div data-reveal="fade-up" class="flex items-center gap-3 mb-6">
         <span class="w-2.5 h-8 rounded-full bg-[#E31E24]" />
         <div>
           <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
@@ -29,7 +29,7 @@ const emit = defineEmits<{
       </div>
 
       <!-- 1. Official Elementor Type Infographic Banner (100% Matching Live Site) -->
-      <div class="w-full rounded-2xl overflow-hidden shadow-sm border border-slate-200 bg-white mb-10 transition-shadow hover:shadow-md">
+      <div data-reveal="fade-up" data-reveal-delay="90" class="w-full rounded-2xl overflow-hidden shadow-sm border border-slate-200 bg-white mb-10 transition-shadow hover:shadow-md">
         <img
           :src="typesBanner"
           :alt="`Varian Tipe ${categoryName}`"
@@ -39,7 +39,7 @@ const emit = defineEmits<{
       </div>
 
       <!-- 2. High-Res Interactive Model Grid -->
-      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 sm:gap-6">
+      <div data-reveal-group="fade-up" data-reveal-stagger="70" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 sm:gap-6">
         <div
           v-for="model in models"
           :key="model.id"

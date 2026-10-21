@@ -171,14 +171,14 @@ const resetCamera = () => {
   <section id="Tipe" class="w-full pt-10 sm:pt-14 pb-2 sm:pb-4 scroll-mt-28 border-t border-slate-200/70">
     <div class="space-y-8 sm:space-y-10">
       <!-- Section Title matching Screenshot 4 -->
-      <div class="text-center">
+      <div data-reveal="fade-up" class="text-center">
         <h2 class="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
           {{ isEn ? 'Ceiling Hanger Specifications' : 'Spesifikasi Hanger Plafon' }}
         </h2>
       </div>
 
       <!-- Top 3 Metrics: Tipe, Panjang, Ketebalan -->
-      <div class="max-w-2xl mx-auto grid grid-cols-3 divide-x divide-slate-300 text-center py-2">
+      <div data-reveal-group="fade-up" data-reveal-stagger="70" class="max-w-2xl mx-auto grid grid-cols-3 divide-x divide-slate-300 text-center py-2">
         <div class="px-3">
           <span class="text-[11px] sm:text-xs font-semibold text-slate-500 block mb-1">
             {{ isEn ? 'Type' : 'Tipe' }}
@@ -206,7 +206,7 @@ const resetCamera = () => {
       </div>
 
       <!-- Main Specifications Body: 3D Model Center + Technical Info Right -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center pt-4">
+      <div data-reveal="fade-up" data-reveal-delay="120" class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center pt-4">
         <!-- Center/Left Column: 3D Model Viewer of Hanger-Plafon.glb (Screenshot 4) -->
         <div class="lg:col-span-7 relative w-full h-[320px] sm:h-[380px] flex items-center justify-center">
           <model-viewer

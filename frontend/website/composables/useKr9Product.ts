@@ -47,7 +47,7 @@ export const useKr9Product = () => {
 
   // Parameter specifications (pure HTML table)
   const specDetails: RoofingSpecDetail[] = [
-    { label: 'Nama Produk', value: 'KR 9680' },
+    { label: 'Nama Produk', value: 'KR9 680' },
     { label: 'Lebar Efektif', value: '680 mm' },
     { label: 'Tinggi Gelombang', value: '25 mm' },
     { label: 'Ketebalan', value: '0.25 - 0.50 mm' },
@@ -60,19 +60,19 @@ export const useKr9Product = () => {
       id: 'showcase-1',
       title: 'Ideal untuk Bangunan Bentang Lebar & Landai',
       image: '/assets/roofing-walling/atap/kr9-card-tampungan-clean.png',
-      imageAlt: 'Atap KR-9 680 Kencana'
+      imageAlt: 'Atap KR9 680 Kencana'
     },
     {
       id: 'showcase-2',
       title: 'Proteksi Anti Bocor Sambungan Samping',
       image: '/assets/roofing-walling/atap/kr9-card-sambungan-clean.png',
-      imageAlt: 'Sambungan Overlapping KR-9 680 Kencana'
+      imageAlt: 'Sambungan Overlapping KR9 680 Kencana'
     },
     {
       id: 'showcase-3',
       title: 'Solusi Serbaguna Atap & Dinding Cladding',
       image: '/assets/roofing-walling/atap/kr9-card-dayaalir-clean.png',
-      imageAlt: 'Aplikasi KR-9 680 Kencana'
+      imageAlt: 'Aplikasi KR9 680 Kencana'
     }
   ]
 
@@ -123,10 +123,10 @@ export const useKr9Product = () => {
     }
   ]
 
-  // Modular types list (KR 9680, KR 10760, KR 12930)
+  // Modular types list (KR9 680, KR10 760, KR12 930)
   const typesList: RoofingTypeItem[] = [
     {
-      name: 'KR 9680',
+      name: 'KR9 680',
       code: 'KR-9-680',
       lebarEfektif: '680 mm',
       tinggiGelombang: '25 mm',
@@ -134,7 +134,7 @@ export const useKr9Product = () => {
         'Atap hunian perumahan, ruko, garasi carport, shelter fasilitas umum, dan kanopi minimalis modern.'
     },
     {
-      name: 'KR 10760',
+      name: 'KR10 760',
       code: 'KR-10-760',
       lebarEfektif: '760 mm',
       tinggiGelombang: '20 mm',
@@ -142,7 +142,7 @@ export const useKr9Product = () => {
         'Bangunan bentangan lebar, gudang komersial, pabrik, dan perumahan sudut landai.'
     },
     {
-      name: 'KR 12930',
+      name: 'KR12 930',
       code: 'KR-12-930',
       lebarEfektif: '930 mm',
       tinggiGelombang: '15 mm',
@@ -188,7 +188,7 @@ export const useKr9Product = () => {
   ]
 
   const productData = {
-    title: 'KR 9680',
+    title: 'KR9 680',
     category: 'Roofing & Walling',
     parentCategory: 'Produk',
     parentCategoryUrl: '/produk',

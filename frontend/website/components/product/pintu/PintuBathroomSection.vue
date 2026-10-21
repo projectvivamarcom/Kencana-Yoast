@@ -29,7 +29,7 @@ const emit = defineEmits<{
   <section id="pintu-kamar-mandi" class="w-full py-16 sm:py-24 bg-white border-b border-slate-200 scroll-mt-24">
     <div class="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8">
       <!-- Section Header -->
-      <div class="max-w-3xl mb-12 sm:mb-16">
+      <div data-reveal="fade-up" class="max-w-3xl mb-12 sm:mb-16">
         <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider text-red-600 bg-red-50 border border-red-100 mb-3 shadow-2xs">
           <Bath :size="14" />
           {{ isEn ? 'Official Bathroom Door Catalog' : 'Katalog Resmi Pintu Kamar Mandi' }}
@@ -58,7 +58,7 @@ const emit = defineEmits<{
           </span>
         </div>
 
-        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 sm:gap-3">
+        <div data-reveal-group="fade-up" data-reveal-stagger="70" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 sm:gap-3">
           <button
             v-for="item in models"
             :key="item.id"
@@ -97,7 +97,7 @@ const emit = defineEmits<{
       </div>
 
       <!-- Studio Showcase Stage: 2-Column Editorial Grid -->
-      <div class="rounded-3xl bg-[#F8F9FA] border border-slate-200/90 shadow-xs p-6 sm:p-10 lg:p-12">
+      <div data-reveal="fade-up" data-reveal-delay="100" class="rounded-3xl bg-[#F8F9FA] border border-slate-200/90 shadow-xs p-6 sm:p-10 lg:p-12">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center">
           <!-- Left Column: Large Door Display with Swing Direction (5 cols) -->
           <div class="lg:col-span-5 flex flex-col items-center">

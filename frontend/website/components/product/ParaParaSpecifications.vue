@@ -208,12 +208,17 @@ onMounted(() => {
 <template>
   <section id="Spesifikasi" class="w-full py-2 sm:py-4 scroll-mt-28">
     <!-- Judul Section Spesifikasi (Figma) -->
-    <h2 class="text-center text-xl sm:text-2xl font-bold text-slate-800 mb-8 sm:mb-10 tracking-tight">
+    <h2 data-reveal="fade-up" class="text-center text-xl sm:text-2xl font-bold text-slate-800 mb-8 sm:mb-10 tracking-tight">
       {{ isEn ? 'Specifications' : 'Spesifikasi' }}
     </h2>
 
     <!-- Key Metrics 4-Column Bar: Figma Design (Clean, Borderless, Vertical Dividers) -->
-    <div class="mb-10 sm:mb-14 w-full">
+    <div
+      v-if="metrics && metrics.length > 0"
+      data-reveal-group="fade-up"
+      data-reveal-stagger="70"
+      class="mb-10 sm:mb-14 w-full"
+    >
       <div class="grid grid-cols-2 md:grid-cols-4 gap-y-6 md:gap-y-0 items-center">
         <div
           v-for="(metric, idx) in metrics"
@@ -246,7 +251,7 @@ onMounted(() => {
     <!-- Main 2-Column Section: 3D Model Viewer (Left) + Specifications & Swatches (Right) -->
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-10 items-center">
       <!-- LEFT COLUMN: Interactive 3D Model / Photo Viewer -->
-      <div class="relative w-full aspect-square sm:aspect-[4/3] lg:aspect-auto lg:h-[360px] flex items-center justify-center group">
+      <div data-reveal="fade-right" class="relative w-full aspect-square sm:aspect-[4/3] lg:aspect-auto lg:h-[360px] flex items-center justify-center group">
         <!-- View Mode Segmented Switcher (Top Left) -->
         <div class="absolute top-3 left-3 z-20 flex items-center bg-white/95 backdrop-blur-xs border border-slate-200/90 rounded-lg p-0.5 shadow-2xs">
           <button
@@ -376,7 +381,7 @@ onMounted(() => {
       </div>
 
       <!-- RIGHT COLUMN: Real Typography Specifications & Color Selector -->
-      <div class="flex flex-col justify-center space-y-5 sm:space-y-6">
+      <div data-reveal="fade-left" data-reveal-delay="100" class="flex flex-col justify-center space-y-5 sm:space-y-6">
         <!-- Parameter Specifications (Clean Typography) -->
         <div v-if="materialSpecs && materialSpecs.length" class="space-y-3.5 sm:space-y-4">
           <div
@@ -465,7 +470,7 @@ onMounted(() => {
     </div>
 
     <!-- Technical Specifications Display (2 Cards: Profile & Hanger) in Real HTML Text -->
-    <div class="mt-8 sm:mt-10 grid grid-cols-1 md:grid-cols-2 gap-6">
+    <div data-reveal-group="fade-up" data-reveal-stagger="90" class="mt-8 sm:mt-10 grid grid-cols-1 md:grid-cols-2 gap-6">
       <!-- Profile Specs Card in Real HTML Text -->
       <div
         class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/90 shadow-2xs flex flex-col justify-between group hover:border-red-200 hover:shadow-sm transition-all"

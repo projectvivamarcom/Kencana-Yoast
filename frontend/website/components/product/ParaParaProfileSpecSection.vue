@@ -188,7 +188,7 @@ onMounted(() => {
     <section id="Spesifikasi" class="w-full py-8 sm:py-12 scroll-mt-28">
       <div class="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
         <!-- Section Header matching live site -->
-        <div class="text-center">
+        <div data-reveal="fade-up" class="text-center">
           <h2 class="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
             Spesifikasi Para - Para
           </h2>
@@ -196,6 +196,8 @@ onMounted(() => {
 
         <!-- Technical Specification Banner Drawing (para-para-spek.png) -->
         <div
+          data-reveal="fade-up"
+          data-reveal-delay="90"
           class="w-full max-w-4xl mx-auto cursor-pointer hover:opacity-95 transition-opacity"
           @click="$emit('open-technical-drawing')"
         >
@@ -208,7 +210,7 @@ onMounted(() => {
         </div>
 
         <!-- Main 2-Column Showcase: 3D Model #1 (Left) + Standing Sample & Colors (Right) -->
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center pt-4">
+        <div data-reveal="fade-up" data-reveal-delay="140" class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center pt-4">
           <!-- 3D Model #1: Para-para-30x54-1.glb -->
           <div class="lg:col-span-7 relative w-full h-[320px] sm:h-[380px] flex items-center justify-center">
             <model-viewer

@@ -77,19 +77,19 @@ export const useKr5Product = () => {
       id: 'showcase-1',
       title: 'Tampungan Area Atap Lebih Luas & Kokoh',
       image: '/assets/roofing-walling/atap/kr5-card-tampungan-clean.png',
-      imageAlt: 'Atap KR-5 750 Kencana'
+      imageAlt: 'Atap KR5 750 Kencana'
     },
     {
       id: 'showcase-2',
       title: 'Sambungan Rapat Anti-Bocor',
       image: '/assets/roofing-walling/atap/kr5-card-sambungan-clean.png',
-      imageAlt: 'Sambungan Rapat KR-5 750 Kencana'
+      imageAlt: 'Sambungan Rapat KR5 750 Kencana'
     },
     {
       id: 'showcase-3',
       title: 'Daya Alir Optimal Tanpa Genangan',
       image: '/assets/roofing-walling/atap/kr5-card-dayaalir-clean.png',
-      imageAlt: 'Daya Alir Optimal KR-5 750 Kencana'
+      imageAlt: 'Daya Alir Optimal KR5 750 Kencana'
     }
   ]
 
@@ -148,7 +148,7 @@ export const useKr5Product = () => {
   // Modular types list
   const typesList: RoofingTypeItem[] = [
     {
-      name: 'KR 5750',
+      name: 'KR5 750',
       code: 'KR-5-750',
       lebarEfektif: '750 mm',
       tinggiGelombang: '25 mm',
@@ -194,7 +194,7 @@ export const useKr5Product = () => {
   ]
 
   const productData = {
-    title: 'KR 5750',
+    title: 'KR5 750',
     category: 'Roofing & Walling',
     parentCategory: 'Produk',
     parentCategoryUrl: '/produk',
@@ -208,7 +208,7 @@ export const useKr5Product = () => {
     sideImage: '/assets/roofing-walling/atap/kr5.png',
     technicalBannerBg: '/assets/roofing-walling/atap/kr5-750-banner.webp',
     technicalBannerText:
-      'KR 5750 juga dilengkapi dengan alur pengaman yang fungsinya mencegah kebocoran pada pemakaian atap.',
+      'KR5 750 juga dilengkapi dengan alur pengaman yang fungsinya mencegah kebocoran pada pemakaian atap.',
     technicalDrawingImage: '/assets/roofing-walling/atap/Detail-Produk-KR5-750.png',
     model3dUrl: '/assets/roofing-walling/atap/KR5.glb',
     installationVideoUrl: 'https://www.youtube-nocookie.com/embed/N5GcDnf1gok'

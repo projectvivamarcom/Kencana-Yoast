@@ -93,7 +93,7 @@ const getWhatsAppUrl = (model: PintuModelItem) => {
 
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
       <!-- Section Header -->
-      <div class="text-center max-w-3xl mx-auto mb-12">
+      <div data-reveal="fade-up" class="text-center max-w-3xl mx-auto mb-12">
         <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-red-50 border border-red-200/80 mb-4">
           <span class="w-2 h-2 rounded-full bg-red-600 animate-ping"></span>
           <span class="text-[11px] font-bold tracking-widest uppercase text-red-600">
@@ -154,7 +154,7 @@ const getWhatsAppUrl = (model: PintuModelItem) => {
       </div>
 
       <!-- Main Showcase Container: Two Column Architectural Layout -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <div data-reveal="fade-up" data-reveal-delay="100" class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         <!-- LEFT / MAIN: Room Viewport (Col 1 to 7) -->
         <div class="lg:col-span-7 flex flex-col items-center">
           <div

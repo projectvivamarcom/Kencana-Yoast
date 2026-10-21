@@ -21,7 +21,7 @@ const setActive = (swatch: ColorSwatchItem) => {
   <section class="w-full py-8 sm:py-12 border-t border-slate-200/80">
     <div class="space-y-6">
       <!-- Section Title -->
-      <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
+      <div data-reveal="fade-up" class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
         <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
           {{ locale === 'en' ? 'Color' : 'Warna' }}
         </h2>
@@ -31,7 +31,7 @@ const setActive = (swatch: ColorSwatchItem) => {
       </div>
 
       <!-- Color Swatches Grid (8 Variants) -->
-      <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3 sm:gap-4">
+      <div data-reveal-group="fade-up" data-reveal-stagger="50" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3 sm:gap-4">
         <button
           v-for="swatch in swatches"
           :key="swatch.id"
