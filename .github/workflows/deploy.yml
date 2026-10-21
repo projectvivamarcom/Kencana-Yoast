@@ -156,7 +156,7 @@ jobs:
             ${{ secrets.SSH_USERNAME }}@${{ secrets.SSH_HOST }}:/home/${{ secrets.SSH_USERNAME }}/releases/${{ env.TIMESTAMP }}/public/_nuxt/
 
           # Static assets ke public_html/_nuxt (aman, tidak butuh restart)
-          rsync -avz --delete \
+          rsync -avz \
             -e "ssh -o StrictHostKeyChecking=no -p ${{ secrets.SSH_PORT }}" \
             ./deploy/assets/ \
             ${{ secrets.SSH_USERNAME }}@${{ secrets.SSH_HOST }}:/home/${{ secrets.SSH_USERNAME }}/public_html/_nuxt/
