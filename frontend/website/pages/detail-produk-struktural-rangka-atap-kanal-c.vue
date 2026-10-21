@@ -66,7 +66,7 @@ useHead({
         : (productData.introDescription || '')
       )
     },
-    { property: 'og:image', content: '/assets/struktural/hero-kanal-c-konstruksi.webp' },
+    { property: 'og:image', content: '/assets/struktural/hero-reng-asimetris.webp' },
     { property: 'og:type', content: 'product' },
     { property: 'og:site_name', content: 'Kencana Ahlinya Baja Ringan' }
   ],
@@ -81,7 +81,7 @@ useHead({
 
 <template>
   <div class="min-h-screen bg-white text-slate-800 font-sans antialiased selection:bg-red-600 selection:text-white">
-    <!-- 1. Hero Banner with Real Construction Aerial Truss Photo & Glass Breadcrumb -->
+    <!-- 1. Hero Banner with Breadcrumbs & Centered Title -->
     <ProductHeroBanner
       :title="productData.title"
       :category="productData.category"

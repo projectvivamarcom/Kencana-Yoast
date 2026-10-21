@@ -164,10 +164,14 @@
     padding-right: env(safe-area-inset-right, 0px);
   }
 
-  /* Prevent images from breaking container width */
+  /* Prevent images from breaking container width & enhance rendering sharpness */
   img, video {
     max-width: 100%;
     height: auto;
+  }
+
+  img {
+    image-rendering: -webkit-optimize-contrast;
   }
 }
 
