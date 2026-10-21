@@ -36,7 +36,7 @@ const pageDesc = computed(() => {
 })
 
 const canonicalUrl = computed(() => {
-  return product.value?.canonicalUrl || `http://localhost:3000/detail-produk-${props.productId}`
+  return product.value?.canonicalUrl || `https://kencanaindonesia.co.id/detail-produk-${props.productId}`
 })
 
 useHead({

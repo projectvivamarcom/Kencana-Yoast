@@ -37,6 +37,16 @@ const authStore = useAuthStore()
 const showUserDropdown = ref(false)
 const showNewDropdown = ref(false)
 
+const publicWebsiteUrl = computed(() => {
+  if (typeof window !== 'undefined') {
+    if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') {
+      return 'http://localhost:3000'
+    }
+    return window.location.origin
+  }
+  return 'https://kencanaindonesia.co.id'
+})
+
 const roleBadgeClass = computed(() => {
   switch (authStore.role) {
     case 'super_admin': return 'bg-purple-50 dark:bg-purple-950/40 text-purple-700 dark:text-purple-300 border-purple-200 dark:border-purple-800/60'
@@ -148,7 +158,7 @@ function triggerQuickAction(action: 'article' | 'product' | 'career' | 'branch' 
 
         <!-- Visit Site Link -->
         <a 
-          href="http://localhost:3000" 
+          :href="publicWebsiteUrl" 
           target="_blank" 
           rel="noopener" 
           class="hidden sm:inline-flex items-center gap-1.5 text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 px-3 py-1.5 rounded-lg transition-colors"

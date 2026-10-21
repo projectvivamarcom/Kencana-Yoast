@@ -507,9 +507,12 @@ const previewIframeRef = ref<HTMLIFrameElement | null>(null)
 const isPreviewReady = ref(false)
 const previewBaseUrl = computed(() => {
   if (typeof window !== 'undefined') {
-    return `${window.location.protocol}//${window.location.hostname}:3000/produk/preview`
+    if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') {
+      return `${window.location.protocol}//${window.location.hostname}:3000/produk/preview`
+    }
+    return `${window.location.origin}/produk/preview`
   }
-  return 'http://localhost:3000/produk/preview'
+  return 'https://kencanaindonesia.co.id/produk/preview'
 })
 
 // Build the product data object to send to the iframe preview

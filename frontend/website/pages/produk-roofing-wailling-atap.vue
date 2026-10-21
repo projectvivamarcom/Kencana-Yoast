@@ -26,7 +26,7 @@ useSeoMeta({
   description: () => seoData.value.description,
   ogTitle: () => seoData.value.title,
   ogDescription: () => seoData.value.description,
-  ogUrl: 'http://localhost:3000/produk-roofing-wailling-atap',
+  ogUrl: 'https://kencanaindonesia.co.id/produk-roofing-wailling-atap',
   ogImage: () => seoData.value.ogImage,
   ogType: 'article',
   ogLocale: () => locale.value === 'en' ? 'en_US' : 'id_ID',
