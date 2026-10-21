@@ -276,14 +276,23 @@ const formattedContent = computed(() => {
   // 1. Bersihkan escaping slashes bawaan database/JSON (seperti \" atau \')
   raw = raw.replace(/\\"/g, '"').replace(/\\'/g, "'")
 
+  // Hapus atribut srcset bawaan WordPress agar browser tidak memuat ukuran thumbnail yang tidak ada
+  raw = raw.replace(/\ssrcset=["'][^"']*["']/gi, '')
+
+  // Normalisasi URL gambar wp-content/uploads langsung ke path statis /images/articles/ dengan cache-buster
+  raw = raw.replace(
+    /(<img[^>]+src=["'])(?:https?:\/\/[^/"']+)?\/wp-content\/uploads\/(?:[^/"']+\/)*([^/"'?]+)(?:\?[^"']*)?(["'])/gi,
+    '$1/images/articles/$2?v=2$3'
+  )
+
   // 2. Parse shortcode WordPress [caption ...]<img ... /> Caption Text[/caption]
   raw = raw.replace(/\[caption[^\]]*\]([\s\S]*?)\[\/caption\]/gi, (_match, inner) => {
     const imgMatch = inner.match(/(<a[^>]*>)?\s*(<img[^>]+>)\s*(<\/a>)?/i)
     if (imgMatch) {
       let fullImgHtml = imgMatch[0]
-      // Tambahkan onerror fallback agar jika gambar tidak tersedia, figure otomatis disembunyikan rapi
+      // Tambahkan onerror fallback cerdas: jika /images/articles gagal, coba /wp-content/uploads, jika tetap gagal sembunyikan figure
       if (!fullImgHtml.includes('onerror=')) {
-        fullImgHtml = fullImgHtml.replace(/<img\s+/i, '<img onerror="this.onerror=null; var f=this.closest(\'figure\'); if(f) f.style.display=\'none\'; else this.style.display=\'none\';" loading="lazy" ')
+        fullImgHtml = fullImgHtml.replace(/<img\s+/i, '<img onerror="if(!this.dataset.retry){this.dataset.retry=\'1\';var n=this.src.split(\'/\').pop().split(\'?\')[0];this.src=\'/wp-content/uploads/\'+n+\'?v=2\';}else{this.onerror=null;var f=this.closest(\'figure\');if(f)f.style.display=\'none\';else this.style.display=\'none\';}" loading="lazy" ')
       }
       const capText = inner.replace(imgMatch[0], '').trim()
       const capHtml = capText
@@ -294,17 +303,23 @@ const formattedContent = computed(() => {
     return inner
   })
 
-  // 3. Bersihkan shortcode WordPress lainnya yang mungkin tersisa
+  // 3. Tambahkan onerror fallback ke semua <img> di dalam artikel yang belum memiliki onerror
+  raw = raw.replace(/<img\s+(?!onerror)[^>]+>/gi, (imgTag) => {
+    if (imgTag.includes('onerror=')) return imgTag
+    return imgTag.replace(/<img\s+/i, '<img onerror="if(!this.dataset.retry){this.dataset.retry=\'1\';var n=this.src.split(\'/\').pop().split(\'?\')[0];this.src=\'/wp-content/uploads/\'+n+\'?v=2\';}else{this.onerror=null;this.style.display=\'none\';}" loading="lazy" ')
+  })
+
+  // 4. Bersihkan shortcode WordPress lainnya yang mungkin tersisa
   raw = raw.replace(/\[\/?(?:caption|gallery|audio|video)[^\]]*\]/gi, '')
 
-  // 4. Bersihkan tag script inline bawaan WordPress yang tidak dieksekusi agar tidak menyisakan ruang kosong
+  // 5. Bersihkan tag script inline bawaan WordPress yang tidak dieksekusi agar tidak menyisakan ruang kosong
   raw = raw.replace(/<p>\s*<script[^>]*instagram\.com\/embed\.js[^>]*><\/script>\s*<\/p>/gi, '')
   raw = raw.replace(/<script[^>]*instagram\.com\/embed\.js[^>]*><\/script>/gi, '')
 
-  // 5. Standarisasi penulisan KENCANA: tanpa simbol ® dan dibuat bold
+  // 6. Standarisasi penulisan KENCANA: tanpa simbol ® dan dibuat bold
   raw = raw.replace(/KENCANA®|Kencana®/gi, '<strong>KENCANA</strong>')
 
-  // 6. Sesuaikan link internal artikel lama ke slug resmi
+  // 7. Sesuaikan link internal artikel lama ke slug resmi
   raw = raw.replace(/\/articles\//g, '/berita/')
   raw = raw.replace(/\/branches\b/g, '/distributor-kencana')
   raw = raw.replace(/\/about\b/g, '/perusahaan')
@@ -312,11 +327,11 @@ const formattedContent = computed(() => {
   raw = raw.replace(/\/kalkulator-kencana\b/g, '/kalkulator-baja-ringan-kencana')
   raw = raw.replace(/\/products\b/g, '/produk')
 
-  // 7. Jika sudah berformat HTML dari WordPress (mengandung <p>, <div>, <h2>, dll)
+  // 8. Jika sudah berformat HTML dari WordPress (mengandung <p>, <div>, <h2>, dll)
   if (/<[a-z][\s\S]*>/i.test(raw)) {
     return raw
   }
-  // Jika teks polos biasa dengan newline ganda, bungkus menjadi <p>
+  // 9. Jika teks polos biasa dengan newline ganda, bungkus menjadi <p>
   return raw
     .split(/\n\n+/)
     .map(p => `<p>${p.replace(/\n/g, '<br>')}</p>`)

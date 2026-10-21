@@ -69,7 +69,11 @@ $mimes = [
 $mime = $mimes[$ext] ?? 'image/jpeg';
 
 header('Content-Type: ' . $mime);
-header('Cache-Control: public, max-age=2592000');
+// Cloudflare-bypass: gunakan cache singkat agar CF tidak cache lama
+// Setelah gambar stabil, bisa dinaikkan lagi
+header('Cache-Control: public, max-age=86400'); // 1 hari
+header('Surrogate-Control: max-age=86400');
+header('CDN-Cache-Control: max-age=86400');
 header('Content-Length: ' . filesize($found));
 readfile($found);
 exit;
