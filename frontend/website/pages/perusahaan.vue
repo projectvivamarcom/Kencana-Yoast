@@ -420,19 +420,19 @@ onMounted(() => {
   <!-- ========== SEJARAH SINGKAT ========== -->
 <section id="sejarah" class="pt-5 sm:pt-8 md:pt-10 pb-8 sm:pb-16 md:pb-20 bg-white text-[#1A1A1A]">
   <div class="max-w-[1200px] mx-auto px-4 sm:px-6 md:px-8 lg:px-8">
-    <div class="grid grid-cols-1 md:grid-cols-12 gap-5 md:gap-8 lg:gap-8 xl:gap-10 items-start lg:items-stretch">
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-5 md:gap-6 lg:gap-6 xl:gap-8 items-start">
 
       <!-- Title -->
-      <div data-reveal="fade-up" class="md:col-span-4 lg:col-span-3 order-1 md:order-1 self-start">
+      <div data-reveal="fade-up" class="md:col-span-4 lg:col-span-2 order-1 md:order-1 self-start">
         <span class="block w-10 h-[3px] bg-[#dc0404] mb-3.5 sm:mb-6"></span>
-        <h2 class="text-2xl sm:text-3xl md:text-3xl lg:text-[2.6rem] font-normal text-[#1A1A1A] leading-snug sm:leading-[1.38] lg:leading-[1.42] tracking-normal mb-1 sm:mb-4">
+        <h2 class="text-2xl sm:text-3xl md:text-3xl lg:text-[2.35rem] xl:text-[2.6rem] font-normal text-[#1A1A1A] leading-snug sm:leading-[1.38] lg:leading-[1.42] tracking-normal mb-1 sm:mb-4">
           {{ locale === 'en' ? 'Brief' : 'Sejarah' }}<br class="hidden sm:block" /> {{ locale === 'en' ? 'History' : 'Singkat' }}
         </h2>
       </div>
 
       <!-- Video Profil / Sejarah Singkat (Di mobile tampil langsung di bawah Judul agar lebih visual & hemat scroll) -->
-      <div data-reveal="fade-up" data-reveal-delay="100" class="md:col-span-12 lg:col-span-4 w-full order-2 md:order-3 flex flex-col">
-        <div class="relative w-full h-full min-h-[220px] sm:min-h-[260px] overflow-hidden rounded-xl sm:rounded-2xl shadow-xl sm:shadow-2xl border border-black/10 bg-slate-900 aspect-video lg:aspect-auto flex-1 group/video">
+      <div data-reveal="fade-up" data-reveal-delay="100" class="md:col-span-12 lg:col-span-5 w-full order-2 md:order-3">
+        <div class="relative w-full overflow-hidden rounded-xl sm:rounded-2xl shadow-xl sm:shadow-2xl border border-black/10 bg-slate-900 aspect-video group/video">
           <video
             ref="historyVideoRef"
             autoplay
@@ -480,24 +480,22 @@ onMounted(() => {
       </div>
 
       <!-- Description + Download & View PDF Buttons -->
-      <div data-reveal="fade-up" data-reveal-delay="180" class="md:col-span-8 lg:col-span-5 space-y-3 sm:space-y-4 text-xs xs:text-sm sm:text-[15px] text-[#1A1A1A]/85 leading-relaxed order-3 md:order-2 flex flex-col justify-between">
-        <div class="space-y-3 sm:space-y-4">
-          <p class="text-left leading-relaxed">
-            {{ t('company.history_desc_1') }}
-          </p>
-          <p class="text-left leading-relaxed">
-            {{ t('company.history_desc_2') }}
-          </p>
-        </div>
+      <div data-reveal="fade-up" data-reveal-delay="180" class="md:col-span-8 lg:col-span-5 space-y-3 sm:space-y-4 text-xs xs:text-sm sm:text-[14.5px] text-[#1A1A1A]/85 leading-relaxed order-3 md:order-2">
+        <p class="text-left leading-relaxed">
+          {{ t('company.history_desc_1') }}
+        </p>
+        <p class="text-left leading-relaxed">
+          {{ t('company.history_desc_2') }}
+        </p>
 
         <!-- Button Download Company Profile -->
-        <div class="pt-3 sm:pt-4">
+        <div class="pt-2 sm:pt-3">
           <a
             href="/docs/Company-Profile.pdf"
             download="Company-Profile-Kencana.pdf"
             target="_blank"
             rel="noopener noreferrer"
-            class="btn-figma btn-figma-red min-h-[44px] sm:min-h-[50px] !py-2.5 sm:!py-3 !px-5 sm:!px-7 !text-xs xs:!text-sm sm:!text-[0.9375rem] group w-full xs:w-auto inline-flex items-center justify-center gap-2"
+            class="btn-figma btn-figma-red min-h-[44px] sm:min-h-[48px] !py-2.5 sm:!py-3 !px-5 sm:!px-7 !text-xs xs:!text-sm sm:!text-[0.9375rem] group w-full xs:w-auto inline-flex items-center justify-center gap-2 shadow-sm hover:shadow-md"
           >
             <Download class="w-4 h-4 shrink-0 transition-transform duration-200 group-hover:-translate-y-0.5" />
             <span>{{ t('company.download_compro', 'Download Profile') }}</span>
