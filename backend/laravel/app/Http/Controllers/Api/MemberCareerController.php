@@ -76,6 +76,7 @@ class MemberCareerController extends Controller
         $validator = Validator::make($request->all(), [
             'job_posting_id' => ['nullable', 'integer', 'exists:job_postings,id'],
             'job_title'      => ['required', 'string', 'max:255'],
+            'notes'          => ['nullable', 'string', 'max:1000'],
         ]);
 
         if ($validator->fails()) {
@@ -126,6 +127,8 @@ class MemberCareerController extends Controller
         $safeName = trim(preg_replace('/[^\w\s-]/u', '', $personalData?->full_name ?? $user->name ?? 'Pelamar')) ?: 'Pelamar';
         $cvFilename = $careerProfile->additionalInfo?->cv_path ? "CV - {$safeName}.pdf" : ($careerProfile->additionalInfo?->cv_filename);
 
+        $introMessage = trim((string)($request->input('notes') ?? $request->input('cover_note') ?? $request->input('bio') ?? ''));
+
         $application = CareerApplication::create([
             'user_id'           => $user->id,
             'job_posting_id'    => $jobPostingId,
@@ -134,12 +137,28 @@ class MemberCareerController extends Controller
             'full_name'         => $personalData?->full_name ?? $user->name,
             'email'             => $user->email,
             'phone'             => $personalData?->phone ?? '',
-            'bio'               => $personalData?->description,
+            'bio'               => $introMessage ?: ($personalData?->description ?? null),
             'cv_path'           => $careerProfile->additionalInfo?->cv_path,
             'cv_filename'       => $cvFilename,
             'status'            => 'pending',
             'source'            => 'member',
         ]);
+
+        // Auto-send confirmation email to candidate
+        try {
+            $candidateName = $application->full_name ?: $user->name ?: 'Kandidat';
+            \Illuminate\Support\Facades\Mail::to($user->email)->send(
+                new \App\Mail\CandidateNotificationMail(
+                    emailSubject: "[Kencana Karir] Lamaran Anda untuk posisi {$jobTitle} Berhasil Diterima",
+                    emailBody: "Halo {$candidateName},\n\nTerima kasih telah mengajukan lamaran untuk posisi {$jobTitle} di PT Kencana Maju Bersama.\n\nBerkas lamaran dan profil karir Anda telah berhasil masuk ke sistem rekrutmen kami dan saat ini sedang dalam proses peninjauan (screening) oleh Tim HRD KMB.\n\nJika kualifikasi Anda sesuai dengan kebutuhan posisi ini, tim kami akan segera menghubungi Anda untuk tahapan seleksi berikutnya.\n\nSalam sukses,\nTim Rekrutmen PT Kencana Maju Bersama\nhttps://kencanaindonesia.co.id",
+                    replyToEmail: 'karir@kencanaindonesia.co.id',
+                    senderName: 'HRD PT Kencana Maju Bersama',
+                    recipientName: $candidateName
+                )
+            );
+        } catch (\Throwable $e) {
+            \Illuminate\Support\Facades\Log::warning('Auto confirmation email failed: ' . $e->getMessage());
+        }
 
         return response()->json([
             'status'  => 'success',

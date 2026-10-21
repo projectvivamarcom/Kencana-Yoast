@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref, computed } from 'vue'
-import { Phone, Eye } from 'lucide-vue-next'
+import { Phone, Eye, MessageSquare } from 'lucide-vue-next'
 import type { CareerApplication } from '../types/career.types'
 
 const props = defineProps<{
@@ -153,6 +153,16 @@ function getStatusBadge(status: string) {
                   @click="emit('view-candidate', app.id)"
                 >
                   {{ (app as any).career_profile?.personal_data?.full_name || app.full_name }}
+                </div>
+                <div v-if="app.bio" class="mt-1">
+                  <span 
+                    class="inline-flex items-center gap-1 text-[10px] text-amber-800 bg-amber-50 border border-amber-200/80 px-1.5 py-0.5 rounded font-medium max-w-[200px] truncate cursor-pointer hover:bg-amber-100 transition-colors" 
+                    :title="'Pesan pengantar: ' + app.bio"
+                    @click="emit('view-candidate', app.id)"
+                  >
+                    <MessageSquare class="w-2.5 h-2.5 text-amber-600 shrink-0" />
+                    <span class="truncate">{{ app.bio }}</span>
+                  </span>
                 </div>
                 <div class="flex items-center space-x-2 mt-1">
                   <!-- WhatsApp Link Button -->

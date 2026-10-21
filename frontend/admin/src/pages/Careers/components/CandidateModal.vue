@@ -61,12 +61,16 @@ const hrNotes = ref('')
 const isSavingNotes = ref(false)
 const notesFeedback = ref<string | null>(null)
 const copiedNik = ref(false)
+const avatarImgError = ref(false)
+const photoCardImgError = ref(false)
 
 async function fetchCandidateDetails() {
   if (!props.candidateId) return
   isLoading.value = true
   statusFeedback.value = null
   notesFeedback.value = null
+  avatarImgError.value = false
+  photoCardImgError.value = false
   try {
     const data = await careerService.getApplication(props.candidateId)
     application.value = data.application
@@ -383,10 +387,11 @@ defineExpose({
             <!-- Avatar Thumbnail -->
             <div class="relative shrink-0">
               <img 
-                v-if="profile?.photo_path" 
+                v-if="profile?.photo_path && !avatarImgError" 
                 :src="formatStorageUrl(profile.photo_path)" 
                 alt="Foto Profil" 
                 class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl object-cover border-2 border-white shadow-sm ring-1 ring-gray-200"
+                @error="avatarImgError = true"
               />
               <div 
                 v-else 
@@ -547,6 +552,24 @@ defineExpose({
         <!-- ─── 3. TAB CONTENT BODY (SCROLLABLE VERTICALLY) ─── -->
         <div class="flex-1 min-h-0 overflow-y-auto p-4 sm:p-6 space-y-5 text-xs bg-white">
           
+          <!-- ─── PESAN / PENGANTAR SINGKAT PELAMAR (COVER NOTE) ─── -->
+          <div v-if="application.bio" class="p-4 rounded-2xl bg-amber-50/70 border border-amber-200/90 shadow-2xs space-y-2">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center space-x-2 font-bold text-amber-950 text-xs">
+                <div class="w-6 h-6 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center">
+                  <MessageSquare class="w-3.5 h-3.5" />
+                </div>
+                <span>Pesan / Pengantar Singkat Pelamar</span>
+              </div>
+              <span class="text-[10px] text-amber-800 bg-amber-100 font-bold px-2 py-0.5 rounded-full border border-amber-200/60">
+                Khusus Posisi: {{ application.job_title }}
+              </span>
+            </div>
+            <div class="text-xs text-amber-950 font-normal leading-relaxed whitespace-pre-line bg-white/95 p-3.5 rounded-xl border border-amber-200/70 shadow-2xs">
+              {{ application.bio }}
+            </div>
+          </div>
+          
           <!-- ═════════════════════════════════════════════════════════════ -->
           <!-- CASE A: LEGACY WORDPRESS APPLICANT (ARSIP VIEW)               -->
           <!-- ═════════════════════════════════════════════════════════════ -->
@@ -612,10 +635,11 @@ defineExpose({
                 <div class="w-full md:w-44 shrink-0 flex flex-col items-center text-center p-4 bg-white rounded-xl border border-gray-200 shadow-2xs">
                   <div class="w-32 h-40 rounded-xl overflow-hidden border-2 border-gray-200 bg-gray-100 shadow-sm relative group mb-3">
                     <img 
-                      v-if="profile?.photo_path" 
+                      v-if="profile?.photo_path && !photoCardImgError" 
                       :src="formatStorageUrl(profile.photo_path)" 
                       alt="Foto Profil Pelamar" 
                       class="w-full h-full object-cover"
+                      @error="photoCardImgError = true"
                     />
                     <div v-else class="w-full h-full flex flex-col items-center justify-center text-gray-400 bg-gray-50">
                       <User class="w-12 h-12 text-gray-300 mb-1" />
@@ -1412,6 +1436,42 @@ defineExpose({
                 </div>
                 <div v-if="profile?.additional_info?.recommended_by_employee" class="p-2.5 bg-emerald-50 border border-emerald-200 rounded-lg text-emerald-900">
                   <strong>Rekomendasi Karyawan Internal:</strong> {{ profile?.additional_info?.recommender_name || 'Ada rekomendasi karyawan' }}
+                </div>
+              </div>
+
+              <!-- Preferensi Minat Posisi & Langganan Email Alert (Dari Formulir Input 07) -->
+              <div class="pt-3 border-t border-gray-200 space-y-3">
+                <div v-if="profile?.additional_info?.job_interests && profile?.additional_info?.job_interests.length > 0">
+                  <span class="text-gray-500 block text-[11px] font-medium mb-1.5">Kategori Pekerjaan yang Diminati (Prioritas):</span>
+                  <div class="flex flex-wrap gap-1.5">
+                    <span 
+                      v-for="(cat, idx) in profile.additional_info.job_interests" 
+                      :key="idx"
+                      class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold bg-red-50 text-red-700 border border-red-200/80"
+                    >
+                      <span class="w-3.5 h-3.5 rounded-full bg-red-600 text-white text-[9px] font-bold flex items-center justify-center">
+                        {{ idx + 1 }}
+                      </span>
+                      <span>{{ cat }}</span>
+                    </span>
+                  </div>
+                </div>
+
+                <!-- Status Langganan Email Alert -->
+                <div class="p-3 rounded-xl border flex items-center justify-between" :class="profile?.additional_info?.subscribe_job_alert ? 'bg-emerald-50/60 border-emerald-200' : 'bg-gray-50 border-gray-200'">
+                  <div class="flex items-center space-x-2">
+                    <Mail class="w-4 h-4" :class="profile?.additional_info?.subscribe_job_alert ? 'text-emerald-600' : 'text-gray-400'" />
+                    <div>
+                      <span class="font-bold text-gray-900 text-xs block">Langganan Info Lowongan &amp; Karir via Email:</span>
+                      <span class="text-[11px] text-gray-500">Menerima pembaruan lowongan resmi dan info seleksi PT Kencana Maju Bersama</span>
+                    </div>
+                  </div>
+                  <span 
+                    class="px-2.5 py-0.5 rounded-full text-[11px] font-bold border shrink-0"
+                    :class="profile?.additional_info?.subscribe_job_alert ? 'bg-emerald-100 text-emerald-800 border-emerald-300' : 'bg-gray-100 text-gray-600 border-gray-300'"
+                  >
+                    {{ profile?.additional_info?.subscribe_job_alert ? '✓ Aktif Berlangganan' : 'Tidak Berlangganan' }}
+                  </span>
                 </div>
               </div>
             </div>
