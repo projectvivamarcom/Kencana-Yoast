@@ -107,7 +107,7 @@ const {
       <div v-if="authStore.isHR" class="grid grid-cols-2 sm:grid-cols-4 gap-3">
         <!-- 1. Daftar Lowongan -->
         <router-link
-          to="/careers"
+          to="/careers?tab=jobs"
           class="flex items-center space-x-2.5 p-3 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-amber-300 dark:hover:border-amber-900/60 hover:bg-amber-50/50 dark:hover:bg-amber-950/30 text-slate-700 dark:text-slate-200 hover:text-amber-600 dark:hover:text-amber-400 transition-all text-xs font-semibold group cursor-pointer"
         >
           <div class="w-7 h-7 rounded-lg bg-amber-100/60 dark:bg-amber-950/50 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
@@ -265,6 +265,7 @@ const {
       :recent-jobs="recentJobs"
       :recent-applications="recentApplications"
       :recent-estimations="recentEstimations"
+      :total-applications="counts.applications"
     />
   </div>
 </template>

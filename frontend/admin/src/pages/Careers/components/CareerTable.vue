@@ -11,6 +11,7 @@ const emit = defineEmits<{
   (e: 'delete', job: JobPosting): void
   (e: 'close-job', job: JobPosting): void
   (e: 'extend-deadline', job: JobPosting): void
+  (e: 'view-applicants', job: JobPosting): void
 }>()
 
 function getStatusBadge(job: JobPosting) {
@@ -91,7 +92,11 @@ function getStatusBadge(job: JobPosting) {
 
             <!-- Applicants -->
             <td class="px-4 py-3.5 text-center font-mono font-semibold text-slate-900">
-              <span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-800 text-[11px]">
+              <span 
+                @click.stop="emit('view-applicants', job)"
+                class="px-2 py-0.5 rounded-md bg-slate-100 hover:bg-red-50 hover:text-red-700 text-slate-800 text-[11px] cursor-pointer transition-colors"
+                title="Lihat pelamar untuk posisi ini"
+              >
                 {{ (job.applicants_count || 0).toLocaleString('id-ID') }}
               </span>
             </td>
