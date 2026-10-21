@@ -35,6 +35,10 @@ class DashboardController extends Controller
         $activeJobs = JobPosting::where('status', 'open')->count();
         $totalApplications = CareerApplication::count();
         $recentApplications = CareerApplication::where('created_at', '>=', now()->subDays(30))->count();
+        $inProcessApplications = CareerApplication::whereIn('status', ['pending', 'reviewed', 'interview', 'offering'])->count();
+        $acceptedApplications = CareerApplication::where('status', 'accepted')->count();
+        $pendingApplications = CareerApplication::where('status', 'pending')->count();
+        $interviewApplications = CareerApplication::where('status', 'interview')->count();
 
         $totalBranches = Branch::count();
         $totalEstimations = EstimationHistory::count();
@@ -64,6 +68,10 @@ class DashboardController extends Controller
                 'jobs_active' => $activeJobs,
                 'applications' => $totalApplications,
                 'applications_recent' => $recentApplications,
+                'applications_in_process' => $inProcessApplications,
+                'applications_accepted' => $acceptedApplications,
+                'applications_pending' => $pendingApplications,
+                'applications_interview' => $interviewApplications,
                 'branches' => $totalBranches,
                 'estimations' => $totalEstimations,
                 'users' => $totalUsers,

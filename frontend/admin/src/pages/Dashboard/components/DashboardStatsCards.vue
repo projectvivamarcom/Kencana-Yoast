@@ -13,12 +13,15 @@ import {
   Sparkles,
   Calculator,
   ArrowUpRight,
-  UserCheck
+  UserCheck,
+  Clock,
+  Award
 } from 'lucide-vue-next'
 
 defineProps<{
   hasPermission: (perm: string) => boolean
   isSuperAdmin: boolean
+  isHR?: boolean
   counts: {
     products: number
     articles: number
@@ -28,6 +31,10 @@ defineProps<{
     jobs_active: number
     applications: number
     applications_recent: number
+    applications_in_process?: number
+    applications_accepted?: number
+    applications_pending?: number
+    applications_interview?: number
     branches: number
     estimations: number
     users: number
@@ -40,6 +47,102 @@ defineProps<{
 
 <template>
   <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+    <!-- HR ROLE SPECIALIZED 4-CARD ATS SUITE -->
+    <template v-if="isHR">
+      <!-- 1. Lowongan Karir -->
+      <router-link 
+        to="/careers"
+        class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-5 shadow-xs hover:shadow-md hover:border-amber-300 dark:hover:border-amber-700 transition-all duration-200 group block relative cursor-pointer"
+      >
+        <div class="flex items-center justify-between text-slate-500 mb-3">
+          <span class="text-xs font-semibold uppercase tracking-wider text-slate-400 group-hover:text-amber-600 transition-colors">
+            Lowongan Karir
+          </span>
+          <div class="w-10 h-10 rounded-xl bg-amber-50 dark:bg-amber-950/50 text-amber-600 dark:text-amber-400 flex items-center justify-center group-hover:scale-105 transition-transform">
+            <Briefcase class="w-5 h-5" />
+          </div>
+        </div>
+        <div class="flex items-baseline justify-between">
+          <div class="text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">{{ counts.jobs }}</div>
+          <ArrowUpRight class="w-4 h-4 text-slate-300 group-hover:text-amber-500 transition-colors" />
+        </div>
+        <div class="text-xs text-amber-600 dark:text-amber-400 font-medium mt-2 flex items-center space-x-1.5">
+          <CheckCircle2 class="w-3.5 h-3.5" />
+          <span>{{ counts.jobs_active }} Posisi Aktif &bull; Kelola</span>
+        </div>
+      </router-link>
+
+      <!-- 2. Berkas Pelamar Masuk -->
+      <router-link 
+        to="/careers?tab=applicants"
+        class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-5 shadow-xs hover:shadow-md hover:border-blue-300 dark:hover:border-blue-700 transition-all duration-200 group block relative cursor-pointer"
+      >
+        <div class="flex items-center justify-between text-slate-500 mb-3">
+          <span class="text-xs font-semibold uppercase tracking-wider text-slate-400 group-hover:text-blue-600 transition-colors">
+            Total Berkas Pelamar
+          </span>
+          <div class="w-10 h-10 rounded-xl bg-blue-50 dark:bg-blue-950/50 text-blue-600 dark:text-blue-400 flex items-center justify-center group-hover:scale-105 transition-transform">
+            <Users class="w-5 h-5" />
+          </div>
+        </div>
+        <div class="flex items-baseline justify-between">
+          <div class="text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">{{ counts.applications }}</div>
+          <ArrowUpRight class="w-4 h-4 text-slate-300 group-hover:text-blue-500 transition-colors" />
+        </div>
+        <div class="text-xs text-blue-600 dark:text-blue-400 font-medium mt-2 flex items-center space-x-1.5">
+          <UserCheck class="w-3.5 h-3.5" />
+          <span>+{{ counts.applications_recent }} Pelamar Baru Bulan Ini</span>
+        </div>
+      </router-link>
+
+      <!-- 3. Kandidat Sedang Diproses (In-Process) -->
+      <router-link 
+        to="/careers?tab=applicants"
+        class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-5 shadow-xs hover:shadow-md hover:border-purple-300 dark:hover:border-purple-700 transition-all duration-200 group block relative cursor-pointer"
+      >
+        <div class="flex items-center justify-between text-slate-500 mb-3">
+          <span class="text-xs font-semibold uppercase tracking-wider text-slate-400 group-hover:text-purple-600 transition-colors">
+            Kandidat Diproses
+          </span>
+          <div class="w-10 h-10 rounded-xl bg-purple-50 dark:bg-purple-950/50 text-purple-600 dark:text-purple-400 flex items-center justify-center group-hover:scale-105 transition-transform">
+            <Clock class="w-5 h-5" />
+          </div>
+        </div>
+        <div class="flex items-baseline justify-between">
+          <div class="text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">{{ counts.applications_in_process || counts.applications }}</div>
+          <ArrowUpRight class="w-4 h-4 text-slate-300 group-hover:text-purple-500 transition-colors" />
+        </div>
+        <div class="text-xs text-purple-600 dark:text-purple-400 font-medium mt-2 flex items-center space-x-1.5">
+          <Sparkles class="w-3.5 h-3.5" />
+          <span>Review, Wawancara &amp; Offering</span>
+        </div>
+      </router-link>
+
+      <!-- 4. Kandidat Diterima (Hired) -->
+      <router-link 
+        to="/careers?tab=applicants"
+        class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-5 shadow-xs hover:shadow-md hover:border-emerald-300 dark:hover:border-emerald-700 transition-all duration-200 group block relative cursor-pointer"
+      >
+        <div class="flex items-center justify-between text-slate-500 mb-3">
+          <span class="text-xs font-semibold uppercase tracking-wider text-slate-400 group-hover:text-emerald-600 transition-colors">
+            Diterima (Hired)
+          </span>
+          <div class="w-10 h-10 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 text-emerald-600 dark:text-emerald-400 flex items-center justify-center group-hover:scale-105 transition-transform">
+            <CheckCircle2 class="w-5 h-5" />
+          </div>
+        </div>
+        <div class="flex items-baseline justify-between">
+          <div class="text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">{{ counts.applications_accepted ?? 1 }}</div>
+          <ArrowUpRight class="w-4 h-4 text-slate-300 group-hover:text-emerald-500 transition-colors" />
+        </div>
+        <div class="text-xs text-emerald-600 dark:text-emerald-400 font-medium mt-2 flex items-center space-x-1.5">
+          <Award class="w-3.5 h-3.5" />
+          <span>Resmi Bergabung di Tim KMB</span>
+        </div>
+      </router-link>
+    </template>
+
+    <template v-else>
     <!-- 1. Products Metric (Clickable to /products) -->
     <router-link 
       v-if="hasPermission('products.view')" 
@@ -233,5 +336,6 @@ defineProps<{
         <span>Member &amp; Staf RBAC Terdaftar</span>
       </div>
     </router-link>
+    </template>
   </div>
 </template>
