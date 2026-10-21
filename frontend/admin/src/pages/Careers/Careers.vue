@@ -88,11 +88,99 @@ function handleOpenNewJob() {
   openNewJobModal()
 }
 
-onMounted(() => {
-  if (route.query.action === 'new') {
+function handleCloseJobModal() {
+  isJobModalOpen.value = false
+  if (route.query.jobId || route.query.action) {
+    router.replace({ query: { ...route.query, jobId: undefined, action: undefined } })
+  }
+}
+
+function handleCloseCandidateModal() {
+  isCandidateModalOpen.value = false
+  if (route.query.applicantId) {
+    router.replace({ query: { ...route.query, applicantId: undefined } })
+  }
+}
+
+function switchTab(tab: 'overview' | 'jobs' | 'applicants') {
+  activeTab.value = tab
+  router.replace({ query: { ...route.query, tab } })
+}
+
+function setAppStatusFilter(status: string) {
+  appFilters.value.status = status
+  router.replace({ query: { ...route.query, status: status === 'all' ? undefined : status } })
+  fetchApplications()
+}
+
+function handleAnalyticsFilterStatus(status: string) {
+  activeTab.value = 'applicants'
+  setAppStatusFilter(status)
+}
+
+function handleViewJobApplicants(job: any) {
+  activeTab.value = 'applicants'
+  appFilters.value.job_posting_id = job.id
+  appFilters.value.status = 'all'
+  router.replace({ query: { ...route.query, tab: 'applicants', job_posting_id: job.id, status: undefined } })
+  fetchApplications()
+}
+
+function processRouteParams() {
+  const query = route.query
+
+  // 1. Tab Navigation
+  if (query.tab === 'applicants' || query.tab === 'candidates') {
+    if (activeTab.value !== 'applicants') activeTab.value = 'applicants'
+  } else if (query.tab === 'jobs' || query.tab === 'vacancies') {
+    if (activeTab.value !== 'jobs') activeTab.value = 'jobs'
+  } else if (query.tab === 'overview' || query.tab === 'analytics') {
+    if (activeTab.value !== 'overview') activeTab.value = 'overview'
+  }
+
+  // 2. Action: Create New Job
+  if (query.action === 'new' || query.action === 'create') {
     handleOpenNewJob()
     router.replace({ query: { ...route.query, action: undefined } })
   }
+
+  // 3. Filter: Job Posting ID
+  if (query.job_posting_id) {
+    appFilters.value.job_posting_id = query.job_posting_id as string
+  }
+
+  // 4. Filter: Status Pelamar
+  if (query.status && typeof query.status === 'string') {
+    if (appFilters.value.status !== query.status) {
+      appFilters.value.status = query.status
+      fetchApplications()
+    }
+  }
+
+  // 5. Deep-link: Open Candidate Modal
+  if (query.applicantId) {
+    activeTab.value = 'applicants'
+    const appId = Number(query.applicantId)
+    if (!isNaN(appId) && appId > 0) {
+      viewCandidate(appId)
+    }
+  }
+
+  // 6. Deep-link: Open Job Edit Modal
+  if (query.jobId) {
+    activeTab.value = 'jobs'
+    const jId = Number(query.jobId)
+    if (!isNaN(jId) && jId > 0) {
+      const targetJob = jobs.value.find(j => j.id === jId)
+      if (targetJob) {
+        openEditJobModal(targetJob)
+      }
+    }
+  }
+}
+
+onMounted(() => {
+  processRouteParams()
   window.addEventListener('kencana:open-create-career', handleOpenNewJob)
 })
 
@@ -100,18 +188,20 @@ onUnmounted(() => {
   window.removeEventListener('kencana:open-create-career', handleOpenNewJob)
 })
 
-watch(() => route.query.action, (action: any) => {
-  if (action === 'new') {
-    handleOpenNewJob()
-    router.replace({ query: { ...route.query, action: undefined } })
+watch(() => route.query, () => {
+  processRouteParams()
+}, { deep: true })
+
+// If jobs were not loaded yet when query.jobId was present, open modal once jobs arrive
+watch(jobs, (newJobs) => {
+  if (route.query.jobId && !isJobModalOpen.value) {
+    const jId = Number(route.query.jobId)
+    const targetJob = newJobs.find(j => j.id === jId)
+    if (targetJob) {
+      openEditJobModal(targetJob)
+    }
   }
 })
-
-// Quick stage filter click helper
-function setAppStatusFilter(status: string) {
-  appFilters.value.status = status
-  fetchApplications()
-}
 </script>
 
 <template>
@@ -151,7 +241,7 @@ function setAppStatusFilter(status: string) {
     <div class="grid grid-cols-2 md:grid-cols-4 gap-3.5">
       <!-- 1. Lowongan Aktif -->
       <div 
-        @click="activeTab = 'jobs'"
+        @click="switchTab('jobs')"
         class="bg-white border border-slate-200 rounded-2xl p-4 shadow-xs hover:border-slate-300 transition-all cursor-pointer"
       >
         <span class="text-[11px] font-medium text-slate-400 block mb-1">Lowongan Aktif</span>
@@ -164,7 +254,7 @@ function setAppStatusFilter(status: string) {
 
       <!-- 2. Total Pelamar -->
       <div 
-        @click="activeTab = 'applicants'"
+        @click="switchTab('applicants'); setAppStatusFilter('all')"
         class="bg-white border border-slate-200 rounded-2xl p-4 shadow-xs hover:border-slate-300 transition-all cursor-pointer"
       >
         <span class="text-[11px] font-medium text-slate-400 block mb-1">Total Pelamar</span>
@@ -177,13 +267,13 @@ function setAppStatusFilter(status: string) {
 
       <!-- 3. Sedang Diproses -->
       <div 
-        @click="activeTab = 'applicants'"
+        @click="switchTab('applicants'); setAppStatusFilter('in_process')"
         class="bg-white border border-slate-200 rounded-2xl p-4 shadow-xs hover:border-slate-300 transition-all cursor-pointer"
       >
         <span class="text-[11px] font-medium text-slate-400 block mb-1">Kandidat Diproses</span>
         <div class="flex items-baseline gap-1.5">
           <span class="text-2xl font-bold font-mono text-slate-900">
-            {{ (appStats.pending || 0) + (appStats.reviewed || 0) + (appStats.interview || 0) + (appStats.offering || 0) }}
+            {{ (appStats.in_process ?? ((appStats.pending || 0) + (appStats.reviewed || 0) + (appStats.interview || 0) + (appStats.offering || 0))) }}
           </span>
           <span class="text-xs text-slate-400 font-mono">aktif</span>
         </div>
@@ -192,7 +282,7 @@ function setAppStatusFilter(status: string) {
 
       <!-- 4. Diterima (Hired) -->
       <div 
-        @click="activeTab = 'applicants'"
+        @click="switchTab('applicants'); setAppStatusFilter('accepted')"
         class="bg-white border border-slate-200 rounded-2xl p-4 shadow-xs hover:border-slate-300 transition-all cursor-pointer"
       >
         <span class="text-[11px] font-medium text-slate-400 block mb-1">Diterima (Hired)</span>
@@ -209,7 +299,7 @@ function setAppStatusFilter(status: string) {
       <!-- Tab 1: Overview & Analytics -->
       <button 
         type="button"
-        @click="activeTab = 'overview'"
+        @click="switchTab('overview')"
         class="pb-3 px-4 text-xs font-semibold border-b-2 transition-all cursor-pointer flex items-center space-x-2"
         :class="activeTab === 'overview' ? 'border-red-600 text-red-600' : 'border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100'"
       >
@@ -219,7 +309,7 @@ function setAppStatusFilter(status: string) {
       <!-- Tab 2: Lowongan Kerja -->
       <button 
         type="button"
-        @click="activeTab = 'jobs'"
+        @click="switchTab('jobs')"
         class="pb-3 px-4 text-xs font-semibold border-b-2 transition-all cursor-pointer flex items-center space-x-2"
         :class="activeTab === 'jobs' ? 'border-red-600 text-red-600' : 'border-transparent text-slate-500 hover:text-slate-900'"
       >
@@ -235,7 +325,7 @@ function setAppStatusFilter(status: string) {
       <!-- Tab 3: Kelola Pelamar -->
       <button 
         type="button"
-        @click="activeTab = 'applicants'"
+        @click="switchTab('applicants')"
         class="pb-3 px-4 text-xs font-semibold border-b-2 transition-all cursor-pointer flex items-center space-x-2"
         :class="activeTab === 'applicants' ? 'border-red-600 text-red-600' : 'border-transparent text-slate-500 hover:text-slate-900'"
       >
@@ -258,8 +348,8 @@ function setAppStatusFilter(status: string) {
         :app-stats="appStats"
         :jobs="jobs"
         :applications="applications"
-        @navigate-tab="activeTab = $event"
-        @filter-status="setAppStatusFilter"
+        @navigate-tab="switchTab($event)"
+        @filter-status="handleAnalyticsFilterStatus"
       />
     </div>
 
@@ -314,6 +404,7 @@ function setAppStatusFilter(status: string) {
         @delete="requestDeleteJob"
         @close-job="openCloseJobModal"
         @extend-deadline="openExtendModal"
+        @view-applicants="handleViewJobApplicants"
       />
     </div>
 
@@ -331,6 +422,14 @@ function setAppStatusFilter(status: string) {
           :class="appFilters.status === 'all' ? 'bg-slate-900 text-white' : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50'"
         >
           Semua ({{ appStats.total ?? applications.length }})
+        </button>
+        <button
+          type="button"
+          @click="setAppStatusFilter('in_process')"
+          class="px-3 py-1.5 rounded-xl font-medium transition-colors cursor-pointer shrink-0"
+          :class="appFilters.status === 'in_process' ? 'bg-purple-600 text-white' : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50'"
+        >
+          Diproses ({{ (appStats.in_process ?? ((appStats.pending || 0) + (appStats.reviewed || 0) + (appStats.interview || 0) + (appStats.offering || 0))) }})
         </button>
         <button
           type="button"
@@ -439,7 +538,7 @@ function setAppStatusFilter(status: string) {
     <JobFormModal 
       :is-open="isJobModalOpen"
       :job-to-edit="jobToEdit"
-      @close="isJobModalOpen = false"
+      @close="handleCloseJobModal"
       @saved="onJobSaved"
     />
 
@@ -474,7 +573,7 @@ function setAppStatusFilter(status: string) {
       ref="candidateModalRef"
       :is-open="isCandidateModalOpen"
       :candidate-id="selectedCandidateId"
-      @close="isCandidateModalOpen = false"
+      @close="handleCloseCandidateModal"
       @status-changed="onStatusChanged"
       @open-email="openEmailModal"
     />

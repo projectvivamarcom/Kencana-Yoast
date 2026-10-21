@@ -270,7 +270,7 @@ const roleBadgeColor = computed(() => {
                 class="w-4 h-4 transition-colors" 
                 :class="route.path === '/careers' ? 'text-[#E30613] dark:text-red-400' : 'text-slate-400 dark:text-slate-500 group-hover:text-slate-600 dark:group-hover:text-slate-300'"
               />
-              <span>Lowongan Karir</span>
+              <span>Karir &amp; Rekrutmen</span>
               <span
                 v-if="route.path === '/careers'"
                 class="absolute right-2 w-1.5 h-1.5 rounded-full bg-[#E30613]"

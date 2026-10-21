@@ -18,6 +18,7 @@ const props = withDefaults(defineProps<{
   recentJobs: Array<any>
   recentApplications: Array<any>
   recentEstimations: Array<any>
+  totalApplications?: number
   isHR?: boolean
   isContentWriter?: boolean
   isSuperAdmin?: boolean
@@ -283,7 +284,7 @@ function formatDate(dateStr: string) {
             </td>
             <td class="px-5 py-3.5 text-right">
               <router-link 
-                to="/careers" 
+                :to="`/careers?tab=applicants&applicantId=${app.id}`" 
                 class="text-xs text-amber-600 hover:underline font-semibold inline-flex items-center gap-1"
               >
                 <span>Review</span>
@@ -294,9 +295,9 @@ function formatDate(dateStr: string) {
         </tbody>
       </table>
       <div class="p-3 bg-slate-50/60 dark:bg-slate-800/50 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs px-5">
-        <span class="text-slate-500">Total 542 berkas lamaran karir tersimpan</span>
-        <router-link to="/careers" class="text-amber-600 font-semibold hover:underline flex items-center gap-1">
-          <span>Kelola Semua Lowongan &amp; Pelamar</span>
+        <span class="text-slate-500">Total {{ totalApplications ?? recentApplications.length }} berkas lamaran karir tersimpan</span>
+        <router-link to="/careers?tab=applicants" class="text-amber-600 font-semibold hover:underline flex items-center gap-1">
+          <span>Kelola Semua Pelamar</span>
           <ArrowRight class="w-3.5 h-3.5" />
         </router-link>
       </div>
@@ -348,7 +349,7 @@ function formatDate(dateStr: string) {
             </td>
             <td class="px-5 py-3.5 text-right">
               <router-link 
-                to="/careers" 
+                :to="`/careers?tab=jobs&jobId=${job.id}`" 
                 class="text-xs text-amber-600 hover:underline font-semibold inline-flex items-center gap-1"
               >
                 <span>Kelola</span>
@@ -360,7 +361,7 @@ function formatDate(dateStr: string) {
       </table>
       <div class="p-3 bg-slate-50/60 dark:bg-slate-800/50 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs px-5">
         <span class="text-slate-500">Menampilkan lowongan karir aktif Kencana</span>
-        <router-link to="/careers" class="text-amber-600 font-semibold hover:underline flex items-center gap-1">
+        <router-link to="/careers?tab=jobs" class="text-amber-600 font-semibold hover:underline flex items-center gap-1">
           <span>Kelola Semua Lowongan</span>
           <ArrowRight class="w-3.5 h-3.5" />
         </router-link>

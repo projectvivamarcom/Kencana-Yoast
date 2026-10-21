@@ -39,6 +39,7 @@ class AdminCareerController extends Controller
                 'closed_jobs'       => $allJobs->where('status', 'closed')->count(),
                 'draft_jobs'        => $allJobs->where('status', 'draft')->count(),
                 'total_applicants'  => $totalApps,
+                'in_process_apps'   => CareerApplication::whereIn('status', ['pending', 'reviewed', 'interview', 'offering'])->count(),
                 'pending_apps'      => CareerApplication::where('status', 'pending')->count(),
                 'reviewed_apps'     => CareerApplication::where('status', 'reviewed')->count(),
                 'interview_apps'    => CareerApplication::where('status', 'interview')->count(),
@@ -401,7 +402,11 @@ class AdminCareerController extends Controller
         ])->latest('created_at');
 
         if ($request->filled('status') && $request->status !== 'all') {
-            $query->where('status', $request->status);
+            if ($request->status === 'in_process') {
+                $query->whereIn('status', ['pending', 'reviewed', 'interview', 'offering']);
+            } else {
+                $query->where('status', $request->status);
+            }
         }
         if ($request->filled('source') && $request->source !== 'all') {
             $query->where('source', $request->source);
@@ -436,6 +441,7 @@ class AdminCareerController extends Controller
             ],
             'stats' => [
                 'total'         => CareerApplication::count(),
+                'in_process'    => CareerApplication::whereIn('status', ['pending', 'reviewed', 'interview', 'offering'])->count(),
                 'members'       => CareerApplication::where('source', 'member')->count(),
                 'wp_legacy'     => CareerApplication::where('source', 'legacy_wordpress')->count(),
                 'pending'       => CareerApplication::where('status', 'pending')->count(),

@@ -51,7 +51,7 @@ defineProps<{
     <template v-if="isHR">
       <!-- 1. Lowongan Karir -->
       <router-link 
-        to="/careers"
+        to="/careers?tab=jobs"
         class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-5 shadow-xs hover:shadow-md hover:border-amber-300 dark:hover:border-amber-700 transition-all duration-200 group block relative cursor-pointer"
       >
         <div class="flex items-center justify-between text-slate-500 mb-3">
@@ -97,7 +97,7 @@ defineProps<{
 
       <!-- 3. Kandidat Sedang Diproses (In-Process) -->
       <router-link 
-        to="/careers?tab=applicants"
+        to="/careers?tab=applicants&status=in_process"
         class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-5 shadow-xs hover:shadow-md hover:border-purple-300 dark:hover:border-purple-700 transition-all duration-200 group block relative cursor-pointer"
       >
         <div class="flex items-center justify-between text-slate-500 mb-3">
@@ -120,7 +120,7 @@ defineProps<{
 
       <!-- 4. Kandidat Diterima (Hired) -->
       <router-link 
-        to="/careers?tab=applicants"
+        to="/careers?tab=applicants&status=accepted"
         class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-5 shadow-xs hover:shadow-md hover:border-emerald-300 dark:hover:border-emerald-700 transition-all duration-200 group block relative cursor-pointer"
       >
         <div class="flex items-center justify-between text-slate-500 mb-3">
@@ -132,7 +132,7 @@ defineProps<{
           </div>
         </div>
         <div class="flex items-baseline justify-between">
-          <div class="text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">{{ counts.applications_accepted ?? 1 }}</div>
+          <div class="text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">{{ counts.applications_accepted ?? 0 }}</div>
           <ArrowUpRight class="w-4 h-4 text-slate-300 group-hover:text-emerald-500 transition-colors" />
         </div>
         <div class="text-xs text-emerald-600 dark:text-emerald-400 font-medium mt-2 flex items-center space-x-1.5">
