@@ -242,6 +242,7 @@ jobs:
              find /home/${{ secrets.SSH_USERNAME }}/public_html/fonts -type f -exec chmod 644 {} + 2>/dev/null || true; \
              ln -sfn /home/${{ secrets.SSH_USERNAME }}/laravel/public/uploads /home/${{ secrets.SSH_USERNAME }}/public_html/uploads; \
              ln -sfn /home/${{ secrets.SSH_USERNAME }}/laravel/storage/app/public /home/${{ secrets.SSH_USERNAME }}/public_html/storage; \
+             php /home/${{ secrets.SSH_USERNAME }}/laravel/artisan clean:articles 2>/dev/null || true; \
              ls -dt /home/${{ secrets.SSH_USERNAME }}/releases/* | tail -n +6 | xargs rm -rf 2>/dev/null || true; \
              echo '✅ All files deployed, symlink swapped atomically, 5 releases kept for rollback!'"
 

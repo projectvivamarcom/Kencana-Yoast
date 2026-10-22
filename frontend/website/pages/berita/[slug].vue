@@ -357,11 +357,37 @@ const formattedContent = computed(() => {
   raw = raw.replace(/\/kalkulator-kencana\b/g, '/kalkulator-baja-ringan-kencana')
   raw = raw.replace(/\/products\b/g, '/produk')
 
-  // 8. Jika sudah berformat HTML dari WordPress (mengandung <p>, <div>, <h2>, dll)
+  // 8. Bersihkan karakter UTF-8 rusak & copy-paste metadata
+  raw = raw
+    .replace(/â€œ|â€|â€ /g, '"')
+    .replace(/â€™|â€˜/g, "'")
+    .replace(/â€“|â€”/g, '–')
+    .replace(/Â²/g, '²')
+
+  // Bersihkan atribut & kelas sampah Google Docs / Gutenberg
+  raw = raw.replace(/\s*(?:data-pm-slice|data-start|data-end|data-path-to-node|data-text-offset)="[^"]*"/gi, '')
+  raw = raw.replace(/\s*class="(?:PDq2pG|kix-[^"]*)"/gi, '')
+  raw = raw.replace(/\s*style="[^"]*font-weight:\s*400;?[^"]*"/gi, (match) => {
+    const cleaned = match.replace(/font-weight:\s*400;?/gi, '').replace(/style="\s*"/gi, '')
+    return cleaned.trim() === 'style=""' ? '' : cleaned
+  })
+  raw = raw.replace(/<span\s*(?:style=""\s*)?>([\s\S]*?)<\/span>/gi, '$1')
+
+  // 9. Format Callout "Baca juga" yang rapi dan konsisten
+  raw = raw.replace(
+    /<p>\s*(?:<strong>|<b>)?\s*(?:Baca juga|BACA JUGA)\s*:\s*<a\s+([^>]+)>([\s\S]*?)<\/a>\s*(?:<\/strong>|<\/b>)?\s*<\/p>/gi,
+    '<div class="article-read-also my-6 p-4 rounded-xl bg-red-50/70 border-l-4 border-[#E3000F] flex items-center gap-3"><span class="text-xs font-bold uppercase tracking-wider text-[#E3000F] px-2.5 py-1 bg-red-100 rounded-md shrink-0">Baca juga</span><a $1 class="font-semibold text-gray-900 hover:text-[#E3000F] transition leading-snug">$2</a></div>'
+  )
+
+  // 10. Normalisasi Heading: <h4><b>...</b></h4> -> <h3>...</h3>
+  raw = raw.replace(/<h4[^>]*>\s*<b[^>]*>([\s\S]*?)<\/b>\s*<\/h4>/gi, '<h3>$1</h3>')
+  raw = raw.replace(/<h4[^>]*>\s*<strong[^>]*>([\s\S]*?)<\/strong>\s*<\/h4>/gi, '<h3>$1</h3>')
+
+  // 11. Jika sudah berformat HTML dari WordPress (mengandung <p>, <div>, <h2>, dll)
   if (/<[a-z][\s\S]*>/i.test(raw)) {
     return raw
   }
-  // 9. Jika teks polos biasa dengan newline ganda, bungkus menjadi <p>
+  // 12. Jika teks polos biasa dengan newline ganda, bungkus menjadi <p>
   return raw
     .split(/\n\n+/)
     .map(p => `<p>${p.replace(/\n/g, '<br>')}</p>`)
@@ -558,21 +584,6 @@ useHead({
         
         <!-- LEFT COLUMN: MAIN ARTICLE -->
         <article class="lg:col-span-8 bg-white p-8 sm:p-10 rounded-2xl shadow-sm border border-gray-200/80">
-          
-          <!-- Featured Image -->
-          <div class="rounded-xl overflow-hidden shadow-md mb-8 border border-gray-100 relative group">
-            <img 
-              :src="currentArticle.image" 
-              :alt="currentArticle.title" 
-              :class="currentArticle.image && currentArticle.image.toLowerCase().includes('logo') ? 'w-full h-[420px] object-contain p-8 bg-slate-100' : 'w-full h-[420px] object-cover group-hover:scale-105 transition duration-500'"
-              @error="(e) => { if (e && e.target) e.target.src = '/assets/img/hero-berita.webp' }"
-            >
-            <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent p-4 text-xs text-gray-200 flex justify-between items-center">
-              <span>{{ currentArticle.title }}</span>
-              <span class="text-gray-300 font-mono text-[11px]">{{ locale === 'en' ? 'Kencana Documentation' : 'Dokumentasi Kencana' }}</span>
-            </div>
-          </div>
-
           <!-- Section Label -->
           <div class="flex items-center gap-2 text-xs font-bold text-[#E3000F] tracking-wider uppercase mb-2">
             <span class="w-2 h-2 rounded-full bg-[#E3000F]"></span>
@@ -818,6 +829,10 @@ useHead({
   margin-bottom: 1.5rem;
 }
 
+.article-content :deep(ul > li::marker) {
+  color: #E3000F;
+}
+
 .article-content :deep(ol) {
   list-style-type: decimal;
   padding-left: 1.75rem;
@@ -825,16 +840,65 @@ useHead({
   margin-bottom: 1.5rem;
 }
 
+.article-content :deep(ol > li::marker) {
+  color: #E3000F;
+  font-weight: 700;
+}
+
 .article-content :deep(li) {
-  margin-bottom: 0.625rem;
-  line-height: 1.75;
+  margin-bottom: 0.75rem;
+  line-height: 1.8;
   color: #374151;
+}
+
+.article-content :deep(li > p) {
+  margin-top: 0.35rem;
+  margin-bottom: 0.6rem;
 }
 
 .article-content :deep(strong),
 .article-content :deep(b) {
   color: #111827;
   font-weight: 700;
+}
+
+/* Callout 'Baca juga' yang Elegan & Branded */
+.article-content :deep(.article-read-also) {
+  margin: 1.75rem 0;
+  padding: 1rem 1.25rem;
+  background-color: #FEF2F2;
+  border-left: 4px solid #E3000F;
+  border-radius: 0.75rem;
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  transition: all 0.2s ease-in-out;
+}
+
+.article-content :deep(.article-read-also:hover) {
+  background-color: #FEE2E2;
+}
+
+.article-content :deep(.article-read-also a) {
+  color: #1F2937;
+  text-decoration: none;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.article-content :deep(.article-read-also a:hover) {
+  color: #E3000F;
+}
+
+/* Formula Box */
+.article-content :deep(.article-formula-box) {
+  margin: 1.75rem auto;
+  padding: 1.25rem 1.5rem;
+  background-color: #F8FAFC;
+  border: 1px dashed #CBD5E1;
+  border-radius: 0.75rem;
+  text-align: center;
 }
 
 .article-content :deep(img) {

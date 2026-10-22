@@ -209,7 +209,6 @@ const sortLabel = computed(() => {
 const heroFan = ref<HTMLElement | null>(null)
 let fanTimer: ReturnType<typeof setTimeout> | null = null
 let fanRaf = 0
-let resizeCleanup: (() => void) | null = null
 
 onMounted(() => {
   const el = heroFan.value
@@ -221,36 +220,23 @@ onMounted(() => {
     return
   }
 
-  const DELAY = 60        // ms jeda singkat agar DOM stabil sebelum sweep
-  const DURATION = 1350   // ms (durasi pas: anggun, natural, dan tidak lambat)
-  const MAX_ANGLE = 92    // derajat ke kiri & kanan
-  const STEPS = 28        // resolusi lengkungan halus dan sangat efisien di GPU
+  const DELAY = 200       // ms sebelum mulai
+  const DURATION = 1800   // ms lama kipas terbuka
+  const MAX_ANGLE = 92    // derajat ke kiri & kanan dari arah lurus ke atas
+  const STEPS = 40        // makin banyak makin halus lengkungannya
 
-  // Kurva ease-out cubic yang sangat halus dan organik
-  const ease = (t: number) => 1 - Math.pow(1 - t, 3)
-
-  // Cache dimensi SEKALI saja di luar loop frame untuk 100% mencegah Forced Reflow / Layout Thrashing
-  let w = el.offsetWidth || window.innerWidth
-  let h = el.offsetHeight || 500
-  let R = Math.hypot(w, h) * 1.25
-  let cx = w / 2
-
-  const updateDimensions = () => {
-    if (!el) return
-    w = el.offsetWidth || window.innerWidth
-    h = el.offsetHeight || 500
-    R = Math.hypot(w, h) * 1.25
-    cx = w / 2
-  }
-
-  window.addEventListener('resize', updateDimensions, { passive: true })
-  resizeCleanup = () => window.removeEventListener('resize', updateDimensions)
+  const ease = (t: number) =>
+    t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2
 
   const draw = (deg: number) => {
+    const w = el.offsetWidth
+    const h = el.offsetHeight
+    const R = Math.hypot(w, h) * 1.2
+    const cx = w / 2
     const pts = [`${cx}px ${h}px`] // titik putar: bawah tengah
     for (let i = 0; i <= STEPS; i++) {
       const a = ((-deg + (2 * deg * i) / STEPS) * Math.PI) / 180
-      pts.push(`${(cx + R * Math.sin(a)).toFixed(1)}px ${(h - R * Math.cos(a)).toFixed(1)}px`)
+      pts.push(`${cx + R * Math.sin(a)}px ${h - R * Math.cos(a)}px`)
     }
     el.style.clipPath = `polygon(${pts.join(',')})`
   }
@@ -265,10 +251,6 @@ onMounted(() => {
         fanRaf = requestAnimationFrame(tick)
       } else {
         el.style.clipPath = 'none'
-        if (resizeCleanup) {
-          resizeCleanup()
-          resizeCleanup = null
-        }
       }
     }
     fanRaf = requestAnimationFrame(tick)
@@ -278,39 +260,33 @@ onMounted(() => {
 onUnmounted(() => {
   if (fanTimer) clearTimeout(fanTimer)
   if (fanRaf) cancelAnimationFrame(fanRaf)
-  if (resizeCleanup) {
-    resizeCleanup()
-    resizeCleanup = null
-  }
 })
 </script>
 
 <style scoped>
-/* ===== GELOMBANG BAWAH (tetap bergerak terus dengan gerakan halus alami) ===== */
+/* ===== GELOMBANG BAWAH (tetap bergerak terus) ===== */
 .fan-blade {
   transform-box: fill-box;
   transform-origin: 50% 100%;
-  animation: fan-wave 5s ease-in-out infinite;
+  animation: fan-wave 4.5s ease-in-out infinite;
   will-change: transform;
 }
-.fan-blade-2 { animation-delay: .35s; }
+.fan-blade-2 { animation-delay: .3s; }
 
 @keyframes fan-wave {
   0%, 100% { transform: scaleY(1) skewX(0deg); }
-  50%      { transform: scaleY(1.05) skewX(-0.8deg); }
+  50%      { transform: scaleY(1.08) skewX(-1.2deg); }
 }
 
 /* ===== KIPAS TERBUKA: kondisi awal tertutup (titik bawah tengah), dianimasikan lewat JS ===== */
 .hero-fan {
   clip-path: polygon(50% 100%, 50% 100%, 50% 100%);
-  will-change: clip-path;
-  transform: translateZ(0);
 }
 
 /* ===== FADE GELAP -> TERANG ===== */
 .hero-dim {
   background: #000;
-  animation: dim-out 2.4s ease-in-out 0.1s both;
+  animation: dim-out 2.8s ease-in-out 0.2s both;
 }
 
 @keyframes dim-out {
@@ -321,10 +297,10 @@ onUnmounted(() => {
 /* ===== TEKS MUNCUL SETELAH KIPAS HAMPIR TERBUKA ===== */
 .hero-text {
   opacity: 0;
-  transform: translateY(20px);
-  animation: hero-text-in 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.65s forwards;
+  transform: translateY(24px);
+  animation: hero-text-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) 1.1s forwards;
 }
-.hero-text-2 { animation-delay: 0.85s; }
+.hero-text-2 { animation-delay: 1.3s; }
 
 @keyframes hero-text-in {
   to { opacity: 1; transform: translateY(0); }
@@ -332,7 +308,7 @@ onUnmounted(() => {
 
 /* ===== GELOMBANG PUTIH NAIK SETELAH KIPAS TERBUKA ===== */
 .hero-wave {
-  animation: wave-in 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.75s both;
+  animation: wave-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) 1.5s both;
 }
 
 @keyframes wave-in {
@@ -358,7 +334,7 @@ onUnmounted(() => {
 <section class="relative w-full h-[70dvh] min-h-[440px] sm:h-[75dvh] sm:min-h-[500px] md:h-[100dvh] md:min-h-[580px] bg-white overflow-hidden group/hero">
 
   <!-- Wrapper kipas -->
-  <div ref="heroFan" class="hero-fan absolute inset-0 bg-neutral-900">
+  <div ref="heroFan" class="hero-fan absolute inset-0 bg-neutral-900 flex flex-col justify-center">
     <img
       src="/assets/img/hero-berita.webp"
       :alt="isEn ? 'PT Kencana Maju Bersama News' : 'Berita PT Kencana Maju Bersama'"
