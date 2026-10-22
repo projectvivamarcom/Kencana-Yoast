@@ -52,6 +52,10 @@ export interface ResolvedMapsData {
   province?: string | null
   region?: string | null
   postal_code?: string | null
+  phone?: string | null
+  whatsapp?: string | null
+  email?: string | null
+  operating_hours?: string | null
 }
 
 export interface FetchBranchesParams {

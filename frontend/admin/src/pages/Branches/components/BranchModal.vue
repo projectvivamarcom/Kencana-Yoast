@@ -365,6 +365,22 @@ const parseGoogleMapsUrl = async () => {
       form.value.postal_code = data.postal_code
     }
 
+    if (data.phone) {
+      form.value.phone = data.phone
+    }
+
+    if (data.whatsapp) {
+      form.value.whatsapp = data.whatsapp
+    }
+
+    if (data.email) {
+      form.value.email = data.email
+    }
+
+    if (data.operating_hours) {
+      form.value.operating_hours = data.operating_hours
+    }
+
     clearError('latitude')
     clearError('longitude')
 
@@ -372,12 +388,13 @@ const parseGoogleMapsUrl = async () => {
     if (data.place_name) summaryParts.push(data.place_name)
     if (data.city) summaryParts.push(data.city)
     if (data.province) summaryParts.push(data.province)
+    if (data.phone) summaryParts.push(`Telp: ${data.phone}`)
     const summaryText = summaryParts.length > 0 ? ` • ${summaryParts.join(', ')}` : ''
 
     parseUrlMessage.value = {
       type: 'success',
-      text: `Berhasil mengekstrak koordinat akurat (${data.latitude}, ${data.longitude}) & data alamat terisi otomatis${summaryText}`,
-      details: 'Semua kolom Nama Cabang, Alamat Lengkap, Kecamatan, Kota, Provinsi, Wilayah Pulau, dan Pin Peta telah diperbarui.'
+      text: `Berhasil mengekstrak koordinat akurat (${data.latitude}, ${data.longitude}) & data cabang terisi otomatis${summaryText}`,
+      details: `Kolom Nama Cabang, Alamat, Wilayah, Peta, serta Kontak Telepon (${data.phone || 'Sesuai Jaringan'}) & WhatsApp telah diperbarui.`
     }
 
     nextTick(() => {
@@ -586,6 +603,12 @@ const handleSave = () => {
           >
             <Phone class="w-3.5 h-3.5" />
             <span>2. Kontak &amp; Operasional</span>
+            <span
+              v-if="form.phone || form.whatsapp"
+              class="px-1.5 py-0.5 rounded-full text-[9px] bg-emerald-100 text-emerald-700 font-bold ml-0.5"
+            >
+              Terisi
+            </span>
           </button>
         </div>
 
@@ -647,6 +670,27 @@ const handleSave = () => {
                 </div>
                 <div v-if="parseUrlMessage.details" class="mt-1 pl-6 text-[10.5px] text-emerald-700 font-normal">
                   ✨ {{ parseUrlMessage.details }}
+                </div>
+                <!-- Contact Preview Badge -->
+                <div
+                  v-if="parseUrlMessage.type === 'success' && (form.phone || form.whatsapp)"
+                  class="mt-2.5 pt-2 border-t border-emerald-200/70 flex flex-wrap items-center gap-3 text-[11px]"
+                >
+                  <div v-if="form.phone" class="flex items-center gap-1.5 text-emerald-900 font-medium">
+                    <Phone class="w-3.5 h-3.5 text-emerald-600" />
+                    <span>Telepon: <strong class="font-bold font-mono">{{ form.phone }}</strong></span>
+                  </div>
+                  <div v-if="form.whatsapp" class="flex items-center gap-1.5 text-emerald-900 font-medium">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                    <span>WhatsApp: <strong class="font-bold font-mono">{{ form.whatsapp }}</strong></span>
+                  </div>
+                  <button
+                    type="button"
+                    @click="activeTab = 'contact'"
+                    class="text-[10.5px] font-bold text-red-600 hover:text-red-700 underline cursor-pointer ml-auto"
+                  >
+                    Lihat Tab Kontak &rarr;
+                  </button>
                 </div>
               </div>
             </div>

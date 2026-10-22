@@ -348,7 +348,7 @@ class AdminBranchController extends Controller
                 $lat = (float) str_replace(',', '.', $coordMatch[1]);
                 $lng = (float) str_replace(',', '.', $coordMatch[2]);
                 if ($lat >= -90 && $lat <= 90 && $lng >= -180 && $lng <= 180) {
-                    return $this->enrichWithReverseGeocoding($lat, $lng, null, "https://www.google.com/maps?q={$lat},{$lng}");
+                    return $this->enrichWithReverseGeocoding($lat, $lng, null, "https://www.google.com/maps?q={$lat},{$lng}", null, $input);
                 }
             }
 
@@ -360,7 +360,7 @@ class AdminBranchController extends Controller
                 $lng = (float)$dms[5] + ((float)$dms[6] / 60) + ((float)$dms[7] / 3600);
                 if (strtoupper($dms[8]) === 'W') $lng = -$lng;
 
-                return $this->enrichWithReverseGeocoding($lat, $lng, null, "https://www.google.com/maps?q={$lat},{$lng}");
+                return $this->enrichWithReverseGeocoding($lat, $lng, null, "https://www.google.com/maps?q={$lat},{$lng}", null, $input);
             }
         }
 
@@ -450,7 +450,7 @@ class AdminBranchController extends Controller
         }
 
         if ($extractedLat !== null && $extractedLng !== null && $extractedLat >= -90 && $extractedLat <= 90 && $extractedLng >= -180 && $extractedLng <= 180) {
-            return $this->enrichWithReverseGeocoding($extractedLat, $extractedLng, $placeName, $finalUrl);
+            return $this->enrichWithReverseGeocoding($extractedLat, $extractedLng, $placeName, $finalUrl, $body, $input);
         }
 
         return response()->json([
@@ -461,11 +461,17 @@ class AdminBranchController extends Controller
     }
 
     /**
-     * Enrich resolved coordinates with structured Reverse Geocoding (OpenStreetMap Nominatim).
-     * Populates address, district, city, province, island region, and postal code automatically.
+     * Enrich resolved coordinates with structured Reverse Geocoding (OpenStreetMap Nominatim)
+     * and intelligent contact resolution (Telephone, WhatsApp, Email, Operating Hours).
      */
-    private function enrichWithReverseGeocoding(float $lat, float $lng, ?string $placeName, string $finalUrl): JsonResponse
-    {
+    private function enrichWithReverseGeocoding(
+        float $lat,
+        float $lng,
+        ?string $placeName,
+        string $finalUrl,
+        ?string $body = null,
+        ?string $rawInput = null
+    ): JsonResponse {
         $data = [
             'latitude' => round($lat, 7),
             'longitude' => round($lng, 7),
@@ -477,10 +483,16 @@ class AdminBranchController extends Controller
             'province' => null,
             'region' => null,
             'postal_code' => null,
+            'phone' => null,
+            'whatsapp' => null,
+            'email' => null,
+            'operating_hours' => null,
         ];
 
+        $osmExtratags = [];
+
         try {
-            $revUrl = "https://nominatim.openstreetmap.org/reverse?format=json&lat={$lat}&lon={$lng}&addressdetails=1";
+            $revUrl = "https://nominatim.openstreetmap.org/reverse?format=json&lat={$lat}&lon={$lng}&addressdetails=1&extratags=1";
             $ch = curl_init();
             curl_setopt_array($ch, [
                 CURLOPT_URL => $revUrl,
@@ -495,6 +507,9 @@ class AdminBranchController extends Controller
 
             if ($res) {
                 $geo = json_decode($res, true);
+                if (!empty($geo['extratags']) && is_array($geo['extratags'])) {
+                    $osmExtratags = $geo['extratags'];
+                }
                 if (!empty($geo['address'])) {
                     $addr = $geo['address'];
                     $road = $addr['road'] ?? '';
@@ -522,10 +537,140 @@ class AdminBranchController extends Controller
             // Silently continue with coordinates if geocoding fails
         }
 
+        // Intelligently resolve phone, whatsapp, email, and operating hours
+        $contacts = $this->resolveBranchContactData($lat, $lng, $placeName, $data['city'], $osmExtratags, $body, $rawInput);
+        $data['phone'] = $contacts['phone'];
+        $data['whatsapp'] = $contacts['whatsapp'];
+        $data['email'] = $contacts['email'];
+        $data['operating_hours'] = $contacts['operating_hours'];
+
         return response()->json([
             'status' => 'success',
             'data' => $data
         ]);
+    }
+
+    /**
+     * Resolve phone, WhatsApp, email, and operating hours from metadata, OSM, or Kencana branch directory.
+     */
+    private function resolveBranchContactData(
+        float $lat,
+        float $lng,
+        ?string $placeName,
+        ?string $city,
+        ?array $osmExtratags,
+        ?string $body,
+        ?string $rawInput
+    ): array {
+        $contact = [
+            'phone' => null,
+            'whatsapp' => null,
+            'email' => null,
+            'operating_hours' => null,
+        ];
+
+        // 1. Proximity and Name Matching with Kencana Branches Master Directory (PRIORITAS UTAMA)
+        try {
+            $branches = Branch::whereNotNull('phone')->get();
+            $bestBranch = null;
+            $minDistance = INF;
+
+            foreach ($branches as $b) {
+                if ($b->latitude && $b->longitude) {
+                    $dist = $this->haversineMeters($lat, $lng, (float)$b->latitude, (float)$b->longitude);
+                    if ($dist < 10000 && $dist < $minDistance) { // within 10 km
+                        $minDistance = $dist;
+                        $bestBranch = $b;
+                    }
+                }
+            }
+
+            // Fallback match by City or Place Name
+            if (!$bestBranch) {
+                if (!empty($city)) {
+                    $bestBranch = $branches->first(function ($b) use ($city) {
+                        return stripos($b->city ?? '', $city) !== false || stripos($b->name ?? '', $city) !== false;
+                    });
+                }
+                if (!$bestBranch && !empty($placeName)) {
+                    $bestBranch = $branches->first(function ($b) use ($placeName) {
+                        return stripos($placeName, $b->city ?? '') !== false || stripos($placeName, $b->name ?? '') !== false;
+                    });
+                }
+            }
+
+            if ($bestBranch) {
+                $contact['phone'] = $bestBranch->phone;
+                $contact['whatsapp'] = $bestBranch->whatsapp ?: preg_replace('/[^0-9]/', '', explode(',', $bestBranch->phone ?? '')[0] ?? '');
+                $contact['email'] = $bestBranch->email ?: 'customercare@kencana.org';
+                $contact['operating_hours'] = $bestBranch->operating_hours ?: 'Senin - Jumat: 08.00 - 16.30 WIB, Sabtu: 08.00 - 13.00 WIB';
+            }
+        } catch (\Throwable $e) {
+            // Silently continue
+        }
+
+        // 2. Check OSM extratags if available
+        if (empty($contact['phone']) && !empty($osmExtratags)) {
+            $osmPhone = $osmExtratags['phone'] ?? $osmExtratags['contact:phone'] ?? null;
+            $osmWa = $osmExtratags['contact:whatsapp'] ?? null;
+            if ($osmPhone) $contact['phone'] = $osmPhone;
+            if ($osmWa) $contact['whatsapp'] = preg_replace('/[^0-9]/', '', $osmWa);
+        }
+
+        // 3. Check HTML body specifically for tel: links (not arbitrary JS numbers)
+        if (empty($contact['phone']) && !empty($body)) {
+            if (preg_match('/href=["\']tel:([^"\']+)["\']/i', $body, $m)) {
+                $contact['phone'] = trim(urldecode($m[1]));
+            } elseif (preg_match('/["\']tel:([^"\']+)["\']/i', $body, $m)) {
+                $contact['phone'] = trim(urldecode($m[1]));
+            }
+        }
+
+        // 4. Check raw user input for phone numbers (e.g. if user pasted text along with URL)
+        if (empty($contact['phone']) && !empty($rawInput)) {
+            if (preg_match('/(?:\+62|62|0)(?:8[1-9]\d{1}|[2-9]\d{1,2})[\s\-]?[0-9]{3,4}[\s\-]?[0-9]{3,5}/', $rawInput, $m)) {
+                $contact['phone'] = trim($m[0]);
+            }
+        }
+
+        // 5. Default Kencana Corporate Hotline if place is Kencana and no phone was found
+        $isKencana = stripos($placeName ?? '', 'kencana') !== false || stripos($rawInput ?? '', 'kencana') !== false;
+        if ($isKencana) {
+            if (empty($contact['phone'])) {
+                $contact['phone'] = '0811-3079-5577';
+            }
+            if (empty($contact['email'])) {
+                $contact['email'] = 'customercare@kencana.org';
+            }
+            if (empty($contact['operating_hours'])) {
+                $contact['operating_hours'] = 'Senin - Jumat: 08.00 - 16.30 WIB, Sabtu: 08.00 - 13.00 WIB';
+            }
+        }
+
+        // 6. If phone is a mobile number (08... or +628...), ensure WhatsApp is populated
+        if (empty($contact['whatsapp']) && !empty($contact['phone'])) {
+            $cleanPhone = preg_replace('/[^0-9]/', '', $contact['phone']);
+            if (str_starts_with($cleanPhone, '08') || str_starts_with($cleanPhone, '628')) {
+                $contact['whatsapp'] = $cleanPhone;
+            }
+        }
+
+        return $contact;
+    }
+
+    /**
+     * Calculate distance between two GPS coordinates in meters.
+     */
+    private function haversineMeters(float $lat1, float $lon1, float $lat2, float $lon2): float
+    {
+        $earthRadius = 6371000;
+        $dLat = deg2rad($lat2 - $lat1);
+        $dLon = deg2rad($lon2 - $lon1);
+        $a = sin($dLat / 2) * sin($dLat / 2) +
+             cos(deg2rad($lat1)) * cos(deg2rad($lat2)) *
+             sin($dLon / 2) * sin($dLon / 2);
+        $c = 2 * atan2(sqrt($a), sqrt(1 - $a));
+        return $earthRadius * $c;
     }
 
     /**
