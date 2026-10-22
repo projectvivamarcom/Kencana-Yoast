@@ -68,17 +68,42 @@ const getBranchTypeLabel = (type: string) => {
   }
 }
 
-const parsePhones = (phoneStr?: string): { raw: string; tel: string }[] => {
+const parsePhones = (phoneStr?: string, branchName = ''): { raw: string; href: string; isMobile: boolean; target?: string; rel?: string; title: string }[] => {
   if (!phoneStr) return []
   return phoneStr
     .split(/[,\/]/)
     .map(p => p.trim())
     .filter(Boolean)
-    .map(p => ({
-      raw: p,
-      tel: p.replace(/[^0-9+]/g, '')
-    }))
-    .filter(p => p.tel.length >= 5)
+    .map(p => {
+      const cleanDigits = p.replace(/[^0-9]/g, '')
+      const isMobile = cleanDigits.startsWith('08') || cleanDigits.startsWith('628') || cleanDigits.startsWith('8')
+
+      if (isMobile) {
+        let waNumber = cleanDigits
+        if (waNumber.startsWith('08')) {
+          waNumber = '62' + waNumber.slice(1)
+        } else if (waNumber.startsWith('8')) {
+          waNumber = '62' + waNumber
+        }
+        const text = encodeURIComponent(`Halo Kencana, saya ingin menanyakan produk baja ringan di cabang ${branchName || 'Kencana'}`)
+        return {
+          raw: p,
+          href: `https://wa.me/${waNumber}?text=${text}`,
+          isMobile: true,
+          target: '_blank',
+          rel: 'noopener noreferrer',
+          title: `Chat WhatsApp: ${p}`
+        }
+      }
+
+      return {
+        raw: p,
+        href: `tel:${p.replace(/[^0-9+]/g, '')}`,
+        isMobile: false,
+        title: `Telepon: ${p}`
+      }
+    })
+    .filter(p => p.href.length >= 8)
 }
 
 // ========== PAGINATION (6 ITEMS PER PAGE & MAX 5 PAGE BUTTONS) ==========
@@ -616,15 +641,20 @@ onUnmounted(() => {
                 <div v-if="branch.phone" class="flex items-start gap-1.5 sm:gap-2">
                   <Phone class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-emerald-600 shrink-0 mt-0.5" />
                   <div class="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[11px] sm:text-xs">
-                    <template v-for="(p, idx) in parsePhones(branch.phone)" :key="idx">
+                    <template v-for="(p, idx) in parsePhones(branch.phone, branch.name)" :key="idx">
                       <a 
-                        :href="`tel:${p.tel}`" 
-                        class="font-semibold text-emerald-700 hover:text-emerald-800 hover:underline inline-block"
-                        :title="`${t('branches.call')}: ${p.raw}`"
+                        :href="p.href"
+                        :target="p.target"
+                        :rel="p.rel"
+                        class="font-semibold text-emerald-700 hover:text-emerald-800 hover:underline inline-flex items-center gap-1"
+                        :title="p.title"
                       >
-                        {{ p.raw }}
+                        <svg v-if="p.isMobile" class="w-3 h-3 text-emerald-600 shrink-0 inline-block" viewBox="0 0 24 24" fill="currentColor">
+                          <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/>
+                        </svg>
+                        <span>{{ p.raw }}</span>
                       </a>
-                      <span v-if="idx < parsePhones(branch.phone).length - 1" class="text-slate-400 font-normal">/</span>
+                      <span v-if="idx < parsePhones(branch.phone, branch.name).length - 1" class="text-slate-400 font-normal">/</span>
                     </template>
                   </div>
                 </div>
