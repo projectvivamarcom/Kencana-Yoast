@@ -270,15 +270,39 @@ onUnmounted(() => {
   clip-path: polygon(50% 100%, 50% 100%, 50% 100%);
 }
 
-/* ===== FADE GELAP -> TERANG ===== */
-.hero-dim {
-  background: #000;
-  animation: dim-out 2.8s ease-in-out 0.2s both;
+/* ===== FADE-IN FROM DARK / LIGHTS-ON EFFECT (GELAP KE TERANG, TIDAK STAY) ===== */
+.hero-glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 120% 90% at 50% 100%,
+    rgba(255, 255, 255, 0.35) 0%,
+    rgba(255, 235, 200, 0.18) 30%,
+    rgba(10, 15, 25, 0.6) 65%,
+    rgba(0, 0, 0, 0.95) 100%
+  );
+  animation: lights-on 2.6s cubic-bezier(0.22, 1, 0.36, 1) 0.15s forwards;
+  will-change: opacity;
 }
 
-@keyframes dim-out {
-  0%   { opacity: 1; }
-  100% { opacity: 0; }
+@keyframes lights-on {
+  0% {
+    /* 1. Mulai Gelap: Seluruh hero diselimuti kegelapan dramatis */
+    opacity: 1;
+  }
+  35% {
+    /* 2. Lights-on: Gradasi cahaya menyala dari bawah ke atas seiring kipas mekar */
+    opacity: 0.9;
+  }
+  70% {
+    /* 3. Perlahan Terang: Kegelapan terangkat menyinari gambar */
+    opacity: 0.35;
+  }
+  100% {
+    /* 4. Selesai: Pudar total ke tampilan gambar normal (TIDAK STAY) */
+    opacity: 0;
+  }
 }
 
 /* ===== TEKS MUNCUL SETELAH KIPAS HAMPIR TERBUKA ===== */
@@ -307,7 +331,7 @@ onUnmounted(() => {
 @media (prefers-reduced-motion: reduce) {
   .fan-blade { animation: none; }
   .hero-fan { clip-path: none; }
-  .hero-dim { animation: none; opacity: 0; }
+  .hero-glow, .hero-dim { animation: none; opacity: 0; }
   .hero-text { animation: none; opacity: 1; transform: none; }
   .hero-wave { animation: none; }
 }
@@ -315,7 +339,7 @@ onUnmounted(() => {
 <template>
   <div class="space-y-10 sm:space-y-14 pb-24 bg-white">
   <!-- ========== HERO SECTION ========== -->
-<section class="relative w-full h-[70dvh] min-h-[440px] sm:h-[75dvh] sm:min-h-[500px] md:h-[100dvh] md:min-h-[580px] bg-white overflow-hidden group/hero">
+<section class="relative w-full h-[70dvh] min-h-[440px] sm:h-[75dvh] sm:min-h-[500px] md:h-[100dvh] md:min-h-[580px] bg-neutral-900 overflow-hidden group/hero">
 
   <!-- Wrapper kipas -->
   <div ref="heroFan" class="hero-fan absolute inset-0 bg-neutral-900 flex flex-col justify-center">
