@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, computed, onMounted, onUnmounted } from 'vue'
+import { ref, computed, onMounted, onUnmounted, nextTick } from 'vue'
 import { 
   X, 
   ChevronLeft, 
@@ -22,8 +22,12 @@ const { t, locale } = useI18n()
 const trophyGroupRef = ref<HTMLElement | null>(null)
 const testimonialImageRef = ref<HTMLElement | null>(null)
 const testimonialTextRef = ref<HTMLElement | null>(null)
+const rollOnSiteSectionRef = ref<HTMLElement | null>(null)
+const rollOnSiteVideoRef = ref<HTMLVideoElement | null>(null)
+const isVideoLoaded = ref(false)
 let trophyObserver: IntersectionObserver | null = null
 let testimonialObserver: IntersectionObserver | null = null
+let videoObserver: IntersectionObserver | null = null
 
 interface TrophyItem {
   id: number
@@ -134,6 +138,24 @@ const handleKeydown = (e: KeyboardEvent) => {
 onMounted(() => {
   window.addEventListener('keydown', handleKeydown)
 
+  // Lazy-load & Autoplay Background Video 500px before scroll
+  if (rollOnSiteSectionRef.value) {
+    videoObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          isVideoLoaded.value = true
+          nextTick(() => {
+            if (rollOnSiteVideoRef.value) {
+              rollOnSiteVideoRef.value.play().catch(() => {})
+            }
+          })
+          videoObserver?.disconnect()
+        }
+      })
+    }, { rootMargin: '500px 0px 500px 0px' })
+    videoObserver.observe(rollOnSiteSectionRef.value)
+  }
+
   // ─── Scroll Reveal Setup ──────────────────────────────────────────────────
   if (typeof window === 'undefined') return
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -198,6 +220,7 @@ onUnmounted(() => {
   window.removeEventListener('keydown', handleKeydown)
   trophyObserver?.disconnect()
   testimonialObserver?.disconnect()
+  videoObserver?.disconnect()
 })
 
 // Testimonial Data (#SobatKENCANA)
@@ -221,21 +244,24 @@ const testimonial = computed(() => {
     <!-- 1. "Proyek Roll On Site" Section with Local Video Background -->
     <section
       id="roll-on-site"
+      ref="rollOnSiteSectionRef"
       class="relative w-full min-h-[500px] sm:min-h-[540px] lg:min-h-0 lg:h-screen lg:h-[100dvh] overflow-hidden bg-slate-950 text-white select-none flex items-center lg:items-end"
     >
       <!-- Background Local Video -->
       <div class="absolute inset-0 overflow-hidden pointer-events-none z-0">
         <video
+          ref="rollOnSiteVideoRef"
           class="absolute inset-0 w-full h-full object-cover"
           autoplay
           muted
           loop
           playsinline
           disablepictureinpicture
-          preload="auto"
-          poster="/assets/img/home/fotovid.jpeg"
+          preload="none"
+          poster="/assets/img/home/fotovid.webp"
         >
           <source
+            v-if="isVideoLoaded"
             src="/assets/img/vid/KOMPILASI ROS KENCANA.mp4"
             type="video/mp4"
           />
@@ -295,7 +321,7 @@ const testimonial = computed(() => {
               shrink-0 border border-white/30"
             >
               <img
-                src="/assets/img/home/fotovid.jpeg"
+                src="/assets/img/home/fotovid.webp"
                 alt="Proyek Roll On Site Kencana"
                 class="w-full h-full object-cover rounded-xl"
                 loading="lazy"

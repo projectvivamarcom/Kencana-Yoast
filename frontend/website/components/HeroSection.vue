@@ -10,7 +10,7 @@ let timer: ReturnType<typeof setInterval> | null = null
 
 const slides = computed(() => [
   {
-    image: '/assets/img/hero-section-1-new.png',
+    image: '/assets/img/hero-section-1-new.webp',
     title: t('home.hero_slide1_title'),
     highlight: 'KENCANA',
     buttonText: t('common.our_projects'),
@@ -76,6 +76,9 @@ onUnmounted(() => {
         :src="slide.image"
         :alt="slide.title"
         class="absolute inset-0 w-full h-full object-cover object-center pointer-events-none select-none transition-transform duration-1000 ease-out"
+        :loading="idx === 0 ? 'eager' : 'lazy'"
+        :fetchpriority="idx === 0 ? 'high' : 'auto'"
+        :decoding="idx === 0 ? 'sync' : 'async'"
       />
       <!-- Figma Standard Overlay #00000066 -->
       <div class="absolute inset-0 bg-[#00000066]" aria-hidden="true"></div>

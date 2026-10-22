@@ -159,10 +159,9 @@ onMounted(() => {
     applyAllModelColors()
   })
 
-  const timer = setInterval(() => {
+  setTimeout(() => {
     applyAllModelColors()
-  }, 350)
-  setTimeout(() => clearInterval(timer), 8000)
+  }, 1200)
 })
 
 useSeoMeta({
@@ -599,7 +598,7 @@ onMounted(() => {
             muted
             loop
             playsinline
-            preload="auto"
+            preload="metadata"
             poster="/assets/img/vid/sejarah-kencana-poster.webp"
             class="w-full h-full object-cover cursor-pointer select-none"
             @click="toggleVideoPlay"
@@ -836,7 +835,7 @@ onMounted(() => {
           data-model-id="ceiling"
           src="/models/Ceiling-3D-Embos.glb"
           alt="3D Model Keunggulan Produk Ceiling 3D KENCANA Cherry Wood"
-          loading="eager"
+          loading="lazy"
           camera-controls
           auto-rotate
           auto-rotate-delay="0"
@@ -860,7 +859,7 @@ onMounted(() => {
           data-model-id="atap"
           src="/assets/roofing-walling/atap/Econine.glb"
           alt="3D Model Keunggulan Produk Atap Baja Ringan KENCANA Econine"
-          loading="eager"
+          loading="lazy"
           camera-controls
           auto-rotate
           auto-rotate-delay="0"
@@ -885,7 +884,7 @@ onMounted(() => {
           data-model-id="airclad"
           src="/assets/roofing-walling/atap/Airclad.glb"
           alt="3D Model Keunggulan Produk Dinding Ventilasi KENCANA Airclad Coklat Bengkalis"
-          loading="eager"
+          loading="lazy"
           camera-controls
           auto-rotate
           auto-rotate-delay="0"
