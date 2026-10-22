@@ -40,6 +40,10 @@ export function useCareers() {
   const isDeleteModalOpen = ref(false)
   const jobToDelete = ref<JobPosting | null>(null)
 
+  const isDeleteApplicantModalOpen = ref(false)
+  const applicantToDelete = ref<CareerApplication | null>(null)
+  const isBulkDeleteAppModalOpen = ref(false)
+
   const isCandidateModalOpen = ref(false)
   const selectedCandidateId = ref<number | null>(null)
 
@@ -80,7 +84,6 @@ export function useCareers() {
       const res = await careerService.getApplications(params)
       applications.value = res.data
       appStats.value = res.stats || {}
-      selectedAppIds.value = [] // reset selection
     } catch (err) {
       console.error('Failed to fetch applications', err)
     } finally {
@@ -88,7 +91,7 @@ export function useCareers() {
     }
   }
 
-  // ─── JOB ACTIONS ──────────────────────────────────────────
+  // ─── ACTIONS: JOBS ────────────────────────────────────────
   function openNewJobModal() {
     jobToEdit.value = null
     isJobModalOpen.value = true
@@ -145,7 +148,7 @@ export function useCareers() {
     fetchJobs()
   }
 
-  // ─── APPLICANT ACTIONS ────────────────────────────────────
+  // ─── ACTIONS: APPLICANTS ──────────────────────────────────
   function viewCandidate(id: number) {
     selectedCandidateId.value = id
     isCandidateModalOpen.value = true
@@ -154,6 +157,47 @@ export function useCareers() {
   function openEmailModal(candidate: CareerApplication) {
     candidateForEmail.value = candidate
     isEmailModalOpen.value = true
+  }
+
+  function requestDeleteApplicant(app: CareerApplication) {
+    applicantToDelete.value = app
+    isDeleteApplicantModalOpen.value = true
+  }
+
+  async function confirmDeleteApplicant() {
+    if (!applicantToDelete.value) return
+    const app = applicantToDelete.value
+    try {
+      const res = await careerService.deleteApplication(app.id)
+      noticeMessage.value = res.message || `Data lamaran "${app.full_name}" berhasil dihapus.`
+      isDeleteApplicantModalOpen.value = false
+      selectedAppIds.value = selectedAppIds.value.filter(id => id !== app.id)
+      applicantToDelete.value = null
+      await fetchApplications()
+      await fetchJobs()
+    } catch (err: any) {
+      alert(err.response?.data?.message || 'Gagal menghapus data lamaran.')
+    }
+  }
+
+  function requestBulkDeleteApplicants() {
+    if (selectedAppIds.value.length === 0) return
+    isBulkDeleteAppModalOpen.value = true
+  }
+
+  async function confirmBulkDeleteApplicants() {
+    if (selectedAppIds.value.length === 0) return
+    const count = selectedAppIds.value.length
+    try {
+      const res = await careerService.bulkDeleteApplications(selectedAppIds.value)
+      noticeMessage.value = res.message || `Sebanyak ${count} data lamaran berhasil dihapus.`
+      isBulkDeleteAppModalOpen.value = false
+      selectedAppIds.value = []
+      await fetchApplications()
+      await fetchJobs()
+    } catch (err: any) {
+      alert(err.response?.data?.message || 'Gagal menghapus data pelamar terpilih.')
+    }
   }
 
   async function handleBulkStatusChange(status: string) {
@@ -210,6 +254,9 @@ export function useCareers() {
     jobToExtend,
     isDeleteModalOpen,
     jobToDelete,
+    isDeleteApplicantModalOpen,
+    applicantToDelete,
+    isBulkDeleteAppModalOpen,
     isCandidateModalOpen,
     selectedCandidateId,
     isEmailModalOpen,
@@ -224,6 +271,10 @@ export function useCareers() {
     openExtendModal,
     requestDeleteJob,
     confirmDeleteJob,
+    requestDeleteApplicant,
+    confirmDeleteApplicant,
+    requestBulkDeleteApplicants,
+    confirmBulkDeleteApplicants,
     onJobSaved,
     onJobClosed,
     onJobExtended,
@@ -234,4 +285,3 @@ export function useCareers() {
     onEmailSent,
   }
 }
-

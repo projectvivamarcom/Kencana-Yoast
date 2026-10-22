@@ -37,6 +37,9 @@ const {
   jobToExtend,
   isDeleteModalOpen,
   jobToDelete,
+  isDeleteApplicantModalOpen,
+  applicantToDelete,
+  isBulkDeleteAppModalOpen,
   isCandidateModalOpen,
   selectedCandidateId,
   isEmailModalOpen,
@@ -51,6 +54,10 @@ const {
   openExtendModal,
   requestDeleteJob,
   confirmDeleteJob,
+  requestDeleteApplicant,
+  confirmDeleteApplicant,
+  requestBulkDeleteApplicants,
+  confirmBulkDeleteApplicants,
   onJobSaved,
   onJobClosed,
   onJobExtended,
@@ -527,6 +534,8 @@ watch(jobs, (newJobs) => {
         @view-candidate="viewCandidate"
         @open-email="openEmailModal"
         @bulk-status="handleBulkStatusChange"
+        @delete-applicant="requestDeleteApplicant"
+        @bulk-delete="requestBulkDeleteApplicants"
       />
     </div>
 
@@ -566,6 +575,27 @@ watch(jobs, (newJobs) => {
       :item-name="jobToDelete?.title"
       @confirm="confirmDeleteJob"
       @cancel="isDeleteModalOpen = false"
+    />
+
+    <!-- 4b. Delete Single Applicant Modal (Super Admin only) -->
+    <ConfirmDeleteModal 
+      :is-open="isDeleteApplicantModalOpen"
+      title="Hapus Data Lamaran Pelamar"
+      message="Apakah Anda yakin ingin menghapus data lamaran ini dari sistem? Berkas dan riwayat email terkait akan ikut terhapus."
+      :item-name="applicantToDelete ? `${applicantToDelete.full_name} (${applicantToDelete.job_title})` : ''"
+      confirm-label="Hapus Lamaran"
+      @confirm="confirmDeleteApplicant"
+      @cancel="isDeleteApplicantModalOpen = false"
+    />
+
+    <!-- 4c. Bulk Delete Applicants Modal (Super Admin only) -->
+    <ConfirmDeleteModal 
+      :is-open="isBulkDeleteAppModalOpen"
+      title="Hapus Masal Data Lamaran"
+      :message="`Apakah Anda yakin ingin menghapus seluruh ${selectedAppIds.length} data lamaran yang dipilih? Tindakan ini permanen dan tidak dapat dibatalkan.`"
+      confirm-label="Hapus Seluruh Terpilih"
+      @confirm="confirmBulkDeleteApplicants"
+      @cancel="isBulkDeleteAppModalOpen = false"
     />
 
     <!-- 5. Full Candidate Details Modal -->

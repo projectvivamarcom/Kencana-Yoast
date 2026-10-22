@@ -625,6 +625,67 @@ class AdminCareerController extends Controller
     }
 
     /**
+     * Delete single application (Restricted to Super Admin role only).
+     */
+    public function destroyApplication(Request $request, int $id): JsonResponse
+    {
+        $user = $request->user();
+        $isSuperAdmin = $user && ($user->hasRole('super_admin') || ($user->role ?? null) === 'super_admin');
+        if (!$isSuperAdmin) {
+            return response()->json([
+                'status'  => 'error',
+                'message' => 'Akses ditolak. Fitur hapus pelamar hanya diperuntukkan bagi role Super Admin.',
+            ], 403);
+        }
+
+        $application = CareerApplication::findOrFail($id);
+        $applicantName = $application->full_name;
+        $jobTitle = $application->job_title;
+
+        // Cascade delete related logs and application
+        \App\Models\CareerEmailLog::where('career_application_id', $application->id)->delete();
+        $application->delete();
+
+        return response()->json([
+            'status'  => 'success',
+            'message' => "Data lamaran untuk {$applicantName} ({$jobTitle}) berhasil dihapus.",
+        ]);
+    }
+
+    /**
+     * Bulk delete applications (Restricted to Super Admin role only).
+     */
+    public function bulkDestroyApplications(Request $request): JsonResponse
+    {
+        $user = $request->user();
+        $isSuperAdmin = $user && ($user->hasRole('super_admin') || ($user->role ?? null) === 'super_admin');
+        if (!$isSuperAdmin) {
+            return response()->json([
+                'status'  => 'error',
+                'message' => 'Akses ditolak. Fitur hapus pelamar hanya diperuntukkan bagi role Super Admin.',
+            ], 403);
+        }
+
+        $validator = Validator::make($request->all(), [
+            'ids'   => ['required', 'array', 'min:1'],
+            'ids.*' => ['integer'],
+        ]);
+
+        if ($validator->fails()) {
+            return response()->json(['status' => 'error', 'errors' => $validator->errors()], 422);
+        }
+
+        $ids = $request->ids;
+        \App\Models\CareerEmailLog::whereIn('career_application_id', $ids)->delete();
+        $deleted = CareerApplication::whereIn('id', $ids)->delete();
+
+        return response()->json([
+            'status'  => 'success',
+            'message' => "Sebanyak {$deleted} data lamaran berhasil dihapus.",
+        ]);
+    }
+
+    /**
      * Send email to candidate with custom template & sender.
      */
     public function sendEmail(Request $request, int $id): JsonResponse

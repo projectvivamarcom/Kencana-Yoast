@@ -394,6 +394,8 @@ Route::prefix('v1')->group(function () {
         Route::post('/applications/bulk-status', [\App\Http\Controllers\Api\AdminCareerController::class, 'bulkUpdateStatus']);
         Route::post('/applications/{id}/send-email', [\App\Http\Controllers\Api\AdminCareerController::class, 'sendEmail']);
         Route::get('/applications/{id}/email-logs', [\App\Http\Controllers\Api\AdminCareerController::class, 'getEmailLogs']);
+        Route::delete('/applications/{id}', [\App\Http\Controllers\Api\AdminCareerController::class, 'destroyApplication']);
+        Route::post('/applications/bulk-delete', [\App\Http\Controllers\Api\AdminCareerController::class, 'bulkDestroyApplications']);
     });
 
     // Public job listings (no auth — Nuxt frontend /karir page)

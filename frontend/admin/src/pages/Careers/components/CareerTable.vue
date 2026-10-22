@@ -36,6 +36,7 @@ function getStatusBadge(job: JobPosting) {
           <tr>
             <th class="px-5 py-3.5 font-semibold min-w-[240px]">Posisi Lowongan</th>
             <th class="px-4 py-3.5 font-semibold min-w-[180px]">Departemen &amp; Lokasi</th>
+            <th class="px-4 py-3.5 font-semibold text-center whitespace-nowrap">Tanggal Upload</th>
             <th class="px-4 py-3.5 font-semibold text-center">Batas Waktu</th>
             <th class="px-4 py-3.5 font-semibold text-center">Tayangan</th>
             <th class="px-4 py-3.5 font-semibold text-center">Pelamar</th>
@@ -67,6 +68,11 @@ function getStatusBadge(job: JobPosting) {
             <td class="px-4 py-3.5">
               <span class="font-medium text-slate-800 block">{{ job.department || 'Umum / Lainnya' }}</span>
               <span class="text-slate-400 text-[11px]">{{ job.location || 'Semua Cabang' }}</span>
+            </td>
+
+            <!-- Tanggal Upload (Created At) -->
+            <td class="px-4 py-3.5 text-center whitespace-nowrap text-slate-600 text-[11px] font-medium">
+              {{ job.created_at ? new Date(job.created_at).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' }) : '-' }}
             </td>
 
             <!-- Deadline -->
@@ -162,7 +168,7 @@ function getStatusBadge(job: JobPosting) {
 
           <!-- Empty State -->
           <tr v-if="jobs.length === 0">
-            <td colspan="8" class="px-5 py-14 text-center text-slate-400">
+            <td colspan="9" class="px-5 py-14 text-center text-slate-400">
               <div class="space-y-1.5">
                 <p class="font-semibold text-slate-700 text-sm">Tidak ada lowongan yang sesuai</p>
                 <p class="text-xs text-slate-400">Silakan ubah filter pencarian atau buat lowongan pekerjaan baru.</p>

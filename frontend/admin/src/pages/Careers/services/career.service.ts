@@ -102,6 +102,16 @@ export const careerService = {
     return res.data
   },
 
+  async deleteApplication(id: number): Promise<{ message: string }> {
+    const res = await laravelClient.delete(`/admin/careers/applications/${id}`)
+    return res.data
+  },
+
+  async bulkDeleteApplications(ids: number[]): Promise<{ message: string }> {
+    const res = await laravelClient.post('/admin/careers/applications/bulk-delete', { ids })
+    return res.data
+  },
+
   async sendEmail(id: number, payload: {
     sender_email: string
     sender_name?: string
