@@ -411,6 +411,7 @@ Route::prefix('v1')->group(function () {
         Route::get('/stats', [\App\Http\Controllers\Api\AdminBranchController::class, 'stats']);
         Route::get('/', [\App\Http\Controllers\Api\AdminBranchController::class, 'index']);
         Route::post('/', [\App\Http\Controllers\Api\AdminBranchController::class, 'store']);
+        Route::post('/resolve-maps-url', [\App\Http\Controllers\Api\AdminBranchController::class, 'resolveMapsUrl']);
         Route::post('/seed-default', [\App\Http\Controllers\Api\AdminBranchController::class, 'seedDefault']);
         Route::get('/{id}', [\App\Http\Controllers\Api\AdminBranchController::class, 'show']);
         Route::put('/{id}', [\App\Http\Controllers\Api\AdminBranchController::class, 'update']);

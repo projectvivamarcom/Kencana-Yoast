@@ -321,6 +321,233 @@ class AdminBranchController extends Controller
     }
 
     /**
+     * Resolve Google Maps URL, shortlink (maps.app.goo.gl, goo.gl/maps), iframe embed,
+     * or raw coordinates into latitude, longitude, and place name.
+     */
+    public function resolveMapsUrl(Request $request): JsonResponse
+    {
+        $input = trim((string) $request->input('url', ''));
+
+        if (empty($input)) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Input URL atau koordinat Google Maps tidak boleh kosong.'
+            ], 422);
+        }
+
+        // 1. If iframe was pasted, extract src URL
+        if (preg_match('/src=["\']([^"\']+)["\']/i', $input, $iframeMatch)) {
+            $input = html_entity_decode($iframeMatch[1]);
+        }
+
+        // 2. Direct raw coordinate check (e.g. "-7.2575, 112.7521" or "-7,2575, 112,7521")
+        $cleanCoord = trim($input);
+        if (!str_starts_with(strtolower($cleanCoord), 'http') && !str_contains($cleanCoord, 'maps.')) {
+            // Check decimal coordinates: accepts dot or comma as decimal separator
+            if (preg_match('/^(-?\d+(?:[.,]\d+)?)[,\s]+(-?\d+(?:[.,]\d+)?)$/', $cleanCoord, $coordMatch)) {
+                $lat = (float) str_replace(',', '.', $coordMatch[1]);
+                $lng = (float) str_replace(',', '.', $coordMatch[2]);
+                if ($lat >= -90 && $lat <= 90 && $lng >= -180 && $lng <= 180) {
+                    return $this->enrichWithReverseGeocoding($lat, $lng, null, "https://www.google.com/maps?q={$lat},{$lng}");
+                }
+            }
+
+            // Check DMS format (e.g. 7°15'27.0"S 112°45'07.6"E)
+            $dmsPattern = '/(\d+)°(\d+)\'([\d.]+)"?([NSns])\s*[,]?\s*(\d+)°(\d+)\'([\d.]+)"?([EWew])/';
+            if (preg_match($dmsPattern, $cleanCoord, $dms)) {
+                $lat = (float)$dms[1] + ((float)$dms[2] / 60) + ((float)$dms[3] / 3600);
+                if (strtoupper($dms[4]) === 'S') $lat = -$lat;
+                $lng = (float)$dms[5] + ((float)$dms[6] / 60) + ((float)$dms[7] / 3600);
+                if (strtoupper($dms[8]) === 'W') $lng = -$lng;
+
+                return $this->enrichWithReverseGeocoding($lat, $lng, null, "https://www.google.com/maps?q={$lat},{$lng}");
+            }
+        }
+
+        // 3. Prep HTTP URL
+        $url = $input;
+        if (!preg_match('#^https?://#i', $url)) {
+            $url = 'https://' . $url;
+        }
+
+        $finalUrl = $url;
+        $body = '';
+
+        // Follow redirect using cURL (handles maps.app.goo.gl and goo.gl)
+        $ch = curl_init();
+        curl_setopt_array($ch, [
+            CURLOPT_URL => $url,
+            CURLOPT_RETURNTRANSFER => true,
+            CURLOPT_FOLLOWLOCATION => true,
+            CURLOPT_MAXREDIRS => 10,
+            CURLOPT_TIMEOUT => 10,
+            CURLOPT_CONNECTTIMEOUT => 5,
+            CURLOPT_USERAGENT => 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36',
+            CURLOPT_SSL_VERIFYPEER => false,
+            CURLOPT_SSL_VERIFYHOST => false,
+            CURLOPT_ENCODING => '',
+        ]);
+
+        $body = curl_exec($ch);
+        $effectiveUrl = curl_getinfo($ch, CURLINFO_EFFECTIVE_URL);
+        if ($effectiveUrl) {
+            $finalUrl = $effectiveUrl;
+        }
+        curl_close($ch);
+
+        $extractedLat = null;
+        $extractedLng = null;
+        $placeName = null;
+
+        // Extract place name from URL path
+        if (preg_match('#/maps/place/([^/@]+)#', $finalUrl, $pMatch)) {
+            $rawName = urldecode(str_replace('+', ' ', $pMatch[1]));
+            $placeName = trim(preg_replace('/[+]/', ' ', $rawName));
+        }
+
+        // PRIORITAS 1 (MARKER PIN ASLI): Parameter !3d dan !4d (Akurat 100% di atas gedung cabang)
+        if (preg_match('/!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/', $finalUrl, $m)) {
+            $extractedLat = (float) $m[1];
+            $extractedLng = (float) $m[2];
+        }
+        // PRIORITAS 2: Embed iframe !2dlng!3dlat
+        elseif (preg_match('/!2d(-?\d+\.\d+)!3d(-?\d+\.\d+)/', $finalUrl, $m)) {
+            $extractedLng = (float) $m[1];
+            $extractedLat = (float) $m[2];
+        }
+        // PRIORITAS 3: Query param ?q=lat,lng atau &ll=lat,lng
+        elseif (preg_match('/[?&](?:q|ll|query)=(-?\d+\.\d+),(-?\d+\.\d+)/', $finalUrl, $m)) {
+            $extractedLat = (float) $m[1];
+            $extractedLng = (float) $m[2];
+        }
+        // PRIORITAS 4 (Fallback terakhir): Viewport camera @lat,lng
+        elseif (preg_match('/@(-?\d+\.\d+),(-?\d+\.\d+)/', $finalUrl, $m)) {
+            $extractedLat = (float) $m[1];
+            $extractedLng = (float) $m[2];
+        }
+
+        // Fallback: search in HTML body
+        if (($extractedLat === null || $extractedLng === null) && !empty($body)) {
+            if (preg_match('/\[null,null,(-?\d+\.\d{4,}),(-?\d+\.\d{4,})\]/', $body, $m)) {
+                $extractedLat = (float) $m[1];
+                $extractedLng = (float) $m[2];
+            } elseif (preg_match('/(?:center|markers)=(-?\d+\.\d+)(?:%2C|,)(-?\d+\.\d+)/i', $body, $m)) {
+                $extractedLat = (float) $m[1];
+                $extractedLng = (float) $m[2];
+            }
+        }
+
+        // Extract title if placeName is still empty
+        if (empty($placeName) && !empty($body)) {
+            if (preg_match('/<meta property="og:title" content="([^"]+)"/i', $body, $m)) {
+                $candidate = html_entity_decode(trim($m[1]));
+                $candidate = preg_replace('/ - Google Maps$/i', '', $candidate);
+                $candidate = explode(' · ', $candidate)[0];
+                if (!empty($candidate)) {
+                    $placeName = $candidate;
+                }
+            }
+        }
+
+        if ($extractedLat !== null && $extractedLng !== null && $extractedLat >= -90 && $extractedLat <= 90 && $extractedLng >= -180 && $extractedLng <= 180) {
+            return $this->enrichWithReverseGeocoding($extractedLat, $extractedLng, $placeName, $finalUrl);
+        }
+
+        return response()->json([
+            'status' => 'error',
+            'message' => 'Tidak dapat menemukan koordinat dari tautan tersebut. Pastikan tautan Google Maps valid atau klik langsung lokasi pada peta interaktif.',
+            'final_url' => $finalUrl,
+        ], 422);
+    }
+
+    /**
+     * Enrich resolved coordinates with structured Reverse Geocoding (OpenStreetMap Nominatim).
+     * Populates address, district, city, province, island region, and postal code automatically.
+     */
+    private function enrichWithReverseGeocoding(float $lat, float $lng, ?string $placeName, string $finalUrl): JsonResponse
+    {
+        $data = [
+            'latitude' => round($lat, 7),
+            'longitude' => round($lng, 7),
+            'place_name' => $placeName,
+            'final_url' => $finalUrl,
+            'address' => null,
+            'district' => null,
+            'city' => null,
+            'province' => null,
+            'region' => null,
+            'postal_code' => null,
+        ];
+
+        try {
+            $revUrl = "https://nominatim.openstreetmap.org/reverse?format=json&lat={$lat}&lon={$lng}&addressdetails=1";
+            $ch = curl_init();
+            curl_setopt_array($ch, [
+                CURLOPT_URL => $revUrl,
+                CURLOPT_RETURNTRANSFER => true,
+                CURLOPT_TIMEOUT => 4,
+                CURLOPT_CONNECTTIMEOUT => 2,
+                CURLOPT_USERAGENT => 'KencanaBranchLocator/1.0 (contact@kencana.org)',
+                CURLOPT_SSL_VERIFYPEER => false,
+            ]);
+            $res = curl_exec($ch);
+            curl_close($ch);
+
+            if ($res) {
+                $geo = json_decode($res, true);
+                if (!empty($geo['address'])) {
+                    $addr = $geo['address'];
+                    $road = $addr['road'] ?? '';
+                    $village = $addr['village'] ?? $addr['suburb'] ?? $addr['neighbourhood'] ?? '';
+                    $district = $addr['town'] ?? $addr['city_district'] ?? $addr['subdistrict'] ?? '';
+                    $city = $addr['city'] ?? $addr['county'] ?? $addr['municipality'] ?? $addr['region'] ?? '';
+                    $province = $addr['state'] ?? '';
+                    $postcode = $addr['postcode'] ?? '';
+
+                    $addressParts = array_filter([$road, $village]);
+                    $fullAddress = implode(', ', $addressParts);
+                    if (empty($fullAddress) && !empty($geo['display_name'])) {
+                        $fullAddress = $geo['display_name'];
+                    }
+
+                    $data['address'] = $fullAddress;
+                    $data['district'] = $district ?: $village;
+                    $data['city'] = $city;
+                    $data['province'] = $province;
+                    $data['region'] = $this->mapProvinceToRegion($province);
+                    $data['postal_code'] = $postcode;
+                }
+            }
+        } catch (\Throwable $e) {
+            // Silently continue with coordinates if geocoding fails
+        }
+
+        return response()->json([
+            'status' => 'success',
+            'data' => $data
+        ]);
+    }
+
+    /**
+     * Map Indonesian province name to standard Region (Pulau).
+     */
+    private function mapProvinceToRegion(?string $province): string
+    {
+        if (empty($province)) return 'Jawa';
+        $p = strtolower($province);
+        if (str_contains($p, 'bali')) return 'Bali';
+        if (str_contains($p, 'jawa') || str_contains($p, 'jakarta') || str_contains($p, 'banten') || str_contains($p, 'yogyakarta') || str_contains($p, 'jogja')) return 'Jawa';
+        if (str_contains($p, 'sumatera') || str_contains($p, 'aceh') || str_contains($p, 'riau') || str_contains($p, 'jambi') || str_contains($p, 'bengkulu') || str_contains($p, 'lampung') || str_contains($p, 'bangka')) return 'Sumatera';
+        if (str_contains($p, 'kalimantan')) return 'Kalimantan';
+        if (str_contains($p, 'sulawesi') || str_contains($p, 'gorontalo')) return 'Sulawesi';
+        if (str_contains($p, 'nusa tenggara barat') || str_contains($p, 'ntb') || str_contains($p, 'lombok') || str_contains($p, 'sumbawa')) return 'Nusa Tenggara Barat';
+        if (str_contains($p, 'nusa tenggara timur') || str_contains($p, 'ntt') || str_contains($p, 'flores') || str_contains($p, 'timor')) return 'Nusa Tenggara Timur';
+        if (str_contains($p, 'maluku')) return 'Maluku';
+        if (str_contains($p, 'papua')) return 'Papua';
+        return 'Jawa';
+    }
+
+    /**
      * =========================================================================
      * Public API for Nuxt Website
      * =========================================================================

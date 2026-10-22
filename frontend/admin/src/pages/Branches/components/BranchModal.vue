@@ -15,9 +15,11 @@ import {
   Sparkles,
   Link as LinkIcon,
   ShieldCheck,
-  RotateCcw
+  RotateCcw,
+  Loader2,
+  Compass
 } from 'lucide-vue-next'
-import type { BranchItem } from '../../../services/branchService'
+import { branchService, type BranchItem } from '../../../services/branchService'
 import L from 'leaflet'
 import 'leaflet/dist/leaflet.css'
 
@@ -64,6 +66,8 @@ const activeTab = ref<'info' | 'location' | 'contact' | 'facilities'>('info')
 const errors = ref<Record<string, string>>({})
 const parseUrlInput = ref('')
 const parseUrlMessage = ref<{ type: 'success' | 'error'; text: string } | null>(null)
+const isExtractingUrl = ref(false)
+const isGettingGeolocation = ref(false)
 
 // Standard Options
 const REGION_OPTIONS = [
@@ -93,6 +97,26 @@ const AVAILABLE_FACILITIES = [
   'Pelayanan Pemesanan Proyek',
   'Layanan Roll on Site (Pabrikasi Proyek)'
 ]
+
+const clearError = (field: string) => {
+  if (errors.value[field]) {
+    delete errors.value[field]
+  }
+}
+
+const handleLatInput = (e: Event) => {
+  const target = e.target as HTMLInputElement
+  const raw = target.value.replace(',', '.').trim()
+  form.value.latitude = raw === '' ? undefined : Number(raw)
+  clearError('latitude')
+}
+
+const handleLngInput = (e: Event) => {
+  const target = e.target as HTMLInputElement
+  const raw = target.value.replace(',', '.').trim()
+  form.value.longitude = raw === '' ? undefined : Number(raw)
+  clearError('longitude')
+}
 
 // Map State
 const mapElement = ref<HTMLElement | null>(null)
@@ -145,6 +169,8 @@ const initOrUpdateMap = () => {
     mapInstance.on('click', (e: L.LeafletMouseEvent) => {
       form.value.latitude = Number(e.latlng.lat.toFixed(7))
       form.value.longitude = Number(e.latlng.lng.toFixed(7))
+      clearError('latitude')
+      clearError('longitude')
       if (markerInstance) {
         markerInstance.setLatLng(e.latlng)
       }
@@ -155,6 +181,8 @@ const initOrUpdateMap = () => {
       const pos = e.target.getLatLng()
       form.value.latitude = Number(pos.lat.toFixed(7))
       form.value.longitude = Number(pos.latlng ? pos.latlng.lng.toFixed(7) : pos.lng.toFixed(7))
+      clearError('latitude')
+      clearError('longitude')
     })
   } else {
     mapInstance.setView([lat, lng], mapInstance.getZoom() || 14)
@@ -232,7 +260,9 @@ watch(
   (tab) => {
     if (tab === 'location') {
       nextTick(() => {
-        initOrUpdateMap()
+        setTimeout(() => {
+          initOrUpdateMap()
+        }, 100)
       })
     }
   }
@@ -262,54 +292,147 @@ const toggleFacility = (facility: string) => {
   }
 }
 
-// Parse Google Maps URL for coordinates
-const parseGoogleMapsUrl = () => {
+// Parse Google Maps URL / raw coordinates with backend redirect resolution
+const parseGoogleMapsUrl = async () => {
   parseUrlMessage.value = null
-  const url = parseUrlInput.value.trim()
-  if (!url) {
-    parseUrlMessage.value = { type: 'error', text: 'Masukkan link Google Maps terlebih dahulu.' }
+  const input = parseUrlInput.value.trim()
+  if (!input) {
+    parseUrlMessage.value = {
+      type: 'error',
+      text: 'Silakan tempel URL Google Maps atau ketik titik koordinat terlebih dahulu.'
+    }
     return
   }
 
-  // Regex patterns for Google Maps
-  // 1. @-7.12345,112.12345
-  const matchAt = url.match(/@(-?\d+\.\d+),(-?\d+\.\d+)/)
-  // 2. q=-7.12345,112.12345 or ll=-7.12345,112.12345
-  const matchQ = url.match(/[?&](?:q|ll)=(-?\d+\.\d+),(-?\d+\.\d+)/)
-  // 3. !3d-7.12345!4d112.12345
-  const matchData = url.match(/!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/)
+  isExtractingUrl.value = true
+  try {
+    const data = await branchService.resolveGoogleMapsUrl(input)
+    form.value.latitude = data.latitude
+    form.value.longitude = data.longitude
+    form.value.google_maps_url = data.final_url || (input.startsWith('http') ? input : `https://www.google.com/maps?q=${data.latitude},${data.longitude}`)
 
-  let extractedLat: number | null = null
-  let extractedLng: number | null = null
+    // Auto-fill all fields extracted from Google Maps & Reverse Geocoding
+    if (data.place_name) {
+      form.value.name = data.place_name
+      clearError('name')
+    }
 
-  if (matchAt) {
-    extractedLat = parseFloat(matchAt[1])
-    extractedLng = parseFloat(matchAt[2])
-  } else if (matchQ) {
-    extractedLat = parseFloat(matchQ[1])
-    extractedLng = parseFloat(matchQ[2])
-  } else if (matchData) {
-    extractedLat = parseFloat(matchData[1])
-    extractedLng = parseFloat(matchData[2])
-  }
+    if (data.address) {
+      form.value.address = data.address
+      clearError('address')
+    }
 
-  if (extractedLat !== null && extractedLng !== null && !isNaN(extractedLat) && !isNaN(extractedLng)) {
-    form.value.latitude = Number(extractedLat.toFixed(7))
-    form.value.longitude = Number(extractedLng.toFixed(7))
-    form.value.google_maps_url = url
+    if (data.district) {
+      form.value.district = data.district
+    }
+
+    if (data.city) {
+      form.value.city = data.city
+      clearError('city')
+    }
+
+    if (data.province) {
+      form.value.province = data.province
+    }
+
+    if (data.region && REGION_OPTIONS.includes(data.region)) {
+      form.value.region = data.region
+      clearError('region')
+    }
+
+    if (data.postal_code) {
+      form.value.postal_code = data.postal_code
+    }
+
+    clearError('latitude')
+    clearError('longitude')
+
+    const summaryParts = []
+    if (data.place_name) summaryParts.push(data.place_name)
+    if (data.city) summaryParts.push(data.city)
+    if (data.province) summaryParts.push(data.province)
+    const summaryText = summaryParts.length > 0 ? ` • ${summaryParts.join(', ')}` : ''
+
     parseUrlMessage.value = {
       type: 'success',
-      text: `Berhasil mengekstrak koordinat: (${form.value.latitude}, ${form.value.longitude})`
+      text: `Berhasil mengekstrak koordinat akurat (${data.latitude}, ${data.longitude}) & data alamat terisi otomatis${summaryText}`
     }
-    initOrUpdateMap()
-  } else {
-    // If it's a short link like maps.app.goo.gl, save as URL and inform user
-    form.value.google_maps_url = url
-    parseUrlMessage.value = {
-      type: 'error',
-      text: 'Link tersimpan. Untuk akurasi pin peta, silakan klik langsung titik lokasi pada peta di bawah.'
+
+    nextTick(() => {
+      initOrUpdateMap()
+    })
+  } catch (error: any) {
+    // Client-side regex fallback if offline (prioritize !3d!4d pin marker first)
+    const matchData = input.match(/!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/)
+    const matchQ = input.match(/[?&](?:q|ll)=(-?\d+\.\d+),(-?\d+\.\d+)/)
+    const matchAt = input.match(/@(-?\d+\.\d+),(-?\d+\.\d+)/)
+
+    let extractedLat: number | null = null
+    let extractedLng: number | null = null
+
+    if (matchData) {
+      extractedLat = parseFloat(matchData[1])
+      extractedLng = parseFloat(matchData[2])
+    } else if (matchQ) {
+      extractedLat = parseFloat(matchQ[1])
+      extractedLng = parseFloat(matchQ[2])
+    } else if (matchAt) {
+      extractedLat = parseFloat(matchAt[1])
+      extractedLng = parseFloat(matchAt[2])
     }
+
+    if (extractedLat !== null && extractedLng !== null && !isNaN(extractedLat) && !isNaN(extractedLng)) {
+      form.value.latitude = Number(extractedLat.toFixed(7))
+      form.value.longitude = Number(extractedLng.toFixed(7))
+      form.value.google_maps_url = input
+      clearError('latitude')
+      clearError('longitude')
+      parseUrlMessage.value = {
+        type: 'success',
+        text: `Berhasil mengekstrak koordinat: (${form.value.latitude}, ${form.value.longitude})`
+      }
+      initOrUpdateMap()
+    } else {
+      const msg = error.response?.data?.message || 'Tidak dapat mengekstrak koordinat dari link tersebut. Pastikan link Google Maps valid atau klik langsung lokasi pada peta.'
+      parseUrlMessage.value = {
+        type: 'error',
+        text: msg
+      }
+    }
+  } finally {
+    isExtractingUrl.value = false
   }
+}
+
+// Get GPS location from device
+const useCurrentLocation = () => {
+  if (!navigator.geolocation) {
+    parseUrlMessage.value = { type: 'error', text: 'Browser tidak mendukung GPS Geolocation.' }
+    return
+  }
+  isGettingGeolocation.value = true
+  navigator.geolocation.getCurrentPosition(
+    (pos) => {
+      form.value.latitude = Number(pos.coords.latitude.toFixed(7))
+      form.value.longitude = Number(pos.coords.longitude.toFixed(7))
+      clearError('latitude')
+      clearError('longitude')
+      initOrUpdateMap()
+      parseUrlMessage.value = {
+        type: 'success',
+        text: `Berhasil mendapatkan lokasi GPS saat ini: (${form.value.latitude}, ${form.value.longitude})`
+      }
+      isGettingGeolocation.value = false
+    },
+    (err) => {
+      parseUrlMessage.value = {
+        type: 'error',
+        text: 'Tidak dapat mengakses GPS: ' + err.message
+      }
+      isGettingGeolocation.value = false
+    },
+    { enableHighAccuracy: true, timeout: 10000 }
+  )
 }
 
 // Generate Google Maps URL from current lat/long
@@ -318,6 +441,10 @@ const autoGenerateMapsUrl = () => {
   const lng = form.value.longitude
   if (lat && lng) {
     form.value.google_maps_url = `https://www.google.com/maps?q=${lat},${lng}`
+    parseUrlMessage.value = {
+      type: 'success',
+      text: `Link Google Maps dibuat dari koordinat (${lat}, ${lng})`
+    }
   }
 }
 
@@ -333,14 +460,21 @@ const validate = (): boolean => {
   if (!form.value.region) {
     errors.value.region = 'Wilayah pulau wajib dipilih'
   }
+  if (!form.value.type) {
+    errors.value.type = 'Tipe fasilitas cabang wajib dipilih'
+  }
   if (!form.value.address?.trim()) {
     errors.value.address = 'Alamat operasional lengkap wajib diisi'
   }
-  if (form.value.latitude === undefined || form.value.latitude === null || isNaN(Number(form.value.latitude))) {
-    errors.value.latitude = 'Latitude tidak valid'
+
+  const lat = Number(form.value.latitude)
+  if (form.value.latitude === undefined || form.value.latitude === null || isNaN(lat) || lat < -90 || lat > 90) {
+    errors.value.latitude = 'Latitude tidak valid (antara -90 dan 90)'
   }
-  if (form.value.longitude === undefined || form.value.longitude === null || isNaN(Number(form.value.longitude))) {
-    errors.value.longitude = 'Longitude tidak valid'
+
+  const lng = Number(form.value.longitude)
+  if (form.value.longitude === undefined || form.value.longitude === null || isNaN(lng) || lng < -180 || lng > 180) {
+    errors.value.longitude = 'Longitude tidak valid (antara -180 dan 180)'
   }
 
   return Object.keys(errors.value).length === 0
@@ -349,7 +483,7 @@ const validate = (): boolean => {
 const handleSave = () => {
   if (!validate()) {
     // Switch to tab with error
-    if (errors.value.name || errors.value.city || errors.value.region) {
+    if (errors.value.name || errors.value.city || errors.value.region || errors.value.type) {
       activeTab.value = 'info'
     } else if (errors.value.address || errors.value.latitude || errors.value.longitude) {
       activeTab.value = 'location'
@@ -394,7 +528,7 @@ const handleSave = () => {
           </div>
           <button
             @click="emit('close')"
-            class="w-8 h-8 rounded-lg flex items-center justify-center text-slate-400 hover:text-slate-700 hover:bg-slate-200/60 transition-colors"
+            class="w-8 h-8 rounded-lg flex items-center justify-center text-slate-400 hover:text-slate-700 hover:bg-slate-200/60 transition-colors cursor-pointer"
           >
             <X class="w-5 h-5" />
           </button>
@@ -405,27 +539,29 @@ const handleSave = () => {
           <button
             type="button"
             @click="activeTab = 'info'"
-            class="py-3 px-3.5 border-b-2 transition-all flex items-center gap-1.5 whitespace-nowrap"
+            class="py-3 px-3.5 border-b-2 transition-all flex items-center gap-1.5 whitespace-nowrap cursor-pointer relative"
             :class="activeTab === 'info' ? 'border-red-600 text-red-600 font-bold' : 'border-transparent text-slate-500 hover:text-slate-800'"
           >
             <Building2 class="w-3.5 h-3.5" />
             <span>1. Informasi Utama</span>
+            <span v-if="errors.name || errors.city || errors.region || errors.type" class="w-2 h-2 rounded-full bg-red-500 ring-2 ring-white ml-0.5"></span>
           </button>
 
           <button
             type="button"
             @click="activeTab = 'location'"
-            class="py-3 px-3.5 border-b-2 transition-all flex items-center gap-1.5 whitespace-nowrap"
+            class="py-3 px-3.5 border-b-2 transition-all flex items-center gap-1.5 whitespace-nowrap cursor-pointer relative"
             :class="activeTab === 'location' ? 'border-red-600 text-red-600 font-bold' : 'border-transparent text-slate-500 hover:text-slate-800'"
           >
             <MapPin class="w-3.5 h-3.5" />
             <span>2. Lokasi &amp; Peta GPS</span>
+            <span v-if="errors.address || errors.latitude || errors.longitude" class="w-2 h-2 rounded-full bg-red-500 ring-2 ring-white ml-0.5"></span>
           </button>
 
           <button
             type="button"
             @click="activeTab = 'contact'"
-            class="py-3 px-3.5 border-b-2 transition-all flex items-center gap-1.5 whitespace-nowrap"
+            class="py-3 px-3.5 border-b-2 transition-all flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
             :class="activeTab === 'contact' ? 'border-red-600 text-red-600 font-bold' : 'border-transparent text-slate-500 hover:text-slate-800'"
           >
             <Phone class="w-3.5 h-3.5" />
@@ -435,7 +571,7 @@ const handleSave = () => {
           <button
             type="button"
             @click="activeTab = 'facilities'"
-            class="py-3 px-3.5 border-b-2 transition-all flex items-center gap-1.5 whitespace-nowrap"
+            class="py-3 px-3.5 border-b-2 transition-all flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
             :class="activeTab === 'facilities' ? 'border-red-600 text-red-600 font-bold' : 'border-transparent text-slate-500 hover:text-slate-800'"
           >
             <ShieldCheck class="w-3.5 h-3.5" />
@@ -456,6 +592,7 @@ const handleSave = () => {
                 </label>
                 <input
                   v-model="form.name"
+                  @input="clearError('name')"
                   type="text"
                   placeholder="Contoh: KMB Surabaya - Rungkut"
                   class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:border-red-500 focus:ring-1 focus:ring-red-500 outline-hidden font-medium text-slate-900 text-xs"
@@ -485,10 +622,12 @@ const handleSave = () => {
                 </label>
                 <select
                   v-model="form.type"
+                  @change="clearError('type')"
                   class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:border-red-500 focus:ring-1 focus:ring-red-500 outline-hidden font-medium text-slate-800 text-xs bg-white"
                 >
                   <option v-for="t in TYPE_OPTIONS" :key="t" :value="t">{{ t }}</option>
                 </select>
+                <p v-if="errors.type" class="text-[11px] text-red-600 mt-1">{{ errors.type }}</p>
               </div>
 
               <!-- Wilayah Pulau -->
@@ -498,6 +637,7 @@ const handleSave = () => {
                 </label>
                 <select
                   v-model="form.region"
+                  @change="clearError('region')"
                   class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:border-red-500 focus:ring-1 focus:ring-red-500 outline-hidden font-medium text-slate-800 text-xs bg-white"
                   :class="{ 'border-red-400 bg-red-50/20': errors.region }"
                 >
@@ -526,6 +666,7 @@ const handleSave = () => {
                 </label>
                 <input
                   v-model="form.city"
+                  @input="clearError('city')"
                   type="text"
                   placeholder="Contoh: Surabaya, Bandung, Badung"
                   class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:border-red-500 focus:ring-1 focus:ring-red-500 outline-hidden font-medium text-slate-900 text-xs"
@@ -578,6 +719,54 @@ const handleSave = () => {
 
           <!-- TAB 2: LOKASI & PETA GPS -->
           <div v-show="activeTab === 'location'" class="space-y-4">
+            <!-- Google Maps URL Import / Parser Utility -->
+            <div class="p-3.5 bg-red-50/40 border border-red-200/80 rounded-xl space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="font-bold text-slate-800 flex items-center gap-1.5 text-xs">
+                  <LinkIcon class="w-3.5 h-3.5 text-red-600" />
+                  Alat Impor Koordinat &amp; Alamat Otomatis dari Google Maps
+                </span>
+                <span class="text-[10px] text-red-700 font-semibold bg-red-100/70 px-2 py-0.5 rounded-md">Mendukung maps.app.goo.gl &amp; koordinat mentah</span>
+              </div>
+              <p class="text-[11px] text-slate-600 leading-relaxed">
+                Salin link lokasi dari browser atau aplikasi Google Maps (contoh: <code class="bg-white px-1.5 py-0.5 rounded text-[10px] text-slate-800 border border-slate-200">https://maps.app.goo.gl/...</code>), lalu klik <strong>Ekstrak Koordinat</strong>. Sistem akan mengisi <strong>Koordinat Akurat, Alamat, Kecamatan, Kota, Provinsi &amp; Wilayah</strong> secara otomatis.
+              </p>
+              <div class="flex gap-2">
+                <input
+                  v-model="parseUrlInput"
+                  @keyup.enter="parseGoogleMapsUrl"
+                  type="text"
+                  placeholder="Tempel tautan Google Maps di sini (contoh: https://maps.app.goo.gl/exGKdNTQpg5xyVqJ7)"
+                  class="flex-1 px-3 py-2 rounded-lg border border-slate-200 bg-white focus:border-red-500 outline-hidden text-xs text-slate-800 font-mono"
+                  :disabled="isExtractingUrl"
+                />
+                <button
+                  type="button"
+                  @click="parseGoogleMapsUrl"
+                  :disabled="isExtractingUrl"
+                  class="px-3.5 py-2 bg-slate-900 text-white rounded-lg hover:bg-slate-800 font-bold transition-colors shrink-0 text-xs cursor-pointer flex items-center gap-1.5 disabled:opacity-60"
+                >
+                  <Loader2 v-if="isExtractingUrl" class="w-3.5 h-3.5 animate-spin" />
+                  <Sparkles v-else class="w-3.5 h-3.5 text-amber-400" />
+                  <span>{{ isExtractingUrl ? 'Mengekstrak...' : 'Ekstrak Koordinat' }}</span>
+                </button>
+              </div>
+              <div
+                v-if="parseUrlMessage"
+                class="p-2.5 rounded-lg text-[11px] font-medium"
+                :class="parseUrlMessage.type === 'success' ? 'bg-emerald-50 text-emerald-800 border border-emerald-200' : 'bg-amber-50 text-amber-800 border border-amber-200'"
+              >
+                <div class="flex items-center gap-2">
+                  <CheckCircle2 v-if="parseUrlMessage.type === 'success'" class="w-4 h-4 text-emerald-600 shrink-0" />
+                  <AlertCircle v-else class="w-4 h-4 text-amber-600 shrink-0" />
+                  <span class="font-bold">{{ parseUrlMessage.text }}</span>
+                </div>
+                <div v-if="parseUrlMessage.type === 'success'" class="mt-1 pl-6 text-[10px] text-emerald-700">
+                  ✨ Data Nama Cabang, Alamat Lengkap, Wilayah Pulau, Kota &amp; Kecamatan terisi otomatis ke form.
+                </div>
+              </div>
+            </div>
+
             <!-- Alamat Lengkap -->
             <div>
               <label class="block font-semibold text-slate-800 mb-1">
@@ -585,6 +774,7 @@ const handleSave = () => {
               </label>
               <textarea
                 v-model="form.address"
+                @input="clearError('address')"
                 rows="2"
                 placeholder="Jl. Raya Kencana No. 88, Kawasan Industri..."
                 class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:border-red-500 focus:ring-1 focus:ring-red-500 outline-hidden font-medium text-slate-800 text-xs"
@@ -615,42 +805,6 @@ const handleSave = () => {
               </div>
             </div>
 
-            <!-- Google Maps URL Import / Parser Utility -->
-            <div class="p-3.5 bg-slate-50 border border-slate-200 rounded-xl space-y-2">
-              <div class="flex items-center justify-between">
-                <span class="font-bold text-slate-800 flex items-center gap-1.5 text-xs">
-                  <LinkIcon class="w-3.5 h-3.5 text-red-600" />
-                  Alat Impor Koordinat dari Google Maps URL
-                </span>
-                <span class="text-[10px] text-slate-500">Opsional tapi praktis</span>
-              </div>
-              <p class="text-[11px] text-slate-600 leading-relaxed">
-                Salin link lokasi dari browser atau aplikasi Google Maps, lalu klik Ekstrak untuk mengisi koordinat secara otomatis.
-              </p>
-              <div class="flex gap-2">
-                <input
-                  v-model="parseUrlInput"
-                  type="text"
-                  placeholder="Tempel URL Google Maps di sini (contoh: https://maps.app.goo.gl/...)"
-                  class="flex-1 px-3 py-2 rounded-lg border border-slate-200 bg-white focus:border-red-500 outline-hidden text-xs text-slate-800 font-mono"
-                />
-                <button
-                  type="button"
-                  @click="parseGoogleMapsUrl"
-                  class="px-3 py-2 bg-slate-900 text-white rounded-lg hover:bg-slate-800 font-bold transition-colors shrink-0 text-xs cursor-pointer"
-                >
-                  Ekstrak Koordinat
-                </button>
-              </div>
-              <div
-                v-if="parseUrlMessage"
-                class="p-2 rounded-lg text-[11px] font-medium"
-                :class="parseUrlMessage.type === 'success' ? 'bg-emerald-50 text-emerald-800 border border-emerald-200' : 'bg-amber-50 text-amber-800 border border-amber-200'"
-              >
-                {{ parseUrlMessage.text }}
-              </div>
-            </div>
-
             <!-- Manual Lat & Long Coordinates -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
@@ -658,9 +812,10 @@ const handleSave = () => {
                   Latitude (Lintang) <span class="text-red-500">*</span>
                 </label>
                 <input
-                  v-model.number="form.latitude"
-                  type="number"
-                  step="any"
+                  :value="form.latitude ?? ''"
+                  @input="handleLatInput"
+                  type="text"
+                  inputmode="decimal"
                   placeholder="-7.2575"
                   class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:border-red-500 outline-hidden text-xs font-mono text-slate-900 font-semibold"
                   :class="{ 'border-red-400 bg-red-50/20': errors.latitude }"
@@ -673,9 +828,10 @@ const handleSave = () => {
                   Longitude (Bujur) <span class="text-red-500">*</span>
                 </label>
                 <input
-                  v-model.number="form.longitude"
-                  type="number"
-                  step="any"
+                  :value="form.longitude ?? ''"
+                  @input="handleLngInput"
+                  type="text"
+                  inputmode="decimal"
                   placeholder="112.7521"
                   class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:border-red-500 outline-hidden text-xs font-mono text-slate-900 font-semibold"
                   :class="{ 'border-red-400 bg-red-50/20': errors.longitude }"
@@ -691,9 +847,21 @@ const handleSave = () => {
                   <Navigation class="w-3.5 h-3.5 text-red-600" />
                   Pin Lokasi Interaktif (Klik peta atau seret marker untuk menyesuaikan posisi)
                 </span>
-                <span class="text-[11px] font-mono text-slate-500">
-                  {{ form.latitude }}, {{ form.longitude }}
-                </span>
+                <div class="flex items-center gap-2">
+                  <button
+                    type="button"
+                    @click="useCurrentLocation"
+                    :disabled="isGettingGeolocation"
+                    class="text-[11px] text-slate-600 hover:text-red-600 flex items-center gap-1 font-semibold px-2 py-0.5 rounded bg-white border border-slate-200 hover:border-red-300 transition-colors cursor-pointer"
+                    title="Gunakan lokasi GPS perangkat saat ini"
+                  >
+                    <Compass class="w-3 h-3 text-red-600" />
+                    <span>{{ isGettingGeolocation ? 'Mencari...' : 'Lokasi Saya' }}</span>
+                  </button>
+                  <span class="text-[11px] font-mono text-slate-500">
+                    {{ form.latitude }}, {{ form.longitude }}
+                  </span>
+                </div>
               </div>
               <div ref="mapElement" class="w-full h-64 bg-slate-100 z-10"></div>
             </div>
@@ -713,7 +881,7 @@ const handleSave = () => {
                 <button
                   type="button"
                   @click="autoGenerateMapsUrl"
-                  class="px-3 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl font-semibold text-xs transition-colors shrink-0"
+                  class="px-3 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl font-semibold text-xs transition-colors shrink-0 cursor-pointer"
                   title="Generate URL otomatis dari koordinat"
                 >
                   Generate dari GPS
@@ -882,4 +1050,3 @@ const handleSave = () => {
   border-radius: 12px;
 }
 </style>
-
