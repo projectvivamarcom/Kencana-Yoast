@@ -373,10 +373,6 @@ const parseGoogleMapsUrl = async () => {
       form.value.whatsapp = data.whatsapp
     }
 
-    if (data.email) {
-      form.value.email = data.email
-    }
-
     if (data.operating_hours) {
       form.value.operating_hours = data.operating_hours
     }

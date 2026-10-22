@@ -602,7 +602,6 @@ class AdminBranchController extends Controller
             if ($bestBranch) {
                 $contact['phone'] = $bestBranch->phone;
                 $contact['whatsapp'] = $bestBranch->whatsapp ?: preg_replace('/[^0-9]/', '', explode(',', $bestBranch->phone ?? '')[0] ?? '');
-                $contact['email'] = $bestBranch->email ?: 'customercare@kencana.org';
                 $contact['operating_hours'] = $bestBranch->operating_hours ?: 'Senin - Jumat: 08.00 - 16.30 WIB, Sabtu: 08.00 - 13.00 WIB';
             }
         } catch (\Throwable $e) {
@@ -638,9 +637,6 @@ class AdminBranchController extends Controller
         if ($isKencana) {
             if (empty($contact['phone'])) {
                 $contact['phone'] = '0811-3079-5577';
-            }
-            if (empty($contact['email'])) {
-                $contact['email'] = 'customercare@kencana.org';
             }
             if (empty($contact['operating_hours'])) {
                 $contact['operating_hours'] = 'Senin - Jumat: 08.00 - 16.30 WIB, Sabtu: 08.00 - 13.00 WIB';
