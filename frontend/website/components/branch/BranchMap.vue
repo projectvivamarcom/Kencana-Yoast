@@ -50,8 +50,6 @@ const createPinIcon = (isSelected: boolean, isPusat: boolean) => {
 }
 
 const buildPopupHtml = (branch: Branch) => {
-  const cleanPhone = branch.phone ? branch.phone.replace(/[^0-9+]/g, '') : ''
-
   const locationParts = [
     branch.district ? `Kec. ${branch.district}` : '',
     branch.city ? branch.city : '',
@@ -65,12 +63,20 @@ const buildPopupHtml = (branch: Branch) => {
        </div>`
     : ''
 
-  const phoneHtml = branch.phone
-    ? `<div class="text-[11px] font-medium text-slate-700 mb-2 flex items-center gap-1.5">
-        <span class="text-emerald-700 font-bold shrink-0">Telp:</span>
-        <a href="tel:${cleanPhone}" class="font-bold hover:underline" style="color: #047857 !important; text-decoration: underline;">
-          ${branch.phone}
-        </a>
+  const phoneParts = branch.phone
+    ? branch.phone.split(/[,\/]/).map(p => p.trim()).filter(Boolean)
+    : []
+
+  const phoneHtml = phoneParts.length > 0
+    ? `<div class="text-[11px] font-medium text-slate-700 mb-2 flex items-start gap-1.5">
+        <span class="text-emerald-700 font-bold shrink-0 mt-0.5">Telp:</span>
+        <div class="flex flex-wrap items-center gap-x-1.5 gap-y-0.5">
+          ${phoneParts.map((p, idx) => {
+            const clean = p.replace(/[^0-9+]/g, '')
+            const sep = idx < phoneParts.length - 1 ? '<span class="text-slate-400 font-normal">/</span>' : ''
+            return `<a href="tel:${clean}" class="font-bold hover:underline" style="color: #047857 !important; text-decoration: underline;">${p}</a>${sep}`
+          }).join('')}
+        </div>
        </div>`
     : ''
 

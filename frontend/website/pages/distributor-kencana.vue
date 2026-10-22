@@ -68,6 +68,19 @@ const getBranchTypeLabel = (type: string) => {
   }
 }
 
+const parsePhones = (phoneStr?: string): { raw: string; tel: string }[] => {
+  if (!phoneStr) return []
+  return phoneStr
+    .split(/[,\/]/)
+    .map(p => p.trim())
+    .filter(Boolean)
+    .map(p => ({
+      raw: p,
+      tel: p.replace(/[^0-9+]/g, '')
+    }))
+    .filter(p => p.tel.length >= 5)
+}
+
 // ========== PAGINATION (6 ITEMS PER PAGE & MAX 5 PAGE BUTTONS) ==========
 const currentPage = ref(1)
 const perPage = ref(6)
@@ -600,15 +613,20 @@ onUnmounted(() => {
                 </div>
 
                 <!-- Telepon Kantor -->
-                <div v-if="branch.phone" class="flex items-center gap-1.5 sm:gap-2">
-                  <Phone class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-emerald-600 shrink-0" />
-                  <a 
-                    :href="`tel:${branch.phone.replace(/[^0-9+]/g, '')}`" 
-                    class="font-semibold text-emerald-700 hover:text-emerald-800 hover:underline truncate"
-                    :title="t('branches.call')"
-                  >
-                    {{ branch.phone }}
-                  </a>
+                <div v-if="branch.phone" class="flex items-start gap-1.5 sm:gap-2">
+                  <Phone class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-emerald-600 shrink-0 mt-0.5" />
+                  <div class="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[11px] sm:text-xs">
+                    <template v-for="(p, idx) in parsePhones(branch.phone)" :key="idx">
+                      <a 
+                        :href="`tel:${p.tel}`" 
+                        class="font-semibold text-emerald-700 hover:text-emerald-800 hover:underline inline-block"
+                        :title="`${t('branches.call')}: ${p.raw}`"
+                      >
+                        {{ p.raw }}
+                      </a>
+                      <span v-if="idx < parsePhones(branch.phone).length - 1" class="text-slate-400 font-normal">/</span>
+                    </template>
+                  </div>
                 </div>
 
                 <!-- Jam Operasional -->
