@@ -47,6 +47,51 @@ class Branch extends Model
     ];
 
     /**
+     * Intelligently get clean mobile WhatsApp number (avoids concatenated landline numbers).
+     */
+    public function getWhatsappAttribute($value)
+    {
+        $clean = preg_replace('/[^0-9]/', '', (string)$value);
+        if (!empty($clean) && strlen($clean) >= 10 && strlen($clean) <= 15 && (str_starts_with($clean, '08') || str_starts_with($clean, '628'))) {
+            return $clean;
+        }
+
+        if (!empty($this->phone)) {
+            $parts = preg_split('/[,\\/]/', $this->phone);
+            foreach ($parts as $p) {
+                $digits = preg_replace('/[^0-9]/', '', trim($p));
+                if (str_starts_with($digits, '08') || str_starts_with($digits, '628')) {
+                    return $digits;
+                }
+            }
+        }
+
+        return $value;
+    }
+
+    /**
+     * Ensure only clean single mobile number is stored as WhatsApp.
+     */
+    public function setWhatsappAttribute($value)
+    {
+        if (empty($value)) {
+            $this->attributes['whatsapp'] = null;
+            return;
+        }
+
+        $parts = preg_split('/[,\\/]/', (string)$value);
+        foreach ($parts as $p) {
+            $digits = preg_replace('/[^0-9]/', '', trim($p));
+            if (str_starts_with($digits, '08') || str_starts_with($digits, '628')) {
+                $this->attributes['whatsapp'] = $digits;
+                return;
+            }
+        }
+
+        $this->attributes['whatsapp'] = preg_replace('/[^0-9]/', '', (string)$value);
+    }
+
+    /**
      * Scope for active branches.
      */
     public function scopeActive($query)

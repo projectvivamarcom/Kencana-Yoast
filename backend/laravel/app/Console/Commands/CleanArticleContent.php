@@ -438,6 +438,37 @@ HTML,
             }
         }
 
+        // Clean corrupt concatenated WhatsApp numbers in branches table
+        try {
+            if (\Illuminate\Support\Facades\Schema::hasTable('branches')) {
+                $branches = \Illuminate\Support\Facades\DB::table('branches')->get();
+                $fixedBranches = 0;
+                foreach ($branches as $b) {
+                    $rawWa = (string)($b->whatsapp ?? '');
+                    $clean = preg_replace('/[^0-9]/', '', $rawWa);
+                    if (strlen($clean) > 15 || (!str_starts_with($clean, '08') && !str_starts_with($clean, '628'))) {
+                        if (!empty($b->phone)) {
+                            foreach (preg_split('/[,\\/]/', $b->phone) as $p) {
+                                $d = preg_replace('/[^0-9]/', '', trim($p));
+                                if (str_starts_with($d, '08') || str_starts_with($d, '628')) {
+                                    \Illuminate\Support\Facades\DB::table('branches')
+                                        ->where('id', $b->id)
+                                        ->update(['whatsapp' => $d]);
+                                    $fixedBranches++;
+                                    break;
+                                }
+                            }
+                        }
+                    }
+                }
+                if ($fixedBranches > 0) {
+                    $this->info("Fixed {$fixedBranches} branches with concatenated WhatsApp numbers in database.");
+                }
+            }
+        } catch (\Throwable $e) {
+            // Silently continue
+        }
+
         $this->info("Cleaned {$cleanedCount} additional articles with copy-paste artifacts and shortcodes.");
         $this->info('All articles cleaned and formatted successfully!');
         return 0;

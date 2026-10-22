@@ -30,6 +30,17 @@ class BranchSeeder extends Seeder
             $code = sprintf('KMB-%03d', $b['id'] ?? ($count + 1));
             $isPusat = stripos($b['name'] ?? '', 'Pusat') !== false || stripos($b['type'] ?? '', 'Pusat') !== false;
 
+            $waNum = null;
+            if (!empty($b['phone'])) {
+                foreach (preg_split('/[,\\/]/', $b['phone']) as $p) {
+                    $d = preg_replace('/[^0-9]/', '', trim($p));
+                    if (str_starts_with($d, '08') || str_starts_with($d, '628')) {
+                        $waNum = $d;
+                        break;
+                    }
+                }
+            }
+
             Branch::updateOrCreate(
                 ['id' => $b['id']],
                 [
@@ -45,7 +56,7 @@ class BranchSeeder extends Seeder
                     'latitude' => $b['lat'],
                     'longitude' => $b['lng'],
                     'phone' => $b['phone'] ?? null,
-                    'whatsapp' => preg_replace('/[^0-9]/', '', explode(',', $b['phone'] ?? '')[0] ?? ''),
+                    'whatsapp' => $waNum,
                     'email' => 'customercare@kencana.org',
                     'google_maps_url' => $b['googleMapsUrl'] ?? null,
                     'operating_hours' => 'Senin - Jumat: 08.00 - 16.30 WIB, Sabtu: 08.00 - 13.00 WIB',

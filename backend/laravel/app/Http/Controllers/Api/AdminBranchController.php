@@ -601,7 +601,17 @@ class AdminBranchController extends Controller
 
             if ($bestBranch) {
                 $contact['phone'] = $bestBranch->phone;
-                $contact['whatsapp'] = $bestBranch->whatsapp ?: preg_replace('/[^0-9]/', '', explode(',', $bestBranch->phone ?? '')[0] ?? '');
+                $waCandidate = null;
+                if (!empty($bestBranch->phone)) {
+                    foreach (preg_split('/[,\\/]/', $bestBranch->phone) as $p) {
+                        $d = preg_replace('/[^0-9]/', '', trim($p));
+                        if (str_starts_with($d, '08') || str_starts_with($d, '628')) {
+                            $waCandidate = $d;
+                            break;
+                        }
+                    }
+                }
+                $contact['whatsapp'] = $bestBranch->whatsapp ?: $waCandidate;
                 $contact['operating_hours'] = $bestBranch->operating_hours ?: 'Senin - Jumat: 08.00 - 16.30 WIB, Sabtu: 08.00 - 13.00 WIB';
             }
         } catch (\Throwable $e) {
@@ -643,11 +653,14 @@ class AdminBranchController extends Controller
             }
         }
 
-        // 6. If phone is a mobile number (08... or +628...), ensure WhatsApp is populated
+        // 6. If phone has a mobile number (08... or +628...), ensure WhatsApp is populated
         if (empty($contact['whatsapp']) && !empty($contact['phone'])) {
-            $cleanPhone = preg_replace('/[^0-9]/', '', $contact['phone']);
-            if (str_starts_with($cleanPhone, '08') || str_starts_with($cleanPhone, '628')) {
-                $contact['whatsapp'] = $cleanPhone;
+            foreach (preg_split('/[,\\/]/', $contact['phone']) as $p) {
+                $d = preg_replace('/[^0-9]/', '', trim($p));
+                if (str_starts_with($d, '08') || str_starts_with($d, '628')) {
+                    $contact['whatsapp'] = $d;
+                    break;
+                }
             }
         }
 

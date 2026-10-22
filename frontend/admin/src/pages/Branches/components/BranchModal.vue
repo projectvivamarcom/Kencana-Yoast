@@ -203,6 +203,23 @@ const initOrUpdateMap = () => {
   }, 200)
 }
 
+const extractCleanMobile = (whatsapp?: string | null, phone?: string | null): string => {
+  const clean = (whatsapp || '').replace(/[^0-9]/g, '')
+  if (clean && clean.length >= 10 && clean.length <= 15 && (clean.startsWith('08') || clean.startsWith('628'))) {
+    return clean
+  }
+  if (phone) {
+    const parts = phone.split(/[,\/]/)
+    for (const p of parts) {
+      const d = p.replace(/[^0-9]/g, '')
+      if (d.startsWith('08') || d.startsWith('628')) {
+        return d
+      }
+    }
+  }
+  return clean.slice(0, 13)
+}
+
 // Watchers
 watch(
   () => props.isOpen,
@@ -217,6 +234,7 @@ watch(
       if (props.isEditing && props.branchData) {
         form.value = {
           ...props.branchData,
+          whatsapp: extractCleanMobile(props.branchData.whatsapp, props.branchData.phone),
           facilities: Array.isArray(props.branchData.facilities)
             ? [...props.branchData.facilities]
             : ['Gudang Ready Stock', 'Armada Pengiriman']
@@ -369,8 +387,8 @@ const parseGoogleMapsUrl = async () => {
       form.value.phone = data.phone
     }
 
-    if (data.whatsapp) {
-      form.value.whatsapp = data.whatsapp
+    if (data.whatsapp || data.phone) {
+      form.value.whatsapp = extractCleanMobile(data.whatsapp, data.phone)
     }
 
     if (data.operating_hours) {

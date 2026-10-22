@@ -524,6 +524,24 @@ const handleSyncDefault = async () => {
   }
 }
 
+// Helper: Ensure clean mobile WhatsApp number (avoids concatenated landline numbers)
+const getCleanWhatsApp = (whatsapp?: string | null, phone?: string | null): string => {
+  const clean = (whatsapp || '').replace(/[^0-9]/g, '')
+  if (clean && clean.length >= 10 && clean.length <= 15 && (clean.startsWith('08') || clean.startsWith('628'))) {
+    return clean
+  }
+  if (phone) {
+    const parts = phone.split(/[,/]/)
+    for (const p of parts) {
+      const d = p.replace(/[^0-9]/g, '')
+      if (d.startsWith('08') || d.startsWith('628')) {
+        return d
+      }
+    }
+  }
+  return clean.slice(0, 13)
+}
+
 // Export CSV
 const exportToCsv = () => {
   if (allBranches.value.length === 0) {
@@ -561,7 +579,7 @@ const exportToCsv = () => {
     b.latitude,
     b.longitude,
     `"${b.phone || ''}"`,
-    `"${b.whatsapp || ''}"`,
+    `"${getCleanWhatsApp(b.whatsapp, b.phone)}"`,
     `"${b.email || ''}"`,
     `"${b.google_maps_url || ''}"`,
     b.is_active ? 'Aktif' : 'Nonaktif'
@@ -993,12 +1011,12 @@ onUnmounted(() => {
                   <Phone class="w-3 h-3 text-slate-400" />
                   <span>{{ b.phone }}</span>
                 </div>
-                <div v-if="b.whatsapp" class="text-[11px] text-emerald-700 font-semibold mt-0.5">
-                  <a :href="`https://wa.me/${b.whatsapp.replace(/[^0-9]/g, '')}`" target="_blank" class="hover:underline flex items-center gap-1">
-                    <span>WA: {{ b.whatsapp }}</span>
+                <div v-if="getCleanWhatsApp(b.whatsapp, b.phone)" class="text-[11px] text-emerald-700 font-semibold mt-0.5">
+                  <a :href="`https://wa.me/${getCleanWhatsApp(b.whatsapp, b.phone).replace(/^0/, '62')}`" target="_blank" class="hover:underline flex items-center gap-1">
+                    <span>WA: {{ getCleanWhatsApp(b.whatsapp, b.phone) }}</span>
                   </a>
                 </div>
-                <div v-if="!b.phone && !b.whatsapp" class="text-slate-400 italic text-[11px]">
+                <div v-if="!b.phone && !getCleanWhatsApp(b.whatsapp, b.phone)" class="text-slate-400 italic text-[11px]">
                   Tidak ada kontak
                 </div>
               </td>
