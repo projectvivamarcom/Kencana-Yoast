@@ -134,7 +134,7 @@ class RolePermissionSeeder extends Seeder
             ->toArray();
         $adminRole->permissions()->sync($adminPermissions);
 
-        // Content Writer gets dashboard, articles.*, seo.analyze, and media view/create
+        // Content Writer gets dashboard, articles.*, seo.analyze, and media view/create/update/delete
         $writerPermissions = collect($createdPermissions)
             ->filter(fn($perm, $name) => in_array($name, [
                 'dashboard.view',
@@ -144,6 +144,8 @@ class RolePermissionSeeder extends Seeder
                 'articles.delete',
                 'media.view',
                 'media.create',
+                'media.update',
+                'media.delete',
                 'seo.analyze',
             ]))
             ->pluck('id')

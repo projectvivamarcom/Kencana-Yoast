@@ -11,10 +11,28 @@ use Illuminate\Support\Str;
 class MediaController extends Controller
 {
     /**
+     * Pastikan symlink folder uploads di public_html mengarah ke laravel/public/uploads (Hosting Niagahoster)
+     */
+    private function ensurePublicUploadsSymlink(): void
+    {
+        $laravelUploads = public_path('uploads');
+        if (!File::isDirectory($laravelUploads)) {
+            File::makeDirectory($laravelUploads, 0755, true, true);
+        }
+
+        $publicHtmlUploads = '/home/u1319885/public_html/uploads';
+        if (File::isDirectory('/home/u1319885/public_html') && !file_exists($publicHtmlUploads)) {
+            @symlink($laravelUploads, $publicHtmlUploads);
+        }
+    }
+
+    /**
      * Display a listing of the media files.
      */
     public function index(Request $request)
     {
+        $this->ensurePublicUploadsSymlink();
+
         $query = Media::query();
 
         // 1. Filter by File Type
@@ -70,6 +88,8 @@ class MediaController extends Controller
      */
     public function store(Request $request)
     {
+        $this->ensurePublicUploadsSymlink();
+
         $files = [];
         if ($request->hasFile('files')) {
             $files = $request->file('files');
@@ -286,6 +306,8 @@ class MediaController extends Controller
      */
     public function editImage(Request $request, $id)
     {
+        $this->ensurePublicUploadsSymlink();
+
         $media = Media::find($id);
         if (!$media) {
             $media = new Media();
