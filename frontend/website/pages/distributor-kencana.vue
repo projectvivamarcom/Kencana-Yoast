@@ -614,17 +614,6 @@ onUnmounted(() => {
                   <Clock class="w-3.5 h-3.5 text-amber-600 shrink-0 mt-0.5" />
                   <span class="leading-tight">{{ branch.operatingHours }}</span>
                 </div>
-
-                <!-- Fasilitas Cabang -->
-                <div v-if="branch.facilities && branch.facilities.length > 0" class="flex flex-wrap gap-1 pt-1">
-                  <span
-                    v-for="facility in branch.facilities.slice(0, 3)"
-                    :key="facility"
-                    class="text-[9.5px] font-semibold bg-slate-100 text-slate-600 px-2 py-0.5 rounded-md border border-slate-200/60"
-                  >
-                    ✓ {{ facility }}
-                  </span>
-                </div>
               </div>
             </div>
 
@@ -642,30 +631,18 @@ onUnmounted(() => {
               </button>
 
               <div class="flex items-center gap-1.5 ml-auto">
-                <!-- WhatsApp Chat Button -->
-                <a
-                  v-if="branch.whatsapp || (branch.phone && branch.phone.startsWith('08'))"
-                  :href="`https://wa.me/${(branch.whatsapp || branch.phone).replace(/[^0-9]/g, '').replace(/^0/, '62')}?text=${encodeURIComponent('Halo Kencana, saya ingin menanyakan produk baja ringan di cabang ' + branch.name)}`"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="inline-flex items-center justify-center gap-1 px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[10px] sm:text-xs font-bold transition-colors shadow-xs"
-                  style="color: #ffffff !important; background-color: #059669 !important;"
-                  title="Chat WhatsApp"
-                >
-                  <span style="color: #ffffff !important;">WhatsApp</span>
-                </a>
 
                 <!-- External Google Maps Link -->
                 <a
                   :href="branch.googleMapsUrl"
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="inline-flex items-center justify-center gap-1 px-2.5 py-1.5 rounded-lg bg-slate-900 !text-white text-white hover:bg-kencana-red text-[10px] sm:text-xs font-bold transition-colors shadow-xs"
-                  style="color: #ffffff !important;"
+                  class="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg bg-kencana-red hover:bg-kencana-redDark text-white text-[10px] sm:text-xs font-bold transition-all shadow-xs active:scale-95"
+                  style="color: #ffffff !important; background-color: #E3000F !important;"
                   :title="t('branches.open_maps')"
                 >
-                  <span class="!text-white text-white truncate" style="color: #ffffff !important;">Maps</span>
-                  <ExternalLink class="w-2.5 h-2.5 sm:w-3 sm:h-3 !text-white text-white shrink-0" style="color: #ffffff !important;" />
+                  <span class="text-white truncate" style="color: #ffffff !important;">Maps</span>
+                  <ExternalLink class="w-3 h-3 text-white shrink-0" style="color: #ffffff !important;" />
                 </a>
               </div>
             </div>
