@@ -64,6 +64,41 @@ class Article extends Model
         });
     }
 
+    public function getContentAttribute($value)
+    {
+        if (empty($value)) return $value;
+
+        // Auto-fix broken WordPress shortcode [caption ...]<img ... /> caption[/caption] to visual HTML
+        if (stripos($value, '[caption') !== false) {
+            $value = preg_replace_callback('/\[caption[^\]]*\]([\s\S]*?)\[\/caption\]/i', function ($matches) {
+                $inner = $matches[1];
+                if (preg_match('/(<a[^>]*>)?\s*(<img[^>]+>)\s*(<\/a>)?/i', $inner, $imgMatch)) {
+                    $fullImgHtml = $imgMatch[0];
+                    $capText = trim(str_replace($fullImgHtml, '', $inner));
+                    
+                    $fullImgHtml = preg_replace('/Praktik-Baja-Ringan-1024x576\.webp/i', 'Praktik-Baja-Ringan-1024x576.jpg', $fullImgHtml);
+                    $fullImgHtml = preg_replace('/Simbolis-cendera-mata-1024x576\.webp/i', 'Simbolis-cendera-mata-1024x576.jpg', $fullImgHtml);
+                    
+                    if (!str_contains($fullImgHtml, 'margin')) {
+                        $fullImgHtml = preg_replace('/<img\s+/i', '<img style="margin: 0 auto; display: block; border-radius: 8px;" ', $fullImgHtml);
+                    }
+
+                    $capHtml = !empty($capText) 
+                        ? "<p class=\"wp-caption-text text-sm text-slate-500 mt-2 italic text-center font-medium\">{$capText}</p>" 
+                        : "";
+                    return "<div class=\"wp-caption aligncenter my-4 text-center\">{$fullImgHtml}{$capHtml}</div>";
+                }
+                return $inner;
+            }, $value);
+        }
+
+        // Auto-fix known broken extensions
+        $value = preg_replace('/Praktik-Baja-Ringan-1024x576\.webp/i', 'Praktik-Baja-Ringan-1024x576.jpg', $value);
+        $value = preg_replace('/Simbolis-cendera-mata-1024x576\.webp/i', 'Simbolis-cendera-mata-1024x576.jpg', $value);
+
+        return $value;
+    }
+
     public function getImageAttribute($value)
     {
         if (empty($value)) {

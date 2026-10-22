@@ -98,19 +98,28 @@ HTML,
   <li>
     <strong>Pilih Genteng yang Membantu Mengurangi Panas</strong>
     <p>Genteng menjadi salah satu bagian rumah yang menerima paparan panas matahari secara langsung. Karena itu, pemilihan material genteng perlu diperhatikan agar hunian tetap terasa nyaman.</p>
-    [caption id="attachment_109591" align="aligncenter" width="1920"]<img class="wp-image-109591 size-full" src="https://kencanaindonesia.co.id/wp-content/uploads/2026/09/genteng-rocky.jpg" alt="Genteng Rocky KENCANA" width="1920" height="1280" /> Genteng Rocky KENCANA[/caption]
+    <div class="wp-caption aligncenter my-4 text-center">
+      <img class="size-full" src="https://kencanaindonesia.co.id/images/articles/content/6058adc2_Genteng-Rocky-KENCANA-1.jpg" alt="Genteng Rocky KENCANA" width="1024" height="583" style="margin: 0 auto; display: block; border-radius: 8px;" />
+      <p class="wp-caption-text text-sm text-slate-500 mt-2 italic text-center font-medium">Genteng Rocky KENCANA</p>
+    </div>
     <p>Genteng Rocky KENCANA menggunakan kombinasi material metal dengan <em>finishing</em> pasir batu alam yang membantu mengurangi panas matahari sekaligus meredam suara. Kombinasi ini membantu menciptakan hunian yang lebih nyaman.</p>
   </li>
   <li>
     <strong>Gunakan Atap uPVC Double Layer untuk Hunian Lebih Sejuk</strong>
     <p>Selain genteng, atap uPVC dapat menjadi pilihan untuk membantu mengurangi panas yang masuk ke dalam hunian. Atap uPVC Double Layer KENCANA memiliki dua lapisan yang membantu menghambat panas dari paparan sinar matahari, sehingga suhu ruang terasa lebih sejuk.</p>
-    [caption id="attachment_109593" align="aligncenter" width="300"]<img class="wp-image-109593 size-full" src="https://kencanaindonesia.co.id/wp-content/uploads/2026/09/IMG_0011-2-1.png" alt="uPVC KENCANA" width="300" height="200" /> Atap uPVC Double Layer KENCANA[/caption]
+    <div class="wp-caption aligncenter my-4 text-center">
+      <img class="size-full" src="https://kencanaindonesia.co.id/assets/roofing-walling/atap/upvc.png" alt="Atap uPVC Double Layer KENCANA" width="600" height="400" style="margin: 0 auto; display: block; border-radius: 8px;" />
+      <p class="wp-caption-text text-sm text-slate-500 mt-2 italic text-center font-medium">Atap uPVC Double Layer KENCANA</p>
+    </div>
     <p>Selain membantu menjaga kenyamanan ruang, material uPVC memiliki ketahanan yang baik terhadap kelembapan dan korosi. Karakter ini membuat Atap uPVC Double Layer KENCANA cocok untuk hunian yang membutuhkan penutup atap praktis dan tahan lama.</p>
   </li>
   <li>
     <strong>Tambahkan Bubble Insulation untuk Perlindungan Ekstra dari Panas</strong>
     <p>Selain memilih material penutup atap, Anda juga dapat menambahkan insulasi untuk membantu mengurangi panas yang masuk ke dalam hunian. Lapisan foil bekerja sebagai perlindungan tambahan yang membantu menghambat perpindahan radiasi panas dari luar bangunan.</p>
-    [caption id="attachment_109592" align="aligncenter" width="1920"]<img class="wp-image-109592 size-full" src="https://kencanaindonesia.co.id/wp-content/uploads/2026/09/insulation.1-1-1.png" alt="Bubble Insulation KENCANA" width="1920" height="1795" /> Bubble Insulation KENCANA[/caption]
+    <div class="wp-caption aligncenter my-4 text-center">
+      <img class="size-full" src="https://kencanaindonesia.co.id/assets/img/Bubble-Insulation.webp" alt="Bubble Insulation KENCANA" width="800" height="600" style="margin: 0 auto; display: block; border-radius: 8px;" />
+      <p class="wp-caption-text text-sm text-slate-500 mt-2 italic text-center font-medium">Bubble Insulation KENCANA</p>
+    </div>
     <p>Pemasangan insulasi yang tepat di bawah rangka atap akan memantulkan panas secara efektif sebelum menembus plafon ruangan, sehingga suhu interior tetap stabil dan sejuk.</p>
   </li>
 </ol>
@@ -141,7 +150,10 @@ HTML,
 
 <h3>Antusiasme Pelari Abadikan Momen Lewat Grafir di Booth KENCANA</h3>
 
-[caption id="attachment_109610" align="aligncenter" width="1920"]<img class="wp-image-109610 size-full" src="https://kencanaindonesia.co.id/wp-content/uploads/2026/09/DSC00436.webp" alt="Antusiasme Peserta JConnect SOERABAJA 10K Grafir Medali di Booth KENCANA" width="1920" height="1280" /> Antusiasme Peserta JConnect SOERABAJA 10K Grafir Medali di Booth KENCANA[/caption]
+<div class="wp-caption aligncenter my-4 text-center">
+  <img class="size-full" src="https://kencanaindonesia.co.id/images/articles/content/1be3934e_DSC00469-edited.jpg.webp" alt="Antusiasme Peserta JConnect SOERABAJA 10K Grafir Medali di Booth KENCANA" width="1024" height="683" style="margin: 0 auto; display: block; border-radius: 8px;" />
+  <p class="wp-caption-text text-sm text-slate-500 mt-2 italic text-center font-medium">Antusiasme Peserta JConnect SOERABAJA 10K Grafir Medali di Booth KENCANA</p>
+</div>
 
 <p>Salah satu aktivitas yang menarik perhatian peserta di <em>booth</em> <a href="https://www.instagram.com/kencana.bajaringan/" target="_blank" rel="noopener">KENCANA</a> yaitu layanan grafir nama dan catatan waktu pada medali. Melalui aktivitas ini, para pelari dapat membawa pulang kenangan personal yang merekam pencapaian mereka setelah menyelesaikan <em>race</em>.</p>
 
@@ -179,7 +191,10 @@ HTML,
 <p>Karena itu, label SNI sebaiknya tidak hanya dilihat secara umum. Konsumen juga perlu memahami bagian produk yang memenuhi standar tersebut.</p>
 
 <h3>Apa Itu SNI Material pada Baja Ringan?</h3>
-[caption id="attachment_109617" align="aligncenter" width="1048"]<img class="wp-image-109617 size-full" src="https://kencanaindonesia.co.id/wp-content/uploads/2026/10/coil-with-label.jpg.webp" alt="Coil Baja Ringan" width="1048" height="1024" /> Coil Baja Ringan[/caption]
+<div class="wp-caption aligncenter my-4 text-center">
+  <img class="size-full" src="https://kencanaindonesia.co.id/images/articles/coil-with-label.jpg.webp" alt="Coil Baja Ringan" width="1048" height="1024" style="margin: 0 auto; display: block; border-radius: 8px;" />
+  <p class="wp-caption-text text-sm text-slate-500 mt-2 italic text-center font-medium">Coil Baja Ringan</p>
+</div>
 
 <p>SNI material baja ringan mengatur bahan dasar yang produsen gunakan sebelum mengolah baja menjadi profil. Tahap ini penting karena kualitas produk akhir berawal dari mutu bahan bakunya.</p>
 
@@ -195,7 +210,10 @@ HTML,
 <h3>Perbedaan SNI Material dan SNI Profil Baja Ringan</h3>
 <p>SNI material berfokus pada bahan dasar, sementara SNI profil berfokus pada produk setelah produsen membentuk material menjadi profil. Agar lebih mudah dipahami, berikut perbandingannya:</p>
 
-[caption id="attachment_109619" align="aligncenter" width="1024"]<img class="wp-image-109619 size-large" src="https://kencanaindonesia.co.id/wp-content/uploads/2026/10/infografis-sni-baja-ringan-1024x576.webp" alt="Infografis Perbedaan SNI Material dan SNI Profil" width="1024" height="576" /> Infografis Perbedaan SNI Material dan SNI Profil[/caption]
+<div class="wp-caption aligncenter my-4 text-center">
+  <img class="size-large" src="https://kencanaindonesia.co.id/images/articles/Tabel-Perbandingan-SNI-Material-dan-Profil-1024x768.webp" alt="Perbandingan SNI Material dan SNI Profil" width="1024" height="768" style="margin: 0 auto; display: block; border-radius: 8px;" />
+  <p class="wp-caption-text text-sm text-slate-500 mt-2 italic text-center font-medium">Perbandingan SNI Material dan SNI Profil</p>
+</div>
 
 <p>Kedua standar ini saling melengkapi untuk menghasilkan produk baja ringan yang tidak hanya kuat, tetapi juga aman dan sesuai peruntukannya.</p>
 
@@ -228,7 +246,10 @@ HTML,
 
 <h3>Cara Membaca Nilai BMT dan TCT pada Baja Ringan</h3>
 
-[caption id="attachment_109640" align="aligncenter" width="1024"]<img class="wp-image-109640 size-full" src="https://kencanaindonesia.co.id/wp-content/uploads/2026/10/WhatsApp-Image-2023-03-28-at-08.59.58-e1679976917774.jpg" alt="Printing SNI Baja Ringan KENCANA" width="1024" height="768" /> Printing SNI Baja Ringan KENCANA[/caption]
+<div class="wp-caption aligncenter my-4 text-center">
+  <img class="size-full" src="https://kencanaindonesia.co.id/images/articles/content/0cd188f4_SNI-profil-kencana-printing.jpeg" alt="Printing SNI Baja Ringan KENCANA" width="1024" height="683" style="margin: 0 auto; display: block; border-radius: 8px;" />
+  <p class="wp-caption-text text-sm text-slate-500 mt-2 italic text-center font-medium">Printing SNI Baja Ringan KENCANA</p>
+</div>
 
 <p>Mikrometer analog maupun digital dapat membantu mengukur nilai ketebalan material dalam satuan milimeter. Melalui pengukuran ini, pengguna dapat membaca ketebalan berdasarkan acuan BMT maupun TCT.</p>
 
@@ -266,7 +287,10 @@ HTML,
 
 <h3>Langkah Tepat Mengecek Ketebalan Baja Ringan</h3>
 
-[caption id="attachment_109646" align="aligncenter" width="1024"]<img class="wp-image-109646 size-large" src="https://kencanaindonesia.co.id/wp-content/uploads/2026/10/mikrometer-1024x572.jpg" alt="Pengukuran Ketebalan Baja Ringan dengan Mikrometer" width="1024" height="572" /> Pengukuran Ketebalan Baja Ringan dengan Mikrometer[/caption]
+<div class="wp-caption aligncenter my-4 text-center">
+  <img class="size-large" src="https://kencanaindonesia.co.id/images/articles/mikrometer-1024x572.jpg" alt="Pengukuran Ketebalan Baja Ringan dengan Mikrometer" width="1024" height="572" style="margin: 0 auto; display: block; border-radius: 8px;" />
+  <p class="wp-caption-text text-sm text-slate-500 mt-2 italic text-center font-medium">Pengukuran Ketebalan Baja Ringan dengan Mikrometer</p>
+</div>
 
 <p>Konsumen dapat mengecek ketebalan aktual baja ringan secara langsung menggunakan alat ukur yang sesuai, salah satunya mikrometer sekrup yang mampu membaca ketebalan tipis dengan tingkat akurasi hingga 0.01 mm.</p>
 
@@ -316,7 +340,10 @@ HTML,
 
 <h3>Peserta Pelajari Teknik Pemasangan melalui Praktik KR.12 KENCANA</h3>
 
-[caption id="attachment_109669" align="aligncenter" width="1024"]<img class="wp-image-109669 size-large" src="https://kencanaindonesia.co.id/wp-content/uploads/2026/10/Praktik-Baja-Ringan-1024x576.webp" alt="Praktik Baja Ringan" width="1024" height="576" /> Praktik Pelatihan Baja Ringan[/caption]
+<div class="wp-caption aligncenter my-4 text-center">
+  <img class="wp-image-109669 size-large" src="https://kencanaindonesia.co.id/images/articles/Praktik-Baja-Ringan-1024x576.jpg" alt="Praktik Pelatihan Baja Ringan" width="1024" height="576" style="margin: 0 auto; display: block; border-radius: 8px;" />
+  <p class="wp-caption-text text-sm text-slate-500 mt-2 italic text-center font-medium">Praktik Pelatihan Baja Ringan</p>
+</div>
 
 <p>Selain menerima pembekalan teori, peserta mempraktikkan langsung pemasangan rangka menggunakan atap KR.12 KENCANA. Profil atap KR.12 memiliki 12 gelombang kokoh dan lapisan pelindung Aluminium-Zinc (AZ) yang efektif melindungi material dari risiko korosi dan cuaca ekstrem.</p>
 
@@ -324,7 +351,10 @@ HTML,
 
 <h3>Sinergi KENCANA, Pemerintah Daerah, dan HAPI dalam Pelatihan Aplikator</h3>
 
-[caption id="attachment_109670" align="aligncenter" width="1024"]<img class="wp-image-109670 size-large" src="https://kencanaindonesia.co.id/wp-content/uploads/2026/10/Simbolis-cendera-mata-1024x576.webp" alt="Penyerahan Simbolik Cendera Mata" width="1024" height="576" /> Penyerahan Simbolik Cendera Mata[/caption]
+<div class="wp-caption aligncenter my-4 text-center">
+  <img class="wp-image-109670 size-large" src="https://kencanaindonesia.co.id/images/articles/Simbolis-cendera-mata-1024x576.jpg" alt="Penyerahan Simbolik Cendera Mata" width="1024" height="576" style="margin: 0 auto; display: block; border-radius: 8px;" />
+  <p class="wp-caption-text text-sm text-slate-500 mt-2 italic text-center font-medium">Penyerahan Simbolik Cendera Mata</p>
+</div>
 
 <p>Disperkim Provinsi Sumatera Selatan menginisiasi pelatihan ini bersama KENCANA Palembang dengan dukungan penuh dari HAPI, Dinas PUPR Kota Lubuklinggau, dan Dinas PUPR Kabupaten Musi Rawas.</p>
 
@@ -350,22 +380,53 @@ HTML,
             }
         }
 
-        // Generic cleaner for any other articles with copy-paste artifacts
-        $otherArticles = Article::whereNotIn('id', array_keys($articles))->get();
+        // Generic cleaner for any other articles with copy-paste artifacts and shortcodes
+        $allArticles = Article::all();
         $cleanedCount = 0;
-        foreach ($otherArticles as $art) {
+        foreach ($allArticles as $art) {
+            if (in_array($art->id, array_keys($articles))) continue;
+            
             $raw = $art->content;
             if (!$raw) continue;
             
             $original = $raw;
+
+            // Convert [caption ...] shortcodes to visual HTML
+            if (stripos($raw, '[caption') !== false) {
+                $raw = preg_replace_callback('/\[caption[^\]]*\]([\s\S]*?)\[\/caption\]/i', function ($matches) {
+                    $inner = $matches[1];
+                    if (preg_match('/(<a[^>]*>)?\s*(<img[^>]+>)\s*(<\/a>)?/i', $inner, $imgMatch)) {
+                        $fullImgHtml = $imgMatch[0];
+                        $capText = trim(str_replace($fullImgHtml, '', $inner));
+                        
+                        // Fix known webp to jpg
+                        $fullImgHtml = preg_replace('/Praktik-Baja-Ringan-1024x576\.webp/i', 'Praktik-Baja-Ringan-1024x576.jpg', $fullImgHtml);
+                        $fullImgHtml = preg_replace('/Simbolis-cendera-mata-1024x576\.webp/i', 'Simbolis-cendera-mata-1024x576.jpg', $fullImgHtml);
+                        
+                        if (!str_contains($fullImgHtml, 'margin')) {
+                            $fullImgHtml = preg_replace('/<img\s+/i', '<img style="margin: 0 auto; display: block; border-radius: 8px;" ', $fullImgHtml);
+                        }
+
+                        $capHtml = !empty($capText) 
+                            ? "<p class=\"wp-caption-text text-sm text-slate-500 mt-2 italic text-center font-medium\">{$capText}</p>" 
+                            : "";
+                        return "<div class=\"wp-caption aligncenter my-4 text-center\">{$fullImgHtml}{$capHtml}</div>";
+                    }
+                    return $inner;
+                }, $raw);
+            }
+
             // Clean font-weight 400
             $raw = preg_replace('/\s*style="[^"]*font-weight:\s*400;?[^"]*"/i', '', $raw);
             // Clean google docs data attributes
             $raw = preg_replace('/\s*(?:data-pm-slice|data-start|data-end|data-path-to-node|data-text-offset)="[^"]*"/i', '', $raw);
             $raw = preg_replace('/\s*class="(?:PDq2pG|kix-[^"]*)"/i', '', $raw);
+            // Normalize known webp to jpg
+            $raw = preg_replace('/Praktik-Baja-Ringan-1024x576\.webp/i', 'Praktik-Baja-Ringan-1024x576.jpg', $raw);
+            $raw = preg_replace('/Simbolis-cendera-mata-1024x576\.webp/i', 'Simbolis-cendera-mata-1024x576.jpg', $raw);
             // Normalize utf-8 artifacts
             $raw = str_replace(
-                ['â€œ', 'â€', 'â€™', 'â€˜', 'â€“', 'â€”', 'Â²'],
+                ['â€œ', 'â€ ', 'â€™', 'â€˜', 'â€“', 'â€”', 'Â²'],
                 ['"', '"', "'", "'", '–', '—', '²'],
                 $raw
             );
@@ -377,7 +438,7 @@ HTML,
             }
         }
 
-        $this->info("Cleaned {$cleanedCount} additional articles with copy-paste artifacts.");
+        $this->info("Cleaned {$cleanedCount} additional articles with copy-paste artifacts and shortcodes.");
         $this->info('All articles cleaned and formatted successfully!');
         return 0;
     }

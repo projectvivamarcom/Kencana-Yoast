@@ -876,11 +876,41 @@ const handleGlobalClick = (e: MouseEvent) => {
   showColorPicker.value = false
 }
 
-// Synchronize props.content to visualEditorRef
+// Format and synchronize props.content to visualEditorRef
+const formatContentForVisual = (raw: string): string => {
+  if (!raw) return ''
+  let html = raw
+
+  // Convert WordPress [caption ...] shortcodes to visual HTML if any exist
+  html = html.replace(/\[caption[^\]]*\]([\s\S]*?)\[\/caption\]/gi, (_match, inner) => {
+    const imgMatch = inner.match(/(<a[^>]*>)?\s*(<img[^>]+>)\s*(<\/a>)?/i)
+    if (imgMatch) {
+      let fullImgHtml = imgMatch[0]
+      const capText = inner.replace(imgMatch[0], '').trim()
+      // Fix known webp to jpg
+      fullImgHtml = fullImgHtml.replace(/Praktik-Baja-Ringan-1024x576\.webp/gi, 'Praktik-Baja-Ringan-1024x576.jpg')
+      fullImgHtml = fullImgHtml.replace(/Simbolis-cendera-mata-1024x576\.webp/gi, 'Simbolis-cendera-mata-1024x576.jpg')
+      if (!fullImgHtml.includes('margin')) {
+        fullImgHtml = fullImgHtml.replace(/<img\s+/i, '<img style="margin: 0 auto; display: block; border-radius: 8px;" ')
+      }
+      const capHtml = capText
+        ? `<p class="wp-caption-text text-sm text-slate-500 mt-2 italic text-center font-medium">${capText}</p>`
+        : ''
+      return `<div class="wp-caption aligncenter my-4 text-center">${fullImgHtml}${capHtml}</div>`
+    }
+    return inner
+  })
+
+  // Fix known broken image URLs
+  html = html.replace(/Praktik-Baja-Ringan-1024x576\.webp/gi, 'Praktik-Baja-Ringan-1024x576.jpg')
+  html = html.replace(/Simbolis-cendera-mata-1024x576\.webp/gi, 'Simbolis-cendera-mata-1024x576.jpg')
+
+  return html
+}
 const syncVisualEditorFromProps = () => {
   if (visualEditorRef.value && !isVisualFocused.value) {
     if (visualEditorRef.value.innerHTML !== (props.content || '')) {
-      visualEditorRef.value.innerHTML = props.content || ''
+      visualEditorRef.value.innerHTML = formatContentForVisual(props.content || '')
     }
   }
 }
@@ -890,7 +920,7 @@ watch(
   (newContent) => {
     if (!isVisualFocused.value && visualEditorRef.value) {
       if (visualEditorRef.value.innerHTML !== (newContent || '')) {
-        visualEditorRef.value.innerHTML = newContent || ''
+        visualEditorRef.value.innerHTML = formatContentForVisual(newContent || '')
       }
     }
     nextTick(() => updateOverlayPosition())
@@ -962,7 +992,7 @@ const setMode = (newMode: 'visual' | 'code') => {
   if (newMode === 'visual') {
     nextTick(() => {
       if (visualEditorRef.value) {
-        visualEditorRef.value.innerHTML = props.content || ''
+        visualEditorRef.value.innerHTML = formatContentForVisual(props.content || '')
       }
     })
   }
@@ -1267,7 +1297,7 @@ const addFormModal = () => {
 
 // Clean HTML Formatting
 const cleanHtmlFormatting = () => {
-  let cleaned = props.content || ''
+  let cleaned = formatContentForVisual(props.content || '')
   cleaned = cleaned.replace(/<span[^>]*style=["'][^"']*font-weight:\s*400;?[^"']*["'][^>]*>(.*?)<\/span>/gis, '$1')
   cleaned = cleaned.replace(/<span\s*>\s*<\/span>/gi, '')
   cleaned = cleaned.replace(/<p>\s*(&nbsp;)?\s*<\/p>/gi, '')

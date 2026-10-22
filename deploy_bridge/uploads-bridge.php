@@ -48,6 +48,56 @@ if (!$found && $cleanName !== $filename) {
     }
 }
 
+// Cek alternatif ekstensi jika requested .webp tetapi file di disk berformat .jpg/.png (atau sebaliknya)
+if (!$found) {
+    $info = pathinfo($filename);
+    $baseWithoutExt = $info['filename'] ?? '';
+    $cleanWithoutExt = preg_replace('/-\d+x\d+$/', '', $baseWithoutExt);
+    $possibleExts = ['jpg', 'jpeg', 'png', 'webp', 'JPG', 'JPEG', 'PNG', 'WEBP'];
+    
+    $dirs = [
+        '/home/u1319885/public_html/images/articles/',
+        '/home/u1319885/public_html/images/articles/content/',
+        '/home/u1319885/public_html/assets/img/',
+        '/home/u1319885/public_html/images/products/',
+        '/home/u1319885/public_html/images/'
+    ];
+
+    foreach ($dirs as $d) {
+        foreach ($possibleExts as $extCand) {
+            $test1 = $d . $baseWithoutExt . '.' . $extCand;
+            if (file_exists($test1) && !is_dir($test1)) {
+                $found = $test1;
+                break 2;
+            }
+            if ($cleanWithoutExt !== $baseWithoutExt) {
+                $test2 = $d . $cleanWithoutExt . '.' . $extCand;
+                if (file_exists($test2) && !is_dir($test2)) {
+                    $found = $test2;
+                    break 2;
+                }
+            }
+        }
+    }
+
+    if (!$found) {
+        foreach ($possibleExts as $extCand) {
+            $glob = glob('/home/u1319885/public_html/images/articles/content/*_' . $baseWithoutExt . '.' . $extCand);
+            if (!empty($glob) && file_exists($glob[0])) {
+                $found = $glob[0];
+                break;
+            }
+            if ($cleanWithoutExt !== $baseWithoutExt) {
+                $glob = glob('/home/u1319885/public_html/images/articles/content/*_' . $cleanWithoutExt . '.' . $extCand);
+                if (!empty($glob) && file_exists($glob[0])) {
+                    $found = $glob[0];
+                    break;
+                }
+            }
+        }
+    }
+}
+
 // Jika gambar tidak ditemukan, kembalikan 404 (JANGAN fallback ke logo perusahaan agar artikel tidak aneh)
 if (!$found) {
     http_response_code(404);
