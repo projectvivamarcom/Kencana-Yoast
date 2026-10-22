@@ -1812,7 +1812,7 @@ Mohon informasi ketersediaan material terdekat, harga distributor resmi KENCANA,
           </div>
 
           <!-- ========== CONSULTATION VIA WHATSAPP (DIRECT TO HALO KENCANA) ========== -->
-          <div class="bg-gradient-to-br from-red-600 via-red-700 to-rose-900 text-white rounded-2xl p-6 sm:p-8 shadow-xl relative overflow-hidden space-y-6">
+          <div class="bg-gradient-to-br from-kencana-red via-kencana-redDark to-[#7C0000] text-white rounded-2xl p-6 sm:p-8 shadow-xl relative overflow-hidden space-y-6">
             <div class="relative z-10 max-w-2xl space-y-2">
               <div class="inline-flex items-center gap-2 bg-white/20 px-3 py-1 rounded-full text-xs font-bold tracking-wide">
                 <MessageCircle :size="14" />

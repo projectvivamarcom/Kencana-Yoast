@@ -645,3 +645,14 @@
     will-change: auto !important;
   }
 }
+
+/* Nonaktifkan animasi scroll reveal di elemen footer di seluruh halaman */
+footer [data-reveal],
+footer [data-reveal-group],
+footer [data-reveal].js-reveal-ready,
+footer [data-reveal].js-reveal-ready.is-revealed {
+  opacity: 1 !important;
+  transform: none !important;
+  transition: none !important;
+  will-change: auto !important;
+}

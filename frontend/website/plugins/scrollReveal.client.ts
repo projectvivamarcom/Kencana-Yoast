@@ -73,6 +73,7 @@ export default defineNuxtPlugin((nuxtApp) => {
     // 1. Proses Container Groups: [data-reveal-group]
     const groups = root.querySelectorAll('[data-reveal-group]:not(.js-group-ready)')
     groups.forEach((groupEl) => {
+      if (groupEl.closest('footer')) return;
       groupEl.classList.add('js-group-ready')
       const dir = groupEl.getAttribute('data-reveal-group') || 'fade-up'
       const stagger = parseInt(groupEl.getAttribute('data-reveal-stagger') || '80', 10)
@@ -93,6 +94,10 @@ export default defineNuxtPlugin((nuxtApp) => {
     const elements = root.querySelectorAll('[data-reveal]:not(.js-reveal-ready)')
     elements.forEach((el) => {
       const htmlEl = el as HTMLElement
+      if (htmlEl.closest('footer')) {
+        htmlEl.classList.add('is-revealed')
+        return
+      }
       // Tandai JS sudah siap menyembunyikan sebelum diobservasi
       htmlEl.classList.add('js-reveal-ready')
 
@@ -109,7 +114,7 @@ export default defineNuxtPlugin((nuxtApp) => {
   // Directive v-reveal untuk kemudahan komponen Vue
   nuxtApp.vueApp.directive('reveal', {
     mounted(el: HTMLElement, binding) {
-      if (prefersReducedMotion()) {
+      if (prefersReducedMotion() || el.closest('footer')) {
         el.classList.add('is-revealed')
         return
       }

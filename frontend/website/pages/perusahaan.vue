@@ -350,7 +350,143 @@ onMounted(() => {
   .hero-dim { animation: none; opacity: 0; }
   .hero-text { animation: none; opacity: 1; transform: none; }
   .hero-wave { animation: none; }
+  .accent-line, .accent-line-dark { width: 44px !important; transition: none !important; }
+  .interactive-media, .visi-card, .nilai-item, .pillar-card, .cert-card, .btn-compro-shine, .misi-item {
+    transform: none !important;
+    transition: none !important;
+  }
 }
+
+/* ===== LIGHTWEIGHT ANIMATIONS (ANIMASI RINGAN PERUSAHAAN) ===== */
+
+/* 1. Dynamic Expanding Accent Lines (Garis merah/abu memanjang halus saat di-scroll) */
+.accent-line {
+  display: block;
+  width: 14px;
+  height: 3px;
+  background-color: #dc0404;
+  border-radius: 9999px;
+  transition: width 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.15s;
+}
+[data-reveal].is-revealed .accent-line,
+.is-revealed .accent-line {
+  width: 44px;
+}
+
+.accent-line-dark {
+  display: block;
+  width: 14px;
+  height: 3px;
+  background-color: #363636;
+  border-radius: 9999px;
+  transition: width 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.15s;
+}
+[data-reveal].is-revealed .accent-line-dark,
+.is-revealed .accent-line-dark {
+  width: 44px;
+}
+
+/* 2. Interactive Video Preview Card */
+.interactive-media {
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.4s ease;
+}
+.interactive-media:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 35px -10px rgba(0, 0, 0, 0.16);
+  border-color: rgba(220, 4, 4, 0.35);
+}
+
+/* 3. CTA Button Shimmer & Lift */
+.btn-compro-shine {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease;
+}
+.btn-compro-shine:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px -5px rgba(228, 35, 28, 0.4);
+}
+.btn-compro-shine::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -75%;
+  width: 50%;
+  height: 200%;
+  background: linear-gradient(
+    to right,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.28) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform: rotate(25deg);
+  transition: left 0.65s ease;
+}
+.btn-compro-shine:hover::after {
+  left: 125%;
+}
+
+/* 4. Visi Card Micro Elevation */
+.visi-card {
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.visi-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 35px -10px rgba(0, 0, 0, 0.18);
+}
+
+/* 5. Misi Items Interactive Glide */
+.misi-item {
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.28s ease;
+  padding: 0.625rem 0.625rem;
+  border-radius: 0.625rem;
+}
+.misi-item:hover {
+  transform: translateX(6px);
+  background-color: rgba(0, 0, 0, 0.035);
+}
+.misi-item-icon {
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.misi-item:hover .misi-item-icon {
+  transform: scale(1.15) rotate(4deg);
+}
+
+/* 6. Nilai-Nilai Perusahaan Floating Icons */
+.nilai-item {
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.3s ease;
+  border-radius: 1rem;
+}
+.nilai-item:hover {
+  transform: translateY(-4px);
+  background-color: rgba(0, 0, 0, 0.04);
+}
+.nilai-icon {
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), filter 0.35s ease;
+}
+.nilai-item:hover .nilai-icon {
+  transform: scale(1.1) translateY(-3px);
+  filter: drop-shadow(0 10px 18px rgba(228, 35, 28, 0.28));
+}
+
+/* 7. Keunggulan Pillars Hover Accent */
+.pillar-card {
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease;
+}
+.pillar-card:hover {
+  transform: translateY(-3px);
+  border-color: #E4231C;
+}
+
+/* 8. Certificate Card Float */
+.cert-card {
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), filter 0.35s ease;
+}
+.cert-card:hover {
+  transform: translateY(-4px);
+  filter: drop-shadow(0 12px 20px rgba(0, 0, 0, 0.1));
+}
+
 </style>
 
 <template>
@@ -424,7 +560,7 @@ onMounted(() => {
 
       <!-- Title -->
       <div data-reveal="fade-up" class="md:col-span-4 lg:col-span-2 order-1 md:order-1 self-start">
-        <span class="block w-10 h-[3px] bg-[#dc0404] mb-3.5 sm:mb-6"></span>
+        <span class="accent-line mb-3.5 sm:mb-6"></span>
         <h2 class="text-2xl sm:text-3xl md:text-3xl lg:text-[2.35rem] xl:text-[2.6rem] font-normal text-[#1A1A1A] leading-snug sm:leading-[1.38] lg:leading-[1.42] tracking-normal mb-1 sm:mb-4">
           {{ locale === 'en' ? 'Brief' : 'Sejarah' }}<br class="hidden sm:block" /> {{ locale === 'en' ? 'History' : 'Singkat' }}
         </h2>
@@ -432,7 +568,7 @@ onMounted(() => {
 
       <!-- Video Profil / Sejarah Singkat (Di mobile tampil langsung di bawah Judul agar lebih visual & hemat scroll) -->
       <div data-reveal="fade-up" data-reveal-delay="100" class="md:col-span-12 lg:col-span-5 w-full order-2 md:order-3">
-        <div class="relative w-full overflow-hidden rounded-xl sm:rounded-2xl shadow-xl sm:shadow-2xl border border-black/10 bg-slate-900 aspect-video group/video">
+        <div class="relative w-full overflow-hidden rounded-xl sm:rounded-2xl shadow-xl sm:shadow-2xl border border-black/10 bg-slate-900 aspect-video group/video interactive-media">
           <video
             ref="historyVideoRef"
             autoplay
@@ -495,7 +631,7 @@ onMounted(() => {
             download="Company-Profile-Kencana.pdf"
             target="_blank"
             rel="noopener noreferrer"
-            class="btn-figma btn-figma-red min-h-[44px] sm:min-h-[48px] !py-2.5 sm:!py-3 !px-5 sm:!px-7 !text-xs xs:!text-sm sm:!text-[0.9375rem] group w-full xs:w-auto inline-flex items-center justify-center gap-2 shadow-sm hover:shadow-md"
+            class="btn-figma btn-figma-red btn-compro-shine min-h-[44px] sm:min-h-[48px] !py-2.5 sm:!py-3 !px-5 sm:!px-7 !text-xs xs:!text-sm sm:!text-[0.9375rem] group w-full xs:w-auto inline-flex items-center justify-center gap-2 shadow-sm hover:shadow-md"
           >
             <Download class="w-4 h-4 shrink-0 transition-transform duration-200 group-hover:-translate-y-0.5" />
             <span>{{ t('company.download_compro', 'Download Profile') }}</span>
@@ -537,7 +673,7 @@ onMounted(() => {
       <!-- VISI: kartu foto, compact -->
       <div
         data-reveal="fade-right"
-        class="md:col-span-5 relative rounded-2xl overflow-hidden shadow-lg group min-h-[190px] xs:min-h-[220px] sm:min-h-[300px] md:min-h-[340px] lg:min-h-[360px] bg-neutral-900 transition-all duration-300"
+        class="md:col-span-5 relative rounded-2xl overflow-hidden shadow-lg group visi-card min-h-[190px] xs:min-h-[220px] sm:min-h-[300px] md:min-h-[340px] lg:min-h-[360px] bg-neutral-900 transition-all duration-300"
         :class="activeVisiMisiTab === 'visi' ? 'block' : 'hidden md:block'"
       >
         <img
@@ -577,12 +713,12 @@ onMounted(() => {
           <li
             v-for="(misi, i) in misiList"
             :key="i"
-            class="flex items-start gap-3 sm:gap-4 py-2.5 sm:py-4 first:pt-0 last:pb-0"
+            class="misi-item flex items-start gap-3 sm:gap-4 py-2 sm:py-3.5 first:pt-0 last:pb-0"
           >
             <img
               :src="misi.icon"
               :alt="`Ikon misi ${i + 1}`"
-              class="shrink-0 w-6 h-6 sm:w-8 sm:h-8 object-contain"
+              class="misi-item-icon shrink-0 w-6 h-6 sm:w-8 sm:h-8 object-contain"
               loading="lazy"
             />
             <p class="text-[#1A1A1A] text-xs xs:text-sm lg:text-[15px] font-medium leading-relaxed pt-0.5 sm:pt-1">
@@ -619,7 +755,7 @@ onMounted(() => {
 
     <!-- Heading -->
     <div data-reveal="fade-up" class="mb-10 sm:mb-12 md:mb-16">
-      <span class="block w-10 h-[3px] bg-[#363636] mb-6"></span>
+      <span class="accent-line-dark mb-6"></span>
       <h2 class="text-2xl xs:text-3xl sm:text-4xl lg:text-5xl font-normal text-black leading-[1.25] sm:leading-[1.3] tracking-normal">
         {{ locale === 'en' ? 'Company' : 'Nilai - nilai' }}<br />{{ locale === 'en' ? 'Core Values' : 'Perusahaan' }}
       </h2>
@@ -630,13 +766,13 @@ onMounted(() => {
       <li
         v-for="(nilai, i) in nilaiPerusahaan"
         :key="nilai.judul"
-        class="group relative flex items-center lg:flex-col lg:justify-center gap-2.5 xs:gap-3 lg:gap-6 px-1 xs:px-2 lg:px-6 py-2.5 sm:py-3 lg:py-14 transition-colors duration-300 hover:bg-black/[0.04]"
+        class="nilai-item group relative flex items-center lg:flex-col lg:justify-center gap-2.5 xs:gap-3 lg:gap-6 px-1 xs:px-2 lg:px-6 py-2.5 sm:py-3 lg:py-14 transition-colors duration-300"
       >
         <!-- Ikon -->
         <img
           :src="nilai.img"
           :alt="nilai.judul"
-          class="w-11 h-11 xs:w-12 xs:h-12 sm:w-14 sm:h-14 lg:w-24 lg:h-24 object-contain shrink-0 transition-transform duration-300 group-hover:scale-105"
+          class="nilai-icon w-11 h-11 xs:w-12 xs:h-12 sm:w-14 sm:h-14 lg:w-24 lg:h-24 object-contain shrink-0 transition-transform duration-300"
           loading="lazy"
         />
 
@@ -660,7 +796,7 @@ onMounted(() => {
 
     <!-- Left Subtitle -->
     <div data-reveal="fade-up" class="mb-6 sm:mb-8">
-      <span class="block w-10 h-[3px] bg-[#363636] mb-4"></span>
+      <span class="accent-line-dark mb-4"></span>
       <h3 class="text-xl xs:text-2xl sm:text-3xl font-normal text-black leading-snug sm:leading-normal tracking-normal">
         {{ locale === 'en' ? 'Product' : 'Keunggulan' }}<br />{{ locale === 'en' ? 'Advantages' : 'Produk' }}
       </h3>
@@ -751,7 +887,7 @@ onMounted(() => {
       <div
         v-for="(item, idx) in keunggulanPillars"
         :key="idx"
-        class="space-y-2 border-t border-black/15 pt-4"
+        class="pillar-card space-y-2 border-t border-black/15 pt-4"
       >
         <h4 class="text-sm sm:text-base font-normal text-black tracking-wide uppercase">
           {{ item.title }}
@@ -774,7 +910,7 @@ onMounted(() => {
       <div class="grid grid-cols-2 gap-3 xs:gap-6 sm:gap-12 md:gap-16 items-start">
 
         <!-- Certificate 1: SNI -->
-        <div data-reveal="fade-up" class="flex flex-col items-center text-center space-y-2.5 sm:space-y-4">
+        <div data-reveal="fade-up" class="cert-card flex flex-col items-center text-center space-y-2.5 sm:space-y-4">
           <div>
             <h3 class="text-sm xs:text-base sm:text-2xl md:text-3xl font-normal text-black tracking-wider sm:tracking-widest uppercase">
               {{ t('company.cert_title') }}
@@ -813,7 +949,7 @@ onMounted(() => {
         </div>
 
         <!-- Certificate 2: ISO 9001:2015 -->
-        <div data-reveal="fade-up" data-reveal-delay="120" class="flex flex-col items-center text-center space-y-2.5 sm:space-y-4">
+        <div data-reveal="fade-up" data-reveal-delay="120" class="cert-card flex flex-col items-center text-center space-y-2.5 sm:space-y-4">
           <div>
             <h3 class="text-sm xs:text-base sm:text-2xl md:text-3xl font-normal text-black tracking-wider sm:tracking-widest uppercase">
               {{ t('company.cert_title') }}
@@ -857,7 +993,7 @@ onMounted(() => {
 
 
     <!-- ========== PRE-FOOTER BANNER: MEMBANGUN NEGERI BERSAMA KENCANA ========== -->
-    <section data-reveal="fade-up" class="w-full overflow-hidden leading-none block m-0 p-0">
+    <section class="w-full overflow-hidden leading-none block m-0 p-0">
       <img
         src="/assets/img/prefoot.png"
         :alt="locale === 'en' ? 'Building the Nation Together with KENCANA' : 'Membangun Negeri Bersama KENCANA'"
