@@ -51,21 +51,12 @@ const createPinIcon = (isSelected: boolean, isPusat: boolean) => {
 
 const buildPopupHtml = (branch: Branch) => {
   const cleanPhone = branch.phone ? branch.phone.replace(/[^0-9+]/g, '') : ''
-  const waTarget = branch.whatsapp || (branch.phone && branch.phone.startsWith('08') ? branch.phone : '')
-  const cleanWa = waTarget ? waTarget.replace(/[^0-9]/g, '').replace(/^0/, '62') : ''
-  const waText = encodeURIComponent(`Halo Kencana, saya ingin menanyakan produk dan informasi cabang ${branch.name}`)
 
   const locationParts = [
     branch.district ? `Kec. ${branch.district}` : '',
     branch.city ? branch.city : '',
     branch.postalCode && branch.postalCode !== '00000' ? branch.postalCode : ''
   ].filter(Boolean)
-
-  const facilitiesHtml = branch.facilities && branch.facilities.length > 0
-    ? `<div class="flex flex-wrap gap-1 mb-2 pt-1 border-t border-slate-100">
-        ${branch.facilities.slice(0, 3).map(f => `<span class="px-1.5 py-0.5 rounded text-[9px] bg-slate-100 text-slate-600 font-semibold">✓ ${f}</span>`).join('')}
-       </div>`
-    : ''
 
   const operatingHoursHtml = branch.operatingHours
     ? `<div class="text-[10px] text-slate-500 mb-1.5 flex items-start gap-1">
@@ -75,7 +66,7 @@ const buildPopupHtml = (branch: Branch) => {
     : ''
 
   const phoneHtml = branch.phone
-    ? `<div class="text-[11px] font-medium text-slate-700 mb-1.5 flex items-center gap-1.5">
+    ? `<div class="text-[11px] font-medium text-slate-700 mb-2 flex items-center gap-1.5">
         <span class="text-emerald-700 font-bold shrink-0">Telp:</span>
         <a href="tel:${cleanPhone}" class="font-bold hover:underline" style="color: #047857 !important; text-decoration: underline;">
           ${branch.phone}
@@ -83,22 +74,8 @@ const buildPopupHtml = (branch: Branch) => {
        </div>`
     : ''
 
-  const whatsappButtonHtml = cleanWa
-    ? `<a 
-        href="https://wa.me/${cleanWa}?text=${waText}" 
-        target="_blank" 
-        rel="noopener noreferrer"
-        class="inline-flex items-center justify-center gap-1 px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition-colors shadow-xs"
-        style="color: #ffffff !important; background-color: #059669 !important;"
-        title="Chat WhatsApp"
-      >
-        <span style="color: #ffffff !important;">WhatsApp</span>
-        <svg style="width:12px; height:12px; color: #ffffff !important; fill: #ffffff !important;" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.275.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.099.824z"/></svg>
-      </a>`
-    : ''
-
   return `
-    <div class="p-1 max-w-[300px] sm:max-w-[340px] font-sans">
+    <div class="p-1 max-w-[280px] sm:max-w-[320px] font-sans">
       <div class="flex items-center gap-1.5 mb-1.5">
         <span class="inline-block px-2 py-0.5 text-[10px] font-bold rounded-full uppercase tracking-wider ${
           branch.type === 'Kantor Pusat' 
@@ -115,22 +92,20 @@ const buildPopupHtml = (branch: Branch) => {
       <p class="text-xs text-slate-600 mb-1.5 leading-relaxed">
         ${branch.address}
       </p>
-      ${locationParts.length > 0 ? `<p class="text-[11px] font-semibold text-slate-500 mb-1 flex items-center gap-1"><span class="text-kencana-red font-bold">Wilayah:</span> ${locationParts.join(', ')}</p>` : ''}
+      ${locationParts.length > 0 ? `<p class="text-[11px] font-semibold text-slate-500 mb-1.5 flex items-center gap-1"><span class="text-kencana-red font-bold">Wilayah:</span> ${locationParts.join(', ')}</p>` : ''}
       ${phoneHtml}
       ${operatingHoursHtml}
-      ${facilitiesHtml}
-      <div class="pt-2 border-t border-slate-100 flex items-center gap-2">
+      <div class="pt-2 border-t border-slate-100">
         <a 
           href="${branch.googleMapsUrl}" 
           target="_blank" 
           rel="noopener noreferrer"
-          class="flex-1 inline-flex items-center justify-center gap-1 px-2.5 py-1.5 rounded-lg bg-kencana-red text-white text-xs font-semibold hover:bg-red-700 transition-colors shadow-xs"
+          class="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-kencana-red text-white text-xs font-semibold hover:bg-red-700 transition-colors shadow-xs"
           style="color: #ffffff !important; background-color: #dc2626 !important;"
         >
           <span style="color: #ffffff !important;">Google Maps</span>
           <svg style="width:12px; height:12px; color: #ffffff !important; stroke: #ffffff !important;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
         </a>
-        ${whatsappButtonHtml}
       </div>
     </div>
   `
