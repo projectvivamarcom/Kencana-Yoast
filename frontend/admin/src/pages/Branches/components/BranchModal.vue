@@ -17,7 +17,11 @@ import {
   ShieldCheck,
   RotateCcw,
   Loader2,
-  Compass
+  Compass,
+  ChevronDown,
+  ChevronUp,
+  Settings2,
+  Sliders
 } from 'lucide-vue-next'
 import { branchService, type BranchItem } from '../../../services/branchService'
 import L from 'leaflet'
@@ -62,12 +66,14 @@ const form = ref<Partial<BranchItem>>({
   notes: ''
 })
 
-const activeTab = ref<'info' | 'location' | 'contact' | 'facilities'>('info')
+// Streamlined 2-Tab Navigation
+const activeTab = ref<'location' | 'contact'>('location')
 const errors = ref<Record<string, string>>({})
 const parseUrlInput = ref('')
-const parseUrlMessage = ref<{ type: 'success' | 'error'; text: string } | null>(null)
+const parseUrlMessage = ref<{ type: 'success' | 'error'; text: string; details?: string } | null>(null)
 const isExtractingUrl = ref(false)
 const isGettingGeolocation = ref(false)
+const showAdvancedOptions = ref(false)
 
 // Standard Options
 const REGION_OPTIONS = [
@@ -152,7 +158,7 @@ const initOrUpdateMap = () => {
   if (!mapInstance) {
     mapInstance = L.map(mapElement.value, {
       center: [lat, lng],
-      zoom: 14,
+      zoom: 15,
       zoomControl: true
     })
 
@@ -185,7 +191,7 @@ const initOrUpdateMap = () => {
       clearError('longitude')
     })
   } else {
-    mapInstance.setView([lat, lng], mapInstance.getZoom() || 14)
+    mapInstance.setView([lat, lng], 15)
     if (markerInstance) {
       markerInstance.setLatLng([lat, lng])
       markerInstance.setIcon(createMarkerIcon(form.value.is_headquarters))
@@ -205,7 +211,8 @@ watch(
       errors.value = {}
       parseUrlMessage.value = null
       parseUrlInput.value = ''
-      activeTab.value = 'info'
+      activeTab.value = 'location'
+      showAdvancedOptions.value = false
 
       if (props.isEditing && props.branchData) {
         form.value = {
@@ -243,7 +250,9 @@ watch(
       }
 
       nextTick(() => {
-        initOrUpdateMap()
+        setTimeout(() => {
+          initOrUpdateMap()
+        }, 150)
       })
     } else {
       if (mapInstance) {
@@ -292,7 +301,7 @@ const toggleFacility = (facility: string) => {
   }
 }
 
-// Parse Google Maps URL / raw coordinates with backend redirect resolution
+// Parse Google Maps URL / raw coordinates with backend redirect resolution & auto-fill
 const parseGoogleMapsUrl = async () => {
   parseUrlMessage.value = null
   const input = parseUrlInput.value.trim()
@@ -338,6 +347,18 @@ const parseGoogleMapsUrl = async () => {
     if (data.region && REGION_OPTIONS.includes(data.region)) {
       form.value.region = data.region
       clearError('region')
+    } else if (data.province) {
+      const p = data.province.toLowerCase()
+      if (p.includes('bali')) form.value.region = 'Bali'
+      else if (p.includes('jawa') || p.includes('jakarta') || p.includes('banten') || p.includes('yogyakarta') || p.includes('jogja')) form.value.region = 'Jawa'
+      else if (p.includes('sumatera') || p.includes('aceh') || p.includes('riau') || p.includes('lampung') || p.includes('medan') || p.includes('padang') || p.includes('jambi') || p.includes('bengkulu') || p.includes('bangka')) form.value.region = 'Sumatera'
+      else if (p.includes('kalimantan')) form.value.region = 'Kalimantan'
+      else if (p.includes('sulawesi') || p.includes('makassar') || p.includes('manado') || p.includes('gorontalo')) form.value.region = 'Sulawesi'
+      else if (p.includes('nusa tenggara barat') || p.includes('lombok') || p.includes('mataram') || p.includes('ntb')) form.value.region = 'Nusa Tenggara Barat'
+      else if (p.includes('nusa tenggara timur') || p.includes('kupang') || p.includes('ntt') || p.includes('flores')) form.value.region = 'Nusa Tenggara Timur'
+      else if (p.includes('maluku')) form.value.region = 'Maluku'
+      else if (p.includes('papua')) form.value.region = 'Papua'
+      clearError('region')
     }
 
     if (data.postal_code) {
@@ -355,14 +376,15 @@ const parseGoogleMapsUrl = async () => {
 
     parseUrlMessage.value = {
       type: 'success',
-      text: `Berhasil mengekstrak koordinat akurat (${data.latitude}, ${data.longitude}) & data alamat terisi otomatis${summaryText}`
+      text: `Berhasil mengekstrak koordinat akurat (${data.latitude}, ${data.longitude}) & data alamat terisi otomatis${summaryText}`,
+      details: 'Semua kolom Nama Cabang, Alamat Lengkap, Kecamatan, Kota, Provinsi, Wilayah Pulau, dan Pin Peta telah diperbarui.'
     }
 
     nextTick(() => {
       initOrUpdateMap()
     })
   } catch (error: any) {
-    // Client-side regex fallback if offline (prioritize !3d!4d pin marker first)
+    // Client-side regex fallback if offline (prioritizing !3d!4d marker pin first)
     const matchData = input.match(/!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/)
     const matchQ = input.match(/[?&](?:q|ll)=(-?\d+\.\d+),(-?\d+\.\d+)/)
     const matchAt = input.match(/@(-?\d+\.\d+),(-?\d+\.\d+)/)
@@ -482,10 +504,16 @@ const validate = (): boolean => {
 
 const handleSave = () => {
   if (!validate()) {
-    // Switch to tab with error
-    if (errors.value.name || errors.value.city || errors.value.region || errors.value.type) {
-      activeTab.value = 'info'
-    } else if (errors.value.address || errors.value.latitude || errors.value.longitude) {
+    // If any validation error in location/main fields, ensure tab 1 is active
+    if (
+      errors.value.name ||
+      errors.value.city ||
+      errors.value.region ||
+      errors.value.type ||
+      errors.value.address ||
+      errors.value.latitude ||
+      errors.value.longitude
+    ) {
       activeTab.value = 'location'
     }
     return
@@ -510,19 +538,19 @@ const handleSave = () => {
         class="w-full max-w-4xl bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden flex flex-col my-auto max-h-[92vh] animate-in fade-in zoom-in-95 duration-200"
       >
         <!-- Modal Header -->
-        <div class="flex items-center justify-between px-6 py-4 border-b border-slate-100 bg-slate-50/70 shrink-0">
+        <div class="flex items-center justify-between px-6 py-3.5 border-b border-slate-100 bg-slate-50/80 shrink-0">
           <div class="flex items-center space-x-3">
             <div
-              class="w-10 h-10 rounded-xl bg-red-100 text-red-600 flex items-center justify-center font-bold shadow-xs"
+              class="w-9 h-9 rounded-xl bg-red-100 text-red-600 flex items-center justify-center font-bold shadow-xs shrink-0"
             >
               <MapPin class="w-5 h-5" />
             </div>
             <div>
-              <h2 class="text-base font-bold text-slate-900 leading-tight">
-                {{ isEditing ? 'Edit Kantor Cabang' : 'Tambah Titik Cabang Baru' }}
+              <h2 class="text-sm font-bold text-slate-900 leading-tight">
+                {{ isEditing ? 'Edit Kantor Cabang Kencana' : 'Tambah Titik Cabang Baru' }}
               </h2>
-              <p class="text-xs text-slate-500 mt-0.5">
-                Konfigurasi profil titik jaringan distribusi, koordinat GPS, dan operasional Kencana.
+              <p class="text-[11px] text-slate-500 mt-0.5">
+                Konfigurasi titik jaringan cabang, peta GPS, dan operasional layanan pelanggan.
               </p>
             </div>
           </div>
@@ -534,462 +562,439 @@ const handleSave = () => {
           </button>
         </div>
 
-        <!-- Navigation Tabs -->
+        <!-- Clean 2-Tab Navigation -->
         <div class="flex items-center border-b border-slate-200 px-6 bg-white gap-2 shrink-0 overflow-x-auto text-xs font-semibold">
           <button
             type="button"
-            @click="activeTab = 'info'"
-            class="py-3 px-3.5 border-b-2 transition-all flex items-center gap-1.5 whitespace-nowrap cursor-pointer relative"
-            :class="activeTab === 'info' ? 'border-red-600 text-red-600 font-bold' : 'border-transparent text-slate-500 hover:text-slate-800'"
-          >
-            <Building2 class="w-3.5 h-3.5" />
-            <span>1. Informasi Utama</span>
-            <span v-if="errors.name || errors.city || errors.region || errors.type" class="w-2 h-2 rounded-full bg-red-500 ring-2 ring-white ml-0.5"></span>
-          </button>
-
-          <button
-            type="button"
             @click="activeTab = 'location'"
-            class="py-3 px-3.5 border-b-2 transition-all flex items-center gap-1.5 whitespace-nowrap cursor-pointer relative"
+            class="py-3 px-4 border-b-2 transition-all flex items-center gap-2 whitespace-nowrap cursor-pointer relative"
             :class="activeTab === 'location' ? 'border-red-600 text-red-600 font-bold' : 'border-transparent text-slate-500 hover:text-slate-800'"
           >
             <MapPin class="w-3.5 h-3.5" />
-            <span>2. Lokasi &amp; Peta GPS</span>
-            <span v-if="errors.address || errors.latitude || errors.longitude" class="w-2 h-2 rounded-full bg-red-500 ring-2 ring-white ml-0.5"></span>
+            <span>1. Data Cabang &amp; Lokasi</span>
+            <span
+              v-if="errors.name || errors.city || errors.region || errors.type || errors.address || errors.latitude || errors.longitude"
+              class="w-2 h-2 rounded-full bg-red-500 ring-2 ring-white ml-0.5"
+            ></span>
           </button>
 
           <button
             type="button"
             @click="activeTab = 'contact'"
-            class="py-3 px-3.5 border-b-2 transition-all flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
+            class="py-3 px-4 border-b-2 transition-all flex items-center gap-2 whitespace-nowrap cursor-pointer"
             :class="activeTab === 'contact' ? 'border-red-600 text-red-600 font-bold' : 'border-transparent text-slate-500 hover:text-slate-800'"
           >
             <Phone class="w-3.5 h-3.5" />
-            <span>3. Kontak &amp; Operasional</span>
-          </button>
-
-          <button
-            type="button"
-            @click="activeTab = 'facilities'"
-            class="py-3 px-3.5 border-b-2 transition-all flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
-            :class="activeTab === 'facilities' ? 'border-red-600 text-red-600 font-bold' : 'border-transparent text-slate-500 hover:text-slate-800'"
-          >
-            <ShieldCheck class="w-3.5 h-3.5" />
-            <span>4. Fasilitas &amp; Catatan</span>
+            <span>2. Kontak &amp; Operasional</span>
           </button>
         </div>
 
         <!-- Modal Body (Scrollable) -->
         <div class="p-6 overflow-y-auto flex-1 space-y-5 text-xs text-slate-700">
 
-          <!-- TAB 1: INFORMASI UTAMA -->
-          <div v-show="activeTab === 'info'" class="space-y-4">
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <!-- Nama Cabang -->
-              <div class="md:col-span-2">
-                <label class="block font-semibold text-slate-800 mb-1">
-                  Nama Cabang / Fasilitas <span class="text-red-500">*</span>
-                </label>
-                <input
-                  v-model="form.name"
-                  @input="clearError('name')"
-                  type="text"
-                  placeholder="Contoh: KMB Surabaya - Rungkut"
-                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:border-red-500 focus:ring-1 focus:ring-red-500 outline-hidden font-medium text-slate-900 text-xs"
-                  :class="{ 'border-red-400 bg-red-50/20': errors.name }"
-                />
-                <p v-if="errors.name" class="text-[11px] text-red-600 mt-1 font-medium">{{ errors.name }}</p>
-              </div>
-
-              <!-- Kode Cabang (ERP / Internal) -->
-              <div>
-                <label class="block font-semibold text-slate-800 mb-1">
-                  Kode Cabang (ERP / Internal)
-                </label>
-                <input
-                  v-model="form.code"
-                  type="text"
-                  placeholder="Contoh: KMB-066 (Otomatis jika kosong)"
-                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:border-red-500 focus:ring-1 focus:ring-red-500 outline-hidden font-mono text-slate-800 text-xs"
-                />
-                <p class="text-[11px] text-slate-400 mt-1">Digunakan untuk sinkronisasi sistem ERP/WMS KMB.</p>
-              </div>
-
-              <!-- Tipe Fasilitas -->
-              <div>
-                <label class="block font-semibold text-slate-800 mb-1">
-                  Tipe Fasilitas <span class="text-red-500">*</span>
-                </label>
-                <select
-                  v-model="form.type"
-                  @change="clearError('type')"
-                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:border-red-500 focus:ring-1 focus:ring-red-500 outline-hidden font-medium text-slate-800 text-xs bg-white"
-                >
-                  <option v-for="t in TYPE_OPTIONS" :key="t" :value="t">{{ t }}</option>
-                </select>
-                <p v-if="errors.type" class="text-[11px] text-red-600 mt-1">{{ errors.type }}</p>
-              </div>
-
-              <!-- Wilayah Pulau -->
-              <div>
-                <label class="block font-semibold text-slate-800 mb-1">
-                  Wilayah Pulau (Region) <span class="text-red-500">*</span>
-                </label>
-                <select
-                  v-model="form.region"
-                  @change="clearError('region')"
-                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:border-red-500 focus:ring-1 focus:ring-red-500 outline-hidden font-medium text-slate-800 text-xs bg-white"
-                  :class="{ 'border-red-400 bg-red-50/20': errors.region }"
-                >
-                  <option v-for="reg in REGION_OPTIONS" :key="reg" :value="reg">{{ reg }}</option>
-                </select>
-                <p v-if="errors.region" class="text-[11px] text-red-600 mt-1">{{ errors.region }}</p>
-              </div>
-
-              <!-- Provinsi -->
-              <div>
-                <label class="block font-semibold text-slate-800 mb-1">
-                  Provinsi
-                </label>
-                <input
-                  v-model="form.province"
-                  type="text"
-                  placeholder="Contoh: Jawa Timur, Jawa Barat, Bali"
-                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:border-red-500 focus:ring-1 focus:ring-red-500 outline-hidden text-slate-800 text-xs"
-                />
-              </div>
-
-              <!-- Kota / Kabupaten -->
-              <div>
-                <label class="block font-semibold text-slate-800 mb-1">
-                  Kota / Kabupaten <span class="text-red-500">*</span>
-                </label>
-                <input
-                  v-model="form.city"
-                  @input="clearError('city')"
-                  type="text"
-                  placeholder="Contoh: Surabaya, Bandung, Badung"
-                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:border-red-500 focus:ring-1 focus:ring-red-500 outline-hidden font-medium text-slate-900 text-xs"
-                  :class="{ 'border-red-400 bg-red-50/20': errors.city }"
-                />
-                <p v-if="errors.city" class="text-[11px] text-red-600 mt-1">{{ errors.city }}</p>
-              </div>
-
-              <!-- Urutan Tampilan (Sort Order) -->
-              <div>
-                <label class="block font-semibold text-slate-800 mb-1">
-                  Urutan Prioritas Tampilan
-                </label>
-                <input
-                  v-model.number="form.sort_order"
-                  type="number"
-                  placeholder="0"
-                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:border-red-500 focus:ring-1 focus:ring-red-500 outline-hidden font-mono text-slate-800 text-xs"
-                />
-              </div>
-            </div>
-
-            <!-- Toggles: Status Aktif & Kantor Pusat -->
-            <div class="pt-3 border-t border-slate-100 grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <label class="flex items-center space-x-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors">
-                <input
-                  v-model="form.is_active"
-                  type="checkbox"
-                  class="w-4 h-4 rounded text-red-600 focus:ring-red-500 border-slate-300"
-                />
-                <div>
-                  <div class="font-bold text-slate-900 text-xs">Status Cabang Aktif</div>
-                  <div class="text-[11px] text-slate-500">Tampilkan di website publik dan pencarian maps cabang.</div>
-                </div>
-              </label>
-
-              <label class="flex items-center space-x-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors">
-                <input
-                  v-model="form.is_headquarters"
-                  type="checkbox"
-                  class="w-4 h-4 rounded text-red-600 focus:ring-red-500 border-slate-300"
-                />
-                <div>
-                  <div class="font-bold text-slate-900 text-xs">Kantor Pusat (Head Office)</div>
-                  <div class="text-[11px] text-slate-500">Tandai pin khusus warna merah gelap sebagai kantor pusat KMB.</div>
-                </div>
-              </label>
-            </div>
-          </div>
-
-          <!-- TAB 2: LOKASI & PETA GPS -->
+          <!-- =================================================================== -->
+          <!-- TAB 1: DATA CABANG & LOKASI (SATU KESATUAN LENGKAP) -->
+          <!-- =================================================================== -->
           <div v-show="activeTab === 'location'" class="space-y-4">
-            <!-- Google Maps URL Import / Parser Utility -->
-            <div class="p-3.5 bg-red-50/40 border border-red-200/80 rounded-xl space-y-2">
+
+            <!-- 1. KOTAK EKSTRAK GOOGLE MAPS (DI PALING ATAS UNTUK KEMUDAHAN) -->
+            <div class="p-4 bg-gradient-to-r from-red-50/60 via-red-50/30 to-amber-50/30 border border-red-200/90 rounded-2xl space-y-2.5 shadow-xs">
               <div class="flex items-center justify-between">
-                <span class="font-bold text-slate-800 flex items-center gap-1.5 text-xs">
-                  <LinkIcon class="w-3.5 h-3.5 text-red-600" />
-                  Alat Impor Koordinat &amp; Alamat Otomatis dari Google Maps
+                <span class="font-bold text-slate-900 flex items-center gap-2 text-xs">
+                  <div class="w-5 h-5 rounded-md bg-red-600 text-white flex items-center justify-center">
+                    <Sparkles class="w-3 h-3" />
+                  </div>
+                  <span>Impor Cepat Otomatis dari Google Maps</span>
                 </span>
-                <span class="text-[10px] text-red-700 font-semibold bg-red-100/70 px-2 py-0.5 rounded-md">Mendukung maps.app.goo.gl &amp; koordinat mentah</span>
+                <span class="text-[10px] text-red-700 font-bold bg-white px-2 py-0.5 rounded-full border border-red-200 shadow-2xs">
+                  Mendukung maps.app.goo.gl &amp; Desktop
+                </span>
               </div>
               <p class="text-[11px] text-slate-600 leading-relaxed">
-                Salin link lokasi dari browser atau aplikasi Google Maps (contoh: <code class="bg-white px-1.5 py-0.5 rounded text-[10px] text-slate-800 border border-slate-200">https://maps.app.goo.gl/...</code>), lalu klik <strong>Ekstrak Koordinat</strong>. Sistem akan mengisi <strong>Koordinat Akurat, Alamat, Kecamatan, Kota, Provinsi &amp; Wilayah</strong> secara otomatis.
+                Cukup tempel tautan dari aplikasi atau browser Google Maps, lalu tekan <strong>Ekstrak Otomatis</strong>. Sistem akan mengisi <strong>Nama Cabang, Alamat Lengkap, Kota, Provinsi, Wilayah, Kecamatan, Kode Pos, dan Titik Koordinat</strong> seketika di bawah ini.
               </p>
               <div class="flex gap-2">
                 <input
                   v-model="parseUrlInput"
                   @keyup.enter="parseGoogleMapsUrl"
                   type="text"
-                  placeholder="Tempel tautan Google Maps di sini (contoh: https://maps.app.goo.gl/exGKdNTQpg5xyVqJ7)"
-                  class="flex-1 px-3 py-2 rounded-lg border border-slate-200 bg-white focus:border-red-500 outline-hidden text-xs text-slate-800 font-mono"
+                  placeholder="Tempel tautan Google Maps di sini (contoh: https://maps.app.goo.gl/...)"
+                  class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white focus:border-red-500 focus:ring-1 focus:ring-red-500 outline-hidden text-xs text-slate-800 font-mono shadow-2xs"
                   :disabled="isExtractingUrl"
                 />
                 <button
                   type="button"
                   @click="parseGoogleMapsUrl"
                   :disabled="isExtractingUrl"
-                  class="px-3.5 py-2 bg-slate-900 text-white rounded-lg hover:bg-slate-800 font-bold transition-colors shrink-0 text-xs cursor-pointer flex items-center gap-1.5 disabled:opacity-60"
+                  class="px-4 py-2.5 bg-red-600 text-white rounded-xl hover:bg-red-700 font-bold transition-all shrink-0 text-xs cursor-pointer flex items-center gap-1.5 shadow-md shadow-red-600/20 disabled:opacity-60"
                 >
                   <Loader2 v-if="isExtractingUrl" class="w-3.5 h-3.5 animate-spin" />
-                  <Sparkles v-else class="w-3.5 h-3.5 text-amber-400" />
-                  <span>{{ isExtractingUrl ? 'Mengekstrak...' : 'Ekstrak Koordinat' }}</span>
+                  <Sparkles v-else class="w-3.5 h-3.5 text-amber-300" />
+                  <span>{{ isExtractingUrl ? 'Mengekstrak...' : 'Ekstrak Otomatis' }}</span>
                 </button>
               </div>
+
+              <!-- Success / Error Notice -->
               <div
                 v-if="parseUrlMessage"
-                class="p-2.5 rounded-lg text-[11px] font-medium"
-                :class="parseUrlMessage.type === 'success' ? 'bg-emerald-50 text-emerald-800 border border-emerald-200' : 'bg-amber-50 text-amber-800 border border-amber-200'"
+                class="p-3 rounded-xl text-[11px] font-medium"
+                :class="parseUrlMessage.type === 'success' ? 'bg-emerald-50 text-emerald-900 border border-emerald-200' : 'bg-amber-50 text-amber-900 border border-amber-200'"
               >
                 <div class="flex items-center gap-2">
                   <CheckCircle2 v-if="parseUrlMessage.type === 'success'" class="w-4 h-4 text-emerald-600 shrink-0" />
                   <AlertCircle v-else class="w-4 h-4 text-amber-600 shrink-0" />
                   <span class="font-bold">{{ parseUrlMessage.text }}</span>
                 </div>
-                <div v-if="parseUrlMessage.type === 'success'" class="mt-1 pl-6 text-[10px] text-emerald-700">
-                  ✨ Data Nama Cabang, Alamat Lengkap, Wilayah Pulau, Kota &amp; Kecamatan terisi otomatis ke form.
+                <div v-if="parseUrlMessage.details" class="mt-1 pl-6 text-[10.5px] text-emerald-700 font-normal">
+                  ✨ {{ parseUrlMessage.details }}
                 </div>
               </div>
             </div>
 
-            <!-- Alamat Lengkap -->
-            <div>
-              <label class="block font-semibold text-slate-800 mb-1">
-                Alamat Operasional Lengkap <span class="text-red-500">*</span>
-              </label>
-              <textarea
-                v-model="form.address"
-                @input="clearError('address')"
-                rows="2"
-                placeholder="Jl. Raya Kencana No. 88, Kawasan Industri..."
-                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:border-red-500 focus:ring-1 focus:ring-red-500 outline-hidden font-medium text-slate-800 text-xs"
-                :class="{ 'border-red-400 bg-red-50/20': errors.address }"
-              ></textarea>
-              <p v-if="errors.address" class="text-[11px] text-red-600 mt-1">{{ errors.address }}</p>
+            <!-- 2. IDENTITAS CABANG -->
+            <div class="p-4 bg-slate-50/70 border border-slate-200/80 rounded-2xl space-y-3">
+              <div class="text-[11px] font-bold text-slate-800 uppercase tracking-wider flex items-center gap-1.5">
+                <Building2 class="w-3.5 h-3.5 text-red-600" />
+                <span>Identitas &amp; Profil Cabang</span>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+                <!-- Nama Cabang -->
+                <div class="md:col-span-2">
+                  <label class="block font-semibold text-slate-800 mb-1">
+                    Nama Cabang / Fasilitas <span class="text-red-500">*</span>
+                  </label>
+                  <input
+                    v-model="form.name"
+                    @input="clearError('name')"
+                    type="text"
+                    placeholder="Contoh: PT Kencana Maju Bersama Cabang Badung"
+                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white focus:border-red-500 outline-hidden font-medium text-slate-900 text-xs"
+                    :class="{ 'border-red-400 bg-red-50/20': errors.name }"
+                  />
+                  <p v-if="errors.name" class="text-[11px] text-red-600 mt-1 font-medium">{{ errors.name }}</p>
+                </div>
+
+                <!-- Tipe Fasilitas -->
+                <div>
+                  <label class="block font-semibold text-slate-800 mb-1">
+                    Tipe Fasilitas <span class="text-red-500">*</span>
+                  </label>
+                  <select
+                    v-model="form.type"
+                    @change="clearError('type')"
+                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white focus:border-red-500 outline-hidden font-medium text-slate-800 text-xs"
+                  >
+                    <option v-for="t in TYPE_OPTIONS" :key="t" :value="t">{{ t }}</option>
+                  </select>
+                  <p v-if="errors.type" class="text-[11px] text-red-600 mt-1">{{ errors.type }}</p>
+                </div>
+              </div>
+
+              <!-- Toggles: Status Aktif & Kantor Pusat -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                <label class="flex items-center space-x-3 p-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 cursor-pointer transition-colors">
+                  <input
+                    v-model="form.is_active"
+                    type="checkbox"
+                    class="w-4 h-4 rounded text-red-600 focus:ring-red-500 border-slate-300"
+                  />
+                  <div>
+                    <div class="font-bold text-slate-900 text-xs">Status Cabang Aktif</div>
+                    <div class="text-[10px] text-slate-500">Tampilkan di website publik dan pencarian maps cabang.</div>
+                  </div>
+                </label>
+
+                <label class="flex items-center space-x-3 p-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 cursor-pointer transition-colors">
+                  <input
+                    v-model="form.is_headquarters"
+                    type="checkbox"
+                    class="w-4 h-4 rounded text-red-600 focus:ring-red-500 border-slate-300"
+                  />
+                  <div>
+                    <div class="font-bold text-slate-900 text-xs">Kantor Pusat (Head Office)</div>
+                    <div class="text-[10px] text-slate-500">Tandai pin khusus warna merah gelap sebagai kantor pusat KMB.</div>
+                  </div>
+                </label>
+              </div>
             </div>
 
-            <!-- Kode Pos & Kecamatan -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div>
-                <label class="block font-semibold text-slate-800 mb-1">Kecamatan</label>
-                <input
-                  v-model="form.district"
-                  type="text"
-                  placeholder="Contoh: Mengwi, Panyileukan"
-                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:border-red-500 outline-hidden text-xs text-slate-800"
-                />
+            <!-- 3. DETAIL ALAMAT & WILAYAH (SATU KESATUAN) -->
+            <div class="p-4 bg-slate-50/70 border border-slate-200/80 rounded-2xl space-y-3">
+              <div class="text-[11px] font-bold text-slate-800 uppercase tracking-wider flex items-center gap-1.5">
+                <MapPin class="w-3.5 h-3.5 text-red-600" />
+                <span>Alamat Lengkap &amp; Wilayah Distribusi</span>
               </div>
-              <div>
-                <label class="block font-semibold text-slate-800 mb-1">Kode Pos</label>
-                <input
-                  v-model="form.postal_code"
-                  type="text"
-                  placeholder="Contoh: 60293"
-                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:border-red-500 outline-hidden text-xs text-slate-800 font-mono"
-                />
-              </div>
-            </div>
 
-            <!-- Manual Lat & Long Coordinates -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <!-- Alamat Operasional Lengkap -->
               <div>
                 <label class="block font-semibold text-slate-800 mb-1">
-                  Latitude (Lintang) <span class="text-red-500">*</span>
+                  Alamat Operasional Lengkap <span class="text-red-500">*</span>
                 </label>
-                <input
-                  :value="form.latitude ?? ''"
-                  @input="handleLatInput"
-                  type="text"
-                  inputmode="decimal"
-                  placeholder="-7.2575"
-                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:border-red-500 outline-hidden text-xs font-mono text-slate-900 font-semibold"
-                  :class="{ 'border-red-400 bg-red-50/20': errors.latitude }"
-                />
-                <p v-if="errors.latitude" class="text-[11px] text-red-600 mt-1">{{ errors.latitude }}</p>
+                <textarea
+                  v-model="form.address"
+                  @input="clearError('address')"
+                  rows="2"
+                  placeholder="Jl. Raya Denpasar - Gilimanuk, Mengwitani..."
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white focus:border-red-500 outline-hidden font-medium text-slate-800 text-xs"
+                  :class="{ 'border-red-400 bg-red-50/20': errors.address }"
+                ></textarea>
+                <p v-if="errors.address" class="text-[11px] text-red-600 mt-1">{{ errors.address }}</p>
               </div>
 
-              <div>
-                <label class="block font-semibold text-slate-800 mb-1">
-                  Longitude (Bujur) <span class="text-red-500">*</span>
-                </label>
-                <input
-                  :value="form.longitude ?? ''"
-                  @input="handleLngInput"
-                  type="text"
-                  inputmode="decimal"
-                  placeholder="112.7521"
-                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:border-red-500 outline-hidden text-xs font-mono text-slate-900 font-semibold"
-                  :class="{ 'border-red-400 bg-red-50/20': errors.longitude }"
-                />
-                <p v-if="errors.longitude" class="text-[11px] text-red-600 mt-1">{{ errors.longitude }}</p>
+              <!-- Kecamatan & Kota/Kabupaten -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <div>
+                  <label class="block font-semibold text-slate-800 mb-1">Kecamatan</label>
+                  <input
+                    v-model="form.district"
+                    type="text"
+                    placeholder="Contoh: Mengwi"
+                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white focus:border-red-500 outline-hidden text-xs text-slate-800"
+                  />
+                </div>
+                <div>
+                  <label class="block font-semibold text-slate-800 mb-1">
+                    Kota / Kabupaten <span class="text-red-500">*</span>
+                  </label>
+                  <input
+                    v-model="form.city"
+                    @input="clearError('city')"
+                    type="text"
+                    placeholder="Contoh: Badung, Surabaya"
+                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white focus:border-red-500 outline-hidden font-medium text-slate-900 text-xs"
+                    :class="{ 'border-red-400 bg-red-50/20': errors.city }"
+                  />
+                  <p v-if="errors.city" class="text-[11px] text-red-600 mt-1">{{ errors.city }}</p>
+                </div>
+              </div>
+
+              <!-- Provinsi, Wilayah Pulau & Kode Pos -->
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+                <div>
+                  <label class="block font-semibold text-slate-800 mb-1">Provinsi</label>
+                  <input
+                    v-model="form.province"
+                    type="text"
+                    placeholder="Contoh: Bali, Jawa Timur"
+                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white focus:border-red-500 outline-hidden text-slate-800 text-xs"
+                  />
+                </div>
+
+                <div>
+                  <label class="block font-semibold text-slate-800 mb-1">
+                    Wilayah Pulau (Region) <span class="text-red-500">*</span>
+                  </label>
+                  <select
+                    v-model="form.region"
+                    @change="clearError('region')"
+                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white focus:border-red-500 outline-hidden font-medium text-slate-800 text-xs"
+                    :class="{ 'border-red-400 bg-red-50/20': errors.region }"
+                  >
+                    <option v-for="reg in REGION_OPTIONS" :key="reg" :value="reg">{{ reg }}</option>
+                  </select>
+                  <p v-if="errors.region" class="text-[11px] text-red-600 mt-1">{{ errors.region }}</p>
+                </div>
+
+                <div>
+                  <label class="block font-semibold text-slate-800 mb-1">Kode Pos</label>
+                  <input
+                    v-model="form.postal_code"
+                    type="text"
+                    placeholder="Contoh: 80351"
+                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white focus:border-red-500 outline-hidden text-xs text-slate-800 font-mono"
+                  />
+                </div>
               </div>
             </div>
 
-            <!-- Interactive Leaflet Map Picker -->
-            <div class="border border-slate-200 rounded-2xl overflow-hidden shadow-xs">
-              <div class="bg-slate-100/80 px-4 py-2.5 border-b border-slate-200 flex items-center justify-between text-xs">
-                <span class="font-bold text-slate-800 flex items-center gap-1.5">
+            <!-- 4. TITIK KOORDINAT GPS & PETA INTERAKTIF -->
+            <div class="p-4 bg-slate-50/70 border border-slate-200/80 rounded-2xl space-y-3">
+              <div class="text-[11px] font-bold text-slate-800 uppercase tracking-wider flex items-center justify-between">
+                <span class="flex items-center gap-1.5">
                   <Navigation class="w-3.5 h-3.5 text-red-600" />
-                  Pin Lokasi Interaktif (Klik peta atau seret marker untuk menyesuaikan posisi)
+                  <span>Titik Koordinat GPS &amp; Pin Peta</span>
                 </span>
-                <div class="flex items-center gap-2">
+                <span class="text-[10px] text-slate-500 font-mono font-normal">
+                  {{ form.latitude }}, {{ form.longitude }}
+                </span>
+              </div>
+
+              <!-- Manual Lat & Long Coordinates -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <div>
+                  <label class="block font-semibold text-slate-800 mb-1">
+                    Latitude (Lintang) <span class="text-red-500">*</span>
+                  </label>
+                  <input
+                    :value="form.latitude ?? ''"
+                    @input="handleLatInput"
+                    type="text"
+                    inputmode="decimal"
+                    placeholder="-8.5623375"
+                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white focus:border-red-500 outline-hidden text-xs font-mono text-slate-900 font-semibold"
+                    :class="{ 'border-red-400 bg-red-50/20': errors.latitude }"
+                  />
+                  <p v-if="errors.latitude" class="text-[11px] text-red-600 mt-1">{{ errors.latitude }}</p>
+                </div>
+
+                <div>
+                  <label class="block font-semibold text-slate-800 mb-1">
+                    Longitude (Bujur) <span class="text-red-500">*</span>
+                  </label>
+                  <input
+                    :value="form.longitude ?? ''"
+                    @input="handleLngInput"
+                    type="text"
+                    inputmode="decimal"
+                    placeholder="115.1631259"
+                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white focus:border-red-500 outline-hidden text-xs font-mono text-slate-900 font-semibold"
+                    :class="{ 'border-red-400 bg-red-50/20': errors.longitude }"
+                  />
+                  <p v-if="errors.longitude" class="text-[11px] text-red-600 mt-1">{{ errors.longitude }}</p>
+                </div>
+              </div>
+
+              <!-- Interactive Leaflet Map Picker -->
+              <div class="border border-slate-200 rounded-2xl overflow-hidden shadow-xs bg-white">
+                <div class="bg-slate-100/90 px-4 py-2 border-b border-slate-200 flex items-center justify-between text-xs">
+                  <span class="text-[11px] text-slate-600 font-medium">
+                    📍 Klik peta atau geser marker untuk menyempurnakan posisi gedung
+                  </span>
                   <button
                     type="button"
                     @click="useCurrentLocation"
                     :disabled="isGettingGeolocation"
-                    class="text-[11px] text-slate-600 hover:text-red-600 flex items-center gap-1 font-semibold px-2 py-0.5 rounded bg-white border border-slate-200 hover:border-red-300 transition-colors cursor-pointer"
+                    class="text-[11px] text-slate-700 hover:text-red-600 flex items-center gap-1 font-semibold px-2 py-0.5 rounded-md bg-white border border-slate-200 hover:border-red-300 transition-colors cursor-pointer"
                     title="Gunakan lokasi GPS perangkat saat ini"
                   >
                     <Compass class="w-3 h-3 text-red-600" />
                     <span>{{ isGettingGeolocation ? 'Mencari...' : 'Lokasi Saya' }}</span>
                   </button>
-                  <span class="text-[11px] font-mono text-slate-500">
-                    {{ form.latitude }}, {{ form.longitude }}
-                  </span>
+                </div>
+                <div ref="mapElement" class="w-full h-56 bg-slate-100 z-10"></div>
+              </div>
+
+              <!-- Link URL Google Maps -->
+              <div>
+                <label class="block font-semibold text-slate-800 mb-1">
+                  Link URL Google Maps (Untuk Pengunjung Website)
+                </label>
+                <div class="flex gap-2">
+                  <input
+                    v-model="form.google_maps_url"
+                    type="text"
+                    placeholder="https://maps.app.goo.gl/... atau https://www.google.com/maps?q=..."
+                    class="flex-1 px-3.5 py-2 rounded-xl border border-slate-200 bg-white focus:border-red-500 outline-hidden text-xs font-mono text-slate-700"
+                  />
+                  <button
+                    type="button"
+                    @click="autoGenerateMapsUrl"
+                    class="px-3 py-2 bg-slate-200 hover:bg-slate-300 text-slate-700 rounded-xl font-semibold text-xs transition-colors shrink-0 cursor-pointer"
+                    title="Generate URL otomatis dari koordinat"
+                  >
+                    Generate dari GPS
+                  </button>
                 </div>
               </div>
-              <div ref="mapElement" class="w-full h-64 bg-slate-100 z-10"></div>
             </div>
 
-            <!-- Google Maps URL Link Display -->
-            <div>
-              <label class="block font-semibold text-slate-800 mb-1">
-                Link URL Google Maps (Untuk Pengunjung)
-              </label>
-              <div class="flex gap-2">
-                <input
-                  v-model="form.google_maps_url"
-                  type="text"
-                  placeholder="https://maps.app.goo.gl/... atau https://www.google.com/maps?q=..."
-                  class="flex-1 px-3.5 py-2 rounded-xl border border-slate-200 focus:border-red-500 outline-hidden text-xs font-mono text-slate-700"
-                />
-                <button
-                  type="button"
-                  @click="autoGenerateMapsUrl"
-                  class="px-3 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl font-semibold text-xs transition-colors shrink-0 cursor-pointer"
-                  title="Generate URL otomatis dari koordinat"
-                >
-                  Generate dari GPS
-                </button>
-              </div>
-            </div>
           </div>
 
-          <!-- TAB 3: KONTAK & OPERASIONAL -->
+          <!-- =================================================================== -->
+          <!-- TAB 2: KONTAK, OPERASIONAL & FASILITAS -->
+          <!-- =================================================================== -->
           <div v-show="activeTab === 'contact'" class="space-y-4">
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <!-- Telepon Kantor -->
-              <div>
-                <label class="block font-semibold text-slate-800 mb-1">
-                  Telepon Kantor (Fixed Line / Hunting)
-                </label>
-                <input
-                  v-model="form.phone"
-                  type="text"
-                  placeholder="Contoh: 031-1234567 / 0811-3079-5577"
-                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:border-red-500 outline-hidden text-xs font-medium text-slate-800"
-                />
+
+            <!-- 1. KONTAK LAYANAN CABANG -->
+            <div class="p-4 bg-slate-50/70 border border-slate-200/80 rounded-2xl space-y-3">
+              <div class="text-[11px] font-bold text-slate-800 uppercase tracking-wider flex items-center gap-1.5">
+                <Phone class="w-3.5 h-3.5 text-red-600" />
+                <span>Kontak Layanan Pelanggan</span>
               </div>
 
-              <!-- WhatsApp Cabang -->
-              <div>
-                <label class="block font-semibold text-slate-800 mb-1">
-                  Nomor WhatsApp Layanan / Sales Cabang
-                </label>
-                <input
-                  v-model="form.whatsapp"
-                  type="text"
-                  placeholder="Contoh: 081130795577"
-                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:border-red-500 outline-hidden text-xs font-medium text-slate-800"
-                />
-                <p class="text-[11px] text-slate-400 mt-1">Digunakan untuk tombol chat WhatsApp langsung pelanggan.</p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <!-- WhatsApp Cabang -->
+                <div>
+                  <label class="block font-semibold text-slate-800 mb-1 flex items-center justify-between">
+                    <span>Nomor WhatsApp Layanan / Sales</span>
+                    <span class="text-[10px] text-emerald-600 font-bold">Tombol Chat Website</span>
+                  </label>
+                  <input
+                    v-model="form.whatsapp"
+                    type="text"
+                    placeholder="Contoh: 081130795577"
+                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white focus:border-red-500 outline-hidden text-xs font-medium text-slate-800"
+                  />
+                  <p class="text-[10.5px] text-slate-400 mt-1">Digunakan untuk tombol chat WhatsApp langsung pelanggan di website.</p>
+                </div>
+
+                <!-- Telepon Kantor -->
+                <div>
+                  <label class="block font-semibold text-slate-800 mb-1">
+                    Telepon Kantor (Hunting / Landline)
+                  </label>
+                  <input
+                    v-model="form.phone"
+                    type="text"
+                    placeholder="Contoh: 031-1234567 / 0811-3079-5577"
+                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white focus:border-red-500 outline-hidden text-xs font-medium text-slate-800"
+                  />
+                </div>
+
+                <!-- Email Cabang -->
+                <div class="sm:col-span-2">
+                  <label class="block font-semibold text-slate-800 mb-1">
+                    Email Resmi Cabang (Opsional)
+                  </label>
+                  <input
+                    v-model="form.email"
+                    type="email"
+                    placeholder="Contoh: customercare@kencana.org"
+                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white focus:border-red-500 outline-hidden text-xs text-slate-800"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <!-- 2. JAM OPERASIONAL -->
+            <div class="p-4 bg-slate-50/70 border border-slate-200/80 rounded-2xl space-y-3">
+              <div class="text-[11px] font-bold text-slate-800 uppercase tracking-wider flex items-center gap-1.5">
+                <Clock class="w-3.5 h-3.5 text-red-600" />
+                <span>Jam Buka / Operasional</span>
               </div>
 
-              <!-- Email Cabang -->
               <div>
                 <label class="block font-semibold text-slate-800 mb-1">
-                  Email Resmi Cabang
-                </label>
-                <input
-                  v-model="form.email"
-                  type="email"
-                  placeholder="Contoh: customercare@kencana.org"
-                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:border-red-500 outline-hidden text-xs text-slate-800"
-                />
-              </div>
-
-              <!-- Jam Operasional -->
-              <div>
-                <label class="block font-semibold text-slate-800 mb-1">
-                  Jam Operasional Cabang
+                  Jadwal Operasional Cabang
                 </label>
                 <input
                   v-model="form.operating_hours"
                   type="text"
                   placeholder="Senin - Jumat: 08.00 - 16.30 WIB, Sabtu: 08.00 - 13.00 WIB"
-                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:border-red-500 outline-hidden text-xs text-slate-800"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white focus:border-red-500 outline-hidden text-xs text-slate-800"
                 />
-              </div>
-
-              <!-- Nama PIC / Kepala Cabang -->
-              <div>
-                <label class="block font-semibold text-slate-800 mb-1">
-                  Nama Kepala Cabang / PIC (Internal)
-                </label>
-                <input
-                  v-model="form.pic_name"
-                  type="text"
-                  placeholder="Contoh: Bpk. Bambang Sutrisno"
-                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:border-red-500 outline-hidden text-xs text-slate-800"
-                />
-              </div>
-
-              <!-- Kontak PIC -->
-              <div>
-                <label class="block font-semibold text-slate-800 mb-1">
-                  No. HP / WhatsApp Kepala Cabang (Internal)
-                </label>
-                <input
-                  v-model="form.pic_phone"
-                  type="text"
-                  placeholder="Contoh: 0812-3456-7890"
-                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:border-red-500 outline-hidden text-xs text-slate-800"
-                />
+                <p class="text-[10.5px] text-slate-400 mt-1">Default sudah disesuaikan dengan jam kerja Kencana.</p>
               </div>
             </div>
-          </div>
 
-          <!-- TAB 4: FASILITAS & CATATAN -->
-          <div v-show="activeTab === 'facilities'" class="space-y-4">
-            <div>
-              <label class="block font-semibold text-slate-800 mb-2">
-                Fasilitas &amp; Kapabilitas Layanan Cabang
-              </label>
+            <!-- 3. FASILITAS LAYANAN -->
+            <div class="p-4 bg-slate-50/70 border border-slate-200/80 rounded-2xl space-y-3">
+              <div class="text-[11px] font-bold text-slate-800 uppercase tracking-wider flex items-center gap-1.5">
+                <ShieldCheck class="w-3.5 h-3.5 text-red-600" />
+                <span>Fasilitas &amp; Layanan Cabang</span>
+              </div>
+
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                 <div
                   v-for="fac in AVAILABLE_FACILITIES"
                   :key="fac"
                   @click="toggleFacility(fac)"
-                  class="flex items-center space-x-2.5 p-3 rounded-xl border cursor-pointer transition-all select-none"
-                  :class="(form.facilities || []).includes(fac) ? 'border-red-500 bg-red-50/40 text-red-900 font-semibold' : 'border-slate-200 hover:bg-slate-50 text-slate-700'"
+                  class="flex items-center space-x-2.5 p-2.5 rounded-xl border cursor-pointer transition-all select-none"
+                  :class="(form.facilities || []).includes(fac) ? 'border-red-500 bg-red-50/40 text-red-900 font-semibold' : 'border-slate-200 bg-white hover:bg-slate-50 text-slate-700'"
                 >
                   <div
-                    class="w-4 h-4 rounded flex items-center justify-center border text-xs"
+                    class="w-4 h-4 rounded flex items-center justify-center border text-xs shrink-0"
                     :class="(form.facilities || []).includes(fac) ? 'bg-red-600 border-red-600 text-white' : 'border-slate-300 bg-white'"
                   >
                     <CheckCircle2 v-if="(form.facilities || []).includes(fac)" class="w-3.5 h-3.5" />
@@ -999,24 +1004,97 @@ const handleSave = () => {
               </div>
             </div>
 
-            <!-- Catatan Internal -->
-            <div class="pt-2">
-              <label class="block font-semibold text-slate-800 mb-1">
-                Catatan Khusus Manajemen (Internal Only)
-              </label>
-              <textarea
-                v-model="form.notes"
-                rows="3"
-                placeholder="Catatan kapasitas gudang, jenis armada truk yang tersedia, kontak darurat, dll."
-                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:border-red-500 outline-hidden text-xs text-slate-800"
-              ></textarea>
+            <!-- 4. PENGATURAN LANJUTAN (OPSIONAL / INTERNAL) -->
+            <div class="border border-slate-200/80 rounded-2xl overflow-hidden bg-slate-50/40">
+              <button
+                type="button"
+                @click="showAdvancedOptions = !showAdvancedOptions"
+                class="w-full px-4 py-3 bg-slate-50 hover:bg-slate-100 flex items-center justify-between text-xs font-bold text-slate-700 transition-colors cursor-pointer"
+              >
+                <span class="flex items-center gap-2">
+                  <Settings2 class="w-3.5 h-3.5 text-slate-500" />
+                  <span>Pengaturan Lanjutan &amp; Manajemen Internal (Opsional)</span>
+                </span>
+                <component :is="showAdvancedOptions ? ChevronUp : ChevronDown" class="w-4 h-4 text-slate-400" />
+              </button>
+
+              <div v-show="showAdvancedOptions" class="p-4 space-y-3.5 border-t border-slate-200/60 bg-white">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                  <!-- Kode Cabang ERP -->
+                  <div>
+                    <label class="block font-semibold text-slate-800 mb-1">
+                      Kode Cabang (ERP / Internal)
+                    </label>
+                    <input
+                      v-model="form.code"
+                      type="text"
+                      placeholder="KMB-066 (Otomatis jika kosong)"
+                      class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white focus:border-red-500 outline-hidden font-mono text-slate-800 text-xs"
+                    />
+                    <p class="text-[10px] text-slate-400 mt-1">Otomatis digenerate jika dikosongkan.</p>
+                  </div>
+
+                  <!-- Urutan Prioritas Tampilan -->
+                  <div>
+                    <label class="block font-semibold text-slate-800 mb-1">
+                      Urutan Prioritas Tampilan
+                    </label>
+                    <input
+                      v-model.number="form.sort_order"
+                      type="number"
+                      placeholder="0"
+                      class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white focus:border-red-500 outline-hidden font-mono text-slate-800 text-xs"
+                    />
+                  </div>
+
+                  <!-- Nama PIC / Kepala Cabang -->
+                  <div>
+                    <label class="block font-semibold text-slate-800 mb-1">
+                      Nama Kepala Cabang / PIC
+                    </label>
+                    <input
+                      v-model="form.pic_name"
+                      type="text"
+                      placeholder="Contoh: Bpk. Bambang Sutrisno"
+                      class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white focus:border-red-500 outline-hidden text-xs text-slate-800"
+                    />
+                  </div>
+
+                  <!-- Kontak PIC -->
+                  <div>
+                    <label class="block font-semibold text-slate-800 mb-1">
+                      No. HP / WhatsApp Kepala Cabang
+                    </label>
+                    <input
+                      v-model="form.pic_phone"
+                      type="text"
+                      placeholder="Contoh: 0812-3456-7890"
+                      class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white focus:border-red-500 outline-hidden text-xs text-slate-800"
+                    />
+                  </div>
+                </div>
+
+                <!-- Catatan Internal -->
+                <div>
+                  <label class="block font-semibold text-slate-800 mb-1">
+                    Catatan Khusus Manajemen (Internal Only)
+                  </label>
+                  <textarea
+                    v-model="form.notes"
+                    rows="2"
+                    placeholder="Catatan kapasitas gudang, jenis armada truk, kontak darurat, dll."
+                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white focus:border-red-500 outline-hidden text-xs text-slate-800"
+                  ></textarea>
+                </div>
+              </div>
             </div>
+
           </div>
 
         </div>
 
         <!-- Modal Footer -->
-        <div class="px-6 py-4 border-t border-slate-100 bg-slate-50 flex items-center justify-between shrink-0">
+        <div class="px-6 py-3.5 border-t border-slate-100 bg-slate-50 flex items-center justify-between shrink-0">
           <div class="text-[11px] text-slate-500">
             <span class="text-red-500 font-bold">*</span> Kolom bertanda bintang wajib diisi
           </div>
