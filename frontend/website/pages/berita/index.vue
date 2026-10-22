@@ -47,19 +47,23 @@ watch(locale, () => {
   currentPage.value = 1
 })
 
-// Sync search query with URL query params
+// Sync search query with URL query params (debounced to avoid router thrashing while typing)
+let searchDebounceTimer: ReturnType<typeof setTimeout> | null = null
 watch(searchQuery, (newVal) => {
   currentPage.value = 1
   if (import.meta.client) {
-    const query = { ...route.query }
-    const trimmed = (newVal || '').trim()
-    if (trimmed) {
-      query.q = trimmed
-    } else {
-      delete query.q
-      delete query.search
-    }
-    router.replace({ query }).catch(() => {})
+    if (searchDebounceTimer) clearTimeout(searchDebounceTimer)
+    searchDebounceTimer = setTimeout(() => {
+      const query = { ...route.query }
+      const trimmed = (newVal || '').trim()
+      if (trimmed) {
+        query.q = trimmed
+      } else {
+        delete query.q
+        delete query.search
+      }
+      router.replace({ query }).catch(() => {})
+    }, 250)
   }
 })
 
@@ -75,6 +79,17 @@ const clearSearch = () => {
   currentPage.value = 1
 }
 
+// Memoized timestamp map agar proses sorting puluhan/ratusan artikel instan tanpa membebani thread
+const articleTimestamps = computed(() => {
+  const map = new Map<number | string, number>()
+  const list = unref(articles) || []
+  for (const a of list) {
+    const raw = a.rawDate || a.published_at || a.date || a.created_at
+    map.set(a.id, raw ? new Date(raw).getTime() : 0)
+  }
+  return map
+})
+
 const filteredArticles = computed(() => {
   let list = [...(unref(articles) || [])] as any[]
 
@@ -89,19 +104,19 @@ const filteredArticles = computed(() => {
       const title = (a.title || '').toLowerCase()
       const excerpt = (a.excerpt || '').toLowerCase()
       const category = (a.category || '').toLowerCase()
-      const content = (a.content || '').toLowerCase()
-      const combined = `${title} ${excerpt} ${category} ${content}`
+      const combined = `${title} ${excerpt} ${category}`
       return terms.every(term => combined.includes(term))
     })
   }
 
+  const tsMap = articleTimestamps.value
   list.sort((a: any, b: any) => {
     if (sortField.value === 'name') {
-      const diff = a.title.localeCompare(b.title, 'id')
+      const diff = (a.title || '').localeCompare(b.title || '', 'id')
       return sortOrder.value === 'asc' ? diff : -diff
     } else {
-      const timeA = new Date(a.rawDate || a.date).getTime() || 0
-      const timeB = new Date(b.rawDate || b.date).getTime() || 0
+      const timeA = tsMap.get(a.id) || 0
+      const timeB = tsMap.get(b.id) || 0
       const diff = timeA - timeB
       return sortOrder.value === 'desc' ? -diff : diff
     }
@@ -138,15 +153,24 @@ const paginatedArticles = computed(() => {
   return filteredArticles.value.slice(start, start + perPage)
 })
 
+const scrollToArticles = () => {
+  if (!import.meta.client) return
+  const el = document.getElementById('articles-content')
+  if (el) {
+    el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  }
+}
+
 const setCategory = (cat: string) => {
   activeCategory.value = cat
   currentPage.value = 1
+  scrollToArticles()
 }
 
 const goToPage = (page: number) => {
   if (page < 1 || page > totalPages.value) return
   currentPage.value = page
-  if (import.meta.client) window.scrollTo({ top: 0, behavior: 'smooth' })
+  scrollToArticles()
 }
 
 const setSortByDate = () => {
@@ -185,6 +209,7 @@ const sortLabel = computed(() => {
 const heroFan = ref<HTMLElement | null>(null)
 let fanTimer: ReturnType<typeof setTimeout> | null = null
 let fanRaf = 0
+let resizeCleanup: (() => void) | null = null
 
 onMounted(() => {
   const el = heroFan.value
@@ -196,23 +221,36 @@ onMounted(() => {
     return
   }
 
-  const DELAY = 200       // ms sebelum mulai
-  const DURATION = 1800   // ms lama kipas terbuka
-  const MAX_ANGLE = 92    // derajat ke kiri & kanan dari arah lurus ke atas
-  const STEPS = 40        // makin banyak makin halus lengkungannya
+  const DELAY = 60        // ms jeda singkat agar DOM stabil sebelum sweep
+  const DURATION = 1350   // ms (durasi pas: anggun, natural, dan tidak lambat)
+  const MAX_ANGLE = 92    // derajat ke kiri & kanan
+  const STEPS = 28        // resolusi lengkungan halus dan sangat efisien di GPU
 
-  const ease = (t: number) =>
-    t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2
+  // Kurva ease-out cubic yang sangat halus dan organik
+  const ease = (t: number) => 1 - Math.pow(1 - t, 3)
+
+  // Cache dimensi SEKALI saja di luar loop frame untuk 100% mencegah Forced Reflow / Layout Thrashing
+  let w = el.offsetWidth || window.innerWidth
+  let h = el.offsetHeight || 500
+  let R = Math.hypot(w, h) * 1.25
+  let cx = w / 2
+
+  const updateDimensions = () => {
+    if (!el) return
+    w = el.offsetWidth || window.innerWidth
+    h = el.offsetHeight || 500
+    R = Math.hypot(w, h) * 1.25
+    cx = w / 2
+  }
+
+  window.addEventListener('resize', updateDimensions, { passive: true })
+  resizeCleanup = () => window.removeEventListener('resize', updateDimensions)
 
   const draw = (deg: number) => {
-    const w = el.offsetWidth
-    const h = el.offsetHeight
-    const R = Math.hypot(w, h) * 1.2
-    const cx = w / 2
     const pts = [`${cx}px ${h}px`] // titik putar: bawah tengah
     for (let i = 0; i <= STEPS; i++) {
       const a = ((-deg + (2 * deg * i) / STEPS) * Math.PI) / 180
-      pts.push(`${cx + R * Math.sin(a)}px ${h - R * Math.cos(a)}px`)
+      pts.push(`${(cx + R * Math.sin(a)).toFixed(1)}px ${(h - R * Math.cos(a)).toFixed(1)}px`)
     }
     el.style.clipPath = `polygon(${pts.join(',')})`
   }
@@ -227,6 +265,10 @@ onMounted(() => {
         fanRaf = requestAnimationFrame(tick)
       } else {
         el.style.clipPath = 'none'
+        if (resizeCleanup) {
+          resizeCleanup()
+          resizeCleanup = null
+        }
       }
     }
     fanRaf = requestAnimationFrame(tick)
@@ -236,37 +278,39 @@ onMounted(() => {
 onUnmounted(() => {
   if (fanTimer) clearTimeout(fanTimer)
   if (fanRaf) cancelAnimationFrame(fanRaf)
+  if (resizeCleanup) {
+    resizeCleanup()
+    resizeCleanup = null
+  }
 })
 </script>
 
 <style scoped>
-/* ===== GELOMBANG BAWAH (tetap bergerak terus) ===== */
+/* ===== GELOMBANG BAWAH (tetap bergerak terus dengan gerakan halus alami) ===== */
 .fan-blade {
   transform-box: fill-box;
   transform-origin: 50% 100%;
-  animation: fan-wave 4.5s ease-in-out infinite;
+  animation: fan-wave 5s ease-in-out infinite;
   will-change: transform;
 }
-.fan-blade-2 { animation-delay: .3s; }
+.fan-blade-2 { animation-delay: .35s; }
 
 @keyframes fan-wave {
   0%, 100% { transform: scaleY(1) skewX(0deg); }
-  50%      { transform: scaleY(1.08) skewX(-1.2deg); }
+  50%      { transform: scaleY(1.05) skewX(-0.8deg); }
 }
 
 /* ===== KIPAS TERBUKA: kondisi awal tertutup (titik bawah tengah), dianimasikan lewat JS ===== */
-@keyframes hero-fan-fallback {
-  to { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
-}
 .hero-fan {
   clip-path: polygon(50% 100%, 50% 100%, 50% 100%);
-  animation: hero-fan-fallback 0.8s ease-out 0.4s forwards;
+  will-change: clip-path;
+  transform: translateZ(0);
 }
 
 /* ===== FADE GELAP -> TERANG ===== */
 .hero-dim {
   background: #000;
-  animation: dim-out 2.8s ease-in-out 0.2s both;
+  animation: dim-out 2.4s ease-in-out 0.1s both;
 }
 
 @keyframes dim-out {
@@ -277,10 +321,10 @@ onUnmounted(() => {
 /* ===== TEKS MUNCUL SETELAH KIPAS HAMPIR TERBUKA ===== */
 .hero-text {
   opacity: 0;
-  transform: translateY(24px);
-  animation: hero-text-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) 1.1s forwards;
+  transform: translateY(20px);
+  animation: hero-text-in 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.65s forwards;
 }
-.hero-text-2 { animation-delay: 1.3s; }
+.hero-text-2 { animation-delay: 0.85s; }
 
 @keyframes hero-text-in {
   to { opacity: 1; transform: translateY(0); }
@@ -288,7 +332,7 @@ onUnmounted(() => {
 
 /* ===== GELOMBANG PUTIH NAIK SETELAH KIPAS TERBUKA ===== */
 .hero-wave {
-  animation: wave-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) 1.5s both;
+  animation: wave-in 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.75s both;
 }
 
 @keyframes wave-in {
@@ -471,14 +515,12 @@ onUnmounted(() => {
     <section class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 pt-4 sm:pt-6">
       <div
         v-if="paginatedArticles.length"
-        data-reveal-group="fade-up"
-        data-reveal-stagger="70"
         class="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-5 lg:gap-6"
       >
         <article
           v-for="article in paginatedArticles"
           :key="article.id"
-          class="bg-white rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-shadow duration-300 flex flex-col group"
+          class="bg-white rounded-lg overflow-hidden shadow-xs hover:shadow-md transition-all duration-300 flex flex-col group border border-slate-100"
         >
           <!-- Thumbnail (tampil gambar jika ada, atau placeholder default jika kosong) -->
           <div class="aspect-[4/3] overflow-hidden bg-slate-100 flex items-center justify-center relative">
@@ -487,7 +529,8 @@ onUnmounted(() => {
                 :src="article.image"
                 :alt="article.title"
                 loading="lazy"
-                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                decoding="async"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300 ease-out transform-gpu"
                 @error="(e) => { if (e && e.target) { e.target.style.display = 'none'; e.target.nextElementSibling && (e.target.nextElementSibling.style.display = 'flex'); } }"
               />
               <div class="hidden absolute inset-0 flex flex-col items-center justify-center p-6 bg-gradient-to-br from-slate-50 to-slate-200">
@@ -495,7 +538,7 @@ onUnmounted(() => {
                 <span class="mt-2 text-[10px] tracking-widest uppercase font-semibold text-slate-500">Kencana Indonesia</span>
               </div>
             </template>
-            <div v-else class="w-full h-full flex flex-col items-center justify-center p-6 bg-gradient-to-br from-slate-50 to-slate-200 group-hover:scale-105 transition-transform duration-500">
+            <div v-else class="w-full h-full flex flex-col items-center justify-center p-6 bg-gradient-to-br from-slate-50 to-slate-200 group-hover:scale-105 transition-transform duration-300 ease-out transform-gpu">
               <img src="/assets/img/logokmb.png" alt="KENCANA" class="h-12 w-auto object-contain drop-shadow-sm" />
               <span class="mt-2 text-[10px] tracking-widest uppercase font-semibold text-slate-500">Kencana Indonesia</span>
             </div>
@@ -503,17 +546,22 @@ onUnmounted(() => {
 
           <!-- Content -->
           <div class="p-3 sm:p-4 flex-1 flex flex-col gap-1.5 sm:gap-2">
-            <h2 class="text-xs sm:text-sm font-bold text-slate-900 leading-snug line-clamp-2">
+            <div class="flex items-center justify-between text-[10px] sm:text-[11px] text-slate-400">
+              <span class="font-medium text-[#E3000F] truncate max-w-[65%]">{{ article.category }}</span>
+              <span class="shrink-0">{{ article.date }}</span>
+            </div>
+            <h2 class="text-xs sm:text-sm font-bold text-slate-900 leading-snug line-clamp-2 group-hover:text-[#E3000F] transition-colors">
               {{ article.title }}
             </h2>
-            <p class="text-[11px] sm:text-xs text-[#8a6d5b] leading-relaxed line-clamp-2">
+            <p class="text-[11px] sm:text-xs text-slate-500 leading-relaxed line-clamp-2">
               {{ article.excerpt }}
             </p>
             <NuxtLink
               :to="`/berita/${article.slug}`"
-              class="text-[11px] sm:text-xs font-semibold text-[#E3000F] hover:underline mt-1 inline-block py-1"
+              class="text-[11px] sm:text-xs font-semibold text-[#E3000F] hover:underline mt-auto pt-2 inline-flex items-center gap-1"
             >
-              {{ t('articles.read_more', {}, 'Selengkapnya') }}
+              <span>{{ t('articles.read_more', {}, 'Selengkapnya') }}</span>
+              <span aria-hidden="true">&rarr;</span>
             </NuxtLink>
           </div>
         </article>
