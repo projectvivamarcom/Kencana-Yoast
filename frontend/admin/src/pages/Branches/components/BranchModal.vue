@@ -311,42 +311,74 @@ const parseGoogleMapsUrl = async () => {
     form.value.longitude = data.longitude
     form.value.google_maps_url = data.final_url || (input.startsWith('http') ? input : `https://www.google.com/maps?q=${data.latitude},${data.longitude}`)
 
-    // If branch name is empty and place name was found from Google Maps, suggest/autofill
-    if ((!form.value.name || form.value.name.trim() === '') && data.place_name) {
+    // Auto-fill all fields extracted from Google Maps & Reverse Geocoding
+    if (data.place_name) {
       form.value.name = data.place_name
       clearError('name')
+    }
+
+    if (data.address) {
+      form.value.address = data.address
+      clearError('address')
+    }
+
+    if (data.district) {
+      form.value.district = data.district
+    }
+
+    if (data.city) {
+      form.value.city = data.city
+      clearError('city')
+    }
+
+    if (data.province) {
+      form.value.province = data.province
+    }
+
+    if (data.region && REGION_OPTIONS.includes(data.region)) {
+      form.value.region = data.region
+      clearError('region')
+    }
+
+    if (data.postal_code) {
+      form.value.postal_code = data.postal_code
     }
 
     clearError('latitude')
     clearError('longitude')
 
-    const placeSuffix = data.place_name ? ` • "${data.place_name}"` : ''
+    const summaryParts = []
+    if (data.place_name) summaryParts.push(data.place_name)
+    if (data.city) summaryParts.push(data.city)
+    if (data.province) summaryParts.push(data.province)
+    const summaryText = summaryParts.length > 0 ? ` • ${summaryParts.join(', ')}` : ''
+
     parseUrlMessage.value = {
       type: 'success',
-      text: `Berhasil mengekstrak koordinat: (${data.latitude}, ${data.longitude})${placeSuffix}`
+      text: `Berhasil mengekstrak koordinat akurat (${data.latitude}, ${data.longitude}) & data alamat terisi otomatis${summaryText}`
     }
 
     nextTick(() => {
       initOrUpdateMap()
     })
   } catch (error: any) {
-    // Client-side regex fallback if offline
-    const matchAt = input.match(/@(-?\d+\.\d+),(-?\d+\.\d+)/)
-    const matchQ = input.match(/[?&](?:q|ll)=(-?\d+\.\d+),(-?\d+\.\d+)/)
+    // Client-side regex fallback if offline (prioritize !3d!4d pin marker first)
     const matchData = input.match(/!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/)
+    const matchQ = input.match(/[?&](?:q|ll)=(-?\d+\.\d+),(-?\d+\.\d+)/)
+    const matchAt = input.match(/@(-?\d+\.\d+),(-?\d+\.\d+)/)
 
     let extractedLat: number | null = null
     let extractedLng: number | null = null
 
-    if (matchAt) {
-      extractedLat = parseFloat(matchAt[1])
-      extractedLng = parseFloat(matchAt[2])
+    if (matchData) {
+      extractedLat = parseFloat(matchData[1])
+      extractedLng = parseFloat(matchData[2])
     } else if (matchQ) {
       extractedLat = parseFloat(matchQ[1])
       extractedLng = parseFloat(matchQ[2])
-    } else if (matchData) {
-      extractedLat = parseFloat(matchData[1])
-      extractedLng = parseFloat(matchData[2])
+    } else if (matchAt) {
+      extractedLat = parseFloat(matchAt[1])
+      extractedLng = parseFloat(matchAt[2])
     }
 
     if (extractedLat !== null && extractedLng !== null && !isNaN(extractedLat) && !isNaN(extractedLng)) {
@@ -687,6 +719,54 @@ const handleSave = () => {
 
           <!-- TAB 2: LOKASI & PETA GPS -->
           <div v-show="activeTab === 'location'" class="space-y-4">
+            <!-- Google Maps URL Import / Parser Utility -->
+            <div class="p-3.5 bg-red-50/40 border border-red-200/80 rounded-xl space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="font-bold text-slate-800 flex items-center gap-1.5 text-xs">
+                  <LinkIcon class="w-3.5 h-3.5 text-red-600" />
+                  Alat Impor Koordinat &amp; Alamat Otomatis dari Google Maps
+                </span>
+                <span class="text-[10px] text-red-700 font-semibold bg-red-100/70 px-2 py-0.5 rounded-md">Mendukung maps.app.goo.gl &amp; koordinat mentah</span>
+              </div>
+              <p class="text-[11px] text-slate-600 leading-relaxed">
+                Salin link lokasi dari browser atau aplikasi Google Maps (contoh: <code class="bg-white px-1.5 py-0.5 rounded text-[10px] text-slate-800 border border-slate-200">https://maps.app.goo.gl/...</code>), lalu klik <strong>Ekstrak Koordinat</strong>. Sistem akan mengisi <strong>Koordinat Akurat, Alamat, Kecamatan, Kota, Provinsi &amp; Wilayah</strong> secara otomatis.
+              </p>
+              <div class="flex gap-2">
+                <input
+                  v-model="parseUrlInput"
+                  @keyup.enter="parseGoogleMapsUrl"
+                  type="text"
+                  placeholder="Tempel tautan Google Maps di sini (contoh: https://maps.app.goo.gl/exGKdNTQpg5xyVqJ7)"
+                  class="flex-1 px-3 py-2 rounded-lg border border-slate-200 bg-white focus:border-red-500 outline-hidden text-xs text-slate-800 font-mono"
+                  :disabled="isExtractingUrl"
+                />
+                <button
+                  type="button"
+                  @click="parseGoogleMapsUrl"
+                  :disabled="isExtractingUrl"
+                  class="px-3.5 py-2 bg-slate-900 text-white rounded-lg hover:bg-slate-800 font-bold transition-colors shrink-0 text-xs cursor-pointer flex items-center gap-1.5 disabled:opacity-60"
+                >
+                  <Loader2 v-if="isExtractingUrl" class="w-3.5 h-3.5 animate-spin" />
+                  <Sparkles v-else class="w-3.5 h-3.5 text-amber-400" />
+                  <span>{{ isExtractingUrl ? 'Mengekstrak...' : 'Ekstrak Koordinat' }}</span>
+                </button>
+              </div>
+              <div
+                v-if="parseUrlMessage"
+                class="p-2.5 rounded-lg text-[11px] font-medium"
+                :class="parseUrlMessage.type === 'success' ? 'bg-emerald-50 text-emerald-800 border border-emerald-200' : 'bg-amber-50 text-amber-800 border border-amber-200'"
+              >
+                <div class="flex items-center gap-2">
+                  <CheckCircle2 v-if="parseUrlMessage.type === 'success'" class="w-4 h-4 text-emerald-600 shrink-0" />
+                  <AlertCircle v-else class="w-4 h-4 text-amber-600 shrink-0" />
+                  <span class="font-bold">{{ parseUrlMessage.text }}</span>
+                </div>
+                <div v-if="parseUrlMessage.type === 'success'" class="mt-1 pl-6 text-[10px] text-emerald-700">
+                  ✨ Data Nama Cabang, Alamat Lengkap, Wilayah Pulau, Kota &amp; Kecamatan terisi otomatis ke form.
+                </div>
+              </div>
+            </div>
+
             <!-- Alamat Lengkap -->
             <div>
               <label class="block font-semibold text-slate-800 mb-1">
@@ -722,49 +802,6 @@ const handleSave = () => {
                   placeholder="Contoh: 60293"
                   class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:border-red-500 outline-hidden text-xs text-slate-800 font-mono"
                 />
-              </div>
-            </div>
-
-            <!-- Google Maps URL Import / Parser Utility -->
-            <div class="p-3.5 bg-slate-50 border border-slate-200 rounded-xl space-y-2">
-              <div class="flex items-center justify-between">
-                <span class="font-bold text-slate-800 flex items-center gap-1.5 text-xs">
-                  <LinkIcon class="w-3.5 h-3.5 text-red-600" />
-                  Alat Impor Koordinat dari Google Maps URL / Tautan Pendek
-                </span>
-                <span class="text-[10px] text-slate-500 font-medium bg-slate-200/60 px-2 py-0.5 rounded-md">Mendukung maps.app.goo.gl &amp; koordinat mentah</span>
-              </div>
-              <p class="text-[11px] text-slate-600 leading-relaxed">
-                Salin link lokasi dari browser atau aplikasi Google Maps (contoh: <code class="bg-slate-200/80 px-1 py-0.5 rounded text-[10px] text-slate-800">https://maps.app.goo.gl/...</code>), atau ketik koordinat langsung (contoh: <code class="bg-slate-200/80 px-1 py-0.5 rounded text-[10px] text-slate-800">-8.5623375, 115.128107</code>), lalu klik Ekstrak.
-              </p>
-              <div class="flex gap-2">
-                <input
-                  v-model="parseUrlInput"
-                  @keyup.enter="parseGoogleMapsUrl"
-                  type="text"
-                  placeholder="Tempel tautan Google Maps di sini (contoh: https://maps.app.goo.gl/Y9xbUVRdFLDYy4s19)"
-                  class="flex-1 px-3 py-2 rounded-lg border border-slate-200 bg-white focus:border-red-500 outline-hidden text-xs text-slate-800 font-mono"
-                  :disabled="isExtractingUrl"
-                />
-                <button
-                  type="button"
-                  @click="parseGoogleMapsUrl"
-                  :disabled="isExtractingUrl"
-                  class="px-3.5 py-2 bg-slate-900 text-white rounded-lg hover:bg-slate-800 font-bold transition-colors shrink-0 text-xs cursor-pointer flex items-center gap-1.5 disabled:opacity-60"
-                >
-                  <Loader2 v-if="isExtractingUrl" class="w-3.5 h-3.5 animate-spin" />
-                  <Sparkles v-else class="w-3.5 h-3.5 text-amber-400" />
-                  <span>{{ isExtractingUrl ? 'Mengekstrak...' : 'Ekstrak Koordinat' }}</span>
-                </button>
-              </div>
-              <div
-                v-if="parseUrlMessage"
-                class="p-2.5 rounded-lg text-[11px] font-medium flex items-center gap-2"
-                :class="parseUrlMessage.type === 'success' ? 'bg-emerald-50 text-emerald-800 border border-emerald-200' : 'bg-amber-50 text-amber-800 border border-amber-200'"
-              >
-                <CheckCircle2 v-if="parseUrlMessage.type === 'success'" class="w-4 h-4 text-emerald-600 shrink-0" />
-                <AlertCircle v-else class="w-4 h-4 text-amber-600 shrink-0" />
-                <span>{{ parseUrlMessage.text }}</span>
               </div>
             </div>
 

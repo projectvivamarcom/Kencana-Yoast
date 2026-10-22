@@ -46,6 +46,12 @@ export interface ResolvedMapsData {
   final_url?: string
   original_url?: string
   source?: string
+  address?: string | null
+  district?: string | null
+  city?: string | null
+  province?: string | null
+  region?: string | null
+  postal_code?: string | null
 }
 
 export interface FetchBranchesParams {
