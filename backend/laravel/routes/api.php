@@ -388,6 +388,8 @@ Route::prefix('v1')->group(function () {
         Route::get('/applications', [\App\Http\Controllers\Api\AdminCareerController::class, 'indexApplications']);
         Route::get('/applications/{id}', [\App\Http\Controllers\Api\AdminCareerController::class, 'showApplication']);
         Route::patch('/applications/{id}/status', [\App\Http\Controllers\Api\AdminCareerController::class, 'updateStatus']);
+        Route::patch('/applications/{id}', [\App\Http\Controllers\Api\AdminCareerController::class, 'updateStatus']);
+        Route::put('/applications/{id}', [\App\Http\Controllers\Api\AdminCareerController::class, 'updateStatus']);
         Route::post('/applications/{id}/schedule-interview', [\App\Http\Controllers\Api\AdminCareerController::class, 'scheduleInterview']);
         Route::post('/applications/bulk-status', [\App\Http\Controllers\Api\AdminCareerController::class, 'bulkUpdateStatus']);
         Route::post('/applications/{id}/send-email', [\App\Http\Controllers\Api\AdminCareerController::class, 'sendEmail']);

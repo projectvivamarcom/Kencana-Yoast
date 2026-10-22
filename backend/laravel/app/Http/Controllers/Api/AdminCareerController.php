@@ -554,14 +554,15 @@ class AdminCareerController extends Controller
     }
 
     /**
-     * Update single application status.
+     * Update single application status or details (notes, bio, schedule).
      */
     public function updateStatus(Request $request, int $id): JsonResponse
     {
         $application = CareerApplication::findOrFail($id);
 
         $validator = Validator::make($request->all(), [
-            'status'             => ['required', 'in:pending,reviewed,interview,offering,accepted,rejected'],
+            'status'             => ['sometimes', 'required', 'in:pending,reviewed,interview,offering,accepted,rejected'],
+            'bio'                => ['nullable', 'string', 'max:2000'],
             'hr_notes'           => ['nullable', 'string', 'max:2000'],
             'rejection_reason'   => ['nullable', 'string', 'max:255'],
             'interview_at'       => ['nullable', 'date'],
@@ -577,7 +578,7 @@ class AdminCareerController extends Controller
 
         return response()->json([
             'status'  => 'success',
-            'message' => 'Status lamaran berhasil diperbarui.',
+            'message' => 'Data lamaran berhasil diperbarui.',
             'data'    => $application->fresh(),
         ]);
     }

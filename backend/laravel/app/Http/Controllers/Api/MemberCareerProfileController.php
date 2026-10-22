@@ -133,14 +133,12 @@ class MemberCareerProfileController extends Controller
 
         $profile->recalculateCompletion();
 
-        // Synchronize all submitted applications for this user with latest personal data
+        // Synchronize submitted applications for this user with latest personal contact data
         $fullName = $request->input('full_name');
         $phone = $request->input('phone');
-        $bio = $request->input('description');
         $appUpdates = array_filter([
             'full_name' => $fullName,
             'phone'     => $phone,
-            'bio'       => $bio,
         ], fn($v) => !is_null($v));
 
         if (!empty($appUpdates)) {

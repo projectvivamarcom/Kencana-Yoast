@@ -77,7 +77,8 @@ export const careerService = {
   },
 
   async updateStatus(id: number, payload: {
-    status: string
+    status?: string
+    bio?: string
     hr_notes?: string
     rejection_reason?: string
     interview_at?: string
