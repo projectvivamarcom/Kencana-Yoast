@@ -321,6 +321,176 @@ class AdminBranchController extends Controller
     }
 
     /**
+     * Resolve Google Maps URL, shortlink (maps.app.goo.gl, goo.gl/maps), iframe embed,
+     * or raw coordinates into latitude, longitude, and place name.
+     */
+    public function resolveMapsUrl(Request $request): JsonResponse
+    {
+        $input = trim((string) $request->input('url', ''));
+
+        if (empty($input)) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Input URL atau koordinat Google Maps tidak boleh kosong.'
+            ], 422);
+        }
+
+        // 1. If iframe was pasted, extract src URL
+        if (preg_match('/src=["\']([^"\']+)["\']/i', $input, $iframeMatch)) {
+            $input = html_entity_decode($iframeMatch[1]);
+        }
+
+        // 2. Direct raw coordinate check (e.g. "-7.2575, 112.7521" or "-7,2575, 112,7521")
+        $cleanCoord = trim($input);
+        if (!str_starts_with(strtolower($cleanCoord), 'http') && !str_contains($cleanCoord, 'maps.')) {
+            // Check decimal coordinates: accepts dot or comma as decimal separator
+            if (preg_match('/^(-?\d+(?:[.,]\d+)?)[,\s]+(-?\d+(?:[.,]\d+)?)$/', $cleanCoord, $coordMatch)) {
+                $lat = (float) str_replace(',', '.', $coordMatch[1]);
+                $lng = (float) str_replace(',', '.', $coordMatch[2]);
+                if ($lat >= -90 && $lat <= 90 && $lng >= -180 && $lng <= 180) {
+                    return response()->json([
+                        'status' => 'success',
+                        'data' => [
+                            'latitude' => round($lat, 7),
+                            'longitude' => round($lng, 7),
+                            'place_name' => null,
+                            'final_url' => "https://www.google.com/maps?q={$lat},{$lng}",
+                            'source' => 'raw_coordinates'
+                        ]
+                    ]);
+                }
+            }
+
+            // Check DMS format (e.g. 7°15'27.0"S 112°45'07.6"E)
+            $dmsPattern = '/(\d+)°(\d+)\'([\d.]+)"?([NSns])\s*[,]?\s*(\d+)°(\d+)\'([\d.]+)"?([EWew])/';
+            if (preg_match($dmsPattern, $cleanCoord, $dms)) {
+                $lat = (float)$dms[1] + ((float)$dms[2] / 60) + ((float)$dms[3] / 3600);
+                if (strtoupper($dms[4]) === 'S') $lat = -$lat;
+                $lng = (float)$dms[5] + ((float)$dms[6] / 60) + ((float)$dms[7] / 3600);
+                if (strtoupper($dms[8]) === 'W') $lng = -$lng;
+
+                return response()->json([
+                    'status' => 'success',
+                    'data' => [
+                        'latitude' => round($lat, 7),
+                        'longitude' => round($lng, 7),
+                        'place_name' => null,
+                        'final_url' => "https://www.google.com/maps?q={$lat},{$lng}",
+                        'source' => 'dms_coordinates'
+                    ]
+                ]);
+            }
+        }
+
+        // 3. Prep HTTP URL
+        $url = $input;
+        if (!preg_match('#^https?://#i', $url)) {
+            $url = 'https://' . $url;
+        }
+
+        $finalUrl = $url;
+        $body = '';
+
+        // Follow redirect using cURL (handles maps.app.goo.gl and goo.gl)
+        $ch = curl_init();
+        curl_setopt_array($ch, [
+            CURLOPT_URL => $url,
+            CURLOPT_RETURNTRANSFER => true,
+            CURLOPT_FOLLOWLOCATION => true,
+            CURLOPT_MAXREDIRS => 10,
+            CURLOPT_TIMEOUT => 10,
+            CURLOPT_CONNECTTIMEOUT => 5,
+            CURLOPT_USERAGENT => 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
+            CURLOPT_SSL_VERIFYPEER => false,
+            CURLOPT_SSL_VERIFYHOST => false,
+            CURLOPT_ENCODING => '',
+        ]);
+
+        $body = curl_exec($ch);
+        $effectiveUrl = curl_getinfo($ch, CURLINFO_EFFECTIVE_URL);
+        if ($effectiveUrl) {
+            $finalUrl = $effectiveUrl;
+        }
+        curl_close($ch);
+
+        $extractedLat = null;
+        $extractedLng = null;
+        $placeName = null;
+
+        // Extract place name from URL path
+        if (preg_match('#/maps/place/([^/@]+)#', $finalUrl, $pMatch)) {
+            $rawName = urldecode(str_replace('+', ' ', $pMatch[1]));
+            $placeName = trim(preg_replace('/[+]/', ' ', $rawName));
+        }
+
+        // A. Extract coordinates from @lat,lng
+        if (preg_match('/@(-?\d+\.\d+),(-?\d+\.\d+)/', $finalUrl, $m)) {
+            $extractedLat = (float) $m[1];
+            $extractedLng = (float) $m[2];
+        }
+        // B. Extract from !3dlat!4dlng (Google Maps Place marker)
+        elseif (preg_match('/!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/', $finalUrl, $m)) {
+            $extractedLat = (float) $m[1];
+            $extractedLng = (float) $m[2];
+        }
+        // C. Extract from embed pb !2dlng!3dlat
+        elseif (preg_match('/!2d(-?\d+\.\d+)!3d(-?\d+\.\d+)/', $finalUrl, $m)) {
+            $extractedLng = (float) $m[1];
+            $extractedLat = (float) $m[2];
+        }
+        // D. Extract from ?q=lat,lng or &ll=lat,lng or &query=lat,lng
+        elseif (preg_match('/[?&](?:q|ll|query)=(-?\d+\.\d+),(-?\d+\.\d+)/', $finalUrl, $m)) {
+            $extractedLat = (float) $m[1];
+            $extractedLng = (float) $m[2];
+        }
+
+        // Fallback: search in HTML body
+        if (($extractedLat === null || $extractedLng === null) && !empty($body)) {
+            if (preg_match('/(?:center|markers)=(-?\d+\.\d+)(?:%2C|,)(-?\d+\.\d+)/i', $body, $m)) {
+                $extractedLat = (float) $m[1];
+                $extractedLng = (float) $m[2];
+            } elseif (preg_match('/ll=(-?\d+\.\d+)%2C(-?\d+\.\d+)/i', $body, $m)) {
+                $extractedLat = (float) $m[1];
+                $extractedLng = (float) $m[2];
+            } elseif (preg_match('/\[null,null,(-?\d+\.\d{4,}),(-?\d+\.\d{4,})\]/', $body, $m)) {
+                $extractedLat = (float) $m[1];
+                $extractedLng = (float) $m[2];
+            }
+        }
+
+        // Extract title if placeName is still empty
+        if (empty($placeName) && !empty($body)) {
+            if (preg_match('/<meta property="og:title" content="([^"]+)"/i', $body, $m)) {
+                $candidate = html_entity_decode(trim($m[1]));
+                $candidate = preg_replace('/ - Google Maps$/i', '', $candidate);
+                $candidate = explode(' · ', $candidate)[0];
+                if (!empty($candidate)) {
+                    $placeName = $candidate;
+                }
+            }
+        }
+
+        if ($extractedLat !== null && $extractedLng !== null && $extractedLat >= -90 && $extractedLat <= 90 && $extractedLng >= -180 && $extractedLng <= 180) {
+            return response()->json([
+                'status' => 'success',
+                'data' => [
+                    'latitude' => round($extractedLat, 7),
+                    'longitude' => round($extractedLng, 7),
+                    'place_name' => $placeName,
+                    'final_url' => $finalUrl,
+                    'original_url' => $url,
+                ]
+            ]);
+        }
+
+        return response()->json([
+            'status' => 'error',
+            'message' => 'Tidak dapat menemukan koordinat dari tautan tersebut. Pastikan tautan Google Maps valid atau klik langsung lokasi pada peta interaktif.',
+            'final_url' => $finalUrl,
+        ], 422);
+    }
+
+    /**
      * =========================================================================
      * Public API for Nuxt Website
      * =========================================================================

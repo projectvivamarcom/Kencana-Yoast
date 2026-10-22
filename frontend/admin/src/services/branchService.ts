@@ -39,6 +39,15 @@ export interface BranchStats {
   types: { type: string; count: number }[]
 }
 
+export interface ResolvedMapsData {
+  latitude: number
+  longitude: number
+  place_name?: string | null
+  final_url?: string
+  original_url?: string
+  source?: string
+}
+
 export interface FetchBranchesParams {
   search?: string
   region?: string
@@ -89,6 +98,11 @@ export const branchService = {
   async seedDefaultBranches(): Promise<{ total: number; message: string }> {
     const res = await laravelClient.post('/admin/branches/seed-default')
     return res.data
+  },
+
+  async resolveGoogleMapsUrl(url: string): Promise<ResolvedMapsData> {
+    const res = await laravelClient.post('/admin/branches/resolve-maps-url', { url })
+    return res.data.data
   }
 }
 

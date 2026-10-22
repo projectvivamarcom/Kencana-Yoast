@@ -462,7 +462,15 @@ const handleSaveBranch = async (payload: Partial<BranchItem>) => {
     fetchAllBranches()
     fetchStats()
   } catch (error: any) {
-    showToast('error', error.response?.data?.message || 'Gagal menyimpan cabang. Periksa inputan Anda.')
+    const errData = error.response?.data
+    let msg = errData?.message || 'Gagal menyimpan cabang. Periksa inputan Anda.'
+    if (errData?.errors) {
+      const firstErr = Object.values(errData.errors)[0]
+      if (Array.isArray(firstErr) && firstErr[0]) {
+        msg = firstErr[0] as string
+      }
+    }
+    showToast('error', msg)
   } finally {
     isSaving.value = false
   }
