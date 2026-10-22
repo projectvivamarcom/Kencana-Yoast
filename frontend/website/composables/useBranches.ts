@@ -6,8 +6,12 @@ export const useBranches = () => {
   const branches = ref<Branch[]>(
     KENCANA_BRANCHES.map(b => ({
       ...b,
-      phone: b.phone || '081-1311-5777', // Hotline WhatsApp Kencana Pusat
-      email: 'customercare@kencana.org'
+      phone: b.phone || '',
+      whatsapp: b.phone ? b.phone.replace(/[^0-9]/g, '') : '',
+      email: '',
+      district: '',
+      operatingHours: 'Senin - Jumat: 08.00 - 16.30 WIB, Sabtu: 08.00 - 13.00 WIB',
+      facilities: ['Gudang Ready Stock', 'Armada Pengiriman']
     }))
   )
 
@@ -34,12 +38,13 @@ export const useBranches = () => {
       const matchesRegion =
         selectedRegion.value === 'Semua' || branch.region === selectedRegion.value
 
-      // Search query filter (matches name, city, state, address)
+      // Search query filter (matches name, city, state, address, district)
       const q = searchQuery.value.trim().toLowerCase()
       const matchesSearch =
         !q ||
         branch.name.toLowerCase().includes(q) ||
         branch.city.toLowerCase().includes(q) ||
+        (branch.district && branch.district.toLowerCase().includes(q)) ||
         (branch.state && branch.state.toLowerCase().includes(q)) ||
         branch.address.toLowerCase().includes(q)
 
@@ -67,8 +72,12 @@ export const useBranches = () => {
       if (res && res.status === 'success' && Array.isArray(res.data) && res.data.length > 0) {
         branches.value = res.data.map(b => ({
           ...b,
-          phone: b.phone || '081-1311-5777',
-          email: b.email || 'customercare@kencana.org'
+          phone: b.phone || '',
+          whatsapp: b.whatsapp || '',
+          email: b.email || '',
+          district: b.district || '',
+          operatingHours: b.operatingHours || '',
+          facilities: Array.isArray(b.facilities) ? b.facilities : []
         }))
         isLiveFetched.value = true
       }
@@ -93,4 +102,3 @@ export const useBranches = () => {
     fetchLiveBranches
   }
 }
-

@@ -13,7 +13,8 @@ import {
   ChevronRight,
   ChevronsLeft,
   ChevronsRight,
-  RotateCcw
+  RotateCcw,
+  Clock
 } from 'lucide-vue-next'
 import type { Branch } from '~/types'
 import { useI18n } from '~/composables/useI18n'
@@ -563,52 +564,86 @@ onUnmounted(() => {
                   <span class="leading-relaxed line-clamp-3 sm:line-clamp-none">{{ branch.address }}</span>
                 </div>
 
-                <div v-if="branch.city" class="flex items-center gap-1.5 sm:gap-2">
+                <div v-if="branch.city || branch.district" class="flex items-center gap-1.5 sm:gap-2">
                   <Building2 class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-slate-400 shrink-0" />
                   <span class="font-semibold text-slate-700 truncate">
+                    <span v-if="branch.district">Kec. {{ branch.district }}, </span>
                     {{ t('branches.city_prefix') }} {{ branch.city }}
                     <span v-if="branch.postalCode && branch.postalCode !== '00000'" class="text-slate-400 font-normal">({{ branch.postalCode }})</span>
                   </span>
                 </div>
 
+                <!-- Telepon Kantor -->
                 <div v-if="branch.phone" class="flex items-center gap-1.5 sm:gap-2">
                   <Phone class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-emerald-600 shrink-0" />
                   <a 
                     :href="`tel:${branch.phone.replace(/[^0-9+]/g, '')}`" 
-                    class="font-medium text-slate-700 hover:text-emerald-700 hover:underline truncate"
+                    class="font-semibold text-emerald-700 hover:text-emerald-800 hover:underline truncate"
                     :title="t('branches.call')"
                   >
                     {{ branch.phone }}
                   </a>
                 </div>
+
+                <!-- Jam Operasional -->
+                <div v-if="branch.operatingHours" class="flex items-start gap-1.5 sm:gap-2 text-[10.5px] text-slate-500 pt-0.5">
+                  <Clock class="w-3.5 h-3.5 text-amber-600 shrink-0 mt-0.5" />
+                  <span class="leading-tight">{{ branch.operatingHours }}</span>
+                </div>
+
+                <!-- Fasilitas Cabang -->
+                <div v-if="branch.facilities && branch.facilities.length > 0" class="flex flex-wrap gap-1 pt-1">
+                  <span
+                    v-for="facility in branch.facilities.slice(0, 3)"
+                    :key="facility"
+                    class="text-[9.5px] font-semibold bg-slate-100 text-slate-600 px-2 py-0.5 rounded-md border border-slate-200/60"
+                  >
+                    ✓ {{ facility }}
+                  </span>
+                </div>
               </div>
             </div>
 
             <!-- Card Bottom Actions -->
-            <div class="pt-2.5 sm:pt-3 border-t border-slate-100 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-1.5 sm:gap-2">
+            <div class="pt-2.5 sm:pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-1.5 sm:gap-2">
               <!-- Focus on Map Button -->
               <button
                 type="button"
                 @click="handleSelectBranchFromCard(branch)"
-                class="w-full sm:w-auto inline-flex items-center justify-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-1.5 rounded-lg text-[10px] sm:text-xs font-bold text-slate-700 hover:text-kencana-red hover:bg-red-50 transition-colors"
+                class="inline-flex items-center justify-center gap-1 sm:gap-1.5 px-2.5 py-1.5 rounded-lg text-[10px] sm:text-xs font-bold text-slate-700 hover:text-kencana-red hover:bg-red-50 transition-colors"
                 :title="t('branches.view_on_map')"
               >
                 <Navigation class="w-3 h-3 sm:w-3.5 sm:h-3.5 text-kencana-red shrink-0" />
                 <span class="truncate">{{ t('branches.view_on_map') }}</span>
               </button>
 
-              <!-- External Google Maps Link -->
-              <a
-                :href="branch.googleMapsUrl"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="w-full sm:w-auto inline-flex items-center justify-center gap-1 px-2 sm:px-3 py-1.5 rounded-lg bg-slate-900 !text-white text-white hover:bg-kencana-red text-[10px] sm:text-xs font-bold transition-colors shadow-xs"
-                style="color: #ffffff !important;"
-                :title="t('branches.open_maps')"
-              >
-                <span class="!text-white text-white truncate" style="color: #ffffff !important;">Google Maps</span>
-                <ExternalLink class="w-2.5 h-2.5 sm:w-3 sm:h-3 !text-white text-white shrink-0" style="color: #ffffff !important;" />
-              </a>
+              <div class="flex items-center gap-1.5 ml-auto">
+                <!-- WhatsApp Chat Button -->
+                <a
+                  v-if="branch.whatsapp || (branch.phone && branch.phone.startsWith('08'))"
+                  :href="`https://wa.me/${(branch.whatsapp || branch.phone).replace(/[^0-9]/g, '').replace(/^0/, '62')}?text=${encodeURIComponent('Halo Kencana, saya ingin menanyakan produk baja ringan di cabang ' + branch.name)}`"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center justify-center gap-1 px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[10px] sm:text-xs font-bold transition-colors shadow-xs"
+                  style="color: #ffffff !important; background-color: #059669 !important;"
+                  title="Chat WhatsApp"
+                >
+                  <span style="color: #ffffff !important;">WhatsApp</span>
+                </a>
+
+                <!-- External Google Maps Link -->
+                <a
+                  :href="branch.googleMapsUrl"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center justify-center gap-1 px-2.5 py-1.5 rounded-lg bg-slate-900 !text-white text-white hover:bg-kencana-red text-[10px] sm:text-xs font-bold transition-colors shadow-xs"
+                  style="color: #ffffff !important;"
+                  :title="t('branches.open_maps')"
+                >
+                  <span class="!text-white text-white truncate" style="color: #ffffff !important;">Maps</span>
+                  <ExternalLink class="w-2.5 h-2.5 sm:w-3 sm:h-3 !text-white text-white shrink-0" style="color: #ffffff !important;" />
+                </a>
+              </div>
             </div>
           </div>
         </div>

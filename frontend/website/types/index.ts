@@ -25,18 +25,25 @@ export interface Article {
 
 export interface Branch {
   id: number
+  code?: string
   city: string
+  district?: string
   name: string
   address: string
   phone?: string
+  whatsapp?: string
   email?: string
   type: string
   state?: string
+  province?: string
   region: string
   lat: number
   lng: number
   postalCode?: string
   googleMapsUrl: string
+  operatingHours?: string
+  facilities?: string[]
+  isHeadquarters?: boolean
 }
 
 export interface JobOpening {
