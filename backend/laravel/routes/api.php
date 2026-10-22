@@ -30,6 +30,11 @@ Route::prefix('v1')->group(function () {
     // Public Content Endpoints (Nuxt Public Website)
     Route::get('/public/articles', function () {
         $articles = \App\Models\Article::whereIn('status', ['published', 'Published'])
+            ->select([
+                'id', 'slug', 'title', 'excerpt', 'category', 'author',
+                'image', 'read_time', 'published_at', 'created_at',
+                'seo_title', 'meta_description', 'og_image'
+            ])
             ->orderByRaw('COALESCE(published_at, created_at) DESC')
             ->orderBy('id', 'DESC')
             ->get();

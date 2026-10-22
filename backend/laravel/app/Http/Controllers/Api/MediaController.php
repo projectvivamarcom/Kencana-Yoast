@@ -164,6 +164,56 @@ class MediaController extends Controller
                     $width = $imgInfo[0];
                     $height = $imgInfo[1];
                     $dimensions = "{$width} by {$height} pixels";
+
+                    // Auto-optimasi gambar besar (terutama screenshot PNG mentah atau foto berukuran > 350KB)
+                    if (function_exists('imagewebp') && ($fileSize > 350000 || $width > 1920 || $ext === 'png')) {
+                        try {
+                            $srcImg = null;
+                            if ($ext === 'png') {
+                                $srcImg = @imagecreatefrompng($filePath);
+                            } elseif (in_array($ext, ['jpg', 'jpeg'], true)) {
+                                $srcImg = @imagecreatefromjpeg($filePath);
+                            } elseif ($ext === 'webp') {
+                                $srcImg = @imagecreatefromwebp($filePath);
+                            }
+
+                            if ($srcImg) {
+                                // Skala resolusi jika terlalu lebar (> 1920px) demi efisiensi loading web
+                                $newWidth = $width;
+                                $newHeight = $height;
+                                if ($width > 1920) {
+                                    $newWidth = 1920;
+                                    $newHeight = (int) round(($height / $width) * 1920);
+                                    $scaled = imagecreatetruecolor($newWidth, $newHeight);
+                                    imagealphablending($scaled, false);
+                                    imagesavealpha($scaled, true);
+                                    imagecopyresampled($scaled, $srcImg, 0, 0, 0, 0, $newWidth, $newHeight, $width, $height);
+                                    imagedestroy($srcImg);
+                                    $srcImg = $scaled;
+                                }
+
+                                $webpFilename = $cleanBaseName . '-' . time() . '-' . Str::random(4) . '.webp';
+                                $webpPath = $targetDir . DIRECTORY_SEPARATOR . $webpFilename;
+
+                                imagewebp($srcImg, $webpPath, 85);
+                                imagedestroy($srcImg);
+
+                                if (File::exists($webpPath) && File::size($webpPath) < $fileSize) {
+                                    @unlink($filePath);
+                                    $uniqueFilename = $webpFilename;
+                                    $filePath = $webpPath;
+                                    $relativeUrl = '/' . $uploadSubDir . '/' . $uniqueFilename;
+                                    $fileSize = File::size($filePath);
+                                    $mimeType = 'image/webp';
+                                    $width = $newWidth;
+                                    $height = $newHeight;
+                                    $dimensions = "{$width} by {$height} pixels";
+                                }
+                            }
+                        } catch (\Throwable $e) {
+                            // Abaikan jika optimasi gagal, gunakan file asli dengan aman
+                        }
+                    }
                 }
             } elseif (str_starts_with($mimeType, 'video/')) {
                 $fileType = 'video';

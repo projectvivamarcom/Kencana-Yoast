@@ -255,8 +255,12 @@ onUnmounted(() => {
 }
 
 /* ===== KIPAS TERBUKA: kondisi awal tertutup (titik bawah tengah), dianimasikan lewat JS ===== */
+@keyframes hero-fan-fallback {
+  to { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
+}
 .hero-fan {
   clip-path: polygon(50% 100%, 50% 100%, 50% 100%);
+  animation: hero-fan-fallback 0.8s ease-out 0.4s forwards;
 }
 
 /* ===== FADE GELAP -> TERANG ===== */

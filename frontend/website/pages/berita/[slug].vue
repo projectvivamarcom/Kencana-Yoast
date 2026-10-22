@@ -119,6 +119,26 @@ const featuredArticles: Record<string, { id: { title: string; category: string; 
   }
 }
 
+const config = useRuntimeConfig()
+const apiBase = config.public?.apiBase || ''
+
+const { data: dynamicArticleDetail } = await useAsyncData(
+  () => `article-detail-${route.params.slug}`,
+  async () => {
+    const s = (route.params.slug as string) || ''
+    if (!s || featuredArticles[s]) return null
+    try {
+      const res = await $fetch<{ status: string; data: any }>(`${apiBase}/api/v1/public/articles/${s}`, {
+        timeout: 4000
+      })
+      return res?.data || null
+    } catch {
+      return null
+    }
+  },
+  { watch: [() => route.params.slug] }
+)
+
 const isFeaturedSlug = computed(() => {
   const slug = (route.params.slug as string) || ''
   return Boolean(featuredArticles[slug])
@@ -152,7 +172,17 @@ const currentArticle = computed(() => {
 
   // 2. Cari dari database / composable artikel dinamis
   const found = getArticleBySlug(slug)
-  if (found) return found
+  if (found) {
+    if (dynamicArticleDetail.value?.content) {
+      return {
+        ...found,
+        content: dynamicArticleDetail.value.content,
+        author: dynamicArticleDetail.value.author || found.author,
+        readTime: dynamicArticleDetail.value.read_time || found.readTime
+      }
+    }
+    return found
+  }
 
   // 3. Fallback ke Archifest 2023 jika tidak ditemukan sama sekali
   const fallback = featuredArticles['archifest-2023'][isEn ? 'en' : 'id']
@@ -267,9 +297,9 @@ const formattedContent = computed(() => {
   let raw = ''
   if (locale.value === 'en') {
     const slug = (route.params.slug as string) || ''
-    raw = dynamicEnglishContent.value || (articlesContentEn as Record<string, string>)[slug] || currentArticle.value?.content || ''
+    raw = dynamicEnglishContent.value || (articlesContentEn as Record<string, string>)[slug] || dynamicArticleDetail.value?.content || currentArticle.value?.content || ''
   } else {
-    raw = currentArticle.value?.content || ''
+    raw = dynamicArticleDetail.value?.content || currentArticle.value?.content || ''
   }
   if (!raw) return ''
 
