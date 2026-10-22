@@ -398,8 +398,40 @@ onUnmounted(() => {
     <!-- ========== MAIN INTERACTIVE SECTION ========== -->
     <main id="branches-content" class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
       
+
+      <!-- Interactive Map Container -->
+      <section data-reveal="fade-up" ref="mapSectionRef" class="space-y-3 scroll-mt-28">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <div class="w-2.5 h-2.5 rounded-full bg-kencana-red animate-ping"></div>
+            <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 tracking-tight">
+              {{ t('branches.map_title') }}
+            </h2>
+          </div>
+          <span class="text-xs font-medium text-slate-500 hidden sm:inline">
+            {{ t('branches.map_hint') }}
+          </span>
+        </div>
+
+        <!-- Leaflet Client-Only Map -->
+        <ClientOnly>
+          <BranchMap
+            ref="branchMapRef"
+            :branches="filteredBranches"
+            :selected-branch-id="selectedBranchId"
+            @select="handleSelectBranchFromMap"
+          />
+          <template #fallback>
+            <div class="w-full h-[400px] sm:h-[480px] lg:h-[540px] rounded-3xl bg-slate-200 animate-pulse flex flex-col items-center justify-center gap-3 border border-slate-300">
+              <div class="w-9 h-9 border-3 border-kencana-red/30 border-t-kencana-red rounded-full animate-spin"></div>
+              <span class="text-xs font-bold text-slate-500">{{ t('branches.loading_map') }}</span>
+            </div>
+          </template>
+        </ClientOnly>
+      </section>
+
       <!-- Filter & Search Controls Card -->
-      <div data-reveal="fade-up" class="bg-white rounded-2xl sm:rounded-3xl border border-slate-200/80 p-5 sm:p-7 shadow-sm space-y-6">
+      <div data-reveal="fade-up" data-reveal-delay="100" class="bg-white rounded-2xl sm:rounded-3xl border border-slate-200/80 p-5 sm:p-7 shadow-sm space-y-6">
         
         <!-- Search Input Bar -->
         <div class="relative w-full">
@@ -457,38 +489,8 @@ onUnmounted(() => {
             </button>
           </div>
         </div>
+
       </div>
-
-      <!-- Interactive Map Container -->
-      <section data-reveal="fade-up" data-reveal-delay="100" ref="mapSectionRef" class="space-y-3 scroll-mt-28">
-        <div class="flex items-center justify-between">
-          <div class="flex items-center gap-2">
-            <div class="w-2.5 h-2.5 rounded-full bg-kencana-red animate-ping"></div>
-            <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 tracking-tight">
-              {{ t('branches.map_title') }}
-            </h2>
-          </div>
-          <span class="text-xs font-medium text-slate-500 hidden sm:inline">
-            {{ t('branches.map_hint') }}
-          </span>
-        </div>
-
-        <!-- Leaflet Client-Only Map -->
-        <ClientOnly>
-          <BranchMap
-            ref="branchMapRef"
-            :branches="filteredBranches"
-            :selected-branch-id="selectedBranchId"
-            @select="handleSelectBranchFromMap"
-          />
-          <template #fallback>
-            <div class="w-full h-[400px] sm:h-[480px] lg:h-[540px] rounded-3xl bg-slate-200 animate-pulse flex flex-col items-center justify-center gap-3 border border-slate-300">
-              <div class="w-9 h-9 border-3 border-kencana-red/30 border-t-kencana-red rounded-full animate-spin"></div>
-              <span class="text-xs font-bold text-slate-500">{{ t('branches.loading_map') }}</span>
-            </div>
-          </template>
-        </ClientOnly>
-      </section>
 
       <!-- Branch Cards List Section -->
       <section data-reveal="fade-up" id="branch-cards-section" class="space-y-6 pt-4 scroll-mt-28">
