@@ -146,6 +146,7 @@ onMounted(() => {
           isVideoLoaded.value = true
           nextTick(() => {
             if (rollOnSiteVideoRef.value) {
+              rollOnSiteVideoRef.value.load()
               rollOnSiteVideoRef.value.play().catch(() => {})
             }
           })
@@ -245,7 +246,7 @@ const testimonial = computed(() => {
     <section
       id="roll-on-site"
       ref="rollOnSiteSectionRef"
-      class="relative w-full min-h-[500px] sm:min-h-[540px] lg:min-h-0 lg:h-screen lg:h-[100dvh] overflow-hidden bg-slate-950 text-white select-none flex items-center lg:items-end"
+      class="relative w-full min-h-[460px] sm:min-h-[520px] lg:h-screen lg:h-[100dvh] overflow-hidden bg-slate-950 text-white select-none flex items-end"
     >
       <!-- Background Local Video -->
       <div class="absolute inset-0 overflow-hidden pointer-events-none z-0">
@@ -256,8 +257,9 @@ const testimonial = computed(() => {
           muted
           loop
           playsinline
+          webkit-playsinline
           disablepictureinpicture
-          preload="none"
+          preload="auto"
           poster="/assets/img/home/fotovid.webp"
         >
           <source
@@ -272,7 +274,7 @@ const testimonial = computed(() => {
       </div>
 
       <!-- Content -->
-      <div class="relative z-10 w-full h-full flex items-center lg:items-end px-4 sm:px-6 lg:px-8 py-8 sm:py-10 lg:py-0 lg:pb-8">
+      <div class="relative z-10 w-full flex items-end px-4 sm:px-6 lg:px-8 pb-4 sm:pb-6 lg:pb-8 pt-10">
         <div class="w-full max-w-[1200px] mx-auto">
           <div
             class="border border-white/80 sm:border-2 sm:border-white rounded-2xl sm:rounded-[28px] p-4 sm:p-6 lg:p-7
@@ -314,16 +316,16 @@ const testimonial = computed(() => {
               </div>
             </div>
 
-            <!-- Machine & Crew Image -->
+            <!-- Machine & Crew Image (Desktop only to keep mobile background video visible and unobstructed) -->
             <div
-              class="w-full sm:max-w-[360px] lg:max-w-[640px] lg:w-[45%] h-36 sm:h-44 lg:h-[170px]
+              class="hidden lg:block lg:max-w-[640px] lg:w-[45%] lg:h-[170px]
               rounded-xl overflow-hidden shadow-xl
               shrink-0 border border-white/30"
             >
               <img
                 src="/assets/img/home/fotovid.webp"
                 alt="Proyek Roll On Site Kencana"
-                class="w-full h-full object-cover rounded-xl"
+                class="w-full h-full object-cover object-top rounded-xl"
                 loading="lazy"
               />
             </div>
@@ -381,45 +383,45 @@ const testimonial = computed(() => {
     </section>
 
     <!-- 3. "Apa Kata #SobatKENCANA" (Exact Match to Official Website) -->
-    <section class="relative pt-8 sm:pt-10 lg:pt-12 pb-12 sm:pb-16 lg:pb-0 bg-white overflow-hidden select-none">
+    <section class="relative pt-6 sm:pt-8 lg:pt-12 pb-0 bg-white overflow-hidden select-none">
       <div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid grid-cols-1 lg:grid-cols-12 items-end gap-8 lg:gap-4 min-h-[480px] lg:min-h-[580px]">
+        <div class="grid grid-cols-1 lg:grid-cols-12 items-end gap-0 lg:gap-4 min-h-0 lg:min-h-[580px]">
           
           <!-- Left: Arie Dwi Andhika Image (Flush to Bottom) -->
           <div ref="testimonialImageRef" class="lg:col-span-5 flex justify-center lg:justify-start items-end order-2 lg:order-1 self-end">
             <img 
               :src="testimonial.image" 
               :alt="testimonial.author" 
-              class="max-h-[380px] sm:max-h-[460px] lg:max-h-[580px] xl:max-h-[640px] w-auto object-contain object-bottom select-none pointer-events-none"
+              class="max-h-[220px] sm:max-h-[340px] lg:max-h-[580px] xl:max-h-[640px] w-auto object-contain object-bottom select-none pointer-events-none"
               loading="lazy"
             />
           </div>
 
           <!-- Right: Testimonial Text Content (Clean & Exact Match) -->
-          <div ref="testimonialTextRef" class="lg:col-span-7 flex flex-col items-center justify-center text-center px-4 sm:px-8 lg:px-12 order-1 lg:order-2 py-4 lg:py-16 self-center">
+          <div ref="testimonialTextRef" class="lg:col-span-7 flex flex-col items-center justify-center text-center px-2 sm:px-8 lg:px-12 order-1 lg:order-2 pt-2 pb-4 sm:py-6 lg:py-16 self-center">
             <!-- Gray Heading Above Quote -->
-            <h2 class="text-3xl sm:text-4xl lg:text-[44px] font-bold text-slate-400 tracking-tight leading-snug">
+            <h2 class="text-2xl sm:text-3xl lg:text-[44px] font-bold text-slate-400 tracking-tight leading-snug">
               <span class="block">{{ locale === 'en' ? 'What' : 'Apa Kata' }}</span>
-              <span class="block mt-1 sm:mt-1.5 lg:mt-2 font-extrabold text-slate-500">#SobatKENCANA {{ locale === 'en' ? 'Say' : '' }}</span>
+              <span class="block mt-0.5 sm:mt-1.5 lg:mt-2 font-extrabold text-slate-500">#SobatKENCANA {{ locale === 'en' ? 'Say' : '' }}</span>
             </h2>
 
             <!-- Red Quote Mark Icon -->
-            <div class="my-6 sm:my-8 lg:my-9 flex justify-center">
+            <div class="my-3 sm:my-5 lg:my-9 flex justify-center">
               <img 
                 :src="testimonial.quoteIcon" 
                 alt="Quote" 
-                class="w-16 sm:w-20 lg:w-[88px] h-auto object-contain select-none"
+                class="w-10 sm:w-16 lg:w-[88px] h-auto object-contain select-none"
                 loading="lazy"
               />
             </div>
 
             <!-- Testimonial Quote Text -->
-            <p class="text-center !text-center text-sm sm:text-base lg:text-[15px] text-slate-600 font-normal leading-relaxed max-w-sm sm:max-w-md lg:max-w-xl mx-auto">
+            <p class="text-center !text-center text-[13px] sm:text-base lg:text-[15px] text-slate-600 font-normal leading-relaxed max-w-xs sm:max-w-md lg:max-w-xl mx-auto">
               {{ testimonial.quote }}
             </p>
 
             <!-- Author Info -->
-            <div class="mt-6 sm:mt-8 space-y-0.5 text-center">
+            <div class="mt-3 sm:mt-6 lg:mt-8 space-y-0.5 text-center">
               <h3 class="text-sm sm:text-base font-bold text-slate-800 text-center">
                 {{ testimonial.author }}
               </h3>

@@ -385,9 +385,10 @@ async function handleSendEmail() {
         <div v-else class="space-y-4">
           <div class="border border-gray-200 rounded-xl overflow-hidden shadow-xs">
             <!-- Email Mock Header -->
-            <div class="bg-red-600 text-white p-4">
-              <h4 class="font-black text-sm uppercase tracking-tight">PT Kencana Maju Bersama</h4>
-              <p class="text-[10px] text-red-100">Divisi Rekrutmen &amp; SDM</p>
+            <div class="bg-gradient-to-r from-red-800 via-red-600 to-red-800 text-white p-5">
+              <span class="inline-block bg-white/20 text-white text-[9px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full mb-1.5">KENCANA CAREER</span>
+              <h4 class="font-extrabold text-sm uppercase tracking-tight leading-tight">PT Kencana Maju Bersama</h4>
+              <p class="text-[10px] text-red-100 font-medium">Divisi Rekrutmen &amp; SDM &bull; Portal Karir Resmi</p>
             </div>
             <!-- Email Mock Body -->
             <div class="p-5 bg-white space-y-3">
@@ -407,8 +408,12 @@ async function handleSendEmail() {
               </div>
             </div>
             <!-- Email Mock Footer -->
-            <div class="bg-gray-50 border-t border-gray-100 p-3 text-center text-[10px] text-gray-400">
-              PT Kencana Maju Bersama &bull; Ahlinya Baja Ringan Indonesia &bull; Seluruh proses tidak dipungut biaya apapun.
+            <div class="bg-gray-50 border-t border-gray-100 p-4 text-center text-[10px] text-gray-500 space-y-1">
+              <p class="font-bold text-gray-700">PT Kencana Maju Bersama &bull; Ahlinya Baja Ringan Indonesia</p>
+              <p class="text-[9px] text-gray-400">Jl. Raya Surabaya - Mojokerto KM 26, Bambe, Driyorejo, Gresik &bull; kencanaindonesia.co.id</p>
+              <div class="inline-block bg-rose-50 border border-rose-200 text-rose-700 px-2.5 py-0.5 rounded text-[9px] font-medium mt-1">
+                Seluruh tahapan rekrutmen resmi tidak dipungut biaya apapun.
+              </div>
             </div>
           </div>
         </div>

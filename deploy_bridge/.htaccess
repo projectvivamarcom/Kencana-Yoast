@@ -9,6 +9,25 @@ PassengerStartupFile app.js
 <IfModule mod_rewrite.c>
     RewriteEngine On
 
+    # =========================================================================
+    # --- SECURITY HARDENING: ANTI-JUDOL, EXPLOIT & PROBING MITIGATION ---
+    # =========================================================================
+    # 1. Blokir akses ke file dotfiles (.env, .git, .htaccess, .user.ini) kecuali .well-known (SSL cert)
+    RewriteRule ^\.well-known/ - [L]
+    RewriteRule (^\.|/\.) - [F,L]
+
+    # 2. Blokir akses ke file konfigurasi, database dump, dan log sensitif
+    RewriteCond %{REQUEST_URI} \.(env|sql|log|bak|config|ini|sh|yml|yaml|sqlite|sqlite3|tar|gz|rar|zip)$ [NC]
+    RewriteRule .* - [F,L]
+
+    # 3. Blokir bot pemindai WordPress lama, adminer, dan webshell judol
+    RewriteCond %{REQUEST_URI} (wp-login\.php|xmlrpc\.php|wp-admin|wp-includes|alfa\.php|shell\.php|eval-stdin\.php|adminer\.php|wso\.php|b374k\.php) [NC]
+    RewriteRule .* - [F,L]
+
+    # 4. Blokir query string berbahaya (SQL Injection / Remote Code Execution / XSS)
+    RewriteCond %{QUERY_STRING} (eval\(|base64_decode|union.*select|concat.*\(|<script|GLOBALS|\[_REQUEST\]) [NC]
+    RewriteRule .* - [F,L]
+
     # Laravel API pass-through (direct to PHP front controller)
     RewriteRule ^api/v1(/.*)?$ /laravel-api/index.php [L,QSA]
     RewriteRule ^laravel-api(/.*)?$ - [L]
@@ -77,8 +96,14 @@ PassengerStartupFile app.js
     ExpiresByType text/javascript "access plus 1 year"
 </IfModule>
 
-# --- 4. Cache-Control Headers ---
+# --- 4. Cache-Control & Security Headers ---
 <IfModule mod_headers.c>
+    # Security Headers (Anti-Sniff, Anti-Clickjacking, XSS Protection)
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set X-XSS-Protection "1; mode=block"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+
     # Nuxt Fingerprinted JS/CSS (_nuxt/): Immutable cache
     <FilesMatch "\.(css|js|woff2|woff)$">
         Header set Cache-Control "public, max-age=31536000, immutable"

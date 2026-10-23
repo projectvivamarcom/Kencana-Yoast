@@ -3,6 +3,7 @@ import { ref, computed, onMounted, nextTick } from 'vue'
 import { Download, FileText, Volume2, VolumeX, Play, Pause } from 'lucide-vue-next'
 import { useI18n } from '~/composables/useI18n'
 import { useHeroScroll } from '~/composables/useHeroScroll'
+import { useHeroFan } from '~/composables/useHeroFan'
 
 const { t, locale } = useI18n()
 useHeroScroll('#about-content')
@@ -48,9 +49,10 @@ useHead({
     },
     { property: 'og:title', content: computed(() => locale.value === 'en' ? 'Company Profile | PT Kencana Maju Bersama' : 'Profil Perusahaan | PT Kencana Maju Bersama') },
     { property: 'og:description', content: computed(() => locale.value === 'en' ? 'Trusted lightweight steel distributor in Indonesia with an extensive branch network.' : 'Distributor bahan bangunan baja ringan terpercaya di Indonesia dengan jaringan cabang luas.') },
-    { property: 'og:image', content: '/assets/img/Group-48096996.png' }
+    { property: 'og:image', content: '/assets/img/herocompany.jpg' }
   ],
   link: [
+    { rel: 'preload', as: 'image', href: '/assets/img/herocompany.webp' },
     { rel: 'preload', as: 'image', href: '/assets/img/visi.webp' }
   ],
   script: [
@@ -177,7 +179,7 @@ useSeoMeta({
     ? 'Trusted building material distributor of genuine KENCANA lightweight steel with verified quality.'
     : 'Perusahaan distributor bahan bangunan baja ringan terpercaya dengan merek KENCANA Ahlinya Baja Ringan, TIDAK TIPU-TIPU.'
   ),
-  ogImage: '/assets/img/Group-48096996.png'
+  ogImage: '/assets/img/herocompany.jpg'
 })
 
 const misiList = computed(() => [
@@ -240,117 +242,118 @@ const keunggulanPillars = computed(() => [
     desc: t('company.pillar_warranty_desc')
   }
 ])
-const heroFan = ref<HTMLElement | null>(null)
-
-onMounted(() => {
-  const el = heroFan.value
-  if (!el) return
-
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  if (reduce) {
-    el.style.clipPath = 'none'
-    return
-  }
-
-  const DELAY = 200       // ms sebelum mulai
-  const DURATION = 1800   // ms lama kipas terbuka
-  const MAX_ANGLE = 92    // derajat ke kiri & kanan dari arah lurus ke atas
-  const STEPS = 40        // makin banyak makin halus lengkungannya
-
-  const ease = (t: number) =>
-    t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2
-
-  const draw = (deg: number) => {
-  const w = el.offsetWidth
-  const h = el.offsetHeight
-  const R = Math.hypot(w, h) * 1.2
-  const cx = w / 2
-  const pts = [`${cx}px ${h}px`] // titik putar: bawah tengah
-  for (let i = 0; i <= STEPS; i++) {
-    const a = ((-deg + (2 * deg * i) / STEPS) * Math.PI) / 180
-    pts.push(`${cx + R * Math.sin(a)}px ${h - R * Math.cos(a)}px`)
-  }
-  el.style.clipPath = `polygon(${pts.join(',')})`
-}
-
-  draw(0)
-  setTimeout(() => {
-    const start = performance.now()
-    const tick = (now: number) => {
-      const p = Math.min((now - start) / DURATION, 1)
-      if (p < 1) {
-        draw(MAX_ANGLE * ease(p))
-        requestAnimationFrame(tick)
-      } else {
-        el.style.clipPath = 'none'
-      }
-    }
-    requestAnimationFrame(tick)
-  }, DELAY)
-})
+const { heroFanRef: heroFan, isPlaying } = useHeroFan()
 </script>
 <style scoped>
-/* ===== GELOMBANG BAWAH (tetap bergerak terus) ===== */
+/* ===== GELOMBANG BAWAH ===== */
 .fan-blade {
   transform-box: fill-box;
   transform-origin: 50% 100%;
-  animation: fan-wave 4.5s ease-in-out infinite;       
   will-change: transform;
 }
-.fan-blade-2 { animation-delay: .3s; }
+.is-playing .fan-blade {
+  animation: fan-wave 4.5s ease-in-out infinite;       
+}
+.is-playing .fan-blade-2 {
+  animation-delay: 0.3s;
+}
 
 @keyframes fan-wave {
   0%, 100% { transform: scaleY(1) skewX(0deg); }
   50%      { transform: scaleY(1.08) skewX(-1.2deg); }
 }
 
-/* ===== KIPAS TERBUKA: kondisi awal tertutup (titik bawah tengah), dianimasikan lewat JS ===== */
+/* ===== KIPAS TERBUKA: kondisi awal diatur dinamis via useHeroFan (menjaga LCP dari CSS statis) ===== */
 .hero-fan {
-  clip-path: polygon(50% 100%, 50% 100%, 50% 100%);
+  will-change: clip-path;
 }
 
-/* ===== FADE-IN FROM DARK / LIGHTS-ON EFFECT (GELAP KE TERANG, TIDAK STAY) ===== */
+/* ===== FOTO HERO: KETAJAMAN TINGGI & EFEK GELAP KE TERANG DRAMATIS ===== */
+.hero-img {
+  image-rendering: -webkit-optimize-contrast;
+  image-rendering: crisp-edges;
+  backface-visibility: hidden;
+  transform: translateZ(0);
+}
+
+.is-playing .hero-img {
+  animation: hero-photo-brighten 2.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: filter;
+}
+
+@keyframes hero-photo-brighten {
+  0% {
+    /* 1. Mulai Gelap: Foto berawal dari nuansa gelap pekat */
+    filter: brightness(0.22) contrast(1.15);
+  }
+  30% {
+    /* 2. Cahaya Menyala: Penerangan mulai memancar */
+    filter: brightness(0.48) contrast(1.1);
+  }
+  65% {
+    /* 3. Semakin Terang: Detail gambar dan warna mulai muncul jernih */
+    filter: brightness(0.85) contrast(1.04);
+  }
+  100% {
+    /* 4. Selesai: Kecerahan 100% normal dan tajam */
+    filter: brightness(1) contrast(1);
+  }
+}
+
+/* ===== FADE-IN FROM DARK / LIGHTS-ON EFFECT (FOTO GELAP KE TERANG, TIDAK STAY) ===== */
 .hero-glow {
   position: absolute;
   inset: 0;
   pointer-events: none;
+  opacity: 0;
   background: radial-gradient(
-    ellipse 120% 90% at 50% 100%,
-    rgba(255, 255, 255, 0.35) 0%,
-    rgba(255, 235, 200, 0.18) 30%,
-    rgba(10, 15, 25, 0.6) 65%,
-    rgba(0, 0, 0, 0.95) 100%
+    ellipse 130% 95% at 50% 100%,
+    rgba(15, 12, 10, 0.6) 0%,
+    rgba(10, 10, 15, 0.85) 45%,
+    rgba(0, 0, 0, 0.96) 100%
   );
-  animation: lights-on 2.6s cubic-bezier(0.22, 1, 0.36, 1) 0.15s forwards;
+}
+
+.is-playing .hero-glow {
+  opacity: 1;
+  animation: lights-on 2.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
   will-change: opacity;
 }
 
 @keyframes lights-on {
   0% {
-    /* 1. Mulai Gelap: Seluruh hero diselimuti kegelapan dramatis */
+    /* 1. Mulai Gelap: Foto di hero diselimuti kegelapan dramatis */
     opacity: 1;
   }
-  35% {
-    /* 2. Lights-on: Gradasi cahaya menyala dari bawah ke atas seiring kipas mekar */
-    opacity: 0.9;
+  30% {
+    /* 2. Lights-on: Pendar cahaya menyala dari bawah ke atas seiring kipas mekar */
+    opacity: 0.92;
   }
-  70% {
-    /* 3. Perlahan Terang: Kegelapan terangkat menyinari gambar */
-    opacity: 0.35;
+  65% {
+    /* 3. Perlahan Terang: Kegelapan terangkat menyinari foto */
+    opacity: 0.45;
   }
   100% {
-    /* 4. Selesai: Pudar total ke tampilan gambar normal (TIDAK STAY) */
+    /* 4. Selesai: Pudar total ke tampilan foto normal (TIDAK STAY) */
     opacity: 0;
   }
 }
 
 /* ===== TEKS MUNCUL SETELAH KIPAS HAMPIR TERBUKA ===== */
 .hero-text {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.is-playing .hero-text {
   opacity: 0;
   transform: translateY(24px);
   animation: hero-text-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) 1.1s forwards;
+  will-change: opacity, transform;
 }
-.hero-text-2 { animation-delay: 1.3s; }
+.is-playing .hero-text-2 {
+  animation-delay: 1.3s;
+}
 
 @keyframes hero-text-in {
   to { opacity: 1; transform: translateY(0); }
@@ -358,7 +361,13 @@ onMounted(() => {
 
 /* ===== GELOMBANG PUTIH NAIK SETELAH KIPAS TERBUKA ===== */
 .hero-wave {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.is-playing .hero-wave {
   animation: wave-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) 1.5s both;
+  will-change: transform, opacity;
 }
 
 @keyframes wave-in {
@@ -368,11 +377,12 @@ onMounted(() => {
 
 /* ===== REDUCED MOTION ===== */
 @media (prefers-reduced-motion: reduce) {
-  .fan-blade { animation: none; }
-  .hero-fan { clip-path: none; }
-  .hero-glow, .hero-dim { animation: none; opacity: 0; }
-  .hero-text { animation: none; opacity: 1; transform: none; }
-  .hero-wave { animation: none; }
+  .hero-img { animation: none !important; filter: none !important; }
+  .fan-blade, .fan-blade-2 { animation: none !important; transform: none !important; }
+  .hero-fan { clip-path: none !important; }
+  .hero-glow, .hero-dim { animation: none !important; opacity: 0 !important; display: none !important; }
+  .hero-text, .hero-text-2 { animation: none !important; opacity: 1 !important; transform: none !important; }
+  .hero-wave { animation: none !important; opacity: 1 !important; transform: none !important; }
   .accent-line, .accent-line-dark { width: 44px !important; transition: none !important; }
   .interactive-media, .visi-card, .nilai-item, .pillar-card, .cert-card, .btn-compro-shine, .misi-item {
     transform: none !important;
@@ -516,17 +526,20 @@ onMounted(() => {
   <div class="font-sans bg-white overflow-x-hidden w-full">
 
 <!-- ========== HERO SECTION ========== -->
-<section class="relative w-full h-[70dvh] min-h-[440px] sm:h-[75dvh] sm:min-h-[500px] md:h-[100dvh] md:min-h-[580px] bg-neutral-900 overflow-hidden group/hero">
+<section
+  class="relative w-full h-[70dvh] min-h-[440px] md:h-[100dvh] md:min-h-[580px] bg-white overflow-hidden group/hero"
+  :class="{ 'is-playing': isPlaying }"
+>
 
   <!-- Wrapper kipas -->
-  <div ref="heroFan" class="hero-fan absolute inset-0 bg-neutral-900">
+  <div ref="heroFan" class="hero-fan absolute inset-0 bg-white">
     <img
-      src="/assets/img/Group-48096996.png"
+      src="/assets/img/herocompany.webp"
       alt="Profil Perusahaan PT Kencana Maju Bersama"
-      class="absolute inset-0 w-full h-full object-cover object-[center_15%] sm:object-[center_20%] md:object-center pointer-events-none select-none"
+      class="hero-img absolute inset-0 w-full h-full object-cover object-[center_20%] sm:object-[center_25%] md:object-center pointer-events-none select-none"
       loading="eager"
     />
-    <div class="absolute inset-0 bg-[#00000066]" aria-hidden="true"></div>
+    <div class="absolute inset-0 bg-gradient-to-r from-black/60 via-black/35 to-black/15" aria-hidden="true"></div>
 
 <!-- Efek cahaya: gelap ke terang -->
 <div class="hero-glow absolute inset-0 pointer-events-none" aria-hidden="true"></div>
@@ -708,8 +721,8 @@ onMounted(() => {
         />
         <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-black/35"></div>
 
-        <div class="relative z-10 h-full flex flex-col justify-between p-4 xs:p-6 sm:p-8 lg:p-10">
-          <span class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm border border-white/20 rounded-full px-3 py-1 text-white text-[10px] xs:text-[11px] sm:text-xs font-bold uppercase tracking-[0.14em] w-fit">
+        <div class="relative z-10 h-full flex flex-col justify-end md:justify-between p-4 xs:p-6 sm:p-8 lg:p-10">
+          <span class="hidden md:inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm border border-white/20 rounded-full px-3 py-1 text-white text-[10px] xs:text-[11px] sm:text-xs font-bold uppercase tracking-[0.14em] w-fit">
             <span class="w-4 h-[2px] bg-[#E4231C]"></span>
             {{ locale === 'en' ? 'Company Vision' : 'Visi Perusahaan' }}
           </span>

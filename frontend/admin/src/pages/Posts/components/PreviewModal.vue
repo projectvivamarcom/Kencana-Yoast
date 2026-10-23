@@ -72,7 +72,7 @@ const formattedContent = computed(() => {
         </div>
 
         <!-- Title -->
-        <h1 class="text-2xl sm:text-3xl font-bold text-gray-900 leading-tight">
+        <h1 class="text-2xl sm:text-3xl font-extrabold text-gray-900 leading-[1.25] font-sans tracking-normal">
           {{ title || 'Untitled Post' }}
         </h1>
 
@@ -102,7 +102,7 @@ const formattedContent = computed(() => {
 
         <!-- Article Content -->
         <div
-          class="prose max-w-none text-gray-800 text-[15px] leading-relaxed"
+          class="article-content max-w-none text-gray-700 text-base leading-normal font-sans tracking-normal"
           v-html="formattedContent"
         ></div>
 
@@ -136,3 +136,144 @@ const formattedContent = computed(() => {
   </div>
 </template>
 
+
+<style scoped>
+.article-content {
+  font-family: 'Figtree', sans-serif !important;
+  font-size: 1rem;
+  line-height: 1.6;
+  letter-spacing: 0em;
+  color: #374151;
+}
+
+.article-content :deep(p) {
+  font-family: 'Figtree', sans-serif !important;
+  font-size: 1rem !important;
+  line-height: 1.6 !important;
+  letter-spacing: 0em !important;
+  margin-top: 0;
+  margin-bottom: 20px !important;
+  color: #374151;
+  text-align: left;
+}
+
+.article-content :deep(p + p) {
+  margin-top: 20px !important;
+}
+
+.article-content :deep(h1) {
+  font-family: 'Figtree', sans-serif !important;
+  font-size: 2rem !important;
+  line-height: 1.2 !important;
+  font-weight: 800 !important;
+  color: #111827;
+  margin-top: 2.25rem;
+  margin-bottom: 1rem;
+  letter-spacing: 0em !important;
+}
+
+.article-content :deep(h2) {
+  font-family: 'Figtree', sans-serif !important;
+  font-size: 1.5rem !important;
+  line-height: 1.25 !important;
+  font-weight: 800 !important;
+  color: #111827;
+  margin-top: 2rem;
+  margin-bottom: 0.75rem;
+  letter-spacing: 0em !important;
+}
+
+.article-content :deep(h3) {
+  font-family: 'Figtree', sans-serif !important;
+  font-size: 1.25rem !important;
+  line-height: 1.3 !important;
+  font-weight: 600 !important;
+  color: #1f2937;
+  margin-top: 1.5rem;
+  margin-bottom: 0.5rem;
+  letter-spacing: 0em !important;
+}
+
+.article-content :deep(h4) {
+  font-family: 'Figtree', sans-serif !important;
+  font-size: 1.125rem !important;
+  line-height: 1.35 !important;
+  font-weight: 600 !important;
+  color: #1f2937;
+  margin-top: 1.25rem;
+  margin-bottom: 0.5rem;
+  letter-spacing: 0em !important;
+}
+
+.article-content :deep(h5),
+.article-content :deep(h6) {
+  font-family: 'Figtree', sans-serif !important;
+  font-size: 1rem !important;
+  line-height: 1.4 !important;
+  font-weight: 600 !important;
+  color: #374151;
+  margin-top: 1rem;
+  margin-bottom: 0.25rem;
+  letter-spacing: 0em !important;
+}
+
+.article-content :deep(ul) {
+  list-style-type: disc;
+  padding-left: 1.75rem;
+  margin-top: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.article-content :deep(ol) {
+  list-style-type: decimal;
+  padding-left: 1.75rem;
+  margin-top: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.article-content :deep(li) {
+  font-family: 'Figtree', sans-serif !important;
+  margin-bottom: 0.5rem;
+  font-size: 1rem !important;
+  line-height: 1.6 !important;
+  letter-spacing: 0em !important;
+  color: #374151;
+}
+
+.article-content :deep(li > p) {
+  margin-top: 0.25rem;
+  margin-bottom: 0.5rem;
+  line-height: 1.6 !important;
+}
+
+.article-content :deep(blockquote) {
+  font-family: 'Figtree', sans-serif !important;
+  border-left: 4px solid #E3000F;
+  background-color: #FEF2F2;
+  padding: 1.25rem 1.5rem;
+  border-radius: 0 0.75rem 0.75rem 0;
+  margin: 1.75rem 0;
+  font-style: italic;
+  font-size: 1rem !important;
+  line-height: 1.6 !important;
+  letter-spacing: 0em !important;
+  color: #1f2937;
+}
+
+.article-content :deep(a) {
+  color: #E3000F;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-weight: 600;
+  transition: color 0.15s ease-in-out;
+}
+
+.article-content :deep(img) {
+  max-width: 100% !important;
+  height: auto !important;
+  border-radius: 0.75rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+  margin: 1.75rem auto;
+  display: block;
+}
+</style>

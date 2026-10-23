@@ -14,11 +14,11 @@ use Illuminate\Support\Facades\Route;
 
 Route::prefix('v1')->group(function () {
 
-    // 1. Authentication Routes (Public)
+    // 1. Authentication Routes (Public with Rate Limiting)
     Route::prefix('auth')->group(function () {
-        Route::post('/login', [AuthController::class, 'login'])->name('login');
-        Route::post('/forgot-password', [AuthController::class, 'forgotPassword'])->name('auth.forgot-password');
-        Route::post('/reset-password', [AuthController::class, 'resetPassword'])->name('auth.reset-password');
+        Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:5,1')->name('login');
+        Route::post('/forgot-password', [AuthController::class, 'forgotPassword'])->middleware('throttle:3,1')->name('auth.forgot-password');
+        Route::post('/reset-password', [AuthController::class, 'resetPassword'])->middleware('throttle:5,1')->name('auth.reset-password');
 
         // Authenticated Auth Routes
         Route::middleware('auth:sanctum')->group(function () {
@@ -305,11 +305,11 @@ Route::prefix('v1')->group(function () {
     // Member Area API Endpoints
     // ==========================================
     Route::prefix('member')->group(function () {
-        // Public member routes
-        Route::post('/register', [\App\Http\Controllers\Api\MemberAuthController::class, 'register']);
-        Route::post('/login', [\App\Http\Controllers\Api\MemberAuthController::class, 'login']);
-        Route::post('/forgot-password', [\App\Http\Controllers\Api\MemberAuthController::class, 'forgotPassword']);
-        Route::post('/reset-password', [\App\Http\Controllers\Api\MemberAuthController::class, 'resetPassword']);
+        // Public member routes (Rate-limited against brute force and bot spam)
+        Route::post('/register', [\App\Http\Controllers\Api\MemberAuthController::class, 'register'])->middleware('throttle:10,1');
+        Route::post('/login', [\App\Http\Controllers\Api\MemberAuthController::class, 'login'])->middleware('throttle:5,1');
+        Route::post('/forgot-password', [\App\Http\Controllers\Api\MemberAuthController::class, 'forgotPassword'])->middleware('throttle:3,1');
+        Route::post('/reset-password', [\App\Http\Controllers\Api\MemberAuthController::class, 'resetPassword'])->middleware('throttle:5,1');
 
         // Authenticated member routes
         Route::middleware('auth:sanctum')->group(function () {

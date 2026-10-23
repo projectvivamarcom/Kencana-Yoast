@@ -383,11 +383,30 @@ const formattedContent = computed(() => {
   raw = raw.replace(/<h4[^>]*>\s*<b[^>]*>([\s\S]*?)<\/b>\s*<\/h4>/gi, '<h3>$1</h3>')
   raw = raw.replace(/<h4[^>]*>\s*<strong[^>]*>([\s\S]*?)<\/strong>\s*<\/h4>/gi, '<h3>$1</h3>')
 
-  // 11. Jika sudah berformat HTML dari WordPress (mengandung <p>, <div>, <h2>, dll)
+  // 11. Keamanan & Sanitasi: Hapus elemen tersembunyi / cloaked elements khas injeksi judol
+  raw = raw.replace(/<([a-z0-9]+)\b[^>]*style=["'][^"']*(?:display\s*:\s*none|position\s*:\s*absolute\s*;\s*left\s*:\s*-\d+|visibility\s*:\s*hidden|font-size\s*:\s*0|opacity\s*:\s*0)[^"']*["'][^>]*>(?:(?!<\/\1>)[\s\S])*?<\/\1>/gi, '')
+
+  // 12. Keamanan SEO: Paksa rel="nofollow noopener noreferrer" pada semua link keluar eksternal (mencegah pencurian PageRank)
+  raw = raw.replace(/<a\s+([^>]*?)href=["'](https?:\/\/[^"']+)["']([^>]*)>/gi, (match, prefix, href, suffix) => {
+    // Lewatkan jika link internal domain Kencana atau localhost
+    if (/kencana\.(org|id|co\.id|com)|localhost/i.test(href)) {
+      return match
+    }
+    // Jika link sudah ada atribut rel, pastikan ada nofollow noopener
+    if (match.includes('rel=')) {
+      return match.replace(/rel=["'][^"']*["']/i, 'rel="nofollow noopener noreferrer"')
+    }
+    return `<a ${prefix}href="${href}" rel="nofollow noopener noreferrer" target="_blank"${suffix}>`
+  })
+
+  // 13. Hapus tag script berbahaya yang tidak sengaja terbawa
+  raw = raw.replace(/<script\b[^<]*(?:(?!<\/script>)<[^<]*)*<\/script>/gi, '')
+
+  // 14. Jika sudah berformat HTML dari WordPress (mengandung <p>, <div>, <h2>, dll)
   if (/<[a-z][\s\S]*>/i.test(raw)) {
     return raw
   }
-  // 12. Jika teks polos biasa dengan newline ganda, bungkus menjadi <p>
+  // 15. Jika teks polos biasa dengan newline ganda, bungkus menjadi <p>
   return raw
     .split(/\n\n+/)
     .map(p => `<p>${p.replace(/\n/g, '<br>')}</p>`)
@@ -558,7 +577,7 @@ useHead({
         </div>
 
         <!-- Judul di tengah (Rapi & Seimbang) -->
-        <h1 class="text-xl xs:text-2xl sm:text-3xl lg:text-[42px] font-normal text-white tracking-normal drop-shadow-sm text-center px-2 sm:px-4 leading-[1.25] line-clamp-3 sm:line-clamp-none">
+        <h1 class="text-xl xs:text-2xl sm:text-3xl lg:text-[42px] font-extrabold text-white tracking-normal drop-shadow-sm text-center px-2 sm:px-4 leading-[1.2] line-clamp-3 sm:line-clamp-none font-sans">
           {{ currentArticle.title }}
         </h1>
 
@@ -591,13 +610,13 @@ useHead({
           </div>
 
           <!-- Article Headline (H2) -->
-          <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-gray-900 tracking-tight leading-tight mb-6">
+          <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-gray-900 tracking-normal leading-[1.25] mb-6 font-sans">
             {{ currentArticle.title }}
           </h2>
 
           <!-- Article Body Content (WordPress Rich HTML) -->
           <div 
-            class="article-content text-base sm:text-lg text-gray-700 leading-relaxed font-normal" 
+            class="article-content text-base text-gray-700 leading-normal font-normal font-sans tracking-normal" 
             v-html="formattedContent"
           />
 
@@ -775,39 +794,84 @@ useHead({
   background: linear-gradient(180deg, #E3000F 0%, #7C0000 100%);
 }
 
-/* Styling Khusus Konten Artikel WordPress (v-html) */
+/* Styling Khusus Konten Artikel WordPress (v-html) disesuaikan dengan main.css */
+.article-content {
+  font-family: 'Figtree', sans-serif !important;
+  font-size: 1rem;
+  line-height: 1.6;
+  letter-spacing: 0em;
+  color: #374151;
+}
+
 .article-content :deep(p) {
-  margin-bottom: 1.25rem;
-  line-height: 1.8;
+  font-family: 'Figtree', sans-serif !important;
+  font-size: 1rem !important;
+  line-height: 1.6 !important;
+  letter-spacing: 0em !important;
+  margin-top: 0;
+  margin-bottom: 20px !important;
   color: #374151;
   text-align: left;
 }
 
+.article-content :deep(p + p) {
+  margin-top: 20px !important;
+}
+
+.article-content :deep(h1) {
+  font-family: 'Figtree', sans-serif !important;
+  font-size: 2rem !important;
+  line-height: 1.2 !important;
+  font-weight: 800 !important;
+  color: #111827;
+  margin-top: 2.25rem;
+  margin-bottom: 1rem;
+  letter-spacing: 0em !important;
+}
+
 .article-content :deep(h2) {
-  font-size: 1.5rem;
-  line-height: 1.3;
-  font-weight: 700;
+  font-family: 'Figtree', sans-serif !important;
+  font-size: 1.5rem !important;
+  line-height: 1.25 !important;
+  font-weight: 800 !important;
   color: #111827;
   margin-top: 2rem;
-  margin-bottom: 0.875rem;
-  letter-spacing: -0.01em;
+  margin-bottom: 0.75rem;
+  letter-spacing: 0em !important;
 }
 
 .article-content :deep(h3) {
-  font-size: 1.25rem;
-  line-height: 1.35;
-  font-weight: 600;
-  color: #1f2937;
-  margin-top: 1.75rem;
-  margin-bottom: 0.75rem;
-}
-
-.article-content :deep(h4) {
-  font-size: 1.15rem;
-  font-weight: 600;
+  font-family: 'Figtree', sans-serif !important;
+  font-size: 1.25rem !important;
+  line-height: 1.3 !important;
+  font-weight: 600 !important;
   color: #1f2937;
   margin-top: 1.5rem;
   margin-bottom: 0.5rem;
+  letter-spacing: 0em !important;
+}
+
+.article-content :deep(h4) {
+  font-family: 'Figtree', sans-serif !important;
+  font-size: 1.125rem !important;
+  line-height: 1.35 !important;
+  font-weight: 600 !important;
+  color: #1f2937;
+  margin-top: 1.25rem;
+  margin-bottom: 0.5rem;
+  letter-spacing: 0em !important;
+}
+
+.article-content :deep(h5),
+.article-content :deep(h6) {
+  font-family: 'Figtree', sans-serif !important;
+  font-size: 1rem !important;
+  line-height: 1.4 !important;
+  font-weight: 600 !important;
+  color: #374151;
+  margin-top: 1rem;
+  margin-bottom: 0.25rem;
+  letter-spacing: 0em !important;
 }
 
 .article-content :deep(a) {
@@ -846,14 +910,18 @@ useHead({
 }
 
 .article-content :deep(li) {
-  margin-bottom: 0.75rem;
-  line-height: 1.8;
+  font-family: 'Figtree', sans-serif !important;
+  margin-bottom: 0.5rem;
+  font-size: 1rem !important;
+  line-height: 1.6 !important;
+  letter-spacing: 0em !important;
   color: #374151;
 }
 
 .article-content :deep(li > p) {
-  margin-top: 0.35rem;
-  margin-bottom: 0.6rem;
+  margin-top: 0.25rem;
+  margin-bottom: 0.5rem;
+  line-height: 1.6 !important;
 }
 
 .article-content :deep(strong),

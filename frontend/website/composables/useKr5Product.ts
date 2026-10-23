@@ -129,7 +129,7 @@ export const useKr5Product = () => {
       id: 'feat-6',
       title: 'Menahan beban angin yang cukup kuat',
       description: 'Dirancang kokoh menahan terpaan dan beban angin yang cukup kuat',
-      iconName: 'Shield'
+      iconName: 'Wind'
     },
     {
       id: 'feat-7',

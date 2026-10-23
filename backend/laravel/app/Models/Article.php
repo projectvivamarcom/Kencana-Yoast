@@ -53,6 +53,54 @@ class Article extends Model
     protected static function booted()
     {
         static::saving(function ($article) {
+            // 1. Sanitasi Cloaked / Hidden Elements (Taktik tersembunyi injeksi backlink judol)
+            if (!empty($article->content)) {
+                $article->content = preg_replace(
+                    '/<([a-z0-9]+)\b[^>]*style=["\'][^"\']*(?:display\s*:\s*none|position\s*:\s*absolute\s*;\s*left\s*:\s*-\d+|visibility\s*:\s*hidden|font-size\s*:\s*0|opacity\s*:\s*0)[^"\']*["\'][^>]*>(?:(?!<\/\1>)[\s\S])*?<\/\1>/i',
+                    '',
+                    $article->content
+                );
+            }
+
+            // 2. Proteksi Parasite SEO / Kata Kunci Judol Terlarang
+            $blacklistedPatterns = [
+                '/\bslot\s*gacor\b/i',
+                '/\bslot\s*online\b/i',
+                '/\bsitus\s*slot\b/i',
+                '/\bjudi\s*online\b/i',
+                '/\bjudol\b/i',
+                '/\bmaxwin\b/i',
+                '/\bzeus\s*slot\b/i',
+                '/\bpragmatic\s*play\b/i',
+                '/\bpg\s*soft\b/i',
+                '/\btogel\s*online\b/i',
+                '/\bbandar\s*togel\b/i',
+                '/\blive\s*casino\b/i',
+                '/\bpoker\s*online\b/i',
+                '/\bsbobet\b/i',
+                '/\bbola88\b/i',
+                '/\blink\s*alternatif\s*slot\b/i',
+                '/\brtp\s*slot\b/i',
+                '/\bdepo\s*pulsa\b/i',
+                '/\bgacor\s*777?\b/i',
+                '/\bbonus\s*new\s*member\s*100\b/i',
+                '/\bbocoran\s*slot\b/i',
+            ];
+
+            $textToCheck = ($article->title ?? '') . ' ' .
+                           ($article->slug ?? '') . ' ' .
+                           ($article->seo_title ?? '') . ' ' .
+                           ($article->meta_description ?? '') . ' ' .
+                           strip_tags($article->content ?? '');
+
+            foreach ($blacklistedPatterns as $pattern) {
+                if (preg_match($pattern, $textToCheck, $matches)) {
+                    throw \Illuminate\Validation\ValidationException::withMessages([
+                        'content' => ["Penyimpanan dibatalkan: Konten terdeteksi mengandung kata kunci terlarang (spam/judi online): [{$matches[0]}]."]
+                    ]);
+                }
+            }
+
             if (empty($article->excerpt)) {
                 if (!empty($article->content)) {
                     $clean = trim(preg_replace('/\s+/', ' ', strip_tags($article->content)));

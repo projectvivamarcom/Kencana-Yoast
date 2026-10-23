@@ -20,6 +20,19 @@ class MediaController extends Controller
             File::makeDirectory($laravelUploads, 0755, true, true);
         }
 
+        // Pastikan file proteksi .htaccess selalu ada di folder uploads (Anti-Webshell & Script Injection)
+        $htAccessPath = $laravelUploads . DIRECTORY_SEPARATOR . '.htaccess';
+        if (!File::exists($htAccessPath)) {
+            $htContent = "# Anti-Webshell & Script Execution Protection\n"
+                . "<IfModule mod_php.c>\n    php_flag engine off\n</IfModule>\n"
+                . "<IfModule mod_php7.c>\n    php_flag engine off\n</IfModule>\n"
+                . "<IfModule mod_php8.c>\n    php_flag engine off\n</IfModule>\n"
+                . "<FilesMatch \"(?i)\\.(php|phtml|php3|php4|php5|php7|php8|phps|phar|sh|bash|exe|bat|cmd|cgi|pl|py|asp|aspx|jsp|htm|html|js|vbs|htaccess|env)$\">\n"
+                . "    Order Allow,Deny\n    Deny from all\n</FilesMatch>\n"
+                . "Options -ExecCGI -Indexes\n";
+            @file_put_contents($htAccessPath, $htContent);
+        }
+
         $publicHtmlUploads = '/home/u1319885/public_html/uploads';
         if (File::isDirectory('/home/u1319885/public_html') && !file_exists($publicHtmlUploads)) {
             @symlink($laravelUploads, $publicHtmlUploads);
@@ -137,6 +150,26 @@ class MediaController extends Controller
                     'status' => 'error',
                     'message' => 'Ukuran file melebihi batas maksimal 25MB.',
                 ], 422);
+            }
+
+            // Keamanan: Tolak file polyglot webshell (memeriksa header & konten dari tag PHP)
+            $fileSnippet = @file_get_contents($file->getRealPath(), false, null, 0, 8192);
+            if ($fileSnippet && preg_match('/<\?(?:php|=)/i', $fileSnippet)) {
+                return response()->json([
+                    'status' => 'error',
+                    'message' => 'Berkas ditolak: Terdeteksi script tidak aman demi keamanan server.',
+                ], 422);
+            }
+
+            // Keamanan SVG: Cegah Stored XSS via script, onload, onerror, dll.
+            if ($ext === 'svg') {
+                $svgFull = @file_get_contents($file->getRealPath());
+                if ($svgFull && preg_match('/<script|onload|onerror|onclick|javascript:|data:text\/html/i', $svgFull)) {
+                    return response()->json([
+                        'status' => 'error',
+                        'message' => 'Berkas SVG ditolak karena mengandung tag atau script berisiko keamanan.',
+                    ], 422);
+                }
             }
 
             $nameWithoutExt = pathinfo($originalName, PATHINFO_FILENAME);

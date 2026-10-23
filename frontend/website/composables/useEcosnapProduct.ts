@@ -135,7 +135,7 @@ export const useEcosnapProduct = () => {
       title: 'Menahan beban angin yang cukup kuat',
       description:
         'Sistem fixing strap menahan lembaran atap secara menyeluruh, teruji aman terhadap beban hisap angin badai.',
-      icon: '/assets/img/icon/shield (6) 1.png'
+      icon: '/assets/img/icon/wind-shield 1.png'
     },
     {
       id: 'feat-7',

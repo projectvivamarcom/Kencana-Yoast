@@ -1317,8 +1317,8 @@ const cleanHtmlFormatting = () => {
         type="text"
         :value="title"
         @input="emit('update:title', ($event.target as HTMLInputElement).value)"
-        placeholder="Add title"
-        class="w-full text-xl sm:text-2xl font-bold px-3 py-2 bg-white border border-wp-border rounded shadow-xs focus:outline-none focus:border-wp-blue focus:ring-1 focus:ring-wp-blue placeholder-gray-400"
+                placeholder="Add title"
+        class="w-full text-xl sm:text-2xl font-bold sm:font-extrabold font-sans tracking-normal px-3 py-2 bg-white border border-wp-border rounded shadow-xs focus:outline-none focus:border-wp-blue focus:ring-1 focus:ring-wp-blue placeholder-gray-400"
       />
     </div>
 
@@ -1750,7 +1750,7 @@ const cleanHtmlFormatting = () => {
           @keyup="saveCurrentEditorSelection"
           @scroll="updateOverlayPosition"
           data-placeholder="Mulai tulis artikel atau konten seputar properti dan baja ringan Kencana di sini..."
-          class="wp-visual-editor w-full p-4 min-h-[380px] max-h-[650px] overflow-y-auto focus:outline-none text-gray-800 text-sm leading-relaxed"
+          class="wp-visual-editor article-content w-full p-4 min-h-[380px] max-h-[650px] overflow-y-auto focus:outline-none text-gray-800 text-base leading-normal font-sans tracking-normal"
         ></div>
 
         <!-- ==================================================== -->
@@ -2229,24 +2229,46 @@ const cleanHtmlFormatting = () => {
   pointer-events: none;
 }
 
+.wp-visual-editor {
+  font-family: 'Figtree', sans-serif !important;
+  font-size: 1rem;
+  line-height: 1.6;
+  letter-spacing: 0em;
+}
+
 .wp-visual-editor :deep(p) {
-  margin-bottom: 1rem;
-  line-height: 1.75;
+  font-family: 'Figtree', sans-serif !important;
+  font-size: 1rem !important;
+  line-height: 1.6 !important;
+  letter-spacing: 0em !important;
+  margin-top: 0;
+  margin-bottom: 20px !important;
   color: #374151;
+  text-align: left;
+}
+
+.wp-visual-editor :deep(p + p) {
+  margin-top: 20px !important;
 }
 
 .wp-visual-editor :deep(h1) {
-  font-size: 1.75rem;
-  font-weight: 700;
-  margin-top: 1.5rem;
-  margin-bottom: 0.75rem;
+  font-family: 'Figtree', sans-serif !important;
+  font-size: 2rem !important;
+  font-weight: 800 !important;
+  line-height: 1.2 !important;
+  letter-spacing: 0em !important;
+  margin-top: 2.25rem;
+  margin-bottom: 1rem;
   color: #111827;
 }
 
 .wp-visual-editor :deep(h2) {
-  font-size: 1.35rem;
-  font-weight: 700;
-  margin-top: 1.5rem;
+  font-family: 'Figtree', sans-serif !important;
+  font-size: 1.5rem !important;
+  font-weight: 800 !important;
+  line-height: 1.25 !important;
+  letter-spacing: 0em !important;
+  margin-top: 2rem;
   margin-bottom: 0.75rem;
   color: #111827;
   border-bottom: 1px solid #e5e7eb;
@@ -2254,27 +2276,36 @@ const cleanHtmlFormatting = () => {
 }
 
 .wp-visual-editor :deep(h3) {
-  font-size: 1.15rem;
-  font-weight: 600;
-  margin-top: 1.25rem;
+  font-family: 'Figtree', sans-serif !important;
+  font-size: 1.25rem !important;
+  font-weight: 600 !important;
+  line-height: 1.3 !important;
+  letter-spacing: 0em !important;
+  margin-top: 1.5rem;
   margin-bottom: 0.5rem;
   color: #1f2937;
 }
 
 .wp-visual-editor :deep(h4) {
-  font-size: 1.05rem;
-  font-weight: 600;
-  margin-top: 1rem;
-  margin-bottom: 0.4rem;
+  font-family: 'Figtree', sans-serif !important;
+  font-size: 1.125rem !important;
+  font-weight: 600 !important;
+  line-height: 1.35 !important;
+  letter-spacing: 0em !important;
+  margin-top: 1.25rem;
+  margin-bottom: 0.5rem;
   color: #1f2937;
 }
 
 .wp-visual-editor :deep(h5),
 .wp-visual-editor :deep(h6) {
-  font-size: 0.95rem;
-  font-weight: 600;
-  margin-top: 0.75rem;
-  margin-bottom: 0.3rem;
+  font-family: 'Figtree', sans-serif !important;
+  font-size: 1rem !important;
+  font-weight: 600 !important;
+  line-height: 1.4 !important;
+  letter-spacing: 0em !important;
+  margin-top: 1rem;
+  margin-bottom: 0.25rem;
   color: #374151;
 }
 
@@ -2303,19 +2334,26 @@ const cleanHtmlFormatting = () => {
 }
 
 .wp-visual-editor :deep(li) {
-  margin-bottom: 0.35rem;
-  line-height: 1.6;
+  font-family: 'Figtree', sans-serif !important;
+  font-size: 1rem !important;
+  line-height: 1.6 !important;
+  letter-spacing: 0em !important;
+  margin-bottom: 0.5rem;
 }
 
 .wp-visual-editor :deep(blockquote) {
-  border-left: 4px solid #2271b1;
+  font-family: 'Figtree', sans-serif !important;
+  border-left: 4px solid #E3000F;
   padding-left: 1rem;
-  margin: 1rem 0;
+  margin: 1.5rem 0;
   font-style: italic;
+  font-size: 1rem !important;
+  line-height: 1.6 !important;
+  letter-spacing: 0em !important;
   color: #4b5563;
   background-color: #f8fafc;
-  padding-top: 0.5rem;
-  padding-bottom: 0.5rem;
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
   border-radius: 0 4px 4px 0;
 }
 

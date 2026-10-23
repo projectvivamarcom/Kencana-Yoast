@@ -41,7 +41,9 @@ const EXACT_TITLE_MAP: Record<string, string> = {
   'pengikat tersembunyi': 'no-vision 1.png',
   'tahan bocor': 'rain (1) 1.png',
   'tahan terhadap kebocoran': 'rain (1) 1.png',
-  'menahan beban angin yang cukup kuat': 'shield (6) 1.png',
+  'menahan beban angin yang cukup kuat': 'wind-shield 1.png',
+  'menahan beban angin kuat': 'wind-shield 1.png',
+  'menahan beban angin': 'wind-shield 1.png',
   'sesuai untuk bentang lebar': 'warehouse 1.png',
   'mudah dipasang': 'setting 1.png',
   'ringan & mudah dipasang': 'fabric 1.png',
@@ -140,7 +142,8 @@ const EXACT_TITLE_MAP: Record<string, string> = {
   'more practical and faster installation': 'practice 1.png',
   'low maintenance': 'technical-support 1.png',
   'no painting required': 'paint 1.png',
-  'rust resistant': 'shield (6) 1.png'
+  'rust resistant': 'shield (6) 1.png',
+  'high wind load resistance': 'wind-shield 1.png'
 }
 
 // Old /assets/icons/ paths mapping
@@ -162,7 +165,7 @@ const LUCIDE_ICON_MAP: Record<string, string> = {
   shieldcheck: 'benefit 1 [Vectorized].png',
   droplets: 'rain (1) 1.png',
   lock: 'nut-bolt 1 [Vectorized].png',
-  wind: 'shield (6) 1.png',
+  wind: 'wind-shield 1.png',
   coins: 'money 1.png',
   zap: 'energy-saving 1.png',
   layers: 'overlay (1) 1.png',
@@ -219,20 +222,25 @@ export function resolveFeatureIconFilename(
   const rawIcon = (iconOrName || '').trim()
   const ic = rawIcon.toLowerCase()
 
-  // 1. Direct path already pointing to /assets/img/icon/
-  if (rawIcon.includes('/assets/img/icon/')) {
-    const filename = rawIcon.split('/assets/img/icon/').pop()
-    if (filename) return filename
-  }
-
-  // 2. Map old icon paths
-  if (OLD_ICON_PATHS_MAP[rawIcon]) {
-    return OLD_ICON_PATHS_MAP[rawIcon]
-  }
-
-  // 3. Exact title match from reference guides
+  // 1. Exact title match from reference guides
   if (EXACT_TITLE_MAP[t]) {
     return EXACT_TITLE_MAP[t]
+  }
+
+  // 2. Direct path already pointing to /assets/img/icon/
+  if (rawIcon.includes('/assets/img/icon/')) {
+    const filename = rawIcon.split('/assets/img/icon/').pop()
+    if (filename) {
+      if (filename === 'shield (6) 1.png' && (t.includes('angin') || t.includes('wind'))) {
+        return 'wind-shield 1.png'
+      }
+      return filename
+    }
+  }
+
+  // 3. Map old icon paths
+  if (OLD_ICON_PATHS_MAP[rawIcon]) {
+    return OLD_ICON_PATHS_MAP[rawIcon]
   }
 
   // 4. Keyword and concept matching based on the 4 reference sheets
@@ -274,7 +282,7 @@ export function resolveFeatureIconFilename(
   }
   if (t.includes('bentang lebar')) return 'warehouse 1.png'
   if (t.includes('tali air')) return 'stack 1.png'
-  if (t.includes('beban angin') || t.includes('terpaan angin') || hasWord('angin', t)) return 'shield (6) 1.png'
+  if (t.includes('beban angin') || t.includes('terpaan angin') || hasWord('angin', t)) return 'wind-shield 1.png'
   if (t.includes('tersembunyi') || t.includes('concealed')) return 'no-vision 1.png'
   if (t.includes('tumpangan') || t.includes('overlapping')) return 'Union-1.png'
   if (

@@ -133,7 +133,7 @@ export const useGelombangBulatProduct = () => {
       title: 'Menahan beban angin yang cukup kuat',
       description:
         'Teruji aman terhadap beban hisap angin badai dan kondisi cuaca ekstrem.',
-      icon: '/assets/img/icon/shield (6) 1.png'
+      icon: '/assets/img/icon/wind-shield 1.png'
     }
   ]
 
