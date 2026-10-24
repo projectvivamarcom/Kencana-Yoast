@@ -2,12 +2,10 @@
 import { computed } from 'vue'
 import { ArrowDown, CheckCircle2, ChevronRight } from 'lucide-vue-next'
 import { useI18n } from '~/composables/useI18n'
-import { useHeroScroll } from '~/composables/useHeroScroll'
 import type { PintuMetric } from '~/composables/usePintuProduct'
 
 const { locale } = useI18n()
 const isEn = computed(() => locale.value === 'en')
-useHeroScroll('#pintu-content')
 
 defineProps<{
   metrics: PintuMetric[]
@@ -24,7 +22,7 @@ const scrollTo = (id: string) => {
 </script>
 
 <template>
-  <header class="relative w-full overflow-hidden bg-slate-950 text-white min-h-[70dvh] md:h-[100dvh] md:min-h-[580px] pt-20 sm:pt-24 lg:pt-24 pb-8 sm:pb-10 border-b border-slate-800 flex flex-col justify-between">
+  <header class="relative w-full overflow-hidden bg-slate-950 text-white h-[480px] xs:h-[520px] sm:h-[580px] md:h-screen md:min-h-[580px] pt-20 sm:pt-24 lg:pt-24 pb-8 sm:pb-10 border-b border-slate-800 flex flex-col justify-between">
     <!-- Subtle architectural grid background & ambient lighting -->
     <div class="absolute inset-0 opacity-10 bg-[linear-gradient(to_right,#ffffff15_1px,transparent_1px),linear-gradient(to_bottom,#ffffff15_1px,transparent_1px)] bg-[size:4rem_4rem] pointer-events-none"></div>
     <div class="absolute -top-40 -right-40 w-96 h-96 bg-red-600/15 rounded-full blur-3xl pointer-events-none"></div>

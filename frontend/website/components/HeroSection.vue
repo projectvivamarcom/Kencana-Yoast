@@ -2,7 +2,6 @@
 import { ref, onMounted, onUnmounted, computed } from 'vue'
 import { ChevronLeft, ChevronRight } from 'lucide-vue-next'
 import { useI18n } from '~/composables/useI18n'
-import { useHeroScroll } from '~/composables/useHeroScroll'
 
 const { t, locale } = useI18n()
 const currentSlide = ref(0)
@@ -51,7 +50,6 @@ const setSlide = (idx: number) => {
   currentSlide.value = idx
 }
 
-useHeroScroll('#about-section')
 
 onMounted(() => {
   timer = setInterval(nextSlide, 5000)
@@ -63,7 +61,7 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <section class="relative w-full h-[70svh] min-h-[440px] sm:h-[75svh] sm:min-h-[500px] md:h-screen md:min-h-[580px] overflow-hidden bg-slate-950 group select-none animate-hero-down">
+  <section class="relative w-full h-[520px] xs:h-[560px] sm:h-[620px] md:h-screen md:min-h-[580px] overflow-hidden bg-slate-950 group select-none">
     <!-- Slides Container -->
     <div 
       v-for="(slide, idx) in slides" 
@@ -75,7 +73,7 @@ onUnmounted(() => {
       <img
         :src="slide.image"
         :alt="slide.title"
-        class="absolute inset-0 w-full h-full object-cover object-center pointer-events-none select-none"
+        class="absolute inset-0 w-full h-full object-cover object-center pointer-events-none select-none transform-gpu will-change-transform"
         :loading="idx === 0 ? 'eager' : 'lazy'"
         :fetchpriority="idx === 0 ? 'high' : 'auto'"
         :decoding="idx === 0 ? 'sync' : 'async'"

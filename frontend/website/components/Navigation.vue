@@ -288,7 +288,7 @@ const searchResults = computed(() => {
 
       <!-- 2. Scrolled Solid White Surface with Unified Bottom Border & Shadow (Fades in when scrolled) -->
       <div 
-        class="absolute inset-0 pointer-events-none transition-opacity duration-300 ease-in-out bg-white/95 backdrop-blur-md border-b border-slate-100 shadow-xs"
+        class="absolute inset-0 pointer-events-none transition-opacity duration-300 ease-in-out bg-white/95 max-md:backdrop-blur-none md:backdrop-blur-md border-b border-slate-100 shadow-xs"
         :class="!isTransparent ? 'opacity-100' : 'opacity-0'"
         aria-hidden="true"
       />

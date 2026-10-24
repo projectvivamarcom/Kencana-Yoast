@@ -246,7 +246,7 @@ const testimonial = computed(() => {
     <section
       id="roll-on-site"
       ref="rollOnSiteSectionRef"
-      class="relative w-full min-h-[460px] sm:min-h-[520px] lg:h-screen lg:h-[100dvh] overflow-hidden bg-slate-950 text-white select-none flex items-end"
+      class="relative w-full min-h-[460px] sm:min-h-[520px] lg:h-screen overflow-hidden bg-slate-950 text-white select-none flex items-end"
     >
       <!-- Background Local Video -->
       <div class="absolute inset-0 overflow-hidden pointer-events-none z-0">

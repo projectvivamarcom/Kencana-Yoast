@@ -21,17 +21,24 @@ const navItems = computed(() => {
 
 const activeSection = ref('spesifikasi')
 
+let isScrollTicking = false
 const updateActiveSection = () => {
-  const scrollPos = window.scrollY + 220
-  const items = navItems.value
-  for (let i = items.length - 1; i >= 0; i--) {
-    const el = document.getElementById(items[i].id)
-    if (el) {
-      if (scrollPos >= el.offsetTop) {
-        activeSection.value = items[i].id
-        break
+  if (!isScrollTicking) {
+    isScrollTicking = true
+    window.requestAnimationFrame(() => {
+      const scrollPos = window.scrollY + 220
+      const items = navItems.value
+      for (let i = items.length - 1; i >= 0; i--) {
+        const el = document.getElementById(items[i].id)
+        if (el) {
+          if (scrollPos >= el.offsetTop) {
+            activeSection.value = items[i].id
+            break
+          }
+        }
       }
-    }
+      isScrollTicking = false
+    })
   }
 }
 
@@ -46,7 +53,7 @@ onUnmounted(() => {
 
 <template>
   <div 
-    class="sticky z-30 w-full bg-white/95 backdrop-blur-md border-y border-slate-200 shadow-2xs transition-all duration-300"
+    class="sticky z-30 w-full bg-white/95 max-md:backdrop-blur-none md:backdrop-blur-md border-y border-slate-200 shadow-2xs transition-[box-shadow,background-color] duration-200"
     :class="isNavbarVisible ? 'top-16 sm:top-20' : 'top-0 shadow-sm'"
   >
     <div class="max-w-[1300px] mx-auto px-4 sm:px-6 lg:px-8">

@@ -141,14 +141,19 @@
     margin-top: 0;
   }
 
-  html, body {
+  html {
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
     @apply bg-white text-slate-800 antialiased;
     font-family: 'Figtree', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
     font-optical-sizing: auto;
-    overflow-x: clip;
     width: 100%;
-    max-width: 100vw;
-    -webkit-tap-highlight-color: transparent;
+    min-height: 100%;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-y: auto;
   }
 
   /* Smooth scroll khusus untuk lompatan anchor / target tanpa mengganggu kelancaran mouse wheel */
@@ -618,8 +623,9 @@
 }
 
 @media (max-width: 768px) {
-  .animate-hero-down {
-    animation: heroFadeOnly 0.6s ease-out both;
+  .animate-hero-down,
+  .animate-hero-content-down {
+    animation: none !important;
   }
 }
 
@@ -757,7 +763,14 @@
 }
 
 /* Responsive adjustment: di mobile kurangi jarak gerak agar lebih compact & ringan */
+model-viewer {
+  touch-action: pan-y !important;
+}
+
 @media (max-width: 640px) {
+  [data-reveal].js-reveal-ready {
+    will-change: auto !important;
+  }
   [data-reveal].js-reveal-ready,
   [data-reveal="fade-up"].js-reveal-ready,
   [data-reveal=""].js-reveal-ready,

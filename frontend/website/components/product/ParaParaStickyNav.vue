@@ -24,19 +24,26 @@ const scrollToSection = (id: string) => {
   }
 }
 
-// Scroll spy to update active tab based on scroll position
+// Scroll spy to update active tab based on scroll position (throttled with rAF)
+let isScrollTicking = false
 const onScroll = () => {
-  const scrollPosition = window.pageYOffset + 200
-  for (let i = props.sections.length - 1; i >= 0; i--) {
-    const section = props.sections[i]
-    const el = document.getElementById(section.id)
-    if (el) {
-      const top = el.getBoundingClientRect().top + window.pageYOffset
-      if (top <= scrollPosition) {
-        emit('update:activeSection', section.id)
-        break
+  if (!isScrollTicking) {
+    isScrollTicking = true
+    window.requestAnimationFrame(() => {
+      const scrollPosition = window.pageYOffset + 200
+      for (let i = props.sections.length - 1; i >= 0; i--) {
+        const section = props.sections[i]
+        const el = document.getElementById(section.id)
+        if (el) {
+          const top = el.getBoundingClientRect().top + window.pageYOffset
+          if (top <= scrollPosition) {
+            emit('update:activeSection', section.id)
+            break
+          }
+        }
       }
-    }
+      isScrollTicking = false
+    })
   }
 }
 
@@ -51,7 +58,7 @@ onUnmounted(() => {
 
 <template>
   <nav
-    class="sticky z-40 w-full py-2 sm:py-2.5 bg-white/95 backdrop-blur-md transition-all duration-300"
+    class="sticky z-40 w-full py-2 sm:py-2.5 bg-white/95 max-md:backdrop-blur-none md:backdrop-blur-md transition-[box-shadow,background-color] duration-200"
     :class="isNavbarVisible ? 'top-16 sm:top-[72px] lg:top-20' : 'top-0 shadow-sm'"
     aria-label="Navigasi Sub Produk Para-Para"
   >

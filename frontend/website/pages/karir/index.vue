@@ -452,7 +452,7 @@ const { heroFanRef: heroFan, isPlaying } = useHeroFan()
   <div class="min-h-dvh overflow-x-clip bg-white font-sans text-slate-800 antialiased selection:bg-red-500 selection:text-white">
 <!-- 1. HERO BANNER SECTION -->
 <section
-  class="relative w-full h-[70svh] min-h-[440px] md:h-screen md:min-h-[580px] bg-white overflow-hidden group/hero"
+  class="relative w-full h-[480px] xs:h-[520px] sm:h-[580px] md:h-screen md:min-h-[580px] bg-white overflow-hidden group/hero"
   :class="{ 'is-playing': isPlaying }"
 >
 

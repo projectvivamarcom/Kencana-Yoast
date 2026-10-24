@@ -189,7 +189,7 @@ const scrollMobile = (direction: 'left' | 'right') => {
         <div
           ref="mobileScrollContainer"
           @scroll.passive="onMobileScroll"
-          class="flex gap-3.5 sm:gap-4 overflow-x-auto scrollbar-none scroll-smooth pb-2 pt-1 -mx-4 px-4 sm:-mx-6 sm:px-6 snap-x snap-mandatory"
+          class="flex gap-3.5 sm:gap-4 overflow-x-auto scrollbar-none scroll-smooth pb-2 pt-1 -mx-4 px-4 sm:-mx-6 sm:px-6 snap-x snap-proximity overscroll-x-contain"
           style="scrollbar-width: none; -ms-overflow-style: none;"
         >
           <div

@@ -214,7 +214,7 @@ const scrollMobile = (direction: 'left' | 'right') => {
         <div
           ref="mobileScrollContainer"
           @scroll.passive="onMobileScroll"
-          class="flex gap-3.5 sm:gap-4 overflow-x-auto scrollbar-none scroll-smooth pb-2 pt-1 -mx-5 px-5 sm:-mx-8 sm:px-8 snap-x snap-mandatory"
+          class="flex gap-3.5 sm:gap-4 overflow-x-auto scrollbar-none pb-2 pt-1 -mx-5 px-5 sm:-mx-8 sm:px-8 snap-x snap-proximity overscroll-x-contain"
           style="scrollbar-width: none; -ms-overflow-style: none;"
         >
           <NuxtLink

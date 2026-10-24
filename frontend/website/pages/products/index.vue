@@ -194,7 +194,7 @@ useHead({
   <!-- Standard Products Catalog -->
   <div v-else class="space-y-12 pb-24 font-sans">
     <!-- Header Banner -->
-    <section class="relative w-full h-[70dvh] min-h-[440px] sm:h-[75dvh] sm:min-h-[500px] md:h-[100dvh] md:min-h-[580px] bg-slate-950 text-white flex items-center justify-center overflow-hidden animate-hero-down">
+    <section class="relative w-full h-[480px] xs:h-[520px] sm:h-[580px] md:h-screen md:min-h-[580px] bg-slate-950 text-white flex items-center justify-center overflow-hidden">
       <!-- Background Image -->
       <img 
         src="/assets/img/header-photo1-1.webp" 
