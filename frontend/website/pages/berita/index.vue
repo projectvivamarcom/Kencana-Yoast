@@ -507,8 +507,8 @@ const { heroFanRef: heroFan, isPlaying } = useHeroFan()
       </div>
     </div>
 
-    <!-- ========== ARTICLES GRID (flat card style, responsif penuh) ========== -->
-    <section class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 pt-4 sm:pt-6">
+    <!-- ========== ARTICLES GRID & PAGINATION ========== -->
+    <section class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 pt-4 sm:pt-6 pb-16 sm:pb-20 lg:pb-24">
       <div
         v-if="paginatedArticles.length"
         class="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-5 lg:gap-6"
@@ -602,55 +602,55 @@ const { heroFanRef: heroFan, isPlaying } = useHeroFan()
           {{ t('articles.empty', {}, 'Belum ada artikel untuk kategori ini.') }}
         </template>
       </div>
-    </section>
 
-    <!-- ========== PAGINATION ========== -->
-    <section v-if="totalPages > 1" class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-10 pb-10 sm:pb-16">
-      <div class="flex items-center justify-center gap-x-3 sm:gap-x-4">
-        <!-- Tombol Halaman Sebelumnya -->
-        <button
-          v-if="currentPage > 1"
-          type="button"
-          @click="goToPage(currentPage - 1)"
-          class="text-slate-400 hover:text-slate-700 transition-colors p-1.5 -m-1"
-          :aria-label="isEn ? 'Previous page' : 'Halaman sebelumnya'"
-          :title="isEn ? 'Previous page' : 'Halaman sebelumnya'"
-        >
-          <ArrowLeft class="w-4 h-4 sm:w-5 sm:h-5" />
-        </button>
-
-        <!-- Angka Halaman Ringkas & Titik-titik (...) -->
-        <template v-for="(item, idx) in visiblePages" :key="idx">
-          <span
-            v-if="item === '...'"
-            class="text-slate-400 select-none text-xs sm:text-sm px-1 font-medium"
-          >
-            ...
-          </span>
+      <!-- ========== PAGINATION (Tampil jika > 1 halaman) ========== -->
+      <div v-if="totalPages > 1" class="pt-10 sm:pt-14">
+        <div class="flex items-center justify-center gap-x-3 sm:gap-x-4">
+          <!-- Tombol Halaman Sebelumnya -->
           <button
-            v-else
+            v-if="currentPage > 1"
             type="button"
-            @click="goToPage(Number(item))"
-            class="text-sm sm:text-base leading-none transition-colors px-1.5 py-1"
-            :class="currentPage === item
-              ? 'text-slate-900 font-bold border-b-2 border-slate-900'
-              : 'text-slate-400 hover:text-slate-600 font-medium'"
+            @click="goToPage(currentPage - 1)"
+            class="text-slate-400 hover:text-slate-700 transition-colors p-1.5 -m-1"
+            :aria-label="isEn ? 'Previous page' : 'Halaman sebelumnya'"
+            :title="isEn ? 'Previous page' : 'Halaman sebelumnya'"
           >
-            {{ item }}
+            <ArrowLeft class="w-4 h-4 sm:w-5 sm:h-5" />
           </button>
-        </template>
 
-        <!-- Tombol Halaman Berikutnya -->
-        <button
-          v-if="currentPage < totalPages"
-          type="button"
-          @click="goToPage(currentPage + 1)"
-          class="text-slate-400 hover:text-slate-700 transition-colors p-1.5 -m-1 ml-1"
-          :aria-label="isEn ? 'Next page' : 'Halaman berikutnya'"
-          :title="isEn ? 'Next page' : 'Halaman berikutnya'"
-        >
-          <ArrowRight class="w-4 h-4 sm:w-5 sm:h-5" />
-        </button>
+          <!-- Angka Halaman Ringkas & Titik-titik (...) -->
+          <template v-for="(item, idx) in visiblePages" :key="idx">
+            <span
+              v-if="item === '...'"
+              class="text-slate-400 select-none text-xs sm:text-sm px-1 font-medium"
+            >
+              ...
+            </span>
+            <button
+              v-else
+              type="button"
+              @click="goToPage(Number(item))"
+              class="text-sm sm:text-base leading-none transition-colors px-1.5 py-1"
+              :class="currentPage === item
+                ? 'text-slate-900 font-bold border-b-2 border-slate-900'
+                : 'text-slate-400 hover:text-slate-600 font-medium'"
+            >
+              {{ item }}
+            </button>
+          </template>
+
+          <!-- Tombol Halaman Berikutnya -->
+          <button
+            v-if="currentPage < totalPages"
+            type="button"
+            @click="goToPage(currentPage + 1)"
+            class="text-slate-400 hover:text-slate-700 transition-colors p-1.5 -m-1 ml-1"
+            :aria-label="isEn ? 'Next page' : 'Halaman berikutnya'"
+            :title="isEn ? 'Next page' : 'Halaman berikutnya'"
+          >
+            <ArrowRight class="w-4 h-4 sm:w-5 sm:h-5" />
+          </button>
+        </div>
       </div>
     </section>
   <!-- ========== PRE-FOOTER BANNER: MEMBANGUN NEGERI BERSAMA KENCANA ========== -->
