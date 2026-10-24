@@ -224,8 +224,8 @@ export const useGentengKlasikProduct = () => {
   const productData = {
     title: 'Genteng Klasik',
     category: 'Roofing & Walling',
-    parentCategory: 'Produk',
-    parentCategoryUrl: '/produk',
+    parentCategory: 'Roofing & Walling',
+    parentCategoryUrl: '/sub-produk-roofing-wailling-genteng',
     subCategory: 'Genteng',
     subCategoryUrl: '/sub-produk-roofing-wailling-genteng',
     heroBgImage: '/assets/roofing-walling/genteng/hero/hero-klasik.webp',

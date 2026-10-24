@@ -38,7 +38,7 @@ export const useEndStopProduct = () => {
   const productData = {
     title: 'End Stop',
     category: 'End Stop',
-    parentCategory: 'Produk',
+    parentCategory: 'Struktural',
     parentCategoryUrl: '/produk-struktural-2',
     subCategory: 'Struktural Decking',
     subCategoryUrl: '/products?cat=struktural-decking',

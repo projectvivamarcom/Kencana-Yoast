@@ -151,7 +151,7 @@ export const useAtapLengkungProduct = () => {
   const productData = {
     title: 'Atap Lengkung',
     category: 'Roofing & Walling',
-    parentCategory: 'Produk',
+    parentCategory: 'Roofing & Walling',
     parentCategoryUrl: '/produk-roofing-wailling-2',
     subCategory: 'Atap',
     subCategoryUrl: '/produk-roofing-wailling-atap',

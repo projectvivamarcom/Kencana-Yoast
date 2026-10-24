@@ -40,7 +40,7 @@ export const useURunnerProduct = () => {
   const productData = {
     title: 'U Runner',
     category: 'U Runner',
-    parentCategory: 'Produk',
+    parentCategory: 'Struktural',
     parentCategoryUrl: '/produk-struktural-2',
     subCategory: 'Rangka Partisi',
     subCategoryUrl: '/produk-sub-struktural-rangka-partisi',

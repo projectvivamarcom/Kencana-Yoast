@@ -38,7 +38,7 @@ export const useWireMeshProduct = () => {
   const productData = {
     title: 'Wire Mesh',
     category: 'Wire Mesh',
-    parentCategory: 'Produk',
+    parentCategory: 'Struktural',
     parentCategoryUrl: '/produk-struktural-2',
     subCategory: 'Struktural Decking',
     subCategoryUrl: '/products?cat=struktural-decking',

@@ -66,7 +66,7 @@ useHead({
         : (productData.introDescription || '')
       )
     },
-    { property: 'og:image', content: '/assets/struktural/hero-kanal-c-konstruksi.webp' },
+    { property: 'og:image', content: '/assets/img/herokanalc.jpeg' },
     { property: 'og:type', content: 'product' },
     { property: 'og:site_name', content: 'Kencana Ahlinya Baja Ringan' }
   ],

@@ -47,7 +47,7 @@ export const useFuringProduct = () => {
   const productData = {
     title: 'Furing System',
     category: 'Furing System',
-    parentCategory: 'Produk',
+    parentCategory: 'Struktural',
     parentCategoryUrl: '/produk-struktural-2',
     subCategory: 'Rangka Plafon',
     subCategoryUrl: '/produk-sub-struktural-rangka-plafon',

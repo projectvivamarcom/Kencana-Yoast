@@ -66,10 +66,10 @@ export const usePipaGalvanisProduct = () => {
   const productData = computed(() => ({
     title: isEn.value ? 'Galvanized Hollow Pipe' : 'Pipa Hollow Galvanis',
     category: isEn.value ? 'Galvanized Pipe' : 'Pipa Galvanis',
-    parentCategory: isEn.value ? 'Products' : 'Produk',
+    parentCategory: isEn.value ? 'Structural' : 'Struktural',
     parentCategoryUrl: '/produk-struktural-2',
-    subCategory: isEn.value ? 'Structural' : 'Struktural',
-    subCategoryUrl: '/products?cat=pipa-galvanis',
+    subCategory: '',
+    subCategoryUrl: '',
     heroBgImage: '/assets/img/pipa/pipagalv.jpg',
     productImage: '/assets/img/pipa/pipagalv.jpg',
     horizontalProductImage: '/assets/img/pipa/pipaG.png',

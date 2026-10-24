@@ -40,7 +40,7 @@ export const useMetalStudProduct = () => {
   const productData = {
     title: 'Metal Stud',
     category: 'Metal Stud',
-    parentCategory: 'Produk',
+    parentCategory: 'Struktural',
     parentCategoryUrl: '/produk-struktural-2',
     subCategory: 'Rangka Partisi',
     subCategoryUrl: '/produk-sub-struktural-rangka-partisi',

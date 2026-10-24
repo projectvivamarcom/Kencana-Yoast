@@ -39,7 +39,7 @@ export const useWallAngleProduct = () => {
   const productData = {
     title: 'Wall Angle',
     category: 'Wall Angle',
-    parentCategory: 'Produk',
+    parentCategory: 'Struktural',
     parentCategoryUrl: '/produk-struktural-2',
     subCategory: 'Rangka Plafon',
     subCategoryUrl: '/produk-sub-struktural-rangka-plafon',

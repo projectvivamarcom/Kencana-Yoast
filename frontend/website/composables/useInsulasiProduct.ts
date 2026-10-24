@@ -28,8 +28,8 @@ export const useInsulasiProduct = () => {
     category: isEn.value ? 'SUPPORTING' : 'PENDUKUNG',
     parentCategory: isEn.value ? 'Supporting' : 'Pendukung',
     parentCategoryUrl: '/produk-pendukung',
-    subCategory: 'Bubble Insulation',
-    subCategoryUrl: '/detail-produk-pendukung-bubble-insulation',
+    subCategory: '',
+    subCategoryUrl: '',
 
     // Section 1: Hero Banner
     heroTitle: 'Bubble Insulation',

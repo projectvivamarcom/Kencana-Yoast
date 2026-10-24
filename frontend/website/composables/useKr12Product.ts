@@ -191,8 +191,8 @@ export const useKr12Product = () => {
   const productData = {
     title: 'KR12 930',
     category: 'Roofing & Walling',
-    parentCategory: 'Produk',
-    parentCategoryUrl: '/produk',
+    parentCategory: 'Roofing & Walling',
+    parentCategoryUrl: '/produk-roofing-wailling-atap',
     subCategory: 'Atap',
     subCategoryUrl: '/produk-roofing-wailling-atap',
     heroBgImage: '/assets/roofing-walling/atap/hero/hero-kr12.png',

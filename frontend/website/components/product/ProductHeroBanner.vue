@@ -55,6 +55,7 @@ const formatCategoryText = (text?: string) => {
     'Baut': 'Fasteners',
     'Insulasi': 'Insulation',
     'Talang': 'Gutters',
+    'Talang Sistem': 'Talang System',
     'Baja Berat': 'Heavy Steel',
     'Rangka Atap': 'Roof Truss',
     'Rangka Plafon': 'Ceiling Framing',
@@ -63,6 +64,61 @@ const formatCategoryText = (text?: string) => {
   }
   return dict[text] || translateProductText(text, 'en') || text
 }
+
+interface BreadcrumbItem {
+  label: string
+  to?: string
+}
+
+const breadcrumbItems = computed<BreadcrumbItem[]>(() => {
+  const items: BreadcrumbItem[] = []
+  const normalize = (val?: string) => (val || '').trim().toLowerCase()
+
+  // 1. Root: Produk / Products
+  const rootLabel = t('breadcrumb.products') || (locale.value === 'en' ? 'Products' : 'Produk')
+  items.push({
+    label: rootLabel,
+    to: '/produk'
+  })
+
+  // 2. Parent Category (skip if identical to root "Produk" or empty)
+  const parentLabel = formatCategoryText(props.parentCategory)
+  if (
+    parentLabel &&
+    normalize(parentLabel) !== normalize(rootLabel) &&
+    normalize(parentLabel) !== 'produk' &&
+    normalize(parentLabel) !== 'products'
+  ) {
+    items.push({
+      label: parentLabel,
+      to: props.parentCategoryUrl || '/produk-dekoratif'
+    })
+  }
+
+  // 3. Sub Category (skip if matches root, parentCategory, or title)
+  const subLabel = formatCategoryText(props.subCategory)
+  const currentTitle = translateProductText(props.title, locale.value)
+  if (
+    subLabel &&
+    normalize(subLabel) !== normalize(rootLabel) &&
+    normalize(subLabel) !== normalize(parentLabel) &&
+    normalize(subLabel) !== normalize(currentTitle)
+  ) {
+    items.push({
+      label: subLabel,
+      to: props.subCategoryUrl || undefined
+    })
+  }
+
+  // 4. Current page title (skip if matches previous breadcrumb item)
+  if (currentTitle && (!items.length || normalize(currentTitle) !== normalize(items[items.length - 1].label))) {
+    items.push({
+      label: currentTitle
+    })
+  }
+
+  return items
+})
 </script>
 
 <template>
@@ -87,23 +143,23 @@ const formatCategoryText = (text?: string) => {
           aria-label="Breadcrumb"
           class="inline-flex flex-wrap items-center px-3.5 py-1.5 sm:px-5 sm:py-2 rounded-full border border-white/80 bg-white/20 backdrop-blur-md text-white text-[10px] xs:text-[11px] sm:text-xs md:text-sm font-medium shadow-sm transition-all hover:bg-white/25 max-w-full"
         >
-          <NuxtLink to="/produk" class="hover:text-white/80 transition-colors">
-            {{ t('breadcrumb.products') }}
-          </NuxtLink>
-          <span class="mx-1.5 sm:mx-2 text-white/60">/</span>
-          <NuxtLink :to="parentCategoryUrl || '/produk-dekoratif'" class="hover:text-white/80 transition-colors">
-            {{ formatCategoryText(parentCategory) }}
-          </NuxtLink>
-          <template v-if="subCategory">
-            <span class="mx-1.5 sm:mx-2 text-white/60">/</span>
-            <NuxtLink :to="subCategoryUrl || '#'" class="hover:text-white/80 transition-colors">
-              {{ formatCategoryText(subCategory) }}
+          <template v-for="(item, idx) in breadcrumbItems" :key="idx">
+            <span v-if="idx > 0" class="mx-1.5 sm:mx-2 text-white/60">/</span>
+            <NuxtLink
+              v-if="item.to && idx < breadcrumbItems.length - 1"
+              :to="item.to"
+              class="hover:text-white/80 transition-colors"
+            >
+              {{ item.label }}
             </NuxtLink>
+            <span
+              v-else
+              :class="idx === breadcrumbItems.length - 1 ? 'text-white font-bold truncate' : 'text-white/90'"
+              :aria-current="idx === breadcrumbItems.length - 1 ? 'page' : undefined"
+            >
+              {{ item.label }}
+            </span>
           </template>
-          <span class="mx-1.5 sm:mx-2 text-white/60">/</span>
-          <span class="text-white font-bold truncate" aria-current="page">
-            {{ translateProductText(title, locale) }}
-          </span>
         </nav>
       </div>
 

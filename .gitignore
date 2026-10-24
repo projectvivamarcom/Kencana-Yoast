@@ -49,3 +49,6 @@ frontend/admin/public/assets
 deploy_key*
 
 laravel-production.env
+
+# Raw catalog masters (exceeds GitHub 100MB limit)
+frontend/website/assets/katalog/

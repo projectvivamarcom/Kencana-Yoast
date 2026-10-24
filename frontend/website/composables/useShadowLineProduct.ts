@@ -38,7 +38,7 @@ export const useShadowLineProduct = () => {
   const productData = {
     title: 'Shadow Line',
     category: 'Shadow Line',
-    parentCategory: 'Produk',
+    parentCategory: 'Struktural',
     parentCategoryUrl: '/produk-struktural-2',
     subCategory: 'Rangka Plafon',
     subCategoryUrl: '/produk-sub-struktural-rangka-plafon',

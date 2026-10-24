@@ -1,4 +1,4 @@
-Fproduk-sub-page-dekoratif-ceilling<script setup lang="ts">
+<script setup lang="ts">
 import { ref, computed } from 'vue'
 import { useI18n } from '~/composables/useI18n'
 import { useTalangProduct } from '~/composables/useTalangProduct'

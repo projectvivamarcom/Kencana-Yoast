@@ -63,6 +63,7 @@ const fileInput = ref<HTMLInputElement | null>(null)
 const selectedImage = ref<string | null>(null)
 const showImageUpload = ref(false)
 const showResetConfirm = ref(false)
+const showResetToast = ref(false)
 const showQuestionsModal = ref(false)
 
 // AI Connection Status
@@ -84,15 +85,16 @@ const messages = ref<ChatMessage[]>([])
 // Default Suggestion Chips per language
 const defaultChips = computed(() => {
   return isEn.value
-    ? ['View product catalog', 'How much does it cost?', 'Installation guide']
-    : ['Tampilkan katalog', 'Berapa harganya?', 'Cara pemasangan']
+    ? ['Contact Telemarketing WA 💬', 'How much does it cost? 💰', 'View product catalog 📖', 'Roof recommendation 🏠']
+    : ['Hubungi Telemarketing WA 💬', 'Berapa harganya? 💰', 'Tampilkan katalog 📖', 'Rekomendasi atap adem 🏠']
 })
 
 // Quick Suggestion Chips (Dynamic based on context & language)
 const suggestionChips = ref<string[]>([
-  'Tampilkan katalog',
-  'Berapa harganya?',
-  'Cara pemasangan'
+  'Hubungi Telemarketing WA 💬',
+  'Berapa harganya? 💰',
+  'Tampilkan katalog 📖',
+  'Rekomendasi atap adem 🏠'
 ])
 
 // Popular Questions (Tampilan ringkas di Welcome Screen)
@@ -100,14 +102,14 @@ const popularQuestions = computed(() => {
   if (isEn.value) {
     return [
       'What are the advantages of KENCANA lightweight steel?',
-      'How much does lightweight steel cost?',
+      'Which roof is cool & quiet during rain?',
       'How to calculate lightweight steel requirements?'
     ]
   }
   return [
-    'Apa keunggulan baja ringan KENCANA?',
-    'Berapa harga baja ringan?',
-    'Bagaimana cara menghitung kebutuhan baja ringan?'
+    'Apa saja keunggulan baja ringan KENCANA? ✨',
+    'Rekomendasi atap yang adem & tidak berisik saat hujan? 🏠',
+    'Bagaimana cara hitung kebutuhan atap dengan kalkulator? 🧮'
   ]
 })
 
@@ -200,10 +202,10 @@ const quickActions = computed(() => {
         action: () => sendQuickQuery('Show the latest KENCANA product catalog information.')
       },
       {
-        title: 'Customer Service',
-        desc: 'Our team is ready to assist',
+        title: 'Customer Service / Telemarketing',
+        desc: 'Consult pricing via WhatsApp',
         icon: Headphones,
-        action: () => sendQuickQuery('How to contact official KENCANA Customer Service?')
+        action: () => redirectToWhatsApp()
       }
     ]
   }
@@ -227,10 +229,10 @@ const quickActions = computed(() => {
       action: () => sendQuickQuery('Tampilkan informasi katalog produk terbaru KENCANA.')
     },
     {
-      title: 'Hubungi Customer Service',
-      desc: 'Tim kami siap membantu',
+      title: 'Telemarketing / WhatsApp',
+      desc: 'Tanya harga & konsultasi proyek',
       icon: Headphones,
-      action: () => sendQuickQuery('Bagaimana cara menghubungi tim Customer Service resmi KENCANA?')
+      action: () => redirectToWhatsApp()
     }
   ]
 })
@@ -252,14 +254,13 @@ const CHAT_TIME_KEY = 'mican_chat_last_active_v1'
 // Durasi kedaluwarsa otomatis: 24 Jam (86.400.000 ms)
 const ONE_DAY_MS = 24 * 60 * 60 * 1000
 
-// Bersihkan data chat di localStorage
+// Bersihkan data riwayat chat di localStorage (tetap jaga posisi/open state chatbot)
 const clearChatStorage = () => {
   if (typeof window === 'undefined') return
   try {
     localStorage.removeItem(CHAT_STORAGE_KEY)
     localStorage.removeItem(CHAT_VIEW_KEY)
     localStorage.removeItem(CHAT_TIME_KEY)
-    localStorage.removeItem(CHAT_OPEN_KEY)
   } catch (err) {
     console.warn('Gagal membersihkan storage chat:', err)
   }
@@ -338,9 +339,9 @@ const loadChatState = () => {
 // Teks Pesan Awal (Bilingual)
 const getInitialGreetingText = (loc: Locale = locale.value) => {
   if (loc === 'en') {
-    return 'Hello! I am MiCan, the official virtual assistant of KENCANA Indonesia (PT Kencana Maju Bersama) 👋\n\nHow can I help you with product specifications, project needs, or lightweight steel information today?'
+    return 'Hello! 👋 I am **MiCan**, the official virtual assistant of KENCANA Indonesia (PT Kencana Maju Bersama).\n\nPlanning a building or roofing project? Feel free to ask me anything! I am ready to help you with product catalogs, roof recommendations, material calculations, and branch locations across Indonesia. How may I assist you today? 😊'
   }
-  return 'Halo! Saya MiCan, asisten virtual resmi KENCANA Indonesia (PT Kencana Maju Bersama) 👋\n\nAda spesifikasi produk, kebutuhan proyek, atau informasi yang bisa saya bantu hari ini?'
+  return 'Halo Kak! 👋 Kenalan yuk, saya **MiCan** (Mitra Kencana), asisten virtual resmi KENCANA Indonesia.\n\nLagi ada rencana bangun rumah, proyek atap, atau renovasi bangunan? Tanya MiCan aja Kak, santai aja! MiCan siap bantu spill info produk baja ringan SNI, rekomendasi atap yang adem, hitung estimasi material, sampai cek toko atau cabang terdekat. Mau tanya apa nih hari ini? 😊'
 }
 
 // Inisialisasi Pesan Awal jika riwayat kosong
@@ -510,14 +511,36 @@ const resetToWelcome = () => {
   saveChatState()
 }
 
-// Konfirmasi Mulai Obrolan Baru (Reset & Bersihkan Riwayat Chat)
-const confirmResetChat = () => {
+// Reset Percakapan Chatbot MiCan Benar-Benar Mulai dari Nol
+const resetChatToZero = () => {
   showResetConfirm.value = false
-  clearChatStorage()
+  // 1. Kosongkan riwayat pesan secara instan
   messages.value = []
+  // 2. Bersihkan penyimpanan riwayat di localStorage
+  clearChatStorage()
+  // 3. Masukkan kembali pesan sambutan awal yang bersih
   initInitialGreeting()
-  viewMode.value = 'welcome'
+  // 4. Bersihkan input teks dan gambar
+  inputMessage.value = ''
+  selectedImage.value = null
+  if (fileInput.value) fileInput.value.value = ''
+  // 5. Kembalikan suggestion chips ke pilihan default
+  suggestionChips.value = defaultChips.value
+  // 6. Tetap di viewMode 'chat' agar pengguna langsung melihat tampilan chat bersih dari nol
+  viewMode.value = 'chat'
+  // 7. Simpan state bersih ke storage
+  saveChatState()
+  // 8. Tampilkan toast konfirmasi visual bahwa percakapan baru telah dimulai dari nol
+  showResetToast.value = true
+  setTimeout(() => {
+    showResetToast.value = false
+  }, 2200)
   scrollToTop()
+}
+
+// Alias untuk kompatibilitas
+const confirmResetChat = () => {
+  resetChatToZero()
 }
 
 // Buka dialog pemilihan file gambar
@@ -659,8 +682,102 @@ const downloadConversation = (format: 'txt' | 'md' = 'txt') => {
   }, 2500)
 }
 
+// WhatsApp Number Telemarketing / Halo KENCANA
+const KENCANA_WA_NUMBER = '6281131158000'
+
+// Helper membersihkan teks markdown & html untuk WhatsApp
+const sanitizeTextForWhatsApp = (text: string): string => {
+  if (!text) return ''
+  return text
+    // Hapus format markdown link [Label](url) -> Label
+    .replace(/\[([^\]]+)\]\([^\)]+\)/g, '$1')
+    // Hapus format bold / italic markdown (**bold** -> bold)
+    .replace(/\*\*([^*]+)\*\*/g, '$1')
+    .replace(/\*([^*]+)\*/g, '$1')
+    // Hapus format backtick
+    .replace(/`([^`]+)`/g, '$1')
+    // Hapus tag HTML jika ada
+    .replace(/<\/?[^>]+(>|$)/g, '')
+    // Rapikan spasi berlebih & baris kosong
+    .replace(/\r\n/g, '\n')
+    .replace(/\n{3,}/g, '\n\n')
+    .replace(/[ \t]+/g, ' ')
+    .trim()
+}
+
+// Bangun pesan WhatsApp terstruktur yang memuat riwayat tanya jawab chatbot
+const buildWhatsAppHistoryMessage = (): string => {
+  // Ambil pesan aktual selain pesan sambutan pembuka bot
+  const userInteractions = messages.value.filter(m => m.id !== 'msg-welcome-1')
+
+  if (isEn.value) {
+    let msg = `Halo Tim Telemarketing KENCANA, saya ingin konsultasi produk & penawaran harga dari Website Resmi Kencana.\n\n`
+    if (userInteractions.length > 0) {
+      msg += `📋 *RIWAYAT KONSULTASI SAYA DI CHATBOT MICAN:*\n`
+      const recent = userInteractions.slice(-6)
+      recent.forEach((item) => {
+        const cleanContent = sanitizeTextForWhatsApp(item.content)
+        if (item.role === 'user') {
+          const imgNote = item.image ? ' [📷 Lampiran Foto]' : ''
+          msg += `👤 *User*: ${cleanContent}${imgNote}\n`
+        } else {
+          const shortBot = cleanContent.length > 120 ? `${cleanContent.slice(0, 120)}...` : cleanContent
+          msg += `🤖 *MiCan*: ${shortBot}\n`
+        }
+      })
+      msg += `\n`
+    }
+    msg += `Mohon dibantu informasi penawaran harga resmi, ketersediaan stok, dan diskon proyek ya. Terima kasih! 🙏`
+    return msg
+  }
+
+  // Bahasa Indonesia
+  let msg = `Halo Tim Telemarketing KENCANA, saya ingin konsultasi produk & penawaran harga resmi dari Website Kencana.\n\n`
+  if (userInteractions.length > 0) {
+    msg += `📋 *RIWAYAT KONSULTASI SAYA DI CHATBOT MICAN:*\n`
+    const recent = userInteractions.slice(-6)
+    recent.forEach((item) => {
+      const cleanContent = sanitizeTextForWhatsApp(item.content)
+      if (item.role === 'user') {
+        const imgNote = item.image ? ' [📷 Lampiran Foto]' : ''
+        msg += `👤 *User*: ${cleanContent}${imgNote}\n`
+      } else {
+        const shortBot = cleanContent.length > 120 ? `${cleanContent.slice(0, 120)}...` : cleanContent
+        msg += `🤖 *MiCan*: ${shortBot}\n`
+      }
+    })
+    msg += `\n`
+  }
+  msg += `Mohon dibantu info penawaran harga resmi, ketersediaan stok, dan diskon proyeknya ya Kak. Terima kasih! 🙏`
+  return msg
+}
+
+// Redirect ke WhatsApp Kencana dengan pesan yang memuat riwayat percakapan
+const redirectToWhatsApp = () => {
+  const text = buildWhatsAppHistoryMessage()
+  const waUrl = `https://wa.me/${KENCANA_WA_NUMBER}?text=${encodeURIComponent(text)}`
+  if (typeof window !== 'undefined') {
+    window.open(waUrl, '_blank', 'noopener,noreferrer')
+  }
+}
+
+// Intersep klik pada link atau button WhatsApp di dalam chat area
+const handleChatClick = (e: MouseEvent) => {
+  const target = (e.target as HTMLElement).closest('.mican-wa-action-btn, [data-action="telemarketing-whatsapp"], a[href*="wa.me"], a[href*="whatsapp"]')
+  if (target) {
+    e.preventDefault()
+    e.stopPropagation()
+    redirectToWhatsApp()
+  }
+}
+
 // Kirim pesan cepat dari kartu atau pertanyaan populer
 const sendQuickQuery = (text: string) => {
+  const lower = text.toLowerCase()
+  if (lower.includes('telemarketing') || (lower.includes('whatsapp') && lower.includes('hubung'))) {
+    redirectToWhatsApp()
+    return
+  }
   viewMode.value = 'chat'
   initInitialGreeting()
   inputMessage.value = text
@@ -759,9 +876,10 @@ const createActionButtonHtml = (url: string, customLabel?: string): string => {
   let iconSvg = `<svg class="w-3.5 h-3.5 inline-block shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>`
 
   if (cleanUrl.includes('wa.me') || cleanUrl.includes('whatsapp')) {
-    if (!customLabel) label = isEn.value ? 'Contact Halo KENCANA via WhatsApp' : 'Hubungi Halo KENCANA via WhatsApp'
+    if (!customLabel) label = isEn.value ? 'Contact Telemarketing on WhatsApp' : 'Hubungi Telemarketing via WhatsApp'
     bgClass = 'bg-emerald-600 hover:bg-emerald-700 text-white'
     iconSvg = `<svg class="w-3.5 h-3.5 inline-block shrink-0 fill-current" viewBox="0 0 24 24"><path d="M12.031 2c-5.514 0-9.999 4.486-9.999 10 0 1.763.459 3.481 1.332 4.996l-1.364 4.986 5.105-1.338c1.458.796 3.102 1.215 4.767 1.215 5.515 0 10-4.486 10-10s-4.485-10-9.999-10zm5.828 14.218c-.244.688-1.428 1.314-1.975 1.371-.502.052-1.156.082-3.351-.828-2.802-1.162-4.593-4.01-4.735-4.198-.139-.188-1.137-1.514-1.137-2.888 0-1.374.72-2.05.975-2.332.254-.282.553-.353.738-.353.184 0 .367.002.528.01.171.008.401-.065.627.478.236.567.804 1.961.875 2.104.07.142.117.309.023.497-.094.187-.141.304-.283.472-.141.169-.297.377-.424.506-.142.143-.29.298-.125.58.165.283.735 1.214 1.577 1.965 1.084.966 1.998 1.266 2.28 1.408.283.141.448.118.614-.071.165-.188.707-.824.895-1.106.188-.283.376-.235.635-.141.259.094 1.646.776 1.928.918.283.141.471.212.542.33.07.118.07.683-.174 1.371z"/></svg>`
+    return `<a href="javascript:void(0)" data-action="telemarketing-whatsapp" class="mican-wa-action-btn inline-flex items-center gap-1.5 px-3.5 py-2 my-1.5 rounded-xl font-bold text-xs shadow-sm transition-all no-underline cursor-pointer ${bgClass} hover:shadow-md hover:scale-[1.02] active:scale-[0.98]">${label} ${iconSvg}</a>`
   } else if (cleanUrl.includes('kencanastore.co.id')) {
     if (!customLabel) label = isEn.value ? 'Visit KENCANA Store' : 'Kunjungi KENCANA Store'
     bgClass = 'bg-red-600 hover:bg-red-700 text-white'
@@ -961,7 +1079,7 @@ const copyToClipboard = async (msg: ChatMessage) => {
               {{ isEn ? 'Ask MiCan!' : 'Tanya MiCan!' }}
             </span>
             <span class="text-xs text-slate-500 font-medium leading-tight mt-0.5">
-              {{ isEn ? 'Ready to help you' : 'Siap membantu Anda' }}
+              {{ isEn ? 'Ready to help you 😊' : 'Siap bantu kapan aja 😊' }}
             </span>
           </div>
         </div>
@@ -1148,12 +1266,21 @@ const copyToClipboard = async (msg: ChatMessage) => {
             </Transition>
           </div>
 
-          <!-- Reset / Mulai Obrolan Baru button (if in conversation) -->
+          <!-- Tombol Kembali ke Menu Awal / FAQs -->
           <button
             v-if="viewMode === 'chat'"
-            @click="showResetConfirm = true"
-            :title="isEn ? 'Start New Chat' : 'Mulai Obrolan Baru'"
-            class="p-1.5 hover:text-red-600 hover:bg-slate-100 rounded-lg transition cursor-pointer"
+            @click="resetToWelcome"
+            :title="isEn ? 'Back to Welcome Menu' : 'Kembali ke Menu Awal'"
+            class="p-1.5 hover:text-slate-700 hover:bg-slate-100 rounded-lg transition cursor-pointer"
+          >
+            <ArrowLeft class="w-4 h-4" />
+          </button>
+
+          <!-- Reset / Mulai Obrolan Baru button (Instant Reset dari Nol) -->
+          <button
+            @click="resetChatToZero"
+            :title="isEn ? 'Start New Chat (Reset to 0)' : 'Mulai Obrolan Baru (Reset dari Nol)'"
+            class="p-1.5 hover:text-red-600 hover:bg-red-50 rounded-lg transition cursor-pointer"
           >
             <RotateCcw class="w-4 h-4" />
           </button>
@@ -1206,45 +1333,21 @@ const copyToClipboard = async (msg: ChatMessage) => {
         </div>
       </Transition>
 
-      <!-- Confirm Reset / Mulai Obrolan Baru Dialog Overlay -->
+      <!-- Reset Notification Toast -->
       <Transition
-        enter-active-class="transition duration-150 ease-out"
-        enter-from-class="opacity-0 scale-95"
-        enter-to-class="opacity-100 scale-100"
-        leave-active-class="transition duration-100 ease-in"
-        leave-from-class="opacity-100 scale-100"
-        leave-to-class="opacity-0 scale-95"
+        enter-active-class="transition duration-200 ease-out"
+        enter-from-class="opacity-0 -translate-y-2"
+        enter-to-class="opacity-100 translate-y-0"
+        leave-active-class="transition duration-150 ease-in"
+        leave-from-class="opacity-100 translate-y-0"
+        leave-to-class="opacity-0 -translate-y-2"
       >
         <div
-          v-if="showResetConfirm"
-          class="absolute inset-0 z-50 bg-slate-900/40 backdrop-blur-[2px] flex items-center justify-center p-4"
-          @click.self="showResetConfirm = false"
+          v-if="showResetToast"
+          class="absolute top-16 left-1/2 -translate-x-1/2 z-50 bg-emerald-600/95 backdrop-blur-sm text-white px-3.5 py-1.5 rounded-full text-xs font-semibold shadow-lg flex items-center gap-2 pointer-events-none"
         >
-          <div class="bg-white rounded-2xl p-5 max-w-[280px] w-full shadow-2xl border border-slate-100 text-center animate-scale-up">
-            <div class="w-10 h-10 rounded-full bg-red-50 text-red-600 flex items-center justify-center mx-auto mb-3">
-              <RotateCcw class="w-5 h-5" />
-            </div>
-            <h4 class="font-bold text-slate-800 text-sm mb-1">{{ isEn ? 'Start New Chat?' : 'Mulai Obrolan Baru?' }}</h4>
-            <p class="text-xs text-slate-500 mb-4 leading-relaxed">
-              {{ isEn ? 'The current conversation history will be cleared and you will return to the welcome screen.' : 'Riwayat percakapan saat ini akan dibersihkan dan Anda akan kembali ke menu awal.' }}
-            </p>
-            <div class="flex items-center gap-2">
-              <button
-                type="button"
-                @click="showResetConfirm = false"
-                class="flex-1 py-2 px-3 text-xs font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-xl transition cursor-pointer"
-              >
-                {{ isEn ? 'Cancel' : 'Batal' }}
-              </button>
-              <button
-                type="button"
-                @click="confirmResetChat"
-                class="flex-1 py-2 px-3 text-xs font-semibold text-white bg-red-600 hover:bg-red-700 rounded-xl transition cursor-pointer shadow-sm"
-              >
-                {{ isEn ? 'Start New' : 'Mulai Baru' }}
-              </button>
-            </div>
-          </div>
+          <RotateCcw class="w-3.5 h-3.5 text-emerald-200" />
+          <span>{{ isEn ? 'New chat started from zero ✨' : 'Obrolan baru dimulai dari nol ✨' }}</span>
         </div>
       </Transition>
 
@@ -1322,7 +1425,11 @@ const copyToClipboard = async (msg: ChatMessage) => {
       </Transition>
 
       <!-- BODY CONTENT -->
-      <div ref="chatContainer" class="flex-1 overflow-y-auto bg-slate-50/40 custom-scrollbar p-4 space-y-4">
+      <div
+        ref="chatContainer"
+        @click="handleChatClick"
+        class="flex-1 overflow-y-auto bg-slate-50/40 custom-scrollbar p-4 space-y-4"
+      >
         <!-- ============================================ -->
         <!-- 1. VIEW MODE: WELCOME SCREEN (Mockup 2)      -->
         <!-- ============================================ -->
@@ -1340,8 +1447,8 @@ const copyToClipboard = async (msg: ChatMessage) => {
                 </div>
                 <p class="text-xs text-slate-600 mt-2.5 leading-relaxed">
                   {{ isEn
-                    ? 'Official virtual assistant of KENCANA Indonesia (PT Kencana Maju Bersama) to help you with product specifications, catalog, projects, and SNI lightweight steel.'
-                    : 'Asisten virtual resmi KENCANA Indonesia (PT Kencana Maju Bersama) untuk membantu kebutuhan spesifikasi produk, katalog, proyek, dan baja ringan SNI.'
+                    ? 'Your friendly lightweight steel assistant from KENCANA Indonesia (PT Kencana Maju Bersama). Ready to help with catalogs, roof recommendations, estimates, and project needs!'
+                    : 'Teman setia konsultasi baja ringan resmi KENCANA Indonesia. Siap bantu info katalog, rekomendasi atap adem, estimasi material, dan kebutuhan proyek Kakak!'
                   }}
                 </p>
               </div>
@@ -1549,11 +1656,41 @@ const copyToClipboard = async (msg: ChatMessage) => {
                 <span class="w-1.5 h-1.5 rounded-full bg-red-600 animate-bounce" style="animation-delay: 300ms;"></span>
               </div>
               <span class="text-[11px] text-slate-400">
-                {{ isEn ? 'MiCan is analyzing...' : 'MiCan sedang menganalisa...' }}
+                {{ isEn ? 'MiCan is searching for the best info...' : 'MiCan sedang mencari info terbaik buat Kakak...' }}
               </span>
             </div>
           </div>
         </div>
+      </div>
+
+      <!-- TELEMARKETING WHATSAPP BANNER / BUTTON (Direct ke Telemarketing + Riwayat Chat) -->
+      <div
+        v-if="viewMode === 'chat'"
+        class="px-3.5 py-2 bg-gradient-to-r from-emerald-50 via-teal-50/70 to-emerald-50 border-t border-emerald-200/80 flex items-center justify-between gap-2 shrink-0 select-none shadow-xs"
+      >
+        <div class="flex items-center gap-2 min-w-0">
+          <div class="w-6 h-6 rounded-full bg-emerald-600 text-white flex items-center justify-center shrink-0 shadow-xs">
+            <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
+              <path d="M12.031 2c-5.514 0-9.999 4.486-9.999 10 0 1.763.459 3.481 1.332 4.996l-1.364 4.986 5.105-1.338c1.458.796 3.102 1.215 4.767 1.215 5.515 0 10-4.486 10-10s-4.485-10-9.999-10zm5.828 14.218c-.244.688-1.428 1.314-1.975 1.371-.502.052-1.156.082-3.351-.828-2.802-1.162-4.593-4.01-4.735-4.198-.139-.188-1.137-1.514-1.137-2.888 0-1.374.72-2.05.975-2.332.254-.282.553-.353.738-.353.184 0 .367.002.528.01.171.008.401-.065.627.478.236.567.804 1.961.875 2.104.07.142.117.309.023.497-.094.187-.141.304-.283.472-.141.169-.297.377-.424.506-.142.143-.29.298-.125.58.165.283.735 1.214 1.577 1.965 1.084.966 1.998 1.266 2.28 1.408.283.141.448.118.614-.071.165-.188.707-.824.895-1.106.188-.283.376-.235.635-.141.259.094 1.646.776 1.928.918.283.141.471.212.542.33.07.118.07.683-.174 1.371z"/>
+            </svg>
+          </div>
+          <div class="flex flex-col min-w-0">
+            <span class="text-[11px] font-bold text-emerald-950 truncate leading-tight">
+              {{ isEn ? 'Want official pricing? Chat Telemarketing' : 'Mau info harga resmi? Hubungi Telemarketing' }}
+            </span>
+            <span class="text-[10px] text-emerald-700/90 truncate leading-tight">
+              {{ isEn ? 'Riwayat chat otomatis terlampir di WhatsApp' : 'Riwayat chat otomatis terlampir di WhatsApp' }}
+            </span>
+          </div>
+        </div>
+        <button
+          type="button"
+          @click="redirectToWhatsApp"
+          class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl font-bold text-[11px] text-white bg-emerald-600 hover:bg-emerald-700 active:scale-95 transition-all shadow-xs shrink-0 cursor-pointer"
+        >
+          <span>Chat WA</span>
+          <ChevronRight class="w-3.5 h-3.5" />
+        </button>
       </div>
 
       <!-- SUGGESTION CHIPS (Di Atas Input Bar) -->
@@ -1625,7 +1762,7 @@ const copyToClipboard = async (msg: ChatMessage) => {
           <input
             v-model="inputMessage"
             type="text"
-            :placeholder="showImageUpload ? (isEn ? 'Type your question or upload a photo...' : 'Tulis pertanyaan atau unggah foto...') : (isEn ? 'Type your question...' : 'Tulis pertanyaan Anda...')"
+            :placeholder="showImageUpload ? (isEn ? 'Type your question or upload a photo...' : 'Tulis pertanyaan atau unggah foto...') : (isEn ? 'Ask MiCan anything here...' : 'Tanya apa aja ke MiCan di sini, santai aja... 😊')"
             class="flex-1 bg-transparent text-xs sm:text-sm text-slate-800 placeholder-slate-400 outline-none px-3 py-1 min-w-0"
           />
 

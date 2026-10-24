@@ -35,8 +35,8 @@ export const useTalangProduct = () => {
     category: isEn.value ? 'SUPPORTING' : 'PENDUKUNG',
     parentCategory: isEn.value ? 'Supporting' : 'Pendukung',
     parentCategoryUrl: '/produk-pendukung',
-    subCategory: isEn.value ? 'Talang System' : 'Talang Sistem',
-    subCategoryUrl: '/products?cat=talang',
+    subCategory: '',
+    subCategoryUrl: '',
     tagline: isEn.value
       ? 'Precision Roof Rainwater Drainage System & Seepage-Free'
       : 'Sistem Pembuangan Air Hujan Atap Presisi & Bebas Rembesan',

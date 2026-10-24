@@ -205,8 +205,8 @@ export const useEcotrimProduct = () => {
   const productData = {
     title: 'Ecotrim 1060',
     category: 'Roofing & Walling',
-    parentCategory: 'Produk',
-    parentCategoryUrl: '/produk',
+    parentCategory: 'Roofing & Walling',
+    parentCategoryUrl: '/produk-roofing-wailling-atap',
     subCategory: 'Atap',
     subCategoryUrl: '/produk-roofing-wailling-atap',
     heroBgImage: '/assets/roofing-walling/atap/hero/hero-ecotrim.jpg',

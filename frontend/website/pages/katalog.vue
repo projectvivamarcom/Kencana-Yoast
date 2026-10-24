@@ -197,9 +197,9 @@
         <!-- Download Button -->
         <a 
           :href="pdfUrl" 
-          download="KATALOG KENCANA 2026_compressed.pdf"
+          download="KATALOG KENCANA 2026.pdf"
           class="btn-figma btn-figma-red !py-1.5 !px-3.5 !text-xs !shadow-sm"
-          :title="locale === 'en' ? 'Download Full PDF File (75.2 MB)' : 'Unduh Berkas PDF Lengkap (75.2 MB)'"
+          :title="locale === 'en' ? 'Download Full PDF File (21.2 MB)' : 'Unduh Berkas PDF Lengkap (21.2 MB)'"
           aria-label="Unduh PDF"
         >
           <Download class="w-4 h-4" />
@@ -572,7 +572,7 @@ useHead(() => ({
 }))
 
 // STATE VARIABLES
-const pdfUrl = '/docs/KATALOG KENCANA 2026_compressed.pdf'
+const pdfUrl = '/docs/KATALOG KENCANA 2026.pdf'
 const totalPages = ref(61)
 const currentPage = ref(1)
 const pageInput = ref(1)

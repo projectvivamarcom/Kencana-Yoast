@@ -38,7 +38,7 @@ export const useKf620Product = () => {
   const productData = {
     title: 'KF-620',
     category: 'KF-620',
-    parentCategory: 'Produk',
+    parentCategory: 'Struktural',
     parentCategoryUrl: '/produk-struktural-2',
     subCategory: 'Struktural Decking',
     subCategoryUrl: '/products?cat=struktural-decking',

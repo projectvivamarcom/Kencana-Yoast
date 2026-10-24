@@ -193,7 +193,7 @@ export const useRengProduct = () => {
     parentCategoryUrl: '/produk-struktural-2',
     subCategory: 'Rangka Baja Ringan',
     subCategoryUrl: '/produk-struktural-rangkaatap',
-    heroBgImage: '/assets/struktural/hero-reng-asimetris.webp',
+    heroBgImage: '/assets/img/herokanalc.jpeg',
     introBadge: 'INOVASI SUDUT ASIMETRIS KUNCI PRESISI & SNI 8399:2017',
     introHeading: 'Reng Asimetris KENCANA',
     introDescription:

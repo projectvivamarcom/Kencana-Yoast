@@ -224,8 +224,8 @@ export const useGentengCakraProduct = () => {
   const productData = {
     title: 'Genteng Cakra',
     category: 'Roofing & Walling',
-    parentCategory: 'Produk',
-    parentCategoryUrl: '/produk',
+    parentCategory: 'Roofing & Walling',
+    parentCategoryUrl: '/sub-produk-roofing-wailling-genteng',
     subCategory: 'Genteng',
     subCategoryUrl: '/sub-produk-roofing-wailling-genteng',
     heroBgImage: '/assets/roofing-walling/genteng/hero/hero-cakra.webp',

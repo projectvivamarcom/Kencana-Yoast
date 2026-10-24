@@ -37,10 +37,10 @@ export default defineNuxtConfig({
   runtimeConfig: {
     aiProvider: process.env.AI_PROVIDER || 'gemini', // 'groq' | 'gemini' | 'ollama'
     groqApiKey: process.env.GROQ_API_KEY || '',
-    groqModel: process.env.GROQ_MODEL || 'qwen/qwen3.8-27b',
-    groqVisionModel: process.env.GROQ_VISION_MODEL || 'meta-llama/llama-4-scout-17b-16e-instruct',
+    groqModel: process.env.GROQ_MODEL || 'llama-3.3-70b-versatile',
+    groqVisionModel: process.env.GROQ_VISION_MODEL || 'llama-3.2-11b-vision-preview',
     geminiApiKey: process.env.GEMINI_API_KEY || '',
-    geminiModel: process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite',
+    geminiModel: process.env.GEMINI_MODEL || 'gemini-2.5-flash',
     ollamaBaseUrl: process.env.OLLAMA_BASE_URL || 'http://127.0.0.1:11434',
     ollamaModel: process.env.OLLAMA_MODEL || 'llama3.2',
     ollamaApiKey: process.env.OLLAMA_API_KEY || '',
