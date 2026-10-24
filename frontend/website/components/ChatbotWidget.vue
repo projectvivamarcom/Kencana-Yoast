@@ -705,24 +705,58 @@ const sanitizeTextForWhatsApp = (text: string): string => {
     .trim()
 }
 
+// Helper meringkas dan merapikan teks percakapan untuk pesan WhatsApp
+const summarizeContentForWhatsApp = (text: string, isBot = false): string => {
+  if (!text) return ''
+  let cleaned = sanitizeTextForWhatsApp(text)
+  cleaned = cleaned.replace(/^#{1,6}\s*/gm, '')
+  if (isBot) {
+    const lines = cleaned.split('\n').filter(l => l.trim().length > 0)
+    const points: string[] = []
+    for (const l of lines) {
+      const match = l.match(/^(\d+[\.\)]|[-*•])\s*(.*)$/)
+      if (match) {
+        const pt = match[2].split(/[-–:]/)[0].trim()
+        if (pt && !points.includes(pt)) points.push(pt)
+      }
+    }
+    if (points.length > 0) {
+      return points.slice(0, 4).join(', ')
+    }
+    if (cleaned.length > 160) {
+      const cut = cleaned.slice(0, 160)
+      const lastSpace = cut.lastIndexOf(' ')
+      return (lastSpace > 100 ? cut.slice(0, lastSpace) : cut) + '...'
+    }
+    return cleaned
+  } else {
+    if (cleaned.length > 200) {
+      const cut = cleaned.slice(0, 200)
+      const lastSpace = cut.lastIndexOf(' ')
+      return (lastSpace > 120 ? cut.slice(0, lastSpace) : cut) + '...'
+    }
+    return cleaned
+  }
+}
+
 // Bangun pesan WhatsApp terstruktur yang memuat riwayat tanya jawab chatbot
 const buildWhatsAppHistoryMessage = (): string => {
   // Ambil pesan aktual selain pesan sambutan pembuka bot
   const userInteractions = messages.value.filter(m => m.id !== 'msg-welcome-1')
 
   if (isEn.value) {
-    let msg = `Halo Tim Telemarketing KENCANA, saya ingin konsultasi produk & penawaran harga dari Website Resmi Kencana.\n\n`
+    let msg = `Halo Tim Halo KENCANA, saya ingin konsultasi produk & penawaran harga resmi dari Website Kencana.\n\n`
     if (userInteractions.length > 0) {
       msg += `📋 *RIWAYAT KONSULTASI SAYA DI CHATBOT MICAN:*\n`
-      const recent = userInteractions.slice(-6)
+      const recent = userInteractions.slice(-10)
       recent.forEach((item) => {
-        const cleanContent = sanitizeTextForWhatsApp(item.content)
-        if (item.role === 'user') {
+        const isBot = item.role === 'assistant'
+        const summary = summarizeContentForWhatsApp(item.content, isBot)
+        if (!isBot) {
           const imgNote = item.image ? ' [📷 Lampiran Foto]' : ''
-          msg += `👤 *User*: ${cleanContent}${imgNote}\n`
+          msg += `👤 *User*: ${summary}${imgNote}\n`
         } else {
-          const shortBot = cleanContent.length > 120 ? `${cleanContent.slice(0, 120)}...` : cleanContent
-          msg += `🤖 *MiCan*: ${shortBot}\n`
+          msg += `🤖 *MiCan*: ${summary}\n`
         }
       })
       msg += `\n`
@@ -732,30 +766,35 @@ const buildWhatsAppHistoryMessage = (): string => {
   }
 
   // Bahasa Indonesia
-  let msg = `Halo Tim Telemarketing KENCANA, saya ingin konsultasi produk & penawaran harga resmi dari Website Kencana.\n\n`
+  let msg = `Halo Tim Halo KENCANA, saya ingin konsultasi produk & penawaran harga resmi dari Website Kencana.\n\n`
   if (userInteractions.length > 0) {
     msg += `📋 *RIWAYAT KONSULTASI SAYA DI CHATBOT MICAN:*\n`
-    const recent = userInteractions.slice(-6)
+    const recent = userInteractions.slice(-10)
     recent.forEach((item) => {
-      const cleanContent = sanitizeTextForWhatsApp(item.content)
-      if (item.role === 'user') {
+      const isBot = item.role === 'assistant'
+      const summary = summarizeContentForWhatsApp(item.content, isBot)
+      if (!isBot) {
         const imgNote = item.image ? ' [📷 Lampiran Foto]' : ''
-        msg += `👤 *User*: ${cleanContent}${imgNote}\n`
+        msg += `👤 *User*: ${summary}${imgNote}\n`
       } else {
-        const shortBot = cleanContent.length > 120 ? `${cleanContent.slice(0, 120)}...` : cleanContent
-        msg += `🤖 *MiCan*: ${shortBot}\n`
+        msg += `🤖 *MiCan*: ${summary}\n`
       }
     })
     msg += `\n`
   }
-  msg += `Mohon dibantu info penawaran harga resmi, ketersediaan stok, dan diskon proyeknya ya Kak. Terima kasih! 🙏`
+  msg += `Mohon dibantu info penawaran harga resmi, ketersediaan stok, dan diskon proyeknya ya. Terima kasih! 🙏`
   return msg
+}
+
+// Helper mendapatkan tautan WhatsApp dengan riwayat terenkode
+const getWhatsAppUrl = (): string => {
+  const text = buildWhatsAppHistoryMessage()
+  return `https://wa.me/${KENCANA_WA_NUMBER}?text=${encodeURIComponent(text)}`
 }
 
 // Redirect ke WhatsApp Kencana dengan pesan yang memuat riwayat percakapan
 const redirectToWhatsApp = () => {
-  const text = buildWhatsAppHistoryMessage()
-  const waUrl = `https://wa.me/${KENCANA_WA_NUMBER}?text=${encodeURIComponent(text)}`
+  const waUrl = getWhatsAppUrl()
   if (typeof window !== 'undefined') {
     window.open(waUrl, '_blank', 'noopener,noreferrer')
   }
@@ -763,18 +802,23 @@ const redirectToWhatsApp = () => {
 
 // Intersep klik pada link atau button WhatsApp di dalam chat area
 const handleChatClick = (e: MouseEvent) => {
-  const target = (e.target as HTMLElement).closest('.mican-wa-action-btn, [data-action="telemarketing-whatsapp"], a[href*="wa.me"], a[href*="whatsapp"]')
+  const target = (e.target as HTMLElement).closest('.mican-wa-action-btn, [data-action="telemarketing-whatsapp"], a[href*="wa.me"], a[href*="whatsapp"]') as HTMLAnchorElement | null
   if (target) {
-    e.preventDefault()
-    e.stopPropagation()
-    redirectToWhatsApp()
+    const freshUrl = getWhatsAppUrl()
+    target.setAttribute('href', freshUrl)
   }
 }
 
 // Kirim pesan cepat dari kartu atau pertanyaan populer
 const sendQuickQuery = (text: string) => {
   const lower = text.toLowerCase()
-  if (lower.includes('telemarketing') || (lower.includes('whatsapp') && lower.includes('hubung'))) {
+  if (
+    lower.includes('telemarketing') ||
+    lower.includes('whatsapp') ||
+    /\bwa\b/i.test(lower) ||
+    lower.includes('chat wa') ||
+    (lower.includes('konsultasi') && (lower.includes('wa') || lower.includes('sales') || lower.includes('teknis')))
+  ) {
     redirectToWhatsApp()
     return
   }
@@ -879,7 +923,8 @@ const createActionButtonHtml = (url: string, customLabel?: string): string => {
     if (!customLabel) label = isEn.value ? 'Contact Telemarketing on WhatsApp' : 'Hubungi Telemarketing via WhatsApp'
     bgClass = 'bg-emerald-600 hover:bg-emerald-700 text-white'
     iconSvg = `<svg class="w-3.5 h-3.5 inline-block shrink-0 fill-current" viewBox="0 0 24 24"><path d="M12.031 2c-5.514 0-9.999 4.486-9.999 10 0 1.763.459 3.481 1.332 4.996l-1.364 4.986 5.105-1.338c1.458.796 3.102 1.215 4.767 1.215 5.515 0 10-4.486 10-10s-4.485-10-9.999-10zm5.828 14.218c-.244.688-1.428 1.314-1.975 1.371-.502.052-1.156.082-3.351-.828-2.802-1.162-4.593-4.01-4.735-4.198-.139-.188-1.137-1.514-1.137-2.888 0-1.374.72-2.05.975-2.332.254-.282.553-.353.738-.353.184 0 .367.002.528.01.171.008.401-.065.627.478.236.567.804 1.961.875 2.104.07.142.117.309.023.497-.094.187-.141.304-.283.472-.141.169-.297.377-.424.506-.142.143-.29.298-.125.58.165.283.735 1.214 1.577 1.965 1.084.966 1.998 1.266 2.28 1.408.283.141.448.118.614-.071.165-.188.707-.824.895-1.106.188-.283.376-.235.635-.141.259.094 1.646.776 1.928.918.283.141.471.212.542.33.07.118.07.683-.174 1.371z"/></svg>`
-    return `<a href="javascript:void(0)" data-action="telemarketing-whatsapp" class="mican-wa-action-btn inline-flex items-center gap-1.5 px-3.5 py-2 my-1.5 rounded-xl font-bold text-xs shadow-sm transition-all no-underline cursor-pointer ${bgClass} hover:shadow-md hover:scale-[1.02] active:scale-[0.98]">${label} ${iconSvg}</a>`
+    const dynamicWaUrl = getWhatsAppUrl()
+    return `<a href="${dynamicWaUrl}" target="_blank" rel="noopener noreferrer" data-action="telemarketing-whatsapp" class="mican-wa-action-btn inline-flex items-center gap-1.5 px-3.5 py-2 my-1.5 rounded-xl font-bold text-xs shadow-sm transition-all no-underline cursor-pointer ${bgClass} hover:shadow-md hover:scale-[1.02] active:scale-[0.98]">${label} ${iconSvg}</a>`
   } else if (cleanUrl.includes('kencanastore.co.id')) {
     if (!customLabel) label = isEn.value ? 'Visit KENCANA Store' : 'Kunjungi KENCANA Store'
     bgClass = 'bg-red-600 hover:bg-red-700 text-white'
@@ -926,7 +971,9 @@ const parseBotResponse = (content: string) => {
 
   for (const line of lines) {
     const trimmed = line.trim()
-    const match = trimmed.match(/^(\d+)[\.\)]\s*(.*)$/)
+    // Bersihkan simbol heading ### / ## / # di depan agar matching nomor tidak gagal
+    const cleanLine = trimmed.replace(/^#{1,6}\s*/, '')
+    const match = cleanLine.match(/^(\d+)[\.\)]\s*(.*)$/)
 
     if (match) {
       foundNumbered = true
@@ -957,8 +1004,8 @@ const parseBotResponse = (content: string) => {
 
       numberedItems.push({
         number: num,
-        title: title.replace(/^\*\*|\*\*$/g, '').trim(),
-        description: description.trim()
+        title: title.replace(/^#{1,6}\s*/, '').replace(/^\*\*|\*\*$/g, '').trim(),
+        description: description.replace(/^#{1,6}\s*/, '').trim()
       })
     } else if (foundNumbered && trimmed) {
       outroLines.push(trimmed)
@@ -996,6 +1043,18 @@ const formatMarkdown = (text: string) => {
 
   // Clean stray quote bugs like ''** or ''
   result = result.replace(/''\*\*/g, '**').replace(/\*\*''/g, '**')
+
+  // ── Strip heading hashtags (###, ##, #) pada point jawaban / judul ──
+  result = result.replace(/^#{1,6}\s*(\d+[\.\)]\s*.*)$/gm, '$1')
+  result = result.replace(/^#{1,6}\s*(.+)$/gm, (_match, p1) => {
+    const t = p1.trim()
+    if (t.startsWith('**') && t.endsWith('**')) return t
+    return `**${t}**`
+  })
+
+  // ── Strip kalimat halusinasi yang mengaitkan kalkulator dengan estimasi harga ──
+  const priceCalcRegex = /(?:Atau,?\s*)?(?:jika\s+.*?)?(?:ingin\s+)?(?:cek|hitung|melihat|simulasi(?:kan)?)\s+estimasi\s+harga[^\n]*\n*(?:👉\s*)?(?:\*\*)?\[(?:Buka\s+)?Kalkulator[^\]]*\]\(\/kalkulator[^\)]*\)(?:\*\*)?/gi
+  result = result.replace(priceCalcRegex, '')
 
   // Convert markdown links [Text](URL) into Action Buttons (supports https://, http://, or relative paths like /katalog)
   result = result.replace(/\[([^\]]+)\]\(((?:https?:\/\/|\/)[^\s\)]+)\)/g, (_match, title, url) => {
@@ -1763,7 +1822,7 @@ const copyToClipboard = async (msg: ChatMessage) => {
             v-model="inputMessage"
             type="text"
             :placeholder="showImageUpload ? (isEn ? 'Type your question or upload a photo...' : 'Tulis pertanyaan atau unggah foto...') : (isEn ? 'Ask MiCan anything here...' : 'Tanya apa aja ke MiCan di sini, santai aja... 😊')"
-            class="flex-1 bg-transparent text-xs sm:text-sm text-slate-800 placeholder-slate-400 outline-none px-3 py-1 min-w-0"
+            class="flex-1 bg-transparent text-base sm:text-sm text-slate-800 placeholder-slate-400 outline-none px-3 py-1 min-w-0"
           />
 
           <!-- Send Button (Red Rounded Button with Paper Plane) -->

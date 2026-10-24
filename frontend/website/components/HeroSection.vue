@@ -63,7 +63,7 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <section class="relative w-full h-[70dvh] min-h-[440px] sm:h-[75dvh] sm:min-h-[500px] md:h-[100dvh] md:min-h-[580px] overflow-hidden bg-slate-950 group select-none animate-hero-down">
+  <section class="relative w-full h-[70svh] min-h-[440px] sm:h-[75svh] sm:min-h-[500px] md:h-screen md:min-h-[580px] overflow-hidden bg-slate-950 group select-none animate-hero-down">
     <!-- Slides Container -->
     <div 
       v-for="(slide, idx) in slides" 
@@ -75,7 +75,7 @@ onUnmounted(() => {
       <img
         :src="slide.image"
         :alt="slide.title"
-        class="absolute inset-0 w-full h-full object-cover object-center pointer-events-none select-none transition-transform duration-1000 ease-out"
+        class="absolute inset-0 w-full h-full object-cover object-center pointer-events-none select-none"
         :loading="idx === 0 ? 'eager' : 'lazy'"
         :fetchpriority="idx === 0 ? 'high' : 'auto'"
         :decoding="idx === 0 ? 'sync' : 'async'"

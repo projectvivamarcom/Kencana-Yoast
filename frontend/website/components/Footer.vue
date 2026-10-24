@@ -90,7 +90,7 @@ const subscribe = async () => {
                 required
                 :disabled="isLoading"
                 :placeholder="t('footer.newsletter_placeholder')" 
-                class="flex-1 px-3 py-1.5 sm:px-4 sm:py-2 rounded-md text-slate-900 bg-white text-xs sm:text-sm focus:outline-none shadow-sm placeholder:text-slate-400 disabled:opacity-75"
+                class="flex-1 px-3 py-1.5 sm:px-4 sm:py-2 rounded-md text-slate-900 bg-white text-base sm:text-sm focus:outline-none shadow-sm placeholder:text-slate-400 disabled:opacity-75"
               />
               <button 
                 type="submit"

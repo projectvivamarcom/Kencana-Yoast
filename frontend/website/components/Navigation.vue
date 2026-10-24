@@ -825,7 +825,7 @@ const searchResults = computed(() => {
             type="text"
             autofocus
             :placeholder="t('nav.search_placeholder')"
-            class="flex-1 text-slate-900 text-sm sm:text-base focus:outline-none"
+            class="flex-1 text-slate-900 text-base focus:outline-none"
           />
           <button 
             type="button" 

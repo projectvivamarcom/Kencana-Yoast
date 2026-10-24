@@ -169,6 +169,13 @@
     max-width: 100%;
     height: auto;
   }
+
+  /* Mencegah auto-zoom Safari di iOS pada form input dengan memastikan ukuran font minimal 16px di mobile */
+  @media screen and (max-width: 640px) {
+    input, textarea, select {
+      font-size: 16px !important;
+    }
+  }
 }
 
 @layer utilities {
@@ -608,6 +615,21 @@
 
 .animate-hero-down {
   animation: heroSlideDown 1s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (max-width: 768px) {
+  .animate-hero-down {
+    animation: heroFadeOnly 0.6s ease-out both;
+  }
+}
+
+@keyframes heroFadeOnly {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
 }
 
 .animate-hero-content-down {

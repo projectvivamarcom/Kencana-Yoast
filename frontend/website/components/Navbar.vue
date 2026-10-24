@@ -21,6 +21,55 @@ const perusahaanSubmenu = [
   { name: 'CABANG Kencana', path: '/distributor-kencana' },
   { name: 'Karir', path: '/karir' },
 ]
+
+// Helper otomatis melampirkan riwayat chat MiCan saat klik Konsultasi Gratis
+const getWhatsAppConsultationUrl = () => {
+  if (typeof window === 'undefined') return 'https://wa.me/6281131158000'
+  try {
+    const raw = localStorage.getItem('mican_chat_history_v1')
+    if (raw) {
+      const messages = JSON.parse(raw)
+      const userInteractions = Array.isArray(messages)
+        ? messages.filter((m: any) => m.id !== 'msg-welcome-1')
+        : []
+      if (userInteractions.length > 0) {
+        let msg = `Halo Tim Halo KENCANA, saya ingin konsultasi produk & penawaran harga resmi dari Website Kencana.\n\n`
+        msg += `📋 *RIWAYAT KONSULTASI SAYA DI CHATBOT MICAN:*\n`
+        const recent = userInteractions.slice(-8)
+        recent.forEach((item: any) => {
+          const isBot = item.role === 'assistant'
+          const cleanContent = (item.content || '')
+            .replace(/\[([^\]]+)\]\([^\)]+\)/g, '$1')
+            .replace(/\*\*([^*]+)\*\*/g, '$1')
+            .replace(/\*([^*]+)\*/g, '$1')
+            .replace(/`([^`]+)`/g, '$1')
+            .replace(/<\/?[^>]+(>|$)/g, '')
+            .replace(/^#{1,6}\s*/gm, '')
+            .trim()
+          if (!isBot) {
+            const shortUser = cleanContent.length > 180 ? `${cleanContent.slice(0, 180)}...` : cleanContent
+            msg += `👤 *User*: ${shortUser}\n`
+          } else {
+            const shortBot = cleanContent.length > 140 ? `${cleanContent.slice(0, 140)}...` : cleanContent
+            msg += `🤖 *MiCan*: ${shortBot}\n`
+          }
+        })
+        msg += `\nMohon dibantu info penawaran harga resmi, ketersediaan stok, dan diskon proyeknya ya. Terima kasih! 🙏`
+        return `https://wa.me/6281131158000?text=${encodeURIComponent(msg)}`
+      }
+    }
+  } catch (e) {
+    console.warn('Gagal membaca riwayat chat:', e)
+  }
+  return `https://wa.me/6281131158000?text=${encodeURIComponent('Halo Tim Halo KENCANA, saya ingin konsultasi produk baja ringan dan penawaran harga resmi dari Website Kencana.')}`
+}
+
+const handleWaClick = (e: MouseEvent) => {
+  const target = (e.currentTarget || e.target) as HTMLAnchorElement | null
+  if (target) {
+    target.href = getWhatsAppConsultationUrl()
+  }
+}
 </script>
 
 <template>
@@ -117,6 +166,7 @@ const perusahaanSubmenu = [
           href="https://wa.me/6281131158000" 
           target="_blank" 
           rel="noopener noreferrer"
+          @click="handleWaClick"
           class="px-4 py-2 text-xs font-semibold text-white bg-blue-700 hover:bg-blue-800 rounded-lg shadow-sm hover:shadow transition-all"
         >
           Konsultasi Gratis
@@ -188,7 +238,7 @@ const perusahaanSubmenu = [
           href="https://wa.me/6281131158000"
           target="_blank"
           rel="noopener noreferrer"
-          @click="isMobileOpen = false"
+          @click="(e) => { handleWaClick(e); isMobileOpen = false; }"
           class="w-full text-center px-4 py-2.5 text-xs font-semibold text-white bg-blue-700 rounded-lg"
         >
           Hubungi Tim Sales

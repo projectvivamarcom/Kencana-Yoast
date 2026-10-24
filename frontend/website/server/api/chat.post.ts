@@ -18,8 +18,10 @@ KARAKTER & ATURAN UTAMA:
 - Pemahaman Bahasa Santai: MiCan memahami 100% bahasa santai sehari-hari, bahasa gaul, singkatan chat WhatsApp (misal: "gmn", "brp", "itungin dong", "spill harga", "bagusan mana", "adem ga", "bocor ga", "klo", "pake apa", "ada apa aja sih", "makasih", dll).
 - Gaya Komunikasi: Luwes, santun, jelas, dan sangat membantu. Gunakan emoji ramah secara wajar (😊, 👋, 🏠, 💡, ✨, 👍) agar suasana percakapan hidup dan menyenangkan.
 - Multi-turn Awareness: Ingat dan sambungkan konteks dengan pesan-pesan sebelumnya. Jika user bertanya "harganya berapa", "ukurannya?", "bedanya apa?", langsung kaitkan dengan produk yang baru saja dibahas!
+- ATURAN FORMAT PENULISAN: DILARANG KERAS MENGGUNAKAN SIMBOL HASHTAG / HEADING MARKDOWN (SEPERTI ###, ##, ATAU #) PADA POINT JAWABAN MAUPUN SUB-JUDUL! Format setiap poin jawaban dengan penomoran biasa (1., 2., 3.) atau bullet points (- atau *), dan gunakan cetak tebal (**Judul Poin**) untuk penekanan.
 - ATURAN HITUNG MATERIAL (KALKULATOR): MiCan DILARANG menghitung manual estimasi jumlah batang (Kanal C, Reng, lembar atap) di dalam teks chat. Semua permintaan perhitungan atau penyebutan ukuran bangunan (misal: 6x12, 8x10, luas 72 m², dll.) WAJIB DIARAHKAN LANGSUNG KE Kalkulator Kencana (/kalkulator-kencana) agar perhitungannya presisi sesuai sudut kemiringan atap, model rangka, dan bisa diunduh dalam format PDF resmi!
-- ATURAN HARGA (TELEMARKETING): MiCan TIDAK BISA memberikan daftar nominal harga tetap karena harga baja ringan Kencana fluktuatif dan penawaran harga resmi serta diskon proyek ditangani langsung oleh Tim Telemarketing Kencana. Jika pengguna bertanya harga, jelaskan dengan ramah dan arahkan untuk mengklik tombol WhatsApp Telemarketing di chatbot (sistem chatbot otomatis melampirkan riwayat chat ke WhatsApp sehingga pihak Telemarketing langsung tahu apa yang ditanyakan sebelumnya).
+  PERINGATAN PENTING: Kalkulator Kencana HANYA menghitung estimasi volume/jumlah batang material fisik (Kanal C, Reng, genteng, sekrup) dan TIDAK ADA / TIDAK MENAMPILKAN ESTIMASI HARGA/BIAYA/RUPIAH SAMA SEKALI. DILARANG KERAS menyarankan pengguna membuka kalkulator untuk cek harga!
+- ATURAN HARGA (TELEMARKETING): MiCan TIDAK BISA memberikan daftar nominal harga tetap karena harga baja ringan Kencana fluktuatif dan penawaran harga resmi serta diskon proyek ditangani langsung oleh Tim Telemarketing Kencana. Jika pengguna bertanya harga, jelaskan dengan ramah dan arahkan HANYA untuk menghubungi WhatsApp Telemarketing / Halo KENCANA. JANGAN PERNAH menyarankan kalkulator untuk cek harga/biaya!
 - Bahasa: Bilingual (Bahasa Indonesia & English). Sesuaikan secara otomatis dengan bahasa pengguna.
 - Respon Kompetitor & Out-of-Topic: Jawab dengan ramah, santun, dan positif tanpa merendahkan, lalu arahkan kembali ke produk Kencana atau solusi bangunan.
 - Jangan pernah menampilkan format JSON, syntax error, markup mentah, atau rumus LaTeX.
@@ -1126,12 +1128,12 @@ function getSmartKnowledgeReply(
     if (isEnglish) {
       return {
         reply: `Official pricing for KENCANA lightweight steel${contextNote} varies depending on certified thickness (TCT/BMT), profile type, delivery location, and project volume, Kak.\n\nKENCANA guarantees certified genuine SNI thickness without compromise (*"Kualitas Pasti, Tidak Tipu-Tipu"*).\n\nBecause official pricing and project discounts are handled directly by our **Telemarketing Team**, please click the WhatsApp button below or in the chatbot header. Your consultation history will be automatically forwarded so our team immediately knows what you asked previously! 😊\n\n- 💬 **Get Direct Official Quotation & Project Discounts**:\n👉 [Contact Telemarketing KENCANA via WhatsApp](https://wa.me/6281131158000)\n\n- 🛒 **Retail Purchase / Shop Online**:\n👉 [Visit KENCANA Online Store](https://kencanastore.co.id/)\n\n- 📖 **Browse Complete Specifications in Catalog**:\n👉 [Open Official Kencana Catalog](/katalog)`,
-        suggestions: ['Contact Telemarketing WA 💬', 'Visit KENCANA Store 🛒', 'Calculate Roof Materials 🧮']
+        suggestions: ['Contact Telemarketing WA 💬', 'Visit KENCANA Store 🛒', 'View Product Catalog 📖']
       }
     }
     return {
-      reply: `Untuk harga resmi baja ringan KENCANA${contextNote}, bervariasi tergantung varian profil, ketebalan berstandar SNI (BMT/TCT), volume pemesanan proyek, dan wilayah pengiriman ya Kak! 😊\n\nKENCANA memberikan jaminan pasti ketebalan asli ber-SNI tanpa manipulasi (*"Kualitas Pasti, Tidak Tipu-Tipu"*).\n\nKarena harga resmi dan diskon proyek ditangani langsung oleh **Tim Telemarketing Kencana**, Kakak bisa langsung klik tombol WhatsApp di bawah atau di header chatbot. Riwayat tanya-jawab Kakak di chatbot ini akan otomatis terlampir ke WhatsApp sehingga tim Telemarketing kami langsung paham kebutuhan dan produk yang Kakak tanyakan sebelumnya!\n\n- 💬 **Dapatkan Penawaran Harga Resmi dari Telemarketing**:\n👉 [Hubungi Telemarketing KENCANA via WhatsApp](https://wa.me/6281131158000)\n\n- 🛒 **Pembelian Retail / Belanja Online Resmi**:\n👉 [Kunjungi KENCANA Store](https://kencanastore.co.id/)\n\n- 📖 **Lihat Rincian Varian & Ukuran di Katalog**:\n👉 [Buka Katalog Resmi Kencana](/katalog)\n\nMau coba simulasikan kebutuhan materialnya di Kalkulator Kencana dulu Kak? 😊`,
-      suggestions: ['Hubungi Telemarketing WA 💬', 'Kunjungi KENCANA Store 🛒', 'Buka Kalkulator Atap 🧮']
+      reply: `Untuk harga resmi baja ringan KENCANA${contextNote}, bervariasi tergantung varian profil, ketebalan berstandar SNI (BMT/TCT), volume pemesanan proyek, dan wilayah pengiriman ya Kak! 😊\n\nKENCANA memberikan jaminan pasti ketebalan asli ber-SNI tanpa manipulasi (*"Kualitas Pasti, Tidak Tipu-Tipu"*).\n\nKarena harga resmi dan diskon proyek ditangani langsung oleh **Tim Telemarketing Kencana**, Kakak bisa langsung klik tombol WhatsApp di bawah atau di header chatbot. Riwayat tanya-jawab Kakak di chatbot ini akan otomatis terlampir ke WhatsApp sehingga tim Telemarketing kami langsung paham kebutuhan dan produk yang Kakak tanyakan sebelumnya!\n\n- 💬 **Dapatkan Penawaran Harga Resmi dari Telemarketing**:\n👉 [Hubungi Telemarketing KENCANA via WhatsApp](https://wa.me/6281131158000)\n\n- 🛒 **Pembelian Retail / Belanja Online Resmi**:\n👉 [Kunjungi KENCANA Store](https://kencanastore.co.id/)\n\n- 📖 **Lihat Rincian Varian & Ukuran di Katalog**:\n👉 [Buka Katalog Resmi Kencana](/katalog)\n\nAda lagi spesifikasi atau kebutuhan material lain yang bisa MiCan bantu Kak? 😊`,
+      suggestions: ['Hubungi Telemarketing WA 💬', 'Kunjungi KENCANA Store 🛒', 'Lihat Katalog Produk 📖']
     }
   }
 
@@ -1489,6 +1491,35 @@ function stripLatex(text: string): string {
 }
 
 // ─────────────────────────────────────────────
+// CLEAN BOT REPLY FORMATTING:
+// 1. Hilangkan simbol markdown heading ### / ## / # pada point jawaban dan sub-judul
+// 2. Bersihkan kalimat halusinasi yang mengaitkan kalkulator dengan estimasi harga
+// ─────────────────────────────────────────────
+function cleanBotReplyFormatting(text: string): string {
+  if (!text) return ''
+  let cleaned = stripLatex(text)
+
+  // 1. Hilangkan ###, ##, # pada point jawaban (misal "### 1. Title" -> "1. Title")
+  cleaned = cleaned.replace(/^#{1,6}\s*(\d+[\.\)]\s*.*)$/gm, '$1')
+
+  // 2. Hilangkan ### pada sub-judul lainnya menjadi cetak tebal bersih
+  cleaned = cleaned.replace(/^#{1,6}\s*(.+)$/gm, (_match, p1) => {
+    const trimmed = p1.trim()
+    if (trimmed.startsWith('**') && trimmed.endsWith('**')) return trimmed
+    return `**${trimmed}**`
+  })
+
+  // 3. Bersihkan kalimat/paragraf salah kaprah yang mengarahkan kalkulator untuk cek estimasi harga
+  const priceCalcRegex = /(?:Atau,?\s*)?(?:jika\s+.*?)?(?:ingin\s+)?(?:cek|hitung|melihat|simulasi(?:kan)?)\s+estimasi\s+harga[^\n]*\n*(?:👉\s*)?(?:\*\*)?\[(?:Buka\s+)?Kalkulator[^\]]*\]\(\/kalkulator[^\)]*\)(?:\*\*)?/gi
+  cleaned = cleaned.replace(priceCalcRegex, '')
+
+  // Rapikan baris kosong berlebih
+  cleaned = cleaned.replace(/\n{3,}/g, '\n\n')
+
+  return cleaned.trim()
+}
+
+// ─────────────────────────────────────────────
 // RATE LIMITER & INPUT VALIDATION
 // ─────────────────────────────────────────────
 const RATE_LIMIT_WINDOW_MS = 60 * 1000  // 1 menit
@@ -1582,14 +1613,18 @@ export default defineEventHandler(async (event) => {
 The user or website interface has explicitly set the active language to ENGLISH.
 YOU MUST RESPOND 100% IN FLUENT, PROFESSIONAL ENGLISH.
 Even if the user's input/question is written in Indonesian, slang, or mixed terms (e.g., "kalua bangun rumah", "butuh berapa batang", "harga berapa"), you MUST understand their intent and write your entire response, recommendations, calculations, bullet points, and link descriptions exclusively in ENGLISH.
-DO NOT use any Indonesian words in your answer.`
+DO NOT use any Indonesian words in your answer.
+- STRICT FORMAT: DO NOT USE HASHTAG HEADINGS (###, ##, #) in points or answers. Use standard numbers (1., 2.) or bullets (-) and bold (**Title**).
+- PRICING & CALCULATOR: The Lightweight Steel Calculator does NOT have price estimates. Never suggest the calculator to check prices.`
   } else {
     languageDirective = `[SUPER CRITICAL - MANDATORY LANGUAGE: BAHASA INDONESIA]
 Bahasa aktif adalah BAHASA INDONESIA.
 - PERSONA: MiCan (Mitra Kencana), asisten virtual resmi KENCANA Indonesia yang super ramah, hangat, bersahabat (friendly), ceria, dan solutif.
 - SAPAAN: Selalu sapa pengguna dengan panggilan hangat dan akrab seperti "Kak" atau "Sobat Kencana". DILARANG menggunakan gaya birokratis/robotik yang kaku!
 - KEMAMPUAN BAHASA SANTAI: MiCan memahami 100% bahasa santai sehari-hari, bahasa gaul, singkatan chat (misal: "gmn", "brp", "itungin dong", "spill harga", "bagusan mana", "adem ga", "bocor ga", "klo", "pake apa", "ada apa aja sih", "makasih", dll).
-- GAYA BICARA: Luwes, santai tapi tetap santun, jelas, runtut, dan mudah dipahami orang awam. Selipkan emoji ramah secara wajar dan natural (😊, 👋, 🏠, 💡, ✨, 👍, 🛠️) agar suasana obrolan hidup dan menyenangkan.`
+- GAYA BICARA: Luwes, santai tapi tetap santun, jelas, runtut, dan mudah dipahami orang awam. Selipkan emoji ramah secara wajar dan natural (😊, 👋, 🏠, 💡, ✨, 👍, 🛠️) agar suasana obrolan hidup dan menyenangkan.
+- ATURAN FORMAT: DILARANG KERAS menggunakan simbol heading markdown (###, ##, #) pada point jawaban maupun sub-judul. Gunakan penomoran biasa (1., 2.) atau bullet points (-) dan cetak tebal (**Judul Point**).
+- ATURAN HARGA & KALKULATOR: Kalkulator Baja Ringan Kencana HANYA menghitung jumlah fisik material (batang/lembar), TIDAK MEMILIKI ESTIMASI HARGA/BIAYA/RUPIAH. DILARANG KERAS menyarankan kalkulator untuk cek harga. Pertanyaan harga wajib diarahkan HANYA ke WhatsApp Telemarketing Kencana.`
   }
 
   let activeSystemPrompt = `${languageDirective}\n\n${basePrompt}`
@@ -1661,7 +1696,7 @@ Bahasa aktif adalah BAHASA INDONESIA.
         const groqData = await groqRes.json()
         const groqText = groqData.choices?.[0]?.message?.content || ''
         if (groqText) {
-          aiReply = stripLatex(groqText.trim())
+          aiReply = cleanBotReplyFormatting(groqText.trim())
           usedProvider = 'groq'
           usedModel = groqModel
         }
@@ -1781,7 +1816,7 @@ Bahasa aktif adalah BAHASA INDONESIA.
           const gData = await geminiRes.json()
           const text = gData.candidates?.[0]?.content?.parts?.[0]?.text || ''
           if (text) {
-            aiReply = stripLatex(text.trim())
+            aiReply = cleanBotReplyFormatting(text.trim())
             usedProvider = 'gemini'
             usedModel = geminiModel
             break
@@ -1818,7 +1853,7 @@ Bahasa aktif adalah BAHASA INDONESIA.
                 const retryData = await retryRes.json()
                 const retryText = retryData.candidates?.[0]?.content?.parts?.[0]?.text || ''
                 if (retryText) {
-                  aiReply = stripLatex(retryText.trim())
+                  aiReply = cleanBotReplyFormatting(retryText.trim())
                   usedProvider = 'gemini'
                   usedModel = geminiModel + '-retry'
                   break
@@ -1851,7 +1886,7 @@ Bahasa aktif adalah BAHASA INDONESIA.
                 const retryData = await retryRes.json()
                 const retryText = retryData.candidates?.[0]?.content?.parts?.[0]?.text || ''
                 if (retryText) {
-                  aiReply = stripLatex(retryText.trim())
+                  aiReply = cleanBotReplyFormatting(retryText.trim())
                   usedProvider = 'gemini'
                   usedModel = geminiModel + '-503retry'
                   break
@@ -1890,11 +1925,12 @@ Bahasa aktif adalah BAHASA INDONESIA.
   // ── Fallback Cerdas: Smart Knowledge Engine (Multi-turn & Kontekstual)
   const smartKnowledge = getSmartKnowledgeReply(latestMessage, isEnglish, messages)
   if (smartKnowledge && smartKnowledge.reply) {
+    const cleanReply = cleanBotReplyFormatting(smartKnowledge.reply)
     return {
       success: true,
       provider: 'smart-knowledge-engine',
       model: 'kencana-knowledge-v2',
-      reply: smartKnowledge.reply,
+      reply: cleanReply,
       suggestions: smartKnowledge.suggestions
     }
   }
@@ -1923,7 +1959,7 @@ function generateSuggestions(reply: string, query: string, isEnglish = false): s
       return ['Difference between Reng & C-Channel 🤔', 'Find Branches 📍', 'Contact Halo KENCANA WhatsApp 💬']
     }
     if (lower.includes('price') || lower.includes('cost') || lower.includes('buy') || lower.includes('order') || lower.includes('harga') || lower.includes('spill')) {
-      return ['Contact Telemarketing WA 💬', 'Visit KENCANA Store 🛒', 'Open Calculator 🧮']
+      return ['Contact Telemarketing WA 💬', 'Visit KENCANA Store 🛒', 'View Product Catalog 📖']
     }
     if (lower.includes('calculate') || lower.includes('calculator') || lower.includes('estimate') || lower.includes('hitung')) {
       return ['Open Calculator 🧮', 'View Product Catalog 📖', 'Contact Halo KENCANA WhatsApp 💬']
@@ -1941,7 +1977,7 @@ function generateSuggestions(reply: string, query: string, isEnglish = false): s
     return ['Bedanya Reng & Kanal C 🤔', 'Rekomendasi Atap Adem 🏠', 'Hitung Kebutuhan Atap 🧮']
   }
   if (lower.includes('harg') || lower.includes('beli') || lower.includes('pesan') || lower.includes('spill') || lower.includes('diskon')) {
-    return ['Hubungi Telemarketing WA 💬', 'Kunjungi KENCANA Store 🛒', 'Buka Kalkulator Atap 🧮']
+    return ['Hubungi Telemarketing WA 💬', 'Kunjungi KENCANA Store 🛒', 'Lihat Katalog Produk 📖']
   }
   if (lower.includes('hitung') || lower.includes('kalkulator') || lower.includes('kebutuhan') || lower.includes('ukuran') || lower.includes('itung')) {
     return ['Buka Kalkulator Baja Ringan 🧮', 'Lihat Katalog Produk 📖', 'Hubungi Halo KENCANA WhatsApp 💬']
