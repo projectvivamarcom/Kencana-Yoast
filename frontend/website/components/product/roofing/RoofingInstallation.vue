@@ -3,6 +3,7 @@ import { computed, toRef } from 'vue'
 import { Play, Volume2 } from 'lucide-vue-next'
 import { useI18n } from '~/composables/useI18n'
 import { useVideoPreview } from '~/composables/useVideoPreview'
+import { translateProductText } from '~/utils/productTranslations'
 
 const { t, locale } = useI18n()
 const isEn = computed(() => locale.value === 'en')
@@ -40,19 +41,42 @@ const thumbnailSrc = computed(
 )
 
 const displayTitle = computed(() => {
-  if (props.title) return props.title
-  if (props.productName) {
-    return isEn.value ? `${props.productName} Installation Guide` : `Petunjuk Pemasangan ${props.productName}`
+  if (props.title) {
+    if (isEn.value) {
+      const translated = translateProductText(props.title, locale.value)
+      if (translated && translated.toLowerCase() !== props.title.toLowerCase()) return translated
+      const lower = props.title.trim().toLowerCase().replace('&amp;', '&')
+      if (
+        lower === 'panduan & petunjuk instalasi' ||
+        lower === 'panduan dan petunjuk instalasi' ||
+        lower === 'panduan instalasi' ||
+        lower === 'petunjuk pemasangan'
+      ) {
+        return t('roofing_shared.installation_guide_title') || 'Installation Guide & Instructions'
+      }
+    }
+    return props.title
   }
-  return t('roofing_shared.installation_guide_title') || (isEn.value ? 'Installation Guide' : 'Panduan & Petunjuk Instalasi')
+  if (props.productName) {
+    const pName = translateProductText(props.productName, locale.value) || props.productName
+    return isEn.value ? `${pName} Installation Guide` : `Petunjuk Pemasangan ${props.productName}`
+  }
+  return t('roofing_shared.installation_guide_title') || (isEn.value ? 'Installation Guide & Instructions' : 'Panduan & Petunjuk Instalasi')
 })
 
 const computedVideoTitle = computed(() => {
-  if (props.videoCaption) return props.videoCaption
-  if (props.productName) {
-    return isEn.value ? `How to Install KENCANA ${props.productName}` : `Petunjuk Pemasangan ${props.productName} KENCANA`
+  if (props.videoCaption) {
+    if (isEn.value) {
+      const translated = translateProductText(props.videoCaption, locale.value)
+      if (translated && translated.toLowerCase() !== props.videoCaption.toLowerCase()) return translated
+    }
+    return props.videoCaption
   }
-  return t('roofing_shared.installation_guide_title') || (isEn.value ? 'KENCANA Installation Guide' : 'Petunjuk Pemasangan KENCANA')
+  if (props.productName) {
+    const pName = translateProductText(props.productName, locale.value) || props.productName
+    return isEn.value ? `How to Install KENCANA ${pName}` : `Petunjuk Pemasangan ${props.productName} KENCANA`
+  }
+  return t('roofing_shared.installation_guide_title') || (isEn.value ? 'Installation Guide & Instructions' : 'Petunjuk Pemasangan KENCANA')
 })
 </script>
 

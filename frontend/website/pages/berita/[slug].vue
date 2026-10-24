@@ -171,14 +171,15 @@ const currentArticle = computed(() => {
   }
 
   // 2. Cari dari database / composable artikel dinamis
-  const found = getArticleBySlug(slug)
+  const found = getArticleBySlug(slug, isEn)
   if (found) {
     if (dynamicArticleDetail.value?.content) {
+      const enContent = isEn ? ((articlesContentEn as Record<string, string>)[slug] || dynamicEnglishContent.value) : null
       return {
         ...found,
-        content: dynamicArticleDetail.value.content,
-        author: dynamicArticleDetail.value.author || found.author,
-        readTime: dynamicArticleDetail.value.read_time || found.readTime
+        content: enContent || (isEn ? found.content : dynamicArticleDetail.value.content),
+        author: isEn ? (found.author || 'Kencana Editorial Team') : (dynamicArticleDetail.value.author || found.author),
+        readTime: isEn ? (found.readTime || '3 min read') : (dynamicArticleDetail.value.read_time || found.readTime)
       }
     }
     return found
@@ -283,7 +284,7 @@ const { data: dynamicEnglishContent } = await useAsyncData(
       return (articlesContentEn as Record<string, string>)[slug]
     }
     try {
-      const res = await $fetch<{ content: string }>(`/api/v1/article-content?slug=${slug}&locale=en`)
+      const res = await $fetch<{ content: string }>(`/api/article-content?slug=${slug}&locale=en`)
       return res?.content || null
     } catch {
       return null
@@ -297,7 +298,7 @@ const formattedContent = computed(() => {
   let raw = ''
   if (locale.value === 'en') {
     const slug = (route.params.slug as string) || ''
-    raw = dynamicEnglishContent.value || (articlesContentEn as Record<string, string>)[slug] || dynamicArticleDetail.value?.content || currentArticle.value?.content || ''
+    raw = (articlesContentEn as Record<string, string>)[slug] || dynamicEnglishContent.value || currentArticle.value?.content || dynamicArticleDetail.value?.content || ''
   } else {
     raw = dynamicArticleDetail.value?.content || currentArticle.value?.content || ''
   }

@@ -137,7 +137,9 @@
   .flex-row > p + p,
   .inline-flex > p + p,
   table p + p,
-  button p + p {
+  button p + p,
+  header p + p,
+  nav p + p {
     margin-top: 0;
   }
 

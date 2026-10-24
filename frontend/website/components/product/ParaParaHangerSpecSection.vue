@@ -363,9 +363,9 @@ const resetCamera = () => {
         </div>
       </div>
 
-      <!-- Keunggulan Section matching Ceiling & Louvre -->
-      <div class="pt-8 sm:pt-12 text-center space-y-6">
-        <div class="space-y-1">
+      <!-- Keunggulan Section matching Image 2 (Fitur & Keunggulan) -->
+      <div class="pt-8 sm:pt-12 space-y-8 sm:space-y-10">
+        <div data-reveal="fade-up" class="text-center space-y-1">
           <span class="text-[10px] sm:text-xs font-bold uppercase tracking-[0.15em] text-[#B3000B]">
             {{ isEn ? 'Structural Advantages' : 'Keunggulan Struktur' }}
           </span>
@@ -374,73 +374,77 @@ const resetCamera = () => {
           </h3>
         </div>
 
-        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto">
-          <div class="bg-[#F8F9FA] rounded-2xl p-4 sm:p-5 border border-slate-200/80 shadow-2xs hover:shadow-xs transition-all flex flex-col items-center justify-center text-center group">
-            <div class="w-10 h-10 flex items-center justify-center mb-2.5 group-hover:scale-110 transition-transform">
+        <div
+          data-reveal-group="fade-up"
+          data-reveal-stagger="70"
+          class="grid grid-cols-2 md:grid-cols-4 gap-y-8 sm:gap-y-12 gap-x-6 sm:gap-x-10 lg:gap-x-12"
+        >
+          <div class="flex flex-col items-start space-y-2 group transition-all duration-200 text-left">
+            <div class="w-12 h-12 flex items-center justify-start text-slate-700">
               <img
                 src="/assets/img/icon/benefit 1 [Vectorized].png"
-                alt="Tidak Mudah Berkarat"
-                class="w-7 h-7 max-w-7 max-h-7 object-contain"
+                :alt="isEn ? 'Rust Resistant' : 'Tidak Mudah Berkarat'"
+                class="w-9 h-9 max-w-9 max-h-9 object-contain group-hover:scale-105 transition-transform duration-200"
                 loading="lazy"
               />
             </div>
-            <span class="text-xs sm:text-sm font-semibold text-slate-900">
+            <h4 class="text-sm sm:text-base font-semibold text-slate-900 leading-snug">
               {{ isEn ? 'Rust Resistant' : 'Tidak Mudah Berkarat' }}
-            </span>
-            <span class="text-[11px] text-slate-500 mt-0.5">
+            </h4>
+            <p class="text-xs text-slate-500 leading-relaxed">
               {{ isEn ? 'SNI ZINIUM Material' : 'Bahan ZINIUM SNI' }}
-            </span>
+            </p>
           </div>
 
-          <div class="bg-[#F8F9FA] rounded-2xl p-4 sm:p-5 border border-slate-200/80 shadow-2xs hover:shadow-xs transition-all flex flex-col items-center justify-center text-center group">
-            <div class="w-10 h-10 flex items-center justify-center mb-2.5 group-hover:scale-110 transition-transform">
+          <div class="flex flex-col items-start space-y-2 group transition-all duration-200 text-left">
+            <div class="w-12 h-12 flex items-center justify-start text-slate-700">
               <img
                 src="/assets/img/icon/bug_690870 1 [Vectorized].png"
-                alt="Anti Rayap"
-                class="w-7 h-7 max-w-7 max-h-7 object-contain"
+                :alt="isEn ? 'Termite Resistant' : 'Anti Rayap'"
+                class="w-9 h-9 max-w-9 max-h-9 object-contain group-hover:scale-105 transition-transform duration-200"
                 loading="lazy"
               />
             </div>
-            <span class="text-xs sm:text-sm font-semibold text-slate-900">
+            <h4 class="text-sm sm:text-base font-semibold text-slate-900 leading-snug">
               {{ isEn ? 'Termite Resistant' : 'Anti Rayap' }}
-            </span>
-            <span class="text-[11px] text-slate-500 mt-0.5">
+            </h4>
+            <p class="text-xs text-slate-500 leading-relaxed">
               {{ isEn ? 'Maintenance Free' : 'Bebas Perawatan' }}
-            </span>
+            </p>
           </div>
 
-          <div class="bg-[#F8F9FA] rounded-2xl p-4 sm:p-5 border border-slate-200/80 shadow-2xs hover:shadow-xs transition-all flex flex-col items-center justify-center text-center group">
-            <div class="w-10 h-10 flex items-center justify-center mb-2.5 group-hover:scale-110 transition-transform">
+          <div class="flex flex-col items-start space-y-2 group transition-all duration-200 text-left">
+            <div class="w-12 h-12 flex items-center justify-start text-slate-700">
               <img
                 src="/assets/img/icon/fabric 1.png"
-                alt="Ringan Namun Kuat"
-                class="w-7 h-7 max-w-7 max-h-7 object-contain"
+                :alt="isEn ? 'Lightweight Yet Strong' : 'Ringan Namun Kuat'"
+                class="w-9 h-9 max-w-9 max-h-9 object-contain group-hover:scale-105 transition-transform duration-200"
                 loading="lazy"
               />
             </div>
-            <span class="text-xs sm:text-sm font-semibold text-slate-900">
+            <h4 class="text-sm sm:text-base font-semibold text-slate-900 leading-snug">
               {{ isEn ? 'Lightweight Yet Strong' : 'Ringan Namun Kuat' }}
-            </span>
-            <span class="text-[11px] text-slate-500 mt-0.5">
+            </h4>
+            <p class="text-xs text-slate-500 leading-relaxed">
               {{ isEn ? 'Precision Lightweight Steel' : 'Presisi Baja Ringan' }}
-            </span>
+            </p>
           </div>
 
-          <div class="bg-[#F8F9FA] rounded-2xl p-4 sm:p-5 border border-slate-200/80 shadow-2xs hover:shadow-xs transition-all flex flex-col items-center justify-center text-center group">
-            <div class="w-10 h-10 flex items-center justify-center mb-2.5 group-hover:scale-110 transition-transform">
+          <div class="flex flex-col items-start space-y-2 group transition-all duration-200 text-left">
+            <div class="w-12 h-12 flex items-center justify-start text-slate-700">
               <img
                 src="/assets/img/icon/setting 1.png"
-                alt="Pemasangan Mudah"
-                class="w-7 h-7 max-w-7 max-h-7 object-contain"
+                :alt="isEn ? 'Easy Installation' : 'Pemasangan Mudah'"
+                class="w-9 h-9 max-w-9 max-h-9 object-contain group-hover:scale-105 transition-transform duration-200"
                 loading="lazy"
               />
             </div>
-            <span class="text-xs sm:text-sm font-semibold text-slate-900">
+            <h4 class="text-sm sm:text-base font-semibold text-slate-900 leading-snug">
               {{ isEn ? 'Easy Installation' : 'Pemasangan Mudah' }}
-            </span>
-            <span class="text-[11px] text-slate-500 mt-0.5">
+            </h4>
+            <p class="text-xs text-slate-500 leading-relaxed">
               {{ isEn ? 'Interlocking System' : 'Sistem Interlocking' }}
-            </span>
+            </p>
           </div>
         </div>
       </div>

@@ -124,7 +124,7 @@ function handleTechnicalDrawingClick() {
         >
           <span class="w-6 h-px bg-white/60"></span>
           <span class="text-[10px] sm:text-xs font-bold uppercase tracking-[0.2em] text-white/90">
-            {{ eyebrow }}
+            {{ translateProductText(eyebrow, locale) }}
           </span>
         </div>
 
@@ -134,7 +134,7 @@ function handleTechnicalDrawingClick() {
           :class="align === 'right' ? 'text-right' : align === 'left' ? 'text-left' : 'text-center'"
         >
           {{ translateProductText(bannerText, locale) || defaultBannerText }}
-          <span v-if="highlightText" class="font-semibold text-white"> {{ highlightText }}</span>
+          <span v-if="highlightText" class="font-semibold text-white"> {{ translateProductText(highlightText, locale) || highlightText }}</span>
         </h2>
       </div>
 
@@ -149,7 +149,7 @@ function handleTechnicalDrawingClick() {
           target="_blank"
           class="btn-figma btn-figma-red focus:outline-none focus:ring-4 focus:ring-red-400/40"
         >
-          <span>{{ ctaText || t('product_page.consult_now') }}</span>
+          <span>{{ ctaText ? translateProductText(ctaText, locale) : t('product_page.consult_now') }}</span>
           <ChevronRight :size="18" class="stroke-[2.5]" />
         </a>
 
@@ -159,9 +159,9 @@ function handleTechnicalDrawingClick() {
           @click="handleTechnicalDrawingClick"
           class="inline-flex items-center justify-center gap-2 px-6 py-2.5 sm:py-3 rounded-full text-xs sm:text-[13px] font-semibold whitespace-nowrap focus:outline-none focus:ring-4 focus:ring-white/40 transition-all duration-200 cursor-pointer shadow-md hover:shadow-lg"
           :class="buttonClass || 'text-slate-700 bg-white hover:bg-slate-100'"
-          :aria-label="buttonLabel || defaultButtonLabel"
+          :aria-label="buttonLabel ? translateProductText(buttonLabel, locale) : defaultButtonLabel"
         >
-          <span>{{ buttonLabel || defaultButtonLabel }}</span>
+          <span>{{ buttonLabel ? translateProductText(buttonLabel, locale) : defaultButtonLabel }}</span>
           <ChevronsRight :size="16" class="text-slate-500 stroke-[2.5]" />
         </button>
       </div>

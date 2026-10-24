@@ -40,28 +40,28 @@ const { locale } = useI18n()
 
 useHead({
   title: computed(() => locale.value === 'en'
-    ? `Product Detail ${productData.title} - Kencana Lightweight Steel Expert`
+    ? `Product Detail ${translateProductText(productData.title, 'en')} - Kencana Lightweight Steel Expert`
     : `Detail Produk ${productData.title} - Kencana Ahlinya Baja Ringan`
   ),
   meta: [
     {
       name: 'description',
       content: computed(() => locale.value === 'en'
-        ? `${productData.title} official product specification, modern aesthetics, and structural advantages by KENCANA Indonesia.`
+        ? `${translateProductText(productData.title, 'en')} official product specification, modern aesthetics, and structural advantages by KENCANA Indonesia.`
         : `${productData.introDescription || (productData.title + ' solusi baja ringan berkualitas berstandar SNI dari KENCANA.')}`
       )
     },
     {
       property: 'og:title',
       content: computed(() => locale.value === 'en'
-        ? `Product Detail ${productData.title} - Kencana Lightweight Steel Expert`
+        ? `Product Detail ${translateProductText(productData.title, 'en')} - Kencana Lightweight Steel Expert`
         : `Detail Produk ${productData.title} - Kencana Ahlinya Baja Ringan`
       )
     },
     {
       property: 'og:description',
       content: computed(() => locale.value === 'en'
-        ? `${productData.title} official product specification and structural advantages by KENCANA Indonesia.`
+        ? `${translateProductText(productData.title, 'en')} official product specification and structural advantages by KENCANA Indonesia.`
         : (productData.introDescription || '')
       )
     },

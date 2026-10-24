@@ -488,13 +488,13 @@ const searchResults = computed(() => {
             >
               <!-- User Info Header -->
               <div class="px-4 py-3 bg-slate-50/80 flex items-center gap-3">
-                <div class="w-9 h-9 rounded-full bg-[#E3000F] text-white font-bold flex items-center justify-center text-sm shadow-sm shrink-0">
+                <div class="w-10 h-10 rounded-full bg-gradient-to-br from-[#E3000F] to-[#B8000C] text-white font-bold flex items-center justify-center text-sm shadow-sm shrink-0 ring-2 ring-white leading-none select-none">
                   {{ userInitial }}
                 </div>
-                <div class="flex-1 min-w-0">
-                  <p class="text-xs font-bold text-slate-900 truncate">{{ user?.name || user?.username }}</p>
-                  <p class="text-[11px] text-slate-500 truncate">{{ user?.email }}</p>
-                  <p v-if="user?.phone" class="text-[10px] text-[#E3000F] font-semibold truncate">{{ user?.phone }}</p>
+                <div class="flex-1 min-w-0 flex flex-col justify-center">
+                  <div class="text-xs sm:text-sm font-bold text-slate-900 truncate leading-tight">{{ user?.name || user?.username }}</div>
+                  <div class="text-[11px] text-slate-500 truncate leading-tight mt-0.5">{{ user?.email }}</div>
+                  <div v-if="user?.phone" class="text-[10px] text-[#E3000F] font-semibold truncate leading-tight mt-0.5">{{ user?.phone }}</div>
                 </div>
               </div>
 
@@ -669,12 +669,13 @@ const searchResults = computed(() => {
       <div class="p-4 rounded-2xl bg-slate-50 border border-slate-100 mb-2">
         <div v-if="isLoggedIn" class="space-y-3">
           <div class="flex items-center gap-3">
-            <div class="w-10 h-10 rounded-full bg-[#E3000F] text-white font-bold flex items-center justify-center text-sm shadow-md shrink-0">
+            <div class="w-10 h-10 rounded-full bg-gradient-to-br from-[#E3000F] to-[#B8000C] text-white font-bold flex items-center justify-center text-sm shadow-md shrink-0 ring-2 ring-white leading-none select-none">
               {{ userInitial }}
             </div>
-            <div class="flex-1 min-w-0">
-              <p class="text-xs font-bold text-slate-900 truncate">{{ user?.name || user?.username }}</p>
-              <p class="text-[11px] text-slate-500 truncate">{{ user?.email }}</p>
+            <div class="flex-1 min-w-0 flex flex-col justify-center">
+              <div class="text-xs sm:text-sm font-bold text-slate-900 truncate leading-tight">{{ user?.name || user?.username }}</div>
+              <div class="text-[11px] text-slate-500 truncate leading-tight mt-0.5">{{ user?.email }}</div>
+              <div v-if="user?.phone" class="text-[10px] text-[#E3000F] font-semibold truncate leading-tight mt-0.5">{{ user?.phone }}</div>
             </div>
           </div>
           <div class="grid grid-cols-2 gap-2 pt-2 border-t border-slate-200 text-xs font-semibold">

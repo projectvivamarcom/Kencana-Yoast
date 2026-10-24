@@ -126,7 +126,7 @@ export const useRoofingAtapProducts = () => {
       },
       {
         id: 'gelombang-bulat',
-        name: 'Gelombang Bulat',
+        name: isEn ? 'Corrugated Round Wave' : 'Gelombang Bulat',
         category: 'bolt',
         categoryLabel: isEn ? 'Screw-Fix / Standard Rib' : 'Baut / Rib Standard',
         image: '/assets/roofing-walling/atap/gelombang-bulat.png',
@@ -238,7 +238,7 @@ export const useRoofingAtapProducts = () => {
       },
       {
         id: 'atap-lengkung',
-        name: 'Atap Lengkung',
+        name: isEn ? 'Curved Roof' : 'Atap Lengkung',
         category: 'curved',
         categoryLabel: isEn ? 'Curved Roof' : 'Atap Lengkung',
         image: '/assets/roofing-walling/atap/atap-lengkung.png',
@@ -254,7 +254,7 @@ export const useRoofingAtapProducts = () => {
       },
       {
         id: 'lengkung-flora',
-        name: 'Lengkung Flora',
+        name: isEn ? 'Flora Curved Roof' : 'Lengkung Flora',
         category: 'curved',
         categoryLabel: isEn ? 'Curved Roof' : 'Atap Lengkung',
         image: '/assets/roofing-walling/atap/lengkung-flora.png',

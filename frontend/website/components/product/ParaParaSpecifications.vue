@@ -485,9 +485,9 @@ onMounted(() => {
             </span>
           </div>
 
-          <!-- Real HTML Typography replacing para-para-spek.png -->
-          <div class="relative w-full min-h-[160px] sm:min-h-[180px] flex items-center justify-center bg-slate-50/70 rounded-xl p-4 sm:p-6 border border-slate-100">
-            <div class="w-full grid grid-cols-2 divide-x divide-slate-300 text-center">
+          <!-- Clean Real HTML Typography (Without inner box) -->
+          <div class="relative w-full py-6 sm:py-8 flex items-center justify-center">
+            <div class="w-full grid grid-cols-2 divide-x divide-slate-200 text-center">
               <div class="px-2 sm:px-4 flex flex-col justify-center">
                 <span class="text-[11px] sm:text-xs font-semibold text-slate-500 uppercase tracking-wider block mb-1.5">
                   {{ isEn ? 'Type' : 'Tipe' }}
@@ -527,9 +527,9 @@ onMounted(() => {
             </span>
           </div>
 
-          <!-- Real HTML Typography replacing hanger-spek.png -->
-          <div class="relative w-full min-h-[160px] sm:min-h-[180px] flex items-center justify-center bg-slate-50/70 rounded-xl p-4 sm:p-6 border border-slate-100">
-            <div class="w-full grid grid-cols-3 divide-x divide-slate-300 text-center">
+          <!-- Clean Real HTML Typography (Without inner box) -->
+          <div class="relative w-full py-6 sm:py-8 flex items-center justify-center">
+            <div class="w-full grid grid-cols-3 divide-x divide-slate-200 text-center">
               <div class="px-1.5 sm:px-3 flex flex-col justify-center">
                 <span class="text-[11px] sm:text-xs font-semibold text-slate-500 uppercase tracking-wider block mb-1.5">
                   {{ isEn ? 'Type' : 'Tipe' }}

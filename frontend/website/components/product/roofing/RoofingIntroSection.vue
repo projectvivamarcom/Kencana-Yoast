@@ -47,7 +47,7 @@ withDefaults(
         <div class="w-full max-w-xl h-[160px] sm:h-[200px] md:h-[230px] lg:h-[250px] flex items-center justify-center">
           <img
             :src="sideImage"
-            :alt="`Produk ${heading} KENCANA`"
+            :alt="locale === 'en' ? `KENCANA ${translateProductText(heading, 'en')} Product` : `Produk ${heading} KENCANA`"
             class="max-w-full max-h-full w-auto h-auto object-contain transition-transform duration-500 hover:scale-105"
             loading="lazy"
           />
@@ -83,7 +83,7 @@ withDefaults(
             <div class="relative w-full flex-1 min-h-[140px] sm:min-h-[190px] lg:min-h-[230px] flex items-center justify-center overflow-hidden mb-2 sm:mb-3 bg-slate-50/50 rounded-xl sm:rounded-2xl p-2 sm:p-4">
               <img
                 :src="showcaseItems[0].image"
-                :alt="showcaseItems[0].imageAlt || showcaseItems[0].title"
+                :alt="translateProductText(showcaseItems[0].imageAlt || showcaseItems[0].title, locale)"
                 class="max-w-full max-h-[170px] sm:max-h-[210px] lg:max-h-[250px] w-auto h-auto object-contain filter drop-shadow-[0_6px_16px_rgba(0,0,0,0.06)] group-hover:scale-105 transition-transform duration-500"
                 loading="lazy"
                 @error="(e: any) => { if (e?.target) e.target.style.display = 'none' }"
@@ -109,7 +109,7 @@ withDefaults(
               <div class="relative w-full sm:w-[50%] h-[75px] sm:h-[100px] lg:h-[115px] flex items-center justify-center sm:justify-start overflow-hidden bg-slate-50/50 rounded-lg sm:rounded-xl p-1.5">
                 <img
                   :src="showcaseItems[1].image"
-                  :alt="showcaseItems[1].imageAlt || showcaseItems[1].title"
+                  :alt="translateProductText(showcaseItems[1].imageAlt || showcaseItems[1].title, locale)"
                   class="max-w-full max-h-full w-auto h-auto object-contain sm:object-left filter drop-shadow-[0_4px_12px_rgba(0,0,0,0.05)] group-hover:scale-105 transition-transform duration-500"
                   loading="lazy"
                   @error="(e: any) => { if (e?.target) e.target.style.display = 'none' }"
@@ -135,7 +135,7 @@ withDefaults(
               <div class="relative w-full h-[75px] sm:h-[100px] lg:h-[115px] flex items-center justify-center overflow-hidden bg-slate-50/50 rounded-lg sm:rounded-xl p-1.5">
                 <img
                   :src="showcaseItems[1].image"
-                  :alt="showcaseItems[1].imageAlt || showcaseItems[1].title"
+                  :alt="translateProductText(showcaseItems[1].imageAlt || showcaseItems[1].title, locale)"
                   class="max-w-full max-h-full w-auto h-auto object-contain filter drop-shadow-[0_4px_12px_rgba(0,0,0,0.05)] group-hover:scale-105 transition-transform duration-500"
                   loading="lazy"
                   @error="(e: any) => { if (e?.target) e.target.style.display = 'none' }"
@@ -153,7 +153,7 @@ withDefaults(
               <div class="relative w-full sm:w-[52%] h-[75px] sm:h-[100px] lg:h-[115px] flex items-center justify-center sm:justify-end overflow-hidden bg-slate-50/50 rounded-lg sm:rounded-xl order-1 sm:order-2 p-1.5">
                 <img
                   :src="showcaseItems[2].image"
-                  :alt="showcaseItems[2].imageAlt || showcaseItems[2].title"
+                  :alt="translateProductText(showcaseItems[2].imageAlt || showcaseItems[2].title, locale)"
                   class="max-w-full max-h-full w-auto h-auto object-contain sm:object-right filter drop-shadow-[0_4px_12px_rgba(0,0,0,0.05)] group-hover:scale-105 transition-transform duration-500"
                   loading="lazy"
                   @error="(e: any) => { if (e?.target) e.target.style.display = 'none' }"
@@ -173,7 +173,7 @@ withDefaults(
             <div class="relative w-full h-[110px] sm:h-[150px] lg:h-[190px] flex items-center justify-center overflow-hidden mb-2 sm:mb-3 bg-slate-50/50 rounded-xl p-2 sm:p-4">
               <img
                 :src="item.image"
-                :alt="item.imageAlt || item.title"
+                :alt="translateProductText(item.imageAlt || item.title, locale)"
                 class="max-w-full max-h-full w-auto h-auto object-contain filter drop-shadow-[0_6px_16px_rgba(0,0,0,0.06)] group-hover:scale-105 transition-transform duration-500"
                 loading="lazy"
                 @error="(e: any) => { if (e?.target) e.target.style.display = 'none' }"
@@ -198,7 +198,7 @@ withDefaults(
       <div class="max-w-[1140px] w-full mx-auto px-4 sm:px-6 lg:px-8 flex justify-center items-center">
         <img
           :src="showcaseImage"
-          :alt="`Detail Produk ${heading} KENCANA`"
+          :alt="locale === 'en' ? `KENCANA ${translateProductText(heading, 'en')} Product Detail` : `Detail Produk ${heading} KENCANA`"
           class="w-full max-w-[1080px] h-auto object-contain transition-transform duration-500 hover:scale-[1.01]"
           loading="lazy"
         />

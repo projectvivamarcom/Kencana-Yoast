@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { unref, computed } from 'vue'
 import { useKanalumProduct } from '~/composables/useKanalumProduct'
 import ProductHeroBanner from '~/components/product/ProductHeroBanner.vue'
 import RoofingIntroSection from '~/components/product/roofing/RoofingIntroSection.vue'
@@ -39,29 +40,29 @@ const { locale } = useI18n()
 
 useHead({
   title: computed(() => locale.value === 'en'
-    ? `Product Detail ${productData.title} - Kencana Lightweight Steel Expert`
-    : `Detail Produk ${productData.title} - Kencana Ahlinya Baja Ringan`
+    ? `Product Detail ${unref(productData).title} - Kencana Lightweight Steel Expert`
+    : `Detail Produk ${unref(productData).title} - Kencana Ahlinya Baja Ringan`
   ),
   meta: [
     {
       name: 'description',
       content: computed(() => locale.value === 'en'
-        ? `${productData.title} official product specification, modern aesthetics, and structural advantages by KENCANA Indonesia.`
-        : `${productData.introDescription || (productData.title + ' solusi baja ringan berkualitas berstandar SNI dari KENCANA.')}`
+        ? `${unref(productData).title} official product specification, modern aesthetics, and structural advantages by KENCANA Indonesia.`
+        : `${unref(productData).introDescription || (unref(productData).title + ' solusi baja ringan berkualitas berstandar SNI dari KENCANA.')}`
       )
     },
     {
       property: 'og:title',
       content: computed(() => locale.value === 'en'
-        ? `Product Detail ${productData.title} - Kencana Lightweight Steel Expert`
-        : `Detail Produk ${productData.title} - Kencana Ahlinya Baja Ringan`
+        ? `Product Detail ${unref(productData).title} - Kencana Lightweight Steel Expert`
+        : `Detail Produk ${unref(productData).title} - Kencana Ahlinya Baja Ringan`
       )
     },
     {
       property: 'og:description',
       content: computed(() => locale.value === 'en'
-        ? `${productData.title} official product specification and structural advantages by KENCANA Indonesia.`
-        : (productData.introDescription || '')
+        ? `${unref(productData).title} official product specification and structural advantages by KENCANA Indonesia.`
+        : (unref(productData).introDescription || '')
       )
     },
     { property: 'og:image', content: '/assets/struktural/prod-kanalum-raw.png' },
@@ -103,6 +104,7 @@ useHead({
     <RoofingTechnicalBanner
       :banner-bg="productData.technicalBannerBg"
       :banner-text="productData.technicalBannerText"
+      :technical-image="productData.technicalDrawingImage"
       @open-technical-drawing="openTechnicalDrawing"
     />
 
@@ -149,7 +151,7 @@ useHead({
     <TechnicalDrawingModal
       :is-open="isTechnicalDrawingOpen"
       :image-url="productData.technicalDrawingImage"
-      title="Gambar Teknis Spek Kanalum — KENCANA"
+      :title="locale === 'en' ? 'Technical Drawing Specifications Kanalum — KENCANA' : 'Gambar Teknis Spek Kanalum — KENCANA'"
       @close="closeTechnicalDrawing"
     />
   </div>

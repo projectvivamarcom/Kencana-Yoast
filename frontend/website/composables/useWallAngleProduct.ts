@@ -1,4 +1,5 @@
-import { ref } from 'vue'
+import { ref, computed } from 'vue'
+import { useI18n } from '~/composables/useI18n'
 import type { NavSectionItem, ColorSwatchItem } from '~/types/product'
 import type {
   RoofingMetric,
@@ -10,6 +11,9 @@ import type {
 } from '~/types/roofing'
 
 export const useWallAngleProduct = () => {
+  const { locale } = useI18n()
+  const isEn = computed(() => locale.value === 'en')
+
   const isTechnicalDrawingOpen = ref(false)
   const activeNavSection = ref('Spesifikasi')
   const selectedColor = ref<ColorSwatchItem | null>(null)
@@ -26,96 +30,103 @@ export const useWallAngleProduct = () => {
     selectedColor.value = swatch
   }
 
-  const navSections: NavSectionItem[] = [
-    { id: 'Spesifikasi', label: 'Spesifikasi' },
-    { id: 'Fitur&Keunggulan', label: 'Fitur & Keunggulan' },
-    { id: 'Tipe', label: 'Tipe' },
-    { id: 'Aksesoris&Penunjang', label: 'Aksesori & Penunjang' },
-    { id: 'Instalasi', label: 'Instalasi' }
-  ]
+  const navSections = computed<NavSectionItem[]>(() => [
+    { id: 'Spesifikasi', label: isEn.value ? 'Specifications' : 'Spesifikasi' },
+    { id: 'Fitur&Keunggulan', label: isEn.value ? 'Features & Advantages' : 'Fitur & Keunggulan' },
+    { id: 'Tipe', label: isEn.value ? 'Types' : 'Tipe' },
+    { id: 'Aksesoris&Penunjang', label: isEn.value ? 'Accessories & Support' : 'Aksesori & Penunjang' },
+    { id: 'Instalasi', label: isEn.value ? 'Installation' : 'Instalasi' }
+  ])
 
   const colorSwatches: ColorSwatchItem[] = []
 
-  const productData = {
+  const productData = computed(() => ({
     title: 'Wall Angle',
     category: 'Wall Angle',
-    parentCategory: 'Struktural',
+    parentCategory: isEn.value ? 'Structural' : 'Struktural',
     parentCategoryUrl: '/produk-struktural-2',
-    subCategory: 'Rangka Plafon',
+    subCategory: isEn.value ? 'Ceiling Framing' : 'Rangka Plafon',
     subCategoryUrl: '/produk-sub-struktural-rangka-plafon',
     heroBgImage: '/assets/struktural/hero-wall-angle.webp',
     horizontalProductImage: '/assets/struktural/card-clean-wall-angle.png',
     sideImage: '/assets/struktural/card-clean-wall-angle.png',
-    introBadge: 'KENCANA Plafond System',
+    introBadge: isEn.value ? 'KENCANA Ceiling System' : 'KENCANA Plafond System',
     model3dUrl: '/assets/struktural/Wall-Angle-Lipat-Dengan-Embos.glb',
-    introHeading: 'Wall Angle KENCANA Siku Penumpu Tepi Dinding Plafon Presisi',
-    introDescription:
-      'Optimalkan desain plafon Anda dengan Wall Angle, solusi rangka pendukung plafon yang dirancang untuk memberikan ketahanan, presisi, dan tampilan akhir yang sempurna. Sebagai elemen penting dalam sistem plafon, Wall Angle berfungsi sebagai sudutan yang menopang dan menyelaraskan pemasangan plafon, memastikan hasil yang kuat dan rapi.',
+    introHeading: isEn.value
+      ? 'Wall Angle KENCANA High-Precision Ceiling Perimeter Angle'
+      : 'Wall Angle KENCANA Siku Penumpu Tepi Dinding Plafon Presisi',
+    introDescription: isEn.value
+      ? 'Optimize your ceiling design with Wall Angle, a ceiling framing support solution engineered for durability, precision, and a flawless finish. As an essential component in ceiling systems, Wall Angle functions as a perimeter corner angle that supports and aligns ceiling installations, ensuring strong and neat results.'
+      : 'Optimalkan desain plafon Anda dengan Wall Angle, solusi rangka pendukung plafon yang dirancang untuk memberikan ketahanan, presisi, dan tampilan akhir yang sempurna. Sebagai elemen penting dalam sistem plafon, Wall Angle berfungsi sebagai sudutan yang menopang dan menyelaraskan pemasangan plafon, memastikan hasil yang kuat dan rapi.',
     technicalDrawingImage: '/assets/img/spesifikasi-rangka-plafon.png',
     technicalBannerBg: '/assets/struktural/banner-wall-angle-tech.webp',
     technicalBannerAlign: 'center',
-    technicalBannerText:
-      'Didesain dengan lapisan anti karat untuk ketahanan maksimal, tidak mudah korosi meskipun dalam lingkungan lembap.'
-  }
+    technicalBannerText: isEn.value
+      ? 'Engineered with a rust-resistant coating for maximum durability, resistant to corrosion even in humid environments.'
+      : 'Didesain dengan lapisan anti karat untuk ketahanan maksimal, tidak mudah korosi meskipun dalam lingkungan lembap.'
+  }))
 
   // 3 HTML Anatomy cards
-  const showcaseItems: RoofingShowcaseItem[] = [
+  const showcaseItems = computed<RoofingShowcaseItem[]>(() => [
     {
       id: 'showcase-1',
-      badge: 'Presisi Sudut',
-      title: 'Siku L Presisi 90°',
-      description:
-        'Ditekuk dengan mesin roll-forming modern menghasilkan sudut siku 90° konsisten yang menopang rangka keliling plafon secara rata tanpa gelombang.',
+      badge: isEn.value ? 'Angle Precision' : 'Presisi Sudut',
+      title: isEn.value ? '90° Precision L-Angle' : 'Siku L Presisi 90°',
+      description: isEn.value
+        ? 'Roll-formed with modern machinery to produce consistent 90° angles that support ceiling perimeter framing evenly without waves.'
+        : 'Ditekuk dengan mesin roll-forming modern menghasilkan sudut siku 90° konsisten yang menopang rangka keliling plafon secara rata tanpa gelombang.',
       image: '/assets/struktural/showcase-wall-angle-presisi.png',
-      imageAlt: 'Wall Angle Siku L Presisi',
+      imageAlt: isEn.value ? 'Wall Angle Precision L-Angle' : 'Wall Angle Siku L Presisi',
       align: 'left'
     },
     {
       id: 'showcase-2',
-      badge: 'Anti Karat',
-      title: 'Tahan Korosi & Lembab',
-      description:
-        'Lapisan Zinium Galvalum melindungi baja dari rembesan air dinding dan semen basah, menjaga perimeter plafon bebas bercak karat.',
+      badge: isEn.value ? 'Rust Resistant' : 'Anti Karat',
+      title: isEn.value ? 'Corrosion & Moisture Resistant' : 'Tahan Korosi & Lembab',
+      description: isEn.value
+        ? 'Zinium Galvalume coating protects the steel from wall water seepage and wet mortar, keeping ceiling perimeters rust-stain free.'
+        : 'Lapisan Zinium Galvalum melindungi baja dari rembesan air dinding dan semen basah, menjaga perimeter plafon bebas bercak karat.',
       image: '/assets/struktural/showcase-wall-angle-tahan-korosi.png',
-      imageAlt: 'Wall Angle Tahan Korosi & Lembab',
+      imageAlt: isEn.value ? 'Wall Angle Corrosion & Moisture Resistant' : 'Wall Angle Tahan Korosi & Lembab',
       layout: 'image-left'
     },
     {
       id: 'showcase-3',
-      badge: 'Finishing Rapi',
-      title: 'Pertemuan Dinding Rapi',
-      description:
-        'Memberikan garis batas perimeter plafon yang lurus dan rata, mempermudah pemasangan lis tepi maupun perapian compound gypsum.',
+      badge: isEn.value ? 'Neat Finishing' : 'Finishing Rapi',
+      title: isEn.value ? 'Neat Wall Junction' : 'Pertemuan Dinding Rapi',
+      description: isEn.value
+        ? 'Provides straight and level ceiling perimeter boundary lines, simplifying edge trim installation and gypsum compound finishing.'
+        : 'Memberikan garis batas perimeter plafon yang lurus dan rata, mempermudah pemasangan lis tepi maupun perapian compound gypsum.',
       image: '/assets/struktural/showcase-wall-angle-rapi.png',
-      imageAlt: 'Wall Angle Pertemuan Dinding Rapi'
+      imageAlt: isEn.value ? 'Wall Angle Neat Wall Junction' : 'Wall Angle Pertemuan Dinding Rapi'
     }
-  ]
+  ])
 
   // Bottom 4-Column Key Metrics Bar matching Image 2
-  const keyMetrics: RoofingMetric[] = [
-    { label: 'Lebar', value: '20 mm' },
-    { label: 'Tinggi', value: '20 mm' },
-    { label: 'Panjang', value: '3 m' },
-    { label: 'Ketebalan', value: '0.30 - 0.55 mm' },
-  ]
+  const keyMetrics = computed<RoofingMetric[]>(() => [
+    { label: isEn.value ? 'Width' : 'Lebar', value: '20 mm' },
+    { label: isEn.value ? 'Height' : 'Tinggi', value: '20 mm' },
+    { label: isEn.value ? 'Length' : 'Panjang', value: isEn.value ? '3 m' : '3 m' },
+    { label: isEn.value ? 'Thickness' : 'Ketebalan', value: '0.30 - 0.55 mm' },
+  ])
 
   // Compact 4-Row Specifications matching Image 2 Parameter box
-  const compactSpecs = [
-    { label: 'Lebar', value: '20 mm' },
-    { label: 'Tinggi', value: '20 mm' },
-    { label: 'Panjang', value: '3 m' },
-    { label: 'Ketebalan', value: '0.30 - 0.55 mm' },
-  ]
+  const compactSpecs = computed(() => [
+    { label: isEn.value ? 'Width' : 'Lebar', value: '20 mm' },
+    { label: isEn.value ? 'Height' : 'Tinggi', value: '20 mm' },
+    { label: isEn.value ? 'Length' : 'Panjang', value: isEn.value ? '3 m' : '3 m' },
+    { label: isEn.value ? 'Thickness' : 'Ketebalan', value: '0.30 - 0.55 mm' },
+  ])
 
-  const coreSpecs = [
-    { label: 'Lebar', value: '20 mm' },
-    { label: 'Tinggi', value: '20 mm' },
-    { label: 'Panjang', value: '3 m' },
-    { label: 'Ketebalan', value: '0.30 - 0.55 mm' },
-  ]
+  const coreSpecs = computed(() => [
+    { label: isEn.value ? 'Width' : 'Lebar', value: '20 mm' },
+    { label: isEn.value ? 'Height' : 'Tinggi', value: '20 mm' },
+    { label: isEn.value ? 'Length' : 'Panjang', value: isEn.value ? '3 m' : '3 m' },
+    { label: isEn.value ? 'Thickness' : 'Ketebalan', value: '0.30 - 0.55 mm' },
+  ])
 
   // Parameter specifications (right side beside 3D viewer)
-  const specDetails: RoofingSpecDetail[] = [
+  const specDetails = computed<RoofingSpecDetail[]>(() => [
     {
       label: 'Material',
       value: 'Zinium® G550'
@@ -125,135 +136,157 @@ export const useWallAngleProduct = () => {
       value: '4096:2017'
     },
     {
-      label: 'Lapisan Pelindung',
+      label: isEn.value ? 'Protective Coating' : 'Lapisan Pelindung',
       value: 'Zinc – Aluminium'
     }
-  ]
+  ])
 
   // The 8 EXACT Features from live site
-  const features: RoofingFeatureItem[] = [
+  const features = computed<RoofingFeatureItem[]>(() => [
     {
       id: 'feat-1',
-      title: 'Kualitas Premium',
-      description:
-        'Terbuat dari material berkualitas tinggi yang kuat, kokoh, dan presisi untuk hasil pemasangan yang sempurna.',
+      title: isEn.value ? 'Premium Quality' : 'Kualitas Premium',
+      description: isEn.value
+        ? 'Made from high-quality materials that are sturdy, rigid, and precise for flawless installation results.'
+        : 'Terbuat dari material berkualitas tinggi yang kuat, kokoh, dan presisi untuk hasil pemasangan yang sempurna.',
       iconName: 'premium-quality 1 [Vectorized].png'
     },
     {
       id: 'feat-2',
-      title: 'Presisi tinggi',
-      description:
-        'Ukuran yang akurat dan konsisten memastikan pemasangan lebih mudah dan rapi tanpa celah.',
+      title: isEn.value ? 'High Precision' : 'Presisi tinggi',
+      description: isEn.value
+        ? 'Accurate and consistent dimensions ensure easier and neat installation with zero gaps.'
+        : 'Ukuran yang akurat dan konsisten memastikan pemasangan lebih mudah dan rapi tanpa celah.',
       iconName: 'measure 1 [Vectorized].png'
     },
     {
       id: 'feat-3',
-      title: 'Mudah dipasang',
-      description:
-        'Dirancang untuk mempermudah proses instalasi plafon, cocok untuk berbagai jenis proyek konstruksi.',
+      title: isEn.value ? 'Easy to Install' : 'Mudah dipasang',
+      description: isEn.value
+        ? 'Designed to simplify ceiling installation, suitable for various construction projects.'
+        : 'Dirancang untuk mempermudah proses instalasi plafon, cocok untuk berbagai jenis proyek konstruksi.',
       iconName: 'setting 1.png'
     },
     {
       id: 'feat-4',
-      title: 'Tampilan profesional',
-      description:
-        'Finishing halus dan rapi memberikan kesan lebih estetik dan premium pada hasil akhir pemasangan.',
+      title: isEn.value ? 'Professional Appearance' : 'Tampilan profesional',
+      description: isEn.value
+        ? 'Smooth and neat finishing delivers a more aesthetic and premium touch to the final installation.'
+        : 'Finishing halus dan rapi memberikan kesan lebih estetik dan premium pada hasil akhir pemasangan.',
       iconName: 'premium-quality 1 [Vectorized].png'
     },
     {
       id: 'feat-5',
-      title: 'Anti karat dan tahan lama',
-      description: 'Memakai bahan yang berkualitas',
+      title: isEn.value ? 'Rust Resistant & Durable' : 'Anti karat dan tahan lama',
+      description: isEn.value
+        ? 'Crafted using certified high-grade raw materials.'
+        : 'Memakai bahan yang berkualitas',
       iconName: 'benefit 1 [Vectorized].png'
     }
-  ]
+  ])
 
-  const typesList: RoofingTypeItem[] = [
+  const typesList = computed<RoofingTypeItem[]>(() => [
     {
-      name: 'Wall Angle 20×20 Standar (0.35 mm)',
+      name: isEn.value ? 'Wall Angle 20×20 Standard (0.35 mm)' : 'Wall Angle 20×20 Standar (0.35 mm)',
       code: 'WA-2020-035',
-      lebarEfektif: '20 mm (Sayap Dasar)',
-      tinggiGelombang: '20 mm (Sayap Tegak)',
-      aplikasi: 'Panjang 3.00 M — Batang penumpu tepi plafon ekonomis untuk rumah tinggal, ruko, dan partisi interior.'
+      lebarEfektif: isEn.value ? '20 mm (Base Flange)' : '20 mm (Sayap Dasar)',
+      tinggiGelombang: isEn.value ? '20 mm (Vertical Flange)' : '20 mm (Sayap Tegak)',
+      aplikasi: isEn.value
+        ? 'Length 3.00 M — Economical ceiling perimeter support for residential homes, shophouses, and interior partitions.'
+        : 'Panjang 3.00 M — Batang penumpu tepi plafon ekonomis untuk rumah tinggal, ruko, dan partisi interior.'
     },
     {
-      name: 'Wall Angle 20×20 Medium (0.40 – 0.45 mm)',
+      name: isEn.value ? 'Wall Angle 20×20 Medium (0.40 – 0.45 mm)' : 'Wall Angle 20×20 Medium (0.40 – 0.45 mm)',
       code: 'WA-2020-040',
-      lebarEfektif: '20 mm (Sayap Dasar)',
-      tinggiGelombang: '20 mm (Sayap Tegak)',
-      aplikasi: 'Panjang 3.00 M — Ketebalan optimal untuk dinding sekat gedung kantor, perhotelan, dan rumah sakit.'
+      lebarEfektif: isEn.value ? '20 mm (Base Flange)' : '20 mm (Sayap Dasar)',
+      tinggiGelombang: isEn.value ? '20 mm (Vertical Flange)' : '20 mm (Sayap Tegak)',
+      aplikasi: isEn.value
+        ? 'Length 3.00 M — Optimal thickness for office partitions, hospitality, and hospital building walls.'
+        : 'Panjang 3.00 M — Ketebalan optimal untuk dinding sekat gedung kantor, perhotelan, dan rumah sakit.'
     },
     {
-      name: 'Wall Angle 20×20 Heavy Duty (0.50 mm)',
+      name: isEn.value ? 'Wall Angle 20×20 Heavy Duty (0.50 mm)' : 'Wall Angle 20×20 Heavy Duty (0.50 mm)',
       code: 'WA-2020-050',
-      lebarEfektif: '20 mm (Sayap Dasar)',
-      tinggiGelombang: '20 mm (Sayap Tegak)',
-      aplikasi: 'Panjang 3.00 M — Profil ekstra kaku untuk perimeter plafon berbobot berat, drop ceiling, dan area lobi luas.'
+      lebarEfektif: isEn.value ? '20 mm (Base Flange)' : '20 mm (Sayap Dasar)',
+      tinggiGelombang: isEn.value ? '20 mm (Vertical Flange)' : '20 mm (Sayap Tegak)',
+      aplikasi: isEn.value
+        ? 'Length 3.00 M — Extra-rigid profile for heavy ceiling perimeters, drop ceilings, and expansive lobby areas.'
+        : 'Panjang 3.00 M — Profil ekstra kaku untuk perimeter plafon berbobot berat, drop ceiling, dan area lobi luas.'
     }
-  ]
+  ])
 
-  const accessories: RoofingAccessoryItem[] = [
+  const accessories = computed<RoofingAccessoryItem[]>(() => [
     {
-      name: 'Hollow Plafon KENCANA 20×40',
-      subtitle: 'Rangka Batang Utama & Pembagi Plafon',
+      name: isEn.value ? 'Hollow Plafon KENCANA 20×40' : 'Hollow Plafon KENCANA 20×40',
+      subtitle: isEn.value ? 'Main Runner & Furring Channel' : 'Rangka Batang Utama & Pembagi Plafon',
       image: '/assets/struktural/card-clean-hollow.png',
-      badge: 'Pasangan Resmi',
-      description:
-        'Hollow baja ringan tahan karat dengan rusuk emboss gelombang paten untuk bidang plafon yang rata dan bebas lendut.',
+      badge: isEn.value ? 'Official Pair' : 'Pasangan Resmi',
+      description: isEn.value
+        ? 'Corrosion-resistant light steel hollow with patented embossed stiffening ribs for flat, sag-free ceiling planes.'
+        : 'Hollow baja ringan tahan karat dengan rusuk emboss gelombang paten untuk bidang plafon yang rata dan bebas lendut.',
       specs: [
-        { label: 'Dimensi', value: '20 × 40 mm' },
-        { label: 'Panjang', value: '4.00 Meter' },
+        { label: isEn.value ? 'Dimensions' : 'Dimensi', value: '20 × 40 mm' },
+        { label: isEn.value ? 'Length' : 'Panjang', value: isEn.value ? '4.00 Meters' : '4.00 Meter' },
         { label: 'Material', value: 'Zinium G550' }
       ]
     },
     {
-      name: 'Shadow Line KENCANA 10×10',
-      subtitle: 'Profil Tali Air Plafon Minimalis Modern',
+      name: isEn.value ? 'Shadow Line KENCANA 10×10' : 'Shadow Line KENCANA 10×10',
+      subtitle: isEn.value ? 'Modern Minimalist Ceiling Shadow Gap Profile' : 'Profil Tali Air Plafon Minimalis Modern',
       image: '/assets/struktural/card-clean-shadow-line.png',
-      badge: 'Arsitektural',
-      description:
-        'Profil Z khusus untuk menciptakan efek tali air (shadow gap) elegan pada batas pertemuan plafon dengan dinding.',
+      badge: isEn.value ? 'Architectural' : 'Arsitektural',
+      description: isEn.value
+        ? 'Special Z-profile designed to create elegant shadow reveals at ceiling perimeter wall boundaries.'
+        : 'Profil Z khusus untuk menciptakan efek tali air (shadow gap) elegan pada batas pertemuan plafon dengan dinding.',
       specs: [
-        { label: 'Celah', value: '10 × 10 mm' },
-        { label: 'Panjang', value: '3.00 Meter' },
-        { label: 'Fungsi', value: 'Anti Retak Sudut' }
+        { label: isEn.value ? 'Reveal Gap' : 'Celah', value: '10 × 10 mm' },
+        { label: isEn.value ? 'Length' : 'Panjang', value: isEn.value ? '3.00 Meters' : '3.00 Meter' },
+        { label: isEn.value ? 'Function' : 'Fungsi', value: isEn.value ? 'Anti Corner Cracks' : 'Anti Retak Sudut' }
       ]
     },
     {
-      name: 'Drywall Screw / Sekrup Gypsum',
-      subtitle: 'Sekrup Khusus Papan Partisi & Plafon',
+      name: isEn.value ? 'Drywall Screw / Gypsum Screws' : 'Drywall Screw / Sekrup Gypsum',
+      subtitle: isEn.value ? 'Special Screws for Ceiling & Partition Boards' : 'Sekrup Khusus Papan Partisi & Plafon',
       image: '/assets/struktural/acc-drilling-screw.png',
-      badge: 'Fastener Rangka',
-      description:
-        'Sekrup berkepala bugle tajam dengan lapisan black phosphated anti karat, mencengkeram kuat ke profil baja.',
+      badge: isEn.value ? 'Frame Fastener' : 'Fastener Rangka',
+      description: isEn.value
+        ? 'Sharp bugle-head screws with black phosphated anti-rust coating, firmly fastening boards to steel profiles.'
+        : 'Sekrup berkepala bugle tajam dengan lapisan black phosphated anti karat, mencengkeram kuat ke profil baja.',
       specs: [
-        { label: 'Pilihan Ukuran', value: '6 × 1" | 6 × 1¼" | 6 × 1⅝"' },
-        { label: 'Tipe Kepala', value: 'Bugle Head Sharp Point' },
-        { label: 'Finishing', value: 'Black Phosphate Coated' }
+        { label: isEn.value ? 'Size Options' : 'Pilihan Ukuran', value: '6 × 1" | 6 × 1¼" | 6 × 1⅝"' },
+        { label: isEn.value ? 'Head Type' : 'Tipe Kepala', value: 'Bugle Head Sharp Point' },
+        { label: isEn.value ? 'Finishing' : 'Finishing', value: 'Black Phosphate Coated' }
       ]
     },
     {
-      name: 'Paku Beton & Fischer',
-      subtitle: 'Pengencang Siku ke Dinding Bata / Plesteran',
+      name: isEn.value ? 'Concrete Nails & Wall Plugs' : 'Paku Beton & Fischer',
+      subtitle: isEn.value ? 'Fasteners to Brick / Plaster Walls' : 'Pengencang Siku ke Dinding Bata / Plesteran',
       image: '/assets/roofing-walling/atap/ecoclip-baut-waferhead-clean.png',
       badge: 'Wall Fastener',
-      description:
-        'Paku baja berkekuatan tinggi untuk mengunci posisi sayap tegak Wall Angle pada dinding bata plesteran secara permanen.',
+      description: isEn.value
+        ? 'High-tensile steel fasteners to secure the vertical flange of the Wall Angle permanently to masonry walls.'
+        : 'Paku baja berkekuatan tinggi untuk mengunci posisi sayap tegak Wall Angle pada dinding bata plesteran secara permanen.',
       specs: [
-        { label: 'Ukuran', value: '1" – 1½"' },
-        { label: 'Bahan', value: 'Baja Karbon Keras' },
-        { label: 'Aplikasi', value: 'Pengikatan Siku ke Dinding' }
+        { label: isEn.value ? 'Size' : 'Ukuran', value: '1" – 1½"' },
+        { label: isEn.value ? 'Material' : 'Bahan', value: isEn.value ? 'Hardened Carbon Steel' : 'Baja Karbon Keras' },
+        { label: isEn.value ? 'Application' : 'Aplikasi', value: isEn.value ? 'Fastening Angle to Wall' : 'Pengikatan Siku ke Dinding' }
       ]
     }
-  ]
+  ])
 
-  const installationSteps: string[] = [
+  const installationSteps = computed<string[]>(() => isEn.value ? [
+    'Determine ceiling elevation using a laser level or waterpass hose, then snap a chalk line around the room perimeter walls.',
+    'Position the horizontal flange of the KENCANA Wall Angle flush with the wall reference line.',
+    'Install concrete nails or Fischer screws every 40-50 cm to ensure the angle is securely anchored without vibration.',
+    'At every 90° room corner, miter cut the bottom flange at 45° for neat corner junctions without overlapping.',
+    'Rest the ends of KENCANA Hollow or Furring channels onto the Wall Angle horizontal flange and fasten with wafer-head screws.'
+  ] : [
     'Tentukan garis ketinggian plafon menggunakan laser level atau selang timbang air, lalu buat garis sipatan kapur keliling dinding ruangan.',
     'Posisikan sayap horizontal Wall Angle Kencana tepat sejajar pada garis acuan elevasi dinding.',
     'Pasang paku beton atau sekrup fischer setiap jarak 40-50 cm untuk memastikan siku terikat kencang dan tidak bergetar.',
     'Pada setiap sudut ruangan 90°, potong sayap bawah Wall Angle dengan sudut miter 45° agar pertemuan sudut rapi tanpa celah menumpuk.',
     'Letakkan ujung rangka Hollow atau Furing Kencana di atas sayap horizontal Wall Angle, lalu kencangkan dengan sekrup wafer head.'
-  ]
+  ])
 
   return {
     isTechnicalDrawingOpen,
@@ -276,4 +309,3 @@ export const useWallAngleProduct = () => {
     selectColor
   }
 }
-

@@ -3,6 +3,7 @@ import { ref, computed } from 'vue'
 import { Search, ArrowUpRight, X } from 'lucide-vue-next'
 import { useRoofingAksesorisProducts, type AksesorisCategory } from '~/composables/useRoofingAksesorisProducts'
 import { useI18n } from '~/composables/useI18n'
+import { translateProductText } from '~/utils/productTranslations'
 
 const { locale } = useI18n()
 const { filterCategories, aksesorisProducts } = useRoofingAksesorisProducts()
@@ -19,6 +20,7 @@ const filteredProducts = computed(() => {
     const matchesSearch =
       query === '' ||
       product.name.toLowerCase().includes(query) ||
+      product.id.toLowerCase().includes(query) ||
       product.description.toLowerCase().includes(query) ||
       product.specs.some(s => s.toLowerCase().includes(query))
 
@@ -132,7 +134,7 @@ const clearSearch = () => {
         <div class="relative w-full aspect-[16/10] bg-gradient-to-b from-white to-slate-50/70 p-2.5 sm:p-4 flex items-center justify-center overflow-hidden border-b border-slate-100">
           <img
             :src="product.image"
-            :alt="product.name"
+            :alt="translateProductText(product.name, locale)"
             class="w-auto h-auto max-w-[92%] max-h-[88%] object-contain drop-shadow-md transition-all duration-500 group-hover:scale-108 group-hover:-translate-y-1"
             loading="lazy"
           />
@@ -145,7 +147,7 @@ const clearSearch = () => {
         <!-- Content Details -->
         <div class="p-3 sm:p-5">
           <h3 class="text-xs sm:text-lg font-normal text-slate-900 group-hover:text-kencana-red transition-colors leading-snug line-clamp-1">
-            {{ product.name }}
+            {{ translateProductText(product.name, locale) }}
           </h3>
         </div>
       </NuxtLink>

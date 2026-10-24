@@ -29,14 +29,14 @@ const props = withDefaults(
 
 const resolvedTitle = computed(() => {
   if (props.title && props.title !== 'Fitur & Keunggulan' && props.title !== 'Fitur &amp; Keunggulan') {
-    return props.title
+    return isEn.value ? (translateProductText(props.title, 'en') || props.title) : props.title
   }
   return isEn.value ? 'Features & Advantages' : 'Fitur & Keunggulan'
 })
 
 const resolvedSubtitle = computed(() => {
   if (props.subtitle && !props.subtitle.includes('Keunggulan material dan rancangan struktural')) {
-    return props.subtitle
+    return isEn.value ? (translateProductText(props.subtitle, 'en') || props.subtitle) : props.subtitle
   }
   return isEn.value
     ? 'KENCANA material advantages and structural design providing maximum protection and construction efficiency.'
@@ -68,7 +68,7 @@ const resolvedSubtitle = computed(() => {
           <div class="w-12 h-12 flex items-center justify-start mb-1 shrink-0">
             <img
               :src="getFeatureIconUrl(item, idx)"
-              :alt="item.title"
+              :alt="translateProductText(item.title, locale)"
               class="w-9 h-9 max-w-9 max-h-9 object-contain group-hover:scale-105 transition-transform duration-200"
               loading="lazy"
             />

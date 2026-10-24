@@ -2,6 +2,7 @@
 import { ref, computed } from 'vue'
 import { usePublicProducts } from '~/composables/usePublicProducts'
 import { useI18n } from '~/composables/useI18n'
+import { translateProductText } from '~/utils/productTranslations'
 import ProductHeroBanner from '~/components/product/ProductHeroBanner.vue'
 import ProductIntroSection from '~/components/product/ProductIntroSection.vue'
 import ProductTechnicalBanner from '~/components/product/ProductTechnicalBanner.vue'
@@ -222,9 +223,9 @@ useHead({
         v-if="hasVideo"
         :video-url="videoUrl"
         :steps="installationSteps"
-        :product-name="p.name"
-        :title="locale === 'en' ? `${p.name} Installation Guide` : `Petunjuk Pemasangan ${p.name}`"
-        :video-title="locale === 'en' ? `How to Install KENCANA ${p.name}` : `Petunjuk Pemasangan ${p.name} KENCANA`"
+        :product-name="locale === 'en' ? (translateProductText(p.name, locale) || p.name) : p.name"
+        :title="locale === 'en' ? `${translateProductText(p.name, locale) || p.name} Installation Guide` : `Petunjuk Pemasangan ${p.name}`"
+        :video-title="locale === 'en' ? `How to Install KENCANA ${translateProductText(p.name, locale) || p.name}` : `Petunjuk Pemasangan ${p.name} KENCANA`"
       />
     </main>
 
@@ -232,7 +233,7 @@ useHead({
     <section class="w-full bg-[#C90000] overflow-hidden leading-none block mt-16">
       <img
         src="/assets/img/prefoot.png"
-        alt="Membangun Negeri Bersama KENCANA"
+        :alt="locale === 'en' ? 'Building the Nation Together with KENCANA' : 'Membangun Negeri Bersama KENCANA'"
         class="w-full h-auto object-cover block"
         loading="lazy"
       />

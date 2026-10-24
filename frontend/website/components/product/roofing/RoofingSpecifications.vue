@@ -42,6 +42,7 @@ export interface SpecItem {
   label: string
   value?: string
   sublabel?: string
+  sublabelClass?: string
   highlight?: boolean
   entries?: SpecEntry[]
 }

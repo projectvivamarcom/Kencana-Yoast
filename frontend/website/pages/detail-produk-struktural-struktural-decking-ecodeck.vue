@@ -41,29 +41,29 @@ const { locale } = useI18n()
 
 useHead({
   title: computed(() => locale.value === 'en'
-    ? `Product Detail ${productData.title} - Kencana Lightweight Steel Expert`
-    : `Detail Produk ${productData.title} - Kencana Ahlinya Baja Ringan`
+    ? `Product Detail ${productData.value.title} - Kencana Lightweight Steel Expert`
+    : `Detail Produk ${productData.value.title} - Kencana Ahlinya Baja Ringan`
   ),
   meta: [
     {
       name: 'description',
       content: computed(() => locale.value === 'en'
-        ? `${productData.title} official product specification, modern aesthetics, and structural advantages by KENCANA Indonesia.`
-        : `${productData.introDescription || (productData.title + ' solusi baja ringan berkualitas berstandar SNI dari KENCANA.')}`
+        ? `${productData.value.title} official product specification, modern aesthetics, and structural advantages by KENCANA Indonesia.`
+        : `${productData.value.introDescription || (productData.value.title + ' solusi baja ringan berkualitas berstandar SNI dari KENCANA.')}`
       )
     },
     {
       property: 'og:title',
       content: computed(() => locale.value === 'en'
-        ? `Product Detail ${productData.title} - Kencana Lightweight Steel Expert`
-        : `Detail Produk ${productData.title} - Kencana Ahlinya Baja Ringan`
+        ? `Product Detail ${productData.value.title} - Kencana Lightweight Steel Expert`
+        : `Detail Produk ${productData.value.title} - Kencana Ahlinya Baja Ringan`
       )
     },
     {
       property: 'og:description',
       content: computed(() => locale.value === 'en'
-        ? `${productData.title} official product specification and structural advantages by KENCANA Indonesia.`
-        : (productData.introDescription || '')
+        ? `${productData.value.title} official product specification and structural advantages by KENCANA Indonesia.`
+        : (productData.value.introDescription || '')
       )
     },
     { property: 'og:image', content: '/assets/struktural/prod-decking-ecodeck-raw.png' },
@@ -133,12 +133,17 @@ useHead({
         <!-- Fitur & Keunggulan: Clean HTML Typography with Modern Lucide Icons -->
         <RoofingFeatures
           :features="features"
+          :title="locale === 'en' ? 'Features & Advantages' : 'Fitur & Keunggulan'"
+          :subtitle="locale === 'en'
+            ? 'KENCANA material advantages and structural design providing maximum protection and construction efficiency.'
+            : 'Keunggulan material dan rancangan struktural KENCANA yang memberikan perlindungan maksimal serta efisiensi konstruksi bangunan Anda.'"
         />
       </div>
 
       <!-- Aksesoris & Penunjang: Pure HTML Cards with Clean Photos -->
       <RoofingAccessories
         :accessories="accessories"
+        :title="locale === 'en' ? 'Accessories & Support' : 'Aksesori & Penunjang'"
       />
 
     </main>
@@ -147,7 +152,7 @@ useHead({
     <section class="w-full bg-[#C90000] overflow-hidden leading-none block">
       <img
         src="/assets/img/prefoot.png"
-        alt="Membangun Negeri Bersama KENCANA"
+        :alt="locale === 'en' ? 'Building the Nation Together with KENCANA' : 'Membangun Negeri Bersama KENCANA'"
         class="w-full h-auto object-cover block"
         loading="lazy"
       />
@@ -157,7 +162,7 @@ useHead({
     <TechnicalDrawingModal
       :is-open="isTechnicalDrawingOpen"
       :image-url="productData.technicalDrawingImage"
-      title="Gambar Teknis Spek Ecodeck 1000 — KENCANA"
+      :title="locale === 'en' ? 'Technical Drawing Spec Ecodeck 1000 — KENCANA' : 'Gambar Teknis Spek Ecodeck 1000 — KENCANA'"
       @close="closeTechnicalDrawing"
     />
   </div>

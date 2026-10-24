@@ -58,7 +58,7 @@ const generalSteps = computed(() => {
           <span>{{ t('product_page.tech_standard') }}</span>
         </div>
         <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight mb-3">
-          {{ t('product_page.installation_guide') }} {{ productTitle }}
+          {{ t('product_page.installation_guide') }} {{ translateProductText(productTitle, locale) || productTitle }}
         </h2>
         <p class="text-center text-sm sm:text-base text-slate-600">
           {{ locale === 'en' ? 'Follow official installation standards from KENCANA to ensure sturdy, neat, and long-term leak-proof roof structures.' : 'Ikuti standar prosedur instalasi resmi dari KENCANA untuk menjamin struktur atap kokoh, rapi, dan tahan bocor dalam jangka panjang.' }}
@@ -75,14 +75,14 @@ const generalSteps = computed(() => {
             <Play class="w-3.5 h-3.5 fill-current" />
           </div>
           <h3 class="text-sm sm:text-base font-bold text-slate-900">
-            {{ locale === 'en' ? 'Installation Guide Video ' + productTitle : 'Video Petunjuk Pemasangan ' + productTitle }}
+            {{ locale === 'en' ? 'Installation Guide Video ' + (translateProductText(productTitle, locale) || productTitle) : 'Video Petunjuk Pemasangan ' + productTitle }}
           </h3>
         </div>
 
         <div class="relative w-full aspect-video rounded-2xl overflow-hidden bg-slate-900 shadow-inner">
           <iframe
             :src="`https://www.youtube-nocookie.com/embed/${youtubeId}?rel=0`"
-            :title="`Petunjuk Pemasangan ${productTitle}`"
+            :title="locale === 'en' ? 'How to Install ' + (translateProductText(productTitle, locale) || productTitle) : `Petunjuk Pemasangan ${productTitle}`"
             class="w-full h-full border-0"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
             allowfullscreen
@@ -119,7 +119,7 @@ const generalSteps = computed(() => {
             <div class="flex items-center gap-2.5 pb-4 border-b border-slate-100 mb-5">
               <Sparkles class="w-5 h-5 text-[#E31E24]" />
               <h3 class="text-base sm:text-lg font-bold text-slate-900">
-                {{ locale === 'en' ? 'Special Instructions ' + productTitle : 'Instruksi Khusus ' + productTitle }}
+                {{ locale === 'en' ? 'Special Instructions ' + (translateProductText(productTitle, locale) || productTitle) : 'Instruksi Khusus ' + productTitle }}
               </h3>
             </div>
 

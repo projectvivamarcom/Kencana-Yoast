@@ -2,6 +2,7 @@
 import { ArrowUpRight, ChevronRight } from 'lucide-vue-next'
 import { useStrukturalProducts } from '~/composables/useStrukturalProducts'
 import { useI18n } from '~/composables/useI18n'
+import { translateProductText } from '~/utils/productTranslations'
 
 const { locale } = useI18n()
 const { categoryCards } = useStrukturalProducts()
@@ -49,7 +50,7 @@ const { categoryCards } = useStrukturalProducts()
         <!-- Card Content: Title Only -->
         <div class="p-3.5 sm:p-5 bg-white">
           <h2 class="text-xs sm:text-lg md:text-xl font-normal text-slate-900 tracking-tight group-hover:text-[#E31E24] transition-colors leading-snug line-clamp-2">
-            {{ card.title }}
+            {{ translateProductText(card.title, locale) }}
           </h2>
         </div>
       </NuxtLink>

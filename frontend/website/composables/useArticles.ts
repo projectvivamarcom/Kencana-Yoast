@@ -74,6 +74,12 @@ export const useArticles = async () => {
       'Edukasi': 'Education',
       'CSR': 'CSR'
     }
+    if (cat.includes(',')) {
+      return cat.split(',').map(s => {
+        const trimmed = s.trim().replace(/&amp;/g, '&')
+        return map[trimmed] || trimmed
+      }).join(', ')
+    }
     return map[cat] || cat.replace(/&amp;/g, '&')
   }
 
@@ -159,10 +165,11 @@ export const useArticles = async () => {
     return list.map(a => mapArticle(a, enMode))
   })
 
-  const getArticleBySlug = (slug: string) => {
+  const getArticleBySlug = (slug: string, enOverride?: boolean) => {
     const list = rawArticlesState.value?.length ? rawArticlesState.value : (wpArticles as any[])
     const found = list.find(a => a.slug === slug)
-    return found ? mapArticle(found, isEn.value) : undefined
+    const enMode = typeof enOverride === 'boolean' ? enOverride : isEn.value
+    return found ? mapArticle(found, enMode) : undefined
   }
 
   return {

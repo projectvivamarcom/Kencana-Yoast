@@ -133,8 +133,8 @@ useHead({
         <!-- Fitur & Keunggulan: 8 feature cards with modern Lucide icons -->
         <RoofingFeatures
           :features="features"
-          title="Fitur &amp; Keunggulan"
-          subtitle="Inovasi teknologi suspensi modular Furing System KENCANA menghadirkan kecepatan waktu instalasi dan kerataan permukaan plafon gantung yang presisi."
+          :title="locale === 'en' ? 'Features & Advantages' : 'Fitur & Keunggulan'"
+          :subtitle="locale === 'en' ? 'KENCANA Furing System modular suspension technology delivers fast installation and precise flat suspended ceiling surfaces.' : 'Inovasi teknologi suspensi modular Furing System KENCANA menghadirkan kecepatan waktu instalasi dan kerataan permukaan plafon gantung yang presisi.'"
         />
       </div>
 
@@ -142,17 +142,17 @@ useHead({
       <RoofingInstallation
         :video-url="productData.installationVideoUrl"
         :steps="installationSteps"
-        title="Panduan &amp; Petunjuk Instalasi"
-        subtitle="Ikuti panduan resmi teknisi KENCANA untuk perakitan rangka furing plafon gantung yang presisi, rata sempurna, dan kokoh."
-        safety-warning="Peringatan Teknis: Kunci baut mur M4 pada hanger plafon ganda untuk memastikan batang suspensi terkunci kaku dan tidak bergeser saat pembebanan gipsum."
+        :title="locale === 'en' ? 'Installation Guide & Instructions' : 'Panduan & Petunjuk Instalasi'"
+        :subtitle="locale === 'en' ? 'Follow official KENCANA technician guidelines for precise, perfectly flat, and sturdy suspended ceiling furring frame assembly.' : 'Ikuti panduan resmi teknisi KENCANA untuk perakitan rangka furing plafon gantung yang presisi, rata sempurna, dan kokoh.'"
+        :safety-warning="locale === 'en' ? 'Technical Warning: Lock the M4 nut bolts on the dual ceiling hanger to ensure the suspension rod is locked rigidly and does not shift under gypsum loading.' : 'Peringatan Teknis: Kunci baut mur M4 pada hanger plafon ganda untuk memastikan batang suspensi terkunci kaku dan tidak bergeser saat pembebanan gipsum.'"
       />
     </main>
 
-                  <!-- 6. Prefooter Banner: Membangun Negeri Bersama KENCANA (Full-Width Edge-to-Edge) -->
+    <!-- 6. Prefooter Banner: Membangun Negeri Bersama KENCANA (Full-Width Edge-to-Edge) -->
     <section class="w-full bg-[#C90000] overflow-hidden leading-none block">
       <img
         src="/assets/img/prefoot.png"
-        alt="Membangun Negeri Bersama KENCANA"
+        :alt="locale === 'en' ? 'Building the Nation Together with KENCANA' : 'Membangun Negeri Bersama KENCANA'"
         class="w-full h-auto object-cover block"
         loading="lazy"
       />

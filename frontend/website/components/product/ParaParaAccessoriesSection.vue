@@ -51,11 +51,6 @@ defineProps<{
           <!-- Content -->
           <div class="p-3 sm:p-6 flex-1 flex flex-col justify-between">
             <div class="mb-2 sm:mb-4">
-              <div class="mb-1 sm:mb-2">
-                <span class="text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-red-600 bg-red-50 px-1.5 sm:px-2.5 py-0.5 rounded border border-red-100/80 inline-block">
-                  {{ item.subtitle }}
-                </span>
-              </div>
               <h3 class="text-xs sm:text-lg font-bold text-slate-900 tracking-tight mb-1 sm:mb-1.5 leading-snug">
                 {{ item.name }}
               </h3>

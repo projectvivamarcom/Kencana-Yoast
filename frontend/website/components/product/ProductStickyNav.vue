@@ -29,6 +29,8 @@ const formatLabel = (label: string) => {
     'Pilihan Warna': t('product_page.color_choices') || 'Color Choices',
     'Pilihan Tipe': t('product_page.type_choices') || 'Type Options',
     'Tipe': t('product_page.type_choices') || 'Types',
+    'Tipe & Dimensi': t('product_page.type_choices') || 'Types & Dimensions',
+    'Produk Terkait': 'Related Products',
     'Instalasi': t('product_page.installation') || 'Installation',
     'Keunggulan': 'Why Choose',
     'Aplikasi': 'Application & QR',

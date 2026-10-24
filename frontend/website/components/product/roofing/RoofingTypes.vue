@@ -58,7 +58,7 @@ defineProps<{
             </div>
 
             <h3 class="text-xs sm:text-xl lg:text-2xl font-black text-slate-900 group-hover:text-[#E31E24] transition-colors mb-2 sm:mb-4 leading-snug line-clamp-2">
-              {{ item.name }}
+              {{ translateProductText(item.name, locale) }}
             </h3>
 
             <!-- Dimension Metrics Box in Pure HTML -->

@@ -1,6 +1,10 @@
 <script setup lang="ts">
 import { ArrowUpRight } from 'lucide-vue-next'
+import { useI18n } from '~/composables/useI18n'
+import { translateProductText } from '~/utils/productTranslations'
 import type { SubStrukturalProduct } from '~/composables/useSubStrukturalProducts'
+
+const { locale } = useI18n()
 
 defineProps<{
   products: SubStrukturalProduct[]
@@ -31,7 +35,7 @@ defineProps<{
         <!-- Card Title at Top Center -->
         <div class="relative z-10 pt-7 sm:pt-11 px-3 sm:px-4 text-center pointer-events-none">
           <h3 class="font-figtree text-base sm:text-xl font-normal text-slate-900 group-hover:text-[#E31E24] transition-colors leading-snug">
-            {{ product.title }}
+            {{ translateProductText(product.title, locale) }}
           </h3>
         </div>
 
@@ -87,7 +91,7 @@ defineProps<{
         <!-- Card Content Body -->
         <div class="p-3 sm:p-5">
           <h3 class="text-xs sm:text-lg font-normal text-slate-900 group-hover:text-[#E31E24] transition-colors leading-snug line-clamp-1">
-            {{ product.title }}
+            {{ translateProductText(product.title, locale) }}
           </h3>
         </div>
       </NuxtLink>

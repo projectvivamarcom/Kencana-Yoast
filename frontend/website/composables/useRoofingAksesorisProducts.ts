@@ -46,7 +46,7 @@ export const useRoofingAksesorisProducts = () => {
     return [
       {
         id: 'nok-cropping',
-        name: 'Nok Cropping',
+        name: isEn ? 'Cropping Ridge Cap' : 'Nok Cropping',
         modelTag: 'Precision Interlock',
         category: 'nok',
         categoryLabel: isEn ? 'Ridge Capping' : 'Nok / Ridge Capping',
@@ -64,7 +64,7 @@ export const useRoofingAksesorisProducts = () => {
       },
       {
         id: 'nok-genteng',
-        name: 'Nok Genteng',
+        name: isEn ? 'Metal Tile Ridge Cap' : 'Nok Genteng',
         modelTag: 'Classic Ridge Cap',
         category: 'nok',
         categoryLabel: isEn ? 'Ridge Capping' : 'Nok / Ridge Capping',
@@ -81,7 +81,7 @@ export const useRoofingAksesorisProducts = () => {
       },
       {
         id: 'nok-bulat',
-        name: 'Nok Bulat',
+        name: isEn ? 'Round Ridge Cap' : 'Nok Bulat',
         modelTag: 'Half-Round Curve',
         category: 'nok',
         categoryLabel: isEn ? 'Ridge Capping' : 'Nok / Ridge Capping',
@@ -99,7 +99,7 @@ export const useRoofingAksesorisProducts = () => {
       },
       {
         id: 'nok-standar-segitiga',
-        name: 'Nok Standar (Segitiga)',
+        name: isEn ? 'Standard Triangular Ridge Cap' : 'Nok Standar (Segitiga)',
         modelTag: 'Universal V-Ridge',
         category: 'nok',
         categoryLabel: isEn ? 'Ridge Capping' : 'Nok / Ridge Capping',
@@ -117,7 +117,7 @@ export const useRoofingAksesorisProducts = () => {
       },
       {
         id: 'nok-lengkung',
-        name: 'Nok Lengkung',
+        name: isEn ? 'Curved Roof Ridge Cap' : 'Nok Lengkung',
         modelTag: 'Crimped Curved',
         category: 'nok',
         categoryLabel: isEn ? 'Ridge Capping' : 'Nok / Ridge Capping',
@@ -134,7 +134,7 @@ export const useRoofingAksesorisProducts = () => {
       },
       {
         id: 'nok-spc',
-        name: 'Nok SPC',
+        name: isEn ? 'SPC Ridge Cap' : 'Nok SPC',
         modelTag: 'Standing Seam Ridge',
         category: 'nok',
         categoryLabel: isEn ? 'Ridge Capping' : 'Nok / Ridge Capping',
@@ -152,7 +152,7 @@ export const useRoofingAksesorisProducts = () => {
       },
       {
         id: 'turbin-ventilator',
-        name: 'Turbin Ventilator',
+        name: isEn ? 'Turbine Ventilator' : 'Turbin Ventilator',
         modelTag: 'Wind-Driven Eco Ventilator',
         category: 'ventilasi',
         categoryLabel: isEn ? 'Ventilation & Circulation' : 'Ventilasi & Sirkulasi',
@@ -252,7 +252,7 @@ export const useRoofingAksesorisProducts = () => {
         ? 'Roofing Sub Products / Accessories - Kencana Light Steel Specialist'
         : 'Sub Produk Roofing & Walling / Aksesoris - Kencana Ahlinya Baja Ringan',
       description: isEn
-        ? 'Lightweight steel roofing and wall accessories collection from KENCANA. Range of ridge capping options (Nok Cropping, Nok Genteng, Nok Bulat, Nok Standar, Nok Lengkung, Nok SPC) and eco-friendly Turbine Ventilators.'
+        ? 'Lightweight steel roofing and wall accessories collection from KENCANA. Range of ridge capping options (Cropping Ridge Cap, Metal Tile Ridge Cap, Round Ridge Cap, Standard Triangular Ridge Cap, Curved Roof Ridge Cap, SPC Ridge Cap) and eco-friendly Turbine Ventilators.'
         : 'Koleksi aksesoris atap dan dinding baja ringan KENCANA. Ragam pilihan nok penutup bubungan (Nok Cropping, Nok Genteng, Nok Bulat, Nok Standar Segitiga, Nok Lengkung, Nok SPC) serta Turbin Ventilator ramah lingkungan.',
       ogImage: '/assets/roofing-walling/aksesoris/nok-cropping.png'
     }

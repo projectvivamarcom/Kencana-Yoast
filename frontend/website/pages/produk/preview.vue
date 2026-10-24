@@ -221,11 +221,12 @@ const hasShowcase = computed(() => isSectionVisible('showcase') && showcaseItems
 const activeNavSection = ref('Spesifikasi')
 const navSections = computed(() => {
   const sections = []
-  if (hasSpecs.value) sections.push({ id: 'Spesifikasi', label: 'Spesifikasi' })
-  if (hasFeatures.value) sections.push({ id: 'Fitur&Keunggulan', label: 'Fitur & Keunggulan' })
-  if (hasTypes.value) sections.push({ id: 'Tipe', label: 'Tipe' })
-  if (hasAccessories.value) sections.push({ id: 'Aksesoris&Penunjang', label: 'Aksesori & Penunjang' })
-  if (hasInstallation.value) sections.push({ id: 'Instalasi', label: 'Instalasi' })
+  const isEn = locale.value === 'en'
+  if (hasSpecs.value) sections.push({ id: 'Spesifikasi', label: isEn ? 'Specifications' : 'Spesifikasi' })
+  if (hasFeatures.value) sections.push({ id: 'Fitur&Keunggulan', label: isEn ? 'Features & Advantages' : 'Fitur & Keunggulan' })
+  if (hasTypes.value) sections.push({ id: 'Tipe', label: isEn ? 'Types' : 'Tipe' })
+  if (hasAccessories.value) sections.push({ id: 'Aksesoris&Penunjang', label: isEn ? 'Accessories & Support' : 'Aksesori & Penunjang' })
+  if (hasInstallation.value) sections.push({ id: 'Instalasi', label: isEn ? 'Installation' : 'Instalasi' })
   return sections
 })
 

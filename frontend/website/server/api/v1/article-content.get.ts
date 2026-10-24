@@ -8,8 +8,19 @@ try {
   dns.setDefaultResultOrder('ipv4first')
 } catch {}
 
-const contentEnPath = path.resolve(process.cwd(), 'locales/articles_content_en.json')
-const wpArticlesPath = path.resolve(process.cwd(), 'server/data/wordpress_articles.json')
+function resolvePath(rel: string): string {
+  const candidates = [
+    path.resolve(process.cwd(), rel),
+    path.resolve(process.cwd(), 'frontend/website', rel)
+  ]
+  for (const c of candidates) {
+    if (fs.existsSync(c)) return c
+  }
+  return path.resolve(process.cwd(), rel)
+}
+
+const contentEnPath = resolvePath('locales/articles_content_en.json')
+const wpArticlesPath = resolvePath('server/data/wordpress_articles.json')
 
 let articlesContentEnCache: Record<string, string> = {}
 let wpArticlesCache: any[] = []
@@ -155,4 +166,3 @@ export default defineEventHandler(async (event) => {
     }
   }
 })
-

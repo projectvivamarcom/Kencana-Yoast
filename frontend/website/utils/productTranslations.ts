@@ -274,6 +274,10 @@ export const FEATURE_TITLES_EN: ProductTextMap = {
   'atap 5 gelombang kokoh': 'Sturdy 5-Wave Roof',
   'baut khusus ber-ring epdm kedap air': 'Special EPDM Watertight Ring Fastener Screw',
   'nok atap standart': 'Standard Triangular Ridge Cap',
+  'nok standar (segitiga)': 'Standard Triangular Ridge Cap',
+  'nok standar segitiga': 'Standard Triangular Ridge Cap',
+  'nok standar': 'Standard Triangular Ridge Cap',
+  'nok standart': 'Standard Triangular Ridge Cap',
   'dirancang khusus menutup puncak atap genteng metal': 'Custom Designed for Metal Tile Peak Sealing',
   'perlindungan total dari tempias air hujan & debu': 'Total Protection Against Driving Rain & Dust',
   'harmoni sempurna dengan genteng metal kencana': 'Perfect Harmony with Kencana Metal Tiles',
@@ -283,7 +287,8 @@ export const FEATURE_TITLES_EN: ProductTextMap = {
   'geometri trapesium tegas menambah kekakuan struktur nok': 'Trapezoidal Geometry Boosts Structural Ridge Rigidity',
   'perlindungan maksimal dari air hujan & debu lingkungan': 'Maximum Protection Against Rain & Environmental Dust',
   'kekuatan struktural puncak bebas karat': 'Rust-Free Peak Structural Strength',
-  'nok spc': 'SPC Ridge Cap (Special Profile Cap)',
+  'nok spc': 'SPC Ridge Cap',
+  'nok spc (special profile cap)': 'SPC Ridge Cap (Special Profile Cap)',
   'sirkulasi udara alami 24 jam tanpa biaya listrik': '24-Hour Natural Air Circulation with Zero Electricity',
   'menurunkan suhu ruangan & menghilangkan kelembapan': 'Lowers Room Temperature & Eliminates Humidity',
   'konstruksi aluminium tahan karat & bearing halus': 'Rust-Proof Aluminum Construction & Smooth Bearings',
@@ -324,24 +329,35 @@ export const FEATURE_TITLES_EN: ProductTextMap = {
   'bubungan nok setengah lingkaran': 'Semi-Circular Round Ridge Cap',
   'sekrup pengikat drywall / gypsum': 'Drywall / Gypsum Fastener Screw',
   'genteng cakra': 'Cakra Metal Tile',
+  'genteng cakra 1 susun (1x4 daun)': 'Cakra Metal Tile 1-Tier (1x4 Leaves)',
+  'genteng cakra 2 susun (2x4 daun)': 'Cakra Metal Tile 2-Tier (2x4 Leaves)',
   'bobot ekstra ringan, solusi wilayah gempa & lahan gambut': 'Ultra-Lightweight: Safest Solution for Seismic & Peatland Areas',
   'desain klasik dengan presisi interlocking kedap air': 'Classic Aesthetics with Precision Watertight Interlocking',
   'estetika tradisional elegan & perlindungan tahan karat': 'Elegant Traditional Aesthetics with Anti-Rust Protection',
   'genteng klasik': 'Classic Metal Tile',
+  'genteng klasik 1 susun (1x4 daun)': 'Classic Metal Tile 1-Tier (1x4 Leaves)',
+  'genteng klasik 2 susun (2x4 daun)': 'Classic Metal Tile 2-Tier (2x4 Leaves)',
   'finishing pasir batu alam peredam suara & penahan panas': 'Natural Stone Finish: Sound Damping & Heat Barrier',
   'profil cekungan besar dengan sambungan kedap air': 'Deep Valley Profile with Watertight Interlock Seams',
   'bentuk gelombang kokoh tahan beban & anti karat': 'Heavy-Duty Wave Ribs: High Load Capacity & Anti-Rust',
   'genteng rocky': 'Rocky Metal Tile',
+  'genteng rocky 1 susun (1x4 daun)': 'Rocky Metal Tile 1-Tier (1x4 Leaves)',
+  'genteng rocky 2 susun (2x4 daun)': 'Rocky Metal Tile 2-Tier (2x4 Leaves)',
   'cekungan ekstra besar, aliran air maksimal & cepat': 'Extra-Large Valleys: Fast & Maximum Water Runoff',
   'sambungan overlap rapat anti-bocor & anti-badai': 'Watertight Overlap Seam: Storm & Leak Proof',
   'profil gelombang mantap & baja ringan zinium prima': 'Robust Wave Profile & Premium Zinium Steel',
   'genteng tora - tora': 'Tora-Tora Metal Tile',
   'genteng tora-tora': 'Tora-Tora Metal Tile',
+  'genteng tora-tora 1 susun (1x4 daun)': 'Tora-Tora Metal Tile 1-Tier (1x4 Leaves)',
+  'genteng tora-tora 2 susun (2x4 daun)': 'Tora-Tora Metal Tile 2-Tier (2x4 Leaves)',
+  'genteng tora - tora 1 susun (1x4 daun)': 'Tora-Tora Metal Tile 1-Tier (1x4 Leaves)',
+  'genteng tora - tora 2 susun (2x4 daun)': 'Tora-Tora Metal Tile 2-Tier (2x4 Leaves)',
   'solusi penutup puncak sempurna untuk atap melengkung': 'Perfect Peak Enclosure Solution for Curved Roofs',
   'melindungi celah kubah dari air hujan & debu ekstrem': 'Protects Dome Gaps from Extreme Rain & Dust',
   'aplikasi puncak kubah rapi & bebas karat': 'Neat & Rust-Free Dome Peak Application',
   'model atap busur tanpa sambungan': 'Seamless Arched Roof Model',
   'nok atap lengkung': 'Curved Roof Ridge Cap',
+  'nok lengkung': 'Curved Roof Ridge Cap',
   'desain melengkung aerodinamis memecah angin kencang': 'Aerodynamic Curved Design Breaks Strong Winds',
   'sambungan overlap rapat anti bocor & anti tempias': 'Tight Overlap Seam: Leak-Proof & Anti-Splash',
   'estetika lengkung modern & bebas karat': 'Modern Curved Aesthetics & Rust-Free Protection',
@@ -659,94 +675,94 @@ export const FEATURE_DESCS_EN: ProductTextMap = {
   'mudah dipasangan dan ramah lingkungan': 'Easy to install and environmentally friendly.',
   'meredam panas sinar matahari menjaga ruangan tetap sejuk': 'Reflects solar heat, keeping indoor spaces cool.',
   'memberikan ketahanan tinggi terhadap kebocoran air hujan': 'Provides high resistance against rainwater leakage.',
-  'kapasitas aliran air maksimal untuk curah hujan tinggi': 'Kapasitas aliran air maksimal untuk curah hujan tinggi',
-  'sekrup sds anti karat dilengkapi topi pelindung seal karet upvc kedap air untuk mencegah celah pada lubang sekrup.': 'Sekrup SDS anti karat dilengkapi topi pelindung seal karet uPVC kedap air untuk mencegah celah pada lubang sekrup.',
-  'dengan bentang sayap 350 mm dan tinggi puncak 120 mm, nok standar kencana dapat menyesuaikan berbagai sudut kemiringan atap (15° hingga 45°), memberikan penutupan bubungan yang kedap dan serbaguna.': 'Dengan bentang sayap 350 mm dan tinggi puncak 120 mm, Nok Standar KENCANA dapat menyesuaikan berbagai sudut kemiringan atap (15° hingga 45°), memberikan penutupan bubungan yang kedap dan serbaguna.',
-  'melindungi loteng dan plafon bangunan dari rembesan air hujan lebat disertai angin, sekaligus mencegah serangga dan hewan kecil bersarang di puncak atap.': 'Melindungi loteng dan plafon bangunan dari rembesan air hujan lebat disertai angin, sekaligus mencegah serangga dan hewan kecil bersarang di puncak atap.',
-  'lapisan zinium memberikan perlindungan jangka panjang terhadap karat dan korosi asam hujan di wilayah tropis indonesia.': 'Lapisan Zinium memberikan perlindungan jangka panjang terhadap karat dan korosi asam hujan di wilayah tropis Indonesia.',
-  'terbuat dari baja ringan bj. las g550 dengan kekuatan tarik minimal 550 mpa, memberikan daya tahan ekstra terhadap beban dan benturan.': 'Terbuat dari baja ringan Bj. LAS G550 dengan kekuatan tarik minimal 550 MPa, memberikan daya tahan ekstra terhadap beban dan benturan.',
+  'kapasitas aliran air maksimal untuk curah hujan tinggi': 'Maximum rainwater drainage capacity for high rainfall climates.',
+  'sekrup sds anti karat dilengkapi topi pelindung seal karet upvc kedap air untuk mencegah celah pada lubang sekrup.': 'Anti-rust SDS screws with watertight uPVC rubber seal caps to eliminate screw penetration gaps.',
+  'dengan bentang sayap 350 mm dan tinggi puncak 120 mm, nok standar kencana dapat menyesuaikan berbagai sudut kemiringan atap (15° hingga 45°), memberikan penutupan bubungan yang kedap dan serbaguna.': 'With a 350 mm wingspan and 120 mm peak height, KENCANA Standard Ridge Cap adapts to various roof pitches (15° to 45°), providing versatile, watertight peak coverage.',
+  'melindungi loteng dan plafon bangunan dari rembesan air hujan lebat disertai angin, sekaligus mencegah serangga dan hewan kecil bersarang di puncak atap.': 'Shields building attics and ceilings from heavy wind-driven rain while preventing pests and small animals from nesting along the ridge peak.',
+  'lapisan zinium memberikan perlindungan jangka panjang terhadap karat dan korosi asam hujan di wilayah tropis indonesia.': 'Zinium coating delivers long-term barrier protection against rust and acid rain corrosion across tropical climates.',
+  'terbuat dari baja ringan bj. las g550 dengan kekuatan tarik minimal 550 mpa, memberikan daya tahan ekstra terhadap beban dan benturan.': 'Fabricated from high-tensile Bj. LAS G550 steel with a minimum tensile strength of 550 MPa, ensuring superior impact and load resistance.',
   'bobot yang ringan memudahkan pemasangan serta mengurangi beban pada struktur rangka atap.': 'Lightweight structure facilitates easy assembly and reduces roof framing dead load.',
   'diproduksi dengan teknologi modern untuk hasil yang presisi, rapi': 'Manufactured with advanced technology for high precision and clean, plumb results.',
   'dirancang untuk menghadapi panas terik, hujan deras, dan kelembapan tinggi tanpa mengurangi kualitas dan daya tahannya.': 'Engineered to withstand intense tropical sun, torrential rains, and high humidity without degrading.',
   'menambah kesan elegan pada atap rumah anda': 'Adds an elegant, sophisticated touch to your residential roof facade.',
   'dilengkapi dengan pelapis aluminium seng yang melindungi dari korosi.': 'Equipped with aluminum-zinc protective coating providing multi-decade corrosion defense.',
-  'profil atap gelombang simetris 1000 mm yang umum dipadukan dengan nok standart.': 'Profil atap gelombang simetris 1000 mm yang umum dipadukan dengan Nok Standart.',
-  'atap 5 gelombang dengan alur pengaman anti kebocoran tinggi.': 'Atap 5 gelombang dengan alur pengaman anti kebocoran tinggi.',
+  'profil atap gelombang simetris 1000 mm yang umum dipadukan dengan nok standart.': '1000 mm symmetrical corrugated roof profile commonly paired with Standard Ridge Caps.',
+  'atap 5 gelombang dengan alur pengaman anti kebocoran tinggi.': '5-wave roof profile with high-integrity anti-leak capillary grooves.',
   'sekrup pengunci nok pada gelombang atap dengan washer karet epdm elastis tahan panas.': 'Ridge cap fastener screws with heat-resistant elastic EPDM rubber washers preventing leaks.',
-  'bentuk sudut dan sayap nok yang disesuaikan secara akurat dengan kemiringan atap genteng metal, memberikan kerapatan sempurna pada pertemuan puncak serta jurai luar bangunan hunian.': 'Bentuk sudut dan sayap nok yang disesuaikan secara akurat dengan kemiringan atap genteng metal, memberikan kerapatan sempurna pada pertemuan puncak serta jurai luar bangunan hunian.',
-  'mencegah air hujan angin menerobos ke bagian bawah rangka atap sekaligus mempercantik garis estetika arsitektur mahkota atap bangunan anda.': 'Mencegah air hujan angin menerobos ke bagian bawah rangka atap sekaligus mempercantik garis estetika arsitektur mahkota atap bangunan Anda.',
-  'menyatu rapi dengan garis lekuk genteng metal menghadirkan mahkota atap hunian yang kokoh, elegan, dan tahan bocor seumur bangunan.': 'Menyatu rapi dengan garis lekuk genteng metal menghadirkan mahkota atap hunian yang kokoh, elegan, dan tahan bocor seumur bangunan.',
-  'genteng metal tradisional dengan profil gelombang anggun dan bobot ekstra ringan.': 'Genteng metal tradisional dengan profil gelombang anggun dan bobot ekstra ringan.',
-  'genteng metal berpasir alami peredam bising hujan lebat dan penahan panas surya.': 'Genteng metal berpasir alami peredam bising hujan lebat dan penahan panas surya.',
-  'baut pengikat nok pada reng baja ringan dengan ring washer karet epdm elastis anti bocor.': 'Baut pengikat nok pada reng baja ringan dengan ring washer karet EPDM elastis anti bocor.',
-  'profil tekukan spc (special profile cap) memberikan momen inersia yang tinggi sehingga lembaran nok tidak mudah melengkung atau bergetar saat diterpa angin kencang.': 'Profil tekukan SPC (Special Profile Cap) memberikan momen inersia yang tinggi sehingga lembaran nok tidak mudah melengkung atau bergetar saat diterpa angin kencang.',
-  'menutup celah di puncak atap secara rapat dan kuat, menjaga area bawah atap tetap kering, bersih, dan bebas bocor.': 'Menutup celah di puncak atap secara rapat dan kuat, menjaga area bawah atap tetap kering, bersih, dan bebas bocor.',
-  'profil tekukan khusus spc meningkatkan daya tahan terhadap benturan dan getaran angin tanpa risiko berkarat.': 'Profil tekukan khusus SPC meningkatkan daya tahan terhadap benturan dan getaran angin tanpa risiko berkarat.',
-  'atap gelombang simetris 1000 mm yang sangat cocok menggunakan nok spc.': 'Atap gelombang simetris 1000 mm yang sangat cocok menggunakan Nok SPC.',
+  'bentuk sudut dan sayap nok yang disesuaikan secara akurat dengan kemiringan atap genteng metal, memberikan kerapatan sempurna pada pertemuan puncak serta jurai luar bangunan hunian.': 'Ridge angle and flange geometry precision-matched to metal tile roof pitches, providing seamless sealing at peaks and hip intersections.',
+  'mencegah air hujan angin menerobos ke bagian bawah rangka atap sekaligus mempercantik garis estetika arsitektur mahkota atap bangunan anda.': 'Prevents wind-driven rain from penetrating the roof framing while refining architectural roofline aesthetics.',
+  'menyatu rapi dengan garis lekuk genteng metal menghadirkan mahkota atap hunian yang kokoh, elegan, dan tahan bocor seumur bangunan.': 'Blends seamlessly with metal tile contours to create a sturdy, elegant, and lifetime leak-free roof crown.',
+  'genteng metal tradisional dengan profil gelombang anggun dan bobot ekstra ringan.': 'Traditional metal roof tile featuring graceful wave curves and ultra-lightweight performance.',
+  'genteng metal berpasir alami peredam bising hujan lebat dan penahan panas surya.': 'Natural stone-coated metal tile dampening heavy rain noise and blocking solar radiation.',
+  'baut pengikat nok pada reng baja ringan dengan ring washer karet epdm elastis anti bocor.': 'Ridge cap fasteners for lightweight steel battens equipped with elastic EPDM rubber washers preventing leaks.',
+  'profil tekukan spc (special profile cap) memberikan momen inersia yang tinggi sehingga lembaran nok tidak mudah melengkung atau bergetar saat diterpa angin kencang.': 'Special Profile Cap (SPC) bends deliver high moment of inertia, preventing ridge sheets from flexing or vibrating under wind gusts.',
+  'menutup celah di puncak atap secara rapat dan kuat, menjaga area bawah atap tetap kering, bersih, dan bebas bocor.': 'Firmly and tightly seals roof ridge gaps, keeping sub-roof areas clean, dry, and completely leak-free.',
+  'profil tekukan khusus spc meningkatkan daya tahan terhadap benturan dan getaran angin tanpa risiko berkarat.': 'Engineered SPC profile contours enhance resistance against impact and wind vibrations without corrosion risk.',
+  'atap gelombang simetris 1000 mm yang sangat cocok menggunakan nok spc.': '1000 mm symmetrical corrugated roof profile perfectly paired with SPC Ridge Caps.',
   'baut pengunci nok pada gelombang atap dengan washer karet epdm elastis tahan panas.': 'Ridge cap fastener screws with heat-resistant elastic EPDM rubber washers.',
   'zinium natural spangle': 'Zinium Natural Spangle',
   'charcoal black': 'Charcoal Black',
   'solid white': 'Solid White',
-  'bekerja secara otomatis memanfaatkan perbedaan tekanan termal (thermosiphon) dan hembusan angin luar untuk memutar sirip turbin, mengeluarkan hawa panas dan polutan udara secara terus menerus.': 'Bekerja secara otomatis memanfaatkan perbedaan tekanan termal (thermosiphon) dan hembusan angin luar untuk memutar sirip turbin, mengeluarkan hawa panas dan polutan udara secara terus menerus.',
-  'membantu meningkatkan produktivitas kerja dengan menciptakan lingkungan kerja pabrik atau gudang yang sejuk, kering, dan bebas dari pengap.': 'Membantu meningkatkan produktivitas kerja dengan menciptakan lingkungan kerja pabrik atau gudang yang sejuk, kering, dan bebas dari pengap.',
-  'material aluminium tahan cuaca dengan sistem putaran bearing kedap debu dan air, berputar hening tanpa suara bising.': 'Material aluminium tahan cuaca dengan sistem putaran bearing kedap debu dan air, berputar hening tanpa suara bising.',
-  'terbuat dari material berkualitas tinggi yang kuat, kokoh, dan presisi untuk hasil pemasangan yang sempurna.': 'Terbuat dari material berkualitas tinggi yang kuat, kokoh, dan presisi untuk hasil pemasangan yang sempurna.',
-  'ukuran yang akurat dan konsisten memastikan pemasangan lebih mudah dan rapi tanpa celah.': 'Ukuran yang akurat dan konsisten memastikan pemasangan lebih mudah dan rapi tanpa celah.',
-  'dirancang untuk mempermudah proses instalasi plafon, cocok untuk berbagai jenis proyek konstruksi.': 'Dirancang untuk mempermudah proses instalasi plafon, cocok untuk berbagai jenis proyek konstruksi.',
-  'finishing halus dan rapi memberikan kesan lebih estetik dan premium pada hasil akhir pemasangan.': 'Finishing halus dan rapi memberikan kesan lebih estetik dan premium pada hasil akhir pemasangan.',
-  'plat penyesuai lekuk gelombang atap spandek untuk dudukan pangkon turbin yang rata dan kedap air.': 'Plat penyesuai lekuk gelombang atap spandek untuk dudukan pangkon turbin yang rata dan kedap air.',
-  'baut pengunci pangkon turbin pada gording baja dengan washer karet epdm elastis anti bocor.': 'Baut pengunci pangkon turbin pada gording baja dengan washer karet EPDM elastis anti bocor.',
-  'sesuai uu sni no. 8399 2017': 'Sesuai UU SNI NO. 8399 2017',
-  'sudah memiliki sni bjlas 4096:2007/2019': 'Sudah memiliki SNI BjLAS 4096:2007/2019',
-  'sehingga kekuatan produk lebih kuat dan kokoh': 'Sehingga kekuatan produk lebih kuat dan kokoh',
-  'desain profil inovatif yang resmi bersertifikat haki': 'Desain profil inovatif yang resmi bersertifikat HAKI',
-  'untuk perhitungan struktur rangka dan beban': 'Untuk perhitungan struktur rangka dan beban',
-  'teruji laboratorium independen untuk memastikan kekuatan tarik maksimal': 'Teruji laboratorium independen untuk memastikan kekuatan tarik maksimal',
-  'kristalisasi spangle baja nampak jelas menandakan mutu lapisan optimal': 'Kristalisasi spangle baja nampak jelas menandakan mutu lapisan optimal',
-  'material galvalum bahan yang dikenal memiliki daya tahan terhadap karat dan korosi': 'Material galvalum bahan yang dikenal memiliki daya tahan terhadap karat dan korosi',
-  'self drilling screw (sds),juga disebut sekrup tek, mirip dengan sekrup lembaran logam, tetapi dengan ujung ‘model mata bor’ yang mengebor sendiri lubang pilotnya.': 'Self Drilling Screw (SDS),juga disebut sekrup TEK, mirip dengan sekrup lembaran logam, tetapi dengan ujung ‘model mata bor’ yang mengebor sendiri lubang pilotnya.',
-  'menghasilkan celah estetis 1 cm seragam di sekeliling ruangan, menciptakan kesan plafon melayang yang modern dan minimalis.': 'Menghasilkan celah estetis 1 cm seragam di sekeliling ruangan, menciptakan kesan plafon melayang yang modern dan minimalis.',
-  'mengeliminir pertemuan langsung antara papan gypsum dengan dinding acian, mencegah retak rambut pada sambungan perimeter akibat getaran atau pergerakan struktur.': 'Mengeliminir pertemuan langsung antara papan gypsum dengan dinding acian, mencegah retak rambut pada sambungan perimeter akibat getaran atau pergerakan struktur.',
-  'terbuat dari baja lapis aluminium-zinc berdaya tahan tinggi yang tidak memuai, anti lapuk, dan tahan korosi dalam kelembaban tinggi.': 'Terbuat dari baja lapis aluminium-zinc berdaya tahan tinggi yang tidak memuai, anti lapuk, dan tahan korosi dalam kelembaban tinggi.',
-  'batang hollow pengaku dan pembagi jarak rangka plafon yang disambung secara presisi ke bibir shadow line.': 'Batang hollow pengaku dan pembagi jarak rangka plafon yang disambung secara presisi ke bibir Shadow Line.',
-  'siku penumpu perimeter dinding untuk bagian ruangan atau area plafon yang tidak menggunakan celah tali air.': 'Siku penumpu perimeter dinding untuk bagian ruangan atau area plafon yang tidak menggunakan celah tali air.',
-  'sekrup berkepala bugle tajam dengan black phosphated coating, mengikat kuat papan gypsum ke rangka tanpa meleset.': 'Sekrup berkepala bugle tajam dengan black phosphated coating, mengikat kuat papan gypsum ke rangka tanpa meleset.',
-  'pita kertas berpori dan compound kompon perata untuk menyempurnakan pertemuan batas gypsum dan celah shadow line.': 'Pita kertas berpori dan compound kompon perata untuk menyempurnakan pertemuan batas gypsum dan celah shadow line.',
-  'memiliki banyak gelombang simetris yang memperkuat kekakuan lembaran genteng dalam menampung debit curah hujan deras tropis dan mencegah terjadinya luapan air.': 'Memiliki banyak gelombang simetris yang memperkuat kekakuan lembaran genteng dalam menampung debit curah hujan deras tropis dan mencegah terjadinya luapan air.',
-  'dilengkapi alur kapiler interlocking presisi tinggi pada bagian sambungan samping, memastikan tidak ada celah air merembes bahkan saat diterpa angin kencang.': 'Dilengkapi alur kapiler interlocking presisi tinggi pada bagian sambungan samping, memastikan tidak ada celah air merembes bahkan saat diterpa angin kencang.',
-  'dibuat dengan bahan dasar baja lapis zinium berkekuatan tinggi yang tahan terhadap cuaca ekstrem serta tidak membebani struktur konstruksi atap bangunan.': 'Dibuat dengan bahan dasar baja lapis Zinium berkekuatan tinggi yang tahan terhadap cuaca ekstrem serta tidak membebani struktur konstruksi atap bangunan.',
-  'aliran pembuangan limpasan air hujan lebih optimal mencegah genangan dan luapan.': 'Aliran pembuangan limpasan air hujan lebih optimal mencegah genangan dan luapan.',
-  'bobot yang lebih ringan memudahkan pemasangan': 'Bobot yang lebih ringan memudahkan pemasangan',
-  'jarak dan panjang dapat disesuaikan dengan kebutuhan rangka atap': 'Jarak dan panjang dapat disesuaikan dengan kebutuhan rangka atap',
-  'bobot ekstra ringan mengurangi beban mati struktur rangka bangunan.': 'Bobot ekstra ringan mengurangi beban mati struktur rangka bangunan.',
-  'tersedia beragam pilihan warna elegan yang selaras dengan konsep hunian.': 'Tersedia beragam pilihan warna elegan yang selaras dengan konsep hunian.',
-  'penutup bubungan genteng metal dengan lekukan pas menutup rapat pertemuan puncak genteng cakra dari tempias air.': 'Penutup bubungan genteng metal dengan lekukan pas menutup rapat pertemuan puncak genteng Cakra dari tempias air.',
-  'pilihan nok melengkung aerodinamis memberikan kesan atap klasik tradisional yang rapi dan elegan.': 'Pilihan nok melengkung aerodinamis memberikan kesan atap klasik tradisional yang rapi dan elegan.',
-  'sekrup ini biasanya memiliki ulir yang lebih dalam dan titik yang tajam, serta seringkali dilapis fosfat untuk mencegah korosi.': 'Sekrup ini biasanya memiliki ulir yang lebih dalam dan titik yang tajam, serta seringkali dilapis fosfat untuk mencegah korosi.',
-  'dengan berat hanya 1/10 dari genteng beton atau keramik konvensional, genteng klasik kencana meringankan beban konstruksi bangunan secara signifikan, menjadikannya sangat aman untuk struktur di zona rawan gempa maupun tanah gambut.': 'Dengan berat hanya 1/10 dari genteng beton atau keramik konvensional, Genteng Klasik KENCANA meringankan beban konstruksi bangunan secara signifikan, menjadikannya sangat aman untuk struktur di zona rawan gempa maupun tanah gambut.',
-  'menggabungkan keindahan lekuk atap tradisional nusantara dengan keandalan teknologi pelipatan baja modern dan alur kapiler samping yang memutus rembesan air hujan akibat daya hisap kapilaritas.': 'Menggabungkan keindahan lekuk atap tradisional Nusantara dengan keandalan teknologi pelipatan baja modern dan alur kapiler samping yang memutus rembesan air hujan akibat daya hisap kapilaritas.',
-  'hadir dengan lekukan khas genteng tradisional nusantara berpadu baja lapis seng-aluminium kualitas prima yang anti bocor dan tahan korosi puluhan tahun.': 'Hadir dengan lekukan khas genteng tradisional nusantara berpadu baja lapis seng-aluminium kualitas prima yang anti bocor dan tahan korosi puluhan tahun.',
-  'penutup bubungan genteng metal dengan lekukan pas menutup rapat pertemuan puncak genteng klasik dari tempias air.': 'Penutup bubungan genteng metal dengan lekukan pas menutup rapat pertemuan puncak genteng Klasik dari tempias air.',
-  'lapisan butiran batu alam alami yang terikat kuat pada permukaan baja zinium secara efektif mereduksi kebisingan rintik hujan lebat tropis serta menahan radiasi panas matahari, membuat ruangan di bawahnya jauh lebih sejuk dan hening.': 'Lapisan butiran batu alam alami yang terikat kuat pada permukaan baja Zinium secara efektif mereduksi kebisingan rintik hujan lebat tropis serta menahan radiasi panas matahari, membuat ruangan di bawahnya jauh lebih sejuk dan hening.',
-  'kombinasi lekukan gelombang yang mampu menampung debit air hujan berkapasitas tinggi serta sistem overlap dengan alur kapiler ganda menjamin atap bebas rembesan dan tidak bocor dalam kondisi cuaca paling ekstrem sekalipun.': 'Kombinasi lekukan gelombang yang mampu menampung debit air hujan berkapasitas tinggi serta sistem overlap dengan alur kapiler ganda menjamin atap bebas rembesan dan tidak bocor dalam kondisi cuaca paling ekstrem sekalipun.',
-  'struktur profil berkarakter kuat memberikan ketahanan terhadap beban lentur dan benturan, dilapisi zinium berkualitas tinggi yang anti karat.': 'Struktur profil berkarakter kuat memberikan ketahanan terhadap beban lentur dan benturan, dilapisi Zinium berkualitas tinggi yang anti karat.',
-  'penutup bubungan genteng metal dengan taburan pasir batu alam yang serasi dan menutup rapat titik temu atap dari tempias air.': 'Penutup bubungan genteng metal dengan taburan pasir batu alam yang serasi dan menutup rapat titik temu atap dari tempias air.',
-  'memiliki profil lengkung gelombang dengan kedalaman 25 mm, genteng tora-tora kencana memberikan kapasitas tampung dan laju alir air hujan terbesar untuk mencegah luapan air pada bidang atap luas di musim hujan tropis.': 'Memiliki profil lengkung gelombang dengan kedalaman 25 mm, Genteng Tora-Tora KENCANA memberikan kapasitas tampung dan laju alir air hujan terbesar untuk mencegah luapan air pada bidang atap luas di musim hujan tropis.',
-  'desain alur kapiler interlocking presisi tinggi pada sambungan samping menahan tekanan angin kencang sekaligus menghentikan penetrasi air kapiler, menjadikan atap hunian terlindungi sempurna.': 'Desain alur kapiler interlocking presisi tinggi pada sambungan samping menahan tekanan angin kencang sekaligus menghentikan penetrasi air kapiler, menjadikan atap hunian terlindungi sempurna.',
-  'kombinasi lekuk gelombang dalam yang kokoh dengan baja paduan zinium memberikan kekuatan mekanis tinggi sekaligus perlindungan terhadap karat.': 'Kombinasi lekuk gelombang dalam yang kokoh dengan baja paduan Zinium memberikan kekuatan mekanis tinggi sekaligus perlindungan terhadap karat.',
-  'penutup bubungan genteng metal dengan lekukan pas menutup rapat pertemuan puncak genteng tora-tora dari tempias air.': 'Penutup bubungan genteng metal dengan lekukan pas menutup rapat pertemuan puncak genteng Tora-Tora dari tempias air.',
-  'dibuat dengan teknologi crimping presisi tinggi, nok atap lengkung dirancang khusus untuk mengikuti lekukan bidang atap busur tanpa perlu dipaksa atau ditekuk manual di lapangan, menjamin hasil rapi dan kedap air.': 'Dibuat dengan teknologi crimping presisi tinggi, Nok Atap Lengkung dirancang khusus untuk mengikuti lekukan bidang atap busur tanpa perlu dipaksa atau ditekuk manual di lapangan, menjamin hasil rapi dan kedap air.',
-  'memberikan perlindungan optimal pada puncak kubah dan kanopi lengkung dari terpaan angin badai dan tempias air hujan deras.': 'Memberikan perlindungan optimal pada puncak kubah dan kanopi lengkung dari terpaan angin badai dan tempias air hujan deras.',
-  'terpasang sempurna mengikuti lengkungan atap kanopi dan gedung tanpa celah, memberikan perlindungan cuaca maksimal serta estetika modern.': 'Terpasang sempurna mengikuti lengkungan atap kanopi dan gedung tanpa celah, memberikan perlindungan cuaca maksimal serta estetika modern.',
+  'bekerja secara otomatis memanfaatkan perbedaan tekanan termal (thermosiphon) dan hembusan angin luar untuk memutar sirip turbin, mengeluarkan hawa panas dan polutan udara secara terus menerus.': 'Operates continuously without electricity by harnessing thermal thermosiphon differentials and natural wind to spin turbine vanes, exhausting hot air and indoor pollutants.',
+  'membantu meningkatkan produktivitas kerja dengan menciptakan lingkungan kerja pabrik atau gudang yang sejuk, kering, dan bebas dari pengap.': 'Boosts workplace productivity by maintaining cool, dry, and well-ventilated factory and warehouse environments.',
+  'material aluminium tahan cuaca dengan sistem putaran bearing kedap debu dan air, berputar hening tanpa suara bising.': 'Weather-resistant aluminum construction with dust and water-sealed bearings, ensuring smooth, silent 24/7 rotation.',
+  'terbuat dari material berkualitas tinggi yang kuat, kokoh, dan presisi untuk hasil pemasangan yang sempurna.': 'Crafted from premium, durable, and dimensionally accurate materials for a flawless, long-lasting assembly.',
+  'ukuran yang akurat dan konsisten memastikan pemasangan lebih mudah dan rapi tanpa celah.': 'Consistent dimensional accuracy ensures faster, gap-free, and aesthetically clean installation.',
+  'dirancang untuk mempermudah proses instalasi plafon, cocok untuk berbagai jenis proyek konstruksi.': 'Designed to streamline ceiling installation across diverse residential and commercial construction projects.',
+  'finishing halus dan rapi memberikan kesan lebih estetik dan premium pada hasil akhir pemasangan.': 'Smooth, refined factory finish delivers an aesthetically premium and polished look to completed ceilings.',
+  'plat penyesuai lekuk gelombang atap spandek untuk dudukan pangkon turbin yang rata dan kedap air.': 'Spandek roof profile adapter plate providing a level, watertight base for turbine ventilator installation.',
+  'baut pengunci pangkon turbin pada gording baja dengan washer karet epdm elastis anti bocor.': 'Turbine mounting base bolts for steel purlins with elastic EPDM washers preventing roof leaks.',
+  'sesuai uu sni no. 8399 2017': 'Compliant with Indonesian National Standard Law SNI NO. 8399 2017',
+  'sudah memiliki sni bjlas 4096:2007/2019': 'Certified with SNI BjLAS 4096:2007/2019 standards',
+  'sehingga kekuatan produk lebih kuat dan kokoh': 'Delivers enhanced structural strength and rigidity',
+  'desain profil inovatif yang resmi bersertifikat haki': 'Innovative profile design officially certified with IPR patent rights',
+  'untuk perhitungan struktur rangka dan beban': 'Engineered with MaxiCAD software for precise structural frame and load calculations',
+  'teruji laboratorium independen untuk memastikan kekuatan tarik maksimal': 'Rigorously tested by independent laboratories to guarantee maximum tensile strength',
+  'kristalisasi spangle baja nampak jelas menandakan mutu lapisan optimal': 'Distinct visible steel spangle crystallization indicating optimal coating quality',
+  'material galvalum bahan yang dikenal memiliki daya tahan terhadap karat dan korosi': 'Galvalume alloy material renowned for superior rust and corrosion resistance',
+  'self drilling screw (sds),juga disebut sekrup tek, mirip dengan sekrup lembaran logam, tetapi dengan ujung ‘model mata bor’ yang mengebor sendiri lubang pilotnya.': 'Self-drilling screw (SDS), also known as TEK screw, featuring a drill-point tip that creates its own pilot hole in steel framing.',
+  'menghasilkan celah estetis 1 cm seragam di sekeliling ruangan, menciptakan kesan plafon melayang yang modern dan minimalis.': 'Creates a crisp, uniform 1 cm perimeter shadow reveal, delivering a luxurious modern floating ceiling effect.',
+  'mengeliminir pertemuan langsung antara papan gypsum dengan dinding acian, mencegah retak rambut pada sambungan perimeter akibat getaran atau pergerakan struktur.': 'Eliminates direct contact between plasterboard and masonry walls, preventing perimeter hairline cracking from structural movement.',
+  'terbuat dari baja lapis aluminium-zinc berdaya tahan tinggi yang tidak memuai, anti lapuk, dan tahan korosi dalam kelembaban tinggi.': 'Made from high-grade aluminium-zinc coated steel that resists thermal expansion, rot, and high-humidity corrosion.',
+  'batang hollow pengaku dan pembagi jarak rangka plafon yang disambung secara presisi ke bibir shadow line.': 'Rigid hollow batten spacing members precision-connected to Shadow Line perimeter flanges.',
+  'siku penumpu perimeter dinding untuk bagian ruangan atau area plafon yang tidak menggunakan celah tali air.': 'Perimeter wall support angle for ceiling areas where architectural shadow reveals are not required.',
+  'sekrup berkepala bugle tajam dengan black phosphated coating, mengikat kuat papan gypsum ke rangka tanpa meleset.': 'Sharp bugle-head fasteners with black phosphate coating, securely driving gypsum boards into framing without stripping.',
+  'pita kertas berpori dan compound kompon perata untuk menyempurnakan pertemuan batas gypsum dan celah shadow line.': 'Porous joint paper tape and finishing compound to smoothly blend drywall edges with Shadow Line reveals.',
+  'memiliki banyak gelombang simetris yang memperkuat kekakuan lembaran genteng dalam menampung debit curah hujan deras tropis dan mencegah terjadinya luapan air.': 'Features multiple symmetrical ribs that enhance tile rigidity, handling heavy tropical downpours and preventing water overflow.',
+  'dilengkapi alur kapiler interlocking presisi tinggi pada bagian sambungan samping, memastikan tidak ada celah air merembes bahkan saat diterpa angin kencang.': 'Equipped with high-precision interlocking capillary grooves at side laps, ensuring zero water seepage even under high winds.',
+  'dibuat dengan bahan dasar baja lapis zinium berkekuatan tinggi yang tahan terhadap cuaca ekstrem serta tidak membebani struktur konstruksi atap bangunan.': 'Manufactured from high-strength Zinium steel that withstands extreme weather without overburdening the roof framing.',
+  'aliran pembuangan limpasan air hujan lebih optimal mencegah genangan dan luapan.': 'Optimized rainwater runoff discharge effectively prevents ponding and overflow.',
+  'bobot yang lebih ringan memudahkan pemasangan': 'Lighter weight makes handling and installation faster and easier.',
+  'jarak dan panjang dapat disesuaikan dengan kebutuhan rangka atap': 'Batten spacing and sheet length can be customized to match roof framing requirements.',
+  'bobot ekstra ringan mengurangi beban mati struktur rangka bangunan.': 'Ultra-lightweight profile reduces the dead load on building structural frames.',
+  'tersedia beragam pilihan warna elegan yang selaras dengan konsep hunian.': 'Available in a variety of elegant colors that harmonize with residential architectural concepts.',
+  'penutup bubungan genteng metal dengan lekukan pas menutup rapat pertemuan puncak genteng cakra dari tempias air.': 'Metal tile ridge cap precision-contoured to snugly seal the peak seams of Cakra tiles against wind-blown rain.',
+  'pilihan nok melengkung aerodinamis memberikan kesan atap klasik tradisional yang rapi dan elegan.': 'Aerodynamic curved ridge cap delivering a neat and elegant traditional classic roof appearance.',
+  'sekrup ini biasanya memiliki ulir yang lebih dalam dan titik yang tajam, serta seringkali dilapis fosfat untuk mencegah korosi.': 'Features deeper threads and a sharp piercing point, pre-coated with phosphate to prevent corrosion.',
+  'dengan berat hanya 1/10 dari genteng beton atau keramik konvensional, genteng klasik kencana meringankan beban konstruksi bangunan secara signifikan, menjadikannya sangat aman untuk struktur di zona rawan gempa maupun tanah gambut.': 'Weighing only 1/10 of conventional concrete or ceramic tiles, KENCANA Classic Tile substantially reduces structural dead loads, making it exceptionally safe for earthquake-prone zones and peat soil.',
+  'menggabungkan keindahan lekuk atap tradisional nusantara dengan keandalan teknologi pelipatan baja modern dan alur kapiler samping yang memutus rembesan air hujan akibat daya hisap kapilaritas.': 'Combines traditional Indonesian curved roof aesthetics with modern steel roll-forming technology and side capillary grooves to block water penetration from capillary action.',
+  'hadir dengan lekukan khas genteng tradisional nusantara berpadu baja lapis seng-aluminium kualitas prima yang anti bocor dan tahan korosi puluhan tahun.': 'Presents traditional heritage roof contours paired with premium zinc-aluminium coated steel for decades of leak-proof and corrosion-resistant performance.',
+  'penutup bubungan genteng metal dengan lekukan pas menutup rapat pertemuan puncak genteng klasik dari tempias air.': 'Metal tile ridge cap precision-contoured to snugly seal the peak seams of Klasik tiles against wind-blown rain.',
+  'lapisan butiran batu alam alami yang terikat kuat pada permukaan baja zinium secara efektif mereduksi kebisingan rintik hujan lebat tropis serta menahan radiasi panas matahari, membuat ruangan di bawahnya jauh lebih sejuk dan hening.': 'Natural stone granule coating firmly bonded to Zinium steel effectively dampens tropical rain noise and reflects solar radiation, keeping interiors cooler and quieter.',
+  'kombinasi lekukan gelombang yang mampu menampung debit air hujan berkapasitas tinggi serta sistem overlap dengan alur kapiler ganda menjamin atap bebas rembesan dan tidak bocor dalam kondisi cuaca paling ekstrem sekalipun.': 'High-capacity water runoff wave valleys paired with double capillary overlap seams ensure 100% watertight protection under the most extreme weather conditions.',
+  'struktur profil berkarakter kuat memberikan ketahanan terhadap beban lentur dan benturan, dilapisi zinium berkualitas tinggi yang anti karat.': 'Rigidly contoured profile offers high bending and impact resistance, protected by premium rust-resistant Zinium coating.',
+  'penutup bubungan genteng metal dengan taburan pasir batu alam yang serasi dan menutup rapat titik temu atap dari tempias air.': 'Metal tile ridge cap with matching natural stone granule finish, tightly sealing roof peak joints against wind-blown rain.',
+  'memiliki profil lengkung gelombang dengan kedalaman 25 mm, genteng tora-tora kencana memberikan kapasitas tampung dan laju alir air hujan terbesar untuk mencegah luapan air pada bidang atap luas di musim hujan tropis.': 'Engineered with 25 mm deep curved wave profiles, KENCANA Tora-Tora provides superior water drainage capacity to prevent rainwater overflow across expansive roof areas.',
+  'desain alur kapiler interlocking presisi tinggi pada sambungan samping menahan tekanan angin kencang sekaligus menghentikan penetrasi air kapiler, menjadikan atap hunian terlindungi sempurna.': 'Precision interlocking capillary grooves on side laps resist high wind pressure while halting capillary water intrusion for total home protection.',
+  'kombinasi lekuk gelombang dalam yang kokoh dengan baja paduan zinium memberikan kekuatan mekanis tinggi sekaligus perlindungan terhadap karat.': 'The combination of sturdy deep wave contours and Zinium alloy steel provides superior mechanical strength and lasting rust protection.',
+  'penutup bubungan genteng metal dengan lekukan pas menutup rapat pertemuan puncak genteng tora-tora dari tempias air.': 'Metal tile ridge cap precision-contoured to snugly seal the peak seams of Tora-Tora tiles against wind-blown rain.',
+  'dibuat dengan teknologi crimping presisi tinggi, nok atap lengkung dirancang khusus untuk mengikuti lekukan bidang atap busur tanpa perlu dipaksa atau ditekuk manual di lapangan, menjamin hasil rapi dan kedap air.': 'Manufactured with high-precision crimping technology, Curved Roof Ridge Caps follow arched roof contours without forcing on-site, ensuring a neat, watertight seal.',
+  'memberikan perlindungan optimal pada puncak kubah dan kanopi lengkung dari terpaan angin badai dan tempias air hujan deras.': 'Delivers optimal peak protection for domed and barrel-vault canopies against stormy winds and driving rain.',
+  'terpasang sempurna mengikuti lengkungan atap kanopi dan gedung tanpa celah, memberikan perlindungan cuaca maksimal serta estetika modern.': 'Mounts seamlessly along curved canopies and building arches without gaps, delivering maximum weather defense and modern aesthetics.',
   'lembaran atap gelombang yang diproses lengkung presisi pabrik.': 'Corrugated roof sheets factory crimp-curved with high dimensional precision.',
-  'bentuk setengah lingkaran yang halus tidak hanya menambah keindahan atap tetapi juga meminimalkan hambatan angin badai, menjadikannya pilihan sangat aman bagi wilayah pesisir dan dataran tinggi.': 'Bentuk setengah lingkaran yang halus tidak hanya menambah keindahan atap tetapi juga meminimalkan hambatan angin badai, menjadikannya pilihan sangat aman bagi wilayah pesisir dan dataran tinggi.',
-  'sistem tumpangan presisi antar-lembaran nok bulat memastikan tidak ada celah air merembes masuk ke bagian loteng atau plafon bangunan.': 'Sistem tumpangan presisi antar-lembaran nok bulat memastikan tidak ada celah air merembes masuk ke bagian loteng atau plafon bangunan.',
-  'memberikan sentuhan arsitektur mewah pada puncak atap dengan ketahanan anti korosi unggul dari baja zinium.': 'Memberikan sentuhan arsitektur mewah pada puncak atap dengan ketahanan anti korosi unggul dari baja Zinium.',
+  'bentuk setengah lingkaran yang halus tidak hanya menambah keindahan atap tetapi juga meminimalkan hambatan angin badai, menjadikannya pilihan sangat aman bagi wilayah pesisir dan dataran tinggi.': 'Smooth semi-circular profile elevates roof aesthetics while reducing aerodynamic wind drag, making it ideal for coastal and highland structures.',
+  'sistem tumpangan presisi antar-lembaran nok bulat memastikan tidak ada celah air merembes masuk ke bagian loteng atau plafon bangunan.': 'Precision lap system between round ridge pieces ensures zero water seepage into the attic space or ceiling envelope.',
+  'memberikan sentuhan arsitektur mewah pada puncak atap dengan ketahanan anti korosi unggul dari baja zinium.': 'Adds a luxurious architectural touch to roof peaks with superior corrosion resistance from Zinium steel.',
   'genteng metal klasik yang sangat serasi dipadukan dengan nok bulat melengkung.': 'Classic metal roof tiles matching beautifully with curved round ridge caps.',
   'genteng metal berpasir alami yang cocok menggunakan nok bulat varian rocky.': 'Natural stone-coated metal tiles paired with Rocky round ridge caps.',
-  'didesain presisi dengan lekukan cropping yang mengikuti kontur puncak lembaran atap, menutup sempurna ruang celah dari terpaan angin badai dan tempias air hujan deras.': 'Didesain presisi dengan lekukan cropping yang mengikuti kontur puncak lembaran atap, menutup sempurna ruang celah dari terpaan angin badai dan tempias air hujan deras.',
-  'terbuat dari material baja paduan seng-aluminium zinium berkualitas tinggi yang tahan terhadap paparan cuaca tropis ekstrem, panas matahari, dan asam air hujan.': 'Terbuat dari material baja paduan seng-aluminium Zinium berkualitas tinggi yang tahan terhadap paparan cuaca tropis ekstrem, panas matahari, dan asam air hujan.',
-  'menutup sempurna celah gelombang atap seng/baja ringan sehingga bebas dari tempias angin kencang dan rembesan air.': 'Menutup sempurna celah gelombang atap seng/baja ringan sehingga bebas dari tempias angin kencang dan rembesan air.',
+  'didesain presisi dengan lekukan cropping yang mengikuti kontur puncak lembaran atap, menutup sempurna ruang celah dari terpaan angin badai dan tempias air hujan deras.': 'Precision-designed with cropped flutes matching corrugated sheet contours, completely sealing peak voids against gale-force rain.',
+  'terbuat dari material baja paduan seng-aluminium zinium berkualitas tinggi yang tahan terhadap paparan cuaca tropis ekstrem, panas matahari, dan asam air hujan.': 'Made from premium Zinium zinc-aluminium alloy steel resistant to extreme tropical weather, intense sun, and acidic rainwater.',
+  'menutup sempurna celah gelombang atap seng/baja ringan sehingga bebas dari tempias angin kencang dan rembesan air.': 'Flawlessly seals corrugated lightweight steel roof gaps, eliminating wind-driven rain penetration and water seepage.',
   'sekrup pengunci nok pada gelombang atap dengan washer karet epdm elastis tahan panas dan anti bocor.': 'Ridge cap fastener screws with heat-resistant elastic EPDM rubber washers preventing leaks.',
   'komponen pelindung sisi pinggir dan perbatasan antara dinding dengan ujung nok cropping.': 'Protective flashing for perimeter roof edges and wall-to-cropping ridge transitions.',
   'profil atap gelombang simetris lebar 1000 mm yang sangat cocok dipadukan dengan nok cropping.': '1000 mm wide symmetrical corrugated roof profile perfectly paired with Cropping Ridge Caps.'
@@ -914,7 +930,18 @@ export const SPEC_LABELS_EN: ProductTextMap = {
   'aksesori & penunjang': 'Accessories & Support',
   'produk & aksesoris penunjang': 'Accessories & Support Products',
   'panduan instalasi': 'Installation Guide',
+  'panduan & petunjuk instalasi': 'Installation Guide & Instructions',
+  'panduan &amp; petunjuk instalasi': 'Installation Guide & Instructions',
+  'panduan dan petunjuk instalasi': 'Installation Guide & Instructions',
   'petunjuk pemasangan': 'Installation Guide',
+  'panduan & video instalasi': 'Installation Guide & Video',
+  'video panduan instalasi': 'Installation Guide Video',
+  'video petunjuk pemasangan': 'Installation Guide Video',
+  'video demonstrasi pabrik': 'Factory Demonstration Video',
+  'aplikasi & panduan pengerjaan': 'Applications & Workmanship Guide',
+  'instalasi & ragam aplikasi lapangan': 'Installation & Field Application Range',
+  'panduan pengerjaan & keunggulan hollow galvanis': 'Workmanship Guide & Advantages of Galvanized Hollow',
+  'tonton di youtube': 'Watch on YouTube',
   'produk terkait': 'Related Products',
   'produk terkait & solusi rangka lainnya': 'Related Products & Framing Solutions',
   'varian': 'Variants',
@@ -972,12 +999,16 @@ export const SPEC_LABELS_EN: ProductTextMap = {
   'tinggi lekukan': 'Indent Height',
   'tipe pita': 'Tape Type',
   'pasta': 'Joint Compound',
-  'ukuran daun': 'Vane Dimensions',
-  'jumlah daun': 'Number of Vanes',
+  'ukuran daun': 'Tile / Leaf Size',
+  'jumlah daun': 'Number of Tiles / Leaves',
   '*sesuai pemesanan': '*made to order'
 }
 
 export const SPEC_VALUES_EN: ProductTextMap = {
+  'c 100 s/d c 150': 'C 100 to C 150',
+  '*atau custom': '*or custom',
+  '100gr/m2 (az100)': '100 g/m² (AZ100)',
+  '100gr/m² (az100)': '100 g/m² (AZ100)',
   'keliling alur kusen pintu': 'Door Frame Perimeter Groove',
   'hot-dip 100 gram/m²': 'Hot-Dip 100 g/m²',
   'sni bjlas 4096:2007/2019 & sni 8399:2017': 'SNI BjLAS 4096:2007/2019 & SNI 8399:2017',
@@ -1600,7 +1631,14 @@ export const TYPE_APPLICATIONS_EN: ProductTextMap = {
 
 // 9. Accessories
 export const ACCESSORY_NAMES_EN: ProductTextMap = {
+  'nok genteng metal kencana': 'KENCANA Metal Tile Ridge Cap',
+  'nok bulat kencana (round ridge)': 'KENCANA Round Ridge Cap',
+  'nok bulat kencana': 'KENCANA Round Ridge Cap',
+  'nok genteng metal': 'Metal Tile Ridge Cap',
+  'drywall screw': 'Drywall Screw',
   'netral': 'Natural Zinium',
+  'drilling screw': 'Drilling Screw',
+  'fastener resmi': 'Official Fastener',
 
   'self drilling screw (sds) kencana': 'KENCANA Self Drilling Screw (SDS)',
   'baut pengikat ber-ring epdm': 'Fastener Screw with EPDM Washer Ring',
@@ -1615,12 +1653,24 @@ export const ACCESSORY_NAMES_EN: ProductTextMap = {
   'elbow belokan talang': 'Gutter Elbow Joint',
   'baut sds ruspert anti karat': 'Ruspert Anti-Corrosion SDS Screw',
   'nok & flashing zinium': 'Zinium Ridge Cap & Flashing',
+  'nok cropping': 'Cropping Ridge Cap',
+  'nok genteng': 'Metal Tile Ridge Cap',
+  'nok bulat': 'Round Ridge Cap',
+  'nok standar (segitiga)': 'Standard Triangular Ridge Cap',
+  'nok standar segitiga': 'Standard Triangular Ridge Cap',
+  'nok standar': 'Standard Triangular Ridge Cap',
+  'nok standart': 'Standard Triangular Ridge Cap',
+  'nok lengkung': 'Curved Roof Ridge Cap',
+  'nok spc': 'SPC Ridge Cap',
+  'turbin ventilator': 'Turbine Ventilator',
   'kencana bubble insulation': 'KENCANA Bubble Insulation',
   'sistem talang air zinium': 'Zinium Rainwater Gutter System'
 }
 
 export const ACCESSORY_DESCS_EN: ProductTextMap = {
   'warna netral alami zinium kencana': 'Natural Zinium Unpainted Spangle Steel Finish',
+  'self drilling screw (sds),juga disebut sekrup tek, mirip dengan sekrup lembaran logam, tetapi dengan ujung ‘model mata bor’ yang mengebor sendiri lubang pilotnya.':
+    'Self-drilling screw (SDS), also known as TEK screw, featuring a drill-point tip that creates its own pilot hole in steel framing.',
 
   'baut sds berderat tajam dengan washer epdm untuk mengikat kencang pada reng gording tanpa risiko kebocoran.':
     'Sharp-threaded SDS screw with EPDM washer for secure fastening to purlins without leak risks.',
@@ -1646,6 +1696,46 @@ export const ACCESSORY_DESCS_EN: ProductTextMap = {
 
 // 10. Installation Steps
 export const INSTALLATION_STEPS_EN: ProductTextMap = {
+  'pastikan struktur reng baja ringan kencana terpasang dengan jarak presisi 385 mm dari as ke as.':
+    'Ensure Kencana lightweight steel battens are installed with precision 385 mm center-to-center spacing.',
+  'pemasangan lembaran genteng cakra dimulai dari sisi kanan bawah menuju ke kiri bawah, kemudian dilanjutkan ke baris atasnya.':
+    'Begin installation of Cakra tile sheets from the bottom-right towards bottom-left, then proceed upwards row by row.',
+  'pastikan alur kapiler interlocking menumpang rapat sempurna pada gelombang tumpukan samping.':
+    'Ensure interlocking capillary grooves overlap snugly and seamlessly onto the side wave crests.',
+  'ikat lembaran genteng pada reng menggunakan baut sds kencana ber-ring epdm pada lekukan dasar gelombang tanpa mengencangkan berlebihan agar karet tidak rusak.':
+    'Fasten tile sheets to battens using Kencana SDS screws with EPDM washers in the wave valleys without overtightening to preserve the rubber seal.',
+  'tutup pertemuan jurai luar dan puncak atap dengan nok genteng kencana serta rekatkan menggunakan flashing tape jika diperlukan.':
+    'Cover hips and ridge peaks with Kencana Metal Tile Ridge Caps and seal with flashing tape where necessary.',
+  'pastikan struktur reng baja ringan kencana terpasang rata dengan jarak presisi 385 mm dari as ke as.':
+    'Ensure Kencana lightweight steel battens are installed level with precision 385 mm center-to-center spacing.',
+  'pemasangan lembaran genteng klasik dimulai dari sisi kanan bawah menuju ke kiri bawah, kemudian dilanjutkan ke susunan baris di atasnya.':
+    'Begin installation of Klasik tile sheets from the bottom-right towards bottom-left, then continue to the upper rows.',
+  'pastikan alur kapiler interlocking pada sayap samping menumpang dengan sempurna pada lekukan genteng di sebelahnya.':
+    'Ensure the interlocking capillary groove on side laps seats perfectly over the adjacent tile curve.',
+  'ikat lembaran genteng pada reng menggunakan sekrup sds kencana ber-ring epdm pada dasar lembah gelombang genteng secara merata.':
+    'Fasten tile sheets to battens evenly using Kencana SDS screws with EPDM washers placed in the tile wave valleys.',
+  'pasang nok genteng kencana atau nok bulat pada pertemuan puncak atap dan jurai luar dengan sambungan yang tertutup rapat.':
+    'Install Kencana Tile Ridge Caps or Round Ridge Caps on roof peaks and hips with tightly sealed joints.',
+  'pastikan konstruksi reng baja ringan kencana sudah terpasang lurus dan presisi dengan jarak as-ke-as 385 mm.':
+    'Ensure Kencana lightweight steel battens are installed straight and plumb with 385 mm center-to-center spacing.',
+  'pemasangan genteng rocky dimulai dari sisi sudut kanan bawah, kemudian disusun ke arah kiri bawah, dan berlanjut ke baris atasnya.':
+    'Begin Rocky tile installation from the bottom-right corner, lay towards bottom-left, and proceed to subsequent upper rows.',
+  'rapatkan kuncian alur kapiler pada sayap samping lembaran genteng berpasir untuk mencegah infiltrasi air hujan.':
+    'Fasten the capillary groove interlock tightly on the side laps of stone-coated tiles to prevent rainwater infiltration.',
+  'kencangkan genteng ke reng menggunakan baut sds ber-ring epdm pada dasar profil gelombang secara merata dan tidak terlalu kencang.':
+    'Secure tiles to battens using SDS screws with EPDM washers in the profile valleys evenly without over-torquing.',
+  'tutup bubungan nok dan jurai luar dengan nok genteng rocky berpasir kencana agar tercipta perlindungan atap yang rapi dan kedap sempurna.':
+    'Enclose ridges and hips using Kencana Stone-Coated Rocky Ridge Caps for a neat and completely watertight roof.',
+  'pastikan struktur reng baja ringan kencana sudah terpasang lurus dan kaku dengan jarak as-ke-as 385 mm.':
+    'Ensure Kencana lightweight steel battens are installed straight and rigid with 385 mm center-to-center spacing.',
+  'pemasangan lembaran genteng tora-tora dimulai dari sudut kanan bawah menuju kiri bawah, kemudian dilanjutkan ke susunan baris atasnya.':
+    'Begin installing Tora-Tora tile sheets from the bottom-right corner towards bottom-left, then proceed row by row upwards.',
+  'pastikan profil alur kapiler interlocking pada sayap samping menumpang dengan tepat pada gelombang genteng sebelahnya.':
+    'Ensure the interlocking capillary profile on side laps seats accurately onto the adjacent tile wave.',
+  'ikat genteng pada reng menggunakan baut sds kencana ber-ring epdm pada dasar lembah gelombang genteng secara merata.':
+    'Fasten tiles evenly to battens using Kencana SDS screws with EPDM washers in the wave valleys.',
+  'pasang nok genteng kencana pada garis puncak atap dan jurai luar untuk memastikan perlindungan terhadap rembesan air hujan.':
+    'Install Kencana Tile Ridge Caps along ridge lines and hips to guarantee protection against rainwater seepage.',
   'mulai pemasangan dari sudut bawah bidang atap searah kemiringan menuju bubungan puncak.':
     'Begin installation from the lower roof edge following the slope towards the ridge peak.',
   'kunci sambungan overlap samping dengan sekrup sds kencana setiap tumpuan gording reng.':
@@ -1675,20 +1765,35 @@ export function translateProductText(text?: string, locale: string = 'id', fallb
   const clean = text.trim()
   const lower = clean.toLowerCase()
 
+  const lookup = (k: string) =>
+    FEATURE_TITLES_EN[k] ||
+    FEATURE_DESCS_EN[k] ||
+    SPEC_LABELS_EN[k] ||
+    SPEC_VALUES_EN[k] ||
+    COLOR_NAMES_EN[k] ||
+    TECHNICAL_BANNERS_EN[k] ||
+    INTRO_HEADINGS_EN[k] ||
+    INTRO_DESCRIPTIONS_EN[k] ||
+    SHOWCASE_ITEMS_EN[k] ||
+    TYPE_APPLICATIONS_EN[k] ||
+    ACCESSORY_NAMES_EN[k] ||
+    ACCESSORY_DESCS_EN[k] ||
+    INSTALLATION_STEPS_EN[k]
+
   // 1. Direct dictionary matches
-  if (FEATURE_TITLES_EN[lower]) return FEATURE_TITLES_EN[lower]
-  if (FEATURE_DESCS_EN[lower]) return FEATURE_DESCS_EN[lower]
-  if (SPEC_LABELS_EN[lower]) return SPEC_LABELS_EN[lower]
-  if (SPEC_VALUES_EN[lower]) return SPEC_VALUES_EN[lower]
-  if (COLOR_NAMES_EN[lower]) return COLOR_NAMES_EN[lower]
-  if (TECHNICAL_BANNERS_EN[lower]) return TECHNICAL_BANNERS_EN[lower]
-  if (INTRO_HEADINGS_EN[lower]) return INTRO_HEADINGS_EN[lower]
-  if (INTRO_DESCRIPTIONS_EN[lower]) return INTRO_DESCRIPTIONS_EN[lower]
-  if (SHOWCASE_ITEMS_EN[lower]) return SHOWCASE_ITEMS_EN[lower]
-  if (TYPE_APPLICATIONS_EN[lower]) return TYPE_APPLICATIONS_EN[lower]
-  if (ACCESSORY_NAMES_EN[lower]) return ACCESSORY_NAMES_EN[lower]
-  if (ACCESSORY_DESCS_EN[lower]) return ACCESSORY_DESCS_EN[lower]
-  if (INSTALLATION_STEPS_EN[lower]) return INSTALLATION_STEPS_EN[lower]
+  const direct = lookup(lower)
+  if (direct) return direct
+
+  // Normalize period / no period
+  const withoutDot = lower.replace(/\.+$/, '')
+  const withDot = withoutDot + '.'
+  if (lookup(withoutDot)) return lookup(withoutDot)
+  if (lookup(withDot)) return lookup(withDot)
+
+  // HTML entity decode &amp; -> &
+  const normalizedEntities = lower.replace(/&amp;/g, '&')
+  if (lookup(normalizedEntities)) return lookup(normalizedEntities)
+  if (lookup(normalizedEntities.replace(/\.+$/, ''))) return lookup(normalizedEntities.replace(/\.+$/, ''))
 
   // Colon suffix handling (e.g., "Lebar Efektif:" -> "Effective Width:")
   if (clean.endsWith(':')) {
@@ -1765,6 +1870,32 @@ export function translateProductText(text?: string, locale: string = 'id', fallb
   // Indikator Presisi KENCANA -> KENCANA Precision Indicator
   if (/indikator presisi kencana/i.test(clean)) {
     return 'KENCANA Precision Indicator'
+  }
+
+  // Panduan & Petunjuk Instalasi variations
+  if (/^panduan\s*(&|&amp;|dan)\s*petunjuk\s*instalasi$/i.test(clean)) {
+    return 'Installation Guide & Instructions'
+  }
+
+  // Video Tutorial: Petunjuk Pemasangan [Product]
+  if (/^(video\s+tutorial|tutorial\s+video)?\s*:\s*petunjuk\s+pemasangan\s+(.+)$/i.test(clean)) {
+    const item = clean.replace(/^(video\s+tutorial|tutorial\s+video)?\s*:\s*petunjuk\s+pemasangan\s+/i, '').trim()
+    const translatedItem = translateProductText(item, locale) || item
+    return `Tutorial Video: Installation Instructions for ${translatedItem}`
+  }
+
+  // Petunjuk Pemasangan [Product] KENCANA
+  if (/^petunjuk\s+pemasangan\s+(.+)\s+kencana$/i.test(clean)) {
+    const item = clean.replace(/^petunjuk\s+pemasangan\s+/i, '').replace(/\s+kencana$/i, '').trim()
+    const translatedItem = translateProductText(item, locale) || item
+    return `How to Install KENCANA ${translatedItem}`
+  }
+
+  // Petunjuk Pemasangan [Product] / Panduan Instalasi [Product]
+  if (/^(petunjuk\s+pemasangan|panduan\s+instalasi)\s+(.+)$/i.test(clean)) {
+    const item = clean.replace(/^(petunjuk\s+pemasangan|panduan\s+instalasi)\s+/i, '').trim()
+    const translatedItem = translateProductText(item, locale) || item
+    return `${translatedItem} Installation Guide`
   }
 
   // Warna sesuai pemesanan -> Colors available upon request

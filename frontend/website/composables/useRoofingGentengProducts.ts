@@ -45,7 +45,7 @@ export const useRoofingGentengProducts = () => {
     return [
       {
         id: 'genteng-cakra',
-        name: 'Genteng Cakra',
+        name: isEn ? 'Cakra Metal Tile' : 'Genteng Cakra',
         modelTag: 'Textured Granule',
         category: 'pasir',
         categoryLabel: isEn ? 'Sand-Coated Metal Tile' : 'Genteng Metal Pasir',
@@ -63,7 +63,7 @@ export const useRoofingGentengProducts = () => {
       },
       {
         id: 'genteng-klasik',
-        name: 'Genteng Klasik',
+        name: isEn ? 'Classic Metal Tile' : 'Genteng Klasik',
         modelTag: 'Classic Timeless',
         category: 'polos',
         categoryLabel: isEn ? 'Classic / Plain Metal Tile' : 'Genteng Metal Klasik / Polos',
@@ -81,7 +81,7 @@ export const useRoofingGentengProducts = () => {
       },
       {
         id: 'genteng-rocky',
-        name: 'Genteng Rocky',
+        name: isEn ? 'Rocky Metal Tile' : 'Genteng Rocky',
         modelTag: 'Wide Curve Rib',
         category: 'pasir',
         categoryLabel: isEn ? 'Sand-Coated Metal Tile' : 'Genteng Metal Pasir',
@@ -99,7 +99,7 @@ export const useRoofingGentengProducts = () => {
       },
       {
         id: 'genteng-toratora',
-        name: 'Genteng Tora-Tora',
+        name: isEn ? 'Tora-Tora Metal Tile' : 'Genteng Tora-Tora',
         modelTag: 'Modern Interlock',
         category: 'pasir',
         categoryLabel: isEn ? 'Sand-Coated Metal Tile' : 'Genteng Metal Pasir',
