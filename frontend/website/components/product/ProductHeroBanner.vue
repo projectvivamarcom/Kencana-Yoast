@@ -128,7 +128,7 @@ const breadcrumbItems = computed<BreadcrumbItem[]>(() => {
     <img
       :src="resolvedBg"
       alt=""
-      class="absolute inset-0 w-full h-full object-cover object-[center_35%] md:object-center pointer-events-none select-none transform-gpu will-change-transform"
+      class="absolute inset-0 w-full h-full object-cover object-[center_35%] md:object-center pointer-events-none select-none transform-gpu"
     />
 
     <!-- Figma overlay: #00000066 (40% black overlay) -->

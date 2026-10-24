@@ -73,7 +73,7 @@ onUnmounted(() => {
       <img
         :src="slide.image"
         :alt="slide.title"
-        class="absolute inset-0 w-full h-full object-cover object-center pointer-events-none select-none transform-gpu will-change-transform"
+        class="absolute inset-0 w-full h-full object-cover object-center pointer-events-none select-none transform-gpu"
         :loading="idx === 0 ? 'eager' : 'lazy'"
         :fetchpriority="idx === 0 ? 'high' : 'auto'"
         :decoding="idx === 0 ? 'sync' : 'async'"

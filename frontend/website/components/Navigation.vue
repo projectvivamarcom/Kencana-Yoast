@@ -278,7 +278,7 @@ const searchResults = computed(() => {
 
 <template>
   <header 
-    class="fixed top-0 left-0 right-0 z-50 font-sans transition-transform duration-300 ease-in-out transform-gpu will-change-transform"
+    class="fixed top-0 left-0 right-0 z-50 font-sans transition-transform duration-300 ease-in-out transform-gpu"
     :class="[
       isNavbarVisible ? 'translate-y-0' : '-translate-y-full pointer-events-none'
     ]"

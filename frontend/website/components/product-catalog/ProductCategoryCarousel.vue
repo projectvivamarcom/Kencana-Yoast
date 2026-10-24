@@ -51,7 +51,7 @@ const scroll = (direction: 'left' | 'right') => {
         <!-- Scrollable Cards Track -->
         <div
           ref="scrollContainer"
-          class="flex gap-4 sm:gap-5 overflow-x-auto scrollbar-none scroll-smooth pb-4 pt-1 snap-x snap-proximity overscroll-x-contain"
+          class="flex gap-4 sm:gap-5 overflow-x-auto scrollbar-none pb-4 pt-1 snap-x snap-proximity overscroll-x-contain"
           style="scrollbar-width: none; -ms-overflow-style: none;"
         >
           <NuxtLink

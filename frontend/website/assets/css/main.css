@@ -144,6 +144,7 @@
   html {
     -webkit-text-size-adjust: 100%;
     -webkit-tap-highlight-color: transparent;
+    overflow-x: clip;
   }
 
   body {
@@ -152,12 +153,12 @@
     font-optical-sizing: auto;
     width: 100%;
     min-height: 100%;
+    overflow-x: clip;
     -webkit-overflow-scrolling: touch;
-    overscroll-behavior-y: auto;
   }
 
-  /* Smooth scroll khusus untuk lompatan anchor / target tanpa mengganggu kelancaran mouse wheel */
-  @media (prefers-reduced-motion: no-preference) {
+  /* Smooth scroll khusus untuk lompatan anchor / target pada desktop saja (jangan aktifkan di mobile / touch agar iPhone 120Hz ProMotion momentum scroll tidak tertahan) */
+  @media (prefers-reduced-motion: no-preference) and (hover: hover) {
     :root:has(:target) {
       scroll-behavior: smooth;
     }

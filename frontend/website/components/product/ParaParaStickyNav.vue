@@ -59,7 +59,7 @@ onUnmounted(() => {
 <template>
   <nav
     class="sticky z-40 w-full py-2 sm:py-2.5 bg-white/95 max-md:backdrop-blur-none md:backdrop-blur-md transition-[box-shadow,background-color] duration-200"
-    :class="isNavbarVisible ? 'top-16 sm:top-[72px] lg:top-20' : 'top-0 shadow-sm'"
+    :class="isNavbarVisible ? 'max-md:top-0 md:top-16 sm:top-[72px] lg:top-20' : 'top-0 shadow-sm'"
     aria-label="Navigasi Sub Produk Para-Para"
   >
     <div class="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8">
