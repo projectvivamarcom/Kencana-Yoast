@@ -31,7 +31,13 @@ export default defineNuxtConfig({
     '/reset-password': { redirect: { to: '/password-reset', statusCode: 301 } },
     '/products': { redirect: { to: '/produk', statusCode: 301 } },
     '/products/**': { redirect: { to: '/produk/**', statusCode: 301 } },
-    '/contact': { redirect: { to: '/', statusCode: 301 } }
+    '/contact': { redirect: { to: '/', statusCode: 301 } },
+    '/sni-bmt-tct': { redirect: { to: '/berita/cara-mengukur-ketebalan-baja-ringan-yang-benar', statusCode: 301 } },
+    '/sni-bmt-tct/**': { redirect: { to: '/berita/cara-mengukur-ketebalan-baja-ringan-yang-benar', statusCode: 301 } },
+    '/berita/sni-bmt-tct': { redirect: { to: '/berita/cara-mengukur-ketebalan-baja-ringan-yang-benar', statusCode: 301 } },
+    '/berita/sni-bmt-tct/**': { redirect: { to: '/berita/cara-mengukur-ketebalan-baja-ringan-yang-benar', statusCode: 301 } },
+    '/cara-mengukur-ketebalan-baja-ringan-yang-benar': { redirect: { to: '/berita/cara-mengukur-ketebalan-baja-ringan-yang-benar', statusCode: 301 } },
+    '/cara-mengukur-ketebalan-baja-ringan-yang-benar/**': { redirect: { to: '/berita/cara-mengukur-ketebalan-baja-ringan-yang-benar', statusCode: 301 } }
   },
 
   runtimeConfig: {
@@ -84,6 +90,11 @@ export default defineNuxtConfig({
       ],
       link: [
         { rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' },
+        { rel: 'icon', type: 'image/png', sizes: '48x48', href: '/favicon-48x48.png' },
+        { rel: 'icon', type: 'image/png', sizes: '96x96', href: '/favicon-96x96.png' },
+        { rel: 'icon', type: 'image/png', sizes: '192x192', href: '/favicon-192x192.png' },
+        { rel: 'apple-touch-icon', sizes: '180x180', href: '/apple-touch-icon.png' },
+        { rel: 'manifest', href: '/site.webmanifest' },
         { rel: 'preload', as: 'font', type: 'font/woff2', href: '/fonts/Figtree-Variable.woff2', crossorigin: '' },
         { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
         { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' },

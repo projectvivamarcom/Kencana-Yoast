@@ -440,12 +440,14 @@ const { heroFanRef: heroFan, isPlaying } = useHeroFan()
           @click="openLightbox(item)"
         >
           <!-- Image with Hover Overlay -->
-          <div class="relative aspect-[4/3] w-full overflow-hidden bg-slate-100">
+          <div class="relative aspect-[4/3] w-full overflow-hidden bg-slate-100 select-none" @contextmenu.prevent>
             <img
               :src="item.image"
               :alt="item.name"
               loading="lazy"
-              class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+              draggable="false"
+              @contextmenu.prevent
+              class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105 pointer-events-none select-none"
             />
 
             <!-- Hover White Mask & Zoom Icon -->
@@ -504,8 +506,9 @@ const { heroFanRef: heroFan, isPlaying } = useHeroFan()
       >
         <div
           v-if="activeLightbox"
-          class="fixed inset-0 z-[9999] bg-black/90 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6"
+          class="fixed inset-0 z-[9999] bg-black/90 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6 select-none"
           @click.self="closeLightbox"
+          @contextmenu.prevent
         >
           <!-- Close Button -->
           <button
@@ -538,11 +541,13 @@ const { heroFanRef: heroFan, isPlaying } = useHeroFan()
           </button>
 
           <!-- Image Container -->
-          <div class="relative max-w-4xl max-h-[85vh] flex flex-col items-center">
+          <div class="relative max-w-4xl max-h-[85vh] flex flex-col items-center select-none" @contextmenu.prevent>
             <img
               :src="activeLightbox.image"
               :alt="activeLightbox.name"
-              class="max-w-full max-h-[75vh] object-contain rounded-lg shadow-2xl"
+              draggable="false"
+              @contextmenu.prevent
+              class="max-w-full max-h-[75vh] object-contain rounded-lg shadow-2xl select-none"
             />
             <div class="mt-4 text-center">
               <span class="inline-block bg-[#D90000] text-white text-xs font-bold px-4 py-1.5 rounded-full uppercase tracking-wider shadow">
@@ -567,5 +572,12 @@ const { heroFanRef: heroFan, isPlaying } = useHeroFan()
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
+}
+img {
+  -webkit-user-drag: none;
+  -khtml-user-drag: none;
+  -moz-user-drag: none;
+  -o-user-drag: none;
+  user-drag: none;
 }
 </style>

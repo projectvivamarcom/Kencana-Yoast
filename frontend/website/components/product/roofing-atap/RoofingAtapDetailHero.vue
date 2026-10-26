@@ -181,11 +181,13 @@ const isTechnicalModalOpen = ref(false)
           </button>
         </div>
 
-        <div class="p-4 sm:p-5 bg-slate-50 flex-1 overflow-auto flex items-center justify-center min-h-[200px]">
+        <div class="p-4 sm:p-5 bg-slate-50 flex-1 overflow-auto flex items-center justify-center min-h-[200px] select-none" @contextmenu.prevent>
           <img
             :src="product.technicalDrawingImage || product.diagramImage"
             :alt="`Gambar Teknis ${product.title}`"
-            class="max-h-[44vh] sm:max-h-[50vh] w-auto object-contain rounded-xl shadow-sm border border-slate-200/80"
+            class="max-h-[44vh] sm:max-h-[50vh] w-auto object-contain rounded-xl shadow-sm border border-slate-200/80 select-none"
+            draggable="false"
+            @contextmenu.prevent
           />
         </div>
 

@@ -45,7 +45,13 @@ Route::prefix('v1')->group(function () {
         ]);
     });
     Route::get('/public/articles/{slug}', function ($slug) {
-        $article = \App\Models\Article::where('slug', $slug)->firstOrFail();
+        $aliases = [
+            'sni-bmt-tct' => 'cara-mengukur-ketebalan-baja-ringan-yang-benar',
+        ];
+        $targetSlug = $aliases[$slug] ?? $slug;
+        $article = \App\Models\Article::where('slug', $targetSlug)
+            ->orWhere('slug', $slug)
+            ->firstOrFail();
         return response()->json([
             'status' => 'success',
             'data' => $article

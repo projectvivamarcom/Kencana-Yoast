@@ -28,6 +28,13 @@ PassengerStartupFile app.js
     RewriteCond %{QUERY_STRING} (eval\(|base64_decode|union.*select|concat.*\(|<script|GLOBALS|\[_REQUEST\]) [NC]
     RewriteRule .* - [F,L]
 
+    # =========================================================================
+    # --- LEGACY 301 REDIRECTS (PRESERVE GOOGLE SERP RANKINGS) ---
+    # =========================================================================
+    RewriteRule ^sni-bmt-tct/?$ /berita/cara-mengukur-ketebalan-baja-ringan-yang-benar [R=301,L]
+    RewriteRule ^berita/sni-bmt-tct/?$ /berita/cara-mengukur-ketebalan-baja-ringan-yang-benar [R=301,L]
+    RewriteRule ^cara-mengukur-ketebalan-baja-ringan-yang-benar/?$ /berita/cara-mengukur-ketebalan-baja-ringan-yang-benar [R=301,L]
+
     # Laravel API pass-through (direct to PHP front controller)
     RewriteRule ^api/v1(/.*)?$ /laravel-api/index.php [L,QSA]
     RewriteRule ^laravel-api(/.*)?$ - [L]
@@ -42,6 +49,9 @@ PassengerStartupFile app.js
     RewriteRule ^uploads(/.*)?$ - [L]
     RewriteRule ^storage(/.*)?$ - [L]
     RewriteRule ^favicon\.ico$ - [L]
+    RewriteRule ^favicon-.*\.png$ - [L]
+    RewriteRule ^apple-touch-icon\.png$ - [L]
+    RewriteRule ^site\.webmanifest$ - [L]
     RewriteRule ^robots\.txt$ - [L]
     RewriteRule ^sitemap\.xml$ - [L]
     RewriteRule ^uploads-bridge\.php$ - [L]

@@ -200,8 +200,16 @@ jobs:
             ./backend/laravel/app/ \
             ${{ secrets.SSH_USERNAME }}@${{ secrets.SSH_HOST }}:/home/${{ secrets.SSH_USERNAME }}/laravel/app/
 
-      - name: Deploy Static Media Assets (Assets, Images, Fonts)
+      - name: Deploy Static Media Assets (Assets, Images, Fonts, Root Favicons)
         run: |
+          rsync -avz \
+            -e "ssh -o StrictHostKeyChecking=no -p ${{ secrets.SSH_PORT }}" \
+            ./frontend/website/public/favicon* \
+            ./frontend/website/public/apple-touch-icon.png \
+            ./frontend/website/public/site.webmanifest \
+            ./frontend/website/public/robots.txt \
+            ${{ secrets.SSH_USERNAME }}@${{ secrets.SSH_HOST }}:/home/${{ secrets.SSH_USERNAME }}/public_html/
+
           rsync -avz \
             -e "ssh -o StrictHostKeyChecking=no -p ${{ secrets.SSH_PORT }}" \
             ./frontend/website/public/assets/ \

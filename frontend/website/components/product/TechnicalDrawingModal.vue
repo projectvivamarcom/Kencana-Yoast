@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref, watch, onMounted, onUnmounted } from 'vue'
-import { X, ZoomIn, ZoomOut, Maximize2, Minimize2, Download } from 'lucide-vue-next'
+import { X, ZoomIn, ZoomOut, Maximize2, Minimize2 } from 'lucide-vue-next'
 import { useI18n } from '~/composables/useI18n'
 
 const { locale } = useI18n()
@@ -85,6 +85,7 @@ onUnmounted(() => {
         v-if="isOpen"
         class="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-6 md:p-8 bg-black/80 backdrop-blur-xs overflow-auto select-none"
         @click.self="$emit('close')"
+        @contextmenu.prevent
       >
         <!-- Top Right Clean Lightbox Controls -->
         <div class="fixed top-3 right-3 sm:top-5 sm:right-6 z-[110] flex items-center space-x-1 sm:space-x-2">
@@ -112,19 +113,6 @@ onUnmounted(() => {
             <ZoomIn v-else class="w-5 h-5 sm:w-6 sm:h-6" />
           </button>
 
-          <!-- Download -->
-          <a
-            v-if="imageUrl"
-            :href="imageUrl"
-            :download="imageUrl.split('/').pop() || 'spesifikasi-teknis.png'"
-            class="p-2 sm:p-2.5 rounded-full text-white/80 hover:text-white hover:bg-white/15 active:bg-white/25 transition-all cursor-pointer focus:outline-none"
-            :title="locale === 'en' ? 'Download Image' : 'Unduh Gambar'"
-            :aria-label="locale === 'en' ? 'Download Image' : 'Unduh Gambar'"
-            @click.stop
-          >
-            <Download class="w-5 h-5 sm:w-6 sm:h-6" />
-          </a>
-
           <!-- Close Button -->
           <button
             type="button"
@@ -147,8 +135,20 @@ onUnmounted(() => {
             ? 'max-w-none max-h-none w-auto sm:min-w-[1100px] cursor-zoom-out my-auto'
             : 'max-w-[85vw] sm:max-w-xl md:max-w-2xl max-h-[58vh] sm:max-h-[62vh] w-auto h-auto object-contain cursor-zoom-in'"
           @click.stop="toggleZoom"
+          @contextmenu.prevent
+          draggable="false"
         />
       </div>
     </Transition>
   </Teleport>
 </template>
+
+<style scoped>
+img {
+  -webkit-user-drag: none;
+  -khtml-user-drag: none;
+  -moz-user-drag: none;
+  -o-user-drag: none;
+  user-drag: none;
+}
+</style>

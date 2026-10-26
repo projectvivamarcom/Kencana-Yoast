@@ -150,11 +150,13 @@ const isModalOpen = ref(false)
             ✕
           </button>
         </div>
-        <div class="flex items-center justify-center bg-slate-50/70 rounded-xl p-3 sm:p-4 overflow-auto flex-1">
+        <div class="flex items-center justify-center bg-slate-50/70 rounded-xl p-3 sm:p-4 overflow-auto flex-1 select-none" @contextmenu.prevent>
           <img
             :src="infographicImage"
             :alt="productTitle"
-            class="max-h-[44vh] sm:max-h-[50vh] w-auto object-contain"
+            class="max-h-[44vh] sm:max-h-[50vh] w-auto object-contain select-none"
+            draggable="false"
+            @contextmenu.prevent
           />
         </div>
       </div>

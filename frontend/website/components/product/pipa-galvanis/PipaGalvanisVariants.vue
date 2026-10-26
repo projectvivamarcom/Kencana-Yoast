@@ -125,8 +125,10 @@ const selectVariant = (v: PipaVariant) => {
                     :key="'drawing-' + selectedVariant.id"
                     :src="selectedVariant.drawingImage"
                     :alt="'Gambar Teknis ' + selectedVariant.name"
-                    class="w-full h-full object-contain drop-shadow-sm group-hover:scale-105 transition-transform duration-300"
+                    class="w-full h-full object-contain drop-shadow-sm group-hover:scale-105 transition-transform duration-300 select-none"
                     loading="lazy"
+                    draggable="false"
+                    @contextmenu.prevent
                   />
                 </Transition>
                 <div class="absolute bottom-3 left-3 right-3 bg-white/95 backdrop-blur-xs px-3 py-1.5 rounded-xl border border-slate-100 shadow-2xs flex items-center justify-between text-[11px]">

@@ -13,6 +13,11 @@ definePageMeta({
 })
 
 const route = useRoute()
+const slugParam = (route.params.slug as string) || ''
+if (slugParam === 'sni-bmt-tct') {
+  await navigateTo('/berita/cara-mengukur-ketebalan-baja-ringan-yang-benar', { redirectCode: 301, replace: true })
+}
+
 const { getArticleBySlug, articles } = await useArticles()
 
 // Bilingual data untuk artikel featured (CSR, Arch.ID, Surabaya Vaganza, IMPACT+, dan Archifest 2023)
@@ -173,16 +178,65 @@ const currentArticle = computed(() => {
   // 2. Cari dari database / composable artikel dinamis
   const found = getArticleBySlug(slug, isEn)
   if (found) {
-    if (dynamicArticleDetail.value?.content) {
+    if (dynamicArticleDetail.value) {
+      const d = dynamicArticleDetail.value
       const enContent = isEn ? ((articlesContentEn as Record<string, string>)[slug] || dynamicEnglishContent.value) : null
       return {
         ...found,
-        content: enContent || (isEn ? found.content : dynamicArticleDetail.value.content),
-        author: isEn ? (found.author || 'Kencana Editorial Team') : (dynamicArticleDetail.value.author || found.author),
-        readTime: isEn ? (found.readTime || '3 min read') : (dynamicArticleDetail.value.read_time || found.readTime)
+        title: isEn ? found.title : (d.title || found.title),
+        content: enContent || (isEn ? found.content : (d.content || found.content)),
+        author: isEn ? (found.author || 'Kencana Editorial Team') : (d.author || found.author),
+        readTime: isEn ? (found.readTime || '3 min read') : (d.read_time || found.readTime),
+        image: d.image || d.og_image || found.image,
+        excerpt: isEn ? found.excerpt : (d.excerpt || found.excerpt),
+        seo: {
+          ...found.seo,
+          title: isEn ? found.seo?.title : (d.seo_title || d.title || found.seo?.title),
+          description: isEn ? found.seo?.description : (d.meta_description || d.excerpt || found.seo?.description),
+          og_title: isEn ? found.seo?.og_title : (d.og_title || d.title || found.seo?.og_title),
+          og_description: isEn ? found.seo?.og_description : (d.og_description || d.excerpt || found.seo?.og_description),
+          og_image: d.og_image || d.image || found.seo?.og_image
+        }
       }
     }
     return found
+  }
+
+  // 2b. Jika tidak ditemukan di getArticleBySlug tapi ada di dynamicArticleDetail (artikel baru / slug hasil edit)
+  if (dynamicArticleDetail.value) {
+    const d = dynamicArticleDetail.value
+    const enContent = isEn ? ((articlesContentEn as Record<string, string>)[slug] || dynamicEnglishContent.value) : null
+    const articleTitle = d.title || (isEn ? 'News & Articles' : 'Berita & Artikel')
+    const articleExcerpt = d.excerpt || ''
+    return {
+      id: d.id || 0,
+      slug: d.slug || slug,
+      title: articleTitle,
+      category: d.category || (isEn ? 'News' : 'Berita'),
+      excerpt: articleExcerpt,
+      content: enContent || d.content || '',
+      author: isEn ? 'Kencana Editorial Team' : (d.author || 'Redaksi Kencana'),
+      date: d.date_published || d.published_at || '',
+      rawDate: d.published_at || d.created_at || '',
+      readTime: isEn ? '3 min read' : (d.read_time || '3 menit'),
+      image: d.image || d.og_image || '',
+      seo: {
+        title: d.seo_title || articleTitle,
+        description: d.meta_description || articleExcerpt,
+        focus_keyword: d.focus_keyword || '',
+        robots_index: d.robots_index || 'index',
+        robots_follow: d.robots_follow || 'follow',
+        schema_article_type: d.schema_article_type || 'Article',
+        schema_page_type: d.schema_page_type || 'WebPage',
+        og_title: d.og_title || articleTitle,
+        og_description: d.og_description || articleExcerpt,
+        og_image: d.og_image || d.image || '',
+        twitter_title: d.twitter_title || articleTitle,
+        twitter_description: d.twitter_description || articleExcerpt,
+        twitter_image: d.twitter_image || d.image || '',
+        canonical: d.canonical_url || `/berita/${d.slug || slug}`
+      }
+    }
   }
 
   // 3. Fallback ke Archifest 2023 jika tidak ditemukan sama sekali

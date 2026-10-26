@@ -5,6 +5,11 @@ import articlesEn from '~/locales/articles_en.json'
 import articlesContentEn from '~/locales/articles_content_en.json'
 import { useI18n } from '~/composables/useI18n'
 
+const SLUG_ALIASES: Record<string, string> = {
+  'sni-bmt-tct': 'cara-mengukur-ketebalan-baja-ringan-yang-benar',
+  'cara-mengukur-ketebalan-baja-ringan-yang-benar': 'sni-bmt-tct'
+}
+
 export const useArticles = async () => {
   const config = useRuntimeConfig()
   const apiBase = config.public?.apiBase || ''
@@ -84,7 +89,8 @@ export const useArticles = async () => {
   }
 
   const mapArticle = (a: any, enMode: boolean = false): Article & { seo?: any; rawDate?: string } => {
-    const en = (articlesEn as Record<string, any>)[a.slug]
+    const aliasKey = SLUG_ALIASES[a.slug]
+    const en = (articlesEn as Record<string, any>)[a.slug] || (aliasKey ? (articlesEn as Record<string, any>)[aliasKey] : null)
     const title = enMode && en?.title ? en.title : (a.title || '').replace(/KENCANA®|Kencana®/gi, 'KENCANA')
     const excerpt = enMode && en?.excerpt ? en.excerpt : getExcerpt(a).replace(/KENCANA®|Kencana®/gi, 'KENCANA')
     const category = formatCategory(enMode && en?.category ? en.category : a.category, enMode)
@@ -94,8 +100,8 @@ export const useArticles = async () => {
       : (a.read_time || a.readTime || '3 menit')
     const date = formatArticleDate(a.published_at || a.raw_date || a.date, a.date_published || a.date, enMode)
 
-    const content = enMode && (articlesContentEn as Record<string, string>)[a.slug]
-      ? (articlesContentEn as Record<string, string>)[a.slug]
+    const content = enMode && ((articlesContentEn as Record<string, string>)[a.slug] || (aliasKey ? (articlesContentEn as Record<string, string>)[aliasKey] : null))
+      ? ((articlesContentEn as Record<string, string>)[a.slug] || (aliasKey ? (articlesContentEn as Record<string, string>)[aliasKey] : ''))
       : (a.content || '')
 
     return {
@@ -167,7 +173,8 @@ export const useArticles = async () => {
 
   const getArticleBySlug = (slug: string, enOverride?: boolean) => {
     const list = rawArticlesState.value?.length ? rawArticlesState.value : (wpArticles as any[])
-    const found = list.find(a => a.slug === slug)
+    const aliasKey = SLUG_ALIASES[slug]
+    const found = list.find(a => a.slug === slug || (aliasKey && a.slug === aliasKey))
     const enMode = typeof enOverride === 'boolean' ? enOverride : isEn.value
     return found ? mapArticle(found, enMode) : undefined
   }

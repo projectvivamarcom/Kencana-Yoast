@@ -724,8 +724,7 @@ const { heroFanRef: heroFan, isPlaying } = useHeroFan()
         <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-black/35"></div>
 
         <div class="relative z-10 h-full flex flex-col justify-end md:justify-between p-4 xs:p-6 sm:p-8 lg:p-10">
-          <span class="hidden md:inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm border border-white/20 rounded-full px-3 py-1 text-white text-[10px] xs:text-[11px] sm:text-xs font-bold uppercase tracking-[0.14em] w-fit">
-            <span class="w-4 h-[2px] bg-[#E4231C]"></span>
+          <span class="hidden md:inline-flex items-center bg-white/10 backdrop-blur-sm border border-white/20 rounded-full px-3 py-1 text-white text-[10px] xs:text-[11px] sm:text-xs font-bold uppercase tracking-[0.14em] w-fit">
             {{ locale === 'en' ? 'Company Vision' : 'Visi Perusahaan' }}
           </span>
 
@@ -742,8 +741,7 @@ const { heroFanRef: heroFan, isPlaying } = useHeroFan()
         class="md:col-span-7 rounded-2xl bg-[#F7F5F2] border border-black/5 p-4 xs:p-6 sm:p-8 lg:p-10 flex flex-col justify-center transition-all duration-300"
         :class="activeVisiMisiTab === 'misi' ? 'block' : 'hidden md:block'"
       >
-        <span class="hidden md:inline-flex items-center gap-2 text-[#1A1A1A]/60 text-[11px] sm:text-xs font-semibold uppercase tracking-[0.14em] mb-5 sm:mb-6">
-          <span class="w-5 h-[2px] bg-[#E4231C]"></span>
+        <span class="hidden md:inline-flex items-center text-[#1A1A1A]/60 text-[11px] sm:text-xs font-semibold uppercase tracking-[0.14em] mb-5 sm:mb-6">
           {{ locale === 'en' ? 'Company Mission' : 'Misi Perusahaan' }}
         </span>
 
