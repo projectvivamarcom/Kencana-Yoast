@@ -217,17 +217,25 @@ const { heroFanRef: heroFan, isPlaying } = useHeroFan()
 /* ===== GELOMBANG BAWAH ===== */
 .fan-blade {
   transform-box: fill-box;
+  -webkit-transform-origin: 50% 100%;
   transform-origin: 50% 100%;
   will-change: transform;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
 }
 .is-playing .fan-blade {
+  -webkit-animation: fan-wave 4.5s ease-in-out infinite;
   animation: fan-wave 4.5s ease-in-out infinite;
 }
 .is-playing .fan-blade-2 { animation-delay: 0.3s; }
 
+@-webkit-keyframes fan-wave {
+  0%, 100% { -webkit-transform: scaleY(1) skewX(0deg); transform: scaleY(1) skewX(0deg); }
+  50%      { -webkit-transform: scaleY(1.08) skewX(-1.2deg); transform: scaleY(1.08) skewX(-1.2deg); }
+}
 @keyframes fan-wave {
-  0%, 100% { transform: scaleY(1) skewX(0deg); }
-  50%      { transform: scaleY(1.08) skewX(-1.2deg); }
+  0%, 100% { -webkit-transform: scaleY(1) skewX(0deg); transform: scaleY(1) skewX(0deg); }
+  50%      { -webkit-transform: scaleY(1.08) skewX(-1.2deg); transform: scaleY(1.08) skewX(-1.2deg); }
 }
 
 /* ===== KIPAS TERBUKA: kondisi awal diatur dinamis via useHeroFan (menjaga LCP dari CSS statis) ===== */
@@ -332,15 +340,6 @@ const { heroFanRef: heroFan, isPlaying } = useHeroFan()
   to   { transform: translateY(0); opacity: 1; }
 }
 
-/* ===== REDUCED MOTION ===== */
-@media (prefers-reduced-motion: reduce) {
-  .hero-img { animation: none !important; filter: none !important; }
-  .fan-blade, .fan-blade-2 { animation: none !important; transform: none !important; }
-  .hero-fan { clip-path: none !important; }
-  .hero-glow, .hero-dim { animation: none !important; opacity: 0 !important; display: none !important; }
-  .hero-text, .hero-text-2 { animation: none !important; opacity: 1 !important; transform: none !important; }
-  .hero-wave { animation: none !important; opacity: 1 !important; transform: none !important; }
-}
 </style>
 
 

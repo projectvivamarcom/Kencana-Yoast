@@ -82,15 +82,7 @@ export function useHeroFan(
     const el = fanRef.value
     if (!el) return
 
-    // 1. Cek prefers-reduced-motion
-    if (typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      el.style.clipPath = 'none'
-      isPlaying.value = false
-      isFinished.value = true
-      return
-    }
-
-    // 2. Baca dimensi sekali di awal
+    // 1. Baca dimensi sekali di awal
     updateDimensions()
 
     // 3. Pasang kondisi tertutup awal lewat JS (menjaga LCP dari CSS statis)

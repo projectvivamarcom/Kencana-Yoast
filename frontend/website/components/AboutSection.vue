@@ -282,26 +282,38 @@ const pillars = computed(() => [
 
 /* Penerapan animasi pada masing-masing talang dengan durasi dan delay berbeda */
 .talang-float-1 {
+  -webkit-animation: floatA 3.8s ease-in-out infinite;
   animation: floatA 3.8s ease-in-out infinite;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
   will-change: transform;
   transform-origin: 0% 40%;
   filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.45)) drop-shadow(0 10px 18px rgba(0, 0, 0, 0.12));
 }
 
 .talang-float-2 {
+  -webkit-animation: floatB 3.5s ease-in-out -1.2s infinite;
   animation: floatB 3.5s ease-in-out -1.2s infinite;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
   will-change: transform;
   transform-origin: 0% 100%;
 }
 
 .talang-float-3 {
+  -webkit-animation: floatC 3.2s ease-in-out -0.6s infinite;
   animation: floatC 3.2s ease-in-out -0.6s infinite;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
   will-change: transform;
   transform-origin: center center;
 }
 
 .talang-float-4 {
+  -webkit-animation: floatD 4.2s ease-in-out -1.8s infinite;
   animation: floatD 4.2s ease-in-out -1.8s infinite;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
   will-change: transform;
   transform-origin: 100% 50%;
 }
@@ -336,13 +348,4 @@ const pillars = computed(() => [
   .talang-float-4 { animation-duration: 3.6s; }
 }
 
-/* Accessibility: nonaktifkan jika pengguna memilih reduce motion */
-@media (prefers-reduced-motion: reduce) {
-  .talang-float-1,
-  .talang-float-2,
-  .talang-float-3,
-  .talang-float-4 {
-    animation: none !important;
-  }
-}
 </style>
