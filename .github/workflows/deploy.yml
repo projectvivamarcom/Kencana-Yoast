@@ -208,6 +208,7 @@ jobs:
             ./frontend/website/public/apple-touch-icon.png \
             ./frontend/website/public/site.webmanifest \
             ./frontend/website/public/robots.txt \
+            ./frontend/website/public/google*.html \
             ${{ secrets.SSH_USERNAME }}@${{ secrets.SSH_HOST }}:/home/${{ secrets.SSH_USERNAME }}/public_html/
 
           rsync -avz \

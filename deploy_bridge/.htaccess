@@ -54,6 +54,7 @@ PassengerStartupFile app.js
     RewriteRule ^site\.webmanifest$ - [L]
     RewriteRule ^robots\.txt$ - [L]
     RewriteRule ^sitemap\.xml$ - [L]
+    RewriteRule ^google.*\.html$ - [L]
     RewriteRule ^uploads-bridge\.php$ - [L]
 
     # Legacy WordPress media routing (fast-path direct static files)
