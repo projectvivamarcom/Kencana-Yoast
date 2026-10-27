@@ -4,7 +4,7 @@ import type { JobOpening } from '~/types'
 const fallbackJobs: JobOpening[] = [
   {
     id: 'branch-manager-area-gorontalo',
-    title: 'BRANCH MANAGER AREA GORONTALO',
+    title: 'Branch Manager Area Gorontalo',
     location: 'Gorontalo',
     type: 'Full Time',
     department: 'Branch Management & Sales',
@@ -24,7 +24,7 @@ const fallbackJobs: JobOpening[] = [
   },
   {
     id: 'branch-manager-area-palangkaraya',
-    title: 'BRANCH MANAGER AREA PALANGKARAYA',
+    title: 'Branch Manager Area Palangkaraya',
     location: 'Palangkaraya',
     type: 'Full Time',
     department: 'Branch Management & Sales',
@@ -44,7 +44,7 @@ const fallbackJobs: JobOpening[] = [
   },
   {
     id: 'national-sales-product-manager-surabaya',
-    title: 'NATIONAL SALES PROJECT MANAGER (SURABAYA)',
+    title: 'National Sales Project Manager (Surabaya)',
     location: 'Surabaya',
     type: 'Full Time',
     department: 'Sales & Marketing',
@@ -61,7 +61,7 @@ const fallbackJobs: JobOpening[] = [
   },
   {
     id: 'branch-manager-area-sukabumi',
-    title: 'BRANCH MANAGER AREA SUKABUMI',
+    title: 'Branch Manager Area Sukabumi',
     location: 'Sukabumi',
     type: 'Full Time',
     department: 'Branch Management & Sales',
@@ -81,7 +81,7 @@ const fallbackJobs: JobOpening[] = [
   },
   {
     id: 'branch-manager-area-majalengka',
-    title: 'BRANCH MANAGER AREA MAJALENGKA',
+    title: 'Branch Manager Area Majalengka',
     location: 'Majalengka',
     type: 'Full Time',
     department: 'Branch Management & Sales',
@@ -101,7 +101,7 @@ const fallbackJobs: JobOpening[] = [
   },
   {
     id: 'branch-manager-area-magelang',
-    title: 'BRANCH MANAGER AREA MAGELANG',
+    title: 'Branch Manager Area Magelang',
     location: 'Magelang',
     type: 'Full Time',
     department: 'Branch Management & Sales',
@@ -121,7 +121,7 @@ const fallbackJobs: JobOpening[] = [
   },
   {
     id: 'branch-manager-area-garut',
-    title: 'BRANCH MANAGER AREA GARUT',
+    title: 'Branch Manager Area Garut',
     location: 'Garut',
     type: 'Full Time',
     department: 'Branch Management & Sales',
@@ -141,7 +141,7 @@ const fallbackJobs: JobOpening[] = [
   },
   {
     id: 'branch-manager-area-kupang',
-    title: 'BRANCH MANAGER AREA KUPANG',
+    title: 'Branch Manager Area Kupang',
     location: 'Kupang',
     type: 'Full Time',
     department: 'Branch Management & Sales',

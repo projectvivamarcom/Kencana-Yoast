@@ -630,7 +630,7 @@ const downloadConversation = (format: 'txt' | 'md' = 'txt') => {
 
   if (format === 'txt') {
     content += `====================================================\n`
-    content += `   ${isEn.value ? 'MICAN CHATBOT CONVERSATION HISTORY - KENCANA' : 'RIWAYAT PERCAKAPAN CHATBOT MICAN - KENCANA'}\n`
+    content += `   ${isEn.value ? 'MiCan Chatbot Conversation History - KENCANA' : 'Riwayat Percakapan Chatbot MiCan - KENCANA'}\n`
     content += `   ${isEn.value ? 'Date   ' : 'Tanggal'} : ${dateStr} ${timeStr}\n`
     if (currentOrigin) {
       content += `   Website : ${currentOrigin}\n`
@@ -1303,7 +1303,7 @@ const copyToClipboard = async (msg: ChatMessage) => {
                 v-if="isDownloadMenuOpen"
                 class="absolute right-0 top-full mt-1.5 w-48 bg-white rounded-xl shadow-xl border border-slate-100 py-1 z-50 text-xs font-medium text-slate-700 select-none"
               >
-                <div class="px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-400 border-b border-slate-100 flex items-center justify-between">
+                <div class="px-3 py-1.5 text-[10px] font-bold tracking-wider text-slate-400 border-b border-slate-100 flex items-center justify-between">
                   <span>{{ isEn ? 'Download Chat' : 'Download Chat' }}</span>
                   <Download class="w-3 h-3 text-slate-400" />
                 </div>
@@ -1452,7 +1452,7 @@ const copyToClipboard = async (msg: ChatMessage) => {
                 :key="cIdx"
                 class="space-y-1.5"
               >
-                <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 px-1">
+                <span class="text-[10px] font-bold tracking-wider text-slate-400 px-1">
                   {{ cat.category }}
                 </span>
                 <div class="space-y-1.5">
@@ -1524,8 +1524,8 @@ const copyToClipboard = async (msg: ChatMessage) => {
                 </div>
                 <div class="mt-1 text-center">
                   <span class="font-extrabold text-red-600 text-xs tracking-wider block">KENCANA</span>
-                  <span class="text-[8px] text-slate-500 font-bold uppercase tracking-tight block">
-                    {{ isEn ? 'LIGHTWEIGHT STEEL EXPERT' : 'AHLINYA BAJA RINGAN' }}
+                  <span class="text-[8px] text-slate-500 font-bold tracking-tight block">
+                    {{ isEn ? 'Lightweight Steel Expert' : 'Ahlinya Baja Ringan' }}
                   </span>
                 </div>
               </div>

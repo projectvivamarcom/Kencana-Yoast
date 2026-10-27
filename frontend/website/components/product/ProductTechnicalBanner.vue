@@ -123,7 +123,7 @@ function handleTechnicalDrawingClick() {
           :class="align === 'right' ? 'justify-end' : align === 'left' ? 'justify-start' : 'justify-center'"
         >
           <span class="w-6 h-px bg-white/60"></span>
-          <span class="text-[10px] sm:text-xs font-bold uppercase tracking-[0.2em] text-white/90">
+          <span class="text-[10px] sm:text-xs font-bold tracking-[0.2em] text-white/90">
             {{ translateProductText(eyebrow, locale) }}
           </span>
         </div>

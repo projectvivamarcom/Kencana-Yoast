@@ -30,7 +30,7 @@ const emit = defineEmits<{
     <div class="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8">
       <!-- Section Header -->
       <div data-reveal="fade-up" class="max-w-3xl mb-12 sm:mb-16">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider text-slate-900 bg-white border border-slate-200 mb-3 shadow-2xs">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold tracking-wider text-slate-900 bg-white border border-slate-200 mb-3 shadow-2xs">
           <DoorClosed :size="14" class="text-red-600" />
           {{ isEn ? 'Official Room Door Catalog' : 'Katalog Resmi Pintu Ruangan' }}
         </div>
@@ -50,7 +50,7 @@ const emit = defineEmits<{
       <!-- Interactive 6-Model Selector Tabs -->
       <div class="mb-10">
         <div class="flex items-center justify-between mb-3">
-          <span class="text-xs font-bold uppercase tracking-wider text-slate-500">
+          <span class="text-xs font-bold tracking-wider text-slate-500">
             {{ isEn ? 'Select Room Door Model:' : 'Pilih Model Pintu Ruangan:' }}
           </span>
           <span class="text-xs font-semibold text-slate-500">
@@ -167,7 +167,7 @@ const emit = defineEmits<{
           <div class="lg:col-span-7 space-y-6">
             <div class="space-y-3">
               <div class="flex items-center gap-2 flex-wrap">
-                <span class="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider text-red-600 bg-red-50 border border-red-100">
+                <span class="px-3 py-1 rounded-full text-xs font-bold tracking-wider text-red-600 bg-red-50 border border-red-100">
                   {{ activeModel.badge }}
                 </span>
                 <span class="px-3 py-1 rounded-full text-xs font-semibold text-slate-600 bg-slate-100">
@@ -209,7 +209,7 @@ const emit = defineEmits<{
 
             <!-- Features Bullet Points -->
             <div class="space-y-2.5 pt-2">
-              <span class="text-xs font-bold uppercase tracking-wider text-slate-500 block">
+              <span class="text-xs font-bold tracking-wider text-slate-500 block">
                 {{ isEn ? `Specific Advantages of Model ${activeModel.name}:` : `Keunggulan Spesifik Model ${activeModel.name}:` }}
               </span>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">

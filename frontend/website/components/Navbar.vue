@@ -101,7 +101,7 @@ const handleWaClick = (e: MouseEvent) => {
         </div>
         <div class="flex flex-col">
           <span class="text-lg font-bold tracking-tight text-slate-900 leading-tight">KENCANA</span>
-          <span class="text-[10px] font-semibold text-blue-700 tracking-wider uppercase leading-none">Baja Ringan &amp; Properti</span>
+          <span class="text-[10px] font-semibold text-blue-700 tracking-wider leading-none">Baja Ringan &amp; Properti</span>
         </div>
       </NuxtLink>
 

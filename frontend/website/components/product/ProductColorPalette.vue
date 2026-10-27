@@ -81,7 +81,7 @@ const setActive = (swatch: ColorSwatchItem) => {
             <img :src="activeSwatch.maskImage" :alt="activeSwatch.name" class="w-full h-full object-contain p-1" />
           </div>
           <div>
-            <div class="text-xs font-bold uppercase tracking-wider text-red-600">
+            <div class="text-xs font-bold tracking-wider text-red-600">
               {{ locale === 'en' ? 'Selected Variant' : 'Varian Terpilih' }}
             </div>
             <h3 class="text-base sm:text-lg font-extrabold text-slate-900">

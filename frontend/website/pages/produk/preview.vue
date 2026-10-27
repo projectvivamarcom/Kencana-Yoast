@@ -301,7 +301,7 @@ onUnmounted(() => {
       <div class="flex items-center gap-2">
         <span class="text-slate-400 text-[11px] hidden md:inline">Section Aktif:</span>
         <span
-          class="px-2.5 py-0.5 rounded-full text-white font-extrabold text-[10px] uppercase tracking-wider transition-colors shadow-2xs"
+          class="px-2.5 py-0.5 rounded-full text-white font-extrabold text-[10px] tracking-wider transition-colors shadow-2xs"
           :class="activeSectionId ? 'bg-blue-600' : 'bg-slate-700'"
         >
           {{ activeSectionLabel }}

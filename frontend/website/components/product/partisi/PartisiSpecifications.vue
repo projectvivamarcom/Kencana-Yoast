@@ -272,7 +272,7 @@ const resetCamera = () => {
             class="max-h-[300px] w-auto object-contain transition-transform duration-500 group-hover:scale-105"
             loading="eager"
           />
-          <div class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-white/90 backdrop-blur-xs border border-slate-200/80 shadow-xs text-[10px] font-bold text-slate-600 uppercase tracking-wider">
+          <div class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-white/90 backdrop-blur-xs border border-slate-200/80 shadow-xs text-[10px] font-bold text-slate-600 tracking-wider">
             {{ visualBadgeText || (locale === 'en' ? 'Official Product Visual' : 'Visual Produk Resmi') }}
           </div>
         </div>
@@ -282,7 +282,7 @@ const resetCamera = () => {
       <div data-reveal="fade-left" data-reveal-delay="100" class="flex flex-col justify-center space-y-4 sm:space-y-5">
         <!-- 1. Material -->
         <div v-if="materialName">
-          <span class="text-[11px] sm:text-xs font-semibold text-slate-500 uppercase tracking-wider block mb-0.5">
+          <span class="text-[11px] sm:text-xs font-semibold text-slate-500 tracking-wider block mb-0.5">
             Material
           </span>
           <h2 class="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
@@ -295,7 +295,7 @@ const resetCamera = () => {
 
         <!-- 2. SNI Material -->
         <div v-if="sni">
-          <span class="text-[11px] sm:text-xs font-semibold text-slate-500 uppercase tracking-wider block mb-0.5">
+          <span class="text-[11px] sm:text-xs font-semibold text-slate-500 tracking-wider block mb-0.5">
             {{ locale === 'en' ? 'Material Standard' : 'SNI Material' }}
           </span>
           <div class="text-xl sm:text-2xl font-bold font-figtree text-slate-900 tracking-tight">

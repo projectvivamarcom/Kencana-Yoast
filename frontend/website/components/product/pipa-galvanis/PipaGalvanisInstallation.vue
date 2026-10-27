@@ -37,7 +37,7 @@ const tips = computed(() => {
     <div class="w-full max-w-[1300px] mx-auto px-4 sm:px-6 lg:px-8">
       <!-- Section Title -->
       <div class="text-center max-w-2xl mx-auto mb-14">
-        <span class="inline-block text-[#E31E24] text-xs sm:text-sm font-bold tracking-[0.15em] uppercase mb-2">
+        <span class="inline-block text-[#E31E24] text-xs sm:text-sm font-bold tracking-[0.15em] mb-2">
           {{ locale === 'en' ? 'Applications & Workmanship Guide' : 'Aplikasi & Panduan Pengerjaan' }}
         </span>
         <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight mb-3">
@@ -52,7 +52,7 @@ const tips = computed(() => {
       <div class="mb-16 bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 rounded-3xl p-6 sm:p-8 lg:p-10 text-white shadow-xl overflow-hidden">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <div class="lg:col-span-5 space-y-4">
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-900/60 text-red-300 text-xs font-bold uppercase border border-red-800/80">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-900/60 text-red-300 text-xs font-bold border border-red-800/80">
               <Play class="w-3.5 h-3.5 text-red-400 fill-current" />
               <span>{{ locale === 'en' ? 'Factory Demonstration Video' : 'Video Demonstrasi Pabrik' }}</span>
             </div>
@@ -95,8 +95,8 @@ const tips = computed(() => {
       <div class="mb-16">
         <div class="flex items-center justify-between mb-8">
           <div>
-            <span class="text-xs font-bold uppercase tracking-wider text-[#E31E24] block mb-1">
-              {{ locale === 'en' ? 'DESIGN FLEXIBILITY' : 'FLEKSIBILITAS DESAIN' }}
+            <span class="text-xs font-bold tracking-wider text-[#E31E24] block mb-1">
+              {{ locale === 'en' ? 'Design Flexibility' : 'Fleksibilitas Desain' }}
             </span>
             <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900">
               {{ locale === 'en' ? 'Construction & Decorative Application Range' : 'Ragam Aplikasi Konstruksi & Dekoratif' }}
@@ -115,7 +115,7 @@ const tips = computed(() => {
           >
             <div>
               <div class="flex items-center justify-between mb-3">
-                <span class="inline-block text-[11px] font-extrabold text-[#E31E24] uppercase tracking-wide">
+                <span class="inline-block text-[11px] font-extrabold text-[#E31E24] tracking-wide">
                   {{ locale === 'en' ? `APPLICATION #0${idx + 1}` : `APLIKASI #0${idx + 1}` }}
                 </span>
                 <span class="w-2 h-2 rounded-full bg-slate-300 group-hover:bg-[#E31E24] transition-colors"></span>
@@ -137,8 +137,8 @@ const tips = computed(() => {
       <!-- Fabrication Tips Banner -->
       <div class="bg-[#F8F9FA] rounded-3xl p-8 sm:p-10 border border-slate-200/90 shadow-2xs">
         <div class="max-w-3xl mb-8">
-          <span class="text-xs font-bold text-[#E31E24] uppercase tracking-widest block mb-1.5">
-            {{ locale === 'en' ? 'APPLICATOR RECOMMENDATIONS' : 'REKOMENDASI APLIKATOR' }}
+          <span class="text-xs font-bold text-[#E31E24] tracking-widest block mb-1.5">
+            {{ locale === 'en' ? 'Applicator Recommendations' : 'Rekomendasi Aplikator' }}
           </span>
           <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900 mb-2">
             {{ locale === 'en' ? '3 Tips for Maximum Rust Resistance During Fabrication' : '3 Tips Menjaga Ketahanan Karat Maksimal Saat Fabrikasi' }}

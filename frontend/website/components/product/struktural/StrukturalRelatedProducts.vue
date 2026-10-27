@@ -55,7 +55,7 @@ const allRelatedProducts: RelatedProduct[] = [
     category: 'Rangka Baja Berat',
     slug: 'detail-produk-struktural-baja-berat-cnp-baja-hitam',
     image: '/assets/struktural/card-clean-cnp-baja-hitam.png',
-    badge: 'SNI INDUSTRI'
+    badge: 'SNI Industri'
   },
   {
     id: 'pipa-galvanis',
@@ -64,7 +64,7 @@ const allRelatedProducts: RelatedProduct[] = [
     category: 'Pipa Galvanis',
     slug: 'detail-produk-struktural-pipa-galvanis',
     image: '/assets/struktural/pipa-clean-40x60.png',
-    badge: 'ZINC COATING'
+    badge: 'Zinc Coating'
   },
   {
     id: 'ecodeck',
@@ -73,7 +73,7 @@ const allRelatedProducts: RelatedProduct[] = [
     category: 'Struktural Decking',
     slug: 'detail-produk-struktural-struktural-decking-ecodeck',
     image: '/assets/struktural/card-clean-ecodeck.png',
-    badge: 'HEMAT BETON'
+    badge: 'Hemat Beton'
   },
   {
     id: 'ecodeck-nt',
@@ -82,7 +82,7 @@ const allRelatedProducts: RelatedProduct[] = [
     category: 'Struktural Decking',
     slug: 'detail-produk-struktural-struktural-decking-ecodeck-nt',
     image: '/assets/struktural/card-clean-ecodeck-nt.png',
-    badge: 'RIGID SYSTEM'
+    badge: 'Rigid System'
   },
   {
     id: 'metal-stud',
@@ -100,7 +100,7 @@ const allRelatedProducts: RelatedProduct[] = [
     category: 'Rangka Partisi',
     slug: 'detail-produk-struktural-rangka-partisi-urunner',
     image: '/assets/struktural/card-clean-u-runner.png',
-    badge: 'PRESISI TINGGI'
+    badge: 'Presisi Tinggi'
   },
   {
     id: 'hollow-plafon',
@@ -118,7 +118,7 @@ const allRelatedProducts: RelatedProduct[] = [
     category: 'Rangka Plafon',
     slug: 'detail-produk-struktural-rangka-plafon-wall-angle',
     image: '/assets/struktural/card-clean-wall-angle.png',
-    badge: 'SIKU 90°'
+    badge: 'Siku 90°'
   },
   {
     id: 'shadow-line',
@@ -127,7 +127,7 @@ const allRelatedProducts: RelatedProduct[] = [
     category: 'Rangka Plafon',
     slug: 'detail-produk-struktural-rangka-atap-shadow-line',
     image: '/assets/struktural/card-clean-shadow-line.png',
-    badge: 'TALI AIR 10x10'
+    badge: 'Tali Air 10x10'
   },
   {
     id: 'furing-system',
@@ -136,7 +136,7 @@ const allRelatedProducts: RelatedProduct[] = [
     category: 'Rangka Plafon',
     slug: 'detail-produk-struktural-rangka-plafon-furing',
     image: '/assets/struktural/card-clean-furing.png',
-    badge: 'MODULAR KLIP'
+    badge: 'Modular Klip'
   },
   {
     id: 'kf-620',
@@ -145,7 +145,7 @@ const allRelatedProducts: RelatedProduct[] = [
     category: 'Struktural Decking',
     slug: 'detail-produk-struktural-struktural-decking-kf-620',
     image: '/assets/struktural/card-clean-kf620.png',
-    badge: 'HEMAT BETON 18%'
+    badge: 'Hemat Beton 18%'
   },
   {
     id: 'endstop',
@@ -154,7 +154,7 @@ const allRelatedProducts: RelatedProduct[] = [
     category: 'Struktural Decking',
     slug: 'detail-produk-struktural-struktural-decking-endstop',
     image: '/assets/struktural/card-clean-endstop.png',
-    badge: 'ANTI LUBERAN'
+    badge: 'Anti Luberan'
   },
   {
     id: 'wiremesh',
@@ -178,9 +178,9 @@ const otherProducts = computed(() => {
       <!-- Section Header -->
       <div data-reveal="fade-up" class="flex flex-col md:flex-row md:items-end justify-between mb-8 sm:mb-10 gap-4">
         <div>
-          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-50 border border-red-200 text-[#E31E24] text-xs font-bold uppercase tracking-wider mb-2.5">
+          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-50 border border-red-200 text-[#E31E24] text-xs font-bold tracking-wider mb-2.5">
             <img src="/assets/img/icon/overlay (1) 1.png" class="w-3.5 h-3.5 object-contain" alt="" />
-            <span>{{ locale === 'en' ? 'RELATED KENCANA STRUCTURAL PRODUCTS' : 'PRODUK TERKAIT STRUKTURAL KENCANA' }}</span>
+            <span>{{ locale === 'en' ? 'Related KENCANA Structural Products' : 'Produk Terkait Struktural KENCANA' }}</span>
           </div>
           <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
             {{ locale === 'en' ? 'Related Products & Framing Solutions' : 'Produk Terkait & Solusi Rangka Lainnya' }}
@@ -223,7 +223,7 @@ const otherProducts = computed(() => {
           <!-- Card Content -->
           <div class="p-3 sm:p-5 flex-1 flex flex-col justify-between">
             <div>
-              <span class="text-[9px] sm:text-[11px] font-bold text-red-600 uppercase tracking-wider block mb-0.5 sm:mb-1">
+              <span class="text-[9px] sm:text-[11px] font-bold text-red-600 tracking-wider block mb-0.5 sm:mb-1">
                 {{ translateProductText(item.category, locale) }}
               </span>
               <h3 class="text-xs sm:text-base font-bold text-slate-900 group-hover:text-[#E31E24] transition-colors leading-snug mb-1 line-clamp-1">

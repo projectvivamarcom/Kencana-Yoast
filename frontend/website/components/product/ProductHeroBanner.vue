@@ -21,7 +21,7 @@ const DEFAULT_BG = '/assets/img/galvaniss.webp'
 
 const props = withDefaults(defineProps<Props>(), {
   title: 'Produk',
-  category: 'DEKORATIF',
+  category: 'Dekoratif',
   parentCategory: 'Dekoratif',
   parentCategoryUrl: '/produk-dekoratif',
   subCategory: '',
@@ -38,15 +38,15 @@ const formatCategoryText = (text?: string) => {
   if (locale.value !== 'en') return text
   const dict: Record<string, string> = {
     'Produk': 'Products',
-    'PRODUK': 'PRODUCTS',
+    'PRODUK': 'Products',
     'Struktural': 'Structural',
-    'STRUKTURAL': 'STRUCTURAL',
+    'STRUKTURAL': 'Structural',
     'Pendukung': 'Supporting',
-    'PENDUKUNG': 'SUPPORTING',
+    'PENDUKUNG': 'Supporting',
     'Dekoratif': 'Decorative',
-    'DEKORATIF': 'DECORATIVE',
+    'DEKORATIF': 'Decorative',
     'Roofing & Walling': 'Roofing & Walling',
-    'ROOFING & WALLING': 'ROOFING & WALLING',
+    'ROOFING & WALLING': 'Roofing & Walling',
     'Atap': 'Roofing',
     'Genteng': 'Roof Tiles',
     'Aksesoris': 'Accessories',

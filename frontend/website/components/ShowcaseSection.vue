@@ -494,7 +494,7 @@ const testimonial = computed(() => {
             <!-- Details Section -->
             <div class="mt-6 flex flex-col items-center max-w-lg">
               <!-- Organizer & Year Badge -->
-              <div class="inline-flex items-center gap-1.5 bg-red-600 text-white text-xs font-semibold px-3.5 py-1 rounded-full uppercase tracking-wider shadow-lg">
+              <div class="inline-flex items-center gap-1.5 bg-red-600 text-white text-xs font-semibold px-3.5 py-1 rounded-full tracking-wider shadow-lg">
                 <Award class="w-3.5 h-3.5 text-amber-300" />
                 <span>{{ activeTrophy.year }}</span>
                 <span v-if="activeTrophy.organizer">• {{ activeTrophy.organizer }}</span>

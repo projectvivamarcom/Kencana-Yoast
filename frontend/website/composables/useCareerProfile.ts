@@ -172,6 +172,7 @@ export interface CareerAdditionalInfo {
   cv_filename?: string
   ijazah_path?: string
   ijazah_filename?: string
+  portfolio_url?: string
   willing_shift: boolean
   willing_relocate: boolean
   willing_overtime: boolean

@@ -128,7 +128,7 @@ const handleOpenLogin = () => {
             <ShieldCheck class="w-36 h-36 text-white" />
           </div>
 
-          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 backdrop-blur-md text-[11px] font-bold uppercase tracking-wider mb-2">
+          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 backdrop-blur-md text-[11px] font-bold tracking-wider mb-2">
             <KeyRound class="w-3.5 h-3.5 text-red-200" />
             <span>{{ t('auth.member_area') }}</span>
           </div>
@@ -215,7 +215,7 @@ const handleOpenLogin = () => {
           <form v-else @submit.prevent="handleSubmit" class="space-y-4">
             <!-- Email (Read-only) -->
             <div>
-              <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
+              <label class="block text-xs font-bold text-slate-700 tracking-wider mb-1.5">
                 {{ locale === 'en' ? 'Account Email Address' : 'Alamat Email Akun' }}
               </label>
               <div class="relative">
@@ -234,7 +234,7 @@ const handleOpenLogin = () => {
 
             <!-- Kata Sandi Baru -->
             <div>
-              <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
+              <label class="block text-xs font-bold text-slate-700 tracking-wider mb-1.5">
                 {{ t('auth.new_password') }} <span class="text-red-500">*</span>
               </label>
               <div class="relative">
@@ -263,7 +263,7 @@ const handleOpenLogin = () => {
 
             <!-- Konfirmasi Kata Sandi Baru -->
             <div>
-              <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
+              <label class="block text-xs font-bold text-slate-700 tracking-wider mb-1.5">
                 {{ t('auth.confirm_new_password') }} <span class="text-red-500">*</span>
               </label>
               <div class="relative">

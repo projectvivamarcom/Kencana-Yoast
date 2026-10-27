@@ -473,7 +473,7 @@ const { heroFanRef: heroFan, isPlaying } = useHeroFan()
     <div class="relative z-10 w-full max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 pt-20 pb-8 sm:pt-24 sm:pb-16 text-left">
       <div class="max-w-2xl text-white space-y-2.5 sm:space-y-4">
         <!-- Corporate Badge -->
-        <div class="hero-text inline-flex items-center gap-2 px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-full bg-red-600/90 text-white text-[10px] sm:text-xs font-extrabold uppercase tracking-widest backdrop-blur-xs shadow-sm">
+        <div class="hero-text inline-flex items-center gap-2 px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-full bg-red-600/90 text-white text-[10px] sm:text-xs font-extrabold tracking-widest backdrop-blur-xs shadow-sm">
           <span class="w-2 h-2 rounded-full bg-white animate-pulse shrink-0"></span>
           <span>{{ isEn ? 'KENCANA Careers' : 'Karir KENCANA' }}</span>
         </div>
@@ -543,7 +543,7 @@ const { heroFanRef: heroFan, isPlaying } = useHeroFan()
       <section id="alur-rekrutmen" class="space-y-10 sm:space-y-12 scroll-mt-24">
         <!-- Section Header -->
         <div data-reveal="fade-up" class="text-center max-w-3xl mx-auto space-y-3">
-          <div class="inline-flex items-center space-x-2 text-xs font-bold uppercase tracking-widest text-red-600 bg-red-50 px-4 py-1.5 rounded-full border border-red-200 shadow-xs">
+          <div class="inline-flex items-center space-x-2 text-xs font-bold tracking-widest text-red-600 bg-red-50 px-4 py-1.5 rounded-full border border-red-200 shadow-xs">
             <span class="w-2 h-2 rounded-full bg-red-600 animate-ping"></span>
             <span>{{ isEn ? 'Kencana Recruitment Process' : 'Alur Rekrutmen Kencana' }}</span>
           </div>
@@ -604,7 +604,7 @@ const { heroFanRef: heroFan, isPlaying } = useHeroFan()
                     <!-- Top Info Pill -->
                     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 sm:gap-2">
                       <div class="flex flex-wrap items-center gap-1 sm:gap-1.5">
-                        <span class="px-1.5 py-0.5 rounded text-[8.5px] sm:text-[10px] font-extrabold uppercase tracking-wider bg-red-50 text-red-600 border border-red-200 shrink-0">
+                        <span class="px-1.5 py-0.5 rounded text-[8.5px] sm:text-[10px] font-extrabold tracking-wider bg-red-50 text-red-600 border border-red-200 shrink-0">
                           {{ isEn ? 'Stage' : 'Tahap' }} {{ item.stepNum }}
                         </span>
                         <span class="text-[8.5px] sm:text-[11px] font-medium text-slate-400 leading-tight">
@@ -686,7 +686,7 @@ const { heroFanRef: heroFan, isPlaying } = useHeroFan()
       <section id="posisi-terbuka" class="space-y-8 sm:space-y-10 scroll-mt-28">
         <div data-reveal="fade-up" class="flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6 border-b border-slate-200 pb-5 sm:pb-6">
           <div class="space-y-2">
-            <div class="inline-flex items-center space-x-1.5 text-xs font-bold uppercase tracking-widest text-red-600 bg-red-50 px-3 py-1 rounded-full border border-red-100">
+            <div class="inline-flex items-center space-x-1.5 text-xs font-bold tracking-widest text-red-600 bg-red-50 px-3 py-1 rounded-full border border-red-100">
               <span>{{ isEn ? 'Active Career Opportunities' : 'Kesempatan Karir Aktif' }}</span>
             </div>
             <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
@@ -791,7 +791,7 @@ const { heroFanRef: heroFan, isPlaying } = useHeroFan()
 
                 <!-- Title -->
                 <div>
-                  <h3 class="text-xs sm:text-base lg:text-[18px] font-extrabold text-slate-900 group-hover:text-red-600 transition-colors uppercase tracking-tight leading-snug break-words line-clamp-2 min-h-[2rem] sm:min-h-0">
+                  <h3 class="text-xs sm:text-base lg:text-[18px] font-extrabold text-slate-900 group-hover:text-red-600 transition-colors tracking-tight leading-snug break-words line-clamp-2 min-h-[2rem] sm:min-h-0">
                     {{ job.title }}
                   </h3>
                 </div>
@@ -810,7 +810,7 @@ const { heroFanRef: heroFan, isPlaying } = useHeroFan()
 
                 <!-- Brief Qualification Highlights (Safe rendering) -->
                 <div class="pt-2 border-t border-slate-100">
-                  <p class="text-[9px] sm:text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-1 sm:mb-1.5">{{ isEn ? 'Key Qualifications:' : 'Kualifikasi Utama:' }}</p>
+                  <p class="text-[9px] sm:text-[11px] font-bold text-slate-400 tracking-wider mb-1 sm:mb-1.5">{{ isEn ? 'Key Qualifications:' : 'Kualifikasi Utama:' }}</p>
                   <p class="text-[10px] sm:text-xs text-slate-600 line-clamp-2 leading-relaxed">
                     {{ Array.isArray(job.requirements) ? job.requirements.slice(0, 2).join(' • ') : '' }}
                   </p>

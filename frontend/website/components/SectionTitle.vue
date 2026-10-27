@@ -21,7 +21,7 @@ withDefaults(defineProps<Props>(), {
   >
     <div 
       v-if="badge"
-      class="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-red-100 text-kencana-red"
+      class="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full text-xs font-bold tracking-wider bg-red-100 text-kencana-red"
     >
       <span>{{ badge }}</span>
     </div>

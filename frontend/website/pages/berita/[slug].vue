@@ -431,7 +431,7 @@ const formattedContent = computed(() => {
   // 9. Format Callout "Baca juga" yang rapi dan konsisten
   raw = raw.replace(
     /<p>\s*(?:<strong>|<b>)?\s*(?:Baca juga|BACA JUGA)\s*:\s*<a\s+([^>]+)>([\s\S]*?)<\/a>\s*(?:<\/strong>|<\/b>)?\s*<\/p>/gi,
-    '<div class="article-read-also my-6 p-4 rounded-xl bg-red-50/70 border-l-4 border-[#E3000F] flex items-center gap-3"><span class="text-xs font-bold uppercase tracking-wider text-[#E3000F] px-2.5 py-1 bg-red-100 rounded-md shrink-0">Baca juga</span><a $1 class="font-semibold text-gray-900 hover:text-[#E3000F] transition leading-snug">$2</a></div>'
+    '<div class="article-read-also my-6 p-4 rounded-xl bg-red-50/70 border-l-4 border-[#E3000F] flex items-center gap-3"><span class="text-xs font-bold tracking-wider text-[#E3000F] px-2.5 py-1 bg-red-100 rounded-md shrink-0">Baca juga</span><a $1 class="font-semibold text-gray-900 hover:text-[#E3000F] transition leading-snug">$2</a></div>'
   )
 
   // 10. Normalisasi Heading: <h4><b>...</b></h4> -> <h3>...</h3>
@@ -626,7 +626,7 @@ useHead({
 
       <div class="relative z-10 flex flex-col items-center justify-center text-center max-w-5xl mx-auto my-auto px-4 pt-20 sm:pt-24 pb-4 sm:pb-10 animate-hero-content-down">
         <!-- Badge Kategori Rapi -->
-        <div class="mb-2 sm:mb-3 inline-flex items-center gap-1.5 sm:gap-2 px-3 py-0.5 sm:px-3.5 sm:py-1 rounded-full bg-[#E3000F] text-white text-[10px] sm:text-xs font-bold tracking-wider uppercase shadow-md">
+        <div class="mb-2 sm:mb-3 inline-flex items-center gap-1.5 sm:gap-2 px-3 py-0.5 sm:px-3.5 sm:py-1 rounded-full bg-[#E3000F] text-white text-[10px] sm:text-xs font-bold tracking-wider shadow-md">
           <span class="w-1.5 h-1.5 rounded-full bg-white animate-pulse"></span>
           {{ currentArticle.category }}
         </div>
@@ -659,7 +659,7 @@ useHead({
         <!-- LEFT COLUMN: MAIN ARTICLE -->
         <article class="lg:col-span-8 bg-white p-8 sm:p-10 rounded-2xl shadow-sm border border-gray-200/80">
           <!-- Section Label -->
-          <div class="flex items-center gap-2 text-xs font-bold text-[#E3000F] tracking-wider uppercase mb-2">
+          <div class="flex items-center gap-2 text-xs font-bold text-[#E3000F] tracking-wider mb-2">
             <span class="w-2 h-2 rounded-full bg-[#E3000F]"></span>
             {{ currentArticle.category }}
           </div>
@@ -716,7 +716,7 @@ useHead({
                 :to="`/berita/${recent.slug}`" 
                 class="py-3 block hover:text-[#E3000F] transition group"
               >
-                <span class="text-[11px] font-bold text-[#E3000F] uppercase tracking-wider block mb-0.5">
+                <span class="text-[11px] font-bold text-[#E3000F] tracking-wider block mb-0.5">
                   {{ recent.category }}
                 </span>
                 <p class="font-semibold text-gray-800 group-hover:text-[#E3000F] line-clamp-2 leading-snug">
@@ -772,10 +772,10 @@ useHead({
 
           <!-- WIDGET 3: 60+ CABANG INFO -->
           <div class="bg-gradient-to-br from-red-600 to-red-800 text-white p-6 rounded-2xl shadow-md">
-            <span class="inline-block px-2.5 py-1 bg-white/20 text-white rounded text-[11px] font-bold uppercase tracking-wider mb-3">{{ locale === 'en' ? 'National Distribution' : 'Distribusi Nasional' }}</span>
+            <span class="inline-block px-2.5 py-1 bg-white/20 text-white rounded text-[11px] font-bold tracking-wider mb-3">{{ locale === 'en' ? 'National Distribution' : 'Distribusi Nasional' }}</span>
             <h4 class="text-lg font-bold mb-2">{{ locale === 'en' ? 'Available in 60+ Branches' : 'Hadir dengan 60+ Cabang' }}</h4>
             <p class="text-xs text-red-100 leading-relaxed mb-4">{{ locale === 'en' ? 'Find the nearest KENCANA lightweight steel branch store across Java, Bali, Sumatra, Kalimantan, and Sulawesi.' : 'Temukan cabang toko baja ringan KENCANA terdekat di Jawa, Bali, Sumatera, Kalimantan, hingga Sulawesi.' }}</p>
-            <NuxtLink to="/distributor-kencana" class="inline-flex items-center justify-center w-full py-2.5 px-4 bg-white text-[#E3000F] rounded-lg font-bold text-xs uppercase tracking-wider hover:bg-gray-100 transition shadow">
+            <NuxtLink to="/distributor-kencana" class="inline-flex items-center justify-center w-full py-2.5 px-4 bg-white text-[#E3000F] rounded-lg font-bold text-xs tracking-wider hover:bg-gray-100 transition shadow">
               {{ locale === 'en' ? 'Find Nearest Branch' : 'Cari Cabang Terdekat' }}
             </NuxtLink>
           </div>
@@ -788,7 +788,7 @@ useHead({
       <section class="mt-20 pt-12 border-t border-gray-200">
         <div class="flex items-center justify-between mb-8">
           <div>
-            <span class="text-xs font-bold text-[#E3000F] uppercase tracking-wider block mb-1">{{ locale === 'en' ? 'Education & Publications' : 'Edukasi & Publikasi' }}</span>
+            <span class="text-xs font-bold text-[#E3000F] tracking-wider block mb-1">{{ locale === 'en' ? 'Education & Publications' : 'Edukasi & Publikasi' }}</span>
             <h3 class="text-3xl font-bold text-gray-900 font-sans">{{ locale === 'en' ? 'Related Articles' : 'Artikel Terkait' }}</h3>
           </div>
           <NuxtLink to="/berita" class="text-sm font-semibold text-[#E3000F] hover:underline flex items-center gap-1">
@@ -815,7 +815,7 @@ useHead({
                 <svg class="w-8 h-8 stroke-[1.2] text-slate-300 mb-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="m2.25 15.75 5.159-5.159a2.25 2.25 0 0 1 3.182 0l5.159 5.159m-1.5-1.5 1.409-1.409a2.25 2.25 0 0 1 3.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 0 0 1.5-1.5V6a1.5 1.5 0 0 0-1.5-1.5H3.75A1.5 1.5 0 0 0 2.25 6v12a1.5 1.5 0 0 0 1.5 1.5Zm10.5-11.25h.008v.008h-.008V8.25Zm.375 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Z" />
                 </svg>
-                <span class="text-[10px] tracking-wider uppercase font-medium text-slate-400">{{ t('articles.no_image') }}</span>
+                <span class="text-[10px] tracking-wider font-medium text-slate-400">{{ t('articles.no_image') }}</span>
               </div>
               <span class="absolute top-3 left-3 bg-[#494949] text-white text-xs font-semibold px-3 py-1 rounded">
                 {{ rel.category }}

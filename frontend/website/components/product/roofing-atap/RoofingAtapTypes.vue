@@ -17,7 +17,7 @@ defineProps<{
     <div class="max-w-[1300px] mx-auto px-4 sm:px-6 lg:px-8">
       <!-- Section Header -->
       <div class="text-center max-w-3xl mx-auto mb-12">
-        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-100 text-[#E31E24] text-xs font-extrabold uppercase tracking-wider mb-3">
+        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-100 text-[#E31E24] text-xs font-extrabold tracking-wider mb-3">
           <img src="/assets/img/icon/pattern-2 1 [Vectorized].png" alt="Varian" class="w-3.5 h-3.5 object-contain" />
           <span>{{ t('product_page.types_size_variants') }}</span>
         </div>
@@ -41,7 +41,7 @@ defineProps<{
         >
           <div>
             <div class="flex items-center justify-between gap-1.5 sm:gap-3 mb-2 sm:mb-4">
-              <span class="px-2 py-0.5 sm:px-3 sm:py-1 rounded-full bg-[#E31E24] text-white text-[9px] sm:text-[11px] font-extrabold tracking-wider uppercase truncate">
+              <span class="px-2 py-0.5 sm:px-3 sm:py-1 rounded-full bg-[#E31E24] text-white text-[9px] sm:text-[11px] font-extrabold tracking-wider truncate">
                 {{ item.code }}
               </span>
               <span class="text-[9px] sm:text-xs font-semibold text-slate-500 shrink-0">

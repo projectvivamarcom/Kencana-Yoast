@@ -1461,6 +1461,36 @@ defineExpose({
                   </a>
                   <span v-else class="text-xs text-gray-400">Tidak ada berkas</span>
                 </div>
+
+<!-- Portfolio Card -->
+                <div v-if="profile?.additional_info?.portfolio_url" class="sm:col-span-2 p-4 bg-white rounded-xl border border-gray-200 flex items-center justify-between shadow-2xs">
+                  <div class="flex items-center space-x-3 min-w-0">
+                    <div class="w-10 h-10 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0">
+                      <Globe class="w-5 h-5" />
+                    </div>
+                    <div class="min-w-0 pr-2">
+                      <span class="font-bold text-gray-900 text-xs block">Tautan Portofolio Pelamar</span>
+                      <a
+                        :href="formatExternalUrl(profile.additional_info.portfolio_url)"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="text-[11px] text-indigo-600 hover:text-indigo-800 font-medium truncate block hover:underline"
+                      >
+                        {{ profile.additional_info.portfolio_url }}
+                      </a>
+                    </div>
+                  </div>
+                  <a 
+                    :href="formatExternalUrl(profile.additional_info.portfolio_url)"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="px-3.5 py-1.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-lg flex items-center space-x-1 shadow-xs cursor-pointer text-xs transition-colors shrink-0"
+                  >
+                    <span>Buka Portofolio</span>
+                    <ExternalLink class="w-3 h-3" />
+                  </a>
+                </div>
+
               </div>
             </div>
 

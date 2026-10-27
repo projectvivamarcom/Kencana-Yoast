@@ -31,7 +31,7 @@ const whatsappUrl = computed(() => {
         <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <!-- Left Content -->
           <div class="lg:col-span-8 space-y-6">
-            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider text-red-400 bg-red-950/80 border border-red-800/60">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold tracking-wider text-red-400 bg-red-950/80 border border-red-800/60">
               <span class="w-2 h-2 rounded-full bg-red-500"></span>
               {{ isEn ? 'Technical Consultation & Project Specifications' : 'Konsultasi Teknis & Spesifikasi Proyek' }}
             </div>

@@ -153,11 +153,11 @@ const completeError = ref<string | null>(null)
 
 const formatCalculationType = (type?: string) => {
   switch (type) {
-    case 'rangkaAtap': return locale.value === 'en' ? 'ROOF TRUSS' : 'RANGKA ATAP'
-    case 'kebutuhanAtap': return locale.value === 'en' ? 'ROOF COVER' : 'PENUTUP ATAP'
-    case 'paraPara': return locale.value === 'en' ? 'PARA-PARA CEILING' : 'PLAFON PARA-PARA'
-    case 'furing': return locale.value === 'en' ? 'FURING FRAME' : 'RANGKA FURING'
-    default: return (type || '').replace(/([A-Z])/g, ' $1').toUpperCase().trim()
+    case 'rangkaAtap': return locale.value === 'en' ? 'Roof Truss' : 'Rangka Atap'
+    case 'kebutuhanAtap': return locale.value === 'en' ? 'Roof Cover' : 'Penutup Atap'
+    case 'paraPara': return locale.value === 'en' ? 'Para-Para Ceiling' : 'Plafon Para-Para'
+    case 'furing': return locale.value === 'en' ? 'Furing Frame' : 'Rangka Furing'
+    default: return (type || '').replace(/([A-Z])/g, ' $1').trim()
   }
 }
 
@@ -504,7 +504,7 @@ const continueWhatsAppChat = (item: EstimationRecord) => {
                     </p>
                   </div>
                   <span 
-                    class="px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider"
+                    class="px-2.5 py-1 rounded-full text-[10px] font-bold tracking-wider"
                     :class="{
                       'bg-gray-100 text-gray-700': app.status === 'pending',
                       'bg-gray-100 text-gray-800': app.status === 'reviewed',
@@ -550,7 +550,7 @@ const continueWhatsAppChat = (item: EstimationRecord) => {
 
                 <!-- Name -->
                 <div>
-                  <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">{{ t('auth.full_name') }}</label>
+                  <label class="block text-xs font-bold text-slate-700 tracking-wider mb-1">{{ t('auth.full_name') }}</label>
                   <input 
                     v-model="profileForm.name" 
                     type="text" 
@@ -561,7 +561,7 @@ const continueWhatsAppChat = (item: EstimationRecord) => {
 
                 <!-- Username (read only) -->
                 <div>
-                  <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">{{ t('auth.username') }}</label>
+                  <label class="block text-xs font-bold text-slate-500 tracking-wider mb-1">{{ t('auth.username') }}</label>
                   <input 
                     :value="user?.username" 
                     type="text" 
@@ -572,7 +572,7 @@ const continueWhatsAppChat = (item: EstimationRecord) => {
 
                 <!-- Email (read only) -->
                 <div>
-                  <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">{{ t('auth.email') }}</label>
+                  <label class="block text-xs font-bold text-slate-500 tracking-wider mb-1">{{ t('auth.email') }}</label>
                   <input 
                     :value="user?.email" 
                     type="email" 
@@ -583,7 +583,7 @@ const continueWhatsAppChat = (item: EstimationRecord) => {
 
                 <!-- Phone -->
                 <div>
-                  <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">{{ t('auth.phone') }}</label>
+                  <label class="block text-xs font-bold text-slate-700 tracking-wider mb-1">{{ t('auth.phone') }}</label>
                   <input 
                     v-model="profileForm.phone" 
                     type="tel" 

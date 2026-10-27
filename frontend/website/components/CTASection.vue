@@ -26,7 +26,7 @@ const handleSubscribe = () => {
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
         <!-- Left: Quick Direct Contact Info -->
         <div data-reveal="fade-right" class="lg:col-span-7 space-y-6 text-center lg:text-left">
-          <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-white/10 text-red-400 border border-white/10">
+          <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full text-xs font-bold tracking-wider bg-white/10 text-red-400 border border-white/10">
             <span>Layanan Pelanggan Resmi <strong class="font-bold text-white">KENCANA</strong></span>
           </div>
 

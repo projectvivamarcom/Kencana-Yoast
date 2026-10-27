@@ -87,7 +87,7 @@ const nextModel = () => {
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
         <!-- Left Column: Title & Description -->
         <div class="lg:col-span-6 text-left">
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#E31E24]/20 border border-[#E31E24]/40 text-[#ff6b6b] text-xs font-semibold uppercase tracking-wider mb-4">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#E31E24]/20 border border-[#E31E24]/40 text-[#ff6b6b] text-xs font-semibold tracking-wider mb-4">
             KENCANA Official Architectural
           </div>
           <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-tight mb-4 drop-shadow-sm">
@@ -103,7 +103,7 @@ const nextModel = () => {
             class="p-4 rounded-xl bg-white/10 backdrop-blur-md border border-white/15 max-w-md"
           >
             <div class="flex items-center justify-between mb-1.5">
-              <span class="text-xs uppercase tracking-wider text-slate-300 font-semibold">Tipe Dipilih</span>
+              <span class="text-xs tracking-wider text-slate-300 font-semibold">Tipe Dipilih</span>
               <span
                 v-if="models[activeIndex].tag"
                 class="text-[11px] font-bold px-2 py-0.5 rounded bg-[#E31E24] text-white"

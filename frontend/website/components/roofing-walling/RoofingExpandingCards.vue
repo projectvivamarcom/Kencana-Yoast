@@ -74,7 +74,7 @@ const scrollMobile = (direction: 'left' | 'right') => {
     <div class="w-full max-w-[1240px] mx-auto px-4 sm:px-6">
       <!-- Section Header -->
       <div data-reveal="fade-up" class="mb-6 sm:mb-8 lg:mb-10 max-w-2xl">
-        <span class="inline-block text-[#E31E24] text-xs sm:text-sm font-bold tracking-[0.15em] uppercase mb-1.5 sm:mb-2">
+        <span class="inline-block text-[#E31E24] text-xs sm:text-sm font-bold tracking-[0.15em] mb-1.5 sm:mb-2">
           {{ locale === 'en' ? 'Technical Solutions' : 'Solusi Teknis' }}
         </span>
         <h2 class="text-xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight mb-2 sm:mb-3">
@@ -137,10 +137,10 @@ const scrollMobile = (direction: 'left' | 'right') => {
               class="relative z-10 w-full h-full p-8 flex flex-col justify-end text-white"
             >
               <div class="mb-3">
-                <span class="inline-block text-[11px] font-bold px-3 py-1 rounded-full bg-[#E31E24] text-white tracking-wider uppercase mb-2">
+                <span class="inline-block text-[11px] font-bold px-3 py-1 rounded-full bg-[#E31E24] text-white tracking-wider mb-2">
                   {{ item.badge }}
                 </span>
-                <span class="block text-xs font-semibold text-slate-300 uppercase tracking-widest">
+                <span class="block text-xs font-semibold text-slate-300 tracking-widest">
                   {{ item.tagline }}
                 </span>
                 <h3 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white mt-1 drop-shadow-md">
@@ -209,7 +209,7 @@ const scrollMobile = (direction: 'left' | 'right') => {
 
             <!-- Content -->
             <div class="relative z-10 text-white">
-              <span class="inline-block px-2.5 py-0.5 rounded-full bg-[#E31E24] text-white text-[10px] font-bold uppercase tracking-wider mb-2 self-start shadow-xs">
+              <span class="inline-block px-2.5 py-0.5 rounded-full bg-[#E31E24] text-white text-[10px] font-bold tracking-wider mb-2 self-start shadow-xs">
                 {{ item.badge }}
               </span>
               <h3 class="text-base sm:text-lg font-bold leading-snug mb-1.5 text-white line-clamp-2">

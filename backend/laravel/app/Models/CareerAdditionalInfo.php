@@ -15,6 +15,7 @@ class CareerAdditionalInfo extends Model
         'cv_filename',
         'ijazah_path',
         'ijazah_filename',
+        'portfolio_url',
         'willing_shift',
         'willing_relocate',
         'willing_overtime',

@@ -54,7 +54,7 @@ const scrollTo = (id: string) => {
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
         <!-- Left: Text & Credentials (7 cols) -->
         <div class="lg:col-span-7 space-y-6 sm:space-y-8">
-          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider text-red-400 bg-red-950/80 border border-red-800/60">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold tracking-wider text-red-400 bg-red-950/80 border border-red-800/60">
             <span class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span>
             KENCANA Architectural Door Collection
           </div>
@@ -159,7 +159,7 @@ const scrollTo = (id: string) => {
           :key="idx"
           class="p-4 sm:p-5 rounded-2xl bg-white/[0.04] border border-white/10 hover:border-red-500/40 hover:bg-white/[0.07] transition-all duration-300"
         >
-          <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400 block mb-1">
+          <span class="text-[11px] font-bold tracking-wider text-slate-400 block mb-1">
             {{ m.label }}
           </span>
           <div class="flex items-baseline gap-1.5 mb-1">

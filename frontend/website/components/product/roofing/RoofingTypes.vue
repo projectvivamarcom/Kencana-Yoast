@@ -24,7 +24,7 @@ defineProps<{
     <div class="space-y-8 sm:space-y-10">
       <!-- Section Header -->
       <div data-reveal="fade-up" class="text-center max-w-xl mx-auto space-y-2">
-        <span class="text-[10px] sm:text-xs font-bold uppercase tracking-[0.15em] text-[#B3000B]">
+        <span class="text-[10px] sm:text-xs font-bold tracking-[0.15em] text-[#B3000B]">
           {{ t('roofing_shared.modular_variants') }}
         </span>
         <h2 class="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
@@ -49,7 +49,7 @@ defineProps<{
         >
           <div>
             <div class="flex items-center justify-between gap-1.5 sm:gap-3 mb-2 sm:mb-4">
-              <span class="px-2 py-0.5 sm:px-3 sm:py-1 rounded-full bg-[#E31E24] text-white text-[9px] sm:text-[11px] font-extrabold tracking-wider uppercase truncate">
+              <span class="px-2 py-0.5 sm:px-3 sm:py-1 rounded-full bg-[#E31E24] text-white text-[9px] sm:text-[11px] font-extrabold tracking-wider truncate">
                 {{ item.code }}
               </span>
               <span class="text-[9px] sm:text-xs font-semibold text-slate-500 shrink-0">

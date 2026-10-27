@@ -4,7 +4,7 @@ import {
   Camera, Upload, FileText, Check, Plus, Pencil, Trash2, X, Move,
   ChevronRight, ChevronLeft, ChevronDown, ArrowRight, AlertCircle, Info,
   ExternalLink, RefreshCw, Eye, Sparkles, User, GraduationCap,
-  Briefcase, Award, Users, HeartPulse, ClipboardCheck
+  Briefcase, Award, Users, HeartPulse, ClipboardCheck, Link2
 } from 'lucide-vue-next'
 import { useCareerProfile } from '~/composables/useCareerProfile'
 import type {
@@ -824,7 +824,16 @@ const addlForm = ref<Partial<CareerAdditionalInfo>>({
   recommender_name: '',
   job_interests: [],
   subscribe_job_alert: false,
+  portfolio_url: '',
 })
+
+const getExternalLink = (url?: string) => {
+  if (!url) return '#'
+  const trimmed = url.trim()
+  if (!trimmed) return '#'
+  if (/^https?:\/\//i.test(trimmed)) return trimmed
+  return `https://${trimmed}`
+}
 
 const cvFile = ref<File | null>(null)
 const ijazahFile = ref<File | null>(null)
@@ -845,6 +854,7 @@ const initAddlForm = () => {
       recommender_name: a.recommender_name ?? '',
       job_interests: Array.isArray(a.job_interests) ? a.job_interests : [],
       subscribe_job_alert: !!a.subscribe_job_alert,
+      portfolio_url: a.portfolio_url ?? '',
     }
   }
 }
@@ -2716,6 +2726,39 @@ const educationLevels = ['SD', 'SMP', 'SMA', 'SMK', 'D1', 'D2', 'D3', 'D4', 'S1'
                         </div>
                         <input ref="ijazahInputRef" type="file" accept=".pdf" class="hidden" @change="onIjazahChange" />
                       </div>
+                    </div>
+                  </div>
+
+                  <!-- Portofolio Link -->
+                  <div class="mt-4 p-4 rounded-xl border border-slate-200 bg-slate-50/70">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-2">
+                      <label class="form-label mb-0 flex items-center gap-1.5 text-xs font-bold text-slate-800">
+                        <Link2 class="w-4 h-4 text-slate-500" />
+                        <span>{{ locale === 'en' ? 'Portfolio Link' : 'Link Portofolio' }}</span>
+                      </label>
+                      <span class="text-[10px] text-slate-400">
+                        {{ locale === 'en' ? 'Google Drive, Behance, GitHub, Website, etc.' : 'Google Drive, Behance, GitHub, Website, dll.' }}
+                      </span>
+                    </div>
+
+                    <div class="relative flex items-center">
+                      <input
+                        v-model="addlForm.portfolio_url"
+                        type="url"
+                        class="form-input pr-24 text-xs bg-white"
+                        :placeholder="locale === 'en' ? 'https://yourportfolio.com or Google Drive link' : 'https://portofolio-anda.com atau link Google Drive'"
+                      />
+                      <a
+                        v-if="addlForm.portfolio_url && addlForm.portfolio_url.trim()"
+                        :href="getExternalLink(addlForm.portfolio_url)"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="absolute right-2 px-2.5 py-1 text-[11px] font-semibold text-red-600 hover:text-red-700 bg-red-50 hover:bg-red-100 rounded-md flex items-center gap-1 transition-colors border border-red-200/60"
+                        title="Uji buka tautan portofolio"
+                      >
+                        <span>{{ locale === 'en' ? 'Test Link' : 'Uji Link' }}</span>
+                        <ExternalLink class="w-3 h-3" />
+                      </a>
                     </div>
                   </div>
                 </div>

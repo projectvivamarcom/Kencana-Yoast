@@ -30,7 +30,7 @@ const { productInfo } = usePipaGalvanisProduct()
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
         <!-- Left Content -->
         <div class="lg:col-span-7">
-          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-red-950/80 text-red-400 text-xs font-bold tracking-wider uppercase mb-4 border border-red-800/60">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-red-950/80 text-red-400 text-xs font-bold tracking-wider mb-4 border border-red-800/60">
             <span class="w-2 h-2 rounded-full bg-[#E31E24] animate-pulse"></span>
             {{ productInfo.badge }}
           </div>
@@ -55,19 +55,19 @@ const { productInfo } = usePipaGalvanisProduct()
           <!-- Key Highlights Badges -->
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-8">
             <div class="bg-slate-800/80 rounded-xl p-3 border border-slate-700/60">
-              <div class="text-[10px] text-slate-400 uppercase font-semibold">Standar SNI</div>
+              <div class="text-[10px] text-slate-400 font-semibold">Standar SNI</div>
               <div class="text-xs sm:text-sm font-bold text-white mt-0.5">SNI 07-2053-2006</div>
             </div>
             <div class="bg-slate-800/80 rounded-xl p-3 border border-slate-700/60">
-              <div class="text-[10px] text-slate-400 uppercase font-semibold">Material Zinc</div>
+              <div class="text-[10px] text-slate-400 font-semibold">Material Zinc</div>
               <div class="text-xs sm:text-sm font-bold text-white mt-0.5">Galvanis Z12</div>
             </div>
             <div class="bg-slate-800/80 rounded-xl p-3 border border-slate-700/60">
-              <div class="text-[10px] text-slate-400 uppercase font-semibold">Sudut Siku</div>
+              <div class="text-[10px] text-slate-400 font-semibold">Sudut Siku</div>
               <div class="text-xs sm:text-sm font-bold text-white mt-0.5">Radius 1 mm (90°)</div>
             </div>
             <div class="bg-slate-800/80 rounded-xl p-3 border border-slate-700/60">
-              <div class="text-[10px] text-slate-400 uppercase font-semibold">Panjang Pabrik</div>
+              <div class="text-[10px] text-slate-400 font-semibold">Panjang Pabrik</div>
               <div class="text-xs sm:text-sm font-bold text-white mt-0.5">6.000 mm (6M)</div>
             </div>
           </div>

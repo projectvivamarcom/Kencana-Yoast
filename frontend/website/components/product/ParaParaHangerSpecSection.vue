@@ -366,7 +366,7 @@ const resetCamera = () => {
       <!-- Keunggulan Section matching Image 2 (Fitur & Keunggulan) -->
       <div class="pt-8 sm:pt-12 space-y-8 sm:space-y-10">
         <div data-reveal="fade-up" class="text-center space-y-1">
-          <span class="text-[10px] sm:text-xs font-bold uppercase tracking-[0.15em] text-[#B3000B]">
+          <span class="text-[10px] sm:text-xs font-bold tracking-[0.15em] text-[#B3000B]">
             {{ isEn ? 'Structural Advantages' : 'Keunggulan Struktur' }}
           </span>
           <h3 class="text-lg sm:text-xl font-bold text-slate-900">

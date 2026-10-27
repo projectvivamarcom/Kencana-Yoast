@@ -10,7 +10,7 @@ const { specifications, productInfo } = usePipaGalvanisProduct()
     <div class="w-full max-w-[1300px] mx-auto px-4 sm:px-6 lg:px-8">
       <!-- Section Heading -->
       <div class="text-center max-w-2xl mx-auto mb-12">
-        <span class="inline-block text-[#E31E24] text-xs sm:text-sm font-bold tracking-[0.15em] uppercase mb-2">
+        <span class="inline-block text-[#E31E24] text-xs sm:text-sm font-bold tracking-[0.15em] mb-2">
           Standar Teknis &amp; Sertifikasi
         </span>
         <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight mb-3">
@@ -27,12 +27,12 @@ const { specifications, productInfo } = usePipaGalvanisProduct()
         <div class="bg-white rounded-3xl p-6 sm:p-7 border border-slate-200 shadow-2xs flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between mb-4">
-              <span class="px-3 py-1 rounded-full bg-red-50 text-[#E31E24] text-xs font-bold uppercase">
+              <span class="px-3 py-1 rounded-full bg-red-50 text-[#E31E24] text-xs font-bold">
                 Standar SNI
               </span>
               <img src="/assets/img/icon/certificate 1.png" alt="Standar SNI" class="w-5 h-5 max-w-5 max-h-5 object-contain" loading="lazy" />
             </div>
-            <div class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1">
+            <div class="text-xs font-semibold text-slate-400 tracking-wider mb-1">
               Bahan Material
             </div>
             <h3 class="text-2xl font-extrabold text-slate-900 mb-1">
@@ -57,12 +57,12 @@ const { specifications, productInfo } = usePipaGalvanisProduct()
         <div class="bg-white rounded-3xl p-6 sm:p-7 border border-slate-200 shadow-2xs flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between mb-4">
-              <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-800 text-xs font-bold uppercase">
+              <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-800 text-xs font-bold">
                 Rentang Ketebalan
               </span>
               <img src="/assets/img/icon/measure 1 [Vectorized].png" alt="Ukuran" class="w-5 h-5 max-w-5 max-h-5 object-contain" loading="lazy" />
             </div>
-            <div class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1">
+            <div class="text-xs font-semibold text-slate-400 tracking-wider mb-1">
               Rentang Ketebalan Riil
             </div>
             <h3 class="text-2xl font-extrabold text-[#E31E24] mb-1">
@@ -89,12 +89,12 @@ const { specifications, productInfo } = usePipaGalvanisProduct()
         <div class="bg-white rounded-3xl p-6 sm:p-7 border border-slate-200 shadow-2xs flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between mb-4">
-              <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-800 text-xs font-bold uppercase">
+              <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-800 text-xs font-bold">
                 Finishing Warna
               </span>
               <img src="/assets/img/icon/art 1.png" alt="Warna" class="w-5 h-5 max-w-5 max-h-5 object-contain" loading="lazy" />
             </div>
-            <div class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1">
+            <div class="text-xs font-semibold text-slate-400 tracking-wider mb-1">
               Pilihan Warna
             </div>
             <h3 class="text-2xl font-extrabold text-slate-900 mb-1">

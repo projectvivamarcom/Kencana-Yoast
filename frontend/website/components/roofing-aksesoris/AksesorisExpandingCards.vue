@@ -112,7 +112,7 @@ const scrollMobile = (direction: 'left' | 'right') => {
               <span class="w-2.5 h-2.5 rounded-full bg-kencana-red shadow-xs animate-pulse" />
             </div>
             <span
-              class="text-white font-bold text-sm tracking-widest uppercase [writing-mode:vertical-rl] rotate-180 drop-shadow-md select-none"
+              class="text-white font-bold text-sm tracking-widest [writing-mode:vertical-rl] rotate-180 drop-shadow-md select-none"
             >
               {{ item.categoryBadge }}
             </span>
@@ -125,7 +125,7 @@ const scrollMobile = (direction: 'left' | 'right') => {
           >
             <!-- Category Badge -->
             <div class="mb-3">
-              <span class="inline-block text-[11px] font-bold px-3 py-1 rounded-full bg-kencana-red text-white uppercase tracking-wider shadow-sm">
+              <span class="inline-block text-[11px] font-bold px-3 py-1 rounded-full bg-kencana-red text-white tracking-wider shadow-sm">
                 {{ item.categoryBadge }}
               </span>
             </div>
@@ -180,7 +180,7 @@ const scrollMobile = (direction: 'left' | 'right') => {
             <div class="relative z-10 text-white">
               <div class="flex items-center gap-2 mb-1.5">
                 <span class="w-2 h-2 rounded-full bg-[#E31E24]" />
-                <span class="text-red-400 text-xs font-bold uppercase tracking-wider">
+                <span class="text-red-400 text-xs font-bold tracking-wider">
                   {{ item.categoryBadge }}
                 </span>
               </div>

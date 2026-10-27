@@ -234,7 +234,7 @@ const scrollMobile = (direction: 'left' | 'right') => {
 
             <!-- Top Tag / Badge -->
             <div class="relative z-10 self-start">
-              <span class="inline-block px-2.5 py-0.5 rounded-full bg-[#E31E24] text-white text-[10px] font-bold uppercase tracking-wider shadow-xs">
+              <span class="inline-block px-2.5 py-0.5 rounded-full bg-[#E31E24] text-white text-[10px] font-bold tracking-wider shadow-xs">
                 {{ locale === 'en' ? 'News & Event' : 'Berita & Kegiatan' }}
               </span>
             </div>

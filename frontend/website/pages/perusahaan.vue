@@ -553,8 +553,8 @@ const { heroFanRef: heroFan, isPlaying } = useHeroFan()
           <h1 class="hero-text text-2xl xs:text-3xl sm:text-5xl lg:text-[64px] font-normal text-white leading-[1.2] sm:leading-[1.25] tracking-normal mb-2 sm:mb-5 drop-shadow-sm">
             {{ locale === 'en' ? 'Company' : 'Profil' }}<br />{{ locale === 'en' ? 'Profile' : 'Perusahaan' }}
           </h1>
-            <p class="hero-text hero-text-2 text-[10px] xs:text-xs sm:text-base font-bold text-white uppercase tracking-[0.18em] sm:tracking-[0.25em] drop-shadow">
-              PT <strong class="font-bold normal-case">Kencana Maju Bersama</strong>
+            <p class="hero-text hero-text-2 text-[10px] xs:text-xs sm:text-base font-bold text-white tracking-[0.18em] sm:tracking-[0.25em] drop-shadow">
+              PT <strong class="font-bold">Kencana Maju Bersama</strong>
             </p>
         </div>
       </div>
@@ -724,7 +724,7 @@ const { heroFanRef: heroFan, isPlaying } = useHeroFan()
         <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-black/35"></div>
 
         <div class="relative z-10 h-full flex flex-col justify-end md:justify-between p-4 xs:p-6 sm:p-8 lg:p-10">
-          <span class="hidden md:inline-flex items-center bg-white/10 backdrop-blur-sm border border-white/20 rounded-full px-3 py-1 text-white text-[10px] xs:text-[11px] sm:text-xs font-bold uppercase tracking-[0.14em] w-fit">
+          <span class="hidden md:inline-flex items-center bg-white/10 backdrop-blur-sm border border-white/20 rounded-full px-3 py-1 text-white text-[10px] xs:text-[11px] sm:text-xs font-bold tracking-[0.14em] w-fit">
             {{ locale === 'en' ? 'Company Vision' : 'Visi Perusahaan' }}
           </span>
 
@@ -741,7 +741,7 @@ const { heroFanRef: heroFan, isPlaying } = useHeroFan()
         class="md:col-span-7 rounded-2xl bg-[#F7F5F2] border border-black/5 p-4 xs:p-6 sm:p-8 lg:p-10 flex flex-col justify-center transition-all duration-300"
         :class="activeVisiMisiTab === 'misi' ? 'block' : 'hidden md:block'"
       >
-        <span class="hidden md:inline-flex items-center text-[#1A1A1A]/60 text-[11px] sm:text-xs font-semibold uppercase tracking-[0.14em] mb-5 sm:mb-6">
+        <span class="hidden md:inline-flex items-center text-[#1A1A1A]/60 text-[11px] sm:text-xs font-semibold tracking-[0.14em] mb-5 sm:mb-6">
           {{ locale === 'en' ? 'Company Mission' : 'Misi Perusahaan' }}
         </span>
 
@@ -813,7 +813,7 @@ const { heroFanRef: heroFan, isPlaying } = useHeroFan()
         />
 
         <!-- Judul -->
-        <h3 class="text-xs xs:text-sm lg:text-[15px] font-bold text-black uppercase tracking-wider lg:tracking-[0.18em] lg:text-center">
+        <h3 class="text-xs xs:text-sm lg:text-[15px] font-bold text-black tracking-wider lg:tracking-[0.18em] lg:text-center">
           {{ nilai.judul }}
         </h3>
 
@@ -925,7 +925,7 @@ const { heroFanRef: heroFan, isPlaying } = useHeroFan()
         :key="idx"
         class="pillar-card space-y-2 border-t border-black/15 pt-4"
       >
-        <h4 class="text-sm sm:text-base font-normal text-black tracking-wide uppercase">
+        <h4 class="text-sm sm:text-base font-normal text-black tracking-wide">
           {{ item.title }}
         </h4>
         <p class="text-[#363636]/90 text-xs sm:text-[13px] leading-relaxed">
@@ -948,10 +948,10 @@ const { heroFanRef: heroFan, isPlaying } = useHeroFan()
         <!-- Certificate 1: SNI -->
         <div data-reveal="fade-up" class="cert-card flex flex-col items-center text-center space-y-2.5 sm:space-y-4">
           <div>
-            <h3 class="text-sm xs:text-base sm:text-2xl md:text-3xl font-normal text-black tracking-wider sm:tracking-widest uppercase">
+            <h3 class="text-sm xs:text-base sm:text-2xl md:text-3xl font-normal text-black tracking-wider sm:tracking-widest">
               {{ t('company.cert_title') }}
             </h3>
-            <p class="text-[10px] xs:text-xs sm:text-sm font-semibold text-black/80 uppercase tracking-normal sm:tracking-wider mt-0.5 sm:mt-1">
+            <p class="text-[10px] xs:text-xs sm:text-sm font-semibold text-black/80 tracking-normal sm:tracking-wider mt-0.5 sm:mt-1">
               {{ t('company.cert_sni_sub') }}
             </p>
           </div>
@@ -987,10 +987,10 @@ const { heroFanRef: heroFan, isPlaying } = useHeroFan()
         <!-- Certificate 2: ISO 9001:2015 -->
         <div data-reveal="fade-up" data-reveal-delay="120" class="cert-card flex flex-col items-center text-center space-y-2.5 sm:space-y-4">
           <div>
-            <h3 class="text-sm xs:text-base sm:text-2xl md:text-3xl font-normal text-black tracking-wider sm:tracking-widest uppercase">
+            <h3 class="text-sm xs:text-base sm:text-2xl md:text-3xl font-normal text-black tracking-wider sm:tracking-widest">
               {{ t('company.cert_title') }}
             </h3>
-            <p class="text-[10px] xs:text-xs sm:text-sm font-semibold text-black/80 uppercase tracking-normal sm:tracking-wider mt-0.5 sm:mt-1">
+            <p class="text-[10px] xs:text-xs sm:text-sm font-semibold text-black/80 tracking-normal sm:tracking-wider mt-0.5 sm:mt-1">
               {{ t('company.cert_iso_sub') }}
             </p>
           </div>

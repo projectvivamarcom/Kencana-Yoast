@@ -10,7 +10,7 @@ const { features } = usePipaGalvanisProduct()
     <div class="w-full max-w-[1300px] mx-auto px-4 sm:px-6 lg:px-8">
       <!-- Section Title -->
       <div class="text-center max-w-2xl mx-auto mb-14">
-        <span class="inline-block text-[#E31E24] text-xs sm:text-sm font-bold tracking-[0.15em] uppercase mb-2">
+        <span class="inline-block text-[#E31E24] text-xs sm:text-sm font-bold tracking-[0.15em] mb-2">
           Kualitas Teruji &amp; Terpercaya
         </span>
         <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight mb-3">
@@ -44,7 +44,7 @@ const { features } = usePipaGalvanisProduct()
               </span>
             </div>
 
-            <div v-if="feature.subtitle" class="text-[11px] font-bold text-[#E31E24] uppercase tracking-wider mb-1">
+            <div v-if="feature.subtitle" class="text-[11px] font-bold text-[#E31E24] tracking-wider mb-1">
               {{ feature.subtitle }}
             </div>
 

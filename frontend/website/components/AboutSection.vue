@@ -93,12 +93,12 @@ const pillars = computed(() => [
     ]
   },
   {
-    title: locale.value === 'en' ? 'WARRANTY' : 'GARANSI',
+    title: locale.value === 'en' ? 'Warranty' : 'Garansi',
     icon: '/images/general/icon-garansi.png',
     descriptions: [
       locale.value === 'en'
-        ? 'KENCANA delivers premium quality products guaranteed with a WARRANTY up to *20 years.'
-        : 'KENCANA menghadirkan produk berkualitas yang dijamin dengan GARANSI hingga *20 tahun.'
+        ? 'KENCANA delivers premium quality products guaranteed with a warranty up to *20 years.'
+        : 'KENCANA menghadirkan produk berkualitas yang dijamin dengan garansi hingga *20 tahun.'
     ]
   }
 ])

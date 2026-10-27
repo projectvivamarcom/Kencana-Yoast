@@ -43,7 +43,7 @@ export const usePendukungProducts = () => {
         href: '/detail-produk-pendukung-talang',
         image: '/assets/pendukung/talang_hub_card.webp',
         alt: isEn ? 'Kencana Gutter System' : 'Talang System Kencana',
-        badge: 'ZINIUM DRAINAGE',
+        badge: 'Zinium Drainage',
         description: isEn
           ? 'Anti-rust Zinium building roof rainwater drainage system, complete with trough channels, downpipe vertical pipes, elbows, support clamps, and bracket hangers.'
           : 'Sistem pembuangan dan saluran drainase air hujan atap bangunan berbahan Zinium anti karat, lengkap dengan palung saluran, pipa tegak downpipe, elbow belokan, support klem, dan bracket hanger.'
@@ -54,7 +54,7 @@ export const usePendukungProducts = () => {
         href: '/detail-produk-pendukung-bubble-insulation',
         image: '/assets/pendukung/insulasi_hub_card.webp',
         alt: isEn ? 'Kencana Bubble Insulation' : 'Bubble Insulation Kencana',
-        badge: 'THERMAL & ACOUSTIC',
+        badge: 'Thermal & Acoustic',
         description: isEn
           ? 'Dual aluminium foil thermal insulation with 97% reflectivity and thousands of air bubble cushioning to reduce roof temperatures by 5°C-15°C while dampening heavy rain noise.'
           : 'Peredam panas aluminium foil ganda berdaya pantul termal 97% dengan ribuan bantalan udara (air bubble) untuk mereduksi suhu panas atap hingga 5°C-15°C sekaligus meredam kebisingan suara hujan deras.'

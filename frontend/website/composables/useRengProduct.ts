@@ -212,8 +212,8 @@ export const useRengProduct = () => {
     subCategoryUrl: '/produk-struktural-rangkaatap',
     heroBgImage: '/assets/img/herokanalc.jpeg',
     introBadge: isEn.value
-      ? 'ASYMMETRICAL ANGLE INNOVATION PRECISION LOCK & SNI 8399:2017'
-      : 'INOVASI SUDUT ASIMETRIS KUNCI PRESISI & SNI 8399:2017',
+      ? 'Asymmetrical Angle Innovation Precision Lock & SNI 8399:2017'
+      : 'Inovasi Sudut Asimetris Kunci Presisi & SNI 8399:2017',
     introHeading: isEn.value ? 'KENCANA Asymmetrical Batten' : 'Reng Asimetris KENCANA',
     introDescription: isEn.value
       ? 'Engineered as a roof framing support with an asymmetrical profile that provides superior stability for roof tile seating. Its precision geometry maintains uniform tile alignment and reinforces the roof structure.'

@@ -580,9 +580,16 @@ class MemberCareerProfileController extends Controller
             }
         }
 
+        // Sanitize portfolio_url if empty string
+        if (isset($raw['portfolio_url'])) {
+            $trimmed = trim($raw['portfolio_url']);
+            $raw['portfolio_url'] = $trimmed !== '' ? $trimmed : null;
+        }
+
         $validator = Validator::make($raw, [
             'cv_file'                     => ['nullable', 'file', 'mimes:pdf', 'max:2048'],
             'ijazah_file'                 => ['nullable', 'file', 'mimes:pdf', 'max:2048'],
+            'portfolio_url'               => ['nullable', 'string', 'max:500'],
             'willing_shift'               => ['boolean'],
             'willing_relocate'            => ['boolean'],
             'willing_overtime'            => ['boolean'],

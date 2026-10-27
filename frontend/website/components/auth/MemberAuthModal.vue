@@ -268,7 +268,7 @@ onUnmounted(() => {
             </button>
 
             <!-- Brand Badge -->
-            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 backdrop-blur-md text-[11px] font-bold uppercase tracking-wider mb-2">
+            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 backdrop-blur-md text-[11px] font-bold tracking-wider mb-2">
               <ShieldCheck class="w-3.5 h-3.5 text-red-200" />
               <span>{{ t('auth.member_area') }}</span>
             </div>
@@ -327,7 +327,7 @@ onUnmounted(() => {
               <ArrowLeft class="w-3.5 h-3.5" />
               <span>{{ t('auth.back_to_login') }}</span>
             </button>
-            <span class="inline-flex items-center gap-1 text-[11px] font-bold text-red-600 uppercase tracking-wider bg-red-50 px-2 py-0.5 rounded-full border border-red-100">
+            <span class="inline-flex items-center gap-1 text-[11px] font-bold text-red-600 tracking-wider bg-red-50 px-2 py-0.5 rounded-full border border-red-100">
               <KeyRound class="w-3 h-3" />
               {{ t('auth.account_recovery') }}
             </span>
@@ -359,7 +359,7 @@ onUnmounted(() => {
             <form v-if="activeTab === 'login'" @submit.prevent="handleLoginSubmit" class="space-y-4">
               <!-- Username or Email -->
               <div>
-                <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
+                <label class="block text-xs font-bold text-slate-700 tracking-wider mb-1.5">
                   {{ t('auth.email_or_username') }} <span class="text-red-500">*</span>
                 </label>
                 <div class="relative">
@@ -379,7 +379,7 @@ onUnmounted(() => {
               <!-- Password -->
               <div>
                 <div class="flex items-center justify-between mb-1.5">
-                  <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider">
+                  <label class="block text-xs font-bold text-slate-700 tracking-wider">
                     {{ t('auth.password') }} <span class="text-red-500">*</span>
                   </label>
                 </div>
@@ -459,7 +459,7 @@ onUnmounted(() => {
             <form v-else-if="activeTab === 'register'" @submit.prevent="handleRegisterSubmit" class="space-y-3.5">
               <!-- Nama Lengkap -->
               <div>
-                <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
+                <label class="block text-xs font-bold text-slate-700 tracking-wider mb-1">
                   {{ t('auth.full_name') }} <span class="text-red-500">*</span>
                 </label>
                 <div class="relative">
@@ -478,7 +478,7 @@ onUnmounted(() => {
 
               <!-- Username -->
               <div>
-                <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
+                <label class="block text-xs font-bold text-slate-700 tracking-wider mb-1">
                   {{ t('auth.username') }} <span class="text-red-500">*</span>
                 </label>
                 <div class="relative">
@@ -497,7 +497,7 @@ onUnmounted(() => {
 
               <!-- Email -->
               <div>
-                <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
+                <label class="block text-xs font-bold text-slate-700 tracking-wider mb-1">
                   {{ t('auth.email') }} <span class="text-red-500">*</span>
                 </label>
                 <div class="relative">
@@ -516,7 +516,7 @@ onUnmounted(() => {
 
               <!-- No. Telepon -->
               <div>
-                <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
+                <label class="block text-xs font-bold text-slate-700 tracking-wider mb-1">
                   {{ t('auth.phone') }} <span class="text-red-500">*</span>
                 </label>
                 <div class="relative">
@@ -537,7 +537,7 @@ onUnmounted(() => {
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <!-- Password -->
                 <div>
-                  <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
+                  <label class="block text-xs font-bold text-slate-700 tracking-wider mb-1">
                     {{ t('auth.password') }} <span class="text-red-500">*</span>
                   </label>
                   <div class="relative">
@@ -564,7 +564,7 @@ onUnmounted(() => {
 
                 <!-- Confirm Password -->
                 <div>
-                  <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
+                  <label class="block text-xs font-bold text-slate-700 tracking-wider mb-1">
                     {{ t('auth.password_confirmation') }} <span class="text-red-500">*</span>
                   </label>
                   <div class="relative">
@@ -623,7 +623,7 @@ onUnmounted(() => {
             <!-- ============================================== -->
             <form v-else-if="activeTab === 'forgot-password'" @submit.prevent="handleForgotPasswordSubmit" class="space-y-4">
               <div v-if="!isForgotSubmitted">
-                <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
+                <label class="block text-xs font-bold text-slate-700 tracking-wider mb-1.5">
                   {{ locale === 'en' ? 'Registered Account Email' : 'Email Akun Terdaftar' }} <span class="text-red-500">*</span>
                 </label>
                 <div class="relative">

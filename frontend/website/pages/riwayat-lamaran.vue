@@ -582,7 +582,7 @@ watch(isLoggedIn, async (val) => {
               v-if="app.status === 'interview' && app.interview_at" 
               class="bg-gray-50 border border-gray-200 rounded-xl p-3.5 sm:p-4 text-xs space-y-2"
             >
-              <div class="flex items-center gap-1.5 font-bold text-gray-900 text-xs uppercase tracking-wider">
+              <div class="flex items-center gap-1.5 font-bold text-gray-900 text-xs tracking-wider">
                 <Calendar class="w-4 h-4 text-red-600" />
                 <span>{{ locale === 'en' ? 'Interview Schedule Confirmed' : 'Jadwal Wawancara Kerja Telah Ditetapkan' }}</span>
               </div>
@@ -681,7 +681,7 @@ watch(isLoggedIn, async (val) => {
 
             <!-- Status Section -->
             <div class="space-y-2">
-              <span class="text-[11px] font-bold text-gray-400 uppercase tracking-wider block">
+              <span class="text-[11px] font-bold text-gray-400 tracking-wider block">
                 {{ locale === 'en' ? 'Current Application Status' : 'Status Lamaran Saat Ini' }}
               </span>
               <div class="flex items-center gap-2">
@@ -703,7 +703,7 @@ watch(isLoggedIn, async (val) => {
               v-if="selectedApp.status === 'interview' && selectedApp.interview_at"
               class="p-4 bg-gray-50 border border-gray-200 rounded-xl space-y-3"
             >
-              <div class="flex items-center gap-1.5 font-bold text-gray-900 text-xs uppercase tracking-wider">
+              <div class="flex items-center gap-1.5 font-bold text-gray-900 text-xs tracking-wider">
                 <Calendar class="w-4 h-4 text-red-600" />
                 <span>{{ locale === 'en' ? 'Interview Schedule Details' : 'Informasi Jadwal Wawancara' }}</span>
               </div>
@@ -725,7 +725,7 @@ watch(isLoggedIn, async (val) => {
 
             <!-- Summary Table of Application -->
             <div class="space-y-3 border-t border-gray-100 pt-5">
-              <span class="text-[11px] font-bold text-gray-400 uppercase tracking-wider block">
+              <span class="text-[11px] font-bold text-gray-400 tracking-wider block">
                 {{ locale === 'en' ? 'Application Information Details' : 'Rincian Informasi Lamaran' }}
               </span>
               <div class="bg-gray-50/80 rounded-xl p-4 border border-gray-200 space-y-2.5">
@@ -765,7 +765,7 @@ watch(isLoggedIn, async (val) => {
 
             <!-- Activity Log / Timeline -->
             <div class="space-y-3 border-t border-gray-100 pt-5">
-              <span class="text-[11px] font-bold text-gray-400 uppercase tracking-wider block">
+              <span class="text-[11px] font-bold text-gray-400 tracking-wider block">
                 {{ locale === 'en' ? 'Activity History & Progress Log' : 'Riwayat Aktivitas & Log Proses' }}
               </span>
               

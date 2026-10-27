@@ -477,7 +477,7 @@ onMounted(() => {
       >
         <div>
           <div class="flex items-center justify-between mb-4">
-            <span class="text-xs font-bold uppercase tracking-wider text-slate-500">
+            <span class="text-xs font-bold tracking-wider text-slate-500">
               {{ isEn ? 'Grille Profile Dimensions' : 'Dimensi Profil Kisi-Kisi' }}
             </span>
             <span class="text-[11px] font-semibold text-red-600 bg-red-50 px-2.5 py-0.5 rounded border border-red-100/80">
@@ -489,7 +489,7 @@ onMounted(() => {
           <div class="relative w-full py-6 sm:py-8 flex items-center justify-center">
             <div class="w-full grid grid-cols-2 divide-x divide-slate-200 text-center">
               <div class="px-2 sm:px-4 flex flex-col justify-center">
-                <span class="text-[11px] sm:text-xs font-semibold text-slate-500 uppercase tracking-wider block mb-1.5">
+                <span class="text-[11px] sm:text-xs font-semibold text-slate-500 tracking-wider block mb-1.5">
                   {{ isEn ? 'Type' : 'Tipe' }}
                 </span>
                 <span class="text-base sm:text-lg lg:text-xl font-extrabold text-[#E31E24] tracking-tight leading-snug">
@@ -497,7 +497,7 @@ onMounted(() => {
                 </span>
               </div>
               <div class="px-2 sm:px-4 flex flex-col justify-center">
-                <span class="text-[11px] sm:text-xs font-semibold text-slate-500 uppercase tracking-wider block mb-1.5">
+                <span class="text-[11px] sm:text-xs font-semibold text-slate-500 tracking-wider block mb-1.5">
                   {{ isEn ? 'Thickness' : 'Ketebalan' }}
                 </span>
                 <span class="text-base sm:text-lg lg:text-xl font-extrabold text-[#E31E24] tracking-tight leading-snug">
@@ -519,7 +519,7 @@ onMounted(() => {
       >
         <div>
           <div class="flex items-center justify-between mb-4">
-            <span class="text-xs font-bold uppercase tracking-wider text-slate-500">
+            <span class="text-xs font-bold tracking-wider text-slate-500">
               {{ isEn ? 'Ceiling Hanger Frame' : 'Rangka Hanger Plafon' }}
             </span>
             <span class="text-[11px] font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded border border-emerald-100/80">
@@ -531,7 +531,7 @@ onMounted(() => {
           <div class="relative w-full py-6 sm:py-8 flex items-center justify-center">
             <div class="w-full grid grid-cols-3 divide-x divide-slate-200 text-center">
               <div class="px-1.5 sm:px-3 flex flex-col justify-center">
-                <span class="text-[11px] sm:text-xs font-semibold text-slate-500 uppercase tracking-wider block mb-1.5">
+                <span class="text-[11px] sm:text-xs font-semibold text-slate-500 tracking-wider block mb-1.5">
                   {{ isEn ? 'Type' : 'Tipe' }}
                 </span>
                 <span class="text-sm sm:text-base lg:text-lg font-extrabold text-[#E31E24] tracking-tight">
@@ -539,7 +539,7 @@ onMounted(() => {
                 </span>
               </div>
               <div class="px-1.5 sm:px-3 flex flex-col justify-center">
-                <span class="text-[11px] sm:text-xs font-semibold text-slate-500 uppercase tracking-wider block mb-1.5">
+                <span class="text-[11px] sm:text-xs font-semibold text-slate-500 tracking-wider block mb-1.5">
                   {{ isEn ? 'Length' : 'Panjang' }}
                 </span>
                 <span class="text-sm sm:text-base lg:text-lg font-extrabold text-[#E31E24] tracking-tight">
@@ -547,7 +547,7 @@ onMounted(() => {
                 </span>
               </div>
               <div class="px-1.5 sm:px-3 flex flex-col justify-center">
-                <span class="text-[11px] sm:text-xs font-semibold text-slate-500 uppercase tracking-wider block mb-1.5">
+                <span class="text-[11px] sm:text-xs font-semibold text-slate-500 tracking-wider block mb-1.5">
                   {{ isEn ? 'Thickness' : 'Ketebalan' }}
                 </span>
                 <span class="text-sm sm:text-base lg:text-lg font-extrabold text-[#E31E24] tracking-tight">

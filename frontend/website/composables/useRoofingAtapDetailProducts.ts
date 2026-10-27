@@ -114,7 +114,7 @@ export const useRoofingAtapDetailProducts = () => {
       slug: 'detail-produk-roofingwailing-atap-ecolip',
       title: 'Ecoclip (690 & 1000)',
       codeName: 'ECOCLIP-690 / 1000',
-      categoryBadge: 'BOLTLESS SYSTEM / CONCEALED FIXING',
+      categoryBadge: 'Boltless System / Concealed Fixing',
       tagline: 'Sistem Atap Klip Tersembunyi Tanpa Sekrup Luar Bebas Kebocoran',
       description:
         'Menghadirkan sistem atap dan cladding modern dengan tampilan estetik tanpa sekrup terbuka. Sistem pengikatan tersembunyi memberikan pemasangan yang lebih rapi, kuat, dan tahan terhadap berbagai kondisi cuaca.',
@@ -218,7 +218,7 @@ export const useRoofingAtapDetailProducts = () => {
       slug: 'detail-produk-roofing-wailing-atap-ecosnap',
       title: 'Ecosnap-445',
       codeName: 'ECOSNAP-445 (FIXINGSNAP)',
-      categoryBadge: 'SNAP-LOCK INTERLOCKING ROOF',
+      categoryBadge: 'Snap-Lock Interlocking Roof',
       tagline: 'Profil Atap Standing Seam Snap-On Arsitektural Modern Bebas Sekrup Luar',
       description:
         'Ecosnap memiliki dua gelombang sayap yang berfungsi sebagai pengait klip yang dikaitkan ke fixing snap dan atap selanjutnya. Dirancang sedemikian rupa dengan lebar tidak sampai setengah meter, membuat atap ini mudah dipasang. Selain itu, kehadiran fixing snap membuat tampilan atap lebih elegan karena baut tak terlihat. Kebocoran pun dapat dicegah mengingat minimnya lubang baut pada atap.',
@@ -314,7 +314,7 @@ export const useRoofingAtapDetailProducts = () => {
       slug: 'detail-produk-roofingwailing-atap-ecospan-7501000',
       title: 'Ecospan (750 & 1000)',
       codeName: 'ECOSPAN-750 / 1000',
-      categoryBadge: 'WIDE SPAN RIB / MULTI-PURPOSE',
+      categoryBadge: 'Wide Span Rib / Multi-Purpose',
       tagline: 'Profil Atap Trapesium Bentang Lebar dengan Alur Pengaman Kapiler Anti-Bocor',
       description:
         'Menghadirkan fleksibilitas desain atap baja ringan untuk bangunan berbentang luas dan kemiringan landai. Dilengkapi alur pengaman yang membantu meningkatkan perlindungan terhadap kebocoran serta dapat dibentuk melengkung sesuai kebutuhan desain.',
@@ -417,7 +417,7 @@ export const useRoofingAtapDetailProducts = () => {
       slug: 'detail-produk-roofingwailing-atap-ecotrim-1060',
       title: 'Ecotrim-1060',
       codeName: 'ECOTRIM-1060',
-      categoryBadge: '5-RIBS INDUSTRIAL / WALL CLADDING',
+      categoryBadge: '5-Ribs Industrial / Wall Cladding',
       tagline: 'Inovasi Atap 5 Gelombang Ekstra Lebar 1060 mm dengan Rusuk Kaku Anti Penyok',
       description:
         'Atap dengan 5 gelombang ini tidak hanya dilengkapi dengan overlapping yang saling mengunci dan alur pengaman, sehingga aman dari kebocoran. Inovasi profil pada Ecotrim pun membuat produk ini tidak mudah penyok. Dilengkapi pula dengan berbagai pilihan warna, menjadikan Ecotrim siap untuk mempercantik tampilan bangunan.',
@@ -513,7 +513,7 @@ export const useRoofingAtapDetailProducts = () => {
       slug: 'detail-produk-roofingwailing-atap-econine',
       title: 'Econine',
       codeName: 'ECONINE (9-RIBS)',
-      categoryBadge: '9-RIBS RESIDENTIAL & COMMERCIAL',
+      categoryBadge: '9-Ribs Residential & Commercial',
       tagline: 'Atap 9 Gelombang Rapat Dinamis Berdaya Tahan Tinggi untuk Perlindungan Maksimal',
       description:
         'Atap Econine merupakan produk atap baja ringan KENCANA dengan profil 9 gelombang. Dibuat dari material baja berkualitas tinggi dengan lapisan pelindung anti karat, Econine KENCANA memastikan rumah atau bangunan Anda tetap aman dan tahan lama dalam berbagai kondisi cuaca ekstrem.',
@@ -608,7 +608,7 @@ export const useRoofingAtapDetailProducts = () => {
       slug: 'detail-produk-roofingwailing-atap-gelombang-bulat',
       title: 'Gelombang Bulat',
       codeName: 'GELOMBANG BULAT (SINUSOIDAL)',
-      categoryBadge: 'SINUSOIDAL CLASSIC / SMOOTH CURVE',
+      categoryBadge: 'Sinusoidal Classic / Smooth Curve',
       tagline: 'Desain Gelombang Bulat Timeless dengan Kekuatan Ekstra & Pembuangan Air Efisien',
       description:
         'Gelombang atap dengan bentuk bulat memiliki design yang terkesan tidak kaku seperti profil trapesium atap gelombang yang lain, cocok digunakan untuk desain bangunan yang mengutamakan estetika. Design gelombang bulat memiliki tambahan kekuatan dan pembuangan air yang lebih efisien.',
@@ -691,7 +691,7 @@ export const useRoofingAtapDetailProducts = () => {
       slug: 'detail-produk-roofingwailing-atap-kr3-760',
       title: 'KR3 760',
       codeName: 'KR3 760',
-      categoryBadge: '3 HEAVY RIBS / DEEP TROUGH',
+      categoryBadge: '3 Heavy Ribs / Deep Trough',
       tagline: 'Tinggi Gelombang 30 mm dengan Kapasitas Debit Air Sangat Besar & Rusuk Penguat Tengah',
       description:
         'Memiliki tinggi gelombang 30mm dengan jumlah gelombang sebanyak 3 membuat atap ini memiliki daya tampung air yang lebih banyak, memiliki profil garis pada bagian tengah sehingga membuat profil atap ini lebih kuat. Dilengkapi juga dengan alur pengaman pada bagian overlapping yang berfungsi untuk mencegah kebocoran pada pemakaian atap.',
@@ -787,7 +787,7 @@ export const useRoofingAtapDetailProducts = () => {
       slug: 'detail-produk-roofingwailing-atap-kr5-750',
       title: 'KR5 750',
       codeName: 'KR5 750',
-      categoryBadge: '5 RIBS FLAGSHIP / PROYEK FAVORIT',
+      categoryBadge: '5 Ribs Flagship / Proyek Favorit',
       tagline: 'Solusi Atap 5 Gelombang Terpopuler dengan Alur Pengaman Anti Bocor Teruji',
       description:
         'Dirancang sebagai solusi atap baja ringan tahan karat dengan profil lima gelombang yang memberikan tampilan rapi dan aliran air hujan yang lebih optimal. Cocok untuk berbagai kebutuhan hunian dan bangunan modern.',

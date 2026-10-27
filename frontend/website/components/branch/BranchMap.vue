@@ -101,7 +101,7 @@ const buildPopupHtml = (branch: Branch) => {
   return `
     <div class="p-1 max-w-[280px] sm:max-w-[320px] font-sans">
       <div class="flex items-center gap-1.5 mb-1.5">
-        <span class="inline-block px-2 py-0.5 text-[10px] font-bold rounded-full uppercase tracking-wider ${
+        <span class="inline-block px-2 py-0.5 text-[10px] font-bold rounded-full tracking-wider ${
           branch.type === 'Kantor Pusat' 
             ? 'bg-red-100 text-red-800 border border-red-200' 
             : 'bg-slate-100 text-slate-700 border border-slate-200'

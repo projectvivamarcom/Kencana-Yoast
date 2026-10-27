@@ -235,7 +235,7 @@ export const useCnpBajaHitamProduct = () => {
     subCategory: 'Rangka Baja Berat',
     subCategoryUrl: '/produk-sub-struktural-rangka-baja-berat',
     heroBgImage: '/assets/struktural/hero-cnp-baja-hitam.webp',
-    introBadge: 'PROFIL C STRUKTURAL DENGAN LUBANG TREKSTANG PRESISI',
+    introBadge: 'Profil C Struktural dengan Lubang Trekstang Presisi',
     introHeading: 'CNP Baja',
     introDescription:
       'CNP Baja Hitam KENCANA hadir sebagai solusi baja berat berprofil C untuk berbagai kebutuhan konstruksi, dilengkapi lubang trekstang agar pemasangan lebih praktis dan efisien.',

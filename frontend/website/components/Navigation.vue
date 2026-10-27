@@ -850,7 +850,7 @@ const searchResults = computed(() => {
               <span class="text-sm font-semibold text-slate-800 group-hover:text-kencana-red transition-colors">
                 {{ item.name }}
               </span>
-              <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400 bg-slate-100 px-2 py-0.5 rounded">
+              <span class="text-[11px] font-bold tracking-wider text-slate-400 bg-slate-100 px-2 py-0.5 rounded">
                 {{ item.type }}
               </span>
             </NuxtLink>
@@ -861,7 +861,7 @@ const searchResults = computed(() => {
           </div>
 
           <div v-else class="space-y-3">
-            <p class="text-xs font-bold uppercase tracking-wider text-slate-400">{{ t('nav.search_popular') }}</p>
+            <p class="text-xs font-bold tracking-wider text-slate-400">{{ t('nav.search_popular') }}</p>
             <div class="flex flex-wrap gap-2">
               <NuxtLink 
                 v-for="tag in [

@@ -96,7 +96,7 @@ const getWhatsAppUrl = (model: PintuModelItem) => {
       <div data-reveal="fade-up" class="text-center max-w-3xl mx-auto mb-12">
         <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-red-50 border border-red-200/80 mb-4">
           <span class="w-2 h-2 rounded-full bg-red-600 animate-ping"></span>
-          <span class="text-[11px] font-bold tracking-widest uppercase text-red-600">
+          <span class="text-[11px] font-bold tracking-widest text-red-600">
             Interactive In-Situ Experience
           </span>
         </div>
@@ -244,7 +244,7 @@ const getWhatsAppUrl = (model: PintuModelItem) => {
               >
                 <div class="flex items-start justify-between gap-3">
                   <div>
-                    <span class="inline-block px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-red-100 text-red-700 mb-1">
+                    <span class="inline-block px-2 py-0.5 rounded text-[10px] font-bold tracking-wider bg-red-100 text-red-700 mb-1">
                       {{ selectedHotspot.tag }}
                     </span>
                     <h4 class="text-sm font-bold text-slate-900">
@@ -330,7 +330,7 @@ const getWhatsAppUrl = (model: PintuModelItem) => {
           <!-- Atmosphere Narrative Card -->
           <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-xl border border-slate-200">
             <div class="flex items-center justify-between gap-3 mb-4">
-              <span class="text-xs font-bold uppercase tracking-wider text-red-600 bg-red-50 px-3 py-1 rounded-full border border-red-100">
+              <span class="text-xs font-bold tracking-wider text-red-600 bg-red-50 px-3 py-1 rounded-full border border-red-100">
                 {{ isEn ? 'Room Characteristics' : 'Karakteristik Ruangan' }}
               </span>
               <span class="text-xs text-slate-400 font-mono">

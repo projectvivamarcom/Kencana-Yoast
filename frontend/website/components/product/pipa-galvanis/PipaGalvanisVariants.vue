@@ -17,7 +17,7 @@ const selectVariant = (v: PipaVariant) => {
     <div class="w-full max-w-[1300px] mx-auto px-4 sm:px-6 lg:px-8">
       <!-- Section Title -->
       <div class="text-center max-w-2xl mx-auto mb-10">
-        <span class="inline-block text-[#E31E24] text-xs sm:text-sm font-bold tracking-[0.15em] uppercase mb-2">
+        <span class="inline-block text-[#E31E24] text-xs sm:text-sm font-bold tracking-[0.15em] mb-2">
           Tipe &amp; Ukuran Profil
         </span>
         <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight mb-3">
@@ -45,7 +45,7 @@ const selectVariant = (v: PipaVariant) => {
           <span>{{ v.dimension }}</span>
           <span
             v-if="v.popular"
-            class="text-[9px] px-1.5 py-0.5 rounded-full uppercase font-extrabold"
+            class="text-[9px] px-1.5 py-0.5 rounded-full font-extrabold"
             :class="selectedVariant.id === v.id ? 'bg-white/20 text-white' : 'bg-red-100 text-red-600'"
           >
             Populer
@@ -141,8 +141,8 @@ const selectVariant = (v: PipaVariant) => {
 
           <!-- Right: Typography & Detailed Data -->
           <div class="lg:col-span-5">
-            <div class="inline-block text-[11px] font-bold text-slate-400 uppercase tracking-widest mb-1">
-              PROFIL PILIHAN
+            <div class="inline-block text-[11px] font-bold text-slate-400 tracking-widest mb-1">
+              Profil Pilihan
             </div>
             <h3 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight mb-2">
               {{ selectedVariant.name }}
@@ -158,19 +158,19 @@ const selectVariant = (v: PipaVariant) => {
             <!-- Key Specs Table Grid -->
             <div class="grid grid-cols-2 gap-3 mb-6 bg-white p-4 rounded-2xl border border-slate-200 shadow-2xs">
               <div class="p-2">
-                <div class="text-[10px] text-slate-400 uppercase font-bold">Dimensi Luar</div>
+                <div class="text-[10px] text-slate-400 font-bold">Dimensi Luar</div>
                 <div class="text-sm font-extrabold text-slate-900 mt-0.5">{{ selectedVariant.dimension }}</div>
               </div>
               <div class="p-2">
-                <div class="text-[10px] text-slate-400 uppercase font-bold">Ketebalan Dinding</div>
+                <div class="text-[10px] text-slate-400 font-bold">Ketebalan Dinding</div>
                 <div class="text-sm font-extrabold text-slate-900 mt-0.5">{{ selectedVariant.thickness }}</div>
               </div>
               <div class="p-2 border-t border-slate-100">
-                <div class="text-[10px] text-slate-400 uppercase font-bold">Panjang Standar</div>
+                <div class="text-[10px] text-slate-400 font-bold">Panjang Standar</div>
                 <div class="text-sm font-extrabold text-slate-900 mt-0.5">{{ selectedVariant.length }}</div>
               </div>
               <div class="p-2 border-t border-slate-100">
-                <div class="text-[10px] text-slate-400 uppercase font-bold">Lapisan Proteksi</div>
+                <div class="text-[10px] text-slate-400 font-bold">Lapisan Proteksi</div>
                 <div class="text-sm font-extrabold text-slate-900 mt-0.5">Zinc Galvanis Z12</div>
               </div>
             </div>

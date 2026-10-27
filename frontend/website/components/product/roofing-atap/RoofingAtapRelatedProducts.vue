@@ -24,7 +24,7 @@ const otherProducts = computed(() => {
       <!-- Section Header -->
       <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
         <div>
-          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-100 text-[#E31E24] text-xs font-extrabold uppercase tracking-wider mb-2">
+          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-100 text-[#E31E24] text-xs font-extrabold tracking-wider mb-2">
             <Layers class="w-3.5 h-3.5" />
             <span>{{ t('product_page.kencana_roof_catalog') }}</span>
           </div>
@@ -62,7 +62,7 @@ const otherProducts = computed(() => {
                 loading="lazy"
               />
             </div>
-            <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider block mb-1">
+            <span class="text-[10px] font-bold text-slate-400 tracking-wider block mb-1">
               {{ item.codeName }}
             </span>
             <h3 class="text-sm sm:text-base font-normal text-slate-900 group-hover:text-[#E31E24] transition-colors leading-snug mb-1">

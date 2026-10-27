@@ -148,6 +148,12 @@ function formatRupiah(amount?: number | string | null): string {
 
 const apiBase = import.meta.env.VITE_LARAVEL_API_BASE_URL || ''
 
+function formatExternalUrl(url?: string | null): string {
+  if (!url) return '#'
+  if (url.startsWith('http://') || url.startsWith('https://')) return url
+  return `https://${url}`
+}
+
 function formatStorageUrl(path?: string | null): string {
   if (!path) return ''
   if (path.includes('/storage/')) {
@@ -964,7 +970,7 @@ onUnmounted(() => {
               </section>
 
               <!-- 5. DOKUMEN ASLI KANDIDAT -->
-              <section v-if="application.cv_path || profile?.additional_info?.ijazah_path" class="space-y-1.5 pt-1">
+              <section v-if="application.cv_path || profile?.additional_info?.ijazah_path || profile?.additional_info?.portfolio_url" class="space-y-1.5 pt-1">
                 <div class="flex items-center gap-1.5 pb-1 border-b border-slate-200">
                   <FileText class="w-3.5 h-3.5 text-slate-400" />
                   <h3 class="font-bold text-[10.5px] text-slate-700 uppercase tracking-wider">
@@ -980,6 +986,10 @@ onUnmounted(() => {
                   <div v-if="profile?.additional_info?.ijazah_path" class="p-2 rounded-lg bg-slate-50 border border-slate-200 flex items-center gap-1.5">
                     <Check class="w-3.5 h-3.5 text-emerald-600 shrink-0" />
                     <span class="truncate">Ijazah: <strong class="text-slate-800">{{ profile.additional_info.ijazah_filename || 'Ijazah & Transkrip' }}</strong></span>
+                  </div>
+                  <div v-if="profile?.additional_info?.portfolio_url" class="p-2 rounded-lg bg-indigo-50/50 border border-indigo-100 flex items-center gap-1.5 sm:col-span-2">
+                    <Globe class="w-3.5 h-3.5 text-indigo-600 shrink-0" />
+                    <span class="truncate">Portofolio: <a :href="formatExternalUrl(profile.additional_info.portfolio_url)" target="_blank" rel="noopener noreferrer" class="text-indigo-600 font-semibold hover:underline">{{ profile.additional_info.portfolio_url }}</a></span>
                   </div>
                 </div>
               </section>

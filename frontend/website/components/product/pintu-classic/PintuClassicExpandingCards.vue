@@ -97,7 +97,7 @@ const scrollMobile = (direction: 'left' | 'right') => {
   <div class="w-full max-w-[1360px] mx-auto px-4 sm:px-8 lg:px-20 pt-6 pb-16 md:pb-24">
     <!-- Section Header -->
     <div class="mb-8 sm:mb-10 max-w-2xl">
-      <span class="inline-block text-[#E62129] text-xs sm:text-sm font-semibold tracking-[0.15em] uppercase mb-2">
+      <span class="inline-block text-[#E62129] text-xs sm:text-sm font-semibold tracking-[0.15em] mb-2">
         {{ isEn ? 'Project References' : 'Referensi Proyek' }}
       </span>
     </div>

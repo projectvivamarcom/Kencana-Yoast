@@ -55,7 +55,7 @@ export const useSubStrukturalProducts = (categoryId?: string) => {
         id: 'rangka-baja-ringan',
         slug: 'rangka-baja-ringan',
         title: isEn ? 'Lightweight Steel Truss' : 'Rangka Baja Ringan',
-        badge: 'KENCANA TRUSS & RENG SYSTEMS',
+        badge: 'KENCANA Truss & Reng Systems',
         heading: isEn ? 'Lightweight Steel Roof Truss Collection' : 'Koleksi Rangka Atap Baja Ringan',
         description: isEn
           ? 'C-channel truss profiles and Zinium G550 asymmetrical battens adhering to SNI 8399:2017 for roof truss structures that are sturdy, precise, termite-proof, and corrosion-resistant in all climates.'
@@ -155,7 +155,7 @@ export const useSubStrukturalProducts = (categoryId?: string) => {
         id: 'rangka-baja-berat',
         slug: 'rangka-baja-berat',
         title: isEn ? 'Heavy Structural Steel' : 'Rangka Baja Berat',
-        badge: 'KENCANA HEAVY STRUCTURAL STEEL',
+        badge: 'KENCANA Heavy Structural Steel',
         heading: isEn ? 'Heavy Structural Steel Collection' : 'Koleksi Rangka Baja Berat Struktural',
         description: isEn
           ? 'Heavy-gauge high-grade structural steel for industrial wide spans, modern warehouses, factories, commercial canopies, and multi-story buildings.'
@@ -171,7 +171,7 @@ export const useSubStrukturalProducts = (categoryId?: string) => {
               : 'Inovasi profil kanal berdimensi tebal berlapis pelindung Zinium siap pakai tanpa perlu biaya dan waktu pengecatan anti karat tambahan di proyek.',
             image: '/assets/struktural/card-clean-kanalum.png',
             alt: isEn ? 'Kencana Kanalum' : 'Kanalum Kencana',
-            badge: 'ZINIUM COATING',
+            badge: 'Zinium Coating',
             specs: isEn
               ? ['Length: 6 m', 'Thickness: 1.00 - 2.25 mm', 'Coating: Hot-Dip 100 g/m²', 'Dimensions: C 100 to C 150']
               : ['Panjang: 6 m', 'Ketebalan: 1.00 - 2.25 mm', 'Lapisan: Hot-Dip 100 g/m²', 'Dimensi: C 100 s/d C 150'],
@@ -187,7 +187,7 @@ export const useSubStrukturalProducts = (categoryId?: string) => {
               : 'Profil baja kanal C hitam struktural berstandar SNI untuk gording atap, tiang rangka, dan balok sekunder konstruksi pergudangan bentang lebar.',
             image: '/assets/struktural/card-clean-cnp-baja-hitam.png',
             alt: isEn ? 'Kencana Black Steel CNP' : 'CNP Baja Hitam Kencana',
-            badge: 'SNI INDUSTRI',
+            badge: 'SNI Industri',
             specs: isEn
               ? ['Dimensions: C 100x50 | C 125x50 | C 150x50 mm', 'Thickness: 1.75 - 2.50 mm']
               : ['Dimensi: C 100x50 | C 125x50 | C 150x50 mm', 'Ketebalan: 1.75 - 2.50 mm'],
@@ -225,7 +225,7 @@ export const useSubStrukturalProducts = (categoryId?: string) => {
         id: 'rangka-partisi',
         slug: 'rangka-partisi',
         title: isEn ? 'Partition Framing' : 'Rangka Partisi',
-        badge: 'KENCANA DRYWALL & PARTITION SYSTEMS',
+        badge: 'KENCANA Drywall & Partition Systems',
         heading: isEn ? 'Wall Partition Framing Collection' : 'Koleksi Sistem Rangka Partisi Dinding',
         description: isEn
           ? 'High-precision vertical metal stud and horizontal U-runner framing for interior drywall and cement board partitions that are flat, sturdy, and fire-resistant.'
@@ -257,7 +257,7 @@ export const useSubStrukturalProducts = (categoryId?: string) => {
               : 'Profil penuntun berbentuk U presisi sebagai dudukan atas dan bawah tiang metal stud agar dinding sekat kokoh, rata, dan lurus sempurna.',
             image: '/assets/struktural/card-clean-u-runner.png',
             alt: isEn ? 'Kencana U Runner' : 'U Runner Kencana',
-            badge: 'PRESISI TINGGI',
+            badge: 'Presisi Tinggi',
             specs: isEn
               ? ['Profile Height: 75 mm', 'Width: 31 mm', 'Length: 3 m', 'Thickness: 0.35 - 0.50 mm']
               : ['Tinggi Profil: 75 mm', 'Lebar: 31 mm', 'Panjang: 3 m', 'Ketebalan: 0.35 - 0.50 mm'],
@@ -305,7 +305,7 @@ export const useSubStrukturalProducts = (categoryId?: string) => {
         id: 'rangka-plafon',
         slug: 'rangka-plafon',
         title: isEn ? 'Ceiling Framing' : 'Rangka Plafon',
-        badge: 'KENCANA CEILING FRAMING SYSTEMS',
+        badge: 'KENCANA Ceiling Framing Systems',
         heading: isEn ? 'Ceiling Hollow & Framing Systems Collection' : 'Koleksi Sistem Rangka Hollow & Plafon',
         description: isEn
           ? 'Non-sagging Zinium ceiling hollow profiles, wall angles, shadow lines, and modular furring systems for neat, precise, and rigid ceiling suspensions in homes and buildings.'
@@ -337,7 +337,7 @@ export const useSubStrukturalProducts = (categoryId?: string) => {
               : 'Sistem rangka gantung plafon modular menggunakan klip suspensi interlock untuk efisiensi kecepatan pasang maksimal pada proyek gedung bertingkat.',
             image: '/assets/struktural/card-plafon-furing.png',
             alt: isEn ? 'Kencana Furring System' : 'Furing System Kencana',
-            badge: 'MODULAR SYSTEM',
+            badge: 'Modular System',
             specs: isEn
               ? ['Profile Height: 33 | 35 mm', 'Flange Height: 15 mm', 'Thickness: 0.35 - 0.60 mm', 'Length: Custom']
               : ['Tinggi Profil: 33 | 35 mm', 'Tinggi Sayap: 15 mm', 'Ketebalan: 0.35 - 0.60 mm', 'Panjang: Custom'],
@@ -353,7 +353,7 @@ export const useSubStrukturalProducts = (categoryId?: string) => {
               : 'Profil siku L berdimensi presisi sebagai penumpu keliling hollow plafon pada tepi dinding bata/gypsum untuk kerapian sambungan perimeter.',
             image: '/assets/struktural/card-plafon-wall-angle.png',
             alt: isEn ? 'Kencana Wall Angle' : 'Wall Angle Kencana',
-            badge: 'PERIMETER SIKU',
+            badge: 'Perimeter Siku',
             specs: isEn
               ? ['Width: 20 mm', 'Height: 20 mm', 'Length: 3 m', 'Thickness: 0.30 - 0.55 mm']
               : ['Lebar: 20 mm', 'Tinggi: 20 mm', 'Panjang: 3 m', 'Ketebalan: 0.30 - 0.55 mm'],
@@ -369,7 +369,7 @@ export const useSubStrukturalProducts = (categoryId?: string) => {
               : 'Profil Z khusus untuk menciptakan efek tali air (shadow gap) elegan dan modern pada batas pertemuan plafon dengan dinding tanpa retak rambut.',
             image: '/assets/struktural/card-plafon-shadow-line.png',
             alt: isEn ? 'Kencana Shadow Line' : 'Shadow Line Kencana',
-            badge: 'ARSITEKTURAL',
+            badge: 'Arsitektural',
             specs: isEn
               ? ['Width: 25 mm + 10 mm', 'Gap Depth: 10 mm', 'Length: 3 m', 'Thickness: 0.35 - 0.50 mm']
               : ['Lebar: 25 mm + 10 mm', 'Tinggi Lekukan: 10 mm', 'Panjang: 3 m', 'Ketebalan: 0.35 - 0.50 mm'],
@@ -437,7 +437,7 @@ export const useSubStrukturalProducts = (categoryId?: string) => {
         id: 'struktural-decking',
         slug: 'struktural-decking',
         title: isEn ? 'Structural Decking' : 'Struktural Decking',
-        badge: 'KENCANA COMPOSITE FLOOR DECK SYSTEMS',
+        badge: 'KENCANA Composite Floor Deck Systems',
         heading: isEn ? 'Composite Floor Decking Collection' : 'Koleksi Floor Decking & Pelat Lantai Komposit',
         description: isEn
           ? 'Composite steel floor deck (Bondek) replacing traditional wooden formwork for time- and cost-efficient concrete slab casting complying with SNI.'
@@ -453,7 +453,7 @@ export const useSubStrukturalProducts = (categoryId?: string) => {
               : 'Plat baja gelombang komposit berprofil khusus dengan embos kuncian beton untuk memperkuat daya lekat plat terhadap beton cor lantai bertingkat.',
             image: '/assets/struktural/card-clean-ecodeck.png',
             alt: isEn ? 'Kencana Ecodeck Floor Deck' : 'Ecodeck Floor Deck Kencana',
-            badge: 'HEMAT BETON',
+            badge: 'Hemat Beton',
             specs: isEn
               ? ['Effective Width: 1000 mm', 'Height: 45 mm', 'Length: Custom', 'Thickness: 0.60 - 1.00 mm']
               : ['Lebar Efektif: 1000 mm', 'Tinggi: 45 mm', 'Panjang: Custom', 'Ketebalan: 0.60 - 1.00 mm'],
@@ -469,7 +469,7 @@ export const useSubStrukturalProducts = (categoryId?: string) => {
               : 'Varian floordeck ekonomis untuk kebutuhan lantai mezanin residensial, ruko, dan bangunan komersial berbeban menengah.',
             image: '/assets/struktural/card-clean-ecodeck-nt.png',
             alt: isEn ? 'Kencana Ecodeck NT' : 'Ecodeck NT Kencana',
-            badge: 'RESIDENSIAL & RUKO',
+            badge: 'Residensial & Ruko',
             specs: isEn
               ? ['Effective Width: 1000 mm', 'Height: 45 mm', 'Length: Custom', 'Thickness: 0.75 - 1.00 mm']
               : ['Lebar Efektif: 1000 mm', 'Tinggi: 45 mm', 'Panjang: Custom', 'Ketebalan: 0.75 - 1.00 mm'],
@@ -485,7 +485,7 @@ export const useSubStrukturalProducts = (categoryId?: string) => {
               : 'Profil floor deck berdaya dukung tinggi dengan profil kuncian rusuk kokoh untuk bentang balok yang lebih lebar pada proyek gedung bertingkat tinggi.',
             image: '/assets/struktural/card-clean-kf620.png',
             alt: isEn ? 'Kencana KF 620 Floor Deck' : 'KF 620 Floordeck Kencana',
-            badge: 'HEAVY DUTY FLOOR',
+            badge: 'Heavy Duty Floor',
             specs: isEn
               ? ['Effective Width: 620 mm', 'Height: 55 mm', 'Length: Custom', 'Thickness: 0.75 mm']
               : ['Lebar Efektif: 620 mm', 'Tinggi: 55 mm', 'Panjang: Custom', 'Ketebalan: 0.75 mm'],
@@ -501,7 +501,7 @@ export const useSubStrukturalProducts = (categoryId?: string) => {
               : 'Pelat penutup tepi floordeck untuk menahan cairan semen beton agar tidak tumpah ke celah balok saat proses pengecoran lantai.',
             image: '/assets/struktural/card-clean-endstop.png',
             alt: isEn ? 'Kencana End Stop' : 'End Stop Floordeck Kencana',
-            badge: 'AKSESORIS COR',
+            badge: 'Aksesoris Cor',
             specs: isEn
               ? ['Thickness: 0.40 - 0.60 mm', 'Length: 4 m', 'Concrete Savings: +/- 0.0235 m³ / 1 m²']
               : ['Ketebalan: 0.40 - 0.60 mm', 'Panjang: 4 m', 'Penghematan Beton: +/- 0.0235 m³ / 1 m²'],

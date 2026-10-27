@@ -29,7 +29,7 @@ defineProps<{
       />
       <div 
         v-if="product.badge"
-        class="absolute top-3 left-3 px-2.5 py-1 rounded-md text-[11px] font-bold bg-kencana-red text-white uppercase tracking-wider shadow-sm"
+        class="absolute top-3 left-3 px-2.5 py-1 rounded-md text-[11px] font-bold bg-kencana-red text-white tracking-wider shadow-sm"
       >
         {{ product.badge }}
       </div>
@@ -42,7 +42,7 @@ defineProps<{
     <!-- Body Content -->
     <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
       <div class="space-y-2">
-        <div class="text-xs font-semibold text-kencana-red uppercase tracking-wider">
+        <div class="text-xs font-semibold text-kencana-red tracking-wider">
           {{ product.category }}
         </div>
         <h3 class="text-lg font-bold text-slate-900 group-hover:text-kencana-red transition-colors line-clamp-1">

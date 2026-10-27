@@ -28,7 +28,7 @@ const openImageModal = (src: string, title: string) => {
     <div class="max-w-[1300px] mx-auto px-4 sm:px-6 lg:px-8">
       <!-- Section Header -->
       <div class="text-center max-w-3xl mx-auto mb-12">
-        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-100 text-[#E31E24] text-xs font-extrabold uppercase tracking-wider mb-3">
+        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-100 text-[#E31E24] text-xs font-extrabold tracking-wider mb-3">
           <FileText class="w-3.5 h-3.5" />
           <span>{{ t('product_page.tech_data_profile') }}</span>
         </div>
@@ -46,7 +46,7 @@ const openImageModal = (src: string, title: string) => {
           <div class="w-10 h-10 rounded-xl bg-red-50 flex items-center justify-center mb-3">
             <img src="/assets/img/icon/measure 1 [Vectorized].png" class="w-6 h-6 object-contain" alt="" />
           </div>
-          <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">{{ t('product_page.effective_width') }}</span>
+          <span class="text-xs font-semibold text-slate-500 tracking-wider">{{ t('product_page.effective_width') }}</span>
           <span class="text-base sm:text-lg font-extrabold text-slate-900 mt-1">{{ translateProductText(product.lebarEfektif, locale) }}</span>
         </div>
 
@@ -54,7 +54,7 @@ const openImageModal = (src: string, title: string) => {
           <div class="w-10 h-10 rounded-xl bg-blue-50 flex items-center justify-center mb-3">
             <img src="/assets/img/icon/thickness 1 [Vectorized].png" class="w-6 h-6 object-contain" alt="" />
           </div>
-          <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">{{ t('product_page.standard_thickness') }}</span>
+          <span class="text-xs font-semibold text-slate-500 tracking-wider">{{ t('product_page.standard_thickness') }}</span>
           <span class="text-base sm:text-lg font-extrabold text-slate-900 mt-1">{{ translateProductText(product.tebalStandar, locale) }}</span>
         </div>
 
@@ -62,7 +62,7 @@ const openImageModal = (src: string, title: string) => {
           <div class="w-10 h-10 rounded-xl bg-emerald-50 flex items-center justify-center mb-3">
             <img src="/assets/img/icon/corner 1.png" class="w-6 h-6 object-contain" alt="" />
           </div>
-          <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">{{ t('product_page.min_slope') }}</span>
+          <span class="text-xs font-semibold text-slate-500 tracking-wider">{{ t('product_page.min_slope') }}</span>
           <span class="text-base sm:text-lg font-extrabold text-slate-900 mt-1">{{ translateProductText(product.kemiringanMin, locale) }}</span>
         </div>
 
@@ -70,7 +70,7 @@ const openImageModal = (src: string, title: string) => {
           <div class="w-10 h-10 rounded-xl bg-amber-50 flex items-center justify-center mb-3">
             <img src="/assets/img/icon/certificate 1.png" class="w-6 h-6 object-contain" alt="" />
           </div>
-          <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">{{ t('product_page.steel_material') }}</span>
+          <span class="text-xs font-semibold text-slate-500 tracking-wider">{{ t('product_page.steel_material') }}</span>
           <span class="text-xs sm:text-sm font-extrabold text-slate-900 mt-1">Zinium G550 (55% Al)</span>
         </div>
       </div>

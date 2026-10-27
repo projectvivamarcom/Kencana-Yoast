@@ -29,7 +29,7 @@ const selectColor = (color: RoofingAtapColorItem) => {
     <div class="max-w-[1300px] mx-auto px-4 sm:px-6 lg:px-8">
       <!-- Section Header -->
       <div class="text-center max-w-3xl mx-auto mb-12">
-        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-100 text-[#E31E24] text-xs font-extrabold uppercase tracking-wider mb-3">
+        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-100 text-[#E31E24] text-xs font-extrabold tracking-wider mb-3">
           <Palette class="w-3.5 h-3.5" />
           <span>{{ t('product_page.aesthetics_finishing') }}</span>
         </div>
@@ -57,7 +57,7 @@ const selectColor = (color: RoofingAtapColorItem) => {
             </div>
           </div>
 
-          <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">{{ t('product_page.selected_color') }}</span>
+          <span class="text-xs font-bold text-slate-400 tracking-wider">{{ t('product_page.selected_color') }}</span>
           <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-0.5">
             {{ translateProductText(selectedColor.name, locale) }}
           </h3>

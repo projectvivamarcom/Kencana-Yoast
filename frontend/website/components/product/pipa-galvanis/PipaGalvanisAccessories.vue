@@ -36,7 +36,7 @@ const getIcon = (idx: number) => {
                 loading="lazy"
               />
             </div>
-            <div class="text-[9px] sm:text-[11px] font-bold text-[#E31E24] uppercase tracking-wide mb-0.5 sm:mb-1">
+            <div class="text-[9px] sm:text-[11px] font-bold text-[#E31E24] tracking-wide mb-0.5 sm:mb-1">
               {{ acc.type }}
             </div>
             <h3 class="text-xs sm:text-lg font-bold text-slate-900 mb-1 sm:mb-2.5 leading-snug">

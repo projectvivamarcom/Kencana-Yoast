@@ -214,7 +214,7 @@ export const useKanalCProduct = () => {
     subCategoryUrl: '/produk-struktural-rangkaatap',
     heroBgImage: '/assets/img/herokanalc.jpeg',
     horizontalProductImage: '/assets/struktural/prod-kanal-c-clean.png',
-    introBadge: 'KENCANA STRUCTURAL SERIES — SNI 4096:2019 & SNI 8399:2017',
+    introBadge: 'KENCANA Structural Series — SNI 4096:2019 & SNI 8399:2017',
     introHeading: 'Kanal C (Truss) KENCANA',
     introDescription:
       'Dirancang sebagai komponen utama rangka baja ringan dengan ketebalan pasti dan kualitas terukur untuk memberikan struktur yang kuat dan stabil. Cocok digunakan pada rangka atap dan kuda-kuda baja ringan yang membutuhkan presisi, ketahanan, dan performa jangka panjang.',

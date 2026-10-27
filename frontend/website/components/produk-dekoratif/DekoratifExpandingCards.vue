@@ -77,7 +77,7 @@ const scrollMobile = (direction: 'left' | 'right') => {
 
       <!-- Section Header -->
       <div data-reveal="fade-up" class="mb-6 sm:mb-8 lg:mb-10 max-w-2xl">
-        <span class="inline-block text-[#E31E24] text-xs sm:text-sm font-bold tracking-[0.15em] uppercase mb-1.5 sm:mb-2">
+        <span class="inline-block text-[#E31E24] text-xs sm:text-sm font-bold tracking-[0.15em] mb-1.5 sm:mb-2">
           {{ isEn ? 'Application Area' : 'Area Aplikasi' }}
         </span>
         <h2 class="text-xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight mb-2 sm:mb-3">

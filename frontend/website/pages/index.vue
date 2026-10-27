@@ -21,8 +21,8 @@ useHead({
     { 
       name: 'description', 
       content: computed(() => locale.value === 'en'
-        ? 'KENCANA is Indonesia\'s trusted lightweight steel by PT Kencana Maju Bersama. Made from SNI certified raw materials and distributed nationwide.'
-        : 'KENCANA adalah baja ringan berkualitas dari PT Kencana Maju Bersama. Terbuat dari bahan baku ber-SNI dan didistribusikan di seluruh Indonesia.'
+        ? 'KENCANA is a high-quality lightweight steel product from PT Kepuh Kencana Arum. It is manufactured using raw materials that meet SNI (Indonesian National Standard) requirements and is distributed by PT Kencana Maju Bersama.'
+        : 'KENCANA adalah baja ringan berkualitas dari PT Kepuh Kencana Arum. Terbuat dari bahan baku ber-SNI dan didistribusikan oleh PT Kencana Maju Bersama'
       )
     },
     { name: 'keywords', content: 'baja ringan, kencana, atap spandek, genteng metal, truss kencana, reng baja ringan, hollow plafon, sni 8399, tidak tipu tipu' },
@@ -90,8 +90,8 @@ useSeoMeta({
     : 'KENCANA Ahlinya Baja Ringan'
   ),
   ogDescription: computed(() => locale.value === 'en'
-    ? 'KENCANA is Indonesia\'s trusted lightweight steel by PT Kencana Maju Bersama. Made from SNI certified raw materials and distributed nationwide.'
-    : 'KENCANA adalah baja ringan berkualitas dari PT Kencana Maju Bersama. Terbuat dari bahan baku ber-SNI dan didistribusikan di seluruh Indonesia.'
+    ? 'KENCANA is a high-quality lightweight steel product from PT Kepuh Kencana Arum. It is manufactured using raw materials that meet SNI (Indonesian National Standard) requirements and is distributed by PT Kencana Maju Bersama.'
+    : 'KENCANA adalah baja ringan berkualitas dari PT Kepuh Kencana Arum. Terbuat dari bahan baku ber-SNI dan didistribusikan oleh PT Kencana Maju Bersama.'
   ),
   ogSiteName: 'Kencana Ahlinya Baja Ringan',
   ogLocale: computed(() => locale.value === 'en' ? 'en_US' : 'id_ID'),
@@ -102,8 +102,8 @@ useSeoMeta({
     : 'KENCANA Ahlinya Baja Ringan'
   ),
   twitterDescription: computed(() => locale.value === 'en'
-    ? 'KENCANA is Indonesia\'s trusted lightweight steel by PT Kencana Maju Bersama. Made from SNI certified raw materials and distributed nationwide.'
-    : 'KENCANA adalah baja ringan berkualitas dari PT Kencana Maju Bersama. Terbuat dari bahan baku ber-SNI dan didistribusikan di seluruh Indonesia.'
+    ? 'KENCANA is a high-quality lightweight steel product from PT Kepuh Kencana Arum. It is manufactured using raw materials that meet SNI (Indonesian National Standard) requirements and is distributed by PT Kencana Maju Bersama.'
+    : 'KENCANA adalah baja ringan berkualitas dari PT Kepuh Kencana Arum. Terbuat dari bahan baku ber-SNI dan didistribusikan oleh PT Kencana Maju Bersama.'
   )
 })
 </script>

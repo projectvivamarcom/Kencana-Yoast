@@ -21,7 +21,7 @@ defineProps<{
     <div class="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8">
       <!-- Section Header -->
       <div data-reveal="fade-up" class="max-w-3xl mb-12 sm:mb-16">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider text-red-600 bg-red-50 border border-red-100 mb-3 shadow-2xs">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold tracking-wider text-red-600 bg-red-50 border border-red-100 mb-3 shadow-2xs">
           <Award :size="14" />
           {{ isEn ? 'Engineering & Manufacturing Standards' : 'Standar Rekayasa & Manufaktur' }}
         </div>
@@ -81,7 +81,7 @@ defineProps<{
       <!-- SNI & ZINIUM Guarantee Banner -->
       <div class="p-6 sm:p-8 rounded-3xl bg-white border border-slate-200/80 shadow-xs flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
         <div class="space-y-1">
-          <span class="text-xs font-bold uppercase tracking-wider text-red-600">
+          <span class="text-xs font-bold tracking-wider text-red-600">
             {{ isEn ? 'Certified Quality Guarantee' : 'Jaminan Mutu Teruji' }}
           </span>
           <h4 class="text-base sm:text-lg font-bold text-slate-900">

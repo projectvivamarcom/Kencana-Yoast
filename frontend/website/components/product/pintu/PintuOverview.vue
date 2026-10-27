@@ -25,7 +25,7 @@ const scrollTo = (id: string) => {
     <div class="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8">
       <!-- Section Header: Editorial Corporate Styling -->
       <div data-reveal="fade-up" class="max-w-3xl mb-14 sm:mb-20">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider text-red-600 bg-red-50 border border-red-100 mb-3">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold tracking-wider text-red-600 bg-red-50 border border-red-100 mb-3">
           <span class="w-2 h-2 rounded-full bg-red-600"></span>
           {{ isEn ? 'Decorative Product Category' : 'Kategori Produk Dekoratif' }}
         </div>
@@ -46,7 +46,7 @@ const scrollTo = (id: string) => {
         <div class="group relative rounded-3xl bg-[#FBFBFC] border border-slate-200/90 p-8 sm:p-10 flex flex-col justify-between hover:shadow-xl hover:border-slate-300 transition-all duration-300 overflow-hidden">
           <div class="space-y-6">
             <div class="flex items-center justify-between">
-              <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider text-slate-900 bg-slate-200/80">
+              <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold tracking-wider text-slate-900 bg-slate-200/80">
                 <DoorClosed :size="15" />
                 {{ isEn ? 'Interior & Bedroom Doors' : 'Pintu Interior & Kamar Tidur' }}
               </span>
@@ -101,7 +101,7 @@ const scrollTo = (id: string) => {
         <div class="group relative rounded-3xl bg-[#FBFBFC] border border-slate-200/90 p-8 sm:p-10 flex flex-col justify-between hover:shadow-xl hover:border-slate-300 transition-all duration-300 overflow-hidden">
           <div class="space-y-6">
             <div class="flex items-center justify-between">
-              <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider text-red-600 bg-red-50 border border-red-100">
+              <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold tracking-wider text-red-600 bg-red-50 border border-red-100">
                 <Bath :size="15" />
                 {{ isEn ? 'Wet & Humid Area Specialist' : 'Spesialis Area Basah & Lembap' }}
               </span>
@@ -157,7 +157,7 @@ const scrollTo = (id: string) => {
       <div class="rounded-3xl bg-slate-900 text-white p-6 sm:p-10 border border-slate-800">
         <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
           <div class="max-w-xl space-y-2">
-            <span class="text-xs font-bold uppercase tracking-wider text-red-500 block">
+            <span class="text-xs font-bold tracking-wider text-red-500 block">
               {{ isEn ? 'Material Engineering Standard' : 'Standar Rekayasa Material' }}
             </span>
             <h4 class="text-xl sm:text-2xl font-bold tracking-tight">

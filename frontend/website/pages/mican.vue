@@ -100,7 +100,7 @@ useHead({
             <span class="text-xs text-slate-500 block mb-1">{{ locale === 'en' ? 'AI Provider' : 'Provider AI' }}</span>
             <div class="flex items-center gap-2">
               <Globe class="w-4 h-4 text-red-600" />
-              <span class="font-bold text-sm text-slate-800 uppercase">{{ aiInfo?.provider || 'OLLAMA' }}</span>
+              <span class="font-bold text-sm text-slate-800 capitalize">{{ aiInfo?.provider || 'Ollama' }}</span>
             </div>
           </div>
 

@@ -135,7 +135,7 @@ const scrollMobile = (direction: 'left' | 'right') => {
               <span class="w-2.5 h-2.5 rounded-full bg-[#E31E24] shadow-sm animate-pulse" />
             </div>
             <span
-              class="text-white font-bold text-sm tracking-wider uppercase [writing-mode:vertical-rl] rotate-180 drop-shadow-md select-none"
+              class="text-white font-bold text-sm tracking-wider [writing-mode:vertical-rl] rotate-180 drop-shadow-md select-none"
             >
               {{ item.title }}
             </span>
@@ -200,7 +200,7 @@ const scrollMobile = (direction: 'left' | 'right') => {
             <div class="relative z-10 text-white">
               <div class="flex items-center gap-2 mb-1.5">
                 <span class="w-2 h-2 rounded-full bg-[#E31E24]" />
-                <span class="text-[11px] font-bold uppercase tracking-wider text-red-400">
+                <span class="text-[11px] font-bold tracking-wider text-red-400">
                   {{ item.title }}
                 </span>
               </div>

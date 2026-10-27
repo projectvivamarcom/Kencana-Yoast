@@ -56,7 +56,7 @@ const handleSelect = (modelId: string) => {
     <div class="space-y-8 sm:space-y-10">
       <!-- Section Header -->
       <div data-reveal="fade-up" class="text-center max-w-xl mx-auto space-y-2">
-        <span class="text-[10px] sm:text-xs font-bold uppercase tracking-[0.15em] text-[#B3000B]">
+        <span class="text-[10px] sm:text-xs font-bold tracking-[0.15em] text-[#B3000B]">
           {{ isEn ? 'Official KENCANA Collection' : 'Koleksi Resmi KENCANA' }}
         </span>
         <h2 class="text-xl sm:text-2xl md:text-3xl font-bold text-slate-900 tracking-tight">

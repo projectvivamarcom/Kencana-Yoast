@@ -550,7 +550,7 @@ const { heroFanRef: heroFan, isPlaying } = useHeroFan()
               class="max-w-full max-h-[75vh] object-contain rounded-lg shadow-2xl select-none"
             />
             <div class="mt-4 text-center">
-              <span class="inline-block bg-[#D90000] text-white text-xs font-bold px-4 py-1.5 rounded-full uppercase tracking-wider shadow">
+              <span class="inline-block bg-[#D90000] text-white text-xs font-bold px-4 py-1.5 rounded-full tracking-wider shadow">
                 {{ getCategoryLabel(activeLightbox.category) }}
               </span>
               <h3 class="text-white text-lg sm:text-xl font-bold mt-2">

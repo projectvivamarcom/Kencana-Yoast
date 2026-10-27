@@ -206,7 +206,7 @@ useHead({
 
       <!-- Content -->
       <div class="relative z-10 max-w-[1300px] mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-2 sm:space-y-3 pt-20 sm:pt-24 pb-4 sm:pb-10 animate-hero-content-down">
-        <span class="text-[10px] xs:text-xs uppercase tracking-normal font-extrabold text-red-500">{{ t('catalog.construction_solutions') }}</span>
+        <span class="text-[10px] xs:text-xs tracking-normal font-extrabold text-red-500">{{ t('catalog.construction_solutions') }}</span>
         <h1 class="text-2xl xs:text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-normal leading-[1.2] drop-shadow-sm">
           {{ t('catalog.product_catalog') }} <span class="text-red-500 font-extrabold">KENCANA</span>
         </h1>
@@ -248,7 +248,7 @@ useHead({
               loading="lazy"
               class="max-h-full max-w-full object-contain group-hover:scale-105 transition-transform duration-500"
             />
-            <span class="absolute top-2 left-2 sm:top-3 sm:left-3 bg-red-600 text-white text-[9px] sm:text-[10px] font-bold px-1.5 sm:px-2.5 py-0.5 rounded uppercase tracking-wider shadow-sm">
+            <span class="absolute top-2 left-2 sm:top-3 sm:left-3 bg-red-600 text-white text-[9px] sm:text-[10px] font-bold px-1.5 sm:px-2.5 py-0.5 rounded tracking-wider shadow-sm">
               {{ getCategoryLabel(product.category) }}
             </span>
           </div>

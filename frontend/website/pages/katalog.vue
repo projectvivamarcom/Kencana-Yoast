@@ -38,7 +38,7 @@
         <!-- Brand Title -->
         <div class="hidden xl:flex items-center space-x-2 pl-2 border-l border-slate-800">
           <span class="w-2 h-2 rounded-full bg-red-600 animate-pulse"></span>
-          <span class="text-xs font-bold text-white tracking-wide uppercase">{{ t('catalog.official_title') }}</span>
+          <span class="text-xs font-bold text-white tracking-wide">{{ t('catalog.official_title') }}</span>
           <span class="text-[10px] text-slate-400 font-medium">{{ t('catalog.sni_badge') }}</span>
         </div>
       </div>
@@ -253,7 +253,7 @@
         <!-- Sidebar Content: Tab 1 - Daftar Isi (Table of Contents) -->
         <div v-show="sidebarTab === 'toc'" class="flex-1 overflow-y-auto overscroll-contain p-3 space-y-1 divide-y divide-slate-800/40">
           <div class="pb-2 pt-1">
-            <p class="text-[11px] font-bold text-slate-400 uppercase tracking-wider px-2">{{ locale === 'en' ? 'Product Categories & Pages' : 'Kategori Produk & Halaman' }}</p>
+            <p class="text-[11px] font-bold text-slate-400 tracking-wider px-2">{{ locale === 'en' ? 'Product Categories & Pages' : 'Kategori Produk & Halaman' }}</p>
           </div>
 
           <button 

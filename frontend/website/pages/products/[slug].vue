@@ -96,7 +96,7 @@ const handleDownloadBrochure = () => {
           <!-- Overview & Action -->
           <div class="lg:col-span-6 space-y-6">
             <div class="space-y-2">
-              <span class="inline-block bg-red-50 text-red-700 border border-red-200 text-[11px] font-extrabold px-3 py-1 rounded-full uppercase tracking-wider">
+              <span class="inline-block bg-red-50 text-red-700 border border-red-200 text-[11px] font-extrabold px-3 py-1 rounded-full tracking-wider">
                 {{ getCategoryLabel(product.category) }}
               </span>
               <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 leading-tight">
@@ -113,7 +113,7 @@ const handleDownloadBrochure = () => {
 
             <!-- Features Checklist -->
             <div class="space-y-2.5 pt-2">
-              <h3 class="text-xs font-bold uppercase tracking-wider text-slate-900">{{ t('product_page.core_advantages') }}:</h3>
+              <h3 class="text-xs font-bold tracking-wider text-slate-900">{{ t('product_page.core_advantages') }}:</h3>
               <ul class="space-y-2 text-xs sm:text-[13px] text-slate-700">
                 <li v-for="(feat, idx) in product.features" :key="idx" class="flex items-start space-x-2">
                   <svg class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>

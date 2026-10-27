@@ -483,7 +483,7 @@ useSeoMeta({
             <div class="space-y-3.5 max-w-3xl">
               <!-- Badges Row -->
               <div class="flex items-center flex-wrap gap-2">
-                <span class="inline-flex items-center gap-1 text-[11px] font-bold text-red-600 bg-red-50 border border-red-200/70 px-3 py-1 rounded-full uppercase tracking-wider">
+                <span class="inline-flex items-center gap-1 text-[11px] font-bold text-red-600 bg-red-50 border border-red-200/70 px-3 py-1 rounded-full tracking-wider">
                   <Building2 class="w-3 h-3" />
                   {{ job.department }}
                 </span>
@@ -502,7 +502,7 @@ useSeoMeta({
               </div>
 
               <!-- Main Title -->
-              <h1 class="text-2xl sm:text-3xl lg:text-4xl font-black text-slate-900 tracking-tight leading-tight uppercase">
+              <h1 class="text-2xl sm:text-3xl lg:text-4xl font-black text-slate-900 tracking-tight leading-tight">
                 {{ job.title }}
               </h1>
 
@@ -663,7 +663,7 @@ useSeoMeta({
 
               <!-- Specific Position Benefits -->
               <div v-if="job.benefits && job.benefits.length > 0" class="mb-5 space-y-2">
-                <h3 class="text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">{{ locale === 'en' ? 'Specific Position Benefits:' : 'Benefit Spesifik Posisi:' }}</h3>
+                <h3 class="text-xs font-bold text-slate-700 tracking-wider mb-2">{{ locale === 'en' ? 'Specific Position Benefits:' : 'Benefit Spesifik Posisi:' }}</h3>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                   <div 
                     v-for="(ben, idx) in job.benefits" 
@@ -791,7 +791,7 @@ useSeoMeta({
 
               <div class="border-b border-slate-100 pb-4 mb-5">
                 <div class="flex items-center justify-between mb-1">
-                  <span class="text-[11px] font-bold text-red-600 uppercase tracking-wider">{{ locale === 'en' ? 'Job Application' : 'Aplikasi Lamaran' }}</span>
+                  <span class="text-[11px] font-bold text-red-600 tracking-wider">{{ locale === 'en' ? 'Job Application' : 'Aplikasi Lamaran' }}</span>
                   <span class="text-[11px] font-bold text-slate-400">{{ locale === 'en' ? 'Official Portal' : 'Portal Resmi KMB' }}</span>
                 </div>
                 <h3 class="text-lg font-extrabold text-slate-900">{{ locale === 'en' ? 'Submission Form' : 'Formulir Pengajuan' }}</h3>
@@ -965,7 +965,7 @@ useSeoMeta({
 
                 <!-- Attached Documents Info -->
                 <div class="space-y-2 text-xs text-slate-600">
-                  <div class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">{{ locale === 'en' ? 'Attached Documents:' : 'Berkas Terlampir:' }}</div>
+                  <div class="text-[11px] font-bold text-slate-400 tracking-wider">{{ locale === 'en' ? 'Attached Documents:' : 'Berkas Terlampir:' }}</div>
                   <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 border border-slate-100 text-xs">
                     <div class="flex items-center gap-2 truncate">
                       <FileText class="w-4 h-4 text-red-500 shrink-0" />
@@ -1056,7 +1056,7 @@ useSeoMeta({
         <section v-if="similarJobs.length > 0" class="mt-16 pt-12 border-t border-slate-200">
           <div class="flex items-center justify-between mb-6 flex-wrap gap-3">
             <div>
-              <span class="text-[11px] font-bold text-red-600 uppercase tracking-wider block">{{ locale === 'en' ? 'Career Exploration' : 'Eksplorasi Karir' }}</span>
+              <span class="text-[11px] font-bold text-red-600 tracking-wider block">{{ locale === 'en' ? 'Career Exploration' : 'Eksplorasi Karir' }}</span>
               <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mt-0.5">{{ locale === 'en' ? 'Other Related Openings' : 'Lowongan Terkait Lainnya' }}</h2>
             </div>
             <NuxtLink
@@ -1085,7 +1085,7 @@ useSeoMeta({
                   </span>
                 </div>
 
-                <h3 class="text-xs sm:text-sm font-bold text-slate-900 group-hover:text-red-600 transition-colors line-clamp-2 uppercase">
+                <h3 class="text-xs sm:text-sm font-bold text-slate-900 group-hover:text-red-600 transition-colors line-clamp-2">
                   {{ sim.title }}
                 </h3>
 

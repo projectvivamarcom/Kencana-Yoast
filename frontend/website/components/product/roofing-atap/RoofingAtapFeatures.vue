@@ -26,7 +26,7 @@ const isModalOpen = ref(false)
     <div class="max-w-[1300px] mx-auto px-4 sm:px-6 lg:px-8">
       <!-- Header -->
       <div class="text-center max-w-3xl mx-auto mb-12">
-        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-100 text-[#E31E24] text-xs font-extrabold uppercase tracking-wider mb-3">
+        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-100 text-[#E31E24] text-xs font-extrabold tracking-wider mb-3">
           <Sparkles class="w-3.5 h-3.5" />
           <span>{{ t('product_page.core_advantages') }}</span>
         </div>
@@ -87,7 +87,7 @@ const isModalOpen = ref(false)
             </div>
 
             <!-- Subtitle Badge -->
-            <span v-if="feature.subtitle" class="text-[11px] font-bold text-red-600 uppercase tracking-wider block mb-1.5">
+            <span v-if="feature.subtitle" class="text-[11px] font-bold text-red-600 tracking-wider block mb-1.5">
               {{ translateProductText(feature.subtitle, locale) }}
             </span>
 

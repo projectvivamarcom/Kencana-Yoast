@@ -43,7 +43,7 @@ const isTechnicalModalOpen = ref(false)
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
         <!-- Left Content Column -->
         <div class="lg:col-span-7">
-          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-red-950/80 text-red-400 text-xs font-bold tracking-wider uppercase mb-4 border border-red-800/60">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-red-950/80 text-red-400 text-xs font-bold tracking-wider mb-4 border border-red-800/60">
             <span class="w-2 h-2 rounded-full bg-[#E31E24] animate-pulse"></span>
             {{ translateProductText(product.categoryBadge, locale) }}
           </div>
@@ -79,19 +79,19 @@ const isTechnicalModalOpen = ref(false)
           <!-- Key Highlights Badges -->
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-8">
             <div class="bg-slate-800/80 rounded-xl p-3 border border-slate-700/60">
-              <div class="text-[10px] text-slate-400 uppercase font-semibold">{{ t('product_page.sni_standard') }}</div>
+              <div class="text-[10px] text-slate-400 font-semibold">{{ t('product_page.sni_standard') }}</div>
               <div class="text-xs sm:text-sm font-bold text-white mt-0.5">SNI 4096:2007</div>
             </div>
             <div class="bg-slate-800/80 rounded-xl p-3 border border-slate-700/60">
-              <div class="text-[10px] text-slate-400 uppercase font-semibold">{{ t('product_page.steel_material') }}</div>
+              <div class="text-[10px] text-slate-400 font-semibold">{{ t('product_page.steel_material') }}</div>
               <div class="text-xs sm:text-sm font-bold text-white mt-0.5">Zinium G550</div>
             </div>
             <div class="bg-slate-800/80 rounded-xl p-3 border border-slate-700/60">
-              <div class="text-[10px] text-slate-400 uppercase font-semibold">{{ t('product_page.effective_width') }}</div>
+              <div class="text-[10px] text-slate-400 font-semibold">{{ t('product_page.effective_width') }}</div>
               <div class="text-xs sm:text-sm font-bold text-white mt-0.5">{{ translateProductText(product.lebarEfektif, locale) }}</div>
             </div>
             <div class="bg-slate-800/80 rounded-xl p-3 border border-slate-700/60">
-              <div class="text-[10px] text-slate-400 uppercase font-semibold">{{ t('product_page.min_slope') }}</div>
+              <div class="text-[10px] text-slate-400 font-semibold">{{ t('product_page.min_slope') }}</div>
               <div class="text-xs sm:text-sm font-bold text-white mt-0.5">{{ translateProductText(product.kemiringanMin, locale) }}</div>
             </div>
           </div>
@@ -143,7 +143,7 @@ const isTechnicalModalOpen = ref(false)
                 <span>{{ product.codeName }}</span>
                 <span class="text-[10px] text-slate-400 block font-normal">{{ locale === 'en' ? 'SNI Rust & Leak Warranty' : 'Garansi Karat & Bocor SNI' }}</span>
               </div>
-              <span class="px-2.5 py-1 rounded-md bg-[#E31E24] text-[10px] font-extrabold text-white uppercase tracking-wider">
+              <span class="px-2.5 py-1 rounded-md bg-[#E31E24] text-[10px] font-extrabold text-white tracking-wider">
                 {{ locale === 'en' ? 'Authentic Profile' : 'Profil Asli' }}
               </span>
             </div>

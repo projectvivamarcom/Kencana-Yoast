@@ -238,7 +238,7 @@ export const useKanalumProduct = () => {
     subCategory: isEn.value ? 'Heavy Steel Framing' : 'Rangka Baja Berat',
     subCategoryUrl: '/produk-sub-struktural-rangka-baja-berat',
     heroBgImage: '/assets/struktural/hero-kanalum.webp',
-    introBadge: isEn.value ? 'ALTERNATIVE TO CONVENTIONAL CNP WITH ZINIUM AZ 100 COATING' : 'PENGGANTI CNP BAJA KONVENSIONAL LAPIS ZINIUM AZ 100',
+    introBadge: isEn.value ? 'Alternative to Conventional CNP with Zinium AZ 100 Coating' : 'Pengganti CNP Baja Konvensional Lapis Zinium AZ 100',
     introHeading: 'Kanalum',
     introDescription: isEn.value
       ? 'Kanalum is an advanced alternative to conventional black CNP, pre-coated with Hot-Dip Aluminium-Zinc 100 g/m² to deliver maintenance-free rust resistance without on-site painting.'

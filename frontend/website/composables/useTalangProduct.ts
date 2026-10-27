@@ -32,7 +32,7 @@ export const useTalangProduct = () => {
 
   const productInfo = computed(() => ({
     title: isEn.value ? 'Talang System' : 'Talang Sistem',
-    category: isEn.value ? 'SUPPORTING' : 'PENDUKUNG',
+    category: isEn.value ? 'Supporting' : 'Pendukung',
     parentCategory: isEn.value ? 'Supporting' : 'Pendukung',
     parentCategoryUrl: '/produk-pendukung',
     subCategory: '',

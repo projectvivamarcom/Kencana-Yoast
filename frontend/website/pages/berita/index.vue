@@ -530,12 +530,12 @@ const { heroFanRef: heroFan, isPlaying } = useHeroFan()
               />
               <div class="hidden absolute inset-0 flex flex-col items-center justify-center p-6 bg-gradient-to-br from-slate-50 to-slate-200">
                 <img src="/assets/img/logokmb.png" alt="KENCANA" class="h-12 w-auto object-contain" />
-                <span class="mt-2 text-[10px] tracking-widest uppercase font-semibold text-slate-500">Kencana Indonesia</span>
+                <span class="mt-2 text-[10px] tracking-widest font-semibold text-slate-500">KENCANA Indonesia</span>
               </div>
             </template>
             <div v-else class="w-full h-full flex flex-col items-center justify-center p-6 bg-gradient-to-br from-slate-50 to-slate-200 group-hover:scale-105 transition-transform duration-300 ease-out transform-gpu">
               <img src="/assets/img/logokmb.png" alt="KENCANA" class="h-12 w-auto object-contain drop-shadow-sm" />
-              <span class="mt-2 text-[10px] tracking-widest uppercase font-semibold text-slate-500">Kencana Indonesia</span>
+              <span class="mt-2 text-[10px] tracking-widest font-semibold text-slate-500">KENCANA Indonesia</span>
             </div>
           </div>
 

@@ -129,7 +129,7 @@ defineExpose({
         <!-- Bottom: Interactive Model Selector Tray -->
         <div class="w-full bg-slate-50/90 border-t border-slate-200/80 p-3.5 sm:p-4">
           <div class="flex items-center justify-between mb-2.5 px-0.5">
-            <span class="text-[11px] font-bold text-slate-500 uppercase tracking-wider">
+            <span class="text-[11px] font-bold text-slate-500 tracking-wider">
               {{ isEn ? 'Select Model Variant:' : 'Pilih Varian Model:' }}
             </span>
             <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-red-50 border border-red-200/70 text-[#B3000B] text-xs font-bold">

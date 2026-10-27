@@ -614,7 +614,7 @@ watch(activeModelIndex, () => {
         <template v-else>
           <!-- 1. Material -->
           <div v-if="materialName">
-            <span class="text-[11px] sm:text-xs font-semibold text-slate-500 uppercase tracking-wider block mb-0.5">
+            <span class="text-[11px] sm:text-xs font-semibold text-slate-500 tracking-wider block mb-0.5">
               {{ t('roofing_shared.material') }}
             </span>
             <h2 class="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
@@ -627,7 +627,7 @@ watch(activeModelIndex, () => {
 
           <!-- 2. SNI Material -->
           <div v-if="sni">
-            <span class="text-[11px] sm:text-xs font-semibold text-slate-500 uppercase tracking-wider block mb-0.5">
+            <span class="text-[11px] sm:text-xs font-semibold text-slate-500 tracking-wider block mb-0.5">
               SNI Material
             </span>
             <div class="text-xl sm:text-2xl font-bold font-figtree text-slate-900 tracking-tight">

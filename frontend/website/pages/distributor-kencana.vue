@@ -389,7 +389,7 @@ const { heroFanRef: heroFan, isPlaying } = useHeroFan()
     <!-- Hero Content Overlay (Rata Kiri) -->
     <div class="relative z-10 w-full max-w-[1200px] mx-auto px-4 sm:px-6 md:px-8 lg:px-8 pt-20 sm:pt-24 pb-6 sm:pb-16 text-left">
       <div class="max-w-2xl text-white space-y-2 sm:space-y-4">
-        <div class="hero-text inline-flex items-center gap-2 px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-full bg-red-600/90 text-white text-[10px] sm:text-xs font-extrabold uppercase tracking-widest backdrop-blur-xs shadow-sm">
+        <div class="hero-text inline-flex items-center gap-2 px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-full bg-red-600/90 text-white text-[10px] sm:text-xs font-extrabold tracking-widest backdrop-blur-xs shadow-sm">
           <Globe2 class="w-3 h-3 sm:w-3.5 sm:h-3.5" />
           <span>{{ t('branches.badge') }}</span>
         </div>
@@ -488,7 +488,7 @@ const { heroFanRef: heroFan, isPlaying } = useHeroFan()
         <!-- Region Filter Pills -->
         <div class="space-y-2.5">
           <div class="flex items-center justify-between">
-            <span class="text-xs font-bold uppercase tracking-wider text-slate-500">
+            <span class="text-xs font-bold tracking-wider text-slate-500">
               {{ t('branches.filter_region') }}
             </span>
             <span class="text-xs font-semibold text-slate-400">
@@ -593,7 +593,7 @@ const { heroFanRef: heroFan, isPlaying } = useHeroFan()
               <!-- Card Header Badges -->
               <div class="flex items-center justify-between gap-1 sm:gap-2 flex-wrap">
                 <span 
-                  class="text-[9px] xs:text-[10px] uppercase tracking-wider font-extrabold px-2 py-0.5 rounded-full"
+                  class="text-[9px] xs:text-[10px] tracking-wider font-extrabold px-2 py-0.5 rounded-full"
                   :class="
                     branch.type === 'Kantor Pusat'
                       ? 'bg-red-100 text-red-800 border border-red-200'

@@ -222,8 +222,8 @@ export const useEcodeckProduct = () => {
     subCategoryUrl: '/products?cat=struktural-decking',
     heroBgImage: '/assets/struktural/decking-hero-bg.png',
     introBadge: isEn.value
-      ? 'COMPOSITE FLOORDECK WITH STIFFENER RIBS & CONCRETE SAVINGS'
-      : 'FLOORDECK KOMPOSIT SIRIP PENGAKU & HEMAT COR BETON',
+      ? 'Composite Floordeck with Stiffener Ribs & Concrete Savings'
+      : 'Floordeck Komposit Sirip Pengaku & Hemat Cor Beton',
     introHeading: 'Ecodeck 1000 KENCANA',
     introDescription: isEn.value
       ? 'KENCANA Ecodeck features embossed stiffener ribs functioning as mechanical shear connectors that provide substantially stronger concrete bond strength than other products once cured. This prevents concrete slippage or vibration while significantly reducing required wet concrete pouring volume.'

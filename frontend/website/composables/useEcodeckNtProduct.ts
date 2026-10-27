@@ -222,8 +222,8 @@ export const useEcodeckNtProduct = () => {
     subCategoryUrl: '/products?cat=struktural-decking',
     heroBgImage: '/assets/struktural/hero-decking-ecodeck_nt.png',
     introBadge: isEn.value
-      ? 'MODERN RIGID FLOORDECK SYSTEM & PERMANENT FORMWORK'
-      : 'SISTEM FLOORDECK RIGID MODERN & BEKISTING PERMANEN',
+      ? 'Modern Rigid Floordeck System & Permanent Formwork'
+      : 'Sistem Floordeck Rigid Modern & Bekisting Permanen',
     introHeading: 'Ecodeck NT KENCANA',
     introDescription: isEn.value
       ? 'KENCANA presents a floordeck system with the latest, more rigid technology, designed to replace traditional timber formwork permanently. Specially engineered with an effective 1000 mm width, making this floor deck easy to install, saving labor time, and delivering dependable structural support.'

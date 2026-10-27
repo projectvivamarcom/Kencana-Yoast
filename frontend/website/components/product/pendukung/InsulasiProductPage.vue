@@ -48,7 +48,7 @@ useHead({
 
     <!-- 2. Intro Section: Heading, Description, and Standing Sample -->
     <RoofingIntroSection
-      :badge="isEn ? 'GREEN-EARTH SOLUTION' : 'SOLUSI GREEN-EARTH'"
+      :badge="isEn ? 'Green-Earth Solution' : 'Solusi Green-Earth'"
       :heading="productInfo.title"
       :description="productInfo.heroDescription"
       :side-image="productInfo.sideImage"
@@ -78,8 +78,8 @@ useHead({
       >
         <!-- Section Header -->
         <div data-reveal="fade-up" class="text-center max-w-xl mx-auto mb-8 sm:mb-10 space-y-1">
-          <span class="text-[10px] sm:text-xs font-bold uppercase tracking-[0.15em] text-[#B3000B]">
-            {{ isEn ? 'OFFICIAL TECHNICAL SPECIFICATIONS' : 'STANDAR TEKNIS RESMI' }}
+          <span class="text-[10px] sm:text-xs font-bold tracking-[0.15em] text-[#B3000B]">
+            {{ isEn ? 'Official Technical Specifications' : 'Standar Teknis Resmi' }}
           </span>
           <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
             {{ isEn ? 'Bubble Insulation Specifications' : 'Spesifikasi Bubble Insulation' }}
@@ -120,8 +120,8 @@ useHead({
         <!-- Tabel Spesifikasi 3 Tipe Brosur Resmi (Side-by-Side 3-Column Matrix) -->
         <div class="pt-6 border-t border-slate-200/80">
           <div data-reveal="fade-up" class="text-center max-w-xl mx-auto mb-8 space-y-1">
-            <span class="text-[10px] sm:text-xs font-bold uppercase tracking-[0.15em] text-[#B3000B]">
-              {{ isEn ? 'OFFICIAL SPECIFICATION MATRIX' : 'TABEL SPESIFIKASI 3 TIPE' }}
+            <span class="text-[10px] sm:text-xs font-bold tracking-[0.15em] text-[#B3000B]">
+              {{ isEn ? 'Official Specification Matrix' : 'Tabel Spesifikasi 3 Tipe' }}
             </span>
             <h3 class="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
               {{ isEn ? 'KENCANA Bubble Insulation Specification Matrix' : 'Matriks Spesifikasi 3 Tipe Bubble Insulation' }}
@@ -140,7 +140,7 @@ useHead({
               <div>
                 <div class="mb-4 pb-3 border-b border-slate-200/70">
                   <span
-                    class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md inline-block mb-1.5"
+                    class="text-[10px] font-bold tracking-wider px-2 py-0.5 rounded-md inline-block mb-1.5"
                     :class="idx === 1 ? 'bg-slate-300/70 text-slate-800' : 'bg-red-50 text-[#E3000F]'"
                   >
                     {{ isEn ? 'Type' : 'Tipe' }} {{ idx + 1 }}
@@ -156,27 +156,27 @@ useHead({
                 <div class="space-y-4 text-xs sm:text-sm">
                   <!-- Spec -->
                   <div class="pb-2.5 border-b border-slate-200/50">
-                    <span class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400 block mb-0.5">Spec</span>
+                    <span class="text-[11px] font-extrabold tracking-wider text-slate-400 block mb-0.5">Spec</span>
                     <p class="font-bold text-slate-900 leading-snug">{{ v.spec }}</p>
                     <p v-if="v.specSub" class="text-[11px] text-slate-500 font-mono mt-0.5">{{ v.specSub }}</p>
                   </div>
 
                   <!-- Size (PxL) -->
                   <div class="pb-2.5 border-b border-slate-200/50">
-                    <span class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400 block mb-0.5">{{ isEn ? 'Size (LxW)' : 'Size (PxL)' }}</span>
+                    <span class="text-[11px] font-extrabold tracking-wider text-slate-400 block mb-0.5">{{ isEn ? 'Size (LxW)' : 'Size (PxL)' }}</span>
                     <p class="font-bold text-slate-900">{{ v.size }}</p>
                     <p class="font-bold text-[#E3000F] text-xs">{{ v.area }}</p>
                   </div>
 
                   <!-- Diameter -->
                   <div class="pb-2.5 border-b border-slate-200/50">
-                    <span class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400 block mb-0.5">Diameter</span>
+                    <span class="text-[11px] font-extrabold tracking-wider text-slate-400 block mb-0.5">Diameter</span>
                     <p class="font-bold text-slate-900">{{ v.diameter }}</p>
                   </div>
 
                   <!-- Thck | Wgt -->
                   <div>
-                    <span class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400 block mb-0.5">Thck | Wgt</span>
+                    <span class="text-[11px] font-extrabold tracking-wider text-slate-400 block mb-0.5">Thck | Wgt</span>
                     <p class="font-bold text-slate-900">{{ v.thicknessWeight }}</p>
                   </div>
                 </div>
