@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref, watch, computed } from 'vue'
-import { X, User, Mail, AtSign, Phone, Shield, Lock, Eye, EyeOff, Loader2, AlertCircle } from 'lucide-vue-next'
+import { X, User, Mail, AtSign, Phone, Shield, Lock, Loader2, AlertCircle } from 'lucide-vue-next'
 import userService, { type UserItem, type RoleItem } from '../../../services/user.service'
 
 const props = defineProps<{
@@ -26,8 +26,6 @@ const phone = ref('')
 const role = ref('admin')
 const password = ref('')
 const passwordConfirmation = ref('')
-const showPassword = ref(false)
-const showPasswordConfirm = ref(false)
 
 // Filter out 'member' role for Staff creation modal unless explicitly needed
 const staffRoles = computed(() => {
@@ -37,8 +35,6 @@ const staffRoles = computed(() => {
 watch(() => props.isOpen, (val) => {
   if (val) {
     errorMessage.value = null
-    showPassword.value = false
-    showPasswordConfirm.value = false
 
     if (props.userToEdit) {
       name.value = props.userToEdit.name || ''
@@ -71,6 +67,8 @@ function getRoleBadgeColor(roleName: string) {
       return 'bg-emerald-50 text-emerald-700 border-emerald-200'
     case 'hr':
       return 'bg-amber-50 text-amber-700 border-amber-200'
+    case 'telemarketing':
+      return 'bg-cyan-50 text-cyan-700 border-cyan-200'
     default:
       return 'bg-slate-50 text-slate-700 border-slate-200'
   }
@@ -307,16 +305,20 @@ async function handleSubmit() {
           </div>
         </div>
 
-        <!-- Passwords -->
+        <!-- Passwords (Encrypted strictly, no plain text reveal) -->
         <div class="pt-2 border-t border-slate-100">
-          <div class="mb-2">
+          <div class="mb-2 flex items-center justify-between">
             <span class="text-xs font-bold text-slate-700 uppercase tracking-wider">
               {{ isEdit ? 'Ubah Kata Sandi (Opsional)' : 'Atur Kata Sandi' }}
             </span>
-            <p v-if="isEdit" class="text-[11px] text-slate-400">
-              Biarkan kosong jika tidak ingin mengubah kata sandi saat ini.
-            </p>
+            <span class="inline-flex items-center gap-1 text-[11px] text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-md font-medium border border-emerald-100">
+              <Lock class="w-3 h-3" />
+              Terenkripsi Bcrypt
+            </span>
           </div>
+          <p v-if="isEdit" class="text-[11px] text-slate-400 mb-2">
+            Biarkan kosong jika tidak ingin mengubah kata sandi saat ini.
+          </p>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <!-- Password Field -->
@@ -329,18 +331,11 @@ async function handleSubmit() {
                 <input 
                   v-model="password"
                   id="user-password"
-                  :type="showPassword ? 'text' : 'password'"
+                  type="password"
                   placeholder="Kata Sandi (Min. 6 Karakter)"
-                  class="block w-full h-11 pl-10 pr-10 bg-white text-slate-800 placeholder-slate-400 text-sm rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-[#E30613]/25 focus:border-[#E30613] transition-all"
+                  autocomplete="new-password"
+                  class="block w-full h-11 pl-10 pr-3.5 bg-white text-slate-800 placeholder-slate-400 text-sm rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-[#E30613]/25 focus:border-[#E30613] transition-all"
                 />
-                <button 
-                  type="button"
-                  @click="showPassword = !showPassword"
-                  class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-400 hover:text-slate-600 cursor-pointer"
-                >
-                  <Eye v-if="!showPassword" class="w-4 h-4" />
-                  <EyeOff v-else class="w-4 h-4" />
-                </button>
               </div>
             </div>
 
@@ -354,21 +349,19 @@ async function handleSubmit() {
                 <input 
                   v-model="passwordConfirmation"
                   id="user-password-confirm"
-                  :type="showPasswordConfirm ? 'text' : 'password'"
+                  type="password"
                   placeholder="Ulangi Kata Sandi"
-                  class="block w-full h-11 pl-10 pr-10 bg-white text-slate-800 placeholder-slate-400 text-sm rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-[#E30613]/25 focus:border-[#E30613] transition-all"
+                  autocomplete="new-password"
+                  class="block w-full h-11 pl-10 pr-3.5 bg-white text-slate-800 placeholder-slate-400 text-sm rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-[#E30613]/25 focus:border-[#E30613] transition-all"
                 />
-                <button 
-                  type="button"
-                  @click="showPasswordConfirm = !showPasswordConfirm"
-                  class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-400 hover:text-slate-600 cursor-pointer"
-                >
-                  <Eye v-if="!showPasswordConfirm" class="w-4 h-4" />
-                  <EyeOff v-else class="w-4 h-4" />
-                </button>
               </div>
             </div>
           </div>
+          
+          <p class="text-[11px] text-slate-400 mt-2 flex items-center gap-1.5">
+            <Shield class="w-3.5 h-3.5 text-slate-400 shrink-0" />
+            Kata sandi otomatis di-hash satu arah (Bcrypt) dengan proteksi salt acak dan tidak pernah ditampilkan dalam teks polos.
+          </p>
         </div>
 
         <!-- Modal Footer Actions -->
@@ -405,4 +398,3 @@ async function handleSubmit() {
   animation: scaleIn 0.15s ease-out;
 }
 </style>
-

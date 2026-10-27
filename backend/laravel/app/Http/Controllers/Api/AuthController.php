@@ -43,9 +43,9 @@ class AuthController extends Controller
             ], 401);
         }
 
-        // Only allow staff/admin roles to access the admin panel
-        $allowedRoles = ['super_admin', 'admin', 'content_writer', 'hr'];
-        if (!$user->hasRole($allowedRoles)) {
+        // Only allow staff/admin roles (non-member) to access the admin panel
+        $hasStaffRole = $user->roles()->where('name', '!=', 'member')->exists();
+        if (!$hasStaffRole) {
             return response()->json([
                 'error' => 'Forbidden',
                 'message' => 'Akun Anda tidak memiliki hak akses administrator.',

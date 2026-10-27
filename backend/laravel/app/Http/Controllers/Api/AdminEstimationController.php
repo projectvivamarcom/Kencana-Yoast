@@ -25,7 +25,8 @@ class AdminEstimationController extends Controller
                 $q->where('title', 'like', "%{$search}%")
                   ->orWhere('notes', 'like', "%{$search}%")
                   ->orWhere('calculation_type', 'like', "%{$search}%")
-                  ->orWhere('contact_status', 'like', "%{$search}%");
+                  ->orWhere('contact_status', 'like', "%{$search}%")
+                  ->orWhere('sp_number', 'like', "%{$search}%");
 
                 // Search by Ticket Code (e.g. EST-00024 or 24)
                 if (preg_match('/(?:EST-)?(\d+)/i', $search, $matches)) {
@@ -114,7 +115,8 @@ class AdminEstimationController extends Controller
                     $sub->where('title', 'like', "%{$search}%")
                         ->orWhere('notes', 'like', "%{$search}%")
                         ->orWhere('calculation_type', 'like', "%{$search}%")
-                        ->orWhere('contact_status', 'like', "%{$search}%");
+                        ->orWhere('contact_status', 'like', "%{$search}%")
+                        ->orWhere('sp_number', 'like', "%{$search}%");
 
                     if (preg_match('/(?:EST-)?(\d+)/i', $search, $matches)) {
                         $sub->orWhere('id', (int) $matches[1]);
@@ -208,7 +210,7 @@ class AdminEstimationController extends Controller
 
         // 3. Status breakdown (scoped to active date, search, category, and source)
         $statusCounts = [];
-        foreach (['inbound_cs', 'completed', 'escalated', 'follow_up', 'pending'] as $st) {
+        foreach (['inbound_cs', 'completed', 'escalated', 'follow_up', 'order', 'pending'] as $st) {
             $stQuery = EstimationHistory::query();
             $applyBaseFilters($stQuery);
 
@@ -253,6 +255,7 @@ class AdminEstimationController extends Controller
             'completed' => $statusCounts['completed'],
             'escalated' => $statusCounts['escalated'],
             'follow_up' => $statusCounts['follow_up'],
+            'order' => $statusCounts['order'],
             'pending' => $statusCounts['pending'],
             'sources' => $sourceCounts,
         ];
@@ -292,8 +295,10 @@ class AdminEstimationController extends Controller
     public function updateContactStatus(Request $request, int $id): JsonResponse
     {
         $request->validate([
-            'status' => 'required|in:inbound_cs,completed,escalated,follow_up,pending',
+            'status' => 'required|in:inbound_cs,completed,escalated,follow_up,pending,order',
             'admin_notes' => 'nullable|string|max:1000',
+            'sp_number' => 'nullable|string|max:100',
+            'order_amount' => 'nullable|string|max:100',
         ]);
 
         $estimation = EstimationHistory::findOrFail($id);
@@ -304,12 +309,13 @@ class AdminEstimationController extends Controller
             'completed' => 'Selesai Ditangani Halo KENCANA',
             'escalated' => 'Eskalasi ke Sales / Cabang',
             'follow_up' => 'Perlu Follow-up Tambahan',
+            'order' => 'Order',
             'pending' => 'Belum Dihubungi',
         ];
         $label = $statusLabels[$status] ?? $status;
 
         $estimation->contact_status = $status;
-        if (in_array($status, ['inbound_cs', 'completed', 'escalated', 'follow_up'])) {
+        if (in_array($status, ['inbound_cs', 'completed', 'escalated', 'follow_up', 'order'])) {
             $estimation->contacted_at = now();
             $estimation->contacted_by = $request->user()?->id;
         } else {
@@ -319,6 +325,14 @@ class AdminEstimationController extends Controller
 
         if ($request->has('admin_notes')) {
             $estimation->admin_notes = $request->input('admin_notes');
+        }
+
+        if ($request->has('sp_number')) {
+            $estimation->sp_number = $request->input('sp_number');
+        }
+
+        if ($request->has('order_amount')) {
+            $estimation->order_amount = $request->input('order_amount');
         }
 
         $estimation->save();
@@ -361,7 +375,7 @@ class AdminEstimationController extends Controller
         $request->validate([
             'ids' => 'required|array|min:1',
             'ids.*' => 'integer|exists:estimation_histories,id',
-            'status' => 'required|in:inbound_cs,completed,escalated,follow_up,pending',
+            'status' => 'required|in:inbound_cs,completed,escalated,follow_up,pending,order',
         ]);
 
         $status = $request->input('status');
@@ -370,14 +384,15 @@ class AdminEstimationController extends Controller
             'completed' => 'Selesai Ditangani Halo KENCANA',
             'escalated' => 'Eskalasi ke Sales / Cabang',
             'follow_up' => 'Perlu Follow-up Tambahan',
+            'order' => 'Order',
             'pending' => 'Belum Dihubungi',
         ];
         $label = $statusLabels[$status] ?? $status;
 
         $updateData = [
             'contact_status' => $status,
-            'contacted_at' => in_array($status, ['inbound_cs', 'completed', 'escalated', 'follow_up']) ? now() : null,
-            'contacted_by' => in_array($status, ['inbound_cs', 'completed', 'escalated', 'follow_up']) ? $request->user()?->id : null,
+            'contacted_at' => in_array($status, ['inbound_cs', 'completed', 'escalated', 'follow_up', 'order']) ? now() : null,
+            'contacted_by' => in_array($status, ['inbound_cs', 'completed', 'escalated', 'follow_up', 'order']) ? $request->user()?->id : null,
         ];
 
         $count = EstimationHistory::whereIn('id', $request->input('ids'))->update($updateData);

@@ -80,7 +80,10 @@ PassengerStartupFile app.js
 # --- 3. Browser Caching (Instant Page Loads on Re-visit) ---
 <IfModule mod_expires.c>
     ExpiresActive On
-    ExpiresDefault "access plus 1 month"
+    ExpiresDefault "access plus 0 seconds"
+
+    # HTML / Dynamic Documents: Segera revalidate agar perubahan web langsung tampil
+    ExpiresByType text/html "access plus 0 seconds"
 
     # Images & Vectors: 1 Year
     ExpiresByType image/webp "access plus 1 year"
@@ -118,6 +121,13 @@ PassengerStartupFile app.js
     # Nuxt Fingerprinted JS/CSS (_nuxt/): Immutable cache
     <FilesMatch "\.(css|js|woff2|woff)$">
         Header set Cache-Control "public, max-age=31536000, immutable"
+    </FilesMatch>
+
+    # HTML / Dokumen Dinamis: no-cache agar perubahan teks selalu fresh
+    <FilesMatch "\.(html|htm)$">
+        Header set Cache-Control "no-cache, no-store, must-revalidate"
+        Header set Pragma "no-cache"
+        Header set Expires "0"
     </FilesMatch>
 
     # Images, 3D Models, and Video: Cache for 30 days

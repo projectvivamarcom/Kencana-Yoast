@@ -22,6 +22,8 @@ class EstimationHistory extends Model
         'contacted_at',
         'contacted_by',
         'admin_notes',
+        'sp_number',
+        'order_amount',
     ];
 
     protected $casts = [

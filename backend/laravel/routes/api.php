@@ -462,7 +462,11 @@ Route::prefix('v1')->group(function () {
     // ==========================================
     Route::middleware('auth:sanctum')->prefix('admin/users')->group(function () {
         Route::get('/stats', [\App\Http\Controllers\Api\AdminUserController::class, 'stats']);
+        Route::get('/permissions', [\App\Http\Controllers\Api\AdminUserController::class, 'permissions']);
         Route::get('/roles', [\App\Http\Controllers\Api\AdminUserController::class, 'roles']);
+        Route::post('/roles', [\App\Http\Controllers\Api\AdminUserController::class, 'storeRole']);
+        Route::put('/roles/{id}', [\App\Http\Controllers\Api\AdminUserController::class, 'updateRole']);
+        Route::delete('/roles/{id}', [\App\Http\Controllers\Api\AdminUserController::class, 'destroyRole']);
         Route::get('/', [\App\Http\Controllers\Api\AdminUserController::class, 'index']);
         Route::post('/', [\App\Http\Controllers\Api\AdminUserController::class, 'store']);
         Route::get('/{id}', [\App\Http\Controllers\Api\AdminUserController::class, 'show']);

@@ -51,6 +51,7 @@ const roleBadgeColor = computed(() => {
     case 'admin': return 'bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300 border-blue-200 dark:border-blue-800/60'
     case 'content_writer': return 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800/60'
     case 'hr': return 'bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300 border-amber-200 dark:border-amber-800/60'
+    case 'telemarketing': return 'bg-cyan-50 dark:bg-cyan-950/40 text-cyan-700 dark:text-cyan-300 border-cyan-200 dark:border-cyan-800/60'
     default: return 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700'
   }
 })
@@ -69,7 +70,7 @@ const roleBadgeColor = computed(() => {
           Menu Utama
         </p>
         <ul class="space-y-1">
-          <!-- 1. Dashboard (All Roles) -->
+          <!-- 1. Dashboard (All Roles with permission) -->
           <li v-if="authStore.hasPermission('dashboard.view')">
             <router-link
               to="/dashboard"
@@ -226,7 +227,7 @@ const roleBadgeColor = computed(() => {
             </ul>
           </li>
 
-          <!-- 6. Media (Admin, Super Admin) -->
+          <!-- 6. Media (Admin, Super Admin, Content Writer) -->
           <li v-if="authStore.hasPermission('media.view')">
             <router-link
               to="/media"
@@ -251,7 +252,7 @@ const roleBadgeColor = computed(() => {
       </div>
 
       <!-- Section: Operasional -->
-      <div v-if="authStore.hasPermission('careers.view') || authStore.hasRole(['super_admin', 'admin'])">
+      <div v-if="authStore.hasPermission('careers.view') || authStore.hasPermission('branches.view') || authStore.hasPermission('estimations.view') || authStore.hasPermission('subscribers.view') || authStore.hasRole(['super_admin', 'admin'])">
         <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 px-3 mb-1">
           Operasional
         </p>
@@ -279,7 +280,7 @@ const roleBadgeColor = computed(() => {
           </li>
 
           <!-- 5. Jaringan Cabang (Admin & Super Admin) -->
-          <li v-if="authStore.hasRole(['super_admin', 'admin']) || authStore.hasPermission('branches.view')">
+          <li v-if="authStore.hasPermission('branches.view') || authStore.hasRole(['super_admin', 'admin'])">
             <router-link
               to="/branches"
               @click="emit('close')"
@@ -300,8 +301,8 @@ const roleBadgeColor = computed(() => {
             </router-link>
           </li>
 
-          <!-- Estimasi & Leads (Admin & Super Admin) -->
-          <li v-if="authStore.hasRole(['super_admin', 'admin'])">
+          <!-- Estimasi & Leads (Telemarketing, Admin, Super Admin) -->
+          <li v-if="authStore.hasPermission('estimations.view') || authStore.hasRole(['super_admin', 'admin'])">
             <router-link
               to="/estimations"
               @click="emit('close')"
@@ -312,7 +313,7 @@ const roleBadgeColor = computed(() => {
             >
               <Calculator 
                 class="w-4 h-4 transition-colors" 
-                :class="route.path === '/estimations' ? 'text-[#E30613] dark:text-red-400' : 'text-slate-400 dark:text-slate-500 group-hover:text-slate-600 dark:group-hover:text-slate-300'"
+                :class="route.path === '/estimations' ? 'text-[#E30613] dark:text-red-400' : 'text-slate-400 dark:text-slate-500 group-hover:text-slate-600 dark:group-hover:text-slate-300'" 
               />
               <span>Estimasi &amp; Leads</span>
               <span
@@ -323,7 +324,7 @@ const roleBadgeColor = computed(() => {
           </li>
 
           <!-- Pelanggan Newsletter (Admin & Super Admin) -->
-          <li v-if="authStore.hasRole(['super_admin', 'admin']) || authStore.hasPermission('subscribers.view')">
+          <li v-if="authStore.hasPermission('subscribers.view') || authStore.hasRole(['super_admin', 'admin'])">
             <router-link
               to="/subscribers"
               @click="emit('close')"
@@ -347,7 +348,7 @@ const roleBadgeColor = computed(() => {
       </div>
 
       <!-- Section: Optimasi & Sistem -->
-      <div>
+      <div v-if="authStore.hasPermission('seo.analyze') || authStore.hasPermission('users.view') || authStore.hasPermission('settings.view') || authStore.hasRole(['super_admin', 'admin'])">
         <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 px-3 mb-1">
           Optimasi &amp; Sistem
         </p>
@@ -375,7 +376,7 @@ const roleBadgeColor = computed(() => {
           </li>
 
           <!-- 10. Pengguna & Role (Admin & Super Admin) -->
-          <li v-if="authStore.hasRole(['super_admin', 'admin']) || authStore.hasPermission('settings.view')">
+          <li v-if="authStore.hasPermission('users.view') || authStore.hasRole(['super_admin', 'admin'])">
             <router-link
               to="/users"
               @click="emit('close')"

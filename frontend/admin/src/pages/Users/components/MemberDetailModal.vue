@@ -45,7 +45,10 @@ function formatDate(dateStr?: string) {
 
 function getContactStatusBadge(status?: string) {
   switch (status) {
+    case 'order':
+      return 'bg-emerald-100 text-emerald-800 border-emerald-300 font-bold'
     case 'contacted':
+    case 'completed':
       return 'bg-emerald-50 text-emerald-700 border-emerald-200'
     case 'in_progress':
       return 'bg-blue-50 text-blue-700 border-blue-200'

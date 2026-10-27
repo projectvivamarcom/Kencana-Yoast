@@ -16,7 +16,8 @@ import {
   LogOut,
   Check,
   MessageSquare,
-  ShieldCheck
+  ShieldCheck,
+  ShoppingCart
 } from 'lucide-vue-next'
 import { useMemberAuth, type EstimationRecord, type CareerApplicationRecord } from '~/composables/useMemberAuth'
 import { useI18n } from '~/composables/useI18n'
@@ -168,6 +169,12 @@ const getTicketCode = (item: EstimationRecord) => {
 
 const getStatusInfo = (status?: string) => {
   switch (status) {
+    case 'order':
+      return {
+        label: t('member.status_order') || 'Order',
+        badgeClass: 'bg-emerald-100 text-emerald-800 border-emerald-300 font-bold',
+        dotClass: 'bg-emerald-600'
+      }
     case 'completed':
       return {
         label: t('member.status_completed'),
@@ -369,7 +376,10 @@ const continueWhatsAppChat = (item: EstimationRecord) => {
                     <span class="w-2 h-2 rounded-full shrink-0 animate-pulse" :class="getStatusInfo(item.contact_status).dotClass"></span>
                     <span class="font-bold text-[11px]">{{ getStatusInfo(item.contact_status).label }}</span>
                   </div>
-                  <span v-if="item.contact_status === 'completed'" class="text-[11px] font-bold text-emerald-700 flex items-center gap-1">
+                  <span v-if="item.contact_status === 'order'" class="text-[11px] font-bold text-emerald-800 flex items-center gap-1">
+                    <ShoppingCart class="w-3.5 h-3.5 text-emerald-700" /> {{ item.sp_number ? `SP: ${item.sp_number}` : (locale === 'en' ? 'Order' : 'Order') }}
+                  </span>
+                  <span v-else-if="item.contact_status === 'completed'" class="text-[11px] font-bold text-emerald-700 flex items-center gap-1">
                     <CheckCircle class="w-3.5 h-3.5 text-emerald-600" /> {{ locale === 'en' ? 'Completed' : 'Selesai' }}
                   </span>
                   <span v-else class="text-[11px] text-slate-500 font-medium">
@@ -419,7 +429,7 @@ const continueWhatsAppChat = (item: EstimationRecord) => {
 
                 <!-- Action Buttons: Tandai Selesai & Chat Halo KENCANA -->
                 <div class="pt-1 flex flex-wrap items-center gap-2.5">
-                  <template v-if="item.contact_status !== 'completed'">
+                  <template v-if="item.contact_status !== 'completed' && item.contact_status !== 'order'">
                     <button
                       type="button"
                       @click="openConfirmComplete(item.id)"

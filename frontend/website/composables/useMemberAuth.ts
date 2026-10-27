@@ -21,7 +21,9 @@ export interface EstimationRecord {
   total_cost?: number | null
   notes?: string | null
   ticket_code?: string
-  contact_status?: 'inbound_cs' | 'completed' | 'escalated' | 'follow_up' | 'pending' | string
+  contact_status?: 'inbound_cs' | 'completed' | 'escalated' | 'follow_up' | 'order' | 'pending' | string
+  sp_number?: string | null
+  order_amount?: string | number | null
   contacted_at?: string | null
   admin_notes?: string | null
   created_at: string

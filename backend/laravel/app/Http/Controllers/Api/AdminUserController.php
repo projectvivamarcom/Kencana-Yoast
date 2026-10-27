@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Models\Permission;
 use App\Models\Role;
 use App\Models\User;
 use Illuminate\Http\JsonResponse;
@@ -349,6 +350,176 @@ class AdminUserController extends Controller
         return response()->json([
             'status' => 'success',
             'message' => "Pengguna {$name} telah berhasil dihapus dari sistem."
+        ]);
+    }
+
+    /**
+     * Get all available permissions grouped by module.
+     */
+    public function permissions(): JsonResponse
+    {
+        $permissions = Permission::all(['id', 'name', 'group', 'description']);
+
+        return response()->json([
+            'status' => 'success',
+            'data' => $permissions
+        ]);
+    }
+
+    /**
+     * Store a newly created role with selected permissions.
+     */
+    public function storeRole(Request $request): JsonResponse
+    {
+        $validator = Validator::make($request->all(), [
+            'name' => ['required', 'string', 'max:50', 'unique:roles,name', 'regex:/^[a-z0-9_]+$/'],
+            'label' => ['required', 'string', 'max:100'],
+            'description' => ['nullable', 'string', 'max:255'],
+            'permission_ids' => ['array'],
+            'permission_ids.*' => ['integer', 'exists:permissions,id'],
+        ], [
+            'name.required' => 'Kode peran (identifier) wajib diisi.',
+            'name.unique' => 'Kode peran sudah digunakan.',
+            'name.regex' => 'Kode peran hanya boleh berupa huruf kecil, angka, dan underscore (_).',
+            'label.required' => 'Nama label peran wajib diisi.',
+        ]);
+
+        if ($validator->fails()) {
+            return response()->json([
+                'status' => 'error',
+                'message' => $validator->errors()->first(),
+                'errors' => $validator->errors(),
+            ], 422);
+        }
+
+        $validated = $validator->validated();
+
+        $role = Role::create([
+            'name' => strtolower(trim($validated['name'])),
+            'label' => trim($validated['label']),
+            'description' => $validated['description'] ?? null,
+        ]);
+
+        if (!empty($validated['permission_ids'])) {
+            $role->permissions()->sync($validated['permission_ids']);
+        }
+
+        $role->load(['permissions:id,name,group,description'])->loadCount('users');
+
+        return response()->json([
+            'status' => 'success',
+            'message' => "Peran '{$role->label}' berhasil dibuat.",
+            'data' => $role,
+        ], 201);
+    }
+
+    /**
+     * Update an existing role and its permissions.
+     */
+    public function updateRole(Request $request, $id): JsonResponse
+    {
+        $role = Role::find($id);
+        if (!$role) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Peran tidak ditemukan.',
+            ], 404);
+        }
+
+        // Prevent modifying system role name
+        $isCoreRole = in_array($role->name, ['super_admin', 'member']);
+
+        $rules = [
+            'label' => ['required', 'string', 'max:100'],
+            'description' => ['nullable', 'string', 'max:255'],
+            'permission_ids' => ['array'],
+            'permission_ids.*' => ['integer', 'exists:permissions,id'],
+        ];
+
+        if (!$isCoreRole && $request->has('name') && $request->input('name') !== $role->name) {
+            $rules['name'] = ['required', 'string', 'max:50', 'unique:roles,name,' . $role->id, 'regex:/^[a-z0-9_]+$/'];
+        }
+
+        $validator = Validator::make($request->all(), $rules, [
+            'label.required' => 'Nama label peran wajib diisi.',
+            'name.unique' => 'Kode peran sudah digunakan.',
+            'name.regex' => 'Kode peran hanya boleh berupa huruf kecil, angka, dan underscore (_).',
+        ]);
+
+        if ($validator->fails()) {
+            return response()->json([
+                'status' => 'error',
+                'message' => $validator->errors()->first(),
+                'errors' => $validator->errors(),
+            ], 422);
+        }
+
+        $validated = $validator->validated();
+
+        $updateData = [
+            'label' => trim($validated['label']),
+            'description' => $validated['description'] ?? null,
+        ];
+
+        if (isset($validated['name']) && !$isCoreRole) {
+            $updateData['name'] = strtolower(trim($validated['name']));
+        }
+
+        $role->update($updateData);
+
+        if ($role->name === 'super_admin') {
+            $allPermIds = Permission::pluck('id')->toArray();
+            $role->permissions()->sync($allPermIds);
+        } elseif (isset($validated['permission_ids'])) {
+            $role->permissions()->sync($validated['permission_ids']);
+        }
+
+        $role->load(['permissions:id,name,group,description'])->loadCount('users');
+
+        return response()->json([
+            'status' => 'success',
+            'message' => "Peran '{$role->label}' berhasil diperbarui.",
+            'data' => $role,
+        ]);
+    }
+
+    /**
+     * Delete a role.
+     */
+    public function destroyRole(Request $request, $id): JsonResponse
+    {
+        $role = Role::withCount('users')->find($id);
+        if (!$role) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Peran tidak ditemukan.',
+            ], 404);
+        }
+
+        // Protect fundamental system roles
+        $protectedRoles = ['super_admin', 'admin', 'member'];
+        if (in_array($role->name, $protectedRoles)) {
+            return response()->json([
+                'status' => 'error',
+                'message' => "Peran sistem bawaan '{$role->label}' tidak dapat dihapus.",
+            ], 403);
+        }
+
+        // Check if users are assigned to this role
+        if ($role->users_count > 0) {
+            return response()->json([
+                'status' => 'error',
+                'message' => "Tidak dapat menghapus peran '{$role->label}' karena masih digunakan oleh {$role->users_count} pengguna. Pindahkan pengguna ke peran lain terlebih dahulu.",
+            ], 422);
+        }
+
+        $roleLabel = $role->label;
+        $role->permissions()->detach();
+        $role->delete();
+
+        return response()->json([
+            'status' => 'success',
+            'message' => "Peran '{$roleLabel}' berhasil dihapus.",
         ]);
     }
 }

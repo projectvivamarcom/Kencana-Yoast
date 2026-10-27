@@ -83,6 +83,15 @@ class RolePermissionSeeder extends Seeder
             ['name' => 'subscribers.export', 'group' => 'subscribers', 'description' => 'Mengekspor daftar pelanggan newsletter ke CSV'],
             ['name' => 'subscribers.update', 'group' => 'subscribers', 'description' => 'Mengubah status langganan newsletter'],
             ['name' => 'subscribers.delete', 'group' => 'subscribers', 'description' => 'Menghapus data pelanggan newsletter'],
+
+            // Estimations & Leads (Kalkulator)
+            ['name' => 'estimations.view', 'group' => 'estimations', 'description' => 'Melihat daftar leads & kalkulasi estimasi'],
+            ['name' => 'estimations.manage', 'group' => 'estimations', 'description' => 'Mengelola status dan rincian leads estimasi'],
+            ['name' => 'estimations.delete', 'group' => 'estimations', 'description' => 'Menghapus data riwayat estimasi'],
+
+            // Users & Roles Management
+            ['name' => 'users.view', 'group' => 'users', 'description' => 'Melihat daftar pengguna dan hak akses peran'],
+            ['name' => 'users.manage', 'group' => 'users', 'description' => 'Membuat, mengedit, dan menghapus pengguna serta peran'],
         ];
 
         // Create or update permissions
@@ -118,6 +127,11 @@ class RolePermissionSeeder extends Seeder
         $memberRole = Role::updateOrCreate(
             ['name' => 'member'],
             ['label' => 'Member User', 'description' => 'Pengguna terdaftar Member Area Kencana']
+        );
+
+        $telemarketingRole = Role::updateOrCreate(
+            ['name' => 'telemarketing'],
+            ['label' => 'Telemarketing', 'description' => 'Hanya mengelola Leads Estimasi (Kalkulator) dan melihat Dashboard']
         );
 
         // 3. Assign Permissions to Roles
@@ -165,6 +179,17 @@ class RolePermissionSeeder extends Seeder
             ->toArray();
         $hrRole->permissions()->sync($hrPermissions);
 
+        // Telemarketing gets dashboard and estimations.*
+        $telemarketingPermissions = collect($createdPermissions)
+            ->filter(fn($perm, $name) => in_array($name, [
+                'dashboard.view',
+                'estimations.view',
+                'estimations.manage',
+            ]))
+            ->pluck('id')
+            ->toArray();
+        $telemarketingRole->permissions()->sync($telemarketingPermissions);
+
         // 4. Assign Production Roles to Official Users
         $adminKmb = User::where('email', 'vivakencana.marcom@gmail.com')->first();
         if ($adminKmb) {
@@ -175,5 +200,39 @@ class RolePermissionSeeder extends Seeder
         if ($adminHrga) {
             $adminHrga->roles()->syncWithoutDetaching([$hrRole->id]);
         }
+
+        // 5. Ensure Default Admin User exists
+        $adminUser = User::where('email', 'admin@example.com')->first();
+        if (!$adminUser) {
+            $adminUser = User::create([
+                'name' => 'Admin Kencana',
+                'username' => 'admin',
+                'email' => 'admin@example.com',
+                'password' => Hash::make('password123'),
+                'email_verified_at' => now(),
+            ]);
+        } else {
+            if (empty($adminUser->username)) {
+                $adminUser->update(['username' => 'admin']);
+            }
+        }
+        $adminUser->roles()->syncWithoutDetaching([$adminRole->id]);
+
+        // 6. Ensure Content Writer User exists
+        $writerUser = User::where('email', 'writer@example.com')->first();
+        if (!$writerUser) {
+            $writerUser = User::create([
+                'name' => 'Content Writer Kencana',
+                'username' => 'writer',
+                'email' => 'writer@example.com',
+                'password' => Hash::make('password123'),
+                'email_verified_at' => now(),
+            ]);
+        } else {
+            if (empty($writerUser->username)) {
+                $writerUser->update(['username' => 'writer']);
+            }
+        }
+        $writerUser->roles()->syncWithoutDetaching([$contentWriterRole->id]);
     }
 }

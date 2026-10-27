@@ -30,7 +30,10 @@ import {
   Check,
   Send,
   PhoneForwarded,
-  ArrowRightCircle
+  ArrowRightCircle,
+  ShoppingCart,
+  Edit3,
+  Hash
 } from 'lucide-vue-next'
 import { laravelClient } from '../../services/http/laravelClient'
 import PageHeader from '../../components/common/PageHeader.vue'
@@ -56,7 +59,9 @@ interface EstimationLead {
   results: Record<string, any>
   total_cost?: number
   notes?: string
-  contact_status?: 'inbound_cs' | 'completed' | 'escalated' | 'follow_up' | 'pending' | 'contacted'
+  contact_status?: 'inbound_cs' | 'completed' | 'escalated' | 'follow_up' | 'order' | 'pending' | 'contacted'
+  sp_number?: string | null
+  order_amount?: string | number | null
   contacted_at?: string | null
   contacted_by?: number | null
   contacted_by_user?: { id: number; name: string; username?: string } | null
@@ -77,6 +82,7 @@ interface StatsSummary {
   completed?: number
   escalated?: number
   follow_up?: number
+  order?: number
   pending?: number
   contacted?: number
   sources?: Record<string, number>
@@ -95,6 +101,7 @@ const stats = ref<StatsSummary>({
   completed: 0,
   escalated: 0,
   follow_up: 0,
+  order: 0,
   pending: 0,
   sources: {}
 })
@@ -186,6 +193,13 @@ const statusConfig: Record<string, { label: string; shortLabel: string; badgeCla
     badgeClass: 'bg-purple-50 text-purple-700 border-purple-300 hover:bg-purple-100',
     icon: ArrowRightCircle,
     hint: 'User belum merespon chat Halo KENCANA setelah 1-2 hari. Admin dapat menghubungi untuk konfirmasi layanan.'
+  },
+  order: {
+    label: 'Order',
+    shortLabel: 'Order',
+    badgeClass: 'bg-emerald-100 text-emerald-900 border-emerald-400 hover:bg-emerald-200 font-bold',
+    icon: ShoppingCart,
+    hint: 'Pesanan telah diproses dengan Nomor SP dan Angka.'
   },
   pending: {
     label: 'Belum Dihubungi',
@@ -383,6 +397,108 @@ const handleBulkStatus = async (status: 'inbound_cs' | 'completed' | 'escalated'
   }
 }
 
+// Order Modal state
+const isOrderModalOpen = ref(false)
+const orderModalItem = ref<EstimationLead | null>(null)
+const orderForm = ref({
+  sp_number: '',
+  order_amount: ''
+})
+const isSubmittingOrder = ref(false)
+
+const formatPriceInput = (val: any) => {
+  if (val === undefined || val === null || val === '') return ''
+  const clean = String(val).replace(/[^0-9]/g, '')
+  if (!clean) return ''
+  return new Intl.NumberFormat('id-ID').format(Number(clean))
+}
+
+const onOrderAmountInput = (e: Event) => {
+  const target = e.target as HTMLInputElement
+  const raw = target.value.replace(/[^0-9]/g, '')
+  if (!raw) {
+    orderForm.value.order_amount = ''
+    return
+  }
+  orderForm.value.order_amount = new Intl.NumberFormat('id-ID').format(Number(raw))
+}
+
+const openOrderModal = (item: EstimationLead) => {
+  orderModalItem.value = item
+  const rawAmount = item.order_amount || ''
+  orderForm.value = {
+    sp_number: item.sp_number || '',
+    order_amount: formatPriceInput(rawAmount)
+  }
+  isOrderModalOpen.value = true
+}
+
+const closeOrderModal = () => {
+  isOrderModalOpen.value = false
+  orderModalItem.value = null
+  orderForm.value = { sp_number: '', order_amount: '' }
+}
+
+const handleStatusChange = async (item: EstimationLead, event: Event) => {
+  const selectEl = event.target as HTMLSelectElement
+  const newStatus = selectEl.value
+
+  if (newStatus === 'order') {
+    selectEl.value = item.contact_status || 'inbound_cs'
+    openOrderModal(item)
+    return
+  }
+
+  await setItemStatus(item, newStatus)
+}
+
+const submitOrder = async () => {
+  if (!orderModalItem.value) return
+  if (!orderForm.value.sp_number.trim()) {
+    alert('Nomor SP wajib diisi!')
+    return
+  }
+  if (!orderForm.value.order_amount.trim()) {
+    alert('Angka wajib diisi!')
+    return
+  }
+
+  isSubmittingOrder.value = true
+  try {
+    const res = await laravelClient.patch(`/admin/estimations/${orderModalItem.value.id}/contact-status`, {
+      status: 'order',
+      sp_number: orderForm.value.sp_number.trim(),
+      order_amount: orderForm.value.order_amount.trim()
+    })
+
+    if (res.data.status === 'success') {
+      const updatedData = res.data.data
+      orderModalItem.value.contact_status = updatedData.contact_status
+      orderModalItem.value.sp_number = updatedData.sp_number
+      orderModalItem.value.order_amount = updatedData.order_amount
+      orderModalItem.value.contacted_at = updatedData.contacted_at
+      orderModalItem.value.contacted_by_user = updatedData.contacted_by_user
+
+      if (selectedEstimation.value && selectedEstimation.value.id === orderModalItem.value.id) {
+        selectedEstimation.value.contact_status = updatedData.contact_status
+        selectedEstimation.value.sp_number = updatedData.sp_number
+        selectedEstimation.value.order_amount = updatedData.order_amount
+        selectedEstimation.value.contacted_at = updatedData.contacted_at
+        selectedEstimation.value.contacted_by_user = updatedData.contacted_by_user
+      }
+
+      noticeMessage.value = `Status berhasil diubah menjadi Order dengan No. SP: ${updatedData.sp_number}`
+      closeOrderModal()
+      fetchEstimations(currentPage.value)
+    }
+  } catch (error: any) {
+    console.error('Failed to submit order:', error)
+    alert(error.response?.data?.message || 'Gagal menyimpan data order.')
+  } finally {
+    isSubmittingOrder.value = false
+  }
+}
+
 // Change status directly on item
 const setItemStatus = async (item: EstimationLead, newStatus: string) => {
   try {
@@ -505,7 +621,7 @@ onMounted(() => {
     />
 
     <!-- Summary Statistics Grid (Coordinated between Halo KENCANA & Admin) -->
-    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
       <!-- Total Penawaran -->
       <div 
         @click="resetFilters"
@@ -597,6 +713,24 @@ onMounted(() => {
         <div>
           <div class="text-[10px] font-bold text-purple-700 uppercase tracking-wider">Perlu Follow-up</div>
           <div class="text-xl font-black font-mono text-purple-800">{{ stats.follow_up || 0 }}</div>
+        </div>
+      </div>
+
+      <!-- Order -->
+      <div 
+        @click="selectedContactStatus = 'order'; fetchEstimations(1)"
+        class="p-3.5 rounded-lg border shadow-xs flex items-center space-x-3 cursor-pointer transition-all"
+        :class="selectedContactStatus === 'order' 
+          ? 'bg-emerald-100 border-emerald-500 ring-2 ring-emerald-300' 
+          : 'bg-emerald-50/70 hover:bg-emerald-50 border-emerald-200'"
+        title="Pesanan telah diproses dengan Nomor SP dan Angka"
+      >
+        <div class="w-10 h-10 rounded-lg bg-emerald-600 text-white flex items-center justify-center shrink-0 shadow-xs">
+          <ShoppingCart class="w-5 h-5" />
+        </div>
+        <div>
+          <div class="text-[10px] font-bold text-emerald-800 uppercase tracking-wider">Order</div>
+          <div class="text-xl font-black font-mono text-emerald-900">{{ stats.order || 0 }}</div>
         </div>
       </div>
     </div>
@@ -774,6 +908,7 @@ onMounted(() => {
               <option value="escalated">⚠️ Eskalasi ke Sales ({{ stats.escalated || 0 }})</option>
               <option value="completed">✓ Selesai Ditangani Halo KENCANA ({{ (stats.completed || 0) + (stats.contacted || 0) }})</option>
               <option value="follow_up">🔄 Perlu Follow-up ({{ stats.follow_up || 0 }})</option>
+              <option value="order">🛒 Order ({{ stats.order || 0 }})</option>
             </select>
           </div>
 
@@ -1065,7 +1200,7 @@ onMounted(() => {
                   <!-- Status Selector Dropdown -->
                   <select
                     :value="item.contact_status || 'inbound_cs'"
-                    @change="(e) => setItemStatus(item, (e.target as HTMLSelectElement).value)"
+                    @change="(e) => handleStatusChange(item, e)"
                     class="text-[11px] font-bold rounded-lg px-2 py-1 border transition-colors cursor-pointer outline-none w-full max-w-[190px]"
                     :class="getStatusMeta(item.contact_status).badgeClass"
                     :title="getStatusMeta(item.contact_status).hint"
@@ -1074,7 +1209,22 @@ onMounted(() => {
                     <option value="completed">✓ Selesai Ditangani Halo KENCANA</option>
                     <option value="escalated">⚠️ Eskalasi ke Sales</option>
                     <option value="follow_up">🔄 Perlu Follow-up</option>
+                    <option value="order">🛒 Order</option>
                   </select>
+
+                  <div v-if="item.contact_status === 'order' && (item.sp_number || item.order_amount)" class="flex items-center gap-1.5 text-[10px]">
+                    <span class="font-bold text-emerald-800 bg-emerald-100 px-1.5 py-0.5 rounded border border-emerald-300">
+                      SP: {{ item.sp_number || '-' }}
+                    </span>
+                    <button
+                      type="button"
+                      @click="openOrderModal(item)"
+                      class="text-blue-600 hover:underline font-medium cursor-pointer"
+                      title="Ubah data Nomor SP & Angka"
+                    >
+                      Edit
+                    </button>
+                  </div>
 
                   <div v-if="item.contacted_at" class="text-[10px] text-gray-400">
                     <span>Diupdate: {{ formatDate(item.contacted_at) }}</span>
@@ -1263,13 +1413,14 @@ onMounted(() => {
               <label class="block text-[10px] font-bold text-gray-500 uppercase mb-1">Ubah Status:</label>
               <select
                 :value="selectedEstimation.contact_status || 'inbound_cs'"
-                @change="(e) => setItemStatus(selectedEstimation!, (e.target as HTMLSelectElement).value)"
+                @change="(e) => handleStatusChange(selectedEstimation!, e)"
                 class="bg-white border border-gray-300 text-gray-800 text-xs rounded-lg px-2.5 py-1.5 font-bold shadow-xs cursor-pointer outline-none"
               >
                 <option value="inbound_cs">📱 Dialihkan ke Halo KENCANA</option>
                 <option value="completed">✓ Selesai Ditangani Halo KENCANA</option>
                 <option value="escalated">⚠️ Eskalasi ke Sales</option>
                 <option value="follow_up">🔄 Perlu Follow-up</option>
+                <option value="order">🛒 Order</option>
               </select>
             </div>
           </div>
@@ -1346,6 +1497,77 @@ onMounted(() => {
             <span>Estimasi Biaya Material:</span>
             <span class="font-mono text-base">{{ formatCurrency(selectedEstimation.total_cost) }}</span>
           </div>
+
+          <!-- HASIL AKHIR (DATA ORDER / SP) -->
+          <div class="space-y-2 pt-2 border-t border-gray-100">
+            <div class="flex items-center justify-between">
+              <h4 class="font-bold text-gray-800 uppercase text-[11px] tracking-wider flex items-center gap-1.5">
+                <ShoppingCart class="w-4 h-4 text-emerald-600" />
+                <span>Hasil Akhir (Data Order)</span>
+              </h4>
+              <button
+                v-if="selectedEstimation.sp_number || selectedEstimation.order_amount || selectedEstimation.contact_status === 'order'"
+                type="button"
+                @click="openOrderModal(selectedEstimation)"
+                class="text-[11px] text-blue-600 hover:text-blue-800 font-semibold flex items-center gap-1 hover:underline cursor-pointer"
+              >
+                <Edit3 class="w-3.5 h-3.5" />
+                <span>Edit Nomor SP &amp; Angka</span>
+              </button>
+            </div>
+
+            <!-- Jika data SP sudah ada atau status Order -->
+            <div 
+              v-if="selectedEstimation.sp_number || selectedEstimation.order_amount || selectedEstimation.contact_status === 'order'"
+              class="bg-emerald-50/70 border-2 border-emerald-300 rounded-xl p-4 shadow-xs space-y-3"
+            >
+              <div class="flex items-center justify-between">
+                <span class="text-[11px] font-bold text-emerald-900 flex items-center gap-1.5">
+                  <span class="w-2 h-2 rounded-full bg-emerald-600 animate-pulse"></span>
+                  Status: Order Telah Diproses
+                </span>
+                <span class="px-2 py-0.5 rounded text-[10px] font-extrabold bg-emerald-600 text-white tracking-wider">
+                  ORDER TERKONFIRMASI
+                </span>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <!-- Nomor SP -->
+                <div class="bg-white p-3 rounded-lg border border-emerald-200 shadow-2xs">
+                  <span class="text-[10px] font-bold text-emerald-700 uppercase tracking-wider block">Nomor SP</span>
+                  <div class="text-base font-extrabold font-mono text-gray-900 mt-0.5 flex items-center gap-1.5">
+                    <FileText class="w-4 h-4 text-emerald-600 shrink-0" />
+                    <span>{{ selectedEstimation.sp_number || '-' }}</span>
+                  </div>
+                </div>
+
+                <!-- Angka -->
+                <div class="bg-white p-3 rounded-lg border border-emerald-200 shadow-2xs">
+                  <span class="text-[10px] font-bold text-emerald-700 uppercase tracking-wider block">Angka</span>
+                  <div class="text-base font-extrabold font-mono text-emerald-700 mt-0.5 flex items-center gap-1.5">
+                    <span class="text-xs font-bold text-emerald-600">Rp</span>
+                    <span>{{ formatPriceInput(selectedEstimation.order_amount) || '-' }}</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Jika belum ada data SP -->
+            <div 
+              v-else
+              class="bg-gray-50 border border-dashed border-gray-300 rounded-xl p-3.5 flex items-center justify-between text-xs"
+            >
+              <span class="text-gray-500 text-[11px]">Belum ada Nomor SP dan Angka untuk penawaran ini.</span>
+              <button
+                type="button"
+                @click="openOrderModal(selectedEstimation)"
+                class="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg font-bold text-xs flex items-center gap-1.5 shadow-xs transition-colors cursor-pointer"
+              >
+                <ShoppingCart class="w-3.5 h-3.5" />
+                <span>+ Masukkan Order (Nomor SP &amp; Angka)</span>
+              </button>
+            </div>
+          </div>
         </div>
 
         <!-- Modal Footer -->
@@ -1419,6 +1641,122 @@ onMounted(() => {
             <span>Ya, Hapus Terpilih</span>
           </button>
         </div>
+      </div>
+    </div>
+
+    <!-- ============================================================== -->
+    <!-- POP-UP MODAL INPUT ORDER (NOMOR SP & ANGKA) -->
+    <!-- ============================================================== -->
+    <div 
+      v-if="isOrderModalOpen && orderModalItem" 
+      class="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto"
+      @click.self="closeOrderModal"
+    >
+      <div class="bg-white rounded-2xl shadow-2xl border border-gray-200 w-full max-w-md overflow-hidden transform transition-all">
+        <!-- Header -->
+        <div class="px-5 py-4 bg-gradient-to-r from-emerald-600 to-teal-600 text-white flex items-center justify-between">
+          <div class="flex items-center space-x-2.5">
+            <div class="w-9 h-9 rounded-xl bg-white/20 flex items-center justify-center shrink-0">
+              <ShoppingCart class="w-5 h-5 text-white" />
+            </div>
+            <div>
+              <h3 class="font-bold text-base leading-tight">Form Order Penawaran</h3>
+              <p class="text-xs text-emerald-100 font-mono">
+                Tiket: #{{ orderModalItem.ticket_code || `EST-${String(orderModalItem.id).padStart(5, '0')}` }}
+              </p>
+            </div>
+          </div>
+          <button 
+            type="button" 
+            @click="closeOrderModal"
+            class="text-white/80 hover:text-white p-1 rounded-lg hover:bg-white/10 cursor-pointer"
+          >
+            <X class="w-5 h-5" />
+          </button>
+        </div>
+
+        <!-- Body / Form -->
+        <form @submit.prevent="submitOrder" class="p-5 space-y-4 text-xs">
+          <!-- Info Ringkas Pemohon -->
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 flex items-center justify-between text-gray-700">
+            <div>
+              <div class="text-[10px] text-gray-400 uppercase font-semibold">Pemohon:</div>
+              <div class="font-bold text-gray-900 text-xs">
+                {{ orderModalItem.inputs?.client_name || orderModalItem.user?.name || 'Member' }}
+              </div>
+            </div>
+            <div class="text-right">
+              <div class="text-[10px] text-gray-400 uppercase font-semibold">Kategori:</div>
+              <div class="font-bold text-gray-900 text-xs">
+                {{ typeBadges[orderModalItem.calculation_type]?.label || orderModalItem.calculation_type }}
+              </div>
+            </div>
+          </div>
+
+          <!-- Input 1: Nomor SP -->
+          <div class="space-y-1.5">
+            <label class="block font-bold text-gray-800 text-xs">
+              Nomor SP <span class="text-rose-500">*</span>
+            </label>
+            <div class="relative">
+              <FileText class="w-4 h-4 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2" />
+              <input
+                v-model="orderForm.sp_number"
+                type="text"
+                required
+                placeholder="Masukkan Nomor SP"
+                class="w-full pl-9 pr-3 py-2 border border-gray-300 rounded-lg text-xs font-mono font-bold text-gray-900 focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition-all shadow-2xs"
+              />
+            </div>
+            <p class="text-[10px] text-gray-400">Nomor Surat Pesanan (SP) untuk pesanan ini.</p>
+          </div>
+
+          <!-- Input 2: Angka -->
+          <div class="space-y-1.5">
+            <label class="block font-bold text-gray-800 text-xs">
+              Angka <span class="text-rose-500">*</span>
+            </label>
+            <div class="relative">
+              <span class="text-xs font-bold text-gray-400 absolute left-3 top-1/2 -translate-y-1/2 select-none">Rp</span>
+              <input
+                :value="orderForm.order_amount"
+                @input="onOrderAmountInput"
+                type="text"
+                inputmode="numeric"
+                required
+                placeholder="0"
+                class="w-full pl-9 pr-3 py-2 border border-gray-300 rounded-lg text-xs font-mono font-bold text-gray-900 focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition-all shadow-2xs"
+              />
+            </div>
+            <p class="text-[10px] text-gray-400">Nominal harga order (disesuaikan dengan pemisah titik ribuan).</p>
+          </div>
+
+          <div class="bg-amber-50 border border-amber-200 rounded-xl p-3 text-[11px] text-amber-800 flex items-start gap-2">
+            <Info class="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
+            <span>Setelah klik <strong>Submit</strong>, status akan otomatis berubah menjadi <strong>Order</strong> dan data Nomor SP serta Angka akan tersimpan di preview admin dan akun user.</span>
+          </div>
+
+          <!-- Footer Buttons -->
+          <div class="flex items-center justify-end space-x-2 pt-2 border-t border-gray-100">
+            <button
+              type="button"
+              @click="closeOrderModal"
+              :disabled="isSubmittingOrder"
+              class="wp-btn-secondary px-4 py-2 cursor-pointer text-xs"
+            >
+              Batal
+            </button>
+            <button
+              type="submit"
+              :disabled="isSubmittingOrder"
+              class="px-5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-lg text-xs cursor-pointer flex items-center gap-1.5 shadow-sm transition-all disabled:opacity-50"
+            >
+              <span v-if="isSubmittingOrder" class="inline-block w-3.5 h-3.5 border-2 border-white border-t-transparent rounded-full animate-spin"></span>
+              <Check class="w-4 h-4" v-else />
+              <span>{{ isSubmittingOrder ? 'Menyimpan...' : 'Submit & Ubah Status Order' }}</span>
+            </button>
+          </div>
+        </form>
       </div>
     </div>
   </div>

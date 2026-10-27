@@ -1,4 +1,4 @@
-export type RoleName = 'super_admin' | 'admin' | 'content_writer' | 'hr'
+export type RoleName = 'super_admin' | 'admin' | 'content_writer' | 'hr' | 'telemarketing' | string
 
 export interface User {
   id: number

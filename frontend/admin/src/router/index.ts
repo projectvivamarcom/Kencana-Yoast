@@ -103,7 +103,7 @@ const routes = [
     path: '/estimations',
     name: 'Estimations',
     component: Estimations,
-    meta: { requiresAuth: true, title: 'Estimasi & Penawaran ‹ Kencana Admin' }
+    meta: { requiresAuth: true, permission: 'estimations.view', title: 'Estimasi & Penawaran ‹ Kencana Admin' }
   },
   {
     path: '/subscribers',
@@ -141,7 +141,7 @@ const routes = [
     path: '/users',
     name: 'Users',
     component: Users,
-    meta: { requiresAuth: true, title: 'Manajemen Pengguna & Role ‹ Kencana Admin' }
+    meta: { requiresAuth: true, permission: 'users.view', title: 'Manajemen Pengguna & Role ‹ Kencana Admin' }
   },
   {
     path: '/settings',

@@ -555,6 +555,7 @@
     "calc_now_btn": "Calculate Roof Now",
     "empty_applications": "No job application history yet.",
     "view_vacancies_btn": "View Job Vacancies",
+    "status_order": "Order",
     "status_completed": "Consultation Completed",
     "status_handled": "Handled by Sales/Branch",
     "status_followup": "Website Admin Follow-up",

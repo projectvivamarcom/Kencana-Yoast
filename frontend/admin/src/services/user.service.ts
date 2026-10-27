@@ -120,8 +120,46 @@ export const userService = {
   async deleteUser(id: number): Promise<{ status: string; message: string }> {
     const res = await laravelClient.delete<{ status: string; message: string }>(`/admin/users/${id}`)
     return res.data
+  },
+
+  async getPermissions(): Promise<RolePermission[]> {
+    const res = await laravelClient.get<{ status: string; data: RolePermission[] }>('/admin/users/permissions')
+    return res.data.data
+  },
+
+  async createRole(payload: {
+    name: string
+    label: string
+    description?: string
+    permission_ids: number[]
+  }): Promise<{ status: string; message: string; data: RoleItem }> {
+    const res = await laravelClient.post<{ status: string; message: string; data: RoleItem }>(
+      '/admin/users/roles',
+      payload
+    )
+    return res.data
+  },
+
+  async updateRole(
+    id: number,
+    payload: {
+      name?: string
+      label: string
+      description?: string
+      permission_ids: number[]
+    }
+  ): Promise<{ status: string; message: string; data: RoleItem }> {
+    const res = await laravelClient.put<{ status: string; message: string; data: RoleItem }>(
+      `/admin/users/roles/${id}`,
+      payload
+    )
+    return res.data
+  },
+
+  async deleteRole(id: number): Promise<{ status: string; message: string }> {
+    const res = await laravelClient.delete<{ status: string; message: string }>(`/admin/users/roles/${id}`)
+    return res.data
   }
 }
 
 export default userService
-
