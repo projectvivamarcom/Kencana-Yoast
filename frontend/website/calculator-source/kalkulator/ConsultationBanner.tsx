@@ -159,7 +159,7 @@ ${detailsText}
 
 Mohon informasi harga resmi dan bantuan lebih lanjut. Terima kasih!`.trim();
 
-    const waUrl = `https://wa.me/6281131158000?text=${encodeURIComponent(message)}`;
+    const waUrl = `https://wa.me/6281130189000?text=${encodeURIComponent(message)}`;
     window.open(waUrl, '_blank');
   };
 

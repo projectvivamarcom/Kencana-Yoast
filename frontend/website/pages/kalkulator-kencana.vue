@@ -608,7 +608,7 @@ Mohon bantuannya untuk meninjau hasil estimasi tersebut sebelum saya melanjutkan
 
 Terima kasih.`
 
-  const waUrl = `https://wa.me/6281131158000?text=${encodeURIComponent(message)}`
+  const waUrl = `https://wa.me/6281130189000?text=${encodeURIComponent(message)}`
   if (typeof window !== 'undefined') {
     window.open(waUrl, '_blank')
   }
@@ -630,12 +630,12 @@ Terima kasih.`
             <span>{{ locale === 'en' ? 'This calculator provides on-site real material requirement estimates. For certified truss structural analysis, consult for free with the Kencana MaxiCAD engineering team.' : 'Kalkulator ini memberikan estimasi jumlah kebutuhan material riil di lapangan. Untuk analisis struktur kuda-kuda bersertifikat, konsultasikan gratis ke tim MaxiCAD Kencana.' }}</span>
           </div>
           <a
-            href="https://wa.me/6281131158000?text=Halo%20Kencana,%20saya%20ingin%20konsultasi%20perhitungan%20kalkulator%20baja%20ringan"
+            href="https://wa.me/6281130189000?text=Halo%20Kencana,%20saya%20ingin%20konsultasi%20perhitungan%20kalkulator%20baja%20ringan"
             target="_blank"
             class="font-bold text-kencana-red hover:underline shrink-0 flex items-center space-x-1"
           >
             <MessageCircle class="w-4 h-4" />
-            <span>Halo KENCANA: 0811-3115-8000</span>
+            <span>Halo KENCANA: 0811-3018-9000</span>
           </a>
         </div>
 

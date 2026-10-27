@@ -237,7 +237,7 @@ const handleMarkCompleted = async () => {
 
 const continueWhatsAppChat = (item: EstimationRecord) => {
   const ticket = getTicketCode(item)
-  const phone = '6281131158000'
+  const phone = '6281130189000'
   const text = encodeURIComponent(
     locale.value === 'en'
       ? `Hello Halo KENCANA, I would like to continue consulting regarding material estimation [Ticket No.: #${ticket}]:\nTitle: ${item.title}\nIs there any info on stock availability? Thank you.`

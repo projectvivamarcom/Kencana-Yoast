@@ -82,8 +82,18 @@ const aiStatus = ref<{
 // Messages List
 const messages = ref<ChatMessage[]>([])
 
-// Default Suggestion Chips per language
+// Status apakah sudah ada riwayat interaksi/chat aktual dari pengguna
+const hasChatHistory = computed(() => {
+  return messages.value.some(m => m.role === 'user')
+})
+
+// Default Suggestion Chips per language & chat history state
 const defaultChips = computed(() => {
+  if (!hasChatHistory.value) {
+    return isEn.value
+      ? ['How much does it cost? 💰', 'View product catalog 📖', 'Roof recommendation 🏠', 'Calculate roof needs 🧮']
+      : ['Berapa harganya? 💰', 'Tampilkan katalog 📖', 'Rekomendasi atap adem 🏠', 'Hitung kebutuhan atap 🧮']
+  }
   return isEn.value
     ? ['Contact Telemarketing WA 💬', 'How much does it cost? 💰', 'View product catalog 📖', 'Roof recommendation 🏠']
     : ['Hubungi Telemarketing WA 💬', 'Berapa harganya? 💰', 'Tampilkan katalog 📖', 'Rekomendasi atap adem 🏠']
@@ -91,11 +101,22 @@ const defaultChips = computed(() => {
 
 // Quick Suggestion Chips (Dynamic based on context & language)
 const suggestionChips = ref<string[]>([
-  'Hubungi Telemarketing WA 💬',
   'Berapa harganya? 💰',
   'Tampilkan katalog 📖',
-  'Rekomendasi atap adem 🏠'
+  'Rekomendasi atap adem 🏠',
+  'Hitung kebutuhan atap 🧮'
 ])
+
+// Filter suggestion chips agar opsi Telemarketing/WhatsApp tidak muncul jika belum ada riwayat chat
+const displayedSuggestionChips = computed(() => {
+  if (!hasChatHistory.value) {
+    return suggestionChips.value.filter(chip => {
+      const lower = chip.toLowerCase()
+      return !lower.includes('telemarketing') && !lower.includes('whatsapp') && !/\bwa\b/i.test(lower)
+    })
+  }
+  return suggestionChips.value
+})
 
 // Popular Questions (Tampilan ringkas di Welcome Screen)
 const popularQuestions = computed(() => {
@@ -416,6 +437,13 @@ watch(
 
 watch([viewMode, isOpen, isExpanded, isMinimized], () => {
   saveChatState()
+})
+
+// Watch perubahan status riwayat chat (misal saat reset chat ke nol)
+watch(hasChatHistory, (hasHistory) => {
+  if (!hasHistory) {
+    suggestionChips.value = defaultChips.value
+  }
 })
 
 // Periksa status server AI saat mounted & muat chat tersimpan
@@ -1723,39 +1751,49 @@ const copyToClipboard = async (msg: ChatMessage) => {
       </div>
 
       <!-- TELEMARKETING WHATSAPP BANNER / BUTTON (Direct ke Telemarketing + Riwayat Chat) -->
-      <div
-        v-if="viewMode === 'chat'"
-        class="px-3.5 py-2 bg-gradient-to-r from-emerald-50 via-teal-50/70 to-emerald-50 border-t border-emerald-200/80 flex items-center justify-between gap-2 shrink-0 select-none shadow-xs"
+      <!-- Hanya tampil jika pengguna sudah memiliki riwayat percakapan aktual -->
+      <Transition
+        enter-active-class="transition-all duration-300 ease-out"
+        leave-active-class="transition-all duration-200 ease-in"
+        enter-from-class="opacity-0 -translate-y-2 max-h-0 overflow-hidden"
+        enter-to-class="opacity-100 translate-y-0 max-h-24"
+        leave-from-class="opacity-100 translate-y-0 max-h-24"
+        leave-to-class="opacity-0 -translate-y-2 max-h-0 overflow-hidden"
       >
-        <div class="flex items-center gap-2 min-w-0">
-          <div class="w-6 h-6 rounded-full bg-emerald-600 text-white flex items-center justify-center shrink-0 shadow-xs">
-            <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
-              <path d="M12.031 2c-5.514 0-9.999 4.486-9.999 10 0 1.763.459 3.481 1.332 4.996l-1.364 4.986 5.105-1.338c1.458.796 3.102 1.215 4.767 1.215 5.515 0 10-4.486 10-10s-4.485-10-9.999-10zm5.828 14.218c-.244.688-1.428 1.314-1.975 1.371-.502.052-1.156.082-3.351-.828-2.802-1.162-4.593-4.01-4.735-4.198-.139-.188-1.137-1.514-1.137-2.888 0-1.374.72-2.05.975-2.332.254-.282.553-.353.738-.353.184 0 .367.002.528.01.171.008.401-.065.627.478.236.567.804 1.961.875 2.104.07.142.117.309.023.497-.094.187-.141.304-.283.472-.141.169-.297.377-.424.506-.142.143-.29.298-.125.58.165.283.735 1.214 1.577 1.965 1.084.966 1.998 1.266 2.28 1.408.283.141.448.118.614-.071.165-.188.707-.824.895-1.106.188-.283.376-.235.635-.141.259.094 1.646.776 1.928.918.283.141.471.212.542.33.07.118.07.683-.174 1.371z"/>
-            </svg>
-          </div>
-          <div class="flex flex-col min-w-0">
-            <span class="text-[11px] font-bold text-emerald-950 truncate leading-tight">
-              {{ isEn ? 'Want official pricing? Chat Telemarketing' : 'Mau info harga resmi? Hubungi Telemarketing' }}
-            </span>
-            <span class="text-[10px] text-emerald-700/90 truncate leading-tight">
-              {{ isEn ? 'Riwayat chat otomatis terlampir di WhatsApp' : 'Riwayat chat otomatis terlampir di WhatsApp' }}
-            </span>
-          </div>
-        </div>
-        <button
-          type="button"
-          @click="redirectToWhatsApp"
-          class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl font-bold text-[11px] text-white bg-emerald-600 hover:bg-emerald-700 active:scale-95 transition-all shadow-xs shrink-0 cursor-pointer"
+        <div
+          v-if="viewMode === 'chat' && hasChatHistory"
+          class="px-3.5 py-2 bg-gradient-to-r from-emerald-50 via-teal-50/70 to-emerald-50 border-t border-emerald-200/80 flex items-center justify-between gap-2 shrink-0 select-none shadow-xs"
         >
-          <span>Chat WA</span>
-          <ChevronRight class="w-3.5 h-3.5" />
-        </button>
-      </div>
+          <div class="flex items-center gap-2 min-w-0">
+            <div class="w-6 h-6 rounded-full bg-emerald-600 text-white flex items-center justify-center shrink-0 shadow-xs">
+              <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
+                <path d="M12.031 2c-5.514 0-9.999 4.486-9.999 10 0 1.763.459 3.481 1.332 4.996l-1.364 4.986 5.105-1.338c1.458.796 3.102 1.215 4.767 1.215 5.515 0 10-4.486 10-10s-4.485-10-9.999-10zm5.828 14.218c-.244.688-1.428 1.314-1.975 1.371-.502.052-1.156.082-3.351-.828-2.802-1.162-4.593-4.01-4.735-4.198-.139-.188-1.137-1.514-1.137-2.888 0-1.374.72-2.05.975-2.332.254-.282.553-.353.738-.353.184 0 .367.002.528.01.171.008.401-.065.627.478.236.567.804 1.961.875 2.104.07.142.117.309.023.497-.094.187-.141.304-.283.472-.141.169-.297.377-.424.506-.142.143-.29.298-.125.58.165.283.735 1.214 1.577 1.965 1.084.966 1.998 1.266 2.28 1.408.283.141.448.118.614-.071.165-.188.707-.824.895-1.106.188-.283.376-.235.635-.141.259.094 1.646.776 1.928.918.283.141.471.212.542.33.07.118.07.683-.174 1.371z"/>
+              </svg>
+            </div>
+            <div class="flex flex-col min-w-0">
+              <span class="text-[11px] font-bold text-emerald-950 truncate leading-tight">
+                {{ isEn ? 'Want official pricing? Chat Telemarketing' : 'Mau info harga resmi? Hubungi Telemarketing' }}
+              </span>
+              <span class="text-[10px] text-emerald-700/90 truncate leading-tight">
+                {{ isEn ? 'Chat history automatically attached in WhatsApp' : 'Riwayat chat otomatis terlampir di WhatsApp' }}
+              </span>
+            </div>
+          </div>
+          <button
+            type="button"
+            @click="redirectToWhatsApp"
+            class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl font-bold text-[11px] text-white bg-emerald-600 hover:bg-emerald-700 active:scale-95 transition-all shadow-xs shrink-0 cursor-pointer"
+          >
+            <span>Chat WA</span>
+            <ChevronRight class="w-3.5 h-3.5" />
+          </button>
+        </div>
+      </Transition>
 
       <!-- SUGGESTION CHIPS (Di Atas Input Bar) -->
-      <div v-if="viewMode === 'chat' && suggestionChips.length > 0" class="px-4 py-2 bg-white border-t border-slate-100 flex items-center gap-2 overflow-x-auto no-scrollbar shrink-0">
+      <div v-if="viewMode === 'chat' && displayedSuggestionChips.length > 0" class="px-4 py-2 bg-white border-t border-slate-100 flex items-center gap-2 overflow-x-auto no-scrollbar shrink-0">
         <button
-          v-for="(chip, chipIdx) in suggestionChips"
+          v-for="(chip, chipIdx) in displayedSuggestionChips"
           :key="chipIdx"
           @click="sendQuickQuery(chip)"
           class="text-xs px-3 py-1.5 rounded-full font-medium whitespace-nowrap transition shadow-2xl flex items-center gap-1 shrink-0"
