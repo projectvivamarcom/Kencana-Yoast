@@ -136,7 +136,7 @@ useHead({
       property: 'og:description',
       content: computed(() => p.value.meta_description || p.value.tagline || '')
     },
-    { property: 'og:image', content: computed(() => p.value.og_image || p.value.hero_image || '/assets/img/ceil.png') },
+    { property: 'og:image', content: computed(() => p.value.og_image || p.value.hero_image || '/assets/img/homepage/heroceiling.jpeg') },
     { property: 'og:type', content: 'product' }
   ],
   script: [
@@ -157,7 +157,7 @@ useHead({
       :category="category?.name || 'PRODUK'"
       :parent-category="category?.name || 'Produk'"
       :parent-category-url="`/produk?kategori=${category?.slug || ''}`"
-      :bg-image="p.hero_image || '/assets/img/ceil.png'"
+      :bg-image="p.hero_image || '/assets/img/homepage/heroceiling.jpeg'"
     />
 
     <!-- 2. Intro Section: Hook, Standing Mockup Visual & Showcase Cards -->

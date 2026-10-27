@@ -96,7 +96,7 @@ const tabs = computed(() => [
   },
   {
     id: 'paraPara' as TabType,
-    label: t('calculator.parapara_tab', {}, 'Para - para'),
+    label: t('calculator.parapara_tab', {}, 'Para-Para'),
     description: locale.value === 'en' ? 'Hollow Slats Trellis' : 'Hollow Slats Trellis',
     imageSrc: '/assets/img/kalkulator/para-para.webp'
   },
@@ -513,9 +513,9 @@ const handleConsultationSubmit = async () => {
       `- Sekrup Pengikat: ${atapResults.value.jumlahSekrup} Pcs`
     ].join('\n')
   } else if (activeTab.value === 'paraPara' && paraParaResults.value) {
-    categoryName = `Para - para (${paraParaInputs.value.tipeParaPara})`
+    categoryName = `Para-Para (${paraParaInputs.value.tipeParaPara})`
     rincianMaterial = [
-      'Kategori: Para - para',
+      'Kategori: Para-Para',
       `Tipe para-para: ${paraParaInputs.value.tipeParaPara}`,
       `Dimensi area: ${paraParaInputs.value.panjangArea / 1000}m x ${paraParaInputs.value.lebarArea / 1000}m (${paraParaResults.value.area} m²)`
     ].join('\n')
@@ -1062,8 +1062,8 @@ Terima kasih.`
                       v-model="paraParaInputs.tipeParaPara"
                       class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3.5 py-2.5 text-sm font-semibold text-slate-800 focus:bg-white focus:ring-2 focus:ring-red-500 outline-none cursor-pointer"
                     >
-                      <option value="30x54">{{ locale === 'en' ? 'Para - Para 30x54 (Standard)' : 'Para - Para 30x54 (Standar)' }}</option>
-                      <option value="30x79">{{ locale === 'en' ? 'Para - Para 30x79 (Wide)' : 'Para - Para 30x79 (Lebar)' }}</option>
+                      <option value="30x54">{{ locale === 'en' ? 'Para-Para 30x54 (Standard)' : 'Para-Para 30x54 (Standar)' }}</option>
+                      <option value="30x79">{{ locale === 'en' ? 'Para-Para 30x79 (Wide)' : 'Para-Para 30x79 (Lebar)' }}</option>
                     </select>
                   </div>
 

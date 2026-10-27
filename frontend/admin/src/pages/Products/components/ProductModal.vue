@@ -365,7 +365,7 @@ const STATUS_ITEMS = [
                     :value="form.hero_image"
                     @input="updateField('hero_image', ($event.target as HTMLInputElement).value)"
                     class="w-full border border-slate-200 rounded-xl px-3 py-2 text-xs font-mono bg-white focus:border-blue-500 outline-hidden"
-                    placeholder="/assets/img/ceil.png"
+                    placeholder="/assets/img/homepage/heroceiling.jpeg"
                   />
                 </div>
               </div>

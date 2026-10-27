@@ -27,7 +27,7 @@ export const CategoryNavCards: React.FC<CategoryNavCardsProps> = ({ activeTab, o
     },
     {
       id: 'paraPara' as TabType,
-      label: 'Para - para',
+      label: 'Para-Para',
       description: 'Hollow Slats Trellis',
       imageSrc: paraParaImg,
     },

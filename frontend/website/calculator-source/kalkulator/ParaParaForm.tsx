@@ -61,8 +61,8 @@ export default function ParaParaForm({ onCalculate, onReset, isCalculating }: Pa
               onChange={(e) => handleInputChange('tipeParaPara', e.target.value)}
               className="w-full bg-slate-50 border border-slate-200 rounded-lg px-3.5 py-2.5 text-sm font-semibold text-slate-800 focus:bg-white focus:ring-2 focus:ring-red-500 focus:border-red-500 outline-none cursor-pointer transition-all"
             >
-              <option value="30x54">Para - Para 30x54</option>
-              <option value="30x79">Para - Para 30x79</option>
+              <option value="30x54">Para-Para 30x54</option>
+              <option value="30x79">Para-Para 30x79</option>
             </select>
           </div>
 

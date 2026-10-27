@@ -190,7 +190,7 @@ onMounted(() => {
         <!-- Section Header matching live site -->
         <div data-reveal="fade-up" class="text-center">
           <h2 class="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
-            Spesifikasi Para - Para
+            Spesifikasi Para-Para
           </h2>
         </div>
 

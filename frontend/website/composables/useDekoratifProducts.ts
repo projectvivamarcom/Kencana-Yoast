@@ -66,7 +66,7 @@ export const useDekoratifProducts = () => {
       },
       {
         id: 'para-para',
-        title: isEn ? 'Para - Para' : 'Para - Para',
+        title: isEn ? 'Para-Para' : 'Para-Para',
         href: '/detail-produk-dekoratif-para-para',
         image: '/images/produk-dekoratif/card-para-para.png',
         alt: isEn ? 'Kencana Decorative Para-Para Products' : 'Produk Para-Para Dekoratif Kencana',
@@ -136,7 +136,7 @@ export const useDekoratifProducts = () => {
       },
       {
         id: 'para-para',
-        title: isEn ? 'Para - Para' : 'Para - Para',
+        title: isEn ? 'Para-Para' : 'Para-Para',
         description: isEn
           ? 'Livelier ceilings with KENCANA Para-Para. Learn more about this project.'
           : 'Plafon Lebih Hidup dengan Para-Para KENCANA. Lihat selengkapnya tentang proyek ini.',

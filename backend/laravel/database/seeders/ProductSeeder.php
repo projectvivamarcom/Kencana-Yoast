@@ -1185,7 +1185,7 @@ class ProductSeeder extends Seeder
                 'slug' => 'ceiling-3d',
                 'tagline' => 'Inovasi Plafon Baja Ringan Dekoratif Cantik & Estetika Arsitektur Modern',
                 'description' => 'Menciptakan tampilan interior modern melalui permukaan bergelombang yang memberikan efek visual tiga dimensi. Desainnya menghadirkan karakter unik dan elegan untuk memperkuat suasana ruang.',
-                'hero_image' => '/assets/img/ceil.png',
+                'hero_image' => '/assets/img/homepage/heroceiling.jpeg',
                 'thumbnail' => '/assets/img/ceiling-standing-trimmed.png',
                 'status' => 'active',
                 'sort_order' => 44,
