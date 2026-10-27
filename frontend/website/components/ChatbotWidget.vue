@@ -142,7 +142,7 @@ const allPopularCategories = computed(() => {
         questions: [
           'How to find the nearest official distributor or branch?',
           'What is a lightweight steel applicator and how does it work?',
-          'How to contact official Kencana Customer Service?'
+          'How to contact official Halo KENCANA?'
         ]
       }
     ]
@@ -173,7 +173,7 @@ const allPopularCategories = computed(() => {
       questions: [
         'Bagaimana cara mencari lokasi distributor/cabang resmi terdekat?',
         'Apa itu aplikator baja ringan dan bagaimana cara kerjanya?',
-        'Bagaimana cara menghubungi tim Customer Service resmi Kencana?'
+        'Bagaimana cara menghubungi tim Halo KENCANA resmi?'
       ]
     }
   ]
@@ -202,7 +202,7 @@ const quickActions = computed(() => {
         action: () => sendQuickQuery('Show the latest KENCANA product catalog information.')
       },
       {
-        title: 'Customer Service / Telemarketing',
+        title: 'Halo KENCANA / Telemarketing',
         desc: 'Consult pricing via WhatsApp',
         icon: Headphones,
         action: () => redirectToWhatsApp()

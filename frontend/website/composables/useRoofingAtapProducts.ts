@@ -254,7 +254,7 @@ export const useRoofingAtapProducts = () => {
       },
       {
         id: 'lengkung-flora',
-        name: isEn ? 'Flora Curved Roof' : 'Lengkung Flora',
+        name: isEn ? 'Flora Curved Roof' : 'Atap Lengkung Flora',
         category: 'curved',
         categoryLabel: isEn ? 'Curved Roof' : 'Atap Lengkung',
         image: '/assets/roofing-walling/atap/lengkung-flora.png',
@@ -358,7 +358,7 @@ export const useRoofingAtapProducts = () => {
     const isEn = locale.value === 'en'
     return {
       title: isEn ? 'Project References' : 'Referensi Proyek',
-      tagline: isEn ? 'PORTFOLIO & ARCHITECTURAL INSPIRATION' : 'PORTOFOLIO & INSPIRASI ARSITEKTUR',
+      tagline: isEn ? 'Portfolio & Architectural Inspiration' : 'Portofolio & Inspirasi Arsitektur',
       description: isEn
         ? 'Explore various implementations of KENCANA lightweight steel roof profiles across residential areas, warehousing complexes, and national industrial projects.'
         : 'Eksplorasi ragam implementasi profil penutup atap baja ringan KENCANA pada berbagai kawasan residensial, kompleks pergudangan, hingga infrastruktur industri berskala nasional.',

@@ -1290,7 +1290,7 @@ function getSmartKnowledgeReply(
     }
   }
 
-  // 19. Kontak / Sales / WhatsApp / Customer Service
+  // 19. Kontak / Sales / WhatsApp / Halo KENCANA
   const isExplicitContactRequest = (
     /\b(wa|whatsapp|kontak|contact|hubungi|sales|marketing|telepon|telp|call center|cs|callcenter)\b/i.test(lower) ||
     /\bnomor\s+(?:telepon|telp|wa|whatsapp|kontak|hp|call center|cs|kantor)\b/i.test(lower) ||
@@ -1300,12 +1300,12 @@ function getSmartKnowledgeReply(
   if (isExplicitContactRequest) {
     if (isEnglish) {
       return {
-        reply: `You can directly reach out to **Halo KENCANA Customer Service & Sales Team**, Kak:\n\n💬 **WhatsApp**: [Contact Halo KENCANA via WhatsApp](https://wa.me/6281131158000) (+62 811-3115-8000)\n📞 **Phone**: +62-31-9921-0000\n📍 **Head Office**: JL. Bubutan 127-135, Surabaya, Jawa Timur\n\nOur team is ready to assist you with material orders, technical drawings, and price quotations. 😊`,
+        reply: `You can directly reach out to **Halo KENCANA & Sales Team**, Kak:\n\n💬 **WhatsApp**: [Contact Halo KENCANA via WhatsApp](https://wa.me/6281131158000) (+62 811-3115-8000)\n📞 **Phone**: +62-31-9921-0000\n📍 **Head Office**: JL. Bubutan 127-135, Surabaya, Jawa Timur\n\nOur team is ready to assist you with material orders, technical drawings, and price quotations. 😊`,
         suggestions: ['Contact Halo KENCANA WhatsApp 💬', 'Find Nearest Branches 📍', 'View Product Catalog 📖']
       }
     }
     return {
-      reply: `Ini dia kontak resmi tim **Halo KENCANA Customer Service & Sales** ya Kak: 😊\n\n💬 **WhatsApp**: [Hubungi Halo KENCANA via WhatsApp](https://wa.me/6281131158000) (0811-3115-8000)\n📞 **Telepon**: +62-31-9921-0000\n📍 **Kantor Pusat**: JL. Bubutan 127-135, Surabaya, Jawa Timur\n\nTim ahli kami siap melayani pesanan material, konsultasi gambar struktur, hingga pengiriman proyek Kakak!`,
+      reply: `Ini dia kontak resmi tim **Halo KENCANA & Sales** ya Kak: 😊\n\n💬 **WhatsApp**: [Hubungi Halo KENCANA via WhatsApp](https://wa.me/6281131158000) (0811-3115-8000)\n📞 **Telepon**: +62-31-9921-0000\n📍 **Kantor Pusat**: JL. Bubutan 127-135, Surabaya, Jawa Timur\n\nTim ahli kami siap melayani pesanan material, konsultasi gambar struktur, hingga pengiriman proyek Kakak!`,
       suggestions: ['Hubungi Halo KENCANA WhatsApp 💬', 'Cek Lokasi Cabang 📍', 'Lihat Katalog Produk 📖']
     }
   }

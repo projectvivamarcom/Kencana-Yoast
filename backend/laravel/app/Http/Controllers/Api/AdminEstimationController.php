@@ -300,8 +300,8 @@ class AdminEstimationController extends Controller
         $status = $request->input('status');
 
         $statusLabels = [
-            'inbound_cs' => 'Dialihkan ke CS Halo KENCANA',
-            'completed' => 'Selesai Ditangani CS',
+            'inbound_cs' => 'Dialihkan ke Halo KENCANA',
+            'completed' => 'Selesai Ditangani Halo KENCANA',
             'escalated' => 'Eskalasi ke Sales / Cabang',
             'follow_up' => 'Perlu Follow-up Tambahan',
             'pending' => 'Belum Dihubungi',
@@ -366,8 +366,8 @@ class AdminEstimationController extends Controller
 
         $status = $request->input('status');
         $statusLabels = [
-            'inbound_cs' => 'Dialihkan ke CS Halo KENCANA',
-            'completed' => 'Selesai Ditangani CS',
+            'inbound_cs' => 'Dialihkan ke Halo KENCANA',
+            'completed' => 'Selesai Ditangani Halo KENCANA',
             'escalated' => 'Eskalasi ke Sales / Cabang',
             'follow_up' => 'Perlu Follow-up Tambahan',
             'pending' => 'Belum Dihubungi',

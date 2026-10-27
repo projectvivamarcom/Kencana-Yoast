@@ -135,7 +135,7 @@ useHead({
         <RoofingFeatures
           :features="features"
           title="Fitur &amp; Keunggulan"
-          subtitle="Inovasi teknologi dan rancangan presisi Hollow Plafon KENCANA memberikan kemudahan instalasi serta ketahanan plafon bebas lendut."
+          subtitle="Inovasi teknologi dan rancangan presisi Hollow KENCANA memberikan kemudahan instalasi serta ketahanan plafon bebas lendut."
         />
       </div>
 
@@ -155,7 +155,7 @@ useHead({
     <TechnicalDrawingModal
       :is-open="isTechnicalDrawingOpen"
       :image-url="productData.technicalDrawingImage"
-      title="Gambar Teknis Hollow Plafon KENCANA"
+      title="Gambar Teknis Hollow KENCANA"
       @close="closeTechnicalDrawing"
     />
   </div>

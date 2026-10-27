@@ -217,7 +217,7 @@ export const useWallAngleProduct = () => {
 
   const accessories = computed<RoofingAccessoryItem[]>(() => [
     {
-      name: isEn.value ? 'Hollow Plafon KENCANA 20×40' : 'Hollow Plafon KENCANA 20×40',
+      name: isEn.value ? 'Hollow KENCANA 20×40' : 'Hollow KENCANA 20×40',
       subtitle: isEn.value ? 'Main Runner & Furring Channel' : 'Rangka Batang Utama & Pembagi Plafon',
       image: '/assets/struktural/card-clean-hollow.png',
       badge: isEn.value ? 'Official Pair' : 'Pasangan Resmi',

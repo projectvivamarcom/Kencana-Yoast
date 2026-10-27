@@ -217,7 +217,7 @@ export const useShadowLineProduct = () => {
   // Compatible accessories
   const accessories = computed<RoofingAccessoryItem[]>(() => [
     {
-      name: isEn.value ? 'Hollow Plafon KENCANA 20×40' : 'Hollow Plafon KENCANA 20×40',
+      name: isEn.value ? 'Hollow KENCANA 20×40' : 'Hollow KENCANA 20×40',
       subtitle: isEn.value ? 'Precision Ceiling Main Furring Runner' : 'Rangka Batang Utama Penggantung Presisi',
       image: '/assets/struktural/card-clean-hollow.png',
       badge: isEn.value ? 'Main Frame' : 'Rangka Utama',

@@ -160,15 +160,15 @@ const typeBadges: Record<string, { label: string; class: string; icon: any }> = 
 // Contact status metadata & descriptions for 2-team coordination
 const statusConfig: Record<string, { label: string; shortLabel: string; badgeClass: string; icon: any; hint: string }> = {
   inbound_cs: {
-    label: 'Dialihkan ke CS Halo KENCANA',
-    shortLabel: 'Dialihkan ke CS WA',
+    label: 'Dialihkan ke Halo KENCANA',
+    shortLabel: 'Dialihkan ke Halo KENCANA',
     badgeClass: 'bg-sky-50 text-sky-700 border-sky-300 hover:bg-sky-100',
     icon: PhoneForwarded,
-    hint: 'User telah membuka chat ke Tim CS Halo KENCANA (0811-3115-8000). Admin website dilarang menghubungi agar tidak bentrok.'
+    hint: 'User telah membuka chat ke Tim Halo KENCANA (0811-3115-8000). Admin website dilarang menghubungi agar tidak bentrok.'
   },
   completed: {
-    label: 'Selesai Ditangani CS',
-    shortLabel: 'Selesai oleh CS',
+    label: 'Selesai Ditangani Halo KENCANA',
+    shortLabel: 'Selesai oleh Halo KENCANA',
     badgeClass: 'bg-emerald-50 text-emerald-700 border-emerald-300 hover:bg-emerald-100',
     icon: CheckCircle2,
     hint: 'Konsultasi di WhatsApp Halo KENCANA sudah tuntas / deal.'
@@ -178,14 +178,14 @@ const statusConfig: Record<string, { label: string; shortLabel: string; badgeCla
     shortLabel: 'Eskalasi ke Sales',
     badgeClass: 'bg-orange-50 text-orange-700 border-orange-300 hover:bg-orange-100 font-bold',
     icon: AlertCircle,
-    hint: 'Tim CS mengalihkan ke Admin/Sales Kantor untuk penawaran PO resmi / survey lapangan.'
+    hint: 'Tim Halo KENCANA mengalihkan ke Admin/Sales Kantor untuk penawaran PO resmi / survey lapangan.'
   },
   follow_up: {
     label: 'Perlu Follow-up Tambahan',
     shortLabel: 'Perlu Follow-up',
     badgeClass: 'bg-purple-50 text-purple-700 border-purple-300 hover:bg-purple-100',
     icon: ArrowRightCircle,
-    hint: 'User belum merespon chat CS setelah 1-2 hari. Admin dapat menghubungi untuk konfirmasi layanan.'
+    hint: 'User belum merespon chat Halo KENCANA setelah 1-2 hari. Admin dapat menghubungi untuk konfirmasi layanan.'
   },
   pending: {
     label: 'Belum Dihubungi',
@@ -446,7 +446,7 @@ const getAdminWhatsAppLink = (item: EstimationLead) => {
   const ticket = item.ticket_code || `EST-${String(item.id).padStart(5, '0')}`
   const categoryLabel = typeBadges[item.calculation_type]?.label || item.calculation_type
 
-  const text = `Halo Bapak/Ibu ${name},\n\nKami dari Tim Kencana Pusat melihat Anda sempat membuat estimasi ${categoryLabel} di website Kencana [No. Tiket: #${ticket}] dan terhubung ke WhatsApp resmi Halo KENCANA.\n\nKami ingin memastikan apakah konsultasi Anda dengan tim CS kami sudah berjalan lancar atau ada kebutuhan teknis & penawaran resmi dari tim sales kantor/cabang kami yang perlu kami bantu lebih lanjut?\n\nTerima kasih.`
+  const text = `Halo Bapak/Ibu ${name},\n\nKami dari Tim Kencana Pusat melihat Anda sempat membuat estimasi ${categoryLabel} di website Kencana [No. Tiket: #${ticket}] dan terhubung ke WhatsApp resmi Halo KENCANA.\n\nKami ingin memastikan apakah konsultasi Anda dengan tim Halo KENCANA kami sudah berjalan lancar atau ada kebutuhan teknis & penawaran resmi dari tim sales kantor/cabang kami yang perlu kami bantu lebih lanjut?\n\nTerima kasih.`
 
   return `https://wa.me/${phoneFormatted}?text=${encodeURIComponent(text)}`
 }
@@ -504,7 +504,7 @@ onMounted(() => {
       @dismiss="noticeMessage = null" 
     />
 
-    <!-- Summary Statistics Grid (Coordinated between CS & Admin) -->
+    <!-- Summary Statistics Grid (Coordinated between Halo KENCANA & Admin) -->
     <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
       <!-- Total Penawaran -->
       <div 
@@ -528,20 +528,20 @@ onMounted(() => {
         </div>
       </div>
 
-      <!-- Dialihkan ke CS Halo KENCANA (Bola ada di CS WA) -->
+      <!-- Dialihkan ke Halo KENCANA (Bola ada di Halo KENCANA WA) -->
       <div 
         @click="selectedContactStatus = 'inbound_cs'; fetchEstimations(1)"
         class="p-3.5 rounded-lg border shadow-xs flex items-center space-x-3 cursor-pointer transition-all"
         :class="selectedContactStatus === 'inbound_cs' 
           ? 'bg-sky-100 border-sky-400 ring-2 ring-sky-300' 
           : 'bg-sky-50/70 hover:bg-sky-50 border-sky-200'"
-        title="User sedang chat dengan Tim CS Halo KENCANA di WhatsApp 0811-3115-8000"
+        title="User sedang chat dengan Tim Halo KENCANA di WhatsApp 0811-3115-8000"
       >
         <div class="w-10 h-10 rounded-lg bg-sky-500 text-white flex items-center justify-center shrink-0 shadow-xs">
           <PhoneForwarded class="w-5 h-5" />
         </div>
         <div>
-          <div class="text-[10px] font-bold text-sky-700 uppercase tracking-wider">Di CS Halo KENCANA</div>
+          <div class="text-[10px] font-bold text-sky-700 uppercase tracking-wider">Di Halo KENCANA</div>
           <div class="text-xl font-black font-mono text-sky-800">{{ stats.inbound_cs || 0 }}</div>
         </div>
       </div>
@@ -553,7 +553,7 @@ onMounted(() => {
         :class="selectedContactStatus === 'escalated' 
           ? 'bg-orange-100 border-orange-400 ring-2 ring-orange-300' 
           : 'bg-orange-50/70 hover:bg-orange-50 border-orange-200'"
-        title="Tim CS mengeskalasikan data ini agar Tim Admin/Sales menghubungi user"
+        title="Tim Halo KENCANA mengeskalasikan data ini agar Tim Admin/Sales menghubungi user"
       >
         <div class="w-10 h-10 rounded-lg bg-orange-500 text-white flex items-center justify-center shrink-0 shadow-xs">
           <AlertCircle class="w-5 h-5" />
@@ -564,20 +564,20 @@ onMounted(() => {
         </div>
       </div>
 
-      <!-- Selesai Ditangani CS -->
+      <!-- Selesai Ditangani Halo KENCANA -->
       <div 
         @click="selectedContactStatus = 'completed'; fetchEstimations(1)"
         class="p-3.5 rounded-lg border shadow-xs flex items-center space-x-3 cursor-pointer transition-all"
         :class="selectedContactStatus === 'completed' 
           ? 'bg-emerald-100 border-emerald-400 ring-2 ring-emerald-300' 
           : 'bg-emerald-50/70 hover:bg-emerald-50 border-emerald-200'"
-        title="Konsultasi selesai ditangani oleh tim CS Halo KENCANA"
+        title="Konsultasi selesai ditangani oleh tim Halo KENCANA"
       >
         <div class="w-10 h-10 rounded-lg bg-emerald-500 text-white flex items-center justify-center shrink-0 shadow-xs">
           <CheckCircle2 class="w-5 h-5" />
         </div>
         <div>
-          <div class="text-[10px] font-bold text-emerald-700 uppercase tracking-wider">Selesai oleh CS</div>
+          <div class="text-[10px] font-bold text-emerald-700 uppercase tracking-wider">Selesai oleh Halo KENCANA</div>
           <div class="text-xl font-black font-mono text-emerald-800">{{ (stats.completed || 0) + (stats.contacted || 0) }}</div>
         </div>
       </div>
@@ -589,7 +589,7 @@ onMounted(() => {
         :class="selectedContactStatus === 'follow_up' 
           ? 'bg-purple-100 border-purple-400 ring-2 ring-purple-300' 
           : 'bg-purple-50/70 hover:bg-purple-50 border-purple-200'"
-        title="User belum respon CS, perlu follow-up konfirmasi dari tim admin"
+        title="User belum respon Halo KENCANA, perlu follow-up konfirmasi dari tim admin"
       >
         <div class="w-10 h-10 rounded-lg bg-purple-500 text-white flex items-center justify-center shrink-0 shadow-xs">
           <ArrowRightCircle class="w-5 h-5" />
@@ -770,9 +770,9 @@ onMounted(() => {
               class="border border-gray-300 rounded px-2.5 py-1.5 bg-white text-gray-700 outline-none focus:border-[#2271b1] cursor-pointer font-medium"
             >
               <option value="all">Semua Status ({{ stats.total || 0 }})</option>
-              <option value="inbound_cs">📱 Dialihkan ke CS WA ({{ stats.inbound_cs || 0 }})</option>
+              <option value="inbound_cs">📱 Dialihkan ke Halo KENCANA ({{ stats.inbound_cs || 0 }})</option>
               <option value="escalated">⚠️ Eskalasi ke Sales ({{ stats.escalated || 0 }})</option>
-              <option value="completed">✓ Selesai Ditangani CS ({{ (stats.completed || 0) + (stats.contacted || 0) }})</option>
+              <option value="completed">✓ Selesai Ditangani Halo KENCANA ({{ (stats.completed || 0) + (stats.contacted || 0) }})</option>
               <option value="follow_up">🔄 Perlu Follow-up ({{ stats.follow_up || 0 }})</option>
             </select>
           </div>
@@ -930,14 +930,14 @@ onMounted(() => {
           <span>{{ selectedIds.length }} data penawaran terpilih</span>
         </div>
         <div class="flex items-center space-x-2">
-          <!-- Bulk Mark Selesai CS -->
+          <!-- Bulk Mark Selesai Halo KENCANA -->
           <button
             @click="handleBulkStatus('completed')"
             class="px-2.5 py-1 bg-emerald-600 hover:bg-emerald-700 text-white rounded font-medium flex items-center gap-1 shadow-xs cursor-pointer transition-colors"
-            title="Tandai selesai ditangani CS"
+            title="Tandai selesai ditangani Halo KENCANA"
           >
             <CheckCircle2 class="w-3.5 h-3.5" />
-            <span>Tandai Selesai CS</span>
+            <span>Tandai Selesai Halo KENCANA</span>
           </button>
           <!-- Bulk Mark Eskalasi ke Sales -->
           <button
@@ -984,7 +984,7 @@ onMounted(() => {
               </th>
               <th class="px-3 py-2.5 font-semibold">Tiket &amp; Waktu</th>
               <th class="px-4 py-2.5 font-semibold">Data Pemohon</th>
-              <th class="px-4 py-2.5 font-semibold">Status Penanganan (CS / Admin)</th>
+              <th class="px-4 py-2.5 font-semibold">Status Penanganan (Halo KENCANA / Admin)</th>
               <th class="px-3 py-2.5 font-semibold">Kategori</th>
               <th class="px-4 py-2.5 font-semibold">Judul &amp; Sumber</th>
               <th class="px-4 py-2.5 font-semibold">Ringkasan Material</th>
@@ -1070,8 +1070,8 @@ onMounted(() => {
                     :class="getStatusMeta(item.contact_status).badgeClass"
                     :title="getStatusMeta(item.contact_status).hint"
                   >
-                    <option value="inbound_cs">📱 Dialihkan ke CS WA</option>
-                    <option value="completed">✓ Selesai Ditangani CS</option>
+                    <option value="inbound_cs">📱 Dialihkan ke Halo KENCANA</option>
+                    <option value="completed">✓ Selesai Ditangani Halo KENCANA</option>
                     <option value="escalated">⚠️ Eskalasi ke Sales</option>
                     <option value="follow_up">🔄 Perlu Follow-up</option>
                   </select>
@@ -1143,7 +1143,7 @@ onMounted(() => {
                     type="button"
                     @click="handleAdminWhatsAppContact(item)"
                     class="p-1.5 rounded transition-all cursor-pointer text-emerald-700 hover:text-emerald-900 bg-emerald-50 hover:bg-emerald-100"
-                    title="Konfirmasi / Follow-up via WhatsApp (Pesan aman, tidak bentrok dengan CS)"
+                    title="Konfirmasi / Follow-up via WhatsApp (Pesan aman, tidak bentrok dengan Halo KENCANA)"
                   >
                     <MessageCircle class="w-3.5 h-3.5" />
                   </button>
@@ -1266,8 +1266,8 @@ onMounted(() => {
                 @change="(e) => setItemStatus(selectedEstimation!, (e.target as HTMLSelectElement).value)"
                 class="bg-white border border-gray-300 text-gray-800 text-xs rounded-lg px-2.5 py-1.5 font-bold shadow-xs cursor-pointer outline-none"
               >
-                <option value="inbound_cs">📱 Dialihkan ke CS WA</option>
-                <option value="completed">✓ Selesai Ditangani CS</option>
+                <option value="inbound_cs">📱 Dialihkan ke Halo KENCANA</option>
+                <option value="completed">✓ Selesai Ditangani Halo KENCANA</option>
                 <option value="escalated">⚠️ Eskalasi ke Sales</option>
                 <option value="follow_up">🔄 Perlu Follow-up</option>
               </select>

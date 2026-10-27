@@ -104,7 +104,7 @@ const allRelatedProducts: RelatedProduct[] = [
   },
   {
     id: 'hollow-plafon',
-    title: 'Hollow Plafon',
+    title: 'Hollow',
     subtitle: 'Rangka Batang Utama Penggantung Plafon Bebas Lendut',
     category: 'Rangka Plafon',
     slug: 'detail-produk-struktural-rangka-plafon-hollow',

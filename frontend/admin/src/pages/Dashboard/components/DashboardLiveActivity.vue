@@ -395,7 +395,7 @@ function formatDate(dateStr: string) {
             </td>
             <td class="px-4 py-3.5">
               <span class="px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-cyan-50 text-cyan-700 border border-cyan-200 uppercase">
-                {{ est.contact_status || 'Inbound CS' }}
+                {{ est.contact_status || 'Inbound Halo KENCANA' }}
               </span>
             </td>
             <td class="px-4 py-3.5 text-slate-400 text-[11px]">

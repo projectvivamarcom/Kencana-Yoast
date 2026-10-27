@@ -145,7 +145,7 @@ const formatCurrency = (val?: number | null) => {
 }
 
 // ==============================================
-// Estimation Completion & CS WhatsApp Helpers
+// Estimation Completion & Halo KENCANA WhatsApp Helpers
 // ==============================================
 const completingItemId = ref<number | null>(null)
 const isCompleting = ref(false)
@@ -233,8 +233,8 @@ const continueWhatsAppChat = (item: EstimationRecord) => {
   const phone = '6281131158000'
   const text = encodeURIComponent(
     locale.value === 'en'
-      ? `Hello Halo KENCANA CS, I would like to continue consulting regarding material estimation [Ticket No.: #${ticket}]:\nTitle: ${item.title}\nIs there any info on stock availability? Thank you.`
-      : `Halo CS Halo KENCANA, saya ingin melanjutkan konsultasi terkait estimasi material [No. Tiket: #${ticket}]:\nJudul: ${item.title}\nApakah ada info ketersediaan stok? Terima kasih.`
+      ? `Hello Halo KENCANA, I would like to continue consulting regarding material estimation [Ticket No.: #${ticket}]:\nTitle: ${item.title}\nIs there any info on stock availability? Thank you.`
+      : `Halo KENCANA, saya ingin melanjutkan konsultasi terkait estimasi material [No. Tiket: #${ticket}]:\nJudul: ${item.title}\nApakah ada info ketersediaan stok? Terima kasih.`
   )
   window.open(`https://wa.me/${phone}?text=${text}`, '_blank')
 }
@@ -373,7 +373,7 @@ const continueWhatsAppChat = (item: EstimationRecord) => {
                     <CheckCircle class="w-3.5 h-3.5 text-emerald-600" /> {{ locale === 'en' ? 'Completed' : 'Selesai' }}
                   </span>
                   <span v-else class="text-[11px] text-slate-500 font-medium">
-                    {{ item.contact_status === 'escalated' ? (locale === 'en' ? 'Kencana Sales Team' : 'Tim Sales Kencana') : 'CS Halo KENCANA' }}
+                    {{ item.contact_status === 'escalated' ? (locale === 'en' ? 'Kencana Sales Team' : 'Tim Sales Kencana') : 'Halo KENCANA' }}
                   </span>
                 </div>
 
@@ -417,7 +417,7 @@ const continueWhatsAppChat = (item: EstimationRecord) => {
                   </div>
                 </div>
 
-                <!-- Action Buttons: Tandai Selesai & Chat CS -->
+                <!-- Action Buttons: Tandai Selesai & Chat Halo KENCANA -->
                 <div class="pt-1 flex flex-wrap items-center gap-2.5">
                   <template v-if="item.contact_status !== 'completed'">
                     <button
@@ -434,10 +434,10 @@ const continueWhatsAppChat = (item: EstimationRecord) => {
                       type="button"
                       @click="continueWhatsAppChat(item)"
                       class="flex-1 min-w-[130px] inline-flex items-center justify-center gap-1.5 px-4 py-2.5 bg-red-600 hover:bg-red-700 text-white rounded-xl text-xs font-bold transition-all shadow-xs shadow-red-600/20 cursor-pointer active:scale-[0.98]"
-                      :title="locale === 'en' ? 'Continue chat via WhatsApp CS Halo KENCANA' : 'Lanjutkan chat via WhatsApp CS Halo KENCANA'"
+                      :title="locale === 'en' ? 'Continue chat via WhatsApp Halo KENCANA' : 'Lanjutkan chat via WhatsApp Halo KENCANA'"
                     >
                       <MessageSquare class="w-3.5 h-3.5" />
-                      <span>{{ locale === 'en' ? 'Chat CS' : 'Chat CS' }}</span>
+                      <span>{{ locale === 'en' ? 'Chat Halo KENCANA' : 'Chat Halo KENCANA' }}</span>
                     </button>
                   </template>
 

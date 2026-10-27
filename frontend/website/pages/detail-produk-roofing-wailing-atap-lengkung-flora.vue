@@ -156,7 +156,7 @@ useHead({
     <TechnicalDrawingModal
       :is-open="isTechnicalDrawingOpen"
       :image-url="productData.technicalDrawingImage"
-      title="Gambar Teknis Spek Lengkung Flora — KENCANA"
+      title="Gambar Teknis Spek Atap Lengkung Flora — KENCANA"
       @close="closeTechnicalDrawing"
     />
   </div>

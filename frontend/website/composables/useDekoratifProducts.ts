@@ -81,7 +81,7 @@ export const useDekoratifProducts = () => {
     const isEn = locale.value === 'en'
     return {
       title: isEn ? 'Project References' : 'Referensi Proyek',
-      tagline: isEn ? 'PORTFOLIO & ARCHITECTURAL INSPIRATION' : 'PORTOFOLIO & INSPIRASI ARSITEKTUR',
+      tagline: isEn ? 'Portfolio & Architectural Inspiration' : 'Portofolio & Inspirasi Arsitektur',
       description: isEn
         ? 'Explore diverse real-world applications of KENCANA decorative products across residential and commercial projects throughout Indonesia.'
         : 'Lihat ragam aplikasi nyata produk dekoratif KENCANA di berbagai proyek hunian, komersial, dan residensial di seluruh Indonesia.',

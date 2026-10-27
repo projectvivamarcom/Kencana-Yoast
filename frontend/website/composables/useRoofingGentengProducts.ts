@@ -164,7 +164,7 @@ export const useRoofingGentengProducts = () => {
     const isEn = locale.value === 'en'
     return {
       title: isEn ? 'Project References' : 'Referensi Proyek',
-      tagline: isEn ? 'PORTFOLIO & ARCHITECTURAL INSPIRATION' : 'PORTOFOLIO & INSPIRASI ARSITEKTUR',
+      tagline: isEn ? 'Portfolio & Architectural Inspiration' : 'Portofolio & Inspirasi Arsitektur',
       description: isEn
         ? 'Explore various implementations of KENCANA metal tiles across modern residential clusters, resort villas, and public buildings throughout Indonesia.'
         : 'Eksplorasi ragam implementasi genteng metal KENCANA pada berbagai kawasan perumahan modern, vila peristirahatan, hingga fasilitas umum di penjuru Indonesia.',

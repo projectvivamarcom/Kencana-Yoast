@@ -553,9 +553,9 @@ const { heroFanRef: heroFan, isPlaying } = useHeroFan()
           <h1 class="hero-text text-2xl xs:text-3xl sm:text-5xl lg:text-[64px] font-normal text-white leading-[1.2] sm:leading-[1.25] tracking-normal mb-2 sm:mb-5 drop-shadow-sm">
             {{ locale === 'en' ? 'Company' : 'Profil' }}<br />{{ locale === 'en' ? 'Profile' : 'Perusahaan' }}
           </h1>
-          <p class="hero-text hero-text-2 text-[10px] xs:text-xs sm:text-base font-bold text-white uppercase tracking-[0.18em] sm:tracking-[0.25em] drop-shadow">
-            PT <strong class="font-bold">KENCANA</strong> MAJU BERSAMA
-          </p>
+            <p class="hero-text hero-text-2 text-[10px] xs:text-xs sm:text-base font-bold text-white uppercase tracking-[0.18em] sm:tracking-[0.25em] drop-shadow">
+              PT <strong class="font-bold normal-case">Kencana Maju Bersama</strong>
+            </p>
         </div>
       </div>
     </div>

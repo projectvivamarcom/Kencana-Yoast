@@ -72,7 +72,7 @@ export const useRoofingWallingProducts = () => {
     const isEn = locale.value === 'en'
     return {
       title: isEn ? 'Project References' : 'Referensi Proyek',
-      tagline: isEn ? 'PORTFOLIO & ARCHITECTURAL INSPIRATION' : 'PORTOFOLIO & INSPIRASI ARSITEKTUR',
+      tagline: isEn ? 'Portfolio & Architectural Inspiration' : 'Portofolio & Inspirasi Arsitektur',
       description: isEn
         ? 'Explore various implementations of KENCANA Roofing & Walling products across residential projects, commercial facilities, warehouses, to leading industrial areas throughout Indonesia.'
         : 'Eksplorasi ragam implementasi produk Roofing & Walling KENCANA pada berbagai proyek residensial, fasilitas komersial, pergudangan, hingga kawasan industri terkemuka di seluruh Indonesia.',

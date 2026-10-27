@@ -12,7 +12,7 @@ const isEn = computed(() => locale.value === 'en')
     <div class="w-full max-w-[1140px] mx-auto px-4 sm:px-6">
       <ProjectBannerCard
         :title="isEn ? 'Project References' : 'Referensi Proyek'"
-        :tagline="isEn ? 'PORTFOLIO & ARCHITECTURAL INSPIRATION' : 'PORTOFOLIO & INSPIRASI ARSITEKTUR'"
+        :tagline="isEn ? 'Portfolio & Architectural Inspiration' : 'Portofolio & Inspirasi Arsitektur'"
         :description="isEn
           ? 'Explore various implementations of KENCANA steel door solutions across modern residences, commercial apartments, and housing developments throughout Indonesia.'
           : 'Eksplorasi ragam implementasi produk pintu baja ringan KENCANA pada berbagai proyek hunian modern, apartemen, perumahan, dan fasilitas komersial di seluruh Indonesia.'"

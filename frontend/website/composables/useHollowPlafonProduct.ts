@@ -37,8 +37,8 @@ export const useHollowPlafonProduct = () => {
   const colorSwatches: ColorSwatchItem[] = []
 
   const productData = {
-    title: 'Hollow Plafon',
-    category: 'Hollow Plafon',
+    title: 'Hollow',
+    category: 'Hollow',
     parentCategory: 'Struktural',
     parentCategoryUrl: '/produk-struktural-2',
     subCategory: 'Rangka Plafon',
@@ -46,7 +46,7 @@ export const useHollowPlafonProduct = () => {
     heroBgImage: '/assets/struktural/hero-hollow-plafon.webp',
     horizontalProductImage: '/assets/struktural/prod-clean-plafon-hollow.png',
     model3dUrl: '/assets/struktural/Hollow-40x40-1.glb',
-    introHeading: 'Hollow Plafon KENCANA Rangka Batang Utama Penggantung Presisi',
+    introHeading: 'Hollow KENCANA Rangka Batang Utama Penggantung Presisi',
     introDescription:
       'Hollow KENCANA hadir sebagai solusi rangka plafon baja ringan yang tahan terhadap karat, memiliki ketebalan presisi, serta sambungan yang kuat dan stabil. Memiliki profil yang kaku, ketebalan dan ukuran presisi, serta sambungan kuat bebas lendut.',
     technicalDrawingImage: '/assets/struktural/spek-hollow-teknis.png',
@@ -190,21 +190,21 @@ export const useHollowPlafonProduct = () => {
   // Types list matching modular specifications
   const typesList: RoofingTypeItem[] = [
     {
-      name: 'Hollow Plafon 20×40 Standar (0.30 – 0.35 mm)',
+      name: 'Hollow 20×40 Standar (0.30 – 0.35 mm)',
       code: 'HOL-2040-STD',
       lebarEfektif: '40 mm (Lebar Sisi)',
       tinggiGelombang: '20 mm (Tinggi Profil)',
       aplikasi: 'Panjang 4.00 M — Batang pembagi rangka plafon gipsum, kalsiboard, dan triplek hunian tinggal.'
     },
     {
-      name: 'Hollow Plafon 40×40 Utama (0.35 – 0.40 mm)',
+      name: 'Hollow 40×40 Utama (0.35 – 0.40 mm)',
       code: 'HOL-4040-MAIN',
       lebarEfektif: '40 mm (Lebar Sisi)',
       tinggiGelombang: '40 mm (Tinggi Profil)',
       aplikasi: 'Panjang 4.00 M — Batang penumpu utama penggantung plafon untuk bentang lebar gedung kantor dan ruko.'
     },
     {
-      name: 'Hollow Plafon 40×40 Heavy Duty (0.45 – 0.60 mm)',
+      name: 'Hollow 40×40 Heavy Duty (0.45 – 0.60 mm)',
       code: 'HOL-4040-HD',
       lebarEfektif: '40 mm (Lebar Sisi)',
       tinggiGelombang: '40 mm (Tinggi Profil)',
@@ -220,7 +220,7 @@ export const useHollowPlafonProduct = () => {
       image: '/assets/struktural/card-clean-wall-angle.png',
       badge: 'Perimeter Siku',
       description:
-        'Profil siku L berdimensi presisi sebagai penumpu keliling hollow plafon pada tepi dinding bata/gypsum.',
+        'Profil siku L berdimensi presisi sebagai penumpu keliling hollow pada tepi dinding bata/gypsum.',
       specs: [
         { label: 'Dimensi', value: '20 × 20 mm' },
         { label: 'Panjang', value: '3.00 Meter' },

@@ -102,7 +102,7 @@ export const useStrukturalProducts = () => {
     const isEn = locale.value === 'en'
     return {
       title: isEn ? 'Project References' : 'Referensi Proyek',
-      tagline: isEn ? 'PORTFOLIO & ARCHITECTURAL INSPIRATION' : 'PORTOFOLIO & INSPIRASI ARSITEKTUR',
+      tagline: isEn ? 'Portfolio & Architectural Inspiration' : 'Portofolio & Inspirasi Arsitektur',
       description: isEn
         ? 'Explore various implementations of KENCANA structural steel systems across modern residential estates, commercial facilities, office buildings, and industrial warehouses in Indonesia.'
         : 'Eksplorasi ragam implementasi sistem baja struktural KENCANA pada berbagai kawasan perumahan modern, fasilitas komersial, gedung perkantoran, hingga pergudangan industri di seluruh Indonesia.',

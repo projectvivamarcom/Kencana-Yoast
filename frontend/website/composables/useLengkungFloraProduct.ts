@@ -135,7 +135,7 @@ export const useLengkungFloraProduct = () => {
   // Modular types list
   const typesList: RoofingTypeItem[] = [
     {
-      name: 'Lengkung Flora 750',
+      name: 'Atap Lengkung Flora 750',
       code: 'FLORA-750',
       lebarEfektif: '750 mm',
       tinggiGelombang: '20 mm (Motif Bunga)',
@@ -163,13 +163,13 @@ export const useLengkungFloraProduct = () => {
   // Step-by-step installation instructions in pure HTML code
   const installationSteps: string[] = [
     'Pastikan rangka kanopi atau teras telah terpasang lurus dan kokoh sesuai bidang rencana.',
-    'Pasang lembaran Lengkung Flora pertama tegak lurus dengan garis tirisan kanopi.',
+    'Pasang lembaran Atap Lengkung Flora pertama tegak lurus dengan garis tirisan kanopi.',
     'Kunci lembaran pada puncak rusuk menggunakan sekrup SDS Kencana ber-ring washer karet EPDM.',
     'Lanjutkan pemasangan lembaran berikutnya dengan memastikan sayap tumpangan saling mengait rapi.'
   ]
 
   const productData = {
-    title: 'Lengkung Flora',
+    title: 'Atap Lengkung Flora',
     category: 'Roofing & Walling',
     parentCategory: 'Roofing & Walling',
     parentCategoryUrl: '/produk-roofing-wailling-atap',

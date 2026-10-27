@@ -26,7 +26,7 @@ const { locale } = useI18n()
 const isEn = computed(() => locale.value === 'en')
 
 const displayTitle = computed(() => props.title || (isEn.value ? 'Project References' : 'Referensi Proyek'))
-const displayTagline = computed(() => props.tagline || (isEn.value ? 'PORTFOLIO & ARCHITECTURAL INSPIRATION' : 'PORTOFOLIO & INSPIRASI ARSITEKTUR'))
+const displayTagline = computed(() => props.tagline || (isEn.value ? 'Portfolio & Architectural Inspiration' : 'Portofolio & Inspirasi Arsitektur'))
 const displayDescription = computed(() => props.description || (isEn.value
   ? 'Explore various implementations of KENCANA Roofing & Walling products across residential projects, commercial facilities, warehouses, to leading industrial areas throughout Indonesia.'
   : 'Eksplorasi ragam implementasi produk Roofing & Walling KENCANA pada berbagai proyek residensial, fasilitas komersial, pergudangan, hingga kawasan industri terkemuka di seluruh Indonesia.'))
@@ -55,7 +55,7 @@ const displayButtonText = computed(() => props.buttonText || (isEn.value ? 'Our 
     <div class="relative z-10 flex flex-col items-start justify-center min-h-[220px] sm:min-h-[280px] md:min-h-[320px] lg:min-h-[340px] px-6 sm:px-10 md:px-14 py-8 sm:py-10 md:py-12 max-w-3xl">
       <span
         v-if="displayTagline"
-        class="inline-block text-[#EE3124] text-xs sm:text-sm font-bold tracking-[0.15em] uppercase mb-2 sm:mb-2.5 drop-shadow-xs"
+        class="inline-block text-[#EE3124] text-xs sm:text-sm font-bold mb-2 sm:mb-2.5 drop-shadow-xs"
       >
         {{ displayTagline }}
       </span>
