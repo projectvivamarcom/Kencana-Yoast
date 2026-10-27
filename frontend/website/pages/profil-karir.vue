@@ -4,7 +4,7 @@ import {
   Camera, Upload, FileText, Check, Plus, Pencil, Trash2, X, Move,
   ChevronRight, ChevronLeft, ChevronDown, ArrowRight, AlertCircle, Info,
   ExternalLink, RefreshCw, Eye, Sparkles, User, GraduationCap,
-  Briefcase, Award, Users, HeartPulse, ClipboardCheck, Link2
+  Briefcase, Award, Users, HeartPulse, ClipboardCheck, Link2, ShieldCheck
 } from 'lucide-vue-next'
 import { useCareerProfile } from '~/composables/useCareerProfile'
 import type {
@@ -709,36 +709,13 @@ const onSaveFamilySection = async (advanceToNext = true) => {
 }
 
 // ── SECTION 6: SCREENING KESEHATAN ────────────────────────
-const healthConditionsCol1 = computed(() => {
-  const isEn = locale.value === 'en'
-  return [
-    { key: 'blood_pressure', label: isEn ? 'Blood pressure (hypertension / hypotension)' : 'Tekanan darah (hipertensi / hipotensi)' },
-    { key: 'stroke', label: isEn ? 'Cerebrovascular disorder (stroke)' : 'Gangguan pembuluh darah otak (stroke)' },
-    { key: 'lung_disease', label: isEn ? 'Lungs, TB, Asthma, bronchitis, shortness of breath' : 'Paru-paru, TBC, Asthma, bronkitis, sesak napas' },
-    { key: 'liver_gallbladder', label: isEn ? 'Hepatitis, gallstones, gallbladder infection' : 'Hepatitis, batu empedu, infeksi kantung empedu' },
-    { key: 'kidney_disease', label: isEn ? 'Kidney disease, kidney stones, urinary tract' : 'Penyakit ginjal, batu ginjal, saluran kemih' },
-    { key: 'bone_disorder', label: isEn ? 'Spinal, muscular, or joint disorders' : 'Penyakit tulang punggung, otot, sendi' },
-    { key: 'skin_disease', label: isEn ? 'Chronic skin conditions' : 'Gangguan kulit menahun' },
-    { key: 'hemorrhoid_prostate', label: isEn ? 'Hemorrhoids, hernia, prostate, glandular disorders' : 'Wasir, hernia, prostat, gangguan kelenjar' },
-    { key: 'mental_disorder', label: isEn ? 'Mental or psychological disorders' : 'Gangguan mental dan jiwa' },
-    { key: 'substance_abuse', label: isEn ? 'Drug / alcohol / addictive substance dependence' : 'Ketergantungan obat / alkohol / zat adiktif' },
-  ]
-})
-
-const healthConditionsCol2 = computed(() => {
-  const isEn = locale.value === 'en'
-  return [
-    { key: 'blood_disorder', label: isEn ? 'Blood disorders (chronic anemia, hemophilia)' : 'Kelainan darah (anemia kronis, hemofilia)' },
-    { key: 'vertigo_headache', label: isEn ? 'Persistent headaches, acute vertigo' : 'Sakit kepala terus-menerus, vertigo akut' },
-    { key: 'heart_disease', label: isEn ? 'Heart disease, chronic chest pain' : 'Penyakit jantung, nyeri dada kronis' },
-    { key: 'diabetes', label: isEn ? 'Diabetes mellitus' : 'Kencing manis (diabetes mellitus)' },
-    { key: 'digestive_disorder', label: isEn ? 'Digestive disorders, chronic peptic ulcer' : 'Gangguan pencernaan, tukak lambung kronis' },
-    { key: 'epilepsy_nerve', label: isEn ? 'Nervous disorders, seizures / epilepsy' : 'Gangguan saraf, kejang / epilepsi' },
-    { key: 'tumor_growth', label: isEn ? 'Tumors or abnormal growths' : 'Tumor atau pertumbuhan abnormal' },
-    { key: 'severe_injury', label: isEn ? 'Severe physical injury restricting mobility' : 'Cedera fisik berat yang membatasi gerak' },
-    { key: 'reproductive_disorder', label: isEn ? 'Reproductive system disorders' : 'Gangguan sistem reproduksi' },
-  ]
-})
+const chronicConditionKeys = [
+  'blood_pressure', 'stroke', 'lung_disease', 'liver_gallbladder',
+  'kidney_disease', 'bone_disorder', 'skin_disease', 'hemorrhoid_prostate',
+  'mental_disorder', 'substance_abuse', 'blood_disorder', 'vertigo_headache',
+  'heart_disease', 'diabetes', 'digestive_disorder', 'epilepsy_nerve',
+  'tumor_growth', 'severe_injury', 'reproductive_disorder',
+] as const
 
 const healthForm = ref<Partial<CareerHealthScreening>>({
   blood_pressure: false, stroke: false, lung_disease: false, liver_gallbladder: false,
@@ -753,12 +730,42 @@ const healthForm = ref<Partial<CareerHealthScreening>>({
   additional_notes: '', treatment_notes: '',
 })
 
+const hasChronicCondition = ref(false)
+
+const toggleHasChronic = (val: boolean) => {
+  hasChronicCondition.value = val
+  if (!val) {
+    chronicConditionKeys.forEach(k => {
+      (healthForm.value as any)[k] = false
+    })
+    healthForm.value.treatment_notes = ''
+  }
+}
+
+const toggleGlasses = (val: boolean) => {
+  healthForm.value.uses_glasses = val
+  if (!val) {
+    healthForm.value.vision_left = 'normal'
+    healthForm.value.vision_right = 'normal'
+  }
+}
+
 const initHealthForm = () => {
   const h = profile.value?.health_screening
-  if (h) healthForm.value = { ...h }
+  if (h) {
+    healthForm.value = { ...h }
+    hasChronicCondition.value = chronicConditionKeys.some(k => !!(h as any)[k]) || !!h.treatment_notes
+  } else {
+    hasChronicCondition.value = false
+  }
 }
 
 const onSaveHealth = async (advanceToNext = true) => {
+  if (!hasChronicCondition.value) {
+    chronicConditionKeys.forEach(k => {
+      (healthForm.value as any)[k] = false
+    })
+  }
   const result = await saveHealthScreening(healthForm.value)
   if (result.success) {
     showToast('success', locale.value === 'en' ? 'Health screening successfully saved.' : 'Screening kesehatan berhasil disimpan.')
@@ -2445,184 +2452,117 @@ const educationLevels = ['SD', 'SMP', 'SMA', 'SMK', 'D1', 'D2', 'D3', 'D4', 'S1'
                       <AlertCircle class="w-3 h-3 stroke-[2]" /> {{ locale === 'en' ? 'Incomplete' : 'Belum Lengkap' }}
                     </span>
                   </div>
-                  <h2 class="text-lg font-bold text-slate-900">{{ locale === 'en' ? 'Health History Screening' : 'Screening Riwayat Kesehatan' }}</h2>
-                  <p class="text-xs text-slate-500 mt-0.5">{{ locale === 'en' ? 'Medical history declaration for safe and appropriate job placement.' : 'Deklarasi riwayat kondisi medis untuk penempatan kerja yang aman dan sesuai.' }}</p>
+                  <h2 class="text-lg font-bold text-slate-900">{{ locale === 'en' ? 'Health Screening' : 'Screening Riwayat Kesehatan' }}</h2>
+                  <p class="text-xs text-slate-500 mt-0.5">{{ locale === 'en' ? 'Medical and physical condition declaration for employment placement.' : 'Deklarasi kondisi kesehatan dan fisik untuk penempatan kerja.' }}</p>
                 </div>
 
-                <!-- Guidance Note -->
-                <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-3.5 mb-6 flex items-start gap-2.5">
-                  <Info class="w-4 h-4 text-slate-500 shrink-0 mt-0.5" />
-                  <div class="text-xs text-slate-600 leading-relaxed">
-                    {{ locale === 'en' ? 'Toggle switch to the right (green) if you have experienced or are currently experiencing the condition. Keep inactive (gray) if never.' : 'Geser sakelar ke kanan (hijau) jika Anda pernah atau sedang mengalami kondisi tersebut. Biarkan nonaktif (abu-abu) jika tidak pernah.' }}
-                  </div>
-                </div>
+                <div class="space-y-4">
+                  <!-- 1. Riwayat Penyakit Kronis -->
+                  <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                      <div>
+                        <div class="text-xs font-bold text-slate-800">
+                          {{ locale === 'en' ? 'History of chronic/severe illness or routine medication?' : 'Memiliki riwayat penyakit kronis/berat atau pengobatan rutin?' }}
+                        </div>
+                        <p class="text-[11px] text-slate-500 mt-0.5">
+                          {{ locale === 'en' ? 'Select Yes if you have ongoing medical condition or treatment' : 'Pilih Ya jika ada riwayat penyakit atau perawatan rutin yang dijalani' }}
+                        </p>
+                      </div>
 
-                <!-- 19 Conditions Grid -->
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-2 mb-6">
-                  <!-- Col 1 -->
-                  <div class="space-y-2">
-                    <div
-                      v-for="item in healthConditionsCol1"
-                      :key="item.key"
-                      class="flex items-center justify-between p-3 rounded-xl border border-slate-100 bg-slate-50/50 hover:bg-slate-50 transition-colors"
-                    >
-                      <span class="text-xs text-slate-700 pr-3 font-medium leading-snug">{{ item.label }}</span>
-                      <button
-                        type="button"
-                        role="switch"
-                        :aria-checked="(healthForm as any)[item.key]"
-                        :class="[
-                          'w-10 h-5 rounded-full relative transition-colors cursor-pointer shrink-0',
-                          (healthForm as any)[item.key] ? 'bg-emerald-600' : 'bg-slate-200 hover:bg-slate-300'
-                        ]"
-                        @click="(healthForm as any)[item.key] = !(healthForm as any)[item.key]"
-                      >
-                        <span
-                          :class="[
-                            'absolute top-0.5 w-4 h-4 bg-white rounded-full shadow-sm transition-transform',
-                            (healthForm as any)[item.key] ? 'left-5.5' : 'left-0.5'
-                          ]"
-                        />
-                      </button>
+                      <div class="inline-flex p-1 bg-white rounded-lg border border-slate-200 shrink-0 self-start sm:self-auto">
+                        <button
+                          type="button"
+                          :class="['px-4 py-1.5 text-xs font-bold rounded cursor-pointer transition-colors', !hasChronicCondition ? 'bg-red-600 text-white' : 'text-slate-600 hover:text-slate-900']"
+                          @click="toggleHasChronic(false)"
+                        >
+                          {{ locale === 'en' ? 'No' : 'Tidak' }}
+                        </button>
+                        <button
+                          type="button"
+                          :class="['px-4 py-1.5 text-xs font-bold rounded cursor-pointer transition-colors', hasChronicCondition ? 'bg-red-600 text-white' : 'text-slate-600 hover:text-slate-900']"
+                          @click="toggleHasChronic(true)"
+                        >
+                          {{ locale === 'en' ? 'Yes' : 'Ya' }}
+                        </button>
+                      </div>
+                    </div>
+
+                    <!-- Input rincian penyakit bila Ya -->
+                    <div v-if="hasChronicCondition" class="mt-3 pt-3 border-t border-slate-200">
+                      <label class="form-label text-xs">
+                        {{ locale === 'en' ? 'Specify your medical condition or treatment:' : 'Sebutkan riwayat penyakit atau obat rutin yang dijalani:' }}
+                      </label>
+                      <input
+                        v-model="healthForm.treatment_notes"
+                        type="text"
+                        class="form-input text-xs"
+                        :placeholder="locale === 'en' ? 'e.g. Asthma, Hypertension, Gastritis, etc.' : 'Contoh: Asma, Hipertensi, Maag kronis, dll.'"
+                      />
                     </div>
                   </div>
 
-                  <!-- Col 2 -->
-                  <div class="space-y-2">
-                    <div
-                      v-for="item in healthConditionsCol2"
-                      :key="item.key"
-                      class="flex items-center justify-between p-3 rounded-xl border border-slate-100 bg-slate-50/50 hover:bg-slate-50 transition-colors"
-                    >
-                      <span class="text-xs text-slate-700 pr-3 font-medium leading-snug">{{ item.label }}</span>
-                      <button
-                        type="button"
-                        role="switch"
-                        :aria-checked="(healthForm as any)[item.key]"
-                        :class="[
-                          'w-10 h-5 rounded-full relative transition-colors cursor-pointer shrink-0',
-                          (healthForm as any)[item.key] ? 'bg-emerald-600' : 'bg-slate-200 hover:bg-slate-300'
-                        ]"
-                        @click="(healthForm as any)[item.key] = !(healthForm as any)[item.key]"
-                      >
-                        <span
-                          :class="[
-                            'absolute top-0.5 w-4 h-4 bg-white rounded-full shadow-sm transition-transform',
-                            (healthForm as any)[item.key] ? 'left-5.5' : 'left-0.5'
-                          ]"
-                        />
-                      </button>
+                  <!-- 2. Kacamata & Buta Warna -->
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <!-- Kacamata -->
+                    <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50 flex items-center justify-between gap-3">
+                      <div>
+                        <div class="text-xs font-bold text-slate-800">
+                          {{ locale === 'en' ? 'Eyeglasses / Contact Lenses' : 'Menggunakan Kacamata / Softlens' }}
+                        </div>
+                        <p class="text-[11px] text-slate-500 mt-0.5">
+                          {{ locale === 'en' ? 'Visual aid' : 'Alat bantu penglihatan' }}
+                        </p>
+                      </div>
+                      <div class="inline-flex p-1 bg-white rounded-lg border border-slate-200 shrink-0">
+                        <button
+                          type="button"
+                          :class="['px-3 py-1.5 text-xs font-bold rounded cursor-pointer transition-colors', !healthForm.uses_glasses ? 'bg-red-600 text-white' : 'text-slate-600 hover:text-slate-900']"
+                          @click="toggleGlasses(false)"
+                        >{{ locale === 'en' ? 'No' : 'Tidak' }}</button>
+                        <button
+                          type="button"
+                          :class="['px-3 py-1.5 text-xs font-bold rounded cursor-pointer transition-colors', healthForm.uses_glasses ? 'bg-red-600 text-white' : 'text-slate-600 hover:text-slate-900']"
+                          @click="toggleGlasses(true)"
+                        >{{ locale === 'en' ? 'Yes' : 'Ya' }}</button>
+                      </div>
+                    </div>
+
+                    <!-- Buta Warna -->
+                    <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50 flex items-center justify-between gap-3">
+                      <div>
+                        <div class="text-xs font-bold text-slate-800">
+                          {{ locale === 'en' ? 'Color Blindness' : 'Riwayat Buta Warna' }}
+                        </div>
+                        <p class="text-[11px] text-slate-500 mt-0.5">
+                          {{ locale === 'en' ? 'Partial or total' : 'Parsial maupun total' }}
+                        </p>
+                      </div>
+                      <div class="inline-flex p-1 bg-white rounded-lg border border-slate-200 shrink-0">
+                        <button
+                          type="button"
+                          :class="['px-3 py-1.5 text-xs font-bold rounded cursor-pointer transition-colors', !healthForm.color_blind ? 'bg-red-600 text-white' : 'text-slate-600 hover:text-slate-900']"
+                          @click="healthForm.color_blind = false"
+                        >{{ locale === 'en' ? 'No' : 'Tidak' }}</button>
+                        <button
+                          type="button"
+                          :class="['px-3 py-1.5 text-xs font-bold rounded cursor-pointer transition-colors', healthForm.color_blind ? 'bg-red-600 text-white' : 'text-slate-600 hover:text-slate-900']"
+                          @click="healthForm.color_blind = true"
+                        >{{ locale === 'en' ? 'Yes' : 'Ya' }}</button>
+                      </div>
                     </div>
                   </div>
-                </div>
 
-                <!-- Textarea Notes -->
-                <div class="space-y-4 pt-4 border-t border-slate-100">
+                  <!-- 3. Catatan Medis Tambahan (Opsional) -->
                   <div>
-                    <label class="form-label">{{ locale === 'en' ? 'Other Medical Conditions / Illnesses (If any)' : 'Penyakit / Kondisi Medis Lainnya (Bila Ada)' }}</label>
-                    <textarea
+                    <label class="form-label text-xs">
+                      {{ locale === 'en' ? 'Other Medical Notes (Optional)' : 'Catatan Medis Tambahan (Bila Ada / Opsional)' }}
+                    </label>
+                    <input
                       v-model="healthForm.additional_notes"
-                      class="form-input"
-                      rows="2"
-                      :placeholder="locale === 'en' ? 'Mention other medical history or diseases if any, or leave blank if none' : 'Sebutkan jika ada penyakit atau riwayat medis lainnya, atau biarkan kosong bila tidak ada'"
+                      type="text"
+                      class="form-input text-xs"
+                      :placeholder="locale === 'en' ? 'e.g. Allergy to penicillin, etc. (leave blank if none)' : 'Contoh: Alergi antibiotik tertentu, riwayat operasi, dll. (kosongkan bila tidak ada)'"
                     />
-                  </div>
-                  <div>
-                    <label class="form-label">{{ locale === 'en' ? 'Explanation of Treatments / Medications Undergone' : 'Penjelasan Perawatan / Pengobatan yang Dijalani' }}</label>
-                    <textarea
-                      v-model="healthForm.treatment_notes"
-                      class="form-input"
-                      rows="2"
-                      :placeholder="locale === 'en' ? 'If you marked Yes for any conditions above, explain the medical treatments or procedures undergone...' : 'Jika menjawab \'Ya\' pada kondisi di atas, jelaskan tindakan medis atau pengobatan yang pernah/sedang dijalani...'"
-                    />
-                  </div>
-                </div>
-
-                <!-- Sensory & Physical Check -->
-                <div class="mt-6 pt-5 border-t border-slate-100">
-                  <div class="text-xs font-bold text-slate-800 uppercase tracking-wider mb-3">
-                    {{ locale === 'en' ? 'Physical & Sensory Conditions' : 'Kondisi Fisik & Sensori' }}
-                  </div>
-
-                  <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-4">
-                    <div>
-                      <label class="form-label">{{ locale === 'en' ? 'Left Eye Vision' : 'Penglihatan Kiri' }}</label>
-                      <select v-model="healthForm.vision_left" class="form-input">
-                        <option value="normal">{{ locale === 'en' ? 'Normal' : 'Normal' }}</option>
-                        <option value="minus">{{ locale === 'en' ? 'Myopia (Minus)' : 'Minus' }}</option>
-                        <option value="plus">{{ locale === 'en' ? 'Hyperopia (Plus)' : 'Plus' }}</option>
-                        <option value="silinder">{{ locale === 'en' ? 'Astigmatism (Cylinder)' : 'Silinder' }}</option>
-                      </select>
-                    </div>
-                    <div>
-                      <label class="form-label">{{ locale === 'en' ? 'Right Eye Vision' : 'Penglihatan Kanan' }}</label>
-                      <select v-model="healthForm.vision_right" class="form-input">
-                        <option value="normal">{{ locale === 'en' ? 'Normal' : 'Normal' }}</option>
-                        <option value="minus">{{ locale === 'en' ? 'Myopia (Minus)' : 'Minus' }}</option>
-                        <option value="plus">{{ locale === 'en' ? 'Hyperopia (Plus)' : 'Plus' }}</option>
-                        <option value="silinder">{{ locale === 'en' ? 'Astigmatism (Cylinder)' : 'Silinder' }}</option>
-                      </select>
-                    </div>
-                    <div>
-                      <label class="form-label">{{ locale === 'en' ? 'Left Ear Hearing' : 'Pendengaran Kiri' }}</label>
-                      <select v-model="healthForm.hearing_left" class="form-input">
-                        <option value="normal">{{ locale === 'en' ? 'Normal' : 'Normal' }}</option>
-                        <option value="gangguan_ringan">{{ locale === 'en' ? 'Mild Impairment' : 'Gangguan Ringan' }}</option>
-                        <option value="gangguan_sedang">{{ locale === 'en' ? 'Moderate Impairment' : 'Gangguan Sedang' }}</option>
-                        <option value="gangguan_berat">{{ locale === 'en' ? 'Severe Impairment' : 'Gangguan Berat' }}</option>
-                      </select>
-                    </div>
-                    <div>
-                      <label class="form-label">{{ locale === 'en' ? 'Right Ear Hearing' : 'Pendengaran Kanan' }}</label>
-                      <select v-model="healthForm.hearing_right" class="form-input">
-                        <option value="normal">{{ locale === 'en' ? 'Normal' : 'Normal' }}</option>
-                        <option value="gangguan_ringan">{{ locale === 'en' ? 'Mild Impairment' : 'Gangguan Ringan' }}</option>
-                        <option value="gangguan_sedang">{{ locale === 'en' ? 'Moderate Impairment' : 'Gangguan Sedang' }}</option>
-                        <option value="gangguan_berat">{{ locale === 'en' ? 'Severe Impairment' : 'Gangguan Berat' }}</option>
-                      </select>
-                    </div>
-                  </div>
-
-                  <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-                    <div class="flex items-center justify-between p-3 rounded-xl border border-slate-100 bg-slate-50">
-                      <span class="text-xs font-medium text-slate-700">{{ locale === 'en' ? 'Wears Eyeglasses / Contact Lenses' : 'Menggunakan Kacamata / Softlens' }}</span>
-                      <button
-                        type="button"
-                        role="switch"
-                        :class="[
-                          'w-10 h-5 rounded-full relative transition-colors cursor-pointer shrink-0',
-                          healthForm.uses_glasses ? 'bg-emerald-600' : 'bg-slate-200'
-                        ]"
-                        @click="healthForm.uses_glasses = !healthForm.uses_glasses"
-                      >
-                        <span
-                          :class="[
-                            'absolute top-0.5 w-4 h-4 bg-white rounded-full shadow-sm transition-transform',
-                            healthForm.uses_glasses ? 'left-5.5' : 'left-0.5'
-                          ]"
-                        />
-                      </button>
-                    </div>
-
-                    <div class="flex items-center justify-between p-3 rounded-xl border border-slate-100 bg-slate-50">
-                      <span class="text-xs font-medium text-slate-700">{{ locale === 'en' ? 'Color Blindness (Partial / Total)' : 'Buta Warna (Parsial / Total)' }}</span>
-                      <button
-                        type="button"
-                        role="switch"
-                        :class="[
-                          'w-10 h-5 rounded-full relative transition-colors cursor-pointer shrink-0',
-                          healthForm.color_blind ? 'bg-emerald-600' : 'bg-slate-200'
-                        ]"
-                        @click="healthForm.color_blind = !healthForm.color_blind"
-                      >
-                        <span
-                          :class="[
-                            'absolute top-0.5 w-4 h-4 bg-white rounded-full shadow-sm transition-transform',
-                            healthForm.color_blind ? 'left-5.5' : 'left-0.5'
-                          ]"
-                        />
-                      </button>
-                    </div>
                   </div>
                 </div>
 

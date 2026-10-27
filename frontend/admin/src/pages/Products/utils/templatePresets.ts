@@ -255,7 +255,7 @@ export const TEMPLATE_PRESETS: Record<TemplateType, TemplatePresetContent> = {
       metrics: [
         { label: 'Standar Mutu', value: 'SNI 8399:2017' },
         { label: 'Kekuatan Tarik', value: 'Min. G550 MPa' },
-        { label: 'Bahan Baku', value: 'Zinium BJLAS (AZ 100)' },
+        { label: 'Bahan Baku', value: 'Zinium BjLAS (AZ 100)' },
         { label: 'Panjang Batang', value: '6.00 Meter Standar' }
       ],
       specs: [

@@ -14,7 +14,7 @@ const initialArticles: Article[] = [
   },
   {
     id: 2,
-    title: 'Standar SNI Baja Lapis Aluminium Seng (BJLAS) untuk Konstruksi Modern',
+    title: 'Standar SNI Baja Lapis Aluminium Seng BjLAS untuk Konstruksi Modern',
     category: 'Edukasi Teknis',
     author: 'Ir. Hendra Wijaya',
     views: 980,

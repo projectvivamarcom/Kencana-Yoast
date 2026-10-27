@@ -58,8 +58,8 @@ useHead({
     {
       name: 'description',
       content: () => isEn.value
-        ? 'Decorative Sub-Products / KENCANA Doors. Modern minimalist room doors and 100% waterproof bathroom doors made from Aluminium-Zinc Coated Steel (BjLAS) ZINIUM G550 SNI 4096:2007. Termite proof, rot proof, 203 GPa modulus of elasticity, and zero warping for a lifetime.'
-        : 'Produk Sub Dekoratif / Pintu KENCANA. Solusi pintu ruangan minimalis modern dan pintu kamar mandi tahan air 100% berbahan Baja Lapis Aluminium Seng (BjLAS) ZINIUM G550 SNI 4096:2007. Anti rayap, anti lapuk, modulus elastisitas 203 GPa, dan zero warping seumur hidup.'
+        ? 'Decorative Sub-Products / KENCANA Doors. Modern minimalist room doors and 100% waterproof bathroom doors made from Aluminium-Zinc Coated Steel BjLAS ZINIUM G550 SNI 4096:2007. Termite proof, rot proof, 203 GPa modulus of elasticity, and zero warping for a lifetime.'
+        : 'Produk Sub Dekoratif / Pintu KENCANA. Solusi pintu ruangan minimalis modern dan pintu kamar mandi tahan air 100% berbahan Baja Lapis Aluminium Seng BjLAS ZINIUM G550 SNI 4096:2007. Anti rayap, anti lapuk, modulus elastisitas 203 GPa, dan zero warping seumur hidup.'
     },
     {
       property: 'og:title',

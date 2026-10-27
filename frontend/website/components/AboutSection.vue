@@ -71,7 +71,7 @@ const pillars = computed(() => [
     icon: '/images/general/icon-sni.png',
     descriptions: [
       'SNI Profil Rangka Baja Ringan No. 8399: 2017',
-      'SNI Baja Lembaran dan Gulungan Lapis Paduan Aluminium - Seng (BJLAS) No. 4096: 2007/2019'
+      'SNI Baja Lembaran dan Gulungan Lapis Paduan Aluminium - Seng BjLAS No. 4096: 2007/2019'
     ]
   },
   {

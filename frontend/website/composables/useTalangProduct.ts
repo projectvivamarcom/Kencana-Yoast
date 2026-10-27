@@ -167,7 +167,7 @@ export const useTalangProduct = () => {
     { label: isEn.value ? 'Standard Length' : 'Panjang Standar', value: '4 m' },
     { label: isEn.value ? 'Thickness Options' : 'Pilihan Ketebalan', value: '0.45 | 0.50 mm', highlight: true },
     { label: isEn.value ? 'Protective Coating' : 'Lapisan Pelindung', value: 'Zinc – Aluminium' },
-    { label: isEn.value ? 'Base Material' : 'Bahan Dasar', value: 'Baja Lapis Paduan Aluminium - Seng (BJLAS)' },
+    { label: isEn.value ? 'Base Material' : 'Bahan Dasar', value: 'Baja Lapis Paduan Aluminium - Seng BjLAS' },
     { label: isEn.value ? 'Application' : 'Aplikasi', value: isEn.value ? 'Roof Rainwater Drainage System' : 'Sistem Saluran Air Hujan Bangunan' }
   ])
 

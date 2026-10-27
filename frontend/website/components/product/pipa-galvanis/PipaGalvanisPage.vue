@@ -97,12 +97,8 @@ const showVariantDrawing = (v: PipaVariant) => {
           </div>
         </div>
 
-        <!-- Centered Badge, Title & Description -->
-        <div data-reveal="fade-up" data-reveal-delay="90" class="max-w-3xl mx-auto space-y-3 px-2">
-          <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight">
-            {{ productData.title }}
-          </h2>
-
+        <!-- Centered Description -->
+        <div v-if="productData.introDescription" data-reveal="fade-up" data-reveal-delay="90" class="max-w-3xl mx-auto px-2">
           <p class="text-sm sm:text-base text-slate-600 leading-relaxed font-normal max-w-2xl mx-auto">
             {{ productData.introDescription }}
           </p>

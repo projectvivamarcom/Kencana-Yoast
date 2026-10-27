@@ -17,7 +17,7 @@ useHead({
   meta: [
     {
       name: 'description',
-      content: computed(() => t('projects.subtitle', {}, 'Portofolio proyek nasional yang mempercayakan baja ringan KENCANA untuk struktur atap dan konstruksi bangunan di seluruh Indonesia.'))
+      content: computed(() => t('projects.subtitle', {}, 'Jelajahi proyek nasional yang mempercayakan baja ringan KENCANA untuk struktur atap dan konstruksi bangunan di seluruh Indonesia.'))
     },
     { property: 'og:image', content: '/assets/img/heroproyek.jpg' }
   ],
@@ -373,7 +373,7 @@ const { heroFanRef: heroFan, isPlaying } = useHeroFan()
         </h1>
 
         <p class="hero-text hero-text-2 mt-2 sm:mt-3 text-[11px] xs:text-xs sm:text-sm md:text-base text-white/90 leading-relaxed text-center drop-shadow-md line-clamp-2 sm:line-clamp-none">
-          {{ t('projects.subtitle', {}, 'Portofolio dan mahakarya konstruksi baja ringan KENCANA di seluruh Nusantara') }}
+          {{ t('projects.subtitle', {}, 'Jelajahi proyek nasional yang mempercayakan baja ringan KENCANA untuk struktur atap dan konstruksi bangunan di seluruh Indonesia.') }}
         </p>
       </div>
     </div>

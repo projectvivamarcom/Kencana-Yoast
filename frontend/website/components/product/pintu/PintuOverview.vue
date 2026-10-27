@@ -34,8 +34,8 @@ const scrollTo = (id: string) => {
         </h2>
         <p class="text-sm sm:text-base md:text-lg text-slate-600 leading-relaxed">
           {{ isEn
-            ? 'KENCANA revolutionizes door construction in Indonesia with solutions made from Aluminium-Zinc Coated Steel (BjLAS) ZINIUM G550. Precisely engineered for tropical climates—from bedroom acoustic tranquility to constant waterproofing in wet bathrooms.'
-            : 'KENCANA merevolusi konstruksi pintu di Indonesia dengan menghadirkan solusi pintu berbahan dasar Baja Lapis Aluminium Seng (BjLAS) ZINIUM G550. Dirancang presisi untuk menjawab tantangan iklim tropis—dari kenyamanan akustik kamar tidur hingga ketahanan air konstan area basah kamar mandi.'
+            ? 'KENCANA revolutionizes door construction in Indonesia with solutions made from Aluminium-Zinc Coated Steel BjLAS ZINIUM G550. Precisely engineered for tropical climates—from bedroom acoustic tranquility to constant waterproofing in wet bathrooms.'
+            : 'KENCANA merevolusi konstruksi pintu di Indonesia dengan menghadirkan solusi pintu berbahan dasar Baja Lapis Aluminium Seng BjLAS ZINIUM G550. Dirancang presisi untuk menjawab tantangan iklim tropis—dari kenyamanan akustik kamar tidur hingga ketahanan air konstan area basah kamar mandi.'
           }}
         </p>
       </div>

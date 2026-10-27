@@ -45,12 +45,8 @@ withDefaults(
         </div>
       </div>
 
-      <!-- Professional Company Profile Heading & Description -->
-      <div data-reveal="fade-up" data-reveal-delay="90" class="max-w-3xl mx-auto space-y-2.5 px-2">
-        <h2 class="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-900 tracking-tight leading-snug">
-          {{ heading }}
-        </h2>
-
+      <!-- Professional Company Profile Description -->
+      <div v-if="description" data-reveal="fade-up" data-reveal-delay="90" class="max-w-3xl mx-auto px-2">
         <p class="text-center text-xs sm:text-sm md:text-base text-slate-600 leading-relaxed font-normal max-w-2xl mx-auto">
           {{ description }}
         </p>

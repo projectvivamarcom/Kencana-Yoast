@@ -68,8 +68,8 @@ const scrollTo = (id: string) => {
 
           <p class="text-sm sm:text-base md:text-lg text-slate-300 leading-relaxed font-normal max-w-2xl">
             {{ isEn
-              ? 'Modern architectural door innovation made from Aluminium-Zinc Coated Steel (BjLAS) ZINIUM G550 compliant with SNI 4096:2007. Combining luxury wood aesthetics and contemporary minimalism with structural rigidity of 203 GPa—termite-proof, non-expanding, and equipped with acoustic rubber gaskets for modern living.'
-              : 'Inovasi pintu arsitektural modern berbahan dasar Baja Lapis Aluminium Seng (BjLAS) ZINIUM G550 berstandar SNI 4096:2007. Menggabungkan estetika kayu mewah dan minimalis kontemporer dengan kekakuan struktural 203 GPa—kebal rayap, anti memuai, dan dilengkapi sistem karet peredam suara untuk hunian masa kini.'
+              ? 'Modern architectural door innovation made from Aluminium-Zinc Coated Steel BjLAS ZINIUM G550 compliant with SNI 4096:2007. Combining luxury wood aesthetics and contemporary minimalism with structural rigidity of 203 GPa—termite-proof, non-expanding, and equipped with acoustic rubber gaskets for modern living.'
+              : 'Inovasi pintu arsitektural modern berbahan dasar Baja Lapis Aluminium Seng BjLAS ZINIUM G550 berstandar SNI 4096:2007. Menggabungkan estetika kayu mewah dan minimalis kontemporer dengan kekakuan struktural 203 GPa—kebal rayap, anti memuai, dan dilengkapi sistem karet peredam suara untuk hunian masa kini.'
             }}
           </p>
 
