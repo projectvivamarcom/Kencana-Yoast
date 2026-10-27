@@ -1,6 +1,18 @@
 <script setup lang="ts">
-import { ref, watch, computed } from 'vue'
-import { X, ShieldCheck, Tag, FileText, CheckSquare, Square, Loader2, AlertCircle } from 'lucide-vue-next'
+import { ref, watch, computed, onMounted } from 'vue'
+import { 
+  X, 
+  ShieldCheck, 
+  Tag, 
+  FileText, 
+  CheckSquare, 
+  Square, 
+  Loader2, 
+  AlertCircle,
+  ChevronDown,
+  ChevronUp,
+  Layers
+} from 'lucide-vue-next'
 import userService, { type RoleItem, type RolePermission } from '../../../services/user.service'
 
 const props = defineProps<{
@@ -16,7 +28,59 @@ const emit = defineEmits<{
 
 const isEdit = computed(() => !!props.roleToEdit)
 const isSubmitting = ref(false)
+const isLoadingPermissions = ref(false)
 const errorMessage = ref<string | null>(null)
+
+// Fallback permissions in case network is pending or API was slow
+const fallbackPermissions: RolePermission[] = [
+  { id: 1, name: 'dashboard.view', group: 'dashboard', description: 'Melihat halaman dashboard utama' },
+  { id: 42, name: 'estimations.view', group: 'estimations', description: 'Melihat daftar leads kalkulasi estimasi & penawaran' },
+  { id: 43, name: 'estimations.manage', group: 'estimations', description: 'Mengelola status dan rincian data leads estimasi' },
+  { id: 44, name: 'estimations.delete', group: 'estimations', description: 'Menghapus data riwayat estimasi' },
+  { id: 6, name: 'products.view', group: 'products', description: 'Melihat katalog produk SNI' },
+  { id: 7, name: 'products.create', group: 'products', description: 'Menambahkan produk baru' },
+  { id: 8, name: 'products.update', group: 'products', description: 'Mengubah data produk' },
+  { id: 9, name: 'products.delete', group: 'products', description: 'Menghapus produk' },
+  { id: 10, name: 'articles.view', group: 'articles', description: 'Melihat artikel edukasi' },
+  { id: 11, name: 'articles.create', group: 'articles', description: 'Membuat artikel edukasi baru' },
+  { id: 12, name: 'articles.update', group: 'articles', description: 'Mengedit artikel edukasi' },
+  { id: 13, name: 'articles.delete', group: 'articles', description: 'Menghapus artikel edukasi' },
+  { id: 14, name: 'careers.view', group: 'careers', description: 'Melihat lowongan karir & rekrutmen' },
+  { id: 15, name: 'careers.create', group: 'careers', description: 'Membuat lowongan karir baru' },
+  { id: 16, name: 'careers.update', group: 'careers', description: 'Mengedit lowongan karir' },
+  { id: 17, name: 'careers.delete', group: 'careers', description: 'Menghapus lowongan karir' },
+  { id: 18, name: 'branches.view', group: 'branches', description: 'Melihat daftar jaringan cabang' },
+  { id: 19, name: 'branches.create', group: 'branches', description: 'Menambahkan cabang baru' },
+  { id: 20, name: 'branches.update', group: 'branches', description: 'Mengedit data cabang' },
+  { id: 21, name: 'branches.delete', group: 'branches', description: 'Menghapus data cabang' },
+  { id: 38, name: 'subscribers.view', group: 'subscribers', description: 'Melihat daftar pelanggan newsletter' },
+  { id: 39, name: 'subscribers.export', group: 'subscribers', description: 'Mengekspor daftar pelanggan newsletter ke CSV' },
+  { id: 40, name: 'subscribers.update', group: 'subscribers', description: 'Mengubah status langganan newsletter' },
+  { id: 41, name: 'subscribers.delete', group: 'subscribers', description: 'Menghapus data pelanggan newsletter' },
+  { id: 30, name: 'media.view', group: 'media', description: 'Melihat pustaka media' },
+  { id: 31, name: 'media.create', group: 'media', description: 'Mengunggah file media baru' },
+  { id: 32, name: 'media.update', group: 'media', description: 'Mengedit informasi media' },
+  { id: 33, name: 'media.delete', group: 'media', description: 'Menghapus file media' },
+  { id: 37, name: 'seo.analyze', group: 'seo', description: 'Menggunakan Kencana SEO Analyzer' },
+  { id: 45, name: 'users.view', group: 'users', description: 'Melihat daftar pengguna dan hak akses peran' },
+  { id: 46, name: 'users.manage', group: 'users', description: 'Membuat, mengedit, dan menghapus pengguna serta peran' },
+  { id: 34, name: 'settings.view', group: 'settings', description: 'Melihat pengaturan sistem website' },
+  { id: 35, name: 'settings.update', group: 'settings', description: 'Mengubah pengaturan website' },
+  { id: 2, name: 'homepage.view', group: 'homepage', description: 'Melihat manajemen homepage website' },
+  { id: 3, name: 'homepage.manage', group: 'homepage', description: 'Mengelola slider banner & homepage' },
+  { id: 4, name: 'about.view', group: 'about', description: 'Melihat profil perusahaan' },
+  { id: 5, name: 'about.manage', group: 'about', description: 'Mengelola profil visi misi & sertifikasi' },
+  { id: 26, name: 'catalog.view', group: 'catalog', description: 'Melihat e-katalog brosur PDF' },
+  { id: 27, name: 'catalog.create', group: 'catalog', description: 'Mengunggah e-katalog brosur baru' },
+  { id: 28, name: 'catalog.update', group: 'catalog', description: 'Mengubah file brosur katalog' },
+  { id: 29, name: 'catalog.delete', group: 'catalog', description: 'Menghapus e-katalog brosur' },
+  { id: 22, name: 'faq.view', group: 'faq', description: 'Melihat tanya jawab (FAQ)' },
+  { id: 23, name: 'faq.create', group: 'faq', description: 'Menambahkan tanya jawab baru' },
+  { id: 24, name: 'faq.update', group: 'faq', description: 'Mengedit data FAQ' },
+  { id: 25, name: 'faq.delete', group: 'faq', description: 'Menghapus data FAQ' },
+]
+
+const permissionsList = ref<RolePermission[]>([])
 
 // Form fields
 const name = ref('')
@@ -31,28 +95,29 @@ const isCoreRole = computed(() => {
 })
 
 // Human readable group labels & icons
-const groupMetadata: Record<string, { label: string; icon: string }> = {
-  dashboard: { label: 'Dashboard Utama', icon: '📊' },
-  estimations: { label: 'Estimasi & Leads (Kalkulator)', icon: '📐' },
-  products: { label: 'Katalog Produk SNI', icon: '📦' },
-  articles: { label: 'Artikel Edukasi', icon: '✍️' },
-  careers: { label: 'Karir & Rekrutmen', icon: '💼' },
-  branches: { label: 'Jaringan Cabang', icon: '📍' },
-  subscribers: { label: 'Pelanggan Newsletter', icon: '📬' },
-  media: { label: 'Pustaka Media', icon: '🖼️' },
-  seo: { label: 'Kencana SEO Analyzer', icon: '🔍' },
-  users: { label: 'Pengguna & Role', icon: '👥' },
-  settings: { label: 'Pengaturan Sistem', icon: '⚙️' },
-  homepage: { label: 'Homepage Website', icon: '🏠' },
-  about: { label: 'Profil Perusahaan', icon: '🏢' },
-  catalog: { label: 'E-Katalog Brosur', icon: '📑' },
-  faq: { label: 'Tanya Jawab (FAQ)', icon: '❓' },
+const groupMetadata: Record<string, { label: string; icon: string; desc: string }> = {
+  dashboard: { label: 'Dashboard Utama', icon: '📊', desc: 'Ringkasan performa dan metrik website' },
+  estimations: { label: 'Estimasi & Leads (Kalkulator)', icon: '📐', desc: 'Daftar penawaran, data leads kalkulator, dan follow up pembeli' },
+  products: { label: 'Katalog Produk SNI', icon: '📦', desc: 'Daftar produk baja ringan, genteng metal, hollow, dan kategori' },
+  articles: { label: 'Artikel Edukasi', icon: '✍️', desc: 'Artikel blog edukasi, berita, kategori, dan tag' },
+  careers: { label: 'Karir & Rekrutmen', icon: '💼', desc: 'Lowongan pekerjaan dan data pelamar masuk' },
+  branches: { label: 'Jaringan Cabang', icon: '📍', desc: 'Lokasi cabang pabrik dan distributor Kencana' },
+  subscribers: { label: 'Pelanggan Newsletter', icon: '📬', desc: 'Data email pelanggan newsletter dan ekspor CSV' },
+  media: { label: 'Pustaka Media', icon: '🖼️', desc: 'Upload dan kelola foto, banner, dan file media' },
+  seo: { label: 'Kencana SEO Analyzer', icon: '🔍', desc: 'Audit dan analisis SEO kata kunci' },
+  users: { label: 'Pengguna & Role', icon: '👥', desc: 'Manajemen akun staf, member, dan hak akses peran' },
+  settings: { label: 'Pengaturan Sistem', icon: '⚙️', desc: 'Konfigurasi profil kontak, alamat, dan meta website' },
+  homepage: { label: 'Homepage Website', icon: '🏠', desc: 'Slider banner promo dan section beranda' },
+  about: { label: 'Profil Perusahaan', icon: '🏢', desc: 'Visi misi, sejarah, sertifikasi ISO Kencana' },
+  catalog: { label: 'E-Katalog Brosur', icon: '📑', desc: 'File PDF e-katalog brosur produk' },
+  faq: { label: 'Tanya Jawab (FAQ)', icon: '❓', desc: 'Pertanyaan yang sering diajukan pelanggan' },
 }
 
 // Group permissions
 const groupedPermissions = computed(() => {
+  const source = permissionsList.value.length > 0 ? permissionsList.value : fallbackPermissions
   const groups: Record<string, RolePermission[]> = {}
-  props.availablePermissions.forEach((p) => {
+  source.forEach((p) => {
     const g = p.group || 'general'
     if (!groups[g]) groups[g] = []
     groups[g].push(p)
@@ -60,9 +125,32 @@ const groupedPermissions = computed(() => {
   return groups
 })
 
-watch(() => props.isOpen, (val) => {
+async function loadPermissions() {
+  if (props.availablePermissions && props.availablePermissions.length > 0) {
+    permissionsList.value = props.availablePermissions
+    return
+  }
+
+  isLoadingPermissions.value = true
+  try {
+    const data = await userService.getPermissions()
+    if (data && data.length > 0) {
+      permissionsList.value = data
+    } else {
+      permissionsList.value = fallbackPermissions
+    }
+  } catch (e) {
+    console.warn('Using fallback permissions:', e)
+    permissionsList.value = fallbackPermissions
+  } finally {
+    isLoadingPermissions.value = false
+  }
+}
+
+watch(() => props.isOpen, async (val) => {
   if (val) {
     errorMessage.value = null
+    await loadPermissions()
 
     if (props.roleToEdit) {
       name.value = props.roleToEdit.name
@@ -73,16 +161,17 @@ watch(() => props.isOpen, (val) => {
       name.value = ''
       label.value = ''
       description.value = ''
-      // Default recommended permissions for custom role: dashboard.view
-      const defaultDash = props.availablePermissions.find(p => p.name === 'dashboard.view')
-      selectedPermissionIds.value = defaultDash ? [defaultDash.id] : []
+      // Default: dashboard.view
+      const source = permissionsList.value.length > 0 ? permissionsList.value : fallbackPermissions
+      const defaultDash = source.find(p => p.name === 'dashboard.view')
+      selectedPermissionIds.value = defaultDash ? [defaultDash.id] : [1]
     }
   }
 })
 
-// Slugify role name on label change (only when creating)
+// Auto-fill role code from label
 function onLabelInput() {
-  if (!isEdit.value && !name.value) {
+  if (!isEdit.value) {
     name.value = label.value
       .toLowerCase()
       .replace(/[^a-z0-9]+/g, '_')
@@ -95,22 +184,27 @@ function isGroupAllSelected(groupPerms: RolePermission[]): boolean {
   return groupPerms.every(p => selectedPermissionIds.value.includes(p.id))
 }
 
+function isGroupPartiallySelected(groupPerms: RolePermission[]): boolean {
+  if (!groupPerms.length) return false
+  const selectedCount = groupPerms.filter(p => selectedPermissionIds.value.includes(p.id)).length
+  return selectedCount > 0 && selectedCount < groupPerms.length
+}
+
 function toggleGroup(groupPerms: RolePermission[]) {
   const allSelected = isGroupAllSelected(groupPerms)
   const groupIds = groupPerms.map(p => p.id)
 
   if (allSelected) {
-    // Uncheck all in this group
     selectedPermissionIds.value = selectedPermissionIds.value.filter(id => !groupIds.includes(id))
   } else {
-    // Check all in this group
     const toAdd = groupIds.filter(id => !selectedPermissionIds.value.includes(id))
     selectedPermissionIds.value = [...selectedPermissionIds.value, ...toAdd]
   }
 }
 
 function selectAllPermissions() {
-  selectedPermissionIds.value = props.availablePermissions.map(p => p.id)
+  const source = permissionsList.value.length > 0 ? permissionsList.value : fallbackPermissions
+  selectedPermissionIds.value = source.map(p => p.id)
 }
 
 function deselectAllPermissions() {
@@ -158,27 +252,36 @@ async function handleSubmit() {
     isSubmitting.value = false
   }
 }
+
+onMounted(() => {
+  loadPermissions()
+})
 </script>
 
 <template>
   <div 
     v-if="isOpen" 
-    class="fixed inset-0 z-50 overflow-y-auto bg-black/60 backdrop-blur-xs flex items-center justify-center p-4 sm:p-6"
+    class="fixed inset-0 z-50 overflow-y-auto bg-black/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6"
     @click.self="emit('close')"
   >
     <div 
-      class="relative w-full max-w-2xl bg-white rounded-2xl shadow-2xl border border-slate-100 overflow-hidden transform transition-all animate-scale-in"
+      class="relative w-full max-w-3xl bg-white rounded-2xl shadow-2xl border border-slate-100 overflow-hidden transform transition-all animate-scale-in flex flex-col max-h-[92vh]"
       role="dialog"
       aria-modal="true"
     >
       <!-- Modal Header -->
-      <div class="px-6 py-4.5 bg-slate-50/80 border-b border-slate-100 flex items-center justify-between">
+      <div class="px-6 py-4.5 bg-slate-50/90 border-b border-slate-100 flex items-center justify-between shrink-0">
         <div>
-          <h3 class="text-base sm:text-lg font-bold text-slate-800">
-            {{ isEdit ? 'Edit Peran & Hak Akses' : 'Tambah Peran (Role) Baru' }}
-          </h3>
+          <div class="flex items-center gap-2">
+            <h3 class="text-base sm:text-lg font-bold text-slate-800">
+              {{ isEdit ? 'Edit Peran & Hak Akses Halaman' : 'Tambah Peran (Role) Baru' }}
+            </h3>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-red-50 text-[#E30613] border border-red-100">
+              RBAC
+            </span>
+          </div>
           <p class="text-xs text-slate-500 mt-0.5">
-            Tentukan halaman dan fitur apa saja yang dapat diakses oleh pengguna dengan peran ini.
+            Pilih halaman dan fitur apa saja yang dapat dibuka oleh staf dengan peran ini.
           </p>
         </div>
         <button 
@@ -189,8 +292,8 @@ async function handleSubmit() {
         </button>
       </div>
 
-      <!-- Modal Body -->
-      <form @submit.prevent="handleSubmit" class="p-6 space-y-5 max-h-[calc(85vh-130px)] overflow-y-auto">
+      <!-- Modal Body (Scrollable) -->
+      <form @submit.prevent="handleSubmit" class="p-6 space-y-5 overflow-y-auto flex-1">
         
         <!-- Error Alert -->
         <div 
@@ -244,7 +347,7 @@ async function handleSubmit() {
               />
             </div>
             <p class="text-[10.5px] text-slate-400">
-              Gunakan huruf kecil dan garis bawah (underscore).
+              Gunakan huruf kecil dan garis bawah (contoh: <code>telemarketing</code>).
             </p>
           </div>
         </div>
@@ -270,20 +373,25 @@ async function handleSubmit() {
 
         <!-- Permissions Configuration Matrix -->
         <div class="space-y-3 pt-3 border-t border-slate-100">
-          <div class="flex items-center justify-between">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
-              <span class="text-xs font-bold text-slate-800 uppercase tracking-wider">
-                Pilih Hak Akses Halaman &amp; Fitur
-              </span>
-              <p class="text-[11px] text-slate-500">
-                Centang halaman atau tindakan yang diizinkan untuk peran ini ({{ selectedPermissionIds.length }} izin dipilih).
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-bold text-slate-800 uppercase tracking-wider">
+                  Pilih Halaman &amp; Hak Akses Yang Diizinkan
+                </span>
+                <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-red-50 text-[#E30613] border border-red-100">
+                  {{ selectedPermissionIds.length }} izin dipilih
+                </span>
+              </div>
+              <p class="text-[11px] text-slate-500 mt-0.5">
+                Centang halaman mana saja yang boleh dibuka oleh peran ini di menu navigasi.
               </p>
             </div>
-            <div class="flex items-center gap-2">
+            <div class="flex items-center gap-2 shrink-0">
               <button 
                 type="button" 
                 @click="selectAllPermissions"
-                class="text-[11px] font-semibold text-[#E30613] hover:underline cursor-pointer"
+                class="px-2.5 py-1 text-xs font-bold text-[#E30613] hover:bg-red-50 rounded-lg transition-colors cursor-pointer"
               >
                 Pilih Semua
               </button>
@@ -291,52 +399,66 @@ async function handleSubmit() {
               <button 
                 type="button" 
                 @click="deselectAllPermissions"
-                class="text-[11px] font-semibold text-slate-500 hover:text-slate-700 cursor-pointer"
+                class="px-2.5 py-1 text-xs font-semibold text-slate-500 hover:text-slate-800 hover:bg-slate-100 rounded-lg transition-colors cursor-pointer"
               >
                 Batal Semua
               </button>
             </div>
           </div>
 
-          <!-- Grouped Modules Cards -->
-          <div class="space-y-3">
+          <!-- Loading state -->
+          <div v-if="isLoadingPermissions" class="py-8 text-center text-slate-400">
+            <Loader2 class="w-6 h-6 animate-spin text-[#E30613] mx-auto mb-2" />
+            <span class="text-xs">Memuat daftar modul dan halaman...</span>
+          </div>
+
+          <!-- Grouped Modules Cards (Grid of Pages) -->
+          <div v-else class="space-y-3">
             <div 
               v-for="(perms, groupKey) in groupedPermissions" 
               :key="groupKey"
-              class="rounded-xl border border-slate-200/90 bg-slate-50/50 p-3.5 transition-all"
+              class="rounded-xl border transition-all overflow-hidden"
+              :class="isGroupAllSelected(perms) 
+                ? 'border-[#E30613]/50 bg-red-50/15' 
+                : (isGroupPartiallySelected(perms) ? 'border-amber-300 bg-amber-50/10' : 'border-slate-200/90 bg-slate-50/40')"
             >
-              <!-- Group Header -->
-              <div class="flex items-center justify-between pb-2 mb-2 border-b border-slate-200/60">
-                <div class="flex items-center gap-2">
-                  <span class="text-base leading-none">{{ groupMetadata[groupKey]?.icon || '📁' }}</span>
-                  <span class="text-xs font-bold text-slate-800">
-                    {{ groupMetadata[groupKey]?.label || groupKey.toUpperCase() }}
-                  </span>
-                  <span class="text-[10px] text-slate-400 font-medium">
-                    ({{ perms.length }} izin)
-                  </span>
+              <!-- Group Header / Main Module Toggle -->
+              <div class="flex items-center justify-between p-3.5 bg-white/80 border-b border-slate-100">
+                <div class="flex items-center gap-2.5">
+                  <span class="text-xl leading-none">{{ groupMetadata[groupKey]?.icon || '📁' }}</span>
+                  <div>
+                    <span class="text-xs sm:text-sm font-bold text-slate-800 block">
+                      {{ groupMetadata[groupKey]?.label || groupKey.toUpperCase() }}
+                    </span>
+                    <span class="text-[11px] text-slate-400 block">
+                      {{ groupMetadata[groupKey]?.desc || 'Akses modul ' + groupKey }}
+                    </span>
+                  </div>
                 </div>
 
                 <button 
                   type="button"
                   @click="toggleGroup(perms)"
-                  class="text-[11px] font-medium text-slate-600 hover:text-[#E30613] flex items-center gap-1 cursor-pointer transition-colors"
+                  class="px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 cursor-pointer transition-colors"
+                  :class="isGroupAllSelected(perms)
+                    ? 'bg-red-50 text-[#E30613] hover:bg-red-100'
+                    : 'bg-slate-100 text-slate-600 hover:bg-slate-200'"
                 >
-                  <CheckSquare v-if="isGroupAllSelected(perms)" class="w-3.5 h-3.5 text-[#E30613]" />
-                  <Square v-else class="w-3.5 h-3.5 text-slate-400" />
-                  <span>{{ isGroupAllSelected(perms) ? 'Batal Grup' : 'Pilih Grup' }}</span>
+                  <CheckSquare v-if="isGroupAllSelected(perms)" class="w-4 h-4 text-[#E30613]" />
+                  <Square v-else class="w-4 h-4 text-slate-400" />
+                  <span>{{ isGroupAllSelected(perms) ? 'Akses Aktif' : 'Beri Akses' }}</span>
                 </button>
               </div>
 
-              <!-- Permission checkboxes grid -->
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <!-- Permission checkboxes inside this group -->
+              <div class="p-3 grid grid-cols-1 sm:grid-cols-2 gap-2 bg-slate-50/30">
                 <label 
                   v-for="p in perms" 
                   :key="p.id"
-                  class="flex items-start gap-2.5 p-2 rounded-lg bg-white border cursor-pointer select-none transition-colors"
+                  class="flex items-start gap-2.5 p-2 rounded-lg bg-white border cursor-pointer select-none transition-all shadow-2xs"
                   :class="selectedPermissionIds.includes(p.id) 
-                    ? 'border-[#E30613]/40 bg-red-50/20' 
-                    : 'border-slate-200/70 hover:border-slate-300'"
+                    ? 'border-[#E30613]/40 bg-red-50/20 ring-1 ring-[#E30613]/20' 
+                    : 'border-slate-200/70 hover:border-slate-300 hover:bg-slate-50'"
                 >
                   <input 
                     type="checkbox" 
@@ -360,18 +482,26 @@ async function handleSubmit() {
 
         </div>
 
-        <!-- Modal Footer Actions -->
-        <div class="pt-4 border-t border-slate-100 flex items-center justify-end gap-3">
+      </form>
+
+      <!-- Modal Footer Actions (Fixed at bottom) -->
+      <div class="p-4 px-6 bg-slate-50/90 border-t border-slate-100 flex items-center justify-between gap-3 shrink-0">
+        <div class="text-xs text-slate-500 hidden sm:block">
+          <span class="font-bold text-slate-800">{{ selectedPermissionIds.length }}</span> izin halaman dipilih untuk peran ini.
+        </div>
+
+        <div class="flex items-center gap-3 ml-auto">
           <button 
             type="button"
             @click="emit('close')"
-            class="px-4 py-2.5 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-50 text-xs font-semibold transition-colors cursor-pointer"
+            class="px-4 py-2.5 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-100 text-xs font-semibold transition-colors cursor-pointer"
           >
             Batal
           </button>
 
           <button 
-            type="submit"
+            type="button"
+            @click="handleSubmit"
             :disabled="isSubmitting"
             class="px-5 py-2.5 rounded-xl bg-[#E30613] hover:bg-[#C90510] text-white text-xs font-semibold flex items-center gap-2 shadow-sm transition-all cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
           >
@@ -379,8 +509,8 @@ async function handleSubmit() {
             <span>{{ isEdit ? 'Simpan Perubahan Peran' : 'Buat Peran Baru' }}</span>
           </button>
         </div>
+      </div>
 
-      </form>
     </div>
   </div>
 </template>
@@ -394,4 +524,3 @@ async function handleSubmit() {
   animation: scaleIn 0.15s ease-out;
 }
 </style>
-

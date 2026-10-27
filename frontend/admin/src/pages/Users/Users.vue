@@ -149,6 +149,7 @@ watch(activeTab, (newTab) => {
     fetchUsers(1)
   } else {
     fetchStatsAndRoles()
+    fetchPermissions()
   }
 })
 
@@ -198,14 +199,16 @@ function onUserDeleted() {
 }
 
 // Actions: Role
-function openAddRole() {
+async function openAddRole() {
   roleToEdit.value = null
   isRoleModalOpen.value = true
+  await fetchPermissions()
 }
 
-function openEditRole(r: RoleItem) {
+async function openEditRole(r: RoleItem) {
   roleToEdit.value = r
   isRoleModalOpen.value = true
+  await fetchPermissions()
 }
 
 function openDeleteRole(r: RoleItem) {
