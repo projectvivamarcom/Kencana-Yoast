@@ -227,20 +227,27 @@ async function handleSubmit() {
 
   isSubmitting.value = true
 
+  const source = permissionsList.value.length > 0 ? permissionsList.value : fallbackPermissions
+  const selectedNames = source
+    .filter(p => selectedPermissionIds.value.includes(p.id))
+    .map(p => p.name)
+
   try {
     if (isEdit.value && props.roleToEdit) {
       await userService.updateRole(props.roleToEdit.id, {
         name: isCoreRole.value ? undefined : cleanName,
         label: label.value.trim(),
         description: description.value.trim() || undefined,
-        permission_ids: selectedPermissionIds.value
+        permission_ids: selectedPermissionIds.value,
+        permissions: selectedNames
       })
     } else {
       await userService.createRole({
         name: cleanName,
         label: label.value.trim(),
         description: description.value.trim() || undefined,
-        permission_ids: selectedPermissionIds.value
+        permission_ids: selectedPermissionIds.value,
+        permissions: selectedNames
       })
     }
 

@@ -131,7 +131,8 @@ export const userService = {
     name: string
     label: string
     description?: string
-    permission_ids: number[]
+    permission_ids?: number[]
+    permissions?: string[]
   }): Promise<{ status: string; message: string; data: RoleItem }> {
     const res = await laravelClient.post<{ status: string; message: string; data: RoleItem }>(
       '/admin/users/roles',
@@ -146,7 +147,8 @@ export const userService = {
       name?: string
       label: string
       description?: string
-      permission_ids: number[]
+      permission_ids?: number[]
+      permissions?: string[]
     }
   ): Promise<{ status: string; message: string; data: RoleItem }> {
     const res = await laravelClient.put<{ status: string; message: string; data: RoleItem }>(

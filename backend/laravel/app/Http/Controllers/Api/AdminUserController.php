@@ -375,8 +375,8 @@ class AdminUserController extends Controller
             'name' => ['required', 'string', 'max:50', 'unique:roles,name', 'regex:/^[a-z0-9_]+$/'],
             'label' => ['required', 'string', 'max:100'],
             'description' => ['nullable', 'string', 'max:255'],
-            'permission_ids' => ['array'],
-            'permission_ids.*' => ['integer', 'exists:permissions,id'],
+            'permission_ids' => ['nullable', 'array'],
+            'permissions' => ['nullable', 'array'],
         ], [
             'name.required' => 'Kode peran (identifier) wajib diisi.',
             'name.unique' => 'Kode peran sudah digunakan.',
@@ -400,8 +400,26 @@ class AdminUserController extends Controller
             'description' => $validated['description'] ?? null,
         ]);
 
-        if (!empty($validated['permission_ids'])) {
-            $role->permissions()->sync($validated['permission_ids']);
+        // Resolve permission IDs by either ID or string name
+        $rawPerms = $request->input('permission_ids', []);
+        $rawNames = $request->input('permissions', []);
+        $ids = [];
+        $names = is_array($rawNames) ? $rawNames : [];
+        if (is_array($rawPerms)) {
+            foreach ($rawPerms as $p) {
+                if (is_numeric($p)) {
+                    $ids[] = (int) $p;
+                } elseif (is_string($p)) {
+                    $names[] = $p;
+                }
+            }
+        }
+        $fromIds = !empty($ids) ? Permission::whereIn('id', $ids)->pluck('id')->toArray() : [];
+        $fromNames = !empty($names) ? Permission::whereIn('name', $names)->pluck('id')->toArray() : [];
+        $validPermIds = array_values(array_unique(array_merge($fromIds, $fromNames)));
+
+        if (!empty($validPermIds)) {
+            $role->permissions()->sync($validPermIds);
         }
 
         $role->load(['permissions:id,name,group,description'])->loadCount('users');
@@ -432,8 +450,8 @@ class AdminUserController extends Controller
         $rules = [
             'label' => ['required', 'string', 'max:100'],
             'description' => ['nullable', 'string', 'max:255'],
-            'permission_ids' => ['array'],
-            'permission_ids.*' => ['integer', 'exists:permissions,id'],
+            'permission_ids' => ['nullable', 'array'],
+            'permissions' => ['nullable', 'array'],
         ];
 
         if (!$isCoreRole && $request->has('name') && $request->input('name') !== $role->name) {
@@ -470,8 +488,28 @@ class AdminUserController extends Controller
         if ($role->name === 'super_admin') {
             $allPermIds = Permission::pluck('id')->toArray();
             $role->permissions()->sync($allPermIds);
-        } elseif (isset($validated['permission_ids'])) {
-            $role->permissions()->sync($validated['permission_ids']);
+        } else {
+            // Resolve permissions from permission_ids or permissions array
+            $rawPerms = $request->input('permission_ids', []);
+            $rawNames = $request->input('permissions', []);
+            $ids = [];
+            $names = is_array($rawNames) ? $rawNames : [];
+            if (is_array($rawPerms)) {
+                foreach ($rawPerms as $p) {
+                    if (is_numeric($p)) {
+                        $ids[] = (int) $p;
+                    } elseif (is_string($p)) {
+                        $names[] = $p;
+                    }
+                }
+            }
+            $fromIds = !empty($ids) ? Permission::whereIn('id', $ids)->pluck('id')->toArray() : [];
+            $fromNames = !empty($names) ? Permission::whereIn('name', $names)->pluck('id')->toArray() : [];
+            $validPermIds = array_values(array_unique(array_merge($fromIds, $fromNames)));
+
+            if ($request->has('permission_ids') || $request->has('permissions')) {
+                $role->permissions()->sync($validPermIds);
+            }
         }
 
         $role->load(['permissions:id,name,group,description'])->loadCount('users');
