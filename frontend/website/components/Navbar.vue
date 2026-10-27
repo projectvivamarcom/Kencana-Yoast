@@ -24,7 +24,9 @@ const perusahaanSubmenu = [
 
 // Helper otomatis melampirkan riwayat chat MiCan saat klik Konsultasi Gratis
 const getWhatsAppConsultationUrl = () => {
-  if (typeof window === 'undefined') return 'https://wa.me/6281131158000'
+  const defaultMsg = `Halo KENCANA 👋\n\nSaya ingin berkonsultasi mengenai produk KENCANA yang saya temukan melalui website dan mendapatkan penawaran harga resmi.\n\nMohon informasi mengenai harga produk, ketersediaan stok, serta promo atau diskon untuk kebutuhan proyek saya.\n\nTerima kasih!`
+
+  if (typeof window === 'undefined') return `https://wa.me/6281131158000?text=${encodeURIComponent(defaultMsg)}`
   try {
     const raw = localStorage.getItem('mican_chat_history_v1')
     if (raw) {
@@ -33,7 +35,7 @@ const getWhatsAppConsultationUrl = () => {
         ? messages.filter((m: any) => m.id !== 'msg-welcome-1')
         : []
       if (userInteractions.length > 0) {
-        let msg = `Halo Tim Halo KENCANA, saya ingin konsultasi produk & penawaran harga resmi dari Website Kencana.\n\n`
+        let msg = `Halo KENCANA 👋\n\nSaya ingin berkonsultasi mengenai produk KENCANA yang saya temukan melalui website dan mendapatkan penawaran harga resmi.\n\n`
         msg += `📋 *RIWAYAT KONSULTASI SAYA DI CHATBOT MICAN:*\n`
         const recent = userInteractions.slice(-8)
         recent.forEach((item: any) => {
@@ -54,14 +56,14 @@ const getWhatsAppConsultationUrl = () => {
             msg += `🤖 *MiCan*: ${shortBot}\n`
           }
         })
-        msg += `\nMohon dibantu info penawaran harga resmi, ketersediaan stok, dan diskon proyeknya ya. Terima kasih! 🙏`
+        msg += `\nMohon informasi mengenai harga produk, ketersediaan stok, serta promo atau diskon untuk kebutuhan proyek saya.\n\nTerima kasih!`
         return `https://wa.me/6281131158000?text=${encodeURIComponent(msg)}`
       }
     }
   } catch (e) {
     console.warn('Gagal membaca riwayat chat:', e)
   }
-  return `https://wa.me/6281131158000?text=${encodeURIComponent('Halo Tim Halo KENCANA, saya ingin konsultasi produk baja ringan dan penawaran harga resmi dari Website Kencana.')}`
+  return `https://wa.me/6281131158000?text=${encodeURIComponent(defaultMsg)}`
 }
 
 const handleWaClick = (e: MouseEvent) => {

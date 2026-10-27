@@ -480,45 +480,66 @@ const handleConsultationSubmit = async () => {
   isSubmittingConsultation.value = true
 
   let categoryName = ''
-  let details = ''
+  let rincianMaterial = ''
+  let estimasiKebutuhan = ''
 
   if (activeTab.value === 'rangkaAtap' && roofResults.value) {
     categoryName = `Rangka Atap Baja Ringan (${roofInputs.value.roofType})`
-    details = `
-- Model Atap: ${roofInputs.value.roofType}
-- Dimensi: ${roofInputs.value.lebarAtap}m x ${roofInputs.value.panjangAtap}m | Kemiringan: ${roofInputs.value.sudutKemiringan}° | Overstek: ${roofInputs.value.overstek}m
-- Luas Volume Atap: ${roofResults.value.volumeAtap} m²
-- Kebutuhan Kanal C KENCANA: ${roofResults.value.jumlahKanalCRounded} Batang
-- Kebutuhan Reng KENCANA: ${roofResults.value.jumlahRengRounded} Batang
-- Kebutuhan Sekrup SDS: ${formatNumber(roofResults.value.jumlahSekrup)} Pcs`.trim()
+    rincianMaterial = [
+      'Kategori: Rangka Atap Baja Ringan',
+      `Model atap: ${roofInputs.value.roofType}`,
+      `Dimensi bangunan: ${roofInputs.value.lebarAtap}m x ${roofInputs.value.panjangAtap}m`,
+      `Kemiringan atap: ${roofInputs.value.sudutKemiringan}°`,
+      `Overstek: ${roofInputs.value.overstek}m`,
+      `Estimasi luas atap: ${roofResults.value.volumeAtap} m²`
+    ].join('\n')
+    estimasiKebutuhan = [
+      `- Kanal C KENCANA: ${roofResults.value.jumlahKanalCRounded} Batang`,
+      `- Reng KENCANA: ${roofResults.value.jumlahRengRounded} Batang`,
+      `- Sekrup SDS: ${formatNumber(roofResults.value.jumlahSekrup)} Pcs`
+    ].join('\n')
   } else if (activeTab.value === 'kebutuhanAtap' && atapResults.value) {
     categoryName = `Penutup Atap (${getAtapProfileLabel(atapInputs.value.jenisAtap)})`
-    details = `
-- Profil Atap: ${getAtapProfileLabel(atapInputs.value.jenisAtap)}
-- Model Atap: ${atapInputs.value.modelAtap}
-- Dimensi: Panjang Lereng ${atapInputs.value.panjangAtap}m x Lebar Bentang ${atapInputs.value.lebarAtap}m
-- Total Lembar Order: ${atapResults.value.totalLembarOrder} Lembar
-- Total Meter Order: ${atapResults.value.totalMeterOrder} m'
-- Fixing Strap: ${atapResults.value.fixingStrap} Pcs
-- Sekrup Pengikat: ${atapResults.value.jumlahSekrup} Pcs`.trim()
+    rincianMaterial = [
+      'Kategori: Penutup Atap',
+      `Profil atap: ${getAtapProfileLabel(atapInputs.value.jenisAtap)}`,
+      `Model atap: ${atapInputs.value.modelAtap}`,
+      `Dimensi bangunan: Panjang Lereng ${atapInputs.value.panjangAtap}m x Lebar Bentang ${atapInputs.value.lebarAtap}m`
+    ].join('\n')
+    estimasiKebutuhan = [
+      `- Total Lembar Order: ${atapResults.value.totalLembarOrder} Lembar`,
+      `- Total Meter Order: ${atapResults.value.totalMeterOrder} m'`,
+      `- Fixing Strap: ${atapResults.value.fixingStrap} Pcs`,
+      `- Sekrup Pengikat: ${atapResults.value.jumlahSekrup} Pcs`
+    ].join('\n')
   } else if (activeTab.value === 'paraPara' && paraParaResults.value) {
     categoryName = `Para - para (${paraParaInputs.value.tipeParaPara})`
-    details = `
-- Tipe Para-Para: ${paraParaInputs.value.tipeParaPara}
-- Dimensi Area: ${paraParaInputs.value.panjangArea / 1000}m x ${paraParaInputs.value.lebarArea / 1000}m (${paraParaResults.value.area} m²)
-- Batang Hollow KENCANA: ${paraParaResults.value.jumlahParaPara} Batang
-- Total Panjang Hollow: ${paraParaResults.value.totalPanjangParaPara} m
-- Gantungan Hanger: ${paraParaResults.value.jumlahHanger} Batang
-- Braket L: ${paraParaResults.value.braketL} Pcs | Tie Rod: ${paraParaResults.value.tieRod} Pcs`.trim()
+    rincianMaterial = [
+      'Kategori: Para - para',
+      `Tipe para-para: ${paraParaInputs.value.tipeParaPara}`,
+      `Dimensi area: ${paraParaInputs.value.panjangArea / 1000}m x ${paraParaInputs.value.lebarArea / 1000}m (${paraParaResults.value.area} m²)`
+    ].join('\n')
+    estimasiKebutuhan = [
+      `- Batang Hollow KENCANA: ${paraParaResults.value.jumlahParaPara} Batang`,
+      `- Total Panjang Hollow: ${paraParaResults.value.totalPanjangParaPara} m`,
+      `- Gantungan Hanger: ${paraParaResults.value.jumlahHanger} Batang`,
+      `- Braket L: ${paraParaResults.value.braketL} Pcs`,
+      `- Tie Rod: ${paraParaResults.value.tieRod} Pcs`
+    ].join('\n')
   } else if (activeTab.value === 'furing' && furingResults.value) {
     categoryName = `Furing Plafon (${furingInputs.value.tipeFuring})`
-    details = `
-- Tipe Furing: ${furingInputs.value.tipeFuring} (${furingInputs.value.tebalFuring} mm)
-- Dimensi Plafon: ${furingInputs.value.panjangArea / 1000}m x ${furingInputs.value.lebarArea / 1000}m
-- Status Keamanan: ${furingResults.value.statusIzin} (Lendutan ${furingResults.value.lendutanMaksimum} mm <= Izin ${furingResults.value.izin} mm)
-- Batang Furing: ${furingResults.value.jumlahBatangFuring} Batang (${furingResults.value.totalPanjangFuringM} m)
-- Batang Hanger: ${furingResults.value.jumlahBatangHanger} Batang
-- Bracket L: ${furingResults.value.jumlahBracketL} Pcs | Tie Rod: ${furingResults.value.jumlahTieRod} Pcs`.trim()
+    rincianMaterial = [
+      'Kategori: Furing Plafon',
+      `Tipe furing: ${furingInputs.value.tipeFuring} (${furingInputs.value.tebalFuring} mm)`,
+      `Dimensi plafon: ${furingInputs.value.panjangArea / 1000}m x ${furingInputs.value.lebarArea / 1000}m`,
+      `Status keamanan: ${furingResults.value.statusIzin} (Lendutan ${furingResults.value.lendutanMaksimum} mm <= Izin ${furingResults.value.izin} mm)`
+    ].join('\n')
+    estimasiKebutuhan = [
+      `- Batang Furing: ${furingResults.value.jumlahBatangFuring} Batang (${furingResults.value.totalPanjangFuringM} m)`,
+      `- Batang Hanger: ${furingResults.value.jumlahBatangHanger} Batang`,
+      `- Bracket L: ${furingResults.value.jumlahBracketL} Pcs`,
+      `- Tie Rod: ${furingResults.value.jumlahTieRod} Pcs`
+    ].join('\n')
   }
 
   // Save Quotation Lead & Estimation into Member History Database
@@ -535,6 +556,8 @@ const handleConsultationSubmit = async () => {
     furing: furingResults.value
   }
 
+  const displaySource = finalSource === 'Website' ? 'Website KENCANA' : finalSource
+
   try {
     await saveEstimation({
       calculation_type: activeTab.value,
@@ -547,7 +570,7 @@ const handleConsultationSubmit = async () => {
       },
       results: resultsMap[activeTab.value] || {},
       total_cost: resultsMap[activeTab.value]?.totalBiayaMaterial || undefined,
-      notes: `Sumber Info: ${finalSource} | Pemohon: ${clientName.value.trim()} (WA: ${clientPhone.value.trim()})`
+      notes: `Sumber Info: ${displaySource} | Pemohon: ${clientName.value.trim()} (WA: ${clientPhone.value.trim()})`
     })
 
     saveSuccessToast.value = true
@@ -560,19 +583,30 @@ const handleConsultationSubmit = async () => {
     isSubmittingConsultation.value = false
   }
 
-  const message = `Halo Tim Halo KENCANA,
+  const message = `Halo KENCANA 👋
 
-Saya ingin konsultasi teknis dan penawaran material resmi untuk hasil estimasi kalkulator:
-------------------------------------------
-Kategori: ${categoryName}
-Nama Pemohon: ${clientName.value.trim()}
-No. Telepon/WA: ${clientPhone.value.trim()}
-Sumber Info: ${finalSource}
+Saya ingin berkonsultasi mengenai kebutuhan material baja ringan berdasarkan hasil estimasi kalkulator KENCANA. Saya juga ingin mendapatkan informasi harga dan ketersediaan material dari distributor resmi terdekat.
 
-RINCIAN ESTIMASI KEBUTUHAN:
-${details}
-------------------------------------------
-Mohon informasi ketersediaan material terdekat, harga distributor resmi KENCANA, serta layanan analisis gambar kerja MaxiCAD jika diperlukan. Terima kasih.`
+INFORMASI PEMOHON
+Nama: ${clientName.value.trim()}
+No. Telepon/WhatsApp: ${clientPhone.value.trim()}
+Sumber informasi: ${displaySource}
+
+RINCIAN ESTIMASI KEBUTUHAN MATERIAL
+${rincianMaterial}
+
+ESTIMASI KEBUTUHAN MATERIAL
+${estimasiKebutuhan}
+
+Mohon informasi mengenai:
+
+1. Ketersediaan material dan distributor resmi KENCANA terdekat.
+2. Estimasi harga material sesuai kebutuhan di atas.
+3. Konsultasi teknis serta layanan analisis gambar kerja MaxiCAD apabila diperlukan.
+
+Mohon bantuannya untuk meninjau hasil estimasi tersebut sebelum saya melanjutkan pembelian.
+
+Terima kasih.`
 
   const waUrl = `https://wa.me/6281131158000?text=${encodeURIComponent(message)}`
   if (typeof window !== 'undefined') {

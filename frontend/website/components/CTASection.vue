@@ -5,6 +5,8 @@ import { MessageCircle, Mail, Send, CheckCircle2, PhoneCall } from 'lucide-vue-n
 const email = ref('')
 const isSubscribed = ref(false)
 
+const waConsultationUrl = `https://wa.me/6281131158000?text=${encodeURIComponent('Halo KENCANA 👋\n\nSaya ingin berkonsultasi mengenai produk KENCANA yang saya temukan melalui website dan mendapatkan penawaran harga resmi.\n\nMohon informasi mengenai harga produk, ketersediaan stok, serta promo atau diskon untuk kebutuhan proyek saya.\n\nTerima kasih!')}`
+
 const handleSubscribe = () => {
   if (email.value && email.value.includes('@')) {
     isSubscribed.value = true
@@ -42,7 +44,7 @@ const handleSubscribe = () => {
           <!-- Direct Action Buttons -->
           <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-2">
             <a 
-              href="https://wa.me/6281131158000?text=Halo%20Kencana,%20saya%20ingin%20konsultasi%20penawaran%20harga%20dan%20katalog"
+              :href="waConsultationUrl"
               target="_blank" 
               rel="noopener noreferrer"
               class="px-7 py-3.5 rounded-xl bg-kencana-red hover:bg-kencana-redDark text-white font-bold text-sm shadow-lg shadow-red-900/50 flex items-center space-x-2 transition-all transform hover:-translate-y-0.5 active:translate-y-0"

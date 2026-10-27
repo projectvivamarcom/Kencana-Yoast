@@ -9,6 +9,7 @@ useHead(() => {
   const gsc = settings.google_site_verification?.trim()
   const gaId = settings.google_analytics_id?.trim()
   const gtmId = settings.google_tag_manager_id?.trim()
+  const googleAdsId = settings.google_ads_id?.trim() || 'AW-574466501'
 
   const metaList: Array<{ name: string; content: string }> = []
   if (gsc) {
@@ -20,15 +21,24 @@ useHead(() => {
 
   const scriptList: Array<Record<string, any>> = []
 
-  // Google Analytics 4 (gtag.js)
-  if (gaId) {
+  // Google Tag (gtag.js) - Google Ads & Google Analytics
+  const primaryGtagId = googleAdsId || gaId
+  if (primaryGtagId) {
+    const configStatements: string[] = []
+    if (googleAdsId) {
+      configStatements.push(`gtag('config', '${googleAdsId}');`)
+    }
+    if (gaId && gaId !== googleAdsId) {
+      configStatements.push(`gtag('config', '${gaId}');`)
+    }
+
     scriptList.push(
       {
-        src: `https://www.googletagmanager.com/gtag/js?id=${gaId}`,
+        src: `https://www.googletagmanager.com/gtag/js?id=${primaryGtagId}`,
         async: true
       },
       {
-        innerHTML: `window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', '${gaId}');`,
+        innerHTML: `window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); ${configStatements.join(' ')}`,
         type: 'text/javascript'
       }
     )

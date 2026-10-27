@@ -6,6 +6,7 @@ export interface GlobalSeoSettings {
   google_site_verification?: string
   google_analytics_id?: string
   google_tag_manager_id?: string
+  google_ads_id?: string
   twitter_card_default?: string
   og_locale?: string
   schema_org_type?: string
@@ -37,6 +38,7 @@ export const useSeoSettings = () => {
         google_site_verification: '',
         google_analytics_id: '',
         google_tag_manager_id: '',
+        google_ads_id: 'AW-574466501',
         twitter_card_default: 'summary_large_image',
         schema_org_name: 'PT Kencana Maju Bersama',
         schema_org_url: '/',
@@ -52,6 +54,7 @@ export const useSeoSettings = () => {
       google_site_verification: '',
       google_analytics_id: '',
       google_tag_manager_id: '',
+      google_ads_id: 'AW-574466501',
       twitter_card_default: 'summary_large_image',
       schema_org_name: 'PT Kencana Maju Bersama',
       schema_org_url: '/',
@@ -63,4 +66,3 @@ export const useSeoSettings = () => {
     seoSettings
   }
 }
-

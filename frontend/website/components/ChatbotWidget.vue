@@ -745,15 +745,15 @@ const buildWhatsAppHistoryMessage = (): string => {
   const userInteractions = messages.value.filter(m => m.id !== 'msg-welcome-1')
 
   if (isEn.value) {
-    let msg = `Halo Tim Halo KENCANA, saya ingin konsultasi produk & penawaran harga resmi dari Website Kencana.\n\n`
+    let msg = `Halo KENCANA 👋\n\nI would like to consult regarding KENCANA products found through the website and obtain an official price quotation.\n\n`
     if (userInteractions.length > 0) {
-      msg += `📋 *RIWAYAT KONSULTASI SAYA DI CHATBOT MICAN:*\n`
+      msg += `📋 *MY CONSULTATION HISTORY ON MICAN CHATBOT:*\n`
       const recent = userInteractions.slice(-10)
       recent.forEach((item) => {
         const isBot = item.role === 'assistant'
         const summary = summarizeContentForWhatsApp(item.content, isBot)
         if (!isBot) {
-          const imgNote = item.image ? ' [📷 Lampiran Foto]' : ''
+          const imgNote = item.image ? ' [📷 Photo Attachment]' : ''
           msg += `👤 *User*: ${summary}${imgNote}\n`
         } else {
           msg += `🤖 *MiCan*: ${summary}\n`
@@ -761,12 +761,12 @@ const buildWhatsAppHistoryMessage = (): string => {
       })
       msg += `\n`
     }
-    msg += `Mohon dibantu informasi penawaran harga resmi, ketersediaan stok, dan diskon proyek ya. Terima kasih! 🙏`
-    return msg
+    msg += `Please provide information regarding product prices, stock availability, and promo or project discounts for my project needs.\n\nThank you!`
+    return msg.trim()
   }
 
   // Bahasa Indonesia
-  let msg = `Halo Tim Halo KENCANA, saya ingin konsultasi produk & penawaran harga resmi dari Website Kencana.\n\n`
+  let msg = `Halo KENCANA 👋\n\nSaya ingin berkonsultasi mengenai produk KENCANA yang saya temukan melalui website dan mendapatkan penawaran harga resmi.\n\n`
   if (userInteractions.length > 0) {
     msg += `📋 *RIWAYAT KONSULTASI SAYA DI CHATBOT MICAN:*\n`
     const recent = userInteractions.slice(-10)
@@ -782,8 +782,8 @@ const buildWhatsAppHistoryMessage = (): string => {
     })
     msg += `\n`
   }
-  msg += `Mohon dibantu info penawaran harga resmi, ketersediaan stok, dan diskon proyeknya ya. Terima kasih! 🙏`
-  return msg
+  msg += `Mohon informasi mengenai harga produk, ketersediaan stok, serta promo atau diskon untuk kebutuhan proyek saya.\n\nTerima kasih!`
+  return msg.trim()
 }
 
 // Helper mendapatkan tautan WhatsApp dengan riwayat terenkode

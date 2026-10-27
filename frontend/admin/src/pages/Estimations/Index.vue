@@ -36,6 +36,7 @@ import {
   Hash
 } from 'lucide-vue-next'
 import { laravelClient } from '../../services/http/laravelClient'
+import { useAuthStore } from '../../stores/authStore'
 import PageHeader from '../../components/common/PageHeader.vue'
 import AdminNotice from '../../components/common/AdminNotice.vue'
 import ConfirmDeleteModal from '../../components/common/ConfirmDeleteModal.vue'
@@ -89,6 +90,7 @@ interface StatsSummary {
 }
 
 // State
+const authStore = useAuthStore()
 const estimations = ref<EstimationLead[]>([])
 const stats = ref<StatsSummary>({
   total: 0,
@@ -549,6 +551,8 @@ const cleanPhone = (phone?: string) => {
   let cleaned = phone.replace(/[^0-9]/g, '')
   if (cleaned.startsWith('0')) {
     cleaned = '62' + cleaned.slice(1)
+  } else if (!cleaned.startsWith('62') && cleaned.length >= 8) {
+    cleaned = '62' + cleaned
   }
   return cleaned
 }
@@ -558,11 +562,26 @@ const getAdminWhatsAppLink = (item: EstimationLead) => {
   const phone = item.inputs?.client_phone || item.user?.phone
   if (!phone) return ''
   const phoneFormatted = cleanPhone(phone)
-  const name = item.inputs?.client_name || item.user?.name || 'Bapak/Ibu'
-  const ticket = item.ticket_code || `EST-${String(item.id).padStart(5, '0')}`
-  const categoryLabel = typeBadges[item.calculation_type]?.label || item.calculation_type
 
-  const text = `Halo Bapak/Ibu ${name},\n\nKami dari Tim Kencana Pusat melihat Anda sempat membuat estimasi ${categoryLabel} di website Kencana [No. Tiket: #${ticket}] dan terhubung ke WhatsApp resmi Halo KENCANA.\n\nKami ingin memastikan apakah konsultasi Anda dengan tim Halo KENCANA kami sudah berjalan lancar atau ada kebutuhan teknis & penawaran resmi dari tim sales kantor/cabang kami yang perlu kami bantu lebih lanjut?\n\nTerima kasih.`
+  // Customer Name Greeting
+  const rawCustomerName = (item.inputs?.client_name || item.user?.name || '').trim()
+  const cleanCustomerName = rawCustomerName.replace(/^(bapak|ibu|pak|bu)\s+/i, '').trim()
+  const greeting = cleanCustomerName ? `Halo Bapak/Ibu ${cleanCustomerName} 👋` : 'Halo Bapak/Ibu 👋'
+
+  // Ticket Code
+  const rawTicket = item.ticket_code || `EST-${String(item.id).padStart(5, '0')}`
+  const ticket = rawTicket.startsWith('#') ? rawTicket : `#${rawTicket}`
+
+  // Material category label
+  const materialTypeMap: Record<string, string> = {
+    rangkaAtap: 'Rangka Atap',
+    kebutuhanAtap: 'Penutup Atap',
+    paraPara: 'Plafon Para-Para',
+    furing: 'Furing Plafon'
+  }
+  const materialCategory = materialTypeMap[item.calculation_type] || typeBadges[item.calculation_type]?.label || item.calculation_type || 'Baja Ringan'
+
+  const text = `${greeting}\n\nNo. Tiket: ${ticket}\n\nTerima kasih telah menggunakan Kalkulator KENCANA dan mengajukan permintaan penawaran material ${materialCategory}.\n\nSaya [.....] dari KENCANA, siap membantu menindaklanjuti kebutuhan Anda, mulai dari informasi harga dan ketersediaan material hingga konsultasi teknis jika diperlukan.\n\nAgar penawaran lebih sesuai, mohon informasikan lokasi proyek jika belum tercantum pada data estimasi. Jika memiliki gambar kerja atau membutuhkan analisis melalui layanan MaxiCAD, Anda juga dapat mengirimkannya melalui chat ini.\n\nTerima kasih telah mempercayakan kebutuhan baja ringan Anda kepada KENCANA. Saya siap membantu Anda dalam proses selanjutnya. 🙏`
 
   return `https://wa.me/${phoneFormatted}?text=${encodeURIComponent(text)}`
 }
