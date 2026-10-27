@@ -17,6 +17,20 @@ export default defineNuxtConfig({
   ],
 
   routeRules: {
+    '/**': {
+      headers: {
+        'Cache-Control': 'no-cache, no-store, must-revalidate',
+        'Pragma': 'no-cache',
+        'Expires': '0',
+        'Cloudflare-CDN-Cache-Control': 'no-cache, no-store, must-revalidate',
+        'CDN-Cache-Control': 'no-cache, no-store, must-revalidate'
+      }
+    },
+    '/_nuxt/**': {
+      headers: {
+        'Cache-Control': 'public, max-age=31536000, immutable'
+      }
+    },
     ...(process.env.NODE_ENV === 'production' ? {} : {
       '/api/v1/**': { proxy: 'http://127.0.0.1:8080/api/v1/**' },
       '/uploads/**': { proxy: 'http://127.0.0.1:8080/uploads/**' },

@@ -1,5 +1,16 @@
 PassengerEnabled off
 
+<IfModule mod_headers.c>
+    # Cegah Cloudflare meng-cache index.html Admin
+    <FilesMatch "\.(html|htm)$">
+        Header set Cache-Control "no-cache, no-store, must-revalidate"
+        Header set Pragma "no-cache"
+        Header set Expires "0"
+        Header set Cloudflare-CDN-Cache-Control "no-cache, no-store, must-revalidate"
+        Header set CDN-Cache-Control "no-cache, no-store, must-revalidate"
+    </FilesMatch>
+</IfModule>
+
 <IfModule mod_rewrite.c>
     RewriteEngine On
     RewriteBase /admin/
@@ -8,4 +19,3 @@ PassengerEnabled off
     RewriteCond %{REQUEST_FILENAME} !-d
     RewriteRule . /admin/index.html [L]
 </IfModule>
-
