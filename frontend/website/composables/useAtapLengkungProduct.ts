@@ -166,7 +166,7 @@ export const useAtapLengkungProduct = () => {
     technicalBannerText:
       'Memiliki alur pengaman sehingga aman dari kebocoran saat dipasang walaupun produk sudah dilengkung.',
     technicalDrawingImage: '/assets/roofing-walling/atap/spek-atap-lengkung.png',
-    model3dUrl: '/assets/roofing-walling/atap/Atap-Lengkung.glb',
+    model3dUrl: '/assets/roofing-walling/atap/atap-lengkung.png',
     installationVideoUrl: 'https://www.youtube-nocookie.com/embed/N5GcDnf1gok'
   }
 

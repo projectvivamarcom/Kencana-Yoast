@@ -114,33 +114,37 @@ useHead({
       @open-technical-drawing="openTechnicalDrawing"
     />
 
-    <!-- 4. Sticky Red Navigation Pill Bar -->
-    <ProductStickyNav
-      :sections="navSections"
-      v-model:active-section="activeNavSection"
-    />
-
-    <!-- 5. Main Product Content Sections Container -->
-    <main class="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-10 sm:space-y-12">
-      <!-- Unified Specifications & Features Card Box matching live site (radial-gradient) -->
-      <div
-        class="w-full rounded-2xl sm:rounded-3xl border border-slate-200/80 p-5 sm:p-7 lg:p-9 shadow-xs transition-all"
-        style="background: radial-gradient(ellipse at center, #FFFFFF 40%, #F0F0F0 100%);"
-      >
-        <RoofingSpecifications
-          :metrics="keyMetrics"
-          :spec-details="specDetails"
-          :model3d-url="productData.model3dUrl"
-          :swatches="colorSwatches"
-          :clean-typography="true"
-        />
-
-      <!-- Fitur & Keunggulan: Clean HTML Typography with Modern Lucide Icons -->
-      <RoofingFeatures
-        :features="features"
+    <!-- 4. Sticky Red Navigation Pill Bar & Unified Specifications Container -->
+    <div class="relative">
+      <ProductStickyNav
+        :sections="navSections"
+        v-model:active-section="activeNavSection"
       />
-      </div>
 
+      <div class="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8 pb-6">
+        <!-- Unified Specifications & Features Card Box matching live site (radial-gradient) -->
+        <div
+          class="w-full rounded-2xl sm:rounded-3xl border border-slate-200/80 p-5 sm:p-7 lg:p-9 shadow-xs transition-all"
+          style="background: radial-gradient(ellipse at center, #FFFFFF 40%, #F0F0F0 100%);"
+        >
+          <RoofingSpecifications
+            :metrics="keyMetrics"
+            :spec-details="specDetails"
+            :model3d-url="productData.model3dUrl"
+            :swatches="colorSwatches"
+            :clean-typography="true"
+          />
+
+          <!-- Fitur & Keunggulan: Clean HTML Typography with Modern Lucide Icons -->
+          <RoofingFeatures
+            :features="features"
+          />
+        </div>
+      </div>
+    </div>
+
+    <!-- 5. Main Product Content Sections Container (Accessories & Others) -->
+    <main class="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-10 sm:space-y-12">
       <!-- Aksesoris & Penunjang: Pure HTML Cards with Clean Photos -->
       <RoofingAccessories
         :accessories="accessories"
