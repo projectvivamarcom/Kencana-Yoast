@@ -136,9 +136,10 @@ export const DEFAULT_FURING_INPUTS: FuringInputs = {
 // ATAP TYPES
 export interface AtapInputs {
   jenisAtap: string;
-  panjangAtap: number; // in meters (slope length)
-  lebarAtap: number;   // in meters (ridge width)
+  panjangAtap: number;     // in meters (slope length)
+  lebarAtap: number;       // in meters (ridge width)
   modelAtap: 'Pelana' | 'Skillion';
+  jumlahGording?: number;  // jumlah gording per sisi -- wajib untuk ECOCLIP 1000 / 690 / ECOSNAP
 }
 
 export interface AtapResults {
@@ -160,5 +161,6 @@ export const DEFAULT_ATAP_INPUTS: AtapInputs = {
   jenisAtap: 'KR5',
   panjangAtap: 6.0,
   lebarAtap: 10.0,
-  modelAtap: 'Pelana'
+  modelAtap: 'Pelana',
+  jumlahGording: undefined
 };

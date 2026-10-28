@@ -117,6 +117,35 @@ const roofResults = ref<CalculationResults | null>(null)
 const atapInputs = ref<AtapInputs>({ ...DEFAULT_ATAP_INPUTS })
 const atapResults = ref<AtapResults | null>(null)
 
+// State tambahan untuk validasi input Jumlah Gording
+const gordingError = ref('')
+
+// Profil yang membutuhkan input Jumlah Gording
+const isProfilGording = computed(() => {
+  const upper = (atapInputs.value.jenisAtap || '').toUpperCase().replace(/[-\s]/g, '')
+  return ['ECOCLIP1000', 'ECOCLIP690', 'ECOSNAP'].includes(upper)
+})
+
+// Validasi input gording sebelum hitung
+const validasiGording = (): boolean => {
+  if (!isProfilGording.value) return true
+  const n = atapInputs.value.jumlahGording
+  if (n === undefined || n === null || String(n) === '') {
+    gordingError.value = locale.value === 'en' ? 'Number of purlins is required.' : 'Jumlah gording wajib diisi.'
+    return false
+  }
+  if (!Number.isInteger(n) || n < 1) {
+    gordingError.value = locale.value === 'en' ? 'Purlins must be a whole number ≥ 1.' : 'Jumlah gording harus bilangan bulat minimal 1.'
+    return false
+  }
+  gordingError.value = ''
+  return true
+}
+
+watch(() => atapInputs.value.jenisAtap, () => {
+  gordingError.value = ''
+})
+
 // 3. PARA-PARA STATE
 const paraParaInputs = ref<ParaParaInputs>({ ...DEFAULT_PARAPARA_INPUTS })
 const paraParaResults = ref<ParaParaResults | null>(null)
@@ -236,6 +265,11 @@ const saveSuccessToast = ref(false)
 
 // Core calculation logic (results displayed, but NOT saved to history until Penawaran is submitted)
 const executeCalculation = () => {
+  // Validasi gording sebelum mulai kalkulasi
+  if (activeTab.value === 'kebutuhanAtap' && !validasiGording()) {
+    return
+  }
+
   isCalculating.value = true
   calcStepIndex.value = 0
 
@@ -273,6 +307,10 @@ const executeCalculation = () => {
 
 // Auth-Gated Calculation: requires member login/registration popup
 const runCalculation = () => {
+  if (activeTab.value === 'kebutuhanAtap' && !validasiGording()) {
+    return
+  }
+
   if (!isLoggedIn.value) {
     openAuthModal({
       mode: 'login',
@@ -302,6 +340,7 @@ const resetRoof = () => {
 const resetAtap = () => {
   atapInputs.value = { ...DEFAULT_ATAP_INPUTS }
   atapResults.value = null
+  gordingError.value = ''
   isCalculating.value = false
   hasCalculated.value.kebutuhanAtap = false
 }
@@ -500,18 +539,29 @@ const handleConsultationSubmit = async () => {
     ].join('\n')
   } else if (activeTab.value === 'kebutuhanAtap' && atapResults.value) {
     categoryName = `Penutup Atap (${getAtapProfileLabel(atapInputs.value.jenisAtap)})`
-    rincianMaterial = [
+    const isEcosnap = (atapInputs.value.jenisAtap || '').toUpperCase().includes('ECOSNAP')
+    const fixingLabel = isEcosnap ? 'Fixing Snap' : 'Fixing Strap'
+
+    const rincianList = [
       'Kategori: Penutup Atap',
       `Profil atap: ${getAtapProfileLabel(atapInputs.value.jenisAtap)}`,
       `Model atap: ${atapInputs.value.modelAtap}`,
       `Dimensi bangunan: Panjang Lereng ${atapInputs.value.panjangAtap}m x Lebar Bentang ${atapInputs.value.lebarAtap}m`
-    ].join('\n')
-    estimasiKebutuhan = [
+    ]
+    if (isProfilGording.value && atapInputs.value.jumlahGording) {
+      rincianList.push(`Jumlah Gording: ${atapInputs.value.jumlahGording} per sisi`)
+    }
+    rincianMaterial = rincianList.join('\n')
+
+    const estimasiList = [
       `- Total Lembar Order: ${atapResults.value.totalLembarOrder} Lembar`,
-      `- Total Meter Order: ${atapResults.value.totalMeterOrder} m'`,
-      `- Fixing Strap: ${atapResults.value.fixingStrap} Pcs`,
-      `- Sekrup Pengikat: ${atapResults.value.jumlahSekrup} Pcs`
-    ].join('\n')
+      `- Total Meter Order: ${atapResults.value.totalMeterOrder} m'`
+    ]
+    if (atapResults.value.fixingStrap > 0) {
+      estimasiList.push(`- ${fixingLabel}: ${formatNumber(atapResults.value.fixingStrap)} Pcs`)
+    }
+    estimasiList.push(`- Sekrup Pengikat: ${formatNumber(atapResults.value.jumlahSekrup)} Pcs`)
+    estimasiKebutuhan = estimasiList.join('\n')
   } else if (activeTab.value === 'paraPara' && paraParaResults.value) {
     categoryName = `Para-Para (${paraParaInputs.value.tipeParaPara})`
     rincianMaterial = [
@@ -1009,6 +1059,36 @@ Terima kasih.`
                       <span class="absolute right-3 text-xs text-slate-400 font-semibold">{{ locale === 'en' ? 'Meters' : 'Meter' }}</span>
                     </div>
                   </div>
+                </div>
+
+                <!-- Input Khusus ECOCLIP 1000, ECOCLIP 690, ECOSNAP: Jumlah Gording (per sisi) -->
+                <div v-if="isProfilGording" class="space-y-1.5 pt-1">
+                  <div class="flex justify-between items-center">
+                    <label class="text-xs font-bold text-slate-700 flex items-center gap-1.5">
+                      <Hash :size="14" class="text-slate-400" />
+                      {{ locale === 'en' ? 'Number of Purlins (per slope)' : 'Jumlah Gording (per sisi)' }}
+                    </label>
+                    <span class="text-[11px] text-amber-700 bg-amber-50 border border-amber-200/80 px-2 py-0.5 rounded-full font-semibold">
+                      {{ locale === 'en' ? 'Required for Fixing Strap/Snap' : 'Wajib untuk Fixing Strap/Snap' }}
+                    </span>
+                  </div>
+                  <div class="relative flex items-center">
+                    <input
+                      v-model.number="atapInputs.jumlahGording"
+                      type="number"
+                      min="1"
+                      step="1"
+                      placeholder="mis. 20"
+                      @input="gordingError = ''"
+                      class="w-full bg-slate-50 border rounded-lg px-3.5 py-2.5 text-sm font-bold text-slate-800 focus:bg-white focus:ring-2 focus:ring-red-500 outline-none transition-all"
+                      :class="gordingError ? 'border-red-500 bg-red-50/20 ring-1 ring-red-500' : 'border-slate-200'"
+                    />
+                    <span class="absolute right-3 text-xs text-slate-400 font-semibold">{{ locale === 'en' ? 'Batang' : 'Batang' }}</span>
+                  </div>
+                  <p v-if="gordingError" class="text-xs text-red-600 font-medium flex items-center gap-1 mt-1">
+                    <AlertCircle :size="12" />
+                    {{ gordingError }}
+                  </p>
                 </div>
               </div>
 
@@ -1642,7 +1722,7 @@ Terima kasih.`
                     </tr>
                     <tr v-if="atapResults.fixingStrap > 0">
                       <td class="py-3.5 pr-2">
-                        <div class="font-bold text-slate-800">Fixing Strap KENCANA</div>
+                        <div class="font-bold text-slate-800">{{ (atapInputs.jenisAtap || '').toUpperCase().includes('ECOSNAP') ? 'Fixing Snap KENCANA' : 'Fixing Strap KENCANA' }}</div>
                         <div class="text-[10px] text-slate-400 mt-0.5">{{ locale === 'en' ? 'Concealed Fixing Clip (Clip-lock)' : 'Klip Pengikat Tersembunyi (Clip-lock)' }}</div>
                       </td>
                       <td class="py-3.5 text-slate-500 italic text-[11px]">{{ locale === 'en' ? 'Roof Sheet Retaining Clamp' : 'Klem Pengait Lembar Atap' }}</td>

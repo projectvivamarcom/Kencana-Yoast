@@ -15,6 +15,7 @@ import type {
 } from '~/types/kalkulator';
 
 import { SLOPE_ANGLE_COS_MAP } from '~/types/kalkulator';
+import { hitungFixing, profilDidukung } from './fixingCalc';
 
 export function calculateRoofEstimates(
   inputs: RoofInputs,
@@ -268,7 +269,7 @@ export function calculateFuringEstimates(inputs: FuringInputs): FuringResults {
 }
 
 export function calculateAtapEstimates(inputs: AtapInputs): AtapResults {
-  const { jenisAtap, panjangAtap, lebarAtap, modelAtap } = inputs;
+  const { jenisAtap, panjangAtap, lebarAtap, modelAtap, jumlahGording } = inputs;
 
   const dataLebarEfektif: Record<string, number> = {
     'ECOTRIM': 1.06, 'ECOSPAN': 1.00, 'ECOCLIP 1000': 1.00, 'KR12': 0.93,
@@ -302,8 +303,14 @@ export function calculateAtapEstimates(inputs: AtapInputs): AtapResults {
   const strapProducts = ['ECOCLIP 1000', 'ECOCLIP 690', 'ECOSNAP'].map(p => p.toUpperCase().replace(/[-\s]/g, ''));
 
   let fixingStrapNum = 0;
-  if (strapProducts.includes(upperJenis)) {
-    fixingStrapNum = Math.ceil(lebarAtap * jumlahLembarOrder);
+  if (strapProducts.includes(upperJenis) || profilDidukung(jenisAtap)) {
+    // Rumus baru sesuai Excel: Jumlah Gording × Jumlah Lembar (semua sisi), ceil
+    // Jika jumlahGording belum diisi, kembali ke 0 (user belum isi input)
+    const gordingVal = jumlahGording && jumlahGording >= 1 ? Number(jumlahGording) : 0;
+    if (gordingVal > 0) {
+      const hasil = hitungFixing(jenisAtap, lebarAtap, faktorModel, gordingVal);
+      fixingStrapNum = hasil !== null ? hasil : 0;
+    }
   }
 
   const jumlahReng = Math.ceil(panjangAtap / 1.2) + 1;
