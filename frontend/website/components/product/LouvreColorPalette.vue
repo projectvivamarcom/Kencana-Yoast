@@ -44,11 +44,11 @@ const selectSwatch = (swatch: LouvreColorSwatch) => {
         </div>
 
         <!-- Right: 5 Swatch Circles Pill Container -->
-        <div class="relative bg-[#F4F4F4] rounded-full px-5 py-2.5 flex items-center gap-3 shadow-inner">
+        <div class="relative bg-[#F4F4F4] rounded-full px-5 py-2.5 flex items-center justify-center gap-3 shadow-inner">
           <div
             v-for="swatch in swatches"
             :key="swatch.id"
-            class="relative group"
+            class="relative group flex items-center justify-center"
             @mouseenter="handleMouseEnter(swatch)"
             @mouseleave="handleMouseLeave"
             @click="selectSwatch(swatch)"
@@ -56,14 +56,14 @@ const selectSwatch = (swatch: LouvreColorSwatch) => {
             <!-- Circular Swatch Button -->
             <button
               type="button"
-              class="w-10 h-10 sm:w-12 sm:h-12 rounded-full overflow-hidden border-2 transition-all duration-200 transform group-hover:scale-110 focus:outline-none cursor-pointer"
+              class="w-10 h-10 sm:w-12 sm:h-12 rounded-full overflow-hidden border-2 transition-all duration-200 transform group-hover:scale-110 focus:outline-none cursor-pointer flex items-center justify-center leading-none"
               :class="activeSwatch.id === swatch.id ? 'border-red-600 scale-105 shadow-md ring-2 ring-red-400/30' : 'border-white hover:border-slate-300 shadow-xs'"
               :aria-label="`Pilih warna ${swatch.name}`"
             >
               <img
                 :src="swatch.bgPattern"
                 :alt="swatch.name"
-                class="w-full h-full object-cover"
+                class="w-full h-full object-cover block"
                 loading="lazy"
               />
             </button>

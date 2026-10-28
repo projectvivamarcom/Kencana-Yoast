@@ -121,15 +121,19 @@ export const useFuringProduct = () => {
   ]
 
   const specDetails: RoofingSpecDetail[] = [
-    { label: 'Nama Produk', value: 'Furing System' },
-    { label: 'Furing Tinggi Profil', value: '33 | 35 mm' },
-    { label: 'Furing Lebar Bibir', value: '8.5 | 9.6 mm' },
-    { label: 'Furing Tinggi Sayap', value: '15 mm' },
-    { label: 'Furing Ketebalan', value: '0.35 - 0.60 mm' },
-    { label: 'Furing Panjang', value: 'Custom' },
-    { label: 'Hanger Tinggi Profil', value: '35 mm' },
-    { label: 'Hanger Lebar Bibir', value: '31 mm' },
-    { label: 'Aksesori Komponen', value: 'Tie Rod M4 + Mur, Bracket, Hanger' },
+    {
+      label: 'Material',
+      value: 'Zinium® G550',
+      sublabel: 'Tegangan leleh minimum 5500 kg/cm2'
+    },
+    {
+      label: 'SNI Material',
+      value: '4096:2017'
+    },
+    {
+      label: 'Lapisan Pelindung',
+      value: 'Zinc – Aluminium'
+    }
   ]
 
   // 8 pure-code Features matching Gambar 2

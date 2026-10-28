@@ -85,7 +85,7 @@ const scrollTo = (id: string) => {
           </div>
 
           <div class="mt-8 pt-6 border-t border-slate-200 flex items-center justify-between">
-            <span class="text-xs text-slate-500 font-medium">Model: Calisto, Celeste, Cova, Esencia, Fuerte, Sentinel</span>
+            <span class="text-xs text-slate-500 font-medium">Model: Celeste, Calisto, Cova, Esencia, Fuerte, Sentinel</span>
             <button
               type="button"
               @click="scrollTo('pintu-ruangan')"
@@ -140,7 +140,7 @@ const scrollTo = (id: string) => {
           </div>
 
           <div class="mt-8 pt-6 border-t border-slate-200 flex items-center justify-between">
-            <span class="text-xs text-slate-500 font-medium">Model: Brisa, Frosta, Fuerte, Fuerte 2, Serra, Velva</span>
+            <span class="text-xs text-slate-500 font-medium">Model: Fuerte, Brisa, Frosta, Fuerte 2, Serra, Velva</span>
             <button
               type="button"
               @click="scrollTo('pintu-kamar-mandi')"

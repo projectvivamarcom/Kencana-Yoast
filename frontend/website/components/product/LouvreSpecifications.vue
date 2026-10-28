@@ -237,18 +237,18 @@ const resetCamera = () => {
             </span>
 
             <!-- Rounded Pill Capsule holding the circular swatches -->
-            <div class="inline-flex items-center gap-2 bg-slate-100/90 border border-slate-200/80 rounded-full px-3 py-1.5 shadow-inner">
+            <div class="inline-flex items-center justify-center gap-2 bg-slate-100/90 border border-slate-200/80 rounded-full px-3 py-2 shadow-inner">
               <div
                 v-for="swatch in swatches"
                 :key="swatch.id"
-                class="relative group"
+                class="relative group flex items-center justify-center"
                 @mouseenter="hoveredSwatch = swatch"
                 @mouseleave="hoveredSwatch = null"
                 @click="selectSwatch(swatch)"
               >
                 <button
                   type="button"
-                  class="w-5 h-5 sm:w-6 sm:h-6 rounded-full overflow-hidden transition-all duration-200 cursor-pointer relative shrink-0 focus:outline-none"
+                  class="w-5 h-5 sm:w-6 sm:h-6 rounded-full overflow-hidden transition-all duration-200 cursor-pointer relative shrink-0 focus:outline-none flex items-center justify-center leading-none"
                   :class="[
                     activeSwatch.id === swatch.id
                       ? 'ring-2 ring-red-600 ring-offset-1 scale-110 shadow-sm border border-transparent'
@@ -259,7 +259,7 @@ const resetCamera = () => {
                   <img
                     :src="swatch.bgPattern"
                     :alt="swatch.name"
-                    class="w-full h-full object-cover"
+                    class="w-full h-full object-cover block"
                   />
                 </button>
 
@@ -283,12 +283,9 @@ const resetCamera = () => {
           </div>
 
           <!-- Color Footnote -->
-          <div class="flex items-center justify-between mt-2 max-w-sm">
-            <span class="text-[11px] text-slate-400 italic font-medium">
+          <div class="mt-2">
+            <span class="text-[11px] text-slate-400 italic font-medium block">
               {{ isEn ? '*Colors upon request' : '*Warna sesuai pemesanan' }}
-            </span>
-            <span class="text-[11px] font-semibold text-slate-600 truncate max-w-[180px]">
-              {{ activeSwatch.name }}
             </span>
           </div>
         </div>

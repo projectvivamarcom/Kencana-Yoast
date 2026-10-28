@@ -119,11 +119,11 @@ const scrollTo = (id: string) => {
 
             <!-- Two standing doors preview: Pintu Ruangan & Pintu KM side-by-side overlap -->
             <div class="relative flex items-end justify-center gap-4 h-full max-h-[460px] pb-4 select-none">
-              <!-- Pintu Ruangan Calisto (Left) -->
+              <!-- Pintu Ruangan Celeste (Left) -->
               <div class="relative w-36 sm:w-44 h-[92%] overflow-hidden rounded-t-lg transition-transform duration-500 group-hover:-translate-y-2">
                 <img
-                  src="/assets/pintu/R-Calisto.webp"
-                  :alt="isEn ? 'KENCANA Room Door Calisto' : 'Pintu Ruangan KENCANA Calisto'"
+                  src="/assets/pintu/R-Celeste.webp"
+                  :alt="isEn ? 'KENCANA Room Door Celeste' : 'Pintu Ruangan KENCANA Celeste'"
                   class="w-full h-[110%] object-cover object-top drop-shadow-[0_16px_32px_rgba(0,0,0,0.6)]"
                 />
                 <span class="absolute bottom-2 left-2 text-[10px] font-bold px-2 py-0.5 rounded bg-black/80 text-white border border-white/20">
@@ -131,11 +131,11 @@ const scrollTo = (id: string) => {
                 </span>
               </div>
 
-              <!-- Pintu Kamar Mandi Frosta (Right) -->
+              <!-- Pintu Kamar Mandi Fuerte (Right) -->
               <div class="relative w-36 sm:w-44 h-full overflow-hidden rounded-t-lg transition-transform duration-500 group-hover:-translate-y-1">
                 <img
-                  src="/assets/pintu/KM-Frosta.webp"
-                  :alt="isEn ? 'KENCANA Bathroom Door Frosta' : 'Pintu Kamar Mandi KENCANA Frosta'"
+                  src="/assets/pintu/KM-Fuerte.webp"
+                  :alt="isEn ? 'KENCANA Bathroom Door Fuerte' : 'Pintu Kamar Mandi KENCANA Fuerte'"
                   class="w-full h-[110%] object-cover object-top drop-shadow-[0_20px_40px_rgba(0,0,0,0.7)]"
                 />
                 <span class="absolute bottom-2 left-2 text-[10px] font-bold px-2 py-0.5 rounded bg-red-600 text-white">

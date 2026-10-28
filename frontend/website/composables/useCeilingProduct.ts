@@ -263,7 +263,8 @@ export const useCeilingProduct = () => {
   ])
 
   if (!selectedColor.value && colorSwatches.value.length > 0) {
-    selectedColor.value = colorSwatches.value[0]
+    const defaultAcacia = colorSwatches.value.find((s) => s.id?.includes('acacia') || s.name?.toLowerCase().includes('acacia'))
+    selectedColor.value = defaultAcacia || colorSwatches.value[0]
   }
 
   return {

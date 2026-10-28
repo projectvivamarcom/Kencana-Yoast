@@ -145,7 +145,7 @@ useHead({
                   >
                     {{ isEn ? 'Type' : 'Tipe' }} {{ idx + 1 }}
                   </span>
-                  <h4 class="text-xl sm:text-2xl font-black text-[#E3000F] tracking-tight mb-1">
+                  <h4 class="text-xl sm:text-2xl font-normal text-[#E3000F] tracking-tight mb-1">
                     {{ v.code }}
                   </h4>
                   <div class="text-xs text-slate-700 leading-snug space-y-0.5 min-h-[34px]">
@@ -157,27 +157,27 @@ useHead({
                   <!-- Spec -->
                   <div class="pb-2.5 border-b border-slate-200/50">
                     <span class="text-[11px] font-extrabold tracking-wider text-slate-400 block mb-0.5">Spec</span>
-                    <p class="font-bold text-slate-900 leading-snug">{{ v.spec }}</p>
+                    <p class="font-normal text-slate-900 leading-snug">{{ v.spec }}</p>
                     <p v-if="v.specSub" class="text-[11px] text-slate-500 font-mono mt-0.5">{{ v.specSub }}</p>
                   </div>
 
                   <!-- Size (PxL) -->
                   <div class="pb-2.5 border-b border-slate-200/50">
                     <span class="text-[11px] font-extrabold tracking-wider text-slate-400 block mb-0.5">{{ isEn ? 'Size (LxW)' : 'Size (PxL)' }}</span>
-                    <p class="font-bold text-slate-900">{{ v.size }}</p>
+                    <p class="font-normal text-slate-900">{{ v.size }}</p>
                     <p class="font-bold text-[#E3000F] text-xs">{{ v.area }}</p>
                   </div>
 
                   <!-- Diameter -->
                   <div class="pb-2.5 border-b border-slate-200/50">
                     <span class="text-[11px] font-extrabold tracking-wider text-slate-400 block mb-0.5">Diameter</span>
-                    <p class="font-bold text-slate-900">{{ v.diameter }}</p>
+                    <p class="font-normal text-slate-900">{{ v.diameter }}</p>
                   </div>
 
                   <!-- Thck | Wgt -->
                   <div>
                     <span class="text-[11px] font-extrabold tracking-wider text-slate-400 block mb-0.5">Thck | Wgt</span>
-                    <p class="font-bold text-slate-900">{{ v.thicknessWeight }}</p>
+                    <p class="font-normal text-slate-900">{{ v.thicknessWeight }}</p>
                   </div>
                 </div>
               </div>

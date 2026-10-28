@@ -144,7 +144,7 @@ const selectVariant = (v: PipaVariant) => {
             <div class="inline-block text-[11px] font-bold text-slate-400 tracking-widest mb-1">
               Profil Pilihan
             </div>
-            <h3 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight mb-2">
+            <h3 class="text-2xl sm:text-3xl font-normal text-slate-900 tracking-tight mb-2">
               {{ selectedVariant.name }}
             </h3>
             <p class="text-xs sm:text-sm text-[#E31E24] font-semibold mb-4 flex items-center gap-1.5">
@@ -159,19 +159,19 @@ const selectVariant = (v: PipaVariant) => {
             <div class="grid grid-cols-2 gap-3 mb-6 bg-white p-4 rounded-2xl border border-slate-200 shadow-2xs">
               <div class="p-2">
                 <div class="text-[10px] text-slate-400 font-bold">Dimensi Luar</div>
-                <div class="text-sm font-extrabold text-slate-900 mt-0.5">{{ selectedVariant.dimension }}</div>
+                <div class="text-sm font-normal text-slate-900 mt-0.5">{{ selectedVariant.dimension }}</div>
               </div>
               <div class="p-2">
                 <div class="text-[10px] text-slate-400 font-bold">Ketebalan Dinding</div>
-                <div class="text-sm font-extrabold text-slate-900 mt-0.5">{{ selectedVariant.thickness }}</div>
+                <div class="text-sm font-normal text-slate-900 mt-0.5">{{ selectedVariant.thickness }}</div>
               </div>
               <div class="p-2 border-t border-slate-100">
                 <div class="text-[10px] text-slate-400 font-bold">Panjang Standar</div>
-                <div class="text-sm font-extrabold text-slate-900 mt-0.5">{{ selectedVariant.length }}</div>
+                <div class="text-sm font-normal text-slate-900 mt-0.5">{{ selectedVariant.length }}</div>
               </div>
               <div class="p-2 border-t border-slate-100">
                 <div class="text-[10px] text-slate-400 font-bold">Lapisan Proteksi</div>
-                <div class="text-sm font-extrabold text-slate-900 mt-0.5">Zinc Galvanis Z12</div>
+                <div class="text-sm font-normal text-slate-900 mt-0.5">Zinc Galvanis Z12</div>
               </div>
             </div>
 

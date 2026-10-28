@@ -10,6 +10,7 @@ withDefaults(
     align?: 'left' | 'right' | 'center'
     verticalPosition?: 'center' | 'bottom'
     showButton?: boolean
+    textMaxWidthClass?: string
   }>(),
   {
     bannerText: 'Pintu Baja Ringan Kuat, Presisi dan Tahan Rayap untuk',
@@ -34,6 +35,7 @@ defineEmits<{
     :align="align"
     :vertical-position="verticalPosition"
     :show-button="showButton"
+    :text-max-width-class="textMaxWidthClass"
     @open-technical-drawing="$emit('open-technical-drawing')"
   />
 </template>

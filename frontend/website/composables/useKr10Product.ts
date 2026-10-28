@@ -45,13 +45,30 @@ export const useKr10Product = () => {
     { label: 'Panjang', value: 'Sesuai pesanan' },
   ]
 
-  // Parameter specifications (pure HTML table)
+  // Parameter specifications (clean typography matching standard roofing products)
   const specDetails: RoofingSpecDetail[] = [
-    { label: 'Nama Produk', value: 'KR10 760' },
-    { label: 'Lebar Efektif', value: '760 mm' },
-    { label: 'Tinggi Gelombang', value: '20 mm' },
-    { label: 'Ketebalan', value: '0.25 - 0.50 mm' },
-    { label: 'Panjang', value: 'Sesuai pesanan' },
+    {
+      label: 'Material',
+      value: 'Zinium® G550',
+      sublabel: 'Tegangan leleh minimum 5500 kg/cm2'
+    },
+    {
+      label: 'SNI Material',
+      value: '4096:2017'
+    },
+    {
+      label: 'Panjang Max',
+      value: '14 Meter',
+      sublabel: '*>14 M dapat menggunakan ROS'
+    },
+    {
+      label: 'Sudut Kemiringan',
+      value: '5° Maksimal 60°'
+    },
+    {
+      label: 'Lapisan pelindung',
+      value: 'Zinc – Aluminium'
+    }
   ]
 
   // 2-Column Showcase Cards in Pure HTML Code

@@ -45,13 +45,30 @@ export const useKr9Product = () => {
     { label: 'Panjang', value: 'Sesuai pesanan, di atas 14 m bisa ROS' },
   ]
 
-  // Parameter specifications (pure HTML table)
+  // Parameter specifications (clean typography matching standard roofing products)
   const specDetails: RoofingSpecDetail[] = [
-    { label: 'Nama Produk', value: 'KR9 680' },
-    { label: 'Lebar Efektif', value: '680 mm' },
-    { label: 'Tinggi Gelombang', value: '25 mm' },
-    { label: 'Ketebalan', value: '0.25 - 0.50 mm' },
-    { label: 'Panjang', value: 'Sesuai pesanan, di atas 14 m bisa ROS' },
+    {
+      label: 'Material',
+      value: 'Zinium® G550',
+      sublabel: 'Tegangan leleh minimum 5500 kg/cm2'
+    },
+    {
+      label: 'SNI Material',
+      value: '4096:2017'
+    },
+    {
+      label: 'Panjang Max',
+      value: '14 Meter',
+      sublabel: '*>14 M dapat menggunakan ROS'
+    },
+    {
+      label: 'Sudut Kemiringan',
+      value: '5° Maksimal 60°'
+    },
+    {
+      label: 'Lapisan pelindung',
+      value: 'Zinc – Aluminium'
+    }
   ]
 
   // 3-Column Showcase Cards matching Excel & RoofingIntroSection

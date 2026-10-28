@@ -45,28 +45,28 @@ defineProps<{
                 {{ item.code }}
               </span>
               <span class="text-[9px] sm:text-xs font-semibold text-slate-500 shrink-0">
-                {{ locale === 'en' ? 'SNI Zinium' : 'Standar SNI' }}
+                {{ t('roofing_shared.sni_standard_label') }}
               </span>
             </div>
 
-            <h3 class="text-xs sm:text-xl lg:text-2xl font-black text-slate-900 group-hover:text-[#E31E24] transition-colors mb-2 sm:mb-3 leading-snug line-clamp-2">
+            <h3 class="text-xs sm:text-xl lg:text-2xl font-normal text-slate-900 group-hover:text-[#E31E24] transition-colors mb-2 sm:mb-3 leading-snug line-clamp-2">
               {{ item.name }}
             </h3>
 
             <div class="space-y-1.5 sm:space-y-2.5 my-2.5 sm:my-5 bg-white p-2.5 sm:p-4 rounded-lg sm:rounded-2xl border border-slate-200/80 shadow-2xs">
               <div class="flex items-center justify-between text-[10px] sm:text-xs lg:text-sm gap-1">
-                <span class="text-slate-500 flex items-center gap-1 sm:gap-1.5 font-medium truncate">
+                <span class="text-slate-500 flex items-center gap-1 sm:gap-1.5 font-normal truncate">
                   <img src="/assets/img/icon/measure 1 [Vectorized].png" alt="Lebar" class="w-3 h-3 sm:w-4 sm:h-4 object-contain shrink-0" />
                   <span class="truncate">{{ t('product_page.effective_width') }}:</span>
                 </span>
-                <span class="font-extrabold text-slate-900 shrink-0">{{ translateProductText(item.lebarEfektif, locale) }}</span>
+                <span class="font-normal text-slate-900 shrink-0">{{ translateProductText(item.lebarEfektif, locale) }}</span>
               </div>
               <div class="flex items-center justify-between text-[10px] sm:text-xs lg:text-sm pt-1.5 sm:pt-2 border-t border-slate-100 gap-1">
-                <span class="text-slate-500 flex items-center gap-1 sm:gap-1.5 font-medium truncate">
+                <span class="text-slate-500 flex items-center gap-1 sm:gap-1.5 font-normal truncate">
                   <img src="/assets/img/icon/thickness 1 [Vectorized].png" alt="Tinggi Gelombang" class="w-3 h-3 sm:w-4 sm:h-4 object-contain shrink-0" />
                   <span class="truncate">{{ locale === 'en' ? 'Rib Height:' : 'Tinggi Gelombang:' }}</span>
                 </span>
-                <span class="font-extrabold text-slate-900 shrink-0">{{ translateProductText(item.tinggiGelombang, locale) }}</span>
+                <span class="font-normal text-slate-900 shrink-0">{{ translateProductText(item.tinggiGelombang, locale) }}</span>
               </div>
             </div>
 
@@ -99,7 +99,7 @@ defineProps<{
         v-else
         class="max-w-2xl mx-auto bg-slate-50 rounded-2xl p-6 sm:p-8 border border-slate-200 text-center"
       >
-        <h3 class="text-lg font-bold text-slate-900 mb-2">
+        <h3 class="text-lg font-normal text-slate-900 mb-2">
           {{ locale === 'en' ? 'Standard Modular Format ' + productTitle : 'Format Standar Modular ' + productTitle }}
         </h3>
         <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">

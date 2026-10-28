@@ -9,7 +9,7 @@ import type {
 
 const isTechnicalDrawingOpen = ref(false)
 const activeNavSection = ref('Spesifikasi')
-const selectedModelId = ref('calisto')
+const selectedModelId = ref('celeste')
 const activeSwatchId = ref<string | null>(null)
 
 export function usePintuRuanganProduct() {
@@ -75,6 +75,15 @@ export function usePintuRuanganProduct() {
 
   const doorModels = computed<DoorModel[]>(() => [
     {
+      id: 'celeste',
+      name: 'Celeste',
+      image: '/assets/pintu/ruangan-classic/R-Celeste.webp',
+      category: 'modern',
+      description: isEn.value
+        ? 'Horizontal louvers paired with a vertical frosted glass strip accent on the side for an elegant masculine feel.'
+        : 'Kombinasi panel louvers horizontal dengan strip aksen kaca buram vertikal di sisi samping, memberikan kesan maskulin dan elegan.'
+    },
+    {
       id: 'sentinel',
       name: 'Sentinel',
       image: '/assets/pintu/ruangan-classic/R-Sentinel.webp',
@@ -109,15 +118,6 @@ export function usePintuRuanganProduct() {
       description: isEn.value
         ? 'Framed with slim minimalist steel profiles and full architectural glass, maximizing spaciousness and light.'
         : 'Pintu berbingkai profil baja tipis hitam minimalis dengan panel kaca arsitektural penuh, memaksimalkan pencahayaan antar ruangan.'
-    },
-    {
-      id: 'celeste',
-      name: 'Celeste',
-      image: '/assets/pintu/ruangan-classic/R-Celeste.webp',
-      category: 'modern',
-      description: isEn.value
-        ? 'Horizontal louvers paired with a vertical frosted glass strip accent on the side for an elegant masculine feel.'
-        : 'Kombinasi panel louvers horizontal dengan strip aksen kaca buram vertikal di sisi samping, memberikan kesan maskulin dan elegan.'
     },
     {
       id: 'calisto',

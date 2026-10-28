@@ -827,3 +827,13 @@ footer [data-reveal].js-reveal-ready.is-revealed {
   transition: none !important;
   will-change: auto !important;
 }
+
+/* ==========================================================================
+   Product Detail Sticky Nav Spacing Equalization:
+   Samakan jarak atas (ke banner) dan jarak bawah (ke kartu spesifikasi)
+   di semua halaman produk sehingga simetris dan proporsional
+   ========================================================================== */
+nav[aria-label="Navigasi Sub Produk"] + main,
+.product-sticky-nav + main {
+  padding-top: 0 !important;
+}

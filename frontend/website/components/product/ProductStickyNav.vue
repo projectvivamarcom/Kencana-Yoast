@@ -85,7 +85,7 @@ onUnmounted(() => {
 
 <template>
   <nav
-    class="sticky z-40 w-full py-2 sm:py-2.5 bg-white/95 max-md:backdrop-blur-none md:backdrop-blur-md transition-[box-shadow,background-color] duration-200"
+    class="product-sticky-nav sticky z-40 w-full py-4 sm:py-6 bg-white/95 max-md:backdrop-blur-none md:backdrop-blur-md transition-[box-shadow,background-color] duration-200"
     :class="[
       isNavbarVisible ? 'max-md:top-0 md:top-16 sm:top-[72px] lg:top-20' : 'top-0 shadow-sm',
       hidden ? '-translate-y-28 opacity-0 pointer-events-none' : 'translate-y-0 opacity-100'
@@ -111,6 +111,14 @@ onUnmounted(() => {
     </div>
   </nav>
 </template>
+
+<style>
+/* Samakan jarak atas (ke banner) dan jarak bawah (ke kartu) di seluruh halaman produk */
+nav[aria-label="Navigasi Sub Produk"] + main,
+.product-sticky-nav + main {
+  padding-top: 0 !important;
+}
+</style>
 
 <style scoped>
 .no-scrollbar::-webkit-scrollbar {

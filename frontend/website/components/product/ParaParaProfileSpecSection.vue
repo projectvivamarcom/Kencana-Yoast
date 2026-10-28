@@ -315,9 +315,6 @@ onMounted(() => {
                       :alt="swatch.name"
                       class="w-full h-auto object-contain rounded-md"
                     />
-                    <p class="text-[9px] text-slate-600 text-center font-medium mt-1 truncate">
-                      {{ swatch.name }}
-                    </p>
                   </div>
                 </div>
               </div>

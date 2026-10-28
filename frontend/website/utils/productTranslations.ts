@@ -1104,7 +1104,8 @@ export const SPEC_VALUES_EN: ProductTextMap = {
   '55% aluminium, 43.5% seng, 1.5% silikon': '55% Aluminium, 43.5% Zinc, 1.5% Silicon',
   '55% aluminium, 43.5% zinc, 1.5% silicon': '55% Aluminium, 43.5% Zinc, 1.5% Silicon',
   'pilihan finishing dekoratif bernilai estetika tinggi': 'High aesthetic decorative finishing option',
-  'standar sni zinium': 'SNI Zinium Standard',
+  'standar sni zinium': 'SNI Standard',
+  'standar sni': 'SNI Standard',
   'presisi teruji boltless': 'Tested Boltless Precision',
   'presisi teruji': 'Tested Precision'
 ,

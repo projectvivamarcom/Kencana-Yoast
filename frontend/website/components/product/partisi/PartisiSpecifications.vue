@@ -303,41 +303,44 @@ const resetCamera = () => {
           </div>
         </div>
 
-        <!-- 3. Parameter Specifications (Compact 4-Row Box) -->
-        <div class="space-y-1.5 bg-slate-50/80 p-3.5 rounded-xl border border-slate-200/70">
+        <!-- 3. Parameter Specifications (Clean Typography) -->
+        <div v-if="coreSpecs && coreSpecs.length" class="space-y-3.5 sm:space-y-4">
           <div
-            v-for="(spec, idx) in coreSpecs"
+            v-for="spec in coreSpecs"
             :key="spec.label"
-            class="flex items-center justify-between text-xs sm:text-sm"
-            :class="idx > 0 ? 'pt-1 border-t border-slate-200/60' : ''"
           >
-            <span class="text-slate-500 font-medium">{{ translateProductText(spec.label, locale) }}:</span>
-            <span :class="spec.isHighlight ? 'font-bold text-emerald-700' : 'font-bold text-slate-800'">
+            <div class="text-xs sm:text-sm font-normal text-slate-500 mb-0.5">
+              {{ translateProductText(spec.label, locale) }}
+            </div>
+            <div class="text-lg sm:text-xl font-bold text-slate-900 tracking-tight leading-snug">
               {{ translateProductText(spec.value, locale) }}
-            </span>
+            </div>
           </div>
         </div>
 
         <!-- 4. Interactive Color Swatches Row -->
         <div v-if="swatches && swatches.length > 0" class="pt-1">
+          <div v-if="activeSwatch" class="text-lg sm:text-xl font-bold text-slate-900 tracking-tight leading-snug mb-2">
+            {{ activeSwatch.name }}
+          </div>
           <div class="flex items-center gap-2.5 sm:gap-3 flex-wrap">
             <span class="text-xs font-bold text-slate-700 shrink-0">
               {{ locale === 'en' ? 'Color' : 'Warna' }}
             </span>
 
             <!-- Rounded Pill Capsule holding the circular swatches -->
-            <div class="inline-flex items-center gap-2 bg-slate-100/90 border border-slate-200/80 rounded-full px-3 py-1.5 shadow-inner">
+            <div class="inline-flex items-center justify-center gap-2 bg-slate-100/90 border border-slate-200/80 rounded-full px-3 py-2 shadow-inner">
               <div
                 v-for="swatch in swatches"
                 :key="swatch.id"
-                class="relative group"
+                class="relative group flex items-center justify-center"
                 @mouseenter="hoveredSwatch = swatch"
                 @mouseleave="hoveredSwatch = null"
                 @click="selectSwatch(swatch)"
               >
                 <button
                   type="button"
-                  class="w-5 h-5 sm:w-6 sm:h-6 rounded-full overflow-hidden transition-all duration-200 cursor-pointer relative shrink-0 focus:outline-none"
+                  class="w-5 h-5 sm:w-6 sm:h-6 rounded-full overflow-hidden transition-all duration-200 cursor-pointer relative shrink-0 focus:outline-none flex items-center justify-center leading-none"
                   :class="[
                     activeSwatch?.id === swatch.id
                       ? 'ring-2 ring-red-600 ring-offset-1 scale-110 shadow-sm border border-transparent'
@@ -348,7 +351,7 @@ const resetCamera = () => {
                   <img
                     :src="swatch.bgPattern"
                     :alt="swatch.name"
-                    class="w-full h-full object-cover"
+                    class="w-full h-full object-cover block"
                   />
                 </button>
 
@@ -372,12 +375,9 @@ const resetCamera = () => {
           </div>
 
           <!-- Color Footnote -->
-          <div class="flex items-center justify-between mt-2 max-w-sm">
-            <span class="text-[11px] text-slate-400 italic font-medium">
+          <div class="mt-2">
+            <span class="text-[11px] text-slate-400 italic font-medium block">
               {{ locale === 'en' ? '*Colors available upon request' : '*Warna sesuai pemesanan' }}
-            </span>
-            <span class="text-[11px] font-semibold text-slate-600 truncate max-w-[180px]">
-              {{ translateProductText(activeSwatch?.name || 'Netral Zinium', locale) }}
             </span>
           </div>
         </div>

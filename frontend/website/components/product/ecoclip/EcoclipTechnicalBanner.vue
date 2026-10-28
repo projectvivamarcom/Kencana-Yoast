@@ -9,6 +9,7 @@ withDefaults(
     buttonText?: string
     align?: 'left' | 'right' | 'center'
     verticalPosition?: 'center' | 'bottom'
+    textMaxWidthClass?: string
   }>(),
   {
     bannerBg: '/assets/roofing-walling/atap/banner-ecoclip.jpg',
@@ -33,6 +34,7 @@ defineEmits<{
     :button-label="buttonText"
     :align="align"
     :vertical-position="verticalPosition"
+    :text-max-width-class="textMaxWidthClass"
     @open-technical-drawing="$emit('open-technical-drawing')"
   />
 </template>

@@ -91,7 +91,7 @@ const allRelatedProducts: RelatedProduct[] = [
     category: 'Rangka Partisi',
     slug: 'detail-produk-struktural-rangka-partisi-metal-stud',
     image: '/assets/struktural/card-clean-metal-stud.png',
-    badge: 'ZINIUM SNI'
+    badge: 'Standar SNI'
   },
   {
     id: 'u-runner',

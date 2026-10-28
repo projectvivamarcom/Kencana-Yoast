@@ -277,7 +277,6 @@ const {
   selectedCategory,
   searchResults,
   categoryCounts,
-  popularTags,
   setCategory,
   clearSearch
 } = useGlobalSearch()
@@ -886,9 +885,12 @@ const handleKeydown = (e: KeyboardEvent) => {
       class="fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-md flex items-start justify-center pt-16 sm:pt-24 px-3 sm:px-4 animate-fadeIn"
       @click.self="closeSearchModal()"
     >
-      <div class="bg-white rounded-2xl w-full max-w-2xl sm:max-w-3xl shadow-2xl border border-slate-100 overflow-hidden flex flex-col max-h-[82vh] transition-all transform-gpu">
+      <div 
+        class="bg-white rounded-2xl w-full max-w-2xl sm:max-w-3xl shadow-2xl border border-slate-100 overflow-hidden flex flex-col transition-all transform-gpu"
+        :class="searchQuery.trim() ? 'max-h-[82vh]' : ''"
+      >
         <!-- Search Input Bar -->
-        <div class="p-3.5 sm:p-5 border-b border-slate-100 flex items-center gap-3 bg-white">
+        <div class="p-3.5 sm:p-5 flex items-center gap-3 bg-white" :class="searchQuery.trim() ? 'border-b border-slate-100' : ''">
           <div class="w-9 h-9 rounded-xl bg-red-50 text-[#E3000F] flex items-center justify-center shrink-0">
             <Search class="w-5 h-5" />
           </div>
@@ -908,9 +910,6 @@ const handleKeydown = (e: KeyboardEvent) => {
           >
             <X class="w-4 h-4" />
           </button>
-          <kbd class="hidden sm:inline-flex items-center text-[10px] font-semibold text-slate-400 bg-slate-100 border border-slate-200 px-2 py-1 rounded-md">
-            ESC
-          </kbd>
           <button 
             type="button" 
             @click="closeSearchModal()" 
@@ -921,234 +920,158 @@ const handleKeydown = (e: KeyboardEvent) => {
           </button>
         </div>
 
-        <!-- Category Filter Tabs (visible when searching) -->
-        <div v-if="searchQuery.trim()" class="flex items-center gap-1.5 px-3.5 sm:px-5 py-2.5 border-b border-slate-100 overflow-x-auto no-scrollbar bg-slate-50/70 shrink-0">
-          <button 
-            type="button"
-            @click="setCategory('all')"
-            class="px-2.5 py-1 rounded-lg text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer"
-            :class="selectedCategory === 'all' ? 'bg-[#E3000F] text-white shadow-xs' : 'text-slate-600 hover:bg-slate-200/70'"
-          >
-            {{ isEn ? 'All' : 'Semua' }} ({{ categoryCounts.all }})
-          </button>
-          <button 
-            v-if="categoryCounts.product > 0"
-            type="button"
-            @click="setCategory('product')"
-            class="px-2.5 py-1 rounded-lg text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer"
-            :class="selectedCategory === 'product' ? 'bg-[#E3000F] text-white shadow-xs' : 'text-slate-600 hover:bg-slate-200/70'"
-          >
-            {{ isEn ? 'Products' : 'Produk' }} ({{ categoryCounts.product }})
-          </button>
-          <button 
-            v-if="categoryCounts.article > 0"
-            type="button"
-            @click="setCategory('article')"
-            class="px-2.5 py-1 rounded-lg text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer"
-            :class="selectedCategory === 'article' ? 'bg-[#E3000F] text-white shadow-xs' : 'text-slate-600 hover:bg-slate-200/70'"
-          >
-            {{ isEn ? 'Articles & News' : 'Artikel & Berita' }} ({{ categoryCounts.article }})
-          </button>
-          <button 
-            v-if="categoryCounts.branch > 0"
-            type="button"
-            @click="setCategory('branch')"
-            class="px-2.5 py-1 rounded-lg text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer"
-            :class="selectedCategory === 'branch' ? 'bg-[#E3000F] text-white shadow-xs' : 'text-slate-600 hover:bg-slate-200/70'"
-          >
-            {{ isEn ? 'Branches' : 'Cabang' }} ({{ categoryCounts.branch }})
-          </button>
-          <button 
-            v-if="categoryCounts.project > 0"
-            type="button"
-            @click="setCategory('project')"
-            class="px-2.5 py-1 rounded-lg text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer"
-            :class="selectedCategory === 'project' ? 'bg-[#E3000F] text-white shadow-xs' : 'text-slate-600 hover:bg-slate-200/70'"
-          >
-            {{ isEn ? 'Projects' : 'Proyek' }} ({{ categoryCounts.project }})
-          </button>
-          <button 
-            v-if="categoryCounts.career > 0"
-            type="button"
-            @click="setCategory('career')"
-            class="px-2.5 py-1 rounded-lg text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer"
-            :class="selectedCategory === 'career' ? 'bg-[#E3000F] text-white shadow-xs' : 'text-slate-600 hover:bg-slate-200/70'"
-          >
-            {{ isEn ? 'Careers' : 'Karir' }} ({{ categoryCounts.career }})
-          </button>
-          <button 
-            v-if="categoryCounts.page > 0"
-            type="button"
-            @click="setCategory('page')"
-            class="px-2.5 py-1 rounded-lg text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer"
-            :class="selectedCategory === 'page' ? 'bg-[#E3000F] text-white shadow-xs' : 'text-slate-600 hover:bg-slate-200/70'"
-          >
-            {{ isEn ? 'Pages & Tools' : 'Halaman' }} ({{ categoryCounts.page }})
-          </button>
-        </div>
-
-        <!-- Search Results List Area -->
-        <div class="flex-1 overflow-y-auto p-3 sm:p-4 divide-y divide-slate-100">
-          <!-- Results Found -->
-          <div v-if="searchResults.length > 0" class="space-y-1.5">
-            <div class="px-2 py-1 text-[11px] font-bold text-slate-400 uppercase tracking-wider flex items-center justify-between">
-              <span>{{ isEn ? 'Results' : 'Hasil Pencarian' }} ({{ searchResults.length }})</span>
-              <span v-if="selectedCategory !== 'all'" class="text-xs text-[#E3000F] cursor-pointer hover:underline" @click="setCategory('all')">
-                {{ isEn ? 'Show all categories' : 'Tampilkan semua kategori' }}
-              </span>
-            </div>
-            <NuxtLink 
-              v-for="item in searchResults" 
-              :key="item.id"
-              :to="item.link"
-              @click="closeSearchModal()"
-              class="flex items-center gap-3 sm:gap-4 p-2.5 sm:p-3 rounded-xl hover:bg-slate-50 transition-all duration-150 group border border-transparent hover:border-slate-100"
-            >
-              <!-- Thumbnail / Icon -->
-              <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-xl shrink-0 overflow-hidden bg-slate-100/80 border border-slate-200/60 flex items-center justify-center p-1">
-                <img 
-                  v-if="item.image" 
-                  :src="item.image" 
-                  :alt="item.title"
-                  class="w-full h-full object-contain"
-                  loading="lazy"
-                  @error="(e) => (e.target as HTMLElement).style.display = 'none'"
-                />
-                <component 
-                  v-else 
-                  :is="getCategoryIcon(item.category)" 
-                  class="w-6 h-6 text-slate-400 group-hover:text-[#E3000F] transition-colors" 
-                />
-              </div>
-
-              <!-- Content info -->
-              <div class="flex-1 min-w-0 pr-1">
-                <div class="flex items-center gap-1.5 mb-0.5 flex-wrap">
-                  <span 
-                    class="text-[10px] font-bold tracking-wider px-2 py-0.5 rounded uppercase"
-                    :class="getCategoryBadgeClass(item.category)"
-                  >
-                    {{ isEn ? (item.categoryLabelEn || item.categoryLabel) : item.categoryLabel }}
-                  </span>
-                  <span 
-                    v-if="item.badge"
-                    class="text-[10px] font-medium text-slate-500 bg-slate-100 px-2 py-0.5 rounded"
-                  >
-                    {{ item.badge }}
-                  </span>
-                </div>
-                <h4 class="text-sm sm:text-base font-bold text-slate-900 group-hover:text-[#E3000F] transition-colors truncate">
-                  {{ isEn && item.titleEn ? item.titleEn : item.title }}
-                </h4>
-                <p class="text-xs text-slate-500 line-clamp-1 sm:line-clamp-2 mt-0.5 leading-relaxed">
-                  {{ isEn && item.descriptionEn ? item.descriptionEn : item.description }}
-                </p>
-              </div>
-
-              <ChevronRight class="w-5 h-5 text-slate-300 group-hover:text-[#E3000F] group-hover:translate-x-0.5 transition-all shrink-0 ml-1" />
-            </NuxtLink>
-          </div>
-
-          <!-- No results found -->
-          <div v-else-if="searchQuery.trim()" class="text-center py-10 px-4">
-            <div class="w-12 h-12 rounded-full bg-red-50 text-[#E3000F] flex items-center justify-center mx-auto mb-3">
-              <SearchX class="w-6 h-6" />
-            </div>
-            <h3 class="text-sm font-bold text-slate-800 mb-1">
-              {{ isEn ? `No results found for "${searchQuery}"` : `Tidak ditemukan hasil untuk "${searchQuery}"` }}
-            </h3>
-            <p class="text-xs text-slate-400 max-w-md mx-auto mb-4">
-              {{ isEn ? 'Try searching for general keywords like Trimlock, Spandek, Genteng, Truss, Hollow, Surabaya, or Calculator.' : 'Coba gunakan kata kunci umum seperti Trimlock, Spandek, Genteng, Truss, Hollow, Surabaya, atau Kalkulator.' }}
-            </p>
+        <!-- When user is searching (searchQuery has text) -->
+        <template v-if="searchQuery.trim()">
+          <!-- Category Filter Tabs (visible when searching) -->
+          <div class="flex items-center gap-1.5 px-3.5 sm:px-5 py-2.5 border-b border-slate-100 overflow-x-auto no-scrollbar bg-slate-50/70 shrink-0">
             <button 
-              type="button" 
-              @click="clearSearch()"
-              class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition cursor-pointer"
+              type="button"
+              @click="setCategory('all')"
+              class="px-2.5 py-1 rounded-lg text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer"
+              :class="selectedCategory === 'all' ? 'bg-[#E3000F] text-white shadow-xs' : 'text-slate-600 hover:bg-slate-200/70'"
             >
-              <RotateCcw class="w-3.5 h-3.5" />
-              {{ isEn ? 'Reset Search' : 'Hapus Pencarian' }}
+              {{ isEn ? 'All' : 'Semua' }} ({{ categoryCounts.all }})
+            </button>
+            <button 
+              v-if="categoryCounts.product > 0"
+              type="button"
+              @click="setCategory('product')"
+              class="px-2.5 py-1 rounded-lg text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer"
+              :class="selectedCategory === 'product' ? 'bg-[#E3000F] text-white shadow-xs' : 'text-slate-600 hover:bg-slate-200/70'"
+            >
+              {{ isEn ? 'Products' : 'Produk' }} ({{ categoryCounts.product }})
+            </button>
+            <button 
+              v-if="categoryCounts.article > 0"
+              type="button"
+              @click="setCategory('article')"
+              class="px-2.5 py-1 rounded-lg text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer"
+              :class="selectedCategory === 'article' ? 'bg-[#E3000F] text-white shadow-xs' : 'text-slate-600 hover:bg-slate-200/70'"
+            >
+              {{ isEn ? 'Articles & News' : 'Artikel & Berita' }} ({{ categoryCounts.article }})
+            </button>
+            <button 
+              v-if="categoryCounts.branch > 0"
+              type="button"
+              @click="setCategory('branch')"
+              class="px-2.5 py-1 rounded-lg text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer"
+              :class="selectedCategory === 'branch' ? 'bg-[#E3000F] text-white shadow-xs' : 'text-slate-600 hover:bg-slate-200/70'"
+            >
+              {{ isEn ? 'Branches' : 'Cabang' }} ({{ categoryCounts.branch }})
+            </button>
+            <button 
+              v-if="categoryCounts.project > 0"
+              type="button"
+              @click="setCategory('project')"
+              class="px-2.5 py-1 rounded-lg text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer"
+              :class="selectedCategory === 'project' ? 'bg-[#E3000F] text-white shadow-xs' : 'text-slate-600 hover:bg-slate-200/70'"
+            >
+              {{ isEn ? 'Projects' : 'Proyek' }} ({{ categoryCounts.project }})
+            </button>
+            <button 
+              v-if="categoryCounts.career > 0"
+              type="button"
+              @click="setCategory('career')"
+              class="px-2.5 py-1 rounded-lg text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer"
+              :class="selectedCategory === 'career' ? 'bg-[#E3000F] text-white shadow-xs' : 'text-slate-600 hover:bg-slate-200/70'"
+            >
+              {{ isEn ? 'Careers' : 'Karir' }} ({{ categoryCounts.career }})
+            </button>
+            <button 
+              v-if="categoryCounts.page > 0"
+              type="button"
+              @click="setCategory('page')"
+              class="px-2.5 py-1 rounded-lg text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer"
+              :class="selectedCategory === 'page' ? 'bg-[#E3000F] text-white shadow-xs' : 'text-slate-600 hover:bg-slate-200/70'"
+            >
+              {{ isEn ? 'Pages & Tools' : 'Halaman' }} ({{ categoryCounts.page }})
             </button>
           </div>
 
-          <!-- Initial State (Empty Query) -->
-          <div v-else class="p-3 sm:p-5 space-y-5">
-            <!-- Popular searches -->
-            <div>
-              <p class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2.5 flex items-center gap-1.5">
-                <Sparkles class="w-3.5 h-3.5 text-amber-500" />
-                {{ t('nav.search_popular') }}
-              </p>
-              <div class="flex flex-wrap gap-2">
-                <button 
-                  v-for="tag in popularTags" 
-                  :key="tag.label"
-                  type="button"
-                  @click="searchQuery = tag.query"
-                  class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-red-50 hover:text-[#E3000F] text-xs font-semibold text-slate-700 transition-colors cursor-pointer"
-                >  
-                  {{ tag.label }}
-                </button>
+          <!-- Search Results List Area -->
+          <div class="flex-1 overflow-y-auto p-3 sm:p-4 divide-y divide-slate-100">
+            <!-- Results Found -->
+            <div v-if="searchResults.length > 0" class="space-y-1.5">
+              <div class="px-2 py-1 text-[11px] font-bold text-slate-400 uppercase tracking-wider flex items-center justify-between">
+                <span>{{ isEn ? 'Results' : 'Hasil Pencarian' }} ({{ searchResults.length }})</span>
+                <span v-if="selectedCategory !== 'all'" class="text-xs text-[#E3000F] cursor-pointer hover:underline" @click="setCategory('all')">
+                  {{ isEn ? 'Show all categories' : 'Tampilkan semua kategori' }}
+                </span>
               </div>
+              <NuxtLink 
+                v-for="item in searchResults" 
+                :key="item.id"
+                :to="item.link"
+                @click="closeSearchModal()"
+                class="flex items-center gap-3 sm:gap-4 p-2.5 sm:p-3 rounded-xl hover:bg-slate-50 transition-all duration-150 group border border-transparent hover:border-slate-100 cursor-pointer"
+              >
+                <!-- Thumbnail / Icon -->
+                <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-xl shrink-0 overflow-hidden bg-slate-100/80 border border-slate-200/60 flex items-center justify-center p-1">
+                  <img 
+                    v-if="item.image" 
+                    :src="item.image" 
+                    :alt="item.title"
+                    class="w-full h-full object-contain"
+                    loading="lazy"
+                    @error="(e) => (e.target as HTMLElement).style.display = 'none'"
+                  />
+                  <component 
+                    v-else 
+                    :is="getCategoryIcon(item.category)" 
+                    class="w-6 h-6 text-slate-400 group-hover:text-[#E3000F] transition-colors" 
+                  />
+                </div>
+
+                <!-- Content info -->
+                <div class="flex-1 min-w-0 pr-1">
+                  <div class="flex items-center gap-1.5 mb-0.5 flex-wrap">
+                    <span 
+                      class="text-[10px] font-bold tracking-wider px-2 py-0.5 rounded uppercase"
+                      :class="getCategoryBadgeClass(item.category)"
+                    >
+                      {{ isEn ? (item.categoryLabelEn || item.categoryLabel) : item.categoryLabel }}
+                    </span>
+                    <span 
+                      v-if="item.badge"
+                      class="text-[10px] font-medium text-slate-500 bg-slate-100 px-2 py-0.5 rounded"
+                    >
+                      {{ item.badge }}
+                    </span>
+                  </div>
+                  <h4 class="text-sm sm:text-base font-bold text-slate-900 group-hover:text-[#E3000F] transition-colors truncate">
+                    {{ isEn && item.titleEn ? item.titleEn : item.title }}
+                  </h4>
+                  <p class="text-xs text-slate-500 line-clamp-1 sm:line-clamp-2 mt-0.5 leading-relaxed">
+                    {{ isEn && item.descriptionEn ? item.descriptionEn : item.description }}
+                  </p>
+                </div>
+
+                <ChevronRight class="w-5 h-5 text-slate-300 group-hover:text-[#E3000F] group-hover:translate-x-0.5 transition-all shrink-0 ml-1" />
+              </NuxtLink>
             </div>
 
-            <!-- Quick Navigation Shortcuts -->
-            <div>
-              <p class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2.5">
-                {{ isEn ? 'Quick Shortcuts' : 'Pintasan Cepat' }}
-              </p>
-              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-                <NuxtLink 
-                  to="/produk" 
-                  @click="closeSearchModal()"
-                  class="p-3 rounded-xl bg-slate-50 hover:bg-red-50 hover:border-red-100 border border-slate-100 transition group flex flex-col items-center text-center gap-1 cursor-pointer"
-                >
-                  <Box class="w-5 h-5 text-[#E3000F] mb-0.5" />
-                  <span class="text-xs font-bold text-slate-800 group-hover:text-[#E3000F]">{{ isEn ? 'All Products' : 'Semua Produk' }}</span>
-                  <span class="text-[10px] text-slate-400">{{ isEn ? 'Spandek, Truss, Tile' : 'Spandek, Truss, Genteng' }}</span>
-                </NuxtLink>
-
-                <NuxtLink 
-                  to="/kalkulator-kencana" 
-                  @click="closeSearchModal()"
-                  class="p-3 rounded-xl bg-slate-50 hover:bg-red-50 hover:border-red-100 border border-slate-100 transition group flex flex-col items-center text-center gap-1 cursor-pointer"
-                >
-                  <Calculator class="w-5 h-5 text-[#E3000F] mb-0.5" />
-                  <span class="text-xs font-bold text-slate-800 group-hover:text-[#E3000F]">{{ isEn ? 'Steel Calculator' : 'Kalkulator Baja' }}</span>
-                  <span class="text-[10px] text-slate-400">{{ isEn ? 'Estimate Materials' : 'Simulasi Kebutuhan' }}</span>
-                </NuxtLink>
-
-                <NuxtLink 
-                  to="/distributor-kencana" 
-                  @click="closeSearchModal()"
-                  class="p-3 rounded-xl bg-slate-50 hover:bg-red-50 hover:border-red-100 border border-slate-100 transition group flex flex-col items-center text-center gap-1 cursor-pointer"
-                >
-                  <MapPin class="w-5 h-5 text-[#E3000F] mb-0.5" />
-                  <span class="text-xs font-bold text-slate-800 group-hover:text-[#E3000F]">{{ isEn ? '65+ Branches' : '65+ Cabang' }}</span>
-                  <span class="text-[10px] text-slate-400">{{ isEn ? 'Find Nearest' : 'Cari Kota Terdekat' }}</span>
-                </NuxtLink>
-
-                <NuxtLink 
-                  to="/berita" 
-                  @click="closeSearchModal()"
-                  class="p-3 rounded-xl bg-slate-50 hover:bg-red-50 hover:border-red-100 border border-slate-100 transition group flex flex-col items-center text-center gap-1 cursor-pointer"
-                >
-                  <FileText class="w-5 h-5 text-[#E3000F] mb-0.5" />
-                  <span class="text-xs font-bold text-slate-800 group-hover:text-[#E3000F]">{{ isEn ? 'News & Tips' : 'Berita & Tips' }}</span>
-                  <span class="text-[10px] text-slate-400">{{ isEn ? 'Educational Guides' : 'Edukasi Konstruksi' }}</span>
-                </NuxtLink>
+            <!-- No results found -->
+            <div v-else class="text-center py-10 px-4">
+              <div class="w-12 h-12 rounded-full bg-red-50 text-[#E3000F] flex items-center justify-center mx-auto mb-3">
+                <SearchX class="w-6 h-6" />
               </div>
+              <h3 class="text-sm font-bold text-slate-800 mb-1">
+                {{ isEn ? `No results found for "${searchQuery}"` : `Tidak ditemukan hasil untuk "${searchQuery}"` }}
+              </h3>
+              <p class="text-xs text-slate-400 max-w-md mx-auto mb-4">
+                {{ isEn ? 'Try searching for general keywords like Trimlock, Spandek, Genteng, Truss, Hollow, Surabaya, or Calculator.' : 'Coba gunakan kata kunci umum seperti Trimlock, Spandek, Genteng, Truss, Hollow, Surabaya, atau Kalkulator.' }}
+              </p>
+              <button 
+                type="button" 
+                @click="clearSearch()"
+                class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition cursor-pointer"
+              >
+                <RotateCcw class="w-3.5 h-3.5" />
+                {{ isEn ? 'Reset Search' : 'Hapus Pencarian' }}
+              </button>
             </div>
           </div>
-        </div>
-
-        <!-- Modal Footer Status -->
-        <div class="px-4 py-2.5 bg-slate-50 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-400">
-          <span>{{ isEn ? 'Press ESC to close' : 'Tekan ESC untuk menutup' }}</span>
-          <span class="flex items-center gap-1">
-            <Sparkles class="w-3 h-3 text-red-500" />
-            Kencana Global Search
-          </span>
-        </div>
+        </template>
       </div>
     </div>
   </header>

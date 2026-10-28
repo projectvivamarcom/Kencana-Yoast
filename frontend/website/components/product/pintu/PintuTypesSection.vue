@@ -107,7 +107,7 @@ const handleSelect = (modelId: string) => {
           <div class="p-3 sm:p-6 flex-1 flex flex-col justify-between space-y-2.5 sm:space-y-4">
             <div class="space-y-1.5 sm:space-y-2">
               <div class="flex items-center justify-between gap-1">
-                <h3 class="text-xs sm:text-xl font-bold text-slate-900 tracking-tight line-clamp-1">
+                <h3 class="text-xs sm:text-xl font-normal text-slate-900 tracking-tight line-clamp-1">
                   Model {{ model.name }}
                 </h3>
                 <span v-if="model.categoryLabel" class="text-[9px] sm:text-[11px] font-medium text-slate-400 bg-slate-50 px-1.5 sm:px-2 py-0.5 rounded border border-slate-200/60 shrink-0">

@@ -39,11 +39,11 @@ defineProps<{
           class="bg-white rounded-xl sm:rounded-2xl border border-slate-200/90 overflow-hidden shadow-xs hover:shadow-md transition-all duration-300 group flex flex-col justify-between"
         >
           <!-- Product Photo -->
-          <div class="w-full h-24 sm:h-44 bg-white flex items-center justify-center border-b border-slate-100 p-2 sm:p-4">
+          <div class="w-full h-36 sm:h-48 md:h-52 bg-slate-50/70 flex items-center justify-center border-b border-slate-100 p-3 sm:p-5 relative overflow-hidden">
             <img
               :src="item.image"
               :alt="item.name"
-              class="max-h-[80%] max-w-[80%] object-contain group-hover:scale-105 transition-transform duration-300"
+              class="w-full h-full max-h-full max-w-full object-contain filter drop-shadow-xs group-hover:scale-105 transition-transform duration-300"
               loading="lazy"
             />
           </div>

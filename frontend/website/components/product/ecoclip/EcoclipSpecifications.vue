@@ -382,39 +382,47 @@ const resetCamera = () => {
 
       <!-- RIGHT COLUMN: Real Typography Specifications & Color Selector (Text Code) -->
       <div data-reveal="fade-left" data-reveal-delay="100" class="flex flex-col justify-center space-y-4 sm:space-y-5">
-        <!-- Parameter Specifications (Text Code) -->
-        <div v-if="specDetails && specDetails.length" class="space-y-1.5 bg-slate-50/80 p-3.5 rounded-xl border border-slate-200/70">
+        <!-- Parameter Specifications (Clean Typography) -->
+        <div v-if="specDetails && specDetails.length" class="space-y-3.5 sm:space-y-4">
           <div
             v-for="(item, idx) in specDetails"
-            :key="item.label"
-            class="flex items-center justify-between text-xs sm:text-sm"
-            :class="idx > 0 ? 'pt-1.5 border-t border-slate-200/60' : ''"
+            :key="idx"
           >
-            <span class="text-slate-500 font-medium">{{ item.label }}:</span>
-            <span class="font-bold text-slate-800">{{ item.value }}</span>
+            <div v-if="item.label" class="text-xs sm:text-sm font-normal text-slate-500 mb-0.5">
+              {{ item.label }}
+            </div>
+            <div v-if="item.value" class="text-lg sm:text-xl font-bold text-slate-900 tracking-tight leading-snug">
+              {{ item.value }}
+            </div>
+            <div v-if="item.sublabel" class="text-[11px] sm:text-xs text-slate-500 font-normal mt-0.5">
+              {{ item.sublabel }}
+            </div>
           </div>
         </div>
 
         <!-- 4. Interactive Color Swatches Row -->
         <div v-if="normalizedSwatches && normalizedSwatches.length > 0" class="pt-1">
+          <div v-if="activeSwatch" class="text-lg sm:text-xl font-bold text-slate-900 tracking-tight leading-snug mb-2">
+            {{ activeSwatch.name }}
+          </div>
           <div class="flex items-center gap-2.5 sm:gap-3 flex-wrap">
             <span class="text-xs font-bold text-slate-700 shrink-0">
               Warna
             </span>
 
             <!-- Rounded Pill Capsule holding the circular swatches -->
-            <div class="inline-flex items-center gap-2 bg-slate-100/90 border border-slate-200/80 rounded-full px-3 py-1.5 shadow-inner">
+            <div class="inline-flex items-center justify-center gap-2 bg-slate-100/90 border border-slate-200/80 rounded-full px-3 py-2 shadow-inner">
               <div
                 v-for="swatch in normalizedSwatches"
                 :key="swatch.id"
-                class="relative group"
+                class="relative group flex items-center justify-center"
                 @mouseenter="hoveredSwatch = swatch"
                 @mouseleave="hoveredSwatch = null"
                 @click="selectSwatch(swatch)"
               >
                 <button
                   type="button"
-                  class="w-5 h-5 sm:w-6 sm:h-6 rounded-full overflow-hidden transition-all duration-200 cursor-pointer relative shrink-0 focus:outline-none"
+                  class="w-5 h-5 sm:w-6 sm:h-6 rounded-full overflow-hidden transition-all duration-200 cursor-pointer relative shrink-0 focus:outline-none flex items-center justify-center leading-none"
                   :style="{ backgroundColor: swatch.hex || '#CBD5E0' }"
                   :class="[
                     activeSwatch?.id === swatch.id
@@ -427,7 +435,7 @@ const resetCamera = () => {
                     v-if="swatch.bgPattern"
                     :src="swatch.bgPattern"
                     :alt="swatch.name"
-                    class="w-full h-full object-cover"
+                    class="w-full h-full object-cover block"
                     @error="($event.target as HTMLElement).style.display = 'none'"
                   />
                 </button>
@@ -453,9 +461,6 @@ const resetCamera = () => {
                       {{ swatch.code || swatch.name }}
                     </div>
                   </div>
-                  <div class="mt-1 text-center font-bold text-[11px] text-slate-800 leading-tight">
-                    {{ swatch.name }}
-                  </div>
                   <!-- Tooltip Arrow -->
                   <div class="absolute -bottom-1 left-1/2 -translate-x-1/2 w-2 h-2 bg-white rotate-45 border-b border-r border-slate-200"></div>
                 </div>
@@ -464,12 +469,9 @@ const resetCamera = () => {
           </div>
 
           <!-- Color Footnote -->
-          <div class="flex items-center justify-between mt-2 max-w-sm">
-            <span class="text-[11px] text-slate-400 italic font-medium">
+          <div class="mt-2">
+            <span class="text-[11px] text-slate-400 italic font-medium block">
               *Warna sesuai pemesanan
-            </span>
-            <span class="text-[11px] font-semibold text-slate-600 truncate max-w-[180px]">
-              {{ activeSwatch?.name || '' }}
             </span>
           </div>
         </div>

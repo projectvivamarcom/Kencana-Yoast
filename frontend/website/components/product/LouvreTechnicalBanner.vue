@@ -14,6 +14,7 @@ const props = withDefaults(
     eyebrow?: string
     align?: 'left' | 'right' | 'center'
     verticalPosition?: 'center' | 'bottom'
+    textMaxWidthClass?: string
   }>(),
   {
     align: 'left',
@@ -39,6 +40,7 @@ const fallbackText = computed(() => isEn.value
     :eyebrow="eyebrow"
     :align="align"
     :vertical-position="verticalPosition"
+    :text-max-width-class="textMaxWidthClass"
     @open-technical-drawing="$emit('open-technical-drawing')"
   />
 </template>

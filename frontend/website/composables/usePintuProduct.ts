@@ -99,36 +99,6 @@ export const usePintuProduct = () => {
   // 6 Models of Pintu Ruangan
   const roomDoorModels = computed<PintuModelItem[]>(() => [
     {
-      id: 'calisto',
-      name: 'Calisto',
-      category: 'ruangan',
-      image: '/assets/pintu/R-Calisto.webp',
-      sceneImage: '/assets/pintu/RK-calisto.png',
-      sceneRoomName: isEn.value ? 'Minimalist Master Bedroom' : 'Kamar Tidur Utama Minimalis',
-      sceneAtmosphere: isEn.value
-        ? 'Warm natural Acacia wood grain blends harmoniously with warm-white walls and an ergonomic work station.'
-        : 'Nuansa hangat kayu natural Acacia berpadu harmonis dengan dinding warm-white dan area kerja ergonomis.',
-      finishType: 'Wood Grain Flush Sublimation',
-      colorName: isEn.value ? 'Acacia Wood Cherry' : 'Acacia Wood Cherry',
-      badge: isEn.value ? 'Interior Favorite' : 'Favorit Interior',
-      description: isEn.value
-        ? 'Luxurious interior door design featuring a smooth natural wood grain motif. Blends classic warmth with ZINIUM anti-shrink steel strength.'
-        : 'Desain pintu interior mewah dengan permukaan rata bermotif urat kayu alami. Menggabungkan kehangatan kayu klasik dengan kekuatan baja ringan ZINIUM anti susut.',
-      features: isEn.value ? [
-        'Peel-resistant natural wood grain finish',
-        'Solid structure dampens room sounds',
-        'Modern SUS304 matte black lever handle',
-        'Zero warping: does not bend under extreme weather'
-      ] : [
-        'Finishing serat kayu alami anti kelupas',
-        'Struktur solid peredam suara ruangan',
-        'Handle modern lever SUS304 hitam doff',
-        'Zero warping: tidak melengkung di cuaca ekstrem'
-      ],
-      idealFor: isEn.value ? 'Master Bedroom, Private Study, Studio' : 'Kamar Tidur Utama, Ruang Kerja, Studio Pribadi',
-      dimensions: '90 × 210 cm (Custom)'
-    },
-    {
       id: 'celeste',
       name: 'Celeste',
       category: 'ruangan',
@@ -156,6 +126,36 @@ export const usePintuProduct = () => {
         'Bantalan karet gasket kedap debu dan suara'
       ],
       idealFor: isEn.value ? 'Modern Bedroom, Apartment, Meeting Room' : 'Pintu Kamar Tidur Modern, Apartemen, Ruang Rapat',
+      dimensions: '90 × 210 cm (Custom)'
+    },
+    {
+      id: 'calisto',
+      name: 'Calisto',
+      category: 'ruangan',
+      image: '/assets/pintu/R-Calisto.webp',
+      sceneImage: '/assets/pintu/RK-calisto.png',
+      sceneRoomName: isEn.value ? 'Minimalist Master Bedroom' : 'Kamar Tidur Utama Minimalis',
+      sceneAtmosphere: isEn.value
+        ? 'Warm natural Acacia wood grain blends harmoniously with warm-white walls and an ergonomic work station.'
+        : 'Nuansa hangat kayu natural Acacia berpadu harmonis dengan dinding warm-white dan area kerja ergonomis.',
+      finishType: 'Wood Grain Flush Sublimation',
+      colorName: isEn.value ? 'Acacia Wood Cherry' : 'Acacia Wood Cherry',
+      badge: isEn.value ? 'Interior Favorite' : 'Favorit Interior',
+      description: isEn.value
+        ? 'Luxurious interior door design featuring a smooth natural wood grain motif. Blends classic warmth with ZINIUM anti-shrink steel strength.'
+        : 'Desain pintu interior mewah dengan permukaan rata bermotif urat kayu alami. Menggabungkan kehangatan kayu klasik dengan kekuatan baja ringan ZINIUM anti susut.',
+      features: isEn.value ? [
+        'Peel-resistant natural wood grain finish',
+        'Solid structure dampens room sounds',
+        'Modern SUS304 matte black lever handle',
+        'Zero warping: does not bend under extreme weather'
+      ] : [
+        'Finishing serat kayu alami anti kelupas',
+        'Struktur solid peredam suara ruangan',
+        'Handle modern lever SUS304 hitam doff',
+        'Zero warping: tidak melengkung di cuaca ekstrem'
+      ],
+      idealFor: isEn.value ? 'Master Bedroom, Private Study, Studio' : 'Kamar Tidur Utama, Ruang Kerja, Studio Pribadi',
       dimensions: '90 × 210 cm (Custom)'
     },
     {
@@ -283,6 +283,36 @@ export const usePintuProduct = () => {
   // 6 Models of Pintu Kamar Mandi
   const bathroomDoorModels = computed<PintuModelItem[]>(() => [
     {
+      id: 'fuerte-km',
+      name: 'Fuerte Kamar Mandi',
+      category: 'kamar-mandi',
+      image: '/assets/pintu/KM-Fuerte.webp',
+      sceneImage: '/assets/pintu/KMI-fuerte.png',
+      sceneRoomName: isEn.value ? '360° Air Circulation Bathroom' : 'Kamar Mandi Sirkulasi 360°',
+      sceneAtmosphere: isEn.value
+        ? 'Full louver ventilation keeps bathrooms permanently dry, cool, odor-free, and mold-free.'
+        : 'Ventilasi jalusi louver penuh menjaga kamar mandi selalu kering, sejuk, bebas jamur dan bau lembap.',
+      finishType: 'Full Louver Ventilation System',
+      colorName: 'Clean White',
+      badge: isEn.value ? 'Maximum Ventilation' : 'Ventilasi Maksimal',
+      description: isEn.value
+        ? 'Features full-length louver ventilation slats from top to bottom. Best pick for bathrooms with limited airflow or high moisture levels.'
+        : 'Menghadirkan kisi-kisi jalusi louver penuh dari atas hingga bawah pintu. Pilihan terbaik untuk kamar mandi dengan sirkulasi udara terbatas atau area basah berkelembapan tinggi.',
+      features: isEn.value ? [
+        '360-degree air circulation prevents stuffiness and odors',
+        'Sturdy interlocking slats without transparent gaps',
+        'Water splashes shed immediately without seeping',
+        '100% inorganic metal core repels termites'
+      ] : [
+        'Sirkulasi udara 360 derajat bebas pengap dan bau',
+        'Bilah kisi interlocking kokoh dan rapat tanpa celah tembus',
+        'Air cipratan langsung mengalir turun tanpa meresap',
+        'Material 100% logam anorganik anti rayap'
+      ],
+      idealFor: isEn.value ? 'Wet Bathroom, Laundry Area, Public Restroom' : 'Kamar Mandi Basah, Area Laundry, Toilet Umum',
+      dimensions: '70 × 200 cm (Custom)'
+    },
+    {
       id: 'brisa',
       name: 'Brisa',
       category: 'kamar-mandi',
@@ -340,36 +370,6 @@ export const usePintuProduct = () => {
         'Kusen presisi interlocking mudah dipasang pada dinding keramik'
       ],
       idealFor: isEn.value ? 'Residential Bathroom, Powder Room, Villa & Homestay' : 'Kamar Mandi Hunian, Toilet Tamu, Villa & Homestay',
-      dimensions: '70 × 200 cm (Custom)'
-    },
-    {
-      id: 'fuerte-km',
-      name: 'Fuerte Kamar Mandi',
-      category: 'kamar-mandi',
-      image: '/assets/pintu/KM-Fuerte.webp',
-      sceneImage: '/assets/pintu/KMI-fuerte.png',
-      sceneRoomName: isEn.value ? '360° Air Circulation Bathroom' : 'Kamar Mandi Sirkulasi 360°',
-      sceneAtmosphere: isEn.value
-        ? 'Full louver ventilation keeps bathrooms permanently dry, cool, odor-free, and mold-free.'
-        : 'Ventilasi jalusi louver penuh menjaga kamar mandi selalu kering, sejuk, bebas jamur dan bau lembap.',
-      finishType: 'Full Louver Ventilation System',
-      colorName: 'Clean White',
-      badge: isEn.value ? 'Maximum Ventilation' : 'Ventilasi Maksimal',
-      description: isEn.value
-        ? 'Features full-length louver ventilation slats from top to bottom. Best pick for bathrooms with limited airflow or high moisture levels.'
-        : 'Menghadirkan kisi-kisi jalusi louver penuh dari atas hingga bawah pintu. Pilihan terbaik untuk kamar mandi dengan sirkulasi udara terbatas atau area basah berkelembapan tinggi.',
-      features: isEn.value ? [
-        '360-degree air circulation prevents stuffiness and odors',
-        'Sturdy interlocking slats without transparent gaps',
-        'Water splashes shed immediately without seeping',
-        '100% inorganic metal core repels termites'
-      ] : [
-        'Sirkulasi udara 360 derajat bebas pengap dan bau',
-        'Bilah kisi interlocking kokoh dan rapat tanpa celah tembus',
-        'Air cipratan langsung mengalir turun tanpa meresap',
-        'Material 100% logam anorganik anti rayap'
-      ],
-      idealFor: isEn.value ? 'Wet Bathroom, Laundry Area, Public Restroom' : 'Kamar Mandi Basah, Area Laundry, Toilet Umum',
       dimensions: '70 × 200 cm (Custom)'
     },
     {
@@ -583,8 +583,8 @@ export const usePintuProduct = () => {
   ])
 
   // State
-  const activeRoomModelId = ref('calisto')
-  const activeBathroomModelId = ref('brisa')
+  const activeRoomModelId = ref('celeste')
+  const activeBathroomModelId = ref('fuerte-km')
   const activeDoorSwing = ref<PintuDoorSwing>('kanan')
   const isTechnicalDrawingOpen = ref(false)
   const currentModalImage = ref('/assets/pintu/spekpinturk.png')
@@ -605,7 +605,7 @@ export const usePintuProduct = () => {
 
   // Virtual Tour State
   const activeTourCategory = ref<PintuCategory>('ruangan')
-  const activeTourModelId = ref<string>('calisto')
+  const activeTourModelId = ref<string>('celeste')
   const isTourHotspotsVisible = ref(true)
   const activeHotspot = ref<PintuSceneHotspot | null>(null)
 

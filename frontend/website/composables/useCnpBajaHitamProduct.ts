@@ -175,7 +175,7 @@ export const useCnpBajaHitamProduct = () => {
     {
       name: 'Sag Rod (Trekstang)',
       subtitle: 'Batang Pengaku Tarik Sumbu Gording',
-      image: '/assets/pendukung/baut.webp',
+      image: '/images/products/para-para/acc-trod-clean.png',
       badge: 'Bracing',
       description: 'Batang pengikat tarik untuk menjaga kelurusan sumbu lemah profil CNP gording.',
       specs: [
@@ -197,7 +197,7 @@ export const useCnpBajaHitamProduct = () => {
     {
       name: 'Baut Mur High Tensile Grade 8.8',
       subtitle: 'Baut Struktural Torsi Pengencangan Tinggi',
-      image: '/assets/pendukung/baut.webp',
+      image: '/assets/pendukung/baut_sds_hex_hd.png',
       badge: 'Fastener',
       description: 'Baut struktural kuat tarik tinggi untuk mengikat profil CNP ke plat kupingan WF.',
       specs: [

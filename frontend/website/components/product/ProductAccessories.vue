@@ -36,14 +36,14 @@ defineProps<{
         <div
           v-for="item in accessories"
           :key="item.name"
-          class="bg-white rounded-xl sm:rounded-2xl border border-slate-200 overflow-hidden transition-shadow duration-300 hover:shadow-md flex flex-col h-full"
+          class="bg-white rounded-xl sm:rounded-2xl border border-slate-200 overflow-hidden transition-all duration-300 hover:shadow-md flex flex-col h-full group"
         >
           <!-- Product Photo -->
-          <div class="w-full h-24 sm:h-36 bg-white flex items-center justify-center border-b border-slate-100 p-2 sm:p-3">
+          <div class="w-full h-36 sm:h-48 md:h-52 bg-slate-50/70 flex items-center justify-center border-b border-slate-100 p-3 sm:p-5 relative overflow-hidden">
             <img
               :src="item.image"
               :alt="item.name"
-              class="max-h-[85%] max-w-[85%] object-contain hover:scale-105 transition-transform duration-300"
+              class="w-full h-full max-h-full max-w-full object-contain filter drop-shadow-xs transition-transform duration-300 group-hover:scale-105"
               loading="lazy"
             />
           </div>

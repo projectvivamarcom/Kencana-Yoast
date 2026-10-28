@@ -16,6 +16,7 @@ const props = withDefaults(
     verticalPosition?: 'center' | 'bottom'
     eyebrow?: string
     technicalImage?: string
+    textMaxWidthClass?: string
   }>(),
   {
     bannerBg: undefined,
@@ -51,6 +52,7 @@ const fallbackText = computed(() => locale.value === 'en'
     :vertical-position="verticalPosition"
     :eyebrow="eyebrow"
     :technical-image="technicalImage"
+    :text-max-width-class="textMaxWidthClass"
     @open-technical-drawing="$emit('open-technical-drawing')"
   />
 </template>

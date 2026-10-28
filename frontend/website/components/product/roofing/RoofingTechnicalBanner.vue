@@ -17,6 +17,7 @@ withDefaults(
     buttonLabel?: string
     technicalImage?: string
     showButton?: boolean
+    textMaxWidthClass?: string
   }>(),
   {
     align: 'left',
@@ -46,6 +47,7 @@ defineEmits<{
     :button-class="buttonClass"
     :button-label="buttonLabel"
     :show-button="showButton"
+    :text-max-width-class="textMaxWidthClass"
     @open-technical-drawing="$emit('open-technical-drawing')"
   />
 </template>

@@ -110,6 +110,7 @@ useHead({
           :spec-details="specDetails"
           :description="materialDescription"
           :swatches="productData.colorSwatches"
+          default-color-id="color-acacia-wood-cherry"
         />
 
         <!-- Fitur & Keunggulan (Real HTML Typography & Authentic Icons) -->

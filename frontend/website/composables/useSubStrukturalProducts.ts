@@ -241,7 +241,7 @@ export const useSubStrukturalProducts = (categoryId?: string) => {
               : 'Profil metal stud berbobot ringan dengan lubang utilitas kabel/pipa terintegrasi dan rusuk pengaku knurling untuk cengkeraman sekrup gypsum yang kuat.',
             image: '/assets/struktural/card-clean-metal-stud.png',
             alt: isEn ? 'Kencana Metal Stud' : 'Metal Stud Kencana',
-            badge: 'ZINIUM SNI',
+            badge: 'Standar SNI',
             specs: isEn
               ? ['Profile Height: 73 mm', 'Width: 26 mm', 'Length: 3 m', 'Thickness: 0.35 - 0.50 mm']
               : ['Tinggi Profil: 73 mm', 'Lebar: 26 mm', 'Panjang: 3 m', 'Ketebalan: 0.35 - 0.50 mm'],
@@ -321,7 +321,7 @@ export const useSubStrukturalProducts = (categoryId?: string) => {
               : 'Hollow baja ringan tahan karat dengan motif emboss pengaku gelombang KENCANA untuk bidang plafon yang rata dan bebas gelombang melendut.',
             image: '/assets/struktural/card-plafon-hollow.png',
             alt: isEn ? 'Kencana Ceiling Hollow' : 'Hollow Kencana',
-            badge: 'ZINIUM SNI',
+            badge: 'Standar SNI',
             specs: isEn
               ? ['Length: 4 m', 'Thickness: 0.25 - 0.60 mm', 'Sizes: 13x33 to 40x40 mm']
               : ['Panjang: 4 m', 'Ketebalan: 0.25 - 0.60 mm', 'Ukuran: 13x33 s/d 40x40 mm'],

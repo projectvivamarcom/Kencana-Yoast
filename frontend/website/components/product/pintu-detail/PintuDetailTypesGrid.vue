@@ -66,7 +66,7 @@ const emit = defineEmits<{
 
           <!-- Model Info -->
           <div class="mt-3 text-center">
-            <h3 class="text-base font-bold text-slate-900 group-hover:text-[#E31E24] transition-colors">
+            <h3 class="text-base font-normal text-slate-900 group-hover:text-[#E31E24] transition-colors">
               {{ model.name }}
             </h3>
             <p class="text-[11px] text-slate-500 mt-1 line-clamp-2 leading-relaxed">

@@ -9,7 +9,7 @@ import type {
 
 const isTechnicalDrawingOpen = ref(false)
 const activeNavSection = ref('Spesifikasi')
-const selectedModelId = ref('brisa')
+const selectedModelId = ref('fuerte')
 const activeSwatchId = ref<string | null>(null)
 
 export function usePintuKMProduct() {
@@ -77,6 +77,27 @@ export function usePintuKMProduct() {
 
   const doorModels = computed<DoorModel[]>(() => [
     {
+      id: 'fuerte',
+      name: 'Fuerte',
+      image: '/assets/pintu/km-classic/KM-Fuerte.webp',
+      category: 'louver',
+      categoryLabel: isEn.value ? 'Full Louver' : 'Louver Penuh',
+      specs: isEn.value ? [
+        'Zinium G550 Steel 0.35 mm',
+        'Full top-to-bottom louvers',
+        'Continuous natural airflow',
+        'Zero moisture retention'
+      ] : [
+        'Baja Zinium G550 0.35 mm',
+        'Kisi jalusi penuh atas ke bawah',
+        'Sirkulasi udara alami kontinu',
+        'Bebas hawa pengap & lembap'
+      ],
+      description: isEn.value
+        ? 'Full louver ventilation keeps bathrooms continuously dry, cool, mold-free, and odorless.'
+        : 'Ventilasi jalusi louver penuh menjaga kamar mandi selalu kering, sejuk, bebas jamur dan bau lembap.'
+    },
+    {
       id: 'brisa',
       name: 'Brisa',
       image: '/assets/pintu/km-classic/KM-Brisa.webp',
@@ -138,27 +159,6 @@ export function usePintuKMProduct() {
       description: isEn.value
         ? 'Dual independent upper and lower louver zones accelerate steam dissipation after showers.'
         : 'Dua zona ventilasi independen atas dan bawah mempercepat sirkulasi uap air panas setelah mandi.'
-    },
-    {
-      id: 'fuerte',
-      name: 'Fuerte',
-      image: '/assets/pintu/km-classic/KM-Fuerte.webp',
-      category: 'louver',
-      categoryLabel: isEn.value ? 'Full Louver' : 'Louver Penuh',
-      specs: isEn.value ? [
-        'Zinium G550 Steel 0.35 mm',
-        'Full top-to-bottom louvers',
-        'Continuous natural airflow',
-        'Zero moisture retention'
-      ] : [
-        'Baja Zinium G550 0.35 mm',
-        'Kisi jalusi penuh atas ke bawah',
-        'Sirkulasi udara alami kontinu',
-        'Bebas hawa pengap & lembap'
-      ],
-      description: isEn.value
-        ? 'Full louver ventilation keeps bathrooms continuously dry, cool, mold-free, and odorless.'
-        : 'Ventilasi jalusi louver penuh menjaga kamar mandi selalu kering, sejuk, bebas jamur dan bau lembap.'
     },
     {
       id: 'fuerte-2',

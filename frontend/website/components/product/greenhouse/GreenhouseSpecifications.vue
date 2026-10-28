@@ -19,7 +19,7 @@ withDefaults(
     cleanTypography?: boolean
   }>(),
   {
-    cleanTypography: false,
+    cleanTypography: true,
     swatches: () => []
   }
 )

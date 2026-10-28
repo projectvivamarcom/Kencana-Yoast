@@ -13,10 +13,13 @@ import EcoclipTypes from '~/components/product/ecoclip/EcoclipTypes.vue'
 import EcoclipAccessories from '~/components/product/ecoclip/EcoclipAccessories.vue'
 import EcoclipInstallation from '~/components/product/ecoclip/EcoclipInstallation.vue'
 import TechnicalDrawingModal from '~/components/product/TechnicalDrawingModal.vue'
+import { useI18n } from '~/composables/useI18n'
 
 definePageMeta({
   layout: false
 })
+
+const { locale } = useI18n()
 
 // Load official Ecoclip and Template Presets
 const {

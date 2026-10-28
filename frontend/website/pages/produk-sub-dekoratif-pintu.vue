@@ -75,7 +75,7 @@ useHead({
     },
     {
       property: 'og:image',
-      content: '/assets/pintu/R-Calisto.webp'
+      content: '/assets/pintu/R-Celeste.webp'
     },
     {
       property: 'og:type',

@@ -77,11 +77,11 @@ const generalAccessories = computed(() => {
             :key="idx"
             class="bg-slate-50 rounded-xl sm:rounded-2xl border border-slate-200 overflow-hidden flex flex-col justify-between hover:shadow-lg hover:border-red-300 transition-all duration-300 group"
           >
-            <div class="w-full aspect-[4/3] bg-white p-2.5 sm:p-4 flex items-center justify-center border-b border-slate-200/80 relative overflow-hidden">
+            <div class="w-full h-36 sm:h-48 md:h-52 bg-slate-50/70 flex items-center justify-center border-b border-slate-100 p-3 sm:p-5 relative overflow-hidden">
               <img
                 :src="item.image"
                 :alt="item.name"
-                class="max-h-full max-w-full object-contain transition-transform duration-300 group-hover:scale-105"
+                class="w-full h-full max-h-full max-w-full object-contain filter drop-shadow-xs transition-transform duration-300 group-hover:scale-105"
                 loading="lazy"
               />
             </div>
@@ -113,11 +113,11 @@ const generalAccessories = computed(() => {
             class="bg-slate-50 rounded-xl sm:rounded-2xl border border-slate-200 overflow-hidden flex flex-col justify-between hover:shadow-lg hover:border-red-300 transition-all duration-300 group"
           >
             <!-- Image Box -->
-            <div class="relative w-full aspect-4/3 bg-white p-2.5 sm:p-4 flex items-center justify-center border-b border-slate-200/80 overflow-hidden">
+            <div class="w-full h-36 sm:h-48 md:h-52 bg-slate-50/70 flex items-center justify-center border-b border-slate-100 p-3 sm:p-5 relative overflow-hidden">
               <img
                 :src="item.image"
                 :alt="item.name"
-                class="max-h-full max-w-full object-contain transition-transform duration-300 group-hover:scale-105"
+                class="w-full h-full max-h-full max-w-full object-contain filter drop-shadow-xs transition-transform duration-300 group-hover:scale-105"
                 loading="lazy"
               />
             </div>

@@ -29,6 +29,7 @@ interface Props {
   minHeightClass?: string
   overlayClass?: string
   buttonClass?: string
+  textMaxWidthClass?: string
 }
 
 const props = withDefaults(defineProps<Props>(), {
@@ -48,7 +49,8 @@ const props = withDefaults(defineProps<Props>(), {
   bgSize: 'cover',
   minHeightClass: 'min-h-[540px] sm:min-h-[620px] md:min-h-[700px] lg:min-h-[760px]',
   overlayClass: '',
-  buttonClass: ''
+  buttonClass: '',
+  textMaxWidthClass: 'max-w-[440px] w-full'
 })
 
 const emit = defineEmits<{
@@ -113,8 +115,11 @@ function handleTechnicalDrawingClick() {
       ]"
     >
       <div
-        class="max-w-md sm:max-w-lg lg:max-w-xl space-y-3 sm:space-y-4"
-        :class="align === 'right' ? 'text-right ml-auto mr-0' : align === 'left' ? 'text-left mr-auto ml-0' : 'text-center mx-auto'"
+        class="space-y-3 sm:space-y-4"
+        :class="[
+          textMaxWidthClass || 'max-w-[440px] w-full',
+          align === 'right' ? 'text-right ml-auto mr-0' : align === 'left' ? 'text-left mr-auto ml-0' : 'text-center mx-auto'
+        ]"
       >
         <!-- Eyebrow Label (only shown when explicitly provided) -->
         <div
