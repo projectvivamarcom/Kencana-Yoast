@@ -20,7 +20,7 @@ const companyLogoUrl = computed(() => {
     if (custom.startsWith('http://') || custom.startsWith('https://')) return custom
     return `https://kencanaindonesia.co.id${custom.startsWith('/') ? '' : '/'}${custom}`
   }
-  return 'https://kencanaindonesia.co.id/assets/img/Logo-Kencana-Ahlinya-Baja-Ringan.webp'
+  return 'https://kencanaindonesia.co.id/images/logo/logo-kencana-square.webp'
 })
 
 // Nuxt SEO Configuration
