@@ -1183,29 +1183,40 @@ Terima kasih.`
                     <button
                       type="button"
                       @click="atapInputs.modelAtap = 'Pelana'"
-                      class="group text-left rounded-xl border-2 p-3 flex items-center gap-3 transition-all cursor-pointer min-h-[105px]"
+                      class="group relative text-left rounded-xl border-2 p-3 sm:p-3.5 flex items-center gap-3.5 transition-all cursor-pointer min-h-[96px]"
                       :class="atapInputs.modelAtap === 'Pelana'
                         ? 'border-red-600 bg-red-50/20 ring-2 ring-red-500/10'
                         : 'border-slate-200 hover:border-slate-300 bg-white'"
                     >
-                      <div class="w-16 h-16 sm:w-18 sm:h-18 shrink-0 rounded-xl bg-slate-50/80 border border-slate-100 flex items-center justify-center p-1.5 group-hover:scale-105 transition-transform">
+                      <!-- Radio Check Indicator -->
+                      <div
+                        class="absolute top-3 right-3 w-4 h-4 rounded-full flex items-center justify-center shrink-0 transition-all"
+                        :class="atapInputs.modelAtap === 'Pelana' ? 'bg-red-600 text-white' : 'border border-slate-300 bg-white'"
+                      >
+                        <Check v-if="atapInputs.modelAtap === 'Pelana'" :size="10" />
+                      </div>
+
+                      <!-- 3D Roof Model Thumbnail -->
+                      <div class="w-14 h-14 sm:w-16 sm:h-16 shrink-0 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-center p-1 group-hover:scale-105 transition-transform">
                         <img
                           src="/images/kalkulator/model-atap-pelana.png"
                           :alt="locale === 'en' ? 'Gable Roof Model' : 'Model Atap Pelana'"
                           class="w-full h-full object-contain filter drop-shadow-xs"
                         />
                       </div>
-                      <div class="flex-1 min-w-0 flex flex-col justify-between self-stretch py-0.5">
-                        <div class="flex items-center justify-between gap-1">
-                          <span class="text-xs font-bold text-slate-800 leading-tight">
-                            {{ locale === 'en' ? 'Gable Roof (2 Slopes)' : 'Atap Pelana (2 Sisi)' }}
+
+                      <!-- Content -->
+                      <div class="flex-1 min-w-0 pr-5">
+                        <div class="flex items-center gap-1.5 flex-wrap">
+                          <span class="text-xs sm:text-[13px] font-bold text-slate-800 leading-tight">
+                            {{ locale === 'en' ? 'Gable Roof' : 'Atap Pelana' }}
                           </span>
-                          <div
-                            class="w-4 h-4 rounded-full flex items-center justify-center shrink-0 ml-1"
-                            :class="atapInputs.modelAtap === 'Pelana' ? 'bg-red-600 text-white' : 'border border-slate-300'"
+                          <span
+                            class="inline-block px-1.5 py-0.5 rounded text-[10px] font-bold tracking-tight whitespace-nowrap"
+                            :class="atapInputs.modelAtap === 'Pelana' ? 'bg-red-100/90 text-red-700' : 'bg-slate-100 text-slate-600'"
                           >
-                            <Check v-if="atapInputs.modelAtap === 'Pelana'" :size="10" />
-                          </div>
+                            {{ locale === 'en' ? '2 Slopes' : '2 Sisi' }}
+                          </span>
                         </div>
                         <p class="text-[11px] text-slate-500 leading-snug mt-1 line-clamp-2">
                           {{ locale === 'en' ? 'Consists of two symmetrical sloping planes.' : 'Terdiri dari 2 bidang miring kembar kiri dan kanan.' }}
@@ -1216,29 +1227,40 @@ Terima kasih.`
                     <button
                       type="button"
                       @click="atapInputs.modelAtap = 'Skillion'"
-                      class="group text-left rounded-xl border-2 p-3 flex items-center gap-3 transition-all cursor-pointer min-h-[105px]"
+                      class="group relative text-left rounded-xl border-2 p-3 sm:p-3.5 flex items-center gap-3.5 transition-all cursor-pointer min-h-[96px]"
                       :class="atapInputs.modelAtap === 'Skillion'
                         ? 'border-red-600 bg-red-50/20 ring-2 ring-red-500/10'
                         : 'border-slate-200 hover:border-slate-300 bg-white'"
                     >
-                      <div class="w-16 h-16 sm:w-18 sm:h-18 shrink-0 rounded-xl bg-slate-50/80 border border-slate-100 flex items-center justify-center p-1.5 group-hover:scale-105 transition-transform">
+                      <!-- Radio Check Indicator -->
+                      <div
+                        class="absolute top-3 right-3 w-4 h-4 rounded-full flex items-center justify-center shrink-0 transition-all"
+                        :class="atapInputs.modelAtap === 'Skillion' ? 'bg-red-600 text-white' : 'border border-slate-300 bg-white'"
+                      >
+                        <Check v-if="atapInputs.modelAtap === 'Skillion'" :size="10" />
+                      </div>
+
+                      <!-- 3D Roof Model Thumbnail -->
+                      <div class="w-14 h-14 sm:w-16 sm:h-16 shrink-0 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-center p-1 group-hover:scale-105 transition-transform">
                         <img
                           src="/images/kalkulator/model-atap-skillion.png"
                           :alt="locale === 'en' ? 'Skillion Roof Model' : 'Model Atap Skillion'"
                           class="w-full h-full object-contain filter drop-shadow-xs"
                         />
                       </div>
-                      <div class="flex-1 min-w-0 flex flex-col justify-between self-stretch py-0.5">
-                        <div class="flex items-center justify-between gap-1">
-                          <span class="text-xs font-bold text-slate-800 leading-tight">
-                            {{ locale === 'en' ? 'Skillion / Shed Roof (1 Slope)' : 'Atap Miring / Skillion (1 Sisi)' }}
+
+                      <!-- Content -->
+                      <div class="flex-1 min-w-0 pr-5">
+                        <div class="flex items-center gap-1.5 flex-wrap">
+                          <span class="text-xs sm:text-[13px] font-bold text-slate-800 leading-tight">
+                            {{ locale === 'en' ? 'Skillion Roof' : 'Atap Miring / Skillion' }}
                           </span>
-                          <div
-                            class="w-4 h-4 rounded-full flex items-center justify-center shrink-0 ml-1"
-                            :class="atapInputs.modelAtap === 'Skillion' ? 'bg-red-600 text-white' : 'border border-slate-300'"
+                          <span
+                            class="inline-block px-1.5 py-0.5 rounded text-[10px] font-bold tracking-tight whitespace-nowrap"
+                            :class="atapInputs.modelAtap === 'Skillion' ? 'bg-red-100/90 text-red-700' : 'bg-slate-100 text-slate-600'"
                           >
-                            <Check v-if="atapInputs.modelAtap === 'Skillion'" :size="10" />
-                          </div>
+                            {{ locale === 'en' ? '1 Slope' : '1 Sisi' }}
+                          </span>
                         </div>
                         <p class="text-[11px] text-slate-500 leading-snug mt-1 line-clamp-2">
                           {{ locale === 'en' ? 'Single sloping plane or canopy porch.' : 'Atap satu bidang miring tunggal / kanopi teras.' }}
