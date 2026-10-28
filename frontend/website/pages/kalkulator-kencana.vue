@@ -120,6 +120,9 @@ const atapResults = ref<AtapResults | null>(null)
 // State tambahan untuk validasi input Jumlah Gording
 const gordingError = ref('')
 
+// === PREVIEW GAMBAR PROFIL ATAP ===
+const atapImageError = ref(false)
+
 // Profil yang membutuhkan input Jumlah Gording
 const isProfilGording = computed(() => {
   const upper = (atapInputs.value.jenisAtap || '').toUpperCase().replace(/[-\s]/g, '')
@@ -144,6 +147,32 @@ const validasiGording = (): boolean => {
 
 watch(() => atapInputs.value.jenisAtap, () => {
   gordingError.value = ''
+  atapImageError.value = false
+})
+
+// === PREVIEW GAMBAR PROFIL ATAP ===
+const ATAP_PROFILE_IMAGES: Record<string, string> = {
+  'ECOTRIM':      '/assets/roofing-walling/atap/Detail-Produk-Ecotrim-1060.png',
+  'ECONINE':      '/assets/roofing-walling/atap/Detail-Produk-Econine.png',
+  'ECOSPAN':      '/assets/roofing-walling/atap/Detail-Produk-Ecospan.png',
+  'KR3760':       '/assets/roofing-walling/atap/Detail-Produk-KR3-760.png',
+  'KR3 800':      '/assets/roofing-walling/atap/Detail-Produk-KR3-760.png',
+  'KR5':          '/assets/roofing-walling/atap/Detail-Produk-KR5-750.png',
+  'KR9':          '/assets/roofing-walling/atap/Detail-Produk-KR9-680.png',
+  'KR10':         '/assets/roofing-walling/atap/Detail-Produk-KR10-760.png',
+  'KR12':         '/assets/roofing-walling/atap/Detail-Produk-KR12-930.png',
+  'GELBUL':       '/assets/roofing-walling/atap/Detail-Produk-Gelombang-Bulat.png',
+  'TRIMLOCK':     '/assets/roofing-walling/atap/Detail-Produk-Trimlock.png',
+  'ECOSNAP':      '/assets/roofing-walling/atap/Detail-Produk-Ecosnap.png',
+  'ECOCLIP 690':  '/assets/roofing-walling/atap/Detail-Produk-Ecoclip-1.png',
+  'ECOCLIP 1000': '/assets/roofing-walling/atap/Detail-Produk-Ecoclip-1.png',
+  'UPVC':         '/assets/roofing-walling/atap/Detail-Produk-uPVC.png',
+}
+
+const atapProfileImage = computed(() => {
+  if (atapImageError.value) return null
+  const key = atapInputs.value.jenisAtap
+  return key && ATAP_PROFILE_IMAGES[key] ? ATAP_PROFILE_IMAGES[key] : null
 })
 
 // 3. PARA-PARA STATE
@@ -977,6 +1006,33 @@ Terima kasih.`
                       {{ prof.label }}
                     </option>
                   </select>
+
+                  <!-- Preview Gambar Profil Atap -->
+                  <Transition name="atap-preview-fade">
+                    <div
+                      v-if="atapProfileImage"
+                      class="mt-2.5 rounded-xl overflow-hidden border border-slate-200 bg-slate-50"
+                    >
+                      <img
+                        :key="atapProfileImage"
+                        :src="atapProfileImage"
+                        :alt="`Profil ${getAtapProfileLabel(atapInputs.jenisAtap)}`"
+                        class="w-full object-contain h-28 p-3"
+                        @error="atapImageError = true"
+                      />
+                      <div class="px-3 py-1.5 border-t border-slate-100 flex items-center justify-between">
+                        <span class="text-[10px] font-semibold text-slate-500 uppercase tracking-wide">{{ getAtapProfileLabel(atapInputs.jenisAtap) }}</span>
+                        <a
+                          href="https://kencanaindonesia.co.id/produk-roofing-wailling-atap"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          class="text-[10px] text-red-500 hover:text-red-700 font-medium transition-colors"
+                        >
+                          {{ locale === 'en' ? 'View product →' : 'Lihat produk →' }}
+                        </a>
+                      </div>
+                    </div>
+                  </Transition>
                 </div>
 
                 <!-- Model Atap -->
@@ -2045,5 +2101,18 @@ Terima kasih.`
 }
 .animate-fadeIn {
   animation: fadeIn 0.25s ease-out forwards;
+}
+
+/* Transition preview gambar profil atap */
+.atap-preview-fade-enter-active {
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+.atap-preview-fade-leave-active {
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+.atap-preview-fade-enter-from,
+.atap-preview-fade-leave-to {
+  opacity: 0;
+  transform: translateY(-6px);
 }
 </style>
