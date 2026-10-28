@@ -92,7 +92,7 @@
 
               <p style="margin: 12px 0 0 0; font-size: 10px; color: #94a3b8; line-height: 1.5;">
                 Email ini dikirimkan secara otomatis dari Sistem E-Recruitment KENCANA.<br>
-                Jika Anda memiliki pertanyaan, silakan hubungi tim HRD di <a href="mailto:karir@kencanaindonesia.co.id" style="color: #64748b; font-weight: 600;">karir@kencanaindonesia.co.id</a>.
+                Jika Anda memiliki pertanyaan, silakan hubungi tim HRD di <a href="mailto:hr@kencanaindonesia.co.id" style="color: #64748b; font-weight: 600;">hr@kencanaindonesia.co.id</a>.
               </p>
             </td>
           </tr>

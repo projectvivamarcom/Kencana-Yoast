@@ -254,7 +254,7 @@ HTML;
                 new \App\Mail\CandidateNotificationMail(
                     emailSubject: $emailSubject,
                     emailBody: $emailBody,
-                    replyToEmail: 'karir@kencanaindonesia.co.id',
+                    replyToEmail: 'hr@kencanaindonesia.co.id',
                     senderName: 'HRD PT Kencana Maju Bersama',
                     recipientName: $candidateName
                 )
