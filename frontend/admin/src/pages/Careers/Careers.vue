@@ -1,8 +1,9 @@
 <script setup lang="ts">
 import { ref, computed, onMounted, onUnmounted, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-import { Plus, Search } from 'lucide-vue-next'
+import { Plus, Search, Mail, MailOpen, CheckCheck, Volume2, VolumeX } from 'lucide-vue-next'
 import { useCareers } from './composables/useCareers'
+import { careerService } from './services/career.service'
 import AdminNotice from '../../components/common/AdminNotice.vue'
 import ConfirmDeleteModal from '../../components/common/ConfirmDeleteModal.vue'
 
@@ -64,11 +65,94 @@ const {
   viewCandidate,
   openEmailModal,
   handleBulkStatusChange,
+  handleSingleStatusChange,
   onStatusChanged,
   onEmailSent,
 } = useCareers()
 
 const candidateModalRef = ref<any>(null)
+
+// ─── EMAIL NOTIFICATION CHIME & REALTIME DETECTION ──────────
+const isSoundEnabled = ref(true)
+const isInboxOpen = ref(false)
+const previousPendingCount = ref<number | null>(null)
+let autoPollTimer: any = null
+
+const pendingApplications = computed(() => {
+  return applications.value.filter(a => a.status === 'pending').slice(0, 6)
+})
+
+function handleGlobalClick(e: MouseEvent) {
+  const target = e.target as HTMLElement
+  if (!target.closest('[data-dropdown="career-inbox"]')) {
+    isInboxOpen.value = false
+  }
+}
+
+function playIncomingEmailChime() {
+  if (!isSoundEnabled.value) return
+  try {
+    const AudioCtx = window.AudioContext || (window as any).webkitAudioContext
+    if (!AudioCtx) return
+    const ctx = new AudioCtx()
+    const now = ctx.currentTime
+    
+    // Note 1: 587.33 Hz (D5)
+    const osc1 = ctx.createOscillator()
+    const gain1 = ctx.createGain()
+    osc1.type = 'sine'
+    osc1.frequency.setValueAtTime(587.33, now)
+    gain1.gain.setValueAtTime(0, now)
+    gain1.gain.linearRampToValueAtTime(0.12, now + 0.05)
+    gain1.gain.exponentialRampToValueAtTime(0.001, now + 0.35)
+    osc1.connect(gain1)
+    gain1.connect(ctx.destination)
+    osc1.start(now)
+    osc1.stop(now + 0.35)
+
+    // Note 2: 880 Hz (A5)
+    const osc2 = ctx.createOscillator()
+    const gain2 = ctx.createGain()
+    osc2.type = 'sine'
+    osc2.frequency.setValueAtTime(880, now + 0.15)
+    gain2.gain.setValueAtTime(0, now + 0.15)
+    gain2.gain.linearRampToValueAtTime(0.15, now + 0.20)
+    gain2.gain.exponentialRampToValueAtTime(0.001, now + 0.60)
+    osc2.connect(gain2)
+    gain2.connect(ctx.destination)
+    osc2.start(now + 0.15)
+    osc2.stop(now + 0.60)
+  } catch (e) {
+    // Ignore audio policy error if browser restricts autoplay before user gesture
+  }
+}
+
+watch(() => appStats.value.pending, (newVal) => {
+  const current = Number(newVal || 0)
+  if (previousPendingCount.value !== null && current > previousPendingCount.value) {
+    playIncomingEmailChime()
+    noticeMessage.value = `✉️ Berkas pelamar baru masuk! Terdapat ${current} lamaran menunggu aksi.`
+  }
+  previousPendingCount.value = current
+}, { immediate: true })
+
+async function markAllPendingReviewed() {
+  const pendingApps = applications.value.filter(a => a.status === 'pending')
+  if (pendingApps.length === 0) {
+    alert('Tidak ada pelamar dengan status pending.')
+    return
+  }
+  if (!confirm(`Tandai ${pendingApps.length} pelamar baru ini sebagai sudah ditinjau (reviewed)?`)) return
+  try {
+    const ids = pendingApps.map(a => a.id)
+    await careerService.bulkUpdateStatus(ids, 'reviewed')
+    noticeMessage.value = `Berhasil menandai ${pendingApps.length} pelamar sebagai telah ditinjau.`
+    await fetchApplications()
+    await fetchJobs()
+  } catch (err: any) {
+    alert(err?.response?.data?.message || 'Gagal menandai pelamar.')
+  }
+}
 
 function handleEmailSent() {
   onEmailSent()
@@ -189,10 +273,16 @@ function processRouteParams() {
 onMounted(() => {
   processRouteParams()
   window.addEventListener('kencana:open-create-career', handleOpenNewJob)
+  window.addEventListener('click', handleGlobalClick)
+  autoPollTimer = setInterval(() => {
+    fetchApplications()
+  }, 30000)
 })
 
 onUnmounted(() => {
   window.removeEventListener('kencana:open-create-career', handleOpenNewJob)
+  window.removeEventListener('click', handleGlobalClick)
+  if (autoPollTimer) clearInterval(autoPollTimer)
 })
 
 watch(() => route.query, () => {
@@ -226,6 +316,122 @@ watch(jobs, (newJobs) => {
       </div>
 
       <div class="flex items-center space-x-2.5">
+        <!-- EMAIL NOTIFICATION BUTTON / LOGO DI ATAS KANAN -->
+        <div class="relative" data-dropdown="career-inbox">
+          <button 
+            type="button"
+            @click="isInboxOpen = !isInboxOpen"
+            class="relative px-3 py-2 rounded-xl border transition-all cursor-pointer flex items-center space-x-2 text-xs font-semibold shadow-2xs"
+            :class="(appStats.pending || 0) > 0 
+              ? 'bg-amber-50 dark:bg-amber-950/40 hover:bg-amber-100 dark:hover:bg-amber-900/40 text-amber-900 dark:text-amber-200 border-amber-300 dark:border-amber-700/60' 
+              : 'bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700'"
+            title="Kotak Masuk Pelamar"
+          >
+            <div class="relative flex items-center">
+              <Mail class="w-4 h-4" :class="(appStats.pending || 0) > 0 ? 'text-amber-600 dark:text-amber-400' : 'text-slate-500'" />
+              <span 
+                v-if="(appStats.pending || 0) > 0"
+                class="absolute -top-2 -right-2.5 min-w-[16px] h-4 px-1 rounded-full text-[10px] font-bold bg-red-600 text-white flex items-center justify-center animate-pulse shadow-xs"
+              >
+                {{ appStats.pending }}
+              </span>
+            </div>
+            <span class="hidden sm:inline">Kotak Masuk</span>
+          </button>
+
+          <!-- Dropdown Popover Kotak Masuk -->
+          <div 
+            v-if="isInboxOpen"
+            class="absolute right-0 mt-2 w-80 sm:w-96 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-xl z-50 p-3.5 space-y-3 animate-in fade-in zoom-in-95 duration-150"
+          >
+            <div class="flex items-center justify-between pb-2 border-b border-slate-100 dark:border-slate-800">
+              <div class="flex items-center space-x-2">
+                <div class="w-7 h-7 rounded-lg bg-amber-50 dark:bg-amber-950/60 flex items-center justify-center text-amber-600 dark:text-amber-400">
+                  <Mail class="w-3.5 h-3.5" />
+                </div>
+                <div>
+                  <h4 class="font-bold text-xs text-slate-900 dark:text-white">Kotak Masuk Pelamar</h4>
+                  <span class="text-[10px] text-slate-400">Pelamar baru menunggu aksi HR</span>
+                </div>
+              </div>
+              <div class="flex items-center space-x-1.5">
+                <span 
+                  v-if="(appStats.pending || 0) > 0"
+                  class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 dark:bg-amber-950/80 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800/60"
+                >
+                  {{ appStats.pending }} baru
+                </span>
+                <button
+                  type="button"
+                  @click="isSoundEnabled = !isSoundEnabled; if (isSoundEnabled) playIncomingEmailChime()"
+                  class="p-1 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 transition-colors"
+                  :title="isSoundEnabled ? 'Bunyi notifikasi aktif (klik untuk senyap)' : 'Bunyi notifikasi senyap (klik untuk aktifkan)'"
+                >
+                  <Volume2 v-if="isSoundEnabled" class="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
+                  <VolumeX v-else class="w-3.5 h-3.5" />
+                </button>
+              </div>
+            </div>
+
+            <!-- List pelamar pending -->
+            <div v-if="(appStats.pending || 0) > 0" class="space-y-1.5 max-h-60 overflow-y-auto">
+              <div 
+                v-for="pApp in pendingApplications" 
+                :key="pApp.id"
+                class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200/80 dark:border-slate-700/60 transition-colors flex items-center justify-between gap-2"
+              >
+                <div 
+                  class="min-w-0 cursor-pointer flex-1"
+                  @click="isInboxOpen = false; viewCandidate(pApp.id)"
+                >
+                  <div class="font-bold text-xs text-slate-900 dark:text-white truncate">
+                    {{ (pApp as any).career_profile?.personal_data?.full_name || pApp.full_name }}
+                  </div>
+                  <div class="text-[11px] text-slate-500 dark:text-slate-400 truncate">
+                    {{ pApp.job_title }}
+                  </div>
+                  <div class="text-[10px] text-slate-400 font-mono mt-0.5">
+                    {{ new Date(pApp.created_at).toLocaleDateString('id-ID', { day: 'numeric', month: 'short' }) }}
+                  </div>
+                </div>
+
+                <button 
+                  type="button"
+                  @click.stop="handleSingleStatusChange(pApp.id, 'reviewed')"
+                  class="px-2 py-1 text-[10px] font-semibold rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-700 dark:bg-blue-950/60 dark:hover:bg-blue-900/60 dark:text-blue-300 border border-blue-200 dark:border-blue-800/60 shrink-0 cursor-pointer"
+                  title="Tandai Ditinjau"
+                >
+                  Tinjau
+                </button>
+              </div>
+            </div>
+
+            <div v-else class="text-center py-6 text-slate-400 text-xs">
+              <CheckCheck class="w-6 h-6 mx-auto mb-1 text-emerald-500 opacity-80" />
+              <p class="font-semibold text-slate-700 dark:text-slate-300">Semua lamaran sudah diberi aksi</p>
+              <p class="text-[11px] text-slate-400 mt-0.5">Tidak ada berkas yang menunggu tindakan.</p>
+            </div>
+
+            <!-- Actions Footer -->
+            <div v-if="(appStats.pending || 0) > 0" class="pt-2 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2">
+              <button
+                type="button"
+                @click="isInboxOpen = false; switchTab('applicants'); setAppStatusFilter('pending')"
+                class="text-xs font-semibold text-red-600 hover:text-red-700 cursor-pointer"
+              >
+                Lihat di Tabel Pelamar &rarr;
+              </button>
+              <button
+                type="button"
+                @click="markAllPendingReviewed(); isInboxOpen = false"
+                class="text-[11px] text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 cursor-pointer font-medium"
+              >
+                Tandai Semua Ditinjau
+              </button>
+            </div>
+          </div>
+        </div>
+
         <button 
           type="button"
           @click="openNewJobModal"
@@ -343,6 +549,15 @@ watch(jobs, (newJobs) => {
         >
           {{ appStats.total ?? applications.length }}
         </span>
+        <!-- Email Unread Badge: jika ada pelamar belum diberi aksi (pending) -->
+        <span 
+          v-if="(appStats.pending || 0) > 0"
+          class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500 text-white flex items-center gap-1 shadow-2xs animate-pulse"
+          title="Ada pelamar baru masuk belum diberi aksi"
+        >
+          <Mail class="w-3 h-3" />
+          <span>{{ appStats.pending }} Baru</span>
+        </span>
       </button>
     </div>
 
@@ -441,10 +656,18 @@ watch(jobs, (newJobs) => {
         <button
           type="button"
           @click="setAppStatusFilter('pending')"
-          class="px-3 py-1.5 rounded-xl font-medium transition-colors cursor-pointer shrink-0"
-          :class="appFilters.status === 'pending' ? 'bg-amber-600 text-white' : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50'"
+          class="px-3 py-1.5 rounded-xl font-medium transition-colors cursor-pointer shrink-0 flex items-center gap-1.5"
+          :class="appFilters.status === 'pending' ? 'bg-amber-600 text-white font-bold' : (appStats.pending || 0) > 0 ? 'bg-amber-50 text-amber-800 border border-amber-300 font-semibold' : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50'"
         >
-          Pending ({{ appStats.pending ?? 0 }})
+          <Mail class="w-3 h-3" />
+          <span>Pending (Belum Aksi)</span>
+          <span 
+            v-if="(appStats.pending || 0) > 0"
+            class="px-1.5 py-0.2 rounded-full text-[10px] font-bold"
+            :class="appFilters.status === 'pending' ? 'bg-amber-700 text-white' : 'bg-amber-200 text-amber-900'"
+          >
+            {{ appStats.pending }}
+          </span>
         </button>
         <button
           type="button"
@@ -534,6 +757,7 @@ watch(jobs, (newJobs) => {
         @view-candidate="viewCandidate"
         @open-email="openEmailModal"
         @bulk-status="handleBulkStatusChange"
+        @update-status="handleSingleStatusChange"
         @delete-applicant="requestDeleteApplicant"
         @bulk-delete="requestBulkDeleteApplicants"
       />

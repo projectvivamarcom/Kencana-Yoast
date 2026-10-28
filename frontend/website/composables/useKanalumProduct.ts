@@ -78,15 +78,9 @@ export const useKanalumProduct = () => {
     },
     {
       id: 'showcase-2',
-      title: isEn.value ? 'Aluminium-Zinc (AZ) 100 Coated' : 'Berlapis Aluminium-Zinc (AZ) 100',
+      title: isEn.value ? 'Precision Profile' : 'Porfil yang presisi',
       image: '/assets/struktural/showcase-kanalum-az100.webp',
-      imageAlt: isEn.value ? 'Aluminium-Zinc (AZ) 100 Coated' : 'Berlapis Aluminium-Zinc (AZ) 100'
-    },
-    {
-      id: 'showcase-3',
-      title: isEn.value ? 'Anti-Corrosion Zinium Steel' : 'Tahan karat',
-      image: '/assets/struktural/showcase-kanalum-tahan-karat.webp',
-      imageAlt: isEn.value ? 'Anti-Corrosion Zinium Steel' : 'Tahan karat'
+      imageAlt: isEn.value ? 'Precision Profile Kanalum KENCANA' : 'Profil yang presisi Kanalum KENCANA'
     }
   ])
 
@@ -242,7 +236,7 @@ export const useKanalumProduct = () => {
     introHeading: 'Kanalum',
     introDescription: isEn.value
       ? 'Kanalum is an advanced alternative to conventional black CNP, pre-coated with Hot-Dip Aluminium-Zinc 100 g/m² to deliver maintenance-free rust resistance without on-site painting.'
-      : 'Kanalum adalah salah satu pengganti CNP baja konvensional yang sudah dilapisi Aluminium - Seng (Hot-Dip) 100 gram / M2, sehingga tahan karat dan tidak perlu pengecatan lagi.',
+      : 'Alternatif profil CNP konvensional dengan lapisan Aluminium-Zinc (AZ) 100 g/m² untuk meningkatkan ketahanan terhadap korosi dan mengurangi kebutuhan perawatan.',
     sideImage: '/assets/struktural/prod-kanalum-clean.png',
     horizontalProductImage: '/assets/struktural/prod-kanalum-clean.png',
     technicalBannerBg: '/assets/struktural/banner-kanalum-tech.webp',

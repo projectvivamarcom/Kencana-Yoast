@@ -90,7 +90,7 @@ export const useTurbinVentilatorProduct = () => {
     {
       id: 'showcase-1',
       badge: 'Zero Energy 24/7',
-      title: 'Sirkulasi Udara Alami 24 Jam Tanpa Biaya Listrik',
+      title: 'Menciptakan Udara Sejuk dan Nyaman',
       description:
         'Bekerja secara otomatis memanfaatkan perbedaan tekanan termal (thermosiphon) dan hembusan angin luar untuk memutar sirip turbin, mengeluarkan hawa panas dan polutan udara secara terus menerus.',
       image: '/assets/roofing-walling/aksesoris/turbin-ventilator-showcase-card1.webp',
@@ -99,7 +99,7 @@ export const useTurbinVentilatorProduct = () => {
     {
       id: 'showcase-2',
       badge: 'Cooler & Healthier Workspace',
-      title: 'Menurunkan Suhu Ruangan & Menghilangkan Kelembapan',
+      title: 'Menghemat Energi Listrik',
       description:
         'Membantu meningkatkan produktivitas kerja dengan menciptakan lingkungan kerja pabrik atau gudang yang sejuk, kering, dan bebas dari pengap.',
       image: '/assets/roofing-walling/aksesoris/turbin-ventilator-showcase-card2.webp',
@@ -108,7 +108,7 @@ export const useTurbinVentilatorProduct = () => {
     {
       id: 'showcase-3',
       badge: 'All-Weather Bearing',
-      title: 'Konstruksi Aluminium Tahan Karat & Bearing Halus',
+      title: 'Tahan Korosi dan Minim Perawatan',
       description:
         'Material aluminium tahan cuaca dengan sistem putaran bearing kedap debu dan air, berputar hening tanpa suara bising.',
       image: '/assets/roofing-walling/aksesoris/turbin-ventilator-showcase-card3.webp',
@@ -220,7 +220,7 @@ export const useTurbinVentilatorProduct = () => {
     introBadge: 'KENCANA Natural Roof Ventilation',
     introHeading: 'Turbin Ventilator Solusi Sirkulasi Udara Alami Bebas Biaya Listrik 24 Jam',
     introDescription:
-      'Turbin Ventilator KENCANA hadir sebagai solusi ventilasi alami yang efisien dan ekonomis untuk meningkatkan sirkulasi udara pada bangunan seperti pabrik, gudang, dan ruang produksi. Dirancang khusus untuk mengeluarkan udara panas dan pengap tanpa memerlukan energi listrik, produk ini menawarkan kinerja hemat energi yang sekaligus ramah lingkungan. Bebas perawatan dan tahan karat sepanjang masa.',
+      'Turbin Ventilator KENCANA hadir sebagai solusi ventilasi yang efisien dan ekonomis untuk meningkatkan sirkulasi udara pada bangunan.',
     sideImage: '/assets/roofing-walling/aksesoris/turbin-ventilator.png',
     technicalBannerBg: '/assets/roofing-walling/aksesoris/banner-turbin-ventilator.webp',
     technicalBannerText:

@@ -79,7 +79,7 @@ export const useLouvreProduct = () => {
       : 'Sistem Kisi Jendela Baja Ringan Modern untuk Sirkulasi Udara & Cahaya Alami',
     introDescription: isEn.value
       ? 'Presents a lightweight steel louver system that helps optimize air circulation and natural lighting to create a more comfortable space. Its functional design blends building durability and aesthetics.'
-      : 'Menghadirkan sistem jalusi berbahan baja ringan yang membantu mengoptimalkan sirkulasi udara dan pencahayaan alami untuk menciptakan ruang yang lebih nyaman. Desain fungsionalnya memadukan ketahanan dan estetika bangunan.',
+      : 'Menghadirkan sistem jalusi berbahan baja ringan yang membantu mengatur sirkulasi udara dan intensitas cahaya yang masuk ke dalam bangunan. Desainnya memadukan fungsi, ketahanan, dan estetika arsitektur.',
     sideImage: '/images/products/louvre/louvre-standing-clean.png',
     technicalBannerBg: '/images/products/louvre/Group-48096510-1-scaled.png',
     technicalBannerText: isEn.value

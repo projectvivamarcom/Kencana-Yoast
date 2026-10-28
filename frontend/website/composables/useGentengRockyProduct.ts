@@ -67,7 +67,7 @@ export const useGentengRockyProduct = () => {
     {
       id: 'showcase-1',
       badge: 'Natural Stone Granule',
-      title: 'Finishing Pasir Batu Alam Peredam Suara & Penahan Panas',
+      title: 'Meredam suara dan panas',
       description:
         'Lapisan butiran batu alam alami yang terikat kuat pada permukaan baja Zinium secara efektif mereduksi kebisingan rintik hujan lebat tropis serta menahan radiasi panas matahari, membuat ruangan di bawahnya jauh lebih sejuk dan hening.',
       image: '/assets/roofing-walling/genteng/genteng-rocky-card-tampungan-clean.png',
@@ -76,7 +76,7 @@ export const useGentengRockyProduct = () => {
     {
       id: 'showcase-2',
       badge: 'Alur Kapiler Ganda',
-      title: 'Profil Cekungan Besar dengan Sambungan Kedap Air',
+      title: 'Tampungan air lebih luas',
       description:
         'Kombinasi lekukan gelombang yang mampu menampung debit air hujan berkapasitas tinggi serta sistem overlap dengan alur kapiler ganda menjamin atap bebas rembesan dan tidak bocor dalam kondisi cuaca paling ekstrem sekalipun.',
       image: '/assets/roofing-walling/genteng/genteng-rocky-card-sambungan-clean.png',
@@ -85,7 +85,7 @@ export const useGentengRockyProduct = () => {
     {
       id: 'showcase-3',
       badge: 'Solid Wave Profile',
-      title: 'Bentuk Gelombang Kokoh Tahan Beban & Anti Karat',
+      title: 'Kokoh menahan beban air',
       description:
         'Struktur profil berkarakter kuat memberikan ketahanan terhadap beban lentur dan benturan, dilapisi Zinium berkualitas tinggi yang anti karat.',
       image: '/assets/roofing-walling/genteng/genteng-rocky-card-dayaalir-clean.png',
@@ -223,7 +223,7 @@ export const useGentengRockyProduct = () => {
     introBadge: 'KENCANA Stone Granule Metal Roof',
     introHeading: 'Genteng Metal Berpasir Alami Penahan Panas & Peredam Bising Hujan Tropis',
     introDescription:
-      'Genteng Rocky KENCANA merupakan perpaduan antara genteng metal berbahan dasar baja lapis Zinium berkualitas tinggi dengan finishing taburan pasir batu alam alami. Lapisan pasir ini secara aktif meredam suara gemuruh hujan deras tropis dan memantulkan radiasi panas matahari, menciptakan ruangan yang lebih sejuk dan hening. Dilengkapi alur kapiler ganda pada overlapping untuk menjamin atap bebas rembesan dan tidak bocor.',
+      'Finishing pasir batu alam memberikan tekstur khas dan tampilan elegan, sekaligus membantu meredam suara hujan dan panas matahari.',
     sideImage: '/assets/roofing-walling/genteng/genteng-rocky.png',
     technicalBannerBg: '/assets/roofing-walling/genteng/genteng-rocky-banner.jpg',
     technicalBannerText:

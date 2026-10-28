@@ -218,7 +218,24 @@ export function useCareers() {
     }
   }
 
-  function onStatusChanged() {
+  async function handleSingleStatusChange(id: number, status: string) {
+    try {
+      const updated = await careerService.updateStatus(id, { status })
+      noticeMessage.value = `Status pelamar berhasil diperbarui menjadi '${status}'.`
+      onStatusChanged(updated)
+      await fetchJobs()
+    } catch (err: any) {
+      alert(err.response?.data?.message || 'Gagal mengubah status pelamar.')
+    }
+  }
+
+  function onStatusChanged(updated?: CareerApplication) {
+    if (updated) {
+      const idx = applications.value.findIndex(a => a.id === updated.id)
+      if (idx > -1) {
+        applications.value[idx] = { ...applications.value[idx], ...updated }
+      }
+    }
     fetchApplications()
   }
 
@@ -281,6 +298,7 @@ export function useCareers() {
     viewCandidate,
     openEmailModal,
     handleBulkStatusChange,
+    handleSingleStatusChange,
     onStatusChanged,
     onEmailSent,
   }

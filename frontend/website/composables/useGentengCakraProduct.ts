@@ -76,7 +76,7 @@ export const useGentengCakraProduct = () => {
     {
       id: 'showcase-1',
       badge: 'Multi-Wave Capacity',
-      title: 'Daya Tampung Air Hujan Lebih Besar & Optimal',
+      title: 'Tampungan area atap lebih luas',
       description:
         'Memiliki banyak gelombang simetris yang memperkuat kekakuan lembaran genteng dalam menampung debit curah hujan deras tropis dan mencegah terjadinya luapan air.',
       image: '/assets/roofing-walling/genteng/genteng-cakra-card-tampungan-clean.png',
@@ -85,7 +85,7 @@ export const useGentengCakraProduct = () => {
     {
       id: 'showcase-2',
       badge: 'Alur Kapiler Ganda',
-      title: 'Sambungan Overlap Rapat Anti-Bocor & Anti-Rembes',
+      title: 'Profil gelombang ekstra kuat',
       description:
         'Dilengkapi alur kapiler interlocking presisi tinggi pada bagian sambungan samping, memastikan tidak ada celah air merembes bahkan saat diterpa angin kencang.',
       image: '/assets/roofing-walling/genteng/genteng-cakra-card-sambungan-clean.png',
@@ -94,7 +94,7 @@ export const useGentengCakraProduct = () => {
     {
       id: 'showcase-3',
       badge: 'Zinium Steel Core',
-      title: 'Material Baja Zinium Kuat, Ringan & Bebas Karat',
+      title: 'Daya alir optimal',
       description:
         'Dibuat dengan bahan dasar baja lapis Zinium berkekuatan tinggi yang tahan terhadap cuaca ekstrem serta tidak membebani struktur konstruksi atap bangunan.',
       image: '/assets/roofing-walling/genteng/genteng-cakra-card-dayaalir-clean.png',
@@ -232,7 +232,7 @@ export const useGentengCakraProduct = () => {
     introBadge: 'KENCANA High-Capacity Metal Roof',
     introHeading: 'Genteng Metal Profil Multi-Gelombang Kuat Berdaya Tampung Air Hujan Maksimal',
     introDescription:
-      'Genteng Cakra KENCANA merupakan genteng metal inovatif dengan profil multi-gelombang lengkung simetris yang kokoh. Dirancang khusus untuk iklim tropis dengan curah hujan tinggi, gelombang genteng Cakra mampu mengalirkan volume air besar dengan lancar tanpa risiko tampias. Tersedia dalam pilihan finishing berpasir alami (rocky) peredam bising serta pilihan warna color coated berkualitas prima.',
+      'Memiliki banyak gelombang yang mendukung kekuatan profil atap dalam mengalirkan air hujan dan membantu meminimalkan risiko kebocoran.',
     sideImage: '/assets/roofing-walling/genteng/genteng-cakra.png',
     technicalBannerBg: '/assets/roofing-walling/genteng/banner-genteng-cakra.jpg',
     technicalBannerText:

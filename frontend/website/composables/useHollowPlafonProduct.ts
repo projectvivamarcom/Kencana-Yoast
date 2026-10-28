@@ -48,7 +48,7 @@ export const useHollowPlafonProduct = () => {
     model3dUrl: '/assets/struktural/Hollow-40x40-1.glb',
     introHeading: 'Hollow KENCANA Rangka Batang Utama Penggantung Presisi',
     introDescription:
-      'Hollow KENCANA hadir sebagai solusi rangka plafon baja ringan yang tahan terhadap karat, memiliki ketebalan presisi, serta sambungan yang kuat dan stabil. Memiliki profil yang kaku, ketebalan dan ukuran presisi, serta sambungan kuat bebas lendut.',
+      'Digunakan sebagai rangka pendukung plafon dengan profil yang presisi untuk menjaga kestabilan dan kerapian pemasangan. Cocok diaplikasikan pada berbagai kebutuhan interior seperti plafon dan partisi dengan hasil akhir yang lebih rapi dan tahan lama.',
     technicalDrawingImage: '/assets/struktural/spek-hollow-teknis.png',
     technicalBannerBg: '/assets/struktural/banner-hollow-tech.jpg',
     technicalBannerText:
@@ -60,7 +60,7 @@ export const useHollowPlafonProduct = () => {
     {
       id: 'showcase-1',
       badge: 'Emboss Pengaku',
-      title: 'Menopang Beban dengan Stabil',
+      title: 'Rangka plafon stabil',
       description:
         'Dilengkapi motif emboss rusuk gelombang longitudinal paten Kencana yang meningkatkan daya dukung beban lentur plafon hingga 30% dibanding hollow polos.',
       image: '/assets/struktural/showcase-hollow-menopang-beban.png',
@@ -70,7 +70,7 @@ export const useHollowPlafonProduct = () => {
     {
       id: 'showcase-2',
       badge: 'Ketahanan Korosi',
-      title: 'Berlapis Aluminium-Zinc (AZ) 100',
+      title: 'Profil presisi',
       description:
         'Lapisan Zinium Galvalum melindungi baja dari karat akibat kelembaban atap dan semen bocor, serta 100% kebal dari serangan rayap seumur bangunan.',
       image: '/assets/struktural/showcase-hollow-az100.png',

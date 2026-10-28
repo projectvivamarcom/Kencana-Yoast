@@ -57,7 +57,7 @@ export const useWallAngleProduct = () => {
       : 'Wall Angle KENCANA Siku Penumpu Tepi Dinding Plafon Presisi',
     introDescription: isEn.value
       ? 'Optimize your ceiling design with Wall Angle, a ceiling framing support solution engineered for durability, precision, and a flawless finish. As an essential component in ceiling systems, Wall Angle functions as a perimeter corner angle that supports and aligns ceiling installations, ensuring strong and neat results.'
-      : 'Optimalkan desain plafon Anda dengan Wall Angle, solusi rangka pendukung plafon yang dirancang untuk memberikan ketahanan, presisi, dan tampilan akhir yang sempurna. Sebagai elemen penting dalam sistem plafon, Wall Angle berfungsi sebagai sudutan yang menopang dan menyelaraskan pemasangan plafon, memastikan hasil yang kuat dan rapi.',
+      : 'Dirancang untuk menopang tepi rangka plafon pada dinding, menjaga susunan rangka tetap rata dan sejajar agar hasil plafon lebih presisi dan rapi.',
     technicalDrawingImage: '/assets/img/spesifikasi-rangka-plafon.png',
     technicalBannerBg: '/assets/struktural/banner-wall-angle-tech.webp',
     technicalBannerAlign: 'center',
@@ -71,7 +71,7 @@ export const useWallAngleProduct = () => {
     {
       id: 'showcase-1',
       badge: isEn.value ? 'Angle Precision' : 'Presisi Sudut',
-      title: isEn.value ? '90° Precision L-Angle' : 'Siku L Presisi 90°',
+      title: isEn.value ? '90° Precision L-Angle' : 'Siku L presisi 90*',
       description: isEn.value
         ? 'Roll-formed with modern machinery to produce consistent 90° angles that support ceiling perimeter framing evenly without waves.'
         : 'Ditekuk dengan mesin roll-forming modern menghasilkan sudut siku 90° konsisten yang menopang rangka keliling plafon secara rata tanpa gelombang.',
@@ -82,7 +82,7 @@ export const useWallAngleProduct = () => {
     {
       id: 'showcase-2',
       badge: isEn.value ? 'Rust Resistant' : 'Anti Karat',
-      title: isEn.value ? 'Corrosion & Moisture Resistant' : 'Tahan Korosi & Lembab',
+      title: isEn.value ? 'Corrosion & Moisture Resistant' : 'Penopang rangka kuat',
       description: isEn.value
         ? 'Zinium Galvalume coating protects the steel from wall water seepage and wet mortar, keeping ceiling perimeters rust-stain free.'
         : 'Lapisan Zinium Galvalum melindungi baja dari rembesan air dinding dan semen basah, menjaga perimeter plafon bebas bercak karat.',
@@ -93,7 +93,7 @@ export const useWallAngleProduct = () => {
     {
       id: 'showcase-3',
       badge: isEn.value ? 'Neat Finishing' : 'Finishing Rapi',
-      title: isEn.value ? 'Neat Wall Junction' : 'Pertemuan Dinding Rapi',
+      title: isEn.value ? 'Neat Wall Junction' : 'Sudut dindin lebih rapi',
       description: isEn.value
         ? 'Provides straight and level ceiling perimeter boundary lines, simplifying edge trim installation and gypsum compound finishing.'
         : 'Memberikan garis batas perimeter plafon yang lurus dan rata, mempermudah pemasangan lis tepi maupun perapian compound gypsum.',

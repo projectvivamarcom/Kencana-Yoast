@@ -80,19 +80,19 @@ export const useGelombangBulatProduct = () => {
   const showcaseItems: RoofingShowcaseItem[] = [
     {
       id: 'showcase-1',
-      title: 'Estetika Lengkung Timeless & Dinamis',
+      title: 'Tampungan Area Atap Efisien',
       image: '/assets/roofing-walling/atap/gelombang-bulat-card-tampungan-clean.png',
       imageAlt: 'Atap Gelombang Bulat Kencana'
     },
     {
       id: 'showcase-2',
-      title: 'Sambungan Overlap Fleksibel & Kedap Air',
+      title: 'Profil gelombang lebih stabil dan kokoh',
       image: '/assets/roofing-walling/atap/gelombang-bulat-card-sambungan-clean.png',
       imageAlt: 'Sistem Tumpangan Gelombang Bulat Kencana'
     },
     {
       id: 'showcase-3',
-      title: 'Pembuangan Air Cepat Tanpa Endapan',
+      title: 'Daya Alir Optimal',
       image: '/assets/roofing-walling/atap/gelombang-bulat-card-dayaalir-clean.png',
       imageAlt: 'Pembuangan Air Gelombang Bulat Kencana'
     }
@@ -184,7 +184,7 @@ export const useGelombangBulatProduct = () => {
     introBadge: 'KENCANA Sinusoidal Curve Series',
     introHeading: 'Desain Gelombang Bulat Timeless dengan Kekuatan Ekstra & Pembuangan Air Efisien',
     introDescription:
-      'Gelombang atap dengan bentuk bulat memiliki desain yang terkesan luwes dan tidak kaku seperti profil trapesium biasa, sangat ideal untuk desain bangunan yang mengutamakan nilai estetika. Desain kurva sinusoidal memiliki ketahanan lentur prima dan kemampuan penyaluran air hujan yang sangat efisien.',
+      'Dirancang dengan profil gelombang bulat yang memberi tampilan dinamis, membantu menjaga kestabilan atap, dan mengalirkan air hujan dengan lebih lancar.',
     sideImage: '/assets/roofing-walling/atap/gelombang-bulat.png',
     technicalBannerBg: '/assets/roofing-walling/atap/gelombang-bulat-banner.jpg',
     technicalBannerText:

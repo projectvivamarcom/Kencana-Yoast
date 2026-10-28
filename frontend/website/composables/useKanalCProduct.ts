@@ -40,19 +40,19 @@ export const useKanalCProduct = () => {
   const showcaseItems = [
     {
       id: 'showcase-1',
-      title: 'Struktur lebih kokoh',
+      title: 'Profil C presisi',
       image: '/assets/struktural/showcase-kanal-c-kokoh.webp',
       imageAlt: 'Struktur lebih kokoh Kanal C KENCANA'
     },
     {
       id: 'showcase-2',
-      title: 'Berlapis Aluminium-Zinc (AZ) 100',
+      title: 'Lapisan pelindung optimal',
       image: '/assets/struktural/showcase-kanal-c-az100.webp',
       imageAlt: 'Berlapis Aluminium-Zinc (AZ) 100'
     },
     {
       id: 'showcase-3',
-      title: 'Tahan karat',
+      title: 'Struktur rangka kokoh',
       image: '/assets/struktural/showcase-kanal-c-tahan-karat.webp',
       imageAlt: 'Tahan karat'
     }

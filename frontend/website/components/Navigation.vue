@@ -256,7 +256,7 @@ const overlayPaths = [
   '/detail-produk-dekoratif-pintu-ruangan'
 ]
 const isOverlayHero = computed(() => {
-  const p = route.path
+  const p = (route.path || '').replace(/\/$/, '') || '/'
   if (p === '/produk' || p === '/produk/' || p === '/produk-dekoratif' || p.startsWith('/produk-sub-struktural')) return false
   return (
     overlayPaths.includes(p) ||

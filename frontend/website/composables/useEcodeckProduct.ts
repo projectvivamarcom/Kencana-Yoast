@@ -62,7 +62,7 @@ export const useEcodeckProduct = () => {
       badge: isEn.value ? 'Connector Ribs' : 'Sirip Connector',
       title: isEn.value
         ? 'Embossed Stiffener Ribs Lock Concrete Slabs More Rigidly'
-        : 'Emboss Sirip Pengaku Mengunci Adukan Beton Cor Lebih Rigid',
+        : 'Ikatan beton kuat',
       description: isEn.value
         ? 'Raised rib emboss patterns along Ecodeck corrugations provide extraordinary mechanical grip between the steel plate and concrete slab, preventing slippage or deflection from dynamic loads.'
         : 'Motif sirip timbul di sepanjang rusuk gelombang Ecodeck memberikan daya lekat (grip) mekanis yang luar biasa kuat antara plat baja dan beton padat, mencegah terjadinya slip atau lendutan akibat getaran dinamis.',
@@ -74,7 +74,7 @@ export const useEcodeckProduct = () => {
       badge: isEn.value ? 'Saves Concrete Volume' : 'Hemat Volume Beton',
       title: isEn.value
         ? 'Saves Concrete ±0.0235 m³/m² & Eliminates Complex Wooden Props'
-        : 'Hemat Cor Beton ±0.0235 m³/m² & Tanpa Perancah Kayu Rumit',
+        : 'Pengecoran lebih praktis',
       description: isEn.value
         ? 'Ecodeck valley geometry is engineered to reduce wasted wet concrete volume without compromising structural load capacity. Laying directly on beams eliminates dense timber propping.'
         : 'Bentuk lembah gelombang Ecodeck dirancang khusus untuk mengurangi volume semen cor yang terbuang tanpa mengurangi kekuatan kapasitas beban lantai. Pemasangan langsung di atas balok meniadakan kebutuhan tiang bekisting kayu yang banyak.',
@@ -86,7 +86,7 @@ export const useEcodeckProduct = () => {
       badge: isEn.value ? 'Precision Interlocking' : 'Interlocking Presisi',
       title: isEn.value
         ? 'Tight Overlap Seams Prevent Concrete Slurry Leakage'
-        : 'Sambungan Overlap Rapat Mencegah Kebocoran Air Semen',
+        : 'Sambungan mencegah kebocoran',
       description: isEn.value
         ? 'Precision geometry ensures gap-free sheet interlocks so wet concrete slurry does not seep or drip downwards during pouring.'
         : 'Profil geometri presisi memastikan penguncian antar lembaran tanpa celah sehingga adukan beton tidak merembes ke bawah.',
@@ -227,7 +227,7 @@ export const useEcodeckProduct = () => {
     introHeading: 'Ecodeck 1000 KENCANA',
     introDescription: isEn.value
       ? 'KENCANA Ecodeck features embossed stiffener ribs functioning as mechanical shear connectors that provide substantially stronger concrete bond strength than other products once cured. This prevents concrete slippage or vibration while significantly reducing required wet concrete pouring volume.'
-      : 'Ecodeck KENCANA memiliki motif sirip pengaku sebagai connector yang dapat memberikan pegangan (gigitan) pada beton jauh lebih kuat dibandingkan produk lainnya apabila sudah dicor. Produk ini dapat mencegah adanya getaran atau pergeseran beton, serta menghemat penggunaan adukan cor beton secara signifikan.',
+      : 'Memiliki motif sirip pengaku yang memperkuat ikatan dengan beton setelah pengecoran, sehingga menghasilkan pegangan yang lebih kuat.',
     sideImage: '/assets/struktural/prod-decking-ecodeck-raw.png',
     technicalBannerBg: '/assets/struktural/tech-banner-ecodeck.png',
     technicalBannerText: isEn.value

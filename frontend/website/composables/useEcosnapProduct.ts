@@ -75,7 +75,7 @@ export const useEcosnapProduct = () => {
   const showcaseItems: RoofingShowcaseItem[] = [
     {
       id: 'showcase-1',
-      title: 'Tampungan area atap efisien',
+      title: 'Tmapungan area atap efisien',
       image: '/assets/roofing-walling/atap/ecosnap-showcase-tampungan-efisien.png',
       imageAlt: 'Tampungan area atap efisien Ecosnap 445 mm Kencana'
     },
@@ -87,7 +87,7 @@ export const useEcosnapProduct = () => {
     },
     {
       id: 'showcase-3',
-      title: 'Pengikat kuat dan ketahanan tinggi',
+      title: 'Pengikat kuat & ketahanan tinggi',
       image: '/assets/roofing-walling/atap/ecosnap-showcase-pengikat-kuat.png',
       imageAlt: 'Klip Pengikat Fixing Snap Ecosnap Kencana'
     }
@@ -217,7 +217,7 @@ export const useEcosnapProduct = () => {
     introBadge: 'KENCANA Architectural Standing Seam Series',
     introHeading: 'Atap Snap-Lock Interlocking Bebas Sekrup Luar dengan Estetika Minimalis Modern',
     introDescription:
-      'Ecosnap dirancang dengan profil gelombang sayap inovatif yang berfungsi sebagai pengait presisi ke fixing snap dan lembaran atap berikutnya. Dengan lebar kompak tidak sampai setengah meter (445 mm), atap ini sangat praktis dan cepat dipasang. Sistem fixing snap tersembunyi memastikan permukaan luar bebas dari lubang sekrup, menghasilkan tampilan garis vertikal modern yang rapi sekaligus perlindungan 100% anti-bocor.',
+      'Dirancang dengan sistem pengikat tersembunyi tanpa baut dan lebar kurang dari 50 cm untuk pemasangan yang lebih praktis, tampilan atap yang rapi, serta membantu mengurangi risiko kebocoran.',
     sideImage: '/assets/roofing-walling/atap/ecosnap.png',
     technicalBannerBg: '/assets/roofing-walling/atap/banner-ecosnap.webp',
     technicalBannerText:

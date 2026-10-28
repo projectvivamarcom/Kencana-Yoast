@@ -75,7 +75,7 @@ export const useEcospanProduct = () => {
   const showcaseItems: RoofingShowcaseItem[] = [
     {
       id: 'showcase-1',
-      title: 'Tampungan area atap efisien',
+      title: 'Tampungan area atap lebih efisien',
       image: '/assets/roofing-walling/atap/ecospan-card-tampungan-clean.png',
       imageAlt: 'Tampungan area atap efisien Ecospan',
       align: 'center'
@@ -89,7 +89,7 @@ export const useEcospanProduct = () => {
     },
     {
       id: 'showcase-3',
-      title: 'Daya alir optimal',
+      title: 'Pengikat kuat',
       image: '/assets/roofing-walling/atap/ecospan-card-dayaalir-clean.png',
       imageAlt: 'Daya alir optimal Ecospan',
       align: 'right'
@@ -242,7 +242,7 @@ export const useEcospanProduct = () => {
     introBadge: 'KENCANA Wide Span Rib Series',
     introHeading: 'Ecospan (750 & 1000)',
     introDescription:
-      'Ecospan hadir sebagai solusi atap baja ringan untuk bangunan dengan bidang luas dan kemiringan landai. Profilnya dilengkapi alur pengaman untuk meningkatkan ketahanan terhadap kebocoran serta dapat dibentuk melengkung sesuai kebutuhan desain.',
+      'Menghadirkan fleksibilitas desain atap baja ringan untuk bangunan berbentang luas dan kemiringan landai. Dilengkapi alur pengaman yang membantu meningkatkan perlindungan terhadap kebocoran serta dapat dibentuk melengkung sesuai kebutuhan desain.',
     sideImage: '/assets/img/ecospann.png',
     technicalBannerBg: '/assets/roofing-walling/atap/hero/hero-ecospan.png',
     technicalBannerText:

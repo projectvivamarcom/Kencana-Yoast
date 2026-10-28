@@ -75,19 +75,19 @@ export const useKr10Product = () => {
   const showcaseItems: RoofingShowcaseItem[] = [
     {
       id: 'showcase-1',
-      title: 'Ideal untuk Bangunan Bentang Lebar & Landai',
+      title: 'Tampungan area atap lebih luas',
       image: '/assets/roofing-walling/atap/kr10-card-tampungan-clean.png',
       imageAlt: 'Atap 10 Gelombang KR10 760 Kencana'
     },
     {
       id: 'showcase-2',
-      title: 'Proteksi Anti Bocor Sambungan Samping',
+      title: 'Sambungan rapat antibocor',
       image: '/assets/roofing-walling/atap/kr10-card-sambungan-clean.png',
       imageAlt: 'Sambungan Overlapping KR10 760 Kencana'
     },
     {
       id: 'showcase-3',
-      title: 'Solusi Serbaguna Atap & Dinding Cladding',
+      title: 'Daya alir optimal',
       image: '/assets/roofing-walling/atap/kr10-card-dayaalir-clean.png',
       imageAlt: 'Aplikasi Dinding & Atap KR10 760 Kencana'
     }
@@ -199,7 +199,7 @@ export const useKr10Product = () => {
     introBadge: 'KENCANA Multi-Rib Series',
     introHeading: 'Solusi Atap 10 Gelombang Simetris untuk Bangunan Bentangan Lebar & Sudut Landai',
     introDescription:
-      'Atap 10 gelombang (KR10) ini sesuai untuk bangunan dengan bentangan lebar dan sudut kemiringan landai. Atap KR9, KR10, dan KR12 dapat dipesan sesuai kebutuhan ukuran proyek sehingga lebih hemat material dan cepat dalam pemasangan. Dilengkapi alur pengaman yang menjadikan produk ini aman dari kebocoran.',
+      'Menghadirkan profil sepuluh gelombang dengan lapisan tahan karat dan sistem overlapping untuk membantu mengurangi risiko kebocoran, ideal untuk bangunan berbentang lebar dengan atap relatif landai.',
     sideImage: '/assets/roofing-walling/atap/kr10.png',
     technicalBannerBg: '/assets/roofing-walling/atap/kr10-760-banner.webp',
     technicalBannerText:

@@ -97,19 +97,19 @@ export const useEcotrimProduct = () => {
   const showcaseItems: RoofingShowcaseItem[] = [
     {
       id: 'showcase-1',
-      title: 'Tampungan Area Atap Lebih Luas',
+      title: 'Tampungan area atap luas',
       image: '/assets/roofing-walling/atap/ecotrim-card-tampungan-clean.png',
       imageAlt: 'Tampungan area atap lebih luas - Ecotrim 1060'
     },
     {
       id: 'showcase-2',
-      title: 'Sambungan Rapat Anti-Bocor',
+      title: 'Sambungan rapat antibocor',
       image: '/assets/roofing-walling/atap/ecotrim-card-sambungan-clean.png',
       imageAlt: 'Sambungan rapat antibocor - Ecotrim 1060'
     },
     {
       id: 'showcase-3',
-      title: 'Daya Alir Optimal',
+      title: 'Daya alir optimal',
       image: '/assets/roofing-walling/atap/ecotrim-card-dayaalir-clean.png',
       imageAlt: 'Daya Alir Optimal - Ecotrim 1060'
     }
@@ -213,7 +213,7 @@ export const useEcotrimProduct = () => {
     introBadge: 'KENCANA 5-Rib Anti-Dent Series',
     introHeading: 'Inovasi Atap 5 Gelombang Ekstra Lebar 1060 mm dengan Profil Kaku Tidak Mudah Penyok',
     introDescription:
-      'Atap dengan 5 gelombang ini tidak hanya dilengkapi dengan overlapping yang saling mengunci dan alur pengaman, sehingga aman dari kebocoran. Inovasi profil pada Ecotrim pun membuat produk ini tidak mudah penyok. Dilengkapi pula dengan berbagai pilihan warna, menjadikan Ecotrim siap untuk mempercantik tampilan bangunan.',
+      'Hadir dengan profil lima gelombang, lapisan tahan karat, dan material baja yang dapat didaur ulang, serta sistem overlapping untuk membantu mengurangi risiko kebocoran.',
     sideImage: '/assets/roofing-walling/atap/ecotrim.png',
     technicalBannerBg: '/assets/roofing-walling/atap/banner-ecotrim.jpg',
     technicalBannerText:

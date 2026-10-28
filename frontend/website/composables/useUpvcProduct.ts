@@ -69,19 +69,19 @@ export const useUpvcProduct = () => {
   const showcaseItems: RoofingShowcaseItem[] = [
     {
       id: 'showcase-1',
-      title: 'Peredam Panas & Suara Alami',
+      title: 'Meredam panas dan suara',
       image: '/assets/roofing-walling/atap/upvc-card-tampungan-clean.png',
       imageAlt: 'Atap uPVC Kencana'
     },
     {
       id: 'showcase-2',
-      title: 'Sambungan Anti-Bocor & Anti-Karat',
+      title: 'Menciptakan ruangan lebih sejuk',
       image: '/assets/roofing-walling/atap/upvc-card-sambungan-clean.png',
       imageAlt: 'Sambungan Kedap uPVC Kencana'
     },
     {
       id: 'showcase-3',
-      title: 'Daya Alir Efisien & Tahan Kimia',
+      title: 'Melindungi dari sinar UV',
       image: '/assets/roofing-walling/atap/upvc-card-dayaalir-clean.png',
       imageAlt: 'Daya Alir uPVC Kencana'
     }
@@ -173,7 +173,7 @@ export const useUpvcProduct = () => {
     introBadge: 'KENCANA Premium uPVC Twin-Wall Series',
     introHeading: 'Atap uPVC Dinding Ganda Berongga Meredam Panas & Suara untuk Kesejukan Maksimal',
     introDescription:
-      'KENCANA uPVC adalah atap premium yang terbuat dari bahan material unplasticized polyvinyl chloride (uPVC) berkualitas tinggi berbentuk dinding ganda berongga (twin-wall). Dilengkapi formula UV protection and stabilizer yang efektif mereduksi radiasi panas dan kebisingan suara air hujan deras.',
+      'Dirancang dengan struktur berongga dan profil dua lapis untuk membantu meredam panas serta mengurangi risiko kebocoran, sehingga ruangan terasa lebih sejuk dan nyaman.',
     sideImage: '/assets/roofing-walling/atap/upvc.png',
     technicalBannerBg: '/assets/roofing-walling/atap/atap-upvc-banner.webp',
     technicalBannerBgPosition: 'center right',

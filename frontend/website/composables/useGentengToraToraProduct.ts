@@ -76,7 +76,7 @@ export const useGentengToraToraProduct = () => {
     {
       id: 'showcase-1',
       badge: 'Deep Wave 25 mm',
-      title: 'Cekungan Ekstra Besar, Aliran Air Maksimal & Cepat',
+      title: 'Tampungan area atap lebih luas',
       description:
         'Memiliki profil lengkung gelombang dengan kedalaman 25 mm, Genteng Tora-Tora KENCANA memberikan kapasitas tampung dan laju alir air hujan terbesar untuk mencegah luapan air pada bidang atap luas di musim hujan tropis.',
       image: '/assets/roofing-walling/genteng/genteng-toratora-card-tampungan-clean.png',
@@ -85,7 +85,7 @@ export const useGentengToraToraProduct = () => {
     {
       id: 'showcase-2',
       badge: 'Alur Kapiler Interlock',
-      title: 'Sambungan Overlap Rapat Anti-Bocor & Anti-Badai',
+      title: 'Memiliki profil yang ringan',
       description:
         'Desain alur kapiler interlocking presisi tinggi pada sambungan samping menahan tekanan angin kencang sekaligus menghentikan penetrasi air kapiler, menjadikan atap hunian terlindungi sempurna.',
       image: '/assets/roofing-walling/genteng/genteng-toratora-card-sambungan-clean.png',
@@ -94,7 +94,7 @@ export const useGentengToraToraProduct = () => {
     {
       id: 'showcase-3',
       badge: 'Extra Rigid Profile',
-      title: 'Profil Gelombang Mantap & Baja Ringan Zinium Prima',
+      title: 'Daya alir optimal',
       description:
         'Kombinasi lekuk gelombang dalam yang kokoh dengan baja paduan Zinium memberikan kekuatan mekanis tinggi sekaligus perlindungan terhadap karat.',
       image: '/assets/roofing-walling/genteng/genteng-toratora-card-dayaalir-clean.png',
@@ -232,7 +232,7 @@ export const useGentengToraToraProduct = () => {
     introBadge: 'KENCANA Deep Wave High-Capacity Metal Roof',
     introHeading: 'Genteng Metal Cekungan Ekstra Besar, Aliran Air Maksimal & Kuncian Anti-Badai',
     introDescription:
-      'Genteng Tora-tora KENCANA dirancang khusus dengan profil cekungan gelombang ekstra besar setinggi 25 mm yang memberikan kapasitas debit aliran air hujan tertinggi di kelasnya. Desain lekukan yang kokoh dan aerodinamis dipadu dengan sistem kuncian overlap mekanis rapat mencegah kebocoran akibat daya kapiler dan terpaan angin badai tropis. Dibuat dari baja lapis Zinium bersertifikasi SNI 4096:2007 yang tahan korosi dan tahan lama.',
+      'Genteng metal berbobot 1/10 dari genteng beton, dengan sistem interlock overlap untuk membantu mencegah kebocoran. Cocok untuk daerah rawan gempa dan bertanah gambut.',
     sideImage: '/assets/roofing-walling/genteng/genteng-toratora.png',
     technicalBannerBg: '/assets/roofing-walling/genteng/banner-genteng-tora-tora.webp',
     technicalBannerText:

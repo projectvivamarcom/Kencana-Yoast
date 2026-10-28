@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref, computed } from 'vue'
-import { Phone, Eye, MessageSquare, Trash2 } from 'lucide-vue-next'
+import { Phone, Eye, MessageSquare, Trash2, Mail, MailOpen } from 'lucide-vue-next'
 import { useAuthStore } from '../../../stores/authStore'
 import type { CareerApplication } from '../types/career.types'
 
@@ -17,10 +17,15 @@ const emit = defineEmits<{
   (e: 'bulk-delete'): void
   (e: 'open-email', candidate: CareerApplication): void
   (e: 'bulk-status', status: string): void
+  (e: 'update-status', id: number, status: string): void
 }>()
 
 const authStore = useAuthStore()
 const bulkTargetStatus = ref('rejected')
+
+function isUnread(app: CareerApplication): boolean {
+  return app.status === 'pending'
+}
 
 const allSelected = computed(() => {
   return props.applications.length > 0 && props.applications.every(a => props.selectedIds.includes(a.id))
@@ -147,12 +152,18 @@ function getStatusBadge(status: string) {
               <th class="px-5 py-3.5 font-semibold text-right min-w-[120px]">Aksi</th>
             </tr>
           </thead>
-          <tbody class="divide-y divide-slate-100">
+          <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
             <tr 
               v-for="app in applications" 
               :key="app.id"
-              class="hover:bg-slate-50/60 transition-colors"
-              :class="{ 'bg-red-50/30': selectedIds.includes(app.id) }"
+              class="transition-colors border-b border-slate-100 dark:border-slate-800/60 last:border-0"
+              :class="[
+                selectedIds.includes(app.id) 
+                  ? 'bg-red-50/50 hover:bg-red-50/70 border-l-4 border-l-red-600' 
+                  : isUnread(app) 
+                    ? 'bg-slate-100 hover:bg-slate-200/80 border-l-4 border-l-slate-400 dark:bg-slate-800/80 dark:hover:bg-slate-700/80 dark:border-l-slate-500' 
+                    : 'bg-white hover:bg-slate-50/70 border-l-4 border-l-transparent dark:bg-slate-900 dark:hover:bg-slate-800/50'
+              ]"
             >
               <!-- Checkbox Row -->
               <td class="px-4 py-3.5 text-center">
@@ -164,44 +175,80 @@ function getStatusBadge(status: string) {
                 />
               </td>
 
-              <!-- Applicant Name & WhatsApp -->
+              <!-- Applicant Name, Email Icon, & WhatsApp -->
               <td class="px-4 py-3.5">
-                <div 
-                  class="font-semibold text-slate-900 hover:text-red-600 cursor-pointer text-xs transition-colors"
-                  @click="emit('view-candidate', app.id)"
-                >
-                  {{ (app as any).career_profile?.personal_data?.full_name || app.full_name }}
-                </div>
-                <div v-if="app.bio" class="mt-1">
-                  <span 
-                    class="inline-flex items-center gap-1 text-[10px] text-amber-800 bg-amber-50 border border-amber-200/80 px-1.5 py-0.5 rounded font-medium max-w-[200px] truncate cursor-pointer hover:bg-amber-100 transition-colors" 
-                    :title="'Pesan pengantar: ' + app.bio"
-                    @click="emit('view-candidate', app.id)"
+                <div class="flex items-start gap-2.5">
+                  <!-- Email Status Icon (Like Gmail inbox unread/read indicator) -->
+                  <div 
+                    class="mt-0.5 p-1 rounded-md shrink-0 transition-colors"
+                    :class="isUnread(app) 
+                      ? 'bg-slate-200/90 text-slate-700 dark:bg-slate-700 dark:text-slate-200' 
+                      : 'text-slate-300 dark:text-slate-600'"
+                    :title="isUnread(app) ? 'Lamaran Masuk: Belum Diberi Aksi' : 'Sudah Diberi Aksi'"
                   >
-                    <MessageSquare class="w-2.5 h-2.5 text-amber-600 shrink-0" />
-                    <span class="truncate">{{ app.bio }}</span>
-                  </span>
-                </div>
-                <div class="flex items-center space-x-2 mt-1">
-                  <!-- WhatsApp Link Button -->
-                  <a 
-                    :href="formatWaUrl((app as any).career_profile?.personal_data?.phone || app.phone)" 
-                    target="_blank"
-                    class="inline-flex items-center space-x-1 text-slate-600 hover:text-emerald-700 bg-slate-100 hover:bg-emerald-50 px-1.5 py-0.5 rounded text-[11px] font-mono transition-colors"
-                    title="Kirim pesan WhatsApp"
-                  >
-                    <Phone class="w-2.5 h-2.5" />
-                    <span>{{ (app as any).career_profile?.personal_data?.phone || app.phone || '-' }}</span>
-                  </a>
-                </div>
-                <div class="text-[11px] text-slate-400 mt-0.5 font-sans">
-                  {{ app.email }}
+                    <Mail v-if="isUnread(app)" class="w-3.5 h-3.5" />
+                    <MailOpen v-else class="w-3.5 h-3.5" />
+                  </div>
+
+                  <div class="flex-1 min-w-0">
+                    <div class="flex items-center gap-1.5 flex-wrap">
+                      <span 
+                        class="cursor-pointer text-xs transition-colors hover:text-red-600 truncate"
+                        :class="isUnread(app) ? 'font-bold text-slate-900 dark:text-white' : 'font-medium text-slate-700 dark:text-slate-300'"
+                        @click="emit('view-candidate', app.id)"
+                      >
+                        {{ (app as any).career_profile?.personal_data?.full_name || app.full_name }}
+                      </span>
+                      
+                      <!-- Badge Belum Dibaca -->
+                      <span 
+                        v-if="isUnread(app)" 
+                        class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-bold bg-slate-200 text-slate-800 dark:bg-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-600 shadow-2xs"
+                        title="Lamaran ini baru masuk dan belum diberi tindakan oleh tim HR"
+                      >
+                        <span class="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse"></span>
+                        <span>Belum Dibaca</span>
+                      </span>
+                    </div>
+
+                    <div v-if="app.bio" class="mt-1">
+                      <span 
+                        class="inline-flex items-center gap-1 text-[10px] text-amber-800 bg-amber-50 border border-amber-200/80 px-1.5 py-0.5 rounded font-medium max-w-[200px] truncate cursor-pointer hover:bg-amber-100 transition-colors" 
+                        :title="'Pesan pengantar: ' + app.bio"
+                        @click="emit('view-candidate', app.id)"
+                      >
+                        <MessageSquare class="w-2.5 h-2.5 text-amber-600 shrink-0" />
+                        <span class="truncate">{{ app.bio }}</span>
+                      </span>
+                    </div>
+
+                    <div class="flex items-center space-x-2 mt-1">
+                      <!-- WhatsApp Link Button -->
+                      <a 
+                        :href="formatWaUrl((app as any).career_profile?.personal_data?.phone || app.phone)" 
+                        target="_blank"
+                        class="inline-flex items-center space-x-1 text-slate-600 hover:text-emerald-700 bg-slate-100 hover:bg-emerald-50 px-1.5 py-0.5 rounded text-[11px] font-mono transition-colors"
+                        title="Kirim pesan WhatsApp"
+                      >
+                        <Phone class="w-2.5 h-2.5" />
+                        <span>{{ (app as any).career_profile?.personal_data?.phone || app.phone || '-' }}</span>
+                      </a>
+                    </div>
+                    <div class="text-[11px] text-slate-400 mt-0.5 font-sans">
+                      {{ app.email }}
+                    </div>
+                  </div>
                 </div>
               </td>
 
               <!-- Position Applied -->
               <td class="px-4 py-3.5">
-                <span class="font-medium text-slate-800 block text-xs">{{ app.job_title }}</span>
+                <span 
+                  class="block text-xs"
+                  :class="isUnread(app) ? 'font-bold text-slate-900 dark:text-white' : 'font-medium text-slate-800 dark:text-slate-200'"
+                >
+                  {{ app.job_title }}
+                </span>
                 <span v-if="(app as any).job_posting?.location" class="text-slate-400 text-[11px]">
                   {{ (app as any).job_posting?.location }}
                 </span>
@@ -242,11 +289,30 @@ function getStatusBadge(status: string) {
               <!-- Action Buttons -->
               <td class="px-5 py-3.5 text-right">
                 <div class="flex items-center justify-end gap-1.5">
+                  <!-- Quick Status Dropdown (Beri Aksi Cepat) -->
+                  <select 
+                    :value="app.status"
+                    @change="emit('update-status', app.id, ($event.target as HTMLSelectElement).value)"
+                    class="px-2 py-1 text-[11px] border rounded-lg bg-white dark:bg-slate-800 font-medium outline-none transition-colors cursor-pointer shadow-2xs"
+                    :class="isUnread(app) 
+                      ? 'border-amber-400 text-amber-900 dark:text-amber-300 bg-amber-50/70 dark:bg-amber-950/40 font-bold focus:ring-1 focus:ring-amber-500' 
+                      : 'border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-50 focus:ring-1 focus:ring-red-500'"
+                    title="Beri aksi langsung: ubah status pelamar"
+                  >
+                    <option value="pending" disabled>⏳ Pending (Belum Aksi)</option>
+                    <option value="reviewed">✓ Ditinjau (Reviewed)</option>
+                    <option value="interview">📅 Wawancara</option>
+                    <option value="offering">💼 Offering</option>
+                    <option value="accepted">🎉 Diterima (Hired)</option>
+                    <option value="rejected">✕ Ditolak</option>
+                    <option v-if="!isUnread(app)" value="pending">↺ Kembalikan ke Pending</option>
+                  </select>
+
                   <button 
                     type="button"
                     @click="emit('view-candidate', app.id)"
-                    class="px-2.5 py-1 text-slate-600 hover:text-slate-900 hover:bg-slate-100 font-semibold rounded-lg transition-colors inline-flex items-center space-x-1 cursor-pointer text-xs border border-slate-200/80"
-                    title="Lihat Detail Profil Kandidat"
+                    class="px-2.5 py-1 text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 font-semibold rounded-lg transition-colors inline-flex items-center space-x-1 cursor-pointer text-xs border border-slate-200/80 dark:border-slate-700"
+                    title="Lihat Detail Profil Kandidat & Berkas"
                   >
                     <Eye class="w-3 h-3 text-slate-400" />
                     <span>Detail</span>

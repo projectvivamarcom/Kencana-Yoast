@@ -51,7 +51,7 @@ export const useEndStopProduct = () => {
     sideImage: '/assets/struktural/card-clean-endstop.png',
     introHeading: 'End Stop KENCANA Pelat Penutup Ujung Cor Floordeck Presisi',
     introDescription:
-      'End Stop KENCANA hadir sebagai komponen pendukung dek lantai dengan sirip pengaku yang membantu memperkuat ikatan dengan beton setelah pengecoran serta mengurangi risiko getaran dan pergeseran. Dirancang sedemikian rupa dengan lebar tidak sampai setengah meter, membuat atap ini mudah dipasang.',
+      'End Stop hadir sebagai komponen pendukung dek lantai yang membantu memperkuat ikatan dengan beton setelah pengecoran. Dilengkapi sirip pengaku untuk menjaga kestabilan struktur dan mendukung kebutuhan konstruksi floordeck.',
     technicalDrawingImage: '/assets/struktural/spek-endstop.png',
     technicalBannerBg: '/assets/struktural/tech-banner-endstop.jpg',
     technicalBannerText:
@@ -63,7 +63,7 @@ export const useEndStopProduct = () => {
     {
       id: 'showcase-1',
       badge: 'Penutup Ujung',
-      title: 'Mencegah Luberan Semen Cor',
+      title: 'Ikatan Beton Lebih Kuat',
       description:
         'Menutup rapat celah ujung gelombang floordeck pada perbatasan balok, mencegah cairan semen beton basah merembes atau tumpah ke lantai bawah.',
       image: '/assets/struktural/showcase-endstop-mencegah-luberan.png',
@@ -72,7 +72,7 @@ export const useEndStopProduct = () => {
     {
       id: 'showcase-2',
       badge: 'Kerapian Tepi',
-      title: 'Hasil Pengecoran Rapi & Presisi',
+      title: 'Pemasangan Lebih Praktis',
       description:
         'Memberikan batas tepi cor beton yang rata, lurus, dan padat sempurna tanpa perlu pembongkaran bekisting papan kayu tepi yang rumit.',
       image: '/assets/struktural/showcase-endstop-hasil-pengecoran.png',
@@ -81,7 +81,7 @@ export const useEndStopProduct = () => {
     {
       id: 'showcase-3',
       badge: 'Anti Karat Zinium',
-      title: 'Material Baja Zinium G550',
+      title: 'Tahan Karat',
       description:
         'Dibuat dari baja lapis seng-aluminium mutu tinggi yang tahan korosi dan memiliki kekakuan prima menahan tekanan beton basah.',
       image: '/assets/struktural/showcase-endstop-material-zinium.png',

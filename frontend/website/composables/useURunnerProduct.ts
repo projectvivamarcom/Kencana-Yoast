@@ -51,7 +51,7 @@ export const useURunnerProduct = () => {
     productImage: '/assets/struktural/part-u-runner-dudukan.png',
     introHeading: 'U Runner KENCANA Solusi Bantalan Rangka Dinding Fleksibel',
     introDescription:
-      'U Runner merupakan solusi rangka dinding baja ringan yang fleksibel untuk dipadukan dengan berbagai produk cladding KENCANA, termasuk Ceiling, maupun material penutup lain seperti papan gypsum, papan semen, dan triplek.',
+      'Solusi rangka dinding baja ringan yang fleksibel untuk dipadukan dengan berbagai produk cladding KENCANA, termasuk Ceiling, serta material penutup lain seperti papan gypsum, papan semen, dan triplek.',
     technicalDrawingImage: '/assets/struktural/spek-u-runner.png',
     technicalBannerBg: '/assets/struktural/banner-u-runner-tech.jpg',
     technicalBannerText:
@@ -63,7 +63,7 @@ export const useURunnerProduct = () => {
     {
       id: 'showcase-1',
       badge: 'Proteksi Maksimal',
-      title: 'Tahan Api & Anti Rayap',
+      title: 'Ringan dan praktis',
       description:
         'Material baja ringan non-combustible tidak menyebarkan kobaran api dan 100% bebas dari risiko rayap serta keropos, memberikan keamanan struktural sekat ruangan seumur hidup.',
       image: '/assets/struktural/part-u-runner-tahanapi.png',
@@ -72,7 +72,7 @@ export const useURunnerProduct = () => {
     {
       id: 'showcase-2',
       badge: 'Presisi Struktur',
-      title: 'Ringan & Praktis',
+      title: 'Profil yang presisi',
       description:
         'Profil berbobot enteng dengan akurasi tekukan milimeter memudahkan pemotongan serta perakitan lurus pada garis acuan lantai dan langit-langit tanpa defleksi bengkok.',
       image: '/assets/struktural/part-u-runner-ringan.png',
@@ -81,7 +81,7 @@ export const useURunnerProduct = () => {
     {
       id: 'showcase-3',
       badge: 'Dudukan Kokoh',
-      title: 'Bantalan Tiang Sempurna',
+      title: 'Embos profil tebal',
       description:
         'Flange kanal U dirancang presisi memeluk tiang Metal Stud Kencana dengan pas, menstabilkan posisi vertikal tiang partisi agar dinding sekat kokoh dan tidak bergetar.',
       image: '/assets/struktural/part-u-runner-dudukan.png',

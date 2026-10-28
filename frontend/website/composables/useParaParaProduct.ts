@@ -259,19 +259,19 @@ export const useParaParaProduct = () => {
   const showcaseItems = computed(() => [
     {
       id: 'profil-bilah',
-      title: isEn.value ? 'Modern & Aesthetic Design' : 'Desain modern & estetik',
+      title: isEn.value ? 'Modern & Aesthetic Design' : 'Desain panel modern',
       image: '/images/products/para-para/para-para-1-clean.png',
       imageAlt: isEn.value ? 'Modern & Aesthetic Design Para-Para KENCANA' : 'Desain modern & estetik Para-Para KENCANA'
     },
     {
       id: 'hanger-interlocking',
-      title: isEn.value ? 'Termite Resistant' : 'Anti rayap',
+      title: isEn.value ? 'Termite Resistant' : 'Hanger yang kuat',
       image: '/images/products/para-para/para-para-3-clean.png',
       imageAlt: isEn.value ? 'Termite Resistant Para-Para KENCANA' : 'Anti rayap Para-Para KENCANA'
     },
     {
       id: 'flashing-trod',
-      title: isEn.value ? 'Strong & Long-Lasting' : 'Kuat & tahan lama',
+      title: isEn.value ? 'Strong & Long-Lasting' : 'Brakel L kokoh',
       image: '/images/products/para-para/para-para-2-clean.png',
       imageAlt: isEn.value ? 'Strong & Long-Lasting Para-Para KENCANA' : 'Kuat & tahan lama Para-Para KENCANA'
     }

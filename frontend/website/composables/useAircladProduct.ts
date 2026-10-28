@@ -75,19 +75,19 @@ export const useAircladProduct = () => {
   const showcaseItems: RoofingShowcaseItem[] = [
     {
       id: 'showcase-1',
-      title: 'Melindungi Dinding dari Kerusakan Cuaca & Polusi',
+      title: 'Desain panel modern',
       image: '/assets/roofing-walling/atap/airclad.png',
       imageAlt: 'Dinding Metal Ventilasi Airclad Kencana'
     },
     {
       id: 'showcase-2',
-      title: 'Fasad Bernapas dengan Ventilasi Udara Terarah',
+      title: 'Menciptakan ruangan lebih sejuk',
       image: '/assets/roofing-walling/atap/airclad-card-ventilasi-clean.png',
       imageAlt: 'Ventilasi Udara Terarah Airclad Kencana'
     },
     {
       id: 'showcase-3',
-      title: 'Aplikasi Dinding Cladding Industri Tahan Cuaca',
+      title: 'Minim perawatan',
       image: '/assets/roofing-walling/atap/airclad-card-cladding-clean.png',
       imageAlt: 'Profil Dinding Cladding Airclad Kencana'
     }
@@ -179,7 +179,7 @@ export const useAircladProduct = () => {
     introBadge: 'KENCANA Architectural Cladding Series',
     introHeading: 'Dinding Metal Ventilasi Airclad Pelindung Fasad Bangunan & Sirkulasi Alami',
     introDescription:
-      'Airclad berfungsi sebagai lapisan pelindung dinding bangunan dari berbagai elemen eksternal seperti cuaca buruk (hujan, panas, angin), polusi, dan kerusakan fisik. Mampu mengubah tampilan bangunan secara keseluruhan dan memberikan nilai estetika yang tinggi pada fasad modern.',
+      'Sistem dinding baja ringan untuk mendukung sirkulasi udara, membantu melindungi bangunan dari polusi dan cuaca ekstrem, serta memperindah tampilan fasad.',
     sideImage: '/assets/roofing-walling/atap/airclad.png',
     technicalBannerBg: '/assets/roofing-walling/atap/airclad-banner.webp',
     technicalBannerText:

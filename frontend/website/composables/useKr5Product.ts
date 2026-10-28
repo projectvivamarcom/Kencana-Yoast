@@ -75,19 +75,19 @@ export const useKr5Product = () => {
   const showcaseItems: RoofingShowcaseItem[] = [
     {
       id: 'showcase-1',
-      title: 'Tampungan Area Atap Lebih Luas & Kokoh',
+      title: 'Tampungan area atap efisien',
       image: '/assets/roofing-walling/atap/kr5-card-tampungan-clean.png',
       imageAlt: 'Atap KR5 750 Kencana'
     },
     {
       id: 'showcase-2',
-      title: 'Sambungan Rapat Anti-Bocor',
+      title: 'Sambungan rapat antibocor',
       image: '/assets/roofing-walling/atap/kr5-card-sambungan-clean.png',
       imageAlt: 'Sambungan Rapat KR5 750 Kencana'
     },
     {
       id: 'showcase-3',
-      title: 'Daya Alir Optimal Tanpa Genangan',
+      title: 'Daya alir optimal',
       image: '/assets/roofing-walling/atap/kr5-card-dayaalir-clean.png',
       imageAlt: 'Daya Alir Optimal KR5 750 Kencana'
     }

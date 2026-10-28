@@ -80,19 +80,19 @@ export const useTrimlockProduct = () => {
   const showcaseItems: RoofingShowcaseItem[] = [
     {
       id: 'showcase-1',
-      title: 'Profil Kunci Tanpa Baut Luar',
+      title: 'Tampungan area atap luas',
       image: '/assets/roofing-walling/atap/trimlock-card-tampungan-clean.png',
       imageAlt: 'Atap Trimlock Kencana'
     },
     {
       id: 'showcase-2',
-      title: 'Sambungan Interlocking Rapat Maksimal',
+      title: 'Sambungan rapat antibocor',
       image: '/assets/roofing-walling/atap/trimlock-card-sambungan-clean.png',
       imageAlt: 'Sambungan Interlocking Trimlock Kencana'
     },
     {
       id: 'showcase-3',
-      title: 'Daya Alir Optimal Bebas Genangan',
+      title: 'Daya alir optimal',
       image: '/assets/roofing-walling/atap/trimlock-card-dayaalir-clean.png',
       imageAlt: 'Daya Alir Trimlock Kencana'
     }
@@ -210,7 +210,7 @@ export const useTrimlockProduct = () => {
     introBadge: 'KENCANA Concealed Boltless Series',
     introHeading: 'Atap Boltless Sistem Klip Tersembunyi Bebas Pelubangan Baut untuk Perlindungan Maksimal',
     introDescription:
-      'Trimlock 760 hadir sebagai solusi atap baja ringan modern dengan sistem penguncian tersembunyi (concealed fixing) tanpa pelubangan sekrup tembus pada lembaran. Dilengkapi rusuk gelombang tinggi 30 mm dan lebar efektif 760 mm, Trimlock memberikan kapasitas drainase air hujan optimal untuk bangunan bentang lebar.',
+      'Solusi atap baja ringan dengan sistem pengunci tersembunyi yang membantu meminimalkan risiko kebocoran, cocok untuk atap datar bergaya modern minimalis.',
     sideImage: '/assets/roofing-walling/atap/trimlock.png',
     technicalBannerBg: '/assets/roofing-walling/atap/trimlock-banner.webp',
     technicalBannerText:

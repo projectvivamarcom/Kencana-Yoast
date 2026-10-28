@@ -56,7 +56,7 @@ export const useFuringProduct = () => {
     model3dUrl: '/assets/struktural/Furing-35x15-1.glb',
     introHeading: 'Furing System KENCANA Rangka Plafon Modular Suspensi Presisi',
     introDescription:
-      'Sistem Rangka Furing Kencana adalah solusi rangka plafon modular berbahan baja ringan Zinium yang dirancang untuk kepraktisan, kecepatan pemasangan, dan kekuatan optimal. Menggunakan sistem suspensi klip (Hanger Plafon & T-Rod) yang fleksibel dan presisi, sistem furing Kencana menghasilkan bidang plafon gantung yang rata sempurna dan kokoh.',
+      'Rangka logam untuk sistem plafon yang dirancang kokoh dan tahan lama, membantu menopang struktur plafon agar lebih stabil.',
     technicalDrawingImage: '/assets/img/spesifikasi-rangka-plafon.png',
     technicalBannerBg: '/assets/struktural/banner-furing-tech.webp',
     technicalBannerText:
@@ -69,7 +69,7 @@ export const useFuringProduct = () => {
     {
       id: 'showcase-1',
       badge: 'Sistem Modular',
-      title: 'Suspensi Klip Cepat & Presisi',
+      title: 'Hanger pengikat kuat',
       description:
         'Sistem furing dikunci dengan hanger plafon dan batang T-Rod berulir, mempermudah leveling kerataan bidang plafon gantung secara akurat.',
       image: '/assets/struktural/showcase-furing-suspensi-klip.png',
@@ -79,7 +79,7 @@ export const useFuringProduct = () => {
     {
       id: 'showcase-2',
       badge: 'Kekuatan Struktural',
-      title: 'Baja Zinium G550 Berkekuatan Tinggi',
+      title: 'Furing presisi',
       description:
         'Dibuat dari baja mutu tinggi G550 yang ringan namun memiliki ketahanan lendut luar biasa, tidak rapuh dan tahan beban gantung plafon.',
       image: '/assets/struktural/showcase-furing-profil.png',
@@ -89,7 +89,7 @@ export const useFuringProduct = () => {
     {
       id: 'showcase-3',
       badge: 'Tahan Korosi & Rayap',
-      title: 'Perlindungan Seng-Aluminium',
+      title: 'Braket L yang kokoh',
       description:
         'Lapisan pelindung Zinium menjamin rangka bebas karat dan 100% bebas dari risiko keropos akibat serangan rayap tanah seumur bangunan.',
       image: '/assets/struktural/showcase-furing-bracket.png',

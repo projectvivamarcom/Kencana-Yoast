@@ -70,7 +70,7 @@ export const useNokAtapStandartProduct = () => {
     {
       id: 'showcase-1',
       badge: 'Universal Apex Protection',
-      title: 'Profil Segitiga Universal Fleksibel Segala Sudut Atap',
+      title: 'Fleksibel di berbagai sudut atap',
       description:
         'Dengan bentang sayap 350 mm dan tinggi puncak 120 mm, Nok Standar KENCANA dapat menyesuaikan berbagai sudut kemiringan atap (15° hingga 45°), memberikan penutupan bubungan yang kedap dan serbaguna.',
       image: '/assets/roofing-walling/aksesoris/nok-standart-showcase-card1.webp',
@@ -79,7 +79,7 @@ export const useNokAtapStandartProduct = () => {
     {
       id: 'showcase-2',
       badge: 'Weather & Dust Barrier',
-      title: 'Menutup Celah Puncak dari Air Tempias, Debu & Hama',
+      title: 'Perlindungan dari tampias hujan',
       description:
         'Melindungi loteng dan plafon bangunan dari rembesan air hujan lebat disertai angin, sekaligus mencegah serangga dan hewan kecil bersarang di puncak atap.',
       image: '/assets/roofing-walling/aksesoris/nok-standart-showcase-card2.webp',
@@ -88,7 +88,7 @@ export const useNokAtapStandartProduct = () => {
     {
       id: 'showcase-3',
       badge: 'Zinium Protection',
-      title: 'Material Tahan Cuaca Tropis Ekstrem & Tahan Karat',
+      title: 'Tahan cuaca tropis',
       description:
         'Lapisan Zinium memberikan perlindungan jangka panjang terhadap karat dan korosi asam hujan di wilayah tropis Indonesia.',
       image: '/assets/roofing-walling/aksesoris/nok-standart-showcase-card3.webp',
@@ -220,7 +220,7 @@ export const useNokAtapStandartProduct = () => {
     introBadge: 'KENCANA Roof Accessory System',
     introHeading: 'Nok Standar Segitiga Universal Penutup Puncak Atap Andal & Kedap Air',
     introDescription:
-      'Nok Standar KENCANA adalah aksesori utama pada sistem penutup atap yang berfungsi menutup celah di puncak atap, melindungi bangunan dari debu, air hujan, dan hewan kecil. Memiliki bentang sayap lebar 350 mm dengan sudut segitiga universal, nok ini sangat fleksibel dipasang pada berbagai tingkat kemiringan atap spandek. Diproduksi dari baja lapis Zinium bersertifikasi SNI 4096:2007 yang tahan korosi puluhan tahun.',
+      'Dirancang untuk menutup celah di puncak atap, membantu melindungi bagian dalam bangunan dari air hujan, debu, dan hewan kecil.',
     sideImage: '/assets/roofing-walling/aksesoris/nok-standar-segitiga.png',
     technicalBannerBg: '/assets/roofing-walling/aksesoris/banner-nok-standart.webp',
     technicalBannerText:

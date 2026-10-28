@@ -76,7 +76,7 @@ export const useGentengKlasikProduct = () => {
     {
       id: 'showcase-1',
       badge: 'Earthquake & Peat Soil Ready',
-      title: 'Bobot Ekstra Ringan, Solusi Wilayah Gempa & Lahan Gambut',
+      title: 'Meredam suara dan panas',
       description:
         'Dengan berat hanya 1/10 dari genteng beton atau keramik konvensional, Genteng Klasik KENCANA meringankan beban konstruksi bangunan secara signifikan, menjadikannya sangat aman untuk struktur di zona rawan gempa maupun tanah gambut.',
       image: '/assets/roofing-walling/genteng/genteng-klasik-card-tampungan-clean.png',
@@ -85,7 +85,7 @@ export const useGentengKlasikProduct = () => {
     {
       id: 'showcase-2',
       badge: 'Alur Kapiler Anti-Bocor',
-      title: 'Desain Klasik dengan Presisi Interlocking Kedap Air',
+      title: 'Tampungan air lebih luas',
       description:
         'Menggabungkan keindahan lekuk atap tradisional Nusantara dengan keandalan teknologi pelipatan baja modern dan alur kapiler samping yang memutus rembesan air hujan akibat daya hisap kapilaritas.',
       image: '/assets/roofing-walling/genteng/genteng-klasik-card-sambungan-clean.png',
@@ -94,7 +94,7 @@ export const useGentengKlasikProduct = () => {
     {
       id: 'showcase-3',
       badge: 'Durability & Aesthetics',
-      title: 'Estetika Tradisional Elegan & Perlindungan Tahan Karat',
+      title: 'Kokoh menahan beban air',
       description:
         'Hadir dengan lekukan khas genteng tradisional nusantara berpadu baja lapis seng-aluminium kualitas prima yang anti bocor dan tahan korosi puluhan tahun.',
       image: '/assets/roofing-walling/genteng/genteng-klasik-card-dayaalir-clean.png',
@@ -232,7 +232,7 @@ export const useGentengKlasikProduct = () => {
     introBadge: 'KENCANA Classic Metal Roof',
     introHeading: 'Genteng Metal Profil Klasik Elegan, Sangat Ringan & Andal untuk Iklim Tropis',
     introDescription:
-      'Genteng Klasik KENCANA adalah genteng metal berkualitas tinggi dengan profil gelombang tradisional yang elegan dan tak lekang oleh waktu. Dibuat dari baja lapis Zinium bersertifikasi SNI 4096:2007, genteng ini memiliki bobot hanya 1/10 dari genteng beton konvensional, menjadikannya pilihan paling aman untuk wilayah rawan gempa dan kawasan bertanah gambut. Dilengkapi alur kapiler anti-bocor serta daya tahan terhadap karat, rayap, dan cuaca ekstrem.',
+      'Hadir dengan profil cekungan besar untuk membantu mengalirkan air hujan, serta sistem overlapping yang membantu meminimalkan risiko kebocoran.',
     sideImage: '/assets/roofing-walling/genteng/genteng-klasik.png',
     technicalBannerBg: '/assets/roofing-walling/genteng/banner-genteng-klasik.png',
     technicalBannerText:

@@ -12,7 +12,7 @@ import PintuTypesSection from '~/components/product/pintu/PintuTypesSection.vue'
 import TechnicalDrawingModal from '~/components/product/TechnicalDrawingModal.vue'
 
 definePageMeta({
-  alias: ['/produk-sub-page-dekoratif-pintu-km/']
+  alias: ['/produk-sub-page-dekoratif-pintu-km', '/produk-sub-page-dekoratif-pintu-km/']
 })
 
 const { locale } = useI18n()

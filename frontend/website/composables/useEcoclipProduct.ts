@@ -148,7 +148,7 @@ export const useEcoclipProduct = () => {
     },
     {
       id: 'pengikat-kuat',
-      title: 'Pengikat kuat dan ketahanan tinggi',
+      title: 'Pengikat kuat',
       image: '/assets/roofing-walling/atap/ecoclip-showcase-pengikat-kuat.png',
       imageAlt: 'Pengikat kuat dan ketahanan tinggi Ecoclip'
     }

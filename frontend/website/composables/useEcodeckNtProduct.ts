@@ -62,7 +62,7 @@ export const useEcodeckNtProduct = () => {
       badge: 'Rigid Technology',
       title: isEn.value
         ? 'Rigid Modern Technology Replacing Timber Formwork'
-        : 'Teknologi Terkini Lebih Rigid Menggantikan Bekisting Kayu',
+        : 'Ikatan beton kokoh',
       description: isEn.value
         ? 'Ecodeck NT is engineered with an innovative, more rigid profile corrugation, capable of supporting wet mortar loads and worker traffic during pouring without dense timber scaffolding.'
         : 'Ecodeck NT dirancang dengan geometri profil gelombang baru yang lebih kaku (rigid), mampu menahan beban adukan semen basah dan aktivitas pekerja saat pengecoran tanpa memerlukan tiang penopang scaffolding kayu yang rapat.',
@@ -74,7 +74,7 @@ export const useEcodeckNtProduct = () => {
       badge: isEn.value ? 'Fast Installation' : 'Instalasi Cepat',
       title: isEn.value
         ? 'Fast Installation Accelerating Multi-Story Projects'
-        : 'Pemasangan Praktis Mempercepat Proyek Lantai Bertingkat',
+        : 'Proses cor lebih cepat',
       description: isEn.value
         ? 'Tight interlocking joint seams lock sheets together, preventing cement slurry leakage (bleeding) and producing a neat, smooth, and solid floor slab bottom surface.'
         : 'Sistem interlocking antar sambungan lembaran saling mengunci rapat, mencegah kebocoran air semen (bleeding) dan menghasilkan permukaan bawah plat dak lantai beton yang rapi, mulus, dan kokoh.',
@@ -86,7 +86,7 @@ export const useEcodeckNtProduct = () => {
       badge: isEn.value ? 'Precision Interlocking' : 'Interlocking Presisi',
       title: isEn.value
         ? 'Tight Overlap Seams Prevent Concrete Slurry Leakage'
-        : 'Sambungan Overlap Rapat Mencegah Kebocoran Air Semen',
+        : 'Sambungan mencegah kebocoran',
       description: isEn.value
         ? 'Precision geometry ensures gap-free sheet interlocks so wet concrete slurry does not seep or drip downwards during pouring.'
         : 'Profil geometri presisi memastikan penguncian antar lembaran tanpa celah sehingga adukan beton tidak merembes ke bawah.',
@@ -227,7 +227,7 @@ export const useEcodeckNtProduct = () => {
     introHeading: 'Ecodeck NT KENCANA',
     introDescription: isEn.value
       ? 'KENCANA presents a floordeck system with the latest, more rigid technology, designed to replace traditional timber formwork permanently. Specially engineered with an effective 1000 mm width, making this floor deck easy to install, saving labor time, and delivering dependable structural support.'
-      : 'KENCANA menghadirkan sistem floordeck dengan teknologi terbaru yang lebih rigid, dirancang untuk menggantikan fungsi bekisting tradisional secara permanen. Dirancang sedemikian rupa dengan lebar efektif 1000 mm, membuat plat lantai ini mudah dipasang, hemat waktu kerja, dan memiliki kekuatan penopang yang andal.',
+      : 'Sistem floordeck berteknologi terbaru dengan struktur lebih rigid, dirancang untuk menggantikan bekisting tradisional secara permanen.',
     sideImage: '/assets/struktural/prod-decking-ecodeck-nt-raw.png',
     technicalBannerBg: '/assets/struktural/tech-banner-ecodeck_nt.png',
     technicalBannerBgPosition: 'center right',

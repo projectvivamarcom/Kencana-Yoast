@@ -80,19 +80,19 @@ export const useKr3Product = () => {
   const showcaseItems: RoofingShowcaseItem[] = [
     {
       id: 'showcase-1',
-      title: 'Kapasitas Debit Limpasan Air Ekstra Besar',
+      title: 'Tampungan area atap efisien',
       image: '/assets/roofing-walling/atap/kr3-card-tampungan-clean.png',
       imageAlt: 'Atap KR3 760 Kencana'
     },
     {
       id: 'showcase-2',
-      title: 'Sambungan Overlap Rapat & Anti-Bocor',
+      title: 'Sambungan rapat antibocor',
       image: '/assets/roofing-walling/atap/kr3-card-sambungan-clean.png',
       imageAlt: 'Sistem Overlap KR3 760 Kencana'
     },
     {
       id: 'showcase-3',
-      title: 'Kekakuan Struktur & Momen Inersia Tinggi',
+      title: 'Daya alir optimal',
       image: '/assets/roofing-walling/atap/kr3-card-dayaalir-clean.png',
       imageAlt: 'Kekakuan Struktur KR3 760 Kencana'
     }
@@ -209,7 +209,7 @@ export const useKr3Product = () => {
     introBadge: 'KENCANA Deep Rib Series',
     introHeading: 'Tinggi Gelombang 30 mm dengan Kapasitas Debit Air Sangat Besar & Rusuk Penguat Tengah',
     introDescription:
-      'Memiliki tinggi gelombang 30 mm dengan 3 rusuk utama membuat KR-3 memiliki daya tampung air limpasan yang sangat lega. Dilengkapi profil garis penguat pada bagian tengah bidang bawah gelombang sehingga struktur atap jauh lebih kaku dan tahan lendut. Alur pengaman pada bagian overlapping mencegah kebocoran air secara optimal.',
+      'Dirancang dengan profil tiga gelombang dan lapisan tahan karat, serta sistem overlapping untuk membantu mengurangi risiko kebocoran pada berbagai kebutuhan atap.',
     sideImage: '/assets/roofing-walling/atap/kr3.png',
     technicalBannerBg: '/assets/roofing-walling/atap/kr3-760-banner.webp',
     technicalBannerText:

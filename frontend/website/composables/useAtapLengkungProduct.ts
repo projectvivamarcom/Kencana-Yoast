@@ -63,7 +63,20 @@ export const useAtapLengkungProduct = () => {
   ]
 
   // 2-Column Showcase Cards in Pure HTML Code (Empty when using showcaseImage matching live website)
-  const showcaseItems: RoofingShowcaseItem[] = []
+  const showcaseItems: RoofingShowcaseItem[] = [
+    {
+      id: 'showcase-1',
+      title: 'Desain lebih fleksibel',
+      image: '/assets/roofing-walling/atap/atap-lengkung-showcase-card1.png',
+      imageAlt: 'Desain lebih fleksibel Atap Lengkung Kencana'
+    },
+    {
+      id: 'showcase-2',
+      title: 'Perlindungan dari tampias hujan',
+      image: '/assets/roofing-walling/atap/atap-lengkung-showcase-card2.png',
+      imageAlt: 'Perlindungan dari tampias hujan Atap Lengkung Kencana'
+    }
+  ]
 
   // Features converted into pure HTML cards with Lucide icons
   const features: RoofingFeatureItem[] = [
@@ -159,7 +172,7 @@ export const useAtapLengkungProduct = () => {
     introBadge: 'KENCANA Crimp Curve Series',
     introHeading: 'Model Atap Lengkung Presisi dengan Alur Pengaman Anti Bocor Teruji',
     introDescription:
-      'Model atap yang bisa dilengkung, menyesuaikan dengan bentuk atap atau kanopi melengkung. Dilengkapi alur pengaman sehingga aman dari kebocoran saat dipasang walaupun produk sudah dilengkungkan secara crimping di pabrik.',
+      'Atap Lengkung baja ringan yang dapat dilengkungkan mengikuti bentuk atap atau kanopi, serta dilengkapi alur pengaman untuk membantu mengurangi risiko kebocoran.',
     sideImage: '/assets/roofing-walling/atap/atap-lengkung.png',
     showcaseImage: '/assets/roofing-walling/atap/detil-produk-atap-lengkung.webp',
     technicalBannerBg: '/assets/roofing-walling/atap/atap-lengkung-banner.webp',

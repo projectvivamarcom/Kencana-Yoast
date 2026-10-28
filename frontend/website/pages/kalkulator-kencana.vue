@@ -624,19 +624,9 @@ Terima kasih.`
       <div data-reveal="fade-up" class="bg-white rounded-2xl sm:rounded-3xl shadow-xl border border-slate-200/80 p-5 sm:p-8 space-y-8">
 
         <!-- Info & Disclaimer Bar -->
-        <div class="bg-red-50 border border-red-100 rounded-xl p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs sm:text-sm text-slate-700">
-          <div class="flex items-center space-x-2.5">
-            <Info class="w-4 h-4 text-kencana-red shrink-0" />
-            <span>{{ locale === 'en' ? 'This calculator provides on-site real material requirement estimates. For certified truss structural analysis, consult for free with the Kencana MaxiCAD engineering team.' : 'Kalkulator ini memberikan estimasi jumlah kebutuhan material riil di lapangan. Untuk analisis struktur kuda-kuda bersertifikat, konsultasikan gratis ke tim MaxiCAD Kencana.' }}</span>
-          </div>
-          <a
-            href="https://wa.me/6281130189000?text=Halo%20Kencana,%20saya%20ingin%20konsultasi%20perhitungan%20kalkulator%20baja%20ringan"
-            target="_blank"
-            class="font-bold text-kencana-red hover:underline shrink-0 flex items-center space-x-1"
-          >
-            <MessageCircle class="w-4 h-4" />
-            <span>Halo KENCANA: 0811-3018-9000</span>
-          </a>
+        <div class="bg-red-50 border border-red-100 rounded-xl p-4 flex items-center space-x-2.5 text-xs sm:text-sm text-slate-700">
+          <Info class="w-4 h-4 text-kencana-red shrink-0" />
+          <span>{{ locale === 'en' ? 'This calculator provides on-site real material requirement estimates. For certified truss structural analysis, consult for free with the Kencana MaxiCAD engineering team.' : 'Kalkulator ini memberikan estimasi jumlah kebutuhan material riil di lapangan. Untuk analisis struktur kuda-kuda bersertifikat, konsultasikan gratis ke tim MaxiCAD Kencana.' }}</span>
         </div>
 
         <!-- Category Navigation Cards (4 Categories with images) -->

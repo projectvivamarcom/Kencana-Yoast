@@ -57,7 +57,7 @@ export const useShadowLineProduct = () => {
       : 'Shadow Line KENCANA Solusi Rangka Plafon Celah Tali Air Presisi',
     introDescription: isEn.value
       ? 'KENCANA Shadow Line is a Z-shaped light steel profile specially designed to create a neat, modern shadow gap (reveal effect) around ceiling perimeter walls. It helps prevent hairline cracks caused by wall expansion and contraction, while creating a luxurious floating ceiling appearance.'
-      : 'Shadow Line KENCANA adalah profil baja ringan berbentuk Z yang dirancang khusus untuk menciptakan efek celah tali air (shadow line) rapi dan modern di sekeliling dinding tepi plafon. Membantu mencegah retak rambut akibat muai susut dinding dan memberikan kesan plafon melayang (floating ceiling) yang mewah.',
+      : 'Dirancang untuk menciptakan transisi antara plafon dan dinding yang rapi, dengan celah presisi yang menghadirkan efek bayangan elegan dan tampilan modern.',
     technicalDrawingImage: '/assets/struktural/spek-shadow-line.png',
     technicalBannerBg: '/assets/struktural/banner-shadow-line.jpg',
     technicalBannerText: isEn.value
@@ -71,7 +71,7 @@ export const useShadowLineProduct = () => {
     {
       id: 'showcase-1',
       badge: isEn.value ? 'Shadow Gap Accent' : 'Aksen Tali Air',
-      title: isEn.value ? '10x10 mm Shadow Line Effect' : 'Efek Shadow Line 10x10 mm',
+      title: isEn.value ? '10x10 mm Shadow Line Effect' : 'Efek bayangan modern',
       description: isEn.value
         ? 'Creates a uniform 1 cm aesthetic reveal gap around the room, delivering a modern and minimalist floating ceiling appearance.'
         : 'Menghasilkan celah estetis 1 cm seragam di sekeliling ruangan, menciptakan kesan plafon melayang yang modern dan minimalis.',
@@ -81,7 +81,7 @@ export const useShadowLineProduct = () => {
     {
       id: 'showcase-2',
       badge: isEn.value ? 'Anti Corner Cracks' : 'Anti Retak Sudut',
-      title: isEn.value ? 'Prevents Hairline Cracks' : 'Mencegah Retak Rambut',
+      title: isEn.value ? 'Prevents Hairline Cracks' : 'Perlindungan sudut presisi',
       description: isEn.value
         ? 'Eliminates direct contact between gypsum boards and plastered masonry walls, preventing hairline cracks at perimeter joints caused by vibration or structural movement.'
         : 'Mengeliminir pertemuan langsung antara papan gypsum dengan dinding acian, mencegah retak rambut pada sambungan perimeter akibat getaran atau pergerakan struktur.',
@@ -91,7 +91,7 @@ export const useShadowLineProduct = () => {
     {
       id: 'showcase-3',
       badge: isEn.value ? 'Rust Resistant' : 'Tahan Karat',
-      title: isEn.value ? 'Zinium G550 Steel Coating' : 'Lapisan Baja Zinium G550',
+      title: isEn.value ? 'Zinium G550 Steel Coating' : 'Pemasangan lebih praktis',
       description: isEn.value
         ? 'Manufactured from high-durability aluminum-zinc coated steel that does not expand, rot-proof, and corrosion-resistant in high humidity.'
         : 'Terbuat dari baja lapis aluminium-zinc berdaya tahan tinggi yang tidak memuai, anti lapuk, dan tahan korosi dalam kelembaban tinggi.',

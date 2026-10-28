@@ -75,19 +75,19 @@ export const useEconineProduct = () => {
   const showcaseItems: RoofingShowcaseItem[] = [
     {
       id: 'showcase-1',
-      title: 'Distribusi Beban Merata & 9 Gelombang Kokoh',
+      title: 'Tampungan area atap efisien',
       image: '/assets/roofing-walling/atap/econine-card-tampungan-clean.png',
       imageAlt: 'Atap 9 Gelombang Rapat Econine Kencana'
     },
     {
       id: 'showcase-2',
-      title: 'Sambungan Overlap Rapat Anti-Bocor',
+      title: 'Sambungan rapat antibocor',
       image: '/assets/roofing-walling/atap/econine-card-sambungan-clean.png',
       imageAlt: 'Sambungan Overlap Rapat Econine Kencana'
     },
     {
       id: 'showcase-3',
-      title: 'Daya Alir Optimal & Tahan Cuaca Ekstrem',
+      title: 'Daya alir optimal',
       image: '/assets/roofing-walling/atap/econine-card-dayaalir-clean.png',
       imageAlt: 'Daya Alir Optimal Econine Kencana'
     }
@@ -186,7 +186,7 @@ export const useEconineProduct = () => {
     introBadge: 'KENCANA 9-Rib Series',
     introHeading: 'Atap 9 Gelombang Rapat Dinamis Berdaya Tahan Tinggi untuk Perlindungan Maksimal',
     introDescription:
-      'Atap Econine merupakan produk atap baja ringan KENCANA dengan profil 9 gelombang rapat. Dibuat dari material baja mutu tinggi dengan lapisan pelindung Zinium anti karat, Econine memastikan bangunan Anda tetap aman, sejuk, dan tahan lama dalam berbagai kondisi cuaca ekstrem tropis.',
+      'Dirancang dengan profil sembilan gelombang dengan lapisan tahan karat dan material baja yang dapat didaur ulang, dilengkapi sistem overlapping untuk membantu mengurangi risiko kebocoran.',
     sideImage: '/assets/roofing-walling/atap/econine.png',
     technicalBannerBg: '/assets/roofing-walling/atap/econine-banner.webp',
     technicalBannerText:

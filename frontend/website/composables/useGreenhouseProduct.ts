@@ -73,7 +73,7 @@ export function useGreenhouseProduct() {
         : 'Spring Clip Penjepit Plastik UV & Paranet Greenhouse',
       introDescription: isEn
         ? 'Spring clip serves as an auxiliary tool for installing UV plastic or shading net during greenhouse frame construction. With spring clips, you can install UV plastic neatly and firmly, using the precision clamping method.'
-        : 'Spring clip hadir sebagai alat bantu untuk memasang plastik UV atau paranet pada proses pembuatan greenhouse (pembangunan rangkanya). Dengan spring clip, Anda bisa memasang plastik UV dengan rapi dan kuat, dengan metode penjepitan yang dihasilkan oleh bantuan spring clip.',
+        : 'Spring clip hadir sebagai alat bantu untuk memasang plastik UV atau paranet pada proses pembuatan greenhouse (pembangunan rangkanya).',
       technicalBannerBg: '/assets/greenhouse/spring-clip-technical-banner.jpg',
       technicalBannerText: isEn
         ? 'With spring clips, you can install UV plastic neatly and firmly with precision clamping methods.'
@@ -155,7 +155,7 @@ export function useGreenhouseProduct() {
       {
         id: 'tahan-karat',
         badge: isEn ? 'High Durability' : 'Daya Tahan Tinggi',
-        title: isEn ? 'Rust Resistant & Durable' : 'Tahan Karat & Awet',
+        title: isEn ? 'Rust Resistant & Durable' : 'Tahan Karat',
         description: isEn
           ? 'Zinium Zinc-Aluminium coated steel material withstands high humidity, greenhouse condensation mist, and agricultural chemical fertilizer sprays.'
           : 'Bahan baja lapis Zinc-Aluminium Zinium tahan terhadap kelembapan tinggi, kabut embun greenhouse, dan semprotan pupuk kimia pertanian.',

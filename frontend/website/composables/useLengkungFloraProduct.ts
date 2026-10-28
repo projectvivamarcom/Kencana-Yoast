@@ -75,19 +75,19 @@ export const useLengkungFloraProduct = () => {
   const showcaseItems: RoofingShowcaseItem[] = [
     {
       id: 'showcase-1',
-      title: 'Arsitektur Lengkung Elegan & Presisi',
+      title: 'Aliran air optimal',
       image: '/assets/roofing-walling/atap/lengkung-flora-card-tampungan-clean.png',
       imageAlt: 'Atap Lengkung Flora Kencana'
     },
     {
       id: 'showcase-2',
-      title: 'Sambungan Overlap Rapat & Kedap Air',
+      title: 'Tampilan lebih dinamis',
       image: '/assets/roofing-walling/atap/lengkung-flora-card-sambungan-clean.png',
       imageAlt: 'Sambungan Overlap Lengkung Flora Kencana'
     },
     {
       id: 'showcase-3',
-      title: 'Daya Alir Optimal Bebas Genangan',
+      title: 'Detail flora yang ikonik',
       image: '/assets/roofing-walling/atap/lengkung-flora-card-dayaalir-clean.png',
       imageAlt: 'Daya Alir Lengkung Flora Kencana'
     }

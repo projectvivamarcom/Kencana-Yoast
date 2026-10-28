@@ -52,7 +52,7 @@ export const useMetalStudProduct = () => {
     productImage: '/assets/struktural/prod-metal-stud-clean.png',
     introHeading: 'Metal Stud KENCANA Rangka Tiang Dinding Partisi Presisi',
     introDescription:
-      'Metal Stud KENCANA hadir sebagai solusi rangka dinding baja ringan yang presisi, dilengkapi lubang jalur kabel untuk pemasangan yang lebih praktis dan efisien waktu.',
+      'Metal Stud hadir sebagai rangka dinding baja ringan yang presisi untuk kebutuhan partisi interior. Dilengkapi lubang jalur kabel yang membantu pemasangan lebih praktis dan rapi.',
     technicalDrawingImage: '/assets/struktural/spek-metal-stud.png',
     technicalBannerBg: '/assets/struktural/anatomy-metal-stud-ringan.jpg',
     technicalBannerText:
@@ -64,7 +64,7 @@ export const useMetalStudProduct = () => {
     {
       id: 'showcase-1',
       badge: 'Proteksi Maksimal',
-      title: 'Tahan Api & Anti Rayap',
+      title: 'Profil presisi',
       description:
         'Material baja ringan non-combustible tidak merambatkan api dan 100% kebal serangan rayap, menjamin keamanan jangka panjang gedung bertingkat dan residensial.',
       image: '/assets/struktural/part-metal-stud-tahanapi.png',
@@ -73,7 +73,7 @@ export const useMetalStudProduct = () => {
     {
       id: 'showcase-2',
       badge: 'Efisiensi Instalasi',
-      title: 'Ringan & Praktis',
+      title: 'Dilengkapi jalur kabel',
       description:
         'Bobot ringan mengurangi beban mati struktur bangunan secara signifikan, mempermudah mobilisasi vertikal di lokasi proyek, serta mempercepat durasi konstruksi.',
       image: '/assets/struktural/part-metal-stud-ringan.png',
@@ -82,7 +82,7 @@ export const useMetalStudProduct = () => {
     {
       id: 'showcase-3',
       badge: 'Fitur Utilitas',
-      title: 'Jalur Kabel & Rusuk Knurling',
+      title: 'Ukuran Presisi',
       description:
         'Dilengkapi punch hole utilitas terintegrasi untuk instalasi jalur kabel listrik dan pipa air tanpa perlu melubangi profil manual di lapangan. Rusuk knurling mencegah sekrup meleset.',
       image: '/assets/struktural/part-metal-stud-jalurkabel.png',
