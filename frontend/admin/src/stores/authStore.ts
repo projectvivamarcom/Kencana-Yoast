@@ -40,6 +40,7 @@ export const useAuthStore = defineStore('auth', () => {
   const isAdmin = computed<boolean>(() => role.value === 'admin')
   const isContentWriter = computed<boolean>(() => role.value === 'content_writer')
   const isHR = computed<boolean>(() => role.value === 'hr')
+  const isTelemarketing = computed<boolean>(() => role.value === 'telemarketing')
 
   /**
    * Check if the authenticated user has a specific role or any of the given roles
@@ -139,6 +140,7 @@ export const useAuthStore = defineStore('auth', () => {
     isAdmin,
     isContentWriter,
     isHR,
+    isTelemarketing,
 
     // Methods
     hasRole,

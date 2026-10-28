@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Plus, Package, Briefcase, Sparkles } from 'lucide-vue-next'
+import { Plus, Package, Briefcase, Sparkles, Calculator } from 'lucide-vue-next'
 import type { User } from '../../../types/auth'
 
 defineProps<{
@@ -8,6 +8,7 @@ defineProps<{
   isAdmin: boolean
   isContentWriter: boolean
   isHR: boolean
+  isTelemarketing?: boolean
   hasPermission: (perm: string) => boolean
 }>()
 </script>
@@ -45,11 +46,22 @@ defineProps<{
           <template v-else-if="isHR">
             Anda mengelola modul Lowongan Karir &amp; Perekrutan Tenaga Kerja Kencana.
           </template>
+          <template v-else-if="isTelemarketing">
+            Anda mengelola modul Estimasi &amp; Leads, verifikasi data penawaran kalkulator atap website publik, follow-up prospek pelanggan, dan pencatatan Surat Pesanan (SP).
+          </template>
         </p>
       </div>
 
       <!-- Role Action Button -->
       <div class="shrink-0 flex items-center space-x-2.5">
+        <router-link
+          v-if="isTelemarketing"
+          to="/estimations"
+          class="px-4 py-2.5 bg-cyan-600 hover:bg-cyan-700 text-white text-xs font-semibold rounded-xl shadow-xs transition-all flex items-center space-x-2 hover:scale-[1.02]"
+        >
+          <Calculator class="w-4 h-4" />
+          <span>Kelola Estimasi &amp; Leads</span>
+        </router-link>
         <router-link
           v-if="hasPermission('articles.create')"
           to="/posts/new"

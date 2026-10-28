@@ -9,7 +9,14 @@ import {
   ExternalLink,
   Calendar,
   Sparkles,
-  UserCheck
+  UserCheck,
+  MessageCircle,
+  PhoneForwarded,
+  CheckCircle2,
+  Clock,
+  AlertCircle,
+  ArrowRightCircle,
+  ShoppingCart
 } from 'lucide-vue-next'
 
 const props = withDefaults(defineProps<{
@@ -22,21 +29,30 @@ const props = withDefaults(defineProps<{
   isHR?: boolean
   isContentWriter?: boolean
   isSuperAdmin?: boolean
+  isTelemarketing?: boolean
   hasPermission?: (perm: string) => boolean
 }>(), {
   isHR: false,
   isContentWriter: false,
   isSuperAdmin: false,
+  isTelemarketing: false,
 })
 
-const activeTab = ref<'articles' | 'products' | 'applications' | 'jobs' | 'estimations'>(
-  props.isHR ? 'applications' : 'articles'
-)
+const getDefaultTab = () => {
+  if (props.isTelemarketing) return 'estimations'
+  if (props.isHR) return 'applications'
+  if (props.isContentWriter) return 'articles'
+  if (props.hasPermission?.('articles.view') || props.isSuperAdmin) return 'articles'
+  if (props.hasPermission?.('estimations.view')) return 'estimations'
+  if (props.hasPermission?.('products.view')) return 'products'
+  if (props.hasPermission?.('careers.view')) return 'applications'
+  return 'estimations'
+}
 
-watch(() => props.isHR, (val) => {
-  if (val && (activeTab.value === 'articles' || activeTab.value === 'products' || activeTab.value === 'estimations')) {
-    activeTab.value = 'applications'
-  }
+const activeTab = ref<'articles' | 'products' | 'applications' | 'jobs' | 'estimations'>(getDefaultTab())
+
+watch(() => [props.isHR, props.isTelemarketing], () => {
+  activeTab.value = getDefaultTab()
 }, { immediate: true })
 
 function formatDate(dateStr: string) {
@@ -48,6 +64,110 @@ function formatDate(dateStr: string) {
     return dateStr
   }
 }
+
+// Phone cleaner for WA link
+function cleanPhone(phone?: string) {
+  if (!phone) return ''
+  let cleaned = phone.replace(/[^0-9]/g, '')
+  if (cleaned.startsWith('0')) {
+    cleaned = '62' + cleaned.slice(1)
+  } else if (!cleaned.startsWith('62') && cleaned.length >= 8) {
+    cleaned = '62' + cleaned
+  }
+  return cleaned
+}
+
+function getWhatsAppUrl(est: any): string | undefined {
+  const phone = est.inputs?.client_phone || est.user?.phone
+  if (!phone) return undefined
+  const phoneFormatted = cleanPhone(phone)
+  const name = (est.inputs?.client_name || est.user?.name || '').trim()
+  const ticket = est.ticket_code || `EST-${String(est.id).padStart(5, '0')}`
+  const text = `Halo Bapak/Ibu ${name} 👋\n\nNo. Tiket: #${ticket}\nTerima kasih telah menggunakan Kalkulator KENCANA. Kami dari Tim KENCANA ingin membantu menindaklanjuti permintaan estimasi material Anda.`
+  return `https://api.whatsapp.com/send/?phone=${phoneFormatted}&text=${encodeURIComponent(text)}`
+}
+
+const typeBadges: Record<string, { label: string; class: string }> = {
+  rangkaAtap: {
+    label: 'Rangka Atap',
+    class: 'bg-blue-50 text-blue-700 border-blue-200'
+  },
+  kebutuhanAtap: {
+    label: 'Penutup Atap',
+    class: 'bg-emerald-50 text-emerald-700 border-emerald-200'
+  },
+  paraPara: {
+    label: 'Para-Para',
+    class: 'bg-purple-50 text-purple-700 border-purple-200'
+  },
+  furing: {
+    label: 'Furing Plafon',
+    class: 'bg-amber-50 text-amber-700 border-amber-200'
+  }
+}
+
+const statusBadges: Record<string, { label: string; class: string; icon: any }> = {
+  inbound_cs: {
+    label: 'Dialihkan Halo KENCANA',
+    class: 'bg-sky-50 text-sky-700 border-sky-300',
+    icon: PhoneForwarded
+  },
+  completed: {
+    label: 'Selesai Halo KENCANA',
+    class: 'bg-emerald-50 text-emerald-700 border-emerald-300',
+    icon: CheckCircle2
+  },
+  escalated: {
+    label: 'Eskalasi ke Sales',
+    class: 'bg-orange-50 text-orange-700 border-orange-300 font-bold',
+    icon: AlertCircle
+  },
+  follow_up: {
+    label: 'Perlu Follow-up',
+    class: 'bg-purple-50 text-purple-700 border-purple-300',
+    icon: ArrowRightCircle
+  },
+  order: {
+    label: 'Order (SP)',
+    class: 'bg-emerald-100 text-emerald-900 border-emerald-400 font-bold',
+    icon: ShoppingCart
+  },
+  pending: {
+    label: 'Belum Dihubungi',
+    class: 'bg-slate-100 text-slate-700 border-slate-300',
+    icon: Clock
+  }
+}
+
+function getStatusBadge(status?: string) {
+  if (!status || status === 'contacted') {
+    return status === 'contacted' ? statusBadges.completed : statusBadges.inbound_cs
+  }
+  return statusBadges[status] || statusBadges.pending
+}
+
+function formatCost(est: any) {
+  if (est.order_amount) {
+    const num = Number(String(est.order_amount).replace(/[^0-9]/g, ''))
+    if (!isNaN(num) && num > 0) {
+      return 'Rp ' + num.toLocaleString('id-ID')
+    }
+    return 'Rp ' + est.order_amount
+  }
+  if (est.total_cost) {
+    return 'Rp ' + Number(est.total_cost).toLocaleString('id-ID')
+  }
+  if (est.results?.totalSemua) {
+    return 'Rp ' + Number(est.results.totalSemua).toLocaleString('id-ID')
+  }
+  if (est.calculation_type === 'furing') {
+    return (est.results?.totalPanjangFuringM || 0) + ' meter'
+  }
+  if (est.results?.biayaKanalC) {
+    return 'Rp ' + Number(est.results.biayaKanalC).toLocaleString('id-ID')
+  }
+  return '-'
+}
 </script>
 
 <template>
@@ -56,18 +176,18 @@ function formatDate(dateStr: string) {
     <div class="px-5 py-3.5 bg-slate-50/60 dark:bg-slate-800/50 border-b border-slate-100 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
       <div>
         <h3 class="font-bold text-sm text-slate-900 dark:text-white">
-          {{ isHR ? 'Aktivitas Rekrutmen & Berkas Pelamar' : 'Aktivitas & Konten Terkini' }}
+          {{ isHR ? 'Aktivitas Rekrutmen & Berkas Pelamar' : isTelemarketing ? 'Daftar Prospek & Estimasi Leads Masuk' : 'Aktivitas & Konten Terkini' }}
         </h3>
         <p class="text-xs text-slate-500 dark:text-slate-400">
-          {{ isHR ? 'Pantau berkas pelamar masuk, progres review, dan lowongan karir aktif Kencana.' : 'Pantau data terbaru yang masuk dan aktif di ekosistem Kencana.' }}
+          {{ isHR ? 'Pantau berkas pelamar masuk, progres review, dan lowongan karir aktif Kencana.' : isTelemarketing ? 'Pantau data penawaran kalkulator atap publik dan status follow-up prospek pelanggan.' : 'Pantau data terbaru yang masuk dan aktif di ekosistem Kencana.' }}
         </p>
       </div>
 
       <!-- Navigation Tabs -->
       <div class="flex items-center space-x-1 bg-slate-200/60 dark:bg-slate-800 p-1 rounded-xl text-xs font-semibold">
-        <!-- Artikel (Hidden for HR) -->
+        <!-- Artikel (Hidden for HR & Telemarketing) -->
         <button
-          v-if="!isHR && (isSuperAdmin || hasPermission?.('articles.view'))"
+          v-if="!isHR && !isTelemarketing && (isSuperAdmin || hasPermission?.('articles.view'))"
           @click="activeTab = 'articles'"
           class="px-3 py-1.5 rounded-lg transition-all cursor-pointer flex items-center space-x-1.5"
           :class="activeTab === 'articles' ? 'bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-xs' : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'"
@@ -76,9 +196,9 @@ function formatDate(dateStr: string) {
           <span>Artikel ({{ recentArticles.length }})</span>
         </button>
 
-        <!-- Produk (Hidden for HR) -->
+        <!-- Produk (Hidden for HR & Telemarketing) -->
         <button
-          v-if="!isHR && (isSuperAdmin || hasPermission?.('products.view'))"
+          v-if="!isHR && !isTelemarketing && (isSuperAdmin || hasPermission?.('products.view'))"
           @click="activeTab = 'products'"
           class="px-3 py-1.5 rounded-lg transition-all cursor-pointer flex items-center space-x-1.5"
           :class="activeTab === 'products' ? 'bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-xs' : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'"
@@ -89,7 +209,7 @@ function formatDate(dateStr: string) {
 
         <!-- Pelamar (Visible for HR & Careers) -->
         <button
-          v-if="isHR || isSuperAdmin || hasPermission?.('careers.view')"
+          v-if="!isTelemarketing && (isHR || isSuperAdmin || hasPermission?.('careers.view'))"
           @click="activeTab = 'applications'"
           class="px-3 py-1.5 rounded-lg transition-all cursor-pointer flex items-center space-x-1.5"
           :class="activeTab === 'applications' ? 'bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-xs' : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'"
@@ -100,7 +220,7 @@ function formatDate(dateStr: string) {
 
         <!-- Lowongan Karir (Visible for HR & Careers) -->
         <button
-          v-if="isHR || isSuperAdmin || hasPermission?.('careers.view')"
+          v-if="!isTelemarketing && (isHR || isSuperAdmin || hasPermission?.('careers.view'))"
           @click="activeTab = 'jobs'"
           class="px-3 py-1.5 rounded-lg transition-all cursor-pointer flex items-center space-x-1.5"
           :class="activeTab === 'jobs' ? 'bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-xs' : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'"
@@ -111,13 +231,13 @@ function formatDate(dateStr: string) {
 
         <!-- Estimasi (Hidden for HR) -->
         <button
-          v-if="!isHR && (isSuperAdmin || hasPermission?.('estimations.view'))"
+          v-if="!isHR && (isSuperAdmin || isTelemarketing || hasPermission?.('estimations.view'))"
           @click="activeTab = 'estimations'"
           class="px-3 py-1.5 rounded-lg transition-all cursor-pointer flex items-center space-x-1.5"
           :class="activeTab === 'estimations' ? 'bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-xs' : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'"
         >
-          <Calculator class="w-3.5 h-3.5" :class="activeTab === 'estimations' ? 'text-amber-600 dark:text-amber-400' : 'text-slate-400 dark:text-slate-500'" />
-          <span>Estimasi ({{ recentEstimations.length }})</span>
+          <Calculator class="w-3.5 h-3.5" :class="activeTab === 'estimations' ? 'text-cyan-600 dark:text-cyan-400' : 'text-slate-400 dark:text-slate-500'" />
+          <span>Estimasi &amp; Leads ({{ recentEstimations.length }})</span>
         </button>
       </div>
     </div>
@@ -374,8 +494,9 @@ function formatDate(dateStr: string) {
         <thead class="bg-slate-50/50 dark:bg-slate-800/60 text-slate-500 dark:text-slate-400 uppercase text-[10px] font-bold tracking-wider border-b border-slate-100 dark:border-slate-800">
           <tr>
             <th class="px-5 py-3">No. Tiket</th>
-            <th class="px-4 py-3">Judul Proyek Estimasi</th>
-            <th class="px-4 py-3">Estimasi Biaya</th>
+            <th class="px-4 py-3">Pemohon &amp; Kontak</th>
+            <th class="px-4 py-3">Kategori &amp; Proyek</th>
+            <th class="px-4 py-3">Nilai Estimasi / SP</th>
             <th class="px-4 py-3">Status Kontak</th>
             <th class="px-4 py-3">Tanggal Masuk</th>
             <th class="px-5 py-3 text-right">Aksi</th>
@@ -383,40 +504,118 @@ function formatDate(dateStr: string) {
         </thead>
         <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
           <tr v-for="est in recentEstimations" :key="est.id" class="hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition-colors">
-            <td class="px-5 py-3.5 font-mono font-bold text-slate-900">
-              {{ est.ticket_code || ('EST-000' + est.id) }}
-            </td>
-            <td class="px-4 py-3.5 text-slate-800 font-medium">
-              <div>{{ est.title }}</div>
-              <div class="text-[11px] text-slate-400 mt-0.5">{{ est.notes }}</div>
-            </td>
-            <td class="px-4 py-3.5 text-emerald-700 font-semibold font-mono">
-              {{ est.results?.totalSemua ? 'Rp ' + Number(est.results.totalSemua).toLocaleString('id-ID') : 'Rp 18.624.900' }}
-            </td>
-            <td class="px-4 py-3.5">
-              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-cyan-50 text-cyan-700 border border-cyan-200 uppercase">
-                {{ est.contact_status || 'Inbound Halo KENCANA' }}
+            <!-- No. Tiket -->
+            <td class="px-5 py-3.5 font-mono font-bold text-slate-900 dark:text-white whitespace-nowrap">
+              <span class="inline-flex items-center px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 text-[11px]">
+                {{ est.ticket_code || ('EST-' + String(est.id).padStart(5, '0')) }}
               </span>
             </td>
-            <td class="px-4 py-3.5 text-slate-400 text-[11px]">
+
+            <!-- Pemohon & Kontak -->
+            <td class="px-4 py-3.5">
+              <div class="font-semibold text-slate-900 dark:text-white capitalize">
+                {{ est.inputs?.client_name || est.user?.name || 'Tamu Website' }}
+              </div>
+              <div class="text-[11px] text-slate-500 dark:text-slate-400 flex items-center gap-1.5 mt-0.5 font-mono">
+                <span v-if="est.inputs?.client_phone || est.user?.phone" class="text-slate-600 dark:text-slate-300">
+                  {{ est.inputs?.client_phone || est.user?.phone }}
+                </span>
+                <span v-else class="text-slate-400 italic">Tanpa nomor telepon</span>
+                <a 
+                  v-if="getWhatsAppUrl(est)" 
+                  :href="getWhatsAppUrl(est)" 
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                  class="text-emerald-600 hover:text-emerald-700 dark:text-emerald-400 transition-colors inline-flex items-center"
+                  title="Hubungi via WhatsApp"
+                >
+                  <MessageCircle class="w-3.5 h-3.5" />
+                </a>
+              </div>
+            </td>
+
+            <!-- Kategori & Proyek -->
+            <td class="px-4 py-3.5 max-w-xs">
+              <div class="flex items-center gap-1.5 mb-1">
+                <span 
+                  class="px-2 py-0.5 rounded text-[10px] font-semibold border"
+                  :class="typeBadges[est.calculation_type]?.class || 'bg-slate-50 text-slate-600 border-slate-200'"
+                >
+                  {{ typeBadges[est.calculation_type]?.label || est.calculation_type }}
+                </span>
+                <span v-if="est.inputs?.roofType" class="text-[10px] text-slate-500 font-medium">
+                  ({{ est.inputs.roofType }})
+                </span>
+              </div>
+              <div class="text-[11px] text-slate-700 dark:text-slate-300 truncate font-medium">
+                {{ est.title || 'Penawaran Estimasi Kencana' }}
+              </div>
+            </td>
+
+            <!-- Nilai Estimasi / Order SP -->
+            <td class="px-4 py-3.5 whitespace-nowrap">
+              <div v-if="est.contact_status === 'order' && est.order_amount" class="text-emerald-700 dark:text-emerald-400 font-bold font-mono">
+                {{ formatCost(est) }}
+                <div v-if="est.sp_number" class="text-[10px] text-emerald-600 font-sans font-normal">
+                  SP: {{ est.sp_number }}
+                </div>
+              </div>
+              <div v-else class="text-slate-900 dark:text-slate-100 font-semibold font-mono">
+                {{ formatCost(est) }}
+              </div>
+            </td>
+
+            <!-- Status Kontak -->
+            <td class="px-4 py-3.5 whitespace-nowrap">
+              <span 
+                class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-semibold border shadow-2xs"
+                :class="getStatusBadge(est.contact_status).class"
+              >
+                <component :is="getStatusBadge(est.contact_status).icon" class="w-3 h-3" />
+                <span>{{ getStatusBadge(est.contact_status).label }}</span>
+              </span>
+            </td>
+
+            <!-- Tanggal Masuk -->
+            <td class="px-4 py-3.5 text-slate-400 text-[11px] whitespace-nowrap">
               {{ formatDate(est.created_at) }}
             </td>
-            <td class="px-5 py-3.5 text-right">
-              <router-link 
-                to="/estimations" 
-                class="text-xs text-cyan-600 hover:underline font-semibold inline-flex items-center gap-1"
-              >
-                <span>Buka</span>
-                <ArrowRight class="w-3 h-3" />
-              </router-link>
+
+            <!-- Aksi -->
+            <td class="px-5 py-3.5 text-right whitespace-nowrap">
+              <div class="inline-flex items-center space-x-1.5">
+                <a
+                  v-if="getWhatsAppUrl(est)"
+                  :href="getWhatsAppUrl(est)"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="p-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-600 transition-colors"
+                  title="Follow-up via WhatsApp"
+                >
+                  <MessageCircle class="w-3.5 h-3.5" />
+                </a>
+                <router-link 
+                  to="/estimations" 
+                  class="px-2.5 py-1 rounded-lg bg-cyan-50 dark:bg-cyan-950/40 hover:bg-cyan-100 dark:hover:bg-cyan-900/60 text-cyan-700 dark:text-cyan-300 text-xs font-semibold inline-flex items-center gap-1 transition-colors"
+                >
+                  <span>Buka</span>
+                  <ArrowRight class="w-3 h-3" />
+                </router-link>
+              </div>
+            </td>
+          </tr>
+          <tr v-if="!recentEstimations || recentEstimations.length === 0">
+            <td colspan="7" class="py-12 text-center text-slate-400 text-xs">
+              <Calculator class="w-8 h-8 mx-auto mb-2 text-slate-300" />
+              <div>Belum ada data penawaran estimasi yang tersimpan.</div>
             </td>
           </tr>
         </tbody>
       </table>
       <div class="p-3 bg-slate-50/60 dark:bg-slate-800/50 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs px-5">
-        <span class="text-slate-500">Estimasi kalkulator atap baja ringan dari website publik</span>
+        <span class="text-slate-500">Menampilkan data estimasi &amp; leads kalkulator Kencana terbaru</span>
         <router-link to="/estimations" class="text-cyan-600 font-semibold hover:underline flex items-center gap-1">
-          <span>Kelola Semua Estimasi</span>
+          <span>Kelola Semua Estimasi &amp; Leads</span>
           <ArrowRight class="w-3.5 h-3.5" />
         </router-link>
       </div>

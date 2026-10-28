@@ -26,7 +26,7 @@ const perusahaanSubmenu = [
 const getWhatsAppConsultationUrl = () => {
   const defaultMsg = `Halo KENCANA 👋\n\nSaya ingin berkonsultasi mengenai produk KENCANA yang saya temukan melalui website dan mendapatkan penawaran harga resmi.\n\nMohon informasi mengenai harga produk, ketersediaan stok, serta promo atau diskon untuk kebutuhan proyek saya.\n\nTerima kasih!`
 
-  if (typeof window === 'undefined') return `https://wa.me/6281131158000?text=${encodeURIComponent(defaultMsg)}`
+  if (typeof window === 'undefined') return `https://api.whatsapp.com/send/?phone=6281131158000&text=${encodeURIComponent(defaultMsg)}`
   try {
     const raw = localStorage.getItem('mican_chat_history_v1')
     if (raw) {
@@ -57,13 +57,13 @@ const getWhatsAppConsultationUrl = () => {
           }
         })
         msg += `\nMohon informasi mengenai harga produk, ketersediaan stok, serta promo atau diskon untuk kebutuhan proyek saya.\n\nTerima kasih!`
-        return `https://wa.me/6281131158000?text=${encodeURIComponent(msg)}`
+        return `https://api.whatsapp.com/send/?phone=6281131158000&text=${encodeURIComponent(msg)}`
       }
     }
   } catch (e) {
     console.warn('Gagal membaca riwayat chat:', e)
   }
-  return `https://wa.me/6281131158000?text=${encodeURIComponent(defaultMsg)}`
+  return `https://api.whatsapp.com/send/?phone=6281131158000&text=${encodeURIComponent(defaultMsg)}`
 }
 
 const handleWaClick = (e: MouseEvent) => {

@@ -817,7 +817,7 @@ const buildWhatsAppHistoryMessage = (): string => {
 // Helper mendapatkan tautan WhatsApp dengan riwayat terenkode
 const getWhatsAppUrl = (): string => {
   const text = buildWhatsAppHistoryMessage()
-  return `https://wa.me/${KENCANA_WA_NUMBER}?text=${encodeURIComponent(text)}`
+  return `https://api.whatsapp.com/send/?phone=${KENCANA_WA_NUMBER}&text=${encodeURIComponent(text)}`
 }
 
 // Redirect ke WhatsApp Kencana dengan pesan yang memuat riwayat percakapan

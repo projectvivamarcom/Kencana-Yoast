@@ -45,6 +45,24 @@ class DashboardController extends Controller
         $totalUsers = User::count();
         $totalMedia = Media::count();
 
+        // Telemarketing & Estimation Specific Metrics
+        $pendingEstimations = EstimationHistory::where(function ($q) {
+            $q->where('contact_status', 'pending')->orWhereNull('contact_status');
+        })->count();
+        $inboundCsEstimations = EstimationHistory::where('contact_status', 'inbound_cs')->count();
+        $followUpEstimations = EstimationHistory::where('contact_status', 'follow_up')->count();
+        $escalatedEstimations = EstimationHistory::where('contact_status', 'escalated')->count();
+        $completedEstimations = EstimationHistory::where('contact_status', 'completed')->count();
+        $orderEstimations = EstimationHistory::where('contact_status', 'order')->count();
+        $recentEstimationsCount = EstimationHistory::where('created_at', '>=', now()->subDays(30))->count();
+        $todayEstimationsCount = EstimationHistory::whereDate('created_at', now()->toDateString())->count();
+
+        // Breakdown by Calculation Type
+        $rangkaAtapCount = EstimationHistory::where('calculation_type', 'rangkaAtap')->count();
+        $kebutuhanAtapCount = EstimationHistory::where('calculation_type', 'kebutuhanAtap')->count();
+        $paraParaCount = EstimationHistory::where('calculation_type', 'paraPara')->count();
+        $furingCount = EstimationHistory::where('calculation_type', 'furing')->count();
+
         // SEO Real Statistics
         $seoAvg = (int) round(Article::whereNotNull('seo_score')->avg('seo_score') ?: 85);
         $seoGood = Article::where('seo_score', '>=', 76)->count();
@@ -74,6 +92,20 @@ class DashboardController extends Controller
                 'applications_interview' => $interviewApplications,
                 'branches' => $totalBranches,
                 'estimations' => $totalEstimations,
+                'estimations_pending' => $pendingEstimations,
+                'estimations_inbound_cs' => $inboundCsEstimations,
+                'estimations_follow_up' => $followUpEstimations,
+                'estimations_escalated' => $escalatedEstimations,
+                'estimations_completed' => $completedEstimations,
+                'estimations_order' => $orderEstimations,
+                'estimations_recent' => $recentEstimationsCount,
+                'estimations_today' => $todayEstimationsCount,
+                'estimations_types' => [
+                    'rangkaAtap' => $rangkaAtapCount,
+                    'kebutuhanAtap' => $kebutuhanAtapCount,
+                    'paraPara' => $paraParaCount,
+                    'furing' => $furingCount,
+                ],
                 'users' => $totalUsers,
                 'media' => $totalMedia,
                 'seo_avg' => $seoAvg,
@@ -85,7 +117,10 @@ class DashboardController extends Controller
             'recent_products' => Product::with('category:id,name')->latest()->take(6)->get(['id', 'name', 'slug', 'product_category_id', 'fields', 'status', 'created_at']),
             'recent_jobs' => JobPosting::latest()->take(5)->get(['id', 'title', 'slug', 'department', 'location', 'status', 'applicants_count', 'created_at']),
             'recent_applications' => CareerApplication::latest()->take(6)->get(['id', 'full_name', 'job_title', 'status', 'email', 'phone', 'created_at']),
-            'recent_estimations' => EstimationHistory::latest()->take(5)->get(),
+            'recent_estimations' => EstimationHistory::with([
+                'user:id,name,username,email,phone,avatar',
+                'contactedByUser:id,name,username'
+            ])->latest()->take(8)->get(),
         ];
 
         return response()->json($data);

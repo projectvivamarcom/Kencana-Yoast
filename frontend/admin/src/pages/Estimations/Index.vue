@@ -583,7 +583,7 @@ const getAdminWhatsAppLink = (item: EstimationLead) => {
 
   const text = `${greeting}\n\nNo. Tiket: ${ticket}\n\nTerima kasih telah menggunakan Kalkulator KENCANA dan mengajukan permintaan penawaran material ${materialCategory}.\n\nSaya [.....] dari KENCANA, siap membantu menindaklanjuti kebutuhan Anda, mulai dari informasi harga dan ketersediaan material hingga konsultasi teknis jika diperlukan.\n\nAgar penawaran lebih sesuai, mohon informasikan lokasi proyek jika belum tercantum pada data estimasi. Jika memiliki gambar kerja atau membutuhkan analisis melalui layanan MaxiCAD, Anda juga dapat mengirimkannya melalui chat ini.\n\nTerima kasih telah mempercayakan kebutuhan baja ringan Anda kepada KENCANA. Saya siap membantu Anda dalam proses selanjutnya. 🙏`
 
-  return `https://wa.me/${phoneFormatted}?text=${encodeURIComponent(text)}`
+  return `https://api.whatsapp.com/send/?phone=${phoneFormatted}&text=${encodeURIComponent(text)}`
 }
 
 // Action button to contact via WhatsApp safely

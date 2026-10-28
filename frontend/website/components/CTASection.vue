@@ -5,7 +5,7 @@ import { MessageCircle, Mail, Send, CheckCircle2, PhoneCall } from 'lucide-vue-n
 const email = ref('')
 const isSubscribed = ref(false)
 
-const waConsultationUrl = `https://wa.me/6281131158000?text=${encodeURIComponent('Halo KENCANA 👋\n\nSaya ingin berkonsultasi mengenai produk KENCANA yang saya temukan melalui website dan mendapatkan penawaran harga resmi.\n\nMohon informasi mengenai harga produk, ketersediaan stok, serta promo atau diskon untuk kebutuhan proyek saya.\n\nTerima kasih!')}`
+const waConsultationUrl = `https://api.whatsapp.com/send/?phone=6281131158000&text=${encodeURIComponent('Halo KENCANA 👋\n\nSaya ingin berkonsultasi mengenai produk KENCANA yang saya temukan melalui website dan mendapatkan penawaran harga resmi.\n\nMohon informasi mengenai harga produk, ketersediaan stok, serta promo atau diskon untuk kebutuhan proyek saya.\n\nTerima kasih!')}`
 
 const handleSubscribe = () => {
   if (email.value && email.value.includes('@')) {
