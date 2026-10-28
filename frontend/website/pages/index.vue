@@ -8,8 +8,20 @@ import ShowcaseSection from '~/components/ShowcaseSection.vue'
 import ArticleSection from '~/components/ArticleSection.vue'
 import FaqSection from '~/components/FaqSection.vue'
 import { useI18n } from '~/composables/useI18n'
+import { useSeoSettings } from '~/composables/useSeoSettings'
 
 const { locale } = useI18n()
+const { seoSettings } = useSeoSettings()
+
+// Absolute URL for Organization logo complying with Google Schema.org guidelines
+const companyLogoUrl = computed(() => {
+  const custom = seoSettings.value?.schema_org_logo
+  if (custom && !custom.includes('/wp-content/uploads/2022/07/logo-kencana.png')) {
+    if (custom.startsWith('http://') || custom.startsWith('https://')) return custom
+    return `https://kencanaindonesia.co.id${custom.startsWith('/') ? '' : '/'}${custom}`
+  }
+  return 'https://kencanaindonesia.co.id/assets/img/Logo-Kencana-Ahlinya-Baja-Ringan.webp'
+})
 
 // Nuxt SEO Configuration
 useHead({
@@ -30,6 +42,7 @@ useHead({
   ],
   link: [
     { rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' },
+    { rel: 'shortcut icon', href: '/favicon.ico' },
     { rel: 'icon', type: 'image/png', sizes: '48x48', href: '/favicon-48x48.png' },
     { rel: 'icon', type: 'image/png', sizes: '96x96', href: '/favicon-96x96.png' },
     { rel: 'icon', type: 'image/png', sizes: '192x192', href: '/favicon-192x192.png' },
@@ -39,28 +52,28 @@ useHead({
   script: [
     {
       type: 'application/ld+json',
-      innerHTML: JSON.stringify({
+      innerHTML: computed(() => JSON.stringify({
         '@context': 'https://schema.org',
         '@graph': [
           {
             '@type': 'Organization',
-            '@id': '/#organization',
-            'name': 'PT Kencana Maju Bersama',
-            'url': '/',
+            '@id': 'https://kencanaindonesia.co.id/#organization',
+            'name': seoSettings.value?.schema_org_name || 'PT Kencana Maju Bersama',
+            'url': 'https://kencanaindonesia.co.id',
             'logo': {
               '@type': 'ImageObject',
-              'url': '/assets/img/Logo-Kencana-Ahlinya-Baja-Ringan.webp'
+              'url': companyLogoUrl.value
             },
             'contactPoint': {
               '@type': 'ContactPoint',
-              'telephone': '+62-31-9921-0000',
+              'telephone': seoSettings.value?.schema_org_phone || '+62-31-9921-0000',
               'contactType': 'customer service',
               'areaServed': 'ID',
               'availableLanguage': ['Indonesian', 'English']
             },
             'address': {
               '@type': 'PostalAddress',
-              'streetAddress': 'JL. Bubutan 127-135',
+              'streetAddress': seoSettings.value?.schema_org_address || 'JL. Bubutan 127-135',
               'addressLocality': 'Surabaya',
               'addressRegion': 'Jawa Timur',
               'postalCode': '60174',
@@ -69,13 +82,13 @@ useHead({
           },
           {
             '@type': 'WebSite',
-            '@id': '/#website',
-            'url': '/',
-            'name': 'Kencana Ahlinya Baja Ringan',
-            'description': 'Ahlinya Baja Ringan Tidak Tipu-Tipu'
+            '@id': 'https://kencanaindonesia.co.id/#website',
+            'url': 'https://kencanaindonesia.co.id',
+            'name': seoSettings.value?.site_name || 'Kencana Ahlinya Baja Ringan',
+            'description': seoSettings.value?.site_tagline || 'Ahlinya Baja Ringan Tidak Tipu-Tipu'
           }
         ]
-      })
+      }))
     }
   ]
 })

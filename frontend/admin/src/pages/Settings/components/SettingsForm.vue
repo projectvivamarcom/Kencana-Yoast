@@ -15,9 +15,13 @@ import {
   AlertCircle,
   ExternalLink,
   HelpCircle,
-  Radio
+  Radio,
+  UploadCloud,
+  Trash2,
+  Link as LinkIcon
 } from 'lucide-vue-next'
 import { useTheme } from '@/composables/useTheme'
+import { laravelClient } from '@/services/http/laravelClient'
 
 const { theme, setTheme } = useTheme()
 
@@ -114,6 +118,86 @@ const testFastApi = async () => {
     pingStatus.value = 'offline'
     pingMessage.value = 'Tidak dapat terhubung ke FastAPI (Service belum aktif di port ini).'
   }
+}
+
+// Logo File Upload State
+const logoFileInputRef = ref<HTMLInputElement | null>(null)
+const isUploadingLogo = ref(false)
+const logoUploadError = ref<string | null>(null)
+const isDraggingLogo = ref(false)
+const showManualLogoUrl = ref(false)
+
+const triggerLogoFileInput = () => {
+  logoFileInputRef.value?.click()
+}
+
+const handleLogoUpload = async (file: File) => {
+  const validTypes = ['image/png', 'image/jpeg', 'image/webp', 'image/svg+xml']
+  if (!validTypes.includes(file.type)) {
+    logoUploadError.value = 'Format file tidak didukung. Harap pilih gambar PNG, WEBP, JPG, atau SVG.'
+    return
+  }
+
+  if (file.size > 10 * 1024 * 1024) {
+    logoUploadError.value = 'Ukuran file melebihi batas 10MB.'
+    return
+  }
+
+  isUploadingLogo.value = true
+  logoUploadError.value = null
+
+  try {
+    const formData = new FormData()
+    formData.append('file', file)
+
+    const res = await laravelClient.post('/media', formData, {
+      headers: {
+        'Content-Type': 'multipart/form-data'
+      }
+    })
+
+    const items = res.data?.data
+    const uploaded = Array.isArray(items) ? items[0] : items
+    if (uploaded && uploaded.url) {
+      let finalUrl = uploaded.url
+      // Standardize to absolute URL for Google Knowledge Graph and Schema.org compliance
+      if (!finalUrl.startsWith('http://') && !finalUrl.startsWith('https://')) {
+        const domain = (typeof window !== 'undefined' && !window.location.hostname.includes('localhost') && !window.location.hostname.includes('127.0.0.1'))
+          ? window.location.origin
+          : 'https://kencanaindonesia.co.id'
+        finalUrl = `${domain.replace(/\/$/, '')}${finalUrl.startsWith('/') ? '' : '/'}${finalUrl}`
+      }
+      emit('update:schemaOrgLogo', finalUrl)
+    } else {
+      logoUploadError.value = 'Server tidak mengembalikan URL file yang valid.'
+    }
+  } catch (err: any) {
+    console.error('Logo upload error:', err)
+    logoUploadError.value = err?.response?.data?.message || 'Gagal mengunggah file logo ke server.'
+  } finally {
+    isUploadingLogo.value = false
+    if (logoFileInputRef.value) {
+      logoFileInputRef.value.value = ''
+    }
+  }
+}
+
+const onLogoFileChange = (e: Event) => {
+  const target = e.target as HTMLInputElement
+  if (target.files && target.files.length > 0) {
+    handleLogoUpload(target.files[0])
+  }
+}
+
+const onLogoDrop = (e: DragEvent) => {
+  isDraggingLogo.value = false
+  if (e.dataTransfer?.files && e.dataTransfer.files.length > 0) {
+    handleLogoUpload(e.dataTransfer.files[0])
+  }
+}
+
+const clearLogo = () => {
+  emit('update:schemaOrgLogo', '')
 }
 </script>
 
@@ -513,16 +597,163 @@ const testFastApi = async () => {
             </div>
           </div>
 
-          <!-- Schema Logo -->
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 items-center">
-            <label class="font-semibold text-slate-800 dark:text-slate-100">URL Logo Perusahaan</label>
-            <div class="sm:col-span-2">
+          <!-- Schema Logo (File Upload & URL Management) -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 items-start pt-2">
+            <div>
+              <label class="font-semibold text-slate-800 dark:text-slate-100">Logo Perusahaan</label>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
+                Unggah file gambar logo untuk profil Schema.org, Google Knowledge Graph, dan identitas resmi.
+              </p>
+            </div>
+            <div class="sm:col-span-2 space-y-3">
+              <!-- Hidden Native File Input -->
               <input
-                type="text"
-                :value="schemaOrgLogo"
-                @input="emit('update:schemaOrgLogo', ($event.target as HTMLInputElement).value)"
-                class="w-full px-3.5 py-2 text-xs rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#E30613]/20 focus:border-[#E30613]"
+                ref="logoFileInputRef"
+                type="file"
+                class="hidden"
+                accept="image/png,image/jpeg,image/webp,image/svg+xml"
+                @change="onLogoFileChange"
               />
+
+              <!-- Preview & Upload Container when Logo is Available -->
+              <div
+                v-if="schemaOrgLogo"
+                class="flex flex-col sm:flex-row items-start sm:items-center gap-4 p-3.5 bg-slate-50 dark:bg-slate-800/60 rounded-xl border border-slate-200/80 dark:border-slate-700/80"
+              >
+                <!-- Thumbnail preview -->
+                <div class="w-24 h-16 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 flex items-center justify-center p-2 shrink-0 shadow-2xs overflow-hidden">
+                  <img
+                    :src="schemaOrgLogo"
+                    alt="Logo Preview"
+                    class="max-w-full max-h-full object-contain"
+                    @error="($event.target as HTMLElement).classList.add('hidden')"
+                  />
+                </div>
+
+                <!-- Info & Actions -->
+                <div class="flex-1 min-w-0 space-y-1.5 w-full">
+                  <div class="flex items-center gap-2 flex-wrap">
+                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-medium bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 border border-emerald-200/60 dark:border-emerald-800/60">
+                      <CheckCircle2 class="w-3 h-3" /> Logo Terpasang
+                    </span>
+                    <a
+                      :href="schemaOrgLogo"
+                      target="_blank"
+                      rel="noopener"
+                      class="text-[11px] text-[#E30613] hover:underline inline-flex items-center gap-1 font-medium truncate max-w-[200px] sm:max-w-[260px]"
+                      :title="schemaOrgLogo"
+                    >
+                      <span>Lihat File</span>
+                      <ExternalLink class="w-3 h-3 shrink-0" />
+                    </a>
+                  </div>
+
+                  <!-- Action Buttons -->
+                  <div class="flex items-center gap-2 pt-1 flex-wrap">
+                    <button
+                      type="button"
+                      :disabled="isUploadingLogo"
+                      @click="triggerLogoFileInput"
+                      class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 shadow-2xs transition-colors cursor-pointer disabled:opacity-50"
+                    >
+                      <Loader2 v-if="isUploadingLogo" class="w-3.5 h-3.5 animate-spin text-[#E30613]" />
+                      <UploadCloud v-else class="w-3.5 h-3.5 text-slate-500" />
+                      <span>{{ isUploadingLogo ? 'Mengunggah...' : 'Ganti File Logo' }}</span>
+                    </button>
+
+                    <button
+                      type="button"
+                      @click="clearLogo"
+                      class="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-medium rounded-lg text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40 border border-transparent hover:border-rose-200 dark:hover:border-rose-800/50 transition-colors cursor-pointer"
+                      title="Hapus logo saat ini"
+                    >
+                      <Trash2 class="w-3.5 h-3.5" />
+                      <span>Hapus</span>
+                    </button>
+
+                    <button
+                      type="button"
+                      @click="showManualLogoUrl = !showManualLogoUrl"
+                      class="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 transition-colors ml-auto cursor-pointer"
+                    >
+                      <LinkIcon class="w-3 h-3" />
+                      <span>{{ showManualLogoUrl ? 'Sembunyikan URL' : 'Edit URL Manual' }}</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Upload Dropzone (Shown when no logo exists) -->
+              <div
+                v-else
+                @dragover.prevent="isDraggingLogo = true"
+                @dragleave.prevent="isDraggingLogo = false"
+                @drop.prevent="onLogoDrop"
+                @click="triggerLogoFileInput"
+                class="border-2 border-dashed rounded-xl p-5 sm:p-6 text-center cursor-pointer transition-all select-none"
+                :class="isDraggingLogo
+                  ? 'border-[#E30613] bg-red-50/50 dark:bg-red-950/20'
+                  : 'border-slate-200 dark:border-slate-700 hover:border-[#E30613] hover:bg-slate-50/60 dark:hover:bg-slate-800/40'"
+              >
+                <div class="w-11 h-11 rounded-full bg-red-50 dark:bg-red-950/40 text-[#E30613] mx-auto flex items-center justify-center mb-2.5 shadow-2xs">
+                  <Loader2 v-if="isUploadingLogo" class="w-5 h-5 animate-spin" />
+                  <UploadCloud v-else class="w-5 h-5" />
+                </div>
+                <div class="text-xs font-bold text-slate-800 dark:text-slate-200 mb-0.5">
+                  {{ isUploadingLogo ? 'Sedang Mengunggah Logo...' : 'Unggah File Logo Perusahaan' }}
+                </div>
+                <p class="text-[11px] text-slate-500 dark:text-slate-400 mb-3 max-w-sm mx-auto">
+                  Tarik dan lepas file logo ke sini, atau klik tombol di bawah untuk memilih file dari komputer.
+                </p>
+                <div class="flex items-center justify-center gap-2">
+                  <button
+                    type="button"
+                    :disabled="isUploadingLogo"
+                    @click.stop="triggerLogoFileInput"
+                    class="px-3.5 py-1.5 text-xs font-semibold rounded-lg bg-[#E30613] text-white hover:bg-[#b8000c] shadow-xs transition-colors cursor-pointer disabled:opacity-50 inline-flex items-center gap-1.5"
+                  >
+                    <UploadCloud class="w-3.5 h-3.5" />
+                    <span>Pilih Berkas Logo</span>
+                  </button>
+                  <button
+                    type="button"
+                    @click.stop="showManualLogoUrl = !showManualLogoUrl"
+                    class="px-3 py-1.5 text-xs font-medium rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700 transition-colors cursor-pointer"
+                  >
+                    Input URL
+                  </button>
+                </div>
+              </div>
+
+              <!-- Error Alert -->
+              <div
+                v-if="logoUploadError"
+                class="p-2.5 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800/60 text-xs text-rose-700 dark:text-rose-300 flex items-center gap-2"
+              >
+                <AlertCircle class="w-4 h-4 shrink-0 text-rose-500" />
+                <span>{{ logoUploadError }}</span>
+              </div>
+
+              <!-- Manual URL Input (Collapsible / Toggleable) -->
+              <div v-show="showManualLogoUrl" class="space-y-1.5 pt-1">
+                <div class="flex items-center justify-between">
+                  <label class="text-[11px] font-semibold text-slate-600 dark:text-slate-400">Direct URL Logo:</label>
+                  <span class="text-[10px] text-slate-400">Format URL absolut disarankan Google</span>
+                </div>
+                <input
+                  type="text"
+                  :value="schemaOrgLogo"
+                  @input="emit('update:schemaOrgLogo', ($event.target as HTMLInputElement).value)"
+                  placeholder="https://kencanaindonesia.co.id/uploads/..."
+                  class="w-full px-3.5 py-2 text-xs font-mono rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#E30613]/20 focus:border-[#E30613]"
+                />
+              </div>
+
+              <!-- Format & SEO Hint -->
+              <p class="text-[11px] text-slate-400 dark:text-slate-500 flex items-center gap-1.5">
+                <HelpCircle class="w-3.5 h-3.5 shrink-0 text-slate-400" />
+                <span>Format: PNG, WEBP, JPG, SVG. Rekomendasi Google: gambar tajam min. 112×112 px dengan latar belakang transparan atau putih bersih.</span>
+              </p>
             </div>
           </div>
 
