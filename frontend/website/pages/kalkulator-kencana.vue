@@ -1117,9 +1117,8 @@ Terima kasih.`
                       v-if="currentAtapMeta"
                       class="mt-3 relative overflow-hidden rounded-2xl border border-slate-200/90 bg-gradient-to-b from-slate-50/90 via-white to-slate-50/60 shadow-xs hover:shadow-md transition-all duration-300 group"
                     >
-                      <!-- Subtle Background Grid & Ambient Lighting -->
+                      <!-- Subtle Background Grid -->
                       <div class="absolute inset-0 opacity-[0.035] pointer-events-none bg-[radial-gradient(#0f172a_1px,transparent_1px)] [background-size:14px_14px]"></div>
-                      <div class="absolute -top-10 -right-10 w-32 h-32 bg-red-500/10 rounded-full blur-2xl pointer-events-none"></div>
 
                       <!-- Header Showcase -->
                       <div class="relative px-3.5 pt-3 pb-2 flex items-center justify-between border-b border-slate-100/90">
@@ -1147,8 +1146,8 @@ Terima kasih.`
 
                       <!-- Showcase Stage / Product Image -->
                       <div class="relative py-4 px-6 flex items-center justify-center min-h-[140px] sm:min-h-[155px] overflow-hidden">
-                        <!-- Glow Stage Backdrop -->
-                        <div class="absolute inset-x-12 top-1/2 -translate-y-1/2 h-20 bg-slate-200/40 rounded-full blur-xl group-hover:bg-red-500/10 transition-colors duration-500 pointer-events-none"></div>
+                        <!-- Neutral Stage Backdrop -->
+                        <div class="absolute inset-x-12 top-1/2 -translate-y-1/2 h-20 bg-slate-200/30 rounded-full blur-xl pointer-events-none"></div>
 
                         <img
                           :key="currentAtapMeta.image"
@@ -1160,16 +1159,11 @@ Terima kasih.`
                       </div>
 
                       <!-- Bottom Spec Bar & CTA -->
-                      <div class="relative px-3.5 py-2 bg-slate-50/80 backdrop-blur-xs border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
-                        <div class="flex items-center gap-1.5 text-[11px] text-slate-600">
-                          <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0"></span>
-                          <span class="font-medium line-clamp-1">{{ currentAtapMeta.keunggulan[locale === 'en' ? 'en' : 'id'] }}</span>
-                        </div>
-
+                      <div class="relative px-3.5 py-1.5 bg-slate-50/80 backdrop-blur-xs border-t border-slate-100 flex items-center justify-end">
                         <NuxtLink
                           :to="currentAtapMeta.link"
                           target="_blank"
-                          class="inline-flex items-center gap-1 text-[11px] font-semibold text-red-600 hover:text-red-700 bg-red-50/70 hover:bg-red-100/80 px-2 py-0.5 rounded-md transition-colors ml-auto group/link"
+                          class="inline-flex items-center gap-1 text-[11px] font-semibold text-red-600 hover:text-red-700 bg-red-50/70 hover:bg-red-100/80 px-2 py-0.5 rounded-md transition-colors group/link"
                         >
                           <span>{{ locale === 'en' ? 'Product Specs' : 'Detail Spesifikasi' }}</span>
                           <ArrowUpRight :size="12" class="group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5 transition-transform" />
