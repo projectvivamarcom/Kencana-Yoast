@@ -98,6 +98,25 @@ const certificationsList = computed(() => {
   return (props.profile?.competencies || []).filter((c: any) => c.type === 'certification')
 })
 
+const hasChronicIllness = computed(() => {
+  const h = props.profile?.health_screening
+  if (!h) return false
+  if (h.has_chronic_illness !== undefined && h.has_chronic_illness !== null) {
+    return Boolean(h.has_chronic_illness)
+  }
+  if (h.treatment_notes && h.treatment_notes.trim() !== '') {
+    return true
+  }
+  const legacyKeys = [
+    'blood_pressure', 'stroke', 'lung_disease', 'liver_gallbladder',
+    'kidney_disease', 'bone_disorder', 'skin_disease', 'hemorrhoid_prostate',
+    'mental_disorder', 'substance_abuse', 'blood_disorder', 'vertigo_headache',
+    'heart_disease', 'diabetes', 'digestive_disorder', 'epilepsy_nerve',
+    'tumor_growth', 'severe_injury', 'reproductive_disorder',
+  ]
+  return legacyKeys.some(k => Boolean(h[k]))
+})
+
 // ─── HELPERS ────────────────────────────────────────────────
 function formatDateIndo(dateStr?: string | null): string {
   if (!dateStr) return '-'
@@ -788,9 +807,13 @@ onUnmounted(() => {
                 </div>
 
                 <div class="text-[10px] space-y-1 text-slate-600">
-                  <div class="flex items-center gap-1.5 text-emerald-700 font-semibold bg-emerald-50/70 p-1.5 rounded border border-emerald-100">
-                    <CheckCircle2 class="w-3.5 h-3.5 shrink-0" />
-                    <span>Deklarasi Bebas Penyakit Kronis</span>
+                  <div 
+                    class="flex items-center gap-1.5 font-semibold p-1.5 rounded border"
+                    :class="hasChronicIllness ? 'text-red-700 bg-red-50/70 border-red-200' : 'text-emerald-700 bg-emerald-50/70 border-emerald-100'"
+                  >
+                    <AlertCircle v-if="hasChronicIllness" class="w-3.5 h-3.5 shrink-0" />
+                    <CheckCircle2 v-else class="w-3.5 h-3.5 shrink-0" />
+                    <span>{{ hasChronicIllness ? 'Ada Riwayat Penyakit Kronis / Obat' : 'Deklarasi Bebas Penyakit Kronis' }}</span>
                   </div>
                   <div class="flex items-center justify-between text-slate-700 px-1">
                     <span>Penglihatan / Kacamata:</span>
@@ -798,10 +821,13 @@ onUnmounted(() => {
                   </div>
                   <div class="flex items-center justify-between text-slate-700 px-1">
                     <span>Buta Warna:</span>
-                    <span class="font-medium">{{ profile.health_screening.color_blind ? 'Ya' : 'Tidak' }}</span>
+                    <span class="font-medium" :class="profile.health_screening.color_blind ? 'text-red-600 font-bold' : ''">{{ profile.health_screening.color_blind ? 'Ya (Buta Warna)' : 'Tidak' }}</span>
                   </div>
-                  <p v-if="profile.health_screening.treatment_notes" class="text-[9.5px] italic text-slate-500 pt-0.5 px-1 break-words">
-                    Catatan Medis: {{ profile.health_screening.treatment_notes }}
+                  <p v-if="profile.health_screening.treatment_notes" class="text-[9.5px] italic text-red-700 pt-0.5 px-1 break-words">
+                    Rincian Penyakit / Obat: {{ profile.health_screening.treatment_notes }}
+                  </p>
+                  <p v-if="profile.health_screening.additional_notes" class="text-[9.5px] text-slate-500 pt-0.5 px-1 break-words">
+                    Catatan Tambahan: {{ profile.health_screening.additional_notes }}
                   </p>
                 </div>
               </section>

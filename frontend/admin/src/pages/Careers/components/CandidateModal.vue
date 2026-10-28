@@ -372,30 +372,24 @@ const otherFamilyMembers = computed(() => {
   return (profile.value?.families || []).filter((f: any) => !f.works_at_kmb && !f.is_emergency_contact)
 })
 
-// 19 Chronic diseases / medical conditions checklist
-const healthConditionsList = computed(() => {
-  const h = profile.value?.health_screening || {}
-  return [
-    { key: 'blood_pressure', label: 'Tekanan Darah (Hipertensi / Hipotensi)', hasHistory: !!h.blood_pressure },
-    { key: 'stroke', label: 'Pembuluh Darah Otak (Stroke)', hasHistory: !!h.stroke },
-    { key: 'lung_disease', label: 'Paru-paru, TBC, Asma, Bronkitis', hasHistory: !!h.lung_disease },
-    { key: 'liver_gallbladder', label: 'Hepatitis / Infeksi Kantung Empedu', hasHistory: !!h.liver_gallbladder },
-    { key: 'kidney_disease', label: 'Penyakit Ginjal / Saluran Kemih', hasHistory: !!h.kidney_disease },
-    { key: 'bone_disorder', label: 'Penyakit Tulang Punggung, Otot, Sendi', hasHistory: !!h.bone_disorder },
-    { key: 'skin_disease', label: 'Gangguan Kulit Menahun', hasHistory: !!h.skin_disease },
-    { key: 'hemorrhoid_prostate', label: 'Wasir, Hernia, Prostat', hasHistory: !!h.hemorrhoid_prostate },
-    { key: 'mental_disorder', label: 'Gangguan Mental / Psikis', hasHistory: !!h.mental_disorder },
-    { key: 'substance_abuse', label: 'Ketergantungan Obat / Zat Adiktif', hasHistory: !!h.substance_abuse },
-    { key: 'blood_disorder', label: 'Kelainan Darah (Anemia Kronis)', hasHistory: !!h.blood_disorder },
-    { key: 'vertigo_headache', label: 'Sakit Kepala Menahun / Vertigo Akut', hasHistory: !!h.vertigo_headache },
-    { key: 'heart_disease', label: 'Penyakit Jantung / Nyeri Dada Kronis', hasHistory: !!h.heart_disease },
-    { key: 'diabetes', label: 'Kencing Manis (Diabetes Mellitus)', hasHistory: !!h.diabetes },
-    { key: 'digestive_disorder', label: 'Gangguan Pencernaan / Gerd / Maag', hasHistory: !!h.digestive_disorder },
-    { key: 'epilepsy_nerve', label: 'Gangguan Saraf / Kejang / Epilepsi', hasHistory: !!h.epilepsy_nerve },
-    { key: 'tumor_growth', label: 'Tumor / Pertumbuhan Abnormal', hasHistory: !!h.tumor_growth },
-    { key: 'severe_injury', label: 'Cedera Fisik Berat', hasHistory: !!h.severe_injury },
-    { key: 'reproductive_disorder', label: 'Gangguan Sistem Reproduksi', hasHistory: !!h.reproductive_disorder },
+// Evaluasi status riwayat penyakit kronis / perawatan rutin
+const hasChronicIllness = computed(() => {
+  const h = profile.value?.health_screening
+  if (!h) return false
+  if (h.has_chronic_illness !== undefined && h.has_chronic_illness !== null) {
+    return Boolean(h.has_chronic_illness)
+  }
+  if (h.treatment_notes && h.treatment_notes.trim() !== '') {
+    return true
+  }
+  const legacyKeys = [
+    'blood_pressure', 'stroke', 'lung_disease', 'liver_gallbladder',
+    'kidney_disease', 'bone_disorder', 'skin_disease', 'hemorrhoid_prostate',
+    'mental_disorder', 'substance_abuse', 'blood_disorder', 'vertigo_headache',
+    'heart_disease', 'diabetes', 'digestive_disorder', 'epilepsy_nerve',
+    'tumor_growth', 'severe_injury', 'reproductive_disorder',
   ]
+  return legacyKeys.some(k => Boolean(h[k]))
 })
 
 defineExpose({
@@ -1315,89 +1309,144 @@ defineExpose({
           <!-- TAB 6: SKRINING KESEHATAN (FORMULIR INPUT 06) -->
           <div v-else-if="activeProfileTab === 'health'" class="space-y-4">
             
-            <!-- Sensorik & Fisik -->
-            <div class="p-4 sm:p-5 bg-gray-50/80 rounded-xl border border-gray-200 space-y-3">
-              <h4 class="font-bold text-gray-900 text-xs flex items-center gap-1.5 uppercase tracking-wider border-b border-gray-200 pb-2.5">
-                <HeartPulse class="w-3.5 h-3.5 text-red-600" />
-                <span>Kondisi Fisik, Penglihatan, &amp; Pendengaran</span>
-              </h4>
-
-              <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
-                <div class="p-2.5 bg-white rounded-lg border border-gray-200">
-                  <span class="text-gray-500 block text-[11px] font-medium">Mata Kiri</span>
-                  <span class="font-bold text-gray-900 capitalize">{{ profile?.health_screening?.vision_left || 'Normal' }}</span>
-                </div>
-                <div class="p-2.5 bg-white rounded-lg border border-gray-200">
-                  <span class="text-gray-500 block text-[11px] font-medium">Mata Kanan</span>
-                  <span class="font-bold text-gray-900 capitalize">{{ profile?.health_screening?.vision_right || 'Normal' }}</span>
-                </div>
-                <div class="p-2.5 bg-white rounded-lg border border-gray-200">
-                  <span class="text-gray-500 block text-[11px] font-medium">Gunakan Kacamata</span>
-                  <span class="font-bold text-gray-900">{{ profile?.health_screening?.uses_glasses ? 'Ya' : 'Tidak' }}</span>
-                </div>
-                <div class="p-2.5 bg-white rounded-lg border border-gray-200">
-                  <span class="text-gray-500 block text-[11px] font-medium">Buta Warna</span>
-                  <span class="font-bold" :class="profile?.health_screening?.color_blind ? 'text-red-600' : 'text-emerald-700'">
-                    {{ profile?.health_screening?.color_blind ? 'Ya (Buta Warna)' : 'Tidak (Normal)' }}
-                  </span>
-                </div>
-                <div class="p-2.5 bg-white rounded-lg border border-gray-200">
-                  <span class="text-gray-500 block text-[11px] font-medium">Pendengaran Kiri</span>
-                  <span class="font-bold text-gray-900 capitalize">{{ profile?.health_screening?.hearing_left || 'Normal' }}</span>
-                </div>
-                <div class="p-2.5 bg-white rounded-lg border border-gray-200">
-                  <span class="text-gray-500 block text-[11px] font-medium">Pendengaran Kanan</span>
-                  <span class="font-bold text-gray-900 capitalize">{{ profile?.health_screening?.hearing_right || 'Normal' }}</span>
-                </div>
-                <div class="p-2.5 bg-white rounded-lg border border-gray-200 col-span-2">
-                  <span class="text-gray-500 block text-[11px] font-medium">Disabilitas Fisik</span>
-                  <span class="font-bold text-gray-900">
-                    {{ profile?.health_screening?.physical_disability ? `Ya (${profile?.health_screening?.disability_detail || 'Ada disabilitas'})` : 'Tidak Ada' }}
-                  </span>
-                </div>
-              </div>
-
-              <!-- Surgery & Allergy Details -->
-              <div v-if="profile?.health_screening?.surgery_history || profile?.health_screening?.allergy" class="pt-2 border-t border-gray-200 space-y-1.5 text-xs">
-                <div v-if="profile?.health_screening?.surgery_history" class="p-2.5 bg-amber-50 border border-amber-200 rounded-lg text-amber-900">
-                  <strong>Riwayat Operasi:</strong> {{ profile?.health_screening?.surgery_detail || 'Pernah menjalani tindakan operasi' }}
-                </div>
-                <div v-if="profile?.health_screening?.allergy" class="p-2.5 bg-amber-50 border border-amber-200 rounded-lg text-amber-900">
-                  <strong>Riwayat Alergi:</strong> {{ profile?.health_screening?.allergy_detail || 'Ada riwayat alergi' }}
-                </div>
-              </div>
-
-              <div v-if="profile?.health_screening?.treatment_notes" class="p-2.5 bg-blue-50 border border-blue-200 rounded-lg text-blue-900 text-xs">
-                <strong>Catatan Pengobatan yang Dijalani:</strong> {{ profile?.health_screening?.treatment_notes }}
-              </div>
-              <div v-if="profile?.health_screening?.additional_notes" class="p-2.5 bg-gray-50 border border-gray-200 rounded-lg text-gray-700 text-xs">
-                <strong>Kondisi Medis Lainnya:</strong> {{ profile?.health_screening?.additional_notes }}
-              </div>
+            <div v-if="!profile?.health_screening" class="p-8 text-center bg-gray-50 rounded-xl border border-dashed border-gray-300">
+              <HeartPulse class="w-10 h-10 text-gray-300 mx-auto mb-2" />
+              <p class="text-sm font-semibold text-gray-600">Data screening kesehatan belum diisi oleh kandidat.</p>
             </div>
 
-            <!-- 19 Chronic Diseases Checklist -->
-            <div class="p-4 sm:p-5 bg-gray-50/80 rounded-xl border border-gray-200 space-y-3">
-              <h4 class="font-bold text-gray-900 text-xs uppercase tracking-wider">
-                Deklarasi 19 Riwayat Penyakit &amp; Kondisi Medis:
-              </h4>
-
-              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
-                <div 
-                  v-for="(item, idx) in healthConditionsList" 
-                  :key="idx"
-                  class="p-2.5 rounded-lg border flex items-center justify-between gap-2"
-                  :class="item.hasHistory ? 'bg-red-50 border-red-200 text-red-900 font-bold' : 'bg-white border-gray-200 text-gray-700'"
-                >
-                  <span class="text-[11px] leading-snug">{{ item.label }}</span>
+            <template v-else>
+              <!-- Kartu Kontainer Screening Kesehatan -->
+              <div class="p-4 sm:p-5 bg-white rounded-xl border border-gray-200 shadow-2xs space-y-4">
+                <div class="flex items-center justify-between pb-3 border-b border-gray-100">
+                  <div class="flex items-center gap-2">
+                    <div class="w-8 h-8 rounded-lg bg-red-50 text-red-600 flex items-center justify-center font-bold">
+                      <HeartPulse class="w-4 h-4" />
+                    </div>
+                    <div>
+                      <h4 class="font-bold text-gray-900 text-sm leading-tight">Screening Riwayat Kesehatan Pelamar</h4>
+                      <p class="text-xs text-gray-500">Hasil deklarasi kondisi medis, penglihatan, dan fisik sesuai formulir kandidat</p>
+                    </div>
+                  </div>
                   <span 
-                    class="text-[10px] font-bold px-2 py-0.5 rounded shrink-0"
-                    :class="item.hasHistory ? 'bg-red-600 text-white' : 'bg-emerald-50 text-emerald-700 border border-emerald-200'"
+                    class="px-2.5 py-1 text-xs font-bold rounded-full inline-flex items-center gap-1.5"
+                    :class="hasChronicIllness ? 'bg-amber-50 text-amber-700 border border-amber-200' : 'bg-emerald-50 text-emerald-700 border border-emerald-200'"
                   >
-                    {{ item.hasHistory ? 'Ada Riwayat' : 'Bebas' }}
+                    <AlertCircle v-if="hasChronicIllness" class="w-3.5 h-3.5" />
+                    <CheckCircle2 v-else class="w-3.5 h-3.5" />
+                    <span>{{ hasChronicIllness ? 'Perlu Perhatian Medis' : 'Kondisi Prima / Bebas Kronis' }}</span>
                   </span>
                 </div>
+
+                <!-- 3 Kartu Pertanyaan Utama Screening -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+                  
+                  <!-- 1. Riwayat Penyakit Kronis / Rutin Berobat -->
+                  <div 
+                    class="p-4 rounded-xl border transition-all"
+                    :class="hasChronicIllness ? 'bg-red-50/60 border-red-200' : 'bg-gray-50/80 border-gray-200'"
+                  >
+                    <div class="flex items-center justify-between gap-2 mb-2">
+                      <span class="text-xs font-bold text-gray-700">Penyakit Kronis / Rutin Obat</span>
+                      <span 
+                        class="text-[11px] font-black px-2 py-0.5 rounded uppercase"
+                        :class="hasChronicIllness ? 'bg-red-600 text-white' : 'bg-emerald-100 text-emerald-800'"
+                      >
+                        {{ hasChronicIllness ? 'Ada Riwayat (Ya)' : 'Tidak Ada' }}
+                      </span>
+                    </div>
+                    <p class="text-[11px] text-gray-500 mb-2.5">Riwayat penyakit berat atau perawatan rutin berkelanjutan.</p>
+                    
+                    <div v-if="profile?.health_screening?.treatment_notes" class="p-2.5 bg-white/90 rounded-lg border border-red-200/80 text-xs text-red-900 font-medium">
+                      <span class="text-[10px] uppercase font-bold text-red-700 block mb-0.5">Rincian Obat / Penyakit:</span>
+                      {{ profile.health_screening.treatment_notes }}
+                    </div>
+                    <div v-else-if="hasChronicIllness" class="p-2.5 bg-white/90 rounded-lg border border-red-200/80 text-xs text-red-800 italic">
+                      Pelamar menyatakan memiliki riwayat medis/pengobatan.
+                    </div>
+                    <div v-else class="text-[11px] font-medium text-emerald-700 flex items-center gap-1">
+                      <Check class="w-3.5 h-3.5" /> Bebas penyakit kronis &amp; pengobatan rutin
+                    </div>
+                  </div>
+
+                  <!-- 2. Alat Bantu Penglihatan (Kacamata / Softlens) -->
+                  <div class="p-4 bg-gray-50/80 rounded-xl border border-gray-200">
+                    <div class="flex items-center justify-between gap-2 mb-2">
+                      <span class="text-xs font-bold text-gray-700">Kacamata / Softlens</span>
+                      <span 
+                        class="text-[11px] font-black px-2 py-0.5 rounded uppercase"
+                        :class="profile?.health_screening?.uses_glasses ? 'bg-indigo-100 text-indigo-800 border border-indigo-200' : 'bg-gray-200 text-gray-700'"
+                      >
+                        {{ profile?.health_screening?.uses_glasses ? 'Gunakan (Ya)' : 'Tidak' }}
+                      </span>
+                    </div>
+                    <p class="text-[11px] text-gray-500 mb-2.5">Alat bantu penglihatan untuk aktivitas kerja harian.</p>
+                    <div class="text-[11px] font-medium" :class="profile?.health_screening?.uses_glasses ? 'text-indigo-700' : 'text-gray-600'">
+                      <span v-if="profile?.health_screening?.uses_glasses">Menggunakan kacamata atau lensa kontak</span>
+                      <span v-else class="flex items-center gap-1 text-emerald-700"><Check class="w-3.5 h-3.5" /> Penglihatan normal tanpa kacamata</span>
+                    </div>
+                  </div>
+
+                  <!-- 3. Riwayat Buta Warna -->
+                  <div 
+                    class="p-4 rounded-xl border"
+                    :class="profile?.health_screening?.color_blind ? 'bg-red-50/60 border-red-200' : 'bg-gray-50/80 border-gray-200'"
+                  >
+                    <div class="flex items-center justify-between gap-2 mb-2">
+                      <span class="text-xs font-bold text-gray-700">Riwayat Buta Warna</span>
+                      <span 
+                        class="text-[11px] font-black px-2 py-0.5 rounded uppercase"
+                        :class="profile?.health_screening?.color_blind ? 'bg-red-600 text-white' : 'bg-emerald-100 text-emerald-800'"
+                      >
+                        {{ profile?.health_screening?.color_blind ? 'Buta Warna (Ya)' : 'Normal (Tidak)' }}
+                      </span>
+                    </div>
+                    <p class="text-[11px] text-gray-500 mb-2.5">Kondisi persepsi warna parsial maupun total.</p>
+                    <div class="text-[11px] font-medium" :class="profile?.health_screening?.color_blind ? 'text-red-700 font-bold' : 'text-emerald-700 flex items-center gap-1'">
+                      <span v-if="profile?.health_screening?.color_blind">Ada riwayat buta warna (parsial/total)</span>
+                      <span v-else class="flex items-center gap-1"><Check class="w-3.5 h-3.5" /> Penglihatan warna normal (Bebas buta warna)</span>
+                    </div>
+                  </div>
+
+                </div>
+
+                <!-- 4. Catatan Medis Tambahan (Opsional) -->
+                <div class="p-4 rounded-xl border border-gray-200 bg-gray-50/60 space-y-2">
+                  <div class="flex items-center justify-between">
+                    <span class="text-xs font-bold text-gray-800 flex items-center gap-1.5">
+                      <FileText class="w-3.5 h-3.5 text-gray-500" />
+                      Catatan Medis Tambahan Pelamar (Opsional)
+                    </span>
+                    <span v-if="profile?.health_screening?.additional_notes" class="text-[10px] font-semibold text-gray-600 bg-white px-2 py-0.5 rounded border border-gray-200">
+                      Tersedia Catatan
+                    </span>
+                  </div>
+
+                  <div v-if="profile?.health_screening?.additional_notes" class="p-3 bg-white rounded-lg border border-gray-200 text-xs text-gray-800 leading-relaxed">
+                    {{ profile.health_screening.additional_notes }}
+                  </div>
+                  <div v-else class="p-3 bg-white/70 rounded-lg border border-dashed border-gray-200 text-xs text-gray-400 italic">
+                    Tidak ada catatan medis tambahan (riwayat operasi, alergi khusus, dll.) yang dicantumkan oleh kandidat.
+                  </div>
+
+                  <!-- Legacy Fallback Info (bila ada riwayat lama) -->
+                  <div 
+                    v-if="profile?.health_screening?.surgery_detail || profile?.health_screening?.allergy_detail || profile?.health_screening?.disability_detail" 
+                    class="pt-2 border-t border-gray-200 grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs"
+                  >
+                    <div v-if="profile?.health_screening?.surgery_detail" class="p-2 bg-amber-50 rounded border border-amber-200 text-amber-900 text-[11px]">
+                      <strong>Riwayat Operasi:</strong> {{ profile.health_screening.surgery_detail }}
+                    </div>
+                    <div v-if="profile?.health_screening?.allergy_detail" class="p-2 bg-amber-50 rounded border border-amber-200 text-amber-900 text-[11px]">
+                      <strong>Riwayat Alergi:</strong> {{ profile.health_screening.allergy_detail }}
+                    </div>
+                    <div v-if="profile?.health_screening?.disability_detail" class="p-2 bg-blue-50 rounded border border-blue-200 text-blue-900 text-[11px]">
+                      <strong>Disabilitas:</strong> {{ profile.health_screening.disability_detail }}
+                    </div>
+                  </div>
+                </div>
+
               </div>
-            </div>
+            </template>
 
           </div>
 

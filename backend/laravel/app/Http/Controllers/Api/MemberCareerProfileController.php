@@ -15,6 +15,7 @@ use App\Models\CareerProfile;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Validator;
 
@@ -523,6 +524,7 @@ class MemberCareerProfileController extends Controller
     {
         $profile   = $this->ensureProfile($request->user());
         $validated = $request->only([
+            'has_chronic_illness',
             'blood_pressure', 'stroke', 'lung_disease', 'liver_gallbladder',
             'kidney_disease', 'bone_disorder', 'skin_disease', 'hemorrhoid_prostate',
             'mental_disorder', 'substance_abuse', 'blood_disorder', 'vertigo_headache',
@@ -533,6 +535,10 @@ class MemberCareerProfileController extends Controller
             'surgery_history', 'surgery_detail', 'allergy', 'allergy_detail',
             'additional_notes', 'treatment_notes',
         ]);
+
+        if (array_key_exists('has_chronic_illness', $validated) && !Schema::hasColumn('career_health_screenings', 'has_chronic_illness')) {
+            unset($validated['has_chronic_illness']);
+        }
 
         CareerHealthScreening::updateOrCreate(
             ['career_profile_id' => $profile->id],

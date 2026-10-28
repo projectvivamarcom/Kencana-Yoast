@@ -718,6 +718,7 @@ const chronicConditionKeys = [
 ] as const
 
 const healthForm = ref<Partial<CareerHealthScreening>>({
+  has_chronic_illness: false,
   blood_pressure: false, stroke: false, lung_disease: false, liver_gallbladder: false,
   kidney_disease: false, bone_disorder: false, skin_disease: false, hemorrhoid_prostate: false,
   mental_disorder: false, substance_abuse: false, blood_disorder: false, vertigo_headache: false,
@@ -734,6 +735,7 @@ const hasChronicCondition = ref(false)
 
 const toggleHasChronic = (val: boolean) => {
   hasChronicCondition.value = val
+  healthForm.value.has_chronic_illness = val
   if (!val) {
     chronicConditionKeys.forEach(k => {
       (healthForm.value as any)[k] = false
@@ -754,17 +756,25 @@ const initHealthForm = () => {
   const h = profile.value?.health_screening
   if (h) {
     healthForm.value = { ...h }
-    hasChronicCondition.value = chronicConditionKeys.some(k => !!(h as any)[k]) || !!h.treatment_notes
+    hasChronicCondition.value = Boolean(
+      h.has_chronic_illness ||
+      chronicConditionKeys.some(k => !!(h as any)[k]) ||
+      h.treatment_notes
+    )
+    healthForm.value.has_chronic_illness = hasChronicCondition.value
   } else {
     hasChronicCondition.value = false
+    healthForm.value.has_chronic_illness = false
   }
 }
 
 const onSaveHealth = async (advanceToNext = true) => {
+  healthForm.value.has_chronic_illness = hasChronicCondition.value
   if (!hasChronicCondition.value) {
     chronicConditionKeys.forEach(k => {
       (healthForm.value as any)[k] = false
     })
+    healthForm.value.treatment_notes = ''
   }
   const result = await saveHealthScreening(healthForm.value)
   if (result.success) {

@@ -127,6 +127,7 @@ export interface CareerFamily {
 export interface CareerHealthScreening {
   id?: number
   career_profile_id?: number
+  has_chronic_illness?: boolean
   // 19 Health Conditions
   blood_pressure: boolean
   stroke?: boolean

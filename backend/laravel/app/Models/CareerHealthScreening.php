@@ -11,6 +11,7 @@ class CareerHealthScreening extends Model
 
     protected $fillable = [
         'career_profile_id',
+        'has_chronic_illness',
         // Group A & Extended Conditions (19 conditions)
         'blood_pressure',
         'stroke',
@@ -50,6 +51,7 @@ class CareerHealthScreening extends Model
     ];
 
     protected $casts = [
+        'has_chronic_illness'   => 'boolean',
         'blood_pressure'        => 'boolean',
         'stroke'                => 'boolean',
         'lung_disease'          => 'boolean',
@@ -75,6 +77,37 @@ class CareerHealthScreening extends Model
         'surgery_history'       => 'boolean',
         'allergy'               => 'boolean',
     ];
+
+    protected $appends = [
+        'has_chronic_illness',
+    ];
+
+    public function getHasChronicIllnessAttribute(): bool
+    {
+        if (isset($this->attributes['has_chronic_illness']) && $this->attributes['has_chronic_illness'] !== null) {
+            return (bool) $this->attributes['has_chronic_illness'];
+        }
+
+        if (!empty(trim($this->treatment_notes ?? ''))) {
+            return true;
+        }
+
+        $legacyKeys = [
+            'blood_pressure', 'stroke', 'lung_disease', 'liver_gallbladder',
+            'kidney_disease', 'bone_disorder', 'skin_disease', 'hemorrhoid_prostate',
+            'mental_disorder', 'substance_abuse', 'blood_disorder', 'vertigo_headache',
+            'heart_disease', 'diabetes', 'digestive_disorder', 'epilepsy_nerve',
+            'tumor_growth', 'severe_injury', 'reproductive_disorder',
+        ];
+
+        foreach ($legacyKeys as $k) {
+            if (!empty($this->attributes[$k])) {
+                return true;
+            }
+        }
+
+        return false;
+    }
 
     public function careerProfile(): BelongsTo
     {
