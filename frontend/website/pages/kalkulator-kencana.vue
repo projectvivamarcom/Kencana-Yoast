@@ -1183,41 +1183,67 @@ Terima kasih.`
                     <button
                       type="button"
                       @click="atapInputs.modelAtap = 'Pelana'"
-                      class="group text-left rounded-xl border-2 p-3 flex flex-col justify-between h-[110px] transition-all cursor-pointer"
+                      class="group text-left rounded-xl border-2 p-3 flex items-center gap-3 transition-all cursor-pointer min-h-[105px]"
                       :class="atapInputs.modelAtap === 'Pelana'
                         ? 'border-red-600 bg-red-50/20 ring-2 ring-red-500/10'
                         : 'border-slate-200 hover:border-slate-300 bg-white'"
                     >
-                      <div class="flex items-center justify-between">
-                        <span class="text-xs font-bold text-slate-800">{{ locale === 'en' ? 'Gable Roof (2 Slopes)' : 'Atap Pelana (2 Sisi)' }}</span>
-                        <div class="w-4 h-4 rounded-full flex items-center justify-center"
-                          :class="atapInputs.modelAtap === 'Pelana' ? 'bg-red-600 text-white' : 'border border-slate-300'">
-                          <Check v-if="atapInputs.modelAtap === 'Pelana'" :size="10" />
-                        </div>
+                      <div class="w-16 h-16 sm:w-18 sm:h-18 shrink-0 rounded-xl bg-slate-50/80 border border-slate-100 flex items-center justify-center p-1.5 group-hover:scale-105 transition-transform">
+                        <img
+                          src="/images/kalkulator/model-atap-pelana.png"
+                          :alt="locale === 'en' ? 'Gable Roof Model' : 'Model Atap Pelana'"
+                          class="w-full h-full object-contain filter drop-shadow-xs"
+                        />
                       </div>
-                      <p class="text-[11px] text-slate-500 leading-snug">
-                        {{ locale === 'en' ? 'Consists of two symmetrical sloping planes.' : 'Terdiri dari 2 bidang miring kembar kiri dan kanan.' }}
-                      </p>
+                      <div class="flex-1 min-w-0 flex flex-col justify-between self-stretch py-0.5">
+                        <div class="flex items-center justify-between gap-1">
+                          <span class="text-xs font-bold text-slate-800 leading-tight">
+                            {{ locale === 'en' ? 'Gable Roof (2 Slopes)' : 'Atap Pelana (2 Sisi)' }}
+                          </span>
+                          <div
+                            class="w-4 h-4 rounded-full flex items-center justify-center shrink-0 ml-1"
+                            :class="atapInputs.modelAtap === 'Pelana' ? 'bg-red-600 text-white' : 'border border-slate-300'"
+                          >
+                            <Check v-if="atapInputs.modelAtap === 'Pelana'" :size="10" />
+                          </div>
+                        </div>
+                        <p class="text-[11px] text-slate-500 leading-snug mt-1 line-clamp-2">
+                          {{ locale === 'en' ? 'Consists of two symmetrical sloping planes.' : 'Terdiri dari 2 bidang miring kembar kiri dan kanan.' }}
+                        </p>
+                      </div>
                     </button>
 
                     <button
                       type="button"
                       @click="atapInputs.modelAtap = 'Skillion'"
-                      class="group text-left rounded-xl border-2 p-3 flex flex-col justify-between h-[110px] transition-all cursor-pointer"
+                      class="group text-left rounded-xl border-2 p-3 flex items-center gap-3 transition-all cursor-pointer min-h-[105px]"
                       :class="atapInputs.modelAtap === 'Skillion'
                         ? 'border-red-600 bg-red-50/20 ring-2 ring-red-500/10'
                         : 'border-slate-200 hover:border-slate-300 bg-white'"
                     >
-                      <div class="flex items-center justify-between">
-                        <span class="text-xs font-bold text-slate-800">{{ locale === 'en' ? 'Skillion / Shed Roof (1 Slope)' : 'Atap Miring / Skillion (1 Sisi)' }}</span>
-                        <div class="w-4 h-4 rounded-full flex items-center justify-center"
-                          :class="atapInputs.modelAtap === 'Skillion' ? 'bg-red-600 text-white' : 'border border-slate-300'">
-                          <Check v-if="atapInputs.modelAtap === 'Skillion'" :size="10" />
-                        </div>
+                      <div class="w-16 h-16 sm:w-18 sm:h-18 shrink-0 rounded-xl bg-slate-50/80 border border-slate-100 flex items-center justify-center p-1.5 group-hover:scale-105 transition-transform">
+                        <img
+                          src="/images/kalkulator/model-atap-skillion.png"
+                          :alt="locale === 'en' ? 'Skillion Roof Model' : 'Model Atap Skillion'"
+                          class="w-full h-full object-contain filter drop-shadow-xs"
+                        />
                       </div>
-                      <p class="text-[11px] text-slate-500 leading-snug">
-                        {{ locale === 'en' ? 'Single sloping plane or canopy porch.' : 'Atap satu bidang miring tunggal / kanopi teras.' }}
-                      </p>
+                      <div class="flex-1 min-w-0 flex flex-col justify-between self-stretch py-0.5">
+                        <div class="flex items-center justify-between gap-1">
+                          <span class="text-xs font-bold text-slate-800 leading-tight">
+                            {{ locale === 'en' ? 'Skillion / Shed Roof (1 Slope)' : 'Atap Miring / Skillion (1 Sisi)' }}
+                          </span>
+                          <div
+                            class="w-4 h-4 rounded-full flex items-center justify-center shrink-0 ml-1"
+                            :class="atapInputs.modelAtap === 'Skillion' ? 'bg-red-600 text-white' : 'border border-slate-300'"
+                          >
+                            <Check v-if="atapInputs.modelAtap === 'Skillion'" :size="10" />
+                          </div>
+                        </div>
+                        <p class="text-[11px] text-slate-500 leading-snug mt-1 line-clamp-2">
+                          {{ locale === 'en' ? 'Single sloping plane or canopy porch.' : 'Atap satu bidang miring tunggal / kanopi teras.' }}
+                        </p>
+                      </div>
                     </button>
                   </div>
                 </div>
