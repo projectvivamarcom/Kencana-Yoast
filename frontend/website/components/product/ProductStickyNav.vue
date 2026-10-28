@@ -114,7 +114,9 @@ onUnmounted(() => {
 
 <style>
 /* Samakan jarak atas (ke banner) dan jarak bawah (ke kartu) di seluruh halaman produk */
+nav[aria-label="Navigasi Sub Produk"] + div,
 nav[aria-label="Navigasi Sub Produk"] + main,
+.product-sticky-nav + div,
 .product-sticky-nav + main {
   padding-top: 0 !important;
 }

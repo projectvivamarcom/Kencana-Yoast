@@ -182,36 +182,39 @@ useHead({
       @open-technical-drawing="openTechnicalDrawing"
     />
 
-    <!-- 4. Sticky Section Navigation Bar -->
-    <ProductStickyNav
-      v-if="navSections.length > 0"
-      :sections="navSections"
-      v-model:active-section="activeNavSection"
-    />
+    <!-- 4. Sticky Section Navigation Bar & Unified Specifications Container -->
+    <div class="relative">
+      <ProductStickyNav
+        v-if="navSections.length > 0"
+        :sections="navSections"
+        v-model:active-section="activeNavSection"
+      />
+
+      <div v-if="hasSpecs || hasFeatures" class="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8 pb-6">
+        <!-- Unified Specifications & Features Card Box matching live site (radial-gradient) -->
+        <div
+          class="w-full rounded-2xl sm:rounded-3xl border border-slate-200/80 p-5 sm:p-7 lg:p-9 shadow-xs transition-all"
+          style="background: radial-gradient(ellipse at center, #FFFFFF 40%, #F0F0F0 100%);"
+        >
+          <!-- Spesifikasi, 4 Metrik & Color Swatches -->
+          <ProductSpecifications
+            v-if="hasSpecs"
+            :metrics="keyMetrics"
+            :spec-details="specDetails"
+            :swatches="swatches"
+          />
+
+          <!-- Fitur & Keunggulan dengan Autentik Icons -->
+          <ProductFeatures
+            v-if="hasFeatures"
+            :features="features"
+          />
+        </div>
+      </div>
+    </div>
 
     <!-- 5. Main Product Content Container -->
     <main class="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-10 sm:space-y-12">
-      <!-- Unified Specifications & Features Card Box matching live site (radial-gradient) -->
-      <div
-        v-if="hasSpecs || hasFeatures"
-        class="w-full rounded-2xl sm:rounded-3xl border border-slate-200/80 p-5 sm:p-7 lg:p-9 shadow-xs transition-all"
-        style="background: radial-gradient(ellipse at center, #FFFFFF 40%, #F0F0F0 100%);"
-      >
-        <!-- Spesifikasi, 4 Metrik & Color Swatches -->
-        <ProductSpecifications
-          v-if="hasSpecs"
-          :metrics="keyMetrics"
-          :spec-details="specDetails"
-          :swatches="swatches"
-        />
-
-        <!-- Fitur & Keunggulan dengan Autentik Icons -->
-        <ProductFeatures
-          v-if="hasFeatures"
-          :features="features"
-        />
-      </div>
-
       <!-- Aksesoris & Penunjang -->
       <ProductAccessories
         v-if="hasAccessories"
