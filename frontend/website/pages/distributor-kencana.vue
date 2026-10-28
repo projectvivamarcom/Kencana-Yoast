@@ -35,6 +35,13 @@ const {
   fetchLiveBranches
 } = useBranches()
 
+const route = useRoute()
+
+watch(() => route.query, (q) => {
+  if (q?.q) searchQuery.value = String(q.q)
+  if (q?.id) selectedBranchId.value = Number(q.id)
+}, { immediate: true })
+
 onMounted(() => {
   fetchLiveBranches()
 })
