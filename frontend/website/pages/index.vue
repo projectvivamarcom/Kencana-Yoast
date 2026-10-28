@@ -41,13 +41,13 @@ useHead({
     { name: 'author', content: 'PT Kencana Maju Bersama' }
   ],
   link: [
-    { rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' },
-    { rel: 'shortcut icon', href: '/favicon.ico' },
-    { rel: 'icon', type: 'image/png', sizes: '48x48', href: '/favicon-48x48.png' },
-    { rel: 'icon', type: 'image/png', sizes: '96x96', href: '/favicon-96x96.png' },
-    { rel: 'icon', type: 'image/png', sizes: '192x192', href: '/favicon-192x192.png' },
-    { rel: 'apple-touch-icon', sizes: '180x180', href: '/apple-touch-icon.png' },
-    { rel: 'manifest', href: '/site.webmanifest' }
+    { rel: 'icon', type: 'image/x-icon', href: '/favicon.ico?v=20261029' },
+    { rel: 'shortcut icon', href: '/favicon.ico?v=20261029' },
+    { rel: 'icon', type: 'image/png', sizes: '48x48', href: '/favicon-48x48.png?v=20261029' },
+    { rel: 'icon', type: 'image/png', sizes: '96x96', href: '/favicon-96x96.png?v=20261029' },
+    { rel: 'icon', type: 'image/png', sizes: '192x192', href: '/favicon-192x192.png?v=20261029' },
+    { rel: 'apple-touch-icon', sizes: '180x180', href: '/apple-touch-icon.png?v=20261029' },
+    { rel: 'manifest', href: '/site.webmanifest?v=20261029' }
   ],
   script: [
     {
