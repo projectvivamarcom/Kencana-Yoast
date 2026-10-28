@@ -130,7 +130,7 @@ export const DEFAULT_FURING_INPUTS: FuringInputs = {
   jarakFuring: 600,
   tebalFuring: 0.35,
   jarakHanger: 1200,
-  beratPlafon: 10
+  beratPlafon: 8
 };
 
 // ATAP TYPES
