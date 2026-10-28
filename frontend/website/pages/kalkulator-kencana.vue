@@ -21,7 +21,9 @@ import {
   FileText,
   History,
   BookmarkCheck,
-  Phone
+  Phone,
+  Eye,
+  ArrowUpRight
 } from 'lucide-vue-next'
 import { useMemberAuth } from '~/composables/useMemberAuth'
 import { useI18n } from '~/composables/useI18n'
@@ -150,29 +152,131 @@ watch(() => atapInputs.value.jenisAtap, () => {
   atapImageError.value = false
 })
 
-// === PREVIEW GAMBAR PROFIL ATAP ===
-const ATAP_PROFILE_IMAGES: Record<string, string> = {
-  'ECOTRIM':      '/assets/roofing-walling/atap/Detail-Produk-Ecotrim-1060.png',
-  'ECONINE':      '/assets/roofing-walling/atap/Detail-Produk-Econine.png',
-  'ECOSPAN':      '/assets/roofing-walling/atap/Detail-Produk-Ecospan.png',
-  'KR3760':       '/assets/roofing-walling/atap/Detail-Produk-KR3-760.png',
-  'KR3 800':      '/assets/roofing-walling/atap/Detail-Produk-KR3-760.png',
-  'KR5':          '/assets/roofing-walling/atap/Detail-Produk-KR5-750.png',
-  'KR9':          '/assets/roofing-walling/atap/Detail-Produk-KR9-680.png',
-  'KR10':         '/assets/roofing-walling/atap/Detail-Produk-KR10-760.png',
-  'KR12':         '/assets/roofing-walling/atap/Detail-Produk-KR12-930.png',
-  'GELBUL':       '/assets/roofing-walling/atap/Detail-Produk-Gelombang-Bulat.png',
-  'TRIMLOCK':     '/assets/roofing-walling/atap/Detail-Produk-Trimlock.png',
-  'ECOSNAP':      '/assets/roofing-walling/atap/Detail-Produk-Ecosnap.png',
-  'ECOCLIP 690':  '/assets/roofing-walling/atap/Detail-Produk-Ecoclip-1.png',
-  'ECOCLIP 1000': '/assets/roofing-walling/atap/Detail-Produk-Ecoclip-1.png',
-  'UPVC':         '/assets/roofing-walling/atap/Detail-Produk-uPVC.png',
+// === PREVIEW GAMBAR PROFIL ATAP (MODERN SHOWCASE) ===
+interface AtapMetaItem {
+  image: string
+  lebarEfektif: string
+  kategori: { id: string; en: string }
+  keunggulan: { id: string; en: string }
+  link: string
 }
 
-const atapProfileImage = computed(() => {
+const ATAP_PROFILES_META: Record<string, AtapMetaItem> = {
+  'ECOTRIM': {
+    image: '/images/products/atap-kalkulator/ecotrim.png',
+    lebarEfektif: '1060 mm',
+    kategori: { id: 'Gelombang Lebar', en: 'Wide Profile' },
+    keunggulan: { id: 'Profil Lebar Ekonomis & Efisiensi Maksimal', en: 'Wide Economic Profile & Max Efficiency' },
+    link: '/detail-produk-roofingwailing-atap-ecotrim-1060'
+  },
+  'ECONINE': {
+    image: '/images/products/atap-kalkulator/econine.png',
+    lebarEfektif: '765 mm',
+    kategori: { id: '9 Gelombang', en: '9 Ribs Profile' },
+    keunggulan: { id: '9 Gelombang Kokoh Berdaya Tampung Baik', en: '9 Ribs Sturdy With Good Flow' },
+    link: '/detail-produk-roofingwailing-atap-econine'
+  },
+  'ECOSPAN': {
+    image: '/images/products/atap-kalkulator/ecospan.png',
+    lebarEfektif: '1000 mm',
+    kategori: { id: 'Minimalis Modern', en: 'Modern Minimalist' },
+    keunggulan: { id: 'Estetika Modern & Efisiensi Pemasangan', en: 'Modern Aesthetics & Easy Installation' },
+    link: '/detail-produk-roofingwailing-atap-ecospan-7501000'
+  },
+  'KR3760': {
+    image: '/images/products/atap-kalkulator/kr3.png',
+    lebarEfektif: '760 mm',
+    kategori: { id: '3 Gelombang Klasik', en: '3 Waves Classic' },
+    keunggulan: { id: '3 Gelombang Tangguh Standar Proyek', en: '3 Waves Sturdy Project Standard' },
+    link: '/detail-produk-roofingwailing-atap-kr3-760'
+  },
+  'KR3 800': {
+    image: '/images/products/atap-kalkulator/kr3.png',
+    lebarEfektif: '800 mm',
+    kategori: { id: '3 Gelombang Lebar', en: '3 Waves Wide' },
+    keunggulan: { id: '3 Gelombang Ekonomis Efisien', en: '3 Waves Economic Standard' },
+    link: '/detail-produk-roofingwailing-atap-kr3-760'
+  },
+  'KR5': {
+    image: '/images/products/atap-kalkulator/kr5.png',
+    lebarEfektif: '750 mm',
+    kategori: { id: '5 Gelombang Industri', en: '5 Waves Industrial' },
+    keunggulan: { id: 'Standar Industri Kekuatan & Daya Alir Tinggi', en: 'Industrial Standard High Load & Flow' },
+    link: '/detail-produk-roofingwailing-atap-kr5-750'
+  },
+  'KR9': {
+    image: '/images/products/atap-kalkulator/kr9.png',
+    lebarEfektif: '680 mm',
+    kategori: { id: '9 Gelombang Rapat', en: '9 Dense Waves' },
+    keunggulan: { id: 'Gelombang Rapat Berdaya Tahan Ekstra', en: 'Dense Ribs with Extra Durability' },
+    link: '/detail-produk-roofing-wailing-atap-kr9-680-kr10-760-kr12-930'
+  },
+  'KR10': {
+    image: '/images/products/atap-kalkulator/kr10.png',
+    lebarEfektif: '760 mm',
+    kategori: { id: '10 Gelombang', en: '10 Ribs Profile' },
+    keunggulan: { id: 'Daya Tampung Air Hujan Tinggi & Kuat', en: 'High Rainwater Discharge & Strength' },
+    link: '/detail-produk-roofing-wailing-atap-kr10-760'
+  },
+  'KR12': {
+    image: '/images/products/atap-kalkulator/kr12.png',
+    lebarEfektif: '930 mm',
+    kategori: { id: '12 Gelombang Ekstra', en: '12 Ribs Wide' },
+    keunggulan: { id: 'Cakupan Lebar & Tampungan Luas', en: 'Maximum Coverage & High Capacity' },
+    link: '/detail-produk-roofing-wailing-atap-kr12-930'
+  },
+  'GELBUL': {
+    image: '/images/products/atap-kalkulator/gelombang-bulat.png',
+    lebarEfektif: '750 mm',
+    kategori: { id: 'Gelombang Bulat', en: 'Round Wave' },
+    keunggulan: { id: 'Profil Gelombang Bulat Alami & Fleksibel', en: 'Natural Round Corrugated & Flexible' },
+    link: '/detail-produk-roofingwailing-atap-gelombang-bulat'
+  },
+  'TRIMLOCK': {
+    image: '/images/products/atap-kalkulator/trimlock.png',
+    lebarEfektif: '760 mm',
+    kategori: { id: 'Boltless Lock', en: 'Boltless System' },
+    keunggulan: { id: 'Sistem Kunci Klip Bebas Lubang Baut Luar', en: 'Concealed Fastening Leak-Free System' },
+    link: '/detail-produk-roofing-wailing-atap-trimlock'
+  },
+  'ECOSNAP': {
+    image: '/images/products/atap-kalkulator/ecosnap.png',
+    lebarEfektif: '445 mm',
+    kategori: { id: 'Standing Seam Snap', en: 'Standing Seam Snap' },
+    keunggulan: { id: 'Sistem Standing Seam Snap-Lock Anti Bocor', en: 'Standing Seam Snap-Lock Leak-Proof' },
+    link: '/detail-produk-roofing-wailing-atap-ecosnap'
+  },
+  'ECOCLIP 690': {
+    image: '/images/products/atap-kalkulator/ecoclip.png',
+    lebarEfektif: '690 mm',
+    kategori: { id: 'Boltless Clip-Lock', en: 'Boltless Clip-Lock' },
+    keunggulan: { id: 'Sistem Klip Pengunci Tersembunyi Bebas Bocor', en: 'Concealed Fixing Clip Leak-Free' },
+    link: '/detail-produk-roofingwailing-atap-ecolip'
+  },
+  'ECOCLIP 1000': {
+    image: '/images/products/atap-kalkulator/ecoclip.png',
+    lebarEfektif: '1000 mm',
+    kategori: { id: 'Clip-Lock Lebar', en: 'Wide Clip-Lock' },
+    keunggulan: { id: 'Klip Pengunci Lebar 1000mm Bebas Bocor', en: '1000mm Wide Clip-Lock Leak-Free' },
+    link: '/detail-produk-roofingwailing-atap-ecolip'
+  },
+  'UPVC': {
+    image: '/images/products/atap-kalkulator/upvc.png',
+    lebarEfektif: '750 mm',
+    kategori: { id: 'Premium uPVC', en: 'Premium uPVC' },
+    keunggulan: { id: 'Tahan Korosi Kimia & Meredam Panas Suara', en: 'Corrosion-Resistant, Thermal & Acoustic Insulation' },
+    link: '/detail-produk-roofingwailing-atap-upvc'
+  }
+}
+
+const currentAtapMeta = computed(() => {
   if (atapImageError.value) return null
   const key = atapInputs.value.jenisAtap
-  return key && ATAP_PROFILE_IMAGES[key] ? ATAP_PROFILE_IMAGES[key] : null
+  return key && ATAP_PROFILES_META[key] ? ATAP_PROFILES_META[key] : null
+})
+
+const atapProfileImage = computed(() => {
+  return currentAtapMeta.value?.image || null
 })
 
 // 3. PARA-PARA STATE
@@ -1007,29 +1111,69 @@ Terima kasih.`
                     </option>
                   </select>
 
-                  <!-- Preview Gambar Profil Atap -->
+                  <!-- Preview Gambar Profil Atap Modern Showcase -->
                   <Transition name="atap-preview-fade">
                     <div
-                      v-if="atapProfileImage"
-                      class="mt-2.5 rounded-xl overflow-hidden border border-slate-200 bg-slate-50"
+                      v-if="currentAtapMeta"
+                      class="mt-3 relative overflow-hidden rounded-2xl border border-slate-200/90 bg-gradient-to-b from-slate-50/90 via-white to-slate-50/60 shadow-xs hover:shadow-md transition-all duration-300 group"
                     >
-                      <img
-                        :key="atapProfileImage"
-                        :src="atapProfileImage"
-                        :alt="`Profil ${getAtapProfileLabel(atapInputs.jenisAtap)}`"
-                        class="w-full object-contain h-28 p-3"
-                        @error="atapImageError = true"
-                      />
-                      <div class="px-3 py-1.5 border-t border-slate-100 flex items-center justify-between">
-                        <span class="text-[10px] font-semibold text-slate-500 uppercase tracking-wide">{{ getAtapProfileLabel(atapInputs.jenisAtap) }}</span>
-                        <a
-                          href="https://kencanaindonesia.co.id/produk-roofing-wailling-atap"
+                      <!-- Subtle Background Grid & Ambient Lighting -->
+                      <div class="absolute inset-0 opacity-[0.035] pointer-events-none bg-[radial-gradient(#0f172a_1px,transparent_1px)] [background-size:14px_14px]"></div>
+                      <div class="absolute -top-10 -right-10 w-32 h-32 bg-red-500/10 rounded-full blur-2xl pointer-events-none"></div>
+
+                      <!-- Header Showcase -->
+                      <div class="relative px-3.5 pt-3 pb-2 flex items-center justify-between border-b border-slate-100/90">
+                        <div class="flex items-center gap-1.5">
+                          <span class="inline-flex items-center justify-center w-5 h-5 rounded-md bg-red-100/80 text-red-600">
+                            <Eye :size="12" />
+                          </span>
+                          <span class="text-[11px] font-bold text-slate-700 tracking-wide uppercase">
+                            {{ locale === 'en' ? 'Profile Visual Preview' : 'Visual Profil Fisik' }}
+                          </span>
+                        </div>
+
+                        <div class="flex items-center gap-1.5">
+                          <!-- Kategori Badge -->
+                          <span class="hidden sm:inline-flex px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 text-[10px] font-medium border border-slate-200/60">
+                            {{ currentAtapMeta.kategori[locale === 'en' ? 'en' : 'id'] }}
+                          </span>
+                          <!-- Effective Width Badge -->
+                          <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-red-50 text-red-700 text-[10px] font-bold border border-red-200/60 font-mono">
+                            <span class="text-red-400 font-sans font-normal text-[9px]">Eff:</span>
+                            {{ currentAtapMeta.lebarEfektif }}
+                          </span>
+                        </div>
+                      </div>
+
+                      <!-- Showcase Stage / Product Image -->
+                      <div class="relative py-4 px-6 flex items-center justify-center min-h-[140px] sm:min-h-[155px] overflow-hidden">
+                        <!-- Glow Stage Backdrop -->
+                        <div class="absolute inset-x-12 top-1/2 -translate-y-1/2 h-20 bg-slate-200/40 rounded-full blur-xl group-hover:bg-red-500/10 transition-colors duration-500 pointer-events-none"></div>
+
+                        <img
+                          :key="currentAtapMeta.image"
+                          :src="currentAtapMeta.image"
+                          :alt="`Profil Atap ${getAtapProfileLabel(atapInputs.jenisAtap)}`"
+                          class="relative max-h-28 sm:max-h-32 w-auto max-w-full object-contain filter drop-shadow-[0_10px_20px_rgba(15,23,42,0.12)] group-hover:drop-shadow-[0_14px_28px_rgba(15,23,42,0.18)] group-hover:scale-[1.04] transition-all duration-300 select-none"
+                          @error="atapImageError = true"
+                        />
+                      </div>
+
+                      <!-- Bottom Spec Bar & CTA -->
+                      <div class="relative px-3.5 py-2 bg-slate-50/80 backdrop-blur-xs border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex items-center gap-1.5 text-[11px] text-slate-600">
+                          <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0"></span>
+                          <span class="font-medium line-clamp-1">{{ currentAtapMeta.keunggulan[locale === 'en' ? 'en' : 'id'] }}</span>
+                        </div>
+
+                        <NuxtLink
+                          :to="currentAtapMeta.link"
                           target="_blank"
-                          rel="noopener noreferrer"
-                          class="text-[10px] text-red-500 hover:text-red-700 font-medium transition-colors"
+                          class="inline-flex items-center gap-1 text-[11px] font-semibold text-red-600 hover:text-red-700 bg-red-50/70 hover:bg-red-100/80 px-2 py-0.5 rounded-md transition-colors ml-auto group/link"
                         >
-                          {{ locale === 'en' ? 'View product →' : 'Lihat produk →' }}
-                        </a>
+                          <span>{{ locale === 'en' ? 'Product Specs' : 'Detail Spesifikasi' }}</span>
+                          <ArrowUpRight :size="12" class="group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5 transition-transform" />
+                        </NuxtLink>
                       </div>
                     </div>
                   </Transition>
@@ -2105,14 +2249,14 @@ Terima kasih.`
 
 /* Transition preview gambar profil atap */
 .atap-preview-fade-enter-active {
-  transition: opacity 0.25s ease, transform 0.25s ease;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 .atap-preview-fade-leave-active {
-  transition: opacity 0.15s ease, transform 0.15s ease;
+  transition: all 0.2s ease-in;
 }
 .atap-preview-fade-enter-from,
 .atap-preview-fade-leave-to {
   opacity: 0;
-  transform: translateY(-6px);
+  transform: translateY(-8px) scale(0.98);
 }
 </style>
