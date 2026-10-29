@@ -297,7 +297,7 @@ const spasiOptions = [
     pitch: '42 mm',
     descId: 'Celah antar kisi sangat rapat (jarak terpadat untuk privasi maksimal & nuansa solid).',
     descEn: 'Very dense slat gap (closest spacing for maximum privacy & solid look).',
-    image: '/kalkulator/para-para/spasi%200.png',
+    image: '/images/kalkulator/para-para/spasi-0.png',
   },
   {
     value: 1,
@@ -306,7 +306,7 @@ const spasiOptions = [
     pitch: '54 mm',
     descId: 'Celah kisi sedang dengan jeda 1 slot (standar estetika arsitektural modern).',
     descEn: 'Medium slat gap with 1-slot interval (modern architectural aesthetic standard).',
-    image: '/kalkulator/para-para/spasi%201.png',
+    image: '/images/kalkulator/para-para/spasi-1.png',
   },
   {
     value: 2,
@@ -315,7 +315,7 @@ const spasiOptions = [
     pitch: '60 mm',
     descId: 'Celah kisi lebar dengan jeda 2 slot (sirkulasi udara & pencahayaan lebih terbuka).',
     descEn: 'Wide slat gap with 2-slot interval (more open airflow & natural lighting).',
-    image: '/kalkulator/para-para/spasi%202.png',
+    image: '/images/kalkulator/para-para/spasi-2.png',
   },
   {
     value: 3,
@@ -324,7 +324,7 @@ const spasiOptions = [
     pitch: '75 mm',
     descId: 'Celah kisi ekstra lebar dengan jeda 3 slot (paling renggang & hemat material).',
     descEn: 'Extra-wide slat gap with 3-slot interval (widest spacing & most economical).',
-    image: '/kalkulator/para-para/spasi%203.png',
+    image: '/images/kalkulator/para-para/spasi-3.png',
   }
 ]
 
@@ -1913,7 +1913,7 @@ Terima kasih.`
               >
                 <div class="relative w-full rounded-xl overflow-hidden border border-slate-200 bg-white p-2.5 group shadow-2xs">
                   <img
-                    src="/kalkulator/para-para/keterangan-para-para.png"
+                    src="/images/kalkulator/para-para/keterangan-para-para.png"
                     alt="Diagram Anatomi Rangka Para-Para Kencana"
                     class="w-full h-[200px] sm:h-[220px] object-contain cursor-zoom-in transition-transform duration-300 group-hover:scale-[1.02]"
                     @click="isParaParaModalOpen = true"
@@ -2445,7 +2445,7 @@ Terima kasih.`
         <!-- Body Modal: Image -->
         <div class="my-4 overflow-auto flex-1 flex items-center justify-center bg-slate-50 rounded-xl p-2 sm:p-4 border border-slate-200/80">
           <img
-            src="/kalkulator/para-para/keterangan-para-para.png"
+            src="/images/kalkulator/para-para/keterangan-para-para.png"
             alt="Diagram Lengkap Anatomi Rangka Para-Para Kencana"
             class="max-w-full max-h-[65vh] object-contain rounded-lg"
           />
