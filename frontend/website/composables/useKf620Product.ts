@@ -51,7 +51,7 @@ export const useKf620Product = () => {
     introBadge: 'KENCANA Floordeck System',
     introHeading: 'KF-620 KENCANA Floordeck Bentang Lebar Beban Berat',
     introDescription:
-      'Dek Lantai Kencana memiliki motif sirip pengaku sebagai connnector yang dapat memberikan pegangan (gigitan) pada beton jauh lebih kuat dibandingkan produk lainnya apabila sudah dicor. Dapat mencegah adanya getaran atau pergeseran beton. Dirancang sedemikian rupa dengan lebar tidak sampai setengah meter, membuat atap ini mudah dipasang.',
+      'Menghadirkan solusi dek lantai dengan sirip pengaku untuk memperkuat ikatan beton dan membantu mengurangi risiko pergeseran setelah pengecoran. Lebarnya kurang dari 50 cm sehingga pemasangan lebih praktis.',
     technicalDrawingImage: '/assets/struktural/spek-kf-620.png',
     technicalBannerBg: '/assets/struktural/tech-banner-kf_620.png',
     technicalBannerBgPosition: 'center right',
@@ -64,7 +64,7 @@ export const useKf620Product = () => {
     {
       id: 'showcase-1',
       badge: 'Sirip Connector',
-      title: 'Emboss Sirip Pengaku Antigeser',
+      title: 'Sirip pengunci kuat',
       description:
         'Motif sirip timbul di sepanjang rusuk gelombang KF 620 memberikan daya gigit mekanis kuat antara plat baja dan beton padat, mencegah slip dan lendutan getaran.',
       image: '/assets/struktural/showcase-kf620-sirip-pengaku.webp',
@@ -73,7 +73,7 @@ export const useKf620Product = () => {
     {
       id: 'showcase-2',
       badge: 'Hemat Beton',
-      title: 'Hemat Cor Beton hingga 18.31%',
+      title: 'Kapasitas cor lebih besar',
       description:
         'Desain profil gelombang yang presisi mereduksi kubikasi semen cor tanpa mengurangi kapasitas daya dukung beban pelat lantai.',
       image: '/assets/struktural/showcase-kf620-hemat-beton.webp',
@@ -82,7 +82,7 @@ export const useKf620Product = () => {
     {
       id: 'showcase-3',
       badge: 'Zero Waste Bekisting',
-      title: 'Tanpa Perancah Kayu Rumit',
+      title: 'Pemasangan lebih praktis',
       description:
         'Sistem kuncian overlap antar lembaran KF 620 saling mengunci rapat dan presisi, berfungsi ganda sebagai bekisting permanen sekaligus tulangan positif yang menghemat perancah proyek.',
       image: '/assets/struktural/showcase-kf620-sambungan-overlap.webp',

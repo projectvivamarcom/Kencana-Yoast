@@ -243,6 +243,44 @@ const keunggulanPillars = computed(() => [
   }
 ])
 const { heroFanRef: heroFan, isPlaying } = useHeroFan()
+
+// ===== FAN DIVIDER: Animasi mekar seperti kipas saat discroll ke arahnya =====
+const scrollFanDividerRef = ref<HTMLElement | null>(null)
+const isFanDividerOpen = ref(false)
+
+const handleDividerScroll = () => {
+  if (typeof window === 'undefined') return
+  const el = scrollFanDividerRef.value
+  if (!el) return
+
+  const rect = el.getBoundingClientRect()
+  const windowHeight = window.innerHeight || document.documentElement.clientHeight
+
+  // Trigger HANYA saat user scroll ke arah divider dan divider mulai masuk layar
+  // (rect.top <= windowHeight * 0.88 artinya divider sudah berada 12% di atas batas bawah layar)
+  if (rect.top <= windowHeight * 0.88 && rect.bottom >= 0) {
+    if (!isFanDividerOpen.value) {
+      isFanDividerOpen.value = true
+    }
+  } else if (rect.top > windowHeight + 120) {
+    // Reset jika user scroll kembali jauh ke atas, sehingga animasinya bisa dinikmati kembali
+    isFanDividerOpen.value = false
+  }
+}
+
+onMounted(() => {
+  if (typeof window === 'undefined') return
+  window.addEventListener('scroll', handleDividerScroll, { passive: true })
+  nextTick(() => {
+    handleDividerScroll()
+  })
+})
+
+onUnmounted(() => {
+  if (typeof window !== 'undefined') {
+    window.removeEventListener('scroll', handleDividerScroll)
+  }
+})
 </script>
 <style scoped>
 /* ===== GELOMBANG BAWAH ===== */
@@ -383,9 +421,61 @@ const { heroFanRef: heroFan, isPlaying } = useHeroFan()
   to   { transform: translateY(0); opacity: 1; }
 }
 
+/* ===== DIVIDER KIPAS ANIMASI (ANTARA VISI-MISI & NILAI-NILAI) ===== */
+
+/* Animator: Membuka seperti kipas lipat dari titik tengah (50% 100%) ke kiri & kanan */
+.fan-divider-animator {
+  transform-origin: 50% 100%;
+  will-change: clip-path, transform, opacity;
+  transition:
+    clip-path 1.35s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 1.35s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.7s ease-out;
+}
+
+/* State awal (sebelum discroll): Kipas tertutup rapat di garis tengah */
+.fan-divider-animator:not(.is-open) {
+  clip-path: polygon(50% 100%, 50% 0%, 50% 0%, 50% 100%);
+  opacity: 0;
+  transform: scaleY(0.4) scaleX(0.7);
+}
+
+/* State mekar (saat discroll ke arahnya): Kipas terbuka penuh ke kedua sisi */
+.fan-divider-animator.is-open {
+  clip-path: polygon(-40% 100%, -40% -20%, 140% -20%, 140% 100%);
+  opacity: 1;
+  transform: scaleY(1) scaleX(1);
+}
+
+/* Gelombang dinamis pada bilah kipas (persis fan-wave di hero) */
+.divider-fan-blade {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  will-change: transform;
+  backface-visibility: hidden;
+  animation: divider-fan-wave 4.5s ease-in-out infinite;
+}
+.divider-fan-blade-2 {
+  animation-delay: 0.25s;
+}
+.divider-fan-blade-3 {
+  animation-delay: 0.5s;
+}
+
+@keyframes divider-fan-wave {
+  0%, 100% {
+    transform: scaleY(1) skewX(0deg);
+  }
+  50% {
+    transform: scaleY(1.08) skewX(-1.2deg);
+  }
+}
+
 /* ===== REDUCED MOTION ===== */
 @media (prefers-reduced-motion: reduce) {
   .accent-line, .accent-line-dark { width: 44px !important; transition: none !important; }
+  .fan-divider-animator { clip-path: none !important; transform: none !important; opacity: 1 !important; transition: none !important; }
+  .divider-fan-blade { animation: none !important; }
   .interactive-media, .visi-card, .nilai-item, .pillar-card, .cert-card, .btn-compro-shine, .misi-item {
     transform: none !important;
     transition: none !important;
@@ -768,22 +858,43 @@ const { heroFanRef: heroFan, isPlaying } = useHeroFan()
   </div>
 </section>
 
-   <!-- ========== TRANSITION DIVIDER: WHITE TO GRAY (SHARP V-WEDGE) ========== -->
-<div class="relative w-full overflow-hidden leading-none -mb-1">
-  <svg
-    viewBox="0 0 1440 120"
-    fill="none"
-    preserveAspectRatio="none"
-    class="w-full h-10 sm:h-14 md:h-20 lg:h-28 block"
+   <!-- ========== TRANSITION DIVIDER: WHITE TO GRAY (ANIMATED FAN REVEAL & WAVE) ========== -->
+<div
+  ref="scrollFanDividerRef"
+  class="relative w-full overflow-hidden leading-none -mb-1 select-none pointer-events-none"
+>
+  <div
+    class="fan-divider-animator w-full"
+    :class="{ 'is-open': isFanDividerOpen }"
   >
-    <!-- Base Gray Chevron Polygon -->
-    <path d="M0,0 L720,120 L1440,0 L1440,120 L0,120 Z" fill="#EEEEEE" />
-    <!-- Subtle Top Darker Wings for dimension -->
-    <path d="M0,0 L720,120 L0,25 Z" fill="rgba(0,0,0,0.06)" />
-    <path d="M1440,0 L720,120 L1440,25 Z" fill="rgba(0,0,0,0.06)" />
-  </svg>
+    <svg
+      viewBox="0 0 1440 120"
+      fill="none"
+      preserveAspectRatio="none"
+      class="w-full h-10 sm:h-14 md:h-20 lg:h-28 block"
+      aria-hidden="true"
+    >
+      <!-- Shadow layer 1: paling lebar & transparan -->
+      <path
+        class="divider-fan-blade divider-fan-blade-1"
+        d="M-80,-20 Q480,80 720,120 Q960,80 1520,-20 L1440,120 L0,120 Z"
+        fill="rgba(0,0,0,0.06)"
+      />
+      <!-- Shadow layer 2: lebih sempit -->
+      <path
+        class="divider-fan-blade divider-fan-blade-2"
+        d="M-80,8 Q480,98 720,120 Q960,98 1520,8 L1440,120 L0,120 Z"
+        fill="#E2E2E2"
+      />
+      <!-- Solid foreground: warna dasar #EEEEEE -->
+      <path
+        class="divider-fan-blade divider-fan-blade-3"
+        d="M-80,35 Q480,112 720,120 Q960,112 1520,35 L1440,120 L0,120 Z"
+        fill="#EEEEEE"
+      />
+    </svg>
+  </div>
 </div>
-
 
 <!-- ========== NILAI-NILAI PERUSAHAAN ========== -->
 <section id="nilai" class="bg-[#EEEEEE] text-[#363636] pt-10 sm:pt-14 md:pt-16 pb-14 sm:pb-20">

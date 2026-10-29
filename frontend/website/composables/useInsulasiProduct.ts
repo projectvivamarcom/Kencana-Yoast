@@ -35,7 +35,7 @@ export const useInsulasiProduct = () => {
     heroTitle: 'Bubble Insulation',
     heroDescription: isEn.value
       ? 'Functions to prevent heat transfer from high-temperature areas to lower-temperature areas, keeping room temperature stable and comfortable all day long. Compared to Glass Wool which is increasingly phased out, KENCANA Bubble Insulation is a Green-Earth solution that is safer, durable, and environmentally friendly.'
-      : 'Berfungsi mencegah perpindahan panas dari area bersuhu tinggi ke area bersuhu lebih rendah, menjaga suhu ruangan tetap stabil dan nyaman sepanjang hari. Dibandingkan dengan Glass Wool yang mulai ditinggalkan, Bubble Insulation KENCANA adalah solusi Green-Earth yang lebih aman, tahan lama, dan ramah lingkungan.',
+      : 'Membantu mengurangi perpindahan panas dari luar ke dalam bangunan agar ruangan tetap stabil dan nyaman. Dengan konsep Green-Earth, Bubble Insulation KENCANA menjadi alternatif insulasi yang mendukung kenyamanan termal dan lebih ramah lingkungan.',
     heroBgImage: '/assets/pendukung/bubble_hero_canopy.jpg',
     horizontalProductImage: '/assets/pendukung/bubble_insulation_catalog.png',
     sideImage: '/assets/pendukung/bubble_insulation_catalog.png',

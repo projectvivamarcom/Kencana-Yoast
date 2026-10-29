@@ -78,7 +78,7 @@ export const usePipaGalvanisProduct = () => {
     introHeading: isEn.value ? 'Galvanized Hollow Pipe' : 'Pipa Hollow Galvanis',
     introDescription: isEn.value
       ? 'Galvanized Hollow Pipe consists of square and rectangular steel tubing coated with protective Zinc. The zinc coating shields the steel from corrosion for extended durability. Additionally, the sturdy steel construction makes galvanized pipes impact-resistant and long-lasting.'
-      : 'Pipa Hollow Galvanis merupakan pipa berbentuk bulat dan kotak (persegi) yang terbuat dari baja dan dilapisi oleh pelindung yang terbuat dari bahan Zinc. Lapisan zinc tersebut ditujukan untuk melindungi baja dari korosi sehingga penggunaannya lebih awet. Selain itu, konstruksi baja yang kuat membuat pipa galvanis tahan banting dan tahan lama.',
+      : 'Memiliki profil baja berbentuk kotak dengan lapisan zinc untuk membantu melindungi material dari korosi, menjaga kekuatan, dan mendukung daya tahan jangka panjang untuk berbagai kebutuhan konstruksi.',
     quoteHighlight: isEn.value
       ? 'Rectangular & square steel pipes coated with high-grade protective Zinc'
       : 'Pipa kotak (persegi) yang terbuat dari baja dan dilapisi oleh pelindung yang terbuat dari bahan Zinc',

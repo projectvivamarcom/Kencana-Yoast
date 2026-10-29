@@ -51,7 +51,7 @@ export const useWireMeshProduct = () => {
     sideImage: '/assets/struktural/card-clean-wiremesh.png',
     introHeading: 'Wire Mesh',
     introDescription:
-      'Kawat baja yang dilas listrik membentuk jaring (Wire Mesh) Wiremesh berfungsi sebagai tulangan untuk Beton atau yang sering dikenal dengan istilah "Cor" (Concrete). Sebagai tulangan untuk Beton atau yang sering dikenal dengan istilah "Cor" (Concrete).',
+      'Hadir sebagai jaring kawat baja hasil pengelasan listrik yang berfungsi sebagai tulangan untuk memperkuat struktur beton cor.',
     technicalDrawingImage: '/assets/struktural/spek-wiremesh.png',
     technicalBannerBg: '/assets/struktural/tech-banner-wiremesh.jpg',
     technicalBannerText:
@@ -63,7 +63,7 @@ export const useWireMeshProduct = () => {
     {
       id: 'showcase-1',
       badge: 'Mutu Baja U-50',
-      title: 'Tegangan Leleh Karakteristik Tinggi',
+      title: 'Menggunakan kekuatan baja tinggi',
       description:
         'Dibuat dari kawat baja berkekuatan tarik tinggi mutu U-50 (tegangan leleh minimum 5000 kg/cm²), menjamin ketahanan lentur dan kapasitas beban pelat lantai beton.',
       image: '/assets/struktural/wiremesh-3d.png',
@@ -72,7 +72,7 @@ export const useWireMeshProduct = () => {
     {
       id: 'showcase-2',
       badge: 'Las Elektrik Presisi',
-      title: 'Spasi Anyaman Presisi 150×150 mm',
+      title: 'Jarak anyaman seragam',
       description:
         'Proses pengelasan listrik otomatis di setiap titik silang menghasilkan ikatan geser las kuat sesuai standar SNI dan jarak antar kawat seragam.',
       image: '/assets/struktural/wiremesh-detail-las-presisi.png',
@@ -81,7 +81,7 @@ export const useWireMeshProduct = () => {
     {
       id: 'showcase-3',
       badge: 'Efisiensi Waktu',
-      title: 'Hemat Waktu Kerja hingga 50%',
+      title: 'Pemasangan lebih cepat',
       description:
         'Format lembaran siap pasang langsung digelar di atas floordeck tanpa perlu menganyam dan mengikat kawat bendrat satu per satu secara manual.',
       image: '/assets/struktural/wiremesh-lembaran-siap-pasang.png',

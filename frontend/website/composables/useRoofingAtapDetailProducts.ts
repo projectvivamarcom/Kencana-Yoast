@@ -216,7 +216,7 @@ export const useRoofingAtapDetailProducts = () => {
     ecosnap: {
       id: 'ecosnap',
       slug: 'detail-produk-roofing-wailing-atap-ecosnap',
-      title: 'Ecosnap-445',
+      title: 'Ecosnap',
       codeName: 'ECOSNAP-445 (FIXINGSNAP)',
       categoryBadge: 'Snap-Lock Interlocking Roof',
       tagline: 'Profil Atap Standing Seam Snap-On Arsitektural Modern Bebas Sekrup Luar',

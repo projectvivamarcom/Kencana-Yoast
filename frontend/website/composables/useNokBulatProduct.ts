@@ -70,7 +70,7 @@ export const useNokBulatProduct = () => {
     {
       id: 'showcase-1',
       badge: 'Aerodynamic Half Round',
-      title: 'Desain Melengkung Aerodinamis Memecah Angin Kencang',
+      title: 'Profil lengkungan kokoh',
       description:
         'Bentuk setengah lingkaran yang halus tidak hanya menambah keindahan atap tetapi juga meminimalkan hambatan angin badai, menjadikannya pilihan sangat aman bagi wilayah pesisir dan dataran tinggi.',
       image: '/assets/roofing-walling/aksesoris/nok-bulat-showcase-card1.webp',
@@ -79,7 +79,7 @@ export const useNokBulatProduct = () => {
     {
       id: 'showcase-2',
       badge: 'Leakproof Protection',
-      title: 'Sambungan Overlap Rapat Anti Bocor & Anti Tempias',
+      title: 'Perlindungan dari tampias hujan',
       description:
         'Sistem tumpangan presisi antar-lembaran nok bulat memastikan tidak ada celah air merembes masuk ke bagian loteng atau plafon bangunan.',
       image: '/assets/roofing-walling/aksesoris/nok-bulat-showcase-card2.webp',
@@ -88,7 +88,7 @@ export const useNokBulatProduct = () => {
     {
       id: 'showcase-3',
       badge: 'Aerodynamic Finish',
-      title: 'Estetika Lengkung Modern & Bebas Karat',
+      title: 'Desain modern & elegan',
       description:
         'Memberikan sentuhan arsitektur mewah pada puncak atap dengan ketahanan anti korosi unggul dari baja Zinium.',
       image: '/assets/roofing-walling/aksesoris/nok-bulat-showcase-card3.webp',
@@ -220,7 +220,7 @@ export const useNokBulatProduct = () => {
     introBadge: 'KENCANA Roof Accessory System',
     introHeading: 'Nok Bulat Bubungan Puncak Setengah Lingkaran Aerodinamis & Elegan',
     introDescription:
-      'Nok Bulat KENCANA adalah aksesori utama pada sistem penutup atap yang berfungsi menutup celah di puncak atap dan jurai luar bangunan. Menghadirkan profil lengkung setengah lingkaran yang elegan dan aerodinamis, nok ini memecah terpaan angin badai serta melindungi bangunan dari debu, air hujan, dan hewan kecil. Diproduksi dari baja lapis Zinium bersertifikasi SNI 4096:2007 yang tahan karat puluhan tahun.',
+      'Dirancang dengan profil lengkung setengah lingkaran untuk menutup celah pada bubungan dan jurai luar, membantu melindungi bangunan dari tampias hujan, debu, dan hewan kecil.',
     sideImage: '/assets/roofing-walling/aksesoris/nok-bulat.png',
     technicalBannerBg: '/assets/roofing-walling/aksesoris/banner-nok-bulat.webp',
     technicalBannerText:

@@ -75,7 +75,7 @@ export const useEcosnapProduct = () => {
   const showcaseItems: RoofingShowcaseItem[] = [
     {
       id: 'showcase-1',
-      title: 'Tmapungan area atap efisien',
+      title: 'Tampungan area atap efisien',
       image: '/assets/roofing-walling/atap/ecosnap-showcase-tampungan-efisien.png',
       imageAlt: 'Tampungan area atap efisien Ecosnap 445 mm Kencana'
     },
@@ -207,7 +207,7 @@ export const useEcosnapProduct = () => {
   ]
 
   const productData = {
-    title: 'Ecosnap 445',
+    title: 'Ecosnap',
     category: 'Roofing & Walling',
     parentCategory: 'Roofing & Walling',
     parentCategoryUrl: '/produk-roofing-wailling-atap',

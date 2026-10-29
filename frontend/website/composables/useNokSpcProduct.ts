@@ -70,7 +70,7 @@ export const useNokSpcProduct = () => {
     {
       id: 'showcase-1',
       badge: 'Special Cap Geometry',
-      title: 'Geometri Trapesium Tegas Menambah Kekakuan Struktur Nok',
+      title: 'Profil trapesium lebih kokoh',
       description:
         'Profil tekukan SPC (Special Profile Cap) memberikan momen inersia yang tinggi sehingga lembaran nok tidak mudah melengkung atau bergetar saat diterpa angin kencang.',
       image: '/assets/roofing-walling/aksesoris/nok-spc-showcase-card1.webp',
@@ -79,7 +79,7 @@ export const useNokSpcProduct = () => {
     {
       id: 'showcase-2',
       badge: 'Total Weather Barrier',
-      title: 'Perlindungan Maksimal dari Air Hujan & Debu Lingkungan',
+      title: 'Perlindungan dari tampias hujan',
       description:
         'Menutup celah di puncak atap secara rapat dan kuat, menjaga area bawah atap tetap kering, bersih, dan bebas bocor.',
       image: '/assets/roofing-walling/aksesoris/nok-spc-showcase-card2.webp',
@@ -88,7 +88,7 @@ export const useNokSpcProduct = () => {
     {
       id: 'showcase-3',
       badge: 'High Rigidity Cap',
-      title: 'Kekuatan Struktural Puncak Bebas Karat',
+      title: 'Struktur nok lebih stabil',
       description:
         'Profil tekukan khusus SPC meningkatkan daya tahan terhadap benturan dan getaran angin tanpa risiko berkarat.',
       image: '/assets/roofing-walling/aksesoris/nok-spc-showcase-card3.webp',
@@ -208,7 +208,7 @@ export const useNokSpcProduct = () => {
     introBadge: 'KENCANA Roof Accessory System',
     introHeading: 'Nok SPC (Special Profile Cap) Penutup Puncak Atap Tegas & Ekstra Kuat',
     introDescription:
-      'Nok SPC KENCANA adalah aksesori utama pada sistem penutup atap yang berfungsi menutup celah di puncak atap, melindungi bangunan dari debu, air hujan, dan hewan kecil. Memiliki profil tekukan trapesium khusus (Special Profile Cap) dengan lebar 385 mm dan tinggi 105 mm, nok ini memberikan kekakuan mekanis tinggi serta tampilan atap modern dan kokoh. Diproduksi dari baja lapis Zinium bersertifikasi SNI 4096:2007 yang tahan korosi puluhan tahun.',
+      'Dirancang dengan profil tekukan trapesium khusus untuk menutup celah bubungan atap, membantu melindungi bangunan dari debu, tampias hujan, dan hewan kecil, sekaligus menghadirkan tampilan atap modern dan kokoh.',
     sideImage: '/assets/roofing-walling/aksesoris/nok-spc.png',
     technicalBannerBg: '/assets/roofing-walling/aksesoris/banner-nok-spc.webp',
     technicalBannerText:

@@ -163,7 +163,7 @@ useHead({
     <TechnicalDrawingModal
       :is-open="isTechnicalDrawingOpen"
       :image-url="productData.technicalDrawingImage"
-      title="Gambar Teknis Spek Ecosnap 445 — KENCANA"
+      title="Gambar Teknis Spek Ecosnap — KENCANA"
       @close="closeTechnicalDrawing"
     />
   </div>

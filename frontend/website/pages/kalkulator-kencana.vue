@@ -194,13 +194,6 @@ const ATAP_PROFILES_META: Record<string, AtapMetaItem> = {
     keunggulan: { id: '3 Gelombang Tangguh Standar Proyek', en: '3 Waves Sturdy Project Standard' },
     link: '/detail-produk-roofingwailing-atap-kr3-760'
   },
-  'KR3 800': {
-    image: '/images/products/atap-kalkulator/kr3.png',
-    lebarEfektif: '800 mm',
-    kategori: { id: '3 Gelombang Lebar', en: '3 Waves Wide' },
-    keunggulan: { id: '3 Gelombang Ekonomis Efisien', en: '3 Waves Economic Standard' },
-    link: '/detail-produk-roofingwailing-atap-kr3-760'
-  },
   'KR5': {
     image: '/images/products/atap-kalkulator/kr5.png',
     lebarEfektif: '750 mm',

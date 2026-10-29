@@ -70,7 +70,7 @@ export const useNokCroppingProduct = () => {
     {
       id: 'showcase-1',
       badge: 'Precision Cropping Fit',
-      title: 'Profil Lekukan Cropping Pas Menutup Puncak Atap Gelombang',
+      title: 'Profil lekukan presisi',
       description:
         'Didesain presisi dengan lekukan cropping yang mengikuti kontur puncak lembaran atap, menutup sempurna ruang celah dari terpaan angin badai dan tempias air hujan deras.',
       image: '/assets/roofing-walling/aksesoris/nok-cropping-showcase-card1.webp',
@@ -79,7 +79,7 @@ export const useNokCroppingProduct = () => {
     {
       id: 'showcase-2',
       badge: 'Heavy Duty Protection',
-      title: 'Baja Lapis Zinium AZ100 Tahan Karat & Bebas Korosi',
+      title: 'Lipatan tepi kokoh',
       description:
         'Terbuat dari material baja paduan seng-aluminium Zinium berkualitas tinggi yang tahan terhadap paparan cuaca tropis ekstrem, panas matahari, dan asam air hujan.',
       image: '/assets/roofing-walling/aksesoris/nok-cropping-showcase-card2.webp',
@@ -88,7 +88,7 @@ export const useNokCroppingProduct = () => {
     {
       id: 'showcase-3',
       badge: 'Contour Interlock',
-      title: 'Kerapatan Maksimal Menyesuaikan Gelombang Atap',
+      title: 'Lekukan mengikuti gelombang atap',
       description:
         'Menutup sempurna celah gelombang atap seng/baja ringan sehingga bebas dari tempias angin kencang dan rembesan air.',
       image: '/assets/roofing-walling/aksesoris/nok-cropping-showcase-card3.webp',
@@ -220,7 +220,7 @@ export const useNokCroppingProduct = () => {
     introBadge: 'KENCANA Roof Accessory System',
     introHeading: 'Nok Cropping Penutup Puncak Atap Presisi Anti Bocor Berstandar SNI',
     introDescription:
-      'Nok Cropping KENCANA adalah aksesori utama pada sistem penutup atap yang berfungsi menutup celah di puncak bubungan atap. Dibuat dengan profil lekukan cropping yang pas untuk lembaran atap bergelombang, nok ini melindungi bangunan secara maksimal dari tempias air hujan, debu jalanan, serta gangguan hewan kecil. Diproduksi dari baja lapis Zinium bersertifikasi SNI 4096:2007 yang tahan korosi puluhan tahun.',
+      'Dirancang dengan lekukan yang sesuai profil atap bergelombang untuk menutup celah bubungan dan membantu mencegah masuknya tampias hujan, debu, serta hewan kecil.',
     sideImage: '/assets/roofing-walling/aksesoris/nok-cropping.png',
     technicalBannerBg: '/assets/roofing-walling/aksesoris/banner-nok-cropping.png',
     technicalBannerText:

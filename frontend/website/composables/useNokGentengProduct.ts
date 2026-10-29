@@ -70,7 +70,7 @@ export const useNokGentengProduct = () => {
     {
       id: 'showcase-1',
       badge: 'Genteng Metal Match',
-      title: 'Dirancang Khusus Menutup Puncak Atap Genteng Metal',
+      title: 'Profil mengikuti bentuk atap',
       description:
         'Bentuk sudut dan sayap nok yang disesuaikan secara akurat dengan kemiringan atap genteng metal, memberikan kerapatan sempurna pada pertemuan puncak serta jurai luar bangunan hunian.',
       image: '/assets/roofing-walling/aksesoris/nok-genteng-showcase-card1.webp',
@@ -79,7 +79,7 @@ export const useNokGentengProduct = () => {
     {
       id: 'showcase-2',
       badge: 'Weatherproof Shield',
-      title: 'Perlindungan Total dari Tempias Air Hujan & Debu',
+      title: 'Perlindungan dari tampias hujan',
       description:
         'Mencegah air hujan angin menerobos ke bagian bawah rangka atap sekaligus mempercantik garis estetika arsitektur mahkota atap bangunan Anda.',
       image: '/assets/roofing-walling/aksesoris/nok-genteng-showcase-card2.webp',
@@ -88,7 +88,7 @@ export const useNokGentengProduct = () => {
     {
       id: 'showcase-3',
       badge: 'Metal Tile Fit',
-      title: 'Harmoni Sempurna dengan Genteng Metal Kencana',
+      title: 'Sudut profil presisi',
       description:
         'Menyatu rapi dengan garis lekuk genteng metal menghadirkan mahkota atap hunian yang kokoh, elegan, dan tahan bocor seumur bangunan.',
       image: '/assets/roofing-walling/aksesoris/nok-genteng-showcase-card3.webp',
@@ -220,7 +220,7 @@ export const useNokGentengProduct = () => {
     introBadge: 'KENCANA Roof Accessory System',
     introHeading: 'Nok Genteng Metal Penutup Puncak Bubungan Rapi, Presisi & Kedap Air',
     introDescription:
-      'Nok Genteng KENCANA adalah aksesori utama pada sistem penutup atap yang berfungsi menutup celah di puncak atap dan jurai luar genteng metal. Didesain secara presisi mengikuti geometri atap genteng metal Kencana, nok ini melindungi bangunan dari tempias air hujan, debu, dan hewan kecil. Terbuat dari baja lapis Zinium bersertifikasi SNI 4096:2007 yang tahan karat puluhan tahun.',
+      'Dirancang mengikuti bentuk atap genteng metal KENCANA untuk menutup celah pada bubungan dan jurai luar, membantu mencegah masuknya tampias hujan, debu, dan hewan kecil.',
     sideImage: '/assets/roofing-walling/aksesoris/nok-genteng.png',
     technicalBannerBg: '/assets/roofing-walling/aksesoris/banner-nok-genteng.webp',
     technicalBannerText:

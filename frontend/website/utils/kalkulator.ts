@@ -80,27 +80,26 @@ export function formatNumber(value: number | undefined | null, decimals = 0): st
 }
 
 export const ATAP_PROFILES = [
-  { value: 'ECOTRIM', label: 'ECOTRIM (Lebar Efektif: 1060 mm)' },
-  { value: 'ECONINE', label: 'ECONINE (Lebar Efektif: 765 mm)' },
-  { value: 'ECOSPAN', label: 'ECOSPAN (Lebar Efektif: 1000 mm)' },
+  { value: 'ECOTRIM', label: 'Ecotrim' },
+  { value: 'ECONINE', label: 'Econine' },
+  { value: 'ECOSPAN', label: 'Ecospan' },
   { value: 'KR3760', label: 'KR3 760' },
-  { value: 'KR3 800', label: 'KR-3 (800)' },
   { value: 'KR5', label: 'KR5 750' },
   { value: 'KR9', label: 'KR9 680' },
   { value: 'KR10', label: 'KR10 760' },
   { value: 'KR12', label: 'KR12 930' },
-  { value: 'GELBUL', label: 'Gelombang Bulat (Lebar Efektif: 750 mm)' },
-  { value: 'TRIMLOCK', label: 'TRIMLOCK (Lebar Efektif: 760 mm)' },
-  { value: 'ECOSNAP', label: 'ECOSNAP (Lebar Efektif: 445 mm)' },
-  { value: 'ECOCLIP 690', label: 'ECOCLIP 690' },
-  { value: 'ECOCLIP 1000', label: 'ECOCLIP 1000' },
-  { value: 'UPVC', label: 'uPVC (Lebar Efektif: 750 mm)' }
+  { value: 'GELBUL', label: 'Gelombang Bulat' },
+  { value: 'TRIMLOCK', label: 'Trimlock' },
+  { value: 'ECOSNAP', label: 'Ecosnap' },
+  { value: 'ECOCLIP 690', label: 'Ecoclip 690' },
+  { value: 'ECOCLIP 1000', label: 'Ecoclip 1000' },
+  { value: 'UPVC', label: 'uPVC' }
 ];
 
 export function getAtapProfileLabel(value?: string): string {
   if (!value) return 'KR5 750';
   const found = ATAP_PROFILES.find(
-    (item) => item.value === value || item.label === value || item.value.toLowerCase() === value.toLowerCase()
+    (item) => item.value === value || item.label === value || item.value.toLowerCase() === value.toLowerCase() || item.label.toLowerCase() === value.toLowerCase()
   );
   if (found) return found.label;
 
