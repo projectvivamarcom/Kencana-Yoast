@@ -1517,10 +1517,6 @@ Terima kasih.`
                       />
                     </div>
 
-                    <!-- Deskripsi Singkat Spasi -->
-                    <p class="text-[11px] text-slate-600 leading-relaxed font-medium">
-                      {{ locale === 'en' ? currentSpasiOption.descEn : currentSpasiOption.descId }}
-                    </p>
                   </div>
                 </div>
               </div>
