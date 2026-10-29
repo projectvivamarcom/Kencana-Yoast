@@ -67,7 +67,9 @@ const isOverlayPage = computed(() => {
     <ChatbotWidget />
 
     <!-- Member Area Global Components -->
-    <MemberAuthModal />
-    <MemberHistoryDrawer />
+    <ClientOnly>
+      <MemberAuthModal />
+      <MemberHistoryDrawer />
+    </ClientOnly>
   </div>
 </template>
