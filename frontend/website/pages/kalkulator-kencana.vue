@@ -23,7 +23,11 @@ import {
   BookmarkCheck,
   Phone,
   Eye,
-  ArrowUpRight
+  ArrowUpRight,
+  Grid,
+  Layers,
+  Maximize2,
+  X
 } from 'lucide-vue-next'
 import { useMemberAuth } from '~/composables/useMemberAuth'
 import { useI18n } from '~/composables/useI18n'
@@ -282,6 +286,51 @@ const atapProfileImage = computed(() => {
 // 3. PARA-PARA STATE
 const paraParaInputs = ref<ParaParaInputs>({ ...DEFAULT_PARAPARA_INPUTS })
 const paraParaResults = ref<ParaParaResults | null>(null)
+const paraParaVisualMode = ref<'grid' | 'anatomi'>('grid')
+const isParaParaModalOpen = ref(false)
+
+const spasiOptions = [
+  {
+    value: 0,
+    labelId: 'Spasi 0 (Kerapatan 42 mm)',
+    labelEn: 'Gap 0 (42 mm Pitch)',
+    pitch: '42 mm',
+    descId: 'Celah antar kisi sangat rapat (jarak terpadat untuk privasi maksimal & nuansa solid).',
+    descEn: 'Very dense slat gap (closest spacing for maximum privacy & solid look).',
+    image: '/kalkulator/para-para/spasi%200.png',
+  },
+  {
+    value: 1,
+    labelId: 'Spasi 1 (Kerapatan 54 mm)',
+    labelEn: 'Gap 1 (54 mm Pitch)',
+    pitch: '54 mm',
+    descId: 'Celah kisi sedang dengan jeda 1 slot (standar estetika arsitektural modern).',
+    descEn: 'Medium slat gap with 1-slot interval (modern architectural aesthetic standard).',
+    image: '/kalkulator/para-para/spasi%201.png',
+  },
+  {
+    value: 2,
+    labelId: 'Spasi 2 (Kerapatan 60 mm)',
+    labelEn: 'Gap 2 (60 mm Pitch)',
+    pitch: '60 mm',
+    descId: 'Celah kisi lebar dengan jeda 2 slot (sirkulasi udara & pencahayaan lebih terbuka).',
+    descEn: 'Wide slat gap with 2-slot interval (more open airflow & natural lighting).',
+    image: '/kalkulator/para-para/spasi%202.png',
+  },
+  {
+    value: 3,
+    labelId: 'Spasi 3 (Kerapatan 75 mm)',
+    labelEn: 'Gap 3 (75 mm Pitch)',
+    pitch: '75 mm',
+    descId: 'Celah kisi ekstra lebar dengan jeda 3 slot (paling renggang & hemat material).',
+    descEn: 'Extra-wide slat gap with 3-slot interval (widest spacing & most economical).',
+    image: '/kalkulator/para-para/spasi%203.png',
+  }
+]
+
+const currentSpasiOption = computed(() => {
+  return spasiOptions.find(s => s.value === Number(paraParaInputs.value.jarakSpasi)) || spasiOptions[0]
+})
 
 // 4. FURING STATE
 const furingInputs = ref<FuringInputs>({ ...DEFAULT_FURING_INPUTS })
@@ -483,6 +532,7 @@ const resetParaPara = () => {
   paraParaResults.value = null
   isCalculating.value = false
   hasCalculated.value.paraPara = false
+  paraParaVisualMode.value = 'grid'
 }
 
 const resetFuring = () => {
@@ -1430,16 +1480,48 @@ Terima kasih.`
 
                 <!-- Jarak Spasi Antar Kisi -->
                 <div class="space-y-1.5">
-                  <label class="text-xs font-bold text-slate-700">{{ locale === 'en' ? 'Slat Grid Spacing (Gap)' : 'Jarak Spasi Antar Kisi (Grid Gap)' }}</label>
+                  <div class="flex items-center justify-between">
+                    <label class="text-xs font-bold text-slate-700">{{ locale === 'en' ? 'Slat Grid Spacing (Gap)' : 'Jarak Spasi Antar Kisi (Grid Gap)' }}</label>
+                    <span class="text-[10px] text-red-600 font-bold bg-red-50 border border-red-100 px-2 py-0.5 rounded-full font-mono">
+                      {{ currentSpasiOption.pitch }}
+                    </span>
+                  </div>
                   <select
                     v-model.number="paraParaInputs.jarakSpasi"
                     class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3.5 py-2.5 text-sm font-semibold text-slate-800 focus:bg-white focus:ring-2 focus:ring-red-500 outline-none cursor-pointer"
                   >
-                    <option :value="0">{{ locale === 'en' ? 'Gap 0 (42 mm Pitch)' : 'Spasi 0 (Kerapatan 42 mm)' }}</option>
-                    <option :value="1">{{ locale === 'en' ? 'Gap 1 (54 mm Pitch)' : 'Spasi 1 (Kerapatan 54 mm)' }}</option>
-                    <option :value="2">{{ locale === 'en' ? 'Gap 2 (60 mm Pitch)' : 'Spasi 2 (Kerapatan 60 mm)' }}</option>
-                    <option :value="3">{{ locale === 'en' ? 'Gap 3 (75 mm Pitch)' : 'Spasi 3 (Kerapatan 75 mm)' }}</option>
+                    <option v-for="opt in spasiOptions" :key="opt.value" :value="opt.value">
+                      {{ locale === 'en' ? opt.labelEn : opt.labelId }}
+                    </option>
                   </select>
+
+                  <!-- Preview Gambar Potongan Spasi Otomatis -->
+                  <div class="mt-2.5 bg-gradient-to-b from-slate-50 to-slate-100/70 border border-slate-200 rounded-xl p-3 space-y-2 transition-all">
+                    <div class="flex items-center justify-between text-xs">
+                      <span class="font-bold text-slate-800 flex items-center gap-1.5">
+                        <span class="w-2 h-2 rounded-full bg-red-600 animate-pulse"></span>
+                        {{ locale === 'en' ? 'Visual Cross-Section Preview' : 'Preview Potongan Penampang Kisi' }}
+                      </span>
+                      <span class="text-[11px] font-extrabold text-slate-700 font-mono">
+                        {{ currentSpasiOption.pitch }}
+                      </span>
+                    </div>
+
+                    <!-- Container Gambar Spasi -->
+                    <div class="relative w-full h-[95px] sm:h-[110px] bg-white rounded-lg border border-slate-200/90 p-2 flex items-center justify-center overflow-hidden shadow-2xs">
+                      <img
+                        :src="currentSpasiOption.image"
+                        :alt="currentSpasiOption.labelId"
+                        class="w-full h-full object-contain transition-all duration-300"
+                        loading="lazy"
+                      />
+                    </div>
+
+                    <!-- Deskripsi Singkat Spasi -->
+                    <p class="text-[11px] text-slate-600 leading-relaxed font-medium">
+                      {{ locale === 'en' ? currentSpasiOption.descEn : currentSpasiOption.descId }}
+                    </p>
+                  </div>
                 </div>
               </div>
 
@@ -1622,7 +1704,7 @@ Terima kasih.`
                   <h4 class="text-xs sm:text-sm font-bold text-slate-800">
                     <span v-if="activeTab === 'rangkaAtap'">{{ locale === 'en' ? 'Roof Truss Structure' : 'Visualisasi Struktur Atap' }}</span>
                     <span v-else-if="activeTab === 'kebutuhanAtap'">{{ locale === 'en' ? 'Roof Covering Layout' : 'Pola Pasang Penutup Atap' }}</span>
-                    <span v-else-if="activeTab === 'paraPara'">{{ locale === 'en' ? 'Trellis Slats Grid' : 'Rancangan Grid Para-Para' }}</span>
+                    <span v-else-if="activeTab === 'paraPara'">{{ paraParaVisualMode === 'anatomi' ? (locale === 'en' ? 'Suspension System Anatomy' : 'Anatomi Struktur Sistem Gantung') : (locale === 'en' ? 'Trellis Slats Grid' : 'Rancangan Grid Para-Para') }}</span>
                     <span v-else-if="activeTab === 'furing'">{{ locale === 'en' ? 'Furring Ceiling Framing' : 'Pola Rangka Plafon Furing' }}</span>
                   </h4>
                 </div>
@@ -1632,8 +1714,33 @@ Terima kasih.`
                 </span>
               </div>
 
-              <!-- SVG Canvas -->
-              <div class="w-full h-[220px] flex items-center justify-center my-4 overflow-visible">
+              <!-- Tab Switcher khusus Para-Para (Opsi 1) -->
+              <div v-if="activeTab === 'paraPara'" class="mt-3 flex items-center p-1 bg-white border border-slate-200 rounded-xl gap-1 shadow-2xs">
+                <button
+                  type="button"
+                  @click="paraParaVisualMode = 'grid'"
+                  class="flex-1 py-1.5 px-2.5 rounded-lg text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer"
+                  :class="paraParaVisualMode === 'grid' ? 'bg-red-600 text-white shadow-xs' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'"
+                >
+                  <Grid :size="13" />
+                  <span>{{ locale === 'en' ? '2D Grid Layout' : 'Denah Grid 2D' }}</span>
+                </button>
+                <button
+                  type="button"
+                  @click="paraParaVisualMode = 'anatomi'"
+                  class="flex-1 py-1.5 px-2.5 rounded-lg text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer"
+                  :class="paraParaVisualMode === 'anatomi' ? 'bg-red-600 text-white shadow-xs' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'"
+                >
+                  <Layers :size="13" />
+                  <span>{{ locale === 'en' ? '3D Anatomy' : 'Anatomi Rangka (3D)' }}</span>
+                </button>
+              </div>
+
+              <!-- SVG Canvas (Tampil saat bukan tab Para-Para atau saat mode Grid) -->
+              <div
+                v-if="activeTab !== 'paraPara' || paraParaVisualMode === 'grid'"
+                class="w-full h-[220px] flex items-center justify-center my-4 overflow-visible"
+              >
                 <svg viewBox="0 0 500 260" class="w-full h-full drop-shadow-sm overflow-visible">
                   <defs>
                     <marker id="arrow-red" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
@@ -1799,13 +1906,47 @@ Terima kasih.`
                 </svg>
               </div>
 
+              <!-- 3D Anatomy Diagram for Para-Para (Opsi 1) -->
+              <div
+                v-else-if="activeTab === 'paraPara' && paraParaVisualMode === 'anatomi'"
+                class="w-full flex flex-col items-center justify-center my-3"
+              >
+                <div class="relative w-full rounded-xl overflow-hidden border border-slate-200 bg-white p-2.5 group shadow-2xs">
+                  <img
+                    src="/kalkulator/para-para/keterangan-para-para.png"
+                    alt="Diagram Anatomi Rangka Para-Para Kencana"
+                    class="w-full h-[200px] sm:h-[220px] object-contain cursor-zoom-in transition-transform duration-300 group-hover:scale-[1.02]"
+                    @click="isParaParaModalOpen = true"
+                  />
+                  <button
+                    type="button"
+                    @click="isParaParaModalOpen = true"
+                    class="absolute bottom-2.5 right-2.5 bg-slate-900/85 hover:bg-slate-900 text-white text-[10px] font-semibold px-2 py-1 rounded-md backdrop-blur-xs flex items-center gap-1 transition-all cursor-pointer shadow-md"
+                  >
+                    <Maximize2 :size="11" />
+                    <span>{{ locale === 'en' ? 'Enlarge' : 'Perbesar' }}</span>
+                  </button>
+                </div>
+                <p class="text-[10px] text-slate-500 text-center mt-2 flex items-center justify-center gap-1 font-medium">
+                  <Info :size="12" class="text-red-500 shrink-0" />
+                  <span>{{ locale === 'en' ? 'Components: Bracket (L), Tie Rod M4, Hanger, & Slats.' : 'Komponen: Braket (L), Tie Rod M4, Hanger Plafon, & Kisi-kisi.' }}</span>
+                </p>
+              </div>
+
               <!-- Visualizer Footer Specs -->
               <div class="pt-3 border-t border-slate-200/80 text-[11px] text-slate-500 flex items-center justify-between">
                 <span class="flex items-center gap-1 font-semibold text-slate-700">
                   <Compass :size="13" class="text-red-600" />
                   {{ locale === 'en' ? 'Kencana Geometric Precision' : 'Presisi Geometris Kencana' }}
                 </span>
-                <span class="text-slate-400">{{ locale === 'en' ? 'Dimensions updated automatically' : 'Dimensi diperbarui otomatis' }}</span>
+                <span class="text-slate-400">
+                  <span v-if="activeTab === 'paraPara' && paraParaVisualMode === 'anatomi'">
+                    {{ locale === 'en' ? '3D Technical Cutaway Diagram' : 'Diagram Potongan 3D Komponen' }}
+                  </span>
+                  <span v-else>
+                    {{ locale === 'en' ? 'Dimensions updated automatically' : 'Dimensi diperbarui otomatis' }}
+                  </span>
+                </span>
               </div>
             </div>
 
@@ -2272,6 +2413,58 @@ Terima kasih.`
       </div>
     </div>
   </div>
+
+  <!-- Modal Lightbox Keterangan Anatomi Para-Para -->
+  <Teleport to="body">
+    <div
+      v-if="isParaParaModalOpen"
+      class="fixed inset-0 z-[9999] bg-black/80 backdrop-blur-xs flex items-center justify-center p-4 sm:p-6 animate-fadeIn"
+      @click.self="isParaParaModalOpen = false"
+    >
+      <div class="relative bg-white rounded-2xl max-w-4xl w-full p-4 sm:p-6 shadow-2xl flex flex-col max-h-[90vh]">
+        <!-- Header Modal -->
+        <div class="flex items-center justify-between pb-3 border-b border-slate-200">
+          <div>
+            <h3 class="text-sm sm:text-base font-bold text-slate-900 flex items-center gap-2">
+              <Layers :size="18" class="text-red-600" />
+              {{ locale === 'en' ? 'Trellis Ceiling Suspension System Anatomy' : 'Anatomi Struktur Sistem Gantung Plafon Para-Para' }}
+            </h3>
+            <p class="text-xs text-slate-500 mt-0.5">
+              {{ locale === 'en' ? 'Component breakdown: Bracket (L), Tie Rod M4, Ceiling Hanger, and Hollow Profile' : 'Rincian komponen: Braket (L), Tie Rod M4, Hanger Plafon, dan Profil Hollow Para-Para' }}
+            </p>
+          </div>
+          <button
+            type="button"
+            @click="isParaParaModalOpen = false"
+            class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600 transition-colors cursor-pointer"
+          >
+            <X :size="18" />
+          </button>
+        </div>
+
+        <!-- Body Modal: Image -->
+        <div class="my-4 overflow-auto flex-1 flex items-center justify-center bg-slate-50 rounded-xl p-2 sm:p-4 border border-slate-200/80">
+          <img
+            src="/kalkulator/para-para/keterangan-para-para.png"
+            alt="Diagram Lengkap Anatomi Rangka Para-Para Kencana"
+            class="max-w-full max-h-[65vh] object-contain rounded-lg"
+          />
+        </div>
+
+        <!-- Footer Modal -->
+        <div class="pt-3 border-t border-slate-200 flex items-center justify-between text-xs text-slate-500">
+          <span>{{ locale === 'en' ? 'Original PT Kencana Maju Bersama Technical Specification' : 'Spesifikasi Teknis Orisinal PT Kencana Maju Bersama' }}</span>
+          <button
+            type="button"
+            @click="isParaParaModalOpen = false"
+            class="px-4 py-1.5 bg-slate-900 text-white rounded-lg font-bold hover:bg-slate-800 transition-colors cursor-pointer"
+          >
+            {{ locale === 'en' ? 'Close' : 'Tutup' }}
+          </button>
+        </div>
+      </div>
+    </div>
+  </Teleport>
 </template>
 
 <style scoped>
