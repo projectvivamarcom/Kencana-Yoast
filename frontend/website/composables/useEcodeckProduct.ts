@@ -33,7 +33,6 @@ export const useEcodeckProduct = () => {
   const navSections = computed<NavSectionItem[]>(() => [
     { id: 'Spesifikasi', label: isEn.value ? 'Specifications' : 'Spesifikasi' },
     { id: 'Fitur&Keunggulan', label: isEn.value ? 'Features & Advantages' : 'Fitur & Keunggulan' },
-    { id: 'Tipe', label: isEn.value ? 'Types & Specifications' : 'Tipe & Spesifikasi' },
     { id: 'Aksesoris&Penunjang', label: isEn.value ? 'Accessories & Support' : 'Aksesori & Penunjang' },
     { id: 'ProdukTerkait', label: isEn.value ? 'Related Products' : 'Produk Terkait' },
     { id: 'Instalasi', label: isEn.value ? 'Installation' : 'Instalasi' }

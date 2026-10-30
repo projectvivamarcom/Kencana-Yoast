@@ -118,7 +118,6 @@ export const useLouvreProduct = () => {
   const navSections = computed<LouvreNavSection[]>(() => [
     { id: 'Spesifikasi', label: isEn.value ? 'Specifications' : 'Spesifikasi' },
     { id: 'Fitur', label: isEn.value ? 'Features & Benefits' : 'Fitur & Keunggulan' },
-    { id: 'Tipe', label: isEn.value ? 'Types' : 'Tipe' },
     { id: 'Aksesori', label: isEn.value ? 'Accessories & Support' : 'Aksesori & Penunjang' },
     { id: 'Instalasi', label: isEn.value ? 'Installation' : 'Instalasi' }
   ])

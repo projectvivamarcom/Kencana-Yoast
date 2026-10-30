@@ -31,15 +31,18 @@ const onScroll = () => {
     isScrollTicking = true
     window.requestAnimationFrame(() => {
       const scrollPosition = window.pageYOffset + 200
-      for (let i = props.sections.length - 1; i >= 0; i--) {
-        const section = props.sections[i]
-        const el = document.getElementById(section.id)
-        if (el) {
-          const top = el.getBoundingClientRect().top + window.pageYOffset
-          if (top <= scrollPosition) {
-            emit('update:activeSection', section.id)
-            break
-          }
+      const elements = props.sections
+        .map(sec => {
+          const el = document.getElementById(sec.id)
+          return el ? { id: sec.id, top: el.getBoundingClientRect().top + window.pageYOffset } : null
+        })
+        .filter((item): item is { id: string; top: number } => item !== null)
+        .sort((a, b) => b.top - a.top)
+
+      for (const item of elements) {
+        if (item.top <= scrollPosition) {
+          emit('update:activeSection', item.id)
+          break
         }
       }
       isScrollTicking = false

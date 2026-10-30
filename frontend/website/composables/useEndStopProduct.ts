@@ -28,7 +28,6 @@ export const useEndStopProduct = () => {
   const navSections: NavSectionItem[] = [
     { id: 'Spesifikasi', label: 'Spesifikasi' },
     { id: 'Fitur&Keunggulan', label: 'Fitur & Keunggulan' },
-    { id: 'Tipe', label: 'Tipe' },
     { id: 'Aksesoris&Penunjang', label: 'Aksesori & Penunjang' },
     { id: 'Instalasi', label: 'Instalasi' }
   ]

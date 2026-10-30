@@ -52,7 +52,6 @@ export const useCeilingProduct = () => {
   const navSections = computed<NavSectionItem[]>(() => [
     { id: 'Spesifikasi', label: isEn.value ? 'Specifications' : 'Spesifikasi' },
     { id: 'Fitur&Keunggulan', label: isEn.value ? 'Features & Benefits' : 'Fitur & Keunggulan' },
-    { id: 'Tipe', label: isEn.value ? 'Types' : 'Tipe' },
     { id: 'Aksesoris&Penunjang', label: isEn.value ? 'Accessories & Support' : 'Aksesori & Penunjang' },
     { id: 'Instalasi', label: isEn.value ? 'Installation' : 'Instalasi' }
   ])

@@ -952,7 +952,7 @@ export const SPEC_LABELS_EN: ProductTextMap = {
   'warna': 'Color',
   'pilihan warna': 'Color Options',
   'finishing': 'Finishing',
-  'varian finishing': 'Finishing Variants',
+  'varian finishing': 'Color',
   'koleksi resmi kencana': 'Official KENCANA Collection',
   'varian modular': 'Modular Variants',
   'dimensi profil kisi-kisi': 'Grille Profile Dimensions',

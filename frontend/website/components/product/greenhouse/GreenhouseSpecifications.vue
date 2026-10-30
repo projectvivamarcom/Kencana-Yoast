@@ -102,7 +102,7 @@ const resetCamera = () => {
       </div>
     </div>
 
-    <!-- 2 kolom: 3D viewer (kiri) + spesifikasi & finishing (kanan), tinggi sejajar -->
+    <!-- 2 kolom: 3D viewer (kiri) + spesifikasi & warna (kanan), tinggi sejajar -->
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-10 items-stretch">
       <!-- KIRI: 3D Model Viewer -->
       <div
@@ -155,7 +155,7 @@ const resetCamera = () => {
         </div>
       </div>
 
-      <!-- KANAN: Tabel spesifikasi & finishing -->
+      <!-- KANAN: Tabel spesifikasi & warna -->
       <div data-reveal="fade-left" data-reveal-delay="100" class="flex flex-col justify-center space-y-5 sm:space-y-6">
         <!-- Clean Typography Mode matching user reference -->
         <div v-if="cleanTypography" class="space-y-4 sm:space-y-5">
@@ -192,7 +192,7 @@ const resetCamera = () => {
         </div>
 
         <div v-if="swatches && swatches.length" class="flex flex-wrap items-center gap-3">
-          <span class="text-xs font-bold text-slate-700 shrink-0">{{ t('product_page.finishing') }}</span>
+          <span class="text-xs font-bold text-slate-700 shrink-0">{{ t('product_page.color') }}</span>
           <div class="inline-flex flex-wrap items-center gap-2">
             <div
               v-for="swatch in swatches"

@@ -30,7 +30,6 @@ export const useCnpBajaHitamProduct = () => {
   const navSections: NavSectionItem[] = [
     { id: 'Spesifikasi', label: 'Spesifikasi' },
     { id: 'Fitur&Keunggulan', label: 'Fitur & Keunggulan' },
-    { id: 'Tipe', label: 'Tipe & Dimensi' },
     { id: 'Aksesoris&Penunjang', label: 'Aksesori & Penunjang' },
     { id: 'ProdukTerkait', label: 'Produk Terkait' },
     { id: 'Instalasi', label: 'Instalasi' }

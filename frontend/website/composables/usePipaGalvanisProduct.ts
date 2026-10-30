@@ -56,7 +56,6 @@ export const usePipaGalvanisProduct = () => {
   const navSections = computed<NavSectionItem[]>(() => [
     { id: 'Spesifikasi', label: isEn.value ? 'Specifications' : 'Spesifikasi' },
     { id: 'Fitur&Keunggulan', label: isEn.value ? 'Features & Advantages' : 'Fitur & Keunggulan' },
-    { id: 'Tipe', label: isEn.value ? 'Profile Types' : 'Tipe' },
     { id: 'Aksesoris&Penunjang', label: isEn.value ? 'Accessories & Support' : 'Aksesori & Penunjang' },
     { id: 'Instalasi', label: isEn.value ? 'Installation' : 'Instalasi' }
   ])

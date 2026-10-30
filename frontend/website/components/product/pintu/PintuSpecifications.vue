@@ -110,7 +110,10 @@ defineExpose({
     </div>
 
     <!-- Main 2-Column Section: Varian Pintu Showcase (Left) + Specifications & Swatches (Right) -->
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-10 items-center">
+    <div
+      id="Tipe"
+      class="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-10 items-center scroll-mt-28 sm:scroll-mt-32"
+    >
       <!-- LEFT COLUMN: Interactive Varian Pintu Showcase (Replacing 3D viewer) -->
       <div
         data-reveal="fade-right"
@@ -207,7 +210,7 @@ defineExpose({
         <div v-if="swatches && swatches.length > 0" class="pt-1">
           <div class="flex items-center gap-2.5 sm:gap-3 flex-wrap">
             <span class="text-xs font-bold text-slate-700 shrink-0">
-              {{ isEn ? 'Finishing Variants' : 'Varian Finishing' }}
+              {{ isEn ? 'Color' : 'Warna' }}
             </span>
 
             <!-- Rounded Pill Capsule holding circular swatches -->
@@ -228,7 +231,7 @@ defineExpose({
                       ? 'ring-2 ring-red-600 ring-offset-1 scale-110 shadow-sm border border-transparent'
                       : 'hover:scale-110 hover:shadow-xs border border-black/10'
                   ]"
-                  :aria-label="`${isEn ? 'Select finishing' : 'Pilih finishing'} ${swatch.name}`"
+                  :aria-label="`${isEn ? 'Select color' : 'Pilih warna'} ${swatch.name}`"
                 >
                   <img
                     :src="swatch.icon"
