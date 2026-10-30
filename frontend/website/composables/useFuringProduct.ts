@@ -237,7 +237,7 @@ export const useFuringProduct = () => {
     {
       name: 'Mur M4 & Ring Pengunci Level',
       subtitle: 'Pengatur Ketinggian & Pengunci Suspensi',
-      image: '/assets/roofing-walling/atap/ecoclip-baut-waferhead-clean.png',
+      image: '/images/products/para-para/acc-mur-clean.png',
       badge: 'Fastener Mur',
       description:
         'Mur heksagonal dan washer penahan untuk menyetel ketinggian dan mengunci level kerataan rangka plafon gantung.',

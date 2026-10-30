@@ -182,24 +182,12 @@ export const useEcosnapProduct = () => {
         { label: 'Ukuran', value: '12-14 x 20 mm / 50 mm' },
         { label: 'Lapisan', value: 'Ruspert Anti Karat Tropis' }
       ]
-    },
-    {
-      name: 'Baut Waferhead SDS Kencana',
-      subtitle: 'Baut Kepala Pipih Rata',
-      image: '/assets/roofing-walling/atap/ecoclip-baut-waferhead-clean.png',
-      badge: 'Low-Profile Head',
-      description:
-        'Baut berprofil kepala tipis rata yang menjamin tidak timbul tonjolan ganjalan di balik sayap atap saat lembaran Ecosnap dikancingkan.',
-      specs: [
-        { label: 'Tipe Kepala', value: 'Wafer Head Pipih Rata' },
-        { label: 'Kelebihan', value: 'Rata Sempurna & Kuat Cengkeram' }
-      ]
     }
   ]
 
   // Step-by-step installation instructions in pure HTML code
   const installationSteps: string[] = [
-    'Pasang modul fixing snap pertama pada gording dengan perataan jarak presisi sesuai modul 445 mm menggunakan baut SDS waferhead.',
+    'Pasang modul fixing snap pertama pada gording dengan perataan jarak presisi sesuai modul 445 mm menggunakan baut SDS.',
     'Posisikan lembaran Ecosnap pertama dan tekan sayap gelombang atap ke klip fixing snap hingga terdengar bunyi klik rapat.',
     'Kaitkan sayap lembaran kedua di atas rusuk sayap pertama hingga sistem snap-lock terkunci seragam dari ujung bubungan ke talang.',
     'Periksa kelurusan dan kerapatan sambungan sepanjang garis lembaran untuk menjamin kekedapan air 100% dan estetika optimal.'

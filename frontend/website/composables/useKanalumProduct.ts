@@ -188,7 +188,7 @@ export const useKanalumProduct = () => {
     {
       name: 'Gording Cleat (Plat Siku Dudukan)',
       subtitle: isEn.value ? 'Beam Connection Bolted Cleat Plate' : 'Plat Kupingan Baut Sambungan Balok',
-      image: '/assets/roofing-walling/atap/ecoclip-baut-waferhead-clean.png',
+      image: '/assets/struktural/card-clean-furing-bracket.png',
       badge: 'Cleat Connector',
       description: isEn.value ? 'Connecting bracket plate between WF portal beams and Kanalum purlins.' : 'Plat dudukan sambungan baut antara balok WF portal dan profil kanalum.',
       specs: [

@@ -260,7 +260,7 @@ export const useWallAngleProduct = () => {
     {
       name: isEn.value ? 'Concrete Nails & Wall Plugs' : 'Paku Beton & Fischer',
       subtitle: isEn.value ? 'Fasteners to Brick / Plaster Walls' : 'Pengencang Siku ke Dinding Bata / Plesteran',
-      image: '/assets/roofing-walling/atap/ecoclip-baut-waferhead-clean.png',
+      image: '/images/products/para-para/acc-paku-clean.png',
       badge: 'Wall Fastener',
       description: isEn.value
         ? 'High-tensile steel fasteners to secure the vertical flange of the Wall Angle permanently to masonry walls.'

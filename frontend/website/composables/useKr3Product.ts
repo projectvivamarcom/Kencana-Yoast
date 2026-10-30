@@ -194,7 +194,7 @@ export const useKr3Product = () => {
     'Pastikan jarak gording diperhitungkan secara akurat sesuai ketebalan BMT dan bentang bidang atap KR-3.',
     'Pasang lembaran pertama tegak lurus dengan garis tirisan dan kunci baut SDS pada puncak rusuk gelombang.',
     'Cek alur kapiler sambungan overlap agar tidak terjepit atau melintir saat sekrup dikencangkan.',
-    'Pasang sekrup jahit waferhead di antara bentang gording untuk memastikan sambungan tumpangan terkunci rapat.'
+    'Pasang sekrup jahit di antara bentang gording untuk memastikan sambungan tumpangan terkunci rapat.'
   ]
 
   const productData = {

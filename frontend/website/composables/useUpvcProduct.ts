@@ -39,8 +39,15 @@ export const useUpvcProduct = () => {
       id: 'putih-doff',
       name: 'Putih Doff (Solid White)',
       bgPattern: '/assets/roofing-walling/atap/swatch-clean-putih-doff.png',
-      maskImage: '/assets/roofing-walling/atap/Mask-group-1-5-300x216.png',
+      maskImage: '/assets/roofing-walling/atap/Mask-group-putih-doff-300x216.png',
       description: 'Putih Doff Penolak Panas Maksimal'
+    },
+    {
+      id: 'biru-doff',
+      name: 'Biru Doff (Solid Blue)',
+      bgPattern: '/assets/roofing-walling/atap/swatch-clean-biru-doff.png',
+      maskImage: '/assets/roofing-walling/atap/Mask-group-biru-doff-300x216.png',
+      description: 'Biru Doff Sejuk Estetik'
     }
   ]
 

@@ -248,25 +248,12 @@ export const useEcoclipProduct = () => {
         { label: 'Ujung', value: 'Mata Bor Self-Drilling' },
         { label: 'Lapisan', value: 'Ruspert Anti Karat ber-Ring EPDM' }
       ]
-    },
-    {
-      name: 'Baut Waferhead',
-      subtitle: 'Baut Kepala Datar Flange Lebar',
-      image: '/assets/roofing-walling/atap/ecoclip-baut-waferhead-clean.png',
-      badge: 'Kepala Datar Lebar',
-      description:
-        'Baut yang memiliki kepala datar dengan permukaan sedikit melebar ini dirancang untuk mengencangkan berbagai jenis bahan, terutama logam tipis, lembaran logam, atap, dan rangka kayu.',
-      specs: [
-        { label: 'Ukuran', value: '10 x 35 | 10 x 22 | 10 x 16' },
-        { label: 'Kepala', value: 'Wafer Head / Flange Lebar' },
-        { label: 'Aplikasi', value: 'Pengikatan klip strap ke gording' }
-      ]
-    },
+    }
   ]
 
   const installationSteps = [
     'Ukur dan tandai jarak penempatan klip fixing strap pada gording sesuai modul 690 mm atau 1000 mm.',
-    'Kencangkan fixing strap ke rangka gording menggunakan Baut Waferhead atau Drilling Screw SDS.',
+    'Kencangkan fixing strap ke rangka gording menggunakan Drilling Screw SDS.',
     'Kaitkan rusuk pertama lembaran Ecoclip pada klip hingga terdengar bunyi klik interlocking rapat dan kencang.',
     'Gunakan alat penekan (crimping tool) pada sambungan overlap untuk memastikan penguncian sempurna di sepanjang bentang atap.'
   ]

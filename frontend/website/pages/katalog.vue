@@ -644,7 +644,7 @@ const rawTableOfContents = [
   { page: 23, titleId: 'Nok Lengkung, Nok SPC 450, Nok Cropping', titleEn: 'Curved Ridge, SPC 450 Ridge, Cropping Ridge' },
   { page: 24, titleId: 'Nok Standar Segitiga, Nok Bulat, Nok Genteng', titleEn: 'Triangle Ridge, Round Ridge, Tile Ridge' },
   { page: 25, titleId: 'Bubble Insulation (KI-01 BM, KI-01 BAC, KIA-1000 Lite)', titleEn: 'Bubble Insulation (KI-01 BM, KI-01 BAC, KIA-1000 Lite)' },
-  { page: 26, titleId: 'Baut Pendukung (Baut SDS & Baut Waferhead)', titleEn: 'Support Screws (SDS Screws & Waferhead Screws)' },
+  { page: 26, titleId: 'Baut Pendukung (Baut SDS)', titleEn: 'Support Screws (SDS Screws)' },
   { page: 27, titleId: 'Kategori Struktural Dek', titleEn: 'Structural Deck Category' },
   { page: 28, titleId: 'Floordeck (Ecodeck 1000, Ecodeck NT 1000, KF 620)', titleEn: 'Floordeck (Ecodeck 1000, Ecodeck NT 1000, KF 620)' },
   { page: 29, titleId: 'Aksesori Dek (End Stop)', titleEn: 'Deck Accessories (End Stop)' },

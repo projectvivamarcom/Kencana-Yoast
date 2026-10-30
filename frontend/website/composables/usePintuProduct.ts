@@ -541,7 +541,7 @@ export const usePintuProduct = () => {
     {
       name: isEn.value ? 'Heavy-Duty Ball Bearing Hinges' : 'Engsel Heavy-Duty Ball Bearing',
       subtitle: isEn.value ? 'Smooth & Silent Swing System' : 'Sistem Ayunan Putar Halus & Senyap',
-      image: '/assets/img/produk-baut-waferhead.png',
+      image: '/assets/pintu/km-classic/Group-48096474.png',
       description: isEn.value
         ? 'Stainless steel hinges with precision ball bearings. Smoothly holds door weight for decades without sagging or squeaking.'
         : 'Engsel baja anti karat dengan bantalan ball-bearing presisi. Mampu menopang bobot pintu secara stabil puluhan tahun tanpa kendur, seret, maupun menimbulkan bunyi berderit.',

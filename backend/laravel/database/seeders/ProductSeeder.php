@@ -1258,12 +1258,6 @@ class ProductSeeder extends Seeder
                             'subtitle' => 'Rangka Penggantung',
                             'image' => '/assets/img/produk-hollow-aksesoris.png',
                             'description' => 'Hollow baja ringan Zinium G550 untuk konstruksi rangka plafon presisi, lurus, dan kuat menahan beban panel.'
-                        ],
-                        [
-                            'name' => 'Baut Waferhead Khusus',
-                            'subtitle' => 'Fiksasi & Pengikat',
-                            'image' => '/assets/img/produk-baut-waferhead.png',
-                            'description' => 'Baut berkepala pipih rata untuk mengencangkan panel ceiling tanpa menonjol dan tidak mengganggu interlocking.'
                         ]
                     ],
                     'video_url' => 'https://www.youtube.com/watch?v=0h5G2cW3Npk',

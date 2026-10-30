@@ -133,7 +133,7 @@ useHead({
         />
       </div>
 
-      <!-- Aksesoris & Penunjang: Baut Waferhead, Drilling Screw -->
+      <!-- Aksesoris & Penunjang: Drilling Screw -->
       <GreenhouseAccessories
         :accessories="accessories"
       />

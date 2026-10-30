@@ -1168,6 +1168,9 @@ export const COLOR_NAMES_EN: ProductTextMap = {
   'netral': 'Natural Silver (Zinium)',
   'netral zinium': 'Natural Silver (Zinium)',
   'putih doff': 'Matte White',
+  'putih doff (solid white)': 'Matte White (Solid White)',
+  'biru doff': 'Matte Blue',
+  'biru doff (solid blue)': 'Matte Blue (Solid Blue)',
   'putih': 'White',
   'abu-abu': 'Grey',
   'hitam': 'Black'

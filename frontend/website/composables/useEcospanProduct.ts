@@ -202,18 +202,6 @@ export const useEcospanProduct = () => {
       ]
     },
     {
-      name: 'Baut Waferhead',
-      subtitle: 'Baut Jahit Sisi Overlap',
-      image: '/assets/roofing-walling/atap/ecoclip-baut-waferhead-clean.png',
-      badge: 'Overlap Stitching',
-      description:
-        'Baut jahit pengikat antar rusuk tumpangan (overlapping) samping untuk mencegah perenggangan akibat getaran angin.',
-      specs: [
-        { label: 'Ukuran', value: '10-16 x 16 mm' },
-        { label: 'Fungsi', value: 'Jahit Overlap Sambungan Rusuk' }
-      ]
-    },
-    {
       name: 'Insulasi Peredam Panas & Suara',
       subtitle: 'Thermal & Acoustic Shield',
       image: '/assets/roofing-walling/atap/atap-insulasi-clean.png',
@@ -232,7 +220,7 @@ export const useEcospanProduct = () => {
     'Mulai perakitan dari ujung bawah bidang atap dengan arah tumpangan (overlap) berlawanan dari arah datangnya angin dominan.',
     'Pasang lembaran pertama tegak lurus dengan garis tirisan dan kunci menggunakan baut SDS Kencana pada puncak rusuk gelombang.',
     'Tempatkan lembaran berikutnya dengan memastikan alur kapiler pada rusuk overlap saling menangkup tanpa terjepit.',
-    'Pasang baut jahit waferhead pada setiap pertemuan overlap di antara gording untuk menjaga kekedapan jangka panjang.'
+    'Pasang baut jahit pada setiap pertemuan overlap di antara gording untuk menjaga kekedapan jangka panjang.'
   ]
 
   const productData = {

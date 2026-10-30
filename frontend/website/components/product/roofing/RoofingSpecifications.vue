@@ -253,6 +253,11 @@ const colorConfig: Record<string, ColorVariantData> = {
     roughness: 0.5,
     metallic: 0.05
   },
+  'biru': {
+    factor: [0.15, 0.45, 0.90, 1.0],
+    roughness: 0.5,
+    metallic: 0.05
+  },
   'semi-transparan': {
     factor: [0.92, 0.95, 1.0, 0.85],
     roughness: 0.2,

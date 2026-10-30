@@ -227,7 +227,7 @@ export const useKf620Product = () => {
     {
       name: 'Shear Connector / Stud Bolt',
       subtitle: 'Baut Angkur Geser Balok Komposit',
-      image: '/assets/roofing-walling/atap/ecoclip-baut-waferhead-clean.png',
+      image: '/assets/pendukung/baut_dynabolt_hd.png',
       badge: 'Angkur Komposit',
       description:
         'Baut stud baja yang dilas tembus melintasi floordeck ke sayap balok untuk menyatukan kerja struktur balok-pelat beton.',

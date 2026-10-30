@@ -154,7 +154,7 @@ export const useAircladProduct = () => {
         'Sekrup SDS anti karat untuk mengikat lidah panel Airclad ke rangka sub-girt hollow baja ringan secara kokoh.',
       specs: [
         { label: 'Ukuran', value: '10-16 x 20 mm' },
-        { label: 'Kepala Baut', value: 'Waferhead Low Profile' }
+        { label: 'Kepala Baut', value: 'Low Profile' }
       ]
     }
   ]

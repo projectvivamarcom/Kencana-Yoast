@@ -161,7 +161,7 @@ export const useAtapLengkungProduct = () => {
     'Pastikan kelengkungan rangka busur gording telah sesuai dengan radius pesanan lembaran atap lengkung.',
     'Posisikan lembaran pertama mengikuti busur lengkung dari bawah ke puncak kubah.',
     'Kunci sambungan rusuk overlap samping dengan sekrup SDS Kencana pada setiap tumpuan gording melingkar.',
-    'Pasang baut jahit waferhead pada sayap overlap untuk menjaga kerapatan busur di antara bentang tumpuan.'
+    'Pasang baut jahit pada sayap overlap untuk menjaga kerapatan busur di antara bentang tumpuan.'
   ]
 
   const productData = {

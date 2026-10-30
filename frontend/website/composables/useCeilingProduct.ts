@@ -144,17 +144,6 @@ export const useCeilingProduct = () => {
         { label: isEn.value ? 'Color' : 'Warna', value: isEn.value ? 'Neutral' : 'Netral' },
         { label: 'Material', value: 'ZINIUM G550' }
       ]
-    },
-    {
-      name: isEn.value ? 'Waferhead Screws' : 'Baut Waferhead',
-      subtitle: isEn.value ? 'Fixation & Fastener' : 'Fiksasi & Pengikat',
-      image: '/assets/img/produk-baut-waferhead.png',
-      description: isEn.value
-        ? 'Flat-headed fasteners with slightly widened surface designed to fasten sheet metal, roofing, and frames securely.'
-        : 'Baut yang memiliki kepala datar dengan permukaan sedikit melebar ini dirancang untuk mengencangkan berbagai jenis bahan, terutama logam tipis, lembaran logam, atap, dan rangka kayu.',
-      specs: [
-        { label: isEn.value ? 'Size' : 'Ukuran', value: '10×35 | 10×22 | 10×16' }
-      ]
     }
   ])
 

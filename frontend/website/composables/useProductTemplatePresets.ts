@@ -204,22 +204,11 @@ export const TEMPLATE_PRESETS: Record<string, TemplatePresetContent> = {
             { label: 'Ukuran', value: '12x20 | 12x45 | 12x50' },
             { label: 'Lapisan', value: 'Anti Karat Ruspert Coating' }
           ]
-        },
-        {
-          name: 'Baut Waferhead',
-          subtitle: 'Baut Kepala Datar Flange Lebar',
-          image: '/assets/roofing-walling/atap/ecoclip-baut-waferhead-clean.png',
-          badge: 'Kepala Datar Lebar',
-          description: 'Baut berkepala datar lebar untuk mengunci klip fixing strap secara stabil tanpa tonjolan berlebih.',
-          specs: [
-            { label: 'Ukuran', value: '#10 x 19 mm' },
-            { label: 'Finishing', value: 'Zinc Plated' }
-          ]
         }
       ],
       installation_steps: [
         'Pemasangan dimulai dari sisi tepi atap berlawanan arah datangnya angin utama proyek.',
-        'Kaitkan klip fixing strap pertama pada gording rangka menggunakan baut waferhead atau SDS ber-ring.',
+        'Kaitkan klip fixing strap pertama pada gording rangka menggunakan baut SDS ber-ring.',
         'Tekan profil overlapping atap hingga terdengar bunyi klik sistem pengait interlocking terkunci rapat.',
         'Lakukan pengecekan kelurusan bentangan modul dan pasang aksesoris flashing penutup bubungan nok.'
       ]
@@ -333,7 +322,7 @@ export const TEMPLATE_PRESETS: Record<string, TemplatePresetContent> = {
         {
           name: 'Dynabolt M8 x 65 mm',
           subtitle: 'Angkur Pengikat Ring Balok Beton',
-          image: '/assets/greenhouse/acc-baut-waferhead.webp',
+          image: '/assets/pendukung/baut_dynabolt_hd.png',
           badge: 'Heavy Duty',
           description: 'Angkur pengunci dudukan kuda-kuda ke balok beton tumpuan bangunan.',
           specs: [
@@ -565,7 +554,7 @@ export const TEMPLATE_PRESETS: Record<string, TemplatePresetContent> = {
         {
           name: 'Aluminium Foil Tape 2 Inci',
           subtitle: 'Lakban Perekat Sambungan Tahan Panas',
-          image: '/assets/greenhouse/acc-baut-waferhead.webp',
+          image: '/assets/pendukung/bubble_foil_flat.png',
           badge: 'High Adhesion',
           description: 'Lakban aluminium murni dengan perekat akrilik tahan panas untuk menutup celah antar sambungan.',
           specs: [

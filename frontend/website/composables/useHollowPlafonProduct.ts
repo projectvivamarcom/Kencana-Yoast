@@ -255,7 +255,7 @@ export const useHollowPlafonProduct = () => {
     {
       name: 'Dynabolt & Ramset Anchor',
       subtitle: 'Angkur Pengikat Gantungan ke Dak Beton',
-      image: '/assets/roofing-walling/atap/ecoclip-baut-waferhead-clean.png',
+      image: '/assets/pendukung/baut_dynabolt_hd.png',
       badge: 'Base Anchor',
       description:
         'Baut angkur ekspansi baja berkekuatan tinggi untuk mengunci posisi kawat/rod penggantung plafon ke dak beton.',

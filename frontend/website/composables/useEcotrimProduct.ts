@@ -198,7 +198,7 @@ export const useEcotrimProduct = () => {
     'Pastikan struktur rangka atap atau gording telah terpasang sejajar dengan jarak bentang rekomendasi teknisi KENCANA.',
     'Pasang lembaran Ecotrim pertama tegak lurus terhadap garis talang dan pasang sekrup SDS pada rusuk gelombang puncak.',
     'Posisikan lembaran berikutnya dengan menumpangkan sisi rusuk overlapping hingga saling mengunci rapat.',
-    'Perkuat pertemuan sayap overlap dengan baut jahit waferhead setiap jarak 50 cm untuk mencegah celah kapilaritas akibat tiupan angin.'
+    'Perkuat pertemuan sayap overlap dengan baut jahit setiap jarak 50 cm untuk mencegah celah kapilaritas akibat tiupan angin.'
   ]
 
   const productData = {

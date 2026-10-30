@@ -121,8 +121,8 @@ export const usePendukungProducts = () => {
         category: isEn ? 'Fastener' : 'Baut',
         tagline: isEn ? 'Choosing Fastener Types' : 'Pemilihan Tipe Pengikat',
         description: isEn
-          ? 'Understand technical differences between hex head SDS screws for trusses and waferheads for partitions to ensure strong, non-stripping installations that resist corrosion for decades.'
-          : 'Kenali perbedaan teknis antara baut SDS hex head untuk truss dan waferhead untuk partisi agar hasil instalasi kuat, tidak mudah slek / dol, dan tahan korosi puluhan tahun.',
+          ? 'Understand technical differences between hex head SDS screws for trusses and partition screws to ensure strong, non-stripping installations that resist corrosion for decades.'
+          : 'Kenali perbedaan teknis antara baut SDS hex head untuk truss dan sekrup partisi agar hasil instalasi kuat, tidak mudah slek / dol, dan tahan korosi puluhan tahun.',
         href: '/proyek-kencana',
         image: '/assets/pendukung/3.png',
         badge: isEn ? 'Technical Guide' : 'Panduan Teknis'

@@ -207,7 +207,7 @@ export const useKr9Product = () => {
     'Mulai pemasangan dari sudut bawah bidang atap searah kemiringan menuju bubungan puncak.',
     'Kunci sambungan overlap samping dengan sekrup SDS Kencana setiap tumpuan gording reng.',
     'Pastikan alur pengaman sambungan overlap saling menangkup rapat tanpa terpuntir.',
-    'Gunakan baut jahit waferhead di antara jarak gording untuk memastikan sambungan terkunci sempurna.'
+    'Gunakan baut jahit di antara jarak gording untuk memastikan sambungan terkunci sempurna.'
   ]
 
   const productData = {

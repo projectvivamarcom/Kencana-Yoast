@@ -147,8 +147,8 @@ export function useGreenhouseProduct() {
         badge: isEn ? 'Fast Installation' : 'Instalasi Cepat',
         title: isEn ? 'Efficient Installation' : 'Pemasangan Efisien',
         description: isEn
-          ? 'U-channel profile with precision lock ridges makes it easy to install on greenhouse post frames or curved purlins with waferhead screws.'
-          : 'Profil kanal U dengan lekukan kuncian presisi memudahkan pemasangan ke rangka tiang maupun gording lengkung greenhouse dengan baut waferhead.',
+          ? 'U-channel profile with precision lock ridges makes it easy to install on greenhouse post frames or curved purlins with drilling screws.'
+          : 'Profil kanal U dengan lekukan kuncian presisi memudahkan pemasangan ke rangka tiang maupun gording lengkung greenhouse dengan drilling screw.',
         image: '/assets/greenhouse/spring-clip-detail-pemasangan.webp',
         imageAlt: isEn ? 'Efficient Installation Spring Clip' : 'Pemasangan Efisien Spring Clip'
       },
@@ -215,16 +215,6 @@ export function useGreenhouseProduct() {
     const isEn = locale.value === 'en'
     return [
       {
-        id: 'acc-baut-waferhead',
-        name: isEn ? 'Waferhead Screws' : 'Baut Waferhead',
-        badge: 'Fastener Hardware',
-        description: isEn
-          ? 'Flat head screw with slightly widened surface designed to fasten various types of materials, especially thin metal, sheet metal, roofing, and timber frames.'
-          : 'Baut yang memiliki kepala datar dengan permukaan sedikit melebar ini dirancang untuk mengencangkan berbagai jenis bahan, terutama logam tipis, lembaran logam, atap, dan rangka kayu.',
-        specs: isEn ? 'Size: 10×35 | 10×22 | 10×16' : 'Ukuran: 10×35 | 10×22 | 10×16',
-        image: '/assets/greenhouse/acc-baut-waferhead.webp'
-      },
-      {
         id: 'acc-drilling-screw',
         name: 'Drilling Screw',
         badge: 'Self-Drilling Screw',
@@ -240,12 +230,12 @@ export function useGreenhouseProduct() {
   const installationSteps = computed<string[]>(() => {
     const isEn = locale.value === 'en'
     return isEn ? [
-      'Install the Spring Clip rail profile on the greenhouse posts or purlin curves using waferhead screws or drilling screws every 30–50 cm.',
+      'Install the Spring Clip rail profile on the greenhouse posts or purlin curves using drilling screws every 30–50 cm.',
       'Spread the UV plastic or shading net across the frame surface until flat, taut, and free of ripples.',
       'Insert the spring wire (zig-zag wire) into the Spring Clip rail channel by pressing slowly and gradually from one end to the other.',
       'Inspect the lock along the rail span to ensure the plastic is securely clamped, windproof, and wrinkle-free.'
     ] : [
-      'Pasang profil rel Spring Clip pada tiang atau lengkungan gording kerangka greenhouse menggunakan baut waferhead atau drilling screw setiap 30–50 cm.',
+      'Pasang profil rel Spring Clip pada tiang atau lengkungan gording kerangka greenhouse menggunakan drilling screw setiap 30–50 cm.',
       'Bentangkan plastik UV atau paranet melintasi permukaan kerangka hingga rata, kencang, dan tidak bergelombang.',
       'Masukkan kawat spring wire (kawat zig-zag) ke dalam celah rel Spring Clip dengan menekan secara perlahan dan bertahap dari satu ujung ke ujung lainnya.',
       'Periksa kuncian sepanjang bentangan rel untuk memastikan plastik terjepit sempurna, kedap angin, dan tidak berkerut.'
