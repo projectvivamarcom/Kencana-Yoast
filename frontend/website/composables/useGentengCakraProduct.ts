@@ -40,7 +40,7 @@ export const useGentengCakraProduct = () => {
   const keyMetrics: RoofingMetric[] = [
     { label: 'Lebar Efektif', value: '800 mm' },
     { label: 'Tinggi Gelombang', value: '20 mm' },
-    { label: 'Ukuran Daun', value: '385 x 800 mm | 770 x 800 mm' },
+    { label: 'Ukuran Daun', value: '385 x 800 mm\n770 x 800 mm' },
     { label: 'Ketebalan', value: '0.25 - 0.40 mm' },
   ]
 

@@ -43,11 +43,11 @@ export const useUpvcProduct = () => {
       description: 'Putih Doff Penolak Panas Maksimal'
     },
     {
-      id: 'biru-doff',
-      name: 'Biru Doff (Solid Blue)',
+      id: 'biru',
+      name: 'Biru',
       bgPattern: '/assets/roofing-walling/atap/swatch-clean-biru-doff.png',
-      maskImage: '/assets/roofing-walling/atap/Mask-group-biru-doff-300x216.png',
-      description: 'Biru Doff Sejuk Estetik'
+      maskImage: '/assets/roofing-walling/atap/Mask-group-biru-300x216.png',
+      description: 'Biru Sejuk Estetik'
     }
   ]
 

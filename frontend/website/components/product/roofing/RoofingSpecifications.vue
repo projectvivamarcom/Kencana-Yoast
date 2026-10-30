@@ -31,9 +31,12 @@ const translateValue = (text?: string, label?: string): string => {
 
 const formatMetricValue = (val?: string): string => {
   if (!val) return ''
-  const trimmed = val.trim()
+  let trimmed = val.trim()
   if (/sesuai\s+pesanan.*ros/i.test(trimmed)) {
     return 'Custom'
+  }
+  if (trimmed.includes(' | ') && /\d+\s*x\s*\d+/i.test(trimmed)) {
+    trimmed = trimmed.replace(/\s*\|\s*/g, '\n')
   }
   return translateValue(trimmed)
 }
@@ -436,7 +439,7 @@ watch(activeModelIndex, () => {
           <span class="text-xs sm:text-[13px] font-normal sm:font-medium text-slate-600 mb-1.5 min-h-[18px] sm:min-h-[20px] flex items-center justify-center text-center">
             {{ translateLabel(metric.label) }}
           </span>
-          <span class="text-base sm:text-lg lg:text-xl xl:text-2xl font-bold text-[#C90000] tracking-tight leading-tight">
+          <span class="text-base sm:text-lg lg:text-xl xl:text-2xl font-bold text-[#C90000] tracking-tight leading-tight whitespace-pre-line">
             {{ formatMetricValue(metric.value) }}
           </span>
         </div>

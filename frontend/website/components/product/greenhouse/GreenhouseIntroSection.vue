@@ -136,19 +136,6 @@ withDefaults(
             </div>
           </div>
         </div>
-                :src="item.image"
-                :alt="item.imageAlt || item.title"
-                class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300"
-                loading="lazy"
-              />
-            </div>
-            <div class="pt-1 sm:pt-2">
-              <h4 class="text-xs sm:text-base lg:text-lg font-normal text-slate-800 leading-snug text-center line-clamp-2">
-                {{ item.title }}
-              </h4>
-            </div>
-          </div>
-        </div>
       </div>
     </div>
   </section>

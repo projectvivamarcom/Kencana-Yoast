@@ -46,18 +46,18 @@ export const useRoofingGentengProducts = () => {
       {
         id: 'genteng-cakra',
         name: isEn ? 'Cakra Metal Tile' : 'Genteng Cakra',
-        modelTag: 'Textured Granule',
-        category: 'pasir',
-        categoryLabel: isEn ? 'Sand-Coated Metal Tile' : 'Genteng Metal Pasir',
+        modelTag: isEn ? 'Multi-Wave' : 'Multi Gelombang',
+        category: 'polos',
+        categoryLabel: isEn ? 'Classic / Plain Metal Tile' : 'Genteng Metal Klasik / Polos',
         image: '/assets/roofing-walling/genteng/genteng-cakra.png',
         href: '/detail-produk-roofing-wailing-genteng-genteng-cakra',
         description: isEn
-          ? 'Natural stone-coated metal tile with elegant symmetrical curves. Superbly dampens rain noise and solar heat.'
-          : 'Genteng metal berlapis batuan pasir alami (stone coated) dengan profil lekuk simetris elegan. Meredam suara rintik hujan dan panas matahari secara superior.',
+          ? 'Color-coated high-capacity metal tile with symmetrical multi-wave curves. Effectively drains rainwater and minimizes leak risks.'
+          : 'Genteng metal berpenampilan mengkilap (color coated) dengan profil multi-gelombang simetris. Mampu menampung debit air hujan deras lebih optimal dan meminimalkan risiko kebocoran.',
         specs: [
           isEn ? 'Effective Width: 800 mm' : 'Lebar Efektif: 800 mm',
           isEn ? 'Wave Height: 20 mm' : 'Tinggi Gelombang: 20 mm',
-          isEn ? 'Dimensions: 385x800 | 770x800 mm' : 'Ukuran: 385x800 | 770x800 mm',
+          isEn ? 'Dimensions: 385x800 / 770x800 mm' : 'Ukuran: 385x800 / 770x800 mm',
           isEn ? 'Thickness: 0.25 - 0.40 mm' : 'Ketebalan: 0.25 - 0.40 mm'
         ]
       },
@@ -75,7 +75,7 @@ export const useRoofingGentengProducts = () => {
         specs: [
           isEn ? 'Effective Width: 800 mm' : 'Lebar Efektif: 800 mm',
           isEn ? 'Wave Height: 25 mm' : 'Tinggi Gelombang: 25 mm',
-          isEn ? 'Dimensions: 385x800 | 770x800 mm' : 'Ukuran: 385x800 | 770x800 mm',
+          isEn ? 'Dimensions: 385x800 / 770x800 mm' : 'Ukuran: 385x800 / 770x800 mm',
           isEn ? 'Thickness: 0.25 - 0.40 mm' : 'Ketebalan: 0.25 - 0.40 mm'
         ]
       },
@@ -94,15 +94,15 @@ export const useRoofingGentengProducts = () => {
           isEn ? 'Finish: Natural Stone Granules' : 'Finishing: Taburan Pasir Batu Alam',
           isEn ? 'Effective Width: 800 mm' : 'Lebar Efektif: 800 mm',
           isEn ? 'Thickness: 0.25 - 0.40 mm' : 'Ketebalan: 0.25 - 0.40 mm',
-          isEn ? 'Dimensions: 385x800 | 770x800 mm' : 'Ukuran: 385x800 | 770x800 mm'
+          isEn ? 'Dimensions: 385x800 / 770x800 mm' : 'Ukuran: 385x800 / 770x800 mm'
         ]
       },
       {
         id: 'genteng-toratora',
         name: isEn ? 'Tora-Tora Metal Tile' : 'Genteng Tora-Tora',
         modelTag: 'Modern Interlock',
-        category: 'pasir',
-        categoryLabel: isEn ? 'Sand-Coated Metal Tile' : 'Genteng Metal Pasir',
+        category: 'polos',
+        categoryLabel: isEn ? 'Classic / Plain Metal Tile' : 'Genteng Metal Klasik / Polos',
         image: '/assets/roofing-walling/genteng/genteng-toratora.png',
         href: '/detail-produk-roofing-wailing-genteng-genteng-tora-tora',
         description: isEn
@@ -111,7 +111,7 @@ export const useRoofingGentengProducts = () => {
         specs: [
           isEn ? 'Effective Width: 800 mm' : 'Lebar Efektif: 800 mm',
           isEn ? 'Wave Height: 15 mm' : 'Tinggi Gelombang: 15 mm',
-          isEn ? 'Dimensions: 385x800 | 770x800 mm' : 'Ukuran: 385x800 | 770x800 mm',
+          isEn ? 'Dimensions: 385x800 / 770x800 mm' : 'Ukuran: 385x800 / 770x800 mm',
           isEn ? 'Thickness: 0.25 - 0.40 mm' : 'Ketebalan: 0.25 - 0.40 mm'
         ]
       }
