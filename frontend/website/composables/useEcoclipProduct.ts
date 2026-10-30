@@ -104,7 +104,7 @@ export const useEcoclipProduct = () => {
     { label: 'Lebar Efektif', value: '690 mm & 1000 mm' },
     { label: 'Tinggi Gelombang', value: '37 mm' },
     { label: 'Ketebalan', value: '0.30 - 0.50 mm' },
-    { label: 'Panjang', value: 'Sesuai pesanan, di atas 14 m bisa ROS' },
+    { label: 'Panjang', value: 'Custom' },
   ]
 
   const specDetails: EcoclipSpecDetail[] = [

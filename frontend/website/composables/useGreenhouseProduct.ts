@@ -221,7 +221,7 @@ export function useGreenhouseProduct() {
         description: isEn
           ? 'Flat head screw with slightly widened surface designed to fasten various types of materials, especially thin metal, sheet metal, roofing, and timber frames.'
           : 'Baut yang memiliki kepala datar dengan permukaan sedikit melebar ini dirancang untuk mengencangkan berbagai jenis bahan, terutama logam tipis, lembaran logam, atap, dan rangka kayu.',
-        specs: isEn ? 'Size: 10×35, 10×22, 10×16' : 'Ukuran: 10×35, 10×22, 10×16',
+        specs: isEn ? 'Size: 10×35 | 10×22 | 10×16' : 'Ukuran: 10×35 | 10×22 | 10×16',
         image: '/assets/greenhouse/acc-baut-waferhead.webp'
       },
       {

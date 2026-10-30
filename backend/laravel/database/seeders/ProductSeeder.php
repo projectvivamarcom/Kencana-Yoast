@@ -227,7 +227,7 @@ class ProductSeeder extends Seeder
                     'specs' => [
                         ['label' => 'Panjang', 'value' => '6 meter'],
                         ['label' => 'Ketebalan', 'value' => '1.6 mm - 3.2 mm'],
-                        ['label' => 'Dimensi', 'value' => '100x50, 125x50, 150x50, 200x50 mm']
+                        ['label' => 'Dimensi', 'value' => '100x50 | 125x50 | 150x50 | 200x50 mm']
                     ],
                     'advantages' => [
                         'Kekuatan momen lentur tinggi untuk bentang gording atap lebar',
@@ -1312,7 +1312,7 @@ class ProductSeeder extends Seeder
                     'page_url' => '/detail-produk-dekoratif-para-para',
                     'sni_standard' => 'SNI 8399:2017',
                     'specs' => [
-                        ['label' => 'Dimensi Profil', 'value' => 'Custom Box 40x40, 50x100 mm'],
+                        ['label' => 'Dimensi Profil', 'value' => 'Custom Box 40x40 | 50x100 mm'],
                         ['label' => 'Bahan', 'value' => 'Zinium Galvalum G550']
                     ],
                     'advantages' => [
@@ -1367,7 +1367,7 @@ class ProductSeeder extends Seeder
                     'specs' => [
                         ['label' => 'Lapisan Anti Karat', 'value' => 'Ruspert Coating Tahan Karat 1000 Jam SST'],
                         ['label' => 'Tipe Kepala', 'value' => 'Hex Washer Head with EPDM Rubber'],
-                        ['label' => 'Ukuran Sekrup', 'value' => '10x19, 12x25, 12x50, 12x65 mm']
+                        ['label' => 'Ukuran Sekrup', 'value' => '10x19 | 12x25 | 12x50 | 12x65 mm']
                     ],
                     'advantages' => [
                         'Ujung Bor Super Tajam Menembus Baja Tebal Tanpa Selip',
@@ -1392,7 +1392,7 @@ class ProductSeeder extends Seeder
                     'specs' => [
                         ['label' => 'Panjang', 'value' => '3 meter & 4 meter'],
                         ['label' => 'Bahan Dasar', 'value' => 'Zinium Galvalum AZ 100 Tahan Karat'],
-                        ['label' => 'Dimensi Jurai', 'value' => 'Lebar bentang 300 mm, 450 mm, 600 mm']
+                        ['label' => 'Dimensi Jurai', 'value' => 'Lebar bentang 300 mm | 450 mm | 600 mm']
                     ],
                     'advantages' => [
                         'Bebas lapuk atau pecah seperti talang plastik PVC',
@@ -1415,7 +1415,7 @@ class ProductSeeder extends Seeder
                     'sni_standard' => 'SNI 0039 / SNI 07-0138',
                     'specs' => [
                         ['label' => 'Panjang', 'value' => '6 meter'],
-                        ['label' => 'Varian Dimensi', 'value' => '20x20, 40x40, 40x60, 50x50, 50x100 mm'],
+                        ['label' => 'Varian Dimensi', 'value' => '20x20 | 40x40 | 40x60 | 50x50 | 50x100 mm'],
                         ['label' => 'Ketebalan Dinding', 'value' => '1.0 mm s/d 2.0 mm']
                     ],
                     'advantages' => [

@@ -138,6 +138,7 @@ useHead({
       <RoofingTypes
         :product-title="productData.title"
         :types="typesList"
+        :technical-image="productData.technicalDrawingImage"
       />
 
       <!-- Aksesoris & Penunjang: Pure HTML Cards with Clean Photos -->

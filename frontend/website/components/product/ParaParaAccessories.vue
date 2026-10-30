@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { ParaParaAccessoryItem } from '~/composables/useParaParaProduct'
+import { formatSpecValue } from '~/utils/productTranslations'
 
 defineProps<{
   accessories: ParaParaAccessoryItem[]
@@ -64,7 +65,7 @@ defineProps<{
                   {{ spec.label }}
                 </span>
                 <span class="text-slate-700 font-medium text-[10px] sm:text-xs">
-                  {{ spec.value }}
+                  {{ formatSpecValue(spec.value, spec.label) }}
                 </span>
               </div>
             </div>

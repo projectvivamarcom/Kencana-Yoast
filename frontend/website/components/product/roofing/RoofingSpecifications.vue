@@ -16,16 +16,26 @@ export interface Model3dItem {
   specDetails?: SpecItem[]
 }
 
-import { translateProductText } from '~/utils/productTranslations'
+import { translateProductText, formatSpecValue } from '~/utils/productTranslations'
 
 const translateLabel = (text?: string): string => {
   if (!text || locale.value !== 'en') return text || ''
   return translateProductText(text, locale.value)
 }
 
-const translateValue = (text?: string): string => {
-  if (!text || locale.value !== 'en') return text || ''
-  return translateProductText(text, locale.value)
+const translateValue = (text?: string, label?: string): string => {
+  if (!text) return ''
+  const translated = translateProductText(text, locale.value)
+  return formatSpecValue(translated, label)
+}
+
+const formatMetricValue = (val?: string): string => {
+  if (!val) return ''
+  const trimmed = val.trim()
+  if (/sesuai\s+pesanan.*ros/i.test(trimmed)) {
+    return 'Custom'
+  }
+  return translateValue(trimmed)
 }
 
 interface MetricItem {
@@ -392,18 +402,18 @@ watch(activeModelIndex, () => {
       {{ t('product_page.specs') || (locale === 'en' ? 'Specifications' : 'Spesifikasi') }}
     </h2>
 
-    <!-- 1. Key Metrics 4-Column Bar: Figma Design (Clean, Borderless, Vertical Dividers, Centered & Balanced) -->
+    <!-- 1. Key Metrics 4-Column Bar: Figma Design (Clean, Borderless, Vertical Dividers, Straight Aligned) -->
     <div
       v-if="metrics && metrics.length > 0"
       data-reveal-group="fade-up"
       data-reveal-stagger="70"
       class="mb-8 sm:mb-10 w-full max-w-4xl mx-auto"
     >
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-y-5 md:gap-y-0 items-center">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-y-6 md:gap-y-0 items-stretch">
         <div
           v-for="(metric, idx) in metrics"
           :key="metric.label"
-          class="relative flex flex-col items-center justify-center px-3 sm:px-5 text-center"
+          class="relative flex flex-col items-center justify-start px-2 sm:px-4 text-center h-full"
         >
           <!-- Desktop vertical divider (between all 4 items) -->
           <div
@@ -418,11 +428,11 @@ watch(activeModelIndex, () => {
             aria-hidden="true"
           />
 
-          <span class="text-xs sm:text-[13px] font-normal sm:font-medium text-slate-600 mb-1">
+          <span class="text-xs sm:text-[13px] font-normal sm:font-medium text-slate-600 mb-1.5 min-h-[18px] sm:min-h-[20px] flex items-center justify-center text-center">
             {{ translateLabel(metric.label) }}
           </span>
-          <span class="text-lg sm:text-xl lg:text-2xl font-bold text-[#C90000] tracking-tight leading-tight">
-            {{ translateValue(metric.value) }}
+          <span class="text-base sm:text-lg lg:text-xl xl:text-2xl font-bold text-[#C90000] tracking-tight leading-tight">
+            {{ formatMetricValue(metric.value) }}
           </span>
         </div>
       </div>
@@ -646,10 +656,10 @@ watch(activeModelIndex, () => {
               <span class="text-slate-500 font-medium">{{ translateLabel(item.label) }}:</span>
               <span class="font-bold text-slate-800">
                 <template v-if="item.entries">
-                  {{ item.entries.map(e => translateValue(e.value)).join(', ') }}
+                  {{ item.entries.map(e => translateValue(e.value, item.label)).join(' | ') }}
                 </template>
                 <template v-else>
-                  {{ translateValue(item.value) }}
+                  {{ translateValue(item.value, item.label) }}
                 </template>
               </span>
             </div>

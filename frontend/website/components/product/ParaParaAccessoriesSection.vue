@@ -2,6 +2,7 @@
 import { computed } from 'vue'
 import type { ParaParaAccessoryItem } from '~/composables/useParaParaProduct'
 import { useI18n } from '~/composables/useI18n'
+import { formatSpecValue } from '~/utils/productTranslations'
 
 const { locale } = useI18n()
 const isEn = computed(() => locale.value === 'en')
@@ -71,7 +72,7 @@ defineProps<{
                   {{ spec.label }}
                 </span>
                 <span class="text-slate-700 font-medium text-[10px] sm:text-sm">
-                  {{ spec.value }}
+                  {{ formatSpecValue(spec.value, spec.label) }}
                 </span>
               </div>
             </div>

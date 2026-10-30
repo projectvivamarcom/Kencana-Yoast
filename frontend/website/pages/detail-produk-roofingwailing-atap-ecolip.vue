@@ -138,7 +138,8 @@ useHead({
       <!-- Tipe: Ecoclip 690 & Ecoclip 1000 in Pure HTML Cards -->
       <EcoclipTypes
         :types="typesList"
-      />
+      /
+        :technical-image="productData.technicalDrawingImage">
 
       <!-- Aksesoris & Penunjang: Pure HTML Cards with Clean Cropped Photos (Replacing image text) -->
       <EcoclipAccessories

@@ -7,6 +7,15 @@ import { useI18n } from '~/composables/useI18n'
 const { locale } = useI18n()
 const isEn = computed(() => locale.value === 'en')
 
+const formatMetricValue = (val?: string) => {
+  if (!val) return ''
+  const trimmed = val.trim()
+  if (/sesuai\s+pesanan.*ros/i.test(trimmed)) {
+    return 'Custom'
+  }
+  return trimmed
+}
+
 const props = withDefaults(
   defineProps<{
     metrics: ParaParaMetric[]
@@ -212,18 +221,18 @@ onMounted(() => {
       {{ isEn ? 'Specifications' : 'Spesifikasi' }}
     </h2>
 
-    <!-- Key Metrics 4-Column Bar: Figma Design (Clean, Borderless, Vertical Dividers) -->
+    <!-- Key Metrics 4-Column Bar: Figma Design (Clean, Borderless, Vertical Dividers, Straight Aligned) -->
     <div
       v-if="metrics && metrics.length > 0"
       data-reveal-group="fade-up"
       data-reveal-stagger="70"
       class="mb-10 sm:mb-14 w-full"
     >
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-y-6 md:gap-y-0 items-center">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-y-6 md:gap-y-0 items-stretch">
         <div
           v-for="(metric, idx) in metrics"
           :key="metric.label"
-          class="relative flex flex-col items-center justify-center px-3 sm:px-6 text-center"
+          class="relative flex flex-col items-center justify-start px-2 sm:px-4 text-center h-full"
         >
           <!-- Desktop vertical divider (between all 4 items) -->
           <div
@@ -238,11 +247,11 @@ onMounted(() => {
             aria-hidden="true"
           />
 
-          <span class="text-xs sm:text-sm font-normal sm:font-medium text-slate-700 mb-1">
+          <span class="text-xs sm:text-sm font-normal sm:font-medium text-slate-700 mb-1.5 min-h-[18px] sm:min-h-[20px] flex items-center justify-center text-center">
             {{ metric.label }}
           </span>
-          <span class="text-xl sm:text-2xl lg:text-[28px] font-bold text-[#b91c1c] tracking-tight leading-tight">
-            {{ metric.value }}
+          <span class="text-base sm:text-lg lg:text-xl xl:text-2xl font-bold text-[#b91c1c] tracking-tight leading-tight">
+            {{ formatMetricValue(metric.value) }}
           </span>
         </div>
       </div>
@@ -460,101 +469,6 @@ onMounted(() => {
             </span>
           </div>
         </div>
-      </div>
-    </div>
-
-    <!-- Technical Specifications Display (2 Cards: Profile & Hanger) in Real HTML Text -->
-    <div data-reveal-group="fade-up" data-reveal-stagger="90" class="mt-8 sm:mt-10 grid grid-cols-1 md:grid-cols-2 gap-6">
-      <!-- Profile Specs Card in Real HTML Text -->
-      <div
-        class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/90 shadow-2xs flex flex-col justify-between group hover:border-red-200 hover:shadow-sm transition-all"
-      >
-        <div>
-          <div class="flex items-center justify-between mb-4">
-            <span class="text-xs font-bold tracking-wider text-slate-500">
-              {{ isEn ? 'Grille Profile Dimensions' : 'Dimensi Profil Kisi-Kisi' }}
-            </span>
-            <span class="text-[11px] font-semibold text-red-600 bg-red-50 px-2.5 py-0.5 rounded border border-red-100/80">
-              {{ isEn ? '4 Size Options' : '4 Pilihan Ukuran' }}
-            </span>
-          </div>
-
-          <!-- Clean Real HTML Typography (Without inner box) -->
-          <div class="relative w-full py-6 sm:py-8 flex items-center justify-center">
-            <div class="w-full grid grid-cols-2 divide-x divide-slate-200 text-center">
-              <div class="px-2 sm:px-4 flex flex-col justify-center">
-                <span class="text-[11px] sm:text-xs font-semibold text-slate-500 tracking-wider block mb-1.5">
-                  {{ isEn ? 'Type' : 'Tipe' }}
-                </span>
-                <span class="text-base sm:text-lg lg:text-xl font-extrabold text-[#E31E24] tracking-tight leading-snug">
-                  30×54 | 30×79<br class="hidden sm:inline" /> 72×24 | 114×24
-                </span>
-              </div>
-              <div class="px-2 sm:px-4 flex flex-col justify-center">
-                <span class="text-[11px] sm:text-xs font-semibold text-slate-500 tracking-wider block mb-1.5">
-                  {{ isEn ? 'Thickness' : 'Ketebalan' }}
-                </span>
-                <span class="text-base sm:text-lg lg:text-xl font-extrabold text-[#E31E24] tracking-tight leading-snug">
-                  (0.35 – 0.55) mm
-                </span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <p class="text-xs text-slate-500 mt-3 text-center">
-          {{ isEn ? 'KENCANA architectural standard grille blade profile options' : 'Pilihan dimensi profil bilah kisi-kisi standar arsitektural KENCANA' }}
-        </p>
-      </div>
-
-      <!-- Hanger Specs Card in Real HTML Text -->
-      <div
-        class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/90 shadow-2xs flex flex-col justify-between group hover:border-red-200 hover:shadow-sm transition-all"
-      >
-        <div>
-          <div class="flex items-center justify-between mb-4">
-            <span class="text-xs font-bold tracking-wider text-slate-500">
-              {{ isEn ? 'Ceiling Hanger Frame' : 'Rangka Hanger Plafon' }}
-            </span>
-            <span class="text-[11px] font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded border border-emerald-100/80">
-              {{ isEn ? 'Thickness 0.75 mm' : 'Tebal 0.75 mm' }}
-            </span>
-          </div>
-
-          <!-- Clean Real HTML Typography (Without inner box) -->
-          <div class="relative w-full py-6 sm:py-8 flex items-center justify-center">
-            <div class="w-full grid grid-cols-3 divide-x divide-slate-200 text-center">
-              <div class="px-1.5 sm:px-3 flex flex-col justify-center">
-                <span class="text-[11px] sm:text-xs font-semibold text-slate-500 tracking-wider block mb-1.5">
-                  {{ isEn ? 'Type' : 'Tipe' }}
-                </span>
-                <span class="text-sm sm:text-base lg:text-lg font-extrabold text-[#E31E24] tracking-tight">
-                  (31×35) mm
-                </span>
-              </div>
-              <div class="px-1.5 sm:px-3 flex flex-col justify-center">
-                <span class="text-[11px] sm:text-xs font-semibold text-slate-500 tracking-wider block mb-1.5">
-                  {{ isEn ? 'Length' : 'Panjang' }}
-                </span>
-                <span class="text-sm sm:text-base lg:text-lg font-extrabold text-[#E31E24] tracking-tight">
-                  Custom
-                </span>
-              </div>
-              <div class="px-1.5 sm:px-3 flex flex-col justify-center">
-                <span class="text-[11px] sm:text-xs font-semibold text-slate-500 tracking-wider block mb-1.5">
-                  {{ isEn ? 'Thickness' : 'Ketebalan' }}
-                </span>
-                <span class="text-sm sm:text-base lg:text-lg font-extrabold text-[#E31E24] tracking-tight">
-                  0.75 mm
-                </span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <p class="text-xs text-slate-500 mt-3 text-center">
-          {{ isEn ? 'Precision hanger profile with interlocking lock without visible screws' : 'Profil hanger presisi dengan kuncian interlocking tanpa baut sekrup' }}
-        </p>
       </div>
     </div>
   </section>

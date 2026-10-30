@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { AccessoryItem } from '~/composables/useCeilingProduct'
 import { useI18n } from '~/composables/useI18n'
-import { translateProductText } from '~/utils/productTranslations'
+import { translateProductText, formatSpecValue } from '~/utils/productTranslations'
 
 const { t, locale } = useI18n()
 
@@ -71,7 +71,7 @@ defineProps<{
                   {{ translateProductText(spec.label, locale) }}
                 </span>
                 <span class="text-slate-700 font-medium text-[10px] sm:text-sm mt-0.5 sm:mt-0">
-                  {{ translateProductText(spec.value, locale) }}
+                  {{ formatSpecValue(translateProductText(spec.value, locale), spec.label) }}
                 </span>
               </div>
             </div>

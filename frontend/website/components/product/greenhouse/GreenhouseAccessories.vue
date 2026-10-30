@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { GreenhouseAccessoryItem } from '~/composables/useGreenhouseProduct'
 import { useI18n } from '~/composables/useI18n'
+import { formatSpecValue } from '~/utils/productTranslations'
 
 const { t } = useI18n()
 
@@ -57,7 +58,7 @@ defineProps<{
             <div class="pt-2 sm:pt-3 border-t border-slate-100">
               <span class="text-[10px] sm:text-xs font-semibold text-slate-700 block mb-1 sm:mb-1.5">{{ t('product_page.specs') }}:</span>
               <p class="text-[11px] sm:text-[13px] font-medium text-slate-600 leading-relaxed bg-slate-50 px-2 py-1.5 sm:px-3 sm:py-2 rounded-lg border border-slate-200/60">
-                {{ item.specs }}
+                {{ formatSpecValue(item.specs) }}
               </p>
             </div>
           </div>

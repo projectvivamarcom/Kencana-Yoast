@@ -42,7 +42,7 @@ export const useKr3Product = () => {
     { label: 'Lebar Efektif', value: '760 mm' },
     { label: 'Tinggi Gelombang', value: '30 mm' },
     { label: 'Ketebalan', value: '0.30 - 0.50 mm' },
-    { label: 'Panjang', value: 'Sesuai pesanan' },
+    { label: 'Panjang', value: 'Custom' },
   ]
 
   // Parameter specifications (pure HTML table)

@@ -5,12 +5,21 @@ import type { ColorSwatchItem } from '~/types/product'
 import { getZiniumColorSwatches } from '~/composables/useRoofingColors'
 import { Maximize2, RotateCcw } from 'lucide-vue-next'
 import { useI18n } from '~/composables/useI18n'
-import { translateProductText } from '~/utils/productTranslations'
+import { translateProductText, formatSpecValue } from '~/utils/productTranslations'
 
 const { t, locale } = useI18n()
 
 const formatMetricLabel = (label: string) => {
   return translateProductText(label, locale.value)
+}
+
+const formatMetricValue = (val?: string) => {
+  if (!val) return ''
+  const trimmed = val.trim()
+  if (/sesuai\s+pesanan.*ros/i.test(trimmed)) {
+    return 'Custom'
+  }
+  return translateProductText(trimmed, locale.value)
 }
 
 const formatSpecLabel = (label: string) => {
@@ -47,19 +56,19 @@ interface PbrConfig {
 // 8 Official Catalog Colors mapped to GLB PBR parameters
 const colorPbrMap: Record<string, PbrConfig> = {
   'color-black': {
-    factor: [0.02, 0.02, 0.02, 1.0],
+    factor: [0.03, 0.03, 0.03, 1.0],
     useTexture: false,
     roughness: 0.5,
     metallic: 0.08
   },
   'black': {
-    factor: [0.02, 0.02, 0.02, 1.0],
+    factor: [0.03, 0.03, 0.03, 1.0],
     useTexture: false,
     roughness: 0.5,
     metallic: 0.08
   },
   'color-cherry-wood': {
-    factor: [1.0, 1.0, 1.0, 1.0],
+    factor: [2.35, 1.75, 0.75, 1.0],
     useTexture: true,
     roughness: 0.45,
     metallic: 0.05
@@ -77,27 +86,27 @@ const colorPbrMap: Record<string, PbrConfig> = {
     metallic: 0.0
   },
   'color-grey': {
-    factor: [0.48, 0.48, 0.50, 1.0],
+    factor: [0.55, 0.54, 0.53, 1.0],
     useTexture: false,
     roughness: 0.45,
     metallic: 0.1
   },
   'color-cherry-wood-bubble': {
-    factor: [0.55, 0.38, 0.28, 1.0],
+    factor: [0.65, 0.44, 0.28, 1.0],
     useTexture: true,
     roughness: 0.5,
     metallic: 0.05
   },
   'color-hair-line-gold': {
-    factor: [0.92, 0.80, 0.55, 1.0],
-    useTexture: true,
-    roughness: 0.38,
-    metallic: 0.35
+    factor: [0.75, 0.71, 0.54, 1.0],
+    useTexture: false,
+    roughness: 0.25,
+    metallic: 0.52
   },
   'color-zinc-metal-grey': {
-    factor: [0.78, 0.80, 0.82, 1.0],
+    factor: [0.38, 0.32, 0.28, 1.0],
     useTexture: false,
-    roughness: 0.3,
+    roughness: 0.35,
     metallic: 0.65
   }
 }
@@ -109,7 +118,7 @@ const defaultSwatches: ColorSwatchItem[] = [
     name: 'Black',
     bgPattern: '/assets/img/color/Group-48096290-1.png',
     maskImage: '/assets/img/color/hitam.png',
-    hex: '#111111',
+    hex: '#212020',
     description: 'Finishing hitam arang berkelas & modern'
   },
   {
@@ -117,6 +126,7 @@ const defaultSwatches: ColorSwatchItem[] = [
     name: 'Cherry Wood',
     bgPattern: '/assets/img/color/Group-48096295-1-1.png',
     maskImage: '/assets/img/color/cherry.png',
+    hex: '#EB8538',
     description: 'Finishing serat kayu cherry bernuansa hangat alami'
   },
   {
@@ -124,6 +134,7 @@ const defaultSwatches: ColorSwatchItem[] = [
     name: 'Acacia Wood Cherry',
     bgPattern: '/assets/img/color/Group-48096289-2.png',
     maskImage: '/assets/img/color/acacia.png',
+    hex: '#96613D',
     description: 'Finishing serat kayu akasia eksotis nan mewah'
   },
   {
@@ -131,6 +142,7 @@ const defaultSwatches: ColorSwatchItem[] = [
     name: 'White',
     bgPattern: '/assets/img/color/Group-48096293-7.png',
     maskImage: '/assets/img/color/white.png',
+    hex: '#FFFFFF',
     description: 'Finishing putih bersih elegan & terang'
   },
   {
@@ -138,6 +150,7 @@ const defaultSwatches: ColorSwatchItem[] = [
     name: 'Grey',
     bgPattern: '/assets/img/color/Group-48096292-1.png',
     maskImage: '/assets/img/color/abuabu.png',
+    hex: '#A09E9D',
     description: 'Finishing abu-abu netral minimalis kontemporer'
   },
   {
@@ -145,6 +158,7 @@ const defaultSwatches: ColorSwatchItem[] = [
     name: 'Cherry Wood Bubble',
     bgPattern: '/assets/img/color/Group-48096296-1.png',
     maskImage: '/assets/img/color/cherrywood.png',
+    hex: '#8C5731',
     description: 'Finishing serat kayu cherry bubble klasik bernuansa dalam'
   },
   {
@@ -152,6 +166,7 @@ const defaultSwatches: ColorSwatchItem[] = [
     name: 'Hair Line Gold',
     bgPattern: '/assets/img/color/Group-48096291-3.png',
     maskImage: '/assets/img/color/hairline.png',
+    hex: '#CDC6A5',
     description: 'Finishing guratan halus gold berkarakter mewah'
   },
   {
@@ -159,6 +174,7 @@ const defaultSwatches: ColorSwatchItem[] = [
     name: 'Zinc Metal Grey',
     bgPattern: '/assets/img/color/Group-48096294-1-1.png',
     maskImage: '/assets/img/color/zincmetal.png',
+    hex: '#625246',
     description: 'Finishing logam zinc abu-abu tangguh bernuansa industrial'
   }
 ]
@@ -360,18 +376,18 @@ onMounted(() => {
       {{ t('product_page.specs') || 'Spesifikasi' }}
     </h2>
 
-    <!-- Key Metrics 4-Column Bar: Figma Design (Clean, Borderless, Vertical Dividers, Centered & Balanced) -->
+    <!-- Key Metrics 4-Column Bar: Figma Design (Clean, Borderless, Vertical Dividers, Straight Aligned) -->
     <div
       v-if="metrics && metrics.length > 0"
       data-reveal-group="fade-up"
       data-reveal-stagger="70"
       class="mb-8 sm:mb-10 w-full max-w-4xl mx-auto"
     >
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-y-5 md:gap-y-0 items-center">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-y-6 md:gap-y-0 items-stretch">
         <div
           v-for="(metric, idx) in metrics"
           :key="metric.label"
-          class="relative flex flex-col items-center justify-center px-3 sm:px-5 text-center"
+          class="relative flex flex-col items-center justify-start px-2 sm:px-4 text-center h-full"
         >
           <!-- Desktop vertical divider (between all 4 items) -->
           <div
@@ -386,11 +402,11 @@ onMounted(() => {
             aria-hidden="true"
           />
 
-          <span class="text-xs sm:text-[13px] font-normal sm:font-medium text-slate-600 mb-1">
+          <span class="text-xs sm:text-[13px] font-normal sm:font-medium text-slate-600 mb-1.5 min-h-[18px] sm:min-h-[20px] flex items-center justify-center text-center">
             {{ formatMetricLabel(metric.label) }}
           </span>
-          <span class="text-lg sm:text-xl lg:text-2xl font-bold text-[#C90000] tracking-tight leading-tight">
-            {{ metric.value }}
+          <span class="text-base sm:text-lg lg:text-xl xl:text-2xl font-bold text-[#C90000] tracking-tight leading-tight">
+            {{ formatMetricValue(metric.value) }}
           </span>
         </div>
       </div>
@@ -456,7 +472,7 @@ onMounted(() => {
               {{ formatSpecLabel(item.label) }}
             </div>
             <div class="text-lg sm:text-xl font-bold text-slate-900 tracking-tight leading-snug">
-              {{ translateProductText(item.value, locale) }}
+              {{ formatSpecValue(translateProductText(item.value, locale), item.label) }}
             </div>
           </div>
         </div>

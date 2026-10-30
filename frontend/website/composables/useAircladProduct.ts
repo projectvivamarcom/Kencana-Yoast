@@ -42,7 +42,7 @@ export const useAircladProduct = () => {
     { label: 'Lebar Efektif', value: '905 mm' },
     { label: 'Tinggi Gelombang', value: '40 mm' },
     { label: 'Ketebalan', value: '0.30 - 0.60 mm' },
-    { label: 'Panjang', value: 'Sesuai pesanan' },
+    { label: 'Panjang', value: 'Custom' },
   ]
 
   // Parameter specifications (clean typography matching mockup)

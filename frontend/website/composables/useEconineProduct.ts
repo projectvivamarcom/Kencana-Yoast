@@ -42,7 +42,7 @@ export const useEconineProduct = () => {
     { label: 'Lebar Efektif', value: '765 mm' },
     { label: 'Tinggi Gelombang', value: '15 mm' },
     { label: 'Ketebalan', value: '0.25 - 0.50 mm' },
-    { label: 'Panjang', value: 'Sesuai pesanan, di atas 14 m bisa ROS' },
+    { label: 'Panjang', value: 'Custom' },
   ]
 
   // Parameter specifications (pure HTML table)

@@ -42,7 +42,7 @@ export const useKr9Product = () => {
     { label: 'Lebar Efektif', value: '680 mm' },
     { label: 'Tinggi Gelombang', value: '25 mm' },
     { label: 'Ketebalan', value: '0.25 - 0.50 mm' },
-    { label: 'Panjang', value: 'Sesuai pesanan, di atas 14 m bisa ROS' },
+    { label: 'Panjang', value: 'Custom' },
   ]
 
   // Parameter specifications (clean typography matching standard roofing products)

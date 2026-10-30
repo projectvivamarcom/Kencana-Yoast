@@ -88,6 +88,8 @@ useSeoMeta({
     <RoofingAtapTypes
       :types="product.typesList"
       :product-title="product.title"
+      :technical-image="product.technicalDrawingImage || product.diagramImage"
+      :product-route="`/${product.slug}`"
     />
 
     <!-- Compatible Accessories (Specific from Live + General) -->

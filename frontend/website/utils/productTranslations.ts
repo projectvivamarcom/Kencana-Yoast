@@ -1070,7 +1070,7 @@ export const SPEC_VALUES_EN: ProductTextMap = {
   'pengikatan siku ke dinding': 'Angle Anchor to Perimeter Wall',
   'lunak & ulet': 'Soft & Ductile Ductility',
 
-  'sesuai pesanan, di atas 14 m bisa ros': 'Made to order (lengths >14 m rolled on site via ROS)',
+  'sesuai pesanan, di atas 14 m bisa ros': 'Custom',
   'sesuai pesanan': 'Made to order',
   'sesuai pesanan (cut-to-length)': 'Made to order (Cut-to-Length)',
   'custom (cut-to-length)': 'Custom (Cut-to-Length)',
@@ -1826,6 +1826,11 @@ export function translateProductText(text?: string, locale: string = 'id', fallb
     return clean.replace(/^hingga\s+/i, 'Up to ')
   }
 
+  // Sesuai pesanan... -> Custom if ROS
+  if (/sesuai\s+pesanan.*ros/i.test(clean)) {
+    return 'Custom'
+  }
+
   // Sesuai pesanan... -> Made to order...
   if (/sesuai pesanan/i.test(clean)) {
     return clean.replace(/sesuai pesanan/i, 'Made to order')
@@ -1909,5 +1914,33 @@ export function translateProductText(text?: string, locale: string = 'id', fallb
     return clean.replace(/warna sesuai pemesanan/i, 'Colors available upon request')
   }
 
-  return fallback || text
+  const output = fallback || text
+  if (output && /\d+\s*[x×]\s*\d+\s*,\s*\d+/i.test(output)) {
+    return formatSpecValue(output)
+  }
+  return output
+}
+
+/**
+ * Formats specification / accessory dimension values to ensure dimension and size lists
+ * use the standard pipe delimiter " | " instead of commas "," across all product pages.
+ */
+export function formatSpecValue(val: string | undefined | null, label?: string): string {
+  if (!val) return ''
+  let result = String(val)
+
+  // Replace comma between dimensions/sizes like 13×33, 14×36 -> 13×33 | 14×36 or 100x50, 125x50 -> 100x50 | 125x50
+  result = result.replace(/(\d+\s*[x×]\s*\d+(?:[a-zA-Z"”/]*))\s*,\s*(?=\d+\s*[x×]\s*\d+)/gi, '$1 | ')
+
+  // If label indicates sizes/dimensions, replace commas between numeric size options
+  if (label && /^(ukuran|size|dimensi|dimension|pilihan ukuran|ketebalan|thickness|diameter|panjang|lebar)$/i.test(label.trim())) {
+    result = result.replace(/(\d+(?:\s*[x×]\s*\d+)?(?:["”]|mm|cm|m)?)\s*,\s*(?=\d+)/gi, '$1 | ')
+  }
+
+  // Handle standalone dimension lists like "10×35, 10×22, 10×16" or "13×33, 14×36, 15×30" even without label
+  if (/\d+\s*[x×]\s*\d+\s*,\s*\d+/i.test(result)) {
+    result = result.replace(/(\d+\s*[x×]\s*\d+(?:[a-zA-Z"”/]*))\s*,\s*(?=\d+)/gi, '$1 | ')
+  }
+
+  return result
 }

@@ -3,9 +3,19 @@ import { ref, computed, onMounted, nextTick } from 'vue'
 import { Maximize2, RotateCcw } from 'lucide-vue-next'
 import type { LouvreMetric, LouvreMaterialSpec, LouvreColorSwatch } from '~/composables/useLouvreProduct'
 import { useI18n } from '~/composables/useI18n'
+import { formatSpecValue } from '~/utils/productTranslations'
 
 const { locale } = useI18n()
 const isEn = computed(() => locale.value === 'en')
+
+const formatMetricValue = (val?: string) => {
+  if (!val) return ''
+  const trimmed = val.trim()
+  if (/sesuai\s+pesanan.*ros/i.test(trimmed)) {
+    return 'Custom'
+  }
+  return formatSpecValue(trimmed)
+}
 
 const props = defineProps<{
   metrics: LouvreMetric[]
@@ -126,18 +136,18 @@ const resetCamera = () => {
       {{ isEn ? 'Specifications' : 'Spesifikasi' }}
     </h2>
 
-    <!-- Key Metrics 4-Column Bar: Figma Design (Clean, Borderless, Vertical Dividers) -->
+    <!-- Key Metrics 4-Column Bar: Figma Design (Clean, Borderless, Vertical Dividers, Straight Aligned) -->
     <div
       v-if="metrics && metrics.length > 0"
       data-reveal-group="fade-up"
       data-reveal-stagger="70"
       class="mb-10 sm:mb-14 w-full"
     >
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-y-6 md:gap-y-0 items-center">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-y-6 md:gap-y-0 items-stretch">
         <div
           v-for="(metric, idx) in metrics"
           :key="metric.label"
-          class="relative flex flex-col items-center justify-center px-3 sm:px-6 text-center"
+          class="relative flex flex-col items-center justify-start px-2 sm:px-4 text-center h-full"
         >
           <!-- Desktop vertical divider (between all 4 items) -->
           <div
@@ -152,11 +162,11 @@ const resetCamera = () => {
             aria-hidden="true"
           />
 
-          <span class="text-xs sm:text-sm font-normal sm:font-medium text-slate-700 mb-1">
+          <span class="text-xs sm:text-sm font-normal sm:font-medium text-slate-700 mb-1.5 min-h-[18px] sm:min-h-[20px] flex items-center justify-center text-center">
             {{ metric.label }}
           </span>
-          <span class="text-xl sm:text-2xl lg:text-[28px] font-bold text-[#b91c1c] tracking-tight leading-tight">
-            {{ metric.value }}
+          <span class="text-base sm:text-lg lg:text-xl xl:text-2xl font-bold text-[#b91c1c] tracking-tight leading-tight">
+            {{ formatMetricValue(metric.value) }}
           </span>
         </div>
       </div>
@@ -224,7 +234,7 @@ const resetCamera = () => {
               {{ item.label }}
             </div>
             <div class="text-lg sm:text-xl font-bold text-slate-900 tracking-tight leading-snug">
-              {{ item.value }}
+              {{ formatSpecValue(item.value, item.label) }}
             </div>
           </div>
         </div>

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { EcoclipAccessoryItem } from '~/composables/useEcoclipProduct'
 import { useI18n } from '~/composables/useI18n'
-import { translateProductText } from '~/utils/productTranslations'
+import { translateProductText, formatSpecValue } from '~/utils/productTranslations'
 
 const { locale } = useI18n()
 
@@ -63,7 +63,7 @@ defineProps<{
                   {{ translateProductText(spec.label, locale) }}:
                 </span>
                 <span class="font-semibold text-slate-800 text-[10px] sm:text-xs">
-                  {{ translateProductText(spec.value, locale) }}
+                  {{ formatSpecValue(translateProductText(spec.value, locale), spec.label) }}
                 </span>
               </div>
             </div>

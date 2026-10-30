@@ -532,6 +532,7 @@ onUnmounted(() => {
 
         <EcoclipTypes
           :types="typesList"
+          :technical-image="technicalDrawingImage"
         />
       </div>
 

@@ -1,13 +1,27 @@
 <script setup lang="ts">
+import { useRoute } from 'vue-router'
+import { ArrowRight } from 'lucide-vue-next'
 import type { EcoclipTypeItem } from '~/composables/useEcoclipProduct'
 import { useI18n } from '~/composables/useI18n'
 import { translateProductText } from '~/utils/productTranslations'
+import { resolveProductTechImage, resolveProductRoute } from '~/utils/productTechImages'
 
 const { t, locale } = useI18n()
+const route = useRoute()
 
-defineProps<{
+const props = defineProps<{
   types: EcoclipTypeItem[]
+  technicalImage?: string
+  productRoute?: string
 }>()
+
+const getTechImage = (item: any) => {
+  return resolveProductTechImage(item, props.technicalImage || '/assets/roofing-walling/atap/Detail-Produk-Ecoclip-1.png', route.path)
+}
+
+const getRoute = (item: any) => {
+  return resolveProductRoute(item, props.productRoute || '/detail-produk-roofingwailing-atap-ecolip', route.path)
+}
 </script>
 
 <template>
@@ -15,37 +29,38 @@ defineProps<{
     <div class="space-y-8 sm:space-y-10">
       <!-- Section Header -->
       <div data-reveal="fade-up" class="text-center max-w-xl mx-auto space-y-2">
-        <span class="text-[10px] sm:text-xs font-bold tracking-[0.15em] text-[#B3000B]">
-          {{ locale === 'en' ? 'Modular Variants' : 'Varian Modular' }}
-        </span>
         <h2 class="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
           {{ locale === 'en' ? 'Ecoclip Profile Types' : 'Pilihan Tipe Ecoclip' }}
         </h2>
-        <p class="text-center text-xs sm:text-sm text-slate-500 leading-relaxed">
-          {{ locale === 'en' ? 'Available in modular width options to suit building spans, assembly speed, and your project budget efficiency.' : 'Tersedia dalam varian ukuran lebar efektif untuk menyesuaikan bentang bangunan, kecepatan waktu perakitan, dan efisiensi anggaran proyek Anda.' }}
-        </p>
       </div>
 
       <!-- Types Cards Grid (Pure HTML Code) -->
       <div data-reveal-group="fade-up" data-reveal-stagger="70" class="grid grid-cols-2 gap-3 sm:gap-6 lg:gap-8 max-w-4xl mx-auto items-stretch">
         <div
           v-for="item in types"
-          :key="item.code"
+          :key="item.code || item.name"
           class="bg-white rounded-xl sm:rounded-2xl border border-slate-200 p-3.5 sm:p-6 lg:p-8 flex flex-col justify-between hover:shadow-md hover:border-red-300 transition-all duration-300 group"
         >
           <div>
-            <div class="flex items-center justify-between gap-1.5 sm:gap-3 mb-2 sm:mb-4">
-              <span class="px-2 py-0.5 sm:px-3 sm:py-1 rounded-full bg-[#E31E24] text-white text-[9px] sm:text-[11px] font-extrabold tracking-wider truncate">
-                {{ item.code }}
-              </span>
-              <span class="text-[9px] sm:text-xs font-semibold text-slate-500 shrink-0">
-                {{ t('roofing_shared.sni_standard_label') }}
-              </span>
-            </div>
+            <!-- Technical Image with Route Link -->
+            <NuxtLink
+              :to="getRoute(item)"
+              class="block mb-3.5 sm:mb-5 bg-slate-50/80 hover:bg-slate-100 rounded-lg sm:rounded-xl p-3 sm:p-4 border border-slate-200/80 transition-all duration-300 group/img flex items-center justify-center overflow-hidden aspect-16/9 sm:aspect-2/1"
+              :title="locale === 'en' ? `View ${item.name} details` : `Lihat detail ${item.name}`"
+            >
+              <img
+                :src="getTechImage(item)"
+                :alt="`Gambar Teknis ${item.name}`"
+                class="max-h-full max-w-full object-contain transition-transform duration-300 group-hover/img:scale-105"
+                loading="lazy"
+              />
+            </NuxtLink>
 
-            <h3 class="text-xs sm:text-xl lg:text-2xl font-normal text-slate-900 group-hover:text-[#E31E24] transition-colors mb-2 sm:mb-4 leading-snug line-clamp-2">
-              {{ item.name }}
-            </h3>
+            <NuxtLink :to="getRoute(item)" class="block group/title">
+              <h3 class="text-xs sm:text-xl lg:text-2xl font-normal text-slate-900 group-hover/title:text-[#E31E24] transition-colors mb-2 sm:mb-4 leading-snug line-clamp-2">
+                {{ item.name }}
+              </h3>
+            </NuxtLink>
 
             <!-- Dimension Metrics Box in Pure HTML -->
             <div class="space-y-1.5 sm:space-y-2.5 my-2.5 sm:my-4 bg-slate-50 p-2.5 sm:p-4 rounded-lg sm:rounded-xl border border-slate-200/80">
@@ -71,11 +86,14 @@ defineProps<{
             </div>
           </div>
 
-          <div class="mt-3 sm:mt-6 pt-2.5 sm:pt-4 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 sm:gap-2">
-            <div class="flex items-center gap-1 sm:gap-1.5 text-[10px] sm:text-xs font-bold text-emerald-600">
-              <svg class="w-3 h-3 sm:w-4 sm:h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
-              <span>{{ locale === 'en' ? 'Tested' : 'Presisi Teruji' }}</span>
-            </div>
+          <div class="mt-3 sm:mt-6 pt-2.5 sm:pt-4 border-t border-slate-100 flex items-center justify-between gap-2">
+            <NuxtLink
+              :to="getRoute(item)"
+              class="text-[10px] sm:text-xs font-bold text-slate-700 hover:text-[#E31E24] transition-colors inline-flex items-center gap-1 group/btn"
+            >
+              <span>{{ locale === 'en' ? 'Product Details' : 'Detail Produk' }}</span>
+              <ArrowRight class="w-3 h-3 transition-transform group-hover/btn:translate-x-0.5" />
+            </NuxtLink>
             <a
               href="https://wa.me/6281131158000"
               target="_blank"
@@ -90,4 +108,3 @@ defineProps<{
     </div>
   </section>
 </template>
-
