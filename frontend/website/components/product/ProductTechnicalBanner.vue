@@ -45,12 +45,12 @@ const props = withDefaults(defineProps<Props>(), {
   ctaUrl: '',
   buttonLabel: '',
   showButton: true,
-  bgPosition: 'center',
+  bgPosition: '',
   bgSize: 'cover',
   minHeightClass: 'min-h-[540px] sm:min-h-[620px] md:min-h-[700px] lg:min-h-[760px]',
   overlayClass: '',
   buttonClass: '',
-  textMaxWidthClass: 'max-w-[440px] w-full'
+  textMaxWidthClass: ''
 })
 
 const emit = defineEmits<{
@@ -63,10 +63,20 @@ const showTechnicalDrawing = ref(false)
 const resolvedBg = computed(() => props.bannerBg || props.bannerBgImage || defaultBannerImage)
 const resolvedTechnicalImage = computed(() => props.technicalImage || defaultTechnicalImage)
 
+const resolvedBgPosition = computed(() => {
+  if (props.bgPosition && props.bgPosition !== 'center') {
+    return props.bgPosition
+  }
+  if (props.align === 'center') {
+    return 'center'
+  }
+  return props.align === 'right' ? 'center left' : 'center right'
+})
+
 const bannerStyle = computed(() => ({
   backgroundImage: `url('${resolvedBg.value}')`,
   backgroundColor: '#1e293b',
-  backgroundPosition: props.bgPosition || 'center',
+  backgroundPosition: resolvedBgPosition.value,
   backgroundSize: props.bgSize || 'cover',
   backgroundRepeat: 'no-repeat'
 }))
@@ -117,7 +127,7 @@ function handleTechnicalDrawingClick() {
       <div
         class="space-y-3 sm:space-y-4"
         :class="[
-          textMaxWidthClass || 'max-w-[440px] w-full',
+          textMaxWidthClass || (align === 'center' ? 'max-w-[540px] w-full' : 'max-w-[320px] sm:max-w-[340px] w-full'),
           align === 'right' ? 'text-right ml-auto mr-0' : align === 'left' ? 'text-left mr-auto ml-0' : 'text-center mx-auto'
         ]"
       >

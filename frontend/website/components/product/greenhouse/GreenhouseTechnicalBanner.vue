@@ -22,7 +22,7 @@ const props = withDefaults(
     bannerBg: undefined,
     bannerText: undefined,
     highlightText: undefined,
-    bgPosition: 'center',
+    bgPosition: '',
     align: 'left',
     verticalPosition: 'center',
     eyebrow: undefined,

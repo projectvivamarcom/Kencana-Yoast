@@ -117,6 +117,8 @@ useHead({
     <LouvreTechnicalBanner
       :banner-bg="productData.technicalBannerBg"
       :banner-text="productData.technicalBannerText"
+      bg-position="center right"
+      text-max-width-class="max-w-[300px] sm:max-w-[320px]"
       @open-technical-drawing="openTechnicalDrawing"
     />
 

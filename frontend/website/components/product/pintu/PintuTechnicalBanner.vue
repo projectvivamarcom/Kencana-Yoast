@@ -11,13 +11,18 @@ withDefaults(
     verticalPosition?: 'center' | 'bottom'
     showButton?: boolean
     textMaxWidthClass?: string
+    bgPosition?: string
+    bgSize?: string
+    overlayClass?: string
+    minHeightClass?: string
   }>(),
   {
     bannerText: 'Pintu Baja Ringan Kuat, Presisi dan Tahan Rayap untuk',
     highlightText: 'Estetika Bangunan Modern.',
     align: 'left',
     verticalPosition: 'center',
-    showButton: false
+    showButton: false,
+    bgPosition: ''
   }
 )
 
@@ -36,6 +41,10 @@ defineEmits<{
     :vertical-position="verticalPosition"
     :show-button="showButton"
     :text-max-width-class="textMaxWidthClass"
+    :bg-position="bgPosition"
+    :bg-size="bgSize"
+    :overlay-class="overlayClass"
+    :min-height-class="minHeightClass"
     @open-technical-drawing="$emit('open-technical-drawing')"
   />
 </template>

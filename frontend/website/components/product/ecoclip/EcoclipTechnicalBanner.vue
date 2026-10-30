@@ -10,6 +10,10 @@ withDefaults(
     align?: 'left' | 'right' | 'center'
     verticalPosition?: 'center' | 'bottom'
     textMaxWidthClass?: string
+    bgPosition?: string
+    bgSize?: string
+    overlayClass?: string
+    minHeightClass?: string
   }>(),
   {
     bannerBg: '/assets/roofing-walling/atap/banner-ecoclip.jpg',
@@ -17,7 +21,8 @@ withDefaults(
       'Atap yang dirancang dengan sistem overlapping yang presisi, dimana lembaran atap tidak mengalami pelubangan (Boltless)',
     buttonText: 'Gambar Teknis',
     align: 'left',
-    verticalPosition: 'center'
+    verticalPosition: 'center',
+    bgPosition: ''
   }
 )
 
@@ -35,6 +40,10 @@ defineEmits<{
     :align="align"
     :vertical-position="verticalPosition"
     :text-max-width-class="textMaxWidthClass"
+    :bg-position="bgPosition"
+    :bg-size="bgSize"
+    :overlay-class="overlayClass"
+    :min-height-class="minHeightClass"
     @open-technical-drawing="$emit('open-technical-drawing')"
   />
 </template>

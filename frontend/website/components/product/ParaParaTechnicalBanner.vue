@@ -10,10 +10,18 @@ withDefaults(
     align?: 'left' | 'right' | 'center'
     verticalPosition?: 'center' | 'bottom'
     textMaxWidthClass?: string
+    bgPosition?: string
+    bgSize?: string
+    overlayClass?: string
+    minHeightClass?: string
+    buttonLabel?: string
+    showButton?: boolean
   }>(),
   {
     align: 'left',
-    verticalPosition: 'center'
+    verticalPosition: 'center',
+    bgPosition: '',
+    showButton: true
   }
 )
 
@@ -31,6 +39,12 @@ defineEmits<{
     :align="align"
     :vertical-position="verticalPosition"
     :text-max-width-class="textMaxWidthClass"
+    :bg-position="bgPosition"
+    :bg-size="bgSize"
+    :overlay-class="overlayClass"
+    :min-height-class="minHeightClass"
+    :button-label="buttonLabel"
+    :show-button="showButton"
     @open-technical-drawing="$emit('open-technical-drawing')"
   />
 </template>

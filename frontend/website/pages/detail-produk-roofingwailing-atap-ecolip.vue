@@ -105,6 +105,8 @@ useHead({
     <EcoclipTechnicalBanner
       :banner-bg="productData.technicalBannerBg"
       :banner-text="productData.technicalBannerText"
+      bg-position="center right"
+      text-max-width-class="max-w-[320px] sm:max-w-[340px]"
       @open-technical-drawing="openTechnicalDrawing"
     />
 

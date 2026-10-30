@@ -96,6 +96,8 @@ useHead({
       :banner-bg="productData.technicalBannerBg"
       :banner-text="productData.technicalBannerText"
       :highlight-text="productData.technicalBannerHighlight"
+      bg-position="center right"
+      text-max-width-class="max-w-[320px] sm:max-w-[340px]"
       @open-technical-drawing="openTechnicalDrawing"
     />
 

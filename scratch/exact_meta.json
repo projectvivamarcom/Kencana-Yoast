@@ -1,0 +1,1224 @@
+[
+  {
+    "found": true,
+    "page": "detail-produk-dekoratif-para-para",
+    "bgImage": "url(\"http://localhost:3000/images/products/para-para/Group-48096602-1-scaled.jpg\")",
+    "bgPos": "50% 50%",
+    "bgSize": "cover",
+    "h2Text": "Lebih mudah dipasang dan lebih cepat dengan sistem klip-lock tanpa baut atau sekrup.",
+    "secRect": {
+      "x": 0,
+      "y": -44,
+      "w": 1335,
+      "h": 760
+    },
+    "h2Rect": {
+      "x": 130,
+      "y": 280,
+      "w": 440,
+      "h": 48
+    },
+    "btnRect": {
+      "x": 130,
+      "y": 352,
+      "w": 159,
+      "h": 40
+    }
+  },
+  {
+    "found": true,
+    "page": "detail-produk-dekoratif-pintu-ruangan",
+    "bgImage": "none",
+    "bgPos": "0% 0%",
+    "bgSize": "auto",
+    "h2Text": "Spesifikasi",
+    "secRect": {
+      "x": 166.5,
+      "y": 43,
+      "w": 1002,
+      "h": 698
+    },
+    "h2Rect": {
+      "x": 167,
+      "y": 59,
+      "w": 1002,
+      "h": 32
+    },
+    "btnRect": {
+      "x": 183,
+      "y": 678,
+      "w": 69,
+      "h": 31
+    }
+  },
+  {
+    "found": true,
+    "page": "detail-produk-roofing-wailing-aksesoris-atap-lengkung",
+    "bgImage": "url(\"http://localhost:3000/assets/roofing-walling/aksesoris/banner-nok-atap-lengkung.webp\")",
+    "bgPos": "50% 50%",
+    "bgSize": "cover",
+    "h2Text": "Menutup celah di puncak atap melengkung, melindungi bangunan dari debu, air hujan, dan hewan kecil.",
+    "secRect": {
+      "x": 0,
+      "y": -43.015625,
+      "w": 1335,
+      "h": 760
+    },
+    "h2Rect": {
+      "x": 130,
+      "y": 281,
+      "w": 440,
+      "h": 48
+    },
+    "btnRect": {
+      "x": 130,
+      "y": 353,
+      "w": 159,
+      "h": 40
+    }
+  },
+  {
+    "found": true,
+    "page": "detail-produk-roofing-wailing-aksesoris-nokbulat",
+    "bgImage": "url(\"http://localhost:3000/assets/roofing-walling/aksesoris/banner-nok-bulat.webp\")",
+    "bgPos": "50% 50%",
+    "bgSize": "cover",
+    "h2Text": "Menutup celah di puncak atap, melindungi bangunan dari debu, air hujan, dan hewan kecil.",
+    "secRect": {
+      "x": 0,
+      "y": -43.015625,
+      "w": 1335,
+      "h": 760
+    },
+    "h2Rect": {
+      "x": 130,
+      "y": 281,
+      "w": 440,
+      "h": 48
+    },
+    "btnRect": {
+      "x": 130,
+      "y": 353,
+      "w": 159,
+      "h": 40
+    }
+  },
+  {
+    "found": true,
+    "page": "detail-produk-roofing-wailing-aksesoris-nokcropping",
+    "bgImage": "url(\"http://localhost:3000/assets/roofing-walling/aksesoris/banner-nok-cropping.png\")",
+    "bgPos": "50% 50%",
+    "bgSize": "cover",
+    "h2Text": "Menutup celah di puncak atap secara presisi, melindungi bangunan dari debu, air hujan, dan hewan kecil.",
+    "secRect": {
+      "x": 0,
+      "y": -44,
+      "w": 1335,
+      "h": 760
+    },
+    "h2Rect": {
+      "x": 130,
+      "y": 280,
+      "w": 440,
+      "h": 48
+    },
+    "btnRect": {
+      "x": 130,
+      "y": 352,
+      "w": 159,
+      "h": 40
+    }
+  },
+  {
+    "found": true,
+    "page": "detail-produk-roofing-wailing-atap-airclad",
+    "bgImage": "url(\"http://localhost:3000/assets/roofing-walling/atap/airclad-banner.webp\")",
+    "bgPos": "50% 50%",
+    "bgSize": "cover",
+    "h2Text": "Melindungi dinding dari kerusakan, Airclad dapat mengurangi kebutuhan perbaikan dan perawatan rutin pada eksterior bangunan.",
+    "secRect": {
+      "x": 0,
+      "y": -44,
+      "w": 1335,
+      "h": 760
+    },
+    "h2Rect": {
+      "x": 130,
+      "y": 268,
+      "w": 440,
+      "h": 72
+    },
+    "btnRect": {
+      "x": 130,
+      "y": 364,
+      "w": 159,
+      "h": 40
+    }
+  },
+  {
+    "found": true,
+    "page": "detail-produk-roofing-wailing-atap-atap-lengkung",
+    "bgImage": "url(\"http://localhost:3000/assets/roofing-walling/atap/atap-lengkung-banner.webp\")",
+    "bgPos": "100% 50%",
+    "bgSize": "cover",
+    "h2Text": "Memiliki alur pengaman sehingga aman dari kebocoran saat dipasang walaupun produk sudah dilengkung.",
+    "secRect": {
+      "x": 0,
+      "y": -44,
+      "w": 1335,
+      "h": 760
+    },
+    "h2Rect": {
+      "x": 130,
+      "y": 280,
+      "w": 440,
+      "h": 48
+    },
+    "btnRect": {
+      "x": 130,
+      "y": 352,
+      "w": 159,
+      "h": 40
+    }
+  },
+  {
+    "found": true,
+    "page": "detail-produk-roofing-wailing-atap-ecosnap",
+    "bgImage": "url(\"http://localhost:3000/assets/roofing-walling/atap/banner-ecosnap.webp\")",
+    "bgPos": "100% 50%",
+    "bgSize": "cover",
+    "h2Text": "Dirancang sedemikian rupa dengan lebar tidak sampai setengah meter, membuat atap ini mudah dipasang dan bebas sekrup terbuka.",
+    "secRect": {
+      "x": 0,
+      "y": -44,
+      "w": 1335,
+      "h": 760
+    },
+    "h2Rect": {
+      "x": 766,
+      "y": 268,
+      "w": 440,
+      "h": 72
+    },
+    "btnRect": {
+      "x": 1046,
+      "y": 364,
+      "w": 159,
+      "h": 40
+    }
+  },
+  {
+    "found": true,
+    "page": "detail-produk-roofing-wailing-atap-kr10-760",
+    "bgImage": "url(\"http://localhost:3000/assets/roofing-walling/atap/kr10-760-banner.webp\")",
+    "bgPos": "50% 50%",
+    "bgSize": "cover",
+    "h2Text": "Atap 10 gelombang (KR10) ini sesuai untuk bangunan dengan bentangan lebar dan landai, dilengkapi alur pengaman anti kebocoran.",
+    "secRect": {
+      "x": 0,
+      "y": -44,
+      "w": 1335,
+      "h": 760
+    },
+    "h2Rect": {
+      "x": 130,
+      "y": 268,
+      "w": 440,
+      "h": 72
+    },
+    "btnRect": {
+      "x": 130,
+      "y": 364,
+      "w": 159,
+      "h": 40
+    }
+  },
+  {
+    "found": true,
+    "page": "detail-produk-roofing-wailing-atap-kr12-930",
+    "bgImage": "url(\"http://localhost:3000/assets/roofing-walling/atap/kr12-930-banner.webp\")",
+    "bgPos": "50% 50%",
+    "bgSize": "cover",
+    "h2Text": "Dilengkapi pula dengan alur pengaman, menjadikan produk ini aman dari kebocoran.",
+    "secRect": {
+      "x": 0,
+      "y": -44,
+      "w": 1335,
+      "h": 760
+    },
+    "h2Rect": {
+      "x": 130,
+      "y": 280,
+      "w": 440,
+      "h": 48
+    },
+    "btnRect": {
+      "x": 130,
+      "y": 352,
+      "w": 159,
+      "h": 40
+    }
+  },
+  {
+    "found": true,
+    "page": "detail-produk-roofing-wailing-atap-kr9-680-kr10-760-kr12-930",
+    "bgImage": "url(\"http://localhost:3000/assets/roofing-walling/atap/kr9-680-kr10-760-kr12-930-banner.webp\")",
+    "bgPos": "50% 50%",
+    "bgSize": "cover",
+    "h2Text": "Dilengkapi pula dengan alur pengaman, menjadikan produk ini aman dari kebocoran.",
+    "secRect": {
+      "x": 0,
+      "y": -44,
+      "w": 1335,
+      "h": 760
+    },
+    "h2Rect": {
+      "x": 130,
+      "y": 280,
+      "w": 440,
+      "h": 48
+    },
+    "btnRect": {
+      "x": 130,
+      "y": 352,
+      "w": 159,
+      "h": 40
+    }
+  },
+  {
+    "found": true,
+    "page": "detail-produk-roofing-wailing-atap-lengkung-flora",
+    "bgImage": "url(\"http://localhost:3000/assets/roofing-walling/atap/atap-lengkung-flora-banner.webp\")",
+    "bgPos": "50% 50%",
+    "bgSize": "cover",
+    "h2Text": "Atap kanopi dengan bentuk profil bunga yang menjadikan atap kanopi lebih elegan dan modern.",
+    "secRect": {
+      "x": 0,
+      "y": -43.015625,
+      "w": 1335,
+      "h": 760
+    },
+    "h2Rect": {
+      "x": 130,
+      "y": 281,
+      "w": 440,
+      "h": 48
+    },
+    "btnRect": {
+      "x": 130,
+      "y": 353,
+      "w": 159,
+      "h": 40
+    }
+  },
+  {
+    "found": true,
+    "page": "detail-produk-roofing-wailing-atap-trimlock",
+    "bgImage": "url(\"http://localhost:3000/assets/roofing-walling/atap/trimlock-banner.webp\")",
+    "bgPos": "50% 50%",
+    "bgSize": "cover",
+    "h2Text": "Atap dengan sistem penguncian tersembunyi (concealed fixing) tanpa pelubangan sekrup tembus untuk perlindungan maksimal dari kebocoran.",
+    "secRect": {
+      "x": 0,
+      "y": -44,
+      "w": 1335,
+      "h": 760
+    },
+    "h2Rect": {
+      "x": 766,
+      "y": 268,
+      "w": 440,
+      "h": 72
+    },
+    "btnRect": {
+      "x": 1046,
+      "y": 364,
+      "w": 159,
+      "h": 40
+    }
+  },
+  {
+    "found": true,
+    "page": "detail-produk-roofing-wailing-genteng-genteng-cakra",
+    "bgImage": "url(\"http://localhost:3000/assets/roofing-walling/genteng/banner-genteng-cakra.jpg\")",
+    "bgPos": "50% 50%",
+    "bgSize": "cover",
+    "h2Text": "Memiliki banyak gelombang simetris, membuat Genteng Cakra KENCANA kokoh menampung debit air hujan deras dan aman dari kebocoran.",
+    "secRect": {
+      "x": 0,
+      "y": -44,
+      "w": 1335,
+      "h": 760
+    },
+    "h2Rect": {
+      "x": 130,
+      "y": 268,
+      "w": 440,
+      "h": 72
+    },
+    "btnRect": {
+      "x": 130,
+      "y": 364,
+      "w": 159,
+      "h": 40
+    }
+  },
+  {
+    "found": true,
+    "page": "detail-produk-roofing-wailing-genteng-genteng-klasik",
+    "bgImage": "url(\"http://localhost:3000/assets/roofing-walling/genteng/banner-genteng-klasik.png\")",
+    "bgPos": "100% 50%",
+    "bgSize": "cover",
+    "h2Text": "Genteng metal klasik ini sangat cocok digunakan di daerah rawan gempa atau tanah gambut dengan bobot ringan hanya 1/10 genteng beton.",
+    "secRect": {
+      "x": 0,
+      "y": -44,
+      "w": 1335,
+      "h": 760
+    },
+    "h2Rect": {
+      "x": 130,
+      "y": 268,
+      "w": 440,
+      "h": 72
+    },
+    "btnRect": {
+      "x": 130,
+      "y": 364,
+      "w": 159,
+      "h": 40
+    }
+  },
+  {
+    "found": true,
+    "page": "detail-produk-roofing-wailing-genteng-genteng-rocky",
+    "bgImage": "url(\"http://localhost:3000/assets/roofing-walling/genteng/genteng-rocky-banner.jpg\")",
+    "bgPos": "100% 50%",
+    "bgSize": "cover",
+    "h2Text": "Perpaduan genteng metal dan taburan pasir batu alam BjLAS berkualitas dengan alur kapiler overlapping menjadikan Genteng Rocky aman dari kebocoran.",
+    "secRect": {
+      "x": 0,
+      "y": -44,
+      "w": 1335,
+      "h": 760
+    },
+    "h2Rect": {
+      "x": 130,
+      "y": 268,
+      "w": 440,
+      "h": 72
+    },
+    "btnRect": {
+      "x": 130,
+      "y": 364,
+      "w": 159,
+      "h": 40
+    }
+  },
+  {
+    "found": true,
+    "page": "detail-produk-roofing-wailing-genteng-genteng-tora-tora",
+    "bgImage": "url(\"http://localhost:3000/assets/roofing-walling/genteng/banner-genteng-tora-tora.webp\")",
+    "bgPos": "50% 50%",
+    "bgSize": "cover",
+    "h2Text": "Memiliki profil dengan cekungan lebih besar membuatnya mampu menampung lebih banyak air dengan alur kapiler overlapping yang aman dari kebocoran.",
+    "secRect": {
+      "x": 0,
+      "y": -44,
+      "w": 1335,
+      "h": 760
+    },
+    "h2Rect": {
+      "x": 130,
+      "y": 268,
+      "w": 440,
+      "h": 72
+    },
+    "btnRect": {
+      "x": 130,
+      "y": 364,
+      "w": 159,
+      "h": 40
+    }
+  },
+  {
+    "found": true,
+    "page": "detail-produk-roofingwailing-atap-ecolip",
+    "bgImage": "url(\"http://localhost:3000/assets/roofing-walling/atap/banner-ecoclip.jpg\")",
+    "bgPos": "50% 50%",
+    "bgSize": "cover",
+    "h2Text": "Atap yang dirancang dengan sistem overlapping yang presisi, dimana lembaran atap tidak mengalami pelubangan (Boltless)",
+    "secRect": {
+      "x": 0,
+      "y": -44,
+      "w": 1335,
+      "h": 760
+    },
+    "h2Rect": {
+      "x": 130,
+      "y": 280,
+      "w": 440,
+      "h": 48
+    },
+    "btnRect": {
+      "x": 130,
+      "y": 352,
+      "w": 159,
+      "h": 40
+    }
+  },
+  {
+    "found": true,
+    "page": "detail-produk-roofingwailing-atap-econine",
+    "bgImage": "url(\"http://localhost:3000/assets/roofing-walling/atap/econine-banner.webp\")",
+    "bgPos": "0% 50%",
+    "bgSize": "cover",
+    "h2Text": "Dirancang untuk memberikan perlindungan maksimal, daya tahan tinggi, dan tampilan yang menawan.",
+    "secRect": {
+      "x": 0,
+      "y": -44,
+      "w": 1335,
+      "h": 760
+    },
+    "h2Rect": {
+      "x": 766,
+      "y": 280,
+      "w": 440,
+      "h": 48
+    },
+    "btnRect": {
+      "x": 1046,
+      "y": 352,
+      "w": 159,
+      "h": 40
+    }
+  },
+  {
+    "found": true,
+    "page": "detail-produk-roofingwailing-atap-ecospan-7501000",
+    "bgImage": "url(\"http://localhost:3000/assets/roofing-walling/atap/hero/hero-ecospan.png\")",
+    "bgPos": "50% 50%",
+    "bgSize": "cover",
+    "h2Text": "Alur pengaman anti bocor serta sistem pengunci overlapping yang presisi untuk perlindungan maksimal bangunan bentang luas.",
+    "secRect": {
+      "x": 0,
+      "y": -44,
+      "w": 1335,
+      "h": 760
+    },
+    "h2Rect": {
+      "x": 766,
+      "y": 268,
+      "w": 440,
+      "h": 72
+    },
+    "btnRect": {
+      "x": 1046,
+      "y": 364,
+      "w": 159,
+      "h": 40
+    }
+  },
+  {
+    "found": true,
+    "page": "detail-produk-roofingwailing-atap-ecotrim-1060",
+    "bgImage": "url(\"http://localhost:3000/assets/roofing-walling/atap/banner-ecotrim.jpg\")",
+    "bgPos": "50% 50%",
+    "bgSize": "cover",
+    "h2Text": "Inovasi profil pada Ecotrim pun membuat produk ini tidak mudah penyok dan aman dari kebocoran berkat sistem overlapping yang saling mengunci.",
+    "secRect": {
+      "x": 0,
+      "y": -44,
+      "w": 1335,
+      "h": 760
+    },
+    "h2Rect": {
+      "x": 130,
+      "y": 268,
+      "w": 440,
+      "h": 72
+    },
+    "btnRect": {
+      "x": 130,
+      "y": 364,
+      "w": 159,
+      "h": 40
+    }
+  },
+  {
+    "found": true,
+    "page": "detail-produk-roofingwailing-atap-gelombang-bulat",
+    "bgImage": "url(\"http://localhost:3000/assets/roofing-walling/atap/gelombang-bulat-banner.jpg\")",
+    "bgPos": "100% 50%",
+    "bgSize": "cover",
+    "h2Text": "Design gelombang bulat memiliki tambahan kekuatan dan pembuangan air yang lebih efisien.",
+    "secRect": {
+      "x": 0,
+      "y": -44,
+      "w": 1335,
+      "h": 760
+    },
+    "h2Rect": {
+      "x": 130,
+      "y": 280,
+      "w": 440,
+      "h": 48
+    },
+    "btnRect": {
+      "x": 130,
+      "y": 352,
+      "w": 159,
+      "h": 40
+    }
+  },
+  {
+    "found": true,
+    "page": "detail-produk-roofingwailing-atap-kr3-760",
+    "bgImage": "url(\"http://localhost:3000/assets/roofing-walling/atap/kr3-760-banner.webp\")",
+    "bgPos": "100% 50%",
+    "bgSize": "cover",
+    "h2Text": "Memiliki profil garis pada bagian tengah sehingga membuat profil atap ini lebih kuat dan aman dari limpasan debit air hujan deras.",
+    "secRect": {
+      "x": 0,
+      "y": -44,
+      "w": 1335,
+      "h": 760
+    },
+    "h2Rect": {
+      "x": 130,
+      "y": 280,
+      "w": 440,
+      "h": 48
+    },
+    "btnRect": {
+      "x": 130,
+      "y": 352,
+      "w": 159,
+      "h": 40
+    }
+  },
+  {
+    "found": true,
+    "page": "detail-produk-roofingwailing-atap-kr5-750",
+    "bgImage": "url(\"http://localhost:3000/assets/roofing-walling/atap/kr5-750-banner.webp\")",
+    "bgPos": "100% 50%",
+    "bgSize": "cover",
+    "h2Text": "KR5 750 juga dilengkapi dengan alur pengaman yang fungsinya mencegah kebocoran pada pemakaian atap.",
+    "secRect": {
+      "x": 0,
+      "y": -44,
+      "w": 1335,
+      "h": 760
+    },
+    "h2Rect": {
+      "x": 130,
+      "y": 280,
+      "w": 440,
+      "h": 48
+    },
+    "btnRect": {
+      "x": 130,
+      "y": 352,
+      "w": 159,
+      "h": 40
+    }
+  },
+  {
+    "found": true,
+    "page": "detail-produk-roofingwailing-atap-upvc",
+    "bgImage": "url(\"http://localhost:3000/assets/roofing-walling/atap/atap-upvc-banner.webp\")",
+    "bgPos": "100% 50%",
+    "bgSize": "cover",
+    "h2Text": "Produk ini mampu mereduksi panas dan kebisingan sehingga membuat ruangan tetap sejuk dan nyaman seumur hidup.",
+    "secRect": {
+      "x": 0,
+      "y": -44,
+      "w": 1335,
+      "h": 760
+    },
+    "h2Rect": {
+      "x": 130,
+      "y": 280,
+      "w": 440,
+      "h": 48
+    },
+    "btnRect": {
+      "x": 130,
+      "y": 352,
+      "w": 159,
+      "h": 40
+    }
+  },
+  {
+    "found": true,
+    "page": "detail-produk-struktural-atap-nok-atap-standart",
+    "bgImage": "url(\"http://localhost:3000/assets/roofing-walling/aksesoris/banner-nok-standart.webp\")",
+    "bgPos": "50% 50%",
+    "bgSize": "cover",
+    "h2Text": "Menutup celah di puncak atap, melindungi bangunan dari debu, air hujan, dan hewan kecil.",
+    "secRect": {
+      "x": 0,
+      "y": -44,
+      "w": 1335,
+      "h": 760
+    },
+    "h2Rect": {
+      "x": 130,
+      "y": 280,
+      "w": 440,
+      "h": 48
+    },
+    "btnRect": {
+      "x": 130,
+      "y": 352,
+      "w": 159,
+      "h": 40
+    }
+  },
+  {
+    "found": true,
+    "page": "detail-produk-struktural-atap-nok-genteng",
+    "bgImage": "url(\"http://localhost:3000/assets/roofing-walling/aksesoris/banner-nok-genteng.webp\")",
+    "bgPos": "50% 50%",
+    "bgSize": "cover",
+    "h2Text": "Menutup celah di puncak atap, melindungi bangunan dari debu, air hujan, dan hewan kecil.",
+    "secRect": {
+      "x": 0,
+      "y": -44,
+      "w": 1335,
+      "h": 760
+    },
+    "h2Rect": {
+      "x": 130,
+      "y": 280,
+      "w": 440,
+      "h": 48
+    },
+    "btnRect": {
+      "x": 130,
+      "y": 352,
+      "w": 159,
+      "h": 40
+    }
+  },
+  {
+    "found": true,
+    "page": "detail-produk-struktural-atap-nok-spc",
+    "bgImage": "url(\"http://localhost:3000/assets/roofing-walling/aksesoris/banner-nok-spc.webp\")",
+    "bgPos": "50% 50%",
+    "bgSize": "cover",
+    "h2Text": "Menutup celah di puncak atap, melindungi bangunan dari debu, air hujan, dan hewan kecil.",
+    "secRect": {
+      "x": 0,
+      "y": -43.015625,
+      "w": 1335,
+      "h": 760
+    },
+    "h2Rect": {
+      "x": 130,
+      "y": 281,
+      "w": 440,
+      "h": 48
+    },
+    "btnRect": {
+      "x": 130,
+      "y": 353,
+      "w": 159,
+      "h": 40
+    }
+  },
+  {
+    "found": true,
+    "page": "detail-produk-struktural-atap-turbin-ventilator",
+    "bgImage": "url(\"http://localhost:3000/assets/roofing-walling/aksesoris/banner-turbin-ventilator.webp\")",
+    "bgPos": "50% 50%",
+    "bgSize": "cover",
+    "h2Text": "Solusi ventilasi yang efisien dan ekonomis untuk meningkatkan sirkulasi udara pada bangunan tanpa energi listrik.",
+    "secRect": {
+      "x": 0,
+      "y": -43.015625,
+      "w": 1335,
+      "h": 760
+    },
+    "h2Rect": {
+      "x": 130,
+      "y": 281,
+      "w": 440,
+      "h": 48
+    },
+    "btnRect": {
+      "x": 130,
+      "y": 353,
+      "w": 159,
+      "h": 40
+    }
+  },
+  {
+    "found": true,
+    "page": "detail-produk-struktural-baja-berat-cnp-baja-hitam",
+    "bgImage": "url(\"http://localhost:3000/assets/struktural/exp-kanalum-praktis.jpg\")",
+    "bgPos": "50% 50%",
+    "bgSize": "cover",
+    "h2Text": "Dapat dibentuk menjadi berbagai bentuk konstruksi atap",
+    "secRect": {
+      "x": 0,
+      "y": -43.015625,
+      "w": 1335,
+      "h": 760
+    },
+    "h2Rect": {
+      "x": 130,
+      "y": 293,
+      "w": 440,
+      "h": 24
+    },
+    "btnRect": {
+      "x": 130,
+      "y": 341,
+      "w": 159,
+      "h": 40
+    }
+  },
+  {
+    "found": true,
+    "page": "detail-produk-struktural-baja-berat-kanalum",
+    "bgImage": "url(\"http://localhost:3000/assets/struktural/banner-kanalum-tech.webp\")",
+    "bgPos": "50% 50%",
+    "bgSize": "cover",
+    "h2Text": "Pengganti CNP baja konvensional yang sudah dilapisi Aluminium - Seng (Hot-Dip) 100 gram / M2",
+    "secRect": {
+      "x": 0,
+      "y": -44,
+      "w": 1335,
+      "h": 760
+    },
+    "h2Rect": {
+      "x": 130,
+      "y": 280,
+      "w": 440,
+      "h": 48
+    },
+    "btnRect": {
+      "x": 130,
+      "y": 352,
+      "w": 159,
+      "h": 40
+    }
+  },
+  {
+    "found": true,
+    "page": "detail-produk-struktural-rangka-atap-kanal-c",
+    "bgImage": "url(\"http://localhost:3000/assets/struktural/hero-kanal-c-render.webp\")",
+    "bgPos": "50% 50%",
+    "bgSize": "cover",
+    "h2Text": "Profil memiliki rusuk pengaku, sehingga kekuatan produk lebih kuat dan kokoh",
+    "secRect": {
+      "x": 0,
+      "y": -43.015625,
+      "w": 1335,
+      "h": 760
+    },
+    "h2Rect": {
+      "x": 130,
+      "y": 281,
+      "w": 440,
+      "h": 48
+    },
+    "btnRect": {
+      "x": 130,
+      "y": 353,
+      "w": 159,
+      "h": 40
+    }
+  },
+  {
+    "found": true,
+    "page": "detail-produk-struktural-rangka-atap-reng",
+    "bgImage": "url(\"http://localhost:3000/assets/struktural/hero-reng-asimetris.webp\")",
+    "bgPos": "50% 50%",
+    "bgSize": "cover",
+    "h2Text": "Profil memiliki rusuk pengaku, sehingga kekuatan produk lebih kuat dan kokoh",
+    "secRect": {
+      "x": 0,
+      "y": -43.03125,
+      "w": 1335,
+      "h": 760
+    },
+    "h2Rect": {
+      "x": 130,
+      "y": 281,
+      "w": 440,
+      "h": 48
+    },
+    "btnRect": {
+      "x": 130,
+      "y": 353,
+      "w": 159,
+      "h": 40
+    }
+  },
+  {
+    "found": true,
+    "page": "detail-produk-struktural-rangka-atap-shadow-line",
+    "bgImage": "url(\"http://localhost:3000/assets/struktural/banner-shadow-line.jpg\")",
+    "bgPos": "50% 50%",
+    "bgSize": "cover",
+    "h2Text": "Profil Z presisi tinggi KENCANA memberikan aksen bayangan arsitektural yang konsisten, tahan korosi, dan mempercantik interior tanpa risiko retak perimeter.",
+    "secRect": {
+      "x": 0,
+      "y": -43.015625,
+      "w": 1335,
+      "h": 760
+    },
+    "h2Rect": {
+      "x": 766,
+      "y": 269,
+      "w": 440,
+      "h": 72
+    },
+    "btnRect": {
+      "x": 1046,
+      "y": 365,
+      "w": 159,
+      "h": 40
+    }
+  },
+  {
+    "found": true,
+    "page": "detail-produk-struktural-rangka-partisi-metal-stud",
+    "bgImage": "url(\"http://localhost:3000/assets/struktural/anatomy-metal-stud-ringan.jpg\")",
+    "bgPos": "50% 50%",
+    "bgSize": "cover",
+    "h2Text": "Metal Stud juga dilengkapi dengan lubang sebagai jalur kabel. Sehingga akan membuat pemasangan lebih praktis dan efisien waktu",
+    "secRect": {
+      "x": 0,
+      "y": -43.015625,
+      "w": 1335,
+      "h": 760
+    },
+    "h2Rect": {
+      "x": 130,
+      "y": 269,
+      "w": 440,
+      "h": 72
+    },
+    "btnRect": {
+      "x": 130,
+      "y": 365,
+      "w": 159,
+      "h": 40
+    }
+  },
+  {
+    "found": true,
+    "page": "detail-produk-struktural-rangka-partisi-urunner",
+    "bgImage": "url(\"http://localhost:3000/assets/struktural/banner-u-runner-tech.jpg\")",
+    "bgPos": "50% 50%",
+    "bgSize": "cover",
+    "h2Text": "U Runner presisi tinggi sebagai bantalan atas dan bawah tiang Metal Stud, menjaga dinding sekat tetap tegak siku 90°, kokoh, dan lurus sempurna.",
+    "secRect": {
+      "x": 0,
+      "y": -43.015625,
+      "w": 1335,
+      "h": 760
+    },
+    "h2Rect": {
+      "x": 130,
+      "y": 269,
+      "w": 440,
+      "h": 72
+    },
+    "btnRect": {
+      "x": 130,
+      "y": 365,
+      "w": 159,
+      "h": 40
+    }
+  },
+  {
+    "found": true,
+    "page": "detail-produk-struktural-rangka-plafon-furing",
+    "bgImage": "url(\"http://localhost:3000/assets/struktural/banner-furing-tech.webp\")",
+    "bgPos": "50% 50%",
+    "bgSize": "cover",
+    "h2Text": "Sistem rangka plafon furing KENCANA dengan komponen hanger modular dan batang furing Zinium G550, menghadirkan struktur gantung plafon yang kokoh, lurus, dan tahan karat.",
+    "secRect": {
+      "x": 0,
+      "y": -43.015625,
+      "w": 1335,
+      "h": 760
+    },
+    "h2Rect": {
+      "x": 766,
+      "y": 269,
+      "w": 440,
+      "h": 72
+    },
+    "btnRect": {
+      "x": 1046,
+      "y": 365,
+      "w": 159,
+      "h": 40
+    }
+  },
+  {
+    "found": true,
+    "page": "detail-produk-struktural-rangka-plafon-hollow",
+    "bgImage": "url(\"http://localhost:3000/assets/struktural/banner-hollow-tech.jpg\")",
+    "bgPos": "50% 50%",
+    "bgSize": "cover",
+    "h2Text": "Hollow baja ringan tahan karat KENCANA dengan motif rusuk emboss gelombang paten, memberikan kekakuan ekstra agar bidang plafon tetap rata sempurna tanpa melendut.",
+    "secRect": {
+      "x": 0,
+      "y": -43.015625,
+      "w": 1335,
+      "h": 760
+    },
+    "h2Rect": {
+      "x": 130,
+      "y": 269,
+      "w": 440,
+      "h": 72
+    },
+    "btnRect": {
+      "x": 130,
+      "y": 365,
+      "w": 159,
+      "h": 40
+    }
+  },
+  {
+    "found": true,
+    "page": "detail-produk-struktural-rangka-plafon-wall-angle",
+    "bgImage": "url(\"http://localhost:3000/assets/struktural/banner-wall-angle-tech.webp\")",
+    "bgPos": "50% 50%",
+    "bgSize": "cover",
+    "h2Text": "Didesain dengan lapisan anti karat untuk ketahanan maksimal, tidak mudah korosi meskipun dalam lingkungan lembap.",
+    "secRect": {
+      "x": 0,
+      "y": -43.015625,
+      "w": 1335,
+      "h": 760
+    },
+    "h2Rect": {
+      "x": 766,
+      "y": 281,
+      "w": 440,
+      "h": 48
+    },
+    "btnRect": {
+      "x": 1046,
+      "y": 353,
+      "w": 159,
+      "h": 40
+    }
+  },
+  {
+    "found": true,
+    "page": "detail-produk-struktural-struktural-decking-ecodeck",
+    "bgImage": "url(\"http://localhost:3000/assets/struktural/tech-banner-ecodeck.png\")",
+    "bgPos": "50% 50%",
+    "bgSize": "cover",
+    "h2Text": "Dirancang sedemikian rupa dengan lebar tidak sampai setengah meter, membuat atap ini mudah dipasang",
+    "secRect": {
+      "x": 0,
+      "y": -44,
+      "w": 1335,
+      "h": 760
+    },
+    "h2Rect": {
+      "x": 130,
+      "y": 280,
+      "w": 440,
+      "h": 48
+    },
+    "btnRect": {
+      "x": 130,
+      "y": 352,
+      "w": 159,
+      "h": 40
+    }
+  },
+  {
+    "found": true,
+    "page": "detail-produk-struktural-struktural-decking-ecodeck-nt",
+    "bgImage": "url(\"http://localhost:3000/assets/struktural/tech-banner-ecodeck_nt.png\")",
+    "bgPos": "100% 50%",
+    "bgSize": "cover",
+    "h2Text": "Dirancang sedemikian rupa dengan lebar tidak sampai setengah meter, membuat atap ini mudah dipasang",
+    "secRect": {
+      "x": 0,
+      "y": -44,
+      "w": 1335,
+      "h": 760
+    },
+    "h2Rect": {
+      "x": 130,
+      "y": 280,
+      "w": 440,
+      "h": 48
+    },
+    "btnRect": {
+      "x": 130,
+      "y": 352,
+      "w": 159,
+      "h": 40
+    }
+  },
+  {
+    "found": true,
+    "page": "detail-produk-struktural-struktural-decking-endstop",
+    "bgImage": "url(\"http://localhost:3000/assets/struktural/tech-banner-endstop.jpg\")",
+    "bgPos": "50% 50%",
+    "bgSize": "cover",
+    "h2Text": "Dirancang sedemikian rupa dengan lebar tidak sampai setengah meter, membuat atap ini mudah dipasang",
+    "secRect": {
+      "x": 0,
+      "y": -43.015625,
+      "w": 1335,
+      "h": 760
+    },
+    "h2Rect": {
+      "x": 130,
+      "y": 281,
+      "w": 440,
+      "h": 48
+    },
+    "btnRect": {
+      "x": 130,
+      "y": 353,
+      "w": 159,
+      "h": 40
+    }
+  },
+  {
+    "found": true,
+    "page": "detail-produk-struktural-struktural-decking-kf-620",
+    "bgImage": "url(\"http://localhost:3000/assets/struktural/tech-banner-kf_620.png\")",
+    "bgPos": "100% 50%",
+    "bgSize": "cover",
+    "h2Text": "Dirancang sedemikian rupa dengan lebar tidak sampai setengah meter, membuat atap ini mudah dipasang",
+    "secRect": {
+      "x": 0,
+      "y": -43.015625,
+      "w": 1335,
+      "h": 760
+    },
+    "h2Rect": {
+      "x": 130,
+      "y": 281,
+      "w": 440,
+      "h": 48
+    },
+    "btnRect": {
+      "x": 130,
+      "y": 353,
+      "w": 159,
+      "h": 40
+    }
+  },
+  {
+    "found": true,
+    "page": "detail-produk-struktural-struktural-decking-wiremesh",
+    "bgImage": "url(\"http://localhost:3000/assets/struktural/tech-banner-wiremesh.jpg\")",
+    "bgPos": "50% 50%",
+    "bgSize": "cover",
+    "h2Text": "Sebagai tulangan untuk Beton atau yang sering dikenal dengan istilah \"Cor\" (Concrete)",
+    "secRect": {
+      "x": 0,
+      "y": -43.015625,
+      "w": 1335,
+      "h": 760
+    },
+    "h2Rect": {
+      "x": 130,
+      "y": 281,
+      "w": 440,
+      "h": 48
+    },
+    "btnRect": {
+      "x": 130,
+      "y": 353,
+      "w": 159,
+      "h": 40
+    }
+  },
+  {
+    "found": true,
+    "page": "produk-sub-page-dekoratif-ceilling",
+    "bgImage": "url(\"http://localhost:3000/_nuxt/assets/img/Group-48096920-1.jpg\")",
+    "bgPos": "50% 50%",
+    "bgSize": "cover",
+    "h2Text": "Dibuat dari material berkualitas tinggi dengan finishing premium, KENCANA Ceiling adalah pilihan ideal bagi Anda yang menginginkan plafon dengan kesan modern",
+    "secRect": {
+      "x": 8,
+      "y": 287.46875,
+      "w": 1319,
+      "h": 98.90625
+    },
+    "h2Rect": {
+      "x": 8,
+      "y": 287,
+      "w": 1319,
+      "h": 54
+    },
+    "btnRect": {
+      "x": 8,
+      "y": 361,
+      "w": 121,
+      "h": 25
+    }
+  },
+  {
+    "found": true,
+    "page": "produk-sub-page-dekoratif-louvre",
+    "bgImage": "url(\"http://localhost:3000/images/products/louvre/Group-48096510-1-scaled.png\")",
+    "bgPos": "50% 50%",
+    "bgSize": "cover",
+    "h2Text": "Digunakan untuk penyaringan sederhana pada bangunan serta menambah nilai estetika.",
+    "secRect": {
+      "x": 0,
+      "y": -44,
+      "w": 1335,
+      "h": 760
+    },
+    "h2Rect": {
+      "x": 130,
+      "y": 280,
+      "w": 440,
+      "h": 48
+    },
+    "btnRect": {
+      "x": 130,
+      "y": 352,
+      "w": 159,
+      "h": 40
+    }
+  },
+  {
+    "found": true,
+    "page": "produk-sub-page-dekoratif-pintu-km",
+    "bgImage": "none",
+    "bgPos": "0% 0%",
+    "bgSize": "auto",
+    "h2Text": "Spesifikasi",
+    "secRect": {
+      "x": 166.5,
+      "y": 43,
+      "w": 1002,
+      "h": 698
+    },
+    "h2Rect": {
+      "x": 167,
+      "y": 59,
+      "w": 1002,
+      "h": 32
+    },
+    "btnRect": {
+      "x": 183,
+      "y": 678,
+      "w": 69,
+      "h": 31
+    }
+  }
+]
