@@ -1,4 +1,4 @@
-﻿import { ref, computed } from 'vue'
+import { ref, computed } from 'vue'
 import { useI18n } from '~/composables/useI18n'
 import type { CeilingProductData, ColorSwatchItem, NavSectionItem } from '~/types/product'
 
