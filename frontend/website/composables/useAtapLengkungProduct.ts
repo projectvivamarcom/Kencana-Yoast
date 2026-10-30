@@ -124,6 +124,8 @@ export const useAtapLengkungProduct = () => {
       code: 'LENGKUNG-750',
       lebarEfektif: '750 mm',
       tinggiGelombang: '25 mm',
+      technicalImage: '/assets/roofing-walling/atap/ecospan-750-tech.png',
+      route: '/detail-produk-roofing-wailing-atap-atap-lengkung',
       aplikasi:
         'Kanopi lengkung ruko, teras hunian modern, shelter halte bus, dan walkway gedung perkantoran.'
     },
@@ -132,6 +134,8 @@ export const useAtapLengkungProduct = () => {
       code: 'LENGKUNG-1000',
       lebarEfektif: '1.000 mm (1 Meter)',
       tinggiGelombang: '25 mm',
+      technicalImage: '/assets/roofing-walling/atap/ecospan-1000-tech.png',
+      route: '/detail-produk-roofing-wailing-atap-atap-lengkung',
       aplikasi:
         'Kubah gedung serbaguna, hanggar bandara, fasilitas olahraga, dan struktur atap busur bentang lebar.'
     }

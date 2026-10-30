@@ -147,6 +147,8 @@ export const useKr9Product = () => {
       code: 'KR-9-680',
       lebarEfektif: '680 mm',
       tinggiGelombang: '25 mm',
+      technicalImage: '/assets/roofing-walling/atap/kr9-680-tech.png',
+      route: '/detail-produk-roofing-wailing-atap-kr9-680-kr10-760-kr12-930',
       aplikasi:
         'Atap hunian perumahan, ruko, garasi carport, shelter fasilitas umum, dan kanopi minimalis modern.'
     },
@@ -155,6 +157,8 @@ export const useKr9Product = () => {
       code: 'KR-10-760',
       lebarEfektif: '760 mm',
       tinggiGelombang: '20 mm',
+      technicalImage: '/assets/roofing-walling/atap/kr10-760-tech.png',
+      route: '/detail-produk-roofing-wailing-atap-kr10-760',
       aplikasi:
         'Bangunan bentangan lebar, gudang komersial, pabrik, dan perumahan sudut landai.'
     },
@@ -163,6 +167,8 @@ export const useKr9Product = () => {
       code: 'KR-12-930',
       lebarEfektif: '930 mm',
       tinggiGelombang: '15 mm',
+      technicalImage: '/assets/roofing-walling/atap/kr12-930-tech.png',
+      route: '/detail-produk-roofing-wailing-atap-kr12-930',
       aplikasi:
         'Proyek skala luas industri, kanopi ekstra lebar, dan pergudangan logistik dengan produktivitas perakitan tinggi.'
     }

@@ -378,6 +378,8 @@ export const useRoofingAtapDetailProducts = () => {
           code: 'ECOSPAN-750',
           lebarEfektif: '750 mm',
           tinggiGelombang: '25 mm',
+          technicalImage: '/assets/roofing-walling/atap/ecospan-750-tech.png',
+          route: '/detail-produk-roofingwailing-atap-ecospan-7501000',
           aplikasi: 'Atap gedung serbaguna, pabrik, gudang industri menengah, dan kanopi komersial.'
         },
         {
@@ -385,6 +387,8 @@ export const useRoofingAtapDetailProducts = () => {
           code: 'ECOSPAN-1000',
           lebarEfektif: '1000 mm (1 Meter)',
           tinggiGelombang: '25 mm',
+          technicalImage: '/assets/roofing-walling/atap/ecospan-1000-tech.png',
+          route: '/detail-produk-roofingwailing-atap-ecospan-7501000',
           aplikasi: 'Proyek bentang ekstra lebar, hangar logistik, dan struktur atap lengkung (crimping curve).'
         }
       ],

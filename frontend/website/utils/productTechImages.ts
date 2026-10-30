@@ -14,19 +14,23 @@ interface ProductTechEntry {
 }
 
 export const PRODUCT_TECH_MAPPINGS: ProductTechEntry[] = [
-  // Atap & Spandek
+  // Atap & Spandek - specific variant crops first
   { test: /ecoclip[-\s]?690/i, image: '/assets/roofing-walling/atap/ecoclip-690-tech.png', route: '/detail-produk-roofingwailing-atap-ecolip' },
   { test: /ecoclip[-\s]?1000/i, image: '/assets/roofing-walling/atap/ecoclip-1000-tech.png', route: '/detail-produk-roofingwailing-atap-ecolip' },
-  { test: /ecospan/i, image: '/assets/roofing-walling/atap/spek-2D-ecospan.png', route: '/detail-produk-roofingwailing-atap-ecospan-7501000' },
-  { test: /ecoclip/i, image: '/assets/roofing-walling/atap/Detail-Produk-Ecoclip-1.png', route: '/detail-produk-roofingwailing-atap-ecolip' },
+  { test: /ecospan[-\s]?750/i, image: '/assets/roofing-walling/atap/ecospan-750-tech.png', route: '/detail-produk-roofingwailing-atap-ecospan-7501000' },
+  { test: /ecospan[-\s]?1000/i, image: '/assets/roofing-walling/atap/ecospan-1000-tech.png', route: '/detail-produk-roofingwailing-atap-ecospan-7501000' },
+  { test: /lengkung[-\s]?750/i, image: '/assets/roofing-walling/atap/ecospan-750-tech.png', route: '/detail-produk-roofing-wailing-atap-atap-lengkung' },
+  { test: /lengkung[-\s]?1000/i, image: '/assets/roofing-walling/atap/ecospan-1000-tech.png', route: '/detail-produk-roofing-wailing-atap-atap-lengkung' },
+  { test: /kr[-\s]?9[-\s]?680|kr9/i, image: '/assets/roofing-walling/atap/kr9-680-tech.png', route: '/detail-produk-roofing-wailing-atap-kr9-680-kr10-760-kr12-930' },
+  { test: /kr[-\s]?10[-\s]?760|kr10/i, image: '/assets/roofing-walling/atap/kr10-760-tech.png', route: '/detail-produk-roofing-wailing-atap-kr10-760' },
+  { test: /kr[-\s]?12[-\s]?930|kr12/i, image: '/assets/roofing-walling/atap/kr12-930-tech.png', route: '/detail-produk-roofing-wailing-atap-kr12-930' },
+  { test: /kr[-\s]?5[-\s]?750|kr5/i, image: '/assets/roofing-walling/atap/ecospan-750-tech.png', route: '/detail-produk-roofingwailing-atap-kr5-750' },
+  { test: /ecospan/i, image: '/assets/roofing-walling/atap/ecospan-1000-tech.png', route: '/detail-produk-roofingwailing-atap-ecospan-7501000' },
+  { test: /ecoclip/i, image: '/assets/roofing-walling/atap/ecoclip-690-tech.png', route: '/detail-produk-roofingwailing-atap-ecolip' },
   { test: /ecosnap/i, image: '/assets/roofing-walling/atap/spek-ecosnap1.png', route: '/detail-produk-roofing-wailing-atap-ecosnap' },
   { test: /econine/i, image: '/assets/roofing-walling/atap/Detail-Produk-Econine.png', route: '/detail-produk-roofingwailing-atap-econine' },
   { test: /ecotrim/i, image: '/assets/roofing-walling/atap/Detail-Produk-Ecotrim-1060.png', route: '/detail-produk-roofingwailing-atap-ecotrim-1060' },
-  { test: /kr[-\s]?10/i, image: '/assets/roofing-walling/atap/Detail-Produk-KR10-760.png', route: '/detail-produk-roofing-wailing-atap-kr10-760' },
-  { test: /kr[-\s]?12/i, image: '/assets/roofing-walling/atap/Detail-Produk-KR12-930.png', route: '/detail-produk-roofing-wailing-atap-kr12-930' },
-  { test: /kr[-\s]?9/i, image: '/assets/roofing-walling/atap/Detail-Produk-KR9-680.png', route: '/detail-produk-roofing-wailing-atap-kr9-680-kr10-760-kr12-930' },
   { test: /kr[-\s]?3/i, image: '/assets/roofing-walling/atap/Detail-Produk-KR3-760.png', route: '/detail-produk-roofingwailing-atap-kr3-760' },
-  { test: /kr[-\s]?5/i, image: '/assets/roofing-walling/atap/Detail-Produk-KR5-750.png', route: '/detail-produk-roofingwailing-atap-kr5-750' },
   { test: /airclad/i, image: '/assets/roofing-walling/atap/Detail-Produk-Airclad.png', route: '/detail-produk-roofing-wailing-atap-airclad' },
   { test: /trimlock/i, image: '/assets/roofing-walling/atap/Detail-Produk-Trimlock.png', route: '/detail-produk-roofing-wailing-atap-trimlock' },
   { test: /gelombang[-\s]?bulat/i, image: '/assets/roofing-walling/atap/Detail-Produk-Gelombang-Bulat.png', route: '/detail-produk-roofingwailing-atap-gelombang-bulat' },
