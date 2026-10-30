@@ -11,3 +11,4 @@ for name in ['detail-produk-struktural-baja-berat-cnp-baja-hitam', 'detail-produ
         x = int(w * col_frac)
         col = [im.getpixel((x, y)) for y in range(250, 450, 20)]
         print(f"  x={col_frac*100:.0f}%: {col[0]}")
+

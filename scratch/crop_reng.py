@@ -5,3 +5,4 @@ print("Reng screenshot size:", im.size)
 crop = im.crop((0, 150, im.size[0], 550))
 crop.save('scratch/reng_crop.png')
 print("Saved scratch/reng_crop.png")
+

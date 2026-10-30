@@ -118,3 +118,4 @@ print("-" * 95)
 for r in results:
     warn = " [OVERLAP!]" if r['max_dev'] > 45 else ""
     print(f"{r['file']:<55} | {r['align']:<5} | {str(r['text_x']):<12} | {r['btn_max_x']:<6} | {r['avg_dev']:4.1f} / {r['max_dev']:3.0f}{warn}")
+

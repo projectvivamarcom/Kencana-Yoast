@@ -83,3 +83,4 @@ for f in sorted(files):
         gap = min_tx - obj_boundary
         status = f"CLEAR (Gap: {gap}px)" if gap > 30 else f"TIGHT (Gap: {gap}px)"
         print(f"{page:<50} | {side:<9} | {min_tx:4d}..{max_tx:4d} px | obj ends   {obj_boundary:4d} px | {status}")
+

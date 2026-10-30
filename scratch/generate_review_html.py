@@ -44,3 +44,4 @@ with open('scratch/review_all_banners.html', 'w', encoding='utf-8') as fp:
     fp.write(html)
 
 print("Generated scratch/review_all_banners.html")
+

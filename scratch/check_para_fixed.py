@@ -37,3 +37,4 @@ print(f"GAP between text and slats: {first_slat_x - max_tx} px")
 crop = im.crop((0, 150, w, 550))
 crop.save('scratch/para_para_fixed_crop.png')
 print("Saved scratch/para_para_fixed_crop.png")
+

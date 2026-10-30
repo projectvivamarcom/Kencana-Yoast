@@ -98,3 +98,4 @@ for page, rel_path in image_list:
             
     print(f"{page:<50} | Left_Start={left_start*100:4.1f}% | Right_End={right_start*100:4.1f}%")
 
+

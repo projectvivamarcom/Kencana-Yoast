@@ -74,3 +74,4 @@ for item in meta:
             
     print(f"{page:<50} | {side:<9} | {tx0:4d}..{tx1:4d} px | {min_obj:4d}..{max_obj:4d} px | {collision:<5} {detail}")
 
+

@@ -48,3 +48,4 @@ for item in meta:
                 pass
         print(f"{page:<50} | Side: {side:<5} | h2 x={tx:4d}, w={tw:4d} | pos={bg_pos:<15} | text={text[:35]}")
 
+

@@ -25,3 +25,4 @@ def analyze_img(path):
 
 analyze_img('frontend/website/public/assets/struktural/exp-kanalum-praktis.jpg')
 analyze_img('frontend/website/public/assets/struktural/hero-reng-asimetris.webp')
+

@@ -12,3 +12,4 @@ print(f"Screenshot size: {im.size}")
 print("Sample RGB at y=300 across width:")
 for x in range(0, 1366, 100):
     print(f"x={x}: {im.getpixel((x, 300))}")
+

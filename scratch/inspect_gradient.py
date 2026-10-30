@@ -8,3 +8,4 @@ w, h = im.size
 print("Y=180 across X:")
 for x in range(300, 800, 25):
     print(f"x={x}: {im.getpixel((x, 180))}")
+

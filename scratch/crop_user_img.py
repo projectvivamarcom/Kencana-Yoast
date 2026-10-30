@@ -9,3 +9,4 @@ w, h = uploaded_img.size
 banner_crop = uploaded_img.crop((0, int(h * 0.15), w, int(h * 0.85)))
 banner_crop.save('scratch/user_banner_crop.png')
 print("Saved scratch/user_banner_crop.png")
+

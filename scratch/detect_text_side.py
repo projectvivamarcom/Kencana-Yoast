@@ -54,3 +54,4 @@ for f in files:
                     text_xs.append(x)
         min_text_x = min(text_xs) if text_xs else 760
         print(f"{f:<55} | TEXT ON {curr_side:<5} (starts at x={min_text_x})")
+

@@ -80,3 +80,4 @@ for f in files:
         status = f"WRONG_SIDE! Product is on right (Q4={q_stds[3]}, Q1={q_stds[0]}), text should be on LEFT!"
         
     print(f"{f:<55} | Text: {t_side:<5} ({t_min_x}-{t_max_x}) | Stds: {q_stds} | {status}")
+

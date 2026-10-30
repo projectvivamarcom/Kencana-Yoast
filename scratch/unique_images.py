@@ -57,3 +57,4 @@ print(f"Total unique images: {len(unique_images)}")
 for img in unique_images:
     pages = [x[0] for x in image_list if x[3] == img]
     print(f"{img} -> used in {len(pages)} pages: {pages[0]}")
+

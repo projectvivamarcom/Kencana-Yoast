@@ -34,3 +34,4 @@ test_list = [
 
 for t in test_list:
     inspect_page(t)
+

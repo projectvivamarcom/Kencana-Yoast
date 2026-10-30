@@ -18,3 +18,4 @@ for root, dirs, files in os.walk(pages_dir):
                 print(f"\nPAGE: {f}")
                 print(f"TAG:\n{full_tag}")
 
+

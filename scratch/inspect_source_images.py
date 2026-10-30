@@ -83,3 +83,4 @@ for page, rel_path in image_list:
     right_mean = sum(band_means[6:10]) / 4
     
     print(f"{page:<48} | Left Var={left_var:5.1f} (Mean={left_mean:5.1f}) | Right Var={right_var:5.1f} (Mean={right_mean:5.1f})")
+

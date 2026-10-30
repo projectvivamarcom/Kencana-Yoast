@@ -109,3 +109,4 @@ for page, align, bg_pos, rel_path in image_list:
     else:
         print(f"    {page:<48} | ALIGN={align:<5} | OBJ={obj_min*100:4.1f}%..{obj_max*100:4.1f}% | OK")
 
+

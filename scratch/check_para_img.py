@@ -9,3 +9,4 @@ if os.path.exists(image_path):
 else:
     print(f"Not found: {image_path}")
 
+

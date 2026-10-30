@@ -34,3 +34,4 @@ c_norm = c_norm.replace(target1_norm, replace1_norm).replace(target2, replace2)
 with open('frontend/website/components/product/ProductTechnicalBanner.vue', 'w', encoding='utf-8', newline='\n') as f:
     f.write(c_norm)
 print("Updated ProductTechnicalBanner.vue successfully")
+

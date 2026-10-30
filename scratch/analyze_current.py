@@ -63,3 +63,4 @@ for p in pages:
             
     clearance = obj_min_x - text_max_x if (obj_min_x < 9999 and text_max_x > 0) else "N/A"
     print(f"{p:<50} | {text_max_x:<10} | {obj_min_x:<10} | {clearance}")
+

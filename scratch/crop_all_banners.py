@@ -18,3 +18,4 @@ for f in files:
     crop.save(os.path.join(crops_dir, name))
 
 print(f"Saved {len(files)} banner crops in {crops_dir}")
+

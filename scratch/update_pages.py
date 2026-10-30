@@ -57,3 +57,4 @@ c_norm = c_norm.replace(target_ecoclip_norm, replace_ecoclip_norm)
 with open('frontend/website/pages/detail-produk-roofingwailing-atap-ecolip.vue', 'w', encoding='utf-8', newline='\n') as f:
     f.write(c_norm)
 print("Updated detail-produk-roofingwailing-atap-ecolip.vue")
+

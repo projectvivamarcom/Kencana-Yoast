@@ -21,3 +21,4 @@ for f in sorted(files):
     im = Image.open(p).convert('RGB')
     w, h = im.size
     print(f"{f}: {w}x{h}")
+

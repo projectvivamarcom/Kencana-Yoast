@@ -65,3 +65,4 @@ for p in product_pages:
     print(f"Composable Data: {p['comp_data']}")
     print(f"Tag snippet: {p['tag'].strip()}")
 
+
