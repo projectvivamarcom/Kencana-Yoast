@@ -66,11 +66,15 @@ withDefaults(
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 sm:gap-6 lg:gap-8 items-stretch">
           <!-- Featured Card: Left: 7 cols -->
           <div data-reveal="fade-up" class="lg:col-span-7 bg-white rounded-2xl sm:rounded-3xl border border-slate-200/90 shadow-xs hover:shadow-md hover:border-slate-300 transition-all duration-300 flex flex-col justify-between group overflow-hidden">
-            <div class="relative w-full flex-1 min-h-[180px] sm:min-h-[240px] lg:min-h-[300px] flex items-center justify-center overflow-hidden bg-slate-50/50">
+            <div
+              class="relative w-full flex-1 min-h-[180px] sm:min-h-[240px] lg:min-h-[300px] flex items-center justify-center overflow-hidden bg-slate-50/50"
+              :class="showcaseItems[0].fit === 'cover' ? '' : 'p-3 sm:p-5'"
+            >
               <img
                 :src="showcaseItems[0].image"
                 :alt="showcaseItems[0].imageAlt || showcaseItems[0].title"
-                class="w-full h-full object-cover filter drop-shadow-[0_8px_20px_rgba(0,0,0,0.07)] group-hover:scale-105 transition-transform duration-500"
+                :class="showcaseItems[0].fit === 'cover' ? 'w-full h-full object-cover' : 'max-w-full max-h-full w-auto h-auto object-contain'"
+                class="filter drop-shadow-[0_8px_20px_rgba(0,0,0,0.07)] group-hover:scale-105 transition-transform duration-500"
                 loading="lazy"
                 @error="(e: any) => { if (e?.target) e.target.style.display = 'none' }"
               />
@@ -86,11 +90,15 @@ withDefaults(
           <div data-reveal="fade-up" data-reveal-delay="120" class="lg:col-span-5 grid grid-cols-2 lg:flex lg:flex-col gap-3 sm:gap-4 lg:gap-6 justify-between">
             <!-- Card 2 -->
             <div class="bg-white rounded-xl sm:rounded-2xl lg:rounded-3xl border border-slate-200/90 shadow-xs hover:shadow-md hover:border-slate-300 transition-all duration-300 flex flex-col justify-between group flex-1 overflow-hidden">
-              <div class="relative w-full h-[110px] sm:h-[135px] lg:h-[155px] flex items-center justify-center overflow-hidden bg-slate-50/50">
+              <div
+                class="relative w-full h-[110px] sm:h-[135px] lg:h-[155px] flex items-center justify-center overflow-hidden bg-slate-50/50"
+                :class="showcaseItems[1].fit === 'cover' ? '' : 'p-2 sm:p-3'"
+              >
                 <img
                   :src="showcaseItems[1].image"
                   :alt="showcaseItems[1].imageAlt || showcaseItems[1].title"
-                  class="w-full h-full object-cover filter drop-shadow-[0_6px_16px_rgba(0,0,0,0.06)] group-hover:scale-105 transition-transform duration-500"
+                  :class="showcaseItems[1].fit === 'cover' ? 'w-full h-full object-cover' : 'max-w-full max-h-full w-auto h-auto object-contain'"
+                  class="filter drop-shadow-[0_6px_16px_rgba(0,0,0,0.06)] group-hover:scale-105 transition-transform duration-500"
                   loading="lazy"
                   @error="(e: any) => { if (e?.target) e.target.style.display = 'none' }"
                 />
@@ -104,11 +112,15 @@ withDefaults(
 
             <!-- Card 3 -->
             <div class="bg-white rounded-xl sm:rounded-2xl lg:rounded-3xl border border-slate-200/90 shadow-xs hover:shadow-md hover:border-slate-300 transition-all duration-300 flex flex-col justify-between group flex-1 overflow-hidden">
-              <div class="relative w-full h-[110px] sm:h-[135px] lg:h-[155px] flex items-center justify-center overflow-hidden bg-slate-50/50">
+              <div
+                class="relative w-full h-[110px] sm:h-[135px] lg:h-[155px] flex items-center justify-center overflow-hidden bg-slate-50/50"
+                :class="showcaseItems[2].fit === 'cover' ? '' : 'p-2 sm:p-3'"
+              >
                 <img
                   :src="showcaseItems[2].image"
                   :alt="showcaseItems[2].imageAlt || showcaseItems[2].title"
-                  class="w-full h-full object-cover filter drop-shadow-[0_6px_16px_rgba(0,0,0,0.06)] group-hover:scale-105 transition-transform duration-500"
+                  :class="showcaseItems[2].fit === 'cover' ? 'w-full h-full object-cover' : 'max-w-full max-h-full w-auto h-auto object-contain'"
+                  class="filter drop-shadow-[0_6px_16px_rgba(0,0,0,0.06)] group-hover:scale-105 transition-transform duration-500"
                   loading="lazy"
                   @error="(e: any) => { if (e?.target) e.target.style.display = 'none' }"
                 />

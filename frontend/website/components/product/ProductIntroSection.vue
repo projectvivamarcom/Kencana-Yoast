@@ -114,11 +114,15 @@ const resolvedShowcase = computed(() => {
         <div v-if="resolvedShowcase.length >= 3" class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5 lg:gap-6 items-stretch">
           <!-- Featured Card (Left: 7 cols) -->
           <div class="lg:col-span-7 bg-white rounded-2xl sm:rounded-3xl border border-slate-200/90 shadow-xs hover:shadow-md transition-all flex flex-col justify-between group overflow-hidden">
-            <div class="relative w-full h-[200px] sm:h-[260px] lg:h-[320px] flex items-center justify-center overflow-hidden bg-slate-50/50">
+            <div
+              class="relative w-full h-[200px] sm:h-[260px] lg:h-[320px] flex items-center justify-center overflow-hidden bg-slate-50/50"
+              :class="resolvedShowcase[0].fit === 'cover' ? '' : 'p-3 sm:p-5'"
+            >
               <img
                 :src="resolvedShowcase[0].image"
                 :alt="resolvedShowcase[0].imageAlt || resolvedShowcase[0].title"
-                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                :class="resolvedShowcase[0].fit === 'cover' ? 'w-full h-full object-cover' : 'max-w-full max-h-full w-auto h-auto object-contain'"
+                class="group-hover:scale-105 transition-transform duration-500"
                 loading="lazy"
               />
             </div>
@@ -136,11 +140,15 @@ const resolvedShowcase = computed(() => {
               :key="idx"
               class="bg-white rounded-xl sm:rounded-2xl border border-slate-200/90 shadow-xs hover:shadow-md transition-all flex flex-col justify-between group flex-1 overflow-hidden"
             >
-              <div class="relative w-full h-[110px] sm:h-[135px] lg:h-[155px] flex items-center justify-center overflow-hidden bg-slate-50/50">
+              <div
+                class="relative w-full h-[110px] sm:h-[135px] lg:h-[155px] flex items-center justify-center overflow-hidden bg-slate-50/50"
+                :class="item.fit === 'cover' ? '' : 'p-2 sm:p-3'"
+              >
                 <img
                   :src="item.image"
                   :alt="item.imageAlt || item.title"
-                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  :class="item.fit === 'cover' ? 'w-full h-full object-cover' : 'max-w-full max-h-full w-auto h-auto object-contain'"
+                  class="group-hover:scale-105 transition-transform duration-500"
                   loading="lazy"
                 />
               </div>
@@ -160,11 +168,15 @@ const resolvedShowcase = computed(() => {
             :key="idx"
             class="bg-white rounded-xl sm:rounded-2xl lg:rounded-3xl border border-slate-200/90 shadow-xs hover:shadow-md transition-all flex flex-col justify-between group overflow-hidden"
           >
-            <div class="relative w-full h-[160px] sm:h-[220px] lg:h-[280px] flex items-center justify-center overflow-hidden bg-slate-50/50">
+            <div
+              class="relative w-full h-[160px] sm:h-[220px] lg:h-[280px] flex items-center justify-center overflow-hidden bg-slate-50/50"
+              :class="item.fit === 'cover' ? '' : 'p-3 sm:p-5'"
+            >
               <img
                 :src="item.image"
                 :alt="item.imageAlt || item.title"
-                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                :class="item.fit === 'cover' ? 'w-full h-full object-cover' : 'max-w-full max-h-full w-auto h-auto object-contain'"
+                class="group-hover:scale-105 transition-transform duration-500"
                 loading="lazy"
               />
             </div>

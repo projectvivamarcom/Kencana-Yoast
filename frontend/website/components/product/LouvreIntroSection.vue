@@ -49,11 +49,15 @@ defineProps<{
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 sm:gap-6 lg:gap-8 items-stretch">
           <!-- Featured Card: Sirkulasi Udara Optimal (Left: 7 cols) -->
           <div data-reveal="fade-up" class="lg:col-span-7 bg-white rounded-2xl sm:rounded-3xl border border-slate-200/90 shadow-xs hover:shadow-md transition-all flex flex-col justify-between group overflow-hidden">
-            <div class="relative w-full h-[200px] sm:h-[260px] lg:h-[320px] flex items-center justify-center overflow-hidden bg-slate-50/50">
+            <div
+              class="relative w-full h-[200px] sm:h-[260px] lg:h-[320px] flex items-center justify-center overflow-hidden bg-slate-50/50"
+              :class="showcaseItems[0].fit === 'cover' ? '' : 'p-3 sm:p-5'"
+            >
               <img
                 :src="showcaseItems[0].image"
                 :alt="showcaseItems[0].imageAlt || showcaseItems[0].title"
-                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                :class="showcaseItems[0].fit === 'cover' ? 'w-full h-full object-cover' : 'max-w-full max-h-full w-auto h-auto object-contain'"
+                class="group-hover:scale-105 transition-transform duration-500"
                 loading="lazy"
               />
             </div>
@@ -68,11 +72,15 @@ defineProps<{
           <div data-reveal="fade-up" data-reveal-delay="120" class="lg:col-span-5 grid grid-cols-2 lg:flex lg:flex-col gap-3 sm:gap-4 lg:gap-6 justify-between">
             <!-- Card 2 -->
             <div class="bg-white rounded-xl sm:rounded-2xl lg:rounded-3xl border border-slate-200/90 shadow-xs hover:shadow-md transition-all flex flex-col justify-between group flex-1 overflow-hidden">
-              <div class="relative w-full h-[110px] sm:h-[135px] lg:h-[155px] flex items-center justify-center overflow-hidden bg-slate-50/50">
+              <div
+                class="relative w-full h-[110px] sm:h-[135px] lg:h-[155px] flex items-center justify-center overflow-hidden bg-slate-50/50"
+                :class="showcaseItems[1].fit === 'cover' ? '' : 'p-2 sm:p-3'"
+              >
                 <img
                   :src="showcaseItems[1].image"
                   :alt="showcaseItems[1].imageAlt || showcaseItems[1].title"
-                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  :class="showcaseItems[1].fit === 'cover' ? 'w-full h-full object-cover' : 'max-w-full max-h-full w-auto h-auto object-contain'"
+                  class="group-hover:scale-105 transition-transform duration-500"
                   loading="lazy"
                 />
               </div>
@@ -85,11 +93,15 @@ defineProps<{
 
             <!-- Card 3 -->
             <div class="bg-white rounded-xl sm:rounded-2xl lg:rounded-3xl border border-slate-200/90 shadow-xs hover:shadow-md transition-all flex flex-col justify-between group flex-1 overflow-hidden">
-              <div class="relative w-full h-[110px] sm:h-[135px] lg:h-[155px] flex items-center justify-center overflow-hidden bg-slate-50/50">
+              <div
+                class="relative w-full h-[110px] sm:h-[135px] lg:h-[155px] flex items-center justify-center overflow-hidden bg-slate-50/50"
+                :class="showcaseItems[2].fit === 'cover' ? '' : 'p-2 sm:p-3'"
+              >
                 <img
                   :src="showcaseItems[2].image"
                   :alt="showcaseItems[2].imageAlt || showcaseItems[2].title"
-                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  :class="showcaseItems[2].fit === 'cover' ? 'w-full h-full object-cover' : 'max-w-full max-h-full w-auto h-auto object-contain'"
+                  class="group-hover:scale-105 transition-transform duration-500"
                   loading="lazy"
                 />
               </div>

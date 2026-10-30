@@ -15,6 +15,7 @@ export interface RoofingShowcaseItem {
   imageAlt?: string
   align?: 'left' | 'center' | 'right'
   layout?: 'image-left' | 'image-right' | 'image-top' | 'default'
+  fit?: 'cover' | 'contain'
 }
 
 withDefaults(
@@ -27,13 +28,15 @@ withDefaults(
     showcaseItems?: RoofingShowcaseItem[]
     showcaseHeading?: string
     showcaseBgClass?: string
+    imageFit?: 'cover' | 'contain'
   }>(),
   {
     sideImage: '',
     showcaseImage: '',
     showcaseItems: () => [],
     showcaseHeading: '',
-    showcaseBgClass: ''
+    showcaseBgClass: '',
+    imageFit: 'contain'
   }
 )
 </script>
@@ -76,11 +79,15 @@ withDefaults(
         <div v-if="showcaseItems.length >= 3" class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5 lg:gap-6 items-stretch">
           <!-- Featured Card: Left 7 cols -->
           <div data-reveal="fade-up" class="lg:col-span-7 bg-white rounded-2xl sm:rounded-3xl border border-slate-200/90 shadow-xs hover:shadow-md hover:border-slate-300 transition-all duration-300 flex flex-col justify-between group overflow-hidden">
-            <div class="relative w-full flex-1 min-h-[180px] sm:min-h-[240px] lg:min-h-[300px] flex items-center justify-center overflow-hidden bg-slate-50/50">
+            <div
+              class="relative w-full flex-1 min-h-[180px] sm:min-h-[240px] lg:min-h-[300px] flex items-center justify-center overflow-hidden bg-slate-50/50"
+              :class="(showcaseItems[0].fit || imageFit) === 'cover' ? '' : 'p-3 sm:p-5'"
+            >
               <img
                 :src="showcaseItems[0].image"
                 :alt="translateProductText(showcaseItems[0].imageAlt || showcaseItems[0].title, locale)"
-                class="w-full h-full object-cover filter drop-shadow-[0_6px_16px_rgba(0,0,0,0.06)] group-hover:scale-105 transition-transform duration-500"
+                :class="(showcaseItems[0].fit || imageFit) === 'cover' ? 'w-full h-full object-cover' : 'max-w-full max-h-full w-auto h-auto object-contain'"
+                class="filter drop-shadow-[0_6px_16px_rgba(0,0,0,0.06)] group-hover:scale-105 transition-transform duration-500"
                 loading="lazy"
                 @error="(e: any) => { if (e?.target) e.target.style.display = 'none' }"
               />
@@ -101,11 +108,15 @@ withDefaults(
             <div
               class="bg-white rounded-xl sm:rounded-2xl border border-slate-200/90 shadow-xs hover:shadow-md hover:border-slate-300 transition-all duration-300 flex flex-col justify-between group flex-1 overflow-hidden"
             >
-              <div class="relative w-full h-[110px] sm:h-[135px] lg:h-[155px] flex items-center justify-center overflow-hidden bg-slate-50/50">
+              <div
+                class="relative w-full h-[110px] sm:h-[135px] lg:h-[155px] flex items-center justify-center overflow-hidden bg-slate-50/50"
+                :class="(showcaseItems[1].fit || imageFit) === 'cover' ? '' : 'p-2 sm:p-3'"
+              >
                 <img
                   :src="showcaseItems[1].image"
                   :alt="translateProductText(showcaseItems[1].imageAlt || showcaseItems[1].title, locale)"
-                  class="w-full h-full object-cover filter drop-shadow-[0_4px_12px_rgba(0,0,0,0.05)] group-hover:scale-105 transition-transform duration-500"
+                  :class="(showcaseItems[1].fit || imageFit) === 'cover' ? 'w-full h-full object-cover' : 'max-w-full max-h-full w-auto h-auto object-contain'"
+                  class="filter drop-shadow-[0_4px_12px_rgba(0,0,0,0.05)] group-hover:scale-105 transition-transform duration-500"
                   loading="lazy"
                   @error="(e: any) => { if (e?.target) e.target.style.display = 'none' }"
                 />
@@ -119,11 +130,15 @@ withDefaults(
 
             <!-- Card 3 -->
             <div class="bg-white rounded-xl sm:rounded-2xl border border-slate-200/90 shadow-xs hover:shadow-md hover:border-slate-300 transition-all duration-300 flex flex-col justify-between group flex-1 overflow-hidden">
-              <div class="relative w-full h-[110px] sm:h-[135px] lg:h-[155px] flex items-center justify-center overflow-hidden bg-slate-50/50">
+              <div
+                class="relative w-full h-[110px] sm:h-[135px] lg:h-[155px] flex items-center justify-center overflow-hidden bg-slate-50/50"
+                :class="(showcaseItems[2].fit || imageFit) === 'cover' ? '' : 'p-2 sm:p-3'"
+              >
                 <img
                   :src="showcaseItems[2].image"
                   :alt="translateProductText(showcaseItems[2].imageAlt || showcaseItems[2].title, locale)"
-                  class="w-full h-full object-cover filter drop-shadow-[0_4px_12px_rgba(0,0,0,0.05)] group-hover:scale-105 transition-transform duration-500"
+                  :class="(showcaseItems[2].fit || imageFit) === 'cover' ? 'w-full h-full object-cover' : 'max-w-full max-h-full w-auto h-auto object-contain'"
+                  class="filter drop-shadow-[0_4px_12px_rgba(0,0,0,0.05)] group-hover:scale-105 transition-transform duration-500"
                   loading="lazy"
                   @error="(e: any) => { if (e?.target) e.target.style.display = 'none' }"
                 />
@@ -144,11 +159,15 @@ withDefaults(
             :key="item.id || item.title"
             class="bg-white rounded-xl sm:rounded-2xl border border-slate-200/90 shadow-xs hover:shadow-md hover:border-slate-300 transition-all duration-300 flex flex-col justify-between group overflow-hidden"
           >
-            <div class="relative w-full h-[160px] sm:h-[200px] lg:h-[240px] flex items-center justify-center overflow-hidden bg-slate-50/50">
+            <div
+              class="relative w-full h-[160px] sm:h-[200px] lg:h-[240px] flex items-center justify-center overflow-hidden bg-slate-50/50"
+              :class="(item.fit || imageFit) === 'cover' ? '' : 'p-3 sm:p-4'"
+            >
               <img
                 :src="item.image"
                 :alt="translateProductText(item.imageAlt || item.title, locale)"
-                class="w-full h-full object-cover filter drop-shadow-[0_6px_16px_rgba(0,0,0,0.06)] group-hover:scale-105 transition-transform duration-500"
+                :class="(item.fit || imageFit) === 'cover' ? 'w-full h-full object-cover' : 'max-w-full max-h-full w-auto h-auto object-contain'"
+                class="filter drop-shadow-[0_6px_16px_rgba(0,0,0,0.06)] group-hover:scale-105 transition-transform duration-500"
                 loading="lazy"
                 @error="(e: any) => { if (e?.target) e.target.style.display = 'none' }"
               />
