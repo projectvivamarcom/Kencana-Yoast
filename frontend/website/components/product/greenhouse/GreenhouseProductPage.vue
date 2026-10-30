@@ -100,6 +100,8 @@ useHead({
       :banner-bg="productData.technicalBannerBg"
       :banner-text="productData.technicalBannerText"
       :technical-image="productData.technicalDrawingImage"
+      vertical-position="bottom"
+      text-max-width-class="max-w-[420px] sm:max-w-[460px]"
       @open-technical-drawing="openTechnicalDrawing"
     />
 

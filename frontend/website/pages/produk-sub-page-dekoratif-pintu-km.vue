@@ -106,6 +106,8 @@ useHead({
       :highlight-text="isEn ? 'Modern Wet Areas.' : 'Area Basah Modern.'"
       :show-button="false"
       align="right"
+      bg-position="center left"
+      text-max-width-class="max-w-[280px] sm:max-w-[300px]"
     />
 
     <!-- 4. Sticky Red Navigation Pill Bar -->

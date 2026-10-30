@@ -106,6 +106,8 @@ useHead({
       :highlight-text="isEn ? 'all types of spaces.' : 'berbagai jenis ruangan.'"
       :show-button="false"
       align="right"
+      bg-position="center left"
+      text-max-width-class="max-w-[260px] sm:max-w-[280px]"
     />
 
     <!-- 4. Sticky Red Navigation Pill Bar -->
