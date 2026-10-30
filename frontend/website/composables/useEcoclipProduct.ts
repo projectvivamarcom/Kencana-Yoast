@@ -28,6 +28,7 @@ export interface EcoclipTypeItem {
   lebarEfektif: string
   tinggiGelombang: string
   aplikasi: string
+  technicalImage?: string
 }
 
 export interface EcoclipAccessoryItem {
@@ -207,6 +208,7 @@ export const useEcoclipProduct = () => {
       code: 'ECOCLIP-690',
       lebarEfektif: '690 mm',
       tinggiGelombang: '37 mm',
+      technicalImage: '/assets/roofing-walling/atap/ecoclip-690-tech.png',
       aplikasi: 'Atap bentang lebar, bangunan industri, pabrik, dan kanopi komersial dengan kemiringan sangat landai.'
     },
     {
@@ -214,6 +216,7 @@ export const useEcoclipProduct = () => {
       code: 'ECOCLIP-1000',
       lebarEfektif: '1000 mm (1 Meter)',
       tinggiGelombang: '37 mm',
+      technicalImage: '/assets/roofing-walling/atap/ecoclip-1000-tech.png',
       aplikasi: 'Gudang logistik dan pabrik manufaktur skala besar dengan kecepatan pemasangan dan produktivitas tinggi.'
     }
   ]

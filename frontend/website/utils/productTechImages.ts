@@ -15,6 +15,8 @@ interface ProductTechEntry {
 
 export const PRODUCT_TECH_MAPPINGS: ProductTechEntry[] = [
   // Atap & Spandek
+  { test: /ecoclip[-\s]?690/i, image: '/assets/roofing-walling/atap/ecoclip-690-tech.png', route: '/detail-produk-roofingwailing-atap-ecolip' },
+  { test: /ecoclip[-\s]?1000/i, image: '/assets/roofing-walling/atap/ecoclip-1000-tech.png', route: '/detail-produk-roofingwailing-atap-ecolip' },
   { test: /ecospan/i, image: '/assets/roofing-walling/atap/spek-2D-ecospan.png', route: '/detail-produk-roofingwailing-atap-ecospan-7501000' },
   { test: /ecoclip/i, image: '/assets/roofing-walling/atap/Detail-Produk-Ecoclip-1.png', route: '/detail-produk-roofingwailing-atap-ecolip' },
   { test: /ecosnap/i, image: '/assets/roofing-walling/atap/spek-ecosnap1.png', route: '/detail-produk-roofing-wailing-atap-ecosnap' },
