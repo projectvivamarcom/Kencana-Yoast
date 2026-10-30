@@ -70,16 +70,16 @@ withDefaults(
         <!-- 2-Column Grid: Featured Large Card (Left: 7 cols) + 2 Stacked Cards (Right: 5 cols / 2 cols on mobile) -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 sm:gap-6 lg:gap-8 items-stretch">
           <!-- Featured Card: Detail Pintu Utuh (Left: 7 cols) -->
-          <div data-reveal="fade-up" class="lg:col-span-7 bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-6 lg:p-7 border border-slate-200/90 shadow-xs hover:shadow-md transition-all flex flex-col justify-between group">
-            <div class="relative w-full aspect-[16/9] max-h-[160px] sm:max-h-[220px] lg:max-h-[300px] flex items-center justify-center overflow-hidden mb-2 sm:mb-4 bg-transparent rounded-xl p-1 sm:p-2">
+          <div data-reveal="fade-up" class="lg:col-span-7 bg-white rounded-2xl sm:rounded-3xl border border-slate-200/90 shadow-xs hover:shadow-md transition-all flex flex-col justify-between group overflow-hidden">
+            <div class="relative w-full h-[200px] sm:h-[260px] lg:h-[320px] flex items-center justify-center overflow-hidden bg-slate-50/50">
               <img
                 :src="cards[0].image"
                 :alt="cards[0].imageAlt || cards[0].title"
-                class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 loading="lazy"
               />
             </div>
-            <div class="pt-1 sm:pt-2">
+            <div class="p-4 sm:p-5 lg:p-6">
               <h4 class="text-sm sm:text-lg lg:text-xl font-normal text-slate-800 leading-snug text-center sm:text-left">
                 {{ cards[0].title }}
               </h4>
@@ -89,16 +89,16 @@ withDefaults(
           <!-- Stacked Cards: Detail Sudut Kusen & Detail Handle/Jalusi (Right: 5 cols / 2 cols on mobile) -->
           <div data-reveal="fade-up" data-reveal-delay="120" class="lg:col-span-5 grid grid-cols-2 lg:flex lg:flex-col gap-3 sm:gap-4 lg:gap-6 justify-between">
             <!-- Card 2: Detail Sudut & Kusen -->
-            <div class="bg-white rounded-xl sm:rounded-2xl lg:rounded-3xl p-3 sm:p-5 lg:p-6 border border-slate-200/90 shadow-xs hover:shadow-md transition-all flex flex-col justify-between group flex-1">
-              <div class="relative w-full h-[80px] sm:h-[110px] lg:h-[135px] flex items-center justify-center overflow-hidden mb-2 sm:mb-3 bg-transparent rounded-xl p-1 sm:p-2">
+            <div class="bg-white rounded-xl sm:rounded-2xl lg:rounded-3xl border border-slate-200/90 shadow-xs hover:shadow-md transition-all flex flex-col justify-between group flex-1 overflow-hidden">
+              <div class="relative w-full h-[110px] sm:h-[135px] lg:h-[155px] flex items-center justify-center overflow-hidden bg-slate-50/50">
                 <img
                   :src="cards[1].image"
                   :alt="cards[1].imageAlt || cards[1].title"
-                  class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300"
+                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   loading="lazy"
                 />
               </div>
-              <div class="pt-1">
+              <div class="p-3 sm:p-4 lg:p-5">
                 <h4 class="text-xs sm:text-sm lg:text-base font-normal text-slate-800 leading-snug text-center sm:text-left line-clamp-2">
                   {{ cards[1].title }}
                 </h4>
@@ -106,16 +106,16 @@ withDefaults(
             </div>
 
             <!-- Card 3: Detail Handle & Jalusi Louver -->
-            <div class="bg-white rounded-xl sm:rounded-2xl lg:rounded-3xl p-3 sm:p-5 lg:p-6 border border-slate-200/90 shadow-xs hover:shadow-md transition-all flex flex-col justify-between group flex-1">
-              <div class="relative w-full h-[80px] sm:h-[110px] lg:h-[135px] flex items-center justify-center overflow-hidden mb-2 sm:mb-3 bg-transparent rounded-xl p-1 sm:p-2">
+            <div class="bg-white rounded-xl sm:rounded-2xl lg:rounded-3xl border border-slate-200/90 shadow-xs hover:shadow-md transition-all flex flex-col justify-between group flex-1 overflow-hidden">
+              <div class="relative w-full h-[110px] sm:h-[135px] lg:h-[155px] flex items-center justify-center overflow-hidden bg-slate-50/50">
                 <img
                   :src="cards[2].image"
                   :alt="cards[2].imageAlt || cards[2].title"
-                  class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300"
+                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   loading="lazy"
                 />
               </div>
-              <div class="pt-1">
+              <div class="p-3 sm:p-4 lg:p-5">
                 <h4 class="text-xs sm:text-sm lg:text-base font-normal text-slate-800 leading-snug text-center sm:text-left line-clamp-2">
                   {{ cards[2].title }}
                 </h4>
