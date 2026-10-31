@@ -399,10 +399,6 @@ HTML,
                         $fullImgHtml = $imgMatch[0];
                         $capText = trim(str_replace($fullImgHtml, '', $inner));
                         
-                        // Fix known webp to jpg
-                        $fullImgHtml = preg_replace('/Praktik-Baja-Ringan-1024x576\.webp/i', 'Praktik-Baja-Ringan-1024x576.jpg', $fullImgHtml);
-                        $fullImgHtml = preg_replace('/Simbolis-cendera-mata-1024x576\.webp/i', 'Simbolis-cendera-mata-1024x576.jpg', $fullImgHtml);
-                        
                         if (!str_contains($fullImgHtml, 'margin')) {
                             $fullImgHtml = preg_replace('/<img\s+/i', '<img style="margin: 0 auto; display: block; border-radius: 8px;" ', $fullImgHtml);
                         }
@@ -421,9 +417,6 @@ HTML,
             // Clean google docs data attributes
             $raw = preg_replace('/\s*(?:data-pm-slice|data-start|data-end|data-path-to-node|data-text-offset)="[^"]*"/i', '', $raw);
             $raw = preg_replace('/\s*class="(?:PDq2pG|kix-[^"]*)"/i', '', $raw);
-            // Normalize known webp to jpg
-            $raw = preg_replace('/Praktik-Baja-Ringan-1024x576\.webp/i', 'Praktik-Baja-Ringan-1024x576.jpg', $raw);
-            $raw = preg_replace('/Simbolis-cendera-mata-1024x576\.webp/i', 'Simbolis-cendera-mata-1024x576.jpg', $raw);
             // Normalize utf-8 artifacts
             $raw = str_replace(
                 ['â€œ', 'â€ ', 'â€™', 'â€˜', 'â€“', 'â€”', 'Â²'],
