@@ -144,7 +144,9 @@ export const usePostStore = defineStore('posts', {
       indexStatusFilter: 'all',
       statusFilter: 'all',
       page: 1,
-      perPage: 10
+      perPage: 10,
+      sortBy: 'date' as 'date' | 'views' | 'title',
+      sortOrder: 'desc' as 'asc' | 'desc'
     },
 
     // Selected post IDs for bulk operations
@@ -162,7 +164,7 @@ export const usePostStore = defineStore('posts', {
 
   getters: {
     filteredPosts(state): Post[] {
-      return state.posts.filter((post) => {
+      const filtered = state.posts.filter((post) => {
         // Search filter
         if (state.filters.search.trim()) {
           const q = state.filters.search.toLowerCase()
@@ -206,6 +208,13 @@ export const usePostStore = defineStore('posts', {
 
         return true
       })
+
+      if (state.filters.sortBy === 'views') {
+        const order = state.filters.sortOrder === 'asc' ? 1 : -1
+        return [...filtered].sort((a, b) => ((a.views || 0) - (b.views || 0)) * order)
+      }
+
+      return filtered
     },
 
     paginatedPosts(): Post[] {
@@ -229,6 +238,15 @@ export const usePostStore = defineStore('posts', {
   },
 
   actions: {
+    toggleSortByViews() {
+      if (this.filters.sortBy === 'views') {
+        this.filters.sortOrder = this.filters.sortOrder === 'desc' ? 'asc' : 'desc'
+      } else {
+        this.filters.sortBy = 'views'
+        this.filters.sortOrder = 'desc'
+      }
+      this.filters.page = 1
+    },
     // Fetch articles from Laravel API (with fallback)
     async fetchPosts(force = false) {
       if (this.isLoaded && !force) return
@@ -302,7 +320,8 @@ export const usePostStore = defineStore('posts', {
         ogImage: item.og_image || '',
         twitterTitle: item.twitter_title || '',
         twitterDescription: item.twitter_description || '',
-        twitterImage: item.twitter_image || ''
+        twitterImage: item.twitter_image || '',
+        views: Number(item.views || 0)
       }
     },
 

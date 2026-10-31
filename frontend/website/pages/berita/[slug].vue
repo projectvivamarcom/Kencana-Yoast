@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onMounted, watch, nextTick, unref } from 'vue'
+import { computed, onMounted, onUnmounted, watch, nextTick, unref } from 'vue'
 import { useRoute } from 'vue-router'
 import { useI18n } from '~/composables/useI18n'
 import { useHeroScroll } from '~/composables/useHeroScroll'
@@ -515,16 +515,87 @@ const processInstagramEmbeds = () => {
   }
 }
 
+// View Count Tracker (Device ID 24h + 4s Dwell Time + Bot & Staff Filter)
+let viewTimer: ReturnType<typeof setTimeout> | null = null
+
+function trackArticleView(slug: string) {
+  if (!import.meta.client || !slug) return
+
+  // 1. Filter Bot & Crawler
+  const ua = (navigator?.userAgent || '').toLowerCase()
+  if (/bot|crawl|spider|slurp|facebookexternalhit|whatsapp|telegram|twitterbot|pinterest|bytespider/i.test(ua)) {
+    return
+  }
+
+  // 2. Filter internal Admin / Writer
+  try {
+    const adminToken = localStorage.getItem('kencana_admin_token') || localStorage.getItem('token') || localStorage.getItem('auth_token')
+    if (adminToken) return
+  } catch {}
+
+  // 3. Local 24-hour cache check (saves unnecessary API calls)
+  const cacheKey = `kcn_view_${slug}`
+  try {
+    const lastView = localStorage.getItem(cacheKey)
+    if (lastView && Date.now() - parseInt(lastView, 10) < 24 * 60 * 60 * 1000) {
+      return
+    }
+  } catch {}
+
+  // 4. Persistent anonymous Device ID
+  let deviceId = ''
+  try {
+    deviceId = localStorage.getItem('kencana_did') || ''
+    if (!deviceId || deviceId.length < 16) {
+      deviceId = 'kcn_' + Math.random().toString(36).substring(2, 12) + '_' + Date.now().toString(36)
+      localStorage.setItem('kencana_did', deviceId)
+    }
+  } catch {
+    return
+  }
+
+  // 5. Dwell time: 4 detik membaca sebelum mengirim ping view
+  if (viewTimer) clearTimeout(viewTimer)
+  viewTimer = setTimeout(async () => {
+    try {
+      const config = useRuntimeConfig()
+      const apiBase = config.public?.apiBase || 'https://kencanaindonesia.co.id'
+      await $fetch(`${apiBase}/api/v1/public/articles/${slug}/view`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: { device_id: deviceId }
+      })
+      try {
+        localStorage.setItem(cacheKey, Date.now().toString())
+      } catch {}
+    } catch {}
+  }, 4000)
+}
+
 onMounted(() => {
   nextTick(() => {
     processInstagramEmbeds()
   })
+  const s = (route.params.slug as string) || ''
+  if (s) {
+    trackArticleView(s)
+  }
 })
 
-watch(() => route.params.slug, () => {
+onUnmounted(() => {
+  if (viewTimer) {
+    clearTimeout(viewTimer)
+    viewTimer = null
+  }
+})
+
+watch(() => route.params.slug, (newSlug) => {
   nextTick(() => {
     processInstagramEmbeds()
   })
+  if (newSlug) {
+    trackArticleView(newSlug as string)
+  }
 })
 
 useHead({

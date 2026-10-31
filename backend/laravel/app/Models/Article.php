@@ -41,6 +41,7 @@ class Article extends Model
         'twitter_description',
         'twitter_image',
         'status',
+        'views',
     ];
 
     protected $casts = [
@@ -48,7 +49,13 @@ class Article extends Model
         'seo_score' => 'integer',
         'readability_score' => 'integer',
         'is_cornerstone' => 'boolean',
+        'views' => 'integer',
     ];
+
+    public function viewLogs()
+    {
+        return $this->hasMany(ArticleViewLog::class);
+    }
 
     protected static function booted()
     {

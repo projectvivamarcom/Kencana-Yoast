@@ -78,6 +78,15 @@ const handleDelete = (post: Post) => {
             <th class="px-3 py-2.5 font-semibold text-gray-800 min-w-[160px]">SEO Title</th>
             <th class="px-3 py-2.5 font-semibold text-gray-800 min-w-[180px]">Meta Description</th>
             <th class="px-3 py-2.5 font-semibold text-gray-800 text-center">Index Status</th>
+            <th @click="postStore.toggleSortByViews()" class="px-3 py-2.5 font-semibold text-gray-800 text-center min-w-[95px] cursor-pointer hover:bg-gray-100 select-none transition-colors" title="Urutkan berdasarkan jumlah pembaca">
+              <div class="inline-flex items-center justify-center gap-1.5">
+                <span>Views</span>
+                <span class="text-[11px]">👁️</span>
+                <span v-if="postStore.filters.sortBy === 'views'" class="text-[10px] text-blue-600 font-bold">
+                  {{ postStore.filters.sortOrder === 'desc' ? '▼' : '▲' }}
+                </span>
+              </div>
+            </th>
             <th class="px-3 py-2.5 font-semibold text-gray-800 min-w-[110px]">Date</th>
           </tr>
         </thead>
@@ -220,7 +229,7 @@ const handleDelete = (post: Post) => {
 
           <!-- Empty State -->
           <tr v-if="postStore.paginatedPosts.length === 0">
-            <td colspan="11" class="text-center py-10 text-gray-500 text-sm">
+            <td colspan="12" class="text-center py-10 text-gray-500 text-sm">
               No posts found matching the selected filters.
             </td>
           </tr>

@@ -28,6 +28,7 @@ export interface Post {
   twitterTitle?: string
   twitterDescription?: string
   twitterImage?: string
+  views?: number
 }
 
 export interface QuickEditData {
