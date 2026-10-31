@@ -285,7 +285,6 @@ jobs:
              php /home/${{ secrets.SSH_USERNAME }}/laravel/artisan migrate --force 2>/dev/null || true; \
               php /home/${{ secrets.SSH_USERNAME }}/laravel/artisan db:seed --class=RolePermissionSeeder --force 2>/dev/null || true; \
               php /home/${{ secrets.SSH_USERNAME }}/laravel/artisan optimize:clear 2>/dev/null || true; \
-              php /home/${{ secrets.SSH_USERNAME }}/laravel/artisan clean:articles 2>/dev/null || true; \
              ls -dt /home/${{ secrets.SSH_USERNAME }}/releases/* | tail -n +6 | xargs rm -rf 2>/dev/null || true; \
              echo '✅ All files deployed, symlink swapped atomically, 5 releases kept for rollback!'"
 
