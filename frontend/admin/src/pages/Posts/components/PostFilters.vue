@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { Search } from 'lucide-vue-next'
+import { Search, RotateCcw } from 'lucide-vue-next'
 import { usePostStore } from '../../../stores/postStore'
 
 const postStore = usePostStore()
@@ -20,117 +20,148 @@ const resetFilters = () => {
   postStore.filters.seoScoreFilter = 'all'
   postStore.filters.readabilityFilter = 'all'
   postStore.filters.indexStatusFilter = 'all'
+  postStore.filters.statusFilter = 'all'
+  postStore.filters.sortBy = 'date'
+  postStore.filters.sortOrder = 'desc'
   postStore.filters.page = 1
 }
 </script>
 
 <template>
-  <div class="space-y-2 mb-3 select-none">
+  <div class="space-y-3 mb-3 select-none">
     <!-- Top Row: Status Tabs & Search Box -->
-    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-      <!-- Status Tabs: All | Published | Draft | Pending Review -->
-      <div class="flex items-center space-x-1.5 text-xs text-gray-600 divide-x divide-gray-300">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 bg-white p-3 rounded-xl border border-slate-200 shadow-2xs">
+      <!-- Status Tabs: Semua | Terbit | Draf | Menunggu Review -->
+      <div class="flex items-center space-x-2 text-xs text-slate-600 overflow-x-auto pb-1 sm:pb-0">
         <button 
           @click="postStore.filters.statusFilter = 'all'"
-          class="pr-1.5 transition-colors"
-          :class="postStore.filters.statusFilter === 'all' ? 'font-bold text-black' : 'text-[#2271b1] hover:underline'"
+          class="px-2.5 py-1 rounded-md transition-all cursor-pointer"
+          :class="postStore.filters.statusFilter === 'all' 
+            ? 'bg-slate-900 text-white font-semibold shadow-2xs' 
+            : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'"
         >
-          All <span class="text-gray-400">({{ postStore.postCountsByStatus.all }})</span>
+          Semua <span :class="postStore.filters.statusFilter === 'all' ? 'text-slate-300' : 'text-slate-400'">({{ postStore.postCountsByStatus.all }})</span>
         </button>
 
         <button 
           @click="postStore.filters.statusFilter = 'Published'"
-          class="px-1.5 transition-colors"
-          :class="postStore.filters.statusFilter === 'Published' ? 'font-bold text-black' : 'text-[#2271b1] hover:underline'"
+          class="px-2.5 py-1 rounded-md transition-all cursor-pointer"
+          :class="postStore.filters.statusFilter === 'Published' 
+            ? 'bg-emerald-700 text-white font-semibold shadow-2xs' 
+            : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'"
         >
-          Published <span class="text-gray-400">({{ postStore.postCountsByStatus.published }})</span>
+          Terbit <span :class="postStore.filters.statusFilter === 'Published' ? 'text-emerald-200' : 'text-slate-400'">({{ postStore.postCountsByStatus.published }})</span>
         </button>
 
         <button 
           @click="postStore.filters.statusFilter = 'Draft'"
-          class="px-1.5 transition-colors"
-          :class="postStore.filters.statusFilter === 'Draft' ? 'font-bold text-black' : 'text-[#2271b1] hover:underline'"
+          class="px-2.5 py-1 rounded-md transition-all cursor-pointer"
+          :class="postStore.filters.statusFilter === 'Draft' 
+            ? 'bg-amber-600 text-white font-semibold shadow-2xs' 
+            : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'"
         >
-          Draft <span class="text-gray-400">({{ postStore.postCountsByStatus.draft }})</span>
+          Draf <span :class="postStore.filters.statusFilter === 'Draft' ? 'text-amber-200' : 'text-slate-400'">({{ postStore.postCountsByStatus.draft }})</span>
         </button>
 
         <button 
           @click="postStore.filters.statusFilter = 'Pending Review'"
-          class="pl-1.5 transition-colors"
-          :class="postStore.filters.statusFilter === 'Pending Review' ? 'font-bold text-black' : 'text-[#2271b1] hover:underline'"
+          class="px-2.5 py-1 rounded-md transition-all cursor-pointer"
+          :class="postStore.filters.statusFilter === 'Pending Review' 
+            ? 'bg-blue-600 text-white font-semibold shadow-2xs' 
+            : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'"
         >
-          Pending Review <span class="text-gray-400">({{ postStore.postCountsByStatus.pending }})</span>
+          Menunggu Review <span :class="postStore.filters.statusFilter === 'Pending Review' ? 'text-blue-200' : 'text-slate-400'">({{ postStore.postCountsByStatus.pending }})</span>
         </button>
       </div>
 
       <!-- Search Input -->
-      <div class="flex items-center space-x-1">
-        <div class="relative">
+      <div class="flex items-center space-x-1.5 shrink-0">
+        <div class="relative flex-1 sm:w-72">
           <input 
             type="search" 
             v-model="postStore.filters.search" 
-            placeholder="Search Posts..."
-            class="wp-input text-xs py-1 pl-7 w-48 sm:w-64"
+            @keydown.enter="postStore.filters.page = 1"
+            placeholder="Cari judul, penulis, kata kunci..."
+            class="w-full bg-slate-50 border border-slate-200 rounded-lg text-xs py-1.5 pl-8 pr-3 text-slate-800 placeholder-slate-400 focus:bg-white focus:outline-none focus:ring-1 focus:ring-[#2271b1] transition-all"
           />
-          <Search class="w-3.5 h-3.5 text-gray-400 absolute left-2 top-2" />
+          <Search class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-2.5" />
         </div>
         <button 
           @click="postStore.filters.page = 1"
-          class="wp-btn py-1 text-xs"
+          class="px-3 py-1.5 bg-[#2271b1] hover:bg-[#135e96] text-white rounded-lg text-xs font-medium transition-colors cursor-pointer"
         >
-          Search
+          Cari
         </button>
       </div>
     </div>
 
     <!-- Bottom Row: Bulk Action + Category, SEO Score, Readability, Index Filters -->
-    <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+    <div class="flex flex-wrap items-center justify-between gap-2.5">
       <!-- Bulk Actions -->
-      <div class="flex items-center space-x-1">
-        <select v-model="selectedBulkAction" class="wp-select text-xs py-1">
-          <option value="">Bulk actions</option>
-          <option value="publish">Mark as Published</option>
-          <option value="draft">Mark as Draft</option>
-          <option value="delete">Move to Trash</option>
+      <div class="flex items-center space-x-1.5">
+        <select 
+          v-model="selectedBulkAction" 
+          class="bg-white border border-slate-300 rounded-lg text-xs py-1.5 px-2.5 text-slate-700 focus:outline-none focus:ring-1 focus:ring-[#2271b1]"
+        >
+          <option value="">Tindakan Masal</option>
+          <option value="publish">Tandai sebagai Terbit</option>
+          <option value="draft">Ubah ke Draf</option>
+          <option value="delete">Pindahkan ke Sampah</option>
         </select>
         <button 
           @click="applyBulk"
           :disabled="!selectedBulkAction || postStore.selectedPostIds.length === 0"
-          class="wp-btn text-xs py-1 disabled:opacity-50 disabled:cursor-not-allowed"
+          class="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 rounded-lg text-xs font-medium disabled:opacity-50 disabled:cursor-not-allowed transition-colors cursor-pointer"
         >
-          Apply
+          Terapkan
         </button>
       </div>
 
       <!-- Filters Group -->
-      <div class="flex flex-wrap items-center gap-1.5">
+      <div class="flex flex-wrap items-center gap-2">
         <!-- Category Filter -->
-        <select v-model="postStore.filters.category" class="wp-select text-xs py-1">
-          <option value="">All categories</option>
+        <select 
+          v-model="postStore.filters.category" 
+          @change="postStore.filters.page = 1"
+          class="bg-white border border-slate-300 rounded-lg text-xs py-1.5 px-2.5 text-slate-700 focus:outline-none focus:ring-1 focus:ring-[#2271b1]"
+        >
+          <option value="">Semua Kategori</option>
           <option v-for="cat in postStore.categories" :key="cat.id" :value="cat.name">
             {{ cat.name }}
           </option>
         </select>
 
         <!-- SEO Score Filter -->
-        <select v-model="postStore.filters.seoScoreFilter" class="wp-select text-xs py-1">
-          <option value="all">All SEO Scores</option>
-          <option value="good">SEO: Good (80-100)</option>
-          <option value="improvement">SEO: Needs Improvement (50-79)</option>
-          <option value="poor">SEO: Poor (0-49)</option>
+        <select 
+          v-model="postStore.filters.seoScoreFilter" 
+          @change="postStore.filters.page = 1"
+          class="bg-white border border-slate-300 rounded-lg text-xs py-1.5 px-2.5 text-slate-700 focus:outline-none focus:ring-1 focus:ring-[#2271b1]"
+        >
+          <option value="all">Semua Skor SEO</option>
+          <option value="good">🟢 SEO: Baik (80-100)</option>
+          <option value="improvement">🟡 SEO: Perlu Perbaikan (50-79)</option>
+          <option value="poor">🔴 SEO: Rendah (0-49)</option>
         </select>
 
         <!-- Readability Filter -->
-        <select v-model="postStore.filters.readabilityFilter" class="wp-select text-xs py-1">
-          <option value="all">All Readability</option>
-          <option value="good">Readability: Good (80-100)</option>
-          <option value="improvement">Readability: Needs Improvement (50-79)</option>
-          <option value="poor">Readability: Poor (0-49)</option>
+        <select 
+          v-model="postStore.filters.readabilityFilter" 
+          @change="postStore.filters.page = 1"
+          class="bg-white border border-slate-300 rounded-lg text-xs py-1.5 px-2.5 text-slate-700 focus:outline-none focus:ring-1 focus:ring-[#2271b1]"
+        >
+          <option value="all">Semua Keterbacaan</option>
+          <option value="good">🟢 Keterbacaan: Baik</option>
+          <option value="improvement">🟡 Keterbacaan: Cukup</option>
+          <option value="poor">🔴 Keterbacaan: Rendah</option>
         </select>
 
         <!-- Index Status Filter -->
-        <select v-model="postStore.filters.indexStatusFilter" class="wp-select text-xs py-1">
-          <option value="all">All Index Status</option>
+        <select 
+          v-model="postStore.filters.indexStatusFilter" 
+          @change="postStore.filters.page = 1"
+          class="bg-white border border-slate-300 rounded-lg text-xs py-1.5 px-2.5 text-slate-700 focus:outline-none focus:ring-1 focus:ring-[#2271b1]"
+        >
+          <option value="all">Status Indeks</option>
           <option value="Indexed">Indexed</option>
           <option value="Noindex">Noindex</option>
         </select>
@@ -138,10 +169,11 @@ const resetFilters = () => {
         <!-- Reset Button -->
         <button 
           @click="resetFilters"
-          class="wp-btn text-xs py-1 text-gray-500 hover:text-gray-900"
-          title="Reset all filters"
+          class="p-1.5 bg-slate-100 hover:bg-slate-200 text-slate-600 rounded-lg border border-slate-200 transition-colors flex items-center gap-1 cursor-pointer"
+          title="Reset semua filter"
         >
-          Reset
+          <RotateCcw class="w-3.5 h-3.5" />
+          <span class="text-xs">Reset</span>
         </button>
       </div>
     </div>
