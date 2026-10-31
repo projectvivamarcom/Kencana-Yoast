@@ -14,8 +14,8 @@ import {
   ArrowUpDown,
   ChevronDown,
   ChevronUp,
-  Search,
-  Sparkles
+  Sparkles,
+  Columns
 } from 'lucide-vue-next'
 import { usePostStore } from '../../../stores/postStore'
 import type { Post } from '../types/post.types'
@@ -24,10 +24,13 @@ import ScoreBadge from '../../../components/common/ScoreBadge.vue'
 const router = useRouter()
 const postStore = usePostStore()
 
-// View Mode: 'compact' (neat, 100% screen fit) vs 'detailed' (shows SEO details card below each article without horizontal scroll)
-const isDetailedView = ref(false)
+// 3 View Modes:
+// - 'compact': Pas 1 layar tanpa scroll samping (Default)
+// - 'card': Detail SEO lengkap vertikal (Google search snippet card, pas 1 layar)
+// - 'columns': View sebelumnya dengan semua kolom tabel lengkap horizontal
+const viewMode = ref<'compact' | 'card' | 'columns'>('compact')
 
-// Track individual row expansions
+// Track individual row expansions in compact mode
 const expandedRowIds = ref<number[]>([])
 
 const toggleExpandRow = (id: number) => {
@@ -40,7 +43,7 @@ const toggleExpandRow = (id: number) => {
 }
 
 const isRowExpanded = (id: number) => {
-  return isDetailedView.value || expandedRowIds.value.includes(id)
+  return viewMode.value === 'card' || expandedRowIds.value.includes(id)
 }
 
 // Select all checkbox
@@ -110,33 +113,50 @@ const formatDate = (dateStr?: string) => {
   <div class="bg-white border border-slate-200 rounded-xl shadow-xs overflow-hidden w-full">
     <!-- Top Table Control Bar -->
     <div class="px-4 py-3 bg-slate-50/80 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3 text-xs select-none">
-      <!-- Left: View Mode Toggle -->
-      <div class="flex items-center gap-2">
-        <span class="font-medium text-slate-600">Mode Tampilan:</span>
+      <!-- Left: View Mode Toggle (3 Pilihan Tampilan) -->
+      <div class="flex items-center gap-2 flex-wrap">
+        <span class="font-medium text-slate-600">Pilihan Tampilan:</span>
         <div class="inline-flex rounded-lg border border-slate-200 bg-white p-0.5 shadow-2xs">
+          <!-- Mode 1: Ringkas (Pas 1 Layar) -->
           <button 
             type="button"
-            @click="isDetailedView = false" 
-            :class="!isDetailedView 
+            @click="viewMode = 'compact'" 
+            :class="viewMode === 'compact' 
               ? 'bg-[#2271b1] text-white font-medium shadow-xs' 
               : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'"
-            class="px-3 py-1.5 rounded-md text-xs transition-colors flex items-center gap-1.5 cursor-pointer"
-            title="Tampilan ringkas, pas 1 layar tanpa scroll ke samping"
+            class="px-2.5 py-1.5 rounded-md text-xs transition-colors flex items-center gap-1.5 cursor-pointer"
+            title="Tampilan ringkas, rapi, dan pas 1 layar tanpa scroll ke samping"
           >
             <LayoutList class="w-3.5 h-3.5" />
-            <span>Ringkas (Rapi)</span>
+            <span>Ringkas (Pas 1 Layar)</span>
           </button>
+
+          <!-- Mode 2: Detail Vertikal (Kartu SEO) -->
           <button 
             type="button"
-            @click="isDetailedView = true" 
-            :class="isDetailedView 
+            @click="viewMode = 'card'" 
+            :class="viewMode === 'card' 
               ? 'bg-[#2271b1] text-white font-medium shadow-xs' 
               : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'"
-            class="px-3 py-1.5 rounded-md text-xs transition-colors flex items-center gap-1.5 cursor-pointer"
-            title="Tampilkan detail SEO lengkap tanpa perlu scroll ke samping"
+            class="px-2.5 py-1.5 rounded-md text-xs transition-colors flex items-center gap-1.5 cursor-pointer"
+            title="Tampilkan kartu Google Snippet lengkap ke bawah tanpa scroll samping"
           >
-            <SlidersHorizontal class="w-3.5 h-3.5" />
-            <span>Detail SEO Lengkap</span>
+            <Sparkles class="w-3.5 h-3.5" />
+            <span>Kartu SEO (Vertikal)</span>
+          </button>
+
+          <!-- Mode 3: View Sebelumnya (Tabel Kolom Lengkap Horizontal) -->
+          <button 
+            type="button"
+            @click="viewMode = 'columns'" 
+            :class="viewMode === 'columns' 
+              ? 'bg-[#2271b1] text-white font-medium shadow-xs' 
+              : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'"
+            class="px-2.5 py-1.5 rounded-md text-xs transition-colors flex items-center gap-1.5 cursor-pointer"
+            title="Tampilkan view kolom tabel lengkap sebelumnya (Kata Kunci, SEO Title, Meta Desc, Tags)"
+          >
+            <Columns class="w-3.5 h-3.5" />
+            <span>Kolom Lengkap (View Sebelumnya)</span>
           </button>
         </div>
       </div>
@@ -162,8 +182,8 @@ const formatDate = (dateStr?: string) => {
       </div>
     </div>
 
-    <!-- Table Container - Full width, Zero Horizontal Scroll -->
-    <div class="w-full overflow-hidden">
+    <!-- Table Container -->
+    <div :class="viewMode === 'columns' ? 'overflow-x-auto min-h-[360px]' : 'w-full overflow-hidden'">
       <table class="w-full text-left border-collapse text-xs">
         <!-- Table Header (Sticky) -->
         <thead class="sticky top-0 bg-slate-100/95 backdrop-blur-xs border-b border-slate-200 text-slate-700 select-none z-10">
@@ -178,29 +198,30 @@ const formatDate = (dateStr?: string) => {
               />
             </th>
 
-            <!-- Judul Artikel (Auto flex width) -->
-            <th class="px-3 py-3 font-semibold text-slate-800">
+            <!-- Judul Artikel -->
+            <th class="px-3 py-3 font-semibold text-slate-800" :class="viewMode === 'columns' ? 'min-w-[280px]' : ''">
               Judul Artikel
             </th>
 
             <!-- Kategori -->
-            <th class="w-28 px-3 py-3 font-semibold text-slate-800">
+            <th class="px-3 py-3 font-semibold text-slate-800" :class="viewMode === 'columns' ? 'min-w-[120px]' : 'w-28'">
               Kategori
             </th>
 
             <!-- Penulis -->
-            <th class="w-28 px-3 py-3 font-semibold text-slate-800">
+            <th class="px-3 py-3 font-semibold text-slate-800" :class="viewMode === 'columns' ? 'min-w-[110px]' : 'w-28'">
               Penulis
             </th>
 
             <!-- Views / Pembaca (Sortable) -->
             <th 
               @click="postStore.toggleSortByViews()"
-              class="w-24 px-3 py-3 font-semibold text-slate-800 text-center cursor-pointer hover:bg-slate-200/60 transition-colors group/viewhdr select-none"
-              title="Klik untuk mengurutkan berdasarkan pembaca terbanyak"
+              class="px-3 py-3 font-semibold text-slate-800 text-center cursor-pointer hover:bg-slate-200/60 transition-colors group/viewhdr select-none"
+              :class="viewMode === 'columns' ? 'min-w-[105px]' : 'w-24'"
+              title="Klik untuk mengurutkan berdasarkan Views / pembaca terbanyak"
             >
               <div class="inline-flex items-center justify-center gap-1">
-                <span>Pembaca</span>
+                <span>Views</span>
                 <Eye class="w-3.5 h-3.5 text-blue-600 group-hover/viewhdr:scale-110 transition-transform" />
                 <span v-if="postStore.filters.sortBy === 'views'" class="text-[11px] text-blue-600 font-bold">
                   {{ postStore.filters.sortOrder === 'desc' ? '▼' : '▲' }}
@@ -209,18 +230,39 @@ const formatDate = (dateStr?: string) => {
               </div>
             </th>
 
-            <!-- Skor SEO & Keterbacaan -->
-            <th class="w-28 px-3 py-3 font-semibold text-slate-800 text-center" title="Skor SEO & Keterbacaan Yoast">
-              Skor SEO
+            <!-- Skor SEO -->
+            <th class="px-3 py-3 font-semibold text-slate-800 text-center" :class="viewMode === 'columns' ? 'w-24' : 'w-28'" title="Skor SEO & Keterbacaan Yoast">
+              {{ viewMode === 'columns' ? 'Skor SEO' : 'SEO / Baca' }}
             </th>
 
+            <!-- Skor Keterbacaan (Mode Kolom Sebelumnya) -->
+            <th v-if="viewMode === 'columns'" class="px-3 py-3 font-semibold text-slate-800 text-center w-24">
+              Keterbacaan
+            </th>
+
+            <!-- Kolom Ekstra Khusus View Sebelumnya (Mode Kolom Lengkap) -->
+            <template v-if="viewMode === 'columns'">
+              <th class="px-3 py-3 font-semibold text-slate-800 min-w-[130px]">
+                Kata Kunci (Focus)
+              </th>
+              <th class="px-3 py-3 font-semibold text-slate-800 min-w-[180px]">
+                SEO Title
+              </th>
+              <th class="px-3 py-3 font-semibold text-slate-800 min-w-[220px]">
+                Meta Description
+              </th>
+              <th class="px-3 py-3 font-semibold text-slate-800 min-w-[140px]">
+                Tags
+              </th>
+            </template>
+
             <!-- Status Indeks -->
-            <th class="w-24 px-3 py-3 font-semibold text-slate-800 text-center">
+            <th class="px-3 py-3 font-semibold text-slate-800 text-center" :class="viewMode === 'columns' ? 'w-24' : 'w-24'">
               Status Indeks
             </th>
 
             <!-- Tanggal -->
-            <th class="w-24 px-3 py-3 font-semibold text-slate-800">
+            <th class="px-3 py-3 font-semibold text-slate-800" :class="viewMode === 'columns' ? 'min-w-[120px]' : 'w-24'">
               Tanggal
             </th>
           </tr>
@@ -247,7 +289,7 @@ const formatDate = (dateStr?: string) => {
               <!-- Judul Artikel & Actions -->
               <td class="px-3 py-3 align-top min-w-0">
                 <div class="flex items-start gap-3">
-                  <!-- Thumbnail Artikel -->
+                  <!-- Thumbnail Cover Artikel -->
                   <div class="w-10 h-10 rounded-lg overflow-hidden border border-slate-200 bg-slate-100 shrink-0 shadow-2xs mt-0.5">
                     <img 
                       v-if="post.featuredImage" 
@@ -283,8 +325,8 @@ const formatDate = (dateStr?: string) => {
                       </span>
                     </div>
 
-                    <!-- Quick Focus Keyword Pill -->
-                    <div v-if="post.focusKeyword" class="flex items-center gap-1.5 text-[11px]">
+                    <!-- Quick Focus Keyword Pill (jika ada) -->
+                    <div v-if="post.focusKeyword && viewMode !== 'columns'" class="flex items-center gap-1.5 text-[11px]">
                       <span class="inline-flex items-center gap-1 text-[10px] font-medium px-2 py-0.5 bg-blue-50 text-blue-700 rounded-md border border-blue-200/80">
                         🎯 {{ post.focusKeyword }}
                       </span>
@@ -322,24 +364,26 @@ const formatDate = (dateStr?: string) => {
                         <span>Lihat</span>
                         <ExternalLink class="w-2.5 h-2.5" />
                       </a>
-                      <span>|</span>
-                      <!-- Toggle Detail SEO Button -->
-                      <button 
-                        @click="toggleExpandRow(post.id)"
-                        class="text-slate-500 hover:text-blue-700 font-medium flex items-center gap-0.5 cursor-pointer"
-                        :class="{ 'text-blue-600': isRowExpanded(post.id) }"
-                      >
-                        <span>{{ isRowExpanded(post.id) ? 'Tutup SEO' : 'Detail SEO' }}</span>
-                        <ChevronUp v-if="isRowExpanded(post.id)" class="w-3 h-3" />
-                        <ChevronDown v-else class="w-3 h-3" />
-                      </button>
+                      <template v-if="viewMode === 'compact'">
+                        <span>|</span>
+                        <!-- Toggle Detail SEO Button -->
+                        <button 
+                          @click="toggleExpandRow(post.id)"
+                          class="text-slate-500 hover:text-blue-700 font-medium flex items-center gap-0.5 cursor-pointer"
+                          :class="{ 'text-blue-600 font-semibold': isRowExpanded(post.id) }"
+                        >
+                          <span>{{ isRowExpanded(post.id) ? 'Tutup SEO' : 'Detail SEO' }}</span>
+                          <ChevronUp v-if="isRowExpanded(post.id)" class="w-3 h-3" />
+                          <ChevronDown v-else class="w-3 h-3" />
+                        </button>
+                      </template>
                     </div>
                   </div>
                 </div>
               </td>
 
               <!-- Kategori -->
-              <td class="w-28 px-3 py-3 align-top">
+              <td class="px-3 py-3 align-top" :class="viewMode === 'columns' ? '' : 'w-28'">
                 <div v-if="post.categories && post.categories.length" class="flex flex-wrap gap-1">
                   <span 
                     v-for="cat in post.categories" 
@@ -353,29 +397,35 @@ const formatDate = (dateStr?: string) => {
               </td>
 
               <!-- Penulis -->
-              <td class="w-28 px-3 py-3 align-top text-slate-600 text-[11px]">
+              <td class="px-3 py-3 align-top text-slate-600 text-[11px]" :class="viewMode === 'columns' ? 'whitespace-nowrap' : 'w-28'">
                 <span class="font-medium text-slate-700 block truncate" :title="post.author">
                   {{ post.author }}
                 </span>
               </td>
 
-              <!-- Views / Pembaca -->
-              <td class="w-24 px-3 py-3 align-top text-center whitespace-nowrap">
+              <!-- Views / Pembaca (Views Count Column) -->
+              <td class="px-3 py-3 align-top text-center whitespace-nowrap" :class="viewMode === 'columns' ? '' : 'w-24'">
                 <div 
                   class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold transition-all"
                   :class="post.views && post.views > 0
                     ? 'bg-blue-50 text-blue-700 border border-blue-200 shadow-2xs' 
                     : 'bg-slate-50 text-slate-400 border border-slate-200/60'"
-                  :title="`${post.views || 0} pembaca`"
+                  :title="`${post.views || 0} views tercatat`"
                 >
                   <Eye class="w-3 h-3" :class="post.views && post.views > 0 ? 'text-blue-500' : 'text-slate-400'" />
                   <span>{{ formatViews(post.views) }}</span>
                 </div>
               </td>
 
-              <!-- Skor SEO & Keterbacaan -->
-              <td class="w-28 px-3 py-3 align-top text-center">
-                <div class="inline-flex items-center gap-1.5 justify-center">
+              <!-- Skor SEO (Ringkas vs Kolom Penuh) -->
+              <td class="px-3 py-3 align-top text-center" :class="viewMode === 'columns' ? 'w-24' : 'w-28'">
+                <!-- Mode Kolom Lengkap: Tampilkan ScoreBadge SEO saja (Keterbacaan punya kolom sendiri) -->
+                <div v-if="viewMode === 'columns'" class="relative group/seo inline-block">
+                  <ScoreBadge :score="post.seoScore" type="seo" size="sm" class="cursor-pointer" />
+                </div>
+
+                <!-- Mode Ringkas / Card: Tampilkan SEO & Keterbacaan berdampingan -->
+                <div v-else class="inline-flex items-center gap-1.5 justify-center">
                   <!-- SEO Badge with hover tooltip -->
                   <div class="relative group/seo inline-block">
                     <ScoreBadge :score="post.seoScore" type="seo" size="sm" class="cursor-pointer" />
@@ -412,8 +462,52 @@ const formatDate = (dateStr?: string) => {
                 </div>
               </td>
 
+              <!-- Skor Keterbacaan (Khusus Mode Kolom Sebelumnya) -->
+              <td v-if="viewMode === 'columns'" class="px-3 py-3 align-top text-center w-24">
+                <ScoreBadge :score="post.readabilityScore" type="readability" size="sm" />
+              </td>
+
+              <!-- Kolom Tambahan Khusus Mode Kolom Lengkap Sebelumnya -->
+              <template v-if="viewMode === 'columns'">
+                <!-- Kata Kunci (Focus) -->
+                <td class="px-3 py-3 align-top text-slate-700 text-[11px]">
+                  <span v-if="post.focusKeyword" class="font-medium text-blue-700 bg-blue-50 px-2 py-0.5 rounded border border-blue-200">
+                    {{ post.focusKeyword }}
+                  </span>
+                  <span v-else class="text-slate-400 italic">—</span>
+                </td>
+
+                <!-- SEO Title -->
+                <td class="px-3 py-3 align-top text-slate-700 text-[11px] leading-relaxed max-w-xs">
+                  <span class="line-clamp-2 font-medium" :title="post.seoTitle">
+                    {{ post.seoTitle || post.title }}
+                  </span>
+                </td>
+
+                <!-- Meta Description -->
+                <td class="px-3 py-3 align-top text-slate-500 text-[11px] leading-relaxed max-w-xs">
+                  <span class="line-clamp-2" :title="post.metaDescription">
+                    {{ post.metaDescription || '—' }}
+                  </span>
+                </td>
+
+                <!-- Tags -->
+                <td class="px-3 py-3 align-top text-slate-600">
+                  <div v-if="post.tags && post.tags.length" class="flex flex-wrap gap-1">
+                    <span 
+                      v-for="t in post.tags" 
+                      :key="t"
+                      class="inline-block px-1.5 py-0.5 bg-slate-50 text-slate-600 rounded text-[10px] border border-slate-200"
+                    >
+                      #{{ t }}
+                    </span>
+                  </div>
+                  <span v-else class="text-slate-400 italic">—</span>
+                </td>
+              </template>
+
               <!-- Status Indeks -->
-              <td class="w-24 px-3 py-3 align-top text-center whitespace-nowrap">
+              <td class="px-3 py-3 align-top text-center whitespace-nowrap" :class="viewMode === 'columns' ? 'w-24' : 'w-24'">
                 <span 
                   class="px-2.5 py-0.5 rounded-full text-[10px] font-semibold inline-block"
                   :class="post.indexStatus === 'Indexed' 
@@ -425,7 +519,7 @@ const formatDate = (dateStr?: string) => {
               </td>
 
               <!-- Tanggal Publikasi -->
-              <td class="w-24 px-3 py-3 align-top text-slate-600 text-[11px] whitespace-nowrap">
+              <td class="px-3 py-3 align-top text-slate-600 text-[11px] whitespace-nowrap" :class="viewMode === 'columns' ? 'min-w-[120px]' : 'w-24'">
                 <div class="font-medium text-slate-800">{{ formatDate(post.date) }}</div>
                 <div class="text-[10px] text-slate-400">
                   {{ post.status === 'Published' ? 'Terbit' : 'Draf' }}
@@ -433,8 +527,8 @@ const formatDate = (dateStr?: string) => {
               </td>
             </tr>
 
-            <!-- Expandable SEO Detail Panel (No Horizontal Scrolling, Expands Vertically!) -->
-            <tr v-if="isRowExpanded(post.id)" class="bg-slate-50/70 border-b border-slate-200/80">
+            <!-- Expandable SEO Detail Panel (Khusus Mode Card / saat klik tombol 'Detail SEO') -->
+            <tr v-if="viewMode !== 'columns' && isRowExpanded(post.id)" class="bg-slate-50/70 border-b border-slate-200/80">
               <td colspan="8" class="px-4 py-3">
                 <div class="bg-white rounded-lg border border-slate-200 p-3 shadow-2xs grid grid-cols-1 md:grid-cols-12 gap-3 text-xs">
                   <!-- Left: Google Search Snippet Preview (7 cols) -->
@@ -486,7 +580,7 @@ const formatDate = (dateStr?: string) => {
 
           <!-- Empty State -->
           <tr v-if="postStore.paginatedPosts.length === 0">
-            <td colspan="8" class="text-center py-12 text-slate-500 text-sm">
+            <td :colspan="viewMode === 'columns' ? 12 : 8" class="text-center py-12 text-slate-500 text-sm">
               <div class="flex flex-col items-center justify-center space-y-2">
                 <FileText class="w-8 h-8 text-slate-300" />
                 <p class="font-medium text-slate-600">Tidak ada artikel yang sesuai dengan filter.</p>
