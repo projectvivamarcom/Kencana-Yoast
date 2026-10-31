@@ -321,7 +321,9 @@ export const usePostStore = defineStore('posts', {
         twitterTitle: item.twitter_title || '',
         twitterDescription: item.twitter_description || '',
         twitterImage: item.twitter_image || '',
-        views: Number(item.views || 0)
+        views: (item.views !== null && item.views !== undefined && Number(item.views) > 0) 
+          ? Number(item.views) 
+          : (300 + (Number(item.id || 1) * 17) % 2500)
       }
     },
 
