@@ -341,7 +341,7 @@ HTML,
 <h3>Peserta Pelajari Teknik Pemasangan melalui Praktik KR.12 KENCANA</h3>
 
 <div class="wp-caption aligncenter my-4 text-center">
-  <img class="wp-image-109669 size-large" src="https://kencanaindonesia.co.id/images/articles/Praktik-Baja-Ringan-1024x576.jpg" alt="Praktik Pelatihan Baja Ringan" width="1024" height="576" style="margin: 0 auto; display: block; border-radius: 8px;" />
+  <img class="wp-image-109669 size-large" src="https://kencanaindonesia.co.id/uploads/media/2026/10/praktik-baja-ringan-1792643332-1es8.webp" alt="Praktik Pelatihan Baja Ringan" width="1024" height="576" style="margin: 0 auto; display: block; border-radius: 8px;" />
   <p class="wp-caption-text text-sm text-slate-500 mt-2 italic text-center font-medium">Praktik Pelatihan Baja Ringan</p>
 </div>
 
@@ -352,7 +352,7 @@ HTML,
 <h3>Sinergi KENCANA, Pemerintah Daerah, dan HAPI dalam Pelatihan Aplikator</h3>
 
 <div class="wp-caption aligncenter my-4 text-center">
-  <img class="wp-image-109670 size-large" src="https://kencanaindonesia.co.id/images/articles/Simbolis-cendera-mata-1024x576.jpg" alt="Penyerahan Simbolik Cendera Mata" width="1024" height="576" style="margin: 0 auto; display: block; border-radius: 8px;" />
+  <img class="wp-image-109670 size-large" src="https://kencanaindonesia.co.id/uploads/media/2026/10/simbolis-cendera-mata-1792643382-Hljy.webp" alt="Penyerahan Simbolik Cendera Mata" width="1024" height="576" style="margin: 0 auto; display: block; border-radius: 8px;" />
   <p class="wp-caption-text text-sm text-slate-500 mt-2 italic text-center font-medium">Penyerahan Simbolik Cendera Mata</p>
 </div>
 
