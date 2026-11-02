@@ -47,6 +47,8 @@ const formatCategoryText = (text?: string) => {
     'DEKORATIF': 'Decorative',
     'Roofing & Walling': 'Roofing & Walling',
     'ROOFING & WALLING': 'Roofing & Walling',
+    'Walling': 'Walling',
+    'WALLING': 'Walling',
     'Atap': 'Roofing',
     'Genteng': 'Roof Tiles',
     'Aksesoris': 'Accessories',

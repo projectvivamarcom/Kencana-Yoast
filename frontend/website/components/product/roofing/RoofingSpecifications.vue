@@ -66,6 +66,7 @@ const props = withDefaults(
     materialSub?: string
     sni?: string
     cleanTypography?: boolean
+    cameraOrbit?: string
     specDetails: SpecItem[]
     model3dUrl: string
     models3d?: Model3dItem[]
@@ -519,7 +520,7 @@ watch(activeModelIndex, () => {
             shadow-intensity="1"
             shadow-softness="0.75"
             exposure="1.15"
-            camera-orbit="40deg 60deg auto"
+            :camera-orbit="cameraOrbit || '40deg 60deg auto'"
             min-camera-orbit="auto auto auto"
             max-camera-orbit="auto auto auto"
             touch-action="pan-y"

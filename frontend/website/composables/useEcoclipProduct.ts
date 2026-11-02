@@ -148,10 +148,10 @@ export const useEcoclipProduct = () => {
       imageAlt: 'Sambungan rapat antibocor Ecoclip'
     },
     {
-      id: 'pengikat-kuat',
-      title: 'Pengikat kuat',
+      id: 'cengkraman-kuat',
+      title: 'Cengkraman kuat ',
       image: '/assets/roofing-walling/atap/ecoclip-showcase-pengikat-kuat.png',
-      imageAlt: 'Pengikat kuat dan ketahanan tinggi Ecoclip'
+      imageAlt: 'Cengkraman kuat dan ketahanan tinggi Ecoclip'
     }
   ]
 

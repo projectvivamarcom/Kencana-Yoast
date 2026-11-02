@@ -214,7 +214,7 @@ export const useKr3Product = () => {
     technicalBannerText:
       'Memiliki profil garis pada bagian tengah sehingga membuat profil atap ini lebih kuat dan aman dari limpasan debit air hujan deras.',
     technicalDrawingImage: '/assets/roofing-walling/atap/Detail-Produk-KR3-760.png',
-    model3dUrl: '/assets/roofing-walling/atap/kr3.png',
+    model3dUrl: '/assets/roofing-walling/atap/KR3.glb',
     installationVideoUrl: 'https://www.youtube-nocookie.com/embed/N5GcDnf1gok'
   }
 

@@ -266,15 +266,15 @@ export const useParaParaProduct = () => {
     },
     {
       id: 'hanger-interlocking',
-      title: isEn.value ? 'Termite Resistant' : 'Hanger yang kuat',
+      title: isEn.value ? 'Strong & Secure Hanger' : 'Cengkraman kuat ',
       image: '/images/products/para-para/para-para-3-clean.png',
-      imageAlt: isEn.value ? 'Termite Resistant Para-Para KENCANA' : 'Anti rayap Para-Para KENCANA'
+      imageAlt: isEn.value ? 'Strong & Secure Hanger Para-Para KENCANA' : 'Cengkraman kuat Para-Para KENCANA'
     },
     {
       id: 'flashing-trod',
-      title: isEn.value ? 'Strong & Long-Lasting' : 'Brakel L kokoh',
+      title: isEn.value ? 'Precise L-Bracket' : 'Braket L presisi',
       image: '/images/products/para-para/para-para-2-clean.png',
-      imageAlt: isEn.value ? 'Strong & Long-Lasting Para-Para KENCANA' : 'Kuat & tahan lama Para-Para KENCANA'
+      imageAlt: isEn.value ? 'Precise L-Bracket Para-Para KENCANA' : 'Braket L presisi Para-Para KENCANA'
     }
   ])
 
