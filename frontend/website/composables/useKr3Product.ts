@@ -80,7 +80,7 @@ export const useKr3Product = () => {
     {
       id: 'showcase-1',
       title: 'Tampungan area atap efisien',
-      image: '/assets/roofing-walling/atap/kr3-card-tampungan-clean.png',
+      image: '/assets/roofing-walling/atap/kr3.png',
       imageAlt: 'Atap KR3 760 Kencana'
     },
     {
