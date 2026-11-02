@@ -406,7 +406,7 @@ export const useRoofingAtapDetailProducts = () => {
           desc: 'Pelindung lisplang dan dinding penutup samping peredam hembusan angin kencang.'
         },
         {
-          name: 'Self Drilling Screw (SDS) Kencana',
+          name: 'Self Drilling Screw (SDS)',
           image: '/assets/roofing-walling/atap/Group-48096630.png',
           badge: 'Baut Pengikat Ber-EPDM',
           desc: 'Baut pengikat anti karat lapis Ruspert dilengkapi ring karet EPDM elastis anti bocor.'
@@ -414,7 +414,7 @@ export const useRoofingAtapDetailProducts = () => {
       ],
       installationTips: [
         'Pastikan arah overlap berlawanan dengan arah datangnya angin dominan untuk mencegah tampias.',
-        'Gunakan baut SDS Kencana berdiameter 12-14 x 50 mm dilengkapi washer EPDM kedap air.',
+        'Gunakan baut SDS berdiameter 12-14 x 50 mm dilengkapi washer EPDM kedap air.',
         'Kencangkan baut pada puncak rusuk dengan torsi terukur agar ring karet tidak pecah.'
       ]
     },
@@ -502,7 +502,7 @@ export const useRoofingAtapDetailProducts = () => {
           desc: 'Pelindung sudut dinding dan lisplang penahan rembesan air hujan bertekanan tinggi.'
         },
         {
-          name: 'Self Drilling Screw (SDS) Kencana',
+          name: 'Self Drilling Screw (SDS)',
           image: '/assets/roofing-walling/atap/Group-48096630.png',
           badge: 'Baut Pengikat Ber-EPDM',
           desc: 'Sekrup baja keras berlapisan anti karat dengan ring washer neoprene kedap rembesan.'
@@ -597,7 +597,7 @@ export const useRoofingAtapDetailProducts = () => {
           desc: 'Flashing tepi kanopi dan pertemuan dinding pelindung cipratan air hujan.'
         },
         {
-          name: 'Self Drilling Screw (SDS) Kencana',
+          name: 'Self Drilling Screw (SDS)',
           image: '/assets/roofing-walling/atap/Group-48096630.png',
           badge: 'Baut Pengikat Ber-EPDM',
           desc: 'Baut SDS berderat tajam dengan washer EPDM untuk mengikat kencang pada reng gording.'
@@ -680,7 +680,7 @@ export const useRoofingAtapDetailProducts = () => {
       ],
       specificAccessories: [
         {
-          name: 'Self Drilling Screw (SDS) Kencana',
+          name: 'Self Drilling Screw (SDS)',
           image: '/assets/roofing-walling/atap/Group-48096630.png',
           badge: 'Baut Pengikat Ber-EPDM',
           desc: 'Baut SDS berderat tajam dengan washer EPDM untuk mengikat kencang pada reng gording.'
@@ -776,7 +776,7 @@ export const useRoofingAtapDetailProducts = () => {
           desc: 'Pelindung jurai luar dan tepi samping atap penahan tampias badai hujan lebat.'
         },
         {
-          name: 'Self Drilling Screw (SDS) Kencana',
+          name: 'Self Drilling Screw (SDS)',
           image: '/assets/roofing-walling/atap/Group-48096630.png',
           badge: 'Baut Pengikat Ber-EPDM',
           desc: 'Baut SDS berderat tajam dengan washer EPDM untuk mengikat kencang pada reng gording.'
@@ -872,7 +872,7 @@ export const useRoofingAtapDetailProducts = () => {
           desc: 'Pelindung sudut tepi dan dinding sopi-sopi untuk estetika rapi dan proteksi tempias air hujan.'
         },
         {
-          name: 'Self Drilling Screw (SDS) Kencana',
+          name: 'Self Drilling Screw (SDS)',
           image: '/assets/roofing-walling/atap/Group-48096630.png',
           badge: 'Baut Pengikat Ber-EPDM',
           desc: 'Baut SDS berderat tajam dengan washer EPDM untuk mengikat kencang pada reng gording.'
@@ -880,7 +880,7 @@ export const useRoofingAtapDetailProducts = () => {
       ],
       installationTips: [
         'Mulai pemasangan dari sudut bawah bidang atap searah kemiringan menuju bubungan puncak.',
-        'Kunci sambungan overlap samping dengan sekrup SDS Kencana setiap tumpuan gording reng.',
+        'Kunci sambungan overlap samping dengan sekrup SDS setiap tumpuan gording reng.',
         'Gunakan penutup bubungan (Nok Standar / Nok Bulat Zinium) yang kompatibel untuk hasil akhir yang kedap air.'
       ]
     }

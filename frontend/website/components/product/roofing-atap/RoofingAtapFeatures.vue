@@ -30,12 +30,9 @@ const isModalOpen = ref(false)
           <Sparkles class="w-3.5 h-3.5" />
           <span>{{ t('product_page.core_advantages') }}</span>
         </div>
-        <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight mb-3">
+        <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight">
           {{ t('product_page.features_advantages') }} {{ productTitle }}
         </h2>
-        <p class="text-center text-sm sm:text-base text-slate-600">
-          {{ locale === 'en' ? 'KENCANA lightweight steel roofing profile innovations designed for maximum drainage performance, long-term corrosion resistance, and easy installation.' : 'Inovasi profil atap baja ringan KENCANA yang dirancang untuk performa drainase maksimal, ketahanan karat jangka panjang, dan kemudahan pemasangan.' }}
-        </p>
       </div>
 
       <!-- Optional Official Infographic Visual from Live Site -->

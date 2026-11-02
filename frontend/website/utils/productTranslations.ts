@@ -1650,7 +1650,8 @@ export const ACCESSORY_NAMES_EN: ProductTextMap = {
   'drilling screw': 'Drilling Screw',
   'fastener resmi': 'Official Fastener',
 
-  'self drilling screw (sds) kencana': 'KENCANA Self Drilling Screw (SDS)',
+  'self drilling screw (sds)': 'Self Drilling Screw (SDS)',
+  'self drilling screw (sds) kencana': 'Self Drilling Screw (SDS)',
   'baut pengikat ber-ring epdm': 'Fastener Screw with EPDM Washer Ring',
   'insulasi peredam panas & suara': 'Thermal & Acoustic Shield Insulation',
   'nok c-ridge zinium': 'Zinium C-Ridge Cap',
@@ -1712,8 +1713,10 @@ export const INSTALLATION_STEPS_EN: ProductTextMap = {
     'Begin installation of Cakra tile sheets from the bottom-right towards bottom-left, then proceed upwards row by row.',
   'pastikan alur kapiler interlocking menumpang rapat sempurna pada gelombang tumpukan samping.':
     'Ensure interlocking capillary grooves overlap snugly and seamlessly onto the side wave crests.',
+  'ikat lembaran genteng pada reng menggunakan baut sds ber-ring epdm pada lekukan dasar gelombang tanpa mengencangkan berlebihan agar karet tidak rusak.':
+    'Fasten tile sheets to battens using SDS screws with EPDM washers in the wave valleys without overtightening to preserve the rubber seal.',
   'ikat lembaran genteng pada reng menggunakan baut sds kencana ber-ring epdm pada lekukan dasar gelombang tanpa mengencangkan berlebihan agar karet tidak rusak.':
-    'Fasten tile sheets to battens using Kencana SDS screws with EPDM washers in the wave valleys without overtightening to preserve the rubber seal.',
+    'Fasten tile sheets to battens using SDS screws with EPDM washers in the wave valleys without overtightening to preserve the rubber seal.',
   'tutup pertemuan jurai luar dan puncak atap dengan nok genteng kencana serta rekatkan menggunakan flashing tape jika diperlukan.':
     'Cover hips and ridge peaks with Kencana Metal Tile Ridge Caps and seal with flashing tape where necessary.',
   'pastikan struktur reng baja ringan kencana terpasang rata dengan jarak presisi 385 mm dari as ke as.':
@@ -1722,8 +1725,10 @@ export const INSTALLATION_STEPS_EN: ProductTextMap = {
     'Begin installation of Klasik tile sheets from the bottom-right towards bottom-left, then continue to the upper rows.',
   'pastikan alur kapiler interlocking pada sayap samping menumpang dengan sempurna pada lekukan genteng di sebelahnya.':
     'Ensure the interlocking capillary groove on side laps seats perfectly over the adjacent tile curve.',
+  'ikat lembaran genteng pada reng menggunakan sekrup sds ber-ring epdm pada dasar lembah gelombang genteng secara merata.':
+    'Fasten tile sheets to battens evenly using SDS screws with EPDM washers placed in the tile wave valleys.',
   'ikat lembaran genteng pada reng menggunakan sekrup sds kencana ber-ring epdm pada dasar lembah gelombang genteng secara merata.':
-    'Fasten tile sheets to battens evenly using Kencana SDS screws with EPDM washers placed in the tile wave valleys.',
+    'Fasten tile sheets to battens evenly using SDS screws with EPDM washers placed in the tile wave valleys.',
   'pasang nok genteng kencana atau nok bulat pada pertemuan puncak atap dan jurai luar dengan sambungan yang tertutup rapat.':
     'Install Kencana Tile Ridge Caps or Round Ridge Caps on roof peaks and hips with tightly sealed joints.',
   'pastikan konstruksi reng baja ringan kencana sudah terpasang lurus dan presisi dengan jarak as-ke-as 385 mm.':
@@ -1742,14 +1747,18 @@ export const INSTALLATION_STEPS_EN: ProductTextMap = {
     'Begin installing Tora-Tora tile sheets from the bottom-right corner towards bottom-left, then proceed row by row upwards.',
   'pastikan profil alur kapiler interlocking pada sayap samping menumpang dengan tepat pada gelombang genteng sebelahnya.':
     'Ensure the interlocking capillary profile on side laps seats accurately onto the adjacent tile wave.',
+  'ikat genteng pada reng menggunakan baut sds ber-ring epdm pada dasar lembah gelombang genteng secara merata.':
+    'Fasten tiles evenly to battens using SDS screws with EPDM washers in the wave valleys.',
   'ikat genteng pada reng menggunakan baut sds kencana ber-ring epdm pada dasar lembah gelombang genteng secara merata.':
-    'Fasten tiles evenly to battens using Kencana SDS screws with EPDM washers in the wave valleys.',
+    'Fasten tiles evenly to battens using SDS screws with EPDM washers in the wave valleys.',
   'pasang nok genteng kencana pada garis puncak atap dan jurai luar untuk memastikan perlindungan terhadap rembesan air hujan.':
     'Install Kencana Tile Ridge Caps along ridge lines and hips to guarantee protection against rainwater seepage.',
   'mulai pemasangan dari sudut bawah bidang atap searah kemiringan menuju bubungan puncak.':
     'Begin installation from the lower roof edge following the slope towards the ridge peak.',
+  'kunci sambungan overlap samping dengan sekrup sds setiap tumpuan gording reng.':
+    'Fasten lateral overlap seams with SDS screws at every purlin / batten support.',
   'kunci sambungan overlap samping dengan sekrup sds kencana setiap tumpuan gording reng.':
-    'Fasten lateral overlap seams with Kencana SDS screws at every purlin / batten support.',
+    'Fasten lateral overlap seams with SDS screws at every purlin / batten support.',
   'gunakan penutup bubungan (nok c-ridge zinium) yang kompatibel untuk hasil akhir yang kedap air.':
     'Use compatible ridge caps (Zinium C-Ridge Nok) for a watertight finish.',
   'pastikan ring karet epdm terpasang pas tanpa terlampau ditekan agar tidak pecah atau bocor.':

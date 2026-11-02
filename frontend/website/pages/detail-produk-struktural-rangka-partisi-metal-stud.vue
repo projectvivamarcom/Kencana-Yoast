@@ -135,7 +135,6 @@ useHead({
         <RoofingFeatures
           :features="features"
           title="Fitur &amp; Keunggulan"
-          subtitle="Inovasi teknologi dan rancangan presisi Metal Stud KENCANA memberikan kemudahan instalasi serta stabilitas dinding maksimal."
         />
       </div>
 

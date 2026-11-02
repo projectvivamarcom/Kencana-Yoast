@@ -138,7 +138,6 @@ useHead({
         <RoofingFeatures
           :features="features"
           title="Fitur &amp; Keunggulan"
-          subtitle="Inovasi teknologi sirip pengaku embossed connector KF 620 KENCANA memberikan pegangan mekanis beton maksimal serta hemat cor hingga 18.31%."
         />
       </div>
 

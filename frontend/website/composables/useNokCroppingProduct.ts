@@ -163,7 +163,7 @@ export const useNokCroppingProduct = () => {
   // Compatible accessories
   const accessories: RoofingAccessoryItem[] = [
     {
-      name: 'Self Drilling Screw (SDS) Kencana',
+      name: 'Self Drilling Screw (SDS)',
       subtitle: 'Baut Khusus Ber-Ring EPDM Kedap Air',
       image: '/assets/roofing-walling/atap/ecoclip-drilling-screw-clean.png',
       badge: 'Weatherproof Seal',
@@ -205,7 +205,7 @@ export const useNokCroppingProduct = () => {
     'Pastikan seluruh lembaran atap terpasang rapi dan rata pada garis puncak bubungan rangka baja ringan.',
     'Posisikan Nok Cropping di atas puncak atap dengan lekukan sayap nok menutupi gelombang puncak lembaran atap secara presisi.',
     'Berikan jarak overlap sambungan antar-nok minimal 200 mm untuk mencegah penetrasi air hujan angin.',
-    'Ikat nok pada puncak gelombang atap menggunakan baut SDS Kencana ber-ring karet EPDM tanpa mengencangkan berlebih agar karet tidak retak.',
+    'Ikat nok pada puncak gelombang atap menggunakan baut SDS ber-ring karet EPDM tanpa mengencangkan berlebih agar karet tidak retak.',
     'Gunakan sealing tape atau silicone sealant pada titik pertemuan overlap bila diperlukan untuk perlindungan ekstra di area berangin kencang.'
   ]
 

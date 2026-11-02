@@ -16,9 +16,6 @@ const { features } = usePipaGalvanisProduct()
         <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight mb-3">
           5 Fitur &amp; Keunggulan Pipa Hollow Galvanis
         </h2>
-        <p class="text-center text-xs sm:text-sm text-slate-600 leading-relaxed font-normal">
-          Dibuat dengan teknologi canggih untuk memastikan daya tahan jangka panjang, presisi pemasangan, dan kepuasan pemilik proyek.
-        </p>
       </div>
 
       <!-- 5 Features Grid (Responsive 2-3 layout) -->

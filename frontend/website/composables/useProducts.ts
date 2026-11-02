@@ -169,12 +169,12 @@ export const useProducts = () => {
       {
         id: 8,
         slug: 'baut-sds-pendukung',
-        name: isEn ? 'Kencana SDS Screws & Fastener Accessories' : 'Baut SDS & Aksesoris Pendukung Kencana',
+        name: 'Self Drilling Screw (SDS)',
         category: 'Pendukung',
         tagline: isEn ? 'International Standard Anti-Corrosion Self-Drilling Roofing Screws' : 'Sekrup Roofing Self-Drilling Anti Karat Standar Internasional',
         description: isEn
-          ? 'Kencana SDS (Self Drilling Screw) fasteners feature a ruspert anti-corrosion coating and watertight EPDM rubber washers to guarantee leak-free roofing installation.'
-          : 'Baut SDS (Self Drilling Screw) Kencana dilengkapi lapisan anti-karat ruspert dan cincin karet EPDM kedap air untuk memastikan pemasangan atap bebas bocor.',
+          ? 'SDS (Self Drilling Screw) fasteners feature a ruspert anti-corrosion coating and watertight EPDM rubber washers to guarantee leak-free roofing installation.'
+          : 'Baut SDS (Self Drilling Screw) dilengkapi lapisan anti-karat ruspert dan cincin karet EPDM kedap air untuk memastikan pemasangan atap bebas bocor.',
         image: '/assets/img/baut-sds.jpg',
         specifications: {
           'Lapisan': isEn ? 'Ruspert Coating Rust-Proof 1000 Hours SST' : 'Ruspert Coating Tahan Karat 1000 Jam SST',

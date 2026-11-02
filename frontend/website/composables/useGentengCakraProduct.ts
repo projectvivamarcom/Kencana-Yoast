@@ -216,7 +216,7 @@ export const useGentengCakraProduct = () => {
     'Pastikan struktur reng baja ringan Kencana terpasang dengan jarak presisi 385 mm dari as ke as.',
     'Pemasangan lembaran Genteng Cakra dimulai dari sisi kanan bawah menuju ke kiri bawah, kemudian dilanjutkan ke baris atasnya.',
     'Pastikan alur kapiler interlocking menumpang rapat sempurna pada gelombang tumpukan samping.',
-    'Ikat lembaran genteng pada reng menggunakan baut SDS Kencana ber-ring EPDM pada lekukan dasar gelombang tanpa mengencangkan berlebihan agar karet tidak rusak.',
+    'Ikat lembaran genteng pada reng menggunakan baut SDS ber-ring EPDM pada lekukan dasar gelombang tanpa mengencangkan berlebihan agar karet tidak rusak.',
     'Tutup pertemuan jurai luar dan puncak atap dengan Nok Genteng Kencana serta rekatkan menggunakan flashing tape jika diperlukan.'
   ]
 

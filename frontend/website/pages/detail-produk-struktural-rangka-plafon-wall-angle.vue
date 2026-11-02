@@ -136,9 +136,6 @@ useHead({
         <RoofingFeatures
           :features="features"
           :title="locale === 'en' ? 'Features & Advantages' : 'Fitur & Keunggulan'"
-          :subtitle="locale === 'en'
-            ? 'Technological innovation and precision design of KENCANA Wall Angle provide ease of assembly and neat ceiling perimeter alignment.'
-            : 'Inovasi teknologi dan rancangan presisi Wall Angle KENCANA memberikan kemudahan perakitan serta kelurusan garis keliling ruangan yang rapi.'"
         />
       </div>
 

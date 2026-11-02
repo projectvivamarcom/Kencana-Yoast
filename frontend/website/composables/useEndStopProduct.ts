@@ -204,7 +204,7 @@ export const useEndStopProduct = () => {
       ]
     },
     {
-      name: 'Self Drilling Screw (SDS) 8×13 / 10×16',
+      name: 'Self Drilling Screw (SDS)',
       subtitle: 'Sekrup Pengunci End Stop ke Floordeck',
       image: '/assets/struktural/acc-drilling-screw.png',
       badge: 'Fastener Sekrup',

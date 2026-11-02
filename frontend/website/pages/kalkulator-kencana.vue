@@ -1946,7 +1946,7 @@ Terima kasih.`
                 {{ locale === 'en' ? 'SNI Installation Tips' : 'Tips Pemasangan SNI' }}
               </div>
               <p class="text-[11px] leading-relaxed text-slate-500">
-                {{ locale === 'en' ? 'Use original rust-resistant galvanized KENCANA SDS screws so the structure lasts decades and does not loosen from wind vibrations.' : 'Gunakan sekrup original SDS KENCANA berlapis galvanis tahan karat agar struktur awet puluhan tahun dan tidak mudah longgar akibat getaran angin.' }}
+                {{ locale === 'en' ? 'Use original rust-resistant galvanized SDS screws so the structure lasts decades and does not loosen from wind vibrations.' : 'Gunakan sekrup original SDS berlapis galvanis tahan karat agar struktur awet puluhan tahun dan tidak mudah longgar akibat getaran angin.' }}
               </p>
             </div>
           </div>
@@ -1973,7 +1973,7 @@ Terima kasih.`
                   {{ formatNumber(roofResults.volumeAtap, 1) }} m²
                 </h3>
                 <p class="text-xs text-slate-500 max-w-md leading-relaxed">
-                  {{ locale === 'en' ? 'Estimated requirements for SNI-certified KENCANA C-Channel, batten tie, and SDS screws.' : 'Estimasi kebutuhan profil Kanal C, Reng pengikat, dan sekrup SDS KENCANA tersertifikasi SNI.' }}
+                  {{ locale === 'en' ? 'Estimated requirements for SNI-certified KENCANA C-Channel, batten tie, and SDS screws.' : 'Estimasi kebutuhan profil Kanal C, Reng pengikat, dan sekrup SDS tersertifikasi SNI.' }}
                 </p>
               </div>
 

@@ -147,7 +147,7 @@ export const useUpvcProduct = () => {
   // Compatible accessories with clean cropped product images (no raster text)
   const accessories: RoofingAccessoryItem[] = [
     {
-      name: 'Self Drilling Screw (SDS) uPVC',
+      name: 'Self Drilling Screw (SDS)',
       subtitle: 'Baut Khusus Ber-Ring Weather Seal',
       image: '/assets/roofing-walling/atap/ecoclip-drilling-screw-clean.png',
       badge: 'Weather Seal Cap',

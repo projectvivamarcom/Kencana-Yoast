@@ -19,9 +19,6 @@ defineProps<{
         <h2 class="text-xl sm:text-2xl lg:text-[26px] font-bold text-slate-800 tracking-tight">
           {{ locale === 'en' ? 'Features & Advantages' : 'Fitur & Keunggulan' }}
         </h2>
-        <p class="text-center text-xs sm:text-sm text-slate-500 mt-1 max-w-xl mx-auto">
-          {{ locale === 'en' ? 'KENCANA boltless locking profile technology innovation provides maximum leak-free protection and architectural aesthetics.' : 'Inovasi teknologi profil pengunci boltless KENCANA memberikan perlindungan maksimal bebas bocor dan keindahan arsitektural.' }}
-        </p>
       </div>
 
       <!-- Features Grid: 4 Columns on desktop with minimalist line icons directly on card -->

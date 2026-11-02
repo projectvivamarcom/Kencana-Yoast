@@ -237,7 +237,7 @@ export const useEcoclipProduct = () => {
       ]
     },
     {
-      name: 'Drilling Screw',
+      name: 'Self Drilling Screw (SDS)',
       subtitle: 'Self Drilling Screw (SDS) / Sekrup TEK',
       image: '/assets/roofing-walling/atap/ecoclip-drilling-screw-clean.png',
       badge: 'Self Drilling Screw',

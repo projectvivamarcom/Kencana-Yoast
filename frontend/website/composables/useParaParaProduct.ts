@@ -216,7 +216,7 @@ export const useParaParaProduct = () => {
   // Authentic Accessories matching the official catalog
   const accessories = computed<ParaParaAccessoryItem[]>(() => [
     {
-      name: 'Drilling Screw',
+      name: 'Self Drilling Screw (SDS)',
       subtitle: isEn.value ? 'SDS TEK Fastener Screws' : 'Sekrup Pengencang SDS TEK',
       image: '/images/products/para-para/acc-screw-clean.png',
       description: isEn.value
@@ -260,7 +260,8 @@ export const useParaParaProduct = () => {
     {
       id: 'profil-bilah',
       title: isEn.value ? 'Modern & Aesthetic Design' : 'Desain panel modern',
-      image: '/images/products/para-para/para-para-1-clean.png',
+      image: '/images/products/para-para/para-para-panjang.png',
+      fit: 'panjang',
       imageAlt: isEn.value ? 'Modern & Aesthetic Design Para-Para KENCANA' : 'Desain modern & estetik Para-Para KENCANA'
     },
     {

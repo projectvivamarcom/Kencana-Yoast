@@ -216,7 +216,7 @@ export const useGentengToraToraProduct = () => {
     'Pastikan struktur reng baja ringan Kencana sudah terpasang lurus dan kaku dengan jarak as-ke-as 385 mm.',
     'Pemasangan lembaran Genteng Tora-Tora dimulai dari sudut kanan bawah menuju kiri bawah, kemudian dilanjutkan ke susunan baris atasnya.',
     'Pastikan profil alur kapiler interlocking pada sayap samping menumpang dengan tepat pada gelombang genteng sebelahnya.',
-    'Ikat genteng pada reng menggunakan baut SDS Kencana ber-ring EPDM pada dasar lembah gelombang genteng secara merata.',
+    'Ikat genteng pada reng menggunakan baut SDS ber-ring EPDM pada dasar lembah gelombang genteng secara merata.',
     'Pasang Nok Genteng Kencana pada garis puncak atap dan jurai luar untuk memastikan perlindungan terhadap rembesan air hujan.'
   ]
 

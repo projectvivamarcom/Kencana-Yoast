@@ -175,7 +175,7 @@ export const useNokAtapLengkungProduct = () => {
       ]
     },
     {
-      name: 'Self Drilling Screw (SDS) Kencana',
+      name: 'Self Drilling Screw (SDS)',
       subtitle: 'Baut Khusus Ber-Ring EPDM Kedap Air',
       image: '/assets/roofing-walling/atap/ecoclip-drilling-screw-clean.png',
       badge: 'Weatherproof Seal',
@@ -193,7 +193,7 @@ export const useNokAtapLengkungProduct = () => {
     'Pastikan konstruksi atap lengkung sudah terpasang stabil dan garis pertemuan puncak busur berada pada posisi yang rata.',
     'Posisikan Nok Atap Lengkung di atas titik puncak dengan bagian melengkung 200 mm berada di tengah.',
     'Berikan overlap tumpangan antar-nok minimal 100 mm searah arah angin.',
-    'Kencangkan nok menggunakan sekrup SDS Kencana ber-ring karet EPDM pada kedua sisi sayap horizontal 175 mm.',
+    'Kencangkan nok menggunakan sekrup SDS ber-ring karet EPDM pada kedua sisi sayap horizontal 175 mm.',
     'Periksa kelurusan dan kerapatan seluruh deretan nok agar bebas dari celah kebocoran air hujan.'
   ]
 

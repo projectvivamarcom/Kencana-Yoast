@@ -138,7 +138,6 @@ useHead({
         <RoofingFeatures
           :features="features"
           title="Fitur &amp; Keunggulan"
-          subtitle="Inovasi pelat penutup End Stop KENCANA memberikan kerapian tepi pengecoran lantai serta mencegah semen cor tumpah ke celah balok."
         />
       </div>
 

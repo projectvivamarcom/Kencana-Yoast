@@ -175,7 +175,7 @@ export const useRengProduct = () => {
   // Compatible accessories matching user request & original catalog
   const accessories = computed<RoofingAccessoryItem[]>(() => [
     {
-      name: 'Drilling Screw',
+      name: 'Self Drilling Screw (SDS)',
       titleColor: 'text-[#C90000]',
       image: '/assets/struktural/acc-drilling-screw.png',
       badge: isEn.value ? 'Official Fastener' : 'Fastener Resmi',

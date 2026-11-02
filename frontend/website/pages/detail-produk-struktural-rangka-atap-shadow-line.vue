@@ -138,9 +138,6 @@ useHead({
         <RoofingFeatures
           :features="features"
           :title="locale === 'en' ? 'Features & Advantages' : 'Fitur & Keunggulan'"
-          :subtitle="locale === 'en'
-            ? 'The innovative Z-profile design of KENCANA Shadow Line delivers a luxurious, neat shadow gap while preventing wall corner cracking.'
-            : 'Inovasi rancangan profil Z Shadow Line KENCANA memberikan kemewahan celah tali air rapi sekaligus mencegah retak sudutan dinding.'"
         />
       </div>
 

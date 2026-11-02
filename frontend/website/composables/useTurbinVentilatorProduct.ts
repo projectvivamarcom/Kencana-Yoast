@@ -187,7 +187,7 @@ export const useTurbinVentilatorProduct = () => {
       ]
     },
     {
-      name: 'Self Drilling Screw (SDS) Kencana',
+      name: 'Self Drilling Screw (SDS)',
       subtitle: 'Baut Khusus Ber-Ring EPDM Kedap Air',
       image: '/assets/roofing-walling/atap/ecoclip-drilling-screw-clean.png',
       badge: 'Weatherproof Seal',
@@ -205,7 +205,7 @@ export const useTurbinVentilatorProduct = () => {
     'Tentukan titik penempatan turbin ventilator pada lereng atap dekat puncak bubungan untuk mendapatkan hisapan konveksi udara panas maksimal.',
     'Potong bukaan lingkaran pada lembaran atap sesuai diameter pangkon turbin (diameter 55 cm).',
     'Pasang base plate dan pangkon bawah turbin, lalu atur sudut kemiringan leher turbin agar posisi kincir berada dalam keadaan tegak lurus (vertikal).',
-    'Kencangkan pangkon ke gording atap menggunakan baut SDS Kencana ber-ring EPDM dan aplikasikan lem silikon sealant kedap air pada sekeliling sambungan plat.',
+    'Kencangkan pangkon ke gording atap menggunakan baut SDS ber-ring EPDM dan aplikasikan lem silikon sealant kedap air pada sekeliling sambungan plat.',
     'Pasang kincir turbin di atas leher pangkon, kencangkan baut pengunci kincir, dan pastikan kincir dapat berputar bebas dan lancar dengan tiupan angin lembut.'
   ]
 

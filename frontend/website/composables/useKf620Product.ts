@@ -212,7 +212,7 @@ export const useKf620Product = () => {
       ]
     },
     {
-      name: 'Self Drilling Screw (SDS) 12×20 / 12×45',
+      name: 'Self Drilling Screw (SDS)',
       subtitle: 'Sekrup Pengikat Floordeck ke Balok Baja',
       image: '/assets/struktural/acc-drilling-screw.png',
       badge: 'Fastener Baja',

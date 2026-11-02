@@ -197,7 +197,6 @@ const showVariantDrawing = (v: PipaVariant) => {
         <RoofingFeatures
           :features="features"
           :title="isEn ? 'Features & Advantages' : 'Fitur & Keunggulan'"
-          :subtitle="isEn ? 'KENCANA Galvanized Hollow Pipe is produced with high precision and Z12 zinc coating for optimal corrosion resistance and modern structural aesthetics.' : 'Pipa Hollow Galvanis KENCANA diproduksi dengan presisi tinggi dan lapisan zinc Z12 untuk ketahanan korosi optimal dan estetika struktur modern.'"
         />
       </div>
     </main>

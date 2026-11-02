@@ -172,7 +172,7 @@ export const useEcosnapProduct = () => {
       ]
     },
     {
-      name: 'Self Drilling Screw (SDS) Kencana',
+      name: 'Self Drilling Screw (SDS)',
       subtitle: 'Sekrup Pengikat Gording',
       image: '/assets/roofing-walling/atap/ecoclip-drilling-screw-clean.png',
       badge: 'Ruspert Coated',

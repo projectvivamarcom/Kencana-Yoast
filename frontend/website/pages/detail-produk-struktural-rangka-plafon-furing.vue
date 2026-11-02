@@ -135,7 +135,6 @@ useHead({
         <RoofingFeatures
           :features="features"
           :title="locale === 'en' ? 'Features & Advantages' : 'Fitur & Keunggulan'"
-          :subtitle="locale === 'en' ? 'KENCANA Furing System modular suspension technology delivers fast installation and precise flat suspended ceiling surfaces.' : 'Inovasi teknologi suspensi modular Furing System KENCANA menghadirkan kecepatan waktu instalasi dan kerataan permukaan plafon gantung yang presisi.'"
         />
       </div>
 

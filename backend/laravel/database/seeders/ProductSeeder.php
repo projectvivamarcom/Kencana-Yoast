@@ -1347,10 +1347,10 @@ class ProductSeeder extends Seeder
             ],
             [
                 'product_category_id' => 10,
-                'name' => 'Baut SDS & Fasteners Kencana',
+                'name' => 'Self Drilling Screw (SDS)',
                 'slug' => 'baut-sds',
                 'tagline' => 'Sekrup Roofing Self-Drilling Anti Karat Standar Internasional',
-                'description' => 'Baut SDS (Self Drilling Screw) Kencana dilengkapi lapisan anti-karat ruspert dan cincin karet EPDM kedap air untuk memastikan pemasangan atap bebas bocor.',
+                'description' => 'Baut SDS (Self Drilling Screw) dilengkapi lapisan anti-karat ruspert dan cincin karet EPDM kedap air untuk memastikan pemasangan atap bebas bocor.',
                 'hero_image' => '/assets/img/baut-sds.jpg',
                 'thumbnail' => '/assets/pendukung/prod-baut.png',
                 'status' => 'active',

@@ -257,7 +257,7 @@ export const usePipaGalvanisProduct = () => {
   // Compatible accessories
   const accessories = computed<(RoofingAccessoryItem & { type?: string })[]>(() => [
     {
-      name: isEn.value ? 'KENCANA SDS (Self Drilling Screw) Fasteners' : 'Baut SDS (Self Drilling Screw) KENCANA',
+      name: 'Self Drilling Screw (SDS)',
       subtitle: isEn.value ? 'Light Steel & Pipe Fastener' : 'Baut Pengikat Baja Ringan & Pipa',
       image: '/assets/struktural/acc-drilling-screw.png',
       badge: 'Fastener SDS',

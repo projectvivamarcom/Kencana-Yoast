@@ -34,8 +34,8 @@ const generalSteps = computed(() => {
       step: '03',
       title: isEn ? 'Precision Interlock & Overlap' : 'Penguncian Presisi & Overlap',
       desc: isEn
-        ? 'Engage side overlaps tightly and precisely. Use Kencana SDS screws or concealed locking clip systems.'
-        : 'Kaitkan overlap samping secara rapat dan presisi. Gunakan sekrup SDS Kencana atau sistem klip pengunci tersembunyi.'
+        ? 'Engage side overlaps tightly and precisely. Use SDS screws or concealed locking clip systems.'
+        : 'Kaitkan overlap samping secara rapat dan presisi. Gunakan sekrup SDS atau sistem klip pengunci tersembunyi.'
     },
     {
       step: '04',

@@ -187,7 +187,7 @@ export const useNokGentengProduct = () => {
       ]
     },
     {
-      name: 'Self Drilling Screw (SDS) Kencana',
+      name: 'Self Drilling Screw (SDS)',
       subtitle: 'Baut Khusus Ber-Ring EPDM Kedap Air',
       image: '/assets/roofing-walling/atap/ecoclip-drilling-screw-clean.png',
       badge: 'Weatherproof Seal',
@@ -205,7 +205,7 @@ export const useNokGentengProduct = () => {
     'Pastikan bidang atap genteng metal sudah terpasang rapi dan rata pada garis bubungan puncak serta jurai luar.',
     'Posisikan Nok Genteng di atas puncak pertemuan genteng dengan sayap menutupi kedua sisi genteng secara simetris.',
     'Berikan overlapping sambungan antar-nok minimal 150 mm.',
-    'Ikat nok ke rangka reng baja ringan menggunakan baut SDS Kencana ber-ring EPDM pada kedua sisi sayap secara teratur.',
+    'Ikat nok ke rangka reng baja ringan menggunakan baut SDS ber-ring EPDM pada kedua sisi sayap secara teratur.',
     'Periksa kembali seluruh sambungan nok agar rapat, kokoh, dan rapi sepanjang garis puncak bubungan.'
   ]
 

@@ -197,7 +197,7 @@ export const TEMPLATE_PRESETS: Record<TemplateType, TemplatePresetContent> = {
           ]
         },
         {
-          name: 'Drilling Screw SDS',
+          name: 'Self Drilling Screw (SDS)',
           subtitle: 'Self Drilling Screw / Sekrup TEK',
           image: '/assets/roofing-walling/atap/ecoclip-drilling-screw-clean.png',
           badge: 'Self Drilling Screw',

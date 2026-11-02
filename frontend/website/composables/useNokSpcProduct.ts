@@ -175,7 +175,7 @@ export const useNokSpcProduct = () => {
       ]
     },
     {
-      name: 'Self Drilling Screw (SDS) Kencana',
+      name: 'Self Drilling Screw (SDS)',
       subtitle: 'Baut Khusus Ber-Ring EPDM Kedap Air',
       image: '/assets/roofing-walling/atap/ecoclip-drilling-screw-clean.png',
       badge: 'Weatherproof Seal',
@@ -193,7 +193,7 @@ export const useNokSpcProduct = () => {
     'Pastikan bidang atap pada kedua lereng sudah terpasang lurus dan kaku pada rangka atap.',
     'Posisikan Nok SPC tepat di atas garis puncak dengan sayap 385 mm menutupi kedua lereng secara proporsional.',
     'Berikan jarak overlap sambungan antar-nok minimal 150 mm.',
-    'Ikat nok ke rangka reng / gording menggunakan sekrup SDS Kencana ber-ring EPDM pada lekukan dasar profil nok.',
+    'Ikat nok ke rangka reng / gording menggunakan sekrup SDS ber-ring EPDM pada lekukan dasar profil nok.',
     'Pastikan seluruh deretan nok terpasang kencang, rapi, dan segel washer menempel kedap air.'
   ]
 

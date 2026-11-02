@@ -216,7 +216,7 @@ export function useGreenhouseProduct() {
     return [
       {
         id: 'acc-drilling-screw',
-        name: 'Drilling Screw',
+        name: 'Self Drilling Screw (SDS)',
         badge: 'Self-Drilling Screw',
         description: isEn
           ? 'Self Drilling Screw (SDS), also called TEK screw, is similar to sheet metal screws but with a drill bit tip that self-drills its own pilot hole.'

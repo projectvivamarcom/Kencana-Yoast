@@ -146,7 +146,7 @@ export const useLengkungFloraProduct = () => {
   // Compatible accessories with clean cropped product images (no raster text)
   const accessories: RoofingAccessoryItem[] = [
     {
-      name: 'Self Drilling Screw (SDS) Kencana',
+      name: 'Self Drilling Screw (SDS)',
       subtitle: 'Baut Pengikat Ber-Ring EPDM',
       image: '/assets/roofing-walling/atap/ecoclip-drilling-screw-clean.png',
       badge: 'Ruspert Anti-Corrosion',
@@ -163,7 +163,7 @@ export const useLengkungFloraProduct = () => {
   const installationSteps: string[] = [
     'Pastikan rangka kanopi atau teras telah terpasang lurus dan kokoh sesuai bidang rencana.',
     'Pasang lembaran Atap Lengkung Flora pertama tegak lurus dengan garis tirisan kanopi.',
-    'Kunci lembaran pada puncak rusuk menggunakan sekrup SDS Kencana ber-ring washer karet EPDM.',
+    'Kunci lembaran pada puncak rusuk menggunakan sekrup SDS ber-ring washer karet EPDM.',
     'Lanjutkan pemasangan lembaran berikutnya dengan memastikan sayap tumpangan saling mengait rapi.'
   ]
 

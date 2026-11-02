@@ -134,9 +134,6 @@ useHead({
         <RoofingFeatures
           :features="features"
           :title="locale === 'en' ? 'Features & Advantages' : 'Fitur & Keunggulan'"
-          :subtitle="locale === 'en'
-            ? 'KENCANA material advantages and structural design providing maximum protection and construction efficiency.'
-            : 'Keunggulan material dan rancangan struktural KENCANA yang memberikan perlindungan maksimal serta efisiensi konstruksi bangunan Anda.'"
         />
       </div>
 

@@ -69,7 +69,7 @@ export const usePendukungProducts = () => {
       tagline: isEn ? 'Portfolio & Architectural Inspiration' : 'Portofolio & Inspirasi Arsitektur',
       description: isEn
         ? 'Discover how KENCANA precision gutter systems, thermal bubble insulation, and SDS fasteners are applied across thousands of modern residences, commercial shophouses, office buildings, and industrial facilities throughout Indonesia.'
-        : 'Lihat bagaimana sistem talang presisi, insulasi peredam panas, dan baut SDS KENCANA diaplikasikan pada ribuan hunian modern, ruko, gedung perkantoran, dan fasilitas industri di seluruh Indonesia.',
+        : 'Lihat bagaimana sistem talang presisi, insulasi peredam panas, dan baut SDS diaplikasikan pada ribuan hunian modern, ruko, gedung perkantoran, dan fasilitas industri di seluruh Indonesia.',
       href: '/proyek-kencana',
       image: '/assets/pendukung/Mask-group-1.png',
       alt: isEn ? 'Kencana Supporting Project References' : 'Referensi Proyek Pendukung Kencana'

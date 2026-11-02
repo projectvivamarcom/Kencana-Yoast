@@ -136,7 +136,6 @@ useHead({
         <RoofingFeatures
           :features="features"
           title="Fitur &amp; Keunggulan"
-          subtitle="Inovasi jaring kawat baja las elektrik Wire Mesh KENCANA memberikan kemudahan perakitan tulangan pelat lantai, kekuatan tarik tinggi, dan mencegah retak susut beton."
         />
       </div>
 

@@ -9,6 +9,8 @@ export interface ParaParaShowcaseItem {
   description?: string
   image: string
   imageAlt?: string
+  fit?: string
+  imageClass?: string
 }
 
 const { locale } = useI18n()
@@ -62,13 +64,20 @@ defineProps<{
           <div data-reveal="fade-up" class="lg:col-span-7 bg-white rounded-2xl sm:rounded-3xl border border-slate-200/90 shadow-xs hover:shadow-md transition-all flex flex-col justify-between group overflow-hidden">
             <div
               class="relative w-full h-[200px] sm:h-[260px] lg:h-[320px] flex items-center justify-center overflow-hidden bg-slate-50/50"
-              :class="showcaseItems[0].fit === 'cover' ? '' : 'p-3 sm:p-5'"
+              :class="showcaseItems[0].fit === 'cover' ? '' : (showcaseItems[0].fit === 'panjang' ? 'p-1 sm:p-2' : 'p-3 sm:p-5')"
             >
               <img
                 :src="showcaseItems[0].image"
                 :alt="showcaseItems[0].imageAlt || showcaseItems[0].title"
-                :class="showcaseItems[0].fit === 'cover' ? 'w-full h-full object-cover' : 'max-w-full max-h-full w-auto h-auto object-contain'"
-                class="group-hover:scale-105 transition-transform duration-500"
+                :class="[
+                  showcaseItems[0].fit === 'cover'
+                    ? 'w-full h-full object-cover group-hover:scale-105'
+                    : (showcaseItems[0].fit === 'panjang'
+                        ? 'max-w-full max-h-full w-auto h-auto object-contain scale-[1.15] -translate-x-[30%] -translate-y-[13%] group-hover:scale-[1.20]'
+                        : 'max-w-full max-h-full w-auto h-auto object-contain group-hover:scale-105'),
+                  showcaseItems[0].imageClass || ''
+                ]"
+                class="transition-transform duration-500 origin-center"
                 loading="lazy"
               />
             </div>

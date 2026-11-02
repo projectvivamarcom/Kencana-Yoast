@@ -154,7 +154,7 @@ export const useKr10Product = () => {
   // Compatible accessories with clean cropped product images (no raster text)
   const accessories: RoofingAccessoryItem[] = [
     {
-      name: 'Self Drilling Screw (SDS) Kencana',
+      name: 'Self Drilling Screw (SDS)',
       subtitle: 'Baut Pengikat Ber-Ring EPDM',
       image: '/assets/roofing-walling/atap/ecoclip-drilling-screw-clean.png',
       badge: 'Ruspert Anti-Corrosion',
@@ -182,7 +182,7 @@ export const useKr10Product = () => {
   // Step-by-step installation instructions in pure HTML code
   const installationSteps: string[] = [
     'Mulai pemasangan dari sudut bawah bidang atap searah kemiringan menuju bubungan puncak.',
-    'Kunci sambungan overlap samping dengan sekrup SDS Kencana setiap tumpuan gording reng.',
+    'Kunci sambungan overlap samping dengan sekrup SDS setiap tumpuan gording reng.',
     'Pastikan alur pengaman sambungan overlap saling menangkup rapat tanpa terpuntir.',
     'Gunakan baut jahit di antara jarak gording untuk memastikan sambungan terkunci sempurna.'
   ]

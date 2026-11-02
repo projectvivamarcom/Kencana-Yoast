@@ -136,7 +136,6 @@ useHead({
         <RoofingFeatures
           :features="features"
           title="Fitur &amp; Keunggulan"
-          subtitle="Inovasi teknologi dan performa presisi sistem partisi KENCANA memberikan perlindungan serta efisiensi maksimal."
         />
       </div>
 

@@ -165,7 +165,7 @@ export const useTrimlockProduct = () => {
   // Compatible accessories with clean cropped product images (no raster text)
   const accessories: RoofingAccessoryItem[] = [
     {
-      name: 'Self Drilling Screw (SDS) Kencana',
+      name: 'Self Drilling Screw (SDS)',
       subtitle: 'Sekrup Pengikat Klip ke Gording',
       image: '/assets/roofing-walling/atap/ecoclip-drilling-screw-clean.png',
       badge: 'Ruspert Coated',
@@ -192,7 +192,7 @@ export const useTrimlockProduct = () => {
 
   // Step-by-step installation instructions in pure HTML code
   const installationSteps: string[] = [
-    'Pasang klip pengunci Trimlock pertama pada gording dengan jarak presisi menggunakan sekrup SDS Kencana.',
+    'Pasang klip pengunci Trimlock pertama pada gording dengan jarak presisi menggunakan sekrup SDS.',
     'Posisikan lembaran Trimlock pertama dan tekan rusuk atap ke klip pengunci hingga terdengar bunyi klik rapat.',
     'Kaitkan lembaran berikutnya pada rusuk tumpangan dan jepit secara seragam dari ujung bubungan menuju talang air.',
     'Periksa kelurusan garis sambungan dan kekencangan klip pengikat sepanjang bentang atap.'

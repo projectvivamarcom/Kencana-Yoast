@@ -33,15 +33,6 @@ const resolvedTitle = computed(() => {
   }
   return isEn.value ? 'Features & Advantages' : 'Fitur & Keunggulan'
 })
-
-const resolvedSubtitle = computed(() => {
-  if (props.subtitle && !props.subtitle.includes('Keunggulan material dan rancangan struktural')) {
-    return isEn.value ? (translateProductText(props.subtitle, 'en') || props.subtitle) : props.subtitle
-  }
-  return isEn.value
-    ? 'KENCANA material advantages and structural design providing maximum protection and construction efficiency.'
-    : 'Keunggulan material dan rancangan struktural KENCANA yang memberikan perlindungan maksimal serta efisiensi konstruksi bangunan Anda.'
-})
 </script>
 
 <template>
@@ -52,9 +43,6 @@ const resolvedSubtitle = computed(() => {
         <h2 class="text-xl sm:text-2xl lg:text-[26px] font-bold text-slate-800 tracking-tight">
           {{ resolvedTitle }}
         </h2>
-        <p v-if="resolvedSubtitle" class="text-center text-xs sm:text-sm text-slate-500 mt-1 max-w-xl mx-auto leading-relaxed">
-          {{ resolvedSubtitle }}
-        </p>
       </div>
 
       <!-- Features Grid: 4 Columns on desktop with standardized local asset icons -->

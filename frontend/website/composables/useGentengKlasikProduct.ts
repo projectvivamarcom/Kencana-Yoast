@@ -216,7 +216,7 @@ export const useGentengKlasikProduct = () => {
     'Pastikan struktur reng baja ringan Kencana terpasang rata dengan jarak presisi 385 mm dari as ke as.',
     'Pemasangan lembaran Genteng Klasik dimulai dari sisi kanan bawah menuju ke kiri bawah, kemudian dilanjutkan ke susunan baris di atasnya.',
     'Pastikan alur kapiler interlocking pada sayap samping menumpang dengan sempurna pada lekukan genteng di sebelahnya.',
-    'Ikat lembaran genteng pada reng menggunakan sekrup SDS Kencana ber-ring EPDM pada dasar lembah gelombang genteng secara merata.',
+    'Ikat lembaran genteng pada reng menggunakan sekrup SDS ber-ring EPDM pada dasar lembah gelombang genteng secara merata.',
     'Pasang Nok Genteng Kencana atau Nok Bulat pada pertemuan puncak atap dan jurai luar dengan sambungan yang tertutup rapat.'
   ]
 

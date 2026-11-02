@@ -26,7 +26,7 @@ const generalAccessories = computed(() => {
       badge: 'Zinium Steel'
     },
     {
-      name: 'Baut SDS Ruspert Anti Karat',
+      name: 'Self Drilling Screw (SDS)',
       category: isEn ? 'Fasteners & Screws' : 'Fasteners & Sekrup Pengikat',
       description: isEn
         ? 'Self-drilling screws with Ruspert coating corrosion-resistant up to 1000 hours salt spray test, with flexible EPDM waterproof washers.'
