@@ -88,10 +88,10 @@ const resetCamera = () => {
             {{ metric.label }}
           </span>
           <div class="mt-0.5 flex items-baseline justify-center gap-1 whitespace-nowrap">
-            <span class="text-base sm:text-lg lg:text-xl xl:text-2xl font-bold text-[#b91c1c] tracking-tight leading-tight">
+            <span class="text-base sm:text-lg lg:text-xl xl:text-2xl font-bold text-[#C90000] tracking-tight leading-tight">
               {{ formatMetricValue(metric.value) }}
             </span>
-            <span v-if="metric.unit" class="text-xs sm:text-sm font-bold text-[#b91c1c]">
+            <span v-if="metric.unit" class="text-xs sm:text-sm font-bold text-[#C90000]">
               {{ metric.unit }}
             </span>
           </div>
@@ -158,18 +158,18 @@ const resetCamera = () => {
       <!-- KANAN: Tabel spesifikasi & warna -->
       <div data-reveal="fade-left" data-reveal-delay="100" class="flex flex-col justify-center space-y-5 sm:space-y-6">
         <!-- Clean Typography Mode matching user reference -->
-        <div v-if="cleanTypography" class="space-y-4 sm:space-y-5">
+        <div v-if="cleanTypography" class="space-y-3.5 sm:space-y-4">
           <div
             v-for="(item, idx) in materialSpecs"
             :key="idx"
           >
-            <div v-if="item.label" class="text-sm sm:text-base font-normal text-slate-700 mb-0.5">
+            <div v-if="item.label" class="text-xs sm:text-sm font-normal text-slate-500 mb-0.5">
               {{ item.label }}
             </div>
-            <div class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight leading-snug">
+            <div class="text-lg sm:text-xl font-bold text-slate-900 tracking-tight leading-snug">
               {{ item.value }}
             </div>
-            <div v-if="item.sublabel" class="text-xs text-slate-500 font-normal mt-0.5">
+            <div v-if="item.sublabel" class="text-[11px] sm:text-xs text-slate-500 font-normal mt-0.5">
               {{ item.sublabel }}
             </div>
           </div>
@@ -191,19 +191,41 @@ const resetCamera = () => {
           </div>
         </div>
 
-        <div v-if="swatches && swatches.length" class="flex flex-wrap items-center gap-3">
-          <span class="text-xs font-bold text-slate-700 shrink-0">{{ t('product_page.color') }}</span>
-          <div class="inline-flex flex-wrap items-center gap-2">
-            <div
-              v-for="swatch in swatches"
-              :key="swatch.id"
-              class="inline-flex items-center gap-2 bg-slate-100/90 border border-slate-200/80 rounded-full pl-1.5 pr-3 py-1.5"
-            >
-              <div class="w-6 h-6 rounded-full overflow-hidden border border-slate-300 shadow-2xs">
-                <img :src="swatch.image" :alt="swatch.name" class="w-full h-full object-cover" />
+        <!-- Pilihan Warna: Rounded Pill Capsule matching standard site component -->
+        <div v-if="swatches && swatches.length" class="pt-1">
+          <div class="flex items-center gap-2.5 sm:gap-3 flex-wrap">
+            <span class="text-xs font-bold text-slate-700 shrink-0">
+              {{ locale === 'en' ? 'Color' : 'Warna' }}
+            </span>
+
+            <!-- Rounded Pill Capsule holding circular swatch -->
+            <div class="inline-flex items-center justify-center gap-2 bg-slate-100/90 border border-slate-200/80 rounded-full px-3 py-2 shadow-inner">
+              <div
+                v-for="swatch in swatches"
+                :key="swatch.id"
+                class="relative group flex items-center justify-center"
+              >
+                <button
+                  type="button"
+                  class="w-5 h-5 sm:w-6 sm:h-6 rounded-full overflow-hidden transition-all duration-200 cursor-pointer relative shrink-0 focus:outline-none flex items-center justify-center leading-none ring-2 ring-red-600 ring-offset-2 ring-offset-slate-100 scale-105 shadow-sm border border-transparent"
+                  :title="swatch.name"
+                  :aria-label="`${locale === 'en' ? 'Select color' : 'Pilih warna'} ${swatch.name}`"
+                >
+                  <img
+                    :src="swatch.image"
+                    :alt="swatch.name"
+                    class="w-full h-full object-cover block"
+                  />
+                </button>
               </div>
-              <span class="text-xs font-semibold text-slate-800">{{ swatch.name }}</span>
             </div>
+          </div>
+
+          <!-- Color Footnote -->
+          <div class="mt-2">
+            <span class="text-[11px] text-slate-400 italic font-medium block">
+              {{ locale === 'en' ? '*Colors available upon request' : '*Warna sesuai pemesanan' }}
+            </span>
           </div>
         </div>
       </div>

@@ -88,7 +88,7 @@ export function useGreenhouseProduct() {
     const isEn = locale.value === 'en'
     return [
       { id: 'spesifikasi', label: isEn ? 'Specifications' : 'Spesifikasi' },
-      { id: 'fitur', label: isEn ? 'Features & Advantages' : 'Fitur & Keunggulan' },
+      { id: 'fitur', label: isEn ? 'Advantages' : 'Keunggulan' },
       { id: 'aksesoris', label: isEn ? 'Accessories' : 'Aksesoris' },
       { id: 'instalasi', label: isEn ? 'Installation Guide' : 'Panduan Instalasi' }
     ]
@@ -97,10 +97,10 @@ export function useGreenhouseProduct() {
   const keyMetrics = computed<GreenhouseMetric[]>(() => {
     const isEn = locale.value === 'en'
     return [
-      { label: isEn ? 'Width' : 'Lebar', value: '30 mm' },
-      { label: isEn ? 'Height' : 'Tinggi', value: '11 mm' },
-      { label: isEn ? 'Length' : 'Panjang', value: isEn ? 'Custom' : 'Custom' },
-      { label: isEn ? 'Thickness' : 'Ketebalan', value: '0.35 - 0.50 mm' },
+      { label: isEn ? 'Size' : 'Ukuran', value: '(30 x 11) mm' },
+      { label: isEn ? 'Thickness' : 'Ketebalan', value: '(0.35 - 0.50) mm' },
+      { label: isEn ? 'Max Length' : 'Panjang Maksimum', value: 'Custom' },
+      { label: isEn ? 'Material' : 'Bahan', value: 'Zinium G300/G550' },
     ]
   })
 
@@ -108,26 +108,47 @@ export function useGreenhouseProduct() {
     const isEn = locale.value === 'en'
     return [
       {
-        label: 'Material',
-        value: 'Zinium® G300 / G550',
+        label: isEn ? 'Material' : 'Bahan',
+        value: 'Zinium G300/G550',
         sublabel: isEn ? 'Minimum yield strength 5500 kg/cm2' : 'Tegangan leleh minimum 5500 kg/cm2'
       },
       {
-        label: isEn ? 'Material SNI' : 'SNI Material',
-        value: '4096:2017'
+        label: isEn ? 'Size' : 'Ukuran',
+        value: '(30 x 11) mm',
+        sublabel: isEn ? 'Width 30 mm, Height 11 mm' : 'Lebar 30 mm, Tinggi 11 mm'
       },
       {
-        label: isEn ? 'Max Length' : 'Panjang Max',
+        label: isEn ? 'Thickness' : 'Ketebalan',
+        value: '(0.35 - 0.50) mm'
+      },
+      {
+        label: isEn ? 'Maximum Length' : 'Panjang Maksimum',
         value: 'Custom'
       },
       {
-        label: isEn ? 'Protective Coating' : 'Lapisan pelindung',
-        value: 'Zinc – Aluminium'
+        label: isEn ? 'Spring Wire Specification' : 'Spesifikasi Kawat Spring Clip',
+        value: isEn ? 'Length 2000 mm' : 'Panjang 2000 mm',
+        sublabel: isEn ? 'Zig-zag wire for UV plastic & shading net locking' : 'Kawat pegas zig-zag pengunci plastik UV & paranet'
+      },
+      {
+        label: isEn ? 'Protective Coating' : 'Lapisan Pelindung',
+        value: 'Aluminium – Zinc'
       }
     ]
   })
 
-  const colorSwatches = computed<GreenhouseColorSwatch[]>(() => [])
+  const colorSwatches = computed<GreenhouseColorSwatch[]>(() => {
+    const isEn = locale.value === 'en'
+    return [
+      {
+        id: 'netral',
+        name: isEn ? 'Neutral' : 'Netral',
+        image: '/assets/roofing-walling/atap/swatch-clean-netral-zinium.png',
+        code: '#CBD5E0',
+        description: isEn ? 'Standard Zinc-Aluminium finish' : 'Warna standar Zinc-Aluminium'
+      }
+    ]
+  })
 
   const introCards = computed<GreenhouseShowcaseItem[]>(() => {
     const isEn = locale.value === 'en'
@@ -170,43 +191,33 @@ export function useGreenhouseProduct() {
     return [
       {
         id: 'feat-1',
-        title: isEn ? 'Jointing' : 'Penyambungan',
+        title: isEn ? 'More Practical Installation' : 'Pemasangan Lebih Praktis',
         description: isEn
-          ? 'Facilitates seamless UV plastic jointing without wind gaps, keeping the greenhouse microclimate optimal.'
-          : 'Memudahkan dalam penyambungan plastik UV',
+          ? 'Facilitates easy installation of UV plastic or shading net.'
+          : 'Memudahkan pemasangan plastik UV atau paranet.',
         iconName: 'link 1.png'
       },
       {
         id: 'feat-2',
-        title: isEn ? 'Easy to Install' : 'Mudah dipasang',
+        title: isEn ? 'Weather Resistant' : 'Tahan Berbagai Cuaca',
         description: isEn
-          ? 'Facilitates assembly and installation on curved roof purlins as well as greenhouse side walls.'
-          : 'Memudahkan dalam penyambungan plastik UV',
-        iconName: 'setting 1.png'
+          ? 'Engineered for Indonesia’s tropical climate.'
+          : 'Dirancang untuk iklim tropis Indonesia.',
+        iconName: 'rain (1) 1.png'
       },
       {
         id: 'feat-3',
-        title: isEn ? 'Plastic Undamaged' : 'Plastik Tidak rusak',
+        title: isEn ? 'Tighter Clamping Grip' : 'Jepitan Lebih Rapat',
         description: isEn
-          ? 'UV plastic is not punctured or damaged when using the Spring Clip UV Plastic Fastener.'
-          : 'Plastik UV tidak berlubang/rusak apabila menggunakan Spring clip-Penjepit Plastik UV',
-        iconName: 'textile 1.png'
+          ? 'Keeps UV plastic securely locked to the frame.'
+          : 'Menjaga plastik tetap terkunci pada rangka.',
+        iconName: 'collapse 1.png'
       },
       {
         id: 'feat-4',
-        title: isEn ? 'More Practical & Durable' : 'Lebih praktis dan tahan lama',
-        description: isEn
-          ? 'Spring wire and rail system can be disassembled and reassembled during periodic maintenance.'
-          : 'Lebih praktis dan tahan lama',
-        iconName: 'practice 1.png'
-      },
-      {
-        id: 'feat-5',
-        title: isEn ? 'Rust Resistant & Long-Lasting' : 'Anti karat dan tahan lama',
-        description: isEn
-          ? 'Made from quality coated steel that is durable against wet tropical weather.'
-          : 'Memakai bahan yang berkualitas',
-        iconName: 'benefit 1 [Vectorized].png'
+        title: isEn ? 'Rust-Resistant with Aluminium-Zinc Coating' : 'Tahan Karat Dengan Lapisan Aluminium-Zinc',
+        description: '',
+        iconName: 'shield (6) 1.png'
       }
     ]
   })

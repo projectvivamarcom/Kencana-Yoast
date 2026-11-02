@@ -166,7 +166,7 @@ export const useLouvreProduct = () => {
     },
     {
       id: 'swatch-3',
-      name: isEn.value ? 'Neutral' : 'Netral',
+      name: 'Netral',
       bgPattern: '/images/products/louvre/Group-48096290-2.png',
       maskImage: '/images/products/louvre/Mask-group-1-5-300x216.png',
       description: isEn.value ? 'Natural Zinium aluminium-zinc metallic silver finish' : 'Finishing perak metalik alami Zinium aluminium-zinc'

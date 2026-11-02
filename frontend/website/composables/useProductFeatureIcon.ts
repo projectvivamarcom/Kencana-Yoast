@@ -30,6 +30,18 @@ const EXACT_TITLE_MAP: Record<string, string> = {
   'motif sirip pengaku connector': 'right 1.png',
   'profil pengunci': 'Union-2.png',
 
+  // Spring Clip Features
+  'pemasangan lebih praktis': 'link 1.png',
+  'more practical installation': 'link 1.png',
+  'tahan berbagai cuaca': 'rain (1) 1.png',
+  'weather resistant': 'rain (1) 1.png',
+  'jepitan lebih rapat': 'collapse 1.png',
+  'tighter clamping grip': 'collapse 1.png',
+  'tighter clamp': 'collapse 1.png',
+  'tahan karat dengan lapisan aluminium-zinc': 'shield (6) 1.png',
+  'tahan karat dengan lapisan aluminium zinc': 'shield (6) 1.png',
+  'rust-resistant with aluminium-zinc coating': 'shield (6) 1.png',
+
   // Guide 2
   'pemasangan cepat & praktis': 'practice 1.png',
   'pemasangan cepat dan praktis': 'practice 1.png',

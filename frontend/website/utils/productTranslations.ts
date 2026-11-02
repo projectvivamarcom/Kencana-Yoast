@@ -10,6 +10,10 @@ export interface ProductTextMap {
 
 // 1. Feature Titles & Short Headlines
 export const FEATURE_TITLES_EN: ProductTextMap = {
+  'pemasangan lebih praktis': 'More Practical Installation',
+  'tahan berbagai cuaca': 'Weather Resistant',
+  'jepitan lebih rapat': 'Tighter Clamping Grip',
+  'tahan karat dengan lapisan aluminium-zinc': 'Rust-Resistant with Aluminium-Zinc Coating',
   'pemasangan cepat & praktis': 'Fast & Practical Installation',
   'pemasangan cepat dan praktis': 'Fast & Practical Installation',
   'lebih ringan & hemat struktur': 'Lighter & Structural Savings',
@@ -392,6 +396,12 @@ export const FEATURE_TITLES_EN: ProductTextMap = {
 
 // 2. Feature Descriptions
 export const FEATURE_DESCS_EN: ProductTextMap = {
+  'memudahkan pemasangan plastik uv atau paranet.': 'Facilitates easy installation of UV plastic or shading net.',
+  'memudahkan pemasangan plastik uv atau paranet': 'Facilitates easy installation of UV plastic or shading net.',
+  'dirancang untuk iklim tropis indonesia.': 'Engineered for Indonesia’s tropical climate.',
+  'dirancang untuk iklim tropis indonesia': 'Engineered for Indonesia’s tropical climate.',
+  'menjaga plastik tetap terkunci pada rangka.': 'Keeps UV plastic securely locked to the frame.',
+  'menjaga plastik tetap terkunci pada rangka': 'Keeps UV plastic securely locked to the frame.',
   'genteng beton: ± 60 – 75 kg/m²\ngenteng rocky kencana: ± 10–15 kg/m²': 'Concrete Tile: ± 60 – 75 kg/m²\nKENCANA Rocky Tile: ± 10–15 kg/m²',
   'genteng beton: ± 60 – 75 kg/m²\ngenteng klasik kencana: ± 10–15 kg/m²': 'Concrete Tile: ± 60 – 75 kg/m²\nKENCANA Classic Tile: ± 10–15 kg/m²',
   'genteng beton: ± 60 – 75 kg/m²\ngenteng cakra kencana: ± 10–15 kg/m²': 'Concrete Tile: ± 60 – 75 kg/m²\nKENCANA Cakra Tile: ± 10–15 kg/m²',
@@ -1045,6 +1055,8 @@ export const SPEC_LABELS_EN: ProductTextMap = {
   'single layer tebal': 'Single Layer Thickness',
   'double layer tebal': 'Double Layer Thickness',
   'panjang maksimum': 'Maximum Length',
+  'spesifikasi kawat spring clip': 'Spring Wire Specification',
+  'kawat spring clip': 'Spring Clip Wire',
   'sistem': 'System',
   'seal cap': 'Seal Cap',
   'lebar profil': 'Profile Width',
@@ -1231,6 +1243,14 @@ export const SPEC_VALUES_EN: ProductTextMap = {
 
 // 4. Color Swatches
 export const COLOR_NAMES_EN: ProductTextMap = {
+  'titanium': 'Titanium',
+  'off white': 'Off White',
+  'coral blue': 'Coral Blue',
+  'mintsea green': 'Mintsea Green',
+  'cape charcoal': 'Cape Charcoal',
+  'heritage red': 'Heritage Red',
+  'tobac brown': 'Tobac Brown',
+  'night sky': 'Night Sky',
   'biru bromo': 'Bromo Blue',
   'biru laut': 'Sea Blue',
   'hijau borneo': 'Borneo Green',
