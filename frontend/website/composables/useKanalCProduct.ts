@@ -29,7 +29,7 @@ export const useKanalCProduct = () => {
 
   const navSections: NavSectionItem[] = [
     { id: 'Spesifikasi', label: 'Spesifikasi' },
-    { id: 'Fitur&Keunggulan', label: 'Fitur & Keunggulan' },
+    { id: 'Fitur&Keunggulan', label: 'Keunggulan' },
     { id: 'Aksesoris&Penunjang', label: 'Aksesori & Penunjang' }
   ]
 
@@ -58,31 +58,31 @@ export const useKanalCProduct = () => {
     }
   ]
 
-  // Top 4-Column Dimension Metrics Bar matching live website Screenshot 5 exactly
+  // Top 4-Column Dimension Metrics Bar matching Image 1
   const dimensionMetrics = [
-    { label: 'Panjang', value: '6 m' },
-    { label: 'Ketebalan', value: '0.45 - 1.00 mm' },
-    { label: 'Material', value: 'G 550' },
-    { label: 'Standar Mutu', value: 'SNI BjLAS 4096:2007/2019 & SNI 8399:2017' },
+    { label: 'Panjang', value: '6 Meter' },
+    { label: 'Ketebalan', value: '(0.45 – 1.00) mm' },
+    { label: 'SNI Bahan', value: '4096:2019' },
+    { label: 'SNI Profil', value: 'SNI 8399:2017' },
   ]
 
-  // Key core specs matching right column in Screenshot 5
+  // Key core specs matching Image 1
   const coreSpecs = [
-    { label: 'Panjang', value: '6 m' },
-    { label: 'Ketebalan', value: '0.45 - 1.00 mm' },
-    { label: 'Material', value: 'G 550' },
-    { label: 'Standar Mutu', value: 'SNI BjLAS 4096:2007/2019 & SNI 8399:2017' },
+    { label: 'Panjang', value: '6 Meter' },
+    { label: 'Ketebalan', value: '(0.45 – 1.00) mm' },
+    { label: 'SNI Bahan', value: '4096:2019' },
+    { label: 'SNI Profil', value: 'SNI 8399:2017' },
   ]
 
   // Key metrics for components requiring RoofingMetric[] - dimension bar
   const keyMetrics: RoofingMetric[] = [
-    { label: 'Panjang', value: '6 m' },
-    { label: 'Ketebalan', value: '0.45 - 1.00 mm' },
-    { label: 'Material', value: 'G 550' },
-    { label: 'Standar Mutu', value: 'SNI BjLAS 4096:2007/2019 & SNI 8399:2017' },
+    { label: 'Panjang', value: '6 Meter' },
+    { label: 'Ketebalan', value: '(0.45 – 1.00) mm' },
+    { label: 'SNI Bahan', value: '4096:2019' },
+    { label: 'SNI Profil', value: 'SNI 8399:2017' },
   ]
 
-  // Parameter specifications (right side beside 3D viewer)
+  // Parameter specifications (right side beside 3D viewer) matching Image 1
   const specDetails: RoofingSpecDetail[] = [
     {
       label: 'Material',
@@ -90,93 +90,83 @@ export const useKanalCProduct = () => {
       sublabel: 'Tegangan leleh minimum 5500 kg/cm2'
     },
     {
-      label: 'SNI Material',
-      value: '4096:2019'
+      label: 'SNI Bahan',
+      value: '4096:2019',
+      sublabel: 'Bahan yang sudah teruji kualitasnya'
     },
     {
-      label: 'Panjang Max',
+      label: 'SNI Profil',
+      value: 'SNI 8399:2017',
+      sublabel: 'Menjamin bahan material yang digunakan minimum AZ/AS100 dan ketebalan produk terjamin'
+    },
+    {
+      label: 'Panjang',
       value: '6 Meter'
     },
     {
-      label: 'Lapisan pelindung',
+      label: 'Ketebalan',
+      value: '(0.45 – 1.00) mm'
+    },
+    {
+      label: 'Tipe Profil',
+      value: 'Kanal C75 | Kanal C75 Klasik | Kanal C80'
+    },
+    {
+      label: 'Lapisan Pelindung',
       value: 'Zinc – Aluminium'
     }
   ]
 
-  // The 8 EXACT Features from original infographic Group-48096761-scaled.png
+  // The 4 Keunggulan from Image 2
   const features: RoofingFeatureItem[] = [
     {
       id: 'feat-1',
-      title: 'Ketebalan dan AZ Pasti terjamin',
-      description: 'Sesuai UU SNI NO. 8399 2017',
-      iconName: 'thickness 1 [Vectorized].png'
+      title: 'Material Baja Lapis Zinc–Aluminium',
+      description: '',
+      iconName: 'layer 1.png'
     },
     {
       id: 'feat-2',
-      title: 'Material G.550 (Tensile Strength)',
-      description: 'Sudah memiliki SNI BjLAS 4096:2007/2019',
-      iconName: 'courage 1 [Vectorized].png'
+      title: 'Tahan Karat & Rayap',
+      description: '',
+      iconName: 'shield (6) 1.png'
     },
     {
       id: 'feat-3',
-      title: 'Profil memiliki rusuk pengaku',
-      description: 'Sehingga kekuatan produk lebih kuat dan kokoh',
-      iconName: 'silhouette 1 [Vectorized].png'
+      title: 'Lebih Hemat daripada Kayu',
+      description: 'Hemat biaya jangka panjang karena minim perawatan.',
+      iconName: 'money-2 1 [Vectorized].png'
     },
     {
       id: 'feat-4',
-      title: 'Produk sudah mendapatkan rekomendasi HAKI',
-      description: 'Desain profil inovatif yang resmi bersertifikat HAKI',
-      iconName: 'certificate 1.png'
-    },
-    {
-      id: 'feat-5',
-      title: 'Memiliki software MaxiCAD',
-      description: 'Untuk perhitungan struktur rangka dan beban',
+      title: 'Free Jasa Konsultasi & Estimasi Perhitungan Struktur Rangka Atap',
+      description: '',
       iconName: 'software 1.png'
-    },
-    {
-      id: 'feat-6',
-      title: 'Memiliki uji kekuatan tarik (Lab)',
-      description: 'Teruji laboratorium independen untuk memastikan kekuatan tarik maksimal',
-      iconName: 'test-tubes 1 [Vectorized].png'
-    },
-    {
-      id: 'feat-7',
-      title: 'Spangle/bunga baja nampak jelas',
-      description: 'Kristalisasi spangle baja nampak jelas menandakan mutu lapisan optimal',
-      iconName: 'pattern-2 1 [Vectorized].png'
-    },
-    {
-      id: 'feat-8',
-      title: 'Tahan Karat',
-      description: 'Material galvalum bahan yang dikenal memiliki daya tahan terhadap karat dan korosi',
-      iconName: 'benefit 1 [Vectorized].png'
     }
   ]
 
-  // Types list matching original dimensional specifications
+  // Types list matching Image 1 dimensional specifications
   const typesList: RoofingTypeItem[] = [
     {
-      name: 'Kanal C75 Standar (0.45 – 1.00 mm)',
-      code: 'TRUSS-C75-STD',
+      name: 'Kanal C75 (0.45 – 1.00 mm)',
+      code: 'TRUSS-C75',
       lebarEfektif: '75 mm (Lebar Badan / Web)',
-      tinggiGelombang: '30 / 35 mm (Sayap Flens) & Bibir 6–8 mm',
-      aplikasi: 'Panjang 6.00 Meter — Pilihan ideal untuk rangka kuda-kuda utama rumah tinggal, ruko, perumahan, dan gedung berbentang standar.'
+      tinggiGelombang: '24 / 26 mm (Sayap Flens)',
+      aplikasi: 'Panjang 6 Meter — Pilihan ideal untuk rangka kuda-kuda utama rumah tinggal, ruko, perumahan, dan gedung berbentang standar.'
     },
     {
-      name: 'Kanal C75 Klasik Sayap Lebar (0.45 – 1.00 mm)',
+      name: 'Kanal C75 Klasik (0.45 – 1.00 mm)',
       code: 'TRUSS-C75-KLS',
       lebarEfektif: '75 mm (Lebar Badan / Web)',
-      tinggiGelombang: '35 mm (Sayap Flens Ekstra) & Bibir 8 mm',
-      aplikasi: 'Panjang 6.00 Meter — Flens sayap ekstra lebar memberikan ruang pemasangan sekrup SDS yang lebih leluasa dan cengkeraman mantap.'
+      tinggiGelombang: '33 / 35 mm (Sayap Flens)',
+      aplikasi: 'Panjang 6 Meter — Flens sayap ekstra lebar memberikan ruang pemasangan sekrup SDS yang lebih leluasa dan cengkeraman mantap.'
     },
     {
-      name: 'Kanal C80 Heavy Duty (0.70 – 1.00 mm)',
-      code: 'TRUSS-C80-HD',
+      name: 'Kanal C80 (0.45 – 1.00 mm)',
+      code: 'TRUSS-C80',
       lebarEfektif: '80 mm (Lebar Badan / Web)',
-      tinggiGelombang: '30 / 35 mm (Sayap Flens) & Bibir 9 mm',
-      aplikasi: 'Panjang 6.00 Meter — Profil ekstra kokoh untuk struktur rangka kuda-kuda bentang lebar, gedung olahraga, dan tumpuan genteng berat (keramik/beton).'
+      tinggiGelombang: '28 / 30 mm (Sayap Flens)',
+      aplikasi: 'Panjang 6 Meter — Profil ekstra kokoh untuk struktur rangka kuda-kuda bentang lebar, gedung olahraga, dan tumpuan genteng berat (keramik/beton).'
     }
   ]
 

@@ -133,6 +133,7 @@ useHead({
         <!-- Fitur & Keunggulan: 8 feature cards with Lucide icons -->
         <RoofingFeatures
           :features="features"
+          title="Keunggulan"
         />
       </div>
 

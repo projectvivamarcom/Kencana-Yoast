@@ -261,35 +261,3 @@ export const useFuringProduct = () => {
       ]
     }
   ]
-
-  // 5 Installation Steps
-  const installationSteps: string[] = [
-    'Tentukan ketinggian elevasi plafon pada sekeliling dinding ruangan dengan laser level, serta tandai titik gantung suspensi pada dak beton dengan jarak 80-100 cm.',
-    'Pasang angkur ramset / dynabolt pada dak beton, lalu gantungkan batang drat T-Rod M4 vertikal ke bawah sesuai tinggi rencana plafon.',
-    'Pasang Hanger Plafon KENCANA pada ujung batang T-Rod dan kunci posisinya menggunakan mur M4 ganda untuk memastikan gantungan stabil dan kaku.',
-    'Kaitkan batang Furing KENCANA ke dalam jepitan Hanger Plafon dengan jarak interval antar furing standar 60 cm (atau 40 cm untuk beban gipsum dobel).',
-    'Pasang lembaran papan gypsum atau panel plafon melintang terhadap arah furing menggunakan drywall screw dengan jarak antar sekrup 20-30 cm.'
-  ]
-
-  return {
-    isTechnicalDrawingOpen,
-    activeNavSection,
-    selectedColor,
-    navSections,
-    colorSwatches,
-    productData,
-    showcaseItems,
-    keyMetrics,
-    compactSpecs,
-    coreSpecs,
-    specDetails,
-    features,
-    typesList,
-    accessories,
-    installationSteps,
-    openTechnicalDrawing,
-    closeTechnicalDrawing,
-    selectColor
-  }
-}
-

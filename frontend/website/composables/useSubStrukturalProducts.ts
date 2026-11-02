@@ -323,8 +323,8 @@ export const useSubStrukturalProducts = (categoryId?: string) => {
             alt: isEn ? 'Kencana Ceiling Hollow' : 'Hollow Kencana',
             badge: 'Standar SNI',
             specs: isEn
-              ? ['Length: 4 m', 'Thickness: 0.25 - 0.60 mm', 'Sizes: 13x33 to 40x40 mm']
-              : ['Panjang: 4 m', 'Ketebalan: 0.25 - 0.60 mm', 'Ukuran: 13x33 s/d 40x40 mm'],
+              ? ['Length: 4 m', 'Thickness: 0.25 - 0.60 mm', 'Material: Zinium G550', 'Sizes: 13x33 to 40x40 mm']
+              : ['Panjang: 4 m', 'Ketebalan: 0.25 - 0.60 mm', 'Bahan: Zinium G550', 'Ukuran: 13x33 s/d 40x40 mm'],
             href: '/detail-produk-struktural-rangka-plafon-hollow'
           },
           {
@@ -339,8 +339,8 @@ export const useSubStrukturalProducts = (categoryId?: string) => {
             alt: isEn ? 'Kencana Furring System' : 'Furing System Kencana',
             badge: 'Modular System',
             specs: isEn
-              ? ['Profile Height: 33 | 35 mm', 'Flange Height: 15 mm', 'Thickness: 0.35 - 0.60 mm', 'Length: Custom']
-              : ['Tinggi Profil: 33 | 35 mm', 'Tinggi Sayap: 15 mm', 'Ketebalan: 0.35 - 0.60 mm', 'Panjang: Custom'],
+              ? ['Sizes: (33x15) mm, (35x15) mm', 'Thickness: 0.35 - 0.55 mm', 'Material: Zinium G550', 'Length: Custom / 4 m']
+              : ['Ukuran: (33x15) mm, (35x15) mm', 'Ketebalan: 0.35 - 0.55 mm', 'Bahan: Zinium G550', 'Panjang: Custom / 4 m'],
             href: '/detail-produk-struktural-rangka-plafon-furing'
           },
           {
@@ -355,8 +355,8 @@ export const useSubStrukturalProducts = (categoryId?: string) => {
             alt: isEn ? 'Kencana Wall Angle' : 'Wall Angle Kencana',
             badge: 'Perimeter Siku',
             specs: isEn
-              ? ['Width: 20 mm', 'Height: 20 mm', 'Length: 3 m', 'Thickness: 0.30 - 0.55 mm']
-              : ['Lebar: 20 mm', 'Tinggi: 20 mm', 'Panjang: 3 m', 'Ketebalan: 0.30 - 0.55 mm'],
+              ? ['Size: (20 x 20) mm', 'Thickness: 0.35 - 0.50 mm', 'Material: Zinium G550', 'Length: 3 m']
+              : ['Ukuran: (20 x 20) mm', 'Ketebalan: 0.35 - 0.50 mm', 'Bahan: Zinium G550', 'Panjang: 3 m'],
             href: '/detail-produk-struktural-rangka-plafon-wall-angle'
           },
           {
@@ -371,8 +371,8 @@ export const useSubStrukturalProducts = (categoryId?: string) => {
             alt: isEn ? 'Kencana Shadow Line' : 'Shadow Line Kencana',
             badge: 'Arsitektural',
             specs: isEn
-              ? ['Width: 25 mm + 10 mm', 'Gap Depth: 10 mm', 'Length: 3 m', 'Thickness: 0.35 - 0.50 mm']
-              : ['Lebar: 25 mm + 10 mm', 'Tinggi Lekukan: 10 mm', 'Panjang: 3 m', 'Ketebalan: 0.35 - 0.50 mm'],
+              ? ['Size: (10 x 10) mm', 'Thickness: 0.35 - 0.50 mm', 'Material: Zinium G550', 'Length: 3 m']
+              : ['Ukuran: (10 x 10) mm', 'Ketebalan: 0.35 - 0.50 mm', 'Bahan: Zinium G550', 'Panjang: 3 m'],
             href: '/detail-produk-struktural-rangka-atap-shadow-line'
           }
         ],

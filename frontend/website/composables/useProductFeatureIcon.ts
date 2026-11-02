@@ -42,6 +42,22 @@ const EXACT_TITLE_MAP: Record<string, string> = {
   'tahan karat dengan lapisan aluminium zinc': 'shield (6) 1.png',
   'rust-resistant with aluminium-zinc coating': 'shield (6) 1.png',
 
+  // Kanal C & Reng Asimetris Features
+  'material baja lapis zinc–aluminium': 'layer 1.png',
+  'material baja lapis zinc-aluminium': 'layer 1.png',
+  'material baja lapis zinc aluminium': 'layer 1.png',
+  'zinc–aluminium coated steel material': 'layer 1.png',
+  'zinc-aluminium coated steel material': 'layer 1.png',
+  'tahan karat & rayap': 'shield (6) 1.png',
+  'tahan karat dan rayap': 'shield (6) 1.png',
+  'rust & termite resistant': 'shield (6) 1.png',
+  'rust and termite resistant': 'shield (6) 1.png',
+  'lebih hemat daripada kayu': 'money-2 1 [Vectorized].png',
+  'more cost-effective than wood': 'money-2 1 [Vectorized].png',
+  'free jasa konsultasi & estimasi perhitungan struktur rangka atap': 'software 1.png',
+  'free jasa konsultasi & estimasi perhitungan rangka atap': 'software 1.png',
+  'free roof truss structural consultation & calculation estimation': 'software 1.png',
+
   // Guide 2
   'pemasangan cepat & praktis': 'practice 1.png',
   'pemasangan cepat dan praktis': 'practice 1.png',

@@ -266,35 +266,3 @@ export const useHollowPlafonProduct = () => {
       ]
     }
   ]
-
-  // 5-step installation
-  const installationSteps: string[] = [
-    'Tentukan garis elevasi ketinggian plafon pada dinding ruangan menggunakan waterpass selang atau laser level, lalu buat garis sipatan kapur keliling.',
-    'Pasang profil Wall Angle Kencana mengikuti garis sipatan perimeter dinding menggunakan paku beton atau sekrup fischer setiap jarak 40-50 cm.',
-    'Gantung batang utama Hollow 40x40 Kencana ke dak lantai beton menggunakan kawat gantungan atau rod drat dengan jarak interval 100-120 cm.',
-    'Pasang batang pembagi Hollow 20x40 Kencana melintang di bawah batang utama dengan pola modul 60x60 cm atau 60x120 cm, lalu kencangkan titik temu dengan sekrup wafer head.',
-    'Pasang lembaran penutup papan gypsum atau kalsiboard menggunakan sekrup drywall Kencana secara staggered (selang-seling), lalu tutup nat sambungan dengan paper tape dan compound.'
-  ]
-
-  return {
-    isTechnicalDrawingOpen,
-    activeNavSection,
-    selectedColor,
-    navSections,
-    colorSwatches,
-    productData,
-    showcaseItems,
-    keyMetrics,
-    compactSpecs,
-    coreSpecs,
-    specDetails,
-    features,
-    typesList,
-    accessories,
-    installationSteps,
-    openTechnicalDrawing,
-    closeTechnicalDrawing,
-    selectColor
-  }
-}
-

@@ -199,9 +199,10 @@ class ProductSeeder extends Seeder
                     'page_url' => '/detail-produk-struktural-rangka-atap-shadow-line',
                     'sni_standard' => 'SNI BjLAS 4096',
                     'specs' => [
-                        ['label' => 'Panjang', 'value' => '3 meter'],
-                        ['label' => 'Dimensi Profil', 'value' => '10 x 10 mm / 15 x 15 mm'],
-                        ['label' => 'Bahan', 'value' => 'Zinium Galvalume AZ 70 / AZ 100']
+                        ['label' => 'Ukuran', 'value' => '10 x 10 mm'],
+                        ['label' => 'Ketebalan', 'value' => '0.35 - 0.50 mm'],
+                        ['label' => 'Bahan', 'value' => 'Zinium G550'],
+                        ['label' => 'Panjang', 'value' => '3.00 meter']
                     ],
                     'advantages' => [
                         'Memberikan aksen shadow line minimalis modern interior',
@@ -349,9 +350,10 @@ class ProductSeeder extends Seeder
                     'page_url' => '/detail-produk-struktural-rangka-plafon-hollow',
                     'sni_standard' => 'SNI 8399:2017 & SNI 4096',
                     'specs' => [
-                        ['label' => 'Dimensi Profil', 'value' => '20x40 mm & 40x40 mm'],
+                        ['label' => 'Dimensi Profil', 'value' => '(13x33) s/d (40x40) mm'],
                         ['label' => 'Panjang Standar', 'value' => '4.00 meter'],
-                        ['label' => 'Ketebalan', 'value' => '0.25 mm s/d 0.40 mm TCT'],
+                        ['label' => 'Ketebalan', 'value' => '0.25 - 0.60 mm'],
+                        ['label' => 'Bahan', 'value' => 'Zinium G550'],
                         ['label' => 'Embossing', 'value' => 'Full Emboss Logo Kencana Original']
                     ],
                     'advantages' => [
@@ -376,9 +378,10 @@ class ProductSeeder extends Seeder
                     'page_url' => '/detail-produk-struktural-rangka-plafon-furing',
                     'sni_standard' => 'SNI 8399:2017',
                     'specs' => [
-                        ['label' => 'Panjang', 'value' => '4 meter'],
-                        ['label' => 'Tipe Profil', 'value' => 'Main Channel & Top Cross Furring Channel'],
-                        ['label' => 'Material', 'value' => 'Zinium Galvalume AZ 100']
+                        ['label' => 'Ukuran Furing', 'value' => '(33x15) mm & (35x15) mm'],
+                        ['label' => 'Ketebalan Furing', 'value' => '0.35 - 0.55 mm'],
+                        ['label' => 'Bahan', 'value' => 'Zinium G550'],
+                        ['label' => 'Komponen Sistem', 'value' => 'Furing, Hanger (31x35 mm), Braket L (30x30x46 mm), Tie Rod M4 + Mur, Shadow Line (10x10 mm), Wall Angle (20x20 mm)']
                     ],
                     'advantages' => [
                         'Hemat waktu pengerjaan hingga 40% dibanding hollow konvensional',
@@ -400,9 +403,10 @@ class ProductSeeder extends Seeder
                     'page_url' => '/detail-produk-struktural-rangka-plafon-wall-angle',
                     'sni_standard' => 'SNI 8399:2017',
                     'specs' => [
-                        ['label' => 'Panjang', 'value' => '3 meter'],
-                        ['label' => 'Ukuran Sudut', 'value' => '20 x 20 mm & 25 x 25 mm'],
-                        ['label' => 'Ketebalan', 'value' => '0.25 - 0.40 mm']
+                        ['label' => 'Ukuran Sudut', 'value' => '20 x 20 mm'],
+                        ['label' => 'Ketebalan', 'value' => '0.35 - 0.50 mm'],
+                        ['label' => 'Bahan', 'value' => 'Zinium G550'],
+                        ['label' => 'Panjang', 'value' => '3.00 meter']
                     ],
                     'advantages' => [
                         'Siku 90 derajat presisi memudahkan pemasangan di sudut dinding',

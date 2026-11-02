@@ -99,34 +99,46 @@ export const useShadowLineProduct = () => {
     }
   ])
 
-  // Bottom 4-Column Key Metrics Bar matching Image 2
+  // Bottom 4-Column Key Metrics Bar matching specification image
   const keyMetrics = computed<RoofingMetric[]>(() => [
-    { label: isEn.value ? 'Width' : 'Lebar', value: '25 mm + 10 mm' },
-    { label: isEn.value ? 'Recess Height' : 'Tinggi Lekukan', value: '10 mm' },
-    { label: isEn.value ? 'Length' : 'Panjang', value: isEn.value ? '3 m' : '3 m' },
+    { label: isEn.value ? 'Size' : 'Ukuran', value: '10 x 10 mm' },
     { label: isEn.value ? 'Thickness' : 'Ketebalan', value: '0.35 - 0.50 mm' },
+    { label: isEn.value ? 'Material' : 'Bahan', value: 'Zinium G550' },
+    { label: isEn.value ? 'Length' : 'Panjang', value: isEn.value ? '3 m' : '3 m' },
   ])
 
-  // Compact 4-Row Specifications matching Image 2 Parameter box
+  // Compact 4-Row Specifications
   const compactSpecs = computed(() => [
-    { label: isEn.value ? 'Width' : 'Lebar', value: isEn.value ? '25 mm + 10 mm (Upward Recess)' : '25 mm + 10 mm (Lekukan ke atas)' },
-    { label: isEn.value ? 'Recess Height' : 'Tinggi Lekukan', value: '10 mm' },
-    { label: isEn.value ? 'Length' : 'Panjang', value: isEn.value ? '3 m' : '3 m' },
+    { label: isEn.value ? 'Reveal Size' : 'Ukuran Celah', value: '(10 x 10) mm' },
     { label: isEn.value ? 'Thickness' : 'Ketebalan', value: '0.35 - 0.50 mm' },
+    { label: isEn.value ? 'Material' : 'Bahan', value: 'Zinium® G550' },
+    { label: isEn.value ? 'Length' : 'Panjang', value: isEn.value ? '3 m' : '3 m' },
   ])
 
   const coreSpecs = computed(() => [
-    { label: isEn.value ? 'Width' : 'Lebar', value: isEn.value ? '25 mm + 10 mm (Upward Recess)' : '25 mm + 10 mm (Lekukan ke atas)' },
-    { label: isEn.value ? 'Recess Height' : 'Tinggi Lekukan', value: '10 mm' },
-    { label: isEn.value ? 'Length' : 'Panjang', value: isEn.value ? '3 m' : '3 m' },
+    { label: isEn.value ? 'Reveal Size' : 'Ukuran Celah', value: '(10 x 10) mm' },
     { label: isEn.value ? 'Thickness' : 'Ketebalan', value: '0.35 - 0.50 mm' },
+    { label: isEn.value ? 'Material' : 'Bahan', value: 'Zinium® G550' },
+    { label: isEn.value ? 'Length' : 'Panjang', value: isEn.value ? '3 m' : '3 m' },
   ])
 
   // Parameter specifications (right side beside 3D viewer)
   const specDetails = computed<RoofingSpecDetail[]>(() => [
     {
-      label: 'Material',
+      label: isEn.value ? 'Reveal Gap Size' : 'Ukuran Celah (Shadow Gap)',
+      value: '(10 x 10) mm'
+    },
+    {
+      label: isEn.value ? 'Thickness' : 'Ketebalan',
+      value: '0.35 - 0.50 mm'
+    },
+    {
+      label: isEn.value ? 'Material' : 'Bahan',
       value: 'Zinium® G550'
+    },
+    {
+      label: isEn.value ? 'Standard Length' : 'Panjang Standar',
+      value: isEn.value ? '3.00 Meters' : '3.00 Meter'
     },
     {
       label: 'SNI Material',
@@ -224,13 +236,14 @@ export const useShadowLineProduct = () => {
         ? 'Stiffening hollow runner and spacing channel connected flush to the Shadow Line lip.'
         : 'Batang hollow pengaku dan pembagi jarak rangka plafon yang disambung secara presisi ke bibir Shadow Line.',
       specs: [
-        { label: isEn.value ? 'Dimensions' : 'Dimensi', value: '20 × 40 mm' },
+        { label: isEn.value ? 'Dimensions' : 'Dimensi', value: '(20 × 40) mm' },
+        { label: isEn.value ? 'Thickness' : 'Ketebalan', value: '0.25 – 0.60 mm' },
         { label: isEn.value ? 'Length' : 'Panjang', value: isEn.value ? '4.00 Meters' : '4.00 Meter' },
         { label: 'Material', value: 'Zinium G550' }
       ]
     },
     {
-      name: isEn.value ? 'Wall Angle KENCANA 20×20' : 'Wall Angle KENCANA 20×20',
+      name: isEn.value ? 'Wall Angle KENCANA (20×20) mm' : 'Wall Angle KENCANA (20×20) mm',
       subtitle: isEn.value ? 'Alternative Perimeter Angle Without Gap' : 'Siku Perimeter Alternatif Tanpa Celah',
       image: '/assets/struktural/card-clean-wall-angle.png',
       badge: isEn.value ? 'Perimeter Angle' : 'Perimeter Siku',
@@ -238,7 +251,8 @@ export const useShadowLineProduct = () => {
         ? 'Wall perimeter support angle for rooms or areas not utilizing shadow reveal gaps.'
         : 'Siku penumpu perimeter dinding untuk bagian ruangan atau area plafon yang tidak menggunakan celah tali air.',
       specs: [
-        { label: isEn.value ? 'Dimensions' : 'Dimensi', value: '20 × 20 mm' },
+        { label: isEn.value ? 'Dimensions' : 'Ukuran', value: '(20 × 20) mm' },
+        { label: isEn.value ? 'Thickness' : 'Ketebalan', value: '0.35 – 0.50 mm' },
         { label: isEn.value ? 'Length' : 'Panjang', value: isEn.value ? '3.00 Meters' : '3.00 Meter' },
         { label: 'Material', value: 'Zinium G550' }
       ]

@@ -132,6 +132,7 @@ useHead({
         <!-- Fitur & Keunggulan: Clean HTML Typography with Modern Lucide Icons -->
         <RoofingFeatures
           :features="features"
+          title="Keunggulan"
         />
       </div>
 

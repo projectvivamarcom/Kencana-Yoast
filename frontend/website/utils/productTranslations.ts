@@ -10,6 +10,15 @@ export interface ProductTextMap {
 
 // 1. Feature Titles & Short Headlines
 export const FEATURE_TITLES_EN: ProductTextMap = {
+  // Kanal C & Reng Asimetris
+  'material baja lapis zinc–aluminium': 'Zinc–Aluminium Coated Steel Material',
+  'material baja lapis zinc-aluminium': 'Zinc-Aluminium Coated Steel Material',
+  'tahan karat & rayap': 'Rust & Termite Resistant',
+  'tahan karat dan rayap': 'Rust & Termite Resistant',
+  'lebih hemat daripada kayu': 'More Cost-Effective than Wood',
+  'free jasa konsultasi & estimasi perhitungan struktur rangka atap': 'Free Roof Truss Structural Consultation & Calculation Estimation',
+  'free jasa konsultasi & estimasi perhitungan rangka atap': 'Free Roof Truss Structural Consultation & Calculation Estimation',
+
   'pemasangan lebih praktis': 'More Practical Installation',
   'tahan berbagai cuaca': 'Weather Resistant',
   'jepitan lebih rapat': 'Tighter Clamping Grip',
@@ -396,6 +405,8 @@ export const FEATURE_TITLES_EN: ProductTextMap = {
 
 // 2. Feature Descriptions
 export const FEATURE_DESCS_EN: ProductTextMap = {
+  'hemat biaya jangka panjang karena minim perawatan.': 'Long-term cost savings due to minimal maintenance.',
+  'hemat biaya jangka panjang karena minim perawatan': 'Long-term cost savings due to minimal maintenance.',
   'memudahkan pemasangan plastik uv atau paranet.': 'Facilitates easy installation of UV plastic or shading net.',
   'memudahkan pemasangan plastik uv atau paranet': 'Facilitates easy installation of UV plastic or shading net.',
   'dirancang untuk iklim tropis indonesia.': 'Engineered for Indonesia’s tropical climate.',
@@ -828,6 +839,8 @@ export const FEATURE_DESCS_EN: ProductTextMap = {
 
 // 3. Technical Specifications Labels & Values
 export const SPEC_LABELS_EN: ProductTextMap = {
+  'sni bahan': 'Material Standard',
+  'sni profil': 'Profile Standard',
   'dimensi rong': 'Opening Dimensions',
   'opening dimensions': 'Opening Dimensions',
   'dimensi pintu': 'Door Dimensions',
@@ -970,6 +983,12 @@ export const SPEC_LABELS_EN: ProductTextMap = {
   'sni bahan': 'Material SNI',
   'ukuran kotak': 'Square Sizes',
   'ukuran persegi panjang': 'Rectangular Sizes',
+  'ukuran furing': 'Furring Size',
+  'ketebalan furing': 'Furring Thickness',
+  'komponen sistem furing': 'Furring System Components',
+  'ukuran celah (shadow gap)': 'Reveal Gap Size (Shadow Gap)',
+  'braket l': 'L-Bracket',
+  'tie rod m4 + mur': 'Tie Rod M4 + Nut',
   'tipe koneksi': 'Connection Type',
   'sudut belokan': 'Bend Angle',
   'fungsi': 'Function',
@@ -1078,6 +1097,9 @@ export const SPEC_LABELS_EN: ProductTextMap = {
 }
 
 export const SPEC_VALUES_EN: ProductTextMap = {
+  'bahan yang sudah teruji kualitasnya': 'Quality tested material',
+  'menjamin bahan material yang digunakan minimum az/as100 dan ketebalan produk terjamin': 'Guarantees minimum AZ/AS100 material and certified product thickness',
+  'menjamin bahan material yang digunakan minimum az/as100 & ketebalan terjamin': 'Guarantees minimum AZ/AS100 material and certified product thickness',
   'sesuai permintaan': 'Custom / Upon Request',
   '900 × 2100 mm': '900 × 2100 mm',
   '830 × 2050 mm': '830 × 2050 mm',
