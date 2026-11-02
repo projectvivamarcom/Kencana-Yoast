@@ -56,9 +56,9 @@ export const useRoofingGentengProducts = () => {
           : 'Genteng metal berpenampilan mengkilap (color coated) dengan profil multi-gelombang simetris. Mampu menampung debit air hujan deras lebih optimal dan meminimalkan risiko kebocoran.',
         specs: [
           isEn ? 'Effective Width: 800 mm' : 'Lebar Efektif: 800 mm',
-          isEn ? 'Wave Height: 20 mm' : 'Tinggi Gelombang: 20 mm',
-          isEn ? 'Dimensions: 385x800 / 770x800 mm' : 'Ukuran: 385x800 / 770x800 mm',
-          isEn ? 'Thickness: 0.25 - 0.40 mm' : 'Ketebalan: 0.25 - 0.40 mm'
+          isEn ? 'Wave Height: 25 mm' : 'Tinggi Gelombang: 25 mm',
+          isEn ? 'Dimensions: (770x800) / (385x800) mm' : 'Ukuran: (770×800) / (385×800) mm',
+          isEn ? 'Thickness: (0.25 - 0.40) mm' : 'Ketebalan: (0.25 – 0.40) mm'
         ]
       },
       {
@@ -75,8 +75,8 @@ export const useRoofingGentengProducts = () => {
         specs: [
           isEn ? 'Effective Width: 800 mm' : 'Lebar Efektif: 800 mm',
           isEn ? 'Wave Height: 25 mm' : 'Tinggi Gelombang: 25 mm',
-          isEn ? 'Dimensions: 385x800 / 770x800 mm' : 'Ukuran: 385x800 / 770x800 mm',
-          isEn ? 'Thickness: 0.25 - 0.40 mm' : 'Ketebalan: 0.25 - 0.40 mm'
+          isEn ? 'Dimensions: (770x800) / (385x800) mm' : 'Ukuran: (770×800) / (385×800) mm',
+          isEn ? 'Thickness: (0.25 - 0.40) mm' : 'Ketebalan: (0.25 – 0.40) mm'
         ]
       },
       {
@@ -92,9 +92,9 @@ export const useRoofingGentengProducts = () => {
           : 'Perpaduan genteng metal BjLAS Zinium dengan profil cekungan ekstra besar untuk daya tampung dan laju alir air hujan deras lebih optimal tanpa risiko tampias.',
         specs: [
           isEn ? 'Finish: Natural Stone Granules' : 'Finishing: Taburan Pasir Batu Alam',
-          isEn ? 'Effective Width: 800 mm' : 'Lebar Efektif: 800 mm',
-          isEn ? 'Thickness: 0.25 - 0.40 mm' : 'Ketebalan: 0.25 - 0.40 mm',
-          isEn ? 'Dimensions: 385x800 / 770x800 mm' : 'Ukuran: 385x800 / 770x800 mm'
+          isEn ? 'Wave Height: 25 mm' : 'Tinggi Gelombang: 25 mm',
+          isEn ? 'Dimensions: (770x800) / (385x800) mm' : 'Ukuran: (770×800) / (385×800) mm',
+          isEn ? 'Thickness: (0.25 - 0.40) mm' : 'Ketebalan: (0.25 – 0.40) mm'
         ]
       },
       {
@@ -110,9 +110,9 @@ export const useRoofingGentengProducts = () => {
           : 'Genteng metal modern bertekstur kokoh dengan lekuk tegas minimalis, memberikan ketahanan tinggi terhadap terpaan angin badai dan tampilan arsitektur modern.',
         specs: [
           isEn ? 'Effective Width: 800 mm' : 'Lebar Efektif: 800 mm',
-          isEn ? 'Wave Height: 15 mm' : 'Tinggi Gelombang: 15 mm',
-          isEn ? 'Dimensions: 385x800 / 770x800 mm' : 'Ukuran: 385x800 / 770x800 mm',
-          isEn ? 'Thickness: 0.25 - 0.40 mm' : 'Ketebalan: 0.25 - 0.40 mm'
+          isEn ? 'Wave Height: 25 mm' : 'Tinggi Gelombang: 25 mm',
+          isEn ? 'Dimensions: (770x800) / (385x800) mm' : 'Ukuran: (770×800) / (385×800) mm',
+          isEn ? 'Thickness: (0.25 - 0.40) mm' : 'Ketebalan: (0.25 – 0.40) mm'
         ]
       }
     ]

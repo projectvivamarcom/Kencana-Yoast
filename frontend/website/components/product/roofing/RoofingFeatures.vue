@@ -45,15 +45,22 @@ const resolvedTitle = computed(() => {
         </h2>
       </div>
 
-      <!-- Features Grid: 4 Columns on desktop with standardized local asset icons -->
-      <div data-reveal-group="fade-up" data-reveal-stagger="70" class="grid grid-cols-2 md:grid-cols-4 gap-x-6 sm:gap-x-10 lg:gap-x-12 gap-y-8 sm:gap-y-12">
+      <!-- Features Grid: Adaptive layout (2 Columns matching brochure when 4 items, 4 Columns for larger sets) -->
+      <div
+        data-reveal-group="fade-up"
+        data-reveal-stagger="70"
+        class="grid gap-y-6 sm:gap-y-8"
+        :class="features.length === 4
+          ? 'grid-cols-1 md:grid-cols-2 gap-x-8 sm:gap-x-12 max-w-4xl mx-auto'
+          : 'grid-cols-2 md:grid-cols-4 gap-x-6 sm:gap-x-10 lg:gap-x-12 gap-y-8 sm:gap-y-12'"
+      >
         <div
           v-for="(item, idx) in features"
           :key="item.id"
-          class="flex flex-col items-start space-y-2 group transition-all duration-200"
+          class="flex items-start gap-3.5 sm:gap-4 group transition-all duration-200"
         >
           <!-- Feature Icon: Clean line art from assets/img/icon, proportional & undistorted -->
-          <div class="w-12 h-12 flex items-center justify-start mb-1 shrink-0">
+          <div class="w-10 h-10 sm:w-11 sm:h-11 flex items-center justify-center shrink-0 mt-0.5">
             <img
               :src="getFeatureIconUrl(item, idx)"
               :alt="translateProductText(item.title, locale)"
@@ -62,15 +69,17 @@ const resolvedTitle = computed(() => {
             />
           </div>
 
-          <!-- Feature Title -->
-          <h3 class="text-xs sm:text-sm md:text-[14.5px] font-semibold text-slate-800 leading-snug">
-            {{ translateProductText(item.title, locale) }}
-          </h3>
+          <div class="flex-1 space-y-1">
+            <!-- Feature Title -->
+            <h3 class="text-xs sm:text-sm md:text-[14.5px] font-semibold text-slate-800 leading-snug">
+              {{ translateProductText(item.title, locale) }}
+            </h3>
 
-          <!-- Feature Description -->
-          <p class="text-[11px] sm:text-xs text-slate-500 leading-relaxed font-normal">
-            {{ translateProductText(item.description, locale) }}
-          </p>
+            <!-- Feature Description -->
+            <p v-if="item.description" class="text-[11px] sm:text-xs text-slate-500 leading-relaxed font-normal whitespace-pre-line">
+              {{ translateProductText(item.description, locale) }}
+            </p>
+          </div>
         </div>
       </div>
     </div>

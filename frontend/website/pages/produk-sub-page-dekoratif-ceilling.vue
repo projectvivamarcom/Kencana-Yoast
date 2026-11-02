@@ -36,7 +36,7 @@ const {
 useHead({
   title: () => (isEn.value
     ? 'Decorative Product Details / Ceiling 3D - Kencana Lightweight Steel Expert'
-    : 'Detail Produk Dekoratif / Ceilling 3D - Kencana Ahlinya Baja Ringan'),
+    : 'Detail Produk Dekoratif / Ceiling 3D - Kencana Ahlinya Baja Ringan'),
   meta: [
     {
       name: 'description',
@@ -48,7 +48,7 @@ useHead({
       property: 'og:title',
       content: () => (isEn.value
         ? 'Decorative Product Details / Ceiling 3D - Kencana Lightweight Steel Expert'
-        : 'Detail Produk Dekoratif / Ceilling 3D - Kencana Ahlinya Baja Ringan')
+        : 'Detail Produk Dekoratif / Ceiling 3D - Kencana Ahlinya Baja Ringan')
     },
     {
       property: 'og:description',

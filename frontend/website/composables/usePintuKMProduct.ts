@@ -43,10 +43,10 @@ export function usePintuKMProduct() {
   ])
 
   const keyMetrics = computed(() => [
-    { label: isEn.value ? 'Width' : 'Lebar', value: '70 cm' },
-    { label: isEn.value ? 'Height' : 'Tinggi', value: '200 cm' },
-    { label: isEn.value ? 'Dimensions' : 'Dimensi', value: isEn.value ? 'Custom' : 'Custom' },
+    { label: isEn.value ? 'Width' : 'Lebar', value: '700 mm' },
+    { label: isEn.value ? 'Length' : 'Panjang', value: '2000 mm' },
     { label: isEn.value ? 'Thickness' : 'Ketebalan', value: '0.35 mm' },
+    { label: isEn.value ? 'Material' : 'Bahan', value: 'Zinium G550' },
   ])
 
   const productData = computed(() => ({
@@ -256,63 +256,35 @@ export function usePintuKMProduct() {
   const features = computed(() => [
     {
       id: 'f1',
-      icon: '/assets/img/icon/courage 1 [Vectorized].png',
-      title: isEn.value ? 'Strong & Durable' : 'Kuat & tahan lama',
+      icon: '/assets/img/icon/rain (1) 1.png',
+      title: isEn.value ? 'High Moisture Resistance' : 'Tahan Kelembapan Tinggi',
       description: isEn.value
-        ? 'Made from high-grade lightweight steel (BjLAS G550) with tensile strength up to 550 MPa'
-        : 'Terbuat dari baja ringan mutu tinggi (BjLAS G550) dengan kekuatan tarik hingga 550 MPa'
+        ? 'Helps keep the door sturdy even in humid environments.'
+        : 'Membantu menjaga pintu tetap kokoh meski berada di lingkungan lembap.'
     },
     {
       id: 'f2',
-      icon: '/assets/img/icon/bug_690870 1 [Vectorized].png',
-      title: isEn.value ? 'Termite Resistant' : 'Anti rayap',
+      icon: '/assets/img/icon/shield (6) 1.png',
+      title: isEn.value ? 'Rust Resistant' : 'Tahan Karat',
       description: isEn.value
-        ? 'Free from termite infestation issues, far more durable than wood'
-        : 'Bebas dari masalah serangan rayap, lebih awet dibandingkan kayu'
+        ? 'With Aluminium-Zinc coating.'
+        : 'Dengan Lapisan Aluminium-Zinc'
     },
     {
       id: 'f3',
-      icon: '/assets/img/icon/width 1.png',
-      title: isEn.value ? 'Custom Size Upon Request' : 'Ukuran sesuai permintaan',
-      description: 'Custom'
+      icon: '/assets/img/icon/courage 1 [Vectorized].png',
+      title: isEn.value ? 'Strong and Durable' : 'Kuat dan Tahan Lama',
+      description: isEn.value
+        ? 'Made from high-grade lightweight steel (BjLAS G550).'
+        : 'Terbuat dari baja ringan mutu tinggi (BjLAS G550).'
     },
     {
       id: 'f4',
-      icon: '/assets/img/icon/house 1.png',
-      title: isEn.value ? 'Minimalist & Modern Design' : 'Desain minimalis dan modern',
+      icon: '/assets/img/icon/width 1.png',
+      title: isEn.value ? 'Custom Size' : 'Ukuran Custom',
       description: isEn.value
-        ? 'Can be finished in various colors and textures to match preferences'
-        : 'Bisa difinishing dengan berbagai warna dan tekstur sesuai selera'
-    },
-    {
-      id: 'f5',
-      icon: '/assets/img/icon/practice 1.png',
-      title: isEn.value ? 'More Practical & Faster Installation' : 'Pemasangan lebih praktis & cepat',
-      description: isEn.value
-        ? 'Lighter weight makes installation easier and faster'
-        : 'Bobot yang lebih ringan memudahkan pemasangan'
-    },
-    {
-      id: 'f6',
-      icon: '/assets/img/icon/technical-support 1.png',
-      title: isEn.value ? 'Low Maintenance' : 'Minim perawatan',
-      description: isEn.value
-        ? 'Simply clean periodically to keep it looking brand new'
-        : 'Cukup dibersihkan secara berkala agar tetap terlihat seperti baru'
-    },
-    {
-      id: 'f7',
-      icon: '/assets/img/icon/paint 1.png',
-      title: isEn.value ? 'No Painting Required' : 'Tidak perlu dicat',
-      description: isEn.value ? 'Pre-finished colors do not require repainting' : 'Warna tahan lama tanpa perlu pengecatan ulang'
-    },
-    {
-      id: 'f8',
-      icon: '/assets/img/icon/benefit 1 [Vectorized].png',
-      title: isEn.value ? 'Rust Resistant' : 'Tahan Karat',
-      description: isEn.value
-        ? 'Made from high quality materials'
-        : 'Memakai bahan yang berkualitas'
+        ? 'Dimensions can be customized according to room opening requirements.'
+        : 'Dimensi dapat disesuaikan dengan kebutuhan bukaan ruangan.'
     }
   ])
 

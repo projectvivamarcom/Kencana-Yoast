@@ -1,6 +1,11 @@
 <script setup lang="ts">
+import { computed } from 'vue'
 import { getFeatureIconUrl } from '~/composables/useProductFeatureIcon'
 import type { LouvreFeatureItem } from '~/composables/useLouvreProduct'
+import { useI18n } from '~/composables/useI18n'
+
+const { locale } = useI18n()
+const isEn = computed(() => locale.value === 'en')
 
 defineProps<{
   features: LouvreFeatureItem[]
@@ -14,7 +19,7 @@ defineProps<{
       <!-- Section Header: Centered Dark Bold Typography matching live site -->
       <div data-reveal="fade-up" class="text-center">
         <h2 class="text-xl sm:text-2xl lg:text-[26px] font-bold text-slate-800 tracking-tight">
-          Fitur &amp; Keunggulan
+          {{ isEn ? 'Features & Benefits' : 'Fitur & Keunggulan' }}
         </h2>
       </div>
 

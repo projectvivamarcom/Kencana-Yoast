@@ -131,9 +131,10 @@ useHead({
           :swatches="colorSwatches"
         />
 
-        <!-- Fitur & Keunggulan: Clean HTML Typography with Modern Lucide Icons -->
+        <!-- Keunggulan: Clean HTML Typography with Standardized Asset Icons -->
         <RoofingFeatures
           :features="features"
+          title="Keunggulan"
         />
       </div>
 

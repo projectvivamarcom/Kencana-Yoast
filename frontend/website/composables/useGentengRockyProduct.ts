@@ -39,9 +39,9 @@ export const useGentengRockyProduct = () => {
   // Key metrics 4-column bar
   const keyMetrics: RoofingMetric[] = [
     { label: 'Lebar Efektif', value: '800 mm' },
-    { label: 'Finishing', value: 'Taburan Pasir Batu Alam' },
-    { label: 'Ukuran Daun', value: '385 x 800 mm\n770 x 800 mm' },
-    { label: 'Ketebalan', value: '0.25 - 0.40 mm' },
+    { label: 'Tinggi Gelombang', value: '25 mm' },
+    { label: 'Ukuran', value: '(770×800) mm\n(385×800) mm' },
+    { label: 'Ketebalan', value: '(0.25 – 0.40) mm' },
   ]
 
   // Parameter specifications
@@ -52,13 +52,29 @@ export const useGentengRockyProduct = () => {
       sublabel: 'Tegangan leleh minimum 5500 kg/cm2'
     },
     {
+      label: 'Finishing',
+      value: 'Taburan Pasir Batu Alam'
+    },
+    {
       label: 'SNI Bahan',
-      value: '4096:2017'
+      value: '4096:2007'
+    },
+    {
+      label: 'Tinggi Gelombang',
+      value: '25 mm'
+    },
+    {
+      label: 'Ukuran',
+      value: '(770×800) mm / (385×800) mm'
+    },
+    {
+      label: 'Ketebalan',
+      value: '(0.25 – 0.40) mm'
     },
     {
       label: 'Sudut Kemiringan',
       value: '5° Maksimal 60°'
-    }
+    },
   ]
 
   // Showcase Cards
@@ -96,52 +112,27 @@ export const useGentengRockyProduct = () => {
   const features: RoofingFeatureItem[] = [
     {
       id: 'feat-1',
-      title: 'Daya tampung air lebih besar',
-      description:
-        'Aliran pembuangan limpasan air hujan lebih optimal mencegah genangan dan luapan.',
-      icon: '/assets/img/icon/rain (3) 1.png'
-    },
-    {
-      id: 'feat-2',
-      title: 'Pemasangan lebih praktis & cepat',
-      description:
-        'Bobot yang lebih ringan memudahkan pemasangan',
+      title: 'Pemasangan Cepat & Praktis',
+      description: '',
       icon: '/assets/img/icon/practice 1.png'
     },
     {
-      id: 'feat-3',
-      title: 'Tahan bocor',
-      description:
-        'Memberikan ketahanan tinggi terhadap kebocoran',
-      icon: '/assets/img/icon/rain (1) 1.png'
-    },
-    {
-      id: 'feat-4',
-      title: 'Jarak dan panjuang sesuai pesanan',
-      description:
-        'Jarak dan panjang dapat disesuaikan dengan kebutuhan rangka atap',
-      icon: '/assets/img/icon/width 1.png'
-    },
-    {
-      id: 'feat-5',
-      title: 'Tahan Karat',
-      description:
-        'Material galvalum bahan yang dikenal memiliki daya tahan terhadap karat dan korosi',
-      icon: '/assets/img/icon/benefit 1 [Vectorized].png'
-    },
-    {
-      id: 'feat-6',
-      title: 'Bahan yang ringan',
-      description:
-        'Bobot ekstra ringan mengurangi beban mati struktur rangka bangunan.',
+      id: 'feat-2',
+      title: 'Lebih Ringan & Hemat Struktur',
+      description: 'Genteng Beton: ± 60 – 75 kg/m²\nGenteng Rocky KENCANA: ± 10–15 kg/m²',
       icon: '/assets/img/icon/fabric 1.png'
     },
     {
-      id: 'feat-7',
-      title: 'Beragam pilihan warna',
-      description:
-        'Tersedia beragam pilihan warna elegan yang selaras dengan konsep hunian.',
-      icon: '/assets/img/icon/art 1.png'
+      id: 'feat-3',
+      title: 'Anti Bocor & Tahan Karat, Tahan Panas, Redam Suara',
+      description: '',
+      icon: '/assets/img/icon/shield (6) 1.png'
+    },
+    {
+      id: 'feat-4',
+      title: 'Hemat Biaya Pemasangan & Biaya Konstruksi Rangka Atap Hingga 50%',
+      description: '',
+      icon: '/assets/img/icon/money-2 1 [Vectorized].png'
     }
   ]
 

@@ -132,7 +132,7 @@ useHead({
           :initial-model-id="selectedModelId"
           :material-title="'Zinium® G550'"
           :sni-title="'4096:2017'"
-          :protective-coating="'Zinc – Aluminium'"
+          :protective-coating="'Aluminium-Zinc'"
           @select-model="selectModel"
         />
 

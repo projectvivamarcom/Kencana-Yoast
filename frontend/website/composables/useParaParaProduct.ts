@@ -61,80 +61,125 @@ export const useParaParaProduct = () => {
 
   const navSections = computed<ParaParaNavSection[]>(() => [
     { id: 'Spesifikasi', label: isEn.value ? 'Specifications' : 'Spesifikasi' },
-    { id: 'Fitur&Keunggulan', label: isEn.value ? 'Features & Benefits' : 'Fitur & Keunggulan' },
-    { id: 'Tipe', label: isEn.value ? 'Types' : 'Tipe' },
-    { id: 'Aksesoris&Penunjang', label: isEn.value ? 'Accessories & Support' : 'Aksesori & Penunjang' },
+    { id: 'Fitur&Keunggulan', label: isEn.value ? 'Key Advantages' : 'Keunggulan' },
+    { id: 'Tipe', label: isEn.value ? 'Hanger Specs' : 'Spesifikasi Hanger' },
+    { id: 'Aksesoris&Penunjang', label: isEn.value ? 'Supporting Products' : 'Produk Pendukung' },
     { id: 'Instalasi', label: isEn.value ? 'Installation' : 'Instalasi' }
   ])
 
+  // 4 Official Profiles matching Brochure Image 2:
+  // (30 x 54) mm | (30 x 79) mm | (72 x 24) mm | (114 x 24) mm
   const keyMetrics = computed<ParaParaMetric[]>(() => [
-    { label: isEn.value ? 'Flange Height' : 'Tinggi Sayap', value: '54 mm | 79 mm' },
-    { label: isEn.value ? 'Thickness' : 'Ketebalan', value: '0.35 - 0.55 mm' },
-    { label: isEn.value ? 'Lip Width' : 'Lebar Bibir', value: '7 mm' },
-    { label: isEn.value ? 'Profile Height' : 'Tinggi Profil', value: '30 mm' },
+    { label: isEn.value ? 'Type (30 x 54)' : 'Tipe (30 x 54)', value: '(30 x 54) mm' },
+    { label: isEn.value ? 'Type (30 x 79)' : 'Tipe (30 x 79)', value: '(30 x 79) mm' },
+    { label: isEn.value ? 'Type (72 x 24)' : 'Tipe (72 x 24)', value: '(72 x 24) mm' },
+    { label: isEn.value ? 'Type (114 x 24)' : 'Tipe (114 x 24)', value: '(114 x 24) mm' },
   ])
 
+  // Detailed Specifications matching Brochure Image 2:
+  // Tipe: (30 x 54) mm, (30 x 79) mm, (72 x 24) mm, (114 x 24) mm
+  // Ketebalan: (0.35 – 0.55) mm
+  // Bahan Dasar: Zinium G550 (Tegangan leleh minimum 5500 kg/cm2)
   const materialSpecs = computed<ParaParaMaterialSpec[]>(() => [
     {
-      label: isEn.value ? 'Material' : 'Material',
+      label: isEn.value ? 'Profile Types' : 'Tipe Para - Para',
+      value: '(30 x 54) mm | (30 x 79) mm | (72 x 24) mm | (114 x 24) mm',
+      description: isEn.value ? '4 modular profile dimensions' : '4 dimensi profil kisi-kisi modular'
+    },
+    {
+      label: isEn.value ? 'Thickness' : 'Ketebalan',
+      value: '(0.35 – 0.55) mm'
+    },
+    {
+      label: isEn.value ? 'Base Material' : 'Bahan Dasar',
       value: 'Zinium® G550',
-      sublabel: isEn.value ? 'Minimum yield strength 5500 kg/cm²' : 'Tegangan leleh minimum 5500 kg/cm2'
+      sublabel: isEn.value ? 'Minimum yield strength 5500 kg/cm²' : 'Tegangan leleh minimum 5500 kg/cm²'
     },
     {
-      label: isEn.value ? 'Material Standard' : 'SNI Material',
-      value: '4096:2017'
-    },
-    {
-      label: isEn.value ? 'Max Length' : 'Panjang Max',
+      label: isEn.value ? 'Length' : 'Panjang',
       value: isEn.value ? 'Custom' : 'Custom'
     },
     {
-      label: isEn.value ? 'Protective Coating' : 'Lapisan pelindung',
+      label: isEn.value ? 'Protective Coating' : 'Lapisan Pelindung',
       value: 'Zinc – Aluminium'
     }
   ])
 
-  // 5 Official Colors inspected from the live website
+  // 9 Official Colors from Brochure Image 2:
+  // Cherry Wood, Acacia Wood Cherry, Cherry Wood Bubble, Tobac Brown,
+  // Angsana Stone, Armour Grey, Coklat Konoweha, Putih Patanu, Hitam Riam
   const colorSwatches = computed<ParaParaColorSwatch[]>(() => [
     {
-      id: 'swatch-acacia',
+      id: 'swatch-cherry-wood',
+      name: 'Cherry Wood',
+      bgPattern: '/images/products/para-para/colors/pattern-cherry-wood.png',
+      maskImage: '/assets/img/color/cherry.png',
+      renderImage: '/images/products/para-para/para-para-cherrywood.png',
+      description: isEn.value ? 'Warm golden cherry natural wood grain' : 'Finishing serat kayu cherry bernuansa alami cerah'
+    },
+    {
+      id: 'swatch-acacia-wood-cherry',
       name: 'Acacia Wood Cherry',
-      bgPattern: '/assets/img/color/Group-48096289-2.png',
+      bgPattern: '/images/products/para-para/colors/pattern-acacia-wood-cherry.png',
       maskImage: '/assets/img/color/acacia.png',
-      renderImage: '/images/products/para-para/para-para-acacia.png?v=2',
+      renderImage: '/images/products/para-para/para-para-acacia.png',
       description: isEn.value ? 'Warm exotic acacia wood grain finish' : 'Finishing serat kayu akasia eksotis nan hangat'
     },
     {
-      id: 'swatch-black',
-      name: isEn.value ? 'Black' : 'Hitam',
-      bgPattern: '/assets/img/color/Group-48096290-1.png',
-      maskImage: '/assets/img/color/hitam.png',
-      renderImage: '/images/products/para-para/para-para-hitam.png?v=2',
-      description: isEn.value ? 'Elegant modern charcoal finish' : 'Finishing arang modern nan elegan'
-    },
-    {
-      id: 'swatch-grey',
-      name: isEn.value ? 'Grey' : 'Abu-abu',
-      bgPattern: '/assets/img/color/Group-48096292-1.png',
-      maskImage: '/assets/img/color/abuabu.png',
-      renderImage: '/images/products/para-para/para-para-abuabu.png?v=2',
-      description: isEn.value ? 'Neutral contemporary minimalist grey finish' : 'Finishing abu-abu netral minimalis kontemporer'
-    },
-    {
-      id: 'swatch-white',
-      name: isEn.value ? 'White' : 'Putih',
-      bgPattern: '/assets/img/color/Group-48096293-7.png',
-      maskImage: '/assets/img/color/white.png',
-      renderImage: '/images/products/para-para/para-para-putih.png?v=2',
-      description: isEn.value ? 'Architectural clean white finish' : 'Finishing putih bersih berkelas arsitektural'
-    },
-    {
-      id: 'swatch-cherry',
-      name: 'Cherry Wood',
-      bgPattern: '/assets/img/color/Group-48096295-1-1.png',
+      id: 'swatch-cherry-wood-bubble',
+      name: 'Cherry Wood Bubble',
+      bgPattern: '/images/products/para-para/colors/pattern-cherry-wood-bubble.png',
       maskImage: '/assets/img/color/cherry.png',
-      renderImage: '/images/products/para-para/para-para-cherrywood.png?v=2',
-      description: isEn.value ? 'Natural warm cherry wood finish' : 'Finishing serat kayu cherry bernuansa alami'
+      renderImage: '/images/products/para-para/para-para-acacia.png',
+      description: isEn.value ? 'Elegant dark espresso bubble wood grain' : 'Finishing serat kayu espresso bubble berkarakter elegan'
+    },
+    {
+      id: 'swatch-tobac-brown',
+      name: 'Tobac Brown',
+      bgPattern: '/images/products/para-para/colors/pattern-tobac-brown.png',
+      maskImage: '/assets/img/color/cherry.png',
+      renderImage: '/images/products/para-para/para-para-acacia.png',
+      description: isEn.value ? 'Deep luxurious tobacco brown tone' : 'Finishing warna cokelat tembakau bernuansa mewah'
+    },
+    {
+      id: 'swatch-angsana-stone',
+      name: 'Angsana Stone',
+      bgPattern: '/images/products/para-para/colors/pattern-angsana-stone.png',
+      maskImage: '/assets/img/color/abuabu.png',
+      renderImage: '/images/products/para-para/para-para-abuabu.png',
+      description: isEn.value ? 'Natural earth-toned stone grey accent' : 'Finishing aksen batu angsana bernuansa bumi yang tenang'
+    },
+    {
+      id: 'swatch-armour-grey',
+      name: 'Armour Grey',
+      bgPattern: '/images/products/para-para/colors/pattern-armour-grey.png',
+      maskImage: '/assets/img/color/abuabu.png',
+      renderImage: '/images/products/para-para/para-para-abuabu.png',
+      description: isEn.value ? 'Sturdy modern contemporary grey finish' : 'Finishing abu-abu modern kontemporer yang kokoh'
+    },
+    {
+      id: 'swatch-coklat-konoweha',
+      name: 'Coklat Konoweha',
+      bgPattern: '/images/products/para-para/colors/pattern-coklat-konoweha.png',
+      maskImage: '/assets/img/color/cherrywood.png',
+      renderImage: '/images/products/para-para/para-para-cherrywood.png',
+      description: isEn.value ? 'Soft warm aesthetic camel konoweha brown' : 'Finishing cokelat lembut konoweha nan estetik'
+    },
+    {
+      id: 'swatch-putih-patanu',
+      name: 'Putih Patanu',
+      bgPattern: '/images/products/para-para/colors/pattern-putih-patanu.png',
+      maskImage: '/assets/img/color/white.png',
+      renderImage: '/images/products/para-para/para-para-putih.png',
+      description: isEn.value ? 'Architectural clean white patanu finish' : 'Finishing putih bersih patanu berkelas arsitektural'
+    },
+    {
+      id: 'swatch-hitam-riam',
+      name: 'Hitam Riam',
+      bgPattern: '/images/products/para-para/colors/pattern-hitam-riam.png',
+      maskImage: '/assets/img/color/hitam.png',
+      renderImage: '/images/products/para-para/para-para-hitam.png',
+      description: isEn.value ? 'Solid modern charcoal riam black finish' : 'Finishing hitam pekat riam modern dan tegas'
     }
   ])
 
@@ -145,63 +190,43 @@ export const useParaParaProduct = () => {
     activeColor.value = swatch
   }
 
-  // 8 Real HTML Features matching the official website
+  // 4 Core Keunggulan verbatim from Image 1:
+  // 1. Anti Rayap: Anti rayap karena terbuat dari bahan galvalum.
+  // 2. Sirkulasi Udara: Membantu menjaga sirkulasi udara yang baik, sehingga ruangan terasa lebih nyaman dan sehat.
+  // 3. Efisiensi Energi: Membantu meminimalisir tagihan energi karena dapat mengurangi intensitas pemanasan dan pendinginan.
+  // 4. Pengaturan Cahaya: Mengatur jumlah cahaya yang masuk ke dalam ruangan, sehingga ruangan tidak terlalu panas.
   const features = computed<ParaParaFeatureItem[]>(() => [
     {
-      id: 'feat-1',
-      title: isEn.value ? 'Aesthetics' : 'Estetika',
+      id: 'feat-anti-rayap',
+      title: isEn.value ? 'Anti-Termite' : 'Anti Rayap',
       description: isEn.value
-        ? 'Can give an attractive and natural aesthetic touch to a building or room.'
-        : 'Para-para dapat memberikan sentuhan estetika yang menarik dan alami pada bangunan atau ruangan.',
-      iconName: 'star 1.png'
-    },
-    {
-      id: 'feat-2',
-      title: isEn.value ? 'Air circulation' : 'Sirkulasi udara',
-      description: isEn.value
-        ? 'Can help maintain good air circulation, making the room feel more comfortable and healthy.'
-        : 'Para-para dapat membantu menjaga sirkulasi udara yang baik, sehingga ruangan terasa lebih nyaman dan sehat.',
-      iconName: 'air-conditioner 1.png'
-    },
-    {
-      id: 'feat-3',
-      title: isEn.value ? 'Light regulation' : 'Pengaturan cahaya',
-      description: isEn.value
-        ? 'Can regulate the amount of light entering the room, so the room is not too hot.'
-        : 'Para-para dapat mengatur jumlah cahaya yang masuk ke dalam ruangan, sehingga ruangan tidak terlalu panas.',
-      iconName: 'brightness-2 1 [Vectorized].png'
-    },
-    {
-      id: 'feat-4',
-      title: isEn.value ? 'Energy efficiency' : 'Efisiensi energi',
-      description: isEn.value
-        ? 'Can help reduce energy bills because it can reduce heating and cooling intensity.'
-        : 'Para-para dapat membantu mengurangi tagihan energi karena dapat mengurangi intensitas pemanasan dan pendinginan.',
-      iconName: 'energy-saving 1.png'
-    },
-    {
-      id: 'feat-5',
-      title: isEn.value ? 'Termite Resistant' : 'Anti Rayap',
-      description: isEn.value
-        ? 'Also termite resistant because it is made of galvalume material'
-        : 'Para-para juga anti rayap karena terbuat dari bahan galvalume',
+        ? 'Anti-termite because it is made of galvalume material.'
+        : 'Anti rayap karena terbuat dari bahan galvalum.',
       iconName: 'bug_690870 1 [Vectorized].png'
     },
     {
-      id: 'feat-6',
-      title: isEn.value ? 'Visual barrier' : 'Penghalang visual',
+      id: 'feat-sirkulasi-udara',
+      title: isEn.value ? 'Air Circulation' : 'Sirkulasi Udara',
       description: isEn.value
-        ? 'Can function as a visual barrier without completely blocking natural lighting.'
-        : 'Para-para dapat berfungsi sebagai penghalang visual tanpa sepenuhnya menghalangi pencahayaan alami.',
-      iconName: 'witness 1.png'
+        ? 'Helps maintain good air circulation, making the room feel more comfortable and healthy.'
+        : 'Membantu menjaga sirkulasi udara yang baik, sehingga ruangan terasa lebih nyaman dan sehat.',
+      iconName: 'air-conditioner 1.png'
     },
     {
-      id: 'feat-7',
-      title: isEn.value ? 'Color Variants Available' : 'Tersedia Varian Warna',
+      id: 'feat-efisiensi-energi',
+      title: isEn.value ? 'Energy Efficiency' : 'Efisiensi Energi',
       description: isEn.value
-        ? 'Can also be produced with color variants'
-        : 'Para-para juga bisa diproduksi dengan varian warna',
-      iconName: 'art 1.png'
+        ? 'Helps minimize energy bills because it can reduce heating and cooling intensity.'
+        : 'Membantu meminimalisir tagihan energi karena dapat mengurangi intensitas pemanasan dan pendinginan.',
+      iconName: 'energy-saving 1.png'
+    },
+    {
+      id: 'feat-pengaturan-cahaya',
+      title: isEn.value ? 'Light Regulation' : 'Pengaturan Cahaya',
+      description: isEn.value
+        ? 'Regulates the amount of light entering the room, so the room is not too hot.'
+        : 'Mengatur jumlah cahaya yang masuk ke dalam ruangan, sehingga ruangan tidak terlalu panas.',
+      iconName: 'brightness-2 1 [Vectorized].png'
     }
   ])
 
@@ -213,45 +238,62 @@ export const useParaParaProduct = () => {
     { label: isEn.value ? 'Rapid Installation' : 'Pemasangan Cepat', icon: 'Wrench', detail: isEn.value ? 'Interlocking Hanger System' : 'Sistem Hanger Interlocking' }
   ])
 
-  // Authentic Accessories matching the official catalog
+  // 4 Supporting Products matching Brochure Image 2:
+  // 1. Hanger (31 x 35 mm, 0.75 mm, Zinium G550)
+  // 2. Bracket L
+  // 3. T-ROD M4
+  // 4. Penutup Para-Para
   const accessories = computed<ParaParaAccessoryItem[]>(() => [
     {
-      name: 'Self Drilling Screw (SDS)',
-      subtitle: isEn.value ? 'SDS TEK Fastener Screws' : 'Sekrup Pengencang SDS TEK',
-      image: '/images/products/para-para/acc-screw-clean.png',
+      name: 'Hanger',
+      subtitle: isEn.value ? 'Ceiling Interlocking Hanger Frame' : 'Rangka Penggantung Interlocking',
+      image: '/images/products/para-para/acc-hanger.png',
       description: isEn.value
-        ? 'Self Drilling Screw (SDS) with special drill bit point for fast, rigid, and precise profile locking.'
-        : 'Self Drilling Screw (SDS) atau sekrup TEK dengan ujung mata bor khusus untuk penguncian profil yang cepat, kuat, dan presisi.',
+        ? 'Modular interlocking ceiling hanger profile designed for rapid clip-on locking of Para-Para blades.'
+        : 'Rangka penggantung profil para-para dengan sistem kait interlocking presisi tanpa baut untuk kemudahan instalasi.',
       specs: [
-        { label: isEn.value ? 'Size' : 'Ukuran', value: '8×13 | 12×20 | 12×45 | 12×50' },
-        { label: 'Material', value: isEn.value ? 'Anti-Corrosion Galvanized Carbon Steel' : 'Baja Karbon Galvanis Anti Korosi' },
-        { label: isEn.value ? 'Feature' : 'Fitur', value: isEn.value ? 'Precision Self-Drilling Bit' : 'Mata Bor Self-Drilling Presisi' }
+        { label: isEn.value ? 'Type' : 'Tipe', value: '(31 x 35) mm' },
+        { label: isEn.value ? 'Thickness' : 'Ketebalan', value: '0.75 mm' },
+        { label: isEn.value ? 'Base Material' : 'Bahan Dasar', value: 'Zinium G550' }
       ]
     },
     {
-      name: isEn.value ? 'M4 Nut' : 'Mur M4',
-      subtitle: isEn.value ? 'Hanger Frame Lock' : 'Pengunci Rangka Hanger',
-      image: '/images/products/para-para/acc-mur-clean.png',
+      name: 'Bracket L',
+      subtitle: isEn.value ? 'Precision L-Bracket Support' : 'Siku Pengikat Dudukan Presisi',
+      image: '/images/products/para-para/acc-bracket-l.png',
       description: isEn.value
-        ? 'Precision threaded 4 mm nut to lock hanger rods (T-ROD) onto ceiling suspension structures.'
-        : 'Mur drat presisi ukuran ulir 4 mm untuk mengunci batang penggantung (T-ROD) pada struktur rangka penggantung plafon.',
+        ? 'Precision drilled galvanized L-bracket to anchor hanger profiles firmly to walls or supporting structures.'
+        : 'Braket siku berlubang presisi untuk mengunci dudukan hanger pada dinding atau struktur pendukung secara kokoh.',
       specs: [
-        { label: isEn.value ? 'Thread Size' : 'Ukuran Ulir', value: 'M4 (4 mm)' },
-        { label: isEn.value ? 'Width Across Flats' : 'Lebar Sisi', value: '7 mm' },
-        { label: isEn.value ? 'Height' : 'Tinggi Mur', value: '3.2 mm (Pitch 0.7 mm)' }
+        { label: 'Material', value: isEn.value ? 'Galvanized Anti-Corrosion Steel' : 'Baja Galvanis Anti Korosi' },
+        { label: isEn.value ? 'Function' : 'Fungsi', value: isEn.value ? 'Hanger Frame Anchor Mount' : 'Pengikat Dudukan Rangka Hanger' },
+        { label: isEn.value ? 'Feature' : 'Fitur', value: isEn.value ? 'Precision Mounting Holes' : 'Lubang Baut Presisi' }
       ]
     },
     {
       name: 'T-ROD M4',
-      subtitle: isEn.value ? 'Precision Suspension Rod' : 'Batang Penggantung Presisi',
-      image: '/images/products/para-para/acc-trod-clean.png',
+      subtitle: isEn.value ? 'Precision Suspension Rod & Nut' : 'Batang Penggantung Presisi & Mur M4',
+      image: '/images/products/para-para/acc-trod-m4.png',
       description: isEn.value
-        ? 'Threaded steel rod used to suspend hanger profiles from concrete slabs or roof frames firmly and evenly.'
-        : 'Batang ulir drat baja yang digunakan untuk menggantung profil hanger pada dak atau rangka atap secara kokoh dan teratur.',
+        ? 'Galvanized threaded steel rod complete with M4 locking nuts to suspend hanger profiles evenly.'
+        : 'Batang ulir drat baja presisi lengkap dengan mur pengunci M4 untuk menggantung profil hanger pada dak atau rangka atap.',
       specs: [
-        { label: isEn.value ? 'Diameter' : 'Diameter', value: 'M4 (4 mm)' },
-        { label: isEn.value ? 'Length' : 'Panjang', value: isEn.value ? 'Custom to Order' : 'Sesuai Kebutuhan (Custom)' },
+        { label: 'Diameter', value: 'M4 (4 mm)' },
+        { label: isEn.value ? 'Components' : 'Kelengkapan', value: isEn.value ? 'Threaded Rod + M4 Precision Nut' : 'Batang Ulir Drat + Mur M4' },
         { label: 'Material', value: isEn.value ? 'Galvanized Threaded Steel' : 'Baja Ulir Lapis Galvanis' }
+      ]
+    },
+    {
+      name: isEn.value ? 'Para-Para End Cap' : 'Penutup Para-Para',
+      subtitle: isEn.value ? 'Embossed Aesthetic End Closure' : 'Penutup Ujung Bilah Ber-Emboss',
+      image: '/images/products/para-para/acc-penutup-parapara.png',
+      description: isEn.value
+        ? 'Authentic KENCANA end caps with signature emboss for a seamless, aesthetic finish on Para-Para grille ends.'
+        : 'Penutup ujung bilah profil kisi-kisi Para-Para berlogo timbul khas KENCANA untuk kerapian dan estetika visual maksimal.',
+      specs: [
+        { label: isEn.value ? 'Compatibility' : 'Kompatibilitas', value: isEn.value ? 'Matching Para-Para Profiles' : 'Sesuai Profil Para-Para' },
+        { label: isEn.value ? 'Feature' : 'Fitur', value: isEn.value ? 'Embossed KENCANA Logo & Snap-Lock' : 'Emboss Logo K & Presisi Snap-Lock' },
+        { label: isEn.value ? 'Function' : 'Fungsi', value: isEn.value ? 'End Closure & Protection' : 'Menutup Ujung Bilah Kisi-Kisi' }
       ]
     }
   ])
@@ -266,7 +308,7 @@ export const useParaParaProduct = () => {
     },
     {
       id: 'hanger-interlocking',
-      title: isEn.value ? 'Strong & Secure Hanger' : 'Cengkraman kuat ',
+      title: isEn.value ? 'Strong & Secure Hanger' : 'Cengkraman kuat',
       image: '/images/products/para-para/para-para-3-clean.png',
       imageAlt: isEn.value ? 'Strong & Secure Hanger Para-Para KENCANA' : 'Cengkraman kuat Para-Para KENCANA'
     },
@@ -295,9 +337,9 @@ export const useParaParaProduct = () => {
     technicalBannerText: isEn.value
       ? 'Easier and faster installation with clip-lock system without visible screws.'
       : 'Lebih mudah dipasang dan lebih cepat dengan sistem klip-lock tanpa baut atau sekrup.',
-    technicalDrawingImage: '/images/products/para-para/teknis-para-para.png',
-    technicalProfileImage: '/images/products/para-para/para-para-spek.png',
-    technicalHangerImage: '/images/products/para-para/hanger-spek.png',
+    technicalDrawingImage: '/images/products/para-para/teknis-para-para-lengkap.svg',
+    technicalProfileImage: '/images/products/para-para/teknis-para-para-partisi.svg',
+    technicalHangerImage: '/images/products/para-para/teknis-hanger.svg',
     featuresGraphicImage: '/images/products/para-para/Group-48096547-scaled.png',
     model3dUrl: '/models/Para-para-30x54-1.glb',
     hangerModel3dUrl: '/models/Hanger-Plafon.glb',

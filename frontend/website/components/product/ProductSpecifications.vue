@@ -478,9 +478,14 @@ onMounted(() => {
         </div>
 
         <!-- Material Feature / Benefit Description -->
-        <p v-if="description" class="text-xs sm:text-sm text-slate-600 leading-relaxed pt-0.5">
-          {{ description }}
-        </p>
+        <div class="pt-0.5 space-y-1">
+          <p v-if="description" class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            {{ description }}
+          </p>
+          <p class="text-[11px] sm:text-xs text-slate-500 italic">
+            * {{ locale === 'en' ? 'Also available in Polyurethane (PU) Layer' : 'Tersedia juga dalam Lapisan Polyurethane' }}
+          </p>
+        </div>
 
         <!-- 4. Interactive Color Swatches Row -->
         <div class="pt-1">

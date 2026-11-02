@@ -40,8 +40,8 @@ useHead({
     {
       name: 'description',
       content: () => (isEn.value
-        ? 'Products / Decorative / Louvre. KENCANA Louvre provides lightweight steel architectural window grille solutions designed to regulate natural light, temperature, and ventilation.'
-        : 'Produk / Dekoratif / Louvre. Louvre KENCANA hadir sebagai solusi jendela berbahan baja ringan yang dirancang untuk mengatur cahaya alami, suhu, dan sirkulasi udara. Digunakan untuk penyaringan sederhana pada bangunan serta menambah nilai estetika.')
+        ? 'Products / Decorative / Louvre. KENCANA Louvre is presented as lightweight steel grilles designed to optimize air circulation and temperature.'
+        : 'Produk / Dekoratif / Louvre. Louvre KENCANA hadir sebagai kisi-kisi berbahan baja ringan yang dirancang untuk mengatur sirkulasi udara dan suhu menjadi optimal.')
     },
     {
       property: 'og:title',
@@ -52,8 +52,8 @@ useHead({
     {
       property: 'og:description',
       content: () => (isEn.value
-        ? 'KENCANA Louvre provides lightweight steel architectural window grille solutions designed to regulate natural light, temperature, and ventilation.'
-        : 'Louvre KENCANA hadir sebagai solusi jendela berbahan baja ringan yang dirancang untuk mengatur cahaya alami, suhu, dan sirkulasi udara.')
+        ? 'KENCANA Louvre is presented as lightweight steel grilles designed to optimize air circulation and temperature.'
+        : 'Louvre KENCANA hadir sebagai kisi-kisi berbahan baja ringan yang dirancang untuk mengatur sirkulasi udara dan suhu menjadi optimal.')
     },
     {
       property: 'og:image',
@@ -122,7 +122,7 @@ useHead({
           :swatches="colorSwatches"
         />
 
-        <!-- Fitur & Keunggulan: 9 Cards in Pure HTML with Modern Icons -->
+        <!-- Fitur & Keunggulan: 4 Cards in Pure HTML with Modern Icons -->
         <LouvreFeatures
           :features="features"
         />

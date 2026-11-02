@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref, computed, onMounted, nextTick, watch } from 'vue'
-import { Maximize2, RotateCcw } from 'lucide-vue-next'
+import { Maximize2, RotateCcw, FileText } from 'lucide-vue-next'
 import type { ParaParaMetric, ParaParaMaterialSpec, ParaParaColorSwatch } from '~/composables/useParaParaProduct'
 import { useI18n } from '~/composables/useI18n'
 
@@ -38,8 +38,8 @@ const emit = defineEmits<{
   (e: 'open-technical-drawing'): void
 }>()
 
-// Active View Mode: 'profile3d' | 'hanger3d' | 'photo'
-const activeView = ref<'profile3d' | 'hanger3d' | 'photo'>('profile3d')
+// Active View Mode: 'profile3d' | 'hanger3d' | 'photo' | 'teknis'
+const activeView = ref<'profile3d' | 'hanger3d' | 'photo' | 'teknis'>('profile3d')
 const hoveredSwatch = ref<ParaParaColorSwatch | null>(null)
 
 // 3D Model Viewer References
@@ -55,38 +55,68 @@ interface PbrConfig {
   metallic: number
 }
 
-// 5 Official Colors mapped to GLB PBR material parameters
+// 9 Official Colors mapped to GLB PBR material parameters
 const colorPbrMap: Record<string, PbrConfig> = {
-  'swatch-acacia': {
-    factor: [0.76, 0.46, 0.28, 1.0],
+  'swatch-cherry-wood': {
+    factor: [0.84, 0.67, 0.42, 1.0],
     useTexture: true,
     roughness: 0.45,
     metallic: 0.05
   },
-  'swatch-black': {
-    factor: [0.02, 0.02, 0.02, 1.0],
+  'swatch-acacia-wood-cherry': {
+    factor: [0.48, 0.35, 0.29, 1.0],
+    useTexture: true,
+    roughness: 0.45,
+    metallic: 0.05
+  },
+  'swatch-cherry-wood-bubble': {
+    factor: [0.22, 0.16, 0.13, 1.0],
+    useTexture: true,
+    roughness: 0.45,
+    metallic: 0.05
+  },
+  'swatch-tobac-brown': {
+    factor: [0.29, 0.22, 0.19, 1.0],
     useTexture: false,
-    roughness: 0.5,
+    roughness: 0.45,
     metallic: 0.08
   },
-  'swatch-grey': {
-    factor: [0.55, 0.56, 0.58, 1.0],
+  'swatch-angsana-stone': {
+    factor: [0.65, 0.62, 0.57, 1.0],
+    useTexture: false,
+    roughness: 0.45,
+    metallic: 0.12
+  },
+  'swatch-armour-grey': {
+    factor: [0.57, 0.58, 0.56, 1.0],
     useTexture: false,
     roughness: 0.45,
     metallic: 0.15
   },
-  'swatch-white': {
+  'swatch-coklat-konoweha': {
+    factor: [0.84, 0.79, 0.71, 1.0],
+    useTexture: false,
+    roughness: 0.40,
+    metallic: 0.06
+  },
+  'swatch-putih-patanu': {
     factor: [0.96, 0.96, 0.96, 1.0],
     useTexture: false,
     roughness: 0.35,
     metallic: 0.05
   },
-  'swatch-cherry': {
-    factor: [0.92, 0.65, 0.42, 1.0],
-    useTexture: true,
-    roughness: 0.45,
-    metallic: 0.05
-  }
+  'swatch-hitam-riam': {
+    factor: [0.14, 0.16, 0.17, 1.0],
+    useTexture: false,
+    roughness: 0.50,
+    metallic: 0.08
+  },
+  // Backward compatibility
+  'swatch-acacia': { factor: [0.48, 0.35, 0.29, 1.0], useTexture: true, roughness: 0.45, metallic: 0.05 },
+  'swatch-black': { factor: [0.14, 0.16, 0.17, 1.0], useTexture: false, roughness: 0.50, metallic: 0.08 },
+  'swatch-grey': { factor: [0.57, 0.58, 0.56, 1.0], useTexture: false, roughness: 0.45, metallic: 0.15 },
+  'swatch-white': { factor: [0.96, 0.96, 0.96, 1.0], useTexture: false, roughness: 0.35, metallic: 0.05 },
+  'swatch-cherry': { factor: [0.84, 0.67, 0.42, 1.0], useTexture: true, roughness: 0.45, metallic: 0.05 }
 }
 
 const applyColorToModel = (swatch: ParaParaColorSwatch) => {
@@ -163,7 +193,7 @@ watch(activeView, () => {
 })
 
 const toggleFullscreen = () => {
-  const mv = modelViewerRef.value
+  const mv = activeView.value === 'hanger3d' ? hangerViewerRef.value : modelViewerRef.value
   if (!mv) return
 
   if (document.fullscreenElement) {
@@ -174,9 +204,9 @@ const toggleFullscreen = () => {
 }
 
 const resetCamera = () => {
-  const mv = modelViewerRef.value
+  const mv = activeView.value === 'hanger3d' ? hangerViewerRef.value : modelViewerRef.value
   if (mv) {
-    mv.cameraOrbit = '45deg 65deg auto'
+    mv.cameraOrbit = activeView.value === 'hanger3d' ? '30deg 60deg auto' : '45deg 65deg auto'
     mv.jumpCameraToGoal?.()
   }
 }
@@ -216,12 +246,12 @@ onMounted(() => {
 
 <template>
   <section id="Spesifikasi" class="w-full py-2 sm:py-4 scroll-mt-28">
-    <!-- Judul Section Spesifikasi (Figma) -->
+    <!-- Judul Section Spesifikasi -->
     <h2 data-reveal="fade-up" class="text-center text-xl sm:text-2xl font-bold text-slate-800 mb-8 sm:mb-10 tracking-tight">
       {{ isEn ? 'Specifications' : 'Spesifikasi' }}
     </h2>
 
-    <!-- Key Metrics 4-Column Bar: Figma Design (Clean, Borderless, Vertical Dividers, Straight Aligned) -->
+    <!-- Key Metrics 4-Column Bar: 4 Official Profiles from Brochure Image 2 -->
     <div
       v-if="metrics && metrics.length > 0"
       data-reveal-group="fade-up"
@@ -257,10 +287,10 @@ onMounted(() => {
       </div>
     </div>
 
-    <!-- Main 2-Column Section: 3D Model Viewer (Left) + Specifications & Swatches (Right) -->
+    <!-- Main 2-Column Section: 3D Model Viewer / Technical Diagram (Left) + Specifications & Swatches (Right) -->
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-10 items-center">
-      <!-- LEFT COLUMN: Interactive 3D Model / Photo Viewer -->
-      <div data-reveal="fade-right" class="relative w-full aspect-square sm:aspect-[4/3] lg:aspect-auto lg:h-[360px] flex items-center justify-center group">
+      <!-- LEFT COLUMN: Interactive 3D Model / Technical Drawing / Photo Viewer -->
+      <div data-reveal="fade-right" class="relative w-full aspect-square sm:aspect-[4/3] lg:aspect-auto lg:h-[370px] flex items-center justify-center group bg-slate-50/60 rounded-2xl border border-slate-200/70 p-2 overflow-hidden">
         <!-- View Mode Segmented Switcher (Top Left) -->
         <div class="absolute top-3 left-3 z-20 flex items-center bg-white/95 backdrop-blur-xs border border-slate-200/90 rounded-lg p-0.5 shadow-2xs">
           <button
@@ -278,6 +308,14 @@ onMounted(() => {
             :class="activeView === 'hanger3d' ? 'bg-red-600 text-white shadow-xs' : 'text-slate-600 hover:text-slate-900'"
           >
             3D Hanger
+          </button>
+          <button
+            type="button"
+            @click="activeView = 'teknis'"
+            class="px-2.5 py-1 text-[11px] font-semibold rounded-md transition-all cursor-pointer focus:outline-none"
+            :class="activeView === 'teknis' ? 'bg-red-600 text-white shadow-xs' : 'text-slate-600 hover:text-slate-900'"
+          >
+            {{ isEn ? 'Technical' : 'Teknis' }}
           </button>
           <button
             type="button"
@@ -354,8 +392,17 @@ onMounted(() => {
           class="w-full h-full bg-transparent focus:outline-none"
           style="--poster-color: transparent;"
         >
-          <!-- Controls: Fullscreen -->
+          <!-- Controls: Reset Camera & Fullscreen -->
           <div class="absolute bottom-3 right-3 z-10 flex items-center gap-1.5">
+            <button
+              type="button"
+              @click="resetCamera"
+              class="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-white/95 hover:bg-white text-slate-700 hover:text-red-600 shadow-sm hover:shadow border border-slate-200/90 flex items-center justify-center transition-all cursor-pointer focus:outline-none"
+              :title="isEn ? 'Reset 3D View' : 'Reset Tampilan 3D'"
+              :aria-label="isEn ? 'Reset Camera Position' : 'Reset Posisi Kamera'"
+            >
+              <RotateCcw :size="15" />
+            </button>
             <button
               type="button"
               @click="toggleFullscreen"
@@ -368,7 +415,24 @@ onMounted(() => {
           </div>
         </model-viewer>
 
-        <!-- 3. Photo View: Clean Studio Render matching Active Color -->
+        <!-- 3. Technical Drawing Diagram View (Partisi 4 Tipe) -->
+        <div v-else-if="activeView === 'teknis'" class="w-full h-full flex flex-col items-center justify-center p-3 relative">
+          <img
+            :src="technicalProfileImage"
+            alt="Gambar Teknis Para-Para Partisi"
+            class="w-full h-auto max-h-[85%] object-contain"
+          />
+          <button
+            type="button"
+            @click="emit('open-technical-drawing')"
+            class="mt-2 text-xs font-semibold text-red-600 hover:text-red-700 underline inline-flex items-center gap-1 cursor-pointer"
+          >
+            <FileText :size="13" />
+            {{ isEn ? 'Enlarge Full Technical Drawing' : 'Perbesar Gambar Teknis Lengkap' }}
+          </button>
+        </div>
+
+        <!-- 4. Photo View: Clean Studio Render matching Active Color -->
         <div v-else class="w-full h-full flex items-center justify-center p-6">
           <Transition name="fade" mode="out-in">
             <img
@@ -380,8 +444,11 @@ onMounted(() => {
           </Transition>
         </div>
 
-        <!-- Current Color Badge Overlay (Bottom Left) -->
-        <div class="absolute bottom-3 left-3 bg-white/90 backdrop-blur-xs border border-slate-200/80 rounded-lg px-2.5 py-1 flex items-center gap-1.5 shadow-2xs z-10">
+        <!-- Current Color Badge Overlay (Bottom Left, visible in 3D & Photo modes) -->
+        <div
+          v-if="activeView !== 'teknis'"
+          class="absolute bottom-3 left-3 bg-white/90 backdrop-blur-xs border border-slate-200/80 rounded-lg px-2.5 py-1 flex items-center gap-1.5 shadow-2xs z-10"
+        >
           <span class="w-2.5 h-2.5 rounded-full border border-black/10 shrink-0" :style="{ backgroundImage: `url(${activeColor.bgPattern})`, backgroundSize: 'cover' }"></span>
           <span class="text-[11px] font-semibold text-slate-700">
             {{ activeColor.name }}
@@ -391,16 +458,17 @@ onMounted(() => {
 
       <!-- RIGHT COLUMN: Real Typography Specifications & Color Selector -->
       <div data-reveal="fade-left" data-reveal-delay="100" class="flex flex-col justify-center space-y-5 sm:space-y-6">
-        <!-- Parameter Specifications (Clean Typography) -->
-        <div v-if="materialSpecs && materialSpecs.length" class="space-y-3.5 sm:space-y-4">
+        <!-- Parameter Specifications (Clean Typography from Brochure Image 2) -->
+        <div v-if="materialSpecs && materialSpecs.length" class="space-y-3 sm:space-y-3.5">
           <div
             v-for="item in materialSpecs"
             :key="item.label"
+            class="border-b border-slate-100 pb-2.5 last:border-b-0 last:pb-0"
           >
             <div class="text-xs sm:text-sm font-normal text-slate-500 mb-0.5">
               {{ item.label }}
             </div>
-            <div class="text-lg sm:text-xl font-bold text-slate-900 tracking-tight leading-snug">
+            <div class="text-base sm:text-lg lg:text-xl font-bold text-slate-900 tracking-tight leading-snug">
               {{ item.value }}
             </div>
             <div v-if="item.sublabel" class="text-[11px] sm:text-xs text-slate-500 font-normal mt-0.5">
@@ -409,15 +477,15 @@ onMounted(() => {
           </div>
         </div>
 
-        <!-- 4. Interactive Color Swatches Row -->
+        <!-- 4. Interactive Color Swatches Row (9 Official Colors from Image 2) -->
         <div class="pt-1">
-          <div class="flex items-center gap-2.5 sm:gap-3 flex-wrap">
+          <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3">
             <span class="text-xs font-bold text-slate-700 shrink-0">
-              {{ isEn ? 'Color' : 'Warna' }}
+              {{ isEn ? 'Color Options (9 Colors):' : 'Pilihan Warna (9 Warna):' }}
             </span>
 
-            <!-- Rounded Pill Capsule holding the circular swatches -->
-            <div class="inline-flex items-center justify-center gap-2 bg-slate-100/90 border border-slate-200/80 rounded-full px-3 py-2 shadow-inner">
+            <!-- Rounded Pill Capsule holding the 9 circular swatches -->
+            <div class="inline-flex items-center justify-start sm:justify-center gap-2 bg-slate-100/90 border border-slate-200/80 rounded-2xl sm:rounded-full px-3 py-2 shadow-inner flex-wrap">
               <div
                 v-for="swatch in swatches"
                 :key="swatch.id"
@@ -446,15 +514,18 @@ onMounted(() => {
                 <!-- Floating Hover / Active Preview Tooltip Popup -->
                 <div
                   v-show="hoveredSwatch?.id === swatch.id"
-                  class="absolute bottom-full left-1/2 -translate-x-1/2 mb-2.5 w-32 p-1.5 bg-white rounded-xl shadow-xl border border-slate-200/90 z-30 transition-all duration-150 pointer-events-none"
+                  class="absolute bottom-full left-1/2 -translate-x-1/2 mb-2.5 w-36 p-2 bg-white rounded-xl shadow-xl border border-slate-200/90 z-30 transition-all duration-150 pointer-events-none text-center"
                 >
-                  <div class="w-full rounded-lg overflow-hidden bg-slate-50/80 flex items-center justify-center p-0.5">
+                  <div class="w-full h-10 rounded-lg overflow-hidden bg-slate-50/80 flex items-center justify-center mb-1">
                     <img
-                      :src="swatch.maskImage"
+                      :src="swatch.bgPattern"
                       :alt="swatch.name"
-                      class="w-full h-auto object-contain drop-shadow-2xs"
+                      class="w-full h-full object-cover"
                     />
                   </div>
+                  <span class="text-[11px] font-bold text-slate-800 leading-tight block">
+                    {{ swatch.name }}
+                  </span>
                   <!-- Tooltip Arrow -->
                   <div class="absolute -bottom-1 left-1/2 -translate-x-1/2 w-2 h-2 bg-white rotate-45 border-b border-r border-slate-200"></div>
                 </div>
@@ -462,11 +533,27 @@ onMounted(() => {
             </div>
           </div>
 
-          <!-- Color Footnote -->
-          <div class="mt-2">
+          <!-- Color Active Label & Footnote -->
+          <div class="mt-2 flex items-center justify-between flex-wrap gap-1">
+            <span class="text-xs font-semibold text-slate-700">
+              {{ activeColor.name }}
+              <span v-if="activeColor.description" class="text-slate-400 font-normal"> - {{ activeColor.description }}</span>
+            </span>
             <span class="text-[11px] text-slate-400 italic font-medium block">
               {{ isEn ? '*Colors upon request' : '*Warna sesuai pemesanan' }}
             </span>
+          </div>
+
+          <!-- Quick Technical Drawing Button -->
+          <div class="mt-4 pt-3 border-t border-slate-100 flex items-center gap-3">
+            <button
+              type="button"
+              @click="emit('open-technical-drawing')"
+              class="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold text-red-600 bg-red-50 hover:bg-red-100 rounded-lg border border-red-200 transition-colors cursor-pointer"
+            >
+              <FileText :size="14" />
+              {{ isEn ? 'View Technical Drawing (Partisi & Hanger)' : 'Lihat Gambar Teknis (Partisi & Hanger)' }}
+            </button>
           </div>
         </div>
       </div>

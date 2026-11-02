@@ -42,10 +42,10 @@ export function usePintuRuanganProduct() {
   ])
 
   const keyMetrics = computed(() => [
-    { label: isEn.value ? 'Width' : 'Lebar', value: '90 cm' },
-    { label: isEn.value ? 'Height' : 'Tinggi', value: '210 cm' },
-    { label: isEn.value ? 'Dimensions' : 'Dimensi', value: isEn.value ? 'Custom' : 'Custom' },
-    { label: isEn.value ? 'Thickness' : 'Ketebalan', value: '0.55 mm' },
+    { label: isEn.value ? 'Opening Dimensions' : 'Dimensi Rong', value: '900 × 2100 mm' },
+    { label: isEn.value ? 'Door Dimensions' : 'Dimensi Pintu', value: '830 × 2050 mm' },
+    { label: isEn.value ? 'Door Thickness' : 'Tebal Pintu', value: '35 × 0.55 mm' },
+    { label: isEn.value ? 'Size' : 'Ukuran', value: 'Custom' },
   ])
 
   const productData = computed(() => ({
@@ -205,8 +205,10 @@ export function usePintuRuanganProduct() {
     {
       id: 'f3',
       icon: '/assets/img/icon/width 1.png',
-      title: isEn.value ? 'Custom Size Upon Request' : 'Ukuran sesuai permintaan',
-      description: 'Custom'
+      title: isEn.value ? 'Custom Size' : 'Ukuran Custom',
+      description: isEn.value
+        ? 'Custom sizes can be made to meet specific architectural requirements'
+        : 'Ukuran dapat disesuaikan menurut kebutuhan proyek dan arsitektur bangunan'
     },
     {
       id: 'f4',

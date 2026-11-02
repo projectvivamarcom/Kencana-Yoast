@@ -59,7 +59,7 @@ export const useCeilingProduct = () => {
   const keyMetrics = computed<CeilingMetric[]>(() => [
     { label: isEn.value ? 'Effective Width' : 'Lebar Efektif', value: '210 mm' },
     { label: isEn.value ? 'Profile Height' : 'Tinggi Gelombang', value: '10 mm' },
-    { label: isEn.value ? 'Maximum Length' : 'Panjang Maximum', value: '3 M' },
+    { label: isEn.value ? 'Maximum Length' : 'Panjang Maksimum', value: '3 Meter' },
     { label: isEn.value ? 'Thickness' : 'Ketebalan', value: '(0.30 – 0.60) mm' },
   ])
 
@@ -77,55 +77,33 @@ export const useCeilingProduct = () => {
   const features = computed<CeilingFeatureItem[]>(() => [
     {
       id: 'f1',
-      icon: '/assets/icons/1.png',
-      title: isEn.value ? 'Faster & easier installation' : 'Pemasangan lebih praktis & cepat',
-      description: isEn.value ? 'Panel-shaped for hassle-free installation' : 'Berbentuk panel yang mudah untuk pemasangan'
+      icon: '/assets/img/icon/bug_690870 1 [Vectorized].png',
+      title: isEn.value ? 'Termite Resistant' : 'Anti Rayap',
+      description: isEn.value ? 'Made from galvalume material.' : 'Terbuat dari bahan galvalum.'
     },
     {
       id: 'f2',
-      icon: '/assets/icons/2.png',
-      title: isEn.value ? 'Cost-efficient installation' : 'Biaya pemasangan lebih efisien',
-      description: isEn.value ? 'Faster assembly due to minimal accessories' : 'Pemasangan lebih cepat karena minim aksesoris'
+      icon: '/assets/img/icon/shield (6) 1.png',
+      title: isEn.value ? 'Durable' : 'Awet',
+      description: isEn.value
+        ? 'High quality lightweight steel material, longer service life.'
+        : 'Material baja ringan berkualitas tinggi, usia penggunaan lebih tahan lama.'
     },
     {
       id: 'f3',
-      icon: '/assets/icons/3.png',
-      title: isEn.value ? 'Custom length to order' : 'Panjang sesuai pesanan',
-      description: isEn.value ? 'Tailored to room specifications' : 'Sesuai kebutuhan ruangan'
+      icon: '/assets/img/icon/healthcare 1.png',
+      title: isEn.value ? 'Maintenance-Free' : 'Bebas Perawatan',
+      description: isEn.value
+        ? 'Reduces the cost and time required for routine maintenance.'
+        : 'Mengurangi biaya dan waktu yang dibutuhkan untuk pemeliharaan rutin.'
     },
     {
       id: 'f4',
-      icon: '/assets/icons/4.png',
-      title: isEn.value ? 'Extended lifespan' : 'Umur pakai lebih lama',
-      description: isEn.value ? 'Manufactured with lightweight steel material' : 'Karena dari bahan baja ringan'
-    },
-    {
-      id: 'f5',
-      icon: '/assets/icons/5.png',
-      title: isEn.value ? 'Maintenance free' : 'Bebas perawatan'
-    },
-    {
-      id: 'f6',
-      icon: '/assets/icons/6.png',
-      title: isEn.value ? 'No painting needed' : 'Tidak perlu dicat',
-      description: isEn.value ? 'Pre-finished colored materials' : 'Memakai bahan warna'
-    },
-    {
-      id: 'f7',
-      icon: '/assets/icons/7.png',
-      title: isEn.value ? 'Mold & termite proof' : 'Anti jamur & rayap',
-      description: isEn.value ? 'Materials resistant to mold and rot' : 'Bahan yang dipakai anti jamur'
-    },
-    {
-      id: 'f8',
-      icon: '/assets/icons/8.png',
-      title: isEn.value ? 'Rust resistant' : 'Tahan Karat',
-      description: isEn.value ? 'Using premium quality coated steel' : 'Memakai bahan yang berkualitas'
-    },
-    {
-      id: 'f9',
-      icon: '/assets/icons/9.png',
-      title: isEn.value ? 'Seamless and neat joints' : 'Sambungan yang tertutup dan rapi'
+      icon: '/assets/img/icon/practice 1.png',
+      title: isEn.value ? 'Practical Installation' : 'Pemasangan Praktis',
+      description: isEn.value
+        ? 'Panel shape facilitates quick and easy installation.'
+        : 'Bentuk panel memudahkan pada saat pemasangan.'
     }
   ])
 
@@ -149,44 +127,12 @@ export const useCeilingProduct = () => {
 
   const colorSwatches = computed<ColorSwatchItem[]>(() => [
     {
-      id: 'color-black',
-      name: 'Black',
-      bgPattern: '/assets/img/color/Group-48096290-1.png',
-      maskImage: '/assets/img/color/hitam.png',
-      hex: '#212020',
-      description: isEn.value ? 'Classy & modern charcoal black finish' : 'Finishing hitam arang berkelas & modern'
-    },
-    {
-      id: 'color-cherry-wood',
-      name: 'Cherry Wood',
-      bgPattern: '/assets/img/color/Group-48096295-1-1.png',
-      maskImage: '/assets/img/color/cherry.png',
-      hex: '#EB8538',
-      description: isEn.value ? 'Natural warm cherry wood grain finish' : 'Finishing serat kayu cherry bernuansa hangat alami'
-    },
-    {
       id: 'color-acacia-wood-cherry',
-      name: 'Acacia Wood Cherry',
+      name: 'Acasia Wood Cherry',
       bgPattern: '/assets/img/color/Group-48096289-2.png',
       maskImage: '/assets/img/color/acacia.png',
       hex: '#96613D',
       description: isEn.value ? 'Exotic and luxurious acacia wood grain finish' : 'Finishing serat kayu akasia eksotis nan mewah'
-    },
-    {
-      id: 'color-white',
-      name: 'White',
-      bgPattern: '/assets/img/color/Group-48096293-7.png',
-      maskImage: '/assets/img/color/white.png',
-      hex: '#FFFFFF',
-      description: isEn.value ? 'Bright, clean & elegant pure white finish' : 'Finishing putih bersih elegan & terang'
-    },
-    {
-      id: 'color-grey',
-      name: 'Grey',
-      bgPattern: '/assets/img/color/Group-48096292-1.png',
-      maskImage: '/assets/img/color/abuabu.png',
-      hex: '#A09E9D',
-      description: isEn.value ? 'Neutral contemporary minimalist grey finish' : 'Finishing abu-abu netral minimalis kontemporer'
     },
     {
       id: 'color-cherry-wood-bubble',
@@ -195,6 +141,14 @@ export const useCeilingProduct = () => {
       maskImage: '/assets/img/color/cherrywood.png',
       hex: '#8C5731',
       description: isEn.value ? 'Classic deep tone cherry wood bubble finish' : 'Finishing serat kayu cherry bubble klasik bernuansa dalam'
+    },
+    {
+      id: 'color-cherry-wood',
+      name: 'Cherry Wood',
+      bgPattern: '/assets/img/color/Group-48096295-1-1.png',
+      maskImage: '/assets/img/color/cherry.png',
+      hex: '#EB8538',
+      description: isEn.value ? 'Natural warm cherry wood grain finish' : 'Finishing serat kayu cherry bernuansa hangat alami'
     },
     {
       id: 'color-hair-line-gold',
@@ -211,6 +165,30 @@ export const useCeilingProduct = () => {
       maskImage: '/assets/img/color/zincmetal.png',
       hex: '#625246',
       description: isEn.value ? 'Industrial tough zinc metal grey finish' : 'Finishing logam zinc abu-abu tangguh bernuansa industrial'
+    },
+    {
+      id: 'color-white',
+      name: 'White',
+      bgPattern: '/assets/img/color/Group-48096293-7.png',
+      maskImage: '/assets/img/color/white.png',
+      hex: '#FFFFFF',
+      description: isEn.value ? 'Bright, clean & elegant pure white finish' : 'Finishing putih bersih elegan & terang'
+    },
+    {
+      id: 'color-black',
+      name: 'Black',
+      bgPattern: '/assets/img/color/Group-48096290-1.png',
+      maskImage: '/assets/img/color/hitam.png',
+      hex: '#212020',
+      description: isEn.value ? 'Classy & modern charcoal black finish' : 'Finishing hitam arang berkelas & modern'
+    },
+    {
+      id: 'color-grey',
+      name: 'Grey',
+      bgPattern: '/assets/img/color/Group-48096292-1.png',
+      maskImage: '/assets/img/color/abuabu.png',
+      hex: '#A09E9D',
+      description: isEn.value ? 'Neutral contemporary minimalist grey finish' : 'Finishing abu-abu netral minimalis kontemporer'
     }
   ])
 

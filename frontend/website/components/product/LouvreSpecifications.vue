@@ -26,7 +26,9 @@ const props = defineProps<{
 
 const modelViewerRef = ref<any>(null)
 const isModelLoaded = ref(false)
-const activeSwatch = ref<LouvreColorSwatch>(props.swatches[1] || props.swatches[0])
+const activeSwatch = ref<LouvreColorSwatch>(
+  props.swatches.find(s => s.id === 'swatch-4' || /coral/i.test(s.name)) || props.swatches[0]
+)
 const hoveredSwatch = ref<LouvreColorSwatch | null>(null)
 
 interface ColorVariantData {
@@ -37,30 +39,60 @@ interface ColorVariantData {
 
 const colorConfig: Record<string, ColorVariantData> = {
   'swatch-1': {
-    factor: [0.32, 0.32, 0.34, 1.0], // Titanium (Dark Brushed Steel)
+    factor: [0.22, 0.22, 0.24, 1.0], // Titanium (Brushed light metallic steel)
     roughness: 0.45,
     metallic: 0.6
   },
   'swatch-2': {
-    factor: [0.82, 0.82, 0.84, 1.0], // Netral (Silver Zinium Galvalum)
-    roughness: 0.4,
-    metallic: 0.5
+    factor: [0.92, 0.90, 0.85, 1.0], // Off White (Warm architectural off-white)
+    roughness: 0.55,
+    metallic: 0.02
   },
   'swatch-3': {
-    factor: [1.0, 1.0, 1.0, 1.0], // White (Pure Architectural White)
-    roughness: 0.2,
-    metallic: 0.0
+    factor: [0.45, 0.45, 0.46, 1.0], // Netral (Natural Zinium aluminium-zinc)
+    roughness: 0.42,
+    metallic: 0.55
   },
   'swatch-4': {
-    factor: [0.10, 0.88, 0.52, 1.0], // Mintsea Green (Vibrant Mint/Emerald Green)
-    roughness: 0.35,
+    factor: [0.02, 0.24, 0.43, 1.0], // Coral Blue (Vibrant Oceanic Coral Blue)
+    roughness: 0.65,
     metallic: 0.05
   },
   'swatch-5': {
-    factor: [0.06, 0.50, 0.95, 1.0], // Coral Blue (Vibrant Oceanic Coral Blue)
-    roughness: 0.35,
+    factor: [0.05, 0.45, 0.25, 1.0], // Mintsea Green (Fresh Mintsea Green)
+    roughness: 0.65,
     metallic: 0.05
-  }
+  },
+  'swatch-6': {
+    factor: [0.035, 0.04, 0.04, 1.0], // Cape Charcoal (Dark Charcoal Slate)
+    roughness: 0.65,
+    metallic: 0.05
+  },
+  'swatch-7': {
+    factor: [0.35, 0.03, 0.04, 1.0], // Heritage Red (Classic Heritage Red)
+    roughness: 0.65,
+    metallic: 0.05
+  },
+  'swatch-8': {
+    factor: [0.08, 0.045, 0.03, 1.0], // Tobac Brown (Warm Tobacco Brown)
+    roughness: 0.65,
+    metallic: 0.05
+  },
+  'swatch-9': {
+    factor: [0.012, 0.013, 0.015, 1.0], // Night Sky (Deep Midnight Black)
+    roughness: 0.65,
+    metallic: 0.05
+  },
+  'titanium': { factor: [0.22, 0.22, 0.24, 1.0], roughness: 0.45, metallic: 0.6 },
+  'off white': { factor: [0.92, 0.90, 0.85, 1.0], roughness: 0.55, metallic: 0.02 },
+  'netral': { factor: [0.45, 0.45, 0.46, 1.0], roughness: 0.42, metallic: 0.55 },
+  'neutral': { factor: [0.45, 0.45, 0.46, 1.0], roughness: 0.42, metallic: 0.55 },
+  'coral blue': { factor: [0.02, 0.24, 0.43, 1.0], roughness: 0.65, metallic: 0.05 },
+  'mintsea green': { factor: [0.05, 0.45, 0.25, 1.0], roughness: 0.65, metallic: 0.05 },
+  'cape charcoal': { factor: [0.035, 0.04, 0.04, 1.0], roughness: 0.65, metallic: 0.05 },
+  'heritage red': { factor: [0.35, 0.03, 0.04, 1.0], roughness: 0.65, metallic: 0.05 },
+  'tobac brown': { factor: [0.08, 0.045, 0.03, 1.0], roughness: 0.65, metallic: 0.05 },
+  'night sky': { factor: [0.012, 0.013, 0.015, 1.0], roughness: 0.65, metallic: 0.05 }
 }
 
 const applyColorToModel = (swatch: LouvreColorSwatch) => {
@@ -68,7 +100,7 @@ const applyColorToModel = (swatch: LouvreColorSwatch) => {
   const mv = modelViewerRef.value
   if (!mv || !mv.model) return
 
-  const cfg = colorConfig[swatch.id] || { factor: [1, 1, 1, 1], roughness: 0.5, metallic: 0.5 }
+  const cfg = colorConfig[swatch.id] || colorConfig[swatch.name?.toLowerCase()] || { factor: [1, 1, 1, 1], roughness: 0.5, metallic: 0.5 }
 
   try {
     const materials = mv.model.materials || []
@@ -95,16 +127,22 @@ const selectSwatch = (swatch: LouvreColorSwatch) => {
   applyColorToModel(swatch)
 }
 
+const handleModelLoad = () => {
+  isModelLoaded.value = true
+  if (activeSwatch.value) {
+    applyColorToModel(activeSwatch.value)
+  }
+}
+
 onMounted(() => {
   nextTick(() => {
     const mv = modelViewerRef.value
     if (mv) {
-      mv.addEventListener('load', () => {
-        isModelLoaded.value = true
-        if (activeSwatch.value) {
-          applyColorToModel(activeSwatch.value)
-        }
-      })
+      if (mv.loaded) {
+        handleModelLoad()
+      } else {
+        mv.addEventListener('load', handleModelLoad, { once: true })
+      }
     }
   })
 })
@@ -187,7 +225,9 @@ const resetCamera = () => {
           rotation-per-second="18deg"
           shadow-intensity="1"
           shadow-softness="0.75"
-          exposure="1.08"
+          exposure="1.0"
+          environment-image="neutral"
+          tone-mapping="neutral"
           camera-orbit="40deg 60deg auto"
           min-camera-orbit="auto auto auto"
           max-camera-orbit="auto auto auto"
@@ -196,7 +236,7 @@ const resetCamera = () => {
           interaction-prompt="none"
           class="w-full h-full bg-transparent focus:outline-none cursor-grab active:cursor-grabbing"
           style="--poster-color: transparent;"
-          @load="isModelLoaded = true"
+          @load="handleModelLoad"
         >
           <!-- Bottom-Right Controls: Reset Camera & Fullscreen Button -->
           <div class="absolute bottom-2.5 right-2.5 sm:bottom-3 sm:right-3 z-10 flex items-center gap-1.5">
