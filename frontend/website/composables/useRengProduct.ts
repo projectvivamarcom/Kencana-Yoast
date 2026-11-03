@@ -50,15 +50,11 @@ export const useRengProduct = () => {
   const specDetails = computed<RoofingSpecDetail[]>(() => [
     {
       label: isEn.value ? 'Material Standard' : 'SNI Bahan',
-      value: '4096:2019',
-      sublabel: isEn.value ? 'Quality tested material' : 'Bahan yang sudah teruji kualitasnya'
+      value: '4096:2019'
     },
     {
       label: isEn.value ? 'Profile Standard' : 'SNI Profil',
-      value: 'SNI 8399:2017',
-      sublabel: isEn.value
-        ? 'Guarantees minimum AZ/AS100 material and certified product thickness'
-        : 'Menjamin bahan material yang digunakan minimum AZ/AS100 dan ketebalan produk terjamin'
+      value: 'SNI 8399:2017'
     },
     {
       label: isEn.value ? 'Asymmetric Design' : 'Bentuk Desain',

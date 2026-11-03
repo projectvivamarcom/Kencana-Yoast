@@ -403,9 +403,7 @@ const resetCamera = () => {
             <div v-if="item.value" class="text-lg sm:text-xl font-bold text-slate-900 tracking-tight leading-snug">
               {{ item.value }}
             </div>
-            <div v-if="item.sublabel" class="text-[11px] sm:text-xs text-slate-500 font-normal mt-0.5">
-              {{ item.sublabel }}
-            </div>
+
           </div>
         </div>
 

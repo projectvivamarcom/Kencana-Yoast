@@ -91,12 +91,10 @@ export const useKanalCProduct = () => {
     {
       label: 'SNI Bahan',
       value: '4096:2019',
-      sublabel: 'Bahan yang sudah teruji kualitasnya'
     },
     {
       label: 'SNI Profil',
       value: 'SNI 8399:2017',
-      sublabel: 'Menjamin bahan material yang digunakan minimum AZ/AS100 dan ketebalan produk terjamin'
     },
     {
       label: 'Lapisan Pelindung',

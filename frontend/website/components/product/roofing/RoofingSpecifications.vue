@@ -611,9 +611,7 @@ watch(activeModelIndex, () => {
                 <div class="text-lg sm:text-xl font-bold text-slate-900 tracking-tight leading-snug">
                   {{ translateValue(entry.value) }}
                 </div>
-                <div v-if="entry.sublabel" class="text-[11px] sm:text-xs text-slate-500 font-normal mt-0.5">
-                  {{ translateValue(entry.sublabel) }}
-                </div>
+
               </div>
             </div>
 
@@ -622,9 +620,7 @@ watch(activeModelIndex, () => {
               <div v-if="item.value" class="text-lg sm:text-xl font-bold text-slate-900 tracking-tight leading-snug">
                 {{ translateValue(item.value) }}
               </div>
-              <div v-if="item.sublabel" class="text-[11px] sm:text-xs text-slate-500 font-normal mt-0.5" :class="item.sublabelClass">
-                {{ translateValue(item.sublabel) }}
-              </div>
+
             </template>
           </div>
         </div>
@@ -639,9 +635,7 @@ watch(activeModelIndex, () => {
             <h2 class="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
               {{ materialName }}
             </h2>
-            <p v-if="materialSub" class="text-xs text-slate-500 font-medium">
-              {{ materialSub }}
-            </p>
+
           </div>
 
           <!-- 2. SNI Material -->
