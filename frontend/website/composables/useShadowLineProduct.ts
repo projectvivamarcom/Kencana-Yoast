@@ -101,10 +101,10 @@ export const useShadowLineProduct = () => {
 
   // Bottom 4-Column Key Metrics Bar matching specification image
   const keyMetrics = computed<RoofingMetric[]>(() => [
-    { label: isEn.value ? 'Size' : 'Ukuran', value: '10 x 10 mm' },
+    { label: isEn.value ? 'Reveal Gap Size' : 'Ukuran Celah', value: '(10 x 10) mm' },
     { label: isEn.value ? 'Thickness' : 'Ketebalan', value: '0.35 - 0.50 mm' },
-    { label: isEn.value ? 'Material' : 'Bahan', value: 'Zinium G550' },
-    { label: isEn.value ? 'Length' : 'Panjang', value: isEn.value ? '3 m' : '3 m' },
+    { label: isEn.value ? 'Length' : 'Panjang', value: isEn.value ? '3.00 Meters' : '3.00 Meter' },
+    { label: isEn.value ? 'Profile Shape' : 'Bentuk Profil', value: isEn.value ? 'Precision Z-Profile' : 'Profil Z Presisi' }
   ])
 
   // Compact 4-Row Specifications
@@ -125,20 +125,9 @@ export const useShadowLineProduct = () => {
   // Parameter specifications (right side beside 3D viewer)
   const specDetails = computed<RoofingSpecDetail[]>(() => [
     {
-      label: isEn.value ? 'Reveal Gap Size' : 'Ukuran Celah (Shadow Gap)',
-      value: '(10 x 10) mm'
-    },
-    {
-      label: isEn.value ? 'Thickness' : 'Ketebalan',
-      value: '0.35 - 0.50 mm'
-    },
-    {
       label: isEn.value ? 'Material' : 'Bahan',
-      value: 'Zinium® G550'
-    },
-    {
-      label: isEn.value ? 'Standard Length' : 'Panjang Standar',
-      value: isEn.value ? '3.00 Meters' : '3.00 Meter'
+      value: 'Zinium® G550',
+      sublabel: isEn.value ? 'Minimum yield strength 5500 kg/cm²' : 'Tegangan leleh minimum 5500 kg/cm²'
     },
     {
       label: 'SNI Material',
@@ -147,6 +136,14 @@ export const useShadowLineProduct = () => {
     {
       label: isEn.value ? 'Protective Coating' : 'Lapisan Pelindung',
       value: 'Zinc – Aluminium'
+    },
+    {
+      label: isEn.value ? 'Architectural Effect' : 'Efek Arsitektural',
+      value: isEn.value ? 'Modern Shadow Gap (Floating Ceiling)' : 'Celah Tali Air Modern & Anti Retak Sudut'
+    },
+    {
+      label: isEn.value ? 'Ceiling Interface' : 'Aplikasi Pertemuan',
+      value: isEn.value ? 'Gypsum Board to Masonry Wall Border' : 'Batas Pertemuan Plafon Gypsum & Dinding'
     }
   ])
 

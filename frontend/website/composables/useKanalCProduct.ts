@@ -78,16 +78,15 @@ export const useKanalCProduct = () => {
   const keyMetrics: RoofingMetric[] = [
     { label: 'Panjang', value: '6 Meter' },
     { label: 'Ketebalan', value: '(0.45 – 1.00) mm' },
-    { label: 'SNI Bahan', value: '4096:2019' },
-    { label: 'SNI Profil', value: 'SNI 8399:2017' },
+    { label: 'Tinggi Profil', value: 'C75 & C80 mm' },
+    { label: 'Bahan Baja', value: 'Zinium® G550' }
   ]
 
   // Parameter specifications (right side beside 3D viewer) matching Image 1
   const specDetails: RoofingSpecDetail[] = [
     {
-      label: 'Material',
-      value: 'Zinium® G550',
-      sublabel: 'Tegangan leleh minimum 5500 kg/cm2'
+      label: 'Tipe Profil',
+      value: 'Kanal C75 | Kanal C75 Klasik | Kanal C80'
     },
     {
       label: 'SNI Bahan',
@@ -100,20 +99,16 @@ export const useKanalCProduct = () => {
       sublabel: 'Menjamin bahan material yang digunakan minimum AZ/AS100 dan ketebalan produk terjamin'
     },
     {
-      label: 'Panjang',
-      value: '6 Meter'
-    },
-    {
-      label: 'Ketebalan',
-      value: '(0.45 – 1.00) mm'
-    },
-    {
-      label: 'Tipe Profil',
-      value: 'Kanal C75 | Kanal C75 Klasik | Kanal C80'
-    },
-    {
       label: 'Lapisan Pelindung',
       value: 'Zinc – Aluminium'
+    },
+    {
+      label: 'Kekuatan Leleh',
+      value: 'Tegangan Leleh Minimum 5500 kg/cm² (G550)'
+    },
+    {
+      label: 'Aplikasi Struktur',
+      value: 'Kuda-Kuda Rangka Atap, Gording, & Balok'
     }
   ]
 

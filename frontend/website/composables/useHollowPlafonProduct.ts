@@ -100,10 +100,10 @@ export const useHollowPlafonProduct = () => {
 
   // Bottom 4-Column Key Metrics Bar matching specification image
   const keyMetrics = computed<RoofingMetric[]>(() => [
-    { label: isEn.value ? 'Length' : 'Panjang', value: isEn.value ? '4 Meters' : '4 Meter' },
+    { label: isEn.value ? 'Square Sizes' : 'Ukuran Kotak', value: '(30x30) s/d (40x40) mm' },
+    { label: isEn.value ? 'Rectangular Sizes' : 'Ukuran Persegi', value: '(13x33) s/d (20x40) mm' },
     { label: isEn.value ? 'Thickness' : 'Ketebalan', value: '0.25 - 0.60 mm' },
-    { label: isEn.value ? 'Material' : 'Bahan', value: 'Zinium G550' },
-    { label: isEn.value ? 'Square Sizes' : 'Ukuran Kotak', value: '30x30 | 40x40 mm' },
+    { label: isEn.value ? 'Length' : 'Panjang', value: isEn.value ? '4 Meters' : '4 Meter' }
   ])
 
   // Compact 4-Row Specifications
@@ -127,23 +127,8 @@ export const useHollowPlafonProduct = () => {
   const specDetails = computed<RoofingSpecDetail[]>(() => [
     {
       label: isEn.value ? 'Material' : 'Bahan',
-      value: 'Zinium® G550'
-    },
-    {
-      label: isEn.value ? 'Standard Length' : 'Panjang',
-      value: isEn.value ? '4 Meters' : '4 Meter'
-    },
-    {
-      label: isEn.value ? 'Thickness Range' : 'Ketebalan',
-      value: '0.25 - 0.60 mm'
-    },
-    {
-      label: isEn.value ? 'Rectangular Sizes' : 'Ukuran Persegi Panjang',
-      value: '(13 x 33) mm, (15 x 30) mm, (14 x 36) mm, (20 x 40) mm'
-    },
-    {
-      label: isEn.value ? 'Square Sizes' : 'Ukuran Kotak',
-      value: '(30 x 30) mm, (33 x 33) mm, (36 x 36) mm, (40 x 40) mm'
+      value: 'Zinium® G550',
+      sublabel: isEn.value ? 'Minimum yield strength 5500 kg/cm²' : 'Tegangan leleh minimum 5500 kg/cm²'
     },
     {
       label: 'SNI Material',
@@ -152,6 +137,14 @@ export const useHollowPlafonProduct = () => {
     {
       label: isEn.value ? 'Protective Coating' : 'Lapisan Pelindung',
       value: 'Zinc – Aluminium'
+    },
+    {
+      label: isEn.value ? 'Profile Pattern' : 'Motif Profil',
+      value: isEn.value ? 'Patented Wave Stiffener Emboss' : 'Full Emboss Pengaku Rusuk Gelombang'
+    },
+    {
+      label: isEn.value ? 'Framing Application' : 'Aplikasi Rangka',
+      value: isEn.value ? 'Suspended Ceiling & Partition Grid' : 'Gantungan Plafon Gypsum, PVC, & Partisi'
     }
   ])
 

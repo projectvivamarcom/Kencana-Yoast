@@ -42,17 +42,12 @@ export const useRengProduct = () => {
   const keyMetrics = computed<RoofingMetric[]>(() => [
     { label: isEn.value ? 'Length' : 'Panjang', value: isEn.value ? '6 Meters' : '6 Meter' },
     { label: isEn.value ? 'Thickness' : 'Ketebalan', value: '(0.40 – 0.50) mm' },
-    { label: isEn.value ? 'Material Standard' : 'SNI Bahan', value: '4096:2019' },
-    { label: isEn.value ? 'Profile Standard' : 'SNI Profil', value: 'SNI 8399:2017' },
+    { label: isEn.value ? 'Profile Variants' : 'Varian Profil', value: 'TH 25 | TH 30 | TH 45' },
+    { label: isEn.value ? 'Steel Material' : 'Bahan Baja', value: 'Zinium® G550' }
   ])
 
   // Parameter specifications (right side beside 3D viewer) matching Image 1
   const specDetails = computed<RoofingSpecDetail[]>(() => [
-    {
-      label: isEn.value ? 'Material' : 'Material',
-      value: 'Zinium® G550',
-      sublabel: isEn.value ? 'Minimum yield strength 5,500 kg/cm²' : 'Tegangan leleh minimum 5500 kg/cm2'
-    },
     {
       label: isEn.value ? 'Material Standard' : 'SNI Bahan',
       value: '4096:2019',
@@ -66,20 +61,20 @@ export const useRengProduct = () => {
         : 'Menjamin bahan material yang digunakan minimum AZ/AS100 dan ketebalan produk terjamin'
     },
     {
-      label: isEn.value ? 'Length' : 'Panjang',
-      value: isEn.value ? '6 Meters' : '6 Meter'
-    },
-    {
-      label: isEn.value ? 'Thickness' : 'Ketebalan',
-      value: '(0.40 – 0.50) mm'
-    },
-    {
-      label: isEn.value ? 'Profile Variants' : 'Varian Profil',
-      value: 'TH 25 (25 mm) | TH 30 (30 mm) | TH 45 (45 mm)'
+      label: isEn.value ? 'Asymmetric Design' : 'Bentuk Desain',
+      value: isEn.value ? 'Precision Asymmetric Profile for Rigid Grip' : 'Profil Asimetris Presisi Cengkeram Kuat'
     },
     {
       label: isEn.value ? 'Protective Coating' : 'Lapisan Pelindung',
       value: 'Zinc – Aluminium'
+    },
+    {
+      label: isEn.value ? 'Yield Strength' : 'Kekuatan Leleh',
+      value: isEn.value ? 'Minimum 5500 kg/cm² (G550)' : 'Tegangan Leleh Minimum 5500 kg/cm² (G550)'
+    },
+    {
+      label: isEn.value ? 'Roof Tile Seating' : 'Aplikasi Dudukan',
+      value: isEn.value ? 'Metal Tiles, Ceramic Tiles, & Concrete Tiles' : 'Dudukan Genteng Metal, Keramik, & Beton'
     }
   ])
 

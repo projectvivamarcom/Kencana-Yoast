@@ -53,28 +53,24 @@ export const useGentengRockyProduct = () => {
     },
     {
       label: 'Finishing',
-      value: 'Taburan Pasir Batu Alam'
+      value: 'Taburan Pasir Batu Alam Asli'
     },
     {
       label: 'SNI Bahan',
       value: '4096:2007'
     },
     {
-      label: 'Tinggi Gelombang',
-      value: '25 mm'
-    },
-    {
-      label: 'Ukuran',
-      value: '(770×800) mm / (385×800) mm'
-    },
-    {
-      label: 'Ketebalan',
-      value: '(0.25 – 0.40) mm'
-    },
-    {
       label: 'Sudut Kemiringan',
       value: '5° Maksimal 60°'
     },
+    {
+      label: 'Lapisan Pelindung',
+      value: 'Zinc – Aluminium'
+    },
+    {
+      label: 'Jarak Reng',
+      value: '385 mm (Jarak Reng Standar Presisi)'
+    }
   ]
 
   // Showcase Cards

@@ -103,10 +103,10 @@ export const useWallAngleProduct = () => {
 
   // Bottom 4-Column Key Metrics Bar matching specification image
   const keyMetrics = computed<RoofingMetric[]>(() => [
-    { label: isEn.value ? 'Size' : 'Ukuran', value: '20 x 20 mm' },
+    { label: isEn.value ? 'Corner Angle Size' : 'Ukuran Siku', value: '(20 x 20) mm' },
     { label: isEn.value ? 'Thickness' : 'Ketebalan', value: '0.35 - 0.50 mm' },
-    { label: isEn.value ? 'Material' : 'Bahan', value: 'Zinium G550' },
-    { label: isEn.value ? 'Length' : 'Panjang', value: isEn.value ? '3 m' : '3 m' },
+    { label: isEn.value ? 'Length' : 'Panjang', value: isEn.value ? '3.00 Meters' : '3.00 Meter' },
+    { label: isEn.value ? 'Corner Angle' : 'Sudut Siku', value: isEn.value ? '90° Precision Angle' : 'Siku 90° Presisi' }
   ])
 
   // Compact 4-Row Specifications
@@ -127,20 +127,9 @@ export const useWallAngleProduct = () => {
   // Parameter specifications (right side beside 3D viewer)
   const specDetails = computed<RoofingSpecDetail[]>(() => [
     {
-      label: isEn.value ? 'Profile Size' : 'Ukuran Profil',
-      value: '(20 x 20) mm'
-    },
-    {
-      label: isEn.value ? 'Thickness' : 'Ketebalan',
-      value: '0.35 - 0.50 mm'
-    },
-    {
       label: isEn.value ? 'Material' : 'Bahan',
-      value: 'Zinium® G550'
-    },
-    {
-      label: isEn.value ? 'Standard Length' : 'Panjang Standar',
-      value: isEn.value ? '3.00 Meters' : '3.00 Meter'
+      value: 'Zinium® G550',
+      sublabel: isEn.value ? 'Minimum yield strength 5500 kg/cm²' : 'Tegangan leleh minimum 5500 kg/cm²'
     },
     {
       label: 'SNI Material',
@@ -149,6 +138,14 @@ export const useWallAngleProduct = () => {
     {
       label: isEn.value ? 'Protective Coating' : 'Lapisan Pelindung',
       value: 'Zinc – Aluminium'
+    },
+    {
+      label: isEn.value ? 'Perimeter Function' : 'Fungsi Perimeter',
+      value: isEn.value ? 'Ceiling Framing Edge Support along Wall' : 'Penumpu Tepi Rangka Plafon pada Dinding'
+    },
+    {
+      label: isEn.value ? 'Surface Feature' : 'Fitur Permukaan',
+      value: isEn.value ? 'Textured Knurling for Non-Slip Fastening' : 'Bertekstur Grip Sekrup Anti-Slip'
     }
   ])
 

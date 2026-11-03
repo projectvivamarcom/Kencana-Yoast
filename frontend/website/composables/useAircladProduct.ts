@@ -41,7 +41,7 @@ export const useAircladProduct = () => {
     { label: 'Lebar Efektif', value: '905 mm' },
     { label: 'Tinggi Gelombang', value: '40 mm' },
     { label: 'Ketebalan', value: '0.30 - 0.60 mm' },
-    { label: 'Panjang', value: 'Custom' },
+    { label: 'Panjang', value: 'Custom / Standar 6 M' },
   ]
 
   // Parameter specifications (clean typography matching mockup)
@@ -56,9 +56,8 @@ export const useAircladProduct = () => {
       value: '4096:2017'
     },
     {
-      label: 'Panjang Standar',
-      value: '6 M',
-      sublabel: '*bisa custom'
+      label: 'Aplikasi Utama',
+      value: 'Cladding Dinding Vertikal & Fasad Modern'
     },
     {
       label: 'Sudut Kemiringan',

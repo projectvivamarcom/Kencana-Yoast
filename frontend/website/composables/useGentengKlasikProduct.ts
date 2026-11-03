@@ -56,16 +56,8 @@ export const useGentengKlasikProduct = () => {
       value: '4096:2007'
     },
     {
-      label: 'Tinggi Gelombang',
-      value: '25 mm'
-    },
-    {
-      label: 'Ukuran',
-      value: '(770×800) mm / (385×800) mm'
-    },
-    {
-      label: 'Ketebalan',
-      value: '(0.25 – 0.40) mm'
+      label: 'Tipe Daun',
+      value: '2x4 (8 Daun) & 1x4 (4 Daun)'
     },
     {
       label: 'Sudut Kemiringan',
@@ -74,6 +66,10 @@ export const useGentengKlasikProduct = () => {
     {
       label: 'Lapisan pelindung',
       value: 'Zinc – Aluminium'
+    },
+    {
+      label: 'Jarak Reng',
+      value: '385 mm (Jarak Reng Standar Presisi)'
     }
   ]
 

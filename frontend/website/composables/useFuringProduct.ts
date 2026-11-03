@@ -109,10 +109,10 @@ export const useFuringProduct = () => {
 
   // Bottom 4-Column Key Metrics Bar matching specification image
   const keyMetrics = computed<RoofingMetric[]>(() => [
-    { label: isEn.value ? 'Furring Size' : 'Ukuran Furing', value: '33x15 | 35x15 mm' },
-    { label: isEn.value ? 'Furring Thickness' : 'Ketebalan Furing', value: '0.35 - 0.55 mm' },
-    { label: isEn.value ? 'Material' : 'Bahan', value: 'Zinium G550' },
-    { label: isEn.value ? 'Length' : 'Panjang', value: isEn.value ? 'Custom / 4 m' : 'Custom / 4 m' },
+    { label: isEn.value ? 'Furring Sizes' : 'Ukuran Profil', value: '(33x15) & (35x15) mm' },
+    { label: isEn.value ? 'Thickness' : 'Ketebalan', value: '0.35 - 0.55 mm' },
+    { label: isEn.value ? 'Standard Length' : 'Panjang', value: isEn.value ? 'Custom / 4 m' : 'Custom / 4 Meter' },
+    { label: isEn.value ? 'Suspension System' : 'Sistem Rangka', value: isEn.value ? 'Modular Suspension' : 'Suspensi Gantung Modular' }
   ])
 
   // Compact 4-Row Specifications
@@ -132,21 +132,9 @@ export const useFuringProduct = () => {
 
   const specDetails = computed<RoofingSpecDetail[]>(() => [
     {
-      label: isEn.value ? 'Profile Sizes' : 'Ukuran Profil',
-      value: '(33 x 15) mm & (35 x 15) mm'
-    },
-    {
-      label: isEn.value ? 'Thickness' : 'Ketebalan',
-      value: '0.35 - 0.55 mm'
-    },
-    {
       label: isEn.value ? 'Material' : 'Bahan',
       value: 'Zinium® G550',
       sublabel: isEn.value ? 'Minimum yield strength 5500 kg/cm²' : 'Tegangan leleh minimum 5500 kg/cm²'
-    },
-    {
-      label: isEn.value ? 'Standard Length' : 'Panjang Standar',
-      value: isEn.value ? 'Custom / 4 Meters' : 'Custom / 4 Meter'
     },
     {
       label: 'SNI Material',
@@ -155,6 +143,14 @@ export const useFuringProduct = () => {
     {
       label: isEn.value ? 'Protective Coating' : 'Lapisan Pelindung',
       value: 'Zinc – Aluminium'
+    },
+    {
+      label: isEn.value ? 'Framing Assembly' : 'Metode Perakitan',
+      value: isEn.value ? 'Interlock & Snap-On Clips' : 'Klip Pengait Interlock Cepat Pasang'
+    },
+    {
+      label: isEn.value ? 'Compatible Hardware' : 'Penunjang Suspensi',
+      value: isEn.value ? 'Hanger, L-Bracket, & Tie Rod M4' : 'Hanger, Braket L, & Tie Rod M4'
     }
   ])
 
