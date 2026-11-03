@@ -62,6 +62,16 @@ export const useKr3Product = () => {
     {
       label: 'Lapisan pelindung',
       value: 'Zinc – Aluminium'
+    }
+  ]
+
+  // 2-Column Showcase Cards in Pure HTML Code
+  const showcaseItems: RoofingShowcaseItem[] = [
+    {
+      id: 'showcase-1',
+      title: 'Tampungan area atap efisien',
+      image: '/assets/roofing-walling/atap/kr3.png',
+      imageAlt: 'Atap KR3 760 Kencana'
     },
     {
       id: 'showcase-2',

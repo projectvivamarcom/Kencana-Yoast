@@ -62,6 +62,16 @@ export const useTrimlockProduct = () => {
     {
       label: 'Lapisan pelindung',
       value: 'Zinc – Aluminium'
+    }
+  ]
+
+  // 2-Column Showcase Cards in Pure HTML Code
+  const showcaseItems: RoofingShowcaseItem[] = [
+    {
+      id: 'showcase-1',
+      title: 'Tampungan area atap luas',
+      image: '/assets/roofing-walling/atap/trimlock-card-tampungan-clean.png',
+      imageAlt: 'Atap Trimlock Kencana'
     },
     {
       id: 'showcase-2',

@@ -19,7 +19,7 @@ const formatMetricValue = (val?: string) => {
   return trimmed
 }
 
-withDefaults(
+const props = withDefaults(
   defineProps<{
     metrics: GreenhouseMetric[]
     materialSpecs: GreenhouseMaterialSpec[]
