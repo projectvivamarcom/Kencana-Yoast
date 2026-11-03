@@ -35,8 +35,8 @@ export const useKf620Product = () => {
   const colorSwatches: ColorSwatchItem[] = []
 
   const productData = {
-    title: 'KF-620',
-    category: 'KF-620',
+    title: 'KF 620',
+    category: 'KF 620',
     parentCategory: 'Struktural',
     parentCategoryUrl: '/produk-struktural-2',
     subCategory: 'Struktural Decking',
@@ -48,7 +48,7 @@ export const useKf620Product = () => {
     has3dModel: true,
     productImage: '/assets/struktural/prod-sub-decking-kf620.png',
     introBadge: 'KENCANA Floordeck System',
-    introHeading: 'KF-620 KENCANA Floordeck Bentang Lebar Beban Berat',
+    introHeading: 'KF 620 KENCANA Floordeck Bentang Lebar Beban Berat',
     introDescription:
       'Menghadirkan solusi dek lantai dengan sirip pengaku untuk memperkuat ikatan beton dan membantu mengurangi risiko pergeseran setelah pengecoran. Lebarnya kurang dari 50 cm sehingga pemasangan lebih praktis.',
     technicalDrawingImage: '/assets/struktural/spek-kf-620.png',
@@ -241,10 +241,10 @@ export const useKf620Product = () => {
 
   // 5-step installation
   const installationSteps: string[] = [
-    'Letakkan lembaran KF-620 KENCANA di atas balok penumpu (baja atau beton) dengan arah bentang tegak lurus terhadap arah balok.',
+    'Letakkan lembaran KF 620 KENCANA di atas balok penumpu (baja atau beton) dengan arah bentang tegak lurus terhadap arah balok.',
     'Kunci lembaran ke balok struktur menggunakan Self Drilling Screw (SDS) atau las stud bolt pada setiap lembah gelombang yang bertumpu pada balok.',
     'Pasang End Stop KENCANA pada ujung-ujung lembaran gelombang untuk menutup rongga dan mencegah beton cor tumpah ke celah bawah.',
-    'Gelar jaring Wire Mesh KENCANA di atas lembaran KF-620 dengan bantalan spacer (beton tahu) setinggi 2-3 cm untuk posisi selimut beton.',
+    'Gelar jaring Wire Mesh KENCANA di atas lembaran KF 620 dengan bantalan spacer (beton tahu) setinggi 2-3 cm untuk posisi selimut beton.',
     'Lakukan pengecoran adukan beton (minimum mutu K-250) secara merata, padatkan dengan vibrator, lalu ratakan permukaan pelat lantai.'
   ]
 

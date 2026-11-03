@@ -191,7 +191,7 @@ export const useWireMeshProduct = () => {
       ]
     },
     {
-      name: 'KF-620 Floordeck',
+      name: 'KF 620 Floordeck',
       subtitle: 'Floordeck Bentang Lebar Beban Berat',
       image: '/assets/struktural/prod-sub-decking-kf620.webp',
       badge: 'Floordeck 620',

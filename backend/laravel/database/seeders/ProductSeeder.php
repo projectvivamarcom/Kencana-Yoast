@@ -228,9 +228,10 @@ class ProductSeeder extends Seeder
                     'page_url' => '/detail-produk-struktural-baja-berat-cnp-baja-hitam',
                     'sni_standard' => 'SNI 07-0052',
                     'specs' => [
+                        ['label' => 'Dimensi Profil', 'value' => 'C100 (100x30x15), C120 (100x50x20), C125 (125x50x20), C150 (150x50x20) mm'],
+                        ['label' => 'Ketebalan', 'value' => '1.75 | 1.80 | 2.00 | 2.20 | 2.25 | 2.30 | 2.50 mm'],
                         ['label' => 'Panjang', 'value' => '6 meter'],
-                        ['label' => 'Ketebalan', 'value' => '1.6 mm - 3.2 mm'],
-                        ['label' => 'Dimensi', 'value' => '100x50 | 125x50 | 150x50 | 200x50 mm']
+                        ['label' => 'Bahan', 'value' => 'Baja Hitam']
                     ],
                     'advantages' => [
                         'Kekuatan momen lentur tinggi untuk bentang gording atap lebar',
@@ -253,9 +254,11 @@ class ProductSeeder extends Seeder
                     'page_url' => '/detail-produk-struktural-baja-berat-kanalum',
                     'sni_standard' => 'SNI BjLAS 4096',
                     'specs' => [
+                        ['label' => 'Dimensi Profil', 'value' => 'C100 (100x30x15), C120 (100x50x20), C125 (125x50x20), C150 (150x50x20) mm'],
+                        ['label' => 'Ketebalan Kanalum GL', 'value' => '1.00 | 1.80 | 2.00 | 2.20 | 2.25 mm'],
+                        ['label' => 'Ketebalan Kanalum Zimag', 'value' => '1.80 | 2.00 | 2.05 | 2.20 | 2.25 mm'],
                         ['label' => 'Panjang', 'value' => '6 meter'],
-                        ['label' => 'Ketebalan', 'value' => '1.20 mm - 2.00 mm'],
-                        ['label' => 'Lapisan', 'value' => 'Zinium Galvalume AZ 100']
+                        ['label' => 'Bahan', 'value' => 'Kanalum GL & Kanalum Zimag']
                     ],
                     'advantages' => [
                         'Tidak perlu dicat dasar / anti-karat lagi (bebas biaya finishing)',
@@ -1464,11 +1467,12 @@ class ProductSeeder extends Seeder
                 'fields' => [
                     'banner_text' => 'Pipa baja berbentuk kotak dengan lapisan zinc untuk melindungi material dari karat.',
                     'page_url' => '/detail-produk-struktural-pipa-galvanis',
-                    'sni_standard' => 'SNI 0039 / SNI 07-0138',
+                    'sni_standard' => 'SNI 07-2053-2006',
                     'specs' => [
-                        ['label' => 'Panjang', 'value' => '6 meter'],
-                        ['label' => 'Varian Dimensi', 'value' => '20x20 | 40x40 | 40x60 | 50x50 | 50x100 mm'],
-                        ['label' => 'Ketebalan Dinding', 'value' => '1.0 mm s/d 2.0 mm']
+                        ['label' => 'Ukuran', 'value' => '15 - 60 mm'],
+                        ['label' => 'Ketebalan', 'value' => '(0.60 – 2.30) mm'],
+                        ['label' => 'Bahan', 'value' => 'Galvanis (Z12)'],
+                        ['label' => 'Panjang', 'value' => '6 meter']
                     ],
                     'advantages' => [
                         'Lapisan galvanis melindungi dari karat dan korosi cuaca luar',

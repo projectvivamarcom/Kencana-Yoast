@@ -199,30 +199,38 @@ export const usePipaGalvanisProduct = () => {
 
   // Bottom 4-Column Key Metrics Bar
   const keyMetrics = computed<RoofingMetric[]>(() => [
-    { label: isEn.value ? 'Thickness' : 'Ketebalan', value: '0.60 - 2.30 mm' },
-    { label: isEn.value ? 'Length' : 'Panjang', value: '6 m' },
-    { label: isEn.value ? 'Rectangular Sizes' : 'Ukuran Persegi Panjang', value: '15x35 | 20x40 | 40x60 mm' },
-    { label: isEn.value ? 'Square Sizes' : 'Ukuran Kotak', value: '20x20 | 35x35 | 40x40 mm' },
+    { label: isEn.value ? 'Size' : 'Ukuran', value: '15 - 60 mm' },
+    { label: isEn.value ? 'Thickness' : 'Ketebalan', value: '(0.60 – 2.30) mm' },
+    { label: isEn.value ? 'Length' : 'Panjang', value: isEn.value ? '6 Meters' : '6 Meter' },
+    { label: isEn.value ? 'Standard' : 'SNI Bahan', value: 'SNI 07-2053-2006' }
   ])
 
   // Compact 4-Row Specifications
   const compactSpecs = computed(() => [
-    { label: isEn.value ? 'Thickness' : 'Ketebalan', value: '0.60 - 2.30 mm' },
-    { label: isEn.value ? 'Length' : 'Panjang', value: '6 m' },
-    { label: isEn.value ? 'Size 1' : 'Ukuran 1', value: '15x35 | 20x40 | 40x60 mm' },
-    { label: isEn.value ? 'Size 2' : 'Ukuran 2', value: '20x20 | 35x35 | 40x40 mm' },
+    { label: isEn.value ? 'Size' : 'Ukuran', value: '15 - 60 mm' },
+    { label: isEn.value ? 'Thickness' : 'Ketebalan', value: '(0.60 – 2.30) mm' },
+    { label: isEn.value ? 'Material' : 'Bahan', value: 'Galvanis (Z12)' },
+    { label: isEn.value ? 'Standard' : 'SNI Bahan', value: 'SNI 07-2053-2006' }
   ])
 
   const coreSpecs = computed(() => [
-    { label: isEn.value ? 'Thickness' : 'Ketebalan', value: '0.60 - 2.30 mm' },
-    { label: isEn.value ? 'Length' : 'Panjang', value: '6 m' },
-    { label: isEn.value ? 'Size 1' : 'Ukuran 1', value: '15x35 | 20x40 | 40x60 mm' },
-    { label: isEn.value ? 'Size 2' : 'Ukuran 2', value: '20x20 | 35x35 | 40x40 mm' },
+    { label: isEn.value ? 'Size' : 'Ukuran', value: '15 - 60 mm' },
+    { label: isEn.value ? 'Thickness' : 'Ketebalan', value: '(0.60 – 2.30) mm' },
+    { label: isEn.value ? 'Material' : 'Bahan', value: 'Galvanis (Z12)' },
+    { label: isEn.value ? 'Standard' : 'SNI Bahan', value: 'SNI 07-2053-2006' }
   ])
 
   const specDetails = computed<RoofingSpecDetail[]>(() => [
     { label: isEn.value ? 'Material' : 'Bahan', value: 'Galvanis (Z12)' },
-    { label: isEn.value ? 'Material SNI' : 'SNI Bahan', value: 'SNI 07-2053-2006' }
+    { label: isEn.value ? 'Material SNI' : 'SNI Bahan', value: 'SNI 07-2053-2006' },
+    {
+      label: isEn.value ? 'Profile Variants' : 'Varian Profil',
+      value: '(15×35), (20×20), (20×40), (35×35), (40×40), (40×60) mm'
+    },
+    {
+      label: isEn.value ? 'Corner Angle' : 'Sudut Siku',
+      value: isEn.value ? '1 mm Radius (90° Precision)' : 'Radius 1 mm (Presisi 90°)'
+    }
   ])
 
   // Features

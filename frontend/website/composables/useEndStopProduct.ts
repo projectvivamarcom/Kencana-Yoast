@@ -160,11 +160,11 @@ export const useEndStopProduct = () => {
       aplikasi: 'Penutup ujung gelombang pelat bondek Ecodeck 1000 pada batas balok tepi beton/baja.'
     },
     {
-      name: 'End Stop 54 (Untuk KF-620)',
+      name: 'End Stop 54 (Untuk KF 620)',
       code: 'ENDSTOP-54',
       lebarEfektif: '620 mm (Lebar Lembar)',
       tinggiGelombang: '54 mm (Tinggi Gelombang)',
-      aplikasi: 'Penutup ujung gelombang pelat floordeck KF-620 bentang lebar beban berat.'
+      aplikasi: 'Penutup ujung gelombang pelat floordeck KF 620 bentang lebar beban berat.'
     },
     {
       name: 'End Stop Custom Profil',
@@ -191,7 +191,7 @@ export const useEndStopProduct = () => {
       ]
     },
     {
-      name: 'KF-620 Floordeck',
+      name: 'KF 620 Floordeck',
       subtitle: 'Floordeck Bentang Lebar Beban Berat',
       image: '/assets/struktural/prod-sub-decking-kf620.webp',
       badge: 'Floordeck 620',
@@ -233,7 +233,7 @@ export const useEndStopProduct = () => {
 
   // 5-step installation
   const installationSteps: string[] = [
-    'Pastikan seluruh lembaran floordeck (Ecodeck atau KF-620) telah terpasang dan terkunci kencang pada balok penumpu.',
+    'Pastikan seluruh lembaran floordeck (Ecodeck atau KF 620) telah terpasang dan terkunci kencang pada balok penumpu.',
     'Posisikan pelat End Stop KENCANA pada ujung lembaran floordeck yang menghadap ke luar tepi balok.',
     'Rapatkan lekukan End Stop tepat mengikuti bentuk profil lembah dan puncak gelombang floordeck.',
     'Kencangkan End Stop ke rusuk floordeck menggunakan sekrup SDS pada setiap jarak 30-40 cm agar terkunci rapat.',

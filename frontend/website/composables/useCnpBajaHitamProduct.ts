@@ -39,31 +39,33 @@ export const useCnpBajaHitamProduct = () => {
 
   // Key metrics 4-column bar matching live site
   const keyMetrics: RoofingMetric[] = [
-    { label: 'Dimensi', value: 'C 100x50 | C 125x50 | C 150x50 mm' },
-    { label: 'Ketebalan', value: '1.75 | 1.80 | 2.00 | 2.20 | 2.25 | 2.30 | 2.50 mm' },
-    { label: 'Tipe', value: 'Kanal Purlin' },
-    { label: 'Aplikasi', value: 'Gording atap, dinding cladding, tiang' },
+    { label: 'Dimensi Profil', value: 'C100 s/d C150' },
+    { label: 'Ketebalan', value: '1.75 – 2.50 mm' },
+    { label: 'Panjang', value: '6 Meter' },
+    { label: 'Bahan', value: 'Baja Hitam' }
   ]
 
   // Parameter specifications (right side beside 3D viewer)
   const specDetails: RoofingSpecDetail[] = [
     {
-      label: 'Material',
-      value: 'Zinium® G300'
+      label: 'Bahan',
+      value: 'Baja Hitam (CNP Hitam)'
     },
     {
-      label: 'SNI Material',
-      value: '4096:2017'
+      label: 'Ketebalan',
+      value: '1.75 | 1.80 | 2.00 | 2.20 | 2.25 | 2.30 | 2.50 mm'
     },
     {
-      label: 'Panjang Max',
-      value: '6 Meter',
-      sublabel: '*atau custom'
+      label: 'Profil Dimensi',
+      value: 'C100 (100×30×15), C120 (100×50×20), C125 (125×50×20), C150 (150×50×20) mm'
     },
     {
-      label: 'Lapisan pelindung',
-      value: 'Zinc – Aluminium',
-      sublabel: '100gr/M2 (AZ100)'
+      label: 'Panjang',
+      value: '6 Meter'
+    },
+    {
+      label: 'SNI Standar',
+      value: 'SNI 07-0052'
     }
   ]
 
@@ -147,25 +149,32 @@ export const useCnpBajaHitamProduct = () => {
   // Types list
   const typesList: RoofingTypeItem[] = [
     {
-      name: 'CNP 100 (1.20 - 2.00 mm)',
+      name: 'CNP 100 (100×30×15 mm)',
       code: 'CNP-100',
-      lebarEfektif: 'Tinggi 100 mm | Sayap 50 mm',
-      tinggiGelombang: 'Bibir 20 mm',
-      aplikasi: 'Panjang 6 Meter — Gording rangka atap bentang 4-6 meter dan dinding partisi industri.'
+      lebarEfektif: 'Tinggi 100 mm | Sayap 30 mm',
+      tinggiGelombang: 'Bibir 15 mm',
+      aplikasi: 'Panjang 6 Meter — Gording atap bentang pendek dan rangka dinding.'
     },
     {
-      name: 'CNP 125 (1.60 - 2.30 mm)',
+      name: 'CNP 120 (100×50×20 mm)',
+      code: 'CNP-120',
+      lebarEfektif: 'Tinggi 100 mm | Sayap 50 mm',
+      tinggiGelombang: 'Bibir 20 mm',
+      aplikasi: 'Panjang 6 Meter — Gording sayap lebar untuk kanopi dan gedung industri.'
+    },
+    {
+      name: 'CNP 125 (125×50×20 mm)',
       code: 'CNP-125',
       lebarEfektif: 'Tinggi 125 mm | Sayap 50 mm',
       tinggiGelombang: 'Bibir 20 mm',
-      aplikasi: 'Panjang 6 Meter — Gording bentang 6-8 meter untuk gedung sekolah, kanopi parkir, dan ruko industri.'
+      aplikasi: 'Panjang 6 Meter — Gording bentang menengah untuk ruko dan pergudangan.'
     },
     {
-      name: 'CNP 150 Heavy Duty (2.00 - 3.20 mm)',
-      code: 'CNP-150-HD',
-      lebarEfektif: 'Tinggi 150 mm | Sayap 50/65 mm',
+      name: 'CNP 150 (150×50×20 mm)',
+      code: 'CNP-150',
+      lebarEfektif: 'Tinggi 150 mm | Sayap 50 mm',
       tinggiGelombang: 'Bibir 20 mm',
-      aplikasi: 'Panjang 6 Meter — Pergudangan bentang besar, hanggar bandara, dan pabrik berbeban berat.'
+      aplikasi: 'Panjang 6 Meter — Struktur utama gording pergudangan bentang lebar dan pabrik.'
     }
   ]
 

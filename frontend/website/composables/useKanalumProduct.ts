@@ -40,29 +40,37 @@ export const useKanalumProduct = () => {
 
   // Key metrics 4-column bar matching live site
   const keyMetrics = computed<RoofingMetric[]>(() => [
-    { label: isEn.value ? 'Length' : 'Panjang', value: '6 m' },
-    { label: isEn.value ? 'Thickness' : 'Ketebalan', value: '1.00 | 1.80 | 2.00 | 2.20 | 2.25 mm' },
-    { label: isEn.value ? 'Coating' : 'Lapisan', value: isEn.value ? 'Hot-Dip 100 g/m²' : 'Hot-Dip 100 gram/m²' },
-    { label: isEn.value ? 'Dimensions' : 'Dimensi', value: isEn.value ? 'C 100 to C 150' : 'C 100 s/d C 150' },
+    { label: isEn.value ? 'Dimensions' : 'Dimensi Profil', value: 'C100 s/d C150' },
+    { label: isEn.value ? 'Thickness' : 'Ketebalan', value: '1.00 – 2.25 mm' },
+    { label: isEn.value ? 'Length' : 'Panjang', value: isEn.value ? '6 Meters' : '6 Meter' },
+    { label: isEn.value ? 'Material' : 'Bahan', value: 'Kanalum GL & Zimag' }
   ])
 
   // Parameter specifications (right side beside 3D viewer)
   const specDetails = computed<RoofingSpecDetail[]>(() => [
     {
-      label: 'Material',
-      value: 'Zinium® G300'
+      label: isEn.value ? 'Material' : 'Bahan',
+      value: 'Kanalum GL & Kanalum Zimag'
+    },
+    {
+      label: isEn.value ? 'Kanalum GL Thickness' : 'Ketebalan Kanalum GL',
+      value: '1.00 | 1.80 | 2.00 | 2.20 | 2.25 mm'
+    },
+    {
+      label: isEn.value ? 'Kanalum Zimag Thickness' : 'Ketebalan Kanalum Zimag',
+      value: '1.80 | 2.00 | 2.05 | 2.20 | 2.25 mm'
+    },
+    {
+      label: isEn.value ? 'Profile Dimensions' : 'Profil Dimensi',
+      value: 'C100 (100×30×15), C120 (100×50×20), C125 (125×50×20), C150 (150×50×20) mm'
+    },
+    {
+      label: isEn.value ? 'Length' : 'Panjang',
+      value: isEn.value ? '6 Meters' : '6 Meter'
     },
     {
       label: isEn.value ? 'Material SNI' : 'SNI Material',
-      value: '4096:2017'
-    },
-    {
-      label: isEn.value ? 'Yield Strength' : 'Kekuatan Leleh',
-      value: isEn.value ? 'Minimum Yield Strength 3000 kg/cm² (G300)' : 'Tegangan Leleh Minimum 3000 kg/cm² (G300)'
-    },
-    {
-      label: isEn.value ? 'Structural Application' : 'Aplikasi Struktur',
-      value: isEn.value ? 'Industrial Factory Purlins & Logistics Warehouses' : 'Gording Atap Pabrik & Gudang Industri'
+      value: 'SNI BjLAS 4096'
     }
   ])
 
@@ -137,25 +145,32 @@ export const useKanalumProduct = () => {
   // Types list
   const typesList = computed<RoofingTypeItem[]>(() => [
     {
-      name: 'Kanalum C100 (1.00 - 2.00 mm)',
+      name: 'Kanalum C100 (100×30×15 mm)',
       code: 'KANALUM-C100',
-      lebarEfektif: isEn.value ? 'Height 100 mm | Flange 26 mm' : 'Tinggi 100 mm | Sayap 26 mm',
-      tinggiGelombang: isEn.value ? 'Lip 12 mm' : 'Bibir 12 mm',
-      aplikasi: isEn.value ? 'Length 6 Meters — Purlins for short-to-medium roof spans and shophouse canopies without painting.' : 'Panjang 6 Meter — Gording rangka atap bentang pendek hingga menengah dan kanopi ruko tanpa cat.'
-    },
-    {
-      name: 'Kanalum C125 (1.80 - 2.20 mm)',
-      code: 'KANALUM-C125',
-      lebarEfektif: isEn.value ? 'Height 125 mm | Flange 45 mm' : 'Tinggi 125 mm | Sayap 45 mm',
+      lebarEfektif: isEn.value ? 'Height 100 mm | Flange 30 mm' : 'Tinggi 100 mm | Sayap 30 mm',
       tinggiGelombang: isEn.value ? 'Lip 15 mm' : 'Bibir 15 mm',
-      aplikasi: isEn.value ? 'Length 6 Meters — Medium-span factory roof purlins and industrial canopy columns with wide 45 mm flange.' : 'Panjang 6 Meter — Gording atap pabrik bentang menengah dan tiang kanopi industri dengan sayap 45 mm lapang.'
+      aplikasi: isEn.value ? 'Length 6 Meters — Short-span roof purlins and canopies.' : 'Panjang 6 Meter — Gording rangka atap bentang pendek dan kanopi ruko.'
     },
     {
-      name: 'Kanalum C150 Heavy Duty (1.80 - 2.25 mm)',
-      code: 'KANALUM-C150-HD',
+      name: 'Kanalum C120 (100×50×20 mm)',
+      code: 'KANALUM-C120',
+      lebarEfektif: isEn.value ? 'Height 100 mm | Flange 50 mm' : 'Tinggi 100 mm | Sayap 50 mm',
+      tinggiGelombang: isEn.value ? 'Lip 20 mm' : 'Bibir 20 mm',
+      aplikasi: isEn.value ? 'Length 6 Meters — Wide-flange medium purlins for industrial canopies.' : 'Panjang 6 Meter — Gording sayap lebar untuk kanopi dan bangunan komersial.'
+    },
+    {
+      name: 'Kanalum C125 (125×50×20 mm)',
+      code: 'KANALUM-C125',
+      lebarEfektif: isEn.value ? 'Height 125 mm | Flange 50 mm' : 'Tinggi 125 mm | Sayap 50 mm',
+      tinggiGelombang: isEn.value ? 'Lip 20 mm' : 'Bibir 20 mm',
+      aplikasi: isEn.value ? 'Length 6 Meters — Medium-span factory roof purlins.' : 'Panjang 6 Meter — Gording atap pabrik dan gudang bentang menengah.'
+    },
+    {
+      name: 'Kanalum C150 (150×50×20 mm)',
+      code: 'KANALUM-C150',
       lebarEfektif: isEn.value ? 'Height 150 mm | Flange 50 mm' : 'Tinggi 150 mm | Sayap 50 mm',
       tinggiGelombang: isEn.value ? 'Lip 20 mm' : 'Bibir 20 mm',
-      aplikasi: isEn.value ? 'Length 6 Meters — Wide-span roof purlins for logistics warehouses and heavy equipment hangars with maximum load-bearing capacity.' : 'Panjang 6 Meter — Gording atap bentang lebar pergudangan logistik dan hanggar alat berat berdaya pikul beban maksimal.'
+      aplikasi: isEn.value ? 'Length 6 Meters — Wide-span roof purlins for logistics warehouses and hangars.' : 'Panjang 6 Meter — Gording atap bentang lebar pergudangan logistik dan hanggar.'
     }
   ])
 

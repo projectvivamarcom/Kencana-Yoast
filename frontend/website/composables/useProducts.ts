@@ -103,7 +103,7 @@ export const useProducts = () => {
       {
         id: 5,
         slug: 'floor-deck-bondek',
-        name: isEn ? 'Kencana Floor Deck Bondek KF-620' : 'Floor Deck Bondek Kencana KF-620',
+        name: isEn ? 'Kencana Floor Deck Bondek KF 620' : 'Floor Deck Bondek Kencana KF 620',
         category: 'Floor Deck',
         tagline: isEn ? 'Fast Concrete Deck Formwork, Saves Scaffolding & Bottom Rebar' : 'Bekisting Dak Beton Cepat Hemat Perancah & Tulangan Bawah',
         description: isEn
