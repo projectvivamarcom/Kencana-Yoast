@@ -56,7 +56,7 @@ export const useFuringProduct = () => {
     introHeading: 'Furing System KENCANA Rangka Plafon Modular Suspensi Presisi',
     introDescription:
       'Rangka logam untuk sistem plafon yang dirancang kokoh dan tahan lama, membantu menopang struktur plafon agar lebih stabil.',
-    technicalDrawingImage: '/assets/img/spesifikasi-rangka-plafon.png',
+    technicalDrawingImage: '',
     technicalBannerBg: '/assets/struktural/banner-furing-tech.webp',
     technicalBannerText:
       'Sistem rangka plafon furing KENCANA dengan komponen hanger modular dan batang furing Zinium G550, menghadirkan struktur gantung plafon yang kokoh, lurus, dan tahan karat.',

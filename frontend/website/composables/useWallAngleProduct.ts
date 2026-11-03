@@ -57,7 +57,7 @@ export const useWallAngleProduct = () => {
     introDescription: isEn.value
       ? 'Optimize your ceiling design with Wall Angle, a ceiling framing support solution engineered for durability, precision, and a flawless finish. As an essential component in ceiling systems, Wall Angle functions as a perimeter corner angle that supports and aligns ceiling installations, ensuring strong and neat results.'
       : 'Dirancang untuk menopang tepi rangka plafon pada dinding, menjaga susunan rangka tetap rata dan sejajar agar hasil plafon lebih presisi dan rapi.',
-    technicalDrawingImage: '/assets/img/spesifikasi-rangka-plafon.png',
+    technicalDrawingImage: '',
     technicalBannerBg: '/assets/struktural/banner-wall-angle-tech.webp',
     technicalBannerAlign: 'center',
     technicalBannerText: isEn.value

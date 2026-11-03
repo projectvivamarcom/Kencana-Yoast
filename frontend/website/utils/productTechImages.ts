@@ -71,8 +71,8 @@ export const PRODUCT_TECH_MAPPINGS: ProductTechEntry[] = [
   { test: /metal[-\s]?stud/i, image: '/assets/struktural/spek-metal-stud.png', route: '/detail-produk-struktural-rangka-partisi-metal-stud' },
   { test: /u[-\s]?runner/i, image: '/assets/struktural/spek-u-runner.png', route: '/detail-produk-struktural-rangka-partisi-urunner' },
   { test: /hollow/i, image: '/assets/struktural/spek-hollow-teknis.png', route: '/detail-produk-struktural-rangka-plafon-hollow' },
-  { test: /furing/i, image: '/assets/img/spesifikasi-rangka-plafon.png', route: '/detail-produk-struktural-rangka-plafon-furing' },
-  { test: /wall[-\s]?angle/i, image: '/assets/img/spesifikasi-rangka-plafon.png', route: '/detail-produk-struktural-rangka-plafon-wall-angle' },
+  { test: /furing/i, image: '', route: '/detail-produk-struktural-rangka-plafon-furing' },
+  { test: /wall[-\s]?angle/i, image: '', route: '/detail-produk-struktural-rangka-plafon-wall-angle' },
 
   // Lainnya
   { test: /pipa/i, image: '/assets/struktural/Group-48096809-2.png', route: '/detail-produk-struktural-pipa-galvanis' },

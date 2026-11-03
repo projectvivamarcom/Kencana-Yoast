@@ -106,8 +106,8 @@ useHead({
     <RoofingTechnicalBanner
       :banner-bg="productData.technicalBannerBg"
       :banner-text="productData.technicalBannerText"
-      :technical-image="productData.technicalDrawingImage"
       align="right"
+      :show-button="false"
       @open-technical-drawing="openTechnicalDrawing"
     />
 
