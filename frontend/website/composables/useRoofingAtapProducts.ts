@@ -89,7 +89,7 @@ export const useRoofingAtapProducts = () => {
         specs: [
           isEn ? 'Effective Width: 750 & 1000 mm' : 'Lebar Efektif: 750 & 1000 mm',
           isEn ? 'Rib Height: 25 mm' : 'Tinggi Gelombang: 25 mm',
-          isEn ? 'Thickness: 0.25 - 0.50 mm' : 'Ketebalan: 0.25 - 0.50 mm'
+          isEn ? 'Thickness: 0.25 - 0.70 mm' : 'Ketebalan: 0.25 - 0.70 mm'
         ]
       },
       {
@@ -105,7 +105,7 @@ export const useRoofingAtapProducts = () => {
         specs: [
           isEn ? 'Effective Width: 1060 mm' : 'Lebar Efektif: 1060 mm',
           isEn ? 'Rib Height: 25 mm' : 'Tinggi Gelombang: 25 mm',
-          isEn ? 'Thickness: 0.25 - 0.50 mm' : 'Ketebalan: 0.25 - 0.50 mm'
+          isEn ? 'Thickness: 0.25 - 0.70 mm' : 'Ketebalan: 0.25 - 0.70 mm'
         ]
       },
       {
@@ -121,7 +121,7 @@ export const useRoofingAtapProducts = () => {
         specs: [
           isEn ? 'Effective Width: 765 mm' : 'Lebar Efektif: 765 mm',
           isEn ? 'Rib Height: 15 mm' : 'Tinggi Gelombang: 15 mm',
-          isEn ? 'Thickness: 0.25 - 0.50 mm' : 'Ketebalan: 0.25 - 0.50 mm'
+          isEn ? 'Thickness: 0.25 - 0.70 mm' : 'Ketebalan: 0.25 - 0.70 mm'
         ]
       },
       {
@@ -137,7 +137,7 @@ export const useRoofingAtapProducts = () => {
         specs: [
           isEn ? 'Effective Width: 800 mm' : 'Lebar Efektif: 800 mm',
           isEn ? 'Rib Height: 18 mm' : 'Tinggi Gelombang: 18 mm',
-          isEn ? 'Thickness: 0.25 - 0.50 mm' : 'Ketebalan: 0.25 - 0.50 mm'
+          isEn ? 'Thickness: 0.25 - 0.70 mm' : 'Ketebalan: 0.25 - 0.70 mm'
         ]
       },
       {
@@ -169,7 +169,7 @@ export const useRoofingAtapProducts = () => {
         specs: [
           isEn ? 'Effective Width: 750 mm' : 'Lebar Efektif: 750 mm',
           isEn ? 'Rib Height: 25 mm' : 'Tinggi Gelombang: 25 mm',
-          isEn ? 'Thickness: 0.25 - 0.50 mm' : 'Ketebalan: 0.25 - 0.50 mm'
+          isEn ? 'Thickness: 0.25 - 0.70 mm' : 'Ketebalan: 0.25 - 0.70 mm'
         ]
       },
       {
@@ -201,7 +201,7 @@ export const useRoofingAtapProducts = () => {
         specs: [
           isEn ? 'Effective Width: 680 mm' : 'Lebar Efektif: 680 mm',
           isEn ? 'Rib Height: 25 mm' : 'Tinggi Gelombang: 25 mm',
-          isEn ? 'Thickness: 0.25 - 0.50 mm' : 'Ketebalan: 0.25 - 0.50 mm'
+          isEn ? 'Thickness: 0.25 - 0.70 mm' : 'Ketebalan: 0.25 - 0.70 mm'
         ]
       },
       {
@@ -217,7 +217,7 @@ export const useRoofingAtapProducts = () => {
         specs: [
           isEn ? 'Effective Width: 760 mm' : 'Lebar Efektif: 760 mm',
           isEn ? 'Rib Height: 20 mm' : 'Tinggi Gelombang: 20 mm',
-          isEn ? 'Thickness: 0.25 - 0.50 mm' : 'Ketebalan: 0.25 - 0.50 mm'
+          isEn ? 'Thickness: 0.25 - 0.70 mm' : 'Ketebalan: 0.25 - 0.70 mm'
         ]
       },
       {
@@ -233,7 +233,7 @@ export const useRoofingAtapProducts = () => {
         specs: [
           isEn ? 'Effective Width: 930 mm' : 'Lebar Efektif: 930 mm',
           isEn ? 'Rib Height: 25 mm' : 'Tinggi Gelombang: 25 mm',
-          isEn ? 'Thickness: 0.25 - 0.50 mm' : 'Ketebalan: 0.25 - 0.50 mm'
+          isEn ? 'Thickness: 0.25 - 0.70 mm' : 'Ketebalan: 0.25 - 0.70 mm'
         ]
       },
       {

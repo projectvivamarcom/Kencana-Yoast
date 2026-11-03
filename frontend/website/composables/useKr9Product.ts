@@ -41,16 +41,15 @@ export const useKr9Product = () => {
   const keyMetrics: RoofingMetric[] = [
     { label: 'Lebar Efektif', value: '680 mm' },
     { label: 'Tinggi Gelombang', value: '25 mm' },
-    { label: 'Ketebalan', value: '0.25 - 0.50 mm' },
+    { label: 'Ketebalan', value: '0.25 - 0.70 mm' },
     { label: 'Panjang Maksimum', value: 'Custom' },
   ]
 
   // Parameter specifications (clean typography matching standard roofing products)
   const specDetails: RoofingSpecDetail[] = [
     {
-      label: 'Material',
-      value: 'Zinium® G550',
-      sublabel: 'Tegangan leleh minimum 5500 kg/cm2'
+      label: 'Bahan',
+      value: 'Zinium, Zincalume, Colorbond, Kirana, & Perisai'
     },
     {
       label: 'SNI Material',
@@ -58,7 +57,7 @@ export const useKr9Product = () => {
     },
     {
       label: 'Sudut Kemiringan',
-      value: '5° Maksimal 60°'
+      value: 'Minimal 5° Maksimal 60°'
     },
     {
       label: 'Lapisan pelindung',
@@ -161,7 +160,7 @@ export const useKr9Product = () => {
       name: 'KR12 930',
       code: 'KR-12-930',
       lebarEfektif: '930 mm',
-      tinggiGelombang: '15 mm',
+      tinggiGelombang: '25 mm',
       technicalImage: '/assets/roofing-walling/atap/kr12-930-tech.png',
       route: '/detail-produk-roofing-wailing-atap-kr12-930',
       aplikasi:

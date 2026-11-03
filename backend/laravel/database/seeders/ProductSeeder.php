@@ -594,8 +594,10 @@ class ProductSeeder extends Seeder
                     'sni_standard' => 'SNI BjLAS 4096',
                     'specs' => [
                         ['label' => 'Lebar Efektif', 'value' => '750 mm'],
+                        ['label' => 'Ketebalan', 'value' => '0.25 - 0.70 mm'],
+                        ['label' => 'Bahan', 'value' => 'Zinium, Zincalume, Colorbond, Kirana, & Perisai'],
                         ['label' => 'Tinggi Gelombang', 'value' => '25 mm'],
-                        ['label' => 'Ketebalan', 'value' => '(0.25 - 0.35) mm']
+                        ['label' => 'Panjang', 'value' => 'Sesuai pesanan, diatas 14 meter bisa ROS (Roll on Site)']
                     ],
                     'advantages' => [
                         '5 rusuk memperkuat ketahanan bending terhadap hembusan angin kencang',
@@ -618,8 +620,10 @@ class ProductSeeder extends Seeder
                     'page_url' => '/detail-produk-roofing-wailing-atap-kr9-680-kr10-760-kr12-930',
                     'sni_standard' => 'SNI BjLAS 4096',
                     'specs' => [
-                        ['label' => 'Varian', 'value' => 'KR9 680 (680 mm), KR10 760 (760 mm), KR12 930 (930 mm)'],
-                        ['label' => 'Ketebalan', 'value' => '0.30 mm - 0.60 mm']
+                        ['label' => 'Lebar Efektif', 'value' => '680 mm'],
+                        ['label' => 'Tinggi Gelombang', 'value' => '25 mm'],
+                        ['label' => 'Ketebalan', 'value' => '0.25 - 0.70 mm'],
+                        ['label' => 'Bahan', 'value' => 'Zinium, Zincalume, Colorbond, Kirana, & Perisai']
                     ],
                     'advantages' => [
                         'Efisiensi biaya struktur penutup atap bentang lebar',
@@ -795,8 +799,11 @@ class ProductSeeder extends Seeder
                     'page_url' => '/detail-produk-roofing-wailing-atap-trimlock',
                     'sni_standard' => 'SNI BjLAS 4096',
                     'specs' => [
-                        ['label' => 'Lebar Efektif', 'value' => '1000 mm'],
-                        ['label' => 'Ketinggian Rusuk', 'value' => '28 mm']
+                        ['label' => 'Lebar Efektif', 'value' => '760 mm'],
+                        ['label' => 'Tinggi Gelombang', 'value' => '30 mm'],
+                        ['label' => 'Ketebalan', 'value' => '0.25 - 0.70 mm'],
+                        ['label' => 'Bahan', 'value' => 'Zinium, Zincalume, Colorbond, Kirana, & Perisai'],
+                        ['label' => 'Panjang', 'value' => 'Custom']
                     ],
                     'advantages' => [
                         'Kuncian klip kuat bebas paku menembus bidang atap',

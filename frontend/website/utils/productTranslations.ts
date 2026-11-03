@@ -1197,6 +1197,8 @@ export const SPEC_VALUES_EN: ProductTextMap = {
   'pengikatan siku ke dinding': 'Angle Anchor to Perimeter Wall',
   'lunak & ulet': 'Soft & Ductile Ductility',
 
+  'sesuai pesanan, diatas 14 meter bisa ros (roll on site)': 'Custom (lengths >14 M available with Roll on Site)',
+  'sesuai pesanan, di atas 14 meter bisa ros (roll on site)': 'Custom (lengths >14 M available with Roll on Site)',
   'sesuai pesanan, di atas 14 m bisa ros': 'Custom',
   'sesuai pesanan': 'Made to order',
   'sesuai pesanan (cut-to-length)': 'Made to order (Cut-to-Length)',
@@ -1227,6 +1229,8 @@ export const SPEC_VALUES_EN: ProductTextMap = {
   'boltless (klip pengunci tersembunyi / concealed fixing)': 'Boltless (Concealed Locking Clip / Concealed Fixing)',
   'baja lapis seng aluminium zinium sni 4096:2007': 'Zinium Zinc-Aluminium Coated Steel SNI 4096:2007',
   'baja lapis seng aluminium zinium': 'Zinium Zinc-Aluminium Coated Steel',
+  'zinium, zincalume, colorbond, kirana, & perisai': 'Zinium, Zincalume, Colorbond, Kirana, & Perisai',
+  'zinium, zincalume, colorbond, kirana & perisai': 'Zinium, Zincalume, Colorbond, Kirana, & Perisai',
   'baja lapis seng aluminium': 'Zinc-Aluminium Coated Steel',
   'baja mutu tinggi': 'High Tensile Steel',
   'zinium (55% al, 43.5% zn, 1.5% si)': 'Zinium (55% Al, 43.5% Zn, 1.5% Si)',

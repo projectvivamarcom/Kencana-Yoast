@@ -40,15 +40,15 @@ export const useKr5Product = () => {
   const keyMetrics: RoofingMetric[] = [
     { label: 'Lebar Efektif', value: '750 mm' },
     { label: 'Tinggi Gelombang', value: '25 mm' },
-    { label: 'Ketebalan', value: '(0.25 - 0.35) mm' },
-    { label: 'Panjang Maksimum', value: 'Custom' },
+    { label: 'Ketebalan', value: '0.25 - 0.70 mm' },
+    { label: 'Panjang', value: 'Custom' },
   ]
 
   // Parameter specifications (pure HTML table)
   const specDetails: RoofingSpecDetail[] = [
     {
-      label: 'Material',
-      value: 'Zinium® G550'
+      label: 'Bahan',
+      value: 'Zinium, Zincalume, Colorbond, Kirana, & Perisai'
     },
     {
       label: 'SNI Material',
@@ -133,7 +133,7 @@ export const useKr5Product = () => {
     {
       id: 'feat-8',
       title: 'Fasilitas Roll On Site (ROS)',
-      description: '> 14 M dapat menggunakan ROS',
+      description: 'Sesuai pesanan, diatas 14 meter bisa ROS (Roll on Site)',
       iconName: 'Truck'
     }
   ]

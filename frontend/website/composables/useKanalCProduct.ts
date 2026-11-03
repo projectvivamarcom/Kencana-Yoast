@@ -167,7 +167,6 @@ export const useKanalCProduct = () => {
   const accessories: RoofingAccessoryItem[] = [
     {
       name: 'Self Drilling Screw (SDS)',
-      titleColor: 'text-[#C90000]',
       image: '/assets/struktural/acc-drilling-screw.png',
       badge: 'Fastener Resmi',
       description:

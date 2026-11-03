@@ -185,7 +185,6 @@ export const useEcodeckNtProduct = () => {
     },
     {
       name: 'Self Drilling Screw (SDS)',
-      titleColor: 'text-[#C90000]',
       image: '/assets/struktural/acc-drilling-screw.png',
       badge: isEn.value ? 'Official Fastener' : 'Fastener Resmi',
       description: isEn.value

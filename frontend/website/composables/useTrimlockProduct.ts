@@ -40,16 +40,15 @@ export const useTrimlockProduct = () => {
   const keyMetrics: RoofingMetric[] = [
     { label: 'Lebar Efektif', value: '760 mm' },
     { label: 'Tinggi Gelombang', value: '30 mm' },
-    { label: 'Ketebalan', value: '0.25 - 0.50 mm' },
-    { label: 'Panjang Maksimum', value: 'Custom' },
+    { label: 'Ketebalan', value: '0.25 - 0.70 mm' },
+    { label: 'Panjang', value: 'Custom' },
   ]
 
   // Parameter specifications (pure HTML table)
   const specDetails: RoofingSpecDetail[] = [
     {
-      label: 'Material',
-      value: 'Zinium® G550',
-      sublabel: 'Tegangan leleh minimum 5500 kg/cm2'
+      label: 'Bahan',
+      value: 'Zinium, Zincalume, Colorbond, Kirana, & Perisai'
     },
     {
       label: 'SNI Material',

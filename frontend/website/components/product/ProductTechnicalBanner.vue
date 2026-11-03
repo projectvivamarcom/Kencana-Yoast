@@ -30,6 +30,7 @@ interface Props {
   overlayClass?: string
   buttonClass?: string
   textMaxWidthClass?: string
+  containerClass?: string
 }
 
 const props = withDefaults(defineProps<Props>(), {
@@ -50,7 +51,8 @@ const props = withDefaults(defineProps<Props>(), {
   minHeightClass: 'min-h-[540px] sm:min-h-[620px] md:min-h-[700px] lg:min-h-[760px]',
   overlayClass: '',
   buttonClass: '',
-  textMaxWidthClass: ''
+  textMaxWidthClass: '',
+  containerClass: ''
 })
 
 const emit = defineEmits<{
@@ -118,8 +120,9 @@ function handleTechnicalDrawingClick() {
 
     <div
       data-reveal="fade-up"
-      class="relative z-10 w-full max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-4 sm:gap-5"
+      class="relative z-10 w-full mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-4 sm:gap-5"
       :class="[
+        containerClass || 'max-w-[1140px]',
         align === 'right' ? 'items-end text-right' : align === 'left' ? 'items-start text-left' : 'items-center text-center',
         verticalPosition === 'center' ? 'justify-center py-12 sm:py-16 lg:py-20' : 'justify-end pt-24 sm:pt-32 md:pt-40 pb-8 sm:pb-12 md:pb-14'
       ]"
