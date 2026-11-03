@@ -58,43 +58,78 @@ defineProps<{
     >
       <div class="max-w-[1140px] w-full mx-auto px-4 sm:px-6 lg:px-8">
 
-        <!-- Equal Cards Grid: All cards have identical size, padding, image height, and styling -->
-        <div
-          class="grid gap-4 sm:gap-5 lg:gap-6 items-stretch"
-          :class="[
-            showcaseItems.length === 2 ? 'grid-cols-1 sm:grid-cols-2' :
-            showcaseItems.length === 3 ? 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3' :
-            'grid-cols-1 sm:grid-cols-2 lg:grid-cols-4'
-          ]"
-        >
-          <div
-            v-for="(item, idx) in showcaseItems"
-            :key="item.id || item.title || idx"
-            class="bg-white rounded-xl sm:rounded-2xl lg:rounded-3xl border border-slate-200/90 shadow-xs hover:shadow-md transition-all flex flex-col justify-between group overflow-hidden"
-          >
+        <!-- 2-Column Grid: Featured Large Card (Left: 7 cols) + 2 Stacked Cards (Right: 5 cols / 2 cols on mobile) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 sm:gap-6 lg:gap-8 items-stretch">
+          <!-- Featured Card: Left 7 cols -->
+          <div data-reveal="fade-up" class="lg:col-span-7 bg-white rounded-2xl sm:rounded-3xl border border-slate-200/90 shadow-xs hover:shadow-md transition-all flex flex-col justify-between group overflow-hidden">
             <div
-              class="relative w-full h-[160px] sm:h-[200px] lg:h-[240px] flex items-center justify-center overflow-hidden bg-slate-50/50"
-              :class="item.fit === 'cover' ? '' : (item.fit === 'panjang' ? 'p-1 sm:p-2' : 'p-3 sm:p-5')"
+              class="relative w-full h-[200px] sm:h-[260px] lg:h-[320px] flex items-center justify-center overflow-hidden bg-slate-50/50"
+              :class="showcaseItems[0].fit === 'cover' ? '' : (showcaseItems[0].fit === 'panjang' ? 'p-1 sm:p-2' : 'p-3 sm:p-5')"
             >
               <img
-                :src="item.image"
-                :alt="item.imageAlt || item.title"
+                :src="showcaseItems[0].image"
+                :alt="showcaseItems[0].imageAlt || showcaseItems[0].title"
                 :class="[
-                  item.fit === 'cover'
+                  showcaseItems[0].fit === 'cover'
                     ? 'w-full h-full object-cover group-hover:scale-105'
-                    : (item.fit === 'panjang'
+                    : (showcaseItems[0].fit === 'panjang'
                         ? 'max-w-full max-h-full w-auto h-auto object-contain scale-[1.15] -translate-x-[30%] -translate-y-[13%] group-hover:scale-[1.20]'
                         : 'max-w-full max-h-full w-auto h-auto object-contain group-hover:scale-105'),
-                  item.imageClass || ''
+                  showcaseItems[0].imageClass || ''
                 ]"
                 class="transition-transform duration-500 origin-center"
                 loading="lazy"
               />
             </div>
-            <div class="p-4 sm:p-5">
-              <h4 class="text-xs sm:text-sm lg:text-base font-medium text-slate-800 leading-snug text-center line-clamp-2">
-                {{ item.title }}
+            <div class="p-4 sm:p-5 lg:p-6">
+              <h4 class="text-sm sm:text-lg lg:text-xl font-normal text-slate-800 leading-snug text-center sm:text-left">
+                {{ showcaseItems[0].title }}
               </h4>
+            </div>
+          </div>
+
+          <!-- Stacked Cards: Right 5 cols (2 Columns on Mobile, Stacked on Desktop) -->
+          <div data-reveal="fade-up" data-reveal-delay="120" class="lg:col-span-5 grid grid-cols-2 lg:flex lg:flex-col gap-3 sm:gap-4 lg:gap-6 justify-between">
+            <!-- Card 2 -->
+            <div class="bg-white rounded-xl sm:rounded-2xl lg:rounded-3xl border border-slate-200/90 shadow-xs hover:shadow-md transition-all flex flex-col justify-between group flex-1 overflow-hidden">
+              <div
+                class="relative w-full h-[110px] sm:h-[135px] lg:h-[155px] flex items-center justify-center overflow-hidden bg-slate-50/50"
+                :class="showcaseItems[1].fit === 'cover' ? '' : 'p-2 sm:p-3'"
+              >
+                <img
+                  :src="showcaseItems[1].image"
+                  :alt="showcaseItems[1].imageAlt || showcaseItems[1].title"
+                  :class="showcaseItems[1].fit === 'cover' ? 'w-full h-full object-cover' : 'max-w-full max-h-full w-auto h-auto object-contain'"
+                  class="group-hover:scale-105 transition-transform duration-500"
+                  loading="lazy"
+                />
+              </div>
+              <div class="p-3 sm:p-4 lg:p-5">
+                <h4 class="text-xs sm:text-sm lg:text-base font-normal text-slate-800 leading-snug text-center sm:text-left line-clamp-2">
+                  {{ showcaseItems[1].title }}
+                </h4>
+              </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="bg-white rounded-xl sm:rounded-2xl lg:rounded-3xl border border-slate-200/90 shadow-xs hover:shadow-md transition-all flex flex-col justify-between group flex-1 overflow-hidden">
+              <div
+                class="relative w-full h-[110px] sm:h-[135px] lg:h-[155px] flex items-center justify-center overflow-hidden bg-slate-50/50"
+                :class="showcaseItems[2].fit === 'cover' ? '' : 'p-2 sm:p-3'"
+              >
+                <img
+                  :src="showcaseItems[2].image"
+                  :alt="showcaseItems[2].imageAlt || showcaseItems[2].title"
+                  :class="showcaseItems[2].fit === 'cover' ? 'w-full h-full object-cover' : 'max-w-full max-h-full w-auto h-auto object-contain'"
+                  class="group-hover:scale-105 transition-transform duration-500"
+                  loading="lazy"
+                />
+              </div>
+              <div class="p-3 sm:p-4 lg:p-5">
+                <h4 class="text-xs sm:text-sm lg:text-base font-normal text-slate-800 leading-snug text-center sm:text-left line-clamp-2">
+                  {{ showcaseItems[2].title }}
+                </h4>
+              </div>
             </div>
           </div>
         </div>
