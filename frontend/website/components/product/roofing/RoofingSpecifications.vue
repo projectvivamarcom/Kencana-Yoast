@@ -49,6 +49,7 @@ interface MetricItem {
 interface SpecEntry {
   value: string
   sublabel?: string
+  note?: string
 }
 
 export interface SpecItem {
@@ -58,6 +59,7 @@ export interface SpecItem {
   sublabelClass?: string
   highlight?: boolean
   entries?: SpecEntry[]
+  note?: string
 }
 
 const props = withDefaults(
@@ -638,6 +640,9 @@ watch(activeModelIndex, () => {
                 <div class="text-lg sm:text-xl font-bold text-slate-900 tracking-tight leading-snug">
                   {{ translateValue(entry.value) }}
                 </div>
+                <div v-if="entry.note" class="text-[11px] sm:text-xs text-slate-500 italic font-medium mt-0.5">
+                  {{ translateValue(entry.note) }}
+                </div>
 
               </div>
             </div>
@@ -646,6 +651,9 @@ watch(activeModelIndex, () => {
             <template v-else>
               <div v-if="item.value" class="text-lg sm:text-xl font-bold text-slate-900 tracking-tight leading-snug">
                 {{ translateValue(item.value) }}
+              </div>
+              <div v-if="item.note" class="text-[11px] sm:text-xs text-slate-500 italic font-medium mt-0.5">
+                {{ translateValue(item.note) }}
               </div>
 
             </template>

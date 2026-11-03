@@ -16,6 +16,7 @@ export interface RoofingSpecDetail {
   sublabelClass?: string
   highlight?: boolean
   entries?: RoofingSpecEntry[]
+  note?: string
 }
 
 export interface RoofingFeatureItem {

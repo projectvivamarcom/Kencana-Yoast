@@ -72,18 +72,6 @@ const scrollMobile = (direction: 'left' | 'right') => {
 <template>
   <section class="w-full bg-[#F9F9F9] py-8 sm:py-12 lg:py-20">
     <div class="w-full max-w-[1240px] mx-auto px-4 sm:px-6">
-      <!-- Section Header -->
-      <div data-reveal="fade-up" class="mb-6 sm:mb-8 lg:mb-10 max-w-2xl">
-        <span class="inline-block text-[#E31E24] text-xs sm:text-sm font-bold tracking-[0.15em] mb-1.5 sm:mb-2">
-          {{ locale === 'en' ? 'Technical Solutions' : 'Solusi Teknis' }}
-        </span>
-        <h2 class="text-xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight mb-2 sm:mb-3">
-          {{ locale === 'en' ? 'Structural Steel Case Studies' : 'Studi Kasus Baja Struktural' }}
-        </h2>
-        <p class="text-xs sm:text-base text-slate-600 leading-relaxed">
-          {{ locale === 'en' ? 'Engineering calculations and field implementations of KENCANA structural steel systems to guarantee safety and stability.' : 'Perhitungan teknis dan implementasi lapangan sistem baja struktural KENCANA untuk menjamin keselamatan dan kestabilan bangunan.' }}
-        </p>
-      </div>
 
       <!-- Desktop Expanding Cards Accordion (Visible on lg and above) -->
       <div

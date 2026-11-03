@@ -2223,6 +2223,11 @@ export function translateProductText(text?: string, locale: string = 'id', fallb
     return clean.replace(/warna sesuai pemesanan/i, 'Colors available upon request')
   }
 
+  // Custom stone coating footnote
+  if (/semua tipe genteng dapat dicustom lapisan pasir batuan alam/i.test(clean)) {
+    return clean.replace(/semua tipe genteng dapat dicustom lapisan pasir batuan alam/i, 'All metal tile profiles can be customized with stone coating')
+  }
+
   const output = fallback || text
   if (output && /\d+\s*[x×]\s*\d+\s*,\s*\d+/i.test(output)) {
     return formatSpecValue(output)

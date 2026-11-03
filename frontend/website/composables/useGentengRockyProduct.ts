@@ -49,7 +49,7 @@ export const useGentengRockyProduct = () => {
     {
       label: 'Material',
       value: 'Zinium® G300',
-      sublabel: 'Tegangan leleh minimum 5500 kg/cm2'
+      note: '*Semua tipe genteng dapat dicustom lapisan pasir batuan alam'
     },
     {
       label: 'Finishing',

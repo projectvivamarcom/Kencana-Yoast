@@ -79,18 +79,6 @@ const scrollMobile = (direction: 'left' | 'right') => {
   <section class="w-full bg-[#F9F9F9] pt-6 sm:pt-8 pb-10 sm:pb-16">
     <div class="w-full max-w-[1240px] mx-auto px-4 sm:px-6">
 
-      <!-- Section Header (if provided) -->
-      <div v-if="heading" data-reveal="fade-up" class="mb-6 sm:mb-8 lg:mb-10 max-w-2xl">
-        <span class="inline-block text-[#E31E24] text-xs sm:text-sm font-bold tracking-[0.15em] mb-1.5 sm:mb-2">
-          {{ locale === 'en' ? 'Technical Solutions' : 'Solusi Teknis' }}
-        </span>
-        <h2 class="text-xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight mb-2 sm:mb-3">
-          {{ heading }}
-        </h2>
-        <p v-if="description" class="text-xs sm:text-base text-slate-600 leading-relaxed">
-          {{ description }}
-        </p>
-      </div>
 
       <!-- Desktop Expanding Cards Accordion (Visible on lg and above) -->
       <div
