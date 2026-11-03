@@ -108,31 +108,20 @@ export function useGreenhouseProduct() {
     const isEn = locale.value === 'en'
     return [
       {
-        label: isEn ? 'Material' : 'Bahan',
-        value: 'Zinium G300/G550',
-        sublabel: isEn ? 'Minimum yield strength 5500 kg/cm2' : 'Tegangan leleh minimum 5500 kg/cm2'
-      },
-      {
-        label: isEn ? 'Size' : 'Ukuran',
-        value: '(30 x 11) mm',
-        sublabel: isEn ? 'Width 30 mm, Height 11 mm' : 'Lebar 30 mm, Tinggi 11 mm'
-      },
-      {
-        label: isEn ? 'Thickness' : 'Ketebalan',
-        value: '(0.35 - 0.50) mm'
-      },
-      {
-        label: isEn ? 'Maximum Length' : 'Panjang Maksimum',
-        value: 'Custom'
-      },
-      {
         label: isEn ? 'Spring Wire Specification' : 'Spesifikasi Kawat Spring Clip',
-        value: isEn ? 'Length 2000 mm' : 'Panjang 2000 mm',
-        sublabel: isEn ? 'Zig-zag wire for UV plastic & shading net locking' : 'Kawat pegas zig-zag pengunci plastik UV & paranet'
+        value: isEn ? 'Length 2000 mm' : 'Panjang 2000 mm'
       },
       {
         label: isEn ? 'Protective Coating' : 'Lapisan Pelindung',
         value: 'Aluminium – Zinc'
+      },
+      {
+        label: isEn ? 'Main Application' : 'Aplikasi Utama',
+        value: isEn ? 'UV Plastic & Greenhouse Shading Net Fastener' : 'Penjepit Plastik UV & Paranet Greenhouse'
+      },
+      {
+        label: isEn ? 'Quality Standard' : 'Standar Mutu',
+        value: isEn ? 'Kencana Agriculture Standard' : 'Standar Mutu Agrikultur Kencana'
       }
     ]
   })

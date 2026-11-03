@@ -46,6 +46,34 @@ const hoveredSwatch = ref<ParaParaColorSwatch | null>(null)
 const modelViewerRef = ref<any>(null)
 const hangerViewerRef = ref<any>(null)
 const isModelLoaded = ref(false)
+
+const effectiveMaterialSpecs = computed(() => {
+  if (!props.materialSpecs || !props.materialSpecs.length) return []
+  if (!props.metrics || !props.metrics.length) return props.materialSpecs
+
+  const metricLabels = new Set(
+    props.metrics.map(m => m.label?.trim().toLowerCase()).filter(Boolean)
+  )
+
+  return props.materialSpecs.filter(item => {
+    if (!item.label) return true
+    const l = item.label.trim().toLowerCase()
+    if (metricLabels.has(l)) return false
+    if ((l === 'panjang max' || l === 'panjang maksimum' || l === 'panjang') &&
+        [...metricLabels].some(ml => ml.includes('panjang'))) {
+      return false
+    }
+    if ((l === 'ketebalan' || l === 'tebal') &&
+        [...metricLabels].some(ml => ml.includes('tebal') || ml.includes('thick'))) {
+      return false
+    }
+    if ((l === 'ukuran' || l === 'dimensi' || l.includes('tipe para')) &&
+        [...metricLabels].some(ml => ml.includes('tipe') || ml.includes('ukuran') || ml.includes('dimensi'))) {
+      return false
+    }
+    return true
+  })
+})
 const originalTexture = ref<any>(null)
 
 interface PbrConfig {
@@ -459,9 +487,9 @@ onMounted(() => {
       <!-- RIGHT COLUMN: Real Typography Specifications & Color Selector -->
       <div data-reveal="fade-left" data-reveal-delay="100" class="flex flex-col justify-center space-y-5 sm:space-y-6">
         <!-- Parameter Specifications (Clean Typography from Brochure Image 2) -->
-        <div v-if="materialSpecs && materialSpecs.length" class="space-y-3 sm:space-y-3.5">
+        <div v-if="effectiveMaterialSpecs && effectiveMaterialSpecs.length" class="space-y-3 sm:space-y-3.5">
           <div
-            v-for="item in materialSpecs"
+            v-for="item in effectiveMaterialSpecs"
             :key="item.label"
             class="border-b border-slate-100 pb-2.5 last:border-b-0 last:pb-0"
           >

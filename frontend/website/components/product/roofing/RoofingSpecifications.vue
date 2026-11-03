@@ -121,10 +121,37 @@ const activeModel3dUrl = computed(() => {
 })
 
 const effectiveSpecDetails = computed(() => {
+  let specs: SpecItem[] = []
   if (currentModelItem.value?.specDetails && currentModelItem.value.specDetails.length > 0) {
-    return currentModelItem.value.specDetails
+    specs = currentModelItem.value.specDetails
+  } else {
+    specs = props.specDetails || []
   }
-  return props.specDetails
+
+  if (!props.metrics || !props.metrics.length) return specs
+
+  const metricLabels = new Set(
+    props.metrics.map(m => m.label?.trim().toLowerCase()).filter(Boolean)
+  )
+
+  return specs.filter(item => {
+    if (!item.label) return true
+    const l = item.label.trim().toLowerCase()
+    if (metricLabels.has(l)) return false
+    if ((l === 'panjang max' || l === 'panjang maksimum' || l === 'panjang') &&
+        [...metricLabels].some(ml => ml.includes('panjang'))) {
+      return false
+    }
+    if ((l === 'ketebalan' || l === 'tebal') &&
+        [...metricLabels].some(ml => ml.includes('tebal') || ml.includes('thick'))) {
+      return false
+    }
+    if ((l === 'ukuran' || l === 'dimensi') &&
+        [...metricLabels].some(ml => ml.includes('ukuran') || ml.includes('dimensi'))) {
+      return false
+    }
+    return true
+  })
 })
 
 const prevModel = () => {

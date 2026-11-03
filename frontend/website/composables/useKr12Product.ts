@@ -41,7 +41,7 @@ export const useKr12Product = () => {
     { label: 'Lebar Efektif', value: '930 mm' },
     { label: 'Tinggi Gelombang', value: '25 mm' },
     { label: 'Ketebalan', value: '0.25 - 0.50 mm' },
-    { label: 'Panjang', value: 'Custom' },
+    { label: 'Panjang Maksimum', value: 'Custom' },
   ]
 
   // Parameter specifications (pure HTML table)
@@ -54,11 +54,6 @@ export const useKr12Product = () => {
     {
       label: 'SNI Material',
       value: '4096:2017'
-    },
-    {
-      label: 'Panjang Max',
-      value: '14 Meter',
-      sublabel: '*>14 M dapat menggunakan ROS'
     },
     {
       label: 'Sudut Kemiringan',

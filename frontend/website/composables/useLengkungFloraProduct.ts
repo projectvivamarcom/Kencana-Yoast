@@ -56,11 +56,6 @@ export const useLengkungFloraProduct = () => {
       value: '4096:2017'
     },
     {
-      label: 'Panjang Max',
-      value: '12 Meter',
-      sublabel: '*tebal > 0.35 mm'
-    },
-    {
       label: 'Sudut Kemiringan',
       value: '5° Maksimal 60°'
     },

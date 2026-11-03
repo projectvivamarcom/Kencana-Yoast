@@ -57,14 +57,12 @@ export const useKanalumProduct = () => {
       value: '4096:2017'
     },
     {
-      label: isEn.value ? 'Max Length' : 'Panjang Max',
-      value: isEn.value ? '6 Meters' : '6 Meter',
-      sublabel: isEn.value ? '*or custom' : '*atau custom'
+      label: isEn.value ? 'Yield Strength' : 'Kekuatan Leleh',
+      value: isEn.value ? 'Minimum Yield Strength 3000 kg/cm² (G300)' : 'Tegangan Leleh Minimum 3000 kg/cm² (G300)'
     },
     {
-      label: isEn.value ? 'Protective Coating' : 'Lapisan pelindung',
-      value: isEn.value ? 'Zinc – Aluminium (Zinium)' : 'Zinc – Aluminium',
-      sublabel: isEn.value ? '100 g/m² (AZ100)' : '100gr/M2 (AZ100)'
+      label: isEn.value ? 'Structural Application' : 'Aplikasi Struktur',
+      value: isEn.value ? 'Industrial Factory Purlins & Logistics Warehouses' : 'Gording Atap Pabrik & Gudang Industri'
     }
   ])
 

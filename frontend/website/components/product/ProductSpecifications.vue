@@ -44,6 +44,34 @@ const props = withDefaults(
 // 3D Model Viewer Reference
 const modelViewerRef = ref<any>(null)
 const isModelLoaded = ref(false)
+
+const effectiveSpecDetails = computed(() => {
+  if (!props.specDetails || !props.specDetails.length) return []
+  if (!props.metrics || !props.metrics.length) return props.specDetails
+
+  const metricLabels = new Set(
+    props.metrics.map(m => m.label?.trim().toLowerCase()).filter(Boolean)
+  )
+
+  return props.specDetails.filter(item => {
+    if (!item.label) return true
+    const l = item.label.trim().toLowerCase()
+    if (metricLabels.has(l)) return false
+    if ((l === 'panjang max' || l === 'panjang maksimum' || l === 'panjang') &&
+        [...metricLabels].some(ml => ml.includes('panjang'))) {
+      return false
+    }
+    if ((l === 'ketebalan' || l === 'tebal') &&
+        [...metricLabels].some(ml => ml.includes('tebal') || ml.includes('thick'))) {
+      return false
+    }
+    if ((l === 'ukuran' || l === 'dimensi') &&
+        [...metricLabels].some(ml => ml.includes('ukuran') || ml.includes('dimensi'))) {
+      return false
+    }
+    return true
+  })
+})
 const originalTexture = ref<any>(null)
 
 interface PbrConfig {
@@ -463,9 +491,9 @@ onMounted(() => {
       <!-- RIGHT COLUMN: Real Typography Specifications & Dynamic Color Selector -->
       <div data-reveal="fade-left" data-reveal-delay="100" class="flex flex-col justify-center space-y-5 sm:space-y-6">
         <!-- Parameter Specifications (Clean Typography) -->
-        <div v-if="specDetails && specDetails.length" class="space-y-3.5 sm:space-y-4">
+        <div v-if="effectiveSpecDetails && effectiveSpecDetails.length" class="space-y-3.5 sm:space-y-4">
           <div
-            v-for="item in specDetails"
+            v-for="item in effectiveSpecDetails"
             :key="item.label"
           >
             <div class="text-xs sm:text-sm font-normal text-slate-500 mb-0.5">

@@ -42,7 +42,7 @@ export const useKr9Product = () => {
     { label: 'Lebar Efektif', value: '680 mm' },
     { label: 'Tinggi Gelombang', value: '25 mm' },
     { label: 'Ketebalan', value: '0.25 - 0.50 mm' },
-    { label: 'Panjang', value: 'Custom' },
+    { label: 'Panjang Maksimum', value: 'Custom' },
   ]
 
   // Parameter specifications (clean typography matching standard roofing products)
@@ -55,11 +55,6 @@ export const useKr9Product = () => {
     {
       label: 'SNI Material',
       value: '4096:2017'
-    },
-    {
-      label: 'Panjang Max',
-      value: '14 Meter',
-      sublabel: '*>14 M dapat menggunakan ROS'
     },
     {
       label: 'Sudut Kemiringan',

@@ -36,6 +36,38 @@ withDefaults(
 const modelViewerRef = ref<any>(null)
 const isModelLoaded = ref(false)
 
+const effectiveMaterialSpecs = computed(() => {
+  if (!props.materialSpecs || !props.materialSpecs.length) return []
+  if (!props.metrics || !props.metrics.length) return props.materialSpecs
+
+  const metricLabels = new Set(
+    props.metrics.map(m => m.label?.trim().toLowerCase()).filter(Boolean)
+  )
+
+  return props.materialSpecs.filter(item => {
+    if (!item.label) return true
+    const l = item.label.trim().toLowerCase()
+    if (metricLabels.has(l)) return false
+    if ((l === 'panjang max' || l === 'panjang maksimum' || l === 'panjang') &&
+        [...metricLabels].some(ml => ml.includes('panjang'))) {
+      return false
+    }
+    if ((l === 'ketebalan' || l === 'tebal') &&
+        [...metricLabels].some(ml => ml.includes('tebal') || ml.includes('thick'))) {
+      return false
+    }
+    if ((l === 'ukuran' || l === 'dimensi') &&
+        [...metricLabels].some(ml => ml.includes('ukuran') || ml.includes('dimensi'))) {
+      return false
+    }
+    if ((l === 'bahan' || l === 'material') &&
+        [...metricLabels].some(ml => ml.includes('bahan') || ml.includes('material'))) {
+      return false
+    }
+    return true
+  })
+})
+
 const toggleFullscreen = () => {
   const mv = modelViewerRef.value
   if (!mv) return
@@ -160,7 +192,7 @@ const resetCamera = () => {
         <!-- Clean Typography Mode matching user reference -->
         <div v-if="cleanTypography" class="space-y-3.5 sm:space-y-4">
           <div
-            v-for="(item, idx) in materialSpecs"
+            v-for="(item, idx) in effectiveMaterialSpecs"
             :key="idx"
           >
             <div v-if="item.label" class="text-xs sm:text-sm font-normal text-slate-500 mb-0.5">
@@ -175,11 +207,11 @@ const resetCamera = () => {
 
         <!-- Classic Boxed Mode -->
         <div
-          v-else-if="materialSpecs && materialSpecs.length"
+          v-else-if="effectiveMaterialSpecs && effectiveMaterialSpecs.length"
           class="bg-slate-50/80 px-4 py-3 rounded-xl border border-slate-200/70"
         >
           <div
-            v-for="(item, idx) in materialSpecs"
+            v-for="(item, idx) in effectiveMaterialSpecs"
             :key="item.label"
             class="flex items-center justify-between gap-4 py-2 text-xs sm:text-sm"
             :class="idx > 0 ? 'border-t border-slate-200/60' : ''"

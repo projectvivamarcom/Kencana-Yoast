@@ -41,7 +41,7 @@ export const useKr3Product = () => {
     { label: 'Lebar Efektif', value: '760 mm' },
     { label: 'Tinggi Gelombang', value: '30 mm' },
     { label: 'Ketebalan', value: '0.30 - 0.50 mm' },
-    { label: 'Panjang', value: 'Custom' },
+    { label: 'Panjang Maksimum', value: 'Custom' },
   ]
 
   // Parameter specifications (pure HTML table)
@@ -56,32 +56,12 @@ export const useKr3Product = () => {
       value: '4096:2017'
     },
     {
-      label: 'Panjang Max',
-      value: '14 Meter',
-      sublabel: '*>14 M dapat menggunakan ROS'
-    },
-    {
       label: 'Sudut Kemiringan',
       value: '5° Maksimal 60°'
     },
     {
       label: 'Lapisan pelindung',
       value: 'Zinc – Aluminium'
-    },
-    {
-      label: '',
-      sublabel: '*Produk ini dapat dipesan dengan laminasi (alumunium foil) / dengan lapisan pasir',
-      sublabelClass: 'mt-2 text-slate-600 text-xs font-normal'
-    }
-  ]
-
-  // 2-Column Showcase Cards in Pure HTML Code
-  const showcaseItems: RoofingShowcaseItem[] = [
-    {
-      id: 'showcase-1',
-      title: 'Tampungan area atap efisien',
-      image: '/assets/roofing-walling/atap/kr3.png',
-      imageAlt: 'Atap KR3 760 Kencana'
     },
     {
       id: 'showcase-2',

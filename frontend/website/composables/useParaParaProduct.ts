@@ -82,11 +82,6 @@ export const useParaParaProduct = () => {
   // Bahan Dasar: Zinium G550 (Tegangan leleh minimum 5500 kg/cm2)
   const materialSpecs = computed<ParaParaMaterialSpec[]>(() => [
     {
-      label: isEn.value ? 'Profile Types' : 'Tipe Para - Para',
-      value: '(30 x 54) mm | (30 x 79) mm | (72 x 24) mm | (114 x 24) mm',
-      description: isEn.value ? '4 modular profile dimensions' : '4 dimensi profil kisi-kisi modular'
-    },
-    {
       label: isEn.value ? 'Thickness' : 'Ketebalan',
       value: '(0.35 – 0.55) mm'
     },

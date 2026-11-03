@@ -152,10 +152,6 @@ export const useTalangProduct = () => {
       value: '4096:2017'
     },
     {
-      label: 'Panjang Max',
-      value: '4 Meter'
-    },
-    {
       label: 'Lapisan pelindung',
       value: 'Zinc – Aluminium'
     }
@@ -333,7 +329,6 @@ export const useTalangProduct = () => {
       specDetails: [
         { label: 'Material', value: 'Zinium® G300' },
         { label: 'SNI Material', value: '4096:2017' },
-        { label: 'Panjang Max', value: isEn.value ? '4 Meters' : '4 Meter' },
         { label: 'Lapisan pelindung', value: 'Zinc – Aluminium' }
       ]
     },
@@ -347,7 +342,6 @@ export const useTalangProduct = () => {
       specDetails: [
         { label: 'Material', value: 'Zinium® G300' },
         { label: 'SNI Material', value: '4096:2017' },
-        { label: 'Panjang Max', value: isEn.value ? '4 Meters' : '4 Meter' },
         { label: 'Lapisan pelindung', value: 'Zinc – Aluminium' }
       ]
     },

@@ -46,7 +46,7 @@ export function usePintuKMProduct() {
     { label: isEn.value ? 'Width' : 'Lebar', value: '700 mm' },
     { label: isEn.value ? 'Length' : 'Panjang', value: '2000 mm' },
     { label: isEn.value ? 'Thickness' : 'Ketebalan', value: '0.35 mm' },
-    { label: isEn.value ? 'Material' : 'Bahan', value: 'Zinium G550' },
+    { label: isEn.value ? 'Size' : 'Ukuran', value: 'Custom' },
   ])
 
   const productData = computed(() => ({
