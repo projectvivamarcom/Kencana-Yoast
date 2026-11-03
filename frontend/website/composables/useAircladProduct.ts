@@ -59,10 +59,6 @@ export const useAircladProduct = () => {
       value: 'Cladding Dinding Vertikal & Fasad Modern'
     },
     {
-      label: 'Sudut Kemiringan',
-      value: '-'
-    },
-    {
       label: 'Lapisan pelindung',
       value: 'Zinc – Aluminium'
     }
