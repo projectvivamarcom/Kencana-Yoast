@@ -40,38 +40,27 @@ export const useGelombangBulatProduct = () => {
   const keyMetrics: RoofingMetric[] = [
     { label: 'Lebar Efektif', value: '800 mm' },
     { label: 'Tinggi Gelombang', value: '18 mm' },
-    { label: 'Ketebalan', value: '0.25 - 0.50 mm' },
-    { label: 'Panjang', value: 'Custom' },
+    { label: 'Ketebalan', value: '(0.25 - 0.35) mm' },
+    { label: 'Panjang Maksimum', value: 'Custom' },
   ]
 
   // Parameter specifications (pure HTML table)
   const specDetails: RoofingSpecDetail[] = [
     {
       label: 'Material',
-      value: 'Zinium® G550',
-      sublabel: 'Tegangan leleh minimum 5500 kg/cm2'
+      value: 'Zinium® G550'
     },
     {
       label: 'SNI Material',
       value: '4096:2017'
     },
     {
-      label: 'Panjang Max',
-      value: '14 Meter',
-      sublabel: '*>14 M dapat menggunakan ROS'
-    },
-    {
       label: 'Sudut Kemiringan',
-      value: '5° Maksimal 60°'
+      value: 'Minimal 5° Maksimal 60°'
     },
     {
       label: 'Lapisan pelindung',
       value: 'Zinc – Aluminium'
-    },
-    {
-      label: '',
-      sublabel: '*Produk ini dapat dipesan dengan laminasi (alumunium foil) / dengan lapisan pasir',
-      sublabelClass: 'mt-2 text-slate-600 text-xs font-normal'
     }
   ]
 

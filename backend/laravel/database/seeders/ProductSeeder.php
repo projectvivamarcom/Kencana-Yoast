@@ -588,13 +588,13 @@ class ProductSeeder extends Seeder
                 'status' => 'active',
                 'sort_order' => 18,
                 'fields' => [
-                    'banner_text' => 'Memadukan material berkualitas tinggi dengan finishing premium, Ceiling 3D KENCANA menghadirkan tampilan plafon modern dengan karakter tiga dimensi yang elegan dan berkelas.',
+                    'banner_text' => 'Profil lima gelombang kokoh yang memberikan tampilan rapi dan aliran air hujan yang lebih optimal.',
                     'page_url' => '/detail-produk-roofingwailing-atap-kr5-750',
                     'sni_standard' => 'SNI BjLAS 4096',
                     'specs' => [
                         ['label' => 'Lebar Efektif', 'value' => '750 mm'],
-                        ['label' => 'Tinggi Gelombang', 'value' => '30 mm'],
-                        ['label' => 'Ketebalan', 'value' => '0.30 - 0.50 mm']
+                        ['label' => 'Tinggi Gelombang', 'value' => '25 mm'],
+                        ['label' => 'Ketebalan', 'value' => '(0.25 - 0.35) mm']
                     ],
                     'advantages' => [
                         '5 rusuk memperkuat ketahanan bending terhadap hembusan angin kencang',
@@ -690,8 +690,9 @@ class ProductSeeder extends Seeder
                     'page_url' => '/detail-produk-roofingwailing-atap-ecospan-7501000',
                     'sni_standard' => 'SNI BjLAS 4096',
                     'specs' => [
-                        ['label' => 'Lebar Efektif', 'value' => '750 mm & 1000 mm'],
-                        ['label' => 'Fitur Khusus', 'value' => 'Anti-Capillary Groove']
+                        ['label' => 'Lebar Efektif', 'value' => '1000 mm'],
+                        ['label' => 'Tinggi Gelombang', 'value' => '25 mm'],
+                        ['label' => 'Ketebalan', 'value' => '(0.25 - 0.35) mm']
                     ],
                     'advantages' => [
                         'Alur kapiler menahan naiknya air akibat angin kencang',
@@ -715,7 +716,8 @@ class ProductSeeder extends Seeder
                     'sni_standard' => 'SNI BjLAS 4096',
                     'specs' => [
                         ['label' => 'Lebar Efektif', 'value' => '1060 mm'],
-                        ['label' => 'Aplikasi', 'value' => 'Roofing & Walling Cladding']
+                        ['label' => 'Tinggi Gelombang', 'value' => '25 mm'],
+                        ['label' => 'Ketebalan', 'value' => '(0.25 - 0.35) mm']
                     ],
                     'advantages' => [
                         'Lembaran paling lebar menghemat sambungan overlap',
@@ -763,7 +765,8 @@ class ProductSeeder extends Seeder
                     'sni_standard' => 'SNI BjLAS 4096',
                     'specs' => [
                         ['label' => 'Lebar Efektif', 'value' => '800 mm'],
-                        ['label' => 'Tinggi Gelombang', 'value' => '18 mm (Sinusoidal)']
+                        ['label' => 'Tinggi Gelombang', 'value' => '18 mm'],
+                        ['label' => 'Ketebalan', 'value' => '(0.25 - 0.35) mm']
                     ],
                     'advantages' => [
                         'Bentuk bulat alami mengalirkan air ke semua arah',

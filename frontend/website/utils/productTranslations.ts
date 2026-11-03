@@ -1208,6 +1208,7 @@ export const SPEC_VALUES_EN: ProductTextMap = {
   'tegangan leleh minimum 3000 kg/cm2': 'Minimum yield strength 3,000 kg/cm² (G300)',
   '*>14 m dapat menggunakan ros': '*Lengths >14 M can use Roll On Site (ROS)',
   '5° maksimal 60°': '5° Minimum – 60° Maximum',
+  'minimal 5° maksimal 60°': '5° Minimum – 60° Maximum',
   '14 meter': '14 Meters',
   'hingga 15.4': 'Up to 15.4',
   'meredam suhu s/d 8°c': 'Reduces Temp up to 8°C',
