@@ -40,8 +40,8 @@ export const useAircladProduct = () => {
   const keyMetrics: RoofingMetric[] = [
     { label: 'Lebar Efektif', value: '905 mm' },
     { label: 'Tinggi Gelombang', value: '40 mm' },
-    { label: 'Ketebalan', value: '0.30 - 0.60 mm' },
-    { label: 'Panjang', value: 'Custom / Standar 6 M' },
+    { label: 'Ketebalan', value: '(0.30 - 0.60) mm' },
+    { label: 'Panjang Maksimum', value: 'Custom' },
   ]
 
   // Parameter specifications (clean typography matching mockup)
@@ -49,7 +49,6 @@ export const useAircladProduct = () => {
     {
       label: 'Material',
       value: 'Zinium® G300/G550',
-      sublabel: 'Tegangan leleh minimum 5500 kg/cm2'
     },
     {
       label: 'SNI Material',

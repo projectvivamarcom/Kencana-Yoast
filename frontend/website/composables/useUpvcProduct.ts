@@ -53,16 +53,16 @@ export const useUpvcProduct = () => {
 
   // Key metrics 4-column bar (pure HTML code)
   const keyMetrics: RoofingMetric[] = [
-    { label: 'Single Layer Tebal', value: '1.20 | 1.50 mm' },
-    { label: 'Double Layer Tebal', value: '10 | 11 mm' },
-    { label: 'Panjang Maksimum', value: '12 m' },
-    { label: 'Sistem', value: 'Interlocking System' },
+    { label: 'Lebar Efektif', value: '750 mm' },
+    { label: 'Tinggi Gelombang', value: '40 mm' },
+    { label: 'Ketebalan', value: '11 mm' },
+    { label: 'Panjang Maksimum', value: 'Custom' },
   ]
 
   // Parameter specifications (clean typography matching mockup)
   const specDetails: RoofingSpecDetail[] = [
     {
-      label: 'Material',
+      label: 'Bahan',
       value: 'Unplasticized Polyvinyl Chloride'
     },
     {
@@ -135,10 +135,10 @@ export const useUpvcProduct = () => {
   // Modular types list
   const typesList: RoofingTypeItem[] = [
     {
-      name: 'uPVC Twin-Wall 830',
-      code: 'UPVC-TWINWALL-830',
-      lebarEfektif: '830 mm',
-      tinggiGelombang: '10 mm (Tebal Profil 10mm)',
+      name: 'uPVC Twin-Wall 750',
+      code: 'UPVC-TWINWALL-750',
+      lebarEfektif: '750 mm',
+      tinggiGelombang: '40 mm',
       aplikasi:
         'Pabrik kimia, gudang pupuk, kanopi hunian mewah, peternakan modern, workshop industri, dan bangunan di pesisir pantai.'
     }
@@ -184,7 +184,7 @@ export const useUpvcProduct = () => {
     technicalBannerBg: '/assets/roofing-walling/atap/atap-upvc-banner.webp',
     technicalBannerBgPosition: 'center right',
     technicalBannerText:
-      'Produk ini mampu mereduksi panas dan kebisingan sehingga membuat ruangan tetap sejuk dan nyaman seumur hidup.',
+      'Produk ini mampu mereduksi panas dan kebisingan sehingga membuat ruangan tetap sejuk dan nyaman.',
     technicalDrawingImage: '/assets/roofing-walling/atap/spek-upvc.png',
     model3dUrl: '/assets/roofing-walling/atap/UPVC.glb',
     installationVideoUrl: 'https://www.youtube-nocookie.com/embed/N5GcDnf1gok'

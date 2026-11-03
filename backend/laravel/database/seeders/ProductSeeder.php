@@ -833,8 +833,9 @@ class ProductSeeder extends Seeder
                     'page_url' => '/detail-produk-roofing-wailing-atap-airclad',
                     'sni_standard' => 'SNI BjLAS 4096',
                     'specs' => [
-                        ['label' => 'Tipe Panel', 'value' => 'Ventilated Cladding Panel'],
-                        ['label' => 'Material', 'value' => 'Colorbond & Zinium']
+                        ['label' => 'Lebar Efektif', 'value' => '905 mm'],
+                        ['label' => 'Tinggi Gelombang', 'value' => '40 mm'],
+                        ['label' => 'Ketebalan', 'value' => '(0.30 - 0.60) mm']
                     ],
                     'advantages' => [
                         'Mengurangi radiasi panas masuk ke dalam ruangan gedung',
@@ -856,9 +857,10 @@ class ProductSeeder extends Seeder
                     'page_url' => '/detail-produk-roofingwailing-atap-upvc',
                     'sni_standard' => 'ISO 9001 / ASTM',
                     'specs' => [
-                        ['label' => 'Tebal Plat', 'value' => '10 mm Twinwall'],
-                        ['label' => 'Lebar Efektif', 'value' => '830 mm'],
-                        ['label' => 'Warna', 'value' => 'Putih Doff & Biru Muda']
+                        ['label' => 'Lebar Efektif', 'value' => '750 mm'],
+                        ['label' => 'Tinggi Gelombang', 'value' => '40 mm'],
+                        ['label' => 'Ketebalan', 'value' => '11 mm'],
+                        ['label' => 'Warna', 'value' => 'Putih Doff & Biru']
                     ],
                     'advantages' => [
                         'Suhu di bawah atap 5 derajat lebih sejuk tanpa insulasi tambahan',
