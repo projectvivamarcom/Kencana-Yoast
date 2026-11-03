@@ -32,45 +32,38 @@ export const useRengProduct = () => {
 
   const navSections = computed<NavSectionItem[]>(() => [
     { id: 'Spesifikasi', label: isEn.value ? 'Specifications' : 'Spesifikasi' },
-    { id: 'Fitur&Keunggulan', label: isEn.value ? 'Advantages' : 'Keunggulan' },
+    { id: 'Fitur&Keunggulan', label: isEn.value ? 'Features & Advantages' : 'Fitur & Keunggulan' },
     { id: 'Aksesoris&Penunjang', label: isEn.value ? 'Accessories & Support' : 'Aksesori & Penunjang' }
   ])
 
   const colorSwatches: ColorSwatchItem[] = []
 
-  // Key metrics 4-column bar matching Image 1
+  // Key metrics 4-column bar matching live site
   const keyMetrics = computed<RoofingMetric[]>(() => [
-    { label: isEn.value ? 'Length' : 'Panjang', value: isEn.value ? '6 Meters' : '6 Meter' },
-    { label: isEn.value ? 'Thickness' : 'Ketebalan', value: '(0.40 – 0.50) mm' },
+    { label: isEn.value ? 'Length' : 'Panjang', value: '6 m' },
+    { label: isEn.value ? 'Thickness' : 'Ketebalan', value: '0.35 - 0.50 mm' },
     { label: isEn.value ? 'Profile Variants' : 'Varian Profil', value: 'TH 25 | TH 30 | TH 45' },
-    { label: isEn.value ? 'Steel Material' : 'Bahan Baja', value: 'Zinium® G550' }
+    { label: isEn.value ? 'Material' : 'Material', value: 'G 550 (SNI)' },
   ])
 
-  // Parameter specifications (right side beside 3D viewer) matching Image 1
+  // Parameter specifications (right side beside 3D viewer)
   const specDetails = computed<RoofingSpecDetail[]>(() => [
     {
-      label: isEn.value ? 'Material Standard' : 'SNI Bahan',
+      label: isEn.value ? 'Material' : 'Material',
+      value: 'Zinium® G550',
+      sublabel: isEn.value ? 'Minimum yield strength 5,500 kg/cm²' : 'Tegangan leleh minimum 5500 kg/cm2'
+    },
+    {
+      label: isEn.value ? 'Material Standard' : 'SNI Material',
       value: '4096:2019'
     },
     {
-      label: isEn.value ? 'Profile Standard' : 'SNI Profil',
-      value: 'SNI 8399:2017'
+      label: isEn.value ? 'Max Length' : 'Panjang Max',
+      value: isEn.value ? '6 Meters' : '6 Meter'
     },
     {
-      label: isEn.value ? 'Asymmetric Design' : 'Bentuk Desain',
-      value: isEn.value ? 'Precision Asymmetric Profile for Rigid Grip' : 'Profil Asimetris Presisi Cengkeram Kuat'
-    },
-    {
-      label: isEn.value ? 'Protective Coating' : 'Lapisan Pelindung',
-      value: 'Zinc – Aluminium'
-    },
-    {
-      label: isEn.value ? 'Yield Strength' : 'Kekuatan Leleh',
-      value: isEn.value ? 'Minimum 5500 kg/cm² (G550)' : 'Tegangan Leleh Minimum 5500 kg/cm² (G550)'
-    },
-    {
-      label: isEn.value ? 'Roof Tile Seating' : 'Aplikasi Dudukan',
-      value: isEn.value ? 'Metal Tiles, Ceramic Tiles, & Concrete Tiles' : 'Dudukan Genteng Metal, Keramik, & Beton'
+      label: isEn.value ? 'Protective Coating' : 'Lapisan pelindung',
+      value: isEn.value ? 'Zinc – Aluminium' : 'Zinc – Aluminium'
     }
   ])
 
@@ -96,66 +89,86 @@ export const useRengProduct = () => {
     }
   ])
 
-  // Features list - 4 Keunggulan from Image 2
+  // Features list
   const features = computed<RoofingFeatureItem[]>(() => [
     {
       id: 'feat-1',
-      title: isEn.value ? 'Zinc–Aluminium Coated Steel Material' : 'Material Baja Lapis Zinc–Aluminium',
-      description: '',
-      iconName: 'layer 1.png'
+      title: isEn.value ? 'Guaranteed Thickness & Certified AZ Coating' : 'Ketebalan dan AZ Pasti terjamin',
+      description: isEn.value ? 'In accordance with SNI Standard Law No. 8399:2017' : 'Sesuai UU SNI NO. 8399 2017',
+      iconName: 'thickness 1 [Vectorized].png'
     },
     {
       id: 'feat-2',
-      title: isEn.value ? 'Rust & Termite Resistant' : 'Tahan Karat & Rayap',
-      description: '',
-      iconName: 'shield (6) 1.png'
+      title: isEn.value ? 'Material G.550 (High Tensile Strength)' : 'Material G.550 (Tensile Strength)',
+      description: isEn.value ? 'Certified with SNI BjLAS 4096:2007/2019 standards' : 'Sudah memiliki SNI BjLAS 4096:2007/2019',
+      iconName: 'courage 1 [Vectorized].png'
     },
     {
       id: 'feat-3',
-      title: isEn.value ? 'More Cost-Effective than Wood' : 'Lebih Hemat daripada Kayu',
-      description: isEn.value
-        ? 'Long-term cost savings due to minimal maintenance.'
-        : 'Hemat biaya jangka panjang karena minim perawatan.',
-      iconName: 'money-2 1 [Vectorized].png'
+      title: isEn.value ? 'Reinforced Stiffener Rib Profile' : 'Profil memiliki rusuk pengaku',
+      description: isEn.value ? 'Delivers enhanced structural strength and rigidity' : 'Sehingga kekuatan produk lebih kuat dan kokoh',
+      iconName: 'silhouette 1 [Vectorized].png'
     },
     {
       id: 'feat-4',
-      title: isEn.value
-        ? 'Free Roof Truss Structural Consultation & Calculation Estimation'
-        : 'Free Jasa Konsultasi & Estimasi Perhitungan Struktur Rangka Atap',
-      description: '',
+      title: isEn.value ? 'Product Backed by Official IPR / Patent Recognition' : 'Produk sudah mendapatkan rekomendasi HAKI',
+      description: isEn.value ? 'Innovative profile design officially patented & certified' : 'Desain profil inovatif yang resmi bersertifikat HAKI',
+      iconName: 'certificate 1.png'
+    },
+    {
+      id: 'feat-5',
+      title: isEn.value ? 'Supported by MaxiCAD Engineering Software' : 'Memiliki software MaxiCAD',
+      description: isEn.value ? 'For accurate structural frame and load calculations' : 'Untuk perhitungan struktur rangka dan beban',
       iconName: 'software 1.png'
+    },
+    {
+      id: 'feat-6',
+      title: isEn.value ? 'Laboratory Tensile Strength Tested' : 'Memiliki uji kekuatan tarik (Lab)',
+      description: isEn.value ? 'Rigorously tested by independent laboratories to guarantee maximum tensile strength' : 'Teruji laboratorium independen untuk memastikan kekuatan tarik maksimal',
+      iconName: 'test-tubes 1 [Vectorized].png'
+    },
+    {
+      id: 'feat-7',
+      title: isEn.value ? 'Clear Visible Steel Spangles' : 'Spangle/bunga baja nampak jelas',
+      description: isEn.value ? 'Distinct visible steel spangle crystallization indicating optimal coating quality' : 'Kristalisasi spangle baja nampak jelas menandakan mutu lapisan optimal',
+      iconName: 'pattern-2 1 [Vectorized].png'
+    },
+    {
+      id: 'feat-8',
+      title: isEn.value ? 'Rust Resistant' : 'Tahan Karat',
+      description: isEn.value ? 'Galvalume alloy material renowned for superior rust and corrosion resistance' : 'Material galvalum bahan yang dikenal memiliki daya tahan terhadap karat dan korosi',
+      iconName: 'benefit 1 [Vectorized].png'
     }
   ])
 
-  // Types list matching Image 1 specifications
+  // Types list
   const typesList = computed<RoofingTypeItem[]>(() => [
     {
-      name: isEn.value ? 'Batten TH 25 (0.40 – 0.50 mm)' : 'Reng TH 25 (0.40 – 0.50 mm)',
+      name: 'Reng TH 25 (0.40 - 0.45 mm)',
       code: 'RENG-TH25',
-      lebarEfektif: isEn.value ? 'Height 25 mm' : 'Tinggi 25 mm',
+      lebarEfektif: isEn.value ? 'Height 25 mm | Peak 16 mm' : 'Tinggi 25 mm | Puncak 16 mm',
       tinggiGelombang: isEn.value ? 'Flange 10/10 mm | Lip 4/4 mm' : 'Sayap 10/10 mm | Bibir 4/4 mm',
       aplikasi: isEn.value
         ? 'Length 6 Meters — Batten support for stone-coated tiles, smooth metal tiles, and light corrugated roofs.'
         : 'Panjang 6 Meter — Dudukan genteng metal berpasir, genteng metal polos, dan atap gelombang ringan.'
     },
     {
-      name: isEn.value ? 'Batten TH 30 (0.40 – 0.50 mm)' : 'Reng TH 30 (0.40 – 0.50 mm)',
-      code: 'RENG-TH30',
-      lebarEfektif: isEn.value ? 'Height 30 mm' : 'Tinggi 30 mm',
+      name: isEn.value ? 'Reng TH 30 Standard (0.40 - 0.50 mm)' : 'Reng TH 30 Standar (0.40 - 0.50 mm)',
+      code: 'RENG-TH30-STD',
+      lebarEfektif: isEn.value ? 'Height 30 mm | Peak 16 mm' : 'Tinggi 30 mm | Puncak 16 mm',
       tinggiGelombang: isEn.value ? 'Flange 11/11 mm | Lip 3/3 mm' : 'Sayap 11/11 mm | Bibir 3/3 mm',
       aplikasi: isEn.value
-        ? 'Length 6 Meters — Universal batten profile for medium to heavy roof applications.'
-        : 'Panjang 6 Meter — Profil reng universal untuk pemasangan berbagai penutup atap berbobot sedang hingga berat.'
+        ? 'Length 6 Meters — Multipurpose best-selling batten for metal, bitumen, and ceramic tiles on housing projects.'
+        : 'Panjang 6 Meter — Profil serbaguna terlaris untuk genteng metal, bitumen, dan genteng keramik pada proyek perumahan.'
     },
     {
-      name: isEn.value ? 'Batten TH 45 (0.40 – 0.50 mm)' : 'Reng TH 45 (0.40 – 0.50 mm)',
-      code: 'RENG-TH45',
-      lebarEfektif: isEn.value ? 'Height 45 mm' : 'Tinggi 45 mm',
-      tinggiGelombang: isEn.value ? 'Flange 12/12 mm | Lip 4/4 mm' : 'Sayap 12/12 mm | Bibir 4/4 mm',
+      name: 'Reng TH 45 Heavy Duty (0.45 - 0.50 mm)',
+      code: 'RENG-TH45-HD',
+      lebarEfektif: isEn.value ? 'Height 45 mm | Peak 25 mm' : 'Tinggi 45 mm | Puncak 25 mm',
+      tinggiGelombang: isEn.value ? 'Flange 12/12 mm | Lip 5/5 mm' : 'Sayap 12/12 mm | Bibir 5/5 mm',
       aplikasi: isEn.value
-        ? 'Length 6 Meters — High-profile batten for heavy concrete/ceramic tile roofs.'
-        : 'Panjang 6 Meter — Profil reng tinggi kokoh untuk dudukan genteng keramik, genteng beton, dan atap bentang lebar.'
+        ? 'Length 6 Meters — Heavy-duty support for concrete and ceramic tiles with extra load-bearing capacity for technician traffic.'
+        : 'Panjang 6 Meter — Tumpuan genteng beton dan keramik berat dengan daya topang ekstra besar saat diinjak teknisi.'
     }
   ])
 
