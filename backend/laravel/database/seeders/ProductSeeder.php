@@ -643,8 +643,9 @@ class ProductSeeder extends Seeder
                     'sni_standard' => 'SNI BjLAS 4096',
                     'specs' => [
                         ['label' => 'Lebar Efektif', 'value' => '690 mm & 1000 mm'],
-                        ['label' => 'Tinggi Rusuk', 'value' => '40 mm'],
-                        ['label' => 'Sistem Kunci', 'value' => 'Boltless Klip Baja Tersembunyi']
+                        ['label' => 'Tinggi Gelombang', 'value' => '37 mm'],
+                        ['label' => 'Ketebalan', 'value' => '0.25 - 0.70 mm'],
+                        ['label' => 'Bahan', 'value' => 'Zinium, Zincalume, Colorbond, Kirana, & Perisai']
                     ],
                     'advantages' => [
                         'Tanpa lubang sekrup pada bidang atap (nol risiko rembes)',
@@ -667,8 +668,10 @@ class ProductSeeder extends Seeder
                     'page_url' => '/detail-produk-roofing-wailing-atap-ecosnap',
                     'sni_standard' => 'SNI BjLAS 4096',
                     'specs' => [
-                        ['label' => 'Lebar Efektif', 'value' => '450 mm - 500 mm'],
-                        ['label' => 'Model Kuncian', 'value' => 'Snap-Lock Interlocking']
+                        ['label' => 'Lebar Efektif', 'value' => '450 mm'],
+                        ['label' => 'Tinggi Gelombang', 'value' => '40 mm'],
+                        ['label' => 'Ketebalan', 'value' => '0.35 - 0.55 mm'],
+                        ['label' => 'Bahan', 'value' => 'Zinium, Zincalume, Colorbond, Kirana, & Perisai']
                     ],
                     'advantages' => [
                         'Estetika arsitektur minimalis tanpa kepala baut terlihat',
@@ -741,8 +744,10 @@ class ProductSeeder extends Seeder
                     'page_url' => '/detail-produk-roofingwailing-atap-econine',
                     'sni_standard' => 'SNI BjLAS 4096',
                     'specs' => [
-                        ['label' => 'Lebar Efektif', 'value' => '760 mm'],
-                        ['label' => 'Jumlah Rusuk', 'value' => '9 Gelombang Rapat']
+                        ['label' => 'Lebar Efektif', 'value' => '765 mm'],
+                        ['label' => 'Tinggi Gelombang', 'value' => '15 mm'],
+                        ['label' => 'Ketebalan', 'value' => '0.25 - 0.70 mm'],
+                        ['label' => 'Bahan', 'value' => 'Zinium, Zincalume, Colorbond, Kirana, & Perisai']
                     ],
                     'advantages' => [
                         'Tampilan tekstur dinding vertikal maupun horizontal yang estetis',

@@ -40,29 +40,23 @@ export const useEconineProduct = () => {
   const keyMetrics: RoofingMetric[] = [
     { label: 'Lebar Efektif', value: '765 mm' },
     { label: 'Tinggi Gelombang', value: '15 mm' },
-    { label: 'Ketebalan', value: '0.25 - 0.50 mm' },
-    { label: 'Panjang', value: 'Custom' },
+    { label: 'Ketebalan', value: '0.25 - 0.70 mm' },
+    { label: 'Panjang Maksimum', value: 'Custom' },
   ]
 
   // Parameter specifications (pure HTML table)
   const specDetails: RoofingSpecDetail[] = [
     {
-      label: 'Material',
-      value: 'Zinium® G550',
-      sublabel: 'Tegangan leleh minimum 5500 kg/cm2'
+      label: 'Bahan',
+      value: 'Zinium, Zincalume, Colorbond, Kirana, & Perisai'
     },
     {
       label: 'SNI Material',
       value: '4096:2017'
     },
     {
-      label: 'Panjang Max',
-      value: '14 Meter',
-      sublabel: '*>14 M dapat menggunakan ROS'
-    },
-    {
       label: 'Sudut Kemiringan',
-      value: '5° Maksimal 60°'
+      value: 'Minimal 5° Maksimal 60°'
     },
     {
       label: 'Lapisan pelindung',
