@@ -186,15 +186,15 @@ class ProductSeeder extends Seeder
                 ]
             ],
             [
-                'product_category_id' => 1,
+                'product_category_id' => 4,
                 'name' => 'Shadow Line',
                 'slug' => 'shadow-line',
                 'tagline' => 'Profil Transisi Plafon & Dinding Rapi Minimalis Anti Retak',
                 'description' => 'Profil baja ringan untuk membuat celah bayangan estetis (shadow gap) antara dinding dan plafon interior modern agar tampilan rapi dan bebas retak.',
-                'hero_image' => '/assets/struktural/prod-rangka-atap.webp',
-                'thumbnail' => '/assets/struktural/prod-rangka-atap.webp',
+                'hero_image' => '/assets/struktural/prod-rangka-plafon.webp',
+                'thumbnail' => '/assets/struktural/prod-rangka-plafon.webp',
                 'status' => 'active',
-                'sort_order' => 3,
+                'sort_order' => 12,
                 'fields' => [
                     'page_url' => '/detail-produk-struktural-rangka-atap-shadow-line',
                     'sni_standard' => 'SNI BjLAS 4096',
@@ -381,7 +381,7 @@ class ProductSeeder extends Seeder
                         ['label' => 'Ukuran Furing', 'value' => '(33x15) mm & (35x15) mm'],
                         ['label' => 'Ketebalan Furing', 'value' => '0.35 - 0.55 mm'],
                         ['label' => 'Bahan', 'value' => 'Zinium G550'],
-                        ['label' => 'Komponen Sistem', 'value' => 'Furing, Hanger (31x35 mm), Braket L (30x30x46 mm), Tie Rod M4 + Mur, Shadow Line (10x10 mm), Wall Angle (20x20 mm)']
+                        ['label' => 'Panjang Standar', 'value' => 'Custom / 4.00 meter']
                     ],
                     'advantages' => [
                         'Hemat waktu pengerjaan hingga 40% dibanding hollow konvensional',

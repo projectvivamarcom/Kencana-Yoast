@@ -132,11 +132,11 @@ export const useFuringProduct = () => {
 
   const specDetails = computed<RoofingSpecDetail[]>(() => [
     {
-      label: isEn.value ? 'Furring Size' : 'Ukuran Furing',
+      label: isEn.value ? 'Profile Sizes' : 'Ukuran Profil',
       value: '(33 x 15) mm & (35 x 15) mm'
     },
     {
-      label: isEn.value ? 'Furring Thickness' : 'Ketebalan Furing',
+      label: isEn.value ? 'Thickness' : 'Ketebalan',
       value: '0.35 - 0.55 mm'
     },
     {
@@ -145,27 +145,8 @@ export const useFuringProduct = () => {
       sublabel: isEn.value ? 'Minimum yield strength 5500 kg/cm²' : 'Tegangan leleh minimum 5500 kg/cm²'
     },
     {
-      label: isEn.value ? 'Suspension System Components' : 'Komponen Sistem Furing',
-      entries: [
-        {
-          value: isEn.value ? 'Furring: (33 x 15) mm & (35 x 15) mm (Thickness: 0.35 - 0.55 mm)' : 'Furing: (33 x 15) mm & (35 x 15) mm (Ketebalan: 0.35 - 0.55 mm)'
-        },
-        {
-          value: isEn.value ? 'Hanger: (31 x 35) mm (Thickness: 0.50 - 0.75 mm)' : 'Hanger: (31 x 35) mm (Ketebalan: 0.50 - 0.75 mm)'
-        },
-        {
-          value: isEn.value ? 'L Bracket: (30 x 30 x 46) mm (Thickness: 0.75 mm)' : 'Braket L: (30 x 30 x 46) mm (Ketebalan: 0.75 mm)'
-        },
-        {
-          value: isEn.value ? 'Tie Rod: M4 + Nut' : 'Tie Rod M4 + Mur'
-        },
-        {
-          value: isEn.value ? 'Wall Angle: (20 x 20) mm (Thickness: 0.35 - 0.50 mm)' : 'Wall Angle: (20 x 20) mm (Ketebalan: 0.35 - 0.50 mm)'
-        },
-        {
-          value: isEn.value ? 'Shadow Line: (10 x 10) mm (Thickness: 0.35 - 0.50 mm)' : 'Shadow Line: (10 x 10) mm (Ketebalan: 0.35 - 0.50 mm)'
-        }
-      ]
+      label: isEn.value ? 'Standard Length' : 'Panjang Standar',
+      value: isEn.value ? 'Custom / 4 Meters' : 'Custom / 4 Meter'
     },
     {
       label: 'SNI Material',
@@ -256,24 +237,6 @@ export const useFuringProduct = () => {
       aplikasi: isEn.value
         ? 'Length 4.00 M / Custom — Rigid profile for commercial areas, shophouses, office buildings, and corridors.'
         : 'Panjang 4.00 M / Custom — Profil kaku untuk area komersial, ruko, gedung kantor, dan koridor luas.'
-    },
-    {
-      name: isEn.value ? 'Modular Hanger (31×35) mm (0.50 – 0.75 mm)' : 'Hanger Plafon Modular (31×35) mm (0.50 – 0.75 mm)',
-      code: 'HANGER-3135',
-      lebarEfektif: '31 mm (Lebar Klip)',
-      tinggiGelombang: '35 mm (Tinggi Klip)',
-      aplikasi: isEn.value
-        ? 'High-precision suspension clip connecting furring channels to threaded Tie Rod M4 hangers.'
-        : 'Klip suspensi presisi tinggi untuk mengaitkan batang furing ke batang kawat drat Tie Rod M4.'
-    },
-    {
-      name: isEn.value ? 'L-Bracket (30×30×46) mm (0.75 mm)' : 'Braket L (30×30×46) mm (0.75 mm)',
-      code: 'BRAKET-L-3046',
-      lebarEfektif: '30 × 30 mm',
-      tinggiGelombang: '46 mm',
-      aplikasi: isEn.value
-        ? 'Structural L-bracket anchoring suspension rods securely to upper concrete slabs or steel roof frames.'
-        : 'Braket siku L penambat batang suspensi ke dak beton atas atau rangka atap.'
     }
   ])
 
