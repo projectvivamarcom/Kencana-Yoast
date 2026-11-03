@@ -57,7 +57,7 @@ export const useWallAngleProduct = () => {
     introDescription: isEn.value
       ? 'Optimize your ceiling design with Wall Angle, a ceiling framing support solution engineered for durability, precision, and a flawless finish. As an essential component in ceiling systems, Wall Angle functions as a perimeter corner angle that supports and aligns ceiling installations, ensuring strong and neat results.'
       : 'Dirancang untuk menopang tepi rangka plafon pada dinding, menjaga susunan rangka tetap rata dan sejajar agar hasil plafon lebih presisi dan rapi.',
-    technicalDrawingImage: '/assets/img/spesifikasi-rangka-plafon.png',
+    technicalDrawingImage: '/assets/struktural/spesifikasi-hollow-furing-sistem.jpg',
     technicalBannerBg: '/assets/struktural/banner-wall-angle-tech.webp',
     technicalBannerAlign: 'center',
     technicalBannerText: isEn.value
@@ -101,34 +101,46 @@ export const useWallAngleProduct = () => {
     }
   ])
 
-  // Bottom 4-Column Key Metrics Bar matching Image 2
+  // Bottom 4-Column Key Metrics Bar matching specification image
   const keyMetrics = computed<RoofingMetric[]>(() => [
-    { label: isEn.value ? 'Width' : 'Lebar', value: '20 mm' },
-    { label: isEn.value ? 'Height' : 'Tinggi', value: '20 mm' },
+    { label: isEn.value ? 'Size' : 'Ukuran', value: '20 x 20 mm' },
+    { label: isEn.value ? 'Thickness' : 'Ketebalan', value: '0.35 - 0.50 mm' },
+    { label: isEn.value ? 'Material' : 'Bahan', value: 'Zinium G550' },
     { label: isEn.value ? 'Length' : 'Panjang', value: isEn.value ? '3 m' : '3 m' },
-    { label: isEn.value ? 'Thickness' : 'Ketebalan', value: '0.30 - 0.55 mm' },
   ])
 
-  // Compact 4-Row Specifications matching Image 2 Parameter box
+  // Compact 4-Row Specifications
   const compactSpecs = computed(() => [
-    { label: isEn.value ? 'Width' : 'Lebar', value: '20 mm' },
-    { label: isEn.value ? 'Height' : 'Tinggi', value: '20 mm' },
+    { label: isEn.value ? 'Profile Size' : 'Ukuran Profil', value: '(20 x 20) mm' },
+    { label: isEn.value ? 'Thickness' : 'Ketebalan', value: '0.35 - 0.50 mm' },
+    { label: isEn.value ? 'Material' : 'Bahan', value: 'Zinium® G550' },
     { label: isEn.value ? 'Length' : 'Panjang', value: isEn.value ? '3 m' : '3 m' },
-    { label: isEn.value ? 'Thickness' : 'Ketebalan', value: '0.30 - 0.55 mm' },
   ])
 
   const coreSpecs = computed(() => [
-    { label: isEn.value ? 'Width' : 'Lebar', value: '20 mm' },
-    { label: isEn.value ? 'Height' : 'Tinggi', value: '20 mm' },
+    { label: isEn.value ? 'Profile Size' : 'Ukuran Profil', value: '(20 x 20) mm' },
+    { label: isEn.value ? 'Thickness' : 'Ketebalan', value: '0.35 - 0.50 mm' },
+    { label: isEn.value ? 'Material' : 'Bahan', value: 'Zinium® G550' },
     { label: isEn.value ? 'Length' : 'Panjang', value: isEn.value ? '3 m' : '3 m' },
-    { label: isEn.value ? 'Thickness' : 'Ketebalan', value: '0.30 - 0.55 mm' },
   ])
 
   // Parameter specifications (right side beside 3D viewer)
   const specDetails = computed<RoofingSpecDetail[]>(() => [
     {
-      label: 'Material',
+      label: isEn.value ? 'Profile Size' : 'Ukuran Profil',
+      value: '(20 x 20) mm'
+    },
+    {
+      label: isEn.value ? 'Thickness' : 'Ketebalan',
+      value: '0.35 - 0.50 mm'
+    },
+    {
+      label: isEn.value ? 'Material' : 'Bahan',
       value: 'Zinium® G550'
+    },
+    {
+      label: isEn.value ? 'Standard Length' : 'Panjang Standar',
+      value: isEn.value ? '3.00 Meters' : '3.00 Meter'
     },
     {
       label: 'SNI Material',
@@ -224,13 +236,14 @@ export const useWallAngleProduct = () => {
         ? 'Corrosion-resistant light steel hollow with patented embossed stiffening ribs for flat, sag-free ceiling planes.'
         : 'Hollow baja ringan tahan karat dengan rusuk emboss gelombang paten untuk bidang plafon yang rata dan bebas lendut.',
       specs: [
-        { label: isEn.value ? 'Dimensions' : 'Dimensi', value: '20 × 40 mm' },
+        { label: isEn.value ? 'Dimensions' : 'Dimensi', value: '(20 × 40) mm' },
+        { label: isEn.value ? 'Thickness' : 'Ketebalan', value: '0.25 – 0.60 mm' },
         { label: isEn.value ? 'Length' : 'Panjang', value: isEn.value ? '4.00 Meters' : '4.00 Meter' },
         { label: 'Material', value: 'Zinium G550' }
       ]
     },
     {
-      name: isEn.value ? 'Shadow Line KENCANA 10×10' : 'Shadow Line KENCANA 10×10',
+      name: isEn.value ? 'Shadow Line KENCANA (10×10) mm' : 'Shadow Line KENCANA (10×10) mm',
       subtitle: isEn.value ? 'Modern Minimalist Ceiling Shadow Gap Profile' : 'Profil Tali Air Plafon Minimalis Modern',
       image: '/assets/struktural/card-clean-shadow-line.png',
       badge: isEn.value ? 'Architectural' : 'Arsitektural',
@@ -238,9 +251,10 @@ export const useWallAngleProduct = () => {
         ? 'Special Z-profile designed to create elegant shadow reveals at ceiling perimeter wall boundaries.'
         : 'Profil Z khusus untuk menciptakan efek tali air (shadow gap) elegan pada batas pertemuan plafon dengan dinding.',
       specs: [
-        { label: isEn.value ? 'Reveal Gap' : 'Celah', value: '10 × 10 mm' },
+        { label: isEn.value ? 'Reveal Gap' : 'Ukuran Celah', value: '(10 × 10) mm' },
+        { label: isEn.value ? 'Thickness' : 'Ketebalan', value: '0.35 – 0.50 mm' },
         { label: isEn.value ? 'Length' : 'Panjang', value: isEn.value ? '3.00 Meters' : '3.00 Meter' },
-        { label: isEn.value ? 'Function' : 'Fungsi', value: isEn.value ? 'Anti Corner Cracks' : 'Anti Retak Sudut' }
+        { label: 'Material', value: 'Zinium G550' }
       ]
     },
     {

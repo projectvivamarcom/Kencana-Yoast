@@ -42,29 +42,29 @@ const { locale } = useI18n()
 
 useHead({
   title: computed(() => locale.value === 'en'
-    ? `Product Detail ${productData.title} - Kencana Lightweight Steel Expert`
-    : `Detail Produk ${productData.title} - Kencana Ahlinya Baja Ringan`
+    ? `Product Detail ${productData.value.title} - Kencana Lightweight Steel Expert`
+    : `Detail Produk ${productData.value.title} - Kencana Ahlinya Baja Ringan`
   ),
   meta: [
     {
       name: 'description',
       content: computed(() => locale.value === 'en'
-        ? `${productData.title} official product specification, modern aesthetics, and structural advantages by KENCANA Indonesia.`
-        : `${productData.introDescription || (productData.title + ' solusi baja ringan berkualitas berstandar SNI dari KENCANA.')}`
+        ? `${productData.value.title} official product specification, modern aesthetics, and structural advantages by KENCANA Indonesia.`
+        : `${productData.value.introDescription || (productData.value.title + ' solusi baja ringan berkualitas berstandar SNI dari KENCANA.')}`
       )
     },
     {
       property: 'og:title',
       content: computed(() => locale.value === 'en'
-        ? `Product Detail ${productData.title} - Kencana Lightweight Steel Expert`
-        : `Detail Produk ${productData.title} - Kencana Ahlinya Baja Ringan`
+        ? `Product Detail ${productData.value.title} - Kencana Lightweight Steel Expert`
+        : `Detail Produk ${productData.value.title} - Kencana Ahlinya Baja Ringan`
       )
     },
     {
       property: 'og:description',
       content: computed(() => locale.value === 'en'
-        ? `${productData.title} official product specification and structural advantages by KENCANA Indonesia.`
-        : (productData.introDescription || '')
+        ? `${productData.value.title} official product specification and structural advantages by KENCANA Indonesia.`
+        : (productData.value.introDescription || '')
       )
     },
     { property: 'og:image', content: '/assets/struktural/prod-clean-plafon-hollow.png' },

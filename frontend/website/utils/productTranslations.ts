@@ -980,7 +980,6 @@ export const SPEC_LABELS_EN: ProductTextMap = {
   'standar sni': 'SNI Standard',
   'kebutuhan': 'Requirement',
   'bahan': 'Material',
-  'sni bahan': 'Material SNI',
   'ukuran kotak': 'Square Sizes',
   'ukuran persegi panjang': 'Rectangular Sizes',
   'ukuran furing': 'Furring Size',
