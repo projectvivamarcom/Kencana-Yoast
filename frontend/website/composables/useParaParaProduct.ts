@@ -332,9 +332,9 @@ export const useParaParaProduct = () => {
     technicalBannerText: isEn.value
       ? 'Installation of KENCANA Parapara is faster and more practical thanks to the clip-lock system, without requiring bolts or screws.'
       : 'Pemasangan Parapara KENCANA menjadi lebih cepat dan praktis berkat sistem klip-lock, tanpa memerlukan baut atau sekrup.',
-    technicalDrawingImage: '/images/products/para-para/teknis-para-para-lengkap.svg',
-    technicalProfileImage: '/images/products/para-para/teknis-para-para-partisi.svg',
-    technicalHangerImage: '/images/products/para-para/teknis-hanger.svg',
+    technicalDrawingImage: '/images/products/para-para/teknis-para-para.png',
+    technicalProfileImage: '/images/products/para-para/para-para-spek.png',
+    technicalHangerImage: '/images/products/para-para/hanger-spek.png',
     featuresGraphicImage: '/images/products/para-para/Group-48096547-scaled.png',
     model3dUrl: '/models/Para-para-30x54-1.glb',
     hangerModel3dUrl: '/models/Hanger-Plafon.glb',

@@ -63,7 +63,7 @@ export const useFuringProduct = () => {
     introDescription: isEn.value
       ? 'Metal framing system for suspended ceilings designed to be strong and durable, providing optimal structural stability for commercial and residential installations.'
       : 'Rangka logam untuk sistem plafon yang dirancang kokoh dan tahan lama, membantu menopang struktur plafon agar lebih stabil.',
-    technicalDrawingImage: '/assets/struktural/spesifikasi-hollow-furing-sistem.jpg',
+    technicalDrawingImage: '/assets/img/spesifikasi-rangka-plafon.png',
     technicalBannerBg: '/assets/struktural/banner-furing-tech.webp',
     technicalBannerText: isEn.value
       ? 'The KENCANA Furing System combines modular hangers and furing channels to produce a sturdy, straight, and rust-resistant ceiling frame.'

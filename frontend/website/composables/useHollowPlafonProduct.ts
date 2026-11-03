@@ -55,7 +55,7 @@ export const useHollowPlafonProduct = () => {
     introDescription: isEn.value
       ? 'Used as ceiling support framing with precision profiles to maintain stability and installation neatness. Ideal for interior needs such as ceilings and partitions with neater and more durable results.'
       : 'Digunakan sebagai rangka pendukung plafon dengan profil yang presisi untuk menjaga kestabilan dan kerapian pemasangan. Cocok diaplikasikan pada berbagai kebutuhan interior seperti plafon dan partisi dengan hasil akhir yang lebih rapi dan tahan lama.',
-    technicalDrawingImage: '/assets/struktural/spesifikasi-hollow-furing-sistem.jpg',
+    technicalDrawingImage: '/assets/struktural/spek-hollow-teknis.png',
     technicalBannerBg: '/assets/struktural/banner-hollow-tech.jpg',
     technicalBannerText: isEn.value
       ? 'KENCANA Lightweight Steel Hollow creates a strong and sturdy ceiling frame with rust-resistant material and embossed rib motif.'
