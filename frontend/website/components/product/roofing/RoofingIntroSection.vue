@@ -96,7 +96,7 @@ withDefaults(
               class="p-4 sm:p-5 lg:p-6"
               :class="showcaseItems[0].align === 'left' ? 'text-left' : showcaseItems[0].align === 'right' ? 'text-right' : 'text-center sm:text-left'"
             >
-              <h4 class="text-sm sm:text-base lg:text-lg font-medium text-slate-800 leading-snug">
+              <h4 class="text-xs sm:text-[13px] lg:text-sm font-medium text-slate-800 leading-snug">
                 {{ translateProductText(showcaseItems[0].title, locale) }}
               </h4>
             </div>

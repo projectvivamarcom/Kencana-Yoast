@@ -62,7 +62,7 @@ defineProps<{
               />
             </div>
             <div class="p-4 sm:p-5 lg:p-6">
-              <h4 class="text-sm sm:text-lg lg:text-xl font-normal text-slate-800 leading-snug text-center sm:text-left">
+              <h4 class="text-xs sm:text-sm lg:text-base font-normal text-slate-800 leading-snug text-center sm:text-left">
                 {{ showcaseItems[0].title }}
               </h4>
             </div>
