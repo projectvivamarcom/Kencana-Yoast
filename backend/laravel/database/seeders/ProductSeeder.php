@@ -467,8 +467,9 @@ class ProductSeeder extends Seeder
                     'sni_standard' => 'SNI BjLAS 4096',
                     'specs' => [
                         ['label' => 'Lebar Efektif', 'value' => '1000 mm'],
-                        ['label' => 'Tebal Plat', 'value' => '0.70 mm s/d 1.00 mm'],
-                        ['label' => 'Panjang', 'value' => 'Bisa pesan sesuai ukuran bentang cor']
+                        ['label' => 'Tinggi Gelombang', 'value' => '45 mm'],
+                        ['label' => 'Ketebalan', 'value' => '(0.60 - 1.00) mm'],
+                        ['label' => 'Bahan', 'value' => 'Zinium Emerald (AZ100)']
                     ],
                     'advantages' => [
                         'Lebar efektif 1 meter mempercepat waktu pasang di lapangan',

@@ -43,14 +43,14 @@ export const useEcodeckProduct = () => {
   // Key metrics 4-column bar
   const keyMetrics = computed<RoofingMetric[]>(() => [
     { label: isEn.value ? 'Effective Width' : 'Lebar Efektif', value: '1000 mm' },
-    { label: isEn.value ? 'Height' : 'Tinggi', value: '45 mm' },
-    { label: isEn.value ? 'Length' : 'Panjang', value: isEn.value ? 'Custom' : 'Custom' },
-    { label: isEn.value ? 'Thickness' : 'Ketebalan', value: '0.60 - 1.00 mm' },
+    { label: isEn.value ? 'Wave Height' : 'Tinggi Gelombang', value: '45 mm' },
+    { label: isEn.value ? 'Thickness' : 'Ketebalan', value: '(0.60 - 1.00) mm' },
+    { label: isEn.value ? 'Maximum Length' : 'Panjang Maksimum', value: 'Custom' },
   ])
 
   // Parameter specifications table
   const specDetails = computed<RoofingSpecDetail[]>(() => [
-    { label: 'Material', value: 'Zinium® G550' },
+    { label: isEn.value ? 'Material' : 'Bahan', value: 'Zinium Emerald (AZ100)' },
     { label: 'SNI Material', value: '4096:2017' }
   ])
 
