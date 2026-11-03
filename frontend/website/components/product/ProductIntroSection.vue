@@ -110,66 +110,22 @@ const resolvedShowcase = computed(() => {
     >
       <div class="max-w-[1140px] w-full mx-auto px-4 sm:px-6 lg:px-8">
 
-        <!-- 3-Item Layout: Featured Card (Left: 7 cols) + 2 Stacked Cards (Right: 5 cols / 2 cols on mobile) -->
-        <div v-if="resolvedShowcase.length >= 3" class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5 lg:gap-6 items-stretch">
-          <!-- Featured Card (Left: 7 cols) -->
-          <div class="lg:col-span-7 bg-white rounded-2xl sm:rounded-3xl border border-slate-200/90 shadow-xs hover:shadow-md transition-all flex flex-col justify-between group overflow-hidden">
-            <div
-              class="relative w-full h-[200px] sm:h-[260px] lg:h-[320px] flex items-center justify-center overflow-hidden bg-slate-50/50"
-              :class="resolvedShowcase[0].fit === 'cover' ? '' : 'p-3 sm:p-5'"
-            >
-              <img
-                :src="resolvedShowcase[0].image"
-                :alt="resolvedShowcase[0].imageAlt || resolvedShowcase[0].title"
-                :class="resolvedShowcase[0].fit === 'cover' ? 'w-full h-full object-cover' : 'max-w-full max-h-full w-auto h-auto object-contain'"
-                class="group-hover:scale-105 transition-transform duration-500"
-                loading="lazy"
-              />
-            </div>
-            <div class="p-4 sm:p-5 lg:p-6">
-              <h4 class="text-sm sm:text-base lg:text-lg font-medium text-slate-800 leading-snug text-center sm:text-left">
-                {{ translateProductText(resolvedShowcase[0].title, locale) }}
-              </h4>
-            </div>
-          </div>
-
-          <!-- Stacked Cards: Right 5 cols (2 Columns on Mobile, Stacked on Desktop) -->
-          <div class="lg:col-span-5 grid grid-cols-2 lg:flex lg:flex-col gap-3 sm:gap-4 lg:gap-5 justify-between">
-            <div
-              v-for="(item, idx) in resolvedShowcase.slice(1, 3)"
-              :key="idx"
-              class="bg-white rounded-xl sm:rounded-2xl border border-slate-200/90 shadow-xs hover:shadow-md transition-all flex flex-col justify-between group flex-1 overflow-hidden"
-            >
-              <div
-                class="relative w-full h-[110px] sm:h-[135px] lg:h-[155px] flex items-center justify-center overflow-hidden bg-slate-50/50"
-                :class="item.fit === 'cover' ? '' : 'p-2 sm:p-3'"
-              >
-                <img
-                  :src="item.image"
-                  :alt="item.imageAlt || item.title"
-                  :class="item.fit === 'cover' ? 'w-full h-full object-cover' : 'max-w-full max-h-full w-auto h-auto object-contain'"
-                  class="group-hover:scale-105 transition-transform duration-500"
-                  loading="lazy"
-                />
-              </div>
-              <div class="p-3 sm:p-4 lg:p-5">
-                <h4 class="text-xs sm:text-sm lg:text-base font-normal text-slate-800 leading-snug text-center sm:text-left line-clamp-2">
-                  {{ translateProductText(item.title, locale) }}
-                </h4>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- 1 or 2 Items Layout -->
-        <div v-else class="grid grid-cols-2 gap-3 sm:gap-6 lg:gap-8 items-stretch">
+        <!-- Equal Cards Grid: All cards have identical size, padding, image height, and styling -->
+        <div
+          class="grid gap-4 sm:gap-5 lg:gap-6 items-stretch"
+          :class="[
+            resolvedShowcase.length === 2 ? 'grid-cols-1 sm:grid-cols-2' :
+            resolvedShowcase.length === 3 ? 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3' :
+            'grid-cols-1 sm:grid-cols-2 lg:grid-cols-4'
+          ]"
+        >
           <div
             v-for="(item, idx) in resolvedShowcase"
-            :key="idx"
+            :key="item.id || item.title || idx"
             class="bg-white rounded-xl sm:rounded-2xl lg:rounded-3xl border border-slate-200/90 shadow-xs hover:shadow-md transition-all flex flex-col justify-between group overflow-hidden"
           >
             <div
-              class="relative w-full h-[160px] sm:h-[220px] lg:h-[280px] flex items-center justify-center overflow-hidden bg-slate-50/50"
+              class="relative w-full h-[160px] sm:h-[200px] lg:h-[240px] flex items-center justify-center overflow-hidden bg-slate-50/50"
               :class="item.fit === 'cover' ? '' : 'p-3 sm:p-5'"
             >
               <img
@@ -181,8 +137,8 @@ const resolvedShowcase = computed(() => {
               />
             </div>
             <div class="p-4 sm:p-5">
-              <h4 class="text-xs sm:text-base lg:text-lg font-normal text-slate-800 leading-snug text-center line-clamp-2">
-                {{ item.title }}
+              <h4 class="text-xs sm:text-sm lg:text-base font-medium text-slate-800 leading-snug text-center line-clamp-2">
+                {{ translateProductText(item.title, locale) }}
               </h4>
             </div>
           </div>
