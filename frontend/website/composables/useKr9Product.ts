@@ -225,7 +225,7 @@ export const useKr9Product = () => {
     sideImage: '/assets/roofing-walling/atap/kr9.png',
     technicalBannerBg: '/assets/roofing-walling/atap/kr9-680-kr10-760-kr12-930-banner.webp',
     technicalBannerText:
-      'Dilengkapi pula dengan alur pengaman, menjadikan produk ini aman dari kebocoran.',
+      'Dilengkapi sistem penguncian tersembunyi (concealed fixing) tanpa sekrup, membantu mengurangi risiko kebocoran.',
     technicalDrawingImage: '/assets/roofing-walling/atap/Detail-Produk-KR12-930.png',
     model3dUrl: '/assets/roofing-walling/atap/KR9.glb',
     installationVideoUrl: 'https://www.youtube-nocookie.com/embed/N5GcDnf1gok'

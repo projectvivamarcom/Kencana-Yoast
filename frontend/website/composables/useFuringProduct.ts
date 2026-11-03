@@ -66,8 +66,8 @@ export const useFuringProduct = () => {
     technicalDrawingImage: '/assets/struktural/spesifikasi-hollow-furing-sistem.jpg',
     technicalBannerBg: '/assets/struktural/banner-furing-tech.webp',
     technicalBannerText: isEn.value
-      ? 'KENCANA suspended ceiling furring system with modular hanger components and Zinium G550 furring channels, delivering a sturdy, level, and corrosion-resistant grid.'
-      : 'Sistem rangka plafon furing KENCANA dengan komponen hanger modular dan batang furing Zinium G550, menghadirkan struktur gantung plafon yang kokoh, lurus, dan tahan karat.',
+      ? 'The KENCANA Furing System combines modular hangers and furing channels to produce a sturdy, straight, and rust-resistant ceiling frame.'
+      : 'Sistem Furing KENCANA memadukan hanger modular dan batang furing untuk menghasilkan rangka plafon yang kokoh, lurus, dan tahan karat.',
     installationVideoUrl: 'https://youtu.be/0yAiYbOEU84?si=YWsGeqw7ahtbBmjO'
   }))
 

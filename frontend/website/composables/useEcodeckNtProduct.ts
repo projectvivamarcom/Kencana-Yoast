@@ -231,8 +231,8 @@ export const useEcodeckNtProduct = () => {
     technicalBannerBg: '/assets/struktural/tech-banner-ecodeck_nt.png',
     technicalBannerBgPosition: 'center right',
     technicalBannerText: isEn.value
-      ? 'Specially engineered with an effective 1000 mm coverage width, making this decking fast and easy to install.'
-      : 'Dirancang sedemikian rupa dengan lebar tidak sampai setengah meter, membuat atap ini mudah dipasang',
+      ? 'KENCANA EcoDeck NT has higher structural stiffness to produce stable floordeck construction.'
+      : 'EcoDeck NT KENCANA memiliki kekakuan struktur lebih tinggi untuk menghasilkan konstruksi floordeck yang stabil.',
     technicalDrawingImage: '/assets/struktural/spek-ecodeck-nt.png',
     model3dUrl: '/assets/struktural/Ecodeck-Reborn.glb',
     installationVideoUrl: 'https://www.youtube-nocookie.com/embed/g2D2qUe173E'

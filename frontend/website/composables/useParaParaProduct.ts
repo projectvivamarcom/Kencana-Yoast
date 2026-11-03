@@ -335,8 +335,8 @@ export const useParaParaProduct = () => {
     sideImage: '/images/products/para-para/para-para-standing-clean.png?v=2',
     technicalBannerBg: '/images/products/para-para/Group-48096602-1-scaled.jpg',
     technicalBannerText: isEn.value
-      ? 'Easier and faster installation with clip-lock system without visible screws.'
-      : 'Lebih mudah dipasang dan lebih cepat dengan sistem klip-lock tanpa baut atau sekrup.',
+      ? 'Installation of KENCANA Parapara is faster and more practical thanks to the clip-lock system, without requiring bolts or screws.'
+      : 'Pemasangan Parapara KENCANA menjadi lebih cepat dan praktis berkat sistem klip-lock, tanpa memerlukan baut atau sekrup.',
     technicalDrawingImage: '/images/products/para-para/teknis-para-para-lengkap.svg',
     technicalProfileImage: '/images/products/para-para/teknis-para-para-partisi.svg',
     technicalHangerImage: '/images/products/para-para/teknis-hanger.svg',

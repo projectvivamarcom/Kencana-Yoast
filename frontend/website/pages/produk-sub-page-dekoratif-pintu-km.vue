@@ -102,8 +102,7 @@ useHead({
     <!-- 3. Technical Banner: Tagline (Tombol Gambar Teknis dinonaktifkan karena belum tersedia gambar) -->
     <PintuTechnicalBanner
       :banner-bg="productData.technicalBannerBg"
-      :banner-text="isEn ? 'Lightweight Steel Bathroom Doors Strong, Waterproof & Hygienic for' : 'Pintu Kamar Mandi Baja Ringan Kuat, Tahan Air & Higienis untuk'"
-      :highlight-text="isEn ? 'Modern Wet Areas.' : 'Area Basah Modern.'"
+      :banner-text="productData.technicalBannerText"
       :show-button="false"
       align="right"
       bg-position="center left"

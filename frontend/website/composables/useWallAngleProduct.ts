@@ -61,8 +61,8 @@ export const useWallAngleProduct = () => {
     technicalBannerBg: '/assets/struktural/banner-wall-angle-tech.webp',
     technicalBannerAlign: 'center',
     technicalBannerText: isEn.value
-      ? 'Engineered with a rust-resistant coating for maximum durability, resistant to corrosion even in humid environments.'
-      : 'Didesain dengan lapisan anti karat untuk ketahanan maksimal, tidak mudah korosi meskipun dalam lingkungan lembap.'
+      ? 'Equipped with a rust-resistant coating to help prevent corrosion, even in humid environments.'
+      : 'Dilengkapi lapisan tahan karat untuk membantu mencegah korosi, bahkan di lingkungan lembap.'
   }))
 
   // 3 HTML Anatomy cards

@@ -49,8 +49,8 @@ export const useTalangProduct = () => {
     diagramImage: '/assets/pendukung/pop-up-detail-produk-8.png',
     technicalBannerBg: '/assets/pendukung/Group-48096616-1-scaled.jpg',
     technicalBannerText: isEn.value
-      ? 'Featuring lightweight construction, aluminium guttering facilitates effortless installation'
-      : 'Memiliki berat yang ringan, talang air bahan aluminium memudahkan pemasangan',
+      ? 'Lightweight, this rain gutter is more practical and easy to install.'
+      : 'Berbobot ringan, talang air ini lebih praktis dan mudah dipasang.',
     model3dUrl: '/assets/talang/glb/Talang.glb',
     materialName: 'Zinium® G300',
     materialSub: isEn.value ? '55% Aluminium, 43.5% Zinc, 1.5% Silicon' : '55% Aluminium, 43.5% Seng, 1.5% Silikon',

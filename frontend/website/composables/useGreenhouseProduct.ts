@@ -76,8 +76,8 @@ export function useGreenhouseProduct() {
         : 'Spring clip hadir sebagai alat bantu untuk memasang plastik UV atau paranet pada proses pembuatan greenhouse (pembangunan rangkanya).',
       technicalBannerBg: '/assets/greenhouse/spring-clip-technical-banner.jpg',
       technicalBannerText: isEn
-        ? 'With spring clips, you can install UV plastic neatly and firmly with precision clamping methods.'
-        : 'Dengan spring clip, Anda bisa memasang plastik UV dengan rapi dan kuat, dengan metode penjepitan yang dihasilkan oleh bantuan spring clip.',
+        ? 'Spring clips help install UV plastic more neatly and securely through a practical clamping system.'
+        : 'Spring clip membantu memasang plastik UV dengan lebih rapi dan kuat melalui sistem penjepitan yang praktis.',
       technicalDrawingImage: '/assets/greenhouse/spring-clip-technical-drawing.png',
       model3dUrl: '/assets/greenhouse/Spring-Clip.glb',
       installationVideoUrl: 'https://www.youtube.com/watch?v=FpJ1VMfHloM'

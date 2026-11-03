@@ -241,8 +241,8 @@ export const useKanalumProduct = () => {
     horizontalProductImage: '/assets/struktural/prod-kanalum-clean.png',
     technicalBannerBg: '/assets/struktural/banner-kanalum-tech.webp',
     technicalBannerText: isEn.value
-      ? 'High-performance replacement for conventional CNP, pre-coated with Hot-Dip Aluminium-Zinc 100 g/m²'
-      : 'Pengganti CNP baja konvensional yang sudah dilapisi Aluminium - Seng (Hot-Dip) 100 gram / M2',
+      ? 'An alternative replacement for conventional steel CNP with an Aluminium-Zinc (hot-dip) 100 g/m² coating.'
+      : 'Alternatif pengganti CNP baja konvensional dengan lapisan Aluminium-Seng (hot-dip) 100 g/m².',
     technicalDrawingImage: '/assets/struktural/spek-kanalum-teknis.png',
     model3dUrl: '/assets/struktural/Kanalum-C150.glb',
     installationVideoUrl: 'https://www.youtube-nocookie.com/embed/g2D2qUe173E'

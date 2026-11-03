@@ -61,8 +61,8 @@ export function usePintuRuanganProduct() {
     heroBgImage: '/assets/pintu/pintuhero.png',
     technicalBannerBg: '/assets/pintu/ruangan-classic/Group-48096569-1-scaled.jpg',
     technicalBannerText: isEn.value
-      ? 'Quality Finishing with Premium Materials'
-      : 'Finishing Berkualitas dengan Material Terbaik',
+      ? 'Delivers a minimalist and stylish aesthetic for various types of rooms.'
+      : 'Memberikan tampilan yang minimalis dan stylish untuk berbagai jenis ruangan.',
     technicalDrawingImage: '/assets/pintu/spekpinturk.png',
     illustrationImage: '/assets/pintu/ruangan-classic/DSC8464-copy-5-1.png',
     featuresBanner: '/assets/pintu/ruangan-classic/fitur-keunggulan-detil-pintu-ruangan-17-scaled.png',

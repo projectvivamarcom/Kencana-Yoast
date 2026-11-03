@@ -58,8 +58,8 @@ export const useHollowPlafonProduct = () => {
     technicalDrawingImage: '/assets/struktural/spesifikasi-hollow-furing-sistem.jpg',
     technicalBannerBg: '/assets/struktural/banner-hollow-tech.jpg',
     technicalBannerText: isEn.value
-      ? 'Rust-resistant light steel hollow by KENCANA with patented wave stiffener embossing, providing extra rigidity so ceiling surfaces remain flat without sagging.'
-      : 'Hollow baja ringan tahan karat KENCANA dengan motif rusuk emboss gelombang paten, memberikan kekakuan ekstra agar bidang plafon tetap rata sempurna tanpa melendut.'
+      ? 'KENCANA Lightweight Steel Hollow creates a strong and sturdy ceiling frame with rust-resistant material and embossed rib motif.'
+      : 'Hollow Baja Ringan KENCANA menciptakan rangka plafon yang kuat dan kokoh dengan material tahan karat serta motif rusuk emboss timbul.'
   }))
 
   // 3 HTML Anatomy cards matching Figma

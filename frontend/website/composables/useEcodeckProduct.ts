@@ -230,8 +230,8 @@ export const useEcodeckProduct = () => {
     sideImage: '/assets/struktural/prod-decking-ecodeck-raw.png',
     technicalBannerBg: '/assets/struktural/tech-banner-ecodeck.png',
     technicalBannerText: isEn.value
-      ? 'Specially engineered with an effective 1000 mm coverage width, making this composite decking fast and easy to install.'
-      : 'Dirancang sedemikian rupa dengan lebar tidak sampai setengah meter, membuat atap ini mudah dipasang',
+      ? 'KENCANA Ecodeck is designed with a width of less than 50 cm, making it more practical and easy to install.'
+      : 'Ecodeck KENCANA dirancang dengan lebar kurang dari 50 cm sehingga lebih praktis dan mudah dalam pemasangan.',
     technicalDrawingImage: '/assets/struktural/spek-ecodeck-teknis.png',
     model3dUrl: '/assets/struktural/Ecodeck-Reborn.glb',
     installationVideoUrl: 'https://www.youtube-nocookie.com/embed/g2D2qUe173E'

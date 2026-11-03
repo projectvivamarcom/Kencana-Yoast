@@ -92,7 +92,7 @@ export const useEcoclipProduct = () => {
       'Menghadirkan sistem atap dan cladding modern dengan tampilan estetik tanpa sekrup terbuka. Sistem pengikatan tersembunyi memberikan pemasangan yang lebih rapi, kuat, dan tahan terhadap berbagai kondisi cuaca.',
     technicalBannerBg: '/assets/roofing-walling/atap/banner-ecoclip.jpg',
     technicalBannerText:
-      'Atap yang dirancang dengan sistem overlapping yang presisi, dimana lembaran atap tidak mengalami pelubangan (Boltless)',
+      'Sistem overlapping yang rapat membuat atap dapat dipasang tanpa melubangi lembarannya (boltless).',
     technicalDrawingImage: '/assets/roofing-walling/atap/Detail-Produk-Ecoclip-1.png',
     model3dUrl: '/assets/roofing-walling/atap/ecoclip-690.glb',
     installationVideoUrl: 'https://www.youtube-nocookie.com/embed/N5GcDnf1gok',

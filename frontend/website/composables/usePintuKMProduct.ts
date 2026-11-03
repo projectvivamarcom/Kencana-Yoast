@@ -62,8 +62,8 @@ export function usePintuKMProduct() {
     heroBgImage: '/assets/pintu/herokm.png',
     technicalBannerBg: '/assets/pintu/km-classic/Group-48096581-1-scaled.jpg',
     technicalBannerText: isEn.value
-      ? 'Minimalist Lightweight Steel Doors with Maximum Waterproofing'
-      : 'Pintu Baja Ringan Minimalis dengan Ketahanan Air Maksimal',
+      ? 'Strong bathroom door solution for humid areas'
+      : 'Solusi pintu kamar mandi kuat untuk area lembap',
     technicalDrawingImage: '/assets/pintu/spekpintukm.png',
     illustrationImage:
       '/assets/pintu/km-classic/Pintu-kamar-mandi-horizontal-kaca-samping-bukaan-kanan-coklat-ranayapu-3-5.png',

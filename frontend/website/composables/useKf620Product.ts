@@ -55,7 +55,7 @@ export const useKf620Product = () => {
     technicalBannerBg: '/assets/struktural/tech-banner-kf_620.png',
     technicalBannerBgPosition: 'center right',
     technicalBannerText:
-      'Dirancang sedemikian rupa dengan lebar tidak sampai setengah meter, membuat atap ini mudah dipasang'
+      'KF 620 KENCANA dilengkapi sirip pengaku untuk memperkuat ikatan beton dan mengurangi risiko pergeseran.'
   }
 
   // 3 HTML Anatomy cards

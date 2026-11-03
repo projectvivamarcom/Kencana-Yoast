@@ -1314,6 +1314,166 @@ export const COLOR_NAMES_EN: ProductTextMap = {
 
 // 5. Technical Quotes & Tagline Banners
 export const TECHNICAL_BANNERS_EN: ProductTextMap = {
+  // 40 CTA Technical Banners
+  'kr5 750 juga dilengkapi dengan alur pengaman yang fungsinya mencegah kebocoran pada pemakaian atap.':
+    'KR5 750 is also equipped with a safety groove that functions to prevent leakage in roofing applications.',
+  'kr5 750 juga dilengkapi dengan alur pengaman yang fungsinya mencegah kebocoran pada pemakaian atap':
+    'KR5 750 is also equipped with a safety groove that functions to prevent leakage in roofing applications.',
+  'dilengkapi sistem penguncian tersembunyi (concealed fixing) tanpa sekrup, membantu mengurangi risiko kebocoran.':
+    'Equipped with a concealed fixing system without screws, helping to reduce the risk of leakage.',
+  'dilengkapi sistem penguncian tersembunyi (concealed fixing) tanpa sekrup, membantu mengurangi risiko kebocoran':
+    'Equipped with a concealed fixing system without screws, helping to reduce the risk of leakage.',
+  'dilengkapi pula dengan alur pengaman, menjadikan produk ini aman dari kebocoran.':
+    'Also equipped with a safety groove, making this product safe from leaks.',
+  'dilengkapi pula dengan alur pengaman, menjadikan produk ini aman dari kebocoran':
+    'Also equipped with a safety groove, making this product safe from leaks.',
+  'sistem overlapping yang rapat membuat atap dapat dipasang tanpa melubangi lembarannya (boltless).':
+    'A tight overlapping system allows the roof to be installed without piercing the sheets (boltless).',
+  'sistem overlapping yang rapat membuat atap dapat dipasang tanpa melubangi lembarannya (boltless)':
+    'A tight overlapping system allows the roof to be installed without piercing the sheets (boltless).',
+  'dilengkapi sistem pengunci overlapping yang rapat, memberikan perlindungan optimal untuk bangunan bentang luas.':
+    'Equipped with a tight interlocking overlap system, providing optimal protection for wide-span buildings.',
+  'dilengkapi sistem pengunci overlapping yang rapat, memberikan perlindungan optimal untuk bangunan bentang luas':
+    'Equipped with a tight interlocking overlap system, providing optimal protection for wide-span buildings.',
+  'solusi pintu kamar mandi kuat untuk area lembap':
+    'Strong bathroom door solution for humid areas',
+  'memberikan tampilan yang minimalis dan stylish untuk berbagai jenis ruangan.':
+    'Delivers a minimalist and stylish aesthetic for various types of rooms.',
+  'memberikan tampilan yang minimalis dan stylish untuk berbagai jenis ruangan':
+    'Delivers a minimalist and stylish aesthetic for various types of rooms.',
+  'perkuat karakter bangunan dengan louvre kencana yang modern dan fungsional.':
+    'Strengthen building character with modern and functional KENCANA Louvre.',
+  'perkuat karakter bangunan dengan louvre kencana yang modern dan fungsional':
+    'Strengthen building character with modern and functional KENCANA Louvre.',
+  'pemasangan parapara kencana menjadi lebih cepat dan praktis berkat sistem klip-lock, tanpa memerlukan baut atau sekrup.':
+    'Installation of KENCANA Parapara is faster and more practical thanks to the clip-lock system, without requiring bolts or screws.',
+  'pemasangan parapara kencana menjadi lebih cepat dan praktis berkat sistem klip-lock, tanpa memerlukan baut atau sekrup':
+    'Installation of KENCANA Parapara is faster and more practical thanks to the clip-lock system, without requiring bolts or screws.',
+  'memadukan material berkualitas tinggi dengan finishing premium, ceiling 3d kencana menghadirkan tampilan plafon modern dengan karakter tiga dimensi yang elegan dan berkelas.':
+    'Combining high-quality materials with premium finishing, Ceiling 3D KENCANA presents a modern ceiling look with elegant and classy three-dimensional character.',
+  'memadukan material berkualitas tinggi dengan finishing premium, ceiling 3d kencana menghadirkan tampilan plafon modern dengan karakter tiga dimensi yang elegan dan berkelas':
+    'Combining high-quality materials with premium finishing, Ceiling 3D KENCANA presents a modern ceiling look with elegant and classy three-dimensional character.',
+  'hollow baja ringan kencana menciptakan rangka plafon yang kuat dan kokoh dengan material tahan karat serta motif rusuk emboss timbul.':
+    'KENCANA Lightweight Steel Hollow creates a strong and sturdy ceiling frame with rust-resistant material and embossed rib motif.',
+  'hollow baja ringan kencana menciptakan rangka plafon yang kuat dan kokoh dengan material tahan karat serta motif rusuk emboss timbul':
+    'KENCANA Lightweight Steel Hollow creates a strong and sturdy ceiling frame with rust-resistant material and embossed rib motif.',
+  'menjaga beton tetap pada area pengecoran agar hasilnya lebih rapi dan minim pemborosan.':
+    'Keeps concrete within the casting area for neater results and minimal waste.',
+  'menjaga beton tetap pada area pengecoran agar hasilnya lebih rapi dan minim pemborosan':
+    'Keeps concrete within the casting area for neater results and minimal waste.',
+  'metal stud dilengkapi lubang jalur kabel yang memudahkan instalasi sehingga lebih praktis dan efisien.':
+    'Metal Stud is equipped with cable routing holes that facilitate installation, making it more practical and efficient.',
+  'metal stud dilengkapi lubang jalur kabel yang memudahkan instalasi sehingga lebih praktis dan efisien':
+    'Metal Stud is equipped with cable routing holes that facilitate installation, making it more practical and efficient.',
+  'u runner memiliki presisi tinggi berfungsi sebagai dudukan atas dan bawah metal stud, membantu menjaga dinding partisi tetap kokoh, tegak, dan presisi pada sudut 90°.':
+    'High-precision U Runner functions as top and bottom track for Metal Studs, helping keep partition walls sturdy, plumb, and precise at a 90° angle.',
+  'u runner memiliki presisi tinggi berfungsi sebagai dudukan atas dan bawah metal stud, membantu menjaga dinding partisi tetap kokoh, tegak, dan presisi pada sudut 90°':
+    'High-precision U Runner functions as top and bottom track for Metal Studs, helping keep partition walls sturdy, plumb, and precise at a 90° angle.',
+  'dapat dibentuk disesuaikan dengan berbagai kebutuhan konstruksi atap.':
+    'Can be formed to suit various roof construction requirements.',
+  'dapat dibentuk disesuaikan dengan berbagai kebutuhan konstruksi atap':
+    'Can be formed to suit various roof construction requirements.',
+  'dilengkapi sistem penguncian tersembunyi (concealed fixing) tanpa sekrup, membantu mengurangi risiko kebocoran.':
+    'Equipped with a concealed fixing system without screws, helping to reduce the risk of leakage.',
+  'dilengkapi sistem penguncian tersembunyi (concealed fixing) tanpa sekrup, membantu mengurangi risiko kebocoran':
+    'Equipped with a concealed fixing system without screws, helping to reduce the risk of leakage.',
+  'desain profil garis di bagian tengah menambah kekuatan atap sekaligus membantu mengalirkan air hujan deras dengan lebih lancar.':
+    'The center rib line profile design reinforces roof strength while helping heavy rainwater flow more smoothly.',
+  'desain profil garis di bagian tengah menambah kekuatan atap sekaligus membantu mengalirkan air hujan deras dengan lebih lancar':
+    'The center rib line profile design reinforces roof strength while helping heavy rainwater flow more smoothly.',
+  'atap 10 gelombang dirancang untuk bangunan dengan bentang lebar dan kemiringan landai, serta dilengkapi alur pengaman yang membantu mengurangi risiko kebocoran.':
+    '10-wave roof designed for wide-span buildings with gentle slopes, equipped with safety grooves to help reduce the risk of leaks.',
+  'atap 10 gelombang dirancang untuk bangunan dengan bentang lebar dan kemiringan landai, serta dilengkapi alur pengaman yang membantu mengurangi risiko kebocoran':
+    '10-wave roof designed for wide-span buildings with gentle slopes, equipped with safety grooves to help reduce the risk of leaks.',
+  'dirancang untuk memberikan perlindungan maksimal, daya tahan tinggi, dan tampilan yang menawan.':
+    'Designed to provide maximum protection, high durability, and a captivating appearance.',
+  'dirancang untuk memberikan perlindungan maksimal, daya tahan tinggi, dan tampilan yang menawan':
+    'Designed to provide maximum protection, high durability, and a captivating appearance.',
+  'sistem overlapping yang saling mengunci membantu mengurangi risiko kebocoran pada atap.':
+    'An interlocking overlapping system helps reduce the risk of roof leaks.',
+  'sistem overlapping yang saling mengunci membantu mengurangi risiko kebocoran pada atap':
+    'An interlocking overlapping system helps reduce the risk of roof leaks.',
+  'dilengkapi alur pengaman yang membantu mengurangi risiko kebocoran, meski atap telah dibentuk melengkung.':
+    'Equipped with safety grooves that help reduce the risk of leakage, even though the roof has been curved.',
+  'dilengkapi alur pengaman yang membantu mengurangi risiko kebocoran, meski atap telah dibentuk melengkung':
+    'Equipped with safety grooves that help reduce the risk of leakage, even though the roof has been curved.',
+  'design gelombang bulat memiliki tambahan kekuatan dan pembuangan air yang lebih efisien.':
+    'Round wave design offers added strength and more efficient water drainage.',
+  'design gelombang bulat memiliki tambahan kekuatan dan pembuangan air yang lebih efisien':
+    'Round wave design offers added strength and more efficient water drainage.',
+  'sistem pengikat tersembunyi, ecosnap lebih mudah dipasang tanpa sekrup terbuka.':
+    'Concealed fastening system, Ecosnap is easier to install without exposed screws.',
+  'sistem pengikat tersembunyi, ecosnap lebih mudah dipasang tanpa sekrup terbuka':
+    'Concealed fastening system, Ecosnap is easier to install without exposed screws.',
+  'dilengkapi lapisan tahan karat untuk membantu mencegah korosi, bahkan di lingkungan lembap.':
+    'Equipped with a rust-resistant coating to help prevent corrosion, even in humid environments.',
+  'dilengkapi lapisan tahan karat untuk membantu mencegah korosi, bahkan di lingkungan lembap':
+    'Equipped with a rust-resistant coating to help prevent corrosion, even in humid environments.',
+  'produk ini mampu mereduksi panas dan kebisingan sehingga membuat ruangan tetap sejuk dan nyaman.':
+    'This product is able to reduce heat and noise, keeping rooms cool and comfortable.',
+  'produk ini mampu mereduksi panas dan kebisingan sehingga membuat ruangan tetap sejuk dan nyaman':
+    'This product is able to reduce heat and noise, keeping rooms cool and comfortable.',
+  'sistem furing kencana memadukan hanger modular dan batang furing untuk menghasilkan rangka plafon yang kokoh, lurus, dan tahan karat.':
+    'The KENCANA Furing System combines modular hangers and furing channels to produce a sturdy, straight, and rust-resistant ceiling frame.',
+  'sistem furing kencana memadukan hanger modular dan batang furing untuk menghasilkan rangka plafon yang kokoh, lurus, dan tahan karat':
+    'The KENCANA Furing System combines modular hangers and furing channels to produce a sturdy, straight, and rust-resistant ceiling frame.',
+  'memiliki banyak gelombang simetris, membuat genteng cakra kencana kokoh menampung debit air hujan deras dan aman dari kebocoran.':
+    'Featuring numerous symmetrical waves, KENCANA Cakra Roof Tiles sturdily handle heavy rainfall discharge and remain safe from leaks.',
+  'memiliki banyak gelombang simetris, membuat genteng cakra kencana kokoh menampung debit air hujan deras dan aman dari kebocoran':
+    'Featuring numerous symmetrical waves, KENCANA Cakra Roof Tiles sturdily handle heavy rainfall discharge and remain safe from leaks.',
+  'profil dengan cekungan lebih besar mampu mengalirkan debit air hujan lebih banyak, didukung alur kapiler overlapping yang membantu mencegah kebocoran.':
+    'Profiles with larger recesses can discharge greater volumes of rainwater, supported by overlapping capillary grooves that help prevent leaks.',
+  'profil dengan cekungan lebih besar mampu mengalirkan debit air hujan lebih banyak, didukung alur kapiler overlapping yang membantu mencegah kebocoran':
+    'Profiles with larger recesses can discharge greater volumes of rainwater, supported by overlapping capillary grooves that help prevent leaks.',
+  'melindungi dinding dari kerusakan, airclad dapat mengurangi kebutuhan perbaikan dan perawatan rutin pada eksterior bangunan.':
+    'Protecting walls from damage, Airclad can reduce the need for repairs and routine maintenance on building exteriors.',
+  'melindungi dinding dari kerusakan, airclad dapat mengurangi kebutuhan perbaikan dan perawatan rutin pada eksterior bangunan':
+    'Protecting walls from damage, Airclad can reduce the need for repairs and routine maintenance on building exteriors.',
+  'spring clip membantu memasang plastik uv dengan lebih rapi dan kuat melalui sistem penjepitan yang praktis.':
+    'Spring clips help install UV plastic more neatly and securely through a practical clamping system.',
+  'spring clip membantu memasang plastik uv dengan lebih rapi dan kuat melalui sistem penjepitan yang praktis':
+    'Spring clips help install UV plastic more neatly and securely through a practical clamping system.',
+  'ecodeck kencana dirancang dengan lebar kurang dari 50 cm sehingga lebih praktis dan mudah dalam pemasangan.':
+    'KENCANA Ecodeck is designed with a width of less than 50 cm, making it more practical and easy to install.',
+  'ecodeck kencana dirancang dengan lebar kurang dari 50 cm sehingga lebih praktis dan mudah dalam pemasangan':
+    'KENCANA Ecodeck is designed with a width of less than 50 cm, making it more practical and easy to install.',
+  'ecodeck nt kencana memiliki kekakuan struktur lebih tinggi untuk menghasilkan konstruksi floordeck yang stabil.':
+    'KENCANA EcoDeck NT has higher structural stiffness to produce stable floordeck construction.',
+  'ecodeck nt kencana memiliki kekakuan struktur lebih tinggi untuk menghasilkan konstruksi floordeck yang stabil':
+    'KENCANA EcoDeck NT has higher structural stiffness to produce stable floordeck construction.',
+  'profil z presisi menghadirkan aksen bayangan arsitektural yang rapi, tahan korosi, dan membantu mengurangi risiko retak pada area perimeter.':
+    'Precision Z-profile presents a neat architectural shadow accent, resists corrosion, and helps reduce the risk of cracking in the perimeter area.',
+  'profil z presisi menghadirkan aksen bayangan arsitektural yang rapi, tahan korosi, dan membantu mengurangi risiko retak pada area perimeter':
+    'Precision Z-profile presents a neat architectural shadow accent, resists corrosion, and helps reduce the risk of cracking in the perimeter area.',
+  'alternatif pengganti cnp baja konvensional dengan lapisan aluminium-seng (hot-dip) 100 g/m².':
+    'An alternative replacement for conventional steel CNP with an Aluminium-Zinc (hot-dip) 100 g/m² coating.',
+  'alternatif pengganti cnp baja konvensional dengan lapisan aluminium-seng (hot-dip) 100 g/m²':
+    'An alternative replacement for conventional steel CNP with an Aluminium-Zinc (hot-dip) 100 g/m² coating.',
+  'genteng rocky memadukan genteng metal dengan taburan pasir batu alam berkualitas serta sistem alur kapiler overlapping untuk memberikan perlindungan optimal dari risiko kebocoran.':
+    'Rocky Roof Tiles combine metal tiles with quality natural stone chips and an overlapping capillary groove system to provide optimal protection from leaks.',
+  'genteng rocky memadukan genteng metal dengan taburan pasir batu alam berkualitas serta sistem alur kapiler overlapping untuk memberikan perlindungan optimal dari risiko kebocoran':
+    'Rocky Roof Tiles combine metal tiles with quality natural stone chips and an overlapping capillary groove system to provide optimal protection from leaks.',
+  'dengan bobot hanya 1/10 genteng beton, genteng metal klasik kencana cocok untuk hunian di wilayah rawan gempa maupun tanah gambut.':
+    'Weighing only 1/10 of concrete tiles, KENCANA Classic Metal Roof Tiles are ideal for homes in earthquake-prone areas and peatlands.',
+  'dengan bobot hanya 1/10 genteng beton, genteng metal klasik kencana cocok untuk hunian di wilayah rawan gempa maupun tanah gambut':
+    'Weighing only 1/10 of concrete tiles, KENCANA Classic Metal Roof Tiles are ideal for homes in earthquake-prone areas and peatlands.',
+  'kf 620 kencana dilengkapi sirip pengaku untuk memperkuat ikatan beton dan mengurangi risiko pergeseran.':
+    'KENCANA KF 620 is equipped with stiffener ribs to strengthen concrete bonding and reduce the risk of slippage.',
+  'kf 620 kencana dilengkapi sirip pengaku untuk memperkuat ikatan beton dan mengurangi risiko pergeseran':
+    'KENCANA KF 620 is equipped with stiffener ribs to strengthen concrete bonding and reduce the risk of slippage.',
+  'pipa baja berbentuk kotak dengan lapisan zinc untuk melindungi material dari karat.':
+    'Square-shaped steel pipe with zinc coating to protect material from rust.',
+  'pipa baja berbentuk kotak dengan lapisan zinc untuk melindungi material dari karat':
+    'Square-shaped steel pipe with zinc coating to protect material from rust.',
+  'bubble insulation kencana membantu mengurangi panas yang masuk ke dalam bangunan, sehingga ruangan terasa lebih nyaman.':
+    'KENCANA Bubble Insulation helps reduce heat entering the building, keeping rooms cooler and more comfortable.',
+  'bubble insulation kencana membantu mengurangi panas yang masuk ke dalam bangunan, sehingga ruangan terasa lebih nyaman':
+    'KENCANA Bubble Insulation helps reduce heat entering the building, keeping rooms cooler and more comfortable.',
+  'berbobot ringan, talang air ini lebih praktis dan mudah dipasang.':
+    'Lightweight, this rain gutter is more practical and easy to install.',
+  'berbobot ringan, talang air ini lebih praktis dan mudah dipasang':
+    'Lightweight, this rain gutter is more practical and easy to install.',
+
   'pintu baja ringan minimalis dengan ketahanan air maksimal': 'MINIMALIST LIGHTWEIGHT STEEL DOOR WITH MAXIMUM WATER RESISTANCE',
   'finishing berkualitas dengan material terbaik': 'QUALITY FINISH WITH PREMIUM MATERIALS',
 

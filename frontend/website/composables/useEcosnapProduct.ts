@@ -208,7 +208,7 @@ export const useEcosnapProduct = () => {
     sideImage: '/assets/roofing-walling/atap/ecosnap.png',
     technicalBannerBg: '/assets/roofing-walling/atap/banner-ecosnap.webp',
     technicalBannerText:
-      'Dirancang sedemikian rupa dengan lebar tidak sampai setengah meter, membuat atap ini mudah dipasang dan bebas sekrup terbuka.',
+      'Sistem pengikat tersembunyi, Ecosnap lebih mudah dipasang tanpa sekrup terbuka.',
     technicalDrawingImage: '/assets/roofing-walling/atap/spek-ecosnap1.png',
     model3dUrl: '/assets/roofing-walling/atap/Ecosnap.glb',
     installationVideoUrl: 'https://youtu.be/62fx3A0DuEo?si=kR2dH3WT4dz1x75j'

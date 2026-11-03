@@ -51,8 +51,8 @@ export const useInsulasiProduct = () => {
     // Technical Quote Banner
     technicalBannerBg: '/assets/pendukung/Group-48096863-1-scaled.jpg',
     technicalBannerText: isEn.value
-      ? 'Boost your building thermal efficiency with KENCANA Bubble Insulation – The smart choice for maximum comfort!'
-      : 'Tingkatkan efisiensi termal bangunan Anda dengan Bubble Insulation KENCANA – Pilihan cerdas untuk kenyamanan maksimal!',
+      ? 'Bubble Insulation KENCANA helps reduce heat entering the building, keeping rooms cooler and more comfortable.'
+      : 'Bubble Insulation KENCANA membantu mengurangi panas yang masuk ke dalam bangunan, sehingga ruangan terasa lebih nyaman.',
     diagramImage: '/assets/pendukung/diagram_bubble_insulation_hd.png',
 
     // Section 4: QR & Roof Installation

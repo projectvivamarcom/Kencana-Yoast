@@ -84,11 +84,9 @@ export const useLouvreProduct = () => {
     sideImage: '/images/products/louvre/louvre-standing-clean.png',
     technicalBannerBg: '/images/products/louvre/Group-48096510-1-scaled.png',
     technicalBannerText: isEn.value
-      ? 'Used for simple filtration in buildings while enhancing'
-      : 'Digunakan untuk penyaringan sederhana pada bangunan serta menambah',
-    technicalBannerHighlight: isEn.value
-      ? 'aesthetic value.'
-      : 'nilai estetika.',
+      ? 'Strengthen building character with modern and functional KENCANA Louvre.'
+      : 'Perkuat karakter bangunan dengan Louvre KENCANA yang modern dan fungsional.',
+    technicalBannerHighlight: '',
     technicalDrawingImage: '/images/products/louvre/Group-48096536.png',
     installationVideoUrl: 'https://www.youtube-nocookie.com/embed/FpJ1VMfHloM',
     model3dUrl: '/images/products/louvre/Louvre.glb',

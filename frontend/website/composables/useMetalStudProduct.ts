@@ -55,7 +55,7 @@ export const useMetalStudProduct = () => {
     technicalDrawingImage: '/assets/struktural/spek-metal-stud.png',
     technicalBannerBg: '/assets/struktural/anatomy-metal-stud-ringan.jpg',
     technicalBannerText:
-      'Metal Stud juga dilengkapi dengan lubang sebagai jalur kabel. Sehingga akan membuat pemasangan lebih praktis dan efisien waktu'
+      'Metal Stud dilengkapi lubang jalur kabel yang memudahkan instalasi sehingga lebih praktis dan efisien.'
   }
 
   // 3 Pure HTML Anatomy cards replacing baked text graphic

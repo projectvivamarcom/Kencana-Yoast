@@ -213,7 +213,7 @@ export const useGentengRockyProduct = () => {
     sideImage: '/assets/roofing-walling/genteng/genteng-rocky.png',
     technicalBannerBg: '/assets/roofing-walling/genteng/genteng-rocky-banner.jpg',
     technicalBannerText:
-      'Perpaduan genteng metal dan taburan pasir batu alam BjLAS berkualitas dengan alur kapiler overlapping menjadikan Genteng Rocky aman dari kebocoran.',
+      'Genteng Rocky memadukan genteng metal dengan taburan pasir batu alam berkualitas serta sistem alur kapiler overlapping untuk memberikan perlindungan optimal dari risiko kebocoran.',
     technicalDrawingImage: '/assets/roofing-walling/genteng/spesifikasi-genteng-rocky.png',
     model3dUrl: '/assets/roofing-walling/genteng/Genteng-Rocky.glb',
     installationVideoUrl: 'https://www.youtube-nocookie.com/embed/N5GcDnf1gok'

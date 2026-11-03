@@ -242,7 +242,7 @@ export const useCnpBajaHitamProduct = () => {
     horizontalProductImage: '/assets/struktural/prod-cnp-baja-clean.png',
     technicalBannerBg: '/assets/struktural/exp-kanalum-praktis.jpg',
     technicalBannerText:
-      'Dapat dibentuk menjadi berbagai bentuk konstruksi atap',
+      'Dapat dibentuk disesuaikan dengan berbagai kebutuhan konstruksi atap.',
     technicalDrawingImage: '/assets/struktural/spek-cnp-baja-hitam.png',
     model3dUrl: '/assets/struktural/Kanal-C.glb',
     installationVideoUrl: 'https://www.youtube-nocookie.com/embed/g2D2qUe173E'

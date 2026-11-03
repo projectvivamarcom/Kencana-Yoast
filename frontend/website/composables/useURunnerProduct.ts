@@ -54,7 +54,7 @@ export const useURunnerProduct = () => {
     technicalDrawingImage: '/assets/struktural/spek-u-runner.png',
     technicalBannerBg: '/assets/struktural/banner-u-runner-tech.jpg',
     technicalBannerText:
-      'U Runner presisi tinggi sebagai bantalan atas dan bawah tiang Metal Stud, menjaga dinding sekat tetap tegak siku 90°, kokoh, dan lurus sempurna.'
+      'U Runner memiliki presisi tinggi berfungsi sebagai dudukan atas dan bawah Metal Stud, membantu menjaga dinding partisi tetap kokoh, tegak, dan presisi pada sudut 90°.'
   }
 
   // 3 Pure HTML Anatomy cards replacing baked text graphic

@@ -60,8 +60,8 @@ export const useShadowLineProduct = () => {
     technicalDrawingImage: '/assets/struktural/spek-shadow-line.png',
     technicalBannerBg: '/assets/struktural/banner-shadow-line.jpg',
     technicalBannerText: isEn.value
-      ? 'High-precision KENCANA Z-profile delivers consistent architectural shadow accents, corrosion resistance, and beautifies interiors without risk of perimeter cracking.'
-      : 'Profil Z presisi tinggi KENCANA memberikan aksen bayangan arsitektural yang konsisten, tahan korosi, dan mempercantik interior tanpa risiko retak perimeter.',
+      ? 'Precision Z-profile presents a neat architectural shadow accent, resists corrosion, and helps reduce the risk of cracking in the perimeter area.'
+      : 'Profil Z presisi menghadirkan aksen bayangan arsitektural yang rapi, tahan korosi, dan membantu mengurangi risiko retak pada area perimeter.',
     installationVideoUrl: 'https://youtu.be/IYDWEcEQcGw?si=XL1eSRwnmNrGWT50'
   }))
 

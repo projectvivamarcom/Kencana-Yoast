@@ -102,8 +102,7 @@ useHead({
     <!-- 3. Technical Banner: Tagline (Tombol Gambar Teknis dinonaktifkan karena belum tersedia gambar) -->
     <PintuTechnicalBanner
       :banner-bg="productData.technicalBannerBg"
-      :banner-text="isEn ? 'Delivering a minimalist and stylish aesthetic for' : 'Memberikan tampilan yang minimalis dan stylish untuk'"
-      :highlight-text="isEn ? 'all types of spaces.' : 'berbagai jenis ruangan.'"
+      :banner-text="productData.technicalBannerText"
       :show-button="false"
       align="right"
       bg-position="center left"

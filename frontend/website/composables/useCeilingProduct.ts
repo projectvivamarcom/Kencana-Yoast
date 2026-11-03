@@ -204,8 +204,8 @@ export const useCeilingProduct = () => {
       ? 'Creating a modern interior look through undulating surfaces that provide a three-dimensional visual effect. The design presents a unique and elegant character to enhance the room atmosphere.'
       : 'Menciptakan tampilan interior modern melalui permukaan bergelombang yang memberikan efek visual tiga dimensi. Desainnya menghadirkan karakter unik dan elegan untuk memperkuat suasana ruang.',
     technicalBannerText: isEn.value
-      ? 'Crafted from high-grade materials with premium finishing, KENCANA Ceiling is the ideal choice for modern interior spaces'
-      : 'Dibuat dari material berkualitas tinggi dengan finishing premium, KENCANA Ceiling adalah pilihan ideal bagi Anda yang menginginkan plafon dengan kesan modern',
+      ? 'Combining high-quality materials with premium finishing, Ceiling 3D KENCANA presents a modern ceiling look with elegant and classy three-dimensional character.'
+      : 'Memadukan material berkualitas tinggi dengan finishing premium, Ceiling 3D KENCANA menghadirkan tampilan plafon modern dengan karakter tiga dimensi yang elegan dan berkelas.',
     technicalDrawingImage: '/assets/img/spek-ceiling-3D-PU.png',
     specDiagramImage: '/assets/img/spesifikasi-ceiling-scaled.png',
     specTableImage: '/assets/img/spesifikasi-ceiling-2.png',

@@ -80,12 +80,12 @@ export const usePipaGalvanisProduct = () => {
       : 'Memiliki profil baja berbentuk kotak dengan lapisan zinc untuk membantu melindungi material dari korosi, menjaga kekuatan, dan mendukung daya tahan jangka panjang untuk berbagai kebutuhan konstruksi.',
     quoteHighlight: isEn.value
       ? 'Rectangular & square steel pipes coated with high-grade protective Zinc'
-      : 'Pipa kotak (persegi) yang terbuat dari baja dan dilapisi oleh pelindung yang terbuat dari bahan Zinc',
+      : 'Pipa baja berbentuk kotak dengan lapisan zinc untuk melindungi material dari karat.',
     technicalDrawingImage: '/assets/struktural/Group-48096809-2.png',
     technicalBannerBg: '/assets/struktural/tech-banner-pipa-galvanis.png',
     technicalBannerText: isEn.value
-      ? 'Square & rectangular steel pipes coated with high-grade protective Zinc'
-      : 'Pipa kotak (persegi) yang terbuat dari baja dan dilapisi oleh pelindung yang terbuat dari bahan Zinc'
+      ? 'Square-shaped steel pipe with zinc coating to protect material from rust.'
+      : 'Pipa baja berbentuk kotak dengan lapisan zinc untuk melindungi material dari karat.'
   }))
 
   // 6 Authentic Product Sizes from Kencana Factory matching Live Site

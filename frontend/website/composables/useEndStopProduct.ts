@@ -54,7 +54,7 @@ export const useEndStopProduct = () => {
     technicalDrawingImage: '/assets/struktural/spek-endstop.png',
     technicalBannerBg: '/assets/struktural/tech-banner-endstop.jpg',
     technicalBannerText:
-      'Dirancang sedemikian rupa dengan lebar tidak sampai setengah meter, membuat atap ini mudah dipasang'
+      'Menjaga beton tetap pada area pengecoran agar hasilnya lebih rapi dan minim pemborosan.'
   }
 
   // 3 HTML Anatomy cards

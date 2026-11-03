@@ -196,6 +196,7 @@ class ProductSeeder extends Seeder
                 'status' => 'active',
                 'sort_order' => 12,
                 'fields' => [
+                    'banner_text' => 'Profil Z presisi menghadirkan aksen bayangan arsitektural yang rapi, tahan korosi, dan membantu mengurangi risiko retak pada area perimeter.',
                     'page_url' => '/detail-produk-struktural-rangka-atap-shadow-line',
                     'sni_standard' => 'SNI BjLAS 4096',
                     'specs' => [
@@ -223,6 +224,7 @@ class ProductSeeder extends Seeder
                 'status' => 'active',
                 'sort_order' => 4,
                 'fields' => [
+                    'banner_text' => 'Dapat dibentuk disesuaikan dengan berbagai kebutuhan konstruksi atap.',
                     'page_url' => '/detail-produk-struktural-baja-berat-cnp-baja-hitam',
                     'sni_standard' => 'SNI 07-0052',
                     'specs' => [
@@ -247,6 +249,7 @@ class ProductSeeder extends Seeder
                 'status' => 'active',
                 'sort_order' => 5,
                 'fields' => [
+                    'banner_text' => 'Alternatif pengganti CNP baja konvensional dengan lapisan Aluminium-Seng (hot-dip) 100 g/m².',
                     'page_url' => '/detail-produk-struktural-baja-berat-kanalum',
                     'sni_standard' => 'SNI BjLAS 4096',
                     'specs' => [
@@ -297,6 +300,7 @@ class ProductSeeder extends Seeder
                 'status' => 'active',
                 'sort_order' => 7,
                 'fields' => [
+                    'banner_text' => 'Metal Stud dilengkapi lubang jalur kabel yang memudahkan instalasi sehingga lebih praktis dan efisien.',
                     'page_url' => '/detail-produk-struktural-rangka-partisi-metal-stud',
                     'sni_standard' => 'SNI 8399:2017',
                     'specs' => [
@@ -321,6 +325,7 @@ class ProductSeeder extends Seeder
                 'status' => 'active',
                 'sort_order' => 8,
                 'fields' => [
+                    'banner_text' => 'U Runner memiliki presisi tinggi berfungsi sebagai dudukan atas dan bawah Metal Stud, membantu menjaga dinding partisi tetap kokoh, tegak, dan presisi pada sudut 90°.',
                     'page_url' => '/detail-produk-struktural-rangka-partisi-urunner',
                     'sni_standard' => 'SNI 8399:2017',
                     'specs' => [
@@ -347,6 +352,7 @@ class ProductSeeder extends Seeder
                 'status' => 'active',
                 'sort_order' => 9,
                 'fields' => [
+                    'banner_text' => 'Hollow Baja Ringan KENCANA menciptakan rangka plafon yang kuat dan kokoh dengan material tahan karat serta motif rusuk emboss timbul.',
                     'page_url' => '/detail-produk-struktural-rangka-plafon-hollow',
                     'sni_standard' => 'SNI 8399:2017 & SNI 4096',
                     'specs' => [
@@ -375,6 +381,7 @@ class ProductSeeder extends Seeder
                 'status' => 'active',
                 'sort_order' => 10,
                 'fields' => [
+                    'banner_text' => 'Sistem Furing KENCANA memadukan hanger modular dan batang furing untuk menghasilkan rangka plafon yang kokoh, lurus, dan tahan karat.',
                     'page_url' => '/detail-produk-struktural-rangka-plafon-furing',
                     'sni_standard' => 'SNI 8399:2017',
                     'specs' => [
@@ -400,6 +407,7 @@ class ProductSeeder extends Seeder
                 'status' => 'active',
                 'sort_order' => 11,
                 'fields' => [
+                    'banner_text' => 'Dilengkapi lapisan tahan karat untuk membantu mencegah korosi, bahkan di lingkungan lembap.',
                     'page_url' => '/detail-produk-struktural-rangka-plafon-wall-angle',
                     'sni_standard' => 'SNI 8399:2017',
                     'specs' => [
@@ -427,6 +435,7 @@ class ProductSeeder extends Seeder
                 'status' => 'active',
                 'sort_order' => 12,
                 'fields' => [
+                    'banner_text' => 'KF 620 KENCANA dilengkapi sirip pengaku untuk memperkuat ikatan beton dan mengurangi risiko pergeseran.',
                     'page_url' => '/detail-produk-struktural-struktural-decking-kf-620',
                     'sni_standard' => 'SNI BjLAS 4096 / G550',
                     'specs' => [
@@ -453,6 +462,7 @@ class ProductSeeder extends Seeder
                 'status' => 'active',
                 'sort_order' => 13,
                 'fields' => [
+                    'banner_text' => 'Ecodeck KENCANA dirancang dengan lebar kurang dari 50 cm sehingga lebih praktis dan mudah dalam pemasangan.',
                     'page_url' => '/detail-produk-struktural-struktural-decking-ecodeck',
                     'sni_standard' => 'SNI BjLAS 4096',
                     'specs' => [
@@ -477,6 +487,7 @@ class ProductSeeder extends Seeder
                 'status' => 'active',
                 'sort_order' => 14,
                 'fields' => [
+                    'banner_text' => 'EcoDeck NT KENCANA memiliki kekakuan struktur lebih tinggi untuk menghasilkan konstruksi floordeck yang stabil.',
                     'page_url' => '/detail-produk-struktural-struktural-decking-ecodeck-nt',
                     'sni_standard' => 'SNI BjLAS 4096',
                     'specs' => [
@@ -500,6 +511,7 @@ class ProductSeeder extends Seeder
                 'status' => 'active',
                 'sort_order' => 15,
                 'fields' => [
+                    'banner_text' => 'Menjaga beton tetap pada area pengecoran agar hasilnya lebih rapi dan minim pemborosan.',
                     'page_url' => '/detail-produk-struktural-struktural-decking-endstop',
                     'sni_standard' => 'SNI BjLAS 4096',
                     'specs' => [
@@ -549,6 +561,7 @@ class ProductSeeder extends Seeder
                 'status' => 'active',
                 'sort_order' => 17,
                 'fields' => [
+                    'banner_text' => 'Desain profil garis di bagian tengah menambah kekuatan atap sekaligus membantu mengalirkan air hujan deras dengan lebih lancar.',
                     'page_url' => '/detail-produk-roofingwailing-atap-kr3-760',
                     'sni_standard' => 'SNI BjLAS 4096:2019',
                     'specs' => [
@@ -575,6 +588,7 @@ class ProductSeeder extends Seeder
                 'status' => 'active',
                 'sort_order' => 18,
                 'fields' => [
+                    'banner_text' => 'Memadukan material berkualitas tinggi dengan finishing premium, Ceiling 3D KENCANA menghadirkan tampilan plafon modern dengan karakter tiga dimensi yang elegan dan berkelas.',
                     'page_url' => '/detail-produk-roofingwailing-atap-kr5-750',
                     'sni_standard' => 'SNI BjLAS 4096',
                     'specs' => [
@@ -599,6 +613,7 @@ class ProductSeeder extends Seeder
                 'status' => 'active',
                 'sort_order' => 19,
                 'fields' => [
+                    'banner_text' => 'Dilengkapi sistem penguncian tersembunyi (concealed fixing) tanpa sekrup, membantu mengurangi risiko kebocoran.',
                     'page_url' => '/detail-produk-roofing-wailing-atap-kr9-680-kr10-760-kr12-930',
                     'sni_standard' => 'SNI BjLAS 4096',
                     'specs' => [
@@ -622,6 +637,7 @@ class ProductSeeder extends Seeder
                 'status' => 'active',
                 'sort_order' => 20,
                 'fields' => [
+                    'banner_text' => 'Sistem overlapping yang rapat membuat atap dapat dipasang tanpa melubangi lembarannya (boltless).',
                     'page_url' => '/detail-produk-roofingwailing-atap-ecolip',
                     'sni_standard' => 'SNI BjLAS 4096',
                     'specs' => [
@@ -646,6 +662,7 @@ class ProductSeeder extends Seeder
                 'status' => 'active',
                 'sort_order' => 21,
                 'fields' => [
+                    'banner_text' => 'Sistem pengikat tersembunyi, Ecosnap lebih mudah dipasang tanpa sekrup terbuka.',
                     'page_url' => '/detail-produk-roofing-wailing-atap-ecosnap',
                     'sni_standard' => 'SNI BjLAS 4096',
                     'specs' => [
@@ -669,6 +686,7 @@ class ProductSeeder extends Seeder
                 'status' => 'active',
                 'sort_order' => 22,
                 'fields' => [
+                    'banner_text' => 'Dilengkapi sistem pengunci overlapping yang rapat, memberikan perlindungan optimal untuk bangunan bentang luas.',
                     'page_url' => '/detail-produk-roofingwailing-atap-ecospan-7501000',
                     'sni_standard' => 'SNI BjLAS 4096',
                     'specs' => [
@@ -692,6 +710,7 @@ class ProductSeeder extends Seeder
                 'status' => 'active',
                 'sort_order' => 23,
                 'fields' => [
+                    'banner_text' => 'Sistem overlapping yang saling mengunci membantu mengurangi risiko kebocoran pada atap.',
                     'page_url' => '/detail-produk-roofingwailing-atap-ecotrim-1060',
                     'sni_standard' => 'SNI BjLAS 4096',
                     'specs' => [
@@ -715,6 +734,7 @@ class ProductSeeder extends Seeder
                 'status' => 'active',
                 'sort_order' => 24,
                 'fields' => [
+                    'banner_text' => 'Dirancang untuk memberikan perlindungan maksimal, daya tahan tinggi, dan tampilan yang menawan.',
                     'page_url' => '/detail-produk-roofingwailing-atap-econine',
                     'sni_standard' => 'SNI BjLAS 4096',
                     'specs' => [
@@ -738,6 +758,7 @@ class ProductSeeder extends Seeder
                 'status' => 'active',
                 'sort_order' => 25,
                 'fields' => [
+                    'banner_text' => 'Design gelombang bulat memiliki tambahan kekuatan dan pembuangan air yang lebih efisien.',
                     'page_url' => '/detail-produk-roofingwailing-atap-gelombang-bulat',
                     'sni_standard' => 'SNI BjLAS 4096',
                     'specs' => [
@@ -761,6 +782,7 @@ class ProductSeeder extends Seeder
                 'status' => 'active',
                 'sort_order' => 26,
                 'fields' => [
+                    'banner_text' => 'Dilengkapi sistem penguncian tersembunyi (concealed fixing) tanpa sekrup, membantu mengurangi risiko kebocoran.',
                     'page_url' => '/detail-produk-roofing-wailing-atap-trimlock',
                     'sni_standard' => 'SNI BjLAS 4096',
                     'specs' => [
@@ -784,6 +806,7 @@ class ProductSeeder extends Seeder
                 'status' => 'active',
                 'sort_order' => 27,
                 'fields' => [
+                    'banner_text' => 'Dilengkapi alur pengaman yang membantu mengurangi risiko kebocoran, meski atap telah dibentuk melengkung.',
                     'page_url' => '/detail-produk-roofing-wailing-atap-atap-lengkung',
                     'sni_standard' => 'SNI BjLAS 4096',
                     'specs' => [
@@ -830,6 +853,7 @@ class ProductSeeder extends Seeder
                 'status' => 'active',
                 'sort_order' => 29,
                 'fields' => [
+                    'banner_text' => 'Melindungi dinding dari kerusakan, Airclad dapat mengurangi kebutuhan perbaikan dan perawatan rutin pada eksterior bangunan.',
                     'page_url' => '/detail-produk-roofing-wailing-atap-airclad',
                     'sni_standard' => 'SNI BjLAS 4096',
                     'specs' => [
@@ -854,6 +878,7 @@ class ProductSeeder extends Seeder
                 'status' => 'active',
                 'sort_order' => 30,
                 'fields' => [
+                    'banner_text' => 'Produk ini mampu mereduksi panas dan kebisingan sehingga membuat ruangan tetap sejuk dan nyaman.',
                     'page_url' => '/detail-produk-roofingwailing-atap-upvc',
                     'sni_standard' => 'ISO 9001 / ASTM',
                     'specs' => [
@@ -881,6 +906,7 @@ class ProductSeeder extends Seeder
                 'status' => 'active',
                 'sort_order' => 31,
                 'fields' => [
+                    'banner_text' => 'Dengan bobot hanya 1/10 genteng beton, Genteng Metal Klasik KENCANA cocok untuk hunian di wilayah rawan gempa maupun tanah gambut.',
                     'page_url' => '/detail-produk-roofing-wailing-genteng-genteng-klasik',
                     'sni_standard' => 'SNI 07-4096 / SNI 8399',
                     'specs' => [
@@ -910,6 +936,7 @@ class ProductSeeder extends Seeder
                 'status' => 'active',
                 'sort_order' => 32,
                 'fields' => [
+                    'banner_text' => 'Memiliki banyak gelombang simetris, membuat Genteng Cakra KENCANA kokoh menampung debit air hujan deras dan aman dari kebocoran.',
                     'page_url' => '/detail-produk-roofing-wailing-genteng-genteng-cakra',
                     'sni_standard' => 'SNI BjLAS 4096',
                     'specs' => [
@@ -934,6 +961,7 @@ class ProductSeeder extends Seeder
                 'status' => 'active',
                 'sort_order' => 33,
                 'fields' => [
+                    'banner_text' => 'Genteng Rocky memadukan genteng metal dengan taburan pasir batu alam berkualitas serta sistem alur kapiler overlapping untuk memberikan perlindungan optimal dari risiko kebocoran.',
                     'page_url' => '/detail-produk-roofing-wailing-genteng-genteng-rocky',
                     'sni_standard' => 'SNI BjLAS 4096',
                     'specs' => [
@@ -957,6 +985,7 @@ class ProductSeeder extends Seeder
                 'status' => 'active',
                 'sort_order' => 34,
                 'fields' => [
+                    'banner_text' => 'Profil dengan cekungan lebih besar mampu mengalirkan debit air hujan lebih banyak, didukung alur kapiler overlapping yang membantu mencegah kebocoran.',
                     'page_url' => '/detail-produk-roofing-wailing-genteng-genteng-tora-tora',
                     'sni_standard' => 'SNI BjLAS 4096',
                     'specs' => [
@@ -1124,6 +1153,7 @@ class ProductSeeder extends Seeder
                 'status' => 'active',
                 'sort_order' => 41,
                 'fields' => [
+                    'banner_text' => 'Memberikan tampilan yang minimalis dan stylish untuk berbagai jenis ruangan.',
                     'page_url' => '/detail-produk-dekoratif-pintu-ruangan',
                     'sni_standard' => 'Standar Mutu Kencana Interior',
                     'specs' => [
@@ -1150,6 +1180,7 @@ class ProductSeeder extends Seeder
                 'status' => 'active',
                 'sort_order' => 42,
                 'fields' => [
+                    'banner_text' => 'Solusi pintu kamar mandi kuat untuk area lembap',
                     'page_url' => '/produk-sub-page-dekoratif-pintu-km',
                     'sni_standard' => 'Standar Mutu Kencana Interior',
                     'specs' => [
@@ -1286,6 +1317,7 @@ class ProductSeeder extends Seeder
                 'status' => 'active',
                 'sort_order' => 45,
                 'fields' => [
+                    'banner_text' => 'Perkuat karakter bangunan dengan Louvre KENCANA yang modern dan fungsional.',
                     'page_url' => '/produk-sub-page-dekoratif-louvre',
                     'sni_standard' => 'SNI BjLAS 4096',
                     'specs' => [
@@ -1309,6 +1341,7 @@ class ProductSeeder extends Seeder
                 'status' => 'active',
                 'sort_order' => 46,
                 'fields' => [
+                    'banner_text' => 'Pemasangan Parapara KENCANA menjadi lebih cepat dan praktis berkat sistem klip-lock, tanpa memerlukan baut atau sekrup.',
                     'page_url' => '/detail-produk-dekoratif-para-para',
                     'sni_standard' => 'SNI 8399:2017',
                     'specs' => [
@@ -1334,6 +1367,7 @@ class ProductSeeder extends Seeder
                 'status' => 'active',
                 'sort_order' => 47,
                 'fields' => [
+                    'banner_text' => 'Bubble Insulation KENCANA membantu mengurangi panas yang masuk ke dalam bangunan, sehingga ruangan terasa lebih nyaman.',
                     'page_url' => '/detail-produk-pendukung-bubble-insulation',
                     'sni_standard' => 'Standar Mutu Uji R-Value Termal',
                     'specs' => [
@@ -1387,6 +1421,7 @@ class ProductSeeder extends Seeder
                 'status' => 'active',
                 'sort_order' => 49,
                 'fields' => [
+                    'banner_text' => 'Berbobot ringan, talang air ini lebih praktis dan mudah dipasang.',
                     'page_url' => '/detail-produk-pendukung-talang',
                     'sni_standard' => 'SNI BjLAS 4096',
                     'specs' => [
@@ -1411,6 +1446,7 @@ class ProductSeeder extends Seeder
                 'status' => 'active',
                 'sort_order' => 50,
                 'fields' => [
+                    'banner_text' => 'Pipa baja berbentuk kotak dengan lapisan zinc untuk melindungi material dari karat.',
                     'page_url' => '/detail-produk-struktural-pipa-galvanis',
                     'sni_standard' => 'SNI 0039 / SNI 07-0138',
                     'specs' => [
@@ -1435,6 +1471,7 @@ class ProductSeeder extends Seeder
                 'status' => 'active',
                 'sort_order' => 51,
                 'fields' => [
+                    'banner_text' => 'Spring clip membantu memasang plastik UV dengan lebih rapi dan kuat melalui sistem penjepitan yang praktis.',
                     'page_url' => '/detail-produk-struktural-green-house-spring-clip',
                     'sni_standard' => 'Standar Mutu Agrikultur Kencana',
                     'specs' => [
