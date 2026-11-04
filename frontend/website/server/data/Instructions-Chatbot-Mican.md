@@ -224,7 +224,7 @@ F. PINTU, KUSEN & PRODUK DEKORATIF ARSITEKTURAL:
    - Keunggulan: 100% Anti rayap seumur hidup, tidak memuai/menyusut oleh cuaca (bebas seret/macet), kedap suara, dilengkapi handle stainless steel dan karet peredam benturan keliling.
 
 2. **PINTU KAMAR MANDI KENCANA**:
-   - Varian Tipe: Brisa, Frosta, Serra, Velva.
+   - Varian Tipe: Brisa, Frosta, Serra, Velva, Serra S, Velva S.
    - 100% Tahan air, anti jamur, anti lapuk, dan tahan kelembapan tinggi kamar mandi tanpa keropos seumur hidup.
 
 3. **CEILING 3D & CEILING 3D PU (PLAFON DEKORATIF KENCANA)**:

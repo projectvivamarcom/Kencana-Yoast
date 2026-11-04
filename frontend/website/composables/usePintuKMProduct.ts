@@ -9,7 +9,7 @@ import type {
 
 const isTechnicalDrawingOpen = ref(false)
 const activeNavSection = ref('Spesifikasi')
-const selectedModelId = ref('fuerte')
+const selectedModelId = ref('velva')
 const activeSwatchId = ref<string | null>(null)
 
 export function usePintuKMProduct() {
@@ -77,8 +77,8 @@ export function usePintuKMProduct() {
 
   const doorModels = computed<DoorModel[]>(() => [
     {
-      id: 'fuerte',
-      name: 'Fuerte',
+      id: 'velva',
+      name: 'Velva',
       image: '/assets/pintu/km-classic/KM-Fuerte.webp',
       category: 'louver',
       categoryLabel: isEn.value ? 'Full Louver' : 'Louver Penuh',
@@ -140,8 +140,8 @@ export function usePintuKMProduct() {
         : 'Penerangan alami maksimal dari panel kaca buram atas dipadu kisi ventilasi bawah untuk area basah segar.'
     },
     {
-      id: 'serra',
-      name: 'Serra',
+      id: 'velva-s',
+      name: 'Velva S',
       image: '/assets/pintu/km-classic/KM-Serra.webp',
       category: 'louver',
       categoryLabel: isEn.value ? 'Dual Louver' : 'Jalusi Ganda',
@@ -161,8 +161,8 @@ export function usePintuKMProduct() {
         : 'Dua zona ventilasi independen atas dan bawah mempercepat sirkulasi uap air panas setelah mandi.'
     },
     {
-      id: 'fuerte-2',
-      name: 'Fuerte 2',
+      id: 'serra',
+      name: 'Serra',
       image: '/assets/pintu/km-classic/KM-Fuerte-2.webp',
       category: 'solid',
       categoryLabel: isEn.value ? 'Solid Minimalist' : 'Solid Minimalis',
@@ -182,8 +182,8 @@ export function usePintuKMProduct() {
         : 'Panel solid alur vertikal memberi privasi total tanpa celah pandang dengan ketahanan karat absolut.'
     },
     {
-      id: 'velva',
-      name: 'Velva',
+      id: 'serra-s',
+      name: 'Serra S',
       image: '/assets/pintu/km-classic/KM-Velva.webp',
       category: 'solid',
       categoryLabel: isEn.value ? 'Crossbar Solid' : 'Solid Palang Tengah',

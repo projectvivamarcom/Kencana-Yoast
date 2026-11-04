@@ -283,8 +283,8 @@ export const usePintuProduct = () => {
   // 6 Models of Pintu Kamar Mandi
   const bathroomDoorModels = computed<PintuModelItem[]>(() => [
     {
-      id: 'fuerte-km',
-      name: 'Fuerte Kamar Mandi',
+      id: 'velva-km',
+      name: 'Velva',
       category: 'kamar-mandi',
       image: '/assets/pintu/KM-Fuerte.webp',
       sceneImage: '/assets/pintu/KMI-fuerte.png',
@@ -373,8 +373,8 @@ export const usePintuProduct = () => {
       dimensions: '70 × 200 cm (Custom)'
     },
     {
-      id: 'fuerte-2',
-      name: 'Fuerte 2 (Panel Alur)',
+      id: 'serra',
+      name: 'Serra',
       category: 'kamar-mandi',
       image: '/assets/pintu/KM-Fuerte-2.webp',
       sceneImage: '/assets/pintu/KMI-fuerte2.png',
@@ -403,8 +403,8 @@ export const usePintuProduct = () => {
       dimensions: '70 × 200 cm (Custom)'
     },
     {
-      id: 'serra',
-      name: 'Serra',
+      id: 'velva-s',
+      name: 'Velva S',
       category: 'kamar-mandi',
       image: '/assets/pintu/KM-Serra.webp',
       sceneImage: '/assets/pintu/KMI-serra.png',
@@ -433,8 +433,8 @@ export const usePintuProduct = () => {
       dimensions: '70 × 200 cm (Custom)'
     },
     {
-      id: 'velva',
-      name: 'Velva',
+      id: 'serra-s',
+      name: 'Serra S',
       category: 'kamar-mandi',
       image: '/assets/pintu/KM-Velva.webp',
       sceneImage: '/assets/pintu/KMI-velva.png',
@@ -584,7 +584,7 @@ export const usePintuProduct = () => {
 
   // State
   const activeRoomModelId = ref('celeste')
-  const activeBathroomModelId = ref('fuerte-km')
+  const activeBathroomModelId = ref('velva-km')
   const activeDoorSwing = ref<PintuDoorSwing>('kanan')
   const isTechnicalDrawingOpen = ref(false)
   const currentModalImage = ref('/assets/pintu/spekpinturk.png')

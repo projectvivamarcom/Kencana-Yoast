@@ -667,7 +667,7 @@ const rawTableOfContents = [
   { page: 48, titleId: 'Support Greenhouse (Spring Clip)', titleEn: 'Greenhouse Support (Spring Clip)' },
   { page: 49, titleId: 'Kategori Pintu', titleEn: 'Doors Category' },
   { page: 50, titleId: 'Pintu Ruangan (Celeste, Fuerte, Calisto, Sentinel, Esencia, Cova)', titleEn: 'Interior Doors (Celeste, Fuerte, Calisto, Sentinel, Esencia, Cova)' },
-  { page: 51, titleId: 'Pintu Kamar Mandi (Brisa, Frosta, Fuerte, Serra, Velva)', titleEn: 'Bathroom Doors (Brisa, Frosta, Fuerte, Serra, Velva)' },
+  { page: 51, titleId: 'Pintu Kamar Mandi (Brisa, Frosta, Serra, Velva, Serra S, Velva S)', titleEn: 'Bathroom Doors (Brisa, Frosta, Serra, Velva, Serra S, Velva S)' },
   { page: 52, titleId: 'Kategori Cladding', titleEn: 'Cladding Category' },
   { page: 53, titleId: 'AirClad (Dinding Metal Ventilasi)', titleEn: 'AirClad (Ventilated Metal Wall)' },
   { page: 54, titleId: 'Kategori Ventilasi', titleEn: 'Ventilation Category' },

@@ -140,7 +140,7 @@ const scrollTo = (id: string) => {
           </div>
 
           <div class="mt-8 pt-6 border-t border-slate-200 flex items-center justify-between">
-            <span class="text-xs text-slate-500 font-medium">Model: Fuerte, Brisa, Frosta, Fuerte 2, Serra, Velva</span>
+            <span class="text-xs text-slate-500 font-medium">Model: Velva, Brisa, Frosta, Serra, Velva S, Serra S</span>
             <button
               type="button"
               @click="scrollTo('pintu-kamar-mandi')"
