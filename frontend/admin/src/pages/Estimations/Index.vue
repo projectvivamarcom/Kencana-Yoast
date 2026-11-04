@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, onMounted, computed } from 'vue'
+import { ref, onMounted, onUnmounted, computed } from 'vue'
 import {
   Calculator,
   Search,
@@ -15,6 +15,8 @@ import {
   MessageCircle,
   X,
   FileSpreadsheet,
+  Download,
+  ChevronDown,
   Layers,
   ChevronLeft,
   ChevronRight,
@@ -36,6 +38,7 @@ import {
   Hash
 } from 'lucide-vue-next'
 import { laravelClient } from '../../services/http/laravelClient'
+import { estimationService } from '../../services/estimationService'
 import { useAuthStore } from '../../stores/authStore'
 import PageHeader from '../../components/common/PageHeader.vue'
 import AdminNotice from '../../components/common/AdminNotice.vue'
@@ -120,6 +123,11 @@ const lastPage = ref(1)
 const perPage = ref(15)
 const totalRecords = ref(0)
 const noticeMessage = ref<string | null>(null)
+
+// Export States
+const isExporting = ref(false)
+const isExportDropdownOpen = ref(false)
+const exportDropdownRef = ref<HTMLElement | null>(null)
 
 // Selection & Bulk Actions
 const selectedIds = ref<number[]>([])
@@ -604,8 +612,111 @@ const handleAdminWhatsAppContact = async (item: EstimationLead) => {
   noticeMessage.value = `Membuka WhatsApp untuk konfirmasi follow-up dengan "${clientName}".`
 }
 
+// Export Helpers
+const getActiveFilterParams = (useSelectedOnly = false) => {
+  const params: Record<string, any> = {}
+  if (useSelectedOnly && selectedIds.value.length > 0) {
+    params.ids = selectedIds.value
+    return params
+  }
+
+  if (search.value.trim()) {
+    params.search = search.value.trim()
+  }
+  if (selectedType.value !== 'all') {
+    params.calculation_type = selectedType.value
+  }
+  if (selectedSource.value !== 'all') {
+    params.source = selectedSource.value
+  }
+  if (selectedContactStatus.value !== 'all') {
+    params.contact_status = selectedContactStatus.value
+  }
+  if (selectedDatePreset.value !== 'all') {
+    if (selectedDatePreset.value === 'custom') {
+      if (dateFrom.value) params.date_from = dateFrom.value
+      if (dateTo.value) params.date_to = dateTo.value
+    } else {
+      params.date_preset = selectedDatePreset.value
+    }
+  } else {
+    if (dateFrom.value) params.date_from = dateFrom.value
+    if (dateTo.value) params.date_to = dateTo.value
+  }
+
+  return params
+}
+
+const handleExportExcel = async (useSelectedOnly = false) => {
+  isExporting.value = true
+  isExportDropdownOpen.value = false
+  try {
+    const params = getActiveFilterParams(useSelectedOnly)
+    const data = await estimationService.getExportData(params)
+
+    if (!data || data.length === 0) {
+      noticeMessage.value = 'Tidak ada data penawaran yang memenuhi kriteria ekspor.'
+      return
+    }
+
+    const dateStr = new Date().toISOString().slice(0, 10)
+    const suffix = useSelectedOnly ? 'terpilih' : (hasActiveFilters.value ? 'terfilter' : 'semua')
+    const filename = 'kencana-leads-estimasi-' + suffix + '-' + dateStr + '.xlsx'
+
+    estimationService.exportToExcel(data, filename)
+    noticeMessage.value = 'Berhasil mengekspor ' + data.length + ' data leads penawaran ke file Excel (.xlsx).'
+  } catch (err: any) {
+    console.error('Export Excel failed:', err)
+    noticeMessage.value = err?.response?.data?.message || err?.message || 'Gagal mengekspor data ke Excel.'
+  } finally {
+    isExporting.value = false
+  }
+}
+
+const handleExportCsv = async (useSelectedOnly = false) => {
+  isExporting.value = true
+  isExportDropdownOpen.value = false
+  try {
+    const params = getActiveFilterParams(useSelectedOnly)
+    const blob = await estimationService.exportCsvStream(params)
+
+    const url = window.URL.createObjectURL(blob)
+    const link = document.createElement('a')
+    link.href = url
+    const dateStr = new Date().toISOString().slice(0, 10)
+    const suffix = useSelectedOnly ? 'terpilih' : (hasActiveFilters.value ? 'terfilter' : 'semua')
+    link.setAttribute('download', 'kencana-leads-estimasi-' + suffix + '-' + dateStr + '.csv')
+    document.body.appendChild(link)
+    link.click()
+    document.body.removeChild(link)
+    window.URL.revokeObjectURL(url)
+
+    noticeMessage.value = 'File CSV leads penawaran berhasil diunduh.'
+  } catch (err: any) {
+    console.error('Export CSV failed:', err)
+    noticeMessage.value = 'Gagal mengekspor data ke file CSV.'
+  } finally {
+    isExporting.value = false
+  }
+}
+
+const closeDropdownOnClickOutside = (e: MouseEvent) => {
+  if (isExportDropdownOpen.value && exportDropdownRef.value && !exportDropdownRef.value.contains(e.target as Node)) {
+    isExportDropdownOpen.value = false
+  }
+}
+
 onMounted(() => {
   fetchEstimations(1)
+  if (typeof window !== 'undefined') {
+    window.addEventListener('click', closeDropdownOnClickOutside)
+  }
+})
+
+onUnmounted(() => {
+  if (typeof window !== 'undefined') {
+    window.removeEventListener('click', closeDropdownOnClickOutside)
+  }
 })
 </script>
 
@@ -619,15 +730,99 @@ onMounted(() => {
       total-label="Leads Penawaran"
     >
       <template #right>
-        <button
-          @click="fetchEstimations(currentPage)"
-          :disabled="isLoading"
-          class="wp-btn-secondary text-xs py-1.5 px-3 flex items-center space-x-1.5 cursor-pointer disabled:opacity-50"
-          title="Segarkan data"
-        >
-          <RefreshCw class="w-3.5 h-3.5" :class="{ 'animate-spin': isLoading }" />
-          <span>Refresh</span>
-        </button>
+        <div class="flex items-center space-x-2">
+          <!-- Export Excel Button & Dropdown -->
+          <div ref="exportDropdownRef" class="relative">
+            <div class="inline-flex rounded shadow-xs overflow-hidden border border-emerald-600 bg-emerald-600 text-white text-xs font-semibold">
+              <button
+                type="button"
+                @click="handleExportExcel(false)"
+                :disabled="isExporting || totalRecords === 0"
+                class="py-1.5 px-3 flex items-center space-x-1.5 hover:bg-emerald-700 transition cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
+                title="Ekspor data leads penawaran ke file Excel (.xlsx)"
+              >
+                <FileSpreadsheet class="w-3.5 h-3.5" :class="{ 'animate-bounce': isExporting }" />
+                <span>{{ isExporting ? 'Mengekspor...' : 'Export Excel' }}</span>
+              </button>
+              <button
+                type="button"
+                @click="isExportDropdownOpen = !isExportDropdownOpen"
+                :disabled="isExporting || totalRecords === 0"
+                class="px-1.5 border-l border-emerald-500 hover:bg-emerald-700 transition cursor-pointer disabled:opacity-60"
+                title="Pilihan Format Ekspor"
+              >
+                <ChevronDown class="w-3.5 h-3.5" />
+              </button>
+            </div>
+
+            <!-- Export Dropdown Menu -->
+            <div
+              v-if="isExportDropdownOpen"
+              class="absolute right-0 mt-1 w-56 bg-white rounded-lg shadow-lg border border-gray-200 py-1.5 z-50 text-xs text-gray-700 animate-in fade-in duration-100"
+            >
+              <div class="px-3 py-1 text-[10px] font-bold text-gray-400 uppercase tracking-wider">
+                Pilihan Format Ekspor
+              </div>
+              <button
+                type="button"
+                @click="handleExportExcel(false)"
+                class="w-full text-left px-3 py-2 hover:bg-emerald-50 hover:text-emerald-900 flex items-center justify-between cursor-pointer"
+              >
+                <div class="flex items-center space-x-2">
+                  <FileSpreadsheet class="w-4 h-4 text-emerald-600" />
+                  <div>
+                    <div class="font-bold">Excel (.xlsx)</div>
+                    <div class="text-[10px] text-gray-500">Semua data terfilter ({{ totalRecords }})</div>
+                  </div>
+                </div>
+                <span class="text-[10px] font-mono bg-emerald-100 text-emerald-800 px-1.5 py-0.5 rounded font-bold">XLSX</span>
+              </button>
+
+              <button
+                v-if="selectedIds.length > 0"
+                type="button"
+                @click="handleExportExcel(true)"
+                class="w-full text-left px-3 py-2 hover:bg-blue-50 hover:text-blue-900 flex items-center justify-between cursor-pointer border-t border-gray-100"
+              >
+                <div class="flex items-center space-x-2">
+                  <CheckSquare class="w-4 h-4 text-blue-600" />
+                  <div>
+                    <div class="font-bold">Excel Terpilih (.xlsx)</div>
+                    <div class="text-[10px] text-gray-500">{{ selectedIds.length }} baris dicentang</div>
+                  </div>
+                </div>
+                <span class="text-[10px] font-mono bg-blue-100 text-blue-800 px-1.5 py-0.5 rounded font-bold">{{ selectedIds.length }}</span>
+              </button>
+
+              <button
+                type="button"
+                @click="handleExportCsv(false)"
+                class="w-full text-left px-3 py-2 hover:bg-gray-100 flex items-center justify-between cursor-pointer border-t border-gray-100"
+              >
+                <div class="flex items-center space-x-2">
+                  <Download class="w-4 h-4 text-gray-600" />
+                  <div>
+                    <div class="font-bold">Format CSV (.csv)</div>
+                    <div class="text-[10px] text-gray-500">Streaming langsung (Excel ready)</div>
+                  </div>
+                </div>
+                <span class="text-[10px] font-mono bg-gray-100 text-gray-700 px-1.5 py-0.5 rounded font-bold">CSV</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Refresh Button -->
+          <button
+            type="button"
+            @click="fetchEstimations(currentPage)"
+            :disabled="isLoading"
+            class="wp-btn-secondary text-xs py-1.5 px-3 flex items-center space-x-1.5 cursor-pointer disabled:opacity-50"
+            title="Segarkan data"
+          >
+            <RefreshCw class="w-3.5 h-3.5" :class="{ 'animate-spin': isLoading }" />
+            <span>Refresh</span>
+          </button>
+        </div>
       </template>
     </PageHeader>
 
@@ -1084,6 +1279,18 @@ onMounted(() => {
           <span>{{ selectedIds.length }} data penawaran terpilih</span>
         </div>
         <div class="flex items-center space-x-2">
+          <!-- Bulk Export Excel -->
+          <button
+            type="button"
+            @click="handleExportExcel(true)"
+            :disabled="isExporting"
+            class="px-2.5 py-1 bg-emerald-600 hover:bg-emerald-700 text-white rounded font-medium flex items-center gap-1 shadow-xs cursor-pointer transition-colors disabled:opacity-60"
+            title="Ekspor data terpilih ke file Excel (.xlsx)"
+          >
+            <FileSpreadsheet class="w-3.5 h-3.5" :class="{ 'animate-bounce': isExporting }" />
+            <span>{{ isExporting ? 'Mengekspor...' : `Export Excel (${selectedIds.length})` }}</span>
+          </button>
+
           <!-- Bulk Mark Selesai Halo KENCANA -->
           <button
             @click="handleBulkStatus('completed')"

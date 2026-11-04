@@ -62,6 +62,14 @@ class User extends Authenticatable
     }
 
     /**
+     * MiCan AI chat sessions conducted by the user.
+     */
+    public function micanChatSessions(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(MicanChatSession::class);
+    }
+
+    /**
      * Check if user has a specific role or any of the given roles.
      */
     public function hasRole(string|array $roles): bool

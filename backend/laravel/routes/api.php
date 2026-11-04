@@ -480,6 +480,10 @@ Route::prefix('v1')->group(function () {
 
             // Section 7: Info Tambahan & Upload CV
             Route::post('/career-profile/additional', [\App\Http\Controllers\Api\MemberCareerProfileController::class, 'saveAdditionalInfo']);
+
+            // MiCan AI Chat
+            Route::get('/mican-chat', [\App\Http\Controllers\Api\MicanChatController::class, 'mySessions']);
+            Route::post('/mican-chat/sync', [\App\Http\Controllers\Api\MicanChatController::class, 'sync']);
         });
     });
 
@@ -578,6 +582,15 @@ Route::prefix('v1')->group(function () {
         Route::get('/{id}', [\App\Http\Controllers\Api\AdminUserController::class, 'show']);
         Route::put('/{id}', [\App\Http\Controllers\Api\AdminUserController::class, 'update']);
         Route::delete('/{id}', [\App\Http\Controllers\Api\AdminUserController::class, 'destroy']);
+    });
+
+    // ==========================================
+    // Admin MiCan Chat Tracking Endpoints
+    // ==========================================
+    Route::middleware('auth:sanctum')->prefix('admin/mican-chats')->group(function () {
+        Route::get('/', [\App\Http\Controllers\Api\MicanChatController::class, 'adminIndex']);
+        Route::get('/{id}', [\App\Http\Controllers\Api\MicanChatController::class, 'adminShow']);
+        Route::delete('/{id}', [\App\Http\Controllers\Api\MicanChatController::class, 'adminDestroy']);
     });
 
     // ==========================================

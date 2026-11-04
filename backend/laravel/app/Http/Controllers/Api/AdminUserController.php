@@ -36,6 +36,7 @@ class AdminUserController extends Controller
 
         $totalEstimations = DB::table('estimation_histories')->count();
         $totalApplications = DB::table('career_applications')->count();
+        $totalMicanChats = DB::table('mican_chat_sessions')->count();
 
         return response()->json([
             'status' => 'success',
@@ -45,6 +46,7 @@ class AdminUserController extends Controller
                 'new_members_this_month' => $newMembersThisMonth,
                 'total_estimations' => $totalEstimations,
                 'total_applications' => $totalApplications,
+                'total_mican_chats' => $totalMicanChats,
             ]
         ]);
     }
@@ -111,7 +113,7 @@ class AdminUserController extends Controller
         }
 
         // Append counts for member users
-        $query->withCount(['estimationHistories', 'careerApplications']);
+        $query->withCount(['estimationHistories', 'careerApplications', 'micanChatSessions']);
 
         // Sorting
         $allowedSorts = ['id', 'name', 'email', 'created_at'];
@@ -149,9 +151,12 @@ class AdminUserController extends Controller
                 $q->with('jobPosting:id,title,department,location')
                   ->orderBy('created_at', 'desc')
                   ->limit(10);
+            },
+            'micanChatSessions' => function ($q) {
+                $q->orderBy('updated_at', 'desc')->limit(15);
             }
         ])
-        ->withCount(['estimationHistories', 'careerApplications'])
+        ->withCount(['estimationHistories', 'careerApplications', 'micanChatSessions'])
         ->find($id);
 
         if (!$user) {

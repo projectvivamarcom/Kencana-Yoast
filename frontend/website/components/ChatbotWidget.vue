@@ -26,8 +26,12 @@ import {
   Bot,
   Download,
   FileDown,
-  Paperclip
+  Paperclip,
+  Lock,
+  LogIn,
+  UserCheck
 } from 'lucide-vue-next'
+import { useMemberAuth } from '~/composables/useMemberAuth'
 
 interface ChatMessage {
   id: string
@@ -47,6 +51,16 @@ const toggleLocale = () => {
   const next: Locale = locale.value === 'en' ? 'id' : 'en'
   setLocale(next)
 }
+
+// Member Auth State
+const { isLoggedIn, user: authUser, token: authToken, openAuthModal } = useMemberAuth()
+const config = useRuntimeConfig()
+const apiBase = config.public?.apiBase || ''
+
+// Guest Chat Limit State (3x limit for unauthenticated guests)
+const MAX_GUEST_CHATS = 3
+const guestChatCount = ref(0)
+const chatSessionId = ref('')
 
 // State
 const isOpen = ref(false)
@@ -271,6 +285,62 @@ const CHAT_STORAGE_KEY = 'mican_chat_history_v1'
 const CHAT_VIEW_KEY = 'mican_chat_view_mode_v1'
 const CHAT_OPEN_KEY = 'mican_chat_open_state_v1'
 const CHAT_TIME_KEY = 'mican_chat_last_active_v1'
+const CHAT_GUEST_COUNT_KEY = 'mican_chat_guest_count_v1'
+const CHAT_SESSION_ID_KEY = 'mican_chat_session_id_v1'
+
+// Status batas percakapan tamu
+const isGuestLimitReached = computed(() => {
+  if (isLoggedIn.value) return false
+  return guestChatCount.value >= MAX_GUEST_CHATS
+})
+
+const remainingGuestChats = computed(() => {
+  if (isLoggedIn.value) return 999
+  return Math.max(0, MAX_GUEST_CHATS - guestChatCount.value)
+})
+
+const handleOpenLoginModal = (mode: 'login' | 'register' = 'login') => {
+  openAuthModal({
+    mode,
+    title: mode === 'register' 
+      ? (isEn.value ? 'Daftar Akun KENCANA' : 'Daftar Akun KENCANA')
+      : (isEn.value ? 'Masuk ke Akun KENCANA' : 'Masuk ke Akun KENCANA'),
+    subtitle: isEn.value
+      ? 'Continue unlimited consulting with MiCan AI and save your chat history.'
+      : 'Lanjutkan konsultasi tanpa batas bersama MiCan dan simpan riwayat percakapan Anda.'
+  })
+}
+
+// Sinkronkan percakapan ke backend (untuk member yang sedang login)
+const syncChatToBackend = async () => {
+  if (!isLoggedIn.value || !authToken.value) return
+  try {
+    const payloadMessages = messages.value.map(m => ({
+      role: m.role,
+      content: m.content,
+      time: m.time,
+      image: m.image
+    }))
+
+    const lastMsg = payloadMessages[payloadMessages.length - 1]?.content || ''
+
+    await fetch(`${apiBase}/api/v1/member/mican-chat/sync`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Accept': 'application/json',
+        'Authorization': `Bearer ${authToken.value}`
+      },
+      body: JSON.stringify({
+        session_id: chatSessionId.value,
+        messages: payloadMessages,
+        last_message: lastMsg
+      })
+    })
+  } catch (err) {
+    console.warn('Gagal menyinkronkan chat MiCan ke server:', err)
+  }
+}
 
 // Durasi kedaluwarsa otomatis: 24 Jam (86.400.000 ms)
 const ONE_DAY_MS = 24 * 60 * 60 * 1000
@@ -299,6 +369,7 @@ const saveChatState = () => {
     localStorage.setItem(CHAT_STORAGE_KEY, JSON.stringify(messages.value))
     localStorage.setItem(CHAT_VIEW_KEY, viewMode.value)
     localStorage.setItem(CHAT_TIME_KEY, Date.now().toString())
+    localStorage.setItem(CHAT_GUEST_COUNT_KEY, guestChatCount.value.toString())
     localStorage.setItem(CHAT_OPEN_KEY, JSON.stringify({
       isOpen: isOpen.value,
       isExpanded: isExpanded.value,
@@ -347,6 +418,22 @@ const loadChatState = () => {
       if (parsedOpen.isOpen !== undefined) isOpen.value = parsedOpen.isOpen
       if (parsedOpen.isExpanded !== undefined) isExpanded.value = parsedOpen.isExpanded
       if (parsedOpen.isMinimized !== undefined) isMinimized.value = parsedOpen.isMinimized
+    }
+
+    // Inisialisasi ID sesi chat
+    let sid = localStorage.getItem(CHAT_SESSION_ID_KEY)
+    if (!sid) {
+      sid = 'mican-' + Date.now() + '-' + Math.random().toString(36).substring(2, 8)
+      localStorage.setItem(CHAT_SESSION_ID_KEY, sid)
+    }
+    chatSessionId.value = sid
+
+    // Muat jumlah kirim chat tamu
+    const savedGuestCount = localStorage.getItem(CHAT_GUEST_COUNT_KEY)
+    if (savedGuestCount) {
+      guestChatCount.value = parseInt(savedGuestCount, 10) || 0
+    } else {
+      guestChatCount.value = messages.value.filter(m => m.role === 'user').length
     }
   } catch (err) {
     console.warn('Gagal memuat chat dari localStorage:', err)
@@ -423,6 +510,30 @@ watch(locale, async (newLoc) => {
     }
   } else {
     saveChatState()
+  }
+})
+
+// Watch status login member: sinkronkan chat dan sambut pengguna
+watch(isLoggedIn, async (newVal, oldVal) => {
+  if (newVal && !oldVal) {
+    // 1. Sinkronkan seluruh riwayat chat ke server backend akun member
+    await syncChatToBackend()
+
+    // 2. Tambahkan pesan sambutan dari MiCan jika belum ada
+    const userName = authUser.value?.name || (isEn.value ? 'Customer' : 'Sobat Kencana')
+    const welcomeText = isEn.value
+      ? `🎉 **Welcome, ${userName}!** Your KENCANA account is now connected. You can now consult with MiCan without limits, and your conversations are tracked and saved in your account.`
+      : `🎉 **Halo Kak ${userName}!** Akun KENCANA Kakak sudah terhubung. Sekarang Kakak bisa berkonsultasi tanpa batas bersama MiCan, dan seluruh riwayat chat otomatis tersimpan di sistem Kencana.`
+
+    messages.value.push({
+      id: 'login-connected-' + Date.now(),
+      role: 'assistant',
+      content: welcomeText,
+      time: getCurrentTime()
+    })
+
+    saveChatState()
+    scrollToBottom()
   }
 })
 
@@ -546,6 +657,14 @@ const resetChatToZero = () => {
   messages.value = []
   // 2. Bersihkan penyimpanan riwayat di localStorage
   clearChatStorage()
+  // Reset hitungan chat & ID sesi
+  guestChatCount.value = 0
+  if (typeof window !== 'undefined') {
+    localStorage.setItem(CHAT_GUEST_COUNT_KEY, '0')
+    const sid = 'mican-' + Date.now() + '-' + Math.random().toString(36).substring(2, 8)
+    localStorage.setItem(CHAT_SESSION_ID_KEY, sid)
+    chatSessionId.value = sid
+  }
   // 3. Masukkan kembali pesan sambutan awal yang bersih
   initInitialGreeting()
   // 4. Bersihkan input teks dan gambar
@@ -850,6 +969,13 @@ const sendQuickQuery = (text: string) => {
     redirectToWhatsApp()
     return
   }
+
+  // Jika pengunjung belum login dan sudah mencapai batas 3 chat, arahkan langsung ke login modal
+  if (isGuestLimitReached.value) {
+    handleOpenLoginModal('login')
+    return
+  }
+
   viewMode.value = 'chat'
   initInitialGreeting()
   inputMessage.value = text
@@ -858,6 +984,12 @@ const sendQuickQuery = (text: string) => {
 
 // Kirim pesan user (Mendukung Teks dan/atau Gambar)
 const sendMessage = async () => {
+  // Jika pengunjung belum login dan sudah mencapai batas 3 chat, tahan dan langsung arahkan login
+  if (isGuestLimitReached.value) {
+    handleOpenLoginModal('login')
+    return
+  }
+
   const text = inputMessage.value.trim()
   const image = selectedImage.value
   if ((!text && !image) || isLoading.value) return
@@ -877,6 +1009,14 @@ const sendMessage = async () => {
     time: getCurrentTime()
   }
   messages.value.push(userMsg)
+
+  // Hitung penggunaan chat pengunjung non-login
+  if (!isLoggedIn.value) {
+    guestChatCount.value++
+    if (typeof window !== 'undefined') {
+      localStorage.setItem(CHAT_GUEST_COUNT_KEY, guestChatCount.value.toString())
+    }
+  }
 
   // Bersihkan input teks & lampiran gambar
   inputMessage.value = ''
@@ -922,6 +1062,23 @@ const sendMessage = async () => {
 
     if (data.suggestions && Array.isArray(data.suggestions)) {
       suggestionChips.value = data.suggestions
+    }
+
+    // Periksa apakah kuota 3x chat pengunjung tamu telah tercapai
+    if (!isLoggedIn.value && guestChatCount.value >= MAX_GUEST_CHATS) {
+      messages.value.push({
+        id: 'guest-limit-' + Date.now(),
+        role: 'assistant',
+        content: isEn.value
+          ? '🔒 **Free Guest Chat Limit Reached (3/3)**\n\nYou have used your 3 free chat messages as a visitor. Please **Sign In to your KENCANA Account** to continue chatting with MiCan without limits! Your consultation history will also be tracked and safely stored in your account.'
+          : '🔒 **Batas Chat Pengunjung Tercapai (3/3)**\n\nKakak sudah mengirim 3x pesan obrolan sebagai pengunjung. Yuk **Masuk ke Akun KENCANA** untuk melanjutkan konsultasi tanpa batas bersama MiCan! Riwayat percakapan Kakak juga akan tersimpan otomatis dan terhubung ke sistem Kencana.',
+        time: getCurrentTime()
+      })
+    }
+
+    // Jika member sudah login, otomatis sinkronkan ke database backend
+    if (isLoggedIn.value) {
+      syncChatToBackend()
     }
   } catch (err: any) {
     console.error('Error sending message:', err)
@@ -1662,6 +1819,26 @@ const copyToClipboard = async (msg: ChatMessage) => {
 
                   <!-- Regular Markdown Bot Bubble -->
                   <div v-else class="whitespace-pre-line leading-relaxed" v-html="formatMarkdown(msg.content)"></div>
+
+                  <!-- Direct Login Call-to-Action Card when Guest Limit Reached -->
+                  <div v-if="msg.id && msg.id.startsWith('guest-limit-')" class="mt-3 pt-3 border-t border-red-100 flex flex-col gap-2">
+                    <button
+                      type="button"
+                      @click="handleOpenLoginModal('login')"
+                      class="w-full py-2.5 px-4 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-xs shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer hover:scale-[1.01] active:scale-[0.99]"
+                    >
+                      <LogIn class="w-4 h-4" />
+                      <span>{{ isEn ? 'Sign In to KENCANA Account' : 'Masuk ke Akun KENCANA' }}</span>
+                    </button>
+                    <button
+                      type="button"
+                      @click="handleOpenLoginModal('register')"
+                      class="w-full py-2 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs transition-all flex items-center justify-center gap-1.5 cursor-pointer"
+                    >
+                      <span>{{ isEn ? "Don't have an account? Register Now" : 'Belum punya akun? Daftar Akun Baru' }}</span>
+                      <ChevronRight class="w-3.5 h-3.5" />
+                    </button>
+                  </div>
                 </div>
 
                 <!-- Footer Bubble: Timestamp + Reaksi Feedback -->
@@ -1832,6 +2009,38 @@ const copyToClipboard = async (msg: ChatMessage) => {
 
       <!-- BOTTOM INPUT BAR -->
       <div class="p-3 bg-white border-t border-slate-100 shrink-0">
+        <!-- Guest Limit Reached Alert Banner -->
+        <div v-if="isGuestLimitReached" class="mb-2.5 p-2.5 bg-gradient-to-r from-red-50 to-rose-50 border border-red-200 rounded-xl flex items-center justify-between gap-2 shadow-xs">
+          <div class="flex items-center gap-2 min-w-0">
+            <div class="w-7 h-7 rounded-lg bg-red-600 text-white flex items-center justify-center shrink-0 shadow-xs">
+              <Lock class="w-3.5 h-3.5" />
+            </div>
+            <div class="text-[11px] leading-tight">
+              <span class="font-bold text-red-900 block">{{ isEn ? 'Guest Chat Limit Reached (3/3)' : 'Batas 3 Chat Tamu Tercapai' }}</span>
+              <span class="text-[10px] text-red-700">{{ isEn ? 'Sign in to continue unlimited consultation' : 'Masuk akun untuk lanjut konsultasi & simpan riwayat' }}</span>
+            </div>
+          </div>
+          <button
+            type="button"
+            @click="handleOpenLoginModal('login')"
+            class="px-3 py-1.5 rounded-lg bg-red-600 hover:bg-red-700 text-white text-xs font-bold shrink-0 transition-all shadow-xs flex items-center gap-1 cursor-pointer hover:scale-[1.02] active:scale-[0.98]"
+          >
+            <LogIn class="w-3.5 h-3.5" />
+            <span>{{ isEn ? 'Sign In' : 'Masuk Akun' }}</span>
+          </button>
+        </div>
+
+        <!-- Guest Remaining Chats Counter Pill -->
+        <div v-else-if="!isLoggedIn && guestChatCount > 0" class="mb-2 px-2.5 py-1 bg-amber-50 border border-amber-200/70 rounded-xl flex items-center justify-between text-[11px] text-amber-900">
+          <span class="flex items-center gap-1.5">
+            <Sparkles class="w-3.5 h-3.5 text-amber-600" />
+            <span>Sisa <strong>{{ remainingGuestChats }}</strong> dari 3 chat gratis pengunjung</span>
+          </span>
+          <button type="button" @click="handleOpenLoginModal('login')" class="text-red-600 hover:text-red-700 font-bold hover:underline cursor-pointer">
+            Masuk &rarr;
+          </button>
+        </div>
+
         <!-- Hidden Image File Input -->
         <input
           v-if="showImageUpload"
@@ -1859,12 +2068,27 @@ const copyToClipboard = async (msg: ChatMessage) => {
           <input
             v-model="inputMessage"
             type="text"
-            :placeholder="showImageUpload ? (isEn ? 'Type your question or upload a photo...' : 'Tulis pertanyaan atau unggah foto...') : (isEn ? 'Ask MiCan anything here...' : 'Tanya apa aja ke MiCan di sini, santai aja... 😊')"
+            :readonly="isGuestLimitReached"
+            @click="isGuestLimitReached && handleOpenLoginModal('login')"
+            :placeholder="isGuestLimitReached ? (isEn ? 'Guest chat limit reached. Please sign in...' : 'Batas 3 chat tercapai. Masuk akun untuk lanjut...') : (showImageUpload ? (isEn ? 'Type your question or upload a photo...' : 'Tulis pertanyaan atau unggah foto...') : (isEn ? 'Ask MiCan anything here...' : 'Tanya apa aja ke MiCan di sini, santai aja... 😊'))"
             class="flex-1 bg-transparent text-base sm:text-sm text-slate-800 placeholder-slate-400 outline-none px-3 py-1 min-w-0"
+            :class="{ 'cursor-pointer': isGuestLimitReached }"
           />
 
-          <!-- Send Button (Red Rounded Button with Paper Plane) -->
+          <!-- Send / Login Action Button -->
           <button
+            v-if="isGuestLimitReached"
+            type="button"
+            @click="handleOpenLoginModal('login')"
+            class="px-3 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-xs transition shadow-sm flex items-center gap-1.5 shrink-0 cursor-pointer"
+            :title="isEn ? 'Sign in to continue chat' : 'Masuk akun untuk lanjut chat'"
+          >
+            <LogIn class="w-3.5 h-3.5" />
+            <span class="hidden sm:inline">{{ isEn ? 'Sign In' : 'Masuk' }}</span>
+          </button>
+
+          <button
+            v-else
             type="submit"
             :disabled="(!inputMessage.trim() && (!showImageUpload || !selectedImage)) || isLoading"
             class="p-2.5 rounded-xl bg-red-600 hover:bg-red-700 disabled:opacity-40 disabled:hover:bg-red-600 text-white transition shadow-sm flex items-center justify-center shrink-0 cursor-pointer"
@@ -1877,7 +2101,13 @@ const copyToClipboard = async (msg: ChatMessage) => {
 
       <!-- FOOTER -->
       <div class="px-4 py-2 bg-slate-50 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-400 shrink-0 select-none">
-        <span class="font-medium text-slate-500">By <strong class="font-bold text-slate-700">KENCANA</strong></span>
+        <div class="flex items-center gap-2">
+          <span class="font-medium text-slate-500">By <strong class="font-bold text-slate-700">KENCANA</strong></span>
+          <span v-if="isLoggedIn && authUser" class="inline-flex items-center gap-1 text-[10px] text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full font-medium border border-emerald-200/60">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+            <span class="truncate max-w-[100px]">{{ authUser.name }}</span>
+          </span>
+        </div>
         <div class="flex items-center gap-1.5 text-slate-500">
           <ShieldCheck class="w-3.5 h-3.5 text-slate-400" />
           <span>{{ isEn ? 'Your data is secure with us' : 'Data Anda aman bersama kami' }}</span>

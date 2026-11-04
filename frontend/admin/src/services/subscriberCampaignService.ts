@@ -1,0 +1,139 @@
+import laravelClient from './http/laravelClient'
+
+export interface CampaignLog {
+  id: number
+  campaign_id: number
+  subscriber_id?: number
+  email: string
+  status: 'sent' | 'failed'
+  error_message?: string
+  sent_at?: string
+  created_at: string
+}
+
+export interface SubscriberCampaign {
+  id: number
+  title: string
+  category: 'promo' | 'event' | 'product' | 'announcement'
+  preview_text?: string
+  body: string
+  cta_text?: string
+  cta_url?: string
+  sender_name: string
+  sender_email: string
+  target_type: 'all_active' | 'selected'
+  target_ids?: number[]
+  total_recipients: number
+  total_sent: number
+  total_failed: number
+  status: 'draft' | 'scheduled' | 'sending' | 'sent' | 'failed' | 'cancelled'
+  scheduled_at?: string
+  started_at?: string
+  completed_at?: string
+  created_by_user_id?: number
+  creator?: {
+    id: number
+    name: string
+    email: string
+  }
+  logs?: CampaignLog[]
+  error_log?: string
+  created_at: string
+  updated_at: string
+}
+
+export interface CampaignStats {
+  total_campaigns: number
+  scheduled: number
+  sent: number
+  total_emails_sent: number
+  total_active_subscribers: number
+}
+
+export interface CampaignsResponse {
+  status: string
+  data: SubscriberCampaign[]
+  pagination: {
+    current_page: number
+    last_page: number
+    per_page: number
+    total: number
+  }
+  stats: CampaignStats
+}
+
+export interface CreateCampaignPayload {
+  title: string
+  category?: 'promo' | 'event' | 'product' | 'announcement'
+  preview_text?: string
+  body: string
+  cta_text?: string
+  cta_url?: string
+  sender_name?: string
+  sender_email?: string
+  target_type?: 'all_active' | 'selected'
+  target_ids?: number[]
+  send_immediately?: boolean
+  scheduled_at?: string
+}
+
+export interface TestEmailPayload {
+  test_email: string
+  title: string
+  body: string
+  category?: string
+  preview_text?: string
+  cta_text?: string
+  cta_url?: string
+  sender_name?: string
+  sender_email?: string
+}
+
+export const subscriberCampaignService = {
+  async getCampaigns(params: {
+    page?: number
+    per_page?: number
+    status?: string
+    category?: string
+    search?: string
+  } = {}): Promise<CampaignsResponse> {
+    const res = await laravelClient.get<CampaignsResponse>('/admin/subscribers/campaigns', { params })
+    return res.data
+  },
+
+  async getCampaign(id: number): Promise<SubscriberCampaign> {
+    const res = await laravelClient.get<{ status: string; data: SubscriberCampaign }>(`/admin/subscribers/campaigns/${id}`)
+    return res.data.data
+  },
+
+  async createCampaign(payload: CreateCampaignPayload): Promise<{ status: string; message: string; data: SubscriberCampaign }> {
+    const res = await laravelClient.post('/admin/subscribers/campaigns', payload, {
+      timeout: 60000 // Give time if sending immediately
+    })
+    return res.data
+  },
+
+  async sendNow(id: number): Promise<{ status: string; message: string; data: SubscriberCampaign }> {
+    const res = await laravelClient.post(`/admin/subscribers/campaigns/${id}/send-now`, {}, {
+      timeout: 60000
+    })
+    return res.data
+  },
+
+  async cancelCampaign(id: number): Promise<{ status: string; message: string; data: SubscriberCampaign }> {
+    const res = await laravelClient.post(`/admin/subscribers/campaigns/${id}/cancel`)
+    return res.data
+  },
+
+  async deleteCampaign(id: number): Promise<void> {
+    await laravelClient.delete(`/admin/subscribers/campaigns/${id}`)
+  },
+
+  async sendTestEmail(payload: TestEmailPayload): Promise<{ status: string; message: string }> {
+    const res = await laravelClient.post('/admin/subscribers/campaigns/test-send', payload)
+    return res.data
+  }
+}
+
+export default subscriberCampaignService
+

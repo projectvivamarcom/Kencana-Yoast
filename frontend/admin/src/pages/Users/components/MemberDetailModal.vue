@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref, watch } from 'vue'
-import { X, User, Mail, Phone, Calendar, Calculator, Briefcase, ExternalLink, Loader2, Clock } from 'lucide-vue-next'
+import { X, User, Mail, Phone, Calendar, Calculator, Briefcase, ExternalLink, Loader2, Clock, Bot, MessageSquare } from 'lucide-vue-next'
 import userService, { type UserItem } from '../../../services/user.service'
 
 const props = defineProps<{
@@ -14,11 +14,21 @@ const emit = defineEmits<{
 
 const isLoading = ref(false)
 const user = ref<UserItem | null>(null)
-const activeTab = ref<'estimations' | 'careers'>('estimations')
+const activeTab = ref<'estimations' | 'careers' | 'mican'>('estimations')
+const expandedChatId = ref<number | null>(null)
+
+function toggleChatTranscript(id: number) {
+  if (expandedChatId.value === id) {
+    expandedChatId.value = null
+  } else {
+    expandedChatId.value = id
+  }
+}
 
 watch(() => props.isOpen, async (val) => {
   if (val && props.userId) {
     isLoading.value = true
+    expandedChatId.value = null
     try {
       user.value = await userService.getUser(props.userId)
     } catch (e) {
@@ -28,6 +38,7 @@ watch(() => props.isOpen, async (val) => {
     }
   } else {
     user.value = null
+    expandedChatId.value = null
   }
 })
 
@@ -155,7 +166,7 @@ function getCareerStatusBadge(status?: string) {
         </div>
 
         <!-- Activity Stats Counter -->
-        <div class="grid grid-cols-2 gap-3">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <button 
             type="button"
             @click="activeTab = 'estimations'"
@@ -171,7 +182,7 @@ function getCareerStatusBadge(status?: string) {
             <div class="text-xl font-bold text-slate-900">
               {{ user.estimation_histories_count || user.estimation_histories?.length || 0 }}
             </div>
-            <span class="text-[10.5px] text-slate-400">Permintaan kalkulasi atap</span>
+            <span class="text-[10.5px] text-slate-400">Permintaan kalkulasi</span>
           </button>
 
           <button 
@@ -189,7 +200,25 @@ function getCareerStatusBadge(status?: string) {
             <div class="text-xl font-bold text-slate-900">
               {{ user.career_applications_count || user.career_applications?.length || 0 }}
             </div>
-            <span class="text-[10.5px] text-slate-400">Posisi kerja yang dilamar</span>
+            <span class="text-[10.5px] text-slate-400">Posisi kerja dilamar</span>
+          </button>
+
+          <button 
+            type="button"
+            @click="activeTab = 'mican'"
+            class="p-3.5 rounded-xl border text-left transition-all cursor-pointer"
+            :class="activeTab === 'mican' 
+              ? 'border-red-300 bg-red-50/60 ring-2 ring-red-400/20' 
+              : 'border-slate-100 bg-white hover:bg-slate-50'"
+          >
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-xs font-semibold text-slate-600">Chat MiCan AI</span>
+              <Bot class="w-4 h-4 text-[#E30613]" />
+            </div>
+            <div class="text-xl font-bold text-slate-900">
+              {{ user.mican_chat_sessions_count || user.mican_chat_sessions?.length || 0 }}
+            </div>
+            <span class="text-[10.5px] text-slate-400">Sesi konsultasi AI</span>
           </button>
         </div>
 
@@ -243,7 +272,7 @@ function getCareerStatusBadge(status?: string) {
         </div>
 
         <!-- Tab 2: Lamaran Karir -->
-        <div v-else class="space-y-3">
+        <div v-else-if="activeTab === 'careers'" class="space-y-3">
           <div class="flex items-center justify-between">
             <h4 class="text-xs font-bold text-slate-700 uppercase tracking-wider">
               Daftar Lamaran Karir
@@ -285,6 +314,87 @@ function getCareerStatusBadge(status?: string) {
           </div>
         </div>
 
+        <!-- Tab 3: Percakapan MiCan AI -->
+        <div v-else-if="activeTab === 'mican'" class="space-y-3">
+          <div class="flex items-center justify-between">
+            <h4 class="text-xs font-bold text-slate-700 uppercase tracking-wider">
+              Daftar Percakapan MiCan AI
+            </h4>
+            <span class="text-[11px] text-slate-400">
+              {{ user.mican_chat_sessions?.length || 0 }} sesi tersimpan
+            </span>
+          </div>
+
+          <div v-if="!user.mican_chat_sessions || user.mican_chat_sessions.length === 0" class="p-6 text-center bg-slate-50 rounded-xl text-xs text-slate-400">
+            Member ini belum memiliki riwayat obrolan dengan MiCan AI.
+          </div>
+
+          <div v-else class="space-y-2.5">
+            <div 
+              v-for="chat in user.mican_chat_sessions" 
+              :key="chat.id"
+              class="p-3.5 bg-white border border-slate-100 rounded-xl shadow-2xs hover:border-slate-200 transition-colors text-xs space-y-2"
+            >
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                  <span class="font-mono font-semibold text-[11px] text-slate-600 bg-slate-100 px-2 py-0.5 rounded">
+                    Sesi #{{ chat.id }}
+                  </span>
+                  <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-red-50 text-[#E30613] border border-red-200">
+                    {{ chat.message_count || (chat.messages ? chat.messages.length : 0) }} Pesan
+                  </span>
+                </div>
+                <span class="text-[11px] text-slate-400 flex items-center gap-1">
+                  <Clock class="w-3 h-3" />
+                  {{ formatDate(chat.updated_at || chat.created_at) }}
+                </span>
+              </div>
+
+              <!-- Preview Last Message -->
+              <div v-if="chat.last_message" class="text-slate-600 bg-slate-50 p-2.5 rounded-lg border border-slate-100 text-[11px] line-clamp-2">
+                <span class="font-semibold text-slate-700">Pesan Terakhir:</span> "{{ chat.last_message }}"
+              </div>
+
+              <!-- Action to toggle transcript -->
+              <div class="flex items-center justify-end pt-1">
+                <button
+                  type="button"
+                  @click="toggleChatTranscript(chat.id)"
+                  class="inline-flex items-center gap-1.5 text-xs text-[#E30613] hover:text-red-700 font-semibold px-2.5 py-1 rounded-lg hover:bg-red-50 transition-colors cursor-pointer"
+                >
+                  <MessageSquare class="w-3.5 h-3.5" />
+                  <span>{{ expandedChatId === chat.id ? 'Tutup Transkrip' : 'Lihat Transkrip Lengkap' }}</span>
+                </button>
+              </div>
+
+              <!-- Transcript Viewer (Accordion) -->
+              <div v-if="expandedChatId === chat.id" class="mt-3 pt-3 border-t border-slate-100 space-y-2.5 max-h-80 overflow-y-auto p-2.5 bg-slate-50/70 rounded-xl">
+                <div 
+                  v-for="(msg, mIdx) in (chat.messages || [])" 
+                  :key="mIdx"
+                  class="flex flex-col"
+                  :class="msg.role === 'user' ? 'items-end' : 'items-start'"
+                >
+                  <div class="text-[10px] text-slate-400 mb-0.5 font-medium">
+                    {{ msg.role === 'user' ? (user.name || 'User') : 'MiCan AI' }} &bull; {{ msg.time || '' }}
+                  </div>
+                  <div 
+                    class="p-2.5 rounded-xl max-w-[85%] text-xs leading-relaxed"
+                    :class="msg.role === 'user' 
+                      ? 'bg-red-600 text-white rounded-tr-none shadow-xs' 
+                      : 'bg-white text-slate-800 border border-slate-200 rounded-tl-none shadow-2xs'"
+                  >
+                    <p class="whitespace-pre-wrap">{{ msg.content }}</p>
+                    <div v-if="msg.image" class="mt-2">
+                      <img :src="msg.image" alt="Lampiran Foto" class="max-h-32 rounded-lg border object-cover" />
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
       </div>
 
       <!-- Footer -->
@@ -311,4 +421,3 @@ function getCareerStatusBadge(status?: string) {
   animation: scaleIn 0.15s ease-out;
 }
 </style>
-

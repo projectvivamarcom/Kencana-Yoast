@@ -24,13 +24,17 @@ import {
   Plus,
   Edit2,
   AlertTriangle,
-  Loader2
+  Loader2,
+  Bot,
+  MessageSquare,
+  X
 } from 'lucide-vue-next'
 import userService, { 
   type UserItem, 
   type RoleItem, 
   type RolePermission,
-  type UserStats 
+  type UserStats,
+  type MicanChatSessionItem 
 } from '../../services/user.service'
 import UserModal from './components/UserModal.vue'
 import RoleModal from './components/RoleModal.vue'
@@ -41,15 +45,29 @@ import { useAuthStore } from '../../stores/authStore'
 const authStore = useAuthStore()
 
 // State
-const activeTab = ref<'staff' | 'members' | 'roles'>('staff')
+const activeTab = ref<'staff' | 'members' | 'mican_chats' | 'roles'>('staff')
 const isLoading = ref(false)
 const stats = ref<UserStats>({
   total_staff: 0,
   total_members: 0,
   new_members_this_month: 0,
   total_estimations: 0,
-  total_applications: 0
+  total_applications: 0,
+  total_mican_chats: 0
 })
+
+// Mican Chats State
+const micanChatsList = ref<MicanChatSessionItem[]>([])
+const isMicanLoading = ref(false)
+const micanPagination = ref({
+  currentPage: 1,
+  lastPage: 1,
+  perPage: 15,
+  total: 0
+})
+const micanSearchKeyword = ref('')
+const selectedTranscriptChat = ref<MicanChatSessionItem | null>(null)
+const isTranscriptModalOpen = ref(false)
 
 const roles = ref<RoleItem[]>([])
 const availablePermissions = ref<RolePermission[]>([])
@@ -141,15 +159,55 @@ async function fetchUsers(page = 1) {
   }
 }
 
+async function fetchMicanChats(page = 1) {
+  isMicanLoading.value = true
+  try {
+    const res = await userService.getMicanChats({
+      search: micanSearchKeyword.value.trim() || undefined,
+      page,
+      per_page: micanPagination.value.perPage
+    })
+    micanChatsList.value = res.data
+    micanPagination.value.currentPage = res.meta.current_page
+    micanPagination.value.lastPage = res.meta.last_page
+    micanPagination.value.total = res.meta.total
+  } catch (err) {
+    console.error('Failed to fetch mican chats', err)
+  } finally {
+    isMicanLoading.value = false
+  }
+}
+
+function openChatTranscript(chat: MicanChatSessionItem) {
+  selectedTranscriptChat.value = chat
+  isTranscriptModalOpen.value = true
+}
+
+async function deleteMicanChat(id: number) {
+  if (!confirm('Apakah Anda yakin ingin menghapus sesi percakapan ini?')) return
+  try {
+    await userService.deleteMicanChat(id)
+    showToast('Percakapan MiCan berhasil dihapus.')
+    fetchMicanChats(micanPagination.value.currentPage)
+    fetchStatsAndRoles()
+  } catch (err) {
+    showToast('Gagal menghapus percakapan.')
+  }
+}
+
 // Watchers
 watch(activeTab, (newTab) => {
   searchKeyword.value = ''
   selectedRole.value = 'all'
-  if (newTab !== 'roles') {
-    fetchUsers(1)
-  } else {
+  micanSearchKeyword.value = ''
+  if (newTab === 'roles') {
     fetchStatsAndRoles()
     fetchPermissions()
+  } else if (newTab === 'mican_chats') {
+    fetchStatsAndRoles()
+    fetchMicanChats(1)
+  } else {
+    fetchUsers(1)
   }
 })
 
@@ -158,6 +216,14 @@ watch(searchKeyword, () => {
   if (searchDebounce) clearTimeout(searchDebounce)
   searchDebounce = window.setTimeout(() => {
     fetchUsers(1)
+  }, 300)
+})
+
+let micanSearchDebounce: number | null = null
+watch(micanSearchKeyword, () => {
+  if (micanSearchDebounce) clearTimeout(micanSearchDebounce)
+  micanSearchDebounce = window.setTimeout(() => {
+    fetchMicanChats(1)
   }, 300)
 })
 
@@ -295,6 +361,9 @@ function onRefresh() {
   if (activeTab.value === 'roles') {
     fetchStatsAndRoles()
     fetchPermissions()
+  } else if (activeTab.value === 'mican_chats') {
+    fetchStatsAndRoles()
+    fetchMicanChats(micanPagination.value.currentPage)
   } else {
     fetchStatsAndRoles()
     fetchUsers(pagination.value.currentPage)
@@ -380,7 +449,7 @@ onMounted(() => {
     </div>
 
     <!-- KPI Metric Cards -->
-    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4">
       <!-- 1. Total Staff -->
       <div class="p-4 sm:p-5 bg-white rounded-2xl border border-slate-100 shadow-2xs">
         <div class="flex items-center justify-between mb-2">
@@ -438,14 +507,28 @@ onMounted(() => {
         </div>
         <span class="text-[11px] text-slate-400 mt-1 block">Berkas lamaran masuk</span>
       </div>
+
+      <!-- 5. Total MiCan Chats -->
+      <div class="p-4 sm:p-5 bg-white rounded-2xl border border-slate-100 shadow-2xs">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-semibold text-slate-500">Chat MiCan AI</span>
+          <div class="w-8 h-8 rounded-xl bg-red-50 text-[#E30613] flex items-center justify-center">
+            <Bot class="w-4 h-4" />
+          </div>
+        </div>
+        <div class="text-2xl sm:text-3xl font-extrabold text-slate-800">
+          {{ stats.total_mican_chats || 0 }}
+        </div>
+        <span class="text-[11px] text-slate-400 mt-1 block">Sesi chat tersimpan</span>
+      </div>
     </div>
 
     <!-- Navigation Tabs -->
-    <div class="flex items-center gap-2 border-b border-slate-200">
+    <div class="flex items-center gap-2 border-b border-slate-200 overflow-x-auto">
       <button
         type="button"
         @click="activeTab = 'staff'"
-        class="px-4 py-3 text-xs sm:text-sm font-bold border-b-2 transition-colors flex items-center gap-2 cursor-pointer"
+        class="px-4 py-3 text-xs sm:text-sm font-bold border-b-2 transition-colors flex items-center gap-2 cursor-pointer whitespace-nowrap"
         :class="activeTab === 'staff' 
           ? 'border-[#E30613] text-[#E30613]' 
           : 'border-transparent text-slate-500 hover:text-slate-800'"
@@ -460,7 +543,7 @@ onMounted(() => {
       <button
         type="button"
         @click="activeTab = 'members'"
-        class="px-4 py-3 text-xs sm:text-sm font-bold border-b-2 transition-colors flex items-center gap-2 cursor-pointer"
+        class="px-4 py-3 text-xs sm:text-sm font-bold border-b-2 transition-colors flex items-center gap-2 cursor-pointer whitespace-nowrap"
         :class="activeTab === 'members' 
           ? 'border-[#E30613] text-[#E30613]' 
           : 'border-transparent text-slate-500 hover:text-slate-800'"
@@ -474,8 +557,23 @@ onMounted(() => {
 
       <button
         type="button"
+        @click="activeTab = 'mican_chats'"
+        class="px-4 py-3 text-xs sm:text-sm font-bold border-b-2 transition-colors flex items-center gap-2 cursor-pointer whitespace-nowrap"
+        :class="activeTab === 'mican_chats' 
+          ? 'border-[#E30613] text-[#E30613]' 
+          : 'border-transparent text-slate-500 hover:text-slate-800'"
+      >
+        <Bot class="w-4 h-4" />
+        <span>Percakapan MiCan AI</span>
+        <span class="ml-1 text-[11px] px-2 py-0.2 rounded-full" :class="activeTab === 'mican_chats' ? 'bg-red-50 text-[#E30613]' : 'bg-slate-100 text-slate-600'">
+          {{ stats.total_mican_chats || 0 }}
+        </span>
+      </button>
+
+      <button
+        type="button"
         @click="activeTab = 'roles'"
-        class="px-4 py-3 text-xs sm:text-sm font-bold border-b-2 transition-colors flex items-center gap-2 cursor-pointer"
+        class="px-4 py-3 text-xs sm:text-sm font-bold border-b-2 transition-colors flex items-center gap-2 cursor-pointer whitespace-nowrap"
         :class="activeTab === 'roles' 
           ? 'border-[#E30613] text-[#E30613]' 
           : 'border-transparent text-slate-500 hover:text-slate-800'"
@@ -636,6 +734,10 @@ onMounted(() => {
                       <Briefcase class="w-3 h-3" />
                       {{ u.career_applications_count || 0 }}
                     </span>
+                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-red-50 text-[#E30613] text-[11px] font-semibold" title="Percakapan MiCan AI">
+                      <Bot class="w-3 h-3" />
+                      {{ u.mican_chat_sessions_count || 0 }}
+                    </span>
                   </div>
                 </td>
 
@@ -724,6 +826,182 @@ onMounted(() => {
         </div>
       </div>
 
+    </div>
+
+    <!-- ============================================================== -->
+    <!-- TAB: PERCAKAPAN MICAN AI TRACKING TABLE                        -->
+    <!-- ============================================================== -->
+    <div v-else-if="activeTab === 'mican_chats'" class="space-y-4">
+      <!-- Search Bar -->
+      <div class="bg-white p-4 rounded-2xl border border-slate-100 shadow-2xs flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+        <div class="relative flex-1 max-w-md">
+          <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+            <Search class="w-4 h-4" />
+          </div>
+          <input 
+            v-model="micanSearchKeyword"
+            type="text" 
+            placeholder="Cari pesan, nama member, email, atau session ID..."
+            class="block w-full h-10 pl-10 pr-3 bg-slate-50 text-slate-800 placeholder-slate-400 text-xs sm:text-sm rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-[#E30613]/25 focus:border-[#E30613] transition-all"
+          />
+        </div>
+
+        <div class="flex items-center gap-2">
+          <span class="text-xs text-slate-500 font-medium">
+            Total Sesi: <strong class="text-slate-800">{{ micanPagination.total }}</strong>
+          </span>
+        </div>
+      </div>
+
+      <!-- Chats Table -->
+      <div class="bg-white rounded-2xl border border-slate-100 shadow-2xs overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-slate-100 text-[11px] font-bold text-slate-400 uppercase tracking-wider bg-slate-50/50">
+                <th class="py-3 px-4">Member / Pengguna</th>
+                <th class="py-3 px-4">Pesan Terakhir</th>
+                <th class="py-3 px-4">Jumlah Chat</th>
+                <th class="py-3 px-4">Waktu Terakhir</th>
+                <th class="py-3 px-4 text-right">Aksi</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 text-xs">
+              <tr v-if="isMicanLoading">
+                <td colspan="5" class="py-12 text-center text-slate-400">
+                  <div class="flex flex-col items-center justify-center gap-2">
+                    <RefreshCw class="w-6 h-6 animate-spin text-[#E30613]" />
+                    <span>Memuat riwayat chat MiCan...</span>
+                  </div>
+                </td>
+              </tr>
+
+              <tr v-else-if="micanChatsList.length === 0">
+                <td colspan="5" class="py-12 text-center text-slate-400">
+                  <div class="flex flex-col items-center justify-center gap-2">
+                    <Bot class="w-8 h-8 text-slate-300" />
+                    <span class="font-medium text-slate-500">Belum ada riwayat percakapan MiCan</span>
+                    <span class="text-[11px] text-slate-400">Chat akan otomatis tersimpan saat member yang login berkonsultasi dengan MiCan</span>
+                  </div>
+                </td>
+              </tr>
+
+              <tr 
+                v-for="chat in micanChatsList" 
+                :key="chat.id" 
+                class="hover:bg-slate-50/80 transition-colors group"
+              >
+                <!-- Member column -->
+                <td class="py-3.5 px-4">
+                  <div v-if="chat.user" class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-xl bg-red-50 text-[#E30613] font-bold text-xs flex items-center justify-center border border-red-100 uppercase shrink-0">
+                      {{ chat.user.name.charAt(0) }}
+                    </div>
+                    <div class="min-w-0">
+                      <div class="font-bold text-slate-800 text-xs sm:text-sm truncate">
+                        {{ chat.user.name }}
+                      </div>
+                      <div class="text-[11px] text-slate-400 truncate">
+                        {{ chat.user.email }}
+                      </div>
+                      <div v-if="chat.user.phone" class="text-[10.5px] text-slate-400 truncate">
+                        {{ chat.user.phone }}
+                      </div>
+                    </div>
+                  </div>
+                  <div v-else class="text-slate-400 italic text-xs">
+                    Pengunjung Anonim
+                  </div>
+                </td>
+
+                <!-- Last message preview -->
+                <td class="py-3.5 px-4 max-w-xs sm:max-w-md">
+                  <p class="text-slate-700 text-xs line-clamp-2 leading-relaxed">
+                    {{ chat.last_message || 'Tidak ada isi pesan' }}
+                  </p>
+                  <span class="text-[10px] text-slate-400 font-mono mt-0.5 block">
+                    ID Sesi: {{ chat.session_id }}
+                  </span>
+                </td>
+
+                <!-- Message count -->
+                <td class="py-3.5 px-4">
+                  <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-red-50 text-[#E30613] border border-red-200 text-xs font-bold">
+                    <Bot class="w-3.5 h-3.5" />
+                    {{ chat.message_count }} pesan
+                  </span>
+                </td>
+
+                <!-- Waktu Terakhir -->
+                <td class="py-3.5 px-4 text-slate-500 text-xs whitespace-nowrap">
+                  {{ formatDate(chat.updated_at || chat.created_at) }}
+                </td>
+
+                <!-- Aksi -->
+                <td class="py-3.5 px-4 text-right">
+                  <div class="flex items-center justify-end gap-1.5">
+                    <button
+                      type="button"
+                      @click="openChatTranscript(chat)"
+                      class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-red-50 hover:bg-red-100 text-[#E30613] transition-colors flex items-center gap-1 cursor-pointer"
+                      title="Lihat transkrip percakapan"
+                    >
+                      <Eye class="w-3.5 h-3.5" />
+                      <span>Transkrip</span>
+                    </button>
+                    <button
+                      type="button"
+                      @click="deleteMicanChat(chat.id)"
+                      class="p-1.5 text-slate-400 hover:text-red-600 hover:bg-red-50 rounded-lg transition-colors cursor-pointer"
+                      title="Hapus sesi percakapan"
+                    >
+                      <Trash2 class="w-4 h-4" />
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Pagination for Mican chats -->
+        <div class="p-4 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+          <div>
+            Menampilkan data 
+            <span class="font-bold text-slate-800">{{ micanChatsList.length > 0 ? (micanPagination.currentPage - 1) * micanPagination.perPage + 1 : 0 }}</span> 
+            sampai 
+            <span class="font-bold text-slate-800">{{ (micanPagination.currentPage - 1) * micanPagination.perPage + micanChatsList.length }}</span> 
+            dari total 
+            <span class="font-bold text-slate-800">{{ micanPagination.total }}</span> sesi
+          </div>
+
+          <div class="flex items-center gap-1.5">
+            <button
+              type="button"
+              :disabled="micanPagination.currentPage <= 1 || isMicanLoading"
+              @click="fetchMicanChats(micanPagination.currentPage - 1)"
+              class="p-2 rounded-lg border border-slate-200 hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer flex items-center gap-1 text-xs"
+            >
+              <ChevronLeft class="w-3.5 h-3.5" />
+              <span>Sebelumnya</span>
+            </button>
+
+            <span class="px-3 py-1 font-semibold text-slate-700">
+              Hal. {{ micanPagination.currentPage }} / {{ micanPagination.lastPage || 1 }}
+            </span>
+
+            <button
+              type="button"
+              :disabled="micanPagination.currentPage >= micanPagination.lastPage || isMicanLoading"
+              @click="fetchMicanChats(micanPagination.currentPage + 1)"
+              class="p-2 rounded-lg border border-slate-200 hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer flex items-center gap-1 text-xs"
+            >
+              <span>Berikutnya</span>
+              <ChevronRight class="w-3.5 h-3.5" />
+            </button>
+          </div>
+        </div>
+      </div>
     </div>
 
     <!-- ============================================================== -->
@@ -896,6 +1174,80 @@ onMounted(() => {
           >
             <Loader2 v-if="isDeletingRole" class="w-4 h-4 animate-spin" />
             <span>Ya, Hapus Peran</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal: Transkrip Percakapan MiCan AI -->
+    <div 
+      v-if="isTranscriptModalOpen && selectedTranscriptChat" 
+      class="fixed inset-0 z-50 overflow-y-auto bg-black/60 backdrop-blur-xs flex items-center justify-center p-4 sm:p-6"
+      @click.self="isTranscriptModalOpen = false"
+    >
+      <div 
+        class="relative w-full max-w-2xl bg-white rounded-2xl shadow-2xl border border-slate-100 overflow-hidden transform transition-all animate-scale-in"
+        role="dialog"
+        aria-modal="true"
+      >
+        <div class="px-6 py-4 bg-slate-50/80 border-b border-slate-100 flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-red-100 text-[#E30613] flex items-center justify-center shrink-0">
+              <Bot class="w-5 h-5" />
+            </div>
+            <div>
+              <h3 class="text-sm sm:text-base font-bold text-slate-800 leading-tight">
+                Transkrip Percakapan MiCan AI
+              </h3>
+              <p class="text-xs text-slate-500 mt-0.5">
+                Member: <strong class="text-slate-700">{{ selectedTranscriptChat.user?.name || 'Tamu / Pengunjung' }}</strong> 
+                &bull; {{ formatDate(selectedTranscriptChat.updated_at || selectedTranscriptChat.created_at) }}
+              </p>
+            </div>
+          </div>
+          <button 
+            type="button"
+            @click="isTranscriptModalOpen = false"
+            class="w-8 h-8 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-200/60 flex items-center justify-center transition-colors cursor-pointer"
+          >
+            <X class="w-4 h-4" />
+          </button>
+        </div>
+
+        <div class="p-6 max-h-[calc(80vh-120px)] overflow-y-auto space-y-3 bg-slate-50/50">
+          <div 
+            v-for="(msg, mIdx) in (selectedTranscriptChat.messages || [])" 
+            :key="mIdx"
+            class="flex flex-col"
+            :class="msg.role === 'user' ? 'items-end' : 'items-start'"
+          >
+            <div class="text-[10px] text-slate-400 mb-0.5 font-medium">
+              {{ msg.role === 'user' ? (selectedTranscriptChat.user?.name || 'User') : 'MiCan AI' }} &bull; {{ msg.time || '' }}
+            </div>
+            <div 
+              class="p-3 rounded-2xl max-w-[85%] text-xs leading-relaxed"
+              :class="msg.role === 'user' 
+                ? 'bg-red-600 text-white rounded-tr-none shadow-xs' 
+                : 'bg-white text-slate-800 border border-slate-200 rounded-tl-none shadow-2xs'"
+            >
+              <p class="whitespace-pre-wrap">{{ msg.content }}</p>
+              <div v-if="msg.image" class="mt-2">
+                <img :src="msg.image" alt="Lampiran" class="max-h-40 rounded-lg border object-cover" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="px-6 py-3 bg-slate-50/80 border-t border-slate-100 flex items-center justify-between">
+          <span class="text-xs text-slate-400 font-mono">
+            Sesi #{{ selectedTranscriptChat.id }} &bull; {{ (selectedTranscriptChat.messages || []).length }} Pesan
+          </span>
+          <button 
+            type="button"
+            @click="isTranscriptModalOpen = false"
+            class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold transition-colors cursor-pointer"
+          >
+            Tutup
           </button>
         </div>
       </div>

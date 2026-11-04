@@ -6,18 +6,28 @@ use App\Http\Controllers\Controller;
 use App\Models\EstimationHistory;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class AdminEstimationController extends Controller
 {
     /**
-     * Display a paginated listing of estimations / quotation leads.
+     * Build base query with all common filters (search, type, status, source, date range, selected ids).
      */
-    public function index(Request $request): JsonResponse
+    protected function buildFilteredQuery(Request $request)
     {
         $query = EstimationHistory::with([
             'user:id,name,username,email,phone,avatar',
             'contactedByUser:id,name,username'
         ]);
+
+        // Specific IDs (e.g. from checkbox selection)
+        if ($ids = $request->input('ids')) {
+            $idList = is_array($ids) ? $ids : explode(',', (string) $ids);
+            $cleanIds = array_filter(array_map('intval', $idList));
+            if (!empty($cleanIds)) {
+                $query->whereIn('id', $cleanIds);
+            }
+        }
 
         // Search query (search across name, phone, email, title, notes, and ticket ID)
         if ($search = $request->input('search')) {
@@ -93,6 +103,213 @@ class AdminEstimationController extends Controller
                 $query->whereDate('created_at', '<=', $dateTo);
             }
         }
+
+        return $query;
+    }
+
+    /**
+     * Export estimations/leads to CSV stream or JSON for Excel (.xlsx) generator.
+     */
+    public function export(Request $request)
+    {
+        $query = $this->buildFilteredQuery($request);
+
+        if ($request->input('format') === 'csv') {
+            return $this->exportCsvStream($query);
+        }
+
+        // Return all records for client-side Excel (.xlsx) generation
+        $items = $query->latest()->limit(5000)->get();
+
+        return response()->json([
+            'status' => 'success',
+            'count' => $items->count(),
+            'data' => $items,
+        ]);
+    }
+
+    /**
+     * Stream CSV formatted for Microsoft Excel with UTF-8 BOM and sep=,.
+     */
+    protected function exportCsvStream($query): StreamedResponse
+    {
+        $filename = 'kencana-estimasi-leads-' . date('Y-m-d_His') . '.csv';
+
+        $headers = [
+            'Content-Type' => 'text/csv; charset=UTF-8',
+            'Content-Disposition' => "attachment; filename=\"{$filename}\"",
+            'Pragma' => 'no-cache',
+            'Cache-Control' => 'must-revalidate, post-check=0, pre-check=0',
+            'Expires' => '0',
+        ];
+
+        return response()->stream(function () use ($query) {
+            $handle = fopen('php://output', 'w');
+
+            // UTF-8 BOM for Excel
+            fprintf($handle, chr(0xEF) . chr(0xBB) . chr(0xBF));
+            fwrite($handle, "sep=,\r\n");
+
+            // Header Row
+            fputcsv($handle, [
+                'No',
+                'No. Tiket',
+                'Tanggal Pengajuan',
+                'Nama Pemohon',
+                'No. WhatsApp / HP',
+                'Email',
+                'Status Penanganan',
+                'Nomor SP',
+                'Nilai Order (Rp)',
+                'Kategori Kalkulasi',
+                'Judul Penawaran',
+                'Sumber Leads',
+                'Ringkasan Material',
+                'Estimasi Biaya (Rp)',
+                'Waktu Update Status',
+                'Admin Penanggung Jawab',
+                'Catatan Admin',
+                'Detail Parameter Input',
+                'Catatan Sistem'
+            ], ',', '"', "\\", "\r\n");
+
+            $no = 1;
+            $query->latest()->chunk(200, function ($estimations) use ($handle, &$no) {
+                foreach ($estimations as $item) {
+                    $phone = $item->inputs['client_phone'] ?? $item->user?->phone ?? '-';
+                    if ($phone !== '-' && strpos((string)$phone, "'") !== 0) {
+                        $phone = "'" . $phone;
+                    }
+
+                    $name = $item->inputs['client_name'] ?? $item->user?->name ?? $item->user?->username ?? '-';
+                    $email = $item->user?->email ?? '-';
+                    $status = $this->getStatusLabel($item->contact_status);
+                    $category = $this->getCategoryLabel($item->calculation_type);
+                    $source = $item->inputs['source'] ?? $item->notes ?? 'Website';
+                    $material = $this->formatMaterialSummary($item->calculation_type, $item->results ?? []);
+
+                    $cost = $item->results['totalSemua'] ?? $item->total_cost ?? '-';
+                    if (is_numeric($cost)) {
+                        $cost = number_format((float) $cost, 0, ',', '.');
+                    }
+
+                    $orderAmount = $item->order_amount ?? '-';
+                    $inputDetails = $this->formatInputsSummary($item->inputs ?? []);
+
+                    fputcsv($handle, [
+                        $no++,
+                        $item->ticket_code ?? ('EST-' . str_pad((string)$item->id, 5, '0', STR_PAD_LEFT)),
+                        $item->created_at ? $item->created_at->format('Y-m-d H:i:s') : '-',
+                        $name,
+                        $phone,
+                        $email,
+                        $status,
+                        $item->sp_number ?? '-',
+                        $orderAmount,
+                        $category,
+                        $item->title ?? '-',
+                        $source,
+                        $material,
+                        $cost,
+                        $item->contacted_at ? $item->contacted_at->format('Y-m-d H:i:s') : '-',
+                        $item->contactedByUser?->name ?? '-',
+                        $item->admin_notes ?? '-',
+                        $inputDetails,
+                        $item->notes ?? '-'
+                    ], ',', '"', "\\", "\r\n");
+                }
+            });
+
+            fclose($handle);
+        }, 200, $headers);
+    }
+
+    protected function getStatusLabel(?string $status): string
+    {
+        $statusLabels = [
+            'inbound_cs' => 'Dialihkan ke Halo KENCANA',
+            'completed' => 'Selesai Ditangani Halo KENCANA',
+            'escalated' => 'Eskalasi ke Sales / Cabang',
+            'follow_up' => 'Perlu Follow-up Tambahan',
+            'order' => 'Order',
+            'pending' => 'Belum Dihubungi',
+            'contacted' => 'Selesai Ditangani Halo KENCANA',
+        ];
+        return $statusLabels[$status ?? 'inbound_cs'] ?? ($status ?: 'Dialihkan ke Halo KENCANA');
+    }
+
+    protected function getCategoryLabel(?string $type): string
+    {
+        $typeLabels = [
+            'rangkaAtap' => 'Rangka Atap',
+            'kebutuhanAtap' => 'Penutup Atap',
+            'paraPara' => 'Plafon Para-Para',
+            'furing' => 'Furing Plafon',
+        ];
+        return $typeLabels[$type ?? ''] ?? ($type ?: '-');
+    }
+
+    protected function formatMaterialSummary(?string $type, array $results): string
+    {
+        if (empty($results)) return '-';
+
+        switch ($type) {
+            case 'rangkaAtap':
+                $vol = $results['volumeAtap'] ?? '-';
+                $kanal = $results['jumlahKanalCRounded'] ?? $results['totalKanalC'] ?? '-';
+                $reng = $results['jumlahRengRounded'] ?? $results['totalReng'] ?? '-';
+                $sekrup = $results['jumlahSekrup'] ?? null;
+                $text = "Volume: {$vol} m² | Kanal C: {$kanal} btg | Reng: {$reng} btg";
+                if ($sekrup) $text .= " | Sekrup: {$sekrup} pcs";
+                return $text;
+
+            case 'kebutuhanAtap':
+                $lembar = $results['totalLembarOrder'] ?? $results['totalLembar'] ?? '-';
+                $meter = $results['totalMeterOrder'] ?? '-';
+                return "Total: {$lembar} Lembar | Panjang: {$meter} m'";
+
+            case 'paraPara':
+                $hollow = $results['jumlahParaPara'] ?? $results['totalHollow'] ?? '-';
+                $panjang = $results['totalPanjangParaPara'] ?? '-';
+                $hanger = $results['jumlahHanger'] ?? '-';
+                $area = $results['area'] ?? '-';
+                return "Total: {$hollow} Hollow ({$panjang} m) | {$hanger} Hanger | Luas: {$area} m²";
+
+            case 'furing':
+                $furing = $results['jumlahBatangFuring'] ?? '-';
+                $panjangFuring = $results['totalPanjangFuringM'] ?? '-';
+                $hanger = $results['jumlahBatangHanger'] ?? '-';
+                $statusIzin = $results['statusIzin'] ?? '-';
+                return "{$furing} Batang Furing ({$panjangFuring} m) | {$hanger} Hanger | Status: {$statusIzin}";
+
+            default:
+                return json_encode($results, JSON_UNESCAPED_UNICODE);
+        }
+    }
+
+    protected function formatInputsSummary(array $inputs): string
+    {
+        if (empty($inputs)) return '-';
+        $exclude = ['client_name', 'client_phone', 'source'];
+        $parts = [];
+        foreach ($inputs as $key => $val) {
+            if (in_array($key, $exclude)) continue;
+            if (is_array($val) || is_object($val)) {
+                $valStr = json_encode($val);
+            } else {
+                $valStr = (string)$val;
+            }
+            $parts[] = "{$key}: {$valStr}";
+        }
+        return empty($parts) ? '-' : implode('; ', $parts);
+    }
+
+    /**
+     * Display a paginated listing of estimations / quotation leads.
+     */
+    public function index(Request $request): JsonResponse
+    {
+        $query = $this->buildFilteredQuery($request);
 
         $perPage = (int) $request->input('per_page', 15);
         $estimations = $query->latest()->paginate($perPage);

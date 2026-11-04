@@ -682,7 +682,7 @@ useHead({
 </script>
 
 <template>
-  <div class="bg-[#FBFBFB] antialiased text-gray-800">
+  <div class="bg-[#FBFBFB] antialiased text-gray-800 font-sans">
     <!-- HERO SECTION -->
     <section class="relative w-full h-[480px] xs:h-[520px] sm:h-[580px] md:h-screen md:min-h-[580px] bg-neutral-900 overflow-hidden group/hero flex flex-col justify-center">
       <img 
@@ -695,21 +695,21 @@ useHead({
       <div v-if="currentArticle.image" class="absolute inset-0 bg-[#00000066]" aria-hidden="true"></div>
       <div v-else class="absolute inset-0 bg-gradient-to-b from-neutral-950 via-neutral-900 to-neutral-950"></div>
 
-      <div class="relative z-10 flex flex-col items-center justify-center text-center max-w-5xl mx-auto my-auto px-4 pt-20 sm:pt-24 pb-4 sm:pb-10 animate-hero-content-down">
+      <div class="relative z-10 flex flex-col items-center justify-center text-center max-w-5xl mx-auto my-auto px-4 pt-20 sm:pt-24 pb-6 sm:pb-12 animate-hero-content-down font-sans">
         <!-- Badge Kategori Rapi -->
-        <div class="mb-2 sm:mb-3 inline-flex items-center gap-1.5 sm:gap-2 px-3 py-0.5 sm:px-3.5 sm:py-1 rounded-full bg-[#E3000F] text-white text-[10px] sm:text-xs font-bold tracking-wider shadow-md">
+        <div class="mb-4 sm:mb-6 inline-flex items-center gap-1.5 sm:gap-2 px-3.5 py-1 sm:px-4 sm:py-1.5 rounded-full bg-[#E3000F] text-white text-[11px] sm:text-xs font-semibold tracking-wider shadow-md font-sans">
           <span class="w-1.5 h-1.5 rounded-full bg-white animate-pulse"></span>
           {{ currentArticle.category }}
         </div>
 
-        <!-- Judul di tengah (Rapi & Seimbang) -->
-        <h1 class="text-xl xs:text-2xl sm:text-3xl lg:text-[42px] font-extrabold text-white tracking-normal drop-shadow-sm text-center px-2 sm:px-4 leading-[1.2] line-clamp-3 sm:line-clamp-none font-sans">
+        <!-- Judul di tengah (Rapi, Seimbang & Spasi Nyaman) -->
+        <h1 class="text-2xl xs:text-3xl sm:text-4xl lg:text-[44px] font-normal text-white tracking-normal drop-shadow-sm text-center px-2 sm:px-6 leading-[1.38] sm:leading-[1.42] lg:leading-[1.45] line-clamp-3 sm:line-clamp-none font-sans">
           {{ currentArticle.title }}
         </h1>
 
         <!-- Meta Info Pill Rapi (Hanya Tanggal Publikasi) -->
-        <div class="mt-2.5 sm:mt-4 inline-flex items-center gap-1.5 sm:gap-2 text-[10px] xs:text-xs sm:text-sm text-white/90 bg-black/40 backdrop-blur-md px-3 py-1 sm:px-4 sm:py-1.5 rounded-full border border-white/15 shadow-sm">
-          <span>{{ locale === 'en' ? 'Published:' : 'Dipublikasikan:' }} <strong class="text-white">{{ currentArticle.date }}</strong></span>
+        <div class="mt-5 sm:mt-7 inline-flex items-center gap-1.5 sm:gap-2 text-[11px] xs:text-xs sm:text-sm text-white/90 bg-black/40 backdrop-blur-md px-3.5 py-1.5 sm:px-4 sm:py-1.5 rounded-full border border-white/15 shadow-sm font-sans">
+          <span>{{ locale === 'en' ? 'Published:' : 'Dipublikasikan:' }} <strong class="text-white font-medium">{{ currentArticle.date }}</strong></span>
         </div>
       </div>
     </section>
@@ -736,7 +736,7 @@ useHead({
           </div>
 
           <!-- Article Headline (H2) -->
-          <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-gray-900 tracking-normal leading-[1.25] mb-6 font-sans">
+          <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-gray-900 tracking-normal leading-[1.35] mb-6 font-sans">
             {{ currentArticle.title }}
           </h2>
 
