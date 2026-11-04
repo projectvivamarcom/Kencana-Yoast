@@ -26,7 +26,7 @@ const setActive = (swatch: ColorSwatchItem) => {
           {{ locale === 'en' ? 'Color' : 'Warna' }}
         </h2>
         <p class="text-xs sm:text-sm font-semibold text-red-600 italic">
-          {{ locale === 'en' ? '*Colors available upon request' : '*Warna sesuai pemesanan' }}
+          {{ swatches.length > 1 ? (locale === 'en' ? '*Colors available upon request' : '*Warna sesuai pemesanan') : (locale === 'en' ? '*Standard neutral color' : '*Warna standar netral') }}
         </p>
       </div>
 

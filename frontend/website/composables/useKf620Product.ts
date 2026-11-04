@@ -1,3 +1,4 @@
+import { getNeutralColorSwatches } from '~/composables/useRoofingColors'
 import { ref } from 'vue'
 import type { NavSectionItem, ColorSwatchItem } from '~/types/product'
 import type {
@@ -32,7 +33,7 @@ export const useKf620Product = () => {
     { id: 'Instalasi', label: 'Instalasi' }
   ]
 
-  const colorSwatches: ColorSwatchItem[] = []
+  const colorSwatches: ColorSwatchItem[] = getNeutralColorSwatches()
 
   const productData = {
     title: 'KF 620',

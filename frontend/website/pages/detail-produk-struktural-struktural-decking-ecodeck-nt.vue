@@ -144,13 +144,6 @@ useHead({
         :accessories="accessories"
         :title="locale === 'en' ? 'Accessories & Support' : 'Aksesori & Penunjang'"
       />
-
-      <!-- Video Panduan & Checklist Instalasi -->
-      <RoofingInstallation
-        :video-url="productData.installationVideoUrl"
-        :steps="installationSteps"
-        :title="locale === 'en' ? 'Installation Guide & Instructions' : 'Panduan & Petunjuk Instalasi'"
-      />
     </main>
 
     <!-- 6. Prefooter Banner: Membangun Negeri Bersama KENCANA (Full-Width Edge-to-Edge) -->

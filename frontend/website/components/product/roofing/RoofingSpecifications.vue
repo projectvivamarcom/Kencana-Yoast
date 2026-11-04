@@ -182,25 +182,44 @@ const selectModel = (idx: number) => {
 const modelViewerRef = ref<any>(null)
 const isModelLoaded = ref(false)
 
+const defaultNeutralSwatch: ColorSwatchItem = {
+  id: 'netral-zinium',
+  name: 'Netral',
+  bgPattern: '/assets/roofing-walling/atap/swatch-clean-netral-zinium.png',
+  maskImage: '/assets/struktural/swatch-netral.png',
+  hex: '#CBD5E0',
+  description: 'Warna Netral Alami Zinium KENCANA'
+}
+
+// Ensure even products only available in neutral still render a clean single neutral swatch palette
+const effectiveSwatches = computed<ColorSwatchItem[]>(() => {
+  if (props.swatches && props.swatches.length > 0) {
+    return props.swatches
+  }
+  return [defaultNeutralSwatch]
+})
+
 // Select default swatch: prefer 'netral-zinium' (Silver) or 'putih-doff', otherwise first available
 const defaultSwatch = computed<ColorSwatchItem>(() => {
   return (
-    props.swatches?.find(s => s.id === 'netral-zinium') ||
-    props.swatches?.find(s => s.id === 'putih-doff') ||
-    props.swatches?.[0] ||
-    ({ id: 'netral', name: 'Netral', bgPattern: '', maskImage: '', description: '' } as ColorSwatchItem)
+    effectiveSwatches.value.find(s => s.id === 'netral-zinium') ||
+    effectiveSwatches.value.find(s => s.id === 'netral') ||
+    effectiveSwatches.value.find(s => s.id === 'putih-doff') ||
+    effectiveSwatches.value[0] ||
+    defaultNeutralSwatch
   )
 })
 
 const activeSwatch = ref<ColorSwatchItem>(defaultSwatch.value)
 const hoveredSwatch = ref<ColorSwatchItem | null>(null)
 
-// Watch props.swatches changes
+// Watch effectiveSwatches changes
 watch(
-  () => props.swatches,
+  effectiveSwatches,
   () => {
     activeSwatch.value = defaultSwatch.value
-  }
+  },
+  { immediate: true }
 )
 
 interface ColorVariantData {
@@ -315,7 +334,7 @@ const applyColorToModel = (swatch: ColorSwatchItem) => {
   if (!materials.length) return
 
   // If restoring to Netral Zinium, restore authentic original material values
-  if (swatch.id === 'netral-zinium' || swatch.id === 'putih-doff') {
+  if (swatch.id === 'netral-zinium' || swatch.id === 'netral' || swatch.id === 'putih-doff') {
     for (let i = 0; i < materials.length; i++) {
       const m = materials[i]
       const orig = originalMaterials.get(i)
@@ -388,7 +407,7 @@ const handleModelLoad = () => {
   }
 
   // Only apply custom color if user selected something other than default netral
-  if (activeSwatch.value && activeSwatch.value.id !== 'netral-zinium' && activeSwatch.value.id !== 'putih-doff') {
+  if (activeSwatch.value && activeSwatch.value.id !== 'netral-zinium' && activeSwatch.value.id !== 'netral' && activeSwatch.value.id !== 'putih-doff') {
     applyColorToModel(activeSwatch.value)
   }
 }
@@ -705,10 +724,10 @@ watch(activeModelIndex, () => {
         </template>
 
         <!-- 4. Interactive Color Swatches Row -->
-        <div v-if="swatches && swatches.length > 0" class="pt-1">
+        <div v-if="effectiveSwatches && effectiveSwatches.length > 0" class="pt-1">
           <!-- In clean typography mode, display active color name as clean headline above the pill -->
           <div v-if="cleanTypography" class="text-lg sm:text-xl font-bold text-slate-900 tracking-tight leading-snug mb-2">
-            {{ translateProductText(activeSwatch.name, locale) }}
+            {{ translateProductText(activeSwatch?.name || 'Netral', locale) }}
           </div>
 
           <div class="flex items-center gap-2.5 sm:gap-3 flex-wrap">
@@ -719,7 +738,7 @@ watch(activeModelIndex, () => {
             <!-- Rounded Pill Capsule holding the circular swatches -->
             <div class="inline-flex items-center justify-center gap-2 bg-slate-100/90 border border-slate-200/80 rounded-full px-3 py-2 shadow-inner">
               <div
-                v-for="swatch in swatches"
+                v-for="swatch in effectiveSwatches"
                 :key="swatch.id"
                 class="relative group flex items-center justify-center"
                 @mouseenter="hoveredSwatch = swatch"
@@ -730,7 +749,7 @@ watch(activeModelIndex, () => {
                   type="button"
                   class="w-5 h-5 sm:w-6 sm:h-6 rounded-full overflow-hidden transition-all duration-200 cursor-pointer relative shrink-0 focus:outline-none flex items-center justify-center leading-none"
                   :class="[
-                    activeSwatch.id === swatch.id
+                    activeSwatch?.id === swatch.id
                       ? 'ring-2 ring-slate-700 ring-offset-2 ring-offset-slate-100 scale-105 shadow-sm border border-transparent'
                       : 'hover:scale-105 hover:shadow-xs border border-black/10'
                   ]"
@@ -765,7 +784,7 @@ watch(activeModelIndex, () => {
           <!-- Color Footnote -->
           <div class="mt-2">
             <span class="text-[11px] text-slate-400 italic font-medium block">
-              {{ cleanTypography ? t('roofing_shared.colors_on_order') : (swatches.length > 1 ? t('roofing_shared.colors_on_order') : (locale === 'en' ? '*Standard neutral color' : '*Warna standar netral')) }}
+              {{ effectiveSwatches.length > 1 ? t('roofing_shared.colors_on_order') : (locale === 'en' ? '*Standard neutral color' : '*Warna standar netral') }}
             </span>
           </div>
         </div>

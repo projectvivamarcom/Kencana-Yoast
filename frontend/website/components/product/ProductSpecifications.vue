@@ -217,41 +217,51 @@ const ziniumSwatches = getZiniumColorSwatches()
 const displayedSwatches = computed<ColorSwatchItem[]>(() => {
   const raw = props.swatches && props.swatches.length > 0 ? props.swatches : defaultSwatches
   return raw.map((s, idx) => {
-    let bgPattern = s.bgPattern || ''
-    let maskImage = s.maskImage || ''
-    let hex = s.hex || ''
+    const item: ColorSwatchItem = typeof s === 'string'
+      ? { id: normalizeSlug(s), name: s }
+      : (s as ColorSwatchItem)
+
+    let bgPattern = item.bgPattern || ''
+    let maskImage = item.maskImage || ''
+    let hex = item.hex || ''
 
     if (!bgPattern || !maskImage) {
-      const sSlug = normalizeSlug(s.name || s.id || s.code)
-      // Check ceiling defaults
-      const foundCeiling = defaultSwatches.find((d) => normalizeSlug(d.name) === sSlug || d.id === s.id)
-      if (foundCeiling) {
-        if (!bgPattern) bgPattern = foundCeiling.bgPattern || ''
-        if (!maskImage) maskImage = foundCeiling.maskImage || ''
-        if (!hex) hex = foundCeiling.hex || ''
+      const sSlug = normalizeSlug(item.name || item.id || item.code)
+      if (sSlug === 'netral' || sSlug === 'neutral' || sSlug.includes('netral') || sSlug.includes('neutral')) {
+        bgPattern = '/assets/roofing-walling/atap/swatch-clean-netral-zinium.png'
+        maskImage = '/assets/struktural/swatch-netral.png'
+        hex = '#CBD5E0'
       } else {
-        // Check Zinium swatches
-        const foundZinium = ziniumSwatches.find((z) => {
-          const zSlug = normalizeSlug(z.name)
-          const zId = normalizeSlug(z.id)
-          return zSlug === sSlug || zId === sSlug || sSlug.includes(zSlug) || zSlug.includes(sSlug)
-        })
-        if (foundZinium) {
-          if (!bgPattern) bgPattern = foundZinium.bgPattern || ''
-          if (!maskImage) maskImage = foundZinium.maskImage || ''
-          if (!hex) hex = foundZinium.hex || ''
+        // Check ceiling defaults
+        const foundCeiling = defaultSwatches.find((d) => normalizeSlug(d.name) === sSlug || d.id === item.id)
+        if (foundCeiling) {
+          if (!bgPattern) bgPattern = foundCeiling.bgPattern || ''
+          if (!maskImage) maskImage = foundCeiling.maskImage || ''
+          if (!hex) hex = foundCeiling.hex || ''
+        } else {
+          // Check Zinium swatches
+          const foundZinium = ziniumSwatches.find((z) => {
+            const zSlug = normalizeSlug(z.name)
+            const zId = normalizeSlug(z.id)
+            return zSlug === sSlug || zId === sSlug || sSlug.includes(zSlug) || zSlug.includes(sSlug)
+          })
+          if (foundZinium) {
+            if (!bgPattern) bgPattern = foundZinium.bgPattern || ''
+            if (!maskImage) maskImage = foundZinium.maskImage || ''
+            if (!hex) hex = foundZinium.hex || ''
+          }
         }
       }
     }
 
     return {
-      ...s,
-      id: s.id || normalizeSlug(s.name) || `swatch-${idx}`,
-      name: s.name || `Warna ${idx + 1}`,
+      ...item,
+      id: item.id || normalizeSlug(item.name) || `swatch-${idx}`,
+      name: item.name || `Warna ${idx + 1}`,
       bgPattern,
       maskImage,
       hex: hex || '#CBD5E0',
-      code: s.code || ''
+      code: item.code || ''
     }
   })
 })
@@ -270,8 +280,9 @@ watch(
       const preferred = props.defaultColorId
         ? swatches.find((s) => s.id === props.defaultColorId || s.name === props.defaultColorId)
         : null
+      const neutral = swatches.find((s) => s.id?.includes('netral') || s.name?.toLowerCase().includes('netral') || s.name?.toLowerCase().includes('neutral'))
       const acacia = swatches.find((s) => s.id?.includes('acacia') || s.name?.toLowerCase().includes('acacia'))
-      activeSwatch.value = preferred || acacia || swatches[1] || swatches[0]
+      activeSwatch.value = preferred || (swatches.length === 1 ? swatches[0] : (neutral || acacia || swatches[1] || swatches[0]))
       if (isModelLoaded.value) {
         applyColorToModel(activeSwatch.value)
       }
@@ -517,12 +528,16 @@ onMounted(() => {
 
         <!-- 4. Interactive Color Swatches Row -->
         <div class="pt-1">
+          <div v-if="displayedSwatches.length === 1 && activeSwatch" class="text-lg sm:text-xl font-bold text-slate-900 tracking-tight leading-snug mb-2">
+            {{ translateProductText(activeSwatch.name, locale) }}
+          </div>
+
           <div class="flex items-center gap-2.5 sm:gap-3 flex-wrap">
             <span class="text-xs font-bold text-slate-700 shrink-0">
               {{ t('product_page.color') }}
             </span>
 
-            <!-- Rounded Pill Capsule holding the 8 circular swatches -->
+            <!-- Rounded Pill Capsule holding the circular swatches -->
             <div class="inline-flex items-center justify-center gap-2 bg-slate-100/90 border border-slate-200/80 rounded-full px-3 py-2 shadow-inner">
               <div
                 v-for="swatch in displayedSwatches"
@@ -583,7 +598,7 @@ onMounted(() => {
           <!-- Color Footnote -->
           <div class="mt-2">
             <span class="text-[11px] text-slate-400 italic font-medium block">
-              {{ t('product_page.color_custom_note') }}
+              {{ displayedSwatches.length > 1 ? t('product_page.color_custom_note') : (locale === 'en' ? '*Standard neutral color' : '*Warna standar netral') }}
             </span>
           </div>
         </div>

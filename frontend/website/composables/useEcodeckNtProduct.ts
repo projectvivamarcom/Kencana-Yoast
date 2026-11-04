@@ -1,3 +1,4 @@
+import { getNeutralColorSwatches } from '~/composables/useRoofingColors'
 import { ref, computed } from 'vue'
 import { useI18n } from '~/composables/useI18n'
 import type { NavSectionItem, ColorSwatchItem } from '~/types/product'
@@ -38,7 +39,7 @@ export const useEcodeckNtProduct = () => {
     { id: 'Instalasi', label: isEn.value ? 'Installation' : 'Instalasi' }
   ])
 
-  const colorSwatches: ColorSwatchItem[] = []
+  const colorSwatches: ColorSwatchItem[] = getNeutralColorSwatches()
 
   // Key metrics 4-column bar
   const keyMetrics = computed<RoofingMetric[]>(() => [

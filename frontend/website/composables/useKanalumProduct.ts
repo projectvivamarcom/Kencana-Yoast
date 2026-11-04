@@ -1,3 +1,4 @@
+import { getNeutralColorSwatches } from '~/composables/useRoofingColors'
 import { ref, computed } from 'vue'
 import { useI18n } from '~/composables/useI18n'
 import type { NavSectionItem, ColorSwatchItem } from '~/types/product'
@@ -36,7 +37,7 @@ export const useKanalumProduct = () => {
     { id: 'Fitur&Keunggulan', label: isEn.value ? 'Features & Advantages' : 'Fitur & Keunggulan' }
   ])
 
-  const colorSwatches: ColorSwatchItem[] = []
+  const colorSwatches: ColorSwatchItem[] = getNeutralColorSwatches()
 
   // Key metrics 4-column bar matching live site
   const keyMetrics = computed<RoofingMetric[]>(() => [

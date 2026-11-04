@@ -1,4 +1,4 @@
-import { getZiniumColorSwatches } from '~/composables/useRoofingColors'
+import { getNeutralColorSwatches } from '~/composables/useRoofingColors'
 import { ref } from 'vue'
 import type { NavSectionItem, ColorSwatchItem } from '~/types/product'
 import type {
@@ -33,7 +33,7 @@ export const useKanalCProduct = () => {
     { id: 'Aksesoris&Penunjang', label: 'Aksesori & Penunjang' }
   ]
 
-  const colorSwatches: ColorSwatchItem[] = []
+  const colorSwatches: ColorSwatchItem[] = getNeutralColorSwatches()
 
   // Showcase items (replacing anatomy image with text - 3 HTML cards)
   // Showcase items matching Excel (3 HTML cards)

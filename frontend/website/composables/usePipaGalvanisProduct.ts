@@ -1,3 +1,4 @@
+import { getNeutralColorSwatches } from '~/composables/useRoofingColors'
 import { ref, computed } from 'vue'
 import { useI18n } from '~/composables/useI18n'
 import type { NavSectionItem, ColorSwatchItem } from '~/types/product'
@@ -60,7 +61,7 @@ export const usePipaGalvanisProduct = () => {
     { id: 'Instalasi', label: isEn.value ? 'Installation' : 'Instalasi' }
   ])
 
-  const colorSwatches: ColorSwatchItem[] = []
+  const colorSwatches: ColorSwatchItem[] = getNeutralColorSwatches()
 
   const productData = computed(() => ({
     title: isEn.value ? 'Galvanized Hollow Pipe' : 'Pipa Hollow Galvanis',

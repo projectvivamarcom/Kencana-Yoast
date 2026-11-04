@@ -64,6 +64,21 @@ export const getZiniumColorSwatches = (): ColorSwatchItem[] => [
 ]
 
 /**
+ * Official Neutral (Silver Zinium / Galvanized) swatch for structural and standard Zinium products
+ * that are only available in a neutral finish.
+ */
+export const getNeutralColorSwatches = (): ColorSwatchItem[] => [
+  {
+    id: 'netral-zinium',
+    name: 'Netral',
+    bgPattern: '/assets/roofing-walling/atap/swatch-clean-netral-zinium.png',
+    maskImage: '/assets/struktural/swatch-netral.png',
+    hex: '#CBD5E0',
+    description: 'Warna Netral Alami Zinium KENCANA'
+  }
+]
+
+/**
  * Official Stone-Coated (Taburan Pasir Batu Alam) swatches for Genteng Rocky.
  * Defaults to the signature Merah Merapi red granule.
  */
