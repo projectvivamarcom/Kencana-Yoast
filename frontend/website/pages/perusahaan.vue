@@ -54,116 +54,13 @@ useHead({
   link: [
     { rel: 'preload', as: 'image', href: '/assets/img/herocompany.webp' },
     { rel: 'preload', as: 'image', href: '/assets/img/visi.webp' }
-  ],
-  script: [
-    {
-      type: 'module',
-      src: 'https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js'
-    }
   ]
 })
-
-// 3D Models Configuration for Keunggulan Produk (Atap, Ceiling Cherry Wood, Airclad Coklat Bengkalis)
-interface KeunggulanModelItem {
-  id: string
-  name: string
-  src: string
-  alt: string
-  cameraOrbit: string
-  factor?: [number, number, number, number]
-  roughness?: number
-  metallic?: number
-}
-
-const keunggulanModels: KeunggulanModelItem[] = [
-  {
-    id: 'atap',
-    name: 'Atap Econine',
-    src: '/assets/roofing-walling/atap/Econine.glb',
-    alt: '3D Model Keunggulan Produk Atap Baja Ringan KENCANA Econine',
-    cameraOrbit: '40deg 60deg auto',
-    factor: [0.85, 0.08, 0.08, 1.0],
-    roughness: 0.35,
-    metallic: 0.15
-  },
-  {
-    id: 'ceiling',
-    name: 'Ceiling 3D',
-    src: '/models/Ceiling-3D-Embos.glb',
-    alt: '3D Model Keunggulan Produk Ceiling 3D KENCANA Cherry Wood',
-    cameraOrbit: '40deg 65deg auto',
-    factor: [1.0, 1.0, 1.0, 1.0],
-    roughness: 0.45,
-    metallic: 0.05
-  },
-  {
-    id: 'airclad',
-    name: 'Airclad',
-    src: '/assets/roofing-walling/atap/Airclad.glb',
-    alt: '3D Model Keunggulan Produk Dinding Ventilasi KENCANA Airclad Coklat Bengkalis',
-    cameraOrbit: '40deg 60deg auto',
-    factor: [0.55, 0.30, 0.16, 1.0],
-    roughness: 0.42,
-    metallic: 0.18
-  }
-]
-
-const applyColorToModelElement = (mv: any, item: KeunggulanModelItem) => {
-  if (!mv || !mv.model) return false
-  const materials = mv.model.materials || []
-  if (!materials.length) return false
-  try {
-    for (const m of materials) {
-      if (m.pbrMetallicRoughness) {
-        if (item.factor && typeof m.pbrMetallicRoughness.setBaseColorFactor === 'function') {
-          m.pbrMetallicRoughness.setBaseColorFactor(item.factor)
-        }
-        if (item.roughness !== undefined && typeof m.pbrMetallicRoughness.setRoughnessFactor === 'function') {
-          m.pbrMetallicRoughness.setRoughnessFactor(item.roughness)
-        }
-        if (item.metallic !== undefined && typeof m.pbrMetallicRoughness.setMetallicFactor === 'function') {
-          m.pbrMetallicRoughness.setMetallicFactor(item.metallic)
-        }
-      }
-    }
-    return true
-  } catch (e) {
-    console.error('Error applying color to 3D model:', item.id, e)
-    return false
-  }
-}
-
-const handleModelLoad = (item: KeunggulanModelItem, event: Event) => {
-  const mv = event.target as any
-  if (mv) {
-    applyColorToModelElement(mv, item)
-  }
-}
-
-const applyAllModelColors = () => {
-  if (typeof document === 'undefined') return
-  const mvs = document.querySelectorAll('#keunggulan model-viewer')
-  mvs.forEach((mv: any) => {
-    const modelId = mv.getAttribute('data-model-id')
-    const item = keunggulanModels.find(m => m.id === modelId)
-    if (item && mv.model) {
-      applyColorToModelElement(mv, item)
-    }
-  })
-}
 
 onMounted(() => {
   if (historyVideoRef.value) {
     historyVideoRef.value.play().catch(() => {})
   }
-
-  nextTick(() => {
-    applyAllModelColors()
-  })
-
-  setTimeout(() => {
-    applyAllModelColors()
-  }, 1200)
 })
 
 useSeoMeta({
@@ -949,85 +846,6 @@ onUnmounted(() => {
       </h3>
     </div>
 
-
-    <!-- Center Product 3D Interactive Models: HANYA 3D SAJA TANPA ELEMEN LAIN, TETAP DIJEJER 3 DI MOBILE -->
-    <div data-reveal-group="zoom-in" data-reveal-stagger="120" class="grid grid-cols-3 gap-2 sm:gap-6 lg:gap-8 my-4 sm:my-8 md:my-12 items-center">
-      <!-- 1. Atap Econine (Merah Merapi) -->
-      <!-- 2. Ceiling 3D (Cherry Wood) -->
-      <div class="w-full h-[150px] xs:h-[180px] sm:h-[280px] md:h-[350px] lg:h-[400px] flex items-center justify-center">
-        <model-viewer
-          data-model-id="ceiling"
-          src="/models/Ceiling-3D-Embos.glb"
-          alt="3D Model Keunggulan Produk Ceiling 3D KENCANA Cherry Wood"
-          loading="lazy"
-          camera-controls
-          auto-rotate
-          auto-rotate-delay="0"
-          rotation-per-second="18deg"
-          shadow-intensity="1.2"
-          shadow-softness="0.8"
-          exposure="1.15"
-          camera-orbit="40deg 65deg auto"
-          min-camera-orbit="auto auto auto"
-          max-camera-orbit="auto auto auto"
-          touch-action="pan-y"
-          interaction-prompt="none"
-          @load="(e: Event) => handleModelLoad(keunggulanModels[1], e)"
-          class="w-full h-full bg-transparent focus:outline-none cursor-grab active:cursor-grabbing"
-          style="--poster-color: transparent;"
-        >
-        </model-viewer>
-      </div>
-      <div class="w-full h-[150px] xs:h-[180px] sm:h-[280px] md:h-[350px] lg:h-[400px] flex items-center justify-center">
-        <model-viewer
-          data-model-id="atap"
-          src="/assets/roofing-walling/atap/Econine.glb"
-          alt="3D Model Keunggulan Produk Atap Baja Ringan KENCANA Econine"
-          loading="lazy"
-          camera-controls
-          auto-rotate
-          auto-rotate-delay="0"
-          rotation-per-second="18deg"
-          shadow-intensity="1.2"
-          shadow-softness="0.8"
-          exposure="1.15"
-          camera-orbit="40deg 60deg auto"
-          min-camera-orbit="auto auto auto"
-          max-camera-orbit="auto auto auto"
-          touch-action="pan-y"
-          interaction-prompt="none"
-          @load="(e: Event) => handleModelLoad(keunggulanModels[0], e)"
-          class="w-full h-full bg-transparent focus:outline-none cursor-grab active:cursor-grabbing"
-          style="--poster-color: transparent;"
-        >
-        </model-viewer>
-      </div>
-      <!-- 3. Airclad (Coklat Bengkalis) -->
-      <div class="w-full h-[150px] xs:h-[180px] sm:h-[280px] md:h-[350px] lg:h-[400px] flex items-center justify-center">
-        <model-viewer
-          data-model-id="airclad"
-          src="/assets/roofing-walling/atap/Airclad.glb"
-          alt="3D Model Keunggulan Produk Dinding Ventilasi KENCANA Airclad Coklat Bengkalis"
-          loading="lazy"
-          camera-controls
-          auto-rotate
-          auto-rotate-delay="0"
-          rotation-per-second="18deg"
-          shadow-intensity="1.2"
-          shadow-softness="0.8"
-          exposure="1.15"
-          camera-orbit="40deg 60deg auto"
-          min-camera-orbit="auto auto auto"
-          max-camera-orbit="auto auto auto"
-          touch-action="pan-y"
-          interaction-prompt="none"
-          @load="(e: Event) => handleModelLoad(keunggulanModels[2], e)"
-          class="w-full h-full bg-transparent focus:outline-none cursor-grab active:cursor-grabbing"
-          style="--poster-color: transparent;"
-        >
-        </model-viewer>
-      </div>
-    </div>
 
     <!-- 4 Feature Columns -->
     <div data-reveal-group="fade-up" data-reveal-stagger="80" class="grid grid-cols-1 xs:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6 md:gap-8 pt-6 sm:pt-8 md:pt-12 text-left">
