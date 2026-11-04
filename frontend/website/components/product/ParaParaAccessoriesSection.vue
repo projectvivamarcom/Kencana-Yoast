@@ -16,17 +16,11 @@ defineProps<{
   <section id="Aksesoris&Penunjang" class="w-full py-10 sm:py-14 scroll-mt-28 border-t border-slate-200/80">
     <div class="space-y-8 sm:space-y-10">
 
-      <!-- Section Header matching Brochure Image 2 -->
+      <!-- Section Header matching Ceiling & Louvre -->
       <div data-reveal="fade-up" class="text-center max-w-xl mx-auto">
         <h2 class="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
-          {{ isEn ? 'Supporting Products' : 'Produk Pendukung' }}
+          {{ isEn ? 'Accessories & Support' : 'Aksesori & Penunjang' }}
         </h2>
-        <p class="text-xs sm:text-sm text-slate-500 mt-1">
-          {{ isEn
-            ? 'Official supporting accessories and mounting hardware for KENCANA Para-Para installation'
-            : 'Aksesori pendukung resmi dan komponen pemasangan presisi untuk sistem Para-Para KENCANA'
-          }}
-        </p>
       </div>
 
       <!-- Cards Grid: 2 Columns on Mobile, 4 Columns on Desktop matching Image 2 -->

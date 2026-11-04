@@ -222,7 +222,7 @@ const productConfigs = [
   {
     name: 'lengkung-flora',
     master: 'public/assets/img/detil-produk-lengkung-flora.webp',
-    c1: { left: 150, top: 130, width: 750, height: 440 },
+    c1: { left: 150, top: 130, width: 750, height: 510 },
     c2: { left: 1100, top: 50, width: 770, height: 350, feather: 25 },
     c3: { left: 1060, top: 400, width: 800, height: 370 }
   },

@@ -503,15 +503,15 @@ onMounted(() => {
           </div>
         </div>
 
-        <!-- 4. Interactive Color Swatches Row (9 Official Colors from Image 2) -->
+        <!-- 4. Interactive Color Swatches Row -->
         <div class="pt-1">
-          <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3">
+          <div class="flex items-center gap-2.5 sm:gap-3 flex-wrap">
             <span class="text-xs font-bold text-slate-700 shrink-0">
-              {{ isEn ? 'Color Options (9 Colors):' : 'Pilihan Warna (9 Warna):' }}
+              {{ isEn ? 'Color' : 'Warna' }}
             </span>
 
-            <!-- Rounded Pill Capsule holding the 9 circular swatches -->
-            <div class="inline-flex items-center justify-start sm:justify-center gap-2 bg-slate-100/90 border border-slate-200/80 rounded-2xl sm:rounded-full px-3 py-2 shadow-inner flex-wrap">
+            <!-- Rounded Pill Capsule holding the circular swatches -->
+            <div class="inline-flex items-center justify-center gap-2 bg-slate-100/90 border border-slate-200/80 rounded-full px-3 py-2 shadow-inner">
               <div
                 v-for="swatch in swatches"
                 :key="swatch.id"
@@ -531,27 +531,35 @@ onMounted(() => {
                   :aria-label="isEn ? `Select color ${swatch.name}` : `Pilih warna ${swatch.name}`"
                 >
                   <img
+                    v-if="swatch.bgPattern"
                     :src="swatch.bgPattern"
                     :alt="swatch.name"
                     class="w-full h-full object-cover block"
+                    @error="($event.target as HTMLElement).style.display = 'none'"
                   />
                 </button>
 
                 <!-- Floating Hover / Active Preview Tooltip Popup -->
                 <div
                   v-show="hoveredSwatch?.id === swatch.id"
-                  class="absolute bottom-full left-1/2 -translate-x-1/2 mb-2.5 w-36 p-2 bg-white rounded-xl shadow-xl border border-slate-200/90 z-30 transition-all duration-150 pointer-events-none text-center"
+                  class="absolute bottom-full left-1/2 -translate-x-1/2 mb-2.5 w-32 p-1.5 bg-white rounded-xl shadow-xl border border-slate-200/90 z-30 transition-all duration-150 pointer-events-none"
                 >
-                  <div class="w-full h-10 rounded-lg overflow-hidden bg-slate-50/80 flex items-center justify-center mb-1">
+                  <div class="w-full rounded-lg overflow-hidden bg-slate-50/80 flex items-center justify-center p-0.5 min-h-[50px]">
                     <img
-                      :src="swatch.bgPattern"
+                      v-if="swatch.maskImage"
+                      :src="swatch.maskImage"
                       :alt="swatch.name"
-                      class="w-full h-full object-cover"
+                      class="w-full h-auto object-contain drop-shadow-2xs"
+                      @error="($event.target as HTMLElement).style.display = 'none'"
                     />
+                    <div
+                      v-else
+                      class="w-full h-12 rounded flex items-center justify-center text-xs font-bold text-white shadow-xs"
+                      :style="{ backgroundColor: '#64748B' }"
+                    >
+                      {{ swatch.name }}
+                    </div>
                   </div>
-                  <span class="text-[11px] font-bold text-slate-800 leading-tight block">
-                    {{ swatch.name }}
-                  </span>
                   <!-- Tooltip Arrow -->
                   <div class="absolute -bottom-1 left-1/2 -translate-x-1/2 w-2 h-2 bg-white rotate-45 border-b border-r border-slate-200"></div>
                 </div>
@@ -559,27 +567,11 @@ onMounted(() => {
             </div>
           </div>
 
-          <!-- Color Active Label & Footnote -->
-          <div class="mt-2 flex items-center justify-between flex-wrap gap-1">
-            <span class="text-xs font-semibold text-slate-700">
-              {{ activeColor.name }}
-              <span v-if="activeColor.description" class="text-slate-400 font-normal"> - {{ activeColor.description }}</span>
-            </span>
+          <!-- Color Footnote -->
+          <div class="mt-2">
             <span class="text-[11px] text-slate-400 italic font-medium block">
               {{ isEn ? '*Colors upon request' : '*Warna sesuai pemesanan' }}
             </span>
-          </div>
-
-          <!-- Quick Technical Drawing Button -->
-          <div class="mt-4 pt-3 border-t border-slate-100 flex items-center gap-3">
-            <button
-              type="button"
-              @click="emit('open-technical-drawing')"
-              class="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold text-red-600 bg-red-50 hover:bg-red-100 rounded-lg border border-red-200 transition-colors cursor-pointer"
-            >
-              <FileText :size="14" />
-              {{ isEn ? 'View Technical Drawing (Partisi & Hanger)' : 'Lihat Gambar Teknis (Partisi & Hanger)' }}
-            </button>
           </div>
         </div>
       </div>

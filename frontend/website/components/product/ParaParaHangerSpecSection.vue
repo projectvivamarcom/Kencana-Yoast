@@ -402,79 +402,75 @@ const resetCamera = () => {
           </div>
 
           <!-- Color Swatches Row with Interactive Selection -->
-          <div class="pt-2">
-            <div class="flex items-center gap-2 mb-2">
-              <span class="text-xs font-semibold text-slate-500">
-                {{ isEn ? 'Color:' : 'Pilihan Warna:' }}
+          <div class="pt-1">
+            <div class="flex items-center gap-2.5 sm:gap-3 flex-wrap">
+              <span class="text-xs font-bold text-slate-700 shrink-0">
+                {{ isEn ? 'Color' : 'Warna' }}
               </span>
-              <span class="text-xs font-bold text-slate-800">
-                {{ activeSwatch?.name || (isEn ? 'Select Color' : 'Pilih Warna') }}
-              </span>
-            </div>
 
-            <!-- Swatch Buttons with Active Ring & Tooltips -->
-            <div class="inline-flex items-center justify-start gap-2 bg-slate-100/90 border border-slate-200/80 rounded-2xl sm:rounded-full px-3 py-2 shadow-inner flex-wrap">
-              <div
-                v-for="swatch in swatches"
-                :key="swatch.id"
-                class="relative group flex items-center justify-center"
-                @mouseenter="hoveredSwatch = swatch"
-                @mouseleave="hoveredSwatch = null"
-                @click="applyColorToModel(swatch)"
-              >
-                <button
-                  type="button"
-                  class="w-5 h-5 sm:w-6 sm:h-6 rounded-full overflow-hidden transition-all duration-200 cursor-pointer relative shrink-0 focus:outline-none flex items-center justify-center leading-none"
-                  :class="[
-                    activeSwatch?.id === swatch.id
-                      ? 'ring-2 ring-red-600 ring-offset-1 scale-110 shadow-sm border border-transparent'
-                      : 'hover:scale-110 hover:shadow-xs border border-black/10'
-                  ]"
-                  :aria-label="isEn ? `Select color ${swatch.name}` : `Pilih warna ${swatch.name}`"
-                >
-                  <img
-                    :src="swatch.bgPattern"
-                    :alt="swatch.name"
-                    class="w-full h-full object-cover block"
-                  />
-                </button>
-
-                <!-- Floating Hover / Active Preview Tooltip Popup -->
+              <!-- Rounded Pill Capsule holding the circular swatches -->
+              <div class="inline-flex items-center justify-center gap-2 bg-slate-100/90 border border-slate-200/80 rounded-full px-3 py-2 shadow-inner">
                 <div
-                  v-show="hoveredSwatch?.id === swatch.id"
-                  class="absolute bottom-full left-1/2 -translate-x-1/2 mb-2.5 w-32 p-1.5 bg-white rounded-xl shadow-xl border border-slate-200/90 z-30 transition-all duration-150 pointer-events-none text-center"
+                  v-for="swatch in swatches"
+                  :key="swatch.id"
+                  class="relative group flex items-center justify-center"
+                  @mouseenter="hoveredSwatch = swatch"
+                  @mouseleave="hoveredSwatch = null"
+                  @click="applyColorToModel(swatch)"
                 >
-                  <div class="w-full h-8 rounded-lg overflow-hidden bg-slate-50/80 flex items-center justify-center p-0.5 mb-1">
+                  <button
+                    type="button"
+                    class="w-5 h-5 sm:w-6 sm:h-6 rounded-full overflow-hidden transition-all duration-200 cursor-pointer relative shrink-0 focus:outline-none flex items-center justify-center leading-none"
+                    :class="[
+                      activeSwatch?.id === swatch.id
+                        ? 'ring-2 ring-red-600 ring-offset-1 scale-110 shadow-sm border border-transparent'
+                        : 'hover:scale-110 hover:shadow-xs border border-black/10'
+                    ]"
+                    :aria-label="isEn ? `Select color ${swatch.name}` : `Pilih warna ${swatch.name}`"
+                  >
                     <img
+                      v-if="swatch.bgPattern"
                       :src="swatch.bgPattern"
                       :alt="swatch.name"
-                      class="w-full h-full object-cover"
+                      class="w-full h-full object-cover block"
+                      @error="($event.target as HTMLElement).style.display = 'none'"
                     />
+                  </button>
+
+                  <!-- Floating Hover / Active Preview Tooltip Popup -->
+                  <div
+                    v-show="hoveredSwatch?.id === swatch.id"
+                    class="absolute bottom-full left-1/2 -translate-x-1/2 mb-2.5 w-32 p-1.5 bg-white rounded-xl shadow-xl border border-slate-200/90 z-30 transition-all duration-150 pointer-events-none"
+                  >
+                    <div class="w-full rounded-lg overflow-hidden bg-slate-50/80 flex items-center justify-center p-0.5 min-h-[50px]">
+                      <img
+                        v-if="swatch.maskImage"
+                        :src="swatch.maskImage"
+                        :alt="swatch.name"
+                        class="w-full h-auto object-contain drop-shadow-2xs"
+                        @error="($event.target as HTMLElement).style.display = 'none'"
+                      />
+                      <div
+                        v-else
+                        class="w-full h-12 rounded flex items-center justify-center text-xs font-bold text-white shadow-xs"
+                        :style="{ backgroundColor: '#64748B' }"
+                      >
+                        {{ swatch.name }}
+                      </div>
+                    </div>
+                    <!-- Tooltip Arrow -->
+                    <div class="absolute -bottom-1 left-1/2 -translate-x-1/2 w-2 h-2 bg-white rotate-45 border-b border-r border-slate-200"></div>
                   </div>
-                  <span class="text-[10px] font-bold text-slate-800 leading-tight block">
-                    {{ swatch.name }}
-                  </span>
-                  <!-- Tooltip Arrow -->
-                  <div class="absolute -bottom-1 left-1/2 -translate-x-1/2 w-2 h-2 bg-white rotate-45 border-b border-r border-slate-200"></div>
                 </div>
               </div>
             </div>
 
-            <span class="text-[11px] text-slate-400 italic font-medium block mt-2">
-              {{ isEn ? '*Colors upon request' : '*Warna sesuai pemesanan' }}
-            </span>
-          </div>
-
-          <!-- Quick Drawing Button -->
-          <div class="pt-2">
-            <button
-              type="button"
-              @click="emit('open-technical-drawing')"
-              class="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold text-red-600 bg-red-50 hover:bg-red-100 rounded-lg border border-red-200 transition-colors cursor-pointer"
-            >
-              <FileText :size="14" />
-              {{ isEn ? 'View Technical Drawing (Hanger)' : 'Lihat Gambar Teknis (Hanger)' }}
-            </button>
+            <!-- Color Footnote -->
+            <div class="mt-2">
+              <span class="text-[11px] text-slate-400 italic font-medium block">
+                {{ isEn ? '*Colors upon request' : '*Warna sesuai pemesanan' }}
+              </span>
+            </div>
           </div>
         </div>
       </div>

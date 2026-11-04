@@ -61,9 +61,9 @@ export const useParaParaProduct = () => {
 
   const navSections = computed<ParaParaNavSection[]>(() => [
     { id: 'Spesifikasi', label: isEn.value ? 'Specifications' : 'Spesifikasi' },
-    { id: 'Fitur&Keunggulan', label: isEn.value ? 'Key Advantages' : 'Keunggulan' },
+    { id: 'Fitur&Keunggulan', label: isEn.value ? 'Features & Advantages' : 'Fitur & Keunggulan' },
     { id: 'Tipe', label: isEn.value ? 'Hanger Specs' : 'Spesifikasi Hanger' },
-    { id: 'Aksesoris&Penunjang', label: isEn.value ? 'Supporting Products' : 'Produk Pendukung' },
+    { id: 'Aksesoris&Penunjang', label: isEn.value ? 'Accessories & Support' : 'Aksesori & Penunjang' },
     { id: 'Instalasi', label: isEn.value ? 'Installation' : 'Instalasi' }
   ])
 
@@ -124,7 +124,7 @@ export const useParaParaProduct = () => {
       id: 'swatch-cherry-wood-bubble',
       name: 'Cherry Wood Bubble',
       bgPattern: '/images/products/para-para/colors/pattern-cherry-wood-bubble.png',
-      maskImage: '/assets/img/color/cherry.png',
+      maskImage: '/assets/img/color/cherrywood.png',
       renderImage: '/images/products/para-para/para-para-acacia.png',
       description: isEn.value ? 'Elegant dark espresso bubble wood grain' : 'Finishing serat kayu espresso bubble berkarakter elegan'
     },
@@ -132,7 +132,7 @@ export const useParaParaProduct = () => {
       id: 'swatch-tobac-brown',
       name: 'Tobac Brown',
       bgPattern: '/images/products/para-para/colors/pattern-tobac-brown.png',
-      maskImage: '/assets/img/color/cherry.png',
+      maskImage: '/assets/img/color/tobac-brown.png',
       renderImage: '/images/products/para-para/para-para-acacia.png',
       description: isEn.value ? 'Deep luxurious tobacco brown tone' : 'Finishing warna cokelat tembakau bernuansa mewah'
     },
@@ -140,7 +140,7 @@ export const useParaParaProduct = () => {
       id: 'swatch-angsana-stone',
       name: 'Angsana Stone',
       bgPattern: '/images/products/para-para/colors/pattern-angsana-stone.png',
-      maskImage: '/assets/img/color/abuabu.png',
+      maskImage: '/assets/img/color/angsana-stone.png',
       renderImage: '/images/products/para-para/para-para-abuabu.png',
       description: isEn.value ? 'Natural earth-toned stone grey accent' : 'Finishing aksen batu angsana bernuansa bumi yang tenang'
     },
@@ -148,7 +148,7 @@ export const useParaParaProduct = () => {
       id: 'swatch-armour-grey',
       name: 'Armour Grey',
       bgPattern: '/images/products/para-para/colors/pattern-armour-grey.png',
-      maskImage: '/assets/img/color/abuabu.png',
+      maskImage: '/assets/img/color/armour-grey.png',
       renderImage: '/images/products/para-para/para-para-abuabu.png',
       description: isEn.value ? 'Sturdy modern contemporary grey finish' : 'Finishing abu-abu modern kontemporer yang kokoh'
     },
@@ -156,7 +156,7 @@ export const useParaParaProduct = () => {
       id: 'swatch-coklat-konoweha',
       name: 'Coklat Konoweha',
       bgPattern: '/images/products/para-para/colors/pattern-coklat-konoweha.png',
-      maskImage: '/assets/img/color/cherrywood.png',
+      maskImage: '/assets/img/color/coklat-konoweha.png',
       renderImage: '/images/products/para-para/para-para-cherrywood.png',
       description: isEn.value ? 'Soft warm aesthetic camel konoweha brown' : 'Finishing cokelat lembut konoweha nan estetik'
     },
@@ -164,7 +164,7 @@ export const useParaParaProduct = () => {
       id: 'swatch-putih-patanu',
       name: 'Putih Patanu',
       bgPattern: '/images/products/para-para/colors/pattern-putih-patanu.png',
-      maskImage: '/assets/img/color/white.png',
+      maskImage: '/assets/img/color/putih-patanu.png',
       renderImage: '/images/products/para-para/para-para-putih.png',
       description: isEn.value ? 'Architectural clean white patanu finish' : 'Finishing putih bersih patanu berkelas arsitektural'
     },
@@ -172,7 +172,7 @@ export const useParaParaProduct = () => {
       id: 'swatch-hitam-riam',
       name: 'Hitam Riam',
       bgPattern: '/images/products/para-para/colors/pattern-hitam-riam.png',
-      maskImage: '/assets/img/color/hitam.png',
+      maskImage: '/assets/img/color/hitam-riam.png',
       renderImage: '/images/products/para-para/para-para-hitam.png',
       description: isEn.value ? 'Solid modern charcoal riam black finish' : 'Finishing hitam pekat riam modern dan tegas'
     }
@@ -233,48 +233,44 @@ export const useParaParaProduct = () => {
     { label: isEn.value ? 'Rapid Installation' : 'Pemasangan Cepat', icon: 'Wrench', detail: isEn.value ? 'Interlocking Hanger System' : 'Sistem Hanger Interlocking' }
   ])
 
-  // 4 Supporting Products matching Brochure Image 2:
-  // 1. Hanger (31 x 35 mm, 0.75 mm, Zinium G550)
-  // 2. Bracket L
-  // 3. T-ROD M4
-  // 4. Penutup Para-Para
+  // Authentic Accessories matching the official catalog
   const accessories = computed<ParaParaAccessoryItem[]>(() => [
     {
-      name: 'Hanger',
-      subtitle: isEn.value ? 'Ceiling Interlocking Hanger Frame' : 'Rangka Penggantung Interlocking',
-      image: '/images/products/para-para/acc-hanger.png',
+      name: 'Self Drilling Screw (SDS)',
+      subtitle: isEn.value ? 'SDS TEK Fastener Screws' : 'Sekrup Pengencang SDS TEK',
+      image: '/images/products/para-para/acc-screw-clean.png',
       description: isEn.value
-        ? 'Modular interlocking ceiling hanger profile designed for rapid clip-on locking of Para-Para blades.'
-        : 'Rangka penggantung profil para-para dengan sistem kait interlocking presisi tanpa baut untuk kemudahan instalasi.',
+        ? 'Self Drilling Screw (SDS) with special drill bit point for fast, rigid, and precise profile locking.'
+        : 'Self Drilling Screw (SDS) atau sekrup TEK dengan ujung mata bor khusus untuk penguncian profil yang cepat, kuat, dan presisi.',
       specs: [
-        { label: isEn.value ? 'Type' : 'Tipe', value: '(31 x 35) mm' },
-        { label: isEn.value ? 'Thickness' : 'Ketebalan', value: '0.75 mm' },
-        { label: isEn.value ? 'Base Material' : 'Bahan Dasar', value: 'Zinium G550' }
+        { label: isEn.value ? 'Size' : 'Ukuran', value: '8×13 | 12×20 | 12×45 | 12×50' },
+        { label: 'Material', value: isEn.value ? 'Anti-Corrosion Galvanized Carbon Steel' : 'Baja Karbon Galvanis Anti Korosi' },
+        { label: isEn.value ? 'Feature' : 'Fitur', value: isEn.value ? 'Precision Self-Drilling Bit' : 'Mata Bor Self-Drilling Presisi' }
       ]
     },
     {
-      name: 'Bracket L',
-      subtitle: isEn.value ? 'Precision L-Bracket Support' : 'Siku Pengikat Dudukan Presisi',
-      image: '/images/products/para-para/acc-bracket-l.png',
+      name: isEn.value ? 'M4 Nut' : 'Mur M4',
+      subtitle: isEn.value ? 'Hanger Frame Lock' : 'Pengunci Rangka Hanger',
+      image: '/images/products/para-para/acc-mur-clean.png',
       description: isEn.value
-        ? 'Precision drilled galvanized L-bracket to anchor hanger profiles firmly to walls or supporting structures.'
-        : 'Braket siku berlubang presisi untuk mengunci dudukan hanger pada dinding atau struktur pendukung secara kokoh.',
+        ? 'Precision threaded 4 mm nut to lock hanger rods (T-ROD) onto ceiling suspension structures.'
+        : 'Mur drat presisi ukuran ulir 4 mm untuk mengunci batang penggantung (T-ROD) pada struktur rangka penggantung plafon.',
       specs: [
-        { label: 'Material', value: isEn.value ? 'Galvanized Anti-Corrosion Steel' : 'Baja Galvanis Anti Korosi' },
-        { label: isEn.value ? 'Function' : 'Fungsi', value: isEn.value ? 'Hanger Frame Anchor Mount' : 'Pengikat Dudukan Rangka Hanger' },
-        { label: isEn.value ? 'Feature' : 'Fitur', value: isEn.value ? 'Precision Mounting Holes' : 'Lubang Baut Presisi' }
+        { label: isEn.value ? 'Thread Size' : 'Ukuran Ulir', value: 'M4 (4 mm)' },
+        { label: isEn.value ? 'Width Across Flats' : 'Lebar Sisi', value: '7 mm' },
+        { label: isEn.value ? 'Height' : 'Tinggi Mur', value: '3.2 mm (Pitch 0.7 mm)' }
       ]
     },
     {
       name: 'T-ROD M4',
-      subtitle: isEn.value ? 'Precision Suspension Rod & Nut' : 'Batang Penggantung Presisi & Mur M4',
-      image: '/images/products/para-para/acc-trod-m4.png',
+      subtitle: isEn.value ? 'Precision Suspension Rod' : 'Batang Penggantung Presisi',
+      image: '/images/products/para-para/acc-trod-clean.png',
       description: isEn.value
-        ? 'Galvanized threaded steel rod complete with M4 locking nuts to suspend hanger profiles evenly.'
-        : 'Batang ulir drat baja presisi lengkap dengan mur pengunci M4 untuk menggantung profil hanger pada dak atau rangka atap.',
+        ? 'Threaded steel rod used to suspend hanger profiles from concrete slabs or roof frames firmly and evenly.'
+        : 'Batang ulir drat baja yang digunakan untuk menggantung profil hanger pada dak atau rangka atap secara kokoh dan teratur.',
       specs: [
-        { label: 'Diameter', value: 'M4 (4 mm)' },
-        { label: isEn.value ? 'Components' : 'Kelengkapan', value: isEn.value ? 'Threaded Rod + M4 Precision Nut' : 'Batang Ulir Drat + Mur M4' },
+        { label: isEn.value ? 'Diameter' : 'Diameter', value: 'M4 (4 mm)' },
+        { label: isEn.value ? 'Length' : 'Panjang', value: isEn.value ? 'Custom to Order' : 'Sesuai Kebutuhan (Custom)' },
         { label: 'Material', value: isEn.value ? 'Galvanized Threaded Steel' : 'Baja Ulir Lapis Galvanis' }
       ]
     },

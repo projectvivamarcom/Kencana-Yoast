@@ -230,7 +230,7 @@ export const useEcospanProduct = () => {
     introDescription:
       'Menghadirkan fleksibilitas desain atap baja ringan untuk bangunan berbentang luas dan kemiringan landai. Dilengkapi alur pengaman yang membantu meningkatkan perlindungan terhadap kebocoran serta dapat dibentuk melengkung sesuai kebutuhan desain.',
     sideImage: '/assets/img/ecospann.png',
-    technicalBannerBg: '/assets/roofing-walling/atap/hero/hero-ecospan.png',
+    technicalBannerBg: '/assets/roofing-walling/atap/banner-ecospan.png',
     technicalBannerText:
       'Dilengkapi sistem pengunci overlapping yang rapat, memberikan perlindungan optimal untuk bangunan bentang luas.',
     technicalDrawingImage: '/assets/roofing-walling/atap/spek-2D-ecospan.png',

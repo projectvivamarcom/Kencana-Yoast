@@ -89,14 +89,7 @@ const getRoute = (item: any) => {
             </div>
           </div>
 
-          <div class="mt-3 sm:mt-6 pt-2.5 sm:pt-4 border-t border-slate-200 flex items-center justify-between gap-2">
-            <NuxtLink
-              :to="getRoute(item)"
-              class="text-[10px] sm:text-xs font-bold text-slate-700 hover:text-[#E31E24] transition-colors inline-flex items-center gap-1 group/btn"
-            >
-              <span>{{ locale === 'en' ? 'Product Details' : 'Detail Produk' }}</span>
-              <ArrowRight class="w-3 h-3 transition-transform group-hover/btn:translate-x-0.5" />
-            </NuxtLink>
+          <div class="mt-3 sm:mt-6 pt-2.5 sm:pt-4 border-t border-slate-200 flex items-center justify-end">
             <a
               href="https://wa.me/6281131158000"
               target="_blank"
