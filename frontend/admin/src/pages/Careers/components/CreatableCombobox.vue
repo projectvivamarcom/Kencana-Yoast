@@ -170,14 +170,14 @@ onUnmounted(() => {
 <template>
   <div ref="containerRef" class="relative w-full text-xs">
     <!-- Optional Label -->
-    <label v-if="label" class="block font-semibold text-gray-700 mb-1">
+    <label v-if="label" class="block font-semibold text-gray-700 dark:text-slate-300 mb-1">
       {{ label }}
       <span v-if="required" class="text-red-600">*</span>
     </label>
 
     <!-- Combobox Input Box -->
     <div
-      class="relative flex items-center w-full border border-gray-300 rounded-lg bg-white transition-all duration-150 focus-within:ring-2 focus-within:ring-red-500 focus-within:border-red-500"
+      class="relative flex items-center w-full border border-gray-300 dark:border-slate-700 rounded-lg bg-white dark:bg-slate-900 transition-all duration-150 focus-within:ring-2 focus-within:ring-red-500 focus-within:border-red-500"
       :class="{ 'ring-2 ring-red-500 border-red-500': isOpen }"
     >
       <input
@@ -189,17 +189,17 @@ onUnmounted(() => {
         @input="onInput"
         @focus="openDropdown"
         @keydown="onKeyDown"
-        class="w-full pl-3 pr-16 py-2 text-xs text-gray-800 placeholder-gray-400 bg-transparent rounded-lg outline-none"
+        class="w-full pl-3 pr-16 py-2 text-xs text-gray-800 dark:text-slate-100 placeholder-gray-400 dark:placeholder-slate-500 bg-transparent rounded-lg outline-none"
       />
 
       <!-- Right Action Buttons -->
-      <div class="absolute right-2 flex items-center space-x-1 text-gray-400">
+      <div class="absolute right-2 flex items-center space-x-1 text-gray-400 dark:text-slate-500">
         <!-- Clear Button -->
         <button
           v-if="searchQuery || modelValue"
           type="button"
           @click="clearSelection"
-          class="p-1 hover:text-gray-600 hover:bg-gray-100 rounded-full transition-colors cursor-pointer"
+          class="p-1 hover:text-gray-600 dark:hover:text-slate-200 hover:bg-gray-100 dark:hover:bg-slate-800 rounded-full transition-colors cursor-pointer"
           title="Hapus pilihan"
         >
           <X class="w-3.5 h-3.5" />
@@ -209,7 +209,7 @@ onUnmounted(() => {
         <button
           type="button"
           @click="toggleDropdown"
-          class="p-1 hover:text-gray-600 hover:bg-gray-100 rounded-md transition-colors cursor-pointer"
+          class="p-1 hover:text-gray-600 dark:hover:text-slate-200 hover:bg-gray-100 dark:hover:bg-slate-800 rounded-md transition-colors cursor-pointer"
         >
           <ChevronDown
             class="w-4 h-4 transition-transform duration-200"
@@ -222,23 +222,23 @@ onUnmounted(() => {
     <!-- Dropdown Menu -->
     <div
       v-if="isOpen"
-      class="absolute left-0 right-0 z-50 mt-1 max-h-60 overflow-y-auto bg-white rounded-xl shadow-xl border border-gray-200 py-1.5 animate-in fade-in zoom-in-95 duration-150"
+      class="absolute left-0 right-0 z-50 mt-1 max-h-60 overflow-y-auto bg-white dark:bg-slate-900 rounded-xl shadow-xl dark:shadow-2xl border border-gray-200 dark:border-slate-800 py-1.5 animate-in fade-in zoom-in-95 duration-150"
     >
       <!-- "Add New Option" Action Row -->
       <div
         v-if="isNewOption"
         @click="addNewOption"
-        class="px-3 py-2 cursor-pointer flex items-center space-x-2 text-xs border-b border-gray-100 bg-red-50/50 hover:bg-red-100/70 transition-colors"
-        :class="{ 'bg-red-100 text-red-800 font-bold': highlightedIndex === 0 }"
+        class="px-3 py-2 cursor-pointer flex items-center space-x-2 text-xs border-b border-gray-100 dark:border-slate-800 bg-red-50/50 dark:bg-red-950/40 hover:bg-red-100/70 dark:hover:bg-red-900/50 transition-colors"
+        :class="{ 'bg-red-100 dark:bg-red-900/60 text-red-800 dark:text-red-200 font-bold': highlightedIndex === 0 }"
       >
         <div class="w-5 h-5 rounded bg-red-600 text-white flex items-center justify-center shrink-0">
           <Plus class="w-3.5 h-3.5" />
         </div>
         <div class="flex-1 truncate">
-          <span class="text-gray-600">Tambah baru: </span>
-          <span class="font-bold text-red-700">"{{ searchQuery.trim() }}"</span>
+          <span class="text-gray-600 dark:text-slate-300">Tambah baru: </span>
+          <span class="font-bold text-red-700 dark:text-red-400">"{{ searchQuery.trim() }}"</span>
         </div>
-        <span class="text-[10px] text-gray-400 font-medium">Tekan Enter ↵</span>
+        <span class="text-[10px] text-gray-400 dark:text-slate-500 font-medium">Tekan Enter ↵</span>
       </div>
 
       <!-- Existing Options List -->
@@ -247,10 +247,10 @@ onUnmounted(() => {
           v-for="(option, idx) in filteredOptions"
           :key="option"
           @click="selectOption(option)"
-          class="px-3 py-2 cursor-pointer flex items-center justify-between text-xs hover:bg-gray-50 transition-colors"
+          class="px-3 py-2 cursor-pointer flex items-center justify-between text-xs hover:bg-gray-50 dark:hover:bg-slate-800 text-gray-800 dark:text-slate-200 transition-colors"
           :class="{
-            'bg-gray-100 text-gray-900 font-semibold': (isNewOption ? highlightedIndex === idx + 1 : highlightedIndex === idx),
-            'text-red-600 font-bold bg-red-50/30': option === modelValue
+            'bg-gray-100 dark:bg-slate-800 text-gray-900 dark:text-white font-semibold': (isNewOption ? highlightedIndex === idx + 1 : highlightedIndex === idx),
+            'text-red-600 dark:text-red-400 font-bold bg-red-50/30 dark:bg-red-950/40': option === modelValue
           }"
         >
           <span class="truncate">{{ option }}</span>
@@ -261,7 +261,7 @@ onUnmounted(() => {
       <!-- No Matching Results Notice -->
       <div
         v-else-if="!isNewOption"
-        class="px-4 py-4 text-center text-gray-400 text-xs italic"
+        class="px-4 py-4 text-center text-gray-400 dark:text-slate-500 text-xs italic"
       >
         Tidak ada opsi yang cocok
       </div>

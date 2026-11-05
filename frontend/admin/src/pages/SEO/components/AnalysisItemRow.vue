@@ -14,7 +14,7 @@ const showDetails = ref(false)
 </script>
 
 <template>
-  <div class="py-2.5 px-3 border-b border-gray-100 last:border-b-0 hover:bg-gray-50/80 transition-colors text-xs">
+  <div class="py-2.5 px-3 border-b border-gray-100 dark:border-slate-800/80 last:border-b-0 hover:bg-gray-50/80 dark:hover:bg-slate-800/50 transition-colors text-xs">
     <div class="flex items-start justify-between gap-2">
       <!-- Left: Status Indicator & Info -->
       <div class="flex items-start space-x-2.5 flex-1">
@@ -28,19 +28,19 @@ const showDetails = ref(false)
         <!-- Name & Message -->
         <div class="space-y-0.5">
           <div class="flex items-center space-x-2">
-            <span class="font-semibold text-gray-800">{{ name }}</span>
+            <span class="font-semibold text-gray-800 dark:text-slate-200">{{ name }}</span>
             <span 
               class="px-1.5 py-0.2 rounded text-[10px] font-medium uppercase tracking-wider"
               :class="{
-                'bg-emerald-100 text-emerald-800': status === 'good',
-                'bg-amber-100 text-amber-800': status === 'improvement',
-                'bg-rose-100 text-rose-800': status === 'problem'
+                'bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300': status === 'good',
+                'bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300': status === 'improvement',
+                'bg-rose-100 dark:bg-rose-950/60 text-rose-800 dark:text-rose-300': status === 'problem'
               }"
             >
               {{ status === 'improvement' ? 'Needs Improvement' : status }}
             </span>
           </div>
-          <p class="text-gray-600 leading-relaxed">{{ message }}</p>
+          <p class="text-gray-600 dark:text-slate-400 leading-relaxed">{{ message }}</p>
         </div>
       </div>
 
@@ -48,7 +48,7 @@ const showDetails = ref(false)
       <button 
         v-if="details && Object.keys(details).length > 0"
         @click="showDetails = !showDetails"
-        class="text-gray-400 hover:text-gray-700 p-1 rounded cursor-pointer"
+        class="text-gray-400 hover:text-gray-700 dark:text-slate-400 dark:hover:text-slate-200 p-1 rounded cursor-pointer"
         title="Show details"
       >
         <ChevronUp v-if="showDetails" class="w-3.5 h-3.5" />
@@ -59,10 +59,10 @@ const showDetails = ref(false)
     <!-- Collapsible Details Box -->
     <div 
       v-if="showDetails && details" 
-      class="mt-2 ml-6 p-2 bg-gray-100/90 rounded text-[11px] font-mono text-gray-700 space-y-1"
+      class="mt-2 ml-6 p-2 bg-gray-100/90 dark:bg-slate-800/90 rounded text-[11px] font-mono text-gray-700 dark:text-slate-300 space-y-1"
     >
       <div v-for="(val, key) in details" :key="key" class="flex justify-between">
-        <span class="text-gray-500 capitalize">{{ String(key).replace(/_/g, ' ') }}:</span>
+        <span class="text-gray-500 dark:text-slate-400 capitalize">{{ String(key).replace(/_/g, ' ') }}:</span>
         <span class="font-semibold">{{ val }}</span>
       </div>
     </div>

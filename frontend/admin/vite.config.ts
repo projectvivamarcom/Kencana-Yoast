@@ -15,7 +15,20 @@ export default defineConfig({
           isCustomElement: (tag) => tag.startsWith('model-')
         }
       }
-    })
+    }),
+    {
+      name: 'dev-assets-rewrite',
+      configureServer(server) {
+        server.middlewares.use((req, res, next) => {
+          if (req.url && (req.url.startsWith('/assets/') || req.url.startsWith('/images/') || req.url.startsWith('/fonts/'))) {
+            res.writeHead(302, { Location: '/admin' + req.url });
+            res.end();
+            return;
+          }
+          next()
+        })
+      }
+    }
   ],
   resolve: {
     alias: {

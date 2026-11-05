@@ -55,17 +55,17 @@ const isAllSelected = computed(() => {
 </script>
 
 <template>
-  <div class="bg-white border border-wp-border rounded shadow-xs p-3 flex flex-wrap items-center justify-between gap-3 text-xs">
+  <div class="bg-white dark:bg-slate-900 border border-wp-border dark:border-slate-800 rounded shadow-xs p-3 flex flex-wrap items-center justify-between gap-3 text-xs">
     <!-- LEFT: View Switch & Filters -->
     <div class="flex flex-wrap items-center gap-2">
       <!-- Grid / List View Toggle -->
-      <div class="flex items-center border border-gray-300 rounded overflow-hidden">
+      <div class="flex items-center border border-gray-300 dark:border-slate-700 rounded overflow-hidden">
         <button
           type="button"
           @click="emit('update:viewMode', 'grid')"
           :class="[
             'p-1.5 transition-colors',
-            viewMode === 'grid' ? 'bg-[#2271b1] text-white' : 'bg-white text-gray-600 hover:bg-gray-100'
+            viewMode === 'grid' ? 'bg-[#2271b1] text-white' : 'bg-white dark:bg-slate-800 text-gray-600 dark:text-slate-300 hover:bg-gray-100 dark:hover:bg-slate-700'
           ]"
           title="Grid view"
         >

@@ -43,16 +43,16 @@ async function handleConfirmClose() {
 
 <template>
   <div v-if="isOpen && job" class="fixed inset-0 z-50 overflow-y-auto bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl shadow-2xl border border-gray-200 max-w-lg w-full overflow-hidden animate-in fade-in zoom-in-95 duration-200">
+    <div class="bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-gray-200 dark:border-slate-800 max-w-lg w-full overflow-hidden animate-in fade-in zoom-in-95 duration-200">
       
       <!-- Header -->
-      <div class="p-5 border-b border-gray-100 flex items-start justify-between bg-amber-50/50">
+      <div class="p-5 border-b border-gray-100 dark:border-slate-800 flex items-start justify-between bg-amber-50/50 dark:bg-amber-950/40">
         <div class="flex items-center space-x-3">
           <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
             <AlertTriangle class="w-5 h-5" />
           </div>
           <div>
-            <h3 class="font-bold text-gray-900 text-sm sm:text-base">
+            <h3 class="font-bold text-gray-900 dark:text-white text-sm sm:text-base">
               Tutup Lowongan & Selesaikan Pelamar
             </h3>
             <p class="text-xs text-gray-500">
@@ -62,24 +62,24 @@ async function handleConfirmClose() {
         </div>
         <button 
           @click="emit('close')"
-          class="text-gray-400 hover:text-gray-600 p-1 rounded-lg transition-colors cursor-pointer"
+          class="text-gray-400 hover:text-gray-600 dark:text-slate-400 dark:hover:text-slate-200 p-1 rounded-lg transition-colors cursor-pointer"
         >
           <X class="w-5 h-5" />
         </button>
       </div>
 
       <!-- Body -->
-      <div class="p-6 space-y-5 text-xs text-gray-600">
+      <div class="p-6 space-y-5 text-xs text-gray-600 dark:text-slate-300">
         <div v-if="errorMessage" class="p-3 bg-red-50 border border-red-200 rounded-xl text-red-700 font-medium">
           {{ errorMessage }}
         </div>
 
         <p class="leading-relaxed">
-          Apakah Anda ingin menutup lowongan <strong class="text-gray-900 font-semibold">{{ job.title }}</strong>? Lowongan ini tidak akan lagi menerima pendaftaran baru dari kandidat.
+          Apakah Anda ingin menutup lowongan <strong class="text-gray-900 dark:text-white font-semibold">{{ job.title }}</strong>? Lowongan ini tidak akan lagi menerima pendaftaran baru dari kandidat.
         </p>
 
         <!-- Smart Auto-Reject Card -->
-        <div class="p-4 rounded-xl bg-gray-50 border border-gray-200 space-y-3">
+        <div class="p-4 rounded-xl bg-gray-50 dark:bg-slate-850 border border-gray-200 dark:border-slate-750 space-y-3">
           <label class="flex items-start space-x-2.5 cursor-pointer select-none">
             <input 
               v-model="rejectRemaining"
@@ -87,7 +87,7 @@ async function handleConfirmClose() {
               class="w-4 h-4 text-red-600 rounded border-gray-300 focus:ring-red-500 mt-0.5 cursor-pointer"
             />
             <div>
-              <span class="font-bold text-gray-900 block">
+              <span class="font-bold text-gray-900 dark:text-slate-100 block">
                 Otomatis tandai seluruh sisa pelamar sebagai "Ditolak / Belum Terpilih"
               </span>
               <span class="text-[11px] text-gray-500 leading-tight block mt-0.5">
@@ -97,13 +97,13 @@ async function handleConfirmClose() {
           </label>
 
           <div v-if="rejectRemaining" class="pt-2 border-t border-gray-200/80 space-y-1.5">
-            <label class="block font-semibold text-gray-700 text-[11px]">
+            <label class="block font-semibold text-gray-700 dark:text-slate-300 text-[11px]">
               Alasan Penolakan Standar:
             </label>
             <textarea 
               v-model="rejectionReason"
               rows="2"
-              class="w-full px-3 py-2 border border-gray-300 rounded-lg text-xs outline-none focus:ring-2 focus:ring-red-500 bg-white"
+              class="w-full px-3 py-2 border border-gray-300 dark:border-slate-700 rounded-lg text-xs outline-none focus:ring-2 focus:ring-red-500 bg-white dark:bg-slate-800 text-gray-900 dark:text-slate-100"
             ></textarea>
           </div>
         </div>
@@ -115,11 +115,11 @@ async function handleConfirmClose() {
       </div>
 
       <!-- Footer Buttons -->
-      <div class="px-6 py-4 border-t border-gray-100 bg-gray-50 flex items-center justify-end space-x-3">
+      <div class="px-6 py-4 border-t border-gray-100 dark:border-slate-800 bg-gray-50 dark:bg-slate-850 flex items-center justify-end space-x-3">
         <button 
           type="button"
           @click="emit('close')"
-          class="px-4 py-2 text-xs font-semibold text-gray-700 hover:bg-gray-200 rounded-lg transition-colors cursor-pointer"
+          class="px-4 py-2 text-xs font-semibold text-gray-700 dark:text-slate-300 hover:bg-gray-200 dark:hover:bg-slate-800 rounded-lg transition-colors cursor-pointer"
         >
           Batal
         </button>

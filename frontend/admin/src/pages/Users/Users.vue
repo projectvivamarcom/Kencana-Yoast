@@ -316,19 +316,19 @@ function formatDate(dateStr?: string) {
 function getRoleBadge(roleName?: string) {
   switch (roleName) {
     case 'super_admin':
-      return { label: 'Super Admin', color: 'bg-purple-50 text-purple-700 border-purple-200' }
+      return { label: 'Super Admin', color: 'bg-purple-50 text-purple-700 border-purple-200 dark:bg-purple-950/60 dark:text-purple-300 dark:border-purple-800' }
     case 'admin':
-      return { label: 'Admin Web', color: 'bg-blue-50 text-blue-700 border-blue-200' }
+      return { label: 'Admin Web', color: 'bg-blue-50 text-blue-700 border-blue-200 dark:bg-blue-950/60 dark:text-blue-300 dark:border-blue-800' }
     case 'content_writer':
-      return { label: 'Content Writer', color: 'bg-emerald-50 text-emerald-700 border-emerald-200' }
+      return { label: 'Content Writer', color: 'bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800' }
     case 'hr':
-      return { label: 'HR Officer', color: 'bg-amber-50 text-amber-700 border-amber-200' }
+      return { label: 'HR Officer', color: 'bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-950/60 dark:text-amber-300 dark:border-amber-800' }
     case 'telemarketing':
-      return { label: 'Telemarketing', color: 'bg-cyan-50 text-cyan-700 border-cyan-200' }
+      return { label: 'Telemarketing', color: 'bg-cyan-50 text-cyan-700 border-cyan-200 dark:bg-cyan-950/60 dark:text-cyan-300 dark:border-cyan-800' }
     case 'member':
-      return { label: 'Member User', color: 'bg-slate-100 text-slate-700 border-slate-200' }
+      return { label: 'Member User', color: 'bg-slate-100 text-slate-700 border-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700' }
     default:
-      return { label: roleName || 'User', color: 'bg-indigo-50 text-indigo-700 border-indigo-200' }
+      return { label: roleName || 'User', color: 'bg-indigo-50 text-indigo-700 border-indigo-200 dark:bg-indigo-950/60 dark:text-indigo-300 dark:border-indigo-800' }
   }
 }
 
@@ -402,14 +402,14 @@ onMounted(() => {
     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
       <div>
         <div class="flex items-center gap-2">
-          <h1 class="text-xl sm:text-2xl font-bold text-slate-800 tracking-tight">
+          <h1 class="text-xl sm:text-2xl font-bold text-slate-800 dark:text-white tracking-tight">
             Manajemen Pengguna &amp; Hak Akses
           </h1>
           <span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-red-50 text-[#E30613] border border-red-100">
             RBAC
           </span>
         </div>
-        <p class="text-xs sm:text-sm text-slate-500 mt-1">
+        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
           Kelola peran staf internal CMS, atur izin halaman apa saja yang bisa diakses, dan pantau seluruh member Kencana.
         </p>
       </div>
@@ -419,7 +419,7 @@ onMounted(() => {
         <button
           type="button"
           @click="onRefresh"
-          class="p-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-600 transition-colors cursor-pointer"
+          class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 transition-colors cursor-pointer"
           title="Segarkan data"
         >
           <RefreshCw class="w-4 h-4" :class="{ 'animate-spin': isLoading }" />
@@ -451,28 +451,28 @@ onMounted(() => {
     <!-- KPI Metric Cards -->
     <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4">
       <!-- 1. Total Staff -->
-      <div class="p-4 sm:p-5 bg-white rounded-2xl border border-slate-100 shadow-2xs">
+      <div class="p-4 sm:p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-100 dark:border-slate-800 shadow-2xs">
         <div class="flex items-center justify-between mb-2">
-          <span class="text-xs font-semibold text-slate-500">Staf &amp; Admin CMS</span>
-          <div class="w-8 h-8 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center">
+          <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">Staf &amp; Admin CMS</span>
+          <div class="w-8 h-8 rounded-xl bg-purple-50 dark:bg-purple-950/60 text-purple-600 dark:text-purple-400 flex items-center justify-center">
             <Shield class="w-4 h-4" />
           </div>
         </div>
-        <div class="text-2xl sm:text-3xl font-extrabold text-slate-800">
+        <div class="text-2xl sm:text-3xl font-extrabold text-slate-800 dark:text-white">
           {{ stats.total_staff }}
         </div>
         <span class="text-[11px] text-slate-400 mt-1 block">Dengan hak akses khusus</span>
       </div>
 
       <!-- 2. Total Members -->
-      <div class="p-4 sm:p-5 bg-white rounded-2xl border border-slate-100 shadow-2xs">
+      <div class="p-4 sm:p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-100 dark:border-slate-800 shadow-2xs">
         <div class="flex items-center justify-between mb-2">
-          <span class="text-xs font-semibold text-slate-500">Member Terdaftar</span>
-          <div class="w-8 h-8 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center">
+          <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">Member Terdaftar</span>
+          <div class="w-8 h-8 rounded-xl bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 flex items-center justify-center">
             <Users class="w-4 h-4" />
           </div>
         </div>
-        <div class="text-2xl sm:text-3xl font-extrabold text-slate-800">
+        <div class="text-2xl sm:text-3xl font-extrabold text-slate-800 dark:text-white">
           {{ stats.total_members }}
         </div>
         <span class="text-[11px] text-emerald-600 font-semibold mt-1 block">
@@ -481,42 +481,42 @@ onMounted(() => {
       </div>
 
       <!-- 3. Total Estimations -->
-      <div class="p-4 sm:p-5 bg-white rounded-2xl border border-slate-100 shadow-2xs">
+      <div class="p-4 sm:p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-100 dark:border-slate-800 shadow-2xs">
         <div class="flex items-center justify-between mb-2">
-          <span class="text-xs font-semibold text-slate-500">Kalkulasi Estimasi</span>
-          <div class="w-8 h-8 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center">
+          <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">Kalkulasi Estimasi</span>
+          <div class="w-8 h-8 rounded-xl bg-amber-50 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400 flex items-center justify-center">
             <Calculator class="w-4 h-4" />
           </div>
         </div>
-        <div class="text-2xl sm:text-3xl font-extrabold text-slate-800">
+        <div class="text-2xl sm:text-3xl font-extrabold text-slate-800 dark:text-white">
           {{ stats.total_estimations }}
         </div>
         <span class="text-[11px] text-slate-400 mt-1 block">Diajukan pelanggan</span>
       </div>
 
       <!-- 4. Total Applications -->
-      <div class="p-4 sm:p-5 bg-white rounded-2xl border border-slate-100 shadow-2xs">
+      <div class="p-4 sm:p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-100 dark:border-slate-800 shadow-2xs">
         <div class="flex items-center justify-between mb-2">
-          <span class="text-xs font-semibold text-slate-500">Lamaran Karir</span>
-          <div class="w-8 h-8 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
+          <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">Lamaran Karir</span>
+          <div class="w-8 h-8 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
             <Briefcase class="w-4 h-4" />
           </div>
         </div>
-        <div class="text-2xl sm:text-3xl font-extrabold text-slate-800">
+        <div class="text-2xl sm:text-3xl font-extrabold text-slate-800 dark:text-white">
           {{ stats.total_applications }}
         </div>
         <span class="text-[11px] text-slate-400 mt-1 block">Berkas lamaran masuk</span>
       </div>
 
       <!-- 5. Total MiCan Chats -->
-      <div class="p-4 sm:p-5 bg-white rounded-2xl border border-slate-100 shadow-2xs">
+      <div class="p-4 sm:p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-100 dark:border-slate-800 shadow-2xs">
         <div class="flex items-center justify-between mb-2">
-          <span class="text-xs font-semibold text-slate-500">Chat MiCan AI</span>
-          <div class="w-8 h-8 rounded-xl bg-red-50 text-[#E30613] flex items-center justify-center">
+          <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">Chat MiCan AI</span>
+          <div class="w-8 h-8 rounded-xl bg-red-50 dark:bg-red-950/60 text-[#E30613] dark:text-red-400 flex items-center justify-center">
             <Bot class="w-4 h-4" />
           </div>
         </div>
-        <div class="text-2xl sm:text-3xl font-extrabold text-slate-800">
+        <div class="text-2xl sm:text-3xl font-extrabold text-slate-800 dark:text-white">
           {{ stats.total_mican_chats || 0 }}
         </div>
         <span class="text-[11px] text-slate-400 mt-1 block">Sesi chat tersimpan</span>
@@ -524,18 +524,18 @@ onMounted(() => {
     </div>
 
     <!-- Navigation Tabs -->
-    <div class="flex items-center gap-2 border-b border-slate-200 overflow-x-auto">
+    <div class="flex items-center gap-2 border-b border-slate-200 dark:border-slate-800 overflow-x-auto">
       <button
         type="button"
         @click="activeTab = 'staff'"
         class="px-4 py-3 text-xs sm:text-sm font-bold border-b-2 transition-colors flex items-center gap-2 cursor-pointer whitespace-nowrap"
         :class="activeTab === 'staff' 
           ? 'border-[#E30613] text-[#E30613]' 
-          : 'border-transparent text-slate-500 hover:text-slate-800'"
+          : 'border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'"
       >
         <Shield class="w-4 h-4" />
         <span>Staf &amp; Admin CMS</span>
-        <span class="ml-1 text-[11px] px-2 py-0.2 rounded-full" :class="activeTab === 'staff' ? 'bg-red-50 text-[#E30613]' : 'bg-slate-100 text-slate-600'">
+        <span class="ml-1 text-[11px] px-2 py-0.2 rounded-full" :class="activeTab === 'staff' ? 'bg-red-50 text-[#E30613] dark:bg-red-950/60 dark:text-red-400' : 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-400'">
           {{ stats.total_staff }}
         </span>
       </button>
@@ -546,11 +546,11 @@ onMounted(() => {
         class="px-4 py-3 text-xs sm:text-sm font-bold border-b-2 transition-colors flex items-center gap-2 cursor-pointer whitespace-nowrap"
         :class="activeTab === 'members' 
           ? 'border-[#E30613] text-[#E30613]' 
-          : 'border-transparent text-slate-500 hover:text-slate-800'"
+          : 'border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'"
       >
         <Users class="w-4 h-4" />
         <span>Member &amp; Pendaftar</span>
-        <span class="ml-1 text-[11px] px-2 py-0.2 rounded-full" :class="activeTab === 'members' ? 'bg-red-50 text-[#E30613]' : 'bg-slate-100 text-slate-600'">
+        <span class="ml-1 text-[11px] px-2 py-0.2 rounded-full" :class="activeTab === 'members' ? 'bg-red-50 text-[#E30613] dark:bg-red-950/60 dark:text-red-400' : 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-400'">
           {{ stats.total_members }}
         </span>
       </button>
@@ -561,11 +561,11 @@ onMounted(() => {
         class="px-4 py-3 text-xs sm:text-sm font-bold border-b-2 transition-colors flex items-center gap-2 cursor-pointer whitespace-nowrap"
         :class="activeTab === 'mican_chats' 
           ? 'border-[#E30613] text-[#E30613]' 
-          : 'border-transparent text-slate-500 hover:text-slate-800'"
+          : 'border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'"
       >
         <Bot class="w-4 h-4" />
         <span>Percakapan MiCan AI</span>
-        <span class="ml-1 text-[11px] px-2 py-0.2 rounded-full" :class="activeTab === 'mican_chats' ? 'bg-red-50 text-[#E30613]' : 'bg-slate-100 text-slate-600'">
+        <span class="ml-1 text-[11px] px-2 py-0.2 rounded-full" :class="activeTab === 'mican_chats' ? 'bg-red-50 text-[#E30613] dark:bg-red-950/60 dark:text-red-400' : 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-400'">
           {{ stats.total_mican_chats || 0 }}
         </span>
       </button>
@@ -576,11 +576,11 @@ onMounted(() => {
         class="px-4 py-3 text-xs sm:text-sm font-bold border-b-2 transition-colors flex items-center gap-2 cursor-pointer whitespace-nowrap"
         :class="activeTab === 'roles' 
           ? 'border-[#E30613] text-[#E30613]' 
-          : 'border-transparent text-slate-500 hover:text-slate-800'"
+          : 'border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'"
       >
         <Sparkles class="w-4 h-4" />
         <span>Hak Akses &amp; Peran</span>
-        <span class="ml-1 text-[11px] px-2 py-0.2 rounded-full" :class="activeTab === 'roles' ? 'bg-red-50 text-[#E30613]' : 'bg-slate-100 text-slate-600'">
+        <span class="ml-1 text-[11px] px-2 py-0.2 rounded-full" :class="activeTab === 'roles' ? 'bg-red-50 text-[#E30613] dark:bg-red-950/60 dark:text-red-400' : 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-400'">
           {{ roles.length }}
         </span>
       </button>
@@ -592,7 +592,7 @@ onMounted(() => {
     <div v-if="activeTab === 'staff' || activeTab === 'members'" class="space-y-4">
       
       <!-- Filter and Search Bar -->
-      <div class="bg-white p-4 rounded-2xl border border-slate-100 shadow-2xs flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+      <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-100 dark:border-slate-800 shadow-2xs flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
         <!-- Search Input -->
         <div class="relative flex-1 max-w-md">
           <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
@@ -602,7 +602,7 @@ onMounted(() => {
             v-model="searchKeyword"
             type="text" 
             :placeholder="activeTab === 'staff' ? 'Cari nama, email, atau username staf...' : 'Cari nama, email, no HP member...'"
-            class="block w-full h-10 pl-10 pr-3 bg-slate-50 text-slate-800 placeholder-slate-400 text-xs sm:text-sm rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-[#E30613]/25 focus:border-[#E30613] transition-all"
+            class="block w-full h-10 pl-10 pr-3 bg-slate-50 dark:bg-slate-800 text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 text-xs sm:text-sm rounded-xl border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-[#E30613]/25 focus:border-[#E30613] transition-all"
           />
         </div>
 
@@ -611,7 +611,7 @@ onMounted(() => {
           <div v-if="activeTab === 'staff'" class="relative min-w-36">
             <select
               v-model="selectedRole"
-              class="w-full h-10 pl-3 pr-8 bg-slate-50 text-slate-700 text-xs sm:text-sm font-medium rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-[#E30613]/25 focus:border-[#E30613] transition-all cursor-pointer appearance-none"
+              class="w-full h-10 pl-3 pr-8 bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs sm:text-sm font-medium rounded-xl border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-[#E30613]/25 focus:border-[#E30613] transition-all cursor-pointer appearance-none"
             >
               <option value="all">Semua Role</option>
               <option v-for="r in roles.filter(x => x.name !== 'member')" :key="r.name" :value="r.name">
@@ -628,7 +628,7 @@ onMounted(() => {
             v-if="activeTab === 'members'"
             type="button"
             @click="exportMembersCSV"
-            class="px-3.5 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
+            class="px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-750 text-slate-700 dark:text-slate-200 text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
           >
             <Download class="w-3.5 h-3.5" />
             <span>Ekspor CSV</span>
@@ -637,11 +637,11 @@ onMounted(() => {
       </div>
 
       <!-- Users Table -->
-      <div class="bg-white rounded-2xl border border-slate-100 shadow-2xs overflow-hidden">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-100 dark:border-slate-800 shadow-2xs overflow-hidden">
         <div class="overflow-x-auto">
           <table class="w-full text-left border-collapse">
             <thead>
-              <tr class="border-b border-slate-100 bg-slate-50/60 text-[10px] sm:text-xs font-bold text-slate-400 uppercase tracking-wider">
+              <tr class="border-b border-slate-100 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-900/80 text-[10px] sm:text-xs font-bold text-slate-400 dark:text-slate-400 uppercase tracking-wider">
                 <th class="py-3 px-4">Pengguna</th>
                 <th class="py-3 px-4">Kontak</th>
                 <th v-if="activeTab === 'staff'" class="py-3 px-4">Peran (Role)</th>
@@ -650,7 +650,7 @@ onMounted(() => {
                 <th class="py-3 px-4 text-right">Aksi</th>
               </tr>
             </thead>
-            <tbody class="divide-y divide-slate-100 text-xs">
+            <tbody class="divide-y divide-slate-100 dark:divide-slate-800/60 text-xs">
               <tr v-if="isLoading">
                 <td :colspan="activeTab === 'staff' ? 5 : 5" class="py-12 text-center text-slate-400">
                   <div class="flex flex-col items-center justify-center gap-2">
@@ -673,16 +673,16 @@ onMounted(() => {
               <tr 
                 v-for="u in usersList" 
                 :key="u.id" 
-                class="hover:bg-slate-50/80 transition-colors group"
+                class="hover:bg-slate-50/80 dark:hover:bg-slate-800/50 transition-colors group"
               >
                 <!-- Column: Pengguna (Name & Username) -->
                 <td class="py-3.5 px-4">
                   <div class="flex items-center gap-3">
-                    <div class="w-9 h-9 rounded-xl bg-slate-100 text-slate-600 font-bold text-xs flex items-center justify-center border border-slate-200/60 uppercase shrink-0">
+                    <div class="w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-bold text-xs flex items-center justify-center border border-slate-200/60 dark:border-slate-700 uppercase shrink-0">
                       {{ u.name.charAt(0) }}
                     </div>
                     <div class="min-w-0">
-                      <div class="font-bold text-slate-800 text-xs sm:text-sm truncate">
+                      <div class="font-bold text-slate-800 dark:text-slate-100 text-xs sm:text-sm truncate">
                         {{ u.name }}
                       </div>
                       <div class="text-[11px] text-slate-400 font-mono truncate">
@@ -695,11 +695,11 @@ onMounted(() => {
                 <!-- Column: Kontak -->
                 <td class="py-3.5 px-4">
                   <div class="space-y-0.5">
-                    <div class="flex items-center gap-1.5 text-slate-600 text-xs">
+                    <div class="flex items-center gap-1.5 text-slate-600 dark:text-slate-300 text-xs">
                       <Mail class="w-3.5 h-3.5 text-slate-400 shrink-0" />
                       <span class="truncate">{{ u.email }}</span>
                     </div>
-                    <div v-if="u.phone" class="flex items-center gap-1.5 text-slate-500 text-[11px]">
+                    <div v-if="u.phone" class="flex items-center gap-1.5 text-slate-500 dark:text-slate-400 text-[11px]">
                       <Phone class="w-3.5 h-3.5 text-slate-400 shrink-0" />
                       <span>{{ u.phone }}</span>
                     </div>
@@ -726,15 +726,15 @@ onMounted(() => {
                 <!-- Column: Aktivitas (Only Members) -->
                 <td v-if="activeTab === 'members'" class="py-3.5 px-4">
                   <div class="flex items-center gap-2">
-                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-amber-50 text-amber-700 text-[11px] font-semibold" title="Estimasi diajukan">
+                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 text-[11px] font-semibold" title="Estimasi diajukan">
                       <Calculator class="w-3 h-3" />
                       {{ u.estimation_histories_count || 0 }}
                     </span>
-                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 text-[11px] font-semibold" title="Lamaran karir">
+                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 text-[11px] font-semibold" title="Lamaran karir">
                       <Briefcase class="w-3 h-3" />
                       {{ u.career_applications_count || 0 }}
                     </span>
-                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-red-50 text-[#E30613] text-[11px] font-semibold" title="Percakapan MiCan AI">
+                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-red-50 dark:bg-red-950/60 text-[#E30613] dark:text-red-400 text-[11px] font-semibold" title="Percakapan MiCan AI">
                       <Bot class="w-3 h-3" />
                       {{ u.mican_chat_sessions_count || 0 }}
                     </span>
@@ -742,7 +742,7 @@ onMounted(() => {
                 </td>
 
                 <!-- Column: Terdaftar -->
-                <td class="py-3.5 px-4 text-slate-500 text-xs">
+                <td class="py-3.5 px-4 text-slate-500 dark:text-slate-400 text-xs">
                   {{ formatDate(u.created_at) }}
                 </td>
 
@@ -754,7 +754,7 @@ onMounted(() => {
                       v-if="activeTab === 'members'"
                       type="button"
                       @click="openMemberDetail(u)"
-                      class="p-1.5 text-slate-400 hover:text-slate-700 hover:bg-slate-100 rounded-lg transition-colors cursor-pointer"
+                      class="p-1.5 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors cursor-pointer"
                       title="Lihat Rincian Member"
                     >
                       <Eye class="w-4 h-4" />
@@ -765,7 +765,7 @@ onMounted(() => {
                       v-if="activeTab === 'staff'"
                       type="button"
                       @click="openEditUser(u)"
-                      class="p-1.5 text-slate-400 hover:text-[#E30613] hover:bg-red-50 rounded-lg transition-colors cursor-pointer"
+                      class="p-1.5 text-slate-400 hover:text-[#E30613] dark:hover:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/40 rounded-lg transition-colors cursor-pointer"
                       title="Ubah Pengguna & Hak Akses"
                     >
                       <Edit class="w-4 h-4" />
@@ -775,7 +775,7 @@ onMounted(() => {
                     <button
                       type="button"
                       @click="openDeleteUser(u)"
-                      class="p-1.5 text-slate-400 hover:text-red-600 hover:bg-red-50 rounded-lg transition-colors cursor-pointer"
+                      class="p-1.5 text-slate-400 hover:text-red-600 dark:hover:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/40 rounded-lg transition-colors cursor-pointer"
                       title="Hapus Pengguna"
                     >
                       <Trash2 class="w-4 h-4" />
@@ -788,14 +788,14 @@ onMounted(() => {
         </div>
 
         <!-- Table Footer / Pagination -->
-        <div class="p-4 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+        <div class="p-4 border-t border-slate-100 dark:border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500 dark:text-slate-400">
           <div>
             Menampilkan data 
-            <span class="font-bold text-slate-800">{{ usersList.length > 0 ? (pagination.currentPage - 1) * pagination.perPage + 1 : 0 }}</span> 
+            <span class="font-bold text-slate-800 dark:text-slate-200">{{ usersList.length > 0 ? (pagination.currentPage - 1) * pagination.perPage + 1 : 0 }}</span> 
             sampai 
-            <span class="font-bold text-slate-800">{{ (pagination.currentPage - 1) * pagination.perPage + usersList.length }}</span> 
+            <span class="font-bold text-slate-800 dark:text-slate-200">{{ (pagination.currentPage - 1) * pagination.perPage + usersList.length }}</span> 
             dari total 
-            <span class="font-bold text-slate-800">{{ pagination.total }}</span> pengguna
+            <span class="font-bold text-slate-800 dark:text-slate-200">{{ pagination.total }}</span> pengguna
           </div>
 
           <div class="flex items-center gap-1.5">
@@ -803,13 +803,13 @@ onMounted(() => {
               type="button"
               :disabled="pagination.currentPage <= 1 || isLoading"
               @click="fetchUsers(pagination.currentPage - 1)"
-              class="p-2 rounded-lg border border-slate-200 hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer flex items-center gap-1 text-xs"
+              class="p-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer flex items-center gap-1 text-xs"
             >
               <ChevronLeft class="w-3.5 h-3.5" />
               <span>Sebelumnya</span>
             </button>
 
-            <span class="px-3 py-1 font-semibold text-slate-700">
+            <span class="px-3 py-1 font-semibold text-slate-700 dark:text-slate-300">
               Hal. {{ pagination.currentPage }} / {{ pagination.lastPage || 1 }}
             </span>
 
@@ -817,7 +817,7 @@ onMounted(() => {
               type="button"
               :disabled="pagination.currentPage >= pagination.lastPage || isLoading"
               @click="fetchUsers(pagination.currentPage + 1)"
-              class="p-2 rounded-lg border border-slate-200 hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer flex items-center gap-1 text-xs"
+              class="p-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer flex items-center gap-1 text-xs"
             >
               <span>Berikutnya</span>
               <ChevronRight class="w-3.5 h-3.5" />
@@ -833,7 +833,7 @@ onMounted(() => {
     <!-- ============================================================== -->
     <div v-else-if="activeTab === 'mican_chats'" class="space-y-4">
       <!-- Search Bar -->
-      <div class="bg-white p-4 rounded-2xl border border-slate-100 shadow-2xs flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+      <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-100 dark:border-slate-800 shadow-2xs flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
         <div class="relative flex-1 max-w-md">
           <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
             <Search class="w-4 h-4" />
@@ -842,19 +842,19 @@ onMounted(() => {
             v-model="micanSearchKeyword"
             type="text" 
             placeholder="Cari pesan, nama member, email, atau session ID..."
-            class="block w-full h-10 pl-10 pr-3 bg-slate-50 text-slate-800 placeholder-slate-400 text-xs sm:text-sm rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-[#E30613]/25 focus:border-[#E30613] transition-all"
+            class="block w-full h-10 pl-10 pr-3 bg-slate-50 dark:bg-slate-800 text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 text-xs sm:text-sm rounded-xl border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-[#E30613]/25 focus:border-[#E30613] transition-all"
           />
         </div>
 
         <div class="flex items-center gap-2">
           <span class="text-xs text-slate-500 font-medium">
-            Total Sesi: <strong class="text-slate-800">{{ micanPagination.total }}</strong>
+            Total Sesi: <strong class="text-slate-800 dark:text-slate-200">{{ micanPagination.total }}</strong>
           </span>
         </div>
       </div>
 
       <!-- Chats Table -->
-      <div class="bg-white rounded-2xl border border-slate-100 shadow-2xs overflow-hidden">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-100 dark:border-slate-800 shadow-2xs overflow-hidden">
         <div class="overflow-x-auto">
           <table class="w-full text-left border-collapse">
             <thead>
@@ -866,7 +866,7 @@ onMounted(() => {
                 <th class="py-3 px-4 text-right">Aksi</th>
               </tr>
             </thead>
-            <tbody class="divide-y divide-slate-100 text-xs">
+            <tbody class="divide-y divide-slate-100 dark:divide-slate-800/60 text-xs">
               <tr v-if="isMicanLoading">
                 <td colspan="5" class="py-12 text-center text-slate-400">
                   <div class="flex flex-col items-center justify-center gap-2">
@@ -889,7 +889,7 @@ onMounted(() => {
               <tr 
                 v-for="chat in micanChatsList" 
                 :key="chat.id" 
-                class="hover:bg-slate-50/80 transition-colors group"
+                class="hover:bg-slate-50/80 dark:hover:bg-slate-800/50 transition-colors group"
               >
                 <!-- Member column -->
                 <td class="py-3.5 px-4">
@@ -898,7 +898,7 @@ onMounted(() => {
                       {{ chat.user.name.charAt(0) }}
                     </div>
                     <div class="min-w-0">
-                      <div class="font-bold text-slate-800 text-xs sm:text-sm truncate">
+                      <div class="font-bold text-slate-800 dark:text-slate-100 text-xs sm:text-sm truncate">
                         {{ chat.user.name }}
                       </div>
                       <div class="text-[11px] text-slate-400 truncate">
@@ -952,7 +952,7 @@ onMounted(() => {
                     <button
                       type="button"
                       @click="deleteMicanChat(chat.id)"
-                      class="p-1.5 text-slate-400 hover:text-red-600 hover:bg-red-50 rounded-lg transition-colors cursor-pointer"
+                      class="p-1.5 text-slate-400 hover:text-red-600 dark:hover:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/40 rounded-lg transition-colors cursor-pointer"
                       title="Hapus sesi percakapan"
                     >
                       <Trash2 class="w-4 h-4" />
@@ -965,7 +965,7 @@ onMounted(() => {
         </div>
 
         <!-- Pagination for Mican chats -->
-        <div class="p-4 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+        <div class="p-4 border-t border-slate-100 dark:border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500 dark:text-slate-400">
           <div>
             Menampilkan data 
             <span class="font-bold text-slate-800">{{ micanChatsList.length > 0 ? (micanPagination.currentPage - 1) * micanPagination.perPage + 1 : 0 }}</span> 
@@ -980,13 +980,13 @@ onMounted(() => {
               type="button"
               :disabled="micanPagination.currentPage <= 1 || isMicanLoading"
               @click="fetchMicanChats(micanPagination.currentPage - 1)"
-              class="p-2 rounded-lg border border-slate-200 hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer flex items-center gap-1 text-xs"
+              class="p-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer flex items-center gap-1 text-xs"
             >
               <ChevronLeft class="w-3.5 h-3.5" />
               <span>Sebelumnya</span>
             </button>
 
-            <span class="px-3 py-1 font-semibold text-slate-700">
+            <span class="px-3 py-1 font-semibold text-slate-700 dark:text-slate-300">
               Hal. {{ micanPagination.currentPage }} / {{ micanPagination.lastPage || 1 }}
             </span>
 
@@ -994,7 +994,7 @@ onMounted(() => {
               type="button"
               :disabled="micanPagination.currentPage >= micanPagination.lastPage || isMicanLoading"
               @click="fetchMicanChats(micanPagination.currentPage + 1)"
-              class="p-2 rounded-lg border border-slate-200 hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer flex items-center gap-1 text-xs"
+              class="p-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer flex items-center gap-1 text-xs"
             >
               <span>Berikutnya</span>
               <ChevronRight class="w-3.5 h-3.5" />
@@ -1010,12 +1010,12 @@ onMounted(() => {
     <div v-else-if="activeTab === 'roles'" class="space-y-6">
       
       <!-- Roles Action Header Banner -->
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white p-4 sm:p-5 rounded-2xl border border-slate-100 shadow-2xs">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white dark:bg-slate-900 p-4 sm:p-5 rounded-2xl border border-slate-100 dark:border-slate-800 shadow-2xs">
         <div>
-          <h3 class="text-sm sm:text-base font-bold text-slate-800">
+          <h3 class="text-sm sm:text-base font-bold text-slate-800 dark:text-slate-100">
             Daftar Peran &amp; Matriks Hak Akses
           </h3>
-          <p class="text-xs text-slate-500 mt-0.5">
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
             Buat peran baru atau sesuaikan izin halaman dan modul yang boleh diakses oleh staf CMS.
           </p>
         </div>
@@ -1034,7 +1034,7 @@ onMounted(() => {
         <div 
           v-for="r in roles" 
           :key="r.name"
-          class="bg-white rounded-2xl border border-slate-100 shadow-2xs p-5 flex flex-col justify-between transition-all hover:shadow-xs"
+          class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-100 dark:border-slate-800 shadow-2xs p-5 flex flex-col justify-between transition-all hover:shadow-xs"
         >
           <div>
             <div class="flex items-center justify-between mb-3">
@@ -1046,16 +1046,16 @@ onMounted(() => {
               </span>
             </div>
 
-            <h3 class="text-base font-bold text-slate-800">
+            <h3 class="text-base font-bold text-slate-800 dark:text-slate-100">
               {{ r.label }}
             </h3>
-            <p class="text-xs text-slate-500 mt-1 leading-relaxed">
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">
               {{ r.description || 'Tidak ada deskripsi khusus.' }}
             </p>
           </div>
 
           <!-- Permissions list preview -->
-          <div class="mt-4 pt-4 border-t border-slate-100">
+          <div class="mt-4 pt-4 border-t border-slate-100 dark:border-slate-800">
             <span class="text-[10px] uppercase font-bold text-slate-400 tracking-wider block mb-2">
               Hak Akses Terdaftar ({{ r.permissions?.length || 0 }} Izin)
             </span>
@@ -1063,7 +1063,7 @@ onMounted(() => {
               <span 
                 v-for="p in r.permissions?.slice(0, 8)" 
                 :key="p.name"
-                class="text-[10px] bg-slate-50 text-slate-600 px-2 py-0.5 rounded-md border border-slate-100"
+                class="text-[10px] bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 px-2 py-0.5 rounded-md border border-slate-100 dark:border-slate-700"
               >
                 {{ p.name }}
               </span>
@@ -1074,7 +1074,7 @@ onMounted(() => {
           </div>
 
           <!-- Role Actions Footer -->
-          <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between">
+          <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
             <span class="text-[10px] text-slate-400 font-medium">
               {{ r.users_count || 0 }} Pengguna Aktif
             </span>
@@ -1082,7 +1082,7 @@ onMounted(() => {
               <button
                 type="button"
                 @click="openEditRole(r)"
-                class="px-2.5 py-1 text-xs font-semibold rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 transition-colors flex items-center gap-1 cursor-pointer"
+                class="px-2.5 py-1 text-xs font-semibold rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors flex items-center gap-1 cursor-pointer"
                 title="Sesuaikan hak akses peran ini"
               >
                 <Edit2 class="w-3 h-3" />
@@ -1143,7 +1143,7 @@ onMounted(() => {
       @click.self="isRoleDeleteModalOpen = false"
     >
       <div 
-        class="relative w-full max-w-md bg-white rounded-2xl shadow-2xl border border-slate-100 overflow-hidden transform transition-all animate-scale-in p-6"
+        class="relative w-full max-w-md bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-slate-100 dark:border-slate-800 overflow-hidden transform transition-all animate-scale-in p-6"
         role="dialog"
         aria-modal="true"
       >
@@ -1151,7 +1151,7 @@ onMounted(() => {
           <AlertTriangle class="w-6 h-6" />
         </div>
 
-        <h3 class="text-base font-bold text-slate-800 text-center">
+        <h3 class="text-base font-bold text-slate-800 dark:text-slate-100 text-center">
           Hapus Peran '{{ roleToDelete.label }}'?
         </h3>
         <p class="text-xs text-slate-500 text-center mt-2 leading-relaxed">
@@ -1162,7 +1162,7 @@ onMounted(() => {
           <button 
             type="button" 
             @click="isRoleDeleteModalOpen = false"
-            class="px-4 py-2.5 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-50 text-xs font-semibold transition-colors cursor-pointer"
+            class="px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 text-xs font-semibold transition-colors cursor-pointer"
           >
             Batal
           </button>
@@ -1186,20 +1186,20 @@ onMounted(() => {
       @click.self="isTranscriptModalOpen = false"
     >
       <div 
-        class="relative w-full max-w-2xl bg-white rounded-2xl shadow-2xl border border-slate-100 overflow-hidden transform transition-all animate-scale-in"
+        class="relative w-full max-w-2xl bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-slate-100 dark:border-slate-800 overflow-hidden transform transition-all animate-scale-in"
         role="dialog"
         aria-modal="true"
       >
-        <div class="px-6 py-4 bg-slate-50/80 border-b border-slate-100 flex items-center justify-between">
+        <div class="px-6 py-4 bg-slate-50/80 dark:bg-slate-850 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
           <div class="flex items-center gap-3">
             <div class="w-10 h-10 rounded-xl bg-red-100 text-[#E30613] flex items-center justify-center shrink-0">
               <Bot class="w-5 h-5" />
             </div>
             <div>
-              <h3 class="text-sm sm:text-base font-bold text-slate-800 leading-tight">
+              <h3 class="text-sm sm:text-base font-bold text-slate-800 dark:text-slate-100 leading-tight">
                 Transkrip Percakapan MiCan AI
               </h3>
-              <p class="text-xs text-slate-500 mt-0.5">
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
                 Member: <strong class="text-slate-700">{{ selectedTranscriptChat.user?.name || 'Tamu / Pengunjung' }}</strong> 
                 &bull; {{ formatDate(selectedTranscriptChat.updated_at || selectedTranscriptChat.created_at) }}
               </p>
@@ -1214,7 +1214,7 @@ onMounted(() => {
           </button>
         </div>
 
-        <div class="p-6 max-h-[calc(80vh-120px)] overflow-y-auto space-y-3 bg-slate-50/50">
+        <div class="p-6 max-h-[calc(80vh-120px)] overflow-y-auto space-y-3 bg-slate-50/50 dark:bg-slate-900/50">
           <div 
             v-for="(msg, mIdx) in (selectedTranscriptChat.messages || [])" 
             :key="mIdx"
@@ -1228,7 +1228,7 @@ onMounted(() => {
               class="p-3 rounded-2xl max-w-[85%] text-xs leading-relaxed"
               :class="msg.role === 'user' 
                 ? 'bg-red-600 text-white rounded-tr-none shadow-xs' 
-                : 'bg-white text-slate-800 border border-slate-200 rounded-tl-none shadow-2xs'"
+                : 'bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 border border-slate-200 dark:border-slate-700 rounded-tl-none shadow-2xs'"
             >
               <p class="whitespace-pre-wrap">{{ msg.content }}</p>
               <div v-if="msg.image" class="mt-2">

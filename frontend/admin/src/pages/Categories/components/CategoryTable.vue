@@ -42,7 +42,7 @@ const emit = defineEmits<{
         <select
           :value="bulkAction"
           @change="emit('update:bulkAction', ($event.target as HTMLSelectElement).value)"
-          class="border border-[#8c8f94] rounded-[3px] px-2 py-1 text-[13px] bg-white text-[#2c3338] h-[30px] outline-none"
+          class="border border-[#8c8f94] dark:border-slate-700 rounded-[3px] px-2 py-1 text-[13px] bg-white dark:bg-slate-800 text-[#2c3338] dark:text-slate-100 h-[30px] outline-none focus:border-[#2271b1]"
         >
           <option value="">Bulk actions</option>
           <option value="delete">Delete</option>
@@ -50,7 +50,7 @@ const emit = defineEmits<{
         <button
           type="button"
           @click="emit('applyBulk')"
-          class="bg-[#f6f7f7] hover:bg-[#f0f0f1] text-[#2271b1] border border-[#2271b1] px-3 py-1 text-[13px] rounded-[3px] h-[30px] font-normal cursor-pointer"
+          class="bg-[#f6f7f7] dark:bg-slate-800 hover:bg-[#f0f0f1] dark:hover:bg-slate-750 text-[#2271b1] dark:text-blue-400 border border-[#2271b1] dark:border-blue-500 px-3 py-1 text-[13px] rounded-[3px] h-[30px] font-normal cursor-pointer"
         >
           Apply
         </button>
@@ -62,10 +62,10 @@ const emit = defineEmits<{
     </div>
 
     <!-- Table -->
-    <div class="border border-[#c3c4c7] bg-white shadow-xs overflow-x-auto">
+    <div class="border border-[#c3c4c7] dark:border-slate-800 bg-white dark:bg-slate-900 shadow-xs overflow-x-auto">
       <table class="w-full text-left border-collapse text-[13px]">
         <!-- Table Header -->
-        <thead class="bg-white border-b border-[#c3c4c7] text-[#2c3338]">
+        <thead class="bg-white dark:bg-slate-800/80 border-b border-[#c3c4c7] dark:border-slate-800 text-[#2c3338] dark:text-slate-200">
           <tr>
             <th class="w-8 px-3 py-2 text-center">
               <input
@@ -122,10 +122,10 @@ const emit = defineEmits<{
         </thead>
 
         <!-- Table Body -->
-        <tbody class="divide-y divide-[#f0f0f1]">
+        <tbody class="divide-y divide-[#f0f0f1] dark:divide-slate-800/60">
           <template v-for="cat in categories" :key="cat.id">
             <!-- Normal Row -->
-            <tr v-if="editingId !== cat.id" class="group hover:bg-[#f6f7f7] transition-colors">
+            <tr v-if="editingId !== cat.id" class="group hover:bg-[#f6f7f7] dark:hover:bg-slate-800/50 transition-colors">
               <td class="px-3 py-2.5 text-center align-top">
                 <input
                   type="checkbox"
@@ -137,7 +137,7 @@ const emit = defineEmits<{
 
               <!-- Name + Row Actions -->
               <td class="px-3 py-2.5 align-top">
-                <div class="font-semibold text-[#2271b1] hover:underline cursor-pointer">
+                <div class="font-semibold text-[#2271b1] dark:text-blue-400 hover:underline cursor-pointer">
                   {{ cat.name }}
                 </div>
                 <!-- Row Hover Actions -->
@@ -311,7 +311,7 @@ const emit = defineEmits<{
         <select
           :value="bulkAction"
           @change="emit('update:bulkAction', ($event.target as HTMLSelectElement).value)"
-          class="border border-[#8c8f94] rounded-[3px] px-2 py-1 text-[13px] bg-white text-[#2c3338] h-[30px] outline-none"
+          class="border border-[#8c8f94] dark:border-slate-700 rounded-[3px] px-2 py-1 text-[13px] bg-white dark:bg-slate-800 text-[#2c3338] dark:text-slate-100 h-[30px] outline-none focus:border-[#2271b1]"
         >
           <option value="">Bulk actions</option>
           <option value="delete">Delete</option>
@@ -319,7 +319,7 @@ const emit = defineEmits<{
         <button
           type="button"
           @click="emit('applyBulk')"
-          class="bg-[#f6f7f7] hover:bg-[#f0f0f1] text-[#2271b1] border border-[#2271b1] px-3 py-1 text-[13px] rounded-[3px] h-[30px] font-normal cursor-pointer"
+          class="bg-[#f6f7f7] dark:bg-slate-800 hover:bg-[#f0f0f1] dark:hover:bg-slate-750 text-[#2271b1] dark:text-blue-400 border border-[#2271b1] dark:border-blue-500 px-3 py-1 text-[13px] rounded-[3px] h-[30px] font-normal cursor-pointer"
         >
           Apply
         </button>

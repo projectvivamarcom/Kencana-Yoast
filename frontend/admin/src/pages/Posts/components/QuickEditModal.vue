@@ -42,34 +42,34 @@ const handleSave = () => {
 <template>
   <div 
     v-if="postData"
-    class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs animate-fadeIn select-none"
+    class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-xs animate-fadeIn select-none"
   >
     <!-- Modal Card -->
     <div 
-      class="bg-white rounded-md border border-gray-300 shadow-2xl w-full max-w-2xl overflow-hidden animate-scaleIn"
+      class="bg-white dark:bg-slate-900 rounded-xl border border-gray-300 dark:border-slate-800 shadow-2xl w-full max-w-2xl overflow-hidden animate-scaleIn"
       @click.stop
     >
       <!-- Modal Header -->
-      <div class="px-5 py-3.5 bg-gray-50 border-b border-gray-200 flex items-center justify-between">
+      <div class="px-5 py-3.5 bg-gray-50 dark:bg-slate-800/80 border-b border-gray-200 dark:border-slate-800 flex items-center justify-between">
         <div class="flex items-center space-x-2">
-          <span class="font-bold text-sm text-gray-800">Quick Edit</span>
-          <span class="text-xs text-gray-500 font-mono">#{{ form.id }}</span>
+          <span class="font-bold text-sm text-gray-800 dark:text-slate-100">Quick Edit</span>
+          <span class="text-xs text-gray-500 dark:text-slate-400 font-mono">#{{ form.id }}</span>
         </div>
         <button 
           @click="emit('close')" 
-          class="text-gray-400 hover:text-gray-700 p-1 rounded hover:bg-gray-200 transition-colors"
+          class="text-gray-400 dark:text-slate-400 hover:text-gray-700 dark:hover:text-white p-1 rounded hover:bg-gray-200 dark:hover:bg-slate-700 transition-colors"
         >
           <X class="w-4 h-4" />
         </button>
       </div>
 
       <!-- Modal Body -->
-      <div class="p-5 space-y-4 max-h-[80vh] overflow-y-auto text-xs text-gray-700">
+      <div class="p-5 space-y-4 max-h-[80vh] overflow-y-auto text-xs text-gray-700 dark:text-slate-200">
         <!-- Post Information Column 1 -->
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
           <!-- Title -->
           <div class="space-y-1">
-            <label class="font-semibold text-gray-800">Title</label>
+            <label class="font-semibold text-gray-800 dark:text-slate-200">Title</label>
             <input 
               type="text" 
               v-model="form.title" 
@@ -80,7 +80,7 @@ const handleSave = () => {
 
           <!-- Slug -->
           <div class="space-y-1">
-            <label class="font-semibold text-gray-800">Slug (Permalink)</label>
+            <label class="font-semibold text-gray-800 dark:text-slate-200">Slug (Permalink)</label>
             <input 
               type="text" 
               v-model="form.slug" 
@@ -91,8 +91,8 @@ const handleSave = () => {
         </div>
 
         <!-- SEO Metadata Section -->
-        <div class="p-3.5 bg-blue-50/50 border border-blue-100 rounded-md space-y-3">
-          <div class="flex items-center space-x-1.5 text-[#2271b1] font-semibold text-xs">
+        <div class="p-3.5 bg-blue-50/50 dark:bg-blue-950/30 border border-blue-100 dark:border-blue-900/50 rounded-xl space-y-3">
+          <div class="flex items-center space-x-1.5 text-[#2271b1] dark:text-blue-400 font-semibold text-xs">
             <Sparkles class="w-3.5 h-3.5" />
             <span>Kencana SEO Settings</span>
           </div>
@@ -100,7 +100,7 @@ const handleSave = () => {
           <!-- Focus Keyword & SEO Title -->
           <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
             <div class="space-y-1">
-              <label class="font-semibold text-gray-800">Focus Keyword</label>
+              <label class="font-semibold text-gray-800 dark:text-slate-200">Focus Keyword</label>
               <input 
                 type="text" 
                 v-model="form.focusKeyword" 
@@ -110,7 +110,7 @@ const handleSave = () => {
             </div>
 
             <div class="space-y-1">
-              <label class="font-semibold text-gray-800">SEO Title</label>
+              <label class="font-semibold text-gray-800 dark:text-slate-200">SEO Title</label>
               <input 
                 type="text" 
                 v-model="form.seoTitle" 
@@ -122,7 +122,7 @@ const handleSave = () => {
 
           <!-- Meta Description -->
           <div class="space-y-1">
-            <label class="font-semibold text-gray-800">Meta Description</label>
+            <label class="font-semibold text-gray-800 dark:text-slate-200">Meta Description</label>
             <textarea 
               v-model="form.metaDescription" 
               rows="2" 
@@ -134,7 +134,7 @@ const handleSave = () => {
           <!-- Canonical URL & Robots Meta -->
           <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
             <div class="space-y-1">
-              <label class="font-semibold text-gray-800">Canonical URL</label>
+              <label class="font-semibold text-gray-800 dark:text-slate-200">Canonical URL</label>
               <input 
                 type="text" 
                 v-model="form.canonicalUrl" 
@@ -144,7 +144,7 @@ const handleSave = () => {
             </div>
 
             <div class="space-y-1">
-              <label class="font-semibold text-gray-800">Robots Meta</label>
+              <label class="font-semibold text-gray-800 dark:text-slate-200">Robots Meta</label>
               <select v-model="form.robotsMeta" class="wp-select w-full text-xs">
                 <option value="index, follow">index, follow (Default)</option>
                 <option value="noindex, follow">noindex, follow</option>
@@ -158,7 +158,7 @@ const handleSave = () => {
         <!-- Status Column -->
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div class="space-y-1">
-            <label class="font-semibold text-gray-800">Status</label>
+            <label class="font-semibold text-gray-800 dark:text-slate-200">Status</label>
             <select v-model="form.status" class="wp-select w-full text-xs">
               <option value="Published">Published</option>
               <option value="Draft">Draft</option>
@@ -169,7 +169,7 @@ const handleSave = () => {
       </div>
 
       <!-- Modal Footer -->
-      <div class="px-5 py-3 bg-gray-50 border-t border-gray-200 flex items-center justify-end space-x-2">
+      <div class="px-5 py-3 bg-gray-50 dark:bg-slate-800/80 border-t border-gray-200 dark:border-slate-800 flex items-center justify-end space-x-2">
         <button 
           type="button" 
           @click="emit('close')"

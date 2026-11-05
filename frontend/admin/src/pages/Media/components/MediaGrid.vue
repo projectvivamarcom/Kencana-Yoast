@@ -41,7 +41,7 @@ const handleImgError = (e: Event) => {
     <!-- Empty state -->
     <div
       v-if="mediaItems.length === 0"
-      class="bg-white border border-wp-border rounded p-12 text-center text-gray-500 shadow-xs"
+      class="bg-white dark:bg-slate-900 border border-wp-border dark:border-slate-800 rounded p-12 text-center text-gray-500 shadow-xs"
     >
       <AlertCircle class="w-10 h-10 text-gray-300 mx-auto mb-2" />
       <p class="font-medium text-sm text-gray-700">Tidak ada media yang ditemukan</p>
@@ -55,7 +55,7 @@ const handleImgError = (e: Event) => {
         :key="item.id"
         @click="onItemClick(item)"
         :class="[
-          'bg-white border rounded shadow-xs overflow-hidden group transition-all cursor-pointer relative select-none',
+          'bg-white dark:bg-slate-900 border rounded shadow-xs overflow-hidden group transition-all cursor-pointer relative select-none',
           selectedIds?.includes(item.id)
             ? 'border-[#2271b1] ring-2 ring-[#2271b1]/40'
             : 'border-wp-border hover:border-[#2271b1] hover:shadow-md'
@@ -75,7 +75,7 @@ const handleImgError = (e: Event) => {
         </div>
 
         <!-- Thumbnail / Document Preview -->
-        <div class="aspect-square bg-gray-100 overflow-hidden relative flex items-center justify-center">
+        <div class="aspect-square bg-gray-100 dark:bg-slate-800 overflow-hidden relative flex items-center justify-center">
           <img 
             v-if="item.fileType === 'image'"
             :src="item.url" 
@@ -111,8 +111,8 @@ const handleImgError = (e: Event) => {
         </div>
 
         <!-- Caption info -->
-        <div class="p-2 text-xs bg-white">
-          <p class="font-medium text-gray-800 truncate" :title="item.title">{{ item.title }}</p>
+        <div class="p-2 text-xs bg-white dark:bg-slate-900">
+          <p class="font-medium text-gray-800 dark:text-slate-100 truncate" :title="item.title">{{ item.title }}</p>
           <div class="flex justify-between text-[10px] text-gray-400 mt-1">
             <span>{{ item.date }}</span>
             <span>{{ item.size }}</span>

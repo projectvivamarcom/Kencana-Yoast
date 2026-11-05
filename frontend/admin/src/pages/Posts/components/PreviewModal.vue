@@ -38,21 +38,21 @@ const formattedContent = computed(() => {
     @click.self="emit('close')"
   >
     <div
-      class="bg-white rounded-lg shadow-2xl max-w-4xl w-full max-h-[90vh] flex flex-col overflow-hidden animate-in fade-in zoom-in-95 duration-150"
+      class="bg-white dark:bg-slate-900 rounded-lg shadow-2xl border border-transparent dark:border-slate-800 max-w-4xl w-full max-h-[90vh] flex flex-col overflow-hidden animate-in fade-in zoom-in-95 duration-150"
     >
       <!-- Modal Header -->
-      <div class="px-6 py-3.5 bg-gray-50 border-b border-gray-200 flex items-center justify-between">
+      <div class="px-6 py-3.5 bg-gray-50 dark:bg-slate-850 border-b border-gray-200 dark:border-slate-800 flex items-center justify-between">
         <div class="flex items-center gap-2">
           <Eye class="w-4 h-4 text-[#2271b1]" />
-          <span class="font-semibold text-sm text-[#1d2327]">Post Preview</span>
-          <span class="text-xs bg-amber-100 text-amber-800 px-2 py-0.5 rounded-full font-medium">
+          <span class="font-semibold text-sm text-[#1d2327] dark:text-slate-100">Post Preview</span>
+          <span class="text-xs bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800/60 px-2 py-0.5 rounded-full font-medium">
             Draft Preview Mode
           </span>
         </div>
         <button
           type="button"
           @click="emit('close')"
-          class="text-gray-400 hover:text-gray-700 p-1 rounded-md hover:bg-gray-100 transition-colors"
+          class="text-gray-400 hover:text-gray-700 dark:text-slate-400 dark:hover:text-slate-200 p-1 rounded-md hover:bg-gray-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
         >
           <X class="w-5 h-5" />
         </button>
@@ -65,19 +65,19 @@ const formattedContent = computed(() => {
           <span
             v-for="cat in categories"
             :key="cat"
-            class="text-xs font-semibold px-2.5 py-1 bg-red-50 text-red-700 border border-red-200 rounded-full"
+            class="text-xs font-semibold px-2.5 py-1 bg-red-50 dark:bg-red-950/40 text-red-700 dark:text-red-300 border border-red-200 dark:border-red-900/60 rounded-full"
           >
             {{ cat }}
           </span>
         </div>
 
         <!-- Title -->
-        <h1 class="text-2xl sm:text-3xl font-extrabold text-gray-900 leading-[1.25] font-sans tracking-normal">
+        <h1 class="text-2xl sm:text-3xl font-extrabold text-gray-900 dark:text-white leading-[1.25] font-sans tracking-normal">
           {{ title || 'Untitled Post' }}
         </h1>
 
         <!-- Post Meta -->
-        <div class="flex flex-wrap items-center gap-4 text-xs text-gray-500 border-y border-gray-100 py-3">
+        <div class="flex flex-wrap items-center gap-4 text-xs text-gray-500 dark:text-slate-400 border-y border-gray-100 dark:border-slate-800 py-3">
           <span class="flex items-center gap-1.5">
             <User class="w-3.5 h-3.5 text-gray-400" />
             <span>{{ author || 'Admin Kencana' }}</span>
@@ -91,7 +91,7 @@ const formattedContent = computed(() => {
         <!-- Featured Image -->
         <div
           v-if="featuredImage"
-          class="rounded-lg overflow-hidden border border-gray-200 bg-gray-50 aspect-video max-h-[420px]"
+          class="rounded-lg overflow-hidden border border-gray-200 dark:border-slate-800 bg-gray-50 dark:bg-slate-850 aspect-video max-h-[420px]"
         >
           <img
             :src="featuredImage"
@@ -107,14 +107,14 @@ const formattedContent = computed(() => {
         ></div>
 
         <!-- Tags List -->
-        <div v-if="tags && tags.length > 0" class="pt-6 border-t border-gray-100">
+        <div v-if="tags && tags.length > 0" class="pt-6 border-t border-gray-100 dark:border-slate-800">
           <div class="flex items-center gap-2 flex-wrap">
             <TagIcon class="w-4 h-4 text-gray-400" />
-            <span class="text-xs font-medium text-gray-600">Tags:</span>
+            <span class="text-xs font-medium text-gray-600 dark:text-slate-400">Tags:</span>
             <span
               v-for="t in tags"
               :key="t"
-              class="text-xs px-2.5 py-0.5 bg-gray-100 text-gray-700 rounded-md border border-gray-200"
+              class="text-xs px-2.5 py-0.5 bg-gray-100 dark:bg-slate-800 text-gray-700 dark:text-slate-300 rounded-md border border-gray-200 dark:border-slate-700"
             >
               #{{ t }}
             </span>
@@ -123,7 +123,7 @@ const formattedContent = computed(() => {
       </div>
 
       <!-- Modal Footer -->
-      <div class="px-6 py-3 bg-gray-50 border-t border-gray-200 flex justify-end">
+      <div class="px-6 py-3 bg-gray-50 dark:bg-slate-850 border-t border-gray-200 dark:border-slate-800 flex justify-end">
         <button
           type="button"
           @click="emit('close')"

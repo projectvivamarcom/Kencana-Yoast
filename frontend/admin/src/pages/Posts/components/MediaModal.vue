@@ -341,17 +341,17 @@ const handleInsert = () => {
   >
     <!-- Modal Dialog Window (WordPress Media Modal) -->
     <div
-      class="bg-white w-full max-w-6xl h-[92vh] max-h-[850px] rounded shadow-2xl flex flex-col overflow-hidden border border-gray-300 animate-in zoom-in-95 duration-150 text-gray-800 text-xs"
+      class="bg-white dark:bg-slate-900 w-full max-w-6xl h-[92vh] max-h-[850px] rounded shadow-2xl flex flex-col overflow-hidden border border-gray-300 dark:border-slate-800 animate-in zoom-in-95 duration-150 text-gray-800 dark:text-slate-100 text-xs"
     >
       <!-- 1. MODAL HEADER -->
-      <div class="px-4 py-2.5 border-b border-gray-200 flex items-center justify-between bg-white shrink-0">
-        <h2 class="text-base font-semibold text-gray-800">
+      <div class="px-4 py-2.5 border-b border-gray-200 dark:border-slate-800 flex items-center justify-between bg-white dark:bg-slate-850 shrink-0">
+        <h2 class="text-base font-semibold text-gray-800 dark:text-white">
           {{ title || 'Add media' }}
         </h2>
         <button
           type="button"
           @click="emit('close')"
-          class="p-1 text-gray-400 hover:text-gray-700 hover:bg-gray-100 rounded transition-colors"
+          class="p-1 text-gray-400 hover:text-gray-700 dark:text-slate-400 dark:hover:text-slate-200 hover:bg-gray-100 dark:hover:bg-slate-800 rounded transition-colors cursor-pointer"
           title="Close dialog"
         >
           <X class="w-5 h-5" />
@@ -361,14 +361,14 @@ const handleInsert = () => {
       <!-- 2. MODAL BODY (Main Content + Details Panel) -->
       <div class="flex-1 flex overflow-hidden min-h-0">
         <!-- MAIN AREA: Tabs & Media Content -->
-        <div class="flex-1 flex flex-col min-w-0 bg-white border-r border-gray-200 overflow-hidden">
+        <div class="flex-1 flex flex-col min-w-0 bg-white dark:bg-slate-900 border-r border-gray-200 dark:border-slate-800 overflow-hidden">
           <!-- TABS: Upload Files vs Media Library -->
-          <div class="px-5 pt-3 flex items-center space-x-6 border-b border-gray-200 shrink-0 bg-white">
+          <div class="px-5 pt-3 flex items-center space-x-6 border-b border-gray-200 dark:border-slate-800 shrink-0 bg-white dark:bg-slate-850">
             <button
               type="button"
               @click="activeTab = 'upload'"
               class="pb-2.5 text-xs font-medium border-b-2 transition-all cursor-pointer"
-              :class="activeTab === 'upload' ? 'border-[#2271b1] text-[#2271b1] font-semibold' : 'border-transparent text-gray-600 hover:text-gray-900'"
+              :class="activeTab === 'upload' ? 'border-[#2271b1] dark:border-blue-500 text-[#2271b1] dark:text-blue-400 font-semibold' : 'border-transparent text-gray-600 dark:text-slate-400 hover:text-gray-900 dark:hover:text-slate-200'"
             >
               Upload files
             </button>
@@ -376,7 +376,7 @@ const handleInsert = () => {
               type="button"
               @click="activeTab = 'library'"
               class="pb-2.5 text-xs font-medium border-b-2 transition-all cursor-pointer"
-              :class="activeTab === 'library' ? 'border-[#2271b1] text-[#2271b1] font-semibold' : 'border-transparent text-gray-600 hover:text-gray-900'"
+              :class="activeTab === 'library' ? 'border-[#2271b1] dark:border-blue-500 text-[#2271b1] dark:text-blue-400 font-semibold' : 'border-transparent text-gray-600 dark:text-slate-400 hover:text-gray-900 dark:hover:text-slate-200'"
             >
               Media Library
             </button>
@@ -401,17 +401,17 @@ const handleInsert = () => {
 
             <div
               class="w-full max-w-xl p-10 border-2 border-dashed rounded-lg flex flex-col items-center justify-center transition-all cursor-pointer select-none"
-              :class="isDragging ? 'border-[#2271b1] bg-blue-50/50 scale-[1.01]' : 'border-gray-300 hover:border-[#2271b1] hover:bg-gray-50/60'"
+              :class="isDragging ? 'border-[#2271b1] dark:border-blue-500 bg-blue-50/50 dark:bg-blue-950/40 scale-[1.01]' : 'border-gray-300 dark:border-slate-700 hover:border-[#2271b1] hover:bg-gray-50/60 dark:hover:bg-slate-800/60'"
               @click="triggerFileInput"
             >
-              <div class="w-16 h-16 rounded-full bg-blue-50 text-[#2271b1] flex items-center justify-center mb-4 shadow-2xs">
+              <div class="w-16 h-16 rounded-full bg-blue-50 dark:bg-blue-950/60 text-[#2271b1] dark:text-blue-400 flex items-center justify-center mb-4 shadow-2xs">
                 <Loader2 v-if="isUploading" class="w-8 h-8 animate-spin" />
                 <UploadCloud v-else class="w-8 h-8" />
               </div>
-              <h3 class="text-base font-semibold text-gray-800 mb-1">
+              <h3 class="text-base font-semibold text-gray-800 dark:text-slate-100 mb-1">
                 {{ isUploading ? 'Mengunggah file ke Media Library...' : 'Drop files to upload' }}
               </h3>
-              <p class="text-xs text-gray-500 mb-4 max-w-sm">
+              <p class="text-xs text-gray-500 dark:text-slate-400 mb-4 max-w-sm">
                 Tarik dan lepas file di sini, atau klik tombol di bawah untuk memilih file dari komputer Anda.
               </p>
               <button
@@ -423,7 +423,7 @@ const handleInsert = () => {
                 <span v-if="isUploading">Sedang Mengunggah...</span>
                 <span v-else>Select Files</span>
               </button>
-              <p class="text-[11px] text-gray-400 mt-4">
+              <p class="text-[11px] text-gray-400 dark:text-slate-500 mt-4">
                 Maximum upload file size: <strong>50 MB</strong>. Format didukung: JPG, PNG, WEBP, SVG, PDF, DOC, XLS, MP4.
               </p>
             </div>
@@ -432,16 +432,16 @@ const handleInsert = () => {
           <!-- TAB 2: MEDIA LIBRARY GRID -->
           <div v-else class="flex-1 flex flex-col min-h-0 overflow-hidden">
             <!-- Filter Bar -->
-            <div class="px-3.5 py-2 flex items-center justify-between flex-wrap gap-2 border-b border-gray-200 shrink-0 bg-white text-xs">
+            <div class="px-3.5 py-2 flex items-center justify-between flex-wrap gap-2 border-b border-gray-200 dark:border-slate-800 shrink-0 bg-white dark:bg-slate-850 text-xs">
               <div class="flex items-center space-x-2">
                 <!-- Grid / List Switcher -->
-                <div class="flex items-center border border-gray-300 rounded overflow-hidden">
+                <div class="flex items-center border border-gray-300 dark:border-slate-700 rounded overflow-hidden">
                   <button
                     type="button"
                     @click="viewMode = 'grid'"
                     :class="[
                       'p-1.5 transition-colors',
-                      viewMode === 'grid' ? 'bg-[#2271b1] text-white' : 'bg-white text-gray-600 hover:bg-gray-100'
+                      viewMode === 'grid' ? 'bg-[#2271b1] text-white' : 'bg-white dark:bg-slate-800 text-gray-600 dark:text-slate-300 hover:bg-gray-100 dark:hover:bg-slate-700'
                     ]"
                     title="Grid view"
                   >
@@ -453,7 +453,7 @@ const handleInsert = () => {
                     @click="viewMode = 'list'"
                     :class="[
                       'p-1.5 transition-colors',
-                      viewMode === 'list' ? 'bg-[#2271b1] text-white' : 'bg-white text-gray-600 hover:bg-gray-100'
+                      viewMode === 'list' ? 'bg-[#2271b1] text-white' : 'bg-white dark:bg-slate-800 text-gray-600 dark:text-slate-300 hover:bg-gray-100 dark:hover:bg-slate-700'
                     ]"
                     title="List view"
                   >
@@ -464,7 +464,7 @@ const handleInsert = () => {
                 <!-- Filter by type -->
                 <select
                   v-model="filterType"
-                  class="bg-white border border-gray-300 rounded px-2.5 py-1 text-xs text-gray-700 hover:border-gray-400 focus:outline-none focus:border-[#2271b1] h-7 cursor-pointer"
+                  class="bg-white dark:bg-slate-800 border border-gray-300 dark:border-slate-700 rounded px-2.5 py-1 text-xs text-gray-700 dark:text-slate-200 hover:border-gray-400 focus:outline-none focus:border-[#2271b1] h-7 cursor-pointer"
                 >
                   <option value="all">All media items</option>
                   <option value="image">Images</option>
@@ -476,7 +476,7 @@ const handleInsert = () => {
                 <!-- Filter by date -->
                 <select
                   v-model="filterDate"
-                  class="bg-white border border-gray-300 rounded px-2.5 py-1 text-xs text-gray-700 hover:border-gray-400 focus:outline-none focus:border-[#2271b1] h-7 cursor-pointer"
+                  class="bg-white dark:bg-slate-800 border border-gray-300 dark:border-slate-700 rounded px-2.5 py-1 text-xs text-gray-700 dark:text-slate-200 hover:border-gray-400 focus:outline-none focus:border-[#2271b1] h-7 cursor-pointer"
                 >
                   <option value="all">All dates</option>
                   <option v-for="d in availableDates" :key="d" :value="d">
@@ -492,7 +492,7 @@ const handleInsert = () => {
                     v-model="searchQuery"
                     type="text"
                     placeholder="Search media..."
-                    class="w-full pl-7 pr-6 py-1 border border-gray-300 rounded text-xs outline-none focus:border-[#2271b1] h-7"
+                    class="w-full pl-7 pr-6 py-1 border border-gray-300 dark:border-slate-700 rounded text-xs bg-white dark:bg-slate-800 text-gray-800 dark:text-slate-100 outline-none focus:border-[#2271b1] h-7"
                   />
                   <Search class="w-3.5 h-3.5 text-gray-400 absolute left-2 top-1/2 -translate-y-1/2 pointer-events-none" />
                   <button
@@ -631,11 +631,11 @@ const handleInsert = () => {
         </div>
 
         <!-- RIGHT SIDEBAR: ATTACHMENT DETAILS PANEL -->
-        <div class="w-80 bg-gray-50/80 shrink-0 flex flex-col overflow-y-auto border-l border-gray-200">
+        <div class="w-80 bg-gray-50/80 dark:bg-slate-900 shrink-0 flex flex-col overflow-y-auto border-l border-gray-200 dark:border-slate-800">
           <div v-if="selectedItem" class="p-3.5 space-y-3.5">
             <!-- Sidebar Header with < > Navigation & Auto-save Status -->
-            <div class="pb-2.5 border-b border-gray-200 flex items-center justify-between">
-              <h3 class="text-[11px] font-bold uppercase tracking-wider text-gray-600">
+            <div class="pb-2.5 border-b border-gray-200 dark:border-slate-800 flex items-center justify-between">
+              <h3 class="text-[11px] font-bold uppercase tracking-wider text-gray-600 dark:text-slate-400">
                 ATTACHMENT DETAILS
               </h3>
               <div class="flex items-center space-x-2">
@@ -712,14 +712,14 @@ const handleInsert = () => {
             <div class="space-y-2.5 text-xs">
               <!-- Alt Text -->
               <div class="space-y-1">
-                <label class="block font-semibold text-gray-700 text-xs">
+                <label class="block font-semibold text-gray-700 dark:text-slate-300 text-xs">
                   Alternative Text (Alt Text)
                 </label>
                 <input
                   v-model="editAltText"
                   type="text"
                   @input="triggerAutoSave"
-                  class="w-full px-2.5 py-1.5 border border-gray-300 rounded focus:border-[#2271b1] focus:ring-1 focus:ring-[#2271b1] text-xs outline-none bg-white"
+                  class="w-full px-2.5 py-1.5 border border-gray-300 dark:border-slate-700 rounded focus:border-[#2271b1] focus:ring-1 focus:ring-[#2271b1] text-xs outline-none bg-white dark:bg-slate-800 text-gray-800 dark:text-slate-100"
                   placeholder="Deskripsikan gambar untuk SEO dan aksesibilitas"
                 />
                 <p class="text-[10px] text-gray-400">
@@ -729,48 +729,48 @@ const handleInsert = () => {
 
               <!-- Title -->
               <div class="space-y-1">
-                <label class="block font-semibold text-gray-700 text-xs">
+                <label class="block font-semibold text-gray-700 dark:text-slate-300 text-xs">
                   Title
                 </label>
                 <input
                   v-model="editTitle"
                   type="text"
                   @input="triggerAutoSave"
-                  class="w-full px-2.5 py-1.5 border border-gray-300 rounded focus:border-[#2271b1] focus:ring-1 focus:ring-[#2271b1] text-xs outline-none bg-white"
+                  class="w-full px-2.5 py-1.5 border border-gray-300 dark:border-slate-700 rounded focus:border-[#2271b1] focus:ring-1 focus:ring-[#2271b1] text-xs outline-none bg-white dark:bg-slate-800 text-gray-800 dark:text-slate-100"
                 />
               </div>
 
               <!-- Caption -->
               <div class="space-y-1">
-                <label class="block font-semibold text-gray-700 text-xs">
+                <label class="block font-semibold text-gray-700 dark:text-slate-300 text-xs">
                   Caption
                 </label>
                 <textarea
                   v-model="editCaption"
                   rows="2"
                   @input="triggerAutoSave"
-                  class="w-full px-2.5 py-1.5 border border-gray-300 rounded focus:border-[#2271b1] focus:ring-1 focus:ring-[#2271b1] text-xs outline-none bg-white resize-none"
+                  class="w-full px-2.5 py-1.5 border border-gray-300 dark:border-slate-700 rounded focus:border-[#2271b1] focus:ring-1 focus:ring-[#2271b1] text-xs outline-none bg-white dark:bg-slate-800 text-gray-800 dark:text-slate-100 resize-none"
                   placeholder="Keterangan teks yang tampil di bawah gambar"
                 />
               </div>
 
               <!-- Description -->
               <div class="space-y-1">
-                <label class="block font-semibold text-gray-700 text-xs">
+                <label class="block font-semibold text-gray-700 dark:text-slate-300 text-xs">
                   Description
                 </label>
                 <textarea
                   v-model="editDescription"
                   rows="2"
                   @input="triggerAutoSave"
-                  class="w-full px-2.5 py-1.5 border border-gray-300 rounded focus:border-[#2271b1] focus:ring-1 focus:ring-[#2271b1] text-xs outline-none bg-white resize-none"
+                  class="w-full px-2.5 py-1.5 border border-gray-300 dark:border-slate-700 rounded focus:border-[#2271b1] focus:ring-1 focus:ring-[#2271b1] text-xs outline-none bg-white dark:bg-slate-800 text-gray-800 dark:text-slate-100 resize-none"
                   placeholder="Catatan atau deskripsi lengkap tentang media ini"
                 />
               </div>
 
               <!-- File URL with Copy -->
               <div class="space-y-1 pt-1 border-t border-gray-200">
-                <label class="block font-semibold text-gray-700 text-xs">
+                <label class="block font-semibold text-gray-700 dark:text-slate-300 text-xs">
                   File URL
                 </label>
                 <div class="flex items-center space-x-1.5">
@@ -778,12 +778,12 @@ const handleInsert = () => {
                     :value="selectedItem.url"
                     readonly
                     type="text"
-                    class="flex-1 px-2.5 py-1.5 bg-gray-100 border border-gray-300 rounded text-gray-600 text-xs outline-none select-all font-mono text-[10px]"
+                    class="flex-1 px-2.5 py-1.5 bg-gray-100 dark:bg-slate-800 border border-gray-300 dark:border-slate-700 rounded text-gray-600 dark:text-slate-300 text-xs outline-none select-all font-mono text-[10px]"
                   />
                   <button
                     type="button"
                     @click="copyFileUrl"
-                    class="px-2.5 py-1.5 border border-gray-300 hover:bg-gray-100 rounded text-gray-700 flex items-center space-x-1 shrink-0 transition-colors cursor-pointer bg-white"
+                    class="px-2.5 py-1.5 border border-gray-300 dark:border-slate-700 hover:bg-gray-100 dark:hover:bg-slate-750 rounded text-gray-700 dark:text-slate-200 flex items-center space-x-1 shrink-0 transition-colors cursor-pointer bg-white dark:bg-slate-800"
                     :title="isCopied ? 'Copied!' : 'Copy URL'"
                   >
                     <CheckCheck v-if="isCopied" class="w-3.5 h-3.5 text-emerald-600" />
@@ -816,17 +816,17 @@ const handleInsert = () => {
             </div>
 
             <!-- ATTACHMENT DISPLAY SETTINGS -->
-            <div class="pt-3 border-t border-gray-200 space-y-2.5 text-xs">
+            <div class="pt-3 border-t border-gray-200 dark:border-slate-800 space-y-2.5 text-xs">
               <h4 class="text-[10px] font-bold uppercase tracking-wider text-gray-500">
                 ATTACHMENT DISPLAY SETTINGS
               </h4>
 
               <!-- Alignment -->
               <div class="flex items-center justify-between">
-                <label class="text-[11px] text-gray-600">Alignment</label>
+                <label class="text-[11px] text-gray-600 dark:text-slate-400">Alignment</label>
                 <select
                   v-model="attachmentAlign"
-                  class="bg-white border border-gray-300 rounded px-2 py-0.5 text-xs text-gray-700 focus:outline-none focus:border-[#2271b1] h-6 w-36 cursor-pointer"
+                  class="bg-white dark:bg-slate-800 border border-gray-300 dark:border-slate-700 rounded px-2 py-0.5 text-xs text-gray-700 dark:text-slate-200 focus:outline-none focus:border-[#2271b1] h-6 w-36 cursor-pointer"
                 >
                   <option value="center">Center</option>
                   <option value="left">Left</option>
@@ -837,10 +837,10 @@ const handleInsert = () => {
 
               <!-- Link To -->
               <div class="flex items-center justify-between">
-                <label class="text-[11px] text-gray-600">Link To</label>
+                <label class="text-[11px] text-gray-600 dark:text-slate-400">Link To</label>
                 <select
                   v-model="attachmentLinkTo"
-                  class="bg-white border border-gray-300 rounded px-2 py-0.5 text-xs text-gray-700 focus:outline-none focus:border-[#2271b1] h-6 w-36 cursor-pointer"
+                  class="bg-white dark:bg-slate-800 border border-gray-300 dark:border-slate-700 rounded px-2 py-0.5 text-xs text-gray-700 dark:text-slate-200 focus:outline-none focus:border-[#2271b1] h-6 w-36 cursor-pointer"
                 >
                   <option value="none">None</option>
                   <option value="media">Media File</option>
@@ -860,10 +860,10 @@ const handleInsert = () => {
 
               <!-- Size -->
               <div class="flex items-center justify-between">
-                <label class="text-[11px] text-gray-600">Size</label>
+                <label class="text-[11px] text-gray-600 dark:text-slate-400">Size</label>
                 <select
                   v-model="attachmentSize"
-                  class="bg-white border border-gray-300 rounded px-2 py-0.5 text-xs text-gray-700 focus:outline-none focus:border-[#2271b1] h-6 w-36 cursor-pointer"
+                  class="bg-white dark:bg-slate-800 border border-gray-300 dark:border-slate-700 rounded px-2 py-0.5 text-xs text-gray-700 dark:text-slate-200 focus:outline-none focus:border-[#2271b1] h-6 w-36 cursor-pointer"
                 >
                   <option value="full">Full Size</option>
                   <option value="large">Large (600px)</option>
@@ -883,7 +883,7 @@ const handleInsert = () => {
       </div>
 
       <!-- 3. MODAL FOOTER BAR -->
-      <div class="px-4 py-2.5 bg-gray-50 border-t border-gray-200 flex items-center justify-between shrink-0 select-none">
+      <div class="px-4 py-2.5 bg-gray-50 dark:bg-slate-850 border-t border-gray-200 dark:border-slate-800 flex items-center justify-between shrink-0 select-none">
         <!-- Left Selection Indicator -->
         <div class="flex items-center space-x-2">
           <div v-if="selectedItem" class="flex items-center space-x-2">
@@ -898,7 +898,7 @@ const handleInsert = () => {
                 <FileText class="w-4 h-4 text-rose-500" />
               </div>
             </div>
-            <span class="text-xs text-gray-600 font-medium">
+            <span class="text-xs text-gray-600 dark:text-slate-300 font-medium">
               1 item selected
             </span>
             <button

@@ -59,13 +59,13 @@ const removeTag = (name: string) => {
 </script>
 
 <template>
-  <div class="bg-white border border-[#c3c4c7] rounded-[3px] shadow-xs mb-4">
+  <div class="bg-white dark:bg-slate-900 border border-[#c3c4c7] dark:border-slate-800 rounded-[3px] shadow-xs mb-4">
     <!-- Header -->
     <div
       @click="isOpen = !isOpen"
-      class="flex items-center justify-between px-3.5 py-2.5 bg-white border-b border-[#c3c4c7] cursor-pointer select-none"
+      class="flex items-center justify-between px-3.5 py-2.5 bg-white dark:bg-slate-900 border-b border-[#c3c4c7] dark:border-slate-800 cursor-pointer select-none"
     >
-      <span class="font-semibold text-[13px] text-[#1d2327]">Tags</span>
+      <span class="font-semibold text-[13px] text-[#1d2327] dark:text-slate-100">Tags</span>
       <button type="button" class="text-gray-500 hover:text-gray-800">
         <ChevronUp v-if="isOpen" class="w-4 h-4 text-[#50575e]" />
         <ChevronDown v-else class="w-4 h-4 text-[#50575e]" />
@@ -81,12 +81,12 @@ const removeTag = (name: string) => {
           v-model="inputTag"
           @keyup.enter="addTag()"
           placeholder="Add new tag"
-          class="flex-1 border border-[#8c8f94] rounded-[3px] px-2.5 py-1 text-[13px] bg-white text-[#2c3338] outline-none focus:border-[#2271b1]"
+          class="flex-1 border border-[#8c8f94] dark:border-slate-700 rounded-[3px] px-2.5 py-1 text-[13px] bg-white dark:bg-slate-800 text-[#2c3338] dark:text-slate-100 outline-none focus:border-[#2271b1]"
         />
         <button
           type="button"
           @click="addTag()"
-          class="border border-[#8c8f94] bg-[#f6f7f7] hover:bg-[#f0f0f1] text-[#2c3338] px-3.5 py-1 text-[13px] rounded-[3px] font-normal cursor-pointer transition-colors shadow-2xs"
+          class="border border-[#8c8f94] dark:border-slate-700 bg-[#f6f7f7] dark:bg-slate-800 hover:bg-[#f0f0f1] dark:hover:bg-slate-700 text-[#2c3338] dark:text-slate-200 px-3.5 py-1 text-[13px] rounded-[3px] font-normal cursor-pointer transition-colors shadow-2xs"
         >
           Add
         </button>
@@ -100,7 +100,7 @@ const removeTag = (name: string) => {
         <span
           v-for="tag in selectedTags"
           :key="tag"
-          class="bg-[#f0f0f1] border border-[#dcdcde] text-[#2c3338] text-[12px] px-2.5 py-1 rounded-[3px] inline-flex items-center gap-1.5 font-normal select-none"
+          class="bg-[#f0f0f1] dark:bg-slate-800 border border-[#dcdcde] dark:border-slate-700 text-[#2c3338] dark:text-slate-200 text-[12px] px-2.5 py-1 rounded-[3px] inline-flex items-center gap-1.5 font-normal select-none"
         >
           <span>{{ tag }}</span>
           <button
@@ -115,7 +115,7 @@ const removeTag = (name: string) => {
       </div>
 
       <!-- Most Used Tags Suggestion -->
-      <div class="pt-2 border-t border-[#f0f0f1]">
+      <div class="pt-2 border-t border-[#f0f0f1] dark:border-slate-800">
         <span class="text-[12px] text-[#646970] block mb-1.5">Most used tags:</span>
         <div class="flex flex-wrap gap-x-2 gap-y-1">
           <button

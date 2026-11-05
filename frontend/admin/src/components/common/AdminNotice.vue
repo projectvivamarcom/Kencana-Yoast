@@ -74,7 +74,7 @@ const noticeClass = computed(() => {
     <button 
       v-if="dismissible" 
       @click="emit('dismiss')" 
-      class="text-gray-400 hover:text-gray-700 cursor-pointer p-0.5"
+      class="text-gray-400 hover:text-gray-700 dark:text-slate-400 dark:hover:text-slate-200 cursor-pointer p-0.5"
       aria-label="Tutup notifikasi"
     >
       <X class="w-3.5 h-3.5" />

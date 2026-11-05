@@ -1318,18 +1318,18 @@ const cleanHtmlFormatting = () => {
         :value="title"
         @input="emit('update:title', ($event.target as HTMLInputElement).value)"
                 placeholder="Add title"
-        class="w-full text-xl sm:text-2xl font-bold sm:font-extrabold font-sans tracking-normal px-3 py-2 bg-white border border-wp-border rounded shadow-xs focus:outline-none focus:border-wp-blue focus:ring-1 focus:ring-wp-blue placeholder-gray-400"
+        class="w-full text-xl sm:text-2xl font-bold sm:font-extrabold font-sans tracking-normal px-3 py-2 bg-white dark:bg-slate-900 border border-wp-border dark:border-slate-800 rounded shadow-xs focus:outline-none focus:border-wp-blue focus:ring-1 focus:ring-wp-blue placeholder-gray-400 dark:placeholder-slate-500 text-slate-900 dark:text-slate-100"
       />
     </div>
 
     <!-- Permalink (Slug) row -->
-    <div class="flex items-center flex-wrap gap-1 text-xs text-wp-textMuted bg-gray-50/80 px-3 py-1.5 rounded border border-gray-200">
-      <span class="font-semibold text-gray-700">Permalink:</span>
+    <div class="flex items-center flex-wrap gap-1 text-xs text-wp-textMuted dark:text-slate-400 bg-gray-50/80 dark:bg-slate-800/60 px-3 py-1.5 rounded border border-gray-200 dark:border-slate-700">
+      <span class="font-semibold text-gray-700 dark:text-slate-300">Permalink:</span>
       <span class="text-gray-500">/articles/</span>
 
       <!-- Display or Edit mode for slug -->
       <template v-if="!isEditingSlug">
-        <span class="font-medium text-gray-800 bg-white px-1.5 py-0.5 border border-gray-300 rounded">
+        <span class="font-medium text-gray-800 dark:text-slate-200 bg-white dark:bg-slate-900 px-1.5 py-0.5 border border-gray-300 dark:border-slate-700 rounded">
           {{ slug || 'your-slug-here' }}
         </span>
         <button
@@ -1371,12 +1371,12 @@ const cleanHtmlFormatting = () => {
     </div>
 
     <!-- Content Editor Container -->
-    <div class="bg-white border border-wp-border rounded shadow-xs overflow-hidden">
+    <div class="bg-white dark:bg-slate-900 border border-wp-border dark:border-slate-800 rounded shadow-xs overflow-hidden">
       
       <!-- ==================================================== -->
       <!-- WORDPRESS CLASSIC EDITOR 2-ROW TOOLBAR (User Image)  -->
       <!-- ==================================================== -->
-      <div class="wp-editor-toolbar bg-gray-50 border-b border-wp-border divide-y divide-gray-200 select-none">
+      <div class="wp-editor-toolbar bg-gray-50 dark:bg-slate-800/80 border-b border-wp-border dark:border-slate-800 divide-y divide-gray-200 dark:divide-slate-700 select-none">
         
         <!-- ROW 1: Standard Formatting Toolbar -->
         <div class="px-3 py-1.5 flex items-center justify-between flex-wrap gap-1.5">
@@ -1387,7 +1387,7 @@ const cleanHtmlFormatting = () => {
               <select
                 v-model="currentBlockFormat"
                 @change="handleFormatBlock(currentBlockFormat)"
-                class="bg-white border border-gray-300 rounded px-2 py-0.5 text-xs text-gray-700 font-medium hover:border-gray-400 focus:outline-none focus:border-wp-blue shadow-2xs h-7 cursor-pointer"
+                class="bg-white dark:bg-slate-800 border border-gray-300 dark:border-slate-700 rounded px-2 py-0.5 text-xs text-gray-700 dark:text-slate-200 font-medium hover:border-gray-400 focus:outline-none focus:border-wp-blue shadow-2xs h-7 cursor-pointer"
               >
                 <option value="p">Paragraph</option>
                 <option value="h1">Heading 1</option>
@@ -1532,12 +1532,12 @@ const cleanHtmlFormatting = () => {
           </div>
 
           <!-- Mode Toggle: Visual vs Code (HTML) -->
-          <div class="flex items-center space-x-1 border border-gray-300 rounded bg-white p-0.5 text-xs">
+          <div class="flex items-center space-x-1 border border-gray-300 dark:border-slate-700 rounded bg-white dark:bg-slate-800 p-0.5 text-xs">
             <button
               type="button"
               @click="setMode('visual')"
               class="px-2.5 py-1 rounded transition-colors"
-              :class="mode === 'visual' ? 'bg-wp-blue text-white font-medium shadow-xs' : 'text-gray-600 hover:text-gray-900'"
+              :class="mode === 'visual' ? 'bg-wp-blue text-white font-medium shadow-xs' : 'text-gray-600 dark:text-slate-400 hover:text-gray-900 dark:hover:text-white'"
             >
               Visual
             </button>
@@ -1545,7 +1545,7 @@ const cleanHtmlFormatting = () => {
               type="button"
               @click="setMode('code')"
               class="px-2.5 py-1 rounded transition-colors"
-              :class="mode === 'code' ? 'bg-wp-blue text-white font-medium shadow-xs' : 'text-gray-600 hover:text-gray-900'"
+              :class="mode === 'code' ? 'bg-wp-blue text-white font-medium shadow-xs' : 'text-gray-600 dark:text-slate-400 hover:text-gray-900 dark:hover:text-white'"
             >
               Code (HTML)
             </button>
@@ -1553,7 +1553,7 @@ const cleanHtmlFormatting = () => {
         </div>
 
         <!-- ROW 2: Advanced Formatting (The Kitchen Sink) -->
-        <div v-show="showKitchenSink" class="px-3 py-1 flex items-center flex-wrap gap-1 text-gray-700 bg-gray-50/70">
+        <div v-show="showKitchenSink" class="px-3 py-1 flex items-center flex-wrap gap-1 text-gray-700 dark:text-slate-300 bg-gray-50/70 dark:bg-slate-800/50">
           
           <!-- 1. Strikethrough (ABC) -->
           <button
@@ -1750,7 +1750,7 @@ const cleanHtmlFormatting = () => {
           @keyup="saveCurrentEditorSelection"
           @scroll="updateOverlayPosition"
           data-placeholder="Mulai tulis artikel atau konten seputar properti dan baja ringan Kencana di sini..."
-          class="wp-visual-editor article-content w-full p-4 min-h-[380px] max-h-[650px] overflow-y-auto focus:outline-none text-gray-800 text-base leading-normal font-sans tracking-normal"
+          class="wp-visual-editor article-content w-full p-4 min-h-[380px] max-h-[650px] overflow-y-auto focus:outline-none text-gray-800 dark:text-slate-100 text-base leading-normal font-sans tracking-normal bg-white dark:bg-slate-900"
         ></div>
 
         <!-- ==================================================== -->
@@ -1998,10 +1998,10 @@ const cleanHtmlFormatting = () => {
       </div>
 
       <!-- Editor Footer: Word Count, Char Count, Reading Time -->
-      <div class="bg-gray-50 border-t border-wp-border px-4 py-2 flex items-center justify-between text-xs text-wp-textMuted select-none">
+      <div class="bg-gray-50 dark:bg-slate-800/80 border-t border-wp-border dark:border-slate-800 px-4 py-2 flex items-center justify-between text-xs text-wp-textMuted dark:text-slate-400 select-none">
         <div class="flex items-center space-x-4">
-          <span>Word count: <strong class="text-gray-800 font-semibold">{{ wordCount }}</strong></span>
-          <span>Characters: <strong class="text-gray-800 font-semibold">{{ charCount }}</strong></span>
+          <span>Word count: <strong class="text-gray-800 dark:text-slate-200 font-semibold">{{ wordCount }}</strong></span>
+          <span>Characters: <strong class="text-gray-800 dark:text-slate-200 font-semibold">{{ charCount }}</strong></span>
         </div>
         <div class="text-gray-500 font-medium">
           Reading time: <strong class="text-gray-700">{{ readingTime }}</strong>
@@ -2017,9 +2017,9 @@ const cleanHtmlFormatting = () => {
       class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs select-none"
       @click.self="showLinkModal = false"
     >
-      <div class="bg-white rounded-md shadow-2xl max-w-lg w-full overflow-hidden border border-gray-300 animate-in fade-in zoom-in-95 duration-150">
-        <div class="bg-gray-100/80 px-4 py-2.5 border-b border-gray-200 flex items-center justify-between">
-          <h3 class="font-bold text-gray-800 text-sm">Insert/edit link</h3>
+      <div class="bg-white dark:bg-slate-900 rounded-xl shadow-2xl max-w-lg w-full overflow-hidden border border-gray-300 dark:border-slate-800 animate-in fade-in zoom-in-95 duration-150">
+        <div class="bg-gray-100/80 dark:bg-slate-800/80 px-4 py-2.5 border-b border-gray-200 dark:border-slate-800 flex items-center justify-between">
+          <h3 class="font-bold text-gray-800 dark:text-slate-100 text-sm">Insert/edit link</h3>
           <button 
             type="button"
             @click="showLinkModal = false" 
@@ -2104,7 +2104,7 @@ const cleanHtmlFormatting = () => {
           </div>
         </div>
 
-        <div class="bg-gray-50 px-4 py-2.5 border-t border-gray-200 flex items-center justify-between">
+        <div class="bg-gray-50 dark:bg-slate-800/80 px-4 py-2.5 border-t border-gray-200 dark:border-slate-800 flex items-center justify-between">
           <button
             type="button"
             @click="showLinkModal = false"
@@ -2132,7 +2132,7 @@ const cleanHtmlFormatting = () => {
       @click.self="showHelpModal = false"
     >
       <div class="bg-white rounded-md shadow-2xl max-w-md w-full overflow-hidden border border-gray-300 animate-in fade-in zoom-in-95 duration-150">
-        <div class="bg-gray-100/80 px-4 py-2.5 border-b border-gray-200 flex items-center justify-between">
+        <div class="bg-gray-100/80 dark:bg-slate-800/80 px-4 py-2.5 border-b border-gray-200 dark:border-slate-800 flex items-center justify-between">
           <h3 class="font-bold text-gray-800 text-sm flex items-center space-x-1.5">
             <HelpCircle class="w-4 h-4 text-wp-blue" />
             <span>Keyboard Shortcuts</span>

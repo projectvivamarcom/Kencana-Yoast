@@ -34,6 +34,10 @@ const router = useRouter()
 const postStore = usePostStore()
 const authStore = useAuthStore()
 
+const baseUrl = (import.meta.env.BASE_URL || '/admin/').replace(/\/$/, '') + '/'
+const logoLight = `${baseUrl}assets/img/Logo-Kencana-Ahlinya-Baja-Ringan.webp`
+const logoDark = `${baseUrl}assets/img/Logo-Kencana-Ahlinya-Baja-Ringan-putih.webp`
+
 const showUserDropdown = ref(false)
 const showNewDropdown = ref(false)
 
@@ -133,12 +137,12 @@ function triggerQuickAction(action: 'article' | 'product' | 'career' | 'branch' 
           <!-- Official Kencana Logo (Light & Dark Mode) -->
           <div class="h-8 sm:h-9 flex items-center">
             <img 
-              src="/assets/img/Logo-Kencana-Ahlinya-Baja-Ringan.webp" 
+              :src="logoLight" 
               alt="Kencana" 
               class="h-7 sm:h-8 w-auto object-contain dark:hidden transition-transform group-hover:scale-[1.02]"
             />
             <img 
-              src="/assets/img/Logo-Kencana-Ahlinya-Baja-Ringan-putih.webp" 
+              :src="logoDark" 
               alt="Kencana" 
               class="h-7 sm:h-8 w-auto object-contain hidden dark:block transition-transform group-hover:scale-[1.02]"
             />

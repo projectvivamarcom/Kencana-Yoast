@@ -110,20 +110,20 @@ const formatDate = (dateStr?: string) => {
 </script>
 
 <template>
-  <div class="bg-white border border-slate-200 rounded-xl shadow-xs overflow-hidden w-full">
+  <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl shadow-xs overflow-hidden w-full">
     <!-- Top Table Control Bar -->
-    <div class="px-4 py-3 bg-slate-50/80 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3 text-xs select-none">
+    <div class="px-4 py-3 bg-slate-50/80 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3 text-xs select-none">
       <!-- Left: View Mode Toggle (3 Pilihan Tampilan) -->
       <div class="flex items-center gap-2 flex-wrap">
-        <span class="font-medium text-slate-600">Pilihan Tampilan:</span>
-        <div class="inline-flex rounded-lg border border-slate-200 bg-white p-0.5 shadow-2xs">
+        <span class="font-medium text-slate-600 dark:text-slate-300">Pilihan Tampilan:</span>
+        <div class="inline-flex rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 p-0.5 shadow-2xs">
           <!-- Mode 1: Ringkas (Pas 1 Layar) -->
           <button 
             type="button"
             @click="viewMode = 'compact'" 
             :class="viewMode === 'compact' 
               ? 'bg-[#2271b1] text-white font-medium shadow-xs' 
-              : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'"
+              : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-50 dark:hover:bg-slate-700/60'"
             class="px-2.5 py-1.5 rounded-md text-xs transition-colors flex items-center gap-1.5 cursor-pointer"
             title="Tampilan ringkas, rapi, dan pas 1 layar tanpa scroll ke samping"
           >
@@ -137,7 +137,7 @@ const formatDate = (dateStr?: string) => {
             @click="viewMode = 'card'" 
             :class="viewMode === 'card' 
               ? 'bg-[#2271b1] text-white font-medium shadow-xs' 
-              : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'"
+              : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-50 dark:hover:bg-slate-700/60'"
             class="px-2.5 py-1.5 rounded-md text-xs transition-colors flex items-center gap-1.5 cursor-pointer"
             title="Tampilkan kartu Google Snippet lengkap ke bawah tanpa scroll samping"
           >
@@ -151,7 +151,7 @@ const formatDate = (dateStr?: string) => {
             @click="viewMode = 'columns'" 
             :class="viewMode === 'columns' 
               ? 'bg-[#2271b1] text-white font-medium shadow-xs' 
-              : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'"
+              : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-50 dark:hover:bg-slate-700/60'"
             class="px-2.5 py-1.5 rounded-md text-xs transition-colors flex items-center gap-1.5 cursor-pointer"
             title="Tampilkan view kolom tabel lengkap sebelumnya (Kata Kunci, SEO Title, Meta Desc, Tags)"
           >
@@ -162,7 +162,7 @@ const formatDate = (dateStr?: string) => {
       </div>
 
       <!-- Right: Per Page & Selection Counter -->
-      <div class="flex items-center gap-4 text-slate-500">
+      <div class="flex items-center gap-4 text-slate-500 dark:text-slate-400">
         <span v-if="postStore.selectedPostIds.length" class="text-blue-600 font-semibold bg-blue-50 px-2.5 py-1 rounded-full border border-blue-200">
           ✓ {{ postStore.selectedPostIds.length }} artikel dipilih
         </span>
@@ -172,7 +172,7 @@ const formatDate = (dateStr?: string) => {
           <select 
             v-model="postStore.filters.perPage" 
             @change="postStore.filters.page = 1"
-            class="bg-white border border-slate-300 rounded px-2 py-1 text-xs text-slate-700 focus:outline-none focus:ring-1 focus:ring-[#2271b1]"
+            class="bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded px-2 py-1 text-xs text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-1 focus:ring-[#2271b1]"
           >
             <option :value="10">10</option>
             <option :value="20">20</option>
@@ -186,7 +186,7 @@ const formatDate = (dateStr?: string) => {
     <div :class="viewMode === 'columns' ? 'overflow-x-auto min-h-[360px]' : 'w-full overflow-hidden'">
       <table class="w-full text-left border-collapse text-xs">
         <!-- Table Header (Sticky) -->
-        <thead class="sticky top-0 bg-slate-100/95 backdrop-blur-xs border-b border-slate-200 text-slate-700 select-none z-10">
+        <thead class="sticky top-0 bg-slate-100/95 dark:bg-slate-900/95 backdrop-blur-xs border-b border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 select-none z-10">
           <tr>
             <!-- Checkbox -->
             <th class="w-10 px-3 py-3 text-center">
@@ -199,24 +199,24 @@ const formatDate = (dateStr?: string) => {
             </th>
 
             <!-- Judul Artikel -->
-            <th class="px-3 py-3 font-semibold text-slate-800" :class="viewMode === 'columns' ? 'min-w-[280px]' : ''">
+            <th class="px-3 py-3 font-semibold text-slate-800 dark:text-slate-200" :class="viewMode === 'columns' ? 'min-w-[280px]' : ''">
               Judul Artikel
             </th>
 
             <!-- Kategori -->
-            <th class="px-3 py-3 font-semibold text-slate-800" :class="viewMode === 'columns' ? 'min-w-[120px]' : 'w-28'">
+            <th class="px-3 py-3 font-semibold text-slate-800 dark:text-slate-200" :class="viewMode === 'columns' ? 'min-w-[120px]' : 'w-28'">
               Kategori
             </th>
 
             <!-- Penulis -->
-            <th class="px-3 py-3 font-semibold text-slate-800" :class="viewMode === 'columns' ? 'min-w-[110px]' : 'w-28'">
+            <th class="px-3 py-3 font-semibold text-slate-800 dark:text-slate-200" :class="viewMode === 'columns' ? 'min-w-[110px]' : 'w-28'">
               Penulis
             </th>
 
             <!-- Views / Pembaca (Sortable) -->
             <th 
               @click="postStore.toggleSortByViews()"
-              class="px-3 py-3 font-semibold text-slate-800 text-center cursor-pointer hover:bg-slate-200/60 transition-colors group/viewhdr select-none"
+              class="px-3 py-3 font-semibold text-slate-800 dark:text-slate-200 text-center cursor-pointer hover:bg-slate-200/60 transition-colors group/viewhdr select-none"
               :class="viewMode === 'columns' ? 'min-w-[105px]' : 'w-24'"
               title="Klik untuk mengurutkan berdasarkan Views / pembaca terbanyak"
             >
@@ -231,12 +231,12 @@ const formatDate = (dateStr?: string) => {
             </th>
 
             <!-- Skor SEO -->
-            <th class="px-3 py-3 font-semibold text-slate-800 text-center" :class="viewMode === 'columns' ? 'w-24' : 'w-28'" title="Skor SEO & Keterbacaan Yoast">
+            <th class="px-3 py-3 font-semibold text-slate-800 dark:text-slate-200 text-center" :class="viewMode === 'columns' ? 'w-24' : 'w-28'" title="Skor SEO & Keterbacaan Yoast">
               {{ viewMode === 'columns' ? 'Skor SEO' : 'SEO / Baca' }}
             </th>
 
             <!-- Skor Keterbacaan (Mode Kolom Sebelumnya) -->
-            <th v-if="viewMode === 'columns'" class="px-3 py-3 font-semibold text-slate-800 text-center w-24">
+            <th v-if="viewMode === 'columns'" class="px-3 py-3 font-semibold text-slate-800 dark:text-slate-200 text-center w-24">
               Keterbacaan
             </th>
 
@@ -257,24 +257,24 @@ const formatDate = (dateStr?: string) => {
             </template>
 
             <!-- Status Indeks -->
-            <th class="px-3 py-3 font-semibold text-slate-800 text-center" :class="viewMode === 'columns' ? 'w-24' : 'w-24'">
+            <th class="px-3 py-3 font-semibold text-slate-800 dark:text-slate-200 text-center" :class="viewMode === 'columns' ? 'w-24' : 'w-24'">
               Status Indeks
             </th>
 
             <!-- Tanggal -->
-            <th class="px-3 py-3 font-semibold text-slate-800" :class="viewMode === 'columns' ? 'min-w-[120px]' : 'w-24'">
+            <th class="px-3 py-3 font-semibold text-slate-800 dark:text-slate-200" :class="viewMode === 'columns' ? 'min-w-[120px]' : 'w-24'">
               Tanggal
             </th>
           </tr>
         </thead>
 
         <!-- Table Body -->
-        <tbody class="divide-y divide-slate-100">
+        <tbody class="divide-y divide-slate-100 dark:divide-slate-800/80">
           <template v-for="post in postStore.paginatedPosts" :key="post.id">
             <!-- Main Article Row -->
             <tr 
-              class="hover:bg-slate-50/80 transition-colors group"
-              :class="{ 'bg-blue-50/40': postStore.selectedPostIds.includes(post.id) }"
+              class="hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition-colors group"
+              :class="{ 'bg-blue-50/40 dark:bg-blue-950/30': postStore.selectedPostIds.includes(post.id) }"
             >
               <!-- Checkbox -->
               <td class="px-3 py-3 text-center align-top">
@@ -290,7 +290,7 @@ const formatDate = (dateStr?: string) => {
               <td class="px-3 py-3 align-top min-w-0">
                 <div class="flex items-start gap-3">
                   <!-- Thumbnail Cover Artikel -->
-                  <div class="w-10 h-10 rounded-lg overflow-hidden border border-slate-200 bg-slate-100 shrink-0 shadow-2xs mt-0.5">
+                  <div class="w-10 h-10 rounded-lg overflow-hidden border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 shrink-0 shadow-2xs mt-0.5">
                     <img 
                       v-if="post.featuredImage" 
                       :src="post.featuredImage" 
@@ -310,7 +310,7 @@ const formatDate = (dateStr?: string) => {
                       <a 
                         @click.prevent="handleEdit(post)"
                         href="#"
-                        class="font-semibold text-xs sm:text-sm text-slate-900 hover:text-[#2271b1] hover:underline leading-snug cursor-pointer line-clamp-2"
+                        class="font-semibold text-xs sm:text-sm text-slate-900 dark:text-slate-100 hover:text-[#2271b1] dark:hover:text-blue-400 hover:underline leading-snug cursor-pointer line-clamp-2"
                         :title="post.title"
                       >
                         {{ post.title }}
@@ -319,7 +319,7 @@ const formatDate = (dateStr?: string) => {
                       <!-- Status Pill if not Published -->
                       <span 
                         v-if="post.status !== 'Published'" 
-                        class="inline-flex items-center text-[10px] font-semibold px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200 shrink-0"
+                        class="inline-flex items-center text-[10px] font-semibold px-2 py-0.5 rounded-full bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800/60 shrink-0"
                       >
                         Draf
                       </span>
@@ -327,7 +327,7 @@ const formatDate = (dateStr?: string) => {
 
                     <!-- Quick Focus Keyword Pill (jika ada) -->
                     <div v-if="post.focusKeyword && viewMode !== 'columns'" class="flex items-center gap-1.5 text-[11px]">
-                      <span class="inline-flex items-center gap-1 text-[10px] font-medium px-2 py-0.5 bg-blue-50 text-blue-700 rounded-md border border-blue-200/80">
+                      <span class="inline-flex items-center gap-1 text-[10px] font-medium px-2 py-0.5 bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300 rounded-md border border-blue-200/80 dark:border-blue-800/60">
                         🎯 {{ post.focusKeyword }}
                       </span>
                     </div>
@@ -388,7 +388,7 @@ const formatDate = (dateStr?: string) => {
                   <span 
                     v-for="cat in post.categories" 
                     :key="cat"
-                    class="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-medium bg-slate-100 text-slate-700 border border-slate-200/60"
+                    class="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200/60 dark:border-slate-700"
                   >
                     {{ cat }}
                   </span>
@@ -398,7 +398,7 @@ const formatDate = (dateStr?: string) => {
 
               <!-- Penulis -->
               <td class="px-3 py-3 align-top text-slate-600 text-[11px]" :class="viewMode === 'columns' ? 'whitespace-nowrap' : 'w-28'">
-                <span class="font-medium text-slate-700 block truncate" :title="post.author">
+                <span class="font-medium text-slate-700 dark:text-slate-300 block truncate" :title="post.author">
                   {{ post.author }}
                 </span>
               </td>
@@ -408,8 +408,8 @@ const formatDate = (dateStr?: string) => {
                 <div 
                   class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold transition-all"
                   :class="post.views && post.views > 0
-                    ? 'bg-blue-50 text-blue-700 border border-blue-200 shadow-2xs' 
-                    : 'bg-slate-50 text-slate-400 border border-slate-200/60'"
+                    ? 'bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800/60 shadow-2xs' 
+                    : 'bg-slate-50 dark:bg-slate-800 text-slate-400 dark:text-slate-500 border border-slate-200/60 dark:border-slate-700'"
                   :title="`${post.views || 0} views tercatat`"
                 >
                   <Eye class="w-3 h-3" :class="post.views && post.views > 0 ? 'text-blue-500' : 'text-slate-400'" />
@@ -471,21 +471,21 @@ const formatDate = (dateStr?: string) => {
               <template v-if="viewMode === 'columns'">
                 <!-- Kata Kunci (Focus) -->
                 <td class="px-3 py-3 align-top text-slate-700 text-[11px]">
-                  <span v-if="post.focusKeyword" class="font-medium text-blue-700 bg-blue-50 px-2 py-0.5 rounded border border-blue-200">
+                  <span v-if="post.focusKeyword" class="font-medium text-blue-700 dark:text-blue-300 bg-blue-50 dark:bg-blue-950/40 px-2 py-0.5 rounded border border-blue-200 dark:border-blue-800/60">
                     {{ post.focusKeyword }}
                   </span>
                   <span v-else class="text-slate-400 italic">—</span>
                 </td>
 
                 <!-- SEO Title -->
-                <td class="px-3 py-3 align-top text-slate-700 text-[11px] leading-relaxed max-w-xs">
+                <td class="px-3 py-3 align-top text-slate-700 dark:text-slate-200 text-[11px] leading-relaxed max-w-xs">
                   <span class="line-clamp-2 font-medium" :title="post.seoTitle">
                     {{ post.seoTitle || post.title }}
                   </span>
                 </td>
 
                 <!-- Meta Description -->
-                <td class="px-3 py-3 align-top text-slate-500 text-[11px] leading-relaxed max-w-xs">
+                <td class="px-3 py-3 align-top text-slate-500 dark:text-slate-400 text-[11px] leading-relaxed max-w-xs">
                   <span class="line-clamp-2" :title="post.metaDescription">
                     {{ post.metaDescription || '—' }}
                   </span>
@@ -497,7 +497,7 @@ const formatDate = (dateStr?: string) => {
                     <span 
                       v-for="t in post.tags" 
                       :key="t"
-                      class="inline-block px-1.5 py-0.5 bg-slate-50 text-slate-600 rounded text-[10px] border border-slate-200"
+                      class="inline-block px-1.5 py-0.5 bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 rounded text-[10px] border border-slate-200 dark:border-slate-700"
                     >
                       #{{ t }}
                     </span>
@@ -511,8 +511,8 @@ const formatDate = (dateStr?: string) => {
                 <span 
                   class="px-2.5 py-0.5 rounded-full text-[10px] font-semibold inline-block"
                   :class="post.indexStatus === 'Indexed' 
-                    ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' 
-                    : 'bg-slate-100 text-slate-600 border border-slate-200'"
+                    ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/60' 
+                    : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-slate-700'"
                 >
                   {{ post.indexStatus }}
                 </span>
@@ -520,7 +520,7 @@ const formatDate = (dateStr?: string) => {
 
               <!-- Tanggal Publikasi -->
               <td class="px-3 py-3 align-top text-slate-600 text-[11px] whitespace-nowrap" :class="viewMode === 'columns' ? 'min-w-[120px]' : 'w-24'">
-                <div class="font-medium text-slate-800">{{ formatDate(post.date) }}</div>
+                <div class="font-medium text-slate-800 dark:text-slate-200">{{ formatDate(post.date) }}</div>
                 <div class="text-[10px] text-slate-400">
                   {{ post.status === 'Published' ? 'Terbit' : 'Draf' }}
                 </div>
@@ -528,28 +528,28 @@ const formatDate = (dateStr?: string) => {
             </tr>
 
             <!-- Expandable SEO Detail Panel (Khusus Mode Card / saat klik tombol 'Detail SEO') -->
-            <tr v-if="viewMode !== 'columns' && isRowExpanded(post.id)" class="bg-slate-50/70 border-b border-slate-200/80">
+            <tr v-if="viewMode !== 'columns' && isRowExpanded(post.id)" class="bg-slate-50/70 dark:bg-slate-800/60 border-b border-slate-200/80 dark:border-slate-800">
               <td colspan="8" class="px-4 py-3">
-                <div class="bg-white rounded-lg border border-slate-200 p-3 shadow-2xs grid grid-cols-1 md:grid-cols-12 gap-3 text-xs">
+                <div class="bg-white dark:bg-slate-800 rounded-lg border border-slate-200 dark:border-slate-700 p-3 shadow-2xs grid grid-cols-1 md:grid-cols-12 gap-3 text-xs">
                   <!-- Left: Google Search Snippet Preview (7 cols) -->
                   <div class="md:col-span-7 space-y-1">
                     <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
                       <Sparkles class="w-3 h-3 text-blue-500" />
                       <span>Pratinjau Google Search</span>
                     </div>
-                    <div class="text-[11px] text-emerald-700 font-mono truncate">
+                    <div class="text-[11px] text-emerald-700 dark:text-emerald-400 font-mono truncate">
                       kencanaindonesia.co.id &rsaquo; berita &rsaquo; {{ post.slug }}
                     </div>
-                    <div class="text-xs font-semibold text-blue-700 leading-snug line-clamp-1">
+                    <div class="text-xs font-semibold text-blue-700 dark:text-blue-400 leading-snug line-clamp-1">
                       {{ post.seoTitle || post.title }}
                     </div>
-                    <div class="text-[11px] text-slate-600 leading-relaxed line-clamp-2">
+                    <div class="text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed line-clamp-2">
                       {{ post.metaDescription || 'Belum ada meta description. Mesin pencari akan otomatis mengambil kutipan awal dari isi konten artikel.' }}
                     </div>
                   </div>
 
                   <!-- Right: Parameters & Tags (5 cols) -->
-                  <div class="md:col-span-5 md:border-l md:border-slate-100 md:pl-3 space-y-1.5 text-[11px]">
+                  <div class="md:col-span-5 md:border-l md:border-slate-100 dark:md:border-slate-700 md:pl-3 space-y-1.5 text-[11px]">
                     <div class="flex items-center justify-between">
                       <span class="text-slate-500">Kata Kunci Utama:</span>
                       <span v-if="post.focusKeyword" class="font-semibold text-blue-700 bg-blue-50 px-2 py-0.5 rounded border border-blue-200">
@@ -560,13 +560,13 @@ const formatDate = (dateStr?: string) => {
 
                     <div class="flex items-center justify-between">
                       <span class="text-slate-500">Robots Meta:</span>
-                      <span class="font-mono text-slate-700 font-medium">{{ post.robotsMeta || 'index, follow' }}</span>
+                      <span class="font-mono text-slate-700 dark:text-slate-200 font-medium">{{ post.robotsMeta || 'index, follow' }}</span>
                     </div>
 
                     <div class="flex items-start justify-between gap-2">
                       <span class="text-slate-500 shrink-0">Tags:</span>
                       <div v-if="post.tags && post.tags.length" class="flex flex-wrap gap-1 justify-end">
-                        <span v-for="t in post.tags" :key="t" class="px-1.5 py-0.2 bg-slate-100 text-slate-600 rounded text-[10px]">
+                        <span v-for="t in post.tags" :key="t" class="px-1.5 py-0.2 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 rounded text-[10px]">
                           #{{ t }}
                         </span>
                       </div>
@@ -598,7 +598,7 @@ const formatDate = (dateStr?: string) => {
     </div>
 
     <!-- Table Footer / Pagination -->
-    <div class="px-4 py-3 bg-slate-50/80 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-slate-600 select-none">
+    <div class="px-4 py-3 bg-slate-50/80 dark:bg-slate-800/60 border-t border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-slate-600 dark:text-slate-300 select-none">
       <!-- Total items count -->
       <div>
         <span>Total <strong>{{ postStore.filteredPosts.length }}</strong> artikel ditemukan</span>
@@ -609,7 +609,7 @@ const formatDate = (dateStr?: string) => {
         <button 
           @click="postStore.filters.page = 1"
           :disabled="postStore.filters.page <= 1"
-          class="p-1.5 rounded border border-slate-200 bg-white hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer"
+          class="p-1.5 rounded border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer text-slate-700 dark:text-slate-200"
           title="Halaman Pertama"
         >
           <ChevronsLeft class="w-3.5 h-3.5" />
@@ -618,7 +618,7 @@ const formatDate = (dateStr?: string) => {
         <button 
           @click="postStore.filters.page--"
           :disabled="postStore.filters.page <= 1"
-          class="p-1.5 rounded border border-slate-200 bg-white hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer"
+          class="p-1.5 rounded border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer text-slate-700 dark:text-slate-200"
           title="Halaman Sebelumnya"
         >
           <ChevronLeft class="w-3.5 h-3.5" />
@@ -626,15 +626,15 @@ const formatDate = (dateStr?: string) => {
 
         <div class="flex items-center space-x-1 px-2 font-medium">
           <span class="text-slate-500">Hal</span>
-          <span class="font-bold text-slate-800">{{ postStore.filters.page }}</span>
+          <span class="font-bold text-slate-800 dark:text-slate-100">{{ postStore.filters.page }}</span>
           <span class="text-slate-400">/</span>
-          <span class="font-bold text-slate-800">{{ postStore.totalPages }}</span>
+          <span class="font-bold text-slate-800 dark:text-slate-100">{{ postStore.totalPages }}</span>
         </div>
 
         <button 
           @click="postStore.filters.page++"
           :disabled="postStore.filters.page >= postStore.totalPages"
-          class="p-1.5 rounded border border-slate-200 bg-white hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer"
+          class="p-1.5 rounded border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer text-slate-700 dark:text-slate-200"
           title="Halaman Berikutnya"
         >
           <ChevronRight class="w-3.5 h-3.5" />
@@ -643,7 +643,7 @@ const formatDate = (dateStr?: string) => {
         <button 
           @click="postStore.filters.page = postStore.totalPages"
           :disabled="postStore.filters.page >= postStore.totalPages"
-          class="p-1.5 rounded border border-slate-200 bg-white hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer"
+          class="p-1.5 rounded border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer text-slate-700 dark:text-slate-200"
           title="Halaman Terakhir"
         >
           <ChevronsRight class="w-3.5 h-3.5" />

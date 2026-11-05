@@ -97,7 +97,10 @@ export function useDashboard() {
       applications_in_process: s?.applications_in_process ?? 543,
       applications_accepted: s?.applications_accepted ?? 1,
       applications_pending: s?.applications_pending ?? 540,
+      applications_reviewed: s?.applications_reviewed ?? 0,
       applications_interview: s?.applications_interview ?? 2,
+      applications_offering: s?.applications_offering ?? 0,
+      applications_rejected: s?.applications_rejected ?? 0,
       branches: s?.branches ?? 65,
       estimations: s?.estimations ?? 0,
       estimations_pending: s?.estimations_pending ?? 0,
@@ -164,8 +167,11 @@ export function useDashboard() {
   const recentArticles = computed(() => serverStats.value?.recent_articles || [])
   const recentProducts = computed(() => serverStats.value?.recent_products || [])
   const recentJobs = computed(() => serverStats.value?.recent_jobs || [])
+  const topJobs = computed(() => serverStats.value?.top_jobs || [])
   const recentApplications = computed(() => serverStats.value?.recent_applications || [])
   const recentEstimations = computed(() => serverStats.value?.recent_estimations || [])
+  const topArticles = computed(() => serverStats.value?.top_articles || [])
+  const micanStats = computed(() => serverStats.value?.mican || null)
 
   onMounted(() => {
     loadStats()
@@ -187,7 +193,10 @@ export function useDashboard() {
     recentArticles,
     recentProducts,
     recentJobs,
+    topJobs,
     recentApplications,
-    recentEstimations
+    recentEstimations,
+    topArticles,
+    micanStats
   }
 }

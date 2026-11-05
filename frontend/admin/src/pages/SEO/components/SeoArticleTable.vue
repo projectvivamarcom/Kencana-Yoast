@@ -38,22 +38,22 @@ const emit = defineEmits<{
 }>()
 
 function scoreBadge(score: number | null) {
-  if (score === null) return 'bg-gray-100 text-gray-500'
-  if (score >= 70) return 'bg-emerald-100 text-emerald-800'
-  if (score >= 50) return 'bg-amber-100 text-amber-800'
-  return 'bg-rose-100 text-rose-800'
+  if (score === null) return 'bg-gray-100 dark:bg-slate-800 text-gray-500 dark:text-slate-400'
+  if (score >= 70) return 'bg-emerald-100 dark:bg-emerald-950/50 text-emerald-800 dark:text-emerald-300'
+  if (score >= 50) return 'bg-amber-100 dark:bg-amber-950/50 text-amber-800 dark:text-amber-300'
+  return 'bg-rose-100 dark:bg-rose-950/50 text-rose-800 dark:text-rose-300'
 }
 
 function statusBadge(status: string) {
-  if (status === 'published') return 'bg-emerald-50 text-emerald-700 border-emerald-200'
-  if (status === 'draft') return 'bg-amber-50 text-amber-700 border-amber-200'
-  return 'bg-gray-100 text-gray-600 border-gray-200'
+  if (status === 'published') return 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800/60'
+  if (status === 'draft') return 'bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300 border-amber-200 dark:border-amber-800/60'
+  return 'bg-gray-100 dark:bg-slate-800 text-gray-600 dark:text-slate-400 border-gray-200 dark:border-slate-700'
 }
 
 function robotsBadge(index: string) {
   return index === 'noindex'
-    ? 'bg-rose-50 text-rose-700 border-rose-200'
-    : 'bg-emerald-50 text-emerald-700 border-emerald-200'
+    ? 'bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300 border-rose-200 dark:border-rose-800/60'
+    : 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800/60'
 }
 
 function formatDate(dt: string | null) {
@@ -75,7 +75,7 @@ const activeFiltersCount = computed(() => {
 <template>
   <div class="space-y-4">
     <!-- Toolbar: Search + Filters -->
-    <div class="bg-white border border-[#e2e8f0] rounded-xl p-4 space-y-3 shadow-xs">
+    <div class="bg-white dark:bg-slate-900 border border-[#e2e8f0] dark:border-slate-800 rounded-xl p-4 space-y-3 shadow-xs">
       <!-- Search Row -->
       <div class="flex flex-wrap items-center gap-3">
         <div class="relative flex-1 min-w-48">
@@ -85,7 +85,7 @@ const activeFiltersCount = computed(() => {
             :value="searchQuery"
             @input="emit('update:searchQuery', ($event.target as HTMLInputElement).value)"
             placeholder="Cari judul, slug, atau keyword..."
-            class="w-full pl-9 pr-3 py-2 text-xs border border-[#e2e8f0] rounded-lg bg-white outline-none focus:border-[#2271b1] focus:ring-1 focus:ring-[#2271b1]/20"
+            class="w-full pl-9 pr-3 py-2 text-xs border border-[#e2e8f0] dark:border-slate-700 rounded-lg bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 outline-none focus:border-[#2271b1] focus:ring-1 focus:ring-[#2271b1]/20"
           />
         </div>
 
@@ -94,7 +94,7 @@ const activeFiltersCount = computed(() => {
           <select
             :value="filterStatus"
             @change="emit('update:filterStatus', ($event.target as HTMLSelectElement).value)"
-            class="px-3 py-2 border border-[#e2e8f0] rounded-lg text-xs bg-white outline-none focus:border-[#2271b1] cursor-pointer"
+            class="px-3 py-2 border border-[#e2e8f0] dark:border-slate-700 rounded-lg text-xs bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 outline-none focus:border-[#2271b1] cursor-pointer"
           >
             <option value="all">Semua Status</option>
             <option value="published">Published</option>
@@ -106,7 +106,7 @@ const activeFiltersCount = computed(() => {
           <select
             :value="filterScore"
             @change="emit('update:filterScore', ($event.target as HTMLSelectElement).value)"
-            class="px-3 py-2 border border-[#e2e8f0] rounded-lg text-xs bg-white outline-none focus:border-[#2271b1] cursor-pointer"
+            class="px-3 py-2 border border-[#e2e8f0] dark:border-slate-700 rounded-lg text-xs bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 outline-none focus:border-[#2271b1] cursor-pointer"
           >
             <option value="all">Semua Skor</option>
             <option value="good">SEO Good (≥76)</option>
@@ -118,7 +118,7 @@ const activeFiltersCount = computed(() => {
           <button
             type="button"
             @click="emit('refresh')"
-            class="px-3 py-2 border border-[#e2e8f0] rounded-lg text-xs bg-white text-gray-600 hover:bg-gray-50 flex items-center gap-1.5 cursor-pointer"
+            class="px-3 py-2 border border-[#e2e8f0] dark:border-slate-700 rounded-lg text-xs bg-white dark:bg-slate-800 text-gray-600 dark:text-slate-300 hover:bg-gray-50 dark:hover:bg-slate-700 flex items-center gap-1.5 cursor-pointer"
             title="Refresh data"
           >
             <RotateCw class="w-3.5 h-3.5" />
@@ -138,14 +138,14 @@ const activeFiltersCount = computed(() => {
 
       <!-- Toggle Filters Row -->
       <div class="flex flex-wrap items-center gap-2">
-        <span class="text-[11px] text-[#64748b] font-medium flex items-center gap-1">
+        <span class="text-[11px] text-[#64748b] dark:text-slate-400 font-medium flex items-center gap-1">
           <Filter class="w-3 h-3" /> Filter Cepat:
         </span>
         <button
           type="button"
           @click="emit('update:filterNoKeyword', !filterNoKeyword)"
           class="px-2.5 py-1 rounded-full text-[11px] font-medium border cursor-pointer transition-colors"
-          :class="filterNoKeyword ? 'bg-violet-600 text-white border-violet-600' : 'bg-white text-violet-700 border-violet-200 hover:bg-violet-50'"
+          :class="filterNoKeyword ? 'bg-violet-600 text-white border-violet-600' : 'bg-white dark:bg-slate-800 text-violet-700 dark:text-violet-300 border-violet-200 dark:border-violet-800/60 hover:bg-violet-50 dark:hover:bg-violet-950/40'"
         >
           Tanpa Keyword
         </button>
@@ -153,7 +153,7 @@ const activeFiltersCount = computed(() => {
           type="button"
           @click="emit('update:filterNoImage', !filterNoImage)"
           class="px-2.5 py-1 rounded-full text-[11px] font-medium border cursor-pointer transition-colors"
-          :class="filterNoImage ? 'bg-orange-500 text-white border-orange-500' : 'bg-white text-orange-700 border-orange-200 hover:bg-orange-50'"
+          :class="filterNoImage ? 'bg-orange-500 text-white border-orange-500' : 'bg-white dark:bg-slate-800 text-orange-700 dark:text-orange-300 border-orange-200 dark:border-orange-800/60 hover:bg-orange-50 dark:hover:bg-orange-950/40'"
         >
           Tanpa OG Image
         </button>
@@ -161,18 +161,18 @@ const activeFiltersCount = computed(() => {
           type="button"
           @click="emit('update:filterNoindex', !filterNoindex)"
           class="px-2.5 py-1 rounded-full text-[11px] font-medium border cursor-pointer transition-colors"
-          :class="filterNoindex ? 'bg-rose-600 text-white border-rose-600' : 'bg-white text-rose-700 border-rose-200 hover:bg-rose-50'"
+          :class="filterNoindex ? 'bg-rose-600 text-white border-rose-600' : 'bg-white dark:bg-slate-800 text-rose-700 dark:text-rose-300 border-rose-200 dark:border-rose-800/60 hover:bg-rose-50 dark:hover:bg-rose-950/40'"
         >
           Noindex
         </button>
-        <span class="ml-auto text-[11px] text-[#64748b]">
+        <span class="ml-auto text-[11px] text-[#64748b] dark:text-slate-400">
           {{ articles.length }} artikel ditemukan
         </span>
       </div>
     </div>
 
     <!-- Table -->
-    <div class="bg-white border border-[#e2e8f0] rounded-xl shadow-xs overflow-hidden">
+    <div class="bg-white dark:bg-slate-900 border border-[#e2e8f0] dark:border-slate-800 rounded-xl shadow-xs overflow-hidden">
       <!-- Loading -->
       <div v-if="isLoading" class="py-16 flex flex-col items-center gap-3 text-sm text-gray-400">
         <RotateCw class="w-6 h-6 animate-spin text-[#2271b1]" />
@@ -184,7 +184,7 @@ const activeFiltersCount = computed(() => {
         <div class="overflow-x-auto">
           <table class="w-full text-xs">
             <thead>
-              <tr class="bg-[#f8fafc] border-b border-[#e2e8f0] text-[#475569] uppercase tracking-wider text-[10px]">
+              <tr class="bg-[#f8fafc] dark:bg-slate-800/80 border-b border-[#e2e8f0] dark:border-slate-800 text-[#475569] dark:text-slate-300 uppercase tracking-wider text-[10px]">
                 <th class="px-4 py-3 text-left font-semibold">
                   <button type="button" @click="emit('setSort', 'title')" class="flex items-center gap-1 cursor-pointer hover:text-[#0f172a]">
                     Judul Artikel
@@ -212,17 +212,17 @@ const activeFiltersCount = computed(() => {
                 <th class="px-4 py-3 text-center font-semibold">Aksi</th>
               </tr>
             </thead>
-            <tbody class="divide-y divide-[#f1f5f9]">
+            <tbody class="divide-y divide-[#f1f5f9] dark:divide-slate-800">
               <tr
                 v-for="article in pagedArticles"
                 :key="article.id"
-                class="hover:bg-slate-50/60 transition-colors"
+                class="hover:bg-slate-50/60 dark:hover:bg-slate-800/40 transition-colors"
               >
                 <!-- Title -->
                 <td class="px-4 py-3">
                   <router-link
                     :to="`/posts/edit/${article.id}`"
-                    class="font-semibold text-[#1e293b] hover:text-[#2271b1] hover:underline max-w-xs block truncate transition-colors"
+                    class="font-semibold text-[#1e293b] dark:text-slate-100 hover:text-[#2271b1] dark:hover:text-blue-400 hover:underline max-w-xs block truncate transition-colors"
                     :title="`Klik untuk mengedit artikel: ${article.title}`"
                   >
                     {{ article.title }}
@@ -234,7 +234,7 @@ const activeFiltersCount = computed(() => {
 
                 <!-- Focus Keyword -->
                 <td class="px-3 py-3 hidden md:table-cell">
-                  <span v-if="article.focus_keyword" class="text-[#1e293b] font-medium">{{ article.focus_keyword }}</span>
+                  <span v-if="article.focus_keyword" class="text-[#1e293b] dark:text-slate-200 font-medium">{{ article.focus_keyword }}</span>
                   <span v-else class="text-gray-300 italic text-[11px]">— belum di-set</span>
                 </td>
 
@@ -314,14 +314,14 @@ const activeFiltersCount = computed(() => {
         </div>
 
         <!-- Pagination -->
-        <div v-if="totalPages > 1" class="flex items-center justify-between px-4 py-3 border-t border-[#f1f5f9] text-xs text-[#64748b]">
+        <div v-if="totalPages > 1" class="flex items-center justify-between px-4 py-3 border-t border-[#f1f5f9] dark:border-slate-800 text-xs text-[#64748b] dark:text-slate-400">
           <span>Halaman {{ currentPage }} dari {{ totalPages }}</span>
           <div class="flex items-center gap-1">
             <button
               type="button"
               :disabled="currentPage === 1"
               @click="emit('update:currentPage', currentPage - 1)"
-              class="p-1.5 rounded border border-[#e2e8f0] hover:bg-gray-50 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+              class="p-1.5 rounded border border-[#e2e8f0] dark:border-slate-700 hover:bg-gray-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
             >
               <ChevronLeft class="w-4 h-4" />
             </button>
@@ -330,14 +330,14 @@ const activeFiltersCount = computed(() => {
                 type="button"
                 @click="emit('update:currentPage', p)"
                 class="px-2.5 py-1 rounded border text-[11px] font-medium cursor-pointer transition-colors"
-                :class="p === currentPage ? 'bg-[#2271b1] text-white border-[#2271b1]' : 'border-[#e2e8f0] hover:bg-gray-50'"
+                :class="p === currentPage ? 'bg-[#2271b1] text-white border-[#2271b1]' : 'border-[#e2e8f0] dark:border-slate-700 hover:bg-gray-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300'"
               >{{ p }}</button>
             </template>
             <button
               type="button"
               :disabled="currentPage === totalPages"
               @click="emit('update:currentPage', currentPage + 1)"
-              class="p-1.5 rounded border border-[#e2e8f0] hover:bg-gray-50 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+              class="p-1.5 rounded border border-[#e2e8f0] dark:border-slate-700 hover:bg-gray-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
             >
               <ChevronRight class="w-4 h-4" />
             </button>

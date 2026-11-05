@@ -129,6 +129,11 @@
 }
 
 /* WordPress Postbox / Meta Box card */
+
+.wp-card {
+  @apply bg-white border border-wp-border rounded shadow-sm dark:bg-slate-900 dark:border-slate-800 dark:text-slate-200;
+}
+
 .wp-postbox {
   @apply bg-white border border-wp-border rounded-none shadow-sm dark:bg-slate-900 dark:border-slate-800;
 }
@@ -143,7 +148,7 @@
 
 /* WordPress Admin Notice Banner */
 .wp-notice {
-  @apply border-l-4 p-3 my-3 bg-white shadow-sm text-xs text-wp-text flex items-center justify-between dark:bg-slate-900 dark:text-slate-200;
+  @apply border-l-4 p-3 my-3 bg-white shadow-sm text-xs text-wp-text flex items-center justify-between dark:bg-slate-900 dark:text-slate-200 dark:border-slate-800;
 }
 .wp-notice-success {
   @apply border-l-wp-good dark:border-l-emerald-500;
@@ -153,6 +158,38 @@
 }
 .wp-notice-error {
   @apply border-l-wp-poor dark:border-l-red-500;
+}
+.wp-notice-info {
+  @apply border-l-wp-blue dark:border-l-blue-500;
+}
+
+.wp-btn-secondary {
+  @apply inline-flex items-center justify-center px-3 py-1.5 text-xs font-medium rounded border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 hover:border-slate-400 focus:outline-none focus:ring-1 focus:ring-wp-blue transition-colors cursor-pointer dark:bg-slate-800 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-700;
+}
+
+/* Global Dark Mode Fallbacks for WordPress Color Utility Classes */
+.dark .text-wp-text,
+.dark-mode .text-wp-text {
+  color: #f1f5f9;
+}
+.dark .bg-wp-bg,
+.dark-mode .bg-wp-bg {
+  background-color: #020617;
+}
+.dark .bg-wp-card,
+.dark-mode .bg-wp-card {
+  background-color: #0f172a;
+}
+.dark .border-wp-border,
+.dark-mode .border-wp-border {
+  border-color: #1e293b;
+}
+
+/* Native select dropdown option styling in dark mode */
+.dark select option,
+.dark-mode select option {
+  background-color: #0f172a;
+  color: #f8fafc;
 }
 
 /* Custom sleek scrollbar */
@@ -208,6 +245,45 @@
   color: #ffffff !important;
   text-decoration: none !important;
 }
+
+/* Dark Mode Enhancements for Leaflet Map Popups */
+.dark .leaflet-popup-content-wrapper,
+.dark-mode .leaflet-popup-content-wrapper {
+  background-color: #0f172a !important;
+  color: #f1f5f9 !important;
+  border: 1px solid #334155 !important;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.6) !important;
+  border-radius: 12px !important;
+}
+.dark .leaflet-popup-tip,
+.dark-mode .leaflet-popup-tip {
+  background-color: #0f172a !important;
+}
+.dark .leaflet-popup-content,
+.dark-mode .leaflet-popup-content {
+  color: #f1f5f9 !important;
+}
+.dark .leaflet-popup-content h4,
+.dark .leaflet-popup-content h5,
+.dark-mode .leaflet-popup-content h4,
+.dark-mode .leaflet-popup-content h5 {
+  color: #ffffff !important;
+}
+.dark .leaflet-popup-content p,
+.dark-mode .leaflet-popup-content p {
+  color: #cbd5e1 !important;
+}
+
+/* Color-scheme dark for native HTML5 date, time, and search inputs */
+.dark input[type="date"],
+.dark input[type="time"],
+.dark input[type="datetime-local"],
+.dark-mode input[type="date"],
+.dark-mode input[type="time"],
+.dark-mode input[type="datetime-local"] {
+  color-scheme: dark;
+}
+
 
 
 @layer utilities {
@@ -456,5 +532,63 @@
     line-height: 1.6 !important;
     letter-spacing: 0em !important;
     color: #1f2937;
+  }
+
+  /* Dark mode support for article contents */
+  .dark .article-content,
+  .dark .article-body,
+  .dark-mode .article-content,
+  .dark-mode .article-body {
+    color: #cbd5e1 !important;
+  }
+  .dark .article-content p,
+  .dark .article-body p,
+  .dark-mode .article-content p,
+  .dark-mode .article-body p {
+    color: #cbd5e1 !important;
+  }
+  .dark .article-content h1,
+  .dark .article-body h1,
+  .dark .article-content h2,
+  .dark .article-body h2,
+  .dark-mode .article-content h1,
+  .dark-mode .article-body h1,
+  .dark-mode .article-content h2,
+  .dark-mode .article-body h2 {
+    color: #f8fafc !important;
+  }
+  .dark .article-content h3,
+  .dark .article-body h3,
+  .dark .article-content h4,
+  .dark .article-body h4,
+  .dark-mode .article-content h3,
+  .dark-mode .article-body h3,
+  .dark-mode .article-content h4,
+  .dark-mode .article-body h4 {
+    color: #e2e8f0 !important;
+  }
+  .dark .article-content h5,
+  .dark .article-body h5,
+  .dark .article-content h6,
+  .dark .article-body h6,
+  .dark-mode .article-content h5,
+  .dark-mode .article-body h5,
+  .dark-mode .article-content h6,
+  .dark-mode .article-body h6 {
+    color: #cbd5e1 !important;
+  }
+  .dark .article-content li,
+  .dark .article-body li,
+  .dark-mode .article-content li,
+  .dark-mode .article-body li {
+    color: #cbd5e1 !important;
+  }
+  .dark .article-content blockquote,
+  .dark .article-body blockquote,
+  .dark-mode .article-content blockquote,
+  .dark-mode .article-body blockquote {
+    background-color: rgba(227, 6, 19, 0.12) !important;
+    border-left-color: #ef4444 !important;
+    color: #fca5a5 !important;
   }
 }

@@ -14,7 +14,20 @@ export default defineConfig({
                     isCustomElement: function (tag) { return tag.startsWith('model-'); }
                 }
             }
-        })
+        }),
+        {
+            name: 'dev-assets-rewrite',
+            configureServer: function (server) {
+                server.middlewares.use(function (req, res, next) {
+                    if (req.url && (req.url.startsWith('/assets/') || req.url.startsWith('/images/') || req.url.startsWith('/fonts/'))) {
+                        res.writeHead(302, { Location: '/admin' + req.url });
+                        res.end();
+                        return;
+                    }
+                    next();
+                });
+            }
+        }
     ],
     resolve: {
         alias: {

@@ -82,25 +82,25 @@ onMounted(async () => {
 <template>
   <div class="space-y-0">
     <!-- Page Header -->
-    <div class="flex items-center justify-between pb-4 border-b border-gray-200 mb-5">
+    <div class="flex items-center justify-between pb-4 border-b border-slate-200 dark:border-slate-800 mb-5">
       <div class="flex items-center gap-3">
         <div class="p-2 bg-[#2271b1]/10 rounded-lg">
           <BarChart2 class="w-5 h-5 text-[#2271b1]" />
         </div>
         <div>
-          <h1 class="text-xl font-bold text-[#0f172a]">Kencana SEO</h1>
-          <p class="text-[11px] text-[#64748b] mt-0.5">Dashboard SEO terpadu — analisis, optimasi & pengaturan semua artikel</p>
+          <h1 class="text-xl font-bold text-[#0f172a] dark:text-white">Kencana SEO</h1>
+          <p class="text-[11px] text-[#64748b] dark:text-slate-400 mt-0.5">Dashboard SEO terpadu — analisis, optimasi & pengaturan semua artikel</p>
         </div>
       </div>
       <div class="flex items-center gap-2">
-        <span class="text-[11px] px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 font-semibold flex items-center gap-1.5">
+        <span class="text-[11px] px-2.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/60 font-semibold flex items-center gap-1.5">
           <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 inline-block animate-pulse"></span>
           Kencana SEO Engine Active
         </span>
         <a
           href="http://127.0.0.1:8000/docs"
           target="_blank"
-          class="text-xs px-3 py-1.5 rounded-lg border border-gray-200 bg-white text-gray-600 hover:bg-gray-50 flex items-center gap-1.5 cursor-pointer"
+          class="text-xs px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700 flex items-center gap-1.5 cursor-pointer"
         >
           <ExternalLink class="w-3.5 h-3.5" />
           FastAPI Docs
@@ -109,7 +109,7 @@ onMounted(async () => {
     </div>
 
     <!-- Tab Navigation -->
-    <div class="flex items-center border-b border-[#e2e8f0] mb-5 text-sm gap-1">
+    <div class="flex items-center border-b border-[#e2e8f0] dark:border-slate-800 mb-5 text-sm gap-1">
       <button
         v-for="tab in tabs"
         :key="tab.key"
@@ -118,7 +118,7 @@ onMounted(async () => {
         class="flex items-center gap-2 px-4 py-3 border-b-2 font-semibold transition-all cursor-pointer whitespace-nowrap"
         :class="activeTab === tab.key
           ? 'border-[#2271b1] text-[#2271b1]'
-          : 'border-transparent text-[#64748b] hover:text-[#1e293b] hover:border-gray-300'"
+          : 'border-transparent text-[#64748b] dark:text-slate-400 hover:text-[#1e293b] dark:hover:text-white hover:border-gray-300 dark:hover:border-slate-700'"
       >
         <component :is="tab.icon" class="w-4 h-4" />
         {{ tab.label }}
@@ -133,12 +133,12 @@ onMounted(async () => {
     <!-- ==================== TAB 1: OVERVIEW ==================== -->
     <div v-show="activeTab === 'overview'">
       <div class="flex items-center justify-between mb-4">
-        <h2 class="text-sm font-bold text-[#1e293b]">Ringkasan Performa SEO Website</h2>
+        <h2 class="text-sm font-bold text-[#1e293b] dark:text-slate-100">Ringkasan Performa SEO Website</h2>
         <button
           type="button"
           @click="fetchStats"
           :disabled="isLoadingStats"
-          class="text-xs px-3 py-1.5 rounded-lg border border-gray-200 bg-white text-gray-600 hover:bg-gray-50 flex items-center gap-1.5 cursor-pointer"
+          class="text-xs px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700 flex items-center gap-1.5 cursor-pointer"
         >
           <RotateCw class="w-3.5 h-3.5" :class="{ 'animate-spin': isLoadingStats }" />
           Refresh
@@ -150,8 +150,8 @@ onMounted(async () => {
     <!-- ==================== TAB 2: ARTICLE MANAGER ==================== -->
     <div v-show="activeTab === 'articles'">
       <div class="flex items-center justify-between mb-4">
-        <h2 class="text-sm font-bold text-[#1e293b]">Manajemen SEO Artikel</h2>
-        <span class="text-[11px] text-[#64748b]">Klik "Edit SEO" untuk mengubah pengaturan SEO per artikel</span>
+        <h2 class="text-sm font-bold text-[#1e293b] dark:text-slate-100">Manajemen SEO Artikel</h2>
+        <span class="text-[11px] text-[#64748b] dark:text-slate-400">Klik "Edit SEO" untuk mengubah pengaturan SEO per artikel</span>
       </div>
 
       <SeoArticleTable
@@ -184,37 +184,37 @@ onMounted(async () => {
 
     <!-- ==================== TAB 3: SEO TESTER ==================== -->
     <div v-show="activeTab === 'tester'">
-      <div class="bg-white border border-wp-border rounded-xl shadow-xs p-5 space-y-4 mb-5">
+      <div class="bg-white dark:bg-slate-900 border border-wp-border dark:border-slate-800 rounded-xl shadow-xs p-5 space-y-4 mb-5">
         <div>
-          <h2 class="text-sm font-semibold text-gray-800">Kencana SEO Interactive Tester</h2>
-          <p class="text-xs text-gray-500 mt-0.5">
+          <h2 class="text-sm font-semibold text-gray-800 dark:text-slate-100">Kencana SEO Interactive Tester</h2>
+          <p class="text-xs text-gray-500 dark:text-slate-400 mt-0.5">
             Uji coba analisis SEO dan Readability secara langsung menggunakan endpoint <code class="bg-gray-100 px-1 rounded">POST /analyze</code>.
           </p>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
           <div class="space-y-1">
-            <label class="font-semibold text-gray-700">Page Title</label>
+            <label class="font-semibold text-gray-700 dark:text-slate-300">Page Title</label>
             <input type="text" v-model="testTitle" class="wp-input text-xs" />
           </div>
           <div class="space-y-1">
-            <label class="font-semibold text-gray-700">Focus Keyphrase</label>
+            <label class="font-semibold text-gray-700 dark:text-slate-300">Focus Keyphrase</label>
             <input type="text" v-model="testFocusKeyphrase" class="wp-input text-xs" />
           </div>
           <div class="space-y-1">
-            <label class="font-semibold text-gray-700">SEO Title</label>
+            <label class="font-semibold text-gray-700 dark:text-slate-300">SEO Title</label>
             <input type="text" v-model="testSeoTitle" class="wp-input text-xs" />
           </div>
           <div class="space-y-1">
-            <label class="font-semibold text-gray-700">URL Slug</label>
+            <label class="font-semibold text-gray-700 dark:text-slate-300">URL Slug</label>
             <input type="text" v-model="testSlug" class="wp-input text-xs font-mono" />
           </div>
           <div class="md:col-span-2 space-y-1">
-            <label class="font-semibold text-gray-700">Meta Description</label>
+            <label class="font-semibold text-gray-700 dark:text-slate-300">Meta Description</label>
             <textarea v-model="testMetaDescription" rows="2" class="wp-input text-xs" />
           </div>
           <div class="md:col-span-2 space-y-1">
-            <label class="font-semibold text-gray-700">Article Content</label>
+            <label class="font-semibold text-gray-700 dark:text-slate-300">Article Content</label>
             <textarea v-model="testContent" rows="5" class="wp-input text-xs" />
           </div>
         </div>

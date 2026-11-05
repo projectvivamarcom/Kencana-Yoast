@@ -94,12 +94,12 @@ function getCareerStatusBadge(status?: string) {
     @click.self="emit('close')"
   >
     <div 
-      class="relative w-full max-w-2xl bg-white rounded-2xl shadow-2xl border border-slate-100 overflow-hidden transform transition-all animate-scale-in"
+      class="relative w-full max-w-2xl bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-slate-100 dark:border-slate-800 overflow-hidden transform transition-all animate-scale-in"
       role="dialog"
       aria-modal="true"
     >
       <!-- Header -->
-      <div class="px-6 py-4.5 bg-slate-50/80 border-b border-slate-100 flex items-center justify-between">
+      <div class="px-6 py-4.5 bg-slate-50/80 dark:bg-slate-850 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
         <div class="flex items-center gap-3">
           <div class="w-10 h-10 rounded-full bg-red-100 text-[#E30613] font-bold text-sm flex items-center justify-center shrink-0">
             {{ user?.name ? user.name.charAt(0).toUpperCase() : 'M' }}
@@ -136,7 +136,7 @@ function getCareerStatusBadge(status?: string) {
             <User class="w-4 h-4 text-slate-400 shrink-0" />
             <div>
               <span class="text-[10.5px] text-slate-400 block">Nama Lengkap</span>
-              <span class="font-bold text-slate-800">{{ user.name }}</span>
+              <span class="font-bold text-slate-800 dark:text-slate-100">{{ user.name }}</span>
             </div>
           </div>
 
@@ -152,7 +152,7 @@ function getCareerStatusBadge(status?: string) {
             <Phone class="w-4 h-4 text-slate-400 shrink-0" />
             <div>
               <span class="text-[10.5px] text-slate-400 block">No. WhatsApp / HP</span>
-              <span class="font-bold text-slate-800">{{ user.phone || 'Belum diisi' }}</span>
+              <span class="font-bold text-slate-800 dark:text-slate-100">{{ user.phone || 'Belum diisi' }}</span>
             </div>
           </div>
 
@@ -160,7 +160,7 @@ function getCareerStatusBadge(status?: string) {
             <Calendar class="w-4 h-4 text-slate-400 shrink-0" />
             <div>
               <span class="text-[10.5px] text-slate-400 block">Tanggal Terdaftar</span>
-              <span class="font-bold text-slate-800">{{ formatDate(user.created_at) }}</span>
+              <span class="font-bold text-slate-800 dark:text-slate-100">{{ formatDate(user.created_at) }}</span>
             </div>
           </div>
         </div>
@@ -173,13 +173,13 @@ function getCareerStatusBadge(status?: string) {
             class="p-3.5 rounded-xl border text-left transition-all cursor-pointer"
             :class="activeTab === 'estimations' 
               ? 'border-amber-300 bg-amber-50/60 ring-2 ring-amber-400/20' 
-              : 'border-slate-100 bg-white hover:bg-slate-50'"
+              : 'border-slate-100 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-750'"
           >
             <div class="flex items-center justify-between mb-1">
               <span class="text-xs font-semibold text-slate-600">Riwayat Estimasi</span>
               <Calculator class="w-4 h-4 text-amber-500" />
             </div>
-            <div class="text-xl font-bold text-slate-900">
+            <div class="text-xl font-bold text-slate-900 dark:text-white">
               {{ user.estimation_histories_count || user.estimation_histories?.length || 0 }}
             </div>
             <span class="text-[10.5px] text-slate-400">Permintaan kalkulasi</span>
@@ -191,13 +191,13 @@ function getCareerStatusBadge(status?: string) {
             class="p-3.5 rounded-xl border text-left transition-all cursor-pointer"
             :class="activeTab === 'careers' 
               ? 'border-blue-300 bg-blue-50/60 ring-2 ring-blue-400/20' 
-              : 'border-slate-100 bg-white hover:bg-slate-50'"
+              : 'border-slate-100 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-750'"
           >
             <div class="flex items-center justify-between mb-1">
               <span class="text-xs font-semibold text-slate-600">Lamaran Karir</span>
               <Briefcase class="w-4 h-4 text-blue-500" />
             </div>
-            <div class="text-xl font-bold text-slate-900">
+            <div class="text-xl font-bold text-slate-900 dark:text-white">
               {{ user.career_applications_count || user.career_applications?.length || 0 }}
             </div>
             <span class="text-[10.5px] text-slate-400">Posisi kerja dilamar</span>
@@ -209,13 +209,13 @@ function getCareerStatusBadge(status?: string) {
             class="p-3.5 rounded-xl border text-left transition-all cursor-pointer"
             :class="activeTab === 'mican' 
               ? 'border-red-300 bg-red-50/60 ring-2 ring-red-400/20' 
-              : 'border-slate-100 bg-white hover:bg-slate-50'"
+              : 'border-slate-100 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-750'"
           >
             <div class="flex items-center justify-between mb-1">
               <span class="text-xs font-semibold text-slate-600">Chat MiCan AI</span>
               <Bot class="w-4 h-4 text-[#E30613]" />
             </div>
-            <div class="text-xl font-bold text-slate-900">
+            <div class="text-xl font-bold text-slate-900 dark:text-white">
               {{ user.mican_chat_sessions_count || user.mican_chat_sessions?.length || 0 }}
             </div>
             <span class="text-[10.5px] text-slate-400">Sesi konsultasi AI</span>
@@ -233,7 +233,7 @@ function getCareerStatusBadge(status?: string) {
             </span>
           </div>
 
-          <div v-if="!user.estimation_histories || user.estimation_histories.length === 0" class="p-6 text-center bg-slate-50 rounded-xl text-xs text-slate-400">
+          <div v-if="!user.estimation_histories || user.estimation_histories.length === 0" class="p-6 text-center bg-slate-50 dark:bg-slate-800/50 rounded-xl text-xs text-slate-400 dark:text-slate-500">
             Member ini belum pernah mengajukan perhitungan estimasi atap.
           </div>
 
@@ -241,11 +241,11 @@ function getCareerStatusBadge(status?: string) {
             <div 
               v-for="item in user.estimation_histories" 
               :key="item.id"
-              class="p-3 bg-white border border-slate-100 rounded-xl shadow-2xs hover:border-slate-200 transition-colors flex items-center justify-between text-xs"
+              class="p-3 bg-white dark:bg-slate-800 border border-slate-100 dark:border-slate-700 rounded-xl shadow-2xs hover:border-slate-200 dark:hover:border-slate-600 transition-colors flex items-center justify-between text-xs"
             >
               <div class="min-w-0 flex-1 pr-3">
                 <div class="flex items-center gap-2 mb-1">
-                  <span class="font-bold text-slate-800">
+                  <span class="font-bold text-slate-800 dark:text-slate-100">
                     {{ item.building_type || 'Rumah Tinggal' }} &bull; {{ item.roof_model || 'Pelana' }}
                   </span>
                   <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full border" :class="getContactStatusBadge(item.contact_status)">
@@ -263,7 +263,7 @@ function getCareerStatusBadge(status?: string) {
               </div>
 
               <div class="text-right shrink-0">
-                <div class="font-bold text-slate-900">
+                <div class="font-bold text-slate-900 dark:text-white">
                   Rp {{ Number(item.total_cost || item.estimated_cost || 0).toLocaleString('id-ID') }}
                 </div>
               </div>
@@ -282,7 +282,7 @@ function getCareerStatusBadge(status?: string) {
             </span>
           </div>
 
-          <div v-if="!user.career_applications || user.career_applications.length === 0" class="p-6 text-center bg-slate-50 rounded-xl text-xs text-slate-400">
+          <div v-if="!user.career_applications || user.career_applications.length === 0" class="p-6 text-center bg-slate-50 dark:bg-slate-800/50 rounded-xl text-xs text-slate-400 dark:text-slate-500">
             Member ini belum pernah melamar posisi karir di Kencana.
           </div>
 
@@ -290,11 +290,11 @@ function getCareerStatusBadge(status?: string) {
             <div 
               v-for="app in user.career_applications" 
               :key="app.id"
-              class="p-3 bg-white border border-slate-100 rounded-xl shadow-2xs hover:border-slate-200 transition-colors flex items-center justify-between text-xs"
+              class="p-3 bg-white dark:bg-slate-800 border border-slate-100 dark:border-slate-700 rounded-xl shadow-2xs hover:border-slate-200 dark:hover:border-slate-600 transition-colors flex items-center justify-between text-xs"
             >
               <div class="min-w-0 flex-1 pr-3">
                 <div class="flex items-center gap-2 mb-1">
-                  <span class="font-bold text-slate-800">
+                  <span class="font-bold text-slate-800 dark:text-slate-100">
                     {{ app.job_posting?.title || 'Posisi Karir #' + app.job_posting_id }}
                   </span>
                   <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full border" :class="getCareerStatusBadge(app.status)">
@@ -325,7 +325,7 @@ function getCareerStatusBadge(status?: string) {
             </span>
           </div>
 
-          <div v-if="!user.mican_chat_sessions || user.mican_chat_sessions.length === 0" class="p-6 text-center bg-slate-50 rounded-xl text-xs text-slate-400">
+          <div v-if="!user.mican_chat_sessions || user.mican_chat_sessions.length === 0" class="p-6 text-center bg-slate-50 dark:bg-slate-800/50 rounded-xl text-xs text-slate-400 dark:text-slate-500">
             Member ini belum memiliki riwayat obrolan dengan MiCan AI.
           </div>
 
@@ -382,7 +382,7 @@ function getCareerStatusBadge(status?: string) {
                     class="p-2.5 rounded-xl max-w-[85%] text-xs leading-relaxed"
                     :class="msg.role === 'user' 
                       ? 'bg-red-600 text-white rounded-tr-none shadow-xs' 
-                      : 'bg-white text-slate-800 border border-slate-200 rounded-tl-none shadow-2xs'"
+                      : 'bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 border border-slate-200 dark:border-slate-700 rounded-tl-none shadow-2xs'"
                   >
                     <p class="whitespace-pre-wrap">{{ msg.content }}</p>
                     <div v-if="msg.image" class="mt-2">

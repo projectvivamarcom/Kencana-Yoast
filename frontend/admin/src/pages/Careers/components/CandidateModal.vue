@@ -400,7 +400,7 @@ defineExpose({
 
 <template>
   <div v-if="isOpen" class="fixed inset-0 z-50 overflow-y-auto bg-black/60 backdrop-blur-xs flex items-center justify-center p-2.5 sm:p-5">
-    <div class="bg-white rounded-2xl shadow-2xl border border-gray-100 max-w-5xl lg:max-w-6xl w-full h-[88vh] min-h-[580px] max-h-[92vh] flex flex-col overflow-hidden animate-in fade-in zoom-in-95 duration-200">
+    <div class="bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-gray-100 dark:border-slate-800 max-w-5xl lg:max-w-6xl w-full h-[88vh] min-h-[580px] max-h-[92vh] flex flex-col overflow-hidden animate-in fade-in zoom-in-95 duration-200">
       
       <!-- ─── LOADING STATE ─── -->
       <div v-if="isLoading" class="p-16 text-center space-y-4 my-auto">
@@ -525,7 +525,7 @@ defineExpose({
                 <span class="hidden sm:inline">Resume PDF</span>
               </button>
 
-              <div class="flex items-center space-x-2 bg-white px-3 py-1.5 rounded-xl border border-gray-200 shadow-2xs">
+              <div class="flex items-center space-x-2 bg-white dark:bg-slate-800 px-3 py-1.5 rounded-xl border border-gray-200 dark:border-slate-700 shadow-2xs">
                 <span class="text-[11px] font-bold text-gray-500 uppercase tracking-wider">Status:</span>
               <div class="relative">
                 <select 
@@ -569,14 +569,14 @@ defineExpose({
             class="flex items-center justify-center gap-1.5 py-2 px-1 rounded-xl text-center transition-all cursor-pointer border text-xs"
             :class="activeProfileTab === tab.id 
               ? 'bg-red-600 text-white font-bold border-red-600 shadow-xs' 
-              : 'bg-white hover:bg-gray-100 text-gray-700 border-gray-200 font-medium'"
+              : 'bg-white dark:bg-slate-850 hover:bg-gray-100 dark:hover:bg-slate-800 text-gray-700 dark:text-slate-300 border-gray-200 dark:border-slate-700 font-medium'"
           >
             <component :is="tab.icon" class="w-3.5 h-3.5 shrink-0" />
             <span class="truncate">{{ tab.label }}</span>
             <span 
               v-if="tab.count !== undefined" 
               class="text-[10px] font-bold px-1.5 py-0.2 rounded-full shrink-0"
-              :class="activeProfileTab === tab.id ? 'bg-white/20 text-white' : 'bg-gray-100 text-gray-700'"
+              :class="activeProfileTab === tab.id ? 'bg-white/20 text-white' : 'bg-gray-100 dark:bg-slate-800 text-gray-700 dark:text-slate-300'"
             >
               {{ tab.count }}
             </span>
@@ -584,7 +584,7 @@ defineExpose({
         </div>
 
         <!-- ─── 3. TAB CONTENT BODY (SCROLLABLE VERTICALLY) ─── -->
-        <div class="flex-1 min-h-0 overflow-y-auto p-4 sm:p-6 space-y-5 text-xs bg-white">
+        <div class="flex-1 min-h-0 overflow-y-auto p-4 sm:p-6 space-y-5 text-xs bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-200">
           
           <!-- ─── PESAN / PENGANTAR SINGKAT PELAMAR (COVER NOTE) ─── -->
           <div class="p-4 rounded-2xl bg-amber-50/70 border border-amber-200/90 shadow-2xs space-y-2.5">
@@ -622,7 +622,7 @@ defineExpose({
                 v-model="editBioText"
                 rows="3"
                 maxlength="500"
-                class="w-full text-xs text-slate-800 bg-white p-3 rounded-xl border border-amber-300 focus:outline-none focus:ring-2 focus:ring-amber-500/30 leading-relaxed resize-none shadow-inner"
+                class="w-full text-xs text-slate-800 dark:text-slate-100 bg-white dark:bg-slate-800 p-3 rounded-xl border border-amber-300 dark:border-amber-700 focus:outline-none focus:ring-2 focus:ring-amber-500/30 leading-relaxed resize-none shadow-inner"
                 placeholder="Tuliskan atau sesuaikan pesan pengantar pelamar..."
               />
               <div class="flex items-center justify-between text-[11px]">
@@ -649,7 +649,7 @@ defineExpose({
             </div>
 
             <!-- View Mode -->
-            <div v-else class="text-xs text-amber-950 font-normal leading-relaxed whitespace-pre-line bg-white/95 p-3.5 rounded-xl border border-amber-200/70 shadow-2xs">
+            <div v-else class="text-xs text-amber-950 dark:text-amber-200 font-normal leading-relaxed whitespace-pre-line bg-white/95 dark:bg-amber-950/40 p-3.5 rounded-xl border border-amber-200/70 dark:border-amber-900/60 shadow-2xs">
               {{ application.bio || 'Tidak ada pesan atau pengantar khusus yang dilampirkan pelamar.' }}
             </div>
           </div>
@@ -716,7 +716,7 @@ defineExpose({
               <div class="flex flex-col md:flex-row gap-5">
                 
                 <!-- Foto Profil Pas Foto Formal -->
-                <div class="w-full md:w-44 shrink-0 flex flex-col items-center text-center p-4 bg-white rounded-xl border border-gray-200 shadow-2xs">
+                <div class="w-full md:w-44 shrink-0 flex flex-col items-center text-center p-4 bg-white dark:bg-slate-850 rounded-xl border border-gray-200 dark:border-slate-800 shadow-2xs">
                   <div class="w-32 h-40 rounded-xl overflow-hidden border-2 border-gray-200 bg-gray-100 shadow-sm relative group mb-3">
                     <img 
                       v-if="profile?.photo_path && !photoCardImgError" 
@@ -879,13 +879,13 @@ defineExpose({
 
               <div class="space-y-1.5 text-xs">
                 <span class="text-gray-500 block text-[11px] font-medium">Alamat Tempat Tinggal Saat Ini:</span>
-                <p class="font-semibold text-gray-900 leading-relaxed whitespace-pre-line bg-white p-3 rounded-lg border border-gray-200">
+                <p class="font-semibold text-gray-900 dark:text-slate-100 leading-relaxed whitespace-pre-line bg-white dark:bg-slate-800 p-3 rounded-lg border border-gray-200 dark:border-slate-700">
                   {{ profile?.personal_data?.address || '-' }}
                 </p>
                 <div class="flex flex-wrap items-center gap-1.5 pt-1 text-[11px] text-gray-600">
-                  <span v-if="profile?.personal_data?.city" class="bg-white border px-2.5 py-1 rounded-md font-medium">Kota/Kabupaten: <strong class="text-gray-800">{{ profile.personal_data.city }}</strong></span>
-                  <span v-if="profile?.personal_data?.province" class="bg-white border px-2.5 py-1 rounded-md font-medium">Provinsi: <strong class="text-gray-800">{{ profile.personal_data.province }}</strong></span>
-                  <span v-if="profile?.personal_data?.postal_code" class="bg-white border px-2.5 py-1 rounded-md font-mono">Kode Pos: <strong class="text-gray-800">{{ profile.personal_data.postal_code }}</strong></span>
+                  <span v-if="profile?.personal_data?.city" class="bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 px-2.5 py-1 rounded-md font-medium">Kota/Kabupaten: <strong class="text-gray-800">{{ profile.personal_data.city }}</strong></span>
+                  <span v-if="profile?.personal_data?.province" class="bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 px-2.5 py-1 rounded-md font-medium">Provinsi: <strong class="text-gray-800">{{ profile.personal_data.province }}</strong></span>
+                  <span v-if="profile?.personal_data?.postal_code" class="bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 px-2.5 py-1 rounded-md font-mono text-slate-800 dark:text-slate-200">Kode Pos: <strong class="text-gray-800">{{ profile.personal_data.postal_code }}</strong></span>
                 </div>
               </div>
             </div>
@@ -913,7 +913,7 @@ defineExpose({
                 <Info class="w-3.5 h-3.5 text-gray-400" />
                 <span>Deskripsi Diri Singkat (Data Profil Pelamar):</span>
               </span>
-              <p class="text-gray-800 leading-relaxed font-normal text-xs bg-white p-3.5 rounded-lg border border-gray-200 break-all break-words overflow-hidden whitespace-pre-line">
+              <p class="text-gray-800 dark:text-slate-200 leading-relaxed font-normal text-xs bg-white dark:bg-slate-800 p-3.5 rounded-lg border border-gray-200 dark:border-slate-700 break-all break-words overflow-hidden whitespace-pre-line">
                 {{ profile.personal_data.description }}
               </p>
             </div>
@@ -924,7 +924,7 @@ defineExpose({
                 <Globe class="w-3.5 h-3.5 text-gray-500" />
                 <span>Akun Media Sosial:</span>
               </span>
-              <span v-if="profile?.personal_data?.social_media?.instagram" class="px-2.5 py-1 bg-white border border-gray-200 rounded-lg font-semibold text-[11px]">
+              <span v-if="profile?.personal_data?.social_media?.instagram" class="px-2.5 py-1 bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-lg font-semibold text-[11px] text-slate-800 dark:text-slate-200">
                 Instagram: @{{ profile.personal_data.social_media.instagram.replace(/^@/, '') }}
               </span>
               <a 
@@ -936,10 +936,10 @@ defineExpose({
                 <span>LinkedIn</span>
                 <ExternalLink class="w-3 h-3" />
               </a>
-              <span v-if="profile?.personal_data?.social_media?.facebook" class="px-2.5 py-1 bg-white border border-gray-200 rounded-lg font-semibold text-[11px]">
+              <span v-if="profile?.personal_data?.social_media?.facebook" class="px-2.5 py-1 bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-lg font-semibold text-[11px] text-slate-800 dark:text-slate-200">
                 Facebook: {{ profile.personal_data.social_media.facebook }}
               </span>
-              <span v-if="profile?.personal_data?.social_media?.tiktok" class="px-2.5 py-1 bg-white border border-gray-200 rounded-lg font-semibold text-[11px]">
+              <span v-if="profile?.personal_data?.social_media?.tiktok" class="px-2.5 py-1 bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-lg font-semibold text-[11px] text-slate-800 dark:text-slate-200">
                 TikTok: @{{ profile.personal_data.social_media.tiktok.replace(/^@/, '') }}
               </span>
             </div>
@@ -1044,7 +1044,7 @@ defineExpose({
                 <!-- Job Responsibilities / Description -->
                 <div class="space-y-1 text-xs">
                   <span class="text-gray-500 block text-[11px] font-medium">Deskripsi Pekerjaan &amp; Tanggung Jawab:</span>
-                  <p class="text-gray-800 leading-relaxed whitespace-pre-line bg-white p-3 rounded-lg border border-gray-200 break-all break-words">
+                  <p class="text-gray-800 dark:text-slate-200 leading-relaxed whitespace-pre-line bg-white dark:bg-slate-800 p-3 rounded-lg border border-gray-200 dark:border-slate-700 break-all break-words">
                     {{ exp.description || 'Tidak ada deskripsi rinci.' }}
                   </p>
                 </div>
@@ -1093,7 +1093,7 @@ defineExpose({
                     {{ formatDateIndo(org.start_date) }} &mdash; {{ org.is_current ? 'Sekarang' : formatDateIndo(org.end_date) }}
                   </span>
                 </div>
-                <p v-if="org.description" class="text-gray-700 text-xs bg-white p-2.5 rounded-lg border border-gray-100">
+                <p v-if="org.description" class="text-gray-700 dark:text-slate-300 text-xs bg-white dark:bg-slate-800 p-2.5 rounded-lg border border-gray-100 dark:border-slate-700">
                   {{ org.description }}
                 </p>
               </div>
@@ -1227,7 +1227,7 @@ defineExpose({
                 <span>1. Kerabat di PT Kencana Maju Bersama</span>
               </h4>
 
-              <div v-if="kmbRelative" class="p-3.5 bg-white rounded-lg border border-gray-200 flex items-center justify-between">
+              <div v-if="kmbRelative" class="p-3.5 bg-white dark:bg-slate-800 rounded-lg border border-gray-200 dark:border-slate-700 flex items-center justify-between">
                 <div>
                   <div class="flex items-center gap-2">
                     <span class="font-bold text-gray-900 text-xs sm:text-sm">{{ kmbRelative.name }}</span>
@@ -1243,7 +1243,7 @@ defineExpose({
                   Ada Kerabat Internal
                 </span>
               </div>
-              <div v-else class="p-3 bg-white rounded-lg border border-gray-200 text-gray-500 text-xs">
+              <div v-else class="p-3 bg-white dark:bg-slate-800 rounded-lg border border-gray-200 dark:border-slate-700 text-gray-500 dark:text-slate-400 text-xs">
                 Pelamar menyatakan <strong>tidak memiliki kerabat</strong> yang bekerja di PT Kencana Maju Bersama.
               </div>
             </div>
@@ -1255,7 +1255,7 @@ defineExpose({
                 <span>2. Kontak Darurat (Emergency Contact)</span>
               </h4>
 
-              <div v-if="emergencyContact" class="p-4 bg-white rounded-xl border border-gray-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div v-if="emergencyContact" class="p-4 bg-white dark:bg-slate-800 rounded-xl border border-gray-200 dark:border-slate-700 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div class="space-y-1">
                   <div class="flex items-center gap-2">
                     <span class="font-bold text-gray-900 text-xs sm:text-sm">{{ emergencyContact.name }}</span>
@@ -1293,7 +1293,7 @@ defineExpose({
                 <div 
                   v-for="(fam, idx) in otherFamilyMembers" 
                   :key="idx"
-                  class="p-3 bg-white rounded-lg border border-gray-200 flex items-center justify-between text-xs"
+                  class="p-3 bg-white dark:bg-slate-800 rounded-lg border border-gray-200 dark:border-slate-700 flex items-center justify-between text-xs"
                 >
                   <div>
                     <span class="font-bold text-gray-900">{{ fam.name }}</span>
@@ -1316,7 +1316,7 @@ defineExpose({
 
             <template v-else>
               <!-- Kartu Kontainer Screening Kesehatan -->
-              <div class="p-4 sm:p-5 bg-white rounded-xl border border-gray-200 shadow-2xs space-y-4">
+              <div class="p-4 sm:p-5 bg-white dark:bg-slate-800 rounded-xl border border-gray-200 dark:border-slate-700 shadow-2xs space-y-4">
                 <div class="flex items-center justify-between pb-3 border-b border-gray-100">
                   <div class="flex items-center gap-2">
                     <div class="w-8 h-8 rounded-lg bg-red-50 text-red-600 flex items-center justify-center font-bold">
@@ -1356,11 +1356,11 @@ defineExpose({
                     </div>
                     <p class="text-[11px] text-gray-500 mb-2.5">Riwayat penyakit berat atau perawatan rutin berkelanjutan.</p>
                     
-                    <div v-if="profile?.health_screening?.treatment_notes" class="p-2.5 bg-white/90 rounded-lg border border-red-200/80 text-xs text-red-900 font-medium">
+                    <div v-if="profile?.health_screening?.treatment_notes" class="p-2.5 bg-white/90 dark:bg-red-950/40 rounded-lg border border-red-200/80 dark:border-red-900/60 text-xs text-red-900 dark:text-red-300 font-medium">
                       <span class="text-[10px] uppercase font-bold text-red-700 block mb-0.5">Rincian Obat / Penyakit:</span>
                       {{ profile.health_screening.treatment_notes }}
                     </div>
-                    <div v-else-if="hasChronicIllness" class="p-2.5 bg-white/90 rounded-lg border border-red-200/80 text-xs text-red-800 italic">
+                    <div v-else-if="hasChronicIllness" class="p-2.5 bg-white/90 dark:bg-red-950/40 rounded-lg border border-red-200/80 dark:border-red-900/60 text-xs text-red-800 dark:text-red-300 italic">
                       Pelamar menyatakan memiliki riwayat medis/pengobatan.
                     </div>
                     <div v-else class="text-[11px] font-medium text-emerald-700 flex items-center gap-1">
@@ -1421,10 +1421,10 @@ defineExpose({
                     </span>
                   </div>
 
-                  <div v-if="profile?.health_screening?.additional_notes" class="p-3 bg-white rounded-lg border border-gray-200 text-xs text-gray-800 leading-relaxed">
+                  <div v-if="profile?.health_screening?.additional_notes" class="p-3 bg-white dark:bg-slate-800 rounded-lg border border-gray-200 dark:border-slate-700 text-xs text-gray-800 dark:text-slate-200 leading-relaxed">
                     {{ profile.health_screening.additional_notes }}
                   </div>
-                  <div v-else class="p-3 bg-white/70 rounded-lg border border-dashed border-gray-200 text-xs text-gray-400 italic">
+                  <div v-else class="p-3 bg-white/70 dark:bg-slate-800/40 rounded-lg border border-dashed border-gray-200 dark:border-slate-700 text-xs text-gray-400 dark:text-slate-500 italic">
                     Tidak ada catatan medis tambahan (riwayat operasi, alergi khusus, dll.) yang dicantumkan oleh kandidat.
                   </div>
 
@@ -1462,7 +1462,7 @@ defineExpose({
 
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <!-- CV Document Card -->
-                <div class="p-4 bg-white rounded-xl border border-gray-200 flex items-center justify-between shadow-2xs">
+                <div class="p-4 bg-white dark:bg-slate-800 rounded-xl border border-gray-200 dark:border-slate-700 flex items-center justify-between shadow-2xs">
                   <div class="flex items-center space-x-3">
                     <div class="w-10 h-10 rounded-lg bg-red-100 text-red-600 flex items-center justify-center font-black text-xs">
                       PDF
@@ -1487,7 +1487,7 @@ defineExpose({
                 </div>
 
                 <!-- Ijazah Document Card -->
-                <div class="p-4 bg-white rounded-xl border border-gray-200 flex items-center justify-between shadow-2xs">
+                <div class="p-4 bg-white dark:bg-slate-800 rounded-xl border border-gray-200 dark:border-slate-700 flex items-center justify-between shadow-2xs">
                   <div class="flex items-center space-x-3">
                     <div class="w-10 h-10 rounded-lg bg-slate-100 text-slate-700 flex items-center justify-center font-black text-xs">
                       PDF
@@ -1512,7 +1512,7 @@ defineExpose({
                 </div>
 
 <!-- Portfolio Card -->
-                <div v-if="profile?.additional_info?.portfolio_url" class="sm:col-span-2 p-4 bg-white rounded-xl border border-gray-200 flex items-center justify-between shadow-2xs">
+                <div v-if="profile?.additional_info?.portfolio_url" class="sm:col-span-2 p-4 bg-white dark:bg-slate-800 rounded-xl border border-gray-200 dark:border-slate-700 flex items-center justify-between shadow-2xs">
                   <div class="flex items-center space-x-3 min-w-0">
                     <div class="w-10 h-10 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0">
                       <Globe class="w-5 h-5" />
@@ -1668,7 +1668,7 @@ defineExpose({
                 v-model="hrNotes"
                 rows="3"
                 placeholder="Tuliskan catatan hasil review berkas, impresi wawancara, catatan referensi, atau ekspektasi gaji kandidat..."
-                class="w-full p-3 rounded-lg border border-amber-300 bg-white text-xs outline-none focus:ring-2 focus:ring-amber-500 leading-relaxed"
+                class="w-full p-3 rounded-lg border border-amber-300 dark:border-amber-700 bg-white dark:bg-slate-800 text-xs text-slate-800 dark:text-slate-100 outline-none focus:ring-2 focus:ring-amber-500 leading-relaxed"
               ></textarea>
 
               <div class="flex items-center justify-between">
@@ -1716,7 +1716,7 @@ defineExpose({
                 <div 
                   v-for="log in emailLogs" 
                   :key="log.id"
-                  class="p-4 bg-white rounded-xl border border-gray-200 text-xs space-y-1.5 shadow-2xs"
+                  class="p-4 bg-white dark:bg-slate-800 rounded-xl border border-gray-200 dark:border-slate-700 text-xs space-y-1.5 shadow-2xs"
                 >
                   <div class="flex items-center justify-between">
                     <span class="font-bold text-gray-900 text-xs text-red-700">
@@ -1742,7 +1742,7 @@ defineExpose({
               </div>
 
               <!-- Empty email state -->
-              <div v-else class="p-8 text-center text-gray-400 space-y-2 bg-white rounded-xl border border-dashed border-gray-200">
+              <div v-else class="p-8 text-center text-gray-400 dark:text-slate-500 space-y-2 bg-white dark:bg-slate-800/40 rounded-xl border border-dashed border-gray-200 dark:border-slate-700">
                 <Mail class="w-8 h-8 mx-auto text-gray-300" />
                 <p class="font-semibold text-xs text-gray-600">Belum ada email yang dikirim ke kandidat ini.</p>
                 <p class="text-[11px] text-gray-400">

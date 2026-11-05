@@ -30,47 +30,47 @@ const resetFilters = () => {
 <template>
   <div class="space-y-3 mb-3 select-none">
     <!-- Top Row: Status Tabs & Search Box -->
-    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 bg-white p-3 rounded-xl border border-slate-200 shadow-2xs">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 bg-white dark:bg-slate-900 p-3 rounded-xl border border-slate-200 dark:border-slate-800 shadow-2xs">
       <!-- Status Tabs: Semua | Terbit | Draf | Menunggu Review -->
-      <div class="flex items-center space-x-2 text-xs text-slate-600 overflow-x-auto pb-1 sm:pb-0">
+      <div class="flex items-center space-x-2 text-xs text-slate-600 dark:text-slate-300 overflow-x-auto pb-1 sm:pb-0">
         <button 
           @click="postStore.filters.statusFilter = 'all'"
-          class="px-2.5 py-1 rounded-md transition-all cursor-pointer"
+          class="px-2.5 py-1 rounded-md transition-all cursor-pointer whitespace-nowrap"
           :class="postStore.filters.statusFilter === 'all' 
-            ? 'bg-slate-900 text-white font-semibold shadow-2xs' 
-            : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'"
+            ? 'bg-slate-900 dark:bg-slate-700 text-white font-semibold shadow-2xs' 
+            : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800'"
         >
-          Semua <span :class="postStore.filters.statusFilter === 'all' ? 'text-slate-300' : 'text-slate-400'">({{ postStore.postCountsByStatus.all }})</span>
+          Semua <span :class="postStore.filters.statusFilter === 'all' ? 'text-slate-300' : 'text-slate-400 dark:text-slate-500'">({{ postStore.postCountsByStatus.all }})</span>
         </button>
 
         <button 
           @click="postStore.filters.statusFilter = 'Published'"
-          class="px-2.5 py-1 rounded-md transition-all cursor-pointer"
+          class="px-2.5 py-1 rounded-md transition-all cursor-pointer whitespace-nowrap"
           :class="postStore.filters.statusFilter === 'Published' 
-            ? 'bg-emerald-700 text-white font-semibold shadow-2xs' 
-            : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'"
+            ? 'bg-emerald-700 dark:bg-emerald-600 text-white font-semibold shadow-2xs' 
+            : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800'"
         >
-          Terbit <span :class="postStore.filters.statusFilter === 'Published' ? 'text-emerald-200' : 'text-slate-400'">({{ postStore.postCountsByStatus.published }})</span>
+          Terbit <span :class="postStore.filters.statusFilter === 'Published' ? 'text-emerald-200' : 'text-slate-400 dark:text-slate-500'">({{ postStore.postCountsByStatus.published }})</span>
         </button>
 
         <button 
           @click="postStore.filters.statusFilter = 'Draft'"
-          class="px-2.5 py-1 rounded-md transition-all cursor-pointer"
+          class="px-2.5 py-1 rounded-md transition-all cursor-pointer whitespace-nowrap"
           :class="postStore.filters.statusFilter === 'Draft' 
-            ? 'bg-amber-600 text-white font-semibold shadow-2xs' 
-            : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'"
+            ? 'bg-amber-600 dark:bg-amber-600 text-white font-semibold shadow-2xs' 
+            : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800'"
         >
-          Draf <span :class="postStore.filters.statusFilter === 'Draft' ? 'text-amber-200' : 'text-slate-400'">({{ postStore.postCountsByStatus.draft }})</span>
+          Draf <span :class="postStore.filters.statusFilter === 'Draft' ? 'text-amber-200' : 'text-slate-400 dark:text-slate-500'">({{ postStore.postCountsByStatus.draft }})</span>
         </button>
 
         <button 
           @click="postStore.filters.statusFilter = 'Pending Review'"
-          class="px-2.5 py-1 rounded-md transition-all cursor-pointer"
+          class="px-2.5 py-1 rounded-md transition-all cursor-pointer whitespace-nowrap"
           :class="postStore.filters.statusFilter === 'Pending Review' 
-            ? 'bg-blue-600 text-white font-semibold shadow-2xs' 
-            : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'"
+            ? 'bg-blue-600 dark:bg-blue-600 text-white font-semibold shadow-2xs' 
+            : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800'"
         >
-          Menunggu Review <span :class="postStore.filters.statusFilter === 'Pending Review' ? 'text-blue-200' : 'text-slate-400'">({{ postStore.postCountsByStatus.pending }})</span>
+          Menunggu Review <span :class="postStore.filters.statusFilter === 'Pending Review' ? 'text-blue-200' : 'text-slate-400 dark:text-slate-500'">({{ postStore.postCountsByStatus.pending }})</span>
         </button>
       </div>
 
@@ -82,13 +82,13 @@ const resetFilters = () => {
             v-model="postStore.filters.search" 
             @keydown.enter="postStore.filters.page = 1"
             placeholder="Cari judul, penulis, kata kunci..."
-            class="w-full bg-slate-50 border border-slate-200 rounded-lg text-xs py-1.5 pl-8 pr-3 text-slate-800 placeholder-slate-400 focus:bg-white focus:outline-none focus:ring-1 focus:ring-[#2271b1] transition-all"
+            class="w-full bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-lg text-xs py-1.5 pl-8 pr-3 text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:bg-white dark:focus:bg-slate-800 focus:outline-none focus:ring-1 focus:ring-[#2271b1] transition-all"
           />
-          <Search class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-2.5" />
+          <Search class="w-3.5 h-3.5 text-slate-400 dark:text-slate-500 absolute left-2.5 top-2.5" />
         </div>
         <button 
           @click="postStore.filters.page = 1"
-          class="px-3 py-1.5 bg-[#2271b1] hover:bg-[#135e96] text-white rounded-lg text-xs font-medium transition-colors cursor-pointer"
+          class="px-3 py-1.5 bg-[#2271b1] hover:bg-[#135e96] text-white rounded-lg text-xs font-medium transition-colors cursor-pointer shadow-xs"
         >
           Cari
         </button>
@@ -101,7 +101,7 @@ const resetFilters = () => {
       <div class="flex items-center space-x-1.5">
         <select 
           v-model="selectedBulkAction" 
-          class="bg-white border border-slate-300 rounded-lg text-xs py-1.5 px-2.5 text-slate-700 focus:outline-none focus:ring-1 focus:ring-[#2271b1]"
+          class="bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-lg text-xs py-1.5 px-2.5 text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-1 focus:ring-[#2271b1]"
         >
           <option value="">Tindakan Masal</option>
           <option value="publish">Tandai sebagai Terbit</option>
@@ -111,7 +111,7 @@ const resetFilters = () => {
         <button 
           @click="applyBulk"
           :disabled="!selectedBulkAction || postStore.selectedPostIds.length === 0"
-          class="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 rounded-lg text-xs font-medium disabled:opacity-50 disabled:cursor-not-allowed transition-colors cursor-pointer"
+          class="px-3 py-1.5 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-700 rounded-lg text-xs font-medium disabled:opacity-50 disabled:cursor-not-allowed transition-colors cursor-pointer"
         >
           Terapkan
         </button>
@@ -123,7 +123,7 @@ const resetFilters = () => {
         <select 
           v-model="postStore.filters.category" 
           @change="postStore.filters.page = 1"
-          class="bg-white border border-slate-300 rounded-lg text-xs py-1.5 px-2.5 text-slate-700 focus:outline-none focus:ring-1 focus:ring-[#2271b1]"
+          class="bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-lg text-xs py-1.5 px-2.5 text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-1 focus:ring-[#2271b1]"
         >
           <option value="">Semua Kategori</option>
           <option v-for="cat in postStore.categories" :key="cat.id" :value="cat.name">
@@ -135,7 +135,7 @@ const resetFilters = () => {
         <select 
           v-model="postStore.filters.seoScoreFilter" 
           @change="postStore.filters.page = 1"
-          class="bg-white border border-slate-300 rounded-lg text-xs py-1.5 px-2.5 text-slate-700 focus:outline-none focus:ring-1 focus:ring-[#2271b1]"
+          class="bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-lg text-xs py-1.5 px-2.5 text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-1 focus:ring-[#2271b1]"
         >
           <option value="all">Semua Skor SEO</option>
           <option value="good">🟢 SEO: Baik (80-100)</option>
@@ -147,7 +147,7 @@ const resetFilters = () => {
         <select 
           v-model="postStore.filters.readabilityFilter" 
           @change="postStore.filters.page = 1"
-          class="bg-white border border-slate-300 rounded-lg text-xs py-1.5 px-2.5 text-slate-700 focus:outline-none focus:ring-1 focus:ring-[#2271b1]"
+          class="bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-lg text-xs py-1.5 px-2.5 text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-1 focus:ring-[#2271b1]"
         >
           <option value="all">Semua Keterbacaan</option>
           <option value="good">🟢 Keterbacaan: Baik</option>
@@ -159,7 +159,7 @@ const resetFilters = () => {
         <select 
           v-model="postStore.filters.indexStatusFilter" 
           @change="postStore.filters.page = 1"
-          class="bg-white border border-slate-300 rounded-lg text-xs py-1.5 px-2.5 text-slate-700 focus:outline-none focus:ring-1 focus:ring-[#2271b1]"
+          class="bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-lg text-xs py-1.5 px-2.5 text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-1 focus:ring-[#2271b1]"
         >
           <option value="all">Status Indeks</option>
           <option value="Indexed">Indexed</option>
@@ -169,7 +169,7 @@ const resetFilters = () => {
         <!-- Reset Button -->
         <button 
           @click="resetFilters"
-          class="p-1.5 bg-slate-100 hover:bg-slate-200 text-slate-600 rounded-lg border border-slate-200 transition-colors flex items-center gap-1 cursor-pointer"
+          class="p-1.5 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 rounded-lg border border-slate-200 dark:border-slate-700 transition-colors flex items-center gap-1 cursor-pointer"
           title="Reset semua filter"
         >
           <RotateCcw class="w-3.5 h-3.5" />

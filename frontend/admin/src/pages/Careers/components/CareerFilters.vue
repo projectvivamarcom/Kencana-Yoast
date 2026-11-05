@@ -14,7 +14,7 @@ const emit = defineEmits<{
 </script>
 
 <template>
-  <div class="bg-white p-3 border border-wp-border rounded shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+  <div class="bg-white dark:bg-slate-900 p-3 border border-wp-border dark:border-slate-800 rounded shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
     <div class="flex items-center space-x-2">
       <select 
         :value="selectedDepartment" 

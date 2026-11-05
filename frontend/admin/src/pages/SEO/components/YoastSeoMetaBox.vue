@@ -151,18 +151,18 @@ const insertVariable = (varText: string) => {
 </script>
 
 <template>
-  <div class="bg-white border border-[#c3c4c7] rounded-[3px] shadow-xs mt-6">
+  <div class="bg-white dark:bg-slate-900 border border-[#c3c4c7] dark:border-slate-800 rounded-xl shadow-xs mt-6 overflow-hidden">
     <!-- Meta Box Header -->
     <div
       @click="isBoxOpen = !isBoxOpen"
-      class="flex items-center justify-between px-4 py-3 bg-[#f6f7f7] border-b border-[#c3c4c7] cursor-pointer select-none"
+      class="flex items-center justify-between px-4 py-3 bg-[#f6f7f7] dark:bg-slate-800/80 border-b border-[#c3c4c7] dark:border-slate-800 cursor-pointer select-none"
     >
       <div class="flex items-center gap-2">
         <!-- Yoast Icon Badge -->
         <div class="w-6 h-6 rounded bg-[#a4286a] text-white flex items-center justify-center font-black text-xs shadow-2xs">
           Y
         </div>
-        <span class="font-semibold text-[14px] text-[#1d2327]">Yoast SEO</span>
+        <span class="font-semibold text-[14px] text-[#1d2327] dark:text-slate-100">Yoast SEO</span>
       </div>
 
       <button type="button" class="text-[#50575e] hover:text-[#1d2327]">
@@ -172,15 +172,15 @@ const insertVariable = (varText: string) => {
     </div>
 
     <!-- Meta Box Content -->
-    <div v-show="isBoxOpen" class="text-[13px] text-[#2c3338]">
+    <div v-show="isBoxOpen" class="text-[13px] text-[#2c3338] dark:text-slate-200">
       <!-- Top Navigation Tabs (Authentic Yoast Tabs) -->
-      <div class="flex border-b border-[#dcdcde] bg-[#fdfdfd] px-4 gap-4 overflow-x-auto">
+      <div class="flex border-b border-[#dcdcde] dark:border-slate-800 bg-[#fdfdfd] dark:bg-slate-900 px-4 gap-4 overflow-x-auto">
         <!-- SEO Tab -->
         <button
           type="button"
           @click="activeTab = 'seo'"
           class="flex items-center gap-2 py-3 border-b-2 font-medium transition-colors cursor-pointer whitespace-nowrap"
-          :class="activeTab === 'seo' ? 'border-[#a4286a] text-[#a4286a]' : 'border-transparent text-[#50575e] hover:text-[#1d2327]'"
+          :class="activeTab === 'seo' ? 'border-[#a4286a] text-[#a4286a]' : 'border-transparent text-[#50575e] dark:text-slate-400 hover:text-[#1d2327] dark:hover:text-slate-100'"
         >
           <span class="w-3 h-3 rounded-full" :class="seoDotClass"></span>
           <span>SEO</span>
@@ -191,7 +191,7 @@ const insertVariable = (varText: string) => {
           type="button"
           @click="activeTab = 'readability'"
           class="flex items-center gap-2 py-3 border-b-2 font-medium transition-colors cursor-pointer whitespace-nowrap"
-          :class="activeTab === 'readability' ? 'border-[#a4286a] text-[#a4286a]' : 'border-transparent text-[#50575e] hover:text-[#1d2327]'"
+          :class="activeTab === 'readability' ? 'border-[#a4286a] text-[#a4286a]' : 'border-transparent text-[#50575e] dark:text-slate-400 hover:text-[#1d2327] dark:hover:text-slate-100'"
         >
           <span class="w-3 h-3 rounded-full" :class="readabilityDotClass"></span>
           <span>Readability</span>
@@ -202,7 +202,7 @@ const insertVariable = (varText: string) => {
           type="button"
           @click="activeTab = 'schema'"
           class="flex items-center gap-1.5 py-3 border-b-2 font-medium transition-colors cursor-pointer whitespace-nowrap"
-          :class="activeTab === 'schema' ? 'border-[#a4286a] text-[#a4286a]' : 'border-transparent text-[#50575e] hover:text-[#1d2327]'"
+          :class="activeTab === 'schema' ? 'border-[#a4286a] text-[#a4286a]' : 'border-transparent text-[#50575e] dark:text-slate-400 hover:text-[#1d2327] dark:hover:text-slate-100'"
         >
           <FileCode2 class="w-4 h-4 text-[#8c8f94]" />
           <span>Schema</span>
@@ -213,7 +213,7 @@ const insertVariable = (varText: string) => {
           type="button"
           @click="activeTab = 'social'"
           class="flex items-center gap-1.5 py-3 border-b-2 font-medium transition-colors cursor-pointer whitespace-nowrap"
-          :class="activeTab === 'social' ? 'border-[#a4286a] text-[#a4286a]' : 'border-transparent text-[#50575e] hover:text-[#1d2327]'"
+          :class="activeTab === 'social' ? 'border-[#a4286a] text-[#a4286a]' : 'border-transparent text-[#50575e] dark:text-slate-400 hover:text-[#1d2327] dark:hover:text-slate-100'"
         >
           <Share2 class="w-4 h-4 text-[#8c8f94]" />
           <span>Social</span>
@@ -225,7 +225,7 @@ const insertVariable = (varText: string) => {
         <!-- Focus Keyphrase Input -->
         <div class="space-y-1.5">
           <div class="flex items-center justify-between">
-            <label class="block font-semibold text-[13px] text-[#1d2327]">
+            <label class="block font-semibold text-[13px] text-[#1d2327] dark:text-slate-200">
               Focus keyphrase
             </label>
             <a
@@ -243,7 +243,7 @@ const insertVariable = (varText: string) => {
               :value="focusKeyphrase"
               @input="emit('update:focusKeyphrase', ($event.target as HTMLInputElement).value)"
               placeholder="e.g. Toko Baja Ringan"
-              class="flex-1 border border-[#8c8f94] rounded-[3px] px-3 py-1.5 text-[13px] bg-white outline-none focus:border-[#2271b1]"
+              class="flex-1 border border-[#8c8f94] dark:border-slate-700 rounded-[3px] px-3 py-1.5 text-[13px] bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 outline-none focus:border-[#2271b1]"
             />
             <button
               type="button"
@@ -257,9 +257,9 @@ const insertVariable = (varText: string) => {
         <!-- Google Preview Section -->
         <div class="space-y-3 pt-2">
           <div class="flex items-center justify-between">
-            <h4 class="font-semibold text-[13px] text-[#1d2327]">Google preview</h4>
+            <h4 class="font-semibold text-[13px] text-[#1d2327] dark:text-slate-200">Google preview</h4>
             <!-- View Mode Switcher -->
-            <div class="flex items-center gap-3 text-xs text-[#50575e]">
+            <div class="flex items-center gap-3 text-xs text-[#50575e] dark:text-slate-400">
               <span>Preview as:</span>
               <label class="inline-flex items-center gap-1 cursor-pointer">
                 <input
@@ -286,7 +286,7 @@ const insertVariable = (varText: string) => {
 
           <!-- SERP Snippet Box -->
           <div
-            class="border border-[#dcdcde] bg-white p-4 rounded-[4px] shadow-2xs transition-all"
+            class="border border-[#dcdcde] dark:border-slate-800 bg-white dark:bg-slate-950/70 p-4 rounded-xl shadow-2xs transition-all"
             :class="serpViewMode === 'mobile' ? 'max-w-[420px]' : 'w-full'"
           >
             <!-- Breadcrumb / URL -->
@@ -294,19 +294,19 @@ const insertVariable = (varText: string) => {
               <div class="w-4 h-4 rounded-full bg-red-600 text-white flex items-center justify-center text-[9px] font-bold">
                 K
               </div>
-              <div class="text-[12px] text-[#202124] leading-none">
+              <div class="text-[12px] text-[#202124] dark:text-slate-300 leading-none">
                 <span class="font-medium">kencanaindonesia.co.id</span>
-                <span class="text-[#5f6368]"> › {{ slug || 'sample-post' }}</span>
+                <span class="text-[#5f6368] dark:text-slate-400"> › {{ slug || 'sample-post' }}</span>
               </div>
             </div>
 
             <!-- Title in Google Blue -->
-            <div class="text-[18px] text-[#1a0dab] hover:underline cursor-pointer leading-snug font-normal line-clamp-2">
+            <div class="text-[18px] text-[#1a0dab] dark:text-blue-400 hover:underline cursor-pointer leading-snug font-normal line-clamp-2">
               {{ seoTitle || title || 'Please provide an SEO title by editing the snippet below.' }}
             </div>
 
             <!-- Meta Description -->
-            <div class="text-[13px] text-[#4d5156] leading-relaxed mt-1 line-clamp-2">
+            <div class="text-[13px] text-[#4d5156] dark:text-slate-300 leading-relaxed mt-1 line-clamp-2">
               {{ metaDescription || 'Please provide a meta description by editing the snippet below. If you don’t, Google will try to find a relevant part of your post to show in the search results.' }}
             </div>
           </div>
@@ -316,7 +316,7 @@ const insertVariable = (varText: string) => {
             <!-- SEO Title Input -->
             <div>
               <div class="flex items-center justify-between mb-1">
-                <label class="block text-xs font-semibold text-[#1d2327]">SEO title</label>
+                <label class="block text-xs font-semibold text-[#1d2327] dark:text-slate-200">SEO title</label>
                 <!-- Insert Variables -->
                 <div class="flex items-center gap-1">
                   <span class="text-[11px] text-[#50575e]">Insert variable:</span>
@@ -348,10 +348,10 @@ const insertVariable = (varText: string) => {
                 :value="seoTitle"
                 @input="emit('update:seoTitle', ($event.target as HTMLInputElement).value)"
                 placeholder="Title | Kencana"
-                class="w-full border border-[#8c8f94] rounded-[3px] px-2.5 py-1.5 text-[13px] bg-white text-[#2c3338] outline-none focus:border-[#2271b1]"
+                class="w-full border border-[#8c8f94] dark:border-slate-700 rounded-[3px] px-2.5 py-1.5 text-[13px] bg-white dark:bg-slate-800 text-[#2c3338] dark:text-slate-100 outline-none focus:border-[#2271b1]"
               />
               <!-- Yoast Progress Bar -->
-              <div class="h-1 w-full bg-[#e0e0e0] rounded-full mt-1.5 overflow-hidden">
+              <div class="h-1 w-full bg-[#e0e0e0] dark:bg-slate-700 rounded-full mt-1.5 overflow-hidden">
                 <div
                   class="h-full transition-all duration-200"
                   :class="seoTitleBarColor"
@@ -362,28 +362,28 @@ const insertVariable = (varText: string) => {
 
             <!-- Slug Input -->
             <div>
-              <label class="block text-xs font-semibold text-[#1d2327] mb-1">Slug</label>
+              <label class="block text-xs font-semibold text-[#1d2327] dark:text-slate-200 mb-1">Slug</label>
               <input
                 type="text"
                 :value="slug"
                 @input="emit('update:slug', ($event.target as HTMLInputElement).value)"
                 placeholder="post-url-slug"
-                class="w-full border border-[#8c8f94] rounded-[3px] px-2.5 py-1.5 text-[13px] bg-white text-[#2c3338] font-mono outline-none focus:border-[#2271b1]"
+                class="w-full border border-[#8c8f94] dark:border-slate-700 rounded-[3px] px-2.5 py-1.5 text-[13px] bg-white dark:bg-slate-800 text-[#2c3338] dark:text-slate-100 font-mono outline-none focus:border-[#2271b1]"
               />
             </div>
 
             <!-- Meta Description Input -->
             <div>
-              <label class="block text-xs font-semibold text-[#1d2327] mb-1">Meta description</label>
+              <label class="block text-xs font-semibold text-[#1d2327] dark:text-slate-200 mb-1">Meta description</label>
               <textarea
                 :value="metaDescription"
                 @input="emit('update:metaDescription', ($event.target as HTMLTextAreaElement).value)"
                 rows="3"
                 placeholder="Modify your meta description by editing it right here"
-                class="w-full border border-[#8c8f94] rounded-[3px] px-2.5 py-1.5 text-[13px] bg-white text-[#2c3338] outline-none focus:border-[#2271b1]"
+                class="w-full border border-[#8c8f94] dark:border-slate-700 rounded-[3px] px-2.5 py-1.5 text-[13px] bg-white dark:bg-slate-800 text-[#2c3338] dark:text-slate-100 outline-none focus:border-[#2271b1]"
               ></textarea>
               <!-- Yoast Progress Bar -->
-              <div class="h-1 w-full bg-[#e0e0e0] rounded-full mt-1.5 overflow-hidden">
+              <div class="h-1 w-full bg-[#e0e0e0] dark:bg-slate-700 rounded-full mt-1.5 overflow-hidden">
                 <div
                   class="h-full transition-all duration-200"
                   :class="metaDescBarColor"
@@ -395,14 +395,14 @@ const insertVariable = (varText: string) => {
         </div>
 
         <!-- SEO Analysis Accordion -->
-        <div class="border border-[#c3c4c7] rounded-[3px] overflow-hidden">
+        <div class="border border-[#c3c4c7] dark:border-slate-800 rounded-lg overflow-hidden">
           <div
             @click="isAnalysisOpen = !isAnalysisOpen"
-            class="flex items-center justify-between px-3.5 py-2.5 bg-[#f6f7f7] cursor-pointer select-none"
+            class="flex items-center justify-between px-3.5 py-2.5 bg-[#f6f7f7] dark:bg-slate-800/80 cursor-pointer select-none"
           >
             <div class="flex items-center gap-2">
               <span class="w-3 h-3 rounded-full" :class="seoDotClass"></span>
-              <span class="font-semibold text-[13px] text-[#1d2327]">SEO analysis</span>
+              <span class="font-semibold text-[13px] text-[#1d2327] dark:text-slate-200">SEO analysis</span>
             </div>
             <button type="button" class="text-[#50575e]">
               <ChevronUp v-if="isAnalysisOpen" class="w-4 h-4" />
@@ -410,7 +410,7 @@ const insertVariable = (varText: string) => {
             </button>
           </div>
 
-          <div v-show="isAnalysisOpen" class="p-4 space-y-4 bg-white">
+          <div v-show="isAnalysisOpen" class="p-4 space-y-4 bg-white dark:bg-slate-900">
             <!-- Problems -->
             <div v-if="analysis.seoChecks.problems.length > 0" class="space-y-2">
               <h5 class="flex items-center gap-1.5 font-bold text-xs text-[#dc3232]">
@@ -421,7 +421,7 @@ const insertVariable = (varText: string) => {
                 <li
                   v-for="item in analysis.seoChecks.problems"
                   :key="item.id"
-                  class="text-xs text-[#2c3338] flex items-start gap-2"
+                  class="text-xs text-[#2c3338] dark:text-slate-300 flex items-start gap-2"
                 >
                   <span class="text-[#dc3232]">•</span>
                   <div>
@@ -441,7 +441,7 @@ const insertVariable = (varText: string) => {
                 <li
                   v-for="item in analysis.seoChecks.improvements"
                   :key="item.id"
-                  class="text-xs text-[#2c3338] flex items-start gap-2"
+                  class="text-xs text-[#2c3338] dark:text-slate-300 flex items-start gap-2"
                 >
                   <span class="text-[#ee7c1b]">•</span>
                   <div>
@@ -461,7 +461,7 @@ const insertVariable = (varText: string) => {
                 <li
                   v-for="item in analysis.seoChecks.good"
                   :key="item.id"
-                  class="text-xs text-[#2c3338] flex items-start gap-2"
+                  class="text-xs text-[#2c3338] dark:text-slate-300 flex items-start gap-2"
                 >
                   <span class="text-[#7ad03a]">•</span>
                   <div>
@@ -474,12 +474,12 @@ const insertVariable = (varText: string) => {
         </div>
 
         <!-- Cornerstone Content Accordion -->
-        <div class="border border-[#c3c4c7] rounded-[3px] overflow-hidden">
+        <div class="border border-[#c3c4c7] dark:border-slate-800 rounded-lg overflow-hidden">
           <div
             @click="isCornerstoneOpen = !isCornerstoneOpen"
-            class="flex items-center justify-between px-3.5 py-2.5 bg-[#f6f7f7] cursor-pointer select-none"
+            class="flex items-center justify-between px-3.5 py-2.5 bg-[#f6f7f7] dark:bg-slate-800/80 cursor-pointer select-none"
           >
-            <span class="font-semibold text-[13px] text-[#1d2327]">Cornerstone content</span>
+            <span class="font-semibold text-[13px] text-[#1d2327] dark:text-slate-200">Cornerstone content</span>
             <button type="button" class="text-[#50575e]">
               <ChevronUp v-if="isCornerstoneOpen" class="w-4 h-4" />
               <ChevronDown v-else class="w-4 h-4" />
@@ -503,12 +503,12 @@ const insertVariable = (varText: string) => {
         </div>
 
         <!-- Advanced Accordion -->
-        <div class="border border-[#c3c4c7] rounded-[3px] overflow-hidden">
+        <div class="border border-[#c3c4c7] dark:border-slate-800 rounded-lg overflow-hidden">
           <div
             @click="isAdvancedOpen = !isAdvancedOpen"
-            class="flex items-center justify-between px-3.5 py-2.5 bg-[#f6f7f7] cursor-pointer select-none"
+            class="flex items-center justify-between px-3.5 py-2.5 bg-[#f6f7f7] dark:bg-slate-800/80 cursor-pointer select-none"
           >
-            <span class="font-semibold text-[13px] text-[#1d2327]">Advanced</span>
+            <span class="font-semibold text-[13px] text-[#1d2327] dark:text-slate-200">Advanced</span>
             <button type="button" class="text-[#50575e]">
               <ChevronUp v-if="isAdvancedOpen" class="w-4 h-4" />
               <ChevronDown v-else class="w-4 h-4" />
@@ -591,14 +591,14 @@ const insertVariable = (varText: string) => {
         </div>
 
         <!-- Readability Analysis Accordion -->
-        <div class="border border-[#c3c4c7] rounded-[3px] overflow-hidden">
+        <div class="border border-[#c3c4c7] dark:border-slate-800 rounded-lg overflow-hidden">
           <div
             @click="isReadabilityAnalysisOpen = !isReadabilityAnalysisOpen"
-            class="flex items-center justify-between px-3.5 py-2.5 bg-[#f6f7f7] cursor-pointer select-none"
+            class="flex items-center justify-between px-3.5 py-2.5 bg-[#f6f7f7] dark:bg-slate-800/80 cursor-pointer select-none"
           >
             <div class="flex items-center gap-2">
               <span class="w-3 h-3 rounded-full" :class="readabilityDotClass"></span>
-              <span class="font-semibold text-[13px] text-[#1d2327]">Readability analysis</span>
+              <span class="font-semibold text-[13px] text-[#1d2327] dark:text-slate-200">Readability analysis</span>
             </div>
             <button type="button" class="text-[#50575e]">
               <ChevronUp v-if="isReadabilityAnalysisOpen" class="w-4 h-4" />
@@ -606,7 +606,7 @@ const insertVariable = (varText: string) => {
             </button>
           </div>
 
-          <div v-show="isReadabilityAnalysisOpen" class="p-4 space-y-4 bg-white">
+          <div v-show="isReadabilityAnalysisOpen" class="p-4 space-y-4 bg-white dark:bg-slate-900">
             <!-- Problems -->
             <div v-if="analysis.readabilityChecks.problems.length > 0" class="space-y-2">
               <h5 class="flex items-center gap-1.5 font-bold text-xs text-[#dc3232]">
@@ -617,7 +617,7 @@ const insertVariable = (varText: string) => {
                 <li
                   v-for="item in analysis.readabilityChecks.problems"
                   :key="item.id"
-                  class="text-xs text-[#2c3338] flex items-start gap-2"
+                  class="text-xs text-[#2c3338] dark:text-slate-300 flex items-start gap-2"
                 >
                   <span class="text-[#dc3232]">•</span>
                   <div>
@@ -637,7 +637,7 @@ const insertVariable = (varText: string) => {
                 <li
                   v-for="item in analysis.readabilityChecks.improvements"
                   :key="item.id"
-                  class="text-xs text-[#2c3338] flex items-start gap-2"
+                  class="text-xs text-[#2c3338] dark:text-slate-300 flex items-start gap-2"
                 >
                   <span class="text-[#ee7c1b]">•</span>
                   <div>
@@ -657,7 +657,7 @@ const insertVariable = (varText: string) => {
                 <li
                   v-for="item in analysis.readabilityChecks.good"
                   :key="item.id"
-                  class="text-xs text-[#2c3338] flex items-start gap-2"
+                  class="text-xs text-[#2c3338] dark:text-slate-300 flex items-start gap-2"
                 >
                   <span class="text-[#7ad03a]">•</span>
                   <div>
@@ -673,7 +673,7 @@ const insertVariable = (varText: string) => {
       <!-- ================= 3. SCHEMA TAB CONTENT ================= -->
       <div v-show="activeTab === 'schema'" class="p-6 space-y-5">
         <div>
-          <h4 class="font-semibold text-[14px] text-[#1d2327]">Schema settings</h4>
+          <h4 class="font-semibold text-[14px] text-[#1d2327] dark:text-slate-100">Schema settings</h4>
           <p class="text-xs text-[#50575e] mt-1 leading-relaxed">
             Yoast SEO automatically describes your pages using Schema.org. This helps search engines understand your website and your content.
           </p>
@@ -681,7 +681,7 @@ const insertVariable = (varText: string) => {
 
         <div class="space-y-4 max-w-lg">
           <div>
-            <label class="block text-xs font-semibold text-[#1d2327] mb-1">Page type</label>
+            <label class="block text-xs font-semibold text-[#1d2327] dark:text-slate-200 mb-1">Page type</label>
             <select
               :value="schemaPageType"
               @change="emit('update:schemaPageType', ($event.target as HTMLSelectElement).value)"
@@ -698,7 +698,7 @@ const insertVariable = (varText: string) => {
           </div>
 
           <div>
-            <label class="block text-xs font-semibold text-[#1d2327] mb-1">Article type</label>
+            <label class="block text-xs font-semibold text-[#1d2327] dark:text-slate-200 mb-1">Article type</label>
             <select
               :value="schemaArticleType"
               @change="emit('update:schemaArticleType', ($event.target as HTMLSelectElement).value)"
@@ -726,7 +726,7 @@ const insertVariable = (varText: string) => {
 
           <div class="border border-[#dcdcde] rounded-[4px] p-4 bg-white space-y-3 max-w-lg">
             <div>
-              <label class="block text-xs font-semibold text-[#1d2327] mb-1">Facebook image</label>
+              <label class="block text-xs font-semibold text-[#1d2327] dark:text-slate-200 mb-1">Facebook image</label>
               <input
                 type="text"
                 :value="ogImage || featuredImage"
@@ -737,7 +737,7 @@ const insertVariable = (varText: string) => {
             </div>
 
             <div>
-              <label class="block text-xs font-semibold text-[#1d2327] mb-1">Facebook title</label>
+              <label class="block text-xs font-semibold text-[#1d2327] dark:text-slate-200 mb-1">Facebook title</label>
               <input
                 type="text"
                 :value="ogTitle || seoTitle || title"
@@ -748,7 +748,7 @@ const insertVariable = (varText: string) => {
             </div>
 
             <div>
-              <label class="block text-xs font-semibold text-[#1d2327] mb-1">Facebook description</label>
+              <label class="block text-xs font-semibold text-[#1d2327] dark:text-slate-200 mb-1">Facebook description</label>
               <textarea
                 :value="ogDescription || metaDescription"
                 @input="emit('update:ogDescription', ($event.target as HTMLTextAreaElement).value)"
@@ -769,7 +769,7 @@ const insertVariable = (varText: string) => {
 
           <div class="border border-[#dcdcde] rounded-[4px] p-4 bg-white space-y-3 max-w-lg">
             <div>
-              <label class="block text-xs font-semibold text-[#1d2327] mb-1">Twitter title</label>
+              <label class="block text-xs font-semibold text-[#1d2327] dark:text-slate-200 mb-1">Twitter title</label>
               <input
                 type="text"
                 :value="twitterTitle || seoTitle || title"
@@ -780,7 +780,7 @@ const insertVariable = (varText: string) => {
             </div>
 
             <div>
-              <label class="block text-xs font-semibold text-[#1d2327] mb-1">Twitter description</label>
+              <label class="block text-xs font-semibold text-[#1d2327] dark:text-slate-200 mb-1">Twitter description</label>
               <textarea
                 :value="twitterDescription || metaDescription"
                 @input="emit('update:twitterDescription', ($event.target as HTMLTextAreaElement).value)"

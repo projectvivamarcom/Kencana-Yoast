@@ -305,7 +305,7 @@ watch(jobs, (newJobs) => {
   <div class="space-y-6 max-w-7xl mx-auto pb-10">
     
     <!-- ─── MODERN ATS HEADER ─── -->
-    <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-slate-200 gap-4">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-slate-200 dark:border-slate-800 gap-4">
       <div>
         <div class="flex items-center gap-2.5">
           <h1 class="text-xl font-bold text-slate-900 dark:text-white tracking-tight">Karir &amp; Rekrutmen</h1>
@@ -455,55 +455,55 @@ watch(jobs, (newJobs) => {
       <!-- 1. Lowongan Aktif -->
       <div 
         @click="switchTab('jobs')"
-        class="bg-white border border-slate-200 rounded-2xl p-4 shadow-xs hover:border-slate-300 transition-all cursor-pointer"
+        class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-xs hover:border-slate-300 dark:hover:border-slate-700 transition-all cursor-pointer"
       >
         <span class="text-[11px] font-medium text-slate-400 block mb-1">Lowongan Aktif</span>
         <div class="flex items-baseline gap-1.5">
-          <span class="text-2xl font-bold font-mono text-slate-900">{{ jobStats.open ?? jobs.filter(j => j.status === 'open').length }}</span>
+          <span class="text-2xl font-bold font-mono text-slate-900 dark:text-white">{{ jobStats.open ?? jobs.filter(j => j.status === 'open').length }}</span>
           <span class="text-xs text-slate-400 font-mono">/ {{ jobStats.total ?? jobs.length }} total</span>
         </div>
-        <span class="text-[11px] text-slate-500 mt-1 block">Posisi sedang menerima pelamar</span>
+        <span class="text-[11px] text-slate-500 dark:text-slate-400 mt-1 block">Posisi sedang menerima pelamar</span>
       </div>
 
       <!-- 2. Total Pelamar -->
       <div 
         @click="switchTab('applicants'); setAppStatusFilter('all')"
-        class="bg-white border border-slate-200 rounded-2xl p-4 shadow-xs hover:border-slate-300 transition-all cursor-pointer"
+        class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-xs hover:border-slate-300 dark:hover:border-slate-700 transition-all cursor-pointer"
       >
         <span class="text-[11px] font-medium text-slate-400 block mb-1">Total Pelamar</span>
         <div class="flex items-baseline gap-1.5">
-          <span class="text-2xl font-bold font-mono text-slate-900">{{ appStats.total ?? applications.length }}</span>
+          <span class="text-2xl font-bold font-mono text-slate-900 dark:text-white">{{ appStats.total ?? applications.length }}</span>
           <span class="text-xs text-emerald-600 font-mono font-medium">({{ appStats.members ?? 0 }} member)</span>
         </div>
-        <span class="text-[11px] text-slate-500 mt-1 block">Seluruh berkas yang terdaftar</span>
+        <span class="text-[11px] text-slate-500 dark:text-slate-400 mt-1 block">Seluruh berkas yang terdaftar</span>
       </div>
 
       <!-- 3. Sedang Diproses -->
       <div 
         @click="switchTab('applicants'); setAppStatusFilter('in_process')"
-        class="bg-white border border-slate-200 rounded-2xl p-4 shadow-xs hover:border-slate-300 transition-all cursor-pointer"
+        class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-xs hover:border-slate-300 dark:hover:border-slate-700 transition-all cursor-pointer"
       >
         <span class="text-[11px] font-medium text-slate-400 block mb-1">Kandidat Diproses</span>
         <div class="flex items-baseline gap-1.5">
-          <span class="text-2xl font-bold font-mono text-slate-900">
+          <span class="text-2xl font-bold font-mono text-slate-900 dark:text-white">
             {{ (appStats.in_process ?? ((appStats.pending || 0) + (appStats.reviewed || 0) + (appStats.interview || 0) + (appStats.offering || 0))) }}
           </span>
           <span class="text-xs text-slate-400 font-mono">aktif</span>
         </div>
-        <span class="text-[11px] text-slate-500 mt-1 block">Review, wawancara, &amp; offering</span>
+        <span class="text-[11px] text-slate-500 dark:text-slate-400 mt-1 block">Review, wawancara, &amp; offering</span>
       </div>
 
       <!-- 4. Diterima (Hired) -->
       <div 
         @click="switchTab('applicants'); setAppStatusFilter('accepted')"
-        class="bg-white border border-slate-200 rounded-2xl p-4 shadow-xs hover:border-slate-300 transition-all cursor-pointer"
+        class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-xs hover:border-slate-300 dark:hover:border-slate-700 transition-all cursor-pointer"
       >
         <span class="text-[11px] font-medium text-slate-400 block mb-1">Diterima (Hired)</span>
         <div class="flex items-baseline gap-1.5">
           <span class="text-2xl font-bold font-mono text-emerald-700">{{ appStats.accepted ?? 0 }}</span>
           <span class="text-xs text-slate-400 font-mono">kandidat</span>
         </div>
-        <span class="text-[11px] text-slate-500 mt-1 block">Resmi bergabung di tim KMB</span>
+        <span class="text-[11px] text-slate-500 dark:text-slate-400 mt-1 block">Resmi bergabung di tim KMB</span>
       </div>
     </div>
 
@@ -524,12 +524,12 @@ watch(jobs, (newJobs) => {
         type="button"
         @click="switchTab('jobs')"
         class="pb-3 px-4 text-xs font-semibold border-b-2 transition-all cursor-pointer flex items-center space-x-2"
-        :class="activeTab === 'jobs' ? 'border-red-600 text-red-600' : 'border-transparent text-slate-500 hover:text-slate-900'"
+        :class="activeTab === 'jobs' ? 'border-red-600 text-red-600' : 'border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100'"
       >
         <span>Daftar Lowongan</span>
         <span 
           class="px-2 py-0.5 rounded-full text-[10px] font-mono font-semibold"
-          :class="activeTab === 'jobs' ? 'bg-red-50 text-red-700' : 'bg-slate-100 text-slate-600'"
+          :class="activeTab === 'jobs' ? 'bg-red-50 text-red-700 dark:bg-red-950/60 dark:text-red-300' : 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-400'"
         >
           {{ jobStats.total ?? jobs.length }}
         </span>
@@ -540,12 +540,12 @@ watch(jobs, (newJobs) => {
         type="button"
         @click="switchTab('applicants')"
         class="pb-3 px-4 text-xs font-semibold border-b-2 transition-all cursor-pointer flex items-center space-x-2"
-        :class="activeTab === 'applicants' ? 'border-red-600 text-red-600' : 'border-transparent text-slate-500 hover:text-slate-900'"
+        :class="activeTab === 'applicants' ? 'border-red-600 text-red-600' : 'border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100'"
       >
         <span>Daftar Pelamar</span>
         <span 
           class="px-2 py-0.5 rounded-full text-[10px] font-mono font-semibold"
-          :class="activeTab === 'applicants' ? 'bg-red-50 text-red-700' : 'bg-slate-100 text-slate-600'"
+          :class="activeTab === 'applicants' ? 'bg-red-50 text-red-700 dark:bg-red-950/60 dark:text-red-300' : 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-400'"
         >
           {{ appStats.total ?? applications.length }}
         </span>
@@ -581,13 +581,13 @@ watch(jobs, (newJobs) => {
     <div v-else-if="activeTab === 'jobs'" class="space-y-4">
       
       <!-- Filters Toolbar -->
-      <div class="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-xs flex flex-wrap items-center justify-between gap-3 text-xs">
+      <div class="bg-white dark:bg-slate-900 p-3.5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs flex flex-wrap items-center justify-between gap-3 text-xs">
         <div class="flex flex-wrap items-center gap-2.5">
           <!-- Status Filter -->
           <select 
             v-model="jobFilters.status"
             @change="fetchJobs"
-            class="px-3 py-1.5 border border-slate-200 rounded-xl bg-white text-slate-700 outline-none focus:ring-1 focus:ring-red-500 font-medium cursor-pointer"
+            class="px-3 py-1.5 border border-slate-200 dark:border-slate-700 rounded-xl bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 outline-none focus:ring-1 focus:ring-red-500 font-medium cursor-pointer"
           >
             <option value="all">Semua Status Lowongan</option>
             <option value="open">Aktif (Open)</option>
@@ -599,7 +599,7 @@ watch(jobs, (newJobs) => {
           <select 
             v-model="jobFilters.department"
             @change="fetchJobs"
-            class="px-3 py-1.5 border border-slate-200 rounded-xl bg-white text-slate-700 outline-none focus:ring-1 focus:ring-red-500 font-medium cursor-pointer max-w-[200px]"
+            class="px-3 py-1.5 border border-slate-200 dark:border-slate-700 rounded-xl bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 outline-none focus:ring-1 focus:ring-red-500 font-medium cursor-pointer max-w-[200px]"
           >
             <option value="all">Semua Departemen</option>
             <option v-for="d in availableDepartments" :key="d" :value="d">{{ d }}</option>
@@ -613,7 +613,7 @@ watch(jobs, (newJobs) => {
             @input="fetchJobs"
             type="text"
             placeholder="Cari posisi atau lokasi..."
-            class="w-full pl-8 pr-3 py-1.5 border border-slate-200 rounded-xl outline-none focus:ring-1 focus:ring-red-500 text-xs text-slate-800 placeholder:text-slate-400"
+            class="w-full pl-8 pr-3 py-1.5 border border-slate-200 dark:border-slate-700 rounded-xl outline-none focus:ring-1 focus:ring-red-500 text-xs text-slate-800 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 bg-white dark:bg-slate-800"
           />
           <Search class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
         </div>
@@ -641,7 +641,7 @@ watch(jobs, (newJobs) => {
           type="button"
           @click="setAppStatusFilter('all')"
           class="px-3 py-1.5 rounded-xl font-medium transition-colors cursor-pointer shrink-0"
-          :class="appFilters.status === 'all' ? 'bg-slate-900 text-white' : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50'"
+          :class="appFilters.status === 'all' ? 'bg-slate-900 dark:bg-slate-700 text-white' : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800'"
         >
           Semua ({{ appStats.total ?? applications.length }})
         </button>
@@ -649,7 +649,7 @@ watch(jobs, (newJobs) => {
           type="button"
           @click="setAppStatusFilter('in_process')"
           class="px-3 py-1.5 rounded-xl font-medium transition-colors cursor-pointer shrink-0"
-          :class="appFilters.status === 'in_process' ? 'bg-purple-600 text-white' : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50'"
+          :class="appFilters.status === 'in_process' ? 'bg-purple-600 text-white' : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800'"
         >
           Diproses ({{ (appStats.in_process ?? ((appStats.pending || 0) + (appStats.reviewed || 0) + (appStats.interview || 0) + (appStats.offering || 0))) }})
         </button>
@@ -657,7 +657,7 @@ watch(jobs, (newJobs) => {
           type="button"
           @click="setAppStatusFilter('pending')"
           class="px-3 py-1.5 rounded-xl font-medium transition-colors cursor-pointer shrink-0 flex items-center gap-1.5"
-          :class="appFilters.status === 'pending' ? 'bg-amber-600 text-white font-bold' : (appStats.pending || 0) > 0 ? 'bg-amber-50 text-amber-800 border border-amber-300 font-semibold' : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50'"
+          :class="appFilters.status === 'pending' ? 'bg-amber-600 text-white font-bold' : (appStats.pending || 0) > 0 ? 'bg-amber-50 dark:bg-amber-950/40 text-amber-800 dark:text-amber-300 border border-amber-300 dark:border-amber-800 font-semibold' : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800'"
         >
           <Mail class="w-3 h-3" />
           <span>Pending (Belum Aksi)</span>
@@ -673,7 +673,7 @@ watch(jobs, (newJobs) => {
           type="button"
           @click="setAppStatusFilter('reviewed')"
           class="px-3 py-1.5 rounded-xl font-medium transition-colors cursor-pointer shrink-0"
-          :class="appFilters.status === 'reviewed' ? 'bg-blue-600 text-white' : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50'"
+          :class="appFilters.status === 'reviewed' ? 'bg-blue-600 text-white' : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800'"
         >
           Ditinjau ({{ appStats.reviewed ?? 0 }})
         </button>
@@ -681,7 +681,7 @@ watch(jobs, (newJobs) => {
           type="button"
           @click="setAppStatusFilter('interview')"
           class="px-3 py-1.5 rounded-xl font-medium transition-colors cursor-pointer shrink-0"
-          :class="appFilters.status === 'interview' ? 'bg-violet-600 text-white' : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50'"
+          :class="appFilters.status === 'interview' ? 'bg-violet-600 text-white' : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800'"
         >
           Wawancara ({{ appStats.interview ?? 0 }})
         </button>
@@ -689,7 +689,7 @@ watch(jobs, (newJobs) => {
           type="button"
           @click="setAppStatusFilter('offering')"
           class="px-3 py-1.5 rounded-xl font-medium transition-colors cursor-pointer shrink-0"
-          :class="appFilters.status === 'offering' ? 'bg-indigo-600 text-white' : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50'"
+          :class="appFilters.status === 'offering' ? 'bg-indigo-600 text-white' : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800'"
         >
           Offering ({{ appStats.offering ?? 0 }})
         </button>
@@ -697,7 +697,7 @@ watch(jobs, (newJobs) => {
           type="button"
           @click="setAppStatusFilter('accepted')"
           class="px-3 py-1.5 rounded-xl font-medium transition-colors cursor-pointer shrink-0"
-          :class="appFilters.status === 'accepted' ? 'bg-emerald-600 text-white' : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50'"
+          :class="appFilters.status === 'accepted' ? 'bg-emerald-600 text-white' : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800'"
         >
           Diterima ({{ appStats.accepted ?? 0 }})
         </button>
@@ -705,20 +705,20 @@ watch(jobs, (newJobs) => {
           type="button"
           @click="setAppStatusFilter('rejected')"
           class="px-3 py-1.5 rounded-xl font-medium transition-colors cursor-pointer shrink-0"
-          :class="appFilters.status === 'rejected' ? 'bg-rose-600 text-white' : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50'"
+          :class="appFilters.status === 'rejected' ? 'bg-rose-600 text-white' : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800'"
         >
           Ditolak ({{ appStats.rejected ?? 0 }})
         </button>
       </div>
 
       <!-- Applicant Filters Toolbar -->
-      <div class="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-xs flex flex-wrap items-center justify-between gap-3 text-xs">
+      <div class="bg-white dark:bg-slate-900 p-3.5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs flex flex-wrap items-center justify-between gap-3 text-xs">
         <div class="flex flex-wrap items-center gap-2.5">
           <!-- Filter Posisi Lowongan -->
           <select 
             v-model="appFilters.job_posting_id"
             @change="fetchApplications"
-            class="px-3 py-1.5 border border-slate-200 rounded-xl bg-white text-slate-700 outline-none focus:ring-1 focus:ring-red-500 font-medium max-w-[220px] cursor-pointer"
+            class="px-3 py-1.5 border border-slate-200 dark:border-slate-700 rounded-xl bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 outline-none focus:ring-1 focus:ring-red-500 font-medium max-w-[220px] cursor-pointer"
           >
             <option value="all">Semua Posisi Lowongan</option>
             <option v-for="j in jobs" :key="j.id" :value="j.id">{{ j.title }}</option>
@@ -728,7 +728,7 @@ watch(jobs, (newJobs) => {
           <select 
             v-model="appFilters.source"
             @change="fetchApplications"
-            class="px-3 py-1.5 border border-slate-200 rounded-xl bg-white text-slate-700 outline-none focus:ring-1 focus:ring-red-500 font-medium cursor-pointer"
+            class="px-3 py-1.5 border border-slate-200 dark:border-slate-700 rounded-xl bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 outline-none focus:ring-1 focus:ring-red-500 font-medium cursor-pointer"
           >
             <option value="all">Semua Sumber</option>
             <option value="member">Member Terverifikasi 100%</option>
@@ -743,7 +743,7 @@ watch(jobs, (newJobs) => {
             @input="fetchApplications"
             type="text"
             placeholder="Cari nama, email, no HP..."
-            class="w-full pl-8 pr-3 py-1.5 border border-slate-200 rounded-xl outline-none focus:ring-1 focus:ring-red-500 text-xs text-slate-800 placeholder:text-slate-400"
+            class="w-full pl-8 pr-3 py-1.5 border border-slate-200 dark:border-slate-700 rounded-xl outline-none focus:ring-1 focus:ring-red-500 text-xs text-slate-800 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 bg-white dark:bg-slate-800"
           />
           <Search class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
         </div>

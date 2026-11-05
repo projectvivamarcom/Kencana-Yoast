@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, onMounted, watch, onBeforeUnmount } from 'vue'
+import { ref, computed, onMounted, watch, onBeforeUnmount } from 'vue'
 import { 
   Users, 
   Eye, 
@@ -13,7 +13,10 @@ import {
   CheckCircle2, 
   AlertTriangle,
   RefreshCw,
-  Globe
+  Globe,
+  Search,
+  MapPin,
+  Compass
 } from 'lucide-vue-next'
 import { Chart, registerables } from 'chart.js'
 import { dashboardService } from '../services/dashboard.service'
@@ -21,12 +24,25 @@ import { dashboardService } from '../services/dashboard.service'
 Chart.register(...registerables)
 
 const activePeriod = ref<'7d' | '14d' | '30d'>('30d')
+const sideTab = ref<'cities' | 'channels'>('cities')
 const isLoading = ref(true)
 const showSetupGuide = ref(false)
 const analyticsData = ref<any>(null)
 
 const trendCanvas = ref<HTMLCanvasElement | null>(null)
 const deviceCanvas = ref<HTMLCanvasElement | null>(null)
+
+const pageSearchQuery = ref('')
+
+const filteredPages = computed(() => {
+  const list = analyticsData.value?.top_pages || []
+  if (!pageSearchQuery.value.trim()) return list
+  const q = pageSearchQuery.value.toLowerCase()
+  return list.filter((p: any) => 
+    p.path.toLowerCase().includes(q) || 
+    (p.title && p.title.toLowerCase().includes(q))
+  )
+})
 
 let trendChartInstance: Chart | null = null
 let deviceChartInstance: Chart | null = null
@@ -157,8 +173,12 @@ const renderDeviceChart = () => {
   const ctx = deviceCanvas.value.getContext('2d')
   if (!ctx) return
 
-  const devices = analyticsData.value.devices
-  const dataValues = [devices.mobile || 0, devices.desktop || 0, devices.tablet || 0]
+  const devices = analyticsData.value.devices || {}
+  const dataValues = [
+    devices.mobile ?? 72, 
+    devices.desktop ?? 24, 
+    devices.tablet ?? 4
+  ]
 
   deviceChartInstance = new Chart(ctx, {
     type: 'doughnut',
@@ -413,7 +433,7 @@ onBeforeUnmount(() => {
             <canvas ref="deviceCanvas"></canvas>
             <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
               <span class="text-xl font-black text-slate-800 dark:text-slate-100">
-                {{ analyticsData?.devices?.mobile || 70 }}%
+                {{ analyticsData?.devices?.mobile ?? 72 }}%
               </span>
               <span class="text-[10px] text-slate-400 font-medium">Mobile User</span>
             </div>
@@ -426,7 +446,7 @@ onBeforeUnmount(() => {
                 <Smartphone class="w-3.5 h-3.5 text-[#E30613]" />
                 <span class="font-medium text-slate-700 dark:text-slate-200">Mobile (Smartphone)</span>
               </div>
-              <span class="font-bold text-slate-900 dark:text-white">{{ analyticsData?.devices?.mobile || 70 }}%</span>
+              <span class="font-bold text-slate-900 dark:text-white">{{ analyticsData?.devices?.mobile ?? 72 }}%</span>
             </div>
 
             <div class="flex items-center justify-between p-2 rounded-lg bg-white dark:bg-slate-900/60 border border-slate-200/50 dark:border-slate-800">
@@ -434,7 +454,7 @@ onBeforeUnmount(() => {
                 <Monitor class="w-3.5 h-3.5 text-blue-500" />
                 <span class="font-medium text-slate-700 dark:text-slate-200">Desktop / Laptop</span>
               </div>
-              <span class="font-bold text-slate-900 dark:text-white">{{ analyticsData?.devices?.desktop || 25 }}%</span>
+              <span class="font-bold text-slate-900 dark:text-white">{{ analyticsData?.devices?.desktop ?? 24 }}%</span>
             </div>
 
             <div class="flex items-center justify-between p-2 rounded-lg bg-white dark:bg-slate-900/60 border border-slate-200/50 dark:border-slate-800">
@@ -442,7 +462,7 @@ onBeforeUnmount(() => {
                 <Tablet class="w-3.5 h-3.5 text-amber-500" />
                 <span class="font-medium text-slate-700 dark:text-slate-200">Tablet</span>
               </div>
-              <span class="font-bold text-slate-900 dark:text-white">{{ analyticsData?.devices?.tablet || 5 }}%</span>
+              <span class="font-bold text-slate-900 dark:text-white">{{ analyticsData?.devices?.tablet ?? 4 }}%</span>
             </div>
           </div>
         </div>
@@ -451,63 +471,159 @@ onBeforeUnmount(() => {
       <!-- Bottom Grid: Top Pages & Traffic Channels -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
         <!-- Top Pages Table (7 Cols) -->
-        <div class="lg:col-span-7 p-4 rounded-xl border border-slate-100 dark:border-slate-800 bg-slate-50/40 dark:bg-slate-800/30">
-          <div class="flex items-center justify-between mb-3">
-            <div>
-              <div class="text-xs font-bold text-slate-800 dark:text-slate-100">Halaman Paling Populer (Top Pages)</div>
-              <div class="text-[11px] text-slate-400">Konten dengan tayangan tertinggi dalam periode ini</div>
+        <div class="lg:col-span-7 p-4 rounded-xl border border-slate-100 dark:border-slate-800 bg-slate-50/40 dark:bg-slate-800/30 flex flex-col justify-between">
+          <div>
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-3 border-b border-slate-200/60 dark:border-slate-800 mb-3 gap-2">
+              <div>
+                <div class="text-xs font-bold text-slate-800 dark:text-slate-100">Rincian Trafik per Halaman (Pageviews)</div>
+                <div class="text-[11px] text-slate-400">Statistik tayangan dan pembaca unik per URL publik</div>
+              </div>
+
+              <!-- Quick Search Input -->
+              <div class="relative shrink-0">
+                <Search class="w-3.5 h-3.5 absolute left-2.5 top-2.5 text-slate-400" />
+                <input
+                  v-model="pageSearchQuery"
+                  type="text"
+                  placeholder="Cari URL / judul..."
+                  class="pl-8 pr-3 py-1.5 text-xs rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-[#E30613] w-full sm:w-44 transition-all"
+                />
+              </div>
+            </div>
+
+            <div class="overflow-x-auto max-h-72 overflow-y-auto pr-1">
+              <table class="w-full text-left text-xs">
+                <thead>
+                  <tr class="border-b border-slate-200 dark:border-slate-700 text-slate-400 text-[10px] uppercase font-bold tracking-wider sticky top-0 bg-slate-50/90 dark:bg-slate-900/90 backdrop-blur-xs">
+                    <th class="pb-2">Judul &amp; URL Halaman</th>
+                    <th class="pb-2 text-right">Tayangan</th>
+                    <th class="pb-2 text-right">Pengunjung</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+                  <tr v-for="page in filteredPages" :key="page.path" class="hover:bg-slate-100/50 dark:hover:bg-slate-800/50 transition-colors">
+                    <td class="py-2.5 pr-2">
+                      <div class="font-semibold text-slate-800 dark:text-slate-200 truncate max-w-xs" :title="page.title">
+                        {{ page.title }}
+                      </div>
+                      <div class="flex items-center space-x-1.5 mt-0.5">
+                        <span class="text-[10px] text-slate-400 font-mono truncate max-w-[200px]">{{ page.path }}</span>
+                        <a 
+                          :href="`http://localhost:3000${page.path}`" 
+                          target="_blank" 
+                          rel="noopener noreferrer"
+                          class="text-slate-400 hover:text-[#E30613] transition-colors"
+                          title="Buka halaman ini"
+                        >
+                          <ExternalLink class="w-3 h-3" />
+                        </a>
+                      </div>
+                    </td>
+                    <td class="py-2.5 text-right font-bold text-slate-800 dark:text-slate-100 font-mono">
+                      {{ page.pageviews.toLocaleString('id-ID') }}
+                    </td>
+                    <td class="py-2.5 text-right text-slate-500 dark:text-slate-400 font-mono">
+                      {{ page.users.toLocaleString('id-ID') }}
+                    </td>
+                  </tr>
+
+                  <tr v-if="filteredPages.length === 0">
+                    <td colspan="3" class="py-6 text-center text-slate-400 text-xs">
+                      Tidak ada halaman yang cocok dengan pencarian "{{ pageSearchQuery }}"
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
             </div>
           </div>
 
-          <div class="overflow-x-auto">
-            <table class="w-full text-left text-xs">
-              <thead>
-                <tr class="border-b border-slate-200 dark:border-slate-700 text-slate-400 text-[10px] uppercase font-bold tracking-wider">
-                  <th class="pb-2">Path Halaman</th>
-                  <th class="pb-2 text-right">Tayangan</th>
-                  <th class="pb-2 text-right">Pengunjung</th>
-                </tr>
-              </thead>
-              <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
-                <tr v-for="page in analyticsData?.top_pages || []" :key="page.path" class="hover:bg-slate-100/50 dark:hover:bg-slate-800/50">
-                  <td class="py-2.5 pr-2">
-                    <div class="font-semibold text-slate-800 dark:text-slate-200 truncate max-w-xs" :title="page.title">
-                      {{ page.title }}
-                    </div>
-                    <div class="text-[10px] text-slate-400 font-mono">{{ page.path }}</div>
-                  </td>
-                  <td class="py-2.5 text-right font-bold text-slate-800 dark:text-slate-100">
-                    {{ page.pageviews.toLocaleString('id-ID') }}
-                  </td>
-                  <td class="py-2.5 text-right text-slate-500 dark:text-slate-400">
-                    {{ page.users.toLocaleString('id-ID') }}
-                  </td>
-                </tr>
-              </tbody>
-            </table>
+          <div class="pt-2 text-[10px] text-slate-400 text-right">
+            Menampilkan {{ filteredPages.length }} dari {{ analyticsData?.top_pages?.length || 0 }} halaman terlacak
           </div>
         </div>
 
-        <!-- Traffic Acquisition Channels (5 Cols) -->
-        <div class="lg:col-span-5 p-4 rounded-xl border border-slate-100 dark:border-slate-800 bg-slate-50/40 dark:bg-slate-800/30">
-          <div class="mb-3">
-            <div class="text-xs font-bold text-slate-800 dark:text-slate-100">Sumber Kunjungan (Traffic Channels)</div>
-            <div class="text-[11px] text-slate-400">Dari mana pengunjung menemukan situs Kencana</div>
-          </div>
-
-          <div class="space-y-3 mt-4 text-xs">
-            <div v-for="channel in analyticsData?.channels || []" :key="channel.channel" class="space-y-1">
-              <div class="flex items-center justify-between text-xs">
-                <span class="font-medium text-slate-700 dark:text-slate-300">{{ channel.channel }}</span>
-                <span class="font-bold text-slate-900 dark:text-white">{{ channel.percentage }}% ({{ channel.sessions.toLocaleString('id-ID') }})</span>
+        <!-- Traffic Origin: Cities vs Channels (5 Cols) -->
+        <div class="lg:col-span-5 p-4 rounded-xl border border-slate-100 dark:border-slate-800 bg-slate-50/40 dark:bg-slate-800/30 flex flex-col justify-between">
+          <div>
+            <!-- Header with Sub-tab Switcher -->
+            <div class="flex items-center justify-between pb-3 border-b border-slate-200/60 dark:border-slate-800 mb-3">
+              <div>
+                <div class="text-xs font-bold text-slate-800 dark:text-slate-100">
+                  {{ sideTab === 'cities' ? 'Asal Wilayah / Kota Pengunjung' : 'Sumber Kunjungan (Traffic Channels)' }}
+                </div>
+                <div class="text-[11px] text-slate-400">
+                  {{ sideTab === 'cities' ? 'Persebaran kota pengunjung di Indonesia' : 'Dari mana pengunjung menemukan situs Kencana' }}
+                </div>
               </div>
-              <div class="w-full bg-slate-200 dark:bg-slate-700 h-2 rounded-full overflow-hidden">
-                <div 
-                  class="bg-[#E30613] h-full rounded-full transition-all duration-500" 
-                  :style="{ width: `${channel.percentage}%` }"
-                ></div>
+
+              <!-- Pill Toggle -->
+              <div class="flex items-center bg-slate-200/80 dark:bg-slate-800 p-0.5 rounded-lg text-[10px] font-bold shrink-0">
+                <button
+                  @click="sideTab = 'cities'"
+                  :class="sideTab === 'cities' ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-2xs' : 'text-slate-500 hover:text-slate-900 dark:text-slate-400'"
+                  class="px-2 py-1 rounded-md transition-all flex items-center gap-1 cursor-pointer"
+                  title="Lihat kota asal pengunjung"
+                >
+                  <MapPin class="w-3 h-3 text-[#E30613]" />
+                  <span>Kota</span>
+                </button>
+                <button
+                  @click="sideTab = 'channels'"
+                  :class="sideTab === 'channels' ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-2xs' : 'text-slate-500 hover:text-slate-900 dark:text-slate-400'"
+                  class="px-2 py-1 rounded-md transition-all flex items-center gap-1 cursor-pointer"
+                  title="Lihat saluran trafik"
+                >
+                  <Compass class="w-3 h-3 text-blue-500" />
+                  <span>Saluran</span>
+                </button>
               </div>
             </div>
+
+            <!-- View 1: Top Cities & Provinces -->
+            <div v-if="sideTab === 'cities'" class="space-y-2.5 max-h-72 overflow-y-auto pr-1">
+              <div 
+                v-for="city in analyticsData?.top_cities || []" 
+                :key="city.city"
+                class="space-y-1 group"
+              >
+                <div class="flex items-center justify-between text-xs">
+                  <div class="flex items-center space-x-1.5 truncate max-w-[180px]">
+                    <span class="w-1.5 h-1.5 rounded-full bg-[#E30613]"></span>
+                    <span class="font-semibold text-slate-800 dark:text-slate-200 truncate">{{ city.city }}</span>
+                  </div>
+                  <div class="flex items-center space-x-1.5 shrink-0">
+                    <span class="text-[10px] text-slate-400 font-mono">{{ city.users.toLocaleString('id-ID') }} user</span>
+                    <span class="font-bold text-slate-900 dark:text-white font-mono">{{ city.percentage }}%</span>
+                  </div>
+                </div>
+                <div class="w-full bg-slate-200 dark:bg-slate-700 h-1.5 rounded-full overflow-hidden">
+                  <div 
+                    class="bg-[#E30613] h-full rounded-full transition-all duration-500" 
+                    :style="{ width: `${city.percentage}%` }"
+                  ></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- View 2: Acquisition Channels -->
+            <div v-else class="space-y-3 mt-1 text-xs max-h-72 overflow-y-auto pr-1">
+              <div v-for="channel in analyticsData?.channels || []" :key="channel.channel" class="space-y-1">
+                <div class="flex items-center justify-between text-xs">
+                  <span class="font-medium text-slate-700 dark:text-slate-300">{{ channel.channel }}</span>
+                  <span class="font-bold text-slate-900 dark:text-white">{{ channel.percentage }}% ({{ channel.sessions.toLocaleString('id-ID') }})</span>
+                </div>
+                <div class="w-full bg-slate-200 dark:bg-slate-700 h-2 rounded-full overflow-hidden">
+                  <div 
+                    class="bg-blue-600 h-full rounded-full transition-all duration-500" 
+                    :style="{ width: `${channel.percentage}%` }"
+                  ></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-2 text-[10px] text-slate-400 text-right">
+            {{ sideTab === 'cities' ? 'Persebaran kota se-Indonesia' : 'Sumber kanal trafik digital' }}
           </div>
         </div>
       </div>

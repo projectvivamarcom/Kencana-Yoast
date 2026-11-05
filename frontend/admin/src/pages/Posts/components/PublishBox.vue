@@ -69,13 +69,13 @@ const handleCancelDate = () => {
 </script>
 
 <template>
-  <div class="bg-white border border-[#c3c4c7] rounded-[3px] shadow-xs mb-4">
+  <div class="bg-white dark:bg-slate-900 border border-[#c3c4c7] dark:border-slate-800 rounded-[3px] shadow-xs mb-4">
     <!-- Header -->
     <div
       @click="isOpen = !isOpen"
-      class="flex items-center justify-between px-3.5 py-2.5 bg-white border-b border-[#c3c4c7] cursor-pointer select-none"
+      class="flex items-center justify-between px-3.5 py-2.5 bg-white dark:bg-slate-900 border-b border-[#c3c4c7] dark:border-slate-800 cursor-pointer select-none"
     >
-      <span class="font-semibold text-[13px] text-[#1d2327]">Publish</span>
+      <span class="font-semibold text-[13px] text-[#1d2327] dark:text-slate-100">Publish</span>
       <button type="button" class="text-gray-500 hover:text-gray-800">
         <ChevronUp v-if="isOpen" class="w-4 h-4 text-[#50575e]" />
         <ChevronDown v-else class="w-4 h-4 text-[#50575e]" />
@@ -83,21 +83,21 @@ const handleCancelDate = () => {
     </div>
 
     <!-- Body -->
-    <div v-show="isOpen" class="p-3.5 text-[13px] text-[#2c3338] space-y-3.5">
+    <div v-show="isOpen" class="p-3.5 text-[13px] text-[#2c3338] dark:text-slate-200 space-y-3.5">
       <!-- Top Actions: Save Draft & Preview -->
-      <div class="flex items-center justify-between pb-3 border-b border-[#f0f0f1]">
+      <div class="flex items-center justify-between pb-3 border-b border-[#f0f0f1] dark:border-slate-800">
         <button
           type="button"
           @click="emit('saveDraft')"
           :disabled="isSaving"
-          class="border border-[#8c8f94] bg-[#f6f7f7] hover:bg-[#f0f0f1] text-[#2c3338] px-3 py-1 text-[13px] rounded-[3px] font-normal cursor-pointer transition-colors shadow-2xs"
+          class="border border-[#8c8f94] dark:border-slate-700 bg-[#f6f7f7] dark:bg-slate-800 hover:bg-[#f0f0f1] dark:hover:bg-slate-700 text-[#2c3338] dark:text-slate-200 px-3 py-1 text-[13px] rounded-[3px] font-normal cursor-pointer transition-colors shadow-2xs"
         >
           Save Draft
         </button>
         <button
           type="button"
           @click="emit('preview')"
-          class="border border-[#8c8f94] bg-[#f6f7f7] hover:bg-[#f0f0f1] text-[#2c3338] px-3 py-1 text-[13px] rounded-[3px] font-normal flex items-center gap-1.5 cursor-pointer transition-colors shadow-2xs"
+          class="border border-[#8c8f94] dark:border-slate-700 bg-[#f6f7f7] dark:bg-slate-800 hover:bg-[#f0f0f1] dark:hover:bg-slate-700 text-[#2c3338] dark:text-slate-200 px-3 py-1 text-[13px] rounded-[3px] font-normal flex items-center gap-1.5 cursor-pointer transition-colors shadow-2xs"
         >
           <Eye class="w-4 h-4 text-[#50575e]" />
           <span>Preview</span>
@@ -105,14 +105,14 @@ const handleCancelDate = () => {
       </div>
 
       <!-- Publishing Details -->
-      <div class="space-y-3 text-[#50575e]">
+      <div class="space-y-3 text-[#50575e] dark:text-slate-400">
         <!-- 1. Status -->
         <div>
           <div class="flex items-center justify-between">
             <div class="flex items-center gap-2">
               <FileText class="w-4 h-4 text-[#8c8f94] shrink-0" />
               <span>Status:</span>
-              <strong class="text-[#1d2327] font-semibold">{{ status }}</strong>
+              <strong class="text-[#1d2327] dark:text-slate-100 font-semibold">{{ status }}</strong>
             </div>
             <button
               type="button"
@@ -159,7 +159,7 @@ const handleCancelDate = () => {
             <div class="flex items-center gap-2">
               <Eye class="w-4 h-4 text-[#8c8f94] shrink-0" />
               <span>Visibility:</span>
-              <strong class="text-[#1d2327] font-semibold">{{ visibility || 'Public' }}</strong>
+              <strong class="text-[#1d2327] dark:text-slate-100 font-semibold">{{ visibility || 'Public' }}</strong>
             </div>
             <button
               type="button"
@@ -171,7 +171,7 @@ const handleCancelDate = () => {
           </div>
 
           <!-- Visibility Editor Drawer -->
-          <div v-if="isEditingVisibility" class="mt-2 p-2.5 bg-[#f6f7f7] border border-[#dcdcde] rounded-[3px] space-y-2 text-xs">
+          <div v-if="isEditingVisibility" class="mt-2 p-2.5 bg-[#f6f7f7] dark:bg-slate-800 border border-[#dcdcde] dark:border-slate-700 rounded-[3px] space-y-2 text-xs">
             <label class="flex items-center gap-2 cursor-pointer text-[#2c3338]">
               <input type="radio" v-model="tempVisibility" value="Public" class="text-[#2271b1]" />
               <span>Public</span>
@@ -218,7 +218,7 @@ const handleCancelDate = () => {
             <div class="flex items-center gap-2">
               <Calendar class="w-4 h-4 text-[#8c8f94] shrink-0" />
               <span>Publish:</span>
-              <strong class="text-[#1d2327] font-semibold">{{ publishDate || '16 September 2026' }}</strong>
+              <strong class="text-[#1d2327] dark:text-slate-100 font-semibold">{{ publishDate || '16 September 2026' }}</strong>
             </div>
             <button
               type="button"
@@ -230,7 +230,7 @@ const handleCancelDate = () => {
           </div>
 
           <!-- Date Editor Drawer -->
-          <div v-if="isEditingDate" class="mt-2 p-2.5 bg-[#f6f7f7] border border-[#dcdcde] rounded-[3px] space-y-2 text-xs">
+          <div v-if="isEditingDate" class="mt-2 p-2.5 bg-[#f6f7f7] dark:bg-slate-800 border border-[#dcdcde] dark:border-slate-700 rounded-[3px] space-y-2 text-xs">
             <input
               type="text"
               v-model="tempDate"
@@ -258,7 +258,7 @@ const handleCancelDate = () => {
       </div>
 
       <!-- Bottom Actions: Move to Trash & Update / Publish Button -->
-      <div class="pt-3.5 border-t border-[#f0f0f1] flex items-center justify-between">
+      <div class="pt-3.5 border-t border-[#f0f0f1] dark:border-slate-800 flex items-center justify-between">
         <button
           type="button"
           @click="emit('delete')"

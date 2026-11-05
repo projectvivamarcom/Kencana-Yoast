@@ -22,7 +22,7 @@ const {
       <template #actions>
         <router-link
           to="/posts/new"
-          class="wp-btn-primary text-xs py-1 px-2.5 flex items-center space-x-1"
+          class="wp-btn-primary text-xs py-1.5 px-3 flex items-center space-x-1.5 shadow-xs"
         >
           <Plus class="w-3.5 h-3.5" />
           <span>Add New Post</span>
@@ -30,8 +30,8 @@ const {
       </template>
 
       <template #right>
-        <div class="hidden sm:flex items-center space-x-2 text-xs text-gray-600 bg-white px-3 py-1.5 rounded border border-gray-200 shadow-xs">
-          <BarChart2 class="w-3.5 h-3.5 text-blue-600" />
+        <div class="hidden sm:flex items-center space-x-2 text-xs text-slate-600 dark:text-slate-300 bg-white dark:bg-slate-900 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-800 shadow-xs">
+          <BarChart2 class="w-3.5 h-3.5 text-blue-600 dark:text-blue-400" />
           <span class="font-medium">Kencana SEO Active</span>
         </div>
       </template>

@@ -73,13 +73,13 @@ const addNewCategory = () => {
 </script>
 
 <template>
-  <div class="bg-white border border-[#c3c4c7] rounded-[3px] shadow-xs mb-4">
+  <div class="bg-white dark:bg-slate-900 border border-[#c3c4c7] dark:border-slate-800 rounded-[3px] shadow-xs mb-4">
     <!-- Header -->
     <div
       @click="isOpen = !isOpen"
-      class="flex items-center justify-between px-3.5 py-2.5 bg-white border-b border-[#c3c4c7] cursor-pointer select-none"
+      class="flex items-center justify-between px-3.5 py-2.5 bg-white dark:bg-slate-900 border-b border-[#c3c4c7] dark:border-slate-800 cursor-pointer select-none"
     >
-      <span class="font-semibold text-[13px] text-[#1d2327]">Categories</span>
+      <span class="font-semibold text-[13px] text-[#1d2327] dark:text-slate-100">Categories</span>
       <button type="button" class="text-gray-500 hover:text-gray-800">
         <ChevronUp v-if="isOpen" class="w-4 h-4 text-[#50575e]" />
         <ChevronDown v-else class="w-4 h-4 text-[#50575e]" />
@@ -89,7 +89,7 @@ const addNewCategory = () => {
     <!-- Body -->
     <div v-show="isOpen" class="p-3.5 text-[13px] space-y-3">
       <!-- Tabs: All Categories vs Most Used -->
-      <div class="flex border-b border-[#dcdcde] text-[13px] -mb-1">
+      <div class="flex border-b border-[#dcdcde] dark:border-slate-800 text-[13px] -mb-1">
         <button
           type="button"
           @click="activeTab = 'all'"
@@ -109,11 +109,11 @@ const addNewCategory = () => {
       </div>
 
       <!-- Categories Checkbox List Container -->
-      <div class="border border-[#dcdcde] rounded-[3px] bg-[#fdfdfd] p-3 max-h-[175px] overflow-y-auto space-y-2">
+      <div class="border border-[#dcdcde] dark:border-slate-800 rounded-[3px] bg-[#fdfdfd] dark:bg-slate-950/60 p-3 max-h-[175px] overflow-y-auto space-y-2">
         <div
           v-for="cat in displayedCategories"
           :key="cat.id"
-          class="flex items-center gap-2 text-[#2c3338] hover:text-[#1d2327]"
+          class="flex items-center gap-2 text-[#2c3338] dark:text-slate-200 hover:text-[#1d2327] dark:hover:text-white"
         >
           <input
             type="checkbox"

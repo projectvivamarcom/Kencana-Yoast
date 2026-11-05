@@ -437,12 +437,12 @@ class GoogleAnalyticsService
             ],
             'daily_trend' => $dailyTrend,
             'top_pages' => [
-                ['path' => '/', 'title' => 'Kencana - Ahlinya Baja Ringan Indonesia', 'pageviews' => (int) round($totalPages * 0.38), 'users' => (int) round($totalUsers * 0.42)],
-                ['path' => '/produk', 'title' => 'Katalog Produk Baja Ringan & Genteng Metal SNI', 'pageviews' => (int) round($totalPages * 0.22), 'users' => (int) round($totalUsers * 0.25)],
-                ['path' => '/estimasi', 'title' => 'Kalkulator Simulasi Estimasi Rangka Atap', 'pageviews' => (int) round($totalPages * 0.16), 'users' => (int) round($totalUsers * 0.18)],
-                ['path' => '/berita', 'title' => 'Edukasi & Panduan Konstruksi Baja Ringan Kencana', 'pageviews' => (int) round($totalPages * 0.11), 'users' => (int) round($totalUsers * 0.12)],
-                ['path' => '/karir', 'title' => 'Karir & Lowongan Kerja PT Kencana Maju Bersama', 'pageviews' => (int) round($totalPages * 0.08), 'users' => (int) round($totalUsers * 0.09)],
-                ['path' => '/distributor-kencana', 'title' => 'Lokasi Cabang & Distributor Resmi Kencana', 'pageviews' => (int) round($totalPages * 0.05), 'users' => (int) round($totalUsers * 0.06)],
+                ['path' => '/', 'title' => 'Kencana - Ahlinya Baja Ringan Indonesia', 'pageviews' => (int) round($totalPages * 0.38), 'users' => (int) round($totalUsers * 0.42), 'percentage' => 38.0],
+                ['path' => '/produk', 'title' => 'Katalog Produk Baja Ringan & Genteng Metal SNI', 'pageviews' => (int) round($totalPages * 0.22), 'users' => (int) round($totalUsers * 0.25), 'percentage' => 22.0],
+                ['path' => '/estimasi', 'title' => 'Kalkulator Simulasi Estimasi Rangka Atap', 'pageviews' => (int) round($totalPages * 0.16), 'users' => (int) round($totalUsers * 0.18), 'percentage' => 16.0],
+                ['path' => '/berita', 'title' => 'Edukasi & Panduan Konstruksi Baja Ringan Kencana', 'pageviews' => (int) round($totalPages * 0.11), 'users' => (int) round($totalUsers * 0.12), 'percentage' => 11.0],
+                ['path' => '/karir', 'title' => 'Karir & Lowongan Kerja PT Kencana Maju Bersama', 'pageviews' => (int) round($totalPages * 0.08), 'users' => (int) round($totalUsers * 0.09), 'percentage' => 8.0],
+                ['path' => '/distributor-kencana', 'title' => 'Lokasi Cabang & Distributor Resmi Kencana', 'pageviews' => (int) round($totalPages * 0.05), 'users' => (int) round($totalUsers * 0.06), 'percentage' => 5.0],
             ],
             'devices' => [
                 'mobile' => 74,

@@ -25,20 +25,20 @@ const currentHost = typeof window !== 'undefined' ? window.location.host : 'kenc
 </script>
 
 <template>
-  <div class="bg-white border border-gray-200 rounded p-4 shadow-sm">
+  <div class="bg-white dark:bg-slate-900 border border-gray-200 dark:border-slate-800 rounded-xl p-4 shadow-sm">
     <!-- Header -->
-    <div class="flex items-center justify-between pb-3 border-b border-gray-100 mb-4">
+    <div class="flex items-center justify-between pb-3 border-b border-gray-100 dark:border-slate-800 mb-4">
       <div class="flex items-center space-x-2">
         <Share2 class="w-4 h-4 text-blue-600" />
-        <span class="text-xs font-semibold text-gray-700 tracking-wider uppercase">Social Preview</span>
+        <span class="text-xs font-semibold text-gray-700 dark:text-slate-200 tracking-wider uppercase">Social Preview</span>
       </div>
-      <span class="text-[10px] bg-indigo-100 text-indigo-700 font-medium px-2 py-0.5 rounded">
+      <span class="text-[10px] bg-indigo-100 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 font-medium px-2 py-0.5 rounded">
         Facebook &amp; LinkedIn
       </span>
     </div>
 
     <!-- Social Card Mockup -->
-    <div class="max-w-xl mx-auto border border-gray-200 rounded-md overflow-hidden bg-gray-50 shadow-sm">
+    <div class="max-w-xl mx-auto border border-gray-200 dark:border-slate-700 rounded-md overflow-hidden bg-gray-50 dark:bg-slate-800 shadow-sm">
       <!-- Image Area -->
       <div class="relative aspect-video w-full bg-gray-200 overflow-hidden">
         <img 
@@ -53,14 +53,14 @@ const currentHost = typeof window !== 'undefined' ? window.location.host : 'kenc
       </div>
 
       <!-- Content Area -->
-      <div class="p-3 bg-white border-t border-gray-100 space-y-1">
-        <span class="text-[11px] font-semibold text-gray-500 uppercase tracking-wider block">
+      <div class="p-3 bg-white dark:bg-slate-850 border-t border-gray-100 dark:border-slate-700/60 space-y-1">
+        <span class="text-[11px] font-semibold text-gray-500 dark:text-slate-400 uppercase tracking-wider block">
           {{ domain || currentHost }}
         </span>
-        <h4 class="font-bold text-sm text-gray-900 leading-snug line-clamp-2 hover:underline cursor-pointer">
+        <h4 class="font-bold text-sm text-gray-900 dark:text-slate-100 leading-snug line-clamp-2 hover:underline cursor-pointer">
           {{ title || 'Judul Konten untuk Pratinjau Media Sosial' }}
         </h4>
-        <p class="text-xs text-gray-600 line-clamp-2 leading-relaxed">
+        <p class="text-xs text-gray-600 dark:text-slate-300 line-clamp-2 leading-relaxed">
           {{ description || 'Deskripsi singkat konten yang akan ditampilkan saat tautan artikel Kencana dibagikan ke Facebook, LinkedIn, atau Twitter.' }}
         </p>
       </div>

@@ -42,16 +42,16 @@ watch(() => props.form.name, (name) => {
       class="fixed inset-0 z-50 flex items-center justify-center bg-black/50"
       @click.self="emit('close')"
     >
-      <div class="bg-white rounded-lg shadow-xl w-full max-w-lg mx-4 max-h-[90vh] flex flex-col">
+      <div class="bg-white dark:bg-slate-900 border border-transparent dark:border-slate-800 rounded-lg shadow-xl w-full max-w-lg mx-4 max-h-[90vh] flex flex-col">
         <!-- Header -->
-        <div class="flex items-center justify-between px-5 py-4 border-b">
+        <div class="flex items-center justify-between px-5 py-4 border-b dark:border-slate-800">
           <div class="flex items-center gap-2">
             <Layers class="w-5 h-5 text-blue-600" />
-            <h2 class="font-semibold text-gray-800">
+            <h2 class="font-semibold text-gray-800 dark:text-slate-100">
               {{ isEdit ? 'Edit Kategori' : 'Tambah Kategori Baru' }}
             </h2>
           </div>
-          <button @click="emit('close')" class="text-gray-400 hover:text-gray-600">
+          <button @click="emit('close')" class="text-gray-400 hover:text-gray-600 dark:text-slate-400 dark:hover:text-slate-200 cursor-pointer">
             <X class="w-5 h-5" />
           </button>
         </div>
@@ -60,24 +60,24 @@ watch(() => props.form.name, (name) => {
         <div class="p-5 overflow-y-auto space-y-4">
           <!-- Name -->
           <div>
-            <label class="block text-sm font-medium text-gray-700 mb-1">Nama Kategori <span class="text-red-500">*</span></label>
+            <label class="block text-sm font-medium text-gray-700 dark:text-slate-300 mb-1">Nama Kategori <span class="text-red-500">*</span></label>
             <input
               type="text"
               :value="form.name"
               @input="updateField('name', ($event.target as HTMLInputElement).value)"
-              class="w-full border border-gray-300 rounded-md px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+              class="w-full border border-gray-300 dark:border-slate-700 rounded-md px-3 py-2 text-sm bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500"
               placeholder="contoh: Baja Ringan"
             />
           </div>
 
           <!-- Slug -->
           <div>
-            <label class="block text-sm font-medium text-gray-700 mb-1">Slug URL</label>
+            <label class="block text-sm font-medium text-gray-700 dark:text-slate-300 mb-1">Slug URL</label>
             <input
               type="text"
               :value="form.slug"
               @input="updateField('slug', ($event.target as HTMLInputElement).value)"
-              class="w-full border border-gray-300 rounded-md px-3 py-2 text-sm bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500"
+              class="w-full border border-gray-300 dark:border-slate-700 rounded-md px-3 py-2 text-sm bg-gray-50 dark:bg-slate-850 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500"
               placeholder="baja-ringan"
             />
             <p class="text-xs text-gray-400 mt-0.5">Otomatis dibuat dari nama. Digunakan di URL produk.</p>
@@ -85,11 +85,11 @@ watch(() => props.form.name, (name) => {
 
           <!-- Template Type -->
           <div>
-            <label class="block text-sm font-medium text-gray-700 mb-1">Template Layout <span class="text-red-500">*</span></label>
+            <label class="block text-sm font-medium text-gray-700 dark:text-slate-300 mb-1">Template Layout <span class="text-red-500">*</span></label>
             <select
               :value="form.template_type"
               @change="updateField('template_type', ($event.target as HTMLSelectElement).value as TemplateType)"
-              class="w-full border border-gray-300 rounded-md px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+              class="w-full border border-gray-300 dark:border-slate-700 rounded-md px-3 py-2 text-sm bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500"
             >
               <option v-for="opt in TEMPLATE_OPTIONS" :key="opt.value" :value="opt.value">
                 {{ opt.label }}
@@ -102,12 +102,12 @@ watch(() => props.form.name, (name) => {
 
           <!-- Description -->
           <div>
-            <label class="block text-sm font-medium text-gray-700 mb-1">Deskripsi</label>
+            <label class="block text-sm font-medium text-gray-700 dark:text-slate-300 mb-1">Deskripsi</label>
             <textarea
               :value="form.description"
               @input="updateField('description', ($event.target as HTMLTextAreaElement).value)"
               rows="3"
-              class="w-full border border-gray-300 rounded-md px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+              class="w-full border border-gray-300 dark:border-slate-700 rounded-md px-3 py-2 text-sm bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500"
               placeholder="Deskripsi singkat kategori produk ini..."
             />
           </div>
@@ -115,22 +115,22 @@ watch(() => props.form.name, (name) => {
           <!-- Icon & Sort Order -->
           <div class="grid grid-cols-2 gap-3">
             <div>
-              <label class="block text-sm font-medium text-gray-700 mb-1">Icon (emoji / nama)</label>
+              <label class="block text-sm font-medium text-gray-700 dark:text-slate-300 mb-1">Icon (emoji / nama)</label>
               <input
                 type="text"
                 :value="form.icon"
                 @input="updateField('icon', ($event.target as HTMLInputElement).value)"
-                class="w-full border border-gray-300 rounded-md px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                class="w-full border border-gray-300 dark:border-slate-700 rounded-md px-3 py-2 text-sm bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500"
                 placeholder="🏗️"
               />
             </div>
             <div>
-              <label class="block text-sm font-medium text-gray-700 mb-1">Urutan Tampil</label>
+              <label class="block text-sm font-medium text-gray-700 dark:text-slate-300 mb-1">Urutan Tampil</label>
               <input
                 type="number"
                 :value="form.sort_order"
                 @input="updateField('sort_order', parseInt(($event.target as HTMLInputElement).value) || 0)"
-                class="w-full border border-gray-300 rounded-md px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                class="w-full border border-gray-300 dark:border-slate-700 rounded-md px-3 py-2 text-sm bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500"
                 min="0"
               />
             </div>
@@ -149,15 +149,15 @@ watch(() => props.form.name, (name) => {
                 :class="form.is_active ? 'translate-x-4' : 'translate-x-0'"
               />
             </button>
-            <span class="text-sm text-gray-700">{{ form.is_active ? 'Aktif' : 'Nonaktif' }}</span>
+            <span class="text-sm text-gray-700 dark:text-slate-300">{{ form.is_active ? 'Aktif' : 'Nonaktif' }}</span>
           </div>
         </div>
 
         <!-- Footer -->
-        <div class="flex items-center justify-end gap-2 px-5 py-4 border-t bg-gray-50">
+        <div class="flex items-center justify-end gap-2 px-5 py-4 border-t dark:border-slate-800 bg-gray-50 dark:bg-slate-850">
           <button
             @click="emit('close')"
-            class="px-4 py-2 text-sm text-gray-700 border border-gray-300 rounded-md hover:bg-gray-100"
+            class="px-4 py-2 text-sm text-gray-700 dark:text-slate-300 border border-gray-300 dark:border-slate-700 rounded-md hover:bg-gray-100 dark:hover:bg-slate-800 cursor-pointer"
           >
             Batal
           </button>

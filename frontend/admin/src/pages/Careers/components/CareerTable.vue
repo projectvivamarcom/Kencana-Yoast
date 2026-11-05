@@ -16,23 +16,23 @@ const emit = defineEmits<{
 
 function getStatusBadge(job: JobPosting) {
   if (job.status === 'closed') {
-    return { label: 'Ditutup', class: 'bg-slate-100 text-slate-600 border-slate-200', dot: 'bg-slate-400' }
+    return { label: 'Ditutup', class: 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 border-slate-200 dark:border-slate-700', dot: 'bg-slate-400' }
   }
   if (job.is_expired) {
-    return { label: 'Kedaluwarsa', class: 'bg-amber-50 text-amber-700 border-amber-200', dot: 'bg-amber-500' }
+    return { label: 'Kedaluwarsa', class: 'bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300 border-amber-200 dark:border-amber-800/60', dot: 'bg-amber-500' }
   }
   if (job.status === 'draft') {
-    return { label: 'Draft', class: 'bg-slate-50 text-slate-500 border-slate-200', dot: 'bg-slate-400' }
+    return { label: 'Draft', class: 'bg-slate-50 dark:bg-slate-800 text-slate-500 dark:text-slate-400 border-slate-200 dark:border-slate-700', dot: 'bg-slate-400' }
   }
-  return { label: 'Aktif (Open)', class: 'bg-emerald-50 text-emerald-700 border-emerald-200/90', dot: 'bg-emerald-500' }
+  return { label: 'Aktif (Open)', class: 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border-emerald-200/90 dark:border-emerald-800/60', dot: 'bg-emerald-500' }
 }
 </script>
 
 <template>
-  <div class="bg-white border border-slate-200 rounded-2xl shadow-xs overflow-hidden">
+  <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-xs overflow-hidden">
     <div class="overflow-x-auto min-h-[260px]">
       <table class="w-full text-left border-collapse text-xs">
-        <thead class="bg-slate-50/75 border-b border-slate-200 text-slate-600 select-none">
+        <thead class="bg-slate-50/75 dark:bg-slate-800/80 border-b border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 select-none">
           <tr>
             <th class="px-5 py-3.5 font-semibold min-w-[240px]">Posisi Lowongan</th>
             <th class="px-4 py-3.5 font-semibold min-w-[180px]">Departemen &amp; Lokasi</th>
@@ -45,16 +45,16 @@ function getStatusBadge(job: JobPosting) {
             <th class="px-5 py-3.5 font-semibold text-right min-w-[130px]">Aksi</th>
           </tr>
         </thead>
-        <tbody class="divide-y divide-slate-100">
+        <tbody class="divide-y divide-slate-100 dark:divide-slate-800/60">
           <tr 
             v-for="job in jobs" 
             :key="job.id" 
-            class="hover:bg-slate-50/60 transition-colors group"
+            class="hover:bg-slate-50/60 dark:hover:bg-slate-800/50 transition-colors group"
           >
             <!-- Position Title -->
             <td class="px-5 py-3.5">
               <div 
-                class="font-semibold text-slate-900 group-hover:text-red-600 transition-colors cursor-pointer text-xs"
+                class="font-semibold text-slate-900 dark:text-slate-100 group-hover:text-red-600 dark:group-hover:text-red-400 transition-colors cursor-pointer text-xs"
                 @click="emit('edit', job)"
               >
                 {{ job.title }}
@@ -66,19 +66,19 @@ function getStatusBadge(job: JobPosting) {
 
             <!-- Department & Location -->
             <td class="px-4 py-3.5">
-              <span class="font-medium text-slate-800 block">{{ job.department || 'Umum / Lainnya' }}</span>
+              <span class="font-medium text-slate-800 dark:text-slate-200 block">{{ job.department || 'Umum / Lainnya' }}</span>
               <span class="text-slate-400 text-[11px]">{{ job.location || 'Semua Cabang' }}</span>
             </td>
 
             <!-- Tanggal Upload (Created At) -->
-            <td class="px-4 py-3.5 text-center whitespace-nowrap text-slate-600 text-[11px] font-medium">
+            <td class="px-4 py-3.5 text-center whitespace-nowrap text-slate-600 dark:text-slate-400 text-[11px] font-medium">
               {{ job.created_at ? new Date(job.created_at).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' }) : '-' }}
             </td>
 
             <!-- Deadline -->
             <td class="px-4 py-3.5 text-center whitespace-nowrap">
               <div v-if="job.deadline">
-                <span class="font-medium text-slate-700 text-[11px]">
+                <span class="font-medium text-slate-700 dark:text-slate-300 text-[11px]">
                   {{ new Date(job.deadline).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' }) }}
                 </span>
                 <span 
@@ -92,7 +92,7 @@ function getStatusBadge(job: JobPosting) {
             </td>
 
             <!-- Views -->
-            <td class="px-4 py-3.5 text-center font-mono text-slate-600">
+            <td class="px-4 py-3.5 text-center font-mono text-slate-600 dark:text-slate-400">
               {{ (job.views_count || 0).toLocaleString('id-ID') }}
             </td>
 
@@ -100,7 +100,7 @@ function getStatusBadge(job: JobPosting) {
             <td class="px-4 py-3.5 text-center font-mono font-semibold text-slate-900">
               <span 
                 @click.stop="emit('view-applicants', job)"
-                class="px-2 py-0.5 rounded-md bg-slate-100 hover:bg-red-50 hover:text-red-700 text-slate-800 text-[11px] cursor-pointer transition-colors"
+                class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 hover:bg-red-50 dark:hover:bg-red-950/40 hover:text-red-700 dark:hover:text-red-400 text-slate-800 dark:text-slate-200 text-[11px] cursor-pointer transition-colors"
                 title="Lihat pelamar untuk posisi ini"
               >
                 {{ (job.applicants_count || 0).toLocaleString('id-ID') }}
@@ -108,7 +108,7 @@ function getStatusBadge(job: JobPosting) {
             </td>
 
             <!-- Conversion Rate -->
-            <td class="px-4 py-3.5 text-center font-mono text-[11px] text-slate-600">
+            <td class="px-4 py-3.5 text-center font-mono text-[11px] text-slate-600 dark:text-slate-400">
               {{ job.conversion_rate || 0 }}%
             </td>
 
@@ -129,7 +129,7 @@ function getStatusBadge(job: JobPosting) {
                 <!-- Edit Job -->
                 <button 
                   @click="emit('edit', job)"
-                  class="p-1.5 text-slate-400 hover:text-slate-900 hover:bg-slate-100 rounded-lg transition-colors cursor-pointer"
+                  class="p-1.5 text-slate-400 dark:text-slate-500 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors cursor-pointer"
                   title="Edit Lowongan"
                 >
                   <Edit class="w-3.5 h-3.5" />
@@ -138,7 +138,7 @@ function getStatusBadge(job: JobPosting) {
                 <!-- Extend Deadline -->
                 <button 
                   @click="emit('extend-deadline', job)"
-                  class="p-1.5 text-slate-400 hover:text-amber-700 hover:bg-amber-50 rounded-lg transition-colors cursor-pointer"
+                  class="p-1.5 text-slate-400 dark:text-slate-500 hover:text-amber-700 dark:hover:text-amber-400 hover:bg-amber-50 dark:hover:bg-amber-950/40 rounded-lg transition-colors cursor-pointer"
                   title="Perpanjang Batas Waktu"
                 >
                   <Calendar class="w-3.5 h-3.5" />
@@ -148,7 +148,7 @@ function getStatusBadge(job: JobPosting) {
                 <button 
                   v-if="job.status === 'open'"
                   @click="emit('close-job', job)"
-                  class="p-1.5 text-slate-400 hover:text-orange-700 hover:bg-orange-50 rounded-lg transition-colors cursor-pointer"
+                  class="p-1.5 text-slate-400 dark:text-slate-500 hover:text-orange-700 dark:hover:text-orange-400 hover:bg-orange-50 dark:hover:bg-orange-950/40 rounded-lg transition-colors cursor-pointer"
                   title="Tutup Lowongan & Selesaikan Pelamar Lain"
                 >
                   <Clock class="w-3.5 h-3.5" />
@@ -157,7 +157,7 @@ function getStatusBadge(job: JobPosting) {
                 <!-- Delete Job -->
                 <button 
                   @click="emit('delete', job)" 
-                  class="p-1.5 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition-colors cursor-pointer"
+                  class="p-1.5 text-slate-400 dark:text-slate-500 hover:text-rose-600 dark:hover:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40 rounded-lg transition-colors cursor-pointer"
                   title="Hapus Lowongan"
                 >
                   <Trash2 class="w-3.5 h-3.5" />

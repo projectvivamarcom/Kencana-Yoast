@@ -28,30 +28,30 @@ const colorTextInput = ref<HTMLInputElement | null>(null)
 
 <template>
   <form @submit.prevent="emit('submit')" class="space-y-4">
-    <h2 class="text-[14px] font-semibold text-[#1d2327]">Add Category</h2>
+    <h2 class="text-[14px] font-semibold text-[#1d2327] dark:text-white">Add Category</h2>
 
     <!-- Name -->
     <div>
-      <label for="cat-name" class="block text-[13px] font-medium text-[#1d2327] mb-1">Name</label>
+      <label for="cat-name" class="block text-[13px] font-medium text-[#1d2327] dark:text-slate-200 mb-1">Name</label>
       <input
         id="cat-name"
         type="text"
         :value="name"
         @input="emit('update:name', ($event.target as HTMLInputElement).value)"
-        class="w-full border border-[#8c8f94] rounded-[4px] px-2.5 py-1 text-[13px] bg-white text-[#2c3338] focus:border-[#2271b1] focus:ring-1 focus:ring-[#2271b1] outline-none"
+        class="w-full border border-[#8c8f94] dark:border-slate-700 rounded-[4px] px-2.5 py-1 text-[13px] bg-white dark:bg-slate-800 text-[#2c3338] dark:text-slate-100 focus:border-[#2271b1] dark:focus:border-blue-500 focus:ring-1 focus:ring-[#2271b1] outline-none"
       />
-      <p class="text-[12px] text-[#646970] mt-1">The name is how it appears on your site.</p>
+      <p class="text-[12px] text-[#646970] dark:text-slate-400 mt-1">The name is how it appears on your site.</p>
     </div>
 
     <!-- Slug -->
     <div>
-      <label for="cat-slug" class="block text-[13px] font-medium text-[#1d2327] mb-1">Slug</label>
+      <label for="cat-slug" class="block text-[13px] font-medium text-[#1d2327] dark:text-slate-200 mb-1">Slug</label>
       <input
         id="cat-slug"
         type="text"
         :value="slug"
         @input="emit('update:slug', ($event.target as HTMLInputElement).value)"
-        class="w-full border border-[#8c8f94] rounded-[4px] px-2.5 py-1 text-[13px] bg-white text-[#2c3338] focus:border-[#2271b1] focus:ring-1 focus:ring-[#2271b1] outline-none"
+        class="w-full border border-[#8c8f94] dark:border-slate-700 rounded-[4px] px-2.5 py-1 text-[13px] bg-white dark:bg-slate-800 text-[#2c3338] dark:text-slate-100 focus:border-[#2271b1] dark:focus:border-blue-500 focus:ring-1 focus:ring-[#2271b1] outline-none"
       />
       <p class="text-[12px] text-[#646970] mt-1 leading-relaxed">
         The “slug” is the URL-friendly version of the name. It is usually all lowercase and contains only letters, numbers, and hyphens.
@@ -60,7 +60,7 @@ const colorTextInput = ref<HTMLInputElement | null>(null)
 
     <!-- Parent Category -->
     <div>
-      <label for="cat-parent" class="block text-[13px] font-medium text-[#1d2327] mb-1">Parent Category</label>
+      <label for="cat-parent" class="block text-[13px] font-medium text-[#1d2327] dark:text-slate-200 mb-1">Parent Category</label>
       <select
         id="cat-parent"
         :value="parent === null ? '' : parent"
@@ -79,7 +79,7 @@ const colorTextInput = ref<HTMLInputElement | null>(null)
 
     <!-- Description -->
     <div>
-      <label for="cat-desc" class="block text-[13px] font-medium text-[#1d2327] mb-1">Description</label>
+      <label for="cat-desc" class="block text-[13px] font-medium text-[#1d2327] dark:text-slate-200 mb-1">Description</label>
       <textarea
         id="cat-desc"
         :value="description"
@@ -94,7 +94,7 @@ const colorTextInput = ref<HTMLInputElement | null>(null)
 
     <!-- Fancy category background -->
     <div>
-      <label class="block text-[13px] font-medium text-[#1d2327] mb-1">Fancy category background</label>
+      <label class="block text-[13px] font-medium text-[#1d2327] dark:text-slate-200 mb-1">Fancy category background</label>
       <div class="flex items-center gap-2">
         <button
           type="button"
@@ -121,7 +121,7 @@ const colorTextInput = ref<HTMLInputElement | null>(null)
 
     <!-- Fancy category text color -->
     <div>
-      <label class="block text-[13px] font-medium text-[#1d2327] mb-1">Fancy category text color</label>
+      <label class="block text-[13px] font-medium text-[#1d2327] dark:text-slate-200 mb-1">Fancy category text color</label>
       <div class="flex items-center gap-2">
         <button
           type="button"

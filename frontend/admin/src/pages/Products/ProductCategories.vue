@@ -68,7 +68,7 @@ function getTemplateLabel(val: string): string {
     />
 
     <!-- Info box -->
-    <div class="wp-card p-4 bg-blue-50 border-blue-200 text-sm text-blue-800">
+    <div class="wp-card p-4 bg-blue-50 dark:bg-blue-950/40 border-blue-200 dark:border-blue-900/60 text-sm text-blue-800 dark:text-blue-300">
       <p class="font-medium mb-1">📋 Tentang Kategori Produk</p>
       <p>Setiap kategori memiliki <strong>template layout</strong> yang menentukan tampilan halaman produk di website.
         Admin dapat menambah kategori baru dan memilih template yang paling sesuai.
@@ -91,38 +91,38 @@ function getTemplateLabel(val: string): string {
       </div>
 
       <table v-else class="w-full text-sm">
-        <thead class="bg-gray-50 border-b">
+        <thead class="bg-gray-50 dark:bg-slate-800/80 border-b dark:border-slate-800">
           <tr>
-            <th class="text-left px-4 py-3 text-xs font-medium text-gray-500 uppercase">Kategori</th>
-            <th class="text-left px-4 py-3 text-xs font-medium text-gray-500 uppercase">Template</th>
-            <th class="text-center px-4 py-3 text-xs font-medium text-gray-500 uppercase">Produk</th>
-            <th class="text-center px-4 py-3 text-xs font-medium text-gray-500 uppercase">Status</th>
-            <th class="text-right px-4 py-3 text-xs font-medium text-gray-500 uppercase">Aksi</th>
+            <th class="text-left px-4 py-3 text-xs font-medium text-gray-500 dark:text-slate-400 uppercase">Kategori</th>
+            <th class="text-left px-4 py-3 text-xs font-medium text-gray-500 dark:text-slate-400 uppercase">Template</th>
+            <th class="text-center px-4 py-3 text-xs font-medium text-gray-500 dark:text-slate-400 uppercase">Produk</th>
+            <th class="text-center px-4 py-3 text-xs font-medium text-gray-500 dark:text-slate-400 uppercase">Status</th>
+            <th class="text-right px-4 py-3 text-xs font-medium text-gray-500 dark:text-slate-400 uppercase">Aksi</th>
           </tr>
         </thead>
-        <tbody class="divide-y divide-gray-100">
-          <tr v-for="cat in categories" :key="cat.id" class="hover:bg-gray-50 transition-colors">
+        <tbody class="divide-y divide-gray-100 dark:divide-slate-800/60">
+          <tr v-for="cat in categories" :key="cat.id" class="hover:bg-gray-50 dark:hover:bg-slate-800/50 transition-colors">
             <td class="px-4 py-3">
               <div class="flex items-center gap-2">
                 <span v-if="cat.icon" class="text-xl">{{ cat.icon }}</span>
                 <div>
-                  <div class="font-medium text-gray-800">{{ cat.name }}</div>
+                  <div class="font-medium text-gray-800 dark:text-slate-100">{{ cat.name }}</div>
                   <div class="text-xs text-gray-400">/produk?kategori={{ cat.slug }}</div>
                 </div>
               </div>
             </td>
             <td class="px-4 py-3">
-              <span class="text-xs bg-blue-50 text-blue-700 px-2 py-0.5 rounded">
+              <span class="text-xs bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300 border border-transparent dark:border-blue-900/50 px-2 py-0.5 rounded">
                 {{ getTemplateLabel(cat.template_type) }}
               </span>
             </td>
-            <td class="px-4 py-3 text-center text-gray-600">
+            <td class="px-4 py-3 text-center text-gray-600 dark:text-slate-300">
               {{ cat.products_count ?? 0 }} produk
             </td>
             <td class="px-4 py-3 text-center">
               <span
                 class="text-xs px-2 py-0.5 rounded font-medium"
-                :class="cat.is_active ? 'bg-green-100 text-green-700' : 'bg-gray-100 text-gray-500'"
+                :class="cat.is_active ? 'bg-green-100 dark:bg-emerald-950/50 text-green-700 dark:text-emerald-300' : 'bg-gray-100 dark:bg-slate-800 text-gray-500 dark:text-slate-400'"
               >
                 {{ cat.is_active ? 'Aktif' : 'Nonaktif' }}
               </span>

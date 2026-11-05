@@ -39,9 +39,9 @@ const onImgError = (e: Event) => {
     <!-- Header -->
     <div 
       @click="isOpen = !isOpen"
-      class="wp-postbox-header flex items-center justify-between px-3.5 py-2.5 bg-gray-50 border-b border-wp-border cursor-pointer select-none"
+      class="wp-postbox-header flex items-center justify-between px-3.5 py-2.5 bg-gray-50 dark:bg-slate-800/80 border-b border-wp-border dark:border-slate-800 cursor-pointer select-none"
     >
-      <span class="font-semibold text-xs text-gray-800">Featured Image</span>
+      <span class="font-semibold text-xs text-gray-800 dark:text-slate-100">Featured Image</span>
       <button type="button" class="text-gray-500 hover:text-gray-800">
         <ChevronUp v-if="isOpen" class="w-3.5 h-3.5" />
         <ChevronDown v-else class="w-3.5 h-3.5" />
@@ -95,7 +95,7 @@ const onImgError = (e: Event) => {
       <div 
         v-else 
         @click="openMediaModal"
-        class="space-y-2.5 text-center py-6 border-2 border-dashed border-gray-200 hover:border-[#2271b1] hover:bg-blue-50/20 transition-all rounded-md cursor-pointer group"
+        class="space-y-2.5 text-center py-6 border-2 border-dashed border-gray-200 dark:border-slate-700 hover:border-[#2271b1] hover:bg-blue-50/20 dark:hover:bg-blue-950/20 transition-all rounded-md cursor-pointer group"
       >
         <ImageIcon class="w-9 h-9 text-gray-300 group-hover:text-[#2271b1] mx-auto transition-colors" />
         <div>

@@ -41,30 +41,30 @@ const badgeConfig = computed(() => {
   switch (category.value) {
     case 'good':
       return {
-        bg: 'bg-emerald-50 text-emerald-700 border-emerald-300',
-        dot: 'bg-emerald-500',
+        bg: 'bg-emerald-50 text-emerald-700 border-emerald-300 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800/60',
+        dot: 'bg-emerald-500 dark:bg-emerald-400',
         text: 'Good',
         ring: 'ring-emerald-500/20'
       }
     case 'improvement':
       return {
-        bg: 'bg-amber-50 text-amber-700 border-amber-300',
-        dot: 'bg-amber-500',
+        bg: 'bg-amber-50 text-amber-700 border-amber-300 dark:bg-amber-950/40 dark:text-amber-300 dark:border-amber-800/60',
+        dot: 'bg-amber-500 dark:bg-amber-400',
         text: 'Needs Improvement',
         ring: 'ring-amber-500/20'
       }
     case 'na':
       return {
-        bg: 'bg-gray-50 text-gray-500 border-gray-200',
-        dot: 'bg-gray-400',
+        bg: 'bg-gray-50 text-gray-500 border-gray-200 dark:bg-slate-800/80 dark:text-slate-400 dark:border-slate-700',
+        dot: 'bg-gray-400 dark:bg-slate-500',
         text: 'Not Available',
         ring: 'ring-gray-400/20'
       }
     case 'poor':
     default:
       return {
-        bg: 'bg-rose-50 text-rose-700 border-rose-300',
-        dot: 'bg-rose-500',
+        bg: 'bg-rose-50 text-rose-700 border-rose-300 dark:bg-rose-950/40 dark:text-rose-300 dark:border-rose-800/60',
+        dot: 'bg-rose-500 dark:bg-rose-400',
         text: 'Needs Improvement',
         ring: 'ring-rose-500/20'
       }
@@ -91,7 +91,7 @@ const displayValue = computed(() => {
     ]"
     :title="`${label ? label + ': ' : ''}${props.score !== null && props.score !== undefined && !(props.score === 0 && props.type === 'readability') ? props.score + '/100 ' : ''}(${badgeConfig.text})`"
   >
-    <span class="w-2 h-2 rounded-full shrink-0 shadow-sm" :class="badgeConfig.dot"></span>
+    <span class="w-2 h-2 rounded-full shrink-0 shadow-xs" :class="badgeConfig.dot"></span>
     <span v-if="showNumber" class="font-semibold tabular-nums">{{ displayValue }}</span>
     <span v-if="showLabel" class="font-medium" :class="{ 'ml-0.5 opacity-90': showNumber }">{{ showNumber ? `(${badgeConfig.text})` : badgeConfig.text }}</span>
   </div>

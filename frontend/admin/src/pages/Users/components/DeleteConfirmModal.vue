@@ -40,7 +40,7 @@ async function handleConfirm() {
     @click.self="emit('close')"
   >
     <div 
-      class="relative w-full max-w-md bg-white rounded-2xl shadow-2xl border border-slate-100 overflow-hidden transform transition-all animate-scale-in p-6"
+      class="relative w-full max-w-md bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-slate-100 dark:border-slate-800 overflow-hidden transform transition-all animate-scale-in p-6"
       role="dialog"
       aria-modal="true"
     >
@@ -49,10 +49,10 @@ async function handleConfirm() {
       </div>
 
       <div class="text-center mb-6">
-        <h3 class="text-base sm:text-lg font-bold text-slate-800">
+        <h3 class="text-base sm:text-lg font-bold text-slate-800 dark:text-white">
           Hapus Akun Pengguna?
         </h3>
-        <p class="text-xs text-slate-500 mt-1 leading-relaxed">
+        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">
           Apakah Anda yakin ingin menghapus akun <strong class="text-slate-800">{{ user.name }}</strong> ({{ user.email }})? Tindakan ini tidak dapat dibatalkan.
         </p>
 

@@ -44,12 +44,12 @@ const emitFiles = (files: File[]) => {
 </script>
 
 <template>
-  <div class="bg-white border border-wp-border rounded shadow-xs p-6 relative transition-all animate-in fade-in duration-200">
+  <div class="bg-white dark:bg-slate-900 border border-wp-border dark:border-slate-800 rounded shadow-xs p-6 relative transition-all animate-in fade-in duration-200">
     <!-- Close button -->
     <button
       type="button"
       @click="emit('close')"
-      class="absolute top-3 right-3 text-gray-400 hover:text-gray-700 p-1 rounded hover:bg-gray-100 transition-colors"
+      class="absolute top-3 right-3 text-gray-400 dark:text-slate-400 hover:text-gray-700 dark:hover:text-slate-200 p-1 rounded hover:bg-gray-100 dark:hover:bg-slate-800 transition-colors"
       title="Tutup area unggah"
     >
       <X class="w-4 h-4" />
@@ -73,20 +73,20 @@ const emitFiles = (files: File[]) => {
       :class="[
         'border-2 border-dashed rounded-lg p-8 sm:p-12 text-center transition-all flex flex-col items-center justify-center cursor-pointer select-none',
         isDragging
-          ? 'border-[#2271b1] bg-blue-50/40 scale-[1.005]'
-          : 'border-gray-300 hover:border-[#2271b1] hover:bg-gray-50/60'
+          ? 'border-[#2271b1] dark:border-blue-400 bg-blue-50/40 dark:bg-blue-950/30 scale-[1.005]'
+          : 'border-gray-300 dark:border-slate-700 hover:border-[#2271b1] dark:hover:border-blue-500 hover:bg-gray-50/60 dark:hover:bg-slate-800/40'
       ]"
       @click="triggerFileInput"
     >
-      <div class="w-16 h-16 rounded-full bg-blue-50 text-[#2271b1] flex items-center justify-center mb-4 shadow-2xs">
+      <div class="w-16 h-16 rounded-full bg-blue-50 dark:bg-blue-950/60 text-[#2271b1] dark:text-blue-400 flex items-center justify-center mb-4 shadow-2xs">
         <Loader2 v-if="isUploading" class="w-8 h-8 animate-spin" />
         <UploadCloud v-else class="w-8 h-8" />
       </div>
 
-      <h3 class="text-base font-semibold text-gray-800 mb-1">
+      <h3 class="text-base font-semibold text-gray-800 dark:text-slate-100 mb-1">
         {{ isUploading ? 'Mengunggah file ke Media Library...' : 'Drop files to upload' }}
       </h3>
-      <p class="text-xs text-gray-500 mb-4 max-w-sm">
+      <p class="text-xs text-gray-500 dark:text-slate-400 mb-4 max-w-sm">
         Tarik dan lepas file di sini, atau klik tombol di bawah untuk memilih file dari komputer Anda.
       </p>
 
@@ -100,14 +100,14 @@ const emitFiles = (files: File[]) => {
         <span v-else>Select Files</span>
       </button>
 
-      <p class="text-[11px] text-gray-400 mt-4">
+      <p class="text-[11px] text-gray-400 dark:text-slate-500 mt-4">
         Maximum upload file size: <strong>50 MB</strong>. Format didukung: JPG, PNG, WEBP, SVG, PDF, DOC, XLS, MP4.
       </p>
 
       <!-- Success notification -->
       <div
         v-if="uploadSuccessMessage"
-        class="mt-4 flex items-center space-x-2 text-xs text-emerald-700 bg-emerald-50 px-3 py-1.5 rounded border border-emerald-200"
+        class="mt-4 flex items-center space-x-2 text-xs text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/50 px-3 py-1.5 rounded border border-emerald-200 dark:border-emerald-800"
       >
         <CheckCircle2 class="w-4 h-4 text-emerald-600" />
         <span>{{ uploadSuccessMessage }}</span>

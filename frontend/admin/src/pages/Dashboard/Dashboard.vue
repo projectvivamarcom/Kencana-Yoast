@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { ref, computed } from 'vue'
 import { 
   Shield, 
   RefreshCw, 
@@ -14,9 +15,15 @@ import {
   ArrowRightCircle,
   AlertCircle,
   ShoppingCart,
-  PhoneForwarded
+  PhoneForwarded,
+  Bot,
+  MessageSquare,
+  FileSpreadsheet,
+  Download,
+  CheckCircle2
 } from 'lucide-vue-next'
 import { useDashboard } from './composables/useDashboard'
+import { dashboardExportService } from './services/dashboardExportService'
 import DashboardWelcomeBanner from './components/DashboardWelcomeBanner.vue'
 import DashboardStatsCards from './components/DashboardStatsCards.vue'
 import DashboardSeoOverview from './components/DashboardSeoOverview.vue'
@@ -26,10 +33,13 @@ import DashboardProductsSection from './components/DashboardProductsSection.vue'
 import DashboardHrSection from './components/DashboardHrSection.vue'
 import DashboardTelemarketingOverview from './components/DashboardTelemarketingOverview.vue'
 import DashboardAnalyticsSection from './components/DashboardAnalyticsSection.vue'
+import DashboardMicanSection from './components/DashboardMicanSection.vue'
+import DashboardExportModal from './components/DashboardExportModal.vue'
 
 const {
   postStore,
   authStore,
+  serverStats,
   counts,
   isLoadingStats,
   isSavingDraft,
@@ -40,11 +50,128 @@ const {
   loadStats,
   seoStats,
   recentArticles,
+  topArticles,
   recentProducts,
   recentJobs,
+  topJobs,
   recentApplications,
-  recentEstimations
+  recentEstimations,
+  micanStats
 } = useDashboard()
+
+const isExporting = ref(false)
+const showExportModal = ref(false)
+const exportNotice = ref<{ type: 'success' | 'error'; message: string } | null>(null)
+
+const handleModalExport = async (config: {
+  period: '1d' | '7d' | '30d' | '1y' | 'custom'
+  startDate?: string
+  endDate?: string
+  selectedSheets: string[]
+}) => {
+  if (isExporting.value) return
+  try {
+    isExporting.value = true
+    const res = await dashboardExportService.exportToMultiSheetExcel({
+      period: config.period,
+      startDate: config.startDate,
+      endDate: config.endDate,
+      selectedSheets: config.selectedSheets,
+      serverStats: serverStats.value,
+      counts: counts.value,
+      seoStats: seoStats.value
+    })
+    showExportModal.value = false
+    exportNotice.value = {
+      type: 'success',
+      message: `File Excel multi-sheet berhasil diunduh (${res.totalSheets} Sheet: ${res.sheets.join(', ')}).`
+    }
+    setTimeout(() => {
+      exportNotice.value = null
+    }, 7000)
+  } catch (e: any) {
+    console.error('Failed to export multi-sheet Excel:', e)
+    exportNotice.value = {
+      type: 'error',
+      message: 'Gagal mengekspor Excel: ' + (e?.message || 'Terjadi kesalahan sistem.')
+    }
+    setTimeout(() => {
+      exportNotice.value = null
+    }, 6000)
+  } finally {
+    isExporting.value = false
+  }
+}
+
+type DashboardTab = 'traffic' | 'leads' | 'hr' | 'seo' | 'mican'
+
+const activeAnalyticsTab = ref<DashboardTab>(
+  authStore.isHR ? 'hr' :
+  authStore.isTelemarketing ? 'leads' :
+  authStore.isContentWriter ? 'seo' :
+  'traffic'
+)
+
+const availableTabs = computed(() => {
+  const tabs = []
+
+  // 1. Traffic tab (visible to Super Admin, Admin, Content Writer, or general dashboard view)
+  if (authStore.isSuperAdmin || authStore.isAdmin || (!authStore.isHR && !authStore.isTelemarketing)) {
+    tabs.push({
+      key: 'traffic' as DashboardTab,
+      label: 'Trafik Pengunjung',
+      icon: Globe,
+      badge: 'Live',
+      badgeClass: 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20'
+    })
+  }
+
+  // 2. Leads & Estimations tab
+  if (authStore.isTelemarketing || authStore.isSuperAdmin || authStore.isAdmin || authStore.hasPermission('estimations.view')) {
+    tabs.push({
+      key: 'leads' as DashboardTab,
+      label: 'Leads & Penjualan',
+      icon: Calculator,
+      badge: `${counts.value.estimations || 0} Leads`,
+      badgeClass: 'bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 border-cyan-500/20'
+    })
+  }
+
+  // 3. HR & Careers tab
+  if (authStore.isHR || authStore.isSuperAdmin || authStore.isAdmin || authStore.hasPermission('careers.view')) {
+    tabs.push({
+      key: 'hr' as DashboardTab,
+      label: 'HR & Rekrutmen',
+      icon: Briefcase,
+      badge: `${counts.value.applications || 0} Pelamar`,
+      badgeClass: 'bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/20'
+    })
+  }
+
+  // 4. SEO & Articles tab
+  if (authStore.hasPermission('articles.view') || authStore.isSuperAdmin || authStore.isAdmin || authStore.isContentWriter) {
+    tabs.push({
+      key: 'seo' as DashboardTab,
+      label: 'SEO & Konten',
+      icon: BarChart2,
+      badge: `Skor ${seoStats.value.averageScore}/100`,
+      badgeClass: 'bg-red-500/10 text-red-600 dark:text-red-400 border-red-500/20'
+    })
+  }
+
+  // 5. Chatbot MiCan tab
+  if (authStore.isSuperAdmin || authStore.isAdmin || authStore.isTelemarketing || !authStore.isHR) {
+    tabs.push({
+      key: 'mican' as DashboardTab,
+      label: 'Chatbot MiCan',
+      icon: Bot,
+      badge: `${micanStats.value?.total_sessions ?? 95} Sesi`,
+      badgeClass: 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20'
+    })
+  }
+
+  return tabs
+})
 </script>
 
 <template>
@@ -69,8 +196,20 @@ const {
         </p>
       </div>
 
-      <!-- Controls: Refresh Data & Role Badge -->
-      <div class="flex items-center space-x-2.5 shrink-0">
+      <!-- Controls: Export Multi-Sheet Excel, Refresh Data & Role Badge -->
+      <div class="flex items-center flex-wrap gap-2 shrink-0">
+        <!-- Multi-sheet Excel Export Button -->
+        <button
+          @click="showExportModal = true"
+          :disabled="isExporting || isLoadingStats"
+          class="inline-flex items-center space-x-1.5 px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 text-white text-xs font-semibold rounded-xl shadow-xs transition-all disabled:opacity-50 cursor-pointer"
+          title="Buka pengaturan ekspor Excel multi-sheet terpisah (.xlsx)"
+        >
+          <FileSpreadsheet v-if="!isExporting" class="w-3.5 h-3.5" />
+          <RefreshCw v-else class="w-3.5 h-3.5 animate-spin" />
+          <span>{{ isExporting ? 'Menyiapkan Excel...' : 'Ekspor Excel (.xlsx)' }}</span>
+        </button>
+
         <!-- Live Refresh Button -->
         <button
           @click="loadStats"
@@ -96,6 +235,29 @@ const {
         </div>
       </div>
     </div>
+
+    <!-- Export Notification Banner -->
+    <transition name="fade">
+      <div 
+        v-if="exportNotice"
+        class="p-3.5 rounded-xl border text-xs font-medium flex items-center justify-between gap-3 shadow-xs"
+        :class="exportNotice.type === 'success' 
+          ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-200 border-emerald-200 dark:border-emerald-800' 
+          : 'bg-red-50 dark:bg-red-950/40 text-red-800 dark:text-red-200 border-red-200 dark:border-red-800'"
+      >
+        <div class="flex items-center space-x-2.5">
+          <CheckCircle2 v-if="exportNotice.type === 'success'" class="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
+          <AlertCircle v-else class="w-4 h-4 text-red-600 dark:text-red-400 shrink-0" />
+          <span>{{ exportNotice.message }}</span>
+        </div>
+        <button 
+          @click="exportNotice = null"
+          class="text-xs text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 cursor-pointer"
+        >
+          ✕
+        </button>
+      </div>
+    </transition>
 
     <!-- Role Welcome Banner -->
     <DashboardWelcomeBanner
@@ -326,29 +488,88 @@ const {
       :seo-stats="seoStats"
     />
 
-    <!-- Section TM: Telemarketing & Leads Pipeline Overview -->
-    <DashboardTelemarketingOverview
-      v-if="authStore.isTelemarketing || (authStore.hasPermission('estimations.view') && !authStore.hasPermission('articles.view'))"
-      :counts="counts"
-    />
+    <!-- Interactive Tabbed Analytics & Chart Section -->
+    <div class="space-y-4">
+      <!-- Tab Header Bar -->
+      <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-2 sm:p-2.5 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <!-- Section Indicator -->
+        <div class="px-2 py-1">
+          <div class="text-xs font-bold text-slate-800 dark:text-slate-100 flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-[#E30613] animate-pulse"></span>
+            <span>Pusat Grafik &amp; Laporan Analisis</span>
+          </div>
+          <div class="text-[11px] text-slate-400 dark:text-slate-500">Pilih modul grafik untuk melihat analisis mendalam</div>
+        </div>
 
-    <!-- Section GA: Google Analytics 4 Traffic & Visitor Overview -->
-    <DashboardAnalyticsSection
-      v-if="(!authStore.isHR && !authStore.isTelemarketing) || authStore.isSuperAdmin || authStore.isAdmin"
-    />
+        <!-- Segmented Tab Pills -->
+        <div class="flex items-center flex-wrap gap-1 bg-slate-100/80 dark:bg-slate-800/80 p-1 rounded-xl">
+          <button
+            v-for="tab in availableTabs"
+            :key="tab.key"
+            @click="activeAnalyticsTab = tab.key"
+            :class="activeAnalyticsTab === tab.key 
+              ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-2xs font-bold border border-slate-200/60 dark:border-slate-700/60' 
+              : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 font-medium hover:bg-white/40 dark:hover:bg-slate-900/30'"
+            class="px-3 py-1.5 rounded-lg text-xs transition-all flex items-center space-x-2 cursor-pointer"
+          >
+            <component :is="tab.icon" class="w-3.5 h-3.5" :class="activeAnalyticsTab === tab.key ? 'text-[#E30613]' : 'text-slate-400'" />
+            <span>{{ tab.label }}</span>
+            <span 
+              v-if="tab.badge"
+              class="hidden sm:inline-block px-1.5 py-0.5 rounded-md text-[9px] font-semibold border"
+              :class="tab.badgeClass"
+            >
+              {{ tab.badge }}
+            </span>
+          </button>
+        </div>
+      </div>
 
-    <!-- Section A: Content Writer & Super Admin (SEO Health Overview & Functional Quick Draft) -->
-    <div v-if="authStore.hasPermission('articles.view')" class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-      <DashboardSeoOverview :seo-stats="seoStats" />
-      <DashboardQuickDraft
-        :draft-notice="draftNotice"
-        :quick-draft-title="quickDraftTitle"
-        :quick-draft-content="quickDraftContent"
-        :is-saving-draft="isSavingDraft"
-        @update:quick-draft-title="quickDraftTitle = $event"
-        @update:quick-draft-content="quickDraftContent = $event"
-        @save="saveQuickDraft"
-      />
+      <!-- Active Tab Content Area -->
+      <transition name="fade" mode="out-in">
+        <div :key="activeAnalyticsTab">
+          <!-- 1. Trafik Pengunjung Web -->
+          <DashboardAnalyticsSection
+            v-if="activeAnalyticsTab === 'traffic'"
+          />
+
+          <!-- 2. Leads & Estimasi Penjualan -->
+          <DashboardTelemarketingOverview
+            v-else-if="activeAnalyticsTab === 'leads'"
+            :counts="counts"
+          />
+
+          <!-- 3. HR & Rekrutmen Pelamar -->
+          <DashboardHrSection
+            v-else-if="activeAnalyticsTab === 'hr'"
+            :counts="counts"
+            :top-jobs="topJobs"
+          />
+
+          <!-- 4. SEO & Kualitas Konten -->
+          <div v-else-if="activeAnalyticsTab === 'seo'" class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <DashboardSeoOverview 
+              :seo-stats="seoStats" 
+              :top-articles="topArticles"
+            />
+            <DashboardQuickDraft
+              :draft-notice="draftNotice"
+              :quick-draft-title="quickDraftTitle"
+              :quick-draft-content="quickDraftContent"
+              :is-saving-draft="isSavingDraft"
+              @update:quick-draft-title="quickDraftTitle = $event"
+              @update:quick-draft-content="quickDraftContent = $event"
+              @save="saveQuickDraft"
+            />
+          </div>
+
+          <!-- 5. Chatbot MiCan AI -->
+          <DashboardMicanSection
+            v-else-if="activeAnalyticsTab === 'mican'"
+            :mican-stats="micanStats"
+          />
+        </div>
+      </transition>
     </div>
 
     <!-- Section B: Live Database Activity Explorer (Multi-tab Articles, Products, Applicants, Estimations) -->
@@ -363,6 +584,14 @@ const {
       :recent-applications="recentApplications"
       :recent-estimations="recentEstimations"
       :total-applications="counts.applications"
+    />
+
+    <!-- Multi-Sheet Excel Export Modal -->
+    <DashboardExportModal
+      :is-open="showExportModal"
+      :is-exporting="isExporting"
+      @close="showExportModal = false"
+      @export="handleModalExport"
     />
   </div>
 </template>

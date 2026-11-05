@@ -154,22 +154,22 @@ const itemToDelete = ref<EstimationLead | null>(null)
 const typeBadges: Record<string, { label: string; class: string; icon: any }> = {
   rangkaAtap: {
     label: 'Rangka Atap',
-    class: 'bg-blue-50 text-blue-700 border-blue-200',
+    class: 'bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 border-blue-200 dark:border-blue-800',
     icon: Layers
   },
   kebutuhanAtap: {
     label: 'Penutup Atap',
-    class: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+    class: 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800',
     icon: Sparkles
   },
   paraPara: {
     label: 'Para-Para',
-    class: 'bg-purple-50 text-purple-700 border-purple-200',
+    class: 'bg-purple-50 dark:bg-purple-950/60 text-purple-700 dark:text-purple-300 border-purple-200 dark:border-purple-800',
     icon: Calculator
   },
   furing: {
     label: 'Furing Plafon',
-    class: 'bg-amber-50 text-amber-700 border-amber-200',
+    class: 'bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 border-amber-200 dark:border-amber-800',
     icon: FileSpreadsheet
   }
 }
@@ -179,42 +179,42 @@ const statusConfig: Record<string, { label: string; shortLabel: string; badgeCla
   inbound_cs: {
     label: 'Dialihkan ke Halo KENCANA',
     shortLabel: 'Dialihkan ke Halo KENCANA',
-    badgeClass: 'bg-sky-50 text-sky-700 border-sky-300 hover:bg-sky-100',
+    badgeClass: 'bg-sky-50 dark:bg-sky-950/60 text-sky-700 dark:text-sky-300 border-sky-300 dark:border-sky-800 hover:bg-sky-100 dark:hover:bg-sky-900/60',
     icon: PhoneForwarded,
     hint: 'User telah membuka chat ke Tim Halo KENCANA (0811-3115-8000). Admin website dilarang menghubungi agar tidak bentrok.'
   },
   completed: {
     label: 'Selesai Ditangani Halo KENCANA',
     shortLabel: 'Selesai oleh Halo KENCANA',
-    badgeClass: 'bg-emerald-50 text-emerald-700 border-emerald-300 hover:bg-emerald-100',
+    badgeClass: 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border-emerald-300 dark:border-emerald-800 hover:bg-emerald-100 dark:hover:bg-emerald-900/60',
     icon: CheckCircle2,
     hint: 'Konsultasi di WhatsApp Halo KENCANA sudah tuntas / deal.'
   },
   escalated: {
     label: 'Eskalasi ke Sales / Cabang',
     shortLabel: 'Eskalasi ke Sales',
-    badgeClass: 'bg-orange-50 text-orange-700 border-orange-300 hover:bg-orange-100 font-bold',
+    badgeClass: 'bg-orange-50 dark:bg-orange-950/60 text-orange-700 dark:text-orange-300 border-orange-300 dark:border-orange-800 hover:bg-orange-100 dark:hover:bg-orange-900/60 font-bold',
     icon: AlertCircle,
     hint: 'Tim Halo KENCANA mengalihkan ke Admin/Sales Kantor untuk penawaran PO resmi / survey lapangan.'
   },
   follow_up: {
     label: 'Perlu Follow-up Tambahan',
     shortLabel: 'Perlu Follow-up',
-    badgeClass: 'bg-purple-50 text-purple-700 border-purple-300 hover:bg-purple-100',
+    badgeClass: 'bg-purple-50 dark:bg-purple-950/60 text-purple-700 dark:text-purple-300 border-purple-300 dark:border-purple-800 hover:bg-purple-100 dark:hover:bg-purple-900/60',
     icon: ArrowRightCircle,
     hint: 'User belum merespon chat Halo KENCANA setelah 1-2 hari. Admin dapat menghubungi untuk konfirmasi layanan.'
   },
   order: {
     label: 'Order',
     shortLabel: 'Order',
-    badgeClass: 'bg-emerald-100 text-emerald-900 border-emerald-400 hover:bg-emerald-200 font-bold',
+    badgeClass: 'bg-emerald-100 dark:bg-emerald-900/60 text-emerald-900 dark:text-emerald-200 border-emerald-400 dark:border-emerald-700 hover:bg-emerald-200 dark:hover:bg-emerald-800/80 font-bold',
     icon: ShoppingCart,
     hint: 'Pesanan telah diproses dengan Nomor SP dan Angka.'
   },
   pending: {
     label: 'Belum Dihubungi',
     shortLabel: 'Belum Dihubungi',
-    badgeClass: 'bg-gray-100 text-gray-700 border-gray-300 hover:bg-gray-200',
+    badgeClass: 'bg-gray-100 dark:bg-slate-800 text-gray-700 dark:text-slate-300 border-gray-300 dark:border-slate-700 hover:bg-gray-200 dark:hover:bg-slate-750',
     icon: Clock,
     hint: 'Data penawaran baru yang belum diproses.'
   }
@@ -758,7 +758,7 @@ onUnmounted(() => {
             <!-- Export Dropdown Menu -->
             <div
               v-if="isExportDropdownOpen"
-              class="absolute right-0 mt-1 w-56 bg-white rounded-lg shadow-lg border border-gray-200 py-1.5 z-50 text-xs text-gray-700 animate-in fade-in duration-100"
+              class="absolute right-0 mt-1 w-56 bg-white dark:bg-slate-900 rounded-lg shadow-lg border border-gray-200 dark:border-slate-800 py-1.5 z-50 text-xs text-gray-700 dark:text-slate-300 animate-in fade-in duration-100"
             >
               <div class="px-3 py-1 text-[10px] font-bold text-gray-400 uppercase tracking-wider">
                 Pilihan Format Ekspor
@@ -839,17 +839,17 @@ onUnmounted(() => {
       <!-- Total Penawaran -->
       <div 
         @click="resetFilters"
-        class="bg-white hover:bg-gray-50/80 p-3.5 rounded-lg border border-wp-border shadow-xs flex items-center space-x-3 cursor-pointer transition-all"
+        class="bg-white dark:bg-slate-900 hover:bg-gray-50/80 dark:hover:bg-slate-800/80 p-3.5 rounded-lg border border-wp-border dark:border-slate-800 shadow-xs flex items-center space-x-3 cursor-pointer transition-all"
         title="Klik untuk reset filter ke semua data"
       >
-        <div class="w-10 h-10 rounded-lg bg-gray-100 text-gray-700 flex items-center justify-center shrink-0">
+        <div class="w-10 h-10 rounded-lg bg-gray-100 dark:bg-slate-800 text-gray-700 dark:text-slate-300 flex items-center justify-center shrink-0">
           <Calculator class="w-5 h-5" />
         </div>
         <div>
           <div class="text-[10px] font-semibold text-gray-500 uppercase tracking-wider">
             {{ (selectedDatePreset !== 'all' || hasActiveFilters) ? 'Leads Terfilter' : 'Total Leads' }}
           </div>
-          <div class="text-xl font-bold font-mono text-gray-900">
+          <div class="text-xl font-bold font-mono text-gray-900 dark:text-white">
             {{ stats.total }}
             <span v-if="stats.all_time_total && stats.all_time_total !== stats.total" class="text-xs font-normal text-gray-400">
               / {{ stats.all_time_total }}
@@ -864,15 +864,15 @@ onUnmounted(() => {
         class="p-3.5 rounded-lg border shadow-xs flex items-center space-x-3 cursor-pointer transition-all"
         :class="selectedContactStatus === 'inbound_cs' 
           ? 'bg-sky-100 border-sky-400 ring-2 ring-sky-300' 
-          : 'bg-sky-50/70 hover:bg-sky-50 border-sky-200'"
+          : 'bg-sky-50/70 dark:bg-sky-950/40 hover:bg-sky-50 dark:hover:bg-sky-900/50 border-sky-200 dark:border-sky-900/60'"
         title="User sedang chat dengan Tim Halo KENCANA di WhatsApp 0811-3115-8000"
       >
         <div class="w-10 h-10 rounded-lg bg-sky-500 text-white flex items-center justify-center shrink-0 shadow-xs">
           <PhoneForwarded class="w-5 h-5" />
         </div>
         <div>
-          <div class="text-[10px] font-bold text-sky-700 uppercase tracking-wider">Di Halo KENCANA</div>
-          <div class="text-xl font-black font-mono text-sky-800">{{ stats.inbound_cs || 0 }}</div>
+          <div class="text-[10px] font-bold text-sky-700 dark:text-sky-300 uppercase tracking-wider">Di Halo KENCANA</div>
+          <div class="text-xl font-black font-mono text-sky-800 dark:text-white">{{ stats.inbound_cs || 0 }}</div>
         </div>
       </div>
 
@@ -882,15 +882,15 @@ onUnmounted(() => {
         class="p-3.5 rounded-lg border shadow-xs flex items-center space-x-3 cursor-pointer transition-all"
         :class="selectedContactStatus === 'escalated' 
           ? 'bg-orange-100 border-orange-400 ring-2 ring-orange-300' 
-          : 'bg-orange-50/70 hover:bg-orange-50 border-orange-200'"
+          : 'bg-orange-50/70 dark:bg-orange-950/40 hover:bg-orange-50 dark:hover:bg-orange-900/50 border-orange-200 dark:border-orange-900/60'"
         title="Tim Halo KENCANA mengeskalasikan data ini agar Tim Admin/Sales menghubungi user"
       >
         <div class="w-10 h-10 rounded-lg bg-orange-500 text-white flex items-center justify-center shrink-0 shadow-xs">
           <AlertCircle class="w-5 h-5" />
         </div>
         <div>
-          <div class="text-[10px] font-bold text-orange-700 uppercase tracking-wider">Eskalasi ke Sales</div>
-          <div class="text-xl font-black font-mono text-orange-800">{{ stats.escalated || 0 }}</div>
+          <div class="text-[10px] font-bold text-orange-700 dark:text-orange-300 uppercase tracking-wider">Eskalasi ke Sales</div>
+          <div class="text-xl font-black font-mono text-orange-800 dark:text-white">{{ stats.escalated || 0 }}</div>
         </div>
       </div>
 
@@ -900,15 +900,15 @@ onUnmounted(() => {
         class="p-3.5 rounded-lg border shadow-xs flex items-center space-x-3 cursor-pointer transition-all"
         :class="selectedContactStatus === 'completed' 
           ? 'bg-emerald-100 border-emerald-400 ring-2 ring-emerald-300' 
-          : 'bg-emerald-50/70 hover:bg-emerald-50 border-emerald-200'"
+          : 'bg-emerald-50/70 dark:bg-emerald-950/40 hover:bg-emerald-50 dark:hover:bg-emerald-900/50 border-emerald-200 dark:border-emerald-900/60'"
         title="Konsultasi selesai ditangani oleh tim Halo KENCANA"
       >
         <div class="w-10 h-10 rounded-lg bg-emerald-500 text-white flex items-center justify-center shrink-0 shadow-xs">
           <CheckCircle2 class="w-5 h-5" />
         </div>
         <div>
-          <div class="text-[10px] font-bold text-emerald-700 uppercase tracking-wider">Selesai oleh Halo KENCANA</div>
-          <div class="text-xl font-black font-mono text-emerald-800">{{ (stats.completed || 0) + (stats.contacted || 0) }}</div>
+          <div class="text-[10px] font-bold text-emerald-700 dark:text-emerald-300 uppercase tracking-wider">Selesai oleh Halo KENCANA</div>
+          <div class="text-xl font-black font-mono text-emerald-800 dark:text-white">{{ (stats.completed || 0) + (stats.contacted || 0) }}</div>
         </div>
       </div>
 
@@ -918,15 +918,15 @@ onUnmounted(() => {
         class="p-3.5 rounded-lg border shadow-xs flex items-center space-x-3 cursor-pointer transition-all"
         :class="selectedContactStatus === 'follow_up' 
           ? 'bg-purple-100 border-purple-400 ring-2 ring-purple-300' 
-          : 'bg-purple-50/70 hover:bg-purple-50 border-purple-200'"
+          : 'bg-purple-50/70 dark:bg-purple-950/40 hover:bg-purple-50 dark:hover:bg-purple-900/50 border-purple-200 dark:border-purple-900/60'"
         title="User belum respon Halo KENCANA, perlu follow-up konfirmasi dari tim admin"
       >
         <div class="w-10 h-10 rounded-lg bg-purple-500 text-white flex items-center justify-center shrink-0 shadow-xs">
           <ArrowRightCircle class="w-5 h-5" />
         </div>
         <div>
-          <div class="text-[10px] font-bold text-purple-700 uppercase tracking-wider">Perlu Follow-up</div>
-          <div class="text-xl font-black font-mono text-purple-800">{{ stats.follow_up || 0 }}</div>
+          <div class="text-[10px] font-bold text-purple-700 dark:text-purple-300 uppercase tracking-wider">Perlu Follow-up</div>
+          <div class="text-xl font-black font-mono text-purple-800 dark:text-white">{{ stats.follow_up || 0 }}</div>
         </div>
       </div>
 
@@ -936,24 +936,24 @@ onUnmounted(() => {
         class="p-3.5 rounded-lg border shadow-xs flex items-center space-x-3 cursor-pointer transition-all"
         :class="selectedContactStatus === 'order' 
           ? 'bg-emerald-100 border-emerald-500 ring-2 ring-emerald-300' 
-          : 'bg-emerald-50/70 hover:bg-emerald-50 border-emerald-200'"
+          : 'bg-emerald-50/70 dark:bg-emerald-950/40 hover:bg-emerald-50 dark:hover:bg-emerald-900/50 border-emerald-200 dark:border-emerald-900/60'"
         title="Pesanan telah diproses dengan Nomor SP dan Angka"
       >
         <div class="w-10 h-10 rounded-lg bg-emerald-600 text-white flex items-center justify-center shrink-0 shadow-xs">
           <ShoppingCart class="w-5 h-5" />
         </div>
         <div>
-          <div class="text-[10px] font-bold text-emerald-800 uppercase tracking-wider">Order</div>
-          <div class="text-xl font-black font-mono text-emerald-900">{{ stats.order || 0 }}</div>
+          <div class="text-[10px] font-bold text-emerald-800 dark:text-emerald-300 uppercase tracking-wider">Order</div>
+          <div class="text-xl font-black font-mono text-emerald-900 dark:text-white">{{ stats.order || 0 }}</div>
         </div>
       </div>
     </div>
 
     <!-- Kategori Perhitungan Estimasi (1-Click Interactive Filter) -->
-    <div class="bg-white p-3.5 rounded-lg border border-wp-border shadow-xs space-y-2.5">
+    <div class="bg-white dark:bg-slate-900 p-3.5 rounded-xl border border-wp-border dark:border-slate-800 shadow-xs space-y-2.5">
       <div class="flex items-center justify-between text-xs">
         <div class="flex items-center space-x-2">
-          <span class="font-bold text-gray-800 flex items-center gap-1.5">
+          <span class="font-bold text-gray-800 dark:text-slate-100 flex items-center gap-1.5">
             <Layers class="w-4 h-4 text-[#2271b1]" />
             <span>Kategori Perhitungan Estimasi</span>
           </span>
@@ -980,17 +980,17 @@ onUnmounted(() => {
           class="p-3 rounded-lg border transition-all cursor-pointer relative shadow-xs flex items-center space-x-3"
           :class="selectedType === 'rangkaAtap' 
             ? 'bg-blue-50/90 border-blue-500 ring-2 ring-blue-500/20' 
-            : 'bg-slate-50/60 border-gray-200 hover:border-blue-300 hover:bg-blue-50/20'"
+            : 'bg-slate-50/60 dark:bg-slate-800/60 border-gray-200 dark:border-slate-700 hover:border-blue-300 dark:hover:border-blue-500 hover:bg-blue-50/20 dark:hover:bg-slate-800'"
         >
           <div 
             class="w-10 h-10 rounded-lg flex items-center justify-center shrink-0 transition-colors shadow-xs"
-            :class="selectedType === 'rangkaAtap' ? 'bg-blue-600 text-white' : 'bg-white text-blue-600 border border-blue-200'"
+            :class="selectedType === 'rangkaAtap' ? 'bg-blue-600 text-white' : 'bg-white dark:bg-slate-800 text-blue-600 dark:text-blue-400 border border-blue-200 dark:border-blue-900/60'"
           >
             <Layers class="w-5 h-5" />
           </div>
           <div class="min-w-0 flex-1">
-            <div class="text-[11px] font-bold text-gray-600 truncate">Rangka Atap</div>
-            <div class="text-lg font-black font-mono text-gray-900 leading-tight">
+            <div class="text-[11px] font-bold text-gray-600 dark:text-slate-300 truncate">Rangka Atap</div>
+            <div class="text-lg font-black font-mono text-gray-900 dark:text-white leading-tight">
               {{ stats.rangkaAtap || 0 }}
               <span class="text-[10px] font-normal text-gray-400">leads</span>
             </div>
@@ -1007,17 +1007,17 @@ onUnmounted(() => {
           class="p-3 rounded-lg border transition-all cursor-pointer relative shadow-xs flex items-center space-x-3"
           :class="selectedType === 'kebutuhanAtap' 
             ? 'bg-emerald-50/90 border-emerald-500 ring-2 ring-emerald-500/20' 
-            : 'bg-slate-50/60 border-gray-200 hover:border-emerald-300 hover:bg-emerald-50/20'"
+            : 'bg-slate-50/60 dark:bg-slate-800/60 border-gray-200 dark:border-slate-700 hover:border-emerald-300 dark:hover:border-emerald-500 hover:bg-emerald-50/20 dark:hover:bg-slate-800'"
         >
           <div 
             class="w-10 h-10 rounded-lg flex items-center justify-center shrink-0 transition-colors shadow-xs"
-            :class="selectedType === 'kebutuhanAtap' ? 'bg-emerald-600 text-white' : 'bg-white text-emerald-600 border border-emerald-200'"
+            :class="selectedType === 'kebutuhanAtap' ? 'bg-emerald-600 text-white' : 'bg-white dark:bg-slate-800 text-emerald-600 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-900/60'"
           >
             <Sparkles class="w-5 h-5" />
           </div>
           <div class="min-w-0 flex-1">
-            <div class="text-[11px] font-bold text-gray-600 truncate">Penutup Atap</div>
-            <div class="text-lg font-black font-mono text-gray-900 leading-tight">
+            <div class="text-[11px] font-bold text-gray-600 dark:text-slate-300 truncate">Penutup Atap</div>
+            <div class="text-lg font-black font-mono text-gray-900 dark:text-white leading-tight">
               {{ stats.kebutuhanAtap || 0 }}
               <span class="text-[10px] font-normal text-gray-400">leads</span>
             </div>
@@ -1034,17 +1034,17 @@ onUnmounted(() => {
           class="p-3 rounded-lg border transition-all cursor-pointer relative shadow-xs flex items-center space-x-3"
           :class="selectedType === 'paraPara' 
             ? 'bg-purple-50/90 border-purple-500 ring-2 ring-purple-500/20' 
-            : 'bg-slate-50/60 border-gray-200 hover:border-purple-300 hover:bg-purple-50/20'"
+            : 'bg-slate-50/60 dark:bg-slate-800/60 border-gray-200 dark:border-slate-700 hover:border-purple-300 dark:hover:border-purple-500 hover:bg-purple-50/20 dark:hover:bg-slate-800'"
         >
           <div 
             class="w-10 h-10 rounded-lg flex items-center justify-center shrink-0 transition-colors shadow-xs"
-            :class="selectedType === 'paraPara' ? 'bg-purple-600 text-white' : 'bg-white text-purple-600 border border-purple-200'"
+            :class="selectedType === 'paraPara' ? 'bg-purple-600 text-white' : 'bg-white dark:bg-slate-800 text-purple-600 dark:text-purple-400 border border-purple-200 dark:border-purple-900/60'"
           >
             <Calculator class="w-5 h-5" />
           </div>
           <div class="min-w-0 flex-1">
-            <div class="text-[11px] font-bold text-gray-600 truncate">Plafon Para-Para</div>
-            <div class="text-lg font-black font-mono text-gray-900 leading-tight">
+            <div class="text-[11px] font-bold text-gray-600 dark:text-slate-300 truncate">Plafon Para-Para</div>
+            <div class="text-lg font-black font-mono text-gray-900 dark:text-white leading-tight">
               {{ stats.paraPara || 0 }}
               <span class="text-[10px] font-normal text-gray-400">leads</span>
             </div>
@@ -1061,17 +1061,17 @@ onUnmounted(() => {
           class="p-3 rounded-lg border transition-all cursor-pointer relative shadow-xs flex items-center space-x-3"
           :class="selectedType === 'furing' 
             ? 'bg-amber-50/90 border-amber-500 ring-2 ring-amber-500/20' 
-            : 'bg-slate-50/60 border-gray-200 hover:border-amber-300 hover:bg-amber-50/20'"
+            : 'bg-slate-50/60 dark:bg-slate-800/60 border-gray-200 dark:border-slate-700 hover:border-amber-300 dark:hover:border-amber-500 hover:bg-amber-50/20 dark:hover:bg-slate-800'"
         >
           <div 
             class="w-10 h-10 rounded-lg flex items-center justify-center shrink-0 transition-colors shadow-xs"
-            :class="selectedType === 'furing' ? 'bg-amber-600 text-white' : 'bg-white text-amber-600 border border-amber-200'"
+            :class="selectedType === 'furing' ? 'bg-amber-600 text-white' : 'bg-white dark:bg-slate-800 text-amber-600 dark:text-amber-400 border border-amber-200 dark:border-amber-900/60'"
           >
             <FileSpreadsheet class="w-5 h-5" />
           </div>
           <div class="min-w-0 flex-1">
-            <div class="text-[11px] font-bold text-gray-600 truncate">Rangka Furing</div>
-            <div class="text-lg font-black font-mono text-gray-900 leading-tight">
+            <div class="text-[11px] font-bold text-gray-600 dark:text-slate-300 truncate">Rangka Furing</div>
+            <div class="text-lg font-black font-mono text-gray-900 dark:text-white leading-tight">
               {{ stats.furing || 0 }}
               <span class="text-[10px] font-normal text-gray-400">leads</span>
             </div>
@@ -1085,7 +1085,7 @@ onUnmounted(() => {
     </div>
 
     <!-- Filters & Search Toolbar -->
-    <div class="bg-white p-3.5 border border-wp-border rounded-lg shadow-xs space-y-3 text-xs">
+    <div class="bg-white dark:bg-slate-900 p-3.5 border border-wp-border dark:border-slate-800 rounded-xl shadow-xs space-y-3 text-xs">
       <div class="flex flex-col xl:flex-row items-stretch xl:items-center justify-between gap-3">
         <!-- Search bar (support Ticket ID, Name, Phone, Email, Title) -->
         <div class="flex items-center space-x-2 flex-1 max-w-lg">
@@ -1096,7 +1096,7 @@ onUnmounted(() => {
               @keyup.enter="fetchEstimations(1)"
               type="text"
               placeholder="Cari No. Tiket (#EST-...), pemohon, nomor WA, judul..."
-              class="w-full pl-8 pr-3 py-1.5 border border-gray-300 rounded focus:border-[#2271b1] focus:ring-1 focus:ring-[#2271b1] outline-none"
+              class="w-full pl-8 pr-3 py-1.5 border border-gray-300 dark:border-slate-700 dark:bg-slate-800 text-slate-800 dark:text-slate-100 placeholder:text-gray-400 dark:placeholder:text-slate-500 rounded focus:border-[#2271b1] focus:ring-1 focus:ring-[#2271b1] outline-none"
             />
           </div>
           <button
@@ -1111,11 +1111,11 @@ onUnmounted(() => {
         <div class="flex flex-wrap items-center gap-2.5">
           <!-- Status Koordinasi Filter -->
           <div class="flex items-center space-x-1.5">
-            <span class="text-gray-500 font-medium">Status:</span>
+            <span class="text-gray-500 dark:text-slate-400 font-medium">Status:</span>
             <select
               v-model="selectedContactStatus"
               @change="fetchEstimations(1)"
-              class="border border-gray-300 rounded px-2.5 py-1.5 bg-white text-gray-700 outline-none focus:border-[#2271b1] cursor-pointer font-medium"
+              class="border border-gray-300 dark:border-slate-700 rounded px-2.5 py-1.5 bg-white dark:bg-slate-800 text-gray-700 dark:text-slate-200 outline-none focus:border-[#2271b1] cursor-pointer font-medium"
             >
               <option value="all">Semua Status ({{ stats.total || 0 }})</option>
               <option value="inbound_cs">📱 Dialihkan ke Halo KENCANA ({{ stats.inbound_cs || 0 }})</option>
@@ -1128,11 +1128,11 @@ onUnmounted(() => {
 
           <!-- Kategori Filter -->
           <div class="flex items-center space-x-1.5">
-            <span class="text-gray-500 font-medium">Kategori:</span>
+            <span class="text-gray-500 dark:text-slate-400 font-medium">Kategori:</span>
             <select
               v-model="selectedType"
               @change="fetchEstimations(1)"
-              class="border border-gray-300 rounded px-2.5 py-1.5 bg-white text-gray-700 outline-none focus:border-[#2271b1] cursor-pointer"
+              class="border border-gray-300 dark:border-slate-700 rounded px-2.5 py-1.5 bg-white dark:bg-slate-800 text-gray-700 dark:text-slate-200 outline-none focus:border-[#2271b1] cursor-pointer"
             >
               <option value="all">Semua Kategori ({{ stats.total || 0 }})</option>
               <option value="rangkaAtap">Rangka Atap ({{ stats.rangkaAtap || 0 }})</option>
@@ -1144,11 +1144,11 @@ onUnmounted(() => {
 
           <!-- Sumber Info Filter with Exact Counts -->
           <div class="flex items-center space-x-1.5">
-            <span class="text-gray-500 font-medium">Sumber:</span>
+            <span class="text-gray-500 dark:text-slate-400 font-medium">Sumber:</span>
             <select
               v-model="selectedSource"
               @change="fetchEstimations(1)"
-              class="border border-gray-300 rounded px-2.5 py-1.5 bg-white text-gray-700 outline-none focus:border-[#2271b1] cursor-pointer font-medium"
+              class="border border-gray-300 dark:border-slate-700 rounded px-2.5 py-1.5 bg-white dark:bg-slate-800 text-gray-700 dark:text-slate-200 outline-none focus:border-[#2271b1] cursor-pointer font-medium"
             >
               <option value="all">Semua Sumber ({{ stats.total || 0 }})</option>
               <option v-for="src in referralSources" :key="src" :value="src">
@@ -1159,11 +1159,11 @@ onUnmounted(() => {
 
           <!-- Tanggal Preset Filter -->
           <div class="flex items-center space-x-1.5">
-            <span class="text-gray-500 font-medium">Tanggal:</span>
+            <span class="text-gray-500 dark:text-slate-400 font-medium">Tanggal:</span>
             <select
               v-model="selectedDatePreset"
               @change="() => { if (selectedDatePreset !== 'custom') { dateFrom = ''; dateTo = ''; } fetchEstimations(1); }"
-              class="border border-gray-300 rounded px-2.5 py-1.5 bg-white text-gray-700 outline-none focus:border-[#2271b1] cursor-pointer"
+              class="border border-gray-300 dark:border-slate-700 rounded px-2.5 py-1.5 bg-white dark:bg-slate-800 text-gray-700 dark:text-slate-200 outline-none focus:border-[#2271b1] cursor-pointer"
             >
               <option value="all">Semua Waktu</option>
               <option value="today">Hari Ini</option>
@@ -1179,7 +1179,7 @@ onUnmounted(() => {
           <button
             v-if="hasActiveFilters"
             @click="resetFilters"
-            class="px-2.5 py-1.5 text-gray-600 hover:text-red-600 bg-gray-100 hover:bg-red-50 rounded border border-gray-200 transition-colors flex items-center gap-1 cursor-pointer font-medium"
+            class="px-2.5 py-1.5 text-gray-600 dark:text-slate-300 hover:text-red-600 dark:hover:text-red-400 bg-gray-100 dark:bg-slate-800 hover:bg-red-50 dark:hover:bg-red-950/40 rounded border border-gray-200 dark:border-slate-700 transition-colors flex items-center gap-1 cursor-pointer font-medium"
             title="Reset semua filter"
           >
             <RotateCcw class="w-3 h-3" />
@@ -1189,8 +1189,8 @@ onUnmounted(() => {
       </div>
 
       <!-- Quick Sumber Filter Chips with dynamic counts -->
-      <div class="flex flex-wrap items-center gap-1.5 pt-2.5 border-t border-gray-100">
-        <span class="text-[11px] text-gray-500 font-semibold mr-1 flex items-center gap-1">
+      <div class="flex flex-wrap items-center gap-1.5 pt-2.5 border-t border-gray-100 dark:border-slate-800">
+        <span class="text-[11px] text-gray-500 dark:text-slate-400 font-semibold mr-1 flex items-center gap-1">
           <span>Sumber Leads:</span>
         </span>
 
@@ -1199,13 +1199,13 @@ onUnmounted(() => {
           @click="toggleSourceFilter('all')"
           class="px-2.5 py-1 rounded-full text-[11px] transition-all cursor-pointer flex items-center space-x-1.5"
           :class="selectedSource === 'all' 
-            ? 'bg-gray-900 text-white shadow-xs font-bold' 
-            : 'bg-gray-100 hover:bg-gray-200 text-gray-700 font-medium'"
+            ? 'bg-gray-900 dark:bg-slate-700 text-white shadow-xs font-bold' 
+            : 'bg-gray-100 dark:bg-slate-800 hover:bg-gray-200 dark:hover:bg-slate-750 text-gray-700 dark:text-slate-300 font-medium'"
         >
           <span>Semua Sumber</span>
           <span 
             class="px-1.5 py-0.2 rounded-full text-[10px] font-mono font-bold" 
-            :class="selectedSource === 'all' ? 'bg-gray-700 text-white' : 'bg-gray-200 text-gray-700'"
+            :class="selectedSource === 'all' ? 'bg-gray-700 text-white' : 'bg-gray-200 dark:bg-slate-700 text-gray-700 dark:text-slate-300'"
           >
             {{ stats.total || 0 }}
           </span>
@@ -1218,17 +1218,17 @@ onUnmounted(() => {
           @click="toggleSourceFilter(src)"
           class="px-2.5 py-1 rounded-full text-[11px] transition-all cursor-pointer flex items-center space-x-1.5"
           :class="selectedSource === src 
-            ? 'bg-[#2271b1] text-white shadow-xs font-bold ring-2 ring-blue-300' 
+            ? 'bg-[#2271b1] text-white shadow-xs font-bold ring-2 ring-blue-300 dark:ring-blue-800' 
             : ((stats.sources?.[src] ?? 0) > 0 
-              ? 'bg-blue-50 text-blue-900 hover:bg-blue-100 border border-blue-200 font-medium' 
-              : 'bg-gray-50 text-gray-400 hover:bg-gray-100 border border-gray-200/60')"
+              ? 'bg-blue-50 dark:bg-blue-950/60 text-blue-900 dark:text-blue-300 hover:bg-blue-100 dark:hover:bg-blue-900/60 border border-blue-200 dark:border-blue-800 font-medium' 
+              : 'bg-gray-50 dark:bg-slate-800 text-gray-400 dark:text-slate-400 hover:bg-gray-100 dark:hover:bg-slate-750 border border-gray-200/60 dark:border-slate-700')"
         >
           <span>{{ src }}</span>
           <span 
             class="px-1.5 py-0.2 rounded-full text-[10px] font-mono"
             :class="selectedSource === src 
               ? 'bg-blue-800 text-white font-bold' 
-              : ((stats.sources?.[src] ?? 0) > 0 ? 'bg-blue-200/80 text-blue-950 font-bold' : 'bg-gray-200/50 text-gray-400')"
+              : ((stats.sources?.[src] ?? 0) > 0 ? 'bg-blue-200/80 dark:bg-blue-900/80 text-blue-950 dark:text-blue-200 font-bold' : 'bg-gray-200/50 dark:bg-slate-700/80 text-gray-400 dark:text-slate-400')"
           >
             {{ stats.sources?.[src] ?? 0 }}
           </span>
@@ -1241,21 +1241,21 @@ onUnmounted(() => {
         class="pt-2.5 border-t border-gray-100 flex flex-wrap items-center gap-3 bg-slate-50/70 p-2.5 rounded-md"
       >
         <div class="flex items-center space-x-1.5">
-          <span class="text-gray-500 font-medium">Dari Tanggal:</span>
+          <span class="text-gray-500 dark:text-slate-400 font-medium">Dari Tanggal:</span>
           <input
             v-model="dateFrom"
             @change="fetchEstimations(1)"
             type="date"
-            class="border border-gray-300 rounded px-2.5 py-1 bg-white text-gray-700 outline-none focus:border-[#2271b1]"
+            class="border border-gray-300 dark:border-slate-700 rounded px-2.5 py-1 bg-white dark:bg-slate-800 text-gray-700 dark:text-slate-200 outline-none focus:border-[#2271b1]"
           />
         </div>
         <div class="flex items-center space-x-1.5">
-          <span class="text-gray-500 font-medium">Sampai Tanggal:</span>
+          <span class="text-gray-500 dark:text-slate-400 font-medium">Sampai Tanggal:</span>
           <input
             v-model="dateTo"
             @change="fetchEstimations(1)"
             type="date"
-            class="border border-gray-300 rounded px-2.5 py-1 bg-white text-gray-700 outline-none focus:border-[#2271b1]"
+            class="border border-gray-300 dark:border-slate-700 rounded px-2.5 py-1 bg-white dark:bg-slate-800 text-gray-700 dark:text-slate-200 outline-none focus:border-[#2271b1]"
           />
         </div>
         <button
@@ -1268,7 +1268,7 @@ onUnmounted(() => {
     </div>
 
     <!-- Estimations Data Table Card -->
-    <div class="bg-white border border-wp-border rounded shadow-xs overflow-hidden">
+    <div class="bg-white dark:bg-slate-900 border border-wp-border dark:border-slate-800 rounded shadow-xs overflow-hidden">
       <!-- Bulk Actions Toolbar (Shown when rows are selected) -->
       <div 
         v-if="selectedIds.length > 0" 
@@ -1321,7 +1321,7 @@ onUnmounted(() => {
           <!-- Clear Selection -->
           <button
             @click="selectedIds = []"
-            class="px-2 py-1 text-gray-600 hover:text-gray-900 bg-white border border-gray-300 rounded cursor-pointer"
+            class="px-2 py-1 text-gray-600 dark:text-slate-300 hover:text-gray-900 dark:hover:text-white bg-white dark:bg-slate-800 border border-gray-300 dark:border-slate-700 rounded cursor-pointer"
           >
             Batal
           </button>
@@ -1330,7 +1330,7 @@ onUnmounted(() => {
 
       <div class="overflow-x-auto min-h-[300px]">
         <table class="w-full text-left border-collapse text-xs">
-          <thead class="bg-gray-50 border-b border-wp-border text-gray-700 select-none">
+          <thead class="bg-gray-50 dark:bg-slate-800/80 border-b border-wp-border dark:border-slate-800 text-gray-700 dark:text-slate-300 select-none">
             <tr>
               <!-- Checkbox Select All -->
               <th class="w-10 px-3 py-2.5 text-center">
@@ -1352,7 +1352,7 @@ onUnmounted(() => {
               <th class="px-4 py-2.5 font-semibold text-right">Aksi</th>
             </tr>
           </thead>
-          <tbody class="divide-y divide-gray-100">
+          <tbody class="divide-y divide-gray-100 dark:divide-slate-800">
             <!-- Loading Row -->
             <tr v-if="isLoading">
               <td colspan="8" class="px-4 py-12 text-center text-gray-500">
@@ -1375,8 +1375,8 @@ onUnmounted(() => {
               v-else 
               v-for="item in estimations" 
               :key="item.id" 
-              class="hover:bg-blue-50/30 transition-colors"
-              :class="{ 'bg-blue-50/20': selectedIds.includes(item.id) }"
+              class="hover:bg-blue-50/30 dark:hover:bg-slate-800/60 transition-colors"
+              :class="{ 'bg-blue-50/20 dark:bg-blue-950/30': selectedIds.includes(item.id) }"
             >
               <!-- Row Checkbox -->
               <td class="w-10 px-3 py-3 text-center">
@@ -1392,7 +1392,7 @@ onUnmounted(() => {
               <td class="px-3 py-3 whitespace-nowrap text-gray-500 font-mono text-[11px]">
                 <div class="space-y-1">
                   <!-- Ticket Badge -->
-                  <div class="inline-flex items-center px-1.5 py-0.5 rounded bg-slate-100 text-slate-800 font-bold border border-slate-200">
+                  <div class="inline-flex items-center px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 font-bold border border-slate-200 dark:border-slate-700">
                     #{{ item.ticket_code || `EST-${String(item.id).padStart(5, '0')}` }}
                   </div>
                   <div class="flex items-center space-x-1 text-gray-400">
@@ -1405,15 +1405,15 @@ onUnmounted(() => {
               <!-- Member User / Contact -->
               <td class="px-4 py-3 min-w-[190px]">
                 <div class="space-y-0.5">
-                  <div class="font-bold text-gray-900 flex items-center gap-1.5">
+                  <div class="font-bold text-gray-900 dark:text-slate-100 flex items-center gap-1.5">
                     <User class="w-3.5 h-3.5 text-blue-600 shrink-0" />
                     <span>{{ item.inputs?.client_name || item.user?.name || item.user?.username || 'Member' }}</span>
                   </div>
-                  <div v-if="item.inputs?.client_phone || item.user?.phone" class="text-[11px] text-gray-600 flex items-center gap-1 font-mono">
+                  <div v-if="item.inputs?.client_phone || item.user?.phone" class="text-[11px] text-gray-600 dark:text-slate-300 flex items-center gap-1 font-mono">
                     <Phone class="w-3 h-3 text-emerald-600 shrink-0" />
                     <span>{{ item.inputs?.client_phone || item.user?.phone }}</span>
                   </div>
-                  <div v-if="item.user?.email" class="text-[10px] text-gray-400 flex items-center gap-1">
+                  <div v-if="item.user?.email" class="text-[10px] text-gray-400 dark:text-slate-400 flex items-center gap-1">
                     <Mail class="w-3 h-3 text-gray-400 shrink-0" />
                     <span>{{ item.user.email }}</span>
                   </div>
@@ -1439,7 +1439,7 @@ onUnmounted(() => {
                   </select>
 
                   <div v-if="item.contact_status === 'order' && (item.sp_number || item.order_amount)" class="flex items-center gap-1.5 text-[10px]">
-                    <span class="font-bold text-emerald-800 bg-emerald-100 px-1.5 py-0.5 rounded border border-emerald-300">
+                    <span class="font-bold text-emerald-800 dark:text-emerald-300 bg-emerald-100 dark:bg-emerald-950/60 px-1.5 py-0.5 rounded border border-emerald-300 dark:border-emerald-800">
                       SP: {{ item.sp_number || '-' }}
                     </span>
                     <button
@@ -1452,9 +1452,9 @@ onUnmounted(() => {
                     </button>
                   </div>
 
-                  <div v-if="item.contacted_at" class="text-[10px] text-gray-400">
+                  <div v-if="item.contacted_at" class="text-[10px] text-gray-400 dark:text-slate-500">
                     <span>Diupdate: {{ formatDate(item.contacted_at) }}</span>
-                    <span v-if="item.contacted_by_user?.name" class="text-gray-500 font-medium"> ({{ item.contacted_by_user.name }})</span>
+                    <span v-if="item.contacted_by_user?.name" class="text-gray-500 dark:text-slate-400 font-medium"> ({{ item.contacted_by_user.name }})</span>
                   </div>
                 </div>
               </td>
@@ -1473,8 +1473,8 @@ onUnmounted(() => {
               <!-- Title & Source -->
               <td class="px-4 py-3 max-w-[240px]">
                 <div class="space-y-0.5">
-                  <div class="font-semibold text-gray-800 line-clamp-1">{{ item.title }}</div>
-                  <div v-if="item.inputs?.source || item.notes" class="text-[10px] text-gray-500 italic line-clamp-1">
+                  <div class="font-semibold text-gray-800 dark:text-slate-200 line-clamp-1">{{ item.title }}</div>
+                  <div v-if="item.inputs?.source || item.notes" class="text-[10px] text-gray-500 dark:text-slate-400 italic line-clamp-1">
                     {{ item.inputs?.source ? `Sumber: ${item.inputs.source}` : item.notes }}
                   </div>
                 </div>
@@ -1484,26 +1484,26 @@ onUnmounted(() => {
               <td class="px-4 py-3 min-w-[200px]">
                 <div class="space-y-0.5 text-[11px]">
                   <!-- Rangka Atap -->
-                  <div v-if="item.calculation_type === 'rangkaAtap'" class="text-gray-700">
-                    <span class="font-bold text-red-600">{{ item.results?.volumeAtap }} m²</span>
+                  <div v-if="item.calculation_type === 'rangkaAtap'" class="text-gray-700 dark:text-slate-300">
+                    <span class="font-bold text-red-600 dark:text-red-400">{{ item.results?.volumeAtap }} m²</span>
                     <span class="text-gray-400 mx-1">|</span>
                     <span>{{ item.results?.jumlahKanalCRounded || item.results?.totalKanalC }} Kanal C, {{ item.results?.jumlahRengRounded || item.results?.totalReng }} Reng</span>
                   </div>
                   <!-- Penutup Atap -->
-                  <div v-else-if="item.calculation_type === 'kebutuhanAtap'" class="text-gray-700">
-                    <span class="font-bold text-emerald-600">{{ item.results?.totalLembarOrder || item.results?.totalLembar }} Lembar</span>
+                  <div v-else-if="item.calculation_type === 'kebutuhanAtap'" class="text-gray-700 dark:text-slate-300">
+                    <span class="font-bold text-emerald-600 dark:text-emerald-400">{{ item.results?.totalLembarOrder || item.results?.totalLembar }} Lembar</span>
                     <span class="text-gray-400 mx-1">|</span>
                     <span>{{ item.results?.totalMeterOrder }} m'</span>
                   </div>
                   <!-- Para-Para -->
-                  <div v-else-if="item.calculation_type === 'paraPara'" class="text-gray-700">
-                    <span class="font-bold text-purple-600">{{ item.results?.jumlahParaPara || item.results?.totalHollow }} Hollow</span>
+                  <div v-else-if="item.calculation_type === 'paraPara'" class="text-gray-700 dark:text-slate-300">
+                    <span class="font-bold text-purple-600 dark:text-purple-400">{{ item.results?.jumlahParaPara || item.results?.totalHollow }} Hollow</span>
                     <span class="text-gray-400 mx-1">|</span>
                     <span>{{ item.results?.totalPanjangParaPara }} m</span>
                   </div>
                   <!-- Furing -->
-                  <div v-else-if="item.calculation_type === 'furing'" class="text-gray-700">
-                    <span class="font-bold text-amber-600">{{ item.results?.jumlahBatangFuring }} Furing</span>
+                  <div v-else-if="item.calculation_type === 'furing'" class="text-gray-700 dark:text-slate-300">
+                    <span class="font-bold text-amber-600 dark:text-amber-400">{{ item.results?.jumlahBatangFuring }} Furing</span>
                     <span class="text-gray-400 mx-1">|</span>
                     <span>{{ item.results?.statusIzin }}</span>
                   </div>
@@ -1518,7 +1518,7 @@ onUnmounted(() => {
                     v-if="item.inputs?.client_phone || item.user?.phone"
                     type="button"
                     @click="handleAdminWhatsAppContact(item)"
-                    class="p-1.5 rounded transition-all cursor-pointer text-emerald-700 hover:text-emerald-900 bg-emerald-50 hover:bg-emerald-100"
+                    class="p-1.5 rounded-lg transition-all cursor-pointer text-emerald-700 dark:text-emerald-300 hover:text-emerald-900 dark:hover:text-emerald-100 bg-emerald-50 dark:bg-emerald-950/60 hover:bg-emerald-100 dark:hover:bg-emerald-900/60"
                     title="Konfirmasi / Follow-up via WhatsApp (Pesan aman, tidak bentrok dengan Halo KENCANA)"
                   >
                     <MessageCircle class="w-3.5 h-3.5" />
@@ -1527,7 +1527,7 @@ onUnmounted(() => {
                   <!-- View Details -->
                   <button
                     @click="openDetail(item)"
-                    class="p-1.5 text-blue-600 hover:text-blue-800 hover:bg-blue-50 rounded transition-colors cursor-pointer"
+                    class="p-1.5 text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-300 hover:bg-blue-50 dark:hover:bg-slate-800 rounded-lg transition-colors cursor-pointer"
                     title="Lihat Detail Kalkulasi"
                   >
                     <Eye class="w-3.5 h-3.5" />
@@ -1536,7 +1536,7 @@ onUnmounted(() => {
                   <!-- Delete -->
                   <button
                     @click="requestDelete(item)"
-                    class="p-1.5 text-rose-600 hover:text-rose-800 hover:bg-rose-50 rounded transition-colors cursor-pointer"
+                    class="p-1.5 text-rose-600 dark:text-rose-400 hover:text-rose-800 dark:hover:text-rose-300 hover:bg-rose-50 dark:hover:bg-slate-800 rounded-lg transition-colors cursor-pointer"
                     title="Hapus Penawaran"
                   >
                     <Trash2 class="w-3.5 h-3.5" />
@@ -1551,7 +1551,7 @@ onUnmounted(() => {
       <!-- Pagination -->
       <div 
         v-if="lastPage > 1" 
-        class="bg-gray-50 border-t border-wp-border px-4 py-3 flex items-center justify-between text-xs text-gray-600"
+        class="bg-gray-50 dark:bg-slate-800/80 border-t border-wp-border dark:border-slate-800 px-4 py-3 flex items-center justify-between text-xs text-gray-600 dark:text-slate-300"
       >
         <div>
           Menampilkan halaman <span class="font-bold">{{ currentPage }}</span> dari <span class="font-bold">{{ lastPage }}</span> (Total {{ totalRecords }} data)
@@ -1560,7 +1560,7 @@ onUnmounted(() => {
           <button
             @click="fetchEstimations(currentPage - 1)"
             :disabled="currentPage <= 1"
-            class="px-2.5 py-1 border border-gray-300 rounded hover:bg-white disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed flex items-center gap-1"
+            class="px-2.5 py-1 border border-gray-300 dark:border-slate-700 rounded hover:bg-white dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed flex items-center gap-1"
           >
             <ChevronLeft class="w-3.5 h-3.5" />
             <span>Sebelumnya</span>
@@ -1568,7 +1568,7 @@ onUnmounted(() => {
           <button
             @click="fetchEstimations(currentPage + 1)"
             :disabled="currentPage >= lastPage"
-            class="px-2.5 py-1 border border-gray-300 rounded hover:bg-white disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed flex items-center gap-1"
+            class="px-2.5 py-1 border border-gray-300 dark:border-slate-700 rounded hover:bg-white dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed flex items-center gap-1"
           >
             <span>Berikutnya</span>
             <ChevronRight class="w-3.5 h-3.5" />
@@ -1584,11 +1584,11 @@ onUnmounted(() => {
       v-if="isDetailModalOpen && selectedEstimation" 
       class="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto"
     >
-      <div class="bg-white rounded-xl shadow-2xl border border-gray-200 w-full max-w-2xl max-h-[90vh] overflow-y-auto">
+      <div class="bg-white dark:bg-slate-900 rounded-xl shadow-2xl border border-gray-200 dark:border-slate-800 w-full max-w-2xl max-h-[90vh] overflow-y-auto">
         <!-- Modal Header -->
-        <div class="p-4 border-b border-gray-100 flex items-center justify-between bg-slate-50/80 rounded-t-xl sticky top-0 z-10 backdrop-blur-md">
+        <div class="p-4 border-b border-gray-100 dark:border-slate-800 flex items-center justify-between bg-slate-50/80 dark:bg-slate-850 rounded-t-xl sticky top-0 z-10 backdrop-blur-md">
           <div class="flex items-center space-x-2">
-            <span class="px-2 py-0.5 rounded bg-slate-200 text-slate-800 text-xs font-mono font-bold">
+            <span class="px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-800 text-slate-800 dark:text-slate-200 text-xs font-mono font-bold">
               #{{ selectedEstimation.ticket_code || `EST-${String(selectedEstimation.id).padStart(5, '0')}` }}
             </span>
             <span 
@@ -1598,14 +1598,14 @@ onUnmounted(() => {
               <component :is="typeBadges[selectedEstimation.calculation_type]?.icon || Calculator" class="w-3.5 h-3.5" />
               <span>{{ typeBadges[selectedEstimation.calculation_type]?.label }}</span>
             </span>
-            <h3 class="font-bold text-gray-900 text-sm truncate max-w-xs">
+            <h3 class="font-bold text-gray-900 dark:text-white text-sm truncate max-w-xs">
               {{ selectedEstimation.title }}
             </h3>
           </div>
           <button 
             type="button" 
             @click="closeDetail"
-            class="text-gray-400 hover:text-gray-600 p-1 rounded-lg hover:bg-gray-100 cursor-pointer"
+            class="text-gray-400 dark:text-slate-400 hover:text-gray-600 dark:hover:text-slate-200 p-1 rounded-lg hover:bg-gray-100 dark:hover:bg-slate-800 cursor-pointer"
           >
             <X class="w-5 h-5" />
           </button>
@@ -1640,7 +1640,7 @@ onUnmounted(() => {
               <select
                 :value="selectedEstimation.contact_status || 'inbound_cs'"
                 @change="(e) => handleStatusChange(selectedEstimation!, e)"
-                class="bg-white border border-gray-300 text-gray-800 text-xs rounded-lg px-2.5 py-1.5 font-bold shadow-xs cursor-pointer outline-none"
+                class="bg-white dark:bg-slate-800 border border-gray-300 dark:border-slate-700 text-gray-800 dark:text-slate-100 text-xs rounded-lg px-2.5 py-1.5 font-bold shadow-xs cursor-pointer outline-none"
               >
                 <option value="inbound_cs">📱 Dialihkan ke Halo KENCANA</option>
                 <option value="completed">✓ Selesai Ditangani Halo KENCANA</option>
@@ -1652,8 +1652,8 @@ onUnmounted(() => {
           </div>
 
           <!-- Applicant Information Card -->
-          <div class="bg-gray-50 border border-gray-200 rounded-xl p-3.5 space-y-2">
-            <h4 class="font-bold text-gray-800 uppercase text-[11px] tracking-wider">Informasi Pemohon &amp; Kontak</h4>
+          <div class="bg-gray-50 dark:bg-slate-850 border border-gray-200 dark:border-slate-800 rounded-xl p-3.5 space-y-2">
+            <h4 class="font-bold text-gray-800 dark:text-slate-200 uppercase text-[11px] tracking-wider">Informasi Pemohon &amp; Kontak</h4>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-gray-700">
               <div>
                 <span class="text-gray-400 block text-[10px]">No. Tiket Referensi:</span>
@@ -1686,8 +1686,8 @@ onUnmounted(() => {
 
           <!-- Input Parameters Grid -->
           <div class="space-y-2">
-            <h4 class="font-bold text-gray-800 uppercase text-[11px] tracking-wider">Parameter Dimensi &amp; Spesifikasi Input</h4>
-            <div class="bg-gray-50 border border-gray-200 rounded-xl p-3.5 grid grid-cols-2 sm:grid-cols-3 gap-3">
+            <h4 class="font-bold text-gray-800 dark:text-slate-200 uppercase text-[11px] tracking-wider">Parameter Dimensi &amp; Spesifikasi Input</h4>
+            <div class="bg-gray-50 dark:bg-slate-850 border border-gray-200 dark:border-slate-800 rounded-xl p-3.5 grid grid-cols-2 sm:grid-cols-3 gap-3">
               <div v-for="(val, key) in selectedEstimation.inputs" :key="key" v-show="!['client_name', 'client_phone', 'source'].includes(key)">
                 <span class="text-gray-400 block text-[10px] capitalize">{{ key.replace(/([A-Z])/g, ' $1') }}:</span>
                 <span class="font-bold text-gray-800 font-mono">{{ val }}</span>
@@ -1697,19 +1697,19 @@ onUnmounted(() => {
 
           <!-- Calculated Materials Table -->
           <div class="space-y-2">
-            <h4 class="font-bold text-gray-800 uppercase text-[11px] tracking-wider">Rincian Hasil Kebutuhan Material Kencana</h4>
-            <div class="border border-gray-200 rounded-xl overflow-hidden">
+            <h4 class="font-bold text-gray-800 dark:text-slate-200 uppercase text-[11px] tracking-wider">Rincian Hasil Kebutuhan Material Kencana</h4>
+            <div class="border border-gray-200 dark:border-slate-800 rounded-xl overflow-hidden">
               <table class="w-full text-left border-collapse">
-                <thead class="bg-gray-100 text-gray-600 font-bold border-b border-gray-200">
+                <thead class="bg-gray-100 dark:bg-slate-800 text-gray-600 dark:text-slate-300 font-bold border-b border-gray-200 dark:border-slate-700">
                   <tr>
                     <th class="px-3 py-2">Item Material / Parameter</th>
                     <th class="px-3 py-2 text-right">Jumlah / Volume</th>
                   </tr>
                 </thead>
-                <tbody class="divide-y divide-gray-100">
-                  <tr v-for="(val, key) in selectedEstimation.results" :key="key" class="hover:bg-slate-50">
-                    <td class="px-3 py-2 text-gray-700 capitalize font-medium">{{ key.replace(/([A-Z])/g, ' $1') }}</td>
-                    <td class="px-3 py-2 text-right font-mono font-bold text-slate-900">
+                <tbody class="divide-y divide-gray-100 dark:divide-slate-800">
+                  <tr v-for="(val, key) in selectedEstimation.results" :key="key" class="hover:bg-slate-50 dark:hover:bg-slate-850">
+                    <td class="px-3 py-2 text-gray-700 dark:text-slate-300 capitalize font-medium">{{ key.replace(/([A-Z])/g, ' $1') }}</td>
+                    <td class="px-3 py-2 text-right font-mono font-bold text-slate-900 dark:text-white">
                       {{ typeof val === 'number' ? formatNumber(val) : val }}
                     </td>
                   </tr>
@@ -1719,7 +1719,7 @@ onUnmounted(() => {
           </div>
 
           <!-- Total Cost if present -->
-          <div v-if="selectedEstimation.total_cost" class="bg-red-50 border border-red-200 rounded-xl p-3.5 flex justify-between items-center text-sm font-bold text-red-700">
+          <div v-if="selectedEstimation.total_cost" class="bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-900/60 rounded-xl p-3.5 flex justify-between items-center text-sm font-bold text-red-700 dark:text-red-300">
             <span>Estimasi Biaya Material:</span>
             <span class="font-mono text-base">{{ formatCurrency(selectedEstimation.total_cost) }}</span>
           </div>
@@ -1759,7 +1759,7 @@ onUnmounted(() => {
 
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <!-- Nomor SP -->
-                <div class="bg-white p-3 rounded-lg border border-emerald-200 shadow-2xs">
+                <div class="bg-white dark:bg-slate-800 p-3 rounded-lg border border-emerald-200 dark:border-emerald-800/60 shadow-2xs">
                   <span class="text-[10px] font-bold text-emerald-700 uppercase tracking-wider block">Nomor SP</span>
                   <div class="text-base font-extrabold font-mono text-gray-900 mt-0.5 flex items-center gap-1.5">
                     <FileText class="w-4 h-4 text-emerald-600 shrink-0" />
@@ -1768,7 +1768,7 @@ onUnmounted(() => {
                 </div>
 
                 <!-- Angka -->
-                <div class="bg-white p-3 rounded-lg border border-emerald-200 shadow-2xs">
+                <div class="bg-white dark:bg-slate-800 p-3 rounded-lg border border-emerald-200 dark:border-emerald-800/60 shadow-2xs">
                   <span class="text-[10px] font-bold text-emerald-700 uppercase tracking-wider block">Angka</span>
                   <div class="text-base font-extrabold font-mono text-emerald-700 mt-0.5 flex items-center gap-1.5">
                     <span class="text-xs font-bold text-emerald-600">Rp</span>
@@ -1835,7 +1835,7 @@ onUnmounted(() => {
       v-if="isBulkDeleteModalOpen" 
       class="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4"
     >
-      <div class="bg-white rounded-xl shadow-2xl border border-gray-200 w-full max-w-md p-6 space-y-4">
+      <div class="bg-white dark:bg-slate-900 rounded-xl shadow-2xl border border-gray-200 dark:border-slate-800 w-full max-w-md p-6 space-y-4">
         <div class="flex items-center space-x-3 text-rose-600">
           <div class="w-10 h-10 rounded-full bg-rose-100 flex items-center justify-center shrink-0">
             <Trash2 class="w-5 h-5 text-rose-600" />
@@ -1878,7 +1878,7 @@ onUnmounted(() => {
       class="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto"
       @click.self="closeOrderModal"
     >
-      <div class="bg-white rounded-2xl shadow-2xl border border-gray-200 w-full max-w-md overflow-hidden transform transition-all">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-gray-200 dark:border-slate-800 w-full max-w-md overflow-hidden transform transition-all">
         <!-- Header -->
         <div class="px-5 py-4 bg-gradient-to-r from-emerald-600 to-teal-600 text-white flex items-center justify-between">
           <div class="flex items-center space-x-2.5">
@@ -1904,7 +1904,7 @@ onUnmounted(() => {
         <!-- Body / Form -->
         <form @submit.prevent="submitOrder" class="p-5 space-y-4 text-xs">
           <!-- Info Ringkas Pemohon -->
-          <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 flex items-center justify-between text-gray-700">
+          <div class="bg-slate-50 dark:bg-slate-850 border border-slate-200 dark:border-slate-800 rounded-xl p-3 flex items-center justify-between text-gray-700 dark:text-slate-200">
             <div>
               <div class="text-[10px] text-gray-400 uppercase font-semibold">Pemohon:</div>
               <div class="font-bold text-gray-900 text-xs">
@@ -1931,10 +1931,10 @@ onUnmounted(() => {
                 type="text"
                 required
                 placeholder="Masukkan Nomor SP"
-                class="w-full pl-9 pr-3 py-2 border border-gray-300 rounded-lg text-xs font-mono font-bold text-gray-900 focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition-all shadow-2xs"
+                class="w-full pl-9 pr-3 py-2 border border-gray-300 dark:border-slate-700 dark:bg-slate-800 rounded-lg text-xs font-mono font-bold text-gray-900 dark:text-white focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition-all shadow-2xs"
               />
             </div>
-            <p class="text-[10px] text-gray-400">Nomor Surat Pesanan (SP) untuk pesanan ini.</p>
+            <p class="text-[10px] text-gray-400 dark:text-slate-500">Nomor Surat Pesanan (SP) untuk pesanan ini.</p>
           </div>
 
           <!-- Input 2: Angka -->
@@ -1951,13 +1951,13 @@ onUnmounted(() => {
                 inputmode="numeric"
                 required
                 placeholder="0"
-                class="w-full pl-9 pr-3 py-2 border border-gray-300 rounded-lg text-xs font-mono font-bold text-gray-900 focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition-all shadow-2xs"
+                class="w-full pl-9 pr-3 py-2 border border-gray-300 dark:border-slate-700 dark:bg-slate-800 rounded-lg text-xs font-mono font-bold text-gray-900 dark:text-white focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition-all shadow-2xs"
               />
             </div>
-            <p class="text-[10px] text-gray-400">Nominal harga order (disesuaikan dengan pemisah titik ribuan).</p>
+            <p class="text-[10px] text-gray-400 dark:text-slate-500">Nominal harga order (disesuaikan dengan pemisah titik ribuan).</p>
           </div>
 
-          <div class="bg-amber-50 border border-amber-200 rounded-xl p-3 text-[11px] text-amber-800 flex items-start gap-2">
+          <div class="bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-900/60 rounded-xl p-3 text-[11px] text-amber-800 dark:text-amber-300 flex items-start gap-2">
             <Info class="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
             <span>Setelah klik <strong>Submit</strong>, status akan otomatis berubah menjadi <strong>Order</strong> dan data Nomor SP serta Angka akan tersimpan di preview admin dan akun user.</span>
           </div>

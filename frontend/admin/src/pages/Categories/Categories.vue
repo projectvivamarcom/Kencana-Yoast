@@ -44,11 +44,11 @@ const {
       <!-- Collapsible Options Panel -->
       <div
         v-if="screenOptionsOpen"
-        class="bg-white border-b border-[#c3c4c7] px-6 py-4 shadow-inner-xs transition-all"
+        class="bg-white dark:bg-slate-900 border-b border-[#c3c4c7] dark:border-slate-800 px-6 py-4 shadow-inner-xs transition-all"
       >
         <div class="space-y-3">
           <div>
-            <h5 class="text-[13px] font-semibold text-[#1d2327] mb-2">Columns</h5>
+            <h5 class="text-[13px] font-semibold text-[#1d2327] dark:text-slate-100 mb-2">Columns</h5>
             <div class="flex flex-wrap items-center gap-x-6 gap-y-2 text-[13px] text-[#2c3338]">
               <label class="inline-flex items-center gap-1.5 cursor-pointer">
                 <input
@@ -102,7 +102,7 @@ const {
           </div>
 
           <div>
-            <h5 class="text-[13px] font-semibold text-[#1d2327] mb-2">Pagination</h5>
+            <h5 class="text-[13px] font-semibold text-[#1d2327] dark:text-slate-100 mb-2">Pagination</h5>
             <div class="flex items-center gap-2 text-[13px] text-[#2c3338]">
               <span>Number of items per page:</span>
               <input
@@ -132,7 +132,7 @@ const {
         <button
           type="button"
           @click="screenOptionsOpen = !screenOptionsOpen"
-          class="bg-white hover:bg-gray-50 border border-t-0 border-[#c3c4c7] px-3 py-1 text-[13px] text-[#50575e] shadow-xs flex items-center gap-1 cursor-pointer rounded-b-[3px]"
+          class="bg-white dark:bg-slate-900 hover:bg-gray-50 dark:hover:bg-slate-800 border border-t-0 border-[#c3c4c7] dark:border-slate-800 px-3 py-1 text-[13px] text-[#50575e] dark:text-slate-300 shadow-xs flex items-center gap-1 cursor-pointer rounded-b-[3px]"
         >
           Screen Options
           <span class="text-[9px]">{{ screenOptionsOpen ? '▲' : '▼' }}</span>
@@ -142,18 +142,18 @@ const {
 
     <!-- Title & Search Bar -->
     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pt-1">
-      <h1 class="text-[23px] font-normal text-[#1d2327]">Categories</h1>
+      <h1 class="text-[23px] font-normal text-[#1d2327] dark:text-white">Categories</h1>
 
       <!-- Search Categories -->
       <div class="flex items-center gap-1.5 self-end sm:self-auto">
         <input
           type="text"
           v-model="searchQuery"
-          class="border border-[#8c8f94] rounded-[3px] px-2 py-1 text-[13px] bg-white text-[#2c3338] h-[30px] w-48 sm:w-56 outline-none focus:border-[#2271b1]"
+          class="border border-[#8c8f94] dark:border-slate-700 rounded-[3px] px-2 py-1 text-[13px] bg-white dark:bg-slate-800 text-[#2c3338] dark:text-slate-100 h-[30px] w-48 sm:w-56 outline-none focus:border-[#2271b1] dark:focus:border-blue-500"
         />
         <button
           type="button"
-          class="bg-[#f6f7f7] hover:bg-[#f0f0f1] text-[#2271b1] border border-[#2271b1] px-3 py-1 text-[13px] rounded-[3px] h-[30px] font-normal cursor-pointer whitespace-nowrap"
+          class="bg-[#f6f7f7] dark:bg-slate-800 hover:bg-[#f0f0f1] dark:hover:bg-slate-750 text-[#2271b1] dark:text-blue-400 border border-[#2271b1] dark:border-blue-500 px-3 py-1 text-[13px] rounded-[3px] h-[30px] font-normal cursor-pointer whitespace-nowrap"
         >
           Search Categories
         </button>

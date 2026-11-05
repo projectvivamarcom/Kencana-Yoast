@@ -272,12 +272,12 @@ onMounted(() => {
     @click.self="emit('close')"
   >
     <div 
-      class="relative w-full max-w-3xl bg-white rounded-2xl shadow-2xl border border-slate-100 overflow-hidden transform transition-all animate-scale-in flex flex-col max-h-[92vh]"
+      class="relative w-full max-w-3xl bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-slate-100 dark:border-slate-800 overflow-hidden transform transition-all animate-scale-in flex flex-col max-h-[92vh]"
       role="dialog"
       aria-modal="true"
     >
       <!-- Modal Header -->
-      <div class="px-6 py-4.5 bg-slate-50/90 border-b border-slate-100 flex items-center justify-between shrink-0">
+      <div class="px-6 py-4.5 bg-slate-50/90 dark:bg-slate-850 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between shrink-0">
         <div>
           <div class="flex items-center gap-2">
             <h3 class="text-base sm:text-lg font-bold text-slate-800">
@@ -315,7 +315,7 @@ onMounted(() => {
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <!-- Label Peran -->
           <div class="space-y-1.5">
-            <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider" for="role-label">
+            <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider" for="role-label">
               Nama Label Peran <span class="text-red-500">*</span>
             </label>
             <div class="relative rounded-xl shadow-xs">
@@ -329,14 +329,14 @@ onMounted(() => {
                 required
                 @input="onLabelInput"
                 placeholder="Contoh: Telemarketing"
-                class="block w-full h-11 pl-10 pr-3 bg-white text-slate-800 placeholder-slate-400 text-sm rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-[#E30613]/25 focus:border-[#E30613] transition-all"
+                class="block w-full h-11 pl-10 pr-3 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 text-sm rounded-xl border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-[#E30613]/25 focus:border-[#E30613] transition-all"
               />
             </div>
           </div>
 
           <!-- Kode Identifier (Name) -->
           <div class="space-y-1.5">
-            <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider" for="role-name">
+            <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider" for="role-name">
               Kode Peran (System ID) <span class="text-red-500">*</span>
             </label>
             <div class="relative rounded-xl shadow-xs">
@@ -350,7 +350,7 @@ onMounted(() => {
                 :disabled="isCoreRole"
                 required
                 placeholder="telemarketing"
-                class="block w-full h-11 pl-10 pr-3 bg-white text-slate-800 placeholder-slate-400 text-sm rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-[#E30613]/25 focus:border-[#E30613] transition-all disabled:bg-slate-100 disabled:text-slate-500 disabled:cursor-not-allowed"
+                class="block w-full h-11 pl-10 pr-3 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 text-sm rounded-xl border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-[#E30613]/25 focus:border-[#E30613] transition-all disabled:bg-slate-100 disabled:text-slate-500 disabled:cursor-not-allowed"
               />
             </div>
             <p class="text-[10.5px] text-slate-400">
@@ -361,7 +361,7 @@ onMounted(() => {
 
         <!-- Deskripsi Peran -->
         <div class="space-y-1.5">
-          <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider" for="role-desc">
+          <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider" for="role-desc">
             Deskripsi Tugas &amp; Tanggung Jawab
           </label>
           <div class="relative rounded-xl shadow-xs">
@@ -373,7 +373,7 @@ onMounted(() => {
               id="role-desc"
               rows="2"
               placeholder="Contoh: Mengelola leads masuk dari kalkulator atap dan menindaklanjuti calon pembeli."
-              class="block w-full pl-10 pr-3 py-2.5 bg-white text-slate-800 placeholder-slate-400 text-sm rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-[#E30613]/25 focus:border-[#E30613] transition-all resize-none"
+              class="block w-full pl-10 pr-3 py-2.5 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 text-sm rounded-xl border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-[#E30613]/25 focus:border-[#E30613] transition-all resize-none"
             ></textarea>
           </div>
         </div>
@@ -383,7 +383,7 @@ onMounted(() => {
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
               <div class="flex items-center gap-2">
-                <span class="text-xs font-bold text-slate-800 uppercase tracking-wider">
+                <span class="text-xs font-bold text-slate-800 dark:text-slate-200 uppercase tracking-wider">
                   Pilih Halaman &amp; Hak Akses Yang Diizinkan
                 </span>
                 <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-red-50 text-[#E30613] border border-red-100">
@@ -427,14 +427,14 @@ onMounted(() => {
               class="rounded-xl border transition-all overflow-hidden"
               :class="isGroupAllSelected(perms) 
                 ? 'border-[#E30613]/50 bg-red-50/15' 
-                : (isGroupPartiallySelected(perms) ? 'border-amber-300 bg-amber-50/10' : 'border-slate-200/90 bg-slate-50/40')"
+                : (isGroupPartiallySelected(perms) ? 'border-amber-300 bg-amber-50/10' : 'border-slate-200/90 dark:border-slate-800 bg-slate-50/40 dark:bg-slate-850/40')"
             >
               <!-- Group Header / Main Module Toggle -->
-              <div class="flex items-center justify-between p-3.5 bg-white/80 border-b border-slate-100">
+              <div class="flex items-center justify-between p-3.5 bg-white/80 dark:bg-slate-800/80 border-b border-slate-100 dark:border-slate-700">
                 <div class="flex items-center gap-2.5">
                   <span class="text-xl leading-none">{{ groupMetadata[groupKey]?.icon || '📁' }}</span>
                   <div>
-                    <span class="text-xs sm:text-sm font-bold text-slate-800 block">
+                    <span class="text-xs sm:text-sm font-bold text-slate-800 dark:text-slate-100 block">
                       {{ groupMetadata[groupKey]?.label || groupKey.toUpperCase() }}
                     </span>
                     <span class="text-[11px] text-slate-400 block">
@@ -462,10 +462,10 @@ onMounted(() => {
                 <label 
                   v-for="p in perms" 
                   :key="p.id"
-                  class="flex items-start gap-2.5 p-2 rounded-lg bg-white border cursor-pointer select-none transition-all shadow-2xs"
+                  class="flex items-start gap-2.5 p-2 rounded-lg bg-white dark:bg-slate-800 border cursor-pointer select-none transition-all shadow-2xs"
                   :class="selectedPermissionIds.includes(p.id) 
                     ? 'border-[#E30613]/40 bg-red-50/20 ring-1 ring-[#E30613]/20' 
-                    : 'border-slate-200/70 hover:border-slate-300 hover:bg-slate-50'"
+                    : 'border-slate-200/70 dark:border-slate-700 hover:border-slate-300 dark:hover:border-slate-600 hover:bg-slate-50 dark:hover:bg-slate-750'"
                 >
                   <input 
                     type="checkbox" 
@@ -474,7 +474,7 @@ onMounted(() => {
                     class="mt-0.5 rounded text-[#E30613] focus:ring-[#E30613] border-slate-300"
                   />
                   <div class="min-w-0 flex-1">
-                    <span class="text-xs font-semibold text-slate-800 block">
+                    <span class="text-xs font-semibold text-slate-800 dark:text-slate-100 block">
                       {{ p.description || p.name }}
                     </span>
                     <span class="text-[10px] text-slate-400 font-mono block">

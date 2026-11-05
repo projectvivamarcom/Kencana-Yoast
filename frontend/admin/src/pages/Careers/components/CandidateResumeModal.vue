@@ -441,7 +441,7 @@ onUnmounted(() => {
   <div v-if="isOpen && application" class="fixed inset-0 z-50 overflow-y-auto bg-slate-900/80 backdrop-blur-xs flex justify-center p-2 sm:p-4 md:p-6 print:p-0 print:bg-white print:static print:overflow-visible">
     
     <!-- Modal Dialog Shell -->
-    <div class="relative w-full max-w-5xl bg-slate-100 rounded-3xl shadow-2xl flex flex-col overflow-hidden my-auto print:shadow-none print:rounded-none print:w-full print:max-w-none print:bg-white print:m-0">
+    <div class="relative w-full max-w-5xl bg-slate-100 dark:bg-slate-900 border border-transparent dark:border-slate-800 rounded-3xl shadow-2xl flex flex-col overflow-hidden my-auto print:shadow-none print:rounded-none print:w-full print:max-w-none print:bg-white print:m-0">
       
       <!-- ─── TOP ACTION BAR (Hidden on Print) ─── -->
       <div class="no-print px-5 py-3.5 bg-slate-900 text-white flex items-center justify-between border-b border-slate-800 shrink-0">
@@ -509,7 +509,7 @@ onUnmounted(() => {
         <!-- ═════════════════════════════════════════════════════════════════════════ -->
         <article 
           id="resume-printable-area" 
-          class="w-full max-w-[210mm] bg-white rounded-2xl shadow-xl border border-slate-200/80 p-6 sm:p-8 md:p-9 text-slate-800 print:border-none print:shadow-none print:rounded-none print:p-0 print:m-0 print:max-w-none text-[11px] leading-relaxed font-sans overflow-hidden print:overflow-visible"
+          class="w-full max-w-[210mm] bg-white dark:bg-slate-900 rounded-2xl shadow-xl border border-slate-200/80 dark:border-slate-800 p-6 sm:p-8 md:p-9 text-slate-800 dark:text-slate-100 print:border-none print:shadow-none print:rounded-none print:p-0 print:m-0 print:max-w-none text-[11px] leading-relaxed font-sans overflow-hidden print:overflow-visible"
         >
           
           <!-- Decorative Top Accent Bar -->
@@ -892,7 +892,7 @@ onUnmounted(() => {
                         <Building2 class="w-3 h-3 text-red-600" />
                         {{ exp.company_name }}
                       </span>
-                      <span v-if="exp.employment_type" class="px-1.5 py-0.2 bg-white rounded border border-slate-200 text-[9.5px] capitalize">{{ exp.employment_type }}</span>
+                      <span v-if="exp.employment_type" class="px-1.5 py-0.2 bg-white dark:bg-slate-800 rounded border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 text-[9.5px] capitalize">{{ exp.employment_type }}</span>
                       <span v-if="exp.last_salary" class="text-slate-500 font-mono">&bull; Gaji: {{ formatRupiah(exp.last_salary) }}</span>
                     </div>
 
@@ -902,7 +902,7 @@ onUnmounted(() => {
                     </p>
 
                     <!-- Alasan Berhenti -->
-                    <div v-if="exp.leave_reason" class="text-[10px] text-slate-500 italic bg-white/70 px-2.5 py-1 rounded border border-slate-100 break-words">
+                    <div v-if="exp.leave_reason" class="text-[10px] text-slate-500 dark:text-slate-400 italic bg-white/70 dark:bg-slate-800/60 px-2.5 py-1 rounded border border-slate-100 dark:border-slate-700 break-words">
                       Alasan berhenti: {{ exp.leave_reason }}
                     </div>
 
@@ -1040,7 +1040,7 @@ onUnmounted(() => {
       </div>
 
       <!-- ─── BOTTOM ACTION BAR (Hidden on Print) ─── -->
-      <div class="no-print px-6 py-3 bg-white border-t border-slate-200 flex items-center justify-between shrink-0">
+      <div class="no-print px-6 py-3 bg-white dark:bg-slate-850 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between shrink-0">
         <!-- Tips / Success Indicator Row -->
         <div class="text-xs text-slate-500 hidden sm:flex items-center gap-2 flex-1 min-w-0 mr-4">
           <!-- Success State -->

@@ -186,47 +186,47 @@ async function handleSendEmail() {
     <!-- ── 1. POPUP SUKSES TERKIRIM (TAMPILAN KHUSUS, RAPI, & PROPORSIONAL) ── -->
     <div 
       v-if="isSentSuccess"
-      class="bg-white rounded-2xl shadow-2xl border border-gray-200 max-w-md w-full overflow-hidden animate-in fade-in zoom-in-95 duration-200 p-6 sm:p-7 relative text-center"
+      class="bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-gray-200 dark:border-slate-800 max-w-md w-full overflow-hidden animate-in fade-in zoom-in-95 duration-200 p-6 sm:p-7 relative text-center"
     >
       <button 
         type="button"
         @click="emit('close')"
-        class="absolute top-4 right-4 text-gray-400 hover:text-gray-600 hover:bg-gray-100 p-1.5 rounded-lg transition-colors cursor-pointer"
+        class="absolute top-4 right-4 text-gray-400 hover:text-gray-600 dark:text-slate-400 dark:hover:text-slate-200 hover:bg-gray-100 dark:hover:bg-slate-800 p-1.5 rounded-lg transition-colors cursor-pointer"
         title="Tutup"
       >
         <X class="w-4 h-4" />
       </button>
 
       <!-- Icon Centang Hijau Elegan -->
-      <div class="w-16 h-16 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center ring-8 ring-emerald-50/70 shadow-2xs mx-auto mb-3.5">
+      <div class="w-16 h-16 rounded-full bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 flex items-center justify-center ring-8 ring-emerald-50/70 dark:ring-emerald-950/30 shadow-2xs mx-auto mb-3.5">
         <CheckCircle2 class="w-9 h-9 stroke-[2.5]" />
       </div>
       
       <!-- Judul & Keterangan -->
-      <h3 class="text-xl font-bold text-gray-900 tracking-tight">
+      <h3 class="text-xl font-bold text-gray-900 dark:text-white tracking-tight">
         Email Berhasil Dikirimkan!
       </h3>
-      <p class="text-xs text-gray-500 mt-1 max-w-xs mx-auto leading-relaxed">
+      <p class="text-xs text-gray-500 dark:text-slate-400 mt-1 max-w-xs mx-auto leading-relaxed">
         Pesan undangan resmi telah berhasil diproses dan dikirimkan ke email kandidat:
       </p>
 
       <!-- Rincian Pengiriman -->
-      <div class="w-full bg-gray-50/90 rounded-xl border border-gray-200/90 p-4 my-4 text-left text-xs space-y-2.5 shadow-2xs">
-        <div class="flex items-center justify-between pb-2 border-b border-gray-200/70">
+      <div class="w-full bg-gray-50/90 dark:bg-slate-800/80 rounded-xl border border-gray-200/90 dark:border-slate-700/80 p-4 my-4 text-left text-xs space-y-2.5 shadow-2xs">
+        <div class="flex items-center justify-between pb-2 border-b border-gray-200/70 dark:border-slate-700/60">
           <span class="text-gray-500 font-medium">Penerima:</span>
-          <span class="font-bold text-gray-900">{{ candidate.full_name }}</span>
+          <span class="font-bold text-gray-900 dark:text-white">{{ candidate.full_name }}</span>
         </div>
-        <div class="flex items-center justify-between pb-2 border-b border-gray-200/70">
+        <div class="flex items-center justify-between pb-2 border-b border-gray-200/70 dark:border-slate-700/60">
           <span class="text-gray-500 font-medium">Email Tujuan:</span>
           <span class="font-mono text-emerald-700 font-semibold bg-emerald-50/80 px-2 py-0.5 rounded border border-emerald-200/60">{{ candidate.email }}</span>
         </div>
-        <div class="flex items-start justify-between pb-2 border-b border-gray-200/70 gap-2">
+        <div class="flex items-start justify-between pb-2 border-b border-gray-200/70 dark:border-slate-700/60 gap-2">
           <span class="text-gray-500 font-medium shrink-0">Subjek:</span>
-          <span class="font-medium text-gray-800 text-right line-clamp-2" :title="emailSubject">{{ emailSubject }}</span>
+          <span class="font-medium text-gray-800 dark:text-slate-200 text-right line-clamp-2" :title="emailSubject">{{ emailSubject }}</span>
         </div>
-        <div class="flex items-center justify-between pb-2 border-b border-gray-200/70">
+        <div class="flex items-center justify-between pb-2 border-b border-gray-200/70 dark:border-slate-700/60">
           <span class="text-gray-500 font-medium">Balas Ke (Reply-To):</span>
-          <span class="font-medium text-gray-700 font-mono text-[11px]">{{ senderEmail }}</span>
+          <span class="font-medium text-gray-700 dark:text-slate-300 font-mono text-[11px]">{{ senderEmail }}</span>
         </div>
         <div class="flex items-center justify-between pt-0.5">
           <span class="text-gray-500 font-medium">Status:</span>
@@ -251,44 +251,44 @@ async function handleSendEmail() {
     <!-- ── 2. MODAL FORM PENGIRIMAN (EDITOR & PREVIEW) ── -->
     <div 
       v-else
-      class="bg-white rounded-2xl shadow-2xl border border-gray-200 max-w-3xl w-full flex flex-col overflow-hidden animate-in fade-in zoom-in-95 duration-200 max-h-[92vh]"
+      class="bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-gray-200 dark:border-slate-800 max-w-3xl w-full flex flex-col overflow-hidden animate-in fade-in zoom-in-95 duration-200 max-h-[92vh]"
     >
       <!-- Header -->
-      <div class="px-6 py-4 border-b border-gray-200 bg-gray-50 flex items-center justify-between">
+      <div class="px-6 py-4 border-b border-gray-200 dark:border-slate-800 bg-gray-50 dark:bg-slate-850 flex items-center justify-between">
         <div class="flex items-center space-x-3">
           <div class="w-9 h-9 rounded-xl bg-red-100 text-red-600 flex items-center justify-center font-bold">
             <Mail class="w-4 h-4" />
           </div>
           <div>
-            <h3 class="font-bold text-gray-900 text-sm sm:text-base">
+            <h3 class="font-bold text-gray-900 dark:text-white text-sm sm:text-base">
               Kirim Email ke Kandidat
             </h3>
             <p class="text-xs text-gray-500">
-              Penerima: <span class="font-semibold text-gray-800">{{ candidate.full_name }}</span> ({{ candidate.email }})
+              Penerima: <span class="font-semibold text-gray-800 dark:text-slate-200">{{ candidate.full_name }}</span> ({{ candidate.email }})
             </p>
           </div>
         </div>
         <button 
           @click="emit('close')"
-          class="text-gray-400 hover:text-gray-600 hover:bg-gray-200/60 p-1.5 rounded-lg transition-colors cursor-pointer"
+          class="text-gray-400 hover:text-gray-600 dark:text-slate-400 dark:hover:text-slate-200 hover:bg-gray-200/60 dark:hover:bg-slate-800 p-1.5 rounded-lg transition-colors cursor-pointer"
         >
           <X class="w-5 h-5" />
         </button>
       </div>
 
       <!-- Notice Bar -->
-      <div class="bg-blue-50/70 border-b border-blue-100 px-6 py-2.5 flex items-center space-x-2 text-xs text-blue-800">
+      <div class="bg-blue-50/70 dark:bg-blue-950/40 border-b border-blue-100 dark:border-blue-900/60 px-6 py-2.5 flex items-center space-x-2 text-xs text-blue-800 dark:text-blue-300">
         <ShieldCheck class="w-4 h-4 text-blue-600 shrink-0" />
         <span>Mode Manual Terkendali: Email hanya akan terkirim setelah Anda meninjau dan menekan konfirmasi kirim.</span>
       </div>
 
       <!-- Tab Switcher -->
-      <div class="flex border-b border-gray-200 px-6 pt-2 bg-white">
+      <div class="flex border-b border-gray-200 dark:border-slate-800 px-6 pt-2 bg-white dark:bg-slate-900">
         <button 
           type="button"
           @click="activeTab = 'edit'"
           class="pb-2.5 px-3 text-xs font-bold border-b-2 flex items-center space-x-1.5 cursor-pointer transition-colors"
-          :class="activeTab === 'edit' ? 'border-red-600 text-red-600' : 'border-transparent text-gray-500 hover:text-gray-700'"
+          :class="activeTab === 'edit' ? 'border-red-600 text-red-600' : 'border-transparent text-gray-500 dark:text-slate-400 hover:text-gray-700 dark:hover:text-slate-200'"
         >
           <Edit3 class="w-3.5 h-3.5" />
           <span>Editor & Template</span>
@@ -297,7 +297,7 @@ async function handleSendEmail() {
           type="button"
           @click="activeTab = 'preview'"
           class="pb-2.5 px-3 text-xs font-bold border-b-2 flex items-center space-x-1.5 cursor-pointer transition-colors"
-          :class="activeTab === 'preview' ? 'border-red-600 text-red-600' : 'border-transparent text-gray-500 hover:text-gray-700'"
+          :class="activeTab === 'preview' ? 'border-red-600 text-red-600' : 'border-transparent text-gray-500 dark:text-slate-400 hover:text-gray-700 dark:hover:text-slate-200'"
         >
           <Eye class="w-3.5 h-3.5" />
           <span>Live Preview Email</span>
@@ -318,13 +318,13 @@ async function handleSendEmail() {
         <div v-if="activeTab === 'edit'" class="space-y-4">
           <!-- Template Selector -->
           <div>
-            <label class="block font-semibold text-gray-700 mb-1">
+            <label class="block font-semibold text-gray-700 dark:text-slate-300 mb-1">
               Pilih Format Template Industri:
             </label>
             <select 
               :value="selectedTemplate"
               @change="applyTemplate(($event.target as HTMLSelectElement).value)"
-              class="w-full px-3 py-2 border border-gray-300 rounded-lg text-xs bg-white font-medium outline-none focus:ring-2 focus:ring-red-500"
+              class="w-full px-3 py-2 border border-gray-300 dark:border-slate-700 rounded-lg text-xs bg-white dark:bg-slate-800 text-gray-900 dark:text-slate-100 font-medium outline-none focus:ring-2 focus:ring-red-500"
             >
               <option v-for="(t, k) in templates" :key="k" :value="k">
                 {{ t.label }}
@@ -333,24 +333,24 @@ async function handleSendEmail() {
           </div>
 
           <!-- Sender Details -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 p-3 rounded-xl bg-gray-50 border border-gray-200">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 p-3 rounded-xl bg-gray-50 dark:bg-slate-850 border border-gray-200 dark:border-slate-800">
             <div>
-              <label class="block font-semibold text-gray-700 mb-1">Email Balasan HRD (Reply-To)</label>
+              <label class="block font-semibold text-gray-700 dark:text-slate-300 mb-1">Email Balasan HRD (Reply-To)</label>
               <input 
                 v-model="senderEmail"
                 type="email"
                 placeholder="hr@kencanaindonesia.co.id"
-                class="w-full px-3 py-1.5 border border-gray-300 rounded-lg text-xs bg-white outline-none focus:ring-2 focus:ring-red-500"
+                class="w-full px-3 py-1.5 border border-gray-300 dark:border-slate-700 rounded-lg text-xs bg-white dark:bg-slate-800 text-gray-900 dark:text-slate-100 outline-none focus:ring-2 focus:ring-red-500"
               />
               <span class="text-[10px] text-gray-400 mt-0.5 block">Balasan dari kandidat akan langsung masuk ke email ini.</span>
             </div>
             <div>
-              <label class="block font-semibold text-gray-700 mb-1">Nama Pengirim</label>
+              <label class="block font-semibold text-gray-700 dark:text-slate-300 mb-1">Nama Pengirim</label>
               <input 
                 v-model="senderName"
                 type="text"
                 placeholder="HRD PT Kencana Maju Bersama"
-                class="w-full px-3 py-1.5 border border-gray-300 rounded-lg text-xs bg-white outline-none focus:ring-2 focus:ring-red-500"
+                class="w-full px-3 py-1.5 border border-gray-300 dark:border-slate-700 rounded-lg text-xs bg-white dark:bg-slate-800 text-gray-900 dark:text-slate-100 outline-none focus:ring-2 focus:ring-red-500"
               />
               <span class="text-[10px] text-gray-400 mt-0.5 block">Identitas pengirim yang dilihat oleh kandidat.</span>
             </div>
@@ -358,11 +358,11 @@ async function handleSendEmail() {
 
           <!-- Subject -->
           <div>
-            <label class="block font-semibold text-gray-700 mb-1">Subjek Email</label>
+            <label class="block font-semibold text-gray-700 dark:text-slate-300 mb-1">Subjek Email</label>
             <input 
               v-model="emailSubject"
               type="text"
-              class="w-full px-3 py-2 border border-gray-300 rounded-lg text-xs font-semibold outline-none focus:ring-2 focus:ring-red-500"
+              class="w-full px-3 py-2 border border-gray-300 dark:border-slate-700 rounded-lg text-xs font-semibold outline-none focus:ring-2 focus:ring-red-500 bg-white dark:bg-slate-800 text-gray-900 dark:text-slate-100"
             />
           </div>
 
@@ -383,7 +383,7 @@ async function handleSendEmail() {
 
         <!-- ── TAB 2: LIVE PREVIEW ── -->
         <div v-else class="space-y-4">
-          <div class="border border-gray-200 rounded-xl overflow-hidden shadow-xs">
+          <div class="border border-gray-200 dark:border-slate-700 rounded-xl overflow-hidden shadow-xs">
             <!-- Email Mock Header -->
             <div class="bg-gradient-to-r from-red-800 via-red-600 to-red-800 text-white p-5">
               <span class="inline-block bg-white/20 text-white text-[9px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full mb-1.5">KENCANA CAREER</span>
@@ -391,7 +391,7 @@ async function handleSendEmail() {
               <p class="text-[10px] text-red-100 font-medium">Divisi Rekrutmen &amp; SDM &bull; Portal Karir Resmi</p>
             </div>
             <!-- Email Mock Body -->
-            <div class="p-5 bg-white space-y-3">
+            <div class="p-5 bg-white dark:bg-slate-850 space-y-3">
               <div class="text-[11px] text-gray-400 border-b pb-2 space-y-0.5">
                 <div><strong>Kepada:</strong> {{ candidate.full_name }} &lt;{{ candidate.email }}&gt;</div>
                 <div><strong>Pengirim Resmi:</strong> {{ senderName }} &lt;admin@kencanaindonesia.co.id&gt;</div>
@@ -400,7 +400,7 @@ async function handleSendEmail() {
               </div>
               <div 
                 v-if="emailBody"
-                class="pt-2 text-xs text-gray-800 leading-relaxed font-sans email-preview-content"
+                class="pt-2 text-xs text-gray-800 dark:text-slate-100 leading-relaxed font-sans email-preview-content"
                 v-html="emailBody"
               ></div>
               <div v-else class="pt-2 text-xs text-gray-400 italic">
@@ -408,7 +408,7 @@ async function handleSendEmail() {
               </div>
             </div>
             <!-- Email Mock Footer -->
-            <div class="bg-gray-50 border-t border-gray-100 p-4 text-center text-[10px] text-gray-500 space-y-1">
+            <div class="bg-gray-50 dark:bg-slate-900 border-t border-gray-100 dark:border-slate-800 p-4 text-center text-[10px] text-gray-500 dark:text-slate-400 space-y-1">
               <p class="font-bold text-gray-700">PT Kencana Maju Bersama &bull; Ahlinya Baja Ringan Indonesia</p>
               <p class="text-[9px] text-gray-400">
                 <a href="https://www.google.com/maps/place/Gedung+KENCANA/@-7.2459844,112.7341673,17z/data=!4m15!1m8!3m7!1s0x2dd7f96f81e616a1:0x578107d6bd84db1!2sGedung+KENCANA!8m2!3d-7.2459844!4d112.7367422!10e1!16s%2Fg%2F11pb1rsskq!3m5!1s0x2dd7f96f81e616a1:0x578107d6bd84db1!8m2!3d-7.2459844!4d112.7367422!16s%2Fg%2F11pb1rsskq?entry=ttu&amp;g_ep=EgoyMDI2MDkwMi4wIKXMDSoASAFQAw%3D%3D" target="_blank" class="underline hover:text-gray-600">
@@ -426,8 +426,8 @@ async function handleSendEmail() {
       </div>
 
       <!-- Confirmation Overlay -->
-      <div v-if="showConfirmDialog" class="p-4 bg-amber-50 border-t border-amber-200 flex items-center justify-between animate-in fade-in duration-150">
-        <div class="flex items-center space-x-2 text-xs text-amber-900 font-medium">
+      <div v-if="showConfirmDialog" class="p-4 bg-amber-50 dark:bg-amber-950/70 border-t border-amber-200 dark:border-amber-800/60 flex items-center justify-between animate-in fade-in duration-150">
+        <div class="flex items-center space-x-2 text-xs text-amber-900 dark:text-amber-200 font-medium">
           <AlertCircle class="w-4 h-4 text-amber-600 shrink-0" />
           <span>Kirim email resmi ini sekarang ke <strong>{{ candidate.email }}</strong>?</span>
         </div>
@@ -452,7 +452,7 @@ async function handleSendEmail() {
       </div>
 
       <!-- Footer Buttons -->
-      <div v-else class="px-6 py-4 border-t border-gray-200 bg-gray-50 flex items-center justify-between">
+      <div v-else class="px-6 py-4 border-t border-gray-200 dark:border-slate-800 bg-gray-50 dark:bg-slate-850 flex items-center justify-between">
         <span class="text-[11px] text-gray-400">
           Email akan langsung tersimpan di riwayat komunikasi kandidat.
         </span>
@@ -460,7 +460,7 @@ async function handleSendEmail() {
           <button 
             type="button"
             @click="emit('close')"
-            class="px-4 py-2 text-xs font-semibold text-gray-700 hover:bg-gray-200 rounded-lg transition-colors cursor-pointer"
+            class="px-4 py-2 text-xs font-semibold text-gray-700 dark:text-slate-300 hover:bg-gray-200 dark:hover:bg-slate-800 rounded-lg transition-colors cursor-pointer"
           >
             Batal
           </button>

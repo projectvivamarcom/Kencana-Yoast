@@ -652,30 +652,30 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <div class="flex flex-col h-[calc(100vh-5.5rem)] -mx-4 -my-6 sm:-mx-6 bg-slate-100 text-slate-800 select-none overflow-hidden font-sans">
+  <div class="flex flex-col h-[calc(100vh-5.5rem)] -mx-4 -my-6 sm:-mx-6 bg-slate-100 dark:bg-slate-950 text-slate-800 dark:text-slate-100 select-none overflow-hidden font-sans">
     <!-- ───────────────────────────────────────────────────────────── -->
     <!-- 1. TOP CONTROL BAR -->
     <!-- ───────────────────────────────────────────────────────────── -->
-    <header class="h-14 px-4 sm:px-6 bg-white border-b border-slate-200/90 flex items-center justify-between gap-4 shrink-0 z-30 shadow-2xs">
+    <header class="h-14 px-4 sm:px-6 bg-white dark:bg-slate-900 border-b border-slate-200/90 dark:border-slate-800 flex items-center justify-between gap-4 shrink-0 z-30 shadow-2xs">
       <!-- Left: Back Button & Product Name -->
       <div class="flex items-center gap-3 min-w-0">
         <button
           type="button"
           @click="emit('back')"
-          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold text-slate-700 hover:text-slate-900 bg-slate-100 hover:bg-slate-200 transition cursor-pointer shrink-0"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold text-slate-700 dark:text-slate-200 hover:text-slate-900 dark:hover:text-white bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition cursor-pointer shrink-0"
           title="Kembali ke tabel katalog produk"
         >
           <ArrowLeft class="w-4 h-4" />
           <span class="hidden sm:inline">Kembali</span>
         </button>
 
-        <div class="h-5 w-px bg-slate-200 hidden sm:block"></div>
+        <div class="h-5 w-px bg-slate-200 dark:bg-slate-700 hidden sm:block"></div>
 
         <div class="min-w-0 flex items-center gap-2">
           <span class="px-2 py-0.5 rounded-md bg-red-50 text-red-600 font-extrabold text-[10px] uppercase tracking-wider hidden md:inline">
             Page Builder
           </span>
-          <h1 class="text-sm font-black text-slate-900 truncate max-w-[160px] sm:max-w-xs">
+          <h1 class="text-sm font-black text-slate-900 dark:text-white truncate max-w-[160px] sm:max-w-xs">
             {{ form.name || 'Ecoclip (690 & 1000)' }}
           </h1>
           <span
@@ -688,12 +688,12 @@ onUnmounted(() => {
       </div>
 
       <!-- Center: Responsive Device Switcher -->
-      <div class="flex items-center bg-slate-100/90 border border-slate-200/80 rounded-xl p-1 shadow-inner">
+      <div class="flex items-center bg-slate-100/90 dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 rounded-xl p-1 shadow-inner">
         <button
           type="button"
           @click="deviceMode = 'desktop'"
           class="flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-bold transition cursor-pointer"
-          :class="deviceMode === 'desktop' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-500 hover:text-slate-800'"
+          :class="deviceMode === 'desktop' ? 'bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-xs' : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'"
           title="Tampilan Desktop (Full Responsive)"
         >
           <Monitor class="w-3.5 h-3.5 text-blue-600" />
@@ -704,7 +704,7 @@ onUnmounted(() => {
           type="button"
           @click="deviceMode = 'tablet'"
           class="flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-bold transition cursor-pointer"
-          :class="deviceMode === 'tablet' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-500 hover:text-slate-800'"
+          :class="deviceMode === 'tablet' ? 'bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-xs' : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'"
           title="Tampilan Tablet (768px iPad)"
         >
           <Tablet class="w-3.5 h-3.5 text-purple-600" />
@@ -715,7 +715,7 @@ onUnmounted(() => {
           type="button"
           @click="deviceMode = 'mobile'"
           class="flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-bold transition cursor-pointer"
-          :class="deviceMode === 'mobile' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-500 hover:text-slate-800'"
+          :class="deviceMode === 'mobile' ? 'bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-xs' : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'"
           title="Tampilan Smartphone (390px iPhone/Android)"
         >
           <Smartphone class="w-3.5 h-3.5 text-emerald-600" />
@@ -754,9 +754,9 @@ onUnmounted(() => {
     <!-- ───────────────────────────────────────────────────────────── -->
     <div class="flex-1 flex overflow-hidden">
       <!-- ─── LEFT: SIDEBAR CONTROLS (CLEAN, WHITE, INTUITIVE) ─── -->
-      <aside class="w-[380px] sm:w-[420px] bg-white border-r border-slate-200/90 flex flex-col shrink-0 overflow-hidden select-text shadow-xs">
+      <aside class="w-[380px] sm:w-[420px] bg-white dark:bg-slate-900 border-r border-slate-200/90 dark:border-slate-800 flex flex-col shrink-0 overflow-hidden select-text shadow-xs">
         <!-- Sidebar Header: Template Kategori Selector -->
-        <div class="p-4 bg-slate-50/70 border-b border-slate-200/90 space-y-2 shrink-0">
+        <div class="p-4 bg-slate-50/70 dark:bg-slate-850 border-b border-slate-200/90 dark:border-slate-800 space-y-2 shrink-0">
           <div class="flex items-center justify-between">
             <span class="text-[11px] font-extrabold text-slate-500 uppercase tracking-wider">Template Halaman Produk</span>
             <span class="px-2 py-0.5 rounded-full bg-blue-50 text-[10px] text-blue-700 font-mono font-bold">{{ activeTemplate }}</span>
@@ -764,7 +764,7 @@ onUnmounted(() => {
           <select
             :value="activeTemplate"
             @change="onTemplateSelectChange(($event.target as HTMLSelectElement).value as TemplateType)"
-            class="w-full px-3 py-2 text-xs font-bold rounded-xl bg-white border border-slate-300 text-slate-900 focus:border-red-500 focus:ring-2 focus:ring-red-500/10 outline-hidden cursor-pointer shadow-2xs"
+            class="w-full px-3 py-2 text-xs font-bold rounded-xl bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100 focus:border-red-500 focus:ring-2 focus:ring-red-500/10 outline-hidden cursor-pointer shadow-2xs"
           >
             <option v-for="opt in TEMPLATE_OPTIONS" :key="opt.value" :value="opt.value">
               {{ opt.label }}
@@ -794,36 +794,36 @@ onUnmounted(() => {
           <!-- SECTION 1: Identitas & Status -->
           <div
             :id="'sidebar-section-basic'"
-            class="bg-white rounded-2xl border transition-all shadow-2xs overflow-hidden"
+            class="bg-white dark:bg-slate-900 rounded-2xl border dark:border-slate-800 transition-all shadow-2xs overflow-hidden"
             :class="recentlyFocusedSection === 'basic' ? 'border-blue-600 ring-4 ring-blue-500/30 shadow-md scale-[1.01]' : (activeEditingSection === 'basic' ? 'border-red-500 ring-2 ring-red-500/20 shadow-xs' : 'border-slate-200/90')"
           >
             <button
               type="button"
               @click="toggleSection('basic')"
-              class="w-full px-4 py-3 flex items-center justify-between text-left font-bold text-slate-800 hover:bg-slate-50 transition cursor-pointer"
+              class="w-full px-4 py-3 flex items-center justify-between text-left font-bold text-slate-800 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800/60 transition cursor-pointer"
             >
               <div class="flex items-center gap-2.5">
                 <span class="w-6 h-6 rounded-lg bg-red-50 text-red-600 flex items-center justify-center font-bold text-xs">1</span>
-                <span class="text-xs font-bold text-slate-900">Identitas &amp; Status Produk</span>
+                <span class="text-xs font-bold text-slate-900 dark:text-slate-100">Identitas &amp; Status Produk</span>
               </div>
               <ChevronDown class="w-4 h-4 text-slate-400 transition-transform" :class="{ 'rotate-180': openSections.basic }" />
             </button>
 
-            <div v-show="openSections.basic" class="p-4 border-t border-slate-100 space-y-3.5 bg-slate-50/40">
+            <div v-show="openSections.basic" class="p-4 border-t border-slate-100 dark:border-slate-800 space-y-3.5 bg-slate-50/40 dark:bg-slate-850/50">
               <div class="space-y-1">
-                <label class="block text-[11px] font-bold text-slate-700">Nama Produk *</label>
+                <label class="block text-[11px] font-bold text-slate-700 dark:text-slate-300">Nama Produk *</label>
                 <input
                   :value="form.name"
                   @input="updateField('name', ($event.target as HTMLInputElement).value)"
                   type="text"
                   placeholder="Contoh: Ecoclip (690 & 1000)"
-                  class="w-full px-3 py-2 rounded-xl bg-white border border-slate-300 text-slate-900 focus:border-red-500 focus:ring-2 focus:ring-red-500/10 outline-hidden font-semibold text-xs shadow-2xs"
+                  class="w-full px-3 py-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100 dark:placeholder-slate-500 focus:border-red-500 focus:ring-2 focus:ring-red-500/10 outline-hidden font-semibold text-xs shadow-2xs"
                 />
               </div>
 
               <div class="space-y-1">
                 <div class="flex items-center justify-between">
-                  <label class="block text-[11px] font-bold text-slate-700">Slug URL *</label>
+                  <label class="block text-[11px] font-bold text-slate-700 dark:text-slate-300">Slug URL *</label>
                   <button
                     type="button"
                     @click="isSlugLocked = !isSlugLocked"
@@ -839,17 +839,17 @@ onUnmounted(() => {
                   @input="updateField('slug', ($event.target as HTMLInputElement).value)"
                   type="text"
                   placeholder="ecoclip-690-1000"
-                  class="w-full px-3 py-2 rounded-xl bg-white border border-slate-300 text-slate-900 font-mono disabled:bg-slate-100 disabled:text-slate-500 outline-hidden text-xs shadow-2xs"
+                  class="w-full px-3 py-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100 dark:placeholder-slate-500 font-mono disabled:bg-slate-100 dark:disabled:bg-slate-800/50 disabled:text-slate-500 dark:disabled:text-slate-400 outline-hidden text-xs shadow-2xs"
                 />
               </div>
 
               <div class="grid grid-cols-2 gap-2.5">
                 <div class="space-y-1">
-                  <label class="block text-[11px] font-bold text-slate-700">Kategori</label>
+                  <label class="block text-[11px] font-bold text-slate-700 dark:text-slate-300">Kategori</label>
                   <select
                     :value="form.product_category_id"
                     @change="onCategoryChange(Number(($event.target as HTMLSelectElement).value) || null)"
-                    class="w-full px-2.5 py-2 rounded-xl bg-white border border-slate-300 text-slate-900 outline-hidden text-xs shadow-2xs font-semibold focus:border-red-500 focus:ring-2 focus:ring-red-500/10 cursor-pointer"
+                    class="w-full px-2.5 py-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100 dark:placeholder-slate-500 outline-hidden text-xs shadow-2xs font-semibold focus:border-red-500 focus:ring-2 focus:ring-red-500/10 cursor-pointer"
                   >
                     <option :value="null">Pilih Kategori...</option>
                     <option v-for="cat in categories" :key="cat.id" :value="cat.id">{{ cat.name }}</option>
@@ -857,11 +857,11 @@ onUnmounted(() => {
                 </div>
 
                 <div class="space-y-1">
-                  <label class="block text-[11px] font-bold text-slate-700">Status Tayang</label>
+                  <label class="block text-[11px] font-bold text-slate-700 dark:text-slate-300">Status Tayang</label>
                   <select
                     :value="form.status"
                     @change="updateField('status', ($event.target as HTMLSelectElement).value as any)"
-                    class="w-full px-2.5 py-2 rounded-xl bg-white border border-slate-300 text-slate-900 outline-hidden text-xs shadow-2xs"
+                    class="w-full px-2.5 py-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100 dark:placeholder-slate-500 outline-hidden text-xs shadow-2xs"
                   >
                     <option value="active">Aktif (Live)</option>
                     <option value="coming_soon">Coming Soon</option>
@@ -875,7 +875,7 @@ onUnmounted(() => {
           <!-- SECTION 2: Hero Banner -->
           <div
             :id="'sidebar-section-hero'"
-            class="bg-white rounded-2xl border transition-all shadow-2xs overflow-hidden"
+            class="bg-white dark:bg-slate-900 rounded-2xl border dark:border-slate-800 transition-all shadow-2xs overflow-hidden"
             :class="[
               recentlyFocusedSection === 'hero' ? 'border-blue-600 ring-4 ring-blue-500/30 shadow-md scale-[1.01]' : (activeEditingSection === 'hero' ? 'border-red-500 ring-2 ring-red-500/20 shadow-xs' : 'border-slate-200/90'),
               { 'opacity-70 bg-slate-50/60': isSectionHidden('hero') }
@@ -907,16 +907,16 @@ onUnmounted(() => {
               </div>
             </div>
 
-            <div v-show="openSections.hero" class="p-4 border-t border-slate-100 space-y-3.5 bg-slate-50/40">
+            <div v-show="openSections.hero" class="p-4 border-t border-slate-100 dark:border-slate-800 space-y-3.5 bg-slate-50/40 dark:bg-slate-850/50">
               <div class="space-y-1">
-                <label class="block text-[11px] font-bold text-slate-700">Gambar Latar Hero (Background Banner)</label>
+                <label class="block text-[11px] font-bold text-slate-700 dark:text-slate-300">Gambar Latar Hero (Background Banner)</label>
                 <div class="flex items-center gap-2">
                   <input
                     :value="form.hero_image || activePreset.hero_image"
                     @input="updateField('hero_image', ($event.target as HTMLInputElement).value)"
                     type="text"
                     placeholder="/assets/img/produk/hero-banner.webp"
-                    class="flex-1 px-3 py-2 rounded-xl bg-white border border-slate-300 text-slate-900 text-[11px] font-mono outline-hidden shadow-2xs"
+                    class="flex-1 px-3 py-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100 dark:placeholder-slate-500 text-[11px] font-mono outline-hidden shadow-2xs"
                   />
                   <button
                     type="button"
@@ -933,7 +933,7 @@ onUnmounted(() => {
           <!-- SECTION 3: Intro & Visual Produk -->
           <div
             :id="'sidebar-section-intro'"
-            class="bg-white rounded-2xl border transition-all shadow-2xs overflow-hidden"
+            class="bg-white dark:bg-slate-900 rounded-2xl border dark:border-slate-800 transition-all shadow-2xs overflow-hidden"
             :class="[
               recentlyFocusedSection === 'intro' ? 'border-blue-600 ring-4 ring-blue-500/30 shadow-md scale-[1.01]' : (activeEditingSection === 'intro' ? 'border-red-500 ring-2 ring-red-500/20 shadow-xs' : 'border-slate-200/90'),
               { 'opacity-70 bg-slate-50/60': isSectionHidden('intro') }
@@ -965,16 +965,16 @@ onUnmounted(() => {
               </div>
             </div>
 
-            <div v-show="openSections.intro" class="p-4 border-t border-slate-100 space-y-3.5 bg-slate-50/40">
+            <div v-show="openSections.intro" class="p-4 border-t border-slate-100 dark:border-slate-800 space-y-3.5 bg-slate-50/40 dark:bg-slate-850/50">
               <div class="space-y-1">
-                <label class="block text-[11px] font-bold text-slate-700">Gambar Visual Utama (Side / Horizontal Image)</label>
+                <label class="block text-[11px] font-bold text-slate-700 dark:text-slate-300">Gambar Visual Utama (Side / Horizontal Image)</label>
                 <div class="flex items-center gap-2">
                   <input
                     :value="getFields().side_image || form.thumbnail || activePreset.thumbnail"
                     @input="updateSubField('side_image', ($event.target as HTMLInputElement).value)"
                     type="text"
                     placeholder="/assets/roofing-walling/atap/ecoclip.png"
-                    class="flex-1 px-3 py-2 rounded-xl bg-white border border-slate-300 text-slate-900 text-[11px] font-mono outline-hidden shadow-2xs"
+                    class="flex-1 px-3 py-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100 dark:placeholder-slate-500 text-[11px] font-mono outline-hidden shadow-2xs"
                   />
                   <button
                     type="button"
@@ -987,35 +987,35 @@ onUnmounted(() => {
               </div>
 
               <div class="space-y-1">
-                <label class="block text-[11px] font-bold text-slate-700">Series Badge (Pita Merah)</label>
+                <label class="block text-[11px] font-bold text-slate-700 dark:text-slate-300">Series Badge (Pita Merah)</label>
                 <input
                   :value="getFields().intro_badge || activePreset.fields.intro_badge"
                   @input="updateSubField('intro_badge', ($event.target as HTMLInputElement).value)"
                   type="text"
                   placeholder="KENCANA Boltless Roofing Series"
-                  class="w-full px-3 py-2 rounded-xl bg-white border border-slate-300 text-slate-900 outline-hidden text-xs shadow-2xs font-semibold"
+                  class="w-full px-3 py-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100 dark:placeholder-slate-500 outline-hidden text-xs shadow-2xs font-semibold"
                 />
               </div>
 
               <div class="space-y-1">
-                <label class="block text-[11px] font-bold text-slate-700">Judul Heading Pengenalan</label>
+                <label class="block text-[11px] font-bold text-slate-700 dark:text-slate-300">Judul Heading Pengenalan</label>
                 <input
                   :value="getFields().intro_heading || activePreset.fields.intro_heading"
                   @input="updateSubField('intro_heading', ($event.target as HTMLInputElement).value)"
                   type="text"
                   placeholder="Solusi Atap & Cladding Boltless Modern Bebas Sekrup Luar"
-                  class="w-full px-3 py-2 rounded-xl bg-white border border-slate-300 text-slate-900 outline-hidden font-bold text-xs shadow-2xs"
+                  class="w-full px-3 py-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100 dark:placeholder-slate-500 outline-hidden font-bold text-xs shadow-2xs"
                 />
               </div>
 
               <div class="space-y-1">
-                <label class="block text-[11px] font-bold text-slate-700">Deskripsi Lengkap Produk</label>
+                <label class="block text-[11px] font-bold text-slate-700 dark:text-slate-300">Deskripsi Lengkap Produk</label>
                 <textarea
                   :value="form.description || activePreset.description"
                   @input="updateField('description', ($event.target as HTMLTextAreaElement).value)"
                   rows="4"
                   placeholder="Jelaskan profil produk..."
-                  class="w-full px-3 py-2 rounded-xl bg-white border border-slate-300 text-slate-900 outline-hidden leading-relaxed text-xs shadow-2xs"
+                  class="w-full px-3 py-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100 dark:placeholder-slate-500 outline-hidden leading-relaxed text-xs shadow-2xs"
                 ></textarea>
               </div>
             </div>
@@ -1025,7 +1025,7 @@ onUnmounted(() => {
           <div
             v-if="isSectionVisible('showcase')"
             :id="'sidebar-section-showcase'"
-            class="bg-white rounded-2xl border transition-all shadow-2xs overflow-hidden"
+            class="bg-white dark:bg-slate-900 rounded-2xl border dark:border-slate-800 transition-all shadow-2xs overflow-hidden"
             :class="[
               recentlyFocusedSection === 'showcase' ? 'border-blue-600 ring-4 ring-blue-500/30 shadow-md scale-[1.01]' : (activeEditingSection === 'showcase' ? 'border-red-500 ring-2 ring-red-500/20 shadow-xs' : 'border-slate-200/90'),
               { 'opacity-70 bg-slate-50/60': isSectionHidden('showcase') }
@@ -1060,13 +1060,13 @@ onUnmounted(() => {
             <div v-show="openSections.showcase" class="p-4 border-t border-slate-100 space-y-4 bg-slate-50/40">
               <!-- Section Heading Input -->
               <div class="space-y-1">
-                <label class="block text-[11px] font-bold text-slate-700">Judul Heading Section Anatomi / Showcase</label>
+                <label class="block text-[11px] font-bold text-slate-700 dark:text-slate-300">Judul Heading Section Anatomi / Showcase</label>
                 <input
                   :value="getFields().showcase_heading || activePreset.fields.showcase_heading"
                   @input="updateSubField('showcase_heading', ($event.target as HTMLInputElement).value)"
                   type="text"
                   placeholder="Keunggulan Struktur & Profil Kanal C KENCANA"
-                  class="w-full px-3 py-2 rounded-xl bg-white border border-slate-300 text-slate-900 outline-hidden font-bold text-xs shadow-2xs"
+                  class="w-full px-3 py-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100 dark:placeholder-slate-500 outline-hidden font-bold text-xs shadow-2xs"
                 />
               </div>
 
@@ -1074,7 +1074,7 @@ onUnmounted(() => {
               <div
                 v-for="(item, idx) in showcaseItems"
                 :key="item.id || idx"
-                class="p-3.5 bg-white rounded-xl border border-slate-200 shadow-2xs space-y-3"
+                class="p-3.5 bg-white dark:bg-slate-800/80 rounded-xl border border-slate-200 dark:border-slate-700 shadow-2xs space-y-3"
               >
                 <!-- Card Header with Badge -->
                 <div class="flex items-center justify-between">
@@ -1092,7 +1092,7 @@ onUnmounted(() => {
 
                 <!-- Card Image Upload & Thumbnail Preview -->
                 <div class="space-y-1.5">
-                  <label class="block text-[11px] font-bold text-slate-700">Gambar Kartu (Ilustrasi / Foto Proyek)</label>
+                  <label class="block text-[11px] font-bold text-slate-700 dark:text-slate-300">Gambar Kartu (Ilustrasi / Foto Proyek)</label>
                   <div class="flex items-center gap-2">
                     <div class="w-10 h-10 rounded-lg bg-slate-100 border border-slate-200 shrink-0 overflow-hidden flex items-center justify-center">
                       <img
@@ -1109,7 +1109,7 @@ onUnmounted(() => {
                       @input="updateShowcaseItem(idx, 'image', ($event.target as HTMLInputElement).value)"
                       type="text"
                       placeholder="/assets/struktural/prod-sub-kanal-c.webp"
-                      class="flex-1 px-3 py-1.5 rounded-xl bg-white border border-slate-300 text-slate-900 text-[11px] font-mono outline-hidden shadow-2xs"
+                      class="flex-1 px-3 py-1.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100 dark:placeholder-slate-500 text-[11px] font-mono outline-hidden shadow-2xs"
                     />
                     <button
                       type="button"
@@ -1123,19 +1123,19 @@ onUnmounted(() => {
 
                 <!-- Card Title -->
                 <div class="space-y-1">
-                  <label class="block text-[11px] font-bold text-slate-700">Judul Kartu</label>
+                  <label class="block text-[11px] font-bold text-slate-700 dark:text-slate-300">Judul Kartu</label>
                   <input
                     :value="item.title"
                     @input="updateShowcaseItem(idx, 'title', ($event.target as HTMLInputElement).value)"
                     type="text"
                     placeholder="Judul Kartu"
-                    class="w-full px-3 py-1.5 rounded-xl bg-white border border-slate-300 text-slate-900 text-xs font-bold outline-hidden shadow-2xs"
+                    class="w-full px-3 py-1.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100 dark:placeholder-slate-500 text-xs font-bold outline-hidden shadow-2xs"
                   />
                 </div>
 
                 <!-- Card Description -->
                 <div class="space-y-1">
-                  <label class="block text-[11px] font-bold text-slate-700">Deskripsi Penjelasan</label>
+                  <label class="block text-[11px] font-bold text-slate-700 dark:text-slate-300">Deskripsi Penjelasan</label>
                   <textarea
                     :value="item.description"
                     @input="updateShowcaseItem(idx, 'description', ($event.target as HTMLTextAreaElement).value)"
@@ -1152,7 +1152,7 @@ onUnmounted(() => {
           <div
             v-if="isSectionVisible('tech_banner')"
             :id="'sidebar-section-tech_banner'"
-            class="bg-white rounded-2xl border transition-all shadow-2xs overflow-hidden"
+            class="bg-white dark:bg-slate-900 rounded-2xl border dark:border-slate-800 transition-all shadow-2xs overflow-hidden"
             :class="[
               recentlyFocusedSection === 'tech_banner' ? 'border-blue-600 ring-4 ring-blue-500/30 shadow-md scale-[1.01]' : (activeEditingSection === 'tech_banner' ? 'border-red-500 ring-2 ring-red-500/20 shadow-xs' : 'border-slate-200/90'),
               { 'opacity-70 bg-slate-50/60': isSectionHidden('tech_banner') }
@@ -1184,26 +1184,26 @@ onUnmounted(() => {
               </div>
             </div>
 
-            <div v-show="openSections.tech_banner" class="p-4 border-t border-slate-100 space-y-3.5 bg-slate-50/40">
+            <div v-show="openSections.tech_banner" class="p-4 border-t border-slate-100 dark:border-slate-800 space-y-3.5 bg-slate-50/40 dark:bg-slate-850/50">
               <div class="space-y-1">
-                <label class="block text-[11px] font-bold text-slate-700">Teks Slogan / Quote Teknis</label>
+                <label class="block text-[11px] font-bold text-slate-700 dark:text-slate-300">Teks Slogan / Quote Teknis</label>
                 <textarea
                   :value="getFields().technical_banner_text || activePreset.fields.technical_banner_text"
                   @input="updateSubField('technical_banner_text', ($event.target as HTMLTextAreaElement).value)"
                   rows="2"
-                  class="w-full px-3 py-2 rounded-xl bg-white border border-slate-300 text-slate-900 outline-hidden leading-relaxed text-xs shadow-2xs"
+                  class="w-full px-3 py-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100 dark:placeholder-slate-500 outline-hidden leading-relaxed text-xs shadow-2xs"
                 ></textarea>
               </div>
 
               <div class="space-y-1">
-                <label class="block text-[11px] font-bold text-slate-700">Gambar Teknis Blueprint / Skematik</label>
+                <label class="block text-[11px] font-bold text-slate-700 dark:text-slate-300">Gambar Teknis Blueprint / Skematik</label>
                 <div class="flex items-center gap-2">
                   <input
                     :value="getFields().technical_image || activePreset.fields.technical_image"
                     @input="updateSubField('technical_image', ($event.target as HTMLInputElement).value)"
                     type="text"
                     placeholder="/assets/roofing-walling/atap/Detail-Produk-Ecoclip-1.png"
-                    class="flex-1 px-3 py-2 rounded-xl bg-white border border-slate-300 text-slate-900 text-[11px] font-mono outline-hidden shadow-2xs"
+                    class="flex-1 px-3 py-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100 dark:placeholder-slate-500 text-[11px] font-mono outline-hidden shadow-2xs"
                   />
                   <button
                     type="button"
@@ -1221,7 +1221,7 @@ onUnmounted(() => {
           <div
             v-if="isSectionVisible('specs')"
             :id="'sidebar-section-specs'"
-            class="bg-white rounded-2xl border transition-all shadow-2xs overflow-hidden"
+            class="bg-white dark:bg-slate-900 rounded-2xl border dark:border-slate-800 transition-all shadow-2xs overflow-hidden"
             :class="[
               recentlyFocusedSection === 'specs' ? 'border-blue-600 ring-4 ring-blue-500/30 shadow-md scale-[1.01]' : (activeEditingSection === 'specs' ? 'border-red-500 ring-2 ring-red-500/20 shadow-xs' : 'border-slate-200/90'),
               { 'opacity-70 bg-slate-50/60': isSectionHidden('specs') }
@@ -1270,7 +1270,7 @@ onUnmounted(() => {
                   <div
                     v-for="(m, mIdx) in metrics"
                     :key="mIdx"
-                    class="flex items-center gap-1.5 p-1.5 bg-white rounded-xl border border-slate-200 shadow-2xs"
+                    class="flex items-center gap-1.5 p-1.5 bg-white dark:bg-slate-800/80 rounded-xl border border-slate-200 dark:border-slate-700 shadow-2xs"
                   >
                     <input
                       :value="m.label"
@@ -1313,7 +1313,7 @@ onUnmounted(() => {
                   <div
                     v-for="(s, sIdx) in specs"
                     :key="sIdx"
-                    class="flex items-center gap-1.5 p-1.5 bg-white rounded-xl border border-slate-200 shadow-2xs"
+                    class="flex items-center gap-1.5 p-1.5 bg-white dark:bg-slate-800/80 rounded-xl border border-slate-200 dark:border-slate-700 shadow-2xs"
                   >
                     <input
                       :value="s.label"
@@ -1327,7 +1327,7 @@ onUnmounted(() => {
                       @input="updateSpec(sIdx, 'value', ($event.target as HTMLInputElement).value)"
                       type="text"
                       placeholder="Nilai Spek"
-                      class="w-1/2 px-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-slate-900 text-[11px] outline-hidden font-bold"
+                      class="w-1/2 px-2.5 py-1.5 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-slate-100 dark:placeholder-slate-500 text-[11px] outline-hidden font-bold"
                     />
                     <button
                       type="button"
@@ -1356,7 +1356,7 @@ onUnmounted(() => {
                   <div
                     v-for="(c, cIdx) in colors"
                     :key="cIdx"
-                    class="flex items-center gap-1.5 p-1.5 bg-white rounded-xl border border-slate-200 shadow-2xs"
+                    class="flex items-center gap-1.5 p-1.5 bg-white dark:bg-slate-800/80 rounded-xl border border-slate-200 dark:border-slate-700 shadow-2xs"
                   >
                     <input
                       :value="c.hex"
@@ -1485,7 +1485,7 @@ onUnmounted(() => {
                 <div
                   v-for="(f, fIdx) in features"
                   :key="fIdx"
-                  class="p-3 bg-white rounded-xl border border-slate-200 shadow-2xs space-y-2"
+                  class="p-3 bg-white dark:bg-slate-800/80 rounded-xl border border-slate-200 dark:border-slate-700 shadow-2xs space-y-2"
                 >
                   <div class="flex items-center justify-between gap-2">
                     <select
@@ -1508,7 +1508,7 @@ onUnmounted(() => {
                     @input="updateFeature(fIdx, 'title', ($event.target as HTMLInputElement).value)"
                     type="text"
                     placeholder="Judul Keunggulan"
-                    class="w-full px-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-slate-900 text-[11px] font-bold outline-hidden"
+                    class="w-full px-2.5 py-1.5 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-slate-100 dark:placeholder-slate-500 text-[11px] font-bold outline-hidden"
                   />
                   <textarea
                     :value="f.description"
@@ -1573,7 +1573,7 @@ onUnmounted(() => {
                 <div
                   v-for="(v, vIdx) in variants"
                   :key="vIdx"
-                  class="p-3 bg-white rounded-xl border border-slate-200 shadow-2xs space-y-2 relative group"
+                  class="p-3 bg-white dark:bg-slate-800/80 rounded-xl border border-slate-200 dark:border-slate-700 shadow-2xs space-y-2 relative group"
                 >
                   <div class="flex items-center justify-between gap-1.5">
                     <input
@@ -1581,7 +1581,7 @@ onUnmounted(() => {
                       @input="updateVariant(vIdx, 'name', ($event.target as HTMLInputElement).value)"
                       type="text"
                       placeholder="Nama Varian (cth: Ecoclip 690)"
-                      class="flex-1 px-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-slate-900 text-[11px] font-bold outline-hidden"
+                      class="flex-1 px-2.5 py-1.5 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-slate-100 dark:placeholder-slate-500 text-[11px] font-bold outline-hidden"
                     />
                     <input
                       :value="v.code"
@@ -1678,7 +1678,7 @@ onUnmounted(() => {
                 <div
                   v-for="(a, aIdx) in accessories"
                   :key="aIdx"
-                  class="p-3 bg-white rounded-xl border border-slate-200 shadow-2xs space-y-2 relative"
+                  class="p-3 bg-white dark:bg-slate-800/80 rounded-xl border border-slate-200 dark:border-slate-700 shadow-2xs space-y-2 relative"
                 >
                   <div class="flex items-center justify-between gap-1.5">
                     <input
@@ -1686,7 +1686,7 @@ onUnmounted(() => {
                       @input="updateAccessory(aIdx, 'name', ($event.target as HTMLInputElement).value)"
                       type="text"
                       placeholder="Nama Aksesoris"
-                      class="flex-1 px-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-slate-900 text-[11px] font-bold outline-hidden"
+                      class="flex-1 px-2.5 py-1.5 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-slate-100 dark:placeholder-slate-500 text-[11px] font-bold outline-hidden"
                     />
                     <input
                       :value="a.badge || ''"
@@ -1819,15 +1819,15 @@ onUnmounted(() => {
               </div>
             </div>
 
-            <div v-show="openSections.video" class="p-4 border-t border-slate-100 space-y-3.5 bg-slate-50/40">
+            <div v-show="openSections.video" class="p-4 border-t border-slate-100 dark:border-slate-800 space-y-3.5 bg-slate-50/40 dark:bg-slate-850/50">
               <div class="space-y-1">
-                <label class="block text-[11px] font-bold text-slate-700">URL YouTube Video Tutorial</label>
+                <label class="block text-[11px] font-bold text-slate-700 dark:text-slate-300">URL YouTube Video Tutorial</label>
                 <input
                   :value="getFields().video_url || activePreset.fields.video_url"
                   @input="updateSubField('video_url', ($event.target as HTMLInputElement).value)"
                   type="text"
                   placeholder="https://www.youtube.com/watch?v=..."
-                  class="w-full px-3 py-2 rounded-xl bg-white border border-slate-300 text-slate-900 text-[11px] font-mono outline-hidden shadow-2xs"
+                  class="w-full px-3 py-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100 dark:placeholder-slate-500 text-[11px] font-mono outline-hidden shadow-2xs"
                 />
               </div>
 
@@ -1847,7 +1847,7 @@ onUnmounted(() => {
                   <div
                     v-for="(st, stIdx) in steps"
                     :key="stIdx"
-                    class="flex items-start gap-2 p-2 bg-white rounded-xl border border-slate-200 shadow-2xs"
+                    class="flex items-start gap-2 p-2 bg-white dark:bg-slate-800/80 rounded-xl border border-slate-200 dark:border-slate-700 shadow-2xs"
                   >
                     <span class="w-5 h-5 rounded-full bg-red-600 text-white font-bold text-[10px] flex items-center justify-center shrink-0 mt-0.5">
                       {{ stIdx + 1 }}
@@ -1871,13 +1871,13 @@ onUnmounted(() => {
               </div>
 
               <div class="space-y-1 pt-2 border-t border-slate-200/80">
-                <label class="block text-[11px] font-bold text-slate-700">Catatan Peringatan Instalasi</label>
+                <label class="block text-[11px] font-bold text-slate-700 dark:text-slate-300">Catatan Peringatan Instalasi</label>
                 <textarea
                   :value="getFields().installation_warning || activePreset.fields.installation_warning"
                   @input="updateSubField('installation_warning', ($event.target as HTMLTextAreaElement).value)"
                   rows="2"
                   placeholder="Peringatan penting..."
-                  class="w-full px-3 py-2 rounded-xl bg-white border border-slate-300 text-slate-900 outline-hidden leading-relaxed text-xs shadow-2xs"
+                  class="w-full px-3 py-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100 dark:placeholder-slate-500 outline-hidden leading-relaxed text-xs shadow-2xs"
                 ></textarea>
               </div>
             </div>
@@ -1892,18 +1892,18 @@ onUnmounted(() => {
             <button
               type="button"
               @click="toggleSection('cta_seo')"
-              class="w-full px-4 py-3 flex items-center justify-between text-left font-bold text-slate-800 hover:bg-slate-50 transition cursor-pointer"
+              class="w-full px-4 py-3 flex items-center justify-between text-left font-bold text-slate-800 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800/60 transition cursor-pointer"
             >
               <div class="flex items-center gap-2.5">
                 <span class="w-6 h-6 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center font-bold text-xs">11</span>
-                <span class="text-xs font-bold text-slate-900">Pengaturan SEO, Brosur &amp; WhatsApp</span>
+                <span class="text-xs font-bold text-slate-900 dark:text-slate-100">Pengaturan SEO, Brosur &amp; WhatsApp</span>
               </div>
               <ChevronDown class="w-4 h-4 text-slate-400 transition-transform" :class="{ 'rotate-180': openSections.cta_seo }" />
             </button>
 
             <div v-show="openSections.cta_seo" class="p-4 border-t border-slate-100 space-y-4 bg-slate-50/40">
               <!-- SEO Settings -->
-              <div class="space-y-3 p-3 bg-white rounded-xl border border-slate-200 shadow-2xs">
+              <div class="space-y-3 p-3 bg-white dark:bg-slate-800/80 rounded-xl border border-slate-200 dark:border-slate-700 shadow-2xs">
                 <div class="flex items-center justify-between">
                   <span class="text-[11px] font-bold text-blue-700 flex items-center gap-1.5">
                     <Sparkles class="w-3.5 h-3.5" />
@@ -1913,36 +1913,36 @@ onUnmounted(() => {
                 </div>
 
                 <div class="space-y-1">
-                  <label class="block text-[11px] font-bold text-slate-700">SEO Meta Title</label>
+                  <label class="block text-[11px] font-bold text-slate-700 dark:text-slate-300">SEO Meta Title</label>
                   <input
                     :value="form.seo_title"
                     @input="updateField('seo_title', ($event.target as HTMLInputElement).value)"
                     type="text"
                     placeholder="Ecoclip (690 & 1000) - Kencana Ahlinya Baja Ringan"
-                    class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 outline-hidden text-xs shadow-2xs focus:bg-white"
+                    class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-slate-100 dark:placeholder-slate-500 outline-hidden text-xs shadow-2xs focus:bg-white"
                   />
                 </div>
 
                 <div class="space-y-1">
-                  <label class="block text-[11px] font-bold text-slate-700">SEO Meta Description</label>
+                  <label class="block text-[11px] font-bold text-slate-700 dark:text-slate-300">SEO Meta Description</label>
                   <textarea
                     :value="form.meta_description"
                     @input="updateField('meta_description', ($event.target as HTMLTextAreaElement).value)"
                     rows="3"
                     placeholder="Deskripsi produk untuk hasil pencarian Google..."
-                    class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 outline-hidden leading-relaxed text-xs shadow-2xs focus:bg-white"
+                    class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-slate-100 dark:placeholder-slate-500 outline-hidden leading-relaxed text-xs shadow-2xs focus:bg-white"
                   ></textarea>
                 </div>
 
                 <div class="space-y-1">
-                  <label class="block text-[11px] font-bold text-slate-700">OG / Social Share Image</label>
+                  <label class="block text-[11px] font-bold text-slate-700 dark:text-slate-300">OG / Social Share Image</label>
                   <div class="flex items-center gap-2">
                     <input
                       :value="form.og_image || form.hero_image || activePreset.hero_image"
                       @input="updateField('og_image', ($event.target as HTMLInputElement).value)"
                       type="text"
                       placeholder="/assets/img/produk/share-image.webp"
-                      class="flex-1 px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 text-[11px] font-mono outline-hidden shadow-2xs focus:bg-white"
+                      class="flex-1 px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-slate-100 dark:placeholder-slate-500 text-[11px] font-mono outline-hidden shadow-2xs focus:bg-white"
                     />
                     <button
                       type="button"
@@ -1956,43 +1956,43 @@ onUnmounted(() => {
               </div>
 
               <!-- WhatsApp & CTA -->
-              <div class="space-y-3 p-3 bg-white rounded-xl border border-slate-200 shadow-2xs">
+              <div class="space-y-3 p-3 bg-white dark:bg-slate-800/80 rounded-xl border border-slate-200 dark:border-slate-700 shadow-2xs">
                 <span class="text-[11px] font-bold text-emerald-700 flex items-center gap-1.5">
                   <MessageCircle class="w-3.5 h-3.5" />
                   <span>Kontak WhatsApp &amp; Brosur</span>
                 </span>
 
                 <div class="space-y-1">
-                  <label class="block text-[11px] font-bold text-slate-700">Nomor WhatsApp Konsultasi</label>
+                  <label class="block text-[11px] font-bold text-slate-700 dark:text-slate-300">Nomor WhatsApp Konsultasi</label>
                   <input
                     :value="form.whatsapp_number || activePreset.whatsapp_number"
                     @input="updateField('whatsapp_number', ($event.target as HTMLInputElement).value)"
                     type="text"
                     placeholder="6281131158222"
-                    class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 font-mono outline-hidden text-xs shadow-2xs focus:bg-white"
+                    class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-slate-100 dark:placeholder-slate-500 font-mono outline-hidden text-xs shadow-2xs focus:bg-white"
                   />
                 </div>
 
                 <div class="space-y-1">
-                  <label class="block text-[11px] font-bold text-slate-700">Pesan Default WhatsApp</label>
+                  <label class="block text-[11px] font-bold text-slate-700 dark:text-slate-300">Pesan Default WhatsApp</label>
                   <input
                     :value="form.whatsapp_message || activePreset.whatsapp_message"
                     @input="updateField('whatsapp_message', ($event.target as HTMLInputElement).value)"
                     type="text"
                     placeholder="Halo Kencana, saya ingin konsultasi mengenai produk ini"
-                    class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 outline-hidden text-xs shadow-2xs focus:bg-white"
+                    class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-slate-100 dark:placeholder-slate-500 outline-hidden text-xs shadow-2xs focus:bg-white"
                   />
                 </div>
 
                 <div class="space-y-1">
-                  <label class="block text-[11px] font-bold text-slate-700">Tautan Brosur PDF</label>
+                  <label class="block text-[11px] font-bold text-slate-700 dark:text-slate-300">Tautan Brosur PDF</label>
                   <div class="flex items-center gap-2">
                     <input
                       :value="form.brochure_pdf || activePreset.brochure_pdf"
                       @input="updateField('brochure_pdf', ($event.target as HTMLInputElement).value)"
                       type="text"
                       placeholder="/assets/pdf/katalog-ecoclip.pdf"
-                      class="flex-1 px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 text-[11px] font-mono outline-hidden shadow-2xs focus:bg-white"
+                      class="flex-1 px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-slate-100 dark:placeholder-slate-500 text-[11px] font-mono outline-hidden shadow-2xs focus:bg-white"
                     />
                     <button
                       type="button"
@@ -2006,31 +2006,31 @@ onUnmounted(() => {
               </div>
 
               <!-- Pre-Footer Banner Settings -->
-              <div class="space-y-3 p-3 bg-white rounded-xl border border-slate-200 shadow-2xs">
+              <div class="space-y-3 p-3 bg-white dark:bg-slate-800/80 rounded-xl border border-slate-200 dark:border-slate-700 shadow-2xs">
                 <span class="text-[11px] font-bold text-slate-700 flex items-center gap-1.5">
                   <Layers class="w-3.5 h-3.5 text-red-600" />
                   <span>Banner Pre-Footer</span>
                 </span>
 
                 <div class="space-y-1">
-                  <label class="block text-[11px] font-bold text-slate-700">Tagline Pre-Footer</label>
+                  <label class="block text-[11px] font-bold text-slate-700 dark:text-slate-300">Tagline Pre-Footer</label>
                   <input
                     :value="getFields().prefooter_tagline || activePreset.fields.prefooter_tagline"
                     @input="updateSubField('prefooter_tagline', ($event.target as HTMLInputElement).value)"
                     type="text"
                     placeholder="Membangun Negeri"
-                    class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 outline-hidden text-xs shadow-2xs focus:bg-white"
+                    class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-slate-100 dark:placeholder-slate-500 outline-hidden text-xs shadow-2xs focus:bg-white"
                   />
                 </div>
 
                 <div class="space-y-1">
-                  <label class="block text-[11px] font-bold text-slate-700">Heading Pre-Footer</label>
+                  <label class="block text-[11px] font-bold text-slate-700 dark:text-slate-300">Heading Pre-Footer</label>
                   <input
                     :value="getFields().prefooter_heading || activePreset.fields.prefooter_heading"
                     @input="updateSubField('prefooter_heading', ($event.target as HTMLInputElement).value)"
                     type="text"
                     placeholder="Bersama KENCANA"
-                    class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 outline-hidden text-xs shadow-2xs focus:bg-white"
+                    class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-slate-100 dark:placeholder-slate-500 outline-hidden text-xs shadow-2xs focus:bg-white"
                   />
                 </div>
               </div>

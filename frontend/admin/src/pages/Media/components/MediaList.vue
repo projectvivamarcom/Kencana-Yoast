@@ -55,7 +55,7 @@ const handleImgError = (e: Event) => {
 </script>
 
 <template>
-  <div class="bg-white border border-wp-border rounded shadow-xs overflow-hidden">
+  <div class="bg-white dark:bg-slate-900 border border-wp-border dark:border-slate-800 rounded shadow-xs overflow-hidden">
     <!-- Empty state -->
     <div
       v-if="mediaItems.length === 0"
@@ -70,7 +70,7 @@ const handleImgError = (e: Event) => {
     <div v-else class="overflow-x-auto">
       <table class="w-full text-left text-xs border-collapse">
         <thead>
-          <tr class="bg-gray-50 border-b border-wp-border text-gray-700 font-semibold select-none">
+          <tr class="bg-gray-50 dark:bg-slate-850 border-b border-wp-border dark:border-slate-800 text-gray-700 dark:text-slate-300 font-semibold select-none">
             <th v-if="isBulkMode" class="w-10 py-2.5 px-3 text-center">
               <span class="sr-only">Select</span>
             </th>
@@ -82,12 +82,12 @@ const handleImgError = (e: Event) => {
             <th class="py-2.5 px-3 text-right">Aksi</th>
           </tr>
         </thead>
-        <tbody class="divide-y divide-gray-100">
+        <tbody class="divide-y divide-gray-100 dark:divide-slate-800/60">
           <tr
             v-for="item in mediaItems"
             :key="item.id"
             @click="emit('inspect', item)"
-            class="hover:bg-blue-50/30 transition-colors cursor-pointer group"
+            class="hover:bg-blue-50/30 dark:hover:bg-slate-800/50 transition-colors cursor-pointer group"
             :class="{ 'bg-blue-50/50': selectedIds?.includes(item.id) }"
           >
             <!-- Checkbox Column -->

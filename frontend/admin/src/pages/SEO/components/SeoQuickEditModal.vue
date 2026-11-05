@@ -58,33 +58,33 @@ function scoreBadge(score: number | null) {
   <Transition name="slide">
     <div
       v-if="open && article"
-      class="fixed right-0 top-0 h-full w-full max-w-xl z-50 bg-white shadow-2xl flex flex-col overflow-hidden"
+      class="fixed right-0 top-0 h-full w-full max-w-xl z-50 bg-white dark:bg-slate-900 shadow-2xl flex flex-col overflow-hidden border-l border-transparent dark:border-slate-800"
     >
       <!-- Header -->
-      <div class="flex items-center justify-between px-5 py-4 border-b border-[#e2e8f0] bg-[#f8fafc]">
+      <div class="flex items-center justify-between px-5 py-4 border-b border-[#e2e8f0] dark:border-slate-800 bg-[#f8fafc] dark:bg-slate-800/60">
         <div>
-          <h2 class="text-sm font-bold text-[#1e293b]">Edit SEO — Quick Edit</h2>
-          <p class="text-[11px] text-[#64748b] mt-0.5 truncate max-w-80">{{ article.title }}</p>
+          <h2 class="text-sm font-bold text-[#1e293b] dark:text-slate-100">Edit SEO — Quick Edit</h2>
+          <p class="text-[11px] text-[#64748b] dark:text-slate-400 mt-0.5 truncate max-w-80">{{ article.title }}</p>
         </div>
-        <button type="button" @click="emit('close')" class="p-2 rounded-lg hover:bg-gray-200 text-gray-500 cursor-pointer transition-colors">
+        <button type="button" @click="emit('close')" class="p-2 rounded-lg hover:bg-gray-200 dark:hover:bg-slate-700 text-gray-500 dark:text-slate-400 cursor-pointer transition-colors">
           <X class="w-4 h-4" />
         </button>
       </div>
 
       <!-- Score Summary -->
-      <div class="flex items-center gap-3 px-5 py-3 border-b border-gray-100 bg-white">
+      <div class="flex items-center gap-3 px-5 py-3 border-b border-gray-100 dark:border-slate-800 bg-white dark:bg-slate-900">
         <div class="flex items-center gap-2 text-xs">
-          <span class="text-[#64748b]">SEO Score:</span>
+          <span class="text-[#64748b] dark:text-slate-400">SEO Score:</span>
           <ScoreBadge :score="article.seo_score" type="seo" size="sm" />
         </div>
         <div class="flex items-center gap-2 text-xs">
-          <span class="text-[#64748b]">Readability:</span>
+          <span class="text-[#64748b] dark:text-slate-400">Readability:</span>
           <ScoreBadge :score="article.readability_score" type="readability" size="sm" />
         </div>
         <div class="ml-auto">
           <router-link
             :to="`/posts/edit/${article.id}`"
-            class="text-[11px] text-[#2271b1] hover:underline flex items-center gap-1 cursor-pointer font-medium"
+            class="text-[11px] text-[#2271b1] dark:text-blue-400 hover:underline flex items-center gap-1 cursor-pointer font-medium"
             title="Buka artikel ini di editor lengkap"
           >
             <ExternalLink class="w-3 h-3" />
@@ -99,7 +99,7 @@ function scoreBadge(score: number | null) {
         <!-- ====== SECTION: SEO Title ====== -->
         <div class="space-y-2">
           <div class="flex items-center justify-between">
-            <label class="font-bold text-[#1e293b] flex items-center gap-1.5">
+            <label class="font-bold text-[#1e293b] dark:text-slate-200 flex items-center gap-1.5">
               <span class="w-1.5 h-4 bg-[#2271b1] rounded inline-block"></span>
               SEO Title
             </label>
@@ -110,7 +110,7 @@ function scoreBadge(score: number | null) {
             </span>
           </div>
           <!-- Progress bar -->
-          <div class="h-1 bg-gray-100 rounded-full overflow-hidden">
+          <div class="h-1 bg-gray-100 dark:bg-slate-800 rounded-full overflow-hidden">
             <div
               class="h-full rounded-full transition-all"
               :class="seoTitleLen >= 40 && seoTitleLen <= 65 ? 'bg-emerald-500' : seoTitleLen > 65 ? 'bg-rose-400' : 'bg-amber-400'"
@@ -122,15 +122,15 @@ function scoreBadge(score: number | null) {
             :value="article.seo_title || ''"
             @input="update('seo_title', ($event.target as HTMLInputElement).value)"
             placeholder="Judul halaman untuk Google (40–65 karakter optimal)"
-            class="w-full px-3 py-2.5 border border-[#cbd5e1] rounded-lg bg-white outline-none focus:border-[#2271b1] focus:ring-1 focus:ring-[#2271b1]/20"
+            class="w-full px-3 py-2.5 border border-[#cbd5e1] dark:border-slate-700 rounded-lg bg-white dark:bg-slate-800 text-[#1e293b] dark:text-slate-100 outline-none focus:border-[#2271b1] dark:focus:border-blue-500 focus:ring-1 focus:ring-[#2271b1]/20"
           />
-          <p class="text-[11px] text-[#64748b]">Optimal: 40–65 karakter. Muncul di tab browser & hasil pencarian Google.</p>
+          <p class="text-[11px] text-[#64748b] dark:text-slate-400">Optimal: 40–65 karakter. Muncul di tab browser & hasil pencarian Google.</p>
         </div>
 
         <!-- ====== SECTION: Meta Description ====== -->
         <div class="space-y-2">
           <div class="flex items-center justify-between">
-            <label class="font-bold text-[#1e293b] flex items-center gap-1.5">
+            <label class="font-bold text-[#1e293b] dark:text-slate-200 flex items-center gap-1.5">
               <span class="w-1.5 h-4 bg-violet-500 rounded inline-block"></span>
               Meta Description
             </label>
@@ -140,7 +140,7 @@ function scoreBadge(score: number | null) {
               <AlertTriangle v-else-if="metaLen > 0" class="inline w-3 h-3 ml-0.5 text-amber-500" />
             </span>
           </div>
-          <div class="h-1 bg-gray-100 rounded-full overflow-hidden">
+          <div class="h-1 bg-gray-100 dark:bg-slate-800 rounded-full overflow-hidden">
             <div
               class="h-full rounded-full transition-all"
               :class="metaLen >= 110 && metaLen <= 160 ? 'bg-emerald-500' : metaLen > 160 ? 'bg-rose-400' : 'bg-amber-400'"
@@ -152,14 +152,14 @@ function scoreBadge(score: number | null) {
             @input="update('meta_description', ($event.target as HTMLTextAreaElement).value)"
             rows="3"
             placeholder="Deskripsi yang muncul di hasil pencarian Google (110–160 karakter optimal)"
-            class="w-full px-3 py-2.5 border border-[#cbd5e1] rounded-lg bg-white outline-none focus:border-[#2271b1] focus:ring-1 focus:ring-[#2271b1]/20 resize-none"
+            class="w-full px-3 py-2.5 border border-[#cbd5e1] dark:border-slate-700 rounded-lg bg-white dark:bg-slate-800 text-[#1e293b] dark:text-slate-100 outline-none focus:border-[#2271b1] dark:focus:border-blue-500 focus:ring-1 focus:ring-[#2271b1]/20 resize-none"
           />
-          <p class="text-[11px] text-[#64748b]">Optimal: 110–160 karakter. Tulis dengan jelas dan mengandung kata kunci.</p>
+          <p class="text-[11px] text-[#64748b] dark:text-slate-400">Optimal: 110–160 karakter. Tulis dengan jelas dan mengandung kata kunci.</p>
         </div>
 
         <!-- ====== SECTION: Focus Keyword ====== -->
         <div class="space-y-2">
-          <label class="font-bold text-[#1e293b] flex items-center gap-1.5">
+          <label class="font-bold text-[#1e293b] dark:text-slate-200 flex items-center gap-1.5">
             <span class="w-1.5 h-4 bg-amber-500 rounded inline-block"></span>
             Focus Keyphrase
           </label>
@@ -168,14 +168,14 @@ function scoreBadge(score: number | null) {
             :value="article.focus_keyword || ''"
             @input="update('focus_keyword', ($event.target as HTMLInputElement).value)"
             placeholder="Kata kunci utama artikel (2–4 kata)"
-            class="w-full px-3 py-2.5 border border-[#cbd5e1] rounded-lg bg-white outline-none focus:border-[#2271b1] focus:ring-1 focus:ring-[#2271b1]/20"
+            class="w-full px-3 py-2.5 border border-[#cbd5e1] dark:border-slate-700 rounded-lg bg-white dark:bg-slate-800 text-[#1e293b] dark:text-slate-100 outline-none focus:border-[#2271b1] dark:focus:border-blue-500 focus:ring-1 focus:ring-[#2271b1]/20"
           />
-          <p class="text-[11px] text-[#64748b]">Kata kunci yang ingin Anda ranking di Google. Gunakan 2–4 kata.</p>
+          <p class="text-[11px] text-[#64748b] dark:text-slate-400">Kata kunci yang ingin Anda ranking di Google. Gunakan 2–4 kata.</p>
         </div>
 
         <!-- ====== SECTION: Robots ====== -->
         <div class="space-y-2">
-          <label class="font-bold text-[#1e293b] flex items-center gap-1.5">
+          <label class="font-bold text-[#1e293b] dark:text-slate-200 flex items-center gap-1.5">
             <span class="w-1.5 h-4 bg-slate-500 rounded inline-block"></span>
             Robots Index
           </label>
@@ -185,8 +185,8 @@ function scoreBadge(score: number | null) {
               @click="update('robots_index', 'index')"
               class="flex items-center gap-2.5 px-3 py-2.5 rounded-lg border text-xs font-medium cursor-pointer transition-all"
               :class="article.robots_index === 'index'
-                ? 'bg-emerald-50 border-emerald-400 text-emerald-700 ring-1 ring-emerald-300'
-                : 'bg-white border-gray-200 text-gray-600 hover:bg-gray-50'"
+                ? 'bg-emerald-50 border-emerald-400 text-emerald-700 ring-1 ring-emerald-300 dark:bg-emerald-950/40 dark:border-emerald-600 dark:text-emerald-300 dark:ring-emerald-800'
+                : 'bg-white border-gray-200 text-gray-600 hover:bg-gray-50 dark:bg-slate-800 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-750'"
             >
               <CheckCircle2 class="w-4 h-4" :class="article.robots_index === 'index' ? 'text-emerald-600' : 'text-gray-300'" />
               <div class="text-left">
@@ -199,8 +199,8 @@ function scoreBadge(score: number | null) {
               @click="update('robots_index', 'noindex')"
               class="flex items-center gap-2.5 px-3 py-2.5 rounded-lg border text-xs font-medium cursor-pointer transition-all"
               :class="article.robots_index === 'noindex'
-                ? 'bg-rose-50 border-rose-400 text-rose-700 ring-1 ring-rose-300'
-                : 'bg-white border-gray-200 text-gray-600 hover:bg-gray-50'"
+                ? 'bg-rose-50 border-rose-400 text-rose-700 ring-1 ring-rose-300 dark:bg-rose-950/40 dark:border-rose-600 dark:text-rose-300 dark:ring-rose-800'
+                : 'bg-white border-gray-200 text-gray-600 hover:bg-gray-50 dark:bg-slate-800 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-750'"
             >
               <AlertTriangle class="w-4 h-4" :class="article.robots_index === 'noindex' ? 'text-rose-500' : 'text-gray-300'" />
               <div class="text-left">
@@ -213,7 +213,7 @@ function scoreBadge(score: number | null) {
 
         <!-- ====== SECTION: Canonical URL ====== -->
         <div class="space-y-2">
-          <label class="font-bold text-[#1e293b] flex items-center gap-1.5">
+          <label class="font-bold text-[#1e293b] dark:text-slate-200 flex items-center gap-1.5">
             <span class="w-1.5 h-4 bg-teal-500 rounded inline-block"></span>
             Canonical URL
           </label>
@@ -222,14 +222,14 @@ function scoreBadge(score: number | null) {
             :value="article.canonical_url || ''"
             @input="update('canonical_url', ($event.target as HTMLInputElement).value)"
             :placeholder="`/articles/${article.slug}`"
-            class="w-full px-3 py-2.5 border border-[#cbd5e1] rounded-lg bg-white font-mono outline-none focus:border-[#2271b1] focus:ring-1 focus:ring-[#2271b1]/20"
+            class="w-full px-3 py-2.5 border border-[#cbd5e1] dark:border-slate-700 rounded-lg bg-white dark:bg-slate-800 text-[#1e293b] dark:text-slate-100 font-mono outline-none focus:border-[#2271b1] dark:focus:border-blue-500 focus:ring-1 focus:ring-[#2271b1]/20"
           />
-          <p class="text-[11px] text-[#64748b]">Kosongkan untuk menggunakan URL default artikel.</p>
+          <p class="text-[11px] text-[#64748b] dark:text-slate-400">Kosongkan untuk menggunakan URL default artikel.</p>
         </div>
 
         <!-- ====== SECTION: OG Image ====== -->
         <div class="space-y-2">
-          <label class="font-bold text-[#1e293b] flex items-center gap-1.5">
+          <label class="font-bold text-[#1e293b] dark:text-slate-200 flex items-center gap-1.5">
             <span class="w-1.5 h-4 bg-orange-500 rounded inline-block"></span>
             OG Image URL
           </label>
@@ -238,38 +238,38 @@ function scoreBadge(score: number | null) {
             :value="article.og_image || ''"
             @input="update('og_image', ($event.target as HTMLInputElement).value)"
             placeholder="/assets/img/... atau URL gambar"
-            class="w-full px-3 py-2.5 border border-[#cbd5e1] rounded-lg bg-white outline-none focus:border-[#2271b1] focus:ring-1 focus:ring-[#2271b1]/20"
+            class="w-full px-3 py-2.5 border border-[#cbd5e1] dark:border-slate-700 rounded-lg bg-white dark:bg-slate-800 text-[#1e293b] dark:text-slate-100 outline-none focus:border-[#2271b1] dark:focus:border-blue-500 focus:ring-1 focus:ring-[#2271b1]/20"
           />
-          <div v-if="article.og_image" class="rounded-lg overflow-hidden border border-gray-200">
+          <div v-if="article.og_image" class="rounded-lg overflow-hidden border border-gray-200 dark:border-slate-700">
             <img :src="article.og_image" alt="OG Image Preview" class="w-full h-28 object-cover" @error="($event.target as HTMLImageElement).style.display='none'" />
           </div>
-          <p class="text-[11px] text-[#64748b]">Gambar yang muncul saat artikel dibagikan di Facebook, WhatsApp, Google.</p>
+          <p class="text-[11px] text-[#64748b] dark:text-slate-400">Gambar yang muncul saat artikel dibagikan di Facebook, WhatsApp, Google.</p>
         </div>
 
         <!-- ====== SECTION: Open Graph ====== -->
-        <div class="space-y-3 p-4 bg-[#f8fafc] rounded-xl border border-[#e2e8f0]">
-          <h4 class="font-bold text-[#1e293b] text-xs flex items-center gap-1.5">
+        <div class="space-y-3 p-4 bg-[#f8fafc] dark:bg-slate-800/40 rounded-xl border border-[#e2e8f0] dark:border-slate-800">
+          <h4 class="font-bold text-[#1e293b] dark:text-slate-100 text-xs flex items-center gap-1.5">
             <span class="w-1.5 h-4 bg-blue-500 rounded inline-block"></span>
             Open Graph (Facebook / WhatsApp)
           </h4>
           <div class="space-y-2">
-            <label class="text-[11px] font-semibold text-[#475569]">OG Title</label>
+            <label class="text-[11px] font-semibold text-[#475569] dark:text-slate-300">OG Title</label>
             <input
               type="text"
               :value="article.og_title || ''"
               @input="update('og_title', ($event.target as HTMLInputElement).value)"
               :placeholder="article.seo_title || article.title"
-              class="w-full px-3 py-2 border border-[#cbd5e1] rounded-lg bg-white outline-none focus:border-[#2271b1] text-xs"
+              class="w-full px-3 py-2 border border-[#cbd5e1] dark:border-slate-700 rounded-lg bg-white dark:bg-slate-800 text-[#1e293b] dark:text-slate-100 outline-none focus:border-[#2271b1] dark:focus:border-blue-500 text-xs"
             />
           </div>
           <div class="space-y-2">
-            <label class="text-[11px] font-semibold text-[#475569]">OG Description</label>
+            <label class="text-[11px] font-semibold text-[#475569] dark:text-slate-300">OG Description</label>
             <textarea
               :value="article.og_description || ''"
               @input="update('og_description', ($event.target as HTMLTextAreaElement).value)"
               rows="2"
               :placeholder="article.meta_description || 'Deskripsi untuk social media...'"
-              class="w-full px-3 py-2 border border-[#cbd5e1] rounded-lg bg-white outline-none focus:border-[#2271b1] text-xs resize-none"
+              class="w-full px-3 py-2 border border-[#cbd5e1] dark:border-slate-700 rounded-lg bg-white dark:bg-slate-800 text-[#1e293b] dark:text-slate-100 outline-none focus:border-[#2271b1] dark:focus:border-blue-500 text-xs resize-none"
             />
           </div>
         </div>
@@ -277,11 +277,11 @@ function scoreBadge(score: number | null) {
       </div>
 
       <!-- Footer: Save Button -->
-      <div class="px-5 py-4 border-t border-[#e2e8f0] bg-[#f8fafc] flex items-center justify-between">
+      <div class="px-5 py-4 border-t border-[#e2e8f0] dark:border-slate-800 bg-[#f8fafc] dark:bg-slate-900 flex items-center justify-between">
         <button
           type="button"
           @click="emit('close')"
-          class="px-4 py-2 rounded-lg text-xs font-semibold text-gray-600 border border-gray-200 hover:bg-gray-100 cursor-pointer transition-colors"
+          class="px-4 py-2 rounded-lg text-xs font-semibold text-gray-600 dark:text-slate-300 border border-gray-200 dark:border-slate-700 hover:bg-gray-100 dark:hover:bg-slate-800 cursor-pointer transition-colors"
         >
           Batal
         </button>
