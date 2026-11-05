@@ -602,11 +602,21 @@ Route::prefix('v1')->group(function () {
         Route::delete('/{id}', [\App\Http\Controllers\Api\SubscriberController::class, 'destroy']);
         Route::post('/bulk-delete', [\App\Http\Controllers\Api\SubscriberController::class, 'bulkDestroy']);
         Route::patch('/{id}/toggle-status', [\App\Http\Controllers\Api\SubscriberController::class, 'toggleStatus']);
+
+        // Newsletter Broadcast Campaigns & Scheduling Endpoints
+        Route::get('/campaigns', [\App\Http\Controllers\Api\SubscriberCampaignController::class, 'index']);
+        Route::post('/campaigns', [\App\Http\Controllers\Api\SubscriberCampaignController::class, 'store']);
+        Route::post('/campaigns/test-send', [\App\Http\Controllers\Api\SubscriberCampaignController::class, 'sendTest']);
+        Route::get('/campaigns/{id}', [\App\Http\Controllers\Api\SubscriberCampaignController::class, 'show']);
+        Route::post('/campaigns/{id}/send-now', [\App\Http\Controllers\Api\SubscriberCampaignController::class, 'sendNow']);
+        Route::post('/campaigns/{id}/cancel', [\App\Http\Controllers\Api\SubscriberCampaignController::class, 'cancel']);
+        Route::delete('/campaigns/{id}', [\App\Http\Controllers\Api\SubscriberCampaignController::class, 'destroy']);
     });
 
     // Public Newsletter Subscription Endpoint (Rate limited: 10 per min)
     Route::post('/public/newsletter/subscribe', [\App\Http\Controllers\Api\SubscriberController::class, 'subscribe'])
         ->middleware('throttle:10,1');
+    Route::get('/public/newsletter/unsubscribe', [\App\Http\Controllers\Api\SubscriberCampaignController::class, 'publicUnsubscribe']);
 
     // Public Product Endpoints (Nuxt website)
     Route::get('/public/product-categories', [\App\Http\Controllers\Api\AdminProductController::class, 'publicCategories']);
