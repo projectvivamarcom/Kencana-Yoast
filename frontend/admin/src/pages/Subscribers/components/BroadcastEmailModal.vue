@@ -964,7 +964,11 @@ const submitCampaign = async () => {
               <!-- Footer Preview -->
               <div class="pt-6 border-t border-slate-200 text-center text-[10px] text-slate-400 space-y-1">
                 <p class="font-bold text-slate-600">PT Kencana Maju Bersama &bull; Ahlinya Baja Ringan Indonesia</p>
-                <p>Jl. Raya Surabaya - Mojokerto KM 26, Bambe, Driyorejo, Gresik, Jawa Timur 61177</p>
+                <p>
+                  <a href="https://www.google.com/maps/place/Gedung+KENCANA/@-7.2459844,112.7341673,17z/data=!4m15!1m8!3m7!1s0x2dd7f96f81e616a1:0x578107d6bd84db1!2sGedung+KENCANA!8m2!3d-7.2459844!4d112.7367422!10e1!16s%2Fg%2F11pb1rsskq!3m5!1s0x2dd7f96f81e616a1:0x578107d6bd84db1!8m2!3d-7.2459844!4d112.7367422!16s%2Fg%2F11pb1rsskq?entry=ttu&amp;g_ep=EgoyMDI2MDkwMi4wIKXMDSoASAFQAw%3D%3D" target="_blank" class="text-slate-400 hover:text-slate-600 underline">
+                    Jl. Bubutan No. 127-135 Surabaya
+                  </a>
+                </p>
                 <p class="pt-2 text-slate-400">
                   Anda menerima email ini karena terdaftar di newsletter promo Kencana.<br>
                   <span class="text-red-600 underline">Berhenti Berlangganan (Unsubscribe)</span>

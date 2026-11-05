@@ -410,7 +410,12 @@ async function handleSendEmail() {
             <!-- Email Mock Footer -->
             <div class="bg-gray-50 border-t border-gray-100 p-4 text-center text-[10px] text-gray-500 space-y-1">
               <p class="font-bold text-gray-700">PT Kencana Maju Bersama &bull; Ahlinya Baja Ringan Indonesia</p>
-              <p class="text-[9px] text-gray-400">Jl. Raya Surabaya - Mojokerto KM 26, Bambe, Driyorejo, Gresik &bull; kencanaindonesia.co.id</p>
+              <p class="text-[9px] text-gray-400">
+                <a href="https://www.google.com/maps/place/Gedung+KENCANA/@-7.2459844,112.7341673,17z/data=!4m15!1m8!3m7!1s0x2dd7f96f81e616a1:0x578107d6bd84db1!2sGedung+KENCANA!8m2!3d-7.2459844!4d112.7367422!10e1!16s%2Fg%2F11pb1rsskq!3m5!1s0x2dd7f96f81e616a1:0x578107d6bd84db1!8m2!3d-7.2459844!4d112.7367422!16s%2Fg%2F11pb1rsskq?entry=ttu&amp;g_ep=EgoyMDI2MDkwMi4wIKXMDSoASAFQAw%3D%3D" target="_blank" class="underline hover:text-gray-600">
+                  Jl. Bubutan No. 127-135 Surabaya
+                </a>
+                &bull; kencanaindonesia.co.id
+              </p>
               <div class="inline-block bg-rose-50 border border-rose-200 text-rose-700 px-2.5 py-0.5 rounded text-[9px] font-medium mt-1">
                 Seluruh tahapan rekrutmen resmi tidak dipungut biaya apapun.
               </div>
