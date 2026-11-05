@@ -244,7 +244,7 @@ function processRouteParams() {
   if (query.status && typeof query.status === 'string') {
     if (appFilters.value.status !== query.status) {
       appFilters.value.status = query.status
-      fetchApplications()
+      fetchApplications(true)
     }
   }
 
@@ -275,7 +275,7 @@ onMounted(() => {
   window.addEventListener('kencana:open-create-career', handleOpenNewJob)
   window.addEventListener('click', handleGlobalClick)
   autoPollTimer = setInterval(() => {
-    fetchApplications()
+    fetchApplications(true)
   }, 30000)
 })
 

@@ -1,4 +1,4 @@
-import { ref, computed, onMounted } from 'vue'
+import { ref, computed, onMounted, onBeforeUnmount } from 'vue'
 import { usePostStore } from '../../../stores/postStore'
 import { useAuthStore } from '../../../stores/authStore'
 import { dashboardService } from '../services/dashboard.service'
@@ -16,15 +16,16 @@ export function useDashboard() {
   const quickDraftContent = ref('')
   const draftNotice = ref<{ type: 'success' | 'error'; message: string } | null>(null)
 
-  const loadStats = async () => {
+  const loadStats = async (options?: any) => {
+    const isSilent = options === true || (typeof options === 'object' && options !== null && !(options instanceof Event) && Boolean(options.silent))
     try {
-      isLoadingStats.value = true
+      if (!isSilent) isLoadingStats.value = true
       const res = await dashboardService.fetchStats()
       serverStats.value = res
     } catch (e) {
       console.warn('Could not load server stats from Laravel backend (fallback to client state):', e)
     } finally {
-      isLoadingStats.value = false
+      if (!isSilent) isLoadingStats.value = false
     }
   }
 
@@ -173,8 +174,21 @@ export function useDashboard() {
   const topArticles = computed(() => serverStats.value?.top_articles || [])
   const micanStats = computed(() => serverStats.value?.mican || null)
 
+  let autoRefreshTimer: any = null
+
   onMounted(() => {
     loadStats()
+    // Silent background auto-refresh every 30 seconds for live database analytics
+    autoRefreshTimer = setInterval(() => {
+      loadStats(true)
+    }, 30000)
+  })
+
+  onBeforeUnmount(() => {
+    if (autoRefreshTimer) {
+      clearInterval(autoRefreshTimer)
+      autoRefreshTimer = null
+    }
   })
 
   return {

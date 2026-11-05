@@ -47,21 +47,40 @@ const filteredPages = computed(() => {
 let trendChartInstance: Chart | null = null
 let deviceChartInstance: Chart | null = null
 
-const fetchReport = async () => {
+const fetchReport = async (options?: any) => {
+  const isSilent = options === true || (typeof options === 'object' && options !== null && !(options instanceof Event) && Boolean(options.silent))
   try {
-    isLoading.value = true
+    if (!isSilent) isLoading.value = true
     const res = await dashboardService.fetchAnalytics(activePeriod.value)
     analyticsData.value = res?.data || null
-    renderCharts()
+    renderCharts(isSilent)
   } catch (err) {
     console.warn('Gagal memuat data Google Analytics:', err)
   } finally {
-    isLoading.value = false
+    if (!isSilent) isLoading.value = false
   }
 }
 
-const renderTrendChart = () => {
+const renderTrendChart = (silent: boolean = false) => {
   if (!trendCanvas.value || !analyticsData.value?.daily_trend) return
+
+  const trend = analyticsData.value.daily_trend
+  const labels = trend.map((t: any) => t.label)
+  const pageviews = trend.map((t: any) => t.pageviews)
+  const users = trend.map((t: any) => t.users)
+
+  // Silent update in place: prevents canvas flicker and layout jumps
+  if (silent && trendChartInstance) {
+    trendChartInstance.data.labels = labels
+    if (trendChartInstance.data.datasets[0]) {
+      trendChartInstance.data.datasets[0].data = pageviews
+    }
+    if (trendChartInstance.data.datasets[1]) {
+      trendChartInstance.data.datasets[1].data = users
+    }
+    trendChartInstance.update('none')
+    return
+  }
 
   if (trendChartInstance) {
     trendChartInstance.destroy()
@@ -70,11 +89,6 @@ const renderTrendChart = () => {
 
   const ctx = trendCanvas.value.getContext('2d')
   if (!ctx) return
-
-  const trend = analyticsData.value.daily_trend
-  const labels = trend.map((t: any) => t.label)
-  const pageviews = trend.map((t: any) => t.pageviews)
-  const users = trend.map((t: any) => t.users)
 
   // Gradient fill for Pageviews (Kencana Red)
   const redGradient = ctx.createLinearGradient(0, 0, 0, 240)
@@ -162,8 +176,24 @@ const renderTrendChart = () => {
   })
 }
 
-const renderDeviceChart = () => {
+const renderDeviceChart = (silent: boolean = false) => {
   if (!deviceCanvas.value || !analyticsData.value?.devices) return
+
+  const devices = analyticsData.value.devices || {}
+  const dataValues = [
+    devices.mobile ?? 72, 
+    devices.desktop ?? 24, 
+    devices.tablet ?? 4
+  ]
+
+  // Silent update in place: prevents doughnut flicker and layout shift
+  if (silent && deviceChartInstance) {
+    if (deviceChartInstance.data.datasets[0]) {
+      deviceChartInstance.data.datasets[0].data = dataValues
+    }
+    deviceChartInstance.update('none')
+    return
+  }
 
   if (deviceChartInstance) {
     deviceChartInstance.destroy()
@@ -172,13 +202,6 @@ const renderDeviceChart = () => {
 
   const ctx = deviceCanvas.value.getContext('2d')
   if (!ctx) return
-
-  const devices = analyticsData.value.devices || {}
-  const dataValues = [
-    devices.mobile ?? 72, 
-    devices.desktop ?? 24, 
-    devices.tablet ?? 4
-  ]
 
   deviceChartInstance = new Chart(ctx, {
     type: 'doughnut',
@@ -211,22 +234,37 @@ const renderDeviceChart = () => {
   })
 }
 
-const renderCharts = () => {
-  setTimeout(() => {
-    renderTrendChart()
-    renderDeviceChart()
-  }, 100)
+const renderCharts = (silent: boolean = false) => {
+  if (silent) {
+    renderTrendChart(true)
+    renderDeviceChart(true)
+  } else {
+    setTimeout(() => {
+      renderTrendChart(false)
+      renderDeviceChart(false)
+    }, 100)
+  }
 }
 
 watch(activePeriod, () => {
   fetchReport()
 })
 
+let analyticsPollTimer: any = null
+
 onMounted(() => {
   fetchReport()
+  // Silent background auto-refresh every 30 seconds for live Google/Internal Analytics
+  analyticsPollTimer = setInterval(() => {
+    fetchReport(true)
+  }, 30000)
 })
 
 onBeforeUnmount(() => {
+  if (analyticsPollTimer) {
+    clearInterval(analyticsPollTimer)
+    analyticsPollTimer = null
+  }
   if (trendChartInstance) trendChartInstance.destroy()
   if (deviceChartInstance) deviceChartInstance.destroy()
 })

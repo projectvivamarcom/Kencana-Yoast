@@ -72,8 +72,9 @@ export function useCareers() {
   }
 
   // ─── FETCH APPLICANTS ─────────────────────────────────────
-  async function fetchApplications() {
-    isAppsLoading.value = true
+  async function fetchApplications(options?: any) {
+    const isSilent = options === true || (typeof options === 'object' && options !== null && !(options instanceof Event) && Boolean(options.silent))
+    if (!isSilent) isAppsLoading.value = true
     try {
       const params: any = {}
       if (appFilters.value.search) params.search = appFilters.value.search
@@ -87,7 +88,7 @@ export function useCareers() {
     } catch (err) {
       console.error('Failed to fetch applications', err)
     } finally {
-      isAppsLoading.value = false
+      if (!isSilent) isAppsLoading.value = false
     }
   }
 

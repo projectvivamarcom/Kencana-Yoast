@@ -158,7 +158,24 @@ const routes = [
 export const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes,
-  scrollBehavior() {
+  scrollBehavior(to, from, savedPosition) {
+    if (savedPosition) {
+      return savedPosition
+    }
+    if (to.hash) {
+      return { el: to.hash, behavior: 'smooth' }
+    }
+    // If staying on the same path (e.g. query updates, filters, tabs, or refresh)
+    if (from && to.path === from.path) {
+      return false
+    }
+    // Check if we have a saved scroll position in sessionStorage (e.g. browser reload / auto-refresh)
+    try {
+      const savedY = sessionStorage.getItem('kencana_admin_scroll_' + to.path)
+      if (savedY && Number(savedY) > 0) {
+        return { top: Number(savedY), behavior: 'instant' }
+      }
+    } catch {}
     return { top: 0 }
   }
 })
