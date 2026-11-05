@@ -536,6 +536,32 @@ const submitCampaign = async () => {
             </div>
           </div>
 
+          <!-- 3. Sender Identity (Nama & Email Pengirim) -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-slate-50 dark:bg-slate-800/40 p-3.5 rounded-xl border border-slate-200/70 dark:border-slate-700/70">
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-700 dark:text-slate-200 mb-1">
+                Nama Pengirim (Sender Name)
+              </label>
+              <input
+                v-model="senderName"
+                type="text"
+                placeholder="PT Kencana Maju Bersama"
+                class="w-full px-3 py-1.5 text-xs rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#E30613]/20 focus:border-[#E30613]"
+              />
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-700 dark:text-slate-200 mb-1">
+                Email Balasan (Reply-To)
+              </label>
+              <input
+                v-model="senderEmail"
+                type="email"
+                placeholder="promo@kencanaindonesia.co.id"
+                class="w-full px-3 py-1.5 text-xs rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#E30613]/20 focus:border-[#E30613]"
+              />
+            </div>
+          </div>
+
           <!-- 3. Subject and Preheader -->
           <div class="space-y-3">
             <div>
