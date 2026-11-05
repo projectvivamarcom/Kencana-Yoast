@@ -159,6 +159,12 @@ useHead({
           <li v-else>
             Gunakan tombol <strong>Maximize / Minimize</strong> di header untuk melihat ukuran window yang fleksibel.
           </li>
+          <li v-if="locale === 'en'">
+            Visitors enjoy <strong>3 free messages</strong> to try out the AI assistant. <strong>Sign In</strong> or <strong>Register</strong> a free KENCANA account for unlimited consulting and auto-saved chat history.
+          </li>
+          <li v-else>
+            Pengunjung tamu mendapatkan <strong>3 chat gratis</strong> untuk mencoba asisten AI. Silakan <strong>Masuk</strong> atau <strong>Daftar Akun KENCANA</strong> untuk konsultasi sepuasnya tanpa batas dan riwayat chat tersimpan.
+          </li>
         </ul>
       </div>
     </div>

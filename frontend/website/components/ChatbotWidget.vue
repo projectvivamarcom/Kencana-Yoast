@@ -29,7 +29,9 @@ import {
   Paperclip,
   Lock,
   LogIn,
-  UserCheck
+  UserCheck,
+  UserPlus,
+  CheckCircle2
 } from 'lucide-vue-next'
 import { useMemberAuth } from '~/composables/useMemberAuth'
 
@@ -79,6 +81,7 @@ const showImageUpload = ref(false)
 const showResetConfirm = ref(false)
 const showResetToast = ref(false)
 const showQuestionsModal = ref(false)
+const showAuthBarrierModal = ref(false)
 
 // AI Connection Status
 const aiStatus = ref<{
@@ -300,14 +303,15 @@ const remainingGuestChats = computed(() => {
 })
 
 const handleOpenLoginModal = (mode: 'login' | 'register' = 'login') => {
+  showAuthBarrierModal.value = false
   openAuthModal({
     mode,
     title: mode === 'register' 
       ? (isEn.value ? 'Daftar Akun KENCANA' : 'Daftar Akun KENCANA')
       : (isEn.value ? 'Masuk ke Akun KENCANA' : 'Masuk ke Akun KENCANA'),
-    subtitle: isEn.value
-      ? 'Continue unlimited consulting with MiCan AI and save your chat history.'
-      : 'Lanjutkan konsultasi tanpa batas bersama MiCan dan simpan riwayat percakapan Anda.'
+    subtitle: mode === 'register'
+      ? (isEn.value ? 'Daftar akun gratis sekarang untuk konsultasi tanpa batas bersama MiCan.' : 'Daftar akun gratis sekarang untuk konsultasi tanpa batas bersama MiCan.')
+      : (isEn.value ? 'Lanjutkan konsultasi tanpa batas bersama MiCan dan simpan riwayat percakapan Anda.' : 'Lanjutkan konsultasi tanpa batas bersama MiCan dan simpan riwayat percakapan Anda.')
   })
 }
 
@@ -516,6 +520,7 @@ watch(locale, async (newLoc) => {
 // Watch status login member: sinkronkan chat dan sambut pengguna
 watch(isLoggedIn, async (newVal, oldVal) => {
   if (newVal && !oldVal) {
+    showAuthBarrierModal.value = false
     // 1. Sinkronkan seluruh riwayat chat ke server backend akun member
     await syncChatToBackend()
 
@@ -657,10 +662,15 @@ const resetChatToZero = () => {
   messages.value = []
   // 2. Bersihkan penyimpanan riwayat di localStorage
   clearChatStorage()
-  // Reset hitungan chat & ID sesi
-  guestChatCount.value = 0
+  // HANYA reset hitungan chat jika pengguna SUDAH login.
+  // Untuk pengunjung (tamu), batasan kuota tetap dipertahankan agar tidak bisa dibypass dengan klik reset!
+  if (isLoggedIn.value) {
+    guestChatCount.value = 0
+    if (typeof window !== 'undefined') {
+      localStorage.setItem(CHAT_GUEST_COUNT_KEY, '0')
+    }
+  }
   if (typeof window !== 'undefined') {
-    localStorage.setItem(CHAT_GUEST_COUNT_KEY, '0')
     const sid = 'mican-' + Date.now() + '-' + Math.random().toString(36).substring(2, 8)
     localStorage.setItem(CHAT_SESSION_ID_KEY, sid)
     chatSessionId.value = sid
@@ -970,9 +980,9 @@ const sendQuickQuery = (text: string) => {
     return
   }
 
-  // Jika pengunjung belum login dan sudah mencapai batas 3 chat, arahkan langsung ke login modal
+  // Jika pengunjung belum login dan sudah mencapai batas 3 chat, tampilkan barrier modal
   if (isGuestLimitReached.value) {
-    handleOpenLoginModal('login')
+    showAuthBarrierModal.value = true
     return
   }
 
@@ -984,9 +994,9 @@ const sendQuickQuery = (text: string) => {
 
 // Kirim pesan user (Mendukung Teks dan/atau Gambar)
 const sendMessage = async () => {
-  // Jika pengunjung belum login dan sudah mencapai batas 3 chat, tahan dan langsung arahkan login
+  // Jika pengunjung belum login dan sudah mencapai batas 3 chat, tahan dan langsung munculkan barrier modal
   if (isGuestLimitReached.value) {
-    handleOpenLoginModal('login')
+    showAuthBarrierModal.value = true
     return
   }
 
@@ -1070,10 +1080,13 @@ const sendMessage = async () => {
         id: 'guest-limit-' + Date.now(),
         role: 'assistant',
         content: isEn.value
-          ? '🔒 **Free Guest Chat Limit Reached (3/3)**\n\nYou have used your 3 free chat messages as a visitor. Please **Sign In to your KENCANA Account** to continue chatting with MiCan without limits! Your consultation history will also be tracked and safely stored in your account.'
-          : '🔒 **Batas Chat Pengunjung Tercapai (3/3)**\n\nKakak sudah mengirim 3x pesan obrolan sebagai pengunjung. Yuk **Masuk ke Akun KENCANA** untuk melanjutkan konsultasi tanpa batas bersama MiCan! Riwayat percakapan Kakak juga akan tersimpan otomatis dan terhubung ke sistem Kencana.',
+          ? '🔒 **Free Guest Chat Limit Reached (3/3)**\n\nYou have used your 3 free chat messages as a visitor. Please **Sign In** or **Register a Free Account** to continue chatting with MiCan without limits! Your consultation history will also be tracked and safely stored in your account.'
+          : '🔒 **Batas Obrolan Tamu Tercapai (3/3)**\n\nKakak sudah mengirim 3x pesan obrolan sebagai pengunjung. Yuk **Masuk ke Akun** atau **Daftar Akun Baru (Gratis)** sekarang untuk melanjutkan konsultasi tanpa batas bersama MiCan! Riwayat percakapan Kakak akan tersimpan otomatis dan terhubung ke sistem Kencana.',
         time: getCurrentTime()
       })
+      setTimeout(() => {
+        showAuthBarrierModal.value = true
+      }, 700)
     }
 
     // Jika member sudah login, otomatis sinkronkan ke database backend
@@ -1668,6 +1681,128 @@ const copyToClipboard = async (msg: ChatMessage) => {
         </div>
       </Transition>
 
+      <!-- Pop-up Modal: Batasan Percakapan MiCan (Auth Barrier) -->
+      <Transition
+        enter-active-class="transition duration-200 ease-out"
+        enter-from-class="opacity-0 scale-95"
+        enter-to-class="opacity-100 scale-100"
+        leave-active-class="transition duration-150 ease-in"
+        leave-from-class="opacity-100 scale-100"
+        leave-to-class="opacity-0 scale-95"
+      >
+        <div
+          v-if="showAuthBarrierModal"
+          class="absolute inset-0 z-50 bg-slate-950/60 backdrop-blur-[3px] flex items-center justify-center p-3 sm:p-4"
+          @click.self="showAuthBarrierModal = false"
+        >
+          <div class="bg-white rounded-3xl max-w-[360px] w-full flex flex-col shadow-2xl border border-rose-100 overflow-hidden animate-scale-up">
+            <!-- Modal Header with Character Glow -->
+            <div class="relative bg-gradient-to-br from-red-600 via-[#E3000F] to-rose-700 p-5 text-white text-center overflow-hidden">
+              <div class="absolute -right-6 -bottom-6 w-28 h-28 bg-white/10 rounded-full blur-xl pointer-events-none"></div>
+              <button
+                type="button"
+                @click="showAuthBarrierModal = false"
+                class="absolute top-3 right-3 p-1.5 rounded-full bg-black/20 hover:bg-black/30 text-white/80 hover:text-white transition cursor-pointer"
+                :title="isEn ? 'Close' : 'Tutup'"
+              >
+                <X class="w-4 h-4" />
+              </button>
+
+              <div class="w-14 h-14 rounded-2xl bg-white p-1 mx-auto mb-2.5 shadow-lg ring-4 ring-white/20">
+                <img
+                  src="/images/general/mican.webp"
+                  alt="MiCan"
+                  class="w-full h-full object-cover object-top rounded-xl"
+                  onerror="this.src='/images/logo/logo-kencana-icon.png'"
+                />
+              </div>
+
+              <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/20 backdrop-blur-xs text-[10px] font-bold uppercase tracking-wider mb-1">
+                <Lock class="w-3 h-3" />
+                <span>{{ isEn ? 'Guest Limit Reached' : 'Batas Tamu Tercapai' }}</span>
+              </div>
+              <h3 class="text-base font-extrabold tracking-tight">
+                {{ isEn ? 'Continue Chatting with MiCan' : 'Lanjutkan Konsultasi MiCan' }}
+              </h3>
+              <p class="text-xs text-red-100 mt-1 leading-relaxed">
+                {{ isEn
+                  ? 'You have used your 3 free visitor chats. Sign in or register to get unlimited access!'
+                  : 'Kakak telah menggunakan 3 pesan gratis tamu. Masuk atau Daftar akun untuk konsultasi tanpa batas!'
+                }}
+              </p>
+            </div>
+
+            <!-- Modal Content (Benefits) -->
+            <div class="p-4 space-y-3 bg-slate-50/50">
+              <span class="text-[11px] font-bold text-slate-700 uppercase tracking-wider block px-1">
+                {{ isEn ? 'Why create a KENCANA account?' : 'Keuntungan Memiliki Akun KENCANA:' }}
+              </span>
+
+              <div class="space-y-2">
+                <div class="flex items-start gap-2.5 p-2.5 rounded-xl bg-white border border-slate-100 shadow-xs">
+                  <div class="w-6 h-6 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0 mt-0.5">
+                    <CheckCircle2 class="w-4 h-4" />
+                  </div>
+                  <div class="text-xs">
+                    <span class="font-bold text-slate-800 block">{{ isEn ? 'Unlimited AI Consultation' : 'Konsultasi Sepuasnya' }}</span>
+                    <span class="text-[11px] text-slate-500 leading-snug block">{{ isEn ? 'Ask anything about steel profiles, roofing, & prices anytime.' : 'Tanya spesifikasi, atap adem, & solusi baja ringan tanpa batas.' }}</span>
+                  </div>
+                </div>
+
+                <div class="flex items-start gap-2.5 p-2.5 rounded-xl bg-white border border-slate-100 shadow-xs">
+                  <div class="w-6 h-6 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center shrink-0 mt-0.5">
+                    <CheckCircle2 class="w-4 h-4" />
+                  </div>
+                  <div class="text-xs">
+                    <span class="font-bold text-slate-800 block">{{ isEn ? 'Saved Chat History' : 'Riwayat Tersimpan Otomatis' }}</span>
+                    <span class="text-[11px] text-slate-500 leading-snug block">{{ isEn ? 'Access your consultation notes across any device safely.' : 'Riwayat konsultasi tersimpan rapi & dapat diakses kembali.' }}</span>
+                  </div>
+                </div>
+
+                <div class="flex items-start gap-2.5 p-2.5 rounded-xl bg-white border border-slate-100 shadow-xs">
+                  <div class="w-6 h-6 rounded-lg bg-purple-50 text-purple-600 flex items-center justify-center shrink-0 mt-0.5">
+                    <CheckCircle2 class="w-4 h-4" />
+                  </div>
+                  <div class="text-xs">
+                    <span class="font-bold text-slate-800 block">{{ isEn ? 'Calculator & Estimate Sync' : 'Sinkronisasi Kalkulator' }}</span>
+                    <span class="text-[11px] text-slate-500 leading-snug block">{{ isEn ? 'Save material calculations & connect with team support.' : 'Simpan hasil hitungan atap & terhubung ke Telemarketing.' }}</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Modal Action Buttons -->
+            <div class="p-4 bg-white border-t border-slate-100 space-y-2">
+              <button
+                type="button"
+                @click="handleOpenLoginModal('login')"
+                class="w-full py-2.5 px-4 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-xs shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer hover:scale-[1.01] active:scale-[0.99]"
+              >
+                <LogIn class="w-4 h-4" />
+                <span>{{ isEn ? 'Sign In to KENCANA Account' : 'Masuk ke Akun KENCANA' }}</span>
+              </button>
+
+              <button
+                type="button"
+                @click="handleOpenLoginModal('register')"
+                class="w-full py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-black text-white font-bold text-xs shadow-sm transition-all flex items-center justify-center gap-2 cursor-pointer hover:scale-[1.01] active:scale-[0.99]"
+              >
+                <UserPlus class="w-4 h-4 text-rose-400" />
+                <span>{{ isEn ? 'Create Free Account (Register)' : 'Daftar Akun Baru (Gratis)' }}</span>
+              </button>
+
+              <button
+                type="button"
+                @click="showAuthBarrierModal = false"
+                class="w-full py-1 text-center text-[11px] text-slate-400 hover:text-slate-600 font-medium transition cursor-pointer"
+              >
+                {{ isEn ? 'Maybe later' : 'Nanti saja' }}
+              </button>
+            </div>
+          </div>
+        </div>
+      </Transition>
+
       <!-- BODY CONTENT -->
       <div
         ref="chatContainer"
@@ -1713,6 +1848,92 @@ const copyToClipboard = async (msg: ChatMessage) => {
                     {{ isEn ? 'Lightweight Steel Expert' : 'Ahlinya Baja Ringan' }}
                   </span>
                 </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- GUEST / VISITOR NOTICE BANNER DI WELCOME SCREEN -->
+          <div v-if="!isLoggedIn" class="animate-fade-in">
+            <!-- Jika batas belum tercapai: Banner info kuota tamu -->
+            <div
+              v-if="!isGuestLimitReached"
+              class="p-3 bg-gradient-to-r from-amber-50 via-orange-50/60 to-red-50/40 border border-amber-200/80 rounded-2xl flex items-center justify-between gap-2 shadow-xs"
+            >
+              <div class="flex items-center gap-2.5 min-w-0">
+                <div class="w-8 h-8 rounded-xl bg-amber-500/10 text-amber-700 flex items-center justify-center shrink-0">
+                  <Sparkles class="w-4 h-4 text-amber-600" />
+                </div>
+                <div class="text-[11px] leading-tight min-w-0">
+                  <span class="font-bold text-amber-950 block truncate">
+                    {{ isEn ? 'Visitor Mode' : 'Mode Tamu' }} ({{ remainingGuestChats }}/{{ MAX_GUEST_CHATS }} {{ isEn ? 'free messages' : 'pesan gratis' }})
+                  </span>
+                  <span class="text-[10px] text-amber-800/90 block truncate">
+                    {{ isEn ? 'Sign in or register for unlimited consultation' : 'Masuk atau daftar untuk konsultasi tanpa batas' }}
+                  </span>
+                </div>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button
+                  type="button"
+                  @click="handleOpenLoginModal('login')"
+                  class="px-2.5 py-1 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-[11px] font-bold transition cursor-pointer"
+                >
+                  {{ isEn ? 'Sign In' : 'Masuk' }}
+                </button>
+                <button
+                  type="button"
+                  @click="handleOpenLoginModal('register')"
+                  class="px-2.5 py-1 rounded-lg bg-white hover:bg-amber-50 border border-amber-300 text-amber-900 text-[11px] font-bold transition cursor-pointer"
+                >
+                  {{ isEn ? 'Register' : 'Daftar' }}
+                </button>
+              </div>
+            </div>
+
+            <!-- Jika batas sudah tercapai: Banner terkunci dengan ajakan Login / Register -->
+            <div
+              v-else
+              class="p-3.5 bg-gradient-to-r from-red-50 via-rose-50 to-red-100/60 border border-red-200 rounded-2xl space-y-2 shadow-xs"
+            >
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <div class="w-8 h-8 rounded-xl bg-red-600 text-white flex items-center justify-center shrink-0 shadow-xs">
+                    <Lock class="w-4 h-4" />
+                  </div>
+                  <div class="text-[11px] leading-tight min-w-0">
+                    <span class="font-bold text-red-950 block truncate">
+                      {{ isEn ? 'Guest Chat Limit Reached (3/3)' : 'Batas 3 Obrolan Tamu Tercapai' }}
+                    </span>
+                    <span class="text-[10px] text-red-800 block truncate">
+                      {{ isEn ? 'Sign in or register to unlock full MiCan features.' : 'Masuk atau daftar untuk membuka akses penuh MiCan.' }}
+                    </span>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  @click="showAuthBarrierModal = true"
+                  class="text-[11px] text-red-600 hover:text-red-800 font-bold hover:underline shrink-0 cursor-pointer"
+                >
+                  {{ isEn ? 'Details' : 'Detail' }} &rarr;
+                </button>
+              </div>
+              <div class="grid grid-cols-2 gap-2 pt-0.5">
+                <button
+                  type="button"
+                  @click="handleOpenLoginModal('login')"
+                  class="w-full py-1.5 px-3 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-bold transition shadow-xs flex items-center justify-center gap-1.5 cursor-pointer hover:scale-[1.01] active:scale-[0.99]"
+                >
+                  <LogIn class="w-3.5 h-3.5" />
+                  <span>{{ isEn ? 'Sign In' : 'Masuk Akun' }}</span>
+                </button>
+                <button
+                  type="button"
+                  @click="handleOpenLoginModal('register')"
+                  class="w-full py-1.5 px-3 rounded-xl bg-white hover:bg-red-50 border border-red-300 text-red-700 text-xs font-bold transition shadow-xs flex items-center justify-center gap-1.5 cursor-pointer hover:scale-[1.01] active:scale-[0.99]"
+                >
+                  <UserPlus class="w-3.5 h-3.5" />
+                  <span>{{ isEn ? 'Register Free' : 'Daftar Akun Baru' }}</span>
+                </button>
               </div>
             </div>
           </div>
@@ -1833,10 +2054,10 @@ const copyToClipboard = async (msg: ChatMessage) => {
                     <button
                       type="button"
                       @click="handleOpenLoginModal('register')"
-                      class="w-full py-2 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs transition-all flex items-center justify-center gap-1.5 cursor-pointer"
+                      class="w-full py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-black text-white font-bold text-xs shadow-sm transition-all flex items-center justify-center gap-2 cursor-pointer hover:scale-[1.01] active:scale-[0.99]"
                     >
-                      <span>{{ isEn ? "Don't have an account? Register Now" : 'Belum punya akun? Daftar Akun Baru' }}</span>
-                      <ChevronRight class="w-3.5 h-3.5" />
+                      <UserPlus class="w-4 h-4 text-rose-400" />
+                      <span>{{ isEn ? 'Create Free Account (Register)' : 'Daftar Akun Baru (Gratis)' }}</span>
                     </button>
                   </div>
                 </div>
@@ -2010,35 +2231,60 @@ const copyToClipboard = async (msg: ChatMessage) => {
       <!-- BOTTOM INPUT BAR -->
       <div class="p-3 bg-white border-t border-slate-100 shrink-0">
         <!-- Guest Limit Reached Alert Banner -->
-        <div v-if="isGuestLimitReached" class="mb-2.5 p-2.5 bg-gradient-to-r from-red-50 to-rose-50 border border-red-200 rounded-xl flex items-center justify-between gap-2 shadow-xs">
-          <div class="flex items-center gap-2 min-w-0">
-            <div class="w-7 h-7 rounded-lg bg-red-600 text-white flex items-center justify-center shrink-0 shadow-xs">
-              <Lock class="w-3.5 h-3.5" />
+        <div v-if="isGuestLimitReached" class="mb-2.5 p-3 bg-gradient-to-r from-red-50 via-rose-50 to-amber-50 border border-red-200 rounded-2xl shadow-sm space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <div class="w-7 h-7 rounded-lg bg-red-600 text-white flex items-center justify-center shrink-0 shadow-xs">
+                <Lock class="w-3.5 h-3.5" />
+              </div>
+              <div class="text-[11px] leading-tight min-w-0">
+                <span class="font-bold text-red-900 block truncate">{{ isEn ? 'Guest Chat Limit Reached (3/3)' : 'Batas 3 Obrolan Tamu Tercapai' }}</span>
+                <span class="text-[10px] text-red-700 leading-tight block truncate">{{ isEn ? 'Sign in or register to continue consultation' : 'Masuk atau daftar untuk lanjut konsultasi' }}</span>
+              </div>
             </div>
-            <div class="text-[11px] leading-tight">
-              <span class="font-bold text-red-900 block">{{ isEn ? 'Guest Chat Limit Reached (3/3)' : 'Batas 3 Chat Tamu Tercapai' }}</span>
-              <span class="text-[10px] text-red-700">{{ isEn ? 'Sign in to continue unlimited consultation' : 'Masuk akun untuk lanjut konsultasi & simpan riwayat' }}</span>
-            </div>
+            <button
+              type="button"
+              @click="showAuthBarrierModal = true"
+              class="text-[11px] text-red-600 hover:text-red-800 font-bold hover:underline shrink-0 cursor-pointer"
+            >
+              {{ isEn ? 'Details' : 'Lihat Detail' }} &rarr;
+            </button>
           </div>
-          <button
-            type="button"
-            @click="handleOpenLoginModal('login')"
-            class="px-3 py-1.5 rounded-lg bg-red-600 hover:bg-red-700 text-white text-xs font-bold shrink-0 transition-all shadow-xs flex items-center gap-1 cursor-pointer hover:scale-[1.02] active:scale-[0.98]"
-          >
-            <LogIn class="w-3.5 h-3.5" />
-            <span>{{ isEn ? 'Sign In' : 'Masuk Akun' }}</span>
-          </button>
+          <div class="grid grid-cols-2 gap-2 pt-0.5">
+            <button
+              type="button"
+              @click="handleOpenLoginModal('login')"
+              class="w-full py-1.5 px-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-bold transition shadow-xs flex items-center justify-center gap-1.5 cursor-pointer hover:scale-[1.01] active:scale-[0.99]"
+            >
+              <LogIn class="w-3.5 h-3.5" />
+              <span>{{ isEn ? 'Sign In' : 'Masuk Akun' }}</span>
+            </button>
+            <button
+              type="button"
+              @click="handleOpenLoginModal('register')"
+              class="w-full py-1.5 px-2.5 rounded-xl bg-white hover:bg-red-50 border border-red-300 text-red-700 text-xs font-bold transition shadow-xs flex items-center justify-center gap-1.5 cursor-pointer hover:scale-[1.01] active:scale-[0.99]"
+            >
+              <UserPlus class="w-3.5 h-3.5" />
+              <span>{{ isEn ? 'Register Free' : 'Daftar Baru' }}</span>
+            </button>
+          </div>
         </div>
 
         <!-- Guest Remaining Chats Counter Pill -->
-        <div v-else-if="!isLoggedIn && guestChatCount > 0" class="mb-2 px-2.5 py-1 bg-amber-50 border border-amber-200/70 rounded-xl flex items-center justify-between text-[11px] text-amber-900">
-          <span class="flex items-center gap-1.5">
-            <Sparkles class="w-3.5 h-3.5 text-amber-600" />
-            <span>Sisa <strong>{{ remainingGuestChats }}</strong> dari 3 chat gratis pengunjung</span>
+        <div v-else-if="!isLoggedIn && guestChatCount > 0" class="mb-2 px-3 py-1.5 bg-amber-50 border border-amber-200/80 rounded-xl flex items-center justify-between text-[11px] text-amber-900">
+          <span class="flex items-center gap-1.5 min-w-0 truncate">
+            <Sparkles class="w-3.5 h-3.5 text-amber-600 shrink-0" />
+            <span class="truncate">Sisa <strong>{{ remainingGuestChats }}</strong> dari 3 chat gratis pengunjung</span>
           </span>
-          <button type="button" @click="handleOpenLoginModal('login')" class="text-red-600 hover:text-red-700 font-bold hover:underline cursor-pointer">
-            Masuk &rarr;
-          </button>
+          <div class="flex items-center gap-2 shrink-0 text-xs font-bold">
+            <button type="button" @click="handleOpenLoginModal('login')" class="text-red-600 hover:text-red-700 hover:underline cursor-pointer">
+              {{ isEn ? 'Sign In' : 'Masuk' }}
+            </button>
+            <span class="text-slate-300">|</span>
+            <button type="button" @click="handleOpenLoginModal('register')" class="text-slate-700 hover:text-red-600 hover:underline cursor-pointer">
+              {{ isEn ? 'Register' : 'Daftar' }}
+            </button>
+          </div>
         </div>
 
         <!-- Hidden Image File Input -->
@@ -2069,8 +2315,8 @@ const copyToClipboard = async (msg: ChatMessage) => {
             v-model="inputMessage"
             type="text"
             :readonly="isGuestLimitReached"
-            @click="isGuestLimitReached && handleOpenLoginModal('login')"
-            :placeholder="isGuestLimitReached ? (isEn ? 'Guest chat limit reached. Please sign in...' : 'Batas 3 chat tercapai. Masuk akun untuk lanjut...') : (showImageUpload ? (isEn ? 'Type your question or upload a photo...' : 'Tulis pertanyaan atau unggah foto...') : (isEn ? 'Ask MiCan anything here...' : 'Tanya apa aja ke MiCan di sini, santai aja... 😊'))"
+            @click="isGuestLimitReached && (showAuthBarrierModal = true)"
+            :placeholder="isGuestLimitReached ? (isEn ? 'Guest limit reached. Sign in or register...' : 'Batas 3 chat tercapai. Masuk atau Daftar...') : (showImageUpload ? (isEn ? 'Type your question or upload a photo...' : 'Tulis pertanyaan atau unggah foto...') : (isEn ? 'Ask MiCan anything here...' : 'Tanya apa aja ke MiCan di sini, santai aja... 😊'))"
             class="flex-1 bg-transparent text-base sm:text-sm text-slate-800 placeholder-slate-400 outline-none px-3 py-1 min-w-0"
             :class="{ 'cursor-pointer': isGuestLimitReached }"
           />
@@ -2079,12 +2325,12 @@ const copyToClipboard = async (msg: ChatMessage) => {
           <button
             v-if="isGuestLimitReached"
             type="button"
-            @click="handleOpenLoginModal('login')"
+            @click="showAuthBarrierModal = true"
             class="px-3 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-xs transition shadow-sm flex items-center gap-1.5 shrink-0 cursor-pointer"
-            :title="isEn ? 'Sign in to continue chat' : 'Masuk akun untuk lanjut chat'"
+            :title="isEn ? 'Sign in or register to continue chat' : 'Masuk atau daftar untuk lanjut chat'"
           >
-            <LogIn class="w-3.5 h-3.5" />
-            <span class="hidden sm:inline">{{ isEn ? 'Sign In' : 'Masuk' }}</span>
+            <Lock class="w-3.5 h-3.5" />
+            <span class="hidden sm:inline">{{ isEn ? 'Unlock' : 'Buka Kunci' }}</span>
           </button>
 
           <button
