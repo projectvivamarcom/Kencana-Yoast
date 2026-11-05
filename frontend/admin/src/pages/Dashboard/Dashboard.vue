@@ -25,6 +25,7 @@ import DashboardLiveActivity from './components/DashboardLiveActivity.vue'
 import DashboardProductsSection from './components/DashboardProductsSection.vue'
 import DashboardHrSection from './components/DashboardHrSection.vue'
 import DashboardTelemarketingOverview from './components/DashboardTelemarketingOverview.vue'
+import DashboardAnalyticsSection from './components/DashboardAnalyticsSection.vue'
 
 const {
   postStore,
@@ -329,6 +330,11 @@ const {
     <DashboardTelemarketingOverview
       v-if="authStore.isTelemarketing || (authStore.hasPermission('estimations.view') && !authStore.hasPermission('articles.view'))"
       :counts="counts"
+    />
+
+    <!-- Section GA: Google Analytics 4 Traffic & Visitor Overview -->
+    <DashboardAnalyticsSection
+      v-if="(!authStore.isHR && !authStore.isTelemarketing) || authStore.isSuperAdmin || authStore.isAdmin"
     />
 
     <!-- Section A: Content Writer & Super Admin (SEO Health Overview & Functional Quick Draft) -->

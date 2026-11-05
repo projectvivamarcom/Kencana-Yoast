@@ -11,6 +11,8 @@ use App\Models\JobPosting;
 use App\Models\Media;
 use App\Models\Product;
 use App\Models\User;
+use App\Services\GoogleAnalyticsService;
+use App\Services\VisitorTrackerService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
@@ -164,6 +166,34 @@ class DashboardController extends Controller
             'status' => 'success',
             'message' => 'Draft artikel berhasil disimpan ke database!',
             'data' => $article,
+        ]);
+    }
+
+    /**
+     * Get website traffic analytics report (Internal Tracker or GA4).
+     */
+    public function analytics(
+        Request $request, 
+        GoogleAnalyticsService $gaService,
+        VisitorTrackerService $trackerService
+    ): JsonResponse {
+        $period = $request->query('period', '30d');
+        if (!in_array($period, ['7d', '14d', '30d'])) {
+            $period = '30d';
+        }
+
+        // If explicitly requested GA and GA is configured, use GA; otherwise use Internal Tracker
+        if ($request->query('source') === 'ga' && $gaService->isConfigured()) {
+            $report = $gaService->getAnalyticsReport($period);
+        } else {
+            $report = $trackerService->getAnalyticsReport($period);
+            $report['ga_available'] = $gaService->isConfigured();
+            $report['ga_id'] = \App\Models\SeoSetting::getValue('google_analytics_id');
+        }
+
+        return response()->json([
+            'status' => 'success',
+            'data' => $report,
         ]);
     }
 }

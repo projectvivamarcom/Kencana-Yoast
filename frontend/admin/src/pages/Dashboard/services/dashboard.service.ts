@@ -9,6 +9,11 @@ export const dashboardService = {
   async saveQuickDraft(title: string, content: string): Promise<any> {
     const response = await laravelClient.post('/dashboard/quick-draft', { title, content })
     return response.data
+  },
+
+  async fetchAnalytics(period: string = '30d'): Promise<any> {
+    const response = await laravelClient.get(`/dashboard/analytics?period=${period}`)
+    return response.data
   }
 }
 

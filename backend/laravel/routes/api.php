@@ -59,6 +59,15 @@ Route::prefix('v1')->group(function () {
         ]);
     });
 
+    // Public Visitor Tracker Endpoint (Nuxt Website Traffic Logger)
+    Route::post('/public/track-visit', function (Request $request, \App\Services\VisitorTrackerService $tracker) {
+        $result = $tracker->recordVisit($request);
+        return response()->json([
+            'status' => 'success',
+            'data'   => $result
+        ]);
+    });
+
     Route::post('/public/articles/{slug}/view', function (Request $request, $slug) {
         // 1. Bot & Crawler detection
         $userAgent = strtolower($request->header('User-Agent', ''));
@@ -195,6 +204,8 @@ Route::prefix('v1')->group(function () {
 
         // Dashboard (requires dashboard.view)
         Route::get('/dashboard/stats', [DashboardController::class, 'stats'])
+            ->middleware('permission:dashboard.view');
+        Route::get('/dashboard/analytics', [DashboardController::class, 'analytics'])
             ->middleware('permission:dashboard.view');
         Route::post('/dashboard/quick-draft', [DashboardController::class, 'quickDraft'])
             ->middleware('permission:articles.create');
