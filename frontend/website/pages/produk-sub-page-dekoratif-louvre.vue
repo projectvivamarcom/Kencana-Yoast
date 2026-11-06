@@ -1,4 +1,4 @@
-ï»¿<script setup lang="ts">
+<script setup lang="ts">
 import { computed } from 'vue'
 import { useLouvreProduct } from '~/composables/useLouvreProduct'
 import ProductHeroBanner from '~/components/product/ProductHeroBanner.vue'
@@ -132,7 +132,7 @@ useHead({
     <!-- 6. Prefooter Banner: Membangun Negeri Bersama KENCANA (Full-Width Edge-to-Edge) -->
     <section class="w-full bg-[#C90000] overflow-hidden leading-none block">
       <img
-        src="/assets/img/prefoot.png"
+        src="/assets/img/prefoot.webp"
         :alt="isEn ? 'Building the Nation with KENCANA' : 'Membangun Negeri Bersama KENCANA'"
         class="w-full h-auto object-cover block"
         loading="lazy"
@@ -143,7 +143,7 @@ useHead({
     <TechnicalDrawingModal
       :is-open="isTechnicalDrawingOpen"
       :image-url="productData.technicalDrawingImage"
-      :title="isEn ? 'Louvre Technical Drawing Blueprint â€” KENCANA' : 'Gambar Teknis Spek Louvre â€” KENCANA'"
+      :title="isEn ? 'Louvre Technical Drawing Blueprint — KENCANA' : 'Gambar Teknis Spek Louvre — KENCANA'"
       @close="closeTechnicalDrawing"
     />
   </div>

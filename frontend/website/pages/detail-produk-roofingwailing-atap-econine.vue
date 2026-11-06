@@ -153,7 +153,7 @@ useHead({
     <!-- 6. Prefooter Banner: Membangun Negeri Bersama KENCANA (Full-Width Edge-to-Edge) -->
     <section class="w-full bg-[#C90000] overflow-hidden leading-none block">
       <img
-        src="/assets/img/prefoot.png"
+        src="/assets/img/prefoot.webp"
         alt="Membangun Negeri Bersama KENCANA"
         class="w-full h-auto object-cover block"
         loading="lazy"

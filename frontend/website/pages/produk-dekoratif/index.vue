@@ -43,7 +43,7 @@ useSeoMeta({
     <!-- Section 4: Pre-Footer Banner Matching Live Site -->
     <section class="w-full bg-[#C90000] overflow-hidden leading-none block">
       <img
-        src="/assets/img/prefoot.png"
+        src="/assets/img/prefoot.webp"
         :alt="locale === 'en' ? 'Building the Nation Together with KENCANA' : 'Membangun Negeri Bersama KENCANA'"
         class="w-full h-auto object-cover block"
         loading="lazy"

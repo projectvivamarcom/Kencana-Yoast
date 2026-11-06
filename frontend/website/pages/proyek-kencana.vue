@@ -487,7 +487,7 @@ const { heroFanRef: heroFan, isPlaying } = useHeroFan()
     <!-- ========== PRE-FOOTER BANNER: MEMBANGUN NEGERI BERSAMA KENCANA ========== -->
     <section data-reveal="fade-up" class="w-full overflow-hidden leading-none block m-0 p-0">
       <img
-        src="/assets/img/prefoot.png"
+        src="/assets/img/prefoot.webp"
         alt="Membangun Negeri Bersama KENCANA"
         class="w-full h-auto object-cover block m-0 p-0"
         loading="lazy"

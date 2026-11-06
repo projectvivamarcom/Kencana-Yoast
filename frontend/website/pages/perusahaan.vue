@@ -57,9 +57,21 @@ useHead({
   ]
 })
 
+let videoObserver: IntersectionObserver | null = null
+
 onMounted(() => {
-  if (historyVideoRef.value) {
-    historyVideoRef.value.play().catch(() => {})
+  if (typeof window === 'undefined') return
+  if (historyVideoRef.value && 'IntersectionObserver' in window) {
+    videoObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          historyVideoRef.value?.play().catch(() => {})
+        } else {
+          historyVideoRef.value?.pause()
+        }
+      })
+    }, { threshold: 0.15 })
+    videoObserver.observe(historyVideoRef.value)
   }
 })
 
@@ -174,6 +186,10 @@ onMounted(() => {
 })
 
 onUnmounted(() => {
+  if (videoObserver) {
+    videoObserver.disconnect()
+    videoObserver = null
+  }
   if (typeof window !== 'undefined') {
     window.removeEventListener('scroll', handleDividerScroll)
   }
@@ -596,11 +612,10 @@ onUnmounted(() => {
         <div class="relative w-full overflow-hidden rounded-xl sm:rounded-2xl shadow-xl sm:shadow-2xl border border-black/10 bg-slate-900 aspect-video group/video interactive-media">
           <video
             ref="historyVideoRef"
-            autoplay
             muted
             loop
             playsinline
-            preload="metadata"
+            preload="none"
             poster="/assets/img/vid/sejarah-kencana-poster.webp"
             class="w-full h-full object-cover cursor-pointer select-none"
             @click="toggleVideoPlay"
@@ -960,7 +975,7 @@ onUnmounted(() => {
     <!-- ========== PRE-FOOTER BANNER: MEMBANGUN NEGERI BERSAMA KENCANA ========== -->
     <section class="w-full overflow-hidden leading-none block m-0 p-0">
       <img
-        src="/assets/img/prefoot.png"
+        src="/assets/img/prefoot.webp"
         :alt="locale === 'en' ? 'Building the Nation Together with KENCANA' : 'Membangun Negeri Bersama KENCANA'"
         class="w-full h-auto object-cover block m-0 p-0"
         loading="lazy"

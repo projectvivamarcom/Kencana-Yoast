@@ -118,9 +118,9 @@ PassengerStartupFile app.js
     Header always set X-XSS-Protection "1; mode=block"
     Header always set Referrer-Policy "strict-origin-when-cross-origin"
 
-    # Nuxt Fingerprinted JS/CSS (_nuxt/): Immutable cache
+    # Nuxt Fingerprinted JS/CSS (_nuxt/): Immutable cache only on 2xx success (never cache 4xx/5xx)
     <FilesMatch "\.(css|js|woff2|woff)$">
-        Header set Cache-Control "public, max-age=31536000, immutable"
+        Header onsuccess set Cache-Control "public, max-age=31536000, immutable"
     </FilesMatch>
 
     # HTML / Dokumen Dinamis: no-cache agar perubahan teks selalu fresh & Cloudflare tidak menahan update
