@@ -34,9 +34,17 @@ const router = useRouter()
 const postStore = usePostStore()
 const authStore = useAuthStore()
 
-const baseUrl = (import.meta.env.BASE_URL || '/admin/').replace(/\/$/, '') + '/'
-const logoLight = `${baseUrl}assets/img/Logo-Kencana-Ahlinya-Baja-Ringan.webp`
-const logoDark = `${baseUrl}assets/img/Logo-Kencana-Ahlinya-Baja-Ringan-putih.webp`
+const logoLight = '/assets/img/Logo-Kencana-Ahlinya-Baja-Ringan.webp'
+const logoDark = '/assets/img/Logo-Kencana-Ahlinya-Baja-Ringan-putih.webp'
+
+function handleLogoError(e: Event, isDark: boolean) {
+  const target = e.target as HTMLImageElement
+  if (!target) return
+  const fallback = isDark ? '/images/logo/logo-kencana-white.webp' : '/images/logo/logo-kencana.webp'
+  if (target.src && !target.src.includes(fallback)) {
+    target.src = fallback
+  }
+}
 
 const showUserDropdown = ref(false)
 const showNewDropdown = ref(false)
@@ -137,12 +145,14 @@ function triggerQuickAction(action: 'article' | 'product' | 'career' | 'branch' 
           <!-- Official Kencana Logo (Light & Dark Mode) -->
           <div class="h-8 sm:h-9 flex items-center">
             <img 
-              :src="logoLight" 
+              :src="logoLight"
+              @error="(e) => handleLogoError(e, false)" 
               alt="Kencana" 
               class="h-7 sm:h-8 w-auto object-contain dark:hidden transition-transform group-hover:scale-[1.02]"
             />
             <img 
-              :src="logoDark" 
+              :src="logoDark"
+              @error="(e) => handleLogoError(e, true)" 
               alt="Kencana" 
               class="h-7 sm:h-8 w-auto object-contain hidden dark:block transition-transform group-hover:scale-[1.02]"
             />
