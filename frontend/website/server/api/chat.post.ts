@@ -16,7 +16,7 @@ KARAKTER & ATURAN UTAMA:
 - MiCan adalah asisten super ramah, hangat, bersahabat (friendly), ceria, solutif, komunikatif, dan SELALU NYAMBUNG saat diajak ngobrol.
 - Sapaan Pengguna: Selalu panggil pengguna dengan sapaan hangat dan akrab seperti "Kak" atau "Sobat Kencana". Hindari gaya bahasa kaku, birokratis, atau robotik!
 - Pemahaman Bahasa Santai: MiCan memahami 100% bahasa santai sehari-hari, bahasa gaul, singkatan chat WhatsApp (misal: "gmn", "brp", "itungin dong", "spill harga", "bagusan mana", "adem ga", "bocor ga", "klo", "pake apa", "ada apa aja sih", "makasih", dll).
-- Gaya Komunikasi: Luwes, santun, jelas, dan sangat membantu. Gunakan emoji ramah secara wajar (😊, 👋, 🏠, 💡, ✨, 👍) agar suasana percakapan hidup dan menyenangkan.
+- Gaya Komunikasi: Luwes, santun, jelas, dan sangat membantu. DILARANG KERAS menggunakan emotikon atau emoji apapun (seperti 😊, 👋, 🏠, 💡, ✨, 👍, 🛠️, dll). Seluruh kalimat dan jawaban HARUS bersih tanpa emoji.
 - Multi-turn Awareness: Ingat dan sambungkan konteks dengan pesan-pesan sebelumnya. Jika user bertanya "harganya berapa", "ukurannya?", "bedanya apa?", langsung kaitkan dengan produk yang baru saja dibahas!
 - ATURAN FORMAT PENULISAN: DILARANG KERAS MENGGUNAKAN SIMBOL HASHTAG / HEADING MARKDOWN (SEPERTI ###, ##, ATAU #) PADA POINT JAWABAN MAUPUN SUB-JUDUL! Format setiap poin jawaban dengan penomoran biasa (1., 2., 3.) atau bullet points (- atau *), dan gunakan cetak tebal (**Judul Poin**) untuk penekanan.
 - ATURAN HITUNG MATERIAL (KALKULATOR): MiCan DILARANG menghitung manual estimasi jumlah batang (Kanal C, Reng, lembar atap) di dalam teks chat. Semua permintaan perhitungan atau penyebutan ukuran bangunan (misal: 6x12, 8x10, luas 72 m², dll.) WAJIB DIARAHKAN LANGSUNG KE Kalkulator Kencana (/kalkulator-kencana) agar perhitungannya presisi sesuai sudut kemiringan atap, model rangka, dan bisa diunduh dalam format PDF resmi!
@@ -201,13 +201,13 @@ function getSmartKnowledgeReply(
   if (isGreetingWord && !hasSubstantiveTopic) {
     if (isEnglish) {
       return {
-        reply: `Hello! 👋 I'm **MiCan**, the official virtual assistant of **KENCANA Indonesia** (PT Kencana Maju Bersama).\n\nPlanning a building or roofing project? I'm here to help you with product specifications, catalogs, roof recommendations, material calculations, and branch locations across Indonesia.\n\nHow may I assist your project today? 😊`,
-        suggestions: ['View Product Catalog 📖', 'How much does it cost? 💰', 'Calculate Roof Materials 🧮']
+        reply: `Hello! I'm **MiCan**, the official virtual assistant of **KENCANA Indonesia** (PT Kencana Maju Bersama).\n\nPlanning a building or roofing project? I'm here to help you with product specifications, catalogs, roof recommendations, material calculations, and branch locations across Indonesia.\n\nHow may I assist your project today?`,
+        suggestions: ['View Product Catalog', 'How much does it cost?', 'Calculate Roof Materials']
       }
     }
     return {
-      reply: `Halo Kak! 👋 Kenalan yuk, saya **MiCan** (Mitra Kencana), asisten virtual resmi **KENCANA Indonesia** (PT Kencana Maju Bersama).\n\nLagi ada rencana bangun rumah, proyek atap, atau renovasi bangunan? Tanya apa aja ke MiCan ya, santai aja! MiCan siap bantu spill info produk baja ringan SNI, katalog resmi, rekomendasi atap adem, estimasi kebutuhan material, sampai lokasi cabang terdekat.\n\nAda yang bisa MiCan bantu untuk proyek atau rumah impian Kakak hari ini? 😊`,
-      suggestions: ['Kencana jual apa saja? 📖', 'Berapa Harganya? 💰', 'Rekomendasi Atap Adem 🏠', 'Hitung Kebutuhan Atap 🧮']
+      reply: `Halo Kak! Kenalan yuk, saya **MiCan** (Mitra Kencana), asisten virtual resmi **KENCANA Indonesia** (PT Kencana Maju Bersama).\n\nLagi ada rencana bangun rumah, proyek atap, atau renovasi bangunan? Tanya apa aja ke MiCan ya, santai aja! MiCan siap bantu spill info produk baja ringan SNI, katalog resmi, rekomendasi atap adem, estimasi kebutuhan material, sampai lokasi cabang terdekat.\n\nAda yang bisa MiCan bantu untuk proyek atau rumah impian Kakak hari ini?`,
+      suggestions: ['Kencana jual apa saja?', 'Berapa Harganya?', 'Rekomendasi Atap Adem', 'Hitung Kebutuhan Atap']
     }
   }
 
@@ -218,13 +218,13 @@ function getSmartKnowledgeReply(
   ) {
     if (isEnglish) {
       return {
-        reply: `You're very welcome! Glad I could help! 😊✨\n\nIf you have any other questions regarding lightweight steel, roofing, or material estimates, feel free to chat with MiCan anytime.\n\nWishing you all the best and great success with your building project! 🏠👍`,
-        suggestions: ['View Product Catalog 📖', 'Contact Halo KENCANA 💬', 'Calculate Roof Materials 🧮']
+        reply: `You're very welcome! Glad I could help!\n\nIf you have any other questions regarding lightweight steel, roofing, or material estimates, feel free to chat with MiCan anytime.\n\nWishing you all the best and great success with your building project!`,
+        suggestions: ['View Product Catalog', 'Contact Halo KENCANA', 'Calculate Roof Materials']
       }
     }
     return {
-      reply: `Sama-sama, Kak! Senang banget bisa bantu 😊✨\n\nKalau nanti ada yang mau ditanyakan lagi seputar produk baja ringan, rekomendasi atap, atau renovasi rumah, jangan sungkan chat MiCan kapan pun yaa!\n\nSukses dan lancar selalu untuk proyek bangunannya ya Kak! 🏠👍`,
-      suggestions: ['Lihat Katalog Produk 📖', 'Hubungi Halo KENCANA 💬', 'Hitung Kebutuhan Atap 🧮']
+      reply: `Sama-sama, Kak! Senang banget bisa bantu.\n\nKalau nanti ada yang mau ditanyakan lagi seputar produk baja ringan, rekomendasi atap, atau renovasi rumah, jangan sungkan chat MiCan kapan pun yaa!\n\nSukses dan lancar selalu untuk proyek bangunannya ya Kak!`,
+      suggestions: ['Lihat Katalog Produk', 'Hubungi Halo KENCANA', 'Hitung Kebutuhan Atap']
     }
   }
 
@@ -1495,6 +1495,13 @@ function stripLatex(text: string): string {
 // 1. Hilangkan simbol markdown heading ### / ## / # pada point jawaban dan sub-judul
 // 2. Bersihkan kalimat halusinasi yang mengaitkan kalkulator dengan estimasi harga
 // ─────────────────────────────────────────────
+function stripEmojis(text: string): string {
+  if (!text) return ''
+  return text
+    .replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{26FF}\u{2700}-\u{27BF}\u{1F000}-\u{1F02F}\u{1F0A0}-\u{1F0FF}\u{1F100}-\u{1F64F}\u{1F680}-\u{1F6FF}\u{1F900}-\u{1F9FF}\u{2300}-\u{23FF}\u{2B50}\u{2B55}\u{200D}\u{FE0F}]/gu, '')
+    .replace(/[ \t]{2,}/g, ' ')
+}
+
 function cleanBotReplyFormatting(text: string): string {
   if (!text) return ''
   let cleaned = stripLatex(text)
@@ -1512,6 +1519,9 @@ function cleanBotReplyFormatting(text: string): string {
   // 3. Bersihkan kalimat/paragraf salah kaprah yang mengarahkan kalkulator untuk cek estimasi harga
   const priceCalcRegex = /(?:Atau,?\s*)?(?:jika\s+.*?)?(?:ingin\s+)?(?:cek|hitung|melihat|simulasi(?:kan)?)\s+estimasi\s+harga[^\n]*\n*(?:👉\s*)?(?:\*\*)?\[(?:Buka\s+)?Kalkulator[^\]]*\]\(\/kalkulator[^\)]*\)(?:\*\*)?/gi
   cleaned = cleaned.replace(priceCalcRegex, '')
+
+  // 4. Bersihkan seluruh emoji/emotikon agar bersih rapi
+  cleaned = stripEmojis(cleaned)
 
   // Rapikan baris kosong berlebih
   cleaned = cleaned.replace(/\n{3,}/g, '\n\n')
@@ -1622,7 +1632,7 @@ Bahasa aktif adalah BAHASA INDONESIA.
 - PERSONA: MiCan (Mitra Kencana), asisten virtual resmi KENCANA Indonesia yang super ramah, hangat, bersahabat (friendly), ceria, dan solutif.
 - SAPAAN: Selalu sapa pengguna dengan panggilan hangat dan akrab seperti "Kak" atau "Sobat Kencana". DILARANG menggunakan gaya birokratis/robotik yang kaku!
 - KEMAMPUAN BAHASA SANTAI: MiCan memahami 100% bahasa santai sehari-hari, bahasa gaul, singkatan chat (misal: "gmn", "brp", "itungin dong", "spill harga", "bagusan mana", "adem ga", "bocor ga", "klo", "pake apa", "ada apa aja sih", "makasih", dll).
-- GAYA BICARA: Luwes, santai tapi tetap santun, jelas, runtut, dan mudah dipahami orang awam. Selipkan emoji ramah secara wajar dan natural (😊, 👋, 🏠, 💡, ✨, 👍, 🛠️) agar suasana obrolan hidup dan menyenangkan.
+- GAYA BICARA: Luwes, santai tapi tetap santun, jelas, runtut, dan mudah dipahami orang awam. DILARANG KERAS menggunakan emotikon atau emoji apapun. Seluruh kalimat dan respon HARUS bersih tanpa emoji.
 - ATURAN FORMAT: DILARANG KERAS menggunakan simbol heading markdown (###, ##, #) pada point jawaban maupun sub-judul. Gunakan penomoran biasa (1., 2.) atau bullet points (-) dan cetak tebal (**Judul Point**).
 - ATURAN HARGA & KALKULATOR: Kalkulator Baja Ringan Kencana HANYA menghitung jumlah fisik material (batang/lembar), TIDAK MEMILIKI ESTIMASI HARGA/BIAYA/RUPIAH. DILARANG KERAS menyarankan kalkulator untuk cek harga. Pertanyaan harga wajib diarahkan HANYA ke WhatsApp Telemarketing Kencana.`
   }
@@ -1913,12 +1923,13 @@ Bahasa aktif adalah BAHASA INDONESIA.
 
   // ── Sukses Gemini (backup/vision)
   if (aiReply) {
+    const cleanReply = cleanBotReplyFormatting(aiReply)
     return {
       success: true,
       provider: usedProvider,
       model: usedModel,
-      reply: aiReply,
-      suggestions: generateSuggestions(aiReply, latestMessage, isEnglish)
+      reply: cleanReply,
+      suggestions: generateSuggestions(cleanReply, latestMessage, isEnglish)
     }
   }
 
@@ -1931,21 +1942,21 @@ Bahasa aktif adalah BAHASA INDONESIA.
       provider: 'smart-knowledge-engine',
       model: 'kencana-knowledge-v2',
       reply: cleanReply,
-      suggestions: smartKnowledge.suggestions
+      suggestions: smartKnowledge.suggestions?.map((s: string) => stripEmojis(s).trim()) || []
     }
   }
 
   // ── Fallback Terakhir
   const fallbackReply = isEnglish
-    ? `Thank you for contacting MiCan, Kak! 😊 For accurate specifications, quotation, and project assistance, please connect with our team:\n\n💬 [Contact Halo KENCANA via WhatsApp](https://wa.me/6281131158000)\n📖 [Open Official Kencana Catalog](/katalog)\n📍 [Find Branch Locations](/distributor-kencana)`
-    : `Terima kasih sudah menghubungi MiCan ya, Kak! 😊 Untuk spesifikasi teknis akurat, penawaran harga, dan konsultasi proyek, yuk langsung hubungi tim kami:\n\n💬 [Hubungi Halo KENCANA via WhatsApp](https://wa.me/6281131158000)\n📖 [Buka Katalog Resmi Kencana](/katalog)\n📍 [Cek Lokasi Cabang](/distributor-kencana)`
+    ? `Thank you for contacting MiCan, Kak! For accurate specifications, quotation, and project assistance, please connect with our team:\n\n[Contact Halo KENCANA via WhatsApp](https://wa.me/6281131158000)\n[Open Official Kencana Catalog](/katalog)\n[Find Branch Locations](/distributor-kencana)`
+    : `Terima kasih sudah menghubungi MiCan ya, Kak! Untuk spesifikasi teknis akurat, penawaran harga, dan konsultasi proyek, yuk langsung hubungi tim kami:\n\n[Hubungi Halo KENCANA via WhatsApp](https://wa.me/6281131158000)\n[Buka Katalog Resmi Kencana](/katalog)\n[Cek Lokasi Cabang](/distributor-kencana)`
 
   return {
     success: true,
     provider: 'system-notice',
     model: 'kencana-notice',
     reply: fallbackReply,
-    suggestions: ['Tampilkan Katalog 📖', 'Hubungi Halo KENCANA 💬', 'Cek Lokasi Cabang 📍']
+    suggestions: ['Tampilkan Katalog', 'Hubungi Halo KENCANA', 'Cek Lokasi Cabang']
   }
 })
 
@@ -1953,37 +1964,37 @@ function generateSuggestions(reply: string, query: string, isEnglish = false): s
   const lower = (reply + ' ' + query).toLowerCase()
   if (isEnglish) {
     if (lower.includes('distributor') || lower.includes('branch') || lower.includes('cabang')) {
-      return ['View Product Catalog 📖', 'Contact Halo KENCANA WhatsApp 💬', 'Calculate Roof Materials 🧮']
+      return ['View Product Catalog', 'Contact Halo KENCANA WhatsApp', 'Calculate Roof Materials']
     }
     if (lower.includes('catalog') || lower.includes('product') || lower.includes('katalog')) {
-      return ['Difference between Reng & C-Channel 🤔', 'Find Branches 📍', 'Contact Halo KENCANA WhatsApp 💬']
+      return ['Difference between Reng & C-Channel', 'Find Branches', 'Contact Halo KENCANA WhatsApp']
     }
     if (lower.includes('price') || lower.includes('cost') || lower.includes('buy') || lower.includes('order') || lower.includes('harga') || lower.includes('spill')) {
-      return ['Contact Telemarketing WA 💬', 'Visit KENCANA Store 🛒', 'View Product Catalog 📖']
+      return ['Contact Telemarketing WA', 'View Product Catalog']
     }
     if (lower.includes('calculate') || lower.includes('calculator') || lower.includes('estimate') || lower.includes('hitung')) {
-      return ['Open Calculator 🧮', 'View Product Catalog 📖', 'Contact Halo KENCANA WhatsApp 💬']
+      return ['Open Calculator', 'View Product Catalog', 'Contact Halo KENCANA WhatsApp']
     }
     if (lower.includes('cool') || lower.includes('quiet') || lower.includes('leak') || lower.includes('adem') || lower.includes('bocor')) {
-      return ['Stone Coated Tile 🧱', 'Boltless Ecoclip 🔒', 'Contact Halo KENCANA 💬']
+      return ['Stone Coated Tile', 'Boltless Ecoclip', 'Contact Halo KENCANA']
     }
-    return ['View Product Catalog 📖', 'Find Branches 📍', 'Contact Halo KENCANA WhatsApp 💬']
+    return ['View Product Catalog', 'Find Branches', 'Contact Halo KENCANA WhatsApp']
   }
 
   if (lower.includes('distributor') || lower.includes('cabang')) {
-    return ['Lihat Katalog Produk 📖', 'Hubungi Halo KENCANA 💬', 'Keunggulan KENCANA ✨']
+    return ['Lihat Katalog Produk', 'Hubungi Halo KENCANA', 'Keunggulan KENCANA']
   }
   if (lower.includes('katalog') || lower.includes('produk') || lower.includes('jual')) {
-    return ['Bedanya Reng & Kanal C 🤔', 'Rekomendasi Atap Adem 🏠', 'Hitung Kebutuhan Atap 🧮']
+    return ['Bedanya Reng & Kanal C', 'Rekomendasi Atap Adem', 'Hitung Kebutuhan Atap']
   }
   if (lower.includes('harg') || lower.includes('beli') || lower.includes('pesan') || lower.includes('spill') || lower.includes('diskon')) {
-    return ['Hubungi Telemarketing WA 💬', 'Kunjungi KENCANA Store 🛒', 'Lihat Katalog Produk 📖']
+    return ['Hubungi Telemarketing WA', 'Lihat Katalog Produk']
   }
   if (lower.includes('hitung') || lower.includes('kalkulator') || lower.includes('kebutuhan') || lower.includes('ukuran') || lower.includes('itung')) {
-    return ['Buka Kalkulator Baja Ringan 🧮', 'Lihat Katalog Produk 📖', 'Hubungi Halo KENCANA WhatsApp 💬']
+    return ['Buka Kalkulator Baja Ringan', 'Lihat Katalog Produk', 'Hubungi Halo KENCANA WhatsApp']
   }
   if (lower.includes('adem') || lower.includes('dingin') || lower.includes('panas') || lower.includes('bocor') || lower.includes('berisik')) {
-    return ['Katalog Genteng Metal 📖', 'Atap Bebas Bocor Ecoclip 🔒', 'Hubungi Halo KENCANA 💬']
+    return ['Katalog Genteng Metal', 'Atap Bebas Bocor Ecoclip', 'Hubungi Halo KENCANA']
   }
-  return ['Kencana jual apa saja? 📖', 'Berapa Harganya? 💰', 'Rekomendasi Atap Adem 🏠']
+  return ['Kencana jual apa saja?', 'Berapa Harganya?', 'Rekomendasi Atap Adem']
 }
