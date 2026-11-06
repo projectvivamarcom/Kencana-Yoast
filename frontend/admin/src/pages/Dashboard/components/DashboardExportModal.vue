@@ -14,8 +14,7 @@ import {
   Layers, 
   Compass, 
   CheckCircle2,
-  RefreshCw,
-  Sparkles
+  RefreshCw
 } from 'lucide-vue-next'
 
 const props = defineProps<{
@@ -289,14 +288,6 @@ const handleExport = () => {
               </div>
             </div>
           </div>
-        </div>
-
-        <!-- 3. Quality & Formatting Guarantee Badge -->
-        <div class="p-3 bg-slate-50 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-800 rounded-xl flex items-center space-x-2.5 text-xs text-slate-600 dark:text-slate-300">
-          <Sparkles class="w-4 h-4 text-amber-500 shrink-0" />
-          <span class="text-[11px] leading-relaxed">
-            <strong>Format Eksekutif Terstandarisasi:</strong> Setiap sheet dilengkapi kop judul resmi Kencana, header tabel warna charcoal/navy berteks putih, garis sel teratur, pemformatan angka/rupiah otomatis, serta pemisahan tabel yang rapi.
-          </span>
         </div>
       </div>
 
