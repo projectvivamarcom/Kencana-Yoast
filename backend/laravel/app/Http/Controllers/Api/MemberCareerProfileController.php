@@ -749,7 +749,8 @@ class MemberCareerProfileController extends Controller
     public function parseCv(Request $request): JsonResponse
     {
         $validator = Validator::make($request->all(), [
-            'cv_file' => ['required', 'file', 'mimes:pdf', 'max:5120'], // max 5MB
+            'cv_file'        => ['required', 'file', 'mimes:pdf', 'max:5120'], // max 5MB
+            'extracted_text' => ['nullable', 'string'],
         ], [
             'cv_file.required' => 'Berkas CV (PDF) wajib dipilih.',
             'cv_file.mimes'    => 'Berkas CV harus berformat PDF.',
@@ -767,6 +768,7 @@ class MemberCareerProfileController extends Controller
         $user = $request->user();
         $profile = $this->ensureProfile($user);
         $file = $request->file('cv_file');
+        $extractedText = $request->input('extracted_text');
 
         // Store file in storage/app/public/career/cv
         $storedPath = $file->store('career/cv', 'public');
@@ -779,32 +781,9 @@ class MemberCareerProfileController extends Controller
         $safeName = trim(preg_replace('/[^\w\s-]/u', '', $fullName)) ?: 'Pelamar';
         $cvFilename = "CV - {$safeName}.pdf";
 
-        // Call parse_cv.cjs script
-        $scriptPath = base_path('../../scripts/parse_cv.cjs');
-        if (!file_exists($scriptPath)) {
-            $scriptPath = base_path('scripts/parse_cv.cjs');
-        }
-
-        $parsedResult = null;
-        if (file_exists($scriptPath)) {
-            $cmd = 'node ' . escapeshellarg($scriptPath) . ' ' . escapeshellarg($realPath);
-            $output = shell_exec($cmd);
-            if ($output) {
-                $start = strpos($output, '{');
-                $end = strrpos($output, '}');
-                if ($start !== false && $end !== false) {
-                    $jsonStr = substr($output, $start, $end - $start + 1);
-                    $parsedResult = json_decode($jsonStr, true);
-                }
-            }
-        }
-
-        if (!$parsedResult || empty($parsedResult['success'])) {
-            return response()->json([
-                'status'  => 'error',
-                'message' => 'Gagal menganalisis dokumen CV. Pastikan file PDF tidak dikunci (password protected) dan dapat dibaca.',
-            ], 500);
-        }
+        // Parse with pure PHP CvParserService (compatible with Hostinger, cPanel, VPS, Local)
+        $parser = app(\App\Services\CvParserService::class);
+        $parsedResult = $parser->parse($realPath, $extractedText);
 
         $parsedData = $parsedResult['parsed'] ?? [];
         $provider = $parsedResult['provider'] ?? 'heuristics';

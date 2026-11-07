@@ -177,6 +177,32 @@ const onCvDrop = async (e: DragEvent) => {
   await processCvUpload(file)
 }
 
+const extractPdfTextInBrowser = async (file: File): Promise<string> => {
+  if (typeof window === 'undefined') return ''
+  try {
+    const pdfjs = await import('pdfjs-dist/build/pdf')
+    if (pdfjs.GlobalWorkerOptions) {
+      pdfjs.GlobalWorkerOptions.workerSrc = '/pdf.worker.min.js'
+    }
+    const arrayBuffer = await file.arrayBuffer()
+    const loadingTask = pdfjs.getDocument({ data: new Uint8Array(arrayBuffer) })
+    const pdfDoc = await loadingTask.promise
+    let fullText = ''
+    for (let i = 1; i <= pdfDoc.numPages; i++) {
+      const page = await pdfDoc.getPage(i)
+      const textContent = await page.getTextContent()
+      const pageText = textContent.items
+        .map((item: any) => item.str || '')
+        .join(' ')
+      fullText += pageText + '\n\n'
+    }
+    return fullText.trim()
+  } catch (e) {
+    console.warn('[CV Client Text Extract Error]:', e)
+    return ''
+  }
+}
+
 const processCvUpload = async (file: File) => {
   if (!file.name.toLowerCase().endsWith('.pdf') && file.type !== 'application/pdf') {
     showToast('error', 'Berkas CV harus dalam format PDF.')
@@ -192,7 +218,16 @@ const processCvUpload = async (file: File) => {
   cvParseError.value = null
 
   try {
-    const res = await parseCv(file)
+    // 1. Try extracting text client-side in browser (fast, zero server load, works on any hosting)
+    let extractedText = ''
+    try {
+      extractedText = await extractPdfTextInBrowser(file)
+    } catch {
+      // ignore, backend will fallback
+    }
+
+    // 2. Send file + extracted text to backend
+    const res = await parseCv(file, extractedText)
     if (res.success && res.data) {
       parsedCvData.value = res.data
       showToast('success', 'CV berhasil dianalisis! Silakan tinjau data yang diekstrak.')

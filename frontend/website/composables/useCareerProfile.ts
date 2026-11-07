@@ -649,11 +649,14 @@ export const useCareerProfile = () => {
   }
 
   // ── PARSE & APPLY CV (AUTO-FILL) ─────────────────────────
-  const parseCv = async (file: File) => {
+  const parseCv = async (file: File, extractedText?: string) => {
     isSaving.value = true
     try {
       const fd = new FormData()
       fd.append('cv_file', file)
+      if (extractedText && extractedText.trim()) {
+        fd.append('extracted_text', extractedText.trim())
+      }
 
       const res = await $fetch<{
         status: string
