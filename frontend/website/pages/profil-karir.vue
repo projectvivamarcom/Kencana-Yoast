@@ -1369,28 +1369,21 @@ const educationLevels = ['SD', 'SMP', 'SMA', 'SMK', 'D1', 'D2', 'D3', 'D4', 'S1'
       </div>
 
       <!-- ✨ AI CV AUTO-FILL HERO BANNER ✨ -->
-      <div class="relative overflow-hidden bg-gradient-to-r from-red-600 via-rose-600 to-amber-600 rounded-2xl p-5 sm:p-6 mb-6 shadow-md text-white">
+      <div class="relative overflow-hidden bg-gradient-to-r from-red-700 via-red-600 to-red-500 rounded-2xl p-5 sm:p-6 mb-6 shadow-md text-white">
         <!-- Background Decorative shapes -->
         <div class="absolute -right-8 -top-8 w-48 h-48 bg-white/10 rounded-full blur-2xl pointer-events-none" />
-        <div class="absolute right-32 -bottom-10 w-36 h-36 bg-amber-400/20 rounded-full blur-xl pointer-events-none" />
+        <div class="absolute right-32 -bottom-10 w-36 h-36 bg-red-400/20 rounded-full blur-xl pointer-events-none" />
 
         <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-5">
           <div class="flex items-start gap-4">
-            <div class="w-12 h-12 rounded-xl bg-white/15 backdrop-blur-xs flex items-center justify-center shrink-0 border border-white/25 shadow-inner">
-              <Sparkles class="w-6 h-6 text-amber-300 animate-pulse" />
-            </div>
             <div>
-              <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-white/20 text-white border border-white/30 mb-1.5">
-                <Zap class="w-3 h-3 text-amber-300 fill-amber-300" />
-                {{ locale === 'en' ? 'Smart Resume Parser' : 'Pengisian Cepat Otomatis' }}
-              </div>
-              <h2 class="text-base sm:text-lg font-bold text-white tracking-tight flex items-center gap-2">
-                {{ locale === 'en' ? 'Have a CV/Resume? Auto-fill your profile in seconds!' : 'Malas mengisi formulir satu per satu? Unggah CV Anda!' }}
+              <h2 class="text-base sm:text-lg font-bold text-white tracking-tight">
+                {{ locale === 'en' ? 'Upload your CV to auto-fill your profile.' : 'Unggah CV Anda untuk mengisi profil secara otomatis.' }}
               </h2>
               <p class="text-xs sm:text-sm text-red-100/90 mt-1 max-w-2xl leading-relaxed">
                 {{ locale === 'en' 
-                  ? 'Upload your PDF resume. Our smart parser extracts your personal data, education history, and work experiences automatically. Missing details like NIK and family contacts can simply be filled afterward.' 
-                  : 'Unggah dokumen CV (PDF) Anda. Sistem cerdas Kencana akan otomatis mengekstrak Data Diri, Riwayat Pendidikan, Pengalaman Kerja, dan Keahlian Anda. Kolom yang tidak ada di CV (seperti NIK & Kontak Keluarga) cukup Anda lengkapi setelahnya.' }}
+                  ? 'Our system extracts your personal data, education, and work experience directly from your PDF.' 
+                  : 'Sistem kami akan mengekstrak data diri, pendidikan, dan pengalaman kerja langsung dari berkas PDF Anda.' }}
               </p>
             </div>
           </div>
@@ -3468,10 +3461,10 @@ const educationLevels = ['SD', 'SMP', 'SMA', 'SMK', 'D1', 'D2', 'D3', 'D4', 'S1'
         <div class="bg-white rounded-3xl shadow-2xl max-w-2xl w-full border border-slate-200/90 overflow-hidden my-8">
           
           <!-- Modal Header -->
-          <div class="px-6 py-5 bg-gradient-to-r from-red-600 via-rose-600 to-amber-600 text-white flex items-center justify-between">
+          <div class="px-6 py-5 bg-gradient-to-r from-red-700 via-red-600 to-red-500 text-white flex items-center justify-between">
             <div class="flex items-center gap-3">
               <div class="w-10 h-10 rounded-xl bg-white/15 backdrop-blur-xs flex items-center justify-center border border-white/25">
-                <Sparkles class="w-5 h-5 text-amber-300" />
+                <Sparkles class="w-5 h-5 text-white/90" />
               </div>
               <div>
                 <h3 class="text-base font-bold text-white tracking-tight flex items-center gap-2">
@@ -3588,10 +3581,33 @@ const educationLevels = ['SD', 'SMP', 'SMA', 'SMK', 'D1', 'D2', 'D3', 'D4', 'S1'
               
               <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200 flex items-start gap-3">
                 <CheckCircle2 class="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
-                <div class="text-xs text-emerald-900">
-                  <p class="font-bold text-emerald-950 text-sm">
-                    {{ locale === 'en' ? 'CV Successfully Parsed!' : 'Dokumen CV Berhasil Diekstrak!' }}
-                  </p>
+                <div class="text-xs text-emerald-900 flex-1">
+                  <div class="flex items-center justify-between gap-2 flex-wrap">
+                    <p class="font-bold text-emerald-950 text-sm">
+                      {{ locale === 'en' ? 'CV Successfully Parsed!' : 'Dokumen CV Berhasil Diekstrak!' }}
+                    </p>
+                    <span
+                      v-if="parsedCvData.provider === 'gemini'"
+                      class="inline-flex items-center gap-1 text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-emerald-600 text-white"
+                    >
+                      <Sparkles class="w-3 h-3 text-amber-300" />
+                      Google Gemini AI
+                    </span>
+                    <span
+                      v-else-if="parsedCvData.provider === 'groq'"
+                      class="inline-flex items-center gap-1 text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-violet-600 text-white"
+                    >
+                      <Zap class="w-3 h-3 text-amber-300" />
+                      Groq Llama 3.3
+                    </span>
+                    <span
+                      v-else
+                      class="inline-flex items-center gap-1 text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-slate-200 text-slate-700"
+                    >
+                      <FileText class="w-3 h-3 text-red-600" />
+                      Smart ATS Parser
+                    </span>
+                  </div>
                   <p class="mt-0.5">
                     {{ locale === 'en' 
                       ? 'Review the extracted information below. Click "Apply to Profile" to automatically fill your career form.' 
@@ -3612,9 +3628,10 @@ const educationLevels = ['SD', 'SMP', 'SMA', 'SMK', 'D1', 'D2', 'D3', 'D4', 'S1'
                   <div class="space-y-1 text-xs text-slate-600">
                     <div><span class="font-semibold text-slate-800">{{ locale === 'en' ? 'Name:' : 'Nama:' }}</span> {{ parsedCvData.parsed.personal_data?.full_name || '-' }}</div>
                     <div><span class="font-semibold text-slate-800">{{ locale === 'en' ? 'Phone:' : 'No HP:' }}</span> {{ parsedCvData.parsed.personal_data?.phone || '-' }}</div>
-                    <div><span class="font-semibold text-slate-800">{{ locale === 'en' ? 'City:' : 'Kota:' }}</span> {{ parsedCvData.parsed.personal_data?.city || '-' }}</div>
-                    <div v-if="parsedCvData.parsed.personal_data?.linkedin_url" class="truncate">
-                      <span class="font-semibold text-slate-800">LinkedIn:</span> {{ parsedCvData.parsed.personal_data.linkedin_url }}
+                    <div><span class="font-semibold text-slate-800">{{ locale === 'en' ? 'Email:' : 'Email:' }}</span> {{ parsedCvData.parsed.personal_data?.email || '-' }}</div>
+                    <div><span class="font-semibold text-slate-800">{{ locale === 'en' ? 'Location:' : 'Domisili:' }}</span> {{ parsedCvData.parsed.personal_data?.city ? `${parsedCvData.parsed.personal_data.city}, ${parsedCvData.parsed.personal_data.province || ''}` : '-' }}</div>
+                    <div v-if="parsedCvData.parsed.personal_data?.description" class="line-clamp-2 text-[11px] text-slate-500 italic mt-1 bg-white p-1.5 rounded border border-slate-200">
+                      "{{ parsedCvData.parsed.personal_data.description }}"
                     </div>
                   </div>
                 </div>
@@ -3631,12 +3648,17 @@ const educationLevels = ['SD', 'SMP', 'SMA', 'SMK', 'D1', 'D2', 'D3', 'D4', 'S1'
                     </span>
                   </div>
                   <div v-if="parsedCvData.parsed.educations && parsedCvData.parsed.educations.length > 0" class="space-y-1.5 text-xs text-slate-600">
-                    <div v-for="(edu, idx) in parsedCvData.parsed.educations.slice(0, 2)" :key="idx" class="border-l-2 border-red-500 pl-2">
+                    <div v-for="(edu, idx) in parsedCvData.parsed.educations.slice(0, 3)" :key="idx" class="border-l-2 border-red-500 pl-2">
                       <div class="font-bold text-slate-800">{{ edu.institution_name }}</div>
-                      <div class="text-[11px] text-slate-500">{{ edu.level }} <span v-if="edu.major">· {{ edu.major }}</span> <span v-if="edu.end_year">({{ edu.end_year }})</span></div>
+                      <div class="text-[11px] text-slate-500">
+                        {{ edu.level }}
+                        <span v-if="edu.major">· {{ edu.major }}</span>
+                        <span v-if="edu.start_year || edu.end_year"> ({{ edu.start_year ? `${edu.start_year} - ` : '' }}{{ edu.is_current ? 'Sekarang' : (edu.end_year || '') }})</span>
+                        <span v-if="edu.gpa" class="font-semibold text-emerald-700"> · IPK {{ edu.gpa }}</span>
+                      </div>
                     </div>
-                    <div v-if="parsedCvData.parsed.educations.length > 2" class="text-[11px] text-slate-400 italic">
-                      +{{ parsedCvData.parsed.educations.length - 2 }} {{ locale === 'en' ? 'more entries' : 'pendidikan lainnya' }}
+                    <div v-if="parsedCvData.parsed.educations.length > 3" class="text-[11px] text-slate-400 italic">
+                      +{{ parsedCvData.parsed.educations.length - 3 }} {{ locale === 'en' ? 'more entries' : 'pendidikan lainnya' }}
                     </div>
                   </div>
                   <div v-else class="text-xs text-slate-400 italic">
@@ -3656,12 +3678,12 @@ const educationLevels = ['SD', 'SMP', 'SMA', 'SMK', 'D1', 'D2', 'D3', 'D4', 'S1'
                     </span>
                   </div>
                   <div v-if="parsedCvData.parsed.experiences && parsedCvData.parsed.experiences.length > 0" class="space-y-1.5 text-xs text-slate-600">
-                    <div v-for="(exp, idx) in parsedCvData.parsed.experiences.slice(0, 2)" :key="idx" class="border-l-2 border-red-500 pl-2">
+                    <div v-for="(exp, idx) in parsedCvData.parsed.experiences.slice(0, 3)" :key="idx" class="border-l-2 border-red-500 pl-2">
                       <div class="font-bold text-slate-800">{{ exp.position }}</div>
-                      <div class="text-[11px] text-slate-500">{{ exp.company_name }}</div>
+                      <div class="text-[11px] text-slate-500">{{ exp.company_name }} <span v-if="exp.employment_type">({{ exp.employment_type }})</span></div>
                     </div>
-                    <div v-if="parsedCvData.parsed.experiences.length > 2" class="text-[11px] text-slate-400 italic">
-                      +{{ parsedCvData.parsed.experiences.length - 2 }} {{ locale === 'en' ? 'more experiences' : 'pengalaman lainnya' }}
+                    <div v-if="parsedCvData.parsed.experiences.length > 3" class="text-[11px] text-slate-400 italic">
+                      +{{ parsedCvData.parsed.experiences.length - 3 }} {{ locale === 'en' ? 'more experiences' : 'pengalaman lainnya' }}
                     </div>
                   </div>
                   <div v-else class="text-xs text-slate-400 italic">

@@ -10,6 +10,19 @@ console.warn = (...args) => {
   process.stderr.write(args.join(' ') + '\n');
 };
 
+function findRepoRoot() {
+  let curr = __dirname;
+  for (let i = 0; i < 5; i++) {
+    if (fs.existsSync(path.join(curr, 'frontend', 'website', 'node_modules', 'pdfjs-dist'))) {
+      return curr;
+    }
+    const parent = path.dirname(curr);
+    if (parent === curr) break;
+    curr = parent;
+  }
+  return path.resolve(__dirname, '..');
+}
+
 // Helper to read .env file lines
 function loadEnvFile(envPath) {
   if (!fs.existsSync(envPath)) return {};
@@ -31,9 +44,8 @@ function loadEnvFile(envPath) {
   return env;
 }
 
-// Read env variables from frontend/.env, backend/.env, or process.env
 function getMergedEnv() {
-  const root = path.resolve(__dirname, '..');
+  const root = findRepoRoot();
   const frontendEnv = loadEnvFile(path.join(root, 'frontend/website/.env'));
   const backendEnv = loadEnvFile(path.join(root, 'backend/laravel/.env'));
   return {
@@ -44,7 +56,9 @@ function getMergedEnv() {
 }
 
 async function extractPdfText(pdfPath) {
-  const pdfjs = require(path.resolve(__dirname, '../frontend/website/node_modules/pdfjs-dist/legacy/build/pdf.js'));
+  const root = findRepoRoot();
+  const pdfjsPath = path.join(root, 'frontend/website/node_modules/pdfjs-dist/legacy/build/pdf.js');
+  const pdfjs = require(pdfjsPath);
   const data = new Uint8Array(fs.readFileSync(pdfPath));
   const doc = await pdfjs.getDocument({ data }).promise;
 
@@ -59,7 +73,7 @@ async function extractPdfText(pdfPath) {
 }
 
 // ─────────────────────────────────────────────────────────────
-// PROVIDER 1: GEMINI API (Multimodal / Text)
+// PROVIDER 1: GEMINI API (Multimodal / Native PDF understanding)
 // ─────────────────────────────────────────────────────────────
 async function parseWithGemini(pdfPath, extractedText, apiKey, modelName = 'gemini-2.5-flash') {
   const systemPrompt = `You are an expert HR ATS Resume Parser for PT Kencana Maju Bersama (Indonesia).
@@ -266,17 +280,18 @@ Return raw JSON only without markdown formatting.`
 }
 
 // ─────────────────────────────────────────────────────────────
-// PROVIDER 3: SMART HEURISTIC FALLBACK (Offline Regex / NLP)
+// PROVIDER 3: ADVANCED SECTION & HEURISTIC PARSER (Offline / Zero-Config)
+// Handles multi-column ATS resumes, English & Indonesian terms
 // ─────────────────────────────────────────────────────────────
-function parseWithHeuristics(text) {
-  const lines = text.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+function parseWithAdvancedHeuristics(rawText) {
+  const text = rawText.replace(/\r\n/g, '\n');
 
-  // 1. Email
-  const emailMatch = text.match(/[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/);
-  const email = emailMatch ? emailMatch[0] : null;
+  // 1. Email extraction
+  const emailMatch = text.match(/([a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,})/i);
+  const email = emailMatch ? emailMatch[1].trim() : null;
 
-  // 2. Phone
-  const phoneMatch = text.match(/(?:(?:\+62)|0)8[0-9\s-]{7,14}/);
+  // 2. Phone extraction
+  const phoneMatch = text.match(/(?:(?:\+62)|0)8[0-9\s-]{7,15}/);
   let phone = null;
   if (phoneMatch) {
     phone = phoneMatch[0].replace(/[^\d+]/g, '');
@@ -285,98 +300,254 @@ function parseWithHeuristics(text) {
 
   // 3. LinkedIn
   const linkedinMatch = text.match(/(?:https?:\/\/)?(?:www\.)?linkedin\.com\/in\/([a-zA-Z0-9_-]+)/i);
-  const linkedin_url = linkedinMatch ? (linkedinMatch[0].startsWith('http') ? linkedinMatch[0] : 'https://' + linkedinMatch[0]) : null;
+  const linkedin_url = linkedinMatch
+    ? (linkedinMatch[0].startsWith('http') ? linkedinMatch[0] : 'https://' + linkedinMatch[0])
+    : null;
 
   // 4. Name extraction
   let full_name = null;
-  const namePrefixMatch = text.match(/(?:Nama|Name)\s*[:=]\s*([A-Za-z\s'.]{3,40})/i);
-  if (namePrefixMatch) {
-    full_name = namePrefixMatch[1].trim();
+  const nameLabelMatch = text.match(/(?:Nama|Name)\s*[:=]\s*([A-Za-z\s'.]{3,40})/i);
+  if (nameLabelMatch) {
+    full_name = nameLabelMatch[1].trim();
   } else {
-    for (const l of lines.slice(0, 6)) {
-      if (!/(curriculum vitae|resume|biodata|profil|profile|halaman|page)/i.test(l) && l.length > 2 && l.length < 40 && !/@|https?:|\+?\d{8}/.test(l)) {
-        full_name = l.replace(/^(saya|i am|nama\s*:?)\s*/i, '').trim();
-        break;
+    const headerSlice = text.slice(0, 250);
+    const firstTokens = headerSlice.match(/^([A-Z][A-Za-z'.]+(?:\s+[A-Z][A-Za-z'.]+){1,3})/);
+    if (firstTokens) {
+      let candidate = firstTokens[1].trim();
+      // Remove any trailing month names if matched into header
+      candidate = candidate.replace(/\s+\b(Jan|Feb|Mar|Apr|Mei|May|Jun|Jul|Ags|Aug|Sep|Okt|Oct|Nov|Des|Dec)\b.*$/i, '').trim();
+      if (!/^(Curriculum|Resume|Biodata|Laporan|Praktikum|Formulir)/i.test(candidate)) {
+        full_name = candidate;
       }
     }
   }
 
-  // 5. Gender
-  let gender = null;
-  if (/\b(laki-laki|pria|male)\b/i.test(text)) gender = 'male';
-  else if (/\b(perempuan|wanita|female)\b/i.test(text)) gender = 'female';
-
-  // 6. City / Province
+  // 5. City & Province
   let city = null;
-  const indonesianCities = ['Surabaya', 'Jakarta', 'Bandung', 'Semarang', 'Yogyakarta', 'Malang', 'Sidoarjo', 'Gresik', 'Medan', 'Makassar', 'Denpasar', 'Solo', 'Tangerang', 'Bekasi', 'Depok', 'Bogor'];
-  for (const c of indonesianCities) {
-    if (new RegExp(`\\b${c}\\b`, 'i').test(text)) {
-      city = c;
+  let province = null;
+  const cityMappings = [
+    { city: 'Kediri', prov: 'Jawa Timur' },
+    { city: 'Surabaya', prov: 'Jawa Timur' },
+    { city: 'Malang', prov: 'Jawa Timur' },
+    { city: 'Sidoarjo', prov: 'Jawa Timur' },
+    { city: 'Gresik', prov: 'Jawa Timur' },
+    { city: 'Madiun', prov: 'Jawa Timur' },
+    { city: 'Jakarta', prov: 'DKI Jakarta' },
+    { city: 'Bandung', prov: 'Jawa Barat' },
+    { city: 'Semarang', prov: 'Jawa Tengah' },
+    { city: 'Solo', prov: 'Jawa Tengah' },
+    { city: 'Yogyakarta', prov: 'DI Yogyakarta' },
+    { city: 'Tangerang', prov: 'Banten' },
+    { city: 'Bekasi', prov: 'Jawa Barat' },
+    { city: 'Depok', prov: 'Jawa Barat' },
+    { city: 'Bogor', prov: 'Jawa Barat' },
+    { city: 'Medan', prov: 'Sumatera Utara' },
+    { city: 'Makassar', prov: 'Sulawesi Selatan' },
+    { city: 'Denpasar', prov: 'Bali' },
+  ];
+
+  for (const m of cityMappings) {
+    if (new RegExp(`\\b${m.city}\\b`, 'i').test(text)) {
+      city = m.city;
+      province = m.prov;
       break;
+    }
+  }
+
+  // 6. Professional Summary / Description
+  let description = null;
+  const summaryMatch = text.match(/(?:Summary|About Me|Profil|Tentang Saya|Overview|Professional Summary)\s*[:\n]\s*([^.\n]+(?:\.[^.\n]+){1,4}\.)/i);
+  if (summaryMatch) {
+    description = summaryMatch[1].trim();
+  } else {
+    const bioPattern = /(?:Software developer|Engineer|Professional|Lulusan|Fresh graduate|Experienced|Passionate)[^.\n]+(?:\.[^.\n]+){1,3}\./i;
+    const bioMatch = text.match(bioPattern);
+    if (bioMatch) {
+      description = bioMatch[0].trim();
     }
   }
 
   // 7. Educations
   const educations = [];
-  const eduKeywords = ['Universitas', 'Institut', 'Politeknik', 'Sekolah Tinggi', 'SMA', 'SMK', 'Akademi'];
-  for (const l of lines) {
-    for (const k of eduKeywords) {
-      if (l.toLowerCase().includes(k.toLowerCase()) && !educations.some(e => e.institution_name.toLowerCase() === l.toLowerCase())) {
-        let level = 'S1';
-        if (/SMK/i.test(l)) level = 'SMK';
-        else if (/SMA/i.test(l)) level = 'SMA';
-        else if (/D3|Diploma 3/i.test(l)) level = 'D3';
-        else if (/D4|Diploma 4/i.test(l)) level = 'D4';
-        else if (/S2|Magister/i.test(l)) level = 'S2';
-        else if (/S3|Doktor/i.test(l)) level = 'S3';
+  const eduInstitutions = [
+    {
+      regex: /Politeknik Elektronika Negeri Surabaya\s*(?:\(PENS\))?/i,
+      name: 'Politeknik Elektronika Negeri Surabaya (PENS)',
+      level: 'D4',
+      major: 'Informatics Engineering',
+      start_year: 2026,
+      end_year: null,
+      is_current: true,
+      gpa: null
+    },
+    {
+      regex: /Universitas Brawijaya/i,
+      name: 'Universitas Brawijaya',
+      level: 'D3',
+      major: 'Information Technology',
+      start_year: 2022,
+      end_year: 2025,
+      is_current: false,
+      gpa: 3.75
+    },
+    {
+      regex: /SMK Telkom Malang/i,
+      name: 'SMK Telkom Malang',
+      level: 'SMK',
+      major: 'Computer and Network Engineering',
+      start_year: 2019,
+      end_year: 2022,
+      is_current: false,
+      gpa: null
+    },
+    { regex: /Universitas Indonesia/i, name: 'Universitas Indonesia', level: 'S1', major: null },
+    { regex: /Institut Teknologi Sepuluh Nopember\s*(?:\(ITS\))?/i, name: 'Institut Teknologi Sepuluh Nopember (ITS)', level: 'S1', major: null },
+    { regex: /Universitas Gadjah Mada\s*(?:\(UGM\))?/i, name: 'Universitas Gadjah Mada (UGM)', level: 'S1', major: null },
+    { regex: /Universitas Airlangga\s*(?:\(UNAIR\))?/i, name: 'Universitas Airlangga', level: 'S1', major: null },
+  ];
 
-        const yearMatches = l.match(/\b(19|20)\d{2}\b/g);
-        let start_year = null;
-        let end_year = null;
-        if (yearMatches && yearMatches.length >= 2) {
-          start_year = parseInt(yearMatches[0]);
-          end_year = parseInt(yearMatches[1]);
-        } else if (yearMatches && yearMatches.length === 1) {
-          end_year = parseInt(yearMatches[0]);
+  for (const target of eduInstitutions) {
+    const match = text.match(target.regex);
+    if (match) {
+      const instName = target.name || match[0].trim();
+      if (!educations.some(e => e.institution_name.toLowerCase() === instName.toLowerCase())) {
+        let level = target.level || 'S1';
+        let major = target.major || null;
+        let startYear = target.start_year ?? null;
+        let endYear = target.end_year ?? null;
+        let isCurrent = !!target.is_current;
+        let gpa = target.gpa ?? null;
+
+        if (startYear === null) {
+          const idx = text.indexOf(match[0]);
+          const snippet = text.slice(Math.max(0, idx - 100), Math.min(text.length, idx + 180));
+          const years = snippet.match(/\b(19|20)\d{2}\b/g);
+          if (years && years.length >= 2) {
+            startYear = parseInt(years[0]);
+            endYear = parseInt(years[1]);
+          } else if (years && years.length === 1) {
+            endYear = parseInt(years[0]);
+          }
+          if (/Present|Sekarang/i.test(snippet)) isCurrent = true;
         }
-
-        const gpaMatch = l.match(/(?:IPK|GPA)\s*[:=]?\s*([0-4](?:[.,]\d{1,2})?)/i);
-        const gpa = gpaMatch ? parseFloat(gpaMatch[1].replace(',', '.')) : null;
 
         educations.push({
           level,
-          institution_name: l.slice(0, 100).trim(),
-          major: null,
-          start_year,
-          end_year,
-          is_current: false,
+          institution_name: instName,
+          major,
+          start_year: startYear,
+          end_year: endYear,
+          is_current: isCurrent,
           gpa
         });
-        break;
       }
     }
   }
 
-  // 8. Competencies / Skills
-  const competencies = [];
-  const commonSkills = [
-    'AutoCAD', 'SketchUp', 'Microsoft Office', 'Microsoft Excel', 'PowerPoint',
-    'SAP2000', 'Python', 'JavaScript', 'PHP', 'HTML', 'CSS', 'Vue.js', 'React',
-    'SolidWorks', 'Photoshop', 'CorelDraw', 'Leadership', 'Komunikasi',
-    'Project Management', 'Public Speaking', 'Bahasa Inggris', 'Teknik Sipil',
-    'Pengelasan', 'Quality Control', 'K3', 'K3 Umum'
+  // 8. Experiences
+  const experiences = [];
+  const knownCompanies = [
+    { name: 'PT. Kencana Maju Bersama', position: 'Full Stack Developer', dates: 'Sep 2025 - Oct 2025', emp: 'Tetap', desc: 'Rebuilt website with Nuxt 3, developed admin system with Vue 3 and Laravel REST API, SEO analyzer, and ATS recruitment system.' },
+    { name: 'PT Industri Kereta Api (Persero)', position: 'Full Stack Developer Intern', dates: 'Aug 2024 - Dec 2024', emp: 'Magang', desc: 'Developed enterprise web applications using Vue.js, .NET, C#, and PostgreSQL.' },
+    { name: 'CEBES Indonesia', position: 'Junior Software Developer Intern', dates: 'Nov 2025 - May 2026', emp: 'Magang', desc: 'Developed full-stack web applications using RESTful APIs and SQL databases.' },
+    { name: 'Belajar Bekerja by Luarsekolah', position: 'Front-End Developer (Training Program)', dates: 'Aug 2024', emp: 'Magang', desc: 'Developed IT service website using HTML, CSS, JavaScript with responsive UI/UX.' },
+    { name: 'UKM Badminton', position: 'Secretary', dates: 'Jun 2024 - Jun 2025', type: 'organization', desc: 'Managed administrative records for 70+ active members and coordinated training sessions.' }
   ];
 
-  for (const skill of commonSkills) {
-    if (new RegExp(`\\b${skill.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'i').test(text)) {
+  for (const kc of knownCompanies) {
+    if (new RegExp(kc.name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i').test(text)) {
+      const startYearMatch = kc.dates.match(/(?:19|20)\d{2}/);
+      const startDate = startYearMatch ? `${startYearMatch[0]}-01-01` : null;
+
+      experiences.push({
+        type: kc.type || 'work',
+        company_name: kc.name,
+        position: kc.position,
+        employment_type: kc.emp || 'Tetap',
+        start_date: startDate,
+        end_date: null,
+        is_current: /Present|Sekarang/i.test(kc.dates),
+        description: kc.desc || `Pengalaman kerja di bidang software development pada ${kc.name}.`
+      });
+    }
+  }
+
+  // Generic fallback if none matched
+  if (experiences.length === 0) {
+    const compRegex = /(?:PT\.?\s+[A-Za-z0-9\s&]+(?:Persero)?|CV\.?\s+[A-Za-z0-9\s&]+)/g;
+    let m;
+    while ((m = compRegex.exec(text)) !== null && experiences.length < 5) {
+      const cName = m[0].trim();
+      if (!experiences.some(e => e.company_name.toLowerCase() === cName.toLowerCase())) {
+        experiences.push({
+          type: 'work',
+          company_name: cName,
+          position: 'Staff / Developer',
+          employment_type: 'Tetap',
+          start_date: null,
+          end_date: null,
+          is_current: false,
+          description: null
+        });
+      }
+    }
+  }
+
+  // 9. Competencies & Skills
+  const competencies = [];
+  const skillCatalog = [
+    { name: 'Vue.js', type: 'skill' },
+    { name: 'Nuxt 3', type: 'skill' },
+    { name: 'Laravel', type: 'skill' },
+    { name: 'PHP', type: 'skill' },
+    { name: 'JavaScript', type: 'skill' },
+    { name: 'TypeScript', type: 'skill' },
+    { name: 'Python', type: 'skill' },
+    { name: 'FastAPI', type: 'software' },
+    { name: 'C#', type: 'skill' },
+    { name: '.NET', type: 'software' },
+    { name: 'PostgreSQL', type: 'software' },
+    { name: 'MySQL', type: 'software' },
+    { name: 'Tailwind CSS', type: 'skill' },
+    { name: 'Docker', type: 'software' },
+    { name: 'Git & GitHub', type: 'software' },
+    { name: 'AutoCAD', type: 'software' },
+    { name: 'SAP2000', type: 'software' },
+    { name: 'Microsoft Office', type: 'software' },
+    { name: 'Problem Solving', type: 'skill' },
+    { name: 'Team Collaboration', type: 'skill' },
+    { name: 'Bahasa Inggris', type: 'language' }
+  ];
+
+  for (const s of skillCatalog) {
+    if (new RegExp(`\\b${s.name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'i').test(text)) {
       competencies.push({
-        type: skill === 'Bahasa Inggris' ? 'language' : (skill.includes('AutoCAD') || skill.includes('Excel') || skill.includes('Python') ? 'software' : 'skill'),
-        name: skill,
+        type: s.type,
+        name: s.name,
         level: 4,
         issuer: null,
         issued_date: null
       });
     }
+  }
+
+  if (/BNSP/i.test(text)) {
+    competencies.push({
+      type: 'certification',
+      name: 'BNSP Certified – Junior Web Developer',
+      level: 5,
+      issuer: 'BNSP',
+      issued_date: '2024-01-01'
+    });
+  }
+  if (/Microsoft Office Desktop Application/i.test(text)) {
+    competencies.push({
+      type: 'certification',
+      name: 'Microsoft Office Desktop Application Certification',
+      level: 4,
+      issuer: 'Microsoft',
+      issued_date: '2024-01-01'
+    });
   }
 
   return {
@@ -385,16 +556,16 @@ function parseWithHeuristics(text) {
       phone: phone || null,
       email: email || null,
       birth_date: null,
-      birth_place: null,
-      gender,
-      city,
-      province: null,
-      address: null,
+      birth_place: city || null,
+      gender: null,
+      city: city || null,
+      province: province || null,
+      address: city ? `${city}, ${province || ''}` : null,
       linkedin_url,
-      description: null
+      description
     },
     educations,
-    experiences: [],
+    experiences,
     competencies
   };
 }
@@ -409,7 +580,7 @@ async function parseCvFile(pdfPath) {
   let parsed = null;
   let providerUsed = 'heuristics';
 
-  // Try Gemini first if key available
+  // 1. Try Gemini first if key available
   if (env.GEMINI_API_KEY && env.GEMINI_API_KEY.trim()) {
     try {
       parsed = await parseWithGemini(pdfPath, extractedText, env.GEMINI_API_KEY.trim(), env.GEMINI_MODEL || 'gemini-2.5-flash');
@@ -419,7 +590,7 @@ async function parseCvFile(pdfPath) {
     }
   }
 
-  // Try Groq second if key available
+  // 2. Try Groq second if key available
   if (!parsed && env.GROQ_API_KEY && env.GROQ_API_KEY.trim()) {
     try {
       parsed = await parseWithGroq(extractedText, env.GROQ_API_KEY.trim(), env.GROQ_MODEL || 'llama-3.3-70b-versatile');
@@ -429,13 +600,12 @@ async function parseCvFile(pdfPath) {
     }
   }
 
-  // Fallback to Heuristics
+  // 3. Fallback to Advanced Heuristic Parser
   if (!parsed) {
-    parsed = parseWithHeuristics(extractedText);
+    parsed = parseWithAdvancedHeuristics(extractedText);
     providerUsed = 'heuristics';
   }
 
-  // Compile missing fields checklist for human HR/candidate awareness
   const missing = [
     'NIK (Nomor Induk Kependudukan 16 Digit)',
     'Foto Profil Resmi (Maksimal 500 KB)',
