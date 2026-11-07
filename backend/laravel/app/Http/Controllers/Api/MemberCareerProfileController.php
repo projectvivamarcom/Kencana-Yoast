@@ -741,6 +741,246 @@ class MemberCareerProfileController extends Controller
         ]);
     }
 
+    // ─── CV AUTO-FILL & PARSING ────────────────────────────────
+
+    /**
+     * Upload and parse CV (PDF) to auto-fill career profile.
+     */
+    public function parseCv(Request $request): JsonResponse
+    {
+        $validator = Validator::make($request->all(), [
+            'cv_file' => ['required', 'file', 'mimes:pdf', 'max:5120'], // max 5MB
+        ], [
+            'cv_file.required' => 'Berkas CV (PDF) wajib dipilih.',
+            'cv_file.mimes'    => 'Berkas CV harus berformat PDF.',
+            'cv_file.max'      => 'Ukuran berkas CV maksimal 5MB.',
+        ]);
+
+        if ($validator->fails()) {
+            return response()->json([
+                'status'  => 'error',
+                'message' => $validator->errors()->first(),
+                'errors'  => $validator->errors()
+            ], 422);
+        }
+
+        $user = $request->user();
+        $profile = $this->ensureProfile($user);
+        $file = $request->file('cv_file');
+
+        // Store file in storage/app/public/career/cv
+        $storedPath = $file->store('career/cv', 'public');
+        $publicCvPath = '/storage/' . $storedPath;
+        $realPath = Storage::disk('public')->path($storedPath);
+
+        // Standardized naming
+        $profile->loadMissing('personalData');
+        $fullName = $profile->personalData?->full_name ?? $user->name ?? 'Pelamar';
+        $safeName = trim(preg_replace('/[^\w\s-]/u', '', $fullName)) ?: 'Pelamar';
+        $cvFilename = "CV - {$safeName}.pdf";
+
+        // Call parse_cv.cjs script
+        $scriptPath = base_path('../../scripts/parse_cv.cjs');
+        if (!file_exists($scriptPath)) {
+            $scriptPath = base_path('scripts/parse_cv.cjs');
+        }
+
+        $parsedResult = null;
+        if (file_exists($scriptPath)) {
+            $cmd = 'node ' . escapeshellarg($scriptPath) . ' ' . escapeshellarg($realPath);
+            $output = shell_exec($cmd);
+            if ($output) {
+                $start = strpos($output, '{');
+                $end = strrpos($output, '}');
+                if ($start !== false && $end !== false) {
+                    $jsonStr = substr($output, $start, $end - $start + 1);
+                    $parsedResult = json_decode($jsonStr, true);
+                }
+            }
+        }
+
+        if (!$parsedResult || empty($parsedResult['success'])) {
+            return response()->json([
+                'status'  => 'error',
+                'message' => 'Gagal menganalisis dokumen CV. Pastikan file PDF tidak dikunci (password protected) dan dapat dibaca.',
+            ], 500);
+        }
+
+        $parsedData = $parsedResult['parsed'] ?? [];
+        $provider = $parsedResult['provider'] ?? 'heuristics';
+        $missingFields = $parsedResult['missing_fields'] ?? [];
+
+        // Save CV path in CareerAdditionalInfo so it's persisted immediately
+        CareerAdditionalInfo::updateOrCreate(
+            ['career_profile_id' => $profile->id],
+            [
+                'cv_path'     => $publicCvPath,
+                'cv_filename' => $cvFilename,
+            ]
+        );
+
+        return response()->json([
+            'status'  => 'success',
+            'message' => 'Dokumen CV berhasil dianalisis.',
+            'data'    => [
+                'provider'       => $provider,
+                'parsed'         => $parsedData,
+                'missing_fields' => $missingFields,
+                'cv_path'        => $publicCvPath,
+                'cv_filename'    => $cvFilename,
+            ]
+        ]);
+    }
+
+    /**
+     * Apply parsed CV data to career profile.
+     */
+    public function applyParsedCv(Request $request): JsonResponse
+    {
+        $user = $request->user();
+        $profile = $this->ensureProfile($user);
+
+        $replaceExisting = $request->boolean('replace_existing', true);
+        $personalData = $request->input('personal_data', []);
+        $educations = $request->input('educations', []);
+        $experiences = $request->input('experiences', []);
+        $competencies = $request->input('competencies', []);
+        $cvPath = $request->input('cv_path');
+        $cvFilename = $request->input('cv_filename');
+
+        DB::beginTransaction();
+        try {
+            // 1. Update Personal Data
+            if (!empty($personalData) && is_array($personalData)) {
+                $p = CareerPersonalData::firstOrNew(['career_profile_id' => $profile->id]);
+                if (!empty($personalData['full_name'])) $p->full_name = trim($personalData['full_name']);
+                if (!empty($personalData['phone'])) $p->phone = trim($personalData['phone']);
+                if (!empty($personalData['birth_date'])) $p->birth_date = $personalData['birth_date'];
+                if (!empty($personalData['birth_place'])) $p->birth_place = trim($personalData['birth_place']);
+                if (!empty($personalData['gender']) && in_array($personalData['gender'], ['male', 'female'])) {
+                    $p->gender = $personalData['gender'];
+                }
+                if (!empty($personalData['city'])) $p->city = trim($personalData['city']);
+                if (!empty($personalData['province'])) $p->province = trim($personalData['province']);
+                if (!empty($personalData['address'])) $p->address = trim($personalData['address']);
+                if (!empty($personalData['linkedin_url'])) $p->linkedin_url = trim($personalData['linkedin_url']);
+                if (!empty($personalData['description'])) $p->description = trim($personalData['description']);
+                
+                if (empty($p->full_name)) {
+                    $p->full_name = $user->name ?? 'Pelamar';
+                }
+                $p->save();
+            }
+
+            // 2. Educations
+            if (!empty($educations) && is_array($educations)) {
+                if ($replaceExisting) {
+                    CareerEducation::where('career_profile_id', $profile->id)->delete();
+                }
+                foreach ($educations as $edu) {
+                    if (empty($edu['institution_name'])) continue;
+                    $level = in_array($edu['level'] ?? '', ['SD','SMP','SMA','SMK','D1','D2','D3','D4','S1','S2','S3'])
+                        ? $edu['level']
+                        : 'S1';
+                    CareerEducation::create([
+                        'career_profile_id' => $profile->id,
+                        'level'            => $level,
+                        'institution_name' => mb_substr(trim($edu['institution_name']), 0, 200),
+                        'major'            => !empty($edu['major']) ? mb_substr(trim($edu['major']), 0, 150) : null,
+                        'start_year'       => !empty($edu['start_year']) ? (int) $edu['start_year'] : null,
+                        'end_year'         => !empty($edu['end_year']) ? (int) $edu['end_year'] : null,
+                        'is_current'       => !empty($edu['is_current']),
+                        'gpa'              => isset($edu['gpa']) ? (float) $edu['gpa'] : null,
+                        'gpa_max'          => isset($edu['gpa_max']) ? (float) $edu['gpa_max'] : 4.0,
+                    ]);
+                }
+            }
+
+            // 3. Experiences
+            if (!empty($experiences) && is_array($experiences)) {
+                if ($replaceExisting) {
+                    CareerExperience::where('career_profile_id', $profile->id)->delete();
+                }
+                foreach ($experiences as $exp) {
+                    if (empty($exp['company_name']) && empty($exp['position'])) continue;
+                    $type = in_array($exp['type'] ?? '', ['work', 'organization']) ? $exp['type'] : 'work';
+                    CareerExperience::create([
+                        'career_profile_id' => $profile->id,
+                        'type'              => $type,
+                        'company_name'      => mb_substr(trim($exp['company_name'] ?? 'Perusahaan'), 0, 200),
+                        'position'          => mb_substr(trim($exp['position'] ?? 'Posisi'), 0, 150),
+                        'employment_type'   => !empty($exp['employment_type']) ? mb_substr(trim($exp['employment_type']), 0, 30) : null,
+                        'start_date'        => !empty($exp['start_date']) ? $exp['start_date'] : null,
+                        'end_date'          => !empty($exp['end_date']) ? $exp['end_date'] : null,
+                        'is_current'        => !empty($exp['is_current']),
+                        'description'       => !empty($exp['description']) ? trim($exp['description']) : null,
+                        'is_fresh_graduate' => false,
+                    ]);
+                }
+            }
+
+            // 4. Competencies
+            if (!empty($competencies) && is_array($competencies)) {
+                if ($replaceExisting) {
+                    CareerCompetency::where('career_profile_id', $profile->id)->delete();
+                }
+                foreach ($competencies as $comp) {
+                    if (empty($comp['name'])) continue;
+                    $cType = in_array($comp['type'] ?? '', ['skill', 'language', 'software', 'certification'])
+                        ? $comp['type']
+                        : 'skill';
+                    CareerCompetency::create([
+                        'career_profile_id' => $profile->id,
+                        'type'              => $cType,
+                        'name'              => mb_substr(trim($comp['name']), 0, 150),
+                        'level'             => isset($comp['level']) ? min(5, max(1, (int)$comp['level'])) : 4,
+                        'issuer'            => !empty($comp['issuer']) ? mb_substr(trim($comp['issuer']), 0, 150) : null,
+                        'issued_date'       => !empty($comp['issued_date']) ? $comp['issued_date'] : null,
+                        'no_expiry'         => true,
+                    ]);
+                }
+            }
+
+            // 5. Additional Info (CV attachment)
+            if ($cvPath) {
+                CareerAdditionalInfo::updateOrCreate(
+                    ['career_profile_id' => $profile->id],
+                    [
+                        'cv_path'     => $cvPath,
+                        'cv_filename' => $cvFilename ?: "CV - {$profile->personalData?->full_name}.pdf",
+                    ]
+                );
+            }
+
+            // 6. Recalculate completion
+            $profile->recalculateCompletion();
+            $profile->refresh();
+            $profile->loadMissing([
+                'personalData',
+                'educations',
+                'experiences',
+                'competencies',
+                'families',
+                'healthScreening',
+                'additionalInfo',
+            ]);
+
+            DB::commit();
+
+            return response()->json([
+                'status'  => 'success',
+                'message' => 'Data CV berhasil diterapkan ke profil karir Anda.',
+                'data'    => $this->formatProfile($profile),
+            ]);
+        } catch (\Throwable $e) {
+            DB::rollBack();
+            return response()->json([
+                'status'  => 'error',
+                'message' => 'Gagal menerapkan data CV: ' . $e->getMessage(),
+            ], 500);
+        }
+    }
+
     // ─── Private Helpers ──────────────────────────────────────
 
     /**

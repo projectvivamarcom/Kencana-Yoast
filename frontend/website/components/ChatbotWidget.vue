@@ -1915,6 +1915,18 @@ const copyToClipboard = async (msg: ChatMessage) => {
         </div>
       </Transition>
 
+      <!-- SUGGESTION CHIPS (Di Atas Input Bar) -->
+      <div v-if="viewMode === 'chat' && displayedSuggestionChips.length > 0" class="px-4 py-2 bg-white border-t border-slate-100 flex items-center gap-2 overflow-x-auto no-scrollbar shrink-0">
+        <button
+          v-for="(chip, chipIdx) in displayedSuggestionChips"
+          :key="chipIdx"
+          @click="sendQuickQuery(chip)"
+          class="text-xs px-3 py-1.5 rounded-full font-medium whitespace-nowrap transition shadow-sm flex items-center gap-1 shrink-0"
+          :class="chipIdx === 0 ? 'border border-red-500 text-red-600 bg-white hover:bg-red-50' : 'border border-slate-200 text-slate-700 bg-white hover:border-slate-300 hover:bg-slate-50'"
+        >
+          {{ chip }}
+        </button>
+      </div>
 
       <!-- SELECTED IMAGE PREVIEW BAR (Sebelum Dikirim - Hidden jika showImageUpload false) -->
       <div v-if="showImageUpload && selectedImage" class="px-4 py-2.5 bg-rose-50/70 border-t border-rose-100 flex items-center gap-3 shrink-0">

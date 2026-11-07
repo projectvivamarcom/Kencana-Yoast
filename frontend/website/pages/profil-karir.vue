@@ -4,12 +4,14 @@ import {
   Camera, Upload, FileText, Check, Plus, Pencil, Trash2, X, Move,
   ChevronRight, ChevronLeft, ChevronDown, ArrowRight, AlertCircle, Info,
   ExternalLink, RefreshCw, Eye, Sparkles, User, GraduationCap,
-  Briefcase, Award, Users, HeartPulse, ClipboardCheck, Link2, ShieldCheck
+  Briefcase, Award, Users, HeartPulse, ClipboardCheck, Link2, ShieldCheck,
+  UploadCloud, CheckCircle2, AlertTriangle, FileUp, Zap
 } from 'lucide-vue-next'
 import { useCareerProfile } from '~/composables/useCareerProfile'
 import type {
   CareerEducation, CareerExperience, CareerCompetency,
-  CareerFamily, CareerHealthScreening, CareerAdditionalInfo, CareerPersonalData
+  CareerFamily, CareerHealthScreening, CareerAdditionalInfo, CareerPersonalData,
+  ParsedCvResult
 } from '~/composables/useCareerProfile'
 import { useMemberAuth } from '~/composables/useMemberAuth'
 
@@ -46,7 +48,8 @@ const {
   addExperience, updateExperience, deleteExperience,
   addCompetency, updateCompetency, deleteCompetency,
   addFamily, updateFamily, deleteFamily,
-  saveHealthScreening, saveAdditionalInfo
+  saveHealthScreening, saveAdditionalInfo,
+  parseCv, applyParsedCv
 } = useCareerProfile()
 
 // ── Section Navigation ────────────────────────────────────
@@ -120,6 +123,125 @@ const getErrorMessage = (result: any, defaultMsg: string): string => {
     }
   }
   return result?.message || defaultMsg
+}
+
+// ── CV Auto-Fill State & Handlers ─────────────────────────
+const isCvModalOpen = ref(false)
+const isParsingCv = ref(false)
+const isApplyingCv = ref(false)
+const cvParseError = ref<string | null>(null)
+const cvFileSelected = ref<File | null>(null)
+const autoFillCvInputRef = ref<HTMLInputElement | null>(null)
+const parsedCvData = ref<ParsedCvResult | null>(null)
+const replaceExistingOnApply = ref(true)
+const isDraggingCv = ref(false)
+
+const openCvAutoFillModal = () => {
+  isCvModalOpen.value = true
+  cvParseError.value = null
+  cvFileSelected.value = null
+  parsedCvData.value = null
+  isDraggingCv.value = false
+  if (autoFillCvInputRef.value) autoFillCvInputRef.value.value = ''
+}
+
+const closeCvAutoFillModal = () => {
+  if (isParsingCv.value || isApplyingCv.value) return
+  isCvModalOpen.value = false
+  cvFileSelected.value = null
+  parsedCvData.value = null
+  cvParseError.value = null
+}
+
+const onCvFileChange = async (e: Event) => {
+  const file = (e.target as HTMLInputElement).files?.[0]
+  if (!file) return
+  await processCvUpload(file)
+}
+
+const onCvDragOver = (e: DragEvent) => {
+  e.preventDefault()
+  isDraggingCv.value = true
+}
+
+const onCvDragLeave = (e: DragEvent) => {
+  e.preventDefault()
+  isDraggingCv.value = false
+}
+
+const onCvDrop = async (e: DragEvent) => {
+  e.preventDefault()
+  isDraggingCv.value = false
+  const file = e.dataTransfer?.files?.[0]
+  if (!file) return
+  await processCvUpload(file)
+}
+
+const processCvUpload = async (file: File) => {
+  if (!file.name.toLowerCase().endsWith('.pdf') && file.type !== 'application/pdf') {
+    showToast('error', 'Berkas CV harus dalam format PDF.')
+    return
+  }
+  if (file.size > 5 * 1024 * 1024) {
+    showToast('warning', 'Ukuran berkas CV maksimal 5 MB.')
+    return
+  }
+
+  cvFileSelected.value = file
+  isParsingCv.value = true
+  cvParseError.value = null
+
+  try {
+    const res = await parseCv(file)
+    if (res.success && res.data) {
+      parsedCvData.value = res.data
+      showToast('success', 'CV berhasil dianalisis! Silakan tinjau data yang diekstrak.')
+    } else {
+      cvParseError.value = res.message || 'Gagal menganalisis dokumen CV.'
+      showToast('error', cvParseError.value)
+    }
+  } catch (err: any) {
+    cvParseError.value = err?.message || 'Terjadi kesalahan saat menganalisis CV.'
+    showToast('error', cvParseError.value)
+  } finally {
+    isParsingCv.value = false
+  }
+}
+
+const onApplyParsedCv = async () => {
+  if (!parsedCvData.value?.parsed) return
+
+  isApplyingCv.value = true
+  try {
+    const payload = {
+      personal_data: parsedCvData.value.parsed.personal_data || {},
+      educations: parsedCvData.value.parsed.educations || [],
+      experiences: parsedCvData.value.parsed.experiences || [],
+      competencies: parsedCvData.value.parsed.competencies || [],
+      cv_path: parsedCvData.value.cv_path,
+      cv_filename: parsedCvData.value.cv_filename,
+      replace_existing: replaceExistingOnApply.value,
+    }
+
+    const res = await applyParsedCv(payload)
+    if (res.success) {
+      await fetchProfile()
+      initPersonalForm()
+      closeCvAutoFillModal()
+      showToast('success', 'Data dari CV berhasil diterapkan ke profil karir Anda!')
+
+      // If NIK is empty, focus to Section 1 so applicant can fill NIK
+      if (!profile.value?.personal_data?.nik) {
+        activeSection.value = 'personal'
+      }
+    } else {
+      showToast('error', res.message || 'Gagal menerapkan data CV.')
+    }
+  } catch (err: any) {
+    showToast('error', err?.message || 'Terjadi kesalahan saat menerapkan data CV.')
+  } finally {
+    isApplyingCv.value = false
+  }
 }
 
 // ── Fresh Graduate Toggle ─────────────────────────────────
@@ -1243,6 +1365,45 @@ const educationLevels = ['SD', 'SMP', 'SMA', 'SMK', 'D1', 'D2', 'D3', 'D4', 'S1'
               />
             </button>
           </div>
+        </div>
+      </div>
+
+      <!-- ✨ AI CV AUTO-FILL HERO BANNER ✨ -->
+      <div class="relative overflow-hidden bg-gradient-to-r from-red-600 via-rose-600 to-amber-600 rounded-2xl p-5 sm:p-6 mb-6 shadow-md text-white">
+        <!-- Background Decorative shapes -->
+        <div class="absolute -right-8 -top-8 w-48 h-48 bg-white/10 rounded-full blur-2xl pointer-events-none" />
+        <div class="absolute right-32 -bottom-10 w-36 h-36 bg-amber-400/20 rounded-full blur-xl pointer-events-none" />
+
+        <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-5">
+          <div class="flex items-start gap-4">
+            <div class="w-12 h-12 rounded-xl bg-white/15 backdrop-blur-xs flex items-center justify-center shrink-0 border border-white/25 shadow-inner">
+              <Sparkles class="w-6 h-6 text-amber-300 animate-pulse" />
+            </div>
+            <div>
+              <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-white/20 text-white border border-white/30 mb-1.5">
+                <Zap class="w-3 h-3 text-amber-300 fill-amber-300" />
+                {{ locale === 'en' ? 'Smart Resume Parser' : 'Pengisian Cepat Otomatis' }}
+              </div>
+              <h2 class="text-base sm:text-lg font-bold text-white tracking-tight flex items-center gap-2">
+                {{ locale === 'en' ? 'Have a CV/Resume? Auto-fill your profile in seconds!' : 'Malas mengisi formulir satu per satu? Unggah CV Anda!' }}
+              </h2>
+              <p class="text-xs sm:text-sm text-red-100/90 mt-1 max-w-2xl leading-relaxed">
+                {{ locale === 'en' 
+                  ? 'Upload your PDF resume. Our smart parser extracts your personal data, education history, and work experiences automatically. Missing details like NIK and family contacts can simply be filled afterward.' 
+                  : 'Unggah dokumen CV (PDF) Anda. Sistem cerdas Kencana akan otomatis mengekstrak Data Diri, Riwayat Pendidikan, Pengalaman Kerja, dan Keahlian Anda. Kolom yang tidak ada di CV (seperti NIK & Kontak Keluarga) cukup Anda lengkapi setelahnya.' }}
+              </p>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            @click="openCvAutoFillModal"
+            class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-white text-red-600 hover:bg-red-50 active:scale-95 text-xs sm:text-sm font-extrabold transition-all shadow-lg shadow-black/10 shrink-0 cursor-pointer group"
+          >
+            <UploadCloud class="w-4 h-4 text-red-600 transition-transform group-hover:-translate-y-0.5" />
+            <span>{{ locale === 'en' ? 'Upload CV (Auto-Fill)' : 'Unggah CV (Isi Otomatis)' }}</span>
+            <ArrowRight class="w-3.5 h-3.5 text-red-500 transition-transform group-hover:translate-x-0.5" />
+          </button>
         </div>
       </div>
 
@@ -3293,6 +3454,319 @@ const educationLevels = ['SD', 'SMP', 'SMA', 'SMK', 'D1', 'D2', 'D3', 'D4', 'S1'
               </button>
             </div>
           </div>
+        </div>
+      </div>
+    </Teleport>
+
+    <!-- ════════ CV AUTO-FILL MODAL ════════ -->
+    <Teleport to="body">
+      <div
+        v-if="isCvModalOpen"
+        class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs overflow-y-auto"
+        @click.self="closeCvAutoFillModal"
+      >
+        <div class="bg-white rounded-3xl shadow-2xl max-w-2xl w-full border border-slate-200/90 overflow-hidden my-8">
+          
+          <!-- Modal Header -->
+          <div class="px-6 py-5 bg-gradient-to-r from-red-600 via-rose-600 to-amber-600 text-white flex items-center justify-between">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-white/15 backdrop-blur-xs flex items-center justify-center border border-white/25">
+                <Sparkles class="w-5 h-5 text-amber-300" />
+              </div>
+              <div>
+                <h3 class="text-base font-bold text-white tracking-tight flex items-center gap-2">
+                  <span>{{ locale === 'en' ? 'Auto-Fill Profile from CV' : 'Isi Profil Otomatis dari CV' }}</span>
+                  <span class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-white/20 text-white border border-white/30">
+                    AI Parser
+                  </span>
+                </h3>
+                <p class="text-xs text-red-100/90 mt-0.5">
+                  {{ locale === 'en' ? 'Extract personal, education, and career details directly from your PDF' : 'Ekstrak data diri, pendidikan, dan pengalaman kerja langsung dari berkas PDF Anda' }}
+                </p>
+              </div>
+            </div>
+            <button
+              v-if="!isParsingCv && !isApplyingCv"
+              type="button"
+              @click="closeCvAutoFillModal"
+              class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition-colors cursor-pointer"
+            >
+              <X class="w-4 h-4" />
+            </button>
+          </div>
+
+          <!-- Modal Body -->
+          <div class="p-6">
+            
+            <!-- STEP 1: Upload Dropzone (When not parsed yet) -->
+            <div v-if="!parsedCvData && !isParsingCv">
+              <div
+                @dragover="onCvDragOver"
+                @dragleave="onCvDragLeave"
+                @drop="onCvDrop"
+                @click="autoFillCvInputRef?.click()"
+                :class="[
+                  'border-2 border-dashed rounded-2xl p-8 text-center cursor-pointer transition-all flex flex-col items-center justify-center gap-3 group',
+                  isDraggingCv
+                    ? 'border-red-500 bg-red-50/70 scale-[0.99]'
+                    : 'border-slate-300 hover:border-red-400 bg-slate-50/60 hover:bg-red-50/20'
+                ]"
+              >
+                <input
+                  ref="autoFillCvInputRef"
+                  type="file"
+                  accept=".pdf,application/pdf"
+                  class="hidden"
+                  @change="onCvFileChange"
+                />
+
+                <div class="w-16 h-16 rounded-2xl bg-red-100 text-red-600 flex items-center justify-center shadow-inner group-hover:scale-105 group-hover:bg-red-600 group-hover:text-white transition-all">
+                  <UploadCloud class="w-8 h-8" />
+                </div>
+
+                <div>
+                  <p class="text-sm font-bold text-slate-800 group-hover:text-red-600 transition-colors">
+                    {{ locale === 'en' ? 'Click to select or drag & drop your CV file' : 'Klik untuk memilih atau seret berkas CV ke sini' }}
+                  </p>
+                  <p class="text-xs text-slate-500 mt-1">
+                    {{ locale === 'en' ? 'PDF format only, maximum size 5 MB' : 'Format PDF resmi, ukuran maksimal 5 MB' }}
+                  </p>
+                </div>
+
+                <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-semibold bg-white border border-slate-200 text-slate-600 shadow-2xs mt-1">
+                  <FileText class="w-3.5 h-3.5 text-red-600" />
+                  <span>{{ locale === 'en' ? 'Standard or Canva PDF supported' : 'Mendukung format PDF standar, LinkedIn, maupun Canva' }}</span>
+                </div>
+              </div>
+
+              <!-- Notice on how it works -->
+              <div class="mt-4 p-4 rounded-xl bg-amber-50/70 border border-amber-200/80 flex items-start gap-3 text-xs text-amber-900 leading-relaxed">
+                <AlertCircle class="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
+                <div>
+                  <span class="font-bold">{{ locale === 'en' ? 'How it works:' : 'Catatan penting:' }}</span>
+                  {{ locale === 'en' 
+                    ? 'Data found in your CV will fill the profile inputs. Private details not found in CVs (such as NIK KTP, emergency contacts, and health declarations) will stay blank and must be filled manually.'
+                    : 'Informasi yang ada di CV akan otomatis masuk ke formulir. Data pribadi yang biasanya tidak dicantumkan di CV (seperti NIK KTP, kontak keluarga/darurat, dan formulir kesehatan) tetap harus Anda lengkapi secara manual.' }}
+                </div>
+              </div>
+            </div>
+
+            <!-- STEP 2: Loading State (AI Parsing in progress) -->
+            <div v-else-if="isParsingCv" class="py-12 px-6 flex flex-col items-center justify-center text-center">
+              <div class="relative w-20 h-20 mb-6">
+                <div class="absolute inset-0 rounded-full border-4 border-red-100 animate-ping opacity-60" />
+                <div class="w-20 h-20 rounded-full border-4 border-red-600 border-t-transparent animate-spin flex items-center justify-center">
+                  <Sparkles class="w-8 h-8 text-red-600 animate-pulse" />
+                </div>
+              </div>
+
+              <h4 class="text-base font-bold text-slate-900 mb-1">
+                {{ locale === 'en' ? 'Analyzing your CV with AI...' : 'Menganalisis berkas CV Anda...' }}
+              </h4>
+              <p class="text-xs text-slate-500 max-w-sm leading-relaxed mb-4">
+                {{ cvFileSelected?.name || 'CV Document' }}
+              </p>
+
+              <div class="w-full max-w-xs space-y-2 text-left bg-slate-50 p-4 rounded-xl border border-slate-200/80 text-xs text-slate-600">
+                <div class="flex items-center gap-2">
+                  <CheckCircle2 class="w-4 h-4 text-emerald-600" />
+                  <span>{{ locale === 'en' ? 'Reading PDF structure' : 'Membaca struktur dokumen PDF' }}</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <div class="w-4 h-4 border-2 border-red-600 border-t-transparent rounded-full animate-spin" />
+                  <span class="font-semibold text-slate-800">{{ locale === 'en' ? 'Extracting personal & work history' : 'Mengekstrak data diri & riwayat kerja' }}</span>
+                </div>
+                <div class="flex items-center gap-2 text-slate-400">
+                  <div class="w-3.5 h-3.5 rounded-full border border-slate-300" />
+                  <span>{{ locale === 'en' ? 'Mapping form fields' : 'Menyiapkan isian formulir profil' }}</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- STEP 3: Preview Extracted Data & Confirmation -->
+            <div v-else-if="parsedCvData" class="space-y-5">
+              
+              <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200 flex items-start gap-3">
+                <CheckCircle2 class="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
+                <div class="text-xs text-emerald-900">
+                  <p class="font-bold text-emerald-950 text-sm">
+                    {{ locale === 'en' ? 'CV Successfully Parsed!' : 'Dokumen CV Berhasil Diekstrak!' }}
+                  </p>
+                  <p class="mt-0.5">
+                    {{ locale === 'en' 
+                      ? 'Review the extracted information below. Click "Apply to Profile" to automatically fill your career form.' 
+                      : 'Berikut rangkuman data yang ditemukan di CV Anda. Klik "Terapkan ke Formulir" untuk memasukkan data secara otomatis.' }}
+                  </p>
+                </div>
+              </div>
+
+              <!-- Summary Cards Grid -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 max-h-72 overflow-y-auto pr-1">
+                
+                <!-- Data Diri Card -->
+                <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-200">
+                  <div class="flex items-center gap-2 mb-2 pb-2 border-b border-slate-200">
+                    <User class="w-4 h-4 text-red-600" />
+                    <span class="text-xs font-bold text-slate-900">{{ locale === 'en' ? 'Personal Data' : 'Data Diri' }}</span>
+                  </div>
+                  <div class="space-y-1 text-xs text-slate-600">
+                    <div><span class="font-semibold text-slate-800">{{ locale === 'en' ? 'Name:' : 'Nama:' }}</span> {{ parsedCvData.parsed.personal_data?.full_name || '-' }}</div>
+                    <div><span class="font-semibold text-slate-800">{{ locale === 'en' ? 'Phone:' : 'No HP:' }}</span> {{ parsedCvData.parsed.personal_data?.phone || '-' }}</div>
+                    <div><span class="font-semibold text-slate-800">{{ locale === 'en' ? 'City:' : 'Kota:' }}</span> {{ parsedCvData.parsed.personal_data?.city || '-' }}</div>
+                    <div v-if="parsedCvData.parsed.personal_data?.linkedin_url" class="truncate">
+                      <span class="font-semibold text-slate-800">LinkedIn:</span> {{ parsedCvData.parsed.personal_data.linkedin_url }}
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Pendidikan Card -->
+                <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-200">
+                  <div class="flex items-center justify-between mb-2 pb-2 border-b border-slate-200">
+                    <div class="flex items-center gap-2">
+                      <GraduationCap class="w-4 h-4 text-red-600" />
+                      <span class="text-xs font-bold text-slate-900">{{ locale === 'en' ? 'Education' : 'Pendidikan' }}</span>
+                    </div>
+                    <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-red-100 text-red-700">
+                      {{ parsedCvData.parsed.educations?.length || 0 }} {{ locale === 'en' ? 'Items' : 'Data' }}
+                    </span>
+                  </div>
+                  <div v-if="parsedCvData.parsed.educations && parsedCvData.parsed.educations.length > 0" class="space-y-1.5 text-xs text-slate-600">
+                    <div v-for="(edu, idx) in parsedCvData.parsed.educations.slice(0, 2)" :key="idx" class="border-l-2 border-red-500 pl-2">
+                      <div class="font-bold text-slate-800">{{ edu.institution_name }}</div>
+                      <div class="text-[11px] text-slate-500">{{ edu.level }} <span v-if="edu.major">· {{ edu.major }}</span> <span v-if="edu.end_year">({{ edu.end_year }})</span></div>
+                    </div>
+                    <div v-if="parsedCvData.parsed.educations.length > 2" class="text-[11px] text-slate-400 italic">
+                      +{{ parsedCvData.parsed.educations.length - 2 }} {{ locale === 'en' ? 'more entries' : 'pendidikan lainnya' }}
+                    </div>
+                  </div>
+                  <div v-else class="text-xs text-slate-400 italic">
+                    {{ locale === 'en' ? 'No education history detected' : 'Tidak ada riwayat pendidikan terdeteksi' }}
+                  </div>
+                </div>
+
+                <!-- Pengalaman Kerja Card -->
+                <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-200">
+                  <div class="flex items-center justify-between mb-2 pb-2 border-b border-slate-200">
+                    <div class="flex items-center gap-2">
+                      <Briefcase class="w-4 h-4 text-red-600" />
+                      <span class="text-xs font-bold text-slate-900">{{ locale === 'en' ? 'Work Experience' : 'Pengalaman Kerja' }}</span>
+                    </div>
+                    <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-red-100 text-red-700">
+                      {{ parsedCvData.parsed.experiences?.length || 0 }} {{ locale === 'en' ? 'Items' : 'Data' }}
+                    </span>
+                  </div>
+                  <div v-if="parsedCvData.parsed.experiences && parsedCvData.parsed.experiences.length > 0" class="space-y-1.5 text-xs text-slate-600">
+                    <div v-for="(exp, idx) in parsedCvData.parsed.experiences.slice(0, 2)" :key="idx" class="border-l-2 border-red-500 pl-2">
+                      <div class="font-bold text-slate-800">{{ exp.position }}</div>
+                      <div class="text-[11px] text-slate-500">{{ exp.company_name }}</div>
+                    </div>
+                    <div v-if="parsedCvData.parsed.experiences.length > 2" class="text-[11px] text-slate-400 italic">
+                      +{{ parsedCvData.parsed.experiences.length - 2 }} {{ locale === 'en' ? 'more experiences' : 'pengalaman lainnya' }}
+                    </div>
+                  </div>
+                  <div v-else class="text-xs text-slate-400 italic">
+                    {{ locale === 'en' ? 'Fresh Graduate / No experience found' : 'Tidak ada riwayat kerja terdeteksi' }}
+                  </div>
+                </div>
+
+                <!-- Keahlian Card -->
+                <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-200">
+                  <div class="flex items-center justify-between mb-2 pb-2 border-b border-slate-200">
+                    <div class="flex items-center gap-2">
+                      <Award class="w-4 h-4 text-red-600" />
+                      <span class="text-xs font-bold text-slate-900">{{ locale === 'en' ? 'Competencies' : 'Keahlian' }}</span>
+                    </div>
+                    <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-red-100 text-red-700">
+                      {{ parsedCvData.parsed.competencies?.length || 0 }} {{ locale === 'en' ? 'Skills' : 'Keahlian' }}
+                    </span>
+                  </div>
+                  <div v-if="parsedCvData.parsed.competencies && parsedCvData.parsed.competencies.length > 0" class="flex flex-wrap gap-1.5">
+                    <span
+                      v-for="(comp, idx) in parsedCvData.parsed.competencies.slice(0, 6)"
+                      :key="idx"
+                      class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-white border border-slate-200 text-slate-700"
+                    >
+                      {{ comp.name }}
+                    </span>
+                    <span v-if="parsedCvData.parsed.competencies.length > 6" class="text-[11px] text-slate-400 self-center">
+                      +{{ parsedCvData.parsed.competencies.length - 6 }} {{ locale === 'en' ? 'more' : 'lainnya' }}
+                    </span>
+                  </div>
+                  <div v-else class="text-xs text-slate-400 italic">
+                    {{ locale === 'en' ? 'No skills detected' : 'Tidak ada keahlian terdeteksi' }}
+                  </div>
+                </div>
+
+              </div>
+
+              <!-- Missing Checklist (Kolom yang Tidak Ada di CV dan Wajib Diisi Pelamar) -->
+              <div class="p-4 rounded-xl bg-amber-50/90 border border-amber-200">
+                <div class="flex items-center gap-2 text-xs font-bold text-amber-900 mb-2">
+                  <AlertTriangle class="w-4 h-4 text-amber-600" />
+                  <span>{{ locale === 'en' ? 'Information NOT in CV (Must be completed manually):' : 'Data yang TIDAK ADA di CV (Wajib Anda lengkapi secara manual):' }}</span>
+                </div>
+                <ul class="text-xs text-amber-800 space-y-1 pl-6 list-disc">
+                  <li><strong>NIK (KTP 16 digit)</strong> {{ locale === 'en' ? 'in Step 01 (Required)' : 'pada Langkah 01 Data Diri (Wajib)' }}</li>
+                  <li><strong>{{ locale === 'en' ? 'Profile Photo' : 'Foto Profil Resmi' }}</strong> {{ locale === 'en' ? 'in Step 01 (Required)' : 'pada Langkah 01 Data Diri (Wajib)' }}</li>
+                  <li><strong>{{ locale === 'en' ? 'Family & Emergency Contacts' : 'Hubungan Keluarga & Kontak Darurat' }}</strong> {{ locale === 'en' ? 'in Step 05' : 'pada Langkah 05' }}</li>
+                  <li><strong>{{ locale === 'en' ? 'Health Screening (19 items)' : 'Screening Kesehatan (19 Pertanyaan)' }}</strong> {{ locale === 'en' ? 'in Step 06' : 'pada Langkah 06' }}</li>
+                  <li><strong>{{ locale === 'en' ? 'Salary Expectation & Willingness' : 'Ekspektasi Gaji & Kesiapan Kerja' }}</strong> {{ locale === 'en' ? 'in Step 07' : 'pada Langkah 07' }}</li>
+                </ul>
+              </div>
+
+              <!-- Options -->
+              <div class="flex items-center gap-2 pt-1">
+                <input
+                  id="replaceExistingCheckbox"
+                  type="checkbox"
+                  v-model="replaceExistingOnApply"
+                  class="rounded border-slate-300 text-red-600 focus:ring-red-500 cursor-pointer"
+                />
+                <label for="replaceExistingCheckbox" class="text-xs text-slate-600 cursor-pointer select-none">
+                  {{ locale === 'en' ? 'Replace existing education and work entries with this CV data' : 'Ganti riwayat pendidikan & pengalaman lama dengan data dari CV ini' }}
+                </label>
+              </div>
+
+            </div>
+
+          </div>
+
+          <!-- Modal Footer -->
+          <div class="px-6 py-4 bg-slate-50 border-t border-slate-200 flex items-center justify-between gap-3">
+            <button
+              v-if="parsedCvData"
+              type="button"
+              @click="parsedCvData = null; cvFileSelected = null"
+              class="text-xs font-bold text-slate-600 hover:text-slate-800 px-3 py-2 rounded-lg hover:bg-slate-200/60 transition-colors cursor-pointer"
+            >
+              {{ locale === 'en' ? 'Upload Different CV' : 'Ganti Berkas CV' }}
+            </button>
+            <div v-else />
+
+            <div class="flex items-center gap-2">
+              <button
+                type="button"
+                @click="closeCvAutoFillModal"
+                :disabled="isParsingCv || isApplyingCv"
+                class="px-4 py-2.5 rounded-xl border border-slate-200 text-xs font-bold text-slate-700 hover:bg-slate-100 transition-colors cursor-pointer disabled:opacity-50"
+              >
+                {{ locale === 'en' ? 'Cancel' : 'Batal' }}
+              </button>
+
+              <button
+                v-if="parsedCvData"
+                type="button"
+                @click="onApplyParsedCv"
+                :disabled="isApplyingCv"
+                class="px-5 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 active:scale-95 text-xs font-bold text-white transition-all shadow-md shadow-red-600/20 flex items-center gap-2 cursor-pointer disabled:opacity-50"
+              >
+                <div v-if="isApplyingCv" class="w-3.5 h-3.5 border-2 border-white border-t-transparent rounded-full animate-spin" />
+                <Sparkles v-else class="w-4 h-4 text-amber-300" />
+                <span>{{ locale === 'en' ? 'Apply to Profile Form' : 'Terapkan & Isi Formulir Otomatis' }}</span>
+              </button>
+            </div>
+          </div>
+
         </div>
       </div>
     </Teleport>

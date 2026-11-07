@@ -492,6 +492,10 @@ Route::prefix('v1')->group(function () {
             // Section 7: Info Tambahan & Upload CV
             Route::post('/career-profile/additional', [\App\Http\Controllers\Api\MemberCareerProfileController::class, 'saveAdditionalInfo']);
 
+            // CV Auto-Fill & Parsing
+            Route::post('/career-profile/parse-cv', [\App\Http\Controllers\Api\MemberCareerProfileController::class, 'parseCv']);
+            Route::post('/career-profile/apply-parsed-cv', [\App\Http\Controllers\Api\MemberCareerProfileController::class, 'applyParsedCv']);
+
             // MiCan AI Chat
             Route::get('/mican-chat', [\App\Http\Controllers\Api\MicanChatController::class, 'mySessions']);
             Route::post('/mican-chat/sync', [\App\Http\Controllers\Api\MicanChatController::class, 'sync']);

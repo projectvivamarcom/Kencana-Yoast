@@ -189,6 +189,19 @@ export interface CareerAdditionalInfo {
   subscribe_job_alert?: boolean
 }
 
+export interface ParsedCvResult {
+  provider: string
+  parsed: {
+    personal_data?: Partial<CareerPersonalData>
+    educations?: Partial<CareerEducation>[]
+    experiences?: Partial<CareerExperience>[]
+    competencies?: Partial<CareerCompetency>[]
+  }
+  missing_fields: string[]
+  cv_path: string
+  cv_filename: string
+}
+
 export interface JobApplication {
   id: number
   job_posting_id?: number
@@ -635,6 +648,70 @@ export const useCareerProfile = () => {
     return res.data
   }
 
+  // ── PARSE & APPLY CV (AUTO-FILL) ─────────────────────────
+  const parseCv = async (file: File) => {
+    isSaving.value = true
+    try {
+      const fd = new FormData()
+      fd.append('cv_file', file)
+
+      const res = await $fetch<{
+        status: string
+        message: string
+        data: ParsedCvResult
+      }>(`${apiBase}/api/v1/member/career-profile/parse-cv`, {
+        method: 'POST',
+        headers: {
+          'Accept': 'application/json',
+          'Authorization': `Bearer ${getToken()}`,
+        },
+        body: fd,
+      })
+      return { success: true, data: res.data, message: res.message }
+    } catch (e: any) {
+      return {
+        success: false,
+        message: e?.data?.message || 'Gagal memproses dan menganalisis berkas CV.',
+        errors: e?.data?.errors,
+      }
+    } finally {
+      isSaving.value = false
+    }
+  }
+
+  const applyParsedCv = async (payload: {
+    personal_data?: any
+    educations?: any[]
+    experiences?: any[]
+    competencies?: any[]
+    cv_path?: string
+    cv_filename?: string
+    replace_existing?: boolean
+  }) => {
+    isSaving.value = true
+    try {
+      const res = await $fetch<{
+        status: string
+        message: string
+        data: CareerProfile
+      }>(`${apiBase}/api/v1/member/career-profile/apply-parsed-cv`, {
+        method: 'POST',
+        headers: authHeaders(),
+        body: payload,
+      })
+      profile.value = res.data
+      return { success: true, message: res.message, data: res.data }
+    } catch (e: any) {
+      return {
+        success: false,
+        message: e?.data?.message || 'Gagal menerapkan data CV ke profil karir.',
+        errors: e?.data?.errors,
+      }
+    } finally {
+      isSaving.value = false
+    }
+  }
+
   return {
     // State
     profile,
@@ -672,5 +749,7 @@ export const useCareerProfile = () => {
     submitApplication,
     fetchApplications,
     fetchApplication,
+    parseCv,
+    applyParsedCv,
   }
 }
