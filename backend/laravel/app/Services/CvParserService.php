@@ -94,12 +94,12 @@ class CvParserService
     }
 
     /**
-     * Parse using Google Gemini 1.5 Flash REST API.
+     * Parse using Google Gemini REST API.
      */
     protected function parseWithGemini(string $text, string $pdfPath, string $apiKey): ?array
     {
         try {
-            $model = env('GEMINI_MODEL', 'gemini-1.5-flash');
+            $model = env('GEMINI_MODEL', 'gemini-3.5-flash-lite');
             $url = "https://generativelanguage.googleapis.com/v1beta/models/{$model}:generateContent?key={$apiKey}";
 
             $prompt = $this->getSystemPrompt();
@@ -107,9 +107,7 @@ class CvParserService
             $parts = [];
             $parts[] = ['text' => $prompt];
 
-            if (!empty($text)) {
-                $parts[] = ['text' => "Resume text:\n" . mb_substr($text, 0, 15000)];
-            } elseif (file_exists($pdfPath) && filesize($pdfPath) <= 10 * 1024 * 1024) {
+            if (file_exists($pdfPath) && filesize($pdfPath) <= 10 * 1024 * 1024) {
                 $pdfData = base64_encode(file_get_contents($pdfPath));
                 $parts[] = [
                     'inline_data' => [
@@ -117,16 +115,20 @@ class CvParserService
                         'data'      => $pdfData
                     ]
                 ];
+            } elseif (!empty($text)) {
+                $parts[] = ['text' => "Resume text:\n" . mb_substr($text, 0, 15000)];
             } else {
                 return null;
             }
 
-            $response = Http::timeout(30)->post($url, [
+            $response = Http::withOptions([
+                'verify' => false,
+            ])->timeout(30)->post($url, [
                 'contents' => [
                     ['parts' => $parts]
                 ],
                 'generationConfig' => [
-                    'temperature'       => 0.1,
+                    'temperature'        => 0.1,
                     'response_mime_type' => 'application/json',
                 ]
             ]);
