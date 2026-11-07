@@ -711,19 +711,42 @@ class AdminCareerController extends Controller
         $templateType = $request->template_type ?: 'custom';
 
         try {
-            // 1. Immediately record log in career_email_logs
-            $log = CareerEmailLog::create([
-                'career_application_id' => $application->id,
-                'sender_email'          => $senderEmail,
-                'sender_name'           => $senderName,
-                'recipient_email'       => $application->email,
-                'recipient_name'        => $application->full_name,
-                'template_type'         => $templateType,
-                'subject'               => $subject,
-                'body'                  => $body,
-                'sent_by_user_id'       => $request->user()?->id,
-                'sent_at'               => null,
-            ]);
+            // Auto-ensure career_email_logs table exists if migration wasn't run on production
+            if (!\Illuminate\Support\Facades\Schema::hasTable('career_email_logs')) {
+                \Illuminate\Support\Facades\Schema::create('career_email_logs', function (\Illuminate\Database\Schema\Blueprint $table) {
+                    $table->id();
+                    $table->unsignedBigInteger('career_application_id');
+                    $table->string('sender_email');
+                    $table->string('sender_name')->nullable();
+                    $table->string('recipient_email');
+                    $table->string('recipient_name')->nullable();
+                    $table->string('template_type')->nullable();
+                    $table->string('subject');
+                    $table->text('body');
+                    $table->unsignedBigInteger('sent_by_user_id')->nullable();
+                    $table->timestamp('sent_at')->nullable();
+                    $table->timestamps();
+                });
+            }
+
+            // 1. Immediately record log in career_email_logs (safe creation)
+            $log = null;
+            try {
+                $log = CareerEmailLog::create([
+                    'career_application_id' => $application->id,
+                    'sender_email'          => $senderEmail,
+                    'sender_name'           => $senderName,
+                    'recipient_email'       => $application->email,
+                    'recipient_name'        => $application->full_name,
+                    'template_type'         => $templateType,
+                    'subject'               => $subject,
+                    'body'                  => $body,
+                    'sent_by_user_id'       => $request->user()?->id,
+                    'sent_at'               => null,
+                ]);
+            } catch (\Throwable $logEx) {
+                \Log::warning("Gagal menyimpan career_email_logs: " . $logEx->getMessage());
+            }
 
             // 2. Send email directly via Laravel Mail
             Mail::to($application->email)->send(
@@ -737,7 +760,9 @@ class AdminCareerController extends Controller
             );
 
             // 3. Mark sent_at upon successful delivery
-            $log->update(['sent_at' => now()]);
+            if ($log) {
+                $log->update(['sent_at' => now()]);
+            }
 
             return response()->json([
                 'status'  => 'success',

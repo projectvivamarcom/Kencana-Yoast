@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, watch, computed } from 'vue'
+import { ref, watch, computed, nextTick } from 'vue'
 import { Mail, Send, Eye, Edit3, X, AlertCircle, CheckCircle, ShieldCheck, CheckCircle2, MailCheck, Check } from 'lucide-vue-next'
 import type { CareerApplication } from '../types/career.types'
 import { careerService } from '../services/career.service'
@@ -175,6 +175,10 @@ async function handleSendEmail() {
   } catch (err: any) {
     errorMessage.value = err.response?.data?.message || err.message || 'Gagal mengirim email.'
     showConfirmDialog.value = false
+    nextTick(() => {
+      const scrollEl = document.getElementById('send-email-body')
+      if (scrollEl) scrollEl.scrollTop = 0
+    })
   } finally {
     isSubmitting.value = false
   }
@@ -305,7 +309,7 @@ async function handleSendEmail() {
       </div>
 
       <!-- Body Container -->
-      <div class="p-6 overflow-y-auto flex-1 space-y-4 text-xs">
+      <div id="send-email-body" class="p-6 overflow-y-auto flex-1 space-y-4 text-xs">
         <div v-if="errorMessage" class="p-3 bg-red-50 border border-red-200 rounded-xl text-red-700 font-medium">
           {{ errorMessage }}
         </div>
