@@ -333,7 +333,7 @@ Route::prefix('v1')->group(function () {
                             in_array($key, ['site_name', 'site_tagline', 'admin_email', 'title_separator', 'default_og_image', 'robots_global']) => 'general',
                             in_array($key, ['twitter_card_default', 'og_locale', 'facebook_app_id']) => 'social',
                             in_array($key, ['schema_org_type', 'schema_org_name', 'schema_org_url', 'schema_org_logo', 'schema_org_description', 'schema_org_phone', 'schema_org_address']) => 'schema',
-                            in_array($key, ['google_analytics_id', 'google_tag_manager_id', 'google_site_verification']) => 'google',
+                            in_array($key, ['google_analytics_id', 'google_tag_manager_id', 'google_site_verification', 'google_ads_id']) => 'google',
                             default => 'advanced'
                         }
                     ]

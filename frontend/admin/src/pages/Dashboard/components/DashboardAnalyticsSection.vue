@@ -298,7 +298,13 @@ onBeforeUnmount(() => {
               <span>GA4: {{ analyticsData.ga_id }} Aktif</span>
             </span>
             <span 
-              v-else
+              v-if="analyticsData?.gtm_id"
+              class="hidden md:inline-flex items-center space-x-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-indigo-50 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-400 border border-indigo-200 dark:border-indigo-800/60"
+            >
+              <span>GTM: {{ analyticsData.gtm_id }} Terpasang</span>
+            </span>
+            <span 
+              v-else-if="!analyticsData?.ga_id"
               class="inline-flex items-center space-x-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-400 border border-amber-200 dark:border-amber-800/60"
             >
               <AlertTriangle class="w-3 h-3 text-amber-600" />

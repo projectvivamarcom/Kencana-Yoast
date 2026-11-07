@@ -117,6 +117,16 @@ export default defineNuxtConfig({
           rel: 'stylesheet',
           href: 'https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&display=swap'
         }
+      ],
+      script: [
+        {
+          src: 'https://www.googletagmanager.com/gtm.js?id=GTM-T2WBP736',
+          async: true
+        },
+        {
+          innerHTML: `window.dataLayer = window.dataLayer || [];\nfunction gtag(){dataLayer.push(arguments);}\ngtag('js', new Date());`,
+          type: 'text/javascript'
+        }
       ]
     }
   },

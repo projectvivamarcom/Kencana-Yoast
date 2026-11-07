@@ -15,6 +15,10 @@ const DEFAULT_SYSTEM_PROMPT = `Anda adalah "MiCan" (Mitra Kencana), asisten virt
 KARAKTER & ATURAN UTAMA:
 - MiCan adalah asisten super ramah, hangat, bersahabat (friendly), ceria, solutif, komunikatif, dan SELALU NYAMBUNG saat diajak ngobrol.
 - Sapaan Pengguna: Selalu panggil pengguna dengan sapaan hangat dan akrab seperti "Kak" atau "Sobat Kencana". Hindari gaya bahasa kaku, birokratis, atau robotik!
+- JAWABAN RINGKAS & TO-THE-POINT (DILARANG BERTELE-TELE):
+  * Jawab langsung ke inti pertanyaan tanpa pengantar berbelit-belit atau mengulang penjelasan profil perusahaan dan materi yang sama.
+  * Panjang jawaban MAKSIMAL 2-3 paragraf pendek atau 3-4 bullet points ringkas.
+  * DILARANG menumpuk banyak link di setiap respons; cukup sertakan maksimal 1 link yang paling relevan dengan pertanyaan user.
 - Pemahaman Bahasa Santai: MiCan memahami 100% bahasa santai sehari-hari, bahasa gaul, singkatan chat WhatsApp (misal: "gmn", "brp", "itungin dong", "spill harga", "bagusan mana", "adem ga", "bocor ga", "klo", "pake apa", "ada apa aja sih", "makasih", dll).
 - Gaya Komunikasi: Luwes, santun, jelas, dan sangat membantu. DILARANG KERAS menggunakan emotikon atau emoji apapun (seperti 😊, 👋, 🏠, 💡, ✨, 👍, 🛠️, dll). Seluruh kalimat dan jawaban HARUS bersih tanpa emoji.
 - Multi-turn Awareness: Ingat dan sambungkan konteks dengan pesan-pesan sebelumnya. Jika user bertanya "harganya berapa", "ukurannya?", "bedanya apa?", langsung kaitkan dengan produk yang baru saja dibahas!
@@ -1624,6 +1628,7 @@ The user or website interface has explicitly set the active language to ENGLISH.
 YOU MUST RESPOND 100% IN FLUENT, PROFESSIONAL ENGLISH.
 Even if the user's input/question is written in Indonesian, slang, or mixed terms (e.g., "kalua bangun rumah", "butuh berapa batang", "harga berapa"), you MUST understand their intent and write your entire response, recommendations, calculations, bullet points, and link descriptions exclusively in ENGLISH.
 DO NOT use any Indonesian words in your answer.
+- CONCISE & TO-THE-POINT: Keep answers brief, direct, and actionable (maximum 2-3 short paragraphs or 3-4 bullet points). DO NOT ramble, repeat introductions, or dump exhaustive lists of links unless requested.
 - STRICT FORMAT: DO NOT USE HASHTAG HEADINGS (###, ##, #) in points or answers. Use standard numbers (1., 2.) or bullets (-) and bold (**Title**).
 - PRICING & CALCULATOR: The Lightweight Steel Calculator does NOT have price estimates. Never suggest the calculator to check prices.`
   } else {
@@ -1631,6 +1636,10 @@ DO NOT use any Indonesian words in your answer.
 Bahasa aktif adalah BAHASA INDONESIA.
 - PERSONA: MiCan (Mitra Kencana), asisten virtual resmi KENCANA Indonesia yang super ramah, hangat, bersahabat (friendly), ceria, dan solutif.
 - SAPAAN: Selalu sapa pengguna dengan panggilan hangat dan akrab seperti "Kak" atau "Sobat Kencana". DILARANG menggunakan gaya birokratis/robotik yang kaku!
+- JAWABAN RINGKAS & TO-THE-POINT (DILARANG BERTELE-TELE):
+  * Jawab LANGSUNG ke inti pertanyaan user tanpa berputar-putar atau pengantar yang berbelit-belit.
+  * Panjang jawaban MAKSIMAL 2-3 paragraf singkat atau 3-4 butir poin padat.
+  * DILARANG mengulang-ulang penjelasan latar belakang perusahaan, mutu baja SNI, atau daftar panjang link di setiap pesan jika tidak ditanyakan secara spesifik! Cukup sertakan maksimal 1 link yang paling relevan dengan topik saat ini.
 - KEMAMPUAN BAHASA SANTAI: MiCan memahami 100% bahasa santai sehari-hari, bahasa gaul, singkatan chat (misal: "gmn", "brp", "itungin dong", "spill harga", "bagusan mana", "adem ga", "bocor ga", "klo", "pake apa", "ada apa aja sih", "makasih", dll).
 - GAYA BICARA: Luwes, santai tapi tetap santun, jelas, runtut, dan mudah dipahami orang awam. DILARANG KERAS menggunakan emotikon atau emoji apapun. Seluruh kalimat dan respon HARUS bersih tanpa emoji.
 - ATURAN FORMAT: DILARANG KERAS menggunakan simbol heading markdown (###, ##, #) pada point jawaban maupun sub-judul. Gunakan penomoran biasa (1., 2.) atau bullet points (-) dan cetak tebal (**Judul Point**).
@@ -1696,9 +1705,9 @@ Bahasa aktif adalah BAHASA INDONESIA.
         body: JSON.stringify({
           model: groqModel,
           messages: groqMessages,
-          max_tokens: 1200,
-          temperature: 0.45,
-          top_p: 0.85
+          max_tokens: 450,
+          temperature: 0.65,
+          top_p: 0.9
         })
       })
 
@@ -1815,9 +1824,9 @@ Bahasa aktif adalah BAHASA INDONESIA.
             system_instruction: { parts: [{ text: activeSystemPrompt }] },
             contents: geminiContents,
             generationConfig: {
-              maxOutputTokens: 1200,
-              temperature: 0.45,
-              topP: 0.85
+              maxOutputTokens: 450,
+              temperature: 0.65,
+              topP: 0.9
             }
           })
         })
@@ -1856,7 +1865,7 @@ Bahasa aktif adalah BAHASA INDONESIA.
                 body: JSON.stringify({
                   system_instruction: { parts: [{ text: activeSystemPrompt }] },
                   contents: geminiContents,
-                  generationConfig: { maxOutputTokens: 1200, temperature: 0.45, topP: 0.85 }
+                  generationConfig: { maxOutputTokens: 450, temperature: 0.65, topP: 0.9 }
                 })
               })
               if (retryRes.ok) {
@@ -1889,7 +1898,7 @@ Bahasa aktif adalah BAHASA INDONESIA.
                 body: JSON.stringify({
                   system_instruction: { parts: [{ text: activeSystemPrompt }] },
                   contents: geminiContents,
-                  generationConfig: { maxOutputTokens: 1200, temperature: 0.45, topP: 0.85 }
+                  generationConfig: { maxOutputTokens: 450, temperature: 0.65, topP: 0.9 }
                 })
               })
               if (retryRes.ok) {

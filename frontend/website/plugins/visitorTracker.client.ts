@@ -55,6 +55,15 @@ export default defineNuxtPlugin((nuxtApp) => {
             keepalive: true
           }).catch(() => {})
         }
+
+        // Push page_view to dataLayer for GTM & Google Ads SPA tracking
+        if (Array.isArray((window as any).dataLayer)) {
+          (window as any).dataLayer.push({
+            event: 'page_view',
+            page_path: path || window.location.pathname,
+            page_title: document.title || 'Kencana Ahlinya Baja Ringan'
+          })
+        }
       } catch {
         // Silently ignore any tracking error
       }

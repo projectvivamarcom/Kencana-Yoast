@@ -352,6 +352,8 @@ class DashboardController extends Controller
             $report = $trackerService->getAnalyticsReport($period);
             $report['ga_available'] = $gaService->isConfigured();
             $report['ga_id'] = \App\Models\SeoSetting::getValue('google_analytics_id');
+            $report['gtm_id'] = \App\Models\SeoSetting::getValue('google_tag_manager_id');
+            $report['google_ads_id'] = \App\Models\SeoSetting::getValue('google_ads_id');
         }
 
         return response()->json([

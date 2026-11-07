@@ -182,10 +182,16 @@ const extractPdfTextInBrowser = async (file: File): Promise<string> => {
   try {
     const pdfjs = await import('pdfjs-dist/build/pdf')
     if (pdfjs.GlobalWorkerOptions) {
-      pdfjs.GlobalWorkerOptions.workerSrc = '/pdf.worker.min.js'
+      // Use ultra-fast, reliable CDN worker (guaranteed 200 OK on all hostings & localhost)
+      pdfjs.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js'
     }
     const arrayBuffer = await file.arrayBuffer()
-    const loadingTask = pdfjs.getDocument({ data: new Uint8Array(arrayBuffer) })
+    const loadingTask = pdfjs.getDocument({
+      data: new Uint8Array(arrayBuffer),
+      useWorkerFetch: true,
+      isEvalSupported: false,
+      useSystemFonts: true,
+    })
     const pdfDoc = await loadingTask.promise
     let fullText = ''
     for (let i = 1; i <= pdfDoc.numPages; i++) {
@@ -198,8 +204,30 @@ const extractPdfTextInBrowser = async (file: File): Promise<string> => {
     }
     return fullText.trim()
   } catch (e) {
-    console.warn('[CV Client Text Extract Error]:', e)
-    return ''
+    console.warn('[CV Client Text Extract Error - Trying Main Thread Fallback]:', e)
+    // Fallback: extract using legacy bundle on main thread without web worker
+    try {
+      const legacyPdfjs = await import('pdfjs-dist/legacy/build/pdf')
+      const arrayBuffer = await file.arrayBuffer()
+      const loadingTask = (legacyPdfjs as any).getDocument({
+        data: new Uint8Array(arrayBuffer),
+        disableFontFace: true,
+      })
+      const pdfDoc = await loadingTask.promise
+      let fullText = ''
+      for (let i = 1; i <= pdfDoc.numPages; i++) {
+        const page = await pdfDoc.getPage(i)
+        const textContent = await page.getTextContent()
+        const pageText = textContent.items
+          .map((item: any) => item.str || '')
+          .join(' ')
+        fullText += pageText + '\n\n'
+      }
+      return fullText.trim()
+    } catch (fallbackErr) {
+      console.warn('[CV Fallback Text Extract Error]:', fallbackErr)
+      return ''
+    }
   }
 }
 
