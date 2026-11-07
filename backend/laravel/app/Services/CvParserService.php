@@ -202,12 +202,14 @@ class CvParserService
             $email = trim($m[1]);
         }
 
-        // 2. Phone extraction
+        // 2. Phone extraction (Supports +62 8..., +628..., 08...)
         $phone = null;
-        if (preg_match('/(?:(?:\+62)|0)8[0-9\s-]{7,15}/', $text, $m)) {
+        if (preg_match('/(?:(?:\+62\s*)|0)8[0-9\s-]{7,16}/', $text, $m)) {
             $cleanPhone = preg_replace('/[^\d+]/', '', $m[0]);
             if (str_starts_with($cleanPhone, '0')) {
                 $cleanPhone = '+62' . substr($cleanPhone, 1);
+            } elseif (!str_starts_with($cleanPhone, '+')) {
+                $cleanPhone = '+' . $cleanPhone;
             }
             $phone = $cleanPhone;
         }
@@ -234,28 +236,28 @@ class CvParserService
             }
         }
 
-        // 5. City & Province
+        // 5. City & Province (Indonesian & English)
         $city = null;
         $province = null;
         $cityMappings = [
-            ['city' => 'Kediri', 'prov' => 'Jawa Timur'],
-            ['city' => 'Surabaya', 'prov' => 'Jawa Timur'],
-            ['city' => 'Malang', 'prov' => 'Jawa Timur'],
-            ['city' => 'Sidoarjo', 'prov' => 'Jawa Timur'],
-            ['city' => 'Gresik', 'prov' => 'Jawa Timur'],
-            ['city' => 'Madiun', 'prov' => 'Jawa Timur'],
-            ['city' => 'Jakarta', 'prov' => 'DKI Jakarta'],
-            ['city' => 'Bandung', 'prov' => 'Jawa Barat'],
-            ['city' => 'Semarang', 'prov' => 'Jawa Tengah'],
-            ['city' => 'Solo', 'prov' => 'Jawa Tengah'],
-            ['city' => 'Yogyakarta', 'prov' => 'DI Yogyakarta'],
-            ['city' => 'Tangerang', 'prov' => 'Banten'],
-            ['city' => 'Bekasi', 'prov' => 'Jawa Barat'],
-            ['city' => 'Depok', 'prov' => 'Jawa Barat'],
-            ['city' => 'Bogor', 'prov' => 'Jawa Barat'],
-            ['city' => 'Medan', 'prov' => 'Sumatera Utara'],
-            ['city' => 'Makassar', 'prov' => 'Sulawesi Selatan'],
-            ['city' => 'Denpasar', 'prov' => 'Bali'],
+            ['city' => 'Kediri', 'prov' => 'Jawa Timur', 'alias' => ['East Java']],
+            ['city' => 'Surabaya', 'prov' => 'Jawa Timur', 'alias' => ['East Java']],
+            ['city' => 'Malang', 'prov' => 'Jawa Timur', 'alias' => ['East Java']],
+            ['city' => 'Sidoarjo', 'prov' => 'Jawa Timur', 'alias' => ['East Java']],
+            ['city' => 'Gresik', 'prov' => 'Jawa Timur', 'alias' => ['East Java']],
+            ['city' => 'Madiun', 'prov' => 'Jawa Timur', 'alias' => ['East Java']],
+            ['city' => 'Jakarta', 'prov' => 'DKI Jakarta', 'alias' => ['Jakarta']],
+            ['city' => 'Bandung', 'prov' => 'Jawa Barat', 'alias' => ['West Java']],
+            ['city' => 'Semarang', 'prov' => 'Jawa Tengah', 'alias' => ['Central Java']],
+            ['city' => 'Solo', 'prov' => 'Jawa Tengah', 'alias' => ['Central Java', 'Surakarta']],
+            ['city' => 'Yogyakarta', 'prov' => 'DI Yogyakarta', 'alias' => ['Jogja', 'Special Region of Yogyakarta']],
+            ['city' => 'Tangerang', 'prov' => 'Banten', 'alias' => ['Banten']],
+            ['city' => 'Bekasi', 'prov' => 'Jawa Barat', 'alias' => ['West Java']],
+            ['city' => 'Depok', 'prov' => 'Jawa Barat', 'alias' => ['West Java']],
+            ['city' => 'Bogor', 'prov' => 'Jawa Barat', 'alias' => ['West Java']],
+            ['city' => 'Medan', 'prov' => 'Sumatera Utara', 'alias' => ['North Sumatra']],
+            ['city' => 'Makassar', 'prov' => 'Sulawesi Selatan', 'alias' => ['South Sulawesi']],
+            ['city' => 'Denpasar', 'prov' => 'Bali', 'alias' => ['Bali']],
         ];
 
         foreach ($cityMappings as $m) {
@@ -266,18 +268,27 @@ class CvParserService
             }
         }
 
-        // 6. Summary / Description
+        // If city not found, try province alias
+        if (!$province) {
+            if (preg_match('/\bEast Java\b/i', $text)) $province = 'Jawa Timur';
+            elseif (preg_match('/\bWest Java\b/i', $text)) $province = 'Jawa Barat';
+            elseif (preg_match('/\bCentral Java\b/i', $text)) $province = 'Jawa Tengah';
+            elseif (preg_match('/\bBali\b/i', $text)) $province = 'Bali';
+            elseif (preg_match('/\bJakarta\b/i', $text)) $province = 'DKI Jakarta';
+        }
+
+        // 6. Summary / Description (Indonesian & English)
         $description = null;
-        if (preg_match('/(?:Summary|About Me|Profil|Tentang Saya|Overview|Professional Summary)\s*[:\n]\s*([^.\n]+(?:\.[^.\n]+){1,4}\.)/i', $text, $m)) {
+        if (preg_match('/(?:Summary|About Me|Profil|Tentang Saya|Overview|Professional Summary|Profile)\s*[:\n]\s*([^.\n]+(?:\.[^.\n]+){1,4}\.)/i', $text, $m)) {
             $description = trim($m[1]);
         } else {
-            $bioPattern = '/(?:Software developer|Engineer|Professional|Lulusan|Fresh graduate|Experienced|Passionate)[^.\n]+(?:\.[^.\n]+){1,3}\./i';
+            $bioPattern = '/(?:Software developer|Engineer|Professional|Lulusan|Fresh graduate|Experienced|Passionate|Specialist|Enthusiast)[^.\n]+(?:\.[^.\n]+){1,3}\./i';
             if (preg_match($bioPattern, $text, $m)) {
                 $description = trim($m[0]);
             }
         }
 
-        // 7. Educations
+        // 7. Educations (Bilingual: Specific + Generic Pattern Matcher)
         $educations = [];
         $eduInstitutions = [
             [
@@ -291,7 +302,7 @@ class CvParserService
                 'gpa'        => null,
             ],
             [
-                'regex'      => '/Universitas Brawijaya/i',
+                'regex'      => '/(?:Universitas Brawijaya|Brawijaya University)/i',
                 'name'       => 'Universitas Brawijaya',
                 'level'      => 'D3',
                 'major'      => 'Information Technology',
@@ -310,10 +321,14 @@ class CvParserService
                 'is_current' => false,
                 'gpa'        => null,
             ],
-            ['regex' => '/Universitas Indonesia/i', 'name' => 'Universitas Indonesia', 'level' => 'S1', 'major' => null],
-            ['regex' => '/Institut Teknologi Sepuluh Nopember\s*(?:\(ITS\))?/i', 'name' => 'Institut Teknologi Sepuluh Nopember (ITS)', 'level' => 'S1', 'major' => null],
-            ['regex' => '/Universitas Gadjah Mada\s*(?:\(UGM\))?/i', 'name' => 'Universitas Gadjah Mada (UGM)', 'level' => 'S1', 'major' => null],
-            ['regex' => '/Universitas Airlangga\s*(?:\(UNAIR\))?/i', 'name' => 'Universitas Airlangga', 'level' => 'S1', 'major' => null],
+            ['regex' => '/(?:Universitas Indonesia|University of Indonesia)/i', 'name' => 'Universitas Indonesia', 'level' => 'S1', 'major' => null],
+            ['regex' => '/(?:Institut Teknologi Sepuluh Nopember|Sepuluh Nopember Institute of Technology)\s*(?:\(ITS\))?/i', 'name' => 'Institut Teknologi Sepuluh Nopember (ITS)', 'level' => 'S1', 'major' => null],
+            ['regex' => '/(?:Universitas Gadjah Mada|Gadjah Mada University)\s*(?:\(UGM\))?/i', 'name' => 'Universitas Gadjah Mada (UGM)', 'level' => 'S1', 'major' => null],
+            ['regex' => '/(?:Universitas Airlangga|Airlangga University)\s*(?:\(UNAIR\))?/i', 'name' => 'Universitas Airlangga', 'level' => 'S1', 'major' => null],
+            ['regex' => '/(?:Institut Teknologi Bandung|Bandung Institute of Technology)\s*(?:\(ITB\))?/i', 'name' => 'Institut Teknologi Bandung (ITB)', 'level' => 'S1', 'major' => null],
+            ['regex' => '/(?:Universitas Diponegoro|Diponegoro University)\s*(?:\(UNDIP\))?/i', 'name' => 'Universitas Diponegoro (UNDIP)', 'level' => 'S1', 'major' => null],
+            ['regex' => '/(?:Universitas Bina Nusantara|Bina Nusantara University)\s*(?:\(BINUS\))?/i', 'name' => 'Bina Nusantara University (BINUS)', 'level' => 'S1', 'major' => null],
+            ['regex' => '/(?:Universitas Telkom|Telkom University)/i', 'name' => 'Telkom University', 'level' => 'S1', 'major' => null],
         ];
 
         foreach ($eduInstitutions as $target) {
@@ -355,6 +370,69 @@ class CvParserService
                     $educations[] = [
                         'level'            => $level,
                         'institution_name' => $instName,
+                        'major'            => $major,
+                        'start_year'       => $startYear,
+                        'end_year'         => $endYear,
+                        'is_current'       => $isCurrent,
+                        'gpa'              => $gpa,
+                    ];
+                }
+            }
+        }
+
+        // Generic English/International University Matching (if none matched or for foreign universities)
+        if (empty($educations)) {
+            $genericUniRegex = '/(?:^|[\r\n])\s*([A-Z][A-Za-z \t\'.]{2,45}(?:University|Universitas|College|Institute|Polytechnic|Academy)(?:[ \t]+of[ \t]+[A-Za-z \t\'.]{3,30})?)/m';
+            if (preg_match_all($genericUniRegex, $text, $uniMatches)) {
+                foreach (array_unique($uniMatches[1]) as $uniName) {
+                    if (count($educations) >= 3) break;
+                    $uniName = trim($uniName);
+                    if (preg_match('/^(The|About|My|Our|Education|Pendidikan)\b/i', $uniName)) continue;
+
+                    $idx = mb_strpos($text, $uniName);
+                    $snippet = mb_substr($text, max(0, $idx - 50), 300);
+
+                    // Detect Degree
+                    $level = 'S1';
+                    if (preg_match('/(?:Doctorate|Doctor|Ph\.?D)/i', $snippet)) $level = 'S3';
+                    elseif (preg_match('/(?:Master|\bM\.Sc\b|\bM\.S\b|\bMBA\b|\bMagister\b)/i', $snippet)) $level = 'S2';
+                    elseif (preg_match('/(?:Bachelor|\bB\.Sc\b|\bB\.S\b|\bB\.A\b|\bSarjana\b|\bS1\b)/i', $snippet)) $level = 'S1';
+                    elseif (preg_match('/(?:Diploma\s*4|\bD4\b|Applied\s*Bachelor)/i', $snippet)) $level = 'D4';
+                    elseif (preg_match('/(?:Diploma\s*3|\bD3\b|Associate)/i', $snippet)) $level = 'D3';
+                    elseif (preg_match('/(?:Vocational|SMK)/i', $snippet)) $level = 'SMK';
+                    elseif (preg_match('/(?:High\s*School|Senior\s*High|SMA)/i', $snippet)) $level = 'SMA';
+
+                    // Major
+                    $major = null;
+                    if (preg_match('/(?:in|Major|Department of|Program in)\s+([A-Za-z\s]{3,35})/i', $snippet, $majM)) {
+                        $major = trim($majM[1]);
+                    }
+
+                    // Years
+                    $startYear = null;
+                    $endYear = null;
+                    $isCurrent = false;
+                    if (preg_match_all('/\b(19|20)\d{2}\b/', $snippet, $yM)) {
+                        if (count($yM[0]) >= 2) {
+                            $startYear = (int)$yM[0][0];
+                            $endYear = (int)$yM[0][1];
+                        } elseif (count($yM[0]) === 1) {
+                            $endYear = (int)$yM[0][0];
+                        }
+                    }
+                    if (preg_match('/Present|Current|Sekarang/i', $snippet)) {
+                        $isCurrent = true;
+                    }
+
+                    // GPA
+                    $gpa = null;
+                    if (preg_match('/(?:GPA|IPK|CGPA)\s*[:=]?\s*([0-4](?:\.\d{1,2})?)/i', $snippet, $gpaM)) {
+                        $gpa = (float)$gpaM[1];
+                    }
+
+                    $educations[] = [
+                        'level'            => $level,
+                        'institution_name' => $uniName,
                         'major'            => $major,
                         'start_year'       => $startYear,
                         'end_year'         => $endYear,
@@ -426,9 +504,52 @@ class CvParserService
             }
         }
 
-        // Generic fallback if none matched
+        // Generic fallback if none matched (Indonesian PT/CV & English Job Roles)
         if (empty($experiences)) {
-            if (preg_match_all('/(?:PT\.?\s+[A-Za-z0-9\s&]+(?:Persero)?|CV\.?\s+[A-Za-z0-9\s&]+)/i', $text, $compMatches)) {
+            $jobRoles = '(?:Senior\s+|Junior\s+|Lead\s+)?(?:Software\s+Engineer|Frontend\s+Developer|Backend\s+Developer|Full\s*Stack\s+Developer|Web\s+Developer|Mobile\s+Developer|DevOps\s+Engineer|Data\s+Analyst|Data\s+Scientist|UI\/UX\s+Designer|Product\s+Manager|Project\s+Manager|QA\s+Engineer|System\s+Administrator|Network\s+Engineer|IT\s+Support|Marketing\s+Specialist|Content\s+Creator|Graphic\s+Designer|HR\s+Specialist|Recruiter|Accountant|Finance\s+Officer|Sales\s+Executive|Business\s+Development|Administrative\s+Assistant|Secretary|Staff|Officer|Consultant|Developer|Engineer|Intern)';
+            $linePattern = '/(?:^|[\r\n])\s*(' . $jobRoles . '(?:\s+Intern)?)\s*(?:at|@|[-|–—,])\s*([A-Za-z0-9\s&.\',]{2,35})/im';
+            if (preg_match_all($linePattern, $text, $jobMatches, PREG_SET_ORDER)) {
+                foreach ($jobMatches as $jm) {
+                    if (count($experiences) >= 5) break;
+                    $pos = trim($jm[1]);
+                    $comp = trim(preg_replace('/\s+at\s+.*$/i', '', $jm[2]));
+                    $comp = trim(preg_replace('/[\r\n].*$/s', '', $comp));
+                    if (preg_match('/^(University|Politeknik|Institut|School|Present|Education|Skills|Summary)/i', $comp)) continue;
+
+                    $idx = mb_strpos($text, $jm[0]);
+                    $snippet = mb_substr($text, max(0, $idx - 20), 180);
+
+                    $startDate = null;
+                    $isCurrent = (bool)preg_match('/Present|Current|Sekarang/i', $snippet);
+                    if (preg_match('/(?:19|20)\d{2}/', $snippet, $ym)) {
+                        $startDate = "{$ym[0]}-01-01";
+                    }
+
+                    $empType = 'Tetap';
+                    if (preg_match('/\b(Intern|Internship|Magang)\b/i', $pos)) {
+                        $empType = 'Magang';
+                    } elseif (preg_match('/\b(Contract|Kontrak)\b/i', $snippet)) {
+                        $empType = 'Kontrak';
+                    } elseif (preg_match('/\b(Part-time|Paruh\s*Waktu)\b/i', $snippet)) {
+                        $empType = 'Paruh Waktu';
+                    } elseif (preg_match('/\b(Freelance)\b/i', $snippet)) {
+                        $empType = 'Freelance';
+                    }
+
+                    $experiences[] = [
+                        'type'            => 'work',
+                        'company_name'    => $comp,
+                        'position'        => $pos,
+                        'employment_type' => $empType,
+                        'start_date'      => $startDate,
+                        'end_date'        => null,
+                        'is_current'      => $isCurrent,
+                        'description'     => "Pengalaman sebagai {$pos} pada {$comp}.",
+                    ];
+                }
+            }
+
+            if (empty($experiences) && preg_match_all('/(?:PT\.?\s+[A-Za-z0-9\s&]+(?:Persero)?|CV\.?\s+[A-Za-z0-9\s&]+)/i', $text, $compMatches)) {
                 foreach (array_unique($compMatches[0]) as $cName) {
                     if (count($experiences) >= 5) break;
                     $cName = trim($cName);
@@ -446,30 +567,82 @@ class CvParserService
             }
         }
 
-        // 9. Competencies & Skills
+        // 9. Competencies & Skills (Expanded Bilingual Catalog: 50+ Hard & Soft Skills)
         $competencies = [];
         $skillCatalog = [
+            // Frontend
             ['name' => 'Vue.js', 'type' => 'skill'],
             ['name' => 'Nuxt 3', 'type' => 'skill'],
+            ['name' => 'React', 'type' => 'skill'],
+            ['name' => 'Next.js', 'type' => 'skill'],
+            ['name' => 'Angular', 'type' => 'skill'],
+            ['name' => 'Tailwind CSS', 'type' => 'skill'],
+            ['name' => 'Bootstrap', 'type' => 'skill'],
+            ['name' => 'HTML', 'type' => 'skill'],
+            ['name' => 'CSS', 'type' => 'skill'],
+            // Backend & Languages
             ['name' => 'Laravel', 'type' => 'skill'],
             ['name' => 'PHP', 'type' => 'skill'],
             ['name' => 'JavaScript', 'type' => 'skill'],
             ['name' => 'TypeScript', 'type' => 'skill'],
             ['name' => 'Python', 'type' => 'skill'],
-            ['name' => 'FastAPI', 'type' => 'software'],
+            ['name' => 'Java', 'type' => 'skill'],
             ['name' => 'C#', 'type' => 'skill'],
+            ['name' => 'C++', 'type' => 'skill'],
+            ['name' => 'Go', 'type' => 'skill'],
             ['name' => '.NET', 'type' => 'software'],
+            ['name' => 'FastAPI', 'type' => 'software'],
+            ['name' => 'Django', 'type' => 'software'],
+            ['name' => 'Flask', 'type' => 'software'],
+            ['name' => 'Node.js', 'type' => 'software'],
+            ['name' => 'Spring Boot', 'type' => 'software'],
+            // Mobile
+            ['name' => 'Flutter', 'type' => 'skill'],
+            ['name' => 'React Native', 'type' => 'skill'],
+            ['name' => 'Kotlin', 'type' => 'skill'],
+            ['name' => 'Swift', 'type' => 'skill'],
+            // Databases
             ['name' => 'PostgreSQL', 'type' => 'software'],
             ['name' => 'MySQL', 'type' => 'software'],
-            ['name' => 'Tailwind CSS', 'type' => 'skill'],
+            ['name' => 'MongoDB', 'type' => 'software'],
+            ['name' => 'Redis', 'type' => 'software'],
+            ['name' => 'SQL', 'type' => 'skill'],
+            // DevOps & Tools
             ['name' => 'Docker', 'type' => 'software'],
+            ['name' => 'Kubernetes', 'type' => 'software'],
             ['name' => 'Git & GitHub', 'type' => 'software'],
+            ['name' => 'Linux', 'type' => 'software'],
+            ['name' => 'AWS', 'type' => 'software'],
+            ['name' => 'Google Cloud', 'type' => 'software'],
+            ['name' => 'Azure', 'type' => 'software'],
+            // Design & Engineering
+            ['name' => 'Figma', 'type' => 'software'],
+            ['name' => 'Adobe Photoshop', 'type' => 'software'],
+            ['name' => 'Adobe Illustrator', 'type' => 'software'],
+            ['name' => 'UI/UX Design', 'type' => 'skill'],
             ['name' => 'AutoCAD', 'type' => 'software'],
+            ['name' => 'SolidWorks', 'type' => 'software'],
             ['name' => 'SAP2000', 'type' => 'software'],
+            ['name' => 'SketchUp', 'type' => 'software'],
+            // Office & Management
             ['name' => 'Microsoft Office', 'type' => 'software'],
+            ['name' => 'Microsoft Excel', 'type' => 'software'],
+            ['name' => 'Microsoft Word', 'type' => 'software'],
+            ['name' => 'PowerPoint', 'type' => 'software'],
+            ['name' => 'Project Management', 'type' => 'skill'],
+            ['name' => 'Agile', 'type' => 'skill'],
+            ['name' => 'Scrum', 'type' => 'skill'],
+            // Soft Skills & Languages
             ['name' => 'Problem Solving', 'type' => 'skill'],
             ['name' => 'Team Collaboration', 'type' => 'skill'],
+            ['name' => 'Communication', 'type' => 'skill'],
+            ['name' => 'Leadership', 'type' => 'skill'],
+            ['name' => 'Data Analysis', 'type' => 'skill'],
+            ['name' => 'SEO', 'type' => 'skill'],
+            ['name' => 'Copywriting', 'type' => 'skill'],
+            ['name' => 'English', 'type' => 'language'],
             ['name' => 'Bahasa Inggris', 'type' => 'language'],
+            ['name' => 'Mandarin', 'type' => 'language'],
         ];
 
         foreach ($skillCatalog as $s) {
